@@ -8,6 +8,7 @@
 //  une ligne avec son petit signal ; chaque Bereich est une ligne fine de cinq arrêts, le point d'or est là où le Zwilling a le droit d'aller ; ouverte, la même ligne devient le réglage.
 //  Ordre du Chef (24.12., 00:09) : les accès suivent le profil (fuerWen.js) : ses Bereiche, ses Abläufe ; la direction voit tout.
 // ============================================================
+import WilyZeile from "../wily/WilyZeile.jsx";   // JUMEAU-2 (24.12.2026) : Wily dans la Zwilling-Steuerung
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Zn } from "../kern/Karten.jsx";
@@ -148,7 +149,7 @@ const heuteSatz = (h) => {
 };
 /** « Planung », « Planung und Geld », « 5 Bereiche » : ce qui est arrêté, dit en une phrase. */
 const stehtSatz = (l) => (l.length > 3 ? `${l.length} ${tt("Bereiche stehen still.")}` : `${l.map((b) => tt(b.name)).join(` ${tt("und")} `).replace(/ und (?=.* und )/g, ", ")} ${tt(l.length === 1 ? "steht still." : "stehen still.")}`);
-function Lage({ liste, h, stopp, netzMotor, netzHaelt, darf, darfStart = darf, laeuft, onAlles, meinsAuf }) {
+function Lage({ liste, h, stopp, netzMotor, netzHaelt, darf, darfStart = darf, laeuft, onAlles, meinsAuf, stau = null }) {
   const [frage, setFrage] = useState(false), stehen = liste.filter((b) => b.zustand === "gestoppt"), alle = stehen.length > 0 && stehen.length === liste.length;
   const kannStopp = darf && stopp.gelesen, wartet = h && h.wartet ? `${h.wartet} ${tt(h.wartet === 1 ? "wartet auf dein Ja" : "warten auf dein Ja")}` : "", weiter = startWort(tt(stoppWeiter({ motor: netzMotor !== false, netzHaelt })), darfStart);
   return (
@@ -158,6 +159,7 @@ function Lage({ liste, h, stopp, netzMotor, netzHaelt, darf, darfStart = darf, l
         <h2>{tt(!stopp.gelesen ? "Ob dein Zwilling arbeitet, ist nicht gelesen" : alle ? "Dein Zwilling ist angehalten" : "Dein Zwilling arbeitet")}</h2>
         {stopp.gelesen && stehen.length && !alle ? <p data-steht="">{stehtSatz(stehen)}</p> : null}
         {wartet ? <p>{wartet}</p> : null}
+        {stau && stau.n ? <p data-stau={stau.n}>{`${stau.n} ${tt(stau.n === 1 ? "Punkt geht nicht weiter" : "Punkte gehen nicht weiter")}`} <Knopf art="text" data-geste="zst-stau" onClick={stau.auf}>{tt("Gründe ansehen")}</Knopf></p> : null}
       </div>
       {frage && kannStopp ? <div className="zst-frage" role="group" aria-label={tt("Alles anhalten")}><p>{`${startWort(tt("Der Zwilling beginnt nichts Neues, bis du ihn wieder startest. Die Einstellungen bleiben."), darfStart)} ${weiter}`}</p>
         <div className="zst-paar"><Knopf art="stoppja" data-geste="zst-alles-ja" disabled={laeuft} onClick={async () => { await onAlles("stopp"); setFrage(false); }}>{tt("Ja, alles anhalten")}</Knopf><Knopf disabled={laeuft} onClick={() => setFrage(false)}>{tt("Abbrechen")}</Knopf></div></div>
@@ -217,7 +219,7 @@ function sichtVon(d, profil) {
   return { mein, sicht, liste, h: heuteSicht(sicht.heute, sicht.pult), v: verlauf && mein ? verlauf.filter((x) => x.fuer.some((id) => id === "global" || liste.some((b) => b.id === id))) : verlauf };
 }
 
-export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, onUebernehmen, onAlles, onZurueck, onAuftragZurueck, onNeu, kannZurueck = () => false, meinsAuf = null, onMehr = null, mehrAuf = null, profil = null }) {
+export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, onUebernehmen, onAlles, onZurueck, onAuftragZurueck, onNeu, kannZurueck = () => false, meinsAuf = null, onMehr = null, mehrAuf = null, profil = null, stau = null }) {
   const { mein, sicht, liste, h, v } = useMemo(() => sichtVon(d, profil), [d, profil]);   // chaque profil : ses Bereiche, ses Abläufe (fuerWen.js) ; la direction : tout
   if (!d) return <Zn className="zn zst"><header className="zst-lage" data-wartet=""><SignalBild /><div className="zst-lage-text"><h2 role="status">{tt("Wird gelesen …")}</h2></div></header></Zn>;
   if (d.fehler) return <Zn className="zn zst"><div className="zst-nichtda"><p role="alert">{tt(d.code === "42501" ? "Diese Seite ist für dein Profil nicht offen." : "Die Steuerung ist gerade nicht gelesen. Ob dein Zwilling arbeitet, ist hier nicht bekannt.")}</p>{d.code === "42501" ? null : <Knopf onClick={onNeu}>{tt("Noch einmal lesen")}</Knopf>}</div>{onMehr ? <Knopf art="text" onClick={onMehr}>{tt("Alle weiteren Einstellungen")}</Knopf> : null}</Zn>;
@@ -228,7 +230,7 @@ export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, on
   const fehlt = (h ? 0 : 1) + (v ? 0 : 1), unten = [h ? `${tt("Heute passiert")} (${h.liste.length})` : tt("Heute passiert"), v ? `${tt("Zuletzt umgestellt")} (${v.length})` : tt("Zuletzt umgestellt"), fehlt ? `${fehlt} ${tt("nicht gelesen")}` : ""].filter(Boolean).join(" · ");
   return (
     <Zn className="zn zst" data-anker="zwilling-steuerung">
-      <Lage {...lage} laeuft={laeuft} onAlles={onAlles} meinsAuf={meinsAuf} />
+      <Lage {...lage} laeuft={laeuft} onAlles={onAlles} meinsAuf={meinsAuf} stau={stau} />
       {meldung ? <p className="zst-meldung" data-fehler={meldung.ok ? undefined : ""} role={meldung.ok ? "status" : "alert"}>{tt(meldung.text)}{meldung.zurueck && (darf || meldung.zurueck.art === "stopp") ? <Knopf art="text" disabled={laeuft} data-geste="zst-eben-zurueck" onClick={() => onZurueck(meldung.zurueck)}>{tt("Rückgängig")}</Knopf> : null}</p> : null}
       <section className="zst-teil" data-anker="zst.bereiche">
         <div className="zst-karte zst-plan">
@@ -245,6 +247,7 @@ export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, on
         <p className="zst-leise">{d.gelesenAm ? `${tt("Gelesen")}: ${wann(d.gelesenAm, jetzt)} ${tt("Uhr")}. ` : ""}{d.woche && d.woche.von ? `${tt("Diese Woche zählt ab")} ${datum(d.woche.von)}.` : ""}</p>
       </div></details>
       {onMehr ? <Knopf art="text" data-geste="zst-mehr" aria-expanded={mehrAuf == null ? undefined : mehrAuf} onClick={onMehr}>{tt(mehrAuf ? "Weitere Einstellungen schließen" : "Alle weiteren Einstellungen: Ziele, Fristen, Vertretung")}</Knopf> : null}
+      <WilyZeile seite="steuerung" />
     </Zn>
   );
 }

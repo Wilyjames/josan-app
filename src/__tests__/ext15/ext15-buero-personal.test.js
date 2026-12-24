@@ -353,7 +353,7 @@ describe("⑦ 8′–10′ : jedes Dispo-Profil ist Büro-Personal (live), die F
   it("ein neues Dispo-Profil erscheint ohne weiteres Zutun", () => {
     const v = VERZ();
     expect(bueroPersonalListe(SD3(), v).some((x) => x.kontoId === "neu@josan.de")).toBe(false);
-    v["neu@josan.de"] = { email: "Neu@Wily.de", drole: "verwaltung" };
+    v["neu@josan.de"] = { email: "Neu@Josan.de", drole: "verwaltung" };
     expect(bueroPersonalListe(SD3(), v).find((x) => x.kontoId === "neu@josan.de")).toMatchObject({ funktion: "Verwaltung", fiche: null });
   });
 

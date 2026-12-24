@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { liegtForm, liegtAntwort, liegtSofort } from '../liegt.js'
 import { frageLesen } from '../frage.js'
 import { wasLiegtBei } from '../../../zwillingNeu/kern/liste.js'
+import { zustandSetzen } from '../../../zwillingZustand/zustand.js'
 import { vergessen } from '../../../zwillingNeu/kern/faelle.js'
 import { BUERO_PROFILE } from '../../../../lib/assistent/wissen/szenario.js'
 import { werVon } from '../../../zwillingNeu/kern/konto.js'
@@ -32,6 +33,13 @@ describe('une seule liste', () => {
     expect(erst[0].saetze[0].text).toMatch(/^Noch nicht alles gelesen\. Bisher /); expect(zahl(erst[0])).not.toBe(zahl(a)); expect(a.saetze[0].text).toMatch(/^In deiner Lage: /)
     expect(zweit.map(zahl).concat(zahl(b), zahl(liegtSofort('einsatzleiter', l)))).toEqual(Array(zweit.length + 2).fill(zahl(a)))
     expect(zahl(await liegtAntwort('einsatzleiter', { porten: async () => { throw new Error('Netz') }, liste: l }))).toBe(zahl(a)); vergessen()
+  })
+  it('ein Fall, der nach der Antwort dazukommt : die Antwort zieht still nach, einmal', async () => {
+    const F = [...T.FILES.einsatzleiter.faelle]; let faelle = F.slice(0, 1); const zeig = vi.fn(), K = { werte: new Map([['FAELLE', T.FAELLE], ['DRAN', T.DRAN]]), jetzt: BEISPIEL_JETZT }; vergessen()
+    const porten = async () => ({ wer: werVon('einsatzleiter'), ablage: null, laden: async () => ({ teile: [] }), ruhe: (f) => { setTimeout(f, 0); return () => {} }, lauf: ({ fertig }) => ({ start: async () => fertig({ K }), geaendert() {}, halt() {} }) })
+    const f = await liegtAntwort('einsatzleiter', { zeig, porten, liste: (p, { dazu }) => wasLiegtBei({ profil: p, jetzt: BEISPIEL_JETZT, teile: { FILES: { ...T.FILES, einsatzleiter: { ...T.FILES.einsatzleiter, faelle } }, ...dazu } }) }); zeig.mockClear()
+    zustandSetzen(null); expect(zeig).not.toHaveBeenCalled(); faelle = F; zustandSetzen(null); zustandSetzen(null)
+    expect(zeig).toHaveBeenCalledTimes(1); expect(zeig.mock.calls[0][1]).toEqual({ still: true }); expect(zeig.mock.calls[0][0].saetze[0].text).not.toBe(f.saetze[0].text); vergessen()
   })
   it('der Name einer Untersuchung : nur Administrator, Geschäftsführung und Verwaltung, auf jedem Weg zur Antwort', async () => {
     const N = 'Bahnarzt-Untersuchung', e = (mehr) => ({ id: 'x', regel: 'pflicht_vor_einsatz', was: `Nachweis fehlt: ${N}`, wo: N, wann: 'heute', person: null, art: 'meldung', anzahl: 1, meins: true, ziel: null, dokument: N, kurz: N, ...mehr })

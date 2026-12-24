@@ -87,7 +87,7 @@ export function autopilotModell(q = {}, { jetzt, ort, tag = null, gelesenAm = nu
     bereich === "geld" ? "Geld: Die Stufen bleiben, wie sie sind. Belege gehen nur nach deiner Prüfung an Lexoffice." : null,
     S.lohn ? `${mehrzahl(S.lohn, "Schritt betrifft", "Schritte betreffen")} den Lohn. Sie werden hier nur gezählt.` : null,
     A.zahl && A.zahl.ungemessen ? `${mehrzahl(A.zahl.ungemessen, "Aktion hat", "Aktionen haben")} in ${TAGE} Tagen keinen gemessenen Verlauf: Ihre Stufe bleibt.` : null,
-    S.gekuerzt ? "Von den Aufträgen sind nur die letzten 200 gelesen." : null,
+    S.gekuerzt ? "Von den Aufträgen sind die ältesten nicht gelesen." : null,
   ].filter(Boolean);
   // un seul domaine montré et rien n'y attend : dire où les autres attendent, sinon « Kein Vorschlag offen » contredit la ville
   const anderswo = bereich && !hier.some((s) => s.art === "offen") ? (spurenVon(q, { jetzt }).spuren || []).filter((s) => s.art === "offen").length : 0;

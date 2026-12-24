@@ -7,12 +7,12 @@
 // ============================================================
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
 import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
-import { spanne, tage, kurz, namen, zeitraumLesen, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
+import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { spanne, tage, kurz, namen, zeitImSatz, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
 
 export const ABWESEND_TUER = Object.freeze({ ENTSCHEIDEN: "abwesenheitEntscheiden", EINTRAGEN: "abwesenheitEintragen" });
-const UNGELESEN = { halt: "Die Anträge sind nicht gelesen. Es wird nichts geändert." };
+const UNGELESEN = { halt: "Die Anträge sind nicht gelesen: Der Server hat zweimal nicht geantwortet. Es wird nichts geändert." };
 /** Rien d'enregistré n'est pas « pas lu » : le premier Antrag d'une maison neuve doit pouvoir s'écrire. */
-async function antraegeLesen(o) { const l = await o.lesen.antraege(); return Array.isArray(l) ? l : stand("state:antraege", []); }
+const antraegeLesen = async (o) => (await selbstLesen(async () => { const l = await o.lesen.antraege(); return Array.isArray(l) ? l : stand("state:antraege", []); }, { gut: Array.isArray })).wert;
 const kern = () => import("../../abwesenheit/ohneSchirm1224.js");
 const gehZu = (view, text) => ({ porte: "gehZu", args: { ziel: view, view }, text });
 const WORT = Object.freeze({ genehmigt: "genehmigen", abgelehnt: "ablehnen", storniert: "stornieren", eingereicht: "wieder öffnen" });
@@ -63,7 +63,7 @@ const BEISPIEL = Object.freeze({ abgelehnt: (n, w) => `Lehne ${w} von ${n} ab: z
 async function entscheidenLesen(o) {
   const { kopf, grund } = grundTrennen(o.satz), status = statusIm(kopf), k = await kern(), drole = o.kontext.drole, typen = typenIm(kopf), darf = typen.filter((t) => k.darfAbwesenheitEntscheiden(drole, t));
   if (!darf.length) return weitergeben(o, typen[0], k); const p = personenLesen(kopf, o.welt); if (p.halt) return p;
-  const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return UNGELESEN; const { antragWartetAufEntscheidung } = await import("../../antraege/logic.js"), heute = berlinTag(o.jetzt), v = zeitraumLesen(kopf, o.jetzt);
+  const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return UNGELESEN; const { antragWartetAufEntscheidung } = await import("../../antraege/logic.js"), heute = berlinTag(o.jetzt), v = zeitImSatz(kopf, o.welt, o.jetzt);
   const alle = /\balle[nrs]?\b|\bsämtliche/iu.test(kopf), leute = p.personen, meine = (a) => !leute.length || leute.some((x) => (txt(a.maId) && x.maId ? txt(a.maId) === x.maId : klein(x.name) === klein(a.name)));
   const da = roh.filter((a) => a && darf.includes(a.typ) && !a.deletedAt && a.von && meine(a) && (!v || (tage(a).von <= v.bis && tage(a).bis >= v.von))).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
   const offen = da.filter((a) => antragWartetAufEntscheidung(a.status)), kuenftig = (s) => da.filter((a) => s.includes(a.status) && (v || tage(a).bis >= heute));
@@ -91,17 +91,24 @@ async function entscheidenLesen(o) {
   if (konto && konto.minus) offenText.push("Achtung: das Urlaubskonto geht ins Minus.");
   if (l.length === 1) {
     const a = l[0], t = tage(a), weg = await auchWeg(roh, [klein(a.name)], t); zeilen.unshift(["Person", txt(a.name)], ["Zeitraum", spanne(t)], ...(konto && konto.zeile(a) ? [["Urlaubskonto", konto.zeile(a)]] : []), schichtZeile(schicht(a)), ...(status === "genehmigt" ? [["Gleichzeitig abwesend", weg.length ? kurz(weg) : "niemand"]] : []));
-    if (status === "genehmigt" && a.typ === "krank") { const kk = await k.istKonflikte(a, o.welt.data).catch(() => null); if (kk === null) offenText.push("Ob an diesen Tagen schon Zeiten stehen, ist nicht gelesen."); else if (kk.length) offenText.push(`An ${kk.length === 1 ? "einem Tag" : `${kk.length} Tagen`} stehen schon Zeiten. Sie gehen zurück auf „offen“, bis die Lohnabteilung entscheidet.`); }
+    if (status === "genehmigt" && a.typ === "krank") { const kk = (await selbstLesen(() => k.istKonflikte(a, o.welt.data))).wert; if (kk === null) offenText.push("Ob an diesen Tagen schon Zeiten stehen, ist nicht gelesen."); else if (kk.length) offenText.push(`An ${kk.length === 1 ? "einem Tag" : `${kk.length} Tagen`} stehen schon Zeiten. Sie gehen zurück auf „offen“, bis die Lohnabteilung entscheidet.`); }
     if (status === "genehmigt" && a.typ === "urlaub" && t.von < heute) offenText.push("Der Urlaub beginnt vor heute. An Tagen mit Arbeit zählt die Arbeit.");
   } else zeilen.unshift([`Anträge (${l.length})`, v ? v.monat || spanne(v) : "alle offenen"], ...l.map((a) => { const n = schicht(a).length, z = konto ? konto.zeile(a) : ""; return [txt(a.name), [spanne(tage(a)), z, n ? `${n} ${n === 1 ? "Schicht" : "Schichten"}` : ""].filter(Boolean).join(" · ")]; }));
   if (status === "genehmigt" && l.some((a) => schicht(a).length)) offenText.push("Die Schichten bleiben im Plan, bis die Einsatzleitung sie freigibt. Sie bekommt eine Nachricht."); else if (status !== "genehmigt") offenText.push(l.length === 1 ? "Die Person bekommt eine Nachricht." : "Jede Person bekommt eine Nachricht.");
   return { zeilen, offen: offenText, schritt: { porte: ABWESEND_TUER.ENTSCHEIDEN, args: { status, grund, profil: drole, faelle: l.map((a) => ({ id: a.id, erwartet: a.status, name: txt(a.name), ab: tage(a).von, bis: tage(a).bis })) }, text: l.length === 1 ? `${gross(was([l[0].typ], 1))} von ${txt(l[0].name)} ${WORT[status]}` : `${was([...new Set(l.map((a) => a.typ))], l.length)} ${WORT[status]}` } };
 }
 const gross = (s) => s[0].toUpperCase() + s.slice(1);
+/** « Bereite die Genehmigung eines Urlaubs vor » : la plus ancienne demande qui attend, avec la même carte et le même « Ja » que « Genehmige … ». */
+async function vorbereitenLesen(o) {
+  const p = personenLesen(o.satz, o.welt); if (p.halt) return p; const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return UNGELESEN; const { antragWartetAufEntscheidung } = await import("../../antraege/logic.js");
+  const l = roh.filter((a) => a && a.typ === "urlaub" && !a.deletedAt && a.von && antragWartetAufEntscheidung(a.status) && (!p.personen.length || p.personen.some((x) => (txt(a.maId) && x.maId ? txt(a.maId) === x.maId : klein(x.name) === klein(a.name))))).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
+  if (!l.length) return { halt: "Kein Urlaubsantrag wartet auf eine Entscheidung." }; const a = l[0], t = tage(a), r = await entscheidenLesen({ ...o, satz: `Genehmige den Urlaub von ${txt(a.name)} vom ${anzeigeTag(t.von)} bis ${anzeigeTag(t.bis)}` });
+  return { ...r, zeilen: [...(l.length > 1 ? [["Offen", `${l.length} Anträge, das ist der nächste`]] : []), ...(r.zeilen || [])] };
+}
 
 async function eintragenLesen(o) {
   const { kopf, grund } = eintragTrennen(o.satz, o.jetzt), typ = /krank|\bau\b/iu.test(kopf) ? "krank" : "urlaub", k = await kern(), drole = o.kontext.drole;
-  if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitraumLesen(kopf, o.jetzt), leute = p.personen;
+  if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitImSatz(kopf, o.welt, o.jetzt), leute = p.personen;
   const zeilen = [...(leute.length ? [[leute.length === 1 ? "Person" : "Personen", namen(leute.map((x) => x.name))]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
   if (!leute.length || !v || v.monat) return { halt: `Wily braucht ${[!leute.length && "die Person", (!v || v.monat) && "die Tage"].filter(Boolean).join(" und ")}. Zum Beispiel: ${typ === "krank" ? "Melde Max Muster von heute bis Freitag krank" : "Trag für Max Muster Urlaub ein, vom 04.01. bis 08.01."}`, zeilen };
   const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return { ...UNGELESEN, zeilen }; const { abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } = await import("../../abwesenheit/logic.js");
@@ -159,5 +166,7 @@ export const ABWESENHEIT_GESTEN = Object.freeze([
   g("urlaub_stornieren", "Antrag stornieren", re("stornier\\S*|widerruf\\S*|lösch\\S*|streich\\S*|nimm", DING), entscheidenLesen),
   g("krank_eintragen", "Krankmeldung eintragen", re("(?:trag\\S*|erfass\\S*|meld\\S*|buch\\S*)", "\\b.*\\bkrank"), eintragenLesen, { passt: (s) => passt(s) && !/^(?:bitte\s+)?meld\S*\s+(?:mich|uns)\b/iu.test(s) }),
   g("krank_gesagt", "Krankmeldung eintragen", IST_KRANK, eintragenLesen, { passt: (s, welt) => passt(s) && !personenLesen(grundTrennen(s).kopf, welt).halt && personenLesen(grundTrennen(s).kopf, welt).personen.length > 0 && maVon(welt).length > 0 }),
+  g("urlaub_vorbereiten", "Urlaub genehmigen", re("bereite", "\\b.*\\burlaub"), vorbereitenLesen),
+  g("urlaub_kurz", "Urlaub eintragen", /^(?:bitte\s+)?(?:[\p{L}]*urlaub|krankmeldung)\s+für\s+[^?]*$/iu, eintragenLesen, { passt: (s, welt) => { if (!passt(s)) return false; const { kopf } = grundTrennen(s); return personenLesen(kopf, welt).personen?.length > 0 && !!zeitImSatz(kopf, welt, new Date()); } }),
   g("urlaub_eintragen", "Urlaub eintragen", re("trag\\S*|erfass\\S*|gib|beantrag\\S*|buch\\S*", `\\b.*\\b[\\p{L}]*${URLAUB}`), eintragenLesen),
 ]);

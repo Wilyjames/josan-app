@@ -36,7 +36,7 @@ const STAND = new Set(["vertagt", "abgelehnt"]);
 /** Les reports et refus de la file → la forme du moteur. Non lu → null. PUR. */
 export function vorschlaegeAus(uebersicht) {
   if (!uebersicht || uebersicht.leseFehler || !Array.isArray(uebersicht.entscheidungAufschuebe)) return null;
-  return uebersicht.entscheidungAufschuebe.filter((a) => a && !a.zurueckgezogen && STAND.has(a.art)).map((a) => ({ id: a.id, stand: a.art, grund: a.grund || null }));
+  return uebersicht.entscheidungAufschuebe.filter((a) => a && !a.zurueckgezogen && STAND.has(a.art)).map((a) => ({ id: a.id, stand: a.art, grund: a.grund || null, zeit: a.zeit || null }));
 }
 
 /** Ce qu'il faudrait saisir pour que les trois indicateurs sans source deviennent mesurables (demande COORD2, 22.12 08:47Z). */

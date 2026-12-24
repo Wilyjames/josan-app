@@ -80,7 +80,7 @@ import Kalender from "../../todo/components/Kalender.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { aufgabeLoeschenMitFrage } from "../../todo/components/TodoEcke.jsx";
 import BerichtChips from "./BerichtChips.jsx";
-import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
+import FilterKnopf from "../../../components/FilterKnopf1224.jsx"; import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
   from "./BerichtEingang.jsx";
 // 29.09.2026 — MISSION D3 (update 6) : LE LECTEUR UNIQUE, le même qu'à la
 // Geschäftsführung. Ce qui était une copie devient un import.
@@ -965,7 +965,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     return nurUeberfaellige(s ? l.filter((t) => (clean(t.titel) + " " + clean(t.beschreibung)).toLowerCase().includes(s)) : l, fUeber);
   }, [ko.todos, fRolle, fStatus, fQuelle, fPrio, fPerson, fFristVon, fFristBis, fVon, fSuche, fUeber]);
   const gruppen = useMemo(() => todosNachRolle(gefiltert), [gefiltert]);
-  const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche || fUeber);
+  const [filterAuf, setFilterAuf] = useState(false); /* téléphone : filtres pliés */ const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche || fUeber);
   const filterLeeren = () => {
     setFRolle(""); setFStatus(""); setFQuelle(""); setFPrio(""); setFPerson("");
     setFFristVon(""); setFFristBis(""); setFVon(""); setFSuche(""); setFUeber(false);
@@ -1046,7 +1046,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
           {/* UNE rangée de filtres qui replie ; chaque champ porte son étiquette
               VISIBLE (`.lbl`) et une largeur nommée. Les dates gardent la
               largeur d'une date (`.w-datum`) — Proprietaire, 18 h 20. */}
-          <div className="taa-filter no-print">
+          <div className="taa-filter no-print" data-tel-filter="" data-zu={filterAuf ? undefined : ""}><FilterKnopf auf={filterAuf} setAuf={setFilterAuf} gesetzt={[fRolle, fStatus, fQuelle, fPrio, fPerson, fFristVon, fFristBis, fVon].filter(Boolean).length} anker="koordination.aufgaben-filter" />
             <div className="taa-f"><span className="lbl">{tt("Abteilung")}</span>
               <JosanWahl className="inp sm" aria-label={tt("Abteilung")} value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
                 <option value="">{tt("alle Abteilungen")}</option>

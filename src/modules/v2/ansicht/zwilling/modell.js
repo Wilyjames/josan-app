@@ -30,7 +30,7 @@ export const STEUERUNG_WAHL = Object.freeze([
   Object.freeze({ id: "kontrolle", titel: "Ergebniskontrolle", frage: "Was ist daraus geworden?", reiter: Object.freeze(["uebersicht", "verlauf", "vergleich"]),
     // l'écran V2 « Ergebniskontrolle » (fenêtre V2 : v2/ansicht/ergebnis/, clé concept:v2_ergebnis_1218, ancre v2.ergebnis) n'est pas
     // encore dans cette base : le lien est DÉSACTIVÉ et le dit, jusqu'à la fusion de son hôte V2ErgebnisTor.
-    link: Object.freeze({ label: "Ergebnisse der V2", anker: "v2.ergebnis", verfuegbar: false }) }),
+    link: Object.freeze({ label: "Ergebnisse ansehen", anker: "v2.ergebnis", verfuegbar: false }) }),
 ]);
 
 /** Les 4 choix, limités aux onglets PRÉSENTS (`tabs` : [[clé, libellé], …] de l'hôte) ; un onglet absent est nommé. */

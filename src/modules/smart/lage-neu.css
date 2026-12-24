@@ -101,3 +101,5 @@
 .lgn-admin-z>div{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;max-width:22rem}
 .lgn-admin-z p{margin:0;font-size:var(--fs-md);overflow-wrap:anywhere}.lgn-admin-z p[data-ton=rot]{color:var(--zn-rot)}
 @container zn (max-width:44rem){.lgn-block[data-anker="lage.admin"] .lgn-block-kopf{height:auto;min-height:4.25rem;padding-block:.25rem}.lgn-admin{max-height:26rem;overflow-y:auto;overscroll-behavior:contain}.lgn-admin>li{flex:none}.lgn-admin-z{grid-template-columns:minmax(0,1fr)}.lgn-admin-z>div{flex-flow:row wrap;justify-content:flex-start;max-width:100%}}
+/* Z0 24.12 (CSS-BUERO) : die einfache Phrase im Titel des Blocks « Bei dir », ganz in 600, sonst verliert sich der Titel */
+.lgn [data-anker="lage.satz"]{font-weight:600}

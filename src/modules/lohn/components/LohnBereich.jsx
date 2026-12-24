@@ -87,7 +87,7 @@ import KlaerungTab from "./KlaerungTab.jsx";
 // n°236 : le mot « für Lohn freigegeben » doit se lire du côté de la paie.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat, offeneFaelleFuerPerson } from "../klaerung.js";
 // 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : la porte et sa lecture pure.
-import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, freigabeSchluessel, lohnDokumentSperrText, lohnSperrGrundText } from "../repository.js"; import { ruecknahmeVorabSperre } from "../freigabeVorab.js"; import { vmaRechtText } from "../repository.js"; import { darfLohnsaetzePflegen } from "../../../lib/lohnsaetze.js";   // M1.ba-03b : le refus de la porte dit AVANT le clic
+import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, freigabeSchluessel, lohnDokumentSperrText, lohnSperrGrundText } from "../repository.js"; import { ruecknahmeVorabSperre } from "../freigabeVorab.js"; import { vmaRechtText } from "../repository.js"; import { darfLohnsaetzePflegen, saetzeLesbar } from "../../../lib/lohnsaetze.js";   // M1.ba-03b : le refus de la porte dit AVANT le clic
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abschlussRechnerFuer } from "../../statistik/lohnkosten.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
@@ -129,9 +129,9 @@ import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js"; import { exportGesagt } from "../exportGesagt.js";
-import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import BetragLive, { standGemalt } from "../betragLive.jsx"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { abzugSperreVon, lohnSperreVon, planFrueherText, LOHN_QUELLEN } from "../abzugSperre.js"; import LohnSperreBand from "./LohnSperreBand.jsx"; import { useFreigabeWartet, FREIGABE_IN_SCHLANGE_TEXT, freigabeAbgelehntSatz, FREIGABE_KONFLIKT_TEXT, schonFreigegebenVon } from "../freigabeWartet.js"; import { betraegeGeaendert, freigabenGeaendert, geaendertText } from "../lohnStandGeaendert.js"; import { lohnStandMerken } from "../lohnStand.js"; import { leseFehlerListe } from "../../../lib/leseFehler.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planZeitraumUngelesen, planUngeleseneKw } from "../../../lib/planUngelesen.js"; import { satzUngelesen, SATZ_QUELLEN, SATZ_UNGELESEN, NICHT_GELESEN } from "../satzUngelesen.js"; import { planFrueherTor } from "../planTor.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
+import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import BetragLive, { standGemalt } from "../betragLive.jsx"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { abzugSperreVon, lohnSperreVon, planFrueherText, LOHN_QUELLEN } from "../abzugSperre.js"; import LohnSperreBand from "./LohnSperreBand.jsx"; import { useFreigabeWartet, FREIGABE_IN_SCHLANGE_TEXT, freigabeAbgelehntSatz, FREIGABE_KONFLIKT_TEXT, schonFreigegebenVon } from "../freigabeWartet.js"; import { betraegeGeaendert, freigabenGeaendert, geaendertText } from "../lohnStandGeaendert.js"; import { lohnStandMerken } from "../lohnStand.js"; import { leseFehlerListe } from "../../../lib/leseFehler.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planZeitraumUngelesen, planUngeleseneKw } from "../../../lib/planUngelesen.js"; import { satzUngelesen, SATZ_QUELLEN, SATZ_UNGELESEN, NICHT_GELESEN, satzWort } from "../satzUngelesen.js"; import { planFrueherTor } from "../planTor.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js"; import LohnEinstellungen from "../einstellungen/LohnEinstellungen.jsx"; import { lohnEinstellungenAn } from "../einstellungen/repository.js";   // LOHN-EINSTELLUNGEN T1 (14.11.2026) : Reiter nur unter read_from["lohn:einstellungen"] = "ein"
-import { mitarbeiterVerlaufDokument } from "../export.js"; import { useZuschlagMonatSchutz, regelSpurWartet } from "../zuschlagMonatSchutz.js"; import { useVerlaufTor } from "../verlaufTor.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { h3SicherGelesen } from "../../verwaltung/sichereLesung.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { nachtragSatz } from "../verlaufNachtrag1224.js"; import { useZuschlagMonatSchutz, regelSpurWartet } from "../zuschlagMonatSchutz.js"; import { useVerlaufTor } from "../verlaufTor.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import ArbeitgeberAnteilFeld from "./ArbeitgeberAnteilFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { h3SicherGelesen } from "../../verwaltung/sichereLesung.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -326,7 +326,7 @@ const KEINE_WOCHEN = Object.freeze([]);
 // signal visible d'absences PAYÉES.
 // 04.11.2026 · AUD-D16-G5-012 : la fonction vit dans ../lohnMonatQuelle.js (la sous-vue
 // de l'App la lit aussi) ; ré-exportée ici pour ses lecteurs.
-export { kategorienJeMaBauer }; export { MonatTab };   // ZF-04 (train 24) : MonatTab exporté pour le banc qui le rend avec une Ist-Zeit du mois
+export { kategorienJeMaBauer }; export { MonatTab, VerlaufTab };   // ZF-04 (train 24) : MonatTab exporté pour le banc qui le rend avec une Ist-Zeit du mois
 
 function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined, wer = null, kontoId = null, lohnkostenRechnen = null, bestaetigungGelesen = true,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
@@ -1060,7 +1060,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
         kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} pruefung={pruefung} offenIm={offenIm} belege={belege} gruende={gruende} nachweise={abzugSperre || satzWeg ? null : nachweise} abschluss={abschlussSatz} profil={drole || ""} darf={darfFreigeben} relais={relaisLohn} sperre={abzugSperre || (planFrueher ? { art: "frage", text: planFrueherText(kwFrueher) } : null)} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenMonat} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
-          <span className="sec-t" data-anker="lohn-monat-ouvrir">{tt("LOHN-MONAT — AUTOMATISCH")}</span><span className="wchip" data-testid="abrechnung-baustelle-chip" style={{ marginLeft: 8 }} title={tt("Abrechnung Baustelle: Grundlohn + Funktionszusatz je Code, Zuschläge ÜZ/NZ/SZ/FZ auf den Grundlohn, VMA, AZK (Aufbau einbehalten, im Folgemonat ausgezahlt). Das Büro rechnet getrennt unter Lohn › Büro.")}>🛠 {tt("Abrechnung Baustelle")}</span>
+          <span className="sec-t" data-anker="lohn-monat-ouvrir">{tt("LOHN-MONAT — AUTOMATISCH")}</span><span className="wchip" data-testid="abrechnung-baustelle-chip" style={{ marginLeft: 8 }} title={tt("Abrechnung Baustelle: Grundlohn + Funktionszusatz je Code, Zuschläge ÜZ/NZ/SZ/FZ auf den Grundlohn, VMA, AZK (Aufbau einbehalten, auf dem AZK-Konto). Das Büro rechnet getrennt unter Lohn › Büro.")}>🛠 {tt("Abrechnung Baustelle")}</span>
           <span className="grow" />
           {/* 04.09.2026, ronde RESPONSIVE — LA BARRE DU LOHN-MONAT (choix du
               mois + PDF/Excel/CSV/DATEV) etait un `display:flex` pose a la
@@ -1220,7 +1220,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               {offeneKlaerungen.map((f) => `${f.name} (${tt(f.status)})`).join(" · ")}
               {" — "}{tt("erst wenn der Fall für Lohn freigegeben ist, ist dieser Punkt bezahlbar.")}
             </div>}
-          {ausgleichMonat && ausgleichMonat.summe.personen > 0 && <div className="hint" data-testid="lohn-ausgleich-vormonat" data-anker="lohn-ausgleich-vormonat" style={{ fontWeight: 700 }}>↺ {ausgleichMonat.alteRegel ? tt("Ausgleich aus dem nach der alten Regel ausgezahlten Monat") : ausgleichMonat.nachtrag ? tt("Nachtrag nach dem Abschluss von") : tt("Ausgleich aus dem wieder geöffneten Monat")} {monthLabel(ausgleichMonat.monat)}: {ausgleichMonat.alteRegel ? tt("bereits ausgezahlt (alte Regel)") : tt("bereits ausgezahlt")} {euro(ausgleichMonat.summe.bereitsAusgezahlt)} · {tt("neu")} {euro(ausgleichMonat.summe.neu)} → {tt("Ausgleich")} {ausgleichMonat.summe.ausgleich > 0 ? "+" : ""}{euro(ausgleichMonat.summe.ausgleich)}{ausgleichMonat.summe.azkBereitsAusgezahltEuro > 0 ? ` (${tt("davon AZK-Aufbau bereits ausgezahlt")} ${String(ausgleichMonat.summe.azkBereitsAusgezahltStunden).replace(".", ",")} h · −${euro(ausgleichMonat.summe.azkBereitsAusgezahltEuro)}, ${tt("Lohnart")} 1012)` : ""}. {tt("Jede Zeile trägt ihren Teil (Lohnart 1012 / 1013, auch im DATEV).")}{ausgleichMonat.stand.vorMonatsende ? ` ⚠ ${tt("Der Abschluss-Stand wurde vor dem Monatsende festgehalten — bitte prüfen, ob er der Auszahlung entspricht.")}` : ""}{(res.rows || []).some((A) => +A.ausgleichOffen > 0) ? <span data-testid="lohn-ausgleich-offen"> ⚠ {tt("Ausgleich offen (nicht verrechenbar, Brutto ≥ 0)")}: {(res.rows || []).filter((A) => +A.ausgleichOffen > 0).map((A) => `${A.name} −${euro(A.ausgleichOffen)}`).join(" · ")}</span> : null}</div>}{ausgleichEigen && ausgleichEigen.gesamt && <div className="hint" data-testid="lohn-bereits-ausgezahlt" data-anker="lohn-bereits-ausgezahlt" style={{ fontWeight: 700 }}>💶 {monthLabel(mk)}: {ausgleichEigen.alteRegel ? tt("bereits ausgezahlt (alte Regel)") : tt("bereits ausgezahlt")} {euro(ausgleichEigen.gesamt.bereitsAusgezahlt)} · {tt("neu")} {euro(ausgleichEigen.gesamt.neu)} → {tt("Ausgleich im ersten nicht ausgezahlten Folgemonat")} {ausgleichEigen.summe.ausgleich > 0 ? "+" : ""}{euro(ausgleichEigen.summe.ausgleich)}. {ausgleichEigen.alteRegel ? tt("Dieser Monat ist schon nach der alten Regel ausgezahlt: hier nicht noch einmal auszahlen oder exportieren.") : ""}</div>}{abwZuSichtbar && <div className="hint" role="alert" data-anker="lohn-monat-abschluss-abweichung" style={{ color: "var(--st-gefahr)", fontWeight: 700 }}>
+          {ausgleichMonat && ausgleichMonat.summe.personen > 0 && <div className="hint" data-testid="lohn-ausgleich-vormonat" data-anker="lohn-ausgleich-vormonat" style={{ fontWeight: 700 }}>↺ {ausgleichMonat.alteRegel ? tt("Ausgleich aus dem nach der alten Regel ausgezahlten Monat") : ausgleichMonat.nachtrag ? tt("Nachtrag nach dem Abschluss von") : tt("Ausgleich aus dem wieder geöffneten Monat")} {monthLabel(ausgleichMonat.monat)}: {ausgleichMonat.alteRegel ? tt("bereits ausgezahlt (alte Regel)") : tt("bereits ausgezahlt")} {euro(ausgleichMonat.summe.bereitsAusgezahlt)} · {tt("neu")} {euro(ausgleichMonat.summe.neu)} → {tt("Ausgleich")} {ausgleichMonat.summe.ausgleich > 0 ? "+" : ""}{euro(ausgleichMonat.summe.ausgleich)}{ausgleichMonat.summe.azkBereitsAusgezahltEuro > 0 ? ` (${tt("davon AZK-Aufbau bereits ausgezahlt")} ${String(ausgleichMonat.summe.azkBereitsAusgezahltStunden).replace(".", ",")} h · −${euro(ausgleichMonat.summe.azkBereitsAusgezahltEuro)}, ${tt("Lohnart")} 1012)` : ""}. {ausgleichMonat.summe.vma ? `${tt("VMA")} ${ausgleichMonat.summe.vma > 0 ? "+" : ""}${euro(ausgleichMonat.summe.vma)} (${tt("Lohnart")} 1005). ` : ""}{tt("Jede Zeile trägt ihren Teil (Lohnart 1012 / 1013, auch im DATEV).")}{ausgleichMonat.stand.vorMonatsende ? ` ⚠ ${tt("Der Abschluss-Stand wurde vor dem Monatsende festgehalten — bitte prüfen, ob er der Auszahlung entspricht.")}` : ""}{(res.rows || []).some((A) => +A.ausgleichOffen > 0) ? <span data-testid="lohn-ausgleich-offen"> ⚠ {tt("Ausgleich offen (nicht verrechenbar, Brutto ≥ 0)")}: {(res.rows || []).filter((A) => +A.ausgleichOffen > 0).map((A) => `${A.name} −${euro(A.ausgleichOffen)}`).join(" · ")}</span> : null}</div>}{ausgleichEigen && ausgleichEigen.gesamt && <div className="hint" data-testid="lohn-bereits-ausgezahlt" data-anker="lohn-bereits-ausgezahlt" style={{ fontWeight: 700 }}>💶 {monthLabel(mk)}: {ausgleichEigen.alteRegel ? tt("bereits ausgezahlt (alte Regel)") : tt("bereits ausgezahlt")} {euro(ausgleichEigen.gesamt.bereitsAusgezahlt)} · {tt("neu")} {euro(ausgleichEigen.gesamt.neu)} → {tt("Ausgleich im ersten nicht ausgezahlten Folgemonat")} {ausgleichEigen.summe.ausgleich > 0 ? "+" : ""}{euro(ausgleichEigen.summe.ausgleich)}{ausgleichEigen.summe.vma ? ` · ${tt("VMA")} ${ausgleichEigen.summe.vma > 0 ? "+" : ""}${euro(ausgleichEigen.summe.vma)}` : ""}. {ausgleichEigen.alteRegel ? tt("Dieser Monat ist schon nach der alten Regel ausgezahlt: hier nicht noch einmal auszahlen oder exportieren.") : ""}</div>}{abwZuSichtbar && <div className="hint" role="alert" data-anker="lohn-monat-abschluss-abweichung" style={{ color: "var(--st-gefahr)", fontWeight: 700 }}>
             ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}: {tt("Abschluss-Stand")} {euro(abwZu.damals)} → {tt("aktuell")} {euro(abwZu.jetzt)} ({abwZu.differenz > 0 ? "+" : ""}{euro(abwZu.differenz)}). {tt(nurNachtrag(abschlussSatz) ? "Maßgeblich bleibt der Abschluss; der Folgemonat gleicht den Unterschied aus." : "Maßgeblich bleibt der Abschluss; Änderungen nur per Nachtrag. Bitte erklären oder Monat neu abschließen.")}
           </div>}
           {!res.rows.length && <div className="hint lohn-leer">{tt(leerSatz("Keine Einsätze in diesem Monat."))}</div>}{!!res.rows.length && <SammelFreigabeKnopf vorher={async () => !abzugGesperrt() && planTor("Lohn-Freigabe für alle")} monat={mk} zeilen={gezeigteZeilen} sd={sd} lohnRes={res} freigaben={freigaben} darf={darfFreigeben} drole={drole} schreibRechte={schreibRechte} maIdVon={maIdVon} toast={toast}
@@ -1295,12 +1295,12 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                     <td><b>{suche ? `${tt("Summe")} (${tt("Auswahl")})` : tt("Summe")}</b>{+summeGezeigt.mindest > 0 && <span className="wchip" data-testid="lohn-aufstockung-summe" style={{ marginLeft: 6 }}>{tt("Aufstockung 8 h")} {eur(summeGezeigt.mindest)}</span>}</td>
                     <td className="r tnum" data-lbl={tt("Einsätze")}><b>{summeGezeigt.count}</b></td>
                     <td className="r tnum" data-lbl={tt("Netto h")}><b>{fmtH(summeGezeigt.netMin)}</b></td>
-                    <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{summeBlind ? tt(NICHT_GELESEN) : eur(summeGezeigt.grund)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{summeBlind ? tt(satzWort()) : eur(summeGezeigt.grund)}</b></td>
                     <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{summeGezeigt.zuschlagSum ? eur(summeGezeigt.zuschlagSum) : "–"}</b></td>
-                    <td className="r tnum" data-lbl={tt("Brutto €")}><b>{summeBlind ? tt(NICHT_GELESEN) : eur(summeGezeigt.bruttoGerundet != null ? summeGezeigt.bruttoGerundet : summeGezeigt.brutto)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Brutto €")}><b>{summeBlind ? tt(satzWort()) : eur(summeGezeigt.bruttoGerundet != null ? summeGezeigt.bruttoGerundet : summeGezeigt.brutto)}</b></td>
                     <td className="r tnum" data-lbl={tt("Abzüge")}><b>{summeGezeigt.abzuege ? abzugWort(summeGezeigt.abzuege) : "–"}</b></td>
                     <td className={"r tnum" + (summeGezeigt.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
-                      <b>{summeBlind ? tt(NICHT_GELESEN) : minus(eur(summeGezeigt.auszahlung))}</b></td><td />
+                      <b>{summeBlind ? tt(satzWort()) : minus(eur(summeGezeigt.auszahlung))}</b></td><td />
                   </tr>{bruttoHinweisAn() && <tr><td colSpan={20} className="hint" data-testid="lohn-brutto-hinweis">{tt(LOHN_BRUTTO_HINWEIS)}</td></tr>}{/* P24 (K18.25) : ligne fixe sous la somme, AUS = rien */}
                 </tbody>
               </table>
@@ -1334,7 +1334,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 }
 
 function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, frei = false, darfFreigeben = false,
-  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false, vorab: vorabRoh = "", vorabZurueck = "", lesung = "", satzWeg = false, schlange = "", schonVon = "" }) { const blind = satzWeg && A.ohneSatz > 0, vorabZeile = blind && vorabRoh ? tt(SATZ_UNGELESEN) : vorabRoh; const vorab = lesung || vorabZeile; const geld = (v) => (blind ? tt(NICHT_GELESEN) : v);   // 24.12 : une lecture tombée ferme la ligne avant ses propres raisons ; Z4 : Personal oder Sätze nicht gelesen → kein « ohne Satz », kein 0,00 €
+  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false, vorab: vorabRoh = "", vorabZurueck = "", lesung = "", satzWeg = false, schlange = "", schonVon = "" }) { const blind = satzWeg && A.ohneSatz > 0, vorabZeile = blind && vorabRoh ? tt(SATZ_UNGELESEN) : vorabRoh; const vorab = lesung || vorabZeile; const geld = (v, zahl) => (blind ? tt(satzWort()) : +A.ohneSatz > 0 && !(+zahl) && !(+A.grund) ? tt("kein Satz") : v);   // 24.12 : une lecture tombée ferme la ligne avant ses propres raisons ; Z4 : Personal oder Sätze nicht gelesen → kein « ohne Satz », kein 0,00 €
   return (
     <>
       <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnZeileFreigabeId(sd, A.name, A)} style={{ cursor: "pointer" }} onClick={onToggle} {...klickZeile(onToggle)}>
@@ -1345,7 +1345,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
           {austritt && <span className="wchip" style={{ marginLeft: 6 }}
             title={tt("Der Vertrag ist beendet: die Zeile wird gelesen, exportiert und ein letztes Mal bezahlt — der Stundensatz wird nicht mehr geändert.")}>
             {tt("ausgeschieden")} {berlinDatum(austritt)}</span>}
-          {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8, color: AMBER_LESBAR }}>{blind ? `${tt("Satz")} ${tt(NICHT_GELESEN)}` : <>{A.ohneSatz}{tt("×")} {tt("ohne Satz")}</>}</span>}
+          {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8, color: AMBER_LESBAR }}>{blind ? `${tt("Satz")} ${tt(satzWort())}` : <>{A.ohneSatz}{tt("×")} {tt("ohne Satz")}</>}</span>}
           {A.ausfallMin > 0 && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("Ausfall bez.")} {fmtH(A.ausfallMin)}</span>}
           {/* n°63 : les statuts remontent dans le Lohn — jours du mois. */}
           {kats && kats.Krank > 0 && <span className="wchip red" style={{ marginLeft: 6 }}>🤒 {kats.Krank} {tt("Krank")}</span>}
@@ -1355,15 +1355,15 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
           {kats && kats.Feiertag > 0 && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>🎌 {kats.Feiertag} {tt("Feiertag")}</span>}
           {/* n°224 : l'argent des catégories payées, nommé à côté des jours —
               c'est lui qui explique l'écart entre Grundlohn et Brutto. */}
-          {(A.ausgleich || A.ausgleichAzkEuro) ? <span className="wchip" data-testid="lohn-ausgleich-chip" style={{ marginLeft: 6 }} title={`${tt("Ausgleich")} ${A.ausgleichMonat || ""}: ${tt("bereits ausgezahlt")} ${eur(A.ausgleichBereitsAusgezahlt || 0)} · ${tt("neu")} ${eur(A.ausgleichNeu || 0)}${A.ausgleichAzkEuro ? ` · ${tt("AZK-Aufbau bereits ausgezahlt")} ${A.ausgleichAzkStunden} h −${eur(A.ausgleichAzkEuro)} (1012)` : ""}${A.ausgleichOffen ? ` · ${tt("offen (nicht verrechnet, Brutto nie < 0)")} −${eur(A.ausgleichOffen)}` : ""}`}>{tt("Ausgleich Vormonat")} {A.ausgleich > 0 ? "+" : ""}{eur(A.ausgleich || 0)}{A.ausgleichOffen ? ` · ${tt("offen")} −${eur(A.ausgleichOffen)}` : ""}</span> : null}{+A.azkAufbauEuro > 0 && <span className="wchip" data-testid="lohn-azk-einbehalten-chip" style={{ marginLeft: 6 }} title={tt("AZK-Aufbau: im Monat einbehalten, im Folgemonat ausgezahlt (Lohnart 1009)")}>{tt("AZK einbehalten")} −{eur(A.azkAufbauEuro)}</span>}{+A.azkVormonatEuro > 0 && <span className="wchip" data-testid="lohn-azk-vormonat-chip" style={{ marginLeft: 6 }} title={tt("AZK-Aufbau des Vormonats, jetzt ausgezahlt (Lohnart 1008)")}>{tt("AZK Vormonat")} {eur(A.azkVormonatEuro)}</span>}{+A.azkAbbauEuro > 0 && <span className="wchip" data-testid="lohn-azk-abbau-chip" style={{ marginLeft: 6 }} title={tt("AZK-Abbau aus dem Saldo bezahlt (Lohnart 1007)")}>{tt("AZK Abbau")} {eur(A.azkAbbauEuro)}</span>}{A.katBetrag > 0 && <span className="wchip" style={{ marginLeft: 6 }}>{tt("Abw. bez.")} {eur(A.katBetrag)}</span>}{+A.mindest > 0 && <span className="wchip" data-testid="lohn-aufstockung-chip" style={{ marginLeft: 6 }} title={tt("Mindestvergütung 8 h (Aufstockung)")}>{tt("Aufstockung 8 h")} {eur(A.mindest)}</span>}{Object.values(A.katJe || {}).some((k) => k && k.bezahlt === false && +k.stunden > 0) && sd && !String((((schalterAn(FIX_GROS1) && A.maId && (sd.mitarbeiter || []).find((m) => m && m.id === A.maId)) || maByName(sd, A.name) || {}).vertrag) || "").trim()
+          {(A.ausgleich || A.ausgleichAzkEuro) ? <span className="wchip" data-testid="lohn-ausgleich-chip" style={{ marginLeft: 6 }} title={`${tt("Ausgleich")} ${A.ausgleichMonat || ""}: ${tt("bereits ausgezahlt")} ${eur(A.ausgleichBereitsAusgezahlt || 0)} · ${tt("neu")} ${eur(A.ausgleichNeu || 0)}${A.ausgleichAzkEuro ? ` · ${tt("AZK-Aufbau bereits ausgezahlt")} ${A.ausgleichAzkStunden} h −${eur(A.ausgleichAzkEuro)} (1012)` : ""}${A.ausgleichOffen ? ` · ${tt("offen (nicht verrechnet, Brutto nie < 0)")} −${eur(A.ausgleichOffen)}` : ""}`}>{tt("Ausgleich Vormonat")} {A.ausgleich > 0 ? "+" : ""}{eur(A.ausgleich || 0)}{A.ausgleichOffen ? ` · ${tt("offen")} −${eur(A.ausgleichOffen)}` : ""}</span> : null}{+A.azkAufbauEuro > 0 && <span className="wchip" data-testid="lohn-azk-einbehalten-chip" style={{ marginLeft: 6 }} title={tt("AZK-Aufbau: im Monat einbehalten, auf dem AZK-Konto (Lohnart 1009)")}>{tt("AZK einbehalten")} −{eur(A.azkAufbauEuro)}</span>}{+A.azkVormonatEuro > 0 && <span className="wchip" data-testid="lohn-azk-vormonat-chip" style={{ marginLeft: 6 }} title={tt("AZK-Aufbau des Vormonats, jetzt ausgezahlt (Lohnart 1008)")}>{tt("AZK Vormonat")} {eur(A.azkVormonatEuro)}</span>}{+A.azkAbbauEuro > 0 && <span className="wchip" data-testid="lohn-azk-abbau-chip" style={{ marginLeft: 6 }} title={tt("AZK-Abbau aus dem Saldo bezahlt (Lohnart 1007)")}>{tt("AZK Abbau")} {eur(A.azkAbbauEuro)}</span>}{A.katBetrag > 0 && <span className="wchip" style={{ marginLeft: 6 }}>{tt("Abw. bez.")} {eur(A.katBetrag)}</span>}{+A.mindest > 0 && <span className="wchip" data-testid="lohn-aufstockung-chip" style={{ marginLeft: 6 }} title={tt("Mindestvergütung 8 h (Aufstockung)")}>{tt("Aufstockung 8 h")} {eur(A.mindest)}</span>}{Object.values(A.katJe || {}).some((k) => k && k.bezahlt === false && +k.stunden > 0) && sd && !String((((schalterAn(FIX_GROS1) && A.maId && (sd.mitarbeiter || []).find((m) => m && m.id === A.maId)) || maByName(sd, A.name) || {}).vertrag) || "").trim()
             && <span className="wchip amber" data-testid="lohn-vertrag-fehlt-chip" style={{ marginLeft: 6, color: AMBER_LESBAR }} title={tt("Ohne Vertragsart werden Krank/UP nicht bezahlt — Vertragsart in den Stundenlöhnen hinterlegen.")}>
               ⚠ {Object.values(A.katJe || {}).filter((k) => k && k.bezahlt === false && +k.stunden > 0).map((k) => tt(k.kuerzel || "")).join(", ")} {tt("unbezahlt (kein Vertrag)")}</span>}{/* AUD-D16-G5-015 (04.11.2026) : le 0,00 € d'un Krank sans contrat se DIT ; aucun montant ne change */}{/* 04.11.2026 · AUD-D16-G5-003 : Grundlohn + Zuschläge + Abw. bez. + Aufstockung = Brutto — la part du plancher se voit à l'écran comme au PDF/Excel/DATEV (aufstockungSpalte.js) */}{A.azkAuszahlung > 0 && <span className="wchip" data-testid="lohn-azk-bezahlt-chip" style={{ marginLeft: 6 }}>{tt("AZK bez.")} {eur(A.azkAuszahlung)}</span>}{/* B-13 (K1E-17) */}
         </td>
         <td className="r tnum" data-lbl={tt("Einsätze")}>{A.count}</td>
         <td className="r tnum" data-lbl={tt("Netto h")}>{fmtH(A.netMin)}</td>
-        <td className="r tnum" data-lbl={tt("Grundlohn")}>{geld(eur(A.grund))}</td>
-        <td className="r tnum" data-lbl={tt("Zuschläge")}>{A.zuschlagSum ? eur(A.zuschlagSum) : geld("–")}</td>
-        <td className="r tnum b" data-lbl={tt("Brutto €")}>{geld(eur(A.brutto))}</td>
+        <td className="r tnum" data-lbl={tt("Grundlohn")}>{geld(eur(A.grund), A.grund)}</td>
+        <td className="r tnum" data-lbl={tt("Zuschläge")}>{A.zuschlagSum ? eur(A.zuschlagSum) : blind ? tt(satzWort()) : "–"}</td>
+        <td className="r tnum b" data-lbl={tt("Brutto €")}>{geld(eur(A.brutto), A.brutto)}</td>
         {/* n°113 : ce qui a été coupé sur CE mois, et ce qu'il reste à virer.
             Un versement négatif veut dire qu'on a retenu plus que le mois ne
             produit — il se montre en rouge au lieu d'être arrondi à zéro. */}
@@ -1384,7 +1384,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
         </td>
         <td className={"r tnum b" + (A.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}
           title={A.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
-          {geld(minus(eur(A.auszahlung)))}{+A.vma > 0 && <div className="hint" data-testid="lohn-vma-zeile" style={{ fontWeight: 400 }} title={tt("Verpflegungsmehraufwand — steuerfrei, nicht im Brutto, wird mit ausgezahlt")}>{tt("davon")} {tt("VMA")} {eur(A.vma)} ({A.vmaTage} {tt(A.vmaTage === 1 ? "Tag" : "Tage")})</div>}</td>{/* audit 10.11 Lohn m4 : Auszahlung = Brutto + VMA − Abzüge (logic.js) — le VMA se nomme sous l'Auszahlung, sinon elle dépassait le Brutto sans raison visible */}
+          {geld(minus(eur(A.auszahlung)), A.auszahlung)}{(+A.vma > 0 || A.ausgleichVma) && <div className="hint" data-testid="lohn-vma-zeile" style={{ fontWeight: 400 }} title={tt("Verpflegungsmehraufwand — steuerfrei, nicht im Brutto, wird mit ausgezahlt")}>{tt("davon")} {tt("VMA")} {eur(A.vma)} ({A.vmaTage || !A.ausgleichVma ? `${A.vmaTage} ${tt(A.vmaTage === 1 ? "Tag" : "Tage")}` : tt("Vormonat")}){A.ausgleichVma && A.vmaTage ? <span style={{ display: "block" }}>{tt("Vormonat")} {A.ausgleichVma > 0 ? "+" : ""}{eur(A.ausgleichVma)}</span> : null}</div>}</td>{/* audit 10.11 Lohn m4 : Auszahlung = Brutto + VMA − Abzüge (logic.js) — le VMA se nomme sous l'Auszahlung, sinon elle dépassait le Brutto sans raison visible */}
         {/* 04.09.2026 — LA FREIGABE DE CET HOMME, SUR CE MOIS (S24/S40).
             Le clic ne doit pas replier la ligne : `stopPropagation` — la
             rangée entière est un bouton d'ouverture. */}
@@ -1452,7 +1452,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               +1,50 n'avait pas ete pose sur la CATEGORIE. `satzHerkunft`
               (lib/lohn.js) relit la meme composition que `rateFor` — une
               seule autorite pour le nombre et pour sa provenance. */}
-          <td className="r fns tnum" data-lbl={tt("Grundlohn")}>{satzWeg && !r.L.rate ? tt(NICHT_GELESEN) : <>{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}</>}
+          <td className="r fns tnum" data-lbl={tt("Grundlohn")}>{satzWeg && !r.L.rate ? tt(satzWort()) : <>{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}</>}
             {(() => {
               const h = satzHerkunft(sd || {}, A.maId, r.funktion, r.date);   // Inhaber 30.10.2026 : der Satz DES TAGES (Stundenlöhne, gültig ab), wie der Betrag daneben — nicht die alte Matrix
               if (h.art === "kein_satz") return null;
@@ -1471,7 +1471,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               cases vides valent mieux qu'un montant réparti au hasard. */}
           {/* n°230 : le total d'une ligne EST la somme de ce que la ligne
               affiche — Grundlohn et Zuschläge déjà arrondis au centime. */}
-          <td className="r fns tnum" data-lbl={tt("Gesamt")}>{eur(einsatzAnzeigeTotal(r.L))}</td><td /><td /><td />
+          <td className="r fns tnum" data-lbl={tt("Gesamt")}>{!r.L.rate && !(+einsatzAnzeigeTotal(r.L)) ? "–" : eur(einsatzAnzeigeTotal(r.L))}</td><td /><td /><td />
         </tr>
       ))}
       {/* n°282 : la ligne « Überzeit (Monat) » du n°229 est retirée avec le
@@ -1495,6 +1495,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   const [gewaehlt, setName] = useState(namen[0] || "");
   const verlaufWahl = useMemo(() => verlaufOptionen.find((o) => o.wert === (namen.includes(gewaehlt) ? gewaehlt : (namen[0] || ""))) || null,
     [namenKey, gewaehlt]); const name = useMemo(() => (verlaufWahl ? verlaufWahl.name : ""), [verlaufWahl]); const verlaufWert = verlaufWahl ? verlaufWahl.wert : ""; const verlaufSicht = useMemo(() => lohnVerlaufSicht({ sd, einsaetze, wahl: verlaufWahl }), [sd, einsaetze, verlaufWahl]);   /* M3.w11b : AUS = sd, einsaetze, maByName */ // eslint-disable-line react-hooks/exhaustive-deps
+  // 24.12.2026 (ABNAHME-2) : ohne Satz ist 0,00 € keine Zahl. Nicht gelesen : das Wort steht da. Liest dieses Profil keine Sätze : ein Strich, und der Satz oben (LohnBetragHinweis) sagt warum.
+  const satzFehler = useLeseFehler(SATZ_QUELLEN), satzZu = !!drole && !saetzeLesbar(drole), satzWeg = satzZu || !!satzFehler || satzUngelesen(sd), geldWort = satzZu ? "–" : tt(NICHT_GELESEN);
   const [periode, setPeriode] = useState("monat");
   const [anker, setAnker] = useState(() => new Date());
 
@@ -1783,7 +1785,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       const schichten = alleDetails.filter((e) => e && e.date && istFreiMonat(monthKey(e.date)));
       const dok = mitarbeiterVerlaufDokument({ name, periode, konfig,
         verlauf: { ...verlauf, rows: auswahl.rows, summe: auswahl.summe },
-        detail: schichten, vermerk: freigabeVermerk(auswahl, tt) });
+        detail: schichten, vermerk: [freigabeVermerk(auswahl, tt), nachtragSatz(verlauf.nachtragMonate, tt)].filter(Boolean).join(" ") });
       await erzeugePremiumPdf(dok);
       exportSpur("pdf", { modul: "Mitarbeiter-Verlauf (Uebersicht)", mitarbeiter: name,
         zeitraum: periodenKey(anker, periode),
@@ -1798,6 +1800,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   const zielMa = verlaufSicht.ma;   // M3.w11b : AUS = maByName(sd, name)
   const zielFuer = (key) => wochenZiel(sd, zielMa, key, verlauf.zielStundenWoche);
 
+  const geldBlind = (g) => (satzWeg && (+g.ohneSatz > 0 || (+g.katStunden > 0 && !(+g.katBetrag)))) || (+g.ohneSatz > 0 && !(+g.grund)), summeBlind = (satzWeg && verlauf.rows.some(geldBlind)) || (verlauf.rows.some((g) => +g.ohneSatz > 0) && !(+verlauf.summe.grund)), blindWort = satzWeg ? geldWort : tt("kein Satz"), geldZu = (g, wert) => (geldBlind(g) ? blindWort : wert), summeZu = (wert) => (summeBlind ? blindWort : wert), katBlind = summeBlind && verlauf.rows.some((g) => +g.katStunden > 0 && !(+g.katBetrag));
   return (
     <div className="kf-lt stk">
       <section className="sec">
@@ -1823,10 +1826,11 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
           <div className="hint">{tt("Basis für den Export (Tag / Woche / Monat) — aufbereitet für den Steuerberater.")}</div>
           {/* n°225 : la règle de la colonne, dite avec la clé du n°224. */}
           <div className="hint">{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}</div>
+          {satzWeg && summeBlind && !satzZu && <div className="hint" role="note" data-testid="lohn-verlauf-ungelesen">{tt(SATZ_UNGELESEN)}</div>}
           {!verlauf.rows.length && <div className="hint lohn-leer">{tt("Keine Einsätze für diesen Mitarbeiter.")}</div>}
           {!!verlauf.rows.length && (
             <div className="tbl-wrap ts-karten">
-              <table className="tbl tbl-karten lohn-tbl">
+              <table className={"tbl tbl-karten lohn-tbl" + (agVerlauf ? " verlauf-eng" : "")}>
                 <thead><tr>
                   <th>{tt("Zeitraum")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
@@ -1835,7 +1839,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                       la même ligne (même colonne que le CSV, n°224). */}
                   <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Abw. bez.")}</th>
                   {miVerlauf && <th className="r">{tt("Aufstockung 8 h")}</th>}{/* AUD-D16-G5-003 (04.11.2026) : la colonne n'existe que si le plancher paie quelque chose, comme aux exports */}
-                  {azkVerlauf && <th className="r">{tt("AZK-Geld")}</th>}{agVerlauf && <th className="r">{tt("Ausgleich Vormonat")}</th>}<th className="r">{tt("Brutto €")}</th>{vmaVerlauf && <th className="r">{tt("VMA")}</th>}
+                  {azkVerlauf && <th className="r">{tt("AZK-Geld")}</th>}{agVerlauf && <th className="r verlauf-um">{tt("Ausgleich Vormonat")}</th>}<th className="r">{tt("Brutto €")}</th>{vmaVerlauf && <th className="r">{tt("VMA")}</th>}
                   {/* 11.08 (Proprietaire) : « on doit voir le montant SANS Abzüge,
                       après le montant AVEC Abzüge » — et « ça doit être dans
                       Lohn », pas au Protokoll global. Ici, à côté des heures
@@ -1846,22 +1850,22 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                 <tbody>
                   {verlauf.rows.map((g) => (
                     <tr key={g.key}>
-                      <td className="b" data-lbl={tt("Zeitraum")}>{g.titel}</td>
+                      <td className="b" data-lbl={tt("Zeitraum")}>{g.titel}{+g.ohneSatz > 0 && !satzWeg && <span className="wchip amber" style={{ marginLeft: 8, color: AMBER_LESBAR }}>{g.ohneSatz}{tt("×")} {tt("ohne Satz")}</span>}</td>
                       <td className="r tnum" data-lbl={tt("Einsätze")}>{g.n}</td>
                       <td className="r tnum" data-lbl={tt("Netto h")}>{fmtH(g.netMin)}</td>
-                      <td className="r tnum" data-lbl={tt("Grundlohn")}>{eur(g.grund)}</td>
-                      <td className="r tnum" data-lbl={tt("Zuschläge")}>{g.zuschlagSum ? eur(g.zuschlagSum) : "–"}</td>
-                      <td className="r tnum" data-lbl={tt("Abw. bez.")}>{g.katBetrag ? eur(g.katBetrag) : "–"}</td>
+                      <td className="r tnum" data-lbl={tt("Grundlohn")}>{geldZu(g, eur(g.grund))}</td>
+                      <td className="r tnum" data-lbl={tt("Zuschläge")}>{g.zuschlagSum ? eur(g.zuschlagSum) : geldZu(g, "–")}</td>
+                      <td className="r tnum" data-lbl={tt("Abw. bez.")}>{g.katBetrag ? eur(g.katBetrag) : geldBlind(g) && +g.katStunden > 0 ? blindWort : "–"}</td>
                       {miVerlauf && <td className="r tnum" data-lbl={tt("Aufstockung 8 h")}>{+g.mindest > 0 ? eur(g.mindest) : "–"}</td>}
-                      {azkVerlauf && <td className="r tnum" data-lbl={tt("AZK-Geld")}>{+g.azkAuszahlung ? minus(eur(g.azkAuszahlung)) : "–"}</td>}{agVerlauf && <td className="r tnum" data-testid="lohn-verlauf-ausgleich" data-lbl={tt("Ausgleich Vormonat")}>{+g.ausgleich ? minus(eur(g.ausgleich)) : "–"}</td>}<td className="r tnum b" data-lbl={tt("Brutto €")}>{eur(g.brutto)}</td>{vmaVerlauf && <td className="r tnum" data-lbl={tt("VMA")}>{+g.vma ? eur(g.vma) : "–"}</td>}
+                      {azkVerlauf && <td className="r tnum" data-lbl={tt("AZK-Geld")}>{+g.azkAuszahlung ? minus(eur(g.azkAuszahlung)) : "–"}</td>}{agVerlauf && <td className="r tnum" data-testid="lohn-verlauf-ausgleich" data-lbl={tt("Ausgleich Vormonat")}>{+g.ausgleich ? minus(eur(g.ausgleich)) : "–"}</td>}<td className="r tnum b" data-lbl={tt("Brutto €")}>{geldZu(g, eur(g.brutto))}</td>{vmaVerlauf && <td className="r tnum" data-lbl={tt("VMA")}>{+g.vma ? eur(g.vma) : "–"}</td>}
                       <td className="r tnum" data-lbl={tt("Abzüge")}>{g.abzuege ? abzugWort(g.abzuege) : "–"}</td>
                       {/* Un versement NÉGATIF est arithmétiquement juste et
                           pratiquement impossible : on a retenu plus que le
                           mois ne produit. Il ne se présente donc pas comme un
                           nombre ordinaire — le reste à devoir se voit. */}
-                      <td className={"r tnum b" + (g.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}
-                        title={g.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
-                        {minus(eur(g.auszahlung))}</td>
+                      <td className={"r tnum b" + (g.auszahlung < 0 && !geldBlind(g) ? " red" : "")} data-lbl={tt("Auszahlung €")}
+                        title={g.auszahlung < 0 && !geldBlind(g) ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
+                        {geldZu(g, minus(eur(g.auszahlung)))}</td>
                       {periode === "woche" && (
                         (() => { const z = zielFuer(g.key); return (
                         <td className={"r tnum " + (g.netMin >= z.min ? "st-gruen" : "muted")} data-lbl={tt("Ziel")} data-ziel-quelle={z.quelle}
@@ -1875,20 +1879,20 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                     <td><b>{tt("Summe")}</b></td>
                     <td className="r tnum" data-lbl={tt("Einsätze")}><b>{verlauf.summe.n}</b></td>
                     <td className="r tnum" data-lbl={tt("Netto h")}><b>{fmtH(verlauf.summe.netMin)}</b></td>
-                    <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{eur(verlauf.summe.grund)}</b></td>
-                    <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{verlauf.summe.zuschlagSum ? eur(verlauf.summe.zuschlagSum) : "–"}</b></td>
-                    <td className="r tnum" data-lbl={tt("Abw. bez.")}><b>{verlauf.summe.katBetrag ? eur(verlauf.summe.katBetrag) : "–"}</b></td>
+                    <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{summeZu(eur(verlauf.summe.grund))}</b></td>
+                    <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{verlauf.summe.zuschlagSum && !summeBlind ? eur(verlauf.summe.zuschlagSum) : summeZu("–")}</b></td>
+                    <td className="r tnum" data-lbl={tt("Abw. bez.")}><b>{verlauf.summe.katBetrag && !katBlind ? eur(verlauf.summe.katBetrag) : katBlind ? blindWort : "–"}</b></td>
                     {miVerlauf && <td className="r tnum" data-lbl={tt("Aufstockung 8 h")}><b>{eur(verlauf.summe.mindest || 0)}</b></td>}
-                    {azkVerlauf && <td className="r tnum" data-lbl={tt("AZK-Geld")}><b>{minus(eur(verlauf.summe.azkAuszahlung || 0))}</b></td>}{agVerlauf && <td className="r tnum" data-lbl={tt("Ausgleich Vormonat")}><b>{minus(eur(verlauf.summe.ausgleich || 0))}</b></td>}<td className="r tnum" data-lbl={tt("Brutto €")}><b>{eur(verlauf.summe.brutto)}</b></td>{vmaVerlauf && <td className="r tnum" data-lbl={tt("VMA")}><b>{eur(verlauf.summe.vma || 0)}</b></td>}
+                    {azkVerlauf && <td className="r tnum" data-lbl={tt("AZK-Geld")}><b>{minus(eur(verlauf.summe.azkAuszahlung || 0))}</b></td>}{agVerlauf && <td className="r tnum" data-lbl={tt("Ausgleich Vormonat")}><b>{minus(eur(verlauf.summe.ausgleich || 0))}</b></td>}<td className="r tnum" data-lbl={tt("Brutto €")}><b>{summeZu(eur(verlauf.summe.brutto))}</b></td>{vmaVerlauf && <td className="r tnum" data-lbl={tt("VMA")}><b>{eur(verlauf.summe.vma || 0)}</b></td>}
                     <td className="r tnum" data-lbl={tt("Abzüge")}><b>{verlauf.summe.abzuege ? abzugWort(verlauf.summe.abzuege) : "–"}</b></td>
-                    <td className={"r tnum" + (verlauf.summe.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
-                      <b>{minus(eur(verlauf.summe.auszahlung))}</b></td>
+                    <td className={"r tnum" + (verlauf.summe.auszahlung < 0 && !summeBlind ? " red" : "")} data-lbl={tt("Auszahlung €")}>
+                      <b>{summeZu(minus(eur(verlauf.summe.auszahlung)))}</b></td>
                     {periode === "woche" && <td />}
                   </tr>
                 </tbody>
               </table>
             </div>
-          )}
+          )}{verlauf.nachtragMonate && <div className="hint" role="note" data-testid="lohn-verlauf-nachtrag">{nachtragSatz(verlauf.nachtragMonate, tt)}</div>}
         </div>
       </section>
 
@@ -1914,10 +1918,10 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                       <td data-lbl={tt("Funktion")}>{e.funktion || "—"}</td>
                       {/* n°275 : même règle qu'au Lohn-Monat — la plage suit l'euro. */}
                       <td className="r mono" data-lbl={tt("Uhrzeit · Netto")}>{lohnZeitraum(e, e.L) || "—"} · {fmtH(e.L.netMin)}</td>
-                      <td className="r tnum" data-lbl={tt("Satz")}>{e.L.rate ? eur(e.L.rate) : "—"}</td>
-                      <td className="r tnum" data-lbl={tt("Grund")}>{eur(e.L.grund)}</td>
+                      <td className="r tnum" data-lbl={tt("Satz")}>{e.L.rate ? eur(e.L.rate) : satzWeg ? geldWort : tt("kein Satz")}</td>
+                      <td className="r tnum" data-lbl={tt("Grund")}>{e.L.rate ? eur(e.L.grund) : satzWeg ? geldWort : tt("kein Satz")}</td>
                       <td className="r fns" data-lbl={tt("Zuschläge")}>{(e.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
-                      <td className="r tnum b" data-lbl={tt("Gesamt")}>{eur(einsatzAnzeigeTotal(e.L))}</td>
+                      <td className="r tnum b" data-lbl={tt("Gesamt")}>{!e.L.rate && !(+einsatzAnzeigeTotal(e.L)) ? blindWort : eur(einsatzAnzeigeTotal(e.L))}</td>
                     </tr>
                   ))}
                   {/* 04.11.2026 · AUD-D16-G5-003 — le plancher de 8 h du mois, sur sa propre ligne : sans elle, « Gesamt » des Einsätze (348,00 €) ne disait pas le Brutto (371,20 €). Même moteur que la paie (`mindestJeTag`). */}
@@ -2365,7 +2369,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               </label>
             </div>
             <div className="hint" style={{ marginTop: 4 }}>{tt("Beispiel: Grundlohn 18 €/Std., in den 13 Wochen davor viele Nachtschichten — Durchschnitt 21 €/Std. Standard: 8 × 18 € = 144 € pro Urlaubstag. Durchschnitt: 8 × 21 € = 168 € pro Urlaubstag. Die Zahl der Urlaubstage auf dem Urlaubskonto ändert sich dadurch nicht.")}</div>
-          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} /><VmaAussendienstFeld sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
+          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} /><VmaAussendienstFeld sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} /><ArbeitgeberAnteilFeld sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
         </div>
       </section>
 

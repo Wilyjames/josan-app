@@ -244,13 +244,16 @@ export const azkEntscheidUebersicht = (q) => zeilenLauf(() => durchziehen(azkEnt
     if (!a.folgemonat) continue;
     const geld = (x) => (x && x.auszahlung && x.auszahlung.art === "folgemonat" ? x.auszahlung : { betrag: 0, aufbauEuro: 0, abbauEuro: 0, vormonatEuro: 0 });
     const ga = geld(a), gb = geld(b);
+    const verfuegbar = R2(Math.min(a.entscheid ? a.entscheid.vormonatAufbau.verfuegbar : 0, Math.max(0, (+a.vormonat || 0) + (+a.korrektur || 0))));   // was noch im Konto liegt
+    // Z4 24.12. (Abnahme Jahreswechsel) : wer am Vormonatsende ging, hat sein Konto mit dem letzten Lohn bekommen ; im Folgemonat stand trotzdem « verfügbar 16 h » mit einer Wahl, die nichts tut.
+    if (!verfuegbar && !(a.aufbau > 0) && !hatEntscheid && !entFolge.verlauf.length && /^\d{4}-\d{2}-\d{2}/.test(String(ma.austritt || "")) && String(ma.austritt).slice(0, 7) < monat) continue;
     const imKontoFolge = azkImKontoGilt(sd, folgemonat, ma);   // LN-OPTIMIERUNG ① : ab 12.2026 « vortragen »
     const einbehalten = R2(a.einbehalten != null ? a.einbehalten : a.aufbau);
     out.push({ maId: ma.id, name: ma.name, grundlohn: +a.grundlohn || 0, soll: R2(a.soll), ist: R2(a.ist), nichtGefuehrt: !!a.nichtGefuehrt,
       saldoVor: R2((+a.vormonat || 0) + (+a.korrektur || 0)), neu: R2(a.neu), neuVorschlag: R2(b.neu),
-      aufbau: R2(a.aufbau), einbehalten, defizit: a.entscheid ? a.entscheid.abbau.defizit : 0,
+      aufbau: R2(a.aufbau), einbehalten, defizit: a.entscheid ? a.entscheid.abbau.defizit : 0, ...(a.entscheid && a.entscheid.abbau.wartet ? { abbauWartet: true } : {}),
       abbau: R2(a.abbau), abbauBezahlt: R2(a.abbauBezahlt), abbauVorschlag: R2(b.abbau), abbauBezahltVorschlag: R2(b.abbauBezahlt),
-      vormonatVerfuegbar: a.entscheid ? a.entscheid.vormonatAufbau.verfuegbar : 0, vormonatVorschlagH: a.entscheid ? a.entscheid.vormonatAufbau.vorschlag : 0, ausgezahlt: R2(a.ausgezahlt), ausgezahltVorschlag: R2(b.ausgezahlt),
+      vormonatVerfuegbar: verfuegbar, vormonatVorschlagH: a.entscheid ? a.entscheid.vormonatAufbau.vorschlag : 0, ausgezahlt: R2(a.ausgezahlt), ausgezahltVorschlag: R2(b.ausgezahlt),
       betrag: +ga.betrag || 0, betragVorschlag: +gb.betrag || 0, abbauEuro: +ga.abbauEuro || 0, vormonatEuro: +ga.vormonatEuro || 0, aufbauEuro: +ga.aufbauEuro || 0,
       entscheidAbbau: entHier.abbau, entscheidVormonat: entHier.vormonatAufbau,
       folgemonat, entscheidFolge: entFolge.vormonatAufbau, folgeVorschlag: imKontoFolge ? 0 : einbehalten,

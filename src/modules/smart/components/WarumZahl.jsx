@@ -5,5 +5,5 @@ import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
 /** `druckAuf` : le nombre vit ailleurs que juste à côté (une cellule de tableau) — l'explication prend alors sa propre ligne, toute la largeur. */
 export default function WarumZahl({ machen, titel = "", druckAuf = "" }) {
   if (!zwillingEinsAn()) return null;
-  return druckAuf ? <div className="hk-zeile" style={{ gridColumn: "1 / -1", flex: "1 1 100%" }}><Herkunft herkunft={machen()} titel={titel} druckAuf={druckAuf} /></div> : <Herkunft herkunft={machen()} titel={titel} />;
+  return druckAuf ? <div className="hk-zeile" style={{ gridColumn: "1 / -1", flex: "0 0 auto", width: "100%" }}><Herkunft herkunft={machen()} titel={titel} druckAuf={druckAuf} /></div> : <Herkunft herkunft={machen()} titel={titel} />;
 }

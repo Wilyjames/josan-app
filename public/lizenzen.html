@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de" translate="no" class="notranslate">
+<head>
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lizenzen · Josan Cockpit</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<style>
+  :root{
+    --grund:#0A1523; --karte:rgba(255,255,255,.045); --rand:rgba(255,255,255,.12);
+    --text:#D8DFE9; --matt:#93A0B0; --gold:#D4BC85; --weiss:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100svh; background:var(--grund); color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px; line-height:1.65;
+    background-image:
+      radial-gradient(circle at 30% 12%, rgba(185,154,86,.14), transparent 42%),
+      radial-gradient(circle at 78% 78%, rgba(49,89,138,.20), transparent 48%);
+    background-attachment:fixed;
+  }
+  .huelle{max-width:760px; margin:0 auto; padding:clamp(24px,5vw,56px) 20px 64px}
+  .kopf{text-align:center; margin-bottom:clamp(24px,4vw,40px)}
+  .marke{color:var(--gold); font-weight:800; letter-spacing:.18em; text-transform:uppercase; font-size:13px}
+  h1{color:var(--weiss); font-size:clamp(28px,6vw,40px); font-weight:800; margin:10px 0 6px}
+  .unter{color:var(--matt); font-size:15px; margin:0}
+  .karte{
+    background:var(--karte); border:1px solid var(--rand); border-radius:16px;
+    padding:clamp(20px,4vw,34px); margin-bottom:18px;
+  }
+  h2{color:var(--gold); font-size:15px; font-weight:800; letter-spacing:.06em;
+     text-transform:uppercase; margin:0 0 12px}
+  .karte p{margin:0 0 10px}
+  .karte p:last-child{margin-bottom:0}
+  .zeile{display:flex; flex-wrap:wrap; gap:4px 14px; margin:0 0 6px}
+  .etikett{color:var(--matt); min-width:150px; flex:0 0 auto}
+  .wert{color:var(--text); font-weight:600}
+  a{color:var(--gold); text-decoration:underline; text-underline-offset:3px}
+  a:hover{color:var(--weiss)}
+  .fuss{text-align:center; color:var(--matt); font-size:13px; margin-top:28px; line-height:1.8}
+  .zurueck{
+    display:inline-block; margin:18px 6px 0; padding:12px 22px; min-height:44px;
+    border:1px solid var(--rand); border-radius:12px; background:rgba(255,255,255,.05);
+    color:var(--text); font-weight:700; text-decoration:none;
+  }
+  .zurueck:hover{background:rgba(255,255,255,.10); color:var(--weiss)}
+  @media (max-width:520px){ .etikett{min-width:100%} }
+</style>
+</head>
+<body translate="no" class="notranslate">
+<main class="huelle">
+  <header class="kopf">
+    <div class="marke">Josan Cockpit</div>
+    <h1>Lizenzen</h1>
+    <p class="unter">Fremde Programme und Daten, die diese Anwendung ausliefert</p>
+  </header>
+
+  <section class="karte">
+    <h2>Sprache auf dem Gerät</h2>
+    <p>Wily hört und spricht auf dem Gerät. Kein Ton und kein Text verlässt dabei das Gerät.</p>
+  </section>
+
+  <section class="karte">
+    <h2>Die Stimme von Wily</h2>
+    <div class="zeile"><span class="etikett">Stimme</span><span class="wert">Piper „Thorsten“ – Daten von Thorsten Müller, CC0</span></div>
+    <div class="zeile"><span class="etikett">Rechenprogramm</span><span class="wert">ONNX Runtime Web – Microsoft, MIT-Lizenz</span></div>
+    <p><a href="/stimme/thorsten-de-1/LIZENZ.txt">Lizenztext lesen</a></p>
+  </section>
+
+  <section class="karte">
+    <h2>Text zu Lauten</h2>
+    <div class="zeile"><span class="etikett">Programm</span><span class="wert">eSpeak NG 1.0.2</span></div>
+    <div class="zeile"><span class="etikett">Lizenz</span><span class="wert">GNU General Public License, Version 3 oder später</span></div>
+    <p>eSpeak NG ist ein eigenes Programm. Es läuft unverändert und getrennt von der Anwendung; die Anwendung tauscht mit ihm nur Nachrichten aus.</p>
+    <p><a href="/stimme/espeak-ng-1.0.2/LIZENZ-GPL-3.0.txt">Lizenztext lesen</a> · <a href="/stimme/espeak-ng-1.0.2/QUELLE.txt">Wo der Quelltext liegt</a></p>
+  </section>
+
+  <section class="karte">
+    <h2>Spracherkennung</h2>
+    <div class="zeile"><span class="etikett">Programm und Modell</span><span class="wert">Vosk – Alpha Cephei, Apache-Lizenz 2.0</span></div>
+    <p><a href="/stimme/vosk-de-015-1/LIZENZ.txt">Lizenztext lesen</a></p>
+  </section>
+
+  <section class="karte">
+    <h2>Genaues Hören am Rechner</h2>
+    <div class="zeile"><span class="etikett">Modell</span><span class="wert">Whisper „small“ – OpenAI, MIT-Lizenz</span></div>
+    <div class="zeile"><span class="etikett">Programm</span><span class="wert">Transformers.js – Hugging Face, Apache-Lizenz 2.0</span></div>
+    <div class="zeile"><span class="etikett">Rechenprogramm</span><span class="wert">ONNX Runtime Web – Microsoft, MIT-Lizenz</span></div>
+    <p><a href="/stimme/whisper-small-1/LIZENZ.txt">Angaben lesen</a></p>
+  </section>
+
+  <section class="karte">
+    <h2>Übersicht</h2>
+    <p><a href="/stimme/LIZENZEN.txt">Alle Angaben in einer Textdatei</a></p>
+  </section>
+
+  <p class="fuss">
+    Stand: Dezember 2026<br>
+    <a class="zurueck" href="/">Zurück zur App</a>
+    <a class="zurueck" href="/impressum">Impressum</a>
+  </p>
+
+</main>
+</body>
+</html>

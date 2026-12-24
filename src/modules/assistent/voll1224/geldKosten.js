@@ -1,6 +1,6 @@
 // JOSAN HANDELN 12 (24.12.2026) — « Ordne die offenen Kosten zu. » : les propositions de l'écran Kosten-Zuordnung sont acceptées après le « Ja », par sa porte
 // (statistikRepository.zuordnungenEntscheiden). Un mois clos retient ses coûts : la porte le dit. Un coût sans chantier trouvé reste ouvert.
-import { txt, klein, orteIm, nein, RUECKNAHME, stand } from "../handelnBueroHilfe.js";
+import { txt, klein, nein, RUECKNAHME, stand, orteImSatz } from "../handelnBueroHilfe.js";
 import { euro, betragIm, kurz, wer } from "./geldHilfe.js";
 
 export const KOSTEN_TUER = Object.freeze({ ZUORDNEN: "kostenZuordnen" });
@@ -8,7 +8,7 @@ const NICHT = "Die Kosten sind nicht ganz gelesen. Es wird nichts zugeordnet.";
 const repo = async () => (await import("../../statistik/repository.js")).statistikRepository;
 async function kosten() {
   const { statistikDatenLaden } = await import("../../statistik/hooks.js"); const st = await statistikDatenLaden();
-  return st && Array.isArray(st.alleKosten) && !(st.ungelesen || []).length ? st : null;
+  return st && Array.isArray(st.alleKosten) && !Object.keys(st.ungelesen || {}).length ? st : null;
 }
 /** Ce que la source dit de ces coûts : un montant ou un chantier changé depuis la carte se voit. */
 const marke = (alle, ids) => JSON.stringify(alle.filter((k) => k && ids.some((id) => id === String(k.id) || id.startsWith(`${k.id}`))).map((k) => [String(k.id), k.betrag ?? null, k.baustelle ?? null, k.zielAnr ?? null, k.datum ?? null]).sort((a, b) => a[0].localeCompare(b[0])));
@@ -19,7 +19,7 @@ async function kostenLesen(o) {
   const eins = allEinsaetze(data); const baustellen = [...new Set(eins.map((e) => `${txt(e.baustelle)}|${txt(e.anr)}`))].map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; }).filter((b) => b.baustelle && b.baustelle !== "—");
   const alle = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, eins), decisions: st.zuordnungen, einstellungen: st.einstellungen, baustellen }).filter((x) => x.status === "vorschlag" && !x.nichtUmlegen);
   if (!alle.length) return { halt: "Es gibt keine offenen Kosten. Alles ist zugeordnet." };
-  const ort = orteIm(o.welt).find((x) => klein(o.satz).includes(klein(x))) || null; const fremd = /\b(?:für|von|auf|der\s+baustelle)\s+(\p{Lu}[\p{L}\d-]+)/u.exec(o.satz); if (!ort && fremd && !/^(?:Baustellen?|Kosten|Alle|Heute)$/u.test(fremd[1])) return { halt: `Wily findet „${fremd[1]}“ nicht auf den Baustellen. Schreib den Namen bitte so wie im Plan.` };
+  const ort = orteImSatz(o.satz, o.welt)[0] || null; const fremd = /\b(?:für|von|auf|der\s+baustelle)\s+(\p{Lu}[\p{L}\d-]+)/u.exec(o.satz); if (!ort && fremd && !/^(?:Baustellen?|Kosten|Alle|Heute)$/u.test(fremd[1])) return { halt: `Wily findet „${fremd[1]}“ nicht auf den Baustellen. Schreib den Namen bitte so wie im Plan.` };
   const betrag = betragIm(o.satz); if (Number.isNaN(betrag)) return { halt: "Bitte nur einen Betrag nennen." };
   const gewollt = alle.filter((x) => (!ort || klein(x.zielBaustelle) === klein(ort)) && (betrag == null || Number(x.betrag) === betrag)); const frage = (x) => !!(x.vorschlag && x.vorschlag.offen); const l = gewollt.filter((x) => !frage(x)); const ohne = gewollt.filter(frage);
   const je = new Map(); for (const x of l) { const n = x.zielBaustelle || "auf alle Baustellen verteilt"; const y = je.get(n) || { n: 0, s: 0 }; y.n += 1; y.s += Number(x.betrag) || 0; je.set(n, y); }

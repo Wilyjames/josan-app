@@ -38,3 +38,21 @@
 @media screen and (min-width: 621px) and (max-width: 1439px) {
   .lohn-tbl :is(tr.lm-row, thead tr) > :last-child { position: sticky; right: 0; z-index: 1; background: var(--flaeche); box-shadow: -1px 0 0 var(--linie); }
 }
+/* 24.12.2026 : Kopf des Mitarbeiter-Verlaufs. Die Auswahl der Person nahm die ganze Breite, die Knöpfe fielen in eine
+   zweite Zeile und klebten am Rand der Karte. Am Rechner steht alles in einer Zeile. */
+@media (min-width: 900px) {
+  .rf-lohn-auto .sec-h > .sec-act.kf-lt-akt { padding-block: 10px; align-items: center; justify-content: flex-end; }
+  .rf-lohn-auto .sec-h > .sec-act.kf-lt-akt > .jw.inp { flex: 0 1 260px; width: 260px; }
+  .rf-lohn-auto .sec-h > .sec-act.kf-lt-akt > .hint { margin: 0; }
+}
+/* Z4 (24.12.2026) : mit einem Ausgleich hat der Verlauf zwölf Spalten, « Auszahlung » war am rechten Rand abgeschnitten. Sein Kopf bricht um,
+   die erste Spalte nimmt nur, was sie braucht ; auf schmaleren Rechnern bleibt « Auszahlung » stehen. */
+@media screen and (min-width: 621px) {
+  .shell .rf-lohn-auto .tbl.tbl-karten.lohn-tbl.verlauf-eng thead th { vertical-align: bottom; }
+  .shell .rf-lohn-auto .tbl.tbl-karten.lohn-tbl.verlauf-eng thead th.verlauf-um { white-space: normal; }
+  .shell .rf-lohn-auto .tbl.tbl-karten.lohn-tbl.verlauf-eng tr > :first-child { min-width: 0; white-space: nowrap; }
+}
+@media screen and (min-width: 621px) and (max-width: 1439px) {
+  .shell .rf-lohn-auto .tbl.lohn-tbl.verlauf-eng tr > :last-child { position: sticky; right: 0; z-index: 1; background: var(--flaeche); box-shadow: -1px 0 0 var(--linie); }
+  .shell .rf-lohn-auto .tbl.lohn-tbl.verlauf-eng :is(thead tr, tr.st-sum) > :last-child { z-index: 4; background: var(--grund); }
+}

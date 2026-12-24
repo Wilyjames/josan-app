@@ -73,7 +73,8 @@ export const BEIFAHRER_GRUND = Object.freeze({
  *
  *  Banc : `modules/smart/__tests__/smart-band-warteschlange-kein-hier-nichts`.
  */
-export const BEIFAHRER_FILE_ANSICHTEN = Object.freeze(["entscheidungen", "lage"]);
+// JUMEAU-2 (24.12.2026, vu en production) : « Mein digitaler Zwilling » porte la liste lui aussi (« 18 warten auf ein Ja ») ; la bande y disait « Hier ist nichts zu entscheiden ».
+export const BEIFAHRER_FILE_ANSICHTEN = Object.freeze(["entscheidungen", "lage", "mein_zwilling"]);
 
 /** Cet écran porte-t-il déjà la liste — le Kompass de ce profil, ou la file
  *  unique ? Alors la bande se tait. `ziel` est ce que `kompassAnsicht` rend ;

@@ -80,7 +80,7 @@ export function echtesZiel(stand, { heute = "", L = null, kette = undefined } = 
       { id: "ziel", titel: "Angestrebt", wert: std(gefordert), gemessen: true, satz: `Heute bereit: ${std(bereit)}.${rest(bedingt, exponiert) ? ` Dazu ${rest(bedingt, exponiert)}.` : ""}` },
       kette === undefined ? NG_WOCHE : besteVergleichbareWoche(kette, { montag: l.von, angestrebtMinuten: gefordert }), NG_KUENFTIG,
       k ? { id: "stoerfall", titel: "Bei Störung · die Person mit den meisten Std. fällt aus", wert: std(stoer), gemessen: true,
-        satz: `Statt ${std(bereit)} bereit${bedingt || stoerBedingt ? `, unter Bedingungen ${std(stoerBedingt)} statt ${std(bedingt)}` : ""}; sie trägt ${std(k.minuten)} dieser Woche (angenommen, nichts geändert).${ihre}` }
+        satz: `${stoer === bereit && stoerBedingt === bedingt ? "Die Stunden bleiben gleich" : `Statt ${std(bereit)} bereit${bedingt || stoerBedingt ? `, unter Bedingungen ${std(stoerBedingt)} statt ${std(bedingt)}` : ""}`}; sie trägt ${std(k.minuten)} dieser Woche (angenommen, nichts geändert).${ihre}` }
         : { id: "stoerfall", titel: "Bei Störung", wert: null, gemessen: false, satz: "Niemand ist in dieser Woche eingeteilt: nicht gemessen." },
     ],
   };

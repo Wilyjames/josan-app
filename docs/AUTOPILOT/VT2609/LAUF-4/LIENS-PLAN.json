@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T16:17:56.345Z",
+ "erzeugtAm": "2026-12-24T20:06:07.507Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -32,14 +32,14 @@
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8135,
-  "gestesPorteurs": 6103,
+  "gestesPorteurs": 6102,
   "liensOuverts": 10261,
   "liensFermes": 1023,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 622,
   "chaines": 17,
-  "portesCiteesInconnues": 54,
+  "portesCiteesInconnues": 55,
   "lectures": 14208,
   "ancresIntrouvables": 212
  },
@@ -107057,21 +107057,6 @@
      ]
     },
     {
-     "id": "2026-12-02|master|lesung|kettenRepository.liste#kontrolle",
-     "tor": "kettenRepository.liste",
-     "akteur": "master",
-     "relit": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:ketten",
-      "lien:kettenRepository.abbrechen>kv:state:ketten",
-      "lien:kettenRepository.freigeben>kv:state:ketten",
-      "lien:kettenRepository.schrittAusfuehren>kv:state:ketten",
-      "lien:kettenRepository.schrittWiederholen>kv:state:ketten",
-      "lien:kettenRepository.schrittZurueckziehen>kv:state:ketten",
-      "lien:kettenRepository.starten>kv:state:ketten",
-      "lien:kettenRepository.vorbereiten>kv:state:ketten"
-     ]
-    },
-    {
      "id": "2026-12-02|master|lesung|klaerungRepository.liste#kontrolle",
      "tor": "klaerungRepository.liste",
      "akteur": "master",
@@ -201934,6 +201919,13 @@
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
+  "kettenRepository.liste": {
+   "gestes": [
+    "2026-12-02|master|lesung|kettenRepository.liste#kontrolle"
+   ],
+   "gestesCompte": 1,
+   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+  },
   "konto.passwortAendern": {
    "gestes": [
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-passwort#v3"
@@ -202065,7 +202057,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2081"
+    "src/modules/lohn/components/LohnBereich.jsx:2085"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -202098,7 +202090,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2011"
+    "src/modules/lohn/components/LohnBereich.jsx:2015"
    ],
    "parCeQuElleAppelle": [
     "PAUSE_DEF",
@@ -202136,7 +202128,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1996"
+    "src/modules/lohn/components/LohnBereich.jsx:2000"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",

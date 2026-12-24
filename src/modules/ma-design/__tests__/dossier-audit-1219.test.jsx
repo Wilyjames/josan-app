@@ -243,7 +243,7 @@ const FREMDE_ZEILEN = [...MA1_HEUTE_ZEILEN,
 ];
 
 // WILY-1224 (ordre du Chef, 24.12.) : un texte porte le nouveau nom (l'autre est nommé dans _gewollt.js) ; liste fermée, tout le reste se compare comme avant.
-const vorWily = (q) => q.replace('tt("Wily denkt mit:")', () => 'tt("Wily denkt mit:")');
+const vorWily = (q) => q.replace('tt("Wily denkt mit:")', () => 'tt("Josan denkt mit:")');
 describe("④ AUS à l'octet · forme des fichiers touchés", () => {
   it("même nombre de lignes qu'à la base prod (calculée) ; chaque ligne changée porte la clé", () => {
     let alt;

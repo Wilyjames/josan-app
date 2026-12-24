@@ -25,7 +25,7 @@ const liste = (v) => (Array.isArray(v) ? v : []);
 // Valeurs par défaut (rendu sans props, p. ex. banc audit-schirm-rendu) : les textes d'hier, jamais « undefined ».
 const TITEL_STD = "Mein digitaler Zwilling";
 const SATZ_STD = "Was heute über deine Funktionen bei dir liegt.";
-const LEER_STD = "Dir ist heute keine Funktion zugeordnet. Sobald du eine Funktion hältst oder vertrittst, erscheint hier, was bei dir liegt.";
+const LEER_STD = "Dir ist heute keine Funktion zugeordnet. Sobald du eine Funktion hältst oder vertrittst, stehen hier ihre Schritte. Deine übrigen Aufgaben zeigt die Lage unter „Bei dir“.";
 const nichts = () => {};
 
 const WURZEL = { className: "tb-modul tb-mz tb-mzp", "data-design": "ja", "data-anker": "mein-zwilling", "data-premium": "ja" };
@@ -123,9 +123,9 @@ export default function MeinZwillingPremium({ daten: datenProp = null, heute = "
     return (
       <div {...WURZEL} data-leer="ja">
         {kopf}
-        <section className="tb-mzp-ruhe" data-anker="mein-zwilling.leer" aria-label={tt("Heute nichts für dich")}>
+        <section className="tb-mzp-ruhe" data-anker="mein-zwilling.leer" aria-label={tt("Heute keine Funktion")}>
           <span className="tb-mzp-ikon"><StartIcon name="kreishaken" groesse={28} /></span>
-          <div className="tb-mzp-ruhe-text"><h3>{tt("Heute nichts für dich")}</h3><p>{tt(leerText)}</p></div>
+          <div className="tb-mzp-ruhe-text"><h3>{tt("Heute keine Funktion")}</h3><p>{tt(leerText)}</p></div>
         </section>
         {extra}
       </div>

@@ -10,6 +10,7 @@ describe("Lohn, vierte Salve", () => {
     ["Wer hat im November Sonntagszuschlag bekommen?", "lohn-f21", "Niemand hat Sonntagszuschlag bekommen"], ["Wer hat im November Sonntagsarbeit gemacht?", "lohn-f22", "November 2026"],
     ["Wie viel Urlaubsgeld bekommt Max Muster?", "koo-f7", "Ein eigenes Urlaubsgeld führt die App nicht"], ["Wer hat seine Lohnabrechnung noch nicht gelesen?", "koo-f7", "Ob jemand seine Lohnabrechnung gelesen hat"],
     ["Was ist der Unterschied zwischen Brutto und Auszahlung?", "koo-f7", "Brutto ist Grundlohn, Zuschläge, bezahlte Abwesenheit und Aufstockung"],
+    ["Wer ist im November freigegeben?", "lohn-f16", "ist der Lohn freigegeben"], ["Wer ist noch nicht freigegeben?", "lohn-f16", ""],
     ["Wie rechnet der Lohn die Pause?", "koo-f7", "Der Lohn zählt die Stunden ohne Pause"], ["Welche Stundensätze haben sich geändert?", "koo-f7", "Eine Liste der geänderten Stundensätze"],
   ]);
   it("die Zuschläge einer Person nennen jede Art mit Stunden und Betrag ; nie ein Satz je Stunde", () => {

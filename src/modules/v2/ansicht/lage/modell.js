@@ -21,7 +21,7 @@ export const MODI = Object.freeze([
   { key: "simulation", text: "Simulation" },
 ]);
 export const GRUPPEN = Object.freeze([
-  { key: "blockiert", zustand: "nicht_moeglich", text: "blockiert" },
+  { key: "blockiert", zustand: "nicht_moeglich", text: "nicht möglich" },
   { key: "fragil", zustand: "zu_bestaetigen", text: "fragil" },
   { key: "bereit", zustand: "bereit", text: "bereit" },
 ]);

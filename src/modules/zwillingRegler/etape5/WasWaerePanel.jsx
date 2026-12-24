@@ -34,7 +34,9 @@ const ECHT = Object.freeze({
     const { conceptPlanHolen, conceptPlanCache } = await import("../conceptReste/laden.js");
     const c = conceptPlanCache();
     const d = c && Array.isArray(c.weeks) ? c : await conceptPlanHolen(heute);
-    return d && Array.isArray(d.weeks) ? d.weeks : null;
+    if (!d || !Array.isArray(d.weeks)) return null;
+    // S5 24.12 : krank ou en congé accordé = pas « bestätigt », comme dans la Lage (397,5 ici, 375 là-bas pour la même semaine) ; lecture tombée : la semaine telle quelle
+    try { const [m, { sGet }] = await Promise.all([import("../../abwesenheit/ketteAbwesend1224.js"), import("../../../lib/storage.js")]); return m.wochenMitAbwesenden(d.weeks, await m.abwesendeLesen(sGet)); } catch { return d.weeks; }
   },
   async netz() {
     const [{ ablaufRepository, ablaufGesten }, { tagesberichtRepository, istFehler }] = await Promise.all([import("../../tagesbericht/ablaufRepository.js"), import("../../tagesbericht/repository.js")]);
@@ -63,7 +65,7 @@ const CSS = `
 .zww-seg button:focus-visible,.zww-chip:focus-visible,.zww-pas button:focus-visible,.zww-los:focus-visible,.zww-link:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .zww-satz{margin:0;max-width:72ch;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-body)}
 .zww-koerper{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 32px;align-items:start;min-width:0}
-@media(min-width:1100px){.zww-koerper{grid-template-columns:minmax(16rem,24rem) minmax(0,40rem);justify-content:start}}
+@media(min-width:1100px){.zww-koerper{grid-template-columns:minmax(16rem,24rem) minmax(0,40rem);justify-content:start}}@container (max-width:760px){.zww-koerper{grid-template-columns:minmax(0,1fr)}}
 .zww-eingaben{display:flex;flex-direction:column;gap:12px;min-width:0}
 .zww-felder{display:flex;flex-direction:column;gap:12px;min-width:0}
 .zww-feld{display:flex;flex-direction:column;gap:6px;min-width:0}

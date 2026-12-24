@@ -129,7 +129,7 @@ describe("D16 ③ ④ — le composant", () => {
     expect(html).toContain("Leistungsnachweise</span>");
     expect((html.match(/data-anker="assistent.zahl"/g) || []).length).toBe(3);
     expect(html).not.toMatch(/class="kpis/);
-    expect(html).toContain("grid-column:1 / -1");
+    expect(html).not.toContain("grid-");   // 24.12.2026 : les chiffres se lisent sur une ligne, sans tuile ni grille
     erhalten.onVorschlag(erhalten.eintrag, "V"); erhalten.onGeste(erhalten.eintrag, "G"); erhalten.onRelais(erhalten.eintrag, "R");
     expect(rufe.map((r) => r[1])).toEqual([e, e, e]);
     expect(rufe.map((r) => r[2])).toEqual(["V", "G", "R"]);
@@ -199,7 +199,7 @@ describe("D16 ⑥ — AssistentFrage.jsx et la feuille", () => {
   const SRC = readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8");
   it("aucune ligne ajoutée (951) ; la réponse passe par AntwortPremium, une seule fois", () => {
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(SRC.match(/<AntwortPremium Standard=\{Antwort\} eintrag=\{x\}/g)).toHaveLength(1);
+    expect(SRC.match(/<AntwortPremium Standard=\{Antwort\} eintrag=\{zeigen\(x\)\}/g)).toHaveLength(1);
     expect(SRC.match(/<Antwort /g) || []).toHaveLength(0);
     expect(SRC).toMatch(/from "\.\.\/\.\.\/\.\.\/lib\/assistent\/lesart\.js"; import AntwortPremium from "\.\.\/antwortPremium\/AntwortPremium\.jsx";/);
   });

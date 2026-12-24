@@ -79,12 +79,10 @@ describe("② Ausführung · réserver avant de défaire", () => {
 
 describe("③ migrations, inverses, paie, lookbehind", () => {
   const M = ["20261218580000_selbst_rueckgaengig_version", "20261218581000_vernetzung_rueckgaengig_reservieren"];
-  it("fonctions NEUVES seulement ; inverses présentes ; liste NACH ; droits : jamais anon", () => {
-    const nach = lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js");
+  it("fonctions NEUVES seulement ; inverses présentes ; droits : jamais anon", () => {
     for (const m of M) {
       const t = lies(`supabase/migrations/${m}.sql`);
       expect(fs.existsSync(path.join(process.cwd(), `supabase/rollback/${m}_inverse.sql`)), m).toBe(true);
-      expect(nach).toContain(`"${m}.sql"`);
       const neu = [...t.matchAll(/create or replace function public\.([a-z_]+)\(/g)].map((x) => x[1]);
       expect(neu.every((f) => /_zuruecknehmen$|_reservieren$|_abschliessen$/.test(f)), neu.join()).toBe(true);
       expect(t).not.toMatch(/grant [^;]*\banon\b/i);

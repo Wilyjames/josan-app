@@ -36,6 +36,10 @@ export function signalForm(was) {
   return { art: art.length ? art : ["sonst"], an, ma };
 }
 
+/** Gestes qui ne valent que sous une clé livrée AUS et partagent leur pas avec celui d'hier : le fichier garde celui d'hier,
+ *  la lecture pose la variante clé AN (lesen/pupitre.js#kontingentPas, zwilling:kontingent_einmal_1223). */
+const NUR_MIT_SCHLUESSEL = new Set(["st.wochenkontingentAlle"]);
+
 export async function bauen() {
   const { createServer } = await import("vite");
   const server = await createServer({ root: RACINE, logLevel: "error", server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
@@ -57,7 +61,7 @@ export async function bauen() {
       for (const d of DOMAENEN) {
         G._bancGestenLeeren();
         W.DOMAENE[d].registrieren();
-        for (const g of G.gestenAlle()) m.set(`${g.ablauf}|${g.schritt}`, g);
+        for (const g of G.gestenAlle()) if (!NUR_MIT_SCHLUESSEL.has(g.id)) m.set(`${g.ablauf}|${g.schritt}`, g);
       }
       G._bancGestenLeeren();
       return m;

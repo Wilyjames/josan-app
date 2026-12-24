@@ -6,7 +6,7 @@ import { nkSichtbarFuer, nkStatus } from "../../../../audit/nichtkonformitaeten.
 import { istBuero } from "../../../../einsatzbereich.js";
 import { hatRecht } from "../../../../rechte.js";
 import { darfLohnGeld, verpflegungAntwort } from "./lohnGeld.js";
-import { satz, zahlWort, zeitraum, inZeit, istPerson, istOrt, datum, tagVon, monatWort, txt, liste, lebt, zahl, aktive, spanne, einmal, nichtGelesen } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, inZeit, istPerson, istOrt, datum, tagVon, monatWort, txt, liste, lebt, zahl, aktive, spanne, einmal, nichtGelesen, leerImFeld } from "../werkzeug.js";
 import { fzName, wagen } from "./fuhrpark.js";
 import { monatsKostenAntwort } from "./wirtschaft.js";
 import { meineNummern } from "./mitarbeiter.js"; import { kaestenVon } from "../../../../../modules/ln/rechnungWochen1223.js";
@@ -48,6 +48,13 @@ export const REST = {
       const A = x.q.psaAusgaben; if (!A.an) return { gemessen: false, recht: true, kopf: AUS_PSA, zeilen: [], ziel: PSA };
       const id = (v) => txt(v).replace(/^ma:/, ""), leute = new Map(x.leute.map((m) => [id(m.id), txt(m.name)])), name = (a) => leute.get(id(a.maId)) || "nicht mehr in den Stammdaten", z = x.f.zeit.genannt ? zeitraum(x.f) : null;
       const l = liste(A.liste).map((a) => ({ ...a, name: name(a) })).filter((a) => istPerson(x, a.name) && (!z || inZeit(a.tag, z))).sort((a, b) => b.tag.localeCompare(a.tag)), offen = l.filter((a) => a.offen).length, kopf = [x.f.person, z && z.wort].filter(Boolean).join(", ");
+      const suche = (/ohne artikel ([a-zäöüß-]+)/i.exec(x.f.text) || [])[1];
+      if (suche) {   // wer diesen Artikel noch nie bekommen hat : nur Leute für Baustellen
+        const w = suche.toLowerCase().replace(/(?:e?n|e)$/, ""), Was = suche.replace(/^./, (c) => c.toUpperCase()), hat = new Set(liste(A.liste).filter((a) => txt(a.was).toLowerCase().includes(w)).map((a) => id(a.maId)));
+        if (!hat.size) return leerImFeld(`${Was}: Es ist bei niemandem eine Ausgabe eingetragen.`, PSA);
+        const kein = aktive(x).filter((m) => !istBuero(m) && !hat.has(id(m.id))).sort((a, b) => txt(a.name).localeCompare(txt(b.name)));
+        return satz(kein.length ? `${Was}: Bei ${zahlWort(kein.length, "Person", "Personen")} ist keine Ausgabe eingetragen.` : `${Was}: Bei allen ist eine Ausgabe eingetragen.`, kein.map((m) => ({ text: txt(m.name), ziel: PSA })), { ziel: PSA, max: 30, grenze: `Was ohne die App ausgegeben wurde, steht hier nicht.${A.voll === false ? " Gelesen sind die letzten 1.000 Ausgaben." : ""}` });
+      }
       const teil = A.voll === false ? "Gelesen sind die letzten 1.000 Ausgaben." : "", wort = kopf ? `${kopf}: ` : "";
       if (!l.length) return satz(`${wort}Es ist keine Ausgabe von Schutzausrüstung eingetragen.`, [], { ziel: PSA, grenze: `Was ohne die App ausgegeben wurde, steht hier nicht.${teil ? ` ${teil}` : ""}` });
       return satz(`${wort}${zahlWort(l.length, "Ausgabe", "Ausgaben")} von Schutzausrüstung${offen ? `, bei ${offen} fehlt die Unterschrift` : ", alle unterschrieben"}.`, l.map((a) => ({ text: `${x.f.person ? "" : `${a.name}: `}${a.was}, ${datum(a.tag)}${a.offen ? ", noch nicht unterschrieben" : ""}`, ziel: PSA })), { ziel: PSA, ...(teil ? { grenze: teil } : {}) });

@@ -18,9 +18,15 @@ describe("Im Plan aufgefallen", () => {
   });
   it("ce que « Zu tun » dit déjà ne revient pas : Posten offen, Nachweis refusé par la porte", () => {
     const nur = satz(PLAN_REGEL.UNVOLLSTAENDIG, PLAN_TEXT.unvollstaendig, 0, 1, { fehlt: ["name_zur_funktion", "soll"], tage: [1] }), mehr = { ...nur, id: "x", fehlt: ["name_zur_funktion", "uhrzeit"], tage: [1, 2] };
-    expect(lies({ saetze: [nur] })).toEqual([]); expect(lies({ saetze: [mehr] })[0]).toMatchObject({ wo: "Hanau", tage: "Di und Mi", zusatz: "Es fehlt: Uhrzeit" });
+    expect(lies({ saetze: [nur] })).toEqual([]); expect(lies({ saetze: [mehr] })[0]).toMatchObject({ wo: "Hanau", tage: "Di und Mi", zusatz: "Uhrzeit fehlt", schichten: 2 });
     const n = satz(PLAN_REGEL.NACHWEIS, PLAN_TEXT.nachweis, 0, 2, { person: "Muster A", objekte: ["Ausweis"] }), tuer = { art: "tuer", name: "Muster A", bi: 0, d: 2, gruende: [{ code: "dokument" }] };
     expect(lies({ saetze: [n] })[0].zusatz).toBe("Ausweis"); expect(lies({ saetze: [n], punkte: [tuer] })).toEqual([]);
+  });
+  it("trois Kästen du même lieu : UNE ligne, le nombre de Schichten et ce qui manque ; un manque de certains jours dit ses jours", () => {
+    const l = (bi, tage, fehltJeTag) => satz(PLAN_REGEL.UNVOLLSTAENDIG, PLAN_TEXT.unvollstaendig, bi, tage[0], { baustelle: "Ledermuseum", tage, fehlt: ["tp"], fehltJeTag });
+    const r = lies({ saetze: [l(0, [3, 4], { 3: ["tp"], 4: ["tp", "uhrzeit"] }), l(1, [5, 6], { 5: ["tp", "soll"], 6: ["tp"] }), satz(PLAN_REGEL.UNVOLLSTAENDIG, PLAN_TEXT.unvollstaendig, 1, 0, { baustelle: "Kaiserlei", tage: [0], fehlt: ["material"] })] });
+    expect(r.map((z) => [z.wo, z.schichten, z.tage, z.zusatz])).toEqual([["Kaiserlei", 1, "Mo", "Material fehlt"], ["Ledermuseum", 4, "Do bis So", "Treffpunkt, Uhrzeit (Fr) fehlen"]]);
+    expect(r[1].glieder).toHaveLength(2);
   });
   it("trajet sans place : la personne sans place, sa Baustelle, son jour ; une place libérée seule se tait", () => {
     const f = { id: "f1", baustelle: "Kandel", tag: "2026-08-05", stand: "platz_frei", weg: ["Muster B"], ohnePlatz: ["Muster C"], treffpunkt: "Bahnhof" };

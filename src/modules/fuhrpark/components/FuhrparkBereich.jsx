@@ -61,11 +61,11 @@ import {
   fahrzeugKaskadeUmfang, fahrzeugKaskadeText, befristetZugeordnet,
 } from "../logic.js"; import { tuevNeuEintragen } from "../tuevNeu.js"; import { FS_PFLEGE_REFUS } from "../logic.js"; import { hatRecht } from "../../../lib/rechte.js"; import { schalterAn } from "../../../data/backendFlag.js";   // A9 (T42)
 // Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
-import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effizienzAnzeige } from "../effizienz.js";
+import { mitGelesenem, useEffizienzQuellen } from "../effizienzQuellen.js"; import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effizienzAnzeige } from "../effizienz.js";
 // La capacité en places vit chez la Fahrgemeinschaft (sitze ou standard
 // par type) — on la LIT, on ne la recopie pas.
 import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
-import { useFuhrpark } from "../hooks.js"; import TeamFahrzeugeAnsicht from "./TeamFahrzeugeAnsicht.jsx";   // 13.11 (chef-39 …wam1) : l'écran fzteam voyage dans CE chunk — pas de fichier neuf (borne sw.js 140)
+import { useFuhrpark } from "../hooks.js"; import { papierkorbAn, KORB_SATZ } from "../papierkorb1224.js"; import Papierkorb1224 from "./Papierkorb1224.jsx"; import TeamFahrzeugeAnsicht from "./TeamFahrzeugeAnsicht.jsx";   // 13.11 (chef-39 …wam1) : l'écran fzteam voyage dans CE chunk — pas de fichier neuf (borne sw.js 140)
 import { darfFuhrparkSchreiben } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fzDeepLink } from "../../../lib/qr.js";
@@ -184,9 +184,9 @@ export function FahrzeugEffizienz({ e }) {
         <span className="fns mono">{e.summe} {tt("Punkte")}</span>
         {(e.punkte || []).map((pk, i) => <span key={i} className="fns">{ttSatz(pk.grund)}</span>)}
       </div>
-      {e.luecken.length > 0 &&
+      {(e.leer || []).length > 0 && <div className="fns" data-anker="fp.effizienz-leer">{tt("Diesen Monat nicht eingetragen")}: {e.leer.map((x) => tt(x)).join(", ")}</div>}{e.luecken.length > 0 &&
         <div className="fns" data-anker="fp.effizienz-luecken">
-          {tt("nicht gemessen")}: {e.luecken.map((x) => tt(x)).join(", ")}
+          {tt(e.laedt ? "wird gelesen" : "nicht gelesen")}: {e.luecken.map((x) => tt(x)).join(", ")}
         </div>}
     </div>
   );
@@ -434,7 +434,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   );
 }
 
-function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
+function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur, preisEurL = null }) { const ltE = useLeitstand({ enabled: true }), effQ = useEffizienzQuellen({ anfragen: ltE.anfragen, anfragenLaedt: ltE.laedt || !!ltE.leseFehler });   // N6 24.12 : km, Liter, Plätze, Stillstand — gelesen statt « nicht gemessen »
   const [form, setForm] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, mitarbeiter);
   const loeschen=async(f)=>{
     // Cascade : le véhicule emporte ses affectations, ses événements, ses coûts.
@@ -453,7 +453,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
     // 17.09 : la voiture emporte ses coûts, ses assurances et ses papiers.
     const antwortFz=await frage({titel:tt("Fahrzeug wirklich löschen?"),text:f.kennzeichen+(f.name?" · "+f.name:""),
       details:fahrzeugKaskadeText(umfang, tt)
-        +" "+tt("Es gibt keinen Papierkorb für Fahrzeuge.")+" "+tt("Dieser Schritt ist unwiderruflich."),
+        +" "+(papierkorbAn()?tt(KORB_SATZ):tt("Es gibt keinen Papierkorb für Fahrzeuge.")+" "+tt("Dieser Schritt ist unwiderruflich.")),
       gefahr:true,okLabel:tt("Ja, Fahrzeug löschen"),
       wort:tt("LÖSCHEN"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
     if(!antwortFz||!antwortFz.ok)return;
@@ -483,16 +483,16 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   // les chiffres de l ancien mois jusqu a ce qu une autre source bouge. Le mois
   // est calcule dehors (en heure de Berlin sous la clé : `monthKey` du module, gros-1 n°19) et compte dans les deps.
   const effizienzMonat = monthKey(new Date());
-  const effizienzDaten = useMemo(() => effizienzDatenJeFahrzeug({
+  const effizienzDaten = useMemo(() => mitGelesenem(effizienzDatenJeFahrzeug({
     fahrzeuge: fp.fahrzeuge, ereignisse: fp.ereignisse, kfzKosten: fp.kfzKosten,
-    zuordnungen: fp.zuordnungen, monat: effizienzMonat, heute: heuteIso() }), // AUD-D10-304 : jours observés
-  [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen, effizienzMonat]);
+    zuordnungen: fp.zuordnungen, monat: effizienzMonat, heute: heuteIso() }), { ...effQ, fahrzeuge: fp.fahrzeuge, preisEurL, monat: effizienzMonat, heute: heuteIso() }), // AUD-D10-304 : jours observés
+  [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen, effizienzMonat, effQ, preisEurL]);
   // Lot G du 455 (OPTIMIERUNG §4.1) : le SCORE de chaque véhicule, lu ici et
   // nulle part ailleurs auparavant. Ce que le Fuhrpark ne mesure pas (km,
   // consommation réelle, places occupées) est dit « nicht gemessen », jamais 0.
   const effizienz = useMemo(() => Object.fromEntries((fp.fahrzeuge || []).map((f) =>
-    [f.id, effizienzAnzeige(f, effizienzDaten[f.id], null, { sitzeFn: sitzplaetze })])),
-  [fp.fahrzeuge, effizienzDaten]); const verbundenWelt = useMemo(() => ({ jetzt: new Date().toISOString(), fahrzeuge: fp.fahrzeuge || null, fzZuordnungen: fp.zuordnungen || null, stammdaten: { mitarbeiter: mitarbeiter || [] }, fzEreignisse: fp.ereignisse || null, fzKosten: fp.kfzKosten || null }), [fp.fahrzeuge, fp.zuordnungen, fp.ereignisse, fp.kfzKosten, mitarbeiter]);   // PLAN SMART 12.11 · CH5 : ce que la liste a DÉJÀ lu, rien de plus (une clé absente = « nicht gelesen »)
+    [f.id, { ...effizienzAnzeige(f, effizienzDaten[f.id], null, { sitzeFn: sitzplaetze }), laedt: effQ.laedt }])),
+  [fp.fahrzeuge, effizienzDaten, effQ.laedt]); const verbundenWelt = useMemo(() => ({ jetzt: new Date().toISOString(), fahrzeuge: fp.fahrzeuge || null, fzZuordnungen: fp.zuordnungen || null, stammdaten: { mitarbeiter: mitarbeiter || [] }, fzEreignisse: fp.ereignisse || null, fzKosten: fp.kfzKosten || null }), [fp.fahrzeuge, fp.zuordnungen, fp.ereignisse, fp.kfzKosten, mitarbeiter]);   // PLAN SMART 12.11 · CH5 : ce que la liste a DÉJÀ lu, rien de plus (une clé absente = « nicht gelesen »)
   const unnoetig = useMemo(() => {
     // Le motif « … ohne gefahrene Kilometer » affirmerait une absence de
     // kilomètres que personne ici n'a relevée : il se tait tant que le parc
@@ -1132,7 +1132,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
     const a = await frage({
       titel: tt("Dokument wirklich aus dem Fahrzeugpostfach entfernen?"),
       text: `${d.titel || d.dateiName || tt("Dokument")} · ${f.kennzeichen}`,
-      details: tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")
+      details: papierkorbAn() ? tt(KORB_SATZ) : tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")
         + " " + tt("Dieser Schritt ist unwiderruflich."),
       gefahr: true, okLabel: tt("Ja, Dokument entfernen"),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
@@ -2034,7 +2034,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
       text:`${fz?.kennzeichen||v.kennzeichen||"—"} · ${v.versicherungsnummer||tt("ohne Nummer")}`
         +(summeV>0?" · "+euro(summeV):""),
       details:tt("Der Vertrag und seine Beiträge verschwinden aus der Fuhrpark-Auswertung.")
-        +" "+tt("Dieser Schritt ist unwiderruflich."),
+        +" "+(papierkorbAn()?tt(KORB_SATZ):tt("Dieser Schritt ist unwiderruflich.")),
       gefahr:true,okLabel:tt("Ja, Vertrag löschen"),
       eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},
     });
@@ -2105,7 +2105,7 @@ function KfzKostenTab({ fp, toast }) {
       text: `${tt(kfzKostenArtLabel(p.art))} · ${fz ? fz.kennzeichen : (p.kennzeichen || "—")}`
         + ` · ${euro(Number(p.betrag) || 0)}` + (p.datum ? " · " + tagLbl(p.datum) : ""),
       details: tt("Der Betrag zählt danach in keiner Kfz-Kosten-Summe mehr mit.")
-        + " " + tt("Dieser Schritt ist unwiderruflich."),
+        + " " + (papierkorbAn() ? tt(KORB_SATZ) : tt("Dieser Schritt ist unwiderruflich.")),
       gefahr: true, okLabel: tt("Ja, Kostenposition entfernen"),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
     });
@@ -2259,7 +2259,7 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
       versicherungSpeichern: (a) => fpRoh.versicherungSpeichern({ ...a, ...recht }),
       versicherungLoeschen: (a) => fpRoh.versicherungLoeschen(mitRecht(a, recht)),
       fahrzeugDokumentAnlegen: (a) => fpRoh.fahrzeugDokumentAnlegen({ ...a, ...recht }),
-      fahrzeugDokumentLoeschen: (a) => fpRoh.fahrzeugDokumentLoeschen(mitRecht(a, recht)),
+      fahrzeugDokumentLoeschen: (a) => fpRoh.fahrzeugDokumentLoeschen(mitRecht(a, recht)), wiederherstellen: (a) => fpRoh.wiederherstellen({ ...a, ...recht }),
       fahrzeugAnfrageErledigen: (a) => fpRoh.fahrzeugAnfrageErledigen({ ...a, ...recht }),
       // BUGS-947 S138-2 (16.10.2026) — ET LA ONZIEME. La porte
       // `panneStatusSetzen` demande le droit en parametre depuis le paquet
@@ -2330,9 +2330,9 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
     case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
     case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
     case "fzliste":
-    default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} />;
+    default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} preisEurL={+((data && data.stammdaten && data.stammdaten.preis) || 0) || null} />;
     }
-  })()}</>;
+  })()}<Papierkorb1224 view={view} fp={fp} akteur={akteur} toast={toast} nurLesen={nurLesen} /></>;
 
   const kopf = <FuhrparkSuche fp={fp} mitarbeiter={ma} view={view} dokArtLabel={dokArtLabel} />; if (!nurLesen || view === "fzfahrten") return <>{kopf}{inhalt}</>;   // audit 10.11 (écrans M3) : « Fahrten je Fahrzeug » n'écrit rien — ses filtres (période, date, recherche) restent vivants
   return (

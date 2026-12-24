@@ -35,7 +35,7 @@ const PROFILE = Object.keys(DISPO_ALLOW);
 
 describe("T45.5 · le menu ne change pas", () => {
   it("NAVG tel qu'à la base e27d61b295 (empreinte du bloc)", () => {
-    expect(createHash("md5").update(block.replace('["assistent","Wily",', () => '["assistent","Wily",')).digest("hex")   /* WILY-1224 (ordre du Chef, 24.12.) : seul ce mot a changé */).toBe("22e85e355cd146982eedb6e5f06938ac");
+    expect(createHash("md5").update(block.replace('["assistent","Wily",', () => '["assistent","Josan-Assistent",')).digest("hex")   /* WILY-1224 (ordre du Chef, 24.12.) : seul ce mot a changé */).toBe("22e85e355cd146982eedb6e5f06938ac");
   });
   it("la ligne NAV d'App.jsx ne lit pas la clé T45.5 (aucun menu ajouté ni retiré)", () => {
     const nav = APP.slice(APP.indexOf("const NAV=projektierungNav("), APP.indexOf("\n", APP.indexOf("const NAV=projektierungNav(")));

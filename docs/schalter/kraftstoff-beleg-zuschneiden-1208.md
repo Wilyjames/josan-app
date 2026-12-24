@@ -51,9 +51,17 @@ une Prüfung déjà faite.. »
 - **Status:** siehe `kraftstoff-lexoffice-status-frisch-1208.md` (mit diesem Schlüssel aktiv).
 - AUS: unverändert gestern, Byte für Byte.
 
+## 3. Durchgang (24.12.) — ohne Zuschnitt geht nichts mehr hinaus
+Wort des Chefs: « au préalable le ticket doit être rogné et il doit y avoir une vérification que le Beleg n'est pas déjà dans
+Lexoffice ; s'il n'y est pas, l'envoi doit se faire ». Der Schutz sitzt jetzt auch im Server (`lexoffice-tankbeleg`):
+- **Kein Original mehr:** fehlt `file:<id>-zuschnitt`, sendet die Edge nichts, ruft Lexoffice gar nicht erst an und meldet
+  `datei:nicht_zugeschnitten` („Beleg ist noch nicht zugeschnitten, nicht gesendet“); nach dem Zuschneiden kann der
+  Beleg neu freigegeben werden. (Der Satz oben „sonst das Original“ gilt nicht mehr.)
+- **Beide Prüfungen müssen an sein:** echtes Senden nur mit diesem Schlüssel UND `kraftstoff:lexoffice_schon_da_1208`;
+  sonst antwortet die Edge `wartet_auf_pruefung` und nimmt keine Zeile in Arbeit.
+- **Der Chef oder ein Mensch mit Recht klickt weiter selbst** auf „An Lexoffice freigeben“; nichts geht von allein.
+
 ## Grenzen
-- Der Schutz vor dem Senden sitzt im Client (Freigabe-Knopf). Eine Freigabe aus einem alten Client (vor dem Deploy) geht
-  mit dem Original; die Edge nimmt den Zuschnitt, sobald er existiert.
 - Bereits freigegebene Zeilen (`wartet`, `gesendet`) werden nicht erneut gesendet; ein späterer Zuschnitt ändert in
   Lexoffice nichts.
 - (2. Durchgang 08.12) Perspektivische Entzerrung nur im Modus „4 Ecken“ (Canvas, bilinear; Quelle auf 2400 px

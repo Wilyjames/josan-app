@@ -17,7 +17,7 @@
 //    de lien, de vue, de cible ou de porte vers un écran ou une donnée (`folgeAufgabeEntwurf`, liste fermée).
 //  Aucun nom de personne, aucun montant ici.
 // ============================================================
-import { ausfuehrungsSchluessel } from "../../lib/ketten/kette.js";
+import { ohneZusatz } from "../../lib/ablaufZusatz.js"; import { ausfuehrungsSchluessel } from "../../lib/ketten/kette.js";
 import { berlinTagPlus } from "../../lib/dates.js";
 import { feiertageRP, istWochenende } from "./logic.js";
 import { profilEmpfangAn, istAblaufProfil, LEITUNG_ROLLE } from "./profilEmpfang.js";   // PROFIL lot 1 (06.12) : clé netz:profil_empfang_1206 (AUS : rien ne change)
@@ -361,7 +361,7 @@ export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole
     deadline: werktagePlus(heute, fristWirkt("schritt", `${txt(modell.id)}#${Number(nr)}`, s.frist_werktage, { einheit: "werktage", ...fristOrt({ projekt: kette.kontext && kette.kontext.baustelle, profil: t ? t.profil : (rolle || s0.profil) }) })),   // Z1 (13.12) zwilling:fristen_wirken_1213 : la Frist réglée de l'étape (AUS ou absente : celle du modèle, à l'identique)   // Z1-HF4 l. 210 : portées projet / profil sous zwilling:fristen_portee_1213 (AUS : {} — l'appel d'hier)
     abhaengigVon: txt(vorgaengerId) || null,
     // un texte, jamais un lien (P5) : le nom de la chaîne et le numéro d'étape
-    beschreibung: `${txt(modell.name)} · ${nr}/${liste(kette.kontext.folge.schritte).length}${t ? ` · Teil ${Number(teil)}/${tt.length}` : ""}${beschreibungZusatz(kette, { funktion_id: s0.funktion_id, profil: t ? t.profil : (rolle || s0.profil) })}`,   // M3-P2 lot 2 (hier : sans « · Teil »)   // M3-AS (07.12) : « · Anlass: … · Wo? … » sous tagesbericht:ablauf_sicht_1207 (AUS : "")
+    beschreibung: `${ohneZusatz(txt(modell.name))} · ${nr}/${liste(kette.kontext.folge.schritte).length}${t ? ` · Teil ${Number(teil)}/${tt.length}` : ""}${beschreibungZusatz(kette, { funktion_id: s0.funktion_id, profil: t ? t.profil : (rolle || s0.profil) })}`,   // M3-P2 lot 2 (hier : sans « · Teil »)   // M3-AS (07.12) : « · Anlass: … · Wo? … » sous tagesbericht:ablauf_sicht_1207 (AUS : "")
   };
   return Object.fromEntries(FOLGE_AUFGABE_FELDER.map((k) => [k, entwurf[k]]));
 }

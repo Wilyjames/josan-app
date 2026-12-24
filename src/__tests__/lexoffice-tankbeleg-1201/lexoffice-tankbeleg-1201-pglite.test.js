@@ -87,7 +87,7 @@ const freigeben = (k, id, teil = null) => als(k, "select public.kraftstoff_lexof
 const anzahl = async () => Number((await eins("select count(*)::int n from public.kraftstoff_lexoffice_belege")).n);
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261224009000_lexoffice_nie_automatisch_1224.sql"] });   // 24.12 : wie lexoffice-streng-1208, hier werden Zustände direkt gesetzt
 }, 900_000);
 afterAll(async () => { await db?.close(); });
 
@@ -990,7 +990,7 @@ describe("lexoffice · (7) inverse", () => {
     expect(await ex(I4320)).toBe("55000");   // des valeurs modifiées existent
     expect(await ex(I43)).toBe("55000");   // la table porte la mémoire de ce qui est parti
     expect(I4833 && I4832, "les inverses des lots du 08.12 sont dans l'arbre").toBeTruthy();
-    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + lies("rollback", "20261214160100_geld_autopilot_lot2_inverse.sql") + " " + lies("rollback", "20261214160000_geld_autopilot_lexoffice_inverse.sql") + " " + I4833 + " " + I4832 + " " + I4350 + " " + I4340 + " " + I4330 + " " + I4320 + " " + I43 + " commit;")).toBe(null);
+    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + lies("rollback", "20261221950000_autonomie_ohne_deckel_1221_inverse.sql") + " " + lies("rollback", "20261214160100_geld_autopilot_lot2_inverse.sql") + " " + lies("rollback", "20261214160000_geld_autopilot_lexoffice_inverse.sql") + " " + I4833 + " " + I4832 + " " + I4350 + " " + I4340 + " " + I4330 + " " + I4320 + " " + I43 + " commit;")).toBe(null);
     expect((await eins("select to_regclass('public.kraftstoff_lexoffice_belege') r")).r).toBe(null);
     expect(await q("select tgname from pg_trigger where tgname = 'trg_96_kraftstoff_lexoffice'")).toEqual([]);
     await pruefen("nach-inverse");   // le miroir vit sans le déclencheur

@@ -14,7 +14,7 @@ const STILL = `
 @media (max-width:37.5em){.pwb[data-still]{width:auto;padding:.625rem .75rem}.pwb[data-still] .pwb-satz{display:block}.pwb[data-still] .pwb-kopf{flex-wrap:wrap}}
 `;
 
-export function PlanWirkungStill({ css, aktuell, geaendert, zurueck }) {
+export function PlanWirkungStill({ css, aktuell, geaendert, zurueck, mehr = null }) {
   return (
     <section className="pwb" data-still="" role="status" aria-live="polite" aria-label={tt("Wirkung dieser Änderung")} data-anker="plan-wirkung">
       <style>{css + STILL}</style>
@@ -25,6 +25,6 @@ export function PlanWirkungStill({ css, aktuell, geaendert, zurueck }) {
             title={geaendert ? tt("Die Zelle wurde inzwischen erneut geändert") : undefined} onClick={zurueck}>↶ {tt("Rückgängig")}</button>
           <button type="button" className="pwb-k" data-art="sek" data-anker="plan-wirkung.schliessen" onClick={planWirkungSchliessen}>{tt("Schließen")}</button>
         </div>
-      </div>
+      </div>{mehr}
     </section>);
 }

@@ -25,6 +25,8 @@ import { verlustNachtraeglichAn, verlustBaustellen, verlustLage, verlustEmpfaeng
   verlustText, VERLUST_TEXTE, verlustMaAn, offeneVerlustMaMeldungen, VERLUST_MA_TEXTE } from "../verlustNachtraeglich.js";
 import { verlustVerschuldetAn, verlustVerschuldetMelden } from "../verlustVerschuldet.js"; import { notificationsRepository } from "../../notifications/repository.js";   // M3 L2 vague 2 (C14) : la perte « verschuldet » → Verwaltung, sous material:verlust_verschuldet_1130 (AUS : ni case ni cloche)
 
+import VerlustLohnabzug from "./VerlustLohnabzug.jsx"; import { verlustLohnabzugAn, darfVorschlagen, vorschlagMitStorno } from "../verlustLohnabzug1224.js";   // A4 24.12 : Material schlägt den Abzug vor, der Lohn entscheidet (AUS : rien)
+
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "vl-" + Date.now().toString(36);
 
 /** Le bouton seul : rend null si l'interrupteur est éteint ou si le profil n'écrit pas le matériel. */
@@ -83,7 +85,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
         artikel, menge, baustelle: bs, traeger: clean(empfName), grund, gemeldetVon: akteur.name || "", glocke: notificationsRepository });
       const wort = (r.weg === "ausgabe" ? "✓ " + tt("Verlust gebucht — Bestand abgeschrieben") : "✓ " + tt("Verlust nachträglich gebucht — Bestand abgeschrieben"))
         + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "") + (verwaltung ? " · " + tt("Verwaltung informiert") : "");
-      if (toast) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }
+      if (toast && !(verlustLohnabzugAn() && darfVorschlagen(akteur.drole) && clean(empfName) && !vg.id)) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }   // mit Empfänger bleibt das Blatt offen : der Verlust steht darunter, « Lohnabzug vorschlagen » ist ein Tipp
       else { setErfolg(wort); setGrund(""); setFoto(null); setVerschuldet(false); }   // Lage n'a pas de toast : la feuille le dit elle-même
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }
     finally { laeuft.current = false; setBusy(false); }
@@ -92,7 +94,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
     const a = await frage({ titel: tt("Verlust stornieren"), text: `${v.artikel} · ${v.baustelle} · ${v.menge}`, gefahr: false,
       eingabe: { label: tt("Grund des Stornos (Pflicht)"), pflicht: true }, okLabel: tt("Stornieren") });
     if (!a || !a.ok || !clean(a.text)) return; const g = a.text;
-    try { await materialRepository.verlustNachtraeglichStornieren(v.id, akteur.name || "", g, { rolle: akteur.drole });
+    try { await materialRepository.verlustNachtraeglichStornieren(v.id, akteur.name || "", g, { rolle: akteur.drole }); await vorschlagMitStorno(v.id, { wer: akteur.name || "", rolle: akteur.drole });
       queryClient.invalidateQueries({ queryKey: ["material"] }); toast && toast("✓ " + tt("Verlust storniert — Bestand zurückgebucht")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -125,6 +127,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
           {meineVerluste.length > 0 && <div className="hint" data-anker="material-verlust-liste"><b>{tt("Zuletzt nachträglich gemeldet")}</b>
             {meineVerluste.map((v) => <div key={v.id}>{v.artikel} · {v.baustelle} · {v.menge} — {v.grund}
               <button type="button" className="linkbtn" data-anker="material-verlust-storno" onClick={() => stornieren(v)}>{tt("Stornieren")}</button></div>)}</div>}
+          <VerlustLohnabzug material={d} akteur={akteur} melden={(m, art) => (toast ? toast(m, art) : art === "err" ? setFehler(m) : setErfolg(m))} />
         </div>
       </div>
     </div>);

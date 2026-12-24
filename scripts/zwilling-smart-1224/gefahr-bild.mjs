@@ -9,11 +9,11 @@ const bank = await bankStarten({ karte: process.env.KARTE, an: AUS ? [] : ["zwil
 // NUR=1440-hell,390-hell : seulement ces images (le banc, à froid, lit les cas après le plan : les premières sessions sont incomplètes)
 const NUR = (process.env.NUR || "").split(",").filter(Boolean);
 // WARM=3 : trois sessions d'abord, sans image (la première lecture d'un banc neuf n'a pas encore les cas)
-for (let i = 0; i < +(process.env.WARM || 0); i++) { const s = await bank.sitzung({ drole: process.env.DROLE || "chefin", breite: 1440, hoehe: 900, planspiel: false }); await s.geh("/assistent"); await s.ruhig(15000, 900); const feld = s.page.locator('[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])').first(); await feld.fill(SATZ); await feld.press("Enter"); await s.page.waitForTimeout(25000); await s.zu(); }
+for (let i = 0; i < +(process.env.WARM || 0); i++) { const s = await bank.sitzung({ drole: process.env.DROLE || "chefin", breite: 1440, hoehe: 900, planspiel: false }); await s.geh("/plan"); await s.ruhig(15000, 900); await s.geh("/assistent"); await s.ruhig(15000, 900); const feld = s.page.locator('[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])').first(); await feld.fill(SATZ); await feld.press("Enter"); await s.page.waitForTimeout(25000); await s.zu(); }
 for (const [breite, dunkel] of [[1440, false], [390, false], [1440, true], [390, true]].filter(([b, d]) => !NUR.length || NUR.includes(`${b}-${d ? "dunkel" : "hell"}`))) {
   const s = await bank.sitzung({ drole: process.env.DROLE || "chefin", breite, hoehe: breite === 390 ? 844 : 900, planspiel: false, dunkel, skala: 2 });
   if (dunkel) await s.page.evaluate(() => { document.documentElement.setAttribute("data-theme", "dark"); });
-  await s.geh("/assistent"); await s.ruhig(15000, 900);
+  await s.geh("/plan"); await s.ruhig(15000, 900); await s.geh("/assistent"); await s.ruhig(15000, 900);
   const feld = s.page.locator('[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])').first();
   await feld.fill(SATZ); await feld.press("Enter");
   await s.page.waitForFunction(() => { const e = [...document.querySelectorAll(".ja-antwort")].pop(); return e && !/Ich schaue in den Zwilling|noch nicht gelesen|Fälle sind gerade nicht gelesen/.test(e.innerText) && e.innerText.trim().length > 20; }, null, { timeout: 90000 }).catch(() => {});

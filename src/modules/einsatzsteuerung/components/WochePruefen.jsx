@@ -26,9 +26,18 @@ export function WochePruefenErgebnis({ ergebnis }) {
   const e = ergebnis || null;
   if (!e) return null;
   if (!e.gelesen) return <p className="jd-leer" data-anker="zwilling.woche.nicht-gelesen">{tt(WOCHE_PRUEFEN_TEXT.NICHT_GELESEN)}</p>;
-  if (!e.zeilen.length) return <p className="jd-leer" data-anker="zwilling.woche.leer">{tt(WOCHE_PRUEFEN_TEXT.KEINE_OFFENEN)}</p>;
+  // 24.12 : une Schicht sans personne et sans fonction — jamais « kein Posten offen » à côté d'elle
+  const ohne = Array.isArray(e.ohneFunktion) ? e.ohneFunktion : [];
+  const ohneTeil = ohne.length ? (
+    <div data-anker="zwilling.woche.ohne-funktion">
+      <p className="kf-item-g"><b>{ohne.length}</b> {tt(ohne.length === 1 ? "Schicht ohne Person und ohne Funktion" : "Schichten ohne Person und ohne Funktion")}</p>
+      <ul className="jd-liste">{ohne.map((s) => (
+        <li key={`${s.block}-${s.iso}`} className="kf-item" data-status="luecke"><div className="kf-item-h"><b className="kf-item-t">{s.baustelle || "—"} · {anzeigeTag(s.iso)}{s.uhrzeit ? ` · ${s.uhrzeit}` : ""}</b></div>
+          <p className="kf-item-g">{tt(WOCHE_PRUEFEN_TEXT.OHNE_FUNKTION)}</p></li>))}</ul>
+    </div>) : null;
+  if (!e.zeilen.length) return ohneTeil || <p className="jd-leer" data-anker="zwilling.woche.leer">{tt(WOCHE_PRUEFEN_TEXT.KEINE_OFFENEN)}</p>;
   return libellDazu((
-    <div data-anker="zwilling.woche.ergebnis">
+    <div data-anker="zwilling.woche.ergebnis">{ohneTeil}
       <p className="kf-item-g" data-anker="zwilling.woche.summe">
         <b>{e.posten}</b> {tt(e.posten === 1 ? "Posten offen" : "Posten offen")} · <b>{e.luecken}</b> {tt(e.luecken === 1 ? "Lücke" : "Lücken")}{e.fehlen != null ? <> · <b>{e.fehlen}</b> {tt(e.fehlen === 1 ? "Posten fehlt" : "Posten fehlen")}</> : null}
       </p>

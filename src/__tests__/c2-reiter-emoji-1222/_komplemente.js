@@ -7,6 +7,7 @@
 //  en CE nombre, sont retirés ; tout autre écart reste ROUGE. Un appel en plus, en moins, déplacé ou un emoji changé → l'aide
 //  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
 // ============================================================
+import { ohneAbsageApp } from "../alarm-wahr-personen-1224/_absageApp.js";
 import { MA_TELEFON_APP } from "../ma-telefon-1223/_komplementeApp.js"; import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
 import { ohneLohnBand } from "../zwilling-lohn-1223/_komplemente.js"; import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js";
 const IMP = (rel) => ` import { reiterEmoji } from "${rel}/ohneEmoji1222.js";`;
@@ -152,11 +153,18 @@ const ohneMenueZeile = (t, pfad) => {
   return MENUE_ZEILE_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 };
 /** Z2 (24.12.2026) — die Lage liest zu jeder offenen Kette auch, worauf sie wartet (lib/ketten/bedingungenLesen1224.js) : ein Wort in einer Zeile, einmal oder gar nicht. */
-export const KETTEN_APP = Object.freeze([Object.freeze(["kettenRepository.listeMitBedingungen()});", "kettenRepository.liste()});"])]);
+export const KETTEN_APP = Object.freeze([Object.freeze(["kettenRepository.listeMitBedingungen()});", "kettenRepository.liste()});"]),
+  // 24.12., Punkt 15 : « ⛔ 111 Schichten unvollständig » sagt jetzt, was fehlt (vier vorhandene Zeilen, keine neue)
+  Object.freeze([" import { lueckenJeWort, lueckenSatz } from \"../modules/einsatzsteuerung/karteGruende1223.js\";", ""]),
+  Object.freeze([",wasFehlt=unvollstaendig?lueckenJeWort(week,span):[];", ";"]),
+  Object.freeze(["title={(nurLuecken?tt(\"Alle Schichten zeigen\"):tt(\"Nur unvollständige Schichten zeigen\"))+\" — \"+lueckenSatz(wasFehlt,tt)}", "title={nurLuecken?tt(\"Alle Schichten zeigen\"):tt(\"Nur unvollständige Schichten zeigen\")}"]),
+  Object.freeze([": {lueckenSatz(wasFehlt,tt,2)}</button>", "</button>"]),
+  // JUMEAU-2 (24.12, 4095164429) : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte
+  Object.freeze(["if(v===\"plan\"&&ziel&&ziel.regel===\"rechnung_fehlt\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(ziel.tag||\"\")){const zi=weekIndexForDate(data,new Date(ziel.tag+\"T12:00:00\"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */", ""])]);
 const ohneKetten = (t, pfad) => {
   if (!norm(pfad).endsWith("src/legacy/App.jsx")) return String(t);
-  if (String(t).split(KETTEN_APP[0][0]).length > 2) throw new Error(`${pfad} : complément inconnu de fehlalarme-1224`);
-  return String(t).replace(KETTEN_APP[0][0], () => KETTEN_APP[0][1]);
+  if (KETTEN_APP.some(([neu]) => String(t).split(neu).length > 2)) throw new Error(`${pfad} : complément inconnu de fehlalarme-1224`);
+  return KETTEN_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(t));
 };
 // M2 · 23.12.2026 (C4-ABNAHME-3) — DEUX compléments de App.jsx : le radar « nicht planbar » se recompte quand la réponse médicale du
 // serveur arrive (avant, il gardait « tout le monde »). Les deux, chacun UNE fois, ou aucun ; sinon lève.
@@ -209,8 +217,11 @@ export const PERSONEN_APP = Object.freeze([
   ["data.stammdaten,data.weeks,personenLage()],", "data.stammdaten,data.weeks],"],
   ["tagVon(e)<=bis&&geplanteSchicht(e)", "tagVon(e)<=bis&&clean(e.status)!==\"Storniert\""],
   [" onMonat={(m)=>go(allow.includes(\"lohnauto\")?\"lohnauto\":\"monat\",{tab:\"monat\",monat:m})}", ""],   // Krank und Schicht im geschlossenen Monat : der Weg zum Monatsabschluss
+  ["(r.name?`${r.name} (${tt(\"selbst gemeldet\")})`:tt(\"vom Mitarbeiter gemeldet\")", "tt(\"nicht gemessen\""],   // N6 (24.12.2026, « nicht gelesen ») : die Quelle der Ist-Zeit nennt sich
+  ["const fuelSelbst=useRef(\"\");useEffect(()=>{const k=fuelMissing.map(w=>w.tag).join(\"|\");if(!k||fuelSelbst.current===k||busyFuel||!setFuelwk||!darfSchreiben(\"kraftstoff\",drole||\"\",(sd&&sd.schreibrechte)||null))return undefined;return imLeerlauf(()=>{fuelSelbst.current=k;computeFuel();},1500);},[fuelMissing,busyFuel]);   /* N6 24.12 : die fehlenden Wochen rechnet der Schirm selbst, einmal je Stand ; ohne Schreibrecht Kraftstoff bleibt der Hinweis */", ""],   // N6 (24.12.2026, « nicht gelesen ») : fehlende Kraftstoff-Wochen rechnen sich selbst
 ].map((p) => Object.freeze(p)));
-const ohnePersonen = (t, pfad) => {
+const ohnePersonen = (roh, pfad) => {
+  const t = ohneAbsageApp(roh);
   const n = PERSONEN_APP.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de alarm-wahr-personen-1224 (${n.join(", ")})`);

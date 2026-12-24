@@ -9,6 +9,12 @@
 //     Une pièce jointe, une remarque ou un montant différent : les deux restent, rien ne se perd.
 //   · une Zusage : par Schicht, au contenu (`v`), jamais à l'index. Même réponse des deux côtés : celle du serveur reste. Deux réponses de la
 //     personne elle-même (quelle « app ») : la plus récente vaut, l'autre est tracée. Tout doute : null, la file garde sa règle d'hier.
+//   · une Ist-Zeit et une Anwesenheit (state:ist, state:anwesen ; la clé porte l'index « Woche_Kasten_Tag_Platz ») : par case. Mesuré au banc :
+//     un seul téléphone sans réseau, un collègue qui entre SES heures entre-temps, et la saisie restait garée pour toujours. Une case que
+//     personne d'autre n'a touchée part ; la même personne a écrit deux fois : la plus récente vaut, l'autre est tracée. Une case de la
+//     semaine disparue ou passée à quelqu'un d'autre (la Disposition a renuméroté), ou une heure touchée par le bureau : null, comme hier.
+//   · une PSA-Bestätigung (state:psaq) : par case aussi, au nom. L'ôter part de même.
+//   · un Leistungsnachweis (state:ln) : par Schicht, entier ; le plus récent vaut, un Nachweis accepté par le bureau reste.
 //  PUR : aucun import, aucune lecture ; lib/nachsendenAnbinden1224.js la donne à storage.js, avec `an`. Banc : src/__tests__/nachsenden-doppelt-1224.test.js · fiche : docs/schalter/ma-zwei-geraete-1224.md
 // ============================================================
 const obj = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
@@ -71,10 +77,89 @@ export function zusagenFusion(basis, meins, server) {
   return { wert, konflikte };
 }
 
-const KENNT = new Set(["state:conf2", "state:antraege", "state:fuelreq"]);
+const EIGEN = {   // l'auteur d'une case, ou null si ce n'est pas la personne elle-même
+  "state:ist": (c) => (c.st === "offen" && !c.geprueft && obj(c.meldung) ? wort(c.meldung.wer) : null),
+  "state:anwesen": (c) => wort(c.name) || null,
+  "state:psaq": (c) => wort(c.name) || null,
+};
+const PSA = "state:psaq";   // la PSA-Bestätigung ne porte que { ts, name } ; l'ôter efface la case
+const platzVon = (c, key) => (obj(c) ? wort(key === PSA ? c.name : c.maId) : "");
+/** Une case PSA absente du serveur : ôtée par sa personne, ou la semaine renumérotée (le même nom vient d'apparaître ailleurs dans la semaine) ? */
+const psaGewandert = (k, b0, server) => Object.keys(server).some((x) => !(x in b0) && wocheVon(x) === wocheVon(k) && platzVon(server[x], PSA) === platzVon(b0[k], PSA));
+const wocheVon = (k) => String(k).split("_")[0];
+const ohneZeit = (c) => { const { ts, meldung, ...r } = c; void ts; return obj(meldung) ? { ...r, meldung: { von: meldung.von, bis: meldung.bis } } : r; };
+/** state:ist, state:anwesen, par case. → { wert, konflikte, weg } ou null (doute). `weg` : les cases dont la cloche est déjà au serveur. */
+export function zellenFusion(key, basis, meins, server) {
+  if (!EIGEN[key] || ![meins, server].every(obj)) return null;
+  const b0 = obj(basis) ? basis : {}, neu = Object.keys(meins).filter((k) => meins[k] != null && !gleich(meins[k], b0[k])), ab = Object.keys(b0).filter((k) => b0[k] != null && meins[k] == null);
+  const wochen = new Set([...neu, ...ab].map(wocheVon)), psa = key === PSA;
+  if (ab.length && !psa) return null;   // un effacement ne se rejoue pas seul ; seule la PSA-Bestätigung s'ôte d'un geste
+  for (const k of Object.keys(b0)) if (b0[k] != null && wochen.has(wocheVon(k)) && (server[k] == null ? !psa || psaGewandert(k, b0, server) : platzVon(server[k], key) !== platzVon(b0[k], key))) return null;   // la semaine a bougé
+  const wert = { ...server }, konflikte = [], weg = [];
+  for (const k of ab) if (gleich(server[k], b0[k])) delete wert[k];   // ôtée ici, confirmée de nouveau là-bas : la confirmation reste
+  for (const k of neu) {
+    const m = meins[k], s = server[k];
+    if (!obj(m)) return null;
+    if (gleich(s, b0[k])) { wert[k] = m; continue; }
+    if (!obj(s) || platzVon(m, key) !== platzVon(s, key)) return null;
+    if (gleich(ohneZeit(m), ohneZeit(s))) { weg.push(k); continue; }
+    const ich = EIGEN[key](m); if (!ich || ich !== EIGEN[key](s)) return null;
+    const spaeter = String(m.ts || "") > String(s.ts || ""); if (spaeter) wert[k] = m;
+    konflikte.push({ pfad: k, server: s, meins: m, gewinner: spaeter ? "meins" : "server" }); weg.push(k);
+  }
+  return { wert, konflikte, weg };
+}
+
+const ohneUhr = (e) => { const { ts, quellen, ...r } = e; void ts; return { ...r, quellen: obj(quellen) ? Object.fromEntries(Object.entries(quellen).map(([k, q]) => { if (!obj(q)) return [k, q]; const { wann, ...x } = q; void wann; return [k, x]; })) : null }; };
+/** state:zeitbefunde (le compagnon de l'Ist-Zeit, clé = Schicht et personne) : la même personne a écrit deux fois ; à l'heure près la même chose,
+ *  la plus récente reste. Une Korrektur, une Klärung ou un autre auteur : null, une personne tranche. */
+export function befundeFusion(basis, meins, server) {
+  if (![meins, server].every(obj)) return null;
+  const b0 = obj(basis) ? basis : {}, wert = { ...server };
+  if (Object.keys(b0).some((k) => !(k in meins))) return null;
+  for (const k of Object.keys(meins)) {
+    const m = meins[k], s = server[k];
+    if (gleich(m, b0[k])) continue;
+    if (gleich(s, b0[k])) { wert[k] = m; continue; }
+    if (!obj(m) || !obj(s) || !gleich(ohneUhr(m), ohneUhr(s))) return null;
+    if (String(m.ts || "") > String(s.ts || "")) wert[k] = m;
+  }
+  return { wert, konflikte: [], weg: [] };
+}
+
+const LN_FERTIG = new Set(["geprueft", "whatsapp", "excel"]);   // LN_AKZEPTIERT_ST (modules/ln/logic.js) : un Nachweis accepté ne s'écrase pas
+const vomMann = (r) => obj(r) && r.st === "hochgeladen" && (r.quelle === "mitarbeiter" || r.quelle === "sakra");
+/** state:ln, par Schicht, le Nachweis ENTIER (jamais un fichier de l'un avec le nom de l'autre). Mesuré au banc : le Leistungsnachweis envoyé sans réseau du
+ *  premier téléphone remplaçait, sans un mot, celui du second, pourtant plus récent. Accepté par le bureau : il reste. Refusé par le bureau : le refus visait
+ *  l'ancien, le nouveau part. Un retrait, ou tout autre état : null, la règle d'hier. */
+export function lnFusion(basis, meins, server) {
+  if (![meins, server].every(obj)) return null;
+  const b0 = obj(basis) ? basis : {}, wert = { ...server }, konflikte = [];
+  if (Object.keys(b0).some((k) => !(k in meins))) return null;
+  let zweimal = false;
+  for (const k of Object.keys(meins)) {
+    const m = meins[k], s = server[k];
+    if (gleich(m, b0[k]) || gleich(m, s)) continue;
+    if (gleich(s, b0[k])) { wert[k] = m; continue; }
+    if (!vomMann(m) || !obj(s) || (m.baustelle && s.baustelle && wort(m.baustelle) !== wort(s.baustelle))) return null;   // die Nummer des Kastens zeigt inzwischen auf eine andere Baustelle
+    let ich;
+    if (LN_FERTIG.has(s.st)) ich = false;
+    else if (s.st === "abgelehnt") ich = true;
+    else if (vomMann(s)) { ich = String(m.ts || "") > String(s.ts || ""); zweimal = zweimal || wort(m.wer) === wort(s.wer); }
+    else return null;
+    if (ich) wert[k] = +s.anzahlAblehnungen > (+m.anzahlAblehnungen || 0) ? { ...m, anzahlAblehnungen: +s.anzahlAblehnungen } : m;
+    konflikte.push({ pfad: k, server: s, meins: m, gewinner: ich ? "meins" : "server" });
+  }
+  return { wert, konflikte, weg: [], still: !zweimal };
+}
+
+const KENNT = new Set(["state:ln", "state:zeitbefunde", "state:ist", "state:anwesen", "state:psaq", "state:conf2", "state:antraege", "state:fuelreq"]);
 /** Appelée par storage.js sur la valeur fusionnée. → null (rien à dire) ou { wert, weg, konflikte?, sicher? }. `sicher` : jugé au contenu, l'index ne la gare plus. */
 export function nachsendenDoppelt(key, { basis, meins, server, wert } = {}, an = () => false) {
   if (!KENNT.has(key) || !an()) return null;   // la question pure d'abord : lire la clé met en route une lecture de la carte
+  if (key === "state:zeitbefunde") { const z = befundeFusion(basis, meins, server); return z && { ...z, sicher: true }; }
+  if (key === "state:ln") { const z = lnFusion(basis, meins, server); return z && { ...z, sicher: true }; }
+  if (EIGEN[key]) { const z = zellenFusion(key, basis, meins, server); return z && { ...z, sicher: true }; }
   if (key === "state:conf2") { const z = zusagenFusion(basis, meins, server); return z && { ...z, weg: [], sicher: true }; }
   if (key === "state:antraege" && [basis, meins, server, wert].every(Array.isArray)) return ohneZwillinge(basis, meins, server, wert, (a) => (ANTRAG_ARTEN.has(a.typ) ? antragZwilling(a) : () => false));
   if (key === "state:fuelreq" && [basis, meins, server, wert].every(obj)) {
