@@ -5,5 +5,7 @@
 .stuecke>.kuz{grid-column:1/-1}.stuecke>.kuz>div{display:grid;grid-template-columns:inherit;gap:inherit}
 #tafelR .teil:has(>.kuz:only-child){padding-block:3px}#tafelR .teil:has(>.kuz:only-child)>.kuz{border:0}#tafelR .kuzz{padding-bottom:0;border-bottom:0}
 .kuzh>div>.teil{padding-inline:0}.stau section>.kuz{border:0;margin-left:22px}.kuzt{width:100%;min-height:44px;margin-top:var(--a2)}
+/* Am Telefon ist der Überblick jetzt kurz: Jeder Teil ist sofort so hoch, wie er ist. Die Schätzung von 560 und 600 px je Teil (stil-zz6-ueberblick.css) ließ ihn doppelt so lang wirken */
+.uebers:not(.ganz)>.teil~.teil,.uebers:not(.ganz) .uebs~.uebs{content-visibility:visible;contain-intrinsic-size:none}
 }
 #treffer>.kuz>summary{padding-inline:12px}#treffer>.kuz .grp{margin:0;padding:0}
