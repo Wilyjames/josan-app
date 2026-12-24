@@ -4,6 +4,7 @@
 //  Une question dont la donnée n'existe pas dans l'app va à koo-f7 : la réponse le dit, au lieu d'une réponse à côté.
 // ============================================================
 const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
+const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const LOHN = ["lohn", "chefin", "master"];
 export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
   // Teamleiter
@@ -35,6 +36,21 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
   B("(?=.*(?:pfändung|gepfändet)).+", Z("koo-f7", "pfaendung")),
   B("(?=.*(?:bankverbindung|bankdaten|kontonummer|\\biban\\b)).+", Z("koo-f7", "bank")),
   B("(?:wann|bis wann) (?:muss|soll|müssen) (?:ich|wir)?(?: den| die)? ?(?:lohn|löhne|abrechnung|abrechnungen|lohnabrechnung)(?: spätestens)? (?:abgeben|abschicken|einreichen|wegschicken|melden)", Z("koo-f7", "abgabe")),
+  // Fuhrpark
+  B(`wer hat (?:den|das|ein|einen) ${FZE}(?: zuletzt)? (?:übernommen|zurückgegeben|abgeholt)`, Z("fz-f11")),
+  B(`wer hat${ART}(.*(?:${FZ}|\\d).*?) (?:zuletzt )?(?:übergeben|übernommen|zurückgegeben|abgeholt)`, Z("fz-f11", "〔$1〕")),
+  B(`wer (?:fährt|hat|hatte|fuhr|nimmt|bekam)${ZEIT} (?:den|das|unseren|die) ((?:${FZ}).*?|[a-zäöü]{1,3}-[a-zäöü]{1,2} ?\\d+)${ZEIT}(?: gefahren| gehabt)?`, Z("fz-f6", "〔$2〕$1$3")),
+  B(`wann (?:wurde|ist|war)${ART}(.+?)(?: zuletzt)? (?:übergeben|übernommen|zurückgegeben|abgeholt|ausgegeben)(?: worden)?`, Z("fz-f11", "〔$1〕")),
+  B(`(?:welche[srn]? ${FZE}|gibt es ${FZE}|ist ein ${FZE}|bei welche[mn] ${FZE}) ?(?:ist|sind|hat|haben|fehlt|die)?(?: nicht| keine| ohne| unver)? ?(?:versichert|versicherung)`, Z("fz-f12")),
+  B(`(?:ist|bis wann ist|wie lange ist)${ART}(.*(?:${FZ}|\\d).*?)(?: noch)? versichert`, Z("fz-f12", "〔$1〕")),
+  B(`(?:was|wie viel) (?:hat|haben|kosten|kostet|kostete|kosteten)(?: uns)?${ZEIT}(?: die| eine| alle)? (?:letzte |letzten )?reparatur(?:en)?${ZEIT}(?: (?:von|am|an|für)${ART}(.+?))?(?: gekostet)?`, Z("fz-f13", "$1$2 〔$3〕")),
+  B(`(?:hat|gab es|gibt es|haben wir|welche|wer hat|wie viele)(?: jemand| einer| wer| offene| neue| ein| das)*${ZEIT} (?:bußgelder|bußgeld|strafzettel|knöllchen|blitzer|ein bußgeld|einen strafzettel)(?: haben wir| gibt es| gab es)?(?: bekommen| gekriegt| kassiert)?${ZEIT}`, Z("fz-f14", "$1$2")),
+  B(`wie viele (?:sitze|plätze|sitzplätze) (?:hat|sind in|gibt es in)${ART}(.+)`, Z("fz-f15", "sitze 〔$1〕")),
+  B(`welche[srn]? ${FZE} (?:schluckt|verbraucht|braucht|frisst)(?: am)? (?:meisten|wenigsten|viel)(?: sprit| benzin| diesel| kraftstoff)?`, Z("fz-f15", "verbrauch")),
+  B(`(?:was|wie viel) (?:schluckt|verbraucht|braucht)${ART}(.*(?:${FZ}|\\d).*)`, Z("fz-f15", "verbrauch 〔$1〕")),
+  B(`welche[srn]? ${FZE} ist (?:am|das|der) (?:ältesten?|neuesten?)(?: ${FZE})?`, Z("koo-f7", "baujahr")),
+  B(`(?:wie alt ist|welches baujahr hat|wann ist die erstzulassung von)${ART}.*(?:${FZ}|\\d).*`, Z("koo-f7", "baujahr")),
+  B("(?=.*ölwechsel).+", Z("koo-f7", "oel")), B("(?=.*(?:reifen|reifenprofil)\\b).+", Z("koo-f7", "reifen")), B("(?=.*(?:leasingvertrag|leasing).*(?:end|ab|aus|läuft)).+", Z("koo-f7", "leasing")),
 ];
 /** Fremde Sätze des Büros, die sonst in der falschen Antwort landeten : gelesen, bevor gesprochen.js einen nicht deutschen Satz unverändert lässt. */
 export const fremdeFragen = ({ B, Z }) => [
