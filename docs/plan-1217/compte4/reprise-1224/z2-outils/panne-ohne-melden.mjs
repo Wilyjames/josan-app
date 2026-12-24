@@ -1,0 +1,20 @@
+import { pathToFileURL } from "node:url";
+const S="/tmp/claude-0/s/206761601032/scratchpad", [,, dist, weg="40"] = process.argv;
+const { bankStarten } = await import(pathToFileURL(process.cwd() + "/scripts/planspiel-abnahme-1222/bank.mjs"));
+const b = await bankStarten({ karte:`${S}/k-panne.tsv`, dist:`${S}/${dist}`, bauen:false, ohne:[] });
+const s = await b.sitzung({ drole:"chefin", breite:1440, hoehe:900, planspiel:false }), p=s.page;
+await s.geh("/start"); await s.ruhig(40000,4000);
+let tot=true; const z=[];
+const lies=(u,m)=>/\/rest\/v1\//.test(u)&&!(/read_from|app_config|profile|konto|mein_/.test(u));
+await p.route(/\/rest\/v1\//, async (r)=>{ const q=r.request(), u=q.url().replace(/^.*\/rest\/v1\//,""); z.push({t:Date.now(),u:u.slice(0,60)+(/kv_|app_state/.test(u)?"":"")}); if((tot&&lies(q.url()))||/zwilling_fakten_melden/.test(q.url())) return r.fulfill({status:503,contentType:"application/json",body:'{"code":"57014","message":"timeout"}'}); return r.fallback().catch(()=>{}); });
+await p.reload({waitUntil:"commit"}); await p.waitForTimeout(Number(weg)*500);
+const auf=()=>p.evaluate(()=>{const e=[...document.querySelectorAll("summary,button")].filter(x=>/^\W*Mein Zwilling/.test(x.textContent)&&x.closest(".content")); for(const x of e){ const d=x.closest("details"); if(!d||!d.open) x.click(); } return e.length;}).catch(()=>-1);
+console.log("Falte", await auf()); await p.waitForTimeout(Number(weg)*500);
+const text=()=>p.evaluate(()=>{const t=document.body.textContent; return {schleife:/Gesamtschleife ist noch nicht gelesen/.test(t), laedt:/Gesamtschleife wird geladen/.test(t), anteil:/Dein Anteil/.test(t), nicht:(document.body.innerText.match(/nicht (alles )?(gelesen|geladen)/gi)||[]).length};}).catch(()=>null);
+console.log(dist,"en panne, après",weg,"s",JSON.stringify(await text()));
+tot=false; const t0=Date.now(); let last=""; const alle=[]; 
+while(Date.now()-t0<150000){ const x=JSON.stringify(await text()); if(x!==last){ alle.push(((Date.now()-t0)/1000).toFixed(1)+"s "+x); last=x; } await p.waitForTimeout(300); }
+console.log(alle.join("\n"));
+const je={}; z.filter(x=>x.t>=t0).forEach(x=>{const k=Math.floor((x.t-t0)/1000); je[k]=(je[k]||0)+1;}); console.log("max par seconde après le retour", Math.max(...Object.values(je)), "total 150 s", z.filter(x=>x.t>=t0).length);
+console.log("zwilling_fakten_*", JSON.stringify(z.filter(x=>/zwilling_fakten/.test(x.u)).map(x=>[((x.t-t0)/1000).toFixed(1),x.u.replace("rpc/zwilling_fakten_","")])));
+await s.zu(); await b.zu(); process.exit(0);

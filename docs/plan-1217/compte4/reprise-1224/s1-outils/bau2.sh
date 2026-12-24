@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/027200569487/scratchpad; cd ${WO:-/home/user/josan-app}; F=https://bank.supabase.co; L=http://127.0.0.1:9
+NODE_ENV=production VITE_SUPABASE_URL_STAGING=$F VITE_SUPABASE_KEY_STAGING=sb_publishable_bank VITE_SUPABASE_URL_PRODUKTION=$L VITE_SUPABASE_KEY_PRODUKTION=bidon VITE_SUPABASE_URL=$L VITE_SUPABASE_ANON_KEY=bidon NODE_OPTIONS=--max-old-space-size=6000 timeout 300 npx vite build --config $S/banks/${KONF:-dist}.vite.mjs --outDir $S/banks/${ZIEL:-dist} --emptyOutDir 2>&1 | tail -1 | cut -c1-120
