@@ -11,7 +11,7 @@ export function ctxBauen({ props, reiter, setReiter, stellen, letzteAntwort }) {
   const { kontext = null, welt = null, fileWelt = null, aufschuebe = null, meldungen = null, tueren = null, sprache = "de", jetzt = undefined } = props;
   const nun = jetzt || new Date();
   return {
-    reiter, setReiter, stellen,
+    reiter, setReiter, stellen,   // stellen(satz, { entwurfId }) : la phrase part chez Wily ; avec `entwurfId`, c'est SON brouillon qui revient (zustand.js)
     name: vorname(kontext && kontext.person && kontext.person.name),
     gruss: tt(grussFuer(nun)),
     beruf: tt(berufFuer(kontext && kontext.drole)),

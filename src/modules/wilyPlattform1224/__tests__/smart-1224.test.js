@@ -4,6 +4,7 @@
 //   ② le fil : un geste sur plusieurs jours n'en fait qu'un, trois au plus ; « Geprüft » ne dit que ce qui est jugé et lu ; le reste tient en
 //      une ligne, dont chaque nombre est celui de la liste qu'elle ouvre (BesterPlanZeile) ;
 //   ③ « Auch bereit » : les plans de rechange, les décisions, ce qui est fait seul ; un nombre ou une phrase, jamais un 0 inventé ;
+//      l'heure jusqu'à laquelle on peut dire non : avec son jour, et jamais une heure passée ;
 //   ④ l'onglet entier : le nombre = les propositions montrées ; une pièce calcule encore : aucun nombre ;
 //   ⑤ la mémoire de la session : une pièce après l'autre, clés et droits, un autre compte n'hérite de rien, le plan change.
 //  Mondes INVENTÉS, aucun vrai nom. PUR : ni écran ni réseau.
@@ -12,15 +13,19 @@ import { describe, it, expect, afterEach } from "vitest";
 import { besterPlanSicht, fahrzeugeAus, gesteAus, namenAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { berichtSicht, berichtVon } from "../../zwillingBericht/bericht.js";
+import { berichtLesen } from "../../zwillingBericht/lesen.js";
 import { probeSatz } from "../../zwillingNacht/probe.js";
 import { probe as autopilotProbe, JETZT as JETZT_AP } from "../../planspiel1215/host/plan1222/ville-autopilot/__tests__/_probe.js";
 import { geprueft, planKarte, planWeg, SCHRITTE_MAX, stundenGross, tageWort } from "../daten/smartPlan.js";
-import { berichtKarte, entscheidungKarte, nachtKarte } from "../daten/smartKarten.js";
+import { ersteFrist, leserMitFristen, mitTag } from "../daten/smartFrist.js";
+import { berichtKarte, einspruchSatz, entscheidungKarte, nachtKarte } from "../daten/smartKarten.js";
 import { smartBild } from "../daten/smart.js";
+import { uhrVon, wannWort } from "../daten/quellen.js";
 import { entscheidungStand } from "../daten/smartEntscheid.js";
-import { FRISCH_MS, nochGueltig, RUHE_MS, smartStandNeu, STILL_MS } from "../daten/smartStand.js";
+import { FRISCH_MS, naechsteFrist, nochGueltig, RUHE_MS, smartStandNeu, STILL_MS } from "../daten/smartStand.js";
 
 const JETZT = Date.parse("2026-12-24T17:42:00Z"), WT = "21.12-27.12.26", kasten = (tag) => `${WT}|1|${tag}`;
+const um = (uhr, tag = "2026-12-24") => Date.parse(`${tag}T${uhr}:00+01:00`);
 const stand = { weeks: [], sd: { mitarbeiter: [{ id: "m7", name: "Ida Beispiel" }, { id: "m9", name: "Linus Muster" }] }, fuhrpark: { fahrzeuge: [{ id: "f1", kennzeichen: "XX-UE 101" }], zuordnungen: [] } };
 const hilf = (tag, datum, rest = {}) => ({ schichtId: kasten(tag), personId: "m7", text: `200 HELFER auf „Beispielhausen Bf“, ${datum}2026, 07:00–15:00 Uhr`, zuBestaetigen: [], ...rest });
 const option = (mehr = {}) => ({ id: "option-1", rang: 1, titel: "1 Person springt ein, 1 Fahrzeug wechselt", minutenGerettet: 1350, minutenOffen: 0, stunden: { gerettet: "22,5 Std.", sicher: "0 Std.", offen: "0 Std." },
@@ -111,11 +116,31 @@ describe("③ « Auch bereit »", () => {
   it("fait seul : le nombre du compte rendu de la Lage ; rien de lisible ou rien à dire : pas de carte", () => {
     const b = berichtSicht(berichtVon(autopilotProbe(), { jetzt: JETZT_AP })), k = berichtKarte(b);
     expect(b.zahl.allein).toBeGreaterThan(0); expect(k).toMatchObject({ ueber: "Heute allein erledigt", zahl: b.zahl.allein, wort: b.zahl.allein === 1 ? "Schritt" : "Schritte" }); expect(k.zeile).toMatch(/angekündigt/);
-    const nur = (zahl, gruppen = []) => berichtKarte({ zahl: { allein: 0, nachJa: 0, angekuendigt: 0, zurueck: 0, fehler: 0, ...zahl }, gruppen });
+    const nur = (zahl, gruppen = [], fristen = null) => berichtKarte({ zahl: { allein: 0, nachJa: 0, angekuendigt: 0, zurueck: 0, fehler: 0, ...zahl }, gruppen }, { fristen, jetzt: JETZT });
     expect([berichtKarte(null), nur({}), nur({ nachJa: 2 })]).toEqual([null, null, null]);
-    expect(nur({ angekuendigt: 1 }, [{ k: "angekuendigt", zeilen: [{ bis: "20:00 Uhr" }] }])).toMatchObject({ ueber: "Angekündigt", zahl: 1, wort: "Schritt", zeile: "Einspruch bis 20:00 Uhr." });
-    expect(nur({ angekuendigt: 2 }, [{ k: "angekuendigt", zeilen: [{ bis: "20:00 Uhr" }, { bis: "20:00 Uhr" }] }]).zeile).toBe("Einspruch bis 20:00 Uhr."); expect(nur({ angekuendigt: 2 }, [{ k: "angekuendigt", zeilen: [{ bis: "20:00 Uhr" }, { bis: "21:00 Uhr" }] }]).zeile).toBe("Einspruch ist noch möglich.");
+    expect(nur({ angekuendigt: 1 }, [], [um("20:00")])).toMatchObject({ ueber: "Angekündigt", zahl: 1, wort: "Schritt", zeile: "Einspruch bis 20:00 Uhr." });
+    expect(nur({ allein: 3, angekuendigt: 1 }, [], [um("20:00")]).zeile).toBe("1 ist angekündigt, Einspruch bis 20:00 Uhr.");
+    expect(nur({ angekuendigt: 1 }, [{ k: "angekuendigt", zeilen: [{ bis: "20:00 Uhr" }] }]).zeile).toBe("Einspruch ist noch möglich.");   // l'instant n'est pas lu : une heure sans son jour ne se répète pas
     expect(nur({ fehler: 1 }, [{ k: "fehler", zeilen: [{ um: "14:05 Uhr", name: "Erinnerung senden" }] }])).toMatchObject({ ueber: "Heute nicht gelungen", zahl: 1, zeile: "14:05 Uhr · Erinnerung senden" });
+  });
+  it("jusqu'à quand dire non : avant, l'heure, avec son jour ; après, jamais une heure passée", () => {
+    const heute = um("21:45"), morgen = um("21:45", "2026-12-25"), jetzt = (t) => um(t);
+    expect(einspruchSatz([heute], jetzt("21:44"))).toBe("Einspruch bis 21:45 Uhr.");
+    expect([einspruchSatz([heute], jetzt("21:45")), einspruchSatz([heute], jetzt("21:46"))]).toEqual(["Frist vorbei.", "Frist vorbei."]);   // la fin exacte aussi, comme au serveur (spuren.js)
+    expect(einspruchSatz([morgen], jetzt("21:46"))).toBe("Einspruch bis morgen, 21:45 Uhr.");                                                // une Frist de 24 heures, lue une minute après son heure
+    expect(einspruchSatz([um("09:00", "2027-01-04")], jetzt("21:46"))).toBe("Einspruch bis 04.01.2027, 09:00 Uhr.");
+    expect([einspruchSatz([heute, heute], jetzt("20:00")), einspruchSatz([heute, morgen], jetzt("20:00")), einspruchSatz([heute, morgen], jetzt("21:46"))]).toEqual(["Einspruch bis 21:45 Uhr.", "Einspruch ist noch möglich.", "Einspruch bis morgen, 21:45 Uhr."]);
+    expect([einspruchSatz([null], jetzt("21:46")), einspruchSatz([heute, null], jetzt("21:46")), einspruchSatz(null, jetzt("21:46"))]).toEqual(Array(3).fill("Einspruch ist noch möglich."));   // la fin n'est pas lue
+  });
+  it("les instants viennent des mêmes lignes que le compte rendu : un par pas annoncé, dans son ordre, sans une lecture de plus", async () => {
+    let n = 0; const welt = autopilotProbe(), L = leserMitFristen({ netzVerlauf: async () => { n += 1; return welt.netzVerlauf; }, auftraege: async () => { n += 1; return welt.auftraege; } });
+    const roh = await berichtLesen({ profil: "chefin", jetzt: JETZT_AP, leser: L.leser, leitung: true }), fristen = L.fristen(JETZT_AP), uhr = (t) => `${uhrVon(t)} Uhr`;
+    expect(n).toBe(2); expect(roh.angekuendigt.length).toBeGreaterThan(1); expect(roh.angekuendigt.map((z) => z.bis)).toEqual(fristen.map(uhr));
+    expect(ersteFrist(fristen)).toBe(Math.min(...fristen)); expect(fristen.every((t) => t > JETZT_AP)).toBe(true); expect([ersteFrist([]), ersteFrist([null]), ersteFrist(null)]).toEqual([null, null, null]);
+    const nachts = fristen[0] - 12 * 3600000, blatt = mitTag(roh, fristen, nachts), zeile = berichtSicht(blatt).gruppen.find((g) => g.k === "angekuendigt").zeilen[0];   // la feuille ouverte dit la même heure que la carte
+    expect(zeile.bis).toBe(wannWort(fristen[0], nachts)); expect(blatt.angekuendigt.map((z) => z.id)).toEqual(roh.angekuendigt.map((z) => z.id)); expect([mitTag(roh, [], nachts), mitTag(null, [], nachts)]).toEqual([roh, null]);
+    const spaeter = Math.max(...fristen); expect(L.fristen(spaeter)).toEqual([]); expect(berichtVon(welt, { jetzt: spaeter }).angekuendigt).toEqual([]);   // passée : le compte rendu ne l'annonce plus, relire suffit
+    const zu = leserMitFristen({ netzVerlauf: async () => null, auftraege: async () => null }); expect(berichtSicht(await berichtLesen({ profil: "chefin", jetzt: JETZT_AP, leser: zu.leser, leitung: true }))).toBe(null); expect(zu.fristen(JETZT_AP)).toEqual([]);
   });
   it("les décisions du calcul partagé : en route, pas lu", () => {
     const o = { profil: "chefin", jetzt: JETZT, geld: true };
@@ -136,6 +161,10 @@ describe("④ l'onglet entier", () => {
     expect(smartBild({})).toEqual({ nacht: null, karten: [], zahl: null, laedt: false });
     expect(smartBild({ plan: { stand: "nicht", wert: null, um: JETZT } }).nacht).toMatchObject({ art: "nicht", satz: "Nicht gelesen: Wochenplan", zahl: null });
   });
+  it("un pas annoncé se dit d'après l'heure de l'écran, pas d'après celle de la lecture", () => {
+    const bericht = da({ sicht: { zahl: { allein: 0, nachJa: 0, angekuendigt: 1, zurueck: 0, fehler: 0 }, gruppen: [] }, fristen: [um("21:45")] }, um("21:40")), zeile = (t) => smartBild({ bericht }, { jetzt: um(t) }).karten[0].zeile;
+    expect([zeile("21:40"), zeile("21:46")]).toEqual(["Einspruch bis 21:45 Uhr.", "Frist vorbei."]);
+  });
 });
 
 describe("⑤ la mémoire de la session", () => {
@@ -154,6 +183,13 @@ describe("⑤ la mémoire de la session", () => {
     uhr = RUHE_MS + FRISCH_MS; await s.holen(O({ plan: "p2" })); expect([p.n, r.n]).toEqual([3, 2]);
     s.vergessen(); expect(s.stand().teile).toMatchObject({ plan: { stand: "laedt", wert: null, um: null }, ruhig: { stand: "da" } }); expect(nochGueltig(s.stand().teile, { plan: "p2", jetzt: uhr })).toEqual({});   // prise : ailleurs, plus aucun nombre
     await s.nochmal(["plan"]); expect(p.n).toBe(4); expect(s.stand().teile.plan.stand).toBe("da");
+  });
+  it("une Frist passe : relu tout de suite, même frais ; avant, non ; ailleurs, plus aucun nombre", async () => {
+    uhr = 0; const t = { id: "bericht", an: () => true, n: 0, async holen() { t.n += 1; return { nr: t.n, bis: t.n === 1 ? 1000 : null }; } }, s = smartStandNeu({ teile: [t], lebende: [], uhr: jetzt }); await s.holen(O());
+    expect(naechsteFrist(s.stand().teile)).toBe(1000); expect([naechsteFrist({}), naechsteFrist(null), naechsteFrist({ a: { wert: null }, b: { wert: { bis: 5 } }, c: { wert: { bis: 3 } } })]).toEqual([null, null, 3]);
+    uhr = 999; await s.holen(O()); expect(t.n).toBe(1); expect(nochGueltig(s.stand().teile, { plan: "p1", jetzt: uhr })).toBe(s.stand().teile);
+    uhr = 1000; expect(nochGueltig(s.stand().teile, { plan: "p1", jetzt: uhr })).toEqual({}); await s.holen(O()); expect(t.n).toBe(2);
+    await s.holen(O()); expect(t.n).toBe(2); expect(naechsteFrist(s.stand().teile)).toBe(null);   // plus rien n'est annoncé : aucune boucle
   });
   it("un autre compte n'hérite de rien, même si l'ancien calcul finit après", async () => {
     let los; const warte = new Promise((ok) => { los = ok; }), t = teil("plan", { async holen({ wer }) { if (wer === "a") await warte; return { wer }; } }), s = smartStandNeu({ teile: [t], lebende: [], uhr: jetzt });

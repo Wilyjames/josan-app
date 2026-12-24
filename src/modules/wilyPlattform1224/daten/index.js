@@ -9,8 +9,6 @@
 // ============================================================
 import { useEffect, useMemo, useRef } from "react";
 import { auftraegeLesen } from "../../../lib/assistent/auftraege.js";
-import { simulierenDarf } from "../../../lib/planspielRecht1223.js";
-import { stadtZeigen } from "../../planspielFassung/josan/oeffnen.js";
 import { geraeteSpeicher } from "../../smart/speicher.js";
 import { stadtTuer } from "../stadtTuer.js";
 import { blickKarten } from "./blick.js";
@@ -18,6 +16,7 @@ import { nurMitlesen, standUhr, useGemeinsameListe, zahlHeute } from "./liste.js
 import { ortSachen, orteVon } from "./orte.js";
 import { ortWaehlen, useOrtWahl } from "./ortWahl.js";
 import { profilVon, wartenAufJa, zeitVon } from "./quellen.js";
+import { planspielDarf, useRechtStand } from "./rechtStand.js";
 import { smartBild } from "./smart.js";
 import { useSmartTeile } from "./smartStand.js";
 import { useProfilTagDaten } from "./tag.js";
@@ -44,8 +43,8 @@ const minuteVon = (ctx) => Math.floor(zeitVon(ctx).getTime() / 6e4);
 
 /** L'onglet « Smart » : { nacht, karten, zahl, laedt } (smart.js) et `teile`, ce que chaque pièce a rendu. `offen` : l'onglet est à l'écran ; ailleurs, aucune lecture ne part. */
 export function useSmart(ctx, opt = undefined) {
-  const teile = useSmartTeile(ctx, opt);
-  return useMemo(() => ({ ...smartBild(teile), teile }), [teile]);
+  const { teile, jetzt } = useSmartTeile(ctx, opt);
+  return useMemo(() => ({ ...smartBild(teile, { jetzt }), teile }), [teile, jetzt]);
 }
 
 /** « Heute im Blick » : [{ id, ueber, zahl, wort, zeile, smart, onSmart, onOeffnen, bild, stand }] — trois au plus. */
@@ -64,6 +63,7 @@ export function useBlick(ctx) {
  * @returns { zahlen: { heute, smart, auftraege }, orte: [{ id, name, zahl, aktiv, offen, onClick }], stand, darfPlanspiel, stadtOeffnen(ziel?), planspielOeffnen() }
  */
 export function useKopfDaten(ctx) {
+  useRechtStand();
   const ref = useAktuell(ctx), profil = profilVon(ctx), liste = useGemeinsameListe(ctx), auftraege = useGeraetAuftraege(ctx), heute = zahlHeute(liste), smart = useSmart(ctx).zahl;
   const tueren = useMemo(() => ({
     /** La ville : sans but, la pilule « Digitaler Zwilling » ; avec un but ({ fall } | { haus, raum? } | { ausfall }), elle s'ouvre dessus. */
@@ -71,8 +71,7 @@ export function useKopfDaten(ctx) {
     /** « Planspiel » : la même porte — simuler et reprendre se fait dans la ville (mode « Simulation »), qui juge elle-même le droit. */
     planspielOeffnen: () => stadtTuer(ref.current, null),
   }), [ref]);
-  // le droit « planspiel.simulieren » (lib/planspielRecht1223.js) ; sa clé éteinte : la règle d'hier, qui voit le bouton de la ville
-  const darfPlanspiel = useMemo(() => { try { return !!profil && simulierenDarf(stadtZeigen(profil)) === true; } catch { return false; } }, [profil]);
+  const darfPlanspiel = planspielDarf(profil);   // jugé à chaque dessin : les droits arrivent parfois après l'écran (rechtStand.js) ; null = pas encore lu, sa place est gardée
   // une épingle ouvre SES choses, autant que son nombre, sous le champ (Start.jsx) ; de là, une porte mène à sa maison dans la ville
   const wahl = useOrtWahl(), orte = useMemo(() => orteVon(liste, profil).map(({ rot, ...o }) => ({ ...o, dringend: rot, offen: o.id === wahl, onClick: () => ortWaehlen(o.id === wahl ? null : o.id) })), [liste, profil, wahl]);
   return useMemo(() => ({ zahlen: { heute, smart, auftraege: wartenAufJa(auftraege) }, orte, stand: standUhr(liste), darfPlanspiel, ...tueren }),

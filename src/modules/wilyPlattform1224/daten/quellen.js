@@ -3,6 +3,9 @@
 //  `ctx` = le contrat de la plateforme (ctx.js#ctxBauen). Rien n'est lu ici en plus : ce sont
 //  les mêmes portes que l'onglet « Heute » d'hier (AssistentFrage.jsx, `liste=` de HeuteReiter).
 // ============================================================
+import { tt } from "../../../i18n.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+
 const FMT = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const TAG = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "numeric", month: "short" });
 
@@ -37,6 +40,22 @@ export function zeitVon(ctx) {
 /** « 18:42 » (heure de Berlin) d'un instant en millisecondes ; pas un nombre : null. */
 export function uhrVon(ms) {
   return Number.isFinite(ms) ? FMT.format(new Date(ms)) : null;
+}
+
+const kurzTag = (tag, heute) => { const [j, m, t] = tag.split("-"); return `${t}.${m}.${j === heute.slice(0, 4) ? "" : j}`; };
+/** Un instant en millisecondes, donné tel quel ou écrit (ISO) ; illisible : null. */
+const msVon = (wann) => { const ms = Number.isFinite(wann) ? wann : Date.parse(String(wann ?? "").trim()); return Number.isFinite(ms) ? ms : null; };
+/** Son jour en un mot : « heute », « gestern », « morgen », « 21.12. » (jour de Berlin) ; illisible : "". */
+export function tagVon(wann, jetzt = Date.now()) {
+  const ms = msVon(wann); if (ms === null) return "";
+  const tag = berlinTag(new Date(ms)), heute = berlinTag(new Date(jetzt));
+  return tag === heute ? tt("heute") : tag === berlinTagPlus(heute, -1) ? tt("gestern") : tag === berlinTagPlus(heute, 1) ? tt("morgen") : kurzTag(tag, heute);
+}
+/** « 16:20 Uhr » aujourd'hui, sinon avec son jour : « gestern, 16:20 Uhr », « morgen, 16:20 Uhr », « 21.12., 16:20 Uhr ». `immer` : dit aussi « heute ». */
+export function wannWort(wann, jetzt = Date.now(), immer = false) {
+  const tag = tagVon(wann, jetzt); if (!tag) return "";
+  const uhr = `${uhrVon(msVon(wann))} ${tt("Uhr")}`;
+  return tag === tt("heute") && !immer ? uhr : `${tag}, ${uhr}`;
 }
 
 /** « Do, 24. Dez. » (jour de Berlin) : la date à côté de « Heute im Blick ». */

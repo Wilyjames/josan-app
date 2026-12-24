@@ -7,7 +7,8 @@
 // ============================================================
 import { describe, expect, it } from "vitest";
 import { ANTWORT_FEHLT, WARTET_AUF_NETZ } from "../../../lib/assistent/antwortFehlt.js";
-import { auftraegeSicht, dauerZeilen, fragenZeilen, rhythmusSatz, wachenZeilen, wannWort } from "../daten/auftraege.js";
+import { auftraegeSicht, dauerZeilen, fragenZeilen, rhythmusSatz, wachenZeilen } from "../daten/auftraege.js";
+import { wannWort } from "../daten/quellen.js";
 
 const JETZT = Date.parse("2026-12-24T18:00:00+01:00");
 const zeile = (x) => ({ id: "a1", titel: "Enno Sandmark für morgen einplanen", frage: "Nimm Enno und schreib es ihm.", zeit: "2026-12-24T16:20:00+01:00", stand: "erledigt", standText: "Ausgeführt", grund: null, zurueck: [], ...x });

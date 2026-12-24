@@ -55,7 +55,8 @@ function HeuteImBlick(ctx) {
   );
 }
 
-/** Sans la source de données de l'app (rendu statique d'un banc), le chapitre se tait au lieu de tomber (comme LageZiele.jsx). */
+/** Le mot de bienvenue de l'app répète le salut de la scène : il se tait tant que « Start » est là (comme l'écran du premier jour, App.jsx).
+ *  Sans la source de données de l'app (rendu statique d'un banc), le chapitre se tait au lieu de tomber (comme LageZiele.jsx). */
 export default function Start(ctx) {
-  return useContext(QueryClientContext) ? <HeuteImBlick {...ctx} /> : null;
+  return <><style>{".wtoast{display:none}"}</style>{useContext(QueryClientContext) ? <HeuteImBlick {...ctx} /> : null}</>;
 }

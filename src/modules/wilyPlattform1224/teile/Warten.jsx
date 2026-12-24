@@ -1,8 +1,9 @@
 // ============================================================
 //  24.12.2026 · DIE PLATTFORM « SMART + WILY » — CE QU'ON VOIT PENDANT QUE LE CADRE ARRIVE (« Start » est la première page de l'app).
-//  La nuit tout de suite, jamais du blanc : la barre, la scène, le champ et les trois cartes à LEUR place et à LEUR taille — les mesures de
+//  La nuit tout de suite, jamais du blanc (l'entrée en fondu de l'hôte se tait aussi) : la barre, la scène, le champ et les trois cartes à LEUR place et à LEUR taille — les mesures de
 //  stil/{leiste,buehne,feld,karten}.css, recopiées ici ; quand Plattform.jsx se pose, rien ne bouge. Le catalogue et le dictionnaire, posés par
 //  l'hôte dessous, attendent leur habit (stil/unten.css) sans se montrer : ils paraissent une fois, à leur place.
+//  Le mot de bienvenue de l'app (`.wtoast`) se tait : la scène salue déjà (Start.jsx fait de même ; comme l'écran du premier jour, App.jsx).
 //  Aucun nombre, aucun bouton. Ce fichier voyage avec la coque (index.js) : pas d'image, sa feuille est une petite chaîne, posée avec lui.
 //  Les mots « Wird geladen … » et la limite de dix secondes restent ceux de la maison (LadeWache).
 // ============================================================
@@ -11,6 +12,8 @@ import { useWurzelMarke } from "../../gemeinsam/wurzelMarke.js";
 import Marke from "./Marke.jsx";
 
 const FORM = `
+.wtoast{display:none}
+[data-wpl-wartet]:not(#_)>*{animation:none}
 [data-wpl-wartet]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]){visibility:hidden}
 .wpl-warten{container:wpl-warten/inline-size;display:flex;flex-direction:column;min-width:0;margin-top:-.5rem;color:var(--tinte)}
 .wpl-warten-leiste{display:flex;align-items:center;gap:.5rem;height:3.625rem;padding:0 .25rem;font-size:calc(var(--fs-xl)*1.2353);font-weight:700;line-height:1;letter-spacing:-.04em}

@@ -3,6 +3,7 @@
    Portée : la marque `data-wpl-auf` que Kopf.jsx pose sur l'écran de l'hôte et retire en partant (gemeinsam/wurzelMarke.js) ; clé éteinte, ces règles n'atteignent rien.
    `data-wpl-fragt` : l'onglet où l'on pose ses questions (Start, Unterhaltung) ; sur les autres, ces deux chapitres se cachent. Le `:not(#_)` passe les feuilles de l'écran d'hier sans !important.
    Le titre au-dessus, comme « Heute im Blick » ; dessous UNE feuille (le ::before, à partir de la 2e rangée de la grille) : la recherche, puis les domaines en colonnes, un trait fin entre deux lignes. */
+[data-wpl-auf]:not(#_)>*{animation:none}   /* l'écran de l'hôte s'allume en trois dixièmes de seconde : ici la nuit est là tout de suite, sans page claire avant elle (teile/Warten.jsx) */
 [data-wpl-auf]>[data-anker="assistent.tor"]:not(#_){min-height:0}   /* l'hôte réserve 100svh pour l'écran d'hier : ~160 px de vide sous les cartes */
 [data-wpl-eben]:not(#_){background:var(--grund)}   /* l'Unterhaltung et les listes : un fond uni (la coque peint un dégradé très doux), pour que le texte s'efface sous le champ sans trace */
 [data-wpl-schmal]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_):not(#_){width:min(49.5rem,100%);margin-inline:auto}   /* sous l'Unterhaltung : la même colonne qu'elle (Kopf.jsx) */

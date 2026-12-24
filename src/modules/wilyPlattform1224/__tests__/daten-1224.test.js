@@ -6,13 +6,16 @@
 //   ④ les épingles : jamais plus que « Bei dir », et un clic montre exactement leur nombre ;
 //   ⑤ la ligne de Smart sous la carte du plan (l'onglet « Smart » a son banc : smart-1224.test.js) ;
 //   ⑥ les petites portes (heure, date, profil, gestes) ;
-//   ⑦ « Start » est la première page de l'app : rien de lourd dans ce qu'elle emporte ; les calculs de Smart ne partent que de son onglet.
+//   ⑦ « Start » est la première page de l'app : rien de lourd dans ce qu'elle emporte ; les calculs de Smart ne partent que de son onglet ;
+//   ⑧ les droits arrivent parfois après l'écran : « Planspiel » a trois réponses (oui, non, pas encore lu), jugées de nouveau à chaque dessin.
 //  Mondes INVENTÉS : kern/beispiel.js (la liste) et smart/profil/__tests__/_welt.js (le jour). Aucun vrai nom. PUR : ni écran ni réseau.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { setRechteKatalog, setRechteZeilen } from "../../../lib/rechteSpeicher.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { einfachSatz } from "../../../components/zeilenWorte.js";
 import { ansichtenVon } from "../../../lib/roles.js";
 import { bestandVon } from "../../smart/lageStand.js";
@@ -28,6 +31,7 @@ import { ORTE_MAX, ortGruppe, ortSachen, orteVon, sachenVon } from "../daten/ort
 import { ortOffen, ortWaehlen } from "../daten/ortWahl.js";
 import { FAKT_MAX, kurzerFakt } from "../daten/fakt.js";
 import { fileWeltVon, planVon, profilVon, tagWort, uhrVon, wartenAufJa, zeitVon } from "../daten/quellen.js";
+import { planspielDarf } from "../daten/rechtStand.js";
 import { nachtMerk, planVorschlag } from "../daten/vorschlag.js";
 import { hatWorte, karteWorte, kurzeZeile, ZEILE_MAX } from "../daten/worte.js";
 import { tatAus } from "../daten/index.js";
@@ -35,8 +39,9 @@ import { merkSchreiben, morgenVon } from "../../zwillingNacht/merken.js";
 
 const KARTE = {};
 beforeEach(() => { for (const k of Object.keys(KARTE)) delete KARTE[k]; KARTE["josan:zwilling_eins_1223"] = "an"; schalterLeserSetzen(() => KARTE); });
-afterEach(() => { schalterLeserSetzen(null); ortWaehlen(null); });
+afterEach(() => { schalterLeserSetzen(null); ortWaehlen(null); setVerlaufAkteur(null); setRechteKatalog(null); setRechteZeilen([]); });
 
+const BUERO = Object.keys(PROFIL_FICHE).filter((p) => p !== "mitarbeiter");
 const fertig = (l, mehr = {}) => ({ ...l, gelesen: l.zahlen.offen !== null, laedt: l.laedt || [], ...mehr });
 const listeVon = (profil, teile = BEISPIEL_TEILE) => fertig(wasLiegtBei({ profil, teile, jetzt: BEISPIEL_JETZT }));
 const fakt = (id, regel, rest = {}) => ({ id, regel, schwere: "orange", text: regel, ursache: null, baustelle: null, person: null, objekte: [], tag: null, beginn: null, frist: null, anzahl: null, ziel: null, sid: null, nichtGemessen: false, ...rest });
@@ -109,7 +114,6 @@ describe("① « Bei dir »", () => {
 });
 
 describe("② les lignes du jour de chaque métier", () => {
-  const BUERO = Object.keys(PROFIL_FICHE).filter((p) => p !== "mitarbeiter");
   const tagVon = (p, jetzt, mehr = {}) => profilTag(p, { ...roh, welt: {}, kompass: null, ...mehr }, { jetzt, erlaubt: ansichtenVon(p), liste: null });
   it("matin et soir, avec et sans liste : trois cartes au plus, un nombre seulement s'il est lu, aucun mot vide", () => {
     for (const p of BUERO) for (const jetzt of [MORGEN, ABEND]) for (const liste of [listeVon(p), null]) {
@@ -282,9 +286,33 @@ describe("⑦ « Start », la première page", () => {
     const l = mitreisend(path.join(HIER, "Plattform.jsx")); expect(l).toContain("modules/wilyPlattform1224/Start.jsx"); expect(l).toContain("modules/wilyPlattform1224/daten/smartStand.js"); expect(l.length).toBeGreaterThan(100);   // le suivi marche
     expect(l.filter((f) => /SmartReiter|besterPlan\/rechnen|zwillingNacht\/(rechnen|probe)|zwillingBericht\/lesen|zielPlan1224|zwillingModell|simkern|optimum|\.worker\./.test(f))).toEqual([]);
   });
+  it("« Smart » et « Aufträge » partent d'avance quand l'app se repose (Inhalt.jsx) : quelques petits fichiers de plus que « Start » et le champ de Wily, aucun moteur", () => {
+    const da = new Set(["wilyPlattform1224/Plattform.jsx", "assistent/components/AssistentFrage.jsx"].flatMap((f) => mitreisend(path.join(process.cwd(), "src/modules", f))));
+    const mehr = ["SmartReiter.jsx", "AuftraegeReiter.jsx"].flatMap((f) => mitreisend(path.join(HIER, f))).filter((f) => !da.has(f)); expect(mehr).toContain("modules/wilyPlattform1224/AuftraegeReiter.jsx");
+    expect(mehr.filter((f) => !f.startsWith("modules/wilyPlattform1224/")).sort()).toEqual(["modules/assistent/wilyAuftraege.js", "modules/einsatzsteuerung/besterPlan/sicht.js", "modules/zwillingNeu/entscheidung/tor.jsx"]);
+  });
   it("les calculs ont un seul départ : l'onglet « Smart » ouvert", () => {
     const text = (n) => fs.readFileSync(path.join(HIER, n), "utf8"), alle = [...fs.readdirSync(HIER), ...fs.readdirSync(path.join(HIER, "daten")).map((f) => `daten/${f}`)].filter((f) => /\.jsx?$/.test(f));
     expect(alle.filter((f) => /offen: true/.test(text(f)))).toEqual(["SmartReiter.jsx"]); expect(alle.filter((f) => /SMART\.(holen|nochmal)\(/.test(text(f)))).toEqual(["SmartReiter.jsx", "daten/smartStand.js"]);
     expect(text("daten/smartStand.js")).toMatch(/if \(!offen \|\| halt/);
+  });
+});
+
+describe("⑧ « Planspiel » : oui, non, pas encore lu", () => {
+  const ROLLE = { chefin: "geschaeftsfuehrung", einsatzleiter: "einsatzleiter", master: "administrator" }, wer = (drole) => setVerlaufAkteur({ name: "Alba Testmann", drole }), DARF = ["master", "chefin", "einsatzleiter"];
+  const tabelle = (...profile) => { setRechteKatalog(["planspiel.lesen", "planspiel.simulieren"]); setRechteZeilen([{ rolle: "lohn", permission: "planspiel.lesen" }, ...profile.flatMap((p) => ["planspiel.lesen", "planspiel.simulieren"].map((permission) => ({ rolle: ROLLE[p], permission })))]); };
+  it("la personne n'est pas encore là : null, et seulement pour les profils qui l'ont d'habitude ; elle arrive : oui", () => {
+    KARTE["planspiel:rechte_1223"] = "an";
+    expect(BUERO.filter((p) => planspielDarf(p) === null)).toEqual(BUERO.filter((p) => DARF.includes(p))); expect(BUERO.filter((p) => !DARF.includes(p)).map(planspielDarf)).toEqual(BUERO.filter((p) => !DARF.includes(p)).map(() => false));
+    for (const p of DARF) { wer(p); expect(planspielDarf(p), p).toBe(true); }   // la table n'est pas lue : la règle du code, comme partout dans l'app
+    expect([planspielDarf(""), planspielDarf(null)]).toEqual([false, false]);
+  });
+  it("la table est lue : elle décide, et « non » est un non", () => {
+    KARTE["planspiel:rechte_1223"] = "an"; wer("chefin"); tabelle("chefin"); expect(planspielDarf("chefin")).toBe(true);
+    tabelle("master"); expect(planspielDarf("chefin")).toBe(false); wer("fuhrpark"); expect(planspielDarf("fuhrpark")).toBe(false);
+  });
+  it("la clé des droits éteinte : la règle d'hier, qui voit le bouton de la ville ; jamais « pas encore lu »", () => {
+    expect(DARF.map(planspielDarf)).toEqual([false, false, false]);
+    KARTE["planspiel:fassung_1223"] = "an"; expect([planspielDarf("chefin"), planspielDarf("fuhrpark")]).toEqual([true, false]);
   });
 });

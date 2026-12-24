@@ -2,8 +2,8 @@
 //  24.12.2026 · DIE PLATTFORM « SMART + WILY » — L'ÉTAT DU CADRE, pur (Plattform.jsx le tient par useReducer ; le banc l'appelle
 //  sans navigateur). Trois choses, rien d'autre :
 //   · `reiter`  : l'onglet ouvert — un des onglets de reiter.js qui ont un contenu (« Stadt » est une porte, jamais un état) ;
-//   · `frage`   : { text, t } — la question que le cadre envoie à Wily (`startFrage` d'AssistentFrage) ; un autre `t` = une
-//                 nouvelle question, même avec le même texte ;
+//   · `frage`   : { text, t, entwurfId? } — la question que le cadre envoie à Wily (`startFrage` d'AssistentFrage) ; un autre `t` = une
+//                 nouvelle question, même avec le même texte ; `entwurfId` : le brouillon qui attend revient avec son « Ja », pas un second ;
 //   · `antwort` : la dernière réponse dite par Wily (`onAntwort`) : { id, frage, art, text, befehl } ou null.
 // ============================================================
 import { REITER, START, GESPRAECH } from "./reiter.js";
@@ -22,7 +22,7 @@ export function schritt(z, e) {
   if (e.art === "reiter") return MIT_INHALT.has(e.id) && e.id !== z.reiter ? { ...z, reiter: e.id } : z;
   if (e.art === "frage") {
     const text = String(e.satz == null ? "" : e.satz).trim();
-    return text ? { ...z, reiter: GESPRAECH, frage: { text, t: (z.frage ? z.frage.t : 0) + 1 } } : z;
+    return text ? { ...z, reiter: GESPRAECH, frage: { text, t: (z.frage ? z.frage.t : 0) + 1, ...(e.entwurfId ? { entwurfId: e.entwurfId } : {}) } } : z;
   }
   if (e.art === "antwort") return !e.x || gleich(z.antwort, e.x) ? z : { ...z, antwort: e.x };
   return z;

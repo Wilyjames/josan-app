@@ -1,14 +1,13 @@
-/* DIE PLATTFORM « SMART + WILY » · « HEUTE », « AUFTRÄGE », « VERLAUF », « FAVORITEN » (24.12.2026) — la suite de l'Unterhaltung : la même écriture, les mêmes filets, aucune boîte.
+/* DIE PLATTFORM « SMART + WILY » · « HEUTE », « VERLAUF », « FAVORITEN » (24.12.2026) — la suite de l'Unterhaltung : la même écriture, les mêmes filets, aucune boîte.
    Une phrase en tête, des lignes sous des filets, un geste discret au bout de la ligne ; à droite, derrière un filet, ce qui est à côté (le soir, les Daueraufträge).
-   Références : analyse/fein-heute-*.png, fein-auftraege-*.png. Rien n'est rendu ici : HeuteReiter, HeuteListe, ProfilTag, DauerKonto, AuftraegeListe et les
-   listes d'AssistentFrage, tels quels ; le champ et le cadre : eingabe.css. `:not(#_)` : voir feld.css. Pas de :has(). */
+   Référence : analyse/fein-heute-*.png. Rien n'est rendu ici : HeuteReiter, HeuteListe, ProfilTag, DauerKonto et les listes d'AssistentFrage, tels
+   quels ; « Aufträge » : auftraege.css ; le champ et le cadre : eingabe.css. `:not(#_)` : voir feld.css. Pas de :has(). */
 .wpl[data-wpl]{--wpl-weiter:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E")}
-.wpl:not(#_) .ja>:is(.jah,.jaa,.ja-liste){flex:0 0 auto;width:auto;margin:0 .625rem auto;padding:0 0 2.5rem;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
-.wpl:not(#_) .ja>:is(.jaa,.ja-liste){display:block;max-width:46.5rem}
-.wpl:not(#_) :is(.jaa>.jaa-liste,.ja>.ja-liste){max-height:none;overflow:visible;scrollbar-gutter:auto;-webkit-mask-image:none;mask-image:none}   /* la page défile, pas la liste */
+.wpl:not(#_) .ja>:is(.jah,.ja-liste){flex:0 0 auto;width:auto;margin:0 .625rem auto;padding:0 0 2.5rem;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.wpl:not(#_) .ja>.ja-liste{display:block;max-width:46.5rem;max-height:none;overflow:visible;scrollbar-gutter:auto;-webkit-mask-image:none;mask-image:none}   /* la page défile, pas la liste */
 
 /* ---------- la phrase en tête : la même place et la même taille sur chaque onglet ---------- */
-.wpl:not(#_) :is(.wpl-satz,.jah [data-anker="assistent.heute.stand"],.jaa-kopf>.jaa-t){margin:0;padding:0;border:0;color:var(--tinte);font-family:inherit;font-size:calc(var(--fs-5xl)*.9333);font-weight:600;line-height:1.24;letter-spacing:-.034em;text-transform:none;text-wrap:balance;overflow-wrap:break-word}
+.wpl:not(#_) :is(.wpl-satz,.jah [data-anker="assistent.heute.stand"]){margin:0;padding:0;border:0;color:var(--tinte);font-family:inherit;font-size:calc(var(--fs-5xl)*.9333);font-weight:600;line-height:1.24;letter-spacing:-.034em;text-transform:none;text-wrap:balance;overflow-wrap:break-word}
 .wpl:not(#_) .wpl-kopf>.wpl-satz{margin:0 .625rem 1.5rem}
 .wpl:not(#_) .jah [data-anker="assistent.heute.stand"]>b{color:inherit;font-weight:inherit}
 .wpl:not(#_) .jah>.jah-teil:first-child>.jah-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* « Das Wichtigste für heute » : la phrase le dit ; il reste pour qui écoute l'écran */
@@ -32,11 +31,9 @@
 .wpl:not(#_) .jah .zn-zeile[data-ton="rot"] .zn-zeile-text>small>b{color:var(--st-gefahr);font-weight:600}
 .wpl:not(#_) .jah .zn-entscheidet{max-width:11rem;padding:0;color:var(--tx-muted);font-size:var(--fs-md);line-height:1.4;text-align:end}
 
-/* les gestes : discrets, bord fin ; le « Ja » d'un ordre est en or */
-.wpl:not(#_) .ja :is(.zn-zeile>.zn-knopf,.pt-josan,.jaa-btn,.jah-neu>.ja-btn){display:inline-flex;align-items:center;justify-content:center;width:auto;max-width:100%;min-width:0;min-height:2.25rem;margin:0;padding:.375rem 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;background:none;box-shadow:none;color:var(--tinte);font-family:inherit;font-size:calc(var(--fs-md)*1.0385);font-weight:550;line-height:1.35;letter-spacing:-.008em;text-align:center;white-space:nowrap;transition:background-color .18s,border-color .18s}
-.wpl:not(#_) .ja :is(.zn-zeile>.zn-knopf,.pt-josan,.jaa-btn,.jah-neu>.ja-btn):hover:not(:disabled){border-color:color-mix(in srgb,var(--akzent) 70%,var(--linie));background:var(--flaeche);filter:none}
-.wpl:not(#_) .ja .jaa-btn.jaa-btn-stark{border-color:transparent;background:var(--akzent);color:var(--akzent-tinte);font-weight:620}
-.wpl:not(#_) .ja .jaa-btn.jaa-btn-stark:hover:not(:disabled){border-color:transparent;background:var(--akzent);filter:brightness(1.05)}
+/* les gestes : discrets, bord fin */
+.wpl:not(#_) .ja :is(.zn-zeile>.zn-knopf,.pt-josan,.jah-neu>.ja-btn){display:inline-flex;align-items:center;justify-content:center;width:auto;max-width:100%;min-width:0;min-height:2.25rem;margin:0;padding:.375rem 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;background:none;box-shadow:none;color:var(--tinte);font-family:inherit;font-size:calc(var(--fs-md)*1.0385);font-weight:550;line-height:1.35;letter-spacing:-.008em;text-align:center;white-space:nowrap;transition:background-color .18s,border-color .18s}
+.wpl:not(#_) .ja :is(.zn-zeile>.zn-knopf,.pt-josan,.jah-neu>.ja-btn):hover:not(:disabled){border-color:color-mix(in srgb,var(--akzent) 70%,var(--linie));background:var(--flaeche);filter:none}
 /* « Alle zeigen (104) », « Alle Themen (21) » : un lien en or */
 .wpl:not(#_) .jah :is(.zn,.zn-abschnitt)>.zn-knopf{display:inline-flex;align-items:center;gap:.4375rem;min-height:2.125rem;margin:.75rem 0 0;padding:0;border:0;border-radius:.25rem;background:none;box-shadow:none;color:var(--akzent-tx);font-size:var(--wpl-fs-text);font-weight:570;letter-spacing:-.01em}
 .wpl:not(#_) .jah :is(.zn,.zn-abschnitt)>.zn-knopf:hover{filter:none;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
@@ -109,31 +106,7 @@
 .wpl:not(#_) .jah-neu>.ja-btn{grid-column:1/-1;justify-self:start}
 .wpl:not(#_) .jah-neu>.ja-btn:disabled{color:var(--tx-muted);opacity:1;cursor:default}
 
-/* ---------- « Aufträge » ---------- */
-.wpl:not(#_) .jaa-kopf{display:flex;align-items:baseline;gap:.75rem;margin:0;padding:0;border:0;background:none}
-.wpl:not(#_) .jaa-kopf>.jaa-z{min-width:0;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tx-muted);font-size:calc(var(--fs-5xl)*.6667);font-weight:500;font-variant-numeric:normal;letter-spacing:-.02em}
-.wpl:not(#_) .jaa>.jaa-wartet{margin:.625rem 0 0;padding:0;border:0;background:none;color:var(--akzent-tx);font-size:var(--fs-lg);font-weight:550;line-height:1.5}
-.wpl:not(#_) .jaa>.jaa-leer{margin:.75rem 0 0;padding:0;border:0;background:none;color:var(--tx-body);font-size:var(--fs-lg);font-style:normal;line-height:1.5}
-.wpl:not(#_) .jaa>.jaa-liste{display:block;margin:1.5rem 0 0;padding:0;border:0;border-top:1px solid var(--linie);border-radius:0;background:none;box-shadow:none;list-style:none}
-.wpl:not(#_) .jaa-liste>.jaa-zeile{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;align-content:center;align-items:baseline;gap:.1875rem .25rem;min-height:4.5rem;margin:0;padding:.75rem 0;border:0;border-bottom:1px solid var(--linie);border-radius:0;background:none;box-shadow:none;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.4;opacity:1}
-.wpl:not(#_) .jaa-liste>.jaa-zeile::before,.wpl:not(#_) .jaa-zeile>.jaa-wer:empty,.wpl:not(#_) .jaa-zeile[data-stufe="ausfuehren"]>.jaa-p:not(.jaa-p-stand){content:none;display:none}   /* le niveau « Wartet auf dein Ja » redit l'état d'une ligne ouverte, et contredit celui d'une ligne finie */
-.wpl:not(#_) .jaa-zeile>.jaa-zeile-t{grid-area:1/1/auto/5;min-width:0;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:600;line-height:1.35;letter-spacing:-.018em;overflow-wrap:break-word}
-.wpl:not(#_) .jaa-zeile-t>.jaa-zeit{color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;letter-spacing:0}
-.wpl:not(#_) .jaa-zeile>:is(.jaa-p,.jaa-wer,.jaa-zeit){width:auto;min-width:0;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font-size:inherit;font-weight:400;font-variant-numeric:normal;letter-spacing:0;text-transform:none;white-space:normal}
-.wpl:not(#_) .jaa-zeile>.jaa-wer{grid-area:2/1}
-.wpl:not(#_) .jaa-zeile>.jaa-zeit{grid-area:2/2}
-.wpl:not(#_) .jaa-zeile>.jaa-wer:empty+.jaa-zeit{grid-area:2/1/auto/3}
-.wpl:not(#_) .jaa-zeile>.jaa-p:not(.jaa-p-stand){grid-area:2/3}
-.wpl:not(#_) .jaa-zeile>.jaa-wer:not(:empty)+.jaa-zeit::before,.wpl:not(#_) .jaa-zeile>.jaa-p:not(.jaa-p-stand)::before{content:"· "}
-.wpl:not(#_) .jaa-zeile>.jaa-p.jaa-p-stand{grid-area:1/5/3/auto;align-self:center;justify-self:end;padding-inline-start:.875rem;white-space:nowrap;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:550;letter-spacing:-.008em}
-.wpl:not(#_) .jaa-zeile[data-stand="offen"]>.jaa-p-stand{color:var(--akzent-tx)}
-.wpl:not(#_) .jaa-zeile[data-stand="erledigt"]>.jaa-p-stand{color:var(--st-ok)}
-.wpl:not(#_) .jaa-zeile[data-stand="gescheitert"]>.jaa-p-stand{color:var(--st-gefahr)}
-.wpl:not(#_) .jaa-zeile>.jaa-grund{grid-area:auto/1/auto/-1;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--tx-body);font-size:var(--wpl-fs-text);font-style:normal;line-height:1.45}
-.wpl:not(#_) .jaa-zeile>.jaa-akt{grid-area:auto/1/auto/-1;display:flex;flex-flow:row wrap;gap:.5rem;margin:.625rem 0 .125rem;padding:0;border:0}
-
 /* ---------- « Verlauf », « Favoriten » : une question par ligne ; un appui la pose de nouveau ---------- */
-.wpl:not(#_) .ja>.ja-liste{display:block}
 .wpl:not(#_) .ja-liste>.ja-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 .75rem;min-height:4.5rem;margin:0;padding:0;border:0;border-bottom:1px solid var(--linie);border-radius:0;background:none;box-shadow:none}
 .wpl:not(#_) .ja-liste>.ja-zeile::before,.wpl:not(#_) .ja-liste>.ja-zeile::after{content:none}
 .wpl:not(#_) .ja-liste>.ja-zeile:first-child{border-top:1px solid var(--linie)}
@@ -147,7 +120,7 @@
 .wpl:not(#_) .ja-liste>.ja-mehr:hover{color:var(--st-gefahr);text-decoration:underline;text-underline-offset:.25em}
 .wpl:not(#_) .ja>.ja-liste>.ja-stumm{padding:0;color:var(--tx-body);font-size:var(--fs-lg)}
 
-.wpl:not(#_) .ja :is(.zn-knopf,.zn-zeile-text,.pt-z,.pt-josan,.pt-knoepfe>button,.jaa-btn,.ja-zeile-t,.jw-knopf):focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem;box-shadow:none}
+.wpl:not(#_) .ja :is(.zn-knopf,.zn-zeile-text,.pt-z,.pt-josan,.pt-knoepfe>button,.ja-zeile-t,.jw-knopf):focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem;box-shadow:none}
 
 /* ---------- fenêtre étroite : la liste, puis dessous ce qui est à côté ---------- */
 @media (max-width:72rem){
@@ -158,23 +131,19 @@
 }
 /* ---------- téléphone ---------- */
 @media (max-width:40rem){
-.wpl:not(#_) .ja>:is(.jah,.jaa,.ja-liste){margin:0 0 auto}
+.wpl:not(#_) .ja>:is(.jah,.ja-liste){margin:0 0 auto}
 .wpl:not(#_) .wpl-kopf>.wpl-satz{margin:0 .5rem 1.125rem}
-.wpl:not(#_) :is(.wpl-satz,.jah [data-anker="assistent.heute.stand"],.jaa-kopf>.jaa-t){font-size:calc(var(--fs-5xl)*.8);line-height:1.26}
-.wpl:not(#_) .jah .zn-liste,.wpl:not(#_) .jaa>.jaa-liste{margin-top:1.125rem}
+.wpl:not(#_) :is(.wpl-satz,.jah [data-anker="assistent.heute.stand"]){font-size:calc(var(--fs-5xl)*.8);line-height:1.26}
+.wpl:not(#_) .jah .zn-liste{margin-top:1.125rem}
 .wpl:not(#_) .jah .zn-zeile{grid-template-columns:minmax(0,1fr);justify-items:start;gap:.125rem;padding:.3125rem 0 .9375rem}
 .wpl:not(#_) .jah .zn-zeile>.zn-zeile-text{width:100%;min-height:var(--tap,2.75rem)}
 .wpl:not(#_) .jah .zn-entscheidet{max-width:none;text-align:start}
 .wpl:not(#_) .jah .pt li:not(.pt-leise){grid-template-columns:minmax(0,1fr);justify-items:start}
 .wpl:not(#_) .jah .pt li>.pt-josan{margin:0 0 .9375rem}
 .wpl:not(#_) .jah-neu :is(input.inp,.jw-knopf,.zeit-feld){height:var(--tap,2.75rem);font-size:max(1rem,var(--wpl-fs-text))}
-.wpl:not(#_) .jaa-liste>.jaa-zeile{grid-template-columns:auto auto minmax(0,1fr)}
-.wpl:not(#_) .jaa-zeile>.jaa-zeile-t{grid-area:1/1/auto/-1}
-.wpl:not(#_) .jaa-zeile>.jaa-p.jaa-p-stand{grid-area:3/1/auto/-1;align-self:start;justify-self:start;padding:.1875rem 0 0}
-.wpl:not(#_) .ja .jaa-akt>.jaa-btn{flex:0 1 auto}
 }
 @media (pointer:coarse),(max-width:40rem){
-.wpl:not(#_) .ja :is(.zn-zeile>.zn-knopf,.pt-josan,.jaa-btn,.jah-neu>.ja-btn,.jah-zeile .ja-btn),.wpl:not(#_) .jah :is(.zn,.zn-abschnitt)>.zn-knopf,.wpl:not(#_) .ja-liste>.ja-mehr{min-height:var(--tap,2.75rem)}
+.wpl:not(#_) .ja :is(.zn-zeile>.zn-knopf,.pt-josan,.jah-neu>.ja-btn,.jah-zeile .ja-btn),.wpl:not(#_) .jah :is(.zn,.zn-abschnitt)>.zn-knopf,.wpl:not(#_) .ja-liste>.ja-mehr{min-height:var(--tap,2.75rem)}
 .wpl:not(#_) .ja-liste>.ja-zeile>.ja-ic{width:var(--tap,2.75rem);height:var(--tap,2.75rem)}
 }
-@media (prefers-reduced-motion:reduce){.wpl:not(#_) .ja :is(.jah,.jaa,.ja-liste) :is(button,span),.wpl:not(#_) .jah :is(button,.pt-z)::after,.wpl:not(#_) .jah .zn-knopf::before{transition:none}}
+@media (prefers-reduced-motion:reduce){.wpl:not(#_) .ja :is(.jah,.ja-liste) :is(button,span),.wpl:not(#_) .jah :is(button,.pt-z)::after,.wpl:not(#_) .jah .zn-knopf::before{transition:none}}

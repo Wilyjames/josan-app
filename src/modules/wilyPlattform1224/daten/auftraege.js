@@ -12,27 +12,14 @@ import { ANTWORT_FEHLT, WARTET_AUF_NETZ } from "../../../lib/assistent/antwortFe
 import { DAUER_STAND } from "../../../lib/assistent/dauerauftraege.js";
 import { rhythmusWorte } from "../../../lib/assistent/heute.js";
 import { profilWort } from "../../../lib/assistent/staffelstab.js";
-import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+import { berlinTag } from "../../../lib/dates.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { WACHE_FAKT } from "../../assistent/handelnKonto.js";
-import { uhrVon } from "./quellen.js";
+import { tagVon, wannWort } from "./quellen.js";
 
 const txt = (v) => (v == null ? "" : String(v)).replace(/\s+/g, " ").trim();
 const punkte = (...t) => t.filter(Boolean).join(" · ");
 const zeit = (iso) => { const ms = Date.parse(txt(iso)); return Number.isFinite(ms) ? ms : null; };
-const kurzTag = (tag, heute) => { const [j, m, t] = tag.split("-"); return `${t}.${m}.${j === heute.slice(0, 4) ? "" : j}`; };
-/** Le jour d'un instant, en un mot : « heute », « gestern », « morgen », « 21.12. » (jour de Berlin) ; illisible : "". */
-function tagVon(iso, jetzt) {
-  const ms = zeit(iso); if (ms === null) return "";
-  const tag = berlinTag(new Date(ms)), heute = berlinTag(new Date(jetzt));
-  return tag === heute ? tt("heute") : tag === berlinTagPlus(heute, -1) ? tt("gestern") : tag === berlinTagPlus(heute, 1) ? tt("morgen") : kurzTag(tag, heute);
-}
-/** « 16:20 Uhr » aujourd'hui, sinon « gestern, 16:20 Uhr », « 21.12., 16:20 Uhr ». `immer` : dit aussi « heute ». */
-export function wannWort(iso, jetzt = Date.now(), immer = false) {
-  const tag = tagVon(iso, jetzt); if (!tag) return "";
-  const uhr = `${uhrVon(zeit(iso))} ${tt("Uhr")}`;
-  return tag === tt("heute") && !immer ? uhr : `${tag}, ${uhr}`;
-}
-
 const SCHWEBT = (grund) => (grund.endsWith(ANTWORT_FEHLT.text) ? "Nicht bestätigt" : grund === WARTET_AUF_NETZ.text ? "Wartet auf Netz" : "");
 const TON = Object.freeze({ offen: "gold", erledigt: "gut", gescheitert: "rot" });
 
@@ -42,7 +29,8 @@ function zeile(a, { jetzt, laeuft }) {
   const schwebt = stand === "gescheitert" ? SCHWEBT(grund) : "", gesagt = frage && frage !== titel ? `„${frage}“` : "";
   return {
     id: a.id, titel, stand: lauf ? "laeuft" : stand, zeit: zeit(a.zeit), roh: a,
-    unter: punkte(stand === "gescheitert" && grund ? tt(grund) : gesagt, wannWort(a.zeit, jetzt)),
+    unter: punkte(stand === "gescheitert" && grund ? tt(fehlerKlartext(grund)) : gesagt,   // le motif de la porte, jamais un message technique brut
+      wannWort(a.zeit, jetzt)),
     standText: tt(lauf ? "Läuft" : schwebt || txt(a.standText) || stand), ton: lauf || schwebt ? "still" : TON[stand] || "still",
     // la phrase revient avec SON brouillon : le « Ja » le ferme, aucun second (startFrage.entwurfId)
     ansehen: stand === "offen" && !lauf && frage ? { satz: frage, entwurfId: a.id } : null, verwerfen: stand === "offen" && !lauf,

@@ -13,13 +13,13 @@ const UEBER = "Smart · Vorschlag für diese Woche";
 const planBild = (t) => (t.wert ? { ...t.wert.karte, um: uhrVon(t.um) }
   : { ueber: tt(UEBER), zahl: null, einheit: "", danach: "", schritte: [], liste: "", sicht: null, ohne: null, uebernehmbar: false, um: null, ...(t.stand === "laedt" ? { art: "laedt", satz: tt("Die Woche wird gerechnet …") } : { art: "nicht", satz: `${tt("Nicht gelesen")}: ${tt("Wochenplan")}` }) });
 
-/** @returns { nacht, karten, zahl, laedt } */
-export function smartBild(teile = {}) {
+/** `jetzt` : l'heure de l'écran — ce qui a une fin (l'Einspruch d'un pas annoncé) se dit d'après elle. @returns { nacht, karten, zahl, laedt } */
+export function smartBild(teile = {}, { jetzt = Date.now() } = {}) {
   const { plan, nacht, entscheidungen, bericht } = teile || {}, laedt = [plan, nacht, entscheidungen, bericht].some((t) => t && t.stand === "laedt"), oben = plan ? planBild(plan) : null;
   const karten = [
     nacht && (nacht.wert ? nachtKarte(nacht.wert.probe) : nacht.stand === "laedt" ? rechnetKarte("nacht") : nichtGelesenKarte("nacht", "Wochenplan")),
     entscheidungen && (entscheidungen.stand === "laedt" ? null : entscheidungKarte(entscheidungen.wert)),
-    bericht && bericht.wert ? berichtKarte(bericht.wert.sicht) : null,
+    bericht && bericht.wert ? berichtKarte(bericht.wert.sicht, { fristen: bericht.wert.fristen, jetzt }) : null,
   ].filter(Boolean);
   const n = (oben && oben.art === "besser" ? 1 : 0) + karten.filter((k) => k.stand === "gelesen" && k.zahl !== null).length;
   return { nacht: oben, karten, laedt, zahl: laedt || !n ? null : n };

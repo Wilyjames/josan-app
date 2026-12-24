@@ -8,8 +8,9 @@
 //  RIEN NE PART AVANT QUE L'ONGLET « SMART » S'OUVRE : « Start » est la première page de l'app, elle ne fait que montrer ce qui est déjà là.
 //  L'une après l'autre, la plus légère d'abord : deux calculs lourds ne courent jamais ensemble. Refait quand le plan a changé, ou quand la
 //  valeur est trop vieille ; pendant ce temps l'ancienne reste, avec SON heure. En mémoire seulement, jamais sur l'appareil.
+//  Une valeur qui ne vaut que jusqu'à une heure donnée (`bis` : la fin d'une Einspruchsfrist, smartFrist.js) est relue dès que cette heure passe.
 // ============================================================
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { hatRecht } from "../../../lib/rechte.js";
@@ -20,6 +21,7 @@ import { merkAus, merkSchreiben } from "../../zwillingNacht/merken.js";
 import { nachtProbeAn } from "../../zwillingNacht/schalter.js";
 import { zwillingNeuAn } from "../../zwillingNeu/kern/schalter.js";
 import { planVon, profilVon, zeitVon } from "./quellen.js";
+import { useRechtStand } from "./rechtStand.js";
 
 /** L'onglet « Smart » ouvert : plus vieux que cela, on refait (comme la liste, kern/faelle.js) ; ailleurs, passé une heure, ce n'est plus montré. */
 export const FRISCH_MS = 5 * 60000, STILL_MS = 60 * 60000;
@@ -32,8 +34,9 @@ export const werVonAkteur = () => { const a = verlaufAkteur() || {}; return `${a
 
 export const TEILE = Object.freeze([
   { id: "bericht", an: () => autopilotBerichtAn(), async holen({ profil, jetzt }) {
-    const [lesen, sicht] = await Promise.all([import("../../zwillingBericht/lesen.js"), import("../../zwillingBericht/bericht.js")]), roh = await lesen.berichtLesen({ profil, jetzt });
-    return { roh, sicht: sicht.berichtSicht(roh) };   // `sicht` null : rien de lisible pour ce profil, la carte n'existe pas (comme BerichtZeile.jsx)
+    const [lesen, sicht, frist] = await Promise.all([import("../../zwillingBericht/lesen.js"), import("../../zwillingBericht/bericht.js"), import("./smartFrist.js")]);
+    const L = frist.leserMitFristen(), gelesen = await lesen.berichtLesen({ profil, jetzt, leser: L.leser }), fristen = L.fristen(jetzt), roh = frist.mitTag(gelesen, fristen, jetzt);
+    return { roh, sicht: sicht.berichtSicht(roh), fristen, bis: frist.ersteFrist(fristen) };   // `sicht` null : rien de lisible pour ce profil, la carte n'existe pas (comme BerichtZeile.jsx)
   } },
   { id: "plan", vomPlan: true, an: () => besterPlanVorSendenAn() && siehtPlan(), async holen({ jetzt }) {
     const [rechnen, sicht] = await Promise.all([import("../../einsatzsteuerung/besterPlan/rechnen.js"), import("./smartPlan.js")]), roh = await rechnen.besterPlanRechnen({});
@@ -50,13 +53,16 @@ export const LEBENDE = Object.freeze([
 ]);
 
 const LEER = Object.freeze({ wer: null, teile: Object.freeze({}) });
+/** L'instant où ce qu'une pièce montre cesse d'être vrai ; sans fin connue : null. */
+const bisVon = (x) => (x && x.wert && Number.isFinite(x.wert.bis) ? x.wert.bis : null);
+const vorbei = (x, jetzt) => { const bis = bisVon(x); return bis !== null && jetzt >= bis; };
 /** `teile[id]` = { stand: "laedt" | "da" | "nicht", wert, um, plan } ; pas de clé ou pas le droit : absent. */
 export function smartStandNeu({ teile = TEILE, lebende = LEBENDE, uhr = Date.now } = {}) {
   let S = LEER, laeuft = false, wunsch = null, letzter = null; const hoerer = new Set(), folge = new Map();
   const setz = (neu) => { S = neu; for (const f of [...hoerer]) f(); };
   const setzTeil = (wer, id, x) => { if (S.wer === wer) setz({ ...S, teile: { ...S.teile, [id]: { ...S.teile[id], ...x } } }); };
   const an = (t, o) => { try { return t.an(o) === true; } catch { return false; } };
-  const faellig = (t, o) => { const x = S.teile[t.id]; if (!x || x.um == null) return true; const alter = uhr() - x.um; return alter >= o.frisch || (!!t.vomPlan && x.plan !== o.plan && alter >= RUHE_MS); };
+  const faellig = (t, o) => { const x = S.teile[t.id]; if (!x || x.um == null || vorbei(x, uhr())) return true; const alter = uhr() - x.um; return alter >= o.frisch || (!!t.vomPlan && x.plan !== o.plan && alter >= RUHE_MS); };
   const los = (id) => { const h = folge.get(id); folge.delete(id); if (h) Promise.resolve(h).then((f) => { if (typeof f === "function") f(); }, () => {}); };
   async function lauf() {
     laeuft = true;
@@ -95,21 +101,31 @@ export function smartStandNeu({ teile = TEILE, lebende = LEBENDE, uhr = Date.now
 
 export const SMART = smartStandNeu();
 const VOM_PLAN = new Set(TEILE.filter((t) => t.vomPlan).map((t) => t.id));
-/** Hors de l'onglet « Smart », ce qui a été calculé ne vaut que s'il vaut encore EN ENTIER : tout est lu, depuis moins d'une heure, sur le plan de maintenant. Sinon rien : ni ligne ni nombre. PUR. */
+/** Hors de l'onglet « Smart », ce qui a été calculé ne vaut que s'il vaut encore EN ENTIER : tout est lu, depuis moins d'une heure, sur le plan de maintenant, et aucune Frist n'est passée. Sinon rien : ni ligne ni nombre. PUR. */
 export function nochGueltig(teile, { plan = null, jetzt }) {
   const l = Object.entries(teile || {});
-  return l.length && l.every(([id, x]) => x.stand !== "laedt" && jetzt - x.um < STILL_MS && (!VOM_PLAN.has(id) || x.plan === plan)) ? teile : LEER.teile;
+  return l.length && l.every(([id, x]) => x.stand !== "laedt" && jetzt - x.um < STILL_MS && !vorbei(x, jetzt) && (!VOM_PLAN.has(id) || x.plan === plan)) ? teile : LEER.teile;
 }
 
-/** Les pièces de Smart de ce compte. `offen` : l'onglet « Smart » est à l'écran — lui seul fait partir les lectures ; ailleurs, on montre ce qui est déjà là.
- *  `halt` : la personne coche et décoche les pas du plan : rien n'est refait sous ses doigts (la feuille « Übernehmen » relit tout de toute façon). */
+/** La prochaine heure où une pièce cesse d'être vraie ; aucune : null. */
+export const naechsteFrist = (teile) => { const l = Object.values(teile || {}).map(bisVon).filter((t) => t !== null); return l.length ? Math.min(...l) : null; };
+
+/** Les pièces de Smart de ce compte : { teile, jetzt }. `offen` : l'onglet « Smart » est à l'écran — lui seul fait partir les lectures ; ailleurs, on montre ce qui est déjà là.
+ *  `halt` : la personne coche et décoche les pas du plan : rien n'est refait sous ses doigts (la feuille « Übernehmen » relit tout de toute façon).
+ *  `jetzt` : la minute de la plateforme, ou l'instant où une Frist vient de passer — à cette seconde l'écran se redessine, et l'onglet ouvert relit. */
 export function useSmartTeile(ctx, { offen = false, halt = false } = {}) {
+  useRechtStand();
   const profil = profilVon(ctx), wer = profil ? werVonAkteur() : "", plan = planVon(ctx)().weeks || null, minute = Math.floor(zeitVon(ctx).getTime() / 6e4);
-  const S = useSyncExternalStore(SMART.abonnieren, SMART.stand, SMART.stand);
+  const S = useSyncExternalStore(SMART.abonnieren, SMART.stand, SMART.stand), [nun, setNun] = useState(0), jetzt = Math.max(minute * 6e4, nun), frist = S.wer === wer ? naechsteFrist(S.teile) : null;
+  useEffect(() => {
+    if (frist === null) return undefined;
+    const t = setTimeout(() => setNun(Date.now()), Math.min(Math.max(0, frist - Date.now()) + 50, 2 ** 31 - 1)); return () => clearTimeout(t);   // un rien après : jamais une minuterie en avance
+  }, [frist]);
   useEffect(() => {
     if (!offen || halt || !profil || (typeof document !== "undefined" && document.hidden)) return undefined;
     return imLeerlauf(() => { SMART.holen({ wer, profil, plan }); }, 800);
-  }, [offen, halt, profil, wer, plan, minute]);
+  }, [offen, halt, profil, wer, plan, jetzt]);
   useEffect(() => (offen ? () => SMART.still() : undefined), [offen]);
-  return useMemo(() => (S.wer !== wer ? LEER.teile : offen ? S.teile : nochGueltig(S.teile, { plan, jetzt: minute * 6e4 })), [S, wer, offen, plan, minute]);
+  const teile = useMemo(() => (S.wer !== wer ? LEER.teile : offen ? S.teile : nochGueltig(S.teile, { plan, jetzt })), [S, wer, offen, plan, jetzt]);
+  return { teile, jetzt };
 }
