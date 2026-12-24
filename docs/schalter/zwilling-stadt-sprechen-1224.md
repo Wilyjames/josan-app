@@ -15,6 +15,8 @@ Module : `src/modules/planspielFassung/stadtSprechen/schalter.js`.
 - « Was wäre, wenn … fehlt? » dans la ville : la page pose la panne elle-même dans « Was wäre wenn? » (simulation ; rien n'est écrit).
 - « Mach das » (aussi « Ja », « ok ») après la réponse : le meilleur Weg devient une phrase d'ordre que Josan exécute déjà, avec sa carte « Ja » et son Rückgängig : « Plane <Name> am <Datum> in <Baustelle> als <Funktion> » quand une place est libre et qu'une seule personne entre, sinon « Such einen Ersatz am <Datum> in <Baustelle> » (Planungsassistent). Un véhicule seul ou aucun Weg : rien n'est proposé.
 
+- « Zeig mir … » dit dans l'assistant de l'app : quand la réponse est là, la ville s'ouvre d'elle-même sur le cas et sa chaîne (but `{ fall, zeig: true }` ; cas non lus : la maison « Hier hakt es »). Sans « zeig mir » : le bouton de la réponse, comme avant.
+
 ## Ce que la clé ne change pas
 
 Les droits (seul qui ouvre la ville reçoit ces réponses ; un cas qu'un profil ne voit pas n'est pas dit), la paie, l'entête, le menu, la navigation. Rien n'est écrit : « Gerechnet, nicht ausgeführt. » Une lecture qui manque se dit, jamais 0. Demande `josan:zwilling_eins_1223` allumée.
