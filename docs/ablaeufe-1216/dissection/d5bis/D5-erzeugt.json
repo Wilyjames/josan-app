@@ -214,8 +214,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/stundenKetteLaden.js:36",
-    "src/modules/zwillingRegler/stundenKetteLaden.js:41"
+    "src/modules/zwillingRegler/stundenKetteLaden.js:37",
+    "src/modules/zwillingRegler/stundenKetteLaden.js:42"
    ]
   },
   {
@@ -1050,7 +1050,7 @@
    "ecran": "LN-Postfach, bande du Zwilling (etape5/ZwillingModulBand.jsx → useBandHandeln)",
    "ausloeser": "ouverture d'écran (automatique, niveau d'autonomie de la ligne ≥ BAND_HANDELN_STUFE)",
    "profil": "lnb",
-   "recht": "src/modules/ln/postfachFile.js:357 (domaine dateien) ; src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "recht": "src/modules/ln/postfachFile.js:370 (domaine dateien) ; src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
    "peutAussi": [
     "master",
     "chefin",
@@ -1391,7 +1391,8 @@
    "wo": [
     "src/lib/ketten/repository.js:567",
     "src/lib/ketten/repository.js:805",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:280"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:280",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:243"
    ]
   },
   {
@@ -1422,7 +1423,9 @@
     "src/lib/ketten/eineHand.js:104",
     "src/lib/ketten/repository.js:914",
     "src/lib/ketten/repository.js:946",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:281"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:244"
    ]
   },
   {
@@ -4560,6 +4563,13 @@
    "grund": "hört, wenn die Seite wieder sichtbar wird (visibilitychange), und liest die Kosten neu ; schreibt nichts, nur der Name gleicht einer Porte",
    "wo": [
     "src/modules/planspiel1215/host/plan1222/wirtschaft/frisch.js:47"
+   ]
+  },
+  {
+   "titel": "Ab wie vielen Fällen? (SchwellenZahlen.jsx)",
+   "grund": "Ab wie vielen Fällen (Stufe 3, 4, 5) : RPC zwilling_schwelle_setzen, seul l'Administrator (serveur, 20261224003800) ; clé zwilling:schwellen_admin_1224 AUS ; encore sans Ablauf",
+   "wo": [
+    "src/modules/zwillingRegler/selbst/SchwellenZahlen.jsx:64"
    ]
   }
  ],

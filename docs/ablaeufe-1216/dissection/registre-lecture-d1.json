@@ -4912,12 +4912,12 @@
    ]
   },
   "src/modules/koordination/gfPeriode.js": {
-   "lignes": 39,
+   "lignes": 48,
    "tranches": [
     [
      1,
-     39,
-     "Interrupteur gf:cockpit_periode (gfCockpitPeriodeAn) et GF_COCKPIT_PERIODEN monat/quartal/jahr ; periodeSchritt(anker, periode, richtung) avance/recule d'un jour, d'une semaine, d'un mois, d'un quartal (3 mois, après setDate(1)) ou d'un an sur une copie de la date, rend aujourd'hui si illisible. Logique pure, aucune écriture, aucune garde de droit (le droit rentab est lu ailleurs)."
+     48,
+     "Interrupteur gf:cockpit_periode (gfCockpitPeriodeAn) et GF_COCKPIT_PERIODEN monat/quartal/jahr ; periodeSchritt(anker, periode, richtung) avance/recule d'un jour, d'une semaine, d'un mois, d'un quartal (3 mois, après setDate(1)) ou d'un an sur une copie de la date, rend aujourd'hui si illisible. Logique pure, aucune écriture, aucune garde de droit (le droit rentab est lu ailleurs). 24.12 (Z5) : periodeGrenzen (premier et dernier jour du mois, du trimestre ou de l'année, jour de Berlin) et gfPlanFehlt (une semaine de la période pas lue : Erlöse, Kosten et Gewinn non mesurés, au lieu de 0,00 €). Pur."
     ]
    ]
   },
@@ -5552,12 +5552,12 @@
    ]
   },
   "src/modules/ma-design/vorschau/heuteSeed.js": {
-   "lignes": 91,
+   "lignes": 92,
    "tranches": [
     [
      1,
-     91,
-     "Seed DEV (jamais en prod, importé seulement par HeuteVorschau.jsx) pour le banc d'écart : SEED_JETZT (vor/laeuft/nach/frei), une Schicht s5 BS-014, la semaine KW46, la table Z des lignes à faire (unterschreiben, PSA, Einweisung, Präsenz, LN, Unterweisung, FG, Tankbeleg, bestätigen, Verfügbarkeit), zuDok/zu (documents à signer), mappe, aushaenge, neuInTeam, josanHinweis, et heuteSeed(moment) qui rend les props de MaHeute, l'en-tête et les check-ins. Données fictives en mémoire, callbacks vides : aucune écriture, aucun profil réel, aucun signal."
+     92,
+     "Seed DEV (jamais en prod, importé seulement par HeuteVorschau.jsx) pour le banc d'écart : SEED_JETZT (vor/laeuft/nach/frei), une Schicht s5 BS-014, la semaine KW46, la table Z des lignes à faire (unterschreiben, PSA, Einweisung, Präsenz, LN, Unterweisung, FG, Tankbeleg, bestätigen, Verfügbarkeit), zuDok/zu (documents à signer), mappe, aushaenge, neuInTeam, josanHinweis, et heuteSeed(moment) qui rend les props de MaHeute, l'en-tête et les check-ins. Données fictives en mémoire, callbacks vides : aucune écriture, aucun profil réel, aucun signal. 24.12 (Z5) : les heures du jeu d'essai se lisent en heure de Berlin (alsBerlin, h125)."
     ]
    ]
   },
@@ -7057,12 +7057,12 @@
    ]
   },
   "src/modules/maTabbar/MaNav.jsx": {
-   "lignes": 48,
+   "lignes": 50,
    "tranches": [
     [
      1,
-     48,
-     "Navigation MA de la palette (profil mitarbeiter) : sous 1024 px barre du bas .mx-tabbar, au-delà menu de gauche .mx-side avec LinienLogo et bouton profil (kopfMenuOeffnen sinon onProfil/setTab profil) ; boutons des 6 onglets → setTab (état de navigation, l.22 cité dans D1), pastilles injectées via PastilleKlasseKontext, état local ruhig (menu retiré après clic jusqu'à mouseleave/focus), attribut data-grossziel. Aucune écriture persistante."
+     50,
+     "Navigation MA de la palette (profil mitarbeiter) : sous 1024 px barre du bas .mx-tabbar, au-delà menu de gauche .mx-side avec LinienLogo et bouton profil (kopfMenuOeffnen sinon onProfil/setTab profil) ; boutons des 6 onglets → setTab (état de navigation, l.22 cité dans D1), pastilles injectées via PastilleKlasseKontext, état local ruhig (menu retiré après clic jusqu'à mouseleave/focus), attribut data-grossziel. Aucune écriture persistante. 24.12 (Z5) : hfTexteMa() au rendu : « 37:30 Std. », jamais « h » (hotfix:texte_1214) ; affichage seul."
     ]
    ]
   },

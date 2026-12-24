@@ -422,10 +422,10 @@
      "schutz": null,
      "geste": "fuhrpark.zuordnenPeriode",
      "titel_de": "Fahrzeugvorschlag übernehmen (Zuordnung für den Zeitraum)",
-     "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+     "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33",
      "schreibt": "Fahrzeugzuordnung (fp.zuordnenPeriode mit akteur, ggf. Grund)",
      "profil": "Fuhrpark-Profil ohne nurLesen",
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:27",
      "stufen": {
       "1": "Regler ohne Wirkung: die Geste ist fest ein Klick; keine Stufe wird gelesen, der Zwilling zeigt nur den Befund",
       "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Befund mit Knopf, kein Stufenregler",
@@ -436,14 +436,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+      "3": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26"
+      "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:27"
      }
     }
    ],
@@ -1243,7 +1243,7 @@
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:104",
+   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:105",
    "text_de": "Liest state:monatsabschluss (auf Status reduziert) für die Kette der Stunde",
    "marke": "Lohn — D-LOHN"
   },
@@ -1361,10 +1361,10 @@
   },
   {
    "id": "fuhrpark.zuordnenPeriode",
-   "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+   "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33",
    "schreibt": "Fahrzeugzuordnung",
    "profil": "Fuhrpark ohne nurLesen",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:27"
   },
   {
    "id": "durchfuehrung.alleDurchgefuehrt",
@@ -1431,10 +1431,10 @@
   },
   {
    "id": "regler.sollSetzen",
-   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:36",
+   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:37",
    "schreibt": "RPC zwilling_soll_setzen + Journal zwilling_soll",
    "profil": "Geschäftsführung/Administrator (42501)",
-   "rechtZeile": "src/modules/zwillingRegler/stundenKetteLaden.js:15"
+   "rechtZeile": "src/modules/zwillingRegler/stundenKetteLaden.js:16"
   },
   {
    "id": "regler.traegerSetzen",

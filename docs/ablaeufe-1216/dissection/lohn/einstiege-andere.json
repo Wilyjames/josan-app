@@ -787,7 +787,7 @@
  {
   "quelle": "D2/ln1.json",
   "ablauf_oder_id": "ln.postfachPrioritaetSetzen",
-  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383 | doutes=Les t"
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396 | doutes=Les t"
  },
  {
   "quelle": "D2/ln2.json",
@@ -867,7 +867,7 @@
  {
   "quelle": "D2/ln3.json",
   "ablauf_oder_id": "ln.postfachPrioritaetSetzen",
-  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383 | doutes=Les t"
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396 | doutes=Les t"
  },
  {
   "quelle": "D2/projekte1.json",
@@ -1217,7 +1217,7 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingRegler/stundenKetteLaden.js:103 Liest state:monatsabschluss (auf Status reduziert) für die Kette der Stunde"
+  "text": "src/modules/zwillingRegler/stundenKetteLaden.js:104 Liest state:monatsabschluss (auf Status reduziert) für die Kette der Stunde"
  },
  {
   "quelle": "D5bis",

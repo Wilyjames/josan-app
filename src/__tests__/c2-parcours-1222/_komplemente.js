@@ -881,7 +881,30 @@ export const Z2_ZAHLEN_APP = Object.freeze([
   Object.freeze(["{SE&&<><NichtGelesen von={SE}/><OhneLohnsatz zahl={erg&&erg[0]&&erg[0].ohneSatz} anker=\"finanzen.ohne-lohnsatz\"/><PauschalenNichtImGewinn betrag={sum.aus+orphan}/></>}", ""]),
   Object.freeze(["${nichtGelesenText(SE)?`Nicht gelesen: ${nichtGelesenText(SE)}. Gewinn und Marge stehen ohne diese Kosten.\\n`:\"\"}", ""]),
 ]);
+/** Lohn-Kopf (24.12.2026, b13413e5b13) : « Std. » au lieu de « h » dans les titres et les notes d'App.jsx ; des mots seulement, aucun calcul. Retirées en premier : une fois chacune, ou absentes. */
+export const STD_APP = Object.freeze([
+  Object.freeze(["Netto Std.\")}</s", "Netto h\")}</s"]),
+  Object.freeze(["IL_H} Std./Woche`}", "IL_H} h/W`}"]),
+  Object.freeze([" {tt(\"Std./Woche\")}</s", " {tt(\"h/W\")}</s"]),
+  Object.freeze(["er 11 Std. zwisc", "er 11 h zwisc"]),
+  Object.freeze([" {tt(\"Std./Woche\")}</e", " {tt(\"h/W\")}</e"]),
+  Object.freeze([" {tt(\"Std./Monat\")}{wl", " {tt(\"h/M\")}{wl"]),
+  Object.freeze([" {tt(\"Std. gepla", " {tt(\"h gepla"]),
+  Object.freeze([" {tt(\"Std. falle", " {tt(\"h falle"]),
+  Object.freeze([".roh} Std. → ${k", ".roh} h → ${k"]),
+  Object.freeze(["iert} Std.`:\"\"}`", "iert} h`:\"\"}`"]),
+  Object.freeze(["tt(\"Netto Std.\")}</th></", "tt(\"Netto h\")}</th></"]),
+  Object.freeze(["Netto Std.\")}>{f", "Netto h\")}>{f"]),
+  Object.freeze(["tt(\"Netto Std.\")}</th>{i", "tt(\"Netto h\")}</th>{i"]),
+  Object.freeze(["(\"Ist Std.\")}</t", "(\"Ist h\")}</t"]),
+  Object.freeze(["(\"Ist Std.\")}</b", "(\"Ist h\")}</b"]),
+  Object.freeze(["tt(\"Σ Std.\")}</t", "tt(\"Σ h\")}</t"]),
+  Object.freeze(["\"Tag\")}</th><th className=\"r\">Std.</th><th className=\"r\">{tt(\"Ei", "\"Tag\")}</th><th className=\"r\">h</th><th className=\"r\">{tt(\"Ei"]),
+  Object.freeze(["tion\")}</th><th className=\"r\">Std.</th><th className=\"r\">{tt(\"Se", "tion\")}</th><th className=\"r\">h</th><th className=\"r\">{tt(\"Se"]),
+  Object.freeze(["bst €/Std. → Zie", "bst €/h → Zie"]),
+]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of STD_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : « Std. » trouvé ${n} fois : ${neu.slice(0, 80)}`); quelle = quelle.replace(neu, () => alt); }
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of K11_RECHNEN_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément K11 trouvé ${n} fois`); quelle = quelle.replace(neu, () => alt); }
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of RESTES_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // d'abord les plus récentes : elles récrivent des lignes d'import que d'autres paires citent
   quelle = (MA3_QUELLE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);

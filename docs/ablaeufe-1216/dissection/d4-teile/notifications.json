@@ -1309,7 +1309,7 @@
    "id": "notifications.pushAktivieren",
    "titre_de": "Push auf diesem Gerät aktivieren",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:42",
+    "src/modules/notifications/components/PushOptIn.jsx:43",
     "src/modules/notifications/components/PushEinladung.jsx:168",
     "src/modules/notifications/push.js:245",
     "src/modules/notifications/push.js:261",
@@ -1354,7 +1354,7 @@
    "id": "notifications.pushDeaktivieren",
    "titre_de": "Push auf diesem Gerät deaktivieren",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:53",
+    "src/modules/notifications/components/PushOptIn.jsx:54",
     "src/modules/notifications/push.js:274",
     "src/modules/notifications/push.js:283",
     "src/modules/notifications/repository.js:319",
@@ -1398,7 +1398,7 @@
    "id": "notifications.pushTestSenden",
    "titre_de": "Test-Push senden",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:64",
+    "src/modules/notifications/components/PushOptIn.jsx:65",
     "src/modules/notifications/push.js:293",
     "src/modules/notifications/push.js:298",
     "src/modules/notifications/repository.js:1687"
@@ -1436,7 +1436,7 @@
    "id": "notifications.nichtStoerenSetzen",
    "titre_de": "Nicht stören ein- oder ausschalten",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:137",
+    "src/modules/notifications/components/PushOptIn.jsx:143",
     "src/modules/notifications/nichtStoeren.js:31"
    ],
    "ecrit": [
@@ -2414,7 +2414,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "bouton Aktivieren / invitation push",
-    "ou": "src/modules/notifications/components/PushOptIn.jsx:42"
+    "ou": "src/modules/notifications/components/PushOptIn.jsx:43"
    },
    "erkennung": {
     "heute": "src/modules/notifications/components/PushEinladung.jsx:65 (einladungEntscheid)",
@@ -2489,7 +2489,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/modules/notifications/components/PushOptIn.jsx:64",
+      "1": "src/modules/notifications/components/PushOptIn.jsx:65",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -2516,7 +2516,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/modules/notifications/components/PushOptIn.jsx:137",
+      "1": "src/modules/notifications/components/PushOptIn.jsx:143",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -2543,7 +2543,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/modules/notifications/components/PushOptIn.jsx:53",
+      "1": "src/modules/notifications/components/PushOptIn.jsx:54",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
