@@ -10,18 +10,18 @@ import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand } from "../ha
 import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { spanne, tage, kurz, namen, zeitImSatz, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
 
 export const ABWESEND_TUER = Object.freeze({ ENTSCHEIDEN: "abwesenheitEntscheiden", EINTRAGEN: "abwesenheitEintragen" });
-const UNGELESEN = { halt: "Die Anträge sind nicht gelesen: Der Server hat zweimal nicht geantwortet. Es wird nichts geändert." };
+export const UNGELESEN = { halt: "Die Anträge sind nicht gelesen: Der Server hat zweimal nicht geantwortet. Es wird nichts geändert." };
 /** Rien d'enregistré n'est pas « pas lu » : le premier Antrag d'une maison neuve doit pouvoir s'écrire. */
-const antraegeLesen = async (o) => (await selbstLesen(async () => { const l = await o.lesen.antraege(); return Array.isArray(l) ? l : stand("state:antraege", []); }, { gut: Array.isArray })).wert;
-const kern = () => import("../../abwesenheit/ohneSchirm1224.js");
+export const antraegeLesen = async (o) => (await selbstLesen(async () => { const l = await o.lesen.antraege(); return Array.isArray(l) ? l : stand("state:antraege", []); }, { gut: Array.isArray })).wert;
+export const kern = () => import("../../abwesenheit/ohneSchirm1224.js");
 const gehZu = (view, text) => ({ porte: "gehZu", args: { ziel: view, view }, text });
 const WORT = Object.freeze({ genehmigt: "genehmigen", abgelehnt: "ablehnen", storniert: "stornieren", eingereicht: "wieder öffnen" });
-const GETAN = Object.freeze({ genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", storniert: "Storniert", eingereicht: "Wieder offen" });
+const GETAN = Object.freeze({ genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", storniert: "Storniert", eingereicht: "Wieder offen", rueckfrage: "Nachgefragt" });
 const was = (typen, n) => (typen.length > 1 ? (n === 1 ? "den Antrag" : `${n} Anträge`) : typen[0] === "krank" ? (n === 1 ? "die Krankmeldung" : `${n} Krankmeldungen`) : n === 1 ? "den Urlaub" : `${n} Urlaubsanträge`);
 
 /** Sans le droit : au service qui décide, avec un « Ja » ; aucun Antrag n'est lu. */
-async function weitergeben(o, typ, k, verb = "entscheidet") {
-  const an = k.werEntscheidet(typ, o.kontext.drole); if (!an) return { halt: "Dafür hat gerade kein Profil das Recht." }; const wer = DROLE_LABEL[an];
+export async function weitergeben(o, typ, k, verb = "entscheidet", ziel = null) {
+  const an = ziel || k.werEntscheidet(typ, o.kontext.drole); if (!an) return { halt: "Dafür hat gerade kein Profil das Recht." }; const wer = DROLE_LABEL[an];
   const { josanRelaisAn } = await import("../../smart/relaisRepository.js"); if (!josanRelaisAn()) return { halt: `Das ${verb} die Abteilung ${wer}. Dein Profil darf das nicht.` };
   const frage = `Bitte prüfen: ${txt(o.satz).replace(/[\s.!]+$/u, "")}`;
   return { zeilen: [["An", wer], ["Text", frage]], offen: [`Das ${verb} nicht dein Profil. Wily gibt es weiter; die Antwort kommt zu dir zurück.`], schritt: { porte: "abteilungFragen", args: { an, frage, profil: o.kontext.drole }, text: `An ${wer} weitergeben` } };
@@ -60,7 +60,7 @@ const typenIm = (s) => (/\burlaub/iu.test(s) ? ["urlaub"] : /\bkrank|\bau\b/iu.t
 const statusIm = (s) => (/^(?:bitte\s+)?(?:genehmig|bewillig|bestätig)/iu.test(s) ? "genehmigt" : /^(?:bitte\s+)?lehn/iu.test(s) ? "abgelehnt" : /^(?:bitte\s+)?(?:öffne|mach|nimm\b.*\bentscheidung)/iu.test(s) ? "eingereicht" : "storniert");
 const BEISPIEL = Object.freeze({ abgelehnt: (n, w) => `Lehne ${w} von ${n} ab: zu wenig Leute in dieser Woche`, storniert: (n, w) => `Storniere ${w} von ${n}: kommt doch zur Arbeit`, eingereicht: (n, w) => `Öffne ${w} von ${n} wieder: falscher Zeitraum` });
 
-async function entscheidenLesen(o) {
+export async function entscheidenLesen(o) {
   const { kopf, grund } = grundTrennen(o.satz), status = statusIm(kopf), k = await kern(), drole = o.kontext.drole, typen = typenIm(kopf), darf = typen.filter((t) => k.darfAbwesenheitEntscheiden(drole, t));
   if (!darf.length) return weitergeben(o, typen[0], k); const p = personenLesen(kopf, o.welt); if (p.halt) return p;
   const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return UNGELESEN; const { antragWartetAufEntscheidung } = await import("../../antraege/logic.js"), heute = berlinTag(o.jetzt), v = zeitImSatz(kopf, o.welt, o.jetzt);

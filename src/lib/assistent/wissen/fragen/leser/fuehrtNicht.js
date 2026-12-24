@@ -37,6 +37,8 @@ export const FUEHRT_NICHT = Object.freeze({
   krankgrund: ["Warum jemand krank ist, sage ich nicht.", "Der Grund einer Krankmeldung gehört nur der Person. Frag mich „Wer fehlt heute?“, dann nenne ich dir die Tage ohne den Grund."],
   krankheit: ["Wie oft eine Person krank war, sage ich nicht.", "Wann jemand fehlt, kann ich dir sagen, ohne den Grund. Die Krankmeldungen stehen unter Abwesenheiten, für alle, die sie dort lesen dürfen."],
   nationalitaet: ["Die Nationalität führt die App nicht.", "In den Stammdaten gibt es dafür kein Feld. Welche Nachweise eingetragen sind, sage ich dir."],
+  groessen: ["Schuh- und Kleidergrößen einer Person führt die App nicht.", "Was jemand an Schutzausrüstung bekommen hat, sage ich dir. Frag mich zum Beispiel: „Was hat Max Muster an Schutzausrüstung bekommen?“"],
+  unterweisungschrift: ["Ob jemand die Unterweisung des Jahres unterschrieben hat, führe ich nicht als Liste.", "Welche Unterweisung abgelaufen ist, sage ich dir. Frag mich: „Wer braucht eine neue Unterweisung?“"],
   sprachen: ["Welche Sprachen jemand spricht, führt die App nicht.", "Dafür gibt es in den Stammdaten kein Feld."],
   bewertung: ["Menschen bewerte ich nicht.", "Wer wie viele Stunden arbeitet, kann ich dir sagen. Ein Urteil über eine Person gibt Wily nicht ab."],
   sicherung: ["Wann die letzte Sicherung war, lese ich nicht.", "Sicherungen legst du auf der Seite Speicher an und siehst sie dort."],
