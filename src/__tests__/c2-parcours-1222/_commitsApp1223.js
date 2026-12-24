@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "dda8e8a7bc6308465d7c57a83f55d44cfc8b64a5",   // MA-TELEFON (24.12) : « 📎 AU » seulement pour une Krankmeldung ; une ligne changée, aucune ajoutée
   "3e0f3ac431359938e67600cf8c459c2fff8d1762",   // MA-TELEFON (24.12) : « Abwesend und trotzdem Stunden » ouvre les Abwesenheiten sur le mois et la personne ; un import et une porte d'oeffneZiel
   "c8eec8514081417d9afdc065afe1bfcb818c12e4",   // A1 24.12 : une page s'ouvre en haut ; Krank pour aujourd'hui en premier (antraege:krank_zuerst_1224) ; le nombre du menu au bloc unique
   "7fa9d81f4d54a30b469496f65350860a45950a6f",   // Z5 : Urlaub refait au retour du serveur (fix:urlaub_nachholen_1224)
