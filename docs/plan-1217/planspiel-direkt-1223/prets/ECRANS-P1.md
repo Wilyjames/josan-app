@@ -19,8 +19,10 @@ Avant = a638160e5ba avec la carte CLES-PROD-1222-0816 ; aujourd'hui = e693a0bb12
 
 Les trois branches réunies, revues dans l'app montée à 1440 et 390 : les remises se voient, la réunion se fait sans conflit. « Von Hand erfassen » : tout ce qui était visible avant l'est encore.
 
-**Pas essayé** : l'import d'un vrai PDF, les autres profils, 5dbcd8167ea et 14.12.
+**Pas essayé** : un vrai Sicherungsplan de client, 5dbcd8167ea et 14.12.
 
 ## Tête unique (09:00, Berlin)
 
 c4/ecrans-p1-1224 @ 7b4bff24135 sur h128 remplace les trois branches ci-dessus. Le tableau des Schichten sans Sicherungsplan est entier au bureau, dans sa boîte au téléphone. La liste des Projekte vient de 4fe5c742190 (CSS-BUERO). « Öffnen » mène à l'onglet « Vorbereitete LN der Projekte » ; compté à l'écran pour un projet : 3 des deux côtés.
+
+**Vérifié ensuite**, a638160e5ba contre c4/projekte-nacht-1224 (contient c4/ecrans-p1-1224), 1440 et 390 : la fiche d'un projet chez Administrator, Teamleiter, Statistiker, LN-Management et QM ; un Sicherungsplan d'essai en PDF (données inventées, 5 pages), importé puis lu sous Ergebnis, Personal und Material, Prüfen und freigeben, Alle Funktionen. Rien n'a disparu, hors ce que le tableau garde. Statistiker et Projektmanager voient les LN préparés sans « Öffnen » : ces profils n'ont pas l'écran des LN.
