@@ -185,6 +185,7 @@ const ALLTAG = [
   B("was hat(?: uns)? (?:josan|w[iy]l+(?:[iy]e?|ey))(?: bisher| schon| uns)* (?:eingespart|gespart|gebracht|geholfen|gerettet|verhindert)", Z("wi-f7")),
   B(`(?:wie hoch (?:sind|waren)|was sind|was kosten uns|wie viel (?:sind|waren|kosten)) (?:die |unsere )?(fahrt|reise)(?:kosten)?${ZEITEN}(?: insgesamt)?`, Z("wi-f9", "$1 $2")),
   B(`(?:was sind |wie sind |zeig(?: mir)? )?(?:die |unsere |alle )?(fahrt|reise)kosten${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1 $2")),   // « Fahrtkosten im November »
+  B(`wer ist${ZEITEN} (?:im|in meinem|in unserem) team${ZEITEN}`, "Wer arbeitet$1$2"),   // A5 24.12 : im Büro steht niemand selbst auf der Baustelle
   B(`(?:(?:zeig(?:e|t)?|nenn(?:e|t)?|sag)(?: mir| uns)?(?: bitte)? |wie sind |was sind )?(?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),   // « Kosten im November » : seule, elle ne continue pas la question d'avant
   B(`(?:was|wie viel) haben wir${ZEITEN}(?: insgesamt| alles| zusammen)? ausgegeben${ZEITEN}`, Z("wi-f9", "$1$2"), OHNE_LAGER),   // l'argent ; au Material, « ausgegeben » est son mot pour le matériel
   B(`wie viel geld (?:haben wir|ist|wurde)${ZEITEN}(?: insgesamt| schon)? (?:ausgegeben|weggegangen|raus)(?: worden)?${ZEITEN}`, Z("wi-f9", "$1$2")),
@@ -247,7 +248,6 @@ const ALLTAG_MA = [...maMehr({ B, Z, ZEIT: WANN_MEHR }),
   B("(?:wie (?:ist|lautet) (?:die )?|welche |was ist die |ich brauche die |gib mir die )?(?:telefon|handy)?-?(?:nummer|telefonnummer|handynummer)(?: hat| von| der| vom| des| für)*(?: die| den| dem| der)? (?:einsatzleitung|einsatzleiter|büro|geschäftsführung|chef|chefin|dispo|disposition|firma|sakra)", Z("ma-f22")),
   B("(?:wen (?:kann|soll|muss|rufe) ich(?: an)?(?: im notfall| bei problemen| bei fragen)?(?: anrufen| an)?|(?:wie|wo) erreiche ich (?:die einsatzleitung|den einsatzleiter|das büro|die geschäftsführung|den chef|die chefin|meinen sakra)|wen rufe ich an(?: im notfall)?|welche nummer(?:n)? (?:kann|soll) ich(?: im notfall)? anrufen|(?:wie|wo) kann ich (?:die einsatzleitung|das büro) (?:anrufen|erreichen))", Z("ma-f22")),
   B("(?:wie viele (?:kilometer|km) hat mein (?:auto|wagen|fahrzeug|bus)(?: gefahren| drauf)?|(?:wie ist (?:der )?|welchen )?kilometerstand(?: hat| von)? mein(?:em)? (?:auto|wagen|fahrzeug))", Z("ma-f18")),
-  B(`wer ist${ZEITEN} (?:im|in meinem|in unserem) team${ZEITEN}`, "Wer arbeitet$1$2", ["teamleiter", "einsatzleiter", "chefin", "master", "projektmanager", "qm", "verwaltung"]),   // A5 24.12 : im Büro steht niemand selbst auf der Baustelle
   B(`(?:mit wem arbeite ich|wer arbeitet${ZEITEN} mit mir|wer ist${ZEITEN} (?:mit mir )?(?:im|in meinem) team|wer ist mein team)${ZEITEN}(?: zusammen)?`, Z("ma-f17", "$1$2$3")),
   B(`welche[s]? (?:auto|fahrzeug|wagen) (?:habe|fahre|nehme|bekomme) ich${ZEITEN}`, Z("ma-f18", "$1")),
   B("(?:wann habe ich(?: wieder| das nächste mal| mal| als nächstes)* frei|wann ist mein(?: nächster)? freier tag)", Z("ma-f19")),

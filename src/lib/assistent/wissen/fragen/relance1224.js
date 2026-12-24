@@ -38,9 +38,9 @@ export function nachfrageLesen(k0, G) {
   if (art === "betrag") { const l = zeilen.filter((z) => /€/u.test(z)), im = /€/u.test(txt(G.kopf)); if (l.length || im) return F(im ? txt(G.kopf) : l[0], im ? l : l.slice(1)); if (/^unt-/.test(id)) return { satz: S.haus ? `Was kostet ${S.haus}?` : "Was kosten die Unterkünfte?" }; return null; }
   if (art === "zust") { const l = zeilen.filter((z) => /zuständig: \S/iu.test(z)); if (l.length) { const n = [...new Set(l.map((z) => /zuständig: ([^,;(]+)/iu.exec(z)[1].trim()))]; return F(n.length === 1 ? `Zuständig ist ${n[0]}.` : `Zuständig sind ${n.slice(0, -1).join(", ")} und ${n.at(-1)}.`, l); }
     const d = FOLGEN[id] && FOLGEN[id].dran; return d && DROLE_LABEL[d] ? F(`Darum kümmert sich: ${DROLE_LABEL[d]}.`, FOLGEN[id].tun ? [FOLGEN[id].tun] : []) : null; }
-  if (!zeilen.length) return null;
+  if (!zeilen.length) { if (art === "rest") return F("Das war alles, was ich dazu gelesen habe.", [txt(G.kopf)]); if (!txt(G.kopf)) return null; zeilen.push(txt(G.kopf)); }
   if (art === "rest") return F(zeilen.length === 1 ? "Das ist alles, was dazu da ist:" : `Das sind alle ${zeilen.length}, die ich dazu gelesen habe:`, zeilen);
-  if (art === "seit") { const l = zeilen.filter((z) => /\d{1,2}\.\d{1,2}\.\d{4}|(?:^|\s)seit\s|\d+ Tage?n?(?![\p{L}])/iu.test(z)); return l.length ? F(l[0], l.slice(1)) : F("In der Antwort davor steht dazu kein Datum."); }
+  if (art === "seit") { const l = zeilen.filter((z) => /\d{1,2}\.\d{1,2}\.\d{4}|(?:^|\s)seit\s|\d+ Tage?n?(?![\p{L}])/iu.test(z)); return l.length ? F(l[0], l.slice(1)) : /^mat-/.test(id) ? null : F("In der Antwort davor steht dazu kein Datum."); }
   const namen = L(art === "wem" ? G.personen : G.orte).filter((n) => zeilen.some((z) => kommt(z, n))); if (!namen.length) return F(art === "wem" ? "In der Antwort davor steht dazu keine Person." : "In der Antwort davor steht dazu keine Baustelle.");
   return F(namen.length === 1 ? `${namen[0]}.` : `${namen.slice(0, -1).join(", ")} und ${namen.at(-1)}.`, zeilen.filter((z) => namen.some((n) => kommt(z, n))));
 }
