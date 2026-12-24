@@ -1,4 +1,15 @@
 # Reprise SRV2-SCHNELL (compte 4), 24.12.2026, 09:55
+
+## État du 24.12., 12:30 (fenêtre SRV2 du nouveau compte) : à lire avant le reste
+| Quoi | Branche @ sha | État |
+|---|---|---|
+| Brotli, `perf:brotli_1221` | c4/lot-brotli-1224 @ f5badca6ddc | dans la file ; essais verts, contrôle sur le vrai Cloudflare à faire après la pose |
+| Les onze migrations en production sans fichier | c4/lot-migrations-fichiers-1224 @ e9cb67da923 | réunies depuis sept branches, textes posés sans un mot changé, leurs bancs verts ; voisins (459 fichiers) en cours, pas encore à poser |
+| Base neuve = production | c4/h98-prod-gleich-1224 @ 434addcccf | réunie avec la production 0e3ef1626dd, les bancs f027b20fbf7 et les onze migrations ; 20261224001700 retirée (attend le Chef) ; 20261220710000 (vue par chantier) ramenée ; pas encore jouée |
+| Fichiers dans le stockage, base de test | `prets/SRV2-SCHNELL-DATEIEN-TEST.md` | a8a670e55b1 est en production depuis 12:05 (h158) : les pas 3 à 6 peuvent partir, COORD seul a l'accès |
+
+Bancs PGlite : ils sont hors de la suite du dépôt ; je les joue avec une configuration hors du dépôt, comme avant (Z5-SERVER.md, l. 48).
+
 **Mission :** les fonctions lentes du serveur, une base neuve égale à la production (« prod-gleich »), les rouges du serveur. Ordres de COORD4 ; COORD2 seul pose. Je n'ai accès à aucune vraie base : tout est mesuré sur des bases inventées.
 
 ## Branches poussées (rien d'autre en attente sur la machine)
