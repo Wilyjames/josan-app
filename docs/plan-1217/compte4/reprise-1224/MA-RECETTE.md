@@ -1,6 +1,6 @@
 # Reprise · MA-RECETTE (24.12.2026) · reprise par MA-1
 
-**État, 24.12., 13:25.** Joué sur `c4/zug5-stand-1233` @ 2c6dc1646e3, téléphone 360, clés de production, monde inventé. L'ancienne page est dessous.
+**État, 24.12., 13:56. Liste vide.** Joué sur `c4/zug5-stand-1233` @ 2c6dc1646e3, téléphone 360, clés de production, monde inventé. L'ancienne page est dessous.
 
 | Cas | Verdict | Ce qui a été vu |
 |---|---|---|
@@ -24,6 +24,15 @@
 2. Au retour du serveur, parfois « Weitere Daten — keine Berechtigung. Nicht gespeichert ». Cause : `state:fileindex` refusé quand un fichier devient visible entre la lecture et l'écriture. Vu une fois sur sept passages.
 
 **Pas réparé, à décider** : Notfall-Tankung pendant une panne du serveur : refusée avec une phrase vraie, mais rien n'est gardé si l'app se ferme.
+
+**Fiches et fenêtres, avec le bon « avant »** (a638160e5ba, CLES-AVANT-1222-CORRIGE ; aujourd'hui zug5 et 3bdb1d9966b) :
+- Sakra à 390, huit pages : rien de perdu. Trois boutons de « Zeiterfassung — mein Team » ont un mot plus simple (« Nach der Schicht zu erfassen »).
+- Teamleiter à 1440 et 390, 63 écrans : rien de perdu. Seule fiche changée : Postfach › « Akte », nouveau contenu de « Verbunden » (demandé, `josan:zwilling_eins_1223`). Les trois onglets LN › Abrechnung, Woche, Archiv ont été rejoués à 1440 seulement.
+- LN-Archiv plus court : c'est juste. L'ancien écran disait « Abgelehnt » pour cinq LN « geprüft ».
+- Protokoll › Verlauf : toutes les lignes lues sont montrées.
+Les boutons qui envoient, effacent ou enregistrent n'ont pas été touchés. Au plus 34 sortes de boutons par écran.
+
+**Pas essayé** : un vrai téléphone, Safari, la vraie base, la suite de tests complète, la clé `netz:lese_bremse_1224` au bureau.
 
 **Pièges neufs** : au banc, Enno a deux comptes, donc deux cloches ; ce n'est pas un défaut. `start` avec `MR_BIS=20:00` l'après-midi.
 
