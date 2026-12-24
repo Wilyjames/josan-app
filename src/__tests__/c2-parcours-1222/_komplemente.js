@@ -4,6 +4,7 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
+import { ohneZahlOeffnet } from "../zahl-oeffnet-1224/_app.js";
 import { ohneAbsageApp } from "../alarm-wahr-personen-1224/_absageApp.js";
 import { ohneFadenApp } from "../../modules/wilyTeam1224/__tests__/_komplementeApp.js";   // « Frag Wily » dans Team (24.12, team:wily_faden_1224, AUS) : sa propre liste fermée
 import { ohnePlattformApp } from "../../modules/wilyPlattform1224/__tests__/_komplementeApp.js";   // la plateforme « Smart + Wily » (24.12, josan:wily_plattform_1224, AUS) : sa propre liste fermée
@@ -1120,6 +1121,7 @@ export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
 ]) });
 
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  if (pfad === "src/legacy/App.jsx") quelle = ohneZahlOeffnet(quelle);   // Z2 24.12 : das jüngste zuerst
   if (pfad === "src/legacy/App.jsx") quelle = ohneFadenApp(quelle);   // d'abord les plus récents : « Frag Wily » a déplacé des mots que d'autres paires citent
   if (pfad === "src/legacy/App.jsx") quelle = ohnePlattformApp(quelle);
   if (pfad === "src/legacy/App.jsx") quelle = ohneAbsageApp(quelle);

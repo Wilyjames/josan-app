@@ -57,7 +57,7 @@ describe("AUD-D06-G2-009/-010 · la Krankmeldung se confirme dans une boîte", (
 
 describe("AUD-D04-G2-008 / -007 / -005", () => {
   it("la Bilanz reçoit les Anträge et exclut les absences accordées", () => {
-    expect(APP).toContain("lnState={props.lnState} antraege={props.antraege}/>");
+    expect(APP).toContain("lnState={props.lnState} antraege={props.antraege} goto={go}/>");
     expect(APP).toContain('computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant",ausser:abwP})');
     expect(APP).toContain('data-lbl={tt("Mitarbeiter")}>{v.name||n}</td>');
   });

@@ -51,7 +51,7 @@ describe("Lot UI · la feuille arrive, et en dernier", () => {
 
 describe("① la Wochenbilanz défile dans ses cartes", () => {
   it("la Bilanz porte sa classe de Schirm", () => {
-    expect(APP).toMatch(/function Bilanz\(\{week,sd,drole,anfragen,lnState,antraege\}\)[\s\S]{0,4000}return\(<div className="wb-bilanz"/);
+    expect(APP).toMatch(/function Bilanz\(\{week,sd,drole,anfragen,lnState,antraege,goto\}\)[\s\S]{0,4000}return\(<div className="wb-bilanz"/);
   });
   it("chaque bloc de liste (jours, lignes, barres, tableau) a borne ET défilement", () => {
     for (const sel of [".sec-b:has(.dayblk)", ".sec-b:has(>.drow)", ".sec-b:has(>.bar)", ".sec-b>.table-scroll"]) {

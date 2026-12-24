@@ -1,0 +1,26 @@
+// ============================================================
+//  DER ZWILLING LÖST · AUFGABE AN DEN DIENST (JUMEAU-1, 24.12.2026). PUR. Vaut für JEDE Ursache: Wer selbst nicht schreiben darf, gibt es mit einem Druck weiter.
+//  Der eigene Dienst bekommt keine Aufgabe von sich selbst. Tür: u-aufgabe-tueren.js (Koordination, dieselbe wie im Schirm Aufgaben).
+// ============================================================
+import { DIENST, dienstVon, ids, viele } from "./vertrag.js";
+
+/** Was der Dienst tun soll, kurz genug für einen Titel. Kein Name, kein Betrag. */
+export const AUFGABE_WORT = Object.freeze({
+  lohn: "Schritt im Lohn erledigen", niemand: "Zuständige Person festlegen", person: "Schicht besetzen", absage: "Ersatz einteilen", nachweis: "Nachweis anfordern", fahrzeug: "Fahrzeug prüfen", uebernahme: "Übernahme unterschreiben lassen", ablauf: "Schritt im Ablauf erledigen",
+  antwort: "Anfrage beantworten", ja: "Entscheiden", zusage: "Zusage einholen", abwesend: "Abwesenheit klären", bett: "Unterkunft suchen", aufenthalt: "Aufenthalt klären", fahrt: "Fahrt eintragen", doppelt: "Doppelte Schicht lösen", sakra: "Sakra einteilen", plan: "Plan senden",
+  durch: "Durchführung eintragen", uhrzeit: "Uhrzeit eintragen", ln: "Leistungsnachweis anfordern", bericht: "Tagesbericht schreiben", pruefen: "Prüfen", beleg: "Tankbeleg anfordern", rechnung: "Rechnung schreiben", zahlung: "Nach der Zahlung fragen", zuordnung: "Kosten zuordnen",
+  projekt: "Auftrag oder Projekt ergänzen", adresse: "Adresse ergänzen", konto: "Zugang klären", recht: "Recht geben", lager: "Ausgabe buchen", nachricht: "Nachricht beantworten", abweichung: "Abweichung bewerten", unfall: "Unfall bearbeiten", bestand: "Material nachbestellen",
+  material: "Material auf die Baustelle bringen", rueckgabe: "Rückgabe buchen", defekt: "Defektes Material entscheiden", bau: "In der App ergänzen", anders: "Ansehen und erledigen", termin: "Vor der Frist erledigen", spaet: "Meldung erledigen", offen: "Meldung bestätigen",
+  alt: "Alte Meldung erledigen", stunden: "Stunden prüfen", kenntnis: "Ansehen",
+});
+export const wortFuer = (ursache) => AUFGABE_WORT[ursache] || "Ansehen und erledigen";
+/** « Aufgabe an die Lohnbuchhaltung » ; le service lui-même : null (il a ses propres boutons), sauf s'il n'y a que lui : la tâche se pose alors dans sa liste. */
+export function aufgabeFuer(ursache, dinge, wer) {
+  const wort = AUFGABE_WORT[ursache]; if (!wort || !dinge.length) return null; const an = dienstVon(ursache, dinge), selbst = !!wer && wer.drole === an, hinweis = !selbst && !!wer && wer.drole === "qm";   // das Qualitätsmanagement schlägt vor, es weist keine Aufgabe zu (koordination, GF-03)
+  return Object.freeze({
+    id: `aufgabe-${ursache}`, ursache, aufgabe: true, haupt: false, einzeln: true, recht: null, porte: hinweis ? "hinweisGeben" : "aufgabeGeben",
+    knopf: () => (selbst ? "In meine Aufgaben" : hinweis ? `Hinweis an ${DIENST[an]}` : `Aufgabe an ${DIENST[an]}`),
+    wirkung: (n) => (selbst ? `Legt ${n === 1 ? "das" : `diese ${viele(n, "Sache", "Sachen")}`} mit Frist morgen in deine Aufgaben: ${wort}.` : `${DIENST[an][0].toUpperCase()}${DIENST[an].slice(1)} bekommt ${hinweis ? "einen Hinweis" : "eine Aufgabe bis morgen"}: ${wort}${n === 1 ? "" : `, ${viele(n, "Sache", "Sachen")}`}.`),
+    args: (l) => ({ dinge: ids(l), an, ursache, namen: l.map((d) => d.name || "").filter(Boolean) }),
+  });
+}
