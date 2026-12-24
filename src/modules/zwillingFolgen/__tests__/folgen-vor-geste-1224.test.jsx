@@ -21,7 +21,7 @@ import { ereignisseAus, personId, GESTEN_NAMEN, ausPlanAenderung } from "../erei
 import { folgenSicht, kostenSatz, std, sendenSicht } from "../sicht.js";
 import { planSendenImpakt } from "../../zwillingRegler/etape5/impakt.js";
 import { BesterPlanZeile } from "../../einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
-import { mitPersonId, mitSchichtId, vorherSetzen, folgenRechnen, _workerFabrik, _folgenVergessen } from "../rechnen.js";
+import { mitPersonId, mitSchichtId, vorherSetzen, folgenRechnen, _workerFabrik, _folgenVergessen, tageDesGestes, mitFernenWochen, wocheHolen } from "../rechnen.js";
 import FolgenTor, { FolgenImBand } from "../FolgenTor.jsx";
 import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig, _ketteHalt } from "../kette.js";
 import { FolgenZeile } from "../FolgenVorGeste.jsx";
@@ -446,5 +446,51 @@ describe("T2 · lot 10 · « An die Einsatzleitung geben » : le profil qui n'é
     expect(z({})).not.toContain("zwilling.folgen.frist");
     expect(z({ weiter: "frist" })).toContain("Bis wann?");
     expect(z({ weiter: "frist" })).toMatch(/data-geste="folgen-weitergeben">Geben<\/button>/);
+  });
+});
+
+describe("T2 · lot 11 · la semaine pas chargée se charge, la ligne ne se tait plus à tort", () => {
+  const w = (tag, monday) => ({ tag, monday: `${monday}T11:00:00.000Z`, blocks: [] }), nah = { weeks: [w("21.12-27.12.26", "2026-12-21"), w("28.12-03.01.27", "2026-12-28")] };
+  const fernW = w("18.01-24.01.27", "2027-01-18"), heute = new Date("2026-12-24T10:00:00Z");
+  it("les jours que le geste nomme", () => {
+    expect(tageDesGestes([{ art: "ausfall", von: "2027-01-19", bis: "2027-01-21" }, { art: "plan_aenderung", schicht: { datum: "2026-12-25", block: 0, tag: 4 } }, { art: "panne" }])).toEqual(["2026-12-25", "2027-01-19", "2027-01-21"]);
+  });
+  it("tous les jours dans les semaines chargées : rien n'est lu, le même état", async () => {
+    let n = 0; const r = await mitFernenWochen(nah, [{ von: "2026-12-22", bis: "2026-12-30" }], { laden: async () => { n += 1; return { weeks: [], ungelesen: [] }; }, heute });
+    expect(r).toBe(nah); expect(n).toBe(0);
+  });
+  it("un jour plus loin : la semaine du plan est lue et ajoutée à une copie, dans l'ordre ; l'état de l'app n'est pas touché", async () => {
+    let frage = null; const r = await mitFernenWochen(nah, [{ von: "2027-01-19", bis: "2027-01-21" }], { laden: async (o) => { frage = o; return { weeks: [fernW, nah.weeks[0]], ungelesen: [] }; }, heute });
+    expect(r.weeks.map((x) => x.tag)).toEqual(["21.12-27.12.26", "28.12-03.01.27", "18.01-24.01.27"]);
+    expect(nah.weeks).toHaveLength(2); expect(frage.tage).toBeGreaterThanOrEqual(28);
+  });
+  it("la semaine que le serveur n'a pas rendue, ou la lecture tombée : null, la ligne se tait (jamais « rien ne s'ouvre »)", async () => {
+    const ev = [{ von: "2027-01-19", bis: "2027-01-21" }];
+    expect(await mitFernenWochen(nah, ev, { laden: async () => ({ weeks: [], ungelesen: ["2027-01-18"] }), heute })).toBe(null);
+    expect(await mitFernenWochen(nah, ev, { laden: async () => null, heute })).toBe(null);
+    expect(await mitFernenWochen(nah, ev, { laden: async () => { throw new Error("netz"); }, heute })).toBe(null);
+  });
+  it("aucune semaine dans le plan pour ce jour : rien à ajouter ; un jour passé : le plan d'alors n'est pas rejoué", async () => {
+    expect(await mitFernenWochen(nah, [{ von: "2027-01-19", bis: "2027-01-19" }], { laden: async () => ({ weeks: [], ungelesen: [] }), heute })).toBe(nah);
+    let n = 0; expect(await mitFernenWochen(nah, [{ von: "2026-11-02", bis: "2026-11-03" }], { laden: async () => { n += 1; return null; }, heute })).toBe(nah); expect(n).toBe(0);
+  });
+  it("le Wochenplan pas encore lu dans la séance : il est lu une fois par le chemin de la maison", async () => {
+    let da = false, n = 0;
+    expect(await wocheHolen(() => da, async (o) => { n += 1; expect(o.sofort).toBe(true); da = true; })).toBe(true);
+    expect(await wocheHolen(() => true, async () => { n += 1; })).toBe(true); expect(n).toBe(1);
+    expect(await wocheHolen(() => false, async () => { throw new Error("kein Recht"); })).toBe(false);
+  });
+  it("de bout en bout : Urlaub hors des semaines chargées → la Schicht de la semaine lue s'ouvre dans la ligne", async () => {
+    const st = voll(), zurueck = _workerFabrik(null), ev0 = () => ereignisseAus("urlaub", { antrag: antrag("p3", MI, MI) }).ereignisse; _folgenVergessen();
+    try {
+      const J = Date.parse("2026-12-21T08:00:00Z"), ganz = await folgenRechnen(ev0(), { standVon: () => st, jetzt: J });
+      const eine = st.weeks[0], ohne = { ...st, weeks: [] }, ev = ev0();
+      const leer = await folgenRechnen(ev, { standVon: () => ohne, jetzt: J });
+      const mit = await folgenRechnen(ev, { standVon: () => ohne, jetzt: J, fernLaden: async () => ({ weeks: [eine], ungelesen: [] }) });
+      expect(leer.r.lage ? leer.r.lage.danach.minutenOffen - leer.r.lage.vorher.minutenOffen : 0).toBe(0);   // sans la semaine : le moteur ne voit aucune Schicht
+      expect(mit.r.lage).toBeTruthy();
+      expect(mit.r.lage.danach.minutenOffen).toBe(ganz.r.lage.danach.minutenOffen);
+      expect(mit.r.lage.danach.minutenOffen).toBeGreaterThan(mit.r.lage.vorher.minutenOffen);
+    } finally { zurueck(); }
   });
 });
