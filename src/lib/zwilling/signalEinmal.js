@@ -239,7 +239,7 @@ function auchGemeldet(kopf, rest) {
  * du groupe dans la liste, avec `signalEinmal` ({ id, signal, ids, weitere }) et, si les autres disaient autre
  * chose, « · Auch gemeldet: … » à la suite de son texte. Aucune entrée n'est modifiée en place.
  */
-export function einmalFalten(liste) {
+export function einmalFalten(liste, sicht = null) {
   const L = Array.isArray(liste) ? liste : [];
   const gruppen = new Map();
   for (const n of L) {
@@ -257,7 +257,8 @@ export function einmalFalten(liste) {
     if (!g || g.glieder.length < 2) { aus.push(n); continue; }
     if (platz.has(s.id)) continue;
     platz.set(s.id, aus.length);
-    const kopf = [...g.glieder].sort(vorrang)[0];
+    const sichtbar = sicht ? g.glieder.filter(sicht) : [];   // 24.12 K7 : la tête est une cloche que la personne voit (notifications/repository.js glockeSicht)
+    const kopf = [...(sichtbar.length ? sichtbar : g.glieder)].sort(vorrang)[0];
     const rest = g.glieder.filter((x) => x !== kopf);
     aus.push({
       ...kopf,
@@ -296,15 +297,17 @@ export function einmalGeschwister(liste, id) {
  *   halten()                        24.12.2026 (K7) : appelé AVANT la lecture de la liste, il garde l'heure du geste.
  *                                   Un geste fait sans réseau et rejoué porte l'heure du clic, pas celle du renvoi ;
  *                                   une sœur envoyée après le clic (`sah` = false) n'est pas touchée.
+ *   sichtVon(who)                   24.12.2026 (K7) : null, ou « cette personne voit-elle cette cloche ? » ; la ligne
+ *                                   repliée garde alors une cloche visible.
  */
-export function signalEinmalAnbringen(repo, an, halten = null) {
+export function signalEinmalAnbringen(repo, an, halten = null, sichtVon = null) {
   if (!repo || typeof repo !== "object" || repo.__signalEinmal) return repo;
   const ein = () => { try { return typeof an === "function" && an(SIGNAL_EINMAL_SCHALTER) === true; } catch { return false; } };
   const liste = repo.list;
   if (typeof liste !== "function") return repo;
   repo.list = async function list(who) {
     if (!ein()) return liste.call(this, who);
-    return einmalFalten(await liste.call(this, who));
+    return einmalFalten(await liste.call(this, who), sichtVon ? sichtVon(who) : null);
   };
   for (const name of ["markGelesen", "bestaetigen", "ablehnen"]) {
     const alt = repo[name];

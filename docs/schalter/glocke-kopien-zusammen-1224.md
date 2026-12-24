@@ -4,7 +4,7 @@
 
 **Profil** : l'Administrator, le seul à qui la cloche montre une seule ligne pour un avis envoyé à plusieurs services. Aucun droit changé, aucun calcul de paie touché, aucune migration.
 
-**Le défaut** (audit du 11.11., N1) : un avis envoyé à quatre services se lit une fois chez l'Administrator. « Gelesen » vaut déjà pour les quatre copies. « Bestätigen », « Ablehnen » et « Erinnern » ne valaient que pour la copie montrée : la suivante remontait, un clic par service.
+**Le défaut** (audit du 11.11., N1) : un avis envoyé à quatre services se lit une fois chez l'Administrator. « Gelesen » vaut déjà pour les quatre copies. « Bestätigen », « Ablehnen » et « Erinnern » ne valaient que pour la copie montrée ; les autres restaient ouvertes sur son compte. Sans `glocke:noetig_1208`, elles remontaient une par une ; avec elle (la production), elles restent ouvertes sans se voir, sauf dans « Deine anderen Profile ».
 
 **Ce que fait la clé** :
 - le geste vaut pour toutes les copies de ce même avis dans SA cloche ; chaque copie garde sa ligne au Verlauf ;
