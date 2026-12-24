@@ -1,0 +1,47 @@
+# LOTS-RESTES — reprise (24.12.2026)
+
+## Mission
+Inventaire de tout ce qui est prêt (aucun lot, aucune clé oubliés) ; remettre les écrans cassés du module Leistungsnachweise.
+Méthode : une réparation = une petite branche sur la version en ligne, essais du module verts, sha à COORD4 et COORD2, ligne dans FILE-LOTS-1224.md. COORD2 seule met en ligne.
+
+## Branche en cours
+`c4/h110-ln-uhrzeit-plan-1224` @ 6bb58787d4ce77e194344d81cf0f34e285413188 — sans clé, sans migration. Contient 90d9dd37c00 et 69aebacb263.
+- « Uhrzeit aus dem Wochenplan: 00:00–08:00 · Übernehmen » sur la carte et dans le LN, avec « Rückgängig ».
+- « Plan seither geändert » : lignes différentes, « Zeile aufnehmen » au choix. « Im Wochenplan fehlt diese Uhrzeit noch » avec le lien.
+- Fichiers : src/lib/dokument/planAbgleich1224.js, src/modules/ln/usePlanAbgleich.js, components/PlanAbgleich.jsx, PflichtListe.jsx, DokumentAnsicht.jsx, PhaseCSchirme.jsx.
+
+## Vérifié
+- Règle : 8 essais verts ; carte et gardes de structure : 21 verts.
+- Avant les dernières retouches : 2451 verts, 1 rouge (ln-struktur-a-extraktion, garde de texte), corrigé depuis et vert.
+- Joué dans l'app, données inventées : heure prise, rendue, reprise, une ligne choisie, signature du bureau, libération.
+
+## À moitié fait : PAS encore prête à poser
+- L'essai large sur le sha final a été ARRÊTÉ par l'ordre de pousser : pas de résultat.
+- L'app n'a pas été rejouée après le déplacement du calcul dans usePlanAbgleich.js ; captures à refaire (1440 et 390).
+- FILE-LOTS-1224.md, ECRANS-LOTS-RESTES.md, COMPTE-LOTS-1224.md et COMPTE-CLES-1224.md ne portent pas encore cette branche.
+
+## Prochain pas exact
+1. npm ci si besoin, puis : npx vitest run --project baenke --maxWorkers=2 src/modules/ln src/modules/phasec src/modules/dateien src/lib/dokument src/__tests__/c2-parcours-1222 src/__tests__/c4-gardes-1223 src/__tests__/hf19, plus les essais qui nomment DokumentAnsicht, PhaseCSchirme, planFolger.
+2. Construire et rejouer outils-LOTS-RESTES/plan2.mjs aux deux largeurs.
+3. Vert : sha à COORD2 et COORD4, ligne dans FILE-LOTS-1224.md, tableaux à jour.
+4. Ensuite : « Akzeptieren », Archiv, signature du client au doigt ; LN-Archiv au téléphone ; autres profils du module LN.
+5. À vérifier par COORD2 (lecture seule en production) : d'autres LN préparés gardent-ils un vieux manque d'heure ? La liste « Pflichtangaben nachtragen » propose aussi l'heure pour eux.
+
+## Autres branches (toutes poussées)
+- 66ae8682fd8 c4/h110-ln-uhrzeit-1224 : en ligne depuis 09:26.
+- 90d9dd37c00 c4/h110-ln-zum-plan-1224 : en essai chez COORD2 au dernier message reçu.
+- 69aebacb263 c4/h110-ln-kommen-offen-1224 : livrée, contient la précédente.
+- e769ea9a080 c4/h98-ln-liste-ganz-1224 ; fe7af477256 karte-abgelehnt : dans la file de COORD2.
+- Ne pas poser : c4/zurueck-lnp-filter-1224 et c4/zurueck-postfach-filter-1224 (déjà fait par 488ada20abf).
+
+## Pièges
+- InfraGO n'imprime que « 14. » : la comparaison ne lit que les semaines du LN ; un LN de plus de 28 jours n'est pas comparé.
+- Une ligne prise porte « ausPlan » et la couche ln-manager, sinon la porte de signature la croit dépassée.
+- Signé, libéré ou envoyé : plus aucun geste du plan.
+- Tout changement de LnManagementView demande une paire dans _ln-struktur-c.js ; App.jsx dans _komplemente.js.
+- Outils : chemins du scratchpad à adapter. welt5.py modifie woche.mjs d'une copie de travail : remettre ensuite avec git checkout -- scripts. Variables DIST, BILD, BANK_TMP, BREITEN, DROLE, WEGE à donner à chaque appel. Les noms y sont inventés.
+- « Akzeptieren » : pas trouvé dans l'aperçu ouvert depuis l'onglet des projets ; chercher dans « Zu prüfen » ou « Details » du Postfach.
+
+## Attendu
+- COORD2 : résultat de 90d9dd37c00 et 69aebacb263 ; réponse au point 5.
+- COORD4 : rien de bloquant.
