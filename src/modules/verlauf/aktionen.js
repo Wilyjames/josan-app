@@ -110,7 +110,7 @@ export const AKTION_LABEL = {
   vorschuss_abzug_storniert: "Vorschuss-Abzug storniert",
   // 04.09.2026 (13 h), session — quatre codes de la ronde ABC sans libelle (superviseur) : la paie d un homme
   // et les refus de cascade ne sortent pas en snake_case brut au Verlauf.
-  lohn_freigegeben: "Lohn freigegeben",
+  lohn_freigegeben: "Lohn freigegeben", lohn_freigabe_nicht_angenommen: "Lohn-Freigabe vom Server nicht angenommen", lohn_freigabe_angenommen: "Lohn-Freigabe jetzt beim Server",
   lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen",
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
   verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert", kaskade_foto_unlesbar: "Sicherung vor der Kaskade nicht lesbar",   // F8 (14.11.2026, TRAIN-42 Z.44) · AUS planung:kaskade_foto_h3 — emetteur pose dans le MEME lot : src/lib/kaskadeFotoH3.js#fotoMitNotiz, appele par baustelleCascade.js:3077. REMPLACER JAMAIS INSERER

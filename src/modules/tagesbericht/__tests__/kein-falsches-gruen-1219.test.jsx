@@ -13,7 +13,7 @@
 //   ⑦ chaque fichier touché : même nombre de lignes que 1ec2cda549, chaque ligne changée porte la clé ou sa valeur.
 //  Données inventées. Aucun fichier de paie ouvert ni importé (DigZwLage.jsx, qui importe la paie, n'est pas importé).
 // ============================================================
-import fs from "node:fs";
+import { vorMa3Zeilen } from "../../../__tests__/_ma3-nicht-gelesen-1223.js"; import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
@@ -143,7 +143,7 @@ describe("⑥ lot B · écrans", () => {
   });
   it("Rückzahlungen : Durchführung non lue → plus de « alles sauber » (sous la clé) ; le Leitstand épinglé n'est pas touché", () => {
     expect(ohneReiterEmoji(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")).toBe(execFileSync("git", ["show", `${PROD}:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
-    const z = lies("src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx");
+    const z = vorMa3Zeilen("LeitstandRueckzahlungen.jsx", lies("src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx"));
     expect(z).toContain("const durchUngelesen = keinFalschesGruenAn() && ((st) => ");
     expect(z).not.toMatch(/useQuery\(/);
     expect(z).toContain('{durchUngelesen && !faelle.length && <div className="hint" data-anker="kraftstoff.rueck-nicht-gelesen"');
@@ -173,7 +173,9 @@ import { ohneUngelesen } from "../../../__tests__/_ohneUngelesen1223.js";   // A
 const ohneAbHeute = (roh) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), ohneUngelesen(roh)).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {");
 // A4 (23.12) : FahrzeugAkte.jsx — l'affectation à durée limitée se lit dans la fiche ; quatre compléments nommés, remis mot pour mot avant la comparaison.
 const ohneBefristet = (s) => [["import { berlinTag, heuteIso } from", "import { berlinTag } from"], [", befristetZugeordnet } from", " } from"], [" const befristet = befristetZugeordnet(fp.zuordnungen, f, heuteIso());   // A4 23.12", ""],
-  [' : befristet ? tt("kein fester Fahrer") : tt("frei")}</b>{befristet && <small>{tt("bis")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt("eine Person")}</small>}</div>', ' : tt("frei")}</b></div>']].reduce((t, [a, b]) => t.replace(a, () => b), s);
+  [' : befristet ? tt("kein fester Fahrer") : tt("frei")}</b>{befristet && <small>{tt("bis")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt("eine Person")}</small>}</div>', ' : tt("frei")}</b></div>'],
+  // 24.12.2026 (C4, tranché par COORD4) : « + 68 » seul ne dit pas de quoi il parle ; la ligne dit « + 68 weitere », avec ou sans clé.
+  ['{abweichungen.length - 8} {tt("weitere")}</div>', '{abweichungen.length - 8}</div>']].reduce((t, [a, b]) => t.replace(a, () => b), s);
 describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda549", () => {
   const DATEIEN = [
     "src/modules/tagesbericht/components/ZieleTeam.jsx", "src/modules/tagesbericht/components/LernVorschlaege.jsx",
@@ -188,7 +190,7 @@ describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda5
   const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler|nachPlanspielAn|A1 23\.12 : (?:49|55)|usePrivatFaeden|nurLesen = false|abteilungen: abt, privat,/;   // A5 lot 2 : les messages privés dans « Neu in Team » (trois lignes, sans clé) ; A1 : la bande « Wirkung » passe sous les fenêtres · Z4 (23.12) : l'onglet « Abläufe » sous zwilling:nach_planspiel_1223 (AUS : l'écran d'hier)
   for (const d of DATEIEN) it(d, () => {
     const alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n");
-    const neu = ohneBefristet(ohneAbHeute(vorGewollt(d, lies(d)))).split("\n");
+    const neu = ohneBefristet(ohneAbHeute(vorGewollt(d, vorMa3Zeilen(d, lies(d))))).split("\n");
     expect(neu.length).toBe(alt.length);
     const anders = neu.map((l, i) => [i + 1, l, alt[i]]).filter(([, l, a]) => l !== a);
     expect(anders.length).toBeGreaterThan(0);

@@ -36,6 +36,7 @@ const FEHLT = { seit: ['Beginn nicht eingetragen', 'Beginn'], bis: ['Keine Frist
 const ohneNachweis = 'Dann gibt es auch keinen Leistungsnachweis.'
 /**
  * Par sorte. `schicht` : le temps du cas est celui de ses Schichten · `ersatz` : le geste est un remplaçant · `quelle` · `regel` : la règle du Zwilling qui le mesure ·
+ * `neu` : pas de Frist dans l'app, c'est le jour d'arrivée qui range le cas (aujourd'hui : heute ; avant : diese Woche, tant que personne n'a décidé) ·
  * `wen(x)` : [combien, un, plusieurs] derrière le titre · `folge(std, x)` : ce qui arrive si personne ne fait rien · `ursache(x)` : la clé de regroupement.
  */
 const SORTEN = {
@@ -63,7 +64,7 @@ const SORTEN = {
   'Aufgabe überfällig': { quelle: 'Aufgaben', regel: ['aufgabe_ueberfaellig'], wen: (x) => [L(x.f.eintraege).length, 'Aufgabe', 'Aufgaben'], folge: (h, x) => (L(x.f.folgen).find((q) => q.ort === 'zwilling') || {}).was || 'Die Aufgaben bleiben liegen, bis sie jemand erledigt meldet.', ursache: () => 'aufgabe:ueberfaellig' },
   'Stunden ohne LV-Position': { tun: () => 'Nachtrag erfassen: Menge und Preis für diese Stunden eintragen', quelle: 'Leistungsnachweise und Leistungsverzeichnis', regel: ['stunden_ohne_lv'], wen: (x) => [L(x.f.eintraege).length, 'Funktion ohne Position', 'Funktionen ohne Position'], folge: () => 'Ohne Position lassen sich diese Stunden nicht abrechnen.', ursache: (x) => x.f.objekt || 'projekt:ohne' },
   'Dokument-Auffälligkeit': { quelle: 'Datencenter', regel: ['dokument_auffaelligkeit'], wen: (x) => [L(x.f.eintraege).length, 'Dokument', 'Dokumente'], folge: () => 'Es kann die falsche Fassung benutzt werden.', ursache: () => 'dokument:fassung' },
-  'Neuer Auftrag': { tun: () => 'Projekt öffnen und entscheiden, ob der Auftrag machbar ist', quelle: 'Projekte', regel: ['neuer_auftrag'], wen: (x) => [L(x.f.eintraege).length, 'neuer Auftrag', 'neue Aufträge'], folge: () => 'Die Baustelle ist zum Start nicht vorbereitet: Plan, Material und Unterkunft fehlen dann.', ursache: () => 'auftrag:neu' },
+  'Neuer Auftrag': { neu: 1, tun: () => 'Projekt öffnen und entscheiden, ob der Auftrag machbar ist', quelle: 'Projekte', regel: ['neuer_auftrag'], wen: (x) => [L(x.f.eintraege).length, 'neuer Auftrag', 'neue Aufträge'], folge: () => 'Die Baustelle ist zum Start nicht vorbereitet: Plan, Material und Unterkunft fehlen dann.', ursache: () => 'auftrag:neu' },
   'Rolle ohne Recht': { quelle: 'Rechte der Konten', regel: ['traeger_ohne_recht'], wen: (x) => [L(x.f.eintraege).length, 'Rolle', 'Rollen'], folge: () => 'Kommt ein Schritt zu diesen Rollen, bleibt er liegen.', ursache: () => 'recht:fehlt' },
 }
 const VERSUCH = /erinner|mahn|nachgefasst|vergeben:|ablauf gestartet|angefragt|benachrichtigt/i, WEG = /entfernt|abgelehnt|abgesagt|abwesend/i
@@ -100,7 +101,8 @@ export function lageBauer({ jetzt, heute, sonntag, wk = null, welt = null, fakte
     // seit : le vrai début si l'app le connaît (demande posée, papier expiré) ; sinon la première mesure, et c'est dit
     const gestellt = S.getan && o && o.fuenf && S.getan.test(String(o.fuenf.getan || '')) ? isoAusDe(o.fuenf.getan) : null, ende = S.ab ? (ev.find((e) => /abgelaufen/i.test(e.text) && e.wer !== 'Zwilling') || {}).t || (f.fristIso && f.fristIso.slice(0, 10) < heute ? f.fristIso.slice(0, 10) : null) : null
     const seitUm = gestellt || ende || (fakt && fakt.gemeldet_am) || (platz ? letzter && letzter.t : f.seit) || null, w = seitUm && wann(seitUm)
-    const seit = !w ? nein('seit') : gestellt ? `gestellt ${amTag(w)}` : ende || f.seit !== (fakt && fakt.erste_am) ? `seit ${w}` : `gemeldet ${amTag(w)}`
+    const an = S.neu ? fk.map((q) => Date.parse(q.gemeldet_am || q.erste_am)).filter(Number.isFinite).sort((a, b) => a - b) : [], neuHeute = an.filter((t) => ort(t).tag === heute).length
+    const seit = an.length ? `neu seit ${wann(an[0])}${neuHeute && neuHeute < an.length ? `, ${neuHeute} davon seit heute` : ''}` : !w ? nein('seit') : gestellt ? `gestellt ${amTag(w)}` : ende || f.seit !== (fakt && fakt.erste_am) ? `seit ${w}` : `gemeldet ${amTag(w)}`
 
     // bis : la dernière heure utile ; une Schicht commence, elle est la vraie limite, même quand la Frist du papier est passée
     let bisUm = null, bis
@@ -137,6 +139,6 @@ export function lageBauer({ jetzt, heute, sonntag, wk = null, welt = null, fakte
     const tag = f.bisIso && bisUm && bisUm.slice(0, 10) <= heute && f.bisIso >= heute ? heute : bisUm && bisUm.slice(0, 10), anfang = kommt && ort(kommt.segment.von * 60000), bald = kommt && (kommt.segment.von <= min + 720 || (anfang.tag === morgen && anfang.uhr < '12:00'))   // demain avant midi : le bureau ferme ce soir, c'est aujourd'hui qu'il faut agir
     const titel = rein(f.titel)
     return { was: titel && titel !== GRUND_VERDECKT ? titel : [f.baustelle, f.sorte].filter(Boolean).join(': '), wen: wen.join(' · ') || 'Keine Person und keine Schicht genannt', seit, bis, warum, folge: S.folge(std, x) || 'Die Folge ist nicht gerechnet.', tun, wer: f.zustaendig === 'mitarbeiter' && f.person ? f.person : wer || 'niemand eingetragen', quelle: [f.quelle || S.quelle, zuletzt].filter(Boolean).join(' · '), versucht: vs.length ? vs.join('. ') + '.' : 'Im Verlauf steht noch kein Versuch.',
-      dringend: laeuft ? 1 : bald || tag === heute ? 2 : tag && tag <= sonntag ? 3 : 4, ursache: S.ursache(x) || slug(f.sorte), seitUm, bisUm, vorSchicht: !laeuft && !!kommt, zahl: { schichten: ids.length || null, personen: leute, std: f.stunden > 0 ? f.stunden : null }, geste: geste ? geste.name : null, ziel: (geste && geste.ziel) || null, vorort, fehlt }
+      dringend: laeuft ? 1 : bald || tag === heute ? 2 : tag ? (tag <= sonntag ? 3 : 4) : neuHeute ? 2 : an.length ? 3 : 4, ursache: S.ursache(x) || slug(f.sorte), seitUm, bisUm, vorSchicht: !laeuft && !!kommt, zahl: { schichten: ids.length || null, personen: leute, std: f.stunden > 0 ? f.stunden : null }, geste: geste ? geste.name : null, ziel: (geste && geste.ziel) || null, vorort, fehlt }
   }
 }

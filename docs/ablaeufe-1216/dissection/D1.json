@@ -587,7 +587,7 @@
    "declencheur": "evenement:plan geschrieben (planGeschriebenAbonnieren l.1368) ou chargement",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/dokument/planFolger.js:423 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
+   "droit": "src/lib/dokument/planFolger.js:427 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
    "peutAussi": [
     "master",
     "chefin",
@@ -966,7 +966,7 @@
      "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:101",
+   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:104",
    "bouton": "Ja, ausführen",
    "declencheur": "clic",
    "suivants": [
@@ -988,7 +988,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:256",
+     "ou": "src/lib/assistent/auftragLauf.js:263",
      "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
      "devrait": false
     }
@@ -1010,7 +1010,7 @@
      "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:123",
+   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:126",
    "bouton": "Ja, rückgängig machen",
    "declencheur": "clic",
    "suivants": [],
@@ -7153,7 +7153,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:762",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -13238,7 +13238,8 @@
    "appels": [
     "src/modules/koordination/hooks.js:99",
     "src/modules/koordination/repository.js:2221",
-    "src/modules/koordination/repository.js:2231"
+    "src/modules/koordination/repository.js:2231",
+    "src/modules/koordination/repository.js:2253"
    ],
    "ecrit": [
     {
@@ -13292,7 +13293,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Derrière l'interrupteur koordination:befund_wiederkehr (AUS) ; ko.faktenGesehen n'a aucun appelant dans src. Le profil de l'appelant est déduit (digest GF).",
+   "doutes": "Derrière koordination:befund_wiederkehr (AUS). Appelée depuis le 23.12 par wiederkehrMelden1223.js (koordination:wiederkehr_melden_1223, AUS) ; depuis le 24.12 une seule Aufgabe groupée, que la porte ferme elle-même, signée « Automatisch » (sammelGesehen).",
    "teil": "koordination"
   },
   {
@@ -16539,7 +16540,8 @@
    "titre_de": "Passwort ändern",
    "appels": [
     "src/modules/ma-profil/ProfilMaquette.jsx:350",
-    "src/modules/ma-profil/ProfilOhneAkte.jsx:12"
+    "src/modules/ma-profil/ProfilOhneAkte.jsx:11",
+    "src/modules/ma-profil/StartOhneAkte.jsx:13"
    ],
    "ecrit": [
     {
@@ -16808,7 +16810,7 @@
      "cible": "ma_status_melden"
     }
    ],
-   "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:137",
+   "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:138",
    "bouton": "Ich bin da",
    "declencheur": "clic",
    "suivants": [
@@ -16984,7 +16986,7 @@
    "titre_de": "Neue Kraftstoff-Anfrage stellen",
    "appels": [
     "src/modules/maB3/TankBlattNeu.jsx:33",
-    "src/modules/maB3/TankMa.jsx:385",
+    "src/modules/maB3/TankMa.jsx:387",
     "src/modules/kraftstoff/repository.js:552"
    ],
    "ecrit": [
@@ -17019,7 +17021,7 @@
    "id": "maB3.tankAnfrageKorrigierenAssistent",
    "titre_de": "Offene Anfrage im Assistenten korrigieren",
    "appels": [
-    "src/modules/maB3/TankMa.jsx:370"
+    "src/modules/maB3/TankMa.jsx:372"
    ],
    "ecrit": [
     {
@@ -17027,7 +17029,7 @@
      "cible": "kraftstoffRepository (korrektur via KraftstoffAnfrage, state:fuelreq)"
     }
    ],
-   "ecran": "Tank · Detail-Feuille tkDet — src/modules/maB3/TankMa.jsx:370",
+   "ecran": "Tank · Detail-Feuille tkDet — src/modules/maB3/TankMa.jsx:372",
    "bouton": "Anfrage korrigieren",
    "declencheur": "clic",
    "suivants": [
@@ -17125,7 +17127,7 @@
    "id": "maB3.tankTeilbelegHinzufuegen",
    "titre_de": "Weiteren Teilbeleg hinzufügen",
    "appels": [
-    "src/modules/maB3/TankMa.jsx:367",
+    "src/modules/maB3/TankMa.jsx:369",
     "src/modules/kraftstoff/repository.js:4129"
    ],
    "ecrit": [
@@ -18003,7 +18005,7 @@
    "id": "maTeamB1.privatChatOeffnen",
    "titre_de": "Privat schreiben (Direkt-Chat öffnen)",
    "appels": [
-    "src/modules/maTeamB1/TeamMaB1.jsx:135"
+    "src/modules/maTeamB1/TeamMaB1.jsx:136"
    ],
    "ecrit": [
     {
@@ -24030,7 +24032,7 @@
   {
    "id": "dispoteam.kopfZu",
    "appels": [
-    "src/modules/dispoteam/komm/kommAnsicht.js:55"
+    "src/modules/dispoteam/komm/kommAnsicht.js:56"
    ],
    "raison": "Préférence d'affichage : bloc du haut replié (localStorage).",
    "teil": "dispoteam"
@@ -24259,7 +24261,7 @@
     "src/modules/maTeamB1/DispoFaden.jsx:48",
     "src/modules/maTeamB1/dispoFaden.js:105",
     "src/modules/maTeamB1/maChatGlocke.js:37",
-    "src/modules/maTeamB1/TeamMaB1.jsx:185"
+    "src/modules/maTeamB1/TeamMaB1.jsx:186"
    ],
    "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu",
    "teil": "mab"
@@ -24791,7 +24793,7 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/strecke-holen.js:76"
+    "src/modules/einsatzsteuerung/strecke-holen.js:83"
    ],
    "raison": "fetch GET au routeur OSRM public : lecture réseau, rien n'est écrit (l'écriture est GeoLauf.jsx:213)",
    "teil": "einsatz"
@@ -25085,7 +25087,7 @@
     "src/modules/maHeute/components/NeuInTeamQuellen.jsx:25",
     "src/modules/maTeamB1/useTeamMaChats.js:35",
     "src/modules/maTeamB1/teamLeser.js:36",
-    "src/modules/maTeamB1/TeamMaB1.jsx:120"
+    "src/modules/maTeamB1/TeamMaB1.jsx:121"
    ],
    "raison": "lecture (chatRepository.nachrichten, anforderungenRepository.fuerDich, chatRepository.schichtKonvId = select konversationen)",
    "teil": "mab"
@@ -25129,15 +25131,15 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:23",
-    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24"
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24",
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:25"
    ],
    "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS",
    "teil": "einsatz"
   },
   {
    "appels": [
-    "src/modules/koordination/wiederkehrMelden1223.js:62"
+    "src/modules/koordination/wiederkehrMelden1223.js:75"
    ],
    "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)",
    "teil": "koordination"
@@ -26468,7 +26470,7 @@
   },
   {
    "lot": "abwma3",
-   "text": "src/modules/ma/MeineUnterschriften.jsx:21 — PsaAusgabeUnterschreiben monté sans toast : signature réussie sans confirmation visible."
+   "text": "src/modules/ma/MeineUnterschriften.jsx:22 — PsaAusgabeUnterschreiben monté sans toast : signature réussie sans confirmation visible."
   },
   {
    "lot": "abwma3",
@@ -26936,7 +26938,7 @@
   },
   {
    "lot": "koordination1",
-   "text": "src/modules/koordination/components/EntscheidungsSicht.jsx:49 — sévérité info libellée NICHT_GEMESSEN (idem Entscheidungsfeld.jsx:74) : un fait mesuré de sévérité info porte la pastille « nicht gemessen » (doute : peut-être voulu)."
+   "text": "src/modules/koordination/components/EntscheidungsSicht.jsx:50 — sévérité info libellée NICHT_GEMESSEN (idem Entscheidungsfeld.jsx:74) : un fait mesuré de sévérité info porte la pastille « nicht gemessen » (doute : peut-être voulu)."
   },
   {
    "lot": "koordination2",
@@ -27060,7 +27062,7 @@
   },
   {
    "lot": "mab1",
-   "text": "src/modules/maB3/TankMa.jsx:300 — sans la clé tank_ma_premium_1214, un solde POSITIF affiche « Kein offener Betrag. » (faux, reconnu par tankPremium1214.jsx:28)."
+   "text": "src/modules/maB3/TankMa.jsx:301 — sans la clé tank_ma_premium_1214, un solde POSITIF affiche « Kein offener Betrag. » (faux, reconnu par tankPremium1214.jsx:28)."
   },
   {
    "lot": "mab1",
@@ -27072,7 +27074,7 @@
   },
   {
    "lot": "mab2",
-   "text": "src/modules/maTeamB1/TeamMaB1.jsx:138 — oeffneDirekt pose archiviert: !!(aktiv && aktiv.archiviert) : le fil privé hérite du drapeau d'archivage du fil précédemment ouvert, et non de sa propre Schicht/conversation ; un privé ouvert depuis le Plan (aktiv null) n'est jamais jugé archivé."
+   "text": "src/modules/maTeamB1/TeamMaB1.jsx:139 — oeffneDirekt pose archiviert: !!(aktiv && aktiv.archiviert) : le fil privé hérite du drapeau d'archivage du fil précédemment ouvert, et non de sa propre Schicht/conversation ; un privé ouvert depuis le Plan (aktiv null) n'est jamais jugé archivé."
   },
   {
    "lot": "mab2",

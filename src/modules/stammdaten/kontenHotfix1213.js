@@ -19,7 +19,7 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";   // le lecteur pur de la carte (backendFlag y pose le sien : mêmes valeurs)
 import { eigeneAkte } from "../../lib/profil-laden.js";
-import { TESTKONTO_DOMAENE } from "../chat/alleTestkonto.js";
+import { TESTKONTO_DOMAENE } from "../chat/alleTestkonto.js"; import { stammFehlt } from "../../lib/quellenGelesen1223.js";
 
 export const KONTEN_HOTFIX_1213 = "verwaltung:konten_hotfix_1213";
 /** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */
@@ -62,6 +62,7 @@ export function ficheAktiv(m, heute) {
  *  @returns {{verwaist:object[], doppelt:{akte:{id,name},konten:object[]}[], zweitkonto:Map<string,{id,name}>,
  *            ohneZugang:object[], freieAkten:object[]}} */
 export function kontenPruefung({ konten, mitarbeiter, heute = "" } = {}) {
+  if (stammFehlt(mitarbeiter)) return null;   // 24.12.2026 : ohne gelesene Personalakten wäre jedes Konto « ohne Akte » (mit dem Knopf Deaktivieren)
   const ma = liste(mitarbeiter).filter((m) => m && txt(m.id) && txt(m.name));
   const alle = liste(konten).filter(Boolean);
   const echte = alle.filter((p) => !istTestkonto(p));

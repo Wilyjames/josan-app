@@ -8,7 +8,7 @@
 //  · « Zurücksetzen » : netz_stufe3_vorschlag_zuruecksetzen — la descente exacte des lignes reprises (une version neuve).
 //  Le calcul s'arrête au démontage et sur « Abbrechen » (AbortController) ; aucun minuteur ne reste ouvert.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { steuerungRepository } from "../netzVorschlaege.js";
@@ -107,7 +107,7 @@ export default function Stufe3VorschlagKarte({ modelle = [], repo = stufe3Reposi
     if (!simAktuell || !grundOk) return;
     setLaeuft(true); setMeldung(null);
     let r;
-    try { r = await repo.uebernehmen({ stand: antwort.stand, grund: grund.trim(), version: antwort.version, simulation: sim.id }); }
+    try { r = await repo.uebernehmen({ stand: antwort.stand, grund: grundSatz(grund), version: antwort.version, simulation: sim.id }); }
     catch { r = { fehler: T.nicht_gespeichert, code: null }; }
     if (!steuer.current.lebt) return;
     if (istFehler(r)) { setLaeuft(false); await fehler(r); return; }
@@ -119,7 +119,7 @@ export default function Stufe3VorschlagKarte({ modelle = [], repo = stufe3Reposi
     if (!sicht || !sicht.zurueck || !grundOk) return;
     setLaeuft(true); setMeldung(null); setFrage(false);
     let r;
-    try { r = await repo.zuruecksetzen({ grund: grund.trim(), version: antwort.version }); }
+    try { r = await repo.zuruecksetzen({ grund: grundSatz(grund), version: antwort.version }); }
     catch { r = { fehler: T.nicht_gespeichert, code: null }; }
     if (!steuer.current.lebt) return;
     if (istFehler(r)) { setLaeuft(false); await fehler(r); return; }

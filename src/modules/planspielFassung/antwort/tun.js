@@ -31,13 +31,16 @@ export async function antwortTun(P, l, tun, { grund = "", weiter = null } = {}) 
   const r = await fuerAlle(l, f, { gleichzeitig: 1, weiter });
   const halt = r.gehalten ? ` ${n(r.gehalten)}: Dein Ja ist gespeichert. Der Bereich ist gestoppt, ausgeführt wird nach „Wieder starten“.` : "";
   if (!r.gestoppt) return { stand: "ganz", satz: `${r.fertig || !halt ? `${n(r.fertig)} ${FERTIG[tun]}.` : ""}${halt}`.trim(), fertig: ok };
-  const weil = letzter.unklar ? "Ob der nächste gespeichert ist, ist nicht gelesen." : (letzter.r && (letzter.r.text || GRUND[letzter.r.grund] || (letzter.r.code === "22023" ? "Den nächsten hat schon jemand beantwortet." : letzter.r.code && WARUM[letzter.r.code]))) || "Der Server hat nicht geantwortet.";
-  const rest = r.offen > 0 ? ` ${n(r.offen)} ${r.offen === 1 ? "ist" : "sind"} noch offen.` : "";
+  const weil = letzter.unklar ? "Ob der nächste gespeichert ist, ist nicht gelesen." : (letzter.r && (letzter.r.text || GRUND[letzter.r.grund] || (letzter.r.code === "22023" ? "Das hat schon jemand beantwortet." : letzter.r.code && WARUM[letzter.r.code]))) || "Der Server hat nicht geantwortet.";
+  // 24.12 : celui dont on ne sait rien n'est pas « noch offen » : le redire le ferait peut-être deux fois
+  const vage = letzter.unklar || (letzter.r && (["unklar", "wartet"].includes(letzter.r.grund) || (letzter.r.grund === "server" && !!letzter.r.text))) ? 1 : 0, weg = !vage && letzter.r && letzter.r.code === "22023" ? 1 : 0, bleibt = r.offen - vage - weg;
+  const rest = `${vage ? ` ${n(1)} ist nicht bestätigt.` : ""}${bleibt > 0 ? ` ${n(bleibt)} ${bleibt === 1 ? "ist" : "sind"} noch offen.` : ""}`;
   return r.fertig || r.gehalten ? { stand: "teilweise", satz: `${r.fertig ? `${n(r.fertig)} ${FERTIG[tun]}.` : ""}${halt} ${weil}${rest}`.trim(), fertig: ok } : { stand: "nichts", satz: `${weil}${rest}`.trim(), fertig: ok };
 }
 /** « Rückgängig » pour ce qui vient d'être fait. Les ordres sont relus : le serveur dit ce qui est vraiment exécuté. */
 export async function zurueck(P, ids) {
   const l = await P.auftraege.lesen({ p_status: ["ausgefuehrt"] }).catch(() => null); if (!Array.isArray(l)) return { stand: "nichts", satz: "Nicht gelesen, was ausgeführt ist. Nichts wurde zurückgenommen." };
-  const da = l.filter((a) => ids.includes(a.id)), r = await fuerAlle(da, (a) => P.rueckgaengigMachen(a, {}, P.auftraege));
+  let stumm = ""; const da = l.filter((a) => ids.includes(a.id)), r = await fuerAlle(da, async (a) => { const x = await P.rueckgaengigMachen(a, {}, P.auftraege); if (x && !x.lief && x.text) stumm = x.text; return x; });
+  if (stumm) return { stand: r.fertig ? "teilweise" : "nichts", satz: `${stumm}${r.fertig ? ` ${n(r.fertig)} zurückgenommen.` : ""}` };
   return r.fertig === ids.length ? { stand: "zurueck", satz: `${n(r.fertig)} zurückgenommen.` } : { stand: r.fertig ? "teilweise" : "nichts", satz: `${n(r.fertig)} zurückgenommen, ${ids.length - r.fertig} nicht. Bitte sieh in „Mein Überblick“ nach.` };
 }

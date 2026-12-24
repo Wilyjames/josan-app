@@ -3309,7 +3309,7 @@
   {
    "id": "dispoteam.kopfZu",
    "appels": [
-    "src/modules/dispoteam/komm/kommAnsicht.js:55"
+    "src/modules/dispoteam/komm/kommAnsicht.js:56"
    ],
    "raison": "Préférence d'affichage : bloc du haut replié (localStorage)."
   },

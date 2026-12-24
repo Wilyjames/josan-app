@@ -16,7 +16,7 @@
 //  retirent la cloche. Cet écran ne fait que dire ce qu'elles répondent :
 //  un refus se lit avec son motif, jamais un clic muet.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { leerSatz, oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { deckungFehltText, quellenNamen } from "../quellenNamen.js"; import { tt } from "../../../i18n.js"; import { schalterAn as schalterAnKarte } from "../../../lib/schalterKarte.js";   // n°606 d3-22
 import { frage } from "../../../lib/frage.js";
 import { registerRepository } from "../registerRepository.js";
@@ -139,7 +139,7 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
         {s.vorschlaege === null
           ? <div className="empty vw-leer">{tt("Nicht gemessen: das Dokumentregister ist noch nicht gelesen.")}</div>
           : !s.vorschlaege.length
-            ? <div className="empty vw-leer">{tt("Noch keine Zuordnung zu bestätigen.")}</div>
+            ? <div className="empty vw-leer">{tt(leerSatz("Noch keine Zuordnung zu bestätigen."))}</div>
             : <ul className="dc-liste" data-anker="datencenter.vorschlaege">
               {s.vorschlaege.map((v) => (
                 <li key={v.zeiger.id} className="dc-zeile" data-anker="datencenter.vorschlag" data-zeiger={zeigerZeileAn() ? v.zeiger.id : undefined}>
@@ -173,12 +173,12 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
       <section className="dc-teil" data-anker="datencenter.situationen.deckung">
         <div className="dc-teil-h">
           <b>{tt("Pflicht nicht gedeckt vor dem Einsatz")}</b>
-          <span className="dc-zahl">{s.deckung ? s.deckung.length : "—"}</span>
+          <span className="dc-zahl">{s.deckung ? zahlOderStrich(s.deckung.length) : "—"}</span>
         </div>
         {s.deckung === null
           ? <div className="empty vw-leer">{deckungFehltText(s.deckungFehlt) || tt("Nicht gemessen: Plan, Personal oder Verwaltung sind nicht gelesen.")}</div>
           : !s.deckung.length
-            ? <div className="empty vw-leer">{tt("Für die geplanten Einsätze ist keine Pflicht offen.")}</div>
+            ? <div className="empty vw-leer">{tt(leerSatz("Für die geplanten Einsätze ist keine Pflicht offen."))}</div>
             : <ul className="dc-liste">
               {s.deckung.map((f) => (
                 <li key={f.id} className="dc-zeile">
@@ -204,10 +204,10 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
       <section className="dc-teil" data-anker="datencenter.situationen.ohne-zeiger">
         <div className="dc-teil-h">
           <b>{tt("Im Register, ohne Zuordnung")}</b>
-          <span className="dc-zahl">{s.ohneZeiger.length}</span>
+          <span className="dc-zahl">{zahlOderStrich(s.ohneZeiger.length)}</span>
         </div>
         {!s.ohneZeiger.length
-          ? <div className="empty vw-leer">{tt("Jedes Dokument im Register ist einem Objekt zugeordnet.")}</div>
+          ? <div className="empty vw-leer">{tt(oderLuecke("Jedes Dokument im Register ist einem Objekt zugeordnet."))}</div>
           : <ul className="dc-liste">
             {s.ohneZeiger.map((e) => (
               <li key={e.wurzel} className="dc-zeile">

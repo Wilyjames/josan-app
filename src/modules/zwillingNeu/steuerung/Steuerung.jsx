@@ -60,7 +60,7 @@ function Wahl({ d, ziel, jetzt, vorher = null, stufen, darf, darfStopp = darf, l
             {plan.art === "start" ? <p>{tt("Der Bereich läuft wieder.")}</p> : saetze.map((s) => <p key={s}>{tt(s)}</p>)}
             <small>{plan.art === "start" ? "" : tt(plan.art === "stopp" ? stoppWeiter({ bereich: ziel.bereich, motor: d.netzMotor !== false, netzHaelt: d.netzHaelt }) : "Das gilt für neue Fälle.")}</small>
           </div>
-          {braucht ? <label className="zst-feld">{tt("Warum? (steht im Verlauf)")}<input className="zst-eingabe" value={grund} maxLength={280} disabled={laeuft} onChange={(e) => setGrund(e.target.value)} /></label> : null}
+          {braucht ? <label className="zst-feld">{tt("Warum? (freiwillig, steht im Verlauf)")}<input className="zst-eingabe" value={grund} maxLength={280} disabled={laeuft} onChange={(e) => setGrund(e.target.value)} /></label> : null}
           <div className="zst-paar">
             <Knopf art={plan.art === "stopp" ? "stoppja" : "prim"} data-geste="zst-uebernehmen" disabled={laeuft || (braucht && !grundOk(grund))} onClick={async () => { if (await onUebernehmen(plan, grund)) zu(); }}>{tt(plan.art === "stopp" ? "Bereich anhalten" : "Übernehmen")}</Knopf>
             <Knopf disabled={laeuft} onClick={zu}>{tt("Abbrechen")}</Knopf>

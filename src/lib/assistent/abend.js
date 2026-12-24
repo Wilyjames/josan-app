@@ -20,7 +20,7 @@
 //  compte rendu de ce soir. Sans heure lisible sur une ligne, elle n'entre
 //  dans aucun des trois temps, et le compte rendu le dit.
 // ============================================================
-import { STAND, istSolde } from "./auftraege.js";
+import { STAND, istSolde } from "./auftraege.js"; import { zahlenUngewiss } from "../planUngelesen.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -112,7 +112,7 @@ export function abendSaetze(bericht) {
   if (!bericht.tagGemessen) {
     aus.push({ id: "tag_ungemessen", text: "Der Tag wurde nicht gemessen: was morgen ansteht, kann ich nicht sagen.", grenze: true });
   } else {
-    aus.push({ id: "morgen", text: "Wartet auf morgen", zahl: bericht.morgen.length });
+    aus.push({ id: "morgen", text: "Wartet auf morgen", ...(!bericht.morgen.length && zahlenUngewiss() ? { text: "Was morgen ansteht, ist gerade nicht ganz gelesen.", grenze: true } : { zahl: bericht.morgen.length }) });
   }
   if (bericht.ohneZeit.length) {
     //  S033-1 : la phrase ne prétend plus qu'elles sont hors de tout abschnitt.
@@ -121,6 +121,6 @@ export function abendSaetze(bericht) {
     //  d'ici là, `tt` rend l'allemand, qui est juste.
     aus.push({ id: "ohne_zeit", text: "Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.", zahl: bericht.ohneZeit.length, grenze: true });
   }
-  if (bericht.nichts) aus.push({ id: "nichts", text: "Heute ist nichts offen geblieben." });
+  if (bericht.nichts) aus.push({ id: "nichts", text: zahlenUngewiss() ? "Ob heute etwas offen blieb, ist gerade nicht ganz gelesen." : "Heute ist nichts offen geblieben." });
   return aus;
 }

@@ -10,7 +10,7 @@
 //  Géré à deux mains (Einsatzplanung + Fuhrpark) ; le Mitarbeiter voit SA
 //  Fahrgemeinschaft dans son app (§12), jamais les adresses privées.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { fgZahlReiter } from "../fgZahlReiter.js"; /* G4 (T42) : forme (b) dans son module (react-refresh) */   /* G4 (T42), forme (b) décidée par M4 : { [bereichId]: [ { seg, n }, … ] } — la pastille montre la somme des n, le clic ouvre le premier seg qui a n > 0 ; passé à la porte seulement sous ui:bereich_pastille_ziel AN */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { FG_BEREICHE, FG_REITER_LABEL } from "../fgBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1058-b · ui:entete_alle_1123
+import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { fgZahlReiter } from "../fgZahlReiter.js"; /* G4 (T42) : forme (b) dans son module (react-refresh) */   /* G4 (T42), forme (b) décidée par M4 : { [bereichId]: [ { seg, n }, … ] } — la pastille montre la somme des n, le clic ouvre le premier seg qui a n > 0 ; passé à la porte seulement sous ui:bereich_pastille_ziel AN */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { FG_BEREICHE, FG_REITER_LABEL } from "../fgBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1058-b · ui:entete_alle_1123
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, fahrgemeinschaftKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import FahrgemeinschaftZwillingPanel from "../../zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx";   /* Z1 F5b (13.12) : Gruppe neu bei Absage oder Planänderung, km-Kompromiss, clé zwilling:modul_verhalten_1213 (AUS : rien) */
@@ -344,7 +344,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           <div className="hint">{tt("Fahrer, Mitfahrer, Fahrzeug, Plätze, Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten und leere Autos.")}</div>
           {/* Audit 10.11.2026 (tank-fuhrpark M3) : la FG confirmée aux Vorschlägen EST une Fahrt du jour. Elle se lit ici ;
               elle se change là où elle a été décidée (Vorschläge › Entschieden an diesem Tag). */}
-          {fgFahrten.map((f) => (
+          <div className="lange-liste">{fgFahrten.map((f) => (
             <div key={f.id} className="uk-karte" data-fg-fahrt={f.fgId}>
               <div className="uk-kopf"><b className="uk-name">🚗 {f.baustelle}</b>
                 <span className="wchip slate">🕓 {f.abfahrtZeit || "—"}</span>
@@ -526,11 +526,11 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                       onClick={() => einmal("speichern:" + f.id, () => fahrtSpeichern(f))}>{tt("Speichern")}</button>
                   </div><ImpaktVorschau geste="fahrt_aendern" daten={{ fahrt: f, neu: bearbeiten }} />
                 </div>}
-            </div>))}
+            </div>))}</div>
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
           {!fahrten.length && <LeerOderFehlerSchalter quelle={FAHRG_KEY}><div className="empty fg-empty">
             <span className="empty-ic" aria-hidden="true">🚗</span>
-            {tt("Keine Fahrt an diesem Tag.")}</div></LeerOderFehlerSchalter>}
+            {tt(leerSatz("Keine Fahrt an diesem Tag.", QUELLE.fahrgemeinschaft))}</div></LeerOderFehlerSchalter>}
 
           {/* ============================================================
               04.09.2026, constructeur B — LE PAPIERKORB DE LA FAHRT.

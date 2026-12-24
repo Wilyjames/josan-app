@@ -13,7 +13,7 @@
 //  Hauptperson et Vertretung ne sont que SUPPOSÉES ici : elles se saisissent dans Stamm › Zuordnungen.
 //  Aucun nom de personne : des fonctions. Styles : jetons du thème et classes du Cockpit ; cibles ≥ 44 px.
 // ============================================================
-import { useId, useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle 6 : les icônes au trait
@@ -53,7 +53,7 @@ const S = Object.freeze({
   versionText: { flex: "1 1 14rem", minWidth: 0, margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
   muted: { color: "var(--tx-muted)", fontWeight: 400 },
 });
-const GRUND_MIN = 3;
+// der Grund ist freiwillig (lib/grundFrei.js)
 const GRUND_MAX = 300;
 const VERSIONEN_GEZEIGT = 5;
 const START = Object.freeze({ funktion: "", last: "", haupt: BESETZUNG_WIE, vertretung: BESETZUNG_WIE, ausfall: "nein", ab: "", tage: "10", ablauf: "", anzahl: "5" });
@@ -104,13 +104,13 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
       ablaufId: ein.ablauf, anzahl: ein.ablauf ? ein.anzahl : 0 }));
   };
   const verwerfen = () => { setErgebnis(null); setGrund(""); setEin((x) => ({ ...x, last: "" })); setMeldung({ fehler: false, text: tt("Verworfen — nichts wurde geändert.") }); };
-  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const grundOk = grundFrei(grund);
   const entwurf = ergebnis && ergebnis.gueltig ? ergebnis.entwurf : null;
   const uebernehmen = async () => {
     if (!entwurf || !grundOk || laeuft) return;
     setLaeuft(true);
     let res;
-    try { res = await repo.anwenden({ entwurf, grund: grund.trim(), stand: ergebnis.stand, ergebnis: ergebnis.ergebnis }); } catch { res = { fehler: tt("Nicht gespeichert — bitte erneut versuchen."), code: null }; }
+    try { res = await repo.anwenden({ entwurf, grund: grundSatz(grund), stand: ergebnis.stand, ergebnis: ergebnis.ergebnis }); } catch { res = { fehler: tt("Nicht gespeichert — bitte erneut versuchen."), code: null }; }
     if (istFehler(res)) { setMeldung({ fehler: true, text: res.fehler }); if (String(res.code) === "PT409") setErgebnis(null); } else {
       setErgebnis(null); setGrund(""); setEin((x) => ({ ...x, last: "" }));
       setMeldung({ fehler: false, text: tt("Übernommen — die Höchstlast gilt ab jetzt für den Zwilling.") });
@@ -152,7 +152,7 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
         <div style={S.block} data-fregler-offen="">
           {liest ? <p className="tb-hinweis" style={S.muted} data-fregler-liest="">{tt("Wird gelesen …")}</p> : null}
           {last === null && !liest ? <p className="tb-hinweis" style={S.muted} data-fregler-nicht-gelesen="last">{tt("Gespeicherte Höchstlast")}: {tt(WW.nicht_gelesen)} — {tt("Durchspielen geht, Übernehmen nicht.")}</p> : null}
-          {!aktiveF.length ? <p className="tb-hinweis" style={S.muted} data-fregler-leer="">{tt("Keine Funktion vorhanden.")}</p> : (
+          {!aktiveF.length ? <p className="tb-hinweis" style={S.muted} data-fregler-leer="">{tt(zuordnungen === null ? "Die Funktionen sind nicht gelesen." : "Keine Funktion vorhanden.")}</p> : (
             <div style={S.form} data-fregler-form="">
               {feld("Welche Funktion?", (
                 <JosanWahl className="tb-feld-text" name={`${basis}-funktion`} value={fid} onChange={(e) => { setEin((x) => ({ ...x, funktion: e.target.value, last: "", haupt: BESETZUNG_WIE, vertretung: BESETZUNG_WIE })); setErgebnis(null); setMeldung(null); }} data-fregler-feld="funktion">
@@ -198,9 +198,9 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
                     <p className="tb-hinweis" style={S.muted}>{tt(T.motor_nicht)}</p>
                     <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label" style={S.label}>{tt("Grund")}</span>
                       <input className="tb-feld-text" type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX} onChange={(e) => setGrund(e.target.value)} data-fregler-grund="" /></label>
-                    {!grundOk ? <p className="tb-hinweis" style={S.muted}>{tt("Bitte einen Grund angeben (3–300 Zeichen).")}</p> : null}
+                    {!grundOk ? <p className="tb-hinweis" style={S.muted}>{tt("Der Grund ist zu lang (höchstens 300 Zeichen).")}</p> : null}
                     <div style={S.knoepfe}>
-                      {nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" style={S.gross} data-fregler-geste="uebernehmen" disabled={!grundOk || laeuft} title={!grundOk ? tt("Bitte einen Grund angeben (3–300 Zeichen).") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
+                      {nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" style={S.gross} data-fregler-geste="uebernehmen" disabled={!grundOk || laeuft} title={!grundOk ? tt("Der Grund ist zu lang (höchstens 300 Zeichen).") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
                       <button type="button" className="tb-knopf" style={S.gross} data-fregler-geste="verwerfen" disabled={laeuft} onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button>
                     </div>
                   </div>

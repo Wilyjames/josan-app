@@ -19,6 +19,8 @@ import { weltAufbauen, KONTEN, SPALTEN } from "./_welt.js";
 import { katalog, saeen, matriceTabellen, kvSchluessel, matriceKv, matriceStorage } from "./_matrice.js";
 
 const NEU = ["20261111424000_m2_droits_konto_gueltig.sql", "20261111424010_m2_droits_konto_sperre_erst_bei_ein.sql", "20261111424100_m2_droits_konto_vor_anfrage.sql"];
+// 24.12.2026 : posée le 22.12., elle appelle konto_gueltig() ; le monde AVANT ne peut pas la porter, le monde comparé non plus.
+const DANACH = ["20261222150000_rechte_je_baustelle_1222.sql"];
 const GESPERRT = ["inaktiv", "ohne"];
 const AKTIV = SPALTEN.filter((s) => !GESPERRT.includes(s) && s !== "anon");
 const PROBE = ["master", "einsatzleiter", "lohn", "ma", "anon"];
@@ -35,11 +37,11 @@ async function messen(db) {
 const offen = (zelle) => zelle.split("/").some((c) => /(^|→)(T|P|E)/.test(c));
 
 beforeAll(async () => {
-  const vor = await weltAufbauen({ ohne: NEU });
+  const vor = await weltAufbauen({ ohne: [...NEU, ...DANACH] });
   M.vor = await messen(vor);
   M.vorKatalog = (await vor.query("select schemaname, tablename, policyname, permissive, cmd, qual, with_check from pg_policies order by 1, 2, 3")).rows;
   await vor.close();
-  const db = await weltAufbauen();
+  const db = await weltAufbauen({ ohne: DANACH });
   M.aus = await messen(db);
   // 424010 (train 32) : à AUS, AUCUNE policy konto_gueltig_sperre ; le catalogue des policies = AVANT.
   M.policiesAus = (await db.query("select count(*)::int n from pg_policies where policyname = 'konto_gueltig_sperre'")).rows[0].n;

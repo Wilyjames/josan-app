@@ -6,7 +6,7 @@
 //  OCR côte à côte (écart surligné — le gestionnaire tranche),
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
-import { Fragment, useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { Fragment, useEffect, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
 import { euro, tsLabel } from "../../../lib/format.js"; import { zeitraumText } from "../fehlendeBelege1223.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
@@ -496,7 +496,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                   <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast}
                     drole={drole} verlust={a.transaktion ? verlustVon.get(a.transaktion.id) : null} mitarbeiter={mitarbeiter} onLexoffice={onLexoffice} />
                 ))}</div>
-              : <div className="hint">{tt("Nichts in dieser Stufe.")}</div>}
+              : <div className="hint">{tt(leerSatz("Nichts in dieser Stufe.", QUELLE.kraftstoff))}</div>}
           </div>
         </section>
       );
@@ -651,10 +651,10 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                 <b className={"kf-bew-b" + (b.betrag == null ? "" : b.betrag < 0 ? " neg" : " pos")}>{b.betrag > 0 ? "+" : ""}{b.betrag == null ? tt("verborgen") : euro(b.betrag)}</b>
               </div>
             ))}
-            {!s.bewegungen.length && <div className="hint">{tt("Keine Bewegungen.")}</div>}
+            {!s.bewegungen.length && <div className="hint">{tt(leerSatz("Keine Bewegungen.", QUELLE.kraftstoff))}</div>}
           </div>}
         </div>
-      )) : <div className="hint">{tt("Noch keine Konten oder Bewegungen.")}</div>}
+      )) : <div className="hint">{tt(leerSatz("Noch keine Konten oder Bewegungen.", QUELLE.kraftstoff))}</div>}
       <div className="hint">{tt("Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — oder der Betrag wird der Lohnbuchhaltung als Abzug gemeldet. Erst deren Bestätigung setzt das Konto auf 0.")}</div>
       </div>
     </section>

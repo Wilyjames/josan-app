@@ -66,8 +66,9 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, we
     gelaufen = true; setz({ rechnet: true }); Promise.resolve(D.start(S.gelesen != null)).catch(gefallen);
   };
   const noetig = (tab) => { offen = new Set([...(offen || []), ...tab]); weiter(); };
-  const geholt = ablage && S.gelesen == null ? Promise.race([Promise.resolve().then(() => ablage.holen()), new Promise((ok) => setTimeout(ok, HOLEN_MS))])
-    .then((x) => { if (x && x.FAELLE && x.DRAN && Number.isFinite(x.gelesen) && jetzt() - x.gelesen < ALT_MS && S.gelesen == null) { ganz = true; setz({ FAELLE: x.FAELLE, DRAN: x.DRAN, gelesen: x.gelesen, frisch: false }); } }).catch(() => {}) : null;
+  // langsames Netz : was später als HOLEN_MS kommt, gilt noch, solange die Rechnung nichts hat (gemessen : 24 s ohne Zahl, weil es wenige Millisekunden zu spät war)
+  const nimm = (x) => { if (x && x.FAELLE && x.DRAN && Number.isFinite(x.gelesen) && jetzt() - x.gelesen < ALT_MS && S.gelesen == null) { ganz = true; setz({ FAELLE: x.FAELLE, DRAN: x.DRAN, gelesen: x.gelesen, frisch: false, roh: null, leer: false }); } };
+  const geholt = ablage && S.gelesen == null ? Promise.race([Promise.resolve().then(() => ablage.holen()).then(nimm).catch(() => {}), new Promise((ok) => setTimeout(ok, HOLEN_MS))]) : null;
   const los = async () => {
     try {
       // rien de gardé : un écran peut montrer une première liste en attendant (entscheidung/schnell.js), avant même que le Worker ait démarré

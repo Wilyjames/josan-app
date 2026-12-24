@@ -80,12 +80,18 @@ describe("③ les hôtes contre h90", () => {
   //  · ma:profil_ohne_akte_1223 (23.12., registre) dans ProfilMaquette.jsx : l'import et la garde devant « Profil nicht gefunden. ».
   const FREMD = {
     "src/modules/ma-profil/ProfilMaquette.jsx": [
+      // MA-TELEFON (24.12.2026) : la Fahrgemeinschaft sans réseau ne dit plus « ✓ » avant d'être partie
+      ['toast(tt(wortOderWartet("✓ Bestätigt — gute Fahrt!", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"])));', 'toast("✓ " + tt("Bestätigt — gute Fahrt!"));', 1],
+      ['toast(tt(wortOderWartet("✓ Gemeldet — die Einsatzleitung organisiert neu", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"])));', 'toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu"));', 1],
+      // MA-TELEFON (24.12.2026) : plus de quatre Nachweise ou Dokumente dans une boîte qui défile (langeListe.jsx)
+      ["lange(meineQ.map(", "meineQ.map(", 1], ["        })) : <div className=\"mx-none\">{tt(\"Noch keine Nachweise", "        }) : <div className=\"mx-none\">{tt(\"Noch keine Nachweise", 1],
+      ["{lange(meineDok.map(", "{meineDok.map(", 1], ["{tt(\"keine Datei\")}</span>}\n      </div>))}", "{tt(\"keine Datei\")}</span>}\n      </div>)}", 1],
       [', ohneAkteHilfeAn } from "../../ma/profilHilfen.js"; import { ProfilOhneAkte } from "./ProfilOhneAkte.jsx";', ' } from "../../ma/profilHilfen.js";', 1],
       ['if (!me && ohneAkteHilfeAn()) { kontoOhneAkteMelden("ma-profil", meId); return <ProfilOhneAkte toast={toast} nurLesen={!!viewAs} />; } /* ma:profil_ohne_akte_1223 */ ', "", 1],
     // MA-TELEFON (23.12.2026) : sans réseau, « gespeichert » et « gesendet » deviennent « Noch nicht gesendet » (wortOderWartet)
       // MA-TELEFON (23.12.2026) : photo de profil et « Nicht stören » attendent sans réseau (profilWarten.js)
       ["import { sGet, schreibFehlerText } from \"../../lib/storage.js\";", "import { sGet, sSet, schreibFehlerText } from \"../../lib/storage.js\";", 1],
-      [" import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from \"./profilWarten.js\";   // MA-TELEFON 23.12 : sans réseau, les deux attendent", "", 1],
+      [" import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from \"./profilWarten.js\"; import { lange } from \"./langeListe.jsx\";   // MA-TELEFON 23.12 : sans réseau, les deux attendent", "", 1],
       ["const rF = await profilFotoSetzen(me.id, d);", "await sSet(\"foto:\" + me.id, d);", 2],
       ["const rF = await profilFotoSetzen(me.id, null);", "await sSet(\"foto:\" + me.id, null);", 1],
       ["toast(tt(rF && rF.wartet ? WARTET_TEXT : wortOderWartet(\"Profilfoto", "toast(tt(wortOderWartet(\"Profilfoto", 2],
@@ -109,6 +115,9 @@ describe("③ les hôtes contre h90", () => {
       // le motif de la Verwaltung et la suite écrasaient le nom à 1440 : mêmes phrases, sous la date
       ["{nachweisSatz(q.ablauf) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-satz\">{tt(nachweisSatz(q.ablauf))}</small>}{pr && pr.grund && <small className=\"mx-prof-sm\">{tt(\"Verwaltung\")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-folge\">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}", "", 1],
       ["            {dateiNachreichenMoeglich(q, pr) && ", "            {pr && pr.grund && <small className=\"mx-prof-sm\">{tt(\"Verwaltung\")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-folge\">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}\n            {dateiNachreichenMoeglich(q, pr) && ", 1],
+      // MA-3 24.12 (S10) : les deux listes de la Fahrgemeinschaft avant « keiner »
+      [' || handQ.isError || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")) || leseFehlerFuer(kleKey(fgRepo, "FAHRGN_KEY")));   // MA-3 24.12 (S10) : les deux listes, sinon « in keiner » se lisait sous « konnte nicht geladen werden »', ' || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")));', 1],
+      ["!fgHand.length && !fgLeseFehler() && <", "!fgHand.length && <", 1],
       ['{unterweisungSatz(z.ablaufAm) ? <small className="mx-prof-sm">{tt(unterweisungSatz(z.ablaufAm))}</small> : null}', "", 1]],
     "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
       // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)

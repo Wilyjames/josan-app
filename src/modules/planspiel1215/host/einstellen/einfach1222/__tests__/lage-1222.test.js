@@ -42,14 +42,13 @@ describe("Einstellen einfach · réserve", () => {
     offen[1](); await 0; await 0; offen[0](); await new Promise((ok) => setTimeout(ok, 0));
     expect(lage.stand().wirkung[E1].satz).toBe("W1");
   });
-  it("sans droit ou fermé : rien ne bouge ; raison obligatoire : rien ne part sans elle", async () => {
+  it("sans droit ou fermé : rien ne bouge ; raison facultative, coupée à 300 signes", async () => {
     const { porten, lage } = neu();
     lage.waehlen(lage.nach("vertretung.lohn"), "qm");
     expect(lage.stand().entwurf).toEqual({});
     const r = { ...lage.nach(E1), grundNoetig: true }; const k = porten.katalog(); porten.katalog = () => ({ ...k, regler: k.regler.map((x) => (x.id === E1 ? r : x)) });
-    lage.waehlen(r, 1); await lage.uebernehmen();
-    expect(porten.rufe).toEqual([]); expect(lage.stand().fehler[E1]).toMatch(/Grund/);
-    lage.grundSetzen(E1, "Schneller werden"); await lage.uebernehmen();
+    lage.waehlen(r, 1); lage.grundSetzen(E1, "x".repeat(301)); expect(lage.stand().grund[E1]).toHaveLength(300); expect(porten.rufe).toEqual([]);
+    lage.grundSetzen(E1, ""); await lage.uebernehmen();
     expect(porten.rufe).toHaveLength(1);
   });
   it("un double clic n'écrit qu'une fois", async () => {

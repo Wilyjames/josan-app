@@ -49,7 +49,7 @@ export const ct = (x) => (Number.isFinite(+x) ? Math.round(+x * 100) : 0);
 export const eur2 = (cents) => cents / 100;
 // n°482 : l'arithmétique des deux décimales vit dans `lib/format.js` ; ce
 // nom-ci reste, parce que seize appelants du module le lisent.
-import { rund2 } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js"; import { schalterAn as statSchalterAn } from "../../lib/schalterKarte.js";   // ST-06 (train 41) : jour de Berlin des périodes, sous statistik.perioden_berlin_tag
+import { rund2 } from "../../lib/format.js"; import { spalteFuerDatei } from "./dateiSpalte1224.js"; import { berlinTag } from "../../lib/dates.js"; import { schalterAn as statSchalterAn } from "../../lib/schalterKarte.js";   // ST-06 (train 41) : jour de Berlin des périodes, sous statistik.perioden_berlin_tag
 export { rund2 };
 
 // ============================================================
@@ -790,7 +790,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     // LAUF 4 · R3 : le réel ne remplace l'estimation que dans le MOIS où il existe (`echtMonate`,
     // Baustelle → mois) — un ticket d'octobre n'efface plus septembre. Sans carte : comme avant.
     if (!(echt && echt.has(row.baustelle) && (!(echtMonate instanceof Map) || !echtMonate.has(row.baustelle) || echtMonate.get(row.baustelle).has(lohnMonat)))) {
-      row.kraftstoffCt += ct(fuelBy[e.id]);
+      row.kraftstoffCt += ct(fuelBy[e.id]); if (e.auto && e.wirk && e.wirk.fuel) row.kraftstoffOffen = (row.kraftstoffOffen || 0) + 1;   // 24.12. : Fahrten, deren Kraftstoff nur die Schätzung kennt (quellenGelesen1224.js)
       tagBuchen(row, eTag, ct(fuelBy[e.id])); if (ct(fuelBy[e.id])) (row._herkunft = row._herkunft || []).push({ id: "schaetzung:" + e.id, spalte: "kraftstoff", kategorie: "kraftstoff", label: "Kraftstoff-Schätzung (km × Verbrauch × Preis)", quelle: "schaetzung", datum: eTag || null, betrag: eur2(ct(fuelBy[e.id])) });   // EXT-01 : la cellule Kraftstoff nomme aussi son estimation (Herkunft = cellule)
     }
     // BEFUND LNS-001 : la part EXACTE de l'Einsatz s'accumule, elle ne
@@ -1525,7 +1525,7 @@ export function rentabilitaetJeBaustelle({
     const sonstigeRestCt = r.sonstigeCt - (r.kfzCt || 0);   // R3.4 S2 : l'Unterkunft n'est plus dans `sonstigeCt`
     return {
       baustelle: r.baustelle, kunde: r.kunde, anr: r.anr,
-      lohn: eur2(r.lohnCt), kraftstoff: eur2(r.kraftstoffCt), ...(lohnSchalterAn(RENTABILITAET_WIE_PAIE) ? { lohnVma: eur2(r.lohnVmaCt || 0) } : {}),   // audit-1111 ⑩ : le Lohn de la Rentabilität INCLUT le VMA versé — l'écran le dit
+      lohn: eur2(r.lohnCt), kraftstoff: eur2(r.kraftstoffCt), ...(r.kraftstoffOffen ? { kraftstoffOffen: r.kraftstoffOffen } : {}), ...(lohnSchalterAn(RENTABILITAET_WIE_PAIE) ? { lohnVma: eur2(r.lohnVmaCt || 0) } : {}),   // audit-1111 ⑩ : le Lohn de la Rentabilität INCLUT le VMA versé — l'écran le dit
       material: eur2(r.materialCt), sonstige: eur2(r.sonstigeCt),
       pauschalUmlage: eur2(r.pauschalCt),
       unterkunft: eur2(unterkunftCt), kfz: eur2(kfzCt),
@@ -1806,11 +1806,11 @@ export function seauExportZeilen(res) {
   });
 }
 export const LOHN_UNBEKANNT_EXPORT_SCHALTER = "statistik.lohn_unbekannt_export"; export function lohnUnbekanntExportAn() { try { return statSchalterAn(LOHN_UNBEKANNT_EXPORT_SCHALTER); } catch { return false; } } export function rentabilitaetExportSicht(res, { lohnUnbekannt = false, ohneSatz = 0 } = {}) { if (!res || !lohnUnbekanntExportAn()) return { res, hinweis: null, lohnUnbekannt: false }; const leer = { lohn: null, kosten: null, gewinn: null, marge: null, lohnUnbekannt: true }; const betroffen = (res.zeilen || []).filter((z) => z && (lohnUnbekannt || z.lohnFehlt)); const zeilen = (res.zeilen || []).map((z) => (z && (lohnUnbekannt || z.lohnFehlt) ? { ...z, ...leer } : z)); const summe = betroffen.length && res.summe ? { ...res.summe, ...leer } : res.summe; const teile = []; if (lohnUnbekannt) teile.push("Lohn unbekannt: Für diesen Zeitraum liegen keine Lohnkosten vor. Lohn, Kosten, Gewinn und Marge bleiben leer — ohne Lohn wären Gewinn und Marge zu hoch."); else if (betroffen.length) teile.push(`Lohn unbekannt für ${betroffen.length} Baustelle(n): ${betroffen.map((z) => z.baustelle).join(", ")}. Dort und in der Summe bleiben Lohn, Kosten, Gewinn und Marge leer.`); if (!lohnUnbekannt && +ohneSatz > 0) teile.push(`${+ohneSatz} Mitarbeiter ohne Lohnsatz: Ihre Stunden zählen mit 0 € — Lohn und Kosten sind zu niedrig, Gewinn und Marge zu hoch.`); return { res: { ...res, zeilen, summe }, hinweis: teile.length ? teile.join(" ") : null, lohnUnbekannt: betroffen.length > 0 }; }   /* GF-10 (G15, source d59681812b) : UN LOHN INCONNU N'EST PAS ZÉRO dans les fichiers — sous statistik.lohn_unbekannt_export, la vue d'export laisse vides Lohn, Kosten, Gewinn et Marge là où le Lohn manque, et dit pourquoi ; AUS : le fichier d'avant, à l'octet. Le CSV de la Rentabilité — mêmes colonnes que l'écran, total compris. */
-export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(res, { ohneLohn = false, hinweis = null } = {}) {   // mod-statistik 15 (11.11.2026) : profil sans Lohn (ni taux ni agrégat) — les en-têtes le DISENT, le fichier ne présente plus Kosten, Gewinn et Marge comme complets
-  const o = ohneLohn ? " " + OHNE_LOHN_WORT : ""; const kopf = ["Baustelle", "Kunde", "Erloes", ohneLohn ? "Lohn (nicht sichtbar)" : "Lohn", "Kraftstoff", "Material",
+export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(res, { ohneLohn = false, hinweis = null, zusatz = null } = {}) {   // mod-statistik 15 (11.11.2026) : profil sans Lohn (ni taux ni agrégat) — les en-têtes le DISENT, le fichier ne présente plus Kosten, Gewinn et Marge comme complets
+  const o = zusatz || (ohneLohn ? " " + OHNE_LOHN_WORT : ""), fehlt = (r, k, v) => spalteFuerDatei(r, k, v); const kopf = ["Baustelle", "Kunde", "Erloes", ohneLohn ? "Lohn (nicht sichtbar)" : "Lohn", "Kraftstoff", "Material",
     "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten" + o, "Gewinn mit Plan" + o, "Marge%" + o];
-  const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohnUnbekannt ? "unbekannt" : r.lohn, r.kraftstoff,   // GF-10 : lohnUnbekannt ne vient que de la vue d'export (EIN)
-    r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn,
+  const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohnUnbekannt ? "unbekannt" : r.lohn, fehlt(r, "kraftstoff", r.kraftstoff),   // GF-10 : lohnUnbekannt ne vient que de la vue d'export (EIN)
+    fehlt(r, "material", r.material), fehlt(r, "unterkunft", r.unterkunft || 0), fehlt(r, "sonstige", r.sonstige), r.pauschalUmlage, r.kosten, r.gewinn,
     r.marge == null ? "" : r.marge].map(csvFeld).join(";");
   const zeilen = (res && res.zeilen ? res.zeilen : []).map((r) => zeile(r, r.baustelle));
   // R3.3 : les seaux « ohne Baustelle » sont DANS la Summe (Kosten, et Lohn pour

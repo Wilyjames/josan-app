@@ -9,7 +9,7 @@
 //  de Schichten et de retenues. Traduire ici évite de tordre l'un ou
 //  l'autre.
 // ============================================================
-import { nichtAllesGeladen, zahlOderStrich, leerSatz } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { nichtAllesGeladen, zahlOderStrich, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro, clean, gleicherName } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { heuteIso, monthLabel } from "../../../lib/dates.js";
@@ -20,7 +20,7 @@ import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZe
 import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { lageSichtErlaubt } from "../../smart/lageTuer.js";
 import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVorschau, PruefFrage, PruefGeste, PruefOrte, PruefOffen } from "../../planenSmart/pruefung/PruefSmart.jsx"; import { gedaechtnisOrte, vergangeneMonate, abschlussOffen } from "../../planenSmart/pruefung/pruefung.js";   // S6-PLANEN (V5 §7.5), clé josan:zwilling_eins_1223 ; AUS : rien de rendu
-import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
+import { SATZ_UNGELESEN } from "../satzUngelesen.js"; import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
@@ -43,7 +43,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null, auszahlungBisher = null,
   // A6 (23.12) : la clôture telle que l'écran la compte (`abschlussPruefung`) et ses listes nommées, par mois (`abschluss/offen.js`).
   pruefung = null, offenIm = null,
-  profil = "", relais = null, darf = false, sperre = null }) { const luecke = sperre && sperre.art === "fehler" ? sperre : null;   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
+  profil = "", relais = null, darf = false, sperre = null, satzWeg = false }) { const luecke = sperre && sperre.art === "fehler" ? sperre : null;   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
   // C2-ROLLEN16 (23.12) : une ligne ne s'ouvre que vers un écran du menu (le Teamleiter lisait « Stundenlöhne … nicht freigegeben »).
   const hin = (z) => !!onZiel && (!z.view || !drole || lageSichtErlaubt(drole, z.view));
   const [erklaertFuer, setErklaertFuer] = useState(null);
@@ -99,19 +99,19 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   //  pas mesurer la disparition d'un chiffre.
   // ============================================================
   const blocker = useMemo(() => lohnBlocker(res, anomalien), [res, anomalien]);
-  const nullEuro = useMemo(() => ((res && res.rows) || [])
+  const nullEuro = useMemo(() => ((!satzWeg && res && res.rows) || [])   /* Z4 24.12 : Sätze nicht gelesen → keine « Null-Euro-Schicht » je Person */
     .filter((r) => +r.ohneSatz > 0)
-    .map((r) => ({ name: clean(r.name), n: +r.ohneSatz })), [res]);
+    .map((r) => ({ name: clean(r.name), n: +r.ohneSatz })), [res, satzWeg]);
   // 07.10.2026 · §7.5 — les causes groupées, la phrase de tête, la mémoire.
   // Tout vient de la logique pure ; l'écran ne compte rien lui-même.
-  const punkte = useMemo(() => pruefPunkte(anomalien, res), [anomalien, res]);
-  useLohnPruefMelden(punkte, monat);
+  const punkte = useMemo(() => pruefPunkte(anomalien, satzWeg ? null : res), [anomalien, res, satzWeg]);
+  useLohnPruefMelden(luecke || satzWeg ? null : punkte, monat);   // Z4 24.12 : aus nicht gelesenen Daten geht kein Befund an den Zwilling
   const gruppen = useMemo(() => pruefGruppen(punkte, "ursache"), [punkte]);
   const kopf = useMemo(() => beifahrerKopf(punkte, abschluss), [punkte, abschluss]);
   // A6 (23.12) : ce qui retient le mois, TOUT ce que la clôture compte. « Keine Auffälligkeiten » au-dessus de « 24 offen » était faux.
   const offenPunkte = useMemo(() => abschlussOffen({ kopf, pruefung }).punkte, [kopf, pruefung]), offen = useMemo(() => (offenIm ? offenIm(monat) : null), [offenIm, monat]);
   const gedaechtnis = useMemo(() => {
-    if (!Array.isArray(vormonate)) return pruefGedaechtnis(null);
+    if (!Array.isArray(vormonate) || satzWeg) return pruefGedaechtnis(null);
     // Les mois passés se lisent par la MÊME porte que le mois courant
     // (`lohnZeilenAus` puis `lohnAnomalien`). Leurs Vorschüsse et leurs
     // retenues carburant ne sont pas relus : l'écran le dit (`ohneAbzuege`).
@@ -120,14 +120,14 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
       res: v.res, anomalien: lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()),
     })).map((v) => ({ monat: v.monat, anomalien: pruefPunkte(v.anomalien, v.res) }));
     return pruefGedaechtnis([{ monat, anomalien: punkte }, ...vergangen]);   // `punkte` : le taux manquant revient aussi, il n'est pas une anomalie
-  }, [vormonate, monat, punkte, statusMap, sd]);
+  }, [vormonate, monat, punkte, statusMap, sd, satzWeg]);
   // S6 (V5 §7.5.4 à §7.5.6) : le champ de question et la mémoire des chantiers lisent les mêmes lignes et les mêmes points que ce panneau.
   const welt = useMemo(() => {
     if (!smart) return null;
     const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute, offenIm });
     return { zeilen, punkte, kopf, res, monat, sd, heute, offen, pruefung, gedaechtnis, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res, offen }, ...vergangen]) };
   }, [smart, vormonate, statusMap, sd, heute, offenIm, offen, pruefung, gedaechtnis, zeilen, punkte, kopf, res, monat]);
-  const nichtVoll = !luecke && nichtAllesGeladen() && blocker.gesamt === 0;   /* MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » */ const bereit = blocker.gesamt === 0;
+  const nichtVoll = !luecke && nichtAllesGeladen(QUELLE.lohn) && blocker.gesamt === 0;   /* MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » */ const bereit = blocker.gesamt === 0;
 
   return (
     // 05.09.2026 — `lohn-pruef` n'est qu'un ANCRAGE de territoire (`sec` reste
@@ -166,14 +166,14 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
             l'écart au mois précédent. Trois chiffres, pas un tableau. */}
         <div className="kf-zahlen" style={{ marginTop: 10 }}>
-          <div className="kf-zahl"><b className="tnum">{zahlOderStrich(euroDe(sim.brutto))}</b>
+          <div className="kf-zahl"><b className="tnum">{zahlOderStrich(euroDe(sim.brutto), QUELLE.lohn)}</b>
             <span>{tt("Brutto gesamt")}</span></div>
-          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlOderStrich(zahlDe(sim.stunden) + " h")}</b>
+          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlOderStrich(zahlDe(sim.stunden) + " h", QUELLE.lohn)}</b>
             <span>{tt("Stunden")}</span>{sim.abwesenheitStunden > 0 && <small className="tnum">+ {zahlDe(sim.abwesenheitStunden)} h {tt("bezahlte Abwesenheit")}</small>}</div>
           {/* S08 — la tuile reste a l'ecran meme a 0 : c'est le passage de 1 a
               0 qui se mesure, et un chiffre qui s'efface ne se lit pas. */}
-          <div className="kf-zahl"><b className={"tnum " + (blocker.ohneSatz > 0 ? "red" : "")}>
-            {zahlOderStrich(blocker.ohneSatz)}</b>
+          <div className="kf-zahl"><b className={"tnum " + (blocker.ohneSatz > 0 && !satzWeg ? "red" : "")}>
+            {satzWeg ? "–" : <>{zahlOderStrich(blocker.ohneSatz, QUELLE.lohn)}</>}</b>
             <span>{tt("Null-Euro-Schicht")}</span></div>
           {/* n°72 — Proprietaire : « on doit voir le montant général ET le montant
               avec les Abzüge ». Les deux retenues se coupent au même endroit
@@ -236,7 +236,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             })}
           </div>}
 
-        {luecke && !punkte.length ? null : !anomalien.length && !nullEuro.length
+        {satzWeg && blocker.ohneSatz > 0 && <div className="hint" data-testid="lohn-pruef-satz-ungelesen">{tt(SATZ_UNGELESEN)}</div>}{(luecke || (satzWeg && blocker.ohneSatz > 0)) && !punkte.length ? null : !anomalien.length && !nullEuro.length
           ? <div className="okrow" style={{ marginTop: 10 }}>{nichtVoll ? "" : "✓"}
             <span>{tt(leerSatz(offenPunkte.length ? "Keine Auffälligkeiten im Lohn." : "Keine Auffälligkeiten — der Monat kann abgeschlossen werden."))}</span></div>
           : nach !== "person" ? null : <div className="kf-liste" style={{ marginTop: 10 }}>

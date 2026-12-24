@@ -62,6 +62,6 @@ describe("la carte « Morgen »", () => {
   });
   it("sa place : juste sous la Schicht, avant « Dein Stand » (au téléphone comme au bureau : `held`)", () => {
     const q = readFileSync(new URL("../../modules/ma-design/MaHeute.jsx", import.meta.url), "utf8");
-    expect(q).toMatch(/stand \|\| morgenKarte \? <>\{heldKern\}\{morgenKarte\}\{stand\}<\/> : heldKern/);
+    expect(q).toMatch(/stand \|\| morgenKarte \|\| krankT\.darunter \? <>\{heldKern\}\{krankT\.darunter\}\{morgenKarte\}\{stand\}<\/> : heldKern/);   // 24.12 : « Krank gemeldet » (nuit en cours) vient entre la Schicht et « Morgen »
   });
 });

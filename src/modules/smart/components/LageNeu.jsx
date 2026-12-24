@@ -10,8 +10,8 @@ import { tt } from "../../../i18n.js";
 import LageGruss from "./LageGruss.jsx";
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
-import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
-import { dimensionenVon, horizonteVon } from "../lageListe.js";
+import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { zahlenVon } from "../../zwillingNeu/kern/bestand.js"; import { zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
+import { dimensionenVon, horizonteVon } from "../lageListe.js"; import { zeilenFaelle } from "../../../components/zeilenWorte.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
 import "../lage-neu.css";
 
@@ -107,10 +107,10 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
   const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(offen), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false);
   const zeit0 = new Date(jetzt), zeit = Number.isFinite(zeit0.getTime()) ? zeit0 : new Date(), l = useMemo(() => (liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? inDerLage(liste) : null), [liste]), da = l && l.eintraege.length, nochNicht = !l || !l.gelesen; usePlanUngelesen();
   const karten = (l && l.karten) || (l && l.eintraege) || [];   // la même liste, ce qui se répète réuni en une ligne (Z0) ; le nombre reste celui de chaque fait
-  const rest = da ? l.eintraege.length - l.vorn.length : 0, bestand = !l || l.bestand === undefined ? { offen: da || 0, rot: da ? l.eintraege.filter((e) => tonVon(e) === "rot").length : 0 } : l.bestand, dringend = bestand ? bestand.rot : 0;   // null : la lecture n'est pas entière, aucun nombre ne bouge sous les yeux (kern/bestand.js)
+  const rest = da ? l.eintraege.length - l.vorn.length : 0, bestand = !l || l.bestand === undefined ? (da ? zahlenVon(l, (e) => tonVon(e) === "rot") : { offen: 0, rot: 0 }) : l.bestand, dringend = bestand ? bestand.rot : 0;   // null : la lecture n'est pas entière, aucun nombre ne bouge sous les yeux (kern/bestand.js)
   // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
-  const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Zeilen")}` : null;
-  const stand = nochNicht || (da && !bestand) ? tt("wird gelesen …") : da ? [`${bestand.offen} ${tt("offen")}`, zeilen || (dringend ? `${dringend} ${tt("dringend")}` : null)].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : leerSatz("nichts offen"));
+  const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null;
+  const stand = nochNicht || (da && !bestand) ? tt("wird gelesen …") : da ? [bestand.offen ? (bestand.faelle ? zeilenFaelle(bestand.offen, bestand.faelle) : `${bestand.offen} ${tt("offen")}`) : null, bestand.weitere ? `${bestand.weitere} ${tt(bestand.weitere === 1 ? "weiterer Punkt" : "weitere Punkte")}` : null, zeilen || (dringend ? `${dringend} ${tt("dringend")}` : null)].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : leerSatz("nichts offen"));
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },

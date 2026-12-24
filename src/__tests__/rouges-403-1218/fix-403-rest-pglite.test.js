@@ -17,6 +17,9 @@ const MIG = "20261218560000_fix_403_rest.sql";
 const INV = "20261218560000_fix_403_rest_inverse.sql";
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const KLE = "fix:403_rest_1218";
+// P1 (24.12) : 20261222125100 et 20261223140000 ont réécrit deux des neuf lectures sans la greffe ; 678000 la leur rend. Les deux fichiers sont un
+// seul pas ici : dehors dans le monde d'avant, joués ensemble, retirés ensemble dans l'ordre contraire.
+const ZWEI = "20261223678000_fix_403_zwei_lesungen_1224.sql", ZWEI_INV = "20261223678000_fix_403_zwei_lesungen_1224_inverse.sql";
 
 // fonction → la forme vide (ce que la greffe rend à un compte que la garde refuse)
 const NEUN = {
@@ -85,14 +88,14 @@ async function anzahlFunktionen(db) {
 describe("ROUGES 403 · 560000 — neuf lectures : forme vide au lieu de 42501, sous la clé", () => {
   let db, vorher, defsVorher, nVorher, aus, an, defsNach, nNach;
   beforeAll(async () => {
-    db = await weltAufbauen({ ohne: [MIG] });
+    db = await weltAufbauen({ ohne: [MIG, ZWEI] });
     const { schalterAn } = await import("../../../scripts/c2-403/scan.mjs");
     await schalterAn(db, process.cwd());   // comme le scan : toutes les clés lues par une migration « an » (sinon 55000 avant la garde)
     await schalter(db, "aus");
     vorher = await alleMessen(db);
     defsVorher = await defs(db);
     nVorher = await anzahlFunktionen(db);
-    await db.exec(lies(`supabase/migrations/${MIG}`));
+    await db.exec(lies(`supabase/migrations/${MIG}`)); await db.exec(lies(`supabase/migrations/${ZWEI}`));
     defsNach = await defs(db);
     nNach = await anzahlFunktionen(db);
     aus = await alleMessen(db);
@@ -132,29 +135,40 @@ describe("ROUGES 403 · 560000 — neuf lectures : forme vide au lieu de 42501, 
       expect(defsNach[sig].acl, sig).toBe(defsVorher[sig].acl);
     }
     expect(nNach).toBe(nVorher);
-    await db.exec(lies(`supabase/migrations/${MIG}`));
+    await db.exec(lies(`supabase/migrations/${MIG}`)); await db.exec(lies(`supabase/migrations/${ZWEI}`));
     expect(await defs(db)).toEqual(defsNach);
   });
 
   it("⑤ l'inverse rend chaque définition à l'octet, rejouable ; la migration se repose ensuite", async () => {
-    await db.exec(lies(`supabase/rollback/${INV}`));
+    await db.exec(lies(`supabase/rollback/${ZWEI_INV}`)); await db.exec(lies(`supabase/rollback/${INV}`));
     expect(await defs(db)).toEqual(defsVorher);
-    await db.exec(lies(`supabase/rollback/${INV}`));
+    await db.exec(lies(`supabase/rollback/${ZWEI_INV}`)); await db.exec(lies(`supabase/rollback/${INV}`));
     expect(await defs(db)).toEqual(defsVorher);
-    await db.exec(lies(`supabase/migrations/${MIG}`));
+    await db.exec(lies(`supabase/migrations/${MIG}`)); await db.exec(lies(`supabase/migrations/${ZWEI}`));
     expect(await defs(db)).toEqual(defsNach);
   });
 });
 
 describe("ROUGES 403 — le scan C2-403 sur les douze (neuf lectures serveur, deux lectures et une écriture gardées côté client)", () => {
-  let res, md;
+  let res, md, welt;
   const CLIENT = ["stammdaten_fichen_lesen", "wiederherstellung_pruefen", "app_config"];
   beforeAll(async () => {
     const { scannen, bericht } = await import("../../../scripts/c2-403/scan.mjs");
     const db = await weltAufbauen();
     res = await scannen({ root: process.cwd(), db, konten: KONTEN, nur: [...Object.keys(NEUN).map((s) => aufruf(s).name), ...CLIENT] });
     md = bericht(res, { basis: "banc" });
+    welt = db;
   }, 300000);
+  it("678000 : dans l'ordre de la production, l'inverse retire la greffe des deux lectures à l'octet, la pose la rend, deux fois de même", async () => {
+    const zwei = async () => (await welt.query("select proname n, md5(pg_get_functiondef(oid)) h, proacl::text a, position('678000 FIX-403' in prosrc) > 0 g from pg_proc where proname in ('zwilling_eine_hand_lesen', 'zwilling_auftraege_lesen') order by 1")).rows;
+    const an = await zwei(); expect(an.map((x) => x.g)).toEqual([true, true]);
+    await welt.exec(lies(`supabase/rollback/${ZWEI_INV}`)); await welt.exec(lies(`supabase/rollback/${ZWEI_INV}`)); const ohne = await zwei(); expect(ohne.map((x) => x.g)).toEqual([false, false]); expect(ohne.map((x) => x.a)).toEqual(an.map((x) => x.a));
+    for (const [n, datei] of [["zwilling_auftraege_lesen", "20261223140000_zwilling_auftrag_pflege_1223"], ["zwilling_eine_hand_lesen", "20261222125100_perf_zwilling_eine_hand_lesen_1222"]]) {
+      const f = lies(`supabase/migrations/${datei}.sql`), i = f.lastIndexOf(`create or replace function public.${n}(`), a = f.indexOf("as $$", i) + 5;
+      expect((await welt.query("select prosrc p from pg_proc where proname = $1", [n])).rows[0].p, n).toBe(f.slice(a, f.indexOf("$$;", a)));
+    }
+    await welt.exec(lies(`supabase/migrations/${ZWEI}`)); await welt.exec(lies(`supabase/migrations/${ZWEI}`)); expect(await zwei()).toEqual(an);
+  });
   const douze = () => res.ziele.filter((z) => z.art === "rpc" || (z.name === "app_config" && z.ops.includes("upsert") && z.orte.some((o) => o.startsWith("src/modules/fuhrpark/repository.js"))));
   it("les douze sont appelées par le front", () => {
     const gesehen = douze().map((z) => z.name);

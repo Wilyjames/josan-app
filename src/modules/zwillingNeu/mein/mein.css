@@ -129,3 +129,4 @@
 .zn-zu[open]{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.zn-rolle .zn-zeile,.zn-zu{transition:none}}
+@media(max-width:47.99rem){.zn-zu+.zn-zu,.zn-zu{padding-block:0}.shell .content .zn .zn-zu.zn-zu>summary{padding-block:.375rem}}   /* 56 au plus, pas 60 : la règle commune des résumés au doigt (styles.js) ajoutait sa marge à deux lignes de texte */

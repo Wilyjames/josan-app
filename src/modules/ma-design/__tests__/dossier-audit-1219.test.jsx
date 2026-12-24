@@ -8,7 +8,7 @@
 //      nombre de lignes qu'à e975655dc8 et chaque ligne changée porte la clé.
 //  Données inventées. Aucun fichier de paie ouvert (les modules qui en importent ne sont qu'exécutés).
 // ============================================================
-import { MA1_HEUTE_ZEILEN } from "./_ma1-1223-zeilen.js";
+import { vorMa3Zeilen } from "../../../__tests__/_ma3-nicht-gelesen-1223.js"; import { MA1_HEUTE_ZEILEN } from "./_ma1-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -232,6 +232,8 @@ const DATEIEN = ["src/modules/ma-design/neuInTeamDaten.js", "src/modules/ma-desi
 // Lignes de ce fichier changées PAR UN AUTRE LOT, sous SA propre clé (R-MA1 ma:sicht_nur_ich_1219 et les lignes voisines de MaHeute.jsx, entrées avec l'essai pose-1218-n) : référence EXACTE,
 // ligne entière. Rien n'est retiré de l'assertion : toute AUTRE ligne changée doit toujours porter la clé de ce lot-ci.
 const FREMDE_ZEILEN = [...MA1_HEUTE_ZEILEN,
+  // 24.12.2026 (C4, tranché par COORD4) : « + 68 » seul ne dit pas de quoi il parle ; la ligne dit « + 68 weitere », avec ou sans clé.
+  "          {abweichungen.length > 8 && <div className=\"hint\">+ {abweichungen.length - 8} {tt(\"weitere\")}</div>}",
   "  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN",   // 22.12 · K8 (planspiel:ville_terrain_1222), AU-4.2c
   "  const n = tage.reduce((s, t) => s + t.schichten.length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable",
   "        <small data-anker=\"start.ma.woche.zahl\">{kw ? `${kw} · ` : \"\"}{ohneId ? tt(\"nicht gelesen\") : <>{n} {tt(n === 1 ? \"Schicht\" : \"Schichten\")}</>}</small>",
@@ -246,7 +248,7 @@ describe("④ AUS à l'octet · forme des fichiers touchés", () => {
     const PROD = prodBasis();
     for (const d of DATEIEN) {
       alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n");
-      const neu = vorGewollt(d, fs.readFileSync(path.join(WURZEL, d), "utf8")).split("\n");
+      const neu = vorGewollt(d, vorMa3Zeilen(d, fs.readFileSync(path.join(WURZEL, d), "utf8"))).split("\n");
       expect(neu.length, d).toBe(alt.length);
       const anders = neu.filter((z, i) => z !== alt[i]);
       expect(anders.length, d).toBeGreaterThan(0);

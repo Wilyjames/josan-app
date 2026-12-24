@@ -5,7 +5,7 @@
 //  (`state:ist`, lecture tombée = « nicht gelesen », jamais un zéro), puis dit cas par cas les heures mesurées ou la
 //  raison de leur absence. Aucune écriture, aucun module de paie, aucun montant, aucun nom de personne.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { leerSatz } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { gerettetGemessen, gemessenText, zeileText, stdText } from "./bilanzGemessen.js";
@@ -62,10 +62,10 @@ export function BilanzGemessenKarte({ g, laedt = false, onErneut = null }) {
     <Zp anker="bilanz.gerettet">
       <ZpKarte held ton={g.gemessen && g.stunden != null ? "ok" : undefined} label={tt("Gerettete Stunden")}>
         <ZpKopf marke={tt("Zwilling · Bilanz")} titel={tt("Gerettete Stunden")} klein zahl={held}
-          satz={laedt ? tt("Plan und Ist-Zeiten werden gelesen …") : tt(gemessenText(g))} />
+          satz={laedt ? tt("Plan und Ist-Zeiten werden gelesen …") : tt(leerSatz(gemessenText(g)))} />
         {laedt ? null
           : !g.gemessen ? <ZpLeer ungemessen titel={tt("Nicht gemessen")} text={tt("Die Bilanz dieser Woche ist nicht gelesen.")} anker="bilanz.gemessen-ohne" />
-            : !g.faelle ? <ZpLeer neutral titel={tt("In diesem Zeitraum nichts angenommen und erledigt")} anker="bilanz.gemessen-leer" />
+            : !g.faelle ? <ZpLeer neutral titel={tt(leerSatz("In diesem Zeitraum nichts angenommen und erledigt"))} anker="bilanz.gemessen-leer" />
               : !g.quellen ? <ZpLeer ungemessen titel={tt("Plan oder Ist-Zeiten nicht gelesen")} text={mitN(g.faelle)} anker="bilanz.gemessen-ungelesen" />
               : (
                 <>

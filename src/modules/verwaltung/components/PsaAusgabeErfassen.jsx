@@ -90,7 +90,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
           onClick={() => { setFehler(""); setForm(LEER()); }}>＋ {tt("Ausgabe")}</button>}
       </div>
       <div className="sec-b">
-        <div className="hint">{tt("Wer PSA erhält, bestätigt den Erhalt mit seiner Unterschrift in der App. Fehlt sie nach 7 Tagen, wird er einmal erinnert.")}</div>
+        {/* 24.12.2026 : l'explication suit le contenu, en bas (ordre du Chef, 23.12.) */}
         {fehler && <div className="hint orange" role="status" data-stand="fehler">{fehler}</div>}
         {hinweis && <div className="hint orange" role="status" data-stand="bestand">⚠ {hinweis}</div>}{/* M9 (30.11) : le stock n'a pas suffi — la remise est enregistrée quand même */}
         {schreibt && form && (   /* M9 (30.11) : formulaire seulement avec psa.write (hier : form seul) */
@@ -131,7 +131,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
               : <span className="wchip green">{tt("unterschrieben")} {z.unterschriebenText}</span>}
             {stornoAktiv && schreibt && <StornoKnoepfe z={z} laeuft={laeuft} zurueckOffen={z.storniert && !!z.artikelRef && zurueckOffen(artikelListe, z.id, z.artikelRef)} stornieren={() => stornoGeste(z)} zurueckbuchen={() => zurueckGeste(z)} />}{/* M9 (30.11) */}
           </div>))}
-      </div>
+      <div className="hint" style={{ marginTop: "var(--sp-3)" }}>{tt("Wer PSA erhält, bestätigt den Erhalt mit seiner Unterschrift in der App. Fehlt sie nach 7 Tagen, wird er einmal erinnert.")}</div></div>
     </section>
   );
 }

@@ -13,7 +13,7 @@
 //  AUCUN montant de paie : la colonne Lohn n'est jamais lue seule ni montrée ; une position de catégorie Lohn est
 //  écartée des listes de coûts.
 // ============================================================
-import { prozent } from "../../../lib/format.js"; import { kostenPositionLabel, KOSTEN_QUELLE_WORT } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
+import { LUECKE_TEXT, nichtAllesGeladen, zahlenUngewiss, QUELLE } from "../../../lib/planUngelesen.js"; import { prozent } from "../../../lib/format.js"; import { ohneAus, ohneText } from "../../statistik/quellenGelesen1224.js"; import { kostenPositionLabel, KOSTEN_QUELLE_WORT } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
 
 export const PROGNOSE_TAGE = 56;
 const LOHN = /lohn|gehalt|paie/i;
@@ -133,14 +133,16 @@ export function kostenBefund({ posten = [], einsaetze = [], heute = "", von = ""
   const zeilen = sortiert(liste.map((x) => {
     const warum = [`Gemessen ${kurz(von)}–${kurz(heute)}: ${eur0(x.gem)} an ${x.mt} Einsatztag${x.mt === 1 ? "" : "en"}.`, `Geplant: ${x.pt} Einsatztag${x.pt === 1 ? "" : "e"} in den nächsten 8 Wochen.`];
     let ton = "ok", grund;
-    if (x.satz != null && x.pt > 0 && genug && med > 0 && x.satz > 2 * med) { ton = "rot"; grund = `${eur0(x.satz)} je Einsatztag — mehr als doppelt so viel wie der Schnitt (${eur0(med)})`; }
+    const luecke = !x.pt && nichtAllesGeladen(QUELLE.plan);   // MA-3 23.12 : ein nicht gelesener Plan ist nicht « 0 Tage geplant »
+    if (luecke) { ton = "info"; grund = LUECKE_TEXT; warum[1] = LUECKE_TEXT; }
+    else if (x.satz != null && x.pt > 0 && genug && med > 0 && x.satz > 2 * med) { ton = "rot"; grund = `${eur0(x.satz)} je Einsatztag — mehr als doppelt so viel wie der Schnitt (${eur0(med)})`; }
     else if (x.letzte > 0 && x.pt === 0) { ton = "orange"; grund = `Kosten laufen weiter (${eur0(x.letzte)} in 14 Tagen), aber kein Einsatztag geplant`; }
     else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.gem > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Noch keine Kosten gebucht — Kosten mit dieser Baustelle erfassen, dann kommt die Prognose"; }
     else if (x.satz != null) grund = `Prognose aus ${eur0(x.satz)} je Einsatztag × ${x.pt} ${x.pt === 1 ? "geplanter Tag" : "geplante Tage"}`;
     else grund = "Kein Einsatztag geplant — keine Prognose";
     if (ton === "rot" || ton === "orange") auffaellig += 1;
     return {
-      key: x.b, _w: x.prog || x.gem, tag: String(x.pt), klein: x.pt === 1 ? "Tag geplant" : "Tage geplant", wer: x.b,
+      key: x.b, _w: x.prog || x.gem, tag: luecke ? "–" : String(x.pt), klein: x.pt === 1 ? "Tag geplant" : "Tage geplant", wer: x.b,
       was: `gemessen ${eur0(x.gem)} · Prognose ${x.prog != null ? eur0(x.prog) : "nicht gemessen"}`, grund, warum, ton,
     };
   }));
@@ -186,7 +188,7 @@ export function mitSummeOhneTag(z) {
 export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von = "", bis = "", ohneLohn = false } = {}) {
   const ende = bis && bis < heute ? bis : heute, stand = ende < heute ? `bis ${kurz(ende)}` : "bis heute";   // le tableau de la Rentabilität dit « mit Plan » : deux montants, deux noms
   const { mess, plan } = einsatzTage(einsaetze, { von, bis: ende, heute });
-  let minus = 0, gemGewinn = 0, progGewinn = 0;
+  let minus = 0, gemGewinn = 0, progGewinn = 0; const ohne = ohneText(ohneAus(ohneLohn ? (zeilen || []).map((z) => (z && z.ohne ? { ...z, ohne: z.ohne.filter((k) => k !== "lohn") } : z)) : zeilen)), mitOhne = (s) => (ohne ? `${s}, ${ohne}` : s);   // 24.12. : eine nicht gelesene Kostenquelle ist keine 0
   const rows = (Array.isArray(zeilen) ? zeilen : []).filter((z) => z && z.baustelle && z.baustelle !== "—").map((z) => {
     const b = z.baustelle, mt = anzahl(mess, b), pt = anzahl(plan, b);
     const kosten = kostenBis(z, ende), erloes = zahl(z.erloes);
@@ -196,18 +198,20 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     if (!z.lohnkostenFehlen && erloes > 0) gemGewinn += erloes - kosten;
     if (prog != null && !z.lohnkostenFehlen) progGewinn += prog;
     let ton = "ok", grund;
-    if (pt > 0 && prog != null && prog < 0 && !z.lohnkostenFehlen) { ton = "rot"; minus += 1; grund = `Prognose: ${eur0(prog)} in 8 Wochen (${pt} ${pt === 1 ? "geplanter Tag" : "geplante Tage"})`; }
+    const luecke = !pt && nichtAllesGeladen(QUELLE.plan), offen = erloes <= 0 && zahlenUngewiss();   // MA-3 23.12 : nicht gelesen ist nicht « 0 € », nicht « kein Erlös »
+    if (luecke || offen) { ton = "info"; grund = LUECKE_TEXT; }
+    else if (pt > 0 && prog != null && prog < 0 && !z.lohnkostenFehlen) { ton = "rot"; minus += 1; grund = `Prognose: ${eur0(prog)} in 8 Wochen (${pt} ${pt === 1 ? "geplanter Tag" : "geplante Tage"})`; }
     else if (pt > 0 && erloes <= 0 && kosten > 0) { ton = "orange"; grund = "Kosten laufen, kein Erlös zugeordnet — keine Prognose"; }
     else if (pt > 0 && z.lohnkostenFehlen) { ton = "info"; grund = "Lohn nicht hinterlegt — Prognose wäre zu hoch"; }
     else if (pt > 0 && !mt) { ton = "info"; grund = "Noch kein Einsatztag gelaufen — die Prognose kommt nach dem ersten"; }
     else if (prog != null) grund = `Prognose ${eur0(prog)} · Marge ${prozent(progMarge)}`;
     else grund = pt ? "Keine Prognose" : "Kein Einsatztag geplant";
     return {
-      key: b, _w: Math.abs(prog || 0), tag: String(pt), klein: pt === 1 ? "Tag geplant" : "Tage geplant", wer: b,
-      was: erloes > 0 ? `${stand}: ${eur0(erloes - kosten)} · Marge ${prozent(((erloes - kosten) / erloes) * 100)}` : `${stand}: Kosten ${eur0(kosten)}, kein Erlös`,
+      key: b, _w: Math.abs(prog || 0), tag: luecke ? "–" : String(pt), klein: pt === 1 ? "Tag geplant" : "Tage geplant", wer: b,
+      was: (erloes > 0 ? `${stand}: ${eur0(erloes - kosten)} · Marge ${prozent(((erloes - kosten) / erloes) * 100)}` : offen ? `${stand}: noch nicht vollständig gelesen` : `${stand}: Kosten ${eur0(kosten)}, kein Erlös`) + (z.ohne ? ` · ${ohneText(z)}` : ""),
       grund, ton,
-      warum: [
-        `Gemessen bis ${kurz(ende)}: ${mt} Einsatztag${mt === 1 ? "" : "e"}, Erlös ${eur0(erloes)}, Kosten ${eur0(kosten)}.`,
+      warum: luecke || offen ? [LUECKE_TEXT] : [
+        `Gemessen bis ${kurz(ende)}: ${mt} Einsatztag${mt === 1 ? "" : "e"}, Erlös ${eur0(erloes)}, Kosten ${eur0(kosten)}${z.ohne ? ` (${ohneText(z)})` : ""}.`,
         ...(mt ? [`Je Einsatztag: Erlös ${eur0(eSatz)} − Kosten ${eur0(kSatz)}.`] : []),
         `Geplant: ${pt} Einsatztag${pt === 1 ? "" : "e"} in den nächsten 8 Wochen.`,
       ],
@@ -215,14 +219,14 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
   });
   const relevant = rows.filter((r) => r.ton !== "ok" || Number(r.tag) > 0);
   return wirtschaftBefund1215({
-    titel: minus ? `${minus} Baustelle${minus === 1 ? "" : "n"} laut Prognose im Minus` : `Prognose der nächsten 8 Wochen: ${eur0(progGewinn)} Gewinn`,
+    titel: minus ? `${minus} Baustelle${minus === 1 ? "" : "n"} laut Prognose im Minus` : `Prognose der nächsten 8 Wochen: ${mitOhne(`${eur0(progGewinn)} Gewinn`)}`,
     ruhig: !rows.length,
     ruhigText: "Keine Baustelle mit Aktivität im gewählten Zeitraum",
-    sub: `Gemessen im gewählten Zeitraum ${stand}, ohne die Schichten danach. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}`,
+    sub: `Gemessen im gewählten Zeitraum ${stand}, ohne die Schichten danach. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}${ohne ? ` Gerechnet ${ohne}: diese Quelle ist nicht gelesen, sie ist nicht 0 €.` : ""}`,
     zahlen: [
-      { n: eur0(gemGewinn), text: `Gewinn ${stand}`, ton: gemGewinn < 0 ? "rot" : "info" },
-      { n: eur0(progGewinn), text: "Prognose 8 Wochen", ton: progGewinn < 0 ? "rot" : "info" },
-      { n: minus, text: "Prognose im Minus", ton: minus ? "rot" : "ok" },
+      { n: eur0(gemGewinn), text: mitOhne(`Gewinn ${stand}`), ton: gemGewinn < 0 ? "rot" : "info" },
+      { n: eur0(progGewinn), text: mitOhne("Prognose 8 Wochen"), ton: progGewinn < 0 ? "rot" : "info" },
+      { n: minus, text: mitOhne("Prognose im Minus"), ton: minus ? "rot" : "ok" },
     ],
     zeilen: sortiert(relevant.length ? relevant : rows),
     listeLabel: "Baustellen nach Prognose",
@@ -256,7 +260,7 @@ export function defizitBefund({ zeilen = [] } = {}) {
   const basis = alle.filter((z) => !z.defizit && zahl(z.kosten) > 0);
   const anteil = Object.fromEntries(POSTEN.map(([key]) => [key, basis.length ? basis.reduce((s, z) => s + zahl(z[key]) / zahl(z.kosten), 0) / basis.length : 0]));
   const defizite = alle.filter((z) => z.defizit && !z.lohnkostenFehlen);
-  const ohneErloes = alle.filter((z) => z.erloesFehlt);
+  const ohneErloes = zahlenUngewiss() ? [] : alle.filter((z) => z.erloesFehlt);   // MA-3 23.12 : nicht gelesene Rechnungen fehlen nicht
   const ohneLohn = alle.filter((z) => z.lohnkostenFehlen && zahl(z.erloes) > 0);
   const verlust = defizite.reduce((s, z) => s + zahl(z.gewinn), 0);
   const zeilenRoh = [

@@ -4,7 +4,7 @@
 //  analyse et export CSV. Lecture seule : la Begründung s'écrit dans la
 //  Wochenprognose (onglet Verbrauch), ici on la lit avec son statut.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -73,7 +73,7 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
                   <td>{w.begruendung ? `${w.begruendung.text} — ${w.begruendung.von || "—"}` : ""}</td>
                 </tr>
               ))}
-              {!buch.wochen.length && <tr><td colSpan={9}><div className="hint">{tt("Keine Woche im Zeitraum.")}</div></td></tr>}
+              {!buch.wochen.length && <tr><td colSpan={9}><div className="hint">{tt(leerSatz("Keine Woche im Zeitraum.", QUELLE.kraftstoff))}</div></td></tr>}
             </tbody>
           </table></div>
           <h4>{tt("Aufteilung")}</h4>
@@ -103,7 +103,7 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
           </ul>
           <h4>{tt("Auffälligkeiten")}</h4>
           <ul className="kf-liste" data-anker="kraftstoff.buchhaltung-anomalien">
-            <li>{`${tt("Wochen über der Toleranz")}: ${an.ueberToleranz.length} (${tt("davon offen")}: ${an.offen.length})`}</li>
+            <li>{`${tt("Wochen über der Toleranz")}: ${zahlOderStrich(an.ueberToleranz.length, QUELLE.kraftstoff)} (${tt("davon offen")}: ${zahlOderStrich(an.offen.length, QUELLE.kraftstoff)})`}</li>
             <li>{`${tt("Mögliche Doppelzahlungen")}: ${an.doppelt.length}`}</li>
             <li>{`${tt("Ausgezahlt ohne Tankbeleg")}: ${an.ohneBeleg.length}`}</li>
             <li>{`${tt(AUSGABE_TYP_WORT.nicht_zugeordnet)}: ${an.nichtZugeordnet.length}`}</li>

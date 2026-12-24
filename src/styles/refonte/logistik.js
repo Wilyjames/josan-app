@@ -131,4 +131,19 @@ ${l(".fg-kpi", FG)}{border-radius:16px}
 .shell .rf-log-uk [data-anker="unterkunft.wochenbedarf.umkreis"]{color:var(--akzent-tx);font-weight:600;white-space:nowrap;text-underline-offset:3px}
 .shell .rf-log-uk .ukb-legende{margin:var(--sp-2) 0 var(--sp-3)}
 .shell .rf-log-uk .sec:has(.ukb-gruppe)+.sec{margin-top:var(--sp-3)}
+/* 24.12 · C4 : Buchhaltung et Wochenbedarf collaient leur texte au bord de la carte ; au téléphone, leurs tableaux glissent au lieu d'être rognés. */
+.shell .content [data-anker="unterkunft.buchhaltung"].kf-card,.shell .content [data-anker="unterkunft.wochenbedarf"].kf-card{padding:var(--sp-4)}
+.shell .content [data-anker="unterkunft.buchhaltung"].kf-card>.row{margin:var(--sp-2) 0 var(--sp-3)}
+@media screen and (max-width:40rem){.shell .content [data-anker="unterkunft.buchhaltung"].kf-card>.tbl,.shell .content [data-anker="unterkunft.wochenbedarf"].kf-card .tbl{display:block;max-width:100%;overflow-x:auto}}
+/* CSS-TELEFON 24.12.2026 — les listes d'Unterkunft et des Fahrten défilent dans leur boîte (jusqu'à 120 000 px au téléphone avec soixante logements) ; une carte y fait deux écrans, donc dès la deuxième au téléphone */
+@media screen{.shell .content :is(.uk-bereich,.fg-bereich) :is(.sec-b:has(>.uk-karte:nth-of-type(6)),.sec-b:has(>div:nth-child(12))){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
+@media screen and (max-width:40rem){.shell .content :is(.uk-bereich,.fg-bereich) :is(.sec-b:has(>.uk-karte~.uk-karte~.uk-karte),.lange-liste.lange-liste:has(>:nth-child(2))){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+ /* la semaine d'un logement : sept jours sur une rangée, plus sept lignes */
+ .uk-wochen-haus .tbl.tbl-karten>tbody>tr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+ .uk-wochen-haus .tbl.tbl-karten>tbody>tr>td{grid-column:1/-1}
+ .uk-wochen-haus .tbl.tbl-karten>tbody>tr>td.r{grid-column:auto;display:flex;flex-direction:column;align-items:center;gap:.125rem;padding:.375rem 0;text-align:center}
+ /* une date se lit en entier dans son champ */
+ .shell .uk-karte .tbl-karten td>.datum-feld.inp.cell{flex:0 1 11rem;width:11rem;min-width:min(11rem,70%);max-width:none}
+ .shell .uk-bereich .uk-karte .tbl.tbl-karten td[data-label]:last-child{justify-content:space-between}
+ .shell .ukb-anfrage .ukb-kw{padding-inline:0}}
 `;

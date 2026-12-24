@@ -6,7 +6,7 @@
 //  « Vorschlag — wird von der Disposition geprüft » ; hors-ligne
 //  l'Anfrage part sans km (« Berechnung folgt »).
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
 import { tt } from "../../../i18n.js"; import { KraftstoffPlanHinweis } from "../../zwillingRegler/verhalten/KraftstoffZwilling.jsx";   /* Z1 F5b (13.12) : le montant du trajet planifié, sur SA demande — clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel, isoDay } from "../../../lib/dates.js";
@@ -18,7 +18,7 @@ import { treffpunktRoute } from "../../../lib/treffpunkt.js";
 import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
 import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig, fahrtenBis, tageDerSchicht, wegeSumme, betragFuerFahrten, anfrageFuerSchicht } from "../logic.js"; import { korrekturAn, schichtBelegtDurch, entwurfAusAnfrage, SCHICHT_BELEGT_TEXT } from "../anfrageKorrektur.js"; // HOTFIX TANK 13.11 : (B) une Schicht offen/genehmigt ne se redemande pas, (C) corriger sa demande offen — derrière kraftstoff:anfrage_korrektur, AUS = aujourd'hui
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
-import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } from "../../../lib/geo.js";
+import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt, adressenGefunden } from "../../../lib/geo.js";
 // ORDRE DE PROPRIETAIRE (23.10, §0 bis) : « le systeme doit etre capable de tirer
 // l adresse de ce qui est ecrit ». AUCUNE AUTORITE NEUVE — la proposition
 // (recherche a la sortie du champ/Entrée, jamais à chaque frappe ; le
@@ -26,7 +26,7 @@ import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } fro
 // AdressenErfassen.jsx (einsatzsteuerung) ; on la COMPOSE, pas on la refait.
 import { AdressVorschlag } from "../../einsatzsteuerung/components/AdressenErfassen.jsx";
 import { schaetzeRoute } from "../km.js";
-import { adressPruefer, zielUebernehmen } from "../adressPruefung.js";   // HOTFIX TANK 07.12 : adresse de la Baustelle
+import { adressPruefer, zielUebernehmen } from "../adressPruefung.js"; import { tankAdressenAn, bekannteAdressen, hausHeute, passende, PAUSE_MS } from "../adressVorschlaege1224.js";   // HOTFIX TANK 07.12 : adresse de la Baustelle
 import { useKraftstoff, useFahrzeuge, useMeineSchichten, VERBRAUCH_REGELN_QK } from "../hooks.js";
 // ORDRE DE PROPRIETAIRE (24.10) — la Weg-Toleranz du Vorschlag : une RÈGLE lue au
 // repository (même clé de cache que le Leitstand, aucune seconde autorité),
@@ -41,7 +41,7 @@ import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 // DÉCISION n°11 DE PROPRIETAIRE (05.09.2026) — l'étape ④ ne se contente plus
 // d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
 // la même date que la porte du dépôt (`kraftstoff/repository.js#tuevTor`).
-import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js"; import { startVorschlag } from "../startVorschlag.js"; import { startAbweichungAn, startWeichtAb, startAbweichungFuerAnfrage, START_ABWEICHUNG_ARTEN } from "../startAbweichung.js"; import { netzGesperrt } from "../../../lib/demoWeltNetz.js"; // V-12 / V-13
+import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js"; import { startVorschlag } from "../startVorschlag.js"; import { startAbweichungAn, startWeichtAb, startAbweichungFuerAnfrage, START_ABWEICHUNG_ARTEN } from "../startAbweichung.js"; import { netzGesperrt } from "../../../lib/demoWeltNetz.js"; import { karteHolen, karteRuht } from "../../../lib/kartenRuhe1224.js"; // V-12 / V-13
 // Clause 419 ② et ③ (07.10.2026) : la Schicht du jour proposee, le Mitarbeiter
 // confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
 import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
@@ -258,15 +258,15 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     if (e && e.type === "keydown" && e.key !== "Enter") return;
     setAdrSuchSignal((s) => ({ ...s, [sitz]: (s[sitz] || 0) + 1 }));
   };
-  const sucheTimer = useRef();
+  const sucheTimer = useRef(), sucheNr = useRef(0);
   const adresseTippen = (txt) => {
-    clearTimeout(sucheTimer.current);
-    if (clean(txt).length < 4) return;
+    clearTimeout(sucheTimer.current); const nr = ++sucheNr.current, zuerst = tankAdressenAn(), da = zuerst ? passende(bekannte(), txt) : []; if (zuerst) setVorschlaege(da);
+    if (clean(txt).length < 4 || da.length) return;   // une adresse connue correspond : rien ne part au dehors
     sucheTimer.current = setTimeout(async () => {
       try {
         if (netzGesperrt()) return; // V-13 : aucun appel extérieur en démo ni au banc (comme geo.js)
-        const r = await fetch("https://photon.komoot.io/api/?limit=5&lang=de&q=" + encodeURIComponent(txt));
-        const j = await r.json();
+        if (karteRuht("photon")) return; const r = await karteHolen("https://photon.komoot.io/api/?limit=5&lang=de&q=" + encodeURIComponent(txt));
+        const j = await r.json(); if (zuerst && nr !== sucheNr.current) return;   // une réponse en retard n'efface pas la frappe d'après
         // n°140 (même famille que geo.js) : Photon ne connaît pas de frontière.
         // Sans ce filtre, taper « Bahnhofstr » proposait des rues suisses et
         // autrichiennes — et proposer une adresse qu'on refusera ensuite à
@@ -278,7 +278,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             return [p.name || p.street, p.housenumber, p.postcode, p.city].filter(Boolean).join(" ");
           }).filter(Boolean))]);
       } catch { /* hors-ligne : pas de suggestions */ }
-    }, 500);
+    }, zuerst ? PAUSE_MS : 500);
   };
   // HOTFIX TANK 07.12 (adressPruefung.js) : seule la DERNIÈRE vérification d'un champ écrit son statut.
   const pruefer = useMemo(() => adressPruefer({ pruefen: adressePruefen, blockiert: adresseBlockiert, setStatus: setAdressStatus }), []);
@@ -304,7 +304,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   const heuteSchicht = schichtDesTages(schichten, heuteIso());
   const { fahrzeuge } = useFahrzeuge();
   const kraftstoff = useKraftstoff(me); const schonAngefragt = (schichtId) => anfrageFuerSchicht(kraftstoff.anfragen, schichtId); // audit 10.11 tank m1
-  const korrekturSenden = async (nutzlast) => { const ohne = (o, ks) => Object.fromEntries(Object.entries(o).filter(([k]) => !ks.includes(k))); const altIds = (korrektur.dateiIds || (korrektur.dateiId ? [korrektur.dateiId] : [])).filter(Boolean); const altNamen = korrektur.dateiNamen || (korrektur.dateiName ? [korrektur.dateiName] : []); const felder = { fahrten: null, kmJeFahrt: null, betragJeFahrt: null, ...ohne(nutzlast, ["name", "clientRequestId", "schichtId", "schichtInfo", "besonderheit"]) }; const neu = (nutzlast.dateiIds || []).filter(Boolean); const eingabe = neu.length ? { ...felder, dateiId: altIds[0] || neu[0], dateiIds: [...altIds, ...neu], dateiName: altNamen[0] || nutzlast.dateiName, dateiNamen: [...altNamen, ...(nutzlast.dateiNamen || [])] } : ohne(felder, ["dateiId", "dateiIds", "dateiName", "dateiNamen"]); return kraftstoff.korrigieren({ anfrageId: korrektur.id, eingabe, akteur: name }); }; const tore = { kraftstoff: korrektur ? { einreichen: korrekturSenden } : kraftstoff }; const sperrtSchicht = (schichtId) => !korrektur && korrekturAn() && !!schichtBelegtDurch(kraftstoff.anfragen, { maId, name, schichtId });   // HOTFIX TANK (B)(C) : en correction l'envoi part vers `korrigieren` (Schicht, identité et clef fixes, pièces neuves ajoutées) ; sous EIN une Schicht offen/genehmigt ne se choisit plus
+  const bekannte = () => bekannteAdressen({ schichten, baustellenAdr: sd && sd.baustellenAdr, haeuser: hausHeute(maId, heuteIso()), anfragen: kraftstoff.anfragen, start: me && me.start, gefunden: adressenGefunden() });   /* fix:tank_adressen_bekannt_1224 */ const korrekturSenden = async (nutzlast) => { const ohne = (o, ks) => Object.fromEntries(Object.entries(o).filter(([k]) => !ks.includes(k))); const altIds = (korrektur.dateiIds || (korrektur.dateiId ? [korrektur.dateiId] : [])).filter(Boolean); const altNamen = korrektur.dateiNamen || (korrektur.dateiName ? [korrektur.dateiName] : []); const felder = { fahrten: null, kmJeFahrt: null, betragJeFahrt: null, ...ohne(nutzlast, ["name", "clientRequestId", "schichtId", "schichtInfo", "besonderheit"]) }; const neu = (nutzlast.dateiIds || []).filter(Boolean); const eingabe = neu.length ? { ...felder, dateiId: altIds[0] || neu[0], dateiIds: [...altIds, ...neu], dateiName: altNamen[0] || nutzlast.dateiName, dateiNamen: [...altNamen, ...(nutzlast.dateiNamen || [])] } : ohne(felder, ["dateiId", "dateiIds", "dateiName", "dateiNamen"]); return kraftstoff.korrigieren({ anfrageId: korrektur.id, eingabe, akteur: name }); }; const tore = { kraftstoff: korrektur ? { einreichen: korrekturSenden } : kraftstoff }; const sperrtSchicht = (schichtId) => !korrektur && korrekturAn() && !!schichtBelegtDurch(kraftstoff.anfragen, { maId, name, schichtId });   // HOTFIX TANK (B)(C) : en correction l'envoi part vers `korrigieren` (Schicht, identité et clef fixes, pièces neuves ajoutées) ; sous EIN une Schicht offen/genehmigt ne se choisit plus
   // Brouillon persistant : chaque changement est sauvegardé.
   useEffect(() => {
     if (korrektur) return; try { localStorage.setItem(entwurfKey(maId), JSON.stringify(entwurf)); }   // HOTFIX TANK (C) : une correction n'écrase jamais le brouillon d'une demande neuve
@@ -713,7 +713,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       {/* Bloc 17 : l'autocomplétion d'adresses (photon, deutsch) — partagée
            par Start, Ziel et Umwege. */}
       <datalist id="kf-adr-liste">
-        {vorschlaege.map((v) => <option key={v} value={v} />)}
+        {vorschlaege.map((v) => (typeof v === "string" ? <option key={v} value={v} /> : <option key={v.v} value={v.v} label={v.l ? `${v.l} · ${v.v}` : undefined} />))}
       </datalist>
       </div>
 
@@ -756,7 +756,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               {schichtenLaedt && <div className="hint">{tt("Schichten werden geladen …")}</div>}
               {!schichtenLaedt && !schichten.length &&
                 <div className="hint">
-                  {tt("Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt.")}
+                  {tt(leerSatz("Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt.", QUELLE.kraftstoff))}
                   {/* Une liste vide sans explication laisse croire à une panne :
                       on dit POURQUOI (règle métier) au lieu de rien. */}
                   <div className="fns" style={{ marginTop: 4 }}>

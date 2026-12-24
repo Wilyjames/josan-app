@@ -120,7 +120,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Klick ‚Lohn freigeben‘ je Zeile im Lohn-Monat.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:813"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:798"
    },
    "erkennung": {
     "heute": null,
@@ -143,7 +143,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/rechte.js:27",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:813",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:798",
      "stufen": {
       "1": "Indirekt: der Prüfassistent-Sinn meldet blockierende Ursachen (ohne_stundensatz, Klärung nicht) des Monats; die Freigabe-Sperren selbst werden nicht gemeldet.",
       "2": "Regler ohne Wirkung: die Sammel-Vorschau sammelPruefen (src/modules/lohn/sammelfreigabe.js:151) könnte als Vorschlag ‚diese N sind frei‘ dienen, wird aber nur vom Schirm gerufen.",
@@ -177,7 +177,7 @@
       "master"
      ],
      "rechtZeile": "supabase/migrations/20260912130000_demo_praefix_umgeht_lohn_und_personal_nicht_mehr.sql:104",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:813",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:798",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis ‚freigabebereit‘ je Mitarbeiter; anzuschließen an ohneSatzSperre/klaerungSperre/dokumentSperre (src/modules/lohn/repository.js:524-579), wenn alle null liefern.",
       "2": "Regler ohne Wirkung: kein Vorschlag; anzuschließen an lohnSammelRepository.sammelPruefen (src/modules/lohn/sammelfreigabe.js:151), Liste ‚frei‘ als Vorschlag.",
@@ -365,7 +365,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Klick ‚Freigabe zurücknehmen‘ mit Grund im Lohn-Monat; Sammel-Rücknahme nur unter lohn:sammelruecknahme.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:825"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:810"
    },
    "erkennung": {
     "heute": null,
@@ -388,7 +388,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:655",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:825",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:810",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis, wenn eine Freigabe durch Brutto-Änderung veraltet.",
       "2": "Regler ohne Wirkung: kein Vorschlag zur Rücknahme.",
@@ -470,7 +470,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Änderung einer Einstellung im Lohn-Bereich.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2041"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2027"
    },
    "erkennung": {
     "heute": null,
@@ -493,7 +493,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:1050",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2041",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2027",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Glocke, kein Fakt – eine Regeländerung mit Geldwirkung bleibt still (anders als VMA/Kondition).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -539,7 +539,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Speichern der VMA-Regel in den Konditionen.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2226"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2212"
    },
    "erkennung": {
     "heute": null,
@@ -562,7 +562,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:748",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2226",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2212",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocke an chefin und lohn (src/modules/lohn/repository.js:806), aber kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -1394,7 +1394,7 @@
     "beleg": "src/modules/statistik/components/StatistikBereich.jsx:371"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:259 (Hash-/Rechte-/Sperr-Prüfung)",
+    "heute": "src/modules/statistik/lohnkosten.js:260 (Hash-/Rechte-/Sperr-Prüfung)",
     "fehlt_de": null
    },
    "signal": {
@@ -1458,7 +1458,7 @@
     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:475",
+    "heute": "src/modules/statistik/lohnkosten.js:476",
     "fehlt_de": null
    },
    "signal": {
@@ -1470,7 +1470,7 @@
      "nr": 1,
      "geste": "statistik.lohnkostenBeimAbschluss",
      "titel_de": "Rentabilität rechnen, Aggregat bilden, über lohnkostenAblegen Monat und Jahr ablegen",
-     "beleg": "src/modules/statistik/lohnkosten.js:484",
+     "beleg": "src/modules/statistik/lohnkosten.js:485",
      "schreibt": "KV state:lohnkosten + Verlauf",
      "profil": "lohn",
      "auch": [
@@ -1490,13 +1490,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/statistik/lohnkosten.js:484",
+      "4": "src/modules/statistik/lohnkosten.js:485",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/statistik/lohnkosten.js:476"
+      "beleg": "src/modules/statistik/lohnkosten.js:477"
      },
      "schutz": "S-lohnkosten-geste"
     }
@@ -1618,7 +1618,7 @@
    "art": "garde_geste",
    "deckel": 4,
    "beleg": "src/modules/statistik/lohnkosten.js:182",
-   "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:262).",
+   "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:263).",
    "als_regler_de": "Regler ‚Lohnkosten automatisch ablegen‘ mit Standard 4 (heute); 1 = nur Hinweis ‚Aggregat veraltet‘, 3 = Ablegen nach Ja."
   }
  ],
@@ -1633,13 +1633,13 @@
    "quelle": "D4",
    "eintrag": "lohnkostenBeimAbschluss (Foto der Lohnkosten unter abschluss:lohnkosten_beim_abschluss), MonatsAbschluss.jsx:208",
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:475"
+   "beleg": "src/modules/statistik/lohnkosten.js:476"
   },
   {
    "quelle": "D4",
    "eintrag": "D4.abschluss.monatSchliessen → lohnkostenBeimAbschluss (auto, Kette der Schließung)",
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:484"
+   "beleg": "src/modules/statistik/lohnkosten.js:485"
   },
   {
    "quelle": "D4",
@@ -1824,7 +1824,7 @@
   },
   {
    "id": "statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:484",
+   "beleg": "src/modules/statistik/lohnkosten.js:485",
    "schreibt": "state:lohnkosten (über lohnkostenAblegen)",
    "profil": "lohn",
    "rechtZeile": "src/modules/statistik/lohnkosten.js:205"

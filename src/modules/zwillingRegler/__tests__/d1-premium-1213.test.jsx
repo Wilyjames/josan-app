@@ -417,7 +417,7 @@ describe("Kompass (components/Kompass.jsx)", () => {
     const { default: Ko } = await import("../../../components/Kompass.jsx");
     const html = r(h(Ko, { kompass: K, onGehZu: () => {}, onVertagen: () => {}, onAblehnen: () => {} }));
     expect(html).toContain('class="zp"');
-    expect(html).toMatch(/<b data-ton="gefahr">2<\/b><span>offene Entscheidungen/);
+    expect(html).toMatch(/<b data-ton="gefahr">2<\/b><span>Zeilen · 3 Fälle/);
     expect(html.match(/data-art="prim"/g)).toHaveLength(1);
     expect(html).toContain("Aufgabe 1 ×2");
     expect(html).toContain('data-anker="kompass-ohne-verantwortlichen"');

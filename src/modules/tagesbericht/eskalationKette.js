@@ -42,7 +42,7 @@ export const KETTE_TEXT = Object.freeze({
   verworfen: REJEU_TEXT.verworfen,
   uebernommen: REJEU_TEXT.uebernommen,
   zurueck: REJEU_TEXT.zurueck,
-  grund_fehlt: "Bitte gib einen Grund an (3–300 Zeichen).",
+  grund_fehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   kein_recht: "Nur die Geschäftsführung ändert Eskalationsketten.",
   aus: "Eskalationsketten sind ausgeschaltet.",
   konflikt: "Die Kette wurde inzwischen geändert — neu geladen. Bitte erneut simulieren.",

@@ -4,9 +4,9 @@
 //    case vide · personne déjà absente ce jour-là (→ Ersatz) · personne qui manque dans la Probe · personne qui ne reste pas.
 //  Pas de case sûre, nom double, autre Baustelle à cette place : rien n'est deviné, la ligne part dans `selbst` avec sa raison.
 //  Ce qui reste ouvert (page : NEHMEN.bedingungen ; app : réponse, véhicule refusé) est rendu dans `punkte`, pour être dit AVANT le Ja ; ce qui
-//  manque vraiment (personne non placée, lit, véhicule, trajet) est dans `haelt` et retient « Plan senden » de sa semaine.
-//  Une personne tenue ailleurs le même jour n'entre qu'après en être sortie. « Plan senden » vient en dernier, et seulement si tout le plan
-//  de cette semaine est réglé : personne ne doit recevoir un plan à moitié fait.
+//  manque vraiment (personne non placée, lit, véhicule, trajet) est dans `fehlt`.
+//  Une personne tenue ailleurs le même jour n'entre qu'après en être sortie. « Plan senden » vient en dernier et est TOUJOURS proposé :
+//  la feuille dit ce qui manque, l'humain décide (K7, 24.12.2026 : l'ancienne retenue n'avait été demandée par personne).
 // ============================================================
 import { ART } from "../../planspiel1215/host/plan1222/hand/_vertrag.js";
 import { txt, gleich, datum, tagIso, TAGE } from "../../planspiel1215/host/plan1222/hand/form.js";
@@ -38,16 +38,16 @@ function aufgabeTitel(wahl, wochen, eigen, n) {
 
 export async function uebersetzen(wahl, p) {
   const f = p.fenster();
-  if (!f || !f.stammdaten || !(f.stammdaten.mitarbeiter || []).length || !(f.weeks || []).length || typeof f.updateWeek !== "function") return { nichtGelesen: "Der Wochenplan und die Stammdaten sind hier noch nicht geladen.", aktionen: [], selbst: [], punkte: [], haelt: [] };
-  const m = await p.plan(), wochen = new Map(), selbst = [], pas = [], sperre = new Map();   // sperre : semaine → les raisons qui retiennent son envoi
-  const halten = (weekTag, grund) => sperre.set(weekTag, [...new Set([...(sperre.get(weekTag) || []), grund])]);
+  if (!f || !f.stammdaten || !(f.stammdaten.mitarbeiter || []).length || !(f.weeks || []).length || typeof f.updateWeek !== "function") return { nichtGelesen: "Der Wochenplan und die Stammdaten sind hier noch nicht geladen.", aktionen: [], selbst: [], punkte: [], fehlt: [] };
+  const m = await p.plan(), wochen = new Map(), selbst = [], pas = [], luecken = new Map();   // semaine → ce qui manque encore, dit avant le Ja
+  const fehltNoch = (weekTag, was) => luecken.set(weekTag, [...new Set([...(luecken.get(weekTag) || []), was])]);
   const woche = async (tag) => { if (!wochen.has(tag)) wochen.set(tag, (await p.woche(tag)) || null); return wochen.get(tag); };
   const zeilen = (w, block, tag) => (((w.blocks || [])[block] || {}).pers || []).map((_, pi) => { const l = m.lage(w, { block, tag, pi }) || {}; return { pi, wer: txt(l.abwesender), funktion: txt(l.funktion) }; });
   const amTag = (w, tag, name) => (w.blocks || []).some((_, b) => zeilen(w, b, tag).some((z) => gleich(z.wer, name)));
 
   for (const s of wahl.schichten) {
     const w = await woche(s.weekTag), tag = w ? tagIso(w.monday, s.tag) : "", wo = `${s.bau || "Schicht"}, ${TAGE[s.tag]}${tag ? `, ${datum(tag)}` : ""}`, schirm = { view: "plan", weekTag: s.weekTag, bi: s.block };
-    const von = (text, grund, plan = true) => { selbst.push({ text, grund, ziel: schirm }); if (plan) halten(s.weekTag, `${text.replace(/^(.*?) einplanen: .*$/, "$1")} ist noch nicht eingeplant`); };
+    const von = (text, grund, plan = true) => { selbst.push({ text, grund, ziel: schirm }); if (plan) fehltNoch(s.weekTag, `${text.replace(/^(.*?) einplanen: .*$/, "$1")} ist noch nicht eingeplant`); };
     const satz = (q) => `${q.name} einplanen: ${wo}${q.funktion ? ` (${q.funktion})` : ""}`;
     if (!s.personen.length) continue;
     if (!w) { s.personen.forEach((q) => von(satz(q), "Diese Woche ist nicht gelesen.")); continue; }
@@ -75,17 +75,17 @@ export async function uebersetzen(wahl, p) {
   // l'ordre de l'app : sortir d'abord, entrer ensuite ; deux personnes qui s'échangent restent à la main
   const fertig = [], rest = [...pas];
   for (let i = 0; i >= 0;) { i = rest.findIndex((x) => !x.drin || fertig.some((y) => y.wt === x.wt && gleich(y.raus, x.rein))); if (i >= 0) fertig.push(rest.splice(i, 1)[0]); }
-  for (const x of rest) { selbst.push({ text: x.text, grund: `${x.rein} ist an diesem Tag schon woanders eingeplant.`, ziel: x.ziel }); halten(x.weekTag, `${x.rein} ist noch nicht eingeplant`); }
+  for (const x of rest) { selbst.push({ text: x.text, grund: `${x.rein} ist an diesem Tag schon woanders eingeplant.`, ziel: x.ziel }); fehltNoch(x.weekTag, `${x.rein} ist noch nicht eingeplant`); }
 
   const aktionen = fertig.map((x) => x.aktion);
   const alle = [...new Set(wahl.schichten.map((s) => s.weekTag))], punkte = [];
-  aktionen.push(...await fahrzeuge(wahl, p, f, selbst, halten));
-  for (const o of wahl.offen) if (o.sperrt) for (const t of o.ids && o.ids.length ? new Set(o.ids.map((i) => ort(i).weekTag)) : alle) halten(t, o.titel || o.text);
+  aktionen.push(...await fahrzeuge(wahl, p, f, selbst, fehltNoch));
+  for (const o of wahl.offen) if (o.vorSenden) for (const t of o.ids && o.ids.length ? new Set(o.ids.map((i) => ort(i).weekTag)) : alle) fehltNoch(t, o.titel || o.text);
   // l'app sait elle-même qu'aucune de ces personnes n'a répondu à cette place : la demande part avec le plan
   const warten = [...new Set(fertig.map((x) => x.rein))];
   if (warten.length) punkte.push({ z: "w", name: "Zusage", titel: `${warten.join(", ")} ${warten.length === 1 ? "hat" : "haben"} noch nicht zugesagt`, text: "Die Anfrage geht erst mit „Plan senden“ hinaus." });
   punkte.push(...wahl.offen.map((o) => ({ z: o.z, hand: o.hand, name: o.name, titel: o.titel || o.text, text: o.titel && o.titel !== o.text ? o.text : "" })));
-  for (const weekTag of new Set(fertig.map((x) => x.weekTag))) if (!sperre.has(weekTag)) aktionen.push({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag }, basis: {} });
+  for (const weekTag of new Set(fertig.map((x) => x.weekTag))) aktionen.push({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag }, basis: {} });
   const erst = Math.min(...wahl.schichten.map((s) => s.von).filter((v) => v != null)), frist = Number.isFinite(erst) && erst * 60000 > p.jetzt().getTime() ? new Date(erst * 60000).toISOString() : "";
   // une Aufgabe pour ce que quelqu'un doit faire ; « noch zu bestätigen » est dit, sans charger personne (sauf le lit : il faut l'attribuer)
   const zuTun = wahl.offen.filter((x) => x.hand || x.z === "f" || (x.z === "w" && x.profil === "unterkunft"));
@@ -94,15 +94,15 @@ export async function uebersetzen(wahl, p) {
     aktionen.push({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: profil }, werte: { besitzerRolle: profil, titel: aufgabeTitel(wahl, wochen, eigen, l.length), beschreibung: `Aus dem Digitalen Zwilling.\n${l.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
   }
   aktionen.forEach((a, i) => { a.id = `f${i + 1}`; });
-  return { aktionen, selbst, punkte, haelt: fertig.length ? [...new Set([...sperre].filter(([t]) => fertig.some((x) => x.weekTag === t)).flatMap(([, l]) => l))] : [] };
+  return { aktionen, selbst, punkte, fehlt: fertig.length ? [...new Set([...luecken].filter(([t]) => fertig.some((x) => x.weekTag === t)).flatMap(([, l]) => l))] : [] };
 }
 
 /** Un véhicule changé → « Fahrzeug zuordnen » à son conducteur ; un même véhicule deux fois dans le choix : la première Schicht décide. */
-async function fahrzeuge(wahl, p, f, selbst, halten) {
+async function fahrzeuge(wahl, p, f, selbst, fehltNoch) {
   const mit = wahl.schichten.filter((s) => s.fahrzeug); if (!mit.length) return [];
   const u = await Promise.resolve().then(async () => (await p.fuhrpark()).uebersicht()).catch(() => null), l = u && Array.isArray(u.fahrzeuge) ? u.fahrzeuge : null, aus = [], je = new Map();
   for (const s of mit) {
-    const q = s.fahrzeug, nein = (grund) => { halten(s.weekTag, `Fahrzeug ${q.name} ist noch nicht übergeben`); if (!selbst.some((x) => x.fz === q.name && x.grund === grund)) selbst.push({ fz: q.name, text: `Fahrzeug ${q.name} übergeben${q.fahrer ? ` an ${q.fahrer}` : ""}: ${s.bau || "Schicht"}, ${TAGE[s.tag]}`, grund, ziel: { view: "fzzuord" } }); };
+    const q = s.fahrzeug, nein = (grund) => { fehltNoch(s.weekTag, `Fahrzeug ${q.name} ist noch nicht übergeben`); if (!selbst.some((x) => x.fz === q.name && x.grund === grund)) selbst.push({ fz: q.name, text: `Fahrzeug ${q.name} übergeben${q.fahrer ? ` an ${q.fahrer}` : ""}: ${s.bau || "Schicht"}, ${TAGE[s.tag]}`, grund, ziel: { view: "fzzuord" } }); };
     if (!l) { nein("Der Fuhrpark ist nicht gelesen."); continue; }
     const t = l.filter((x) => (q.id ? txt(x.id) === q.id : kennz(x.kennzeichen) && kennz(q.name).includes(kennz(x.kennzeichen))));
     if (t.length !== 1) { nein(t.length ? "Dieses Kennzeichen gibt es mehrmals." : "Dieses Fahrzeug steht nicht im Fuhrpark."); continue; }
@@ -112,14 +112,14 @@ async function fahrzeuge(wahl, p, f, selbst, halten) {
     if (je.has(t[0].id)) { if (je.get(t[0].id) !== wer.maId) nein("Das Fahrzeug geht in diesem Weg später an eine andere Person. Diese Übergabe machst du an dem Tag."); continue; }
     je.set(t[0].id, wer.maId);
     if (txt(t[0].mitarbeiterId) === wer.maId) continue;   // il l'a déjà
-    // le Fuhrpark le refusera (droit, TÜV, permis, deuxième véhicule) : l'équipe ne doit pas recevoir un plan sans véhicule
+    // le Fuhrpark le refusera (droit, TÜV, permis, deuxième véhicule) : c'est dit avant le Ja
     const w = { fahrzeugId: t[0].id, mitarbeiterId: wer.maId, mitarbeiterName: wer.name }, lage = await fzGriff.lesen(w, { ...p, accord: true }).catch(() => null);
     // la personne tient encore un véhicule qui ne peut plus rouler (TÜV) : c'est lui que ce choix remplace, il est rendu d'abord. Un véhicule en règle reste : le refus est dit
     const alt = lage && lage.zweites ? l.find((x) => txt(x.id) === lage.zweitesId && txt(x.mitarbeiterId) === wer.maId && fahrzeugNutzungssperre(x, p.jetzt())) : null;
     const frei = alt ? { art: ART.fahrzeug, objekt: { typ: "fahrzeug", id: alt.id, name: txt(alt.kennzeichen) }, werte: { fahrzeugId: alt.id, mitarbeiterId: "", mitarbeiterName: "" }, basis: { maId: wer.maId } } : null;
     if (frei) aus.push(frei);
     const refus = lage ? fzGriff.pruefen(w, lage, { davor: frei ? [frei] : [] }) : "nicht gelesen";
-    if (refus || !p.darf("fuhrpark", p.wer().drole)) halten(s.weekTag, `Fahrzeug ${q.name} kann nicht übergeben werden`);
+    if (refus || !p.darf("fuhrpark", p.wer().drole)) fehltNoch(s.weekTag, `Fahrzeug ${q.name} kann nicht übergeben werden`);
     aus.push({ art: ART.fahrzeug, objekt: { typ: "fahrzeug", id: t[0].id, name: q.name }, werte: w, basis: { maId: txt(t[0].mitarbeiterId) } });
   }
   return aus;

@@ -34,6 +34,7 @@
 //  ligne de `app_config`, qui n'est pas la même chose.
 //  Le banc qui le tient : src/__tests__/lauf4/t10-lohn-miroir-und-migrationsordnung.test.js ①②.
 // ============================================================
+import { freigabeWartetMerken } from "./freigabeWartet.js";
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { torWache } from "../../lib/torwache.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
@@ -624,9 +625,12 @@ const _lohnRepositoryRoh = {
       freigabeZurueckTs: (alt && alt.freigabeZurueckTs) || null,
       freigabeZurueckGrund: (alt && alt.freigabeZurueckGrund) || null,
     };
-    { const mz2 = await monatZu(monat); if (mz2) throw new Error(mz2); } await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec }).catch(freigabeServerRefus(monat)); await freigabeNachAbschlussZurueck(monat, k, alt);   // 11.11 · PR-lohn-c-02 : reposer la question avant d'écrire, puis APRÈS (l'écriture a pu rester en route pendant la clôture : l'état d'avant revient, refus)
+    { const mz2 = await monatZu(monat); if (mz2) throw new Error(mz2); } await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec }).catch(freigabeServerRefus(monat)); await freigabeNachAbschlussZurueck(monat, k, alt); const erneut = !!(alt && alt.status === ZURUECKGENOMMEN), glocke = { an: "ma:" + rec.mitarbeiterId, typ: "lohn_freigabe", prioritaet: "wichtig", id: `lohn-freigabe:${k}`,
+      titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}` + (erneut ? ` (${tt("erneut freigegeben nach Rücknahme")})` : ""), ziel: { tab: "stunden" } };
+    const wartet = freigabeWartetMerken([k], [{ k, ts: rec.freigabeTs, erneut, n: glocke }]);   // 24.12 : in der Schlange ≠ freigegeben · 11.11 · PR-lohn-c-02 : reposer la question avant d'écrire, puis APRÈS (l'écriture a pu rester en route pendant la clôture : l'état d'avant revient, refus)
     await freigabeSpur("lohn_freigegeben", rec,
-      { akteur: rec.freigegebenVon, vorher: (alt && alt.status) || "offen" });
+      { akteur: rec.freigegebenVon, vorher: (alt && alt.status) || "offen", ...(wartet ? { details: { wartetAufServer: true } } : {}) });
+    if (wartet) { freigabeInvalidiere(); return { ...rec, wartet: true }; }   // 24.12 : die Glocke geht erst, wenn der Server die Freigabe hat (freigabeWartet.js)
     // La cloche part au MITARBEITER : c'est son salaire qu'on arrête.
     // `id` déterministe — libérer deux fois le même mois ne sonne pas deux fois.
     // 05.11.2026 — mais une Freigabe APRÈS une reprise est un fait neuf : la
@@ -641,11 +645,7 @@ const _lohnRepositoryRoh = {
     // 05.11.2026 (banc LAUF 4, 06.12) — la cloche reposée portait le MÊME avis
     // que celle d'avant la reprise : pour `meldungUnveraendert`, rien de neuf.
     // La Freigabe rétablie le dit dans son texte.
-    const erneut = !!(alt && alt.status === ZURUECKGENOMMEN);
-    await freigabeMelde({ an: "ma:" + rec.mitarbeiterId, typ: "lohn_freigabe",
-      prioritaet: "wichtig", id: `lohn-freigabe:${k}`,
-      titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}` + (erneut ? ` (${tt("erneut freigegeben nach Rücknahme")})` : ""),
-      ziel: { tab: "stunden" } });
+    await freigabeMelde(glocke);
     freigabeInvalidiere();
     return rec;
   },

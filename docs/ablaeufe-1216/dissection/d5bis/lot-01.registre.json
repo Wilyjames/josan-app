@@ -181,17 +181,17 @@
    ]
   },
   "src/lib/ketten/erneuerung.js": {
-   "lignes": 197,
+   "lignes": 241,
    "tranches": [
     [
      1,
-     109,
-     "Fuenf Fristketten (Schalter smart.vorschau_kette): erneuerung_nachweis (verwaltung), erneuerung_tuev (fuhrpark), erneuerung_fuehrerschein (fuhrpark), erneuerung_material (material), je zwei todoSpeichern-Aufgaben (erneuern kern + einsaetze_sichern einsatzleiter); ersatz_schichten (einsatzleiter suchen, verwaltung nachweis pruefen). Kette-ID = objektId klein, Pflicht ohne_objekt. ERNEUERUNG_AUFGABEN_KETTEN fuer repository.js."
+     134,
+     "Fuenf Fristketten (Schalter smart.vorschau_kette): erneuerung_nachweis (verwaltung), erneuerung_tuev (fuhrpark), erneuerung_fuehrerschein (fuhrpark), erneuerung_material (material), je zwei todoSpeichern-Aufgaben (erneuern kern + einsaetze_sichern einsatzleiter); ersatz_schichten (einsatzleiter suchen, verwaltung nachweis pruefen). Kette-ID = objektId klein, Pflicht ohne_objekt. ERNEUERUNG_AUFGABEN_KETTEN fuer repository.js. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     110,
-     197,
-     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe."
+     135,
+     241,
+     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -296,7 +296,7 @@
    ]
   },
   "src/lib/ketten/repository.js": {
-   "lignes": 1312,
+   "lignes": 1313,
    "tranches": [
     [
      1,
@@ -305,43 +305,43 @@
     ],
     [
      151,
-     302,
-     "handelnde, darfBereichFuer (Matrix darfSchreiben/schreibRechteAktuell; ohne Profil laesst alles durch), spure Verlauf domaene kette, ketteId deterministisch (Schicht+abwesender bzw. Aufgaben-id), definitionVon mit mitLektionSchritten/mitSendePflicht/folgeDefinition, KETTEN_REFUS. lageLesen (nur abwesenheit): abwesenheit_belegt aus abwesenheitTor.liste (abgelehnt/storniert/geloescht ausgenommen), ersatz_planbar ueber darfEingeplantWerden, plan_basis_frisch, plan_geschrieben, kundenregel_geprueft nur durch Menschen, optional ersatz_plan_gesendet. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
+     303,
+     "handelnde, darfBereichFuer (Matrix darfSchreiben/schreibRechteAktuell; ohne Profil laesst alles durch), spure Verlauf domaene kette, ketteId deterministisch (Schicht+abwesender bzw. Aufgaben-id), definitionVon mit mitLektionSchritten/mitSendePflicht/folgeDefinition, KETTEN_REFUS. lageLesen (nur abwesenheit): abwesenheit_belegt aus abwesenheitTor.liste (abgelehnt/storniert/geloescht ausgenommen), ersatz_planbar ueber darfEingeplantWerden, plan_basis_frisch, plan_geschrieben, kundenregel_geprueft nur durch Menschen, optional ersatz_plan_gesendet. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     303,
-     400,
+     304,
+     401,
      "Ausfuehrer: ersatzKennungVon (maId aus Kontext, Plan-Ergebnis oder eindeutigem Namen in app:stammdaten). fuehrePlanErsatz: ersatzEinsetzen + planungRepository.writeWeekZusammengefuehrt (Bereich plan), Ergebnis mit vorher/nachher, Woche zurueck, neueBasis nach eigenem Schreiben. fuehreBestaetigung Beginn: Notification schicht_bestaetigung an ma:<maId> mit deterministischer ID."
     ],
     [
-     401,
-     569,
+     402,
+     570,
      "fuehreBestaetigung Ende (Glocke mit ersatzZiel, Ergebnis), fuehreInformationen (sendeAlle ersatz_information an dispo:material/fahrgemeinschaft/lnb), fuehreDokumente (dokumentAblage.fuerBaustelle, dokumentNachErsatz, nachfuehren neue Version, Unterschriften nie uebernommen, nicht gelesen = Fehler), aufgabenDesSchritts, aufgabeFuer (todoRepository.todoSpeichern quelle auto_vorschlag, refTabelle ketten, id = Ausfuehrungsschluessel), glockeFuerFehlendeFreigabe (kette_freigabe_noetig an schreibRollen des verweigerten Bereichs)."
     ],
     [
-     570,
-     754,
-     "AUSFUEHRER-Tabelle (plan_ersetzen, bestaetigung_anfordern, informationen, dokumente_pruefen, unterkunft_fahrt zwei Aufgaben, alle Aufgabenketten, Lektion-Schritte, kundeninformation an teamleiter). liste/holen mit abgeleitetem Stand. vorschau mit eineHandLesen. vorbereiten: oeffnet Dossier ohne Effekt und ohne Ja (deterministische ID, Pflicht-Refus, F47-Platz-Uebernahme, ersatz_gesperrt nach Start, jaAnErsatz-Schalter setzt Freigaben bei Ersatzwechsel zurueck + Glocke), sSet state:ketten, Verlauf kette_eroeffnet/kette_kontext_geaendert."
+     571,
+     755,
+     "AUSFUEHRER-Tabelle (plan_ersetzen, bestaetigung_anfordern, informationen, dokumente_pruefen, unterkunft_fahrt zwei Aufgaben, alle Aufgabenketten, Lektion-Schritte, kundeninformation an teamleiter). liste/holen mit abgeleitetem Stand. vorschau mit eineHandLesen. vorbereiten: oeffnet Dossier ohne Effekt und ohne Ja (deterministische ID, Pflicht-Refus, F47-Platz-Uebernahme, ersatz_gesperrt nach Start, jaAnErsatz-Schalter setzt Freigaben bei Ersatzwechsel zurueck + Glocke), sSet state:ketten, Verlauf kette_eroeffnet/kette_kontext_geaendert. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     755,
-     860,
+     756,
+     861,
      "freigeben: traegt Ja je Schritt mit Person/Rolle/Rang ein (darfBereich aus Matrix, falsche_rolle -> Glocke an berechtigte Profile), zweiter Klick unveraendert, Verlauf kette_schritt_freigegeben je Ja. starten (Knopf Ersatz bestaetigen und Kette starten): sammelFreigabe mit SAMMEL_JA_ERLAUBT=false und hand=eineHandLesen (Katalogzeile Stufe>=3 deckt Nicht-Kern-Schritte) -> freigeben sammel:true; fuehrt nichts aus. Beginn schrittAusfuehren."
     ],
     [
-     861,
-     1000,
+     862,
+     1001,
      "schrittAusfuehren (immer durch Menschen ausgeloest, auch bei Stufe 4 kein automatischer Aufruf in dieser Datei): lageLesen, frischeBasis, schrittAusfuehrbar; Refus schon_erledigt/abgebrochen ohne Schreibung, sonst Schritt blockiert + Verlauf kette_schritt_blockiert. AUSFUEHRER bzw. folgeAusfuehren, Stand erledigt/fehlgeschlagen, neue Basis, sSet state:ketten, eineHandMessen (Historie fuer Regler), Verlauf kette_schritt_erledigt/fehlgeschlagen. schrittWiederholen. schrittZurueckziehen Beginn: Grund Pflicht, schrittUmkehrbar, plan_ersetzen via ersatzZurueck + writeWeekZusammengefuehrt."
     ],
     [
-     1001,
-     1150,
+     1002,
+     1151,
      "schrittZurueckziehen Rest: bestaetigung_anfordern -> notificationsRepository.zurueckziehen, Aufgabenschritte -> todoLoeschen mit Grund, sonst nicht_umkehrbar; Schritt zurueck auf zu_genehmigen mit freigabe null (neues Ja Pflicht, S066-8), Basis neu, Verlauf kette_schritt_zurueckgezogen. abbrechen: Grund Pflicht, nur Profil mit Recht kette (darfSchreiben), abgebrochen-Eintrag, Verlauf kette_abgebrochen. dossierStand Beginn: Bestaetigung des Ersatzes aus bestaetigungRepository.list (sKey, wochenEintrag)."
     ],
     [
-     1151,
-     1312,
-     "dossierStand Rest: beobachtet aus Todo-Status erledigt/geprueft je zugewiesenem Schritt, dossierAbschluss, ersatzSichtbarkeit. kettenRepository = seriellesRepository mit torWache(kette). Lektion-Schritte (lektion_beachten_ln/unterkunft/material) nur fuer baustellenende, Schalter ketten.ja_an_ersatz, Import funktion_folge (tagesbericht/ablaufKette.js). Schalter ketten:bestaetigung_nach_senden_1130 fuegt Vorbedingung ersatz_plan_gesendet (zelleBestaetigbar, state:wa) ein; ersatzZiel fuer Glocke. Import eineHandLesen/eineHandMessen am Ende."
+     1152,
+     1313,
+     "dossierStand Rest: beobachtet aus Todo-Status erledigt/geprueft je zugewiesenem Schritt, dossierAbschluss, ersatzSichtbarkeit. kettenRepository = seriellesRepository mit torWache(kette). Lektion-Schritte (lektion_beachten_ln/unterkunft/material) nur fuer baustellenende, Schalter ketten.ja_an_ersatz, Import funktion_folge (tagesbericht/ablaufKette.js). Schalter ketten:bestaetigung_nach_senden_1130 fuegt Vorbedingung ersatz_plan_gesendet (zelleBestaetigbar, state:wa) ein; ersatzZiel fuer Glocke. Import eineHandLesen/eineHandMessen am Ende. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -501,7 +501,7 @@
     [
      1,
      152,
-     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      153,

@@ -129,7 +129,7 @@ export function abschlussPruefung({
   // parlait qu'à l'écran Lohn. La clôture ne l'a jamais entendu : un mois se
   // déclarait « prêt » alors que quelqu'un avait travaillé sans être payé.
   // Un garde-fou qui existe et ne se trouve pas sur le chemin ne garde rien.
-  lohnBlocker = 0,
+  lohnBlocker = 0, lohnUngelesen = false,
   // n°236 : les cas de Lohn-Klärung du mois qui ne sont pas encore « für Lohn
   // freigegeben ». Le circuit du Bloc 13 finit sur ce mot — un mois ne peut
   // pas se déclarer prêt pendant qu'un euro est encore en discussion entre le
@@ -243,7 +243,7 @@ export function abschlussPruefung({
       hinweis: "Ohne LN kann die Baustelle nicht abgerechnet werden." },
     { id: "kosten", label: "Kosten-Vorschläge entschieden", offen: anzahl(offeneVorschlaege),
       hinweis: "Unentschiedene Zuordnungen verfälschen die Rentabilität." },
-    { id: "lohnpruefung", label: "Lohn ohne schwere Auffälligkeit", offen: anzahl(lohnBlocker),
+    { id: "lohnpruefung", label: lohnUngelesen ? "Lohn: Mitarbeiter oder Stundensätze nicht gelesen" : "Lohn ohne schwere Auffälligkeit", offen: lohnUngelesen ? 1 : anzahl(lohnBlocker),
       hinweis: "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt." },
     // n°236 — MÊME LEÇON QUE LE 08.08, UN CRAN PLUS LOIN. Le Prüfassistent
     // parlait à son écran sans être entendu ici ; la Lohn-Klärung parlait à son

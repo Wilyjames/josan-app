@@ -32,7 +32,7 @@ import { ablehnGrund, lnAblehnText } from "../stunden/gemeldet.js"; import { lnF
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { StatusHaken, StatusWort } from "../../antraege/components/StatusOffen.jsx";   // MA-1 23.12
-import FahrerImPlan from "../../fahrgemeinschaft/components/FahrerImPlan1223.jsx"; import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { standHalten, standWieder, zielGezeigt, zielMerken } from "../../ma-design/standHerkunft.js"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
+import FahrerImPlan from "../../fahrgemeinschaft/components/FahrerImPlan1223.jsx"; import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { standHalten, standWieder, zielGezeigt, zielMerken } from "../../ma-design/standHerkunft.js"; import { PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { useLetzterPlan } from "../../ma-design/letzterPlan.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { freiUngewiss, planGanzUngelesen, planTagUngelesen, planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
@@ -135,7 +135,7 @@ export function Plan({ k }) {
   const [offen, setOffen] = useState(null);       // id der Schicht im Blatt
   const [notfall, setNotfall] = useState(false); useEffect(() => { anwesenMerken(me && me.id, k.anwesen); }, [me, k.anwesen]);
   const andere = useMemo(() => offeneAndereWochen({ data, name, maId: (me && me.id) || "", wi, abs }), [data, name, me, wi, abs, best.conf2]);   // MA-1 : la pastille du Plan compte aussi les semaines suivantes — dire lesquelles
-  const breit = useBreit();
+  const breit = useBreit(); usePlanUngelesen(); useLetzterPlan({ data, name, meId: (me && me.id) || "", nurLesen: !!k.nurLesen }); const planWeg = <PlanFehlt meId={(me && me.id) || ""} />, wochenDa = (data && data.weeks) || [], fehlt = planGanzUngelesen(wochenDa) || planTagUngelesen(wochenDa) || planZeitraumUngelesen(wochenDa, new Date(), new Date(new Date().getTime() + 21 * 864e5)) ? planWeg : null;   // MA-1 24.12 : une semaine pas lue n'est pas une semaine libre
   // Deep-link der Glocke (wie MaPlan) : das Ziel öffnet sein Blatt, einmal je Ziel (t).
   const [zielT, setZielT] = useState(() => (zielGezeigt(schichtZiel) ? schichtZiel.t : null)); useEffect(() => { if (schichtZiel && schichtZiel.t === zielT) zielMerken(schichtZiel); }, [schichtZiel, zielT]); const [zielIst, setZielIst] = useState(null);   // P002-9 : la Schicht dont la saisie d'Ist est demandée (Stunden)
   const [zielPsa, setZielPsa] = useState(null); const [zielLn, setZielLn] = useState(null);   // V-19 (ba-01) : Heute « PSA & Kleidung bestätigen » → la section PSA ouverte et montrée
@@ -183,14 +183,14 @@ export function Plan({ k }) {
     </div>
   );
 
-  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></div></div>;
+  if (!week) return <div data-anker="ma-plan"><div className="mx-page">{fehlt || <Leer onProfil={k.nurLesen ? null : k.onProfil || null} />}</div></div>;
   if (!eins.length && ![0, 1, 2, 3, 4, 5, 6].some((d) => isAbsent(abs, name, dayDate(week.monday, d)))) {
     // 09.11 2c (Proprietaire en prod : « c'est trop moche » — une carte seule puis un grand vide) : la semaine reste une
     // SEMAINE. En tête un résumé court (« KW 46 · keine Einsätze » + « Meine Verfügbarkeit »), puis les 7 jours au dessin
     // des jours libres du Plan (mx-pd free), aujourd'hui marqué, l'absence ou la Verfügbarkeit du Profil quand l'app la
     // connaît (k.verf, état « state:verf »). Au bureau, le résumé tient la colonne de droite. Rien d'inventé.
     const verfMa = (k.verf && me && k.verf[me.id]) || {};
-    const kurz = <LeerKw.Provider value={kwNr}><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></LeerKw.Provider>;
+    const ungewiss = freiUngewiss(wochenDa, week.monday), kurz = fehlt || ungewiss ? planWeg : <LeerKw.Provider value={kwNr}><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></LeerKw.Provider>;
     return (
       <div data-anker="ma-plan"><div className="mx-page mx-q-plan mx-q-leerwoche">
         <div className="mx-col">
@@ -203,7 +203,7 @@ export function Plan({ k }) {
               return (
                 <div key={d} className="mx-pd free">
                   <span className={"mx-pd-d" + (iso === heuteIso ? " td" : "")}><small>{tt(DAYS_S[d])}</small><b>{dd ? p2(dd.getDate()) : "–"}</b></span>
-                  <div className="mx-pd-c"><div className="mx-pd-free">{a ? tt(a) : tt("frei")}{!a && v && <span className={"mx-q-vtag " + v[1]}>{v[0]} {tt(v[2])}</span>}</div></div>
+                  <div className="mx-pd-c"><div className="mx-pd-free">{a ? tt(a) : ungewiss ? "–" : tt("frei")}{!a && v && <span className={"mx-q-vtag " + v[1]}>{v[0]} {tt(v[2])}</span>}</div></div>
                 </div>
               );
             })}
@@ -227,7 +227,7 @@ export function Plan({ k }) {
     <div data-anker="ma-plan">
       <div className="mx-page mx-q-plan">
         <div className="mx-col">
-        {kopf}<EntzogeneSchichten week={week} conf2={best.conf2} name={name} maId={me && me.id} />
+        {kopf}{fehlt}<EntzogeneSchichten week={week} conf2={best.conf2} name={name} maId={me && me.id} />
         {faellig > 0 && (
           <div className="mx-wk-b">
             {INFO}
@@ -438,7 +438,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
               {vorbei && e.wirk.zaehlt && (istRec || bst.st !== "entzogen") && (   /* HF 20.11 (M3 rv3q) : ligne « verlassen » (AN) sans Ist saisi → pas de « Ist-Zeit fehlt » ; un Ist déjà saisi garde sa pastille */
                 <>
                   <span className={`mx-pc ${istRec ? (istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o") : "o"}`}>
-                    {istRec ? (istRec.st === "ok" ? "✓ " + tt("Ist bestätigt") : istRec.st === "abgelehnt" ? tt("Ist abgelehnt") : tt("Ist wird geprüft")) : tt("Ist-Zeit fehlt")}
+                    {istRec ? (istRec.st === "ok" ? "✓ " + tt("Ist bestätigt") : istRec.st === "abgelehnt" ? tt("Ist abgelehnt") : <WartetAufNetz schluessel="state:ist" id={e.id} klasse="">{tt("Ist wird geprüft")}</WartetAufNetz>) : tt("Ist-Zeit fehlt")}
                   </span>
                 </>
               )}
@@ -700,7 +700,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
                   const st2 = a2 && (typeof a2 === "object" ? a2.st : a2);
                   return (
                     <div key={k2.id} className="mx-sd-r">
-                      <span><small>{funktionAnzeige(k2.funktion, k2.zweitfunktion)}</small><b>{k2.name}</b></span>
+                      <span><small>{funktionAnzeige(k2.funktion, k2.zweitfunktion)}</small><b>{k2.name}</b><WartetAufNetz schluessel="state:anwesen" id={k2.id} klasse="mx-hint2" /></span>
                       <span className="mx-pres">
                         {[["anwesend", <Emo z="🟢" />], ["abwesend", <Emo z="🔴" />]].map(([s, z]) => (
                           <button key={s} aria-pressed={st2 === s} disabled={nurLesen} title={lesenGrund(nurLesen)}
@@ -719,7 +719,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             <h4>{UHR}{tt("Nach der Schicht")}</h4>
             <div className="mx-sd-r">
               <span><small>{tt("Ist-Zeit")}</small><b>{istRec ? `${istRec.von} – ${istRec.bis}` : tt("noch nicht erfasst")}</b></span>
-              {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : tt("wird geprüft")}</span> : null}
+              {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : <WartetAufNetz schluessel="state:ist" id={e.id} klasse="">{tt("wird geprüft")}</WartetAufNetz>}</span> : null}
               {istLage && istLage.geprueft ? <span className="mx-pc o" data-anker="ma-ist-geprueft">{tt(istLage.lesen || MA_IST_GEPRUEFT_LESEN)}</span> : <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>}
             </div>{ablehnGrund(istRec) ? <div className="mx-sd-r" data-anker="ma-ist-abgelehnt-grund"><span><small>{tt("Grund")}</small><b>{ablehnGrund(istRec)}</b></span></div> : null}{istLage && istLage.korrektur ? <div className="mx-sd-r" data-anker="ma-ist-lohn-korrigiert"><span><small>{tt(istLage.korrektur.label)}</small><b>{tt(istLage.korrektur.text)}</b></span></div> : null}
             {istAuf && !(istLage && istLage.geprueft) && (
@@ -757,7 +757,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             <summary><h4>{WERKZEUG}{tt("PSA & Sicherheit")}{" "}<small>{psa.length} {tt("Punkte")}</small></h4></summary>
             <ul className="mx-psa-l" ref={psaRef}>{psa.map((x, i) => <li key={i}>{OK}{tt(x)}</li>)}</ul>
             <button className="mx-chk pri" aria-pressed={!!psaq[e.id]} disabled={nurLesen} title={lesenGrund(nurLesen)} data-anker="mitarbeiter-psa" data-id={e.id}
-              onClick={() => setPsaq({ ...psaq, [e.id]: psaq[e.id] ? undefined : { ts: new Date().toISOString(), name } })}><i />{tt("PSA vollständig — hiermit bestätigt")}</button>
+              onClick={() => setPsaq({ ...psaq, [e.id]: psaq[e.id] ? undefined : { ts: new Date().toISOString(), name } })}><i>{OK}</i>{tt("PSA vollständig — hiermit bestätigt")}</button>
             <div className="mx-safe">{safe.map((x, i) => <div key={i}>{tt(x)}</div>)}</div>
           </details>
         )}

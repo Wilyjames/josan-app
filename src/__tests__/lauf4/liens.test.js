@@ -98,7 +98,7 @@ beforeAll(async () => {
   registre = existsSync(ZIEL) ? registreLesen(ZIEL) : null;
   plan = registre ? planBerechnen(RACINE, registre) : null;
   planGeschrieben = existsSync(PLAN) ? JSON.parse(readFileSync(PLAN, "utf8")) : null;
-}, 600000);
+}, 1800000);   // 23.12 : deux relevés entiers de 9641 liens, plusieurs minutes chacun sur une machine chargée
 
 describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("① le relevé est déterministe : deux courses, le même résultat", () => {

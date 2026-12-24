@@ -3,7 +3,7 @@
 // Importer App.jsx prouve aussi que le cycle App.jsx ↔ StammdatenSchirm.jsx s'évalue sans lire un nom trop tôt.
 // Limite déclarée : rendu serveur (pas d'useEffect, pas de clic) — E1 couvre le reste, le texte étant identique.
 // T36_FIXTURE=schreiben réécrit les HTML attendus — à ne faire QUE sur la base, jamais après le déplacement.
-import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { gelesen2Html } from "./_c4-gelesen-1224-html.js"; import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
@@ -83,7 +83,7 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
 
   for (const [name, props] of FAELLE) {
     it(`${name} : le HTML est celui de la base`, async () => {
-      const html = ohneWer(a2StammHtml(designStamm5Html(await rendern(props))));   // design-stamm-5 : les 3 champs Kraftstoff (ZahlFeld) ramenés à leur balise d'avant, le reste octet pour octet (t36/_design-stamm-5.js)
+      const html = ohneWer(a2StammHtml(designStamm5Html(gelesen2Html(await rendern(props), { master: props.drole === "master", leer: name === "master-leer" }))));   // design-stamm-5 : les 3 champs Kraftstoff (ZahlFeld) ramenés à leur balise d'avant, le reste octet pour octet (t36/_design-stamm-5.js)
       // A8 (train 41, L-REFUS-10 H3, décision M4 14.11) : « Führerscheine pflegen » a pour standard master + fuhrpark + chefin (rechteKatalog.js:105) ; la vue master le dit.
       // GF-11 (train 41, 433297) : « Reparatur freigeben » est au catalogue du client ; la vue master le montre.
       // P94 et P48 (train 42) : « Sakra: Leistungsnachweis … ändern » (433490) et « Kürzung des Urlaubsanspruchs entscheiden » (433310) sont au catalogue du client.
@@ -99,7 +99,9 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
         ['<div class="sec-sub">Das Stundenkonto folgt dem Vertrag', '<div class="sec-sub">Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag'],
         ["nur ein abgelaufener Nachweis mit eingeschalteter Sperre sperrt.", "nur ein abgelaufener Nachweis sperrt."],   // A3 (23.12), ordre du Chef : ohne Sperre kein Blockieren
         ["Nur bei abgelaufenem Nachweis mit eingeschalteter Sperre (Standard)", "Nur bei abgelaufenem Nachweis (Standard)"],
-      ].reduce((h, [neu, alt]) => h.replace(neu, alt), html);
+      ].reduce((h, [neu, alt]) => h.replace(neu, alt), html)
+        // 24.12 (A6) : Stundenlöhne au téléphone, chaque champ porte son nom ; dans ces trois tableaux seulement, l'étiquette et la classe d'une case vide.
+        .replace(/<div class="table-scroll tarif-matrix">[\s\S]*?<\/table>/g, (tab) => tab.replace(/ data-lbl="[^"]*"/g, "").replace(/ tm-leer"/g, '"'));
       if (sha(hier) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté
       expect(hier.length).toBe(soll.laenge);
       expect(sha(hier)).toBe(soll.sha);

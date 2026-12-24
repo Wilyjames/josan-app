@@ -12,7 +12,7 @@
 //  déjà référencés par la pièce (getFile), du Wochenplan (`data`) et des
 //  Kraftstoff-Anfragen que « Fahrten je Fahrzeug » lit déjà.
 // ============================================================
-import { useMemo, useState } from "react"; import { fzI, fzS, fzSec } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { fzI, fzS, fzSec } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
 import { useQuery } from "@tanstack/react-query";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js";
 import { berlinTag, heuteIso } from "../../../lib/dates.js";
@@ -45,7 +45,7 @@ export function UebergabeKarteAkte({ f, fp, maName, onAkte }) {
     <div className="fz-akte-karte" data-anker="fp.akte-karte" data-id={f.id}>
       <div className="fz-akte-letzte">
         {letzte ? <><b>{artIkon(letzte)} {tt(artWort(letzte))}</b> · {letzte.maName || "—"} · {zeitText(letzte.wann)}{Number.isFinite(+letzte.km) ? ` · ${letzte.km} km` : ""}{letzte.tank ? ` · ${tt("Tank")} ${letzte.tank}` : ""}</>
-          : <span className="fz-akte-leer">{tt("Noch kein Übergabe-Protokoll")}</span>}
+          : <span className="fz-akte-leer">{tt(leerSatz("Noch kein Übergabe-Protokoll", QUELLE.fuhrpark))}</span>}
       </div>
       {abw && <div className="kf-abl kf-hinweis" data-anker="fp.akte-abweichung" data-art={abw.art}>{fzI("⚠")}{tt(abw.text)}</div>}
       <Knopf className="btn-ghost sm" data-anker="fp.akte-verlauf" data-id={f.id} onClick={() => onAkte(f)}>{fzI("🗂")}{tt("Verlauf")} ({anzahl})</Knopf>
@@ -97,7 +97,7 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
         <tbody>{halter.map((h) => <tr key={(h.vonId || "") + (h.bisId || "")}><td className="b" data-l={tt("Mitarbeiter")}>{h.maName || "—"}{h.hinweis === "ohne_uebernahme" && <span className="kf-chip orange"> {tt("ohne Übernahme")}</span>}</td>
           <td data-l={tt("Von")}>{h.von ? zeitText(h.von) : "—"}</td><td data-l={tt("Bis")}>{h.bis ? zeitText(h.bis) : <span className="kf-chip blau">{tt("hat das Fahrzeug")}</span>}</td>
           <td data-l={tt("Dauer")}>{dauerText(h.dauerMs)}</td><td className="r mono" data-l="km">{h.kmVon ?? "—"} → {h.kmBis ?? "…"}</td></tr>)}</tbody></table></div>
-        : <p className="hint">{tt("Noch keine Übergabe per Protokoll.")}</p>}
+        : <p className="hint">{tt(leerSatz("Noch keine Übergabe per Protokoll.", QUELLE.fuhrpark))}</p>}
 
       {plan.length > 0 && <><h4 className="fz-akte-h">{tt("Wochenplan und Tank gegen Protokoll")}</h4>
         <ul className="fz-akte-plan" data-anker="fp.akte-plan">{plan.map((x, i) => <li key={x.tag + x.geplant + x.quelle + i} data-quelle={x.quelle}><b>{x.tag.split("-").reverse().join(".")}</b> · {tt(x.quelle === "anfrage" ? "Tank-Anfrage von" : "geplant")} {x.geplant || "—"} · {x.art === "anderer" ? <span className="kf-chip orange">{tt("Fahrzeug bei")} {x.gehalten.join(", ")}</span> : <span className="kf-chip rot">{tt("ohne Übergabe-Protokoll")}</span>}{x.baustelle ? ` · ${x.baustelle}` : ""}</li>)}</ul></>}
@@ -114,7 +114,7 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
             <span className="fz-akte-text">{x.text}</span>
             {(x.typ === "protokoll" || x.typ === "papier") && <Knopf className="linkbtn fz-akte-k" data-anker="fp.akte-oeffnen" onClick={() => oeffne(x)}>{tt("Öffnen")}</Knopf>}
           </li>))}
-        {!liste.length && <li className="hint">{tt("Keine Einträge")}</li>}
+        {!liste.length && <li className="hint">{tt(leerSatz("Keine Einträge", QUELLE.fuhrpark))}</li>}
       </ol>
       </>}
       {offen && offen.typ === "protokoll" && <ProtokollAnsicht p={offen.ref} fahrzeug={f} toast={toast} onClose={() => setOffen(null)} />}
@@ -140,7 +140,7 @@ export function AkteUnterkunftKachel({ f, fp, maName = (id) => id, heute = null 
   return (
     <div className="fz-akte-kachel" data-anker="fp.akte-unterkunft" data-id={f.id}>
       <span>{tt("Unterkunft des Fahrers")}</span>
-      <b>{!halter ? tt("kein Fahrer") : !gelesen ? tt("nicht gemessen") : uk ? uk.haus : tt("keine Unterkunft")}</b>
+      <b>{!halter ? tt("kein Fahrer") : !gelesen ? tt("nicht gemessen") : uk ? uk.haus : tt(leerSatz("keine Unterkunft", QUELLE.fuhrpark))}</b>
       {halter && uk && <small>{halter.name || "—"} · {datumDe(uk.von)} → {uk.bis ? datumDe(uk.bis) : tt("offen")}</small>}
     </div>
   );
@@ -171,7 +171,7 @@ export function AkteJournal({ f, maName = (id) => id }) {
             <span className="fz-akte-text">{[s2(e.akteur), vor || nach ? `${vor || "—"} → ${nach || "—"}` : null, e.grund ? `${tt("Grund")}: ${ohneBetrag(e.grund)}` : null].filter(Boolean).join(" · ")}</span>
           </li>);
       })}
-      {q.isSuccess && !liste.length && !(alle && alle.unvollstaendig && dossierAuditAn()) && <li className="hint">{tt("Keine Einträge")}</li>}
+      {q.isSuccess && !liste.length && !(alle && alle.unvollstaendig && dossierAuditAn()) && <li className="hint">{tt(leerSatz("Keine Einträge", QUELLE.fuhrpark))}</li>}
       {q.isPending && <li className="hint">{tt("Lädt …")}</li>}
     </ol>
   </>);
@@ -208,7 +208,7 @@ export function Fahrtenbuch({ fp, maName = (id) => id, onAkte, Eingabe }) {
         {abweichungen.length > 0 && <div className="fz-akte-alarme" data-anker="fp.fahrtenbuch-abweichungen">
           <b>{fzI("⚠")}{tt("Fahrer laut Fuhrpark ≠ letztes Protokoll")} ({abweichungen.length})</b>
           {abweichungen.slice(0, 8).map(({ f, a }) => <div key={f.id} className="kf-abl kf-hinweis"><Knopf className="linkbtn" onClick={() => onAkte(f)}>{f.kennzeichen}</Knopf> — {tt(a.text)}</div>)}
-          {abweichungen.length > 8 && <div className="hint">+ {abweichungen.length - 8}</div>}
+          {abweichungen.length > 8 && <div className="hint">+ {abweichungen.length - 8} {tt("weitere")}</div>}
         </div>}
         <div className="fz-fb-filter">
           <label>{tt("Fahrzeug")}<F className="inp" value={fz} placeholder={tt("Kennzeichen")} onChange={(e) => setFz(e.target.value)} /></label>
@@ -227,7 +227,7 @@ export function Fahrtenbuch({ fp, maName = (id) => id, onAkte, Eingabe }) {
               <td data-l={tt("Dauer")}>{dauerText(h.dauerMs)}</td>
               <td className="r mono" data-l="km">{h.kmVon ?? "—"} → {h.kmBis ?? "…"}</td>
             </tr>); })}
-            {!zeilen.length && <tr><td colSpan={6} className="hint">{tt("Keine Einträge für diese Filter")}</td></tr>}
+            {!zeilen.length && <tr><td colSpan={6} className="hint">{tt(leerSatz("Keine Einträge für diese Filter", QUELLE.fuhrpark))}</td></tr>}
           </tbody></table></div>
         {zeilen.length > 300 && <p className="hint">{tt("Nur die 300 neuesten Zeilen — Filter eingrenzen.")}</p>}
       </div>

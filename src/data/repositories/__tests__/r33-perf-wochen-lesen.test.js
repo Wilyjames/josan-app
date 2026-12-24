@@ -15,6 +15,7 @@ const faux = vi.hoisted(() => ({ aufrufe: [], tabellen: {}, gruppeFehlt: false }
 vi.mock("../../../supabase.js", () => ({
   supabase: {
     rpc: async (nom, args) => {
+      if (nom === "plan_da") { faux.planDa = (faux.planDa || 0) + 1; return { data: true, error: null }; }   // 24.12 (MA-1) : une question à part, seulement après une semaine vide ; elle ne compte pas parmi les lectures du plan
       faux.aufrufe.push({ nom, args });
       const eine = (tag) => (faux.tabellen[tag] === "kein_recht" ? { woche: null, gelesen: null, version: null, grund: "kein_recht" }
         : faux.tabellen[tag] ? { woche: faux.tabellen[tag], gelesen: { struktur: "s-" + tag }, version: 2 } : { woche: null, gelesen: null, version: null });
@@ -76,6 +77,7 @@ async function frisch() {
 async function einzelnLesen(pl, tags) {
   const aus = [];
   for (const t of tags) aus.push(await pl.planungRepository.readWeek(t).catch(() => null));
+  await new Promise((r) => setTimeout(r, 50));   // la question plan_da de la semaine vide finit avant la suite (imports simulés concurrents, voir ③)
   return aus;
 }
 

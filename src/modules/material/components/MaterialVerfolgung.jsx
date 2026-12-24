@@ -8,7 +8,7 @@
 //    · Artikel     — grille QR, Ausgeben / Zurücknehmen, étiquettes.
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
-import { stammFehlt } from "../../../lib/quellenGelesen1223.js"; import { nichtAllesGeladen, oderLuecke } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { stammFehlt } from "../../../lib/quellenGelesen1223.js"; import { nichtAllesGeladen, oderLuecke, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
 import { tt } from "../../../i18n.js"; import MaterialZwillingPanel from "../../zwillingRegler/verhalten/MaterialZwilling.jsx"; /* Z1 F5b (13.12) : Rückgaben am Baustellenende, clé zwilling:modul_verhalten_1213 (AUS : rien) */ import { uebergabeWort } from "../ausgabeArtWort.js"; import { keinFalscherNullAn } from "../../../lib/keinFalscherNull.js"; import NichtGelesenZustand from "../../../components/NichtGelesenZustand.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // HOTFIX ausgabe-art (Inhaber 13.11.) : Persönlich / Abgelegt + Ort im Verlauf
 import { frage } from "../../../lib/frage.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
@@ -889,7 +889,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       : r.status === "defekt" || r.status === "abgelehnt" || r.status === "storniert" || r.status === "Ausgabe fehlgeschlagen" ? "rot"
                       : "orange")}>{tt(r.status)}</span></td>
                   </tr>))}
-                {!echtzeit.length && <tr><td colSpan={8} className="fns mat-leer">{tt("Kein Material erfasst.")}</td></tr>}
+                {!echtzeit.length && <tr><td colSpan={8} className="fns mat-leer">{tt(leerSatz("Kein Material erfasst.", QUELLE.material))}</td></tr>}
               </tbody></table>
             </div>
             {echtzeitZeilen.length > echtzeitBis && <button type="button" className="btn-ghost sm no-print" data-anker="material.echtzeit.mehr" onClick={() => setEchtzeitBis((n) => n + ECHTZEIT_SCHRITT * 2)}>
@@ -1148,7 +1148,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             <span className="sec-t">{tt("RÜCKGABEN PRÜFEN")} ({offenePruefungen.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Foto und Menge prüfen. Erst mit „Freigeben“ wird die Rückgabe gebucht und der Bestand überall aktualisiert.")}</div>
-            {!offenePruefungen.length ? <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Rückgabe wartet auf Prüfung.")}</span></div>
+            {!offenePruefungen.length ? <div className={nichtAllesGeladen(QUELLE.material) ? "hint" : "okrow"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.material) ? null : "✓ "}<span>{tt(leerSatz("Keine Rückgabe wartet auf Prüfung.", QUELLE.material))}</span></div>
               : <div className="mat-pruef-grid" style={{ marginTop: 10 }}>{offenePruefungen.map((r) => {
                 const a = artById.get(r.artikelId);
                 return <article className="kf-item orange" key={r.id}>
@@ -1216,7 +1216,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                     <div className="kf-item-h"><b className="kf-item-t">📦 {(a && a.name) || r.artikelId}</b>
                       <span className="grow" />
                       <span className={"kf-chip " + (frei ? "gruen" : "rot")}>
-                        {frei ? tt("freigegeben") : tt("abgelehnt")}</span></div>
+                        {frei ? tt("freigegeben") : tt("abgelehnt")}</span><WartetAufNetz schluessel="state:material" liste="rueckgaben" id={r.id} klasse="kf-chip orange" wort="noch nicht beim Server" /></div>
                     <div className="kf-item-z"><span><b>{r.menge}</b> {(a && a.einheit) || tt("Stück")}</span>
                       <span>👤 {r.maName}</span><span>🚧 {r.baustelle}</span>
                       <span>✅ {r.pruefer || tt("—")}</span>
@@ -1244,7 +1244,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="sec-b">
             <div className="hint">{tt("Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.")}</div>
             {!bericht.length
-              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📋</span>{tt("Noch keine Materialbewegungen erfasst.")}</div></LeerOderFehlerSchalter>
+              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📋</span>{tt(leerSatz("Noch keine Materialbewegungen erfasst.", QUELLE.material))}</div></LeerOderFehlerSchalter>
               : <div className="kf-liste" style={{ marginTop: 10 }}>
                   {bericht.map((g) => (
                     <div key={g.baustelle} className={"kf-item " + (g.offen > 0 ? "orange" : "gruen")}>
@@ -1291,7 +1291,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               <button className="btn-mini red" data-anker="chefin-material-admin" onClick={journalLeeren}>{tt("Material-Dashboard zurücksetzen")}</button></div>
               <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div></div>}
             {!journal.length
-              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">🕓</span>{tt("Noch keine Bewegungen erfasst.")}</div></LeerOderFehlerSchalter>
+              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">🕓</span>{tt(leerSatz("Noch keine Bewegungen erfasst.", QUELLE.material))}</div></LeerOderFehlerSchalter>
               : <div className="table-scroll tbl-karten mv-journal-wrap" data-anker="material.journal.liste"><table className="tbl mv-journal">
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
                     <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th><th/></tr></thead>
@@ -1646,7 +1646,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 (bord tireté, icône, respiration), pas une phrase perdue au
                 milieu du blanc. Le mot est celui d'avant, à la lettre. */}
             {!liste.length
-              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📦</span>{tt("Noch keine Artikel im Bestand — im Tab „Bestand & Radar“ anlegen.")}</div></LeerOderFehlerSchalter>
+              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📦</span>{tt(leerSatz("Noch keine Artikel im Bestand — im Tab „Bestand & Radar“ anlegen.", QUELLE.material))}</div></LeerOderFehlerSchalter>
               : <div className="mat-qr-grid">
                   {liste.map(({ a, st, code }) => (
                     <div key={a.id} className="kf-item mat-qr-karte">

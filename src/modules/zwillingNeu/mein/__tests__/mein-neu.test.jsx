@@ -18,7 +18,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   it("zeigt die ganze gemeinsame Liste in ihrem Rahmen, die vorderen fünf zuerst, ein Hauptknopf (Chef, 23.12., 22:31)", () => {
     const h = bild(), alle = [...LISTE.vorn, ...LISTE.karten.filter((k) => !LISTE.vorn.some((v) => v.id === k.id))];
     expect([...h.matchAll(/data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual([...alle.filter((e) => e.meins !== false), ...alle.filter((e) => e.meins === false)].map((e) => e.id));
-    expect(h).toMatch(/class="zn-rolle" role="region" tabindex="0"/i); expect(h).toContain(`<b>${LISTE.eintraege.length}</b> offen`);
+    expect(h).toMatch(/class="zn-rolle" role="region" tabindex="0"/i); expect(h).toContain(`<b>${LISTE.zeilen.length}</b> Zeilen · <b>${LISTE.faelleOffen}</b> Fälle`);
     expect(LISTE.vorn.length).toBeLessThanOrEqual(5); expect(zahl(h, /data-art="haupt"/g)).toBe(1);
   });
   it("Reihenfolge: jetzt, getan, danach, dann die Vorschläge", () => {
@@ -33,7 +33,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("ein Thema, das niemand gemessen hat, steht unter « Nach Thema » als nicht gelesen, ohne Zahl und ohne Knopf", () => {
     const h = bild({ liste: { ...LISTE, themenOffen: [{ regel: "rechnung_fehlt", thema: "Fehlende Rechnungen" }] } });
-    expect(h).toContain('data-thema="rechnung_fehlt" data-ungelesen=""><b>–</b><span>Fehlende Rechnungen<small>nicht gelesen</small></span></li>'); expect(bild()).not.toContain("data-ungelesen=\"\"><b>");
+    expect(h).toContain('data-thema="rechnung_fehlt" data-ungelesen=""><b>–</b><span>Fehlende Rechnungen<small>nicht gelesen</small></span></li>'); expect(bild({ liste: { ...LISTE, themenOffen: [] } })).not.toContain("data-ungelesen=\"\"><b>");
   });
   it("sagt, dass die Aufträge die des ganzen Büros sind, und dass 200 nicht alle sind", () => {
     expect(bild()).toContain("im ganzen Büro"); expect(bild()).not.toContain("für dich getan");
@@ -58,7 +58,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("oben steht dieselbe Zahl wie in der Lage; « Alle zeigen » kommt erst nach achtzig Karten und nennt ihre Zahl", () => {
     const l = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] }, h = bild({ liste: l });
-    expect(h).toContain(`<b>${l.eintraege.length}</b> offen`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain("Alle zeigen");
+    expect(h).toContain(`<b>${l.zeilen.length}</b> Zeilen · <b>${l.faelleOffen}</b> Fälle`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain("Alle zeigen");
     const viele = Array.from({ length: 95 }, (_, i) => ({ ...LISTE.vorn[0], id: `k${i}` })), v = bild({ liste: { ...LISTE, karten: viele, eintraege: viele, vorn: viele.slice(0, 5), andere: [], laedt: [] } });
     expect(zahl(v, /data-eintrag="k/g)).toBe(80); expect(v).toContain("Alle zeigen (95)");
   });
@@ -96,11 +96,11 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("Neues wird gezählt, nicht dazwischengeschoben; erster Lauf: « werden geladen », nicht « 0 von 7 »; « Alle zeigen » zeigt die Karten", () => {
     const h = bild({ liste: { ...LISTE, neue: 3, neueZeigen: nichts } }); expect(h).toContain('data-geste="zn-neue"'); expect(h).toContain("3 neue anzeigen"); expect(h.indexOf("zn-neue")).toBeGreaterThan(h.lastIndexOf("data-eintrag=")); expect(bild()).not.toContain("zn-neue");
-    const v = bild({ liste: { ...LISTE, vorn: [], vorlaeufig: true, neue: 2 } }); expect(zahl(v, /data-eintrag=/g)).toBe(LISTE.karten.length); expect(v).toContain("wird gelesen …"); expect(v).not.toMatch(/0 von|Alle zeigen|Gerade liegt nichts|<b>\d+<\/b> offen/);   // Prod, 23.12., 23:31: 14 Sekunden ohne eine Zeile ; was gelesen ist, steht sofort da, nur die Zahl wartet
+    const v = bild({ liste: { ...LISTE, vorn: [], vorlaeufig: true, neue: 2 } }); expect(zahl(v, /data-eintrag=/g)).toBe(LISTE.karten.length); expect(v).toContain("wird gelesen …"); expect(v).not.toMatch(/0 von|Alle zeigen|Gerade liegt nichts|<b>\d+<\/b> (offen|Zeile)/);   // Prod, 23.12., 23:31: 14 Sekunden ohne eine Zeile ; was gelesen ist, steht sofort da, nur die Zahl wartet
     const F = { ...LISTE.eintraege[0], id: "fremd", ids: ["fremd"], meins: false }, w = bild({ liste: { ...LISTE, eintraege: [F], karten: [F], vorn: [F], vorlaeufig: true } });   // K11: der Platz des Eigenen steht oben, « nichts zugeteilt » wäre noch nicht wahr
     expect(w).toContain("Deine Fälle werden geladen"); expect(w).toContain("Das siehst du mit, zuständig sind andere"); expect(w).not.toContain("Dir selbst ist nichts zugeteilt"); expect(w.indexOf("Deine Fälle werden geladen")).toBeLessThan(w.indexOf("Das siehst du mit"));
     expect(bild({ liste: { ...LISTE, karten: [], vorn: [], vorlaeufig: false, laedt: [] } })).toMatch(/Deine Fälle werden geladen/);   // nie « 0 von 2 », auch ohne das Zeichen
-    const viele = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }] }, t = bild({ liste: { ...viele, laedt: ["Aufgaben"] } }); expect(t).toContain('data-eintrag="mehr"'); expect(t).not.toMatch(/\d+ von \d+|Alle zeigen|<b>\d+<\/b> offen/);   // kein Gesamt, solange etwas unterwegs ist
+    const viele = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }] }, t = bild({ liste: { ...viele, laedt: ["Aufgaben"] } }); expect(t).toContain('data-eintrag="mehr"'); expect(t).not.toMatch(/\d+ von \d+|Alle zeigen|<b>\d+<\/b> (offen|Zeile)/);   // kein Gesamt, solange etwas unterwegs ist
     expect(bild({ liste: { ...LISTE, eintraege: [], karten: [], vorn: [], vorlaeufig: false, nichtGelesen: [], laedt: [] } })).toContain("Gerade liegt nichts bei dir.");
     const k = [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }]; expect(bild({ liste: { ...LISTE, karten: k } })).toContain('data-eintrag="mehr"');
   });

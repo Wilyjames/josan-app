@@ -9,9 +9,9 @@
 //  PROBE = la simulation du jumeau dans le navigateur (entwurfAuswerten + simuliereEinstellung), SANS l'annoncer : rien n'est
 //  écrit. JA = ce que font les deux boutons de l'écran : l'annonce de la simulation, puis « Übernehmen » avec son id.
 // ============================================================
-import { steuerungRepository } from "../../tagesbericht/netzVorschlaege.js";
+import { steuerungRepository } from "../../tagesbericht/netzVorschlaege.js"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { istFehler } from "../../tagesbericht/repository.js";
-import { entwurfAuswerten, entwurfSchluessel, ergebnisKurz, steuerungFehler, GRUND_MIN, GRUND_MAX, STEUERUNG_TEXT } from "../../tagesbericht/netzSteuerung.js";
+import { entwurfAuswerten, entwurfSchluessel, ergebnisKurz, steuerungFehler, STEUERUNG_TEXT } from "../../tagesbericht/netzSteuerung.js";
 import { simuliereEinstellung } from "../../../lib/zwilling/reglerSimulation.js";
 import { darfRegeln, lokalNein, neinSatz } from "./rechte.js";
 
@@ -25,7 +25,7 @@ export function mitStand(kurz, verlauf) {
   return verlauf && typeof verlauf.stand === "string" ? { ...kurz, verlauf_stand: verlauf.stand, verlauf_tage: verlauf.tage ?? 28 } : kurz;
 }
 
-const grundOk = (g) => { const t = String(g || "").trim(); return t.length >= GRUND_MIN && t.length <= GRUND_MAX; };
+const grundOk = grundFrei;
 
 /** "" si le cycle peut partir ; sinon le refus (textes de l'écran). */
 export function pruefen({ entwurf, grund } = {}, verlauf = null) {
@@ -69,7 +69,7 @@ export async function ja(eingabe = {}, { profil, rechte, verlauf = null, probe: 
   if (istFehler(r)) return { ...r, schritt: "simulieren", text: steuerungFehler(r).text };
   const simulation = r && r.simulation_id ? r.simulation_id : null;
   let a;
-  try { a = await repo.anwenden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, grund: String(eingabe.grund).trim(), version, simulation }); }
+  try { a = await repo.anwenden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, grund: grundSatz(eingabe.grund), version, simulation }); }
   catch { a = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
   return istFehler(a) ? { ...a, schritt: "uebernehmen", text: steuerungFehler(a).text } : a;
 }

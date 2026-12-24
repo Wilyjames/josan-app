@@ -10,7 +10,7 @@ import { zeitDe, datumDe, mehrzahl, dauerDe } from "../motor/_form.js";
 import { laufModell } from "../motor/lauf.js";
 import { linkAdresse } from "../../../../../lib/navigation/adresse.js";
 import { spurenVon, jeTag, amTag, TAGE } from "./spuren.js";
-import { aufstiegModell, seitAenderung, stufenVerlauf, verlaufText, STUFE_WORT } from "./aufstieg.js";
+import { aufstiegModell, stufenVerlauf, verlaufText, STUFE_WORT } from "./aufstieg.js";
 import { wacheModell } from "./wache.js";
 import { geradeVon } from "./gerade.js";
 import { zahlenVon } from "./zahlen.js";
@@ -68,7 +68,7 @@ function stufeObjekt(x, regler) {
 const satzZahl = (z) => (!z ? null : [mehrzahl(z.getan, "Aktion", "Aktionen"), z.faelle < z.getan ? ` in ${mehrzahl(z.faelle, "Fall", "Fällen")}` : ""].join(""));
 /** @returns { lauf, tage, zahl, aufstieg, faelle, haus } ; `haus` = le modèle à dessiner (Ansicht1222). */
 export function autopilotModell(q = {}, { jetzt, ort, tag = null, gelesenAm = null } = {}) {
-  const { bereich, titel } = ort, S = spurenVon(q, { jetzt, bereich }), lauf = laufModell(q, { jetzt }), seit = seitAenderung(q, { jetzt }), A = aufstiegModell(q.autonomie, { bereich, seit });
+  const { bereich, titel } = ort, S = spurenVon(q, { jetzt, bereich }), lauf = laufModell(q, { jetzt }), A = aufstiegModell(q.autonomie, { bereich });
   const alle = S.spuren || [], LAEUFT = new Set(["offen", "wartet"]), hier = tag ? alle.filter((s) => LAEUFT.has(s.art) || amTag(s, tag)) : alle;
   const gruppen = new Map();
   for (const s of hier) { const r = raumVon(s); if (!r) continue; const k = `${r}|${s.von}|${s.ablauf}|${s.was}|${s.schritt || ""}|${s.art}|${s.art === "getan" ? "" : s.grund || ""}${s.art === "offen" ? `|${s.id}` : ""}`; const g = gruppen.get(k); if (g) g.l.push(s); else gruppen.set(k, { raum: r, l: [s] }); }
@@ -87,7 +87,6 @@ export function autopilotModell(q = {}, { jetzt, ort, tag = null, gelesenAm = nu
     bereich === "geld" ? "Geld: Die Stufen bleiben, wie sie sind. Belege gehen nur nach deiner Prüfung an Lexoffice." : null,
     S.lohn ? `${mehrzahl(S.lohn, "Schritt betrifft", "Schritte betreffen")} den Lohn. Sie werden hier nur gezählt.` : null,
     A.zahl && A.zahl.ungemessen ? `${mehrzahl(A.zahl.ungemessen, "Aktion hat", "Aktionen haben")} in ${TAGE} Tagen keinen gemessenen Verlauf: Ihre Stufe bleibt.` : null,
-    A.zahl && A.zahl.neu ? `${mehrzahl(A.zahl.neu, "Aktion wurde", "Aktionen wurden")} neu eingestellt: Ein anderer Vorschlag kommt erst nach neuen Messungen.` : null,
     S.gekuerzt ? "Von den Aufträgen sind nur die letzten 200 gelesen." : null,
   ].filter(Boolean);
   // un seul domaine montré et rien n'y attend : dire où les autres attendent, sinon « Kein Vorschlag offen » contredit la ville

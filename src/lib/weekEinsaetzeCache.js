@@ -14,15 +14,16 @@
 //  Garde supplémentaire : si quelqu'un remplace `week.blocks` ou change sa
 //  longueur en place, l'entrée est recalculée.
 // ============================================================
-import { weekEinsaetze } from "./woche.js";
+import { weekEinsaetze, NICHT_DURCHGEFUEHRT } from "./woche.js";
 import { einsatzWeltStand } from "./einsatzWelt.js"; import { ohnePauseSchichtAn } from "./ohnePauseSchicht.js";   // hotfix 13.11 : l'interrupteur lohn:ohne_pause_schicht change le net d'un poste marqué
 import { istEntwurf } from "./wocheEntwurf.js";
 
 const CACHE = new WeakMap();
 let TREFFER = 0, RECHNUNGEN = 0;
 
+// Z4 23.12 : « nicht durchgeführt » se reconnaît à l'objet lui-même (`e.wirk === NICHT_DURCHGEFUEHRT`, kettePremium/wahrheit.js) : la copie le garde, comme un appel frais.
 const kopie = (e) => (e && typeof e === "object"
-  ? { ...e, wirk: e.wirk && typeof e.wirk === "object" ? { ...e.wirk } : e.wirk }
+  ? { ...e, wirk: e.wirk && typeof e.wirk === "object" && e.wirk !== NICHT_DURCHGEFUEHRT ? { ...e.wirk } : e.wirk }
   : e);
 
 /** Même contrat que `weekEinsaetze(week)` — liste fraîche à chaque appel. */

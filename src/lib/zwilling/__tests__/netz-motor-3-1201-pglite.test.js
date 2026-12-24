@@ -128,7 +128,9 @@ async function gfSetzen(n) {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql"] });   // C1 (17.12) : 400100 (ADAPT-JUMEAU-2) réécrit EN PLACE (pg_get_functiondef) la borne « nr < 8 » de ausfuehren et ticken : hors de la règle « posé = le fichier », écartée du monde ; assertions inchangées
+  // P1 (24.12) : + quatre migrations qui greffent en place une ligne dans les corps que ce banc compare au fichier : le délai réglé (900000), la mémoire en
+  // cases (625000), le Stopp (206000), la garde du Planspiel (661000)
+  db = await weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", "20261221900000_planspiel_eingestellt_real.sql", "20261222125200_perf_netz_schutz_wort_1222.sql", "20261223625000_netz_schutz_memo_in_faechern_1223.sql", "20261223206000_zwilling_stopp_netz.sql", "20261223661000_planspiel_rechte_1223.sql"] });   // C1 (17.12) : 400100 (ADAPT-JUMEAU-2) réécrit EN PLACE (pg_get_functiondef) la borne « nr < 8 » de ausfuehren et ticken : hors de la règle « posé = le fichier », écartée du monde ; assertions inchangées
   await q(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
     as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$`);
   await heute(berlinHeute());
@@ -163,7 +165,10 @@ describe("NETZ · moteur, réserves M3 sur motor-2 (20261201001500, 001600)", ()
     const fns = await q(`select p.oid::regprocedure::text s, p.prosecdef d, p.proconfig c, has_function_privilege('anon', p.oid, 'execute') anon,
         has_function_privilege('authenticated', p.oid, 'execute') auth from pg_proc p join pg_namespace n on n.oid = p.pronamespace
        where n.nspname = 'public' and p.proname like 'netz\\_motor\\_%'`);
-    expect(fns.length).toBe(28);
+    // P1 (24.12) : 20261223141000 (« niemand ohne Person ») garde le corps d'avant de netz_motor_empfaenger sous un nom à part ; nommée ici, le compte de 28 reste
+    const DAZU = ["netz_motor_empfaenger_basis"];
+    expect(fns.filter((f) => DAZU.includes(f.s.split("(")[0])).length).toBe(1);
+    expect(fns.filter((f) => !DAZU.includes(f.s.split("(")[0])).length).toBe(28);
     const rpc = ["netz_motor_lesen()", "netz_motor_entscheiden(uuid,text)", "netz_motor_stufe_setzen(text,text,text,integer,text)", "netz_motor_einstellungen_setzen(jsonb,text,integer)"];
     for (const f of fns) {
       expect(f, f.s).toMatchObject({ d: true, c: ['search_path=""'], anon: false });

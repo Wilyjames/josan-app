@@ -335,5 +335,20 @@ export function maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, e
 // les types : tout calcul « exigé − présent » disait « fehlt » pour chacun, et le publiait pour tous les profils.
 /** Les types que le poste peut juger avec les pièces reçues. Avec le droit (ou hors session Dispo) : la liste même. */
 export const beurteilbareTypen = (typen) => (Array.isArray(typen) && medizinVerdeckt() ? typen.filter((t) => !serverTyp(t)) : typen);
+/** COORD4, 24.12.2026 (Wochenplan : 58 « Konflikte » au lieu de 8 pour sept profils) : « pas de réponse » n'est pas un conflit. Les motifs SÛRS d'un
+ *  refus ; ce qui n'a pas pu être vérifié n'entre dans aucun compte et se dit par UNE phrase (`nachweiseOffenText`). La porte, elle, reste fermée. */
+export const sichereGruende = (gruende) => (Array.isArray(gruende) ? gruende.filter((g) => g && !g.nichtMoeglich) : []);
+/** La réponse de la porte POUR L'AFFICHAGE d'une personne déjà au plan : sans motif sûr, rien à dire. Jamais pour décider. */
+export const nurSicher = (u) => { const alle = (u && u.gruende) || [], g = sichereGruende(alle); return g.length === alle.length ? u : { ...u, gruende: g, erlaubt: !g.length }; };
+/** `nichtPlanbar` réduit à ce qui est jugé : `{ liste, offen }`, offen = les personnes dont une réponse manque. */
+export function nurGeurteilt(liste) {
+  const l = Array.isArray(liste) ? liste : [], offen = l.filter((x) => (x.gruende || []).some((g) => g && g.nichtMoeglich)).length;
+  if (!offen) return { liste: l, offen: 0 };
+  return { offen, liste: l.map((x) => {
+    const g = sichereGruende(x.gruende); if (g.length === (x.gruende || []).length) return x; if (!g.length) return null;
+    const alle = g.some((y) => !(y.funktionen || []).length); return { ...x, gruende: g, alleFunktionen: alle, gesperrteFunktionen: alle ? [] : [...new Set(g.flatMap((y) => y.funktionen || []))] };
+  }).filter(Boolean) };
+}
+export const nachweiseOffenText = (lage = medizinLage()) => (lage === "gesperrt" ? "Pflichtnachweise: für dein Profil nicht lesbar" : lage === "laedt" ? "Pflichtnachweise: werden geprüft" : "Pflichtnachweise: nicht gelesen");
 /** `liste` : ce que rend `nichtPlanbar`. Une seule personne sans réponse (en route, refusée, tombée) : le nombre n'est pas mesuré → `undefined`, jamais « alle ». */
 export const nurBeantwortet = (liste) => (Array.isArray(liste) && liste.some((x) => x && (x.gruende || []).some((g) => g && g.nichtMoeglich)) ? undefined : liste);

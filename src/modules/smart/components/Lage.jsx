@@ -41,7 +41,7 @@ import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetze
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
-import Kompass from "../../../components/Kompass.jsx";
+import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
@@ -52,7 +52,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx"; import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
-import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { reiterFuer } from "../../../lib/entscheidungen.js"; import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { absageText } from "../absageHeute.js"; import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { reiterFuer } from "../../../lib/entscheidungen.js"; import { LUECKE_TEXT, leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { absageText } from "../absageHeute.js"; import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)
 import StundenKette from "../../zwillingRegler/components/StundenKette.jsx"; import { stundenKetteAn } from "../../zwillingRegler/stundenKette.js"; import { berlinTag } from "../../../lib/dates.js";   // Z1 étape 3 (13.12)
 import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn, regelkreisRuhig } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12) ; correctif 13.12 : « ruhig » seulement si la boucle est vraie
@@ -111,7 +111,7 @@ export function RadarKarte({ r, onGehZu }) {
       {!r.gelesen
         ? <p className="jd-leer" data-anker="lage.radar.stumm">{tt("Radar")}: {tt("nicht gemessen")}</p>
         : !r.gemessen
-          ? <p className="jd-leer" data-anker="lage.radar.leer">{tt("Radar")}: {tt("noch keine Audit-Probe")}</p>
+          ? <p className="jd-leer" data-anker="lage.radar.leer">{tt("Radar")}: {tt(leerSatz("noch keine Audit-Probe"))}</p>
           : <>
             <p data-anker="lage.radar.score">
               {tt("Radar")}: <b>{r.score} %</b>, <b>{r.luecken}</b> {tt(r.luecken === 1 ? "Lücke" : "Lücken")}
@@ -173,7 +173,7 @@ export function RelaisKarte({ r }) {
                   {" "}<span data-anker="lage.relais.antworten">{tt("Antworten in der Glocke")}</span>
                 </li>))}
             </ul>
-            : <p className="jd-leer" data-anker="lage.relais.leer">{tt("Keine Frage wartet auf dich.")}</p>}
+            : <p className="jd-leer" data-anker="lage.relais.leer">{tt(leerSatz("Keine Frage wartet auf dich."))}</p>}
           {r.meine.length ? <>
             <h3 className="lage-h">{tt("Deine Fragen")}</h3>
             <ul className="jd-liste lage-relais-liste">
@@ -213,7 +213,7 @@ function Heute({ h, onPlan, onGehZu }) {
           {tt("Tagesplan öffnen")}<StartIcon name="pfeil" groesse={16} /></button> : null}
       </div>
       {!h.plan ? (
-        heutePlanUngelesen(h) ? <PlanNichtGelesen /> : <p className="sx-leer" data-anker="start.heute.ohne-plan">{tt("Für diese Woche ist noch kein Plan angelegt.")}</p>
+        heutePlanUngelesen(h) ? <PlanNichtGelesen /> : <p className="sx-leer" data-anker="start.heute.ohne-plan">{tt(nichtAllesGeladen(QUELLE.plan) ? "Der Wochenplan ist gerade nicht geladen." : "Für diese Woche ist noch kein Plan angelegt.")}</p>
       ) : !h.schichten && !h.baustellen.length ? (
         <p className="sx-leer" data-anker="start.heute.leer">{tt(leerSatz("Heute ist niemand eingeplant."))}</p>
       ) : (<>
@@ -310,7 +310,7 @@ function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
         <h3 className="sx-h" id="sx-zuerst-t"><StartIcon name="sonne" />{tt(MORGEN_ABEND_TEXT.ZUERST)}</h3>
       </div>
       {!m.gelesen && !warnungen.length ? <p className="sx-leer" data-anker="lage.heute-zuerst.nicht-gelesen">{tt(m.laedt ? MORGEN_ABEND_TEXT.LAEDT : MORGEN_ABEND_TEXT.NICHT_GELESEN)}</p>
-        : !a && !warnungen.length ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(leerSatz(MORGEN_ABEND_TEXT.NICHTS))}</p>
+        : !a && !warnungen.length && zahlenUngewiss() ? <p className="sx-leer" data-anker="lage.heute-zuerst.luecke">{tt(LUECKE_TEXT)}</p> : !a && !warnungen.length ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(leerSatz(MORGEN_ABEND_TEXT.NICHTS))}</p>
           : <ul className="sx-tun">{a ? <li className="sx-tun-li" data-anker="lage.heute-zuerst.zeile" data-regel={a.regel}>
             {geh ? <button type="button" className="sx-tun-zeile" data-anker="lage.heute-zuerst.oeffnen" onClick={geh}>{inhalt}</button>
               : <div className="sx-tun-zeile">{inhalt}</div>}
@@ -394,7 +394,7 @@ export default function Lage({
   const k = l.kompass || null;
   // Die Aufgaben des Kompass, nach Regel gebündelt : « 3 × Einweisung fehlt ».
   const gruppen = startKacheln(k, 5);
-  const offen = k && k.gelesen ? k.aufgaben.length : null;
+  const offen = kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté
   const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) }) : null;
   const zeilen = Array.isArray(erledigen) ? erledigenEhrlich(erledigen) : [];
   const kw = startKw(zeit);
@@ -405,7 +405,7 @@ export default function Lage({
   //  AUS : la ligne d'hier (les portes du plan seules).
   const wahr = verteilungAn();
   const nPlan = zeilen.filter((z) => !z.fertig).length;
-  const nOffen = wahr ? nPlan + (k && k.gelesen ? k.aufgaben.length : 0) : nPlan;
+  const nOffen = wahr ? nPlan + (offen || 0) : nPlan;
   const ruhig = wahr ? nOffen === 0 && !!(k && k.gelesen) && !(Array.isArray(k.stumm) && k.stumm.length) && (!regelkreisAn() || regelkreisRuhig(drole, k, l.regelkreisLesen || null)) : null;
   const zuTun = nOffen > 0;
   const entwuerfe = handelnAn() && l.auftraege && l.auftraege.gelesen ? wartendeEntwuerfe(l.auftraege.liste) : null;   // G2
@@ -446,7 +446,7 @@ export default function Lage({
       <section className="start-aufgaben sx-karte sx-aufgaben" data-anker="start.aufgaben" aria-labelledby="sx-auf-t">
         <div className="sx-karte-kopf">
           <h3 className="sx-h start-aufgaben-kopf" id="sx-auf-t"><StartIcon name="liste" />{tt("Deine Aufgaben")}</h3>
-          {offen !== null ? <span className="sx-zaehler" data-anker="start.aufgaben.zahl">{zahlOderStrich(offen)}</span> : null}
+          {offen !== null ? <span className="sx-zaehler" data-anker="start.aufgaben.zahl">{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</span> : null}
         </div>
         {offen === null ? <p className="sx-leer" data-anker="lage.nicht-gelesen">{tt(k && k.laedt ? MORGEN_ABEND_TEXT.LAEDT : "Die Warteschlange wurde nicht gelesen.")}</p>
           : gruppen.length ? (
@@ -472,7 +472,7 @@ export default function Lage({
                   </li>);
               })}
             </ul>
-          ) : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt(leerSatz("Keine offenen Aufgaben."))}</p>}
+          ) : zahlenUngewiss() ? <p className="sx-leer" data-anker="start.aufgaben.luecke">{tt(LUECKE_TEXT)}</p> : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt(leerSatz("Keine offenen Aufgaben."))}</p>}
         {entwuerfe && entwuerfe.length ? <EntwuerfeWartend liste={entwuerfe} onGehZu={lageSichtErlaubt(drole, "assistent") ? onGehZu : null} /> : null}
         {/* AUD-D19-G1-014 (04.11.2026) : une règle dont la source s'est tue ne
             disparaît pas de l'accueil — elle se NOMME « nicht gemessen », hors
@@ -488,7 +488,7 @@ export default function Lage({
           onToggle={(e) => setAlleAuf(!!(e && e.currentTarget && e.currentTarget.open))}>
           <summary className="start-alle-knopf sx-alle-knopf" data-anker="start.alle.oeffnen">
             <span>{tt(alleAuf ? "Aufgaben einklappen" : "Alle Aufgaben")}</span>
-            {offen !== null ? <span className="sm-chip">{offen}</span> : null}
+            {offen !== null ? <span className="sm-chip">{zahlOderStrich(offen)}</span> : null}
           </summary>
           <div data-anker="lage.kompass">
             <Kompass kompass={l.kompass} titel="Kompass" onGehZu={onGehZu ? (v, a, anker) => onGehZu({ view: v, anker: (zwillingEinsAn() ? anker : a) || null, ...reiterZu(v, a && a.regel) }) : null}
@@ -533,7 +533,7 @@ export default function Lage({
             ? <ul className="jd-liste lage-liste">
               {saetze.map((s) => <JosanSatz key={s.id} s={s} onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />)}
             </ul>
-            : <p className="jd-leer" data-anker="lage.horizont.leer">{tt("Für diesen Horizont steht nichts an.")}</p>}
+            : <p className="jd-leer" data-anker="lage.horizont.leer">{tt(l.unvollstaendig ? LUECKE_TEXT : "Für diesen Horizont steht nichts an.")}</p>}
       </section>
 
       {/* Wortlaut 454 — LES DOSSIERS DE LA PERSONNE : trois piles, un geste
@@ -546,7 +546,7 @@ export default function Lage({
               {[["offen", "Offen"], ["aufgeschoben", "Aufgeschoben"], ["erledigt", "Erledigt"]].map(([k, w]) => (
                 <button key={k} type="button" className="lage-dossier-knopf" data-anker="lage.dossiers.oeffnen" data-stapel={k}
                   onClick={() => onDossiers(k)}>
-                  <span className="lage-dossier-zahl">{dossiers.zahlen[k]}</span>
+                  <span className="lage-dossier-zahl">{zahlOderStrich(dossiers.zahlen[k], ["state:dossiers"])}</span>
                   <span className="lage-dossier-wort">{tt(w)}</span>
                   {k === "offen" && dossiers.zahlen.loesungFestgestellt > 0
                     && <span className="sm-chip">{dossiers.zahlen.loesungFestgestellt} {tt("zu bestätigen")}</span>}

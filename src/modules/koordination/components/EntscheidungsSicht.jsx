@@ -39,6 +39,7 @@ import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { NICHT_GEMESSEN, regelVon } from "../../../lib/entscheidungen.js";
 import { zielMitAnker } from "../sichten.js";
+import { zeilenVon } from "../../../lib/entscheidungZeilen.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
 
 /** La pastille d'une sévérité — le MOT y est écrit : une couleur seule ne se
  *  lit ni en noir et blanc ni par qui ne distingue pas l'ambre. Les trois
@@ -174,6 +175,27 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
   );
 }
 
+/** S5 (24.12) : la même chose en beaucoup d'exemplaires — une ligne, et ses cas derrière un toucher, chacun entier. */
+function GruppenZeile({ z, profil, istErreichbar, onOeffnen, kompakt, ankerBasis }) {
+  const chip = SCHWERE_CHIP[z.schwere] || SCHWERE_CHIP.info, { view, anker } = zielMitAnker(z, profil), offen = !!(view && istErreichbar(view)), kann = offen && typeof onOeffnen === "function";
+  return (
+    <div className={`kf-item ${z.schwere}`} data-gruppe={z.id} data-regel={z.regel} data-entscheidung={z.faelle.map((e) => e.id).join(" ")} data-anker={ankerBasis ? `${ankerBasis}-gruppe` : undefined}>
+      <div className="kf-item-h">
+        <b className="kf-item-t"><span aria-hidden="true">{faktZeichen(z.ic)}</span> {zeilenTitel(z)}{z.monat ? null : <span className="d4-zahl" title={tt("Betroffene Fälle")}>{z.anzahl}</span>}</b>
+        <span className="grow" />
+        <span className={`kf-chip ${chip.klasse}`}>{tt(z.schwere === "info" ? "Zur Info" : chip.label)}</span>
+        <button type="button" className="btn-ghost sm no-print" disabled={!kann} data-anker={ankerBasis ? `${ankerBasis}-gruppe-oeffnen` : undefined}
+          title={!view ? tt("Diese Regel hat keinen Schirm — es gibt nichts zu öffnen.") : !offen ? tt("Dieser Schirm ist für dein Profil nicht freigegeben.") : tt("Den Schirm öffnen, auf dem dieser Fakt bearbeitet wird.")}
+          onClick={() => { if (kann) { zeileVorOeffnen(z); onOeffnen(view, z, anker); } }}>{tt(zeilenKnopf(z))}</button>
+      </div>
+      <div className="kf-item-g d4-objekte">{[zeilenStunden(z), rolleText(z.besitzer || (regelVon(regelFuerKarte(z)) || {}).besitzer)].filter(Boolean).join(" · ")}</div>
+      <FaelleBox anzahl={z.anzahl} wort={z.monat ? "Schichten zeigen" : "Fälle zeigen"} label={zeilenTitel(z)}>
+        {() => <div className="kf-liste esk-liste">{z.faelle.map((e) => <EntscheidungsZeile key={e.id} e={e} profil={profil} istErreichbar={istErreichbar} onOeffnen={onOeffnen} kompakt={kompakt} ankerBasis={ankerBasis} />)}</div>}
+      </FaelleBox>
+    </div>
+  );
+}
+
 // ------------------------------------------------------------
 //  LA LISTE.
 //
@@ -193,6 +215,7 @@ export default function EntscheidungsSicht({
   kompakt = false,
   leerText = "",
   zeigeStumm = true,
+  minuten = null,
 }) {
   if (!gelesen) {
     return (
@@ -203,6 +226,7 @@ export default function EntscheidungsSicht({
   }
 
   const stummListe = zeigeStumm ? (stumm || []) : [];
+  const zeilen = zeilenVon(fakten, minuten);   // S5 (24.12) : la même façon de compter que le Kompass
 
   return (
     <>
@@ -222,8 +246,9 @@ export default function EntscheidungsSicht({
         )
         : (
           <div className={listenKlasse} data-anker={ankerBasis ? `${ankerBasis}-liste` : undefined}>
-            {fakten.map((e) => (
-              <EntscheidungsZeile
+            {zeilen.map((e) => (e.gruppe
+              ? <GruppenZeile key={e.id} z={e} profil={profil} istErreichbar={istErreichbar} onOeffnen={onOeffnen} kompakt={kompakt} ankerBasis={ankerBasis} />
+              : <EntscheidungsZeile
                 key={e.id}
                 e={e}
                 profil={profil}

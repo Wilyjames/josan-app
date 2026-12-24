@@ -136,9 +136,9 @@ oder nicht anwendbar. Im Zweifel steht `·`.
 | `assistent` Josan (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
 | `konto` Mein Konto (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
 | `showroom` Showroom (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
-| `mein_zwilling` Mein Zwilling (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
+| `mein_zwilling` Mein Überblick (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
 | `tagesbericht` Mein Tagesbericht (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
-| `tagesberichte_team` Digitaler Zwilling (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
+| `tagesberichte_team` Leitwerk (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
 | `tagesbericht_stand` Tagesbericht · Stand (ohne Bande) | · | · | · | · | · | · | · | · | · | · | · | · | 0 |
 
 ## Summen

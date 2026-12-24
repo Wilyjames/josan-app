@@ -5,7 +5,7 @@
 //  Tag / Woche / Monat, chaque ligne montre l'Anfrage liée et son
 //  Tankbeleg (« chaque anfrage accepter doit avoir son tankbeleg »).
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";
@@ -185,7 +185,7 @@ export default function MitAutoRecap({ weeks, anfragen, startIso, onBeleg = null
             </div>
           ))}
         </div>
-      ) : <div className="hint">{tt("Keine Auto-Einsätze in diesem Zeitraum.")}</div>}
+      ) : <div className="hint">{tt(leerSatz("Keine Auto-Einsätze in diesem Zeitraum.", QUELLE.kraftstoff))}</div>}
       <div className="hint">{tt("Nur die Mitarbeiter mit Auto — nicht der ganze Plan. Jede freigegebene Anfrage braucht ihren Tankbeleg; fehlende Belege stehen rot markiert.")}</div>
       </div>
     </section>

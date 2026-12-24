@@ -10,7 +10,7 @@
 //  montre (défilement), se remplit, garde la preuve mesurée (beleg). Monté seulement sous la clé ET pour la Leitung : AUS, rien.
 //  Lecture à l'OUVERTURE seulement (jamais au rendu du Cockpit) ; « nicht gelesen » quand le verlauf manque, jamais « in Ordnung ».
 // ============================================================
-import { memo, startTransition, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { memo, startTransition, useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -18,7 +18,7 @@ import { steuerungRepository } from "../netzVorschlaege.js";
 import { reglageRepository } from "../rejeuReglageDienst.js";
 import { entwurfAbonnieren, entwurfAktuell, entwurfLeeren } from "../zwillingEntwurf.js";
 import { aenderungAus, rejeuPlanSchritte, rejeuHistorieSchritte, rejeuErgebnis, aenderungText, belegText, vergleichZeilen, lastZeilen, reglageFehler, reglageVersionZeilen,
-  grundVorschlag, REJEU_TEXT as R, FRIST_MAX, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js";
+  grundVorschlag, REJEU_TEXT as R, FRIST_MAX, GRUND_MAX } from "../rejeuReglage.js";
 import { werteVon, PALIER_NAMEN } from "../../../lib/zwilling/reglerSimulation.js";
 import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";
 import { zwillingSignalSchwelleAn, SCHWELLE_ART } from "../zwillingSignalSchwelle.js";   // lot S (M10 04.12)
@@ -133,7 +133,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   };
   const schluessel = JSON.stringify(roherEntwurf());
   const simAktuell = !!(sim && sim.schluessel === schluessel && sim.r && !sim.r.fehler);
-  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const grundOk = grundFrei(grund);
 
   const setze = (k) => (e) => { const v = e.target.value; setForm((f) => ({ ...f, [k]: v, ...(k === "art" || k === "ablaufId" ? { wert: "", ...(k === "ablaufId" ? { nr: "" } : {}) } : {}), ...(k === "nr" ? { wert: "" } : {}) })); setMeldung(null); };
   const palierSetzen = (p) => (e) => {
@@ -244,14 +244,14 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     try {
       if (a.eigen) {
         const av = versionen && Array.isArray(versionen.ablaeufe) ? (versionen.ablaeufe.find((x) => x.id === a.ablaufId) || {}).version : null;
-        res = await reglageRepo.anwenden({ entwurf: { art: a.art, ablauf_id: a.ablaufId, nr: a.nr, wert: a.wert, quelle: a.quelle }, grund: grund.trim(), ablaufVersion: av ?? null, ergebnis: r.ergebnis });
+        res = await reglageRepo.anwenden({ entwurf: { art: a.art, ablauf_id: a.ablaufId, nr: a.nr, wert: a.wert, quelle: a.quelle }, grund: grundSatz(grund), ablaufVersion: av ?? null, ergebnis: r.ergebnis });
       } else {
         const ein = r.steuerung;
         const version = verlauf && verlauf.einstellungen ? verlauf.einstellungen.version : null;
         const gemeldet = await steuerungRepo.simulationMelden({ werte: ein.p_werte, stufen: ein.p_stufen, version,
           ergebnis: { ...r.ergebnis, ...(typeof verlauf.stand === "string" ? { verlauf_stand: verlauf.stand, verlauf_tage: verlauf.tage ?? 28 } : {}) } });
         res = istFehler(gemeldet) ? gemeldet
-          : await steuerungRepo.anwenden({ werte: ein.p_werte, stufen: ein.p_stufen, grund: grund.trim(), version, simulation: gemeldet && gemeldet.simulation_id });
+          : await steuerungRepo.anwenden({ werte: ein.p_werte, stufen: ein.p_stufen, grund: grundSatz(grund), version, simulation: gemeldet && gemeldet.simulation_id });
       }
     } catch { res = { fehler: R.nicht_gespeichert, code: null }; }
     setLaeuft(false);

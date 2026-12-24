@@ -17,7 +17,7 @@ import { nachEffektSortieren } from "../conceptReste/effekt.js";
 import { planSchichten } from "../conceptReste/plan.js";
 import { stundenSumme } from "../etape5/impakt.js";
 import { materialVorschlaegeNachWirkung, EFFEKT_TAGE } from "../../material/vorschlagEffekt.js";
-import { berlinTagPlus } from "../../../lib/dates.js";
+import { berlinTagPlus } from "../../../lib/dates.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const norm = (v) => txt(v).toLowerCase().replace(/\s+/g, " ");
@@ -102,7 +102,7 @@ export function alleNachWirkung({ personal = null, material = null, fahrgemeinsc
 export function eintragWirkung(e) {
   if (e && e.modul === "netz" && e.stunden == null) return NETZ_GRUND[e.grund] || "Wirkung nicht gemessen";
   if (!e || e.stunden == null) return e && e.modul === "personal" ? "Stunden der Schicht unbekannt" : "Wirkung nicht gemessen";
-  if (e.modul !== "personal" && !e.schichten) return `Keine geplante Schicht in den nächsten ${EFFEKT_TAGE} Tagen`;
+  if (e.modul !== "personal" && !e.schichten) return leerSatz(`Keine geplante Schicht in den nächsten ${EFFEKT_TAGE} Tagen`, QUELLE.plan);
   const h = `${String(e.stunden).replace(".", ",")} Std.`;
   if (e.modul === "personal") return e.offen ? `${h} offen` : `${h} gedeckt`;
   return `Betrifft ${e.schichten} ${e.schichten === 1 ? "Schicht" : "Schichten"} · ${h}`;

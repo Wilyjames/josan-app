@@ -8,7 +8,7 @@
 //  bewertet » : une distance inconnue ne devient pas un petit nombre, et le
 //  confort n est pas note, on montre les faits qui le fondent.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { szenarienHinRueck } from "../szenarien.js";
@@ -67,14 +67,14 @@ function Richtung({ titel, ergebnis }) {
     <div data-anker="fg.szenarien-richtung">
       <div className="sec-t">{titel}</div>
       {!sz.length
-        ? <div className="hint">{tt("Noch keine Szenarien — niemand zu vergleichen.")}</div>
+        ? <div className="hint">{tt(leerSatz("Noch keine Szenarien — niemand zu vergleichen.", QUELLE.fahrgemeinschaft))}</div>
         : <div className="kf-liste ganz">
           {sz.map((s) => <SzenarioKarte key={s.id} s={s} empfohlen={ergebnis.empfohlen} />)}
         </div>}
       {ergebnis.empfehlungGrund === "distanz" &&
         <div className="hint">{tt("Keine Empfehlung: für mindestens eine Gruppe fehlt eine Distanz (Adressen prüfen).")}</div>}
       {ergebnis.empfehlungGrund === "keine_gruppe" &&
-        <div className="hint">{tt("Keine Gruppe gefunden — jeder fährt für sich.")}</div>}
+        <div className="hint">{tt(leerSatz("Keine Gruppe gefunden — jeder fährt für sich.", QUELLE.fahrgemeinschaft))}</div>}
       {sz.length === 1 &&
         <div className="hint">{tt("Alle Einstellungen führen zur gleichen Aufteilung — es gibt nichts zu vergleichen.")}</div>}
     </div>
