@@ -144,7 +144,7 @@ export function textAufbereiten(roh) {
 /** Ein gesagter Befehl : « Plane … ein » wird oft als « Plan … ein » gehört (das e geht unter). Nur am Satzanfang und nur,
  *  wenn der Satz mit « ein » endet : dann war es der Befehl. Gilt für beide Hörer. */
 export function ordreRichten(text) {
-  const t = String(text || "").replace(/\b(einen|den|mein|meinen) vorschlag (von|über) (\d+) euro\b/i, "$1 Vorschuss $2 $3 Euro");   // « Vorschuss » klingt wie « Vorschlag » ; einen Vorschlag « von 200 Euro » verlangt niemand
+  const t = String(text || "").replace(/\b(einen|den|mein|meinen) vorschlag (von|über) (\d+) euro\b/i, "$1 Vorschuss $2 $3 Euro").replace(/\b(bin|ist|sind|war) kann(?=$|[.!?]| und\b)/i, "$1 krank");   // « Vorschuss » klingt wie « Vorschlag » ; einen Vorschlag « von 200 Euro » verlangt niemand
   return /^plan\s+\S.*\sein[.!]?$/i.test(t) ? "Plane" + t.slice(4) : t;
 }
 

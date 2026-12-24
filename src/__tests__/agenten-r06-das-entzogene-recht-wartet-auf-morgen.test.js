@@ -424,7 +424,8 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
     // exact »). La garde de Q20 ne bouge pas d'une lettre — elle est relue
     // AVANT le changement d'écran, comme hier — et le banc exige en plus que
     // l'ancre soit portée, et portée SANS animation (la digue du 23.09).
-    expect(APP).toContain("const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);");
+    expect(APP).toContain("const go=(v,ziel)=>{if(ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){");   // FONCTIONS-1 24.12 : die genaue Stelle fragt dasselbe Recht
+    expect(APP).toContain("if(rechtNochDa()&&allow.includes(v)){setView(v);");
     expect(APP).toContain("if(ziel&&ziel.anker)zumAnker(ziel.anker);");
     expect(APP).toContain('behavior:"instant"');
     // (4) et le refus n'est pas muet — decision du 11.08, « plus de clic en silence »

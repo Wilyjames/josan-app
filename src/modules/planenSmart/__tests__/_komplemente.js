@@ -7,7 +7,7 @@ export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
   ["sprache={LANG} nurLesen={nurLesen} profil={drole}\n      onUebernehmen", "sprache={LANG} nurLesen={nurLesen}\n      onUebernehmen"],
   // A1 24.12 : Tagesübersicht, seulement ce qui demande une décision (lib/cockpitIst1224.js) ; d'abord, elles touchent des lignes des paires suivantes
   ["import { warnungenBuendeln, doppelOrte } from \"../lib/cockpitWarnungen1224.js\"; import { absageKommt, istTeilen } from \"../lib/cockpitIst1224.js\"; import IstWiePlan from \"../modules/smart/IstWiePlan.jsx\"; ", "import { warnungenBuendeln, doppelOrte } from \"../lib/cockpitWarnungen1224.js\"; "],
-  ["m.text.startsWith(\"✋ ABSAGE\")&&absageKommt(m.text,now,m.ts)).forEach(", "m.text.startsWith(\"✋ ABSAGE\")).forEach("],
+  ["m.text.startsWith(\"✋ ABSAGE\")&&absageKommt(m.text,now)).forEach(", "m.text.startsWith(\"✋ ABSAGE\")).forEach("],
   ["const istOffen=Object.entries(ist||{}).filter(([,r])=>r&&r.st===\"offen\");const istPlan=istOffen.length?allEinsaetze(data):[],istTeil=istTeilen(istOffen,(id)=>istPlan.find(x=>x.id===id));", "const istOffen=Object.entries(ist||{}).filter(([,r])=>r&&r.st===\"offen\");"],
   ["t={`Ist-Zeiten bestätigen${istTeil.abweichend.length?` (${istTeil.abweichend.length})`:\"\"}`}", "t={`Ist-Zeiten bestätigen (${istOffen.length})`}"],
   ["{[istTeil.abweichend,istTeil.gleich].map((teil,nr)=><IstWiePlan key={nr} an={nr===1} zahl={teil.length}>{teil.map(([id,r])=>{const e=istPlan.find(x=>x.id===id);", "{istOffen.map(([id,r])=>{const e=allEinsaetze(data).find(x=>x.id===id);"],
