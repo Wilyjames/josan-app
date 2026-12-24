@@ -184,6 +184,9 @@ function bandMontieren() {
       el.setAttribute("data-anker", "plan-wirkung-wurzel");
       document.body.appendChild(el);
       client.createRoot(el).render(react.createElement(band.default));
+      // On quitte le Wochenplan par un clic ou par « zurück » ; l'adresse suit juste après (planWirkungSchirmPruefen).
+      let uhr = 0; const pruefen = () => { if (!stand) return; clearTimeout(uhr); uhr = setTimeout(() => planWirkungSchirmPruefen(window.location.pathname), 300); };
+      document.addEventListener("click", pruefen, true); window.addEventListener("popstate", pruefen);
     })
     .catch((e) => { montiert = null; console.warn("[plan-wirkung] Anzeige nicht geladen", e); });
 }
