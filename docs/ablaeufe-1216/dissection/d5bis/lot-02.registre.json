@@ -271,12 +271,12 @@
       ]
     },
     "src/lib/zwilling/verlaufEhrlichText.js": {
-      "lignes": 68,
+      "lignes": 62,
       "tranches": [
         [
           1,
-          68,
-          "Reine Texte und Schwellen fuer ehrlichen Verlauf: MATERIAL_MINDEST 3 aehnliche Baustellen, NETZ_MINDEST_WOCHEN 2 (Rejeu-Abdeckung), WIRTSCHAFT_MINDEST_TAGE 14, PROJEKT_MINDEST_LN 3; materialVerlaufText, netzAbdeckungText (Verlauf x von y Wochen, Warnung zu wenig), nachgespieltText, wirtschaftVerlaufText, projektVerlaufText. Keine Imports, kein Schreiben, keine Prognose erfunden."
+          62,
+          "Reine Texte und Schwellen fuer ehrlichen Verlauf: MATERIAL_MINDEST 3 aehnliche Baustellen, NETZ_MINDEST_WOCHEN 2 (Rejeu-Abdeckung), WIRTSCHAFT_MINDEST_TAGE 14, PROJEKT_MINDEST_LN 3; materialVerlaufText, netzAbdeckungText (Verlauf x von y Wochen, Warnung zu wenig), nachgespieltText, wirtschaftVerlaufText, projektVerlaufText. Keine Imports, kein Schreiben, keine Prognose erfunden. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },

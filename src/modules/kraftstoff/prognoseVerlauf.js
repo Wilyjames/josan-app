@@ -1,24 +1,12 @@
 // ============================================================
 //  Z1 · V394 (13.12.2026) — Kraftstoff (écran « Verlauf » du legacy) : la Prognose de la semaine et la puce « Anomalie »
-//  reposent sur les semaines DÉJÀ calculées (state:fuelwk). Clé zwilling:verlauf_ehrlich_1213 (lecteur de la carte,
-//  schalterKarte) ; AUS : les objets d'hier, rendus tels quels. Fichier à part : logic.js est cité par ligne.
-//  Seuil : plus aucun depuis le 24.12.2026 (ordre du Chef : pas de minimum). La Prognose vaut dès la première semaine calculée ;
-//  avant, il en fallait trois.
+//  reposent sur les semaines DÉJÀ calculées (state:fuelwk).
+//  ORDRE DU CHEF, 24.12.2026 : aucun nombre minimal inventé (hier : 3 semaines sous zwilling:verlauf_ehrlich_1213). La Prognose vient dès la
+//  première semaine ; l'écran dit déjà « Basis: n berechnete Wochen », et sans aucune semaine « Noch keine berechnete Woche ». Les deux noms
+//  restent : src/legacy/App.jsx les appelle.
 // ============================================================
-import { schalterAn } from "../../lib/schalterKarte.js";
-import { VERLAUF_EHRLICH_SCHALTER } from "../../lib/zwilling/verlaufEhrlichText.js";
+/** fuelPrognose(…), tel quel : la base (`basisWochen`) est dans l'objet et à l'écran. */
+export const fuelPrognoseEhrlich = (pg) => pg;
 
-export const KRAFTSTOFF_MINDEST_WOCHEN = 1;
-const an = () => { try { return schalterAn(VERLAUF_EHRLICH_SCHALTER) === true; } catch { return false; } };
-
-/** fuelPrognose(…) → le même objet ; sous la clé et sous le seuil (avec au moins une semaine), sans chiffre et avec `verlauf`. */
-export function fuelPrognoseEhrlich(pg) {
-  if (!pg || !an() || !pg.hatBasis || pg.basisWochen >= KRAFTSTOFF_MINDEST_WOCHEN) return pg;
-  const n = pg.basisWochen;
-  return { ...pg, prognoseEur: null, prognoseL: null,
-    verlauf: { wochen: n, mindest: KRAFTSTOFF_MINDEST_WOCHEN,
-      text: `Noch zu wenig Verlauf: ${n} berechnete ${n === 1 ? "Woche" : "Wochen"} – Prognose ab ${KRAFTSTOFF_MINDEST_WOCHEN}. Berechne unten weitere Wochen.` } };
-}
-
-/** La puce « Anomalie +x % » : vraie (hier) clé AUS ; sous la clé, seulement à partir de KRAFTSTOFF_MINDEST_WOCHEN semaines calculées. */
-export function anomalieBasisReicht(n) { return !an() || (+n || 0) >= KRAFTSTOFF_MINDEST_WOCHEN; }
+/** La puce « Anomalie +x % » : sa règle est à l'écran (30 % au-dessus de la moyenne des semaines calculées), sans nombre minimal. */
+export const anomalieBasisReicht = () => true;

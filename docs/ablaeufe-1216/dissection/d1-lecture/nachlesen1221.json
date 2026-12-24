@@ -152,7 +152,7 @@
     [
      1,
      12,
-     "Neuf, lu en entier le 23.12 : la seule clé planung:zutun_vorbei_1223 (AUS), lecture fermée en erreur ; aucune écriture."
+     "Neuf, lu en entier le 23.12 : la seule clé planung:zutun_vorbei_1223 (AUS), lecture fermée en erreur ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -337,12 +337,12 @@
    ]
   },
   "src/modules/ma-design/infoSatz.js": {
-   "lignes": 97,
+   "lignes": 101,
    "tranches": [
     [
      1,
-     97,
-     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     101,
+     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -432,7 +432,7 @@
     [
      1,
      23,
-     "Neuf, lu en entier le 23.12 : une absence, une ligne ; les jours dans l'ordre ; « Alle n als entschieden markieren » seulement avec le droit (darf), par onAlle de l'écran ; chaque Tag reste dans le dépli avec son bouton ; aucune écriture ici."
+     "Neuf, lu en entier le 23.12 : une absence, une ligne ; les jours dans l'ordre ; « Alle n als entschieden markieren » seulement avec le droit (darf), par onAlle de l'écran ; chaque Tag reste dans le dépli avec son bouton ; aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -557,12 +557,12 @@
    ]
   },
   "src/modules/ma-design/PlatzZu.jsx": {
-   "lignes": 14,
+   "lignes": 15,
    "tranches": [
     [
      1,
-     14,
-     "Neuf, lu en entier le 24.12 : un bloc fermé (details) de ma:platz_1223 ; affichage seul."
+     15,
+     "Neuf, lu en entier le 24.12 : un bloc fermé (details) de ma:platz_1223 ; affichage seul. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -698,6 +698,36 @@
      18,
      31,
      "absenzenFuer({ antraege, abs, sd, name, id, iso }) : AUS rend abs tel quel ; AN garde les Anträge du jour (von/bis en ISO), deux numéros connus décident, sinon le nom de la case ou le nom actuel de la fiche, puis buildAbsences. Pur : n'écrit rien, ne lit rien au serveur."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/urlaubNachholen1224.js": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     42,
+     "Clé fix:urlaub_nachholen_1224 (AUS). Un décompte d'Urlaub refusé parce que le compte n'a pas pu être relu (fehler.verwaltungUnlesbar) se note sur l'appareil, par compte (localStorage ausstand:urlaub_abzug : identifiant de l'Antrag, acteur, et pour un retour l'identifiant de la personne). urlaubMerken refuse tout autre échec : un vrai refus reste un refus, une écriture tombée attend déjà dans la file."
+    ],
+    [
+     43,
+     70,
+     "urlaubNachholen(buchen, zurueckbuchen) : un seul essai à la fois ; rien tant que state:antraege ou state:verwaltung attend dans la file ou n'est pas lu sûrement. La note part avant le geste, puis la même porte est rappelée (urlaubGenehmigtWirkung) seulement si l'Antrag est encore genehmigt au serveur ; pour un retour, mêmes dates déjà au compte = rien, annulé = rendu, raccourci = rendu puis recompté. N'écrit au compte que par l'appelant."
+    ],
+    [
+     71,
+     85,
+     "useUrlaubNachholen(data, toast), coque du bureau : au démarrage, au retour du réseau et toutes les 15 s tant qu'une note attend ; charge wirkung.js à ce moment-là. Sans note ou clé AUS : rien."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/stunden/vertragJetzt.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "mitVertragJetzt(sk, { sd, ma, jetzt, ziel }) : l'étiquette « Vertrag … h/Woche » du téléphone quand aucune semaine n'est comptée (sk.wochen vide) prend le contrat de la semaine de jetzt, lu à son lundi par vertragsWochenstunden ; sinon sk tel quel. Affichage seul, aucune heure ni écriture."
     ]
    ]
   }

@@ -373,6 +373,7 @@ export const A1_APP = Object.freeze([
   Object.freeze(["import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["[uv.rest,k.betrag!=null?`${tt(\"bisher bekannt\")} ${euro(k.betrag)}`:\"\"].filter(Boolean).join(\" · \")", "`${tt(\"ohne\")} ${k.fehlend.map(f=>tt(f.name)).join(\", \")}`"]),
   Object.freeze(["uv&&(uv.rest||k.betrag!=null)", "k.fehlend.length>0"]),
+  Object.freeze(["||\"\",status:D.status||\"\"}}", "||\"\"}}"]),   /* A1 24.12 : une Schicht « Storniert » ne se juge plus contre son Sicherungsplan */
 ]);
 // A1 ENDE
 // MA-TELEFON (23.12, c4/app-ma-1223) : corrections SANS clé des demandes du Mitarbeiter (« wartet auf Netz », période), prouvées par antraege/__tests__/ma-telefon-status-warten-1223
@@ -557,25 +558,6 @@ export const A6_APP = Object.freeze([
   Object.freeze(["useState(()=>abrechnungMonat(ft3Monat(ft3()),lohn,mas));", "useState(ft3Monat(ft3()));"]),
   // paie-ecrans (24.12) : le bandeau des montants sait quel écran il précède (modules/lohn/components/LohnBetragHinweis.jsx)
   Object.freeze(["<LohnBetragHinweis drole={drole} schirm=\"lohnauto\"/>", "<LohnBetragHinweis drole={drole}/>"]),
-  // Lot 15 (23.12) : les deux tables du Material sont des cartes au téléphone, chaque case porte son mot
-  Object.freeze(["table-scroll tbl-karten\"><table cla", "table-scroll\"><table cla"]),
-  Object.freeze(["        <td data-l={tt(\"Tag · Datum\")} style={{whit", "        <td style={{whit"]),
-  Object.freeze(["         <td data-l={tt(\"Material\")}><Geduldiges", "         <td><Geduldiges"]),
-  Object.freeze(["         <td data-l={tt(\"Menge\")}><Geduldiges", "         <td><Geduldiges"]),
-  Object.freeze(["         <td data-l={tt(\"Box\")}>{istAtws(m)", "         <td>{istAtws(m)"]),
-  Object.freeze(["         <td data-l={tt(\"Status\")}><JosanWahl ", "         <td><JosanWahl "]),
-  Object.freeze(["         <td data-l={tt(\"Standort\")}><Geduldiges", "         <td><Geduldiges"]),
-  Object.freeze(["table-scroll tbl-karten tk-dicht\"><table cla", "table-scroll\"><table cla"]),
-  Object.freeze(["lassName=\"b\" data-l={tt(\"Artikel\")}>{artikelLag", "lassName=\"b\">{artikelLag"]),
-  Object.freeze(["ssName=\"fns\" data-l={tt(\"Kategorie\")}>{tt(matKate", "ssName=\"fns\">{tt(matKate"]),
-  Object.freeze(["ssName=\"fns\" data-l={tt(\"Gruppe\")}>{a.gruppe||", "ssName=\"fns\">{a.gruppe||"]),
-  Object.freeze(["ame=\"r mono\" data-l={tt(\"Gesamt\")}>{a.bestand}", "ame=\"r mono\">{a.bestand}"]),
-  Object.freeze(["ame=\"r mono\" data-l={tt(\"Draußen\")}>{a.draussen", "ame=\"r mono\">{a.draussen"]),
-  Object.freeze(["me=\"r mono\" data-l={tt(\"Defekt\")} style={{colo", "me=\"r mono\" style={{colo"]),
-  Object.freeze(["=\"r mono b\" data-l={tt(\"Verfügbar\")} style={{colo", "=\"r mono b\" style={{colo"]),
-  Object.freeze(["ame=\"r mono\" data-l={tt(\"Mindest\")}>{a.mindest?", "ame=\"r mono\">{a.mindest?"]),
-  Object.freeze(["ame=\"r mono\" data-l={tt(\"Wert €\")}>{a.preis?eu", "ame=\"r mono\">{a.preis?eu"]),
-  Object.freeze(["ssName=\"fns\" data-l={tt(\"Standort\")}>{a.standort", "ssName=\"fns\">{a.standort"]),
   Object.freeze(["  const send=async()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht", "  const send=()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht"]),
   Object.freeze(["if((await Promise.resolve(lauf).catch(()=>true))===false){setTxt(x=>x||t);return;}   // A6 23.12 : abgelehnt → der Text kommt zurück, keine Glocke, kein « gesendet »", ""]),
   Object.freeze(["if(!t)return toast(tt(\"Bitte zuerst die Nachricht schreiben.\"),\"warn\");", "if(!t)return;"]),

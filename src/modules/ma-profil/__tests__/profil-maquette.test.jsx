@@ -325,7 +325,7 @@ describe("MA-C1 · Profil de la palette", () => {
     ["Rückgabe / Protokoll", 1, (t) => knopf(t, /Rückgabe/)],
     ["Panne melden", 1, (t) => knopf(t, /Panne melden/)],
     ["Melden (Unterkunft)", 1, (t) => knopf(t, /^Melden$/)],
-    ["Ich komme", 1, (t) => knopf(t, /Ich komme/)],
+    ["Ich komme (passager et conducteur, 24.12.)", 2, (t) => knopf(t, /Ich komme/)],
     ["Kann nicht mitfahren", 1, (t) => knopf(t, /Kann nicht mitfahren/)],
     ["Doch nicht mitfahren", 1, (t) => knopf(t, /Doch nicht mitfahren/)],
     ["Problem melden (Fahrgemeinschaft ×3, dont binFahrer)", 3, (t) => knopf(t, /^Problem melden$/).filter((k) => k.props.className === "mx-lnk")],

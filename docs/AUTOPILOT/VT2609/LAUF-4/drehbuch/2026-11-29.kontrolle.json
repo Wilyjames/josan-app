@@ -15193,7 +15193,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même constat redit est reconnu par schonSo sur st whatsapp : le rec stocké est rendu tel quel, sans nouvel horodatage ni seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/managementRepository.js:927"
+     "quelle": "src/modules/ln/managementRepository.js:913"
     },
     {
      "porte": "lnManagementRepository.alsErhalten",
@@ -15203,7 +15203,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_erhalten",
-     "quelle": "src/modules/ln/managementRepository.js:1070"
+     "quelle": "src/modules/ln/managementRepository.js:1056"
     },
     {
      "porte": "lnManagementRepository.alsErhalten",
@@ -15536,7 +15536,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même période redite sur la même box est reconnue par schonSo (typ, bestaetigt, von, bis) : le rec stocké est rendu tel quel, sans nouvel horodatage ni seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/managementRepository.js:697"
+     "quelle": "src/modules/ln/managementRepository.js:688"
     },
     {
      "porte": "lnManagementRepository.boxManuellZuordnen",
@@ -15910,7 +15910,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la réassignation écrit le rec à la box cible et le retire de la box source : rejouée avec le même rec, elle remplace le rec cible (une seule entrée, seul umgehaengtAm change) et ajoute une ligne de Verlauf ; avec vonBoxKey égal à zielBoxKey elle rend unveraendert sans rien écrire",
-     "quelle": "src/modules/ln/managementRepository.js:841"
+     "quelle": "src/modules/ln/managementRepository.js:828"
     },
     {
      "porte": "lnManagementRepository.boxNeuZuordnen",
@@ -15920,7 +15920,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_neu_zugeordnet",
-     "quelle": "src/modules/ln/managementRepository.js:843"
+     "quelle": "src/modules/ln/managementRepository.js:830"
     },
     {
      "porte": "lnManagementRepository.boxNeuZuordnen",
@@ -16292,7 +16292,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même fichier déposé deux fois sur la même clé est reconnu (fileId identique, st hochgeladen) : le rec est rendu tel quel, la pièce n'est pas remise à la corbeille et aucune ligne de plus n'est écrite",
-     "quelle": "src/modules/ln/managementRepository.js:879"
+     "quelle": "src/modules/ln/managementRepository.js:865"
     },
     {
      "porte": "lnManagementRepository.lnHochladen",
@@ -16302,7 +16302,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_hochgeladen",
-     "quelle": "src/modules/ln/managementRepository.js:916"
+     "quelle": "src/modules/ln/managementRepository.js:902"
     },
     {
      "porte": "lnManagementRepository.lnHochladen",
@@ -16661,7 +16661,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même bloc de cibles avec la même note redit est reconnu (gleicheZiele) : l'entrée stockée est rendue telle quelle, sans seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/managementRepository.js:1231"
+     "quelle": "src/modules/ln/managementRepository.js:1217"
     },
     {
      "porte": "lnManagementRepository.tankbelegMehrfachZuordnen",
@@ -16671,7 +16671,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tankbeleg_zeitraum_zugeordnet",
-     "quelle": "src/modules/ln/managementRepository.js:1244"
+     "quelle": "src/modules/ln/managementRepository.js:1230"
     },
     {
      "porte": "lnManagementRepository.tankbelegMehrfachZuordnen",
@@ -17023,7 +17023,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même attribution redite (même chantier, même note) est reconnue : l'entrée stockée est rendue telle quelle, sans seconde ligne de Verlauf ; avec un autre chantier ou une autre note, la porte remplace l'entrée et le journal dit d'où part le Beleg (vorher, details.ersetzt)",
-     "quelle": "src/modules/ln/managementRepository.js:1181"
+     "quelle": "src/modules/ln/managementRepository.js:1167"
     },
     {
      "porte": "lnManagementRepository.tankbelegZuordnen",
@@ -17033,7 +17033,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tankbeleg_zugeordnet",
-     "quelle": "src/modules/ln/managementRepository.js:1214"
+     "quelle": "src/modules/ln/managementRepository.js:1200"
     },
     {
      "porte": "lnManagementRepository.tankbelegZuordnen",
@@ -17364,7 +17364,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "libérer une attribution déjà libérée (ou une attribution humaine) rend l'entrée telle quelle : ni nouvel horodatage, ni seconde ligne de Verlauf, ni seconde cloche",
-     "quelle": "src/modules/ln/managementRepository.js:1124"
+     "quelle": "src/modules/ln/managementRepository.js:1110"
     },
     {
      "porte": "lnManagementRepository.tankbelegZuordnungFreigeben",
@@ -17374,7 +17374,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tankbeleg_zuordnung_freigegeben",
-     "quelle": "src/modules/ln/managementRepository.js:1135"
+     "quelle": "src/modules/ln/managementRepository.js:1121"
     },
     {
      "porte": "lnManagementRepository.tankbelegZuordnungFreigeben",
@@ -17746,7 +17746,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même bloc redit est reconnu quand chaque box porte déjà le même typ, von, bis et bestaetigt : rien n'est réécrit, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/managementRepository.js:733"
+     "quelle": "src/modules/ln/managementRepository.js:724"
     },
     {
      "porte": "lnManagementRepository.zeitraumAlleZuordnen",
@@ -17756,7 +17756,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_zeitraum_alle",
-     "quelle": "src/modules/ln/managementRepository.js:747"
+     "quelle": "src/modules/ln/managementRepository.js:734"
     },
     {
      "porte": "lnManagementRepository.zeitraumAlleZuordnen",
@@ -20368,7 +20368,7 @@
     "anker": [
      "projekte.mehrleistung-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungBestaetigen : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › carte du Nachtrag de la Mehrleistung › ✓ Mehrleistung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:64 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungBestaetigen : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › carte du Nachtrag de la Mehrleistung › ✓ Mehrleistung bestätigen »"
    },
    "nach": [
     "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
@@ -20459,7 +20459,7 @@
     "anker": [
      "projekte.mehrleistung-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungBestaetigen : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › carte du Nachtrag de la Mehrleistung › ✓ Mehrleistung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:64 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungBestaetigen : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › carte du Nachtrag de la Mehrleistung › ✓ Mehrleistung bestätigen »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|nachtragTerrainRepository.mehrleistungBestaetigen#kontrolle",
@@ -23023,7 +23023,7 @@
     "anker": [
      "projekte.mehrleistung-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungBestaetigen : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › carte du Nachtrag de la Mehrleistung › ✓ Mehrleistung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/NachtragTerrainKarte.jsx:64 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungBestaetigen : ansicht « plan », chemin « Wochenplan › Kasten VT2609-B03 Karlsruhe › ＋ Mehrleistung › carte du Nachtrag de la Mehrleistung › ✓ Mehrleistung bestätigen »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|nachtragTerrainRepository.mehrleistungBestaetigen#kontrolle",
@@ -33511,7 +33511,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une box déjà non confirmée, la porte relit le magasin et refuse sans rien réécrire : ni seconde trace, ni seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/managementRepository.js:782"
+     "quelle": "src/modules/ln/managementRepository.js:769"
     },
     {
      "porte": "lnManagementRepository.boxZuordnungAufheben",
@@ -33521,7 +33521,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_zeitraum_aufgehoben",
-     "quelle": "src/modules/ln/managementRepository.js:916"
+     "quelle": "src/modules/ln/managementRepository.js:902"
     },
     {
      "porte": "lnManagementRepository.boxZuordnungAufheben",
@@ -33870,7 +33870,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "retirer deux fois la même pièce ne repose pas un billet de corbeille : schonSo reconnaît fileId null et freigegeben avec un billet présent, le rec stocké est rendu tel quel, sans seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/managementRepository.js:977"
+     "quelle": "src/modules/ln/managementRepository.js:963"
     },
     {
      "porte": "lnManagementRepository.dateiLoeschen",
@@ -33880,7 +33880,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "datei_geloescht",
-     "quelle": "src/modules/ln/managementRepository.js:995"
+     "quelle": "src/modules/ln/managementRepository.js:981"
     },
     {
      "porte": "lnManagementRepository.dateiLoeschen",
@@ -34098,7 +34098,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "défaire deux fois la même attribution : la seconde fois il n'y a plus d'entrée, la porte rend la map sans écrire ni tracer",
-     "quelle": "src/modules/ln/managementRepository.js:1260"
+     "quelle": "src/modules/ln/managementRepository.js:1246"
     },
     {
      "porte": "lnManagementRepository.tankbelegAufheben",
@@ -34108,7 +34108,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tankbeleg_aufgehoben",
-     "quelle": "src/modules/ln/managementRepository.js:1264"
+     "quelle": "src/modules/ln/managementRepository.js:1250"
     },
     {
      "porte": "lnManagementRepository.tankbelegAufheben",
@@ -34622,7 +34622,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:1176"
+    "quelle": "src/modules/ln/managementRepository.js:1162"
    },
    "lesen": [
     {
@@ -34644,7 +34644,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:1176"
+     "quelle": "src/modules/ln/managementRepository.js:1162"
     }
    ],
    "deckt": [
@@ -39108,7 +39108,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le rec d'écran, la porte rend le même état (même fileId, billet vidé, horodatage dateiWiederhergestellt refait) et ajoute une ligne de Verlauf ; relue depuis le magasin sans rec, elle refuse « Keine gelöschte Datei zu diesem Nachweis »",
-     "quelle": "src/modules/ln/managementRepository.js:1008"
+     "quelle": "src/modules/ln/managementRepository.js:994"
     },
     {
      "porte": "lnManagementRepository.dateiWiederherstellen",
@@ -39118,7 +39118,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "datei_wiederhergestellt",
-     "quelle": "src/modules/ln/managementRepository.js:1022"
+     "quelle": "src/modules/ln/managementRepository.js:1008"
     },
     {
      "porte": "lnManagementRepository.dateiWiederherstellen",

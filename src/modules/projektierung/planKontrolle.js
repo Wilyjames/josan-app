@@ -378,14 +378,15 @@ export function sollvorgaben({ dossier, plan = null, haus = undefined } = {}) {
  * @param {object} p
  *   z, datum (ISO), tag (0–6), von, bis, titel, adresse (du Kasten) ;
  *   personen  [{ name, funktion, id }] (SchichtDetail : les lignes du jour) ;
- *   mat       lignes { name, menge, einheit } du jour ; null = pas lu.
+ *   mat       lignes { name, menge, einheit } du jour ; null = pas lu ;
+ *   status    celui de la Schicht : « Storniert » et « Ausfallschicht » ne se jugent pas.
  */
-export function detailWoche({ z, datum, tag = 0, von = "", bis = "", titel = "", adresse = "", personen = [], mat = null } = {}) {
+export function detailWoche({ z, datum, tag = 0, von = "", bis = "", titel = "", adresse = "", personen = [], mat = null, status = "" } = {}) {
   const d = Number(tag);
   if (!/^\d{4}-\d\d-\d\d$/.test(String(datum || "")) || !Number.isInteger(d) || d < 0 || d > 6) return null;
   const montag = dayDate(new Date(`${datum}T12:00:00`), -d);
   const tage = Array.from({ length: 7 }, () => null);
-  tage[d] = { uhrzeit: von && bis ? `${von}-${bis}` : "", z: z && typeof z === "object" ? z : {}, status: "", sid: "detail" };
+  tage[d] = { uhrzeit: von && bis ? `${von}-${bis}` : "", z: z && typeof z === "object" ? z : {}, status: String(status || ""), sid: "detail" };
   const pers = (Array.isArray(personen) ? personen : []).map((p) => {
     const perDay = Array.from({ length: 7 }, () => null);
     const name = String((p && p.name) || "").trim();
