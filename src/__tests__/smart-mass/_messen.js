@@ -79,7 +79,7 @@ export const DIMENSION_WURZELN = Object.freeze({
 export function messeSchalen() {
   const app = lies("src/legacy/App.jsx");
   // Le bureau : la bande au pied de page (r363.8) et le bouton du tiroir.
-  const buero = app.includes('data-anker="josan-band-ende"') && /<JosanKnopf zahl=\{hier\}/.test(app);
+  const buero = app.includes('data-anker="josan-band-ende"') && /<JosanKnopf zahl=\{(?:hier\}|knopfGanz\(drole,hier,)/.test(app);
   // Le Mitarbeiter : sa bande (maBand) au pied de chaque onglet, et son bouton.
   const ma = /data-anker="josan-band-ende">\{maBand\(/.test(app) && /<JosanKnopf rolltWeg/.test(app);
   return { buero, ma, zahl: (buero ? 1 : 0) + (ma ? 1 : 0), ziel: 2 };
