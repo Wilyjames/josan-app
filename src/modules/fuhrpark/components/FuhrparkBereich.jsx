@@ -2045,7 +2045,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
     catch(err){toast&&toast(tt(err&&err.message?err.message:"Versicherung nicht gelöscht"),"err");}};
   return <section className="sec rf-fuhrpark rf-fuhrpark-versicherung" data-anker="fzversicherung">
     <div className="sec-h"><span className="sec-n">{secIkone("🛡️")}</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
-      {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>{!lot3An() ? <>＋ {tt("Versicherung")}</> : <>{fzI("＋")}{tt("Versicherung")}</>}</button>}</div>
+      {!form&&<button data-anker="fuhrpark-versicherung-neu" className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>{!lot3An() ? <>＋ {tt("Versicherung")}</> : <>{fzI("＋")}{tt("Versicherung")}</>}</button>}</div>
     <div className="sec-b">
       <Erklaerung><div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div></Erklaerung>{rows.length>0&&<ListenFilter lf={lf} label={tt("Versicherungen filtern")} platzhalter={tt("Kennzeichen, Versicherungsnummer …")} einheit={["Versicherung", "Versicherungen"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}
       <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
@@ -2054,7 +2054,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
         <label className="lbl">{tt("Bis")}<DatumFeld className="inp" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
-        <label className="lbl">{tt("Beitrag (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
+        <label className="lbl">{tt("Beitrag (€)")}<ZahlFeld className="inp" data-ziel-feld="beitrag" min="0" geld value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
         <label className="lbl">{tt("Beitrag bis Januar (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitragBisJanuar??""} onChange={(e)=>setForm({...form,beitragBisJanuar:e.target.value})}/></label>
         <label className="lbl">{tt("Status")}<input className="inp" value={form.status||""} onChange={(e)=>setForm({...form,status:e.target.value})}/></label>
       </div><div className="kf-lt-akt" style={{marginTop:8}}><button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button><button className="btn-ghost sm" onClick={()=>setForm(null)}>{tt("Abbrechen")}</button></div></div>}

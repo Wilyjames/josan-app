@@ -56,6 +56,9 @@
 .shell .kfz-fehlt li>*{font-weight:500}
 .shell .kfz-fehlt li>span{display:block;padding:var(--sp-2) 0}
 /* FONCTIONS-1 24.12.2026 : die Liste mit den Feldern (« 16 Artikel ohne Preis ») — Name links, Feld und Knopf rechts, eine Haarlinie dazwischen ; am Telefon das Feld unter dem Namen */
+.shell .wl-alarm-tat{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end}
+.shell .wl-alarm-tat .btn{min-height:2.25rem;height:2.25rem;padding:0 .875rem;border-radius:.5rem;font-size:.875rem}
+@media(max-width:760px){.shell .wl-alarm-tat{flex:1 1 100%;justify-content:flex-start}.shell .wl-alarm-tat .btn{min-height:var(--tap);height:auto}}
 .shell .kosten-eintragen{margin:0 0 var(--sp-4);padding:1rem;background:var(--flaeche);border:1px solid var(--linie-weich);border-radius:.75rem;font-size:var(--fs-sm);color:var(--tinte)}
 .shell .kosten-eintragen .btn{min-height:2.25rem;height:2.25rem;padding:0 .875rem;border-radius:.5rem;font-size:.875rem}
 .shell .kosten-eintragen li:last-child{border-bottom:0}

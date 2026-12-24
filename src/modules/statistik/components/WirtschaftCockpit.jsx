@@ -37,7 +37,7 @@ import { notificationsRepository } from "../../notifications/repository.js"; imp
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben, ansichtenVon } from "../../../lib/roles.js"; import { kostenEintragenAn } from "../kostenEintragen1224.js"; import { lnZielVon } from "../kostenZiel1224.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 /* 04.09.2026, ronde RESPONSIVE — LES QUATRE COULEURS D'ETAT SONT DES CLASSES,
@@ -325,6 +325,12 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
      MÊME geste, recopié — pas une invention. Le nom vient du tableau, jamais
      de l'alerte : `schluessel()` réconcilie les casses, et une alerte
      globale (« gesamt ») ou orpheline reste un texte, sans faux bouton. */
+  // FONCTIONS-1, 24.12.2026 : « keine Erlöse erfasst — LN/Rechnung fehlt » führt zur letzten Schicht dieser Baustelle im LN-Schirm (kostenZiel1224.js#lnZielVon).
+  const lnGenannt = new Set(), lnZielFuer = (a) => {
+    if (!a.baustelle || lnGenannt.has(a.baustelle) || !kostenEintragenAn() || typeof ctx.goto !== "function" || !(ansichtenVon(drole) || []).includes("ln")) return null;
+    const k = schluessel(a.baustelle); if (!zeilenMitVerwaltung.some((r) => schluessel(r.baustelle) === k && r.anzahl > 0 && !(r.erloes > 0))) return null;
+    const z = lnZielVon({ geld, weeks: ctx.data && ctx.data.weeks, baustelle: a.baustelle, heute: berlinTag(new Date()) }); if (z) lnGenannt.add(a.baustelle); return z;
+  };
   const alarmZiel = (name) => {
     const n = schluessel(name || "");
     if (!n) return null;
@@ -358,15 +364,15 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length}{res.summe && res.summe.ohne ? ` · ${ohneText(res.summe, tt)}` : ""})</span></div>
           <div className="sec-b">
             {alarme.map((a, i) => {
-              const ziel = alarmZiel(a.baustelle);
+              const ziel = alarmZiel(a.baustelle), ln = lnZielFuer(a);
               /* 14.10.2026, ANC3 — `statistiker-alarme` (2 cit.) : « la lecture et
                  l'ouverture d'une alarme ». `alarmOeffnen` fait défiler la ligne du
                  Pilotage ; la ligne qui le déclenche n'avait pas d'ancre. Elle la
                  porte, avec le chantier à côté — c'est lui qui identifie l'alarme. */
               return (
-                <div key={i} className={"drow" + (ziel ? " klickbar" : "")}
+                <div key={i} className={"drow" + (ziel && !ln ? " klickbar" : "")}
                   data-anker="statistiker-alarme" data-id={a.baustelle}
-                  {...(ziel ? {
+                  {...(ziel && !ln ? {   /* zwei Ziele : zwei Knöpfe, kein Knopf im Knopf */
                     role: "button", tabIndex: 0,
                     title: `${tt("Öffnen")}: ${ziel}`,
                     onClick: () => alarmOeffnen(a.baustelle),
@@ -377,7 +383,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   <span className={"wchip " + (a.prio === "wichtig" ? "red" : "amber")}>
                     {a.baustelle || tt("gesamt")}</span>
                   <span className="grow">{a.text}</span>
-                  {ziel && <span className="fns no-print">▸ {tt("Öffnen")}</span>}
+                  {ln ? <span className="wl-alarm-tat no-print">{ziel ? <button type="button" className="btn sm" onClick={() => alarmOeffnen(a.baustelle)}>{tt("Öffnen")}</button> : null}<button type="button" className="btn sm" data-anker="statistik.alarm-ln" onClick={() => ctx.goto("ln", ln)}>{tt("Leistungsnachweis öffnen")}</button></span> : ziel && <span className="fns no-print">▸ {tt("Öffnen")}</span>}
                 </div>);
             })}
             {doppel.map((d, i) => (

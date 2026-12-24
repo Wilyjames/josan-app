@@ -1,0 +1,35 @@
+// ============================================================
+//  FONCTIONS-1, 24.12.2026 (COORD) — « In diesen Kosten fehlt … » : für jedes Wort das genaue Feld, nicht nur der Schirm. Schalter statistik:kosten_eintragen_1224.
+//  Material, Fuhrpark, Unterkunft, Schulungen, PSA haben ihre Felder schon unter der Zeile (KostenEintragen.jsx) ; hier steht, wohin die anderen Wörter führen :
+//   · Lohnsätze : die Personen ohne Satz, je Person ihr Feld « Std. » ; nur wer « Stundenlöhne » im Menü hat, sieht die Namen ;
+//   · Kraftstoff : die Wochen, je Woche ihr Knopf « berechnen » ; · Versicherung : das Formular ; · Arbeitgeberanteile : das Prozentfeld ;
+//   · Weitere Ausgaben : « Eigene Kosten », Feld Betrag. « Finanzen » nimmt seit dem 27.10. keine neue Ausgabe mehr an.
+// ============================================================
+import { clean } from "../../lib/format.js";
+import { isoDay } from "../../lib/dates.js";
+
+const FELDER = Object.freeze({
+  versicherung: { feld: '[data-anker="fuhrpark-versicherung-anlegen"] [data-ziel-feld="beitrag"]', oeffner: '[data-anker="fuhrpark-versicherung-neu"]' },
+  ausgaben: { view: "statkosten", feld: '[data-ziel-feld="statkosten.betrag"]' },
+  arbeitgeber: { feld: '[data-testid="lohn-arbeitgeber-prozent"]' },
+});
+/** → { view, tab, feld, oeffner } des Wortes `x` ; ohne genaues Feld nur der Schirm. `darf(view)` : steht er im Menü ? */
+export function wortZiel(x, darf = () => true) {
+  const f = FELDER[x.key]; if (!f || (f.view && !darf(f.view)) || x.grund === "nicht gelesen") return { view: x.view, tab: x.tab };
+  return { view: f.view || x.view, tab: f.view ? undefined : x.tab, feld: f.feld, oeffner: f.oeffner };
+}
+/** « 21.12-27.12.26 » → « 21.12. bis 27.12.26 ». */
+const wocheWort = (tag) => clean(tag).replace(/^(\d\d\.\d\d)\.?-/, "$1. bis ");
+/** Die Einträge hinter Wort und Klammer, wo man nicht hier, sondern in seinem Feld einträgt. [] : keine Liste, das Wort führt zum Schirm. */
+export function zielListe(x, t = (s) => s) {
+  if (x.key === "lohnsatz") return (x.personen || []).map((p) => ({ id: p.id, name: p.name, view: "loehne", ziel: { genau: true, name: p.name }, feld: `[data-lohnfeld="${p.id}:std"]` }));
+  if (x.key === "kraftstoff") return (x.wochen || []).map((w) => ({ id: w, name: `${t("Woche")} ${wocheWort(w)}`, view: "fuel", ziel: undefined, feld: `[data-anker="kraftstoff-auswertung-berechnen"][data-id="${w}"]` }));
+  return [];
+}
+/** Die letzte Schicht dieser Baustelle bis heute. Der Aufrufer fragt nur für Baustellen ohne jeden Erlös : dort fehlt der LN oder die Rechnung. null : keine. */
+export function lnZielVon({ geld, weeks, baustelle, heute }) {
+  const name = clean(baustelle).toLowerCase(); if (!name) return null;
+  const l = ((geld && (geld.valid || geld.all)) || []).filter((e) => e && clean(e.baustelle).toLowerCase() === name && e.date && isoDay(e.date) && isoDay(e.date) <= heute && Number.isInteger(e.wi) && Number.isInteger(e.bi) && (weeks || [])[e.wi]);
+  l.sort((a, b) => (isoDay(a.date) < isoDay(b.date) ? 1 : -1)); const e = l[0];
+  return e ? { genau: true, weekTag: weeks[e.wi].tag, bi: e.bi } : null;
+}
