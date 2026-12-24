@@ -17,6 +17,11 @@ const texte = (r) => r.f.saetze.map((s) => s.text), eineFrage = (r) => expect(te
 beforeEach(() => { an.wert = true; });
 
 describe("Wily unterwegs", () => {
+  it("Z0, Prüfung 24.12. : « er soll … » an die Person selbst heißt « Bitte … », nie « Er soll »", () => {
+    expect(u("schreib dem Dario Beispiel er soll endlich den krankenschein schicken").satz).toBe("Schick Dario Beispiel eine Nachricht: Bitte endlich den krankenschein schicken.");
+    expect(u("Sag Ida Fantasius, sie soll mich morgen mittag kurz anrufen").satz).toBe("Schick Ida Fantasius eine Nachricht: Bitte mich morgen mittag kurz anrufen.");
+    expect(u("Sag Dario Beispiel, er kann seinen Ausweis abholen").satz).toBe("Schick Dario Beispiel eine Nachricht: Du kannst deinen Ausweis abholen.");
+  });
   it("Z0, Prüfung 24.12. : nach « Was soll ich schreiben? » geht ein Satz über jemand anderen, Geld oder ein Auftrag nicht ungefragt hinaus ; « Gib … frei » ist keine Nachricht", () => {
     const r = u("Schick Ida Fantasius eine Nachricht"), faden = [{ id: "a", text: "x", f: r.f }];
     for (const q of ["kira kriegt ab januar 19,50", "Lösch die Schadenmeldung von Dario", "Kira kommt morgen später"]) { const n = u(q, { faden }); expect(texte(n).at(-1)).toBe("Soll ich das so schreiben, oder ist es etwas Neues?"); expect(n.f.vorschlaege.map((v) => v.text)).toEqual(["An Ida Fantasius schreiben", "Etwas Neues"]); expect(n.f.vorschlaege[0].frage).toContain("Schick Ida Fantasius eine Nachricht: "); expect(n.f.vorschlaege[1].frage).toBe(q); }

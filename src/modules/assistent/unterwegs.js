@@ -95,6 +95,8 @@ const DU_FORM = { ist: "bist", wird: "wirst", muss: "musst", kann: "kannst", sol
 const duForm = (v) => { const k = klein(v); return DU_FORM[k] || (/(?:[sßzx]t)$/u.test(k) ? k : /\p{L}{2}t$/u.test(k) ? `${k.slice(0, -1)}st` : ""); };
 /** « dass wir eine Stunde später kommen » → « Wir kommen eine Stunde später ». Seulement derrière un pronom ; sinon la phrase reste. */
 export function ausNebensatz(s, { anPerson = false } = {}) {
+  const direkt = anPerson && /^(?:dass\s+)?(er|sie)\s+(soll|sollte|muss|kann|darf)\s+(.+)$/iu.exec(txt(s));   // Z0, Prüfung 24.12. : « schreib dem Dario, er soll den Krankenschein schicken » → « Bitte den Krankenschein schicken » : man schreibt Dario selbst
+  if (direkt) { const k = klein(direkt[2]), rest = direkt[3].replace(/^er$/iu.test(direkt[1]) ? /\bsein(e[nmrs]?)?\b(?=\s+\S)(?!\s*[,.]|$)/giu : /\bihr(e[nmrs]?)\b/giu, (_, e) => `dein${e || ""}`).replace(/\b(?:er|sie)\s+(soll|muss|kann|darf)\b/giu, (_, v) => `du ${duForm(v)}`); return /^soll/.test(k) ? `Bitte ${rest}` : `Du ${duForm(k)} ${rest}`; }
   const b = /^dass\s+(sein|seine|ihr|ihre|der|die|das|dein|deine|unser|unsere)\s+(\p{Lu}\S*)\s+(.+?)\s+(\p{Ll}+)$/u.exec(txt(s).replace(/[.!]+$/u, ""));   // « dass sein Lohn freigegeben ist » → « Dein Lohn ist freigegeben » : on écrit à cette personne
   if (b) return `${{ sein: "dein", seine: "deine", ihr: "dein", ihre: "deine" }[b[1]] || b[1]} ${b[2]} ${b[4]} ${b[3]}`;
   const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); if (!m) return txt(s).replace(/^dass\s+/iu, "");
