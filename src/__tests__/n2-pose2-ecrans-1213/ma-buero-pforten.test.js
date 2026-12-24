@@ -69,7 +69,7 @@ describe("① ② fristenAuffrischen", () => {
   });
 });
 
-describe("③ Josan : les sources du bureau", () => {
+describe("③ Wily : les sources du bureau", () => {
   const BUERO = ["zwillingZustand", "zwillingKatalog", "zwillingMeineAblaeufe", "zwillingRegler", "zwillingAutonomie", "zwillingEineSkala"];
   it("drole null (le Mitarbeiter, sa personne) : null, aucune porte appelée", async () => {
     vi.resetModules(); speicher(null);

@@ -29,7 +29,7 @@ export function PruefFrage({ welt, onZiel = null, darf = false, stellen = undefi
   return (
     <div className="psp-frage" data-anker="lohn-pruef-frage">
       <div className="psp-feld">
-        <input type="text" className="pa2-satz-feld" data-anker="lohn-pruef-frage-feld" value={text} aria-label={tt("Frage zum Monat")} placeholder={tt("Frag Josan zu diesem Monat")}
+        <input type="text" className="pa2-satz-feld" data-anker="lohn-pruef-frage-feld" value={text} aria-label={tt("Frage zum Monat")} placeholder={tt("Frag Wily zu diesem Monat")}
           onChange={(e) => { setText(e.target.value); setFrage(""); }} onKeyDown={(e) => { if (e.key === "Enter") los(text); }} />
         <button type="button" className="pa2-btn" data-anker="lohn-pruef-frage-los" disabled={!text.trim()} onClick={() => los(text)}>{tt("Fragen")}</button>
       </div>

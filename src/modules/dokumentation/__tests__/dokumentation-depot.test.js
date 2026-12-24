@@ -374,7 +374,7 @@ describe("⑥ Un refus n'écrit RIEN", () => {
 
   it("la Geschäftsführung, elle, documente l'Abteilung de tout le monde", async () => {
     const r = await dokumentationRepository.zusammenstellen({
-      abteilungId: "kraftstoff", art: "tag", datum: T, drole: "chefin", akteur: "Sabine Josan" });
+      abteilungId: "kraftstoff", art: "tag", datum: T, drole: "chefin", akteur: "Sabine Wily" });
     expect(r.abteilung.label).toBe("Kraftstoff");
   });
 });

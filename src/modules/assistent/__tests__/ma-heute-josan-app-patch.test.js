@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
 describe("SMART-JA09 · le patch App.jsx (A.chef-uniques)", () => {
-  it("l'onglet Heute du Mitarbeiter passe son plan à Josan (maWochen={data.weeks})", () => {
+  it("l'onglet Heute du Mitarbeiter passe son plan à Wily (maWochen={data.weeks})", () => {
     const zeile = APP.split("\n").find((z) => z.includes('{tab==="heute"&&!maDokId&&<AssistentFrage'));
     expect(zeile, "le montage de l'onglet Heute").toBeTruthy();
     expect(zeile).toContain("maWochen={data.weeks}");

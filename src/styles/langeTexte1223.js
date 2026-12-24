@@ -20,6 +20,20 @@ export const LANGE_TEXTE_1223_CSS = `
 .shell :where(.content,.modal) .drow.taa-row>.w150.dchip{flex:0 0 auto;width:auto}
 .shell :where(.content,.modal) .drow.taa-row>.w150.dchip>.wchip{width:auto}
 .shell :where(.content,.modal) .vlf-e-m>.kf-chip{column-gap:.3125rem}
+/* 24.12., Telefon (MA-TELEFON) : Verlauf in der Schrift des Hauses, wer es war als Text statt als grauer Kasten */
+@media (max-width:640px){.shell .content .vlf-liste .vlf-e :is(.vlf-zeit,.vlf-wer-m,.vlf-wandel){font-family:var(--jf)}.shell .content .vlf-liste .vlf-e-m>.kf-chip.kf-chip.kf-chip{display:block;min-height:0;padding:0;border:0;border-radius:0;background:none;text-align:start}.shell .content .vlf-liste .vlf-e-m .vlf-wer-m{display:block;margin-left:0;font-size:var(--fs-sm)}}
+/* Zeile mit « Öffnen » : der Text links, der Knopf immer rechts, nie mal so, mal so */
+@media (max-width:640px){.shell .content .koo-warnzeile{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--sp-3)}.shell .content .koo-warnzeile>span:first-child{flex:1 1 auto;min-width:0}.shell .content .koo-warnzeile>.grow{display:none}.shell .content .koo-warnzeile>.btn-ghost{flex:none;margin:0}}
+/* Material : was fehlt, wo und ab wann steht ganz da, auch bei 360 */
+@media (max-width:640px){.shell .content .mat-engpass-card .mat-engpass-kurz.mat-engpass-kurz{display:block;flex:1 1 100%;min-width:0;max-width:100%;overflow:visible;white-space:normal;text-overflow:clip;text-transform:none;letter-spacing:0;font-size:var(--fs-sm);line-height:1.4}.shell .content .mat-engpass-card .mat-engpass-zeile.mat-engpass-zeile{height:auto;max-height:none;overflow:visible}}
+/* Pastille que l'on touche, dans une carte de tableau : la surface de 44 px reste, la couleur garde sa hauteur de pastille */
+@media (max-width:640px){.shell:not(#tel-tablet):not(#pille) .content td[data-lbl]>.wchip.wchip[role=button]{position:relative;min-height:0;overflow:visible}.shell:not(#tel-tablet):not(#pille) .content td[data-lbl]>.wchip.wchip[role=button]::after{content:"";position:absolute;inset:-10px 0}}
+/* Anträge am Telefon : « Ablehnen » und « Genehmigen » nebeneinander, gleich breit ; die Box fasst einen ganzen Antrag mit der Zeile des Zwillings */
+@media (max-width:640px){.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:8px}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>:not(.ok,.no){grid-column:1/-1;margin:0}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>.no{order:-2}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>.ok{order:-1}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>:is(.ok,.no,.btn-ghost){width:100%;justify-content:center;text-align:center}.shell .content .rf-komm-antr .sec-b.sec-b:has(.zfg){max-height:min(82dvh,44rem)}}
+/* « Warum? » einer Zwilling-Zeile : immer unter dem Grund, am selben Rand */
+@media (max-width:640px){.shell .content .zvh-grund>.zvh-warum.zvh-warum-zeile{display:block;width:max-content;margin:.25rem 0 0}.shell .content .zvh-grund>.zvh-warum.zvh-warum-zeile[open]{width:auto}}
+/* « Warum? » unter den Zahlen : gleiche Fläche und gleicher Rand wie die Zahl daneben */
+@media (max-width:640px){.shell .ko-schirm .hk-zeile{padding:var(--sp-1) var(--sp-3);background:var(--flaeche)}}
 .shell :where(.content,.modal) .rf-komm-wa .wax-list>.wax-row{flex:0 0 auto}
 .shell :where(.content,.modal) .rf-komm-wa .wax-tag{white-space:nowrap;flex:0 0 auto}
 /* longs noms : la colonne du nom d'abord, les pastilles sur plusieurs lignes sans coins ovales */

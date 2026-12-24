@@ -15,7 +15,8 @@ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { besterPlanVorSendenAn } from "./schalter.js";
-import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "./sicht.js";
+import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, montagHeute, heuteBerlin } from "./sicht.js";
+import { schichtenOhneFunktion } from "../../../lib/planung/wochenVorschlag.js";
 
 // Habillage (MA-TELEFON, 24.12., « des écrans premium seulement », porté sur le modèle de sicht.js ; ordre COORD 16:53) : UNE carte de la maison,
 // une ligne de haut tant qu'on n'ouvre pas : le chiffre fort, la phrase, UN bouton plein « Übernehmen », « Ansehen » discret. Ouverte : d'abord ce qui
@@ -30,6 +31,10 @@ const CSS = `.bpvs{margin:0 0 12px;padding:10px 16px;border:1px solid var(--lini
 .bpvs-tun{display:flex;flex-wrap:wrap;gap:8px}
 .bpvs-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
 .bpvs-liste{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
+.bpvs-ohne{margin:0;padding:8px 0 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-body);overflow-wrap:anywhere}
+.bpvs[data-art="ohne"]{display:block}.bpvs[data-art="ohne"] .bpvs-ohne{padding:0}
+.bpvs .bpvs-ohne-liste{margin:6px 0 0;padding:0;list-style:none;font-size:var(--fs-sm);line-height:1.6;color:var(--tx-muted);max-height:none;overflow:visible}
+.bpvs .bpvs-ohne-liste li{border:0;padding:0;margin:0}
 .bpvs-hinweis{margin:0;padding:10px 0 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-muted)}
 .bpvs-liste ul{margin:0;padding:0;list-style:none;max-height:26rem;overflow-y:auto}
 .bpvs-liste li{min-width:0}
@@ -52,15 +57,17 @@ const CSS = `.bpvs{margin:0 0 12px;padding:10px 16px;border:1px solid var(--lini
  *  juste devant « Plan senden », hors de son dépliant. Au bureau cette page n'est pas une colonne flex : la règle n'y fait rien. */
 const ORT_CSS = `[data-anker="plan"]:has(>.wm)>.bpvs-ort:has(+.dispo-falte){order:1;margin-top:var(--sp-3,12px);min-width:0}`;
 
-/** Le lundi (JJJJ-MM-TT) du jour de Berlin. */
-export function montagHeute(jetzt = Date.now()) {
-  const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(jetzt));
-  const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-  return d.toISOString().slice(0, 10);
-}
 
 /** Ce qui se voit, sans état : la carte, ses gestes, et sous « Ansehen » les lignes à cocher puis ce qui reste à régler. */
-export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, onUm, onNehmen, onSoSenden = null, onGeste = null }) {
+export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, onUm, onNehmen, onSoSenden = null, onGeste = null, ohne = null }) {
+  // 24.12 : des Schichten sans personne et sans fonction : le moteur ne les compte pas, la carte ne se dit donc jamais « der beste » à côté d'elles
+  const ohneListe = ohne ? <ul className="bpvs-ohne-liste" data-anker="plan.bester-plan-ohne-funktion">{ohne.zeilen.map((z, i) => <li key={i}>{z}</li>)}</ul> : null;
+  if (ohne && (!sicht || sicht.art === "bester")) return (<>
+    <style>{CSS}</style>
+    <div className="bpvs no-print" data-anker="plan.bester-plan" data-art="ohne" role="status">
+      <p className="bpvs-ohne"><b>{tt("Funktion fehlt")}.</b> {tt(ohne.satz)}</p>{ohneListe}
+    </div>
+  </>);
   if (!sicht) return null;
   if (sicht.art === "bester") return (<>
     <style>{CSS}</style>
@@ -79,11 +86,12 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
     <section className="bpvs no-print" data-anker="plan.bester-plan" data-art="besser" aria-label={tt("Besserer Plan möglich")}>
       <div className="bpvs-kopf">
         <div className="bpvs-satz" role="status">
-          <span className="bpvs-zahl">{sicht.zahl}</span>
+          <span className="bpvs-zahl">{sicht.zahl} besetzt</span>
           <span className="bpvs-was">{tt("Besserer Plan möglich")}{sicht.titel ? <>: {tt(sicht.titel)}</> : null}</span>
         </div>
         {auf ? null : tun}
       </div>
+      {ohne ? <p className="bpvs-ohne" data-anker="plan.bester-plan-nicht-gerechnet">{ohne.zahl === 1 ? tt("Nicht mitgerechnet: 1 Schicht ohne Person und ohne Funktion.") : `${tt("Nicht mitgerechnet")}: ${ohne.zahl} ${tt("Schichten ohne Person und ohne Funktion.")}`}</p> : null}
       {auf && <div className="bpvs-liste" data-anker="plan.bester-plan-schritte">
         {sicht.hinweis ? <p className="bpvs-hinweis">{tt(sicht.hinweis)}</p> : null}
         <ul>{zeilen.map((z) => (
@@ -98,6 +106,7 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
         {(sicht.klaeren || []).length > 0 && <><h4>{tt("Noch zu klären")}</h4>{sicht.klaeren.map((k, i) => (
           <div className="bpvs-klaeren" key={i}><p>{tt(k.text)}</p>
             {k.geste && onGeste ? <button type="button" className="btn-ghost" data-geste="bester-plan-klaeren" onClick={() => onGeste(k.geste.view)}>{tt(k.geste.label)}</button> : null}</div>))}</>}
+        {ohne ? <><h4>{tt("Funktion fehlt")}</h4><p className="bpvs-ohne">{tt(ohne.satz)}</p>{ohneListe}</> : null}
         {tun}
       </div>}
     </section>
@@ -112,10 +121,11 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
  */
 export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toast = () => {}, rechnen = null, uebergeben = null, jetzt = null }) {
   const an = besterPlanVorSendenAn() && !!darf && !!week;
-  const dieseWoche = useMemo(() => { try { return an && String(montagVon(week)) === montagHeute(jetzt == null ? Date.now() : jetzt); } catch { return false; } }, [an, week, jetzt]);
+  const [beimStart] = useState(() => Date.now()), nun = jetzt == null ? beimStart : jetzt;   // l'heure se lit une fois, au montage : le rendu reste pur
+  const dieseWoche = useMemo(() => { try { return an && String(montagVon(week)) === montagHeute(nun); } catch { return false; } }, [an, week, nun]);
   const [erg, setErg] = useState(null), [auf, setAuf] = useState(false), [aus, setAus] = useState(() => new Set()), lauf = useRef(0);
   useEffect(() => {
-    if (!dieseWoche) { setErg(null); return undefined; }
+    if (!dieseWoche) return undefined;   // une autre semaine : rien ne se montre (plus bas), rien n'est à effacer
     const nr = ++lauf.current; let lebt = true;
     const los = async () => {
       try {
@@ -127,7 +137,8 @@ export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toa
     return () => { lebt = false; if (typeof halt === "function") halt(); };
   }, [dieseWoche, week, rechnen, jetzt]);
   const sicht = useMemo(() => (erg && erg.V ? besterPlanSicht(erg.V, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), titelVon: erg.titelVon || ((o) => o.titel), wochenTag: (week && week.tag) || "" }) : null), [erg, week]);
-  if (!dieseWoche || !sicht) return null;
+  const ohne = useMemo(() => { try { return dieseWoche ? ohneFunktionSicht(schichtenOhneFunktion(week), { heute: heuteBerlin(nun) }) : null; } catch { return null; } }, [dieseWoche, week, nun]);
+  if (!dieseWoche || (!sicht && !(ohne && erg))) return null;   // la phrase « Funktion fehlt » vient avec le résultat du calcul, pas avant : la carte n'apparaît qu'une fois
   const nehmen = async () => {
     const geste = gesteAus(erg.V, sicht, { aus, ruf: `bester-plan-${Date.now()}` });
     if (!geste) { console.warn("[bester-plan] kein Schritt für die App", sicht.schritte.map((s) => [s.schichtId, !!s.person, !!s.fahrzeug, s.fahrzeugId ? "fz" : "ma"])); setAuf(true); toast(tt("Diesen Plan kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
@@ -140,5 +151,5 @@ export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toa
   // un geste de « noch zu klären » ouvre l'écran de l'app où il se fait ; l'app juge le droit (suche/ziel.js)
   const geste = async (view) => { try { (await import("../../suche/ziel.js")).zuSchirm(view, ""); } catch (e) { toast(e && e.message ? e.message : String(e), "err"); } };
   return (<div className="bpvs-ort no-print" data-anker="plan.bester-plan-ort"><style>{ORT_CSS}</style>
-    <BesterPlanZeile sicht={sicht} auf={auf} aus={aus} onAuf={() => setAuf(!auf)} onUm={um} onNehmen={nehmen} onSoSenden={onSoSenden} onGeste={geste} /></div>);
+    <BesterPlanZeile sicht={sicht} ohne={ohne} auf={auf} aus={aus} onAuf={() => setAuf(!auf)} onUm={um} onNehmen={nehmen} onSoSenden={onSoSenden} onGeste={geste} /></div>);
 }

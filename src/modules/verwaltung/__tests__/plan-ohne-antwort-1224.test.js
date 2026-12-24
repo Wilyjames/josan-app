@@ -40,7 +40,7 @@ test("mit Antwort « fehlt » ist es ein Konflikt, wie bisher", async () => {
   medizinProfilSetzen("einsatzleiter"); const k = kontext(); wochenBefund(k, WOCHE); expect(nachweiseOffenText()).toBe("Pflichtnachweise: werden geprüft"); await medizinAbwarten();
   expect(dok(wochenBefund(k, WOCHE)).map((z) => z.text)).toEqual(["Pflichtnachweis"]); const l = zuTun({ week: WOCHE, stammdaten: SD, tuerKontext: k }); expect(tuerP(l)).toHaveLength(2); expect(l.ungeprueft).toBeUndefined();
 });
-test("die anderen Leser: Radar, « gesperrt für », Frage an Josan", async () => {
+test("die anderen Leser: Radar, « gesperrt für », Frage an Wily", async () => {
   medizinProfilSetzen("material"); const lies = (d) => nichtPlanbar(SD.mitarbeiter, d, [med, schein], { a: ["425"], b: ["425"] }, new Date(), SD); lies([]); await medizinAbwarten();
   expect(nurGeurteilt(lies([]))).toEqual({ liste: [], offen: 2 }); const g = nurGeurteilt(lies([ALT])); expect(g.liste.map((x) => [x.name, x.alleFunktionen, x.gesperrteFunktionen])).toEqual([["Bert Probe", false, ["425"]]]);
   expect(angefragteSperren([], [med], new Date(), null, ["425"], "a").funktionen).toEqual([]);

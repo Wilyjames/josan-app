@@ -14,7 +14,7 @@ export const NAME = Object.freeze({
   ressourcen: "Ressourcen", konformitaet: "Verwaltung & Nachweise", kommunikation: "Kommunikation", ablaeufe: "Abläufe & Netz", zentral: "Zentrale",
 });
 export const AUSGESCHLOSSEN = Object.freeze([
-  { key: "lohn", name: "Lohn", stufe: "immer Stufe 1", satz: "Josan liest Lohn nicht, zählt nichts, schickt nichts." },
+  { key: "lohn", name: "Lohn", stufe: "immer Stufe 1", satz: "Wily liest Lohn nicht, zählt nichts, schickt nichts." },
   { key: "geld", name: "Geld · Lexoffice", stufe: "nie automatisch", satz: "Kraftstoff-Belege gehen nur nach deinem Ja an Lexoffice, auf jeder Stufe." },
 ]);
 export const STOPP_STUFE = 1;

@@ -7,7 +7,8 @@
 //     restent deux semaines ;
 //   · un lien négatif disparaissait sans un mot ; ici il est rendu à part (`gegenlaeufig`), jamais comme une suggestion ;
 //   · le résultat ne disait pas sa méthode ; ici `methode: "q6-v2"` (l'ancienne trace reste lisible : sans clé, rien ne change).
-//  Le minimum (MIN_WOCHEN = 4) s'applique aux PAIRES ALIGNÉES ; une série constante ou trop courte → non mesurée.
+//  24.12.2026 : plus de minimum de 4 semaines. Dès deux PAIRES ALIGNÉES le lien est mesuré et dit avec son nombre de semaines ; une seule
+//  semaine ou une série constante → non mesurée (une corrélation n'y existe pas).
 //  AUS (clé absente, ≠ « an », carte illisible) : aucune de ces fonctions n'est appelée, l'app est identique à l'octet.
 //  Pur, sauf la lecture de la clé. Aucun nom.
 // ============================================================

@@ -153,7 +153,7 @@ export const ZENTRALEN = Object.freeze([
   // Inhaber 03.11 soir : « tout ce qui est sur la barre de navigation doit être soit inclus dans
   // une Zentrale soit être une Zentrale lui-même … rien que les Zentrale ont le droit d'y être ».
   { id: "assistenz", ic: "✨", linie: "stern", titel: "Assistenz", eigner: "einsatzleiter",
-    satz: "Die Lage, der Josan-Assistent und die offenen Entscheidungen.",
+    satz: "Die Lage, Wily und die offenen Entscheidungen.",
     glieder: [
       { view: "lage", unter: "Was jetzt zählt — der Tag in einem Blick." },
       { view: "assistent", unter: "Fragen an die App, in ganzen Sätzen." },

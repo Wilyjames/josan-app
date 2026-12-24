@@ -19,7 +19,7 @@ const welt = () => {
   return { f, seite, H, sende: (data, o = {}) => [...H].forEach((h) => h({ data, origin: f.location.origin, source: seite, ...o })) };
 };
 
-describe("Josan aus der Seite", () => {
+describe("Wily aus der Seite", () => {
   it("l'assistant existant reconnaît chaque phrase proposée par la page", () => {
     const w = { data: { weeks: [], stammdaten: {} }, jetzt: new Date("2026-12-22T08:00:00Z") };
     const stumm = [...PHRASEN, "Wer arbeitet am 23.12.2026?"].filter((t) => { const r = frageStellen(t, { drole: "chefin", person: { name: "Probe Eins" } }, w); return !r.erkannt || r.refus || r.praezisierung; });

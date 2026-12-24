@@ -12,7 +12,7 @@ const json = (f) => JSON.parse(readFileSync(new URL(`../../../../scripts/css-mob
 const TEL = '.maapp .macontent>.jd-band-ende,.maapp .macontent>[data-anker="assistent.feld"]{margin-inline:var(--sp-4)}';
 const DK = '.maapp:has(.mx-side) .macontent>.jd-band-ende,.maapp:has(.mx-side) .macontent>[data-anker="assistent.feld"]{margin-inline:calc(var(--sp-4) * 2)}';
 
-describe("MA-DESIGN-2c · bande et panneau Josan dans la gouttière", () => {
+describe("MA-DESIGN-2c · bande et panneau Wily dans la gouttière", () => {
   it("① règles", () => { expect(MQ2_CSS).toContain(TEL); expect(MQ2_CSS).toContain(DK); expect(MQ2_CSS.indexOf(DK)).toBeGreaterThan(MQ2_CSS.indexOf(TEL)); });
   it("② sonde : 0", () => {
     const j = json("ma-josan-gouttiere.json"); expect(j.mutant).toBe(false); expect(j.rot).toBe(0);

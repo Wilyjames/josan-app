@@ -407,7 +407,7 @@ describe("RENDU · les etats du Schicht-Detail", () => {
     }
   });
 
-  it("UN INCONNU RESTE INCONNU — la propriete de la mesure ne devient jamais Josan", () => {
+  it("UN INCONNU RESTE INCONNU — la propriete de la mesure ne devient jamais Wily", () => {
     const h = detail({ z: { eigentum: { massnahme: "unbekannt" } } });
     expect(h).toContain("unbekannt");
     expect(h, "et l inconnu se lit dans sa pastille ambre, pas dans un bouton")

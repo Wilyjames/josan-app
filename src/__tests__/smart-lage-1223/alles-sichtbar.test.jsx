@@ -11,7 +11,7 @@ describe("rien de replié dans la Lage", () => {
     expect(ort.every((x) => x > 0)).toBe(true); expect([...ort].sort((x, y) => x - y)).toEqual(ort);
     expect(s).not.toContain("Alle Zahlen und Ansichten");   // plus de clic en trop
   });
-  it("« Josan denkt mit » (ce qui vient, les sept dimensions, les ordres, la mesure) se lit sans clic, tout en bas, jamais dans le bloc fermé", () => {
+  it("« Wily denkt mit » (ce qui vient, les sept dimensions, les ordres, la mesure) se lit sans clic, tout en bas, jamais dans le bloc fermé", () => {
     const s = lies("src/modules/smart/components/LageNeu.jsx"), denkt = s.indexOf('data-anker="lage.denkt"'), zu = s.indexOf("</Block>", s.indexOf('anker="lage.mehr"'));
     expect(denkt).toBeGreaterThan(zu); expect(s).toContain("{zahlen || mehr ? <div");   // après le premier dessin
     for (const x of ["<Horizonte liste", "<Dimensionen dimensionen", "<Auftraege auftraege", "{messung}"]) { expect(s.indexOf(x), x).toBeGreaterThan(denkt); expect(s.indexOf(x, s.indexOf(x) + 1), x).toBe(-1); }

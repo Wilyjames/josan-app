@@ -1,0 +1,181 @@
+// ============================================================
+//  24.12.2026 · T2 (SMART-ZWILLING-TIEF-1224) — DIE FOLGEN VOR JEDER GESTE : LA PIÈCE COMMUNE.
+//  « Le Zwilling dirige, et il est partout » : avant le geste, UNE ligne calme dit ce qu'il provoque et la meilleure solution.
+//   « 15 Std. · offen in 1 Schicht. Beste Lösung: 1 Person springt ein. Danach bleibt nichts offen. » · Übernehmen · Ansehen · Im Zwilling öffnen
+//   · le calcul est celui de la ville (rechnen.js → simkern) : le même nombre dans l'écran, chez Wily et dans la ville ;
+//   · « Ansehen » : les pas de la solution (qui, où, quand), ce qui reste à régler, ce que le geste rend rouge, qui en entend parler,
+//     le coût pour qui voit les montants, puis l'aperçu d'hier (`mehr`) ;
+//   · « Übernehmen » : la feuille existante de l'app (elle relit, demande Ja, garde « Rückgängig ») ; seulement pour qui écrit au plan ;
+//   · « Im Zwilling öffnen » : le cas dans la ville, pour qui a la ville.
+//  Le bouton du geste n'attend JAMAIS cette ligne ; rien n'est écrit ici. Pas lu : la ligne se tait et l'écran d'hier reste (`mehr`).
+//  Même habit et mêmes mots que la carte avant « Plan senden » (einsatzsteuerung/besterPlan). Aucune couleur en dur, clair et sombre.
+// ============================================================
+import { useEffect, useMemo, useRef, useState } from "react";
+import { tt } from "../../i18n.js";
+import LinienIcon from "../gemeinsam/LinienIcon.jsx";
+import { imLeerlauf } from "../../lib/imLeerlauf.js";
+import { verlaufAkteur } from "../../lib/akteurKarte.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import { aktuellerLeser } from "../v2/anschluss/sicht.js";
+import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
+import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
+import { folgenSicht } from "./sicht.js";
+
+const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
+.zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
+.zfg[data-art=ruhig] svg{flex:none;color:var(--akzent-tx)}
+.zfg[data-art=rechnet]{color:var(--tx-muted)}
+.zfg-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.zfg-satz{flex:1 1 18rem;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;overflow-wrap:anywhere}
+.zfg-fall{flex:1 1 100%;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.zfg-zahl{flex:none;font-size:var(--fs-xl);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--tinte)}
+.zfg-was{flex:1 1 14rem;min-width:0;font-size:var(--fs-md);line-height:1.4;color:var(--tx-body)}
+.zfg-was b{font-weight:650;color:var(--tinte)}
+.zfg-tun{display:flex;flex-wrap:wrap;gap:8px}
+.zfg-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
+.zfg-auf{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
+.zfg-auf h4{margin:0;padding:12px 0 4px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
+.zfg-auf ul{margin:0;padding:0;list-style:none}
+.zfg-auf li{display:flex;flex-wrap:wrap;gap:0 8px;min-width:0;padding:6px 0;font-size:var(--fs-md);line-height:1.4;color:var(--tinte);overflow-wrap:anywhere}
+.zfg-auf li+li{border-top:1px solid var(--linie-weich)}
+.zfg-wann{color:var(--tx-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.zfg-wer{font-weight:650}
+.zfg-label{flex:none;font-weight:650}
+.zfg-auf p{margin:0;padding:6px 0;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
+.zfg-auf p.zfg-leise{color:var(--tx-muted)}
+.zfg-auf .zfg-tun{margin-top:12px;padding-bottom:4px}
+.zfg-mehr{margin-top:8px}
+@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun button{flex:1 1 auto;min-width:0;min-height:44px;padding-inline:10px}.zfg-auf li{flex-direction:column;gap:0}}
+.zfg-blatt{box-sizing:border-box;position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;margin:0;padding:0 16px max(12px,env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:var(--flaeche);color:var(--tinte);overflow-y:auto;overscroll-behavior:contain;text-align:left}
+.zfg-blatt::backdrop{background:rgb(4 12 20 / .5)}
+.zfg-blatt>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;margin:0 -16px;padding:12px 8px 8px 16px;border-bottom:1px solid var(--linie-weich);background:var(--flaeche)}
+.zfg-blatt>header .zfg-satz{gap:2px 10px}
+.zfg-zu{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--tx-body);font-size:var(--fs-xl);line-height:1}
+.zfg-blatt .zfg-auf{margin:0;border:0}
+.zfg-blatt .zfg-auf>.zfg-tun{position:sticky;bottom:calc(-1 * max(12px,env(safe-area-inset-bottom)));margin:8px -16px 0;padding:10px 16px 12px;border-top:1px solid var(--linie-weich);background:var(--flaeche)}`;
+
+/** Am Telefon öffnet « Ansehen » ein Blatt über dem Schirm (die Liste der Anträge ist eine Box, sie schnitt die Antwort ab) ; am Schreibtisch bleibt es an seiner Stelle. */
+const amTelefon = () => { try { return window.matchMedia("(max-width:620px)").matches && typeof HTMLDialogElement !== "undefined" && !!HTMLDialogElement.prototype.showModal; } catch { return false; } };
+function Blatt({ kopf, onZu, children }) {
+  const ref = useRef(null);
+  useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => { if (d && d.open) d.close(); }; }, []);
+  return <dialog ref={ref} className="zfg-blatt" aria-label={tt("Was das auslöst")} onCancel={(e) => { e.preventDefault(); onZu(); }} onClick={(e) => { if (e.target === e.currentTarget) onZu(); }}>
+    <header>{kopf}<button type="button" className="zfg-zu" aria-label={tt("Schließen")} onClick={onZu}>×</button></header>{children}</dialog>;
+}
+
+const profilJetzt = () => { try { const a = verlaufAkteur(); return (a && a.drole) || ""; } catch { return ""; } };
+/** Ce que ce profil peut faire de la ligne : la lire (droit au plan), prendre la solution (écrit au plan), voir les montants, ouvrir la ville. */
+export function rechteJetzt(profil = profilJetzt()) {
+  let lesen = false, nehmen = false;
+  try { lesen = aktuellerLeser().darf.plan === true; } catch { lesen = false; }
+  try { nehmen = !!profil && darfSchreiben("plan", profil, schreibRechteAktuell()) === true; } catch { nehmen = false; }
+  return { profil, lesen, nehmen };
+}
+
+/** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null }) {
+  if (!sicht) return null;
+  if (sicht.art === "rechnet") return (<>
+    <style>{CSS}</style>
+    <div className="zfg no-print" data-anker="zwilling.folgen" data-art="rechnet" data-geste={geste} role="status">{tt("Der Zwilling rechnet, was das auslöst …")}</div>
+    {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
+  </>);
+  if (sicht.art === "ruhig") return (<>
+    <style>{CSS}</style>
+    <div className="zfg no-print" data-anker="zwilling.folgen" data-art="ruhig" data-geste={geste} role="status">
+      <LinienIcon name="check" size={18} /><span>{tt(sicht.satz)}</span>
+    </div>
+    {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
+  </>);
+  const zeilen = (plan && plan.zeilen) || [], klaeren = (plan && plan.klaeren) || [];
+  const tun = <div className="zfg-tun">
+    {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt("Übernehmen")}</button> : null}
+    <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
+    {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
+  </div>;
+  const blatt = auf && amTelefon();
+  const satz = <div className="zfg-satz" role="status">
+    {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
+    <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}</b> : tt(sicht.loesung.satz)}</span>
+  </div>;
+  const detail = auf ? <div className="zfg-auf" data-anker="zwilling.folgen.auf">
+    {zeilen.length > 0 && <><h4>{tt("Die Lösung, Schritt für Schritt")}</h4><ul>{zeilen.map((z) => (
+      <li key={z.id}><span className="zfg-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span><span>{z.ort}</span>
+        <span><span className="zfg-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span></li>))}</ul></>}
+    {klaeren.length > 0 && <><h4>{tt("Noch zu klären")}</h4>{klaeren.map((k, i) => <p key={i}>{tt(k.text)}</p>)}</>}
+    {sicht.teile.length > 0 && <><h4>{tt("Was das auslöst")}</h4><ul>{sicht.teile.map((t) => (
+      <li key={t.key} data-bedingung={t.key}><span className="zfg-label">{tt(t.label)}</span><span>{tt(t.text)}</span></li>))}</ul></>}
+    {sicht.wer.length > 0 && <><h4>{tt("Wer davon erfährt")}</h4>{sicht.wer.map((t, i) => <p key={i}>{tt(t)}</p>)}</>}
+    {sicht.kosten ? <><h4>{tt("Kosten")}</h4><p data-anker="zwilling.folgen.kosten">{tt(sicht.kosten)}</p></> : null}
+    {sicht.nichtGelesen.length > 0 && <p className="zfg-leise">{tt("Nicht gelesen")}: {sicht.nichtGelesen.map((x) => tt(x)).join(", ")}. {tt("Die Rechnung gilt ohne sie.")}</p>}
+    <p className="zfg-leise">{tt("Gerechnet, nicht ausgeführt. Du entscheidest.")}</p>
+    {tun}
+    {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
+  </div> : null;
+  return (<>
+    <style>{CSS}</style>
+    <section className="zfg no-print" data-anker="zwilling.folgen" data-art="folgen" data-geste={geste} aria-label={tt("Was das auslöst")}>
+      <div className="zfg-kopf">
+        {satz}
+        {auf && !blatt ? null : tun}
+      </div>
+      {blatt ? <Blatt kopf={satz} onZu={onAuf}>{detail}</Blatt> : detail}
+    </section>
+  </>);
+}
+
+/**
+ * @param geste   un nom de ereignis.js#GESTEN ; `daten` : ce que l'écran tient déjà (antrag …)
+ * @param still   dans une liste (une ligne par carte) : seulement quand le geste touche quelque chose ; ni « rechnet », ni « nichts betroffen »
+ * @param mehr    l'aperçu d'hier : montré seul tant que rien n'est lu, sous « Ansehen » ensuite. Rien n'est perdu.
+ * @param rechnen, uebergeben, oeffnen, rechte, preis   portes de banc (défaut : rechnen.js, chargé à la demande)
+ */
+export default function FolgenVorGeste({ geste, daten, mehr = null, still = false, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
+  const R = useMemo(() => rechte || rechteJetzt(), [rechte]);
+  const q = useMemo(() => (R.lesen ? ereignisseAus(geste, daten) : null), [R.lesen, geste, daten]);
+  const schluessel = gesteSchluessel(q);
+  const [erg, setErg] = useState({ k: "", e: undefined }), [auf, setAuf] = useState(false), lauf = useRef(0);
+  useEffect(() => {
+    if (!schluessel) return undefined;
+    const nr = ++lauf.current; let lebt = true;
+    const los = async () => {
+      try {
+        const M = rechnen ? null : await import("./rechnen.js"), f = rechnen || M.folgenRechnen;
+        const [e, geld] = await Promise.all([f(q.ereignisse, jetzt == null ? {} : { jetzt }), geldVon(R.profil)]);
+        const bett = e && geld ? await (preis || (M || await import("./rechnen.js")).bettJeNacht)() : null;
+        const stadt = !e || !q.ziel ? false : oeffnen ? true : await stadtDa(R.profil);
+        if (lebt && nr === lauf.current) setErg({ k: schluessel, e: e ? { ...e, geld, bett, stadt } : null });
+      } catch (e) { console.warn("[folgen] nicht gerechnet", e); if (lebt && nr === lauf.current) setErg({ k: schluessel, e: null }); }
+    };
+    const halt = imLeerlauf(los, 1500);   // après l'affichage : le bouton du geste est déjà là
+    return () => { lebt = false; if (typeof halt === "function") halt(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [schluessel, rechnen, jetzt]);
+  const e = erg.k === schluessel ? erg.e : undefined;
+  const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel) }) : null), [e]);
+  const plan = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
+  if (!q) return mehr;                                             // geste inconnu, ou pas le droit de lire le plan : l'écran d'hier
+  if (e === undefined) return still ? mehr : <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
+  if (!sicht || (still && sicht.art === "ruhig")) return mehr;                                         // pas lu, ou refusé par le moteur : l'écran d'hier, rien d'inventé
+  const nehmen = async () => {
+    const g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
+    if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
+    try {
+      const f = uebergeben || (await import("./rechnen.js")).folgenUebergeben;
+      if (!(await f({ ...g, titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err");
+    } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
+  };
+  const stadt = async () => {
+    try {
+      const f = oeffnen || (await import("../planspielFassung/josan/oeffnen.js")).stadtOeffnen;
+      if (!f(q.ziel)) toast(tt("Der Digitale Zwilling lässt sich gerade nicht öffnen."), "err");
+    } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
+  };
+  return <FolgenZeile sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
+    onNehmen={R.nehmen ? nehmen : null} onStadt={e.stadt ? stadt : null} />;
+}
+
+/** Qui voit les montants : la règle de la ville (direkt/ich.js), chargée à la demande. Profil inconnu : non. */
+async function geldVon(profil) { try { return (await import("../zwillingNeu/entscheidung/anschluss.js")).geldSicht(profil) === true; } catch { return false; } }
+/** Qui ouvre la ville : la règle de son bouton (josan/oeffnen.js#stadtZeigen). Pas lu : pas de bouton. */
+async function stadtDa(profil) { try { return (await import("../planspielFassung/josan/oeffnen.js")).stadtZeigen(profil) === true; } catch { return false; } }

@@ -16,7 +16,7 @@ import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
 
 export const ROLLE = "20261108260800_team_alle_rolle.sql";
 let db;
-const SD = (ma) => ({ firma: "Josan", schreibrechte: {}, mitarbeiter: ma });
+const SD = (ma) => ({ firma: "Wily", schreibrechte: {}, mitarbeiter: ma });
 const stamm = (v) => db.query("update public.app_state set value = $1 where key = 'app:stammdaten'", [typeof v === "string" ? v : JSON.stringify(v)]);
 beforeAll(async () => {
   expect(migrationsListe()).toContain(ROLLE);

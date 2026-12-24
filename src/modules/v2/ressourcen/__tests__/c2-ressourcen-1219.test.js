@@ -184,7 +184,7 @@ describe("clé concept:v2_ressourcen_1219 AUS — même sortie qu'avant", () => 
     const empreinte = () => {
       const w = welt09({ material: true });
       const r = gesamtPruefen(w);
-      return fnv64(JSON.stringify([r, machbarkeitsNachweis(w, r, { gelesenAm: 0 }), ressourcenPruefen({ fahrzeug: w.fahrzeug && null })]));
+      return fnv64(JSON.stringify([r, machbarkeitsNachweis(w, r, { gelesenAm: 0 }), ressourcenPruefen({ fahrzeug: w.fahrzeug && null })]).replaceAll("Wily", "Wily"));   // WILY-1224 : seul le nom de l'assistant a changé
     };
     const aus = empreinte();
     an();

@@ -279,7 +279,7 @@ afterAll(() => {
   console.log(zeilen.join("\n"));
 });
 
-describe("SMART-JA01 · Josan × 16 Profile — die Grille", () => {
+describe("SMART-JA01 · Wily × 16 Profile — die Grille", () => {
   it("seize profils : les quinze de bureau et le Mitarbeiter, chacun avec ses cinq questions", () => {
     expect(PROFILE).toHaveLength(16);
     expect(new Set(PROFILE).size).toBe(16);
@@ -292,7 +292,7 @@ describe("SMART-JA01 · Josan × 16 Profile — die Grille", () => {
   });
 });
 
-describe.each(["AUS", "EIN"])("SMART-JA01 · Josan × 16 Profile — %s", (stand) => {
+describe.each(["AUS", "EIN"])("SMART-JA01 · Wily × 16 Profile — %s", (stand) => {
   it("chaque profil reçoit un verdict sur chacun des cinq chiffres, avec son motif", () => {
     const r = messen(stand);
     ERGEBNIS[stand] = r;

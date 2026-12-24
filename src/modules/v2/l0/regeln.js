@@ -151,7 +151,9 @@ export function stundenEinmal(posten = [], signale = []) {
 // ------------------------------------------------------------
 //  e · semaines alignées
 // ------------------------------------------------------------
-export const MIN_PAARE = 4;
+//  24.12.2026 (ordre du Chef, « aucun plafond inventé ») : le minimum de 4 paires est parti. 2 n'est pas un réglage : sur une seule semaine
+//  commune une corrélation n'existe pas. Le lien se dit dès qu'il existe, avec le nombre de semaines qui le porte.
+export const MIN_PAARE = 2;
 
 const wocheSchluessel = (x) => {
   const d = txt(x && (x.montag || x.datum));
@@ -195,7 +197,7 @@ export function wochenPaare(a = [], b = []) {
     paare.push({ woche: k, a: va, b: vb });
   }
   const n = paare.length;
-  if (n < MIN_PAARE) return { paare, ausgeschlossen, n, r: null, zustand: "zu_wenig", text: `${n} gemeinsame Wochen · zu wenig, nicht messbar` };
+  if (n < MIN_PAARE) return { paare, ausgeschlossen, n, r: null, zustand: "zu_wenig", text: `${n} gemeinsame ${n === 1 ? "Woche" : "Wochen"} · ein Zusammenhang zeigt sich erst ab der zweiten Woche` };
   const r = korrelation(paare.map((p) => p.a), paare.map((p) => p.b));
   if (r == null) return { paare, ausgeschlossen, n, r: null, zustand: "flach", text: `${n} gemeinsame Wochen · Reihe konstant, nicht messbar` };
   const r2 = Math.round(r * 100) / 100;

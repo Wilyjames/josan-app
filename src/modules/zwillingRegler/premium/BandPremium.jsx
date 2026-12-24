@@ -34,7 +34,7 @@ function Band({ s, view, drole, welt, go, listeOffen = false, prognose = null, w
             </div>
             <ZpZahlen label={tt("Stand dieses Bildschirms")}>
               {karte ? <ZpZahl label={tt(karte.text)} wert={String(karte.n)} ton={SCHWERE[karte.ton]} fuss={tt(SCHWERE_TEXT[karte.ton])} anker="zwilling.modul-band.anzahl" /> : <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={laedt ? "…" : String(s.anzahl)} ton={laedt ? "ungemessen" : !s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : laedt ? tt(s.ladeFehler || lueckig ? "nicht gelesen" : "wird geladen") : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />}
-              {!lohn && !laedt ? <ZpZahl label={tt("Stunden im Spiel")} wert={s.stunden != null ? String(s.stunden).replace(".", ",") : null} einheit="h" ton={s.stunden ? "warn" : "ok"} fuss={s.stundenBasis ? tt(s.stundenBasis) : undefined} anker="zwilling.modul-band.stunden" /> : null}
+              {!lohn && !laedt ? <ZpZahl label={tt("Stunden im Spiel")} wert={s.stunden != null && !karte ? String(s.stunden).replace(".", ",") : null} einheit="h" ton={s.stunden ? "warn" : "ok"} fuss={s.stundenBasis ? tt(s.stundenBasis) : undefined} leer={karte ? tt("steht in der Karte") : s.stundenStand ? tt(s.stundenStand) : undefined} anker="zwilling.modul-band.stunden" /> : null}
               {s.ungemessen ? <ZpZahl label={tt("nicht gemessen")} wert={String(s.ungemessen)} ton="ungemessen" fuss={tt("nichts wird angenommen")} /> : null}
             </ZpZahlen>
           </div>

@@ -297,7 +297,7 @@ describe("S10 · rendu serveur (pas un navigateur) — l'écran de l'assistant",
   });
   it("posé dans un écran hôte : le libellé du champ, pas d'en-tête", () => {
     const html = renderToStaticMarkup(createElement(AssistentFrage, { kontext: MALIK, welt: null, speicher: null }));
-    expect(html).toContain("Frage an Josan");
+    expect(html).toContain("Frage an Wily");
     expect(html).not.toContain('data-anker="assistent.buehne"');
   });
   it("sans navigateur, ni micro ni haut-parleur ne sont offerts", () => {

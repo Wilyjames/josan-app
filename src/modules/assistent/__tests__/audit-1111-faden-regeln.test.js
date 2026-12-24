@@ -163,7 +163,7 @@ describe("④ corriger ou préciser une question que l'IA a reformulée", () => 
   });
 });
 
-describe("⑤ « War das hilfreich? » ne se pose pas sous « Josan denkt nach … »", () => {
+describe("⑤ « War das hilfreich? » ne se pose pas sous « Wily denkt nach … »", () => {
   const antwort = { sprache: "de", art: "antwort", saetze: [] };
   it("une réponse la reçoit, l'attente de l'IA non, un refus non", () => {
     expect(zeigtRueckmeldung({ f: antwort })).toBe(true);

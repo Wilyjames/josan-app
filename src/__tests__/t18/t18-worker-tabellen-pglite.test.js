@@ -112,7 +112,17 @@ async function paketVon(f, manifestSchluessel) {
 
 async function gleichWieBuendel(b) {
   const soll = JSON.parse((await q1("select public.sicherung_export_buendel()::text t")).t);
-  expect(Object.keys(b.tabellen).sort()).toEqual(Object.keys(soll.tabellen).sort());
+  // 24.12.2026 (Z0) : depuis 20261224005900 la nuit du Worker copie AUSSI le schéma archiv, que l'export entier n'a jamais porté.
+  //  Rien ne manque : la nuit a plus. Ces tables sont comparées à la base elle-même, ligne pour ligne.
+  const archiv = Object.keys(b.tabellen).filter((t) => t.startsWith("archiv.")).sort();
+  expect(archiv).toEqual((await db.query("select 'archiv.' || c.relname t from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'archiv' and c.relkind in ('r', 'p') and not c.relispartition order by 1")).rows.map((x) => x.t));
+  expect(archiv.length).toBeGreaterThan(0);
+  for (const t of archiv) {
+    const ist = (await db.query(`select to_jsonb(t)::text x from archiv."${t.slice(7)}" t`)).rows.map((x) => JSON.stringify(JSON.parse(x.x))).sort();
+    expect(b.tabellen[t].zeilen.map((x) => JSON.stringify(x)).sort(), t).toEqual(ist);
+    expect(b.tabellen[t].anzahl, t).toBe(ist.length);
+  }
+  expect(Object.keys(b.tabellen).filter((t) => !t.startsWith("archiv.")).sort()).toEqual(Object.keys(soll.tabellen).sort());
   for (const t of Object.keys(soll.tabellen)) {
     expect([b.tabellen[t].anzahl, b.tabellen[t].md5], t).toEqual([soll.tabellen[t].anzahl, soll.tabellen[t].md5]);
     const sortiert = (z) => z.map((x) => JSON.stringify(x)).sort();
@@ -250,7 +260,13 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
   });
 
   it("⑥ la tranche : bornée en SQL, refuse les tables hors export ; le plan égale les empreintes de 432690", async () => {
-    const [s] = await alsRobot("select n, bytes, fertig from public.sicherung_export_scheibe('event_log', '(0,0)'::tid, 3000)");
+    // 24.12.2026 (Z0) : depuis 20261224005900 une table partagée se lit morceau par morceau (« stuecke » du plan), comme le fait le Worker ;
+    //  par son nom entier elle est refusée, pour qu'aucune ligne ne soit lue deux fois.
+    const stuecke = (await q1("select public.sicherung_export_plan() p")).p.tabellen.find((x) => x.tabelle === "event_log").stuecke;
+    expect(stuecke.length).toBeGreaterThan(1);
+    await expect(alsRobot("select * from public.sicherung_export_scheibe('event_log', '(0,0)'::tid, 3000)")).rejects.toThrow(/mehrere Stücke/);
+    let s = null;
+    for (const st of stuecke) { [s] = await alsRobot("select n, bytes, fertig from public.sicherung_export_scheibe($1, '(0,0)'::tid, 3000)", [st]); if (s.n > 0 && !s.fertig) break; }
     expect(s.n).toBeGreaterThan(0);
     expect(Number(s.bytes)).toBeLessThanOrEqual(3000);
     expect(s.fertig).toBe(false);

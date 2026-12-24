@@ -24,8 +24,8 @@ export const V2_ASSISTENT_SCHALTER = "concept:v2_assistent_1218";
 
 export const BLOCK_ID = "ps-assistent-1221";
 export const TEXT = Object.freeze({
-  titel: "Josan-Assistent fragen",
-  satz: "Stell eine Frage zur Woche. Josan antwortet mit den Zahlen des Zwillings und sagt, woher sie kommen. Josan führt nichts aus: eine Bitte um eine Aktion wird nur geprüft.",
+  titel: "Wily fragen",
+  satz: "Stell eine Frage zur Woche. Wily antwortet mit den Zahlen des Zwillings und sagt, woher sie kommen. Wily führt nichts aus: eine Bitte um eine Aktion wird nur geprüft.",
   beispiele: "Beispiele, eines je Fragetyp",
   eingabe: "Deine Frage",
   fragen: "Fragen",

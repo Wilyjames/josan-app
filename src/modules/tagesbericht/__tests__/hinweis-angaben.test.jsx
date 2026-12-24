@@ -82,7 +82,7 @@ describe("① pur : le texte et les règles", () => {
     expect(t).not.toMatch(/\[[^\]]*\]/);
     expect(t).toContain(`Verantwortlich: ${VOLL.verantwortlich}; Kontakt: ${VOLL.kontakt}.`);
     expect(t).toContain(`Art. 9 Abs. 2 lit. b DSGVO (${VOLL.rechtsgrundlagen}).`);
-    expect(t).toContain(`übermittelt werden (${VOLL.auftragsverarbeiter}). Josan`);
+    expect(t).toContain(`übermittelt werden (${VOLL.auftragsverarbeiter}). Wily`);
     expect(t.split(/\n\s*\n/).at(-1)).toBe(`${VOLL.freigabe}, 24.11.2026`);
     expect(t.split(/\n\s*\n/)).toHaveLength(HINWEIS_TEXT.split(/\n\s*\n/).length);
     expect(t).not.toMatch(/<[a-z/!]/i);
