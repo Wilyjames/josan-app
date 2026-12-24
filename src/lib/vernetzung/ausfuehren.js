@@ -88,7 +88,7 @@ function mitStufe5(o, s5, vorher, nachher) {
 /** fix:vernetzung_einmal_1223 (AUS : rien) : réserver au serveur AVANT d'écrire ; une seule session gagne. RPC absente : le chemin d'hier. */
 export const EINMAL_SCHALTER = "fix:vernetzung_einmal_1223";
 const einmalAn = () => { try { return schalterAn(EINMAL_SCHALTER) === true; } catch { return false; } };
-const NICHT_DRAN = Object.freeze(["laeuft", "schon", "stopp", "andere_person"]);   // une autre session l'a, il est déjà fait, il attend la personne du Ja (Vier Augen), ou le Bereich est arrêté : rien d'écrit, pas une erreur
+const NICHT_DRAN = Object.freeze(["laeuft", "schon", "stopp", "andere_person", "nicht_bereit"]);   // une autre session l'a, il est déjà fait, il attend la personne du Ja (Vier Augen), ou le Bereich est arrêté : rien d'écrit, pas une erreur
 /**
  * Z2 (23.12.2026) — UN STOPP RETIENT AUSSI L'ORDRE DÉJÀ PRÉPARÉ (clé zwilling:nach_planspiel_1223, AUS : hier).
  * La réservation du serveur (20261223205000) relit le Stopp dans la même transaction et ne laisse passer qu'une session : elle est donc toujours
@@ -160,12 +160,15 @@ async function reservierenEinmalFragen(porten, p_id) {
   if (r && r.fehler && OHNE_MIGRATION.includes(r.code)) reservierenFehlt.set(f, { am: Date.now(), code: r.code }); else reservierenFehlt.delete(f);
   return r;
 }
+/** T5 lot 6b (24.12.) : cette page tient-elle ce dont le geste a besoin ? Une question qui échoue = pas encore. */
+const bereitFragen = async (g, auftrag) => { try { return (await g.bereit((auftrag && auftrag.entwurf) || {})) === true; } catch { return false; } };
 /** Exécute un ordre « faellig » par le geste enregistré, puis le marque. → { lief, status, grund? } */
 export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" }; const halt1223 = await hebungHalt(auftrag, { porten }); if (halt1223) return halt1223;   // C2-PLAFONDS : fait relu, droit de la session ; seulement les sept pas relevés
   if (!auftrag || auftrag.status !== "faellig") return { lief: false, grund: "nicht_faellig" };
   const g = gesteVon(auftrag.geste);
   if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit ; AVANT de réserver
+  if (g && g.bereit && !(await bereitFragen(g, auftrag))) return { lief: false, grund: "nicht_bereit", text: "Es läuft, sobald der Wochenplan in „Mein digitaler Zwilling“ geladen ist." };   // T5 lot 6b : l'ordre reste « faellig », jamais « nicht gelungen »
   ctx = mitPerson(auftrag, ctx); const halt4 = vierAugenHalt(g, ctx); if (halt4 && halt4.grund === "andere_person") return halt4;   // Vier Augen : AVANT de réserver, l'ordre attend sa session
   const pflicht = !!(g && g.reservieren);   // P3 : ce geste ne s'exécute JAMAIS sans réservation, même clé éteinte
   const halt = haltAn();

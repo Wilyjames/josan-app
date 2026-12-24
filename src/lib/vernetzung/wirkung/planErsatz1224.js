@@ -22,6 +22,8 @@ export const ERSATZ_GESTE = Object.freeze({
   entwurf: (c = {}) => ({ weekTag: txt(c.weekTag), block: ganz(c.block), tag: ganz(c.tag), pi: ganz(c.pi), ersatzMaId: txt(c.ersatzMaId), abwesenderMaId: txt(c.abwesenderMaId) }),
   /** Le droit de la session : écrire dans le Wochenplan. Une session sans ce droit laisse l'ordre à une autre. */
   darf: () => { try { const a = verlaufAkteur() || {}; return darfSchreiben("plan", a.drole, schreibRechteAktuell()) === true; } catch { return false; } },
+  /** Lot 6b : la page a-t-elle le plan en main ? À l'ouverture de l'app il n'est pas encore lu : l'ordre attend, il n'est pas « nicht gelungen ». */
+  bereit: async (e) => (await tun()).ersatzBereit(e),
   ausfuehren: async (e) => (await tun()).ersatzTun(e),
   rueckgaengig: async (e, ctx, ergebnis) => (await tun()).ersatzZurueck(e, ergebnis),
 });

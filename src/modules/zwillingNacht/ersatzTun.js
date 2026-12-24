@@ -21,9 +21,36 @@ export const NICHT_GESCHRIEBEN_TEXTE = Object.freeze(Object.values(NICHT_GESCHRI
 /** Une erreur que l'ordre a le droit de répéter (ausfuehren.js : `sagbar`). */
 export function sagbar(code) { const e = new Error(NICHT_GESCHRIEBEN[code] || NICHT_GESCHRIEBEN.sonst); e.sagbar = true; e.name = "HandNein"; return e; }   // « HandNein » : un refus de l'app AVANT toute écriture (lib/assistent/antwortFehlt.js)
 
+const leuteDa = (sd) => !!(sd && Array.isArray(sd.mitarbeiter) && sd.mitarbeiter.length);
+/** Les noms de cette minute : ce que l'app prête à la main, sinon l'état commun ; rien de lu (Zwilling-Steuerung ouverte seule) : l'app le lit d'abord. */
 async function teile() {
-  const [H, AS] = await Promise.all([import("../planspiel1215/host/plan1222/hand/index.js"), import("../v2/anschluss/appStand.js")]);
+  const [H, AS, F] = await Promise.all([import("../planspiel1215/host/plan1222/hand/index.js"), import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/hand/fenster.js")]);
+  const f = F.handFenster(); if (f && leuteDa(f.stammdaten)) return { H, stand: { sd: f.stammdaten } };
+  if (!leuteDa((AS.appStand() || {}).sd)) { try { await (await import("../v2/anschluss/wocheSelbst1221.js")).wocheSelbstAnstossen({ sofort: true }); } catch (e) { console.warn("[ersatz] Stammdaten nicht gelesen", e); } }
   return { H, stand: AS.appStand() };
+}
+/** Lot 6b (24.12., trouvé en jouant le niveau 4 de bout en bout) : l'app ne prête son plan à la main que dans « Mein digitaler Zwilling », et seulement une
+ *  fois lu. Avant : l'ordre échu partait à l'ouverture de l'app, sans Stammdaten, et finissait « Nichts geschrieben » pour toujours. → true : il peut partir. */
+export async function ersatzBereit(e, porten = {}) {
+  const da = await planDa(porten); if (!da) wecken(porten); return da;
+}
+/** Un ordre attend le plan : on regarde sur place (aucune demande au serveur), et dès que le plan est là les ordres échus repartent, sans attendre le passage suivant (5 min). Un seul réveil à la fois. */
+let wecker = null;
+export const WECKER_MS = 2000;
+const losEcht = async () => (await import("../../lib/vernetzung/ausfuehren.js")).faelligeAusfuehren({});
+function wecken({ los = losEcht, ...porten } = {}) {
+  if (wecker || typeof window === "undefined" && los === losEcht) return;
+  wecker = setInterval(async () => {
+    if (!wecker || !(await planDa(porten).catch(() => false)) || !wecker) return;
+    clearInterval(wecker); wecker = null; try { await los(); } catch (e) { console.warn("[ersatz] Auftrag nicht ausgeführt", e); }
+  }, WECKER_MS);
+}
+/** Banc seulement. */
+export function _bancWeckerLeeren() { if (wecker) clearInterval(wecker); wecker = null; }
+async function planDa({ im = null, fenster = undefined } = {}) {
+  const A = im ? null : await import("../zwillingNeu/entscheidung/anschluss.js"), f = fenster !== undefined ? (typeof fenster === "function" ? fenster() : fenster) : (await import("../planspiel1215/host/plan1222/hand/fenster.js")).handFenster();
+  if (!(im || A.imMeinZwilling)() || !f || !leuteDa(f.stammdaten)) return false;
+  return Array.isArray(f.weeks) && f.weeks.length > 0 && !!f.week && typeof f.updateWeek === "function" && typeof f.darf === "function";
 }
 /** Le brouillon (sans nom) → l'action de la main, avec les noms de CETTE minute ; null : une personne ou la case manque. */
 export function aktionAus(e, stand, ART) {

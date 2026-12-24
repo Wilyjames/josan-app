@@ -52,7 +52,7 @@ export function BerichtBild({ sicht, auf = false, onAuf = null, onSteuerung = nu
             <h4>{tt(g.titel)}</h4>
             <ul>{g.zeilen.map((z) => (
               <li key={z.id}>
-                <span className="zab-was">{tt(z.name)}</span><span className="zab-um">{g.k === "angekuendigt" ? (z.bis ? `${tt("Einspruch bis")} ${z.bis}` : "") : z.um}</span>
+                <span className="zab-was">{tt(z.name)}{z.mal > 1 ? ` (${z.mal}-mal)` : ""}</span><span className="zab-um">{g.k === "angekuendigt" ? (z.bis ? `${tt("Einspruch bis")} ${z.bis}` : "") : z.um}</span>
                 <span className="zab-mehr">{[z.was, z.ergebnis].filter(Boolean).map((x) => tt(x)).join(". ")}</span>
               </li>))}</ul>
           </div>))}

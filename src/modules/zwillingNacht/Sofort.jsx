@@ -4,7 +4,7 @@
 //  personne et par jour, ce qui reste à régler, UN bouton plein « Übernehmen » → la feuille existante de l'app (Ja, Rückgängig), « Später ».
 //  Rien n'est écrit ni envoyé ici. Seul le profil qui voit le Wochenplan la reçoit.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
@@ -30,16 +30,17 @@ const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30r
 .zes-tun{display:flex;gap:8px;margin-top:14px}
 .zes-tun button{flex:1 1 0;min-width:0;min-height:40px;margin:0;justify-content:center;white-space:nowrap}
 .zes-an{margin:12px 0 0;padding:10px 12px;border:1px solid var(--linie-weich);border-radius:10px;font-size:var(--fs-md);line-height:1.4;color:var(--tinte);overflow-wrap:anywhere}
+body:has(.zes) .toasts{bottom:calc(var(--zes-hoch,0px) + 36px)}
 .zes-fehler{margin:8px 0 0;font-size:var(--fs-sm);color:var(--tx-muted)}
 @media (max-width:620px){.zes{left:0;right:0;bottom:0;width:auto;max-height:75vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}.zes-tun button{min-height:44px}}`;
 
 /** Ce qui se voit, sans état. `sicht` : sofortSicht(…). */
-export function SofortBild({ sicht, onNehmen, onSpaeter, fehler = "", ankuendigung = "", onAbsagen = null }) {
+export function SofortBild({ sicht, onNehmen, onSpaeter, fehler = "", ankuendigung = "", onAbsagen = null, ort = null }) {
   if (!sicht) return null;
   const k = sicht.karte;
   return (<>
     <style>{CSS}</style>
-    <section className="zes no-print" role="dialog" aria-label={tt(sicht.titel)} data-anker="zwilling.ersatzplan-sofort" data-zustand={sicht.zustand}>
+    <section ref={ort} className="zes no-print" role="dialog" aria-label={tt(sicht.titel)} data-anker="zwilling.ersatzplan-sofort" data-zustand={sicht.zustand}>
       <div className="zes-kopf"><LinienIcon name="schild" size={20} /><h3>{tt(sicht.titel)}</h3></div>
       <p className="zes-satz" role="status">{tt(sicht.satz)}</p>
       {sicht.weg && !k ? <p className="zes-weg">{tt(sicht.weg)}</p> : null}
@@ -88,6 +89,14 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
     })();
     return () => { lebt = false; };
   }, [quelle, onZu, pruefen, jetzt, stufe]);
+  // les messages passagers de l'app se posent AU-DESSUS de la carte : en bas ils couvraient « Nicht einsetzen » et « Übernehmen » (vu au banc à 390 et 1440)
+  const ort = useRef(null);
+  useEffect(() => {
+    const el = ort.current, w = globalThis.document && document.documentElement; if (!lage || !el || !w) return undefined;
+    const mess = () => w.style.setProperty("--zes-hoch", `${Math.round(el.getBoundingClientRect().height)}px`); mess();
+    const o = typeof ResizeObserver === "function" ? new ResizeObserver(mess) : null; if (o) o.observe(el);
+    return () => { if (o) o.disconnect(); w.style.removeProperty("--zes-hoch"); };
+  }, [lage]);
   if (!lage) return null;
   const absagen = async () => {
     try { const ST = stufe || (await import("./sofortStufe.js")); if (await ST.ersatzAbsagen(an.liste)) { setAn(null); setFehler(""); } else setFehler("Der Einspruch ist nicht bestätigt. Bitte in der Zwilling-Steuerung prüfen."); }
@@ -101,5 +110,5 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
       if (await f(geste)) onZu(); else setFehler("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist.");
     } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
   };
-  return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} onAbsagen={an ? absagen : null} />;
+  return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} onAbsagen={an ? absagen : null} ort={ort} />;
 }

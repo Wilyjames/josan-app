@@ -11,6 +11,7 @@
 - Le geste « Ersatz über die Ersatzkette einplanen » reçoit son exécuteur et son Rückgängig : il peut aller jusqu'au niveau 4. L'écriture est celle du « Ja » de la feuille « Übernehmen » (la main de l'app) : elle relit le plan, vérifie le droit, la semaine, la personne.
 - Niveau réglé sous 4 : rien ne change, la carte propose et attend « Ja ».
 - Niveau réglé à 4 : quand la panne arrive et que le plan B tient, le remplaçant est annoncé sur la carte (« Angekündigt: Wily setzt den Ersatz heute um … Uhr ein, wenn niemand widerspricht. »), avec « Nicht einsetzen ». Après le délai d'Einspruch l'app l'inscrit, et la ligne « Das hat der Zwilling heute allein erledigt » le dit, avec Rückgängig dans la Zwilling-Steuerung.
+- Lot 6b (24.12., trouvé en jouant le niveau 4 de bout en bout) : l'ordre échu attend que l'app tienne le plan, c'est-à-dire qu'un bureau ouvre « Mein digitaler Zwilling ». Avant, il partait à l'ouverture de l'app, sans Stammdaten, et finissait « Nichts geschrieben » pour toujours.
 - Semaine changée entre-temps, semaine ou mois fermés, droit absent, plan pas lu : rien n'est écrit, et le compte rendu le dit par une phrase fixe (« Nichts geschrieben: … »).
 - Le reste du plan (lit, trajet, « Plan senden ») reste à la personne.
 
@@ -22,3 +23,4 @@
 **Empfehlung: an**, après la pose de la migration 20261224011100 et le contrôle du niveau enregistré.
 
 Banc : `src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js` (clé, niveau déjà enregistré, 1 → 4 pour cet Ablauf seul, inverse), `src/modules/zwillingNacht/__tests__/ersatz-stufe-1224.test.jsx` (29 essais), `src/modules/zwillingBericht/__tests__/bericht-1224.test.jsx`.
+De bout en bout dans l'app montée, monde inventé : `scripts/zwilling-nacht-1224/stufe.mjs` (annonce, délai, exécution, Rückgängig ; `NEIN=1` : « Nicht einsetzen »).

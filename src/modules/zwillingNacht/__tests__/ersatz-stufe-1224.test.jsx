@@ -17,7 +17,7 @@ import { auftragAusfuehren, rueckgaengigMachen } from "../../../lib/vernetzung/a
 import { registrieren as planRegistrieren } from "../../../lib/vernetzung/wirkung/plan.js";
 import { ERSATZ_GESTE, ERSATZ_GESTE_ID, ERSATZ_STUFE_SCHALTER } from "../../../lib/vernetzung/wirkung/planErsatz1224.js";
 import { ART, STAND } from "../../planspiel1215/host/plan1222/hand/_vertrag.js";
-import { ersatzTun, ersatzZurueck, aktionAus, NICHT_GESCHRIEBEN, NICHT_GESCHRIEBEN_TEXTE } from "../ersatzTun.js";
+import { ersatzTun, ersatzBereit, WECKER_MS, _bancWeckerLeeren, ersatzZurueck, aktionAus, NICHT_GESCHRIEBEN, NICHT_GESCHRIEBEN_TEXTE } from "../ersatzTun.js";
 import { ersatzAuftraege, ersatzAnkuendigen, ersatzAbsagen, ankuendigungSatz } from "../sofortStufe.js";
 import { SofortBild } from "../Sofort.jsx";
 
@@ -87,11 +87,45 @@ describe("② l'exécuteur : la main du « Ja », ou rien", () => {
   });
 });
 
+describe("②b l'ordre attend que l'app tienne le plan (lot 6b)", () => {
+  const F = { stammdaten: STANDW.sd, weeks: [{ tag: E.weekTag }], week: { tag: E.weekTag }, updateWeek: () => {}, darf: () => ({ erlaubt: true }) }, da = { im: () => true };
+  it("prêt seulement dans « Mein digitaler Zwilling », les Stammdaten et la semaine lues", async () => {
+    expect(await ersatzBereit(E, { ...da, fenster: F })).toBe(true);
+    expect(await ersatzBereit(E, { im: () => false, fenster: F })).toBe(false);
+    for (const f of [null, { ...F, stammdaten: { mitarbeiter: [] } }, { ...F, stammdaten: null }, { ...F, weeks: [] }, { ...F, week: null }, { ...F, darf: null }, { ...F, updateWeek: null }]) expect(await ersatzBereit(E, { ...da, fenster: f })).toBe(false);
+  });
+  it("le plan arrive après : les ordres échus repartent tout de suite, une seule fois", async () => {
+    vi.useFakeTimers();
+    try {
+      let f = null; const los = vi.fn(async () => {}), porten = { ...da, fenster: () => f, los };
+      expect(await ersatzBereit(E, porten)).toBe(false); expect(await ersatzBereit(E, porten)).toBe(false);
+      await vi.advanceTimersByTimeAsync(WECKER_MS * 3); expect(los).not.toHaveBeenCalled();
+      f = F; await vi.advanceTimersByTimeAsync(WECKER_MS * 5); expect(los).toHaveBeenCalledTimes(1);
+    } finally { _bancWeckerLeeren(); vi.useRealTimers(); }
+  });
+  const lauf = async (bereit) => {
+    vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER].includes(k));
+    const ausfuehren = vi.fn(async () => ({ ketteId: "k-1" })), erledigt = vi.fn(async (p) => ({ status: p.p_ok ? "ausgefuehrt" : "fehler" }));
+    gesteRegistrieren({ id: "t.bereit", text: "Probe", entwurf: () => ({}), ausfuehren, rueckgaengig: async () => {}, bereit });
+    return { r: await auftragAusfuehren({ id: "a1", geste: "t.bereit", status: "faellig", entwurf: E }, {}, { erledigt, lesen: async () => [] }), ausfuehren, erledigt };
+  };
+  it("pas prêt, ou la question échoue : rien n'est fait, rien n'est marqué, l'ordre reste « faellig »", async () => {
+    for (const b of [() => false, async () => { throw new Error("weg"); }]) {
+      const { r, ausfuehren, erledigt } = await lauf(b);
+      expect(r).toMatchObject({ lief: false, grund: "nicht_bereit" }); expect(ausfuehren).not.toHaveBeenCalled(); expect(erledigt).not.toHaveBeenCalled();
+    }
+  });
+  it("prêt : exécuté et marqué", async () => {
+    const { r, ausfuehren, erledigt } = await lauf(async () => true);
+    expect(r.lief).toBe(true); expect(ausfuehren).toHaveBeenCalledTimes(1); expect(erledigt.mock.calls[0][0].p_ok).toBe(true);
+  });
+});
+
 describe("③ la porte commune", () => {
   const F = { id: "1", geste: "t.ersatz", ablauf: "D1.app.ersatzKette", stufe: 4, status: "faellig", entwurf: E };
   const S = () => ({ erledigt: vi.fn(async (a) => ({ ...F, status: a.p_ok ? "ausgefuehrt" : "fehler", ergebnis: a.p_ergebnis })), rueckgaengig: vi.fn(async () => ({ ...F, status: "rueckgaengig" })) });
   const mit = (H) => { vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER].includes(k));
-    gesteRegistrieren({ ...ERSATZ_GESTE, id: "t.ersatz", darf: () => true, ausfuehren: (e) => ersatzTun(e, { hand: H, stand: STANDW }), rueckgaengig: (e, c, r) => ersatzZurueck(e, r, { hand: H, stand: STANDW }) }); };
+    gesteRegistrieren({ ...ERSATZ_GESTE, id: "t.ersatz", darf: () => true, bereit: () => true, ausfuehren: (e) => ersatzTun(e, { hand: H, stand: STANDW }), rueckgaengig: (e, c, r) => ersatzZurueck(e, r, { hand: H, stand: STANDW }) }); };
   it("fait : l'ordre garde la chaîne, et le Rückgängig la retrouve", async () => {
     const H = hand(), s = S(); mit(H);
     expect((await auftragAusfuehren(F, {}, s)).lief).toBe(true);
