@@ -136,7 +136,7 @@ export function isoDay(d){return d instanceof Date&&!isNaN(d)?`${d.getFullYear()
 // TypeError sur le `monday` que la maison stocke elle-même en CHAÎNE ISO
 // (`monday: …toISOString()`, cf. woche.test.js). `weekLabel`, sa voisine immédiate,
 // passait déjà par `revDate` : un seul champ ne peut pas avoir deux contrats.
-export function weekTagFor(mon){const m=revDate(mon);if(!m)return"";const e=new Date(m.getTime()+6*86400000);return `${dateTagLabel(m).slice(0,5)}-${dateTagLabel(e)}`;}
+export function weekTagFor(mon){const m=montagLokal(mon);if(!m)return"";const e=new Date(m.getTime()+6*86400000);return `${dateTagLabel(m).slice(0,5)}-${dateTagLabel(e)}`;}
 // ------------------------------------------------------------
 //  n°191 — L'INVERSE DE `weekTagFor`, ET LE PIÈGE QU'IL PORTE.
 //
@@ -158,7 +158,7 @@ export function montagVonWeekTag(tag){
   const jahrMo=monMo>monSo?jahrSo-1:jahrSo;
   const d=new Date(jahrMo,monMo-1,tagMo);
   return isNaN(d)||d.getMonth()!==monMo-1?null:d;}
-export function weekLabel(w){const m=revDate(w.monday),e=m?new Date(m.getTime()+6*86400000):null;
+export function weekLabel(w){const m=montagLokal(w.monday),e=m?new Date(m.getTime()+6*86400000):null;
   const range=m&&e?`${datumsFormat(activeLocale(),"weekLabelA",{day:"2-digit",month:"2-digit"}).format(m).replace(/\.$/,"")}-${datumsFormat(activeLocale(),"dateLabel",{day:"2-digit",month:"2-digit",year:"2-digit"}).format(e)}`:w.tag;
   return `${tt("KW")} ${m?String(isoWeek(m)).padStart(2,"0"):"?"} · ${range}`;}
 // 03.09 (banc zeit-datumsautoritaet ③) — `tag` n'était ni validé ni converti :
@@ -169,7 +169,13 @@ export function weekLabel(w){const m=revDate(w.monday),e=m?new Date(m.getTime()+
 // et App.jsx l.6414 posait un `+` de rattrapage CHEZ L'APPELANT (leçon 21 : quand
 // l'appelant doit compenser, la faute n'est pas chez lui). Un tag illisible
 // (undefined, "lundi") ne fabrique plus une Date invalide qui franchit `if(e.date)`.
-export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const t=Number(tag);if(!Number.isFinite(t))return null;const d=new Date(m);d.setDate(d.getDate()+t);return d;}
+// MA-TELEFON 24.12.2026 (K7) — LE LUNDI D'UNE SEMAINE EST UN JOUR DE BERLIN. Il est rangé comme « minuit à Berlin » ; un téléphone réglé plus à
+// l'ouest (Londres, New York) y lisait dimanche soir : tout Mein Plan glissait d'un jour et les Schichten passaient en « geändert ».
+// Ici : ce lundi, à minuit de l'appareil. Minuit de l'appareil déjà (Berlin, ou un lundi posé ici), ou autre chose qu'un lundi minuit : rendu tel quel.
+export function montagLokal(x){const d=revDate(x);if(!d||(d.getHours()===0&&d.getMinutes()===0))return d;
+  const b=berlinTag(d);if(!b||b===isoDay(d)||berlinTag(new Date(d.getTime()-1))===b)return d;
+  const[j,mo,t]=b.split("-").map(Number);const l=new Date(j,mo-1,t);return l.getDay()===1?l:d;}
+export function dayDate(mon,tag){const m=montagLokal(mon);if(!m)return null;const t=Number(tag);if(!Number.isFinite(t))return null;const d=new Date(m);d.setDate(d.getDate()+t);return d;}
 // 03.09 (banc zeit-datumsautoritaet ①) — la branche CHAÎNE testait `isNaN`, la
 // branche DATE ne testait RIEN : elle rendait l'objet tel quel. Le contrat que tous
 // ses appelants annoncent — « une Date valide ou null » — n'était donc tenu qu'à
