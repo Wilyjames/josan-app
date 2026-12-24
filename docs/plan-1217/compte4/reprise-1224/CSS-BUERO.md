@@ -1,3 +1,28 @@
+# CSS-BUERO · reprise du 24.12., 12:07 (compte neuf) : ce qui suit est le plus neuf
+
+**`c4/bureau-tete-c-1224` @ fbe13c6ac32** = 155e0d809b7 + 2caac606744 (Finanzen, la carte reste en haut) + production h176. Aucun conflit.
+- Styles et parcours : 664 essais verts, 0 rouge (les trois règles récrites tiennent). Modules : en cours.
+- Fristketten de la Lage : plus de boîte au bureau, comme le 22.12. (COORD4). Dans le grand monde d'essai la liste est plus longue parce que l'app compte maintenant les Nachweise manquants : 464 Fristen au lieu de 35.
+- Boîtes neuves au bureau contre le 22.12. : une seule, le Kompass du Zahlen-Cockpit (COORD4, jusqu'à Z0).
+- Outil : `scripts/css-messung-1223/hoehen.mjs` (hauteur, place de chaque ancre, boîtes ; « --vergleich »).
+
+Hauteurs avec le BON « avant » (a638160e5ba + CLES-AVANT-1222-CORRIGE.tsv), grand monde inventé, 22.12. → fbe13c6ac32 :
+
+| | 1440 | 360 |
+|---|---|---|
+| Lage | 35 594 → 143 289 (dont Fristketten 118 533) | 58 560 → 31 891 |
+| Finanzen | 11 537 → 11 737 | 17 358 → 3 437 |
+| Rentabilität | 4 102 → 4 508 | 11 721 → 6 551 |
+| Lohn-Kosten (monat) | 2 318 → 2 458 | 4 321 → 4 572 |
+| Kosten | 2 080 → 2 174 | 3 325 → 3 329 |
+| WhatsApp | 2 036 → 2 130 | 3 421 → 3 518 |
+| Kosten-Zuordnung | 3 561 → 3 775 | 373 819 → 4 283 |
+| Zahlen-Cockpit | 183 651 → 4 826 | 727 884 → 6 634 |
+
+Le tableau plus bas dans cette page vient de l'ancien « avant » : ne plus s'en servir.
+
+---
+
 # Reprise — CSS-BUERO (compte 4), 24.12.2026
 
 **Mission** : tous les écrans du bureau (768, 1024, 1440, 1906), clair et sombre. Ordre du Chef du 24.12. : remettre dans tous les modules ce qui a été plié, descendu ou enfermé dans une boîte à défiler. L'en-tête, le menu et la barre du bas ne changent pas. Au téléphone, les longues listes gardent leur boîte.
