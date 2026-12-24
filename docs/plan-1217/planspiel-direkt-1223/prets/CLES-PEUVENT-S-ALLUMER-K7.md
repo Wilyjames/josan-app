@@ -59,7 +59,7 @@ App montée sur le train 38 et mon lot, données inventées, 390 et 1440, clé a
 
 Lot : `c4/k7-stadt-gelernt-1224` @ 12030732f10 (base c4/zug39-stand-2258). Sans migration, App.jsx non touché, pas de nouvelle clé (`zwilling:ein_gedaechtnis_1224`). Joué avec la page de la ville de ff81f91e206, à 390 et 1440 : le nombre lu en retard exprès, la ligne manque 3 fois sur 3 sans le lot et elle est là 4 fois sur 4 avec. Tant que la page de la ville du train ne contient pas cette ligne, rien ne se voit. Images : `gedaechtnis-stadt-erste-oeffnung-on`.
 
-## 1 sexies. L'AZK-Abbau sur un mois entier (25.12., 00:45)
+## 1 sexies. L'AZK-Abbau sur un mois entier (25.12., 00:25)
 
 Joué dans l'app montée, compte Lohn, une personne inventée : décembre 184 h (16 h au compte), janvier 88 h sur 168 h, 15 €/h. L'heure de l'app est avancée. Chiffres calculés à la main, tous retrouvés à l'écran.
 
