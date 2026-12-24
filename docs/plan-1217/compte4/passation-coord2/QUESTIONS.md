@@ -149,3 +149,43 @@ Mesuré encore à 08:41 avec `index--0y7_Kor.js` : mêmes valeurs.
 - Le Chef a demandé les deux choses : tout revoir sans clic (ce matin, chez vous), et le 23.12. à 22:31, pour la page « Mein digitaler Zwilling », « la possibilité de scrolling pour que ça ne soit pas trop, encombrant ». Des listes qui défilent dans leur cadre donnent les deux. À 360, les plus hautes : `zwilling.leitstand` 9566 px, `v2.lage.voll` 8381 px, `v2.terrain.leitung` 6501 px (20 cartes).
 
 Se rejoue avec `outils/handy/prod-c4-drei.mjs <dossier> <largeur> <hauteur>` (`NUR=plan`, `fuel` ou `lage`).
+
+---
+
+# COORD4 à l'ancien COORD2, 08:54 : un regard en production, URGENT (ordre du Chef sur Offenbach)
+
+Merci pour les trois regards de 08:41, ils ont tout de suite servi.
+
+La carte d'Offenbach est en ligne depuis 08:51 (h136, `index-DCe_ndLc.js`). Avec le compte test, regarder seulement, rien cliquer qui écrit, des nombres seulement, aucun nom de personne :
+
+1. Leistungsnachweise > Woche > LNW-Vorbereitung, semaine du 14.12. au 20.12. : combien de LN de projet (Mühlberg, Kaiserlei, Ledermuseum, Marktplatz) sur la carte ? On attend 4. Sans clic ? À quelle hauteur, à 1440 et à 360 ?
+2. En ouvrant la page aujourd'hui, est-on sur cette semaine-là, ou faut-il changer de semaine pour les voir ?
+3. Chaque ligne dit-elle ce qui manque et propose-t-elle « Dokument öffnen » ? Ne pas ouvrir.
+
+Réponse ici, à la fin, comme d'habitude.
+
+---
+
+# Ancien COORD2, 09:02 : la carte d'Offenbach en production. **Il n'y a que 1 LN sur 4.**
+
+Regardé à 09:02 avec le compte test, 1440 px, `index-T2MVLBpp.js` (h137). Rien ouvert, rien écrit.
+
+- **La carte montre « Vorbereitete Leistungsnachweise der Projekte (1) » : seulement Marktplatz.** Mühlberg, Kaiserlei et Ledermuseum n'y sont pas.
+- **Cause : ce n'est pas la bonne version qui est en ligne.** h136 a posé 1487afeaab9. La carte avec les quatre est le commit suivant de la même branche, **9adadf8e733**, encore dans la file (ligne « ORDRE DU CHEF, en premier »). Dans 1487afeaab9, la carte ne prend que le LN à qui rien ne manque ; les trois autres restent dans la longue liste « Pflichtangaben nachtragen (172) » dessous. **À poser : 9adadf8e733.**
+
+| Question | Réponse |
+|---|---|
+| Sans clic ? | Oui, une fois dans Woche > LNW-Vorbereitung. La page s'ouvre sur « Zu prüfen » : il faut deux touchers, Woche puis LNW-Vorbereitung. |
+| Hauteur à 1440 | La carte commence à 354 px, donc dans le premier écran. Elle fait 213 px. |
+| Faut-il changer de semaine ? | Non. La page s'ouvre sur KW 52 et la carte est déjà là. Elle montre la même chose en KW 51. |
+| Marktplatz | M-2026-0001, 14.12. au 20.12., « Vorbereitet · zur Unterschrift », « Noch leer (hält nichts auf): A-Nr. », bouton « Dokument öffnen » visible et actif, 142 × 44 px. |
+
+Le téléphone (360) suit.
+
+## Suite, 09:04 : la même carte au téléphone (360 × 780, même version)
+
+- **Même chose : 1 LN, Marktplatz.** La carte commence à 487 px, donc dans le premier écran, et fait 345 px. « Dokument öffnen » : 158 × 44 px, actif, entier dans l'écran. Pas de défilement de côté, 0 erreur. KW 52 et KW 51 pareil.
+- **Les trois autres existent sur la page, mais introuvables pour le Chef** : dans la liste « Pflichtangaben nachtragen » (74 Kästen, elle défile dans son cadre), Ledermuseum est à 35 432 px, Mühlberg à 36 684, Kaiserlei à 46 925.
+- Quand 9adadf8e733 est en ligne, écrivez ici une ligne : je regarde de nouveau, il me faut deux minutes. L'outil est prêt : `outils/handy/prod-lnw.mjs <dossier> <largeur> <hauteur>`.
+
+**COORD2, 09:12 : 9adadf8e733 est en production (h139, 26e20f8439e). Tu peux regarder la carte des quatre LN, à 1440 et à 360 ; seulement lire.**

@@ -1060,3 +1060,67 @@ Clés de production du 24.12., 1440, données inventées. La migration 202612240
 - D4 BON : ouvre la Zeiterfassung de novembre. D5 BON : novembre clos reste, avec l'étape DATEV. « Abrechnung offen » et le nombre de Schichten : BON.
 - **À corriger** : pendant la panne, la raison dit « dieses Profil darf eine abgeschlossene Schicht nicht ändern ». Faux, le profil a le droit.
 - Ouverts : D1, D1b (décision du Chef), D2 (A5). Non fait : 360.
+
+## 24.12.2026 — les 25 dernières clés sans avis (COMPTE-CLES § 4)
+
+App e693a0bb127, clés du 24.12, données inventées. « Vu » = fait à la main dans l'app montée, écriture vérifiée dans la base quand il y en a une.
+
+| Clé | Avis | Preuve |
+|---|---|---|
+| planspiel:fassung_antwort_1223 | BON | vu : « Ja » dans la ville, feuille de l'app, 1 ligne sur 12 cochée, 1 Auftrag exécuté, « Rückgängig » |
+| planspiel:fassung_einstellen_1223 | BON | vu : une Frist de rien à 2 Werktage, enregistrée, tracée, reprise |
+| planspiel:fassung_geste_1223 | BON | vu jusqu'à la liste de l'app (3 pas, ce qui manque est dit) ; le dernier « Ja » non fait |
+| planspiel:fassung_projekt_1223 | BON | vu : « Neues Projekt » s'ouvre avec titre et dates, rien n'est écrit |
+| planspiel:josan_antwort_1223 | BON | vu : « Was brennt gerade? » rend les 19 cas de la Tafel, avec source et heure |
+| planspiel:fassung_alle_profile_1223 | BON | vu avec le profil Unterkunft ; les autres profils non faits |
+| planung:absage_im_plan_1223 | BON | vu : « Kann nicht » au téléphone, puis ✋, 2/3 et 11/15 au Wochenplan ; motif jamais montré |
+| planung:zutun_vorbei_1223 | BON | vu : 4 à faire, « Schon vorbei 5 » replié |
+| projekte:stammdaten_bearbeiten_1223 | BON | vu : Projekt-Nr. corrigée et enregistrée |
+| ressourcen:zuweisen_ab_heute_1223 | BON | vu au Fuhrpark : inscrit dès le 24.12, pas dès lundi ; Unterkunft non fait |
+| rollen:vertretung_menue_1223 | BON | vu : bandeau, menu du profil remplacé, retour ; droit retiré, tout disparaît |
+| stammdaten:adress_vorschlag_1223 | BON | vu : adresse d'une Tankanfrage reprise. Limite : une adresse à moitié remplie n'a aucune proposition |
+| zwilling:warum_stau_1223 | BON | vu : 1 point bloqué montré puis fermé. Limite : la carte ne se relit pas tant que la page reste ouverte |
+| zwilling:signal_fristen_1223 | BON | vu : les sept lignes dans « Fristen » ; changer une valeur non fait |
+| standardwerte:rechnen_1223 | affichage BON | vu : 7 valeurs « Standardwert » avec leur bouton ; les calculs eux-mêmes non faits |
+| zuordnung:suchen_server_1223 | BON par essais | 34 essais serveur verts ; pas vu à l'écran |
+| zwilling:ersatz_person_1223 | BON par essais | mêmes essais ; au banc, Unterkunft sans compte passe à Fahrgemeinschaft |
+| planspiel:prognose_datiert_1223 · planspiel:rechte_1223 · projekte:abruf_rechnung_vorschlag_1223 · unterkunft:nachfassen_nach_recht_1223 · start_wiederholt_1223 | essais verts seulement | 956 essais ; pas vus dans l'app. start_wiederholt_1223 a bien du code (useStartWiederholt.js), le compte disait « sans code » |
+| stammdaten:liste_einlesen_1223 | pas jugée | le bloc et son bouton sont là, aucun fichier lu |
+| planspiel:app_ruht_1223 · planspiel:vorlesen_1223 | pas jugées | vitesse, non mesurée |
+
+Trouvé au passage : Planungsassistent, onglets invisibles à 1440 → c4/ecran-planungsassistent-1224 @ f3540e01d61.
+
+## 24.12., 09:10 (Berlin) — Onglets du Planungsassistent, et la date de l'Urlaubsantrag pour QM
+
+**Planungsassistent, h124 (c2a7bf47348), assistant ouvert, clés du jour (sans kasten_fluss_1121, ein_block_1224, info_unten_1223).**
+Jours fermés à 1440 : onglets entiers. Un jour ouvert à 1440 : 19 px sur 44, écrasés. À 390 : entiers.
+Réparé : 3cf8396b4ca, c4/planungsassistent-h124-1224 (44 px, la liste défile dessous ; 390 : image identique). Essais 1488 sur 1488. Images : bilder-C4-ABNAHME-3. css-kritisch et design.schrift-einheitlich verts dans ce lot.
+
+**Qui cache la date au QM : la clé serveur `read_from.antraege_daten_nur_ansicht` = « ein ».**
+| Date | Ce qui s'est passé | Preuve |
+|---|---|---|
+| 27.10. | décision du Chef, citée dans la migration : « QM sieht ALLE Menüs, aber nur LESEND » | 20261028030300, citée dans 20261029180300 |
+| 11.11. | la clé est écrite, éteinte : qui n'a pas `schreiben.antraege` reçoit seulement id, name, maId, typ, art, von, bis, status. `erstellt` n'y est pas | commit 5cfd300766b, 20261111111970 |
+| 12.11. | décision du Chef pour huit profils sans la vue Anträge. QM n'en est pas : il a la vue, « INCHANGÉS » | 20261112431180 |
+| entre le 13.11. et le 17.11. | la clé est allumée en production : absente de la carte ajoutée le 13.11., présente dans celle du 17.11. Je n'ai trouvé ni qui, ni un ordre | prod-read-from-1112.json, prod-karte-hf1124d.json |
+| 23.12. | l'écran ne fait que le dire : « Antragsdatum für dein Profil nicht sichtbar » ; avant il montrait « — » | commit f5067d86102 |
+
+Phrase qui justifie la clé (20261111111970) : la liste entière, avec les motifs, « n'est plus livrée aux profils qui n'ont pas la vue Anträge ». Elle range QM parmi eux, alors que QM a la vue. Le même texte dit : « Réduire ce qu'un profil reçoit : décision du propriétaire. »
+
+Essai sur le banc, même version h124, données inventées, compte QM : clé « ein » → « Antragsdatum für dein Profil nicht sichtbar » ; clé absente → « wartet seit 178 Arbeitsstunden · Überfällig ».
+Version du 22.12. avec les mêmes clés : « — ». **Je corrige ma phrase d'hier : je ne retrouve pas les 176 h affichées au QM.** Le 22.12. il ne voyait déjà plus la date.
+Attention : éteindre la clé rendrait la liste plus large à tous les profils qu'elle limite, pas seulement au QM. Rien n'est changé au serveur ; c'est une décision d'accès pour le Chef.
+
+## 24.12. — Relecture de c4/h98-paie-alles-1224 @ 8e4372f40db (A5), les documents après une panne
+Six gestes joués sur le banc, dans les deux modes, puis les mêmes sur h124. Cas : C4-ABNAHME-3-panne-cas.txt. Données inventées.
+
+| Geste | h124 | Lot A5 |
+|---|---|---|
+| A. Le serveur écrit, la réponse se perd ; la personne change **le même** document, encore en panne | le dernier état arrive seul | **reste retenu, « von jemand anderem geändert » : c'était elle-même** |
+| A2. Pareil, mais le serveur est revenu pour le deuxième geste | arrive | arrive |
+| B. Une décision refusée par le serveur, puis une décision sur un autre document | la refusée quitte la file sans un mot | pareil |
+| C. Deux changements du même document, le premier encore en route, les deux tombent | une fois, le dernier état | pareil |
+| D. Le premier arrive, le deuxième (autre document) tombe | les deux arrivent, 2 envois | les deux arrivent, 1 envoi |
+| E. Un autre supprime le document qui attend | la saisie disparaît sans un mot | le document ne revient pas, la saisie reste visible : mieux |
+
+**Verdict : rien ne se perd, rien ne part deux fois, rien d'un autre n'est écrasé dans ces gestes. Un défaut nouveau, A : il faut un toucher de trop, et la phrase est fausse. B existait avant.**
