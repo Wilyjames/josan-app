@@ -46,6 +46,26 @@ html[data-maapp] .frage-bg .m-actions.m-actions>button{font-size:min(${14 * f}px
 html[data-maapp] .frage-bg :is(input,textarea){font-size:min(${16 * f}px,5.6vw)!important}
 html[data-maapp] .frage-bg .frage-b{font-size:min(${14 * f}px,5vw)}
 ${A} .mx-plak{white-space:normal;justify-self:start}
+/* Stunden : la date passait sous l'horaire ; date et heures en haut, le chantier dessous sur toute la largeur */
+${A} .mx-srow.mx-srow:not(.st){grid-template-columns:minmax(0,1fr) auto}
+${A} .mx-srow.mx-srow .mx-sdt{width:auto}
+${A} .mx-srow.mx-srow:not(.st) .mx-sdt{grid-area:1/1;flex-direction:row;align-items:baseline;gap:var(--sp-2)}
+${A} .mx-srow.mx-srow:not(.st) .mx-hh{grid-area:1/2}
+${A} .mx-srow.mx-srow:not(.st) .mx-tx{grid-area:2/1/auto/span 2}
+${A} .mx-srow.mx-srow:not(.st) .mx-mst{grid-area:3/1/auto/span 2;white-space:normal}
+/* les tuiles : la troisième sortait de l'écran ; autant de colonnes qu'il en tient */
+html[data-tel-premium][data-maapp] .maapp.maapp .mx-kpis.mx-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,${90 * f}px),1fr))}
+html[data-tel-premium][data-maapp] .maapp.maapp .mx-kpi.mx-kpi.mx-kpi b.mx-q-saldo{font-size:min(${wuchs(19, f)}px,9vw)}
+/* Tank : le nom d'une demande en entier, l'état dessous */
+${A} .mx-tkc.mx-tkc .mx-l1{flex-wrap:wrap}
+${A} [data-kf-design]:not(#kfd) .mx-tkc.mx-tkc .mx-l1 b,${A}:not(#kfd) .mx-tkc.mx-tkc .mx-l1 b{display:block;-webkit-line-clamp:unset;line-clamp:unset;flex:1 1 100%;white-space:normal;overflow:visible}
+/* les trois chiffres du Tank et les lignes du Stundenkonto */
+${A}:not(#kfd) .mx-hero .mx-hst.mx-hst{grid-template-columns:repeat(auto-fit,minmax(min(100%,${90 * f}px),1fr))}
+${A} .mx-ur.mx-ur{flex-wrap:wrap}
+${A} .mx-ur.mx-ur>span{flex:0 1 auto;max-width:100%;overflow-wrap:break-word}
+/* les cinq étapes de la demande restent côte à côte et se lisent */
+${A} .kfs .kfs-dot.kfs-dot :is(span,small){font-size:max(12px,min(${12 * f}px,3.4vw))}
+${A} .kfs .kfs-dot.kfs-dot>i{font-size:14px}
 ${A} .mx-sd-hero>.mx-stc{position:static;white-space:normal}
 }`}`;
 /** La feuille pour ce réglage ; vide à 100 % et en dessous. */
