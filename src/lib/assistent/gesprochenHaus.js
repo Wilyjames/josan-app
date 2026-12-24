@@ -27,11 +27,11 @@ export const hausSaetze = ({ B, P, Z, ZEIT }) => [
   P(`wann (?:muss|soll) (.+?) (?:ausziehen|raus|aus der unterkunft)`, Z("unt-f3", "bis 〔$1〕"), 1),
   // Fahrgemeinschaft
   B(`wer (?:ist|sind|fährt|macht|spielt)${ZEIT}(?: der| die| den)? fahrer${ZEIT}`, Z("fg-f1", "$1$2")),
-  B(`wer sitzt${ZEIT} am steuer${ZEIT}`, Z("fg-f1", "$1$2")),
+  B(`wer sitzt(?!.* am (?:meisten|häufigsten))${ZEIT} am steuer${ZEIT}`, Z("fg-f1", "$1$2")),
   B(`(?:welches|welche|ist ein|sind)(?: von den)? (?:auto|autos|wagen|fahrt|fahrten)${ZEIT} (?:ist |sind )?(?:überfüllt|zu voll|überbelegt|überladen)${ZEIT}`, Z("fg-f5", "voll$1$2")),
   B(`(?:sitzen|sind)${ZEIT} zu viele(?: leute| personen)? (?:in einem|im) (?:auto|wagen|bus)${ZEIT}`, Z("fg-f5", "voll$1$2")),
   B(`welche (?:fahrten|fahrgemeinschaften|autos) (?:passen|stimmen)${ZEIT} nicht(?: mehr)?(?: zum| mit dem) plan(?: überein)?${ZEIT}`, Z("fg-f3", "$1$2")),
-  B(`wie viele (?:autos|fahrzeuge|wagen) (?:brauchen|benötigen) wir${ZEIT}(?: noch)?${ZEIT}`, Z("fg-f2", "$1$2")),
+  B(`wie viele (?:autos|fahrzeuge|wagen) (?:brauchen|benötigen) wir${ZEIT}(?: noch)?${ZEIT}`, Z("fg-f9", "$1$2")),
   P(`(?:wann|um wie viel uhr) (?:fährt|startet|geht)(?: das| der)? (?:auto|wagen|bus|fahrgemeinschaft|fahrt) (?:von|mit) (.+?)${ZEIT}(?: los| ab)?${ZEIT}`, Z("fg-f1", "〔$1〕$2$3"), 1),
   P(`(?:wie viele(?: leute| personen)?|wer) (?:sitzen|sitzt|fahren|fährt|sind|ist)${ZEIT} (?:im|in dem|bei) (?:auto|wagen|bus)? ?(?:von|mit) (.+?)${ZEIT}(?: mit)?`, Z("fg-f1", "〔$2〕$1$3"), 2),
   P(`(?:wo|wann|um wie viel uhr) (?:wird|steigt) (.+?)${ZEIT} (?:abgeholt|ein|zu)${ZEIT}`, Z("fg-f1", "〔$1〕$2$3"), 1),
