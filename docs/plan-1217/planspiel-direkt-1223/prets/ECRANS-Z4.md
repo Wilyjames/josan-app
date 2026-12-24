@@ -1,0 +1,20 @@
+# ECRANS-Z4 : Material, Lager, Miete, Material-QR, PSA (24.12.)
+
+Comparé : a638160e5ba (clés d'alors) et e693a0bb127 (clés d'aujourd'hui), app montée, mêmes données inventées, profil Chef, 1440 et 390, chaque onglet ouvert.
+
+| Écran | Avant | Aujourd'hui | Cause | Remis |
+|---|---|---|---|---|
+| Material-QR et QR-Verfolgung : Echtzeit-Übersicht | 200 lignes | 60 au bureau, 10 au téléphone, le reste derrière « Weitere zeigen » | 5fa87d79443 et `echtzeitOrdnung.js`, sans clé | **bd22cfb0bdf** (`c4/material-echtzeit-1224`) : 200 lignes. Le réel d'abord : gardé. La boîte qui défile (ordre du Chef, 24.12. 00:51) : gardée |
+| Material, Planung & Ausgabe, 390 | tableau, Menge/Status/Standort hors de l'écran à droite | une carte d'environ 590 px par article, la suite 2 500 px plus bas | 5fa87d79443, sans clé | **f5ece4c620c** (`c4/material-plan-telefon-1224`) : trois lignes par article (239 px), tout visible, rien à faire glisser ; page 7 776 → 5 946 px (avant : 5 027) |
+| Lager & Bestand, 390 | 28 articles, deux colonnes visibles sur dix | cartes avec les dix valeurs, dans une boîte qui défile | 5fa87d79443, c6b4dc7a61e | rien : mieux, et la boîte est l'ordre du Chef |
+| Lager-Abgleich | « verfügbar 20 Stück », « X → X » | « reicht · danach noch 20 Stück », « Artikel noch nicht verbunden » | textes | rien : plus clair |
+| Material-QR, bandeau | « Keine Rückgabe überfällig » | parti quand une Rückgabe en retard est en Prüfung | `materialZwilling.js` | rien : l'ancien texte contredisait « Überfällig 1 » juste dessous |
+| Lage & Verbrauch, Lage & Analyse, Verlauf, Mietmaterial, Ausgabe · Rückgabe | là | là | | rien à remettre |
+| Prüfung, Vorschläge, Journal, Artikel, Bericht | là | là | | rien à remettre |
+| PSA & Kleidung | Mindestbestand, Bestand, Bestellungen, Ausgabe | les quatre là ; les explications passent sous la liste | info_unten (CSS-BUERO) | rien |
+| Tous, bas de page | bloc « Josan denkt mit », Zwilling | Josan sur une ligne, Zwilling · Material aussi replié en dernière ligne | informations en bas, demande du Chef | rien ; CSS-BUERO juge |
+
+## Pas vu
+- Seul le profil Chef est joué ; pas Disposition ni Lager.
+- PSA est vide dans le monde inventé : les tableaux remplis (articles, Bestellungen, Ausgaben) ne sont pas comparés.
+- L'app Mitarbeiter (Material) est chez MA-3.
