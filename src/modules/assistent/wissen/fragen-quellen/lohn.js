@@ -36,7 +36,8 @@ export const QUELLEN = {
   /** « Lohn bezahlt », tel que confirmé : mois, personne, jour. Aucun montant. `da: false` : ce serveur n'a pas cette porte. */
   async lohnBezahlt(ctx) {
     const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;
-    const l = await (await import("../../../lohn/auszahlung1224.js")).auszahlungenLesen(); return l === undefined ? { da: false } : l && { da: true, liste: l.map((e) => ({ monat: e.monat, person: e.person, bezahltAm: e.bezahltAm, zurueck: !!e.zurueck })) };
+    const Z = await import("../../../lohn/auszahlung1224.js"); if (!Z.darfAuszahlungLesen(drole)) return null;
+    const l = await Z.auszahlungenLesen(); return l === undefined ? { da: false } : l && { da: true, liste: l.map((e) => ({ monat: e.monat, person: e.person, bezahltAm: e.bezahltAm, zurueck: !!e.zurueck })) };
   },
   /** Deux mois du Lohn-Monat, calculés par le livre Lohn (la recette de l'écran, retenues comprises). Une lecture tombée : null, jamais un montant à moitié. */
   async lohnGeld(ctx, f) {

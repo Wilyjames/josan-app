@@ -148,7 +148,7 @@ describe("② #22 · pas d'objectif sans levier", () => {
     const html = r(h(ProfilZieleVollAnsicht, { drole: "lohn", r: profilZieleVoll("lohn", kompass, { heute: "2026-12-13" }) }));
     expect(text(html)).toContain("Hebel: AU-Bescheinigung für den Mitarbeiter hochladen");
     const m = r(h(ProfilZieleVollAnsicht, { drole: "master", r: profilZieleVoll("master", kompass, { heute: "2026-12-13" }) }));
-    expect(text(m)).toContain("Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.");
+    expect(text(m)).toContain("Dieses Ziel wird nur gemessen, hier gibt es keine Handlung dazu.");
     await lade({ "zwilling:leitstand_voll_1213": "an" });
     const A = (await import("../leitstand/ProfilZieleVoll.jsx")).ProfilZieleVollAnsicht;
     const Z = await import("../leitstand/ziele.js");

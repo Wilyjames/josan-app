@@ -105,7 +105,7 @@ const FEST = Object.freeze({
 })
 
 /** Ce que le code ajoute entre parenthèses et que le bureau lit déjà à côté (le profil) ou n'a pas à lire. */
-const ZUSATZ = / \((?:[a-z]+, )?(?:Kern|Kaskade|ohne Aufrufer|alte Karte, ohne Aufrufer|qm, ohne Tür|qm|lnb|einsatzleiter|projektmanager|teamleiter|verwaltung|unterkunft|material|chefin|master, unumkehrbar|Client|Befehl|Server|Fähigkeit \d+ \w+)\)/g
+const ZUSATZ = / \((?:[a-z]+, )?(?:Ergänzung zur Kette|Kern|Kaskade|ohne Aufrufer|alte Karte, ohne Aufrufer|qm, ohne Tür|qm|lnb|einsatzleiter|projektmanager|teamleiter|verwaltung|unterkunft|material|chefin|master, unumkehrbar|Client|Befehl|Server|Fähigkeit \d+ \w+)\)/g
 /** Des mots entiers, jamais un morceau : les abréviations et mots français du code. */
 const WORT = [[/ \((?:[A-Za-zäöü]+, )?(?:zwei|drei|vier|fünf|sechs) (?:Schritte|Aufgaben)[^)]*\)/g, ''], [/ — /g, ': '], [/\bMA\b/g, 'Mitarbeiter'], [/\bGF\b/g, 'Geschäftsführung'], [/\bAuto-Erinnerung/g, 'automatische Erinnerung'], [/\bschliesst\b/g, 'schließt'], [/\babschliessen\b/g, 'abschließen'], [/\bSchliessen\b/g, 'Schließen'], [/\bTUEV\b/g, 'TÜV'], [/\bTodo\b/g, 'Aufgabe']]
 const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k)

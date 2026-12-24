@@ -88,5 +88,9 @@ describe("T5 · la clé et l'écran", () => {
     expect(auf).toContain('data-geste="autopilot-bericht-steuerung"'); expect(auf).not.toMatch(/GEHEIM/);
     expect(renderToStaticMarkup(<BerichtBild sicht={sicht} auf onAuf={() => {}} />)).not.toContain("autopilot-bericht-steuerung");
   });
+  it("sans l'écran Zwilling-Steuerung dans son menu : ni bouton, ni phrase qui y renvoie", () => {
+    const auf = renderToStaticMarkup(<BerichtBild sicht={berichtSicht(b())} auf onAuf={() => {}} onSteuerung={null} />);
+    expect(auf).not.toContain("Zur Steuerung"); expect(auf).not.toContain("in der Zwilling-Steuerung");
+  });
   it("rien lu : rien à l'écran", () => { expect(renderToStaticMarkup(<BerichtBild sicht={null} />)).toBe(""); });
 });

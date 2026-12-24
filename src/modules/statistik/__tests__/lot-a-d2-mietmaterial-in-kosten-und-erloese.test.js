@@ -8,7 +8,7 @@
 //
 //  TEIL A — der Sammler, rein : eine abgeleitete Position je (Mietvorgang,
 //  Monat), Kategorie « material », an der Baustelle, ohne Kaution, ohne
-//  stornierte / archivierte ; die Monate ergeben « Kosten gesamt » am Cent ;
+//  stornierte ; die Monate ergeben « Kosten gesamt » am Cent ;
 //  die Position sagt « aus Mietmaterial » ; trifft sie denselben Betrag einer
 //  Hand-Erfassung, meldet der vorhandene Verdacht « doppelt? » — nichts wird
 //  abgeglichen, nichts entfernt.
@@ -99,10 +99,12 @@ describe("A · der Sammler : eine Position je (Mietvorgang, Monat)", () => {
     expect(kostenAusMietmaterial({ miete: [M({ rueckgabeIst: null, beginn: "2026-12-01", rueckgabeGeplant: "2026-12-10" })] }, { heute: HEUTE }), "vor dem Beginn : nichts").toEqual([]);
   });
 
-  it("storniert oder archiviert : keine Position ; wiederhergestellt : wieder da", () => {
-    for (const art of ["storniert", "archiviert"])
-      expect(kostenAusMietmaterial({ miete: [M({ archiv: { art, grund: "Probe", von: "Mona Lager", am: "2026-10-20T08:00:00.000Z" } })] }, { heute: HEUTE }), art).toEqual([]);
-    expect(kostenAusMietmaterial({ miete: [M({ archiv: null })] }, { heute: HEUTE }).length).toBe(1);
+  it("storniert : keine Position ; archiviert : sie hat gekostet, bis zur Rückgabe oder bis zum Ablegen (24.12.2026)", () => {
+    const pos = (x) => kostenAusMietmaterial({ miete: [M(x)] }, { heute: HEUTE }).map((p) => p.betrag);
+    const archiv = (art, am = "2026-10-20T08:00:00.000Z") => ({ archiv: { art, grund: "Probe", von: "Mona Lager", am } });
+    expect(pos(archiv("storniert"))).toEqual([]);
+    expect(pos(archiv("archiviert"))).toEqual(pos({ archiv: null }));
+    expect(pos({ ...archiv("archiviert", "2026-10-07T08:00:00.000Z"), rueckgabeIst: null, status: "im_einsatz" })).toEqual([270]);   // nie zurückgemeldet : zwei Tage, nicht bis heute
   });
 
   it("nichts Erfundenes : ohne Mietvorgänge, ohne Beginn, mit Preis 0 — keine Position ; ohne Baustelle bleibt sie ohne Baustelle", () => {

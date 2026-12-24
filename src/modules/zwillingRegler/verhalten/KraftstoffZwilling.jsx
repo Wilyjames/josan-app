@@ -10,7 +10,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { useVerbrauchsWochen, VERBRAUCH_REGELN_QK } from "../../kraftstoff/hooks.js";
 import { kraftstoffRepository, FUELREQ_KEY } from "../../kraftstoff/repository.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js";
-import { useMeineWoche } from "../../kraftstoff/components/VerbrauchMeineWoche.jsx";
+import { useFehlendeWege } from "../../kraftstoff/wegeFehlen1224.js"; import { useMeineWoche } from "../../kraftstoff/components/VerbrauchMeineWoche.jsx";
 import { modulVerhaltenAn } from "./schalter.js";
 import { echterVerbrauch } from "../../kraftstoff/logic.js"; import { fehlendeBelege } from "../../kraftstoff/fehlendeBelege1223.js"; import { infoAn } from "./ressourcenInfo1223.js"; import { heuteIso } from "../../../lib/dates.js";
 import { kraftstoffBefund, eigeneAnfrageHinweis, planFahrtVon } from "./kraftstoffZwilling.js";
@@ -20,6 +20,7 @@ export const KRAFTSTOFF_PROFIL = "kraftstoff";
 
 function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter, preisEurL, zuLexoffice, lexofficeZahl = null }) {
   const vw = useVerbrauchsWochen({ weeks: weeks || [], mitarbeiter: mitarbeiter || [], preisEurL, anfragen: anfragen || [], enabled: true }); const stand = useQueryClient().getQueryState(["kraftstoff", "leitstand"]), gelesen = !(stand && stand.data === undefined) && !(leseFehlerFuer(FUELREQ_KEY) && !(anfragen || []).length);   // A4 (23.12) : l'écran ouvre avec un repli vide — pas encore lu, ou lecture tombée : le panneau ne conclut rien
+  useFehlendeWege({ anfragen, wochen: vw.wochen });
   const daten = useMemo(() => {
     if (!vw.wochen) return null;
     let fahrzeugVerbrauch;

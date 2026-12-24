@@ -31,7 +31,7 @@ describe("Der Satz selbst : Gegenstand, Filter, Zeitraum, Maß, Reihenfolge", ()
     ["Welche Baustellen haben keinen Treffpunkt?", "frei-f2", "Keine Baustelle ohne Treffpunkt."],
     ["Wo fehlt der Ansprechpartner?", "frei-f2", "2 Baustellen ohne Ansprechpartner"],
     ["Wie viele Sipos brauche ich am Freitag?", "frei-f8", "1 besetzt, 0 offen"],
-    ["Welche Funktion fehlt am Freitag?", "frei-f8", "jeder Posten ist besetzt"],
+    ["Welche Funktion fehlt am Freitag?", "frei-f8", "1 Posten ist offen: 1 ohne Funktion", "Bahnhof Muster, niemand eingeteilt"],
     ["Was ist für Bahnhof Muster geplant?", "plan-f13", "auf Bahnhof Muster"],
     ["Ist der Plan für nächste Woche fertig?", "plan-f28", "KW 52"],
   ]);

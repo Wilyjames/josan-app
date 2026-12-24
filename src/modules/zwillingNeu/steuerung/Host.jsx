@@ -15,6 +15,7 @@ import Steuerung from "./Steuerung.jsx";
 import { simAbsichtDa } from "../../zwillingRegler/q6/simAbsicht.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { stauAn, stauZeilen, STAU_PORTEN } from "../../zwillingRegler/stau/stau.js";   // JUMEAU-3 24.12 (COORD 18:13) : la page calme dit combien de points ne vont pas plus loin, et y mène
+import { stauAbsichtNehmen } from "./stauAbsicht1224.js";
 import { ruheAn } from "./ruhe1224.js";   // JUMEAU-3 24.12 : zwilling:ruhe_1224 (AUS : les pages d'hier restent ouvertes sous la nouvelle, sans clic)
 
 export const NEU_MS = 60000;
@@ -56,12 +57,14 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
   const [ziel] = useState(tabVerlangt), da = d !== null && !!bisher;
   useEffect(() => { if (da && ziel && unten.current) unten.current.scrollIntoView({ block: "start" }); }, [da, ziel]);
   // Ruhe (ordre du Chef, 14:32, tranché par COORD) : les pages d'hier sont derrière « Alle weiteren Einstellungen », un clic ; ouvertes d'office si un autre écran en demande un onglet
+  const [vonGlocke] = useState(() => stauAbsichtNehmen());   // la cloche « Punkte gehen nicht weiter » vient d'être cliquée : les pages s'ouvrent et la carte des raisons vient sous les yeux
   const ruhe = ruheAn() && !!bisher, [auf, setAuf] = useState(() => !!ziel), geklickt = useRef(false), mehr = ruhe ? { onMehr: () => { geklickt.current = !auf; setAuf(!auf); }, mehrAuf: auf } : {};
+  useEffect(() => { if (vonGlocke) setAuf(true); }, [vonGlocke]);
   // « N Punkte gehen nicht weiter » : la cloche renvoie ici ; les raisons sont dans les pages d'hier → une ligne en haut les ouvre et y descend
-  const [stauN, setStauN] = useState(null), zumStau = useRef(false), stauDa = ruhe && stauAn();
+  const [stauN, setStauN] = useState(null), zumStau = useRef(vonGlocke), stauDa = ruhe && stauAn();
   useEffect(() => { if (!stauDa) return undefined; let lebt = true; stauZahl(stauPorten).then((n) => { if (lebt) setStauN(n); }); return () => { lebt = false; }; }, [stauDa, stauPorten]);
-  useEffect(() => { if (!(ruhe && auf && zumStau.current && unten.current)) return undefined; zumStau.current = false;
-    const t = setTimeout(() => { const e = unten.current && unten.current.querySelector(STAU_ZIEL); (e || unten.current).scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); return () => clearTimeout(t); }, [ruhe, auf, stauN]);
+  useEffect(() => { if (!((auf || !ruhe) && zumStau.current && unten.current)) return undefined; zumStau.current = false;
+    const t = setTimeout(() => { const e = unten.current && unten.current.querySelector(STAU_ZIEL); (e || unten.current).scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); return () => clearTimeout(t); }, [ruhe, auf, stauN, da]);
   const stau = stauDa && stauN ? { n: stauN, auf: () => { zumStau.current = true; geklickt.current = false; if (auf) { const e = unten.current && unten.current.querySelector(STAU_ZIEL); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); zumStau.current = false; } else setAuf(true); } } : null;
   useEffect(() => { if (ruhe && auf && geklickt.current && unten.current) { geklickt.current = false; unten.current.scrollIntoView({ block: "start", behavior: "smooth" }); } }, [ruhe, auf]);
   return <><Steuerung d={d} jetzt={jetzt()} profil={profil()} laeuft={laeuft} meldung={meldung} meinsAuf={meinsAuf} onNeu={frisch} kannZurueck={auftraege.kann} {...mehr} stau={stau}

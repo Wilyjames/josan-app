@@ -36,6 +36,12 @@ const hausNachlesen = (tag) => { setTimeout(async () => { try { await (await imp
  * Aller  : { weekTag, baustelle, uhrzeit, tage, zeilen, gesehen, von } → { ok, neu, inhalt, offen } | { ok: false, refus }
  * Retour : { weekTag, baustelle, ergebnis, von } → { ok } | { ok: false, refus }
  */
+/** Ce que le plan prévoit, par jour : les identifiants des personnes posées (pas de nom). Lu plus tard par planIst.js (prévu → réel). */
+export function geplantAus(tage, zeilen) {
+  const g = {};
+  for (const d of liste(tage)) { const ids = liste(zeilen).map((z) => z && z.perDay && z.perDay[d] && txt(z.perDay[d].maId)).filter(Boolean); if (ids.length) g[d] = ids; }
+  return g;
+}
 export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu = hausMonatZu, nachlesen = hausNachlesen } = {}) {
   const monate = (w, tage) => { const mo = montagVon(w); return mo ? [...new Set(tage.map((d) => { const t = new Date(`${mo}T12:00:00Z`); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 7); }))] : []; };
   async function schreiben(weekTag, bauen) {
@@ -60,8 +66,8 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
       if (!r.ok) return r;
       const n = r.woche.blocks[neu];
       if (!n || !liste(n.titles).some((t) => txt(t) === txt(baustelle))) return nein(FEHLT.code, FEHLT.text);
-      const offen = liste(n.pers).reduce((s, p) => s + tage.filter((d) => !txt(p.perDay && p.perDay[d] && p.perDay[d].gemeldet)).length, 0);
-      await verlauf({ aktion: "schichten_angelegt", ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: neu, neu: [neu], zielPlan: plan, tage, posten: zeilen.length, offen, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
+      const offen = liste(n.pers).reduce((s, p) => s + tage.filter((d) => !txt(p.perDay && p.perDay[d] && (p.perDay[d].abgerechnet || p.perDay[d].gemeldet))).length, 0);
+      await verlauf({ aktion: "schichten_angelegt", ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: neu, neu: [neu], zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), ueber: "zwilling", freigegebenVon: txt(wer) || null } });
       return { ok: true, neu, inhalt: kastenBild(n), offen, hinweis: offen ? `${offen} ${offen === 1 ? "Posten ist" : "Posten sind"} offen geblieben.` : null };
     },
     [ZP_TUER.ZURUECK]: async ({ weekTag, baustelle, ergebnis, von: wer } = {}) => {

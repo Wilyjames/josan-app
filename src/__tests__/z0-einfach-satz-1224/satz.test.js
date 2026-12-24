@@ -16,6 +16,7 @@ describe("einfachSatz", () => {
   });
   it("Mein digitaler Zwilling : die Phrase steht im Kopf vor den Zahlen, hinter dem Schalter, und nur wenn gelesen", () => {
     const q = fs.readFileSync("src/modules/zwillingNeu/mein/MeinZwillingNeu.jsx", "utf8"), i = q.indexOf('data-anker="zn.satz"'), j = q.indexOf('className="zn-tafel-zahl"');
-    expect(i).toBeGreaterThan(0); expect(i).toBeLessThan(j); expect(q).toContain("bestand && zwillingEinsAn() && einfachSatz(bestand, { mitlesen: nurMit }) ?");   // JUMEAU-2 : avec « nur mitlesen »
+    expect(i).toBeGreaterThan(0); expect(i).toBeLessThan(j); expect(q).toContain("const satzDa = !!(bestand && zwillingEinsAn() && einfachSatz(bestand, { mitlesen: nurMit }))"); expect(q).toContain("satzDa ? nurFaelle(bestand.faelle) : zeilenFaelle(bestand.offen, bestand.faelle, bestand.rot)");   // CSS-BUERO : unter der Phrase nur, was sie nicht sagt ; JUMEAU-2 : avec « nur mitlesen »
+    expect(q).toContain("faelleDa = !satzDa || (bestand.faelle && bestand.faelle !== bestand.offen) || bestand.spaeter");   // MA-TELEFON : « 23 Fälle » sous « 23 Sachen » ne dit rien de plus : la ligne tombe
   });
 });

@@ -12,6 +12,8 @@ export const zeilenStunden = (z) => (!z.monat ? "" : z.stunden ? `${tt("Mehr")}:
 export const zeilenFaelle = (zeilen, faelle, dringend = 0) => (zeilen ? `${zeilen} ${tt(zeilen === 1 ? "Zeile" : "Zeilen")}${dringend ? `, ${dringend} ${tt("dringend")}` : ""} · ${faelle} ${tt(faelle === 1 ? "Fall" : "Fälle")}` : "0");
 /** « · 2 auf später » : ce que la personne a reporté sort de la liste mais reste compté au menu ; la phrase explique l'écart. Des cas, comme au menu ; rien de reporté : rien. */
 export const spaeterFaelle = (vertagt) => { const n = Array.isArray(vertagt) ? faelleZahl(vertagt) : Number(vertagt) || 0; return n ? ` · ${n} ${tt("auf später")}` : ""; };
+/** CSS-BUERO (24.12.2026) : sous la phrase simple, seulement ce qu'elle ne dit pas : « 79 Fälle ». */
+export const nurFaelle = (faelle) => `${faelle} ${tt(faelle === 1 ? "Fall" : "Fälle")}`;
 /** Z0 (24.12.2026) — LA PHRASE SIMPLE au-dessus des nombres : les mêmes nombres que `zeilenFaelle` (des lignes, et celles qui pressent), dits en mots. `bestand` null : pas lu, rien. PUR. */
 export const einfachSatz = (bestand, { mitlesen = false } = {}) => {
   if (!bestand) return ""; const n = Number(bestand.offen) || 0, rot = Math.min(n, Number(bestand.rot) || 0);

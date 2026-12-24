@@ -16,7 +16,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { 
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
 import { isoWeek, isoDay, tagStart, monatZahl } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
-import { ohneText } from "./quellenGelesen1224.js"; import { KAT_LABEL } from "./kostenKategorien.js"; import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
+import { kostenVollAn } from "./kostenVoll1224.js"; import { ohneText } from "./quellenGelesen1224.js"; import { KAT_LABEL } from "./kostenKategorien.js"; import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 import { VERLAUF_EHRLICH_SCHALTER, WIRTSCHAFT_SIGNAL_TAGE, WIRTSCHAFT_OHNE_TAG, wirtschaftBasisText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213, lue par le lecteur de la carte (AUS : la ligne d'hier)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -105,6 +105,21 @@ export function doppelVerdacht(positionen = []) {
       const arten = [...new Set(liste.map((p) => clean(p.kategorie)))];
       out.push({ typ: "gleicher_betrag", positionen: liste.map((p) => p.id),
         text: `${arten.join("/")} · ${euro(liste[0].betrag)} zweimal im selben Monat auf ${liste[0].baustelle} (${[...quellen].join(" + ")}) — doppelt?` });
+    }
+  }
+
+  // Gegenprobe A3 (24.12.2026) : ein Kosten von Hand (Miete, Leasing, Schulung), den eine Abteilung schon meldet. Einer von beiden nennt keine Baustelle :
+  // gleiche Art, gleicher Monat, gleicher Betrag, zwei Quellen. Nur ein Hinweis, nichts wird gelöscht.
+  if (kostenVollAn()) {
+    const herkunft = (p) => clean(p.quelle) || (p.eigen ? "eigene Kosten" : clean(p.erstelltRolle) || "?"), jeArt = new Map(), schon = new Set(out.flatMap((x) => x.positionen));
+    for (const p of positionen || []) {
+      if (!p || !p.id || !(+p.betrag > 0) || !p.datum || teil(p) || schon.has(p.id)) continue;
+      const k = [String(p.datum).slice(0, 7), p.kategorie === "frei" ? `frei:${clean(p.kategorieFrei).toLowerCase()}` : clean(p.kategorie), R2(p.betrag)].join("|"); jeArt.set(k, [...(jeArt.get(k) || []), p]);
+    }
+    for (const l of jeArt.values()) {
+      const vonHand = l.filter((p) => p.eigen), andere = l.filter((p) => !p.eigen && vonHand.some((h) => herkunft(h) !== herkunft(p) && (!clean(h.baustelle) || !clean(p.baustelle))));
+      if (vonHand.length && andere.length) out.push({ typ: "von_hand_und_abteilung", positionen: [...vonHand, ...andere].map((p) => p.id),
+        text: `${KAT_LABEL[l[0].kategorie] || clean(l[0].kategorieFrei) || l[0].kategorie} · ${euro(l[0].betrag)} · ${monatZahl(l[0].datum)}: von Hand erfasst und aus der Abteilung, doppelt?` });
     }
   }
 
@@ -439,7 +454,8 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
     // (temps restant connu ou Erlöse/Restkosten ouverts renseignés).
     // Z1 V394 (13.12, clé zwilling:verlauf_ehrlich_1213) : la Prognose se montre dès le premier jour couru et dit sa base
     // (ordre du Chef, 24.12.2026 ; hier : 14 jours). La couleur et la cloche ne la suivent qu'à partir de WIRTSCHAFT_SIGNAL_TAGE jours. AUS : hier.
-    const tageBasis = zeit && (+zeit.tageRest || 0) > 0 && wirtSchalterAn(VERLAUF_EHRLICH_SCHALTER) ? Math.max(0, +zeit.tageGelaufen || 0) : null, zuKurz = tageBasis === 0, ohneSignal = tageBasis != null && tageBasis < WIRTSCHAFT_SIGNAL_TAGE;
+    // E4 (24.12.2026) : die Basis, die der Schirm nennt (« aus N gelaufenen Tagen »), sind die Tage des gewählten Zeitraums : dieselben, mit denen der Takt gerechnet ist.
+    const tageBasis = zeit && (+zeit.tageRest || 0) > 0 && wirtSchalterAn(VERLAUF_EHRLICH_SCHALTER) ? Math.max(0, +(zeit.tageImFenster != null ? zeit.tageImFenster : zeit.tageGelaufen) || 0) : null, zuKurz = tageBasis === 0, ohneSignal = tageBasis != null && tageBasis < WIRTSCHAFT_SIGNAL_TAGE;
     const prognoseAktiv = !zuKurz && (!!zeit || erloesOffen > 0 || restKosten > 0);
     const status = baustellenStatus({ marge: z.marge,
       prognoseMarge: prognoseAktiv && !ohneSignal ? prognose.marge : null,

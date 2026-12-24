@@ -1,10 +1,11 @@
 // 24.12.2026 — KOSTEN & ERLÖSE UND RENTABILITÄT SAGEN DASSELBE. Vier Sätze, kein Betrag wird geändert :
 //  · wer Stunden hat und keinen Lohnsatz, zählt mit 0 € : beide Seiten nennen die Zahl der Personen, nie einen Namen ;
-//  · Pauschalen und Ausgaben (Stammdaten von Kosten & Erlöse) stehen in den Selbstkosten, nicht im Gewinn der Statistik ;
+//  · Pauschalen (Stammdaten von Kosten & Erlöse) stehen in den Selbstkosten, nicht im Gewinn der Statistik ; die Ausgaben stehen seit dem 24.12. darin ;
 //  · eine nicht gelesene Kostenquelle ist keine 0 : beide Seiten nennen sie (quellenGelesen1224.js) ;
 //  · die Tabellen zeigen den Lohn je Einsatz, oben steht der ganze Lohn.
+import { OHNE_SATZ_UNBEKANNT } from "../wirtschaftGleich1224.js";
 import { tt } from "../../../i18n.js"; import { euro } from "../../../lib/format.js";
-import { LOHN_JE_EINSATZ, nichtGelesenText } from "../finanzSumme1224.js";
+import { LOHN_JE_EINSATZ, nichtGelesenText } from "../finanzSumme1224.js"; import { lohnabzugSumme } from "../lohnabzugNetto1224.js";
 
 /** « 2 Mitarbeiter ohne Lohnsatz » unter Gewinn und Marge. Niemand : nichts. */
 export function OhneLohnsatz({ zahl, anker }) {
@@ -13,7 +14,7 @@ export function OhneLohnsatz({ zahl, anker }) {
 
 /** Was Kosten & Erlöse kennt und die Statistik nicht im Gewinn hat. */
 export function PauschalenNichtImGewinn({ betrag }) {
-  return +betrag > 0.005 ? <div className="hint" style={{ marginBottom: 12 }} data-anker="finanzen.pauschalen-nicht-im-gewinn">{tt("Nicht in diesem Gewinn: Pauschalen und Ausgaben aus den Stammdaten dieser Seite (sie zählen in den Selbstkosten):")} {euro(betrag)}</div> : null;
+  return +betrag > 0.005 ? <div className="hint" style={{ marginBottom: 12 }} data-anker="finanzen.pauschalen-nicht-im-gewinn">{tt("Nicht in diesem Gewinn: Pauschalen aus den Stammdaten dieser Seite (sie zählen in den Selbstkosten):")} {euro(betrag)}</div> : null;
 }
 
 /** Unter einer Tabelle, die den Lohn je Einsatz zeigt. `rest` = Lohn der gewählten Periode, der zu keinem Einsatz gehört ; unbekannt oder 0 : nur der Satz. */
@@ -30,5 +31,11 @@ export function NichtGelesen({ von }) {
 /** D4 (24.12.2026) : ein Profil ohne Lohnsätze. Oben steht der Lohn aus der hinterlegten Summe, die Tabellen darunter rechnen ohne Sätze und zeigen 0,00 €. Das wird gesagt. */
 export const LOHN_AUS_ABLAGE = "Dieses Profil sieht keine Lohnsätze. Die Tabellen zeigen deshalb keinen Lohn je Einsatz. Oben steht der Lohn aus der hinterlegten Summe";
 export function LohnAusAblage({ an = false, lohn = null, anker }) {
-  return an ? <div className="hint" role="note" data-anker={anker}>ℹ {tt(LOHN_AUS_ABLAGE)}{lohn != null ? `: ${euro(lohn)}` : ""}.</div> : null;
+  return an ? <div className="hint" role="note" data-anker={anker}>ℹ {tt(LOHN_AUS_ABLAGE)}{lohn != null ? <>: <span style={{ whiteSpace: "nowrap" }}>{euro(lohn)}</span></> : null}. {tt(OHNE_SATZ_UNBEKANNT)}</div> : null;
+}
+
+/** Bußgeld und Selbstbeteiligung : der ganze Betrag, was der Lohn einbehalten hat, was der Firma bleibt (lohnabzugNetto1224.js). Nichts einbehalten : nichts. */
+export function LohnabzugNetto({ positionen }) {
+  const s = lohnabzugSumme(positionen);
+  return s ? <div className="hint" style={{ marginBottom: 12 }} data-anker="statkosten.lohnabzug-netto">{tt("Bußgeld und Selbstbeteiligung mit Lohnabzug")}: {tt("brutto")} {euro(s.brutto)}, {tt("vom Lohn einbehalten")} {euro(s.einbehalten)}, {tt("netto")} {euro(s.netto)}. {tt("In den Kosten zählt das Netto.")}</div> : null;
 }

@@ -19,6 +19,7 @@
 // ============================================================
 import { verwaltungRepository as vw } from "../../../modules/verwaltung/repository.js";
 import { warnStufe, dokumentFehler, dokumentPruefung, istMedizinisch } from "../../../modules/verwaltung/logic.js";
+import { serverTyp } from "../../../modules/verwaltung/medizinUrteil.js";
 import { ficheAktiv } from "../../../modules/stammdaten/ficheLuecken.js";
 import { notificationsRepository } from "../../../modules/notifications/repository.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
@@ -33,6 +34,10 @@ function pruefen(r) { if (r && r.refus) throw new Error(r.refus.code || "refus")
 const lesen = (cache) => einmal(cache, "verwaltung", () => vw.uebersicht());
 const lebend = (x) => x && !x.deletedAt && !x.geloescht;
 export const TYP_PURGE_TAGE = 90;
+// 24.12. : « sans document » n'est pas « inutilisé ». Un type qui porte une règle pour une fonction (Voraussetzung, « sperrt auch, wenn es fehlt », Hinweis) sert
+// justement quand le papier manque ; et les pièces d'un type médical (ou sans catégorie) ne sont pas dans la lecture : on ne peut pas dire qu'il n'en a pas.
+const REGELN = ["voraussetzungFuerFunktionen", "fehltSperrtFuerFunktionen", "hinweisFuerFunktionen"];
+export const typOhneRegel = (t) => !!t && !t.pflicht && !serverTyp(t) && !REGELN.some((k) => liste(t[k]).length > 0);
 const tagMinus = (tag, n) => { const d = new Date(`${tag}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };
 
 const A = (x) => `D4.verwaltung.${x}`;
@@ -192,14 +197,14 @@ export const VERW_VERWALTUNG_DOK_AUSLOESER = Object.freeze([
   { id: "vw.dokumentTypen.dokumentTypLoeschen", geste: "vw.dokumentTypen.dokumentTypLoeschen", async finden(cache) {
     const S = await lesen(cache); if (!S) return [];
     const benutzt = new Set(liste(S.maDokumente).filter(lebend).map((d) => d.typId));
-    return liste(S.dokumentTypen).filter((t) => lebend(t) && txt(t.id) && !t.pflicht && !benutzt.has(t.id))
+    return liste(S.dokumentTypen).filter((t) => lebend(t) && txt(t.id) && typOhneRegel(t) && !benutzt.has(t.id))
       .map((t) => ({ schluessel: `vw.dokumentTypLoeschen:${t.id}`, ctx: { typ: txt(t.id) } }));
   } },
   { id: "vw.dokumentTypen.dokumentTypEndgueltigLoeschen", geste: "vw.dokumentTypen.dokumentTypEndgueltigLoeschen", async finden(cache, jetzt = new Date()) {
     const S = await lesen(cache); if (!S) return [];
     const grenze = tagMinus(berlinTag(jetzt), TYP_PURGE_TAGE);
     const benutzt = new Set(liste(S.maDokumente).map((d) => d && d.typId));
-    return liste(S.dokumentTypenPapierkorb).filter((t) => t && txt(t.id) && txt(t.deletedAt) && berlinTag(t.deletedAt) < grenze && !benutzt.has(t.id))
+    return liste(S.dokumentTypenPapierkorb).filter((t) => t && txt(t.id) && !serverTyp(t) && txt(t.deletedAt) && berlinTag(t.deletedAt) < grenze && !benutzt.has(t.id))
       .map((t) => ({ schluessel: `vw.dokumentTypEndgueltigLoeschen:${t.id}`, ctx: { typ: txt(t.id), seit: berlinTag(t.deletedAt) } }));
   } },
 ]);

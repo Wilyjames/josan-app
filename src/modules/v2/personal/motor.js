@@ -80,8 +80,8 @@ const GRUND_TEXT = {
   DOSSIER_GESPERRT: (f) => `laut Personalakte für ${f} nicht einsetzbar`,
   SCHEIN_NICHT_GELESEN: () => "Qualifikationen nicht gelesen",
   NACHWEIS_OFFEN: (f) => `Nachweis für ${f} noch nicht geprüft`,
-  NACHWEIS_ABGELAUFEN_OFFEN: (f) => `Nachweis für ${f} abgelaufen – laut App nicht gesperrt, bitte bestätigen`,
-  NACHWEIS_FEHLT_OFFEN: (f) => `kein Nachweis für ${f} erfasst – laut App nicht gesperrt, bitte bestätigen`,
+  NACHWEIS_ABGELAUFEN_OFFEN: (f) => `Nachweis für ${f} abgelaufen, nicht gesperrt`,
+  NACHWEIS_FEHLT_OFFEN: (f) => `kein Nachweis für ${f} erfasst, nicht gesperrt`,
   GESPERRT: () => "in diesem Zeitraum nicht einsetzbar",
   NICHT_VERFUEGBAR: () => "hat für diesen Tag „nein“ erklärt",
   VERFUEGBARKEIT_OFFEN: () => "Verfügbarkeit nicht erklärt",
@@ -95,6 +95,11 @@ const GRUND_TEXT = {
 export const grundText = (code, funktion = "", ruhe = RUHE_STANDARD) => (GRUND_TEXT[code] ? GRUND_TEXT[code](funktion, ruhe) : code);
 
 /** Les motifs qui ne rejettent pas : le candidat est admissible « sous réserve ». */
+// 24.12. (ordre du Chef du 23.12., 14:00 : ohne Sperre blockiert kein Nachweis) : un titre absent ou échu
+// que l'app ne bloque pas reste DIT (`vorbehalt`) mais ne demande plus de confirmation : la personne est `sicher`.
+// NACHWEIS_OFFEN reste à confirmer : la preuve n'est pas lue ou pas contrôlée, on ne sait donc pas si une Sperre existe.
+// `belegt` (titre valable, rien en suspens) sert seulement à préférer, à choix égal, la personne dont le titre est valable.
+const NUR_HINWEIS = new Set([GRUND.NACHWEIS_ABGELAUFEN_OFFEN, GRUND.NACHWEIS_FEHLT_OFFEN]);
 const UNSICHER = new Set([GRUND.SCHEIN_NICHT_GELESEN, GRUND.NACHWEIS_OFFEN, GRUND.NACHWEIS_ABGELAUFEN_OFFEN, GRUND.NACHWEIS_FEHLT_OFFEN, GRUND.VERFUEGBARKEIT_OFFEN, GRUND.VERSTAERKUNG_FIKTIV]);
 
 const istArr = Array.isArray;
@@ -201,7 +206,7 @@ export function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
     if (k && !nein.includes(k)) nein.push(k);
   }
   if (e.fiktiv) vorbehalt.push(GRUND.VERSTAERKUNG_FIKTIV);
-  return { ok: nein.length === 0, sicher: nein.length === 0 && vorbehalt.length === 0, nein, vorbehalt: vorbehalt.filter((g) => UNSICHER.has(g)) };
+  return { ok: nein.length === 0, sicher: nein.length === 0 && vorbehalt.every((g) => NUR_HINWEIS.has(g)), belegt: nein.length === 0 && vorbehalt.length === 0, nein, vorbehalt: vorbehalt.filter((g) => UNSICHER.has(g)) };
 }
 
 /**
@@ -223,7 +228,7 @@ function urteilGedaechtnis(ruhe) {
     let paar = m.get(k);
     if (!paar) { paar = [null, null]; m.set(k, paar); }
     const u = paar[raus] || (paar[raus] = kandidatPruefen(person, slot, beschaeftigt, ruhe));
-    return { ok: u.ok, sicher: u.sicher, nein: [...u.nein], vorbehalt: [...u.vorbehalt] };
+    return { ok: u.ok, sicher: u.sicher, belegt: u.belegt, nein: [...u.nein], vorbehalt: [...u.vorbehalt] };
   };
 }
 
@@ -349,9 +354,10 @@ export function personalPruefen({
     const m = new Map();
     for (const p of personenSortiert) m.set(p.id, gemerkt ? gemerkt(p, s, beschaeftigt.get(p.id)) : kandidatPruefen(p, s, beschaeftigt.get(p.id), ruhe));
     urteil.set(s.key, m);
-    const ok = personenSortiert.filter((p) => m.get(p.id).ok).map((p) => ({ rid: p.id, sicher: m.get(p.id).sicher }));
-    ok.sort((a, b) => (a.sicher === b.sicher ? vergleiche(a.rid, b.rid) : a.sicher ? -1 : 1));
-    kandidaten.set(s.key, ok);
+    const ok = personenSortiert.filter((p) => m.get(p.id).ok).map((p) => p.id);
+    const rang = (rid) => (m.get(rid).belegt ? 0 : m.get(rid).sicher ? 1 : 2);
+    ok.sort((a, b) => rang(a) - rang(b) || vergleiche(a, b));
+    kandidaten.set(s.key, ok.map((rid) => ({ rid, sicher: m.get(rid).belegt })));   // la recherche préfère le titre valable ; ce qu'on dit de la personne vient de `urteil`, après elle
   }
 
   // Le plan réel sur la demande : les postes déjà tenus restent tenus (protégés) — sauf si la personne n'est plus
@@ -371,7 +377,7 @@ export function personalPruefen({
       wiedereroeffnet.push({ slot: frei, ressourceId: z.ressourceId, gruende: u ? u.nein : [] });
       continue;
     }
-    fest.set(frei.key, { rid: z.ressourceId, sicher: u.sicher, fest: true });
+    fest.set(frei.key, { rid: z.ressourceId, sicher: u.belegt, fest: true });
     if (!z.zweitfunktion) { fruehere.push(frei); festProPerson.set(z.ressourceId, fruehere); }
   }
 
@@ -396,6 +402,8 @@ export function personalPruefen({
   const { belegung, vollstaendig, knoten } = schnell === true
     ? suchenSchnell({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten, konflikt, vergleiche })
     : suchen({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten });
+
+  for (const [key, b] of belegung) if (b) belegung.set(key, { ...b, sicher: urteil.get(key).get(b.rid).sicher });
 
   // ⑤ LES VERDICTS, un par engagement.
   const zuteilungenAus = [];
@@ -465,7 +473,7 @@ export function personalPruefen({
         vorbehalt = true;
         const wer = unsichereSlots.map((s) => {
           const u = urteil.get(s.key).get(belegung.get(s.key).rid);
-          return `${name(n.personen.get(belegung.get(s.key).rid))} (${s.funktion}: ${u.vorbehalt.map((g) => grundText(g, s.funktion, ruhe)).join(", ")})`;
+          return `${name(n.personen.get(belegung.get(s.key).rid))} (${s.funktion}: ${u.vorbehalt.filter((g) => !NUR_HINWEIS.has(g)).map((g) => grundText(g, s.funktion, ruhe)).join(", ")})`;
         }).join("; ");
         gruende.push({ code: "BESTAETIGUNG_OFFEN", text: `Team besetzbar, aber noch zu bestätigen: ${wer}.`, quelle: "Personal" });
       }
@@ -491,12 +499,15 @@ export function personalPruefen({
     }
     for (const k of n.konflikte.filter((x) => x.engagementIds.includes(b.engagementId))) gruende.push({ code: k.code, text: k.text, quelle: "Wochenplan", ressourceId: k.ressourceId });
     for (const h of hinweise.filter((x) => x.engagementId === b.engagementId)) gruende.push({ code: h.code, text: h.text, quelle: h.quelle });
-    if (!meineSlots.length) { vorbehalt = true; gruende.push({ code: "KEIN_POSTEN", text: "Für dieses Engagement ist keine Funktion angegeben.", quelle: "Bedarf" }); }
+    if (!meineSlots.length) { vorbehalt = true; gruende.push({ code: "KEIN_POSTEN", text: "Für diesen Einsatz ist keine Funktion angegeben.", quelle: "Bedarf" }); }
     if (fehlendeQuellen.length) {
       vorbehalt = true;
       gruende.push(datenFehlen(fehlendeQuellen.map((q) => `${q} nicht gelesen`), fehlendeQuellen.join(", ")));
     }
     gruende.push({ code: "NUR_PERSONAL", text: "Nur Personal geprüft: Fahrzeug, Unterkunft und Material sind in diesem Verdikt nicht enthalten.", quelle: "Personal" });
+    // le rappel, en dernier et sans rien demander : qui travaille avec un Nachweis absent ou échu (le Verwaltung le renouvelle, la Schicht part)
+    for (const s of meineSlots) { const bel = belegung.get(s.key); if (!bel) continue;
+      for (const g of urteil.get(s.key).get(bel.rid).vorbehalt) if (NUR_HINWEIS.has(g)) gruende.push({ code: g, text: `${name(n.personen.get(bel.rid))} (${s.funktion}: ${grundText(g, s.funktion, ruhe)})`, quelle: "Personal" }); }
     const zustand = unmoeglich ? ZUSTAND.NICHT_MOEGLICH : vorbehalt ? ZUSTAND.ZU_BESTAETIGEN : ZUSTAND.BEREIT;
     // Le verdict est construit par le kern (id stable, règle 1, validation) ; le détail du lot s'y ajoute.
     const kernV = verdikt({ engagementId: b.engagementId, segment: b.segment, domaene: DOMAENE, zustand, gruende, fehlend, quellen: quellenStand });

@@ -47,7 +47,7 @@ describe("[T09] Plan senden : lits prouvés, nuits manquantes, « bereit » seul
   it("une nuit par personne et par jour ; proche = pas de besoin", () => {
     const s = stand(haus([bel("m1", "Anna", "2026-10-31", "B1"), bel("m2", "Bilal", "2026-10-27", "B2")]));
     expect(s.naechte).toEqual({ noetig: 6, bewiesen: 5, pruefen: 0, fehlt: 1 });
-    expect(s.personen).toEqual([{ name: "Bilal", baustelle: "Hbf Muster", fehlt: ["2026-10-28"], pruefen: [] }]);
+    expect(s.personen).toEqual([{ name: "Bilal", baustelle: "Hbf Muster", fehlt: ["2026-10-28"], pruefen: [], gruende: [] }]);
     expect(s.bereit).toBe(false);
   });
   it("tout prouvé → bereit ; le même lit ou une maison trop pleine → à vérifier, jamais prêt", () => {

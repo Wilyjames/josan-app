@@ -2443,7 +2443,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :gleichwertig(meins,server)?{wert:meins,konflikte:[]}
       :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
-    wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);const nd=da&&basis!==undefined&&!(eg&&eg.entschieden)&&DOPPELT_REGEL?DOPPELT_REGEL.fusion(key,{basis,meins,server,wert}):null;if(nd){wert=nd.wert;konflikte=nd.konflikte||konflikte;json=JSON.stringify(wert);schonDa=!konflikte.length&&gleichwertig(wert,server);if(nd.weg.length)doppeltWeg(key,nd.weg);}   // MA-3 24.12 (ma:zwei_geraete_1224, AUS : null) : le même geste déjà arrivé d'un autre appareil
+    wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);const leerVorher=basis===undefined&&!!eintrag.erw&&eintrag.erw.da===false,nd=da&&(basis!==undefined||leerVorher)&&!(eg&&eg.entschieden)&&DOPPELT_REGEL?DOPPELT_REGEL.fusion(key,{basis:leerVorher?{}:basis,meins,server,wert}):null;if(nd){wert=nd.wert;konflikte=nd.konflikte||konflikte;if(nd.konflikte&&konflikte.length){meinsGewinnt=konflikte.every((k)=>k.gewinner==="meins");if(!nd.still)try{window.dispatchEvent(new CustomEvent("josan:doppelt-neuere",{detail:{key}}));}catch{/* sans fenêtre */}}json=JSON.stringify(wert);schonDa=!konflikte.length&&gleichwertig(wert,server);if(nd.weg.length)doppeltWeg(key,nd.weg);}   // MA-3 24.12 (ma:zwei_geraete_1224, AUS : null) : le même geste déjà arrivé d'un autre appareil
     {const parken=nd&&nd.sicher?null:h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:eg});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null,parken==="sensibel"?sensibleKonflikte(key,konflikte):undefined);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
     {if(da&&!schonDa&&!(eg&&eg.entschieden)){const regel=nachPruefungGrund(key,{wert,server,meins,basis});if(regel)return zurEntscheidungParken(key,eintrag,"regel",stand.version,{regel});}}   // PR-verw-c-09 (11.11.2026) : la règle du métier annoncée par le module rejuge la valeur FUSIONNÉE (bloc en fin de fichier)
   }
@@ -3774,9 +3774,9 @@ function doppeltWeg(key,weg){
   if(json){const n={...o};if(json==="[]"&&!basisLesen()[k])delete n[k];else n[k]={...e,json};ausstandSchreiben(n);}
   try{window.dispatchEvent(new CustomEvent("josan:doppelt-weg",{detail:{key,weg}}));}catch{/* sans fenêtre */}
 }
-/** Une Zusage garée hier (« positionell ») se rejuge UNE fois par page au contenu ; un doute la laisse garée. */
+/** Une Zusage, une Ist-Zeit ou une Anwesenheit garée hier se rejuge UNE fois par page au contenu ; un doute la laisse garée. */
 const nochmalGeprueft=new Set();
 function geparktNochmal(key,e){
-  if(key!=="state:conf2"||!e.geparkt||e.geparkt.ursache!=="positionell"||!DOPPELT_REGEL||!DOPPELT_REGEL.an())return false;
+  if(!["state:conf2","state:ist","state:anwesen","state:zeitbefunde"].includes(key)||!e.geparkt||!(e.geparkt.ursache==="positionell"||(key!=="state:conf2"&&e.geparkt.ursache==="sensibel"))||!DOPPELT_REGEL||!DOPPELT_REGEL.an())return false;
   const m=key+"|"+e.ts;if(nochmalGeprueft.has(m))return false;nochmalGeprueft.add(m);return true;
 }
