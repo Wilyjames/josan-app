@@ -293,8 +293,11 @@ export function einmalGeschwister(liste, id) {
  *                                   (la liste NON repliée d'hier dit lesquelles) ; la réponse rendue est celle de
  *                                   la cloche demandée. Si la liste ne se lit pas : le geste d'hier, seul.
  * Les autres gestes (rappel, corrections R7, « alle gelesen ») ne sont pas touchés.
+ *   halten()                        24.12.2026 (K7) : appelé AVANT la lecture de la liste, il garde l'heure du geste.
+ *                                   Un geste fait sans réseau et rejoué porte l'heure du clic, pas celle du renvoi ;
+ *                                   une sœur envoyée après le clic (`sah` = false) n'est pas touchée.
  */
-export function signalEinmalAnbringen(repo, an) {
+export function signalEinmalAnbringen(repo, an, halten = null) {
   if (!repo || typeof repo !== "object" || repo.__signalEinmal) return repo;
   const ein = () => { try { return typeof an === "function" && an(SIGNAL_EINMAL_SCHALTER) === true; } catch { return false; } };
   const liste = repo.list;
@@ -308,12 +311,13 @@ export function signalEinmalAnbringen(repo, an) {
     if (typeof alt !== "function") continue;
     repo[name] = async function geste(who, id, ...mehr) {
       if (!ein()) return alt.call(this, who, id, ...mehr);
+      const h = halten ? halten() : null, tun = (g) => (h ? h.lauf(() => alt.call(this, who, g, ...mehr)) : alt.call(this, who, g, ...mehr));
       let ids = [String(id)];
-      try { ids = einmalGeschwister(await liste.call(this, who), id); } catch (e) { console.warn("[signal-einmal] Geschwister nicht gelesen", e); }
-      const eigene = await alt.call(this, who, id, ...mehr);
+      try { const l = await liste.call(this, who); ids = einmalGeschwister(h && Array.isArray(l) ? l.filter((n) => String(n && n.id) === String(id) || h.sah(n)) : l, id); } catch (e) { console.warn("[signal-einmal] Geschwister nicht gelesen", e); }
+      const eigene = await tun(id);
       // Une sœur qui refuse le geste (déjà retirée, autre règle) ne défait pas celui de la cloche demandée : elle
       // reste ouverte, et le repli la montrera — rien n'est déclaré traité sans l'être.
-      for (const g of ids) if (g !== String(id)) { try { await alt.call(this, who, g, ...mehr); } catch (e) { console.warn("[signal-einmal] Geschwister", e); } }
+      for (const g of ids) if (g !== String(id)) { try { await tun(g); } catch (e) { console.warn("[signal-einmal] Geschwister", e); } }
       return eigene;
     };
   }
