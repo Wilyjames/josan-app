@@ -41,7 +41,7 @@ describe("T4 · règles de la couche", () => {
     // un par un. wochenplanUnten1220.jsx (877553df3bb, fix:wochenplan_v2_unten_1220, en-tête l.2-8) : la section « Analyse der Woche »
     // est posée sous le planning du Wochenplan (einsatzsteuerung), ses blocs repliés reprennent les replis .dispo-falte* d'hier.
     // S6-PLANEN (23.12.2026) : planenSmart/planung/SatzAntwort.jsx, la réponse à une phrase, monté dans PlanungsPanel (einsatzsteuerung) seulement.
-    const TEIL_DES_WOCHENPLANS = new Set(["modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/planenSmart/planung/SatzAntwort.jsx"]);
+    const TEIL_DES_WOCHENPLANS = new Set(["modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/planenSmart/planung/SatzAntwort.jsx", "modules/planenSmart/planung/HinweiseImPlan.jsx" /* A1 24.12 : dans PlanungsPanel seulement */]);
     const ERLAUBT_GEMEINSAM = new Set(["btn", "btn-prim", "btn-ghost", "btn-dark", "linkbtn", "sec-h"]); // nommées seulement sous une racine T4 (enfant ou :not)
     const wo = {};
     const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "telPremium") walk(p); } else if (/\.jsx?$/.test(e.name)) {
