@@ -64,3 +64,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224005800 | fausses alertes, autres règles (Funktion ungedeckt, Vorwarnung, Auftrag offen, Kettenwoche, Stau, Sicherheitsrisiko) | Z2 |
 
 **Prochain libre : 20261224005900**
+
+| 20261224005900 | sicherung_kommt_zurueck_1224 (copie extérieure par morceaux de table, compteurs, outil des réglages, alerte si la photo de nuit rate) | A4 |
+
+**Prochain libre : 20261224006000**
