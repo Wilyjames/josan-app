@@ -198,7 +198,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
         <div className="sec-h"><span className="sec-n">{secIkone("🔗")}</span>
           <span className="sec-t">{tt("ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT")} ({zuordnungen.filter((z) => !z.beendet).length})</span></div>
         <div className="sec-b">
-          {unterkuenfte.map((u) => {
+          <div className="lange-liste">{unterkuenfte.map((u) => {
             // ============================================================
             //  12.08 · DÉFAUT n°101 — LA RÉSERVATION QU'ON ENREGISTRE ET
             //  QU'ON NE REVOIT JAMAIS.
@@ -284,7 +284,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                   </tbody></table>
                 </div>
               </div>);
-          })}
+          })}</div>
 
           {/* ---------- 04.09.2026, ronde ABC : LES BEENDETE ----------
               Une pièce close qu'aucun écran ne montre est une décision qu'on

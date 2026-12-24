@@ -15,7 +15,7 @@ import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.j
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import ZieleZwillingPanel from "../../zwillingRegler/verhalten/ZieleZwilling.jsx";
-import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
+import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js"; import { aufgabeLesbar } from "../../tagesbericht/ereignisText1224.js";
 import { clean, prozent } from "../../../lib/format.js";
 // 04.09.2026 (14 h 25/14 h 30) — la boite de la maison : le Teamleiter LIT les
 // rapports des Abteilungen exactement comme la GF les lit.
@@ -29,7 +29,7 @@ import { useKoordination } from "../hooks.js";
 // une seconde liste d'alarmes : il rend les faits de `lib/entscheidungen.js`,
 // avec leur identifiant, leur cause, leur preuve et leur ancre.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
-import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { lohnMinuten, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { ohneVertagte } from "../../../lib/kompass.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
+import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { faelleZahl, lohnMinuten, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { ohneVertagte } from "../../../lib/kompass.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenFaelle } from "../../../components/zeilenWorte.js"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 29.09.2026 · D4 — LE ZÉRO QUI MENTAIT. Ce cockpit passait
 // `bestaetigungOffen: 0` en dur à `eskalationen` (l.297 d'hier) : la ligne
@@ -455,7 +455,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
 
       <section className="sec" data-anker={D4_ANKER.koordination}>
         <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
-          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gelesen ? radarZeilen.length : tt("nicht gemessen")})</span>
+          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gelesen ? zeilenFaelle(radarZeilen.length, faelleZahl(geteilt.dran)) : tt("nicht gemessen")})</span>
           {istErreichbar("entscheidungen") &&
             <div className="sec-act no-print">
               <button className="btn-ghost sm" onClick={() => goto("entscheidungen")}
@@ -758,7 +758,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
       <div className="drow taa-row">
         <span className="w150 dchip"><span className={"wchip " + wf}>{tt(st.label)}</span></span>
         <span className="grow">
-          <b className="taa-t">{q.ic} {t.titel}</b>
+          <b className="taa-t">{q.ic} {aufgabeLesbar(t.titel)}</b>
           <span className="fns drow-sub">{meta}</span>
         </span>
         <span className="taa-marken">
@@ -774,18 +774,18 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
         <div className="fns taa-det">
           {(t.dateien || []).map((d) => <DateiLink key={d.dateiId} dateiId={d.dateiId} name={d.name} />)}
         </div>}
-      {t.beschreibung && <div className="kf-item-g td-detail-text">{t.beschreibung}</div>}
+      {t.beschreibung && <div className="kf-item-g td-detail-text">{aufgabeLesbar(t.beschreibung)}</div>}
       {/* 04.09.2026 (20 h 00) — CE QUI RESTE À FAIRE reste sous les yeux tant
           que la tâche est rendue : le poseur relit sa propre consigne, et
           l'Überwachung ne demande pas deux fois la même chose. */}
       {t.status === "unzureichend" && t.nachbesserung &&
-        <div className="hint orange">↩ {tt("Nachzubessern")}: {t.nachbesserung}</div>}
+        <div className="hint orange">↩ {tt("Nachzubessern")}: {aufgabeLesbar(t.nachbesserung)}</div>}
       {/* 29.09.2026 — D2 : le motif du blocage se lit LÀ OÙ la tâche est
           arrêtée, comme la consigne de nachbesserung se lit là où elle est
           rendue. Une tâche « blockiert » sans son motif sous les yeux du
           poseur, c'est le même écran muet, un cran plus tôt dans le cycle. */}
       {t.status === "blockiert" && t.blockGrund &&
-        <div className="hint orange">⛔ {tt("Blockiert weil")}: {t.blockGrund}</div>}
+        <div className="hint orange">⛔ {tt("Blockiert weil")}: {aufgabeLesbar(t.blockGrund)}</div>}
       {/* Bloc 26 : la checklist des sous-tâches, cochable sur place. */}
       {((t.unteraufgaben || []).length > 0) &&
         <div className="fns taa-det taa-unter">
@@ -1251,7 +1251,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                   {z.rolle && <span className="kf-chip grau">{rolleLabel(z.rolle)}</span>}{!z.rolle && z.an && <span className="kf-chip grau">{tt(zielAdresseLabel(z))}</span>}
                   <span className={"kf-chip " + si.farbe}>{tt(si.label)}</span>
                 </div>
-                {z.beschreibung && <div className="kf-item-g td-detail-text">{z.beschreibung}</div>}
+                {z.beschreibung && <div className="kf-item-g td-detail-text">{aufgabeLesbar(z.beschreibung)}</div>}
                 {/* 04.09.2026 (19 h 55) — CE QUE L'ABTEILUNG A RÉPONDU. Sans sa
                     note sous les yeux, « prüfen » se ferait à l'aveugle. */}
                 {z.status === "gemeldet" && z.gemeldetNotiz &&
@@ -1259,7 +1259,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                 {/* Et ce qu'on lui a demandé de compléter, tant que c'est en
                     cours : le poseur relit sa propre consigne. */}
                 {z.status === "unzureichend" && z.nachbesserung &&
-                  <div className="hint orange">↩ {tt("Nachzubessern")}: {z.nachbesserung}</div>}
+                  <div className="hint orange">↩ {tt("Nachzubessern")}: {aufgabeLesbar(z.nachbesserung)}</div>}
                 {/* 05.09.2026 · S74 — « erreicht am 25.09.2026, inchangé le
                     28.09 ». La ligne du Ziel disait le STATUT et jamais le
                     JOUR : la date d'atteinte ne vivait qu'au Verlauf, un
@@ -1651,7 +1651,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                             ? tt("Die Fakten dieser Abteilung aus der Warteschlange zeigen.")
                             : tt("Für diese Abteilung wartet kein gemessener Fakt.")}
                           onClick={(ev) => { ev.stopPropagation(); setFileRolle(fileRolle === r ? "" : r); }}>
-                          {zeilenVon(fakten).length}
+                          {zeilenFaelle(zeilenVon(fakten).length, faelleZahl(fakten))}
                         </button>
                       );
                     })()
@@ -1706,7 +1706,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
             return (
               <div key={t.id} className={"kf-item " + st.farbe}>
                 <div className="kf-item-h">
-                  <b className="kf-item-t">📌 {t.titel}</b>
+                  <b className="kf-item-t">📌 {aufgabeLesbar(t.titel)}</b>
                   <span className="grow" />
                   {/* BUGS-947 S141-5 — `rolleLabel(undefined)` devient
                       `tt(undefined)`, donc un jeton VIDE ou « undefined » a
@@ -1719,7 +1719,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                   <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
                   {t.ueberfaellig && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
                 </div>
-                {t.beschreibung && <div className="kf-item-g td-detail-text">{t.beschreibung}</div>}
+                {t.beschreibung && <div className="kf-item-g td-detail-text">{aufgabeLesbar(t.beschreibung)}</div>}
                 <div className="kf-item-z">
                   {t.deadline && <span>📅 {tt("Frist")}: {tagLbl(t.deadline)}</span>}
                   {t.organisationStatus
@@ -1784,7 +1784,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159). `akteur` porte le
   // PROFIL depuis toujours et vingt endroits de ce fichier le lisent ainsi ;
   // `person` s'ajoute et n'est employée que là où un HOMME est nommé.
-  person = "", weeks = null, qualis = null }) {   // P016-F2 : les semaines et les titres, comme GfCockpit — À CÂBLER chez l hôte (App.jsx l.6078 ne les passe pas encore : rev-koordination, HORS-PERIMETRE.md) ; sans eux les deux sources restent « nicht gemessen »
+  person = "", weeks = null, qualis = null, lohnStunden = undefined }) {   // P016-F2 : les semaines et les titres, comme GfCockpit — À CÂBLER chez l hôte (App.jsx l.6078 ne les passe pas encore : rev-koordination, HORS-PERIMETRE.md) ; sans eux les deux sources restent « nicht gemessen »
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : le droit `berichte_lesen`
   // garde la boîte à la PORTE, pas seulement au menu (App.jsx passe le profil
   // sous le nom `akteur`, comme chez la GF).
@@ -1835,8 +1835,8 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     todosUeberfaellig: kz.todosUeberfaellig,
     todosBlockiert: kz.todosBlockiert, nachweisLaeuftAb: kz.nachweisLaeuftAb, pflichtVorEinsatz: kz.pflichtVorEinsatz,   // P016-F2
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
-    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined,   // QCM E4
-  }), [kz, ko.laedt, ko.entscheidungen, nkOffen]);
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined, lohnStunden,   // QCM E4 · S5 24.12 : les heures de la ligne du mois
+  }), [kz, ko.laedt, ko.entscheidungen, nkOffen, lohnStunden]);
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {

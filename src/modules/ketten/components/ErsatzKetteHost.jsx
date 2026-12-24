@@ -22,7 +22,7 @@ import ErsatzVorbereiten from "./ErsatzVorbereiten.jsx";
 import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
 import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
 import { spaeteLesungVerworfenAn } from "../spaeteLesung.js"; import { ersatzRuheAn, kandidatenMitRuhe } from "../ersatzRuhe1223.js"; import { ersatzAntwort, ersatzPlanSendenAn, ersatzSendeLage } from "../ersatzPlanSenden1223.js"; import ErsatzPlanSenden from "./ErsatzPlanSenden1223.jsx";
-import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
+import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js"; import { gleichesDossier } from "../../../lib/ketten/erneuerung.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
 import { sidVon } from "../../../lib/ketten/planErsatz.js"; import ErsatzAbgelehnt from "./ErsatzAbgelehnt.jsx"; import { ersatzAbgelehntWeiter } from "../../../lib/ketten/ersatzAbgelehnt.js";   // L1 v2 · 30.11 (C03) : ketten:ersatz_abgelehnt_1130 (AUS)
 import { sGet } from "../../../lib/storage.js"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx";   // Z1 raccordement 6 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien)
@@ -156,7 +156,7 @@ export default function ErsatzKetteHost({
   //  lecture partis AVANT répondent APRÈS, et reposaient le dossier de l Akte
   //  d avant sous la nouvelle (dont l id pilotait alors les gestes). Ce qui est
   //  en main ne se montre et ne pilote que s il appartient à la portée courante.
-  const kette = ketteRoh && (ende ? ketteRoh.id === dossierBereich : String(ketteRoh.id).startsWith(dossierBereich)) ? ketteRoh : null;
+  const kette = ketteRoh && (ende ? gleichesDossier(ketteRoh.id, dossierBereich) : String(ketteRoh.id).startsWith(dossierBereich)) ? ketteRoh : null;
   const dossier = kette && dossierRoh && dossierRoh.kette && dossierRoh.kette.id === kette.id ? dossierRoh : null;
   // À l ouverture : la prévisualisation (le §10 en fait la condition du oui),
   // et le dossier déjà ouvert pour CETTE Schicht et CETTE personne absente.

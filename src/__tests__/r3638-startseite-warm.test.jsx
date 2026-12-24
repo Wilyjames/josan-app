@@ -83,7 +83,7 @@ describe("② der Kompass ist keine Wand mehr : eingeklappt, mit Zähler", () =>
     expect(details).toContain("Alle Aufgaben");
     expect(details).toContain(`<span class="sm-chip">${n}</span>`);
     expect(details).toContain('data-anker="lage.kompass"');
-    expect(HTML).toContain(`data-anker="start.aufgaben.zahl">${n}<`);
+    expect(HTML).toContain(`data-anker="start.aufgaben.zahl">${n} Zeilen · ${n} Fälle<`);
   });
   // design/lage-real (03.11., Inhaber : « des chiffres qui ne veulent rien dire dans le concret ») : vor « Alle Aufgaben »
   // stehen die Aufgaben NACH ART gebündelt (eine Zeile je Regel, mit ihrer Zahl und

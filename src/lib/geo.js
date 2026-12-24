@@ -1,7 +1,7 @@
 import { clean, slug } from "./format.js";
 import { sGet, sGetViele, sSet, istKollision, istVerweigert } from "./storage.js";
 import { verlaufAkteur } from "./verlauf.js";
-import { istProfil } from "./roles.js"; import { netzGesperrt } from "./demoWeltNetz.js";   // AUDIT 09.11 ⑤ : le harnais DEV ne joint ni nominatim, ni photon, ni OSRM
+import { istProfil } from "./roles.js"; import { netzGesperrt } from "./demoWeltNetz.js"; import { adressenServerAn, kartenFrage } from "./adressenServer1224.js";   // AUDIT 09.11 ⑤ : le harnais DEV ne joint ni nominatim, ni photon, ni OSRM
 
 // 24.09.2026 — L'ÉCRITURE D'UN CACHE NE LÈVE JAMAIS SUR LA PAGE. Mesuré sur
 // le staging (Diagnose › Fehler-Journal) : « Kollision: geo:04fe93c3… »,
@@ -47,7 +47,7 @@ function cacheJetzt(key, wert) { if (GEO_VERSUCHT.has(key) || geparkt()) return;
 
 // ---------- Geo: Distanz Startpunkt → Baustelle (OpenStreetMap) ----------
 export const GEO={};let GEO_LAST=0;
-export async function geoPause(){const w=Math.max(0,GEO_LAST+1100-Date.now());
+export async function geoPause(){if(adressenServerAn())return;const w=Math.max(0,GEO_LAST+1100-Date.now());
   if(w)await new Promise(r=>setTimeout(r,w));GEO_LAST=Date.now();}
 // Adresse « ferroviaire » vague → ne garde que le lieu (ville) pour un géocodage de repli
 export function simplifyAddr(s){return clean(s)
@@ -183,7 +183,7 @@ function geoOffline(){
 async function geoFrage(url,lesen){
   if(geoOffline()||netzGesperrt())return{punkt:null,grund:"offline"};
   let r;
-  try{r=await fetch(url);}catch{return{punkt:null,grund:"netz"};}
+  try{r=await(adressenServerAn()?kartenFrage(url):fetch(url));}catch{return{punkt:null,grund:"netz"};}
   const grund=geoGrundVonAntwort(r);
   if(grund)return{punkt:null,grund};
   try{const j=await r.json();return{punkt:lesen(j)||null,grund:null};}
@@ -295,7 +295,7 @@ export async function geoCacheVorladen(adressen){
 //  remplacement du texte tape est un geste de l ecran, jamais le sien.
 // ============================================================
 export const ADRESSE_QUELLE = Object.freeze({ NOMINATIM: "nominatim", PHOTON: "photon", CACHE: "cache" });
-const ADRESSE_CACHE = {};
+const ADRESSE_CACHE = {}; export const adressenGefunden = () => Object.values(ADRESSE_CACHE).filter(Boolean).map((a) => a.anzeige);   // ce que cette page vient de trouver
 
 /** Ville d une reponse d adresse : la premiere case renseignee, du plus precis au plus large. */
 function ortAusAntwort(a){
@@ -398,7 +398,7 @@ export async function routeKm(a,b){
   const st=await sGet(key,undefined);
   if(st!==undefined&&st!==null){GEO[key]=st;return st;}
   if(netzGesperrt())return Math.round(hav(a,b)*1.3*10)/10; let km=null;
-  try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`);
+  try{const w=`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`,r=await(adressenServerAn()?kartenFrage(w):fetch(w));
     const j=await r.json();if(j.routes&&j.routes[0])km=Math.round(j.routes[0].distance/100)/10;}catch{}
   if(km==null||!Number.isFinite(km))return Math.round(hav(a,b)*1.3*10)/10;   // l-f12 (11.11) : l'ESTIMATION se rend mais ne se garde pas (ni mémoire, ni magasin) — « un refus ne se met pas en cache » (S128-6) : la source, revenue, est de nouveau interrogée
   GEO[key]=km;cacheSchreiben(key,km);

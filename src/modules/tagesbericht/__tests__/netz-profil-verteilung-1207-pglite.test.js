@@ -90,13 +90,15 @@ const stufen = async (H) => (await H.eins(`select coalesce(jsonb_agg(jsonb_build
 const schutz = async (H) => (await H.eins(`select coalesce(jsonb_agg(public.netz_motor_schutz(e.a, e.n, null) order by e.o), '[]'::jsonb) r
     from jsonb_to_recordset($1::jsonb) e(a text, n int, o int)`, [J(ELEMENTE.map((x, i) => ({ ...x, o: i })))])).r;
 /** Toutes les fonctions du schéma public (sauf celles du lot) : signature, corps, droits. */
+// P1 (24.12) : 20261223661000 greffe sa garde dans netz_profil_verteilung_uebernehmen ; sans MIGRATION elle ne se pose pas — dehors dans les deux mondes
+const RECHTE = "20261223661000_planspiel_rechte_1223.sql";
 const KOERPER = `select md5(string_agg(p.oid::regprocedure::text || '|' || p.prosrc || '|' || coalesce(p.proacl::text, '') || '|' || p.prosecdef::text,
     '#' order by p.oid::regprocedure::text)) r from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and p.proname not like 'netz_profil_verteilung%'`;
 
 let W; let B; let H; let HB;
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen({ ohne: V3_MIGRATIONEN }), weltAufbauen({ ohne: [MIGRATION, ...V3_MIGRATIONEN] })]);
+  [W, B] = await Promise.all([weltAufbauen({ ohne: [RECHTE, ...V3_MIGRATIONEN] }), weltAufbauen({ ohne: [MIGRATION, RECHTE, ...V3_MIGRATIONEN] })]);
   await seed(W); await seed(B);
   H = helfer(W); HB = helfer(B);
 }, 240_000);

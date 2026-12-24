@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright"), SRC = new URL("../../", import.meta.url);
-const DA = ["/lib/zurueckTelefon.js", "/lib/tastatur1223.js", "/lib/entwurfTelefon.js", "/modules/zwillingNeu/kern/blattWeg.js"];
+const DA = ["/lib/zurueckTelefon.js", "/lib/tastatur1223.js", "/lib/entwurfTelefon.js", "/lib/entwurfFoto.js", "/lib/abmeldePutz.js", "/lib/dateiWarteIdb.js", "/modules/zwillingNeu/kern/blattWeg.js"];
 const ERSATZ = { "/lib/storage.js": "export const kontoAktuell = () => window.konto;", "/lib/schalterKarte.js": "export const schalterAn = () => window.schluessel === true;" };
 let b, p, ctx; const fehler = [];
 beforeAll(async () => { b = await chromium.launch(); });
@@ -21,7 +21,7 @@ async function neu(breite = 360) {
 async function start(schluessel = true) {
   await p.goto("https://app.invalid/lage"); await p.evaluate(() => history.pushState(null, "", "/plan"));
   await p.evaluate((s) => { window.schluessel = s; window.konto = "k1"; window.fragen = []; }, schluessel);
-  await p.addScriptTag({ type: "module", content: 'import * as z from "/lib/zurueckTelefon.js"; import * as e from "/lib/entwurfTelefon.js"; z.zurueckTelefonInstallieren({ fragen: (f) => { window.fragen.push(f); return () => { window.zugemacht = true; }; } }); e.entwurfTelefonInstallieren(); window.fertig = true;' });
+  await p.addScriptTag({ type: "module", content: 'import * as z from "/lib/zurueckTelefon.js"; import * as e from "/lib/entwurfTelefon.js"; import * as a from "/lib/abmeldePutz.js"; z.zurueckTelefonInstallieren({ fragen: (f) => { window.fragen.push(f); return () => { window.zugemacht = true; }; } }); window.vergessen = e.entwurfTelefonInstallieren().vergessen; window.abmelden = a.abmeldenPutzen; window.fertig = true;' });
   await p.waitForFunction(() => window.fertig); await p.click("#k");
 }
 beforeEach(() => neu());
@@ -85,5 +85,56 @@ describe("le brouillon (ma:entwurf_bleibt_1224)", () => {
   it("un autre compte ne lit rien ; clé AUS : rien n'est écrit ni lu", async () => {
     await auf(); await warte(); await p.fill("#grund", "Zaun fehlt"); await start(); await p.evaluate(() => { window.konto = "k2"; }); await auf(); await warte(); expect(await p.inputValue("#grund")).toBe("");
     await p.evaluate(() => localStorage.clear()); await start(false); await auf(); await warte(); await p.fill("#grund", "abc"); await warte(); expect(await magasin()).toBe(null);
+  });
+
+  // ————— photo, liste, Ja / Nein : la feuille imite l'écran — le champ de photo se vide aussitôt lu, la liste vit dans son bouton
+  const VOLL = '<div class="modal"><b>Schaden melden</b><button class="m-x">×</button><label class="mx-file"><input type="file" id="bild" multiple hidden></label><div id="namen"></div><button class="jw-knopf" aria-label="Zustand" aria-controls="li">gut</button><button data-ja="au" aria-pressed="false">Ja</button><button data-nein="au" aria-pressed="false">Nein</button><label>Grund<textarea id="grund"></textarea></label><button id="senden">Senden</button></div>';
+  const voll = async () => { await auf(VOLL); await p.evaluate(() => {
+    const q = (s) => document.querySelector("#blatt " + s), dateien = window.dateien = [], malen = () => { q("#namen").innerHTML = "<style>.raus{width:44px;height:44px}</style>" + dateien.map((d) => `<p>${d.name}<button class="raus mx-x" aria-label="Datei entfernen"></button></p>`).join(""); document.querySelectorAll(".raus").forEach((k, i) => { k.onclick = () => { dateien.splice(i, 1); malen(); }; }); };
+    q("#bild").onchange = async (e) => { const l = [...e.target.files]; e.target.value = ""; for (const f of l) dateien.push({ name: f.name, text: await f.text() }); malen(); };
+    const k = q(".jw-knopf"), setze = (w) => { k.textContent = w; k.josanWahl = { wert: w, setzen: (x) => { setze(x); return true; } }; }; setze("gut");
+    document.querySelectorAll("[data-ja],[data-nein]").forEach((b) => { b.onclick = () => document.querySelectorAll("[data-ja],[data-nein]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); });
+    document.querySelector("#li")?.remove(); document.body.insertAdjacentHTML("beforeend", '<div id="li" class="jw-blatt" style="position:fixed;bottom:0;z-index:9"><button class="jw-zeile" data-wert="defekt">Defekt</button></div>'); document.querySelector("#li button").onclick = () => setze("defekt");
+  }); await warte(); };
+  const bild = (name, text = name) => ({ name, mimeType: "image/jpeg", buffer: Buffer.from(text) });
+  const stand = () => p.evaluate(() => [window.dateien.map((d) => d.name + "=" + d.text).join(), document.querySelector(".jw-knopf").textContent, document.querySelector('[aria-pressed="true"]')?.textContent || "", document.querySelector("#grund").value]);
+  const lager = () => p.evaluate(() => new Promise((ok) => { const r = indexedDB.open("josan-entwurf", 1); r.onupgradeneeded = () => r.result.createObjectStore("warten"); r.onsuccess = () => { const a = r.result.transaction("warten").objectStore("warten").getAllKeys(); a.onsuccess = () => { r.result.close(); ok(a.result.length); }; }; }));
+  it("la photo, le choix de liste et le Ja / Nein reviennent avec le texte ; « Zurück » demande", async () => {
+    await voll(); await p.setInputFiles("#bild", [bild("a.jpg", "eins")]); await p.setInputFiles("#bild", [bild("b.jpg", "zwei")]); await p.click(".jw-zeile"); await p.click("[data-nein]"); await p.fill("#grund", "Zaun fehlt"); await warte();
+    await start(); await voll(); await warte(500); expect(await stand()).toEqual(["a.jpg=eins,b.jpg=zwei", "defekt", "Nein", "Zaun fehlt"]);
+    expect(await p.locator('[data-anker="ma.entwurf.wieder"]').allTextContents()).toEqual(["Deine angefangene Eingabe ist wieder da. Bitte kurz prüfen."]);
+    await p.goBack(); await warte(); expect([await da("#blatt"), await p.evaluate(() => window.fragen.length)]).toEqual([1, 1]);
+  });
+  it("une photo seule compte comme une saisie ; retirée à la main, elle ne revient pas ; envoyée, elle est effacée du téléphone", async () => {
+    await voll(); await p.setInputFiles("#bild", [bild("a.jpg"), bild("b.jpg")]); await warte(); await p.goBack(); await warte(); expect(await p.evaluate(() => window.fragen.length)).toBe(1); await p.evaluate(() => window.fragen[0].weiter());
+    await p.locator(".raus").first().click(); await warte(); await start(); await voll(); await warte(500); expect((await stand())[0]).toBe("b.jpg=b.jpg");
+    await p.locator(".raus").first().click(); await warte(); await start(); await voll(); await warte(500); expect([(await stand())[0], await lager()]).toEqual(["", 0]);
+    await p.setInputFiles("#bild", [bild("c.jpg")]); await warte(); expect(await lager()).toBe(1); await p.click("#senden"); await warte(); expect([await lager(), await magasin()]).toEqual([0, null]);
+  });
+  it("la photo n'est plus sur le téléphone : l'écran le dit ; clé AUS : rien n'est gardé ; une photo qui part aussitôt n'est jamais rejouée", async () => {
+    await voll(); await p.setInputFiles("#bild", [bild("a.jpg")]); await warte(); await p.evaluate(() => new Promise((ok) => { const r = indexedDB.open("josan-entwurf", 1); r.onsuccess = () => { const x = r.result.transaction("warten", "readwrite"); x.objectStore("warten").clear(); x.oncomplete = () => { r.result.close(); ok(); }; }; }));
+    await start(); await voll(); await warte(500); expect(await p.locator('[data-anker="ma.entwurf.wieder"]').textContent()).toContain("Das Foto bitte neu wählen."); await p.click(".m-x"); await warte();
+    await auf(BLATT.replace("<button id", '<input type="file" id="pfFoto"><button id')); await warte(); await p.setInputFiles("#pfFoto", [bild("a.jpg")]); await warte(); expect([await lager(), await magasin()]).toEqual([0, null]);
+    await start(false); await voll(); await p.setInputFiles("#bild", [bild("a.jpg")]); await p.click(".jw-zeile"); await warte(); expect([await lager(), await magasin()]).toEqual([0, null]);
+  });
+
+  // ————— un téléphone partagé : rien de la personne partie ne reste (MA-RECETTE T1, 24.12.)
+  const beide = async () => [await magasin(), await lager()], angefangen = async () => { await voll(); await p.setInputFiles("#bild", [bild("a.jpg")]); await p.fill("#grund", "Fieber"); await warte(); expect(await lager()).toBe(1); };
+  it("« Abmelden » : le texte et la photo quittent l'appareil, même une photo encore en train de s'écrire", async () => {
+    await angefangen(); await p.evaluate(() => window.abmelden()); await warte(); expect(await beide()).toEqual([null, 0]);
+    await p.setInputFiles("#bild", [bild("b.jpg", "x".repeat(3e6))]); await p.evaluate(() => window.vergessen()); await warte(); expect(await beide()).toEqual([null, 0]);
+  });
+  it("un autre compte se connecte : tout s'efface aussitôt, sans rechargement ni saisie", async () => {
+    await angefangen(); await p.evaluate(() => { window.konto = ""; document.querySelector(".maapp").classList.remove("maapp"); document.querySelector("#blatt").remove(); }); await warte(); expect((await beide())[1]).toBe(1);
+    await p.evaluate(() => { window.konto = "k2"; document.body.append(document.createElement("i")); }); await warte(); expect(await beide()).toEqual([null, 0]);
+  });
+  it("la session tombe seule : la même personne retrouve sa saisie, avec ou sans rechargement", async () => {
+    await angefangen(); await p.evaluate(() => { window.konto = ""; const m = document.querySelector("main"); m.classList.remove("maapp"); document.querySelector("#blatt").remove(); }); await warte();
+    await p.evaluate(() => { window.konto = "k1"; document.querySelector("main").classList.add("maapp"); }); await voll(); await warte(500); expect([(await stand())[0], (await stand())[3]]).toEqual(["a.jpg=a.jpg", "Fieber"]);
+    await start(); await p.evaluate(() => { window.konto = ""; }); await start(); await voll(); await warte(500); expect((await stand())[3]).toBe("Fieber");
+  });
+  it("après trois jours : le texte et la photo sont effacés, pas seulement ignorés ; la clé éteinte entre-temps n'y change rien", async () => {
+    for (const an of [true, false]) { await start(); await angefangen(); await p.evaluate(() => { const o = JSON.parse(localStorage.getItem("v2:entwurf-telefon")); for (const e of Object.values(o.e)) e.t -= 4 * 86400000; localStorage.setItem("v2:entwurf-telefon", JSON.stringify(o)); });
+      await start(an); await warte(); expect(await beide()).toEqual([null, 0]); }
   });
 });

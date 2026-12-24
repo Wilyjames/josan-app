@@ -35,10 +35,14 @@ const kvFrage = (url, body) => {
   return b.p_keys.map((k, i) => [k, m[1] && b.p_versionen && b.p_versionen[i] != null ? Number(b.p_versionen[i]) : null])
 }
 
-export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeout(f, ms), jetzt = () => Date.now() }) {
+/** Die Tür des Wochenplans, Woche für Woche: { p_tags } → die Wochen, jede einmal ; null: eine andere Frage. */
+const WOCHEN_MAX = 40, PLAN_TUER = /\/rest\/v1\/rpc\/plan_wochen_lesen$/
+const wochenFrage = (url, body) => { if (!PLAN_TUER.test(url) || typeof body !== 'string') return null; let b; try { b = JSON.parse(body) } catch { return null } const l = b && b.p_tags; return Array.isArray(l) && l.length > 0 && l.length <= WOCHEN_MAX && l.every((x) => typeof x === 'string') && Object.keys(b).length === 1 ? [...new Set(l)] : null }
+
+export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeout(f, ms), jetzt = () => Date.now(), geraet = null }) {
   let E = null; const Z = { gefragt: 0, netz: 0, vorab: 0, genutzt: 0 }
-  const B = buendelNeu({ hole: (u, i) => { Z.netz++; return hole(u, i) }, an, planen, sammelMs: SAMMEL_MS }), netz = B.fetch
-  const neu = () => ({ am: jetzt(), antworten: new Map(), zeilen: new Map(), koepfe: new Map(), kv: new Map(), sammeln: null, vorab: false })
+  const B = buendelNeu({ hole: (u, i) => { Z.netz++; return hole(u, i) }, an, planen, sammelMs: SAMMEL_MS, geraet }), netz = B.fetch
+  const neu = () => ({ am: jetzt(), antworten: new Map(), zeilen: new Map(), koepfe: new Map(), kv: new Map(), wochen: new Map(), sammeln: null, vorab: false })
   // ——— ① une demande quelconque
   const lesbar = (u) => { try { return decodeURIComponent(u) } catch { return u } }
   const eine = (e, url, init, m) => {
@@ -51,7 +55,7 @@ export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeou
   }
   // ——— ② les demandes d'un même instant, réunies
   const sammle = (e, art, k, extra, url, init) => {
-    const S = e.sammeln || (e.sammeln = { zeilen: new Map(), koepfe: new Map(), kv: new Map() }); if (!S.uhr) { S.uhr = true; planen(() => { if (e.sammeln === S) e.sammeln = null; for (const [n, los] of [['zeilen', zeilenHolen], ['koepfe', koepfeHolen], ['kv', kvHolen]]) { const l = [...S[n].values()]; const max = n === 'kv' ? KV_MAX : ZEILEN_MAX; for (let i = 0; i < l.length; i += max) los(l.slice(i, i + max)) } }, SAMMEL_MS) }
+    const S = e.sammeln || (e.sammeln = { zeilen: new Map(), koepfe: new Map(), kv: new Map(), wochen: new Map() }); if (!S.uhr) { S.uhr = true; planen(() => { if (e.sammeln === S) e.sammeln = null; for (const [n, los] of [['zeilen', zeilenHolen], ['koepfe', koepfeHolen], ['kv', kvHolen], ['wochen', wochenHolen]]) { const l = [...S[n].values()]; const max = n === 'kv' ? KV_MAX : ZEILEN_MAX; for (let i = 0; i < l.length; i += max) los(l.slice(i, i + max)) } }, SAMMEL_MS) }
     const da = S[art].get(k); if (da) { if (art === 'kv' && da.extra !== extra) da.extra = null; return da.p }
     const x = { k, extra, basis: url.slice(0, url.indexOf('/rest/v1/') + 9), headers: init.headers }; x.p = new Promise((ok, nein) => { x.ok = ok; x.nein = nein }); x.p.catch(() => { if (e[art].get(k) === x.p) e[art].delete(k) }); e[art].set(k, x.p); S[art].set(k, x); return x.p
   }
@@ -61,6 +65,11 @@ export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeou
   const zeilenHolen = (l) => paket(l, `app_state?select=${SPALTEN.join(',')}&key=in.(${l.map((x) => encodeURIComponent(nenne(x.k))).join(',')})`, { method: 'GET' }, (m) => { for (const x of l) x.ok(m.get(x.k) || null) })
   const koepfeHolen = (l) => paket(l, `app_state?select=key,version,updated_at&value=not.is.null&key=in.(${l.map((x) => encodeURIComponent(nenne(x.k))).join(',')})`, { method: 'GET' }, (m) => { for (const x of l) x.ok(m.get(x.k) || null) })
   const kvHolen = (l) => { const alt = l.some((x) => x.extra != null); return paket(l, `rpc/kv_tabellen_lesen${alt ? '_versioniert' : ''}`, { method: 'POST', body: JSON.stringify({ p_keys: l.map((x) => x.k), ...(alt ? { p_versionen: l.map((x) => x.extra) } : {}) }) }, (m) => { for (const x of l) x.ok(m.get(x.k)) }) }
+  // 24.12 (gemessen in der Produktion: 15 Wochen, dann 26, fast dieselben, je 1,64 MB): eine Woche geht je Durchgang nur einmal über die Leitung
+  const wochenHolen = async (l) => {
+    try { const h = new Headers(l[0].headers); h.set('accept', 'application/json'); const r = await netz(l[0].basis + 'rpc/plan_wochen_lesen', { method: 'POST', headers: h, body: JSON.stringify({ p_tags: l.map((x) => x.k) }) }); if (!r.ok) throw new Error('Paket ' + r.status); const j = await r.json(); if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('Paket ohne Wochen'); for (const x of l) x.ok(j[x.k]) } catch (f) { for (const x of l) x.nein(f) }
+  }
+  const wochen = async (e, tags, url, init) => { const l = await Promise.all(tags.map((k) => e.wochen.get(k) || sammle(e, 'wochen', k, null, url, init))); return antwort(Object.fromEntries(tags.map((k, i) => [k, l[i]]).filter(([, w]) => w !== undefined))) }
   const antwort = (z) => new Response(JSON.stringify(z), { status: 200, headers: JSON_KOPF })
   const zeilen = async (e, f, url, init) => {
     const nurKopf = !f.spalten.includes('value') && f.da && f.neq === null
@@ -83,7 +92,8 @@ export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeou
       if (!e || !url || !an() || !['GET', 'POST'].includes(m) || (init.body != null && typeof init.body !== 'string')) return netz(ein, init)
       if (jetzt() - e.am > ALT_MS) { E = null; return netz(ein, init) }
       if (einfach(kopfVon(init.headers))) {
-        const f = m === 'GET' ? zeilenFrage(url) : null, g = m === 'POST' ? kvFrage(url, init.body) : null
+        const f = m === 'GET' ? zeilenFrage(url) : null, g = m === 'POST' ? kvFrage(url, init.body) : null, w = m === 'POST' ? wochenFrage(url, init.body) : null
+        if (w) return mitAbbruch(wochen(e, w, url, init).catch(() => netz(ein, init)), init.signal)
         // une version qu'on n'a pas encore lue : la question « seulement si elle a changé » reste la moins chère
         if ((f && (f.neq === null || f.keys.every((k) => e.zeilen.has(k)))) || g) return mitAbbruch((f ? zeilen(e, f, url, init) : kv(e, g, url, init)).catch(() => netz(ein, init)), init.signal)
       }
@@ -94,7 +104,7 @@ export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeou
     ende() { if (E && !E.vorab) E = null },
     /** ③ `rufe` : [[méthode, chemin, corps, accept]], `heute` : JJJJ-MM-TT, `profil`, `schicken(chemin, init)` : par le client, avec sa session. */
     async vorholen({ rufe = [], heute, profil, schicken, spuren = SPUREN }) {
-      if (!an()) return; const e = E = neu(); e.vorab = true; const klein = (r) => r[0] === 'POST' && !r[3] && BUENDEL.has(r[1].slice(r[1].lastIndexOf('/') + 1)), l = rufe.filter((r) => B.ohne() || !klein(r))
+      if (!an()) return; const e = E = neu(); e.vorab = true; const klein = (r) => r[0] === 'POST' && !r[3] && BUENDEL.has(r[1].slice(r[1].lastIndexOf('/') + 1)), l = rufe.filter((r) => B.ohne() || !klein(r)).sort((a, b) => PLAN_TUER.test(b[1]) - PLAN_TUER.test(a[1]))   // der Plan zuerst: seine Fragen gehen im selben Augenblick und werden eine
       const einer = async () => { for (let r = l.shift(); r; r = l.shift()) await los(r) }, los = async (r) => { if (E !== e) return; const [m, pfad, leib, accept] = r; Z.vorab++; await Promise.resolve().then(() => schicken(einsetzen(pfad, heute, profil), { method: m, headers: { ...(accept ? { accept } : {}), ...(leib ? { 'content-type': 'application/json' } : {}) }, ...(leib ? { body: einsetzen(leib, heute, profil) } : {}) })).catch(() => null) }
       await Promise.all([...Array.from({ length: spuren }, einer), ...(B.ohne() ? [] : rufe.filter(klein).map(los))])   // les petites toutes ensemble : elles ne font que quelques demandes
     },

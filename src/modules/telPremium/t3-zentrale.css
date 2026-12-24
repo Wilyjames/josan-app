@@ -485,7 +485,7 @@
   html[data-tel-premium] body:not(:has(.maapp)) [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th, td) { min-width: 8rem; }
   html[data-tel-premium] body:not(:has(.maapp)) [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th, td):last-child { min-width: 40rem; }
   /* rangées : la flèche reste à droite du titre, l'état garde sa largeur */
-  html[data-tel-premium] body:not(:has(.maapp)) .koo-betraege .kf-lt-b > b { font-size: var(--fs-lg); white-space: nowrap; }
+  html[data-tel-premium] body:not(:has(.maapp)) .koo-betraege .kf-lt-b > b { font-size: var(--tp-fs-untertitel); white-space: nowrap; }
   html[data-tel-premium] body:not(:has(.maapp)) .pjp-kopf { flex-wrap: nowrap; }
   html[data-tel-premium] body:not(:has(.maapp)) .pjp-kopf > .pjp-titelblock { flex: 1 1 0; min-width: 0; }
   html[data-tel-premium] body:not(:has(.maapp)) .pjp-zahl > .pjp-zahl-w { white-space: normal; }
@@ -495,7 +495,7 @@
   html[data-tel-premium] body:not(:has(.maapp)) .wm .wm-k1 > .wm-marke { order: 9; margin-inline-start: 0; }
   html[data-tel-premium] body:not(:has(.maapp)) [data-anker="todos"] .seg2.wide { border-radius: var(--tp-r); }
   html[data-tel-premium] body:not(:has(.maapp)) .fz-akte-karte { padding: var(--tp-s2) var(--tp-s3); }
-  html[data-tel-premium] body:not(:has(.maapp)) [data-anker="geraet.berechtigungen"] > :first-child { margin-bottom: var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) [data-anker="geraet.berechtigungen"] > :where(div):first-child { margin-bottom: var(--tp-s2); }
   html[data-tel-premium] body:not(:has(.maapp)) [data-anker="speicher"] .sec-b > .chk { margin-block: 0 var(--tp-s2); }
 
   /* ---- 10 · FOCUS VISIBLE sur les écrans de T3 ------------------------------------------- */

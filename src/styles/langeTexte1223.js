@@ -58,7 +58,7 @@ export const LANGE_TEXTE_1223_CSS = `
 /* ④ rien ne saute : tant qu'un bloc de l'écran montre son squelette, les bandes du bas gardent leur place sans se montrer ;
    elles étaient peintes sous le squelette, puis poussées hors de l'écran par le contenu */
 .shell .content:has(>:is(.skel-karte,.koo-skel,.vlf-skel),>.kf-lt.stk>.sec:only-child>.sec-b>.skel-karte,>.kf-lt.stk>.sec>.sec-b[aria-busy="true"],>.rf-qm-projekte [aria-busy="true"])>:is([data-anker="zwilling.modul-band"],[data-anker="t45-5.gf-abteilung-steuerung"],.jd-band-ende){visibility:hidden}
-.shell [data-anker="auditmappe.schirm"]:has(>[data-anker="auditmappe.laedt"])~*{visibility:hidden}
+.shell [data-anker="auditmappe.schirm"]:has(>[data-anker="auditmappe.laedt"])~:where(div,section,details,button,p){visibility:hidden}
 /* « Mein digitaler Zwilling » : tant que les étapes sont lues, ce qui suit garde sa place sans se montrer */
 .content .tb-mzf>.tb-mzf-hinweis~:not([data-anker="mein-zwilling.leer"],:has([data-anker="mein-zwilling.leer"])){visibility:hidden}
 /* « Meine Aufgaben », liste pas encore lue : un écran de place, comme à partir de 768 (koordination.js) */

@@ -9,7 +9,7 @@ import "./team-b1.css";
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 import I from "./Ikon.jsx";
 import { P, HAKEN } from "./teamIkonen.js";
-import TeamKopf from "./TeamKopf.jsx"; import { TAUSCH_GESPERRT_TEXT } from "./tauschGesperrt.js";   // n°301
+import TeamKopf from "./TeamKopf.jsx"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { TAUSCH_GESPERRT_TEXT } from "./tauschGesperrt.js";   // n°301
 const GRUND_SENDET = "Wird gerade gesendet …";
 
 const TIC = { tausch: ["var(--st-info)", "var(--mx-info-fl)"], dringend: ["var(--st-gefahr)", "var(--st-gefahr-fl)"], sonst: ["var(--mx-gold-tief)", "var(--st-warn-fl)"] };
@@ -27,12 +27,12 @@ function Antwort({ id, ja, nein, sendet, nurLesen, jaText = "Annehmen", neinText
   );
 }
 
-export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, gesendet = null, nurLesen = false, hinweise = [], status = null, onHinweis = null,
+export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, gesendet = null, nurLesen = false, hinweise = [], hinweiseFehlen = null, status = null, onHinweis = null,
   onZurueck = () => {}, onTab = () => {}, onSeg = () => {}, onAntraege = () => {}, onZiel = () => {},
   onTausch = () => {}, onTs1 = () => {}, onCheckliste = () => {}, onNeu = null, onGesehen = null }) {
   const [auf, setAuf] = useState(null);
   const [haken, setHaken] = useState({});
-  const kopf = <TeamKopf zahlen={zahlen} seg2="open" offen={daten && !daten.laedt ? daten.n : null} gesendet={gesendet} nurLesen={nurLesen}
+  const kopf = <TeamKopf zahlen={zahlen} seg2="open" offen={daten && !daten.laedt && !(daten.fehler && !daten.n) ? daten.n : null} gesendet={gesendet} nurLesen={nurLesen}
     onZurueck={onZurueck} onTab={onTab} onSeg={onSeg} onAntraege={onAntraege} />;
   if (!daten) {
     return (<div className="mx-tph mx-team" data-anker="ma-team-b1.fuer-dich">{kopf}
@@ -51,7 +51,7 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
         {/* FIX-TEAM 09.11 · AUDIT B3 (A 00:35Z) : « Mein Status » de l'ancien MaChat (ChatStatus.MeinStatus → statusRepository.setzen),
             en tête de Für dich — le coin personnel du MA. Le composant se tait seul en Nur-Ansicht et sans compte MA. */}
         {status && <div className="mx-team-status" data-anker="ma-team-b1.status">{status}</div>}
-        {daten.n === 0 && !daten.laedt && !daten.fehler && (
+        {daten.n === 0 && !daten.laedt && !daten.fehler && !hinweiseFehlen && (
           <div className="mx-allok"><span className="mx-tic"><I d={HAKEN} /></span><span><b>{"Alles erledigt im Team"}</b><small>{"Deine Schichten bestätigst du im Plan."}</small></span></div>
         )}
         {/* mod-mateam 2 : avant la première lecture et après un échec, l'écran le DIT (avant : « Alles erledigt » dans les deux cas) */}
@@ -112,6 +112,7 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
           </section>
         ))}
         {/* FIX-TEAM 09.11 (Proprietaire : la pilule Mitteilungen disparaît, Team la remplace) : les avis du MA (cloche) vivent ici, rien de perdu */}
+        {hinweiseFehlen && !hinweiseFehlen.laedt && <NichtGeladen was="mitteilungen" onErneut={hinweiseFehlen.neu} className="mx-tempty mx-nichtgeladen" />}
         {hinweise.length > 0 && (<section data-gruppe="hinweise" data-anker="ma-team-b1.hinweise">
           <div className="mx-sec-h"><h3>{"Hinweise"}</h3><small>{hinweise.length}</small></div>
           {hinweise.map((r) => (

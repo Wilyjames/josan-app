@@ -15,7 +15,7 @@ export default function TagLage({ bericht, heute, gelesen, schritte = null, onTa
   const lage = tagLage({ bericht, heute, gelesen, schritte });
   if (!lage) return null;
   return (
-    <GanzUnten anker="tagesbericht.lage-zuerst" satz={lage.satz}>
+    <GanzUnten anker="tagesbericht.lage-zuerst" satz={lage.satz} zahl={lage.punkte.length} zuerst={lage.punkte[0] && lage.punkte[0].was}>
       <p data-testid="tag-lage-satz"><b>{tt(lage.satz)}</b></p>
       {lage.punkte.length ? <InfoListe punkte={lage.punkte} oeffnen={(z) => (z.tag ? onTag(z.tag) : zumSchritt(z.schritt))} /> : null}
     </GanzUnten>

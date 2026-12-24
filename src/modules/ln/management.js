@@ -199,7 +199,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // ln/logic.js au-dessus de lnGrund et ml1-zwei-listen.test.js.
       const nachweisPflichtig = !istStorniert(D.status);   // A3-lib-09 : « storniert » plié (décision M4 …b7a2 / chef-39 …rblh) ; règle m-L1 inchangée
       out.push({
-        bi, d, key,
+        bi, d, key, sid: sidFuer(D.sid, week.tag, bi, d),   // seite:ein_block_1224 : la même Schicht dans la liste commune
         title: (b.titles && b.titles[d]) || fallback,
         kunde: D.kunde || "", anr: D.anr || "", uhrzeit: D.uhrzeit || "",
         dd: dayDate(week.monday, d),

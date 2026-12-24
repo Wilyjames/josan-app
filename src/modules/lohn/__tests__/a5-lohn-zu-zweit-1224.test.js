@@ -4,12 +4,12 @@ import { readFileSync } from "node:fs";
 import { welt, platte, ladeStorage } from "../../../__tests__/h2/_fusion-welt.js";
 import { betraegeGeaendert, freigabenGeaendert, geaendertText } from "../lohnStandGeaendert.js";
 
-let W, kaputt, S, SF, L, WA, glocken;
+let W, PL, kaputt, S, SF, L, WA, glocken;
 const MONAT = "2026-11", K = "state:lohnfreigabe";
 const res = { rows: [{ name: "Anna Test", maId: "a", brutto: 640, rows: [], count: 1 }, { name: "Bert Test", maId: "b", brutto: 1000, rows: [], count: 1 }] };
 const kandidaten = [{ name: "Anna Test", mitarbeiterId: "a" }, { name: "Bert Test", mitarbeiterId: "b" }];
 beforeEach(async () => {
-  W = welt(); const P = platte(); kaputt = false; glocken = [];
+  W = welt(); const P = PL = platte(); kaputt = false; glocken = [];
   for (const f of ["set", "setIfVersion"]) { const alt = W.teamSpeicher[f]; if (alt) W.teamSpeicher[f] = async (k, ...a) => { if (kaputt && k === K) throw Object.assign(new Error("Störung"), { status: 503 }); return alt(k, ...a); }; }
   S = await ladeStorage(W, P);
   vi.doMock("../../notifications/repository.js", async (o) => ({ ...(await o()), notificationsRepository: { sende: async (n) => { glocken.push(n.id); }, sendeAlle: async (l) => { glocken.push(...l.map((n) => n.id)); }, zurueckziehen: async () => {}, zurueckziehenAlle: async () => {} } }));
@@ -56,5 +56,30 @@ describe("A5 · ce qui a changé pendant la question", () => {
       const i = t.indexOf(`const ${f} = async () => {`), j = t.indexOf(vor, i); expect(t.slice(i, j), f).toContain("if (!(await standNochGleich())) return;");
     }
     expect(t).toContain("!freigabeInSchlange(freigabeSchluessel(mk, maIdVon(name, A))) && istFreigegeben(freigaben, mk, maIdVon(name, A), A)"); expect(t).toContain('data-testid="lohn-freigabe-schlange"');
+  });
+});
+describe("A5 · les deux défauts vus par A6", () => {
+  const kA = () => L.freigabeSchluessel(MONAT, "a"), kB = () => L.freigabeSchluessel(MONAT, "b");
+  const abmelden = () => { const w = JSON.stringify([...Object.keys(localStorage), ...(PL ? PL.m.keys() : [])]); for (const k of JSON.parse(w)) if (/^spiegel(stand)?:/.test(k)) localStorage.removeItem(k); };
+  it("déconnexion pendant la panne : la ligne attend toujours, et la cloche part au retour", async () => {
+    kaputt = true; await alle(); abmelden(); expect(WA.freigabeWartetStand().split("\n")).toEqual([kA(), kB()].sort());
+    kaputt = false; await S.ausstandSenden(); WA.freigabeWartetStand(); await vi.waitFor(() => expect(glocken.length).toBe(2));
+  });
+  it("un autre compte sur l'appareil : rien à lui, et rien d'effacé", async () => {
+    kaputt = true; await alle(); const [[k, v]] = [...PL.m.entries()].filter(([x]) => x === "ausstand:lohnfreigabe_zeilen"), o = JSON.parse(v), id = Object.keys(o)[0];
+    localStorage.setItem(k, JSON.stringify({ fremd: o[id] })); expect(WA.freigabeWartetStand()).toBe(""); WA.freigabeWartetStand(); expect(Object.keys(JSON.parse(PL.m.get(k)))).toEqual(["fremd"]);
+  });
+  const zuerstB = async (status = "freigegeben") => {
+    S.offlineSensibelSetzen("ein"); kaputt = true; await alle(); kaputt = false;
+    W.fremdSchreibt(K, { [kA()]: { monat: MONAT, mitarbeiterId: "a", name: "Anna Test", status, freigegebenVon: "Kollegin", freigabeTs: "2026-12-01T08:00:00.000Z", brutto: 640 } }, Date.now() + 1000); await S.ausstandSenden();
+    return S.ausstehendeSchreibungen().find((x) => x.key === K);
+  };
+  it("deux personnes libèrent la même : l'autre part, celle-ci reste à la première, et l'écran sait qui", async () => {
+    const e = await zuerstB(); expect(e && e.wartetAufBestaetigung, "garée comme conflit").toBe(true); expect(await WA.gleicheFreigabenKlaeren()).toBe(true);
+    expect(W.wert(K)[kA()].freigegebenVon).toBe("Kollegin"); expect(W.wert(K)[kB()].status).toBe("freigegeben"); expect(S.ausstehendeSchreibungen().some((x) => x.key === K)).toBe(false);
+    expect(WA.schonFreigegebenVon(kA())).toBe("Kollegin"); expect(WA.schonFreigegebenVon(kB())).toBe(""); WA.freigabeWartetStand(); await vi.waitFor(() => expect(glocken).toEqual([`lohn-freigabe:${kB()}`]));
+  });
+  it("reprise par l'autre (pas une Freigabe) : personne ne tranche à la place de la personne", async () => {
+    const e = await zuerstB("zurückgenommen"); expect(e.wartetAufBestaetigung).toBe(true); expect(await WA.gleicheFreigabenKlaeren()).toBe(false); expect(S.ausstehendeSchreibungen().find((x) => x.key === K).wartetAufBestaetigung).toBe(true); expect(W.wert(K)[kB()]).toBeUndefined();
   });
 });

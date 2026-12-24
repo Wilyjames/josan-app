@@ -36,7 +36,7 @@ export function entmaskiert(typ) {
   if (!medizinNameBewahrenAn()) return typ;
   if (!typ || typeof typ !== "object" || !typ.maskiert) return typ;
   const o = ORIGINAL.get(typ);
-  const { maskiert, ...rest } = typ;
-  void maskiert;
+  const { maskiert, pflichtAusnahme, ...rest } = typ;   // les deux signes du masque ne s'écrivent pas
+  void maskiert; void pflichtAusnahme;
   return o && o.name != null ? { ...rest, name: o.name } : rest;
 }

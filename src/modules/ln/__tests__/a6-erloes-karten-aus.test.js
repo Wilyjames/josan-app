@@ -57,7 +57,8 @@ describe("A6 · ErloesSchirm : sous AUS aussi, les tableaux deviennent des carte
 
   it("⑦ (nav37b …qekx) à 390 la liste ENTIÈRE : les deux enveloppes AUS portent le style de n°6 (sans boîte à 62vh), comme sous EIN", () => {
     expect(zeilen[schicht.a]).toContain('<div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten">');
-    expect(zeilen[geld.a]).toContain('<div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten"');
+    // 24.12.2026, ordre du Chef (« une liste défile dans sa boîte, pas dans la page ») : jusqu'à quatre Baustellen, la liste reste entière ; au-delà, sa boîte.
+    expect(zeilen[geld.a]).toContain('<div className="table-scroll ts-karten" style={geld.zeilen.length > 4 ? undefined : { maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten"');
   });
 
   it("⑥ forme : lignes remplacées, jamais insérées (136 lignes)", () => {
