@@ -9,7 +9,7 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { dateLabel, revDate } from "../../../lib/dates.js";
 import LnIkon from "./LnIkon.jsx";
-import { projektGruppen, projektZustand, PROJEKT_ZUSTAND, PROJEKT_ZUSTAND_REIHE } from "../lnProjektPostfach.js";
+import { projektGruppen, projektZustand, PROJEKT_ZUSTAND, PROJEKT_ZUSTAND_REIHE, istVorbereitetLn } from "../lnProjektPostfach.js";
 import { lnNummerVon } from "../lnPostfachDesign1212.js";
 import { NICHT_GEMESSEN } from "../postfach.js";
 
@@ -25,7 +25,7 @@ function ZustandMarke({ z, n = null }) {
   return <span className="p12-zustand" data-ton={m.ton} data-pz={z}>{tt(m.label)}{n != null ? <b>{n}</b> : null}</span>;
 }
 
-export default function LnProjektTafel({ dossiers = [], kaesten = null, bueroProjekte = null, gemessen = true, gewaehlt = "", onOeffnen = null, detail = null }) {
+export default function LnProjektTafel({ dossiers = [], kaesten = null, bueroProjekte = null, gemessen = true, gewaehlt = "", onOeffnen = null, detail = null, vorbereitetZuerst = false }) {
   const gruppen = useMemo(() => projektGruppen(dossiers, { bueroProjekte, kaesten }), [dossiers, bueroProjekte, kaesten]);
   const summe = useMemo(() => {
     const z = Object.fromEntries(PROJEKT_ZUSTAND_REIHE.map((k) => [k, 0]));
@@ -72,11 +72,29 @@ export default function LnProjektTafel({ dossiers = [], kaesten = null, bueroPro
             <div className="p12-pk-stand">
               {PROJEKT_ZUSTAND_REIHE.filter((k) => g.zaehler[k] > 0).map((k) => <ZustandMarke key={k} z={k} n={g.zaehler[k]} />)}
             </div>
-            {g.wochen.map((w) => ({ ...w, dossiers: w.dossiers.filter((d) => projektZustand(d) !== "archiviert") })).filter((w) => w.dossiers.length).map((w) => (
+            {vorbereitetZuerst ? (() => {   // 24.12.2026 (Chef) : d'abord les LN préparés du projet, la semaine la plus récente en tête ; le reste suit, par semaine, comme toujours
+              const vor = g.wochen.flatMap((w) => w.dossiers).filter(istVorbereitetLn);
+              return (
+                <div className="p12-woche" data-testid="ln-projekt-vorbereitet">
+                  <div className="p12-wk"><b>{tt("Vorbereitet")}</b><span>{vor.length} {tt(vor.length === 1 ? "Nachweis" : "Nachweise")}</span></div>
+                  {vor.length ? <Reihen dossiers={vor} gewaehlt={gewaehlt} onOeffnen={onOeffnen} detail={detail} /> : <p className="p12-wk"><span>{tt("Zurzeit ist für dieses Projekt kein Leistungsnachweis vorbereitet.")}</span></p>}
+                </div>);
+            })() : null}
+            {(() => {
+              const wochen = g.wochen.map((w) => ({ ...w, dossiers: w.dossiers.filter((d) => projektZustand(d) !== "archiviert" && !(vorbereitetZuerst && istVorbereitetLn(d))) })).filter((w) => w.dossiers.length).map((w) => (
               <div className="p12-woche" key={w.schluessel || "ohne"} data-testid="ln-projekt-woche" data-kw={w.schluessel || ""}>
                 <div className="p12-wk"><b>{kwText(w.schluessel)}</b><span>{w.dossiers.length} {tt(w.dossiers.length === 1 ? "Nachweis" : "Nachweise")}</span></div>
                 <Reihen dossiers={w.dossiers} gewaehlt={gewaehlt} onOeffnen={onOeffnen} detail={detail} />
-              </div>))}
+              </div>));
+              if (!vorbereitetZuerst || !wochen.length) return wochen;
+              // les LN préparés des quatre projets se lisent d'un coup d'œil ; les autres suivent dans leur projet, repliés
+              const uebrige = g.dossiers.filter((d) => projektZustand(d) !== "archiviert" && !istVorbereitetLn(d));
+              return (
+                <details className="p12-archiv" data-testid="ln-projekt-uebrige" open={uebrige.some((d) => d.id === gewaehlt) || undefined}>
+                  <summary><span>{tt("Versendet, unterschrieben, entschieden")}</span><b>{uebrige.length}</b></summary>
+                  {wochen}
+                </details>);
+            })()}
             {(() => {
               // Les LN archivés : repliés par défaut, en bas du projet (ils ne sont plus du travail).
               const archiv = g.wochen.flatMap((w) => w.dossiers).filter((d) => projektZustand(d) === "archiviert");
