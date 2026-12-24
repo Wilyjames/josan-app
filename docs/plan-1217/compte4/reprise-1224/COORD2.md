@@ -40,3 +40,8 @@ Avec un geste en plus :
 
 ## Jamais
 Migrations 20261223150700, 520400, 540100, 540200, 550000, 637000, 664000, 674000, 684000 ; 20261224000100, 001300, 001700, 001800. Retour à la version Cloudflare ad019fdc. `lohn:austritt_abwesenheit_1223` sans `lohn:nach_austritt_unbezahlt_1223`. 91dc750c0a2, 5a2db27fc63, bbe13972203, f3540e01d61, 308c2b829d3.
+
+## Dernière minute, 10:08 (plus neuf que tout ce qui est au-dessus)
+- Production = h176, 2cb1d990d49. h168 (5d337c8940a) : test vert, production REFUSÉE à 10:06 par Cloudflare (code 971, trop de demandes). Rien n'a changé en production. À poser en premier. Entre deux poses, si 971 : attendre le temps indiqué, pas de `wrangler` pour regarder.
+- h180 (740abb6dc00) et h119 (e35d3479aac, remplacé par e312c99f89b, 6 essais rouges à comparer) : retenus. h163 (488ada20abf) : retenu. h138 = 155e0d809b7 + 2caac606744, essais à faire.
+- Clés de paie du décompte : avec `lohn:krank_tag_antwort_1224` ou après, jamais avant.

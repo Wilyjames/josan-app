@@ -136,3 +136,4 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 | 09:45 | 24770a4dcf7 | h156 = Mitarbeiter, SAP-Nr. et Share-ID sur la feuille de la Schicht @ 48af4fdcf21 |
 | 09:51 | 7fdd89b51ca | h172 = carte des LN, « → Wochenplan » et « → Kundenstammdaten » @ 90d9dd37c00 |
 | 09:57 | c7f0b8fb76b | h173 = Lage, longueur du 22.12. @ 2b33a491eca |
+| 10:04 | 2cb1d990d49 | h176 = paie d7450a53be7, clés éteintes. h168 (5d337c8940a) : test seulement, production refusée par Cloudflare à 10:06, à reposer en premier |
