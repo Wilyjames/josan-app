@@ -104,6 +104,7 @@ const ERLAUBT = {
   "src/modules/planspiel1215/host/plan1222/ville-terrain/wege.js": [1, AUTRE_SENS + " (vrai/faux : « Team gemeldet » du chemin du Sakra)"],
   "src/modules/planspiel1215/host/innenModellW2Lesen1222.js": [1, "nom de la personne planifiée → identifiant (maId d'abord), abgerechnet jamais lu (paie)"],
   "src/modules/planspielFassung/direkt/bauer/zeit.js": [1, AUTRE_SENS + " (roh.gemeldet : les heures déclarées que rend la fonction planspiel_zeit_lesen_1223, pas la colonne)"],
+  "src/modules/planspielFassung/direkt/faelle/auftrag.js": [1, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],
   "src/modules/planspielFassung/direkt/faelle/betrieb.js": [3, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],
   "src/modules/planspielFassung/direkt/faelle/buero.js": [4, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],
   "src/modules/planspielFassung/direkt/faelle/nachlauf.js": [6, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],
