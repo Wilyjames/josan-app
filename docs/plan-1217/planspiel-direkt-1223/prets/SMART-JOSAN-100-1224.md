@@ -121,7 +121,7 @@ Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, perso
 
 <!-- S1-ANFANG -->
 ## Part de S1 : tout Smart, demandé à Josan par une phrase (ordre du Chef, 24.12., 14:15)
-Lot 20964a5244a (`c4/josan-fragen-1224`, zug28-stand-1708 réuni), dans « À poser ». Joué dans l'app montée, monde inventé complet, 184 phrases, 6 profils (Geschäftsführung, Einsatzleitung, Qualitätsmanagement, Teamleiter, Lohn, Administrator) et le téléphone du Mitarbeiter. Réponse en 0,13 s au milieu, 0,43 s pour 95 phrases sur 100. Pas essayé sur la vraie base.
+Lot 5e81aaca681 (`c4/josan-fragen-1224`, zug28-stand-1708 réuni), dans « À poser ». Joué dans l'app montée, monde inventé complet, 184 phrases, 6 profils (Geschäftsführung, Einsatzleitung, Qualitätsmanagement, Teamleiter, Lohn, Administrator) et le téléphone du Mitarbeiter. Réponse en 0,13 s au milieu, 0,43 s pour 95 phrases sur 100. Pas essayé sur la vraie base.
 Sur les 138 phrases de départ : 72 n'étaient pas comprises ou répondaient à côté avant ce lot ; il en reste 7 (lignes « non » ci-dessous). Rien n'est ajouté en haut de l'écran, ni menu, ni navigation, ni droit.
 
 « Comprise » = Josan reconnaît la phrase. « Josan le fait » = il répond ou agit lui-même ; « dit où » = il ne le fait pas encore par une phrase, il dit où cela se fait et donne le bouton.
@@ -187,6 +187,18 @@ Les noms sont le vrai trou : un sur deux raté par tous. Un rapprochement grossi
 | Whisper small comme deuxième moteur au bureau | pas fait | — |
 | 60 phrases dites dans l'app, temps jusqu'au texte, téléphone lent | pas fait (SRV2 mesure le poids et le temps) | — |
 | Vrai téléphone, iPhone installé, vrai micro, accent | pas prouvé | — |
+
+**La voix d'homme de Wily (ordre du Chef, 16:21).**
+
+| Chose | État | Où |
+|---|---|---|
+| Wily lit avec la voix d'homme de l'appareil quand il y en a une ; d'abord une voix locale ; jamais une voix de femme sans le dire | écrit, clé `josan:wily_stimme_1224` éteinte, à poser. Pas prouvé sur un vrai appareil (le genre se lit dans le nom de la voix) | 8314192ca97, `c4/fonctions-2-wily-stimme-1224` |
+| Échantillon à écouter | deux enregistrements de 13 s, voix « Thorsten » (Piper, données CC0) | `compte4/captures/fonctions-2/wily-voix-homme-thorsten-medium.mp3`, `-high.mp3` |
+| Notre propre voix d'homme dans le navigateur, sous les en-têtes de la production | mesuré, pas installé. Fichier de la voix 63 Mo (medium) + moteur 11 Mo + sons 0,6 Mo et ses données. Prête en 1,3 s (une fois), puis 1,2 s de calcul pour une phrase de 4,9 s sans fils parallèles (0,35 s avec). Aucune demande dehors | `fonctions2-outils/voix/tts-src.js`, `probe4.mjs` |
+| Licence | voix : CC0. Le programme qui change le texte en sons (espeak-ng) : GPL-3. À décider par COORD ou le Chef avant l'installation | — |
+| Temps avant que Wily parle, sur un téléphone lent | pas mesuré | — |
+| Autres langues (fr, en, tr, pl, ro) : voix d'homme | pas fait ; la règle du choix vaut pour toutes les langues, les listes de noms sont surtout allemandes | — |
+
 
 ## Part de S1 : les questions
 Mesure : 507 questions libres écrites à la main, 16 profils, jouées au banc de calcul, monde inventé (« aujourd'hui » = 16.12.2026). « Avant » = mon lot 2 (52cde28ba05). « Maintenant » = 3e2e104eb80, zug22 réuni. « Répond » veut dire : une réponse sur le sujet ; je n'ai pas relu chacune mot à mot. Aucune n'a été posée sur la vraie base.

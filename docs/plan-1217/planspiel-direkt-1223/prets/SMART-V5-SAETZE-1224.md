@@ -2,7 +2,7 @@
 
 Chaque phrase de V5 §4.2 (questions et ordres par domaine), §7.4, §7.5, §8 et §3, tapée chez Josan dans l'app montée au banc, sous le profil de son domaine. Monde inventé, clés de la production, base `c4/josan-fragen-1224` @ 0a910d012b5. Lot de ce tableau : `c4/z0-smart-v5-1224`, tête 05c33f3baff (contient b766fbf51b9), pas en ligne. L'assistant s'appelle Wily depuis 16:21 (F/WILY-1224.md) ; les phrases ont été jouées avant, sans « Wily, … » devant. Les noms du concept sont remplacés par ceux du monde inventé. Aucun « Ja » n'a été donné : une carte est lue, puis refermée.
 
-Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 27 valeurs vérifiées justes, 1 fausse (réparée), 17 réponses à côté ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
+Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 31 valeurs vérifiées justes, 1 fausse (réparée), 17 réponses à côté ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
 
 | Résultat | Phrases |
 |---|---|
@@ -66,7 +66,7 @@ Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle
 ## Réponses comparées à la base du banc
 La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <welt.tar> "<sql>"`), puis comparée à ce que Josan a répondu.
 
-### Juste (27)
+### Juste (31)
 | Phrase | Josan dit | La base dit |
 |---|---|---|
 | Wer arbeitet am 24.12.? / Wer ist frei? | 11 Personen eingeplant | 11 personnes dans les Schichten du 24.12. |
@@ -95,6 +95,13 @@ La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <w
 | Was wartet auf die Verwaltung? | 2 Aufgaben | 2 tâches au rôle Verwaltung, non finies |
 | Wie stehen die Wochenziele? | 0 von 1 erreicht | un but de la semaine, « offen » |
 | Wer hat den GSM-R Nr. 7? | trois articles sortis | les trois mouvements « ausgabe » du magasin |
+| Wer hat nicht bestätigt? | 4 Schichten, 1 Person, dazu 1 abgelehnt | 6 lignes sans confirmation, dont 2 sur une Schicht « storniert » : 4 ; 1 refus |
+| Welche Nachweise laufen in 30, 7, 0 Tagen ab? | 2 abgelaufen, 1 in 30 Tagen | 04.12. et 19.12. passés, 02.01.2027 à venir |
+| Was fehlt Cleo Musterfeld, um planbar zu sein? | planbar, 1 Nachweis abgelaufen (Erste Hilfe) | sa pièce « Erste Hilfe » a expiré le 04.12. |
+| Wie ist die Marge von A-9001? | Erlös 1,00 € (Rechnungen gestellt) | une facture de 1 € sur ce projet |
+
+Pas tranché : « Welche LN fehlen für KW 51? » dit 7 manquants (dont 1 refusé) et 7 à contrôler ; la base a 7 « hochgeladen » (juste), 1 refusé, et 5 ou 6 jours sans LN selon qu'on compte le LN « digital ». À S1.
+Après la réparation, vu à l'écran : « Was ist offen zu Musterstadt? » → « Bei Musterstadt Gbf ist keine Abweichung offen » ; « … zu Probeheim? » → l'écart de Probeheim.
 
 ### Faux (1), réparé dans ce lot
 | Phrase | Josan disait | La base dit | Réparé |
@@ -164,13 +171,13 @@ Lu dans le code de la base 0a910d012b5 et dans les tableaux des autres fenêtres
 | §12.5 et §12.6 la bande et la boucle mesurées | FAIT, en ligne | « 30 % der Hinweise … » ; il faut des semaines de vraies données |
 
 ## Droits : Josan dit qui peut voir, et propose de demander
-Le concept donne ces phrases à ce profil ; les droits d'aujourd'hui non. Au Chef de dire si un droit change. Rien n'est changé ici.
+POUR LE CHEF, sept phrases : le concept V5 les donne à ce profil, les droits d'aujourd'hui non. Faut-il ouvrir ce droit au profil, ou la phrase reste-t-elle « demander à qui peut » ? Rien n'est changé ici.
+Les sept autres réponses « gehört nicht zu deinem Bereich » ne sont pas des questions de droit mais des phrases mal lues (Lohn : quatre ; Mitarbeiter : trois) : elles sont dans « Ce qui ne va pas ».
 
 | Phrase | Profil | Josan dit |
 |---|---|---|
 | Was hat sich seit gestern im Plan geändert? | einsatzleiter | « Änderungen im Plan » : Geschäftsführung oder Teamleiter |
 | Zeig mir die 24 ohne Stundensatz | einsatzleiter | « Fehlende Stundensätze » : Lohnbuchhaltung oder Geschäftsführung |
-| Speichere die Variante | einsatzleiter | pas pour ce profil |
 | Welche Dokumente fehlen für Musterstadt? | verwaltung | « Fehlende Dokumente » : Geschäftsführung oder Qualitätsmanagement |
 | Was wurde gestern geändert und von wem? | verwaltung | « Änderungen » : Geschäftsführung oder Teamleiter |
 | Zeig mir den Verlauf von Enno Sandmark diese Woche. | verwaltung | « Verlauf » : Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator |

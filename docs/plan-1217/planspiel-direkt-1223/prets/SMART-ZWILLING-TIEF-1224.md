@@ -111,6 +111,66 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | 3 | Fahrzeug tauschen ou sperren, Unterkunft zuweisen et beenden, Material ausgeben | Fuhrpark, Unterkunft, Material |
 | 4 | « Plan senden » : la même pièce avec FONCTIONS-1 ; Wily dit la même ligne (« Was passiert, wenn ich … genehmige? ») | avec FONCTIONS-1 et ZWILLING-SMART-1 |
 ### T3 et T5 · ZWILLING-SMART-3
+État des lieux (24.12., 17:40, lu dans `c4/zug27-stand-1702`). Branche `c4/zwilling-smart-3-1224`, clé `zwilling:nacht_probe_1224` (éteinte).
+
+**T3 · Ce qui existe et sert tel quel**
+| Quoi | Où |
+|---|---|
+| Le moteur qui joue une panne et rend le plan B avec ses gestes exécutables : `rechnen(EIN, [ausfall / panne / unterkunft_weg])` → `optionen[0].aktionen` | `planspiel1215/host/plan1222/simkern/index.js` : le calcul de la ville, de Wily et de la ligne avant un geste |
+| Les trois listes de ce qui peut tomber (personnes inscrites, véhicules qu'elles tiennent, maisons où elles dorment) | `optimum/schwach.js` (« Wo es reißt ») |
+| Le calcul hors du fil de l'écran, avec l'entrée de l'app | `einsatzsteuerung/besterPlan/rechnen.js` + son Worker |
+| Le calcul d'avance quand l'app est au repos | `planspielFassung/vorbereiten/anstoss.js` (`planspiel:vorbereiten_1224`) |
+| La feuille « Ja » et Rückgängig | `zwillingNeu/entscheidung/anschluss.js uebergeben(geste)` ; la main : `hand/index.js` (`handPlan`, `handAusfuehren`, `handZurueck`) |
+| La liste commune du matin | `zwillingNeu/kern/liste.js wasLiegtBei` (Lage, Mein Zwilling, « Heute » de Wily) |
+| Le point où une absence accordée arrive | `abwesenheit/wirkung.js abwesenheitWirkung` ; panne : `fuhrpark/repository.js` |
+
+**T3 · Ce qui dort** : `schwachLauf` ne sert qu'à la page de la ville, et seulement pour la semaine en cours ; `angespannt.js` (la nuit la plus tendue) n'a qu'un appelant ; `simkern/prognose.js prognoseMerken` (garder une prévision pour la comparer au réel) n'est appelé par personne hors de la ville.
+
+**T3 · Ce qui manque**
+1. Personne ne joue demain d'avance, et rien ne garde un plan B.
+2. Aucun endroit du serveur ne garde un résultat calculé lisible par un autre compte (les deux dépôts existants sont par compte).
+3. La ville lit la semaine d'aujourd'hui : dimanche soir, « demain » est dans la semaine suivante.
+4. Rien ne propose quoi que ce soit au moment où l'absence est enregistrée.
+
+**T3 · Où ça tourne (dit clairement)** : aujourd'hui **dans le navigateur**, hors du fil de l'écran, parce que le moteur et son entrée (l'état que l'app a lu, avec les droits de la personne) y vivent. Le serveur ne calcule aucun plan. « La nuit » veut donc dire, au premier lot : dès qu'un bureau est ouvert le soir, puis au premier appareil du matin ; le résultat reste prêt. Coût pour le serveur du lot 1 : zéro lecture, zéro écriture de plus. Un vrai passage de nuit sans appareil ouvert demande de faire tourner le même fichier de calcul sur le serveur (fonction Edge, précédent : `ks-schaetz-waechter` qui importe `src/`) avec un état relu côté serveur : lot 4, mesuré au banc avant d'être proposé.
+
+**T3 · Mes lots**
+| Lot | Ce que la personne vit | État |
+|---|---|---|
+| 1a | Le calcul : chaque panne d'un jour jouée, plan B gardé, revérifié à la minute de la panne (`zwillingNacht/probe.js`). Même calcul que la ville, prouvé : chaque plan est `optionen[0]` de `rechnen`, mot pour mot | fait, 4b6813eacf, 17 essais verts, rien à l'écran encore |
+| 1b | La ligne : « Für morgen liegen 3 Ersatzpläne bereit. » dans la liste commune, calculée hors du fil de l'écran, gardée sur l'appareil | en cours |
+| 2 | La panne arrive (absence accordée, véhicule en panne, maison qui part) : le plan B revérifié s'affiche tout de suite, « Ja » l'exécute par la feuille existante, Rückgängig. Aucun message avant « Ja » | à faire |
+| 3 | La semaine entière (jusqu'à dimanche, et lundi quand on est dimanche) ; le prévu gardé pour être comparé au réel (T6) | à faire |
+| 4 | La vraie nuit sur le serveur, mesurée au banc ; le plan prêt pour tous les appareils qui en ont le droit | à faire, migration à réserver |
+
+**T5 · Recensement de l'autopilote (24.12., 18:05, lu dans `c4/zug27-stand-1702` ; l'état des clés en production n'est pas lu ici)**
+
+*Ce qu'il sait faire*
+- Cinq niveaux à l'écran : 0 Aus · 1 Meldet · 2 Schlägt vor · 3 Fragt dich · 4 Allein (annonce, 24 h pour dire non, puis il fait). `zwillingNeu/steuerung/namen.js`. Réglés par Bereich, par Ablauf, par chaîne ; tout changement est écrit dans `zwilling_regler_verlauf`. Une seule lecture : `vernetzung_stufe()`.
+- 705 Abläufe connus. Avec tout au niveau 4 : **17 partent vraiment seuls** (18 avec les « Türen »), 41 après « Ja », 34 en proposition, 190 signalent seulement, **423 ne sont lancés par rien**.
+- Ceux qui partent seuls : PSA-Bestand, Auffälligkeit, Vorschlag klären, Pflichtdeckung, NK-Abschluss, NK-Maßnahme (Verwaltung) ; Aufgabe zuweisen, Organisation akzeptieren et vorschlagen (Plan) ; QM-Freigabe (Terrain) ; LN-Box akzeptieren ; Stellungnahme ; Kostenmodell et Wirtschaftsregeln (Geld) ; Beleg prüfen, Tankbeleg wiederherstellen (Ressourcen).
+- Chemin : `lauf.js vernetzungLauf` → `ausfuehren.js stufeHandeln` → `zwilling_auftrag_anlegen` (le serveur revérifie le niveau) → `auftragAusfuehren` → la porte normale du module. Rückgängig : `rueckgaengigMachen` ; un geste sans retour est plafonné à 3.
+- À côté, sept autopilotes de domaine (plan, terrain, komm, res, verw, geld, netz), chacun avec sa propre trace.
+
+*Ce qu'il n'utilise pas*
+1. **Aucun compte rendu commun.** « Heute passiert » (Zwilling-Steuerung) ne montre que `zwilling_auftraege`. Ce que font le Netz et les autopilotes de domaine est dans cinq autres tables et cinq cartes éparses. Rien de tout cela n'est dans la liste commune du matin.
+2. La carte du compte rendu de la Kommunikation (`tagesbericht/components/KommAutopilotKarte.jsx`) est écrite et montée nulle part, alors que le serveur travaille toutes les demi-heures.
+3. 88 pas ont de quoi partir seuls (exécution et retour) ; environ 65 n'ont aucun déclencheur. Exemples : Aufgabe prüfen, Bericht archivieren, Postfach-KW schließen, Schulung speichern, Befund abschließen, Miete archivieren, Fahrgemeinschaft geklärt, Unterkunft-Zuordnung beenden.
+4. Sans fenêtre ouverte, seuls quatre gestes de la Verwaltung tournent sur le serveur (`vernetzung:server_lauf_1223`). Le reste attend qu'un bureau soit ouvert.
+5. L'autopilote de la page de la ville est une démonstration : ses « Ja / Nein » n'agissent pas dans l'app.
+6. Le plan B de T3 n'est relié à aucun niveau : au niveau 3 il devrait se présenter avec « Ja », au niveau 4 s'annoncer et se faire.
+
+*Argent et Lexoffice, vérifié dans le code*
+- Depuis `fix:autonomie_ohne_deckel_1221` (ordre du Chef, 21.12.), la fonction « nie automatisch » du 14.12. n'est plus appelée (`20261221950000`, ligne 231). **Le seul verrou qui reste contre un envoi automatique à Lexoffice est la clé `autopilot:geld_1214` éteinte** (`geld_autopilot_an()`, lignes 145 et 246), plus le niveau 4. La fiche de la clé dit encore « jamais, même clé rallumée » : ce n'est plus vrai. Même chose dans l'app (`v2/ausfuehrung/tore.js`, lignes 104 à 116).
+- Deux pas du Bereich Geld (Kostenmodell, Wirtschaftsregeln) peuvent atteindre le niveau 4 par une suite, sans passer par cette clé. Ils ne touchent pas Lexoffice.
+- T5 ne touche ni l'un ni l'autre et n'ajoute aucun envoi.
+
+*Mes lots T5*
+| Lot | Ce que la personne vit |
+|---|---|
+| 5 | Un seul compte rendu : « Das hat der Zwilling heute allein erledigt », dans la liste commune, pour chaque profil ce qui le concerne, avec Rückgängig là où il existe. Tout ce qui est fait seul y est, quel que soit le moteur |
+| 6 | Le plan B suit le niveau réglé : 3 = carte « Ja » ; 4 = annoncé, puis fait, puis rendu compte. Niveau lu, jamais écrit |
+| 7 | Les pas prêts mais jamais lancés : la liste au Chef, avec pour chacun ce qui le lancerait ; rien n'est branché sans son mot |
 ### T4 et T6 · ZWILLING-SMART-4
 État des lieux (24.12., lu dans `c4/zug27-stand-1702` avec `c4/jumeau3-ziel-fahrer-zuerst-1224` @ 885c2de8a43 réunie ; rien d'allumé). Branche `c4/zwilling-smart-4-1224`. Clés : `zwilling:ziel_drei_plaene_1224` (T4), `zwilling:ein_gedaechtnis_1224` (T6).
 
