@@ -397,6 +397,13 @@ export const A5_APP = Object.freeze([
   ["tt(\"Summe\")}{grundlageTeile(grundlageTeileSumme(rows)).map(t=><span key={t.feld} className=\"wchip\" data-testid={`lohn-teil-summe-${t.feld}`} style={{marginLeft:6}}>{tt(t.text)} {euro(t.betrag)}</span>)}{tot.katBetrag>0&&<span className=\"wchip\" style={{marginLeft:6}}>{tt(\"Abw. bez.\")} {euro(tot.katBetrag)}</span>}</td><td cla", "tt(\"Summe\")}</td><td cla"],
   ["    <Sec rf=\"no-print\" n=\"LO\" t={`L", "    <Sec n=\"LO\" t={`L"],
 ]);
+// A4 (24.12, c4/h98-buero-gelesen-1224) : SANS clé, le personnel non lu ne fait plus dire « Lohn ≈ 0,00 € », « Stundensatz fehlt », « Adresse prüfen » ; banc a4-personal-ungelesen-1224.
+export const A4_UNGELESEN_APP = Object.freeze([
+  Object.freeze([" zahl={zahlOderStrich(euro(lohnS),\"app:stammdaten\")}><div className=\"geld-banner", " zahl={euro(lohnS)}><div className=\"geld-banner"]),
+  Object.freeze(["{tt(\"h geplant · Lohn ≈\")} <b>{zahlOderStrich(euro(lohnS),\"app:stammdaten\")}</b>{ohneSatz&&!namenUngelesen()?<span", "{tt(\"h geplant · Lohn ≈\")} <b>{euro(lohnS)}</b>{ohneSatz?<span"]),
+  Object.freeze(["{fail>0&&!run&&!namenUngelesen()&&<div", "{fail>0&&!run&&<div"]),
+  Object.freeze(["import { namenUngelesen } from \"../modules/verwaltung/nameUngelesen1223.js\"; import { fehlerzustandAn } from", "import { fehlerzustandAn } from"]),
+]);
 // A2-TERRAIN (23.12, c4/app-a2-terrain-1223, demande de COORD4) : SANS clé, un onglet du LN-Management visé sans Leistungsnachweis précis
 //  (« Leistungsnachweise öffnen » du Zwilling) ; prouvé par src/__tests__/a2-terrain-1223-ln-reiter-ohne-ln.test.js.
 export const A2_APP = Object.freeze([
@@ -620,7 +627,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

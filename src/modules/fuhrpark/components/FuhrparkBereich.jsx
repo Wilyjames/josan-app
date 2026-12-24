@@ -223,7 +223,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       <div className="kf-item-z">
         <span><LinienIcon name="fuel" size={16} className="zeile-ic" /> {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
         {/* n°218 : un Mitarbeiter disparu se dit, il ne s'affiche pas en id nu. */}
-        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || (stammUngelesen() ? tt("Name nicht gelesen") : f.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))) : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} />
+        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : f.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))) : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} />
           {periode && periode.von ? ` · ${tt("seit")} ${tagLbl(periode.von)}` : ""}</span>
         {f.halterName&&<span><LinienIcon name="schloss" size={16} className="zeile-ic" /> {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span><LinienIcon name="schild" size={16} className="zeile-ic" /> {tt("Versicherung")}: {f.versicherungsnummer}</span>}
@@ -712,7 +712,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   const offene = eintraege.find((z) => !z.bis);
   // n°218 : l'id nu ne se montre qu'accompagne de « nicht mehr vorhanden ».
   const maName = (ma && ma.name) || (offene && offene.mitarbeiterName)
-    || (f.mitarbeiterId ? (stammUngelesen() ? tt("Name nicht gelesen") : f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : f.mitarbeiterId);
+    || (f.mitarbeiterId ? (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : f.mitarbeiterId);
 
   // 289 : impossible d'affecter un conducteur à un véhicule au TÜV expiré
   // (interdiction de rouler). L'affectation VIDE (retrait) reste permise.
@@ -920,14 +920,14 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
             <div key={z.id} className="fp-hist-z" data-anker="fuhrpark-periode-bearbeiten" data-id={z.id}>
               {editId === z.id
                 ? <>
-                    <b>{z.mitarbeiterName || (stammUngelesen() ? tt("Name nicht gelesen") : z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
+                    <b>{z.mitarbeiterName || (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
                     <label className="lbl">{tt("Von")} <DatumFeld className="inp" value={eVon} onChange={(e) => setEVon(e.target.value)} /></label>
                     <label className="lbl">{tt("Bis")} <DatumFeld className="inp" value={eBis} onChange={(e) => setEBis(e.target.value)} /></label>
                     <button className="linkbtn" disabled={busy} onClick={() => editSpeichern(z)}>{fzI("✓")}{tt("Speichern")}</button>
                     <button className="linkbtn" onClick={() => setEditId(null)}>{tt("Abbrechen")}</button>
                   </>
                 : <>
-                    <b>{z.mitarbeiterName || (stammUngelesen() ? tt("Name nicht gelesen") : z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
+                    <b>{z.mitarbeiterName || (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
                     <span>{z.bis ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}` : `${tt("seit")} ${tagLbl(z.von)}`}</span>
                     {!z.bis && <span className="kf-chip gruen">{tt("aktiv")}</span>}
                     {/* Wortlaut 24.07 : nom + date de CELUI qui a attribué. */}

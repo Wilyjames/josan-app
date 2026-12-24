@@ -103,6 +103,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "17f82082d70eec92ad5a557636cbfac6f162b48a",   // Wochenplan : mêmes corrections, les lignes d'App.jsx que d'autres bancs citent restent mot pour mot
   "2cccd3ca6e74a7e3615d1e1a7ce9d3b2fb35d200",   // Wochenplan : l'écriture d'une autre semaine ne ferme pas non plus la question « Meine behalten »
   "9ef50f12b7a04765a0287ccb90d7f451aee73e95",   // Wochenplan : les imports du lot sur une ligne que d'autres bancs ne citent pas
+  "faf9da5eec4b490da9b5c135fff7b384c4adbe31",   // A4 : le personnel non lu ne fait plus dire « nicht mehr vorhanden » ni « Lohn ≈ 0,00 € » (A4_UNGELESEN_APP)
+  "9a7b94fea97111f03e13ba87b6dd04b7bdeb3bc1",   // A4 : la même question par namenUngelesen()
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([

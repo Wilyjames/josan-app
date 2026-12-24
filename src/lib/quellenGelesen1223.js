@@ -39,5 +39,6 @@ export function useUrteilMoeglich(weeks, mitarbeiter) {
   usePlanUngelesen();
   return { plan: !Array.isArray(weeks) || !planWochenFehlen(weeks), conf: !leseFehlerFuer(CONF_KEYS), stamm: !stammFehlt(mitarbeiter) };
 }
-/** Une personne introuvable : « nicht mehr vorhanden » seulement si la liste est lue. */
-export const stammUngelesen = () => !!leseFehlerFuer(["app:stammdaten"]);
+/** Une personne introuvable : « nicht mehr vorhanden » seulement si la liste est lue. Avec `mitarbeiter` : une liste vide n'est pas
+ *  non plus une preuve, une fiche qui nomme quelqu'un dit que la maison a du personnel. */
+export const stammUngelesen = (mitarbeiter = null) => !!leseFehlerFuer(["app:stammdaten"]) || (Array.isArray(mitarbeiter) && !mitarbeiter.length);
