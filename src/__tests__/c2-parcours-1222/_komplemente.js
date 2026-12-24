@@ -369,6 +369,7 @@ export const A1_APP = Object.freeze([
   Object.freeze(["import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["[uv.rest,k.betrag!=null?`${tt(\"bisher bekannt\")} ${euro(k.betrag)}`:\"\"].filter(Boolean).join(\" · \")", "`${tt(\"ohne\")} ${k.fehlend.map(f=>tt(f.name)).join(\", \")}`"]),
   Object.freeze(["uv&&(uv.rest||k.betrag!=null)", "k.fehlend.length>0"]),
+  Object.freeze(["||\"\",status:D.status||\"\"}}", "||\"\"}}"]),   /* A1 24.12 : une Schicht « Storniert » ne se juge plus contre son Sicherungsplan */
 ]);
 // A1 ENDE
 // MA-TELEFON (23.12, c4/app-ma-1223) : corrections SANS clé des demandes du Mitarbeiter (« wartet auf Netz », période), prouvées par antraege/__tests__/ma-telefon-status-warten-1223
