@@ -4,7 +4,7 @@
 //  aucun bouton, aucune liste ; une marque n'existe que si un dépôt stellvertretend a eu lieu).
 //  Logique pure et porte : ../belegStellvertretend.js. Protocole serveur : 20261127140000.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { kfWort } from "../kfWort.js";
 import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "./belegDatei.css";   // le complément « (mind. … Zeichen) » du libellé Begründung (comme Ablehnen/Teilannahme)
 import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M40-BV1 04.12 : LinienIcon = l icône de la marque (porte visuelle B2) ; HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
@@ -57,7 +57,7 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
       await belegStellvertretend({ repo, aktion: ersetzen ? "ersetzen" : "hochladen", file: f.datei, transaktion: gewaehlt.transaktion, anfrage: gewaehlt,
         maId: f.maId, eingang: f.eingang, begruendung: f.begruendung, eingangAm: f.eingangAm || null, belegDatum: f.belegDatum || null,
         belegBetrag: f.belegBetrag, liter: f.liter, abweichungGrund: plausi.abweichung ? f.abweichungGrund : null, akteurName: wer, versuch: versuch.current });
-      toast(tt(ersetzen ? "Tankbeleg ersetzt — alte Datei archiviert, Protokoll geschrieben" : "Tankbeleg im Auftrag hochgeladen — Protokoll geschrieben"));
+      toast(kfWort(tt(ersetzen ? "Tankbeleg ersetzt — alte Datei archiviert, Protokoll geschrieben" : "Tankbeleg im Auftrag hochgeladen — Protokoll geschrieben")));
       onFertig();
     } catch (e) { toast(String((e && e.message) || e)); } finally { lauf.current = false; setBusy(false); }
   }

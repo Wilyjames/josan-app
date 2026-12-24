@@ -26,7 +26,7 @@
   },
   "n_gestes": 488,
   "n_ablaeufe": 190,
-  "n_techniques": 131
+  "n_techniques": 135
  },
  "gestes": [
   {
@@ -3260,13 +3260,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1078",
+     "ou": "src/modules/bestaetigung/repository.js:1081",
      "quoi": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1060",
+     "ou": "src/modules/bestaetigung/repository.js:1063",
      "quoi": "abwesenheit_abgeglichen (System)",
      "devrait": false
     }
@@ -4450,7 +4450,7 @@
    "ecrit": [
     {
      "art": "kv",
-     "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:627)"
+     "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:628)"
     }
    ],
    "ecran": "KraftstoffView › Verlauf & Bericht (src/legacy/App.jsx:15291)",
@@ -8302,8 +8302,8 @@
    "id": "befehle.fahrgemeinschaftAblehnen",
    "titre_de": "Fahrgemeinschafts-Vorschlag ablehnen",
    "appels": [
-    "src/lib/befehle.metier.js:360",
-    "src/lib/befehle.metier.js:370"
+    "src/lib/befehle.metier.js:362",
+    "src/lib/befehle.metier.js:372"
    ],
    "ecrit": [
     {
@@ -8315,7 +8315,7 @@
    "bouton": "Ablehnen (mit Grund)",
    "declencheur": "clic",
    "profil": "fahrgemeinschaft",
-   "droit": "src/lib/befehle.metier.js:363 rechte.fehler(\"fahrgemeinschaft\") → src/lib/roles.js:1311",
+   "droit": "src/lib/befehle.metier.js:365 rechte.fehler(\"fahrgemeinschaft\") → src/lib/roles.js:1311",
    "doutes": "Déclaration meldungen OHNE(« aucune ») contredite par le repository qui sonne (fahrgemeinschaft/repository.js:864).",
    "teil": "einsatz"
   },
@@ -8540,8 +8540,8 @@
    "id": "befehle.entscheidungUmsetzen",
    "titre_de": "Entscheidung im Zyklus bewegen",
    "appels": [
-    "src/lib/befehle.metier.js:331",
-    "src/lib/befehle.metier.js:344"
+    "src/lib/befehle.metier.js:333",
+    "src/lib/befehle.metier.js:346"
    ],
    "ecrit": [
     {
@@ -8553,7 +8553,7 @@
    "bouton": "Ablehnen",
    "declencheur": "clic",
    "profil": "teamleiter",
-   "droit": "src/lib/befehle.metier.js:334 rechte.fehler(\"entscheidung\") → src/lib/roles.js:1375 (entscheidung)",
+   "droit": "src/lib/befehle.metier.js:336 rechte.fehler(\"entscheidung\") → src/lib/roles.js:1375 (entscheidung)",
    "doutes": "src/diagnose/seiten-abdeckung.json:162 note « un droit sans écran atteignable » pour le Teamleiter : la vue entscheidungen est master/chefin (roles.js DISPO_ALLOW). Bouton : boîte « Ablehnen » / « Ablehnung aufheben », les autres statuts non relus.",
    "teil": "einsatz"
   },
@@ -13998,10 +13998,10 @@
    "id": "bestaetigung.abwesenheitAbgleichen",
    "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1055",
-    "src/modules/bestaetigung/repository.js:1057",
-    "src/modules/bestaetigung/repository.js:1065",
-    "src/modules/bestaetigung/repository.js:1073"
+    "src/modules/bestaetigung/repository.js:1058",
+    "src/modules/bestaetigung/repository.js:1060",
+    "src/modules/bestaetigung/repository.js:1068",
+    "src/modules/bestaetigung/repository.js:1076"
    ],
    "ecrit": [
     {
@@ -14029,7 +14029,7 @@
     "bestaetigung.schichtBeantworten"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/bestaetigung/repository.js:1097 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+   "droit": "src/modules/bestaetigung/repository.js:1100 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
    "peutAussi": [
     "master",
     "chefin"
@@ -14037,13 +14037,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1077",
+     "ou": "src/modules/bestaetigung/repository.js:1080",
      "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1059",
+     "ou": "src/modules/bestaetigung/repository.js:1062",
      "quoi": "abwesenheit_abgeglichen (akteur System)",
      "devrait": false
     }
@@ -15260,8 +15260,8 @@
    "id": "abwesenheit.krankAusDurchfuehrungZuruecknehmen",
    "titre_de": "System-Krankmeldung zurückziehen (Durchführung korrigiert)",
    "appels": [
-    "src/modules/abwesenheit/repository.js:289",
-    "src/modules/abwesenheit/repository.js:315",
+    "src/modules/abwesenheit/repository.js:290",
+    "src/modules/abwesenheit/repository.js:316",
     "src/modules/abwesenheit/ausDurchfuehrung.js:56"
    ],
    "ecrit": [
@@ -15307,7 +15307,7 @@
    "appels": [
     "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56",
     "src/modules/abwesenheit/repository.js:251",
-    "src/modules/abwesenheit/repository.js:315",
+    "src/modules/abwesenheit/repository.js:316",
     "src/modules/abwesenheit/repository.js:256",
     "src/modules/abwesenheit/rueckzugGlocke.js:53",
     "src/modules/abwesenheit/rueckzugGlocke.js:55"
@@ -15355,9 +15355,9 @@
    "titre_de": "Änderung eines genehmigten Urlaubs beantragen (verkürzen / stornieren)",
    "appels": [
     "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx:45",
-    "src/modules/abwesenheit/repository.js:427",
-    "src/modules/abwesenheit/repository.js:398",
-    "src/modules/abwesenheit/repository.js:428"
+    "src/modules/abwesenheit/repository.js:428",
+    "src/modules/abwesenheit/repository.js:399",
+    "src/modules/abwesenheit/repository.js:429"
    ],
    "ecrit": [
     {
@@ -15382,7 +15382,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abwesenheit/repository.js:428",
+     "ou": "src/modules/abwesenheit/repository.js:429",
      "quoi": "urlaub_aenderung_beantragt",
      "devrait": false
     },
@@ -15401,12 +15401,12 @@
    "titre_de": "Urlaubsänderung annehmen (Konto folgt)",
    "appels": [
     "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56",
-    "src/modules/abwesenheit/repository.js:470",
-    "src/modules/abwesenheit/repository.js:398",
-    "src/modules/abwesenheit/repository.js:473",
+    "src/modules/abwesenheit/repository.js:471",
+    "src/modules/abwesenheit/repository.js:399",
+    "src/modules/abwesenheit/repository.js:474",
     "src/modules/abwesenheit/wirkung.js:213",
     "src/modules/abwesenheit/wirkung.js:219",
-    "src/modules/abwesenheit/repository.js:475",
+    "src/modules/abwesenheit/repository.js:476",
     "src/modules/abwesenheit/wirkung.js:224"
    ],
    "ecrit": [
@@ -15440,7 +15440,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abwesenheit/repository.js:475",
+     "ou": "src/modules/abwesenheit/repository.js:476",
      "quoi": "urlaub_aenderung_angenommen",
      "devrait": false
     },
@@ -15464,9 +15464,9 @@
    "titre_de": "Urlaubsänderung ablehnen (mit Grund)",
    "appels": [
     "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56",
-    "src/modules/abwesenheit/repository.js:470",
-    "src/modules/abwesenheit/repository.js:398",
-    "src/modules/abwesenheit/repository.js:475"
+    "src/modules/abwesenheit/repository.js:471",
+    "src/modules/abwesenheit/repository.js:399",
+    "src/modules/abwesenheit/repository.js:476"
    ],
    "ecrit": [
     {
@@ -15491,7 +15491,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abwesenheit/repository.js:475",
+     "ou": "src/modules/abwesenheit/repository.js:476",
      "quoi": "urlaub_aenderung_abgelehnt",
      "devrait": false
     },
@@ -24108,10 +24108,10 @@
   {
    "id": "bestaetigung.demoSeed",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1147",
-    "src/modules/bestaetigung/repository.js:1166",
-    "src/modules/bestaetigung/repository.js:1167",
-    "src/modules/bestaetigung/repository.js:1168"
+    "src/modules/bestaetigung/repository.js:1150",
+    "src/modules/bestaetigung/repository.js:1169",
+    "src/modules/bestaetigung/repository.js:1170",
+    "src/modules/bestaetigung/repository.js:1171"
    ],
    "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner",
    "teil": "bestdurch"
@@ -24571,6 +24571,15 @@
    ],
    "raison": "« Ich kann doch kommen » : retire la cloche de l'Absage devenue fausse ; le message lui-même part par setMsgs de l'hôte et maMeldungSenden (notifications.maMeldungSenden). Une panne laisse la cloche.",
    "teil": "mab"
+  },
+  {
+   "id": "durchfuehrung.krankTagGlocke",
+   "appels": [
+    "src/modules/durchfuehrung/krankTag1224.js:10",
+    "src/modules/durchfuehrung/krankTag1224.js:11"
+   ],
+   "raison": "Dérivée du constat « Durchgeführt » avec la réponse sur le jour Krank (lohn:krank_tag_antwort_1224, AUS) : une cloche à la Verwaltung (krank_tag_gearbeitet), reprise quand la réponse est retirée ; l'Antrag n'est jamais réécrit",
+   "teil": "bestdurch"
   }
  ],
  "nonEcritures": [
@@ -25046,8 +25055,8 @@
   },
   {
    "appels": [
-    "src/modules/abwesenheit/repository.js:371",
-    "src/modules/abwesenheit/repository.js:380",
+    "src/modules/abwesenheit/repository.js:372",
+    "src/modules/abwesenheit/repository.js:381",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:4",
     "src/modules/ma-profil/ProfilMaquette.jsx:895"
    ],
@@ -25143,6 +25152,13 @@
    ],
    "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)",
    "teil": "koordination"
+  },
+  {
+   "appels": [
+    "src/modules/abwesenheit/urlaubNachholen1224.js:34"
+   ],
+   "raison": "Note locale de l'appareil (ausstand:urlaub_abzug) : l'identifiant d'un Urlaub dont le décompte attend le retour du serveur ; le décompte lui-même passe par la porte existante (wirkung.js), une seule fois (fix:urlaub_nachholen_1224)",
+   "teil": "abwma"
   }
  ],
  "ecrans": [
@@ -26307,7 +26323,7 @@
   },
   {
    "ecran": "Navigation MA (barre / menu)",
-   "ou": "src/modules/maTabbar/MaNav.jsx:22",
+   "ou": "src/modules/maTabbar/MaNav.jsx:23",
    "profils_vue": [
     "mitarbeiter"
    ],
@@ -27078,7 +27094,7 @@
   },
   {
    "lot": "mab2",
-   "text": "src/modules/maHeute/logic.js:221 — fgDerSchicht compare les noms sans exclure le nom blanc (fgOffen l.166 le fait, rev-maheute 2) : un name composé d'espaces matche un fahrer/mitfahrer sans nom, la carte Fahrgemeinschaft de la Schicht peut s'afficher pour une autre voiture."
+   "text": "src/modules/maHeute/logic.js:222 — fgDerSchicht compare les noms sans exclure le nom blanc (fgOffen l.166 le fait, rev-maheute 2) : un name composé d'espaces matche un fahrer/mitfahrer sans nom, la carte Fahrgemeinschaft de la Schicht peut s'afficher pour une autre voiture."
   },
   {
    "lot": "mab2",

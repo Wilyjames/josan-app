@@ -6,7 +6,7 @@
 //  AUCUN CAS NE SE FERME ET AUCUN NE SE PERD : la ligne porte tous ses cas (`faelle`), chacun avec son numéro et ses gestes.
 //  L'ordre est celui de la file : la ligne prend la place de son cas le plus urgent, et la gravité la plus haute.
 // ============================================================
-import { entscheidungId, objektSchluessel, regelVon } from "./entscheidungen.js";
+import { entscheidungId, objektSchluessel, regelVon } from "./entscheidungen.js"; import { faelleZahl } from "./faelleZahl1224.js";
 
 /** « Plus de 5 cas » : à partir du sixième, une seule ligne. */
 export const GLEICHE_MAX = 5;
@@ -81,7 +81,7 @@ export function zeilenVon(liste, minuten = null) {
 /** Les lignes d'un Kompass lu, avec les heures de sa file ; pas lu : null, jamais une liste vide. */
 export const kompassZeilen = (k) => (k && k.gelesen === true && Array.isArray(k.aufgaben) ? zeilenVon(k.aufgaben, k.lohnMinuten || null) : null);
 /** Les cas derrière des lignes, comptés comme la pastille du menu (Wortlaut 294, zaehlerFuerMenue) : une source qui ne rend qu'un nombre (`anzahl: 7`) fait sept cas. */
-export const faelleZahl = (faelle) => (Array.isArray(faelle) ? faelle : []).reduce((n, f) => (!f || f.nichtGemessen ? n : n + (Number.isFinite(f.anzahl) && f.anzahl > 0 ? f.anzahl : 1)), 0);
+export { faelleZahl };
 export const kompassFaelle = (k) => (k && k.gelesen === true && Array.isArray(k.aufgaben) ? faelleZahl(k.aufgaben) : null);
 /** Les lignes du Kompass. Jamais seules à l'écran : « 5 Zeilen · 298 Fälle » (zeilenWorte.js) ; une pastille, elle, dit les cas. Pas lu : null. */
 export const kompassZahl = (k) => { const z = kompassZeilen(k); return z ? z.length : null; };

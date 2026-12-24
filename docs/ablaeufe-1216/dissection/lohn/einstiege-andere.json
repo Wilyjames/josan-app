@@ -137,17 +137,17 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungSetzen",
-  "text": "doutes=Paie : mindestGrundPruefen (lohn/mindestGrund.js) non lu. | id=zeitbefund.abrechnungSetzen | titre_de=Stunden abrechnen (Lohn-Manager) | ecran=Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1666) | bouton=Stunden abrechnen / Neu abrechnen → Abrechnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit"
+  "text": "doutes=Paie : mindestGrundPruefen (lohn/mindestGrund.js) non lu. | id=zeitbefund.abrechnungSetzen | titre_de=Stunden abrechnen (Lohn-Manager) | ecran=Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1668) | bouton=Stunden abrechnen / Neu abrechnen → Abrechnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungZuruecknehmen",
-  "text": "id=zeitbefund.abrechnungZuruecknehmen | titre_de=Abrechnung zurücknehmen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679) | bouton=Zurücknehmen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen) | lot=zeitbefund"
+  "text": "id=zeitbefund.abrechnungZuruecknehmen | titre_de=Abrechnung zurücknehmen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1681) | bouton=Zurücknehmen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen) | lot=zeitbefund"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungNachtragen",
-  "text": "id=zeitbefund.abrechnungNachtragen | titre_de=Nachtrag nach Monatsabschluss eintragen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670) | bouton=Nachtrag → Nachtrag eintragen | declencheur=clic | profil=chefin | droit=src/modules/zeitbefund/abrechnung.js:146 (nachtragRolleFehler, sonder.zeit_nachtrag, NACHTRAG_ROLLEN chefin abrechnung.js:136) | lot=zeitb"
+  "text": "id=zeitbefund.abrechnungNachtragen | titre_de=Nachtrag nach Monatsabschluss eintragen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1672) | bouton=Nachtrag → Nachtrag eintragen | declencheur=clic | profil=chefin | droit=src/modules/zeitbefund/abrechnung.js:146 (nachtragRolleFehler, sonder.zeit_nachtrag, NACHTRAG_ROLLEN chefin abrechnung.js:136) | lot=zeitb"
  },
  {
   "quelle": "D4",
@@ -442,12 +442,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungSetzen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1657)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungSetzen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1659)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungZuruecknehmen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungZuruecknehmen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1681)"
  },
  {
   "quelle": "D4",
@@ -467,7 +467,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.blick",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.korrekturGesehen | profil=teamleiter | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.korrekturGesehen | profil=teamleiter | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1589)"
  },
  {
   "quelle": "D4",
@@ -477,7 +477,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.nachtrag",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungNachtragen | profil=chefin | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungNachtragen | profil=chefin | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1672)"
  },
  {
   "quelle": "D4",
@@ -787,7 +787,7 @@
  {
   "quelle": "D2/ln1.json",
   "ablauf_oder_id": "ln.postfachPrioritaetSetzen",
-  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383 | doutes=Les t"
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396 | doutes=Les t"
  },
  {
   "quelle": "D2/ln2.json",
@@ -867,7 +867,7 @@
  {
   "quelle": "D2/ln3.json",
   "ablauf_oder_id": "ln.postfachPrioritaetSetzen",
-  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383 | doutes=Les t"
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:396 | doutes=Les t"
  },
  {
   "quelle": "D2/projekte1.json",
@@ -1217,7 +1217,7 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingRegler/stundenKetteLaden.js:103 Liest state:monatsabschluss (auf Status reduziert) für die Kette der Stunde"
+  "text": "src/modules/zwillingRegler/stundenKetteLaden.js:104 Liest state:monatsabschluss (auf Status reduziert) für die Kette der Stunde"
  },
  {
   "quelle": "D5bis",

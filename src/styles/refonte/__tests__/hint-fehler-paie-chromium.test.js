@@ -489,7 +489,7 @@ describe("④ garde statique", () => {
     L(APP, 17628, '<label className="lbl" style={{margin:0}}>{tt("Szenario Kraftstoffpreis €/l")}<ZahlFeld className="inp" punktIstDezimal');
     L(WC, 71, 'export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind);');
     L(WC, 350, '<div className="kf-lt stk" onPointerDownCapture='); L(WC, 389, '<section className="sec">'); L(WC, 396, '<div className="sec-b">'); L(WC, 397, '<div className="hint">{tt("Rot zuerst');
-    L(WC, 404, '<div className="table-scroll ts-karten"'); L(WC, 405, '<table className="tbl tbl-karten"><thead><tr>');
+    L(WC, 404, '<div className="table-scroll ts-karten"'); L(WC, 405, '<table className="tbl tbl-karten wis-pilot"><thead><tr>');
     L(WC, 412, 'data-baustelle={r.baustelle} tabIndex={-1} ref={i === 0 ? pilotMarke : undefined}'); L(WC, 442, "return <BaustellenDetail ");
     L(WC, 451, '<SecFalte'); L(WC, 454, '<div className="sec-b">'); L(WC, 468, ': <div className="fgrid no-print"');
     L(WC, 469, '<label>{tt("Grün ab Marge (%)")}'); L(WC, 470, '<ZahlFeld className="inp" value={regelForm.margeGruen}'); L(WC, 472, '<label>{tt("Orange ab Marge (%)")}');

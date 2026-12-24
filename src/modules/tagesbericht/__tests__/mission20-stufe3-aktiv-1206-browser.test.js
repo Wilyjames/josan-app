@@ -96,7 +96,7 @@ const graisses = (sel) => [...new Set([...document.querySelector(sel).querySelec
   .filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1))
   .map((e) => getComputedStyle(e).fontWeight))].sort();
 describe("NETZ · Stufe-3-Vorschlag, décision en vigueur — Chromium, 390/1280 × clair/sombre", () => {
-  it("chargée puis question : aucun débordement, boutons et champ ≥ 44 px, contraste AA ; ni Simulieren ni Übernehmen ; Zurücksetzen après motif", async () => {
+  it("chargée puis question : aucun débordement, boutons et champ ≥ 44 px, contraste AA ; ni Simulieren ni Übernehmen ; Zurücksetzen, motif facultatif", async () => {
     const fehler = [];
     for (const breite of [390, 1280]) for (const dark of ["0", "1"]) {
       const page = await oeffnen(breite, dark);
@@ -114,7 +114,7 @@ describe("NETZ · Stufe-3-Vorschlag, décision en vigueur — Chromium, 390/1280
       expect(await page.$(`${K} [data-stufe3-geste='simulieren']`)).toBe(null);
       expect(await page.$(`${K} [data-stufe3-geste='uebernehmen']`)).toBe(null);
       expect(await page.$(`${K} input[data-stufe3='grund']`)).not.toBe(null);
-      expect(await page.$eval(`${K} [data-stufe3-geste='zurueck']`, (b) => b.disabled)).toBe(true);
+      expect(await page.$eval(`${K} [data-stufe3-geste='zurueck']`, (b) => b.disabled)).toBe(false);   // 24.12.2026 (e04a97ec1e3, ordre du Chef) : le motif est facultatif, hier le bouton l'attendait
       await page.fill(`${K} [data-stufe3='grund']`, "Entscheidung zurücknehmen");
       expect(await page.$eval(`${K} [data-stufe3-geste='zurueck']`, (b) => b.disabled)).toBe(false);
       await page.click(`${K} [data-stufe3-geste='zurueck']`);

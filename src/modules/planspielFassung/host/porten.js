@@ -39,6 +39,7 @@ export const PORTEN = {
   mensch: (profil) => ({ name: DROLE_LABEL[profil] || '', darf: rechtOderListe1219('sonder.zwilling_selbst_einstellen', profil, ['chefin']) === true }),
   letzte: (wer, profil) => letzteMitVorab({ sb: supabase, wer, profil }),
   halten: (o) => { wachen(); return HALTER.nehmen(o) },
+  mitlesen: (o) => HALTER.mitlesen(o),
   wartet: () => HALTER.wartet() || HALTER.laeuft(),   // ein Motor ist schon da
   lebt: lebtNeu(supabase),
   ruhe: () => schalterAn('planspiel:app_ruht_1223'),

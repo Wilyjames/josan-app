@@ -95,6 +95,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("mat-f13", "material", "Welches Material kommt heute zurück?", "matverfolgung"),
   E("mat-f14", "material", "Welches Material ist am längsten draußen?", "matverfolgung"),
   E("mat-f15", "material", "Welche Baustelle hat am meisten Material?", "matverfolgung"),
+  E("mat-f16", "material", "Welches Material brauchen Aufträge, die noch nicht im Plan stehen?", "projekte"),
   E("unt-f12", "unterkunft", "Wer wohnt gerade in den Unterkünften?", "unterkunft"),
   E("unt-f13", "unterkunft", "Wer ist der Vermieter einer Unterkunft?", "unterkunft"),
   E("unt-f14", "unterkunft", "Welche Kaution haben wir bezahlt?", "unterkunft"),

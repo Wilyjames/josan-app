@@ -259,6 +259,7 @@ export function zeilenAus({ zeitbefunde = null, klaerungen = null,
       // Sans taux connu, `abweichung.euroCent` vaut `null` et la case écrit
       // « unbekannt » — jamais « 0,00 € », qui se lirait « ça ne coûte rien ».
       doppel: doppelwert(zb, { satzCentProStunde: satzFuer(saetzeCent, zb) }),
+      ...(zb.abrechnungNurFuerEine ? { abrechnungNurFuerEine: true } : {}),   // zeitbefund:abrechnung_homonym_1224
       korrekturen: Array.isArray(zb.korrekturen) ? zb.korrekturen : [],
       fehlt: wasFehlt(zb),
       // A2-TERRAIN 1223 — une Schicht à venir n'est pas « à saisir » : ni présence, ni heures, ni constat n'existent encore

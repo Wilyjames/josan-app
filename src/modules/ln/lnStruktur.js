@@ -138,6 +138,9 @@ export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offe
     ids.forEach((f) => gesehen.add(f));
     kartenOhneDoppel.push(e);
   }
+  // 24.12.2026 : une pièce dont le jour est TRANCHÉ (accepté, carte entière comprise, ou refusé) ne revient pas par l'Eingang du
+  //  Postfach : elle est dans « ✓ Erledigt ». Avant, chaque décision faisait remonter le compteur « Zu prüfen ».
+  const entschiedenIds = new Set((Array.isArray(liste) ? liste : []).filter(istEntschieden).flatMap((e) => dateiIds(e)));
   const w = txt(woche);
   const anfragen = [];
   for (const a of Array.isArray(maAnfragen) ? maAnfragen : []) {
@@ -158,7 +161,7 @@ export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offe
     if (!d || !offen(d)) continue;
     if (!inWoche(d)) { postfachAndereWochen += 1; dossiersAndereWochen.push(d); continue; }   // revue C-3 ① : gardé à part — l'Eingang monté les retire aussi (ausDateien)   // revue M3 (03.12) ① : « Zu prüfen · Woche » — l'Eingang d'une autre semaine est compté à part
     const ids = belegIds(d);
-    if (ids.some((f) => gesehen.has(f))) { doppelt += 1; continue; }
+    if (ids.some((f) => gesehen.has(f) || entschiedenIds.has(f))) { doppelt += 1; continue; }
     ids.forEach((f) => gesehen.add(f));
     ds.push(d);
   }
@@ -173,8 +176,12 @@ export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offe
 let _letzteFile = null;
 /** Le tableau d'avant s'il a exactement les mêmes éléments (mêmes références, même ordre) ; sinon le nouveau. */
 const stabil = (alt, neu) => (Array.isArray(alt) && alt.length === neu.length && alt.every((x, i) => x === neu[i]) ? alt : neu);
-/** Revue C-3 ③ : « akzeptiert » sans rec accepté — la décision manque encore. */
-export const entscheidungFehlt = (e) => !!e && e.lnStatus === "akzeptiert" && !lnRecAkzeptiert(e.rec);
+/** Revue C-3 ③ : « akzeptiert » sans rec accepté — la décision manque encore. 24.12.2026 (ordre du Chef) : sauf quand la
+ *  carte entière a été acceptée (`durchBox`) — la décision est prise, aussi pour les jours à venir. */
+export const entscheidungFehlt = (e) => !!e && e.lnStatus === "akzeptiert" && !e.durchBox && !lnRecAkzeptiert(e.rec);
+/** Le jour est tranché : accepté (rec ou carte entière) ou refusé ; et le rec qui porte cette décision. */
+export const istEntschieden = (e) => !!e && ((e.lnStatus === "akzeptiert" && !entscheidungFehlt(e)) || e.lnStatus === "abgelehnt");
+export const entscheidungsRec = (e) => (e.lnStatus === "akzeptiert" && e.durchBox && !lnRecAkzeptiert(e.rec) ? e.durchBox : e.rec);
 
 /** Les cartes de la file, groupées Baustelle → jour (l'ordre de la liste d'entrée est gardé dans chaque groupe). */
 export function nachBaustelle(karten = []) {

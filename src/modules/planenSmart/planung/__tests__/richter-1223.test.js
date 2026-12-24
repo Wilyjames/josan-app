@@ -84,6 +84,25 @@ describe("S6 · le juge du Planspiel dans le brouillon", () => {
     expect(u.unterkunft.text).toMatch(/erst nach deren Abreise/);
     expect(sitz.pruefen(posten(0, "SIPO"), "Person p7")).toMatchObject({ stand: URTEIL.OFFEN, nachrang: true });
   });
+  // MA-2, 24.12 : Tausch zwischen zwei vollen Häusern. p3 geht von Süd nach Nord, p5 kommt nach Süd ; das Bett von p3 in Süd wird frei.
+  const tausch = ({ von = MI, bis = MI, ziel = "Nord", haus = "Süd" } = {}) => {
+    const h = [{ id: "H1", name: "Haus Süd", baustelle: haus, plaetze: 1, status: "Aktiv", belegungen: [{ maId: "p3", name: "Person p3", von, bis }] }];
+    const s = welt({ sued: [["SIPO", "p3"]], unterkuenfte: h }), start = s.weeks[0];
+    start.blocks[1].soll = [{ funktion: "SIPO", anzahl: 1 }]; start.blocks[0] = { ...kasten(ziel, [[2, "06:00-14:00"]], [["SIPO", "p5"]]), addr: ziel === "Süd" ? BAU : "Nordstraße 1" };
+    const nach = structuredClone(start), z = (b) => nach.blocks[b].pers[0].perDay[2];
+    Object.assign(z(1), { gemeldet: "", maId: "" }); Object.assign(z(0), { gemeldet: "Person p3", maId: "p3" });
+    const vorher = structuredClone(s); const u = richterBauen({ stand: s, matrix: matrix({ p5: 500 }) })(nach).pruefen(posten(0, "SIPO"), "Person p5"); expect(s).toEqual(vorher); return u;
+  };
+  it("Tausch zwischen zwei Baustellen : das Bett der Person, die wechselt, zählt, mit dem Schritt dazu", () => {
+    const u = tausch(); expect(u.unterkunft).toMatchObject({ art: "frei" }); expect(u.gruende.map((g) => g.code)).not.toContain("BETT_BUCHEN");
+    expect(u.gruende.find((g) => g.code === "BETT").text).toBe("Bett von Person p3 wird frei: Belegung noch umschreiben");
+    expect(tausch({ von: "2026-12-20", bis: "2026-12-27" }).unterkunft, "nur diese Nacht").toMatchObject({ art: "frei" });
+  });
+  it("kein frei gezähltes Bett : ohne Ende der Belegung, oder wenn die Person auf derselben Baustelle bleibt", () => {
+    expect(tausch({ bis: "" }).gruende.map((g) => g.code)).toContain("BETT_BUCHEN");
+    expect(tausch({ ziel: "Süd" }).gruende.map((g) => g.code)).toContain("BETT_BUCHEN");
+    expect(tausch({ haus: "" }).gruende.map((g) => g.code), "ein Haus für alle Baustellen : sie schläft weiter dort").toContain("BETT_BUCHEN");
+  });
   it("réellement exclu : absent, déjà pris ailleurs — même tout près, même avec un lit", () => {
     const s = welt(); s.verf = { ...s.verf, p6: { ...(s.verf.p6 || {}), [MI]: "nein" } };
     expect(urteil(s, "Person p6", { km: { p6: 10 } })).toMatchObject({ stand: URTEIL.NEIN, hindernis: HINDERNIS.PERSONAL });

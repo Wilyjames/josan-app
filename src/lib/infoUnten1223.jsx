@@ -5,7 +5,8 @@
 //  Josan, la matrice des distances et les bandeaux à boutons du Wochenplan ; Alarme, Pilotage et Regeln de Rentabilität ; « Lohnkosten für
 //  die Statistik » de Lohn-Monat ; la Arbeitszeitregelung de Stammdaten ; « jetzt erinnern » de WhatsApp.
 //  Wochenplan (A1, 24.12.) : Entfernungs-Matrix et Tausch-Anträge aussi, pour chaque profil, même quand il ne fait que lire.
-//  Lohn (automatisch) : le Prüfassistent défile dans 24rem ; sans cela, le Lohn-Monat est à 2 170 au lieu de 1 051, sa place d'avant.
+//  Lohn (automatisch) : le Prüfassistent est entier comme avant, plus de boîte de 24rem (« Nach Ursache » et « Nach Person » y étaient cachés).
+//  Ses ajouts se rangent côte à côte (lohnAutoZiele.css) : le Lohn-Monat est à 1 566 au lieu de 2 170.
 //  Restent en bas les cartes qui informent seulement : les bandeaux sans bouton du Wochenplan (Kosten) et la carte du Zwilling de Wirtschaft,
 //  Kosten & Erlöse et Baustellen-Postfach (dès 768 : elle arrivait en retard et poussait l'écran). Aucun calcul touché.
 //  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
@@ -24,15 +25,14 @@ export const INFO_UNTEN = "css:info_unten_1223";
 export const infoUntenAn = () => { try { return schalterAn(INFO_UNTEN) === true; } catch { return false; } };
 
 const P = '.content .dispo-plan[data-anker="plan"]', Z = '[data-anker^="zwilling."]';
-const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach';   // la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
+const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen';   // 24.12. : le Baustellen-Postfach n'y est plus, sa carte des LN attendus reste en haut ; la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
 const BANNER = '.geld-banner:not(.reihe,.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has(button,input,.jw))';
 
 export const infoUntenCss = () => `@media screen and (min-width:1024px){
 ${P}>${BANNER}{order:2}
 ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
 .content .fg-bereich{display:flex;flex-direction:column}
-.content .fg-bereich>.v2e{order:1}
-.rf-lohn-monat>.lohn-pruef>.sec-b{max-height:24rem;overflow-y:auto;scrollbar-gutter:stable}}
+.content .fg-bereich>.v2e{order:1}}
 @media screen and (min-width:1024px) and (max-width:1100px){.shell .rf-lohn-monat>.lohn-pruef .kf-zahlen .kf-zahl>b{font-size:var(--fs-2xl)}}
 @media screen and (min-width:768px){.content :is(${KARTE}){display:flex;flex-direction:column}
 .content :is(${KARTE})>${Z}{order:1;margin-top:var(--sp-4)}}
@@ -45,6 +45,9 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 /** Les écrans dont le travail est loin sous l'information : [devant quoi la ligne se pose, ce qui est descendu]. */
 export const ORTE = [
   [".content>.dispo-plan>.fsearch", [["Kosten", ".dispo-plan>.geld-banner:not(.reihe,:has(button,input,.jw))"]]],
+  // 24.12. (Z2) : la carte du Zwilling reste après l'écran, une ligne y mène
+  ['.co-finanzen .sec', [["Zwilling · Wirtschaftlichkeit", `.co-finanzen>${Z}`]]],
+  ['[data-anker="statistik.wirtschaft"] .sec', [["Zwilling · Defizite", `[data-anker="statistik.wirtschaft"]>${Z}`]]],
   ['.content>div>[data-anker="lohn-zustaendig-loehne"]+.sec,.content>div>[data-anker="lohn-zustaendig-loehne"]+.iu-ort+.sec', [
     ["Stundenlöhne je Mitarbeiter", '.content>div>[data-anker="lohn-zustaendig-loehne"]~.sec:has(+.hint)']]],
 ];

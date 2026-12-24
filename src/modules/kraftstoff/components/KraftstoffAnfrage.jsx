@@ -48,7 +48,7 @@ import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../ve
 import { heuteIso } from "../../../lib/dates.js";
 import { bestaetigungsZiel, nichtBestaetigtText } from "../bestaetigungsZiel.js"; import { gewaehlteSchichtFehler, zeitraumBasis } from "../schichtWahl.js";   // HOTFIX 07.12 (étape ①)
 import { kmOffenText } from "../kmOffen.js";
-import { anfrageQuittung } from "../offlineWartend.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
+import { anfrageQuittung } from "../offlineWartend.js"; import { fuelreqWartet } from "../offlineVorbehalt.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 import { istOffline } from "../freigabeQuittung.js";
 import { IC } from "../../ma-design/icons.jsx"; import { kfDesignAn, kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)
 // Icône de la palette (jeu IC de ma-design), taille --mx-ic-m, écart --sp-1 — plus d'emoji (charte premium R4).
@@ -613,7 +613,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // est une AUTRE intention et reçoit la sienne.
       setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: startVorschlag(me) }));
       setDateien([]); setSchritt(1);
-      toast && toast(mitVorbehalt(tt(anfrageQuittung(istOffline()))));   // BA-05 : hors ligne, la demande est EN FILE, pas « gesendet »
+      toast && toast(mitVorbehalt(tt(anfrageQuittung(istOffline() || fuelreqWartet()))));   // BA-05 : hors ligne, la demande est EN FILE, pas « gesendet »
       setBusy(false);
       onFertig && onFertig();
     };

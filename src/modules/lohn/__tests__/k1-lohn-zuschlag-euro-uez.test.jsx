@@ -182,7 +182,7 @@ describe("⑤ Layout der Tabelle (Foto 1)", () => {
   it("Karten-Tabelle statt waagerechtem Scroll-Kasten ; jede Zelle hat ihr data-lbl", () => {
     expect(ZUS).toContain('<div className="tbl-wrap ts-karten zr-wrap"><table className="tbl tbl-karten zr-regeln">');
     expect(ZUS).not.toContain('<div className="table-scroll"><table className="tbl">');
-    const zeile = ZUS.slice(ZUS.indexOf("<tbody>{Z.regeln.map("), ZUS.indexOf("</tbody></table></div>"));
+    const zeile = ZUS.slice(ZUS.indexOf("<tbody key={regelSchutz.runde}>{Z.regeln.map("), ZUS.indexOf("</tbody></table></div>"));
     for (const l of ["Aktiv", "Name", "Satz", "Art", "von", "bis", "Tage", "gültig ab", "Lohnart"]) expect(zeile).toContain(`data-lbl={tt("${l}")}`);
   });
   it("NAME : mindestens 12 Zeichen breit (w-monat) ; LOHNART : eigene Breite ; Tage brechen um", () => {

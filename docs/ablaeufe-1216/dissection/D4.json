@@ -1832,7 +1832,7 @@
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1897",
     "src/modules/verwaltung/hooks.js:137",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2101",
-    "src/modules/verwaltung/urlaubSaisieFest.js:51",
+    "src/modules/verwaltung/urlaubSaisieFest.js:57",
     "src/modules/verwaltung/repository.js:2000",
     "src/modules/verwaltung/repository.js:2119",
     "src/modules/verwaltung/repository.js:3529"
@@ -2784,7 +2784,7 @@
    "titre_de": "Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen",
    "appels": [
     "src/modules/stammdaten/StammdatenSchirm.jsx:1173",
-    "src/modules/verwaltung/urlaubSaisieFest.js:51"
+    "src/modules/verwaltung/urlaubSaisieFest.js:57"
    ],
    "ecrit": [
     {
@@ -4335,7 +4335,7 @@
     "src/modules/statistik/components/WirtschaftCockpit.jsx:781",
     "src/modules/statistik/components/WirtschaftCockpit.jsx:786",
     "src/modules/statistik/components/WirtschaftCockpit.jsx:789",
-    "src/lib/befehle.metier.js:331",
+    "src/lib/befehle.metier.js:333",
     "src/modules/statistik/entscheidungen.js:123",
     "src/modules/statistik/entscheidungen.js:165"
    ],
@@ -4356,7 +4356,7 @@
     "statistik.entscheidungWirkungErfassen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1375 (entscheidung : master, chefin, teamleiter) ; src/lib/befehle.metier.js:334 ; torWache('entscheidung') src/modules/statistik/entscheidungen.js:363",
+   "droit": "src/lib/roles.js:1375 (entscheidung : master, chefin, teamleiter) ; src/lib/befehle.metier.js:336 ; torWache('entscheidung') src/modules/statistik/entscheidungen.js:363",
    "peutAussi": [
     "chefin",
     "master"
@@ -5028,7 +5028,7 @@
    "id": "notifications.pushAktivieren",
    "titre_de": "Push auf diesem Gerät aktivieren",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:42",
+    "src/modules/notifications/components/PushOptIn.jsx:43",
     "src/modules/notifications/components/PushEinladung.jsx:168",
     "src/modules/notifications/push.js:245",
     "src/modules/notifications/push.js:261",
@@ -5074,7 +5074,7 @@
    "id": "notifications.pushDeaktivieren",
    "titre_de": "Push auf diesem Gerät deaktivieren",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:53",
+    "src/modules/notifications/components/PushOptIn.jsx:54",
     "src/modules/notifications/push.js:274",
     "src/modules/notifications/push.js:283",
     "src/modules/notifications/repository.js:319",
@@ -5119,7 +5119,7 @@
    "id": "notifications.pushTestSenden",
    "titre_de": "Test-Push senden",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:64",
+    "src/modules/notifications/components/PushOptIn.jsx:65",
     "src/modules/notifications/push.js:293",
     "src/modules/notifications/push.js:298",
     "src/modules/notifications/repository.js:1687"
@@ -5158,7 +5158,7 @@
    "id": "notifications.nichtStoerenSetzen",
    "titre_de": "Nicht stören ein- oder ausschalten",
    "appels": [
-    "src/modules/notifications/components/PushOptIn.jsx:137",
+    "src/modules/notifications/components/PushOptIn.jsx:143",
     "src/modules/notifications/nichtStoeren.js:31"
    ],
    "ecrit": [
@@ -6759,7 +6759,7 @@
    "id": "zeitbefund.praesenzMelden",
    "titre_de": "Präsenz melden (Sakra)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:361",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:362",
     "src/modules/zeitbefund/repository.js:357",
     "src/modules/zeitbefund/repository.js:384",
     "src/modules/zeitbefund/repository.js:388"
@@ -6805,7 +6805,7 @@
    "id": "zeitbefund.istSakraMelden",
    "titre_de": "Ist-Zeit melden (Sakra / Mitarbeiter)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:379",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:380",
     "src/modules/zeitbefund/repository.js:497",
     "src/modules/zeitbefund/repository.js:515",
     "src/modules/zeitbefund/repository.js:517"
@@ -6857,7 +6857,7 @@
    "id": "zeitbefund.praesenzQualifizieren",
    "titre_de": "Präsenz qualifizieren (Einsatzleitung)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:365",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:366",
     "src/modules/zeitbefund/repository.js:425",
     "src/modules/zeitbefund/repository.js:453",
     "src/modules/zeitbefund/repository.js:456"
@@ -6902,8 +6902,8 @@
    "id": "zeitbefund.kastenAlleAnwesend",
    "titre_de": "Kasten: Alle anwesend",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:561",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:579",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:562",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:580",
     "src/modules/zeitbefund/repository.js:425",
     "src/modules/zeitbefund/repository.js:453"
    ],
@@ -6917,7 +6917,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:989)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:990)",
    "bouton": "Alle anwesend",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -6945,7 +6945,7 @@
    "id": "zeitbefund.ruecknahmeQualifizierung",
    "titre_de": "Qualifizierung zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:695",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:696",
     "src/modules/zeitbefund/repository.js:1253",
     "src/modules/zeitbefund/repository.js:1270",
     "src/modules/zeitbefund/repository.js:1272"
@@ -6960,7 +6960,7 @@
      "cible": "state:zeitbefunde (quellen.praesenz retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7021,9 +7021,9 @@
    "id": "zeitbefund.istSetzen",
    "titre_de": "Ist-Zeit erfassen (Speichern)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:373",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:379",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:381",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:374",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:380",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:382",
     "src/modules/zeitbefund/repository.js:484",
     "src/modules/zeitbefund/repository.js:515",
     "src/modules/zeitbefund/repository.js:517"
@@ -7068,7 +7068,7 @@
    "id": "zeitbefund.kastenNachPlan",
    "titre_de": "Kasten: Planzeiten übernehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:605",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:606",
     "src/modules/zeitbefund/repository.js:1175",
     "src/modules/zeitbefund/repository.js:1207",
     "src/modules/zeitbefund/repository.js:1215"
@@ -7083,7 +7083,7 @@
      "cible": "state:zeitbefunde (quellen.ist kanal nach_plan + bornes)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:994)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:995)",
    "bouton": "Planzeiten übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7111,7 +7111,7 @@
    "id": "zeitbefund.ruecknahmeNachPlan",
    "titre_de": "Planzeiten-Übernahme zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:690",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:691",
     "src/modules/zeitbefund/repository.js:1332",
     "src/modules/zeitbefund/repository.js:1359",
     "src/modules/zeitbefund/repository.js:1365"
@@ -7126,7 +7126,7 @@
      "cible": "state:zeitbefunde (quellen.ist retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7155,7 +7155,7 @@
    "id": "zeitbefund.durchfuehrungSetzen",
    "titre_de": "Durchführung befunden (Zeile)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:403",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:404",
     "src/modules/zeitbefund/repository.js:649",
     "src/modules/zeitbefund/repository.js:663",
     "src/modules/zeitbefund/repository.js:676"
@@ -7197,8 +7197,8 @@
    "id": "zeitbefund.kastenDurchgefuehrt",
    "titre_de": "Kasten durchgeführt",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:618",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:627",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:619",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:628",
     "src/modules/zeitbefund/repository.js:649",
     "src/modules/zeitbefund/repository.js:676"
    ],
@@ -7212,7 +7212,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:999)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:1000)",
    "bouton": "Kasten durchgeführt",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7242,8 +7242,8 @@
    "id": "zeitbefund.abwesenheitEintragen",
    "titre_de": "Abwesenheit über einen Zeitraum eintragen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:649",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:657",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:650",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:658",
     "src/modules/zeitbefund/repository.js:575",
     "src/modules/zeitbefund/repository.js:609",
     "src/modules/zeitbefund/repository.js:614",
@@ -7259,7 +7259,7 @@
      "cible": "state:zeitbefunde (un Befund de jour par jour, provenance abwesenheit)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1062)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1063)",
    "bouton": "Abwesenheit über einen Zeitraum",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7287,8 +7287,8 @@
    "id": "zeitbefund.ruecknahmeAbwesenheit",
    "titre_de": "Abwesenheit zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:699",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:703",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:700",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:704",
     "src/modules/zeitbefund/repository.js:1292",
     "src/modules/zeitbefund/repository.js:1305",
     "src/modules/zeitbefund/repository.js:1308",
@@ -7304,7 +7304,7 @@
      "cible": "state:zeitbefunde (quellen.abwesenheit retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7340,8 +7340,8 @@
    "id": "zeitbefund.korrigieren",
    "titre_de": "Korrektur eintragen (Kategorie + Text)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:423",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:434",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:424",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:435",
     "src/modules/zeitbefund/repository.js:701",
     "src/modules/zeitbefund/repository.js:732"
    ],
@@ -7351,7 +7351,7 @@
      "cible": "state:zeitbefunde (korrekturen, append-only)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1303)",
    "bouton": "Korrektur",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7386,8 +7386,8 @@
    "id": "zeitbefund.istFreigeben",
    "titre_de": "Ist-Zeit freigeben",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:392",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:394",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:393",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:395",
     "src/modules/zeitbefund/repository.js:484",
     "src/modules/zeitbefund/repository.js:515"
    ],
@@ -7401,7 +7401,7 @@
      "cible": "state:zeitbefunde (provenance ist)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1209 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
    "bouton": "Freigeben",
    "declencheur": "clic",
    "profil": "lohn",
@@ -7469,9 +7469,9 @@
    "id": "zeitbefund.abrechnungSetzen",
    "titre_de": "Stunden abrechnen (Lohn-Manager)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:464",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:466",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:1470",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:465",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:467",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:1473",
     "src/modules/zeitbefund/repository.js:834",
     "src/modules/zeitbefund/repository.js:918"
    ],
@@ -7481,7 +7481,7 @@
      "cible": "state:zeitbefunde (korrekturen : entrée art abrechnung, minutes, écart, version)"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1666)",
+   "ecran": "Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)",
    "bouton": "Stunden abrechnen / Neu abrechnen → Abrechnen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -7512,7 +7512,7 @@
    "id": "zeitbefund.abrechnungZuruecknehmen",
    "titre_de": "Abrechnung zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:488",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:489",
     "src/modules/zeitbefund/repository.js:961",
     "src/modules/zeitbefund/repository.js:981"
    ],
@@ -7522,7 +7522,7 @@
      "cible": "state:zeitbefunde (entrée marquée zurueckgenommen)"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)",
+   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1682)",
    "bouton": "Zurücknehmen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -7547,8 +7547,8 @@
    "id": "zeitbefund.korrekturGesehen",
    "titre_de": "Abweichende Abrechnung als gesehen markieren",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:497",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:505",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:498",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:506",
     "src/modules/zeitbefund/repository.js:765",
     "src/modules/zeitbefund/repository.js:781"
    ],
@@ -7558,7 +7558,7 @@
      "cible": "state:zeitbefunde (gesehen + gesehenVon[rolle])"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung › drei Blicke (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)",
+   "ecran": "Zeiterfassung › Abrechnung › drei Blicke (src/modules/zeitbefund/components/Zeiterfassung.jsx:1590)",
    "bouton": "Gesehen",
    "declencheur": "clic | événement: cloche zeitbefund_abgerechnet",
    "profil": "teamleiter",
@@ -7588,8 +7588,8 @@
    "id": "zeitbefund.abrechnungNachtragen",
    "titre_de": "Nachtrag nach Monatsabschluss eintragen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:453",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:455",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:454",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:456",
     "src/modules/zeitbefund/repository.js:1029",
     "src/modules/zeitbefund/repository.js:1125"
    ],
@@ -7599,7 +7599,7 @@
      "cible": "state:zeitbefunde (entrée abrechnung avec nachtrag {grund, von, ts, monat})"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)",
+   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1673)",
    "bouton": "Nachtrag → Nachtrag eintragen",
    "declencheur": "clic",
    "profil": "chefin",
@@ -7627,7 +7627,7 @@
      "cible": "ist_person_zuordnen (state:ist : maId + marque zugeordnet, event_log ist_person_zugeordnet)"
     }
    ],
-   "ecran": "Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:834)",
+   "ecran": "Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:835)",
    "bouton": "Zuordnen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -9127,7 +9127,7 @@
    "ecrit": [
     {
      "art": "kv",
-     "cible": "file:<id> → null + state:fileindex (dateiEntfernen, src/lib/files.js:195)"
+     "cible": "file:<id> → null + state:fileindex (dateiEntfernen, src/lib/files.js:196)"
     },
     {
      "art": "kv",
@@ -10616,9 +10616,9 @@
    "id": "arbeitsunfall.unfallMelden",
    "titre_de": "Arbeitsunfall melden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:48",
+    "src/modules/arbeitsunfall/repository.js:49",
     "src/modules/arbeitsunfall/repository.js:22",
-    "src/modules/arbeitsunfall/repository.js:61",
+    "src/modules/arbeitsunfall/repository.js:62",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:66",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:126",
     "src/modules/arbeitsunfall/foto.js:26"
@@ -10646,13 +10646,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "ou": "src/modules/arbeitsunfall/repository.js:54",
      "quoi": "arbeitsunfall → dispo:verwaltung (logic.js:66) et dispo:einsatzleiter (logic.js:68) ; + qm/fuhrpark sous zwilling:q5_t7_1213",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/arbeitsunfall/repository.js:55",
+     "ou": "src/modules/arbeitsunfall/repository.js:56",
      "quoi": "arbeitsunfall_gemeldet",
      "devrait": false
     }
@@ -10664,9 +10664,9 @@
    "id": "arbeitsunfall.unfallNachholen",
    "titre_de": "Wartende Unfallmeldungen nachsenden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:70",
-    "src/modules/arbeitsunfall/repository.js:85",
+    "src/modules/arbeitsunfall/repository.js:71",
     "src/modules/arbeitsunfall/repository.js:86",
+    "src/modules/arbeitsunfall/repository.js:87",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47"
    ],
    "ecrit": [
@@ -10687,7 +10687,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "ou": "src/modules/arbeitsunfall/repository.js:54",
      "quoi": "dieselben Glocken wie bei der Meldung",
      "devrait": false
     }
@@ -10699,7 +10699,7 @@
    "id": "arbeitsunfall.krankVerknuepfen",
    "titre_de": "Krankmeldung mit Unfallmeldung verknüpfen",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:76",
+    "src/modules/arbeitsunfall/repository.js:77",
     "src/modules/ma-einreichen/MaC2Antrag.jsx:90"
    ],
    "ecrit": [
@@ -10723,7 +10723,7 @@
    "id": "arbeitsunfall.verbandbuchBearbeiten",
    "titre_de": "Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige)",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:80",
+    "src/modules/arbeitsunfall/repository.js:81",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:59",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:62",
@@ -12022,7 +12022,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:757)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:776)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -12091,7 +12091,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:675) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:320)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:686) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:320)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -12668,7 +12668,7 @@
    "id": "assistent.befehlAblehnen",
    "titre_de": "Auftrag ablehnen (Nein)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:545",
+    "src/modules/assistent/components/AssistentFrage.jsx:556",
     "src/modules/assistent/handeln.js:203"
    ],
    "ecrit": [
@@ -12717,8 +12717,8 @@
    "id": "assistent.auftragAusfuehren",
    "titre_de": "Auftrag nach Ja ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:538",
-    "src/modules/assistent/components/AssistentFrage.jsx:540",
+    "src/modules/assistent/components/AssistentFrage.jsx:549",
+    "src/modules/assistent/components/AssistentFrage.jsx:551",
     "src/modules/assistent/handeln.js:281",
     "src/lib/assistent/auftragLauf.js:219"
    ],
@@ -12809,7 +12809,7 @@
    "id": "assistent.auftragZuruecknehmen",
    "titre_de": "Ausgeführten Auftrag rückgängig machen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:550",
+    "src/modules/assistent/components/AssistentFrage.jsx:561",
     "src/modules/assistent/vollHandelnTueren.js:85",
     "src/lib/assistent/auftragLauf.js:323"
    ],
@@ -12838,7 +12838,7 @@
    "appels": [
     "src/modules/assistent/vollHandelnTueren.js:77",
     "src/modules/assistent/vollHandelnTueren.js:94",
-    "src/modules/assistent/components/AssistentFrage.jsx:680"
+    "src/modules/assistent/components/AssistentFrage.jsx:699"
    ],
    "ecrit": [
     {
@@ -12873,7 +12873,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:671",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:682",
      "quoi": "meldung du relais (porte sende)",
      "devrait": false
     },
@@ -12889,8 +12889,8 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:671",
-    "src/modules/assistent/components/AssistentFrage.jsx:675",
+    "src/modules/assistent/components/AssistentFrage.jsx:682",
+    "src/modules/assistent/components/AssistentFrage.jsx:686",
     "src/modules/smart/relaisRepository.js:42"
    ],
    "ecrit": [
@@ -12946,7 +12946,7 @@
    "id": "assistent.gesteAusfuehren",
    "titre_de": "Vorgeschlagene Geste ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:684",
+    "src/modules/assistent/components/AssistentFrage.jsx:703",
     "src/lib/assistent/geste.js:74",
     "src/lib/assistent/geste.js:84"
    ],
@@ -12985,8 +12985,8 @@
    "id": "assistent.auftragAnnehmen",
    "titre_de": "Auftrag aus der Liste annehmen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:699",
-    "src/modules/assistent/components/AssistentFrage.jsx:704"
+    "src/modules/assistent/components/AssistentFrage.jsx:718",
+    "src/modules/assistent/components/AssistentFrage.jsx:723"
    ],
    "ecrit": [
     {
@@ -13027,7 +13027,7 @@
    "id": "assistent.auftragVerwerfen",
    "titre_de": "Auftrag aus der Liste verwerfen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:713"
+    "src/modules/assistent/components/AssistentFrage.jsx:732"
    ],
    "ecrit": [
     {
@@ -13066,8 +13066,8 @@
    "id": "assistent.dauerauftragAnlegen",
    "titre_de": "Dauerauftrag anlegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:582",
-    "src/modules/assistent/components/AssistentFrage.jsx:584"
+    "src/modules/assistent/components/AssistentFrage.jsx:593",
+    "src/modules/assistent/components/AssistentFrage.jsx:595"
    ],
    "ecrit": [
     {
@@ -13103,7 +13103,7 @@
    "id": "assistent.dauerauftragStand",
    "titre_de": "Dauerauftrag pausieren, fortsetzen oder beenden",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:592"
+    "src/modules/assistent/components/AssistentFrage.jsx:603"
    ],
    "ecrit": [
     {
@@ -13139,9 +13139,9 @@
    "id": "assistent.dauerauftragGetan",
    "titre_de": "Dauerauftrag-Termin als erledigt buchen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:532",
+    "src/modules/assistent/components/AssistentFrage.jsx:543",
     "src/modules/assistent/components/AssistentFrage.jsx:507",
-    "src/modules/assistent/components/AssistentFrage.jsx:542"
+    "src/modules/assistent/components/AssistentFrage.jsx:553"
    ],
    "ecrit": [
     {
@@ -13266,8 +13266,8 @@
    "id": "assistent.rueckmeldungGeben",
    "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:718",
-    "src/modules/assistent/components/AssistentFrage.jsx:727",
+    "src/modules/assistent/components/AssistentFrage.jsx:737",
+    "src/modules/assistent/components/AssistentFrage.jsx:746",
     "src/modules/assistent/lernenRepository.js:29",
     "src/modules/assistent/lernenRepository.js:68"
    ],
@@ -13310,7 +13310,7 @@
    "id": "assistent.lernenZuruecksetzen",
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:730",
+    "src/modules/assistent/components/AssistentFrage.jsx:749",
     "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
@@ -20086,7 +20086,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "weiter_extern": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1373) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "schritte": [
@@ -21073,7 +21073,7 @@
    "kette": "rien ne le démarre côté statistiker : aucune cloche ne revient au proposant quand la décision avance ou est mesurée",
    "schutz": [
     {
-     "ou": "src/lib/befehle.metier.js:339",
+     "ou": "src/lib/befehle.metier.js:341",
      "plafond": "Wirkung jamais posée par statut",
      "quoi": "entscheidungUmsetzen refuse Wirkung bestätigt / Ohne Wirkung"
     },
@@ -21234,7 +21234,7 @@
    "domaene": "geld",
    "weiter": [],
    "weiter_extern": [
-    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:397) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
+    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:398) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
    ],
    "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
    "trous": [
@@ -21250,7 +21250,7 @@
     "ou": "src/modules/statistik/components/KostenInventar.jsx:90"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/logic.js:318 (kostenInventar : gemischt / eigeneRegel signalent qu'un réglage ne correspond pas à ce que le moteur fait)",
+    "heute": "src/modules/statistik/logic.js:319 (kostenInventar : gemischt / eigeneRegel signalent qu'un réglage ne correspond pas à ce que le moteur fait)",
     "brancher": "signaler une catégorie dont eigeneRegel = anzahl (le réglage ne touche plus aucune position)"
    },
    "schritte": [
@@ -21266,7 +21266,7 @@
      ],
      "regel": {
       "akteur": "Regler",
-      "daten": "kostenInventar src/modules/statistik/logic.js:318 (wirkung effective, gemischt, eigeneRegel, summe)",
+      "daten": "kostenInventar src/modules/statistik/logic.js:319 (wirkung effective, gemischt, eigeneRegel, summe)",
       "schwelle": "jamais seul : un réglage de catégorie déplace tous ses euros ; proposer seulement quand toutes les positions effectives divergent du réglage",
       "sichtbar": "Verlauf kostenmodell_gesetzt src/modules/statistik/repository.js:223",
       "zurueck": "kostenmodellZuruecksetzen src/modules/statistik/repository.js:238"
@@ -21279,7 +21279,7 @@
       "5": "apprendre de la répartition manuelle répétée d'une catégorie"
      },
      "ausfuehrung": {
-      "1": "src/modules/statistik/logic.js:356 (gemischt rendu au Kosten-Inventar, indépendant du réglage)",
+      "1": "src/modules/statistik/logic.js:357 (gemischt rendu au Kosten-Inventar, indépendant du réglage)",
       "2": "Regler ohne Wirkung — aucune proposition",
       "3": "src/modules/statistik/components/KostenInventar.jsx:90 (clic humain après confirmation)",
       "4": "Regler ohne Wirkung — plafond serveur geld 3 et aucun lecteur client",
@@ -22076,7 +22076,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "bouton Aktivieren / invitation push",
-    "ou": "src/modules/notifications/components/PushOptIn.jsx:42"
+    "ou": "src/modules/notifications/components/PushOptIn.jsx:43"
    },
    "erkennung": {
     "heute": "src/modules/notifications/components/PushEinladung.jsx:65 (einladungEntscheid)",
@@ -22151,7 +22151,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/modules/notifications/components/PushOptIn.jsx:64",
+      "1": "src/modules/notifications/components/PushOptIn.jsx:65",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -22178,7 +22178,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/modules/notifications/components/PushOptIn.jsx:137",
+      "1": "src/modules/notifications/components/PushOptIn.jsx:143",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -22205,7 +22205,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/modules/notifications/components/PushOptIn.jsx:53",
+      "1": "src/modules/notifications/components/PushOptIn.jsx:54",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -23906,7 +23906,7 @@
     {
      "geste": "zeitbefund.praesenzQualifizieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1235)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1236)",
      "teile": [
       [
        "zeitbefund.kastenAlleAnwesend"
@@ -23915,7 +23915,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:447), Durchführung",
+      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:448), Durchführung",
       "schwelle": "absence signalée couverte par un Antrag genehmigt → abwesend avec le type de l'Antrag comme motif ; Meldung anwesend du Sakra → confirmer ; sinon laisser à l'humain",
       "sichtbar": "Verlauf zeitbefund_qualifiziert src/modules/zeitbefund/repository.js:461 ; retrait de la cloche qualifiziertGlocke.js:45",
       "zurueck": "qualifizierungZuruecknehmen src/modules/zeitbefund/repository.js:1253"
@@ -23938,7 +23938,7 @@
     {
      "geste": "zeitbefund.ruecknahmeQualifizierung",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -24035,7 +24035,7 @@
     {
      "geste": "zeitbefund.istSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1185)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1186)",
      "teile": [
       [
        "zeitbefund.kastenNachPlan"
@@ -24067,7 +24067,7 @@
     {
      "geste": "zeitbefund.ruecknahmeNachPlan",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -24105,7 +24105,7 @@
    },
    "erkennung": {
     "heute": null,
-    "brancher": "cron fin de Schicht + J+1 : cases sans Ist avec plan (kastenNachPlanAuftrag src/modules/zeitbefund/zeiterfassung.js:436)"
+    "brancher": "cron fin de Schicht + J+1 : cases sans Ist avec plan (kastenNachPlanAuftrag src/modules/zeitbefund/zeiterfassung.js:437)"
    },
    "signal_aus": [
     {
@@ -24170,7 +24170,7 @@
     {
      "geste": "zeitbefund.durchfuehrungSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1282)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1283)",
      "teile": [
       [
        "zeitbefund.kastenDurchgefuehrt"
@@ -24179,7 +24179,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "présence anwesend et Ist (src/modules/zeitbefund/leser.js:154, :164), Bestätigung (src/modules/zeitbefund/istDurchfuehrung.js:25)",
+      "daten": "présence anwesend et Ist (src/modules/zeitbefund/leser.js:155, :164), Bestätigung (src/modules/zeitbefund/istDurchfuehrung.js:25)",
       "schwelle": "anwesend + Ist dans la tolérance + Schicht bestaetigt → durchgefuehrt ; jamais un jour futur (src/modules/zeitbefund/logic.js:448)",
       "sichtbar": "Verlauf zeitbefund_durchfuehrung src/modules/zeitbefund/repository.js:684 et cloche MA de durchfuehrungRepository",
       "zurueck": "fehlt (la Durchführung n'a pas de retour dans Z1, Zeiterfassung.jsx:670)"
@@ -24255,11 +24255,11 @@
     {
      "geste": "zeitbefund.abwesenheitEintragen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1062)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1063)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:728), Anträge existants (src/modules/zeitbefund/repository.js:613)",
+      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:729), Anträge existants (src/modules/zeitbefund/repository.js:613)",
       "schwelle": "MA identifié, période lisible, aucun chevauchement → krank genehmigt ; Urlaub → eingereicht si le profil n'a pas urlaubkonto (repository.js:1510)",
       "sichtbar": "Verlauf zeitbefund_abwesenheit src/modules/zeitbefund/repository.js:632 et abwesenheitWirkung (Zeiterfassung.jsx:656)",
       "zurueck": "abwesenheitZuruecknehmen src/modules/zeitbefund/repository.js:1292"
@@ -24282,7 +24282,7 @@
     {
      "geste": "zeitbefund.ruecknahmeAbwesenheit",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -24317,7 +24317,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "appel ou Krankmeldung d'un MA reçue au bureau",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:631"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:632"
    },
    "erkennung": {
     "heute": null,
@@ -24370,7 +24370,7 @@
     {
      "geste": "zeitbefund.korrigieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1303)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -24402,7 +24402,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "écart à expliquer sur une case",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:423"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:424"
    },
    "erkennung": {
     "heute": null,
@@ -24447,7 +24447,7 @@
     {
      "geste": "zeitbefund.istFreigeben",
      "profil": "lohn",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1209)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -24497,13 +24497,13 @@
     "D4.zeitbefund.lohnAbrechnung"
    ],
    "weiter_extern": [
-    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:674)",
+    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:675)",
     "Bestätigung et Durchführung rattrapées (bestaetigung/istzeitTor.js, durchfuehrung/repository.js)"
    ],
    "ereignis": {
     "art": "db",
     "quoi": "state:ist case avec heures, st ≠ ok",
-    "ou": "src/modules/zeitbefund/zeiterfassung.js:674"
+    "ou": "src/modules/zeitbefund/zeiterfassung.js:675"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:119",
@@ -24561,13 +24561,13 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungSetzen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1657)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1660)"
     },
     {
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungZuruecknehmen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1682)"
     }
    ],
    "weiter": [
@@ -24650,12 +24650,12 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.korrekturGesehen",
      "profil": "teamleiter",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1590)"
     }
    ],
    "weiter": [],
    "weiter_extern": [
-    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:780), non bloquante"
+    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:781), non bloquante"
    ],
    "ereignis": {
     "art": "signal",
@@ -24704,7 +24704,7 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungNachtragen",
      "profil": "chefin",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1673)"
     }
    ],
    "weiter": [
@@ -24716,7 +24716,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "erreur découverte après la clôture du mois",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:453"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:454"
    },
    "erkennung": {
     "heute": null,
@@ -24763,7 +24763,7 @@
     {
      "geste": "zeitbefund.stundenZuordnen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:834)",
+     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:835)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -28513,13 +28513,13 @@
     {
      "art": "glocke",
      "typ": "arbeitsunfall (verwaltung, einsatzleiter)",
-     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "ou": "src/modules/arbeitsunfall/repository.js:54",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "arbeitsunfall_gemeldet",
-     "ou": "src/modules/arbeitsunfall/repository.js:55",
+     "ou": "src/modules/arbeitsunfall/repository.js:56",
      "soll": false
     }
    ],
@@ -28578,7 +28578,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:74)",
+      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:75)",
       "schwelle": "une seule déclaration des 3 derniers jours",
       "sichtbar": "case pré-cochée sur la Krankmeldung",
       "zurueck": "fehlt (pas de déliaison)"
@@ -28607,7 +28607,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "cloche arbeitsunfall à dispo:verwaltung ; échéance BG jour+3",
-    "ou": "src/modules/arbeitsunfall/logic.js:66"
+    "ou": "src/modules/arbeitsunfall/logic.js:68"
    },
    "erkennung": {
     "heute": "supabase/migrations/20261213200200_n3_bg_frist.sql:87 (cron n3-bg-frist 06:17, n3_bg_frist_ticken)",
@@ -30402,10 +30402,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:675"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:686"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:675 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:686 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -30441,7 +30441,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:675",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:686",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -30450,7 +30450,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:675 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:686 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -30728,7 +30728,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:79",
       "2": "src/lib/assistent/wissen/vollHandeln.js:159",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:538",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:549",
       "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:152)",
       "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
      }
@@ -30755,7 +30755,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftragKarte.jsx:121",
       "2": "src/modules/assistent/components/AuftragKarte.jsx:123",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:550",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:561",
       "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
       "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
      }
@@ -30932,7 +30932,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/zustaendig.js:95",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:323",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:671",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:682",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucune lecture des réponses pour régler le relais"
      }
@@ -30945,17 +30945,17 @@
    "ereignis": {
     "art": "signal",
     "quoi": "refus de droit dans une réponse de Josan",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:654"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:665"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:652 (relaisFuer au rendu de la réponse)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:663 (relaisFuer au rendu de la réponse)",
     "brancher": null
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "meldung relais (porte sende)",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:671",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:682",
      "soll": false
     },
     {
@@ -31011,7 +31011,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AssistentFrage.jsx:332",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:335",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:684",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:703",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucun apprentissage des gestes"
      }
@@ -31089,7 +31089,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:65",
       "2": "src/modules/assistent/components/AuftraegeListe.jsx:98",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:699",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:718",
       "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31154,7 +31154,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:108",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:128",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:584",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:595",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
      }
@@ -31164,7 +31164,7 @@
      "profil": "einsatzleiter",
      "ecran": "Josan › Heute → fil",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:532 (dauerGetan appelé après le oui l.532 ou le non l.535)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:543 (dauerGetan appelé après le oui l.532 ou le non l.535)",
      "stufen": {
       "1": "« fällig seit » dans Heute",
       "2": "« Jetzt vorbereiten »",
@@ -31175,7 +31175,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:98",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:101",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:780",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:799",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31341,7 +31341,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/RueckmeldungLeiste.jsx:52",
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:718",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:737",
       "4": "Regler ohne Wirkung — aucun avis implicite",
       "5": "src/modules/assistent/lernenRepository.js:89"
      }
@@ -31366,9 +31366,9 @@
       "5": "Oublier les refus anciens"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:946",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:951",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:730",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:965",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:970",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:749",
       "4": "Regler ohne Wirkung — aucune remise automatique",
       "5": "Regler ohne Wirkung — aucun oubli dans le temps"
      }
@@ -31379,10 +31379,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "réponse affichée sous une question",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:888"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:907"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:888 (zeigtRueckmeldung)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:907 (zeigtRueckmeldung)",
     "brancher": null
    },
    "signal_aus": [
@@ -35675,7 +35675,7 @@
     "src/modules/arbeitsunfall/warteschlange.js:48",
     "src/modules/arbeitsunfall/warteschlange.js:58",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:98",
-    "src/modules/arbeitsunfall/repository.js:72"
+    "src/modules/arbeitsunfall/repository.js:73"
    ],
    "raison": "brouillon local hors ligne (localStorage, clé par uid) : mise en file, retrait après envoi, marque d'erreur, « Verwerfen » par le MA",
    "lot": "antraege"
@@ -35753,7 +35753,7 @@
   {
    "id": "assistent.verlaufMerken",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:519"
+    "src/modules/assistent/components/AssistentFrage.jsx:530"
    ],
    "raison": "Historique des questions sur l'appareil (gedaechtnis.js ; sur le compte sous josan.gedaechtnis) : mémoire d'affichage, pas un geste métier.",
    "lot": "assistent"
@@ -35761,7 +35761,7 @@
   {
    "id": "assistent.favoritUmschalten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:733"
+    "src/modules/assistent/components/AssistentFrage.jsx:752"
    ],
    "raison": "Favori d'une question (étoile), préférence de l'appareil.",
    "lot": "assistent"
@@ -35769,7 +35769,7 @@
   {
    "id": "assistent.verlaufLeeren",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:812"
+    "src/modules/assistent/components/AssistentFrage.jsx:831"
    ],
    "raison": "Effacer l'historique de l'appareil : préférence locale.",
    "lot": "assistent"
@@ -35777,7 +35777,7 @@
   {
    "id": "assistent.diktatErlauben",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:644",
+    "src/modules/assistent/components/AssistentFrage.jsx:655",
     "src/modules/assistent/stimme.js:47"
    ],
    "raison": "Accord du micro stocké en localStorage (josan:assistent:stimme) : préférence de l'appareil.",
@@ -35786,7 +35786,7 @@
   {
    "id": "assistent.planSatzAblegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:879"
+    "src/modules/assistent/components/AssistentFrage.jsx:898"
    ],
    "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:24) ; rien n'est écrit au plan.",
    "lot": "assistent"
@@ -36882,7 +36882,7 @@
    "lot": "zeitbefund"
   },
   {
-   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:498",
+   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:499",
    "quoi": "« Gesehen » n'existe que pour un décompte ; une correction ordinaire (korrigieren) attend un gesehen qu'aucun bouton ne pose.",
    "lot": "zeitbefund"
   },
@@ -37394,12 +37394,12 @@
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:76",
+   "ort": "src/modules/arbeitsunfall/repository.js:77",
    "raison": "krankVerknuepfen → rpc() helper : écriture RPC non détectée par le grep (appel via rpc(name, args))",
    "lot": "antraege"
   },
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:80",
+   "ort": "src/modules/arbeitsunfall/repository.js:81",
    "raison": "bearbeiten → RPC verbandbuch_bearbeiten : écriture non détectée",
    "lot": "antraege"
   },
@@ -50229,7 +50229,7 @@
    "lot": "statistikA"
   },
   {
-   "ou": "src/lib/befehle.metier.js:339",
+   "ou": "src/lib/befehle.metier.js:341",
    "plafond": "Wirkung mesurée, jamais posée",
    "quoi": "entscheidungUmsetzen",
    "lot": "statistikA"
