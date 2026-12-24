@@ -5,7 +5,19 @@
 export const VERBUNDEN_HOTE = Object.freeze({
  "src/legacy/App.jsx": [
   [
-   "VerbundenEins from \"../modules/smart/components/VerbundenEins.jsx\"; import { verbundenHostSetzen } from \"../modules/smart/verbundenHost.js\"; import { zwillingEinsAn } from \"../modules/planspielFassung/josan/schalter.js\"; import WarumZahl from \"../modules/smart/components/WarumZahl.jsx\"; import { herkunftUnterkunftFaelle } from \"../lib/smart/herkunftZahlen.js\"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from \"../modules/smart/auditProbeMenue.js\"; const AuditProbeSchirm=faul(()=>import(\"../modules/smart/components/AuditProbeSchirm.jsx\")); import ",
+   "import VerbundenKnopf from \"../modules/smart/components/VerbundenKnopf.jsx\"; ",
+   ""
+  ],
+  [
+   "<VerbundenKnopf objekt={{art:\"artikel\",id:a.id,name:a.name}} welt={{materialVerlauf:planVerlauf}}/>",
+   ""
+  ],
+  [
+   "VerbundenEins from \"../modules/smart/components/VerbundenEins.jsx\"; import { verbundenHostSetzen } from \"../modules/smart/verbundenHost.js\"; ",
+   ""
+  ],
+  [
+   "import { zwillingEinsAn } from \"../modules/planspielFassung/josan/schalter.js\"; import WarumZahl from \"../modules/smart/components/WarumZahl.jsx\"; import { herkunftUnterkunftFaelle } from \"../lib/smart/herkunftZahlen.js\"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from \"../modules/smart/auditProbeMenue.js\"; const AuditProbeSchirm=faul(()=>import(\"../modules/smart/components/AuditProbeSchirm.jsx\")); import ",
    ""
   ],
   [

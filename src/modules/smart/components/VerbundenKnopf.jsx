@@ -25,6 +25,9 @@ import VerbundenPanel from "./VerbundenPanel.jsx";
 import { verbundenAlleAn } from "../verbundenSchalter.js";
 import VerbundenEins from "./VerbundenEins.jsx"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // S4-VERBUNDEN 23.12 : josan:zwilling_eins_1223 (AUS : le volet d'hier)
 
+/** 24.12. : ces objets n'existent que dans le volet neuf ; sans sa clé, l'écran est celui d'hier. */
+const NUR_EINS = Object.freeze(["haus", "fahrt", "projekt", "artikel"]);
+
 /** Le volet ouvert : calculé seulement quand il est monté (règle ②). */
 function OffenerVolet({ objekt, welt, profil, onGehZu }) {
   // L'hôte passe souvent un objet écrit en ligne : on le compare par sa
@@ -38,17 +41,18 @@ function OffenerVolet({ objekt, welt, profil, onGehZu }) {
 
 /**
  *  @param objekt  l'objet tel que `verbundenFuer` le lit (`{ art, … }`).
- *  @param welt    le monde que l'écran hôte a lu (clés absentes = non lues).
+ *  @param welt    le monde que l'écran hôte a lu (clés absentes = non lues) ; une fonction ne se calcule qu'à l'ouverture.
  *  @param profil  le profil du compte (droits de la file).
  *  @param an      l'interrupteur ; par défaut lu dans `read_from`.
  *  @param offenAnfang ouvert au premier rendu (bancs, liens directs).
  */
 export default function VerbundenKnopf({
-  objekt, welt = null, profil = "", onGehZu = null, an = undefined, offenAnfang = false,
+  objekt, welt: weltRoh = null, profil = "", onGehZu = null, an = undefined, offenAnfang = false,
 }) {
   const [offen, setOffen] = useState(!!offenAnfang);
+  const welt = useMemo(() => (typeof weltRoh === "function" ? (offen ? weltRoh() : null) : weltRoh), [weltRoh, offen]);
   const eingeschaltet = an === undefined ? verbundenAlleAn() : !!an;
-  if (!eingeschaltet || !objekt || !objekt.art) return null;
+  if (!eingeschaltet || !objekt || !objekt.art || (NUR_EINS.includes(objekt.art) && !zwillingEinsAn())) return null;
   return (
     <div className={offen && zwillingEinsAn() ? "vbe-leiste" : "vb-leiste"} data-anker="verbunden" data-objekt={objekt.art}>
       <button type="button" className="btn-ghost sm" data-anker="verbunden-oeffnen"

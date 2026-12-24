@@ -59,8 +59,8 @@ export const ALLE_EIN = Object.freeze(Object.fromEntries(SMART_SCHALTER_ALLE.map
 /** Les cinq profils dont la Lage doit porter le score du Radar (V5 §3 l. 7). */
 export const RADAR_PROFILE = Object.freeze(["chefin", "teamleiter", "qm", "lnb", "projektmanager"]);
 
-/** Les huit objets de Verbunden (`lib/smart/verbunden.js`). */
-export const VERBUNDEN_OBJEKTE = Object.freeze(["person", "baustelle", "schicht", "ln", "fahrzeug", "monat", "dossier", "dokument"]);
+/** Les objets de Verbunden : les huit de `lib/smart/verbunden.js`, et les quatre du 24.12. (`verbundenEins.js`). */
+export const VERBUNDEN_OBJEKTE = Object.freeze(["person", "baustelle", "schicht", "ln", "fahrzeug", "monat", "dossier", "dokument", "haus", "fahrt", "projekt", "artikel"]);
 
 /** Les racines de code de chaque dimension, pour le graphe des liens. */
 export const DIMENSION_WURZELN = Object.freeze({
@@ -188,6 +188,7 @@ export function messeVerbunden() {
     const t = fs.readFileSync(f, "utf8");
     for (const m of t.matchAll(/verbundenFuer\(\s*\{\s*art\s*:\s*["']([a-z]+)["']/g)) montiert.add(m[1]);
     // CH5 (smart-f4) : le bouton commun du volet, monté par l'écran hôte de l'objet.
+    for (const m of t.matchAll(/Objekt = \(f\) => \(\{ art: "([a-z]+)"/g)) if (t.includes("<VerbundenKnopf ")) montiert.add(m[1]);   // la Fahrt : deux cartes, un seul objet
     for (const m of t.matchAll(/<VerbundenKnopf\s+objekt=\{\{\s*art\s*:\s*["']([a-z]+)["']/g)) montiert.add(m[1]);
   }
   const objekte = VERBUNDEN_OBJEKTE.filter((o) => montiert.has(o));
@@ -262,7 +263,7 @@ export function zahlen(m) {
 }
 
 export const ZIELE = Object.freeze({
-  schalen: 2, lageVoll: 16, radarInLage: 5, verbunden: 8,
+  schalen: 2, lageVoll: 16, radarInLage: 5, verbunden: 12,
   dimensionenVerknuepft: 7, bandDimensionen: 7, maPastille: 1, maPastilleMontiert: 1,
 });
 
