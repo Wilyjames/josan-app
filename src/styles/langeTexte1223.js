@@ -20,6 +20,12 @@ export const LANGE_TEXTE_1223_CSS = `
 .shell :where(.content,.modal) .drow.taa-row>.w150.dchip{flex:0 0 auto;width:auto}
 .shell :where(.content,.modal) .drow.taa-row>.w150.dchip>.wchip{width:auto}
 .shell :where(.content,.modal) .vlf-e-m>.kf-chip{column-gap:.3125rem}
+/* 24.12., Telefon (MA-TELEFON) : Verlauf in der Schrift des Hauses, wer es war als Text statt als grauer Kasten */
+@media (max-width:640px){.shell .content .vlf-liste .vlf-e :is(.vlf-zeit,.vlf-wer-m,.vlf-wandel){font-family:var(--jf)}.shell .content .vlf-liste .vlf-e-m>.kf-chip.kf-chip.kf-chip{display:block;min-height:0;padding:0;border:0;border-radius:0;background:none;text-align:start}.shell .content .vlf-liste .vlf-e-m .vlf-wer-m{display:block;margin-left:0;font-size:var(--fs-sm)}}
+/* Zeile mit « Öffnen » : der Text links, der Knopf immer rechts, nie mal so, mal so */
+@media (max-width:640px){.shell .content .koo-warnzeile{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--sp-3)}.shell .content .koo-warnzeile>span:first-child{flex:1 1 auto;min-width:0}.shell .content .koo-warnzeile>.grow{display:none}.shell .content .koo-warnzeile>.btn-ghost{flex:none;margin:0}}
+/* « Warum? » unter den Zahlen : gleiche Fläche und gleicher Rand wie die Zahl daneben */
+@media (max-width:640px){.shell .ko-schirm .hk-zeile{padding:var(--sp-1) var(--sp-3);background:var(--flaeche)}}
 .shell :where(.content,.modal) .rf-komm-wa .wax-list>.wax-row{flex:0 0 auto}
 .shell :where(.content,.modal) .rf-komm-wa .wax-tag{white-space:nowrap;flex:0 0 auto}
 /* longs noms : la colonne du nom d'abord, les pastilles sur plusieurs lignes sans coins ovales */

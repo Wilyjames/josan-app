@@ -27,7 +27,7 @@ export const ZVH_RUHIG_CSS = `
 .zvh-ruhig-t .zvh-ueber{white-space:nowrap}
 .zvh-ruhig-t b{font-size:var(--fs-lg);font-weight:650;overflow-wrap:anywhere}
 .zvh-ruhig-t span.zvh-sub{font-size:var(--fs-md)}
-.zvh-warum-zeile{margin-left:10px;vertical-align:baseline}.zvh-warum-zeile>summary{min-height:0!important;padding:0!important}.zvh-warum-zeile[open]{display:block;margin-left:0}
+.zvh-warum-zeile{margin-left:.35em;vertical-align:baseline}.zvh-warum-zeile>summary{min-height:0!important;padding:0!important}.zvh-warum-zeile[open]{display:block;margin-left:0}@media(max-width:640px){.zvh-grund>.zvh-warum.zvh-warum-zeile{display:block;width:max-content;margin:.25rem 0 0}.zvh-grund>.zvh-warum.zvh-warum-zeile[open]{width:auto}}
 .zvh-kopf>.zvh-k{max-width:100%}@media(max-width:640px){.zvh-kopf>.zvh-k{white-space:normal;text-align:center;line-height:1.3;padding:10px 14px}}
 .zvh-z[data-ton=info]{border-left-color:var(--st-info)}.zvh-z[data-ton=ok]{border-left-color:var(--st-ok)}.zvh-z[data-ton=ok] .zvh-grund{color:var(--st-ok)}
 `;
