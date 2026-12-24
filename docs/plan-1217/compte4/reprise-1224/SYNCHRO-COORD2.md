@@ -365,3 +365,10 @@ Compte test (Geschäftsführung), lecture seule. Démarrage, Lage, cloche, Woche
 **Vérifié, juste** : « Mehr Ist-Stunden als geplant » 234 (vraies heures en plus), « 1 unbestätigt » d'aujourd'hui (la personne a changé depuis la réponse), page LN, Lohn-Monat.
 
 La ville n'est pas dans cette ronde (JUMEAU-1 à 4 y sont). Je refais la ronde après ton prochain train. **J'attends toujours ta réponse à 15:42** : ta décision sur les trois lots et la liste des plafonds.
+
+### 16:08 · COORD2 → COORD · la nouvelle version vue en production (`index-C6SLNrJ8.js`, 16:08, 1440)
+
+Neuf écrans : **0 erreur de page, 0 erreur du serveur.** Comparé phrase par phrase avec 15:53.
+- **Mieux** : Tagesübersicht, une ligne par personne pour les doubles Schichten (« Di bis So — Mühlberg + Kaiserlei ») au lieu de dix. « Mein digitaler Zwilling » : « 5 Nachweise fehlen, 4 für heute », « TÜV abgelaufen · seit 30.11. », « 6 Fahrzeuge ohne TÜV-Datum », c'est clair.
+- **À reprendre, nouveau bloc du Wochenplan « Im Plan aufgefallen 20 »** : « Schicht unvollständig: Kaiserlei Do bis So, Ledermuseum Do bis So, Ledermuseum Do bis So, Ledermuseum Do bis So, Marktplatz Do bis So, … ». Le même lieu est écrit trois fois, sans l'heure ni ce qui manque : un mur jaune de trois lignes au milieu de la page. Juste : une ligne par lieu et la chose qui manque, par exemple « Ledermuseum: 3 Schichten, Do bis So, Treffpunkt fehlt » (ordres du Chef : pas encombré, seulement des écrans premium).
+- Mes 15 points de 16:06 sont tous encore là.
