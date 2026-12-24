@@ -30,6 +30,9 @@ export const NICHT_GELADEN = "nicht gelesen: der Wochenplan ist in dieser Sitzun
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
 export const datumText = (iso) => { const [j, m, t] = String(iso).split("-"); return `${t}.${m}.${j}`; };
+const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+/** « Do 24.12. » : le jour de la semaine et la date courte (carte au téléphone, jugement MA-TELEFON 24.12.). */
+export const tagKurz = (iso) => { const [j, m, t] = String(iso).split("-").map(Number); const d = new Date(Date.UTC(j, m - 1, t)); return Number.isNaN(d.getTime()) ? String(iso) : `${WT[d.getUTCDay()]} ${String(t).padStart(2, "0")}.${String(m).padStart(2, "0")}.`; };
 const montag = (iso) => isoWoche(iso).montag;
 const haeufigste = (m) => [...m].sort((a, b) => b[1].n - a[1].n || (a[0] < b[0] ? -1 : 1))[0];
 
@@ -134,7 +137,7 @@ export function terminEcht(stand, { heute, tage = TERMIN_TAGE, posten = null, na
   const ok = new Set(t.tage.filter((x) => x.moeglich).map((x) => x.datum));
   const folge = (iso) => { for (let i = 0; i < n; i += 1) if (!ok.has(plusTage(iso, i))) return false; return true; };
   const fz = fahrzeugJeTag(mittel, stand, [...ok].sort().map((iso) => ({ iso, e: je.get(iso) })), { pruefer, personen, rechnen });
-  const zeilen = t.tage.map((x) => ({ tag: x.datum, datum: datumText(x.datum), team: x.moeglich, ab: folge(x.datum), besetzbar: x.besetzbar,
+  const zeilen = t.tage.map((x) => ({ tag: x.datum, datum: datumText(x.datum), kurz: tagKurz(x.datum), team: x.moeglich, ab: folge(x.datum), besetzbar: x.besetzbar,
     ...(fz && fz.has(x.datum) ? { fahrzeug: fz.get(x.datum), fahrzeugText: FZ_WORT[fz.get(x.datum)] || null } : {}) }));
   const moeglichAb = zeilen.filter((z) => z.ab).map((z) => z.tag);
   const was = `${teamText(team)}${n > 1 ? `, ${n} Schichten hintereinander` : ""}`;
@@ -146,6 +149,7 @@ export function terminEcht(stand, { heute, tage = TERMIN_TAGE, posten = null, na
   return Object.freeze({ gelesen: true, schreibt: false, kopie: true, planUnveraendert: true, funktionen, team, naechte: n,
     schicht: { von: muster.von, bis: muster.bis, schichten: muster.schichten, text: `${muster.von}–${muster.bis} Uhr (${stundenText(dauer(schichtSegment(heute, muster.von, muster.bis)))})` },
     zeilen, moeglichAb, tageGeprueft: starts.length, nichtGelesen, satz,
+    ...(team.length && moeglichAb.length ? { beginn: datumText(moeglichAb[0]), ruhig: `Ganzes Team an ${moeglichAb.length} von ${starts.length} Tagen möglich, wenn bestätigt.` } : {}),
     ...(fz && moeglichAb.length ? { fahrzeugSatz: `An ${mitFz} von ${moeglichAb.length} dieser Tage hat das Team ein Fahrzeug.` } : {}),
     grenzen: [fz ? "Unterkunft und Material: für eine neue Baustelle ist noch nichts eingetragen, hier nicht geprüft." : "Fahrzeug, Unterkunft und Material der neuen Baustelle sind hier nicht geprüft.", "Der Wochenplan bleibt unverändert."] });
 }
