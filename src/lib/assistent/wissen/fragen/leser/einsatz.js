@@ -1,0 +1,97 @@
+// JOSAN · Fragen des Katalogs, wie die Einsatzleitung sie am Telefon stellt (S1-FRAGEN, 24.12.2026) : ohne Sakra, zwei Schichten am Tag, vor Ort gemeldet, wer mit dieser Funktion frei ist, ob der Plan verschickt ist.
+// Jede Regel ist die ihres Bildschirms (isSakraEinsatz, geplanteSchicht, checkinRef, planKopie). Was nicht gelesen ist, heißt « nicht gelesen », nie eine 0.
+import { isSakraEinsatz } from "../../../../lohn.js";
+import { kopieVon, personInhalt, inhaltGleich } from "../../../../planKopie.js";
+import { namensSchluessel, gleicherName } from "../../../../format.js";
+import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
+import { bestaetigteFunktionen } from "../../../../funktionsliste.js";
+import { istBuero } from "../../../../einsatzbereich.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../../../roles.js";
+import { checkinRef } from "../../../../../modules/antraege/logic.js";
+import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
+import { teile } from "../erkennen.js";
+import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, beruehrt, istOrt, istPerson, tagWort, uhr, txt, liste, lebt, einmal, aktive, rueckfrage, nichtGelesen } from "../werkzeug.js";
+
+const PLAN = { view: "plan" };
+const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von)), ortWort = (x) => (x.f.baustelle ? ` auf ${x.f.baustelle}` : "");
+const ohneWoche = (x, z) => (wochenIn(x, z).length ? null : satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN }));
+/** Ohne Zeit gesagt : von heute bis zum Ende der Woche. Was vorbei ist, lässt sich nicht mehr besetzen. */
+const abHeute = (x, z) => (x.f.zeit.genannt || z.von >= x.heute ? z : { ...z, von: x.heute, wort: `${z.wort}, ab heute` });
+const FUNKTIONSWORT = [["100", /^(si|sipos?|sicherungsposten)$/], ["150", /^(sa|sakras?|sicherungsaufsicht(en)?|aufsicht(en)?)$/], ["300", /^sas$/], ["325", /^(bups?|bahnubergangsposten)$/], ["200", /^helfer$/]];
+export const funktionIm = (text) => { const w = teile(text); return (FUNKTIONSWORT.find(([, re]) => w.some((y) => re.test(y))) || [])[0] || null; };
+/** « 07:12 » in Berlin, oder leer. */
+const berlinUhr = (am) => { const d = new Date(am); return !am || isNaN(d) ? "" : d.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }); };
+const berlinTagVon = (am) => { const d = new Date(am); return !am || isNaN(d) ? "" : d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); };
+const minuten = (hm) => { const m = /^(\d{1,2}):(\d{2})/.exec(txt(hm)); return m ? +m[1] * 60 + +m[2] : null; };
+
+export const EINSATZ = {
+  "plan-f20": {
+    titel: "Schichten ohne Sakra", quelle: "Wochenplan (Funktionen je Schicht)", ansicht: "plan", braucht: ["plan"],
+    leser(x) {
+      const z = abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
+      const je = new Map(); for (const e of schichtenIn(x, z).filter((k) => istOrt(x, k.baustelle)).sort(nachTag)) { const k = `${e.iso}|${e.week.tag}|${e.block}`; if (!je.has(k)) je.set(k, []); je.get(k).push(e); }
+      const alle = [...je.values()], ohne = alle.filter((l) => !l.some(isSakraEinsatz));
+      if (!alle.length) return satz(`${z.wort}${ortWort(x)}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });
+      return satz(`${z.wort}${ortWort(x)}: ${ohne.length ? `${zahlWort(ohne.length, "Schicht hat", "Schichten haben")} keinen Sakra` : `Alle ${alle.length} Schichten haben einen Sakra`}.`,
+        ohne.map((l) => ({ text: `${tagWort(l[0].iso)}, ${txt(l[0].baustelle) || "ohne Baustelle"}${uhr(l[0]) ? `, ${uhr(l[0])}` : ""}: ${einmal(l.map((e) => `${e.name}${txt(e.funktion) ? ` (${funktionsLabel(e.funktion)})` : ""}`)).join(", ")}`, ziel: PLAN })), { ziel: PLAN, max: 20, ...(ohne.length ? { grenze: "Ein BÜP zählt hier nicht als Sakra. Ob dort einer nötig ist, sagt der Auftrag." } : {}) });
+    },
+  },
+  "plan-f21": {
+    titel: "Zwei Schichten am selben Tag", quelle: "Wochenplan", ansicht: "plan", braucht: ["plan"],
+    leser(x) {
+      const z = abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
+      const je = new Map(); for (const e of schichtenIn(x, z).filter((k) => istPerson(x, k.name, k.maId)).sort(nachTag)) { const k = `${e.iso}|${txt(e.maId) || namensSchluessel(e.name)}`; if (!je.has(k)) je.set(k, []); je.get(k).push(e); }
+      const l = [...je.values()].filter((g) => new Set(g.map((e) => `${e.block}|${uhr(e)}`)).size > 1), wer = einmal(l.map((g) => g[0].name));
+      return satz(l.length ? `${z.wort}: ${zahlWort(wer.length, "Person hat", "Personen haben")} mehr als eine Schicht am selben Tag.` : x.f.person ? `${z.wort}: ${x.f.person} hat an keinem Tag zwei Schichten.` : `${z.wort}: Niemand hat zwei Schichten am selben Tag.`,
+        l.map((g) => ({ text: `${g[0].name}, ${tagWort(g[0].iso)}: ${g.map((e) => [txt(e.baustelle), uhr(e)].filter(Boolean).join(" ")).join(" und ")}`, ziel: PLAN })), { ziel: PLAN });
+    },
+  },
+  "plan-f22": {   // « Vor Ort » vom Telefon der Person ; der Server gibt es nur, wer den Plan schreiben darf (ma_status_lesen)
+    titel: "Vor Ort gemeldet", quelle: "Wochenplan und die Meldung „Vor Ort“ aus der App der Mitarbeiter", ansicht: "plan", darf: (drole) => !!drole && darfSchreiben("plan", drole, schreibRechteAktuell()) === true, braucht: ["plan", "checkin"],
+    leser(x) {
+      const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute, z = { von: tag, bis: tag, wort: tagWort(tag) }, leer = ohneWoche(x, z); if (leer) return leer;
+      if (tag > x.heute) return satz(`${z.wort}: Dieser Tag kommt erst noch. Vorher kann sich niemand vor Ort melden.`, [], { ziel: PLAN });
+      const jetzt = tag < x.heute ? 9999 : minuten(berlinUhr(x.jetzt)), karte = new Map(x.q.checkin.map((c) => [c.ref, c])), alle = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)).sort(nachTag);
+      if (!alle.length) return satz(`${z.wort}${ortWort(x)}: ${x.f.person ? `${x.f.person} hat` : "Es ist"} keine Schicht${x.f.person ? "" : " geplant"}.`, [], { ziel: PLAN });
+      const g = alle.map((e) => { const c = txt(e.maId) ? karte.get(checkinRef(e.week, e, e.maId)) : null, da = c && (c.vorOrt || c.feierabend), soll = minuten(e.von), am = c && c.vorOrt && berlinTagVon(c.vorOrt) === e.iso ? minuten(berlinUhr(c.vorOrt)) : null; return { e, da: !!da, unterwegs: !!(c && c.unterwegs), um: c && c.vorOrt ? berlinUhr(c.vorOrt) : "", spaet: am != null && soll != null && am > soll ? am - soll : 0, dran: soll == null || soll <= jetzt }; });
+      const zeile = (y, dazu) => ({ text: `${y.e.name}: ${[txt(y.e.baustelle), uhr(y.e)].filter(Boolean).join(", ")}${dazu}`, ziel: PLAN }), grenze = "Es zählt nur, was die Person in ihrer App gedrückt hat. Wer nicht gedrückt hat, kann trotzdem da sein.";
+      const keiner = !g.some((y) => y.da || y.unterwegs);
+      if (/spät|pünktlich/i.test(x.f.text)) {
+        const l = g.filter((y) => y.spaet > 0), ohne = g.filter((y) => !y.um && y.dran).length;
+        if (keiner) return satz(`${z.wort}: Es gibt keine Meldung « Vor Ort ». Ob jemand zu spät war, kann ich nicht sagen.`, [], { ziel: PLAN, grenze });
+        return satz(`${z.wort}${ortWort(x)}: ${l.length ? `${zahlWort(l.length, "Person hat", "Personen haben")} sich nach dem Beginn vor Ort gemeldet` : "Niemand hat sich nach dem Beginn vor Ort gemeldet"}${ohne ? `, von ${ohne} fehlt die Meldung` : ""}.`, l.map((y) => zeile(y, `, gemeldet um ${y.um}, ${zahlWort(y.spaet, "Minute", "Minuten")} nach Beginn`)), { ziel: PLAN, grenze });
+      }
+      const da = g.filter((y) => y.da), fehlt = g.filter((y) => !y.da && y.dran), kommt = g.filter((y) => !y.da && !y.dran);
+      const rest = `${fehlt.length ? `, ${fehlt.length} ohne Meldung` : ""}${kommt.length ? `, ${kommt.length} ${kommt.length === 1 ? "fängt" : "fangen"} erst noch an` : ""}`;
+      return satz(`${z.wort}${ortWort(x)}: ${da.length} von ${zahlWort(g.length, "Schicht", "Schichten")} vor Ort gemeldet${rest}.`, [...fehlt.map((y) => zeile(y, y.unterwegs ? ", unterwegs gemeldet" : ", keine Meldung")), ...da.map((y) => zeile(y, y.um ? `, vor Ort seit ${y.um}` : ", Feierabend gemeldet"))], { ziel: PLAN, max: 30, grenze });
+    },
+  },
+  "plan-f23": {
+    titel: "Eine Funktion an einem Tag", quelle: "Wochenplan, Funktionen, Abwesenheiten", ansicht: "plan", braucht: ["plan", "stammdaten"], gern: ["antraege", "verwaltung", "maVerfuegbar"],
+    leser(x) {
+      const code = funktionIm(x.f.text); if (!code) return rueckfrage("Welche Funktion?", ["100", "150", "325"].map((c) => funktionsLabel(c)));
+      const z = zeitraum(x.f, "tag"), leer = ohneWoche(x, z); if (leer) return leer;
+      const wort = funktionsLabel(code), im = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), als = im.filter((e) => [e.funktion, e.zweitfunktion].some((f) => txt(f) && funktionsCode(f) === code)).sort(nachTag);
+      if (!/frei|verfügbar/i.test(x.f.text)) return satz(`${z.wort}${ortWort(x)}: ${als.length ? zahlWort(einmal(als.map((e) => e.name)).length, "Person ist", "Personen sind") : "Niemand ist"} als ${wort} eingeplant.`, als.map((e) => ({ text: `${e.name}: ${[z.von === z.bis ? "" : tagWort(e.iso), txt(e.baustelle), uhr(e)].filter(Boolean).join(", ")}`, ziel: PLAN })), { ziel: PLAN, max: 30 });
+      if (!Array.isArray(x.q.antraege)) return nichtGelesen("Freie Personen", "Die Abwesenheiten konnten gerade nicht gelesen werden. Ohne sie sage ich nicht, wer frei ist.", PLAN);
+      const alleIm = schichtenIn(x, z), A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: x.q.maVerfuegbar || {}, mitarbeiter: x.leute, heute: `${z.von}T12:00:00` }), weg = [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z));
+      const zu = x.q.verwaltung && x.q.verwaltung.maFunktionen, hat = (m) => (zu ? bestaetigteFunktionen(m, zu).codes : liste(m.funktionen)).some((f) => funktionsCode(f) === code), kann = aktive(x).filter((m) => !istBuero(m) && hat(m));
+      if (!kann.length) return satz(`Bei niemandem ist ${wort} als Funktion eingetragen.`, [], { ziel: PLAN });
+      const frei = kann.filter((m) => !alleIm.some((e) => (txt(e.maId) ? txt(e.maId) === txt(m.id) : gleicherName(e.name, m.name))) && !weg.some((a) => (txt(a.maId) && txt(a.maId) === txt(m.id)) || gleicherName(a.name, m.name))).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b));
+      return satz(`${z.wort}: ${frei.length ? `${frei.length} von ${kann.length}` : `Von ${kann.length} ist niemand`} mit ${wort}${frei.length ? (frei.length === 1 ? " ist frei" : " sind frei") : " frei"}.`, frei.map((n) => ({ text: n, ziel: PLAN })), { ziel: PLAN, max: 20, grenze: `Frei heißt: keine Schicht und keine Abwesenheit. Ruhezeit und Nachweise prüfst du beim Einplanen.${x.q.maVerfuegbar ? "" : " Selbst gemeldete freie Tage: nicht gelesen."}` });
+    },
+  },
+  "plan-f24": {   // « Plan senden » garde pour chaque personne la copie de ce qu'elle a reçu (planKopie.js)
+    titel: "Plan verschickt", quelle: "Wochenplan (was mit „Plan senden“ verschickt wurde)", ansicht: "plan", braucht: ["plan"],
+    leser(x) {
+      const z = abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
+      const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)).sort(nachTag).map((e) => { const b = e.week.blocks[e.block], k = namensSchluessel(e.name), c = kopieVon((b.days || [])[e.tag], k); return { e, da: !!c, alt: !!c && !inhaltGleich(c.i, personInhalt(b, e.tag, k)) }; });
+      if (!l.length) return satz(`${z.wort}${ortWort(x)}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });
+      const fehlt = l.filter((y) => !y.da), alt = l.filter((y) => y.alt), zeile = (y, w) => ({ text: `${y.e.name}: ${tagWort(y.e.iso)}, ${txt(y.e.baustelle)}, ${w}`, ziel: PLAN });
+      if (fehlt.length === l.length) return satz(`${z.wort}${ortWort(x)}: Für keine der ${zahlWort(l.length, "Schicht", "Schichten")} ist ein Versand eingetragen.`, [], { ziel: PLAN, grenze: "Verschickt wird im Wochenplan mit « Plan senden »." });
+      return satz(`${z.wort}${ortWort(x)}: ${!fehlt.length && !alt.length ? `Der Plan ist verschickt, alle ${l.length} Schichten` : `${l.length - fehlt.length} von ${zahlWort(l.length, "Schicht", "Schichten")} verschickt${alt.length ? `, ${alt.length} seitdem geändert` : ""}`}.`, [...fehlt.map((y) => zeile(y, "noch nicht verschickt")), ...alt.map((y) => zeile(y, "nach dem Versand geändert"))], { ziel: PLAN, max: 20 });
+    },
+  },
+};
+/** Die Grenze in « Wer hat mehr als 48 Stunden? » : die Woche. */
+export const mehrAls = (text) => { const m = /(?:mehr als|über|uber)\s+(\d{1,3})\s*(?:stunden|std|h)\b/i.exec(txt(text)); return m ? +m[1] : null; };

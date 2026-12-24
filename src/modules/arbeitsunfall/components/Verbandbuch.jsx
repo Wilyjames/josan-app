@@ -14,13 +14,13 @@ import { verbandbuchPdf } from "../verbandbuchPdf.js"; import { unfallLage, unfa
 export default function Verbandbuch({ toast = null }) {
   const [liste, setListe] = useState(null);
   const [fehler, setFehler] = useState(null);
-  const [verboten, setVerboten] = useState(false); const bearbeitungAn = (() => { try { return schalterAn(BEARBEITUNG_SCHALTER); } catch { return false; } })(); const [busy, setBusy] = useState(null), [bgAm, setBgAm] = useState({}); const imFlug = useRef(false); const geste = async (r, bg) => { if (imFlug.current || busy || !r || !r.id) return; if (bg === "erstattet" && !bgAm[r.id]) { toast && toast(tt("Bitte das Datum der Unfallanzeige wählen"), "warn"); return; }   /* A3-PERSONAL 23.12 : ohne Datum schrieb der Server « heute » */ imFlug.current = true; setBusy(r.id); try { const neu = await arbeitsunfallRepository.bearbeiten(r.id, bg, bg === "erstattet" ? (bgAm[r.id] || null) : null); setListe((l) => (l || []).map((x) => (x && x.id === r.id ? { ...x, ...(neu || {}) } : x))); toast && toast(tt("Gespeichert")); void nkNachBearbeitung({ ...r, ...(neu || {}) }); } catch (e) { toast && toast(klartextBreit(tt((e && e.message) || "Nicht gespeichert")), "err"); } finally { imFlug.current = false; setBusy(null); } };   // C26 (audit L6) : AUS (défaut, carte illisible) → aucune colonne, aucun geste ; ligne collée : ce fichier est cité par numéro de ligne
+  const [takt, setTakt] = useState(0), [verboten, setVerboten] = useState(false); const bearbeitungAn = (() => { try { return schalterAn(BEARBEITUNG_SCHALTER); } catch { return false; } })(); const [busy, setBusy] = useState(null), [bgAm, setBgAm] = useState({}); const imFlug = useRef(false); const geste = async (r, bg) => { if (imFlug.current || busy || !r || !r.id) return; if (bg === "erstattet" && !bgAm[r.id]) { toast && toast(tt("Bitte das Datum der Unfallanzeige wählen"), "warn"); return; }   /* A3-PERSONAL 23.12 : ohne Datum schrieb der Server « heute » */ imFlug.current = true; setBusy(r.id); try { const neu = await arbeitsunfallRepository.bearbeiten(r.id, bg, bg === "erstattet" ? (bgAm[r.id] || null) : null); setListe((l) => (l || []).map((x) => (x && x.id === r.id ? { ...x, ...(neu || {}) } : x))); toast && toast(tt("Gespeichert")); void nkNachBearbeitung({ ...r, ...(neu || {}) }); } catch (e) { toast && toast(klartextBreit(tt((e && e.message) || "Nicht gespeichert")), "err"); } finally { imFlug.current = false; setBusy(null); } };   // C26 (audit L6) : AUS (défaut, carte illisible) → aucune colonne, aucun geste ; ligne collée : ce fichier est cité par numéro de ligne
   useEffect(() => {
     let lebt = true;
-    arbeitsunfallRepository.verbandbuch().then((l) => { if (lebt) setListe(l); },
+    arbeitsunfallRepository.verbandbuch().then((l) => { if (lebt) { setListe(l); setFehler(null); } },
       (e) => { if (!lebt) return; if (e && e.code === "42501") setVerboten(true); else setFehler(klartextBreit((e && e.message) || "Verbandbuch nicht lesbar")); });
     return () => { lebt = false; };
-  }, []);
+  }, [takt]);
   if (verboten) return null;
   const zeilen = verbandbuchZeilen(liste || []); const lage = bearbeitungAn && !fehler && unfallLageAn() ? unfallLage(liste, berlinTag(new Date())) : null; const hin = ({ id }) => { const e = [...document.querySelectorAll("[data-unfall]")].find((x) => x.getAttribute("data-unfall") === id); if (e) e.scrollIntoView({ block: "center", behavior: "smooth" }); };
   return (
@@ -41,7 +41,7 @@ export default function Verbandbuch({ toast = null }) {
               : <div className="tbl-wrap"><table className="tbl">
                   <thead><tr>{VERBANDBUCH_KOPF.map((k) => <th key={k}>{tt(k)}</th>)}{bearbeitungAn && <th>{tt("Stand")}</th>}</tr></thead>
                   <tbody>{zeilen.map((z, i) => <tr key={(liste[i] && liste[i].id) || i} data-anker="verbandbuch.zeile" data-unfall={liste[i] && liste[i].id}>{z.map((c, j) => <td key={j}>{c}</td>)}{bearbeitungAn && <StandZelle r={liste[i]} busy={busy} bgAm={bgAm} setBgAm={setBgAm} geste={geste} />}</tr>)}</tbody>
-                </table></div>}
+                </table></div>}{fehler && <button type="button" className="btn-ghost sm no-print" data-anker="verbandbuch.erneut" onClick={() => setTakt((n) => n + 1)}>{tt("Erneut laden")}</button>}
       </div>
     </section>
   );
