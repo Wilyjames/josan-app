@@ -22,7 +22,7 @@ import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import { dokumentRegel } from "../logic.js";
 import { lageFuerFunktion } from "../plansperreLage.js";
 import { medizinStand } from "../medizinUrteil.js";   // M10-B4 (04.12) : la Lage suit la réponse du serveur médical
-import { useSchreibWache } from "./schreibWache.js"; import PlansperreHaupt from "./PlansperreHaupt.jsx";   // 23.12.2026 : l'interrupteur général et sa phrase
+import { useSchreibWache } from "./schreibWache.js"; import PlansperreHaupt from "./PlansperreHaupt.jsx"; import { useStammFalten } from "../../stammdaten/StammFalten.jsx";   // 23.12.2026 : l'interrupteur général et sa phrase
 import {
   STUFE, STUFE_LABEL, stufeVon, waehlbareStufen, typMitStufe, plansperreJeFunktionAn, PLANSPERRE_SCHALTER, zelleAufStandAn,
 } from "../plansperreFunktion.js";
@@ -37,6 +37,8 @@ const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Einga
 
 // M40-BV2 (04.12, porte visuelle) : icône de ligne alignée sur le texte (styles du composant seulement, CSS commun intouché).
 const Ic = ({ name, size }) => <span aria-hidden="true" style={{ display: "inline-flex", verticalAlign: "-0.15em", marginRight: "var(--sp-1)" }}><LinienIcon name={name} size={size} /></span>;
+// 24.12 : au téléphone, les deux réglages de Dokumente (le registre et la Plansperre) sont une ligne qu'un toucher ouvre, comme dans Stammdaten.
+const FALTEN = { in: ".kf-lt", was: '[data-anker="verwaltung.dokumenttypen"],[data-anker="verwaltung.plansperre-je-funktion"]' };
 const CHIP = { aus: "grau", hinweis: "blau", sperrt: "orange", streng: "rot", pflicht: "rot", ausgenommen: "grau" };
 
 export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [], toast, einstellungen = null, akteur, rolle = "" }) {
@@ -44,7 +46,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
   const an = plansperreJeFunktionAn();
   const wacheFehler = useSchreibWache("verwaltung", "dokumentTypSpeichern");
   const [code, setCode] = useState("200");
-  const laeuft = useRef(false);
+  const laeuft = useRef(false); const marke = useRef(null), falten = useStammFalten(marke, 0, FALTEN);
   const typen = useMemo(() => (Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : []), [vw.dokumentTypen]);
   const regel = dokumentRegel(einstellungen), typenFehlen = !!useLeseFehler(VERWALTUNG_KEY) && !typen.length;
 
@@ -92,9 +94,9 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
   };
 
   return (
-    <section className="sec" data-anker="verwaltung.plansperre-je-funktion" data-testid="plansperre-je-funktion">
+    <section ref={marke} className="sec" data-anker="verwaltung.plansperre-je-funktion" data-testid="plansperre-je-funktion">
       <div className="sec-h"><span className="sec-n">{secIkone("🚦")}</span>
-        <span className="sec-t">{tt("PLANSPERRE — JE FUNKTION")}</span></div>
+        <span className="sec-t">{tt("PLANSPERRE — JE FUNKTION")}</span></div>{falten}
       <div className="sec-b">
         <PlansperreHaupt typen={typen} mitarbeiter={mitarbeiter} maDokumente={vw.maDokumente} maFunktionen={vw.maFunktionen} einstellungen={einstellungen} rolle={rolle} toast={toast} />
         {/* BA-06 (11.11.2026) : la phrase ne montre plus la clé de l'interrupteur au lecteur — elle reste dans title/data-schalter (diagnostic). */}

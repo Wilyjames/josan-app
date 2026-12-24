@@ -5,7 +5,7 @@
 //  étaient fausses dans un cas chacune. Elles vivent ici, pures, pour qu'un
 //  banc les mesure sans DOM (banc : `__tests__/audit-1111-faden-regeln`).
 // ============================================================
-import { SCHRITT_STAND } from "../../lib/assistent/auftragLauf.js";
+import { gefallenerSchritt } from "../../lib/assistent/auftragLauf.js";
 
 const txt = (v) => String(v == null ? "" : v);
 
@@ -60,7 +60,7 @@ export const zeigtRueckmeldung = (x) => !!(x && x.f && x.f.art === "antwort" && 
 export function relaisErgebnis(r) {
   const bericht = r && Array.isArray(r.bericht) ? r.bericht : [];
   if (r && r.ok) return { ok: true, art: "meldung", spur: r.spur !== false, refus: null, bericht };
-  const gefallen = bericht.find((b) => b && b.stand === SCHRITT_STAND.GESCHEITERT && b.refus && b.refus.text);
+  const gefallen = [gefallenerSchritt(bericht)].find((b) => b && b.refus && b.refus.text);
   const refus = (r && r.refus && r.refus.text ? r.refus : null) || (gefallen ? gefallen.refus : null)
     || { code: "tuer_verweigert", text: "Die Tür hat den Schritt abgelehnt." };
   return { ok: false, art: "relais", spur: false, refus, bericht };

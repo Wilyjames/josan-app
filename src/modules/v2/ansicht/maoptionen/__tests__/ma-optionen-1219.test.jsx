@@ -183,6 +183,9 @@ describe("concept 10.5 · ④ gardes", () => {
       ['lnRecMitInhalt, lnSchichtBeendet } from', 'lnRecMitInhalt } from'],   // S5-LAGE 7827dea1bdf → e80f86c92b1 (l'import à part, dans LN_APP)
       ['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}'],   // A5 lot 3 2c55740f8b4 → lot 6 71a14393ef4 (l'appel complet est dans A5_APP)
       ['if(!automatik||nurLesen||!week||!week.tag||best.laedt)return;', 'if(nurLesen||!week||!week.tag||best.laedt)return;if(!automatik)return;'],   // C4-ABNAHME-3 83d8378b484 → 3d8cdf88660 : la même garde, déplacée ; l'écriture finale est dans vorAutomatik
+      ["medizinStand, sichereGruende } from", "medizinStand, nurSicher } from"],   // A1 → baafecc3901 (24.12) : le filtre de la porte posé une ligne plus tôt
+      ["sperreVon={(pd,dd)=>{const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion));return u.erlaubt?null:sperrText(sichereGruende(u.gruende),tt,dateLabel)||null;}}", "sperreVon={(pd,dd)=>{const u=nurSicher(tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion)));return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);}}"],
+      ["const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,\n                    clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion),nachtEnde(bi,d));\n                    return u.erlaubt?null:sperrText(sichereGruende(u.gruende),tt,dateLabel)||null;})(),", "const u=nurSicher(tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,\n                    clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion),nachtEnde(bi,d)));\n                    return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);})(),"],
     ];
     for (const [neu] of ZWISCHEN) expect(git("show", "HEAD:src/legacy/App.jsx").includes(neu), `écriture provisoire encore dans la tête : ${neu.slice(0, 60)}`).toBe(false);
     const ohneZwischen = (q) => ZWISCHEN.reduce((s, [neu, alt]) => { const x = s.split(neu); if (x.length > 2) throw new Error(`écriture provisoire trouvée ${x.length - 1} fois : ${neu.slice(0, 60)}`); return x.join(alt); }, q);
@@ -216,7 +219,7 @@ describe("concept 10.5 · ④ gardes", () => {
       // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12) : SEULE exemption nommée — un commit dont l'écart sur App.jsx n'est que
       // les compléments de la liste fermée (c2-reiter-emoji-1222/_komplemente.js ; sinon l'aide lève) et qui laisse MaHeute.jsx intact.
       const nurReiter = (x) => { try { const A = "src/legacy/App.jsx"; return maOhne(c) === maOhne(x[0])
-        && ohneBekannt(c) === ohneBekannt(x[0]); } catch { return false; } };
+        && (git("rev-parse", `${c}:${A}`) === git("rev-parse", `${x[0]}:${A}`) /* MA-1 24.12 : App.jsx identique à l'octet, rien à attribuer (2a87aac4644) */ || ohneBekannt(c) === ohneBekannt(x[0])); } catch { return false; } };
       if (eltern.length === 1 && nurReiter(eltern)) continue;
       if (eltern.length === 1 && PLANEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S6-PLANEN 23.12 : commits nommés un par un, MaHeute.jsx intact ; l'état final d'App.jsx est prouvé à l'octet par la liste fermée
       if (eltern.length === 1 && TEXTE_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S2 · Texte 23.12 : même règle

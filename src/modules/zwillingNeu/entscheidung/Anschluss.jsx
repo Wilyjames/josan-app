@@ -18,7 +18,7 @@ import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
 import Entscheidungen, { Fall } from "./Entscheidungen.jsx";
-import { entscheidungen, entschieden, lueckenVon, nachricht } from "./modell.js";
+import { ebenEntschieden, entscheidungen, entschieden, lueckenVon, nachricht } from "./modell.js";
 import { dossiersAus, zusammen } from "./dossiers.js";
 import { rechnerNeu, VERDECKT } from "./kosten.js";
 import { stilSetzen } from "./stil.js";
@@ -44,10 +44,11 @@ function useStand({ FAELLE, DRAN, KOSTEN, profil, jetzt }) {
   }, [FAELLE, DRAN, KOSTEN, jetzt, profil]);
 }
 /** Le bouton « Diesen Weg nehmen » et sa feuille : la même pour l'écran entier et pour un dossier seul. */
-function useNehmen({ p, profil, gelesen, jetzt, nachJa }) {
+function useNehmen({ p, profil, gelesen, jetzt, nachJa, eben = null }) {
   const [wahl, setWahl] = useState(null), [satz, setSatz] = useState(""), getan = useRef(false), wt = wochenTag(montagVon(berlin(gelesen || jetzt).tag));   // les places « schicht:b-t » sont celles de la semaine lue
   const nehmen = (e, w) => {
     if (!(e.meine || LEITUNG.includes(profil))) return null;
+    if (eben && eben.has(e.id)) return `Eben entschieden, ${zeitText(eben.get(e.id))}. Dieser Fall ist noch vom Stand davor, er wird neu gerechnet.`;
     if (!p.handDa()) return "Die App trägt Wege hier noch nicht selbst ein.";   // planspiel:fassung_geste_1223 AUS : ce geste écrit vraiment, aucune autre clé ne l'ouvre
     const m = nachricht(e, w, { wochenTag: wt, stand: gelesen ? new Date(gelesen).toISOString() : "", ruf: `z${jetzt.toString(36)}${w.nr}` }), r = m ? wahlLesen(m) : null;
     if (!r || !r.ok) return "Diesen Weg kann die App nicht selbst eintragen. Bitte im Wochenplan einteilen.";
@@ -82,7 +83,8 @@ export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECH
   const fertig = stand !== undefined; useEffect(() => { if (!fertig) return undefined; const t = setTimeout(() => setLohn(true), 0); return () => clearTimeout(t); }, [fertig]);   // la paie passe après l'affichage des décisions, et reste
   const dossiers = useMemo(() => dossiersAus(B.DOSSIERS, { zeit: zeitText }), [B.DOSSIERS]);
   const gemacht = useMemo(() => (!profil || B.ENTSCHIEDEN === null ? null : B.ENTSCHIEDEN ? zusammen(entschieden(B.ENTSCHIEDEN, { zeit: zeitText }), dossiers) : undefined), [B.ENTSCHIEDEN, dossiers, profil]);
-  const N = useNehmen({ p, profil, gelesen, jetzt, nachJa: () => { if (Q.current) Q.current.neu(); } });
+  const eben = useMemo(() => ebenEntschieden(stand && stand.offen, gemacht, gelesen), [stand, gemacht, gelesen]);
+  const N = useNehmen({ p, profil, gelesen, jetzt, eben, nachJa: () => { if (Q.current) Q.current.neu(); } });
   return (
     <>
       {N.meldung}

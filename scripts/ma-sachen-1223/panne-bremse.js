@@ -1,0 +1,12 @@
+// MA-3 24.12.2026 — corps pour offen.mjs (curl --data-binary) : l'app du Mitarbeiter est rouverte, une source est en panne, la copie est sur l'appareil.
+// Avec et sans netz:lese_bremse_1224 : ce que l'écran dit, à quelle seconde, et combien de demandes partent en 45 s ; puis la source revient.
+const o=[];const RE={plan:/plan(:|%3A)|plan_woch|plan_meine|plan_fuer/,chat:/chat|msgs|brett/};
+const schalter=async(an)=>{await h.sql("update public.app_config set value = case when $1 then value || '{\"netz:lese_bremse_1224\":\"an\"}'::jsonb else value - 'netz:lese_bremse_1224' end where key='read_from'",[an]);};
+for(const an of AN)for(const [G,code] of FAELLE){await schalter(an);const s=await h.neu({wer:"fahrer",breite:360,hoehe:780}),p=s.page;await s.geh("/ma/heute").catch(()=>{});await p.waitForTimeout(9000);let tot=true;const z=[];
+await p.route(/\/rest\/v1\//,async(r)=>{const q=r.request(),u=decodeURIComponent(q.url())+" "+(q.postData()||"");const w=RE[G].test(u)&&!/schreib|abgleich/.test(u);z.push({t:Date.now(),w,u:u.replace(/^.*\/rest\/v1\//,"")});if(tot&&w)return r.fulfill({status:code,contentType:"application/json",body:'{"code":"57014","message":"timeout"}'});return r.fallback().catch(()=>{});});
+const t0=Date.now();await p.reload({waitUntil:"commit"});const L=[];let last="";const sek=()=>((Date.now()-t0)/1000).toFixed(1);
+const film=async(bis)=>{while(Date.now()-t0<bis){const x=await p.evaluate(()=>document.body?document.body.innerText.replace(/\s*\n\s*/g," | "):"").catch(()=>"");const k=x.replace(/.*Material \| /,"").slice(0,230);if(k!==last){L.push(sek()+"s "+k);last=k;}await p.waitForTimeout(200);}};
+await film(45000);const n45=z.length,w45=z.filter(x=>x.w).length;const je={};z.forEach(x=>{const k=Math.floor((x.t-t0)/1000);je[k]=(je[k]||0)+1;});
+tot=false;const tz=Date.now();let da=0;while(Date.now()-tz<45000){const x=await p.evaluate(()=>document.body.innerText).catch(()=>"");if(!/nicht geladen|konnte gerade|Nicht alles geladen|nicht gelesen/i.test(x)){da=Date.now()-tz;break;}await p.waitForTimeout(250);}
+o.push(`######## ${G} ${code} · Bremse ${an?"AN":"AUS"} : ${n45} Anfragen in 45 s, davon ${w45} an die gefallene Quelle, höchstens ${Math.max(...Object.values(je))} in einer Sekunde ; wieder da nach ${da?da+" ms":"mehr als 45 s"}, ${z.length-n45} Anfragen`);o.push("je Sekunde "+JSON.stringify(je));o.push(...L.slice(0,10));await p.context().close();}
+await schalter(true);return o.join("\n");

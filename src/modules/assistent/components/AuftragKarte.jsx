@@ -11,14 +11,17 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
-import { rueckgaengigPlan, SCHRITT_STAND } from "../../../lib/assistent/auftragLauf.js"; import { kontoHandelnAn } from "../handelnKonto.js";
+import { rueckgaengigPlan, SCHRITT_STAND, gefallenerSchritt } from "../../../lib/assistent/auftragLauf.js"; import { kontoHandelnAn } from "../handelnKonto.js";
 
 const STAND_WORT = Object.freeze({
   [SCHRITT_STAND.DURCH]: "durchgeführt",
   [SCHRITT_STAND.GESCHEITERT]: "nicht durchgeführt",
-  [SCHRITT_STAND.NICHT_VERSUCHT]: "nicht versucht",
+  [SCHRITT_STAND.NICHT_VERSUCHT]: "nicht versucht", [SCHRITT_STAND.UNKLAR]: "nicht bestätigt", [SCHRITT_STAND.WARTET]: "wartet auf Netz",
 });
 
+/** 24.12 : l'en-tête ne dit « ausgeführt » qu'après la réponse du serveur ; sans réponse, il ne dit pas non plus « nicht ausgeführt ». */
+const OFFEN_KOPF = Object.freeze({ [SCHRITT_STAND.UNKLAR]: "Nicht bestätigt. Was geschehen ist:", [SCHRITT_STAND.WARTET]: "Noch nicht auf dem Server. Was geschehen ist:" });
+const offenKopf = (l) => { const g = gefallenerSchritt(l && l.bericht); return (g && OFFEN_KOPF[g.stand]) || null; };
 /** S2 (23.12) : le voile de fin de liste effaçait à moitié le résultat (« durchgeführt »), une ligne presque toujours seule. Clé AUS : la liste d'hier. */
 const GANZ = { maxHeight: "none", overflow: "visible", paddingBottom: 0, WebkitMaskImage: "none", maskImage: "none" };
 /** S2 (23.12) : un long mot à gauche (« Beispielhausen Bf, 14.12. bis 18.12. ») prenait toute la largeur du téléphone, le nom s'écrivait lettre par lettre. */
@@ -110,7 +113,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       )}
       {lauf ? (
         <>
-          <p className="jab-sub">{tt(lauf.ok ? "Ausgeführt. Was geschehen ist:" : kontoHandelnAn() && !(lauf.bericht || []).length ? "Nicht ausgeführt." : "Nicht vollständig ausgeführt. Was geschehen ist:")}</p>
+          <p className="jab-sub">{tt(offenKopf(lauf) || (lauf.ok ? "Ausgeführt. Was geschehen ist:" : kontoHandelnAn() && !(lauf.bericht || []).length ? "Nicht ausgeführt." : "Nicht vollständig ausgeführt. Was geschehen ist:"))}</p>
           <Bericht bericht={lauf.bericht || []} anker="assistent.befehl.bericht" />
           {lauf.refus && lauf.refus.text ? <p className="ja-hinweis">{tt(lauf.refus.text)}</p> : lauf.spur === false ? <p className="ja-hinweis">{tt("Die Spur im Verlauf konnte nicht geschrieben werden.")}</p> : null}
         </>
@@ -126,7 +129,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       ) : null}
       {zurueck ? (
         <>
-          <p className="jab-sub">{tt(kontoHandelnAn() && zurueck.ok && !(zurueck.bericht || []).length ? "Zurückgenommen." : zurueck.ok ? "Zurückgenommen. Was geschehen ist:" : "Nicht vollständig zurückgenommen. Was geschehen ist:")}</p>
+          <p className="jab-sub">{tt(offenKopf(zurueck) || (kontoHandelnAn() && zurueck.ok && !(zurueck.bericht || []).length ? "Zurückgenommen." : zurueck.ok ? "Zurückgenommen. Was geschehen ist:" : "Nicht vollständig zurückgenommen. Was geschehen ist:"))}</p>
           <Bericht bericht={zurueck.bericht || []} anker="assistent.befehl.zurueck-bericht" />
           {(zurueck.vorschlaege || []).length
             ? <p className="ja-hinweis">{tt("Eine Nachricht ist schon unterwegs; sie wird nicht gelöscht.")}</p>
@@ -135,7 +138,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
             <div className="jab-zurueck" data-anker="assistent.befehl.gegen">
               <p className="jab-sub">{tt("Zweite Nachricht, wenn du Ja sagst:")}</p>
               <ol className="jab-vorschau">{gegen.schritte.map((s, i) => <li key={i}>{s.args.text}</li>)}</ol>
-              {gegen.gesendet ? <p className="ja-stumm" data-anker="assistent.befehl.gegen-stand">{tt(gegen.gesendet.ok ? "Die zweite Nachricht ist gesendet." : "Die zweite Nachricht ist nicht gesendet.")}{gegen.gesendet.grund ? " " + tt(gegen.gesendet.grund) : ""}</p>
+              {gegen.gesendet ? <p className="ja-stumm" data-anker="assistent.befehl.gegen-stand">{tt(gegen.gesendet.ok ? "Die zweite Nachricht ist gesendet." : gegen.gesendet.offen ? "Die zweite Nachricht ist nicht bestätigt." : "Die zweite Nachricht ist nicht gesendet.")}{gegen.gesendet.grund ? " " + tt(gegen.gesendet.grund) : ""}</p>
                 : <>{gegen.refus ? <p className="ja-hinweis" role="alert">{tt(gegen.refus.text)}</p> : null}
                   <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.befehl.gegen-ja" disabled={busy} onClick={onGegen}>{tt("Ja, zweite Nachricht senden")}</button></>}
             </div>
