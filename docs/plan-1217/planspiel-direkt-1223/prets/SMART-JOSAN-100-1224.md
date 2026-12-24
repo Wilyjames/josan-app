@@ -121,7 +121,7 @@ Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, perso
 
 <!-- S1-ANFANG -->
 ## Part de S1 : tout Smart, demandé à Josan par une phrase (ordre du Chef, 24.12., 14:15)
-Lot 96998f402e5 (`c4/josan-fragen-1224`, zug28-stand-1708 réuni), dans « À poser ». Joué dans l'app montée, monde inventé complet, 184 phrases, 6 profils (Geschäftsführung, Einsatzleitung, Qualitätsmanagement, Teamleiter, Lohn, Administrator) et le téléphone du Mitarbeiter. Réponse en 0,13 s au milieu, 0,43 s pour 95 phrases sur 100. Pas essayé sur la vraie base.
+Lot bd70a9b8825 (`c4/josan-fragen-1224`, zug28-stand-1708 réuni), dans « À poser ». Joué dans l'app montée, monde inventé complet, 184 phrases, 6 profils (Geschäftsführung, Einsatzleitung, Qualitätsmanagement, Teamleiter, Lohn, Administrator) et le téléphone du Mitarbeiter. Réponse en 0,13 s au milieu, 0,43 s pour 95 phrases sur 100. Pas essayé sur la vraie base.
 Sur les 138 phrases de départ : 72 n'étaient pas comprises ou répondaient à côté avant ce lot ; il en reste 7 (lignes « non » ci-dessous). Rien n'est ajouté en haut de l'écran, ni menu, ni navigation, ni droit.
 
 « Comprise » = Josan reconnaît la phrase. « Josan le fait » = il répond ou agit lui-même ; « dit où » = il ne le fait pas encore par une phrase, il dit où cela se fait et donne le bouton.
