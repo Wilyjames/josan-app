@@ -56,7 +56,6 @@ const CSS = `.bpvs{margin:0 0 12px;padding:10px 16px;border:1px solid var(--lini
  *  juste devant « Plan senden », hors de son dépliant. Au bureau cette page n'est pas une colonne flex : la règle n'y fait rien. */
 const ORT_CSS = `[data-anker="plan"]:has(>.wm)>.bpvs-ort:has(+.dispo-falte){order:1;margin-top:var(--sp-3,12px);min-width:0}`;
 
-export { montagHeute };
 
 /** Ce qui se voit, sans état : la carte, ses gestes, et sous « Ansehen » les lignes à cocher puis ce qui reste à régler. */
 export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, onUm, onNehmen, onSoSenden = null, onGeste = null, ohne = null }) {
@@ -121,10 +120,11 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
  */
 export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toast = () => {}, rechnen = null, uebergeben = null, jetzt = null }) {
   const an = besterPlanVorSendenAn() && !!darf && !!week;
-  const dieseWoche = useMemo(() => { try { return an && String(montagVon(week)) === montagHeute(jetzt == null ? Date.now() : jetzt); } catch { return false; } }, [an, week, jetzt]);
+  const [beimStart] = useState(() => Date.now()), nun = jetzt == null ? beimStart : jetzt;   // l'heure se lit une fois, au montage : le rendu reste pur
+  const dieseWoche = useMemo(() => { try { return an && String(montagVon(week)) === montagHeute(nun); } catch { return false; } }, [an, week, nun]);
   const [erg, setErg] = useState(null), [auf, setAuf] = useState(false), [aus, setAus] = useState(() => new Set()), lauf = useRef(0);
   useEffect(() => {
-    if (!dieseWoche) { setErg(null); return undefined; }
+    if (!dieseWoche) return undefined;   // une autre semaine : rien ne se montre (plus bas), rien n'est à effacer
     const nr = ++lauf.current; let lebt = true;
     const los = async () => {
       try {
@@ -136,7 +136,7 @@ export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toa
     return () => { lebt = false; if (typeof halt === "function") halt(); };
   }, [dieseWoche, week, rechnen, jetzt]);
   const sicht = useMemo(() => (erg && erg.V ? besterPlanSicht(erg.V, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), titelVon: erg.titelVon || ((o) => o.titel), wochenTag: (week && week.tag) || "" }) : null), [erg, week]);
-  const ohne = useMemo(() => { try { return dieseWoche ? ohneFunktionSicht(schichtenOhneFunktion(week), { heute: heuteBerlin(jetzt == null ? Date.now() : jetzt) }) : null; } catch { return null; } }, [dieseWoche, week, jetzt]);
+  const ohne = useMemo(() => { try { return dieseWoche ? ohneFunktionSicht(schichtenOhneFunktion(week), { heute: heuteBerlin(nun) }) : null; } catch { return null; } }, [dieseWoche, week, nun]);
   if (!dieseWoche || (!sicht && !(ohne && erg))) return null;   // la phrase « Funktion fehlt » vient avec le résultat du calcul, pas avant : la carte n'apparaît qu'une fois
   const nehmen = async () => {
     const geste = gesteAus(erg.V, sicht, { aus, ruf: `bester-plan-${Date.now()}` });
