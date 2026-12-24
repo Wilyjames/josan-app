@@ -22,12 +22,13 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { bussgeldAbzugAn, ABZUG_ARTEN } from "../../fuhrpark/bussgeld.js";
 import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js"; import { glockeHinweis } from "../abzugGlocke.js";   // n°238 : la cloche perdue se dit (clé AUS)
 
+import { verlustLohnabzugAn } from "../../material/verlustLohnabzug1224.js";   // A4 24.12 : dieselbe Liste, auch für verlorenes Material
 const Q = ["lohn", "fuhrpark_abzug"];
 
 export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, drole = null, schreibRechte = null, darfAbzug = false, rechtText = "" }) {
   const an = bussgeldAbzugAn();
   const q = useQuery({ queryKey: [...Q, "uebersicht"], queryFn: () => fuhrparkAbzugRepository.uebersicht(), enabled: an });
-  const [busy, setBusy] = useState(false);
+  const mitMaterial = verlustLohnabzugAn(); const [busy, setBusy] = useState(false);
   const ansicht = useDateiAnsicht({ toast });
   if (!an) return null;
   const d = q.data || { offen: [], entscheidungen: [] };
@@ -35,7 +36,8 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
   const recht = { rolle: drole || null, schreibRechte, bearbeiter: bearbeiter || null };
   const bestaetigen = async (v) => {
     const ja = await frage({ titel: tt("Vom Lohn abziehen?"), text: `${v.maName || v.maId} · ${euro(v.betrag)} · ${v.grund}`,
-      details: tt("Der Betrag wird mit dem Lohn dieses Monats abgezogen; ist der Lohn schon freigegeben, im nächsten offenen Monat. Der Mitarbeiter und der Fuhrpark werden informiert."),
+      details: v.quelle === "material" ? tt("Der Betrag wird mit dem Lohn dieses Monats abgezogen; ist der Lohn schon freigegeben, im nächsten offenen Monat. Der Mitarbeiter und das Material werden informiert. Vorher braucht es die schriftliche Vereinbarung mit dem Mitarbeiter.")
+        : tt("Der Betrag wird mit dem Lohn dieses Monats abgezogen; ist der Lohn schon freigegeben, im nächsten offenen Monat. Der Mitarbeiter und der Fuhrpark werden informiert."),
       gefahr: true, okLabel: tt("Abziehen") });
     if (!ja) return;
     setBusy(true);
@@ -58,12 +60,13 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
   return (
     <section className="sec" data-anker="lohn-abzuege-fuhrpark-decide">
       <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
-        <span className="sec-t">{tt("FUHRPARK-ABZÜGE")} ({d.offen.length})</span><span className="grow" /></div>
+        <span className="sec-t">{tt(mitMaterial ? "ABZÜGE AUS FUHRPARK UND MATERIAL" : "FUHRPARK-ABZÜGE")} ({d.offen.length})</span><span className="grow" /></div>
       <div className="sec-b">
-        <div className="hint">{tt("Bußgelder und Selbstbeteiligungen, die der Fuhrpark zum Abzug vorschlägt. Erst deine Bestätigung zieht ab; lehnst du ab, wird nichts abgezogen.")}</div>
+        <div className="hint">{tt(mitMaterial ? "Bußgelder, Selbstbeteiligungen und verlorenes Material, vorgeschlagen vom Fuhrpark und vom Material. Erst deine Bestätigung zieht ab; lehnst du ab, wird nichts abgezogen." : "Bußgelder und Selbstbeteiligungen, die der Fuhrpark zum Abzug vorschlägt. Erst deine Bestätigung zieht ab; lehnst du ab, wird nichts abgezogen.")}</div>
         {!darfAbzug && rechtText && <div className="hint">{rechtText}</div>}
         {q.isLoading && <div className="skel-karte" aria-busy="true"><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div>}
         {!q.isLoading && q.isError && <div className="hint rot" role="alert" data-testid="lohn-abzuege-fuhrpark-lesefehler">{tt("Fuhrpark-Abzüge nicht geladen — Seite neu laden.")}</div>}{/* M3 08.12 (audit Lohn n°13) : la lecture tombée se dit */}{!q.isLoading && !q.isError && !d.offen.length && <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>}
+        {d.materialUngelesen && <div className="hint rot" role="alert">{tt("Vorschläge des Materials nicht gelesen — Seite neu laden.")}</div>}
         {d.offen.map((v) => (
           <div key={v.id} className="kf-item orange" data-testid="fuhrpark-abzug-offen" data-id={v.id}>
             <div className="kf-item-h">

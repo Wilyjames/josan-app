@@ -20,3 +20,15 @@
    `.shell .mat-mod .hint` / `.shell .mat-verf .hint` (0,3,0).
    ============================================================ */
 label.lbl > span.hint.mat-lbl-zusatz{display:inline-block;max-width:100%;vertical-align:baseline;background:transparent;border:0;padding:0;margin:0;border-radius:0;box-shadow:none;white-space:normal;font-size:inherit;line-height:inherit}
+
+/* A4 24.12.2026 : « Verlust vom Lohn abziehen », sous la feuille ; des lignes calmes, aucune boîte dans la boîte */
+.mvl{margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.mvl p{margin:var(--sp-1) 0 var(--sp-2);font-size:var(--fs-sm);line-height:1.45}
+.mvl ul{margin:0;padding:0;list-style:none}
+.mvl li{padding:var(--sp-2) 0;border-bottom:1px solid var(--linie-weich)}
+.mvl li:last-child{border-bottom:0}
+.mvl-zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.mvl-was{flex:1 1 14rem;min-width:0;line-height:1.45}
+.mvl-stand{display:block;margin-top:var(--sp-1);font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.45}
+.mvl-form{display:grid;gap:var(--sp-2);margin-top:var(--sp-2)}
+.mvl-tun{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
