@@ -3,7 +3,7 @@
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import kugel from "../wilyPlattform1224/bilder/kugel.webp";
 import { tt } from "../../i18n.js";
-import { WILY_BEISPIELE } from "./beispiele.js";
+import { WILY_BEISPIELE } from "./ersteFragen.js";
 
 export const WER_ICH_BIN = "Ich bin Wily. Frag mich zu deiner Schicht, deinem Plan oder deinen Stunden.";
 

@@ -17,8 +17,10 @@ export const zeichenFuer = (satz) => { const t = txt(satz), z = ZEICHEN.find(([,
 
 /** Le mot d'état de la carte d'un ordre : « Entwurf — wartet auf dein Ja » → « Wartet auf dein Ja » (le point d'or le dit déjà : c'est un brouillon). */
 export const standWort = (t) => { const s = txt(t).replace(/^Entwurf\s*[—–-]\s*/i, ""); return s.charAt(0).toUpperCase() + s.slice(1); };
-/** Où en est l'ordre : « wartet » (le point est en or), « fertig » (déjà fait, rien à décider), « da » pour le reste. */
-export const zustandFuer = (t) => (/wartet auf dein Ja$/i.test(txt(t)) ? "wartet" : /^Schon erledigt/i.test(txt(t)) ? "fertig" : "da");
+/** Où en est l'ordre : « wartet » (le point est en or), « fertig » (déjà fait, rien à décider), « da » pour le reste. Qui parle peu l'allemand lit « Drück auf „Ja“ » (leicht1224.js). */
+export const zustandFuer = (t) => (/(?:wartet auf dein Ja|Drück auf „Ja“\.?)$/i.test(txt(t)) ? "wartet" : /^Schon erledigt/i.test(txt(t)) ? "fertig" : "da");
+/** Un mot d'état long (« Schon erledigt, nichts mehr zu tun », « Noch nicht gesendet. Drück auf „Ja“. ») prend la ligne entière. */
+export const standBreit = (t) => standWort(t).length > 24;
 
 /** Le plus long mot d'une phrase, en deux pas (null : tout tient) : « Krankenversicherungsnummer » est plus large que la carte d'un téléphone de 360 px à la grande taille. */
 export const wortWeit = (satz) => { const n = Math.max(0, ...txt(satz).split(/[\s/–—-]+/).map((m) => m.replace(/^\P{L}+|\P{L}+$/gu, "").length)); return n > 28 ? "2" : n > 21 ? "1" : null; };

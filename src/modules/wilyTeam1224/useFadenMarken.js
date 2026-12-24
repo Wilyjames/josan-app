@@ -4,7 +4,7 @@
 //  ③ la dernière question reste en vue : sa phrase de tête n'est jamais coupée ; un ordre plus haut que l'écran montre ses boutons. Dès que la personne
 //     touche la conversation, elle seule la fait bouger.
 import { useEffect, useState } from "react";
-import { standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "./zeichen.js";
+import { standBreit, standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "./zeichen.js";
 
 const LUFT = 20, HAND = ["wheel", "touchstart", "pointerdown"], SAETZE = ".ja-frage-t,.ja-antwort :is(.ja-kopf,.ja-satz),section.jab :is(.jab-t,dd),.ja-hoert>span";
 export const LESEN_KNOPF = '[data-anker="assistent.vorlesen"]';
@@ -22,7 +22,7 @@ export function marken(w) {
     for (const z of k.querySelectorAll("dl>div")) { const r = z.firstElementChild ? zeilenRolle(z.firstElementChild.textContent) : "", rolle = r === "wort" && wort ? "" : r; if (rolle === "wort") wort = z; setz(z, "data-rolle", rolle || null); }
     const sub = k.querySelector('[data-anker="assistent.befehl.entwurf"]>.jab-sub'), t = sub ? sub.textContent : "";
     if (sub) setz(sub, "data-wort", standWort(t));
-    setz(k, "data-wort", wort ? "" : null); setz(k, "data-zustand", sub ? zustandFuer(t) : null);
+    setz(k, "data-wort", wort ? "" : null); setz(k, "data-zustand", sub ? zustandFuer(t) : null); setz(k, "data-breit", sub && standBreit(t) ? "" : null);
   }
 }
 

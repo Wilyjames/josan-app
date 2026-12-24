@@ -28,9 +28,9 @@ import { FUER_DICH_LEER } from "../../maTeamB1/useTeamFuerDich.js";
 import { WILY_FADEN_SCHALTER, wilyFadenAn, wilyFadenSetzen } from "../schalter.js";
 import { mitWilyZeile, mitWilyFuerDich, wilyZeile } from "../imTeam.js";
 import { letzteAntwort, wartetAufJa } from "../vorschau.js";
-import { standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "../zeichen.js";
+import { standBreit, standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "../zeichen.js";
 import { tuerenImTeam } from "../tueren.js";
-import { WILY_BEISPIELE } from "../beispiele.js";
+import { WILY_BEISPIELE } from "../ersteFragen.js";
 import WilyFaden from "../WilyFaden.jsx";
 
 const JETZT = new Date(2026, 8, 28, 19, 5), an = () => schalterLeserSetzen(() => ({ [WILY_FADEN_SCHALTER]: "an" }));
@@ -102,6 +102,7 @@ describe("⑤ ce que l'habit lit dans une phrase", () => {
     const html = r(h(AuftragKarte, { befehl, stand: "offen", onJa() {}, onNein() {} })), sub = html.match(/<p class="jab-sub">([^<]+)<\/p>/)[1];
     expect(zustandFuer(sub)).toBe("wartet"); expect(standWort(sub)).toBe("Wartet auf dein Ja"); expect([...html.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => zeilenRolle(m[1]))).toEqual(["wort", "an"]);
     expect(standWort("Entwurf — so nicht möglich")).toBe("So nicht möglich"); expect(zustandFuer("Dein Auftrag")).toBe("da"); expect(zustandFuer("Schon erledigt, nichts mehr zu tun")).toBe("fertig"); expect(zeilenRolle("Grund")).toBe("");
+    for (const [t, z, breit] of [["Entwurf — wartet auf dein Ja", "wartet", false], ["Noch nicht gesendet. Drück auf „Ja“.", "wartet", true], ["Noch nicht gesendet. So geht es nicht.", "da", true], ["Schon erledigt, nichts mehr zu tun", "fertig", true], ["Dein Auftrag", "da", false], ["Es fehlt noch etwas", "da", false]]) { expect(zustandFuer(t), t).toBe(z); expect(standBreit(t), t).toBe(breit); }
     for (const anker of ["assistent.befehl.entwurf", "assistent.befehl.vorschau", "assistent.befehl.ja", "assistent.befehl.nein"]) expect(html).toContain(`data-anker="${anker}"`);
   });
   it("l'icône d'un fait", () => {

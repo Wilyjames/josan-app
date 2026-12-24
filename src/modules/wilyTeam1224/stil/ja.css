@@ -11,17 +11,18 @@
 #wily-faden section.jab .jab-t{order:-2;margin:.75rem 0 0;font-size:var(--wtm-20);font-weight:600;line-height:1.32;letter-spacing:-.028em;color:#fbf8ef;font-variant-numeric:lining-nums;text-wrap:balance}
 #wily-faden section.jab[data-wort] .jab-t{order:-3;grid-column:2;grid-row:1;align-self:center;justify-self:end;margin:0;overflow:hidden;font-size:var(--wtm-12);font-weight:400;line-height:1.4;letter-spacing:0;color:#9fadc0;text-align:right;text-overflow:ellipsis;white-space:nowrap}
 
-/* « Schon erledigt, nichts mehr zu tun » : une phrase longue, elle prend la ligne entière */
-#wily-faden section.jab[data-wort][data-zustand="fertig"] .jab-t{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+/* « Schon erledigt, nichts mehr zu tun », « Noch nicht gesendet. Drück auf „Ja“. » : une phrase longue, elle prend la ligne entière */
+#wily-faden section.jab[data-wort][data-breit] .jab-t{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
 #wily-faden section.jab[data-zustand="fertig"] [data-pruefung]::before{background:#8492a6}
 
 /* le mot d'état, avec son point */
 #wily-faden section.jab [data-anker="assistent.befehl.entwurf"]{display:contents}
 #wily-faden section.jab [data-anker="assistent.befehl.entwurf"]>*{grid-column:1/-1}
 #wily-faden section.jab [data-anker="assistent.befehl.entwurf"]>.jab-sub{order:-4;grid-column:1;grid-row:1;display:flex;align-items:center;font-size:0;line-height:0}
-#wily-faden section.jab:is(:not([data-wort]),[data-zustand="fertig"]) [data-anker="assistent.befehl.entwurf"]>.jab-sub{grid-column:1/-1}
+#wily-faden section.jab:is(:not([data-wort]),[data-breit]) [data-anker="assistent.befehl.entwurf"]>.jab-sub{grid-column:1/-1}
 #wily-faden section.jab [data-anker="assistent.befehl.entwurf"]>.jab-sub::before{content:"";flex:none;width:.4375rem;height:.4375rem;margin:0 .75rem 0 .25rem;border-radius:50%;background:#8492a6}
 #wily-faden section.jab [data-anker="assistent.befehl.entwurf"]>.jab-sub::after{content:attr(data-wort);font-size:var(--wtm-13);font-weight:600;line-height:1.4;color:var(--wtm-nacht-leise);white-space:nowrap}
+#wily-faden section.jab[data-breit] [data-anker="assistent.befehl.entwurf"]>.jab-sub::after{min-width:0;white-space:normal;text-wrap:balance}
 #wily-faden section.jab[data-zustand="wartet"] [data-anker="assistent.befehl.entwurf"]>.jab-sub::before{background:#f0d78f;box-shadow:0 0 0 .25rem #f0d78f2e}
 #wily-faden section.jab[data-zustand="wartet"] [data-anker="assistent.befehl.entwurf"]>.jab-sub::after{color:var(--wtm-nacht-gold)}
 

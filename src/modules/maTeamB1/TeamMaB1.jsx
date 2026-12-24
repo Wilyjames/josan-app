@@ -152,7 +152,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   useEffect(() => {
     const s = fadenStart.current; if (!s) return;
     standardOffen.current = true;
-    if (s.dispo || s.wily) { fadenStart.current = null; oeffne({ art: s.wily ? "wily" : "dispo" }); return; }
+    if (s.dispo) { fadenStart.current = null; oeffne({ art: "dispo" }); return; } if (s.wily) { fadenStart.current = null; oeffne({ art: "wily" }); return; }
     const z = zeilen.find((x) => x.konvId === s.konvId || (x.fragmente || []).includes(s.konvId));
     if (!z && !(privatFertig && String(s.konvId).startsWith("d_"))) return;   // pas encore lu ; un fil inconnu laisse la liste
     fadenStart.current = null;
