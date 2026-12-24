@@ -413,7 +413,7 @@
 .ln-p1212 .p12-archiv > summary::-webkit-details-marker { display: none; }
 .ln-p1212 .p12-archiv > summary::before { content: "›"; display: inline-block; width: 10px; font-size: var(--fs-md); transition: transform .15s var(--p12-ease); }
 .ln-p1212 .p12-archiv[open] > summary::before { transform: rotate(90deg); }
-.ln-p1212 .p12-archiv > summary > b { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--p12-sunk); line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.ln-p1212 .p12-archiv > summary > b { flex: none; white-space: nowrap; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--p12-sunk); line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
 .ln-p1212 .p12-archiv > summary:hover { color: var(--p12-ink); }
 .ln-p1212 .p12-archiv .p12-prow { opacity: .78; }
 .ln-p1212 .p12-prow + .p12-prow { border-top: 1px solid var(--p12-line); }
