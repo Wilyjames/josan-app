@@ -1,16 +1,13 @@
-# Tête B, état du 24.12. (c4/next-tout-1223 @ f24afb2d1cf)
+# Tête B, état du 24.12., 05:50 (c4/next-tout-1223 @ b9dbc30d6a8)
 
-Contient la production b0fc4a154d08, les suites de COORD4 (abad7f0c93c, ee74bfef6aa), K7 (d87ecf7f6e2, 2a9bff2f406), K11 (252a83ac0e6) et S1 (c2126a22656, relu BON par C4-ABNAHME-2). Clés et migrations : `TETE-B-1224.md`.
+Contient la production h102 `8e8b22d0e34`, COORD4 b2f5617e3fc, COORD2 h103b 3ca2c68fa5c, A6 b38eddb6cbc (salaires), S1 ec1c85bc348 (BON d'ABNAHME-2), A4 797d7dc5737, K11 83bd145bb95, la page 737af3e7174. Clés et migrations : `TETE-B-1224.md`.
 
-**À ne pas poser, à ne pas allumer :** 20261223540100 et 520400 touchent l'argent, le Chef les lit d'abord ; 674000 et 150700 aussi restent dehors. Les quatre sont absentes de la tête.
+**À ne pas poser, à ne pas allumer :** 20261223540100 et 520400 touchent l'argent, le Chef les lit d'abord ; 674000 et 150700 restent dehors aussi. Les quatre sont absentes de la tête.
 
-- Code de l'app identique à 605e7f4762e ; après, seulement des tests, des listes de gardes et des registres.
-- Construit sur 605e7f4762e, sans erreur. Ouvert : Lage chefin 360 et 1440, Einsatzleitung 768, plan du Mitarbeiter 360 : aucune erreur de l'app.
-- En-tête, bande, menu et barre du bas contre la production (360 pour quatre profils, 768 pour QM) : style et position identiques ; seuls des compteurs diffèrent. chefin, Einsatzleitung et Verwaltung à 768 : mesurés sur c7af9f9dafa, pas sur ce sha.
-- Bancs ciblés : 548 fichiers, 4 rouges, corrigés et verts rejoués seuls.
-- Série entière en six parties, jouée sur dfdd284a4a0 et **pas** sur ce sha : partie 1 finie (1882 fichiers, 5 rouges corrigés), partie 2 en cours ; K11 3 et 4, P1 5 et 6.
-- Bancs PGlite des migrations neuves (27 fichiers, en local, données inventées) : en cours. 530000 n'a pas de banc à son nom.
-- Pas fait : LAUF-4 `liens`, à refaire par MA-2 quand le sha ne bouge plus.
+- Construction, ouverture, en-tête (360 et 768) et bancs ciblés : **en cours sur ce sha.**
+- Bancs PGlite, en local, données inventées : 33 fichiers. 32 verts. Un essai rouge : « zwilling_eine_hand_lesen plus rapide » (50 ms contre 44) ; les réponses sont justes. 530000 n'est jouée que dans la chaîne entière.
+- Série entière en six parties : jouée sur dfdd284a4a0, **pas** sur ce sha. Parties 1 et 2 (Z2) et 3 et 4 (K11) finies, rouges réparés ; parties 5 et 6 chez P1.
+- Pas fait : LAUF-4 `liens`, à refaire quand le sha ne bouge plus.
 - `liens-format` : le registre LAUF-4 fait 18,17 Mo pour une borne de 20 : à surveiller.
 - Non joués : 431 bancs « à serveur » (interdits, ils pourraient toucher un vrai serveur).
 
