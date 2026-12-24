@@ -1,4 +1,15 @@
-# « nicht gelesen » disparaît, et Josan fait tous les Aufträge (ordre du Chef, 24.12., 15:40, URGENT)
+# Josan et le Zwilling LISENT la donnée, et Josan fait tous les Aufträge (ordres du Chef, 24.12., 15:40 et 16:19, URGENT)
+
+## LE SENS DE L'ORDRE (le Chef, 16:19, mot pour mot ; passe avant tout ce qui suit)
+> « Il ne sagit pas d effacer nicht gelesen..il sagit que le systeme doit avoir acces aux donnes et pouvoir lire..que ca soit le jumeau ou le josan assistant »
+
+Changer la phrase n'est PAS le travail. Le travail : la donnée existe quelque part, le Zwilling ou Josan va la chercher, la lit et s'en sert. Pour CHAQUE endroit :
+1. Où vit la donnée ? (table, `app_state` / `kv_zeilen`, fonction du serveur, fichier). La nommer.
+2. Pourquoi l'app ne la lit pas ? Jamais demandée ; demandée seulement par un autre écran ; mauvais endroit ou ancien format ; fonction du serveur absente ; droit refusé à un profil qui l'a déjà ailleurs ; trop lente, abandonnée.
+3. Brancher la vraie lecture, par la porte commune (S1 pour Josan, le lecteur de la ville pour le Zwilling), pour les deux à la fois : ce que l'un sait lire, l'autre le sait aussi.
+4. La preuve : la VRAIE valeur à l'écran ou dans la réponse, égale à celle de la base du banc.
+« nicht eingetragen » seulement si la source a été lue et que le champ est vide. Les droits des profils ne changent pas.
+**Le compte à rendre, trois nombres :** données vraiment lues maintenant · champs lus et vides · seulement la phrase changée (ce dernier est un travail à refaire). Une phrase changée sans lecture branchée ne compte pas comme réparée.
 
 ## Le constat
 « nicht gelesen » / « nicht gemessen » / « konnte gerade nicht gelesen werden » est écrit environ 4 900 fois dans le code, pour quatre choses différentes. Exemple faux : « Jubiläen: nicht gelesen. Bei niemandem ist der Eintritt eingetragen. » : la liste EST lue, il manque une saisie.

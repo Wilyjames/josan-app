@@ -46,3 +46,9 @@ C'est donc LE concept qui fait foi : F/SMART-ZWILLING-TIEF-1224.md.
 ## 24.12., 16:04 (mot pour mot)
 > « 4. A4 : Josan pour Fuhrpark, Kraftstoff et Material 5. A5 : Josan pour le Lohn 6. A6 : Josan pour Urlaub et Personal 7. MA-TELEFON ceci reste avec opus »
 Donc : A4, A5, A6, MA-TELEFON restent sur Opus. S1, S2, Z0 passent sur Fable 5.2 : leur travail mis à l'abri, puis repris par des fenêtres neuves.
+
+## 24.12., 16:06 à 16:19 (mot pour mot)
+> « J'ai déjà mis moi-même, manuellement. » (S1, S2, Z0, A5 et LOTS-VILLE tournent sur Fable 5.2 ; leurs fenêtres restent.)
+> « Relance tout ce qui a été interrompu. Que ça continue là où ça s'est arrêté. »
+> « Les 4 fenêtres ne peuvent pas encore commencer parce qu'il y a trop de fenêtres. La limite a été atteinte. »
+> « Il ne sagit pas d effacer nicht gelesen..il sagit que le systeme doit avoir acces aux donnes et pouvoir lire..que ca soit le jumeau ou le josan assistant »
