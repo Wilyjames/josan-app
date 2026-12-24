@@ -4,7 +4,7 @@
 //  Kette. 0 », « 0 läuft », là où il y avait 7, 2 et 8. Les blocs de la Lage savent déjà dire « nicht gelesen » ;
 //  il leur manquait de le savoir. Un nombre au-dessus de zéro, et tout zéro quand tout est lu, restent tels quels.
 // ============================================================
-import { nichtAllesGeladen, planTagUngelesen } from "../../lib/planUngelesen.js";
+import { nichtAllesGeladen, planTagUngelesen, nurOhneRecht } from "../../lib/planUngelesen.js";
 import { usePlanUngelesen } from "../../lib/planUngelesenHook.js";
 import { useSyncExternalStore } from "react";
 import { eigenesFehltNoch, zustandAbonnieren } from "../zwillingZustand/zustand.js";
@@ -40,7 +40,9 @@ export function lageEhrlich(roh, { fehlt = wasFehlt() } = {}) {
   // La file réunit toutes les sources : vide alors qu'une manque, elle n'est pas « rien d'ouvert ».
   if (k && k.gelesen && leer(k.aufgaben)) { aus.gelesen = false; aus.kompass = { ...k, gelesen: false }; }
   if (lage.horizontZahlen) aus.horizontZahlen = Object.fromEntries(Object.entries(lage.horizontZahlen).map(([h, n]) => [h, n === 0 ? "–" : n]));
-  if (leer(lage.fristKetten)) aus.fristKetten = null;
+  // JUMEAU-2 (24.12.2026) : seulement des refus de droit (ce profil ne lira jamais ces magasins) : la liste des Fristen, faite de ce que le profil LIT, est vraie
+  // quand elle est vide. Avant : « nicht gemessen » pour toujours (Administrator, Lohn, QM, Statistik, Kraftstoff). Une lecture tombée, ou la première file en route : comme avant.
+  if (leer(lage.fristKetten) && (fehlt || !nurOhneRecht())) aus.fristKetten = null;
   if (kt && kt.gelesen && !kt.laeuft && leer(kt.wartetAufDich) && (fehlt || nichtAllesGeladen(KETTEN))) aus.ketten = { ...kt, gelesen: false, laeuft: null, wartetAufAndere: null };
   if (Array.isArray(lage.dimensionen)) aus.dimensionen = lage.dimensionen.map((d) => (d && d.zahl === 0 ? { ...d, zahl: null, grund: fehlt === "unterwegs" ? "Die Quellen dieser Dimension werden noch gelesen." : "Die Quellen dieser Dimension wurden nicht gelesen." } : d));
   return aus;

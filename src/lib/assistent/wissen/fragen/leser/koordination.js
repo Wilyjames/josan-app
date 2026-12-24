@@ -32,7 +32,7 @@ export const KOORDINATION = {
     leser(x) {
       const ziel = { view: "todos" }, z = zeitraum(x.f, "tag");
       const T = meinArbeitstag(meineTodos(x.q.kooListe.todos.filter(lebt), { rolle: x.drole, id: x.kontext.kontoId }), x.jetzt);
-      const zeile = (t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"} (${fristWort(x, t)})`, ziel });
+      const zeile = (t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"} (${fristWort(x, t)})`, ziel, aufgabe: txt(t.titel) });
       if (x.f.zeit.genannt && z.von !== x.heute) {
         const l = [...T.ueberfaellig, ...T.heute, ...T.spaeter].filter((t) => { const f = tagVon(massgeblicheFrist(t)); return f >= z.von && f <= z.bis; });
         return satz(l.length ? `${z.wort}: ${zahlWort(l.length, "Aufgabe von dir ist", "Aufgaben von dir sind")} fällig.` : `${z.wort}: Keine Aufgabe von dir ist fällig.`, l.map(zeile), { ziel });
@@ -58,12 +58,12 @@ export const KOORDINATION = {
       if (nurMeine(x)) {
         const ziel = { view: "todos" }, T = meinArbeitstag(meineTodos(x.q.kooListe.todos.filter(lebt), { rolle: x.drole, id: x.kontext.kontoId }), x.jetzt), l = T.ueberfaellig, ohne = T.ohneFrist.length;
         const grenze = [ohne ? `${zahlWort(ohne, "offene Aufgabe hat", "offene Aufgaben haben")} keine Frist und ${ohne === 1 ? "kann" : "können"} nicht überfällig sein.` : "", "Das sind nur deine Aufgaben. Die der anderen siehst du nicht."].filter(Boolean).join(" ");
-        return satz(l.length ? `${zahlWort(l.length, "Aufgabe von dir ist", "Aufgaben von dir sind")} überfällig.` : "Keine Aufgabe von dir ist überfällig.", l.map((t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"}: seit ${datum(tagVon(massgeblicheFrist(t)))}`, ziel })), { ziel, grenze });
+        return satz(l.length ? `${zahlWort(l.length, "Aufgabe von dir ist", "Aufgaben von dir sind")} überfällig.` : "Keine Aufgabe von dir ist überfällig.", l.map((t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"}: seit ${datum(tagVon(massgeblicheFrist(t)))}`, ziel, aufgabe: txt(t.titel) })), { ziel, grenze });
       }
       const ab = abteilungIn(x.f.text), alle = offene(x).filter((t) => !ab || ab.rollen.includes(t.besitzerRolle)), l = alle.filter((t) => istUeberfaellig(t, x.jetzt)), ohne = alle.filter((t) => !massgeblicheFrist(t)).length;
       const grenze = ohne ? `${zahlWort(ohne, "offene Aufgabe hat", "offene Aufgaben haben")} keine Frist und ${ohne === 1 ? "kann" : "können"} nicht überfällig sein.` : undefined, ort = ab ? ` bei ${ab.label}` : wer(x);
       if (!l.length) return satz(`Keine Aufgabe ist überfällig${ort}.`, [], { ziel: ALLE, grenze });
-      return satz(`${zahlWort(l.length, "Aufgabe ist", "Aufgaben sind")} überfällig${ort}.`, l.map((t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"}: ${traeger(t)}, seit ${datum(tagVon(massgeblicheFrist(t)))}`, ziel: ALLE })), { ziel: ALLE, grenze });
+      return satz(`${zahlWort(l.length, "Aufgabe ist", "Aufgaben sind")} überfällig${ort}.`, l.map((t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"}: ${traeger(t)}, seit ${datum(tagVon(massgeblicheFrist(t)))}`, ziel: ALLE, aufgabe: txt(t.titel) })), { ziel: ALLE, grenze });
     },
   },
   "koo-f4": {

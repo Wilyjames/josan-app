@@ -66,7 +66,8 @@ const FAELLE = [
 // Réunion c4/app-gesamt-1223, 23.12 : les deux ensemble, plus les guillemets allemands d'une aide (« Außendienst » → „Außendienst“, S2). Comparé balise par
 // balise au rendu de la production h96k : ces mots seuls changent, aucun montant, aucune heure.
 // S5, 24.12.2026 : comparé balise par balise à f58db7130e7 : le « W » de Wily à la place du « J » dans le bouton, et le Prüfassistent refait (8a539089799, ordre du Chef : phrase, liste alignée, pied de carte). Aucun montant, aucune heure, aucun mot en moins.
-const ECRAN_MD5_AUS = "cffa982644883d44795e6a7463f375d5";
+// Réunion du train 33 (24.12.2026) : comparé balise par balise au train 32 : le seul écart est le bloc « Arbeitgeberanteile » de Z2 dans Konditionen (deux rendus sur six) ; aucun montant, aucune heure.
+const ECRAN_MD5_AUS = "4e7002ddcc12562ed637d8fb20095aba";
 
 describe("AUS · l'écran rendu est celui d'avant, octet pour octet", () => {
   it("md5 des six rendus = la base", () => {

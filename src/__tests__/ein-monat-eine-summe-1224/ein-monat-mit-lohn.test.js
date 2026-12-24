@@ -1,7 +1,9 @@
 // GEGENPROBE, ZWEITER TEIL (24.12.2026, COORD 18:54) : derselbe Beweis, mit ALLEM : Lohn (auch vom Server gerechnet, Funktion von Z2),
-// Unterkunft, Mietmaterial, Schulung, PSA, Bußgeld, dazu die sieben Quellen des ersten Teils. Erfundene Welt, Oktober 2026.
+// Unterkunft, Mietmaterial, Schulung, PSA, Bußgeld (durch seine Tür im Fuhrpark), dazu die sieben Quellen des ersten Teils. Erfundene Welt, Oktober 2026.
 // Eine Summe, auf den Cent, an sechs Stellen : Ledger + Lohn, Rentabilität, Kosten & Erlöse, GF-Cockpit, Wirtschaft, Wily (er zählt ohne Lohn und sagt es).
 import { it, expect, beforeAll, afterAll, vi } from "vitest";
+// Der Bußgeld-Typ des Fuhrparks hängt am Schalter fuhrpark:bussgeld_abzug (in der Produktion an) ; er wird über backendFlag gelesen. Alle anderen Schalter bleiben, wie sie ohne Karte sind.
+vi.mock("../../data/backendFlag.js", async (orig) => { const o = await orig(); return { ...o, schalterAn: (d) => (d === "fuhrpark:bussgeld_abzug" ? true : o.schalterAn(d)) }; });
 import { MEM, setDemo, sSet, sGet } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { demoData } from "../../lib/demoData.js";
@@ -17,6 +19,7 @@ import { lohnQuellenLesen } from "../../modules/statistik/lohnPforte.js";
 import { LOHN_SERVER_QUELLEN } from "../../modules/statistik/lohnServer1224.js";
 import * as PAKET from "../../../supabase/functions/lohnkosten-rechnen/rechner.gen.js";
 import { arbeitgeberSatz } from "../../modules/statistik/arbeitgeberAnteil1224.js";
+import { defizitPosten } from "../../modules/statistik/logic.js";
 import { anschlussRentab } from "../../modules/statistik/wirtschaftGleich1224.js";
 import { pilotUebersicht } from "../../modules/statistik/wirtschaft.js";
 import { wirtschaftLage } from "../../modules/statistik/wirtschaftLage.js";
@@ -50,11 +53,12 @@ beforeAll(async () => {
       { id: "vw-2", kategorie: "psa_kleidung", bezeichnung: "Warnwesten", betrag: SOLL.psa, datum: "2026-10-07" }] };
   MEM["state:fuelreq"] = { transaktionen: [], belege: [], anfragen: [{ id: "a1", name: "Max Muster", maId: "m1", status: "angenommen", betragVorschlag: SOLL.kraftstoff, betragFreigegeben: SOLL.kraftstoff, createdAt: "2026-10-12T08:00:00Z", schichtInfo: { baustelle: "Bau A", datum: "2026-10-12" } }] };
   MEM["state:unterkunft"] = { unterkuenfte: [{ id: "h1", name: "Haus Probe", plaetze: 1, kostenMonat: SOLL.unterkunft, baustelle: "Bau A", vertragsBeginn: "2026-10-01", vertragsEnde: "2026-10-31", belegungen: [] }] };
-  MEM["state:statistik"] = { zuordnungen: {}, eigeneKosten: [{ id: "ek-1", kategorie: "frei", kategorieFrei: "Gerüst", betrag: SOLL.eigen, datum: "2026-10-09", baustelle: "Bau A", verteilungsregel: "direkt" },
-    { id: "ek-2", kategorie: "frei", kategorieFrei: "Bußgeld", betrag: SOLL.bussgeld, datum: "2026-10-13", verteilungsregel: "pauschal_gleich" }] };
+  MEM["state:statistik"] = { zuordnungen: {}, eigeneKosten: [{ id: "ek-1", kategorie: "frei", kategorieFrei: "Gerüst", betrag: SOLL.eigen, datum: "2026-10-09", baustelle: "Bau A", verteilungsregel: "direkt" }] };
   await F.kfzKostenSpeichern({ ...R, art: "leasing", fahrzeugId: "f1", betrag: SOLL.leasing, datum: "2026-10-02" });
   await F.versicherungSpeichern({ ...R, fahrzeugId: "f1", kennzeichen: "XX-UE 1", versicherungsnummer: "V1", beitrag: SOLL.versicherung, von: "2026-10-01", bis: "2026-10-31" });
   await F.ereignisSpeichern({ ...R, typ: "panne", fahrzeugId: "f1", datum: "2026-10-14", beschreibung: "x", kosten: SOLL.panne });
+  // Das Bußgeld durch seine echte Tür : ein Ereignis des Fuhrparks vom Typ « bussgeld » (Uhrzeit und Betrag sind Pflicht).
+  await F.ereignisSpeichern({ ...R, typ: "bussgeld", fahrzeugId: "f1", datum: "2026-10-13", uhrzeit: "10:15", beschreibung: "zu schnell", kosten: SOLL.bussgeld });
   const a = await M.inventarSpeichern({ rolle: "material", name: "Prüfstück", kategorie: "sonstiges", bestand: 10, mindest: 0, preis: SOLL.material });
   await M.bewegungBuchen({ ...R, artikelId: a.id, typ: "ausgabe", baustelle: "Bau A", menge: 1, wer: "x", empfaenger: "Max Muster" });
   queryClient.clear(); st = await statistikDatenLaden();
@@ -66,6 +70,13 @@ afterAll(() => { vi.useRealTimers(); setDemo(false); });
 it("① das Ledger : jede Sachquelle einmal im Oktober, auf den Cent", () => {
   const okt = st.alleKosten.filter((p) => String(p.datum || "").slice(0, 7) === MO);
   expect(okt.reduce((s, p) => s + ct(p.betrag), 0), JSON.stringify(st.alleKosten.map((p) => [p.id, p.datum, p.betrag]))).toBe(sachCt);
+});
+
+it("①b das Bußgeld hat seinen eigenen Namen : nicht « Reparatur », und es zählt beim Posten Kfz", () => {
+  const b = st.alleKosten.filter((p) => p.kategorieFrei === "Bußgeld");
+  expect(b.map((p) => [p.quelle, p.betrag, p.datum])).toEqual([["fuhrpark_ereignis", SOLL.bussgeld, "2026-10-13"]]);
+  expect(b[0].bezeichnung).toMatch(/^Bußgeld/);
+  expect(defizitPosten(b[0].kategorie, b[0].kategorieFrei), "es bleibt beim Posten Kfz").toBe("kfz");
 });
 
 it("② der Lohn : was der Server ablegt (brutto) gibt, mit dem Arbeitgeberanteil der Statistik, auf den Cent den Lohn des Schirms", async () => {
