@@ -253,3 +253,10 @@ Aucune clé, aucune migration, rien posé.
 - **Unfall** : une déclaration refusée après coup se dit dans l'app (`src/components/UnfallAbgelehntHinweis.jsx`).
 - **Tests** : 573 fichiers liés, 4289 essais, 3 fichiers rouges (lauf4 : kontrollen, leser-anker-poser, liens), les mêmes sur 802bae9121a.
 - **Pas prouvé** : un vrai téléphone, Safari, l'arrivée d'une Panne en base, Tausch et Vorschuss sans réseau.
+
+## Petits restes et derniers gestes sans réseau · c4/h98-ma-reste-1224
+- **Où** : `c4/h98-ma-reste-1224` @ f44706a2f92, réuni avec c4/h98-naechste-1224 @ e95490ce4d8. Contient c4/h98-ma-abend-1224 @ 21aa09a3b16. Ni clé, ni migration, ni App.jsx.
+- **Fait** : un seul mot d'accueil avant 5 h, contrat de la semaine dans Stunden sans Einsatz, brouillon du Tank effacé par « Abbrechen ».
+- **À savoir** : l'entête du bureau lit la même règle, il dit donc aussi « Schöne Nacht » avant 5 h.
+- **Tests** : 336 fichiers liés, 3156 essais. Deux rouges : l'accueil, qui fixait l'ancien mot, mis à jour et vert ; `c3-tausch-verlauf-1220`, déjà rouge sur e95490ce4d8.
+- **Pas prouvé** : un vrai téléphone, Safari ; le contrat (G4) par un test seulement.
