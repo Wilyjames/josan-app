@@ -349,3 +349,7 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - Neuf magasins partaient deux fois : entiers, puis comme « part propre ». L'app ne prend la part que si la ligne entière est refusée. Le serveur ne calcule plus que les parts utiles ; une app plus ancienne reçoit la même réponse au caractère.
 - Lecture n° 14 : les verdicts de protection gardés servent bien ; ils s'effacent à chaque clé changée ou migration posée, donc souvent aujourd'hui, rarement un jour normal. `netz_eskalation_lesen` (0,64 s) et `netz_zwilling_verlauf` (0,44 s) étaient des premières fois. Le lot 009900 prévu pour elles est abandonné : 8 ms gagnées avec les vraies données.
 - Correction sur 009100 : les 112 → 8 ms des points de note valent pour un gros volume. En production cette lecture ne prenait déjà que 13 ms ; le vrai gain de 009100 est le catalogue.
+
+**Z1 · V5, les verdicts gardés (24.12., 20:30)** — `c4/z1-schutz-abdruck-1224` @ bfdaf5e25d1. Migration 20261224010800.
+- Lecture n° 14 : 410 verdicts gardés, 0 encore valable. L'empreinte prenait la ligne entière des clés. Elle ne prend plus que celles que le juge lit : toutes les `netz:…` et quatre autres, liste tirée du code de la base.
+- Au banc, après une clé étrangère allumée : `netz_eskalation_lesen` 160 → 30 ms, `netz_zwilling_verlauf` 1 228 → 493 ms. Après la pose, un premier calcul complet, puis plus.
