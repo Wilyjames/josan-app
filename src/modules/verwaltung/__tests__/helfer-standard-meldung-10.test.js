@@ -54,7 +54,7 @@ describe("Meldung 10 — Helfer ist die Standardfunktion", () => {
     // standard) et joue la fabrique.
     const src = quelle();
     expect(src).toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
-    expect(src).toMatch(/import \{[^}]*\bstandardFunktion \} from "\.\.\/lib\/funktionen\.js"/);
+    expect(src).toMatch(/import \{[^}]*\bstandardFunktion\b[^}]*\} from "\.\.\/lib\/funktionen\.js"/);
     const fiche = ficheMitSpur({ sperre: null, uid: () => "neu-1", standardFunktion, logEreignis: () => Promise.resolve() });
     expect(fiche.funktionen).toEqual(["200 HELFER"]);
     // et sans fonction passée, la fabrique prend la même : Helfer

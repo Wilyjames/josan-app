@@ -33,7 +33,7 @@ import { urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, ue
 import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung.js"; import { maTagesBoden } from "../../zeitbefund/maTagesBoden.js";
 import { stundenkontoSoll, vertragsWochenstunden } from "../../lohn/vertragsWochen.js";   // vertragsWochenstunden : M9 (02.12) Stundenkonto erklärt (hier : le Soll semaine par semaine, même règle)
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
-import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
+import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js"; import { abwesendSofortAn, monateDerAbwesenheiten, stundenOhneAbwesende } from "../../lohn/abwesendSofort1224.js";
 import { buerotageAnzeigeAn } from "../../../lib/buerotageAnzeige.js"; import { eigeneBueroTage } from "../../verwaltung/bueroTageEigene.js";   /* T45.3 P60 (b) : ses Bürotage confirmés, sous ma:buerotage_anzeige AUS */ import { zeitMeldungAn, fremdFuerZeile } from "../../zeitMeldung/logic.js"; import { NachmeldenForm, ReklamierenForm, MeineMeldungen } from "../../zeitMeldung/ZeitMeldung.jsx";   // T05 (12.11, M1.ba-13) : Tag nachmelden / Reklamieren, derrière read_from["zeit:nachmeldung_reklamation"]
 import { kontoErklaerungAn, kontoWochen, vertragGruppen, kontoLuecken } from "./kontoErklaerung.js";   // M9 (02.12) Stundenkonto erklärt (hier : stunden:konto_erklaerung_1202, affichage seul)
 import "../urlaubBlatt.css";   // 2c (n°7) : la feuille palette de « Urlaub beantragen » (AntragModal typ=urlaub, App.jsx)
@@ -181,10 +181,12 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const [jetztMin] = useState(() => Math.floor(Date.now() / 60000));
   // Geleistet / Konto : nur was zählt (BestaetigungsTor). Geplant : die geplante Schicht der Prod (`geplanteSchicht` :
   // zählt ODER wartet auf Antwort) — wie der Plan (« 5 Einsätze · 40:00 h ») ; eine vergangene unbestätigte zählt nie.
-  const all = useMemo(() => allEinsaetze(data).filter((e) => stundenSchichtGehoert(e, name, maId))   /* n°38 : AUS = gleicherName(e.name, name), mot pour mot */
+  const sofort = abwesendSofortAn(), sofortMonate = useMemo(() => (sofort ? monateDerAbwesenheiten(antraegeU, isoDay(new Date(jetztMin * 60000))) : []), [sofort, antraegeU, jetztMin]), sofortZu = useGeschlosseneMonate(sofortMonate), sofortFehlt = !!useLeseFehler("state:monatsabschluss");   // lohn:abwesend_sofort_1224
+  const alleRoh = useMemo(() => allEinsaetze(data).filter((e) => stundenSchichtGehoert(e, name, maId))   /* n°38 : AUS = gleicherName(e.name, name), mot pour mot */
     .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
     .filter((e) => e.date && (e.wirk.zaehlt || (geplanteSchicht(e) && !istGeleistet(e, new Date(jetztMin * 60000)))))
     .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e), gemeldet: gemeldeteZeit(befund, e), abgelehnt: istAbgelehnt(befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null), ablehnGrund: ablehnGrund(befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null), seit: gemeldetSeit(befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null), konstat: konstatWartet(befund, e), lohn: maIstLage(befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null, { name }) } })), [data, name, befund, jetztMin, maId]);
+  const all = useMemo(() => (sofort && !sofortFehlt ? stundenOhneAbwesende(alleRoh, { antraege: antraegeU, freigaben: vwMa.urlaubFreigaben, zu: sofortZu, istFuer: befund && typeof befund.istFuer === "function" ? (e) => befund.istFuer(e) : null, geleistet: (e) => istGeleistet(e, new Date(jetztMin * 60000)) }) : alleRoh), [sofort, sofortFehlt, alleRoh, antraegeU, vwMa.urlaubFreigaben, sofortZu, befund, jetztMin]);
   const teil = useMemo(() => maStundenTeilen(all, new Date(jetztMin * 60000)), [all, jetztMin]);
   const zr = teil.zeitraum;
   const heute = isoDay(new Date(jetztMin * 60000));

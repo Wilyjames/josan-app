@@ -240,7 +240,7 @@ export const istLaufZeile = (a) => !!a && txt(a.stand) === "offen" && !!a.geste 
 
 // ---- ⑤ « Mach das rückgängig », et la seconde message (§15 réponse 10) ------
 export const NICHTS_ZURUECK = Object.freeze({ code: "nichts_zurueck", text: "In diesem Gespräch gibt es nichts, was Wily zurücknehmen kann." });
-const ZURUECK = /^(bitte\s+)?((mach|mache|nimm)\s+(das|es|den\s+letzten\s+(auftrag|schritt|vorschlag))\s+(wieder\s+)?(rückgängig|rueckgaengig|zurück|zurueck)|rückgängig(\s+machen)?|annule(\s+(ça|cela))?|cofnij(\s+to)?|anulează(\s+asta)?|geri\s+al|undo(\s+(that|this|it))?)\s*[.!]*$/iu;
+const ZURUECK = /^(bitte\s+)?((mach|mache|nimm)\s+(das|es|den\s+letzten\s+(auftrag|schritt|vorschlag))\s+(bitte\s+)?(wieder\s+)?(rückgängig|rueckgaengig|zurück|zurueck)|rückgängig(\s+machen)?|annule(\s+(ça|cela))?|cofnij(\s+to)?|anulează(\s+asta)?|geri\s+al|undo(\s+(that|this|it))?)\s*[.!]*$/iu;
 export const willZurueck = (satz) => ZURUECK.test(txt(satz));
 
 /**
