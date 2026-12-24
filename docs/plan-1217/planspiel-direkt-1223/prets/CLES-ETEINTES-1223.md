@@ -7,7 +7,7 @@ Une clé allumée par COORD2 après 21:58 peut encore figurer ici.
 Refait à partir de la carte de la production de 03:10 (`registre/stand-prod.json`). En production : b0fc4a154d0. Tête B : f133cf8e3bd, plus d87ecf7f6e2.
 **52 vraies clés éteintes : 5 à allumer maintenant, 5 avec la tête B, 6 à corriger, compléter ou revoir d'abord, 26 fermées ou refusées par le Chef, 7 qui attendent son mot, 1 qui ne montre rien, 1 arrêt, 1 qui attend la page de la ville.**
 
-**Avec la tête B, toutes ensemble (K7, 24.12., 04:35)** : jouées sur 0e1404840f1, base inventée, 16 profils, 390 et 1440, éteintes puis allumées ensemble. Aucune page plus large que l'écran, aucune erreur nouvelle, le bureau reste le même. **BON à allumer : les six.** À rejouer vite sur le sha vert de Z2 s'il change ces fichiers.
+**Avec la tête B, toutes ensemble (K7, 24.12., 04:35)** : jouées sur 0e1404840f1, base inventée, 16 profils, 390 et 1440, éteintes puis allumées ensemble. Aucune page plus large que l'écran, aucune erreur nouvelle, le bureau reste le même. **BON à allumer : les six.** Rejouées à 05:40 sur la réunion de COORD2, `c2/h103-1224` @ dfeb7a44eb4 : même résultat, les six **BON** ; la question du Wochenkontingent 18 points sur 18 à 360.
 | Clé | Avis |
 |---|---|
 | `ln:kopf_alle_baustellen_1223` | **BON** |
@@ -32,6 +32,14 @@ Refait à partir de la carte de la production de 03:10 (`registre/stand-prod.jso
 | `fix:tank_adressen_bekannt_1224` | **BON** (97c5790ee50) à 390 : adresse ou nom de Baustelle connus, proposés tout de suite, rien ne part au dehors ; une adresse inconnue est demandée au service après la pause |
 | `urlaub:vertrag_am_1224` | **BON** (97c5790ee50), Geschäftsführung et Verwaltung : Teilzeit dès le 01.01.2027 garde 24 jours en 2026 (12 sans la clé), l'inverse garde 12 (24 sans la clé) ; un contrat inchangé ne bouge pas. Le reste de congés change : à dire au Chef |
 | `lohn:vertrag_ab_datum_1223` (déjà allumée) | **BON** à l'écran, en plus des 300 mois d'A6 : Abbrechen et une date fausse ne changent rien ; vide = 01.01.2027, « bis 31.12.2026: Vollzeit 168 h » |
+
+**Clés du 23.12. déjà allumées, relues (K7, 05:40, h103)**
+| Clé | Avis |
+|---|---|
+| `abwesenheit:abgleich_server_1223` | **BON** : une absence accordée lève ses 2 Schichten confirmées, une seule cloche à l'Einsatzleitung, une ligne au Verlauf ; un second passage ne refait rien ; clé absente : rien |
+| `zwilling:meldungen_ablegen_1223` | **BON** : une info du bureau de plus de 14 jours est rangée ; kritisch, Lohn, Mitarbeiter, récente, ou qui demande un geste : elle reste |
+| `zwilling:vorschlag_ja_1223` | **BON** à 360 : Ja écrit exactement les 24 fiches, Rückgängig les rend, Nein n'écrit rien |
+| `vernetzung:server_lauf_1223`, `zwilling:fenster_server_1223`, `zwilling:selbst_aufraeumen_1223` | s'éteignent et tournent sans erreur ; aucun cas à traiter dans mes données inventées, donc **pas encore jugées** |
 
 Le double numéro 20261224000200 est réglé : Z5 prend 20261224000500 (COORD4, 05:14).
 **Allumées par COORD2 depuis** : `baustelle:karte_1223`, `koordination:wiederkehr_melden_1223`, `antraege:ersatz_oben_1223`, `css:info_unten_1223`. `ma:krank_heute_1223` attend MA-RECETTE.
