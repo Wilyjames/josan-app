@@ -183,4 +183,16 @@ describe("la décision attend, d'autres documents s'écrivent au retour du serve
     expect(await unterschrieben(id(3))).toEqual([]);
     expect(D.S.teilAbgelehnteSchreibungen().map((x) => x.key)).toEqual([KEY]);
   }, 120000);
+
+  it("④ seul le document touché part : les autres fiches de la liste, relues avec d'autres champs, ne sont pas renvoyées", async () => {
+    leeren(); const D = await geraet(); await eingereiht(D, id(4));
+    const q = JSON.parse(ls.get("ausstand:schreiben")), k = Object.keys(q).find((x) => x.endsWith(KEY));
+    q[k].json = JSON.stringify(JSON.parse(q[k].json).map((d) => (d.id === id(4) ? d : { ...d, vomSchirm: null })));
+    ls.set("ausstand:schreiben", JSON.stringify(q));
+    const vorher = (await serverListe()).filter((d) => d.id !== id(4)); const st = dazwischen(D.SB, 0);
+    try { await D.S.ausstandSenden(); } finally { st.weg(); }
+    expect(st.gerufen).toBe(1);
+    expect(await unterschrieben(id(4))).toEqual(["sakra"]);
+    expect((await serverListe()).filter((d) => d.id !== id(4)), "keine andere Fiche wurde angefasst").toEqual(vorher);
+  }, 120000);
 });
