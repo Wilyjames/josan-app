@@ -211,7 +211,9 @@ async function lnwRangen() {
   return d.dokument;
 }
 
-afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); Q.antworten.clear(); Q.ansicht = null; });
+// 23.12 : la trace du geste (state:eventlog) part sans être attendue, exprès. Le banc la laisse finir avant de retirer la fausse fenêtre, sinon elle tombe
+// sur « window is not defined » après le test (jamais dans un navigateur).
+afterEach(async () => { await new Promise((r) => setTimeout(r, 60)); vi.unstubAllGlobals(); vi.resetModules(); Q.antworten.clear(); Q.ansicht = null; });
 
 // ============================================================
 describe("CHAÎNE · la branche DOKUMENT : la Checkliste se signe zone par zone", () => {

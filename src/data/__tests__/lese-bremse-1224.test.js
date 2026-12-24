@@ -1,19 +1,20 @@
 // MA-3 24.12.2026 — netz:lese_bremse_1224 : une source en panne est redemandée une seule fois, après 2, 5, 15, 30 s. Monde inventé, aucun réseau.
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { leseBremse, leseBremseSchalterSetzen, leseBremseVergessen, quelleVon, familie, aufLeseWiederDa, _leseBremseGeste, _leseBremseStand, LESE_BREMSE_SCHALTER } from "../leseBremse.js";
+import { leseBremse, leseBremseSchalterSetzen, leseBremseVergessen, quelleVon, familie, aufLeseWiederDa, _leseBremseGeste, _leseBremseStand, _leseBremseOnline, LESE_BREMSE_SCHALTER } from "../leseBremse.js";
 import { leseWiederDaAnbinden } from "../../lib/leseWiederDa.js";
 const U = "https://bank.test/rest/v1/", plan = (n) => U + "app_state?select=value&key=eq.plan%3Aweek%3AW" + n, chat = (n) => U + "app_state?select=value&key=eq.chat%3Akonv%3Ab_" + n;
 let tot, rufe, netz, f;
 const status = () => 500;
-beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(new Date("2026-12-24T06:00:00Z")); leseBremseVergessen(); leseBremseSchalterSetzen((k) => k === LESE_BREMSE_SCHALTER); tot = () => true; rufe = [];
+beforeEach(() => { _leseBremseGeste(0); vi.useFakeTimers(); vi.setSystemTime(new Date("2026-12-24T06:00:00Z")); leseBremseVergessen(); leseBremseSchalterSetzen((k) => k === LESE_BREMSE_SCHALTER); tot = () => true; rufe = [];
   netz = vi.fn(async (u, o = {}) => { rufe.push(String(u) + (o.body || "")); return tot(String(u) + (o.body || "")) ? new Response('{"code":"57014"}', { status: status() }) : new Response("[]", { status: 200 }); }); f = leseBremse(netz); });
-afterEach(() => { leseBremseVergessen(); leseBremseSchalterSetzen(null); vi.useRealTimers(); });
+afterEach(() => { leseBremseVergessen(); leseBremseSchalterSetzen(null); vi.restoreAllMocks(); vi.useRealTimers(); });
 const ruhe = (ms = 0) => vi.advanceTimersByTimeAsync(ms);
 describe("la source", () => {
   it("porte + famille ; une écriture n'en est pas une", () => {
     expect(quelleVon(plan(1), "GET").name).toBe("app_state|plan"); expect(quelleVon(U + "app_state?key=in.(plan:week:a,plan:index)", "GET").name).toBe("app_state|plan");
     expect(quelleVon(U + "rpc/kv_tabellen_lesen", "POST", '{"p_keys":["chat:konv:a","chat:konv:b"]}').name).toBe("rpc/kv_tabellen_lesen|chat");
     expect(quelleVon(U + "rpc/app_state_eigen_viele_lesen", "POST", '{"p_keys":["state:a","plan:index"]}').name).toBe("rpc/app_state_eigen_viele_lesen|gemischt");
+    for (const [u, m, b] of [["rpc/plan_wochen_lesen", "POST", '{"p_tags":["W1"]}'], ["rpc/plan_woche_lesen", "POST", '{"p_tag":"W1"}'], ["plan_wochen?select=tag,monday", "GET"]]) expect(quelleVon(U + u, m, b).fam).toBe("plan");
     expect(quelleVon(U + "rpc/plan_woche_schreiben", "POST", "{}")).toBe(null); expect(quelleVon(U + "app_state", "POST", "{}")).toBe(null); expect(quelleVon(U + "app_state?key=eq.plan:index", "PATCH", "{}")).toBe(null);
     expect(familie("demo:state:conf")).toBe("state:conf"); expect(familie("chat:konv:x")).toBe("chat");
   });
@@ -70,14 +71,39 @@ describe("la panne", () => {
     const r = f(plan(4), {}); await ruhe(2100); expect((await r).status).toBe(200);
   });
 });
+describe("le réseau revient", () => {
+  const S = U + "app_state";
+  it("la saisie part tout de suite, les lectures suivent par petits groupes, dans l'ordre", async () => {
+    tot = () => false; vi.spyOn(Math, "random").mockReturnValue(0); _leseBremseOnline(); const alle = Promise.all([...Array(20)].map((_, i) => f(plan(i), {})));
+    await f(S, { method: "POST", body: "{}" }); expect(rufe).toEqual([S + "{}"]);
+    await ruhe(310); expect(netz).toHaveBeenCalledTimes(1 + 2); await ruhe(200); expect(netz).toHaveBeenCalledTimes(1 + 4); await ruhe(1700); expect(netz).toHaveBeenCalledTimes(21);
+    expect((await alle).every((r) => r.status === 200)).toBe(true); expect(rufe[1]).toBe(plan(0));
+  });
+  it("tant qu'une saisie est en route : une seule lecture à la fois ; elle peut en avoir besoin, rien ne se bloque", async () => {
+    tot = () => false; vi.spyOn(Math, "random").mockReturnValue(0); let fertig; const n0 = netz.getMockImplementation(); netz.mockImplementation((u, o = {}) => (o.method === "POST" ? new Promise((r) => { fertig = () => r(new Response("{}")); }) : n0(u, o)));
+    _leseBremseOnline(); const p = f(S, { method: "POST", body: "{}" }); for (let i = 0; i < 10; i++) f(plan(i), {}); await ruhe(310); expect(rufe).toHaveLength(1); await ruhe(200); expect(rufe).toHaveLength(2); fertig(); await p; await ruhe(200); expect(rufe).toHaveLength(4);   // la saisie est arrivée : deux de nouveau
+  });
+  it("ce que la personne ouvre passe devant ; après quinze secondes, plus de queue ; clé éteinte, rien", async () => {
+    tot = () => false; _leseBremseOnline(); _leseBremseGeste(); await f(plan(1), {}); expect(netz).toHaveBeenCalledTimes(1);
+    await ruhe(17000); await f(plan(2), {}); expect(netz).toHaveBeenCalledTimes(2); leseBremseSchalterSetzen(() => false); _leseBremseOnline(); await f(plan(3), {}); expect(netz).toHaveBeenCalledTimes(3);
+  });
+  it("un lecteur qui abandonne libère sa place", async () => {
+    tot = () => false; _leseBremseOnline(); const c = new AbortController(), p = expect(f(plan(1), { signal: c.signal })).rejects.toBeTruthy(); c.abort(); await p; await ruhe(2000); expect(netz).toHaveBeenCalledTimes(0);
+  });
+});
 describe("le retour", () => {
   it("l'essai réussit : la source s'ouvre et le dit une fois", async () => {
     const da = vi.fn(), ab = aufLeseWiederDa(da); await Promise.all([f(plan(1), {}), f(plan(2), {})]); await ruhe(2100); tot = () => false; await ruhe(5000); ab();
     expect(da).toHaveBeenCalledTimes(1); expect(da.mock.calls[0][0].fam).toBe("plan"); expect(_leseBremseStand()).toEqual([]); expect((await f(plan(9), {})).status).toBe(200);
   });
+  it("une porte du plan répond : les autres portes essaient tout de suite, pas à la fin de leurs 30 s (K7)", async () => {
+    const rpc = () => f(U + "rpc/plan_wochen_lesen", { method: "POST", body: '{"p_tags":["W1"]}' }); await Promise.all([f(plan(1), {}), f(plan(2), {})]); await ruhe(3000); await rpc(); await ruhe(4200);
+    tot = (u) => u.includes("plan_wochen_lesen"); const n = netz.mock.calls.length; await ruhe(100); while (_leseBremseStand().some((x) => x.k.startsWith("q:app_state"))) await ruhe(100);
+    tot = () => false; const vor = netz.mock.calls.length; expect(vor).toBeGreaterThan(n); await ruhe(2100); expect(_leseBremseStand()).toEqual([]); expect((await rpc()).status).toBe(200);
+  });
   it("les clés tombées de la famille, les semaines et les lectures en erreur sont relues, rien d'autre", async () => {
     const erneut = vi.fn(async () => {}), planNeu = vi.fn(async () => {}), inv = vi.fn(async () => {});
-    const ab = leseWiederDaAnbinden({ invalidateQueries: inv }, { lader: async () => [{ leseFehlerListe: () => [{ key: "plan:index" }, { key: "state:conf" }], leseFehlerFuer: () => ({}), leseFehlerErneut: erneut }, { wochenUngelesen: () => ["W1"], planNeuLesen: planNeu }] });
+    const ab = leseWiederDaAnbinden({ invalidateQueries: inv }, { lader: async () => [{ leseFehlerListe: () => [{ key: "plan:index" }, { key: "state:conf" }], leseFehlerFuer: () => ({}), leseFehlerErneut: erneut }, { wochenUngelesen: () => [], planGanzUngelesen: () => true, planNeuLesen: planNeu }] });
     await Promise.all([f(plan(1), {}), f(plan(2), {})]); tot = () => false; await ruhe(2600); ab();
     expect(planNeu).toHaveBeenCalledTimes(1); expect(erneut).toHaveBeenCalledWith(["plan:index"]);
     const p = inv.mock.calls[0][0].predicate; expect(p({ state: { status: "error" } })).toBe(true); expect(p({ state: { status: "success", error: null } })).toBe(false);

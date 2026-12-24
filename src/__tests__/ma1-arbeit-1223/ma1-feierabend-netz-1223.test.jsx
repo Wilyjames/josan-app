@@ -32,8 +32,8 @@ describe("D20 : Feierabend quand l'équipe a noté l'arrivée (la porte commune 
   it("la base refuse au retour : le geste reste, l'écran le dit, sans ✓ ; dès qu'elle accepte, il part avec son heure", async () => {
     netz = false; await tippen(); netz = true; verbot = "Schicht nicht im Plan"; expect(await wartendeStatusSenden()).toBe(0);
     const l = statusWartende(), ref = l[1].ref; expect(l.map((x) => x.abgelehnt)).toEqual(["Schicht nicht im Plan", "Schicht nicht im Plan"]); expect(haken(ref)).toContain("nicht angekommen"); expect(haken(ref)).not.toContain("✓");
-    const text = renderToStaticMarkup(createElement(S.StatusNichtAngekommen, { meId: ref.split(":").pop() })); expect(text).toContain("Dein Feierabend"); expect(text).toContain("Diese Schicht steht nicht im Plan."); expect(text.match(/<p/g)).toHaveLength(1);
-    expect(renderToStaticMarkup(createElement(S.StatusNichtAngekommen, { meId: "ein-kollege" }))).toBe("");
+    const text = renderToStaticMarkup(createElement(S.default, { meId: ref.split(":").pop() })); expect(text).toContain("Dein Feierabend"); expect(text).toContain("Diese Schicht steht nicht im Plan."); expect(text.match(/<p/g)).toHaveLength(1);
+    expect(renderToStaticMarkup(createElement(S.default, { meId: "ein-kollege" }))).toBe("");
     verbot = null; expect(await wartendeStatusSenden()).toBe(2); expect(zeile()).toEqual({ vor_ort: TEAM, feierabend: l[1].am }); expect(statusWartende()).toEqual([]);
   });
   it("refus avec réseau : gardé et dit", async () => { verbot = "Schicht findet nicht statt"; const r = await tippen(); expect(r.worte[0]).toContain("bleibt auf deinem Telefon"); expect(statusWartende().at(-1)).toMatchObject({ status: "feierabend", abgelehnt: "Schicht findet nicht statt" }); });

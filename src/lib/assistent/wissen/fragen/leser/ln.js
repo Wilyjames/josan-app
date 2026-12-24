@@ -1,13 +1,14 @@
-// JOSAN · Fragen des Katalogs : LEISTUNGSNACHWEISE (ln-f1 … ln-f6). Les statuts sont ceux du LN-Management (lnManagementListe), les dossiers ceux de l'écran (lnWarteschlange), les Scans ceux du Postfach (postfachRechnen).
+// JOSAN · Fragen des Katalogs : LEISTUNGSNACHWEISE (ln-f1 … ln-f7). Les statuts sont ceux du LN-Management (lnManagementListe), les dossiers ceux de l'écran (lnWarteschlange), les Scans ceux du Postfach (postfachRechnen).
+import { lnZahlenSatz } from "../../../../../modules/ln/lnZahlen1223.js";
 import { lnManagementListe, lnBaustellenboxen, boxenBilanz, grundLabel } from "../../../../../modules/ln/management.js";
 import { lnWarteschlange, dossierDarfRaus } from "../../../../../modules/ln/dossier.js";
 import { postfachRechnen } from "../../../../../modules/ln/postfachLage.js";
-import { isoDay } from "../../../../dates.js";
+import { isoDay, dayDate } from "../../../../dates.js";
 import { isX } from "../../../../format.js";
 import { tagGeplant } from "../../../../tagMarken.js";
 import { lnKey } from "../../../../../modules/ln/logic.js";
 import { istStorniert } from "../../../../istStorniert.js";
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, datum, plusTage, tagVon, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
 
 const LNZ = { view: "ln" };
 const STATUS = { angefordert: "fehlt noch", eingereicht: "ist eingereicht, aber noch nicht geprüft", akzeptiert: "ist angenommen", abgelehnt: "ist abgelehnt", abgeleitet: "liegt zur Unterschrift bereit", unterschrieben: "ist unterschrieben, aber noch nicht geprüft" };
@@ -15,7 +16,7 @@ const statusWort = (s) => STATUS[s] || `hat den Stand „${txt(s).replaceAll("_"
 const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
 const passt = (x, e) => istOrt(x, e.title) && (!x.f.kunde || txt(e.kunde).toLowerCase() === x.f.kunde.toLowerCase()) && (!x.f.auftrag || txt(e.anr).toUpperCase() === x.f.auftrag.toUpperCase());
 /** Chaque jour de chantier avec le statut de son LN : la liste de l'écran, sur les semaines données. */
-const tage = (x, weeks) => weeks.flatMap((w) => lnManagementListe(w, x.q.lnMagazin.lnState, x.sd, x.q.lnMagazin.dokumente)).map((e) => ({ ...e, iso: isoDay(e.dd) }))
+const tage = (x, weeks) => weeks.flatMap((w) => lnManagementListe(w, x.q.lnMagazin.lnState, x.sd, x.q.lnMagazin.dokumente, x.jetzt)).map((e) => ({ ...e, iso: isoDay(e.dd) }))
   .filter((e) => e.nachweisPflichtig && passt(x, e)).sort((a, b) => a.iso.localeCompare(b.iso));
 /** Les points de la Prüfliste du dossier (fehlerCheckliste), en mots courts. Le modèle du client n'est pas lu ici : ce point ne se dit pas. */
 const PUNKT = { ohne_baustelle: () => "der Name der Baustelle", ohne_kunde: () => "der Kunde im Plan", ohne_zeitraum: () => "der Leistungszeitraum", tage_ohne_datei: (n) => `eine Datei an ${zahlWort(n, "Tag", "Tagen")}`,
@@ -30,11 +31,16 @@ export const LN = {
   "ln-f1": {
     titel: "Fehlende Leistungsnachweise", quelle: "Wochenplan und LN-Management", braucht: ["plan", "lnMagazin"],
     leser(x) {
+      if (/(?:^|\s)(?:alte|älte)|rückst|ruckst/i.test(x.f.text || "")) {   // « älter als eine Woche » : ce qui manque depuis plus de sept jours, dans tout le plan chargé
+        const bis = plusTage(x.heute, -7), l = tage(x, x.weeks).filter((e) => e.needsLn && e.lnStand === "fehlt" && e.iso < bis), seit = x.weeks.map((w) => isoDay(dayDate(w.monday, 0))).filter(Boolean).sort()[0];
+        return satz(l.length ? `${zahlWort(l.length, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")} seit mehr als einer Woche${ORT(x)}.` : `Kein Leistungsnachweis${ORT(x)} fehlt seit mehr als einer Woche.`,
+          l.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", abgelehnt" : ""}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ })), { ziel: LNZ, ...(seit ? { grenze: `Gesehen ist der geladene Plan, ab ${datum(seit)}.` } : {}) });
+      }
       const z = zeitraum(x.f), alle = tage(x, wochenIn(x, z)).filter((e) => inZeit(e.iso, z));
       if (!alle.length) return satz(`${z.wort}${ORT(x)}: Es ist kein Tag geplant, der einen Leistungsnachweis braucht.`, [], { ziel: LNZ });
-      // Offen = la règle de « Offene Leistungsnachweise der Woche » de la Lage (App.jsx, lnOffen) : toute la semaine, rien de déposé ou refusé. Un nachweis déposé attend le contrôle : il se dit à part.
-      const offen = alle.filter((e) => e.needsLn && e.lnStatus !== "eingereicht"), da = offen.filter((e) => e.iso < x.heute), ab = da.filter((e) => e.lnStatus === "abgelehnt"), fehlt = da.filter((e) => e.lnStatus !== "abgelehnt"), spaeter = offen.length - da.length;
-      const pruefen = alle.filter((e) => !offen.includes(e) && e.lnStatus !== "akzeptiert").length, ganz = !(x.f.baustelle || x.f.kunde || x.f.auftrag) && z.art === "woche";
+      // Les mots et les nombres du LN-Management (lnZahlen1223.js, décision du Chef) : offen = fehlen + zu prüfen + kommen noch. La Lage ne montre que la part « fehlen ».
+      const offen = alle.filter((e) => e.needsLn), im = (s) => offen.filter((e) => e.lnStand === s), fehlt = im("fehlt"), ab = fehlt.filter((e) => e.lnStatus === "abgelehnt");
+      const pruefen = alle.filter((e) => !e.needsLn && e.lnStatus !== "akzeptiert").length, ganz = !(x.f.baustelle || x.f.kunde || x.f.auftrag) && z.art === "woche";
       // Un jour planifié sans personne ne doit pas de Nachweis (LN-Management), mais la Lage le compte : il se nomme, l'écart s'explique.
       const leer = ganz ? wochenIn(x, z).reduce((n, w) => n + (w.blocks || []).reduce((m, b, bi) => m + ((b && b.days) || []).filter((d, i) => tagGeplant(d) && !istStorniert(d.status) && !isX(d.ln) && !alle.some((e) => e.key === lnKey(w.tag, bi, i))).length, 0), 0) : 0;
       const grenze = [pruefen ? `Dazu ${pruefen === 1 ? "ist" : "sind"} ${zahlWort(pruefen, "Leistungsnachweis", "Leistungsnachweise")} da, aber noch nicht geprüft.` : "", leer ? `${zahlWort(leer, "geplanter Tag hat", "geplante Tage haben")} noch keine Person und ${leer === 1 ? "zählt" : "zählen"} hier nicht mit.` : ""].filter(Boolean).join(" ") || null;
@@ -42,8 +48,8 @@ export const LN = {
       const kaesten = !ganz ? 0 : wochenIn(x, z).reduce((n, w) => n + boxenBilanz(lnBaustellenboxen(w, x.q.lnMagazin.lnState || {}, x.sd, x.q.lnMagazin.dokumente)).ohneLn, 0);
       const zeile = (e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", abgelehnt" : ""}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ });
       if (!offen.length) return satz(`${z.wort}${ORT(x)}: Kein Leistungsnachweis ist offen.`, [], { ziel: LNZ, grenze });
-      const teile = [[fehlt.length, "fehlt", "fehlen"], [ab.length, "ist abgelehnt", "sind abgelehnt"], [spaeter, "ist erst heute oder später fällig", "sind erst heute oder später fällig"]].filter((t) => t[0]).map(([n, ein, mehr], i) => `, ${n}${i ? "" : " davon"} ${n === 1 ? ein : mehr}`).join("");
-      return satz(`${z.wort}${ORT(x)}: ${zahlWort(offen.length, "Leistungsnachweis ist", "Leistungsnachweise sind")} offen${teile}.${kaesten ? ` Zusammen betrifft das ${zahlWort(kaesten, "Baustelle", "Baustellen")}.` : ""}`, [...fehlt, ...ab].map(zeile), { ziel: LNZ, grenze });
+      const teile = lnZahlenSatz({ fehlen: fehlt.length, pruefen: im("pruefen").length, kommen: im("kommt").length, abgelehnt: ab.length }).replaceAll(" · ", ", ");   // la même phrase que l'écran, à voix haute : « 18 … sind offen, 6 davon fehlen (1 abgelehnt), 2 zu prüfen, 10 kommen noch »
+      return satz(`${z.wort}${ORT(x)}${fehlt.length ? ", Leistungsnachweise" : ""}: ${fehlt.length ? `${offen.length} ${offen.length === 1 ? "ist" : "sind"} offen, ${teile.replace(/^(\S+) /, "$1 davon ")}` : teile.replace(/^0 [a-z]+/, "Kein Leistungsnachweis fehlt")}.${kaesten ? ` Zusammen betrifft das ${zahlWort(kaesten, "Baustelle", "Baustellen")}.` : ""}`, [...fehlt.filter((e) => !ab.includes(e)), ...ab].map(zeile), { ziel: LNZ, grenze });
     },
   },
   "ln-f2": {
@@ -76,8 +82,8 @@ export const LN = {
       if (!alle.length) return satz(`${wer}, ${z.wort}: Es ist kein Tag geplant, der einen Leistungsnachweis braucht.`, [], { ziel: LNZ });
       const je = zaehlen(alle, (e) => e.lnStatus);
       const kopf = je.length === 1 ? `${wer}, ${z.wort}: Der Leistungsnachweis ${statusWort(je[0][0])} (${zahlWort(alle.length, "Tag", "Tage")}).`
-        : `${wer}, ${z.wort}: ${alle.filter((e) => e.lnStatus === "akzeptiert").length} von ${zahlWort(alle.length, "Tag", "Tagen")} angenommen${[["fehlen", alle.filter((e) => e.lnStatus === "angefordert" && e.iso < x.heute).length], ["abgelehnt", alle.filter((e) => e.lnStatus === "abgelehnt").length]].filter((p) => p[1]).map(([w, n]) => `, ${n} ${w === "fehlen" && n === 1 ? "fehlt" : w}`).join("")}.`;
-      return satz(kopf, alle.map((e) => ({ text: `${tagWort(e.iso)}${x.f.baustelle ? "" : `, ${e.title}`}: ${e.lnStatus === "angefordert" && e.iso >= x.heute ? "noch nicht fällig" : statusWort(e.lnStatus)}${e.lnStatus === "abgelehnt" ? ` (${warum(e)})` : ""}`, ziel: LNZ })), { ziel: LNZ });
+        : `${wer}, ${z.wort}: ${alle.filter((e) => e.lnStatus === "akzeptiert").length} von ${zahlWort(alle.length, "Tag", "Tagen")} angenommen${[["fehlen", alle.filter((e) => e.lnStatus === "angefordert" && e.lnStand === "fehlt").length], ["abgelehnt", alle.filter((e) => e.lnStatus === "abgelehnt").length]].filter((p) => p[1]).map(([w, n]) => `, ${n} ${w === "fehlen" && n === 1 ? "fehlt" : w}`).join("")}.`;
+      return satz(kopf, alle.map((e) => ({ text: `${tagWort(e.iso)}${x.f.baustelle ? "" : `, ${e.title}`}: ${e.lnStand === "kommt" && e.lnStatus === "angefordert" ? "kommt noch, die Schicht ist nicht fertig" : statusWort(e.lnStatus)}${e.lnStatus === "abgelehnt" ? ` (${warum(e)})` : ""}`, ziel: LNZ })), { ziel: LNZ });
     },
   },
   "ln-f5": {
@@ -104,6 +110,22 @@ export const LN = {
       const erste = s.filter((e) => e[1].n === s[0][1].n);
       return satz(`${wort}: Am häufigsten ${erste.length === 1 ? "lehnt" : "lehnen"} ${erste.map((e) => e[0]).join(" und ")} ab (${s[0][1].n}-mal).`,
         s.map(([k, a]) => ({ text: `${k}: ${zahlWort(a.n, "Ablehnung", "Ablehnungen")}${einmal(a.g).length ? `, ${zaehlen(a.g, (g) => g)[0][0]}` : ""}`, ziel: LNZ })), { ziel: LNZ, grenze });
+    },
+  },  "ln-f7": {   // eingegangen, zu prüfen, geprüft : l'heure du dépôt (rec.ts) et celle de la Prüfung (rec.pruefTs)
+    titel: "Leistungsnachweise prüfen", quelle: "LN-Management (Eingang und Prüfung)", braucht: ["plan", "lnMagazin"],
+    leser(x) {
+      const t = x.f.text || "", l0 = tage(x, x.weeks), je = new Map(); for (const e of l0) { const k = e.gedecktVon || e.key; if (e.rec && !je.has(k)) je.set(k, e); }   // un Nachweis qui couvre plusieurs jours compte une fois
+      const l = [...je.values()], zeile = (e, wann) => ({ text: `${e.title}, ${tagWort(e.iso)}${wann ? `, ${wann}` : ""}`, ziel: LNZ }), z = zeitraum(x.f, "tag"), grenze = "Gezählt sind die Leistungsnachweise im geladenen Plan.";
+      if (/eingegangen|eingang/i.test(t)) {
+        const da = l.filter((e) => inZeit(tagVon(e.rec.ts), z)), ohne = l.filter((e) => !tagVon(e.rec.ts)).length;
+        return satz(`${z.wort}: ${da.length ? zahlWort(da.length, "Leistungsnachweis ist", "Leistungsnachweise sind") : "Kein Leistungsnachweis ist"} eingegangen.`, da.map((e) => zeile(e, `eingegangen ${zeitpunkt(e.rec.ts)}`)), { ziel: LNZ, grenze: `${grenze}${ohne ? ` Bei ${ohne} fehlt der Tag des Eingangs.` : ""}` });
+      }
+      if (/geprüft|gepruft/i.test(t) && !/nicht/i.test(t)) {
+        const w = zeitraum(x.f), da = l.filter((e) => inZeit(tagVon(e.rec.pruefTs), w)), ja = da.filter((e) => e.lnStatus === "akzeptiert").length, nein = da.filter((e) => e.lnStatus === "abgelehnt").length;
+        return satz(`${w.wort}: ${da.length ? zahlWort(da.length, "Leistungsnachweis wurde", "Leistungsnachweise wurden") : "Kein Leistungsnachweis wurde"} geprüft${da.length ? ` (${[ja ? `${ja} angenommen` : "", nein ? `${nein} abgelehnt` : ""].filter(Boolean).join(", ") || "Ergebnis offen"})` : ""}.`, da.map((e) => zeile(e, `geprüft ${zeitpunkt(e.rec.pruefTs)}`)), { ziel: LNZ, grenze: `${grenze} Haken nur im Plan haben keinen Prüftag und zählen nicht.` });
+      }
+      const p = (x.f.zeit.genannt ? l0.filter((e) => inZeit(e.iso, zeitraum(x.f))) : l0).filter((e) => e.rec && ["eingereicht", "unterschrieben"].includes(e.lnStatus)).sort((a, b) => txt(a.rec.ts).localeCompare(txt(b.rec.ts)));   // compté par jour, comme le LN-Management
+      return satz(p.length ? `${zahlWort(p.length, "Leistungsnachweis wartet", "Leistungsnachweise warten")} auf deine Prüfung${ORT(x)}.`.replace("deine", x.drole === "lnb" ? "deine" : "die") : `Kein Leistungsnachweis${ORT(x)} wartet auf die Prüfung.`, p.map((e) => zeile(e, tagVon(e.rec.ts) ? `eingegangen ${zeitpunkt(e.rec.ts)}` : "")), { ziel: LNZ, grenze });
     },
   },
 };

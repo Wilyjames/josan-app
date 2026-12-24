@@ -92,7 +92,7 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 | `pflichten` | Pflichten | im Konzept | `dokumente` | 1 |  |
 | `phasec` | Akten und Checklisten | im Konzept | `dokumente` | 6 |  |
 | `planenSmart` |  | neu seit dem 13.12. |  | 0 |  |
-| `planspiel1215` | Leitwerk | neu seit dem 13.12. |  | 0 |  |
+| `planspiel1215` | Digitaler Zwilling | neu seit dem 13.12. |  | 0 |  |
 | `planspielFassung` |  | neu seit dem 13.12. |  | 0 |  |
 | `postfachDomaenen` | Postfächer | im Konzept | `postfach` | 4 |  |
 | `projekte` | Projekte | im Konzept | `projekte` | 49 | K2 (projekte) |

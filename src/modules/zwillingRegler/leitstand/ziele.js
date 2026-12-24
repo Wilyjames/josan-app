@@ -20,7 +20,7 @@
 import { profilzielErlaubt } from "../eineSeite/sollZieleRein.js"; import { fristDesKunden } from "../../../lib/fristKunde1222.js";
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL, zielMitZeitbefund } from "../etape4/profilRegelkreis.js";   /* MANQUE n°282 (14.12) : + zielMitZeitbefund, concept:zeitbefund_ln_1214 (AUS : les règles d'hier) */
 import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../kettePremium/wahrheit.js";   // ligne 44 (HF1)
-import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
+import { nurSehenRang } from "../../../lib/nurSehen.js"; import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
 import { schalterAn } from "../../../lib/schalterKarte.js"; import { V2_ORDNUNG_REGEL_SCHALTER, ordnungRegelText } from "./ordnungRegel1220.js";   // lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : rien)
 import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
@@ -361,9 +361,9 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     .sort((x, y) => ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)));
   // Q1 #47 : le goulot d'abord (clé q1) ; puis (MESURE, clé messung) l'urgence d'abord — tri stable : dans un même rang,
   // l'ordre du goulot et des heures reste. AUS des deux : le tri d'hier.
-  const aktionen = (ctx.engpass && q1KonzeptAn() ? nachEngpass(sortiert, ctx.engpass, (x) => x.a.regel) : sortiert).slice().sort((x, y) => x.dr - y.dr)
+  const aktionen = (ctx.engpass && q1KonzeptAn() ? nachEngpass(sortiert, ctx.engpass, (x) => x.a.regel) : sortiert).slice().sort((x, y) => (nurSehenRang(x.a) - nurSehenRang(y.a)) || (x.dr - y.dr))
     .slice(0, 3)
-    .map(({ a, hh, dr }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null,
+    .map(({ a, hh, dr }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null, ...(a.nurSehen ? { nurSehen: true } : null),   // A2 n° 63
       ...(ordnungAn ? { ordnung: ordnungVon(a, dr) } : {}) }));   // lot 9 n°105 (concept:v2_ordnung_regel_1220) ; AUS : rien d'ajouté
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");
   return { profil, rolle: d.def.rolle, glied: d.def.glied || null, glieder: d.def.glieder || (d.def.glied ? [d.def.glied] : []), bedingung: d.def.bedingung || null,

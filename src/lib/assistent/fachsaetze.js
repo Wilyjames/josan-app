@@ -12,6 +12,7 @@ import { satzSchluessel as vergleichSchluessel } from "./vergleichen.js";
 import { satzSchluessel as simulationSchluessel } from "./simulieren.js";
 import { satzSchluessel as anomalieSchluessel } from "./anomalien.js";
 import { prozedurSaetze } from "./prozeduren.js";
+import { fragenAn as einsAn } from "./wissen/fragen/schalter.js";
 
 export const FACH_FRAGEN = Object.freeze(["vergleich", "simulation", "anomalie", "prozedur"]);
 
@@ -56,7 +57,11 @@ function vergleich(a, satz) {
   } else {
     const d = a.richtung === "gleich" ? "kein Unterschied"
       : `${a.richtung === "mehr" ? "+" : "−"}${mass === "stunden" ? stdText(Math.abs(a.differenz)) : Math.abs(a.differenz)}`;
-    satz("{a}: {wa}, {b}: {wb} ({einheit}). Unterschied: {d}.",
+    if (einsAn()) {   // josan:zwilling_eins_1223 : « Unterschied: −165 Std » ne disait pas de quel côté ; ici, le deuxième se mesure au premier
+      const z = (n) => (Math.round(Number(n) * 10) / 10).toLocaleString("de-DE"), w = (n) => (mass === "stunden" ? `${z(Number(n) / 60)} Std.` : `${z(n)} ${e}`);
+      satz(a.richtung === "gleich" ? "{a}: {wa}, {b}: {wb}. Das ist gleich viel." : a.richtung === "mehr" ? "{a}: {wa}, {b}: {wb}. {b} hat {d} weniger." : "{a}: {wa}, {b}: {wb}. {b} hat {d} mehr.",
+        { a: a.a.titel, wa: w(a.a.wert).replace(/\.$/, ""), b: a.b.titel, wb: w(a.b.wert).replace(/\.$/, ""), d: w(Math.abs(a.differenz)) }, "plan", false, { kopf: true });
+    } else satz("{a}: {wa}, {b}: {wb} ({einheit}). Unterschied: {d}.",
       { a: a.a.titel, wa: wertText(a.a, mass), b: a.b.titel, wb: wertText(a.b, mass), einheit: e, d }, "plan", false, { kopf: true });
   }
   for (const v of a.vorbehalt || []) {

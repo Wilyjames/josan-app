@@ -1,6 +1,7 @@
 // 026-4 (PATCHS-APPJSX/P026-4.md) — Wochenplan : la carte marque d'un ⛔ (motif en title) la personne que la porte
 // refuserait ce jour-là — le même calcul que la Bereitschaft du Kasten.
 import { describe, it, expect } from "vitest";
+import { nurSicher } from "../../modules/verwaltung/medizinUrteil.js";
 import { APP, zeile, zeileNr, klammerAb, ausfuehren, jsxAusfuehren, elemente } from "./_app.js";
 
 const MOTIV = "Testschein Pflicht (abgelaufen · 01.11.26)";
@@ -39,7 +40,7 @@ describe("A.u-prep1 · 026-4 — la carte du Wochenplan sait qui est gesperrt", 
     const i = z.indexOf("sperreVon={");
     expect(i).toBeGreaterThan(-1);
     const gesehen = [];
-    const fn = await jsxAusfuehren(klammerAb(z, i + "sperreVon=".length).slice(1, -1), { data: { stammdaten: {} }, personDerZelle: (sd, pd) => ({ ma: { id: "m:" + pd.gemeldet } }), clean, tt: (s) => s, dateLabel: (x) => x,
+    const fn = await jsxAusfuehren(klammerAb(z, i + "sperreVon=".length).slice(1, -1), { data: { stammdaten: {} }, personDerZelle: (sd, pd) => ({ ma: { id: "m:" + pd.gemeldet } }), clean, tt: (s) => s, dateLabel: (x) => x, nurSicher,
       tuer: (...a) => { gesehen.push(a); return a[3] === "Enno Sandmark" ? { erlaubt: false, gruende: ["g"] } : { erlaubt: true }; }, sperrText: (g) => (g && g.length ? MOTIV : null) });
     expect(fn({ gemeldet: "Enno Sandmark", funktion: "SIPO", zweitfunktion: "" }, "2026-11-09")).toBe(MOTIV);
     expect(fn({ gemeldet: "Sverre Morgental", funktion: "SIPO" }, "2026-11-09")).toBeNull();

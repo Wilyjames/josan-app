@@ -1,5 +1,5 @@
 // S5-LAGE · 23.12.2026 — la liste commune, vivante, pour la coque (lageQuelle.js). Clé éteinte : null, aucun calcul, aucun abonnement.
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { lageQuelle } from "./lageQuelle.js"; import "./StartLage.jsx";
 
 const RUHE = () => () => {}, NICHTS = () => null;
@@ -7,6 +7,7 @@ const RUHE = () => () => {}, NICHTS = () => null;
 export function useLageListe({ an, drole, takt = 0, spaeter = 0 }) {
   const q = useMemo(() => (an && drole && drole !== "mitarbeiter" ? lageQuelle(drole) : null), [an, drole]);
   const liste = useSyncExternalStore(q ? q.abonnieren : RUHE, q ? q.stand : NICHTS, q ? q.stand : NICHTS);
-  useEffect(() => { if (q) q.neu(); }, [q, takt, spaeter]);
+  const erst = useRef(null);   // K11 23.12 : la source vient de se calculer elle-même, le premier passage ne la refait pas
+  useEffect(() => { if (!q) return; if (erst.current !== q) { erst.current = q; return; } q.neu(); }, [q, takt, spaeter]);
   return liste;
 }

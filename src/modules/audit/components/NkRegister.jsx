@@ -31,7 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
+import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
 import { tt } from "../../../i18n.js"; import NkFoto1214 from "./NkFoto1214.jsx";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214
@@ -241,7 +241,7 @@ export default function NkRegister({
             >
               <span>{tt(f.wort)}</span>
               {zaehler
-                ? <span className="nk-f-z">{zahlOderStrich(zaehler[f.code])}</span>
+                ? <span className="nk-f-z">{zahlOderStrich(zaehler[f.code], QUELLE.abweichungen)}</span>
                 : <span className="nk-f-z nk-f-stumm">{tt("nicht gemessen")}</span>}
             </button>
           ))}
@@ -261,7 +261,7 @@ export default function NkRegister({
       {refus
         ? <div className="nk-refus" role="alert" data-anker="nk.refus" data-code={refus.code}>
           <b>{tt("Abgelehnt")}</b>
-          <span>{tt(refus.text)}</span>
+          <span>{tt(refus.text).replace(/Nichtkonformität/g, "Abweichung")}</span>{/* A6 23.12 : le mot de cet écran ; la règle garde le sien (preuves datées du Gate Sweep) */}
           {refus.grund ? <span className="nk-refus-g">{refus.grund}</span> : null}
         </div>
         : null}
@@ -304,7 +304,7 @@ export default function NkRegister({
             ))}
           </ul>
           : <p className="nk-leer" data-anker="nk.leer">
-            {tt(oderLuecke("Das Register wurde gelesen: zu diesem Filter steht nichts offen."))}
+            {tt(oderLuecke("Das Register wurde gelesen: zu diesem Filter steht nichts offen.", QUELLE.abweichungen))}
           </p>}
     </div>
   );
@@ -381,7 +381,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
               : <span className="nk-offen" data-anker="nk.wirksamkeit">{tt("Nicht geprüft")}</span>}
           </dd>
         </div>
-      </dl>{n.ursache ? <NkUrsache n={n} /> : null}{/* AUDIT2-1113 A2-outils-02 */}
+      </dl>{n.bewertung && n.bewertung.begruendung ? <p className="nk-d-grund" data-anker="nk.begruendung">{tt("Begründung")}: {n.bewertung.begruendung}</p> : null /* A6 23.12 : saisie, enregistrée, et nulle part relue */}{n.ursache ? <NkUrsache n={n} /> : null}{/* AUDIT2-1113 A2-outils-02 */}
 
       {/* CE QUI MANQUE SE NOMME. Le bordereau du Nachweis-Paket lit la même
           liste : un dossier à moitié rempli ne se lit pas comme un dossier

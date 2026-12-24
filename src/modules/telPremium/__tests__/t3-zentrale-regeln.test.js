@@ -68,7 +68,7 @@ describe("T3 · couche Zentrale : forme", () => {
     const werte = REGELN.flatMap((r) => r.innen.split(";").map((d) => d.trim()).filter(Boolean));
     for (const d of werte) expect(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(d), d).toBe(false);
     const vars = OHNE_KOMMENTAR.match(/var\(--[\w-]+/g) || [];
-    for (const v of vars) expect(/var\(--(tp-|t3-|gl2-|mobbar-h)/.test(v), v).toBe(true);
+    for (const v of vars) expect(/var\(--(tp-|t3-|gl2-|mobbar-h|fs-lg\b)/.test(v), v).toBe(true);   // 24.12 : --fs-lg, la taille de l’échelle commune (da38884a32d, en production)
   });
   it("pas de !important", () => { expect(OHNE_KOMMENTAR.includes("!important")).toBe(false); });
 });
