@@ -18,7 +18,22 @@ Refait à partir de la carte de la production de 03:10 (`registre/stand-prod.jso
 | `zwilling:kontingent_einmal_1223` | **BON** : 18 points sur 18 à 360 et à 1440 ; une question, rien sans un Ja, le retour remet tout. Elle est dans « Vorschläge des Zwillings », fermé |
 | `dateien:zeiger_1223` | reste **éteinte** : attend la copie des fichiers |
 
-**Pas encore** : `fix:adressen_server_1224` : **DÉFAUT**, jouée sur 99464d27f90. Dans l'Anfrage Kraftstoff, le texte tapé dans un champ d'adresse part toujours de l'appareil vers photon.komoot.io, clé allumée (`KraftstoffAnfrage.jsx:268`, un `fetch` direct). La fonction n'accepte que `limit=1` ; ce champ demande 5 propositions. `netz:lese_bremse_1224` : le retour après une panne prend 50 s chez le Mitarbeiter (1,6 s sans la clé), attend la correction de MA-3.
+**Clés du 24.12. (K7, 05:12)**, app montée, base inventée, éteintes puis allumées.
+| Clé | Avis |
+|---|---|
+| `perf:ma_heute_sofort_1223` | **BON** (9e23fe3b6a8). Téléphone lent, pas de carte du jour : sa Schicht s'affiche à 2,6 s ; sans la clé « nicht gelesen » jusqu'à l'app (12 à 13 s). Serveur en panne : « nicht gelesen », jamais une Schicht devinée. Active dès la deuxième ouverture |
+| `fix:team_chats_zahl_1224` | **BON** (f07b7c39af7) : 18 devient 3, le vrai nombre de chats ; un point pour le reste. Six profils, 390 et 1440 |
+| `fix:adressen_server_1224` | **BON** (f07b7c39af7, nouvelle version), après sa migration. Première ouverture : 7 demandes au service, 7 réponses gardées ; ensuite 0, aussi pour un autre compte. Sans la clé : 7 à chaque ouverture. Rentabilität : 11, puis 0. Pas couvert, écrit dans la fiche : la frappe dans l'Anfrage Kraftstoff part toujours vers photon |
+| `fix:frist_kunde_1222` | **BON** pour le geste (802bae9121a), après sa migration, à 390 et 1440 : un nom inconnu ne se garde pas, « Kunde Drei, 3 Werktage » se garde, se lit dans la liste et va dans le Verlauf. Non joué : l'effet sur une Baustelle |
+| `seite:ein_block_1224` | **Presque** (44988ee088e). 16 profils, 1440 et 390 : un bloc de 46 px tout en bas, toutes les pages plus courtes, rien de cassé. Deux corrections chez A1 : la ligne « Zuerst » doit être la première de la liste ; les mêmes cas comptent deux fois (Material, Projekte) |
+| `ma:schrift_folgt_1224` | **Presque** (9e23fe3b6a8). 125 et 160 % : bon partout. À 200 %, dans Stunden, la carte « Ist-Zeit fehlt » sort de l'écran : MA-TELEFON |
+| `netz:lese_bremse_1224` | **Pas encore** (2e5df3133d6) : le retour après une panne prend 50 s chez le Mitarbeiter (1,6 s sans la clé), attend MA-3 |
+| `planspiel:vorbereiten_1224` | **BON** (802bae9121a). Première ouverture de la ville par la Geschäftsführung : complète en 0,5 s. Sans la clé, première ouverture chez le Lohn : 21,7 s. L'écran reste libre pendant la préparation, rien ne s'écrit que sa lecture gardée |
+| `fix:tank_adressen_bekannt_1224` | **BON** (97c5790ee50) à 390 : adresse ou nom de Baustelle connus, proposés tout de suite, rien ne part au dehors ; une adresse inconnue est demandée au service après la pause |
+| `urlaub:vertrag_am_1224` | **BON** (97c5790ee50), Geschäftsführung et Verwaltung : Teilzeit dès le 01.01.2027 garde 24 jours en 2026 (12 sans la clé), l'inverse garde 12 (24 sans la clé) ; un contrat inchangé ne bouge pas. Le reste de congés change : à dire au Chef |
+| `lohn:vertrag_ab_datum_1223` (déjà allumée) | **BON** à l'écran, en plus des 300 mois d'A6 : Abbrechen et une date fausse ne changent rien ; vide = 01.01.2027, « bis 31.12.2026: Vollzeit 168 h » |
+
+Le double numéro 20261224000200 est réglé : Z5 prend 20261224000500 (COORD4, 05:14).
 **Allumées par COORD2 depuis** : `baustelle:karte_1223`, `koordination:wiederkehr_melden_1223`, `antraege:ersatz_oben_1223`, `css:info_unten_1223`. `ma:krank_heute_1223` attend MA-RECETTE.
 
 **1. À allumer maintenant : le code est en production (b0fc4a154d0)**

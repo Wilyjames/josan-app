@@ -1,6 +1,6 @@
 {
- "am": "2026-12-24T03:30:07.355Z",
- "paket": "index-qw4oc1xh.js",
+ "am": "2026-12-24T03:59:12.921Z",
+ "paket": "index-C2ZVrjqQ.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1778,6 +1778,7 @@
   "20261223304000",
   "20261223305000",
   "20261223306000",
+  "20261223307000",
   "20261223360000",
   "20261223361000",
   "20261223410000",
@@ -1793,6 +1794,7 @@
   "20261223520100",
   "20261223520200",
   "20261223520300",
+  "20261223530000",
   "20261223540000",
   "20261223540200",
   "20261223540300",
@@ -1813,6 +1815,7 @@
   "20261223632000",
   "20261223633000",
   "20261223634000",
+  "20261223635000",
   "20261223636000",
   "20261223638000",
   "20261223639000",
@@ -3363,6 +3366,7 @@
   "ma:schichten_nur_versendet": "an",
   "ma:schutz_kontoart": "an",
   "ma:sicht_nur_ich_1219": "an",
+  "ma:start_ohne_akte_1224": "an",
   "ma:startpunkt_meldung": "an",
   "ma:startpunkt_meldung_lesung": "an",
   "ma:startpunkt_meldung_profil": "an",
@@ -4358,31 +4362,6 @@
  },
  "funktionen": [
   {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 4,
-   "am": "2026-11-28T14:56:00.999Z"
-  },
-  {
-   "name": "lexoffice-tankbeleg",
-   "version": 9,
-   "am": "2026-12-14T17:20:14.229Z"
-  },
-  {
-   "name": "assistent-ki",
-   "version": 8,
-   "am": "2026-11-11T17:00:13.137Z"
-  },
-  {
-   "name": "kartenlink",
-   "version": 7,
-   "am": "2026-12-24T03:00:09.338Z"
-  },
-  {
-   "name": "backfill",
-   "version": 19,
-   "am": "2026-11-11T23:07:05.862Z"
-  },
-  {
    "name": "netz-vorschlaege",
    "version": 15,
    "am": "2026-12-14T20:15:53.510Z"
@@ -4393,14 +4372,34 @@
    "am": "2026-12-23T12:35:19.981Z"
   },
   {
-   "name": "push-dispatch",
-   "version": 14,
-   "am": "2026-12-23T12:35:25.408Z"
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 4,
+   "am": "2026-11-28T14:56:00.999Z"
   },
   {
    "name": "adressen",
    "version": 3,
    "am": "2026-12-24T03:03:12.217Z"
+  },
+  {
+   "name": "lexoffice-tankbeleg",
+   "version": 9,
+   "am": "2026-12-14T17:20:14.229Z"
+  },
+  {
+   "name": "backfill",
+   "version": 19,
+   "am": "2026-11-11T23:07:05.862Z"
+  },
+  {
+   "name": "push-dispatch",
+   "version": 14,
+   "am": "2026-12-23T12:35:25.408Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 24,
+   "am": "2026-12-23T15:01:12.351Z"
   },
   {
    "name": "konfig",
@@ -4413,9 +4412,14 @@
    "am": "2026-12-23T19:38:24.404Z"
   },
   {
-   "name": "admin-accounts",
-   "version": 24,
-   "am": "2026-12-23T15:01:12.351Z"
+   "name": "kartenlink",
+   "version": 7,
+   "am": "2026-12-24T03:00:09.338Z"
+  },
+  {
+   "name": "assistent-ki",
+   "version": 8,
+   "am": "2026-11-11T17:00:13.137Z"
   }
  ]
 }

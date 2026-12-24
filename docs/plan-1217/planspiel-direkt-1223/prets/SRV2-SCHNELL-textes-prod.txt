@@ -1,0 +1,540 @@
+-- COORD2, 24.12.2026 : textes lus en production (code seulement, aucune donnée). Requête : SRV2-SCHNELL-textes.sql
+
+-- ===== app_state_ma_projektion(text,text,jsonb)
+CREATE OR REPLACE FUNCTION public.app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  v_akte record;
+  v_pf   text := case when p_key like 'demo:%' then 'demo:' else '' end;
+begin
+  select a.ma_id, a.ma_name into v_akte from public.app_state_ma_akte() a;
+  return case p_art
+    when 'plan_woche'  then case when public.app_state_b6_woche_sichtbar(p_key, v_akte.ma_name)   -- 433655 B6 (14.11.2026) : semaine non envoyée → vide sous read_from["ma:schichten_nur_versendet"] = "an"
+                                 then public.app_state_ma_plan_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+                                 else public.app_state_b6_woche_leer(p_wert) end
+    when 'msgs'        then case when jsonb_typeof(p_wert) = 'array'
+                                 then coalesce((select jsonb_agg(m.e order by m.n) from jsonb_array_elements(p_wert) with ordinality m(e, n)
+                                                 where public.app_state_ma_ich(m.e, array['maId'], null, v_akte.ma_id, v_akte.ma_name)), '[]'::jsonb)
+                                 else p_wert end
+    when 'anwesen'     then public.app_state_ma_karte_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name, array['st', 'grund'])
+    when 'psaq'        then public.app_state_ma_karte_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name, null)
+    when 'ln'          then public.app_state_ma_ln_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'antraege'    then public.app_state_ma_antraege_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'stammdaten'  then public.app_state_ma_stammdaten_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'material'    then public.app_state_ma_material_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'fahrgem'     then public.app_state_ma_fahrgem_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'fahrt'       then public.app_state_ma_fahrt_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'fg_vorschlaege' then case when jsonb_typeof(p_wert) = 'object'
+                                    then jsonb_build_object('vorschlaege', '[]'::jsonb) else p_wert end
+    when 'fg_probleme' then public.app_state_ma_fg_probleme_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+    -- 03.11.2026 (20261103160000) : die Tankbeleg-Zuordnungen der eigenen Belege.
+    when 'tankbeleg'   then public.app_state_ma_tankbeleg_sicht(v_pf, p_wert, v_akte.ma_id)
+    -- DROITS-FUITES B1 (06.11.2026)
+    when 'ist'         then public.app_state_ma_ist_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'wkarte'      then public.app_state_ma_wkarte_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name, false)
+    when 'wkarte_team' then public.app_state_ma_wkarte_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name, true)
+    when 'verf'        then case when jsonb_typeof(p_wert) = 'object'
+                                 then coalesce((select jsonb_object_agg(x.k, x.v) from jsonb_each(p_wert) x(k, v)
+                                                 where x.k = any (array_remove(array[v_akte.ma_id], null) || coalesce(public.app_state_eigene_ids(), '{}'::text[]))), '{}'::jsonb)
+                                 when p_wert is null then null
+                                 else public.app_state_ma_leer_typ('verf', p_wert, '{}'::jsonb) end
+    when 'qualis'      then case when jsonb_typeof(p_wert) = 'array'
+                                 then coalesce((select jsonb_agg(q.e order by q.n) from jsonb_array_elements(p_wert) with ordinality q(e, n)
+                                                 where jsonb_typeof(q.e) = 'object'
+                                                   and btrim(coalesce(q.e ->> 'maId', '')) = any (array_remove(array[v_akte.ma_id], null) || coalesce(public.app_state_eigene_ids(), '{}'::text[]))), '[]'::jsonb)
+                                 when p_wert is null then null
+                                 else public.app_state_ma_leer_typ('qualis', p_wert, '[]'::jsonb) end
+    -- DROITS-FUITES B2 (06.11.2026) : la part Dispo de state:verwaltung, sans pièce médicale
+    when 'verwaltung_dispo' then public.app_state_verwaltung_dispo_sicht(p_wert)
+    -- NOTATION-BRETT Z-1/Z-2 (07.11.2026)
+    when 'anschlaege'        then public.app_state_ma_anschlaege_sicht(p_wert)
+    when 'anschlag_lesungen' then public.app_state_ma_lesungen_sicht(v_pf, p_wert,
+                                    array_remove(array[v_akte.ma_id], null) || coalesce(public.app_state_eigene_ids(), '{}'::text[]))
+    -- LAUF 4 ln-l123 L-2 (06.11.2026)
+    when 'sakrakanal'  then public.app_state_ma_sakrakanal_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'lnklaerung'  then public.app_state_ma_lnklaerung_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'lnanfragen'  then public.app_state_ma_lnanfragen_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+    -- KV-DROITS (06.11.2026)
+    when 'unterkunft'  then public.app_state_ma_unterkunft_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'hinweise'    then public.app_state_ma_hinweise_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
+    -- KV-DROITS A10 (07.11.2026)
+    when 'chatindex'  then public.app_state_ma_kvd_index_sicht(p_art, v_pf, p_wert)
+    when 'fileindex'  then public.app_state_ma_kvd_index_sicht(p_art, v_pf, p_wert)
+    when 'notifstatus' then public.app_state_ma_kvd_notif_sicht(p_art, p_wert, v_akte.ma_id)
+    when 'nichtkonformitaeten' then public.app_state_ma_kvd_nk_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+    when 'dokumentregister' then public.app_state_ma_kvd_dok_sicht(p_art, v_pf, p_wert)
+    when 'dokumentregister_zeiger' then public.app_state_ma_kvd_dok_sicht(p_art, v_pf, p_wert)
+    -- LOT L (11.11.2026) : les Zeitbefunde de la session seule
+    when 'zeitbefunde' then public.app_state_ma_zeitbefunde_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+    -- M2 permis (12.11.2026) : la part Dispo de state:fuhrpark, numéro de permis masqué
+    when 'fuhrpark_dispo' then public.app_state_fuhrpark_dispo_sicht(p_wert)
+    when 'fileindex_dispo' then public.app_state_fileindex_dispo_sicht(p_key, p_wert)   -- 20261113432350
+    -- M1.ba-01 (12.11.2026) : Unterkunft — ses signalements
+    when 'uk_probleme'  then public.app_state_ma_uk_probleme_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+    -- 20261119100100 P60b (19.11.2026) : ses Bürotage confirmés, date seulement
+    when 'buero'       then public.app_state_ma_buero_sicht(p_wert, array_remove(array[v_akte.ma_id], null) || coalesce(public.app_state_eigene_ids(), '{}'::text[]))
+    else null end;
+end;
+$function$
+
+
+-- ===== audit_g6_funktionen_aus_spur(boolean,timestamp with time zone,timestamp with time zone)
+CREATE OR REPLACE FUNCTION public.audit_g6_funktionen_aus_spur(p_trocken boolean DEFAULT true, p_von timestamp with time zone DEFAULT '2026-10-28 23:00:00+00'::timestamp with time zone, p_bis timestamp with time zone DEFAULT '2026-10-30 23:00:00+00'::timestamp with time zone)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  v_kand int := 0;
+  v_zurueck int := 0;
+  v_seither int := 0;
+  r record;
+begin
+  for r in
+    with leerung as (
+      select distinct on (e.ref_id) e.ref_id, e.id, e.am, e.payload -> 'alt' -> 'funktionen' alt_fn
+        from public.event_log e
+       where e.typ = 'mitarbeiter.update' and e.akteur is null
+         and e.am >= p_von and e.am < p_bis
+         and jsonb_typeof(e.payload -> 'alt' -> 'funktionen') = 'array'
+         and jsonb_array_length(e.payload -> 'alt' -> 'funktionen') > 0
+         and e.payload -> 'neu' -> 'funktionen' = '[]'::jsonb
+       order by e.ref_id, e.am desc, e.id desc)
+    select l.*, m.funktionen heute,
+           exists (select 1 from public.event_log s
+                    where s.typ = 'mitarbeiter.update' and s.ref_id = l.ref_id and s.id > l.id
+                      and s.payload -> 'alt' -> 'funktionen' is distinct from s.payload -> 'neu' -> 'funktionen') spaeter
+      from leerung l join public.mitarbeiter m on m.id = l.ref_id
+  loop
+    v_kand := v_kand + 1;
+    if coalesce(cardinality(r.heute), 0) <> 0 or r.spaeter then
+      v_seither := v_seither + 1;
+      continue;
+    end if;
+    v_zurueck := v_zurueck + 1;
+    if not p_trocken then
+      perform set_config('josan.intern', 'on', true);
+      update public.mitarbeiter
+         set funktionen = array(select jsonb_array_elements_text(r.alt_fn))
+       where id = r.ref_id and coalesce(cardinality(funktionen), 0) = 0;
+      perform set_config('josan.intern', '', true);
+    end if;
+  end loop;
+  return jsonb_build_object('kandidaten', v_kand, 'zurueck', v_zurueck,
+    'uebersprungen_seither_geaendert', v_seither, 'trocken', p_trocken);
+end $function$
+
+
+-- ===== dokumente_kopf_stand_folgen()
+CREATE OR REPLACE FUNCTION public.dokumente_kopf_stand_folgen()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  v_s       public.dokumente_kopf_stand%rowtype;
+  v_teil    text;
+  v_daten   text;
+  v_hat_alt text;
+  v_alt     text;
+  v_dok     jsonb;
+  v_flag    boolean;
+  v_pos     bigint;
+  v_ma_teil text;     -- 240200
+  v_leer    boolean;
+begin
+  if tg_op = 'DELETE' then
+    delete from public.dokumente_kopf_stand where key = old.key;
+    delete from public.dokumente_kopf_zeile where key = old.key;
+    return null;
+  end if;
+  if new.value is null then
+    delete from public.dokumente_kopf_stand where key = new.key;
+    delete from public.dokumente_kopf_zeile where key = new.key;
+    return null;
+  end if;
+  -- LOT B : die Tür von 20261103171100 hat den Stand dieser Version schon gesetzt
+  if public.dokumente_direkt_aktiv(new.key, new.version) then return null; end if;
+
+  if tg_op = 'UPDATE' then
+    select * into v_s from public.dokumente_kopf_stand s where s.key = new.key;
+    if found and v_s.gueltig and v_s.version = old.version and v_s.am is not distinct from old.updated_at
+       and old.value is not null and v_s.laenge = octet_length(old.value) then
+      -- la valeur n'a pas bougé (version ou horodatage seuls) : le stand suit la ligne
+      if octet_length(new.value) = v_s.laenge and new.value = old.value then
+        update public.dokumente_kopf_stand set version = new.version, am = new.updated_at where key = new.key;
+        return null;
+      end if;
+      -- dokument_setzen : une fiche nommée, la ligne exactement celle que la porte a cousue
+      v_teil    := nullif(current_setting('josan.dokument_teil', true), '');
+      v_daten   := current_setting('josan.dokument_teil_daten', true);
+      v_hat_alt := current_setting('josan.dokument_teil_hat_alt', true);
+      v_alt     := current_setting('josan.dokument_teil_alt', true);
+      if v_s.je_fiche then
+        v_leer := not exists (select 1 from public.dokumente_kopf_zeile z where z.key = new.key);
+      else
+        v_leer := jsonb_typeof(v_s.liste) = 'array' and jsonb_array_length(v_s.liste) = 0;
+      end if;
+      if v_teil is not null and v_hat_alt in ('t', 'f') and coalesce(v_daten, '') <> ''
+         and (v_s.je_fiche or jsonb_typeof(v_s.liste) = 'array')
+         and octet_length(new.value) = v_s.laenge + octet_length(v_daten)
+               - (case when v_hat_alt = 't' then octet_length(v_alt)
+                       when v_leer then 0 else -1 end)
+         and public.dokument_teil_bewiesen(new.key, new.version, new.value) then
+        begin
+          v_dok := v_daten::jsonb;
+          if v_s.je_fiche then
+            -- LOT B : die eine Zeile der Fiche
+            if public.dokumente_kopf_zeile_setzen(new.key, v_dok, v_hat_alt = 't') then
+              update public.dokumente_kopf_stand
+                 set version = new.version, am = new.updated_at, laenge = octet_length(new.value)
+               where key = new.key;
+              return null;
+            end if;
+          else
+            v_pos := case when v_s.ids is not null then array_position(v_s.ids, v_teil) else (
+              select t.o from jsonb_array_elements(v_s.liste) with ordinality t(e, o)
+               where jsonb_typeof(t.e) = 'object' and t.e ->> 'id' = v_teil order by t.o limit 1) end;
+            if (v_pos is not null) = (v_hat_alt = 't') then
+              v_flag := public.dokument_offene_pflicht(v_dok);
+              if v_pos is not null then
+                update public.dokumente_kopf_stand
+                   set liste = jsonb_set(liste, array[(v_pos - 1)::text], public.dokument_kopf_aus(v_dok)),
+                       n = n - (case when pflicht[v_pos] then 1 else 0 end) + (case when v_flag then 1 else 0 end),
+                       pflicht[v_pos] = v_flag,
+                       version = new.version, am = new.updated_at, laenge = octet_length(new.value)
+                 where key = new.key;
+              else
+                update public.dokumente_kopf_stand
+                   set liste = liste || jsonb_build_array(public.dokument_kopf_aus(v_dok)),
+                       n = n + (case when v_flag then 1 else 0 end),
+                       pflicht = array_append(pflicht, v_flag),
+                       ids = case when ids is not null then array_append(ids, v_teil) end,
+                       version = new.version, am = new.updated_at, laenge = octet_length(new.value)
+                 where key = new.key;
+              end if;
+              return null;
+            end if;
+          end if;
+        exception when others then
+          null;   -- le calcul entier, plus bas
+        end;
+      end if;
+      -- 240200 : le geste du MA par dokument_setzen — la garde (trg_15) a réécrit
+      -- la ligne et nommé la seule fiche qui change (voir l'en-tête).
+      v_ma_teil := nullif(current_setting('josan.dokument_ma_teil', true), '');
+      if v_ma_teil is not null and v_ma_teil = v_teil and v_hat_alt = 't'
+         and v_s.eindeutig is true and (v_s.je_fiche or (jsonb_typeof(v_s.liste) = 'array' and v_s.ids is not null))
+         and hashtextextended(new.value, 0)::text = current_setting('josan.dokument_ma_hash', true) then
+        begin
+          v_dok := current_setting('josan.dokument_ma_dok', true)::jsonb;
+          if jsonb_typeof(v_dok) = 'object' and v_dok ->> 'id' = v_teil then
+            if v_s.je_fiche then
+              if public.dokumente_kopf_zeile_setzen(new.key, v_dok, true) then
+                update public.dokumente_kopf_stand
+                   set version = new.version, am = new.updated_at, laenge = octet_length(new.value)
+                 where key = new.key;
+                return null;
+              end if;
+            else
+              v_pos := array_position(v_s.ids, v_teil);
+              if v_pos is not null then
+                v_flag := public.dokument_offene_pflicht(v_dok);
+                update public.dokumente_kopf_stand
+                   set liste = jsonb_set(liste, array[(v_pos - 1)::text], public.dokument_kopf_aus(v_dok)),
+                       n = n - (case when pflicht[v_pos] then 1 else 0 end) + (case when v_flag then 1 else 0 end),
+                       pflicht[v_pos] = v_flag,
+                       version = new.version, am = new.updated_at, laenge = octet_length(new.value)
+                 where key = new.key;
+                return null;
+              end if;
+            end if;
+          end if;
+        exception when others then
+          null;   -- le calcul entier, plus bas
+        end;
+      end if;
+    end if;
+  end if;
+
+  -- 20261223646000 : le stand décrit la valeur d'avant, fiche par fiche → seules les fiches changées sont recalculées
+  if tg_op = 'UPDATE' and v_s.key is not null and v_s.gueltig and v_s.je_fiche and v_s.eindeutig is true and v_s.version = old.version
+     and v_s.am is not distinct from old.updated_at and old.value is not null and v_s.laenge = octet_length(old.value)
+     and public.dokumente_kopf_stand_nachfuehren_1223(new.key, old.value, new.value, new.version, new.updated_at) then
+    return null;
+  end if;
+  perform public.dokumente_kopf_stand_setzen(new.key, new.value, new.version, new.updated_at);
+  return null;
+end;
+$function$
+
+
+-- ===== netz_cockpit_teil()
+CREATE OR REPLACE FUNCTION public.netz_cockpit_teil()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  l         jsonb;
+  v_profil  text;
+  v_heute   date;
+  v_rollen  text[];
+  v_el      boolean := false;
+  v_fel     text[] := '{}';
+  v_fabt    text[] := '{}';
+  v_ketten  jsonb;
+  v_todos   jsonb;
+  v_roh     text;
+  v_tmap    jsonb := '{}'::jsonb;
+  v_d       jsonb;
+  v_s       jsonb;
+  v_t       jsonb;
+  v_id      text;
+  v_ganz    boolean;
+  v_n       int;
+  v_fertig  int;
+  v_heute_n int := 0;
+  v_fort    jsonb := '{}'::jsonb;   -- dossier → { erledigt, gesamt } (jamais rendu tel quel : la clé de dossier ne sort pas)
+  v_lauf    jsonb := '[]'::jsonb;
+  v_status  jsonb;
+  v_vor     jsonb;
+  v_vn      int;
+begin
+  if not public.netz_cockpit_alle_an() then
+    raise exception 'Das Cockpit für alle ist ausgeschaltet (netz:cockpit_alle_1204)' using errcode = '55000';
+  end if;
+  -- 631000 FIX-403 : sous read_from["fix:403_cockpit_1223"] = "an", le refus du juge devient {"darf": false}
+  begin
+  begin l := public.netz_leitstand(null); exception when insufficient_privilege then return jsonb_build_object('fehler', sqlerrm, 'code', '42501'); end;
+  exception when insufficient_privilege then
+    if coalesce((select c.value ->> 'fix:403_cockpit_1223' from public.app_config c where c.key = 'read_from'), '') = 'an' then
+      return jsonb_build_object('darf', false);
+    end if;
+    raise;
+  end;   -- les juges Q-V d'hier : 55000 / 42501 remontent tels quels
+  v_profil := l ->> 'profil';
+  v_heute := public.tagesbericht_heute();
+
+  if v_profil is distinct from 'gf' then   -- juge Q-V (000310) : les fonctions de l'Einsatzleitung et celles des Abteilungen du compte
+    v_rollen := coalesce(public.aktuelle_rollen(), '{}');
+    v_el := 'einsatzleiter' = any (v_rollen);
+    select coalesce(array_agg(fa.funktion_id) filter (where public.rolle_aus_drole('disposition', fa.rolle)::text = 'einsatzleiter'), '{}'),
+           coalesce(array_agg(fa.funktion_id) filter (where public.rolle_aus_drole('disposition', fa.rolle)::text = any (v_rollen)), '{}')
+      into v_fel, v_fabt
+      from public.tagesbericht_funktion_abteilungen fa
+      join public.tagesbericht_funktionen f on f.id = fa.funktion_id;
+  end if;
+
+  -- les dossiers et leurs tâches, comme netz_leitstand les lit (state:ketten, state:koordination) ; illisible : rien de plus
+  begin
+    v_ketten := coalesce(nullif((select a.value from public.app_state a where a.key = 'state:ketten'), ''), '[]')::jsonb;
+  exception when others then
+    v_ketten := null;
+  end;
+  if jsonb_typeof(v_ketten) is distinct from 'array' then v_ketten := '[]'::jsonb; end if;
+  select a.value into v_roh from public.app_state a where a.key = 'state:koordination';
+  begin
+    v_todos := case when coalesce(v_roh, '') = '' then '[]'::jsonb else (v_roh::jsonb) -> 'todos' end;
+  exception when others then
+    v_todos := null;
+  end;
+  if jsonb_typeof(v_todos) is distinct from 'array' then v_todos := '[]'::jsonb; v_ketten := '[]'::jsonb; end if;
+  select coalesce(jsonb_object_agg(t.value ->> 'id', t.value), '{}'::jsonb) into v_tmap
+    from (select distinct on (e.value ->> 'id') e.value from jsonb_array_elements(v_todos) e(value)
+           where jsonb_typeof(e.value) = 'object' and coalesce(e.value ->> 'id', '') like 'kette:funktion\_folge:%'
+           order by e.value ->> 'id') t;
+
+  for v_d in select e.value from jsonb_array_elements(v_ketten) e(value) loop
+    continue when jsonb_typeof(v_d) is distinct from 'object' or v_d ->> 'kette' is distinct from 'funktion_folge'
+      or coalesce(v_d ->> 'id', '') !~ '^funktion_folge:[a-z0-9_]{2,40}:' or jsonb_typeof(v_d #> '{kontext,folge,schritte}') is distinct from 'array';
+    v_id := v_d ->> 'id';
+    -- juge Q-V (000310) : « en entier » pour la GF, et pour l'Einsatzleitung dès qu'une étape du dossier est à elle
+    v_ganz := v_profil = 'gf' or (v_el and exists (select 1 from jsonb_array_elements(v_d #> '{kontext,folge,schritte}') s(value)
+                                                   where s.value ->> 'funktion_id' = any (v_fel)));
+    v_n := 0; v_fertig := 0;
+    for v_s in select s.value from jsonb_array_elements(v_d #> '{kontext,folge,schritte}') s(value) loop
+      continue when jsonb_typeof(v_s) is distinct from 'object' or jsonb_typeof(v_s -> 'nr') is distinct from 'number'
+        or (v_s ->> 'nr') !~ '^([1-9]|[1-3][0-9]|40)$';
+      v_n := v_n + 1;
+      v_t := v_tmap -> ('kette:' || v_id || ':folge_' || (v_s ->> 'nr'));
+      if v_t is not null and coalesce(v_t ->> 'status', '') in ('erledigt', 'geprueft') then
+        v_fertig := v_fertig + 1;
+        -- « Heute erledigt » : une étape VISIBLE du compte (dossier entier, ou étape d'une de ses fonctions), faite aujourd'hui (jour de Berlin)
+        if v_ganz or coalesce(v_s ->> 'funktion_id', '') = any (v_fabt) then
+          begin
+            if ((v_t ->> 'erledigtAm')::timestamptz at time zone 'Europe/Berlin')::date = v_heute then v_heute_n := v_heute_n + 1; end if;
+          exception when others then
+            null;   -- date illisible : pas comptée
+          end;
+        end if;
+      end if;
+    end loop;
+    v_fort := v_fort || jsonb_build_object(v_id, jsonb_build_object('erledigt', v_fertig, 'gesamt', v_n));
+  end loop;
+
+  -- « Läuft gerade » : les lignes DÉJÀ filtrées de netz_leitstand, sans la clé du dossier, avec l'avancement n/m
+  select coalesce(jsonb_agg(jsonb_build_object('ablauf_id', x.value ->> 'ablauf_id', 'nr', (x.value ->> 'nr')::int,
+           'funktion_id', x.value ->> 'funktion_id', 'farbe', x.value ->> 'farbe', 'motiv', x.value ->> 'motiv', 'frist', x.value ->> 'frist',
+           'erledigt', coalesce((v_fort #>> array[x.value ->> 'dossier', 'erledigt'])::int, 0),
+           'gesamt', coalesce((v_fort #>> array[x.value ->> 'dossier', 'gesamt'])::int, 0)) order by x.i), '[]'::jsonb) into v_lauf
+    from jsonb_array_elements(coalesce(l #> '{netz,laeufe}', '[]'::jsonb)) with ordinality x(value, i);
+
+  -- l'état du réseau : la lecture d'hier (netz_echt_status), telle quelle ; clé éteinte ou refus : null (« nicht gelesen »)
+  begin
+    v_status := public.netz_echt_status();
+    v_status := jsonb_build_object('echt', (v_status ->> 'echt')::boolean, 'automatisch', (v_status ->> 'automatisch')::boolean);
+  exception when others then
+    v_status := null;
+  end;
+
+  -- les propositions du réseau qui attendent la Geschäftsführung : SEULEMENT filtrées (clé du Q-V « an »), et sans Anlass
+  if public.netz_qv_vorschlaege_an() then
+    begin
+      select coalesce(jsonb_agg(jsonb_build_object('tun', y.value ->> 'tun', 'ablauf_id', y.value ->> 'ablauf_id',
+               'nr', case when jsonb_typeof(y.value -> 'nr') = 'number' then (y.value ->> 'nr')::numeric end) order by y.i)
+               filter (where y.i <= 50), '[]'::jsonb), count(*)::int
+        into v_vor, v_vn
+        from jsonb_array_elements(public.tagesbericht_netz_vorschlaege_lesen()) with ordinality y(value, i);
+    exception when others then
+      v_vor := null; v_vn := null;
+    end;
+  end if;
+
+  return jsonb_build_object(
+    'heute', to_char(v_heute, 'YYYY-MM-DD'),
+    'profil', v_profil,
+    'gelesen', l -> 'gelesen',
+    'status', v_status,
+    'heute_erledigt', v_heute_n,
+    'laeufe', v_lauf,
+    'vorschlaege', v_vor,
+    'vorschlaege_anzahl', v_vn,
+    'im_soll_anteil', l #> '{masse,im_soll_anteil}',
+    'fenster_tage', l #> '{masse,fenster_tage}');
+end;
+$function$
+
+
+-- ===== trigger trg_95_kv_spiegel
+CREATE TRIGGER trg_95_kv_spiegel AFTER INSERT OR UPDATE OF value ON public.app_state FOR EACH ROW WHEN (((new.key = ANY (ARRAY['app:stammdaten'::text, 'app:ui'::text, 'plan:index'::text, 'state:abschluss'::text, 'state:admin_reset_audit'::text, 'state:akten'::text, 'state:anschlaege'::text, 'state:anschlag_lesungen'::text, 'state:antraege'::text, 'state:anwesen'::text, 'state:auditmappen'::text, 'state:aufgabenerinnerung'::text, 'state:aufgabenerinnerung-zurueck'::text, 'state:azkeinstellungen'::text, 'state:azkkorrektur'::text, 'state:bareme'::text, 'state:baustelle_delete_audit'::text, 'state:baustellenfotos'::text, 'state:baustellenfotos_papierkorb'::text, 'state:brett'::text, 'state:brettack'::text, 'state:buero'::text, 'state:bueroabschluss'::text, 'state:buerokonfig'::text, 'state:chatindex'::text, 'state:conf'::text, 'state:conf2'::text, 'state:dateien_archiv'::text, 'state:dateien_status'::text, 'state:datencenter'::text, 'state:dispomsgs'::text, 'state:dispoprofiles'::text, 'state:distanzmatrix'::text, 'state:dokumentation_regeln'::text, 'state:dokumentationen'::text, 'state:dokumente'::text, 'state:dokumentkatalog'::text, 'state:dokumentregister'::text, 'state:dokumentregister_zeiger'::text, 'state:dossiers'::text, 'state:durchfuehrung'::text, 'state:elkontrolle'::text, 'state:erinner'::text, 'state:erloeszuordnung'::text, 'state:fahrgemeinschaft'::text, 'state:fahrgemeinschaft_papierkorb'::text, 'state:fahrgemeinschaft_probleme'::text, 'state:fahrgemeinschaft_regeln'::text, 'state:fahrgemeinschaft_vorschlaege'::text, 'state:fahrgemeinschaften'::text, 'state:fileindex'::text, 'state:finanzen'::text, 'state:fuelreq'::text, 'state:fuelwk'::text, 'state:fuhrpark'::text, 'state:hinweise'::text, 'state:ist'::text, 'state:kaskade_journal'::text, 'state:ketten'::text, 'state:koordination'::text, 'state:kundenkataloge'::text, 'state:lehren'::text, 'state:ln'::text, 'state:ln_postfach'::text, 'state:lnanfragen'::text, 'state:lnklaerung'::text, 'state:lohn'::text, 'state:lohnabschluss'::text, 'state:lohnexporte'::text, 'state:lohnfreigabe'::text, 'state:lohnklaerung'::text, 'state:lohnkonditionen'::text, 'state:lohnkonfig'::text, 'state:lohnkosten'::text, 'state:lohnsaetze'::text, 'state:lohnsonderfall'::text, 'state:material'::text, 'state:monatsabschluss'::text, 'state:msgs'::text, 'state:nachfassen'::text, 'state:nachtraege'::text, 'state:nachweis'::text, 'state:nichtkonformitaeten'::text, 'state:notation'::text, 'state:notifstatus'::text, 'state:personalakte'::text, 'state:planungsfaelle'::text, 'state:projekte'::text, 'state:psaq'::text, 'state:qm_freigaben'::text, 'state:qualis'::text, 'state:rechnreg'::text, 'state:rechnungzuordnung'::text, 'state:sakrakanal'::text, 'state:sentinelle'::text, 'state:showroom'::text, 'state:smart-bilanz'::text, 'state:sonstige_antraege'::text, 'state:statistik'::text, 'state:statistik_befunde'::text, 'state:statistik_entscheidungen'::text, 'state:statistik_wirtschaftregeln'::text, 'state:steuerfaelle'::text, 'state:tankbelegzuordnung'::text, 'state:unterkunft'::text, 'state:unterkunft_entscheidung_regeln'::text, 'state:unterkunft_entscheidungen'::text, 'state:unterkunft_regeln'::text, 'state:unterkunft_vertraege'::text, 'state:unterkunft_zahlungen'::text, 'state:unterkunft_zuordnungen'::text, 'state:unterkunft:elmarke'::text, 'state:verf'::text, 'state:verwaltung'::text, 'state:wa'::text, 'state:warueck'::text, 'state:woerterbuch'::text, 'state:zeitbefunde'::text])) OR ("left"(new.key, 10) = 'chat:konv:'::text) OR ("left"(new.key, 4) = 'geo:'::text) OR ("left"(new.key, 7) = 'geoadr:'::text) OR ("left"(new.key, 14) = 'plan:praesenz:'::text) OR ("left"(new.key, 6) = 'route:'::text))) EXECUTE FUNCTION kv_spiegel_trg()
+
+-- ===== trigger trg_95_kv_spiegel_weg
+CREATE TRIGGER trg_95_kv_spiegel_weg AFTER DELETE ON public.app_state FOR EACH ROW WHEN (((old.key = ANY (ARRAY['app:stammdaten'::text, 'app:ui'::text, 'plan:index'::text, 'state:abschluss'::text, 'state:admin_reset_audit'::text, 'state:akten'::text, 'state:anschlaege'::text, 'state:anschlag_lesungen'::text, 'state:antraege'::text, 'state:anwesen'::text, 'state:auditmappen'::text, 'state:aufgabenerinnerung'::text, 'state:aufgabenerinnerung-zurueck'::text, 'state:azkeinstellungen'::text, 'state:azkkorrektur'::text, 'state:bareme'::text, 'state:baustelle_delete_audit'::text, 'state:baustellenfotos'::text, 'state:baustellenfotos_papierkorb'::text, 'state:brett'::text, 'state:brettack'::text, 'state:buero'::text, 'state:bueroabschluss'::text, 'state:buerokonfig'::text, 'state:chatindex'::text, 'state:conf'::text, 'state:conf2'::text, 'state:dateien_archiv'::text, 'state:dateien_status'::text, 'state:datencenter'::text, 'state:dispomsgs'::text, 'state:dispoprofiles'::text, 'state:distanzmatrix'::text, 'state:dokumentation_regeln'::text, 'state:dokumentationen'::text, 'state:dokumente'::text, 'state:dokumentkatalog'::text, 'state:dokumentregister'::text, 'state:dokumentregister_zeiger'::text, 'state:dossiers'::text, 'state:durchfuehrung'::text, 'state:elkontrolle'::text, 'state:erinner'::text, 'state:erloeszuordnung'::text, 'state:fahrgemeinschaft'::text, 'state:fahrgemeinschaft_papierkorb'::text, 'state:fahrgemeinschaft_probleme'::text, 'state:fahrgemeinschaft_regeln'::text, 'state:fahrgemeinschaft_vorschlaege'::text, 'state:fahrgemeinschaften'::text, 'state:fileindex'::text, 'state:finanzen'::text, 'state:fuelreq'::text, 'state:fuelwk'::text, 'state:fuhrpark'::text, 'state:hinweise'::text, 'state:ist'::text, 'state:kaskade_journal'::text, 'state:ketten'::text, 'state:koordination'::text, 'state:kundenkataloge'::text, 'state:lehren'::text, 'state:ln'::text, 'state:ln_postfach'::text, 'state:lnanfragen'::text, 'state:lnklaerung'::text, 'state:lohn'::text, 'state:lohnabschluss'::text, 'state:lohnexporte'::text, 'state:lohnfreigabe'::text, 'state:lohnklaerung'::text, 'state:lohnkonditionen'::text, 'state:lohnkonfig'::text, 'state:lohnkosten'::text, 'state:lohnsaetze'::text, 'state:lohnsonderfall'::text, 'state:material'::text, 'state:monatsabschluss'::text, 'state:msgs'::text, 'state:nachfassen'::text, 'state:nachtraege'::text, 'state:nachweis'::text, 'state:nichtkonformitaeten'::text, 'state:notation'::text, 'state:notifstatus'::text, 'state:personalakte'::text, 'state:planungsfaelle'::text, 'state:projekte'::text, 'state:psaq'::text, 'state:qm_freigaben'::text, 'state:qualis'::text, 'state:rechnreg'::text, 'state:rechnungzuordnung'::text, 'state:sakrakanal'::text, 'state:sentinelle'::text, 'state:showroom'::text, 'state:smart-bilanz'::text, 'state:sonstige_antraege'::text, 'state:statistik'::text, 'state:statistik_befunde'::text, 'state:statistik_entscheidungen'::text, 'state:statistik_wirtschaftregeln'::text, 'state:steuerfaelle'::text, 'state:tankbelegzuordnung'::text, 'state:unterkunft'::text, 'state:unterkunft_entscheidung_regeln'::text, 'state:unterkunft_entscheidungen'::text, 'state:unterkunft_regeln'::text, 'state:unterkunft_vertraege'::text, 'state:unterkunft_zahlungen'::text, 'state:unterkunft_zuordnungen'::text, 'state:unterkunft:elmarke'::text, 'state:verf'::text, 'state:verwaltung'::text, 'state:wa'::text, 'state:warueck'::text, 'state:woerterbuch'::text, 'state:zeitbefunde'::text])) OR ("left"(old.key, 10) = 'chat:konv:'::text) OR ("left"(old.key, 4) = 'geo:'::text) OR ("left"(old.key, 7) = 'geoadr:'::text) OR ("left"(old.key, 14) = 'plan:praesenz:'::text) OR ("left"(old.key, 6) = 'route:'::text))) EXECUTE FUNCTION kv_spiegel_trg()
+
+-- ===== trigger trg_96_kv_lese_form
+CREATE TRIGGER trg_96_kv_lese_form AFTER INSERT OR UPDATE ON public.app_state FOR EACH ROW WHEN (((new.key = ANY (ARRAY['app:ui'::text, 'state:abschluss'::text, 'state:admin_reset_audit'::text, 'state:akten'::text, 'state:anschlaege'::text, 'state:anschlag_lesungen'::text, 'state:antraege'::text, 'state:anwesen'::text, 'state:auditmappen'::text, 'state:aufgabenerinnerung'::text, 'state:aufgabenerinnerung-zurueck'::text, 'state:azkeinstellungen'::text, 'state:azkkorrektur'::text, 'state:bareme'::text, 'state:baustelle_delete_audit'::text, 'state:baustellenfotos'::text, 'state:baustellenfotos_papierkorb'::text, 'state:brett'::text, 'state:brettack'::text, 'state:buero'::text, 'state:bueroabschluss'::text, 'state:buerokonfig'::text, 'state:chatindex'::text, 'state:conf'::text, 'state:conf2'::text, 'state:dateien_archiv'::text, 'state:dateien_status'::text, 'state:datencenter'::text, 'state:dispomsgs'::text, 'state:dispoprofiles'::text, 'state:distanzmatrix'::text, 'state:dokumentation_regeln'::text, 'state:dokumentationen'::text, 'state:dokumente'::text, 'state:dokumentkatalog'::text, 'state:dokumentregister'::text, 'state:dokumentregister_zeiger'::text, 'state:dossiers'::text, 'state:durchfuehrung'::text, 'state:elkontrolle'::text, 'state:erinner'::text, 'state:erloeszuordnung'::text, 'state:fahrgemeinschaft'::text, 'state:fahrgemeinschaft_papierkorb'::text, 'state:fahrgemeinschaft_probleme'::text, 'state:fahrgemeinschaft_regeln'::text, 'state:fahrgemeinschaft_vorschlaege'::text, 'state:fahrgemeinschaften'::text, 'state:fileindex'::text, 'state:finanzen'::text, 'state:fuelreq'::text, 'state:fuelwk'::text, 'state:fuhrpark'::text, 'state:hinweise'::text, 'state:ist'::text, 'state:kaskade_journal'::text, 'state:ketten'::text, 'state:koordination'::text, 'state:kundenkataloge'::text, 'state:lehren'::text, 'state:ln'::text, 'state:ln_postfach'::text, 'state:lnanfragen'::text, 'state:lnklaerung'::text, 'state:lohn'::text, 'state:lohnabschluss'::text, 'state:lohnexporte'::text, 'state:lohnfreigabe'::text, 'state:lohnklaerung'::text, 'state:lohnkonditionen'::text, 'state:lohnkonfig'::text, 'state:lohnkosten'::text, 'state:lohnsaetze'::text, 'state:lohnsonderfall'::text, 'state:material'::text, 'state:monatsabschluss'::text, 'state:msgs'::text, 'state:nachfassen'::text, 'state:nachtraege'::text, 'state:nachweis'::text, 'state:nichtkonformitaeten'::text, 'state:notation'::text, 'state:notifstatus'::text, 'state:personalakte'::text, 'state:planungsfaelle'::text, 'state:projekte'::text, 'state:psaq'::text, 'state:qm_freigaben'::text, 'state:qualis'::text, 'state:rechnreg'::text, 'state:rechnungzuordnung'::text, 'state:sakrakanal'::text, 'state:sentinelle'::text, 'state:showroom'::text, 'state:smart-bilanz'::text, 'state:sonstige_antraege'::text, 'state:statistik'::text, 'state:statistik_befunde'::text, 'state:statistik_entscheidungen'::text, 'state:statistik_wirtschaftregeln'::text, 'state:steuerfaelle'::text, 'state:tankbelegzuordnung'::text, 'state:unterkunft'::text, 'state:unterkunft_entscheidung_regeln'::text, 'state:unterkunft_entscheidungen'::text, 'state:unterkunft_regeln'::text, 'state:unterkunft_vertraege'::text, 'state:unterkunft_zahlungen'::text, 'state:unterkunft_zuordnungen'::text, 'state:unterkunft:elmarke'::text, 'state:verf'::text, 'state:wa'::text, 'state:warueck'::text, 'state:woerterbuch'::text, 'state:zeitbefunde'::text])) OR ("left"(new.key, 10) = 'chat:konv:'::text) OR ("left"(new.key, 4) = 'geo:'::text) OR ("left"(new.key, 7) = 'geoadr:'::text) OR ("left"(new.key, 14) = 'plan:praesenz:'::text) OR ("left"(new.key, 6) = 'route:'::text))) EXECUTE FUNCTION kv_lese_form_trg()
+
+-- ===== trigger trg_96_kv_lese_form_weg
+CREATE TRIGGER trg_96_kv_lese_form_weg AFTER DELETE ON public.app_state FOR EACH ROW WHEN (((old.key = ANY (ARRAY['app:ui'::text, 'state:abschluss'::text, 'state:admin_reset_audit'::text, 'state:akten'::text, 'state:anschlaege'::text, 'state:anschlag_lesungen'::text, 'state:antraege'::text, 'state:anwesen'::text, 'state:auditmappen'::text, 'state:aufgabenerinnerung'::text, 'state:aufgabenerinnerung-zurueck'::text, 'state:azkeinstellungen'::text, 'state:azkkorrektur'::text, 'state:bareme'::text, 'state:baustelle_delete_audit'::text, 'state:baustellenfotos'::text, 'state:baustellenfotos_papierkorb'::text, 'state:brett'::text, 'state:brettack'::text, 'state:buero'::text, 'state:bueroabschluss'::text, 'state:buerokonfig'::text, 'state:chatindex'::text, 'state:conf'::text, 'state:conf2'::text, 'state:dateien_archiv'::text, 'state:dateien_status'::text, 'state:datencenter'::text, 'state:dispomsgs'::text, 'state:dispoprofiles'::text, 'state:distanzmatrix'::text, 'state:dokumentation_regeln'::text, 'state:dokumentationen'::text, 'state:dokumente'::text, 'state:dokumentkatalog'::text, 'state:dokumentregister'::text, 'state:dokumentregister_zeiger'::text, 'state:dossiers'::text, 'state:durchfuehrung'::text, 'state:elkontrolle'::text, 'state:erinner'::text, 'state:erloeszuordnung'::text, 'state:fahrgemeinschaft'::text, 'state:fahrgemeinschaft_papierkorb'::text, 'state:fahrgemeinschaft_probleme'::text, 'state:fahrgemeinschaft_regeln'::text, 'state:fahrgemeinschaft_vorschlaege'::text, 'state:fahrgemeinschaften'::text, 'state:fileindex'::text, 'state:finanzen'::text, 'state:fuelreq'::text, 'state:fuelwk'::text, 'state:fuhrpark'::text, 'state:hinweise'::text, 'state:ist'::text, 'state:kaskade_journal'::text, 'state:ketten'::text, 'state:koordination'::text, 'state:kundenkataloge'::text, 'state:lehren'::text, 'state:ln'::text, 'state:ln_postfach'::text, 'state:lnanfragen'::text, 'state:lnklaerung'::text, 'state:lohn'::text, 'state:lohnabschluss'::text, 'state:lohnexporte'::text, 'state:lohnfreigabe'::text, 'state:lohnklaerung'::text, 'state:lohnkonditionen'::text, 'state:lohnkonfig'::text, 'state:lohnkosten'::text, 'state:lohnsaetze'::text, 'state:lohnsonderfall'::text, 'state:material'::text, 'state:monatsabschluss'::text, 'state:msgs'::text, 'state:nachfassen'::text, 'state:nachtraege'::text, 'state:nachweis'::text, 'state:nichtkonformitaeten'::text, 'state:notation'::text, 'state:notifstatus'::text, 'state:personalakte'::text, 'state:planungsfaelle'::text, 'state:projekte'::text, 'state:psaq'::text, 'state:qm_freigaben'::text, 'state:qualis'::text, 'state:rechnreg'::text, 'state:rechnungzuordnung'::text, 'state:sakrakanal'::text, 'state:sentinelle'::text, 'state:showroom'::text, 'state:smart-bilanz'::text, 'state:sonstige_antraege'::text, 'state:statistik'::text, 'state:statistik_befunde'::text, 'state:statistik_entscheidungen'::text, 'state:statistik_wirtschaftregeln'::text, 'state:steuerfaelle'::text, 'state:tankbelegzuordnung'::text, 'state:unterkunft'::text, 'state:unterkunft_entscheidung_regeln'::text, 'state:unterkunft_entscheidungen'::text, 'state:unterkunft_regeln'::text, 'state:unterkunft_vertraege'::text, 'state:unterkunft_zahlungen'::text, 'state:unterkunft_zuordnungen'::text, 'state:unterkunft:elmarke'::text, 'state:verf'::text, 'state:wa'::text, 'state:warueck'::text, 'state:woerterbuch'::text, 'state:zeitbefunde'::text])) OR ("left"(old.key, 10) = 'chat:konv:'::text) OR ("left"(old.key, 4) = 'geo:'::text) OR ("left"(old.key, 7) = 'geoadr:'::text) OR ("left"(old.key, 14) = 'plan:praesenz:'::text) OR ("left"(old.key, 6) = 'route:'::text))) EXECUTE FUNCTION kv_lese_form_trg()
+
+-- ===== v2_erinnerungen_zurueckgezogen(date,date)
+CREATE OR REPLACE FUNCTION public.v2_erinnerungen_zurueckgezogen(p_von date, p_bis date)
+ RETURNS TABLE(tag text, typ text, anzahl integer)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  if not public.hat_recht('ansicht.plan') and not public.planspiel_alles_lesen() /* 149100 */ then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
+  if p_von is null or p_bis is null or p_bis < p_von or p_bis - p_von > 62 then raise exception 'Zeitraum ungültig' using errcode = '22023'; end if;
+  return query
+    select to_char((n.zurueckgezogen_am at time zone 'Europe/Berlin')::date, 'YYYY-MM-DD') as tag,
+           n.typ::text as typ, count(*)::integer as anzahl
+      from public.notifications n
+     where n.zurueckgezogen_am is not null
+       and (n.zurueckgezogen_am at time zone 'Europe/Berlin')::date between p_von and p_bis
+       and coalesce(n.typ,'') !~* '(lohn|abwesen|krank|urlaub|gesund)'
+     group by 1, 2
+     order by 1, 2;
+end;
+$function$
+
+
+-- ===== zwilling_auftrag_ja(uuid)
+CREATE OR REPLACE FUNCTION public.zwilling_auftrag_ja(p_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  if public.v2_ja_veraltet_an() and exists (select 1 from public.zwilling_auftraege a where a.id = p_id and a.ja_ungueltig_am is not null) then
+    raise exception 'Entwurf geändert: dieses Ja gilt nicht mehr' using errcode = 'PT409';
+  end if;
+  return public.vernetzung_auftrag_schritt(p_id, array['wartet_ja'], 'faellig', null, null);
+end;
+$function$
+
+
+-- ===== zwilling_auftrag_unklar_klaeren(uuid,text)
+CREATE OR REPLACE FUNCTION public.zwilling_auftrag_unklar_klaeren(p_id uuid, p_wie text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  ich uuid;
+  a public.zwilling_auftraege;
+begin
+  if not public.vernetzung_ausfuehrer_an() then raise exception 'Ausführer ist aus' using errcode = '55000'; end if;
+  ich := public.zwilling_regler_garde();
+  if p_wie is null or p_wie not in ('erledigt', 'noch_einmal') then raise exception 'Unbekannte Antwort' using errcode = '22023'; end if;
+  select * into a from public.zwilling_auftraege where id = p_id for update;
+  if not found then raise exception 'Unbekannter Auftrag' using errcode = '22023'; end if;
+  if a.status <> 'fehler' or a.ergebnis ->> 'fehler' is distinct from 'unklar' then raise exception 'Auftrag ist nicht mehr unklar' using errcode = '22023'; end if;
+  perform public.zwilling_ja_garde(a, 'faellig');   -- 662100
+  update public.zwilling_auftraege set
+    status = case p_wie when 'erledigt' then 'ausgefuehrt' else 'faellig' end,
+    ergebnis = jsonb_build_object('geklaert', p_wie), entschieden_von = ich, entschieden_am = now(),
+    ausgefuehrt_am = case p_wie when 'erledigt' then coalesce(ausgefuehrt_am, now()) end,
+    reserviert_marke = null, reserviert_von = null, reserviert_bis = null, reserviert_mal = 0
+   where id = p_id returning * into a;
+  return public.vernetzung_auftrag_zeile(a);
+end;
+$function$
+
+
+-- ===== zwilling_ja_garde(zwilling_auftraege,text)
+CREATE OR REPLACE FUNCTION public.zwilling_ja_garde(a zwilling_auftraege, p_nach text)
+ RETURNS void
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  if a.status = 'ausgefuehrt' and p_nach in ('rueckgaengig', 'rueckgaengig_laeuft') and auth.uid() is not null and public.zwilling_ja_zustaendige_an() and not public.zwilling_rueck_darf(a) then   -- 662200
+    raise exception '%', public.zwilling_ja_satz(a.ablauf, a.schritt, a.geste) using errcode = '42501';
+  end if;
+  if auth.uid() is null or p_nach not in ('faellig', 'abgelehnt', 'einspruch', 'verworfen') or not public.zwilling_ja_zustaendige_an() then return; end if;
+  -- das Dossier nimmt seinen eigenen, gerade angelegten Auftrag zurück (zwei Fenster) : keine Entscheidung
+  if p_nach in ('verworfen', 'abgelehnt', 'einspruch') and a.schluessel like 'v2dossier:%' and a.erstellt_von = auth.uid() then return; end if;
+  if not public.zwilling_ja_darf_fuer(auth.uid(), a.ablauf, a.schritt, a.geste) then
+    raise exception '%', public.zwilling_ja_satz(a.ablauf, a.schritt, a.geste) using errcode = '42501';
+  end if;
+end
+$function$
+
+
+-- ===== zwilling_ja_zeile(zwilling_auftraege)
+CREATE OR REPLACE FUNCTION public.zwilling_ja_zeile(a zwilling_auftraege)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  select case when a.status in ('vorschlag', 'wartet_ja', 'einspruch_frist', 'fehler') and auth.uid() is not null and public.zwilling_ja_zustaendige_an()
+    then jsonb_build_object('darf_entscheiden', public.zwilling_ja_darf_fuer(auth.uid(), a.ablauf, a.schritt, a.geste), 'entscheidet', public.zwilling_ja_satz(a.ablauf, a.schritt, a.geste))
+    when a.status = 'ausgefuehrt' and auth.uid() is not null and public.zwilling_ja_zustaendige_an()   -- 662200
+    then (select jsonb_build_object('darf_rueckgaengig', d.x) || case when d.x then '{}'::jsonb else jsonb_build_object('entscheidet', public.zwilling_ja_satz(a.ablauf, a.schritt, a.geste)) end from (select public.zwilling_rueck_darf(a) x) d)
+    else '{}'::jsonb end;
+$function$
+
