@@ -1,0 +1,65 @@
+// FONCTIONS-1 (24.12.2026) · der Zwilling löst : Rechnung, Zahlung, Kosten. Echte Regeln, erfundene Welt ; das Haus (Lesen und Schreiben) ist nachgebaut.
+import { describe, it, expect, afterEach } from "vitest";
+import * as F from "../../../../data/backendFlag.js";
+import { emptyBlock } from "../../../woche.js";
+import { lnKey } from "../../../../modules/ln/logic.js";
+import { GELD_LOESUNGEN, GELD_TUER, dingTeile } from "../u-geld.js";
+import { geldTueren } from "../u-geld-tueren.js";
+
+afterEach(() => F._readFromFuerBank({}));
+const W1 = "30.11-06.12.26", W2 = "07.12-13.12.26", HEUTE = "2026-12-24";
+const woche = (tag, mo, ort) => { const b = emptyBlock(); b.titles[0] = ort; b.titles[1] = ort; for (const d of [0, 1]) b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "Test Kunde", anr: "A-1", ln: "X" }; b.pers = [{ perDay: Array.from({ length: 7 }, (_, d) => ({ funktion: d < 2 ? "100 SI" : "", gemeldet: d < 2 ? "Test Anna" : "", abgerechnet: "", auto: "" })) }]; return { tag, monday: mo.toISOString(), blocks: [b] }; };
+const ORT = "Test Strecke Nord", weeks = () => [woche(W1, new Date(2026, 10, 30), ORT), woche(W2, new Date(2026, 11, 7), ORT)];
+const lnState = Object.fromEntries([W1, W2].flatMap((t) => [0, 1].map((d) => [lnKey(t, 0, d), { st: "geprueft" }])));
+const re = (nr, von, bis, m = {}) => ({ nr, von, bis, netto: 100, eingNetto: 0, eingB: 0, brutto: 119, offen: 119, status: "offen", baustelle: ORT, kunde: "Test Kunde", faellig: "2026-12-20", ...m });
+function haus(m = {}) {
+  const tat = [], sag = (n) => async (p) => { tat.push([n, p]); return n === "todo" ? { id: "t1" } : {}; };
+  return { tat, heute: () => HEUTE, baustellen: async () => [{ id: "b-1", name: ORT }], projekte: async () => [{ id: "p-1", baustellen: [ORT] }],
+    fakten: async (ids) => ids.map((id) => ({ id, regel: "rechnung_fehlt", daten: { baustelle: ORT, ursache: "2 ältere Wochen ohne Rechnungsnummer: KW 49. Gibt es …" } })),
+    rechnungen: async () => ({ weeks: weeks(), rechnreg: { rows: [re("RE-1", "2026-11-30", "2026-12-06"), re("RE-9", "2026-12-07", "2026-12-13", { faellig: "2027-01-15" })] }, zuordnung: {}, lnState, dokumente: [] }),
+    zuordnen: sag("zuordnen"), aufheben: sag("aufheben"), bezahlt: sag("bezahlt"), koordination: async () => ({ todoSpeichern: sag("todo"), uebersicht: async () => ({ todos: [{ id: "t1", status: "offen" }] }), todoLoeschen: async (id) => tat.push(["weg", id]) }),
+    wochen: async () => weeks(), kosten: async () => ({ alleKosten: [{ id: "k1", kategorie: "material", betrag: 5, bezeichnung: "Gitter", baustelle: ORT, datum: "2026-12-08" }, { id: "k2", kategorie: "sonstiges", betrag: 7, bezeichnung: "Halle", datum: "2026-12-09" }], zuordnungen: {}, einstellungen: null }),
+    statistik: async () => ({ zuordnungenEntscheiden: async (p) => { tat.push(["entscheiden", p]); return { entschieden: p.kostenIds.map((kostenId) => ({ kostenId })), gesperrt: [] }; }, zuordnungSetzen: sag("setzen"), zuordnungenZuruecksetzen: async (p) => { tat.push(["zurueck", p]); return {}; } }), ...m };
+}
+const LN = { drole: "lnb", name: "Test Lea" }, ST = { drole: "statistiker", name: "Test Stat" };
+
+describe("Der Zwilling löst · Geld", () => {
+  it("jede Lösung hat ihre Tür, ein Hauptknopf je Ursache, und jeder Knopf sagt seine Zahl", () => {
+    const T = geldTueren(haus()); for (const l of GELD_LOESUNGEN) expect(typeof T[l.porte], l.id).toBe("function");
+    for (const u of ["rechnung", "zahlung", "zuordnung"]) expect(GELD_LOESUNGEN.filter((l) => l.ursache === u && l.haupt)).toHaveLength(1);
+    expect(GELD_LOESUNGEN.find((l) => l.id === "zuordnung-annehmen").knopf(12)).toBe("Alle 12 Vorschläge annehmen");
+    expect(dingTeile("kosten-gruppe:alle")).toEqual({ art: "kosten-gruppe", schluessel: "alle" }); expect(Object.values(GELD_TUER).every((t) => T[t])).toBe(true);
+  });
+  it("Rechnungsnummer : bei zwei offenen Wochen nur die Woche ihres Zeitraums, und zurück", async () => {
+    const H = haus(), T = geldTueren(H), r = await T.geldRechnungNummer({ dinge: ["ergebnis:b-1"], nr: "re-1" }, LN);
+    expect(r.nicht).toEqual([]); expect(r.getan).toEqual(["ergebnis:b-1"]); const z = H.tat.filter((x) => x[0] === "zuordnen"); expect(z.map((x) => [x[1].e.key, x[1].nr])).toEqual([[`${W1}|0`, "RE-1"]]);
+    await T[r.zurueck.porte](r.zurueck.args, LN); expect(H.tat.filter((x) => x[0] === "aufheben").map((x) => x[1].key)).toEqual([`${W1}|0`]);
+  });
+  it("Rechnungsnummer ohne Zeitraum im Register : zwei Wochen offen, nichts wird geraten", async () => { const H = haus(), r = await geldTueren(H).geldRechnungNummer({ dinge: ["ergebnis:b-1"], nr: "X-77" }, LN); expect(H.tat).toEqual([]); expect(r.text).toContain("Es fehlen 2 Wochen"); });
+  it("die Meldung meint genau ihre Woche ; das Projekt alle seine Baustellen", async () => {
+    const H = haus(), T = geldTueren(H), id = "kompass:rechnung_fehlt:aelter|test-strecke-nord"; const r = await T.geldRechnungNummer({ dinge: [id], nr: "X-77" }, LN);
+    expect(H.tat.map((x) => x[1].e.key)).toEqual([`${W1}|0`]); expect(r.getan).toEqual([id]);
+    const G = haus(), a = await geldTueren(G).geldAufgabe({ dinge: ["projekt:p-1"], an: "lnb", art: "rechnung" }, { drole: "chefin" }); expect(a.getan).toEqual(["projekt:p-1"]); expect(G.tat[0][1]).toMatchObject({ titel: `Rechnung schreiben oder Nummer eintragen: ${ORT}`, besitzerRolle: "lnb", deadline: "2026-12-25" });
+    await geldTueren(G)[a.zurueck.porte](a.zurueck.args, { drole: "chefin" }); expect(G.tat.at(-1)).toEqual(["weg", "t1"]);
+  });
+  it("passende Rechnungen : jede Woche bekommt ihre eindeutige", async () => { const H = haus(), r = await geldTueren(H).geldRechnungPassend({ dinge: ["ergebnis:b-1"] }, LN); expect(H.tat.map((x) => [x[1].e.key, x[1].nr])).toEqual([[`${W1}|0`, "RE-1"], [`${W2}|0`, "RE-9"]]); expect(r.text).toMatch(/^2 Rechnungen bei 2 Wochen eingetragen, \d\d:\d\d$/u); });
+  it("eine Rechnung ohne Zeitraum passt zu zwei Wochen : sie wird nicht verteilt, und der Grund steht da", async () => { const alt = haus(), H = haus({ rechnungen: async () => ({ ...(await alt.rechnungen()), rechnreg: { rows: [re("RE-5", null, null)] } }) }), r = await geldTueren(H).geldRechnungPassend({ dinge: ["ergebnis:b-1"] }, LN); expect(H.tat).toEqual([]); expect(r.nicht).toEqual([["ergebnis:b-1", "Zu Rechnung RE-5 steht kein Zeitraum im Rechnungsausgang, sie passt zu mehreren Wochen."]]); });
+  it("nachfassen : nur, was überfällig ist ; bezahlt : nie in der Zukunft", async () => {
+    const H = haus(), T = geldTueren(H), r = await T.geldAufgabe({ dinge: ["rechnung:RE-1", "rechnung:RE-9"], an: "verwaltung", art: "zahlung" }, { drole: "chefin" }); expect(r.getan).toEqual(["rechnung:RE-1"]); expect(r.nicht).toEqual([["rechnung:RE-9", "Noch nicht überfällig oder schon bezahlt."]]);
+    expect(H.tat[0][1].titel).toBe("Beim Kunden nach der Zahlung fragen: Rechnung RE-1");
+    const n = H.tat.length; expect((await T.geldRechnungBezahlt({ dinge: ["rechnung:RE-1"], datum: "2026-12-30" }, LN)).getan).toEqual([]); expect(H.tat).toHaveLength(n);
+    const b = await T.geldRechnungBezahlt({ dinge: ["rechnung:RE-1"], datum: "2026-12-23" }, LN); expect(H.tat.at(-1)[1]).toMatchObject({ nr: "RE-1", datum: "2026-12-23" }); await T[b.zurueck.porte](b.zurueck.args, LN); expect(H.tat.at(-1)[1].datum).toBe("");
+  });
+  it("Kosten : ein Vorschlag, eine ganze Gruppe, eine andere Baustelle, zurück", async () => {
+    const H = haus(), T = geldTueren(H), r = await T.geldKostenEntscheiden({ dinge: ["kosten:k1", "kosten:weg"], status: "bestaetigt" }, ST);
+    expect(r.getan).toEqual(["kosten:k1"]); expect(r.nicht).toEqual([["kosten:weg", "Diese Kosten gibt es nicht mehr."]]); expect(H.tat[0][1].kostenIds).toEqual(["k1"]);
+    await T[r.zurueck.porte](r.zurueck.args, ST); expect(H.tat.at(-1)[1].kostenIds).toEqual(["k1"]);
+    const g = await T.geldKostenEntscheiden({ dinge: ["kosten-gruppe:alle"], status: "bestaetigt" }, ST); expect(g.getan).toEqual(["kosten-gruppe:alle"]); expect(H.tat.at(-1)[1].kostenIds).toEqual(["k2"]);
+    const o = await T.geldKostenBaustelle({ dinge: ["kosten:k2"], baustelle: ORT }, ST); expect(o.getan).toEqual(["kosten:k2"]); expect(H.tat.at(-1)[1]).toMatchObject({ kostenId: "k2", baustelle: ORT, status: "manuell" });
+    expect((await T.geldKostenBaustelle({ dinge: ["kosten:k2"], baustelle: "Nirgendwo" }, ST)).getan).toEqual([]);
+  });
+  it("ohne Recht oder ohne Lesung wird nichts geschrieben", async () => {
+    const H = haus({ rechnungen: async () => null, kosten: async () => null }), T = geldTueren(H); for (const [t, a] of [["geldRechnungPassend", {}], ["geldKostenEntscheiden", { status: "bestaetigt" }], ["geldRechnungBezahlt", { datum: "2026-12-23" }]]) expect((await T[t]({ dinge: ["kosten:k1"], ...a }, { drole: "mitarbeiter" })).getan, t).toEqual([]);
+    expect((await T.geldRechnungPassend({ dinge: ["ergebnis:b-1"] }, LN)).text).toContain("nichts geändert"); expect(H.tat).toEqual([]);
+  });
+});

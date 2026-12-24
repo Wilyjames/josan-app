@@ -6,7 +6,7 @@
 // ============================================================
 import { aufGezeigte } from "./sofort1224.js";
 import { bueroLesen } from "./handelnBuero.js";
-import { empfaengerLesen } from "./handelnEmpfaenger.js";
+import { empfaengerLesen } from "./handelnEmpfaenger.js"; import { zusammenLesen } from "./zusammen1224.js";
 
 export const GEAENDERT = Object.freeze({ art: "geaendert", stand: "offen", text: "Seit deiner Frage hat sich etwas geändert. Es ist noch nichts ausgeführt: bitte lies die Karte noch einmal." });
 export const NICHT_NEU_GELESEN = Object.freeze({ code: "nicht_gelesen", text: "Vor dem Ausführen liest Wily alles noch einmal. Das hat gerade nicht geklappt: es ist nichts ausgeführt. Bitte sag gleich noch einmal Ja." });
@@ -17,8 +17,8 @@ const UNGELESEN = /nicht (?:vollständig |ganz )?(?:gelesen|geladen|geprüft)/iu
 
 /** `null` = rien n'a changé, l'ordre part. Sinon { befehl } (la carte neuve) ou { refus }. */
 export async function vorJaNeuLesen(befehl, o = {}, { buero = bueroLesen, gruppe = empfaengerLesen } = {}) {
-  if (!befehl || !(befehl.buero || befehl.gruppe) || /:vorbereitet$/.test(String((befehl.auftrag && befehl.auftrag.id) || ""))) return null;
-  let neu; try { neu = await (befehl.buero ? buero(befehl, o) : gruppe(befehl, o)); } catch { return { refus: NICHT_NEU_GELESEN }; }
+  if (!befehl || !(befehl.buero || befehl.gruppe || befehl.zusammen) || /:vorbereitet$/.test(String((befehl.auftrag && befehl.auftrag.id) || ""))) return null;
+  let neu; try { neu = await (befehl.zusammen ? zusammenLesen(befehl, o) : befehl.buero ? buero(befehl, o) : gruppe(befehl, o)); } catch { return { refus: NICHT_NEU_GELESEN }; }
   if (!neu) return { refus: NICHT_NEU_GELESEN };
   if (befehl.nurGezeigt) neu = aufGezeigte(befehl.nurGezeigt, neu, o.welt);   // un rappel réduit aux personnes montrées se relit réduit
   if (bild(neu) === bild(befehl)) return null;

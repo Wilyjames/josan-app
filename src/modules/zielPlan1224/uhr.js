@@ -1,0 +1,3 @@
+// ZWILLING-SMART-4 · 24.12.2026 — l'heure, à part : la page la lit une fois et la donne au Worker (hintergrund.js).
+/** L'heure de Berlin, si `heute` est bien aujourd'hui ; un autre jour (essai, reprise) n'a pas d'heure. */
+export const uhrVon = (heute) => { const t = Object.fromEntries(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value])); return `${t.year}-${t.month}-${t.day}` === heute ? `${t.hour}:${t.minute}` : null; };

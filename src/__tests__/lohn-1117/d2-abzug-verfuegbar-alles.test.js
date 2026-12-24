@@ -57,7 +57,7 @@ describe("D2 · abzugVerfuegbar = Brutto − ce que la paie retient déjà", () 
   });
   it("l'écran Lohnabzüge passe les retenues Fuhrpark confirmées", () => {
     const src = readFileSync(new URL("../../modules/lohn/components/LohnabzuegeTab.jsx", import.meta.url), "utf8");
-    expect(src).toMatch(/kraftstoff: az\.liste \|\| \[\], fuhrpark: fpAbzQ\.data \|\| \[\] \}\)/);
+    expect(src).toMatch(/kraftstoff: az\.liste \|\| \[\], fuhrpark: fpAbzQ\.data \|\| \[\], pfaendungen: pfQ\.data \|\| null \}\)/);
     expect(src).toMatch(/fuhrparkAbzugRepository\.bestaetigte\(\), enabled: abzugAllesAn\(\)/);
   });
 });

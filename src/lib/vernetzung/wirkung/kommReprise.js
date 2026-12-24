@@ -23,13 +23,13 @@ import { postfachAktionen } from "../../../modules/dispoteam/komm/postfachAktion
 import { koordinationRepository } from "../../../modules/koordination/repository.js";
 import { fensterSchritt } from "../fensterServer1223.js";   // C2-PLAFONDS lot 4
 import { anforderungenRepository } from "../../../modules/anforderungen/anforderungen.js";
-import { grundVon, wer } from "../wer.js";
-import { aufgabePruefbar } from "./aufgabePruefbar1223.js";
+import { grundVon, wer, rolleVon } from "../wer.js";
+import { aufgabePruefbar } from "./aufgabePruefbar1223.js"; import { koordGeste } from "./koordRueck1224.js"; import { mitBild, sagbar } from "../../rueckBild1224.js"; import { kommRueckweg } from "../../../modules/chat/rueckweg1224.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => txt(v).split(",").map((x) => x.trim()).filter(Boolean);
 const RUECK = "Rückgängig (Zwilling)";
-const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
+const GELESEN_SCHON = "Die Nachricht ist dann schon bei den Leuten und lässt sich nicht zurückholen: nur nach Ja";
 
 export const KOMM_GRUENDE = Object.freeze({
   GELESEN: "„Gelesen“ ist ein Fakt: nur wer gelesen hat, meldet es",
@@ -49,8 +49,12 @@ export const KOMM_GRUENDE = Object.freeze({
 });
 const G = KOMM_GRUENDE;
 const nur = (grund, deckel = 1) => ({ deckel, deckelGrund: grund });
-const drei = (entwurf, ausfuehren) => ({ entwurf, deckel: 3, deckelGrund: UNWIDERRUF, ausfuehren });
+const drei = (entwurf, ausfuehren) => ({ entwurf, deckel: 3, deckelGrund: GELESEN_SCHON, ausfuehren });
 const paar = (entwurf, ausfuehren, rueckgaengig) => ({ entwurf, ausfuehren, rueckgaengig });
+/** JUMEAU-2 24.12 : un geste du chat avec son retour au serveur (modules/chat/rueckweg1224.js) ; `alt` = la porte d'avant la migration. */
+const zurueckBar = (art, alt, feld = "id") => ({ entwurf: (c) => ({ [feld]: txt(c[feld]) }), rueckGeht: mitBild,
+  ausfuehren: async (e, ctx) => { const grund = grundVon(ctx); return { [feld]: e[feld], wieder: await kommRueckweg.mit(art, e[feld], () => alt(e[feld], grund), { text: art === "alle_entfernt" ? grund : null }) }; },
+  rueckgaengig: async (e, ctx, erg = {}) => { await kommRueckweg.zurueck(erg.wieder); } });
 const nimm = (praefix, namen, wert) => Object.fromEntries(namen.map((n) => [`km.${praefix}${n}`, wert]));
 
 // --- briques partagées ---
@@ -60,18 +64,20 @@ const ALLE_SENDEN = paar((c) => ({ id: txt(c.id) || neueAlleId(), text: txt(c.te
 const GRUPPE_SENDEN = paar((c) => ({ gruppe: txt(c.gruppe), id: txt(c.id) || neueGruppenNachrichtId(), text: txt(c.text) }),
   async (e) => { if (!e.text) throw new Error("Text fehlt"); await gruppenServer.senden(e.gruppe, e.id, e.text, false); return { id: e.id }; },
   async (e) => { await gruppenServer.zurueckziehen(e.id); });
-const GRUPPE_ANLEGEN = drei((c) => ({ name: txt(c.name), typ: txt(c.typ) || "allgemein", mitglieder: txt(c.mitglieder) }),
-  async (e) => { const id = await gruppenServer.anlegen(e.name, e.typ, liste(e.mitglieder)); return { id: txt(id && (id.id || id)) }; });
-const STATUS = (status) => drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await koordinationRepository.todoStatus({ id: e.id, status, wer: wer(ctx) }); return { id: e.id, status }; });
+const GRUPPE_ANLEGEN = { ...paar((c) => ({ name: txt(c.name), typ: txt(c.typ) || "allgemein", mitglieder: txt(c.mitglieder) }),
+  async (e) => { const r = await gruppenServer.anlegen(e.name, e.typ, liste(e.mitglieder)), id = txt(r && (r.id || r)); return { id, wieder: await kommRueckweg.gruppeAngelegt(id) }; },
+  async (e, ctx, erg = {}) => { await kommRueckweg.zurueck(erg.wieder); }), rueckGeht: mitBild };
+const STATUS = (status) => koordGeste({ entwurf: (c) => ({ id: txt(c.id) }), liste: "todos", tuer: "todoStatus", args: (e, ctx) => [{ id: e.id, status, wer: wer(ctx), grund: grundVon(ctx) }], raus: (e) => ({ id: e.id, status }) });   // JUMEAU-2 24.12 : avec retour
 const AUFGABE_NEU = (quelle) => paar((c) => ({ titel: txt(c.titel), besitzerRolle: txt(c.besitzerRolle), beschreibung: txt(c.beschreibung), prioritaet: txt(c.prioritaet) || "wichtig" }),
   async (e, ctx) => { const t = await koordinationRepository.todoSpeichern({ ...e, quelle, zugewiesenVon: wer(ctx) }); return { id: txt(t && t.id) }; },
   async (e, ctx, ergebnis = {}) => { if (ergebnis.id) await koordinationRepository.todoLoeschen(ergebnis.id, RUECK); });
-const ARCHIV_KONV = drei((c) => ({ konvId: txt(c.konvId), drole: txt(c.drole) || null }),
-  async (e, ctx) => { const r = await chatRepository.archivieren(e.konvId, { akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); if (r && r.fehler) throw new Error("Faden fehlt: nichts archiviert"); if (r && r.nurAnsicht) throw new Error("Diesen Faden darfst du nur ansehen: nichts archiviert"); return { konvId: e.konvId }; });
+const ARCHIV_KONV = { entwurf: (c) => ({ konvId: txt(c.konvId), drole: txt(c.drole) || null }), rueckGeht: (x) => !!(x && x.am),   // déjà archivé avant nous : rien à rouvrir
+  ausfuehren: async (e, ctx) => { const r = await chatRepository.archivieren(e.konvId, { akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); if (r && r.fehler) throw new Error("Faden fehlt: nichts archiviert"); if (r && r.nurAnsicht) throw new Error("Diesen Faden darfst du nur ansehen: nichts archiviert"); return { konvId: e.konvId, am: (r && !r.schon && r.archiviertAm) || null }; },
+  rueckgaengig: async (e, ctx) => { const r = await chatRepository.reaktivieren(e.konvId, { akteur: wer(ctx), drole: e.drole }); if (r && r.nurAnsicht) throw sagbar("Diesen Faden darfst du nur ansehen: nichts geöffnet."); } };
 /** C2-PLAFONDS lot 4 (23.12., clé zwilling:fenster_server_1223) : le serveur trouve le fil et l'archive ; l'app ne le lance pas elle-même (plafond 1) et sait le rouvrir. */
 const FADEN_SERVER = { entwurf: (c) => ({ konvId: txt(c.konvId), letzte: txt(c.letzte) }), deckel: 1, deckelGrund: G.SERVER,
   ausfuehren: (e) => fensterSchritt("km.mitteilungen.fadenArchivieren.fadenArchivieren", e), rueckgaengig: async (e, ctx) => { await chatRepository.reaktivieren(e.konvId, { akteur: wer(ctx) }); } };
-const ALLE_ENTFERNEN = drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await teamServer.alleEntfernen(e.id, grundVon(ctx)); return { id: e.id }; });
+const ALLE_ENTFERNEN = zurueckBar("alle_entfernt", (id, grund) => teamServer.alleEntfernen(id, grund));
 
 export const KOMM_REPRISE = Object.freeze({
   // ---------- notifications ----------
@@ -104,13 +110,12 @@ export const KOMM_REPRISE = Object.freeze({
   ...nimm("todo.", ["selbstAufgabe.aufgabeStarten", "vorschlagUebernehmen.aufgabeStarten", "zugewieseneAufgabeBearbeiten.aufgabeStarten"], STATUS("in_arbeit")),
   ...nimm("todo.", ["selbstAufgabe.aufgabeErledigtMelden", "vorschlagUebernehmen.aufgabeErledigtMelden", "zugewieseneAufgabeBearbeiten.aufgabeErledigtMelden"], STATUS("erledigt")),
   "km.todo.vorschlagUebernehmen.vorschlagUebernehmen": nur(G.OBJEKT, 2),
-  "km.todo.zugewieseneAufgabeBearbeiten.organisationVorschlagen": paar((c) => ({ id: txt(c.id), organisationDeadline: txt(c.organisationDeadline) }),
-    async (e, ctx) => { await koordinationRepository.todoOrganisation({ id: e.id, organisationDeadline: e.organisationDeadline, wer: wer(ctx) }); return { id: e.id }; },
-    async (e, ctx) => { await koordinationRepository.todoOrganisationZurueckziehen({ id: e.id, wer: wer(ctx), grund: RUECK }); }),
+  "km.todo.zugewieseneAufgabeBearbeiten.organisationVorschlagen": koordGeste({ entwurf: (c) => ({ id: txt(c.id), organisationDeadline: txt(c.organisationDeadline) }),
+    liste: "todos", tuer: "todoOrganisation", args: (e, ctx) => [{ id: e.id, organisationDeadline: e.organisationDeadline, wer: wer(ctx) }] }),
   "km.todo.aufgabeZuweisen.aufgabeZuweisen": AUFGABE_NEU("zugewiesen"),
   "km.todo.aufgabePruefen.aufgabePruefen": { vierAugen: true, vorJa: aufgabePruefbar, ...paar((c) => ({ id: txt(c.id) }),
     async (e, ctx) => { await koordinationRepository.todoStatus({ id: e.id, status: "geprueft", wer: wer(ctx) }); return { id: e.id }; },
-    async (e, ctx) => { await koordinationRepository.todoPruefungAufheben({ id: e.id, wer: wer(ctx), grund: RUECK }); }) },
+    async (e, ctx) => { await koordinationRepository.todoPruefungAufheben({ id: e.id, wer: rolleVon(ctx), grund: RUECK }); }) },
   "km.todo.aufgabeWiederoeffnen.aufgabeWiederoeffnen": STATUS("offen"),
   "km.todo.berichtAnDieLeitung.berichtSenden": nur(G.NAMENS),
   // ---------- dispoteam ----------
@@ -121,8 +126,8 @@ export const KOMM_REPRISE = Object.freeze({
   "km.dispoteam.alleMitarbeiter.alleReagieren": paar((c) => ({ id: txt(c.id), emoji: txt(c.emoji) }),
     async (e) => { if (!e.emoji) throw new Error("Emoji fehlt"); await kommServer.alleReagieren(e.id, e.emoji); return { id: e.id }; },
     async (e) => { await kommServer.alleReagieren(e.id, null); }),
-  "km.dispoteam.alleMitarbeiter.alleErledigt": drei((c) => ({ id: txt(c.id) }), async (e) => { await kommServer.alleErledigt(e.id); return { id: e.id }; }),
-  "km.dispoteam.alleMitarbeiter.alleNachrichtLoeschen": drei((c) => ({ id: txt(c.id) }), async (e) => { await teamServer.alleZurueckziehen(e.id); return { id: e.id }; }),
+  "km.dispoteam.alleMitarbeiter.alleErledigt": zurueckBar("alle_erledigt", (id) => kommServer.alleErledigt(id)),
+  "km.dispoteam.alleMitarbeiter.alleNachrichtLoeschen": zurueckBar("alle_geloescht", (id) => teamServer.alleZurueckziehen(id)),
   "km.dispoteam.anfragen.postfachArchivieren": ARCHIV_KONV,
   "km.dispoteam.anfragen.anforderungenErinnern": drei((c) => ({ ids: txt(c.ids) }), async (e) => { const n = await anforderungenRepository.erinnern(liste(e.ids)); return { erinnert: Number(n) || 0 }; }),
   "km.dispoteam.anfragen.aufgabeUebernehmen": nur(G.IDENTITAET, 2),
@@ -146,17 +151,17 @@ export const KOMM_REPRISE = Object.freeze({
     "showroomUebernahme.nachrichtenUebernehmen"], nur(G.IDENTITAET, 2)),
   ...nimm("dispoteam.", ["direktnachricht.sprachnachrichtDirekt", "ganzesTeam.gruppeSprachnachricht"], nur(G.SPRACHE)),
   "km.dispoteam.direktnachrichtEmpfangen.empfehlungAlsAufgabe": AUFGABE_NEU("zugewiesen"),
-  "km.dispoteam.ganzesTeam.gruppeErinnerungErledigt": drei((c) => ({ id: txt(c.id) }), async (e) => { await kommServer.gruppeErledigt(e.id); return { id: e.id }; }),
+  "km.dispoteam.ganzesTeam.gruppeErinnerungErledigt": zurueckBar("gruppe_erledigt", (id) => kommServer.gruppeErledigt(id)),
   ...nimm("dispoteam.", ["namenVerwalten.anzeigenameFuerAndere", "profil.statusSetzen", "profil.anzeigenameSetzen", "umfrage.umfrageAbstimmen", "umfrage.terminZusagen",
     "teamGruppe.teamGruppeBestaetigen"], nur(G.PERSON)),
   ...nimm("dispoteam.", ["profil.pushAktivieren", "profil.pushDeaktivieren"], nur(G.GERAET)),
   "km.dispoteam.schulung.schulungZuweisen": nur(G.OBJEKT, 2),
-  "km.dispoteam.schulung.schulungArchivieren": drei((c) => ({ id: txt(c.id) }), async (e) => { await postfachAktionen.schulungArchivieren(e.id, {}); return { id: e.id }; }),
+  "km.dispoteam.schulung.schulungArchivieren": zurueckBar("schulung_archiviert", (id) => postfachAktionen.schulungArchivieren(id, {})),
   "km.dispoteam.teamGruppe.teamGruppeAnlegen": GRUPPE_ANLEGEN,
   "km.dispoteam.teamGruppe.teamGruppeSenden": GRUPPE_SENDEN,
-  "km.dispoteam.teamGruppe.teamGruppeNachrichtLoeschen": drei((c) => ({ id: txt(c.id) }), async (e) => { await gruppenServer.zurueckziehen(e.id); return { id: e.id }; }),
-  "km.dispoteam.teamGruppe.teamGruppeVerlassen": drei((c) => ({ gruppe: txt(c.gruppe) }), async (e) => { await gruppenServer.verlassen(e.gruppe); return { gruppe: e.gruppe }; }),
+  "km.dispoteam.teamGruppe.teamGruppeNachrichtLoeschen": zurueckBar("gruppe_nachricht_geloescht", (id) => gruppenServer.zurueckziehen(id)),
+  "km.dispoteam.teamGruppe.teamGruppeVerlassen": zurueckBar("gruppe_verlassen", (id) => gruppenServer.verlassen(id), "gruppe"),
   "km.dispoteam.umfrage.umfrageAnlegen": drei((c) => ({ faden: txt(c.faden), id: txt(c.id) || neueGruppenNachrichtId(), frage: txt(c.frage), optionen: txt(c.optionen), mehrfach: c.mehrfach === true }),
     async (e) => { const o = liste(e.optionen); if (!e.frage || o.length < 2) throw new Error("Frage und mindestens zwei Antworten"); await kommServer.umfrageAnlegen(e.faden, e.id, e.frage, o, e.mehrfach); return { id: e.id }; }),
-  "km.dispoteam.umfrage.umfrageBeenden": drei((c) => ({ id: txt(c.id) }), async (e) => { await kommServer.umfrageSchliessen(e.id); return { id: e.id }; }),
+  "km.dispoteam.umfrage.umfrageBeenden": zurueckBar("umfrage_beendet", (id) => kommServer.umfrageSchliessen(id)),
 });
