@@ -235,6 +235,8 @@ function sofortPlanen(warte, jetzt, planen) {
   planen(() => { if (nr !== sofortNr) return; sofortBis = Infinity; sofortZahl += 1; zustandJetztMelden(); }, Math.max(0, Math.min(warte, sofortBis - jetzt)));
   return true;
 }
+/** 24.12 : l'écran sait que toutes les sources sont là : la mesure entière part maintenant, elle n'attend plus le silence. */
+export function messungIstGanz() { if (ABGLEICH !== "laeuft" || !wartend) return; sofortNr += 1; sofortBis = Infinity; sofortZahl += 1; zustandJetztMelden(); }
 function abgleichFehler() { if (ABGLEICH) { ABGLEICH = "fehler"; VERSION += 1; } HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); }
 /** La file a été relue APRÈS la publication (laden.js) : elle contient ce que ce navigateur a mesuré, sauf s'il a déjà mesuré autre chose. */
 export function abgleichGelesen() { if (sofortAn() && !wartend) katalogLernen(STAND, GEMESSEN); if (ABGLEICH && !wartend) { ABGLEICH = null; VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); } }

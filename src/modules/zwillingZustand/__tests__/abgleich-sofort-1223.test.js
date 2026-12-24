@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const KARTE = { an: new Set() };
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => KARTE.an.has(k) }));
-import { abgleichStand, gemesseneRegeln, zustandBeobachten, zustandSetzen, zustandTorSetzen, _zustandZuruecksetzen } from "../zustand.js";
+import { abgleichStand, gemesseneRegeln, messungIstGanz, zustandBeobachten, zustandSetzen, zustandTorSetzen, _zustandZuruecksetzen } from "../zustand.js";
 import { nachMelden } from "../laden.js";
 import { teileAusApp } from "../../zwillingNeu/kern/teile.js";
 import { wasLiegtBei } from "../../zwillingNeu/kern/liste.js";
@@ -28,6 +28,9 @@ describe("l'écart entre ce qui est mesuré et ce qui est montré", () => {
     const f = m(7, ["ln_fehlt"], { inhaber: ["chefin"] }); zustandBeobachten(f); expect(abgleichStand()).toBe("laeuft"); expect(gemeldet).toHaveLength(0);
     const vorher = liste(); expect(vorher.nichtGelesen).not.toContain("Abgleich mit dem Wochenplan"); expect(vorher.zahlen.offen).toBeGreaterThan(0);
     await lauf(3000); expect(gemeldet).toHaveLength(1); expect(abgleichStand()).toBe(null); expect(liste().zahlen).toEqual(vorher.zahlen);
+  });
+  it("24.12 : toutes les sources sont là, la mesure part aussitôt, une seule fois", async () => {
+    zustandBeobachten(m(4)); messungIstGanz(); messungIstGanz(); await lauf(10); expect(gemeldet).toHaveLength(1); expect(abgleichStand()).toBe(null); await lauf(5000); expect(gemeldet).toHaveLength(1); messungIstGanz(); await lauf(10); expect(gemeldet).toHaveLength(1);
   });
   it("des mesures sans pause ne repoussent pas l'envoi au-delà de cinq secondes ; un second lot part cinq secondes après le premier, pas une minute", async () => {
     const t0 = Date.now(); for (let i = 1; i <= 8; i++) { zustandBeobachten(m(i)); await lauf(1000); }

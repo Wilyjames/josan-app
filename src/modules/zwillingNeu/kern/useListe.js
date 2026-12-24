@@ -3,7 +3,7 @@ import { useEffect, useMemo, useReducer, useState } from "react";
 import { useLadephase } from "../../../lib/ladephase.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { KONTO_EREIGNIS } from "../../smart/auftragRepository.js";
-import { zustandAbonnieren } from "../../zwillingZustand/zustand.js";
+import { messungIstGanz, zustandAbonnieren } from "../../zwillingZustand/zustand.js";
 import { bestandNeu, FRIST_MS } from "./bestand.js";
 import { berechnetGeteilt, gemerkt } from "./faelle.js";
 import { werVon } from "./konto.js";
@@ -22,7 +22,7 @@ export function useListe(profil, { personId = null, dazu = null, porten = ausDer
   const [n, neu] = useReducer((x) => x + 1, 0), [q, setQ] = useState(null), [ruhe] = useState(ruheNeu), [bestand] = useState(bestandNeu), buero = !!profil && profil !== "mitarbeiter", start = useLadephase();
   useEffect(() => zustandAbonnieren(neu), []);
   useMemo(() => { if (buero) quellenErwarten(profil); }, [profil, buero]);
-  useEffect(() => (buero ? quellenBeobachten(profil, queryClient.getQueryCache(), neu) : undefined), [profil, buero]);
+  useEffect(() => (buero ? quellenBeobachten(profil, queryClient.getQueryCache(), () => { messungIstGanz(); neu(); }) : undefined), [profil, buero]);
   // les « Später » du compte arrivent après la première image
   useEffect(() => { window.addEventListener(KONTO_EREIGNIS, neu); return () => window.removeEventListener(KONTO_EREIGNIS, neu); }, []);
   // « heute » et les échéances avancent avec l'heure, même sans rien de neuf

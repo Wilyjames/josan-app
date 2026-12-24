@@ -24,16 +24,19 @@ import { readdir } from "node:fs/promises";
 // clé : migration à jouer APRÈS la valeur (ordre de la production).
 export const VORHER = {
   "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql",
+  // 24.12.2026 : posée en dernier en production ; elle renomme « Leitwerk » dans deux fonctions que 661000 et 661100 créent
+  "20261223658000_name_digitaler_zwilling_1224.sql": ["20261223661000_planspiel_rechte_1223.sql", "20261223661100_planspiel_freigabe_1223.sql"],
 };
 
 export async function migrationsReihenfolge(dir) {
   const alle = (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort();
   for (const [nach, vor] of Object.entries(VORHER)) {
-    if (!alle.includes(nach) || !alle.includes(vor)) throw new Error(`migrations-bootstrap : ${nach} / ${vor} introuvable`);
+    if (!alle.includes(nach) || ![vor].flat().every((v) => alle.includes(v))) throw new Error(`migrations-bootstrap : ${nach} / ${vor} introuvable`);
   }
+  const vorgezogen = Object.values(VORHER).flat();
   return alle
-    .filter((f) => !Object.values(VORHER).includes(f))
-    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+    .filter((f) => !vorgezogen.includes(f))
+    .flatMap((f) => (VORHER[f] ? [...[VORHER[f]].flat(), f] : [f]));
 }
 
 export const ohneSupabaseExtension = (sql) =>
