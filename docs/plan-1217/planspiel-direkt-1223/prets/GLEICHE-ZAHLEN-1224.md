@@ -118,4 +118,4 @@ Le monde du banc n'en avait pas, l'épreuve ne pouvait donc pas voir l'écart de
 | les trois Schichten vides | nommées dans aucun plan | « Nicht mitgerechnet: 3 Schichten ohne Person und ohne Funktion » (Woche : 27 Std. à une personne chacune) |
 | gearbeitet, ville contre Lage | 225 et 225 | 225 et 225 |
 
-Résultat : 18 nombres sur 18 égaux ; deux ne se comparent pas pour ce profil, comme avant.
+Résultat : 19 nombres sur 19 égaux ; deux ne se comparent pas pour ce profil, comme avant.
