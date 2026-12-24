@@ -1,6 +1,6 @@
 // ============================================================
 //  MA-3 (24.12.2026) — CE QUI SE CONFIRME D'UN MOT : « ich habe den Aushang gelesen », « die Checkliste ist erledigt », « die Aufgabe ist fertig ».
-//  La carte montre d'abord le texte de l'Aushang ou chaque point ; le « Ja » appelle la fonction du bouton de l'écran. La langue : la vérité, rien à régler.
+//  La carte montre d'abord le texte de l'Aushang ou chaque point ; le « Ja » appelle la fonction du bouton de l'écran.
 // ============================================================
 import { txt, klein } from "../handelnBueroHilfe.js"; import { kahl } from "./ma4.js";
 
@@ -15,7 +15,7 @@ const ALLE = /\balle\b/iu;
 const AUSHANG = /\baush(?:ang|änge|aenge)\S*\b.*\b(?:gelesen|verstanden|bestätig\S*|unterschreib\S*|gesehen)(?![\p{L}])|\b(?:bestätig|unterschreib)\S*\b.*\baush(?:ang|änge|aenge)\S*(?![\p{L}])/iu;
 async function aushangLesen(o) {
   const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const l = await o.lesen.maAushaenge(M); if (!Array.isArray(l)) return { halt: `Der Aushang ${NICHT_GELESEN}` };
-  if (!l.length) return { halt: "Du hast schon alle Aushänge bestätigt.", fertig: true }; const treffer = ALLE.test(o.satz) ? l : genannt(kahl(o.satz), l, (a) => a.titel), nimm = treffer.length ? treffer : l;
+  if (!l.length) return { halt: "Kein Aushang wartet auf deine Bestätigung.", fertig: true }; const treffer = ALLE.test(o.satz) ? l : genannt(kahl(o.satz), l, (a) => a.titel), nimm = treffer.length ? treffer : l;
   if (nimm.length > 1 && !ALLE.test(o.satz)) return { halt: `Welchen Aushang meinst du? Sag zum Beispiel: Ich habe den Aushang „${kurz(nimm[0].titel, 60)}“ gelesen. Oder: Ich habe alle Aushänge gelesen`, zeilen: nimm.slice(0, 6).map((a) => ["Aushang", kurz(a.titel, 80)]) };
   return { zeilen: nimm.flatMap((a) => [["Aushang", kurz(a.titel, 120)], ...(txt(a.text) && klein(a.text) !== klein(a.titel) ? [["Text", kurz(a.text)]] : []), ...(txt(a.dateiName) ? [["Datei", `${kurz(a.dateiName, 80)}, sie liegt am Aushang im Team`]] : [])]), offen: ["Mit deinem Ja sagst du: gelesen und verstanden."],
     schritte: nimm.map((a) => ({ porte: MA9_TUER.AUSHANG, args: { id: a.id, stand: a.stand }, text: `Als gelesen und verstanden bestätigen: ${kurz(a.titel, 80)}` })) };
@@ -31,18 +31,10 @@ async function aufgabeLesen(o) {
     schritt: { porte: MA9_TUER.ERLEDIGT, args: { id: k.id, antwort: k.punkte.length ? { punkte: k.punkte.map((_, i) => i) } : k.antwort }, text: k.punkte.length ? "Alle Punkte als erledigt melden" : "Als erledigt melden" } };
 }
 
-const SPRACHEN = "türkisch|polnisch|rumänisch|englisch|französisch|bulgarisch|russisch|ukrainisch|arabisch|kroatisch|serbisch|spanisch|italienisch|portugiesisch|albanisch|kurdisch", VERSTEHT = /^(?:türkisch|polnisch|rumänisch|englisch|französisch)$/iu;
-const SPRACHE = new RegExp(`\\b(?:app|sprache|plan|stell|mach|schreib\\S*)\\b.*\\b(?:auf|in)\\s+(${SPRACHEN})(?![\\p{L}])|\\bsprache\\b.*\\b(?:ändern|umstellen|wechseln|einstellen)\\b`, "iu");
-async function spracheLesen(o) {
-  const m = SPRACHE.exec(o.satz), w = m && m[1] ? `${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()}` : ""; const reden = !w || VERSTEHT.test(w) ? `Du kannst aber ${w ? `auf ${w}` : "in deiner Sprache"} mit mir reden. Ich antworte auf Deutsch.` : "";
-  return { halt: `Die App und dein Plan sind nur auf Deutsch. Umstellen kann man das nicht. ${reden}`.trim(), fertig: true };
-}
-
 const g = (id, titel, auftrag, re, lesen) => ({ id, titel, auftrag, re: { test: (s) => { const t = kahl(s); return !/\?\s*$|\b(?:nicht|kein\S*|noch\s+nie)\b|^(?:wo|wer|was|wann|wie|welche\S*|zeig|öffne)\b|:\s/iu.test(t) && re.test(t); } }, lesen });
 export const MA9_GESTEN = Object.freeze([
   g("ma_aushang", "Aushang bestätigen", "aushang-bestaetigen", AUSHANG, aushangLesen),
   g("ma_aufgabe", "Als erledigt melden", "aufgabe-erledigt", AUFGABE, aufgabeLesen),
-  g("ma_sprache", "Sprache", "sprache", SPRACHE, spracheLesen),
 ]);
 
 export const MA9_LESEN = Object.freeze({

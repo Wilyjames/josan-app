@@ -95,6 +95,8 @@ const FREIFRAGE = /^(?:hab\S*|bin)\s+ich\b(.*?)\b(?:frei)\b(.*)$/iu;
 const GELDFRAGE = /^wann\s+(?:krieg\S*|bekomm\S*|kommt|gibt)\b.*\b(?:geld|lohn|gehalt)\b/iu;
 
 /** La phrase d'une personne sans profil de bureau. `null` : le chemin d'hier. */
+/** MA-3 : die Sprache der App lässt sich nicht umstellen (die Spalte ist seit 26.10. weg) ; Wily versteht sechs. */
+const UMSTELLEN = /\b(?:app|sprache|plan|stell|mach|schreib\S*)\b.*\b(?:auf|in)\s+(türkisch|polnisch|rumänisch|englisch|französisch|bulgarisch|russisch|ukrainisch|arabisch|kroatisch|serbisch|spanisch|italienisch|portugiesisch|albanisch|kurdisch)(?![\p{L}])|\bsprache\b.*\b(?:ändern|umstellen|wechseln|einstellen)\b/iu, SPRICHT = /^(?:türkisch|polnisch|rumänisch|englisch|französisch)$/iu;
 export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge = false } = {}) {
   const person = (kontext && kontext.person) || null; if (!person || !txt(person.name)) return null;
   const heute = berlinTag(jetzt), tage = /übermorgen/iu.test(q) ? 2 : /\bmorgen\b/iu.test(q) && !/\bheute\b/iu.test(q) ? 1 : 0, iso = tage ? berlinTagPlus(heute, tage) : heute, s = meineSchicht(welt, person, iso);
@@ -104,6 +106,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
+  const spr = UMSTELLEN.exec(q); if (spr && !/:\s/u.test(q)) { const w = spr[1] ? `${spr[1][0].toUpperCase()}${spr[1].slice(1).toLowerCase()}` : ""; return { f: F("Die App gibt es nur auf Deutsch, auch deinen Plan.", { mehr: ["Umstellen kann man das nicht.", ...(!w || SPRICHT.test(w) ? [`Mit mir kannst du aber ${w ? `auf ${w}` : "in deiner Sprache"} reden. Ich antworte auf Deutsch.`] : [])] }) }; }
   if (q === "Es ist nichts zu melden") return { f: F("Gut. Dann melde ich nichts.") };
   if (/^arbeiten wir bei regen weiter\?$/iu.test(q)) return { f: F("Ob es bei dem Wetter weitergeht, sagt der Sakra auf der Baustelle.") };
   if (RATLOS.test(q)) return { f: F("Kein Problem. Sag mir in einem kurzen Satz, was du brauchst.", { frage: "Zum Beispiel:", chips: [{ text: "Wo arbeite ich morgen?", frage: "Wo arbeite ich morgen?" }, { text: "Wen kann ich anrufen?", frage: "Wen kann ich anrufen?" }, { text: "Was kannst du?", frage: "Was kannst du?" }] }) };
