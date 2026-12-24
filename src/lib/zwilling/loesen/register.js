@@ -1,0 +1,46 @@
+// ============================================================
+//  DER ZWILLING LÖST · DAS REGISTER (JUMEAU-1, 24.12.2026). PUR : quelles solutions pour une cause, un profil et ces lignes. Contrat : vertrag.js.
+//  Les fichiers u-<domaine>.js se trouvent tout seuls : une fenêtre ajoute son fichier et n'écrit rien ici.
+//  Jamais une fenêtre sans bouton : chaque cause a au moins « Aufgabe an … » (u-aufgabe.js), et ce bouton devient le principal quand le profil ne peut pas écrire lui-même.
+// ============================================================
+import { darfSchreiben, schreibRechteAktuell } from "../../roles.js";
+import { aufgabeFuer } from "./u-aufgabe.js";
+import { dingeRein, felder, ids, loesungFehler } from "./vertrag.js";
+
+let DATEIEN = {}; try { DATEIEN = import.meta.glob(["./u-*.js", "!./u-*-tueren.js", "!./u-aufgabe.js"], { eager: true }); } catch { /* sans Vite (un banc Node) : loesungenSetzen */ }
+const aus = (dateien) => Object.values(dateien).flatMap((m) => (m && Array.isArray(m.LOESUNGEN) ? m.LOESUNGEN : []));
+let ALLE = null;
+/** Toutes les solutions écrites ; une solution fautive est laissée de côté et dite. */
+export function alleLoesungen() {
+  if (ALLE) return ALLE; const da = new Set();
+  return (ALLE = aus(DATEIEN).filter((l) => { const f = loesungFehler(l); if (!f.length && da.has(l.id)) f.push(`${l.id}: doppelt`); if (f.length) { console.warn("[zwilling-loesen]", f.join(" · ")); return false; } da.add(l.id); return true; }));
+}
+/** Pour les bancs. */
+export const loesungenSetzen = (l) => { ALLE = l; };
+
+export const darf = (l, wer) => { try { return l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined)); } catch { return false; } };
+const passend = (l, dinge, wer) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d, wer); } catch { return false; } }) : dinge);
+
+/**
+ * Les solutions d'une cause pour ce profil et ces choses : la principale d'abord. Chaque entrée : { loesung, dinge } ; `dinge` = celles où elle vaut.
+ * @param zeile true : pour UNE ligne (einzeln ou nurEinzeln)
+ */
+export function loesungenFuer(ursache, dinge, wer, { zeile = false } = {}) {
+  const l0 = dingeRein(dinge); if (!l0.length) return [];
+  const l = alleLoesungen().filter((l) => l.ursache === ursache && darf(l, wer) && (zeile ? l.einzeln || l.nurEinzeln : !l.nurEinzeln || l0.length === 1)).map((l) => ({ loesung: l, dinge: passend(l, l0, wer) })).filter((x) => x.dinge.length);
+  const auf = aufgabeFuer(ursache, l0, wer), alle = auf && !l.some((x) => x.loesung.aufgabe) ? [...l, { loesung: auf, dinge: l0 }] : l;
+  const h = alle.findIndex((x) => x.loesung.haupt), i = h >= 0 ? h : 0; return alle.map((x, k) => ({ ...x, haupt: k === i })).sort((a, b) => b.haupt - a.haupt);
+}
+/** Une solution par son nom, pour ce profil ; null : inconnue, ou pas à lui. */
+export const loesungMit = (id, ursache, dinge, wer) => loesungenFuer(ursache, dinge, wer, { zeile: true }).concat(loesungenFuer(ursache, dinge, wer)).find((x) => x.loesung.id === id) || null;
+
+/** Un bouton, en mots et sans fonction : ce que l'écran montre (KNOPF du contrat). */
+export function knopfVon({ loesung: l, dinge, haupt = !!l.haupt }) {
+  const n = dinge.length, f = felder(l).map((e, i) => ({ id: e.id || `f${i}`, art: e.art, wort: e.wort, vor: typeof e.vor === "function" ? e.vor(dinge) ?? "" : e.vor || "", ...(e.wahl ? { wahl: e.wahl(dinge) } : {}), quelle: !!e.quelle }));
+  return { id: l.id, knopf: l.knopf(n, dinge), kurz: l.kurz || l.knopf(n, dinge), wirkung: l.wirkung(n, dinge), haupt: !!haupt, n, dinge: ids(dinge), ...(f.length ? { eingabe: f } : {}), ...(l.bestaetigen ? { bestaetigen: typeof l.bestaetigen === "function" ? l.bestaetigen(n, dinge) : l.bestaetigen } : {}) };
+}
+/** Tout ce qu'une fenêtre montre : { knoepfe, zeilen: { [ding.id]: [KNOPF] } }. Une ligne ne porte que ses propres gestes ; la tâche seulement si elle n'a rien d'autre. */
+export function knoepfeFuer(ursache, dinge, wer, { zeilen = true } = {}) {
+  const l = dingeRein(dinge), je = {}; if (zeilen) for (const d of l) { const z = loesungenFuer(ursache, [d], wer, { zeile: true }); je[d.id] = z.map(knopfVon); }
+  return { knoepfe: loesungenFuer(ursache, l, wer).map(knopfVon), zeilen: je };
+}

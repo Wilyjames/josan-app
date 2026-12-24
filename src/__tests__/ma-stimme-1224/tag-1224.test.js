@@ -13,7 +13,7 @@ const daneben = (tage, soll) => Object.values(tage).flatMap((l) => l.slice(0, so
 it("der erste Tag, 36 Bitten in drei Sprachen", () => { expect(daneben(TAG1, S1)).toEqual([]); });
 it("der zweite Tag, 32 Bitten in sechs Sprachen", () => { expect(daneben(TAG2, S2)).toEqual([]); });
 it("der dritte Tag, 20 Bitten in sechs Sprachen", () => { expect(daneben(TAG3, S3)).toEqual([]); });
-it("das Gegenteil, ein Kollege, « nicht mehr » : 48 Sätze, keiner wird übersetzt, keiner öffnet eine Karte", () => { const f = Object.values(TAG3).flatMap((l) => l.slice(20)); expect(f.length).toBe(48); expect(f.filter((q) => ![null, NICHTS, "Meld den Kollegen krank"].includes(maStimme(q)) || /^g:/u.test(lauf(q).ziel)).map((q) => [q, maStimme(q)])).toEqual([]); });
+it("das Gegenteil, ein Kollege, « nicht mehr » : 48 Sätze, keiner wird übersetzt, keiner öffnet eine Karte (höchstens die Nachricht mit seinem eigenen Satz)", () => { const f = Object.values(TAG3).flatMap((l) => l.slice(20)); expect(f.length).toBe(48); expect(f.filter((q) => ![null, NICHTS, "Meld den Kollegen krank"].includes(maStimme(q)) || /^g:(?!ma_nachricht$)/u.test(lauf(q).ziel)).map((q) => [q, maStimme(q)])).toEqual([]); });
 it("« Heute: Du fährst, mit dir … » steht nur einmal ; danke bekommt « Gern. »", () => {
   const d = "Donnerstag, 24.12.2026: du fährst", f = { saetze: [{ text: "Heute: Du fährst, mit dir Ben Beispiel.", kopf: true }, { text: `${d}, mit dir Ben Beispiel. Musterstadt Bf, Abfahrt 07:00` }, { text: `${d}. Muster Nord, Abfahrt 09:00` }] };
   expect(leichteAntwort(f).saetze.map((s) => s.text)).toEqual(["Heute: Du fährst, mit dir Ben Beispiel.", "Musterstadt Bf, Abfahrt 07:00", "Muster Nord, Abfahrt 09:00"]); expect(lauf("sağ ol hadi görüşürüz").text).toBe("Gern.");

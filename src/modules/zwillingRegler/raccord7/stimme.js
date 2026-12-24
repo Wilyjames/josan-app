@@ -15,7 +15,7 @@
 //  Une valeur inconnue reste inconnue (null) : jamais zéro, jamais estimée à partir de rien.
 // ============================================================
 import { entscheidungen, entscheidungenFuerOhneVeroeffentlichung, ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
-import { DROLE_LABEL } from "../../../lib/roles.js"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { nichtAllesGeladen, nurOhneRecht } from "../../../lib/planUngelesen.js";
 import { nachEffekt, stundenImSpiel } from "../etape5/gesten.js";
 import { schichtStunden, stundenSumme, nachWirkung } from "../etape5/impakt.js";
 import { stundenVon, profilRegelkreis, gliedText, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js"; import { stundenVollstaendig, stundenOderNull } from "../../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-09 ; AUS : les sommes d'hier)
@@ -58,7 +58,8 @@ export function profilGewicht({ profil, welt, meine = null } = {}) {   // `meine
   const mein = Array.isArray(meine) ? meine : lies(() => entscheidungenFuerOhneVeroeffentlichung(profil, welt));
   const m = schleifenLast(mein);
   const g = schleifenLast([...gemessen(alle), ...gemessen(mein)]);
-  if (nichtAllesGeladen()) return { gelesen: false, glied };   /* C4 23.12 : la part d'un total incomplet ne dit rien (« 0 % der offenen Punkte » au lieu de 86 %) */ const anteil = stundenOderNull(g.stunden != null && g.stunden > 0 ? Math.min(100, Math.round(((m.stunden || 0) / g.stunden) * 100)) : null, stundenVollstaendig([...gemessen(alle), ...gemessen(mein)], stundenVon, STUNDEN_JE_FALL));
+  // JUMEAU-2 (24.12.2026) : seulement des refus de droit ne se liront jamais ; la part vaut alors sur « les cas que ton profil peut lire », comme la carte le dit. Avant : « noch nicht gelesen » pour toujours.
+  if (nichtAllesGeladen() && !nurOhneRecht()) return { gelesen: false, glied };   /* C4 23.12 : la part d'un total incomplet ne dit rien (« 0 % der offenen Punkte » au lieu de 86 %) */ const anteil = stundenOderNull(g.stunden != null && g.stunden > 0 ? Math.min(100, Math.round(((m.stunden || 0) / g.stunden) * 100)) : null, stundenVollstaendig([...gemessen(alle), ...gemessen(mein)], stundenVon, STUNDEN_JE_FALL));
   const anteilFaelle = g.faelle > 0 ? Math.min(100, Math.round((m.faelle / g.faelle) * 100)) : null;
   const ohne = ({ ids, ...x }) => { void ids; return x; };
   return { gelesen: true, mein: ohne(m), gesamt: ohne(g), anteil, anteilFaelle, glied };

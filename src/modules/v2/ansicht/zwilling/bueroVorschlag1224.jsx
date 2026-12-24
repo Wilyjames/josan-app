@@ -10,7 +10,7 @@ import { useState } from "react";
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
 import { tt } from "../../../../i18n.js";
-import { vorschlagFuer } from "../../../zwillingRegler/vertretungVorschlag.js";
+import { vorschlagFuer, VERTRETUNG_VORSCHLAG } from "../../../zwillingRegler/vertretungVorschlag.js"; import { bueroZeitBis, eigenePunkte, zeitText } from "./bueroKapazitaet1224.js";
 
 export const BUERO_JA_SCHALTER = "zwilling:buero_vertretung_ja_1224";
 export const bueroJaAn = (an = schalterAn) => { try { return an(BUERO_JA_SCHALTER) === true; } catch { return false; } };
@@ -20,14 +20,25 @@ const liste = (v) => (Array.isArray(v) ? v : []);
 export function darfVertretung(a = verlaufAkteur()) { const l = liste(a && a.droles).length ? a.droles : [a && a.drole]; return l.includes("chefin") || l.includes("master"); }
 
 /** → [{ profil, vorschlag, durch: [nom], punkte, frist }] : un profil touché, sans Vertretung, dont le voisin est là. Pur. */
-export function bueroVorschlaege(antwort, bild) {
+export function bueroVorschlaege(antwort, bild, zeit = null) {
   const weg = new Set(liste(bild && bild.weg)), profile = new Map(liste(antwort && antwort.profile).map((p) => [p.profil, p]));
   return [...profile.values()].map((p) => {
     const v = vorschlagFuer(p), da = v ? liste((profile.get(v) || {}).konten).filter((k) => !weg.has(k.id)) : [];
     const punkte = liste(bild && bild.ohneEmpfaenger).filter((x) => liste(x.profile).includes(p.profil));
     if (!da.length || !punkte.length) return null;
-    return { profil: p.profil, vorschlag: v, durch: da.map((k) => k.name).filter((n) => n && n !== "—"), punkte: punkte.length, frist: punkte.map((x) => x.frist).filter(Boolean).sort()[0] || null };
-  }).filter(Boolean);
+    const frist = punkte.map((x) => x.frist).filter(Boolean).sort()[0] || null, min = bueroZeitBis(antwort, v, frist, zeit, [...weg]);
+    return { profil: p.profil, vorschlag: v, durch: da.map((k) => k.name).filter((n) => n && n !== "—"), punkte: punkte.length, frist, ...(!min ? {} : { zeit: min, eigene: eigenePunkte(antwort, v) }) };
+  }).concat(bueroStatt(antwort, bild, zeit, profile, weg)).filter(Boolean);
+}
+/** La Vertretung réglée est là, mais il ne lui reste aucune Bürozeit jusqu'à l'échéance : le voisin de la maison, sinon la Geschäftsführung, s'il en a. */
+function bueroStatt(antwort, bild, zeit, profile, weg) {
+  if (!zeit) return [];
+  return [...profile.values()].map((p) => {
+    const alt = p.vertretung, punkte = liste(bild && bild.kapazitaet).filter((x) => x.anProfil === alt && liste(x.profile).includes(p.profil)); if (!alt || !punkte.length) return null;
+    const frist = punkte.map((x) => x.frist).filter(Boolean).sort()[0] || null, min = (v) => (bueroZeitBis(antwort, v, frist, zeit, [...weg]) || {}).minuten; if (min(alt) !== 0) return null;
+    const v = [VERTRETUNG_VORSCHLAG[p.profil], "chefin"].find((x) => x && x !== alt && x !== p.profil && min(x) > 0); if (!v) return null;
+    return { profil: p.profil, vorschlag: v, statt: alt, durch: liste(profile.get(v).konten).filter((k) => !weg.has(k.id)).map((k) => k.name).filter((n) => n && n !== "—"), punkte: punkte.length, frist, zeit: bueroZeitBis(antwort, v, frist, zeit, [...weg]), eigene: eigenePunkte(antwort, v) };
+  });
 }
 
 const porten1224 = { setzen: async (x) => (await import("../../../zwillingRegler/laden.js")).vertretungSetzen(x), refus: async (r) => (await import("../../../zwillingRegler/laden.js")).refusText(r) };
@@ -47,10 +58,10 @@ export async function vertretungZurueck(g, { lesen, porten = porten1224, profilN
 }
 
 /** `lesen` : la lecture de l'écran Büro (relue avant un retour) ; `neu` : l'écran relit sans se vider. */
-export function BueroVorschlag1224({ antwort, bild, profilName, fristText, lesen, neu, porten = porten1224 }) {
+export function BueroVorschlag1224({ antwort, bild, profilName, fristText, lesen, neu, porten = porten1224, zeit = null }) {
   const [getan, setGetan] = useState([]), [nein, setNein] = useState(null), [laeuft, setLaeuft] = useState(null);
   if (!bueroJaAn()) return null;
-  const offen = bueroVorschlaege(antwort, bild), darf = darfVertretung();
+  const offen = bueroVorschlaege(antwort, bild, zeit), darf = darfVertretung();
   if (!offen.length && !getan.length && !nein) return null;
   const tun = async (id, f) => { if (laeuft) return; setLaeuft(id); setNein(null); const r = await f(); if (r.nein) setNein(r.nein); if (r.liste) setGetan(r.liste); setLaeuft(null); neu(); };
   const ja = (v) => tun(v.profil, async () => { const r = await vertretungJa(v, porten); return r.nein ? r : { liste: [...getan, r.getan] }; });
@@ -60,9 +71,10 @@ export function BueroVorschlag1224({ antwort, bild, profilName, fristText, lesen
       {offen.length ? <h3>{tt(offen.length === 1 ? "Mein Vorschlag" : "Meine Vorschläge")}</h3> : null}
       {offen.map((v) => (
         <div key={v.profil} className="bn-v" data-vorschlag={v.profil}>
-          <div><p><b>{tt(profilName(v.vorschlag))}</b> {tt("vertritt")} <b>{tt(profilName(v.profil))}</b>, {tt("wenn dort niemand da ist.")}</p>
-            <p className="bn-wer">{tt("Warum")}: {tt(v.punkte === 1 ? "1 offener Punkt hat sonst keinen Empfänger" : `${v.punkte} offene Punkte haben sonst keinen Empfänger`)}{v.frist ? <>, {tt(v.punkte === 1 ? "fällig" : "der erste fällig")} <span className="bn-nowrap">{tt(fristText(v.frist)).replace(/\.$/, "")}</span></> : null}.</p>
-            <p className="bn-wer">{tt("Was sich ändert")}: {tt("Fehlen dort alle, gehen die Aufgaben an")} {v.durch.length ? v.durch.slice(0, 3).join(", ") : tt(profilName(v.vorschlag))}{v.durch.length > 3 ? ` ${tt("und")} ${v.durch.length - 3} ${tt("weitere")}` : ""}. {tt("Ist wieder jemand da, endet es von selbst.")}</p></div>
+          <div><p><b>{tt(profilName(v.vorschlag))}</b> {tt("vertritt")} <b>{tt(profilName(v.profil))}</b>, {tt(v.statt ? `statt ${profilName(v.statt)}, wenn dort niemand da ist.` : "wenn dort niemand da ist.")}</p>
+            <p className="bn-wer">{tt("Warum")}: {v.statt ? <>{tt(profilName(v.statt))} {tt("hat bis dahin keine Bürozeit mehr")}: {v.punkte} {tt(v.punkte === 1 ? "offener Punkt wartet" : "offene Punkte warten")}</> : tt(v.punkte === 1 ? "1 offener Punkt hat sonst keinen Empfänger" : `${v.punkte} offene Punkte haben sonst keinen Empfänger`)}{v.frist ? <>, {tt(v.punkte === 1 ? "fällig" : "der erste fällig")} <span className="bn-nowrap">{tt(fristText(v.frist)).replace(/\.$/, "")}</span></> : null}.</p>
+            <p className="bn-wer">{tt("Was sich ändert")}: {tt("Fehlen dort alle, gehen die Aufgaben an")} {v.durch.length ? v.durch.slice(0, 3).join(", ") : tt(profilName(v.vorschlag))}{v.durch.length > 3 ? ` ${tt("und")} ${v.durch.length - 3} ${tt("weitere")}` : ""}. {tt("Ist wieder jemand da, endet es von selbst.")}</p>
+            {!v.zeit ? null : <p className="bn-wer" data-kapazitaet="">{tt("Zeit dafür")}: {tt(zeitText(v.zeit, fristText))}, {tt("bei")} {v.eigene} {tt(v.eigene === 1 ? "eigenen offenen Punkt" : "eigenen offenen Punkten")}. {tt("Urlaub ist nicht abgezogen.")}</p>}</div>
           {darf ? <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-buero-vertretung-ja" disabled={!!laeuft} onClick={() => ja(v)}>{tt(laeuft === v.profil ? "Wird gespeichert …" : "Ja, so einstellen")}</button> : null}
         </div>
       ))}

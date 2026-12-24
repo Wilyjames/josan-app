@@ -35,11 +35,12 @@ export function naechteLesen(satz, jetzt) {
 export const naechteZahl = (v) => Math.round((Date.parse(`${v.bis}T12:00:00Z`) - Date.parse(`${v.von}T12:00:00Z`)) / 864e5) + 1;
 
 /** Un jour unique, aussi passé (« gestern », « 20.12.2026 ») ; sans année et déjà loin devant : `unklar`. */
-export function tagAuchVorbei(satz, jetzt) {
+/** `vorbei` : ce dont la phrase parle est déjà arrivé (un accident, une panne) ; sans année, le dernier jour passé. Sinon un jour passé depuis un mois au plus se comprend seul. */
+export function tagAuchVorbei(satz, jetzt, { vorbei = false } = {}) {
   const heute = berlinTag(jetzt); if (/\bgestern\b/iu.test(satz)) return { tag: berlinTagPlus(heute, -1) }; if (/\bvorgestern\b/iu.test(satz)) return { tag: berlinTagPlus(heute, -2) };
   const d = /\b(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?/u.exec(satz);
   if (d) { const j = d[3] ? (d[3].length === 2 ? `20${d[3]}` : d[3]) : null; const f = (y) => { const t = `${y}-${d[2].padStart(2, "0")}-${d[1].padStart(2, "0")}`; const x = new Date(`${t}T12:00:00Z`); return Number.isFinite(x.getTime()) && x.toISOString().slice(0, 10) === t ? t : null; };
     if (j) return { tag: f(j) }; const y = Number(heute.slice(0, 4)); const t = f(y); if (!t) return { tag: null };
-    if (t >= heute) return { tag: t }; const naechstes = f(y + 1); return Date.parse(`${naechstes}T12:00:00Z`) - Date.parse(`${heute}T12:00:00Z`) < 180 * 864e5 ? { tag: naechstes } : { unklar: true }; }
+    if (vorbei) return { tag: t <= heute ? t : f(y - 1) }; if (t >= heute) return { tag: t }; const naechstes = f(y + 1); return Date.parse(`${naechstes}T12:00:00Z`) - Date.parse(`${heute}T12:00:00Z`) < 180 * 864e5 ? { tag: naechstes } : t >= berlinTagPlus(heute, -31) ? { tag: t } : { unklar: true }; }
   const m = TAG.exec(satz); return { tag: m ? tagLesen(m[1], jetzt) : null };
 }

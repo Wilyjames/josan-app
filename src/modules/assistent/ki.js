@@ -44,15 +44,17 @@ const mitZeitlimit = (p, ms) => {
 
 /**
  *  « Comment la maison dirait-elle cela ? »
- *  @returns `{ satz, gesendet }` — la phrase reformulée, noms rendus, et ce
+ *  @returns `{ auswahl: [phrase, phrase], gesendet }` quand deux lectures sont possibles ; sinon `{ satz, gesendet }` — la phrase reformulée, noms rendus, et ce
  *           qui est réellement parti (pour l'afficher) ; ou `null`.
  */
-export async function kiUmschreiben(frage, { woerter = null, sprache = "de", heute = null,
+export async function kiUmschreiben(frage, { woerter = null, sprache = "de", heute = null, kontext = null,
   aufruf = standardAufruf, zeitlimit = KI_ZEITLIMIT_MS } = {}) {
   if (keinModell()) return null;   // CH13 : avant toute pseudonymisation et tout appel
   if (aus) return null;
   const { text, karte } = pseudonymisieren(frage, woerter);
-  const body = kiAnfrage({ frage: text, sprache, heute });
+  //  S5 24.12.2026 (ordre du Chef) : les 38 phrases du catalogue de ce profil les plus proches ; le module ne se charge qu'ici, à la première phrase non comprise.
+  let beispiele = null; if (kontext) try { beispiele = (await import("../../lib/ki/beispiele1224.js")).beispieleFuer(text, kontext); } catch { beispiele = null; }
+  const body = kiAnfrage({ frage: text, sprache, heute, beispiele });
   if (!body.frage) return null;
   let r;
   try { r = await mitZeitlimit(aufruf(body), zeitlimit); } catch { return null; }
@@ -60,8 +62,10 @@ export async function kiUmschreiben(frage, { woerter = null, sprache = "de", heu
   if (status === 503 || status === 404) { aus = true; return null; }
   if (!r || r.error || !r.data) return null;
   const a = kiAntwortLesen(r.data, text);
-  if (!a || a.art !== "umschreibung") return null;
-  return { satz: zuruecksetzen(a.satz, karte), gesendet: text };
+  if (!a) return null; const { pruefen } = await import("../../lib/ki/pruefen1224.js"), p = pruefen(text, a, { jetzt: heute ? `${String(heute).slice(0, 10)}T12:00:00` : null }), zurueck = (x) => zuruecksetzen(x, karte);
+  if (p.art === "wahl") return { auswahl: p.saetze.map(zurueck), gesendet: text }; if (p.art === "fehlt") return { fehlt: zurueck(p.sinn), gesendet: text };
+  if (p.art !== "nimm") return a.art === "unklar" || a.art === "umschreibung" ? (kontext ? { unklar: true, gesendet: text } : null) : null;
+  return { satz: zurueck(p.satz), gesendet: text };
 }
 
 /**

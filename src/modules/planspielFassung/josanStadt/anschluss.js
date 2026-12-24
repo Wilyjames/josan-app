@@ -2,6 +2,7 @@
 import { harmlos } from "../host/harmlos.js";
 import { FRAGE, STAND, MARKE, frageRein } from "./vertrag.js";
 import { josanStadtAn } from "./schalter.js";
+import { istOui, vorschlagMerken } from "../josan/post.js";
 import { planspielRechte } from "../rechte/planspielRechte.js";
 
 /** Chargé à la première question, jamais avant. */
@@ -20,6 +21,7 @@ export function josanStadtAnschliessen({ rahmen, stand, profil, k, fenster = win
     sag({ stand: "liest" });
     try {
       const w = await (W = W || laden()), b = await w.bloecke(stand(), k), a = await w.antwort(f, b, (q) => w.werk.frage(b, q));
+      if (a || !istOui(f.text)) vorschlagMerken(a);   // « Mach das » passe d'abord par ici, sans réponse : la proposition reste
       sag(a ? { stand: "antwort", antwort: a } : { stand: "nein" });
     } catch (x) { W = null; console.warn("[planspiel-josan] " + String((x && x.message) || x).slice(0, 200)); sag({ stand: "nein" }); }
   };

@@ -16,11 +16,11 @@ const akte = (sd, { id, name }) => { const M = (sd && sd.mitarbeiter) || []; ret
 const OFFEN_AUS = [["state:fuhrpark", "Fahrzeug"], ["state:unterkunft", "Unterkunft"], ["state:material", "Material"], ["state:fahrgemeinschaft", "Fahrt"], ["state:antraege", "Anträge"], ["state:ist", "Zeiten"], ["state:ln", "Leistungsnachweise"], ["state:fuelreq", "Tanken"], ["state:personalakte", "Dokumente"]];
 
 /** Les heures de la feuille « Stunden », avec ses propres fonctions (S = maDesign2/stunden/Stunden.jsx), pour une période au lieu d'un mois affiché. Minutes nettes. */
-export function stundenRechner({ S, W, T, Sp, B, N, D, G, L, karte, sd }) {
+export function stundenRechner({ S, W, T, Sp, B, N, D, G, L, karte, sd, ohneAbwesende = null }) {
   return ({ weeks, name, maId, jetzt, von, bis }) => {
     const alle = W.allEinsaetze({ weeks }).filter((e) => N.stundenSchichtGehoert(e, name, maId)).map((e) => ({ ...e, date: D.dayDate(e.monday, e.tag) }))
       .filter((e) => e.date && (e.wirk.zaehlt || (W.geplanteSchicht(e) && !T.istGeleistet(e, jetzt)))).map((e) => ({ ...e, sp: { ...Sp.spiegelFuer(e, karte), pruef: S.wirdGeprueft(karte, e), konstat: S.konstatWartet(karte, e), gemeldet: G.gemeldeteZeit(karte, e), lohn: L.maIstLage(karte && typeof karte.istFuer === "function" ? karte.istFuer(e) : null, { name }) } }));
-    const teil = T.maStundenTeilen(alle, jetzt), heute = D.isoDay(jetzt), rows = [...teil.geleistet.map((e) => S.zeile(e, heute)), ...teil.geplant.map((e) => S.zeile({ ...e, geplant: true }, heute))];
+    const teil = T.maStundenTeilen(ohneAbwesende ? ohneAbwesende(alle, (e) => T.istGeleistet(e, jetzt)) : alle, jetzt), heute = D.isoDay(jetzt), rows = [...teil.geleistet.map((e) => S.zeile(e, heute)), ...teil.geplant.map((e) => S.zeile({ ...e, geplant: true }, heute))];
     const boden = B.maTagesBoden(rows.filter((r) => !r.geplant && r.src !== "konstat"), { name, sd, offeneTage: rows.filter((r) => r.geplant).map((r) => r.e.date) });
     const drin = (r) => { const t = D.isoDay(r.e.date); return t >= von && t <= bis; }, done = rows.filter((r) => !r.geplant && drin(r)).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));
     const { net, wartet } = S.stundenSumme(done);
@@ -47,7 +47,13 @@ export const QUELLEN = {
     const [M, sd, ...z] = await Promise.all([stundenModule(), kv("app:stammdaten", {}), ...["state:anwesen", "state:ist", "state:durchfuehrung", "state:antraege", "state:conf2", ZEITBEFUND_KEY].map((k) => kv(k, k === "state:antraege" ? [] : {}))]);
     const [anwesen, ist, durchfuehrung, antraege, conf, zusatz] = z; if (!sd || [anwesen, ist, durchfuehrung, antraege, conf].some((y) => y === null)) return null;
     const karte = befundKarte({ anwesen, ist, durchfuehrung, antraege, conf, zusatz });
-    return { karte, rechner: stundenRechner({ ...M, karte, sd }) };
+    const A = await import("../../../lohn/abwesendSofort1224.js"); let ohneAbwesende = null;   // lohn:abwesend_sofort_1224 : wie die Seite « Stunden »
+    if (A.abwesendSofortAn()) {
+      const [{ abschlussRepository }, { verwaltungRepository }, { berlinTag }] = await Promise.all([import("../../../abschluss/repository.js"), import("../../../verwaltung/repository.js"), import("../../../../lib/dates.js")]), monate = A.monateDerAbwesenheiten(antraege, berlinTag(new Date()));
+      const zu = Object.fromEntries(await Promise.all(monate.map(async (m) => { try { return [m, !!(await abschlussRepository.istGeschlossen(m))]; } catch { return [m, true]; } }))), freigaben = await verwaltungRepository.einsatzFreigaben().catch(() => null);
+      if (!leseFehlerFuer("state:monatsabschluss")) ohneAbwesende = (alle, geleistet) => A.stundenOhneAbwesende(alle, { antraege, freigaben, zu, istFuer: (e) => karte.istFuer(e), durchfuehrung, geleistet });
+    }
+    return { karte, rechner: stundenRechner({ ...M, karte, sd, ohneAbwesende }) };
   },
   async maUrlaub(ctx) {
     const [{ verwaltungRepository }, { feiertageFuerKonto }, { antragGehoertZu }, sd, antraege, buero] = await Promise.all([import("../../../verwaltung/repository.js"), import("../../../abwesenheit/wirkung.js"), import("../../../verwaltung/antragZuordnung.js"), kv("app:stammdaten", null), kv("state:antraege", []), kv("state:buero", [])]);
