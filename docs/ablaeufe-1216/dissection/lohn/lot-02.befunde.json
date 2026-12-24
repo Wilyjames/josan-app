@@ -649,7 +649,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:139",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:140",
      "schutz": null,
      "nr": 2,
      "geste": "lohn.bueroKonditionenSetzen",
@@ -668,7 +668,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:139",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:140",
       "4": null,
       "5": null
      },
@@ -733,7 +733,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122"
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:123"
    },
    "erkennung": {
     "heute": "src/modules/lohn/bueroPersonal.js:105",
@@ -750,7 +750,7 @@
       "chefin",
       "master"
      ],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:191",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:192",
      "schutz": null,
      "nr": 1,
      "geste": "lohn.bueroPersonAnlegen",
@@ -769,7 +769,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:129",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:130",
       "4": null,
       "5": null
      },
@@ -781,7 +781,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:287",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:288",
      "schutz": null,
      "nr": 2,
      "geste": "lohn.bueroFicheAendern",
@@ -800,7 +800,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:153",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:154",
       "4": null,
       "5": null
      },
@@ -812,7 +812,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:298",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:299",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 3,
      "geste": "lohn.bueroPersonLoeschen",
@@ -831,7 +831,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:167",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:168",
       "4": null,
       "5": null
      },
@@ -845,7 +845,7 @@
      "auch": [
       "master"
      ],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:239",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:240",
      "schutz": null,
      "nr": 4,
      "geste": "lohn.bueroPersonWiederherstellen",
@@ -864,7 +864,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:178",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:179",
       "4": null,
       "5": null
      },
@@ -1683,7 +1683,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Speichern einer Kondition mit Gueltig-ab.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:291"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:288"
    },
    "erkennung": {
     "heute": null,
@@ -1696,12 +1696,12 @@
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:289",
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:286",
      "schutz": "lohn.buero.monatGeschlossen",
      "nr": 1,
      "geste": "lohn.konditionenSetzen",
      "titel_de": "Version mit Gueltig-ab speichern",
-     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
      "schreibt": "Lohn-Konditionen (lohnRepository.konditionenSetzen)",
      "profil": "lohn",
      "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88",
@@ -1715,7 +1715,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:291",
+      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:288",
       "4": null,
       "5": null
      },
@@ -1727,12 +1727,12 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:352",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 2,
      "geste": "lohn.konditionenZuruecknehmen",
      "titel_de": "Version zuruecknehmen (Pflichtgrund)",
-     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
      "schreibt": "Lohn-Konditionen (zurueckgenommen)",
      "profil": "lohn",
      "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88",
@@ -1746,7 +1746,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:358",
+      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
       "4": null,
       "5": null
      },
@@ -1759,7 +1759,7 @@
    ],
    "endSignal": {
     "name": "Toast 'Kondition gespeichert'",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:130"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:128"
    },
    "weiter": [],
    "weiter_soll": [],
@@ -2346,14 +2346,14 @@
   },
   {
    "id": "lohn.konditionenSetzen",
-   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
+   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
    "schreibt": "Lohn-Konditionen (lohnRepository.konditionenSetzen)",
    "profil": "lohn",
    "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88"
   },
   {
    "id": "lohn.konditionenZuruecknehmen",
-   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
+   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
    "schreibt": "Lohn-Konditionen (zurueckgenommen)",
    "profil": "lohn",
    "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88"

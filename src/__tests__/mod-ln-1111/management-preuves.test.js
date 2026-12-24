@@ -16,7 +16,7 @@ import { MEM, setDemo } from "../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../lib/verlauf.js";
 import { lnRepository } from "../../modules/ln/repository.js";
 import { lnManagementRepository } from "../../modules/ln/managementRepository.js";
-import { lnManagementListe, mgmtBilanz, entscheidungGesperrt, parseAnsprechpartner } from "../../modules/ln/management.js";
+import { lnManagementListe, mgmtBilanz, ungeleseneDateien, parseAnsprechpartner } from "../../modules/ln/management.js";
 import { lnFreigabeDateien } from "../../modules/ln/speicherFreigabe.js";
 import { emptyBlock } from "../../lib/woche.js";
 
@@ -82,7 +82,7 @@ it("F5 · dateiLoeschen sur un LN à plusieurs PDF ne laisse pas une carte verro
   const r = await lnManagementRepository.dateiLoeschen({ key: K(0), rec: ln[K(0)], akteur: "LNB", grund: "falsche Datei" });
   const e = lnManagementListe(woche(), r.ln).find((x) => x.d === 0);
   expect(e.fileId).toBe(null);                                             // l'écran ne montre plus aucun fichier (`e.fileId &&`)
-  expect(entscheidungGesperrt(e, new Set()), "rien à ouvrir, donc rien ne doit rester « à ouvrir »").toBe(false);
+  expect(ungeleseneDateien(e, new Set()), "rien à ouvrir, donc rien ne doit rester « à ouvrir »").toEqual([]);
   expect((r.rec.dateien || []).some((d) => d.fileId === "f1"), "la pièce retirée ne reste pas listée").toBe(false);
 });
 

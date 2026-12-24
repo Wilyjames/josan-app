@@ -12,7 +12,7 @@
 //  Regel: leer oder gleich dem Standard → `""` („aus Stammdaten/Vertrag“);
 //  nur eine echte Abweichung wird als Zahl gespeichert.
 // ============================================================
-import { vertragsAnspruch } from "../../lib/vertrag.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST, urlaubAnspruchStandardFest } from "./urlaubSaisieFest.js"; import { urlaubRegelAn } from "../../lib/urlaubRegel.js";   /* P1 P54 (d1) delta M5 (2xnd · 3) : sous la règle, la source se NOMME */   // fix congés 11.11 (verwaltung:urlaub_saisie_fest)
+import { vertragsAnspruch } from "../../lib/vertrag.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST, urlaubAnspruchStandardFest } from "./urlaubSaisieFest.js"; import { nurAnteilig } from "./urlaubProrataFiche1224.js"; import { urlaubRegelAn } from "../../lib/urlaubRegel.js";   /* P1 P54 (d1) delta M5 (2xnd · 3) : sous la règle, la source se NOMME */   // fix congés 11.11 (verwaltung:urlaub_saisie_fest)
 
 const leer = (v) => v == null || String(v).trim() === "";
 
@@ -29,8 +29,10 @@ export function anspruchZumSpeichern(eingabe, standard = null) {
 /** Woher der Standard kommt — für den Hinweis neben dem Feld. */
 export function anspruchQuelle(ma, jahr = null) {
   const eigen = ma && ma.urlaubTage;
-  if (!leer(eigen) && Number.isFinite(Number(eigen)) && Number(eigen) >= 0)
-    return { wert: Number(eigen), quelle: "Stammdaten „Urlaub/J.“" };
+  if (!leer(eigen) && Number.isFinite(Number(eigen)) && Number(eigen) >= 0) {
+    const w = urlaubAnspruchStandardFest(ma, jahr);   // 24.12 : dieselbe Zahl wie in der Tabelle — im Jahr des Ein- oder Austritts der Anteil (6), nicht 24
+    return { wert: w == null ? Number(eigen) : Number(w), quelle: `Stammdaten „Urlaub/J.“${nurAnteilig(ma, jahr) ? ", anteilig" : ""}` };
+  }
   //  P1 P54 (d1), delta M5 (2xnd · 3). Sous `verwaltung:urlaub_saisie_fest` EIN,
   //  « nicht erfasst » disait qu'AUCUNE source ne donnait de droit. Sous
   //  `lohn:urlaub_regel` AN, c'est faux : la RÈGLE en donne un, et elle a un

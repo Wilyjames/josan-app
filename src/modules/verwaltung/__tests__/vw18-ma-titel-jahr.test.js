@@ -53,6 +53,6 @@ describe("VW-18 · le titre MaStunden suit le compte montré", () => {
 
   it("maDesign2 Stunden lit la même aide (urlaubMaKonto), App.jsx par ses lignes T41/VW-18.txt", () => {
     expect(STUNDEN).toContain('from "../../verwaltung/urlaubMaAnzeige.js"');
-    expect(STUNDEN).toMatch(/urlaubMaKonto\(kontoRoh, now, \{ standard: std, belegt: belegtU \}\)/);
+    expect(STUNDEN).toMatch(/urlaubMaKonto\(kontoRoh, now, \{ standard: stdKonto, belegt: belegtU, ma \}\)/);   // 24.12 : « ma » donne le droit de l'année MONTRÉE
   });
 });

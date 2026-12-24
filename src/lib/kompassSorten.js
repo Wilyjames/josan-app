@@ -46,3 +46,12 @@ export function sortenVon(zeilen) {
   const platz = (z) => { const i = VORN.indexOf(z.regel); return i < 0 ? VORN.length + rang(z) : i; };
   return { zeilen: aus.map((z, i) => [platz(z), i, z]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]), sorten: g.size };
 }
+
+/** Die Zeilen in zwei Teilen (24.12.) : `vorn`, was am 22.12. schon da stand ; `weitere`, die Regeln, die seitdem dazukamen (18 Sorten, 2 200 px) : eine Zeile mit ihren Zahlen, ein Tippen öffnet sie ganz.
+ *  Steht vorn nichts, bleiben die weiteren offen. Kein Fall geht verloren : `faelle` und `dringend` zählen alles, was in der Zeile steckt. */
+export function teileVon(zeilen) {
+  const vorn = zeilen.filter((z) => VORN.includes(z.regel)), weitere = zeilen.filter((z) => !VORN.includes(z.regel));
+  if (!vorn.length || weitere.length < 2) return { vorn: zeilen, weitere: [], sorten: 0, faelle: 0, dringend: 0 };
+  const einzeln = weitere.flatMap((z) => (z.gruppe ? z.faelle : [z]));
+  return { vorn, weitere, sorten: sortenZahl(weitere), faelle: faelleZahl(einzeln), dringend: faelleZahl(einzeln.filter((a) => a.schwere === "rot")) };
+}

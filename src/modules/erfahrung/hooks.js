@@ -40,12 +40,13 @@ export function useErfahrungsQuellenAufKlick({ mitLn = false, archivAn = false }
 
 /** rev-erfahrung D2 — la même lecture, avec son état : `laedt`, `fehlgeschlagen`
  *  et `nochmal` (relance la lecture complète). Pour la carte « Archiv laden ». */
-export function useErfahrungsQuellenAufKlickStand({ mitLn = false, archivAn = false } = {}) {
-  const schluessel = [...ERFAHRUNG_QK, mitLn ? "ln" : "basis"];
-  const voll = useQuery({ queryKey: schluessel, queryFn: () => erfahrungsQuellenLesen({ mitLn }), staleTime: 30000, enabled: !!archivAn });
+export function useErfahrungsQuellenAufKlickStand({ mitLn = false, archivAn = false, mitPlan = false } = {}) {
+  const schluessel = [...ERFAHRUNG_QK, mitPlan ? "plan" : mitLn ? "ln" : "basis"], plan = mitPlan ? { mitPlan } : {};
+  const voll = useQuery({ queryKey: schluessel, queryFn: () => erfahrungsQuellenLesen({ mitLn, ...plan }), staleTime: 30000, enabled: !!archivAn });
   const schmal = useQuery({
-    queryKey: [...schluessel, "ohne-archiv"], queryFn: () => erfahrungsQuellenLesen({ mitLn, mitArchiv: false }),
-    staleTime: 30000, enabled: !archivAn && voll.data == null,
+    queryKey: [...schluessel, "ohne-archiv"], queryFn: () => erfahrungsQuellenLesen({ mitLn, mitArchiv: false, ...plan }),
+    staleTime: mitPlan ? 0 : 30000,   // au plan : le geste qu'on vient de faire est la source de la leçon
+    enabled: !archivAn && voll.data == null,
   });
   return { ...archivLadeStand({ archivAn, voll, schmalDaten: schmal.data }), nochmal: () => voll.refetch() };
 }

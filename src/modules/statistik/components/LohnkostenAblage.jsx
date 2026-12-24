@@ -25,6 +25,7 @@ import StartIcon from "../../smart/components/StartIcon.jsx";
 
 // c-stat 04 (11.11.2026, PR-gf-f-02) : `PeriodSwitch` est monté ici HORS de `.stk`, où vivent ses règles (styles.js:3349-3355) — ‹ › « Heute » sortaient bruts (20×22 px). Ses règles, jetons seulement, sous `.lka`.
 const STIL = `.lka{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-3) 0;padding:var(--sp-3);background:var(--flaeche);border:1px solid var(--linie-weich,var(--linie));border-radius:var(--r-m);color:var(--tinte);min-width:0}
+@media (min-width:621px){.lka[aria-busy=true]{min-height:154px}} /* la hauteur de la carte remplie : le mois ne monte plus de 84 px pour redescendre (24.12.) */
 .lka-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2)}
 .lka-kopf b{overflow-wrap:anywhere}
 .lka small{color:color-mix(in srgb,var(--tinte) 70%,transparent);overflow-wrap:anywhere}

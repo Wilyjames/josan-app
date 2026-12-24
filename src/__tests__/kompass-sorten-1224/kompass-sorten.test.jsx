@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { zeilenVon, faelleZahl } from "../../lib/entscheidungZeilen.js";
-import { sortenVon } from "../../lib/kompassSorten.js";
+import { sortenVon, teileVon, VORN } from "../../lib/kompassSorten.js";
 import KompassPremium from "../../modules/zwillingRegler/premium/KompassPremium.jsx";
 
 const fall = (regel, i, text, mehr = {}) => ({ id: `${regel}:${i}`, regel, text, schwere: "orange", verantwortlichLabel: "Verwaltung", objekte: [], aktion: { view: "x", anker: null }, verantwortlichFehlt: false, fristFehlt: false, ...mehr });
@@ -35,11 +35,21 @@ describe("sortenVon", () => {
   it("rien lu : rien", () => { expect(sortenVon(null)).toEqual({ zeilen: [], sorten: 0 }); });
 });
 
+describe("teileVon", () => {
+  it("vorn, was am 22.12. da stand ; der Rest in einer Zeile, jeder Fall genau einmal", () => {
+    const x = teileVon(s.zeilen), ids = [...x.vorn, ...x.weitere].flatMap((z) => (z.gruppe ? z.faelle : [z])).map((f) => f.id);
+    expect(x.vorn.every((z) => VORN.includes(z.regel))).toBe(true); expect([...ids].sort()).toEqual(FAELLE.map((f) => f.id).sort());
+    expect([x.sorten, x.faelle, x.dringend]).toEqual([4, 17, 1]);
+  });
+  it("nichts vorn : die weiteren bleiben offen", () => { const nur = s.zeilen.filter((z) => !VORN.includes(z.regel)); expect(teileVon(nur)).toMatchObject({ vorn: nur, weitere: [] }); });
+});
+
 describe("KompassPremium", () => {
   const K = { gelesen: true, aufgaben: FAELLE, vertagt: [], stumm: [], lohnMinuten: null };
   const text = (p) => renderToStaticMarkup(createElement(KompassPremium, { kompass: K, onGehZu: () => {}, ...p })).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   it("avec `sorten` : « 9 Sorten · 25 Fälle » ; sans : les lignes communes, comme partout", () => {
     expect(text({ sorten: true })).toMatch(/9 Sorten · 25 Fälle/);
     expect(text({})).toMatch(/14 Zeilen · 25 Fälle/); expect(text({})).not.toContain("Sorten");
+    expect(text({ sorten: true })).toContain("4 weitere Sorten · 17 Fälle · 1 dringend"); expect(text({ sorten: true })).not.toContain("Bestand niedrig");
   });
 });

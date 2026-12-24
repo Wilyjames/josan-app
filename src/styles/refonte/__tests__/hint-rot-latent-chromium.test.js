@@ -170,7 +170,7 @@ const RACINES = [
   { name: ".rf-log.rf-log-uk", regel: "logistik.js:59", jeton: "rf-log-uk", montages: ["src/modules/unterkunft/components/UnterkunftBereich.jsx:290"],
     starts: ["file:src/modules/unterkunft/components/UnterkunftBereich.jsx"], funde: [ZF],
     zahlFeld: [`${UH}:129`, `${UH}:133`, `${UH}:830`, `${UV}:412`, `${UV}:414`, `${UV}:416`, `${UV}:456`] },
-  { name: ".rf-log.rf-log-fg", regel: "logistik.js:59", jeton: "rf-log-fg", montages: ["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:289"],
+  { name: ".rf-log.rf-log-fg", regel: "logistik.js:59", jeton: "rf-log-fg", montages: ["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:291"],
     starts: ["file:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"], funde: [ZF], zahlFeld: [`${FG}:196`, `${FG}:199`] },
   { name: ".rf-personal-root", regel: "personal.js:24", jeton: "rf-personal-root",
     montages: [`${VB}:1561`, `${VB}:3101`, `${VB}:3102`, `${VB}:3103`, `${VB}:3104`, `${VB}:3108`, `${VB}:3110`],   // :3101 = .rf-personal-urlaub (UrlaubTab), PAIE : exclu
@@ -199,7 +199,7 @@ const UK = n("div", "kf-lt stk uk-bereich rf-log rf-log-uk", [                  
   n("section", "sec", [kopf("REGELN"), n("div", "sec-b", [note("Die Schwellen (Probe)."),   // :433, :436, :437
     n("div", "fgrid no-print", [lab("", "Warnung unterbelegt unter (0–1)", `${UV}:456`)])])]),         // :448, :455-:456
 ]);
-const FGW = n("div", "kf-lt fg-bereich rf-log rf-log-fg", [                             // FahrgemeinschaftBereich.jsx:289 (FgStatistik :336)
+const FGW = n("div", "kf-lt fg-bereich rf-log rf-log-fg", [                             // FahrgemeinschaftBereich.jsx:291 (FgStatistik :338)
   n("section", "sec", [kopf("REGELN"), n("div", "sec-b", [note("Die Schwellen (Probe)."),   // FgStatistik.jsx:163, :166, :167
     n("div", "fgrid no-print", [lab("", "Verbrauch (L/100 km)", `${FG}:196`), lab("", "Kraftstoffpreis (€/L)", `${FG}:199`)])])]),   // :185, :195-:199
 ]);
@@ -430,7 +430,7 @@ describe("③ garde statique : le recensement, les lignes citées, les règles",
     L(UV, 433, '<section className="sec">'); L(UV, 436, '<div className="sec-b">'); L(UV, 437, '<div className="hint">'); L(UV, 448, '<div className="fgrid no-print"');
     L(UV, 455, "<label>{tt(\"Warnung unterbelegt unter (0–1)\")}"); L(UV, 456, '<ZahlFeld className="inp" min="0.05" max="1"');
     const FB = "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx";
-    L(FB, 289, 'className="kf-lt fg-bereich rf-log rf-log-fg"'); L(FB, 336, "<FgStatistik ");
+    L(FB, 291, 'className="kf-lt fg-bereich rf-log rf-log-fg"'); L(FB, 338, "<FgStatistik ");
     L(FG, 163, '<section className="sec">'); L(FG, 166, '<div className="sec-b">'); L(FG, 167, '<div className="hint">'); L(FG, 185, '<div className="fgrid no-print"');
     L(FG, 195, '<label>{tt("Verbrauch (L/100 km)")}'); L(FG, 196, '<ZahlFeld className="inp" nachkomma={1}'); L(FG, 198, '<label>{tt("Kraftstoffpreis (€/L)")}'); L(FG, 199, '<ZahlFeld className="inp" nachkomma={3}');
     L(VB, 1561, '<section data-anker="schulungen" className="sec rf-personal-root rf-personal-schulungen">'); L(VB, 1571, '<div className="sec-b">'); L(VB, 1732, '<div className="hint" style={{ marginTop: "var(--sp-3)" }}>{tt("Während der Schulung');
@@ -492,7 +492,7 @@ function vbFn(z) { let n = null; for (const d of VB_DEF) if (d.von <= z) n = d.n
 // eux — AbwesenheitenView.jsx en entier ; UrlaubTab FONCTION PAR FONCTION dans VerwaltungBereich.jsx (ses balises : les
 // fonctions du même fichier, ou les fichiers importés, parcourus ensuite avec la paie). Résultat, figé : AUCUNE `.hint.rot`
 // réelle, aucun ZahlFeld. Les règles qui les écraseraient : kommunikation.js:87 (`.rf-komm div.hint:not(.orange)`, 0,3,1 —
-// AbwesenheitenView.jsx:525 porte aussi `rf-komm`) et personal.js:24 (`.rf-personal-root .sec-b>/.kf-liste>.hint:not(.orange)`,
+// AbwesenheitenView.jsx:528 porte aussi `rf-komm`) et personal.js:24 (`.rf-personal-root .sec-b>/.kf-liste>.hint:not(.orange)`,
 // 0,4,0 — VerwaltungBereich.jsx:3101 porte aussi `rf-personal-root`). Le jour où l'une apparaît : la mesurer, et la corriger
 // dans la feuille sœur (modèle hintFehlerVerwaltung.js / hintFehlerPaie.js).
 const ALLE_PAIE = (() => { const out = []; const gehen = (d) => { for (const e of fs.readdirSync(path.join(process.cwd(), d), { withFileTypes: true })) {
@@ -513,7 +513,7 @@ function vbFnErreichbar(name) {
 }
 const ABW = "src/modules/abwesenheit/components/AbwesenheitenView.jsx";
 const RACINES_PAIE = [
-  { name: ".rf-komm-abw (AbwesenheitenView)", regel: "kommunikation.js:87", jeton: "rf-komm-abw", montages: [`${ABW}:525`],
+  { name: ".rf-komm-abw (AbwesenheitenView)", regel: "kommunikation.js:87", jeton: "rf-komm-abw", montages: [`${ABW}:528`],
     befund: () => { const e = erreichbar([`file:${ABW}`], { paie: true }); return { n: e.dateien.size + e.appFns.size, rot: funde(e), zahl: zahlFeldStellen(e), ab: e.dateien.has(ABW) }; } },
   { name: ".rf-personal-urlaub (UrlaubTab)", regel: "personal.js:24", jeton: "rf-personal-urlaub", montages: [`${VB}:3101`],
     befund: () => { const v = vbFnErreichbar("UrlaubTab"); const e = erreichbar(v.dateien, { paie: true });
@@ -522,7 +522,7 @@ const RACINES_PAIE = [
 describe("④ PAIE (avenant 30.11) : les racines de paie latentes", () => {
   it("les montages des deux racines de paie (tout src, paie comprise) sont ceux du recensement", () => {
     for (const r of RACINES_PAIE) expect(montagesPaie(r.jeton), `${r.name} : un nouveau montage → l'ajouter ici`).toEqual(r.montages);
-    expect(zeile(ABW, 525)).toContain('<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">');
+    expect(zeile(ABW, 528)).toContain('<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">');
     expect(zeile(VB, 3101)).toContain('<div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab ');
     expect(vbFn(1741), "VerwaltungBereich.jsx:1741").toBe("UrlaubTab");
   }, 120000);

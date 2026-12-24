@@ -22,7 +22,7 @@
 //  AUS : rien de tout cela — le comportement de la prod, au caractère près.
 //  Les "" déjà au magasin restent tels quels : aucune migration, rien d'inventé.
 // ============================================================
-import { readFromKarte } from "../../data/backendFlag.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js"; import { urlaubOpJeton } from "./urlaubOp.js";   // P1 P43 v2
+import { readFromKarte } from "../../data/backendFlag.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js"; import { urlaubOpJeton } from "./urlaubOp.js"; import { prorataFicheAn, ficheLaesstAnteil } from "./urlaubProrataFiche1224.js";   // P1 P43 v2
 
 export const URLAUB_SAISIE_FEST_SCHALTER = "verwaltung:urlaub_saisie_fest";
 
@@ -47,6 +47,12 @@ export async function urlaubAnspruchAusFiche(maId, urlaubTage, akteur = null) {
   if (!urlaubSaisieFestAn() || !maId) return null;
   const { verwaltungRepository } = await import("./repository.js");
   const k = ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[maId] || {};
+  if (prorataFicheAn()) {   // urlaub:prorata_fiche_1224 : im Jahr des Ein- oder Austritts bleibt das Konto, wie es ist ; die Akte rechnet den Anteil
+    const { sGetStand } = await import("../../lib/storage.js"); const sd = await sGetStand("app:stammdaten", null);
+    const ma = sd.gefallen ? null : ((sd.wert && sd.wert.mitarbeiter) || []).find((m) => m && m.id === maId);
+    if (!ma) throw new Error("Akte nicht gelesen. Das Urlaubskonto wurde nicht geändert.");
+    if (ficheLaesstAnteil(ma, k)) return null;
+  }
   const wert = urlaubTage == null || urlaubTage === "" ? "" : +urlaubTage;
   return verwaltungRepository.urlaubSpeichern(maId, {
     anspruch: wert, genommen: +k.genommen || 0, uebertrag: +k.uebertrag || 0,

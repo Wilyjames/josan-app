@@ -14,9 +14,10 @@ export function hakenReact(orig = {}) {
     const neu = !alt || !deps || deps.length !== alt.length || deps.some((d, k) => !Object.is(d, alt[k]));
     if (neu) { z.st[i] = deps || []; z.fx.push(fn); }
   };
+  const useSyncExternalStore = (_an, lesen) => lesen();   // 24.12. : le veilleur Unterkunft lit aussi une mémoire (panne ou pas)
   const useRef = (v) => { const [r] = useState(() => ({ current: v })); return r; };
-  return { ...orig, default: { ...(orig.default || {}), useState, useEffect, useRef, useCallback: (f) => f, useMemo: (f) => f() },
-    useState, useEffect, useLayoutEffect: useEffect, useRef, useCallback: (f) => f, useMemo: (f) => f() };
+  return { ...orig, default: { ...(orig.default || {}), useState, useEffect, useRef, useSyncExternalStore, useCallback: (f) => f, useMemo: (f) => f() },
+    useState, useEffect, useLayoutEffect: useEffect, useRef, useSyncExternalStore, useCallback: (f) => f, useMemo: (f) => f() };
 }
 export function haken(fn) {
   const z = { st: {}, i: 0, fx: [] };

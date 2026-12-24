@@ -11,7 +11,7 @@
 //  RIEN NE SE RECALCULE : les absences viennent de `abwesenheit/logic.js`
 //  (`abwesenheitsListe`, `krankOhneAU`), les documents de `state:verwaltung`.
 // ============================================================
-import { abwesenheitsListe, krankOhneAU, tageMitKonto, NICHT_VOM_KONTO } from "../../abwesenheit/logic.js"; import { urlaubstage, urlaubstageListe } from "../../verwaltung/logic.js";   // audit2 métier D2 : les jours ouvrés d'un Krank (lu–ve, la règle de la colonne « Tage »)
+import { abwesenheitsListe, krankOhneAU, tageMitKonto, NICHT_VOM_KONTO } from "../../abwesenheit/logic.js"; import { urlaubstage, urlaubstageListe } from "../../verwaltung/logic.js"; import { maFuerListe } from "../../verwaltung/urlaubTage1224.js";   // audit2 métier D2 : les jours ouvrés d'un Krank (lu–ve, la règle de la colonne « Tage »)
 import { typenMaskiert } from "../../verwaltung/medizinSicht.js";
 import { MEDIZIN_MASKE_TEXT } from "../../verwaltung/medizinmaske.js";
 import {
@@ -23,7 +23,7 @@ import {
 export const VW_DOMAENEN = ["verwaltung", "antraege", "dateien", "stammdaten", "abwesenheit"];
 
 const tagen = (n) => `${n} ${Number(n) === 1 ? "Tag" : "Tagen"}`;   /* LOT K 6 (11.11.2026) · audit n°14/15 : mêmes règles que `tagen` / `dez` de buecher/_gemeinsam.js sur les branches de l'audit Dokumentation — posées ICI pour ne pas toucher _gemeinsam.js (collision de fusion) ; à remplacer par l'import une fois ces branches fusionnées */ const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; }; const stufeWort = (st) => clean(st && (st.stufe || st.label)) || (st && st.tage != null ? `ab ${st.tage} Tagen` : "");   // audit2 métier D2 : une étape d'AU_MAHN_STUFEN porte `tage`, pas de nom — « (Mahnstufe ) » sortait vide
-const ueberlappt = (von, bis, spanne) => (tagVon(von) || "0000") <= spanne.bis && (tagVon(bis) || tagVon(von) || "9999") >= spanne.von; const tageImBuch = (a, spanne, feiertage = null) => { const v = tagVon(a.von), b = tagVon(a.bis) || v; if (!v) return 0; const von = v < spanne.von ? spanne.von : v, bis = b > spanne.bis ? spanne.bis : b; if (bis < von) return 0; const frei = new Set(typeof feiertage === "function" ? (feiertage(von, bis) || []).map((f) => tagVon(f)) : []); return urlaubstageListe(von, bis).filter((t) => !frei.has(t)).length; };   // audit2 restes R2 : les jours d'une absence DANS la période du livre — lu–ve, moins les jours fériés si `feiertage(von, bis)` est donné (Urlaub : la règle de la colonne « Tage »)
+const ueberlappt = (von, bis, spanne) => (tagVon(von) || "0000") <= spanne.bis && (tagVon(bis) || tagVon(von) || "9999") >= spanne.von; const tageImBuch = (a, spanne, feiertage = null, ma = null) => { const v = tagVon(a.von), b = tagVon(a.bis) || v; if (!v) return 0; const von = v < spanne.von ? spanne.von : v, bis = b > spanne.bis ? spanne.bis : b; if (bis < von) return 0; const frei = new Set(typeof feiertage === "function" ? (feiertage(von, bis) || []).map((f) => tagVon(f)) : []); return urlaubstageListe(von, bis, ma).filter((t) => !frei.has(t)).length; };   // audit2 restes R2 : les jours d'une absence DANS la période du livre — lu–ve, moins les jours fériés si `feiertage(von, bis)` est donné (Urlaub : la règle de la colonne « Tage »)
 
 /**
  *  @param welt      { verwaltung: { maDokumente, schulungen, kostenPositionen, psaBestellungen, medizinischZugriffe, dokumenttypen },
@@ -54,7 +54,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   const dokTage = schwelle(schwellen.dokumentTage, 30);
   const anfrageTage = schwelle(schwellen.anfrageTage, 5);
   const heute = new Date(stichtag + "T12:00:00");
-  const abw = abwesenheitsListe({ antraege, verf: welt.verf || {}, mitarbeiter, heute, feiertage: typeof welt.feiertage === "function" ? welt.feiertage : null });   // audit2 métier A1 : les mêmes jours que l'écran et le compte
+  const abw = abwesenheitsListe({ antraege, verf: welt.verf || {}, mitarbeiter, heute, feiertage: typeof welt.feiertage === "function" ? welt.feiertage : null, urlaubKonto: V.urlaubKonto || null });   // audit2 métier A1 : les mêmes jours que l'écran et le compte
   const ohneAU = krankOhneAU(antraege, heute);
   // S114-8 : les deux compteurs que le livre remplit en montrant ses items.
   let auFehltN = 0, antragOffenN = 0;
@@ -114,7 +114,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     if (meineAbw.length) {
       const zeilen = meineAbw.map((a) => { const au = ohneAU.find((x) => x.id === (a.antragId || a.id)); return { ...a, tage: a.tage != null ? a.tage : (a.art === "Krank" || a.art === "Abwesend" ? urlaubstage(a.von, a.bis || a.von) : a.tage), _au: a.art === "Krank" ? (au ? `AU fehlt (${au.stufe ? "Mahnstufe " + stufeWort(au.stufe) : au.tage + " Tage"})` : "AU vorhanden") : "" }; });   // audit2 métier D2 : la ligne de `abwesenheitsListe` porte `antragId` (pas `id`) — tout Krank se lisait « AU vorhanden » ; un Krank n'avait pas de jours
       bloecke.push(tabelle(buch, { titel: "Abwesenheiten", spalten: [["Art", "art"], ["Von", "von", "datum"], ["Bis", "bis", "datum"], zeilen.some((a) => a.nichtVomKonto) ? ["Tage", "_tage"] : ["Tage", "tage", "zahl"], ["Status", "status"], ...(mitGesundheit ? [["AU", "_au"]] : [])], objekte: zeilen.map((a) => ({ ...a, _tage: tageMitKonto(a) })) }));   // audit2 restes R3 : « 3 · nicht vom Konto » pour l'absence qui ne débite pas le compte (la colonne reste un nombre tant qu'aucune ligne n'en a besoin)
-      for (const a of zeilen) { if (a.art === "Urlaub") { if (a.nichtVomKonto) freiTage += tageImBuch(a, spanne, welt.feiertage); else urlaubTage += tageImBuch(a, spanne, welt.feiertage); } if (a.art === "Krank") krankTage += tageImBuch(a, spanne); }   // audit2 restes R2 : les Kennzahlen comptaient la demande ENTIÈRE, même ses jours hors de la période du livre
+      for (const a of zeilen) { if (a.art === "Urlaub") { if (a.nichtVomKonto) freiTage += tageImBuch(a, spanne, welt.feiertage); else urlaubTage += tageImBuch(a, spanne, welt.feiertage, maFuerListe(a, mitarbeiter, V.urlaubKonto)); } if (a.art === "Krank") krankTage += tageImBuch(a, spanne); }   // audit2 restes R2 : les Kennzahlen comptaient la demande ENTIÈRE, même ses jours hors de la période du livre
     }
     for (const x of (mitGesundheit ? ohneAU : []).filter((x) => clean(x.name).toLowerCase() === name.toLowerCase() && ueberlappt(x.von, x.bis, spanne))) {
       if (x.abgeschlossen) continue;

@@ -22,7 +22,7 @@ describe("questions", () => {
   });
   it("non lu se dit, jamais « rien ne manque »", () => { const z = lohnZeilenAus({ res: M.res, statusMap: null, sd: SD }); expect(offeneSchichten(z, "bestaetigung")).toBeNull(); expect(pruefAntwort("Welche Schichten sind nicht bestätigt?", { ...welt, zeilen: z, offen: abschlussWelt({ gelesen: false }).offenIm("2026-12") }).titel).toMatch(/nicht gelesen/); });
   it("Ist sous le plan, heures sup d'un chantier, un jour, bureau", () => {
-    expect(texte("Wer hat Ist unter Plan ohne Grund?")).toEqual(["Adel Muster · Hanau: 8 h geplant, 6 h Ist"]);
+    expect(texte("Wer hat Ist unter Plan ohne Grund?")).toEqual(["Adel Muster · 05.12.2026 · Hanau: 8 h geplant, 6 h Ist"]);
     expect(F("Wie viele Überstunden hat das Team Hanau?").titel).toBe("2 Überstunden bei 32 Stunden"); expect(texte("Wie viele Überstunden hat das Team Hanau?")).toEqual(["Stefan Beispiel: 2 h"]);
     expect(texte("Zeig mir den 3.12. von Stefan")).toEqual(["Hanau: 08:00-16:30, 10 h"]); expect(F("Was unterscheidet die Büro-Abrechnung?").titel).toMatch(/getrennt/);
   });

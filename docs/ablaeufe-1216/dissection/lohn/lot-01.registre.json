@@ -176,7 +176,7 @@
     [
      1,
      11,
-     "Importe: lohnEinstellungWert, format, einsatzWelt, lnOptimierung, lnAbgleich, schalterAn (als lohnFlagAn), ohnePauseSchicht, lohnEntscheidAn, feiertageLand, lohnPauseDeklariert, dates, ROLLEN_DEF, stammdaten, funktionen, vertrag, VMA_LOHNART; reiner Rechenkern ohne DB-Zugriff. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Importe: lohnEinstellungWert, format, einsatzWelt, lnOptimierung, lnAbgleich, schalterAn (als lohnFlagAn), ohnePauseSchicht, lohnEntscheidAn, feiertageLand, lohnPauseDeklariert, dates, ROLLEN_DEF, stammdaten, funktionen, vertrag, VMA_LOHNART; reiner Rechenkern ohne DB-Zugriff. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12,
@@ -221,7 +221,7 @@
     [
      882,
      1011,
-     "PAUSENREGEL-Modulzustand, normPausen, setPausenregel/setPausenregelAb/mitPausenregelAb (melden einsatzWeltGeaendert), pauseMinFor (LN-Stufen 9 h und 6 h), normFnSchluessel, normMaFunktionen, normSd: setzt globale Pausen-, Funktions- und Kombinationskataloge als Nebenwirkung und normalisiert Stammdaten (Kunden, Kundenstammdaten, Mitarbeiter, Löhne, Zuschläge mit LN-Versionen, Null als Wert); kein DB-Schreiben."
+     "PAUSENREGEL-Modulzustand, normPausen, setPausenregel/setPausenregelAb/mitPausenregelAb (melden einsatzWeltGeaendert), pauseMinFor (LN-Stufen 9 h und 6 h), normFnSchluessel, normMaFunktionen, normSd: setzt globale Pausen-, Funktions- und Kombinationskataloge als Nebenwirkung und normalisiert Stammdaten (Kunden, Kundenstammdaten, Mitarbeiter, Löhne, Zuschläge mit LN-Versionen, Null als Wert); kein DB-Schreiben. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1012,
@@ -326,7 +326,7 @@
     [
      1,
      37,
-     "Importe (format, abwesenheit/regeln, dates, zellnameFiche, lohn.netMinutes/statusWirkung, psa, schichtId, schalterKarte, atws, tagMarken, wochenEintrag, sollBesetzung, nachweis, zusatz, einsatzWelt); SCHICHTEN_VON_QUELLE-Injektion für ICS nach maId; Re-Exporte; Hilfen zeileVon/spurVon. · Nachgelesen 21.12 (Diff seit b29640e39f): L9 SCHICHT-KERN (7c42b5186a, 21.12, autorisation du Chef ; « des extractions seulement, aucune formule ne change ») : import en tête de effektiveZelle, schnappschuss et weekEinsaetzeKern depuis ./schichtKern.js, effektiveZelle et schnappschuss réexportées (déplacées mot pour mot : même corps) ; le corps de weekEinsaetze vit dans schichtKern.js#weekEinsaetzeKern (relu ligne à ligne contre l'ancien 835-931 : identique, seule la tête change) ; ce qui vit dans la paie y entre par WOCHE_UMGEBUNG (gelé) : netMinutes et statusWirkung de lib/lohn.js, effektiveZelle, durchfuehrungStatus, istBestandGeschuetzt, torBestaetigt, TOR, DURCHFUEHRUNG_GELADEN, NICHT_DURCHGEFUEHRT, NICHT_BESTAETIGT, BESTAETIGUNG_PFLICHT_AB ; weekEinsaetze(week) = weekEinsaetzeKern(week, WOCHE_UMGEBUNG) : même liste, même net (pause du plan), même porte de confirmation (NICHT_BESTAETIGT, unbestaetigt), même Ausfall payé. Seul écart relu : TOR et DURCHFUEHRUNG_GELADEN sont lus une fois à l'entrée au lieu de chaque Schicht — rien ne les écrit pendant la boucle, même valeur. Aucune écriture, aucun montant changé. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef) : import de la ligne 2 élargi ; le bloc 83-134 (empreinte et normalisation : fpEsc, fpTeile, fpAltAnkern, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint) déplacé MOT POUR MOT dans lib/schichtKern.js puis lib/schichtNorm.js (C2-ROUGES p10), réexporté ici sous les mêmes noms ; aucune formule, aucun montant, aucune écriture ne change. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "Importe (format, abwesenheit/regeln, dates, zellnameFiche, lohn.netMinutes/statusWirkung, psa, schichtId, schalterKarte, atws, tagMarken, wochenEintrag, sollBesetzung, nachweis, zusatz, einsatzWelt); SCHICHTEN_VON_QUELLE-Injektion für ICS nach maId; Re-Exporte; Hilfen zeileVon/spurVon. · Nachgelesen 21.12 (Diff seit b29640e39f): L9 SCHICHT-KERN (7c42b5186a, 21.12, autorisation du Chef ; « des extractions seulement, aucune formule ne change ») : import en tête de effektiveZelle, schnappschuss et weekEinsaetzeKern depuis ./schichtKern.js, effektiveZelle et schnappschuss réexportées (déplacées mot pour mot : même corps) ; le corps de weekEinsaetze vit dans schichtKern.js#weekEinsaetzeKern (relu ligne à ligne contre l'ancien 835-931 : identique, seule la tête change) ; ce qui vit dans la paie y entre par WOCHE_UMGEBUNG (gelé) : netMinutes et statusWirkung de lib/lohn.js, effektiveZelle, durchfuehrungStatus, istBestandGeschuetzt, torBestaetigt, TOR, DURCHFUEHRUNG_GELADEN, NICHT_DURCHGEFUEHRT, NICHT_BESTAETIGT, BESTAETIGUNG_PFLICHT_AB ; weekEinsaetze(week) = weekEinsaetzeKern(week, WOCHE_UMGEBUNG) : même liste, même net (pause du plan), même porte de confirmation (NICHT_BESTAETIGT, unbestaetigt), même Ausfall payé. Seul écart relu : TOR et DURCHFUEHRUNG_GELADEN sont lus une fois à l'entrée au lieu de chaque Schicht — rien ne les écrit pendant la boucle, même valeur. Aucune écriture, aucun montant changé. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef) : import de la ligne 2 élargi ; le bloc 83-134 (empreinte et normalisation : fpEsc, fpTeile, fpAltAnkern, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint) déplacé MOT POUR MOT dans lib/schichtKern.js puis lib/schichtNorm.js (C2-ROUGES p10), réexporté ici sous les mêmes noms ; aucune formule, aucun montant, aucune écriture ne change. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      38,
@@ -371,7 +371,7 @@
     [
      777,
      787,
-     "weekEinsaetze: flacht Woche zu Einsätzen ab (Name effektiv, maId, Funktion, net über netMinutes mit Planpause, Baustelle, Status), Durchführungsstatus, konstatOffen-Markierung für lohn.konstatOffen, bestandGeschuetzt, Ausfall bezahlt ohne Zusagepflicht, zusagePflicht und Tor: unbestätigt => wirk NICHT_BESTAETIGT (kein Lohn); reine Ableitung, Quelle der Lohnliste. · Nachgelesen 21.12 (Diff seit b29640e39f): L9 SCHICHT-KERN (7c42b5186a, 21.12, autorisation du Chef ; « des extractions seulement, aucune formule ne change ») : import en tête de effektiveZelle, schnappschuss et weekEinsaetzeKern depuis ./schichtKern.js, effektiveZelle et schnappschuss réexportées (déplacées mot pour mot : même corps) ; le corps de weekEinsaetze vit dans schichtKern.js#weekEinsaetzeKern (relu ligne à ligne contre l'ancien 835-931 : identique, seule la tête change) ; ce qui vit dans la paie y entre par WOCHE_UMGEBUNG (gelé) : netMinutes et statusWirkung de lib/lohn.js, effektiveZelle, durchfuehrungStatus, istBestandGeschuetzt, torBestaetigt, TOR, DURCHFUEHRUNG_GELADEN, NICHT_DURCHGEFUEHRT, NICHT_BESTAETIGT, BESTAETIGUNG_PFLICHT_AB ; weekEinsaetze(week) = weekEinsaetzeKern(week, WOCHE_UMGEBUNG) : même liste, même net (pause du plan), même porte de confirmation (NICHT_BESTAETIGT, unbestaetigt), même Ausfall payé. Seul écart relu : TOR et DURCHFUEHRUNG_GELADEN sont lus une fois à l'entrée au lieu de chaque Schicht — rien ne les écrit pendant la boucle, même valeur. Aucune écriture, aucun montant changé. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "weekEinsaetze: flacht Woche zu Einsätzen ab (Name effektiv, maId, Funktion, net über netMinutes mit Planpause, Baustelle, Status), Durchführungsstatus, konstatOffen-Markierung für lohn.konstatOffen, bestandGeschuetzt, Ausfall bezahlt ohne Zusagepflicht, zusagePflicht und Tor: unbestätigt => wirk NICHT_BESTAETIGT (kein Lohn); reine Ableitung, Quelle der Lohnliste. · Nachgelesen 21.12 (Diff seit b29640e39f): L9 SCHICHT-KERN (7c42b5186a, 21.12, autorisation du Chef ; « des extractions seulement, aucune formule ne change ») : import en tête de effektiveZelle, schnappschuss et weekEinsaetzeKern depuis ./schichtKern.js, effektiveZelle et schnappschuss réexportées (déplacées mot pour mot : même corps) ; le corps de weekEinsaetze vit dans schichtKern.js#weekEinsaetzeKern (relu ligne à ligne contre l'ancien 835-931 : identique, seule la tête change) ; ce qui vit dans la paie y entre par WOCHE_UMGEBUNG (gelé) : netMinutes et statusWirkung de lib/lohn.js, effektiveZelle, durchfuehrungStatus, istBestandGeschuetzt, torBestaetigt, TOR, DURCHFUEHRUNG_GELADEN, NICHT_DURCHGEFUEHRT, NICHT_BESTAETIGT, BESTAETIGUNG_PFLICHT_AB ; weekEinsaetze(week) = weekEinsaetzeKern(week, WOCHE_UMGEBUNG) : même liste, même net (pause du plan), même porte de confirmation (NICHT_BESTAETIGT, unbestaetigt), même Ausfall payé. Seul écart relu : TOR et DURCHFUEHRUNG_GELADEN sont lus une fois à l'entrée au lieu de chaque Schicht — rien ne les écrit pendant la boucle, même valeur. Aucune écriture, aucun montant changé. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      788,
@@ -436,7 +436,7 @@
    ]
   },
   "src/modules/abwesenheit/components/AbwesenheitenView.jsx": {
-   "lignes": 573,
+   "lignes": 576,
    "tranches": [
     [
      1,
@@ -460,23 +460,23 @@
     ],
     [
      454,
-     520,
-     "MonatsRaster-Tabelle, AbwesenheitenView: Filterzustand, darfEntscheiden über darfEinsatzFreigabe (SCHREIB_BEREICHE einsatz_freigabe), abwesenheitsListe mit Feiertagen, heuteAbwesend, Suche, Resturlaub-Spalte nur unter abwesenheit:resturlaub_spalte und darfResturlaubLesen (liest verwaltung uebersicht und state:buero), CSV-Export. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     523,
+     "MonatsRaster-Tabelle, AbwesenheitenView: Filterzustand, darfEntscheiden über darfEinsatzFreigabe (SCHREIB_BEREICHE einsatz_freigabe), abwesenheitsListe mit Feiertagen, heuteAbwesend, Suche, Resturlaub-Spalte nur unter abwesenheit:resturlaub_spalte und darfResturlaubLesen (liest verwaltung uebersicht und state:buero), CSV-Export. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     521,
-     573,
+     524,
+     576,
      "Render der Übersicht: heute abwesend, Filter, CSV/Druck, Monatsraster, UrlaubArbeitHinweis, EinsatzFreigaben, AuFehlt, UrlaubAenderungen, Familien Urlaub/Krank/Abwesend/Nicht verfügbar; Lohnwirkung nur über Konditionen, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/antraege/lohnAuditFix1208.js": {
-   "lignes": 74,
+   "lignes": 83,
    "tranches": [
     [
      1,
      15,
-     "Kopfkommentar Audit Lohn 08.12 (Vorschuss-Garden n°2/16/22/27) unter lohn:audit_fix_1208; Importe auditFix1208An, lohnabzugZielMonat (kraftstoff), sGetStand, sperrLesung; LOHN_FREIGABE_KEY_V = state:lohnfreigabe. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "Kopfkommentar Audit Lohn 08.12 (Vorschuss-Garden n°2/16/22/27) unter lohn:audit_fix_1208; Importe auditFix1208An, lohnabzugZielMonat (kraftstoff), sGetStand, sperrLesung; LOHN_FREIGABE_KEY_V = state:lohnfreigabe. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      16,
@@ -485,8 +485,8 @@
     ],
     [
      37,
-     74,
-     "vorschussSperrstandPruefen wirft Sperrstand unbekannt unter lohn:audit_fix_1208 und lohn:sperre_failclosed; loeschSperre verbietet Löschen eines bereits abgezogenen Vorschusses; Garde-Funktionen (Schutz) ohne Stufe. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     83,
+     "vorschussSperrstandPruefen wirft Sperrstand unbekannt unter lohn:audit_fix_1208 und lohn:sperre_failclosed; loeschSperre verbietet Löschen eines bereits abgezogenen Vorschusses; Garde-Funktionen (Schutz) ohne Stufe. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -601,17 +601,17 @@
    ]
   },
   "src/modules/lohn/abzugVerfuegbar.js": {
-   "lignes": 72,
+   "lignes": 73,
    "tranches": [
     [
      1,
      37,
-     "Kopfkommentar Lot K1: verfügbarer Brutto für einen Abzug; Schalter lohn:abzug_verfuegbar_altformat (L11) und lohn:abzug_verfuegbar_alles_1117 (Fuhrpark und maId), monatVon. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopfkommentar Lot K1: verfügbarer Brutto für einen Abzug; Schalter lohn:abzug_verfuegbar_altformat (L11) und lohn:abzug_verfuegbar_alles_1117 (Fuhrpark und maId), monatVon. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      38,
-     72,
-     "abzugVerfuegbar: Zeile der Person (Name, unter audit_fix_1208 maId), Brutto minus Vorschussabzüge (Altformat unter Schalter) und bestätigte Kraftstoff-/Fuhrpark-Abzüge des Monats, nie negativ; zeileUeberMaId; reine Rechnung als Obergrenze für die Abzugsgeste."
+     73,
+     "abzugVerfuegbar: Zeile der Person (Name, unter audit_fix_1208 maId), Brutto minus Vorschussabzüge (Altformat unter Schalter) und bestätigte Kraftstoff-/Fuhrpark-Abzüge des Monats, nie negativ; zeileUeberMaId; reine Rechnung als Obergrenze für die Abzugsgeste. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -98,6 +98,7 @@ const HAUS = {
     antrag_krank | Krankmeldung | absage | abwesenheiten
     krank_aus_durchfuehrung | Krank von der Baustelle gemeldet | absage | abwesenheiten
     krank_aus_durchfuehrung_zurueck | Krankmeldung zurückgenommen | auskunft | abwesenheiten
+    krank_tag_gearbeitet | Trotz Krankmeldung gearbeitet | person | antr
     au_eingegangen | AU-Bescheinigung eingegangen | person | abwesenheiten
     buero_pruefung | Bürostunden: bitte ansehen | person | todos
     buero_geprueft | Bürostunden geprüft | auskunft | todos

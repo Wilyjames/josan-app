@@ -20,14 +20,14 @@ const text = (e) => (e.antwort ? [e.antwort.kopf, ...(e.antwort.zeilen || []).ma
 
 describe("eine Frage ist kein Auftrag", () => {
   it("Fragewörter in sechs Sprachen", () => {
-    for (const t of ["Warum ist Max Muster nicht planbar?", "wer kann morgen übernehmen", "Wann kommt der Plan", "Wie viele Sipos trage ich ein", "Pourquoi Max n'est pas planifiable ?", "why is Max blocked", "Neden Max planlanamıyor?", "Dlaczego Max", "De ce nu", "Josan, warum ist Max gesperrt?", "Quand arrive le LN ?"]) expect(istFrageSatz(t), t).toBe(true);
+    for (const t of ["Warum ist Max Muster nicht planbar?", "wer kann morgen übernehmen", "Wann kommt der Plan", "Wie viele Sipos trage ich ein", "Pourquoi Max n'est pas planifiable ?", "why is Max blocked", "Neden Max planlanamıyor?", "Dlaczego Max", "De ce nu", "Wily, warum ist Max gesperrt?", "Quand arrive le LN ?"]) expect(istFrageSatz(t), t).toBe(true);
     for (const t of ["Plane Max Muster morgen ein", "Kannst du Max Muster morgen einplanen?", "Quand le LN est là, dis-le-moi", "Wann immer ein LN kommt, sag mir Bescheid", "Wenn der LN da ist, sag mir Bescheid", "Trage Max Muster ein", "Werkzeug ausgeben an Max Muster"]) expect(istFrageSatz(t), t).toBe(false);
   });
   it("die Ursache: dieser Satz wurde ein Auftrag ; Schlüssel aus : wie gestern", () => {
     const t = "Warum ist Max Muster nicht planbar?"; expect(auftragAusSatz(t, { woerter: { personen: ["Max Muster"], baustellen: [], kunden: [] }, jetzt: "2026-12-24T10:00:00Z" })).toBeTruthy();
     expect(nurFrage(t)).toBe(true); karte = PROD; expect(nurFrage(t)).toBe(false); karte = { ...PROD, "josan:zwilling_eins_1223": "an" }; expect(nurFrage(t)).toBe(true);
   });
-  it("der Schirm fragt nurFrage, bevor er einen Auftrag baut", () => { expect(fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8")).toContain("const befehl = befehlStatt || nurFrage(qs) ? befehlStatt : ("); });
+  it("der Schirm fragt nurFrage, bevor er einen Auftrag baut", () => { expect(fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8")).toContain("befehl = befehlStatt || nurFrage(qs) ? befehlStatt : "); });
 });
 
 describe("die wahre Ursache", () => {

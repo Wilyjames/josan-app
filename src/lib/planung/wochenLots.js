@@ -163,7 +163,7 @@ export function* ersatzLauf({ week = null, ctxFuer = null, gewichte = null, punk
 //  LOT F — DEUX VARIANTES CÔTE À CÔTE, ET « WAS WÄRE WENN ».
 // ------------------------------------------------------------
 /** Les chiffres d'un brouillon, pour le comparer à un autre. */
-function kennzahlen(week, v) {
+export function kennzahlen(week, v) {
   const f = fairness({ week, vorschlag: v });
   const namen = v.zeilen.filter((z) => z.vorschlag).map((z) => z.vorschlag);
   let minuten = 0, ungemessen = 0;

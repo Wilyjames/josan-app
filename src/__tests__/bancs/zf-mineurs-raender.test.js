@@ -1,5 +1,5 @@
 // ZF-m1 · bords (B.zf01, 07.11.2026 ; T41 · P1 P17). Données inventées.
-// Sous read_from["zeit:zf_mineurs"] ; AUS : la règle d'aujourd'hui (le nom seul). Les bords ZF-m2 (nachweis.js) ne sont pas de ce lot.
+// Sous read_from["zeit:zf_mineurs"] ; depuis le 24.12.2026 la règle vaut SANS clé (ordre du 24.12 : une demande d'un homonyme n'est plus refusée). Les bords ZF-m2 (nachweis.js) ne sont pas de ce lot.
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const schalter = new Set();
@@ -21,10 +21,11 @@ describe("ZF-m1 · la personne : maId d'abord, sinon le nom", () => {
   });
 });
 
-describe("ZF-m1 · AUS : la règle d'aujourd'hui, inchangée", () => {
+describe("ZF-m1 · clé éteinte : la même règle depuis le 24.12.2026", () => {
   beforeEach(() => { schalter.clear(); });
-  it("homonyme (autre maId, même nom) → conflit, comme aujourd'hui", () => {
-    expect(abwesenheitUeberschneidung(da, { typ: "urlaub", name: "Anna Muster", maId: "m-2", von: "2026-11-18" })).not.toBe(null);
+  it("homonyme (autre maId, même nom) → pas de conflit ; sans maId → conflit, comme hier", () => {
+    expect(abwesenheitUeberschneidung(da, { typ: "urlaub", name: "Anna Muster", maId: "m-2", von: "2026-11-18" })).toBe(null);
+    expect(abwesenheitUeberschneidung(da, { typ: "urlaub", name: "Anna Muster", von: "2026-11-18" })).not.toBe(null);
   });
   it("autre personne → pas de conflit", () => {
     expect(abwesenheitUeberschneidung(da, { typ: "urlaub", name: "Bert Beispiel", von: "2026-11-18" })).toBe(null);

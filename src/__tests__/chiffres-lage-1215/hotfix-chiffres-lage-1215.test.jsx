@@ -109,7 +109,7 @@ async function ziele(wert) {
 // LAGE KLAR (23.12, sans clé : défaut signalé par le Chef) : woche, vorwoche, naechste, leer relevées à nouveau, « nicht gemessen » y est devenu la valeur et sa raison ; les quatre autres inchangées.
 const GOLD_AUS = {
   woche: "dd3441bc921063505b11f730f4dfa33c", vorwoche: "a0e83fafd3bb07f5c70734f86b03d1ac", naechste: "7d2547bc438542aa3b6668261a0f42db", leer: "6a84871a37af8d69945391d7e4482ccd",
-  beobachter: "40e8480649b0206d41651be37131e027", beobachterDatum: "4bf961ebaf2c3aa81d5f430d8b851596", vorausblick: "af928cb52c9424d4f24f866c16bd0c88", ziele: "c704cdb9652bb993dcdf8176f8446675",
+  beobachter: "40e8480649b0206d41651be37131e027", beobachterDatum: "4bf961ebaf2c3aa81d5f430d8b851596", vorausblick: "af928cb52c9424d4f24f866c16bd0c88", ziele: "a8f8ef30f0cd38c87ba711732a928f88",   // A1 (24.12) : relevée, « hängen daran » au lieu de « frei », seul mot changé
 };
 const SZENEN = {
   woche: (w) => ansicht(w, "woche"), vorwoche: (w) => ansicht(w, "vorwoche"), naechste: (w) => ansicht(w, "naechste"),
@@ -212,8 +212,8 @@ describe("AN — les chiffres justes", () => {
   });
   it("L10 : les heures « frei » des Ziele disent qu'elles comptent aussi les Schichten passées", async () => {
     const t = text(await ziele("an"));
-    expect(t).toContain("89 Std. frei · auch vergangene Schichten");
-    expect(t).toContain("werden frei · auch vergangene Schichten");
+    expect(t).toContain("89 Std. hängen daran · auch vergangene Schichten");
+    expect(t).toContain("120 Std. hängen daran · auch vergangene Schichten");
     expect(text(await ziele(null))).not.toContain("auch vergangene Schichten");
   });
   it("L11 : Bilanz « Nachtrag nötig » : « Std. statt 22.500 Std. », jamais « h »", async () => {

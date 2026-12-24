@@ -186,6 +186,21 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
   }); if (res.abgelehntMitIst) Object.defineProperty(zeilen, "abgelehntMitIst", { value: res.abgelehntMitIst, enumerable: false }); return zeilen;   // 17.11 (M6) : für die Meldung « abgelehnt, aber Istzeit freigegeben »
 }
 
+/** MA-TELEFON 24.12 : « Abwesend und trotzdem Stunden » mène au mois, à la personne et aux jours en cause. Sans jour connu : l'écran seul, comme avant. */
+function abwesendZiel(z, tage) {
+  if (!tage.length) return { view: "abwesenheiten" };
+  const faelle = (z.schichten || []).filter((s) => s && +s.stunden > 0 && tage.includes(s.datum))
+    .map((s) => ({ name: String(z.name || "").trim(), tag: s.datum, von: s.von || "", bis: s.bis || "", stunden: s.stunden, baustelle: s.baustelle || "" }));
+  return { view: "abwesenheiten", monat: tage[0].slice(0, 7), name: String(z.name || "").trim(), faelle };
+}
+/** La cible d'un groupe : celle du premier point ; plusieurs personnes dans les Abwesenheiten : le mois et tous les jours en cause, sans choisir une personne. */
+function gruppenZiel(liste) {
+  const z = (liste.find((p) => p.ziel) || {}).ziel || null;
+  if (!z || z.view !== "abwesenheiten" || !z.monat) return z;
+  const alle = liste.map((p) => p.ziel).filter((x) => x && x.view === "abwesenheiten");
+  return { ...z, name: new Set(alle.map((x) => x.name)).size > 1 ? "" : z.name, faelle: alle.flatMap((x) => x.faelle || []) };
+}
+
 /** Ce qui doit EMPÊCHER de fermer un mois : les anomalies graves, plus les
  *  vacations payées zéro euro (`ohneSatz` — un nom planifié qui ne
  *  correspond à personne dans les Stammdaten). Le reste informe, celles-ci
@@ -198,7 +213,7 @@ export function lohnBlocker(res = {}, anomalien = []) {
       ...(res.rows || []).filter((r) => +r.ohneSatz > 0).map((r) => r.name)])] };
 }
 
-export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
+const schichtZahl = (n) => `${n} ${n === 1 ? "Schicht" : "Schichten"}`; export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
   const R = lohnPruefRegelnMitStandard(regeln);
   // `heute` est FOURNI, jamais deviné. Lire l'horloge ici rendrait tout ce
   // module dépendant du jour où on le fait tourner — et les bancs qui posent
@@ -248,7 +263,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       ? schichten.filter((s) => s && +s.stunden > 0 && s.datum && s.datum > heute) : [];
     if (zukunft.length)
       add(z, "zukunft_gezaehlt", "hoch",
-        `${zukunft.length} Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden`,
+        `${schichtZahl(zukunft.length)} ${zukunft.length === 1 ? "liegt" : "liegen"} noch in der Zukunft und ${zukunft.length === 1 ? "zählt" : "zählen"} bereits Stunden`,
         planZiel(zukunft[0]));
 
     // ① des heures SANS constat de Durchführung — RÉVEILLÉE le 10.08.
@@ -263,7 +278,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     const nullSchicht = schichten.filter((s) => s && s.von && s.bis && String(s.von).trim() === String(s.bis).trim());
     if (nullSchicht.length)
       add(z, "schicht_beginn_gleich_ende", "hoch",
-        `${nullSchicht.length} Schicht(en) mit Beginn = Ende (z. B. 07:00–07:00) zählen 0 h — Uhrzeit prüfen`,
+        `${schichtZahl(nullSchicht.length)} mit Beginn = Ende (z. B. 07:00–07:00) ${nullSchicht.length === 1 ? "zählt" : "zählen"} 0 h — Uhrzeit prüfen`,
         planZiel(nullSchicht[0]));
     // 07.11.2026 · lohn-mineurs S3 (C.rel-lohn) — DEUX SCHICHTEN QUI SE CHEVAUCHENT le même jour (06–12 + 10–16) : un
     //    homme ne travaille pas deux fois la même heure. La paie compte les deux saisies (heures, ÜZ du jour) comme elles
@@ -277,12 +292,12 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     for (const [t, l] of spannen) { const o = [...l].sort((x, y) => x.a - y.a); for (let i = 1; i < o.length; i++) if (o[i].a < o[i - 1].b && !(o[i].a === o[i - 1].a && o[i].b === o[i - 1].b)) { ueberschnitten.push({ t, s: o[i].s }); break; } }
     if (ueberschnitten.length && lohnMineurAn(LOHN_MINEURS.PRUEF_MINEURS))   // D1 (13.11) : sous lohn:pruefassistent_mineurs
       add(z, "schichten_ueberschneiden", "hoch",
-        `${ueberschnitten.map((x) => x.t).join(", ")}: Schichten überschneiden sich — dieselbe Stunde zweimal erfasst?`,
+        `${ueberschnitten.map((x) => berlinDatum(x.t)).join(", ")}: Schichten überschneiden sich — dieselbe Stunde zweimal erfasst?`,
         planZiel(ueberschnitten[0].s));
     const ohneDurch = schichten.filter((s) => s && +s.stunden > 0 && s.durchgefuehrt === false);
     if (ohneDurch.length)
       add(z, "stunden_ohne_durchfuehrung", "hoch",
-        `${ohneDurch.length} Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis`,
+        `${schichtZahl(ohneDurch.length)} mit Stunden, aber ohne Durchführungs-Nachweis`,
         // C'est l'Einsatzleitung qui constate : on ouvre SON écran, à la
         // semaine concernée — pas le plan, où il n'y a rien à corriger.
         wochenZiel("durchfuehrung", ohneDurch[0]));
@@ -291,7 +306,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     const ohneBest = schichten.filter((s) => s && +s.stunden > 0 && s.bestaetigt === false);
     if (ohneBest.length)
       add(z, "nicht_bestaetigt", "mittel",
-        `${ohneBest.length} Schicht(en) nicht bestätigt`,
+        `${schichtZahl(ohneBest.length)} nicht bestätigt`,
         wochenZiel("unbest", ohneBest[0]));
 
     // ③ deux fois le même jour — la même saisie répétée, ET la journée
@@ -313,11 +328,11 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       const sig = `${t}|${norm(s.baustelle)}|${R2(s.stunden)}|${(s && s.von) || ""}|${(s && s.bis) || ""}`;   // R3.3 : une Schicht COUPÉE (06-10, 14-18, même chantier) a deux plages — seule la même plage répétée est une double saisie
       gesehen.set(sig, (gesehen.get(sig) || 0) + 1);
       if (gesehen.get(sig) === 2) {
-        doppelteSaetze.push(`${t} (${R2d(s.stunden)} h)`);
+        doppelteSaetze.push(`${berlinDatum(t)} (${R2d(s.stunden)} h)`);
         if (!doppelteSchicht) doppelteSchicht = s;
       }
     }
-    for (const dz of z.doppelzeilen || []) { doppelteSaetze.push(`${dz.datum} (${dz.funktion || "zweite Zeile"}, nicht bezahlt)`); if (!doppelteSchicht) doppelteSchicht = dz; }   // C2 (17.11) : die nicht bezahlte Zweitzeile bleibt gemeldet
+    for (const dz of z.doppelzeilen || []) { doppelteSaetze.push(`${berlinDatum(dz.datum)} (${dz.funktion || "zweite Zeile"}, nicht bezahlt)`); if (!doppelteSchicht) doppelteSchicht = dz; }   // C2 (17.11) : die nicht bezahlte Zweitzeile bleibt gemeldet
     if (doppelteSaetze.length)
       add(z, "doppelte_stunden", "hoch",
         `identische Erfassung: ${doppelteSaetze.join(", ")} — Doppelerfassung?`,
@@ -325,7 +340,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     const zuLang = [...jeTag.entries()].filter(([, h]) => h > R.stundenTagMax);
     if (zuLang.length)
       add(z, "stunden_tag_hoch", "hoch",
-        zuLang.map(([t, h]) => `${t}: ${R2d(h)} h`).join(", ")
+        zuLang.map(([t, h]) => `${berlinDatum(t)}: ${R2d(h)} h`).join(", ")
         + ` — mehr als ${R.stundenTagMax} h an einem Tag`,
         planZiel(tagSchicht.get(zuLang[0][0])));
 
@@ -337,7 +352,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       const tage = (z.abwesendTage || []).filter(Boolean);
       add(z, "abwesend_mit_stunden", "hoch",
         "als abwesend geführt, aber Stunden erfasst" + (tage.length ? ` — ${tage.map((x) => berlinDatum(x)).join(", ")}` : ""),
-        krankTagAn() && (z.krankTage || []).length ? wochenZiel("durchfuehrung", tagSchicht.get(z.krankTage[0])) : { view: "abwesenheiten" });   // A6 1224 : la question « hat gearbeitet? » attend au constat, dans la semaine de ce jour (Z4)
+        krankTagAn() && (z.krankTage || []).length ? wochenZiel("durchfuehrung", tagSchicht.get(z.krankTage[0])) : abwesendZiel(z, tage));   // A6 1224 : la question « hat gearbeitet? » attend au constat, dans la semaine de ce jour (Z4)
     }
 
     // ④ bis (A6 1224) : krank gegangen, die Krankmeldung ist weg — der Rest der Schicht ist mit nichts bezahlt
@@ -580,7 +595,7 @@ export function pruefGruppen(punkte = [], nach = "ursache") {
       anzahl: anzahlVon(liste),
       personen: [...new Set(liste.map((p) => p.name).filter(Boolean))],
       verantwortlich,
-      ziel: (liste.find((p) => p.ziel) || {}).ziel || null,
+      ziel: gruppenZiel(liste),
       blockiert: liste.some((p) => blockiert(p.typ, p.schwere)),
       punkte: liste,
     };
@@ -627,15 +642,15 @@ export function abschlussAngabe(ab) {
 export function pruefGedaechtnis(monate = null) {
   if (!Array.isArray(monate)) return { gemessen: false, wiederholt: [] };
   const drei = monate.filter((m) => m && Array.isArray(m.anomalien)).slice(0, 3);
-  const je = new Map();
+  const je = new Map(), nummern = new Map(); for (const m of drei) for (const a of m.anomalien) if (a && a.maId) { const n = clean(a.name); nummern.set(n, (nummern.get(n) || new Set()).add(a.maId)); }   // MA-2 24.12 : zwei Personen mit gleichem Namen — einmal hier, einmal dort ist keine Wiederholung
   for (const m of drei) {
     const gesehen = new Set();
     for (const a of m.anomalien) {
       if (!a) continue;
-      const k = `${clean(a.name)}\u0000${a.typ}`;
+      const nr = a.maId && (nummern.get(clean(a.name)) || new Set()).size > 1 ? a.maId : "", k = `${clean(a.name)}\u0000${a.typ}\u0000${nr}`;
       if (gesehen.has(k)) continue;
       gesehen.add(k);
-      const e = je.get(k) || { name: clean(a.name), typ: a.typ, monate: [] };
+      const e = je.get(k) || { name: clean(a.name), typ: a.typ, ...(nr ? { maId: nr } : {}), monate: [] };
       e.monate.push(clean(m.monat));
       je.set(k, e);
     }

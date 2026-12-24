@@ -91,7 +91,7 @@ export const BEFEHL_NUR_ZEIGEN = "oeffnen";
 /** La réponse des manuels à poser À CÔTÉ d'un ordre, ou `null`. */
 export function handbuchNebenBefehl(befehl, q, e, sprache, kontext = null) {
   const auftrag = befehl && befehl.auftrag ? befehl.auftrag : null;
-  if (!auftrag || auftrag.id !== BEFEHL_NUR_ZEIGEN) return null;
+  if (!auftrag || auftrag.id !== BEFEHL_NUR_ZEIGEN || befehl.buero) return null;   // un geste du bureau montre déjà les faits : pas de manuel à côté (A4, 24.12.)
   return handbuchAntwort(q, e, sprache, kontext);
 }
 
@@ -114,7 +114,7 @@ export async function kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, 
   const id = `a${zaehler.current}`;
   const t = (x) => ttFor(sprache, x);
   const warten = { id, text: q, e: { erkannt: false }, denkt: true, zeit: (jetzt || new Date()).toISOString(),
-    f: { sprache, art: "antwort", gesten: [], saetze: [{ schluessel: "ki_denkt", werte: null, text: t("Josan denkt nach …"), quelle: "ki", quelleText: t("KI"), grenze: true }] } };
+    f: { sprache, art: "antwort", gesten: [], saetze: [{ schluessel: "ki_denkt", werte: null, text: t("Wily denkt nach …"), quelle: "ki", quelleText: t("KI"), grenze: true }] } };
   setErgebnis(null);
   setFaden((alt) => (gross ? [...alt, warten] : [warten]));
   setText(""); setReiter("gespraech");

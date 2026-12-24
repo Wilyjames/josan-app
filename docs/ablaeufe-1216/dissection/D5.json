@@ -255,8 +255,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/stundenKetteLaden.js:36",
-    "src/modules/zwillingRegler/stundenKetteLaden.js:41"
+    "src/modules/zwillingRegler/stundenKetteLaden.js:37",
+    "src/modules/zwillingRegler/stundenKetteLaden.js:42"
    ]
   },
   {
@@ -686,7 +686,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:49",
-    "src/modules/zwillingRegler/leitstand/laden.js:204"
+    "src/modules/zwillingRegler/leitstand/laden.js:207"
    ]
   },
   {
@@ -722,7 +722,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:51",
-    "src/modules/zwillingRegler/leitstand/laden.js:320"
+    "src/modules/zwillingRegler/leitstand/laden.js:323"
    ]
   },
   {
@@ -756,7 +756,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:61",
-    "src/modules/zwillingRegler/leitstand/laden.js:349"
+    "src/modules/zwillingRegler/leitstand/laden.js:352"
    ]
   },
   {
@@ -1091,7 +1091,7 @@
    "ecran": "LN-Postfach, bande du Zwilling (etape5/ZwillingModulBand.jsx → useBandHandeln)",
    "ausloeser": "ouverture d'écran (automatique, niveau d'autonomie de la ligne ≥ BAND_HANDELN_STUFE)",
    "profil": "lnb",
-   "recht": "src/modules/ln/postfachFile.js:357 (domaine dateien) ; src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "recht": "src/modules/ln/postfachFile.js:370 (domaine dateien) ; src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
    "peutAussi": [
     "master",
     "chefin",
@@ -1432,7 +1432,8 @@
    "wo": [
     "src/lib/ketten/repository.js:567",
     "src/lib/ketten/repository.js:805",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:280"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:280",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:243"
    ]
   },
   {
@@ -1463,7 +1464,9 @@
     "src/lib/ketten/eineHand.js:104",
     "src/lib/ketten/repository.js:914",
     "src/lib/ketten/repository.js:946",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:281"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:244"
    ]
   },
   {
@@ -1837,7 +1840,7 @@
    "ecran": "Diagnose (DiagnoseView.jsx « Backfill »)",
    "ausloeser": "clic",
    "profil": "master",
-   "recht": "src/lib/roles.js:203 (vue diagnose : Administrator) ; supabase/functions/backfill/index.ts:151",
+   "recht": "src/lib/roles.js:203 (vue diagnose : Administrator) ; supabase/functions/backfill/index.ts:209",
    "peutAussi": [],
    "folge": [
     "server.edge.backfill"
@@ -2981,7 +2984,7 @@
    "ecran": "Stammdaten › Konten, Diagnose (liste)",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "master",
-   "recht": "supabase/functions/admin-accounts/index.ts:409",
+   "recht": "supabase/functions/admin-accounts/index.ts:450",
    "peutAussi": [
     "chefin",
     "verwaltung"
@@ -3000,7 +3003,7 @@
    "ecran": "aucun appelant trouvé dans src/ (doute)",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "system",
-   "recht": "supabase/functions/assistent-ki/index.ts:160",
+   "recht": "supabase/functions/assistent-ki/index.ts:199",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3016,7 +3019,7 @@
    "ecran": "Diagnose (DiagnoseView.jsx)",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "master",
-   "recht": "supabase/functions/backfill/index.ts:151",
+   "recht": "supabase/functions/backfill/index.ts:209",
    "peutAussi": [
     "chefin"
    ],
@@ -3034,7 +3037,7 @@
    "ecran": "lib/kartenlink.js",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "system",
-   "recht": "supabase/functions/kartenlink/index.ts:70",
+   "recht": "supabase/functions/kartenlink/index.ts:108",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3050,7 +3053,7 @@
    "ecran": "data/backendFlag.js (réglages)",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "master",
-   "recht": "supabase/functions/konfig/index.ts:250",
+   "recht": "supabase/functions/konfig/index.ts:291",
    "peutAussi": [
     "chefin"
    ],
@@ -3103,7 +3106,7 @@
    "ecran": "projekte/lnVersand/lnVersandDaten.js + cron ln-mail",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "lnb",
-   "recht": "supabase/functions/ln-mail/index.ts:158",
+   "recht": "supabase/functions/ln-mail/index.ts:216",
    "peutAussi": [
     "master",
     "chefin"
@@ -3138,7 +3141,7 @@
    "ecran": "notifications/repository.js, notifyForm.js",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "chefin",
-   "recht": "supabase/functions/notify/index.ts:264",
+   "recht": "supabase/functions/notify/index.ts:303",
    "peutAussi": [
     "master",
     "teamleiter",
@@ -3518,7 +3521,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/netz-vorschlaege/index.ts:101",
+   "recht": "supabase/functions/netz-vorschlaege/index.ts:139",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4382,7 +4385,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:397",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4400,7 +4403,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:397",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4418,7 +4421,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:204",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:207",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4626,7 +4629,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Hauptprofil des Tagesberichts",
-   "recht": "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:34 (kein eigenes Recht im Code: Profil des Aufrufers)",
+   "recht": "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:35 (kein eigenes Recht im Code: Profil des Aufrufers)",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4634,7 +4637,7 @@
    "notiz": "D5bis, Lot 6",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:34"
+    "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:35"
    ]
   },
   {
@@ -4923,7 +4926,7 @@
    "ausloeser": "lecture",
    "profil": "fuhrpark",
    "profil_text": "Fuhrpark ohne nurLesen",
-   "recht": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26",
+   "recht": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:27",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4931,7 +4934,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32"
+    "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33"
    ]
   },
   {
@@ -5299,7 +5302,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ks-schaetz-waechter/index.ts:25",
+   "recht": "supabase/functions/ks-schaetz-waechter/index.ts:69",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5307,7 +5310,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ks-schaetz-waechter/index.ts:49"
+    "supabase/functions/ks-schaetz-waechter/index.ts:94"
    ]
   },
   {
@@ -5317,7 +5320,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "supabase/functions/admin-accounts/index.ts:410",
+   "recht": "supabase/functions/admin-accounts/index.ts:451",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5325,7 +5328,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "supabase/functions/admin-accounts/index.ts:792"
+    "supabase/functions/admin-accounts/index.ts:833"
    ]
   },
   {
@@ -5335,7 +5338,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "supabase/functions/backfill/index.ts:163",
+   "recht": "supabase/functions/backfill/index.ts:223",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5343,7 +5346,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "supabase/functions/backfill/index.ts:558"
+    "supabase/functions/backfill/index.ts:619"
    ]
   },
   {
@@ -5353,7 +5356,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "supabase/functions/konfig/index.ts:121",
+   "recht": "supabase/functions/konfig/index.ts:160",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5361,7 +5364,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "supabase/functions/konfig/index.ts:257"
+    "supabase/functions/konfig/index.ts:298"
    ]
   },
   {
@@ -5371,7 +5374,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/lexoffice-tankbeleg/index.ts:112",
+   "recht": "supabase/functions/lexoffice-tankbeleg/index.ts:214",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5379,7 +5382,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/lexoffice-tankbeleg/index.ts:249"
+    "supabase/functions/lexoffice-tankbeleg/index.ts:352"
    ]
   },
   {
@@ -5390,7 +5393,7 @@
    "ausloeser": "lecture",
    "profil": "kraftstoff",
    "profil_text": "kraftstoff.bearbeiten/sonder.vollzugriff (RPC kraftstoff_lexoffice_streng_auftrag)",
-   "recht": "supabase/functions/lexoffice-tankbeleg/index.ts:87",
+   "recht": "supabase/functions/lexoffice-tankbeleg/index.ts:188",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5398,7 +5401,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/lexoffice-tankbeleg/index.ts:92"
+    "supabase/functions/lexoffice-tankbeleg/index.ts:194"
    ]
   },
   {
@@ -5409,7 +5412,7 @@
    "ausloeser": "lecture",
    "profil": "system",
    "profil_text": "sonder.ln_mail_senden oder system",
-   "recht": "supabase/functions/ln-mail/index.ts:511",
+   "recht": "supabase/functions/ln-mail/index.ts:573",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5417,7 +5420,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:177"
+    "supabase/functions/ln-mail/index.ts:235"
    ]
   },
   {
@@ -5427,7 +5430,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:498",
+   "recht": "supabase/functions/ln-mail/index.ts:558",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5435,7 +5438,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:158"
+    "supabase/functions/ln-mail/index.ts:216"
    ]
   },
   {
@@ -5446,7 +5449,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "sonder.ln_mail_senden",
-   "recht": "supabase/functions/ln-mail/index.ts:511",
+   "recht": "supabase/functions/ln-mail/index.ts:573",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5454,7 +5457,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:537"
+    "supabase/functions/ln-mail/index.ts:599"
    ]
   },
   {
@@ -5465,7 +5468,7 @@
    "ausloeser": "lecture",
    "profil": "system",
    "profil_text": "system / sonder.ln_mail_senden",
-   "recht": "supabase/functions/ln-mail/index.ts:511",
+   "recht": "supabase/functions/ln-mail/index.ts:573",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5473,7 +5476,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:447"
+    "supabase/functions/ln-mail/index.ts:505"
    ]
   },
   {
@@ -5483,7 +5486,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/netz-vorschlaege/index.ts:46",
+   "recht": "supabase/functions/netz-vorschlaege/index.ts:84",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5491,7 +5494,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/netz-vorschlaege/index.ts:101"
+    "supabase/functions/netz-vorschlaege/index.ts:139"
    ]
   },
   {
@@ -5502,7 +5505,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "aktives Konto",
-   "recht": "supabase/functions/notify/index.ts:292",
+   "recht": "supabase/functions/notify/index.ts:331",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5510,7 +5513,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/notify/index.ts:548"
+    "supabase/functions/notify/index.ts:589"
    ]
   },
   {
@@ -5521,7 +5524,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "aktives Konto (eigene) / disposition mit Recht (alle)",
-   "recht": "supabase/functions/notify/index.ts:358",
+   "recht": "supabase/functions/notify/index.ts:399",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5529,7 +5532,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/notify/index.ts:355"
+    "supabase/functions/notify/index.ts:396"
    ]
   },
   {
@@ -5539,7 +5542,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/push-dispatch/index.ts:265",
+   "recht": "supabase/functions/push-dispatch/index.ts:303",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5547,7 +5550,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/push-dispatch/index.ts:432"
+    "supabase/functions/push-dispatch/index.ts:472"
    ]
   },
   {
@@ -5557,7 +5560,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:46",
+   "recht": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:90",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5565,7 +5568,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/tagesbericht-anhang-loeschen/index.ts:74"
+    "supabase/functions/tagesbericht-anhang-loeschen/index.ts:120"
    ]
   },
   {
@@ -7671,7 +7674,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:397",
    "peutAussi": [
     "master"
    ],
@@ -7681,7 +7684,7 @@
    "notiz": "D5bis, D5.leitstand.wocheSichernUndLernen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:311"
+    "src/modules/zwillingRegler/leitstand/laden.js:314"
    ]
   },
   {
@@ -7691,7 +7694,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:397",
    "peutAussi": [
     "master"
    ],
@@ -7701,7 +7704,7 @@
    "notiz": "D5bis, D5.leitstand.wocheSichernUndLernen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:339"
+    "src/modules/zwillingRegler/leitstand/laden.js:342"
    ]
   },
   {
@@ -7785,7 +7788,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:498",
+   "recht": "supabase/functions/ln-mail/index.ts:558",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -7793,7 +7796,7 @@
    "notiz": "D5bis, D5.ln.lnMailVersand",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:338"
+    "supabase/functions/ln-mail/index.ts:396"
    ]
   },
   {
@@ -7803,7 +7806,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:498",
+   "recht": "supabase/functions/ln-mail/index.ts:558",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -7811,7 +7814,7 @@
    "notiz": "D5bis, D5.ln.lnMailVersand",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:392"
+    "supabase/functions/ln-mail/index.ts:450"
    ]
   },
   {
@@ -9407,7 +9410,7 @@
      "beleg": "supabase/functions/tagesbericht-anhang-loeschen/kern.js:111",
      "schreibt": "storage tagesbericht-anhang (remove), tagesbericht_anhang_loeschauftraege (delete)",
      "auch": [],
-     "rechtZeile": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:46",
+     "rechtZeile": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:90",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -10385,7 +10388,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:315",
-     "liest": "supabase/functions/push-dispatch/index.ts:296",
+     "liest": "supabase/functions/push-dispatch/index.ts:336",
      "signal": "push_uhr_ticken → net.http_post an push-dispatch → push_faellige_beanspruchen (sichtbar_ab erreicht)"
     }
    ],
@@ -10980,7 +10983,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:308",
-     "liest": "supabase/functions/netz-vorschlaege/index.ts:58",
+     "liest": "supabase/functions/netz-vorschlaege/index.ts:96",
      "signal": "Fakt ereignis:fuhrpark:adac_faellig (Gruppe fuhrpark) → S100 startet fahrzeug (src/lib/zwilling/drahtVorschlaege.js:284)"
     }
    ],
@@ -11027,13 +11030,13 @@
      "geste": "fuhrpark.zuordnenPeriode",
      "profil": "fuhrpark",
      "profil_text": "Fuhrpark-Profil ohne nurLesen",
-     "ecran": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:147",
+     "ecran": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:148",
      "nr": 1,
      "titel_de": "Fahrzeugvorschlag übernehmen (Zuordnung für den Zeitraum)",
-     "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+     "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33",
      "schreibt": "Fahrzeugzuordnung (fp.zuordnenPeriode mit akteur, ggf. Grund)",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:27",
      "stufen": {
       "1": "Regler ohne Wirkung: die Geste ist fest ein Klick; keine Stufe wird gelesen, der Zwilling zeigt nur den Befund",
       "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Befund mit Knopf, kein Stufenregler",
@@ -11044,14 +11047,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+      "3": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26"
+      "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:27"
      },
      "schutz": null
     }
@@ -11599,7 +11602,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:229",
-     "liest": "supabase/functions/lexoffice-tankbeleg/index.ts:157",
+     "liest": "supabase/functions/lexoffice-tankbeleg/index.ts:260",
      "signal": "net.http_post {aktion: abgleichen} an Edge lexoffice-tankbeleg (Abgleich ohne POST)"
     }
    ],
@@ -14556,12 +14559,12 @@
     "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31"
    },
    "erkennung": {
-    "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:25",
+    "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:69",
     "fehlt_de": "pg_cron + HMAC (Etappe 6, nicht begonnen); planung=tables-Quelle nicht angeschlossen."
    },
    "signal": {
     "name": "ks_schaetz_glocken_fuehren",
-    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49"
+    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94"
    },
    "endSignal": {
     "name": "keins",
@@ -14574,12 +14577,12 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Glocken je Woche einmal schreiben",
-     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49",
+     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94",
      "schreibt": "RPC ks_schaetz_glocken_fuehren",
      "auch": [
       "kraftstoff"
      ],
-     "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:25",
+     "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:69",
      "stufen": {
       "1": "Glocke an Kraftstoff, wenn Schalter kraftstoff:alarm_server an.",
       "2": "Regler ohne Wirkung: keine Stufe gelesen.",
@@ -14588,7 +14591,7 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "supabase/functions/ks-schaetz-waechter/index.ts:49",
+      "1": "supabase/functions/ks-schaetz-waechter/index.ts:94",
       "2": null,
       "3": null,
       "4": null,
@@ -14607,7 +14610,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/ks-schaetz-waechter/index.ts:49",
+     "schreibt": "supabase/functions/ks-schaetz-waechter/index.ts:94",
      "liest": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:178",
      "signal": "RPC ks_schaetz_glocken_fuehren(p) mit lot/jeWoche"
     }
@@ -14636,19 +14639,19 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:222"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
    },
    "erkennung": {
-    "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:105",
+    "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:207",
     "fehlt_de": "Kein Zwilling-Signal bei Erfolg/Fehler: Ergebnis landet nur in kraftstoff_lexoffice_ergebnis; keine Glocke bei Klasse schluessel (401/403) in diesem Code."
    },
    "signal": {
     "name": "kraftstoff_lexoffice_holen (Warteschlange)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:222"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
    },
    "endSignal": {
     "name": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:249"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:352"
    },
    "schritte": [
     {
@@ -14662,7 +14665,7 @@
      "auch": [
       "Nutzer mit kraftstoff.bearbeiten/sonder.vollzugriff (Aktion pruefen, serverseitig über kraftstoff_lexoffice_streng_auftrag)"
      ],
-     "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:87",
+     "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:188",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -14680,7 +14683,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "global",
-      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:149"
+      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:252"
      },
      "schutz": "lexoffice_streng_schon_da"
     },
@@ -14693,7 +14696,7 @@
      "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:370",
      "schreibt": "Lexware POST /v1/vouchers + /files; RPC kraftstoff_lexoffice_ergebnis",
      "auch": [],
-     "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:112",
+     "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:214",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -15065,7 +15068,7 @@
     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:49"
    },
    "erkennung": {
-    "heute": "leitstandLesen ruft porten.vorwarnungMelden() bei jedem Lesen (q6An) src/modules/zwillingRegler/leitstand/laden.js:204",
+    "heute": "leitstandLesen ruft porten.vorwarnungMelden() bei jedem Lesen (q6An) src/modules/zwillingRegler/leitstand/laden.js:207",
     "fehlt_de": "Auslösung durch Zeit (Cron) statt durch Öffnen eines Leitstand-/Regelkreis-Schirms"
    },
    "signal": {
@@ -15083,13 +15086,13 @@
      "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:189",
      "nr": 1,
      "titel_de": "Server meldet Vorwarnungen",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:204",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:207",
      "schreibt": "RPC zwilling_vorwarnung_melden (Inhalt serverseitig, außerhalb des Lots)",
      "auch": [
       "master",
       "jedes Profil mit Leitstand-Lesung (ProfilZieleVoll)"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:204",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:207",
      "stufen": {
       "1": "Meldet Vorwarnung beim Öffnen",
       "2": "Regler ohne Wirkung: kein Vorschlag im Client",
@@ -15098,7 +15101,7 @@
       "5": "Regler ohne Wirkung"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/leitstand/laden.js:204",
+      "1": "src/modules/zwillingRegler/leitstand/laden.js:207",
       "2": null,
       "3": null,
       "4": null,
@@ -15107,7 +15110,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:204"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:207"
      },
      "schutz": null
     }
@@ -15136,10 +15139,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:397"
    },
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:394-319",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:397-322",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -15157,12 +15160,12 @@
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
      "nr": 1,
      "titel_de": "Abgeschlossene Vorwoche einmal in die Wochenhistorie schreiben",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:311",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:314",
      "schreibt": "RPC zwilling_kette_woche_schreiben (Tabelle zwilling_kette_woche)",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:397",
      "stufen": {
       "1": "Schreibt die Vorwoche still beim Öffnen; keine Meldung",
       "2": "Regler ohne Wirkung: kein Vorschlag, es wird sofort geschrieben",
@@ -15171,16 +15174,16 @@
       "5": "Regler ohne Wirkung: kein Lernen in diesem Schritt"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/leitstand/laden.js:320",
+      "1": "src/modules/zwillingRegler/leitstand/laden.js:323",
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/leitstand/laden.js:320",
+      "4": "src/modules/zwillingRegler/leitstand/laden.js:323",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:397"
      },
      "schutz": null
     },
@@ -15190,12 +15193,12 @@
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
      "nr": 2,
      "titel_de": "Prognose der Glieder 1–3 der nächsten Woche festhalten",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:339",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:342",
      "schreibt": "RPC zwilling_prognose_schreiben (zwilling_prognose_woche)",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:397",
      "stufen": {
       "1": "Schreibt still beim Öffnen",
       "2": "Regler ohne Wirkung: kein Vorschlag",
@@ -15204,16 +15207,16 @@
       "5": "Regler ohne Wirkung: Prognose wird nie mit dem gelernten Faktor korrigiert (prognoseKorrigiert ungenutzt)"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/leitstand/laden.js:349",
+      "1": "src/modules/zwillingRegler/leitstand/laden.js:352",
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/leitstand/laden.js:349",
+      "4": "src/modules/zwillingRegler/leitstand/laden.js:352",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:397"
      },
      "schutz": null
     },
@@ -15546,19 +15549,19 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-    "beleg": "supabase/functions/ln-mail/index.ts:521"
+    "beleg": "supabase/functions/ln-mail/index.ts:583"
    },
    "erkennung": {
-    "heute": "faellig() supabase/functions/ln-mail/index.ts:287 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:498)",
+    "heute": "faellig() supabase/functions/ln-mail/index.ts:345 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:558)",
     "fehlt_de": null
    },
    "signal": {
     "name": "aktion faellig",
-    "beleg": "supabase/functions/ln-mail/index.ts:521"
+    "beleg": "supabase/functions/ln-mail/index.ts:583"
    },
    "endSignal": {
     "name": "ln_mail_versand.status gesendet / ln_mail_eingang",
-    "beleg": "supabase/functions/ln-mail/index.ts:187"
+    "beleg": "supabase/functions/ln-mail/index.ts:245"
    },
    "schritte": [
     {
@@ -15567,12 +15570,12 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Offene freigegebene LN der Periode senden (Termin oder Nachtrag)",
-     "beleg": "supabase/functions/ln-mail/index.ts:348",
+     "beleg": "supabase/functions/ln-mail/index.ts:406",
      "schreibt": "RPC ln_mail_versand_beginnen, ln_mail_versand_ergebnis, ln_mail_verlauf_eintragen; Microsoft Graph sendMail",
      "auch": [
       "sonder.ln_mail_senden (aktion senden/erneut)"
      ],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:511",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:573",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -15584,13 +15587,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "supabase/functions/ln-mail/index.ts:349",
+      "4": "supabase/functions/ln-mail/index.ts:407",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/index.ts:518"
+      "beleg": "supabase/functions/ln-mail/index.ts:580"
      },
      "schutz": "ln_goldregel_freigabe"
     },
@@ -15600,10 +15603,10 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
-     "beleg": "supabase/functions/ln-mail/index.ts:338",
+     "beleg": "supabase/functions/ln-mail/index.ts:396",
      "schreibt": "RPC ln_mail_glocke (art nachholen), ln_mail_termin_markieren verpasst",
      "auch": [],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:498",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:558",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Schlägt das Nachholen vor (Glocke), sendet nicht selbst; Mensch löst « Jetzt senden » aus",
@@ -15613,7 +15616,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "supabase/functions/ln-mail/index.ts:339",
+      "2": "supabase/functions/ln-mail/index.ts:397",
       "3": null,
       "4": null,
       "5": null
@@ -15631,10 +15634,10 @@
      "ecran": null,
      "nr": 3,
      "titel_de": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
-     "beleg": "supabase/functions/ln-mail/index.ts:392",
+     "beleg": "supabase/functions/ln-mail/index.ts:450",
      "schreibt": "RPC ln_mail_glocke (art erinnerung)",
      "auch": [],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:498",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:558",
      "stufen": {
       "1": "Informiert das LN-Management per Glocke; kein automatischer Erneut-Versand",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -15643,7 +15646,7 @@
       "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
      },
      "ausfuehrung": {
-      "1": "supabase/functions/ln-mail/index.ts:393",
+      "1": "supabase/functions/ln-mail/index.ts:451",
       "2": null,
       "3": null,
       "4": null,
@@ -15662,12 +15665,12 @@
      "ecran": null,
      "nr": 4,
      "titel_de": "Rückläufe (PDF) aus den Absender-Postfächern lesen und Zuordnung vorschlagen",
-     "beleg": "supabase/functions/ln-mail/index.ts:403",
+     "beleg": "supabase/functions/ln-mail/index.ts:461",
      "schreibt": "RPC ln_mail_eingang_ablegen, ln_mail_eingang_seit",
      "auch": [
       "sonder.ln_mail_senden (aktion eingang)"
      ],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:511",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:573",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Legt ab und schlägt die LN-Zuordnung vor; Übernahme bleibt menschlich",
@@ -15677,7 +15680,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "supabase/functions/ln-mail/index.ts:447",
+      "2": "supabase/functions/ln-mail/index.ts:505",
       "3": null,
       "4": null,
       "5": null
@@ -15685,7 +15688,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/index.ts:518"
+      "beleg": "supabase/functions/ln-mail/index.ts:580"
      },
      "schutz": null
     },
@@ -15822,7 +15825,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/ln-mail/index.ts:447",
+     "schreibt": "supabase/functions/ln-mail/index.ts:505",
      "liest": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:150",
      "signal": "RPC ln_mail_eingang_ablegen → INSERT ln_mail_eingang → Trigger trg_ln_mail_eingang_signal_ins"
     }
@@ -16988,19 +16991,19 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "App ruft Edge notify mit an/titel/typ (oder Server schreibt notifications direkt); push-dispatch holt fällige Zeilen",
-    "beleg": "supabase/functions/notify/index.ts:278"
+    "beleg": "supabase/functions/notify/index.ts:317"
    },
    "erkennung": {
-    "heute": "notify behandeln supabase/functions/notify/index.ts:278; push-uhr Cron jede Minute supabase/migrations/20260925090100_push_kette_die_uhr.sql:37",
+    "heute": "notify behandeln supabase/functions/notify/index.ts:317; push-uhr Cron jede Minute supabase/migrations/20260925090100_push_kette_die_uhr.sql:37",
     "fehlt_de": null
    },
    "signal": {
     "name": "notifications (Zeile) -> push_faellige_beanspruchen",
-    "beleg": "supabase/functions/push-dispatch/index.ts:296"
+    "beleg": "supabase/functions/push-dispatch/index.ts:336"
    },
    "endSignal": {
     "name": "notifications.push_ergebnis",
-    "beleg": "supabase/functions/push-dispatch/index.ts:432"
+    "beleg": "supabase/functions/push-dispatch/index.ts:472"
    },
    "schritte": [
     {
@@ -17010,12 +17013,12 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Adresse auflösen, Rechte und Drossel prüfen, notifications upserten",
-     "beleg": "supabase/functions/notify/index.ts:548",
+     "beleg": "supabase/functions/notify/index.ts:589",
      "schreibt": "RPC notification_upsert_gruppe / notification_upsert(_geplant) -> notifications",
      "auch": [
       "disposition (ma:*, dispo:*, sichtbarAb)"
      ],
-     "rechtZeile": "supabase/functions/notify/index.ts:292",
+     "rechtZeile": "supabase/functions/notify/index.ts:331",
      "stufen": {
       "1": "Reine Zustellung der Meldung (Informieren)",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -17024,7 +17027,7 @@
       "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
      },
      "ausfuehrung": {
-      "1": "supabase/functions/notify/index.ts:548",
+      "1": "supabase/functions/notify/index.ts:589",
       "2": null,
       "3": null,
       "4": null,
@@ -17033,7 +17036,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/notify/index.ts:402"
+      "beleg": "supabase/functions/notify/index.ts:443"
      },
      "schutz": "notify_rundmitteilung_nur_dispo"
     },
@@ -17043,10 +17046,10 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Fällige Avise per Web-Push an Geräte senden, sammeln, Nicht-stören beachten",
-     "beleg": "supabase/functions/push-dispatch/index.ts:403",
+     "beleg": "supabase/functions/push-dispatch/index.ts:443",
      "schreibt": "RPC push_ergebnis_melden, push_abos_archivieren, push_subscriptions.abgelehnt_am, push_uhr_melden",
      "auch": [],
-     "rechtZeile": "supabase/functions/push-dispatch/index.ts:265",
+     "rechtZeile": "supabase/functions/push-dispatch/index.ts:303",
      "stufen": {
       "1": "Stellt zu (Informieren); bündelt ab 3 Avisen, hält außerhalb der Schicht zurück",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -17055,7 +17058,7 @@
       "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
      },
      "ausfuehrung": {
-      "1": "supabase/functions/push-dispatch/index.ts:403",
+      "1": "supabase/functions/push-dispatch/index.ts:443",
       "2": null,
       "3": null,
       "4": null,
@@ -17064,7 +17067,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/push-dispatch/index.ts:216"
+      "beleg": "supabase/functions/push-dispatch/index.ts:254"
      },
      "schutz": "push_nicht_stoeren"
     }
@@ -20545,7 +20548,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
      "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
      "signal": "Draht dieses Ablaufs → Netz-Vorschlag in tagesbericht_netz_vorschlaege → Motor (Start ab Stufe 2, Draht-Entscheidung Ja)"
     }
@@ -20624,7 +20627,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-     "liest": "src/modules/zwillingRegler/leitstand/laden.js:394",
+     "liest": "src/modules/zwillingRegler/leitstand/laden.js:397",
      "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     }
    ],
@@ -20697,7 +20700,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
      "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
      "signal": "Draht dieses Ablaufs → Netz-Vorschlag in tagesbericht_netz_vorschlaege → Motor (Start ab Stufe 2, Draht-Entscheidung Ja)"
     }
@@ -20802,7 +20805,7 @@
     "beleg": "src/lib/zwilling/netzLauf.js:187"
    },
    "erkennung": {
-    "heute": "netzLauf() src/lib/zwilling/netzLauf.js:228 (aufgerufen von supabase/functions/netz-vorschlaege/index.ts:101)",
+    "heute": "netzLauf() src/lib/zwilling/netzLauf.js:228 (aufgerufen von supabase/functions/netz-vorschlaege/index.ts:139)",
     "fehlt_de": null
    },
    "signal": {
@@ -20823,7 +20826,7 @@
      "beleg": "src/lib/zwilling/netzLauf.js:291",
      "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben (Tabelle der Netz-Vorschlaege, Edge)",
      "auch": [],
-     "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:101",
+     "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:139",
      "stufen": {
       "1": "Informieren: melden-Zeile fuer den Schritt, dessen Aufgabe das Signal traegt (Stufe VORSCHLAGEN gesetzt, nichts ausgefuehrt)",
       "2": "Vorschlagen: starten/beenden-Zeile mit stufe 1; die GF nimmt ueber den bestehenden Start an",
@@ -20851,10 +20854,10 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Vorschläge berechnen (netzLauf mit Draht-Katalog) und schreiben",
-     "beleg": "supabase/functions/netz-vorschlaege/index.ts:100",
+     "beleg": "supabase/functions/netz-vorschlaege/index.ts:138",
      "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben",
      "auch": [],
-     "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:46",
+     "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:84",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Schreibt Vorschläge; Ausführung erst durch die GF über den bestehenden Start (laut Kopf stufe ≤ 1, Stufenlogik im Kern netzLauf, nicht in diesem Lot gelesen)",
@@ -20864,7 +20867,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "supabase/functions/netz-vorschlaege/index.ts:101",
+      "2": "supabase/functions/netz-vorschlaege/index.ts:139",
       "3": null,
       "4": null,
       "5": null
@@ -20872,7 +20875,7 @@
      "regler": {
       "wo": "netzSteuerung",
       "ebene": "global",
-      "beleg": "supabase/functions/netz-vorschlaege/index.ts:100"
+      "beleg": "supabase/functions/netz-vorschlaege/index.ts:138"
      },
      "schutz": null
     }
@@ -20883,12 +20886,12 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
      "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
      "signal": "tagesbericht_netz_vorschlaege (stand offen, tun starten/melden) — der Motor liest jede offene Zeile"
     },
     {
-     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
      "liest": "src/modules/tagesbericht/netzVorschlaege.js:61",
      "signal": "tagesbericht_netz_vorschlaege → RPC tagesbericht_netz_vorschlaege_lesen → Karten im Netz-Cockpit (Bündelung nach Natur)"
     }
@@ -20995,7 +20998,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
      "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
      "signal": "Draht dieses Ablaufs → Netz-Vorschlag in tagesbericht_netz_vorschlaege → Motor (Start ab Stufe 2, Draht-Entscheidung Ja)"
     }
@@ -21071,7 +21074,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
      "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
      "signal": "Draht dieses Ablaufs → Netz-Vorschlag in tagesbericht_netz_vorschlaege → Motor (Start ab Stufe 2, Draht-Entscheidung Ja)"
     }
@@ -21151,7 +21154,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+     "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
      "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
      "signal": "Draht dieses Ablaufs → Netz-Vorschlag in tagesbericht_netz_vorschlaege → Motor (Start ab Stufe 2, Draht-Entscheidung Ja)"
     }
@@ -22453,7 +22456,7 @@
    "grund": "onglet à rouvrir, intention de simulation (préférence d'affichage)",
    "wo": [
     "src/modules/zwillingRegler/q6/simAbsicht.js:21",
-    "src/modules/zwillingRegler/q6/simAbsicht.js:29"
+    "src/modules/zwillingRegler/q6/simAbsicht.js:32"
    ]
   },
   {
@@ -22512,6 +22515,13 @@
    "grund": "hört, wenn die Seite wieder sichtbar wird (visibilitychange), und liest die Kosten neu ; schreibt nichts, nur der Name gleicht einer Porte",
    "wo": [
     "src/modules/planspiel1215/host/plan1222/wirtschaft/frisch.js:47"
+   ]
+  },
+  {
+   "titel": "Ab wie vielen Fällen? (SchwellenZahlen.jsx)",
+   "grund": "Ab wie vielen Fällen (Stufe 3, 4, 5) : RPC zwilling_schwelle_setzen, seul l'Administrator (serveur, 20261224003800) ; clé zwilling:schwellen_admin_1224 AUS ; encore sans Ablauf",
+   "wo": [
+    "src/modules/zwillingRegler/selbst/SchwellenZahlen.jsx:64"
    ]
   }
  ],
@@ -23252,26 +23262,26 @@
    "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.",
    "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31",
    "erkennung": {
-    "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:25",
+    "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:69",
     "fehlt_de": "pg_cron + HMAC (Etappe 6, nicht begonnen); planung=tables-Quelle nicht angeschlossen."
    },
    "signal": {
     "name": "ks_schaetz_glocken_fuehren",
-    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49"
+    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94"
    }
   },
   {
    "ablauf": "D5.kraftstoff.tankbelegLexoffice",
    "art": "db_schreiben",
    "text_de": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-   "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:222",
+   "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325",
    "erkennung": {
-    "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:105",
+    "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:207",
     "fehlt_de": "Kein Zwilling-Signal bei Erfolg/Fehler: Ergebnis landet nur in kraftstoff_lexoffice_ergebnis; keine Glocke bei Klasse schluessel (401/403) in diesem Code."
    },
    "signal": {
     "name": "kraftstoff_lexoffice_holen (Warteschlange)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:222"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
    }
   },
   {
@@ -23322,7 +23332,7 @@
    "text_de": "Eine Frist läuft heute oder morgen ab",
    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:49",
    "erkennung": {
-    "heute": "leitstandLesen ruft porten.vorwarnungMelden() bei jedem Lesen (q6An) src/modules/zwillingRegler/leitstand/laden.js:204",
+    "heute": "leitstandLesen ruft porten.vorwarnungMelden() bei jedem Lesen (q6An) src/modules/zwillingRegler/leitstand/laden.js:207",
     "fehlt_de": "Auslösung durch Zeit (Cron) statt durch Öffnen eines Leitstand-/Regelkreis-Schirms"
    },
    "signal": {
@@ -23334,9 +23344,9 @@
    "ablauf": "D5.leitstand.wocheSichernUndLernen",
    "art": "frist_cron",
    "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394",
+   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:397",
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:394-319",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:397-322",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -23390,14 +23400,14 @@
    "ablauf": "D5.ln.lnMailVersand",
    "art": "frist_cron",
    "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-   "beleg": "supabase/functions/ln-mail/index.ts:521",
+   "beleg": "supabase/functions/ln-mail/index.ts:583",
    "erkennung": {
-    "heute": "faellig() supabase/functions/ln-mail/index.ts:287 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:498)",
+    "heute": "faellig() supabase/functions/ln-mail/index.ts:345 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:558)",
     "fehlt_de": null
    },
    "signal": {
     "name": "aktion faellig",
-    "beleg": "supabase/functions/ln-mail/index.ts:521"
+    "beleg": "supabase/functions/ln-mail/index.ts:583"
    }
   },
   {
@@ -23558,14 +23568,14 @@
    "ablauf": "D5.notify.glockeZustellen",
    "art": "app_eingabe",
    "text_de": "App ruft Edge notify mit an/titel/typ (oder Server schreibt notifications direkt); push-dispatch holt fällige Zeilen",
-   "beleg": "supabase/functions/notify/index.ts:278",
+   "beleg": "supabase/functions/notify/index.ts:317",
    "erkennung": {
-    "heute": "notify behandeln supabase/functions/notify/index.ts:278; push-uhr Cron jede Minute supabase/migrations/20260925090100_push_kette_die_uhr.sql:37",
+    "heute": "notify behandeln supabase/functions/notify/index.ts:317; push-uhr Cron jede Minute supabase/migrations/20260925090100_push_kette_die_uhr.sql:37",
     "fehlt_de": null
    },
    "signal": {
     "name": "notifications (Zeile) -> push_faellige_beanspruchen",
-    "beleg": "supabase/functions/push-dispatch/index.ts:296"
+    "beleg": "supabase/functions/push-dispatch/index.ts:336"
    }
   },
   {
@@ -24162,7 +24172,7 @@
    "text_de": "Alle 15 min ruft der Cron die Edge-Funktion netz-vorschlaege; faellige Kalenderkadenzen ab erstem Werktag, neue Glocken, Dossier-Ende/-Schritt und D2-Gruppenfakten werden als Fakten gesammelt",
    "beleg": "src/lib/zwilling/netzLauf.js:187",
    "erkennung": {
-    "heute": "netzLauf() src/lib/zwilling/netzLauf.js:228 (aufgerufen von supabase/functions/netz-vorschlaege/index.ts:101)",
+    "heute": "netzLauf() src/lib/zwilling/netzLauf.js:228 (aufgerufen von supabase/functions/netz-vorschlaege/index.ts:139)",
     "fehlt_de": null
    },
    "signal": {
@@ -25168,7 +25178,7 @@
    "id": "Zwilling-Stufe in Server-Läufen",
    "art": "nie_gelesen",
    "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
-   "beleg": "supabase/functions/ln-mail/index.ts:518",
+   "beleg": "supabase/functions/ln-mail/index.ts:580",
    "anschluss_de": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden).",
    "lot": 10
   },
@@ -26218,7 +26228,7 @@
    "id": "lexoffice_streng_schon_da",
    "art": "garde_doppelt",
    "deckel": 3,
-   "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:668",
+   "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:674",
    "text_de": "Streng (beide Schalter an): vor jedem Senden Suche nach gleichem Betrag ±1 Tag, Doch senden ignoriert, Lexware nicht erreichbar -> 502 und Client verweigert.",
    "als_regler_de": "Als Grenze des Reglers: Stufe 4 nur mit aktiver Doppelprüfung (heute Schalter kraftstoff:lexoffice_streng_1208).",
    "lot": 10
@@ -26245,7 +26255,7 @@
    "id": "notify_rundmitteilung_nur_dispo",
    "art": "garde_recht",
    "deckel": 1,
-   "beleg": "supabase/functions/notify/index.ts:386",
+   "beleg": "supabase/functions/notify/index.ts:427",
    "text_de": "ma:* nur Disposition; Mitarbeiter nur an dispo/sich/Gesprächspartner; Dispo ohne Recht bei Schalter ein keine Rundmitteilung/kritisch an andere.",
    "als_regler_de": "Rechte-Grenze, kein Autonomieregler.",
    "lot": 10
@@ -26254,7 +26264,7 @@
    "id": "notify_drossel",
    "art": "garde_menge",
    "deckel": 1,
-   "beleg": "supabase/functions/notify/index.ts:303",
+   "beleg": "supabase/functions/notify/index.ts:344",
    "text_de": "Höchstens 300 Zeilen je Absender in 10 Minuten, Nicht-Dispo zusätzlich 200 Aufrufe/600 s.",
    "als_regler_de": "Zahl als Betriebsparameter einstellbar machen (Standard 300/200).",
    "lot": 10
@@ -26263,7 +26273,7 @@
    "id": "push_nicht_stoeren",
    "art": "garde_ruhe",
    "deckel": 1,
-   "beleg": "supabase/functions/push-dispatch/index.ts:216",
+   "beleg": "supabase/functions/push-dispatch/index.ts:254",
    "text_de": "Außerhalb der Schicht kein Push (Glocke bleibt), Ausnahmen Notfall, kritisch, eigene Schicht heute/morgen.",
    "als_regler_de": "Persönlicher Schalter existiert (MA); als Regler pro Profil belassen.",
    "lot": 10
@@ -26703,7 +26713,7 @@
    "lot": 5
   },
   {
-   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:218",
+   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:221",
    "text_de": "Vorschuss-Anträge für Profil lohn/chefin gelesen, Betrag entfernt (ohneBetrag)",
    "marke": "Lohn — D-LOHN",
    "lot": 5
@@ -26883,7 +26893,7 @@
    "lot": 8
   },
   {
-   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:104",
+   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:105",
    "text_de": "Liest state:monatsabschluss (auf Status reduziert) für die Kette der Stunde",
    "marke": "Lohn — D-LOHN",
    "lot": 8
@@ -26955,13 +26965,13 @@
    "lot": 9
   },
   {
-   "beleg": "supabase/functions/backfill/index.ts:785",
+   "beleg": "supabase/functions/backfill/index.ts:846",
    "text_de": "Backfill Phase 2b fügt ma_konto_bewegungen (Aufrechnung/Lohnabzug) ein, ausser bei edge_backfill_streng.",
    "marke": "Lohn — D-LOHN",
    "lot": 9
   },
   {
-   "beleg": "supabase/functions/admin-accounts/index.ts:296",
+   "beleg": "supabase/functions/admin-accounts/index.ts:335",
    "text_de": "Passwort von Lohn-Konten nur mit rechte.write (Schalter admin.passwort_nur_rechte).",
    "marke": "Lohn — D-LOHN",
    "lot": 9

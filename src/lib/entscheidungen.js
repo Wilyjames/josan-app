@@ -1310,6 +1310,9 @@ function roheFile(welt) {
   return out;
 }
 
+/** « Kritisch » passe toujours avant « Offen » (COORD, 24.12.2026), partout où la liste commune sert ; à l'intérieur de chacun, l'ordre d'urgence (`rang`) reste. */
+export const kritischZuerst = (a, b) => (b.schwere === "rot") - (a.schwere === "rot");
+
 /** Toute la file, tous profils confondus, triée par urgence réelle.
  *  `welt` est INERTE : aucune de ses sections n'a de valeur par défaut, et
  *  une section absente vaut « nicht gemessen », jamais zéro. */
@@ -1323,7 +1326,7 @@ export function entscheidungen(welt) {
   return roheFile(w)
     .filter((e) => !akteSchliesst(akten, e, jetzt))
     .map((e) => ({ ...e, rang: entscheidungRang(e, jetzt) }))
-    .sort((a, b) => (b.rang - a.rang)
+    .sort((a, b) => kritischZuerst(a, b) || (b.rang - a.rang)
       || (ENTSCHEIDUNG_SCHWERE.indexOf(a.schwere) - ENTSCHEIDUNG_SCHWERE.indexOf(b.schwere))
       || a.id.localeCompare(b.id));
 }
@@ -1756,7 +1759,7 @@ export const C2_REGELN = Object.freeze([
     ursache: "Für einen Einsatz mit Auto-Bedarf im Plan ist kein passendes Fahrzeug zugeordnet." }),
   c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"], auchSchalter: "business:rechnung_fehlt_alle_wochen_1213", pastilleSchalter: "business:rechnung_fehlt_alle_wochen_1213",   // Z1 N3 HAUT 6 : la clé N3 allume la règle (toutes les semaines à LN accepté) ET la compte au menu
     schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb", werKann: ["schreiben.ln", "schreiben.erloes_zuordnung"], werKannFuer: ["master", "chefin", "einsatzleiter", "lnb", "statistiker"],
-    text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder das Häkchen „RE“ (Rechnung).",
+    textJeStand: { register_leer: { text: "Rechnungsregister ist leer", ursache: "In der App ist keine einzige Rechnung gespeichert." } }, text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder das Häkchen „RE“ (Rechnung).",
     ursache: "Der Leistungsnachweis ist angenommen, aber die Baustelle hat weder Rechnungs-Nr. noch das Häkchen „RE“ (Rechnung). Gibt es die Rechnung in Lexoffice schon, trag ihre Nummer am Kasten ein." }),
 ]);
 /** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
@@ -1789,10 +1792,10 @@ export const N3_REGELN = Object.freeze([
   // Z1 N3 « reste Q2 » (13.12) · 6.V5 : clé n3:q2_reste_1213 ; source n3_traeger_ohne_recht (20261213660700), Administrator et GF seulement
   n3({ regel: "traeger_ohne_recht", schalter: "n3:q2_reste_1213", quellen: ["traegerOhneRecht"],
     schwere: "orange", ic: "🔑", impakt: "termin", schicht: "befund", ziel: "stamm", besitzer: "master",
-    text: "Träger ohne Recht für den Ablauf-Schritt", abschluss: "Das Konto hat das Recht des Schritts (Hauptprofil), oder die Zuordnung ist geändert.",
-    ursache: "Eine Person trägt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber ihr Konto (Hauptprofil) öffnet den Bildschirm dieses Schritts nicht. Kommt der Schritt zu ihr, bleibt er liegen.",
+    text: "Träger ohne Recht für den Ablauf-Schritt", abschluss: "Ein Profil des Kontos hat das Recht des Schritts, oder die Zuordnung ist geändert.",
+    ursache: "Eine Person trägt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber keines ihrer Profile öffnet den Bildschirm dieses Schritts. Kommt der Schritt zu ihr, bleibt er liegen.",
     textJeStand: { vertretung: { text: "Vertretung ohne Recht für den Ablauf-Schritt",
-      ursache: "Eine Person vertritt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber ihr Konto (Hauptprofil) öffnet den Bildschirm dieses Schritts nicht. Im Vertretungsfall bleibt der Schritt liegen." } } }),
+      ursache: "Eine Person vertritt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber keines ihrer Profile öffnet den Bildschirm dieses Schritts. Im Vertretungsfall bleibt der Schritt liegen." } } }),
 ]);
 import { fristWirkt, fristOrt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
 

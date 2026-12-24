@@ -75,7 +75,7 @@ describe("① clé AN : retour, date de réemploi, capacité par intervalle, sur
     ], offen: { satz: "1 Artikel liegt noch auf 1 Baustelle und ist dort ab heute nicht mehr eingeplant. Das Material-Team holt ihn zurück und trägt die Rückgabe ein.", zeilen: ["1 × ein Artikel auf Baustelle Ost"] } });
     // Nord 16.–17. (2), fin du séjour + 1 jour de contrôle/transport chevauche Süd le 18. (3) : 5 pièces pour 4
     expect(rk.kapazitaet).toEqual({ gelesen: true, zeilen: [
-      { name: "Funkgerät", kapazitaet: 4, spitze: 5, ueber: 1, text: "Funkgerät: höchstens 5 von 4 gleichzeitig gebunden (mit Kontrolle und Transport) · 1 zu viel" },
+      { name: "Funkgerät", kapazitaet: 4, spitze: 5, ueber: 1, text: "Funkgerät: 5 gleichzeitig gebraucht, 4 im Bestand – 1 fehlt (Kontrolle und Transport eingerechnet)" },
     ] });
     const j = JSON.stringify(rk);
     for (const id of ["F1", "F2", "F3", "P1", "A1", "A2", "e05"]) expect(j).not.toContain(`"${id}"`);
@@ -117,7 +117,7 @@ describe("① clé AN : retour, date de réemploi, capacité par intervalle, sur
     expect(html).toContain("<h3>Rückkehr und Kapazität</h3>");
     expect(html).toContain("<li>XX-1: wieder einsatzbereit ab 16.12.2026 (Reparatur erledigt, Zustand vor Fahrtantritt prüfen)</li>");
     expect(html).toContain("<li>2 × Funkgerät von Baustelle Nord: wieder verfügbar ab 19.12.2026 (nach Kontrolle und Transport)</li>");
-    expect(html).toContain("Funkgerät: höchstens 5 von 4 gleichzeitig gebunden (mit Kontrolle und Transport) · 1 zu viel");
+    expect(html).toContain("Funkgerät: 5 gleichzeitig gebraucht, 4 im Bestand – 1 fehlt (Kontrolle und Transport eingerechnet)");
     const block = html.slice(html.indexOf("<h3>Rückkehr und Kapazität</h3>"), html.indexOf("<h3>Kette der Stunde</h3>"));
     expect(block.length).toBeGreaterThan(100);
     expect(block).not.toMatch(/F1|F2|F3|P1|A1|A2|e05|\d{4}-\d{2}-\d{2}/);   // le bloc du lot : aucun id, aucune date ISO

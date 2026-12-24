@@ -14,7 +14,7 @@ export const MA_TELEFON_APP = Object.freeze([
   ["abNetz();abGeraet();abUeberholt();", ""],
   ['import AppInstallieren from "../modules/pwa/AppInstallieren.jsx"; ', ""],   // clé app:installieren_menue_1223, AUS
   ["<AppInstallieren/></nav>", "</nav>"],
-  ['{zeitraumZusatz(a)}{a.fileId?tt(" · 📎 AU"):""}', '{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}'],
+  ['{zeitraumZusatz(a)}{a.fileId?(a.typ==="krank"?tt(" · 📎 AU"):` · 📎 ${tt("Dokument")}`):""}', '{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}'],
   ['<WartetAufNetz schluessel="state:antraege" id={a.id}><span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span></WartetAufNetz>',
     '<span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span>'],
   ["psaq,anwesen,mutiereAnwesen,mappe:maMappe,", "psaq,anwesen,mappe:maMappe,"],   // MA-1 (23.12) : « Feierabend » sur Heute, la même porte que le Plan

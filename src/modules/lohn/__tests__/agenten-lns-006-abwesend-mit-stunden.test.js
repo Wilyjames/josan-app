@@ -86,7 +86,8 @@ describe("LNS-006 ① · Krank approuvé ET des heures LE MÊME JOUR", () => {
     expect(a.name).toBe("P-LNS006-NOWAK");
     expect(a.text).toContain("als abwesend geführt, aber Stunden erfasst");
     expect(a.text, "un constat qui ne dit pas son jour oblige à chercher").toContain("17.09.2026");
-    expect(a.ziel, "on atterrit là où la correction se fait").toEqual({ view: "abwesenheiten" });
+    expect(a.ziel, "on atterrit là où la correction se fait : ce mois, cette personne").toMatchObject({ view: "abwesenheiten", monat: "2026-09", name: "P-LNS006-NOWAK" });
+    expect(a.ziel.faelle.map((f) => f.tag), "et le jour en cause").toEqual(["2026-09-17"]);
     const bl = lohnBlocker(RES, anomalienVon(RES));
     expect(bl.anomalienHoch).toBeGreaterThan(0);
     expect(bl.namen).toContain("P-LNS006-NOWAK");

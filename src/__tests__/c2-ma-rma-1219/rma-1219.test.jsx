@@ -46,9 +46,9 @@ function alles() {
     const tage = wocheMoSo(DATA(mitId), SELBST.name, JETZT, SELBST.id);
     out[`wocheMoSo · ${mitId ? "mit" : "ohne"} maId`] = JSON.stringify(tage);
     out[`WocheKarte · ${mitId ? "mit" : "ohne"} maId`] = renderToStaticMarkup(h(WocheKarte, { tage, kw: "KW 51" }));
-    for (const f of FRAGEN) out[`Josan MA · ${mitId ? "mit" : "ohne"} maId · ${f}`] = lesbar(wissenStellen(f, MA, WELT(mitId)));
+    for (const f of FRAGEN) out[`Wily MA · ${mitId ? "mit" : "ohne"} maId · ${f}`] = lesbar(wissenStellen(f, MA, WELT(mitId)));
   }
-  for (const f of FRAGEN.slice(2)) out[`Josan chefin · ${f}`] = lesbar(wissenStellen(f, { drole: "chefin", person: { name: "Gabi Chef" } }, WELT(true)));
+  for (const f of FRAGEN.slice(2)) out[`Wily chefin · ${f}`] = lesbar(wissenStellen(f, { drole: "chefin", person: { name: "Gabi Chef" } }, WELT(true)));
   return out;
 }
 if (process.env.RMA_GOLD === "schreiben") { karte({}); fs.writeFileSync(GOLD, JSON.stringify(alles(), null, 1) + "\n"); }
@@ -56,7 +56,7 @@ if (process.env.RMA_GOLD === "schreiben") { karte({}); fs.writeFileSync(GOLD, JS
 describe("AUS : les sorties d'avant, à l'octet", () => {
   const gold = JSON.parse(fs.readFileSync(GOLD, "utf8"));
   for (const [name, k] of [["absentes", {}], ['"aus"', { "ma:sicht_nur_ich_1219": "aus", "fix:assistent_ma_abwesend_1219": "aus" }], ["seulement abwesend AN", { "fix:assistent_ma_abwesend_1219": "an" }]]) {
-    it(`clés ${name} : écran Heute et Josan = gold.json`, () => {
+    it(`clés ${name} : écran Heute et Wily = gold.json`, () => {
       karte(k); const ist = alles();
       if (name === "seulement abwesend AN") { for (const key of Object.keys(gold)) if (!/fehlt|krank/.test(key)) expect(ist[key], key).toBe(gold[key]); }
       else expect(ist).toEqual(gold);
@@ -84,7 +84,7 @@ describe("R-MA1 · ma:sicht_nur_ich_1219 AN : une semaine non attribuable dit «
     const tage = wocheMoSo(DATA(true), SELBST.name, JETZT, "");
     expect(renderToStaticMarkup(h(WocheKarte, { tage, kw: "KW 51" }))).toContain("nicht gelesen");
   });
-  it("Josan « Mit wem arbeite ich diese Woche? » : « nicht gelesen », jamais « keine Schicht »", () => {
+  it("Wily « Mit wem arbeite ich diese Woche? » : « nicht gelesen », jamais « keine Schicht »", () => {
     karte(AN);
     for (const f of FRAGEN.slice(0, 2)) {
       const t = lesbar(wissenStellen(f, MA, WELT(false)));

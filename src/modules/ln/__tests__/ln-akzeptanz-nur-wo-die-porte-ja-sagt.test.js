@@ -138,12 +138,12 @@ describe("UNIT · les états d'un rec qui SONT une acceptation", () => {
     // n'a rien à prüfen. Le bouton porte depuis le câblage un second verrou
     // (`nurLesen`, Klassisch en lecture seule), donc la chaîne `disabled` n'est
     // plus littérale ; on épingle la garde d'offre telle quelle, et on exige
-    // que les DEUX verrous restent sur ce bouton.
+    // que celui de la lecture seule reste sur ce bouton.
     expect(APP).toContain('{r.rec&&r.rec.st&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={');
     const ligne = APP.split("\n").find((l) =>
       l.includes('{r.rec&&r.rec.st&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button'));
     expect(ligne, "le bouton « ✓ geprüft » doit exister sur une seule ligne").toBeTruthy();
-    expect(ligne, "le verrou n°209 (ouvrir le Nachweis d'abord) ne part pas").toMatch(/disabled=\{[^}]*lnMustRead\(r\)/);
+    expect(ligne, "24.12.2026 : plus d'obligation d'ouvrir le Nachweis d'abord").not.toContain("lnMustRead");
     expect(ligne, "le verrou de la lecture seule (décision 15, E3) est là").toMatch(/disabled=\{[^}]*nurLesen/);
     expect(APP, "l'ancienne garde, qui laissait passer st vide, a disparu")
       .not.toContain('{r.rec&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button');

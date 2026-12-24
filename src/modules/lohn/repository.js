@@ -551,10 +551,10 @@ const _lohnRepositoryRoh = {
    *  Une seule autorité sur le fait (`klaerung.js#offeneFaelleImMonat`, lue par
    *  `offeneFaelleLesen`) ; ici on ne fait que la POSER. Sans mois, rien à
    *  juger : c'est `freigeben` qui exige le mois, pas cette lecture. AUDIT 15-H2 : avec `name`, seuls les cas de CET homme (et ceux sans personne) retiennent. */
-  async klaerungSperre({ monat, name = null } = {}) {
+  async klaerungSperre({ monat, name = null, mitarbeiterId = "" } = {}) {
     const m = clean(monat);
     if (!m) return null;
-    const offen = await offeneFaelleLesen(m, name);
+    const offen = await offeneFaelleLesen(m, name, mitarbeiterId);
     return offen.length ? lohnKlaerungSperrText(offen) : null;
   },
 
@@ -600,7 +600,7 @@ const _lohnRepositoryRoh = {
     // que l'argent ne parte : ce mois a-t-il encore un point contesté ? Elle
     // vient APRÈS les trois autres pour que les refus déjà mesurés gardent leur
     // phrase (le mois clos et le document périmé nomment toujours leur cause).
-    const ks = await _lohnRepositoryRoh.klaerungSperre({ monat, name });
+    const ks = await _lohnRepositoryRoh.klaerungSperre({ monat, name, mitarbeiterId });
     if (ks) throw new Error(ks);
     // 06.09.2026 — LA CINQUIÈME, et la dernière : cette ligne dit-elle un euro
     // vrai ? Elle vient APRÈS les quatre autres pour que les refus déjà mesurés

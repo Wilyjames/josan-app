@@ -11,6 +11,9 @@ import { stadtZeigen, stadtOeffnen } from './oeffnen.js'
 import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from '../../../lib/roles.js'
 import { BUERO_PROFILE } from '../../../lib/assistent/wissen/szenario.js'
 import { fallNehmen, fallZeigen } from './post.js'
+import { besterPlanVorSendenAn } from '../../einsatzsteuerung/besterPlan/schalter.js'   // part P (24.12.) : « Was ist der beste Plan für diese Woche? », même calcul que la carte avant « Plan senden »
+import { stadtSprechenAn } from '../stadtSprechen/schalter.js'
+import { lesenMit } from '../stadtSprechen/frage.js'
 
 // réponse, lecture et moteur : chargés à la première question pour le jumeau, jamais avant (clé éteinte : jamais)
 let TEILE = null
@@ -21,6 +24,8 @@ const buero = (kontext) => zwillingEinsAn() && !!kontext && BUERO_PROFILE.includ
 const planer = (kontext) => { try { return buero(kontext) && darfSchreiben('plan', kontext.drole, schreibRechteAktuell()) } catch { return false } }
 const hatAnsicht = (drole, v) => { try { return (ansichtenVon(drole) || []).includes(v) } catch { return true } }
 const heuteBerlin = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
+/** MIT DER STADT SPRECHEN (T1, zwilling:stadt_sprechen_1224) : « Zeig mir, was morgen gefährlich ist. » Clé éteinte : la lecture d'hier, exactement. */
+const lesen = lesenMit(frageLesen, stadtSprechenAn, () => heuteBerlin(Date.now()))
 export const WARTET = Object.freeze({ sprache: 'de', art: 'antwort', saetze: [{ text: 'Ich schaue in den Zwilling …', kopf: true }], gesten: [] })
 
 /** Au plus 5 s sans rien de vrai à montrer : Josan le dit, avec un doigt pour redemander. La réponse, si elle arrive encore, prend la place. */
@@ -35,9 +40,11 @@ const ENTSCHEIDEN = /^was (muss|soll|darf) ich( heute| jetzt| noch| alles)* ents
 
 /** null : la question d'hier, la réponse d'hier. Sinon { q, fall } ; q null : seulement le cas apporté par la page, dit après la réponse d'hier. */
 export function zwillingFragt(text, kontext) {
+  if (/^⇢(?:frei|sm)-/.test(String(text || ''))) { const fall = darf(kontext) ? fallZeigen() : null; return fall ? { q: null, fall } : null }   // S1 24.12 : la question libre a son lecteur, sans attendre la ville (5 s)
+  if (besterPlanVorSendenAn() && planer(kontext) && /\b(beste[rnm]?|bessere[rnm]?) (wochen)?plan\b/.test(flach(text))) return { q: { art: 'besterPlan', roh: String(text) }, fall: null }
   const wahl = buero(kontext) ? themaFrage(text) : null, thema = wahl && THEMEN[wahl].nurOhne && (!zwillingNeuAn() || hatAnsicht(kontext.drole, THEMEN[wahl].nurOhne)) ? null : wahl; if (thema && !(darf(kontext) && frageLesen(text)) && (zwillingNeuAn() || themaOhneLage(thema))) return { q: { art: 'thema', thema, tag: themaTag(text, heuteBerlin(Date.now())) }, fall: null }   // une sorte que la Lage de ce profil connaît ; une question à un nombre reste à la ville
   if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') || (buero(kontext) && ENTSCHEIDEN.test(flach(text))) ? { q: { art: 'liegt' }, fall: null } : q && (q.art === 'wenn' || q.nurOffen) && planer(kontext) ? { q, fall: null, ohneStadt: true } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
-  const g = frageLesen(text), q = g && g.art === 'wenn' ? { ...g, roh: String(text) } : g, fall = fallZeigen(); return q || fall ? { q, fall } : null
+  const g = lesen(text), q = g && g.art === 'wenn' ? { ...g, roh: String(text) } : g, fall = fallZeigen(); return q || fall ? { q, fall } : null
 }
 
 /** Absences, disponibilités et pièces arrivent après l'écran : on les attend un peu, plutôt que de dire « nicht gelesen » trop tôt. */
@@ -54,6 +61,7 @@ export async function zwillingAntwort(v, kontext, o = {}) {
   try { return await antwortHolen(v, kontext, { ...o, zeig: (f) => { da = true; clearTimeout(uhr); zeig(f) } }) } finally { da = true; clearTimeout(uhr) }
 }
 async function antwortHolen(v, kontext, { alt, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
+  if (v.q && v.q.art === 'besterPlan') { try { return await (await import('../../einsatzsteuerung/besterPlan/josan.js')).besterPlanAntwort({ text: v.q.roh, jetzt: jetzt() }) } catch { return alt() } }
   if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
   if (v.q && v.q.art === 'thema') { if (!zwillingNeuAn()) return themaOhneLage(v.q.thema) || alt(); try { const M1 = await import('./liegt.js'); const f = await M1.liegtAntwort(kontext.drole, { zeig: (g) => { if (!g.leer) zeig(g) }, form: M1.themaVon(v.q.thema, v.q.tag, kontext.drole) }); return f.leer ? alt() : f } catch { return alt() } }
   // qui remplace qui : la liste du Planungsassistent, sur la semaine que l'app a déjà lue
@@ -64,7 +72,7 @@ async function antwortHolen(v, kontext, { alt, plan = null, zeig = () => {}, les
   // rien de gardé : la ville se lit en 6 à 8 s. La liste que l'app a déjà se montre tout de suite ; la lecture la remplace, jamais l'inverse
   if (v.q && v.q.art === 'brennt' && !v.fall) sofort(kontext.drole).then((f) => { if (nr === 0) zeig(f) }, () => {})
   const bau = async (b) => {
-    const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await antwortAus(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()), liste }) : null
+    const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await (v.q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()), liste }) : null
     const f = await mitFall(stadt || mitWeg(alt(), v.q), v.fall, b, rechne); return stadt || v.fall ? mitStand(f, b) : f
   }
   try {
@@ -77,4 +85,5 @@ async function antwortHolen(v, kontext, { alt, plan = null, zeig = () => {}, les
 /** La personne touche le champ : la lecture part déjà, sa première question n'attend pas. Clé éteinte ou sans la ville : rien ne part. */
 export function zwillingWaermen(kontext) { if (darf(kontext)) teile().then((M) => M.lesung.holen(kontext.drole)).catch(() => {}) }
 /** Le geste « Im Planspiel öffnen ». Rend la forme de lib/assistent/geste.js. */
-export function zwillingOeffnen(geste, kontext) { return darf(kontext) && stadtOeffnen(geste.ziel) ? { ok: true, art: 'navigation', ziel: { view: 'mein_zwilling' } } : { ok: false, art: 'zwilling', refus: { code: 'stadt_zu', text: 'Der Digitale Zwilling lässt sich gerade nicht öffnen.' } } }
+export function zwillingOeffnen(geste, kontext) { if (geste && geste.ziel && geste.ziel.uebernehmen) { import('../../einsatzsteuerung/besterPlan/josan.js').then((M) => M.besterPlanGeste(geste.ziel.uebernehmen)).catch((e) => console.error(e)); return { ok: true, art: 'navigation', ziel: { view: 'mein_zwilling' } } }
+  return darf(kontext) && stadtOeffnen(geste.ziel) ? { ok: true, art: 'navigation', ziel: { view: 'mein_zwilling' } } : { ok: false, art: 'zwilling', refus: { code: 'stadt_zu', text: 'Der Digitale Zwilling lässt sich gerade nicht öffnen.' } } }

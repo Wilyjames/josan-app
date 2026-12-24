@@ -19,7 +19,7 @@
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 53
 import { ketteSchaetzen, istSchaetzung } from "../messung/schaetzung.js"; import { wirkungDatumAn, wocheMerken } from "../q6/wirkungDatum.js"; import { q6KorrelationAn, montagKanonisch } from "../q6/q6Korrelation.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { dayDate, isoDay } from "../../../lib/dates.js"; import { schichtBestaetigt } from "../../../lib/abwesendGedeckt1224.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
@@ -117,7 +117,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     const p = projektFuer(proj, e);
     const schluessel = p ? txt(p.titel) || txt(p.id) : (projektUnklar(proj, e) ? "nicht zugeordnet · " : "") + (txt(e.baustelle) || "—");   // V2 §5.4 : deux projets la réclament → à aucun
     const geplant = geplanteSchicht(e);
-    const bestaetigt = geplant && !e.unbestaetigt;
+    const bestaetigt = schichtBestaetigt(e, geplant);   // 24.12 : krank ou en congé accordé = pas « bestätigt »
     const durch = bestaetigt && e.durchgefuehrt === true;
     let nachgewiesen = false;
     if (bestaetigt && lnGelesen) {

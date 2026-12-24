@@ -215,9 +215,9 @@ const GEMESSEN_WORT = /\b(stunden\w*|arbeitszeit\w*|heures?|hours?|abweichung\w*
 const KRAFTSTOFF_WORT = /\b(kraftstoff\w*|tank|tanken|tank(?:beleg|anfrage|quittung|rechnung|karte|kosten|fullung)\w*|sprit\w*|diesel|benzin|carburant|fuel)\b/;
 const FREMD_WORT = /\b(lohn|lohne|lohnkosten|gehalt|gehalter|kosten|umsatz|umsatze|material|materialien|urlaub|urlaube|krankheit\w*|krankmeldung\w*|fahrzeug|fahrzeuge|unterkunft|unterkunfte)\b/;
 const NICHT_GEMESSEN = Object.freeze({
-  kraftstoff_anomalie: "Auffälligkeiten beim Kraftstoff misst Josan noch nicht — gemessen werden nur die Stunden im Plan und die Abweichungen.",
-  anomalie: "Auffälligkeiten dazu misst Josan noch nicht — gemessen werden nur die Stunden im Plan und die Abweichungen.",
-  vergleich: "Das kann Josan noch nicht vergleichen — verglichen werden nur die Stunden im Plan, die Abweichungen und die Leistungsnachweise.",
+  kraftstoff_anomalie: "Auffälligkeiten beim Kraftstoff misst Wily noch nicht — gemessen werden nur die Stunden im Plan und die Abweichungen.",
+  anomalie: "Auffälligkeiten dazu misst Wily noch nicht — gemessen werden nur die Stunden im Plan und die Abweichungen.",
+  vergleich: "Das kann Wily noch nicht vergleichen — verglichen werden nur die Stunden im Plan, die Abweichungen und die Leistungsnachweise.",
 });
 /** `null`, ou le refus « nicht_gemessen » d'un sujet hors mesure. */
 function fremdesThema(n, familie) {

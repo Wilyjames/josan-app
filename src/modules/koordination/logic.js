@@ -1923,7 +1923,7 @@ export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belege
   // cette ligne, le radar annonçait « alles im grünen Bereich » pendant
   // qu'une Schicht en cours était marquée en défaut.
   if ((problemSchichten || []).length)
-    push("rot", "🚧", `${problemSchichten.length} Schicht(en) auf Problem-Status — Ursache klären`, "plan",
+    push("rot", "🚧", `${problemSchichten.length} ${problemSchichten.length === 1 ? "Schicht" : "Schichten"} auf Problem-Status — Ursache klären`, "plan",
       eskalationsNamen(problemSchichten));
   // S74 — LE NACHWEIS QUI MANQUE, PAR CHANTIER. `lnFehlt` porte les
   // Baustellen dont un jour dû n'a pas de LN (`needsLn` de
@@ -1941,17 +1941,17 @@ export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belege
     push("rot", "✅", `${lnAbgelehnt2x.length} LN abgelehnt — Eskalation (Sakra nachfassen)`, "ln",
       eskalationsNamen(lnAbgelehnt2x));
   if (num(bestaetigungOffen) > 0)
-    push("orange", "🕒", `${bestaetigungOffen} Schicht(en) nicht bestätigt`, "unbest");
+    push("orange", "🕒", num(bestaetigungOffen) === 1 ? "1 Bestätigung offen" : `${bestaetigungOffen} Bestätigungen offen`, "unbest");
   if (num(kraftstoffOffen) > 0)
-    push("orange", "⛽", `${kraftstoffOffen} Kraftstoff-Anfrage(n) offen`, "fuel");
+    push("orange", "⛽", `${kraftstoffOffen} ${num(kraftstoffOffen) === 1 ? "Kraftstoff-Anfrage" : "Kraftstoff-Anfragen"} offen`, "fuel");
   if (num(belegeFehlen) > 0)
-    push("orange", "🧾", `${belegeFehlen} Tankbeleg(e) fehlen`, "fuel");
+    push("orange", "🧾", `${belegeFehlen} ${num(belegeFehlen) === 1 ? "Tankbeleg fehlt" : "Tankbelege fehlen"}`, "fuel");
   if (num(maNichtPlanbar) > 0)
     push("rot", "⛔",
       `Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert (${maNichtPlanbar})`,
       "dokumente");
   if (num(todosUeberfaellig) > 0)
-    push("rot", "⏰", `${todosUeberfaellig} Aufgabe(n) überfällig`, "todosall");
+    push("rot", "⏰", `${todosUeberfaellig} ${num(todosUeberfaellig) === 1 ? "Aufgabe" : "Aufgaben"} überfällig`, "todosall");
   const rang = { rot: 2, orange: 1 };
   return E.sort((a, b) => (rang[b.schwere] || 0) - (rang[a.schwere] || 0));
 }
@@ -2379,7 +2379,7 @@ export function fristPflichtFuerAuftrag(t) {
 //  AUS (défaut, carte vide) : `befundWiederkehrAn()` rend false. La porte `faktenGesehen` n'écrit
 //  aucun journal et ne pose aucune Aufgabe ; l'écran n'affiche pas la marque. L'app d'aujourd'hui,
 //  octet pour octet.
-//  EIN : le troisième jour DISTINCT dans la fenêtre, une Aufgabe « wichtig » naît pour le
+//  EIN : le deuxième jour DISTINCT (24.12 ; hier le troisième) dans la fenêtre, une Aufgabe « wichtig » naît pour le
 //  Teamleiter — puis le compteur de ce fait repart à zéro, sinon la condition resterait vraie des
 //  semaines et la tâche renaîtrait le lendemain de sa clôture.
 //
@@ -2394,7 +2394,7 @@ export function befundWiederkehrAn() { return schalterAn(BEFUND_WIEDERKEHR_SCHAL
 export const WIEDERKEHR_REF_TABELLE = "koordination_wiederkehr";
 /** Combien de fois, et dans quelle fenêtre — les deux nombres de l'entscheid, nommés UNE fois pour
  *  la porte, l'écran et le banc. Personne ne recopie le seuil. */
-export const WIEDERKEHR_MAL = 3;
+export const WIEDERKEHR_MAL = 2;   // 24.12.2026 (ordre du Chef, tranché par COORD) : « qui revient » = la deuxième fois, donc dès le deuxième jour distinct (hier : 3)
 export const WIEDERKEHR_TAGE = 28;   // quatre semaines
 
 /** Les jours (ISO) d'un fait qui tombent dans la fenêtre, dédoublés et triés. */
@@ -2403,7 +2403,7 @@ export function wiederkehrTage(tage, { jetzt = new Date(), fenster = WIEDERKEHR_
   return [...new Set((Array.isArray(tage) ? tage : []).map((t) => clean(t)).filter((t) => t && t >= ab))].sort();
 }
 
-/** K23.7 — ce fait est-il WIEDERKEHREND ? Trois jours DISTINCTS dans les quatre dernières semaines.
+/** K23.7 — ce fait est-il WIEDERKEHREND ? Deux jours DISTINCTS (24.12 ; hier trois) dans les quatre dernières semaines.
  *  Deux passages le même matin ne font pas deux occurrences. */
 export function istWiederkehrend(tage, opts = {}) {
   return wiederkehrTage(tage, opts).length >= (opts.mal || WIEDERKEHR_MAL);

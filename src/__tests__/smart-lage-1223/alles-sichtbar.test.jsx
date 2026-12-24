@@ -11,11 +11,16 @@ describe("rien de replié dans la Lage", () => {
     expect(ort.every((x) => x > 0)).toBe(true); expect([...ort].sort((x, y) => x - y)).toEqual(ort);
     expect(s).not.toContain("Alle Zahlen und Ansichten");   // plus de clic en trop
   });
+  it("« Wily denkt mit » (ce qui vient, les sept dimensions, les ordres, la mesure) se lit sans clic, tout en bas, jamais dans le bloc fermé", () => {
+    const s = lies("src/modules/smart/components/LageNeu.jsx"), denkt = s.indexOf('data-anker="lage.denkt"'), zu = s.indexOf("</Block>", s.indexOf('anker="lage.mehr"'));
+    expect(denkt).toBeGreaterThan(zu); expect(s).toContain("{zahlen || mehr ? <div");   // après le premier dessin
+    for (const x of ["<Horizonte liste", "<Dimensionen dimensionen", "<Auftraege auftraege", "{messung}"]) { expect(s.indexOf(x), x).toBeGreaterThan(denkt); expect(s.indexOf(x, s.indexOf(x) + 1), x).toBe(-1); }
+  });
   it("une Frist montre ses Ketten sans clic ; plusieurs réunies tiennent sur une ligne", () => { expect(lies("src/modules/ketten/components/ErneuerungVorschlaege.jsx")).toContain("<details open={g.fristen.length === 1}>"); });
-  it("l'ordre du 22.12. vaut aussi pour le bas de la page (lage.rest) : l'information tout en bas, « Mehr » en dernier, le travail du jour d'abord", () => {
+  it("l'ordre du 22.12. vaut aussi pour le bas de la page (lage.rest) : l'information tout en bas, « Mehr » en dernier, « Heute im Einsatz » et « Jetzt erledigen » après le Leitstand", () => {
     const rest = /lage\.rest/, css = neuUntenCss().split("\n"), info = css.find((z) => z.includes("v2.lage.voll"));
     expect(info).toMatch(rest); expect(info).toContain("{order:2}"); expect(css.find((z) => z.includes("start.mehr") && z.includes("order:3"))).toMatch(rest);
-    expect(css.some((z) => /^(\[data-anker="lage\.rest"\])+>\.sx-raster\{order:-2\}$/.test(z))).toBe(true);
+    expect(css.some((z) => />\.sx-raster\{order/.test(z))).toBe(false); const lage = lies("src/modules/smart/components/Lage.jsx"); expect(lage.indexOf("{obenSchon ? null : raster}")).toBeGreaterThan(lage.indexOf('<Leitstand teil="rest"'));
     for (const feuille of [ORDRE_CSS, ORDRE_MOBIL_CSS, DESKTOP_CSS]) expect(feuille).toMatch(rest);
   });
   it("« Heute zuerst » sans clic dans le bas de la page ; « Tagesplan öffnen » mène au Wochenplan", () => {

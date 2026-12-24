@@ -193,6 +193,9 @@ async function wochenNachLnSchirm(weeks, lnState, sGet, quellen = lnSchirmQuelle
   return wochenMitLnSchirm(weeks, lnState, stamm, Array.isArray(dokumente) ? dokumente : null);
 }
 
+/** 24.12 : krank ou en congé accordé = pas « bestätigt ». `abw` : la lecture lancée avec les autres (ketteAbwesend1224.js) ; tombée : les semaines telles quelles. */
+const abwesendVorab = (sGet) => import("../../abwesenheit/ketteAbwesend1224.js").then(async (m) => { const g = await m.abwesendeLesen(sGet); return (weeks) => m.wochenMitAbwesenden(weeks, g); }).catch(() => (weeks) => weeks);
+
 /**
  * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
@@ -222,8 +225,8 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
   merke("weeks", fruehe ? Promise.race([fruehe.weeks, welle[0]]) : welle[0]);   // les étapes 1 à 3 : les semaines proches suffisent, dès qu'elles sont là
   const lnTermin = () => (fruehe && fruehe.lnVersand) || (vorn ? (fruehe ? (fruehe.lnVersand = sicher(vorn.nehmen("lnVersand", lnVersandLesen))) : vorn.nehmen("lnVersand", lnVersandLesen)) : lnVersandLesen());
   if (fruehe) ketteZuerst({ welle, vorab, nah: Promise.race([fruehe.weeks, welle[0]]), lnVersand: q1KonzeptAn() ? lnTermin() : null, heute, sGet }).then((d) => { if (d) kette(d); }).catch(() => { /* la lecture entière suit */ });
-  const schirm = ketteLnSchirmAn() && (leitung || typeof bild === "function") ? lnSchirmQuellen(sGet) : null;   // Z1 24.12 : parties avec les autres, pas après elles
-  if (typeof bild === "function") bildZuerst({ welle, wahr: vorab ? vorab.wahr : null, f2b: vorab ? vorab.f2b : null, schirm, leitung, heute, sGet }).then(bild, () => bild(null));
+  const abw = abwesendVorab(sGet), schirm = ketteLnSchirmAn() && (leitung || typeof bild === "function") ? lnSchirmQuellen(sGet) : null;   // Z1 24.12 : parties avec les autres, pas après elles
+  if (typeof bild === "function") bildZuerst({ welle, wahr: vorab ? vorab.wahr : null, f2b: vorab ? vorab.f2b : null, schirm, abw, leitung, heute, sGet }).then(bild, () => bild(null));
   const [weeks, lnState, ist, lv, soll, hist, fr, koord, bef, antr, ersatz, vorausblick] = await Promise.all(welle);
   const wahr = vorab ? await vorab.wahr : wahrheitAn() ? await wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null;
   // Q1 #42 (zwilling:q1_konzept_1213) : qui est actif sans compte dans l'app (push_erreichbarkeit, plan.select) — les CLÉS seules
@@ -252,7 +255,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     } catch { lvMeldungen = null; }
   }
   const f2b = vorab && vorab.f2b ? await vorab.f2b : await f2bQuellenLesen(profil, { weeks: Array.isArray(weeks) ? weeks : null, lv, sGet }).catch(() => ({}));   // lot F2B
-  const wochenLn = Array.isArray(weeks) && lnState && typeof lnState === "object" && ketteLnSchirmAn() ? await wochenNachLnSchirm(weeks, lnState, sGet, schirm || undefined) : weeks;   // K2 23.12 (fix:kette_ln_schirm_1223, AUS : les semaines lues)
+  const wochenLn = (await abw)(Array.isArray(weeks) && lnState && typeof lnState === "object" && ketteLnSchirmAn() ? await wochenNachLnSchirm(weeks, lnState, sGet, schirm || undefined) : weeks);   // K2 23.12 (fix:kette_ln_schirm_1223, AUS : les semaines lues)
   return lesungFertig({
     weeks: Array.isArray(wochenLn) ? wochenLn : null,
     lnState: lnState && typeof lnState === "object" ? lnState : null,
@@ -286,10 +289,10 @@ const ohneKontoVon = (e) => (e && Array.isArray(e.ohne_konto) ? e.ohne_konto.map
  * Une source tombée, une semaine tombée, l'état de l'app pas encore là : null, et la lecture entière le dira avec sa raison.
  */
 async function ketteZuerst({ welle, vorab, nah, lnVersand, heute, sGet }) {
-  const schirm = ketteLnSchirmAn() ? lnSchirmQuellen(sGet) : null;   // parties avec les autres, pas après elles
+  const abw = abwesendVorab(sGet), schirm = ketteLnSchirmAn() ? lnSchirmQuellen(sGet) : null;   // parties avec les autres, pas après elles
   const [weeks, lnState, ist, lv, soll, hist, wahr, e, termin] = await Promise.all([nah, welle[1], welle[2], welle[3], welle[4], welle[5], vorab.wahr, vorab.e, lnVersand]);
   if (!Array.isArray(weeks) || !weeks.length || !lnState || typeof lnState !== "object" || !ist || !lv || !Array.isArray(lv.projekte) || !soll || soll.fehler || !hist || hist.fehler || !wahr) return null;
-  const wochenLn = schirm ? await wochenNachLnSchirm(weeks, lnState, sGet, schirm) : weeks;
+  const wochenLn = (await abw)(schirm ? await wochenNachLnSchirm(weeks, lnState, sGet, schirm) : weeks);
   const d = await lesungFertig({ weeks: wochenLn, lnState, istState: nurFreigabeStatus(ist), wahr, projekte: lv.projekte, lvMeldungen: null, soll, historie: hist, fristen: null,
     ...(q1KonzeptAn() ? { kontoFehltMa: ohneKontoVon(e), lnVersand: termin === undefined ? null : termin } : {}), quellen: {}, stand: new Date().toISOString() }, { mitIst: true, heute });
   return d.weltFehlt || d.gefallen || d.wochenGefallen || !Array.isArray(d.weeks) ? null : d;
@@ -299,10 +302,10 @@ async function ketteZuerst({ welle, vorab, nah, lnVersand, heute, sGet }) {
  * Z1 24.12 — ce que la PREMIÈRE image de la ville prend au Leitstand (planspielFassung/direkt/teile/quellen.js) : le plan, les LN, la Durchführung, et pour la Leitung les erreurs
  * de l'app. Relevé au banc : sans tout le reste, les maisons de cette image sont les mêmes, valeur par valeur. Une de ces sources tombée : null, et l'image attend la lecture entière.
  */
-async function bildZuerst({ welle, wahr, f2b, schirm, leitung, heute, sGet }) {
+async function bildZuerst({ welle, wahr, f2b, schirm, abw, leitung, heute, sGet }) {
   const [weeks, lnState, w, f] = await Promise.all([welle[0], welle[1], wahr, f2b]);
   if (!Array.isArray(weeks) || !weeks.length || !lnState || typeof lnState !== "object" || !w || !w.durch || (leitung && !(f && f.diagnose))) return null;
-  const wochenLn = schirm ? await wochenNachLnSchirm(weeks, lnState, sGet, schirm) : weeks;
+  const wochenLn = (await abw)(schirm ? await wochenNachLnSchirm(weeks, lnState, sGet, schirm) : weeks);
   const d = await lesungFertig({ weeks: wochenLn, lnState, istState: null, wahr: w, projekte: [], lvMeldungen: null, soll: null, historie: null, fristen: null, quellen: f || {}, stand: new Date().toISOString() }, { mitIst: false, heute });
   return d.weltFehlt || d.gefallen || d.wochenGefallen || !Array.isArray(d.weeks) ? null : d;
 }

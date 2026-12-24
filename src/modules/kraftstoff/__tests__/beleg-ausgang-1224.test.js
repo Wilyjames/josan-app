@@ -44,6 +44,26 @@ describe("tank:beleg_ausgang_1224", () => {
     welt.fotoVoll = true; expect(await A.belegLegen(paket())).toBe(false); welt.fotoVoll = false; welt.voll = true; expect(await A.belegLegen(paket())).toBe(false); expect([ort.size, bilder.size]).toEqual([0, 0]);
     welt.voll = false; welt.an = false; expect(await A.belegLegen(paket())).toBe(false); welt.an = true; welt.konto = null; expect(await A.belegLegen(paket())).toBe(false); expect(bilder.size).toBe(0);
   });
+  // MA-1 24.12 : la demande elle-même (Neue Anfrage, Notfall-Tankung)
+  const frage = (n = 1, mehr) => ({ schluessel: "anfrage-c" + n, art: "anfrage", maId: "m1", args: { maId: "m1", clientRequestId: "c" + n, betragVorschlag: 30, besonderheit: true, besonderheitGrund: "Werkstatt", dateiIds: [], ...mehr }, fotos: [], jetzt: n });
+  it("Anfrage ohne Foto: bleibt, steht oben in der Liste, geht nach dem Neustart einmal raus", async () => {
+    expect(await A.belegLegen(frage())).toBe(true); expect(bild()).toHaveLength(2); A._ausgangLager({ ...lagerBleibt() });
+    expect(bild()).toHaveLength(3); expect(bild()[0]).toMatchObject({ clientRequestId: "c1", status: "eingereicht", offlineWartend: true, imAusgang: true, betragVorschlag: 30 });
+    expect(A.ausgangMarkieren([{ id: "s", clientRequestId: "c1", status: "eingereicht" }], A.ausgangText())).toEqual([{ id: "s", clientRequestId: "c1", status: "eingereicht" }]);   // der Server hat sie schon: nur einmal
+    const weg = []; A.ausgangVerbinden(async (x) => { weg.push(x); }); await A.belegeNachholen(); await A.belegeNachholen(); expect(weg).toHaveLength(1); expect(weg[0]).toMatchObject({ art: "anfrage", maId: "m1", args: frage().args }); expect([ort.size, bilder.size]).toEqual([0, 0]);
+  });
+  it("Anfrage abgelehnt beim Senden: der Grund steht da; ein abgelehnter Beleg bleibt davon unberührt", async () => {
+    await A.belegLegen(paket()); await A.belegLegen(frage()); A.belegWartenLassen("beleg-f1"); A.belegWartenLassen("anfrage-c1"); A.ausgangVerbinden(async () => { throw new Error("Schicht findet nicht statt."); }); await A.belegeNachholen();
+    expect(bild()[0]).toMatchObject({ status: "abgelehnt", ablehnungsgrund: "Schicht findet nicht statt. Deine Anfrage ist nicht angekommen" }); expect(bild()[0].offlineWartend).toBeUndefined();
+    await A.belegLegen(frage(2)); expect(Object.keys(JSON.parse(ort.get(A.AUSGANG_KEY))).sort()).toEqual(["anfrage-c2", "beleg-f1"]);
+  });
+  it("eine Anfrage im Ausgang lässt sich nicht korrigieren oder zurückziehen: der Server kennt sie nicht", async () => {
+    const { offenFuerMa } = await import("../maNachtraeglich.js"), { korrigierbar } = await import("../anfrageKorrektur.js");
+    expect([offenFuerMa({ status: "eingereicht" }), korrigierbar({ status: "eingereicht" })]).toEqual([true, true]); expect([offenFuerMa({ status: "eingereicht", imAusgang: true }), korrigierbar({ status: "eingereicht", imAusgang: true })]).toEqual([false, false]);
+  });
+  it("Bestätigungen nicht gelesen: warten; gelesen: eine Antwort", () => {
+    const e = new Error("Erst bestätigen, dann Kraftstoff anfragen"); expect(A.belegSollWarten(e)).toBe(false); welt.tot.add("state:conf"); expect(A.belegSollWarten(e)).toBe(true);
+  });
   it("was wartet und was eine Antwort ist", () => {
     const w = (m, x) => A.belegSollWarten(Object.assign(new Error(m), x));
     expect([w("x", { status: 503 }), w("Monatsabschluss nicht gelesen", { monatUngelesen: true }), w("Failed to fetch")]).toEqual([true, true, true]);

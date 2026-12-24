@@ -23,7 +23,7 @@ import { tt } from "../../../i18n.js";
 import { wochenVorschlag, vorschlagLauf, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
 import { ersatzVorschlag, ersatzLauf, fehlendeAdressen, stundenText } from "../../../lib/planung/wochenLots.js";
-import PlanungsVergleich from "./PlanungsVergleich.jsx"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { planenSmartAn } from "../../planenSmart/schalter.js"; import { richterHolen } from "../../planenSmart/planung/laden.js"; import { BettZiel } from "../../planenSmart/planung/bettZiel.js"; import { useFreiUrteile } from "../../planenSmart/planung/useFreiUrteile.js"; import SatzAntwort, { SatzBeispiele } from "../../planenSmart/planung/SatzAntwort.jsx"; import { satzLesen as satzVerstehen, ART as SATZ_ART } from "../../planenSmart/planung/saetze.js"; import { MachbarKopf, ZuBestaetigen } from "../../planenSmart/planung/Machbar.jsx";   // S6-PLANEN (josan:zwilling_eins_1223, AUS : rien ne change)
+import PlanungsVergleich from "./PlanungsVergleich.jsx"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { planenSmartAn } from "../../planenSmart/schalter.js"; import { richterHolen } from "../../planenSmart/planung/laden.js"; import { BettZiel } from "../../planenSmart/planung/bettZiel.js"; import { useFreiUrteile } from "../../planenSmart/planung/useFreiUrteile.js"; import { HinweiseImPlan } from "../../planenSmart/planung/HinweiseImPlan.jsx"; import { LehrenDerWoche } from "../../planenSmart/planung/LehrenDerWoche.jsx"; import SatzAntwort, { SatzBeispiele } from "../../planenSmart/planung/SatzAntwort.jsx"; import { satzLesen as satzVerstehen, ART as SATZ_ART } from "../../planenSmart/planung/saetze.js"; import { MachbarKopf, ZuBestaetigen } from "../../planenSmart/planung/Machbar.jsx";   // S6-PLANEN (josan:zwilling_eins_1223, AUS : rien ne change)
 // 07.10.2026 · Wortlaut 379 : la liste « Zu tun » se range au lieu d'énumérer.
 import { zuTunGruppieren, funktionenText, ZU_TUN_FILTER } from "../../../lib/planung/zuTunGruppen.js";
 // Lot H (section 9) : « Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI ».
@@ -296,6 +296,7 @@ export default function PlanungsPanel({
   const satzLesen = (t = satz) => {
     const b = smart && week ? satzVerstehen(t, { week, stammdaten }) : null;
     if (b && b.art === SATZ_ART.FUELLEN) { setBefehl(null); setGelesen(null); return vorschlagen(b.kaesten ? { art: "baustelle", kaesten: b.kaesten, tage: b.tage, baustelle: b.baustelle } : b.tage ? { art: "tag", tage: b.tage, d: b.tage.length === 1 ? b.tage[0] : null } : { art: "woche" }); }
+    if (b && b.art === SATZ_ART.BEWERTBAR) { setBefehl(null); setGelesen(null); if (ein && typeof ein.reparaturen === "function") setRep({ tag: wochenTag, gruppen: reparaturenNachVerantwortung(ein.reparaturen()) }); setReiter("einstellungen"); setTimeout(() => document.querySelector('[data-anker="planung.verantwortung"]')?.scrollIntoView({ block: "center" }), 80); return setTiroir(true); }   // A1 SMART : la même liste que « Prüfen »
     if (b) { satzNr.current += 1; setGelesen(null); return setBefehl({ tag: wochenTag, nr: satzNr.current, b, satz: t }); }
     setBefehl(null); return setGelesen({ tag: wochenTag, r: planSatz(t, { week }) });
   };
@@ -411,7 +412,7 @@ export default function PlanungsPanel({
             onClick={() => satzLesen()}>{tt("Entwurf zeigen")}</button>
           {satzR && !satzR.erkannt
             ? <p className="pa2-leer pa2-satz-antwort" data-anker="planung.satz-antwort">{smart ? tt("Das habe ich nicht verstanden. Unten stehen Beispiele.") : tt("Das ist kein Planungssatz. Er beginnt mit „Plane“, dann Baustelle, Tag, Uhrzeit und Funktionen.")}</p> : null}
-          {befehlDa ? <SatzAntwort key={befehlDa.nr} befehl={befehlDa.b} satz={befehlDa.satz} week={week} ctxFuer={ctxFuer} gewichte={gewichte} stammdaten={stammdaten} matrix={matrix} vorschlag={r} strategie={ein ? ein.strategie : null}
+          {befehlDa ? <SatzAntwort key={befehlDa.nr} befehl={befehlDa.b} satz={befehlDa.satz} week={week} ctxFuer={ctxFuer} gewichte={gewichte} stammdaten={stammdaten} matrix={matrix} vorschlag={r} strategie={ein ? ein.strategie : null} istDaten={ein ? ein.istDaten : null}
             tagText={(d) => tagText(isoAus(week, d), sprache)} rechnen={rechnenSmart} onWahl={satzNeu} onUebernehmen={onUebernehmen} onKasten={onKastenAnlegen} onDuplizieren={onDuplizieren} onWocheKopieren={onWocheKopieren}
             onStrategie={ein ? ein.onStrategie : null} onAdressen={onAdressenErfassen} onFertig={() => { setBefehl(null); setSatz(""); }} /> : null}
           {smart ? <SatzBeispiele onWahl={satzNeu} /> : null}
@@ -452,7 +453,7 @@ export default function PlanungsPanel({
       </nav>
 
       {reiter === "zutun" ? (
-        <div className="pa2-liste" data-anker="planung.zutun">
+        <div className="pa2-liste" data-anker="planung.zutun">{smart ? <HinweiseImPlan week={week} punkte={liste.gemessen ? liste.punkte : FREI_LEER} onKastenOeffnen={onKastenOeffnen} /> : null}
           {!liste.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
             : !liste.punkte.length ? (sollLuecken.length ? null : <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>)
               : (() => {
@@ -473,10 +474,10 @@ export default function PlanungsPanel({
                   <span className="pa2-was">
                     <b>{p.baustelle || tt("ohne Titel")}</b>
                     {p.art === ZU_TUN.OFFEN
-                      ? <span> · {p.funktion} · {tt("Posten offen")}</span>
+                      ? (p.ohneFunktion ? <span> · {tt("Niemand eingeteilt")} · {tt("Funktion fehlt")}</span> : <span> · {p.funktion} · {tt("Posten offen")}</span>)
                       : <span> · {p.name}{p.funktion ? ` (${p.funktion})` : ""} · {p.grund}</span>}
                   </span>
-                  {p.art === ZU_TUN.OFFEN && kannVorschlagen ? (
+                  {p.art === ZU_TUN.OFFEN && kannVorschlagen && !p.ohneFunktion ? (
                     <button type="button" className="pa2-btn" data-anker="planung.schicht-vorschlagen"
                       onClick={() => vorschlagen({ art: "schicht", tage: [p.d], kaesten: [p.bi], d: p.d, baustelle: p.baustelle })}>{tt("Diese Schicht vorschlagen")}</button>
                   ) : null}
@@ -535,10 +536,10 @@ export default function PlanungsPanel({
                             <div key={"o" + z.bi} className="pa2-zeile pa2-gruppe" data-anker={"planung.zutun-" + ZU_TUN.OFFEN}>
                               <span className="pa2-was">
                                 <b>{z.baustelle || tt("ohne Titel")}</b>
-                                <span> · {z.anzahl} {tt("Posten offen")}</span>
+                                {z.ohneFunktion && z.ohneFunktion === z.anzahl ? <span data-anker="planung.funktion-fehlt"> · {tt("Niemand eingeteilt")} · {tt("Funktion fehlt")}</span> : <span> · {z.anzahl} {tt("Posten offen")}</span>}
                                 <span className="pa2-funktionen">{funktionenText(z.funktionen)}</span>
                               </span>
-                              {kannVorschlagen ? (
+                              {kannVorschlagen && !(z.ohneFunktion && z.ohneFunktion === z.anzahl) ? (   /* sans fonction, le brouillon ne peut proposer personne */
                                 <span className="pa2-akt">
                                   <button type="button" className="pa2-btn" data-anker="planung.schicht-vorschlagen"
                                     onClick={() => vorschlagen({ art: "schicht", tage: [t.d], kaesten: [z.bi], d: t.d, baustelle: z.baustelle })}>{tt("Diese Schicht vorschlagen")}</button>
@@ -549,7 +550,7 @@ export default function PlanungsPanel({
                               ) : null}
                               {onKastenOeffnen ? (
                                 <button type="button" className="pa2-btn" data-anker="planung.kasten-oeffnen"
-                                  onClick={() => onKastenOeffnen(z.bi)}>{tt("Öffnen")}</button>
+                                  onClick={() => onKastenOeffnen(z.bi)}>{z.ohneFunktion ? tt("Funktion eintragen") : tt("Öffnen")}</button>
                               ) : null}
                             </div>
                           ))) : null}
@@ -610,7 +611,7 @@ export default function PlanungsPanel({
                           onClick={() => uebernehmen({ ...v, art: ZU_TUN.OFFEN }, f.name)}>→ {v.baustelle || tt("ohne Titel")} · {v.funktion}</button>
                       ))}
                     </span>
-                  ) : f.laeuft ? <span className="pa2-leer">{tt("Josan prüft Fahrt, Bett und Fahrzeug …")}</span> : f.nicht && f.nicht.length ? <span className="pa2-leer">{f.nicht.map((x) => `${x.posten.baustelle || tt("ohne Titel")}: ${x.urteil.gruende[0].text}`).join(" · ")}</span> : <span className="pa2-leer">{f.offeneAmTag === 0 ? tt("An diesem Tag ist kein Posten offen.") : tt("An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu.")}</span>}{f.ungeprueft && f.vorschlaege.length ? <span className="pa2-leer">{tt("Fahrt, Bett und Fahrzeug nicht geprüft")}</span> : null}
+                  ) : f.laeuft ? <span className="pa2-leer">{tt("Wily prüft Fahrt, Bett und Fahrzeug …")}</span> : f.nicht && f.nicht.length ? <span className="pa2-leer">{f.nicht.map((x) => `${x.posten.baustelle || tt("ohne Titel")}: ${x.urteil.gruende[0].text}`).join(" · ")}</span> : <span className="pa2-leer">{f.offeneAmTag === 0 ? tt("An diesem Tag ist kein Posten offen.") : tt("An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu.")}</span>}{f.ungeprueft && f.vorschlaege.length ? <span className="pa2-leer">{tt("Fahrt, Bett und Fahrzeug nicht geprüft")}</span> : null}
                 </div>
               ))}
             </section>
@@ -618,6 +619,7 @@ export default function PlanungsPanel({
         </div>
       ) : null}
 
+      {smart && reiter === "zutun" ? <LehrenDerWoche week={week} /> : null}
       {reiter === "vorschlag" ? (
         <div className="pa2-liste" data-anker="planung.vorschlag">
           {/* §4.1 — « Tag vorschlagen » : le même brouillon, sur un seul jour.
@@ -634,7 +636,7 @@ export default function PlanungsPanel({
             </div>
           ) : null}
           {r && umfang ? <p className="pa2-hinweis" data-anker="planung.vorschlag-umfang">{tt("Vorschlag für")}: {umfangText(umfang)}</p> : null}
-          {!r ? <p className="pa2-stumm">{entwurf && entwurf.rechnet && entwurf.tag === wochenTag ? tt("Josan prüft Zeiten, Fahrzeug, Fahrt und Bett …") : entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : entwurf && entwurf.fehler && entwurf.tag === wochenTag ? tt("Der Vorschlag ließ sich nicht berechnen.") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
+          {!r ? <p className="pa2-stumm">{entwurf && entwurf.rechnet && entwurf.tag === wochenTag ? tt("Wily prüft Zeiten, Fahrzeug, Fahrt und Bett …") : entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : entwurf && entwurf.fehler && entwurf.tag === wochenTag ? tt("Der Vorschlag ließ sich nicht berechnen.") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
             : !r.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
               : !r.zeilen.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
                 : (<>
@@ -714,7 +716,7 @@ export default function PlanungsPanel({
       ) : null}
 
       {reiter === "vergleich" ? (
-        <PlanungsVergleich week={week} ctxFuer={ctxFuer} gewichte={gewichte} vorschlag={r} smart={smart} matrix={matrix}
+        <PlanungsVergleich week={week} ctxFuer={ctxFuer} gewichte={gewichte} vorschlag={r} smart={smart} matrix={matrix} stammdaten={stammdaten}
           tagText={(iso) => tagText(iso, sprache)} />
       ) : null}
 

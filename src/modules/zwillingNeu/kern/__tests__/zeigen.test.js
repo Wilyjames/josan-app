@@ -23,11 +23,11 @@ describe("la ligne de la carte sous les yeux", () => {
   it("les mots de la carte : lieu entier, ses parties, la personne ; rien sans lieu ; « zuerst: … bis … » sans ses mots", () => {
     expect(sucheVon({ wo: "Hof, XX-UE 107", person: "P-1" })).toEqual([["P-1", "Hof, XX-UE 107"], "Hof, XX-UE 107", "Hof", "XX-UE 107", "P-1"]);
     expect(sucheVon({ wo: "Probe Hof", person: "P-Nora", ziel: { view: "dokumente" } })).toEqual([["P-Nora", "Probe Hof"], "P-Nora"]); expect(sucheVon({ wo: "P-Nora", person: "P-Nora" })).toEqual(["P-Nora"]);   // un écran de personnes : la personne, jamais un autre du même lieu
-    expect(sucheVon({ wo: "zuerst: Aort, bis Do 24.12." })).toEqual(["Aort"]); expect(sucheVon({ wo: "Aort und 5 weitere Stellen" })).toEqual(["Aort"]); expect(sucheVon({ wo: null, person: null })).toEqual([]); expect(sucheVon(null)).toEqual([]);
+    expect(sucheVon({ wo: "zuerst: Aort, bis Do 24.12." })).toEqual(["Aort"]); for (const x of ["Aort und 5 weitere Baustellen", "Aort und 5 weitere", "Aort und 1 weiteres Fahrzeug"]) expect(sucheVon({ wo: x })).toEqual(["Aort"]); expect(sucheVon({ wo: null, person: null })).toEqual([]); expect(sucheVon(null)).toEqual([]);
     expect(sucheVon({ art: "aufgabe", was: "Einweisung vorbereiten", wo: null })).toEqual(["Einweisung vorbereiten"]);
     expect(sucheVon({ was: "Bus 5 Panne: gemeldet" })).toEqual(["Bus 5"]); expect(sucheVon({ was: "XX-UE 107: TÜV läuft ab" })).toEqual(["XX-UE 107"]);
   });
-  it("le mot dans la bande de Josan au bas de la page ne compte pas : la vraie ligne, sinon rien", async () => {
+  it("le mot dans la bande de Wily au bas de la page ne compte pas : la vraie ligne, sinon rien", async () => {
     const r = await p.evaluate(() => { const id = (e) => e && (e.id || e.tagName), band = '<section data-anker="josan-band"><button><span id="band">Projekt Zwei · Los 2</span></button></section>', mote = ["Projekt Zwei · Los 2", "Projekt Zwei"];
       oeffne(`<div id="echt">Projekt Zwei</div>${band}`); const a = id(zeileMit(document.body, mote)); oeffne(band); return [a, id(zeileMit(document.body, mote))]; });
     expect(r).toEqual(["echt", null]);

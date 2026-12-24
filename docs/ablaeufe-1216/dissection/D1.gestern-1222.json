@@ -616,7 +616,7 @@
      "cible": "dossierRepository.anlegen (state:dossiers)"
     }
    ],
-   "ecran": "Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Josan-Band, cloche)",
+   "ecran": "Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Wily-Band, cloche)",
    "bouton": null,
    "declencheur": "evenement:Dossier eines Fakts geöffnet",
    "suivants": [
@@ -954,7 +954,7 @@
   },
   {
    "id": "app.assistentPlanSchreiben",
-   "titre_de": "Josan-Assistent: Person auf Schicht einplanen",
+   "titre_de": "Wily: Person auf Schicht einplanen",
    "appels": [
     "src/legacy/App.jsx:5989",
     "src/legacy/App.jsx:5990",
@@ -989,7 +989,7 @@
     {
      "type": "verlauf",
      "ou": "src/lib/assistent/auftragLauf.js:256",
-     "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
+     "quoi": "schicht_zugewiesen, gezeichnet Wily + die Person, die zugestimmt hat",
      "devrait": false
     }
    ],
@@ -998,7 +998,7 @@
   },
   {
    "id": "app.assistentPlanZuruecknehmen",
-   "titre_de": "Josan-Assistent: Einplanung zurücknehmen",
+   "titre_de": "Wily: Einplanung zurücknehmen",
    "appels": [
     "src/legacy/App.jsx:5994",
     "src/legacy/App.jsx:5995",
@@ -1032,7 +1032,7 @@
   },
   {
    "id": "app.assistentMeldungSenden",
-   "titre_de": "Josan-Assistent: Meldung senden",
+   "titre_de": "Wily: Meldung senden",
    "appels": [
     "src/legacy/App.jsx:5977"
    ],
@@ -1146,7 +1146,7 @@
   },
   {
    "id": "app.josanTuerHandeln",
-   "titre_de": "Josan (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen",
+   "titre_de": "Wily (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen",
    "appels": [
     "src/legacy/App.jsx:6171",
     "src/legacy/App.jsx:6174",
@@ -1185,7 +1185,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:6174",
-     "quoi": "Glocke, nachdem Josan den Plan geschrieben hat",
+     "quoi": "Glocke, nachdem Wily den Plan geschrieben hat",
      "devrait": false
     }
    ],
@@ -1194,7 +1194,7 @@
   },
   {
    "id": "app.josanFragePlanTuer",
-   "titre_de": "Frage an Josan im Wochenplan — Josan benachrichtigt",
+   "titre_de": "Frage an Wily im Wochenplan — Wily benachrichtigt",
    "appels": [
     "src/legacy/App.jsx:11217"
    ],
@@ -1204,7 +1204,7 @@
      "cible": "notificationsRepository.sende"
     }
    ],
-   "ecran": "PlanEdit › DispoFalte « Frage an Josan » (AssistentFrageSpaet) — src/legacy/App.jsx:11214",
+   "ecran": "PlanEdit › DispoFalte « Frage an Wily » (AssistentFrageSpaet) — src/legacy/App.jsx:11214",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -3259,13 +3259,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1078",
+     "ou": "src/modules/bestaetigung/repository.js:1081",
      "quoi": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1060",
+     "ou": "src/modules/bestaetigung/repository.js:1063",
      "quoi": "abwesenheit_abgeglichen (System)",
      "devrait": false
     }
@@ -4449,7 +4449,7 @@
    "ecrit": [
     {
      "art": "kv",
-     "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:627)"
+     "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:628)"
     }
    ],
    "ecran": "KraftstoffView › Verlauf & Bericht (src/legacy/App.jsx:15291)",
@@ -5446,7 +5446,7 @@
     "app.rollenSpeichern"
    ],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; serveur supabase/functions/admin-accounts/index.ts:112 (kontoTor ; EINLADE_ROLLEN l.409)",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; serveur supabase/functions/admin-accounts/index.ts:151 (kontoTor ; EINLADE_ROLLEN l.409)",
    "peutAussi": [
     "master"
    ],
@@ -5459,7 +5459,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "supabase/functions/admin-accounts/index.ts:112",
+     "ou": "supabase/functions/admin-accounts/index.ts:151",
      "quoi": "trace côté serveur (verlauf_anhaengen, AUD-D01-G1-009)",
      "devrait": false
     }
@@ -5485,7 +5485,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:151",
    "peutAussi": [
     "master"
    ],
@@ -5517,7 +5517,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:151",
    "peutAussi": [
     "master"
    ],
@@ -5549,7 +5549,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:297 (passwortTor : chefin/lohn réservés à l'Administrator)",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:336 (passwortTor : chefin/lohn réservés à l'Administrator)",
    "peutAussi": [
     "master"
    ],
@@ -5581,7 +5581,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:151",
    "peutAussi": [
     "master"
    ],
@@ -7152,7 +7152,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:763",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -7349,7 +7349,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
    ],
    "ecrit": [
     {
@@ -7368,7 +7368,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -7381,8 +7381,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:344"
    ],
    "ecrit": [
     {
@@ -7511,11 +7511,11 @@
     }
    ],
    "ecran": "Wochenplan › Baustellenkasten (BaustelleEigentum src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:48, monté App.jsx:9908 → setKastenEigentum)",
-   "bouton": "Josan",
+   "bouton": "Wily",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; nurLesen=zu src/legacy/App.jsx:9908",
-   "doutes": "Boutons « Josan » / « Fremdfirma » / « unbekannt » (BaustelleEigentum.jsx:82) et champ Firma (:91).",
+   "doutes": "Boutons « Wily » / « Fremdfirma » / « unbekannt » (BaustelleEigentum.jsx:82) et champ Firma (:91).",
    "teil": "einsatz"
   },
   {
@@ -8301,8 +8301,8 @@
    "id": "befehle.fahrgemeinschaftAblehnen",
    "titre_de": "Fahrgemeinschafts-Vorschlag ablehnen",
    "appels": [
-    "src/lib/befehle.metier.js:360",
-    "src/lib/befehle.metier.js:370"
+    "src/lib/befehle.metier.js:362",
+    "src/lib/befehle.metier.js:372"
    ],
    "ecrit": [
     {
@@ -8314,7 +8314,7 @@
    "bouton": "Ablehnen (mit Grund)",
    "declencheur": "clic",
    "profil": "fahrgemeinschaft",
-   "droit": "src/lib/befehle.metier.js:363 rechte.fehler(\"fahrgemeinschaft\") → src/lib/roles.js:1311",
+   "droit": "src/lib/befehle.metier.js:365 rechte.fehler(\"fahrgemeinschaft\") → src/lib/roles.js:1311",
    "doutes": "Déclaration meldungen OHNE(« aucune ») contredite par le repository qui sonne (fahrgemeinschaft/repository.js:864).",
    "teil": "einsatz"
   },
@@ -8539,8 +8539,8 @@
    "id": "befehle.entscheidungUmsetzen",
    "titre_de": "Entscheidung im Zyklus bewegen",
    "appels": [
-    "src/lib/befehle.metier.js:331",
-    "src/lib/befehle.metier.js:344"
+    "src/lib/befehle.metier.js:333",
+    "src/lib/befehle.metier.js:346"
    ],
    "ecrit": [
     {
@@ -8552,7 +8552,7 @@
    "bouton": "Ablehnen",
    "declencheur": "clic",
    "profil": "teamleiter",
-   "droit": "src/lib/befehle.metier.js:334 rechte.fehler(\"entscheidung\") → src/lib/roles.js:1375 (entscheidung)",
+   "droit": "src/lib/befehle.metier.js:336 rechte.fehler(\"entscheidung\") → src/lib/roles.js:1375 (entscheidung)",
    "doutes": "src/diagnose/seiten-abdeckung.json:162 note « un droit sans écran atteignable » pour le Teamleiter : la vue entscheidungen est master/chefin (roles.js DISPO_ALLOW). Bouton : boîte « Ablehnen » / « Ablehnung aufheben », les autres statuts non relus.",
    "teil": "einsatz"
   },
@@ -13994,10 +13994,10 @@
    "id": "bestaetigung.abwesenheitAbgleichen",
    "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1055",
-    "src/modules/bestaetigung/repository.js:1057",
-    "src/modules/bestaetigung/repository.js:1065",
-    "src/modules/bestaetigung/repository.js:1073"
+    "src/modules/bestaetigung/repository.js:1058",
+    "src/modules/bestaetigung/repository.js:1060",
+    "src/modules/bestaetigung/repository.js:1068",
+    "src/modules/bestaetigung/repository.js:1076"
    ],
    "ecrit": [
     {
@@ -14025,7 +14025,7 @@
     "bestaetigung.schichtBeantworten"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/bestaetigung/repository.js:1097 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+   "droit": "src/modules/bestaetigung/repository.js:1100 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
    "peutAussi": [
     "master",
     "chefin"
@@ -14033,13 +14033,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1077",
+     "ou": "src/modules/bestaetigung/repository.js:1080",
      "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1059",
+     "ou": "src/modules/bestaetigung/repository.js:1062",
      "quoi": "abwesenheit_abgeglichen (akteur System)",
      "devrait": false
     }
@@ -15256,8 +15256,8 @@
    "id": "abwesenheit.krankAusDurchfuehrungZuruecknehmen",
    "titre_de": "System-Krankmeldung zurückziehen (Durchführung korrigiert)",
    "appels": [
-    "src/modules/abwesenheit/repository.js:289",
-    "src/modules/abwesenheit/repository.js:315",
+    "src/modules/abwesenheit/repository.js:290",
+    "src/modules/abwesenheit/repository.js:316",
     "src/modules/abwesenheit/ausDurchfuehrung.js:56"
    ],
    "ecrit": [
@@ -15303,7 +15303,7 @@
    "appels": [
     "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56",
     "src/modules/abwesenheit/repository.js:251",
-    "src/modules/abwesenheit/repository.js:315",
+    "src/modules/abwesenheit/repository.js:316",
     "src/modules/abwesenheit/repository.js:256",
     "src/modules/abwesenheit/rueckzugGlocke.js:53",
     "src/modules/abwesenheit/rueckzugGlocke.js:55"
@@ -15351,9 +15351,9 @@
    "titre_de": "Änderung eines genehmigten Urlaubs beantragen (verkürzen / stornieren)",
    "appels": [
     "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx:45",
-    "src/modules/abwesenheit/repository.js:427",
-    "src/modules/abwesenheit/repository.js:398",
-    "src/modules/abwesenheit/repository.js:428"
+    "src/modules/abwesenheit/repository.js:428",
+    "src/modules/abwesenheit/repository.js:399",
+    "src/modules/abwesenheit/repository.js:429"
    ],
    "ecrit": [
     {
@@ -15378,7 +15378,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abwesenheit/repository.js:428",
+     "ou": "src/modules/abwesenheit/repository.js:429",
      "quoi": "urlaub_aenderung_beantragt",
      "devrait": false
     },
@@ -15397,12 +15397,12 @@
    "titre_de": "Urlaubsänderung annehmen (Konto folgt)",
    "appels": [
     "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56",
-    "src/modules/abwesenheit/repository.js:470",
-    "src/modules/abwesenheit/repository.js:398",
-    "src/modules/abwesenheit/repository.js:473",
+    "src/modules/abwesenheit/repository.js:471",
+    "src/modules/abwesenheit/repository.js:399",
+    "src/modules/abwesenheit/repository.js:474",
     "src/modules/abwesenheit/wirkung.js:213",
     "src/modules/abwesenheit/wirkung.js:219",
-    "src/modules/abwesenheit/repository.js:475",
+    "src/modules/abwesenheit/repository.js:476",
     "src/modules/abwesenheit/wirkung.js:224"
    ],
    "ecrit": [
@@ -15436,7 +15436,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abwesenheit/repository.js:475",
+     "ou": "src/modules/abwesenheit/repository.js:476",
      "quoi": "urlaub_aenderung_angenommen",
      "devrait": false
     },
@@ -15460,9 +15460,9 @@
    "titre_de": "Urlaubsänderung ablehnen (mit Grund)",
    "appels": [
     "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56",
-    "src/modules/abwesenheit/repository.js:470",
-    "src/modules/abwesenheit/repository.js:398",
-    "src/modules/abwesenheit/repository.js:475"
+    "src/modules/abwesenheit/repository.js:471",
+    "src/modules/abwesenheit/repository.js:399",
+    "src/modules/abwesenheit/repository.js:476"
    ],
    "ecrit": [
     {
@@ -15487,7 +15487,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abwesenheit/repository.js:475",
+     "ou": "src/modules/abwesenheit/repository.js:476",
      "quoi": "urlaub_aenderung_abgelehnt",
      "devrait": false
     },
@@ -17177,11 +17177,11 @@
    "id": "maB3.tankNotfallEinreichen",
    "titre_de": "Notfall-Tankung (ohne Anfrage) melden",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:169",
-    "src/modules/maB3/TankNachtraeglich.jsx:170",
+    "src/modules/maB3/TankNachtraeglich.jsx:176",
+    "src/modules/maB3/TankNachtraeglich.jsx:177",
     "src/modules/kraftstoff/maNachtraeglich.js:87",
-    "src/modules/maB3/TankNachtraeglich.jsx:52",
-    "src/modules/maB3/TankNachtraeglich.jsx:53"
+    "src/modules/maB3/TankNachtraeglich.jsx:54",
+    "src/modules/maB3/TankNachtraeglich.jsx:55"
    ],
    "ecrit": [
     {
@@ -17193,7 +17193,7 @@
      "cible": "kraftstoffRepository.einreichen (state:fuelreq, nachtraeglich)"
     }
    ],
-   "ecran": "Tank · Feuille « Notfall-Tankung » (TankBlattNotfall) — src/modules/maB3/TankNachtraeglich.jsx:144",
+   "ecran": "Tank · Feuille « Notfall-Tankung » (TankBlattNotfall) — src/modules/maB3/TankNachtraeglich.jsx:151",
    "bouton": "Senden",
    "declencheur": "clic",
    "suivants": [
@@ -17217,8 +17217,8 @@
    "id": "maB3.tankAnfrageKorrigieren",
    "titre_de": "Anfrage-Betrag korrigieren",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:115",
-    "src/modules/kraftstoff/maNachtraeglich.js:130"
+    "src/modules/maB3/TankNachtraeglich.jsx:122",
+    "src/modules/kraftstoff/maNachtraeglich.js:132"
    ],
    "ecrit": [
     {
@@ -17226,7 +17226,7 @@
      "cible": "maNachtraeglichRepository.anfrageKorrigieren (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:107",
    "bouton": "Korrigieren",
    "declencheur": "clic",
    "suivants": [
@@ -17238,7 +17238,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/kraftstoff/maNachtraeglich.js:134",
+     "ou": "src/modules/kraftstoff/maNachtraeglich.js:136",
      "quoi": "kraftstoff_anfrage → dispo:kraftstoff (korrigiert)",
      "devrait": false
     }
@@ -17250,8 +17250,8 @@
    "id": "maB3.tankAnfrageZurueckziehen",
    "titre_de": "Kraftstoff-Anfrage zurückziehen",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:122",
-    "src/modules/kraftstoff/maNachtraeglich.js:147"
+    "src/modules/maB3/TankNachtraeglich.jsx:129",
+    "src/modules/kraftstoff/maNachtraeglich.js:149"
    ],
    "ecrit": [
     {
@@ -17259,7 +17259,7 @@
      "cible": "maNachtraeglichRepository.anfrageZurueckziehen (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:107",
    "bouton": "Zurückziehen",
    "declencheur": "clic",
    "suivants": [],
@@ -17269,7 +17269,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/kraftstoff/maNachtraeglich.js:150",
+     "ou": "src/modules/kraftstoff/maNachtraeglich.js:152",
      "quoi": "kraftstoff_anfrage → dispo:kraftstoff (zurückgezogen)",
      "devrait": false
     }
@@ -17281,8 +17281,8 @@
    "id": "maB3.tankBelegVerlorenMelden",
    "titre_de": "Tankbeleg als verloren melden",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:128",
-    "src/modules/kraftstoff/maNachtraeglich.js:166"
+    "src/modules/maB3/TankNachtraeglich.jsx:135",
+    "src/modules/kraftstoff/maNachtraeglich.js:168"
    ],
    "ecrit": [
     {
@@ -17290,7 +17290,7 @@
      "cible": "maNachtraeglichRepository.belegVerlustMelden (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:107",
    "bouton": "Beleg verloren",
    "declencheur": "clic",
    "suivants": [
@@ -17302,13 +17302,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/kraftstoff/maNachtraeglich.js:169",
+     "ou": "src/modules/kraftstoff/maNachtraeglich.js:171",
      "quoi": "tankbeleg_verloren_gemeldet → dispo:kraftstoff",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/kraftstoff/maNachtraeglich.js:167",
+     "ou": "src/modules/kraftstoff/maNachtraeglich.js:169",
      "quoi": "belegverlust_gemeldet",
      "devrait": false
     }
@@ -19003,7 +19003,7 @@
   },
   {
    "id": "D1.app.assistentPlan",
-   "titre_de": "Einplanung über den Josan-Assistenten",
+   "titre_de": "Einplanung über Wily",
    "schritte": [
     {
      "geste": "app.assistentPlanSchreiben",
@@ -19023,7 +19023,7 @@
   },
   {
    "id": "D1.app.assistentMeldung",
-   "titre_de": "Meldung über den Josan-Assistenten senden",
+   "titre_de": "Meldung über Wily senden",
    "schritte": [
     {
      "geste": "app.assistentMeldungSenden",
@@ -19589,7 +19589,7 @@
   },
   {
    "id": "D1.app.josanHandeln",
-   "titre_de": "Josan im Plan handeln lassen",
+   "titre_de": "Wily im Plan handeln lassen",
    "schritte": [
     {
      "geste": "app.josanTuerHandeln",
@@ -23573,7 +23573,7 @@
     "src/legacy/App.jsx:6140",
     "src/legacy/App.jsx:6160"
    ],
-   "raison": "report personnel d'une phrase Josan (smartSpaeter, lib/smart/aufschub.js)",
+   "raison": "report personnel d'une phrase Wily (smartSpaeter, lib/smart/aufschub.js)",
    "teil": "app2"
   },
   {
@@ -23893,10 +23893,10 @@
   {
    "id": "bestaetigung.demoSeed",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1147",
-    "src/modules/bestaetigung/repository.js:1166",
-    "src/modules/bestaetigung/repository.js:1167",
-    "src/modules/bestaetigung/repository.js:1168"
+    "src/modules/bestaetigung/repository.js:1150",
+    "src/modules/bestaetigung/repository.js:1169",
+    "src/modules/bestaetigung/repository.js:1170",
+    "src/modules/bestaetigung/repository.js:1171"
    ],
    "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner",
    "teil": "bestdurch"
@@ -24018,7 +24018,7 @@
   {
    "id": "maHeute.teamGruppenCacheInvalidieren",
    "appels": [
-    "src/modules/maHeute/aufgabenQuellen.js:85"
+    "src/modules/maHeute/aufgabenQuellen.js:86"
    ],
    "raison": "invalidation de cache react-query",
    "teil": "mab"
@@ -24702,8 +24702,8 @@
   },
   {
    "appels": [
-    "src/modules/abwesenheit/repository.js:371",
-    "src/modules/abwesenheit/repository.js:380",
+    "src/modules/abwesenheit/repository.js:372",
+    "src/modules/abwesenheit/repository.js:381",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:4",
     "src/modules/ma-profil/ProfilMaquette.jsx:894"
    ],
@@ -25934,7 +25934,7 @@
   },
   {
    "ecran": "Navigation MA (barre / menu)",
-   "ou": "src/modules/maTabbar/MaNav.jsx:22",
+   "ou": "src/modules/maTabbar/MaNav.jsx:23",
    "profils_vue": [
     "mitarbeiter"
    ],
@@ -26333,11 +26333,11 @@
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:4249 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change."
+   "text": "src/modules/einsatzsteuerung/logic.js:4255 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change."
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:5444 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4."
+   "text": "src/modules/einsatzsteuerung/logic.js:5452 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4."
   },
   {
    "lot": "einsatz3",
@@ -26353,7 +26353,7 @@
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:4582 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date."
+   "text": "src/modules/einsatzsteuerung/logic.js:4590 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date."
   },
   {
    "lot": "einsatz3",
@@ -26381,7 +26381,7 @@
   },
   {
    "lot": "einsatz4",
-   "text": "src/modules/einsatzsteuerung/zusatz.js:513 — eigentumSetzen(feld=\"massnahme\", wert=\"josan\") ne vérifie pas eigentum.firma : poser la firme puis passer la Maßnahme à Josan recrée le contresens que S130-8 (l.505) prétend refuser."
+   "text": "src/modules/einsatzsteuerung/zusatz.js:513 — eigentumSetzen(feld=\"massnahme\", wert=\"josan\") ne vérifie pas eigentum.firma : poser la firme puis passer la Maßnahme à Wily recrée le contresens que S130-8 (l.505) prétend refuser."
   },
   {
    "lot": "einsatz4",

@@ -57,7 +57,7 @@ describe("(a) la source — l'en-tête, les faits, le fil, les gestes", () => {
       .toContain('<span className="klr-nr">{f.nummer}</span>');
     expect(JSX, "le numéro ne doit plus porter .wchip — ce n'est pas un statut")
       .not.toMatch(/<span className="wchip">\{f\.nummer\}<\/span>/);
-    expect(JSX).toMatch(/<b className="uk-name">\{f\.name\}<\/b>/);
+    expect(JSX).toMatch(/<b className="uk-name">\{fallPersonText\(sd, f\)\}<\/b>/);
     expect(JSX, "le mois de paie du cas ne se lit plus dans l'en-tête")
       .toContain('<span className="klr-monat">{monthLabel(f.monat)}</span>');
     expect(JSX).toMatch(/className=\{"wchip " \+ \(STATUS_FARBE\[f\.status\] \|\| ""\)\}/);

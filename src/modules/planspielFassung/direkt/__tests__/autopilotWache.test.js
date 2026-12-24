@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { wacheNeu, pruefen, lesungAn, freigeben, aussetzen, alterMin, frischeVon, hindernis, offeneQuellen, wacheText, wacheAus } from '../autopilotWache.js'
+import { wacheNeu, pruefen, lesungAn, freigeben, aussetzen, vorHandeln, alterMin, frischeVon, hindernis, offeneQuellen, wacheText, wacheAus, WACHE_REGEL } from '../autopilotWache.js'
 import { wahreLesung, lesungFuerAutopilot, autopilotLesungNeu } from '../autopilotLesung.js'
 import { laufen, betroffen } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
@@ -7,55 +7,62 @@ import { leseFehlerListe, aufLeseFehler, leseFehlerMelden, leseFehlerFrei, _lese
 import { seiteText } from '../../../../../scripts/planspiel-direkt-autopilot-1223/seite-bauen.mjs'
 const T0 = Date.UTC(2026, 0, 5, 9), M = 60000, mensch = { wer: 'Geschäftsführung', darf: true }
 const was = (w) => w.spur.map((e) => e.was), voll = (gelesen, fehlt = [], mehr = {}) => ({ gelesen, fehlt, ...mehr })   // eine vollständige Antwort nennt immer Uhrzeit UND Liste
+/** Er steht, weil die Lesung direkt vor dem Handeln misslungen ist (24.12. : Das Alter allein hält ihn nie an). */
+const gestoppt = (min = 70) => vorHandeln(wacheNeu({ jetzt: T0, lesung: T0 }), undefined, T0 + min * M).w
 
 describe('Autopilot · Wache', () => {
-  it('das Alter ist die Zeit seit der wirklichen Lesung ; Grenzen 5 und 60 Minuten', () => {
-    const w = wacheNeu({ jetzt: T0, lesung: T0 }); expect([0, 5, 6, 59, 60].map((m) => frischeVon(w, T0 + m * M))).toEqual(['frisch', 'frisch', 'alternd', 'alternd', 'veraltet'])
-    expect(alterMin(w, T0 + 59 * M + 59999)).toBe(59); expect(pruefen(w, T0 + 59 * M).laeuft).toBe(true)
+  it('das Alter ist die Zeit seit der wirklichen Lesung ; kein Alter hält ihn an (Chef, 24.12.: die Grenze von 60 Min. ist weg)', () => {
+    const w = wacheNeu({ jetzt: T0, lesung: T0 }); expect([0, 5, 6, 59, 60, 600, 100000].map((m) => frischeVon(w, T0 + m * M))).toEqual(['frisch', 'frisch', 'alternd', 'alternd', 'alternd', 'alternd', 'alternd']); expect(WACHE_REGEL).not.toHaveProperty('veraltetMin')
+    expect(alterMin(w, T0 + 59 * M + 59999)).toBe(59); for (const m of [59, 60, 61, 600, 100000]) { expect(pruefen(w, T0 + m * M)).toBe(w); expect(hindernis(w, T0 + m * M)).toBe(null) }
   })
-  it('zu alt: er setzt sich aus, mit Grund und Spur ; die Runde der Uhr schreibt es nur einmal', () => {
-    let w = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 60 * M); expect([w.laeuft, w.art]).toEqual([false, 'veraltet']); expect(w.grund).toMatch(/60 Min\. alt/); w = pruefen(pruefen(w, T0 + 61 * M), T0 + 62 * M); expect(was(w)).toEqual(['ausgesetzt'])
+  it('direkt vor dem Handeln neu gelesen: gelungen = er handelt, wie alt die Daten davor auch waren ; misslungen = er setzt sich aus und sagt es, nur einmal', () => {
+    const w0 = wacheNeu({ jetzt: T0, lesung: T0 }), j = T0 + 600 * M, gut = vorHandeln(w0, voll(j, [], { um: j }), j, { ab: j }); expect([gut.darf, gut.text, gut.w.laeuft, alterMin(gut.w, j)]).toEqual([true, '', true, 0])
+    for (const [d, satz] of [[undefined, /Die App hat nicht geantwortet\./], [{}, /keine gültige Uhrzeit und keine Liste der Quellen/], [{ gelesen: j }, /keine Liste der Quellen/], [voll(T0), /die Lesung von vorher/], [voll(j - M, [], { um: j - M }), /die Lesung von vorher/]]) {
+      const r = vorHandeln(w0, d, j, { ab: j }); expect([r.darf, r.w.laeuft, r.w.art]).toEqual([false, false, 'lesung']); expect(r.text).toMatch(satz); expect(r.w.grund).toBe(r.text); expect(r.text).toMatch(/^Vor dem Handeln nicht neu gelesen/)
+    }
+    const luecke = vorHandeln(w0, voll(j, ['Wochenplan'], { um: j }), j, { ab: j }); expect([luecke.darf, luecke.w.art, luecke.text]).toEqual([false, 'luecke', 'Nicht gelesen: Wochenplan.'])
+    let w = gestoppt(); w = pruefen(pruefen(w, T0 + 71 * M), T0 + 72 * M); expect(was(w)).toEqual(['nicht gelesen', 'ausgesetzt']); expect(vorHandeln(w, voll(T0 + 73 * M, [], { um: T0 + 73 * M }), T0 + 73 * M, { ab: T0 + 73 * M }).darf).toBe(false)   // steht er, handelt er nicht: Erst gibt ein Mensch ihn frei
   })
   it('dieselbe Kopie noch einmal gelesen macht die Daten nicht jünger, und keine Freigabe gelingt', () => {
-    let w = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M); const r = lesungAn(w, voll(T0), T0 + 71 * M); expect(r.neuer).toBe(false); expect(alterMin(r.w, T0 + 71 * M)).toBe(71)
-    const f = freigeben(r.w, mensch, T0 + 71 * M); expect(f.ok).toBe(false); expect(f.w.laeuft).toBe(false); expect(was(f.w)).toEqual(['ausgesetzt', 'gleiche Kopie', 'Freigabe abgelehnt'])
+    let w = gestoppt(); const r = lesungAn(w, voll(T0), T0 + 71 * M); expect(r.neuer).toBe(false); expect(alterMin(r.w, T0 + 71 * M)).toBe(71)
+    const f = freigeben(r.w, mensch, T0 + 71 * M); expect(f.ok).toBe(false); expect(f.w.laeuft).toBe(false); expect(f.text).toMatch(/noch nicht wieder ganz gelesen/); expect(was(f.w)).toEqual(['nicht gelesen', 'ausgesetzt', 'gleiche Kopie', 'Freigabe abgelehnt'])
   })
   it('neue Daten allein geben ihn nie frei ; ein Mensch allein auch nicht ; beides zusammen ja', () => {
-    const alt = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M); expect(freigeben(alt, mensch, T0 + 70 * M).ok).toBe(false)
+    const alt = gestoppt(); expect(freigeben(alt, mensch, T0 + 70 * M).ok).toBe(false)
     const neu = pruefen(lesungAn(alt, voll(T0 + 71 * M), T0 + 71 * M).w, T0 + 72 * M); expect(neu.laeuft).toBe(false)
     const ohne = freigeben(neu, { wer: 'Lager', darf: false }, T0 + 72 * M), wer = freigeben(neu, { darf: true }, T0 + 72 * M); expect([ohne.ok, wer.ok]).toEqual([false, false])
-    const gut = freigeben(neu, mensch, T0 + 73 * M); expect([gut.ok, gut.w.laeuft]).toEqual([true, true]); expect(gut.w.spur.at(-1)).toMatchObject({ was: 'freigegeben', wer: 'Geschäftsführung', art: 'veraltet', lesung: T0 + 71 * M, um: T0 + 73 * M })
+    const gut = freigeben(neu, mensch, T0 + 73 * M); expect([gut.ok, gut.w.laeuft]).toEqual([true, true]); expect(gut.w.spur.at(-1)).toMatchObject({ was: 'freigegeben', wer: 'Geschäftsführung', art: 'lesung', lesung: T0 + 71 * M, um: T0 + 73 * M })
   })
   it('die Freigabe gilt nicht auf Vorrat: Wer vor den neuen Daten freigibt, muss es danach noch einmal tun', () => {
-    const w = freigeben(pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M), mensch, T0 + 70 * M).w; expect(lesungAn(w, voll(T0 + 71 * M), T0 + 71 * M).w.laeuft).toBe(false)
+    const w = freigeben(gestoppt(), mensch, T0 + 70 * M).w; expect(lesungAn(w, voll(T0 + 71 * M), T0 + 71 * M).w.laeuft).toBe(false)
   })
-  it('kommt die neue Lesung und wird selbst alt, bevor jemand freigibt, bleibt er ausgesetzt', () => {
-    const w = lesungAn(pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M), voll(T0 + 71 * M), T0 + 71 * M).w; expect(freigeben(w, mensch, T0 + 131 * M).ok).toBe(false)
+  it('kommt die neue Lesung und wird selbst alt, bevor jemand freigibt: Das Alter hält die Freigabe nicht auf (24.12.)', () => {
+    const w = lesungAn(gestoppt(), voll(T0 + 71 * M), T0 + 71 * M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + 131 * M).ok).toBe(true)
   })
   it('ein Teil fehlt: ausgesetzt, auch wenn der Rest frisch ist ; wieder da genügt ohne Mensch nicht', () => {
     let w = lesungAn(wacheNeu({ jetzt: T0, lesung: T0 }), { gelesen: T0 + M, fehlt: ['Rechenkern'] }, T0 + M).w; expect([w.laeuft, w.art]).toEqual([false, 'luecke']); expect(freigeben(w, mensch, T0 + M).text).toMatch(/Rechenkern/)
     w = lesungAn(w, voll(T0 + 2 * M), T0 + 2 * M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + 2 * M).ok).toBe(true)
   })
-  it('gar keine Antwort: das Alter bleibt das der letzten Lesung, und nach 60 Minuten setzt er sich aus', () => {
-    const w = lesungAn(wacheNeu({ jetzt: T0, lesung: T0 }), {}, T0 + 3 * M).w; expect(alterMin(w, T0 + 3 * M)).toBe(3); expect(was(w)).toEqual(['nicht gelesen']); expect(w.laeuft).toBe(true); expect(pruefen(w, T0 + 60 * M).art).toBe('veraltet')
+  it('gar keine Antwort: das Alter bleibt das der letzten Lesung ; die Uhr allein setzt ihn nicht aus, auch nach Tagen nicht', () => {
+    const w = lesungAn(wacheNeu({ jetzt: T0, lesung: T0 }), {}, T0 + 3 * M).w; expect(alterMin(w, T0 + 3 * M)).toBe(3); expect(was(w)).toEqual(['nicht gelesen']); expect(w.laeuft).toBe(true); expect(pruefen(w, T0 + 60 * M)).toBe(w); expect(pruefen(w, T0 + 4320 * M)).toBe(w)
   })
   it('nie gelesen, oder eine Lesung aus der Zukunft: nicht bewertbar, ausgesetzt, nie „0 Min.“', () => {
     for (const w of [wacheNeu({ jetzt: T0 }), wacheNeu({ jetzt: T0, lesung: T0 + 10 * M }), wacheNeu({ jetzt: T0, lesung: 'gestern' })]) { expect(alterMin(w, T0)).toBe(null); expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0).ok).toBe(false) }
     expect(lesungAn(wacheNeu({ jetzt: T0, lesung: T0 }), voll(T0 + 10 * M), T0).neuer).toBe(false)
   })
-  it('die Uhr des Geräts wird zurückgestellt: ohne jüngere Lesung keine Freigabe', () => { const w = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M); expect(freigeben(w, mensch, T0 + 10 * M).text).toMatch(/keine neuere Lesung/) })
+  it('ein Halt von vor dem 24.12. („veraltet“), der noch im Speicher der Seite steht: ohne jüngere Lesung keine Freigabe, mit ihr ja', () => { const w = { ...aussetzen(wacheNeu({ jetzt: T0, lesung: T0 }), { art: 'veraltet', grund: 'Die Daten waren 60 Min. alt.' }, T0 + 60 * M) }; expect(freigeben(w, mensch, T0 + 70 * M).text).toMatch(/keine neuere Lesung/); expect(freigeben(lesungAn(w, voll(T0 + 71 * M), T0 + 71 * M).w, mensch, T0 + 72 * M).ok).toBe(true) })
   it('eine alte Antwort, die spät ankommt, ändert nichts', () => { const w = wacheNeu({ jetzt: T0, lesung: T0 }), r = lesungAn(w, { gelesen: T0 - 90 * M, fehlt: ['x'] }, T0); expect(r.w).toBe(w) })
   it('von Hand angehalten: neue Daten geben ihn nicht frei, ein zweiter Grund überschreibt den ersten nicht', () => {
     let w = aussetzen(wacheNeu({ jetzt: T0, lesung: T0 }), { art: 'hand', grund: 'Von Hand.', wer: 'Einsatzleitung' }, T0 + M); w = lesungAn(w, voll(T0 + 2 * M), T0 + 2 * M).w; expect([w.laeuft, w.art, w.wer]).toEqual([false, 'hand', 'Einsatzleitung']); expect(freigeben(w, mensch, T0 + 2 * M).ok).toBe(true)
   })
   it('die Probe-Uhr geht vor: die Daten altern mit, eine neue Lesung setzt das Alter wieder auf die echte Zeit', () => {
-    const d = 1440 * M; let w = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + M, d); expect(w.art).toBe('veraltet'); expect(alterMin(w, T0 + M, d)).toBe(1441); w = lesungAn(w, voll(T0 + 2 * M), T0 + 2 * M, d).w; expect(alterMin(w, T0 + 3 * M, d)).toBe(1); expect(freigeben(w, mensch, T0 + 3 * M, d).ok).toBe(true)
+    const d = 1440 * M; let w = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + M, d); expect(w.laeuft).toBe(true); expect(alterMin(w, T0 + M, d)).toBe(1441); w = lesungAn(w, voll(T0 + 2 * M), T0 + 2 * M, d).w; expect(alterMin(w, T0 + 3 * M, d)).toBe(1); expect(w.laeuft).toBe(true)
   })
   it('die Seite wird neu geladen: ausgesetzt bleibt ausgesetzt, die Spur bleibt ; ein kaputter Rest ist keine Erlaubnis', () => {
-    const w = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M), z = wacheAus(wacheText(w)); expect(z).toEqual(w); expect(lesungAn(z, voll(T0 + 71 * M), T0 + 71 * M).w.laeuft).toBe(false); for (const k of ['', '{', 'null', '{"laeuft":true}', null]) expect(wacheAus(k)).toBe(null)
+    const w = gestoppt(), z = wacheAus(wacheText(w)); expect(z).toEqual(w); expect(lesungAn(z, voll(T0 + 71 * M), T0 + 71 * M).w.laeuft).toBe(false); for (const k of ['', '{', 'null', '{"laeuft":true}', null]) expect(wacheAus(k)).toBe(null)
   })
   it('viele Lesungen hintereinander verdrängen die Aussetzung nicht aus der Spur', () => {
-    let w = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M); for (let i = 1; i <= 1000; i++) w = lesungAn(w, voll(T0 + 70 * M + i), T0 + 70 * M + i).w; expect(was(w)).toEqual(['ausgesetzt', 'gelesen']); expect(w.spur[1].mal).toBe(1000)
+    let w = gestoppt(); for (let i = 1; i <= 1000; i++) w = lesungAn(w, voll(T0 + 70 * M + i), T0 + 70 * M + i).w; expect(was(w)).toEqual(['nicht gelesen', 'ausgesetzt', 'gelesen']); expect(w.spur[2].mal).toBe(1000)
     let l = wacheNeu({ jetzt: T0, lesung: T0 }); for (let i = 1; i <= 50; i++) l = lesungAn(l, voll(T0 + i), T0 + i).w; expect(l.spur).toEqual([])
   })
 })
@@ -72,8 +79,8 @@ describe('Autopilot · Durchsicht 05, Seite 10: der Grund bleibt, bis die Quelle
     expect(f.ok).toBe(false); expect(f.w.laeuft).toBe(false); expect(f.text).toMatch(/Wochenplan/); expect(f.w.spur.at(-1)).toMatchObject({ was: 'Freigabe abgelehnt', art: 'luecke' })
   })
   it('eine Liste, die nicht da ist, ist nie eine leere Liste: Auch das Alter wird ohne Liste nicht jünger', () => {
-    const w = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 72 * M), r = lesungAn(w, { gelesen: T0 + 72 * M }, T0 + 72 * M); expect([r.neuer, alterMin(r.w, T0 + 72 * M)]).toEqual([false, 72]); expect(r.mangel).toMatch(/keine Liste der Quellen/)
-    expect(freigeben(r.w, mensch, T0 + 72 * M).text).toMatch(/72 Min\. alt/); expect(r.w.spur.at(-1)).toMatchObject({ was: 'unvollständig', grund: 'Die Antwort hat keine Liste der Quellen.' })
+    const w = gestoppt(72), r = lesungAn(w, { gelesen: T0 + 72 * M }, T0 + 72 * M); expect([r.neuer, alterMin(r.w, T0 + 72 * M)]).toEqual([false, 72]); expect(r.mangel).toMatch(/keine Liste der Quellen/)
+    expect(freigeben(r.w, mensch, T0 + 72 * M).text).toMatch(/noch nicht wieder ganz gelesen/); expect(r.w.spur.at(-1)).toMatchObject({ was: 'unvollständig', grund: 'Die Antwort hat keine Liste der Quellen.' })
   })
   it('teilweise: Andere Quellen sind wieder da, diese nicht ; dann kommt sie, mit Namen und eigener Zeit', () => {
     let w = steht(['Wochenplan', 'Bestätigungen']); let r = lesungAn(w, voll(T0 + 4 * M, ['Wochenplan']), T0 + 4 * M); expect(r.belegt).toEqual(['Bestätigungen']); expect(offeneQuellen(r.w)).toEqual(['Wochenplan']); expect(freigeben(r.w, mensch, T0 + 4 * M).ok).toBe(false)
@@ -89,8 +96,8 @@ describe('Autopilot · Durchsicht 05, Seite 10: der Grund bleibt, bis die Quelle
   it('eine unvollständige Antwort hält einen laufenden Autopiloten nicht an, nennt sie aber eine fehlende Quelle, hält er an', () => {
     const w = wacheNeu({ jetzt: T0, lesung: T0 }); expect(lesungAn(w, {}, T0 + M).w.laeuft).toBe(true); expect(lesungAn(w, { gelesen: T0 + M }, T0 + M).w.lesung).toBe(T0); const r = lesungAn(w, { gelesen: null, fehlt: ['Fälle'] }, T0 + M); expect([r.w.laeuft, r.w.art]).toEqual([false, 'luecke']); expect(hindernis(r.w, T0 + M).text).toBe('Nicht gelesen: Fälle.')
   })
-  it('59 Minuten: aktiv ; 60 Minuten: unterbrochen ; 72 Minuten, dieselbe Lesung: Freigabe abgelehnt', () => {
-    const w = wacheNeu({ jetzt: T0, lesung: T0 }); expect(pruefen(w, T0 + 59 * M).laeuft).toBe(true); const alt = pruefen(w, T0 + 60 * M); expect([alt.laeuft, alt.art]).toEqual([false, 'veraltet']); const r = lesungAn(alt, voll(T0), T0 + 72 * M); expect(freigeben(r.w, mensch, T0 + 72 * M).text).toMatch(/^Die Daten sind 72 Min\. alt/)
+  it('59, 60, 72 Minuten ohne neue Lesung: Er läuft weiter ; erst die misslungene Lesung vor dem Handeln hält ihn an, und dieselbe Kopie gibt ihn nicht frei', () => {
+    const w = wacheNeu({ jetzt: T0, lesung: T0 }); for (const m of [59, 60, 72]) expect(pruefen(w, T0 + m * M).laeuft).toBe(true); const alt = vorHandeln(w, voll(T0), T0 + 72 * M, { ab: T0 + 72 * M }).w; expect([alt.laeuft, alt.art]).toEqual([false, 'lesung']); const r = lesungAn(alt, voll(T0), T0 + 73 * M); expect(freigeben(r.w, mensch, T0 + 73 * M).text).toMatch(/^Seit der Unterbrechung ist noch nicht wieder ganz gelesen/)
   })
   it('die Freigabe trägt den ersten Grund, die Quelle, den Nachweis, den Menschen und die Zeit ; danach steht nichts mehr offen', () => {
     let w = lesungAn(steht(), {}, T0 + 6 * M).w; w = freigeben(w, mensch, T0 + 6 * M).w; w = lesungAn(w, voll(T0 + 10 * M, [], { da: { Wochenplan: T0 + 10 * M }, um: T0 + 10 * M }), T0 + 10 * M).w; w = freigeben(w, mensch, T0 + 11 * M).w; expect(w.laeuft).toBe(true); expect(w.quellen).toEqual([])
@@ -158,7 +165,7 @@ describe('Autopilot · die wirkliche letzte Lesung hinter den Bauern', () => {
     aus = true; const b = await lauf(1, a.K); expect(b.z).toBe('fehler'); expect(b.l.fehlt.length).toBeGreaterThan(0); w = lesungAn(w, b.l, T0 + M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + M).ok).toBe(false)
     const c = await lauf(7, b.K); expect(c.z).toBe('fehler'); expect(c.K.werte.has('PLAN')).toBe(false); expect(c.l.fehlt).toContain('Schichten'); w = lesungAn(w, c.l, T0 + 7 * M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + 7 * M).ok).toBe(false)
     aus = false; const d = await lauf(8, c.K); expect(d.l.fehlt).toEqual([]); w = lesungAn(w, d.l, T0 + 8 * M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + 8 * M).ok).toBe(true)
-  })
+  }, 60_000)   // 24.12. : 11 s seul, plus de 20 s sur une machine chargée
   it('eine gefallene Tabelle hinter etwas, das ein Bauer nur „gern“ nimmt: Die Seite kommt, der Autopilot bleibt angehalten, bis sie wirklich gelesen ist', async () => {
     let aus = false; const hol = async (K) => { const r = await K.sb.rest.fetch('https://x.supabase.co/rest/v1/schichten?select=*', { method: 'GET' }); return r }, sb = { rest: { fetch: async () => (aus ? new Response('{"message":"weg"}', { status: 503 }) : new Response('[1]')) } }
     for (const wirft of [false, true]) for (const erst of [false, true]) {
@@ -202,13 +209,13 @@ describe('Autopilot · Seite und App sprechen nacheinander', () => {
   it('sprach bisher nur die Seite, ersetzt das Wort der App ihre Zeit, auch wenn es eine ältere Lesung nennt ; danach gilt die Reihenfolge wieder', () => {
     const w = lesungAn(wacheNeu({ jetzt: T0, lesung: T0 }), { gelesen: T0, fehlt: [], seite: true }, T0).w, r = lesungAn(w, { gelesen: T0 - 50 * M, fehlt: [] }, T0 + M)
     expect(r.w).toMatchObject({ lesung: T0 - 50 * M, laeuft: true }); expect(r.neuer).toBe(false); expect(alterMin(r.w, T0 + M)).toBe(51)
-    expect(lesungAn(w, { gelesen: T0 - 65 * M, fehlt: [] }, T0 + M).w).toMatchObject({ laeuft: false, art: 'veraltet' })   // zu alt: Er hält sofort an
+    expect(lesungAn(w, { gelesen: T0 - 65 * M, fehlt: [] }, T0 + M).w).toMatchObject({ laeuft: true, lesung: T0 - 65 * M })   // 24.12. : auch 66 Min. alt hält ihn nicht an
     expect(lesungAn(r.w, { gelesen: T0 - 55 * M, fehlt: [] }, T0 + 2 * M).w).toBe(r.w)
   })
 })
 
 describe('Autopilot · die Fassung für die Seite', () => {
   it('ist dieselbe Regel, ohne import und export', () => {
-    const t = seiteText(), W = new Function(t + 'return WACHE')(); expect(t).not.toMatch(/^export |^import /m); const w = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M); expect(W.pruefen(W.wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M)).toEqual(w); expect(W.freigeben(w, mensch, T0 + 70 * M)).toEqual(freigeben(w, mensch, T0 + 70 * M))
+    const t = seiteText(), W = new Function(t + 'return WACHE')(); expect(t).not.toMatch(/^export |^import /m); expect(t).not.toMatch(/veraltetMin/); const w = gestoppt(); expect(W.vorHandeln(W.wacheNeu({ jetzt: T0, lesung: T0 }), undefined, T0 + 70 * M).w).toEqual(w); expect(W.freigeben(w, mensch, T0 + 70 * M)).toEqual(freigeben(w, mensch, T0 + 70 * M))
   })
 })

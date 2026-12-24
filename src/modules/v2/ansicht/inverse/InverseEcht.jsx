@@ -9,9 +9,9 @@
 //  Aucune liste déroulante, aucun nom, aucune ville, aucun montant de paie.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js";
+import { tt } from "../../../../i18n.js"; import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx";
 import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → l'Übung GF devient « nicht gelesen » ; AUS : à l'octet */
-import { useAppStand } from "../../anschluss/QuellenBand.jsx";
+import { useAppStand } from "../../anschluss/QuellenBand.jsx"; import { echtOptionen } from "./reelWelt.js";
 import { v2InverseReelAn, betragRolle, v2InverseSichtAn } from "./reelSchalter.js"; import { aktuellerLeser } from "../../anschluss/sicht.js";   /* I150k : fix:v2_inverse_sicht_1219 (AUS : à l'octet) */
 import { v2AbwaegungRangAn } from "../rang/schalter.js";   import { knopfGrundRest } from "../../../../lib/fixKnopfGrundRest1220.js";   // fix:knopf_grund_rest_1220 (AUS : à l'octet)
 import { zielEcht, strategieReal, ECHT_OPTIONEN, GRUNDLAGE, datumText } from "./reelWelt.js"; import { EntlastungBelegt } from "./EntlastungBelegt.jsx";   /* C3 K-ENTLASTUNG-BELEGT : concept:v2_entlastung_belegt_1219 (+ echte_daten) ; AUS : rend null, à l'octet */
@@ -22,7 +22,7 @@ const HORIZONTE = [30, 90];
 
 function Strategie({ stand, heute, rolle, funktion }) {
   const [horizont, setHorizont] = useState(HORIZONTE[0]);
-  const [optionen, setOptionen] = useState(() => ECHT_OPTIONEN.map((o) => ({ ...o })));
+  const [optionen, setOptionen] = useState(() => echtOptionen(ECHT_OPTIONEN).map((o) => ({ ...o })));
   const s = useMemo(() => strategieReal(stand, { heute, horizontTage: horizont, optionen, funktion, rolle }), [stand, heute, horizont, optionen, funktion, rolle]);
   const aendern = (id, feld, d) => setOptionen((l) => l.map((o) => (o.id === id ? { ...o, [feld]: Math.max(feld === "ab" ? 0 : 1, (o[feld] || 0) + d) } : o)));
   if (!s.gelesen) return null;
@@ -52,7 +52,7 @@ function Strategie({ stand, heute, rolle, funktion }) {
           </div>
         );
       })}
-      <p className="v2e-leise">{s.nichtGelesen.map((x) => `${tt("nicht gelesen")}: ${tt(x)}`).join(" · ")}</p>
+      {s.mittel && s.mittel.length ? <p className="v2e-leise" data-mittel="">{tt("Im Zeitraum, wie geplant")}: {s.mittel.map((x) => tt(x)).join(" · ")}</p> : null}{s.nichtGerechnet ? <p className="v2e-leise" data-nicht-gerechnet="">{s.nichtGerechnet.map((x) => `${tt("noch nicht gerechnet")}: ${tt(x)}`).join(" · ")}</p> : null}<p className="v2e-leise">{s.nichtGelesen.map((x) => `${tt("nicht gelesen")}: ${tt(x)}`).join(" · ")}</p>
     </div>
   );
 }
@@ -108,13 +108,13 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
           <div key={v.key} className="v2e-vgl-zeile" data-variante={v.key}>
             <span><b>{v.platz ? `${v.platz}. ${tt(v.titel)}` : tt(v.titel)}</b> · {tt(ZUSTAND[v.zustand] || v.zustand)}</span>
             <span>{v.stunden} {tt("möglich, wenn bestätigt")} · {tt("Kosten")}: <span data-kosten="">{tt(v.kosten || "nicht gemessen")}</span></span>
-            {z.vorschlagAktiv ? <span className="v2e-leise">{v.widersteht ? tt("hält die vorgeschlagene Störung") : tt("hält die vorgeschlagene Störung nicht")}</span> : null}
+            {z.vorschlagAktiv ? <span className="v2e-leise">{v.widersteht ? tt("hält die vorgeschlagene Störung") : tt("hält die vorgeschlagene Störung nicht")}</span> : null}{v.mittel && v.mittel.length ? <span className="v2e-leise" data-variante-mittel="">{tt("Mit diesem Team")}: {v.mittel.map((x) => tt(x)).join(" · ")}</span> : null}
           </div>
         ))}
         {z.hinweise.map((h) => <p key={h} className="v2e-leise">{tt(h)}</p>)}
-        <p className="v2e-leise" data-quellen="">{tt("nicht gelesen")}: {z.quellenFehlen.map((q) => tt(q)).join(", ") || "—"}{z.wochen.fehlt.length ? ` · ${tt("Wochen ab")} ${z.wochen.fehlt.map(datumText).join(", ")}` : ""}</p>
+        {z.mittel && z.mittel.length ? <p className="v2e-leise" data-mittel="">{tt("Fahrzeug, Unterkunft und Material der Schichten, wie geplant")}: {z.mittel.map((x) => tt(x)).join(" · ")}</p> : null}<p className="v2e-leise" data-quellen="">{z.mittel && !z.quellenFehlen.length ? tt("Alle Quellen gelesen") : <>{tt("nicht gelesen")}: {z.quellenFehlen.map((q) => tt(q)).join(", ") || "—"}</>}{z.wochen.fehlt.length ? ` · ${tt("Wochen ab")} ${z.wochen.fehlt.map(datumText).join(", ")}` : ""}</p>
       </div>
-      {gf ? <Strategie stand={stand} heute={heute} rolle={rolle} funktion={n.angespannt ? n.angespannt.engpass : null} /> : null}
+      <NeueBaustelleTermin stand={stand} heute={heute} />{gf ? <Strategie stand={stand} heute={heute} rolle={rolle} funktion={n.angespannt ? n.angespannt.engpass : null} /> : null}
     </section>
   );
 }

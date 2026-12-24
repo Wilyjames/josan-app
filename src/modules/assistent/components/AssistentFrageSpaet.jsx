@@ -16,9 +16,9 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { FRAGEN } from "../../../lib/assistent/faktenraum.js";
+import { FRAGEN } from "../../../lib/assistent/faktenraum.js"; import { beispielSatz } from "../platzhalter.js";
 import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
-import { dikatVerfuegbar } from "../stimme.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 */
+import { dikatVerfuegbarWahl } from "../stimmeGeraet.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 */
 
 let LADUNG = null;
 /** Le vrai composant (une seule ladung partagée). */
@@ -50,7 +50,7 @@ export default function AssistentFrageSpaet(props) {
   }, [Echt]);
 
   const liste = Array.isArray(beispiele) && beispiele.length ? beispiele : Object.keys(FRAGEN);
-  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …");
+  const platzhalter = FRAGEN[liste[0]] ? tt(beispielSatz(liste[0], props.welt)) : tt("Frag mich etwas …");
   const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …"));
 
   if (Echt) return <Echt {...props} startText={text} />;
@@ -60,16 +60,16 @@ export default function AssistentFrageSpaet(props) {
     nachher.current = { fokus: !!f || nachher.current.fokus, auswahl: f ? [f.selectionStart, f.selectionEnd] : nachher.current.auswahl, tat: tat || nachher.current.tat };
     wecken();
   };
-  const kannDiktieren = dikatVerfuegbar() === true;
+  const kannDiktieren = dikatVerfuegbarWahl() === true;
   return (
     <section className="card ja" data-anker="assistent.feld"
       data-ap-spaet={schalterAn("josan:assistent_premium_1213") ? (geweckt ? "laedt" : "ruhe") : undefined} onPointerEnter={wecken} onFocus={(ev) => merke(ev)}>
-      <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Josan")}</label>
+      <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Wily")}</label>
       <div className="ja-faden" data-anker="assistent.faden"><span /></div>
       <div className="ja-eingabe">
         <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe"
           value={text} placeholder={eingabePh} ref={eingabeFeld} title={eingabeTitel}
-          aria-label={tt("Frage an Josan")}
+          aria-label={tt("Frage an Wily")}
           onChange={(ev) => { setText(ev.target.value); merke(ev); }}
           onKeyDown={(ev) => { if (ev.key === "Enter") merke(ev, "fragen"); }} />
         {kannDiktieren ? (

@@ -28,7 +28,7 @@ describe("S1-FRAGEN · Leistungsnachweise", () => {
     }
     expect(kopf("Fehlende LN KW 50")).toContain("(1 abgelehnt)"); expect(frag("Fehlende LN KW 50", welt(), "fuhrpark").refus.code).toBe("kein_recht");
   });
-  it("ln-f1: fehlt keiner, sagt Josan das, und was noch kommt", () => { expect(kopf("Welche Leistungsnachweise fehlen in KW 52?")).toBe("KW 52 (21.12.2026 bis 27.12.2026): Kein Leistungsnachweis fehlt, 2 kommen noch. Zusammen betrifft das 1 Baustelle."); });
+  it("ln-f1: fehlt keiner, sagt Wily das, und was noch kommt", () => { expect(kopf("Welche Leistungsnachweise fehlen in KW 52?")).toBe("KW 52 (21.12.2026 bis 27.12.2026): Kein Leistungsnachweis fehlt, 2 kommen noch. Zusammen betrifft das 1 Baustelle."); });
   it("ln-f2: abgelehnt, mit Grund", () => {
     expect(text(frag("Warum wurde der LN Bahnhof Muster abgelehnt"))).toContain("Dienstag, 08.12.2026: Unterschrift fehlt: Unterschrift vom Kunden (2-mal abgelehnt)");
     expect(kopf("Welche LN sind abgelehnt in KW 51 und warum?")).toContain("Kein Leistungsnachweis ist abgelehnt");

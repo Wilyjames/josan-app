@@ -686,7 +686,7 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
     expect(a.name).toBe(zeileNW02.name);
     expect(a.schwere, "sévérité « hoch » = bloquante").toBe("hoch");
     expect(a.text).toContain(krank.von.split("-").reverse().join("."));
-    expect(a.ziel, "on atterrit là où la correction se fait").toEqual({ view: "abwesenheiten" });
+    expect(a.ziel, "on atterrit là où la correction se fait").toMatchObject({ view: "abwesenheiten", monat: "2026-09", name: zeileNW02.name });
     expect(lohnBlocker(W.monat["2026-09"], lohnAnomalien(zeilen, null, "2026-09-30"))
       .namen, "le bloqueur le nomme").toContain(zeileNW02.name);
   });

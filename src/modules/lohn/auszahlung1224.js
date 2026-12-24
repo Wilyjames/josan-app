@@ -8,12 +8,12 @@ const s = (x) => String(x ?? "").trim(), FEHLT = new Set(["PGRST202", "42883"]);
 export const darfAuszahlung = (profil) => profil === "master";   // comme dans l'Ablauf « Monatsabschluss Stunden und Lohn », étape 6
 const echt = async (name, args) => { const { supabase } = await import("../../supabase.js"); if (!supabase) return { error: { code: "PGRST202" } }; return supabase.rpc(name, args); };
 
-/** @returns [{ monat, person, bezahltAm, von, zurueck: null | { von, grund } }] ; null = nicht gelesen ; undefined = le serveur n'a pas (encore) cette porte, l'étape n'existe pas */
+/** @returns [{ monat, person, bezahltAm, von, ts (l'heure de la confirmation), zurueck: null | { von, grund } }] ; null = nicht gelesen ; undefined = le serveur n'a pas (encore) cette porte, l'étape n'existe pas */
 export async function auszahlungenLesen(rpc = echt) {
   if (rpc === echt && (DEMO || istGlobalDemo() || !istTeamModus())) return undefined;
   let r; try { r = await rpc("lohn_auszahlungen_lesen", {}); } catch { return null; }
   if (r && r.error) return FEHLT.has(s(r.error.code)) ? undefined : null;
-  return r && Array.isArray(r.data) ? r.data.map((x) => ({ monat: s(x.monat), person: s(x.person), bezahltAm: s(x.bezahlt_am).slice(0, 10), von: s(x.von), zurueck: x.zurueck_ts ? { von: s(x.zurueck_von), grund: s(x.zurueck_grund) } : null })) : null;
+  return r && Array.isArray(r.data) ? r.data.map((x) => ({ monat: s(x.monat), person: s(x.person), bezahltAm: s(x.bezahlt_am).slice(0, 10), von: s(x.von), ...(x.ts ? { ts: s(x.ts) } : {}), zurueck: x.zurueck_ts ? { von: s(x.zurueck_von), grund: s(x.zurueck_grund) } : null })) : null;
 }
 const FEHLER = Object.freeze({ "42501": "Nur die Administration bestätigt die Auszahlung.", "22023": "Nicht gespeichert: Bitte Tag, Personen und Grund prüfen." });
 // la preuve est dans la table ; le Verlauf la montre au même endroit que le reste de la paie, sans nom ni montant (« spure » : la porte que le banc K-1676 lit)

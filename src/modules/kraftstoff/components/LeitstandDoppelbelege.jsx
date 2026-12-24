@@ -11,7 +11,7 @@
 //  Le droit est nommé (`kraftstoff.doppelbeleg_freigeben`) ; sans lui les
 //  boutons ne s'offrent pas, et la porte refuserait de toute façon.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { kfWort } from "../kfWort.js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -45,7 +45,7 @@ export default function LeitstandDoppelbelege({ wer = "", drole, schreibRechte =
       if (!a || !a.ok) return;
       await kraftstoffRepository.doppelbelegFreigeben({ versuchId: v.id, grund: (a.text || "").trim(),
         bearbeiter: wer, rolle: drole, schreibRechte });
-      toast && toast(tt("Zweitbeleg freigegeben — der Absender kann erneut senden"));
+      toast && toast(kfWort(tt("Zweitbeleg freigegeben — der Absender kann erneut senden")));
       fertig();
     } catch (e) { toast && toast(e.message, "err"); fertig(); }
     finally { setBusy((b) => (b === v.id ? null : b)); }
@@ -61,7 +61,7 @@ export default function LeitstandDoppelbelege({ wer = "", drole, schreibRechte =
       if (!a || !a.ok) return;
       await kraftstoffRepository.doppelVersuchVerwerfen({ versuchId: v.id, grund: (a.text || "").trim(),
         bearbeiter: wer, rolle: drole, schreibRechte });
-      toast && toast(tt("Doppelter Beleg verworfen"));
+      toast && toast(kfWort(tt("Doppelter Beleg verworfen")));
       fertig();
     } catch (e) { toast && toast(e.message, "err"); fertig(); }
     finally { setBusy((b) => (b === v.id ? null : b)); }

@@ -19,6 +19,7 @@ import { effektiveStufe, vertragsModus } from "../../autonomie/zulaessigkeit.js"
 
 // règle « vague 2 » (reinheit.test.js) : ce banc n'importe que v2 et node: — la clé est donc lue par le lecteur injecté `an` (l'appelant le passe), et le lecteur par défaut est prouvé « éteint » sans carte
 const GUT = (n) => ({ faelle: n, besser: n - 1, schlechter: 1 });
+const EINS = { faelle: 1, besser: 1, schlechter: 0 };
 const ALT = 0.5, NEU = 0.6;
 const base = (extra = {}) => ({ alt: ALT, neu: NEU, nachgespielt: GUT(8), beobachtet: GUT(6), ...extra });
 
@@ -53,20 +54,23 @@ describe("① clé AN : rejoué → observé → niveau, ancienne valeur gardée
     const ja = schwelleAdoption(base({ modus: "nach_ja", entscheidung: "ja" }));
     expect(ja.adoption).toBe("ja"); expect(ja.text).toBe("Mit deinem Ja übernommen"); expect(ja.autonomErlaubt).toBe(false);
   });
-  it("niveau 4–5 : « allein_moeglich » SEULEMENT avec assez de cas (≥ 5 rejoués ET ≥ 5 observés) ET avantage dans les deux mesures", () => {
-    const ok = schwelleAdoption(base({ nachgespielt: GUT(SCHWELLE_MINDEST_FAELLE), beobachtet: GUT(SCHWELLE_MINDEST_FAELLE), modus: "allein" }));
+  it("niveau 4–5 : « allein_moeglich » avec un avantage dans les deux mesures", () => {
+    const ok = schwelleAdoption(base({ nachgespielt: GUT(5), beobachtet: GUT(5), modus: "allein" }));
     expect(ok.adoption).toBe("allein_moeglich"); expect(ok.autonomErlaubt).toBe(true); expect(ok.genug).toBe(true); expect(ok.ausgefuehrt).toBe(false);
     expect(ok.text).toBe("Selbstständige Übernahme möglich · du kannst widersprechen");
   });
-  it("quatre cas ne suffisent pas (§15.1) : 4 rejoués ou 4 observés → « mensch », pas d'adoption autonome", () => {
-    expect(SCHWELLE_MINDEST_FAELLE).toBe(5);
-    for (const o of [{ nachgespielt: GUT(4) }, { beobachtet: GUT(4) }, { nachgespielt: GUT(4), beobachtet: GUT(4) }]) {
+  it("24.12 : plus de plancher de 5 cas ; une mesure suffit, seul l'appelant demande plus", () => {
+    expect(SCHWELLE_MINDEST_FAELLE).toBe(1);
+    for (const o of [{ nachgespielt: GUT(4) }, { beobachtet: GUT(4) }, { nachgespielt: EINS, beobachtet: EINS }]) {
       const r = schwelleAdoption(base({ ...o, modus: "allein" }));
-      expect(r.adoption).toBe("mensch"); expect(r.genug).toBe(false); expect(r.autonomErlaubt).toBe(false); expect(r.text).toContain("Zu wenige Fälle");
+      expect(r.adoption).toBe("allein_moeglich"); expect(r.genug).toBe(true); expect(r.autonomErlaubt).toBe(true); expect(r.ausgefuehrt).toBe(false);
     }
-    expect(schwelleAdoption(base({ nachgespielt: GUT(4), modus: "allein", mindestFaelle: 1 })).autonomErlaubt).toBe(false);   // l'appelant ne peut pas abaisser le plancher
-    expect(schwelleAdoption(base({ modus: "allein", mindestFaelle: 7 })).adoption).toBe("mensch");   // … mais il peut l'élever : 6 observés < 7
+    const r = schwelleAdoption(base({ modus: "allein", mindestFaelle: 7 }));   // l'appelant demande 7 : 6 observés < 7
+    expect(r.adoption).toBe("mensch"); expect(r.text).toContain("Zu wenige Fälle"); expect(r.text).toContain("mindestens 7");
     expect(schwelleAdoption(base({ modus: "allein", mindestFaelle: 6 })).adoption).toBe("allein_moeglich");
+    // sans avantage dans les deux mesures, ou sans niveau « allein » : jamais seul, quel que soit le nombre de cas
+    expect(schwelleAdoption(base({ nachgespielt: { faelle: 1, besser: 0, schlechter: 1 }, modus: "allein" })).autonomErlaubt).toBe(false);
+    expect(schwelleAdoption(base({ nachgespielt: EINS, beobachtet: EINS, modus: "nach_ja" })).autonomErlaubt).toBe(false);
   });
   it("niveau non lu (null, inconnu) → « Stufe nicht gelesen · ein Mensch entscheidet », jamais autonom", () => {
     for (const m of [null, undefined, "unbekannt", 4]) { const r = schwelleAdoption(base({ modus: m })); expect(r.adoption).toBe("mensch"); expect(r.text).toBe("Stufe nicht gelesen · ein Mensch entscheidet"); expect(r.autonomErlaubt).toBe(false); }

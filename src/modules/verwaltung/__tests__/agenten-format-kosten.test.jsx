@@ -322,7 +322,7 @@ describe("le formatage n'a RIEN changé au métier", () => {
     setActiveLang("fr");
     const fr = rendre();
     expect(fr).not.toContain("Noch keine Kostenpositionen.");
-    expect(fr, "les montants, eux, restent en virgule allemande (maison Josan)").toContain("1.599,75 €");
+    expect(fr, "les montants, eux, restent en virgule allemande (maison Wily)").toContain("1.599,75 €");
     setActiveLang("de");
   });
 });

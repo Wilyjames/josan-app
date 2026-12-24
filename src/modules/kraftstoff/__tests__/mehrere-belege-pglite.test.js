@@ -299,12 +299,14 @@ describe("⑥ coût du trigger trg_13_fuelreq_beleg_teile", () => {
     }
     return Math.min(...zeiten);
   };
-  const vergleich = async (S) => {
+  // `rundenMit` (24.12.2026, Z5) : 25 pour la version en service. L'ancienne (005000, retirée) coûte ≈ 8 s par écriture à 5000 Belege : 56 écritures
+  // faisaient ≈ 10 min et le banc était coupé sans résultat. Deux mesures suffisent là : le minimum de deux est au moins celui de 25, et le seuil est à 50 ms.
+  const vergleich = async (S, rundenMit = 25) => {
     await stand(S);
     await bank();
-    await messen("kmb_bank_ohne", S, 3); await messen("kmb_bank_mit", S, 3);   // échauffement
+    await messen("kmb_bank_ohne", S, 3); if (rundenMit >= 25) await messen("kmb_bank_mit", S, 3);   // échauffement
     const ohne = await messen("kmb_bank_ohne", S);
-    const mit = await messen("kmb_bank_mit", S);
+    const mit = await messen("kmb_bank_mit", S, rundenMit);
     return { ohne: Math.round(ohne * 10) / 10, mit: Math.round(mit * 10) / 10, mehr: Math.round((mit - ohne) * 10) / 10 };
   };
   // Les seuils (M3, 01.12, robustes sous charge) : jugés sur un JEU de mesures du même passage, par une seule fonction,
@@ -331,7 +333,7 @@ describe("⑥ coût du trigger trg_13_fuelreq_beleg_teile", () => {
     try {
       await readFrom(SCHALTER, null);
       await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261201005010_kraftstoff_mehrere_belege_schnell_inverse.sql", "utf8")));
-      alt = { k5: await vergleich(S5), k05: await vergleich(S05) };
+      alt = { k5: await vergleich(S5, 2), k05: await vergleich(S05) };
     } finally { await db.exec("rollback"); }
     const zeile1 = ["[perf] sans Teile (ms, minimum de 25 ; k5 = 5000, k05 = 500) — AN", JSON.stringify(an), "AUS", JSON.stringify(aus), "005000", JSON.stringify(alt)].join(" ");
     console.log(zeile1); if (process.env.MEHRERE_BELEGE_MESSUNG) fs.appendFileSync(process.env.MEHRERE_BELEGE_MESSUNG, zeile1 + "\n");
@@ -350,7 +352,7 @@ describe("⑥ coût du trigger trg_13_fuelreq_beleg_teile", () => {
       await readFrom(SCHALTER, null);
       await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261201005010_kraftstoff_mehrere_belege_schnell_inverse.sql", "utf8")));
       await readFrom(SCHALTER, "an");
-      alt = await vergleich(S);
+      alt = await vergleich(S, 2);
     } finally { await db.exec("rollback"); }
     const zeile2 = ["[perf] 5000 dont 500 à Teile (ms, minimum de 25) — 005010", JSON.stringify(r), "005000", JSON.stringify(alt)].join(" ");
     console.log(zeile2); if (process.env.MEHRERE_BELEGE_MESSUNG) fs.appendFileSync(process.env.MEHRERE_BELEGE_MESSUNG, zeile2 + "\n");

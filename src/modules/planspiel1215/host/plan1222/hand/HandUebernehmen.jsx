@@ -57,7 +57,7 @@ function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft, accord, onDatum
 }
 
 /** props : signature dans _vertrag.js ; `porten` et `eingebettet` : bancs et HandGesten. */
-export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, weg: gewaehlt = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false, zuWort = "Abbrechen", jaWort = "", accordAn = villeFristenAn(), tor = null, nachTor = null, schonFertig = false }) {
+export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, weg: gewaehlt = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false, zuWort = "Abbrechen", jaWort = "", accordAn = villeFristenAn(), tor = null, nachTor = null, schonFertig = false, nach = null, standUnten = false }) {   // nach : ce qui se lit APRÈS les pas, avant le Ja (GesteEmpfang : « noch offen ») ; standUnten : l'heure de lecture une seule fois, en bas
   const wegTitel = (gewaehlt && gewaehlt.titel) || "", wegGrund = (gewaehlt && gewaehlt.grund) || "";   // weg : { titel, grund } du chemin choisi, gardé au Verlauf
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const [liste, setListe] = useState(aktionen), [seit, setSeit] = useState(simuliertAm);
@@ -114,6 +114,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
     ersetzen: (id, werte) => { const akt = plan.schritte.map((x) => (x.id === id ? { ...x.aktion, werte, basis: undefined } : { ...x.aktion, basis: x.lage })); setListe(akt); lesen(akt, seit); } } : null;
   const kopf = erg ? erg.satz : laeuft ? `${jetzt === 1 ? "Der Schritt wird" : `${jetzt} Schritte werden`} gerade gemacht …` : neuSatz ? `${neuSatz} Noch ist nichts passiert.` : plan ? (plan.veraltet ? "Der Stand hat sich geändert. So wird nichts übernommen." : plan.schonFertig && plan.schritte.every((s) => s.stand === S.erledigt) ? "Alles ist schon so eingetragen. Es gibt nichts zu tun." : !nimmt ? (accordAn ? "So kann nichts übernommen werden." : "So kann hier kein Schritt gemacht werden.") : `${nimmt} von ${plan.schritte.length} ${plan.schritte.length === 1 ? "Schritt" : "Schritten"} ${nimmt === 1 ? "wird" : "werden"} jetzt wirklich gemacht.`) : "";
   const fuss = da ? <Gesten>
+    {!erg && !plan.veraltet && plan.schritte.some((s) => s.stand === S.nichtGelesen) ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => neuLesen()}>Noch einmal prüfen</Knopf> : null}
     {!erg && plan.veraltet ? <Knopf art="haupt" onClick={() => (onNeuRechnen ? onNeuRechnen() : neuLesen())}>{onNeuRechnen ? "Neu rechnen" : "Mit dem Stand von jetzt prüfen"}</Knopf>
       : !erg && plan.basisFehlt && !gesehen ? <Knopf art="haupt" onClick={() => setGesehen(true)}>Liste geprüft</Knopf>
         : !erg && !(plan.schonFertig && plan.schritte.every((s) => s.stand === S.erledigt)) && (accordAn || nimmt || laeuft || weg.length) ? <Knopf art="haupt" gesperrt={jaZu} onClick={ja} data-hand-ja="">{laeuft ? "Läuft …" : jaWort ? jaWort : accordAn && !nimmt ? "Ja, übernehmen" : `Ja, ${nimmt === 1 ? "diesen Schritt" : `diese ${nimmt} Schritte`} übernehmen`}</Knopf> : null}
@@ -123,7 +124,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
     {onZu ? <Knopf onClick={onZu}>{erg ? "Schließen" : zuWort}</Knopf> : null}
   </Gesten> : null;
   return (
-    <Blatt titel={titel} unter={seit && !erg ? `Probe von ${uhr(seit)}` : plan && !erg ? `Stand von ${uhr(plan.gelesenAm)}` : ""} onZu={onZu && !eingebettet ? onZu : undefined} eingebettet={eingebettet} fuss={fuss}>
+    <Blatt titel={titel} unter={seit && !erg ? `Probe von ${uhr(seit)}` : plan && !erg && !standUnten ? `Stand von ${uhr(plan.gelesenAm)}` : ""} onZu={onZu && !eingebettet ? onZu : undefined} eingebettet={eingebettet} fuss={fuss}>
       <div data-hand={erg ? erg.stand : plan ? "liste" : "liest"} aria-busy={laeuft || !da ? "true" : undefined}>
         <p className="hd-satz" role="status" aria-live="polite">{kopf}</p>
         {fehler ? <Fehler titel={fehler}><Gesten><Knopf onClick={() => neuLesen()}>Neu lesen</Knopf></Gesten></Fehler> : !da ? <Laden>Der Stand wird gelesen …</Laden> : null}
@@ -131,6 +132,8 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
         {plan && !erg && plan.basisFehlt ? <p className="hd-grund">Die Probe sagt nicht, auf welchem Stand sie beruht. Die Liste unten ist eben neu gelesen: bitte prüfen.</p> : null}
         {da ? <Teil><ol className="hd-liste">{da.schritte.map((s) => <Pas key={s.id} s={s} vorher={!erg} laeuft={laeuft} weg={!erg && weg.includes(s.id)} porten={porten} accord={accord} onZurueck={zurueck} onDatum={mitDatum}
           onWeg={da.schritte.length > 1 ? (id) => setWeg((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id])) : null} />)}</ol></Teil> : null}
+        {!erg ? nach : null}
+        {standUnten && plan && !erg && !seit ? <p className="hd-neben" data-hand-stand="">Stand von {uhr(plan.gelesenAm)}</p> : null}
       </div>
     </Blatt>
   );

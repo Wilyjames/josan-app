@@ -29,6 +29,8 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 import { URLAUB_MINIMUM_WOCHEN } from "../../lib/urlaubRegel.js";
 import { arbeitstageAnzahl } from "../../lib/arbeitstage.js";
 import { anspruchQuelle } from "./urlaubAnspruch.js";
+import { minimumImJahr } from "./urlaubAnteilig.js";
+import { kontoFolgtPerson } from "./urlaubEinheit.js";
 
 export const URLAUB_MINIMUM_SCHALTER = "verwaltung:urlaub_unter_minimum";
 
@@ -95,7 +97,7 @@ export function urlaubWertEffektiv(ma, konto = null, jahr = null) {
 
 /** La phrase. Elle dit le chiffre, la règle, la source — et que RIEN n'est
  *  changé, parce que c'est la première question qu'on se pose en la lisant. */
-export function unterMinimumSatz({ wert, minimum, tageJeWoche, quelle, feld }) {
+export function unterMinimumSatz({ wert, minimum, tageJeWoche, quelle, feld, anteilig = false }) {
   const wochen = Math.round((wert / tageJeWoche) * 100) / 100;
   const woher = feld === FELD_KONTO ? "im Urlaubskonto"
     : feld === FELD_FICHE ? "aus „Urlaub/J.“ der Stammdaten"
@@ -104,7 +106,7 @@ export function unterMinimumSatz({ wert, minimum, tageJeWoche, quelle, feld }) {
     ? " Der Wert kommt aus dem Standard — die Option „Gesetzliches Minimum als Untergrenze“ hebt ihn an."
     : " Der Wert bleibt unverändert; nichts wird gespeichert.";
   return `${wert} Tage ${woher} = ${wochen} Wochen bei ${tageJeWoche} Zähltagen je Woche. `
-    + `Das gesetzliche Minimum sind ${URLAUB_MINIMUM_WOCHEN} Wochen (${minimum} Tage).${dazu}`;
+    + (anteilig ? `Das gesetzliche Minimum sind im Jahr des Ein- oder Austritts anteilig ${minimum} Tage.${dazu}` : `Das gesetzliche Minimum sind ${URLAUB_MINIMUM_WOCHEN} Wochen (${minimum} Tage).${dazu}`);
 }
 
 /** LE HINWEIS, ou `null`. Lecture seule : il n'écrit rien, ne lit aucun
@@ -117,10 +119,11 @@ export function urlaubUnterMinimum(ma, konto = null, jahr = null, datum = null) 
   if (!urlaubMinimumHinweisAn()) return null;
   const e = urlaubWertEffektiv(ma, konto, jahr);
   if (e.wert == null) return null;
-  const tageJeWoche = zaehlTageJeWoche(ma, datum || minimumStichtag(jahr));
-  const minimum = URLAUB_MINIMUM_WOCHEN * tageJeWoche;
+  //  24.12 : ein Konto, das Montag bis Freitag abzieht, wird auch so geprüft (wie ohne `lohn:urlaub_regel_tage`) ; im Jahr eines Teilurlaubs zählt der Anteil.
+  const tageJeWoche = konto && !kontoFolgtPerson(konto) ? 5 : zaehlTageJeWoche(ma, datum || minimumStichtag(jahr));
+  const voll = URLAUB_MINIMUM_WOCHEN * tageJeWoche, minimum = minimumImJahr(voll, ma, jahr);
   if (!(e.wert < minimum)) return null;
-  const kern = { wert: e.wert, minimum, wochen: URLAUB_MINIMUM_WOCHEN, tageJeWoche, feld: e.feld, quelle: e.quelle };
+  const kern = { wert: e.wert, minimum, wochen: URLAUB_MINIMUM_WOCHEN, tageJeWoche, feld: e.feld, quelle: e.quelle, ...(minimum < voll ? { anteilig: true } : {}) };
   return { ...kern, satz: unterMinimumSatz(kern) };
 }
 

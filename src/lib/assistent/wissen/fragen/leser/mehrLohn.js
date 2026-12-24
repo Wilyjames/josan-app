@@ -6,12 +6,14 @@ import { vertragVon, istMinijob } from "../../../../vertrag.js";
 import { austritte } from "../../../../stammdaten.js";
 import { hatRecht } from "../../../../rechte.js";
 import { darfLohnGeld } from "./lohnGeld.js";
-import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, istOrt, istPerson, beruehrt, inZeit, datum, tagWort, monatWort, plusTage, spanne, txt, lebt, einmal, euro, aktive } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, istOrt, istPerson, beruehrt, inZeit, datum, tagWort, monatWort, plusTage, spanne, txt, lebt, einmal, euro, aktive, leerImFeld } from "../werkzeug.js";
 
 const MONAT = { view: "lohnmonat" }, STAMM = { view: "stamm" }, PLAN = { view: "plan" };
 export const darfKrankZahl = (drole) => !!drole && (hatRecht("personal.gesundheit_lesen", drole, ["master", "chefin", "verwaltung"]) || hatRecht("lohn.betraege_lesen", drole, ["master", "chefin", "lohn"]));
 const vertragsZiel = (x) => (x.menu.includes("stamm") ? STAMM : MONAT);
 
+/** Les sortes de Zuschlag, par le nom que la règle du Lohn leur donne. */
+const ZUSCHLAG_ART = [["nacht", /nacht/i, "Nachtzuschlag"], ["sonntag", /sonn/i, "Sonntagszuschlag"], ["feiertag", /feier/i, "Feiertagszuschlag"]];
 export const MEHR_LOHN = {
   "lohn-f21": {
     titel: "Zuschläge in Zahlen", quelle: "Lohn-Monat (Zuschläge je Person)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: ["lohnGeld"],
@@ -19,8 +21,14 @@ export const MEHR_LOHN = {
       const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), bisher = mk >= x.heute.slice(0, 7) ? " bisher" : ""; if (!jetzt) return { gemessen: false, kopf: `Zuschläge im ${wort}: nicht gelesen.`, zeilen: [], ziel: MONAT };
       const Z = jetzt.zeilen.filter((z) => istPerson(x, z.name, z.maId)), l = Z.filter((z) => z.zuschlagSum > 0).sort((a, b) => b.zuschlagSum - a.zuschlagSum || a.name.localeCompare(b.name)), ohne = Z.reduce((n, z) => n + z.ohneSatz, 0);
       const grenze = ohne ? `${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Stundensatz, dort fehlt auch der Zuschlag.` : "Baustellen, ohne das Büro.";
+      const art = ZUSCHLAG_ART.find(([k]) => new RegExp(`^(?:⇢\\S+\\s+)?art ${k}`, "i").test(txt(x.f.text))), std = (h) => `${Number(h).toLocaleString("de-DE", { maximumFractionDigits: 2 })} Std.`, mitArten = Z.some((z) => Array.isArray(z.zuschlaege));
+      if (art && mitArten) {   // « Wie viele Nachtstunden hatte … ? », « Wer hat Feiertagszuschlag bekommen? » : die Stunden und der Betrag dieser einen Zuschlagsart, wie die Zeile des Lohn-Monats sie trägt
+        const je = Z.map((z) => ({ z, t: (z.zuschlaege || []).filter((y) => art[1].test(y.name)) })).map(({ z, t }) => ({ name: z.name, h: t.reduce((n, y) => n + y.h, 0), eur: t.reduce((n, y) => n + y.eur, 0) })).filter((e) => e.h > 0 || e.eur > 0).sort((a, b) => b.h - a.h || a.name.localeCompare(b.name));
+        if (x.f.person) return satz(je.length ? `${x.f.person}, ${wort}:${bisher} ${std(je[0].h)} mit ${art[2]}, ${euro(je[0].eur)}.` : `${x.f.person}, ${wort}:${bisher} keine Stunden mit ${art[2]}.`, [], { ziel: MONAT, grenze });
+        return satz(je.length ? `${wort}:${bisher} ${zahlWort(je.length, "Person hat", "Personen haben")} ${art[2]} bekommen, zusammen ${std(je.reduce((n, e) => n + e.h, 0))} und ${euro(je.reduce((n, e) => n + e.eur, 0))}.` : `${wort}: Niemand hat${bisher} ${art[2]} bekommen.`, je.map((e) => ({ text: `${e.name}: ${std(e.h)}, ${euro(e.eur)}`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze });
+      }
       if (!l.length) return satz(`${wort}: ${x.f.person || "Niemand"} hat${bisher}${x.f.person ? " keine" : ""} Zuschläge.`, [], { ziel: MONAT, grenze });
-      if (x.f.person) return satz(`${x.f.person}, ${wort}:${bisher} ${euro(l[0].zuschlagSum)} Zuschläge.`, [], { ziel: MONAT, grenze });
+      if (x.f.person) return satz(`${x.f.person}, ${wort}:${bisher} ${euro(l[0].zuschlagSum)} Zuschläge.`, (l[0].zuschlaege || []).map((y) => ({ text: `${y.name}: ${std(y.h)}, ${euro(y.eur)}`, ziel: MONAT })), { ziel: MONAT, grenze });
       return satz(`${wort}:${bisher} ${euro(l.reduce((s, z) => s + z.zuschlagSum, 0))} Zuschläge für ${zahlWort(l.length, "Person", "Personen")}.`, l.map((z) => ({ text: `${z.name}: ${euro(z.zuschlagSum)}`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze });
     },
   },
@@ -44,7 +52,7 @@ export const MEHR_LOHN = {
       const zeile = (m) => ({ text: `${txt(m.name)}: ${(vertragVon(m) || {}).label || "keine Art eingetragen"}`, ziel }), nachName = (a, b) => txt(a.name).localeCompare(txt(b.name));
       if (/ohne/.test(t)) { const l = da.filter((m) => !vertragVon(m)).sort(nachName); return satz(l.length ? `Bei ${zahlWort(l.length, "Person", "Personen")} ist keine Vertragsart eingetragen.` : `Bei allen ${da.length} aktiven Mitarbeitern ist eine Vertragsart eingetragen.`, l.map((m) => ({ text: txt(m.name), ziel })), { ziel, max: 30, grenze: "Ob ein Vertrag unterschrieben ist, führt die App nicht." }); }
       const art = /minijob|geringf/.test(t) ? ["einen Minijob", istMinijob] : /teilzeit/.test(t) ? ["Teilzeit", (m) => /^teilzeit/.test(txt(m.vertrag))] : /vollzeit/.test(t) ? ["Vollzeit", (m) => /^vollzeit/.test(txt(m.vertrag))] : /werkstudent/.test(t) ? ["einen Vertrag als Werkstudent", (m) => /^werkstudent/.test(txt(m.vertrag))] : null, ohne = da.filter((m) => !vertragVon(m)).length;
-      if (art && ohne === da.length) return { gemessen: false, kopf: "Verträge: nicht gelesen.", zeilen: [], ziel, grenze: x.f.person ? `Bei ${x.f.person} ist keine Vertragsart eingetragen.` : "Bei niemandem ist die Vertragsart eingetragen." };
+      if (art && ohne === da.length) return leerImFeld(x.f.person ? `Bei ${x.f.person} ist keine Vertragsart eingetragen.` : "Bei niemandem ist die Vertragsart eingetragen.", ziel);
       if (art) { const l = da.filter((m) => vertragVon(m) && art[1](m)).sort(nachName); return satz(`${l.length ? zahlWort(l.length, "Person hat", "Personen haben") : "Niemand hat"} ${art[0]}.`, l.map(zeile), { ziel, max: 30, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Person", "Personen")} ist keine Vertragsart eingetragen.` } : {}) }); }
       const je = new Map(); for (const m of da) { const k = (vertragVon(m) || {}).label || "keine Art eingetragen"; je.set(k, (je.get(k) || 0) + 1); }
       return satz(`${zahlWort(da.length, "Mitarbeiter ist", "Mitarbeiter sind")} aktiv${ohne ? `, bei ${ohne} fehlt die Vertragsart` : ""}.`, [...je].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ text: `${k}: ${zahlWort(n, "Person", "Personen")}`, ziel })), { ziel });

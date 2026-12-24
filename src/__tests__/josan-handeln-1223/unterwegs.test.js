@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 const an = vi.hoisted(() => ({ wert: true }));
 vi.mock("../../modules/assistent/handelnKonto.js", async (o) => ({ ...(await o()), kontoHandelnAn: () => an.wert }));
-const { unterwegs, kurzGesagt, ergebnisGesagt, fertigGelesen, ausNebensatz, ortImSatz } = await import("../../modules/assistent/unterwegs.js");
+const { unterwegs, fragtZurueck, kurzGesagt, ergebnisGesagt, fertigGelesen, ausNebensatz, ortImSatz } = await import("../../modules/assistent/unterwegs.js");
 const { emptyBlock } = await import("../../lib/woche.js"); const { teamAmTag } = await import("../../modules/assistent/handelnEmpfaenger.js");
 
 const JETZT = new Date("2026-12-24T05:00:00Z");   // Donnerstag
@@ -16,7 +16,7 @@ const u = (q, { faden = [], w = welt(), k = K } = {}) => unterwegs(q, { welt: w,
 const texte = (r) => r.f.saetze.map((s) => s.text), eineFrage = (r) => expect(texte(r).join(" ").match(/\?/g) || []).toHaveLength(r.f.art === "praezisierung" && /\?$/.test(texte(r).at(-1)) ? 1 : 0);
 beforeEach(() => { an.wert = true; });
 
-describe("Josan unterwegs", () => {
+describe("Wily unterwegs", () => {
   it("le banc a bien son monde", () => { expect(teamAmTag(welt(), "Beispielhausen Bf", "2026-12-24").map((x) => x.name)).toEqual(["Dario Beispiel"]); });
   it("clé AUS, ou sans profil de bureau : rien ne change", () => { an.wert = false; expect(u("Dario Beispiel ist heute krank")).toBeNull(); an.wert = true; expect(u("Dario Beispiel ist heute krank", { k: { person: K.person } })).toBeNull(); });
   it("quelqu'un manque : ce qui est vrai, une question, les liens ; jamais le mot « krank »", () => {
@@ -25,7 +25,7 @@ describe("Josan unterwegs", () => {
     expect(texte(u("Dario ist krank", { w: welt({ antraege: null }) }))[0]).toMatch(/nicht gelesen/); expect(texte(u("Ida Fantasius ist krank")).at(-1)).toBe("Soll die Verwaltung die Abwesenheit eintragen?");
   });
   it("moi, une question, ou un nom double : pas la même réponse", () => { expect(u("Ich bin krank")).toBeNull(); expect(u("Emil Leitung ist krank")).toBeNull(); expect(u("Wer ist heute krank?")).toBeNull(); expect(texte(u("Johanna ist krank"))).toEqual(["Mehrere Personen heißen Johanna.", "Wen meinst du? Sag bitte Vor- und Nachnamen."]); });
-  it("« ja » répond à la question de Josan, « ihn » est la personne dont on parle", async () => {
+  it("« ja » répond à la question de Wily, « ihn » est la personne dont on parle", async () => {
     const r = u("Dario Beispiel ist heute krank"), faden = [{ id: "a1", text: "Dario Beispiel ist heute krank", f: r.f }]; expect(u("ja", { faden }).satz).toBe("Wer kann am 24.12.2026 für Dario Beispiel einspringen?"); expect(texte(u("nein danke", { faden }))).toEqual(["Gut, ich mache nichts."]); expect(u("ja")).toBeNull();
     const e = u("Wer kann für ihn einspringen", { faden }), f = await e.lies(welt(), async (o) => { expect(o).toMatchObject({ person: "Dario Beispiel", von: "2026-12-24", bis: "2026-12-24" }); return { gelesen: true, stellen: [{ baustelle: "Beispielhausen Bf", zeit: "07:00-15:00", personen: [{ name: "Ida Fantasius", offen: ["Nachweis noch nicht geprüft"] }, { name: "Kira Vorlage", offen: [] }] }] }; });
     expect(f.saetze.map((s) => s.text)).toEqual(["Für Dario Beispiel heute passt Ida Fantasius am besten.", "Vorher klären: Nachweis noch nicht geprüft.", "Beispielhausen Bf, 07:00-15:00.", "Danach: Kira Vorlage.", "Soll ich das im Plan vorbereiten?"]); expect(f.vorschlaege[0].frage).toBe("Such einen Ersatz für Dario Beispiel am 24.12.2026");
@@ -35,7 +35,7 @@ describe("Josan unterwegs", () => {
     expect(u("Wir kommen heute eine Stunde später nach Beispielhausen").satz).toBe("Schick dem Team von Beispielhausen Bf am 24.12.2026 eine Nachricht: Wir kommen heute eine Stunde später.");
     const r = u("Wir stehen im Stau"); eineFrage(r); expect(r.f.vorschlaege.map((v) => v.text)).toEqual(["Beispielhausen Bf", "Musterstadt Gbf"]); expect(u("Musterstadt", { faden: [{ id: "a", text: "Wir stehen im Stau", f: r.f }] }).satz).toBe("Schick dem Team von Musterstadt Gbf am 24.12.2026 eine Nachricht: Wir stehen im Stau."); expect(u("Wer kommt heute später?")).toBeNull();
   });
-  it("une nouvelle dictée sans deux-points ; sans texte, Josan le demande", () => {
+  it("une nouvelle dictée sans deux-points ; sans texte, Wily le demande", () => {
     expect(u("Schick der Kolonne in Musterstadt wir kommen eine Stunde später").satz).toBe("Schick dem Team von Musterstadt Gbf am 24.12.2026 eine Nachricht: Wir kommen eine Stunde später."); expect(u("Sag der Kolonne in Beispielhausen Bescheid, wir kommen später").satz).toMatch(/Nachricht: Wir kommen später\.$/);
     expect(u("Sag Kira Vorlage dass wir eine Stunde später kommen").satz).toBe("Schick Kira Vorlage eine Nachricht: Wir kommen eine Stunde später."); expect(u("Schick Ida Fantasius eine Nachricht Treffpunkt ist Tor Nord").satz).toBe("Schick Ida Fantasius eine Nachricht: Treffpunkt ist Tor Nord.");
     const r = u("Schick Ida Fantasius eine Nachricht"); expect(texte(r).at(-1)).toBe("Was soll ich schreiben?"); expect(u("Treffpunkt ist Tor Nord", { faden: [{ id: "a", text: "x", f: r.f }] }).satz).toBe("Schick Ida Fantasius eine Nachricht: Treffpunkt ist Tor Nord."); expect(u("Schick Ida Fantasius eine Nachricht: Dario ist krank")).toBeNull();
@@ -55,5 +55,7 @@ describe("Josan unterwegs", () => {
     const b = { befehl: { titel: "Nachricht senden", auftrag: {}, entwurf: { zeilen: [["An (6)", "A, B, C, D, E, F"], ["Wann", "24.12.2026, 14:00 Uhr"]] }, pruefungen: [] } }; expect(kurzGesagt(b)).toBe("Nachricht senden. An: 6 Personen. Wann: 24.12.2026, 14:00. Soll ich das machen?"); expect(fertigGelesen({ befehl: { pruefungen: [{ laeuft: true }] } })).toBe(false);
     expect(ergebnisGesagt({ befehl: {}, lauf: { ok: true } })).toBe("Erledigt."); expect(ergebnisGesagt({ befehl: {}, lauf: { ok: false, refus: { text: "Der Server hat nicht geantwortet." } } })).toBe("Nicht erledigt. Der Server hat nicht geantwortet."); expect(ergebnisGesagt({ befehl: {}, stand: "offen" })).toBe(""); expect(kurzGesagt({ f: { art: "refus", saetze: [{ text: "Gehört nicht zu dir.", kopf: true }] } }, { fragt: true })).toBe("Gehört nicht zu dir. Soll ich fragen?");
   });
+  it("un ordre du Lohn n'est pas une nouvelle dictée", () => { for (const q of ["Gib den Lohn von Dario Beispiel frei", "Schick Dario Beispiel seine Lohnabrechnung", "Schicke Dario Beispiel die Lohnabrechnung für November"]) expect(u(q), q).toBeNull(); expect(u("Schick Dario Beispiel eine Nachricht")).toBeTruthy(); expect(u("Sag Dario Beispiel, dass die Lohnabrechnung später kommt")).toBeTruthy(); });
+  it("après une question de Wily, le micro se rouvre ; après une réponse, non", () => { const r = u("Dario Beispiel ist heute krank"); expect(fragtZurueck(kurzGesagt({ f: r.f }))).toBe(true); expect(fragtZurueck("Erledigt.")).toBe(false); expect(fragtZurueck(kurzGesagt({ befehl: { titel: "Nachricht senden", auftrag: {}, entwurf: { zeilen: [["An", "A"]] }, pruefungen: [] } }))).toBe(true); });
   it("petits lecteurs", () => { expect(ausNebensatz("dass er morgen kommt.")).toBe("er kommt morgen"); expect(ortImSatz("in Probeheim", ["Probeheim Nord", "Probeheim Süd"]).mehrere).toHaveLength(2); });
 });

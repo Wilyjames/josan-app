@@ -3,7 +3,8 @@
 const OFFEN = "[data-anker='assistent.befehl'], [data-anker='assistent.praezisierung']", OBEN = { block: "start", behavior: "instant" }, UNTEN = { block: "nearest", behavior: "instant" };
 /** Soll das Ende zu sehen sein ? 9rem Kopf und Eingabe, 80 px Luft. */
 export function endeZeigen(karte) {
-  const frei = window.innerHeight - 9 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) - 80;
+  const offen = document.documentElement.hasAttribute("data-tastatur") && window.visualViewport;   // Tastatur offen : nur der sichtbare Teil
+  const frei = (offen ? offen.height : window.innerHeight) - 9 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) - 80;
   return !!karte.querySelector(OFFEN) || karte.offsetHeight <= frei;
 }
 export function insBild(karte) {

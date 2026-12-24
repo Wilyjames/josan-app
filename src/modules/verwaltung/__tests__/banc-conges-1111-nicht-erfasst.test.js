@@ -222,7 +222,7 @@ describe("banc congés · nicht erfasst · garde de source (les écrans lisent l
     const VB = lis("../components/VerwaltungBereich.jsx");
     expect(VB.match(/const std = urlaubAnspruchStandardFest\(m, k\.jahr\);/g) || []).toHaveLength(3);   // P1 P54 (d1), delta M5 (2xnd · 1) : la garde est la MÊME — l'écran passe toujours par `…Fest` — ; seule l'écriture a gagné l'ANNÉE DU COMPTE
     expect(VB).not.toMatch(/urlaubsAnspruchStandard\(m\)/);
-    expect(lis("../../maDesign2/stunden/Stunden.jsx")).toContain("const std = urlaubAnspruchStandardFest(ma || {}, kontoRoh.jahr);");   // P1 P54 (d1), delta M5 (2xnd · 1) : la garde est la MÊME — l'écran passe toujours par `…Fest` — ; seule l'écriture a gagné l'ANNÉE DU COMPTE
+    expect(lis("../../maDesign2/stunden/Stunden.jsx")).toContain("const stdKonto = urlaubAnspruchStandardFest(ma || {}, kontoRoh.jahr);");   // P1 P54 (d1), delta M5 (2xnd · 1) : la garde est la MÊME — l'écran passe toujours par `…Fest` — ; seule l'écriture a gagné l'ANNÉE DU COMPTE
     expect(lis("../../abwesenheit/useUrlaubVorschau.js")).toContain("standard: m ? urlaubAnspruchStandardFest(m, konto && konto.jahr) : null");   // P1 P54 (d1), delta M5 (2xnd · 1) : la garde est la MÊME — l'écran passe toujours par `…Fest` — ; seule l'écriture a gagné l'ANNÉE DU COMPTE
     const RU = lis("../../abwesenheit/resturlaub.js");
     expect(RU, "P1 P54 (d1), delta M5 (2xnd · 6) : ALLUMÉ, ce lecteur-là aussi passe par la porte").toContain("urlaubAnspruchStandardFest(m, k.jahr)");

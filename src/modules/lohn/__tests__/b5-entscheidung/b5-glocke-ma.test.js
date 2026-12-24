@@ -54,14 +54,16 @@ describe("P36 · N1 — la cloche au Mitarbeiter", () => {
     await expect(urlaubKuerzungRepository.entscheiden(A)).rejects.toThrow(/zuerst zurücknehmen/);
     expect(GLOCKE).toHaveLength(1);
   });
-  it("reprise puis nouvelle décision : une seconde cloche, d'une autre clé", async () => {
+  it("reprise puis nouvelle décision : la reprise sonne, la nouvelle décision aussi, chacune sous sa clé", async () => {
     urlaubKuerzungEntscheidungSetzen(true);
     await urlaubKuerzungRepository.entscheiden(A);
     await urlaubKuerzungRepository.zuruecknehmen({ maId: "b5", jahr: 2026, monat: "2026-10", grund: "Irrtum", drole: "lohn" });
     await new Promise((r) => setTimeout(r, 2));
     await urlaubKuerzungRepository.entscheiden({ ...A, entscheidung: "nicht", tage: 0, grund: "Vereinbarung" });
-    expect(GLOCKE).toHaveLength(2);
-    expect(GLOCKE[1].id).not.toBe(GLOCKE[0].id);
+    // 24.12 : la reprise sonne aussi (décision, reprise, nouvelle décision), chacune une fois et sous sa propre clé
+    expect(GLOCKE).toHaveLength(3);
+    expect(new Set(GLOCKE.map((g) => g.id)).size).toBe(3);
+    expect(GLOCKE.map((g) => /zurückgenommen/.test(g.text))).toEqual([false, true, false]);
   });
   it("sans maId (vide ou absent) : aucune cloche vers « ma: » ou « ma:undefined », la décision reste écrite", async () => {
     urlaubKuerzungEntscheidungSetzen(true);

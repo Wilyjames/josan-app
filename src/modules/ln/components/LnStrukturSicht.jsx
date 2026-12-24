@@ -19,7 +19,7 @@ import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { LnSec } from "./LnSec.jsx";
 import { mgmtBilanz } from "../management.js";
-import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge, entscheidungFehlt } from "../lnStruktur.js";
+import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge, entscheidungFehlt, istEntschieden, entscheidungsRec } from "../lnStruktur.js";
 import { lnRecAkzeptiert } from "../logic.js"; import { lnOffenSatz } from "../lnZahlen1223.js";
 import { ErledigtHuelle } from "./LnErledigt.jsx"; import LnLage from "./LnLage.jsx"; import { lnLageAn } from "../lnLage1223.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN
@@ -105,7 +105,7 @@ export default function LnStrukturSicht({
     const vollstaendig = postfachGelesen && !postfachFehler;
     // la règle « erledigt » (03.12) : ce qui a été décidé cette semaine sort de la file et descend dans « ✓ Erledigt »
     // revue M3 (03.12) ② : « angenommen » = le MÊME juge que LnZentrale (lnRecAkzeptiert) ; « abgelehnt » : la décision est prise
-    const entschieden = L.filter((e) => (e.lnStatus === "akzeptiert" && lnRecAkzeptiert(e.rec)) || e.lnStatus === "abgelehnt");
+    const entschieden = L.filter(istEntschieden);
     return (<>
       {lnLageAn() ? <LnLage liste={L} file={f} gelesen={vollstaendig} onSeg={onSeg} /> : null}
       <LnSec n="📥" t={`Zu prüfen · ${wocheTag}`} anker="ln.struktur.pruefen"
@@ -135,7 +135,7 @@ export default function LnStrukturSicht({
       {entschieden.length > 0 &&
         <ErledigtHuelle n={entschieden.length} anker="ln.struktur.erledigt-pruefen">
           {entschieden.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey}
-            zusatz={`${tt(e.lnStatus === "akzeptiert" ? "angenommen" : "abgelehnt")}${erledigtWerWann(e.rec) ? ` · ${erledigtWerWann(e.rec)}` : ""}${e.lnStatus === "abgelehnt" ? ` · → ${tt("neuer LN unter Fehlend")}` : ""}`} />)}
+            zusatz={`${tt(e.lnStatus === "akzeptiert" ? "angenommen" : "abgelehnt")}${erledigtWerWann(entscheidungsRec(e)) ? ` · ${erledigtWerWann(entscheidungsRec(e))}` : ""}${e.lnStatus === "abgelehnt" ? ` · → ${tt("neuer LN unter Fehlend")}` : ""}`} />)}
         </ErledigtHuelle>}
     </>);
   }
@@ -209,7 +209,7 @@ export default function LnStrukturSicht({
 
   if (seg === "entscheidungen") {
     // revue M3 (03.12) ② : « angenommen » = le MÊME juge que LnZentrale (lnRecAkzeptiert) ; « abgelehnt » : la décision est prise
-    const entschieden = L.filter((e) => (e.lnStatus === "akzeptiert" && lnRecAkzeptiert(e.rec)) || e.lnStatus === "abgelehnt");
+    const entschieden = L.filter(istEntschieden);
     return (
       <LnSec n="✓" t={`Entscheidungen · ${wocheTag}`} anker="ln.struktur.entscheidungen"
         sub="Angenommene und abgelehnte Leistungsnachweise dieser Woche. Eine Zeile öffnet die Karte (zurücknehmen, Datei ansehen).">

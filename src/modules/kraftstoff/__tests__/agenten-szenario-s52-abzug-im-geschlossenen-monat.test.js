@@ -41,7 +41,7 @@ beforeEach(() => {
   _resetDemo();
 });
 
-const zu = () => abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+const zu = () => abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Wily", rolle: "master" });
 
 /** 50 € libérés, un Tankbeleg de 40 € : il reste 10 € à rendre. */
 async function mitSchuld() {

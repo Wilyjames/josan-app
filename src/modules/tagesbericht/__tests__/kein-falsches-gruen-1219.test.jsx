@@ -142,7 +142,7 @@ describe("⑥ lot B · écrans", () => {
     expect(q).toContain("{...(keinFalschesGruenAn() && qs.some((q) => q && q.isError) ? { nichtGelesen: true } : {})} />;");
   });
   it("Rückzahlungen : Durchführung non lue → plus de « alles sauber » (sous la clé) ; le Leitstand épinglé n'est pas touché", () => {
-    expect(ohneReiterEmoji(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")).toBe(execFileSync("git", ["show", `${PROD}:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
+    expect(vorGewollt("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx", ohneReiterEmoji(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"))).toBe(execFileSync("git", ["show", `${PROD}:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
     const z = vorMa3Zeilen("LeitstandRueckzahlungen.jsx", lies("src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx"));
     expect(z).toContain("const durchUngelesen = keinFalschesGruenAn() && ((st) => ");
     expect(z).not.toMatch(/useQuery\(/);
@@ -187,7 +187,7 @@ describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda5
     "src/modules/fuhrpark/components/FahrzeugBedarf.jsx", "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
   ];
   // une ligne changée porte la clé, ou la valeur que seule la clé allume (false / null / [] sous AUS).
-  const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler|nachPlanspielAn|A1 23\.12 : (?:49|55)|usePrivatFaeden|nurLesen = false|abteilungen: abt, privat,/;   // A5 lot 2 : les messages privés dans « Neu in Team » (trois lignes, sans clé) ; A1 : la bande « Wirkung » passe sous les fenêtres · Z4 (23.12) : l'onglet « Abläufe » sous zwilling:nach_planspiel_1223 (AUS : l'écran d'hier)
+  const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler|nachPlanspielAn|A1 23\.12 : (?:49|55)|usePrivatFaeden|nurLesen = false|abteilungen: abt, privat,|einer Funktion an 2 Tagen in 4 Wochen wiederkehren/;   // A5 lot 2 : les messages privés dans « Neu in Team » (trois lignes, sans clé) ; A1 : la bande « Wirkung » passe sous les fenêtres · Z4 (23.12) : l'onglet « Abläufe » sous zwilling:nach_planspiel_1223 (AUS : l'écran d'hier) · f4205675b77 (24.12) : la phrase dit « an 2 Tagen », le seuil réel depuis ce jour
   for (const d of DATEIEN) it(d, () => {
     const alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n");
     const neu = ohneBefristet(ohneAbHeute(vorGewollt(d, vorMa3Zeilen(d, lies(d))))).split("\n");

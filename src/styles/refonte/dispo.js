@@ -474,4 +474,6 @@ ${alle(".kf-item", "padding:12px 14px")}
 @media (max-width:40rem){ .lnp.ln-p1212 .lnp-zeile:not(.p12-zeile)>.lnp-kopf .lnp-titel.lnp-titel{display:block;align-content:center;text-align:start}
  /* une étiquette sur deux lignes grandit avec son texte */
  .lnp.ln-p1212 .lnp-zeile:not(.p12-zeile) .wchip.wchip{height:auto;min-height:1.375rem;padding-block:.125rem;line-height:1.35;white-space:normal}}
+/* CSS-BUERO 24.12. : « · noch keine Rechnung zu den A-Nummern dieser Woche » (couleur écrite dans la balise, contraste 2,9) se lit : la couleur des textes discrets */
+.geld-banner>span[style*="136, 148, 162"]{color:var(--tx-muted)!important}
 `;

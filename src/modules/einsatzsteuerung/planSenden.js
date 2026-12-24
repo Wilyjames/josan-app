@@ -888,17 +888,17 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze, entfernt, zurueck }).zuSenden
     : planEmpfaenger(einsaetze);
   if (!names.length) { const roh = eins || planSendenEinsaetze(week); const stumm = nurNeue ? planSendenLage({ week, waState, stammdaten, eins: roh, entfernt }).zuSenden : planEmpfaenger(roh); if (!stumm.length && maeAn) toast(tt("Niemand angesprochen"), "warn"); else if (stumm.length) toast(`${tt("Kein Plan gesendet")}: ${ohnePlanGrund(stumm, nachweis)}`, "info"); return false; }   //  11.11 (audit F2) : le bouton comptait ces hommes et restait muet   //  D5 (39) · tour 4 (P3), sous mae:client : jamais un clic muet
-  if (!await bestaetigen({ titel: nurNeue ? tt("Nicht gesendete Schichten senden?") : tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
-    text: `${names.length} ${names.length === 1 ? tt("eingeplante Person erhält eine App-Mitteilung.") : tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
+  const zahl = names.reduce((z, n) => z + jePerson(n, null, einsaetze, stammdaten).length, 0); if (!await bestaetigen({ titel: nurNeue ? tt("Nicht gesendete Schichten senden?") : tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
+    text: `${zahl} ${zahl === 1 ? tt("eingeplante Person erhält eine App-Mitteilung.") : tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
     details: [names.join(", "), zurueckText(nachweis)].filter(Boolean).join("\n"), okLabel: tt("Senden") })) return false;   // 23.12 : qui est retenu se lit avant le clic, pas seulement dans un avis de quelques secondes
   const now = new Date().toISOString(); const add = []; const ohneStamm = [];
   const ficheName = new Map();   //  Tour 2 (M3) : nom de cellule → nom de fiche, quand ils divergent
   names.forEach((n) => { const m = maeAn ? ficheFuer(stammdaten, n, einsaetze) : maByName(stammdaten, n); if (!m) { ohneStamm.push(n); return; }
     if (maeAn && m.name && namensSchluessel(m.name) !== namensSchluessel(n)) ficheName.set(n, m.name);
     if (maeAn) namenVon(n).forEach((x) => { if (namensSchluessel(x) !== namensSchluessel(n)) ficheName.set(x, x); });   //  R2 : chaque nom de cellule de la personne reçoit son heure d'envoi
-    add.push({ id: uid(), maId: m.id, name: n, from: "dispo", topic: "allgemein",
+    for (const { fiche: f, eins: ihre } of jePerson(n, m, einsaetze, stammdaten)) add.push({ id: uid(), maId: f.id, name: n, from: "dispo", topic: "allgemein",   // MA-2 24.12 : gleicher Name, zwei Personen : je eine Mitteilung
       //  Le plan part dans la langue de la FICHE, comme la relance du board.
-      text: planNachricht(n, week, einsaetze, wi, hinweise, stammdaten, { sprache: m.sprache || "", wochen }),
+      text: planNachricht(n, week, ihre, wi, hinweise, stammdaten, { sprache: f.sprache || "", wochen }),
       ts: now, rd: true, rm: false }); });
   if (!add.length) { toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`, "err"); return false; }
   const r = await rueckmeldung(setMsgs((p) => msgsOhneGleicheWiederholung(p, add)), "state:msgs"); if (!r.ok) return false;   // HYGIÈNE A-a (06.11) : pas deux fois de suite la même Mitteilung au même homme (fin de fichier) ;   // W1-f · 05-K2 : refus → le refus a dit sa phrase ; ni « gesendet », ni waState, ni cloche
@@ -1137,3 +1137,16 @@ export function zurueckText(nachweis) {
   for (const t of nachweis.treffer) { const g = je.get(t.name) || { tage: [], scheine: new Set(), fehlt: true }; const [, m, d] = String(t.datum).split("-"); g.tage.push(`${d}.${m}.`); (t.scheine || []).forEach((x) => g.scheine.add(x)); if (!t.fehlt) g.fehlt = false; je.set(t.name, g); }
   return `${tt("Zurückgehalten")}: ${[...je].map(([n, g]) => `${n} (${[...new Set(g.tage)].join(", ")} · ${[...g.scheine].join(", ")} ${tt(g.fehlt ? "fehlt" : "abgelaufen")})`).join("; ")}`;
 }
+
+/** MA-2 · 24.12.2026 — die Personen hinter einem Namen der Empfängerliste, jede mit den Einsätzen ihrer Mitteilung. Tragen die Zellen
+ *  dieses Namens zwei Nummern mit Akte (ma:homonym_kein_namensrueckfall), bekommt jede Person ihren Plan ; eine Zelle ohne Nummer
+ *  bleibt bei `m`, der Akte von bisher (sie steht am Ende : bei gleichem Namen gilt für die Glocke der letzte Eintrag). Sonst : eine
+ *  Person, alle Einsätze, wie bisher. */
+function jePerson(name, m, eins, stammdaten) {
+  const nr = (x) => String((x && x.maId) || "").trim(), meine = homonymKeinNamensrueckfallAn() ? (eins || []).filter((e) => e && gleicherName(e.name, name)) : [];
+  const akten = [...new Set(meine.map(nr).filter(Boolean))].map((id) => ((stammdaten && stammdaten.mitarbeiter) || []).find((x) => x && String(x.id || "").trim() === id)).filter(Boolean);
+  if (akten.length < 2) return [{ fiche: m, eins }];
+  const erste = m && akten.includes(m) ? m : akten[0], fremd = (e, f) => { const id = nr(e); return id ? id !== String(f.id).trim() : f !== erste; };
+  return [...akten.filter((f) => f !== erste), erste].map((f) => ({ fiche: f, eins: eins.filter((e) => !(e && gleicherName(e.name, name) && fremd(e, f))) }));
+}
+import { homonymKeinNamensrueckfallAn } from "../bestaetigung/homonymSchluessel.js";   // import am Ende : keine Zeile verschoben

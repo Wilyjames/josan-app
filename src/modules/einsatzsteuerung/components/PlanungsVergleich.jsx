@@ -23,10 +23,10 @@ import { useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fairness, variantenVergleich, variantenLauf, wasWaereWenn, wasWaereLauf, stundenText } from "../../../lib/planung/wochenLots.js";
-import { offenText } from "../../../lib/planung/wochenVorschlag.js"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { richterHolen } from "../../planenSmart/planung/laden.js"; import { MonatsLast, Gemerkt } from "../../planenSmart/planung/VergleichSmart.jsx"; import { useGemerkt } from "../../planenSmart/planung/useGemerkt.js";   // S6-PLANEN
+import { offenText } from "../../../lib/planung/wochenVorschlag.js"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { richterHolen } from "../../planenSmart/planung/laden.js"; import { MonatsLast, Gemerkt, VariantenKosten } from "../../planenSmart/planung/VergleichSmart.jsx"; import { useGemerkt } from "../../planenSmart/planung/useGemerkt.js";   // S6-PLANEN
 import { STRATEGIE_LABEL } from "../logic.js"; import { medizinVorab } from "../../verwaltung/medizinUrteil.js";   // 11.11 (audit F13) : comme PlanungsPanel — on juge APRÈS le oui / non médical du serveur
 
-export default function PlanungsVergleich({ week = null, ctxFuer = null, gewichte = null, vorschlag = null, tagText = (x) => x, smart = false, matrix = null }) {
+export default function PlanungsVergleich({ week = null, ctxFuer = null, gewichte = null, vorschlag = null, tagText = (x) => x, smart = false, matrix = null, stammdaten = null }) {
   const wochenTag = week ? week.tag : null;
   const [vergleich, setVergleich] = useState(null);     // { tag, r }
   const [ohne, setOhne] = useState("");
@@ -58,7 +58,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
             onClick={async () => { if (smart) return rechne("varianten", (richter) => variantenLauf({ week, ctxFuer, richter }), setVergleich); const r = await medizinVorab(() => variantenVergleich({ week, ctxFuer })); setVergleich({ tag: wochenTag, r }); }}>
             {tt("Varianten vergleichen")}</button>
         </div>
-        {rechnet === "varianten" ? <p className="pa2-stumm" role="status">{tt("Josan rechnet beide Varianten …")}</p> : !v ? <p className="pa2-stumm">{tt("Noch nicht gerechnet.")}</p>
+        {rechnet === "varianten" ? <p className="pa2-stumm" role="status">{tt("Wily rechnet beide Varianten …")}</p> : !v ? <p className="pa2-stumm">{tt("Noch nicht gerechnet.")}</p>
           : !v.gemessen ? <p className="pa2-stumm">{v.grund === "fehler" ? tt("Der Vergleich ließ sich nicht berechnen.") : tt("Der Plan ist noch nicht gelesen.")}</p>
             : (<>
               <div className="pa2-var">
@@ -74,7 +74,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
                         <div data-anker="planung.variante-km"><dt>{tt("Kilometer (einfache Fahrt)")}</dt><dd>{x.zahlen.km == null ? tt("nicht gelesen") : `${x.zahlen.km} km`}{x.zahlen.km != null && x.zahlen.kmUngelesen ? ` · ${x.zahlen.kmUngelesen} ${tt("ohne Entfernung")}` : ""}</dd></div>
                         <div data-anker="planung.variante-naechte"><dt>{tt("Nächte in der Unterkunft")}</dt><dd>{x.zahlen.naechte}{x.zahlen.naechteUngelesen ? ` · ${x.zahlen.naechteUngelesen} ${tt("nicht gelesen")}` : ""}</dd></div>
                       </> : <div><dt>{tt("Kilometer, Unterkunftsnächte")}</dt><dd>{tt("nicht berechnet")}</dd></div>}
-                    </dl>{smart ? <button type="button" className="pa2-btn" data-anker="planung.variante-merken" onClick={() => gemerkt.merken(x)}>{tt("Merken")}</button> : null}
+                    </dl>{smart ? <VariantenKosten week={week} vorschlag={x.vorschlag} stammdaten={stammdaten} /> : null}{smart ? <button type="button" className="pa2-btn" data-anker="planung.variante-merken" onClick={() => gemerkt.merken(x)}>{tt("Merken")}</button> : null}
                   </article>
                 ))}
               </div>
@@ -142,7 +142,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
               {tt("Durchrechnen")}</button>
           </div>
         ) : <p className="pa2-stumm">{tt("In dieser Woche ist niemand eingeplant.")}</p>}
-        {rechnet === "wenn" ? <p className="pa2-stumm" role="status">{tt("Josan sucht Ersatz …")}</p> : null}{w && w.grund === "fehler" ? <p className="pa2-stumm">{tt("Der Vergleich ließ sich nicht berechnen.")}</p> : null}{w && w.gemessen ? (<>
+        {rechnet === "wenn" ? <p className="pa2-stumm" role="status">{tt("Wily sucht Ersatz …")}</p> : null}{w && w.grund === "fehler" ? <p className="pa2-stumm">{tt("Der Vergleich ließ sich nicht berechnen.")}</p> : null}{w && w.gemessen ? (<>
           <p className="pa2-kopfsatz" data-anker="planung.wenn-kopf">
             {w.ohne}: {w.posten} {tt("Posten")} · {w.zahl.uebernommen} {tt("mit Ersatz")} · {w.zahl.offen} {tt("bleiben offen.")}
             {w.zahl.ohneFunktion ? ` ${w.zahl.ohneFunktion} ${tt("ohne eingetragene Funktion, nicht gerechnet.")}` : ""}

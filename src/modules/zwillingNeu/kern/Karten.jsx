@@ -13,7 +13,7 @@ import { faltenOeffnenFuer } from "../../../lib/hotfixEntlasten1215.js";
 import { kurzGeste, kurzTag, kurzTitel, ortVon } from "./zeile.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { bildVon } from "./bild.js";
-import "./stil.css";
+import "./stil.css"; import JosanTat from "../../smart/components/JosanTat.jsx";
 
 // une adresse avec un Kasten : l'app s'y pose elle-même ; avec un ancrage : la ligne se cherche à cet endroit. Un ancrage que l'écran ne porte pas (il y en a) : les mots de la carte. « Fall öffnen » pose le dossier sur la Lage : rien à chercher derrière. `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux.
 export const hin = (oeffnen, ding, mote) => { const x = genauer(ding), von = globalThis.location ? globalThis.location.pathname : null, r = oeffnen(x.ziel, x), such = x.such || [], selbst = !such.length && !!x.ziel && /\/kasten-/.test(x.ziel.pfad || ""); zeigen(selbst || (x.ziel && x.ziel.view === "lage") ? [] : mote, { anker: selbst, ort: (x.ziel && x.ziel.anker) || null, falten: faltenOeffnenFuer, von, such }); return r; };
@@ -46,6 +46,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
       </div>
       {e.teile ? <ul className="zn-teile" aria-label={tt("Wen es trifft")}>{e.teile.map((x) => <li key={x.id}><span><strong>{x.dokument}</strong>{x.person ? <small>{x.person}</small> : null}</span>{tunTeil ? <ZnKnopf aria-label={[tt(x.geste), x.dokument, x.person].filter(Boolean).join(": ")} onClick={() => tunTeil(x)}>{kurzGeste(tt(x.geste))}</ZnKnopf> : null}</li>)}</ul> : null}
       {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>}
+      {e.tun ? null : <JosanTat e={e} klasse="zn-knopf" />}{/* `tun` : le bouton d'au-dessus est déjà un ordre à Josan (assistent/HeuteListe.jsx), pas deux fois */}
       {e.auch && tunTeil ? e.auch.map((x) => <ZnKnopf key={x.geste} onClick={() => tunTeil(x)}>{tt(x.geste)}</ZnKnopf>) : null}
       {mehr && nur.length ? <InfoAntworten id={id} nur={nur} punkt={punktVon(e)} ohne={["folge"]} /> : null}
     </div>
@@ -90,9 +91,9 @@ export function ZnListe({ eintraege, oeffnen, vorn = 5, gesamt = null, onAlle = 
 export function ZnGruppe({ gruppe: g, oeffnen, eintraege = [] }) {
   const [auf, setAuf] = useState(false), id = useId(), ids = new Set(g.ids || []), faelle = g.ziel && g.ziel.view === "lage" ? eintraege.filter((e) => (e.ids || []).some((x) => ids.has(x))) : [], liste = faelle.length > 1;
   return (
-    <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl ?? "–"}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span>
+    <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl ?? "–"}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}{g.staende ? `: ${tt(g.staende)}` : ""}</small></span>
       {liste ? <ZnKnopf aria-expanded={auf} aria-controls={auf ? id : undefined} onClick={() => setAuf((x) => !x)}>{tt(auf ? "Weniger zeigen" : "Alle zeigen")}</ZnKnopf> : g.entscheidet ? <ZnEntscheidet wer={g.entscheidet} /> : <ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf>}
-      {liste && auf ? <ul className="zn-faelle" id={id}>{faelle.map((e) => <li key={e.id}><button type="button" data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}><span><b>{e.wo || e.person || tt(e.was)}</b><small>{[e.wo && e.person !== e.wo ? e.person : null, e.wann, e.bis ? `${tt("bis")} ${e.bis}` : null, tt(e.geste)].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">›</i></button></li>)}</ul> : null}
+      {liste && auf ? <ul className="zn-faelle" id={id}>{faelle.map((e) => <li key={e.id}><button type="button" data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}><span><b>{e.wo || e.person || tt(e.was)}</b><small>{[e.wo && e.person !== e.wo ? e.person : null, e.wann, e.bis ? `${tt(e.vorbei ? "seit" : "bis")} ${e.bis}` : null, tt(e.geste)].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">›</i></button></li>)}</ul> : null}
     </li>
   );
 }

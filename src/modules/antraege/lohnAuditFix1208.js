@@ -6,7 +6,7 @@
 //  Sous AUS `lohn:audit_fix_1208` : exactement la lecture d'avant, sauf le
 //  mois choisi par l'issue « Auf <Folgemonat> buchen? » (n°2, chemin neuf).
 // ============================================================
-import { auditFix1208An } from "../lohn/auditFix1208.js";
+import { auditFix1208An } from "../lohn/auditFix1208.js"; import { fichenMitNamen } from "../lohn/lohnGruppeMaId.js";
 import { lohnabzugZielMonat } from "../kraftstoff/repository.js";   // import statique : kraftstoff n'importe pas antraege (pas de cycle)
 import { sGetStand } from "../../lib/storage.js"; import { namensSchluessel } from "../../lib/format.js";
 import { sperreFailClosedAn, sperreUnbekanntFehler } from "../../lib/sperrLesung.js";
@@ -50,14 +50,23 @@ export function loeschSperre(abzuege) {
     throw new Error("Vom Lohn bereits abgezogen — zuerst den Abzug im Lohn zurücknehmen, dann löschen");
 }
 
+/** Une autre fiche que `maId` porte-t-elle ce nom ? Alors la Freigabe rangée sous le nom peut être la sienne. Liste illisible : dit. */
+async function nameAuchAndere(name, maId) {
+  const { wert, gefallen } = await sGetStand("app:stammdaten", null);
+  if (gefallen) throw new Error("Mitarbeiterliste nicht lesbar — bitte neu laden");
+  return fichenMitNamen(wert, name).some((id) => id && id !== maId);
+}
+
 /** A6 (24.12.2026) — une coupe ne se retire pas d'une paie « freigegeben » : le Lohn a été libéré AVEC elle, l'Auszahlung
- *  monterait sans que la Freigabe tombe. Sans fiche, la Freigabe est rangée sous le nom (lohn/logic.js#lohnFreigabeId).
+ *  monterait sans que la Freigabe tombe. Sans fiche, la Freigabe est rangée sous le nom (lohn/logic.js#lohnFreigabeId) : ce nom
+ *  ne sert que sans maId, ou si personne d'autre ne le porte.
  *  Freigaben illisibles : c'est dit, jamais pris pour « nicht freigegeben ». */
 export async function stornoFreigabePruefen(antrag, monat) {
   const { wert, gefallen } = await sGetStand(LOHN_FREIGABE_KEY_V, {});
   if (gefallen) throw new Error(`Lohnfreigaben nicht lesbar (${monat}) — bitte neu laden`);
-  const wer = [String(antrag.mitarbeiterId || "").trim(), namensSchluessel(antrag.name)].filter(Boolean);
-  if (wer.some((w) => ((wert || {})[`${monat}|${w}`] || {}).status === "freigegeben"))
+  const maId = String(antrag.mitarbeiterId || antrag.maId || "").trim(), name = namensSchluessel(antrag.name);
+  const frei = (w) => !!w && ((wert || {})[`${monat}|${w}`] || {}).status === "freigegeben";
+  if (frei(maId) || (frei(name) && !(maId && await nameAuchAndere(antrag.name, maId))))
     throw new Error(`Lohn ${monat} ist bereits freigegeben — erst die Freigabe zurücknehmen, dann den Abzug`);
 }
 

@@ -12,6 +12,9 @@ const wer = (ctx) => ({ id: txt(ctx.person && ctx.person.maId), name: txt(ctx.pe
 const istIch = (p, { id, name }) => !!p && ((!!id && txt(p.maId) === id) || (!nurIchAn() && !!name && gleicherName(p.name, name)));
 const akte = (sd, { id, name }) => { const M = (sd && sd.mitarbeiter) || []; return (id && M.find((m) => m && txt(m.id) === id)) || (nurIchAn() ? null : M.find((m) => m && gleicherName(m.name, name))) || null; };
 
+/** Ce dont « Noch offen » de Heute se sert, et son mot : tombé, il manque peut-être une ligne. */
+const OFFEN_AUS = [["state:fuhrpark", "Fahrzeug"], ["state:unterkunft", "Unterkunft"], ["state:material", "Material"], ["state:fahrgemeinschaft", "Fahrt"], ["state:antraege", "Anträge"], ["state:ist", "Zeiten"], ["state:ln", "Leistungsnachweise"], ["state:fuelreq", "Tanken"], ["state:personalakte", "Dokumente"]];
+
 /** Les heures de la feuille « Stunden », avec ses propres fonctions (S = maDesign2/stunden/Stunden.jsx), pour une période au lieu d'un mois affiché. Minutes nettes. */
 export function stundenRechner({ S, W, T, Sp, B, N, D, G, L, karte, sd }) {
   return ({ weeks, name, maId, jetzt, von, bis }) => {
@@ -30,6 +33,15 @@ export async function stundenModule() {
 }
 
 export const QUELLEN = {
+  /** « Noch offen » de son écran Heute, déjà calculé là (offenMerken1224.js) ; pas encore lu : null. */
+  async maOffen(ctx) {
+    const [{ offenLesen }, { gefallenesNeuLesen }] = await Promise.all([import("../../../maHeute/offenMerken1224.js"), import("../../../../lib/assistent/selbstLesen1224.js")]), fehlt = () => OFFEN_AUS.filter(([k]) => leseFehlerFuer(k)).map(([, w]) => w);
+    if (fehlt().length) { await gefallenesNeuLesen(); await new Promise((r) => setTimeout(r, 400)); }   // MA-1 24.12 : une lecture de Heute est tombée, la liste serait trop courte ; on la relit d'abord
+    for (let i = 0; i < 20; i++) { const l = offenLesen(wer(ctx).id), f = fehlt(); if (l) return f.length ? { liste: l, fehlt: f } : l; await new Promise((r) => setTimeout(r, 150)); }
+    return null;
+  },
+  /** L'état des LN, case par case (semaine|bloc|jour) : seulement l'état. Le lecteur ne regarde que les Schichten de la personne. */
+  async maLn() { const l = await kv("state:ln", {}); if (!l || typeof l !== "object" || Array.isArray(l)) return null; const { lnRecMitInhalt } = await import("../../../ln/logic.js"); return Object.fromEntries(Object.entries(l).map(([k, r]) => [k, lnRecMitInhalt(r)]).filter(([, r]) => r).map(([k, r]) => [k, { st: txt(r.st) }])); },
   async maZeiten() {
     const [{ befundKarte }, { ZEITBEFUND_KEY }] = await Promise.all([import("../../../zeitbefund/leser.js"), import("../../../zeitbefund/logic.js")]);
     const [M, sd, ...z] = await Promise.all([stundenModule(), kv("app:stammdaten", {}), ...["state:anwesen", "state:ist", "state:durchfuehrung", "state:antraege", "state:conf2", ZEITBEFUND_KEY].map((k) => kv(k, k === "state:antraege" ? [] : {}))]);
@@ -74,7 +86,17 @@ export const QUELLEN = {
     const { id } = wer(ctx); if (!id) return null;
     const [{ kraftstoffRepository, FUELREQ_KEY }, { belegFehlt, belegEinreichbar }] = await Promise.all([import("../../../kraftstoff/repository.js"), import("../../../kraftstoff/logic.js")]);
     const d = await kraftstoffRepository.uebersicht(id), jetzt = new Date(); if (!d || !Array.isArray(d.anfragen) || !gelesen(FUELREQ_KEY)) return null;
-    return d.anfragen.filter((a) => a && !a.geloescht && txt(a.maId) === id).map((a) => ({ id: a.id, datum: txt(a.schichtInfo && a.schichtInfo.datum), ort: txt(a.schichtInfo && a.schichtInfo.baustelle), besonderheit: !!a.besonderheit, fehlt: belegFehlt(a, jetzt), moeglich: belegEinreichbar(a, jetzt) }));
+    return d.anfragen.filter((a) => a && !a.geloescht && txt(a.maId) === id).map((a) => ({ id: a.id, datum: txt(a.schichtInfo && a.schichtInfo.datum), ort: txt(a.schichtInfo && a.schichtInfo.baustelle), besonderheit: !!a.besonderheit, status: txt(a.status), gestellt: txt(a.eingegangenAm || a.createdAt).slice(0, 10), fehlt: belegFehlt(a, jetzt), moeglich: belegEinreichbar(a, jetzt) }));
+  },
+  /** Ses propres Anträge (Urlaub, Krankmeldung, Gespräch …) : genre, dates, état. Jamais le motif (MA-1, 24.12). */
+  async maAntraege(ctx) {
+    const [{ antragGehoertZu }, sd, l] = await Promise.all([import("../../../verwaltung/antragZuordnung.js"), kv("app:stammdaten", null), kv("state:antraege", [])]); if (!sd || !Array.isArray(l)) return null;
+    const ma = akte(sd, wer(ctx)); return !ma ? [] : l.filter((a) => a && !a.deletedAt && antragGehoertZu(a, ma)).map((a) => ({ id: a.id, typ: txt(a.typ), status: txt(a.status), von: txt(a.von).slice(0, 10), bis: txt(a.bis).slice(0, 10), erstellt: txt(a.erstellt || a.createdAt) }));
+  },
+  /** Ses propres Schulungen, comme la Verwaltung les tient ; sans coût ni note (MA-1, 24.12). */
+  async maSchulungen(ctx) {
+    const { id } = wer(ctx); if (!id) return null; const { verwaltungRepository } = await import("../../../verwaltung/repository.js"), v = await verwaltungRepository.uebersicht(); if (!v || !Array.isArray(v.schulungen) || leseFehlerFuer("state:verwaltung")) return null;
+    return v.schulungen.filter((s) => s && !s.deletedAt && txt(s.mitarbeiterId) === id).map((s) => ({ id: s.id, thema: txt(s.thema), ort: txt(s.ort), von: txt(s.von || s.datum).slice(0, 10), bis: txt(s.bis || s.bisDatum).slice(0, 10) }));
   },
   /** Ses Lohnabrechnungen par la porte étroite du serveur (celle de son Profil) : quel mois, fichier là ou non. Jamais le contenu, jamais un montant.
    *  La porte rend celles du compte CONNECTÉ : dans la vue empruntée d'un Mitarbeiter (le bureau regarde, sans compte dans le contexte), rien n'est lu. */
@@ -96,7 +118,7 @@ export const QUELLEN = {
     const { id } = wer(ctx); if (!id) return null;
     const [{ qualisVon }, { nachweisPruefung }, { fuhrparkRepository, FUHRPARK_KEY }, { verwaltungRepository }, qualis] = await Promise.all([import("../../../../lib/qualisStand.js"), import("../../../ma-profil/nachweisStand.js"), import("../../../fuhrpark/repository.js"), import("../../../verwaltung/repository.js"), kv("state:qualis", [])]);
     const l = qualisVon(qualis, id); if (!l) return null;
-    const still = (p) => p.catch(() => null), [fp, vw] = await Promise.all([still(fuhrparkRepository.uebersicht()), still(verwaltungRepository.uebersicht())]);
+    const { selbstLesen } = await import("../../../../lib/assistent/selbstLesen1224.js"), still = (f, k) => selbstLesen(async () => { const d = await f(); return d && gelesen(k) ? d : null; }, { versuche: 2 }).then((r) => r.wert), [fp, vw] = await Promise.all([still(() => fuhrparkRepository.uebersicht(), FUHRPARK_KEY), still(() => verwaltungRepository.uebersicht(), "state:verwaltung")]);
     const verw = vw && gelesen("state:verwaltung") ? vw : null, fs = fp && gelesen(FUHRPARK_KEY) ? (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null : undefined;
     return { liste: l.map((q) => ({ id: q.id, name: txt(q.name), ablauf: txt(q.ablauf).slice(0, 10), pruefung: (nachweisPruefung(q, verw) || {}).status || null })), fuehrerschein: fs ? { nummer: fs.nummer ? "x" : "", gueltigBis: txt(fs.gueltigBis).slice(0, 10) } : fs };
   },

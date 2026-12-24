@@ -108,6 +108,10 @@ describe("AUD-D04-G2-009 / AUD-D05-G2-005 / -004 / AUD-D06-G2-008", () => {
     expect(APP).not.toContain("{a.von?` · ${a.von}→${a.bis||a.von}`:\"\"}");
     // MA-TELEFON 23.12.2026 : la période vient de zeitraumZusatz, une seule fois ; on lit ce qu'elle rend, plus la forme de la ligne.
     expect(APP).toContain("{zeitraumZusatz(a)}");
+    // MA-TELEFON 24.12.2026 : « AU » seulement pour une Krankmeldung, « Dokument » pour toute autre pièce.
+    const stueck = /\{a\.fileId\?(\(a\.typ==="krank"\?tt\(" · 📎 AU"\):` · 📎 \$\{tt\("Dokument"\)\}`\)):""\}/.exec(APP); expect(stueck).toBeTruthy();
+    const wort = new Function("a", "tt", `return ${stueck[1]}`);
+    expect([wort({ typ: "krank" }, String), wort({ typ: "urlaub" }, String), wort({ typ: "sonstige" }, String)]).toEqual([" · 📎 AU", " · 📎 Dokument", " · 📎 Dokument"]);
     expect(zeitraumZusatz({ von: "2026-12-28", bis: "2026-12-29" })).toBe(" · 28.12.2026 – 29.12.2026");
     expect(zeitraumZusatz({ von: "2026-12-30", bis: "2026-12-30" })).toBe(" · 30.12.2026");
   });

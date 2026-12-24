@@ -21,7 +21,7 @@ const rang = (k) => { const i = SCHWERE.indexOf(k.schwere); return i < 0 ? 1.5 :
 
 // ---------- Abweichungen ----------
 /** Das Register dieses Profils, oder null, wenn es nicht gelesen ist. */
-function register(x) {
+export function register(x) {
   const a = abweichungenAntwort({ drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }, { abweichungen: x.welt.abweichungen, jetzt: x.jetzt });
   return a.gemessen ? a : null;
 }

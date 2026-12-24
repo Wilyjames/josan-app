@@ -11,7 +11,7 @@ import { anzeigeTag } from "../../../lib/dates.js";
 import { nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS } from "../../../lib/kompass.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpRuhig } from "./Teile.jsx";
-import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { sortenVon, sortenZahl } from "../../../lib/kompassSorten.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { useZaehltNoch } from "../../zwillingNeu/kern/zahlFertig.js"; import { spaeterFaelle, zeilenFaelle, zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
+import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { sortenVon, sortenZahl, teileVon } from "../../../lib/kompassSorten.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { useZaehltNoch } from "../../zwillingNeu/kern/zahlFertig.js"; import { spaeterFaelle, zeilenFaelle, zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
 
 const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
 
@@ -66,7 +66,8 @@ export default function KompassPremium({ kompass = null, titel = "Kompass", onGe
   const gelesen = kompass && kompass.gelesen === true, zaehlt = useZaehltNoch();
   const aufgaben = gelesen ? kompass.aufgaben : [];
   const zeilen = zeilenVon(aufgaben, gelesen ? kompass.lohnMinuten : null), nachSorten = sorten ? sortenVon(zeilen) : null, gezeigt = nachSorten ? nachSorten.zeilen : zeilen, zahl = nachSorten ? sortenZahl : (l) => l.length, ohneWen = zahl(gezeigt.filter((a) => a.verantwortlichFehlt)), ohneFrist = zahl(gezeigt.filter((a) => a.fristFehlt));   // S5 (24.12) : le nombre dit des lignes, le même partout
-  const faelle = faelleZahl(aufgaben);
+  const faelle = faelleZahl(aufgaben), teile = nachSorten ? teileVon(gezeigt) : { vorn: gezeigt, weitere: [] };
+  const zeile = (a, i) => { const Z = a.gruppe ? Gruppe : Aufgabe; return <Z key={a.id} {...(a.gruppe ? { z: a } : { a })} erst={i === 0} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />; };
   const vertagt = gelesen ? kompass.vertagt || [] : [];
   const stumm = gelesen ? kompass.stumm || [] : [];
   const luecke = gelesen && !aufgaben.length && nichtAllesGeladen();   // 23.12. : Quellen gefallen → weder « 0 » noch « die Warteschlange wurde gelesen »
@@ -85,9 +86,12 @@ export default function KompassPremium({ kompass = null, titel = "Kompass", onGe
               </ZpZahlen>
             ) : null}
             {aufgaben.length ? (
-              <ZpListe label={tt("Offene Entscheidungen")}>
-                {gezeigt.map((a, i) => { const Z = a.gruppe ? Gruppe : Aufgabe; return <Z key={a.id} {...(a.gruppe ? { z: a } : { a })} erst={i === 0} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />; })}
-              </ZpListe>
+              <>
+                <ZpListe label={tt("Offene Entscheidungen")}>{teile.vorn.map(zeile)}</ZpListe>
+                {teile.weitere.length ? <FaelleBox anzahl={teile.sorten} label="Weitere Sorten" anker="kompass-weitere" wort={`${tt(teile.sorten === 1 ? "weitere Sorte" : "weitere Sorten")} · ${teile.faelle} ${tt(teile.faelle === 1 ? "Fall" : "Fälle")}${teile.dringend ? ` · ${teile.dringend} ${tt("dringend")}` : ""}`}>
+                  {() => <ZpListe label={tt("Weitere Sorten")}>{teile.weitere.map((a) => zeile(a, 1))}</ZpListe>}
+                </FaelleBox> : null}
+              </>
             ) : luecke ? <ZpLeer ungemessen titel={tt("Entscheidungs-Warteschlange")} text={tt(LUECKE_TEXT)} anker="kompass-ungelesen" /> : zaehlt ? null : <ZpLeer titel={tt("Für diese Rolle steht nichts offen.")} text={tt("Die Warteschlange wurde gelesen.")} anker="kompass-leer" />}
             <ZpRuhig anzahl={vertagt.length} wort={vertagt.length === 1 ? "vertagte Entscheidung" : "vertagte Entscheidungen"} anker="kompass-vertagt-box">
               <ZpListe>{vertagt.map((a) => <Aufgabe key={a.id} a={a} onGehZu={onGehZu} onAblehnen={onAblehnen} />)}</ZpListe>

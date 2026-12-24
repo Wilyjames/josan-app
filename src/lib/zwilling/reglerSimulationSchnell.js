@@ -185,9 +185,9 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
   let feinN = 0;
   const feinPause = () => fein && (feinN += 1) % FEIN === 0;
   const test = testmodus === "aus" ? false : (w.testmodus !== false || echtbetriebVerweigert(verlauf));
-  const maxA = zahl(w.max_aktionen_pro_lauf) === null ? 25 : Math.max(0, Math.min(500, Math.round(w.max_aktionen_pro_lauf)));
-  const maxG = zahl(w.max_glocken_pro_lauf) === null ? 10 : Math.max(0, Math.min(200, Math.round(w.max_glocken_pro_lauf)));
-  const maxE = zahl(w.max_glocken_pro_empfaenger_tag) === null ? 3 : Math.max(1, Math.min(50, Math.round(w.max_glocken_pro_empfaenger_tag)));
+  const maxA = zahl(w.max_aktionen_pro_lauf) === null ? 25 : Math.max(0, Math.round(w.max_aktionen_pro_lauf));
+  const maxG = zahl(w.max_glocken_pro_lauf) === null ? 10 : Math.max(0, Math.round(w.max_glocken_pro_lauf));
+  const maxE = zahl(w.max_glocken_pro_empfaenger_tag) === null ? 3 : Math.max(1, Math.round(w.max_glocken_pro_empfaenger_tag));
   const proEmpfaengerTag = new Map();
   const proEmpfaengerTagSim = new Map();
   const einspruchH = zahl(w.einspruch_stunden) === null ? 24 : Math.max(1, Math.min(168, Math.round(w.einspruch_stunden)));

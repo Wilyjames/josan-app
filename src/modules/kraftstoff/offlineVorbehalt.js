@@ -27,11 +27,24 @@ const KURZ = "Eine Ablehnung siehst du dann hier.";
 export function offlineVorbehaltAn() {
   try { return schalterAn(OFFLINE_VORBEHALT_SCHALTER) === true; } catch { return false; }
 }
+// MA-3 24.12.2026 (J1) : « Beleg gesendet — danke! — noch nicht beim Server » se contredisait. Tant que rien n'est parti, le bandeau dit où c'est.
+const NOCH_HIER = [
+  ["Beleg gesendet — danke!", "Beleg gesendet", "Beleg nachgereicht — danke!"],
+  ["Anfrage korrigiert — die Disposition sieht die neue Fassung", "Anfrage korrigiert", "Anfrage zurückgezogen"]];
+const HIER_TEXT = ["Dein Beleg ist noch auf deinem Telefon. Er geht raus, sobald du Netz hast.", "Noch auf deinem Telefon. Geht raus, sobald du Netz hast."];
+function nochHier(text) {
+  for (let i = 0; i < NOCH_HIER.length; i++) {
+    const kopf = NOCH_HIER[i].map((k) => tt(k)).find((k) => text === k || text.startsWith(k + " — ") || text.startsWith(k + " · "));
+    if (kopf) { const rest = text.slice(kopf.length + 3); return `${tt(HIER_TEXT[i])}${rest ? ` ${rest}.` : ""} ${tt(KURZ)}`; }   // la différence d'argent reste dite
+  }
+  return null;
+}
+
 /** L'écriture de state:fuelreq attend-elle encore dans la file du poste ? */
 export function fuelreqWartet() {
   try { return (ausstehendeSchreibungen() || []).some((x) => x && x.key === KEY); } catch { return false; }
 }
 /** Le texte de succès d'une porte du Mitarbeiter sur state:fuelreq ; AUS ou file vide : le texte tel quel. */
 export function mitVorbehalt(text) {
-  try { return offlineVorbehaltAn() && fuelreqWartet() ? (text === tt(OFFLINE_QUITTUNG) ? `${text}. ${tt(KURZ)}` : `${text} — ${tt(OFFLINE_VORBEHALT)}`) : text; } catch { return text; }
+  try { return offlineVorbehaltAn() && fuelreqWartet() ? (text === tt(OFFLINE_QUITTUNG) ? `${text}. ${tt(KURZ)}` : nochHier(text) || `${text} — ${tt(OFFLINE_VORBEHALT)}`) : text; } catch { return text; }
 }

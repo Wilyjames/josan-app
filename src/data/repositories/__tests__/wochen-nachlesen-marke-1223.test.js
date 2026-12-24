@@ -11,7 +11,7 @@ const klient = vi.hoisted(() => {
     auth: { getSession: async () => ({ data: { session: null }, error: null }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), signOut: async () => ({ error: null }) } };
 });
 klient.rpc = async (nom, args) => {
-    if (nom === "plan_da") return { data: true, error: null };   // une question à part, après une semaine vide ; elle ne compte pas (comme r33-perf-wochen-lesen)
+    if (nom === "plan_da") { faux.aufrufe.push({ nom, args }); return { data: true, error: null }; }   // une question à part, après une semaine vide : notée (le banc l'attend plus bas), mais elle ne compte pas dans la vague
     faux.aufrufe.push({ nom, args }); if (faux.weg) return { data: null, error: { message: "Failed to fetch" }, status: 0 };
     const eine = (tag) => (faux.tabellen[tag] === "kein_recht" ? { woche: null, gelesen: null, version: null, grund: "kein_recht" }
       : faux.tabellen[tag] ? { woche: faux.tabellen[tag], gelesen: { struktur: "s-" + tag }, version: 2 } : { woche: null, gelesen: null, version: null });

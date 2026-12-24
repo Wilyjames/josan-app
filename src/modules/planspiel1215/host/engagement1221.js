@@ -6,7 +6,7 @@
 //  Donné à la ville par un accesseur NON énumérable `engagement` (comme `fluss`) : clé AUS, rien n'est posé — PL_APP d'hier.
 //  Les noms de personnes ne sortent jamais d'ici : seul « besetzt oui/non » est passé.
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schichtBestaetigt } from "../../../lib/abwesendGedeckt1224.js"; import { schalterAn } from "../../../lib/schalterKarte.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { offenePosten } from "../../../lib/planung/wochenVorschlag.js";
@@ -50,7 +50,7 @@ export function engagementQuellen(daten, heute, { kette = ketteAus, einsaetze = 
       const leer = false;
       if (e.durchgefuehrt === true || e.konstatOffen === true) durchGelesen = true;
       schichten.push({ id: txt(e.id), iso, baustelle: txt(e.baustelle) || "—", block: e.block == null ? null : e.block, von: txt(e.von), bis: txt(e.bis),
-        stunden: (Number(e.net) || 0) / 60, funktion: txt(e.funktion), besetzt: !leer, bestaetigt: !leer && !e.unbestaetigt,
+        stunden: (Number(e.net) || 0) / 60, funktion: txt(e.funktion), besetzt: !leer, bestaetigt: schichtBestaetigt(e, !leer),
         durchgefuehrt: e.durchgefuehrt === true ? true : null, ln: e.ln === true, fahrer: e.auto === true });
     }
     // les postes du plan qui ont une fonction mais personne (offenePosten, le même relevé que l'Assistent « Unbesetzte Schichten »)

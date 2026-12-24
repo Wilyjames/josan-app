@@ -6,7 +6,7 @@ Source réécrite sur la tête du jour : `feat/qcm-g1` @25a02790c4 (WIP « ungep
 Banc : `src/modules/koordination/__tests__/gf21-befund-wiederkehr.test.js` (10 essais).
 État : **AUS partout** (aucune entrée). Rien ne change tant que la clé n'est pas posée.
 
-Décision : Cockpit-Test K3, chapitre 23, K23.7 — un même fait de la file vu **trois jours distincts
+Décision : Cockpit-Test K3, chapitre 23, K23.7 — un même fait de la file vu **deux jours distincts (24.12 ; jusque-là trois)
 sur vingt-huit** n'est plus un fait, c'est un problème d'organisation. À la place d'une énième
 alarme, une Aufgabe « wichtig » naît pour le Teamleiter.
 
@@ -15,9 +15,9 @@ alarme, une Aufgabe « wichtig » naît pour le Teamleiter.
 |---|---|---|
 | `faktenGesehen` (la porte) | n'écrit RIEN, ne pose RIEN, rend `{ neueAufgaben: [] }` | tient le journal et pose la tâche au seuil |
 | `state:koordination.faktenVerlauf` | reste vide | un enregistrement par fait : `{ faktId, text, ziel, tage[], gemeldet[] }` |
-| Aufgabe « Organisatorisches Problem klären: … » | jamais | au 3ᵉ jour distinct |
+| Aufgabe « Organisatorisches Problem klären: … » | jamais | au 2ᵉ jour distinct (24.12 ; avant : au 3ᵉ) |
 
-Les deux nombres de l'entscheid sont nommés **une seule fois** : `WIEDERKEHR_MAL = 3` et
+Les deux nombres de l'entscheid sont nommés **une seule fois** : `WIEDERKEHR_MAL = 2` (24.12 ; avant 3) et
 `WIEDERKEHR_TAGE = 28` (`koordination/logic.js`, fin de fichier). La porte, l'écran et le banc lisent
 ces constantes ; personne ne recopie le seuil.
 
@@ -26,7 +26,7 @@ Règles tenues, et prouvées par le banc :
 - la fenêtre **oublie** ce qui a plus de 28 jours ;
 - après la tâche, **le compteur de ce fait repart à zéro** — sans cela la condition resterait vraie
   des semaines et la tâche renaîtrait le lendemain de sa clôture ; la répétition suivante doit se
-  reconstituer par trois jours NEUFS. Les signalements restent datés (`gemeldet`) ;
+  reconstituer par deux jours NEUFS. Les signalements restent datés (`gemeldet`) ;
 - une tâche encore **ouverte** sur le même fait suffit : on n'en empile pas une seconde ;
 - la tâche passe par la **porte des tâches** (`todoSpeichern`) — mêmes règles, même trace, même
   cloche ;

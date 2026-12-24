@@ -161,9 +161,9 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
       setGesendet(true);   // 11.11.2026 (K3) : le formulaire reste plein jusqu'à la relecture — le bouton ne se réarme pas
       dateiIdsRef.current = null;
       const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : anfrage.transaktion.betrag);
-      toast && toast(diff < 0
+      toast && toast(mitVorbehalt(diff < 0
         ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}`
-        : tt("Beleg gesendet — danke!"));
+        : tt("Beleg gesendet — danke!")));
       setBusy(false);
     };
     try {

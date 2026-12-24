@@ -13,6 +13,7 @@
 //    dépôt), plus la règle pure que ce memo appelle.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { alsBerlin, berlinTeile } from "../../../lib/dates.js";   // h125 : une heure de Schicht est une heure de Berlin, quelle que soit l'horloge de la machine (Z5, 24.12.)
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -46,8 +47,8 @@ describe("S096-8 · la fin de Schicht est une heure de pendule", () => {
 
   it("SAIN · un jour ordinaire ne bouge pas", () => {
     const en = schichtEnde({ tag: 1, von: "07:00", bis: "15:00" }, monday);
-    expect(en.getHours()).toBe(15);
-    expect(en.getMinutes()).toBe(0);
+    expect(berlinTeile(en).stunde).toBe(15);
+    expect(berlinTeile(en).minute).toBe(0);
     expect(en.getDate()).toBe(20);
   });
 
@@ -55,21 +56,21 @@ describe("S096-8 · la fin de Schicht est une heure de pendule", () => {
     // MESURE (TZ=Europe/Berlin) : avant, 360 minutes de temps RÉEL ajoutées à
     // minuit du 25.10 donnaient 05:00 de pendule, parce que ce jour dure 25 h.
     const en = schichtEnde(jour, monday);
-    expect(en.getHours()).toBe(6);
+    expect(berlinTeile(en).stunde).toBe(6);
     expect(en.getDate()).toBe(25);
   });
 
   it("DÉFAUT · une Schicht de nuit franchit minuit sans décaler l'heure", () => {
     const en = schichtEnde(nuit, monday);
     expect(en.getDate()).toBe(26);
-    expect(en.getHours()).toBe(6);
+    expect(berlinTeile(en).stunde).toBe(6);
   });
 
   it("DÉFAUT · le droit de répondre soi-même suit l'heure de pendule", () => {
     // 05:30 de pendule le 25.10 : la Schicht finit à 06:00, il peut encore.
-    const avant = new Date(2026, 9, 25, 5, 30);
+    const avant = alsBerlin(new Date(2026, 9, 25, 5, 30));
     expect(selbstAntwortErlaubt(jour, monday, avant)).toBe(true);
-    const apres = new Date(2026, 9, 25, 6, 30);
+    const apres = alsBerlin(new Date(2026, 9, 25, 6, 30));
     expect(selbstAntwortErlaubt(jour, monday, apres)).toBe(false);
   });
 });
@@ -91,7 +92,7 @@ describe("S096-7 · le memo du hook dépend du temps", () => {
   it("SAIN · la règle que ce memo appelle dépend bien de l'heure qu'on lui donne", () => {
     const monday = new Date(2026, 9, 19).toISOString();
     const e = { tag: 1, von: "07:00", bis: "15:00" };
-    expect(selbstAntwortErlaubt(e, monday, new Date(2026, 9, 20, 14, 0))).toBe(true);
-    expect(selbstAntwortErlaubt(e, monday, new Date(2026, 9, 20, 16, 0))).toBe(false);
+    expect(selbstAntwortErlaubt(e, monday, alsBerlin(new Date(2026, 9, 20, 14, 0)))).toBe(true);
+    expect(selbstAntwortErlaubt(e, monday, alsBerlin(new Date(2026, 9, 20, 16, 0)))).toBe(false);
   });
 });

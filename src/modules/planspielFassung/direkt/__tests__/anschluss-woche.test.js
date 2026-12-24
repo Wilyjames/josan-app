@@ -26,7 +26,7 @@ describe('planspielFassung · direkt · anschluss · Woche und Gruppe', () => {
     expect(r[0].o.grund).toBe('Du hast 1 Nachricht noch nicht gelesen, von Ben Beispiel.'); expect(r[1].o.grund).toBe('1 von 2 haben sie gelesen. Es fehlen: Cleo Fremd.'); expect(r[0].o.unter).toBe('Zuletzt Ben Beispiel am 04.03.2026, 06:02 Uhr'); expect(JSON.stringify(r)).not.toContain('GEHEIM')
     expect(gruppeDinge(g, 'fremd')).toEqual([]); expect(gruppeDinge(null, 'a')).toEqual([])
   })
-  it('Josan: wie viele Vorbereitungen auf ein Ja warten, nie der Satz; keine wartet: keine Karte', () => {
+  it('Wily: wie viele Vorbereitungen auf ein Ja warten, nie der Satz; keine wartet: keine Karte', () => {
     const v = (stand, faelligAm) => ({ dauerauftragId: 'x', faelligAm, satz: 'GEHEIM', stand }), o = josanDing([v('wartet_auf_ja', '2026-03-04T05:00:00Z'), v('wartet_auf_ja', '2026-03-03T05:00:00Z'), v('ja', '2026-03-01T05:00:00Z')])
     expect([o.kurz, o.unter]).toEqual(['2 Vorbereitungen', 'Die älteste ist vom 03.03.2026, 06:00 Uhr']); expect(JSON.stringify(o)).not.toContain('GEHEIM'); expect(josanDing([v('nein', '')])).toBeNull(); expect(josanDing(null)).toBeNull()
   })

@@ -65,10 +65,10 @@ describe("la Lage", () => {
     expect([o.kette, o.zwilling]).toEqual([null, null]);
     expect(malen(ungelesen)).toContain("Wird gelesen"); expect(malen(ungelesen)).not.toMatch(/liegt gerade nichts/);
   });
-  it("au plus cinq choses, un bouton chacune, dans l'ordre de la liste ; Josan n'est pas en haut", () => {
+  it("au plus cinq choses, un bouton chacune, dans l'ordre de la liste ; Wily n'est pas en haut", () => {
     const html = malen(liste), erste = html.slice(0, html.indexOf("Mehr zur Lage"));
     expect([...erste.matchAll(/zn-zeile[^>]*data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual(liste.vorn.map((e) => e.id));
-    expect(liste.vorn.length).toBeLessThanOrEqual(5); expect(erste).not.toContain("Josan");
+    expect(liste.vorn.length).toBeLessThanOrEqual(5); expect(erste).not.toContain("Wily");
   });
   it("« Mehr zur Lage » : la situation, trois à cinq causes par urgence, chaque nombre = sa liste", () => {
     const g = lageStart(liste, jetzt), alle = g.flatMap((x) => x.ursachen), html = malen(liste), oben = html.slice(html.indexOf("lage.ursachen"), html.indexOf("Nach Thema") > 0 ? html.indexOf("Nach Thema") : undefined);
@@ -78,13 +78,13 @@ describe("la Lage", () => {
     const vorn = alle.filter((u) => u.vorn); expect(vorn.length).toBeGreaterThanOrEqual(Math.min(3, alle.length)); expect(vorn.length).toBeLessThanOrEqual(5);
     expect([...oben.matchAll(/lgn-ursache" data-ton="[^"]*" data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual(vorn.map((u) => u.eintraege[0].id));
     const da = new Set(vorn.flatMap((u) => u.eintraege.flatMap((e) => [e.id, ...e.ids]))); for (const e of liste.vorn) expect(e.ids.concat(e.id).some((x) => da.has(x)), e.id).toBe(true);
-    expect(oben.indexOf("lage.satz")).toBeLessThan(oben.indexOf("lgn-ursache")); expect(oben).not.toContain("Josan");
+    expect(oben.indexOf("lage.satz")).toBeLessThan(oben.indexOf("lgn-ursache")); expect(oben).not.toContain("Wily");
   });
   it("une même cause fait une ligne qui porte le nombre et ouvre chaque chose ; une autre raison ou un autre jour reste à part", () => {
     const e = (id, mehr = {}) => ({ id, ids: [id], art: "meldung", was: "Etwas fehlt", wo: `Ort ${id}`, wann: null, warum: "Grund", warumDu: "Du", folge: "Folge", bis: "heute", dringend: true, ziel: { view: "plan", pfad: "/plan" }, regel: "r", geste: "Öffnen", anzahl: 1, tag: "2030-01-09", schwere: "rot", spaeter: [], meins: true, ...mehr });
     const J = Date.parse("2030-01-09T09:00:00Z"), l = { ...liste, vorn: [], gruppen: [], andere: null, eintraege: [e("a"), e("b"), e("c"), e("d", { warum: "Anderer Grund" }), e("x", { tag: "2030-01-14" }), e("y", { tag: "2030-01-02" })] }, g = lageStart(l, J);
     expect(g.map((x) => [x.k, x.anzahl, x.ursachen.map((u) => u.eintraege.length)])).toEqual([["jetzt", 1, [1]], ["heute", 4, [3, 1]], ["woche", 1, [1]]]);
-    const html = malen(l, { jetzt: J }); expect(html).toContain("3 × Etwas fehlt"); expect(html).toContain("Ort a, Ort b und 1 weitere Stelle"); expect(html).toContain("Alle 3 Stellen zeigen"); expect(html).toContain("Schon überfällig");
+    const html = malen(l, { jetzt: J }); expect(html).toContain("3 × Etwas fehlt"); expect(html).toContain("Ort a, Ort b und 1 weitere"); expect(html).toContain("Alle 3 zeigen"); expect(html).toContain("Schon überfällig");
     expect(stellenVon([e("a"), e("b", { wo: "Ort a" }), e("c"), e("d", { wo: null }), e("f", { wo: null })]).map((x) => x.n)).toEqual([2, 1, 1, 1]);
     expect(lageSatz(g, { plan: true, schichten: 4, leute: 3, baustellen: [1, 2], unbestaetigt: 1 })).toBe("Heute arbeiten 3 Personen auf 2 Baustellen, eine Schicht ist noch nicht bestätigt. Eine Sache ist schon überfällig. 4 Sachen sind heute noch zu retten.");
     expect(lageSatz(g, null)).not.toContain("Baustelle"); expect(lageSatz([], null)).toBe("");
@@ -132,7 +132,7 @@ describe("le Mitarbeiter", () => {
   });
   it("rien lu, ou pas tout : elle le dit ; tout lu et rien d'ouvert : elle se tait", () => {
     expect(bandMa(lageListeMa({ lage: null, jetzt }), "plan").gelesen).toBe(false);
-    const leerMa = { gelesen: true, eintraege: [], danach: [], nichtGelesen: ["Deine Nachweise"] }; expect(bandMa(leerMa, "plan").saetze[0]).toMatchObject({ text: "Josan konnte nicht alles lesen", namen: ["Deine Nachweise"] });
+    const leerMa = { gelesen: true, eintraege: [], danach: [], nichtGelesen: ["Deine Nachweise"] }; expect(bandMa(leerMa, "plan").saetze[0]).toMatchObject({ text: "Wily konnte nicht alles lesen", namen: ["Deine Nachweise"] });
     expect(bandMa({ ...leerMa, nichtGelesen: [] }, "plan").saetze).toEqual([]);
   });
 });

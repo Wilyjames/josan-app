@@ -9,10 +9,10 @@
 //  avec leur identifiant) et le JOUR où il le montre. Ici :
 //   · le jour entre au journal du fait, UNE fois par jour — un second passage
 //     le même matin n'est pas une seconde occurrence ;
-//   · au troisième jour DISTINCT dans la fenêtre, le fait devient `faellig` ;
+//   · au deuxième jour DISTINCT (24.12 ; hier au troisième) dans la fenêtre, le fait devient `faellig` ;
 //   · et son compteur REPART À ZÉRO. Sans cela la condition resterait vraie
 //     des semaines et la tâche renaîtrait le lendemain de sa clôture : la
-//     répétition suivante doit se reconstituer par trois jours NEUFS. Les
+//     répétition suivante doit se reconstituer par deux jours NEUFS. Les
 //     signalements restent datés (`gemeldet`), pour qu'on puisse lire combien
 //     de fois ce point est remonté.
 //

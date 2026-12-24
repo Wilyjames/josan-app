@@ -64,7 +64,7 @@ export function notfallFehler(e = {}) {
 
 /** Pas encore traitée : le MA peut corriger ou retirer. */
 export function offenFuerMa(a) {
-  return !!a && a.status === "eingereicht" && !clean(a.bearbeiter) && !clean(a.ablehnungsgrund) && !a.zurueckgezogen;
+  return !!a && a.status === "eingereicht" && !clean(a.bearbeiter) && !clean(a.ablehnungsgrund) && !a.zurueckgezogen && !a.imAusgang;
 }
 
 /** « Beleg verloren » déclarable : le Beleg est réclamé et rien n'est encore déclaré ni enregistré. */
@@ -85,13 +85,16 @@ const torAus = (karte) => { if (!nachtraeglichAn(karte)) throw new Error(AUS_TEX
 
 /** ① La Notfall-Tankung. `eingabe` = { maId, name, betrag, liter, grund, dateiIds, getanktAm, clientRequestId }. */
 export async function notfallEinreichen(eingabe = {}, { karte = null, einreichen = null } = {}) {
-  torAus(karte);
+  torAus(karte); return (einreichen || kraftstoffRepository.einreichen)(notfallAnfrage(eingabe));
+}
+/** La demande que la porte reçoit ; la même que l'écran garde sur le téléphone avant le premier essai. */
+export function notfallAnfrage(eingabe = {}) {
   const f = notfallFehler(eingabe) || (eingabe.motiv ? notfallMotivFehler(eingabe.motiv) : "");
   if (f) throw new Error(f);
   const betrag = rund2(zahl(eingabe.betrag));
   const liter = rund2(zahl(eingabe.liter));
   const grund = clean(eingabe.grund);
-  const anfrage = {
+  return {
     maId: eingabe.maId, name: eingabe.name,
     clientRequestId: eingabe.clientRequestId || null,
     schichtId: null, besonderheit: true,
@@ -102,7 +105,6 @@ export async function notfallEinreichen(eingabe = {}, { karte = null, einreichen
     nachtraeglich: { betrag, liter, grund, dateiIds: (eingabe.dateiIds || []).filter(Boolean),
       getanktAm: clean(eingabe.getanktAm) || null, tankstelle: clean(eingabe.tankstelle) || null },
   };
-  return (einreichen || kraftstoffRepository.einreichen)(anfrage);
 }
 
 const roh = {

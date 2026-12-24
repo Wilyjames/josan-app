@@ -36,7 +36,7 @@ const sub = (n) => KONTEN[n].sub;
 
 beforeAll(async () => {
   db = await basisAufbauen({ ohne: ROT ? DF_OHNE : [] });
-  await setzen("app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt" }, { id: "bert-b", name: "Bert Brandt" }] });
+  await setzen("app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt" }, { id: "bert-b", name: "Bert Brandt" }] });
   await setzen("state:verwaltung", { dokumentTypen: TYPEN, maDokumente: DOKS });
   await db.exec("set session_replication_role = replica");
   await q("insert into public.mitarbeiter (id, name, source_key) values ($1, 'Bert Brandt', 'ma:bert-b')", [UUID.bert]);

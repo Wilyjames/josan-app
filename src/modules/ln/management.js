@@ -28,7 +28,7 @@ import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js"; import { lnStatusListe, lnPlanxZuPruefenAn } from "./planxZuPruefen.js";   // L3 v2 (C10) : ln:planx_zu_pruefen_1130 (AUS)
-import { lnStandVon } from "./lnZahlen1223.js"; import { durchBoxAkzeptiert, offeneNotierteTage } from "./abgelehnteTage.js";
+import { lnStandVon } from "./lnZahlen1223.js"; import { abgelehnteTage, durchBoxAkzeptiert, offeneNotierteTage } from "./abgelehnteTage.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 // 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : la MÊME autorité
@@ -220,6 +220,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
         fname: (rec && rec.fname) || "",
         lnId: (rec && rec.lnId) || null,
         lnStatus, planX, reFlag,
+        durchBox: boxNeuer ? boxRec : null,   // 24.12.2026 : ce jour est accepté par la carte entière (« Akzeptieren » du Zeitraum) — la décision est prise
         motiv: rec && rec.st === "abgelehnt" ? (rec.motiv || "") : "",
         note: (rec && rec.note) || "",
         grundId: (rec && rec.grundId) || "",
@@ -292,14 +293,11 @@ export function dateienVonEintrag(e) {
   return (e && e.fileId) ? [{ fileId: e.fileId, fname: e.fname || "" }] : [];
 }
 
-/** Ce qui reste à ouvrir avant de pouvoir décider. `gelesen` = Set de fileId. */
+/** Les fichiers pas encore ouverts : une information, plus un verrou (24.12.2026, ordre du Chef). `gelesen` = Set de fileId. */
 export function ungeleseneDateien(e, gelesen) {
   const g = gelesen && typeof gelesen.has === "function" ? gelesen : new Set();
   return dateienVonEintrag(e).filter((d) => d && d.fileId && !g.has(d.fileId));
 }
-
-/** La porte : décider exige d'avoir ouvert TOUT ce qui a été déposé. */
-export const entscheidungGesperrt = (e, gelesen) => ungeleseneDateien(e, gelesen).length > 0;
 
 export function sakraZiele(e) {
   const fns = (e && e.teamFns) || [];
@@ -355,6 +353,13 @@ export function mgmtBilanz(liste) {
  *  d'elle-même, ce qui est juste — « Sakra nachfassen » n'a plus d'objet dès
  *  qu'il a redéposé ; la balle est revenue au LN-Management.
  */
+/** 24.12.2026 : ist die Ablehnung schon erledigt ? Ein neuerer Leistungsnachweis deckt den Tag, oder die Karte (Zeitraum) wurde danach angenommen. */
+function ablehnungErledigt(lnState, rec, tag, bi, d) {
+  if (!Number.isInteger(d) || !tag) return false;
+  const ts = (r) => Math.max(Date.parse((r && r.ts) || "") || 0, Date.parse((r && r.pruefTs) || "") || 0), box = lnState[boxKey(tag, bi)];
+  if (box && box.bestaetigt && (!Array.isArray(box.tage) || box.tage.includes(d)) && !(Array.isArray(box.abgelehnteTage) && box.abgelehnteTage.includes(d)) && ts(box) > ts(rec)) return true;
+  return !abgelehnteTage(lnState, { tag, bi, tage: [d] }).length;
+}
 export function eskalierteLn(lnState = {}, schwelle = 2) {
   const out = [];
   for (const [key, rec] of Object.entries(lnState || {})) {
@@ -363,6 +368,7 @@ export function eskalierteLn(lnState = {}, schwelle = 2) {
     if (!(anzahl >= schwelle)) continue;
     const teile = String(key).split("|");
     const d = teile[teile.length - 1];
+    if (ablehnungErledigt(lnState, rec, teile.slice(0, teile.length - 2).join("|"), +teile[teile.length - 2], d === "box" ? null : +d)) continue;
     out.push({
       key, anzahl,
       tag: teile.slice(0, teile.length - 2).join("|"),

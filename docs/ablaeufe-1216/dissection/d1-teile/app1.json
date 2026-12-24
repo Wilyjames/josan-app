@@ -261,7 +261,7 @@
       "ecrit": [
         {"art": "repository", "cible": "dossierRepository.anlegen (state:dossiers)"}
       ],
-      "ecran": "Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Josan-Band, cloche)",
+      "ecran": "Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Wily-Band, cloche)",
       "bouton": null,
       "declencheur": "evenement:Dossier eines Fakts geöffnet",
       "suivants": ["app.dossierEntscheiden", "app.dossierAufschieben", "app.dossierLoesungBestaetigen", "app.dossierWeitergeben", "app.dossierKetteVermerken"],
@@ -410,7 +410,7 @@
     },
     {
       "id": "app.assistentPlanSchreiben",
-      "titre_de": "Josan-Assistent: Person auf Schicht einplanen",
+      "titre_de": "Wily: Person auf Schicht einplanen",
       "appels": ["src/legacy/App.jsx:5989", "src/legacy/App.jsx:5990", "src/legacy/App.jsx:2410"],
       "ecrit": [
         {"art": "repository", "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"}
@@ -424,13 +424,13 @@
       "peutAussi": ["master", "chefin"],
       "signaux": [
         {"type": "cloche", "ou": "src/legacy/App.jsx:5990", "quoi": "schichtZuweisungNotif au Mitarbeiter planifié (src/lib/assistent/planTuer.js:314)", "devrait": false},
-        {"type": "verlauf", "ou": "src/lib/assistent/auftragLauf.js:263", "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat", "devrait": false}
+        {"type": "verlauf", "ou": "src/lib/assistent/auftragLauf.js:265", "quoi": "schicht_zugewiesen, gezeichnet Wily + die Person, die zugestimmt hat", "devrait": false}
       ],
       "doutes": "Mois clos : abschlussRepository.istGeschlossen refuse. L'id du geste de confirmation côté MA (bestdurch.schichtBestaetigen) est deviné."
     },
     {
       "id": "app.assistentPlanZuruecknehmen",
-      "titre_de": "Josan-Assistent: Einplanung zurücknehmen",
+      "titre_de": "Wily: Einplanung zurücknehmen",
       "appels": ["src/legacy/App.jsx:5994", "src/legacy/App.jsx:5995", "src/legacy/App.jsx:2410"],
       "ecrit": [
         {"art": "repository", "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"}
@@ -448,7 +448,7 @@
     },
     {
       "id": "app.assistentMeldungSenden",
-      "titre_de": "Josan-Assistent: Meldung senden",
+      "titre_de": "Wily: Meldung senden",
       "appels": ["src/legacy/App.jsx:5977"],
       "ecrit": [
         {"art": "repository", "cible": "notificationsRepository.sende (via mitArbzgTor / src/lib/assistent/geste.js:74)"}
@@ -534,12 +534,12 @@
      "schritte": [
        {"geste": "app.wochenbildVormerken", "profil": "teamleiter", "ecran": "Lage src/legacy/App.jsx:5688"}],
      "weiter": []},
-    {"id": "D1.app.assistentPlan", "titre_de": "Einplanung über den Josan-Assistenten",
+    {"id": "D1.app.assistentPlan", "titre_de": "Einplanung über Wily",
      "schritte": [
        {"geste": "app.assistentPlanSchreiben", "profil": "einsatzleiter", "ecran": "AssistentFrage src/legacy/App.jsx:5969"},
        {"geste": "app.assistentPlanZuruecknehmen", "profil": "einsatzleiter", "ecran": "AssistentFrage src/legacy/App.jsx:5969"}],
      "weiter": ["D1.bestdurch.schichtBestaetigen"]},
-    {"id": "D1.app.assistentMeldung", "titre_de": "Meldung über den Josan-Assistenten senden",
+    {"id": "D1.app.assistentMeldung", "titre_de": "Meldung über Wily senden",
      "schritte": [
        {"geste": "app.assistentMeldungSenden", "profil": "einsatzleiter", "ecran": "AssistentFrage src/legacy/App.jsx:5969"}],
      "weiter": []}

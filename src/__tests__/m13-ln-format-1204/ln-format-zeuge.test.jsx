@@ -86,7 +86,9 @@ describe("M13 · format LN — même comportement qu'avant le format (AUS et AN)
       expect(basis, "scène relevée sur la base").toBeTruthy();
       expect(jetzt[name].karten, "cartes").toEqual(basis.karten);
       expect(jetzt[name].anker, "ancres").toEqual(basis.anker);
-      expect(jetzt[name].knoepfe, "boutons").toEqual(/einsatzleiter/.test(name) ? basis.knoepfe.filter((k) => !k.startsWith("LN anfordern |")) : basis.knoepfe);   // C2-ROLLEN16 (23.12) : la porte refuse « LN anfordern » à l'Einsatzleiter — le bouton ne lui est plus offert
+      // 24.12.2026 (ordre du Chef) : « Akzeptieren » / « Ablehnen » ne sont plus fermés par « zuerst öffnen »
+      const soll = basis.knoepfe.map((k) => k.replace(/^((?:Akzeptieren|Ablehnen|✓ Akzeptieren|✕ Ablehnen)) \| aus \| zuerst öffnen$/, "$1 | an | "));
+      expect(jetzt[name].knoepfe, "boutons").toEqual(/einsatzleiter/.test(name) ? soll.filter((k) => !k.startsWith("LN anfordern |")) : soll);   // C2-ROLLEN16 (23.12) : la porte refuse « LN anfordern » à l'Einsatzleiter — le bouton ne lui est plus offert
     });
   }
   it("(écriture de la référence, seulement sur demande)", () => {

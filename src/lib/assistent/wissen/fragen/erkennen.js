@@ -89,7 +89,7 @@ for (const w of ["schick", "schicke", "sende", "sag", "sage", "schreib", "schrei
 const KEIN_BEFEHL = new Set(["fragen", "plan", "demande", "record", "close", "report"]);   // aussi des noms : « Plan gegen Ist », « Fragen ohne Antwort »
 export function istAuftrag(text) {
   if (/\?\s*$/.test(String(text || ""))) return false;
-  const erstes = teile(text).filter((w) => !["bitte", "please", "lutfen", "prosze", "josan"].includes(w))[0] || "";
+  const erstes = teile(text).filter((w) => !["bitte", "please", "lutfen", "prosze", "josan", "wily", "willy"].includes(w))[0] || "";
   return !KEIN_BEFEHL.has(erstes) && BEFEHL.has(erstes);
 }
 
@@ -249,11 +249,15 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
       const alt = vorher; idee = { id: alt.id };
       for (const k of ["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag"]) if (!f[k] && alt[k]) f[k] = alt[k];
       if (!zeit.genannt && alt.zeit) f.zeit = { ...alt.zeit, heute: zeit.heute };
-      f.suite = true;
+      f.suite = true; f.vorText = alt.text || "";   // « als Sakra », « zurück » : ce que la question d'avant disait hors de ses cases
     }
   }
   if (!idee) return null;
   const genannt = marke && /〔([^〕]*)〕/.exec(text);
+  const nummer = genannt && !f.fahrzeug && /^\d{2,4}$/.test(genannt[1].trim()) ? (woerter.fahrzeuge || []).filter((k) => new RegExp(`[a-zäöü]{1,2} ?${genannt[1].trim()}[eh]?$`, "i").test(k)) : [];   // « der 103er » : das eine Kennzeichen mit dieser Nummer
+  const ding = genannt && !f.artikel && !f.fahrzeug ? teile(genannt[1]) : [], dinge = ding.length ? (woerter.artikel || []).filter((n) => { const k = teile(n); return ding.every((w) => k.includes(w)); }) : [];   // MA-2 : « wer hat ein GSM-R » : le seul article qui porte ces mots
+  if (dinge.length === 1) { f.artikel = dinge[0]; f.verstanden.push({ feld: "artikel", wert: dinge[0], text: genannt[1].trim() }); }
+  if (nummer.length === 1) { f.fahrzeug = nummer[0]; f.verstanden.push({ feld: "fahrzeug", wert: nummer[0], text: genannt[1].trim() }); }
   if (genannt && !["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag", "offen"].some((k) => f[k])) f.unbekannt = genannt[1].trim();
   // Un mois sans année, pour ce qui est passé (heures, coûts) : « im März », en décembre, c'est mars de cette année.
   if (RUECKBLICK.test(idee.id) && !f.suite && zeit.genannt === "monat" && zeit.monat > zeit.heute.slice(0, 7) && !/\b20\d{2}\b/.test(String(text)) && zeit.monate.length) {

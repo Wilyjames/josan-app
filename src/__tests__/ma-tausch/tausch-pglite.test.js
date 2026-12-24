@@ -67,7 +67,7 @@ beforeAll(async () => {
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, true)",
       [k.sub, k.email, k.role || "mitarbeiter", k.drole || null, k.maId || null, k.name]);
   }
-  await setzen("app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+  await setzen("app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt" }, { id: "ben-b", name: "Ben Bauer" }, { id: "cem-c", name: "Cem Cakir" },
     { id: "dora-d", name: "Dora Dahl", einsatzbereich: "buero" }, { id: "emil-e", name: "Emil Ernst" },
     { id: "gina-g", name: "Gina Gross", austritt: "2020-01-31" }] });

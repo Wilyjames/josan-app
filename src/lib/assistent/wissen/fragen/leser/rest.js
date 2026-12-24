@@ -1,5 +1,6 @@
 // JOSAN · Fragen des Katalogs, die ohne Antwort blieben (S1-FRAGEN, 24.12.2026) : Kilometerstand, Werkstatt, ausgegebene Schutzausrüstung, verschickte Leistungsnachweise, Verpflegung, abgelegte Abrechnung,
 // unwirksame Maßnahme, Kosten eines Monats ; und für den Mitarbeiter sein Material, seine Schutzausrüstung und seine Nummern. Was die App nicht führt, sagt die Antwort: nie eine 0 dafür.
+import { KEINE_RECHNUNG } from "./mehrGeld.js";
 import { letztesProtokoll, ereignisTypLabel, statusInfo } from "../../../../../modules/fuhrpark/logic.js";
 import { nkSichtbarFuer, nkStatus } from "../../../../audit/nichtkonformitaeten.js";
 import { istBuero } from "../../../../einsatzbereich.js";
@@ -8,7 +9,7 @@ import { darfLohnGeld, verpflegungAntwort } from "./lohnGeld.js";
 import { satz, zahlWort, zeitraum, inZeit, istPerson, istOrt, datum, tagVon, monatWort, txt, liste, lebt, zahl, aktive, spanne, einmal, nichtGelesen } from "../werkzeug.js";
 import { fzName, wagen } from "./fuhrpark.js";
 import { monatsKostenAntwort } from "./wirtschaft.js";
-import { meineNummern } from "./mitarbeiter.js";
+import { meineNummern } from "./mitarbeiter.js"; import { kaestenVon } from "../../../../../modules/ln/rechnungWochen1223.js";
 
 const PSA = { view: "psakleidung" }, LNZ = { view: "ln" }, LOHNZ = { view: "lohn" }, ABW = { view: "abweichungen" }, MAT = { tab: "material" }, PROFIL = { tab: "profil" };
 const AUS_PSA = "In der App ist nicht eingeschaltet, dass die Ausgabe von Schutzausrüstung festgehalten wird.";
@@ -44,7 +45,7 @@ export const REST = {
   "pers-f17": {
     titel: "Ausgegebene Schutzausrüstung", quelle: "Verwaltung (Ausgaben von Schutzausrüstung mit Unterschrift)", ansicht: "psakleidung", darf: (drole) => !!drole && hatRecht("psa.select", drole, ["master", "chefin", "verwaltung", "qm"]), braucht: ["psaAusgaben", "stammdaten"],
     leser(x) {
-      const A = x.q.psaAusgaben; if (!A.an) return nichtGelesen("Ausgegebene Schutzausrüstung", AUS_PSA, PSA);
+      const A = x.q.psaAusgaben; if (!A.an) return { gemessen: false, recht: true, kopf: AUS_PSA, zeilen: [], ziel: PSA };
       const id = (v) => txt(v).replace(/^ma:/, ""), leute = new Map(x.leute.map((m) => [id(m.id), txt(m.name)])), name = (a) => leute.get(id(a.maId)) || "nicht mehr in den Stammdaten", z = x.f.zeit.genannt ? zeitraum(x.f) : null;
       const l = liste(A.liste).map((a) => ({ ...a, name: name(a) })).filter((a) => istPerson(x, a.name) && (!z || inZeit(a.tag, z))).sort((a, b) => b.tag.localeCompare(a.tag)), offen = l.filter((a) => a.offen).length, kopf = [x.f.person, z && z.wort].filter(Boolean).join(", ");
       const teil = A.voll === false ? "Gelesen sind die letzten 1.000 Ausgaben." : "", wort = kopf ? `${kopf}: ` : "";
@@ -91,6 +92,7 @@ export const REST = {
     titel: "Offene Rechnungen", quelle: "Rechnungsausgang", ansicht: ["finanzen", "ln"], braucht: ["rechnungen"],
     leser(x) {
       const ziel = { view: (x.menu || []).includes("finanzen") ? "finanzen" : "ln" }, nurSpaet = /berf(ä|a)llig/.test(x.f.text || ""), passt = (r) => istOrt(x, r.baustelle) && (!x.f.kunde || r.kunde.toLowerCase() === x.f.kunde.toLowerCase());
+      if (!liste(x.q.rechnungen).length) return KEINE_RECHNUNG(ziel);
       const da = liste(x.q.rechnungen).filter(passt), spaet = da.filter((r) => r.stufe === "ueberfaellig").sort((a, b) => a.faellig.localeCompare(b.faellig)), wartet = da.filter((r) => r.stufe === "offen").sort((a, b) => (a.faellig || "9").localeCompare(b.faellig || "9")), l = nurSpaet ? spaet : [...spaet, ...wartet], wo = x.f.kunde || x.f.baustelle ? `${x.f.kunde || x.f.baustelle}: ` : "";
       const tage = (r) => Math.round((Date.parse(x.heute) - Date.parse(r.faellig)) / 864e5);
       return satz(`${wo}${l.length ? `${zahlWort(l.length, "Rechnung ist", "Rechnungen sind")} ${nurSpaet ? "überfällig" : "noch nicht bezahlt"}${!nurSpaet && spaet.length ? `, ${spaet.length} davon überfällig` : ""}` : `Keine Rechnung ist ${nurSpaet ? "überfällig" : "offen"}`}.`,
@@ -101,7 +103,7 @@ export const REST = {
     titel: "Fehlende Rechnungen", quelle: "Statistik (Rentabilität) und Lage (Wochen ohne Rechnung)", ansicht: ["finanzen", "ln"], braucht: ["wirtschaftBild"], gern: ["file"],
     leser(x) {
       const menu = x.menu || [], ziel = { view: menu.includes("ln") ? "ln" : "finanzen" }, B = x.q.wirtschaftBild, ganz = B && !B.verborgen && Array.isArray(B.baustellen) ? B.baustellen.filter((k) => k.erloesFehlt && istOrt(x, k.titel)).sort((a, b) => txt(a.titel).localeCompare(txt(b.titel))) : null;
-      const F = x.welt.file && x.welt.file.rechnungFehlt, alleWochen = menu.includes("ln"), W = Array.isArray(F) && (alleWochen || !ganz) ? F.filter((e) => istOrt(x, e.baustelle)) : null, je = new Map(); for (const e of W || []) { const k = txt(e.baustelle) || "Ohne Namen"; if (!je.has(k)) je.set(k, []); je.get(k).push(txt(e.tag)); }
+      const F = x.welt.file && kaestenVon(x.welt.file.rechnungFehlt), alleWochen = menu.includes("ln"), W = Array.isArray(F) && (alleWochen || !ganz) ? F.filter((e) => istOrt(x, e.baustelle)) : null, je = new Map(); for (const e of W || []) { const k = txt(e.baustelle) || "Ohne Namen"; if (!je.has(k)) je.set(k, []); je.get(k).push(txt(e.tag)); }
       const wochen = [...je].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])), satzW = W && `${W.length ? `${zahlWort(W.length, "gearbeitete Woche hat", "gearbeitete Wochen haben")} noch keine Rechnung, auf ${zahlWort(je.size, "Baustelle", "Baustellen")}` : "Jede Woche mit angenommenem Leistungsnachweis hat eine Rechnung"}`;
       const alt = (t) => t.filter(Boolean).sort()[0], zeileW = ([ort, t]) => ({ text: `${ort}: ${zahlWort(t.length, "Woche", "Wochen")}${alt(t) ? `, die älteste bis ${datum(alt(t))}` : ""}`, ziel }), regel = "Gezählt sind Wochen mit angenommenem Leistungsnachweis und die laufende Woche.";
       if (!ganz && !W) return nichtGelesen("Fehlende Rechnungen", "Die Liste der Wochen ohne Rechnung ist gerade nicht gelesen. Das ist keine Null.", ziel);
@@ -122,7 +124,7 @@ export const REST = {
   "ma-f23": {
     titel: "Meine Schutzausrüstung", quelle: "Meine Unterschriften (Schutzausrüstung)", braucht: ["maPsa"],
     leser(x) {
-      const A = x.q.maPsa; if (!A.an) return nichtGelesen(this.titel, `${AUS_PSA} Frag die Verwaltung.`, PROFIL);
+      const A = x.q.maPsa; if (!A.an) return { gemessen: false, recht: true, kopf: AUS_PSA, zeilen: [], grenze: "Frag die Verwaltung.", ziel: PROFIL };
       const l = liste(A.liste), offen = l.filter((a) => a.offen);
       return satz(l.length ? `Auf deinen Namen ${l.length === 1 ? "steht" : "stehen"} ${zahlWort(l.length, "Ausgabe", "Ausgaben")}${offen.length ? `, ${offen.length} musst du noch unterschreiben` : ", alles ist unterschrieben"}.` : "Auf deinen Namen ist keine Schutzausrüstung eingetragen.", l.map((a) => ({ text: `${a.was}, ${datum(a.tag)}${a.offen ? ", noch nicht unterschrieben" : ""}`, ziel: PROFIL })), { ziel: PROFIL });
     },

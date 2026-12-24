@@ -4,7 +4,7 @@
 //  Jamais un pas de la paie.
 // ============================================================
 import { ART } from "../_vertrag.js";
-import { txt, HandNein, gescheitert, neinWenn, RUECK_GRUND, eingeplantUrteil } from "../form.js";
+import { txt, HandNein, gescheitert, neinWenn, RUECK_GRUND, eingeplantUrteil, urteilGefragt } from "../form.js";
 import { wocheStellen, wocheNachziehen } from "./plan.js";
 
 const LOHN = /lohn/i, PLAN = "plan_ersetzen", NEU = [["ketten"], ["koordination"]], ZIEL = { ziel: () => ({ view: "lage" }), zielName: "Lage" };
@@ -46,6 +46,7 @@ export const ketteSchritt = {
     const s = k.schritte.find((y) => y.code === w.schritt);
     if (!s.freigabe) { const r = neinWenn(await m.repo.freigeben({ ...wo, schritte: [w.schritt] })); if (!(r.gegeben || []).length && !(r.schon || []).length) throw new HandNein("Dein Profil darf diesen Schritt nicht freigeben."); }
     const woche = await wocheVon(k, p), darf = plan ? { darfEingeplant: (y) => eingeplantUrteil(p.fenster() || f, y, x.weekTag).ok } : {}, art = s.stand === "fehlgeschlagen" ? "schrittWiederholen" : "schrittAusfuehren";
+    if (plan) await urteilGefragt(p, () => eingeplantUrteil(p.fenster() || f, { name: x.ersatz, maId: x.ersatzMaId, datum: x.datum, funktion: x.funktion }, x.weekTag));   // la porte juge avec la réponse du serveur
     const r = sicher(await m.repo[art]({ ...wo, schritt: w.schritt, ...(woche ? { woche } : {}), ...darf }));
     if (plan && r.woche) await wocheNachziehen(p, f, ortVon(x), r, x.ersatz);
     return { merk: { ketteId: k.id }, hinweis: plan ? "Bescheid, Fahrt und Unterkunft brauchen je ein eigenes Ja." : "" };

@@ -51,12 +51,11 @@ export async function monatSperreFuerDossier(dossier, pruefen) {
 
 /** La phrase d'un refus de décision, ou la chaîne vide. Jamais un booléen nu :
  *  c'est le texte qui part dans le `title` du bouton. */
-export function entscheidungSperre({ dossier, darfSchreiben, ungelesen, monatZu, monatSatz = "" }) {
+export function entscheidungSperre({ dossier, darfSchreiben, monatZu, monatSatz = "" }) {
   if (!dossier) return "Kein Dossier gewählt — es gibt nichts zu entscheiden.";
   if (!darfSchreiben) return "Für Leistungsnachweise besteht kein Schreibrecht in diesem Profil.";
   if (monatZu) return "Dieser Monat ist geschlossen — an diesem Nachweis ändert sich nichts mehr.";
   if (monatSatz) return monatSatz;   // 12.11 ln-dossier-props : la phrase de la porte, pour les jours de CE dossier
-  if (ungelesen > 0) return "Erst alle Dateien öffnen — ein empfangenes Foto ist nicht geprüft.";
   const raus = dossierDarfRaus(dossier);
   if (!raus.darf) return raus.grund;
   return "";

@@ -40,3 +40,6 @@ export function gehoertPerson(x, { name, maId } = {}) {
   const a = idText(x && x.maId), b = idText(maId);
   return homonymKeinNamensrueckfallAn() && a && b ? a === b : gleicherName(x && x.name, name);
 }
+
+/** MA-2 · 24.12.2026 — wer eine Zeile des Boards ist, für die Leser von logic.js : { name, maId }, wenn die Zeile eine Nummer trägt (nur AN), sonst der Name. */
+export const werZeile = (z) => (idText(z && z.maId) ? { name: z.name, maId: z.maId } : z.name);

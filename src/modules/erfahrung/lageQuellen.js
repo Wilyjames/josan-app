@@ -34,7 +34,7 @@ const txt = (v) => clean(v == null ? "" : String(v));
 
 /** Chaque domaine mène à SON écran : une leçon de logement ne doit pas
  *  renvoyer au Leistungsnachweis. */
-export const LEHRE_ZIEL = Object.freeze({ ln: "ln", unterkunft: "unterkunft", material: "material" });
+export const LEHRE_ZIEL = Object.freeze({ ln: "ln", unterkunft: "unterkunft", material: "material", plan: "plan" });
 
 /**
  *  LES LEÇONS DE LA SEMAINE AFFICHÉE — fonction PURE.

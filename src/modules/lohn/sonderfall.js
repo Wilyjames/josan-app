@@ -134,6 +134,12 @@ const _roh = {
         grund: clean(grund) || null,
         details: { tag } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    if (maId) try {   // 24.12 : posée, la marque sonnait ; levée, elle change la paie du jour autant
+      await notificationsRepository.sende({ an: "ma:" + maId, typ: "lohn_sonderfall",
+        prioritaet: "info", id: `lohn-sonderfall-auf:${key}:${Date.now()}`, titel: tt("Sonderfall Lohn"),
+        text: `${berlinDatum(tag)}: ${tt("Sonderfall aufgehoben, der Tag wird wieder normal berechnet")} — ${clean(grund)}`,
+        ziel: { tab: "stunden" } });
+    } catch { /* la cloche ne défait pas une écriture déjà vraie */ }
     return { key, tag, vorher: alt };
   },
 };

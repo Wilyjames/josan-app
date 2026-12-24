@@ -1812,6 +1812,8 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-voll-knopf[data-anker="team.vollbild.an"]:hover{background:var(--km-hover)}
 /* Anfragen (faute 9yqi a / 8j8c C) : la 2ᵉ ligne est en flex ; l'ellipse vit sur le texte (span .km-anf-txt), plus rognée net. */
 #komm-maquette.teamapp .km-anf-row .pv>.km-anf-txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 24.12. (CSS-BUERO) : la ligne grandit avec un nom de trois lignes ; elle avait 70 px fixes et le nom recouvrait la demande suivante */
+#komm-maquette.teamapp .row.km-anf-row{height:auto}#komm-maquette#komm-maquette.teamapp .row.km-anf-row>.body{min-height:54px}
 /* Chats à 360 (faute 9yqi b) : l'aperçu d'anniversaire sortait de l'écran (82→383 px) sans « … ». */
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv .km-geb-pv{min-width:0;max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;overflow-wrap:break-word}
 /* Fil ouvert à ≤ 430 px (faute 8j8c D) : le titre ne gardait que 142 px (112 à 360) ; la pastille de non-lus du chevron, déjà sur

@@ -67,12 +67,12 @@
    ]
   },
   "src/modules/koordination/gfPeriode.js": {
-   "lignes": 39,
+   "lignes": 48,
    "tranches": [
     [
      1,
-     39,
-     "Interrupteur gf:cockpit_periode (gfCockpitPeriodeAn) et GF_COCKPIT_PERIODEN monat/quartal/jahr ; periodeSchritt(anker, periode, richtung) avance/recule d'un jour, d'une semaine, d'un mois, d'un quartal (3 mois, après setDate(1)) ou d'un an sur une copie de la date, rend aujourd'hui si illisible. Logique pure, aucune écriture, aucune garde de droit (le droit rentab est lu ailleurs)."
+     48,
+     "Interrupteur gf:cockpit_periode (gfCockpitPeriodeAn) et GF_COCKPIT_PERIODEN monat/quartal/jahr ; periodeSchritt(anker, periode, richtung) avance/recule d'un jour, d'une semaine, d'un mois, d'un quartal (3 mois, après setDate(1)) ou d'un an sur une copie de la date, rend aujourd'hui si illisible. Logique pure, aucune écriture, aucune garde de droit (le droit rentab est lu ailleurs). 24.12 (Z5) : periodeGrenzen (premier et dernier jour du mois, du trimestre ou de l'année, jour de Berlin) et gfPlanFehlt (une semaine de la période pas lue : Erlöse, Kosten et Gewinn non mesurés, au lieu de 0,00 €). Pur."
     ]
    ]
   },

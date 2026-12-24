@@ -275,7 +275,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
 
   // ---------- 1. Les lignes journalières : les Einsätze du mois ----------
   const zeilen = [];
-  for (const e of (zl && zl.zeilen) ? [] : (lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG) ? mitUezTagesVorlauf(nurMonatsTage((einsaetze || []).filter((x) => x && gleicherName(x.name, name) && x.monday && zaehltAlsEinsatz(x)).map((x) => (x.date ? x : { ...x, date: dayDate(x.monday, x.tag) })), monat).filter((x) => x.date && !konstatOffen(x, karte.istFuer(x), x.date)), (x) => istEinsatz(x, karte.istFuer(x), x.date).e.net) : einsaetze)) {   // D1 (13.11) : sous lohn:uez_je_tag ; AUS = la boucle d'avant   // m6 (07.11) : l'ÜZ du JOUR, comme la paie
+  for (const e of (zl && zl.zeilen) ? [] : (lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG) ? mitUezTagesVorlauf(nurMonatsTage((einsaetze || []).filter((x) => x && gleicherName(x.name, name) && x.monday && zaehltAlsEinsatz(x) && !x.lohnZaehltNicht).map((x) => (x.date ? x : { ...x, date: dayDate(x.monday, x.tag) })), monat).filter((x) => x.date && !konstatOffen(x, karte.istFuer(x), x.date)), (x) => istEinsatz(x, karte.istFuer(x), x.date).e.net) : einsaetze)) {   // D1 (13.11) : sous lohn:uez_je_tag ; AUS = la boucle d'avant   // m6 (07.11) : l'ÜZ du JOUR, comme la paie
     if (!gleicherName(e.name, name) || !e.monday) continue;
     const d = dayDate(e.monday, e.tag);
     if (!d || isoDay(d).slice(0, 7) !== monat) continue;

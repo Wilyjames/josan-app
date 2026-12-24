@@ -35,7 +35,7 @@ const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.st
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
 /** Warum es keine Marge gibt, in den Worten des Bildschirms. */
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
-export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { ...nichtGelesen(was, b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB), kopf: `${was}: für dein Profil verborgen.` } : null; }
+export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { gemessen: false, recht: true, kopf: `${was}: für dein Profil verborgen.`, zeilen: [], grenze: b.hinweis || "Beträge sind für dein Profil verborgen.", ziel: RENTAB } : null; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;
   if (k.ergebnis == null) return `${k.titel}: Die Marge lässt sich noch nicht sagen, es fehlen Angaben.`;
@@ -43,8 +43,8 @@ function margeKopf(k) {
 }
 function geldZeilen(k) {
   return [
-    k.erloes ? { text: `Erlös: ${euro(k.erloes.betrag)} (${basisWort(k)})`, ziel: RENTAB } : { text: "Erlös: nicht gelesen", ziel: RENTAB },
-    !k.kosten ? { text: "Kosten: nicht gelesen", ziel: RENTAB } : k.kosten.betrag == null ? { text: `Bisher bekannte Kosten: ${euro(k.kosten.bekannt)}, ohne die Arbeitskosten`, ziel: RENTAB } : { text: `Kosten: ${euro(k.kosten.betrag)}`, ziel: RENTAB },
+    k.erloes ? { text: `Erlös: ${euro(k.erloes.betrag)} (${basisWort(k)})`, ziel: RENTAB } : { text: "Erlös: noch keiner eingetragen", ziel: RENTAB },
+    !k.kosten ? { text: "Kosten: noch keine eingetragen", ziel: RENTAB } : k.kosten.betrag == null ? { text: `Bisher bekannte Kosten: ${euro(k.kosten.bekannt)}, ohne die Arbeitskosten`, ziel: RENTAB } : { text: `Kosten: ${euro(k.kosten.betrag)}`, ziel: RENTAB },
   ];
 }
 /** Welche Baustelle, wenn keine genannt ist: die Liste, die schlechteste zuerst. */
@@ -112,7 +112,7 @@ export const WIRTSCHAFT = {
       const hoch = posten.filter((p) => p.median > 0 && p.ueberMedian > 0).sort((a, b) => b.ueberMedian - a.ueberMedian);
       const grund = k.erloesFehlt ? "Der Erlös fehlt noch: Keine Rechnung ist zugeordnet." : hoch.length ? `Am meisten zieht ${hoch[0].label} nach unten: ${euro(hoch[0].ueberMedian)} über dem üblichen Wert.` : posten.length ? `Der größte Posten ohne Arbeit ist ${posten[0].label} mit ${euro(posten[0].wert)}.` : "Es sind keine Kosten außer der Arbeit gebucht.";
       return satz(`${k.erloesFehlt ? `${k.titel}:` : margeKopf(k)} ${grund}`, [...geldZeilen(k), ...posten.map((p) => ({ text: `${p.label}: ${euro(p.wert)}${p.median > 0 ? `, üblich sind ${euro(p.median)}` : ""}`, ziel: RENTAB }))],
-        { ziel: RENTAB, grenze: ["Die Arbeitskosten stecken nur in der Summe. Einzeln zeigt Josan sie nicht.", ...luecken(k)].slice(0, 3).join(" ") });
+        { ziel: RENTAB, grenze: ["Die Arbeitskosten stecken nur in der Summe. Einzeln zeigt Wily sie nicht.", ...luecken(k)].slice(0, 3).join(" ") });
     },
   },
   "wi-f3": {
@@ -150,7 +150,7 @@ export const WIRTSCHAFT = {
       const erster = liste(x.q.wirtschaftKosten.positionen).map((k) => txt(k.datum).slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)).sort()[0];
       const monate = [-5, -4, -3, -2, -1, 0].map((n) => monatPlus(ziel, n)).filter((m) => erster && m >= erster), je = new Map(monate.map((m) => [m, monatKosten(x, m, eins)]));
       const arten = [...new Set([...je.values()].flatMap((m) => [...m.keys()]))];
-      if (monate.length < 5) return { gemessen: false, kopf: `${monatWort(ziel)}: Ob Kosten auffällig sind, lässt sich noch nicht sagen, es sind zu wenige Monate erfasst.`, zeilen: [], ziel: KOSTEN, grenze: "Josan braucht mindestens fünf Monate mit Kosten." };
+      if (monate.length < 5) return { gemessen: false, kopf: `${monatWort(ziel)}: Ob Kosten auffällig sind, lässt sich noch nicht sagen, es sind zu wenige Monate erfasst.`, zeilen: [], ziel: KOSTEN, grenze: "Wily braucht mindestens fünf Monate mit Kosten." };
       const auff = arten.map((k) => { const r = reiheMessen(monate.map((m) => ({ titel: m, wert: je.get(m).get(k) || 0, gemessen: true }))), t = r.ausreisser.find((o) => o.titel === ziel); return t ? { k, ...t, median: r.median } : null; }).filter(Boolean).sort((a, b) => Math.abs(b.ueberMedian) - Math.abs(a.ueberMedian));
       const grenze = `Verglichen mit ${monatWort(monate[0])} bis ${monatWort(monate[monate.length - 1])}. ${OHNE_LOHN}`;
       if (!auff.length) return satz(`${monatWort(ziel)}: Keine Kostenart fällt auf.`, arten.filter((k) => je.get(ziel).get(k)).map((k) => ({ text: `${kat(k)}: ${euro(je.get(ziel).get(k))}`, ziel: KOSTEN })), { ziel: KOSTEN, grenze });
@@ -174,10 +174,10 @@ export const WIRTSCHAFT = {
     },
   },
   "wi-f7": {
-    titel: "Bilanz von Josan", quelle: "Bilanz der Woche (Momentaufnahmen der Lage)", braucht: ["wirtschaftBilanz", "file"],
+    titel: "Bilanz von Wily", quelle: "Bilanz der Woche (Momentaufnahmen der Lage)", braucht: ["wirtschaftBilanz", "file"],
     leser(x) {
       const b0 = x.q.wirtschaftBilanz, ziel = { ...LAGE, anker: "lage.bilanz-tor" };
-      if (b0.keinRecht) return nichtGelesen("Bilanz von Josan", `Die Bilanz ist für dein Profil nicht freigegeben. ${sehenKann(b0.wer, x.drole)}`, LAGE);
+      if (b0.keinRecht) return { gemessen: false, recht: true, kopf: "Die Bilanz von Wily ist für dein Profil nicht freigegeben.", zeilen: [], grenze: sehenKann(b0.wer, x.drole), ziel: LAGE };
       const alle = bilanzZeitraeume(b0.wochen, { jetzt: x.jetzt }) || [], w = x.f.zeit.woche, zr = x.f.zeit.genannt === "woche" ? alle.find((t) => t.woche === `${w.jahr}-W${String(w.kw).padStart(2, "0")}`) : alle[0];
       const keine = "Gerettete Stunden misst die Bilanz noch nicht: Sie zählt Fälle, keine Stunden.";
       if (!zr) return satz(x.f.zeit.genannt === "woche" && alle.length ? `Für KW ${w.kw} gibt es keine Momentaufnahme.` : "Es gibt noch keine Momentaufnahme.", [], { ziel, grenze: keine });
@@ -186,10 +186,10 @@ export const WIRTSCHAFT = {
       const frei = (l) => liste(l.liste).filter((e) => { const r = txt(e.id).replace(/^kompass:/, "").split(":")[0]; return !ZWILLING_GESCHUETZT.includes(r) && !GESCHUETZT.includes(r) && r !== "arbeitsunfall"; });
       const weg = [...frei(b.angenommen), ...frei(b.verschwunden).filter((e) => e.grund !== "quelle_stumm")], akten = b.geschlossen.gelesen ? frei(b.geschlossen) : [];
       const wann = `${zr.kw ? `KW ${zr.kw}, ` : ""}${spanne(zr.von, zr.bis)}`;
-      if (!b.verschwunden.gelesen) return nichtGelesen("Bilanz von Josan", "Die Aufgaben der Lage konnten gerade nicht gelesen werden.", LAGE);
+      if (!b.verschwunden.gelesen) return nichtGelesen("Bilanz von Wily", "Die Aufgaben der Lage konnten gerade nicht gelesen werden.", LAGE);
       const zeilen = [...weg.map((e) => ({ text: txt(e.text) || "Fall ohne Text", ziel })), ...akten.map((e) => ({ text: `Entscheidung festgehalten: ${txt(e.text) || txt(e.grund)}`, ziel }))];
-      return satz(weg.length ? `${wann}: ${zahlWort(weg.length, "Fall ist", "Fälle sind")} von der Lage verschwunden, ${weg.length === 1 ? "den" : "die"} Josan gemeldet hatte.` : `${wann}: Noch kein gemeldeter Fall ist verschwunden.`, zeilen,
-        { ziel, grenze: `Ob Josan den Schaden verhindert hat, ist nicht gemessen: Man sieht nur, dass der Fall weg ist. ${keine}` });
+      return satz(weg.length ? `${wann}: ${zahlWort(weg.length, "Fall ist", "Fälle sind")} von der Lage verschwunden, ${weg.length === 1 ? "den" : "die"} Wily gemeldet hatte.` : `${wann}: Noch kein gemeldeter Fall ist verschwunden.`, zeilen,
+        { ziel, grenze: `Ob Wily den Schaden verhindert hat, ist nicht gemessen: Man sieht nur, dass der Fall weg ist. ${keine}` });
     },
   },
   "wi-f8": {   // le total est celui de l'écran Finanzen (gesamt.erloes) ; un mois n'y est pas calculé, donc jamais dit

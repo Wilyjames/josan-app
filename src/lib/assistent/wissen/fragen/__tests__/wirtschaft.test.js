@@ -47,7 +47,9 @@ describe("S1-FRAGEN · Wirtschaft", () => {
     expect(frag("Stunden für Muster AG in KW 50").antwort.kopf).toContain("bisher 37,5 h bekommen"); expect(frag("Wie viele Stunden haben wir für die Muster AG geleistet?").antwort.kopf).toContain("bisher 82,5 h bekommen. Geplant sind noch 45 h.");
   });
   it("wi-f7: was verschwunden ist, nie ein geschützter Fall ; kein Recht ist keine Null", () => {
-    const e = frag("Was hat Josan letzte Woche verhindert?"); expect(e.antwort.kopf).toContain("KW 50"); expect(text(e)).toContain("TÜV Muster-Fahrzeug fällig"); expect(text(e)).toContain("nicht gemessen"); expect(JSON.stringify(e)).not.toContain("GEHEIM");
-    expect(frag("Was hat Josan in dieser Woche verhindert?", mit("wirtschaftBilanz", { keinRecht: true, wer: ["master", "chefin", "teamleiter", "qm"] })).antwort).toMatchObject({ gemessen: false, grenze: "Die Bilanz ist für dein Profil nicht freigegeben. Sehen können es: Teamleiter oder Qualitätsmanagement." });
+    const e = frag("Was hat Wily letzte Woche verhindert?"); expect(e.antwort.kopf).toContain("KW 50"); expect(text(e)).toContain("TÜV Muster-Fahrzeug fällig"); expect(text(e)).toContain("nicht gemessen"); expect(JSON.stringify(e)).not.toContain("GEHEIM");
+    // WILY-1224 : der Name allein ist keine Person, die « nicht gefunden » wird
+    for (const n of ["Wily", "Willy", "Wily"]) expect(frag(`Was hat ${n} verhindert?`).antwort.kopf, n).not.toContain("finde ich nicht");
+    expect(frag("Was hat Wily in dieser Woche verhindert?", mit("wirtschaftBilanz", { keinRecht: true, wer: ["master", "chefin", "teamleiter", "qm"] })).antwort).toMatchObject({ gemessen: false, recht: true, kopf: "Die Bilanz von Wily ist für dein Profil nicht freigegeben.", grenze: "Sehen können es: Teamleiter oder Qualitätsmanagement." });
   });
 });

@@ -3,8 +3,38 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "ca8acf40072f5362e1baf9ff59f0823036c4b83a",   // lu le 24.12 (Z5) : Wochenplan, les Hinweise lisent planSaetze seulement sur le Plan
+  "f552d172a1d9e8926a0bfe3adc7c04506725987a",   // lu le 24.12 (Z5) : Wochenplan, même appel derrière view===plan
+  "6db332ade97b81999e03275e5e98195fc2130ef7",   // lu le 24.12 (Z5) : planHinweiseMelden renommé wochenHinweiseMelden
+  "9d5ddc21feae3148362c00dfbc459596f6c3a1f2",   // lu le 24.12 (Z5) : Wochenplan, « Im Plan aufgefallen » (planHinweise.js)
+  "0127e82508c95beaaf70eca060ade269c30d8eaa",   // lu le 24.12 (Z5) : Tagesübersicht, une Warnung de plusieurs jours en une ligne (cockpitWarnungen1224)
+  "4832cbda5d697b257e4e330da01e087bc4c2eb45",   // lu le 24.12 (Z5) : Josan au téléphone, le formulaire garde jour et mot (antragVorgabe.js)
+  "716c04da607ea96c28736ae4636e2c2d8e0cb594",   // lu le 24.12 (Z5) : Wochenplan, istDaten derrière strategie, mêmes valeurs
+  "175c12355bc3a235e82b08514cba3bc97ae83bb8",   // lu le 24.12 (Z5) : Lohnabrechnungen, le bandeau connaît l'écran
+  "6c01e8c4923da2eae154eb55f4920e136668896a",   // lu le 24.12 (Z5) : Lohn (automatisch), le bandeau connaît l'écran
+  "9d3347d18ff155a44d8b4d2c289d2bb981cf211a",   // lu le 24.12 (Z5) : Lohn, une règle ne change plus un mois clos (zuschlagMonatSchutz)
+  "4702981c3cbc81f567da2bb7238a1406dc68dfe8",   // lu le 24.12 (Z5) : Lohnabrechnungen, le mois passé d'abord (abrechnungMonat)
+  "0af0f86b75b9f23fefd2cb01e4afc9aac8b1ce21",   // lu le 24.12 (Z5) : MaAntraege, répondre à une Rückfrage
+  "8a487e6e070381ed8291f68e929c09bbcffcda03",   // lu le 24.12 (Z5) : A1, le statut de la Schicht passe au détail (était rangé par erreur chez les fusions)
+  "b13413e5b1383a1d8c165888044165ecb22f7317",   // lu le 24.12 (Z5) : « Std. » au lieu de « h », textes seuls
+  "81fbe644861fdfc32d083e284923f7ec13ac0c80",   // lu le 24.12 (Z5) : LN préparés, la semaine du LN s'ouvre
+  "cac90e83c63be2f7c0313c987c5ce76cc73b52b1",   // lu le 24.12 (Z5) : Projektierung reçoit wocheFertig
+  "fc22229f81615bab4a0c3f88af178ca6b98f789c",   // lu le 24.12 (Z5) : la porte du volet Verbunden sur sa propre ligne
+  "aa0de009060ba1d4cdeb065a5ea136c57a3a33e0",   // lu le 24.12 (Z5) : LN sans obligation d'ouvrir, App.jsx garde son nombre de lignes
+  "a5d8e7e20ac6952ec41f27c97e821b74cec59b87",   // lu le 24.12 (Z5) : LN, décider sans avoir ouvert le fichier (ordre du Chef) ; la garde retirée (LN_FREI_APP)
+  "57208a1b180349c4745f6e9021576289f203624f",   // lu le 24.12 (Z5) : Wochenplan, les Ist-Daten passent aux réglages de la planification ; une propriété
+  "a825d49a23c979e9faad24025b943fe46f9bebb6",   // lu le 24.12 (Z5) : le Mitarbeiter sans réseau, « wartet auf Netz » autour du statut, la période dite une fois ; un import et trois morceaux
+  "1134f00b5c0b9147e642c7187db3c0fc0005ea4c",   // S5 (24.12) : am Handy sind die Tabellen wieder wie am 22.12., ein Wort in App.jsx
+  "a2294ffdf4105cc129be1c0b16f4c9d3bfd6d1cb",   // A6, lu le 24.12 : les jours rendus dans l'unité du compte (urlaub:rueckgabe_einheit_1224, éteinte) ; un paramètre
+  "bd7b5aff86fdbd73fb97f551be00ca031d64afa0",   // A6, lu le 24.12 : en janvier, le téléphone lit le droit de l'année montrée ; deux valeurs
+  "4b7a5e816991bc9406f25457428958a7e372e32e",   // A6, lu le 24.12 : la garde des jours déjà posés compare le maId ; trois appels
+  "168c4e86904076ac9a0714c80b56ac17f3c2f64e",   // lu le 24.12 (Z5) : le bloc unique ne reçoit plus « Josan denkt mit » ; un import et une valeur de moins
+  "d708c3b2daeb8064f701bea5b4df03cb411c0cd5",   // Z2 24.12 : « Material im Einsatz » ouvert au téléphone (falte={false}), aucune ligne neuve
+  "2ffbceb2f191cb675ca84ed030e580c26ccb143c",   // A4 24.12 : « Auto · Kraftstoff » ouvert au téléphone (falte={false}), aucune ligne neuve
   "0910c2000a1cb4bd92eafc748ab21a53ba9b05a1",   // A6, lu le 24.12 : l'absence se lit au numéro de la personne (abwesenheit:nach_maid_1224, éteinte) ; un import et deux appels
   "2514f7a68e5d2b3c5f0f80c386b0ecd466516aa2",   // Z4 : le Lohn-Monat s'ouvre sur le volet Zeiterfassung quand la feuille y envoie
+  "dda8e8a7bc6308465d7c57a83f55d44cfc8b64a5",   // MA-TELEFON (24.12) : « 📎 AU » seulement pour une Krankmeldung ; une ligne changée, aucune ajoutée
+  "3e0f3ac431359938e67600cf8c459c2fff8d1762",   // MA-TELEFON (24.12) : « Abwesend und trotzdem Stunden » ouvre les Abwesenheiten sur le mois et la personne ; un import et une porte d'oeffneZiel
   "c8eec8514081417d9afdc065afe1bfcb818c12e4",   // A1 24.12 : une page s'ouvre en haut ; Krank pour aujourd'hui en premier (antraege:krank_zuerst_1224) ; le nombre du menu au bloc unique
   "7fa9d81f4d54a30b469496f65350860a45950a6f",   // Z5 : Urlaub refait au retour du serveur (fix:urlaub_nachholen_1224)
   "99fb017ae8b7e0c1191ad2545e7937fb968c955c",   // Z4 (24.12) : Material au téléphone, les deux tables comme le 22.12. (18 paires de moins dans A6_APP)
@@ -204,10 +234,21 @@ export const COMMITS_APP_1223 = Object.freeze([
   "c4ce5e52bb8ae359a8896dd3f693d307ad6e2cca",   // A1 : un bloc en bas
   "d5e31e009216376dc1a9f9088d60d39ab81a429e",   // A1 : la ligne des alarmes du Wochenplan
   "6f4dc249b40daf9cc75bd29f8bb4215ff34ebc5e",   // MA-1, 24.12. : Heute, l'ordre du 22.12. ; « Als Nächstes » et « Morgen » après « Noch offen » (App.jsx unberührt)
+  "f49d7df5e6b289f060704be88cd281aed3be576c",   // ZWILLING-SMART-2 (24.12) : la Krankmeldung reçoit la ligne du Zwilling (clé zwilling:folgen_vor_geste_1224, éteinte) ; une condition, une valeur
+  "0f5c20c243fd85621c0adce8751570fc9a3c09a1",   // K7 24.12 (zug25) : Keine falschen Alarme bei den Personen: ausgetreten, abwesend, storniert, vorbei
+  "b404ffe3a1c34686238828ac890be7d8fab6f302",   // K7 24.12 (zug25) : Josan im Handy : Vorschuss, Schichttausch, Nachricht an die Disposition, « ich komme späte
+  "beb5abd63c02cb990f46e0b9c54a17b80fef6432",   // K7 24.12 (zug25) : Josan : les ordres du Mitarbeiter se font après le « Ja » (Schicht, Ist-Zeiten, Urlaub, kr
+  "52ba0bb6afbbb6abd751774dfd6c90986bbc4728",   // K7 24.12 (zug25) : S3 : garde du paquet appelée par la dernière étape du build, formules neutralisées dans cs
+  "208f7017447d3cbe9833a4f1ae939a4ddfb6031f",   // K7 24.12 (zug25) : S3 : un fichier .pdf ne s'ouvre qu'en PDF ; l'export mensuel neutralise les formules
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "9275d5a523d1ed321792c49737b6e67fed5dc603",   // lu le 24.12 (Z5) : Tagesübersicht (warnungenBuendeln) et Hinweise du Plan, la ligne des imports porte ceux des deux côtés
+  "616ab198d5bc44caae5272167c51c2f546455272",   // zug14, MA-TELEFON dans le Lohn : la ligne des imports porte ceux des deux côtés (abwesenheitWuenschen ; abrechnungMonat, zuschlagMonatSchutz)
+  "432711226217dc475840af679e79f48348e5bb74",   // lu le 24.12 (Z5) : krankZuerst d'un côté, falte={false} de l'autre ; aucune ligne neuve
+  "3391edd44b14c0fe942bca8bf1deb5152790feab",   // lu le 24.12 (Z5) : l'appel de GfAbteilungLeiste, les valeurs des deux côtés
+  "ef9dc22138646184eb426cf980cf7a694857e0c9",   // lu le 24.12 (Z5) : une ligne, falte={false} (Anträge ouverts) ; rien d'autre
   "6691e3435016df152641e335680fba9d12cd9b8a",   // A6, lu le 24.12 : réunion de h104 : chaque ligne vient d'un des deux côtés, aucune ligne neuve
   "eaaa3caa7dced378184ab92e5c592199f56ee7ea",   // Z5 : Urlaub refait au retour du serveur, sur e95490ce4d8 (un import, un appel)
   "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Réunion c4/h98-naechste-1224 (435d4fb582e) ; relu : les gestes des deux côtés, aucune ligne écrite à la main
@@ -223,6 +264,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "db2ce567bfe65ac48f4ba4ede6c99a2440a9277b",   // h100 : c4/oeffnen-schreibt-prod-1224 @ 03dd8c42dbb, App.jsx ligne 35 (un import de plus)
   "60ea5136dd5e9eee9c854d3e7cbd5320a50e929c",   // Réunion : c4/h98-suite-1224 @ ff9c5fb8196 dans les lots MA-3 ; App.jsx ligne 35, les deux imports
   "0af0f86b75b9f23fefd2cb01e4afc9aac8b1ce21",   // MA-3 24.12 : « Antworten » auf eine Rückfrage (Vorschuss, Tausch)
+  "4832cbda5d697b257e4e330da01e087bc4c2eb45",   // MA-3 24.12 : ce que Josan a compris va dans le formulaire ; Tankbeleg ouvre l'onglet Tank
   "b1f31215172e2493703bf2484c53573028781d4c",   // Réunion : app-ma @ 84a467b1b72 (MA-TELEFON lot 4)
   "5a307a898c13de469f5b1e2598ed6958de76373c",   // Réunion : a1-wochenplan @ fd2d9af97e0 (lot 5)
   "6e865f8669b0f7bca5d144658232d3669f2e20fd",   // Réunion : a6-lot-7 @ 6f08ced6477
@@ -274,16 +316,14 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "d57545500c426b379e62dbe59fbbc5cb407a1438",   // LOTS-RESTES : Réunion : KRANK-MORGEN, suite de Z5
   "c66491ddaa78daf3e8f4df289cde9ab02ec99844",   // Z2 : h98-konto du soir (66496e7ffc3)
   "dea0c87e5c41d8a765ff9c342388c9956784a389",   // Z2 : h98-konto de la nuit (9b38214723a)
-  "8a487e6e070381ed8291f68e929c09bbcffcda03",   // A1 24.12 : le statut de la Schicht passe au détail (« Storniert » n'est plus jugée)
+  "7ad661038a2ccd3cff8215a9a1de16dd8dc60625",   // K7 24.12 (zug25) : lignes combinées 1, morceaux absents des deux parents 0
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
-  "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Z2 24.12, relu ligne par ligne : les imports et les conditions des deux côtés (stand, morgenKarte, krankT.darunter), rien d'autre
-  "ba551a4c68c05d43791a4c8f32b6bab6e6a6919b",   // Z2 24.12, relu ligne par ligne : les imports des deux côtés ; MaHeute sans ligne neuve
-  "87910406c7c7305faeecf8aa172b92c97fbb091f",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés ; MaHeute sans ligne neuve
-  "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 24.12, relu ligne par ligne : les paramètres de Kpi et la condition de MaHeute, des deux côtés
-  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // Z2 24.12, relu ligne par ligne : aucune ligne neuve
-  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés
-  "2ffbceb2f191cb675ca84ed030e580c26ccb143c",   // A4 24.12 : « Auto · Kraftstoff » ouvert au téléphone (falte={false}), aucune ligne neuve
-  "d708c3b2daeb8064f701bea5b4df03cb411c0cd5",   // Z2 24.12 : « Material im Einsatz » ouvert au téléphone (falte={false}), aucune ligne neuve
+  "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // réunion de h98-naechste (24.12, 04:23)
+  "ba551a4c68c05d43791a4c8f32b6bab6e6a6919b",   // réunion de h98-suite (24.12, 03:19)
+  "87910406c7c7305faeecf8aa172b92c97fbb091f",   // réunion de h98-essai (24.12, 02:25)
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // réunion de h98-konto (23.12, 23:35)
+  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // réunion « Kann nicht » (23.12, 23:15)
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // réunion de h98-konto, version de production (23.12, 23:06)
 ]);

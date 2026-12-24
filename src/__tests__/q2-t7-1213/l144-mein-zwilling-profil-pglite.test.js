@@ -168,14 +168,14 @@ describe("l144/188 · Mein Zwilling servi par la file (20261213731000)", () => {
     expect(nachId(qm.auftraege, "tba-cccccccc-0001")).toMatchObject({ aus_schlange: true, nur_traeger: true });
     expect(VORHER.qm.schritte).toEqual([]);
 
-    const vw = await neu("verwaltung");   // Akte n'est pas à son profil dans la file : sa Funktion la garde, marquée
-    expect(nachId(vw.schritte, `kette:${D3.id}:folge_1`)).toMatchObject({ ueber_funktion: true });
+    const vw = await neu("verwaltung");   // la ligne d'Akte est à qm, mais l'étape est à la Funktion vw : la file la sert aussi à son profil
+    expect(nachId(vw.schritte, `kette:${D3.id}:folge_1`)).toMatchObject({ aus_schlange: true, profil: "verwaltung", funktion_id: "vw" });
     expect(nachId(vw.auftraege, "tba-bbbbbbbb-0001")).toMatchObject({ aus_schlange: true, nur_traeger: false });
 
     // material couvre le PROFIL verwaltung (zwilling_vertretung, verwaltung absente) : la file lui sert l'Auftrag de vw
-    // en Vertretung ; l'étape d'Akte (ligne qm) ne lui vient que par sa Funktion D1, marquée
+    // en Vertretung, et l'étape d'Akte aussi (servie au profil de sa Funktion vw)
     const ma = await neu("material");
-    expect(nachId(ma.schritte, `kette:${D3.id}:folge_1`)).toMatchObject({ ueber_funktion: true });
+    expect(nachId(ma.schritte, `kette:${D3.id}:folge_1`)).toMatchObject({ aus_schlange: true, profil: "verwaltung", vertretung: true });
     expect(nachId(ma.auftraege, "tba-bbbbbbbb-0001")).toMatchObject({ aus_schlange: true, profil: "verwaltung", als: "vertretung", nur_traeger: false });
 
     // aucun geste perdu : chaque étape et chaque Auftrag d'hier est encore là, pour chaque compte

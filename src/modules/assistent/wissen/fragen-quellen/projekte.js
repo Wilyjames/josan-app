@@ -10,6 +10,12 @@ export const QUELLEN = {
     const [projekte, nachtraege] = await Promise.all([kv(PROJEKTE_KEY, []), oder(() => kv(NACHTRAG_KEY, []))]);
     return Array.isArray(projekte) ? { projekte: projekte.filter(Boolean), nachtraege: Array.isArray(nachtraege) ? nachtraege.filter(Boolean) : null } : null;
   },
+  /** Die Lesung des LV (Rechnungsausgang, Bestätigungen, Nachträge ; projektPremium.js#lvDatenLaden) ; `darf` : dieselbe Regel für Beträge wie bei der Marge. */
+  async projekteLv(ctx) {
+    const [{ betraegeSicht }, { RECHNUNG_ZUORDNUNG_KEY }, { NACHTRAG_KEY, KATALOG_KEY }] = await Promise.all([import("../../../planspiel1215/host/wirtschaftGeld1222.js"), import("../../../ln/rechnungRepository.js"), import("../../../projekte/logic.js")]);
+    const [reg, zuordnung, nachtraege, kataloge] = await Promise.all([kv("state:rechnreg", { rows: [] }), kv(RECHNUNG_ZUORDNUNG_KEY, {}), kv(NACHTRAG_KEY, []), kv(KATALOG_KEY, {})]);
+    return reg && Array.isArray(reg.rows) && zuordnung && Array.isArray(nachtraege) && kataloge ? { lv: { reg: reg.rows, zuordnung, nachtraege }, kataloge, darf: betraegeSicht(ctx && ctx.drole).darf } : null;
+  },
   /** Was die Machbarkeit außer dem Wochenplan braucht (MachbarkeitPanel.jsx). Ein fehlender Teil bleibt null: die Rechnung sagt es dann. */
   async projekteMachbarkeit() {
     const [verf, qualis, verwaltung, material, unterkuenfte] = await Promise.all([

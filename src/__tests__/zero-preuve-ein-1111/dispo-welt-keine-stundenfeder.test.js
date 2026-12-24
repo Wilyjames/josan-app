@@ -132,6 +132,9 @@ describe("③ l'inventaire des plumes directes des six clés est celui qui a ét
       "src/modules/bestaetigung/istzeitTor.js": 1,
       "src/modules/durchfuehrung/repository.js": 3,      // durchfuehrungRepository (Zeiterfassung, Sakra MA)
       "src/modules/zeitbefund/repository.js": 6,         // Zeiterfassung (vue durchfuehrung), setIst/setAnwesen
+      // 24.12.2026 · AUDITÉE (A6) : Josan confirme une Krankmeldung (state:ist revient à « offen », comme l'écran antr) — `darfAbwesenheitEntscheiden`
+      // et torWache("abwesenheit") passent avant toute écriture ; les trois profils n'ont ni l'un ni l'autre (cas « ohne Recht », buero-urlaub-1224).
+      "src/modules/abwesenheit/ohneSchirm1224.js": 2,   // la file, puis l'écriture
       "src/lib/baustelleCascade.js": 3,                  // darfKaskade : sonder.baustelle_ueberall_loeschen
       // 14.11.2026 · AUDITÉE (ASM-40, train 40) : verdiktSetter.js (P18, M3.plan-b) — le seul « appel » trouvé est
       // une CITATION en commentaire (l.5, `spiegelSchreiben("state:wa",n)`) ; le module n'écrit que par le

@@ -4,7 +4,7 @@
 //  et refuse le reste avec un des 5 motifs et un commentaire. Clé read_from["kraftstoff:beleg_teilannahme_1128"]
 //  (AUS : aucun bouton). Logique et porte : ../belegTeilannahme.js · protocole serveur 20261128400200.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { kfWort } from "../kfWort.js";
 import { tt } from "../../../i18n.js";   import "./belegWahl.css";   import "./belegKommentar.css";   // B1+B5 (M3 b15n) : les lignes de choix, bornées à .kf-wahl-liste
 import { euro } from "../../../lib/format.js";
 import { ABLEHNUNG_GRUENDE, darfAblehnen } from "../belegAblehnen.js";
@@ -80,7 +80,7 @@ export function BelegTeilannahmeKnopf({ a, drole = null, schreibRechte = null, g
   const bestaetigen = async (x) => {
     try {
       const r = await belegTeilAnnehmen({ belegId: b.id, ...x });
-      toast("◐ " + tt("Teilweise angenommen — Mitarbeiter benachrichtigt") + (r && r.rest ? ` · ${tt("noch offen")} ${euro(r.rest)}` : ""));
+      toast(kfWort("◐ " + tt("Teilweise angenommen — Mitarbeiter benachrichtigt") + (r && r.rest ? ` · ${tt("noch offen")} ${euro(r.rest)}` : "")));
     } catch (e) { toast(tt((e && e.message) || "Nicht gespeichert"), "err"); throw e; }
   };
   return (<>

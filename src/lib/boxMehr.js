@@ -15,7 +15,7 @@ export function boxMehrStarten(doc = typeof document === "undefined" ? null : do
   if (!doc || !doc.addEventListener || doc.__boxMehr) return;
   doc.__boxMehr = true;
   let wartet = 0;
-  const alle = () => { wartet = 0; for (const b of doc.querySelectorAll(BOXEN_1224.map((x) => `.content ${x}`).join(","))) boxMessen(b); };
+  const alle = () => { wartet = 0; for (const b of doc.querySelectorAll?.(BOXEN_1224.map((x) => `.content ${x}`).join(",")) || []) boxMessen(b); };
   const bald = (ms) => { if (!wartet) wartet = setTimeout(alle, ms); };
   const opt = { capture: true, passive: true };
   doc.addEventListener("scroll", () => bald(120), opt);

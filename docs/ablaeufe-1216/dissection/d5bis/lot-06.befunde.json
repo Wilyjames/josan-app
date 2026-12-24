@@ -1066,7 +1066,7 @@
   },
   {
    "id": "tagesbericht.zielInGeplant",
-   "beleg": "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:34",
+   "beleg": "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:35",
    "schreibt": "onInGeplant -> TagEditor geplantZusatz",
    "profil": "Hauptprofil des Tagesberichts",
    "rechtZeile": null

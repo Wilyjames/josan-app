@@ -26,6 +26,16 @@ if (SCHREIBEN) {
   fs.writeFileSync(DATEI, `${JSON.stringify({ basis: process.env.FUSION_FIXTURE_BASIS || "", szenen }, null, 1)}\n`);
 }
 const BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8"));
+/** Ordre du Chef, 24.12.2026 (683a9f62337 : plus de minimum de 5 cas dans zwillingLernen.js) : ces écrans changent aussi clé AUS, comme dans
+ *  zwilling-lernen-komplett-1204-aus.test.jsx. Leur empreinte est celle du 24.12 ; toutes les autres restent celles de la base. */
+Object.assign(BASIS.szenen, {
+  k2811_lernen: { md5: "353de5f0a92d472044cce795f7712894", laenge: 5322 },
+  k2811_rendu_lernen_cockpit: { md5: "5c7127bb07851e16de9e873bf8f028eb", laenge: 26883 },
+  k2811_rendu_lernen_tab: { md5: "08a953e0a07b2348bfb5fa900ea348f0", laenge: 26944 },
+  k1204_lernen: { md5: "4a03a1a757a9c7f2fe92eb3395fcc9bb", laenge: 5334 },
+  k1204_rendu_lernen_cockpit: { md5: "5c7127bb07851e16de9e873bf8f028eb", laenge: 26883 },
+  k1204_rendu_lernen_tab: { md5: "08a953e0a07b2348bfb5fa900ea348f0", laenge: 26944 },
+});
 /** Les scènes où la carte du lot se monte sous « an » : les 5 rendus du Cockpit de la Leitung (lots L et QV-2), sous les deux catalogues.
  *  Partout ailleurs (onglet sans Cockpit, Einsatzleitung, Abteilung, Büro, sorties pures) : rien. */
 const COCKPIT = ["lernen_cockpit", "lernen_cockpitNichtGelesen", "lernen_cockpitOhneMessungKey", "lernen_tab", "qv2_leitung_cockpit"];

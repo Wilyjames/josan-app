@@ -64,7 +64,7 @@
   },
   {
    "id": "app.josanTuerHandeln",
-   "titre_de": "Josan (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen",
+   "titre_de": "Wily (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen",
    "appels": [
     "src/legacy/App.jsx:6171",
     "src/legacy/App.jsx:6174",
@@ -103,7 +103,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:6174",
-     "quoi": "Glocke, nachdem Josan den Plan geschrieben hat",
+     "quoi": "Glocke, nachdem Wily den Plan geschrieben hat",
      "devrait": false
     }
    ],
@@ -111,7 +111,7 @@
   },
   {
    "id": "app.josanFragePlanTuer",
-   "titre_de": "Frage an Josan im Wochenplan — Josan benachrichtigt",
+   "titre_de": "Frage an Wily im Wochenplan — Wily benachrichtigt",
    "appels": [
     "src/legacy/App.jsx:11217"
    ],
@@ -121,7 +121,7 @@
      "cible": "notificationsRepository.sende"
     }
    ],
-   "ecran": "PlanEdit › DispoFalte « Frage an Josan » (AssistentFrageSpaet) — src/legacy/App.jsx:11214",
+   "ecran": "PlanEdit › DispoFalte « Frage an Wily » (AssistentFrageSpaet) — src/legacy/App.jsx:11214",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -2173,13 +2173,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1078",
+     "ou": "src/modules/bestaetigung/repository.js:1081",
      "quoi": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1060",
+     "ou": "src/modules/bestaetigung/repository.js:1063",
      "quoi": "abwesenheit_abgeglichen (System)",
      "devrait": false
     }
@@ -2721,7 +2721,7 @@
   },
   {
    "id": "D1.app.josanHandeln",
-   "titre_de": "Josan im Plan handeln lassen",
+   "titre_de": "Wily im Plan handeln lassen",
    "schritte": [
     {
      "geste": "app.josanTuerHandeln",
@@ -2780,7 +2780,7 @@
     "src/legacy/App.jsx:6140",
     "src/legacy/App.jsx:6160"
    ],
-   "raison": "report personnel d'une phrase Josan (smartSpaeter, lib/smart/aufschub.js)"
+   "raison": "report personnel d'une phrase Wily (smartSpaeter, lib/smart/aufschub.js)"
   },
   {
    "id": "app.zwillingBlaseArmieren",

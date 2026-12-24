@@ -25,7 +25,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
 import { lnRepository, LN_KEY } from "../modules/ln/repository.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
-import { dateienVonEintrag, ungeleseneDateien, entscheidungGesperrt } from "../modules/ln/management.js";
+import { dateienVonEintrag, ungeleseneDateien } from "../modules/ln/management.js";
 import { lnManagementRepository } from "../modules/ln/managementRepository.js";
 import { sGet } from "../lib/storage.js";
 
@@ -146,42 +146,41 @@ describe("S-085 · le deuxième dépôt est une CORRECTION, et il ne s'empile pa
 //  L'ouverture marquait `e.key` — donc `undefined`. Une règle juste, un
 //  paramètre changé sous elle.
 // ============================================================
-describe("S-084 · décider exige d'avoir lu — vraiment", () => {
+// 24.12.2026 (ordre du Chef) : décider n'exige PLUS d'avoir ouvert le fichier. La liste des fichiers pas encore ouverts reste
+//  juste (la coche « ✓ » devant un fichier lu, « Datei lässt sich nicht öffnen »), mais elle ne ferme plus aucun bouton.
+describe("S-084 · ce qui n'a pas été ouvert reste connu — sans rien fermer", () => {
   const mitEiner = { key: KEY, fileId: "f1", fname: "LN.pdf" };
   const mitDrei = { key: KEY, fileId: "f1", fname: "a.pdf",
     rec: { dateien: [{ fileId: "f1", fname: "a.pdf" }, { fileId: "f2", fname: "b.pdf" }, { fileId: "f3", fname: "c.pdf" }] } };
 
-  it("⑪ tant que rien n'est ouvert, la décision est fermée", () => {
-    expect(entscheidungGesperrt(mitEiner, new Set())).toBe(true);
+  it("⑪ rien d'ouvert : le fichier est nommé", () => {
+    expect(ungeleseneDateien(mitEiner, new Set()).map((d) => d.fileId)).toEqual(["f1"]);
   });
 
-  it("⑫ ouvrir LE fichier ouvre la décision — c'est ce qui ne marchait plus", () => {
-    expect(entscheidungGesperrt(mitEiner, new Set(["f1"]))).toBe(false);
+  it("⑫ ouvrir LE fichier le compte comme lu ; ⑬ marquer la LIGNE ne suffit pas", () => {
+    expect(ungeleseneDateien(mitEiner, new Set(["f1"]))).toEqual([]);
+    expect(ungeleseneDateien(mitEiner, new Set([KEY, undefined]))).toHaveLength(1);
   });
 
-  it("⑬ marquer la LIGNE ne suffit pas — c'était exactement le bug", () => {
-    // l'ancien code ajoutait `e.key` (et même `undefined`) au lieu du fileId
-    expect(entscheidungGesperrt(mitEiner, new Set([KEY]))).toBe(true);
-    expect(entscheidungGesperrt(mitEiner, new Set([undefined]))).toBe(true);
+  it("aucun verrou ne vit plus dans management.js", async () => {
+    expect((await import("../modules/ln/management.js")).entscheidungGesperrt).toBeUndefined();
   });
 
-  it("⑭ trois PDF : lire le premier ne suffit pas", () => {
+  it("⑭ trois PDF : les deux autres restent à lire", () => {
     expect(ungeleseneDateien(mitDrei, new Set()).length).toBe(3);
     expect(ungeleseneDateien(mitDrei, new Set(["f1"])).length).toBe(2);
-    expect(entscheidungGesperrt(mitDrei, new Set(["f1", "f2"])), "un PDF pas ouvert").toBe(true);
-    expect(entscheidungGesperrt(mitDrei, new Set(["f1", "f2", "f3"]))).toBe(false);
+    expect(ungeleseneDateien(mitDrei, new Set(["f1", "f2", "f3"]))).toEqual([]);
   });
 
   it("⑮ un Nachweis CORRIGÉ se relit : ses fileId sont neufs", () => {
     const korrigiert = { key: KEY, fileId: "f9", fname: "LN-korr.pdf" };
-    expect(entscheidungGesperrt(korrigiert, new Set(["f1"])),
-      "avoir lu l'ancienne version n'ouvre pas le 2ᵉ contrôle").toBe(true);
+    expect(ungeleseneDateien(korrigiert, new Set(["f1"]))).toHaveLength(1);
   });
 
   it("⑯ sans fichier (LN reçu par WhatsApp), rien à ouvrir — rien à bloquer", () => {
     expect(dateienVonEintrag({ key: KEY })).toEqual([]);
-    expect(entscheidungGesperrt({ key: KEY }, new Set())).toBe(false);
-    expect(entscheidungGesperrt(null, new Set())).toBe(false);
+    expect(ungeleseneDateien({ key: KEY }, new Set())).toEqual([]);
+    expect(ungeleseneDateien(null, new Set())).toEqual([]);
   });
 
   it("⑰ liste de fichiers vide ou cassée : on retombe sur le fichier unique", () => {

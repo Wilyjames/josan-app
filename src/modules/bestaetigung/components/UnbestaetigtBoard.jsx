@@ -17,7 +17,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErsatzZwilling }
 import { tt, activeLocale } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 import { frage } from "../../../lib/frage.js";
 import { isoTageLesbar } from "../../../lib/dates.js"; import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
-import { maVon, gehoertPerson } from "../rueckMaId.js";   // n°149 : la fiche de la ligne par son maId (A22, AUS)
+import { maVon, gehoertPerson, gruppenSchluessel, werZeile } from "../rueckMaId.js";   // n°149 : la fiche de la ligne par son maId (A22, AUS)
 // S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
 // dans le message de refus, au lieu de laisser deviner ce qu'il aurait fallu être.
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js";
@@ -25,7 +25,7 @@ import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 // 07.10.2026 — LE MÊME FABRICANT QUE L'ÉCRAN D'ENVOI. La relance écrivait son
 // propre texte : jour, heure, chantier, et rien d'autre. Or celui qu'on relance
 // est précisément celui qui n'a pas encore lu son plan.
-import { planErinnerung, spracheVon } from "../../../lib/planNachricht.js";
+import { planErinnerung } from "../../../lib/planNachricht.js";
 // n°159 — « un rôle n'est jamais un auteur » : la garde de la maison, et
 // l'acteur de session que chaque login / changement de profil déclare.
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
@@ -163,7 +163,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  un ecran blanc. `standProPerson` passe par `zaehlende` -> `weekEinsaetze`,
   //  la MEME lecture que `planEins` juste au-dessus : une semaine absente y est
   //  deja sans danger, donc remonter ne change aucun resultat.
-  const personen = useMemo(() => standProPerson(week, ub.statusMap, abwesend), [week, ub.statusMap, abwesend]);
+  const personen = useMemo(() => standProPerson(week, ub.statusMap, abwesend, gruppenSchluessel), [week, ub.statusMap, abwesend]);
   const zaehlungPro = useMemo(
     () => new Map(personen.map((p) => [p.schluessel, p])), [personen]);   // audit 10.11 (ln m4 = Urlaub m5) : la garde vit dans `hatGeantwortet` (plus bas, train 25)
   // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
@@ -263,9 +263,9 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // qu'une absence accordée couvre (le « pendeln » posé par le conflit AU en fait partie).
   const nochWartend = (z) => [...z.offen, ...z.pendeln, ...z.geaendert].filter((e) => !abwesend(e));
   const erinnerText = (z) => planErinnerung({
-    name: z.name, week, eins: planEins, wi, hinweise, sd,
+    name: z.name, week, eins: planEins.filter((e) => !gleicherName(e.name, z.name) || gehoertPerson(e, z)), wi, hinweise, sd,
     wartend: nochWartend(z),
-    stufe: z.stufe, sprache: spracheVon(sd, z.name), wochen: (data && data.weeks) || null,
+    stufe: z.stufe, sprache: (maVon(sd, z.name, z.maId) || {}).sprache || "", wochen: (data && data.weeks) || null,
   });
   // On ne relance QUE ceux dont on attend encore une réponse. Envoyer
   // « bestätige deinen Wochenplan (0 offen) » à quelqu'un qui vient de refuser
@@ -546,7 +546,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     } catch (e) { toast(tt(e.message), "err"); } finally { setBusy(false); }
   };
 
-  const chip = (n, cls, lbl) => n > 0 && <span className={"ub-chip " + cls}>{n} {tt(lbl)}</span>; const hatGeantwortet = (z) => { const p = zaehlungPro.get(namensSchluessel(z.name)); return !!(p && p.n > 0) || (z.abgelehnt || []).length > 0; };   // audit 10.11 Urlaub m5 : « Plan noch nicht gesendet — vorher kann er nicht bestätigen » à côté de « 8/9 bestätigt » — une réponse déjà là (saisie stellvertretend, ou envoi non noté) dément la phrase
+  const chip = (n, cls, lbl) => n > 0 && <span className={"ub-chip " + cls}>{n} {tt(lbl)}</span>; const hatGeantwortet = (z) => { const p = zaehlungPro.get(gruppenSchluessel(z)); return !!(p && p.n > 0) || (z.abgelehnt || []).length > 0; };   // audit 10.11 Urlaub m5 : « Plan noch nicht gesendet — vorher kann er nicht bestätigen » à côté de « 8/9 bestätigt » — une réponse déjà là (saisie stellvertretend, ou envoi non noté) dément la phrase
   // 12.10.2026 — TOUT ce qui a été décidé cette semaine, pas les six derniers :
   // une décision qu'on ne voit plus ne peut pas se reprendre.
   const wann = (r) => String(r.zurueckgenommen_am || r.entschieden_am || "");
@@ -601,12 +601,12 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           défilent dans `.feed-scroll` (la boîte que le fil et la boîte de
           réception emploient déjà) au lieu d'allonger la page sans fin. */}
       {ub.ungelesen ? <LeseFehlerHinweis quelle={BEST_QUELLEN} className="hint" text={tt("Die Antworten der Mitarbeiter konnten nicht gelesen werden. Wer bestätigt hat, steht hier, sobald sie da sind.")} /> : ub.laedt ? <div className="fns" role="status" data-anker="bestaetigung.laedt">{tt("Wird geladen …")}</div> /* A1 23.12 : réponses pas encore lues → personne n'est dit « nicht bestätigt », « Alle erinnern » attend */ : ub.zeilen.length ? <div className="feed-scroll">{ubNachStunden(risikoReihe(zRisiko, ub.zeilen)).map((z) => {
-        const offenPanel = erfassenFuer === z.name;
+        const offenPanel = erfassenFuer === gruppenSchluessel(z);
         const tel = telOf(z.name, z.maId);
-        return (<div key={z.name} data-such-key={ubSchluessel(z)} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
+        return (<div key={gruppenSchluessel(z)} data-such-key={ubSchluessel(z)} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
           <div className="ub-main">
             <div className="ub-name"><b>{z.name}</b><RisikoChip bild={zRisiko} zeile={z} />
-              {(() => { const p = zaehlungPro.get(namensSchluessel(z.name));
+              {(() => { const p = zaehlungPro.get(gruppenSchluessel(z));
                 return p ? <span className="ub-chip blau" title={tt("Schichten bestätigt")}>
                   {p.n}/{p.m}</span> : null; })()}
               {chip(z.offen.length, "orange", "offen")}   {/* QCM K07.12 */}
@@ -617,7 +617,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                   Schicht après qu'il a confirmé sa semaine » ne se relancent
                   pas pareil. La deuxième n'est pas de son fait. */}
               {(() => {
-                const ns = ub.neueSeit(z.name);
+                const ns = ub.neueSeit(werZeile(z));
                 return ns.neue.length
                   ? <span className="ub-chip blau"
                     title={tt("Nach der Wochenbestätigung eingeplant — die Bestätigung deckt sie nicht.")}>
@@ -695,7 +695,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             {/* S38 : le bouton NE DISPARAÎT PLUS — il refuse, et il dit pourquoi. */}
             <button data-anker="einsatzleiter-unbest-rueckmeldung-erfassen" className={"btn-ghost sm" + (offenPanel ? " on" : "")}
               disabled={!darf} title={darf ? "" : tt(REFUS_BEST)}
-              onClick={() => { setErfassenFuer(offenPanel ? null : z.name); setGrund(""); }}>
+              onClick={() => { setErfassenFuer(offenPanel ? null : gruppenSchluessel(z)); setGrund(""); }}>
               <LinienIcon name="chat" size={14} className="ub-ic" /> {tt("Rückmeldung erfassen")}</button>
           </div>
           {offenPanel && (() => {

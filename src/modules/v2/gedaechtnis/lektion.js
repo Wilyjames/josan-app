@@ -66,8 +66,8 @@ export function schwelleAnpassen({ alt, neu, nachgespielt = null, beobachtet = n
 //  maison. Conserver l'ancienne valeur et les résultats ayant motivé le changement. » (§15.2) et « Quatre paires ne justifient aucun changement
 //  autonome de seuil » (§15.1 point 4). Ajout PUR en fin de fichier ; schwelleAnpassen (ci-dessus) est inchangé ; personne ne l'appelle d'ici.
 //  La clé (concept:v2_lektion_schwelle_1220) est lue par l'APPELANT : lektionSchalter.js#schwelleMitSchalter. Rien n'est jamais exécuté ici.
-/** Nombre minimal de cas rejoués ET de cas observés pour qu'une adoption ALLEIN soit seulement possible (§15.1 : quatre cas ne suffisent pas). */
-export const SCHWELLE_MINDEST_FAELLE = 5;
+/** 24.12.2026 (ordre du Chef, 07:18 : toutes les règles enlevées) : plus de plancher de 5 cas. Une mesure a au moins un cas (voir `messung`) ; l'appelant peut en demander plus. */
+export const SCHWELLE_MINDEST_FAELLE = 1;
 export const SCHWELLE_MODI = Object.freeze(["vorschlag", "nach_ja", "allein"]);   // le contrat commun des niveaux : autonomie/zulaessigkeit.js#vertragsModus (1–2 · 3 · 4–5)
 
 const ganz = (n) => Number.isInteger(n) && n >= 0;
@@ -77,7 +77,7 @@ const messung = (x) => !!x && Number.isInteger(x.faelle) && x.faelle > 0 && ganz
 /**
  * L'adoption d'un ajustement de seuil, selon le niveau du domaine.
  * @param {{ alt, neu, nachgespielt?: {faelle,besser,schlechter}|null, beobachtet?: {faelle,besser,schlechter}|null,
- *           modus?: "vorschlag"|"nach_ja"|"allein"|null, mindestFaelle?: number (relève le plancher, ne l'abaisse jamais), entscheidung?: "ja"|"nein"|null }} o
+ *           modus?: "vorschlag"|"nach_ja"|"allein"|null, mindestFaelle?: number (ce que l'appelant demande ; sans lui : une mesure suffit), entscheidung?: "ja"|"nein"|null }} o
  *   modus : celui de effektiveStufe(…).modus (Stufe nicht gelesen → null). entscheidung : la réponse d'un humain, si elle existe.
  * @returns schwelleAnpassen(…) + { modus, genug, vorteil, adoption, autonomErlaubt, ausgefuehrt: false, behalten, naechsterSchritt, text }
  *   adoption : "noch_nicht" (pas rejoué + observé) · "kein_vorteil" · "mensch" (niveau non lu, ou trop peu de cas) · "vorschlag" · "wartet_auf_ja"
@@ -87,7 +87,7 @@ const messung = (x) => !!x && Number.isInteger(x.faelle) && x.faelle > 0 && ganz
 export function schwelleAdoption({ alt, neu, nachgespielt = null, beobachtet = null, modus = null, mindestFaelle = SCHWELLE_MINDEST_FAELLE, entscheidung = null } = {}) {
   const basis = schwelleAnpassen({ alt, neu, nachgespielt, beobachtet });
   const m = SCHWELLE_MODI.includes(modus) ? modus : null;
-  const mind = Math.max(SCHWELLE_MINDEST_FAELLE, Number.isInteger(mindestFaelle) ? mindestFaelle : 0);   // l'appelant peut EXIGER plus, jamais moins que le plancher
+  const mind = Math.max(SCHWELLE_MINDEST_FAELLE, Number.isInteger(mindestFaelle) ? mindestFaelle : 0);   // seul l'appelant demande plus d'un cas
   const beide = basis.stand === "beobachtet" && messung(nachgespielt) && messung(beobachtet);
   const genug = beide ? nachgespielt.faelle >= mind && beobachtet.faelle >= mind : null;
   const vorteil = beide ? nachgespielt.besser > nachgespielt.schlechter && beobachtet.besser > beobachtet.schlechter : null;

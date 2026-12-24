@@ -388,7 +388,7 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     expect([...new Set(qmFehlt.map((x) => x.slice(3).split(" ")[0]))].filter((v) => !A12_QM_LOHN.includes(v))).toEqual([]);
     const app = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     for (const v of A12_QM_LOHN)
-      expect(app, v).toMatch(new RegExp(`view==="${v}"&&<><LohnBetragHinweis drole=\\{drole\\}/>`));
+      expect(app, v).toMatch(new RegExp(`view==="${v}"&&<><LohnBetragHinweis drole=\\{drole\\}(?: schirm="lohnauto")?/>`));
     const hinweis = fs.readFileSync(new URL("../../modules/lohn/components/LohnBetragHinweis.jsx", import.meta.url), "utf8");
     expect(hinweis).toContain("Beträge je Person nur für Lohn, Geschäftsführung und Administrator");
   });

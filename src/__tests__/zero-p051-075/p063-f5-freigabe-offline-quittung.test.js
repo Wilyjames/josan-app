@@ -21,7 +21,7 @@ describe("063-F5 · Freigabe hors ligne : la quittance dit la vérité", () => {
   });
   it("l'écran lit cette quittance avec l'état du réseau (LeitstandAnfragen.jsx)", () => {
     const src = fs.readFileSync(path.resolve("src/modules/kraftstoff/components/LeitstandAnfragen.jsx"), "utf8");
-    expect(src).toMatch(/freigabeQuittung\(r, \{ offline: istOffline\(\), tt \}\)/);
+    expect(src).toMatch(/freigabeQuittung\(r, \{ offline: istOffline\(\), wartet: fuelreqWartet\(\), tt \}\)/);
     expect(src).toMatch(/if \(q\.schliessen\) \{ setModus\(null\); setBusy\(false\); \}/);
   });
 });

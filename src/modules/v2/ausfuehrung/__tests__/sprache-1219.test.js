@@ -24,8 +24,8 @@ const res = (geste, mehr = {}) => ({ geste, modul: "fuhrpark", art: "umkehrbar",
 describe("E-L2 / E-L3 · tore.js", () => {
   it("allein : « den bestehenden Schritt » sous la clé ; AUS : « Geste » comme avant", () => {
     const o = res("res-fz-bedarf-zuordnen");
-    for (const w of AUS) expect(torPruefen(o, mit(4, w), { recht: true }).grund, String(w)).toBe("Stufe 4: Josan führt den bestehenden Geste aus.");
-    expect(torPruefen(o, mit(4, "an"), { recht: true })).toMatchObject({ modus: "allein", grund: "Stufe 4: Josan führt den bestehenden Schritt aus." });
+    for (const w of AUS) expect(torPruefen(o, mit(4, w), { recht: true }).grund, String(w)).toBe("Stufe 4: Wily führt den bestehenden Geste aus.");
+    expect(torPruefen(o, mit(4, "an"), { recht: true })).toMatchObject({ modus: "allein", grund: "Stufe 4: Wily führt den bestehenden Schritt aus." });
   });
   it("geste inconnu : « Kein bestehender Autopilot-Schritt » sous la clé ; AUS : comme avant ; même modus", () => {
     const o = res("gibt-es-nicht-1219");

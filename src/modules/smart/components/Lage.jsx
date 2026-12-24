@@ -189,7 +189,7 @@ export function RelaisKarte({ r }) {
   );
 }
 
-const reiterZu = (view, regel) => { const r = view === "ln" && zwillingEinsAn() ? reiterFuer(regel) : null; return r ? { unteransicht: r } : {}; };   /* S5 1223 (A2) : « LN fehlt » öffnet den Reiter « Fehlend » ; AUS : wie gestern */ const ZAHL_FMT = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "");
+const reiterZu = (view, regel) => { const r = view === "ln" && zwillingEinsAn() ? (regel === "rechnung_fehlt" ? "rechnung" : reiterFuer(regel)) : null; return r ? { unteransicht: r } : {}; };   /* S5 1223 (A2) : « LN fehlt » öffnet den Reiter « Fehlend » ; AUS : wie gestern */ const ZAHL_FMT = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "");
 
 /** Eine Zahl mit ihrem Wort, als Stat : Wert oben, Wort darunter. */
 function Stat({ zahl, wort, anker }) {
@@ -289,7 +289,7 @@ function Erledigen({ zeilen, onGehZu, ruhig = null }) {
 }
 
 /** SMART CH11 — HEUTE ZUERST (le matin) et, le soir, ce qui est fait et ce qui reste. */
-function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
+function MorgenAbend({ ma, onGehZu, warnungen = [], offen = null }) {
   const m = ma ? ma.morgen : { gelesen: true, zuerst: null };
   const z = m.zuerst;
   const a = z ? z.aufgabe : null;
@@ -299,7 +299,7 @@ function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
     <span className={"sx-tun-ic sx-ton-" + (SCHWERE_TON[a.schwere] || "info")}><i className="sx-dot" aria-hidden="true" /></span>
     <span className="sx-tun-text">
       <b className="sx-tun-verb">{tt(a.text)}</b>
-      {z.wort || namen || z.zahl > 1 ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{!z.wort && z.zahl > 1 ? <span>{`${tt("Offene Aufgaben")}: ${z.zahl}`}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
+      {z.wort || namen || z.zahl > 1 ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{!z.wort && z.zahl > 1 ? <span>{`${tt("Zuerst von")} ${offen || z.zahl} ${tt("Fällen")}`}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
     </span>
     {z.wort ? <b className="sx-tun-n">{z.zahl}</b> : null}
     <StartIcon name="rechts" className="sx-chevron" groesse={18} />
@@ -433,15 +433,15 @@ export default function Lage({
         </div>
         <p className="sx-stand" data-anker="start.stand"><span className="sx-live" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
       </header></>}{l.profilWelt && !ohneTag ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}
-      {teil && !obenSchon ? raster : null}
+      {/* 24.12 : « Heute im Einsatz » et « Jetzt erledigen » : plus bas, à leur place du 22.12. */}
       {teil ? heuteBueroDazu(drole, mitLeitstand && leitstandAn() ? <Leitstand teil="rest" faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : null) : heuteBueroDazu(drole, (drole === "chefin" || drole === "master") && leitstandAn() ? <Leitstand faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : stundenKetteAn() && (drole === "chefin" || drole === "master") ? <StundenKette faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : null)}{/* Z1 étape 3 (13.12) : clé zwilling:stundenkette_1213 — la chaîne de l'heure en tête du Leitstand (AUS : rien) ; zwilling:leitstand_voll_1213 AN : le Leitstand complet à sa place */}
       {/* 06.11.2026, hotfix Proprietaire : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
       {null}
       <NachZahlen an={drole === "chefin" || drole === "master"}><EntlastenGruppe><EntlastenFalte id="lage.regelkreis" titel={tt("Mein Regelkreis")}>{leitstandAn() ? <ProfilZieleVoll drole={drole} kompass={k} onGehZu={onGehZu} heute={berlinTag(zeit)} regelkreisLesen={l.regelkreisLesen || null} /> : regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} lesen={l.regelkreisLesen || null} onGehZu={onGehZu} /> : null}</EntlastenFalte>{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien ; zwilling:leitstand_voll_1213 AN : les objectifs du ch. 11 complets */}
       <EntlastenFalte id="lage.mein-zwilling" titel={tt("Mein Zwilling")}>{raccord7An() ? <ZwillingAccueil drole={drole} kompass={k} onGehZu={onGehZu} /> : null}</EntlastenFalte></EntlastenGruppe></NachZahlen>{/* Z1 raccordement 7 (13.12) : zwilling:raccord_7_1213 — Lage et Mein Zwilling, un seul accueil — AUS : rien */}
-      {(ma && (teil || !l.profilWelt)) || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={l.profilWelt && !teil ? null : ma} onGehZu={onGehZu} warnungen={Array.isArray(warnungen) ? warnungen : []} /> : null}
+      {(ma && (teil || !l.profilWelt)) || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend offen={offen} ma={l.profilWelt && !teil ? null : ma} onGehZu={onGehZu} warnungen={Array.isArray(warnungen) ? warnungen : []} /> : null}
 
-      {teil ? null : raster}
+      {obenSchon ? null : raster}
 
       <section className="start-aufgaben sx-karte sx-aufgaben" data-anker="start.aufgaben" aria-labelledby="sx-auf-t">
         <div className="sx-karte-kopf">
@@ -460,7 +460,7 @@ export default function Lage({
                   <span className={"sx-tun-ic sx-ton-" + ton}><i className="sx-dot" aria-hidden="true" /></span>
                   <span className="sx-tun-text">
                     <b className="sx-tun-verb">{tt(g.text)}</b>
-                    {namen ? <span className="sx-tun-sub"><span>{namen}{g.zahl > 1 ? ` · +${g.zahl - 1}` : ""}</span></span> : null}{e.nurSehen ? <span className="sx-tun-sub"><span>{werEntscheidet(e, tt).slice(3)}</span></span> : null}
+                    {namen ? <span className="sx-tun-sub"><span>{namen}{g.zahl > 1 ? ` ${tt("und")} ${g.zahl - 1} ${tt(g.zahl === 2 ? "weiterer Fall" : "weitere Fälle")}` : ""}</span></span> : null}{e.nurSehen ? <span className="sx-tun-sub"><span>{werEntscheidet(e, tt).slice(3)}</span></span> : null}
                   </span>
                   <b className="sx-tun-n start-kachel-n">{g.zahl}</b>
                   <StartIcon name="rechts" className="sx-chevron" groesse={18} />
@@ -513,7 +513,7 @@ export default function Lage({
       {/* MEHR : Vorschau, Dossiers, Dimensionen, Bilanz und Aufträge an Josan —
           unverändert, nur nicht mehr die erste Wand der Seite. */}
       <NachZahlen an={drole === "chefin" || drole === "master"}><details className="sx-mehr" data-anker="start.mehr">
-        <summary className="sx-mehr-knopf"><span className="sx-mehr-t">{tt("Mehr")}</span><span className="sx-mehr-wer">{tt("Vorschau, Dossiers, Josan")}</span><StartIcon name="rechts" className="sx-chevron" groesse={18} /></summary>
+        <summary className="sx-mehr-knopf"><span className="sx-mehr-t">{tt("Mehr")}</span><span className="sx-mehr-wer">{tt("Vorschau, Dossiers, Wily")}</span><StartIcon name="rechts" className="sx-chevron" groesse={18} /></summary>
         <div className="sx-mehr-inhalt">
       <section className="lage-horizonte" data-anker="lage.horizonte" aria-label={tt("Vorschau")}>
         <div className="lage-tabs" role="tablist">
@@ -566,8 +566,8 @@ export default function Lage({
 
       {bilanz ? <section className="lage-bilanz" data-anker="lage.bilanz">{bilanz}</section> : null}
 
-      <section className="lage-auftraege" data-anker="lage.auftraege" aria-label={tt("Deine Aufträge an Josan")}>
-        <h3 className="lage-h">{tt("Deine Aufträge an Josan")}</h3>
+      <section className="lage-auftraege" data-anker="lage.auftraege" aria-label={tt("Deine Aufträge an Wily")}>
+        <h3 className="lage-h">{tt("Deine Aufträge an Wily")}</h3>
         <p className="lage-beruf start-josan" data-anker="lage.beruf"><JosanMarke /> <span>{tt(berufFuer(drole))}</span></p>
         <AuftraegeListe auftraege={l.auftraege.gelesen ? l.auftraege.liste : null}
           lage={l.auftraege.gelesen ? auftraegeLage(l.auftraege.liste, { jetzt: jetzt ? String(jetzt) : null }) : null}

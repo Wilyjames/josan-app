@@ -11,7 +11,7 @@
 //  Kein Import aus logic.js oder repository.js (sie importieren von hier). Fiche : docs/schalter/urlaub-jahresregeln-1223.md
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { volleMonate } from "./urlaubAnteilig.js";
+import { volleMonate } from "./urlaubAnteilig.js"; import { einheitBeimWechsel } from "./urlaubTage1224.js";
 
 export const DEZEMBER_KORREKTUR = "urlaub:dezember_korrektur_1223";
 export const VOLLES_JAHR = "urlaub:volles_jahr_1223";
@@ -49,7 +49,7 @@ export function mitJahresregeln(erg, konto, opts, verdraengteTage) {
     k.anspruch = jahre[String(nach)]; delete jahre[String(nach)]; k.anspruchJahre = jahre;
     return { ...erg, konto: k };
   }
-  let neu = false;
+  const einheit = einheitBeimWechsel(alt); let neu = !!einheit.einheit; Object.assign(k, einheit);   // urlaub:einheit_jahreswechsel_1224
   if (nach === von + 1 && an(DEZEMBER_KORREKTUR) && erg.restVorjahr != null) {
     k.dezemberStand = { jahr: von, rest: rund(erg.restVorjahr), verdraengt: opts && opts.belegtDurch ? verdraengteTage(alt, opts.belegtDurch).map((x) => x.tag) : [] }; neu = true;
   } else if ("dezemberStand" in k) { delete k.dezemberStand; neu = true; }
@@ -73,8 +73,8 @@ export function jahrFuerJahr(konto, jahr, opts, schritt) {
 /** Die Merker, die das Formular beim Speichern mitnimmt (es baut das Konto Feld für Feld). */
 export function jahresregelFelder(ueb, bisher = {}) {
   if (!ueb || !ueb.gewechselt) return {};
-  const { dezemberStand, anspruchJahre } = ueb.konto;
-  return { ...(dezemberStand ? { dezemberStand } : bisher.dezemberStand ? { dezemberStand: null } : {}), ...(anspruchJahre ? { anspruchJahre } : {}) };
+  const { dezemberStand, anspruchJahre, einheit, convertiRegel } = ueb.konto;
+  return { ...(einheit && einheit !== bisher.einheit ? { einheit, convertiRegel } : {}), ...(dezemberStand ? { dezemberStand } : bisher.dezemberStand ? { dezemberStand: null } : {}), ...(anspruchJahre ? { anspruchJahre } : {}) };
 }
 
 /** Der Übertrag folgt dem Rest am 31.12., nie unter 0. Ein von Hand negativer (③) nimmt die Tage selbst auf : hier fehlten sie. */

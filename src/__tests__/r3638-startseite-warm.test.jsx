@@ -135,11 +135,11 @@ describe("④ die Kacheln : nur was der Kompass schon zählt, jede mit Tür", ()
   });
 });
 
-describe("⑤ kein Josan am Seitenanfang", () => {
-  it("der Kopf trägt weder die Bande noch das Josan-Zeichen ; sein Posten steht bei den Aufträgen", () => {
+describe("⑤ kein Wily am Seitenanfang", () => {
+  it("der Kopf trägt weder die Bande noch das Wily-Zeichen ; sein Posten steht bei den Aufträgen", () => {
     expect(KOPF).not.toContain("jd-marke");
     expect(KOPF).not.toContain("jd-band");
-    expect(KOPF).not.toContain("Josan denkt mit");
+    expect(KOPF).not.toContain("Wily denkt mit");
     expect(HTML.slice(0, HTML.indexOf('data-anker="start.alle"'))).not.toContain("jd-band");
     const auftraege = HTML.slice(HTML.indexOf('data-anker="lage.auftraege"'));
     expect(auftraege).toContain("jd-marke");

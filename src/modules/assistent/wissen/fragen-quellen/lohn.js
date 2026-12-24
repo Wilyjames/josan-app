@@ -7,6 +7,7 @@ import { kv } from "./grund.js";
 
 import { ansichtenVon } from "../../../../lib/roles.js";
 import { darfLohnGeld } from "../../../../lib/assistent/wissen/fragen/leser/lohnGeld.js";
+import { UEZ_NAME_GENAU } from "../../../../lib/lohn.js";
 import { lohnGeldMonate } from "../../../../lib/assistent/wissen/fragen/index.js";
 
 const O = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : null);
@@ -32,6 +33,11 @@ export const QUELLEN = {
     if (!Array.isArray(l) || leseFehlerFuer(LOHNEXPORT_KEY) || !frischGelesen(LOHNEXPORT_KEY)) return null;
     return l.filter((e) => e.status !== "archiviert").map((e) => ({ typ: e.typ || "", monat: e.monat || "", mitarbeiter: e.mitarbeiter || "", personen: e.personen ?? null, ohneFreigabe: e.ohneFreigabe ?? null, kanal: exportKanalVon(e), ts: e.ts || "" }));
   },
+  /** « Lohn bezahlt », tel que confirmé : mois, personne, jour. Aucun montant. `da: false` : ce serveur n'a pas cette porte. */
+  async lohnBezahlt(ctx) {
+    const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;
+    const l = await (await import("../../../lohn/auszahlung1224.js")).auszahlungenLesen(); return l === undefined ? { da: false } : l && { da: true, liste: l.map((e) => ({ monat: e.monat, person: e.person, bezahltAm: e.bezahltAm, zurueck: !!e.zurueck })) };
+  },
   /** Deux mois du Lohn-Monat, calculés par le livre Lohn (la recette de l'écran, retenues comprises). Une lecture tombée : null, jamais un montant à moitié. */
   async lohnGeld(ctx, f) {
     const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;
@@ -39,8 +45,13 @@ export const QUELLEN = {
     const { mk, vor } = lohnGeldMonate(f), B = await lohnBuchLesen(vor, mk);
     if (!B || !B.monate || !B.monate[mk] || leseFehlerFuer([...LOHN_QUELLEN, "state:lohnkonfig", "state:verwaltung", LOHN_FREIGABE_KEY, ...Object.values(LOHN_MONAT_LAGER)]) || planZeitraumUngelesen([], `${vor}-01`, `${mk}-28`)) return null;
     const FELDER = ["count", "netMin", "grund", "zuschlagSum", "katBetrag", "mindest", "azkAuszahlung", "ausgleich", "vma", "brutto", "abzuege", "auszahlung", "rundung", "ohneSatz"];
+    // Les retenues par origine (le premier mot du libellé, écrit par abzuegeJeMitarbeiter) et les heures portant l'Überstunden-Zuschlag : déjà sur la ligne de l'écran.
+    const je = (A) => (A.abzugPositionen || []).reduce((o, p) => { const k = String((p && p.bezeichnung) || "").split(" ·")[0].trim(); if (k) o[k] = Math.round(((o[k] || 0) + (+p.betrag || 0)) * 100) / 100; return o; }, {});
+    const uezStd = (A) => Object.values(A.zuschlaege || {}).reduce((h, z) => (z && UEZ_NAME_GENAU.test(z.name || "") ? h + (+z.h || 0) : h), 0);
+    // Lohn je Baustelle : Grundlohn und Zuschläge jeder Schicht, wie lohnkostenJeBaustelle ; Aufstockung und bezahlte Abwesenheit haben keine Baustelle. Centweise gerundet, je Baustelle einmal.
+    const jeOrt = (rows) => { const o = {}; for (const e of rows.flatMap((A) => A.rows || [])) { const L = e && e.L; if (!L) continue; const k = String(e.baustelle || "").trim() || "ohne Baustelle", g = o[k] || (o[k] = { ort: k, eur: 0, n: 0, ohneSatz: 0 }); g.eur += (+L.grund || 0) + (+(L.zuschlaege && L.zuschlaege.sum) || 0); g.n += 1; if (!(+L.rate > 0)) g.ohneSatz += 1; } return Object.values(o).map((g) => ({ ...g, eur: Math.round(g.eur * 100) / 100 })); };
     const monat = (m) => { const r = B.monate[m]; if (!r) return null; const zahlen = (A) => Object.fromEntries(FELDER.map((k) => [k, +(A && A[k]) || 0]));
-      return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
+      return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), abzugJe: je(A), uezStd: uezStd(A), zuschlaege: Object.values(A.zuschlaege || {}).filter((z) => z && (+z.h || +z.eur)).map((z) => ({ name: String(z.name || ""), h: +z.h || 0, eur: Math.round((+z.eur || 0) * 100) / 100 })), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), jeOrt: jeOrt(r.rows || []), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
     return { mk, vor, jetzt: monat(mk), davor: monat(vor), frueherFehlt: planWochenFehlen([]) };
   },
 };

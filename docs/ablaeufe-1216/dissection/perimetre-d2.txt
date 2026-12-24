@@ -127,6 +127,7 @@ src/modules/ln/kanalRepository.js
 src/modules/ln/kastenNachweise.js
 src/modules/ln/kastenNummern.js
 src/modules/ln/ketteLnSchirm1223.js
+src/modules/ln/ketteLnSchirmLesen1224.js
 src/modules/ln/klaerung.js
 src/modules/ln/klaerungFrist.js
 src/modules/ln/kompassWoche.js
@@ -329,6 +330,7 @@ src/modules/projekte/projektAbschlussOffen.js
 src/modules/projekte/projektDetailStil.js
 src/modules/projekte/projektDoku1214.js
 src/modules/projekte/projektDokuRepository.js
+src/modules/projekte/projektFertig1224.js
 src/modules/projekte/projektPremium.js
 src/modules/projekte/projektPremiumKarten.jsx
 src/modules/projekte/projektStammdaten.js

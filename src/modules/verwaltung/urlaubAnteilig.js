@@ -141,6 +141,13 @@ export function anspruchAnteilig(standard, ma, jahr) {
   return anteilRunden(Math.max((+standard * n) / 12, (min * teil) / 12));
 }
 
+/** Das gesetzliche Minimum `voll` in diesem Jahr : im Jahr eines Teilurlaubs (§ 5 Abs. 1) nur der Anteil, sonst ganz. */
+export function minimumImJahr(voll, ma, jahr) {
+  const e = tagLesen(ma && ma.eintritt), a = tagLesen(ma && ma.austritt);
+  const teil = +jahr > 0 ? teilurlaubMonate(ma && ma.eintritt, e && a && tagNr(a) < tagNr(e) ? null : ma && ma.austritt, +jahr) : null;
+  return teil == null ? voll : anteilRunden((voll * teil) / 12);
+}
+
 const jahrVon = (now) => {
   const d = now instanceof Date ? now : new Date(now == null ? Date.now() : now);
   return isNaN(d) ? new Date().getFullYear() : d.getFullYear();

@@ -46,8 +46,8 @@ export function useKraftstoff(me) {
   const inSchlange = (h) => { const a = aufSchreiben(h), b = aufRejeu(h); return () => { a(); b(); }; }, schlange = useSyncExternalStore(inSchlange, () => neueInDerSchlange("state:fuelreq", "anfragen", "clientRequestId"), () => ""), belegSchlange = useSyncExternalStore(inSchlange, () => neueInDerSchlange("state:fuelreq", "belege", "clientRequestId"), () => "");   // MA-TELEFON 23.12 : ce que la file garde vraiment
   const ausgang = useSyncExternalStore(ausgangAbonnieren, ausgangText, () => "");
   useEffect(() => { if (maId) ausgangVerbinden(async ({ art, args, fotos, maId: fuer }) => {   // la même porte que la feuille, au même nom d'envoi
-    const ids = [args.dateiId, ...(args.dateiIds || [])]; for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
-    if (art === "nach") await kraftstoffRepository.belegErgaenzen(args, maName || "Mitarbeiter"); else await kraftstoffRepository.belegEinreichen({ ...args, maId: fuer || maId });
+    const ids = art === "anfrage" ? args.dateiIds || [] : [args.dateiId, ...(args.dateiIds || [])]; for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
+    if (art === "anfrage") await kraftstoffRepository.einreichen({ ...args, maId: fuer || maId }); else if (art === "nach") await kraftstoffRepository.belegErgaenzen(args, maName || "Mitarbeiter"); else await kraftstoffRepository.belegEinreichen({ ...args, maId: fuer || maId });
     await queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId] });
   }); }, [maId, maName]);
 

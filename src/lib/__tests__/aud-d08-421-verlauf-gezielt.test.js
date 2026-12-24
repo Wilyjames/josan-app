@@ -39,7 +39,7 @@ describe("AUD-D08-421 · tabelleGezielt", () => {
   });
   it("l'encart lit la fenêtre vive ciblée (erfahrungsQuellenLesen)", () => {
     const t = fs.readFileSync(new URL("../erfahrung/lesen.js", import.meta.url), "utf8");
-    expect(t).toMatch(/verlaufListeGezielt\(archivBedarf\(lehren\)\)/);
+    expect(t).toMatch(/verlaufListeGezielt\(archivBedarf\(lehren(, mitPlan)?\)/);
     expect(t).not.toMatch(/\bverlaufListe\(\)/);
   });
 });

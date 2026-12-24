@@ -13,7 +13,7 @@
 //  commune (`lohnMonatArgumente`, Ausgleich compris). Rien n'est calculé ici
 //  que la soustraction.
 // ============================================================
-import { gleicherName } from "../../lib/format.js";
+import { gleicherName } from "../../lib/format.js"; import { erstattungenIm } from "../kraftstoff/erstattung1224.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js"; import { auditFix1208An } from "./auditFix1208.js";
 
@@ -58,6 +58,7 @@ export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kr
   // einen Kraftstoff-Abzug ohne Namen über die maId — beides fehlte hier : « verfügbar » zu hoch, Auszahlung negativ möglich.
   const alles = abzugAllesAn(), rId = String(r.maId == null ? "" : r.maId).trim();
   const seiner = (l) => gleicherName(l.maName, name) || (alles && !!rId && String(l.maId == null ? "" : l.maId).trim() === rId);
+  for (const l of kraftstoff || []) if (l && l.status === "bestaetigt" && seiner(l)) for (const e of erstattungenIm(l, m)) schon -= +e.betrag;   // 24.12.2026 : zurückgegebenes Geld (erstattung1224.js)
   for (const l of [...(kraftstoff || []), ...(alles ? fuhrpark || [] : [])])
     if (l && l.status === "bestaetigt" && seiner(l) && monatVon(l.monat) === m) schon += (+l.betrag || 0);
   return Math.max(0, Math.round((brutto - schon) * 100) / 100);

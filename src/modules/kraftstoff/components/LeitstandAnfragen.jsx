@@ -6,7 +6,7 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { bezug } from "../../gemeinsam/barrierefrei.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import { tageVorAnnehmenAn } from "../tageVorAnnehmenSchalter.js";   /* T44 HF3.b : le choix des jours AVANT « Annehmen », ÉTEINT */ import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit, chronoAn } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { kfWort } from "../kfWort.js"; import { fuelreqWartet } from "../offlineVorbehalt.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import { tageVorAnnehmenAn } from "../tageVorAnnehmenSchalter.js";   /* T44 HF3.b : le choix des jours AVANT « Annehmen », ÉTEINT */ import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit, chronoAn } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import TagAbsageGruende from "./TagAbsageGruende.jsx"; import { tagAbsageAn, abgesagteTage } from "../tagAbsage.js";   /* T45.2 : le motif de chaque jour non accordé (AUS kraftstoff:tag_absage_grund_1119) — ligne neuve après la l.9 (zones M3.lots e8dj) */
 import { useQuery } from "@tanstack/react-query";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
@@ -185,7 +185,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     const fertig = (r) => {
       if (quittiert) return;
       quittiert = true;
-      const q = freigabeQuittung(r, { offline: istOffline(), tt }); // P063-F5 : hors ligne, rien n'est encore parti
+      const q = freigabeQuittung(r, { offline: istOffline(), wartet: fuelreqWartet(), tt }); // P063-F5 : hors ligne, rien n'est encore parti
       toast && toast(q.text);
       if (q.schliessen) { setModus(null); setBusy(false); }
     };
@@ -219,7 +219,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     const fertig = () => {
       if (quittiert) return;
       quittiert = true;
-      toast && toast("✕ " + tt("Anfrage abgelehnt — der Mitarbeiter wurde benachrichtigt"));
+      toast && toast(kfWort("✕ " + tt("Anfrage abgelehnt — der Mitarbeiter wurde benachrichtigt")));
       setModus(null); setBusy(false);
     };
     try {
@@ -237,7 +237,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     setBusy(true);
     try {
       await wiederOeffnen({ anfrageId: a.id, grund: revGrund });
-      toast && toast("↩ " + tt("Entscheidung zurücknehmen") + " — " + tt("Erledigt"));
+      toast && toast(kfWort("↩ " + tt("Entscheidung zurücknehmen") + " — " + tt("Erledigt")));
       setModus(null); setRevGrund("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
@@ -250,7 +250,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     setBusy(true);
     try {
       const r = await korrigieren({ anfrageId: a.id, betragNeu: b, grund: revGrund, stand: revStandRef.current ?? freigabeStand(a) });
-      toast && toast("✎ " + tt("Freigegeben") + " " + euro(r && r.betragNeu != null ? r.betragNeu : b));
+      toast && toast(kfWort("✎ " + tt("Freigegeben") + " " + euro(r && r.betragNeu != null ? r.betragNeu : b)));
       setModus(null); setRevGrund("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);

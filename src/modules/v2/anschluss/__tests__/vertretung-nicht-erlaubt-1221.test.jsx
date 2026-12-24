@@ -150,7 +150,9 @@ const BASIS = "36289ec2303";
 const HOSTS = ["src/modules/tagesbericht/repository.js", "src/modules/v2/anschluss/EchtAnsicht.jsx", "src/modules/v2/anschluss/QuellenBand.jsx",
   "src/modules/v2/anschluss/quellenZeit.js", "src/modules/v2/ansicht/quellenUnten1221.jsx", "src/modules/v2/ansicht/quellenUnten1221Schalter.js"];
 // C2-PROFILE13 (4f5b385371a, en production depuis h97a) : la lecture d'équipe ne part plus pour qui le serveur refuse. LISTE FERMÉE, mot pour mot.
-const SPAETER = ["    return aufruf(GELESEN_NICHT, (supabase) => vorabRpc(\"tagesbericht_team\", REGEL.LEITUNG, () => supabase.rpc(\"tagesbericht_team\", { p_von: von, p_bis: bis })));   // C2-PROFILE13 (23.12.) : tagesbericht_konto = « leitung » ; le QM (tagesbericht_stand) recevait 403"];
+const SPAETER = [
+  // WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily
+  "      <p className=\"v2e-leise\">{tt(\"Für Verstärkung kennt die App keinen Preis: „nicht gemessen“, nie geschätzt. Wily bucht und teilt nie selbst ein.\")}</p>","    return aufruf(GELESEN_NICHT, (supabase) => vorabRpc(\"tagesbericht_team\", REGEL.LEITUNG, () => supabase.rpc(\"tagesbericht_team\", { p_von: von, p_bis: bis })));   // C2-PROFILE13 (23.12.) : tagesbericht_konto = « leitung » ; le QM (tagesbericht_stand) recevait 403"];
 const MEHR_1223 = {
   "src/modules/v2/ansicht/quellenUnten1221.jsx": /const zeile = |<summary |setZ\(\(alt\)/,
   "src/modules/v2/ansicht/quellenUnten1221Schalter.js": /Le compte des puces|querySelectorAll|schalterKarte\.js/,
@@ -164,7 +166,11 @@ describe("⑥ hôtes : lignes changées en place, aucune ajoutée ni retirée", 
     const P13_ALT = 'supabase.rpc("tagesbericht_team", { p_von: von, p_bis: bis }));';
     const heute = fs.readFileSync(path.join(WURZEL, p), "utf8");
     expect(heute.split(P13_NEU).length - 1).toBe(p.endsWith("tagesbericht/repository.js") ? 1 : 0);
-    const neu = heute.replace(P13_NEU, () => P13_ALT).split("\n");
+    // MA-3 (24.12., 1a034909105) : serveur en panne = rien n'est jugé. Deux lignes NOMMÉES, à l'octet, une fois chacune.
+    const PANNE = p.endsWith("tagesbericht/repository.js") ? [['import { istNetzAusfall, rpcPanne } from', 'import { istNetzAusfall } from'],
+      ["  if (rpcPanne(res)) return { fehler: OHNE_NETZ_TEXT, code: error.code || null, ohneNetz: true, serverPanne: true };   // MA-3 24.12 : rien n'est jugé, l'éditeur garde le jour et réessaie\n", ""]] : [];
+    for (const [z] of PANNE) expect(heute.split(z).length - 1, z).toBe(1);
+    const neu = PANNE.reduce((s, [z, v]) => s.replace(z, () => v), heute.replace(P13_NEU, () => P13_ALT)).split("\n");
     // 23.12. (C2-BAUSTELLE-GANZ) : la petite ligne des sources a reçu un bouton et « Bitte prüfen » ; ces deux fichiers
     // ont donc des lignes de plus. Ce qui reste jugé : seules les lignes nommées ici ont quitté l'ancien texte.
     if (MEHR_1223[p]) {

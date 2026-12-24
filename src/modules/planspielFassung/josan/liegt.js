@@ -19,7 +19,7 @@ const zeile = (e) => [[e.wo, e.wann].filter(Boolean).join(' · '), e.bis ? `${bi
 
 /** Le nom d'un Nachweis peut être une visite médicale : sans le droit de les lire, Josan dit la chose, jamais son nom (la garde de zwillingNeu/kern/liste.js, tenue ici une seconde fois pour chaque chemin vers la réponse). */
 const NACHWEIS = /nachweis|pflicht|planbar|dokument|zertifikat|unterlage|schulung/i, darfMedizin = (profil) => rechtOderStandard('dokumente.medizinisch.select', profil, ['master', 'chefin', 'verwaltung'])
-const ohneName = (e) => (!e || !NACHWEIS.test(`${e.regel || ''} ${e.id || ''}`) ? e : { ...e, was: (e.anzahl || 1) > 1 && /^[^:]+: \d+$/.test(e.was || '') ? e.was : (wortVon(e.regel) || {}).was || 'Ein Nachweis ist offen', kurz: undefined, dokument: undefined, wo: e.person || e.art === 'fall' ? e.wo : null })
+const ohneName = (e) => (!e || !NACHWEIS.test(`${e.regel || ''} ${e.id || ''}`) ? e : { ...e, was: (e.anzahl || 1) > 1 && (e.gruppe || /^(?:[^:]+: \d+|\d+ Nachweise [^:]+)$/.test(e.was || '')) ? e.was : (wortVon(e.regel) || {}).was || 'Ein Nachweis ist offen', kurz: undefined, dokument: undefined, wo: e.person || e.art === 'fall' || (e.gruppe && e.woArt === 'baustelle') ? e.wo : null })
 export const ohneMedizin = (l, profil) => (!l || darfMedizin(profil) ? l : { ...l, ...Object.fromEntries(['eintraege', 'danach', 'vorn', 'vertagt', 'andere', 'karten'].filter((k) => Array.isArray(l[k])).map((k) => [k, l[k].map(ohneName)])) })
 
 const karte = (e) => ({ name: e.was, pastille: e.dringend ? 'dringend' : '', zeile: zeile(e) })
@@ -36,7 +36,7 @@ export function liegtForm(l) {
   const kopf = n ? `${nochAb ? 'Noch nicht alles gelesen. Bisher in deiner Lage:' : 'In deiner Lage:'} ${Z(n, 'Sache', 'Sachen')}, ${wessen}${dringend ? `, ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : nochAb ? 'Noch nicht alles gelesen. Bisher liegt nichts bei dir.' : 'Bei dir liegt gerade nichts.'
   return { sprache: 'de', art: 'antwort', saetze: [
     { text: kopf, kopf: true }, ...vorn.map((e) => ({ text: '', block: n && fremd === n ? 'zwilling_sieht' : 'zwilling_liegt', karte: karte(e) })),
-    ...[l.hinweis, rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Josan hier nichts.` : '', L(l.andere).length ? `Eilig bei anderen: ${l.andere.length}. Zuerst: ${punkt(l.andere[0].was)}` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
+    ...[l.hinweis, rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Wily hier nichts.` : '', L(l.andere).length ? `Eilig bei anderen: ${l.andere.length}. Zuerst: ${punkt(l.andere[0].was)}` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
       l.nichtGelesen.length ? `Nicht gelesen: ${l.nichtGelesen.join(', ')}.` : '', l.stand && l.stand.text ? punkt(l.stand.text) : ''].filter(Boolean).map((text) => ({ text, grenze: true })),
   ], gesten: gestenVon(l, vorn, n) }
 }

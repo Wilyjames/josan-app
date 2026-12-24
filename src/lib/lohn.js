@@ -1,6 +1,6 @@
 import { lohnEinstellungWert } from "./lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt, satzFunktionAm } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { schalterAn as lohnFlagAn } from "./schalterKarte.js"; import { ohnePauseSchicht } from "./ohnePauseSchicht.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js"; import { feiertageArbeitsort } from "./feiertageLand.js"; import { lohnPauseQuelle, lohnPauseMarke, lohnPauseRetenue, LOHN_PAUSE_DEKLARIERT_SCHALTER } from "./lohnPauseDeklariert.js"; /* n°1012 (zeit:lohn_pause_deklariert_1122, AUS) */ /* T44 : férié du lieu de travail (AUS) */   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
 import { minutenLaeufe, imFenster } from "./minutenLaeufe1223.js"; import { revDate, isoDay, minutenSeitBasis, berlinTag, berlinTeile, berlinInstant, datesSchalterAn, MINUTEN_BERLIN } from "./dates.js";   // audit-1111 ⑦ : la lecture murale de Berlin (interrupteur AUS)
-import { ROLLEN_DEF } from "./roles.js";
+import { ROLLEN_DEF } from "./roles.js"; import { fichenBekanntSetzen } from "./fichenBekannt1224.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie, setEigeneFunktionen, setKombinationen } from "./funktionen.js";
 import { zuschlaegeErlaubt, absenzBezahlt } from "./vertrag.js";
@@ -927,7 +927,7 @@ const normFnSchluessel=(obj)=>{const out={};for(const[k,v]of Object.entries(obj|
   return out;};
 const normMaFunktionen=(m)=>Array.isArray(m&&m.funktionen)
   ?{...m,funktionen:[...new Set(m.funktionen.map(normFunktion).filter(Boolean))]}:m;
-export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);setPausenregelAb(sd);
+export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);setPausenregelAb(sd);fichenBekanntSetzen(sd);
   // 14.09.2026 — LE CATALOGUE DES FONCTIONS ENTRE ICI, ET NULLE PART AILLEURS.
   // Même geste que la règle de pause juste au-dessus : le réglage de la maison
   // est posé AVANT `normMaFunktionen` et `normFnSchluessel` ci-dessous, sinon

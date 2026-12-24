@@ -7,15 +7,20 @@
 //  il gênerait les autres écrans (arbeiter.js#kannWarten).
 // ============================================================
 import { ALLES } from './horchen.js'
+import { WIRD, GRUND_NEU } from '../direkt/oeffnen.js'
 
 export const HALTE_MS = 300000
+/** So lange wartet ein Mitleser (Josan) auf einen Durchgang, der schon läuft ; danach liest er selbst. */
+export const MIT_MS = 8000
+/** Ein ganzer Stand: nicht die erste Hälfte einer Öffnung, keine erste Welle, nichts, was noch nachkommt. */
+const ganz = (p) => !!p && !p.erst && !p.halb && !p.weg && p.gelesen != null && !(p.nichtGelesen || []).some((x) => x.grund === WIRD || x.grund === GRUND_NEU)
 const RUFE = ['gib', 'gibAusfall', 'gibDran', 'gibWege', 'arbeitet', 'fortschritt']
 
 export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t), ms = HALTE_MS } = {}) {
   let M = null   // le moteur gardé, ou en service
-  const weg = (m = M) => { if (!m || m.tot) return; m.tot = true; m.ziel = null; if (m.uhr !== null) abbrechen(m.uhr); m.uhr = null; if (m.H) m.H.stop(); m.A.stop(); if (M === m) M = null }
+  const weg = (m = M) => { if (!m || m.tot) return; m.tot = true; m.ziel = null; for (const f of [...m.mit]) f(null); if (m.uhr !== null) abbrechen(m.uhr); m.uhr = null; if (m.H) m.H.stop(); m.A.stop(); if (M === m) M = null }
   const neu = (schluessel, antrieb) => {
-    const m = { schluessel, ziel: null, A: null, H: null, hoert: null, tot: false, uhr: null, gestartet: false, offen: new Set(), erst: null, ausfall: null, dran: null, liest: false, anteil: null }
+    const m = { schluessel, ziel: null, A: null, H: null, hoert: null, tot: false, uhr: null, gestartet: false, offen: new Set(), erst: null, ausfall: null, dran: null, liest: false, anteil: null, mit: new Set() }
     const merken = {
       gib: ([p]) => { if (p.erst) m.erst = p; else { m.erst = null; m.ausfall = null } },
       gibAusfall: ([x]) => { m.ausfall = x },
@@ -24,7 +29,7 @@ export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (
       fortschritt: (a) => { m.anteil = a },
     }
     const o = { inZweiZeiten: () => (m.ziel && m.ziel.inZweiZeiten ? m.ziel.inZweiZeiten() : true) }
-    for (const n of RUFE) o[n] = (...a) => { if (m.tot) return; if (merken[n]) merken[n](a); if (m.ziel && m.ziel[n]) m.ziel[n](...a) }
+    for (const n of RUFE) o[n] = (...a) => { if (m.tot) return; if (merken[n]) merken[n](a); if (m.ziel && m.ziel[n]) m.ziel[n](...a); if (n === 'gib' && ganz(a[0])) for (const f of [...m.mit]) f(a[0]) }
     m.A = antrieb(o); return m
   }
   return {
@@ -32,6 +37,18 @@ export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (
     weg: () => weg(),
     wartet: () => !!M && !M.ziel,
     laeuft: () => !!M && !!M.ziel,
+    /**
+     * Josan fragt (josan/lesung.js, Schlüssel josan:stadt_bereit_1224): der Stand des Motors, der schon da ist. Niemandem wird er weggenommen, keiner wird gestartet.
+     * Hat es inzwischen geklingelt, liest er zuerst genau das nach. null: kein Motor für dieses Konto, die Klingel ist nicht verbunden, oder es dauert länger als `maxMs`.
+     */
+    mitlesen({ schluessel, maxMs = MIT_MS }) {
+      const m = M, Z = m && m.H && m.H.zustand(); if (!m || !schluessel || m.schluessel !== schluessel || !m.gestartet || !Z || Z.netz !== 'live') return Promise.resolve(null)
+      const s = m.A.stand(); if (ganz(s) && !m.liest && !m.offen.size) return Promise.resolve(s)
+      return new Promise((ok) => {
+        const fertig = (p) => { abbrechen(uhr); m.mit.delete(fertig); ok(p) }, uhr = planen(() => fertig(null), maxMs); m.mit.add(fertig)
+        if (!m.liest && m.offen.size) { const t = m.offen.has(ALLES) ? new Set([ALLES]) : new Set(m.offen); m.offen.clear(); Promise.resolve(m.A.wecken(t)).catch(() => fertig(null)) }
+      })
+    },
     /** → { antrieb, horcher } pour une bühne. schluessel : compte et profil ; null : rien n'est gardé. */
     nehmen({ schluessel, antrieb, horcher }) {
       let m = null, dran = false, warm = false

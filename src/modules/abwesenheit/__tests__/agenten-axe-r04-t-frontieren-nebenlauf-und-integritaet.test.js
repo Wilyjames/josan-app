@@ -281,7 +281,7 @@ describe("R04 · transversal — les cinq frontières, chacune des deux côtés"
     // CÔTÉ R05 : la porte de la clôture, par SA fonction.
     expect(await abschlussRepository.istGeschlossen("2026-06")).toBe(false);
     await abschlussRepository.schliessen({
-      monat: "2026-06", schnappschuss: { quelle: "R04-test" }, akteur: "Chefin Josan",
+      monat: "2026-06", schnappschuss: { quelle: "R04-test" }, akteur: "Chefin Wily",
       rolle: "chefin", schreibRechte: true });
     expect(await abschlussRepository.istGeschlossen("2026-06"),
       "R05 fige le mois — c'est SA vérité, R04 la LIT").toBe(true);

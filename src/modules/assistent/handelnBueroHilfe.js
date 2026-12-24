@@ -2,7 +2,7 @@
 //  JOSAN HANDELN (S2-HANDELN, 23.12.2026) — LES OUTILS COMMUNS DES GESTES DU BUREAU : lire un jour, une période, un service, un nom ; dire
 //  qui reçoit quoi. Rien n'est écrit ici. Les gestes : handelnBuero.js et handelnBueroMehr.js.
 // ============================================================
-import { wocheFinden } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
+import { wocheFinden, leuteVon } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { zeitpunkt } from "../../lib/assistent/wacheSatz.js";
 import { isoWeek, dayDate, berlinTag, berlinTagPlus } from "../../lib/dates.js";
@@ -17,7 +17,7 @@ export const homonym = (l) => `Mehrere Personen heißen so: ${l.join(", ")}. Bit
 export const ICH = /^(?:bitte\s+)?(?:erinner\S*|sag\S*|frag\S*)\s+(?:mich|mir)\b/iu;
 export const NICHT_GELESEN = "Das ist gerade nicht gelesen. Es wird nichts gesendet.";
 export const nein = (code, text) => ({ ok: false, refus: { code, text } });
-export const RUECKNAHME = "Über Josan zurückgenommen";
+export const RUECKNAHME = "Über Wily zurückgenommen";
 /** L'écran le permet aussi : le même droit d'écriture que ses boutons (la porte et le serveur jugent encore après). */
 export const darf = (bereiche, kontext) => (bereiche || []).some((b) => { try { return darfSchreiben(b, kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } });
 
@@ -33,6 +33,14 @@ export function abteilungIm(kopf) {
   return l.length === 1 ? l[0] : null;
 }
 export const TAGWORT = "(?:heute|morgen|übermorgen|(?:nächsten?\\s+|kommenden?\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)";
+const MONATE = ["jan(?:uar)?", "feb(?:ruar)?", "märz|maerz", "apr(?:il)?", "mai", "juni", "juli", "aug(?:ust)?", "sept?(?:ember)?", "okt(?:ober)?", "nov(?:ember)?", "dez(?:ember)?"];
+const MIT_MONAT = new RegExp(`\\b(\\d{1,2})\\.\\s*(${MONATE.join("|")})(?![\\p{L}])\\.?(?:\\s+(20\\d{2}))?`, "giu");
+/** « vom 11. bis 15. Januar » → « vom 11.01. bis 15.01. » : les lecteurs ne connaissent que des chiffres. Le texte après « : » reste tel qu'il est dit. */
+export function datumZahlen(satz) {
+  const s = txt(satz), i = s.search(/:\s/u), kopf = i > 0 ? s.slice(0, i) : s, rest = i > 0 ? s.slice(i) : "";
+  const zahl = kopf.replace(MIT_MONAT, (_, t, m, j) => `${t.padStart(2, "0")}.${String(MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m)) + 1).padStart(2, "0")}.${j || ""}`);
+  return zahl.replace(/(^|[^\d.])(\d{1,2})\.(\s*(?:bis(?:\s+zum)?|und|-|–)\s*\d{1,2}\.(\d{1,2})\.(\d{4})?)/giu, (_, v, t, r, m, j) => `${v}${t.padStart(2, "0")}.${m.padStart(2, "0")}.${j || ""}${r}`) + rest;
+}
 /** Un jour dit, en ISO, jamais passé ; sinon `null`. */
 export function tagLesen(wort, jetzt = new Date()) {
   const z = zeitpunkt(`${txt(wort)} um 23:59`, jetzt);
@@ -41,27 +49,36 @@ export function tagLesen(wort, jetzt = new Date()) {
 export const kwIm = (s) => { const m = /\bkw\s*(\d{1,2})\b/iu.exec(s); return m ? Number(m[1]) : null; };
 export const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };
 export const sdVon = (welt) => (welt && welt.data && welt.data.stammdaten) || null;
-export const maVon = (welt) => { const s = sdVon(welt); return s && Array.isArray(s.mitarbeiter) ? s.mitarbeiter : []; };
-/** La KW dite ; sinon cette semaine et la précédente. `null` : la semaine demandée n'est pas dans l'app. */
+export const maVon = (welt) => leuteVon(welt);
+/** « für Dezember », « im November 2026 » → « 2026-12 » ; sans année, le dernier déjà commencé. Une date (« 15. Dezember ») n'est pas un mois. */
+function monatIm(satz, jetzt) {
+  const m = new RegExp(`(?:^|\\s)(${MONATE.filter((x) => x !== "mai").join("|")}|mai)(?![\\p{L}])(?:\\s+(20\\d{2}))?`, "iu").exec(datumZahlen(satz)); if (!m) return null; const n = MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m[1])) + 1, h = berlinTag(jetzt), j = m[2] ? Number(m[2]) : n > Number(h.slice(5, 7)) ? Number(h.slice(0, 4)) - 1 : Number(h.slice(0, 4)); return `${j}-${String(n).padStart(2, "0")}`;
+}
+/** La KW dite ; le mois dit, jusqu'à aujourd'hui ; sinon cette semaine et la précédente. `null` : la semaine demandée n'est pas dans l'app. */
 export function wochenLesen(satz, welt, jetzt) {
   const kw = kwIm(satz); if (kw != null) { const w = wocheFinden(welt, { kw }, jetzt); return w ? [w] : null; }
+  const mo = monatIm(satz, jetzt); if (mo) { const bis = berlinTag(jetzt), l = ((welt && welt.data && welt.data.weeks) || []).filter((x) => { const a = x && dayDate(x.monday, 0) && berlinTag(dayDate(x.monday, 0)), z = a && berlinTagPlus(a, 6); return a && a <= bis && (a.slice(0, 7) === mo || z.slice(0, 7) === mo); }); return l.length ? l : null; }
   const l = [wocheFinden(welt, { kw: isoWeek(new Date(jetzt.getTime() - 7 * 864e5)) }, jetzt), wocheFinden(welt, {}, jetzt)].filter(Boolean);
   return l.length ? l : null;
 }
 export const orteIm = (welt) => [...new Set(((welt && welt.data && welt.data.weeks) || []).flatMap((w) => ((w && w.blocks) || []).flatMap((b) => (b && b.titles) || [])).map(txt).filter(Boolean))].sort((a, b) => b.length - a.length);
-export const KEIN_NAME = /^(?:kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
+export const KEIN_NAME = /^(?:kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
 /** Un nom dit après « von / bei / für » que l'app ne connaît pas. Sans ce mot, la demande partait à tout le monde. */
 export function unbekannt(satz, welt) {
   const k = klein(satz); const orte = orteIm(welt).filter((x) => k.includes(klein(x))).map(klein); const leute = maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u));
   for (const m of satz.matchAll(/(?:^|\s)(?:von|bei|für)\s+(?:(?:der|dem|den|die)\s+)?(?:(?:Baustelle|Herrn?|Frau)\s+)?(\p{Lu}[\p{L}'’]+)/gu)) { const w = klein(m[1]); if (!KEIN_NAME.test(w) && !leute.includes(w) && !orte.some((x) => x.includes(w))) return m[1]; }
   return null;
 }
-export const unbekanntText = (w) => `Josan findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
+export const unbekanntText = (w) => `Wily findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
 export const wochenWort = (l) => [...new Set(l.map((w) => `KW ${kwVon(w)}`))].join(", ");
+/** Une panne : relire tout de suite ce qui est tombé, une fois. `keys` : ces magasins ; sans eux, tout ce qui est tombé, semaines du plan comprises. */
+export async function neuLesen(keys = null) {
+  try { const [{ leseFehlerErneut }, { planNeuLesen, wochenUngelesen }] = await Promise.all([import("../../lib/leseFehler.js"), import("../../lib/planUngelesen.js")]); await leseFehlerErneut(keys); if (!keys && wochenUngelesen().length) await planNeuLesen(); } catch { /* la seconde lecture dira la vérité */ }
+}
 /** `leer` : ce que vaut un magasin LU qui n'a encore rien (jamais une panne). */
 export async function stand(schluessel, leer = null) {
   const { sGetStand } = await import("../../lib/storage.js");
-  const x = await sGetStand(schluessel, leer);
+  let x = await sGetStand(schluessel, leer); if (x && x.gefallen) { await neuLesen([schluessel]); x = await sGetStand(schluessel, leer); }   // ordre du Chef, 24.12 : une seconde lecture toute seule, avant de dire « nicht gelesen »
   return x && !x.gefallen && x.wert && typeof x.wert === "object" ? x.wert : null;
 }
 

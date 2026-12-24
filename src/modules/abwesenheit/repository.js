@@ -73,7 +73,7 @@ async function durchSchreiber(schreibe, liste, info) {
 }
 
 /** Ce qu'on compare a l'etat frais : l'absence telle qu'elle occupe des jours. */
-const alsAbwesenheit = (a) => ({ typ: a && a.typ, name: a && a.name,
+const alsAbwesenheit = (a) => ({ typ: a && a.typ, name: a && a.name, maId: a && a.maId,
   von: a && a.von, bis: (a && a.bis) || (a && a.von) });
 
 // 27.10.2026 · R3.2 F9 — l'écrivain de `schreibe: "direkt"` : la Krankmeldung
@@ -269,13 +269,14 @@ const kv = {
    *  `zurueckGrund`), jamais une suppression ; mois clos → refus nommé (`monatZu`) ; trace au Verlauf.
    *  Aucune suite de paie : une Krankmeldung `eingereicht` n'en a pas.
    * → { ok, unveraendert?, fehlt?, entschieden?, monatZu?, antrag } */
-  async ausDurchfuehrungErledigen({ name, tag, grund, akteur = null, jetzt = null } = {}) {
+  async ausDurchfuehrungErledigen({ name, maId = null, tag, grund, akteur = null, jetzt = null } = {}) {
     const wer = String(name || "").trim().toLowerCase(), t = String(tag || "").slice(0, 10);
     if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
     if (!wer || !/^\d{4}-\d{2}-\d{2}$/.test(t)) return { ok: false, fehlt: true, antrag: null };
     const frisch = await frischeListe();
     const passt = (x) => x && !x.deletedAt && x.quelle === "durchfuehrung" && x.typ === "krank"
-      && String(x.name || "").trim().toLowerCase() === wer && String(x.von || "").slice(0, 10) === t && String(x.bis || x.von || "").slice(0, 10) === t;
+      && (maId && x.maId ? x.maId === maId : String(x.name || "").trim().toLowerCase() === wer)   // 24.12 : jamais la Krankmeldung d'un homonyme
+      && String(x.von || "").slice(0, 10) === t && String(x.bis || x.von || "").slice(0, 10) === t;
     const kandidaten = frisch.filter(passt);
     const a = kandidaten.find((x) => x.status === "eingereicht") || null;
     if (!a) {

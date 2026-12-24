@@ -5,6 +5,7 @@
 //  étaient fausses dans un cas chacune. Elles vivent ici, pures, pour qu'un
 //  banc les mesure sans DOM (banc : `__tests__/audit-1111-faden-regeln`).
 // ============================================================
+import { kontoHandelnAn } from "./handelnKonto.js";
 import { gefallenerSchritt } from "../../lib/assistent/auftragLauf.js";
 
 const txt = (v) => String(v == null ? "" : v);
@@ -16,7 +17,7 @@ const txt = (v) => String(v == null ? "" : v);
  *  préciser sur les mots d'origine reposait la phrase que le moteur n'avait
  *  PAS comprise : la correction se perdait et l'IA repartait.
  */
-export const lesartSatz = (eintrag) => txt(eintrag && (eintrag.kiSatz || eintrag.text));
+export const lesartSatz = (eintrag) => txt(eintrag && (eintrag.kiSatz || eintrag.satz || eintrag.text));
 
 /**
  *  Où `stueck` se trouve dans `satz`, sans égard à la casse — SANS passer
@@ -65,3 +66,16 @@ export function relaisErgebnis(r) {
     || { code: "tuer_verweigert", text: "Die Tür hat den Schritt abgelehnt." };
   return { ok: false, art: "relais", spur: false, refus, bericht };
 }
+
+/**
+ *  DIE UNTERHALTUNG (MA-2, 24.12.2026) — la bulle garde les mots de la personne (« und am Dienstag? ») ; `satz` est la phrase que Josan a posée.
+ *  `worte` : phrase posée → mots dits. Une entrée reposée à la même place (`ersetzt`) garde les siens.
+ */
+export function mitWorten(neu, alt, worte) {
+  if (!Array.isArray(neu) || !worte || !worte.size) return neu;
+  const vor = new Map((alt || []).filter((x) => x && x.satz).map((x) => [x.id, x]));
+  return neu.map((x) => { if (!x || x.satz || (alt || []).includes(x)) return x; const v = vor.get(x.id), z = v ? (x.text === v.satz ? v.text : null) : worte.get(x.text); return z && z !== x.text ? { ...x, satz: x.text, text: z } : x; });
+}
+
+/** « Schick Max Muster eine Nachricht: … » : l'ordre se lit dans ce qui précède le texte. Le texte peut parler d'une absence ou d'un Einsatz sans devenir un autre ordre. null : pas une telle phrase. */
+export const briefKopf = (satz) => { const m = /^(Schick .+? eine Nachricht): \S/u.exec(txt(satz)); return m && kontoHandelnAn() ? m[1] : null; };

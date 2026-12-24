@@ -6,7 +6,7 @@
 //  OCR côte à côte (écart surligné — le gestionnaire tranche),
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
-import { Fragment, useEffect, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { Fragment, useEffect, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
 import { euro, tsLabel } from "../../../lib/format.js"; import { zeitraumText } from "../fehlendeBelege1223.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
@@ -108,8 +108,8 @@ function BelegPruefung({ a, belegPruefen, belegAblehnen = null, belegTeilAnnehme
     setBusy(true);
     try {
       const r = await belegPruefen({ belegId: b.id, ...args, ...recht });
-      toast && toast(`✓ ${meldung} — ${tt("geprüfter Betrag")} ${euro(r.betragFinal)}`
-        + (r.korrektur ? ` · ${tt("Konto")} ${r.korrektur > 0 ? "+" : ""}${euro(r.korrektur)}` : ""));
+      toast && toast(kfWort(`✓ ${meldung} — ${tt("geprüfter Betrag")} ${euro(r.betragFinal)}`
+        + (r.korrektur ? ` · ${tt("Konto")} ${r.korrektur > 0 ? "+" : ""}${euro(r.korrektur)}` : "")));
     } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
@@ -273,7 +273,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust, mitarbeit
       await lt.belegverlustErfassen({ transaktionId: a.transaktion.id, grund: verlustGrund,
         akteur: wer || "Kraftstoff", rolle: drole });
       setVerlustAn(false); setVerlustGrund("");
-      toast && toast("🚫 " + tt("Belegverlust erfasst — die Beleg-Verfolgung ist beendet."));
+      toast && toast(kfWort("🚫 " + tt("Belegverlust erfasst — die Beleg-Verfolgung ist beendet.")));
     } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
@@ -288,7 +288,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust, mitarbeit
       // la valeur brute : au tout premier rappel il annonçait « Stufe 2 »
       // pendant que le bouton, à trois centimètres, disait « 1× erinnert ».
       // Deux compteurs pour la même chose, deux nombres différents.
-      toast && toast(r && r.schon ? tt("Diese Erinnerung ist schon gesendet — nichts erneut verschickt.") : `🔔 ${tt("Erinnerung gesendet")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt("Erinnerung")}`);
+      toast && toast(kfWort(r && r.schon ? tt("Diese Erinnerung ist schon gesendet — nichts erneut verschickt.") : `🔔 ${tt("Erinnerung gesendet")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt("Erinnerung")}`));
     } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
@@ -608,9 +608,9 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                 lohnNimm(s.maId);
                 try {
                   await lt.aufrechnungFreischalten({ maId: s.maId, an, rolle: drole, schreibRechte: (lt && lt.schreibRechte) || null });
-                  toast && toast(an
+                  toast && toast(kfWort(an
                     ? `✓ ${tt("Aufrechnung freigeschaltet")} — ${s.name}`
-                    : `${tt("Aufrechnung gestoppt")} — ${s.name}`);
+                    : `${tt("Aufrechnung gestoppt")} — ${s.name}`));
                 } catch (err) { toast && toast(err.message, "err"); }
                 finally { lohnGib(s.maId); }
               }} />
@@ -637,7 +637,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                     lohnNimm(s.maId);
                     try {
                       const r = await lt.lohnabzugVorschlagen({ maId: s.maId, maName: s.name, bearbeiter: wer, rolle: drole, schreibRechte: (lt && lt.schreibRechte) || null });
-                      toast && toast(`✓ ${tt("An die Lohnbuchhaltung gemeldet")} — ${euro(r.betrag)}`);
+                      toast && toast(kfWort(`✓ ${tt("An die Lohnbuchhaltung gemeldet")} — ${euro(r.betrag)}`));
                     } catch (err) { toast && toast(err.message, "err"); }
                     finally { lohnGib(s.maId); }
                   }}>💶 {tt("Vom Lohn abziehen")}</button>;

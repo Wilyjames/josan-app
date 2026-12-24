@@ -730,6 +730,16 @@
      "Neuf, lu en entier le 23.12 : sorti de netzCockpit.js tel quel : retire d'un texte montré les identifiants techniques ancrés (uuid, pt_…, :S31, préfixes en tête) ; n'importe rien, pour que le téléphone du Mitarbeiter ne charge pas le catalogue."
     ]
    ]
+  },
+  "src/modules/tagesbericht/vorratKurz1224.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "VORN = 5 et vorn(faelle, alle) : une liste longue montre d'abord ses cinq cas les plus graves ; un clic les montre tous. Pur."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1554,7 +1564,7 @@
     "src/modules/tagesbericht/components/MeinZwilling.jsx:123"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/repository.js:369"
+    "src/modules/tagesbericht/repository.js:370"
    ],
    "ecrit": [
     {

@@ -20,6 +20,7 @@
 //  Ohne die Migrationen : alles außer ⑥ rot.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { nachSchluesselZeilen } from "../audit-serveur-1224/_leseregel.js";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -190,7 +191,7 @@ describe("K3-F2-UNTERKUNFT · ③ ④ Register und Tabellen", () => {
       const qual = ["unterkunft_kv_eintraege"].includes(t)
         ? `(quelle = ANY (( SELECT kv_spiegel_lesbare_quellen('${t}'::regclass) AS kv_spiegel_lesbare_quellen)::text[]))`
         : "app_state_lesbar(quelle)";
-      expect(await q("select cmd, qual from pg_policies where tablename = $1", [t]), t).toEqual([{ cmd: "SELECT", qual }]);
+      expect(nachSchluesselZeilen(await q("select cmd, qual from pg_policies where tablename = $1", [t])), t).toEqual([{ cmd: "SELECT", qual }]);
       expect((await eins("select klasse from public.tabellen_klassen where tabelle = $1", [t])), t).toBeTruthy();
       for (const r of ["master", "unterkunft", "fahrgemeinschaft", "mitarbeiter"]) {
         const f = await fehler(als(r, () => q(`insert into public.${t} (quelle, eintrag_id, daten) values ('state:unterkunft', 'x', '{}')`)));

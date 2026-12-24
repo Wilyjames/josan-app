@@ -9,7 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { startAbweichungText } from "./startAbweichung.js";   // HOTFIX 10.12
+import { startAbweichungText } from "./startAbweichung.js"; import { personZeile } from "./personZeile1224.js";   // HOTFIX 10.12
 import { clean, euro } from "../../lib/format.js"; import { mitVollHinweis } from "./k3Hinweise.js";   // KS-08 · 10-K4 (fichier à part : logic.js est cité par ligne)
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
@@ -1814,11 +1814,11 @@ export function gegenstandsloseAnfragen({ anfragen = [], weeks = [] } = {}) {
     if (!b) grund = "geloescht";
     else {
       const status = clean(((b.days || [])[k.d] || {}).status || "");
-      const pd = b.pers && b.pers[k.pi] && b.pers[k.pi].perDay && b.pers[k.pi].perDay[k.d];
-      const nameJetzt = clean((pd && (pd.abgerechnet || pd.gemeldet)) || "");
+      // 24.12.2026 : die Person im ganzen Kasten suchen — nach « Zeile löschen » stimmt der Platz nicht mehr
+      const person = personZeile(b, k.d, k.pi, a);
       if (status === "Storniert") grund = "storniert";
       else if (status.startsWith("Ausfallschicht")) grund = "ausfall";
-      else if (!nameJetzt || (clean(a.name) && nameJetzt.toLowerCase() !== clean(a.name).toLowerCase()))
+      else if (!person.da)
         grund = "nicht_erschienen";
     }
     if (!grund) continue;
@@ -1856,13 +1856,13 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
     } else {
       const D = (b.days || [])[d];
       const status = clean((D && D.status) || "");
-      const pd = b.pers && b.pers[pi] && b.pers[pi].perDay && b.pers[pi].perDay[d];
-      const nameJetzt = clean((pd && (pd.abgerechnet || pd.gemeldet)) || "");
+      // 24.12.2026 : dieselbe Suche wie gegenstandsloseAnfragen (personZeile1224.js)
+      const person = personZeile(b, d, pi, a);
       if (status === "Storniert") grund = "storniert";
       else if (status.startsWith("Ausfallschicht")) grund = "ausfall";
-      else if (!nameJetzt || (clean(a.name) && nameJetzt.toLowerCase() !== clean(a.name).toLowerCase()))
+      else if (!person.da)
         grund = "nicht_erschienen";
-      else if (durchfuehrungNicht && durchfuehrungNicht({ tag, bi, d, pi, name: nameJetzt }))
+      else if (durchfuehrungNicht && durchfuehrungNicht({ tag, bi, d, pi: person.pi, name: person.name }))
         grund = "nicht_durchgefuehrt"; // Bloc 17 : « non exécutée »
     }
     if (!grund) continue;

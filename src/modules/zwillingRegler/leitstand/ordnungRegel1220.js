@@ -13,19 +13,19 @@ const datumDe = (iso) => (isoOk(iso) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.$
 
 /** La règle de l'ordre, telle que ziele.js l'applique. `messung` : le rang d'urgence est mesuré ; `engpass` : le goulot d'abord. */
 export function ordnungRegelText({ messung = false, engpass = false } = {}) {
-  const innen = `${engpass ? "zuerst der Engpass, dann " : ""}nach freigegebenen Stunden`;
+  const innen = `${engpass ? "zuerst der Engpass, dann " : ""}die meisten Stunden`;
   return messung
-    ? `Reihenfolge: 1. Frist aus dem Plan erreicht (die Schicht steht bevor, nicht mehr nachholbar) · 2. Frist überschritten · 3. im Takt. Innerhalb einer Stufe ${innen}. Ein Fall im Takt steht nie vor einem überfälligen.`
-    : `Reihenfolge: ${innen.charAt(0).toUpperCase()}${innen.slice(1)}. Die Dringlichkeit ist hier nicht gemessen.`;
+    ? `Reihenfolge: 1. was vor der nächsten Schicht geregelt sein muss · 2. was über der Frist liegt oder keine Frist hat · 3. was noch Zeit hat. Bei gleicher Dringlichkeit ${innen}.`
+    : `Reihenfolge: ${innen}. Die Dringlichkeit ist hier nicht gemessen.`;
 }
 
 /** Le motif d'UN cas : { text, ton } ; `o` = { rang, art: "plan"|"plan_takt"|"spaet"|"ohne_ziel"|"takt", frist, schicht } ; rotDatum : clé de la date. */
 export function ordnungGrund(o, { rotDatum = false } = {}) {
   if (!o || typeof o !== "object") return null;
   const f = datumDe(o.frist), s = datumDe(o.schicht);
-  if (o.art === "plan") return { text: `Stufe 1 · Frist aus dem Plan ${f ? `am ${f} ` : ""}erreicht${s ? ` · Schicht am ${s}` : ""}`, ton: f && rotDatum ? "rot" : "warnung" };
-  if (o.art === "spaet") return { text: "Stufe 2 · Frist überschritten", ton: "warnung" };
-  if (o.art === "ohne_ziel") return { text: "Stufe 2 · ohne Ziel-Frist, vor den Fällen im Takt", ton: "warnung" };
-  if (o.art === "plan_takt") return { text: `Stufe 3 · im Takt${f ? ` · Frist aus dem Plan am ${f}` : ""}`, ton: null };
-  return { text: "Stufe 3 · im Takt", ton: null };
+  if (o.art === "plan") return { text: `Frist aus dem Plan ${f ? `am ${f} ` : ""}erreicht${s ? ` · Schicht am ${s}` : ""}`, ton: f && rotDatum ? "rot" : "warnung" };
+  if (o.art === "spaet") return { text: "Frist überschritten", ton: "warnung" };
+  if (o.art === "ohne_ziel") return { text: "keine Frist hinterlegt", ton: "warnung" };
+  if (o.art === "plan_takt") return { text: `noch in der Frist${f ? ` · Frist aus dem Plan am ${f}` : ""}`, ton: null };
+  return { text: "noch in der Frist", ton: null };
 }

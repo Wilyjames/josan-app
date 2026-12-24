@@ -68,7 +68,7 @@ describe("NETZ G10 · 20261129901400 — Rückgabe mit Mangel", () => {
     FREMD.forEach((t, i) => expect(m.has(fremdIds[i]), t).toBe(true));
   });
 
-  it("② Josan : un dégât neuf sur une ligne déjà cochée fait un fait ; recopié, non", async () => {
+  it("② Wily : un dégât neuf sur une ligne déjà cochée fait un fait ; recopié, non", async () => {
     const m = new Set(await mangel());
     expect([m.has(beule), m.has(gleich)]).toEqual([true, false]);
   });
@@ -80,7 +80,7 @@ describe("NETZ G10 · 20261129901400 — Rückgabe mit Mangel", () => {
     expect(await mangel()).toEqual(ERWARTET);
   });
 
-  it("④ témoin : le corps de 901300 ratait le non latin, le dégât neuf Josan, et comptait les vides de ③", async () => {
+  it("④ témoin : le corps de 901300 ratait le non latin, le dégât neuf Wily, et comptait les vides de ③", async () => {
     await db.exec(INV);
     const alt = new Set(await mangel());
     await db.exec(MIG);

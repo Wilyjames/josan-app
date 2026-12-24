@@ -11,15 +11,16 @@ import { clean, namensSchluessel } from "../../../lib/format.js"; import { dayDa
 import { STRATEGIE, planungsDistanz, MATRIX_ART, sperrText } from "../../einsatzsteuerung/logic.js";
 
 export const ART = Object.freeze({ PLANEN: "planen", FUELLEN: "fuellen", ERSATZ: "ersatz", TAUSCH: "tausch", DUPLIZIEREN: "duplizieren", WOCHE_KOPIEREN: "woche_kopieren",
-  ENTFERNUNG: "entfernung", NAECHSTE: "naechste", STRECKEN: "strecken", STRATEGIE: "strategie", WARUM: "warum", WENN: "wenn", RUECKFRAGE: "rueckfrage" });
+  ENTFERNUNG: "entfernung", NAECHSTE: "naechste", STRECKEN: "strecken", STRATEGIE: "strategie", WARUM: "warum", WENN: "wenn", VERGLEICH: "vergleich", MERKEN: "merken", GEMERKT: "gemerkt", IST: "ist", BEWERTBAR: "bewertbar", LEHRE: "lehre", UNTERKUNFT: "unterkunft", RUECKFRAGE: "rueckfrage" });
 export const FRAGE = Object.freeze({
   PERSON: "Welche Person meinst du? Schreib bitte den ganzen Namen.", BAUSTELLE: "Welche Baustelle dieser Woche meinst du?", TAG: "An welchem Tag?", ZWEI_TAGE: "Von welchem Tag auf welchen Tag?",
   ZWEI_PERSONEN: "Welche zwei Personen? Schreib bitte beide Namen.", ANDERE_WOCHE: "Zeig bitte zuerst diese Woche an, dann wiederhole den Satz.", NUR_FOLGEWOCHE: "Kopiert wird immer die angezeigte Woche auf die nächste.",
-  STRATEGIE: "Welche Reihenfolge? Zum Beispiel: Ausgewogen, günstigste, wenigste Änderungen.",
+  STRATEGIE: "Welche Reihenfolge? Zum Beispiel: Ausgewogen, günstigste, kurze Wege, wenigste Änderungen.",
 });
 /** Des exemples, montrés quand rien n'est compris (et par « ? » à côté du champ). */
 export const BEISPIELE = Object.freeze(["Plane Hanau Montag bis Freitag, 22 bis 6, eine SA und zwei SI", "Fülle die offenen Posten am Freitag", "Such einen Ersatz für Adel am Freitag", "Tausche Adel und Stefan am Freitag",
-  "Dupliziere Hanau Dienstag auf Mittwoch", "Kopiere die Woche auf die nächste", "Wie weit ist Adel von Hanau?", "Wer wohnt am nächsten an Hanau?", "Welche Strecken sind nicht berechnet?", "Warum Adel und nicht Stefan?", "Was wäre, wenn Adel ausfällt?", "Zurück auf Ausgewogen"]);
+  "Dupliziere Hanau Dienstag auf Mittwoch", "Kopiere die Woche auf die nächste", "Wie weit ist Adel von Hanau?", "Wer wohnt am nächsten an Hanau?", "Welche Strecken sind nicht berechnet?", "Warum Adel und nicht Stefan?", "Was wäre, wenn Adel ausfällt?", "Bevorzuge kurze Wege", "Zurück auf Ausgewogen",
+  "Vergleiche günstigste mit wenigste Änderungen", "Speichere die Variante", "Zeig die gemerkten Varianten", "Fordere die Ist-Zeiten an", "Was fehlt, damit die Woche bewertbar ist?", "Merke dir für Hanau: Treffpunkt vorher klären", "Welche Lehren gelten für Hanau?", "Prüfe die Unterkunft für Hanau neu"]);
 
 const effektiv = (z) => clean(z && z.abgerechnet) || clean(z && z.gemeldet);
 
@@ -54,7 +55,19 @@ const kwIm = (n) => { const m = /\b(?:kw|woche|kalenderwoche)\s*(\d{1,2})\b/.exe
 export const kwVon = (week) => { const mo = week && week.monday ? isoWeek(dayDate(week.monday, 0)) : null; if (Number.isFinite(mo)) return mo; const m = /(\d{1,2})/.exec(String((week && week.tag) || "")); return m ? Number(m[1]) : null; };
 
 const STRATEGIE_WORT = [[/ausgewogen|standard/, STRATEGIE.AUSGEWOGEN], [/gunstig|guenstig|billig/, STRATEGIE.GUENSTIG], [/wenig\w*\s+(?:wie\s+moglich\s+)?ander|wenigste|stabil/, STRATEGIE.WENIGSTE_AENDERUNGEN],
-  [/gemeldet|freiwillig/, STRATEGIE.FREIWILLIGE], [/erfahren|erfahrung/, STRATEGIE.ERFAHRUNG], [/gleichmassig|gerecht|verteil/, STRATEGIE.LAST_TEILEN]];
+  [/gemeldet|freiwillig/, STRATEGIE.FREIWILLIGE], [/erfahren|erfahrung/, STRATEGIE.ERFAHRUNG], [/gleichmassig|gerecht|verteil/, STRATEGIE.LAST_TEILEN], [/\bkurz\w*\s+(?:anfahrt|weg)|\bnah(?:e|en|er)?\b|\bnahesten\b/, STRATEGIE.KURZE_WEGE]];
+
+/** Le texte d'une leçon : ce qui est entre guillemets, sinon ce qui suit le premier « : ». Rien d'autre n'est deviné. */
+export function lehrText(text) {
+  const s = String(text || ""), q = /[„“"«»]\s*([^„“”"«»]{3,}?)\s*[“”"«»]/.exec(s);
+  return clean(q ? q[1] : s.includes(":") ? s.slice(s.indexOf(":") + 1) : "");
+}
+/** Les deux ordres nommés, dans l'ordre de la phrase ; un seul ou aucun : complété par la paire du concept (« günstigste » contre « wenigste Änderungen »). */
+export function zweiOrdnungen(n) {
+  const l = STRATEGIE_WORT.map(([re, s]) => ({ s, i: n.search(re) })).filter((x) => x.i >= 0).sort((a, b) => a.i - b.i).map((x) => x.s);
+  for (const s of [STRATEGIE.GUENSTIG, STRATEGIE.WENIGSTE_AENDERUNGEN]) if (l.length < 2 && !l.includes(s)) l.push(s);
+  return l.slice(0, 2);
+}
 
 /** La phrase → l'ordre compris, ou `null` (ni ordre ni question d'ici). */
 export function satzLesen(text, { week = null, stammdaten = null } = {}) {
@@ -65,6 +78,14 @@ export function satzLesen(text, { week = null, stammdaten = null } = {}) {
   const eine = () => (P.personen.length === 1 ? null : P.mehrdeutig.length ? frage(FRAGE.PERSON, { auswahl: P.mehrdeutig[0] }) : frage(FRAGE.PERSON));
   const bau = () => (!B ? frage(FRAGE.BAUSTELLE) : B.mehrdeutig ? frage(FRAGE.BAUSTELLE, { auswahl: B.mehrdeutig }) : null);
 
+  // A1 SMART (24.12.2026, V5 §7.4.3 et §7.4.8) — comparer, garder, demander les Ist, ce qui manque.
+  if (/^\s*(?:bitte\s+)?merk\w*\s+dir\b|\blehren?\b|\blektion(?:en)?\b/.test(n)) { const f = bau(); return f || { art: ART.LEHRE, baustelle: B.titel, text: lehrText(text) }; }   // avant tout le reste : la leçon peut parler d'Ersatz ou de Tausch
+  if (/\bvergleich/.test(n)) { if (fremd) return frage(FRAGE.ANDERE_WOCHE); return { art: ART.VERGLEICH, strategien: zweiOrdnungen(n) }; }
+  if (/\b(?:gemerkte|gespeicherte)\w*\s+variante|\bwelche varianten\b/.test(n)) return { art: ART.GEMERKT };
+  if (/\b(?:speicher|merk|behalt|sicher)\w*\b.*\b(?:variante|entwurf|vorschlag)/.test(n)) return { art: ART.MERKEN };
+  if (/\bpruf\w*\b.*\b(?:unterkunft|unterkunfte|bett|betten)\b|\bwer\b.*\bbrauch\w*\b.*\bbett\b/.test(n)) return fremd ? frage(FRAGE.ANDERE_WOCHE) : bau() || { art: ART.UNTERKUNFT, baustelle: B.titel };
+  if (/\bist.?zeit(?:en)?\b/.test(n)) return fremd ? frage(FRAGE.ANDERE_WOCHE) : { art: ART.IST };
+  if (/\bfehlt\b.*\b(?:optimier|bewert)|\bohne stundensatz\b/.test(n)) return fremd ? frage(FRAGE.ANDERE_WOCHE) : { art: ART.BEWERTBAR };
   if (/^\s*(?:bitte\s+)?(?:kopier\w*|ubernimm)\b.*\bwoche|^\s*(?:bitte\s+)?kopier\w*\b.*\bkw\b/.test(n)) {
     const z = [...n.matchAll(/\b(\d{1,2})\b/g)].map((m) => Number(m[1])), hier = kwVon(week);
     if (z.length && z[0] !== hier) return frage(FRAGE.ANDERE_WOCHE);

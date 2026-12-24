@@ -15,7 +15,7 @@ import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js"
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { START_APP, MENUE_ZEILE_APP, REITER_HOTE, reiterHost, ohneReiterEmoji, zeileOhneReiterEmoji, reiterKomplementListe, HAND_APP, ohneHand, AU82_HOTE, au82Host, ohneAu82, zeileOhneAu82 } from "./_komplemente.js";
+import { START_APP, MENUE_ZEILE_APP, KETTEN_APP, REITER_HOTE, reiterHost, ohneReiterEmoji, zeileOhneReiterEmoji, reiterKomplementListe, HAND_APP, ohneHand, AU82_HOTE, au82Host, ohneAu82, zeileOhneAu82 } from "./_komplemente.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
 const BASIS = "dbfa2a166c2";   // prod h88
@@ -141,7 +141,7 @@ describe("⑤ hotfix h93c (AU-8.2) : la 2e liste fermée, six compléments d'App
     if (b === null) return;
     expect(ohneReiterEmoji(vorParcours(p, siebte), p) === b).toBe(false);
     expect(ohneReiterEmoji(vorParcours(p, `${t}// neu\n`), p) === b).toBe(false);
-  });
+  }, 90_000);   // 24.12. : six passages sur tout App.jsx, 34 s sur une machine chargée
   it("contre-épreuves : un complément en double, cinq sur six, un complément réécrit → lève", () => {
     expect(() => ohneAu82(`${t}\n${L[3][0]}\n`, p)).toThrow(/complément inconnu du hotfix h93c/);
     for (const [neu, alt] of L) expect(() => ohneAu82(t.replace(neu, () => alt), p), neu.slice(0, 40)).toThrow(/complément inconnu du hotfix h93c/);
@@ -152,7 +152,7 @@ describe("⑤ hotfix h93c (AU-8.2) : la 2e liste fermée, six compléments d'App
   });
   it("la liste K-R8 d'App.jsx : l'import, les onglets, puis les six compléments AU-8.2, dans cet ordre", () => {
     const l = reiterKomplementListe(p);
-    expect(l).toHaveLength(1 + new Set(REITER_HOTE[p].reiter).size + LESEJOURNAL_APP.length + MA_TELEFON_APP.length + START_APP.length + MENUE_ZEILE_APP.length + 6);   // Z4 23.12 : les compléments du calcul au démarrage
+    expect(l).toHaveLength(1 + new Set(REITER_HOTE[p].reiter).size + LESEJOURNAL_APP.length + MA_TELEFON_APP.length + START_APP.length + MENUE_ZEILE_APP.length + KETTEN_APP.length + 6);   // Z4 23.12 : les compléments du calcul au démarrage
     expect(l.slice(-6)).toEqual(L.map(([neu, alt]) => [neu, alt]));
     expect(reiterKomplementListe("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx").some(([neu]) => /wocheNach/.test(neu))).toBe(false);
   });

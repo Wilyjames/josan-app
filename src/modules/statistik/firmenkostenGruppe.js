@@ -9,13 +9,14 @@
 //  AUS, nom non partagé, fiche sans id : `null`, l'appelant garde le chemin d'aujourd'hui, octet pour octet.
 // ============================================================
 import { lohnStamm } from "../../lib/lohn.js";
-import { lohnGruppeMaIdAn, fichenMitNamen, lohnGruppeResolver } from "../lohn/lohnGruppeMaId.js";
+import { lohnGruppeMaIdAn, fichenMitNamen, lohnGruppeResolver, ausgetreteneNeben } from "../lohn/lohnGruppeMaId.js";
 import { kategorienQuellenJeFiche } from "../lohn/lohnGruppeKategorien.js";
 
 /** Les fiches qui portent le nom de `st.ma`, chacune `{ ma, sd }` (sa vue), ou `null` (AUS, nom non partagé…). */
-export function firmenFichenGleichName(sd, st) {
+export function firmenFichenGleichName(sd, st, antraege = []) {
   if (!st || !st.ma || !st.ma.id || !lohnGruppeMaIdAn()) return null;
-  const ids = fichenMitNamen(sd || {}, st.ma.name);
+  // MA-2 24.12 : auch eine ausgetretene Person, deren Namen eine aktive trägt — mit eigenem genehmigtem Antrag, wie jede Ausgetretene mit eigenem Namen
+  const ids = [...fichenMitNamen(sd || {}, st.ma.name), ...ausgetreteneNeben(sd || {}, st.ma.name).filter((id) => (antraege || []).some((a) => a && a.status === "genehmigt" && String(a.maId || "").trim() === id))];
   if (ids.length < 2) return null;
   const G = lohnGruppeResolver(sd || {}); if (!G) return null;
   const out = [];

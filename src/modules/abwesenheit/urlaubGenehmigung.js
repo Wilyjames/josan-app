@@ -16,6 +16,7 @@
 //  bis dahin sagt ein Warnschild es dem Entscheider, mehr nicht.
 // ============================================================
 import { istUrlaubAnrechenbar, neueUrlaubstage, jahreVonTagen, urlaubRestAnzeige } from "../verwaltung/logic.js";
+import { uebertragNachDezember } from "../verwaltung/urlaubJahresregeln.js"; import { kontoFolgtPerson } from "../verwaltung/urlaubEinheit.js"; import { urlaubMaKonto } from "../verwaltung/urlaubMaAnzeige.js";
 import { urlaubUnbezahlt } from "./regeln.js";
 import { schalterAn } from "../../lib/schalterKarte.js";   // T44 P103 : interrupteur du panneau, AUS par défaut
 
@@ -31,27 +32,37 @@ export function bezahltNichtVomKonto(a) {
  *  `konto` : der Eintrag aus `urlaubKonto[maId]` (`null` = keiner gefunden),
  *  `belegtDurch` : `belegteTageAusFakten(...)` — der Rest wie im Urlaub-Schirm (n°235, effektiv),
  *  `standard` : `urlaubsAnspruchStandard(ma)`, `feiertage` : ISO-Tage im Zeitraum.
+ *  `ma` : die Person (24.12) — Tage in der Einheit des Kontos, und im Januar vor dem Jahreswechsel der Rest des neuen Jahres, wie im Urlaub-Schirm.
  *  Rend { art, tage, folgejahr, vorher, nachher, insMinus, unbekannt, schonGebucht }. */
-export function urlaubGenehmigungVorschau({ antrag, konto, standard = null, feiertage = [], belegtDurch = null, now = new Date() } = {}) {
+export function urlaubGenehmigungVorschau({ antrag, konto, standard = null, feiertage = [], belegtDurch = null, ma = null, now = new Date() } = {}) {
   const a = antrag || {};
   if (a.typ !== "urlaub") return null;
   if (!istUrlaubAnrechenbar(a.art))
     return { art: urlaubUnbezahlt(a) ? "unbezahlt" : "bezahltNichtVomKonto", tage: 0 };
   if (!konto) return { art: "ohneKonto", tage: null };
   const gebucht = konto.gebuchteAntraege || {};
-  const rest = urlaubRestAnzeige(konto, now, standard, belegtDurch);
+  const heute = now instanceof Date ? now : new Date(now);
+  const stand = (k) => { const g = ma ? urlaubMaKonto(k, heute, { standard, belegt: belegtDurch, ma }) : { konto: k, std: standard }; return { ...urlaubRestAnzeige(g.konto, heute, g.std, belegtDurch), jahr: +g.konto.jahr }; };
+  const rest = stand(konto);
   const vorher = rest.unbekannt ? null : rest.wert;
   if (a.id && gebucht[a.id]) return { art: "schonGebucht", tage: 0, vorher, nachher: vorher, unbekannt: rest.unbekannt };
   const ferien = new Set((feiertage || []).map(tag));
-  const liste = neueUrlaubstage(gebucht, a.von, a.bis || a.von).filter((t) => !ferien.has(t));
-  const jahr = +konto.jahr || (now instanceof Date ? now : new Date(now)).getFullYear();
-  const jeJahr = jahreVonTagen(liste);
-  const tage = jeJahr[String(jahr)] || 0;
+  const liste = neueUrlaubstage(gebucht, a.von, a.bis || a.von, ma && kontoFolgtPerson(konto) ? ma : null).filter((t) => !ferien.has(t));
+  const kontoJahr = +konto.jahr || heute.getFullYear(), jahr = (ma && rest.jahr) || kontoJahr;   // `jahr` = das gezeigte ; `kontoJahr` = das gespeicherte, seine Tage mindern den Übertrag
+  const jeJahr = jahreVonTagen(liste), imRest = new Set([kontoJahr, jahr]);
+  const tage = [...imRest].reduce((n, j) => n + (jeJahr[String(j)] || 0), 0);
   const folgejahr = liste.length - tage;
-  const nachher = vorher == null ? null : vorher - tage;
-  const andere = Object.keys(jeJahr).filter((j) => +j !== jahr).sort().join(" und ");   // A3 23.12 : die Zeile nennt das Jahr, dessen Konto die Tage trägt
+  const nachher = vorher == null ? null : jahr === kontoJahr ? vorher - tage : stand(nachBuchung(konto, liste, kontoJahr)).wert;
+  const andere = Object.keys(jeJahr).filter((j) => !imRest.has(+j)).sort().join(" und ");   // A3 23.12 : die Zeile nennt das Jahr, dessen Konto die Tage trägt
   return { art: "anrechenbar", tage, folgejahr, jahr, ...(folgejahr > 0 ? { andereJahre: andere } : {}), vorher, nachher,
     insMinus: nachher != null && nachher < 0, unbekannt: rest.unbekannt };
+}
+
+/** Das Konto, wie `urlaubVerbuchen` es schreiben wird : die Tage des Kontojahres auf `genommen`, die anderen auf ihr Jahr. */
+function nachBuchung(konto, liste, kontoJahr) {
+  const jeJahr = jahreVonTagen(liste), { [String(kontoJahr)]: eigene = 0, ...andere } = jeJahr, genommenJahre = { ...(konto.genommenJahre || {}) };
+  for (const [j, n] of Object.entries(andere)) genommenJahre[j] = (+genommenJahre[j] || 0) + n;
+  return { ...konto, jahr: kontoJahr, genommen: (+konto.genommen || 0) + eigene, genommenJahre, ...uebertragNachDezember(konto, liste, -1, 1) };
 }
 
 /** Eine Zeile für Karte und Rückfrage — Deutsch, ohne Übersetzungsschlüssel im Ternär. */

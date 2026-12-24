@@ -115,7 +115,8 @@ export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null
     const m = (nur ? b.motive.filter((x) => nur.includes(x)) : b.motive)[0] || b.motive[0];
     const v = (b.vorschlaege || [])[0], je = (b.tageJe && b.tageJe[m]) || b.tage;
     const grund = m === "schaden" && b.schaden ? `${b.schaden.art} an ${b.schaden.kennzeichen || "dem Fahrzeug"} offen — ${b.tage.length} Fahrt${b.tage.length === 1 ? "" : "en"} neu ordnen`
-      : m === "tuev" && b.tuevBis && b.tuevBis >= b.von ? `TÜV nur bis ${kurz(b.tuevBis)} — ${je.length} von ${b.tage.length} Fahrtagen danach` : FZ_MOTIVE[m] || m;
+      : m === "tuev" && b.tuevBis && b.tuevBis >= b.von ? `TÜV nur bis ${kurz(b.tuevBis)} — ${je.length} von ${b.tage.length} Fahrtagen danach`
+      : `${FZ_MOTIVE[m] || m}${je.length < b.tage.length ? ` — an ${je.length} von ${b.tage.length} Fahrtagen` : ""}`;   // Z3 24.12 : la ligne dit le même nombre que le titre
     return {
       key: b.schluessel || `${b.name}|${b.von}`,
       tag: kurz(b.von), klein: b.tage.length > 1 ? `${b.tage.length} Tage bis ${kurz(b.tage[b.tage.length - 1].datum)}` : WT[new Date(`${b.von}T12:00:00Z`).getUTCDay()] || "",

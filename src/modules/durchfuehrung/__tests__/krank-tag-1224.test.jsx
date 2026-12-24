@@ -195,3 +195,13 @@ describe("krank gegangen : le reste de la Schicht prévue est payé en Krank (d�
     lohnEntscheidSetzen(KRANK_TAG_SCHALTER, false); expect(konto()).toBeUndefined(); expect(boden()).toBe(360);
   });
 });
+describe("un seul jour Krank (ABNAHME-2, 24.12.)", () => {
+  const ma = { id: "m0", name: NAME, stundensatz: 20, vertragsart: "Vollzeit", vertragStunden: 160 }, sd = { mitarbeiter: [ma], zuschlaege: {} };
+  const eins = { ...krank, id: "k9", von: "2026-11-17", bis: "2026-11-17" };
+  const lauf = (konfig = {}) => { const einsaetze = lohnEinsaetzeAus({ weeks: [woche()] }), kats = kategorienAusDaten({ monat: "2026-11", ma, antraege: [eins], heute: "2026-12-01", einsaetze, sd });
+    const res = berechneLohnMonat({ einsaetze, sd, konfig: { nurBestaetigte: false, ...konfig }, monat: "2026-11", kategorienJeMa: new Map([[NAME, kats]]) }); return { res, typen: lohnAnomalien(lohnZeilenAus({ res, sd }), null, "2026-12-01").map((a) => a.typ) }; };
+  it("sans réponse : l'alerte reste et bloque ; avec « Hat gearbeitet » elle part ; le montant est le même", async () => {
+    await antworte({}); const m = lauf(); expect(m.typen).toContain("abwesend_mit_stunden"); expect(m.res.rows[0].katStunden || 0).toBe(0);
+    await antworte({ tagAntwort: "gearbeitet" }); const n = lauf(); expect(n.typen).not.toContain("abwesend_mit_stunden"); expect(n.res.rows[0].brutto).toBe(m.res.rows[0].brutto); });
+  it("« Ist krank gegangen » sans Ist-Zeit : l'alerte reste", async () => { await antworte({ tagAntwort: "frueher_weg" }); expect(lauf().typen).toContain("abwesend_mit_stunden"); });
+});

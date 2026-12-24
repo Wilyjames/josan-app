@@ -35,7 +35,7 @@ describe("Verwaltung und Leistungsnachweise", () => {
   it("pers-f17 : die Schutzausrüstung einer Person ; ein fremder Name bleibt fremd", () => {
     for (const t of ["Welche PSA hat Max Muster bekommen?", "Hat Max Muster schon Schutzausrüstung bekommen?"]) { const e = frag("verwaltung", t); expect(id(e), t).toBe("pers-f17"); expect(e.antwort.kopf, t).toBe("Max Muster: 2 Ausgaben von Schutzausrüstung, bei 1 fehlt die Unterschrift."); expect(text(e)).not.toContain("Musterfrau"); }
     expect(text(frag("verwaltung", "Welche PSA ist ausgegeben?"))).toContain("Anna Musterfrau: 1 × Helm, 05.11.2026"); expect(frag("verwaltung", "Welche PSA hat Karl Unbekannt bekommen?").antwort.kopf).toContain("Diese Person finde ich nicht");
-    const aus = frag("verwaltung", "Welche PSA hat Max Muster bekommen?", mit("psaAusgaben", () => ({ an: false, liste: [] }))); expect(aus.antwort.gemessen).toBe(false); expect(aus.antwort.grenze).toContain("nicht eingeschaltet"); expect(frag("fuhrpark", "Welche PSA hat Max Muster bekommen?").refus).toBeTruthy();
+    const aus = frag("verwaltung", "Welche PSA hat Max Muster bekommen?", mit("psaAusgaben", () => ({ an: false, liste: [] }))); expect(aus.antwort.gemessen).toBe(false); expect(aus.antwort.kopf).toContain("nicht eingeschaltet"); expect(frag("fuhrpark", "Welche PSA hat Max Muster bekommen?").refus).toBeTruthy();
   });
   it("pers-f17 : wer die Ausgaben auf dem Server nicht lesen darf, hört das Recht, nie « keine »", () => { for (const d of ["lohn", "statistiker", "einsatzleiter", "material"]) { const e = frag(d, "Welche PSA ist ausgegeben?"); expect(e.refus && e.refus.code, d).toBe("kein_recht"); expect(e.antwort, d).toBeNull(); } });
   it("Lieferung und Bestellung : was offen ist, und dass der Tag fehlt", () => { for (const t of ["Welche Lieferung kommt heute?", "Was ist noch bestellt?"]) { const e = frag("verwaltung", t); expect(id(e), t).toBe("pers-f7"); expect(e.antwort.kopf, t).toContain("noch nicht geliefert"); expect(e.antwort.grenze, t).toContain("Den Tag einer Lieferung führt die App nicht."); } });
@@ -66,7 +66,7 @@ describe("Lohn und Kosten", () => {
     const e = frag("statistiker", "Wie hoch sind die Fahrtkosten im November?"); expect(id(e)).toBe("wi-f9"); expect(e.antwort.kopf).toMatch(/^November 2026: 900,00.€ für Kraftstoff\.$/); expect(e.antwort.grenze).toContain("Fahrtkosten als eine Zahl führt die App nicht.");
     const a = frag("statistiker", "Wie hoch sind die Kosten im November?"); expect(a.antwort.kopf).toMatch(/^November 2026: 1\.200,00.€ Kosten\.$/); expect(a.antwort.grenze).toBe("Löhne sind hier nicht dabei.");
   });
-  it("Was hat Josan eingespart : die Bilanz, die sagt, was sie nicht misst", () => { const e = frag("chefin", "Was hat Josan eingespart?"); expect(id(e)).toBe("wi-f7"); expect(e.antwort.grenze).toContain("misst die Bilanz noch nicht"); });
+  it("Was hat Wily eingespart : die Bilanz, die sagt, was sie nicht misst", () => { const e = frag("chefin", "Was hat Wily eingespart?"); expect(id(e)).toBe("wi-f7"); expect(e.antwort.grenze).toContain("misst die Bilanz noch nicht"); });
 });
 
 describe("Rechnungen : ein Wort, eine Zahl", () => {

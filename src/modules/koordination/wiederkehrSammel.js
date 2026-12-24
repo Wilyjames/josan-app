@@ -6,7 +6,7 @@
 //   · sie nennt die Arten und ihre Zahl ; ist sie offen, kommt eine neue Art in dieselbe Aufgabe ;
 //   · eine Art, die nicht mehr da ist, geht hinaus ; ist keine mehr da, schließt sich die Aufgabe selbst ;
 //   · was nicht gelesen ist, gilt nie als weg.
-//  Die Regel selbst (drei Tage in vier Wochen, danach neu zählen) bleibt in faktenVerlauf.js.
+//  Die Regel selbst (zwei Tage in vier Wochen (24.12 ; vorher drei), danach neu zählen) bleibt in faktenVerlauf.js.
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { berlinTag } from "../../lib/dates.js";

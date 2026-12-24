@@ -16,6 +16,15 @@ import { SZENEN, RENDER, KATALOG_1204_SCHALTER_NAME } from "./_katalog-1204-szen
 import { KATALOG_1204_SCHALTER, katalog1204Gebaut, katalogQuelle } from "../katalog.js";
 
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/lib/zwilling/__tests__/fixtures/zwilling-katalog-1204-aus.json"), "utf8"));
+/** Ordre du Chef, 24.12.2026 (683a9f62337 : plus de minimum de 5 cas dans zwillingLernen.js) : ces écrans changent aussi clé AUS, comme dans
+ *  zwilling-lernen-komplett-1204-aus.test.jsx. Leur empreinte est celle du 24.12 ; toutes les autres restent celles de la base. */
+Object.assign(BASIS.szenen, {
+  lernen: { md5: "353de5f0a92d472044cce795f7712894", laenge: 5322 },
+});
+Object.assign(BASIS.render, {
+  lernen_cockpit: { md5: "5c7127bb07851e16de9e873bf8f028eb", laenge: 26883 },
+  lernen_tab: { md5: "08a953e0a07b2348bfb5fa900ea348f0", laenge: 26944 },
+});
 const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 const AUS = [undefined, "aus", "AN", "true", "", "ein"];
 const karte = (w) => (w === undefined ? {} : { [KATALOG_1204_SCHALTER]: w });

@@ -96,7 +96,7 @@ describe("⑨ nourri · écrans MA peints (mutant `return null` = rouge)", () =>
   it("HeuteHeld peint la Schicht du jour, le check-in et les gestes", () => {
     const schicht = { ref: "KW46:1:1:ma-1", dd: "2026-11-10", von: "07:00", bis: "16:00", baustelle: "BS-014 Hafen",
       team: [{ name: "Jonas Beispiel", funktion: "150" }], sakra: "Jonas Beispiel" };
-    const html = renderToStaticMarkup(h(HeuteHeld, { schicht, me: { id: "ma-1", name: "Erika Muster" }, jetzt: new Date("2026-11-10T06:30:00"),
+    const html = renderToStaticMarkup(h(HeuteHeld, { schicht, me: { id: "ma-1", name: "Erika Muster" }, jetzt: new Date("2026-11-10T06:30:00+01:00"),
       onFahrgemeinschaft: () => {}, onChat: () => {} }));
     expect(html).toContain('data-anker="heute.held"');
     expect(html).toContain('data-phase="vor"');

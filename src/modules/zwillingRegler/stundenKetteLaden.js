@@ -132,13 +132,14 @@ export function useStundenKetteDaten(heute, { lesen = null } = {}) {
         const mo = montagVon(heute);
         const vor = new Date(`${mo}T12:00:00Z`); vor.setUTCDate(vor.getUTCDate() - 7);
         const { sGet } = await import("../../lib/storage.js");
-        const [weeks, lnState, soll] = await Promise.all([
+        const [weeks0, lnState, soll, A] = await Promise.all([
           wochenImFenster(vor.toISOString().slice(0, 10), (() => { const n = new Date(`${mo}T12:00:00Z`); n.setUTCDate(n.getUTCDate() + Math.max(28, bedingungVorlauf() + 7)); return n.toISOString().slice(0, 10); })()).catch(() => null),   // correctif 13.12 : + les 4 semaines à venir (conditions)
           sGet("state:ln", null).catch(() => null),
           sollLesen(),
-        ]);
+          import("../abwesenheit/ketteAbwesend1224.js").then(async (m) => { const g = await m.abwesendeLesen(sGet); return (w) => m.wochenMitAbwesenden(w, g); }).catch(() => (w) => w),   // 24.12 : krank = pas « bestätigt »
+        ]), weeks = A(weeks0);
         r = { weeks, lnState, soll: soll && !soll.fehler ? soll : null, stand: new Date().toISOString() };
-        if (wahrheitAn()) Object.assign(r, await wahrLesen(mo, heute));   // HF1 (fix:stundenkette_wahrheit_1213) : les magasins du constat et le plan à venir, lus explicitement
+        if (wahrheitAn()) { Object.assign(r, await wahrLesen(mo, heute)); r.zukunft = A(r.zukunft); }   // HF1 (fix:stundenkette_wahrheit_1213) : les magasins du constat et le plan à venir, lus explicitement
         r.weeks = await wochenWieLnSchirm(r.weeks, r.lnState);   // JUMEAU-3 24.12 (fix:kette_ln_schirm_1223, AUS : les semaines lues) : le maillon 5 dit ce que dit l'écran LN, comme le Leitstand
         if (lesungVollstaendigAn()) { const v = ohneHalbeNachweise(await lesungFertig(wahrheitAn() ? { ...r, wahr: { durch: r.durch, ist: r.ist, anwesen: r.anwesen } } : r, { heute })); if (v.wochenGefallen && v.wochenGefallen.some((x) => x === mo || x === vor.toISOString().slice(0, 10))) v.weeks = null; if (v.wahr) { Object.assign(v, v.wahr); delete v.wahr; } delete v.gefallen; r = v; }
       }

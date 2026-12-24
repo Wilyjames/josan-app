@@ -49,7 +49,7 @@ export function chatAufgabenBefund(post, { meine, heute }) {
 /** Josan (Assistent) : ce qu'il a préparé et qui attend le « Ja ». */
 export function assistentBefund(wartend, alle) {
   if (!Array.isArray(wartend)) return null;
-  const z = wartend.map((v, i) => ({ key: `${t(v.dauerauftragId) || i}|${t(v.faelligAm)}`, tag: tag(v.faelligAm), klein: "vorbereitet", wer: t(v.satz) || "Vorbereitung", was: "", grund: "Wartet auf dein Ja", warum: ["Josan hat es vorbereitet; ausgeführt wird erst nach deinem Ja."], ton: "orange" }));
+  const z = wartend.map((v, i) => ({ key: `${t(v.dauerauftragId) || i}|${t(v.faelligAm)}`, tag: tag(v.faelligAm), klein: "vorbereitet", wer: t(v.satz) || "Vorbereitung", was: "", grund: "Wartet auf dein Ja", warum: ["Wily hat es vorbereitet; ausgeführt wird erst nach deinem Ja."], ton: "orange" }));
   return { ...bau(z, { titel: n1(z.length, "Vorbereitung wartet auf dein Ja", "Vorbereitungen warten auf dein Ja"), ruhig: "Nichts wartet auf dein Ja", zahl: "warten auf dein Ja" }),
     zahlen: [{ n: z.length, text: "warten auf dein Ja", ton: z.length ? "orange" : "ok" }, { n: l(alle).length - z.length, text: "schon beantwortet", ton: "ok" }] };
 }

@@ -19,3 +19,19 @@ describe("Material", () => {
   it("packen : das Material aus dem Plan ; ein Zeitraum ohne Plan ist keine Null", () => { expect(frag("material", "was muss ich heute packen", mitMaterial(welt())).antwort.kopf).toContain("1 Position ist geplant"); expect(frag("material", "Was brauchen wir im Februar?").antwort.kopf).toContain("noch keinen Wochenplan"); });
   it("nicht gelesen ist nie nichts", () => { for (const t of ["wo sind die funkgeräte", "Was kommt heute zurück?", "Welche Baustelle hat am meisten Material?", "Welches Material ist seit Wochen draußen?"]) expect(frag("material", t, mit("material", null)).antwort.gemessen, t).toBe(false); });
 });
+// MA-2, 24.12 : ein Auftrag, der noch nicht im Wochenplan steht (Rest aus S1-FRAGEN). Erfundene Projekte.
+describe("Material für Aufträge ohne Plan", () => {
+  const F = "Welches Material brauchen Aufträge, die noch nicht im Plan stehen?";
+  const W2 = (f) => { const w = structuredClone(welt().fragen.projekteListe.wert); f(w.projekte); return mit("projekteListe", w); };
+  jede("chefin", [[F, "mat-f16", "2 Projekte stehen noch nicht im Wochenplan. Material ist bei keinem eingetragen"], ["Was brauchen wir für Aufträge ohne Plan?", "mat-f16", "2 Projekte"], ["Welche Projekte sind noch nicht im Wochenplan?", "mat-f16", "2 Projekte"]]);
+  jede("material", [[F, "mat-f16", "kein_recht"]]);   // im Projekt stehen Preise : das Recht bleibt, wie es ist, und Josan sagt, wer es sieht
+  it("zwei Aufträge brauchen zusammen mehr, als im Lager liegt ; ein unbekannter Artikel wird genannt", () => {
+    const e = frag("chefin", F, W2((P) => { P[1].sollMaterial = [{ name: "Warnbake", menge: 10 }]; P[2].sollMaterial = [{ name: "warnbake", menge: 9 }, { name: "Muster-Kabel", menge: 2 }]; })), t = text(e);
+    expect(e.antwort.kopf).toContain("Dafür fehlen 2 Artikel"); expect(t).toContain("Beispiel-Projekt, ab 04.01.2027: 10 Stück Warnbake, im Lager 14 Stück, zusammen gebraucht 19 Stück"); expect(t).toContain("2 Stück Muster-Kabel, steht nicht im Bestand");
+  });
+  it("genug da ; ein beendetes Projekt und eines mit Schicht im Plan zählen nicht", () => {
+    const e = frag("chefin", F, W2((P) => { P[1].sollMaterial = [{ name: "Warnbake", menge: 10 }]; P[2].zeitraum = { von: "2026-11-01", bis: "2026-11-02" }; })), t = text(e);
+    expect(e.antwort.kopf).toBe("1 Projekt steht noch nicht im Wochenplan. Das eingetragene Material ist im Lager."); expect(t).not.toContain("Klein-Projekt"); expect(t).not.toContain("Muster-Projekt");
+  });
+  it("nicht gelesen ist nie nichts", () => { for (const q of ["projekteListe", "material"]) expect(frag("chefin", F, mit(q, null)).antwort.gemessen, q).toBe(false); });
+});
