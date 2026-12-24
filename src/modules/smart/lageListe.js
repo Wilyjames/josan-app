@@ -33,7 +33,7 @@ const s = (x) => String(x ?? "").trim();
  */
 export function lageListe({ drole, jetzt = Date.now(), speicher, dazu = {}, stand = zustandStand() }) {
   const l = wasLiegtBei({ profil: drole, teile: teileAusApp(drole, { jetzt, dazu, stand, speicher }), jetzt });
-  return { ...l, gelesen: l.zahlen.offen !== null };
+  return { ...l, profil: drole, gelesen: l.zahlen.offen !== null };
 }
 
 /** Un Leistungsnachweis s'ouvre dans l'onglet de sa règle (« Fehlend » pour « LN fehlt »), sur la semaine de la chose quand l'app la tient ; null = la porte ordinaire. */

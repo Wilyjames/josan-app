@@ -23,6 +23,8 @@ button.pt-z:hover{background:var(--akzent-weich)}
 .pt-n{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl)}
 .pt-rot{--pt-ton:var(--st-gefahr)}.pt-gelb{--pt-ton:var(--st-warn)}.pt-info{--pt-ton:var(--st-info)}.pt-ok{--pt-ton:var(--st-ok)}
 .pt-erste{border-radius:var(--r-s);background:var(--akzent-weich)}
+.pt-josan{display:block;margin:0 var(--sp-3) var(--sp-2);min-height:var(--tap);max-inline-size:calc(100% - 2 * var(--sp-3));padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tinte);text-align:start;overflow-wrap:anywhere;cursor:pointer}
+.pt-josan:hover{background:var(--akzent-weich)}
 .pt-knoepfe{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
 .pt-knoepfe button{min-height:var(--tap);max-inline-size:100%;padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche);font:inherit;font-size:var(--fs-sm);color:var(--tinte);text-align:start;cursor:pointer;overflow-wrap:anywhere}
 .pt summary{display:flex;align-items:center;min-height:var(--tap);font-size:var(--fs-sm);color:var(--tx-muted);cursor:pointer}

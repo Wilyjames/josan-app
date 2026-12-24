@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-12-24 13:10.
+Compile le 2026-12-24 15:14.
 
 ## Le compte
 
@@ -446,7 +446,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 291 | LA FENÊTRE 1 GÈRE TOUT ET EXÉCUTE TOUT, ET ELLE LANCE LES AGENTS | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 292 | LES TROIS POINTS SE CORRIGENT, ET LA FENÊTRE 1 FAIT CE QU'IL FAUT | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 293 | LE BAUSTELLENKASTEN PORTE LE MAXIMUM, LE SCHICHT-DETAIL NE GARDE QUE | code | — | 17 | — |
-| 294 | LES PASTILLES DU MENU COMPTENT LES CAS, ET LE TIRET GRIS PERMANENT | code | — | 10 | — |
+| 294 | LES PASTILLES DU MENU COMPTENT LES CAS, ET LE TIRET GRIS PERMANENT | code | — | 11 | — |
 | 295 | LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 296 | LES NEUF MISSIONS ÉCRITES ET JAMAIS LANCÉES SE LANCENT, ET LA CARTE | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 297 | TOUT SE FAIT EN PARALLÈLE, PAR DES AGENTS SONNET 5.5 OU OPUS 5. Les | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
