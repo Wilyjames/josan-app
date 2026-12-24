@@ -241,6 +241,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "f84f4939012c55e9c3ed1794708c30395828930c",   // C2-JAHRESWECHSEL : réunion avec h97 (56af5fec3a1), sans doublon
   "aa1b1717d884df369e5dc908e29fa850dfafb97f",   // Réunion Mitarbeiter (seul) : MA-TELEFON @ fbaae7af9ef
   "eb76f1b04d974a2a2cc7d90dba11c6dddfd99d31",   // Réunion : zwilling-neu-steuerung @ 628dd6434ee (App.jsx portait déjà ses deux lignes)
+  "6691e3435016df152641e335680fba9d12cd9b8a",   // Réunion avec c2/h104-1224, relue : git show --cc ne montre aucune ligne écrite à la main dans App.jsx, chaque ligne vient d'un des deux parents
   "7848fa796e7cc6026fc88864c35af397350f0c1f",   // Réunion Z2 : tête commune, Zwilling-Steuerung lot 3 ; ses trois ajouts dans App.jsx nommés mot pour mot (zwill
   "86660b5a6fbc96bc490dc6861bbfa639a8bb8381",   // Réunion : smart-josan-lage @ b4229ef3425, lignes d'import unies avec la Steuerung
   "4baeb4c39395e510f38bc08f3487e1d172f079c7",   // Fusion de h94 dans C2-LUECKEN-A P2 (concept:v2_parcours_1222) : listes fermées des deux lots composées
