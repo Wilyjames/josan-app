@@ -189,7 +189,7 @@ export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, d
   const funktion = clean(zelle.funktion);
   const zweitfunktion = clean(zelle.zweitfunktion);
 
-  const schonWo = schonEingeplantAmTag(week, { block: bi, pi, tag: t.tag }, ma.name);
+  const schonWo = schonEingeplantAmTag(week, { block: bi, pi, tag: t.tag }, ma.name, ma.id);
   if (schonWo) return nein(PLAN_REFUS.doppelt, { wo: schonWo });
 
   //  LA PORTE DE QUALIFICATION, par la décision même du plan à la main
