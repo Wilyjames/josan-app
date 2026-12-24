@@ -14,7 +14,7 @@ import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.js
 import { zahl } from "./auftraege.js";
 import { flaecheVon, hoeheSetzen, obenDanach } from "./rollen.js";
 import { lageVon, passtZu, SUCHE_AB } from "./lage.js";
-import { blattAuf } from "../kern/blattWeg.js"; import { zahlenVon } from "../kern/bestand.js";
+import { blattAuf } from "../kern/blattWeg.js"; import { zahlenVon } from "../kern/bestand.js"; import { zeilenFaelle } from "../../../components/zeilenWorte.js";
 import { gemerkt, merken, vergessen, zurKarte } from "./rueckkehr.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { tonVon } from "../kern/ton.js";
@@ -128,7 +128,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
       {lohn && lohn.eigen ? <ZnAbschnitt data-anker="zn.lohn" titel={tt("Lohn")}>{lohnInhalt}</ZnAbschnitt> : null}
       {lohnMonat ? <lohnMonat.Karte z={lohnMonat.z} onOeffnen={() => hinein("lohn", "monat", null)} /> : null}
       {vorne ? <>{vorne}{unklar && unklar.zeilen.length ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}</> : <div className="zn-abschnitt zn-tafel" data-anker="zn.jetzt">
-        <header className="zn-tafel-kopf"><ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>{bestand && (bestand.offen || bestand.weitere) ? <p className="zn-tafel-zahl">{bestand.offen ? <span><b>{bestand.offen}</b> {tt("offen")}</span> : null}{bestand.weitere ? <span><b>{bestand.weitere}</b> {tt(bestand.weitere === 1 ? "weiterer Punkt" : "weitere Punkte")}</span> : null}{bestand.rot ? <span data-ton="rot"><b>{bestand.rot}</b> {tt("dringend")}</span> : null}</p> : !bestand && eintraege.length ? <p className="zn-tafel-zahl" role="status">{tt("wird gelesen …")}</p> : null}</header>
+        <header className="zn-tafel-kopf"><ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>{bestand && (bestand.offen || bestand.weitere) ? <p className="zn-tafel-zahl">{bestand.offen ? <span>{bestand.faelle ? zeilenFaelle(bestand.offen, bestand.faelle).split(/(\d+)/).map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x)) : <><b>{bestand.offen}</b> {tt("offen")}</>}</span> : null}{bestand.weitere ? <span><b>{bestand.weitere}</b> {tt(bestand.weitere === 1 ? "weiterer Punkt" : "weitere Punkte")}</span> : null}{bestand.rot ? <span data-ton="rot"><b>{bestand.rot}</b> {tt("dringend")}</span> : null}</p> : !bestand && eintraege.length ? <p className="zn-tafel-zahl" role="status">{tt("wird gelesen …")}</p> : null}</header>
         <div ref={rolle} className="zn-rolle" role="region" tabIndex={0} aria-label={tt("Was jetzt bei dir liegt")}>
         {unklar && (unklar.zeilen.length || hier(meldung, "unklar")) ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}
         {!unklar && hier(meldung, "unklar") ? <Antwort meldung={meldung} /> : null}

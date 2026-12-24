@@ -34,7 +34,7 @@ export function krankHeld(liste, meId, name, zeit, nachtLaeuft = false) {
   if (nachtLaeuft) return (
     <section className="mx-card" data-anker="heute.krank" data-stand={k.bestaetigt ? "bestaetigt" : "wartet"} data-nacht="">
       <div className="mx-sec-h"><h3>{tt("Krank gemeldet")}</h3></div>
-      <p>{tt("Das gilt nach deiner laufenden Schicht. Vergiss den Feierabend nicht.")} {k.bestaetigt ? tt("Die Einsatzleitung hat bestätigt.") : tt("Die Einsatzleitung bestätigt noch und plant um.")}</p>
+      <p className="mx-lage-leer">{tt("Das gilt nach deiner laufenden Schicht. Vergiss den Feierabend nicht.")} {k.bestaetigt ? tt("Die Einsatzleitung hat bestätigt.") : tt("Die Einsatzleitung bestätigt noch und plant um.")}</p>
     </section>);
   return (
     <section className="mx-hero" data-anker="heute.krank" data-stand={k.bestaetigt ? "bestaetigt" : "wartet"}>

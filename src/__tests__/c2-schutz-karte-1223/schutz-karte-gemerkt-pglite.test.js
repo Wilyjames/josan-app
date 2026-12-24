@@ -62,7 +62,7 @@ describe('20261223652000 : gemerkt, aber dieselbe Antwort', () => {
     await W.query("insert into public.tagesbericht_ablaeufe (id, name, schritte) values ('probe_lang', 'Langer Ablauf', $1)", [J(Array.from({ length: 9 }, (_, k) => ({ nr: k + 1, funktion_id: 'probe_f0', titel: 'Material packen' })))])
     expect(Object.keys((await lesen('public')).schutz)).not.toContain('probe_lang#9')
     await schalter('concept:jumeau_ablaeufe_1216', 'an'); await W.exec('select public.jumeau_nr_filter_setzen(true)'); expect((await src()).split(W9).join('[1-8]')).toBe(eng); expect(Object.keys((await lesen('public')).schutz)).toContain('probe_lang#9')
-    const weit = await src(); await W.exec(I); expect(await src()).toContain(W9); expect(await src()).not.toContain('20261223652000'); expect(Object.keys((await lesen('public')).schutz)).toContain('probe_lang#9'); await W.exec(M); expect(await src()).toBe(weit)
+    const weit = await src(); await W.exec(I); expect(await src()).toContain(W9); expect(await src()).not.toContain('20261223652000'); expect(Object.keys((await lesen('public')).schutz)).toContain('probe_lang#9'); await W.exec(M); await W.exec(P149); expect(await src()).toBe(weit)
     await W.exec('select public.jumeau_nr_filter_setzen(false)'); expect(await src()).toBe(eng); expect(Object.keys((await lesen('public')).schutz)).not.toContain('probe_lang#9')
   })
   it('die Rechte bleiben : andere Profile werden weiter abgewiesen ; der Merker ist von aussen zu', async () => {

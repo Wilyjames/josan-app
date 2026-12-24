@@ -105,7 +105,7 @@ function AnfragenListe({ weeks = [], unterkuenfte = [], mitarbeiter = [], bauste
           {n > gezeigt.length ? `${tt("Alle")} ${zahlDe(n)} ${tt("im Bedarf öffnen")} →` : `${tt("Im Bedarf bearbeiten")} →`}</button></div>}
         </>)}
     </section>);
-  return jePerson ? <GanzUnten anker="unterkunft.je-person" titel="Eingeplant, noch ohne Unterkunft" satz={`${zahlDe(personen)} ${tt(personen === 1 ? "Person" : "Personen")}, die erste Nacht zuerst`}>{liste1223}</GanzUnten> : liste1223;
+  return jePerson ? <GanzUnten anker="unterkunft.je-person" titel="Eingeplant, noch ohne Unterkunft" satz={`${zahlDe(personen)} ${tt(personen === 1 ? "Person" : "Personen")}, die erste Nacht zuerst`} zahl={1} zuerst={`${zahlDe(personen)} ${tt(personen === 1 ? "Person ist" : "Personen sind")} eingeplant und noch ohne Unterkunft`}>{liste1223}</GanzUnten> : liste1223;
 }
 
 const personenKurz = (e) => { const n = new Set(e.map((p) => p.id || p.name)).size; return `${zahlDe(n)} ${tt(n === 1 ? "Person" : "Personen")}`; }; function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweisen, laeuft }) {
@@ -267,7 +267,7 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
         <span>{zahlDe(S.baustellen)} {tt("Baustellen")}</span>
       </div>
       <BedarfLegende />
-      {gruppen.map((g) => {
+      <div className="stk uk-boxliste">{gruppen.map((g) => {
         if (!g.label) return <PersonenTabelle key="liste" eintraege={g.eintraege} darf={darf} gewaehlt={gewaehlt} umschalten={umschalten} />;
         const b = gruppe === "baustelle" ? lage.baustellen.find((x) => x.baustelle === g.schluessel) : null;
         return (
@@ -286,7 +286,7 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
                 gewaehlt={gewaehlt} darf={darf} zuweisen={zuweisen} laeuft={laeuft} />}
             </div>
           </ModulGruppe>);
-      })}
+      })}</div>
       <Adressbuch unterkuenfte={unterkuenfte} onHaus={onHaus} onNeu={onNeu} onAdressen={onAdressen} />
       <Schnittstellen speicher={speicher} />
     </div>);

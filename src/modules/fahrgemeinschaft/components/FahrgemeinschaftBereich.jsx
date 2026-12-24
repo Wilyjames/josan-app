@@ -344,7 +344,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           <div className="hint">{tt("Fahrer, Mitfahrer, Fahrzeug, Plätze, Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten und leere Autos.")}</div>
           {/* Audit 10.11.2026 (tank-fuhrpark M3) : la FG confirmée aux Vorschlägen EST une Fahrt du jour. Elle se lit ici ;
               elle se change là où elle a été décidée (Vorschläge › Entschieden an diesem Tag). */}
-          {fgFahrten.map((f) => (
+          <div className="lange-liste">{fgFahrten.map((f) => (
             <div key={f.id} className="uk-karte" data-fg-fahrt={f.fgId}>
               <div className="uk-kopf"><b className="uk-name">🚗 {f.baustelle}</b>
                 <span className="wchip slate">🕓 {f.abfahrtZeit || "—"}</span>
@@ -526,7 +526,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                       onClick={() => einmal("speichern:" + f.id, () => fahrtSpeichern(f))}>{tt("Speichern")}</button>
                   </div><ImpaktVorschau geste="fahrt_aendern" daten={{ fahrt: f, neu: bearbeiten }} />
                 </div>}
-            </div>))}
+            </div>))}</div>
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
           {!fahrten.length && <LeerOderFehlerSchalter quelle={FAHRG_KEY}><div className="empty fg-empty">
             <span className="empty-ic" aria-hidden="true">🚗</span>

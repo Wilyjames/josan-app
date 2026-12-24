@@ -11,7 +11,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { dayDate } from "../../../lib/dates.js";
 import { RISIKO_WORT, schichtBeginn } from "./bestaetigungRisiko.js";
-import { ZVH_CSS } from "./stil.js";
+import { ZVH_CSS } from "./stil.js"; import { ImBlock, Woher } from "../../gemeinsam/ImBlock.jsx";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 
@@ -54,14 +54,16 @@ export default function BestaetigungRisikoPanel({ bild, week }) {
   const personen = wahl === "hoch" || wahl === "mittel" ? bild.sortiert.filter((z) => bild.risikoVon(z).stufe === wahl) : [];
   const zahl = (k, menge, ton, wort) => (
     <li className="zvh-zahl" data-ton={menge ? ton : "ok"}><button type="button" className="zvh-k" data-anker={`zwilling.vor-montag-${k}`} aria-label={`${menge} ${tt(wort)}`} aria-pressed={wahl === k} disabled={!menge} title={!menge ? tt("Hier ist nichts zu zeigen.") : undefined} onClick={() => setWahl(wahl === k ? "" : k)}><b>{menge}</b></button><span>{tt(wort)}</span></li>);
-  return (
+  const titel = n ? `${n} ${tt(n === 1 ? "Schicht hält voraussichtlich nicht" : "Schichten halten voraussichtlich nicht")}` : tt("Keine Schicht mit erkennbarem Risiko");
+  const wie = `${tt("Gereiht nach Absage, abgelaufener Frist, Beginn in weniger als 3 Tagen und der Antwortgewohnheit der letzten 8 Wochen.")}${bild.vorbei ? ` ${bild.vorbei} ${tt(bild.vorbei === 1 ? "Schicht ist schon vorbei oder läuft und zählt hier nicht." : "Schichten sind schon vorbei oder laufen und zählen hier nicht.")}` : ""}`;
+  const tafel = (imBlock) => (
     <section className="zvh no-print" data-anker="zwilling.vor-montag" aria-label={tt("Zwilling · Vor Montag")}>
       <style>{ZVH_CSS}</style>
       <div className="zvh-kopf">
         <div className="zvh-kopf-t">
           <span className="zvh-ueber">{tt("Zwilling · Vor Montag")}</span>
-          <h3 className="zvh-titel">{n ? `${n} ${tt(n === 1 ? "Schicht hält voraussichtlich nicht" : "Schichten halten voraussichtlich nicht")}` : tt("Keine Schicht mit erkennbarem Risiko")}</h3>
-          <p className="zvh-sub">{tt("Gereiht nach Absage, abgelaufener Frist, Beginn in weniger als 3 Tagen und der Antwortgewohnheit der letzten 8 Wochen.")}{bild.vorbei ? ` ${bild.vorbei} ${tt(bild.vorbei === 1 ? "Schicht ist schon vorbei oder läuft und zählt hier nicht." : "Schichten sind schon vorbei oder laufen und zählen hier nicht.")}` : ""}</p>
+          <h3 className="zvh-titel">{titel}</h3>
+          {imBlock ? null : <p className="zvh-sub">{wie}</p>}
         </div>
       </div>
       {n || bild.zahl.hoch || bild.zahl.mittel ? (
@@ -89,4 +91,5 @@ export default function BestaetigungRisikoPanel({ bild, week }) {
       {!personen.length && liste.length > MAX ? <button type="button" className="zvh-k zvh-mehr" onClick={() => setAlle(!alle)}>{tt(alle ? "Weniger zeigen" : "Alle zeigen")}{alle ? "" : ` (${liste.length})`}</button> : null}
     </section>
   );
+  return <ImBlock ueberall id="zwilling.vor-montag" meta={{ art: n ? "befund" : "gut", titel: "Vor Montag", satz: titel, zahl: n }} sonst={tafel(false)}>{tafel(true)}<Woher text={wie} /></ImBlock>;   // seite:ein_block_1224
 }

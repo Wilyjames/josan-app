@@ -247,4 +247,10 @@ ${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCH
 @media(min-width:768px){.stk .sec-b>.st-period~details{margin-block:var(--sp-2)}
 .stk .sec-h>.sec-act:has(>.st-sortl){padding-left:14px}
 .co-finanzen .kpi>.kl{hyphens:auto;overflow-wrap:break-word}}
+/* CSS-TELEFON 24.12.2026 — un graphique de vingt-six semaines ne se tasse plus dans 300 px (montants superposés, dates coupées) : il garde sa largeur et glisse sous le doigt */
+@media screen and (max-width:40rem){.chartbox>.stackbars{overflow-x:auto;padding-bottom:var(--sp-2);scrollbar-width:thin}
+ .chartbox>.stackbars>.sb-col{flex:1 0 4.75rem}
+ .chartbox:has(>svg){overflow-x:auto;scrollbar-width:thin}
+ .chartbox>svg{min-width:36rem}
+ .chartbox>svg~.chart-legend{position:sticky;left:0;max-width:100%}}
 `;

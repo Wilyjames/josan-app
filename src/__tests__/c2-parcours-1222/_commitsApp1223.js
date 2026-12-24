@@ -33,6 +33,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "0088a27aaafbd26d71124a43422986cae9ec566b",   // A4 : Material, les positions en fiches (ressourcen:platz_1223, AUS)
   "f70e26ae636a3bd65f23316cbdf8cbc680bcfe78",   // A4 : Material, les Baustellen de la semaine en lignes (ressourcen:platz_1223, AUS), permis par COORD4
   "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase (S5) ; dans App.jsx, un seul mot de plus : `plan` donné à la Lage si le profil a le Wochenplan
+  "5292b0e080e83c32003ef23fdb3a2f80e2a31099",   // MA-3 24.12 : la copie du plan sur l'écran de démarrage (lignes 377 et 3039)
   "7fac14380cccaf5ba309a8b0b8ee33d4587e16c1",   // MA-3 sur h98 : la tuile du Cockpit suit sa propre source ; gardes nommés
   "785efcfa2c1fc75f9aef2011f3afd5fcb2a9647d",   // MA-3 : les fenêtres de Material, Tanken, Fuhrpark, Fahrgemeinschaft, Datencenter et Disposition ne disent plus 
   "dfe3867a03b45cdcaf53fa6672a44f870f719742",   // MA-3 : Fahrgemeinschaft, Material et Datencenter ne disent plus 0 quand la source n'est pas lue
@@ -173,6 +174,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "b47861db81bf94a3c75622dd49043c4fb207323d",   // « 12/15 Leute bestätigt » : une Absage n'est plus une confirmation
   "faf9da5eec4b490da9b5c135fff7b384c4adbe31",   // A4 : le personnel non lu ne fait plus dire « nicht mehr vorhanden » ni « Lohn ≈ 0,00 € » (A4_UNGELESEN_APP)
   "9a7b94fea97111f03e13ba87b6dd04b7bdeb3bc1",   // A4 : la même question par namenUngelesen()
+  "7470902aebdccde0dc30afe44a1a3841d72226ed",   // A4 : la même ligne, posée une ligne plus haut (A4_UNGELESEN_APP)
+  "403ae731b13be4aa6981c2bee59a57900fd4062f",   // A4 : la coque dit quelle semaine est ouverte (A4_UNGELESEN_APP)
   "5f627300ac61358daa5b42df13bb4ce4171b3935",   // S5 (24.12) : der Lohn-Monat öffnet auf dem Monat der Zeile (lohnMonatWunsch), ein Import und ein Wert
   "02a71f1b84dce30f77591347fa06874a9a714dff",   // A4 : pas de photo de la semaine quand une lecture est tombée (A4_UNGELESEN_APP)
   "f96cd45d3a7652663dec08e3dc71948a00d2d40f",   // A4 : la garde « lecture tombée » de la photo, dans son attente de 10 s (A4_UNGELESEN_APP)
@@ -181,10 +184,23 @@ export const COMMITS_APP_1223 = Object.freeze([
   "403ae731b13be4aa6981c2bee59a57900fd4062f",   // A4 : la coque dit quelle semaine est ouverte (A4_UNGELESEN_APP)
   "fa461b811df22290921656f050fd07a405f70c4c",   // A4 : la photo de la semaine attend une file entière et immobile (A4_UNGELESEN_APP)
   "a520d0be899158cd3d379d21318e38a1d31b6b3e",   // Krank heute : plus de « Ich komme? » pour ce jour, plus la Schicht dans « Weitere Schichten »
+  // A1, bloc unique du bas (24.12., seite:ein_block_1224, AUS)
+  "625b3d60d53c0f145958fed6f2e2500422e1360c",   // un seul bloc au bas de chaque page
+  "8d76760de7079bb057aa5c740f4aac1a7c982eb0",   // ses lignes d'App.jsx, chacune unique pour la liste fermée,
+  "604eee9a89706f45cb9a64b5b54fb52d512d107b", // A6 : Stundenlöhne au téléphone, une carte par personne
+  "92c7d10ab5ed05f37c7e28cf09ea8041ad717b92",   // S5 (24.12) : les heures de la ligne du mois passées à Koordination et gfcockpit
+  "7016a476a5f5a01397784a33d99778ce867fcf4b",   // A6 (24.12) : Lohn-Monat au téléphone, une carte par personne ; seulement des classes et des noms de colonnes, aucun montant
+  "baafecc390132f283967b68b307e2cc7ef535497",   // Z0 (24.12) : Wochenplan, le filtre se pose sur la réponse de la porte
+  "37f4f65f55be6194d85ec31369a631f5a64fe8dd",   // Z0 (24.12) : « pas de réponse » sur les Pflichtnachweise n'est plus un conflit ; Plansperre je Funktion
+  "2a87aac4644e70ab8dc296eb08bcb82baf937f4b",   // MA (24.12) : ne touche que MaHeute.jsx (plan pas lu), ses lignes sont nommées dans _ma1-1223-zeilen.js ; App.jsx y porte une écriture du milieu
+  "4e27cdbde20f32d3359367b30e8850eb3702b3b7",   // ABNAHME-2 (24.12) : Mitarbeiter sans Akte, ma:start_ohne_akte_1224 (éteinte)
+  "636ce56336f27574e66a04f78debe5cc1bfa969e",   // M2 (24.12) : une pièce médicale pas lisible n'est pas une pièce qui manque ; première écriture de medizinStand(), la finale est dans la liste fermée des onglets
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
+// Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
   "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Réunion c4/h98-naechste-1224 (435d4fb582e) ; relu : les gestes des deux côtés, aucune ligne écrite à la main
+  "88a938327601268e1fafb9e41a0156b4e2e93495",   // A4 24.12 : la correction de la production dans la tête ; un import en double retiré (nichtAllesGeladen était déjà là)
   "c599bba9a8943055de979e85e8b15154abe53cce",   // Suite : 03dd8c42dbb (A4) ; les imports des deux côtés, sans doublon
   "6631d3e9db0c6415fc0c1aa6629616e5fd1838a2",   // Suite : 0ac70b9420f (A4), déjà dedans ; notre ligne d'import gardée
   "0a2bcbf77adfb43c2294a09fa7ca107133d79485",   // COORD4, suite (90ed6f06a2f) ; App.jsx relu : ouvrir une page n'écrit plus rien pendant une panne
@@ -193,6 +209,8 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "ccf7fc098e256225b6f96cfe13f89114a673d74f",   // Réunion K11 (f242da73f32), App.jsx relu : lageDaten une fois par dessin, absage et lageGeh de la tête gardés ; rien d'autre
   "87910406c7c7305faeecf8aa172b92c97fbb091f",   // Réunion c4/h98-essai-1224 (b57a84fab94) ; App.jsx relu : l'union des deux côtés (Kosten : nos Ausfälle et « nicht gelesen » d'A4 ; la carte de la Baustelle en bas du Kasten)
   "4034e5230009ec57b7edee1119542988267c0df0",   // MA-3 lot 8 : dans la fusion, chaque nombre du Dashboard lié à ses propres lectures (QUELLE, q) ; App.jsx seul
+  "db2ce567bfe65ac48f4ba4ede6c99a2440a9277b",   // h100 : c4/oeffnen-schreibt-prod-1224 @ 03dd8c42dbb, App.jsx ligne 35 (un import de plus)
+  "6631d3e9db0c6415fc0c1aa6629616e5fd1838a2",   // Suite : 0ac70b9420f d'A4, App.jsx ligne 35
   "60ea5136dd5e9eee9c854d3e7cbd5320a50e929c",   // Réunion : c4/h98-suite-1224 @ ff9c5fb8196 dans les lots MA-3 ; App.jsx ligne 35, les deux imports
   "b1f31215172e2493703bf2484c53573028781d4c",   // Réunion : app-ma @ 84a467b1b72 (MA-TELEFON lot 4)
   "5a307a898c13de469f5b1e2598ed6958de76373c",   // Réunion : a1-wochenplan @ fd2d9af97e0 (lot 5)

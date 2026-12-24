@@ -155,8 +155,8 @@ export function zusatzVon(view, { planSaetze, lektionen, baustellen } = {}) {
 /** Le bouton J : le compte de la liste, le même sur chaque écran que dans la Lage. `anderswo` : combien ne se règlent pas ici. Pas lu : pas de nombre. */
 export function knopfVon(liste, band) {
   if (!band || !band.gelesen) return { gelesen: false, zahl: null, dringend: null, anderswo: null, beifahrer: band };
-  const z = zahlenVon(liste, (e) => SCHWERE(e) === "rot");   // S5, 24.12 : les lignes du Kompass, comme la Lage, et ce qu'il ne connaît pas
-  return { gelesen: true, zahl: z.offen, dringend: z.rot, weitere: z.weitere || 0, anderswo: band.grund === BEIFAHRER_GRUND.KOMPASS_HIER ? 0 : band.anderswo, beifahrer: band };
+  const z = zahlenVon(liste, (e) => SCHWERE(e) === "rot");   // S5, 24.12 : les cas du Kompass, comme la pastille du menu ; le titre dit aussi les lignes, comme la Lage
+  return { gelesen: true, zahl: z.faelle ?? z.offen, ...(z.faelle === undefined ? {} : { zeilen: z.offen }), dringend: z.rot, weitere: z.weitere || 0, anderswo: band.grund === BEIFAHRER_GRUND.KOMPASS_HIER ? 0 : band.anderswo, beifahrer: band };
 }
 
 /** « Später » : un report par fait que la ligne couvre (Z0, `eintrag.spaeter`) ; un fait qui change fait revenir la chose. */

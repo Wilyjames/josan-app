@@ -60,6 +60,10 @@ export const HOTE = Object.freeze({
       [`import { quellenNamen } from "../quellenNamen.js"; `, ""],   // C2-ROLLEN16 (23.12) : les sources non lues par leur nom
       ['quellenNamen(d.fehlendeQuellen)', 'd.fehlendeQuellen.join(", ")'],
       ['tt(leerText(nichtGelesen, NICHT_GELESEN.dokumente, "Noch keine Dokumente einem Objekt zugeordnet."))', 'tt("Noch keine Dokumente einem Objekt zugeordnet.")'],
+      // MA-3 (785efcfa2c1, 24.12) : ni 0 ni « kein » d'une source non lue
+      [` import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";`, ""],
+      ['tt(leerSatz("Kein Dokument zeigt auf dieses Objekt."))', 'tt("Kein Dokument zeigt auf dieses Objekt.")'],
+      ["{zahlOderStrich(d.ohneZeiger.length)}", "{d.ohneZeiger.length}"],
     ].map((p) => Object.freeze(p))),
   }),
   DatencenterView: Object.freeze({

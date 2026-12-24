@@ -31,7 +31,7 @@
 //    id = celui du cas dans le Planspiel quand il y est, sinon celui du fait de la Lage ; ids = tous les numéros que cette ligne couvre.
 // ============================================================
 import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } from "../../../lib/entscheidungen.js";
-import { aufschubFuer } from "../../../lib/kompass.js"; import { zeilenVon } from "../../../lib/entscheidungZeilen.js";
+import { aufschubFuer } from "../../../lib/kompass.js"; import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js";
 import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
 import { allesFehlt, istNachweis, nachweisFall, nachweisZeile } from "./nachweisZeile.js";
@@ -331,10 +331,10 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   // COORD4, 24.12 : ce qui n'est pas lu se dit à sa place. Un sujet sans ligne en reçoit une ; un sujet qui a déjà son nombre n'en a pas deux
   const themenOffen = [...themen].filter(([regel]) => !gruppen.some((g) => g.regel === regel)).map(([regel, w]) => ({ regel, thema: w }));
   // S5, 24.12 (COORD4) : un seul nombre partout, celui du Kompass : ses lignes, la paie réunie par mois comprise ; bestand.js compte à part ce que le Kompass ne connaît pas
-  const zeilen = alle ? zeilenVon(alle.filter((f) => !f.nichtGemessen && !vertagtBis(f))).map((z) => (istLohn(z.regel) ? [] : (z.gruppe ? z.faelle : [z]).map((f) => s(f.id).toLowerCase()))) : null;   // la paie : une ligne sans numéro, rien d'autre
+  const zeilen = alle ? zeilenVon(alle.filter((f) => !f.nichtGemessen && !vertagtBis(f))).map((z) => (istLohn(z.regel) ? [] : (z.gruppe ? z.faelle : [z]).map((f) => s(f.id).toLowerCase()))) : null, faelleOffen = alle ? faelleZahl(alle.filter((f) => !vertagtBis(f))) : null;   // la paie : une ligne sans numéro, rien d'autre
   const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege));
   return {
-    eintraege, karten, zeilen, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), abgleichTot: !!(file && file.abgleichTot), verdeckt: zu.size ? `Du vertrittst heute ${[...zu].map(nameVon).join(" und ")}. Einiges davon ist für dein Profil nicht sichtbar.` : null, danach, vertagt: vertagt.sort(nachRang),
+    eintraege, karten, zeilen, faelleOffen, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), abgleichTot: !!(file && file.abgleichTot), verdeckt: zu.size ? `Du vertrittst heute ${[...zu].map(nameVon).join(" und ")}. Einiges davon ist für dein Profil nicht sichtbar.` : null, danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
     nichtGelesen: [...new Set(nicht.filter(Boolean))], themenOffen, laedt,
   };

@@ -30,6 +30,6 @@ export function ohneBetraege(D) {
     vorschussBeantragt: alle(D.vorschussBeantragt, [...WER, "typ", "datum", "createdAt"]), vorschuesseOffen: alle(D.vorschuesseOffen, [...WER, "typ", "abzugFaellig", "createdAt"]),
     kraftstoffOffen: alle(D.kraftstoffOffen, WER), fuhrparkOffen: alle(D.fuhrparkOffen, WER), exporte: alle(D.exporte, ["id", "monat", "typ", "art", "status", "ts"]), abrechnungen: alle(D.abrechnungen, ["id", "maId", "name", "monat"]),
     pruefung: D.pruefung ? { ...nur(["bereit"])(D.pruefung), punkte: (D.pruefung.punkte || []).map(nur(["id", "offen", "label"])) } : null, offen: D.offen,
-    azk: Array.isArray(D.azk) ? D.azk.map((x) => ({ ...nur(["maId", "name", "neu"])(x), entscheidAbbau: nur(["wert"])(x.entscheidAbbau), entscheidFolge: nur(["wert"])(x.entscheidFolge) })) : null, konditionen: null, abweichung: null, vormonatBrutto: null,
+    azk: Array.isArray(D.azk) ? D.azk.map((x) => ({ ...nur(["maId", "name", "neu"])(x), entscheidAbbau: nur(["wert"])(x.entscheidAbbau), entscheidFolge: nur(["wert"])(x.entscheidFolge) })) : null, konditionen: null, abweichung: null, vormonatBrutto: null, stunden: D.stunden || null, ungesehen: D.ungesehen || null,   // stunden1224 : deux fonctions, qui rendent des heures ; le taux seulement avec « Beträge je Person »
   };
 }

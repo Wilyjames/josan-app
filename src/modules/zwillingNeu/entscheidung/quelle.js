@@ -61,13 +61,15 @@ export function quelleNeu({ profil, zeige, porten = {}, dauer = {} }) {
   const gesperrt = (s, n) => (s.nichtGelesen || []).some((x) => x.zustand === "gesperrt" && x.liefert.includes(n));   // le droit retiré emporte aussi l'ancienne valeur
   const melde = (e) => console.warn("[entscheidungen]", String((e && e.message) || e).slice(0, 200));
   let dran = null; const dossiers = () => (dran ||= Promise.resolve().then(p.dossiers).then((r) => setz({ DOSSIERS: dossiersOhne(ohne(r), profil) }), melde).finally(() => { dran = null; }));
-  const gibEntschieden = (w, s) => { dossiers(); const v = w.get("ENTSCHIEDEN"); setz({ ENTSCHIEDEN: v ? ohne(v) : gesperrt(s, "ENTSCHIEDEN") ? null : B.ENTSCHIEDEN || null }); };
+  // une décision plus récente que les cas montrés (prise ici, dans le Planspiel ou sur un autre appareil) : ils sont refaits, sans attendre leurs cinq minutes
+  const nachEntschieden = () => { const l = (B.ENTSCHIEDEN && B.ENTSCHIEDEN.wahlen) || [], ms = Math.max(-Infinity, ...l.flatMap((x) => [Date.parse(x.um), Date.parse((x.zurueck || {}).um)]).filter(Number.isFinite)); if (lebt && R && R.nach) R.nach(ms); };
+  const gibEntschieden = (w, s) => { dossiers(); const v = w.get("ENTSCHIEDEN"); setz({ ENTSCHIEDEN: v ? ohne(v) : gesperrt(s, "ENTSCHIEDEN") ? null : B.ENTSCHIEDEN || null }); nachEntschieden(); };
   const gibKosten = (w) => { const welt = w.get("KOSTENWELT"), regel = w.get("BETTREGEL"); setz({ KOSTEN: welt && regel ? { welt, regel } : B.KOSTEN || null }); };
 
   const faelle = Promise.resolve(p.rechnung(profil)).then((r) => {
     if (!lebt) { r.halt(); return null; } R = r;
     return new Promise((ok) => {
-      let da = null, roh = null; const zeig = () => { const s = r.stand(); if (s === da) return; da = s;
+      let da = null, roh = null; const zeig = () => { const s = r.stand(); if (s === da) return; const erst = !!s.FAELLE && !(da && da.FAELLE); da = s; if (erst) queueMicrotask(nachEntschieden);
         // rien de gardé : une première liste, que le calcul complet remplace
         if (s.FAELLE || !s.rechnet) { if (S) S.stop(); S = null; } else if (s.leer || s.roh) { S ||= p.schnell({ zeige: (F, um) => { if (lebt && !(r.stand().FAELLE)) setz({ FAELLE: ohne(F), gelesen: um }); } }); if (s.roh && s.roh !== roh) { roh = s.roh; S.frisch(roh); } }
         if (S && !s.FAELLE) return; const l = s.rechnet ? undefined : null; setz({ FAELLE: s.FAELLE ? ohne(s.FAELLE) : l, DRAN: s.DRAN ? ohne(s.DRAN) : l, gelesen: s.gelesen, alt: !!s.FAELLE && !s.frisch }); if (!s.rechnet) ok(); };

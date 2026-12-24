@@ -488,7 +488,7 @@ const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===fals
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
-      if(istSitzungTot(e)){sitzungTotMelden();if(aus&&typeof aus==="object")aus.gefallen="sitzung";}else{leseFehlerMelden(key,e);leseOhneVersion.add(key);if(aus&&typeof aus==="object")aus.gefallen="netz";}   // F27 (11.11.2026) : la chute se dit AUSSI à l'appelant qui la demande (`sGetStand`) · G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien » · H2 · 492 : et elle est notée sans version (un seul `istSitzungTot` par attrapeur, n339 ⑲)
+      if(istSitzungTot(e)){sitzungTotMelden();if(aus&&typeof aus==="object")aus.gefallen="sitzung";}else{leseFehlerMelden(key,e,kopieDa(key));leseOhneVersion.add(key);if(aus&&typeof aus==="object")aus.gefallen="netz";}   // F27 (11.11.2026) : la chute se dit AUSSI à l'appelant qui la demande (`sGetStand`) · G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien » · H2 · 492 : et elle est notée sans version (un seul `istSitzungTot` par attrapeur, n339 ⑲)
       if(!fremdImGeste)versionen.parken=key;if(!fremdImGeste)versionen.delete(key);   // version inconnue → pas de CAS au prochain write · PR-dispo-c-08 : la chute d'une relecture d'écran n'efface pas la version du geste en cours
       // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
       // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
@@ -505,7 +505,7 @@ const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===fals
  *  distingue pas « absent » de « injoignable ». Ici : `{ wert, gefallen }` — `wert` est exactement ce que `sGet`
  *  rend ; `gefallen` vaut `null` (lue au serveur, ou démo / poste seul), `"netz"` (lecture tombée : `wert` est le
  *  miroir ou le repli) ou `"sitzung"` (session morte). Banc : src/__tests__/l-storage-1111/f27-sget-stand-sagt-gefallen.test.js */
-export async function sGetStand(rohKey,fb){const aus={gefallen:null};const wert=await sGet(rohKey,fb,aus);return{wert,gefallen:aus.gefallen};}
+export async function sGetStand(rohKey,fb){const aus={gefallen:null};const wert=await sGet(rohKey,fb,aus);return{wert,gefallen:aus.gefallen};}function kopieDa(key){try{return MEM[key]!=null||ausstandWert(key)!=null||spiegelLesen(key,undefined)!=null;}catch{return false;}}   // MA-1 24.12 : la lecture tombée dit s'il reste une copie sur l'appareil (sans copie, l'écran ne montre que le repli)
 // ============================================================
 //  26.10.2026 · PERF WP3 — LIRE PLUSIEURS CLEFS NOMMÉES D'UN COUP.
 //

@@ -29,7 +29,7 @@ it("un prénom devient le nom entier ; porté par deux, il est demandé", () => 
 it("le oui : la demande part au serveur ; ce qui est déjà vrai et le refus se disent", async () => {
   const rufe = []; let antwort = async () => ({ neu: true, schon: ["B-AB 123: Der TÜV läuft am 02.01.2027 ab"] }); const t = mitKontoTueren({}, { rpc: async (n, a) => { rufe.push([n, a]); return antwort(); } });
   const { args } = wacheBefehl("Sag mir, wenn ein Fahrzeug zum TÜV muss").auftrag.schritte[0]; const r = await t[WACHE_TUER](args);
-  expect(rufe[0]).toEqual(["josan_wache_fakt_setzen", { p_id: r.id, p_art: "tuev", p_satz: "Sag mir, wenn ein Fahrzeug zum TÜV muss", p_suche: null, p_kw: null, p_tage: 30 }]); expect(r).toMatchObject({ ok: true, hinweis: "Schon jetzt: B-AB 123: Der TÜV läuft am 02.01.2027 ab" });
+  expect(rufe[0]).toEqual(["josan_dauer_lage", {}]); expect(rufe[1]).toEqual(["josan_wache_fakt_setzen", { p_id: r.id, p_art: "tuev", p_satz: "Sag mir, wenn ein Fahrzeug zum TÜV muss", p_suche: null, p_kw: null, p_tage: 30 }]); expect(r).toMatchObject({ ok: true, hinweis: "Schon jetzt: B-AB 123: Der TÜV läuft am 02.01.2027 ab" });
   antwort = async () => { const e = new Error("x"); e.code = "P0002"; throw e; }; expect((await t[WACHE_TUER](args)).refus.text).toContain("Dazu steht nichts in den Daten");
   antwort = async () => { const e = new Error("x"); e.code = "PGRST202"; throw e; }; expect((await t[WACHE_TUER](args)).refus.text).toContain("noch nicht achten");
 });

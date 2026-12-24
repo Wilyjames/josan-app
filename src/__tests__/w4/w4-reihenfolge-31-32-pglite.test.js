@@ -97,7 +97,7 @@ NACH_32.push("20261222180710");   // greffe client_fehler_uebersicht de 20261130
 NACH_32.push("20261223149100");   // greffe client_fehler_uebersicht et planbar_medizinisch (corps dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
 NACH_32.push("20261223624000");   // redéfinit les fonctions du masque des Lohnsätze du Verlauf (corps de 432360 dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
 NACH_32.push("20261223633000");   // verlauf_gezielt en un passage, sous garde du corps de verlauf_seite (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
-NACH_32.push("20261223647000", "20261223653000");   // 647000 reprend app_state_datei_waisen_berechnen (500300) ; 653000 reprend dokumente_ablauf_pruefen et ses aides (20261130030000), sous garde du corps (dans NACH_32) — après, comme en Production
+NACH_32.push("20261223647000", "20261223651000", "20261223653000");   // 651000 reprend dok_ablauf_ma_soll et _glocken (152100) ; 647000 reprend app_state_datei_waisen_berechnen (500300) ; 653000 reprend dokumente_ablauf_pruefen et ses aides (20261130030000), sous garde du corps (dans NACH_32) — après, comme en Production
 NACH_32.push("20261223663000");   // redéfinit les masques du Verlauf (520100, 520300, 633000, dans NACH_32) — après, comme en Production
 NACH_32.push("20261223639000");   // redéfinit planbar_medizinisch de 20261106120500 (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
 NACH_32.push("20261223672000");   // greffe zwilling_schirm_rechte_stand de 20261223207000 (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)

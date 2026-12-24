@@ -22,7 +22,7 @@ export function heldOhneEinsatz(naechste, heute = new Date()) {
 }
 
 /** MA-1 (23.12) : le plan n'a pas été lu → jamais « Heute kein Einsatz » ; le dernier plan connu s'il y en a un. */
-export const heldPlanFehlt = (letzter = "") => ({ titel: "Plan nicht geladen", ort: letzter || "Du kannst trotzdem eine Schicht haben. Frag die Disposition." });
+export const heldPlanFehlt = (letzter = "") => ({ planFehlt: true, titel: "Plan nicht geladen", ort: letzter || "Du kannst trotzdem eine Schicht haben. Frag die Disposition." });
 
 /** Le pied de la carte, toujours présent : { zahl, text, warn }. */
 export function heldFuss({ offen = 0, ueberfaellig = 0, antraegeOffen = 0, unbekannt = null } = {}) {

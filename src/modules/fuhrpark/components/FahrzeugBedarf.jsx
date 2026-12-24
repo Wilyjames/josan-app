@@ -163,7 +163,7 @@ function WochenRueckblick({ wochen, bedarf, data, fp, mitarbeiter, drole = "" })
     return (
       <section className="sec" key={m} data-anker="fzbedarf-rueckblick" data-montag={m}>
         <div className="sec-h"><span className="sec-t">{tt("KW")} {r.kw} · {tt("ab")} {datum(m)} {i === 1 ? <span className="kf-chip blau">{tt("Vorschau")}</span> : null}</span></div>
-        <div className="sec-b">
+        <div className="sec-b lange-liste">
           <div className="kf-lt-betraege">
             <div className={`kf-lt-b${r.bedarf.offen ? "" : " frei"}`}><span className="lbl" style={{ margin: 0 }}>{tt("Bedarf")}</span><b>{r.bedarf.gedeckt}/{r.bedarf.gesamt} {tt("gedeckt")}{r.bedarf.offen ? ` · ${r.bedarf.offen} ${tt("offen")}` : ""}</b></div>
             {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kilometer")}</span><b>{keinFalschesGruenAn() && lt && lt.gelesen === false ? (lt.laedt ? "…" : tt("nicht gelesen")) : <>{String(r.km).replace(".", ",")} km</>}</b></div>}

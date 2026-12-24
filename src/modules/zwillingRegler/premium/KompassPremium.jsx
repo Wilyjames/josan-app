@@ -11,7 +11,7 @@ import { anzeigeTag } from "../../../lib/dates.js";
 import { nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS } from "../../../lib/kompass.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpRuhig } from "./Teile.jsx";
-import { zeilenVon } from "../../../lib/entscheidungZeilen.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
+import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenFaelle, zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
 
 const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
 
@@ -74,7 +74,7 @@ export default function KompassPremium({ kompass = null, titel = "Kompass", onGe
     <Zp anker="kompass">
       <ZpKarte held ton={rot ? "gefahr" : gelesen && !aufgaben.length && !luecke ? "ok" : undefined} labelledby="zp-kp-t">
         <ZpKopf marke={tt("Zwilling · Entscheidungen")} titel={tt(titel)} id="zp-kp-t" klein
-          zahl={gelesen && !luecke ? { wert: String(zeilen.length), label: tt(zeilen.length === 1 ? "offene Entscheidung" : "offene Entscheidungen"), ton: rot ? "gefahr" : aufgaben.length ? "warn" : "ok", anker: "kompass-anzahl" } : { wert: null }} />
+          zahl={gelesen && !luecke ? { wert: String(zeilen.length), label: aufgaben.length ? zeilenFaelle(zeilen.length, faelleZahl(aufgaben)).replace(/^\d+ /, "") : tt("offene Entscheidungen"), ton: rot ? "gefahr" : aufgaben.length ? "warn" : "ok", anker: "kompass-anzahl" } : { wert: null }} />
         {!gelesen ? <ZpLeer ungemessen titel={tt("Entscheidungs-Warteschlange")} text={tt(NICHT_GEMESSEN)} anker="kompass-ungelesen" /> : (
           <>
             {ohneWen > 0 || ohneFrist > 0 ? (

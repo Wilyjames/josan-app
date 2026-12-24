@@ -196,7 +196,7 @@ export default function LnPostfach({
   // rien ne la déclenchait, pour la troisième fois de la journée.
   const [nurOffen, setNurOffen] = useState(false);
   const [von, setVon] = useState("");
-  const [bis, setBis] = useState(""); const [maFilter, setMaFilter] = useState({ nurMa: false, status: "", person: "", baustelle: "" }); const [pruefDialog, setPruefDialog] = useState(null);   // K3-LN-FILTER (#20 6521767178, Punkt 8) : « Von Mitarbeitern eingegangen »
+  const [bis, setBis] = useState(""); const [filterAuf, setFilterAuf] = useState(false); const [maFilter, setMaFilter] = useState({ nurMa: false, status: "", person: "", baustelle: "" }); const [pruefDialog, setPruefDialog] = useState(null); const filterZahl = [fModell, fTraeger, fKontrolle, nurOffen, von, bis, maFilter.nurMa].filter(Boolean).length;   // K3-LN-FILTER (#20 6521767178, Punkt 8) : « Von Mitarbeitern eingegangen »
   // LA SÉLECTION VIT ICI, avec les filtres : ouvrir un dossier puis revenir
   // retrouve la période et les filtres, sur téléphone comme sur ordinateur
   // (§3, « sur mobile, le détail s'ouvre en conservant la période »).
@@ -869,10 +869,10 @@ export default function LnPostfach({
 
       {zahlenBlock()} {sicht === SICHT_EINGANG && zutunAn && offenesDossier && (<div className="lnp-liste" data-testid="ln-postfach-eingang-offen">{Zeile(offenesDossier, null)}</div>)} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={ohneDateien(lesung, ausschliessenDateien)} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} onOeffnen={eingangOeffnen} />)}{teilung && sicht === SICHT_PROJEKTE && (<LnProjektTafel dossiers={teilung.projekt} kaesten={teilung.kaesten} bueroProjekte={bueroProjekte} gemessen={!!lesungBasis.gemessen} gewaehlt={gewaehlt} onOeffnen={(id) => setGewaehlt(gewaehlt === id ? "" : id)} detail={(d) => Zeile(d, null)} />)}
 
-      {sicht !== SICHT_EINGANG && sicht !== SICHT_PROJEKTE && (<div className="lnp-filter" data-anker="ln-postfach.filter">
+      {sicht !== SICHT_EINGANG && sicht !== SICHT_PROJEKTE && (<div className="lnp-filter" data-auf={filterAuf ? "" : undefined} data-anker="ln-postfach.filter">
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"
           placeholder={suchPh} ref={suchFeld} title={suchTitel}
-          aria-label={tt("Suchen")} onChange={(e) => setSuche(e.target.value)} />
+          aria-label={tt("Suchen")} onChange={(e) => setSuche(e.target.value)} />{p12 && <button type="button" className="btn-ghost postfach-filter-mehr" aria-expanded={filterAuf} data-geste="filter-mehr" onClick={() => setFilterAuf(!filterAuf)}>{tt("Filter")}{filterZahl ? ` (${filterZahl})` : ""}</button>}
         <JosanWahl className="inp" value={fModell} aria-label={tt("Vorlage")}
           data-anker="ln-postfach.filter-modell" onChange={(e) => setFModell(e.target.value)}>
           <option value="">{tt("Alle Vorlagen")}</option>

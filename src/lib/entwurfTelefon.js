@@ -5,7 +5,8 @@
 //  MÊME feuille se rouvre avec un champ vide. Jamais par-dessus ce qui est déjà écrit.
 //   · la feuille se ferme pendant que l'app vit (envoyée, ou abandonnée exprès) → son brouillon s'efface ; seul l'arrêt brusque le laisse ;
 //   · un formulaire posé dans la page : effacé quand le champ se vide ou quand son écran reste et lui part ; gardé si l'on change d'écran ;
-//   · un seul compte par appareil : un autre compte s'annonce → tout s'efface ; après trois jours aussi ;
+//   · un seul compte par appareil : un autre compte s'annonce → tout s'efface ; après trois jours aussi ; « Abmelden » : tout part, avec les
+//     autres copies du compte (abmeldePutz.js). Une session qui tombe seule n'efface rien : la personne retrouve sa saisie ;
 //   · une photo (entwurfFoto.js), un choix de liste (JosanWahl), un Ja / Nein reviennent aussi, l'un après l'autre, puis le texte ;
 //   · jamais un mot de passe, une recherche, une photo qui partirait dès qu'on la choisit : rien ne s'envoie sans un doigt.
 //  AUS : rien n'est écrit, rien n'est lu. Fiche : docs/schalter/ma-entwurf-bleibt-1224.md.
@@ -14,6 +15,7 @@ import { kontoAktuell } from "./storage.js";
 import { schalterAn } from "./schalterKarte.js";
 import { offeneBlaetter, wahlKnopf } from "./zurueckTelefon.js";
 import { fotoLager } from "./entwurfFoto.js";
+import { beimAbmelden } from "./abmeldePutz.js";
 
 export const ENTWURF_TELEFON_SCHALTER = "ma:entwurf_bleibt_1224";
 export const ENTWURF_TELEFON_KEY = "v2:entwurf-telefon";
@@ -35,6 +37,11 @@ export function entwurfMagasin({ sp, konto, jetzt = Date.now }) {
   return {
     form: (f) => (lesen()[f] || {}).w || {},
     setzen: (f, feld, w) => { const e = lesen(), v = { ...((e[f] || {}).w || {}) }; if (wort(w)) v[feld] = String(w); else delete v[feld]; if (Object.keys(v).length) e[f] = { t: jetzt(), w: v }; else delete e[f]; schreiben(e); },
+    /** Le ménage : un autre compte que celui d'ici → tout ; plus de trois jours → cette feuille. Personne de connecté : seul l'âge compte. */
+    kehren: () => { try { const o = JSON.parse(sp.getItem(ENTWURF_TELEFON_KEY) || "null"); if (!o) return; const k = konto(), alt = Object.keys(o.e || {}), e = k && o.konto !== k ? {} : Object.fromEntries(Object.entries(o.e || {}).filter(([, v]) => v && jetzt() - v.t < HALTBAR_MS));
+      if (!Object.keys(e).length) sp.removeItem(ENTWURF_TELEFON_KEY); else if (Object.keys(e).length < alt.length) sp.setItem(ENTWURF_TELEFON_KEY, JSON.stringify({ ...o, e })); } catch { /* bloqué */ } },
+    /** Cette photo est-elle encore nommée par une feuille gardée ? */
+    genannt: (f, feld) => { try { const o = JSON.parse(sp.getItem(ENTWURF_TELEFON_KEY) || "null"); return !!(o && o.e && o.e[f] && o.e[f].w && feld in o.e[f].w); } catch { return true; } },
     weg: (f) => { const e = lesen(); if (f in e) { delete e[f]; schreiben(e); } },
   };
 }
@@ -64,7 +71,9 @@ export function entwurfTelefonInstallieren({ win = window, doc = document, an = 
   if (!sp) return null;
   const magasin = entwurfMagasin({ sp, konto }), formen = new Map();   // boîte → { name, ort, offen } ; le nom se fige à l'ouverture ; offen : ce qui doit encore revenir
   const fach = new WeakMap(); let bilder = lager;                      // un champ de photo garde son nom, même si son libellé change
-  const foto = () => { if (bilder === undefined) { bilder = fotoLager({ konto, haltbar: HALTBAR_MS }); if (bilder) bilder.kehren(); } return bilder; };
+  const foto = () => { if (bilder === undefined) bilder = fotoLager({ konto, haltbar: HALTBAR_MS }); return bilder; };
+  let zuletzt;   // le compte du dernier ménage
+  const kehren = () => { zuletzt = konto() || null; const hatte = sp.getItem(ENTWURF_TELEFON_KEY) !== null; magasin.kehren(); if ((hatte || an()) && foto()) foto().kehren(zuletzt, magasin.genannt); };
   const ort = () => win.location.pathname; let uhr = null;
   const boxen = () => { const b = offeneBlaetter(doc); return b.length ? b : [...doc.querySelectorAll(".maapp form,.maapp .mcard,.maapp .mx-card,.maapp section")].filter((e) => e.querySelector("textarea") && !e.querySelector("form,.mcard,.mx-card,section")); };
   const boxVon = (f) => { for (const b of formen.keys()) if (b.contains(f)) return b; return null; };
@@ -93,7 +102,7 @@ export function entwurfTelefonInstallieren({ win = window, doc = document, an = 
     return false;
   }
   function pruefen() {
-    uhr = null; if (!lauft()) return; let mehr = false;
+    uhr = null; if ((konto() || null) !== zuletzt) { formen.clear(); kehren(); } if (!lauft()) { formen.clear(); return; }   /* l'app s'en va, session tombée : ses feuilles ne sont pas « fermées exprès » */ let mehr = false;
     for (const [b, e] of formen) if (!b.isConnected || !b.getClientRects().length) { formen.delete(b); if (e.blatt || e.ort === ort()) weg(e.name); }
     for (const b of boxen()) {
       if (!formen.has(b)) { if (!felder(b).length && !listen(b).length && !fotos(b).length) continue;
@@ -119,9 +128,13 @@ export function entwurfTelefonInstallieren({ win = window, doc = document, an = 
       if (l) for (const f of da) { l.ohne(e.name, fotoName(f, b), gleich.indexOf(k), da.length === 1 ? gleich.length : -1); if (da.length > 1 || gleich.length < 2) magasin.setzen(e.name, fotoName(f, b), ""); } }
     else if (k.hasAttribute("aria-pressed")) win.setTimeout(() => { if (!b.isConnected || !formen.has(b)) return; const alle = felder(b); for (const f of alle) if (f.type === "text" && wort(f.value)) magasin.setzen(formen.get(b).name, feldName(f, alle), f.value); }, 60);   // « Heute: … » écrit la Baustelle dans son champ
   }, true);
-  win.setTimeout(() => { if (lauft()) foto(); }, 5000);   // une fois par ouverture : ce qui est trop vieux part
+  kehren();   // à l'ouverture, à chaque compte qui se connecte (pruefen), et quand l'app revient devant
+  doc.addEventListener("visibilitychange", () => { if (doc.visibilityState === "visible") kehren(); });
+  // « Abmelden » voulu : le texte et les photos quittent l'appareil ; clé éteinte aussi, s'il en reste
+  const vergessen = () => { const hatte = sp.getItem(ENTWURF_TELEFON_KEY) !== null; formen.clear(); sp.removeItem(ENTWURF_TELEFON_KEY); return (hatte || an()) && foto() ? foto().alles() : Promise.resolve(); };
   new win.MutationObserver(() => planen(160)).observe(doc.body, { childList: true, subtree: true });
-  return { pruefen, magasin };
+  beimAbmelden(vergessen);
+  return { pruefen, magasin, vergessen };
 }
 
 /** Une ligne calme, au-dessus de la barre, qui part seule. */

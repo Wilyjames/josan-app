@@ -40,11 +40,12 @@ export const QUICK = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "�
 /** KOMM-DESIGN-10 · masquage du bloc du haut (demande de Proprietaire) : la pastille du bouton = la somme des compteurs que le bloc
  *  masqué cache — rail (Chats, Mitteilungen, Postfach, Aufgaben, Anträge, Anforderung) et ligne « Archiviert ». La puce
  *  « Ungelesen N » répète Chats : comptée une fois. Rouge si une pastille cachée est rouge (Dringend non lu, Anforderung en retard). */
-export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = false, railFest = false } = {}) {
+export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = false, railFest = false, nurChats = false } = {}) {
   const n = (x) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Number(x) : 0);
   // 09.11 · A (a) : `railFest` valait « au bureau le rail reste visible ». Depuis §46 (kommRahmen.css:1540) le bouton masque le rail
   // à TOUTES les largeurs : KommTeam ne passe plus `railFest`, et la pastille porte bien la somme de ce qui est caché. Le drapeau
-  // reste pour l'écran qui garderait le rail (aucun aujourd'hui) — c'est la seule façon de ne RIEN perdre quand la barre est repliée.
+  // reste pour l'écran qui garderait le rail (aucun aujourd'hui) — c'est la seule façon de ne RIEN perdre quand la barre est repliée. `nurChats` (24.12., fix:team_chats_zahl_1224) :
+  if (nurChats) { const andere = n(zahl.bell) + n(zahl.post) + n(zahl.aufg) + n(zahl.antr) + n(zahl.outbox), summe = n(chatsU) + n(archivU); return { summe, rot: summe > 0 && !!dringend, andere, andereRot: n(zahl.outbox) > 0 }; }   // le nombre à côté de « Chats » = les chats ; le reste : un point sans nombre
   const summe = (railFest ? 0 : n(chatsU) + n(zahl.bell) + n(zahl.post) + n(zahl.aufg) + n(zahl.antr) + n(zahl.outbox)) + n(archivU);
   return { summe, rot: summe > 0 && (!!dringend || (!railFest && n(zahl.outbox) > 0)) };
 }

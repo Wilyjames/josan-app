@@ -16,7 +16,7 @@ const ungelesen = { ...wasLiegtBei({ profil: "chefin", teile: BEISPIEL_TEILE, je
 const malen = (l, mehr = {}) => renderToStaticMarkup(<LageNeu liste={l} jetzt={jetzt} name="Erika Beispiel" auftraege={[]} lektionen={[]} oeffnen={() => {}} offen {...mehr} />);   // `offen` : les deux blocs du bas ouverts
 const zu = (l, mehr = {}) => malen(l, { offen: false, ...mehr });
 // 24.12 (COORD4) : un seul nombre partout, les lignes du Kompass ; à côté, ce qu'il ne connaît pas
-const worte = (l) => { const z = zahlenVon(l); return `${z.offen} offen${z.weitere ? ` · ${z.weitere} ${z.weitere === 1 ? "weiterer Punkt" : "weitere Punkte"}` : ""}`; };
+const worte = (l) => { const z = zahlenVon(l); return `${z.offen} Zeilen · ${z.faelle} Fälle${z.weitere ? ` · ${z.weitere} ${z.weitere === 1 ? "weiterer Punkt" : "weitere Punkte"}` : ""}`; };
 
 describe("la bande d'un écran", () => {
   it("ce qui se règle ici, dans l'ordre de la liste ; trois au plus, le reste compté", () => {
@@ -30,7 +30,7 @@ describe("la bande d'un écran", () => {
     const b = bandVon(liste, "kosten"), html = renderToStaticMarkup(<JosanBand beifahrer={b} kompakt onGehZu={() => {}} />);
     expect(b.saetze.map((x) => x.id)).toEqual([liste.eintraege[0].id]);
     expect(html).toContain("Am dringendsten"); expect(html).toContain(`+${liste.eintraege.length - 1}`); expect(html).not.toContain("Hier ist nichts zu entscheiden");
-    expect(knopfVon(liste, b)).toMatchObject({ gelesen: true, zahl: liste.zeilen.length, anderswo: liste.eintraege.length });
+    expect(knopfVon(liste, b)).toMatchObject({ gelesen: true, zahl: liste.faelleOffen, zeilen: liste.zeilen.length, anderswo: liste.eintraege.length });
   });
   it("rien nulle part : elle se tait ; pas lu : elle le dit, sans nombre", () => {
     expect(bandVon(leer, "plan").grund).toBe(BEIFAHRER_GRUND.NICHTS);
@@ -40,13 +40,13 @@ describe("la bande d'un écran", () => {
   });
   it("sur la Lage elle se tait, et le bouton J porte le compte de la Lage", () => {
     const b = bandVon(liste, "lage", { stumm: true });
-    expect(b.saetze).toEqual([]); expect(knopfVon(liste, b).zahl).toBe(liste.zeilen.length);
+    expect(b.saetze).toEqual([]); expect(knopfVon(liste, b).zahl).toBe(liste.faelleOffen);
     expect(malen(liste)).toContain(worte(liste));
   });
   it("les phrases que seul le plan connaît viennent après, jamais deux fois, et ne gonflent aucun nombre", () => {
     const eins = liste.eintraege.find((e) => e.ziel.view === "plan"), zusatz = zusatzVon("plan", { planSaetze: [{ id: "plan|x", text: "Schicht ohne Pause", schwere: "orange" }, { id: eins.id, text: "doppelt" }], lektionen: null });
     const b = bandVon(liste, "plan", { zusatz }), n = liste.eintraege.filter((e) => e.ziel.view === "plan").length;
-    expect(b.weitere).toBe(Math.max(0, n - 3)); expect(b.saetze.length).toBe(Math.min(3, n + 1)); expect(knopfVon(liste, b).zahl).toBe(liste.zeilen.length);
+    expect(b.weitere).toBe(Math.max(0, n - 3)); expect(b.saetze.length).toBe(Math.min(3, n + 1)); expect(knopfVon(liste, b).zahl).toBe(liste.faelleOffen);
     expect(zusatzVon("ln", { planSaetze: [{ id: "plan|x", text: "y" }] })).toEqual([]);
   });
 });

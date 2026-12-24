@@ -30,8 +30,8 @@ export function dauerauftragServerAn(karte) {
 /** La porte de l'app : supabase.rpc, l'erreur jetée avec son code SQL. */
 export async function standardRpc(name, args) {
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.rpc(name, args);
-  if (error) { const e = new Error(error.message); e.code = error.code; throw e; }
+  const { data, error, status } = await supabase.rpc(name, args);
+  if (error) { const e = new Error(error.message); e.code = error.code; e.status = status; throw e; }
   return data;
 }
 
