@@ -97,6 +97,7 @@ describe("chaque sorte : Übernehmen, relu chez le serveur, Rückgängig, relu",
     expect(reglerNach((await katalog()).k, r.id).heute, r.id).toMatchObject({ wert: vor.wert, text: vor.text });
   };
   const V = "zwilling_regler_verlauf";
+  it("le Gesamtziel, d'abord à son Standardwert (20261223150300) : « Rückgängig » remet 95 %, il ne l'efface pas", () => hin("soll.gesamt", 90, "zwilling_soll_verlauf"), 60000);
   it("Soll d'un maillon", () => hin("soll.glied.3", 91, "zwilling_soll_verlauf"), 60000);
   it("Soll d'une Bedingung : refusé sans mesure ou clé AUS, accepté avec la file fraîche, repris", async () => {
     const id = "soll.bedingung.unterkunft", versuch = async () => { const { k, quellen } = await katalog(); return reglerUebernehmen(reglerNach(k, id), 8, { ...O(), quellen }); };

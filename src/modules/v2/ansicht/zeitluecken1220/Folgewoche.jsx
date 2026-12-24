@@ -7,7 +7,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
-import { appStand, appStandAbonnieren, appStandZeiten } from "../../anschluss/appStand.js";
+import { appStand, appStandZeiten } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
 import { maxAlterFuer } from "../../anschluss/maxAlter.js";
 import { zusatzZuletzt } from "../../anschluss/zusatz.js";
 import { useLeser } from "../../anschluss/leserHook.js";
@@ -35,7 +35,7 @@ export function FolgewocheAnsicht({ m }) {
 }
 
 export function FolgewocheHost() {
-  const stand = useSyncExternalStore(appStandAbonnieren, appStand, appStand);
+  const stand = useSyncExternalStore(appStandLesend, appStand, appStand);
   const L = useLeser();
   const [jetzt, setJetzt] = useState(minuteJetzt);
   useEffect(() => { const t = setInterval(() => setJetzt(minuteJetzt()), 60000); return () => clearInterval(t); }, []);

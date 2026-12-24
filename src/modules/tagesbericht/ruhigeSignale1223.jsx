@@ -15,3 +15,9 @@ export function mitRuhigenSignalen(Schirm) {
   // mzSignaleJumeau relit les signaux à chaque dessin : sans cette clé, ils ne seraient lus qu'une fois → rien à changer
   return function MeinZwillingRuhig(p) { return laufRuhigAn() && jumeauSignaleAn() ? <Ruhig {...p} /> : <Schirm {...p} />; };
 }
+
+/** 24.12.2026 — « Leitwerk », onglet Übersicht : ses blocs (Dienste in den nächsten 24 Std., Ausfallpunkte, Optionen, Seit deinem
+ *  letzten Besuch) lisent le plan déposé par un autre écran. L'app ouvre maintenant sur une Lage qui ne le dépose plus : ils restaient
+ *  « nicht gelesen » jusqu'à ce qu'on ouvre le Wochenplan. Cette pièce demande la semaine elle-même (useAppStand →
+ *  fix:v2_wochenplan_selbst_1221 ; AUS : rien n'est lu) et ne dessine rien. */
+export function WocheLesen() { useAppStand(); return null; }

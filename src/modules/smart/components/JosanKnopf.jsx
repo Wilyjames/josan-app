@@ -47,7 +47,7 @@ export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "", 
   // ailleurs se dit dans le titre, sans se mêler au compte d'ici.
   const anderswo = z.gelesen && Number.isFinite(+z.anderswo) && +z.anderswo > 0;
   const titel = z.gelesen
-    ? (beruf ? tt(beruf) : tt("Josan öffnen")) + (z.zeilen > 0 ? " · " + zeilenFaelle(z.zeilen, z.zahl) : "") + (anderswo ? " · " + tt("Auf anderen Schirmen wartet noch etwas") : "")
+    ? (beruf ? tt(beruf) : tt("Josan öffnen")) + (z.zaehlt ? " · " + tt("Wird gezählt") : "") + (z.zeilen > 0 ? " · " + zeilenFaelle(z.zeilen, z.zahl) : "") + (anderswo ? " · " + tt("Auf anderen Schirmen wartet noch etwas") : "")
     : tt("Josan hat die Warteschlange noch nicht gelesen.");
   const dringend = z.gelesen && Number.isFinite(+z.dringend) && +z.dringend > 0;
   return (
@@ -58,7 +58,7 @@ export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "", 
       <JosanMarke gross />
       {z.gelesen && Number.isFinite(+z.zahl) && +z.zahl > 0
         ? <i className="jd-zahl" data-anker="josan-knopf-zahl">{z.zahl > 99 ? "99+" : z.zahl}</i>
-        : null}
+        : z.zaehlt && z.zahl == null ? <i className="jd-zahl" data-anker="josan-knopf-zaehlt" aria-label={tt("Wird gezählt")}>…</i> : null}
     </button>
   );
 }

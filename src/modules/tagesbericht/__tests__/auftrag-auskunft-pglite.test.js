@@ -87,7 +87,7 @@ beforeAll(async () => {
   // intégration TB.2 : la chaîne est aussi dans supabase/migrations (D1, B, E, A+3, D4) ; hors du monde, rejouée ci-dessous
   // depuis les fixtures (même md5, ⓪) ; les autres étapes du module (C, G2, F2, E4, A+2b …) ne sont pas l'objet de ce banc
   const DEPOT = migrationsListe().filter((f) => /_tagesbericht_/.test(f) && ![...DAVOR, LERNEN, G1, MIG].includes(f));
-  db = await weltAufbauen({ ohne: [...DAVOR, LERNEN, G1, MIG, ...DEPOT] });
+  db = await weltAufbauen({ ohne: ["20261223638000_dossier_lohn_einmal_1223.sql", "20261223668000_vertretungsplan_ein_gang_1224.sql", ...DAVOR, LERNEN, G1, MIG, ...DEPOT] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
