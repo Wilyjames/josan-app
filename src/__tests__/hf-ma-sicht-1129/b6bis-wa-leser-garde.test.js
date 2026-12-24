@@ -183,6 +183,7 @@ export const LESER = {
   "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js": [2, "nennt", "23.12. : liste des clés que le moteur direct lit de toute façon à l'ouverture, demandées d'avance ; la valeur passe telle quelle au lecteur (Teile, classés) ; rien n'est interprété ici"],
   "src/modules/planspiel1215/host/plan1222/ville-prognose/fakten.js": [1, "nennt", "23.12. (h97b) : commentaire ; le calcul prend l'heure par minuteVon(wa[tag_personne]), clé exacte, jamais une clé « # »"],
   "src/modules/planspiel1215/host/plan1222/ville-prognose/lesen.js": [2, "nennt", "23.12. (h97b) : lit state:wa entière et la passe à fakten.js ; l'autre ligne est un commentaire"],
+  "src/modules/planspielFassung/direkt/gefallen.js": [1, "nennt", "24.12. (JUMEAU-1) : le nom allemand de la clé, pour dire quelle source est tombée ; ne lit pas la valeur"],
   "src/modules/planspielFassung/direkt/hilfe/luecke.js": [1, "nennt", "23.12. (h97b) : le nom allemand de la clé, pour dire ce qui n'a pas été lu"],
   "src/modules/planspielFassung/direkt/teile/raeumePlus.js": [1, "nennt", "23.12. (h97b) : la liste des clés dont un changement fait relire le Teil"],
   "scripts/planspiel-ville-prognose-1222/vergangenheit.mjs": [1, "nom", "23.12. (h97b) : banc, monde inventé : pose des envois dans la banque locale"],
