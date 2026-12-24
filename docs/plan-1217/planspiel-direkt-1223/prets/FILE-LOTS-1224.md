@@ -141,10 +141,11 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - 6bbe5a175eb809a794b870482d002b133734f5bf (contient c246dc4469d ; sur ea76396e8d4, h152 ; sans J5, qui est dans a8a670e55b1) | c4/ma3-beleg-ehrlich-1224 | Mitarbeiter, sans réseau : un Tankbeleg pas encore parti dit « Beleg wartet auf Netz » au lieu de « wird geprüft », et sous Urlaub, Krank, Gespräch, Vorschuss ou Tausch on lit « Noch auf deinem Telefon » au lieu de « liegt beim Büro » | — | —
 - 3a486c34575e723bbe81d20684c356c83a21ab99 (remplace 740abb6dc00) | c4/ma-heute-reihe-1224 | Heute du Mitarbeiter dans l'ordre du 22.12., revérifié avec le bon « avant » sur neuf comptes ; chez le conducteur, « Führerschein verlängern » et « Im Team melden » de nouveau en haut | — | —
 - 1bcbe6552f1 | c4/ma-krank-wartet-1224 | Heute, sans réseau : « Krank gemeldet · wartet auf Netz, die Einsatzleitung weiß es noch nicht », plus « Gesendet um » ; « Was sich für dich geändert hat » écrit 27.12.2026 au lieu de 2026-12-27 | — | —
-- 28b9c00d672 (contient 3a486c34575 ; remplace af9da22b783) | c4/ma-fahrt-wartet-1224 | sans réseau, « Kann nicht mitfahren » dit « wartet auf Netz » jusqu'à l'arrivée au serveur, plus « Die Einsatzleitung organisiert neu » | — | —
+- bbe1169c745 (contient 3a486c34575 et la production e5acfea4572 ; remplace 28b9c00d672 et af9da22b783) | c4/ma-fahrt-wartet-1224 | sans réseau, « Kann nicht mitfahren » dit « wartet auf Netz » jusqu'à l'arrivée au serveur, plus « Die Einsatzleitung organisiert neu » | — | —
 - 250b3f587d4 | c4/ma-feierabend-bureau-1224 | Heute sur grand écran : « Feierabend » et « Route » étaient écrasés quand le Team avait noté l'arrivée ; de nouveau entiers (vu à 1024, 1440 ; 390 inchangé) | — | —
 - ae1525c4698 | c4/ma-geaendert-karte-1224 | Heute : « Geändert seit deiner Bestätigung » est dans le cadre comme les autres cartes, et un clic ouvre cette Schicht (vu à 360, 768, 1440) | — | —
 - fdd8318167f | c4/ma-checkin-uhrzeit-1224 | Check-in : « Vor Ort gemeldet » dit le jour et l'heure, 23.12.2026, 08:00 (vu à 360) | — | —
+- 7b8a2454a92 (contient la production e5acfea4572 et 08acdc77901 ; remplace c2e043351c1) | c4/ma-kleine-verlaeufe-1224 | Fahrzeug-Akte, Verlauf des LN, Historie der Zeiterfassung, « gültig ab » der Konditionen : en panne « nicht gelesen » et « Erneut laden », plus jamais « keine Einträge » ; vu à 1440 | — | —
 
 ## Posés (production, heure de Berlin)
 | Heure | Version | Lot |
