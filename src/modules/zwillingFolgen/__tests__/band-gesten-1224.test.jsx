@@ -32,6 +32,8 @@ describe("T2 · lot 14 · personne retirée", () => {
   it("la ligne entière retirée du Kasten : le même geste, tous ses jours", () => {
     const { stand } = geste((w) => { const i = w.blocks[1].pers.findIndex((z) => z.perDay.some((c) => c && c.gemeldet === "Person p3")); w.blocks[1].pers.splice(i, 1); });
     expect(ausPlanAenderung(stand)).toMatchObject({ geste: "person_weg", daten: { name: "Person p3", tage: [2], platz: false } });
+    // lot 17 : la fonction de la place perdue part avec, la feuille « Übernehmen » la rend
+    const f = zelle(voll().weeks[0], 1, 2, "Person p3").funktion; expect(f).toBeTruthy(); expect(ausPlanAenderung(stand).daten.plaetze).toEqual({ 2: f });
   });
   it("remplacée, ou déplacée le même jour dans un autre Kasten, ou « Rückgängig » : pas une personne retirée", () => {
     expect(ausPlanAenderung(geste((w) => { const c = zelle(w, 1, 2, "Person p3"); c.gemeldet = "Person p5"; c.maId = "p5"; }).stand)).toBe(null);

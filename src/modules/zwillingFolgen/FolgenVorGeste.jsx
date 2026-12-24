@@ -169,7 +169,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   const e = erg.k === schluessel ? erg.e : undefined;
   const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel), wer: e.wer || "" }) : null), [e]);
   const planRoh = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
-  const ohnePlatz = geste === "person_weg" && !!daten && daten.platz === false;
+  const zeileWeg = geste === "person_weg" && !!daten && daten.platz === false, ohnePlatz = zeileWeg && !(daten.plaetze && daten.tage.every((d) => daten.plaetze[d]));   // la ligne est supprimée : la feuille la rend avec sa fonction ; fonction inconnue : à la main
   // retirée du Kasten, pas absente : « Zuerst die Abwesenheit eintragen » ne se dit pas
   const ohneAbwesenheit = geste === "person_weg" || geste === "bestaetigung";   // un refus n'est pas une absence non plus
   const plan = useMemo(() => (planRoh && ohneAbwesenheit ? { ...planRoh, klaeren: (planRoh.klaeren || []).filter((x) => !/^Zuerst die Abwesenheit/.test(String((x && x.text) || ""))).concat(ohnePlatz ? [{ text: "Die Personenzeile ist gelöscht. Für den Ersatz im Kasten zuerst „+ Mitarbeiter“ wählen." }] : []) } : planRoh), [planRoh, ohneAbwesenheit, ohnePlatz]);
@@ -185,6 +185,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
     if (stelle && stelle.gesperrt) { setAuf(false); setHinweis(stelle.gesperrt); return; }
     setHinweis("");
     const g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
+    if (g && zeileWeg) g.schichten = (g.schichten || []).map((x) => { const d = daten.tage.find((t) => x.id === `${daten.woche}|${daten.block}|${t}`); return d === undefined ? x : { ...x, platzWeg: [daten.plaetze[d]] }; });
     if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
     try {
       const f = uebergeben || (await import("./rechnen.js")).folgenUebergeben;
