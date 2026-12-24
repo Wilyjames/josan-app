@@ -67,6 +67,7 @@ export const NOCH_AUF_TELEFON = "Noch auf deinem Telefon. Geht raus, sobald du N
 export function tankSatz(a, jetzt = new Date()) {
   if (!a || a.zurueckgezogen) return "";
   if (a.offlineWartend) return "Noch auf deinem Telefon. Sie geht raus, sobald du Netz hast.";
+  if (a.belegAbgewiesen) return `Dein Beleg wurde nicht angenommen. ${String(a.belegAbgewiesen).replace(/[.\s]+$/, "")}. Er ist noch auf deinem Telefon. Frag im Chat Kraftstoff, bevor du ihn noch einmal sendest.`;
   if (a.belegWartet) return "Dein Beleg ist noch auf deinem Telefon. Er geht raus, sobald du Netz hast.";
   const n = tageSeit(a.createdAt, jetzt), geld = tag(a.transaktion && a.transaktion.gesendetAm);
   if (a.status === "eingereicht") return satz(n != null && n >= 0 ? `Von dir ${wann(n)} gestellt, wird geprüft.` : "Wird geprüft.", "Das Geld kommt erst, wenn sie angenommen ist.");

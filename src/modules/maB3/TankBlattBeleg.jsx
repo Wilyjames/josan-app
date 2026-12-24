@@ -20,6 +20,7 @@ import { belegDifferenz } from "../kraftstoff/logic.js";
 import { belegModus, belegOptionen, belegZahlGrund, unlesbarText } from "./tankBeleg.js";
 import { erkenneDateien } from "../kraftstoff/ocr.js";
 import { dateienVorbereiten, abgelehntText, einmalig, VORBEREITUNG_TEXT } from "../gemeinsam/dateiVorbereitung.js";   // AUDIT 08.12 (G9, G10)
+import { belegAbgelehntHolen, belegLegen, belegErledigt, belegWartenLassen, belegSollWarten, BELEG_BLEIBT_TEXT } from "../kraftstoff/belegAusgang.js";   // MA-3 24.12 (tank:beleg_ausgang_1224, AUS)
 import { anfrageTitel } from "../kraftstoff/tankHeld.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast
 
 const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
@@ -48,6 +49,14 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
   const [vorbereitung, setVorbereitung] = useState(0);   // AUDIT 08.12 (G10) : fichiers en préparation — l'envoi attend
   const fotosRef = useRef([]); useEffect(() => { fotosRef.current = fotos; }, [fotos]);   // G9 : la liste à jour, pas celle du rendu où le choix a commencé
   const sperre = useRef(einmalig());   // G10 : un seul envoi à la fois, même sur double appui
+  useEffect(() => {   // MA-3 24.12 : refusé au moment de partir tout seul → la photo et la saisie sont encore là
+    if (!a.belegAbgewiesen || !a.transaktion) return; let da = true;
+    belegAbgelehntHolen(a.transaktion.id).then((p) => { if (!da || !p || !p.args || fotosRef.current.length) return;
+      fotosRef.current = p.fotos || []; setFotos(p.fotos || []); setBetrag(p.args.belegBetrag == null ? "" : String(p.args.belegBetrag).replace(".", ",")); setKmStand(p.args.kmStand || ""); setTrajekt(p.args.trajektReal || "");
+      setOcr(p.args.ocrBetrag == null ? null : p.args.ocrBetrag); setTickets(p.args.ocrTickets || []); setUngelesen(p.args.ocrNichtGelesen || []); });
+    return () => { da = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const dateiIds = (anzahl) => {   // gardés d'un essai à l'autre : un double clic ou un essai rejoué rend le même envoi
     const g = dateiIdsRef.current;
     if (g && g.length === anzahl) return g;
@@ -93,10 +102,10 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; } if (!nach && b === 0 && !nullFrage) { setNullFrage(true); return; }
     if (!sperre.current.nehmen()) return;   // AUDIT 08.12 (G10) : le second appui ne renvoie pas
     setBusy(true);
-    let quittiert = false;
+    let quittiert = false, gelegt = null;
     const fertig = (r) => {
       if (quittiert) return;
-      quittiert = true;
+      quittiert = true; if (gelegt) belegErledigt(gelegt);
       dateiIdsRef.current = null;
       if (nach) {
         const korr = r && r.korrektur;
@@ -111,14 +120,16 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
     };
     try {
       const ids = dateiIds(fotos.length);
-      for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
       const gemeinsam = { transaktionId: a.transaktion.id, dateiId: ids[0] || null, dateiIds: ids.slice(1), belegBetrag: b, ocrBetrag: ocr, ocrTickets: tickets, ocrNichtGelesen: ungelesen };
-      const r = nach
-        ? await onErgaenzen({ ...gemeinsam, clientRequestId: "ks-ergaenzen:" + ids.join("+") })
-        : await onEinreichen({ ...gemeinsam, baustellen: belegOpt.filter((o) => served.has(o.schichtId)), trajektReal: trajekt, kmStand,
-          clientRequestId: ids[0] ? "beleg-" + ids[0] : null }, { geschrieben: fertig });
+      const args = nach ? { ...gemeinsam, clientRequestId: "ks-ergaenzen:" + ids.join("+") }
+        : { ...gemeinsam, baustellen: belegOpt.filter((o) => served.has(o.schichtId)), trajektReal: trajekt, kmStand, clientRequestId: ids[0] ? "beleg-" + ids[0] : null };
+      if (await belegLegen({ schluessel: args.clientRequestId, art: nach ? "nach" : "neu", maId: a.maId, args, fotos })) gelegt = args.clientRequestId;   // gardé AVANT le premier essai
+      for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
+      const r = nach ? await onErgaenzen(args) : await onEinreichen(args, { geschrieben: fertig });
       fertig(r);
-    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err); else toast && toast(...tankFehlerMeldung(err)); }
+    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err);
+      else if (gelegt && belegSollWarten(err)) { belegWartenLassen(gelegt); toast && toast(tt(BELEG_BLEIBT_TEXT)); onClose && onClose(); }
+      else { if (gelegt) belegErledigt(gelegt); toast && toast(...tankFehlerMeldung(err)); } }
     sperre.current.geben();
     if (!quittiert) setBusy(false);
   };
