@@ -680,6 +680,10 @@ const MA3_SUITE = Object.freeze({
 });
 /** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
 export const Z5_NEUER_MA = Object.freeze({
+  // JUMEAU-2 (24.12, a98a955695b) : « Im Blick behalten » dit aussi le jour ; sans jour, la ligne d'avant
+  "src/modules/v2/ansicht/mz/V2MeinZwilling.jsx": Object.freeze([
+    Object.freeze(["{b.baustelle}{b.tag ? ` · ${b.tag}` : \"\"}</b>", "{b.baustelle}</b>"]),
+  ]),
   "src/legacy/App.jsx": Object.freeze([
     // C4-ABNAHME-2 (24.12, ma:start_ohne_akte_1224, AUS : le texte d'avant) : sans fiche dès la connexion, quoi faire et son mot de passe
     Object.freeze(["const StartOhneAkte=faul(()=>import(\"../modules/ma-profil/StartOhneAkte.jsx\"),{still:true});", ""]),
@@ -843,11 +847,14 @@ export const CSS_BUERO_APP = Object.freeze([
   Object.freeze(["rfasst.\")}</Empty>}</SecZu>;})()}", "rfasst.\")}</Empty>}</Sec>;})()}"]),
   Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte={false}", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
   Object.freeze(["      </div>);})()}</SecZu>);\n}", "      </div>);})()}</Sec>);\n}"]),
+  Object.freeze(["Zu key={st} falte={false}", " key={st}"]),   // Z1 (24.12, 693b82a774a) : au téléphone, Genehmigt, Abgelehnt et Storniert sont de nouveau ouverts ; la paire d'avant reste, pour les révisions plus anciennes
   Object.freeze(["Zu key={st} falte={[\"genehmigt\",\"abgelehnt\",\"storniert\"].includes(st)", " key={st"]),
   Object.freeze(["      </SecZu>);})}{auVorschau&&<Date", "      </Sec>);})}{auVorschau&&<Date"]),
   Object.freeze(["Zu key={bi} anker=\"mat.baustelle\" falte={b.mat.length?false:\"0\"}", " key={bi} anker=\"mat.baustelle\""]),
   Object.freeze(["      </SecZu>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}", "      </Sec>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}"]),
 ]);
+/** P1 (24.12.2026, cac90e83c63, h166) : la Projektierung reçoit `wocheFertig` (« übernommen » n'est dit qu'après la réponse du serveur) ; nommée par Z5. */
+export const P1_APP = Object.freeze([Object.freeze(["wocheFertig={props.wocheFertig} ", ""])]);
 /** Z2 (24.12.2026, c4/z2-zahlen-1224, sans clé) : Kosten & Erlöse et Rentabilität disent les mêmes nombres ; nos fragments exacts, prouvés par finanzen-gleiche-zahlen-1224. */
 export const Z2_ZAHLEN_APP = Object.freeze([
   Object.freeze(["stK.alleKosten,stK.zuordnungen,stK.einstellungen,stK.fahrzeugPlan,", ""]),
@@ -897,7 +904,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...Z2_ZAHLEN_APP, ...CSS_BUERO_APP, ...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...P1_APP, ...Z2_ZAHLEN_APP, ...CSS_BUERO_APP, ...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
@@ -913,6 +920,8 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // S2 (24.12, 38cef096a40, h154) : Anträge sur tablette, le texte d'une demande n'est plus écrasé à côté du bouton ; nommé par Z5
+  Object.freeze([".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item{flex-wrap:wrap}.antr-item>.grow{flex:1 1 200px;min-width:min(100%,9rem)}", ".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}"]),
   // C2-UEBUNG O7 (9a447e04349, 24.12) : la case du coin reste au-dessus des noms qui défilent
   [".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}.table-scroll .tbl thead th:first-child{z-index:3}", ".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}"],
   // QM (49817e2dcfc) : la liste de choix d'une Abweichung n'a plus deux cadres ; `.jw` seul, le champ d'avant ne bouge pas
