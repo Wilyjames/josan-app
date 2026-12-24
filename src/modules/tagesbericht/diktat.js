@@ -18,6 +18,8 @@
 // ============================================================
 
 /** La clé de l'accord sur cet appareil (concept T5 §2.4 : « accord propre, clé tagesbericht:diktat »). */
+import { erlaubt, erlauben } from "../../lib/stimme/erlaubnis1225.js";
+
 export const DIKTAT_ZUSTIMMUNG_KEY = "tagesbericht:diktat";
 /** Le texte de l'accord (concept T5 §2.4, mot pour mot). */
 export const DIKTAT_ZUSTIMMUNG_TEXT = "Die Spracherkennung läuft nur auf diesem Gerät. Es wird kein Ton gespeichert oder gesendet.";
@@ -62,10 +64,7 @@ export function lokalBereitEinmal({ w = fenster() } = {}) {
 }
 
 /** L'accord de la personne sur cet appareil : true / false ; null quand le stockage ne répond pas. */
-export function zustimmungLesen(speicher) {
-  if (!speicher || typeof speicher.getItem !== "function") return null;
-  try { return speicher.getItem(DIKTAT_ZUSTIMMUNG_KEY) === "ja"; } catch { return null; }
-}
+export const zustimmungLesen = (speicher) => erlaubt(speicher, DIKTAT_ZUSTIMMUNG_KEY);
 
 /** Les micros d'un même écran (un par champ) écoutent l'accord ensemble : retiré sous un champ, il l'est partout. */
 const zuhoerer = new Set();
@@ -79,8 +78,7 @@ const zustimmungMelden = () => { for (const fn of [...zuhoerer]) { try { fn(); }
 
 /** Donner (ja) ou retirer l'accord. Rend vrai si le stockage l'a pris ; prévient alors tous les micros abonnés. */
 export function zustimmungSetzen(speicher, ja) {
-  if (!speicher || typeof speicher.setItem !== "function") return false;
-  try { if (ja) speicher.setItem(DIKTAT_ZUSTIMMUNG_KEY, "ja"); else speicher.removeItem(DIKTAT_ZUSTIMMUNG_KEY); } catch { return false; }
+  if (!erlauben(speicher, DIKTAT_ZUSTIMMUNG_KEY, ja)) return false;   // 25.12 : voller Speicher : gilt für die Sitzung
   zustimmungMelden();
   return true;
 }

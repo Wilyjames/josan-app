@@ -34,7 +34,8 @@ describe("die Folge wird zur ganzen Frage", () => {
     ["schick das Anna Musterfrau", "Schick Anna Musterfrau eine Nachricht: 1 Person arbeitet; Gleis Beispiel: Beispiel Ben."],
     ["kannst du ihm das bitte schicken", "Schick Beispiel Ben eine Nachricht: 1 Person arbeitet; Gleis Beispiel: Beispiel Ben."],
   ])("%s", (q, soll) => expect(satz(q)).toBe(soll));
-  it("eine ganze Frage beginnt von vorn: nichts wird übernommen", () => { for (const q of ["Wer fehlt morgen?", "Wo schläft Max Muster?", "Wer arbeitet am Montag bei Tunnel Probe?", "Schick Max Muster eine Nachricht: Bitte melde dich.", "Beispiel Ben ist heute krank", "sag ihm, dass er morgen um 6 kommen soll"]) expect(folgeLesen(q, G, O), q).toBe(null); });
+  it("eine ganze Frage beginnt von vorn: nichts wird übernommen", () => { for (const q of ["Wer fehlt morgen?", "Wo schläft Max Muster?", "Wer arbeitet am Montag bei Tunnel Probe?", "Schick Max Muster eine Nachricht: Bitte melde dich.", "Beispiel Ben ist heute krank"]) expect(folgeLesen(q, G, O), q).toBe(null); });
+  it("« sag ihm, dass … » : die Person von eben steht im Satz, der Rest bleibt Wort für Wort (A5, 24.12.)", () => { expect((folgeLesen("sag ihm, dass er morgen um 6 kommen soll", G, O) || {}).satz).toMatch(/^sag \p{Lu}[\p{L} -]+, dass er morgen um 6 kommen soll$/u); });
   it("der Tag gehört zur Woche der Frage davor", () => {
     const J = nach("Wer arbeitet am 04.01.2027 bei Gleis Beispiel?"); expect(satz("und am Dienstag?", J)).toBe("Wer arbeitet am 05.01.2027 bei Gleis Beispiel?");
     expect(satz("und am Montag?")).toBe("Wer arbeitet am Montag bei Gleis Beispiel?");   // lundi de cette semaine est passé : celui qui vient

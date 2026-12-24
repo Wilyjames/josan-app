@@ -50,6 +50,7 @@ function ohneZwillinge(basis, meins, server, wert, passt) {
   return weg.length ? { wert: wert.filter((x) => !(x && weg.includes(String(x.id)))), weg } : null;
 }
 
+const ohneTs = (x) => { const { ts, ...r } = x; void ts; return r; };
 /** state:conf2, par Schicht. → { wert, konflikte } ou null (doute). */
 export function zusagenFusion(basis, meins, server) {
   if (![basis, meins, server].every(obj)) return null;
@@ -66,7 +67,7 @@ export function zusagenFusion(basis, meins, server) {
       if (gleich(ss[f], bs[f])) { neu[f] = ms[f]; continue; }
       const x = ms[f], y = ss[f];
       if (!obj(x) || !obj(y) || !x.v || x.v !== y.v) return null;
-      if (x.st === y.st) continue;
+      if (x.st === y.st && (gleich(ohneTs(x), ohneTs(y)) || x.quelle !== "app" || y.quelle !== "app")) continue;   // même réponse : le serveur reste ; une raison plus récente de la personne elle-même ne se perd pas (A5 24.12)
       if (x.quelle !== "app" || y.quelle !== "app") return null;   // le bureau a répondu à sa place : une personne tranche
       const ich = String(x.ts || "") > String(y.ts || "");
       neu[f] = ich ? x : y; konflikte.push({ pfad: `${k}.schichten.${f}`, server: y, meins: x, gewinner: ich ? "meins" : "server" });
@@ -169,11 +170,13 @@ export function nachsendenDoppelt(key, { basis, meins, server, wert } = {}, an =
   return null;
 }
 
+/** L'identité entière, pas un morceau : la place 1 (« …_0_1_1 ») n'est pas la place 12 (« …_0_1_12 »), A5 24.12. */
+const nennt = (id, x) => { const z = /[\p{L}\p{N}]/u; for (let i = id.indexOf(x); i >= 0; i = id.indexOf(x, i + 1)) if (!z.test(id[i - 1] || "") && !z.test(id[i + x.length] || "")) return true; return false; };
 /** Les cloches d'un geste qui ne repart pas : `json` de state:notifv2 en file → le même sans elles, ou null (rien à retirer). */
 export function glockenOhne(json, weg) {
   try {
     const l = JSON.parse(json), ids = (weg || []).filter((x) => String(x).length >= 6); if (!Array.isArray(l) || !ids.length) return null;
-    const rest = l.filter((g) => !(g && ids.some((x) => String(g.id || "").includes(x))));
+    const rest = l.filter((g) => !(g && ids.some((x) => nennt(String(g.id || ""), String(x)))));
     return rest.length === l.length ? null : JSON.stringify(rest);
   } catch { return null; }
 }
