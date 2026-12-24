@@ -23,7 +23,7 @@ import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVor
 import { satzOhneRecht, satzSatz } from "../satzUngelesen.js"; import { useLohnStandMelden } from "../../zwillingZustand/lohnStand1223.js"; import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
-import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
+import "../pruefRuhig1224.css"; import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
 
 const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 
@@ -35,6 +35,17 @@ const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
  */
 /** Le nom d'un responsable : le libellé du profil, ou « Mitarbeiter ». */
 const verantwortlichWort = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : (DROLE_LABEL[r] || r));
+
+/** « Kommt wieder » : dieselbe Ursache in denselben Monaten wird eine Gruppe. PUR. */
+const wiederholtNachUrsache = (liste) => {
+  const m = new Map();
+  for (const w of liste) {
+    const k = `${w.satz}|${w.monate.join("|")}`;
+    if (!m.has(k)) m.set(k, { satz: w.satz, monate: w.monate, wer: [] });
+    m.get(k).wer.push(w);
+  }
+  return [...m.values()];
+};
 
 export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, drole = null, vormonate = null,
@@ -154,15 +165,15 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             : luecke ? <span className="pa-satz" role="alert" data-testid="lohn-pruef-luecke">{tt(luecke.text)}</span> : kopf.abschliessbar && !offenPunkte.length
             ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-frei">{tt(leerSatz("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.", QUELLE.lohn))}</span>
             : <span className="pa-satz" data-anker="lohn-pruef-beifahrer-offen">
-              {tt("Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“):")}{/* 04.11.2026 · AUD-D16-G5-002 : le bouton s'appelle « Trotzdem schließen » — le texte le dit */}
-              {offenPunkte.map((p) => (
+              <span className="pa-frage">{tt("Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“):")}</span>{/* 04.11.2026 · AUD-D16-G5-002 : le bouton s'appelle « Trotzdem schließen » — le texte le dit · 24.12 (Chef) : une ligne par point, le nombre devant */}
+              <span className="pa-punkte">{offenPunkte.map((p) => (
                 <span key={p.typ} className="pa-punkt">
                   <span className="kf-chip rot">{p.anzahl}</span> {tt(p.satz)}
-                </span>))}
+                </span>))}</span>
             </span>}
         </div>
         {smart ? <><PruefVorschau monat={monat} heute={heute} punkte={punkte} pruefung={pruefung} offen={offen} abschluss={abschluss} /><PruefFrage welt={welt} onZiel={onZiel} darf={darf} nachweise={nachweise} /></> : null}
-        {sperre && sperre.art === "frage" && <div className="hint orange" role="alert" data-testid="lohn-pruef-frueher">⚠ {tt(sperre.text)}</div>}<div className="hint">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
+        {sperre && sperre.art === "frage" && <div className="hint orange" role="alert" data-testid="lohn-pruef-frueher">⚠ {tt(sperre.text)}</div>}
 
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
             l'écart au mois précédent. Trois chiffres, pas un tableau. */}
@@ -200,7 +211,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
           {sim.ausfallStunden > 0 &&
             <div className="kf-zahl"><b className="tnum amber">{zahlDe(sim.ausfallStunden)} h</b>
               <span>{tt("Ausfallschichten")}</span></div>}
-        </div>{(konstatOffen > 0 || (bstStand && (bstStand.unbestaetigt > 0 || bstStand.abweichung > 0))) && <div className="hint orange" style={{ marginTop: 8 }}>{/* Foto 3 : les deux sous-avis de la Kachel « Stunden » la faisaient éclater (et, flex oblige, toute la rangée avec elle). Ils se lisent maintenant SOUS la rangée, une ligne chacun, dans l'avis orange existant. */}{konstatOffen > 0 && <div data-anker="lohn-pa-konstat-offen">⏳ {konstatOffen} {tt("Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt")}</div>}{bstStand && bstStand.unbestaetigt > 0 && <div data-anker="lohn-pa-unbestaetigt">✋ {bstStand.unbestaetigt} {tt("Schichten nicht bestätigt — nicht bezahlt")}{bstStand.fremd > 0 ? ` · ${bstStand.fremd} ${tt("Bestätigungen unter Namen, die im Plan fehlen")}` : ""}</div>}{bstStand && bstStand.abweichung > 0 && <div data-anker="lohn-pa-zwei-richter">⚖ {bstStand.abweichung} {tt("Schichten im Plan bestätigt, im Lohn nicht gezählt — zwei Prüfungen urteilen verschieden")}</div>}</div>}{smart ? <PruefOffen offen={offen} sd={sd} darf={darf} /> : null}
+        </div>{(konstatOffen > 0 || (bstStand && (bstStand.unbestaetigt > 0 || bstStand.abweichung > 0))) && <div className="hint orange" style={{ marginTop: 8 }}>{/* Foto 3 : les deux sous-avis de la Kachel « Stunden » la faisaient éclater (et, flex oblige, toute la rangée avec elle). Ils se lisent maintenant SOUS la rangée, une ligne chacun, dans l'avis orange existant. */}{konstatOffen > 0 && <div data-anker="lohn-pa-konstat-offen">{konstatOffen} {tt("Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt")}</div>}{bstStand && bstStand.unbestaetigt > 0 && <div data-anker="lohn-pa-unbestaetigt">{bstStand.unbestaetigt} {tt("Schichten nicht bestätigt — nicht bezahlt")}{bstStand.fremd > 0 ? ` · ${bstStand.fremd} ${tt("Bestätigungen unter Namen, die im Plan fehlen")}` : ""}</div>}{bstStand && bstStand.abweichung > 0 && <div data-anker="lohn-pa-zwei-richter">{bstStand.abweichung} {tt("Schichten im Plan bestätigt, im Lohn nicht gezählt — zwei Prüfungen urteilen verschieden")}</div>}</div>}{smart ? <PruefOffen offen={offen} sd={sd} darf={darf} /> : null}
 
         {(anomalien.length > 0 || nullEuro.length > 0) &&
           <div className="pa-tabs no-print" role="tablist" data-anker="lohn-pruef-gruppierung">
@@ -252,7 +263,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
               return (
                 <div key={"nulleuro:" + z.name + "#" + z.maId} className="kf-item rot">
                   <div className="kf-item-h">
-                    <b className="kf-item-t">👤 {z.name}</b>
+                    <b className="kf-item-t">{z.name}</b>
                     <span className="grow" />
                     <span className="kf-chip rot">{tt("Null-Euro-Schicht")}: {z.n}</span>
                   </div>
@@ -275,7 +286,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             {jeMa.map(([name, liste]) => (
               <div key={name} className={"kf-item " + (liste.some((a) => a.schwere === "hoch") ? "rot" : "orange")}>
                 <div className="kf-item-h">
-                  <b className="kf-item-t">👤 {liste[0].name}</b>
+                  <b className="kf-item-t">{liste[0].name}</b>
                   <span className="grow" />
                   <span className="kf-chip grau">{liste.length} {tt("Punkt(e)")}</span>
                   <button className="linkbtn no-print"
@@ -339,12 +350,21 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             ? <div className="fns" data-anker="lohn-pruef-gedaechtnis-stumm">{tt(satzOhneRecht() ? "nur Lohnbüro" : Array.isArray(vormonate) ? "nicht gelesen" : "wird gelesen")}</div>
             : gedaechtnis.wiederholt.length
               ? <div className="kf-liste">
-                {gedaechtnis.wiederholt.map((w) => (
-                  <div key={w.name + w.typ + (w.maId || "")} className="kf-item" data-anker="lohn-pruef-wiederholt">
-                    <div className="kf-item-h"><b className="kf-item-t">👤 {w.name}</b><span className="grow" />
-                      <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
-                    <div className="fns">{tt(w.satz)} · {w.monate.map(monthLabel).join(", ")}</div>
-                  </div>))}
+                {/* 24.12 (Chef) : dieselbe Ursache bei mehreren Personen ist eine Zeile ; die Namen stehen einen Klick darunter. */}
+                {wiederholtNachUrsache(gedaechtnis.wiederholt).map(({ satz, monate, wer }) => {
+                  const wann = monate.map(monthLabel).join(", ");
+                  return wer.length > 2
+                    ? <details key={satz + wann} className="kf-item pa-gruppe" data-anker="lohn-pruef-wiederholt">
+                      <summary><b className="kf-item-t">{wer.length} {tt("Personen")}: {tt(satz)}</b> <span className="fns">{wann}</span></summary>
+                      <ul>{wer.map((w) => <li key={w.name + (w.maId || "")}>{w.name}</li>)}</ul>
+                    </details>
+                    : wer.map((w) => (
+                      <div key={w.name + w.typ + (w.maId || "")} className="kf-item" data-anker="lohn-pruef-wiederholt">
+                        <div className="kf-item-h"><b className="kf-item-t">{w.name}</b><span className="grow" />
+                          <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
+                        <div className="fns">{tt(w.satz)} · {wann}</div>
+                      </div>));
+                })}
               </div>
               : <div className="fns">{tt(oderLuecke("Nichts wiederholt sich in den gelesenen Monaten.", QUELLE.lohn))}</div>}
           {smart && welt ? <PruefOrte orte={welt.orte} /> : null}
@@ -381,6 +401,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             </div>
           );
         })()}
+        <div className="fns pa-fuss">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
       </div>
     </section>
   );

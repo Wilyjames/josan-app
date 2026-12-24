@@ -38,7 +38,31 @@ export const DELTAS_1218 = Object.freeze([
     dazu: Object.freeze([Object.freeze({ ablaufGanz: false,
       zeile: Object.freeze({ ablauf_id: "projekte_ablauf_projekt_aufsetzen", ablauf_name: "Projekt aufsetzen: anlegen, Baustellen zuordnen, Soll, Preise, Machbarkeit", nr: 7, titel: "Art des Auftrags und Vertragspriorität setzen", profil: "projektmanager", auch: Object.freeze(["master", "chefin"]), frist_werktage: null }) })]),
   }),
+  // S5 + SRV2 24.12.2026 : l'assistant s'appelle Wily. Des noms seulement [champ, posé hier, dans le code] ; aucun pas de plus, aucun de moins.
+  Object.freeze({
+    migration: "20261224007200_wily_name_1224",
+    renvois: Object.freeze([]),
+    weg: Object.freeze([]),
+    zeilen: Object.freeze([]),
+    namen: Object.freeze([
+      Object.freeze(["ablauf_name", "Einplanung über den Josan-Assistenten", "Einplanung über Wily"]),
+      Object.freeze(["ablauf_name", "Josan im Plan handeln lassen", "Wily im Plan handeln lassen"]),
+      Object.freeze(["ablauf_name", "Josan lernt aus Rückmeldungen", "Wily lernt aus Rückmeldungen"]),
+      Object.freeze(["ablauf_name", "Josan-Auftrag: Entwurf, Ja, Ausführung, Rückgängig", "Wily-Auftrag: Entwurf, Ja, Ausführung, Rückgängig"]),
+      Object.freeze(["ablauf_name", "KI-Modell für Josan ein- oder ausschalten (Chefin)", "KI-Modell für Wily ein- oder ausschalten (Chefin)"]),
+      Object.freeze(["ablauf_name", "Meldung über den Josan-Assistenten senden", "Meldung über Wily senden"]),
+      Object.freeze(["ablauf_name", "Wochenbild der Josan-Bilanz festhalten", "Wochenbild der Wily-Bilanz festhalten"]),
+      Object.freeze(["titel", "Frage an Josan im Wochenplan — Josan benachrichtigt", "Frage an Wily im Wochenplan — Wily benachrichtigt"]),
+      Object.freeze(["titel", "Josan (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen", "Wily (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen"]),
+      Object.freeze(["titel", "Josan-Assistent: Einplanung zurücknehmen", "Wily: Einplanung zurücknehmen"]),
+      Object.freeze(["titel", "Josan-Assistent: Meldung senden", "Wily: Meldung senden"]),
+      Object.freeze(["titel", "Josan-Assistent: Person auf Schicht einplanen", "Wily: Person auf Schicht einplanen"]),
+    ]),
+  }),
 ]);
+
+/** Une ligne du catalogue du code avec les noms que les migrations posées avant le changement portaient. */
+export const mitAltemNamen = (z) => { const o = { ...z }; for (const d of DELTAS_1218) for (const [feld, alt, neu] of d.namen || []) if (o[feld] === neu) o[feld] = alt; return o; };
 
 /** Le texte de 20261216300000 tel qu'il serait avec les renvois des deltas (comparaison au générateur). */
 export function signalePlanNachDeltas(sql) {
@@ -50,7 +74,7 @@ export function signalePlanNachDeltas(sql) {
 /** Le catalogue tel que les migrations GÉNÉRÉES l'ont posé (400000, 201400) : le catalogue du code + les lignes qu'un delta
  *  a retirées depuis, à leur place, moins les lignes qu'un delta a AJOUTÉES depuis (dazu). → { zeilen, ablaeufeDazu } */
 export function katalogGepostet(code) {
-  const out = [...code]; let ablaeufeDazu = 0;
+  const out = code.map(mitAltemNamen); let ablaeufeDazu = 0;
   for (const d of DELTAS_1218) for (const z of d.zeilen || []) {
     const i = out.findIndex((r) => `${r.ablauf_id}#${r.nr}` === z.nach);
     if (i < 0) throw new Error(`deltas-1218 : ancre ${z.nach} absente du catalogue du code`);

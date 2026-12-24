@@ -26,7 +26,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // `SCHREIB_BEREICHE.unterkunft` dit non. La lecture, elle, ne change pas.
 import { darfSchreiben } from "../../../lib/roles.js";
 import { vertraegeAusHausdaten, vertragZurFiche } from "../anlegenMitVertrag.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_VERTRAG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; /* T2 (24.12.2026), clé zwilling:folgen_vor_geste_1224 */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
   nebenkosten: "", kaution: "", zyklus: "monatlich", kuendigungsfristTage: "" };
 const Z_FARBE = { Bezahlt: "green", Teilbezahlt: "amber", Überfällig: "red",
@@ -373,7 +373,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                   {darfIchSchreiben && !beendet && <button className="btn-ghost sm" onClick={() => planErzeugen(v)}
                     title={tt("Fällige Monate als Zahlungsplan anlegen — bereits vorhandene bleiben unangetastet")}>
                     📅 {tt("Zahlungsplan bis heute")}</button>}
-                  {darfIchSchreiben && !beendet && !vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft-vertrag-beenden" data-id={v.id} onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
+                  {darfIchSchreiben && !beendet && !vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft-vertrag-beenden" data-id={v.id} onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}{darfIchSchreiben && !beendet && !vorBeginn ? <FolgenTor geste="unterkunft_ende" still daten={{ hausId: v.unterkunftId, name: (hausVon(v.unterkunftId) || {}).name }} toast={toast} /> : null}
                   {darfIchSchreiben && vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft.vertrag.stornieren"
                     title={tt("Der Vertrag hat noch nicht begonnen — stornieren statt beenden")}
                     onClick={() => stornieren(v)}>✖ {tt("Vertrag stornieren")}</button>}

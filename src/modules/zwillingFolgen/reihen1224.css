@@ -1,0 +1,46 @@
+/* 24.12.2026 · CSS-BUERO (ordre du Chef, 17:33 : seulement des écrans premium, clé allumée).
+   Anträge au bureau : la ligne d'une demande garde sa largeur, ses boutons restent à droite, et ce que le geste provoque passe dessous, sur toute la largeur.
+   Avant, la suite prenait la place du nom : une colonne de 136 px sur 560 de haut, et l'aperçu écrasé à 2 px. La liste est entière, sans boîte qui défile. */
+@media screen and (min-width: 641px) {
+  .rf-komm-antr.rf-komm-antr .sec-b:has(> .antrag-row) { max-height: none; padding-block: 4px 12px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .rf-komm-antr.rf-komm-antr .antrag-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto auto auto auto; align-items: start; gap: 12px 0; padding: 16px 0; }
+  .rf-komm-antr.rf-komm-antr .antrag-row > .antrag-ic { grid-row: 1; }
+  .rf-komm-antr.rf-komm-antr .antrag-row > .antrag-body { grid-column: 2; grid-row: 1; padding-inline: 12px 8px; min-width: 0; }
+  .rf-komm-antr.rf-komm-antr .antrag-row > .antrag-btns { display: contents; }
+  .rf-komm-antr.rf-komm-antr .antrag-btns > :is(button, .fns) { grid-row: 1; margin: 0 0 0 8px; }
+  .rf-komm-antr.rf-komm-antr .antrag-btns > button { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; white-space: nowrap; }
+  .rf-komm-antr.rf-komm-antr .antrag-btns > .fns { align-self: start !important; max-width: 16rem; line-height: 36px; }
+  .rf-komm-antr.rf-komm-antr .antrag-btns > :not(button, .fns) { grid-column: 2 / -1; width: auto; max-width: none; min-width: 0; margin: 0 0 0 12px; }
+  .rf-komm-antr.rf-komm-antr .antrag-t { font-size: 15px; line-height: 20px; }
+  .rf-komm-antr.rf-komm-antr .antrag-t > b { font-weight: 600; }
+  .rf-komm-antr.rf-komm-antr .antrag-body :is(.antrag-d, .linkbtn) { font-size: 14px; line-height: 21px; }
+  .rf-komm-antr.rf-komm-antr .antrag-body :is(.antrag-m, .fns) { font-size: 12.5px; line-height: 18px; }
+  .rf-komm-antr.rf-komm-antr .antrag-body > .ln-panel { margin: 8px 0 0 !important; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .rf-komm-antr.rf-komm-antr .antrag-body .linkbtn { min-height: 28px; font-weight: 500; }
+  .rf-komm-antr.rf-komm-antr .zp-impakt { border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .rf-komm-antr.rf-komm-antr .zp-impakt > summary { padding: 0; }
+  /* « Krank gemeldet », « brauchen Ersatz » : deux petites listes, pas un cadre en pointillé */
+  .rf-komm-antr.rf-komm-antr > .hint[data-anker="antr.ersatz-oben"] { padding: 16px 20px; border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); color: var(--tinte); font-size: 14px; line-height: 21px; }
+  .rf-komm-antr.rf-komm-antr > .hint[data-anker="antr.ersatz-oben"] b { font-size: 15px; line-height: 20px; font-weight: 600; }
+}
+/* Fenêtre étroite : la demande prend toute la largeur, ses boutons passent dessous. */
+@media screen and (min-width: 641px) and (max-width: 1200px) {
+  .rf-komm-antr.rf-komm-antr .antrag-row { grid-template-columns: 38px minmax(0, 1fr); }
+  .rf-komm-antr.rf-komm-antr .antrag-row > .antrag-body { padding-right: 0; }
+  .rf-komm-antr.rf-komm-antr .antrag-row > .antrag-btns { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px 8px; grid-column: 2; padding-left: 12px; }
+  .rf-komm-antr.rf-komm-antr .antrag-btns > :is(button, .fns) { margin: 0; }
+  .rf-komm-antr.rf-komm-antr .antrag-btns > :not(button, .fns) { flex: 1 1 100%; margin: 0; }
+}
+/* La ligne des suites, partout où elle est : un trait fin au lieu d'un cadre, et le bouton plein reste celui du geste. */
+.zfg.zfg.zfg { margin: 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; }
+.zfg.zfg.zfg .zfg-zahl { font-size: 15px; line-height: 21px; font-weight: 650; }
+.zfg.zfg.zfg .zfg-was { font-size: 14px; line-height: 21px; }
+.zfg.zfg.zfg .zfg-was b { font-weight: 600; }
+.zfg.zfg.zfg .zfg-satz { gap: 0 8px; }
+.zfg.zfg.zfg .zfg-tun > button { min-height: 36px; padding: 0 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--tinte); }
+.zfg.zfg.zfg[data-art="ruhig"], .zfg.zfg.zfg[data-art="rechnet"] { font-size: 14px; line-height: 21px; }
+.zfg.zfg.zfg .zfg-auf { margin-top: 12px; }
+.zfg.zfg.zfg .zfg-auf h4 { padding: 12px 0 4px; font-size: 12.5px; line-height: 18px; font-weight: 600; color: var(--tx-muted); }
+.zfg.zfg.zfg .zfg-auf :is(li, p) { font-size: 14px; line-height: 21px; }
+.zfg.zfg.zfg .zfg-auf p { padding: 2px 0; }
+@media (max-width: 640px) { .zfg.zfg.zfg .zfg-tun > button { min-height: 44px; } }

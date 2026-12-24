@@ -15,7 +15,9 @@
 - Rien de touché : « Keine geplante Schicht betroffen. Der Plan bleibt, wie er ist. » Pas lu : la ligne se tait, l'aperçu d'hier reste.
 
 ## Gestes branchés
-- Lot 1 : Urlaub genehmigen (Verwaltung), par `ImpaktVorschau`.
+- Lot 1 : Urlaub genehmigen (Anträge), par `ImpaktVorschau`.
+- Lot 2a : Krankmeldung bestätigen (Anträge) ; Rückmeldung erfassen, « Wenn abgelehnt » (Bestätigungen).
+- Lot 3 : Fuhrpark, un véhicule passe en Werkstatt ou stillgelegt (au-dessus de « Fahrzeug speichern ») ; Unterkunft, « Vertrag beenden » (seulement quand une Schicht est touchée). Par `FolgenTor`.
 
 ## Ce qu'elle ne fait pas encore
 - Les autres gestes (lots suivants) ; une semaine que l'app n'a pas chargée (la ligne se tait).

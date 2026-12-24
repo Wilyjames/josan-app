@@ -2,9 +2,9 @@
 // pour la Tagesübersicht et la Wochenbilanz. `ausser(e)` : absence accordée ou Schicht refusée, comptée dans aucun des deux.
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 
-export function schichtZahlen(week, ausser = null) {
+export function schichtZahlen(week, ausser = null, abgesagt = null) {   // 24.12 : `abgesagt(e)` = nach dem Ja abgesagt, weiter geplant, nicht mehr bestätigt (wie die Bilanz im Wochenplan)
   const g = week ? weekEinsaetze(week).filter((e) => geplanteSchicht(e) && !(ausser && ausser(e))) : [];
-  const b = g.filter((e) => e.wirk && e.wirk.zaehlt), netto = (l) => l.reduce((s, e) => s + e.net, 0);
+  const b = g.filter((e) => e.wirk && e.wirk.zaehlt && !(abgesagt && abgesagt(e))), netto = (l) => l.reduce((s, e) => s + e.net, 0);
   return { geplant: g.length, bestaetigt: b.length, nettoGeplant: netto(g), nettoBestaetigt: netto(b) };
 }
 

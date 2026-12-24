@@ -23,3 +23,11 @@ it("« Plane … mit einer SA und zwei SI » sans nom va au Planungsassistent ; 
   expect(bueroBefehl("Plane Enno Sandmark am 28.12. als SI in Testdorf BÜ ein", { welt: w, kontext: k, jetzt: JETZT })).toBe(null);
   expect(bueroBefehl("Plane Testdorf BÜ am Montag", { welt: w, kontext: k, jetzt: JETZT })).toBe(null);
 });
+it("le Planungsassistent reçoit des jours : les dates de la semaine ouverte deviennent Montag, Dienstag … ; les autres restent", async () => {
+  const { planSatzFuer } = await import("../../modules/assistent/handelnBuero.js"); const w = { tag: "28.12-03.01.27", monday: "2026-12-27T23:00:00.000Z" };
+  expect(planSatzFuer("Plane Testdorf BÜ vom 28.12. bis 30.12. von 7 bis 15 Uhr mit einer SA und zwei SI", w)).toBe("Plane Testdorf BÜ Montag bis Mittwoch von 7 bis 15 Uhr mit einer SA und zwei SI");
+  expect(planSatzFuer("Kopiere Hanau Montag, den 28.12. auf Samstag, den 02.01.", w)).toBe("Kopiere Hanau Montag auf Samstag"); expect(planSatzFuer("Such einen Ersatz für Max Muster am 28.12.2026", w)).toBe("Such einen Ersatz für Max Muster am Montag");
+  expect(planSatzFuer("Such einen Ersatz für Max Muster am 12.01.", w)).toBe("Such einen Ersatz für Max Muster am 12.01."); expect(planSatzFuer("Kopiere die Woche 53 auf die Woche 1", w)).toBe("Kopiere die Woche 53 auf die Woche 1"); expect(planSatzFuer("x 28.12.", null)).toBe("x 28.12.");
+  const b = bueroBefehl("Plane Testdorf BÜ vom 28.12. bis 30.12. von 7 bis 15 Uhr mit einer SA und zwei SI", { welt: { data: { stammdaten: { mitarbeiter: [] }, weeks: [w] } }, kontext: { drole: "master", person: { name: "E" } }, jetzt: JETZT });
+  expect(b.auftrag.schritte[0].args).toEqual({ satz: "Plane Testdorf BÜ Montag bis Mittwoch von 7 bis 15 Uhr mit einer SA und zwei SI", weekTag: "28.12-03.01.27" }); expect(b.entwurf.zeilen[1][1]).toContain("28.12.");
+});

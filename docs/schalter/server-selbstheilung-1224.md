@@ -17,3 +17,5 @@
 **Grenzen** : steht pg_cron ganz, steht auch der Wächter; der Schirm sagt es nach 5 Minuten. Eine Aufgabe, die eine Edge-Funktion nur anstößt, gilt als gelungen, sobald die Anfrage in der Warteschlange liegt: ein Fehler in der Edge-Funktion selbst wird hier nicht gesehen.
 
 **Empfehlung: an**, nach der Migration. Danach `SERVER_JOBS_NOCH_NICHT` → `SERVER_JOBS` und zwei Namen in `namen1219.js`.
+
+**24.12., 17:40 — leichter (Migration 20261224008200)** : in der Produktion brauchte der Wächter 1,4 s je Minute. Er las für jede der 74 Aufgaben zweimal die letzten 5 000 Läufe von pg_cron. Jetzt liest er sie einmal je Durchgang. Dieselbe Frage, dieselben Grenzen, dieselben Entscheidungen. Gemessen am lokalen PostgreSQL (74 erfundene Aufgaben, 6 000 Läufe): 91 ms → 43 ms je Durchgang. In der Produktion noch nicht gemessen.

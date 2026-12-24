@@ -8,9 +8,12 @@ export const DATEI_BLEIBT = [
   /^src\/lib\/dispo\/wocheErsetzenPlan\.js$/, /^src\/lib\/export\//, /^src\/lib\/smart\/quellenWorte\.js$/, /^src\/modules\/dokumentation\/logic\.js$/,
   /BaustelleEigentum\.jsx$/, /^src\/modules\/einsatzsteuerung\/zusatz\.js$/, /TeamPushHinweis\.jsx$/, /MaPlan\.jsx$/, /teamPush\.js$/,
   /^src\/modules\/notifications\/ereignisse\.js$/, /kommRubriken\.js$/, /StatistikBereich\.jsx$/, /josanFormular\.js$/,
+  // le texte légal Art. 13 DSGVO (Textfassung 5, validée et confirmée par les gens) : un mot changé demande une nouvelle Textfassung, au Chef de le dire
+  /^src\/modules\/tagesbericht\/konstanten\.js$/,
 ];
 /** L'entreprise ou l'app, reconnue à ses mots voisins. `#` = la place de « Josan ». */
 const FIRMA = [
+  /@#/, /#\.(?:DE|de|com|app)/,
   /#[- ](Bahnbetrieb|GmbH|Cockpit|Crew|Team|Test|Formular|Maßnahme|Netz|Export|Bestand|Datenbestand|Backup|Baukasten|Kommunikation|Mitarbeiter|Rechnung)/,
   /#-App(?!-Hülle)/, /[Ww]illkommen bei #/, /nicht (von|bei) „?#/, /Auftrag #["'`]?$/, /, nicht #/, /ob # oder eine Fremdfirma/, /\(# \/ Fremdfirma/, /mit „#“ gefüllt/, /InfraGO \/ #/,
   /Eingang bei #/, /Nutzen für #/, /was die V2 # bringt/, /Gesundheit von # selbst/, /Apps › #/, /# folgen/, /# speichert keine Aufnahme/, /# und Bezad/, /#\.invalid/, /von # per E-Mail/, /# stellt eine Verbesserung/,

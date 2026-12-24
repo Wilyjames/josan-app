@@ -7,7 +7,7 @@ import { STIMME_KEY } from "../../modules/assistent/stimme.js";
 
 const speicher = (ja) => ({ getItem: (k) => (k === STIMME_KEY && ja ? "ja" : null), setItem: () => {}, removeItem: () => {} });
 
-describe("der gehörte Text wird für Wily lesbar", () => {
+describe("der gehörte Text wird für Josan lesbar", () => {
   it("Zahlwörter", () => {
     expect(zahlwort("vierzehn")).toBe(14); expect(zahlwort("zweiundfünfzig")).toBe(52); expect(zahlwort("dreißig")).toBe(30);
     expect(zahlwort("hundertzwanzig")).toBe(120); expect(zahlwort("ein")).toBe(null); expect(zahlwort("eine")).toBe(null); expect(zahlwort("schicht")).toBe(null);

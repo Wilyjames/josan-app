@@ -369,11 +369,14 @@ const INDEX_NACHHOLEN="dateiindex:nachholen";
 function ohneNetzJetzt(){return typeof navigator!=="undefined"&&navigator&&navigator.onLine===false;}
 function nachholenLesen(){try{const r=JSON.parse(globalThis.localStorage?.getItem(INDEX_NACHHOLEN)||"[]");return Array.isArray(r)?r.filter((x)=>typeof x==="string"&&x):[];}catch{return[];}}
 function indexNachholenMerken(ids){try{globalThis.localStorage?.setItem(INDEX_NACHHOLEN,JSON.stringify([...new Set([...nachholenLesen(),...ids])]));}catch{/* stockage privé : le dépôt reste non indexé, comme avant */}}
-let nachholenLauf=null;
+let nachholenLauf=null,anmeldeUhr=null;
+const kontoBekannt=()=>{try{const s=globalThis.window&&window.storage;return !s||typeof s.kontoId!=="function"||!!s.kontoId();}catch{return false;}};
+function nachAnmeldung(){if(!anmeldeUhr)anmeldeUhr=setTimeout(()=>{anmeldeUhr=null;dateiIndexNachholen();},3000);}
 /** Écrit les lignes d'index notées hors ligne. Rend la liste restée en attente. */
 export function dateiIndexNachholen(){
   if(nachholenLauf)return nachholenLauf;
   const lauf=(async()=>{
+    if(nachholenLesen().length&&!kontoBekannt()){nachAnmeldung();return nachholenLesen();}   // MA-3 24.12 (F2) : écran de connexion : écrite sans compte, la ligne se garait pour toujours (« konto_unbekannt »)
     for(const id of nachholenLesen()){
       if(ohneNetzJetzt())break;
       try{const r=await dateiIndexieren(id);if(r===null)break;}catch{break;}

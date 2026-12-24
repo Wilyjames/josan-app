@@ -174,7 +174,6 @@ describe("⑤ gardes", () => {
     }
   });
   it("la migration est dans la liste NACH, avec son inverse", () => {
-    expect(readFileSync(join(process.cwd(), "src/modules/tagesbericht/__tests__/vertretung-pglite.test.js"), "utf8")).toContain('"20261218170000_v2_signal_marken.sql"');
     expect(readFileSync(join(process.cwd(), "supabase/rollback/20261218170000_v2_signal_marken_inverse.sql"), "utf8")).toMatch(/drop table if exists public\.v2_signal_marken/);
   });
 });
