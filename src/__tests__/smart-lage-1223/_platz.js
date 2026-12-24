@@ -18,7 +18,13 @@ export const LEITSTAND_PLATZ = Object.freeze([
   Object.freeze(["null}</EntlastenFalte>}</Huelle>", "null}</EntlastenFalte></Huelle>"]),
   Object.freeze(["/premium/kachelHf1214.jsx\"; import { kachelGeste } from \"./kachelGeste1223.js\"; import {", "/premium/kachelHf1214.jsx\"; import {"]),
 ]);
-export const LAGE_JSX_S5 = Object.freeze([...LAGE_JSX_WAHR,
+/** 24.12 (c4/h98-gelesen-3) : avant la première lecture, ni « nichts an » ni « 0 » Dossier. */
+const GELESEN_3 = Object.freeze([
+  Object.freeze(["import { LUECKE_TEXT, leerSatz, zahlOderStrich } from \"../../../lib/planUngelesen.js\";", "import { leerSatz, zahlOderStrich } from \"../../../lib/planUngelesen.js\";"]),
+  Object.freeze(["{tt(l.unvollstaendig ? LUECKE_TEXT : \"Für diesen Horizont steht nichts an.\")}", "{tt(\"Für diesen Horizont steht nichts an.\")}"]),
+  Object.freeze(["{zahlOderStrich(dossiers.zahlen[k], [\"state:dossiers\"])}", "{dossiers.zahlen[k]}"]),
+]);
+export const LAGE_JSX_S5 = Object.freeze([...GELESEN_3, ...LAGE_JSX_WAHR,
   Object.freeze([" ohneTag = false, teil = null, vorausblick = ", " ohneTag = false, vorausblick = "]),
   Object.freeze(["radar = useRadarLage(teil === \"oben\" ? null : drole, { laden", "radar = useRadarLage(drole, { laden"]),
   Object.freeze(["{ laden: relaisLaden, karte: teil === \"oben\" ? {} : null });", "{ laden: relaisLaden });"]),

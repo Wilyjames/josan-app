@@ -5,7 +5,7 @@
 //  Derrière `read_from["cockpit:metier"]` (AUS : rien ne se monte, aucune
 //  lecture de plus). Chiffres : logik.js (la file existante, ses droits).
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { useWasFehlt } from "../smart/lageEhrlich.js";
 import { tt } from "../../i18n.js"; import GeleseneZahl from "../gemeinsam/GeleseneZahl.jsx";   // C4 23.12 : une source tombée → « – », pas 0
 import { isoDay } from "../../lib/dates.js";
 import { useMeineTodos } from "../todo/hooks.js";
@@ -60,7 +60,7 @@ export function CockpitMetierAnsicht({ kennzahlen, aufgaben, onGehZu, nichtGeles
 function CockpitMetierInnen({ drole, kontoId, welt, onGehZu }) {
   const wer = useMemo(() => ({ rolle: drole, id: kontoId || null }), [drole, kontoId]);
   const td = useMeineTodos(wer);
-  const kennzahlen = useMemo(() => metierKennzahlen(drole, welt), [drole, welt]);
+  const fehlt = useWasFehlt(), kennzahlen = useMemo(() => metierKennzahlen(drole, welt).map((z) => (fehlt && z.wert === 0 ? { ...z, wert: null } : z)), [drole, welt, fehlt]);   // 24.12 : un 0 avant la première lecture n'est pas compté
   const heute = isoDay(new Date());
   const aufgaben = useMemo(() => (td.laedt || td.leseFehler ? null : faelligeAufgaben(td.alleTodos, { rolle: drole, id: kontoId || null, heute })),   // M3 audit-fix 08.12 (11) : non lues → « nicht geladen », jamais « keine fälligen »
     [td.laedt, td.leseFehler, td.alleTodos, drole, kontoId, heute]);
