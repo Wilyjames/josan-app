@@ -130,7 +130,7 @@ export function Karte({ k, quellen, regeln, offen = false }) {
       {k.erloes ? <p>Rechnungen: {k.erloes.fakturiert == null ? NG : `${euro(k.erloes.fakturiert)} gestellt`}, {euro(k.erloes.eingegangen)} eingegangen, {k.erloes.offen == null ? `offen ${NG}` : `${euro(k.erloes.offen)} offen`}.</p> : null}
       {nt ? <p>Nachträge: {euro(nt.genehmigt)} genehmigt, {euro(nt.offen)} offen.</p> : k.art === "projekt" ? <p>Nachträge: {NG}</p> : null}
       <h4>Bis zum Projektende</h4>
-      {P ? <p data-wirt-prognose>Bei gleichem Verlauf: Kosten {euro(P.kosten)}, Erlös {euro(P.erloes)}, Ergebnis {euro(P.ergebnis)}. Noch {mehrzahl(P.tageRest, "Tag", "Tage")}.</p> : <p>{k.prognoseGrund}</p>}
+      {P ? <p data-wirt-prognose>Bei gleichem Verlauf: Kosten {euro(P.kosten)}, Erlös {euro(P.erloes)}, Ergebnis {euro(P.ergebnis)}. Noch {mehrzahl(P.tageRest, "Tag", "Tage")}{P.tageGelaufen > 0 ? `, gerechnet aus ${mehrzahl(P.tageGelaufen, "gelaufenem Tag", "gelaufenen Tagen")}` : ""}.</p> : <p>{k.prognoseGrund}</p>}
       <h4>Entscheidungen</h4>
       {!E ? <p>{NG}</p> : !E.length ? <p>Keine Entscheidung erfasst.</p> : <ul data-wirt-entscheidungen>{E.map((x, i) => <li key={x.id || i}>{x.was}: {x.geplant != null ? `geplant ${mitVorzeichen(x.geplant)} je Monat` : "keine Wirkung geplant"}, {x.erreicht != null ? `gemessen ${mitVorzeichen(x.erreicht)} (${x.urteil})` : "noch nicht gemessen"}{x.frist ? `, Frist ${deDatum(x.frist)}` : ""}</li>)}</ul>}
       <Simulation k={k} regeln={regeln} />

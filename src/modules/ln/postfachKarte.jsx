@@ -30,11 +30,14 @@ export function aktZeile(fragment) {
   const erst = knoepfe.find((k) => !k.props.disabled) || null;
   // HOTFIX Zuordnung (M3 16:48Z) : un geste de Zuordnung n'est jamais replié — il reste visible à côté de la première action.
   const zu = knoepfe.filter((k) => k !== erst && k.props["data-anker"] === "ln-postfach.zuordnen");
-  const weitere = knoepfe.filter((k) => k !== erst && !zu.includes(k));
+  // 24.12.2026 : « Nächste Handlung: Prüfen, dann annehmen » — le geste nommé se voit, dès qu'il est possible ; avant, il reste derrière « … » avec son motif.
+  const an = knoepfe.filter((k) => k !== erst && k.props["data-anker"] === "ln-postfach.annehmen" && !k.props.disabled);
+  const weitere = knoepfe.filter((k) => k !== erst && !zu.includes(k) && !an.includes(k));
   return (<>
     <div className="lnp-akt">
       {erst}
       {zu}
+      {an}
       {weitere.length > 0 &&
         <details className="lnp-weitere">
           <summary className="btn-ghost lnp-weitere-s" aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")}>…</summary>

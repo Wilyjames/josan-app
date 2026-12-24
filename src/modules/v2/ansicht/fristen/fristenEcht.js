@@ -11,8 +11,10 @@
 //  la réponse que l'app a DÉJÀ reçue (zwillingZustand/laden.js, clé zwilling:ein_zustand_1213), par la porte sans paie
 //  v2FaktenLesen (anschluss/signaleTor.js, posée par signale1216/anbindung.js). Aucune requête, aucune écriture.
 //
-//  Ce qui sort (jamais un nom, un motif, une ville, un montant) : la sorte d'objet, la source, la gravité, la Frist
-//  (TT.MM.JJJJ) et le reste en jours. Le titre libre, l'objet référencé, les `daten` et l'id ne sortent PAS.
+//  Ce qui sort : le titre de la décision et son lieu, tels que « Mein Überblick » les montre déjà à ce même profil (le serveur a
+//  filtré par profil), la sorte d'objet, la source, la gravité, la Frist (TT.MM.JJJJ) et le reste en jours.
+//  JUMEAU-3, 24.12.2026 (ordre du Chef : rien d'anonymisé) : avant, cent lignes disaient toutes « Baustelle · Kompass · bald », sans dire
+//  de quoi il s'agit ni où. Les `daten` (hors lieux), l'objet référencé, l'id et tout montant ne sortent toujours PAS.
 //  Écartés : les règles protégées de paie et d'absence (zwillingZustand/zustand.js GESCHUETZT, recopiée ici : ce fichier
 //  n'importe pas zustand.js, dont la chaîne atteint la paie) et toute règle dont le nom touche paie, absence ou maladie.
 //  « Losgehen » : la file ne connaît ni l'Abfahrt ni la Vorlaufzeit → « nicht gelesen ». Bruchpunkte : non branchés.
@@ -48,6 +50,13 @@ function restText(n) {
   if (n === 0) return "heute fällig";
   return n > 0 ? `noch ${n === 1 ? "1 Tag" : `${n} Tage`}` : `seit ${tage(-n)} abgelaufen`;
 }
+/** Le titre tel que le serveur l'a écrit pour ce profil ; vide = la sorte d'objet seule, comme avant. */
+const titelVon = (f) => (typeof f.titel === "string" ? f.titel.replace(/\s+/g, " ").trim().slice(0, 140) : "");
+/** Les lieux nommés par la règle (`daten.objekte`) : « A », « A und B », « A und 2 weitere ». Rien d'autre des `daten`. */
+function woVon(f) {
+  const l = f.daten && Array.isArray(f.daten.objekte) ? [...new Set(f.daten.objekte.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()))] : [];
+  return !l.length ? "" : l.length === 1 ? l[0] : l.length === 2 ? `${l[0]} und ${l[1]}` : `${l[0]} und ${l.length - 1} weitere`;
+}
 const geschuetzt = (f) => GESCHUETZT_V2.includes(f.regel) || [f.regel, f.herkunft, f.katalog_id].some((x) => x != null && HEIKEL.test(String(x)));
 
 /**
@@ -69,7 +78,8 @@ export function fristenEchtBild({ fakten, profile, heute }) {
     const frist = typeof f.frist === "string" ? f.frist.slice(0, 10) : "";
     if (!istIsoTag(frist)) { ohneFrist += 1; continue; }
     const rest = tagNr(frist) - tagNr(heute);
-    zeilen.push({ art: ART[f.objekt_art] || "Entscheidung", quelle: QUELLE[f.quelle] || "Zwilling", schwere: SCHWERE[f.schwere] ? f.schwere : "info",
+    const titel = titelVon(f), wo = woVon(f);
+    zeilen.push({ titel, wo: wo && !titel.includes(wo) ? wo : "", art: ART[f.objekt_art] || "Entscheidung", quelle: QUELLE[f.quelle] || "Zwilling", schwere: SCHWERE[f.schwere] ? f.schwere : "info",
       schwereText: SCHWERE[f.schwere] || SCHWERE.info, frist, fristText: deDatum(frist), restTage: rest, rest: restText(rest), fuerMich: f.fuer_mich === true });
   }
   zeilen.sort((a, b) => (a.frist < b.frist ? -1 : a.frist > b.frist ? 1 : 0));

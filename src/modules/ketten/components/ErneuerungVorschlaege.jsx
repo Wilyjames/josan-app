@@ -48,7 +48,7 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
             <ul className="sx-tun" data-anker="lage.fristketten.liste">
               {gruppen.map((g) => (
                 <li key={g.id} className="sx-tun-li" data-anker="lage.fristkette.objekt" style={{ paddingBlock: "var(--sp-1)" }}>
-                  <details open>{/* Ordre du Chef, 24.12. : rien de replié ; une ligne par objet, qui se referme encore */}
+                  <details open={g.fristen.length === 1}>{/* 24.12 : une Frist = ouverte, avec ses boutons, comme le 22.12. ; plusieurs réunies = une ligne, tout s'ouvre d'un clic (sans boîte au bureau, la page aurait 16 000 px de plus) */}
                     <summary style={{ display: "flex", alignItems: "center", gap: "var(--sp-2)", padding: 0, cursor: "pointer", listStyle: "none" }}>
                       <span className="sx-tun-text" style={{ flex: 1, minWidth: 0 }}>
                         <b className="sx-tun-verb">{g.name}</b>

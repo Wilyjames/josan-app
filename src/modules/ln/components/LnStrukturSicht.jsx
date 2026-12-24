@@ -144,7 +144,7 @@ export default function LnStrukturSicht({
   if (seg === "projekte") {
     return (
       <LnSec n="📥" t="Vorbereitete Leistungsnachweise der Projekte" anker="ln.struktur.projekte"
-        sub="Je Büro-Projekt: zuerst die vorbereiteten Leistungsnachweise, darunter, zugeklappt, alle anderen nach Kalenderwoche.">
+        sub="Je Büro-Projekt: zuerst die vorbereiteten Leistungsnachweise, dann die unterschriebenen zum Prüfen, darunter, zugeklappt, alle anderen nach Kalenderwoche.">
         {typeof projekte === "function" ? projekte() : null}
       </LnSec>);
   }

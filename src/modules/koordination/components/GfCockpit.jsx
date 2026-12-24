@@ -507,7 +507,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
     <div className="kf-lt ko-schirm ko-gfcockpit"><UnfallAlarm drole={akteur} /><SicherheitsAlarm drole={akteur} />{/* Z1 AUTO-VERW (14.12) : Alarm Sicherheitsrisiko direkt an die GF, Schalter autopilot:verw_1214 + zwilling:autopilot_1214 (AUS : rien) */}{/* Z1 F5b (13.12) : Alarm Arbeitsunfall an die GF (eine Kette nur, GfKette HF3), Schalter zwilling:modul_verhalten_1213 (AUS : rien) */}
       <GfKette kompass={kompass} akteur={akteur} oeffne={oeffne} /><RessourcenKarte /><section className="sec" data-anker="kompass-gfcockpit">
         <div className="sec-b">
-          <Kompass kompass={kompass} titel="Kompass"
+          <Kompass kompass={kompass} titel="Kompass" sorten
             onGehZu={(view, a, anker) => oeffne(view, a, anker)} />
         </div>
       </section>
@@ -688,7 +688,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       </section>
 
       {/* Dashboard par Mitarbeiter */}
-      <SecFalte data-anker="gf.ma-dashboard"
+      <SecFalte offen data-anker="gf.ma-dashboard"
         kopf={<><span className="sec-n">{secIkone("👥")}</span>
           <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({zahlOderStrich(dash.length)})</span></>}>
         <div className="sec-b">
