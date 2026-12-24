@@ -994,7 +994,7 @@ function objektLesen(x) {
     //  qui ne les écrit pas produit exactement l'entrée d'hier.
     // ------------------------------------------------------------
     stand: text(x.stand), satz: text(x.satz), zaehlt: Number.isInteger(x.zaehlt) && x.zaehlt > 0 ? x.zaehlt : 1,   // A2 23.12 : la phrase propre à l'objet (« KW 45: … ») et combien de cas sa ligne réunit
-    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null), ...(x.medizinisch === true ? { medizinisch: true } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
+    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null), ...(x.medizinisch === true ? { medizinisch: true } : x.typUnbekannt === true ? { typUnbekannt: true } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
   };
 }
 
@@ -1242,7 +1242,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     // liste vide dirait « rien n'est touché ».
     stand: (objekt && objekt.stand) || null,
     betroffen: (objekt && objekt.betroffen) || null,
-    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null), ...(objekt && objekt.medizinisch ? { medizinisch: true } : null),   // SMART CH7
+    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null), ...(objekt && objekt.medizinisch ? { medizinisch: true } : objekt && objekt.typUnbekannt ? { typUnbekannt: true } : null),   // SMART CH7
   };
 }
 
