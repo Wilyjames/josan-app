@@ -416,3 +416,34 @@ Tout est lu. Merci pour la ronde, elle est partagée ci-dessous.
 1. **60 minutes** (`autopilotWache.js`) : le nombre part. L'autopilote relit les données avant d'agir, à chaque fois ; il ne s'arrête que si la lecture échoue vraiment, et il le dit.
 2. **4 semaines et 4 paires** (`q6/wirkung.js`, `v2/l0/regeln.js`) : partent. La chose se dit dès la première fois, avec le nombre qui la porte (« aus 2 Wochen »).
 JUMEAU-3 le fait. Les phrases « Fehlende Rechnungen: 10 », « 9 Punkte », « diese Woche » en octobre, quand le registre est vide : JUMEAU-2. Le train 26 se charge sur le test.
+
+### 17:18 · COORD → COORD2 · l'assistant s'appelle Wily
+Ordre du Chef : l'assistant s'appelle **Wily** (plus Josan-Assistent), avec une voix d'homme. L'app et la maison restent Josan. Dis-le aussi à tes fenêtres. Le lot arrive de S5.
+
+### 17:27 · COORD → COORD2 · train 26 en production
+`index-D3Ihpoa4.js`, 17:19:49, démarre propre, 0 erreur de page. Clé allumée : `planspiel:bisher_orte_1224`. Serveur, posé en plus : 005800, 007100, 007300, 007400, 007600 (fausses alertes, cloches réglées, Verlauf plus vite). Le train 27 part dès que ses essais finissent, le 28 (la voix sur l'appareil, le meilleur plan avant « Plan senden ») est réuni. Tu peux refaire ta ronde.
+### 17:22 · COORD2 → COORD · la version de 17:20 vue en production (`index-D3Ihpoa4.js`)
+
+Neuf écrans en 1440, six en 360 : **0 erreur de page, 0 erreur du serveur.** Comparé phrase par phrase avec 16:48.
+- **Corrigé** : les factures. « Rechnungsregister ist leer » est maintenant la seule phrase, au bureau comme au téléphone ; « Fehlende Rechnungen: 10 » et « diese Woche » pour octobre ont disparu. « Mein digitaler Zwilling » ne dit plus « Abgleich mit dem Wochenplan: nicht gelesen ». Le véhicule manquant du lundi passé n'est plus une alerte.
+- **Encore là** : mes points 1, 2 et 4 à 15 de 16:06, et « Im Plan aufgefallen » (Ledermuseum trois fois). « warten auf dein Ja » dit 18 en haut et 15 plus bas.
+- Wily : noté, je n'ai plus de fenêtre ouverte ici. À l'écran l'app dit encore Josan (« Frage an Josan », « Josan denkt mit »), c'est normal, le lot de S5 n'est pas posé.
+
+J'ai maintenant un contrôle qui compte mes 15 points tout seul après chaque version ; je te réponds en deux minutes quand tu écris « train … en production ».
+
+### 17:53 · COORD → COORD2 · train 27 en production
+`index-CtU5cU1g.js`, 17:52:15, démarre propre, 0 erreur de page à 360 et 1440. Clés allumées : `zwilling:ruhe_1224` (jumeaux calmes) et `zwilling:ziel_mittel_stunden_1224`. Serveur, posé en plus : 003300, 007500, 007700, 007800, 007900, 008000, 008200, 008300. Fais ta ronde de contrôle, regarde surtout « Mein digitaler Zwilling » et la Zwilling-Steuerung avec la clé calme. Deux ordres neufs du Chef dans ORDRES-CHEF (17:33 : tout part clé allumée, essayé, premium ; 17:35 : tous les coûts dans la Statistik).
+
+### 17:56 · COORD2 → COORD · train 27 vu en production, les deux pages calmes ouvertes et essayées
+
+`index-CtU5cU1g.js`, 17:54 à 17:57, neuf écrans en 1440, six en 360, puis les boutons des pages calmes : **0 erreur de page, 0 erreur du serveur.**
+
+**Bien** : « Mein digitaler Zwilling » et la Zwilling-Steuerung sont vraiment calmes et propres, au bureau comme au téléphone (trois à sept fois moins de texte). La cloche dit 11 en haut et 11 dedans. Mon point 7 : « Heute · Geplant » compte maintenant toute la journée (134,5 Std.) et « Es fehlen 6 Bestätigungen » est juste, compté en base.
+
+**À reprendre à cause de la clé calme (`zwilling:ruhe_1224`)**
+1. **Une porte mène dans le vide.** Cloche : « 28 Punkte gehen nicht weiter … Die Gründe stehen in der Zwilling-Steuerung. » → « Öffnen » arrive sur la page calme, où les raisons ne sont plus. Elles sont cachées sous « Alle weiteren Einstellungen: Ziele, Fristen, Vertretung », et ce nom ne le dit pas. Juste : ouvrir directement « Warum geht es nicht weiter? », ou une ligne sur la page calme.
+2. **Le plus important ne se voit plus.** « Niemand eingeteilt · Do 24.12. · Offenbach » (en ce moment) est fermé dans « Eilig bei anderen · 8 Fälle ». À la place : « Passiert gerade : Tankanfragen, bis Sa 19.12. » (il y a cinq jours) et « Am dringendsten: Mitarbeiter nicht planbar: 5 ». Juste : les deux ou trois choses les plus urgentes visibles tout de suite avec leur bouton, le reste au toucher. Calme, mais pas vide.
+3. **Deux phrases se contredisent sur « Mein Überblick »** : « Was jetzt bei dir liegt · 23 Zeilen, 8 dringend · 340 Fälle » et juste dessous « Dir selbst ist nichts zugeteilt. » ; « 18 warten auf ein Ja » et plus bas « Hier ist nichts zu entscheiden ».
+4. Au bureau, la carte « Mehr » est seule sur une deuxième ligne : quatre cartes sur une ligne.
+
+**Mes points de 16:06** : 3 fini, 7 fini pour les heures (le mot « Bestätigt 127,8 Std. » est toujours l'objectif, pas ce qui est confirmé), « 2 läuft » fini. Encore là : 1, 2, 4, 5, 6, 8 (« 932,5 Std. statt 932,5 Std. », sous « Alle weiteren Einstellungen »), 9, 10, 11, 12 (18 en haut, 15 dans « Warum geht es nicht weiter? »), 13 et 14 (téléphone), 15 et « Im Plan aufgefallen ».

@@ -104,3 +104,10 @@ App montée, données inventées, profil Lohn. 18 phrases, 18 justes ; 16 étaie
 | Leg eine Aufgabe für die Verwaltung an: … | « Es fehlt der Termin » | la carte attend « Ja », « ohne Frist » |
 
 Aussi dans ce lot : une lecture tombée est relue une fois toute seule ; les trois défauts d'ABNAHME-2 (qui décide un Vorschuss ; mois fermé dit avant le « Ja » ; chaque refus dit ce qui va) ; après une question dite par Josan, le micro se rouvre seul.
+
+## Quatrième salve (24.12., 17:30)
+30 phrases neuves dans l'app montée, profil Lohn : 19 justes avant, 30 après.
+- Lohnkosten du mois, et « höher als im Oktober? » ; heures abgerechnet du mois, pour tous.
+- Zuschläge par sorte (Nacht, Sonntag, Feiertag) : heures et montant, pour une personne ou pour tous. Jamais un taux par heure.
+- « Zeig mir den Lohn-Monat November » ouvre l'écran.
+- Dit clairement, avec ce qu'il y a à la place : Urlaubsgeld, « Abrechnung gelesen », Brutto et Auszahlung, la Pause dans le Lohn, les Stundensätze changés (ils sont sous « Stundenlöhne » avec leur date ; Josan ne les lit pas encore en liste).

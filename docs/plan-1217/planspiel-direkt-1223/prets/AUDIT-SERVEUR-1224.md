@@ -136,6 +136,8 @@ Droits : empreinte des droits, tables et politiques identique avant, après et a
 - **`waechter_uhr_ticken`** : 519 ms, une fois par passage de l'horloge, soit environ 0,17 % d'un cœur. Déjà corrigée le 23.12. ; rien à refaire.
 - 24 décembre : jour calme. La lecture de lundi 11 h dira si cela tient avec du monde.
 
+**MA-3 · F2, app du Mitarbeiter (24.12, 17:50)** — app montée à 360, 1,5 Mbit/s et 300 ms, coupure au milieu, app fermée et rouverte, deux appareils. Lot `c4/ma3-netz-mitte-1224` @ 355ec52ffa6, clé `ma:zwei_geraete_1224` : plus rien en double entre deux appareils, plus de Zusage bloquée, « Alles gesendet » quand c'est vrai. Reste : le Bautagebuch écrit sur deux appareils, en cours (`c4/ma3-bautagebuch-zwei-1224`). Détail : MA-3-SACHEN.md, lot 16.
+
 ## Contrôles officiels de la base (lus le 24.12. à 15:05, production)
 Sécurité : 649/649 tables fermées par RLS. Restent :
 - **S4 (K7)** : 38 fonctions sans `search_path` fixe (`function_search_path_mutable`) → une migration qui le fixe sans changer les corps. 3 vues qui lisent avec les droits du propriétaire (filtrées par `authorize`) → prouver ou passer en `security_invoker`.
@@ -239,8 +241,10 @@ Détail : R/Z3-LECTURE-F1.txt, partie 3.
 F1, les demandes refusées :
 - 14 profils ouvrent les 68 écrans, le Mitarbeiter 13 adresses : **0 refus réel**. Les seules erreurs sont des demandes que le banc ne sait pas imiter. Les questions sans droit relevées le 23.12. ne sont plus vues.
 - Le compteur de l'app a 1 764 erreurs le 22.12. et 381 le 23.12. ; le serveur annule environ 23 000 transactions par jour en moyenne depuis le 22.10. L'app n'explique donc qu'une petite part.
-- Piste, pas prouvée : une migration d'octobre (20261021225500) note que PostgREST rejouait le code 40001 sans fin ; ces annulations seraient restées dans le compte. Aujourd'hui une seule fonction porte encore ce code (kv_blob_aus_trg).
-- **Attendu de COORD** : trois lectures en production (message de Z3), dont « qui envoie les ROLLBACK ». Sans elles, F1 n'est pas fini.
+- **La cause la plus probable : le temps réel, pas des demandes qui échouent** (17:09). Essai sur un vrai PostgreSQL 16 : 200 erreurs attrapées dans une fonction ajoutent 0 au compteur ; 300 écritures normales relues par un canal de réplication y ajoutent 300 « annulations », et rien n'est annulé. Chaque écriture envoyée aux appareils en direct y compte donc une fois.
+- Production (lue par COORD) : deux canaux de ce genre sont actifs, ceux du temps réel (`supabase_realtime_replication_slot`, `supabase_realtime_messages_replication_slot`), une connexion ouverte. De 16:17:50 à 16:19:11 : 6 annulations pour 310 transactions (2 %), 0 tâche en échec sur 5 minutes.
+- Pas prouvé : la part exacte des 8 % qui vient de là ; la mesure en production n'a duré que 81 secondes. Les boucles d'octobre (code 40001) peuvent avoir laissé une part ancienne.
+- Aucune personne ne voit de refus : **F1 fermé**, rien à corriger. Le compteur n'est pas une alarme ; les vraies erreurs se lisent dans le compteur de l'app.
 
 F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session expirée, deux appareils :
 | Geste | Résultat |
@@ -292,3 +296,37 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - App du téléphone : la CSP du web est posée dans `index.html` au moment de `npx cap sync` / `copy` (crochet `capacitor:copy:before`). Le web ne change pas. Au banc (Chromium) : l'app démarre, l'écran de connexion est là, un code glissé dans la page est refusé.
 - **Avant de publier l'app** : essai sur un vrai iPhone et un Android (connexion, photo, export PDF, notifications). Sur un très vieil Android (WebView), Capacitor glisse son pont en script dans la page : la CSP le bloquerait.
 - Série complète de S3 finie : les échecs restants sont tous aussi rouges sur la base : `agenten-app-kraftstoff`, `design.schrift-einheitlich`, `k436-gemeldet`, `t36/e1-stammdaten`, `app2-c2-montage`, `c2-quellen`, `ma-optionen-1219`, `dokumente-telefon-1224`, `hint-rot-latent-chromium`. Pour les fenêtres qui les tiennent (COORD).
+
+**Z1 · V5, la lecture de plusieurs clés (24.12.)** — `c4/z1-lot-neu-1224` @ 272332d2b44. Pas de migration.
+- La lecture d'une clé demandait déjà « seulement si elle a changé ». La lecture de plusieurs clés reprenait tout, à chaque écran : `state:durchfuehrung` et `state:anwesen` huit fois dans un même parcours, inchangées.
+- Maintenant les deux ont la même garde (`src/lib/nurNeues1224.js`). Le serveur juge toujours la version et le droit de lire.
+
+| `app_state`, même parcours de 13 écrans | Avant | Après |
+|---|---|---|
+| Direction | 2,7 Mo | 0,85 Mo |
+| Einsatzleiter | 1,3 Mo | 0,74 Mo |
+
+**Z1 · V5, le journal lu en direct (24.12.)** — `c4/z1-journal-1224` @ 547740a0661. Migration 20261224008000.
+- La règle de lecture d'`event_log` appelle `verlauf_direkt_verdeckt` pour chaque ligne. Presque aucune ligne n'est concernée ; la réponse part maintenant sans requête.
+- PostgreSQL 17, 40 000 lignes : 2 001 lignes lues en 50 → 10 ms, soit 17 → 2 µs par ligne.
+
+**Z1 · V4/V5, la part propre (24.12.)** — `c4/z1-part-1224` @ 2192b607118. Migration 20261224007500.
+- `app_state_eigen_lesen` et `app_state_eigen_viele_lesen` (13 millions de ms cumulées en production) : pour chaque entrée, « est-ce à moi ? » ouvrait jusqu'à six sous-requêtes, et la carte des confirmations relisait l'identité de la personne 2 000 fois.
+- Des boucles simples à la place ; l'identité est lue une fois. Rien ne change dans la réponse ni dans les droits.
+
+| PostgreSQL 17, tailles réelles | Avant | Après |
+|---|---|---|
+| Mitarbeiter, `state:conf` (121 Ko) | 37 ms | 6 ms |
+| Mitarbeiter, `state:fuelreq` (350 Ko) | 31 ms | 8 ms |
+| Einsatzleiter, `state:antraege` (200 Ko) | 35 ms | 20 à 29 ms |
+
+- Les messages sont réglés par `004600` (SRV2) ; `app_state_ma_projektion` n'est pas touchée ici.
+
+**Z1 · V5, le fil de calcul (24.12.)** — `c4/z1-leihe-1224` @ 92b02ceae34. Pas de migration.
+- « Mein Zwilling » et le Planspiel calculent dans un fil à part, avec ses propres mémoires, vides au départ. Il reprenait donc tout au serveur, juste après la page.
+- La page lui prête ce qu'elle a lu, avec les versions. Il demande « changé depuis ? » ; le serveur juge toujours. Jamais pour un autre compte, jamais une part personnelle, jamais un fichier.
+
+| Même parcours de 13 écrans, tout ce qui vient de `app_state` et des trois portes | Avant | Après |
+|---|---|---|
+| Direction | 3,7 Mo | 2,4 Mo |
+| Einsatzleiter | 2,5 Mo | 1,2 Mo |

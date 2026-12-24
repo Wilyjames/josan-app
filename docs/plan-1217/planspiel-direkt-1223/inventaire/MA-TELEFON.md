@@ -159,3 +159,6 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 141 | Material à 360 : la date de « … AB 24.12. » coupée ; Rentabilität : pastille « Rot » étirée | fait, même branche |
 | 142 | « Ab wann geht ein ganzes Team? » (JUMEAU-3) | pas premium : liste envoyée, à revoir quand le sha arrive |
 | 143 | « Besserer Plan möglich » réuni (FONCTIONS-1, 5f92d6ed473) | peut partir à 390 ; feuille « Übernehmen » au téléphone à voir |
+| 144 | L'écran de Wily au téléphone (ordre du Chef, 17:15) | refait au bureau et chez le Mitarbeiter, c4/ma-wily-telefon-1224 @ 8c82df28105 |
+| 145 | Le micro disait « Ich höre zu » avant d'écouter ; l'accord disait que la voix part chez un fournisseur | fait, c4/ma-tasten-telefon-1224 @ 1d46a88b613, joué dans l'app avec le vrai moteur |
+| 146 | « Folgen vor der Geste » dans Anträge : réponse coupée, boutons en escalier | fait, même branche |

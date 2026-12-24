@@ -120,6 +120,88 @@ Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, perso
 <!-- S2-ENDE -->
 
 <!-- S1-ANFANG -->
+## Part de S1 : tout Smart, demandé à Josan par une phrase (ordre du Chef, 24.12., 14:15)
+Lot bd70a9b8825 (`c4/josan-fragen-1224`, zug28-stand-1708 réuni), dans « À poser ». Joué dans l'app montée, monde inventé complet, 184 phrases, 6 profils (Geschäftsführung, Einsatzleitung, Qualitätsmanagement, Teamleiter, Lohn, Administrator) et le téléphone du Mitarbeiter. Réponse en 0,13 s au milieu, 0,43 s pour 95 phrases sur 100. Pas essayé sur la vraie base.
+Sur les 138 phrases de départ : 72 n'étaient pas comprises ou répondaient à côté avant ce lot ; il en reste 7 (lignes « non » ci-dessous). Rien n'est ajouté en haut de l'écran, ni menu, ni navigation, ni droit.
+
+« Comprise » = Josan reconnaît la phrase. « Josan le fait » = il répond ou agit lui-même ; « dit où » = il ne le fait pas encore par une phrase, il dit où cela se fait et donne le bouton.
+
+| Smart sait faire | Phrase | Comprise | Josan le fait | Ce qui reste |
+|---|---|---|---|---|
+| Lage : ce qui est à moi | « Was liegt bei mir? », « Zeig mir die Lage », « Wie sieht mein Tag aus? » | oui | oui, même liste et même nombre que la Lage | |
+| Bande « Josan denkt mit » | « Was fällt dir auf? », « Woran denkst du gerade mit? », « Was schlägst du vor? » | oui (neuf) | oui, par la Lage et ses gestes | |
+| Remettre à plus tard | « Verschieb die erste Sache auf morgen » | oui (neuf) | **non**, dit où (bouton « Später » de la Lage) | le geste par phrase |
+| Ce qui attend demain | « Was wartet auf morgen? » | oui (neuf) | oui, par la Lage | pas de liste à part des choses remises |
+| Ce qui a été fait aujourd'hui | « Was ist heute erledigt worden? », « Welche Aufträge warten auf mein Ja? » | oui (neuf) | oui : les ordres donnés à Josan, faits et en attente | ce que les autres ont fait reste dans le Verlauf |
+| Radar (Compliance-Radar) et Audit-Probe | « Zeig mir den Radar », « Welche Audit-Proben gibt es? », « Mach eine Audit-Probe für … » | oui | oui ; la Probe se fait après le « Ja » | « Öffne die Audit-Probe » est pris pour un ordre |
+| Ce qui menace, la semaine prochaine | « Was droht diese Woche? », « Welche Risiken siehst du? », « Was kommt nächste Woche auf mich zu? » | oui (les deux dernières sont neuves) | oui | |
+| Vorschau « Was wäre wenn » | « Was passiert, wenn … ausfällt? », « Was ändert sich, wenn wir einen Auftrag annehmen? » | oui | oui | |
+| Dossiers : la liste | « Welche Dossiers sind offen? », « Öffne die Dossiers », « Wie viele Dossiers sind erledigt? » | oui (neuf) | oui, seulement ceux que le profil voit | |
+| Dossier : ouvrir, décider, passer | « Leg ein Dossier zur Baustelle … an » | oui (neuf) | **non**, dit où (dans la Lage) | le geste par phrase |
+| Verbunden | « Zeig mir alles zu … », « Was hängt mit … zusammen? », « Was ist mit … verbunden? » | oui (neuf) | en partie : Baustelle ou personne dans le plan des 14 jours (client, A-Nummer, jours, personnes, prochaine Schicht) | véhicule, Unterkunft, Material, documents : dit, avec le chemin |
+| Herkunft d'un chiffre | « Woher kommt die Zahl der offenen Posten? », « Warum ist diese Zahl so hoch? » | oui | oui pour un chiffre nommé (« Warum? », « Zur Quelle ») ; « diese Zahl » : il demande laquelle | l'appui long reste à l'écran |
+| Wörterbuch : lire | « Welche Wörter kennst du? », « Öffne das Wörterbuch », « Was bedeutet Sakra? » | oui (neuf) | oui | « Was bedeutet Betra? » répond à côté (mot absent du glossaire) |
+| Wörterbuch : ajouter un mot | « Merk dir das Wort … für … » | oui (neuf) | **non**, dit où (l'Administration, en bas de l'écran) | le geste par phrase |
+| Bilanz | « Was hat Josan diese Woche verhindert? », « Hilft Josan wirklich? », « Öffne die Bilanz » | oui (les deux dernières sont neuves) | oui ; sans le droit, il dit qui la voit | |
+| Gedächtnis : lire | « Was habe ich dich zuletzt gefragt? », « Was hast du dir gemerkt? » | oui (neuf) | oui | |
+| Gedächtnis : retenir, effacer | « Merk dir diese Frage », « Vergiss alles » | oui (neuf) | **non**, dit où (étoile, « Verlauf leeren ») | le geste par phrase |
+| Staffelstab : lire | « Wer ist gerade dran? », « Welche Anfragen sind bei mir? », « Was hat die Verwaltung geantwortet? » | oui (neuf) | oui | |
+| Staffelstab : demander à un autre métier | « Frag die Verwaltung nach … » | oui | oui, après le « Ja » (lot de S2, dans zug28) | « Übergib die Sache an … » : dit où |
+| Daueraufträge : lire | « Welche Daueraufträge laufen? » | oui (neuf) | oui | |
+| Daueraufträge : poser, finir | « Sag mir jeden Montag die offenen Posten », « Lösch den Dauerauftrag » | **non** pour poser (pris pour une Nachricht) ; oui pour finir | **non** : finir, il dit où | à S2 : la phrase sans heure |
+| KI | « Ist die KI an? », « Schalte die KI aus » | oui (neuf) | lire oui ; allumer ou éteindre **non**, dit où | le geste par phrase |
+| Ziele | « Wie stehen unsere Ziele? », « Welche Ziele sind unter Soll? » | oui (la seconde est neuve) | oui | |
+| Ketten | « Welche Ketten laufen gerade? » | oui | oui | |
+| Aide | « Was kann ich dich fragen? », « Wobei kannst du mir helfen? » | oui (neuf) | oui | |
+| Le meilleur plan | « Was ist der beste Plan für diese Woche? » | **non** au banc | non | le lot de A1 est dans zug28 sous sa clé, éteinte au banc |
+| Téléphone du Mitarbeiter | « Welche Daueraufträge laufen? », « Was habe ich zuletzt gefragt? », « Ist die KI an? », « Was kann ich dich fragen? » | oui (neuf) | oui | « Sag mir jeden Abend, wo ich morgen arbeite » et « Frag das Büro nach meinem Vertrag » : mal compris ; « Warum steht das da? » : pas compris |
+
+Phrases libres (507, banc de calcul) : 413 répondent, 29 disent ce que l'app ne tient pas, 20 disent qui peut voir, 37 ne sont pas comprises (détail plus bas).
+
+
+## Part de FONCTIONS-2 : la reconnaissance de la voix sur l'appareil
+
+Ordre du Chef, 24.12., 13:19. Commencé à 15:50 seulement (les messages attendaient dans ma file).
+
+**Mesure (pas 1).** Essai A : 40 phrases de Josan (questions, ordres, noms inventés, heures), une bonne voix de synthèse allemande à 5 vitesses, propre puis avec bruit de chantier 10 dB sous la voix. Essai B : 33 vraies voix allemandes (FLEURS), propre puis même bruit. Outils : `compte4/reprise-1224/fonctions2-outils/voix/`.
+
+| Moteur | À charger | A propre : phrases justes au mot près · mots faux · noms | A bruit | B : mots faux propre / bruit | Sous notre CSP, dans Chromium |
+|---|---|---|---|---|---|
+| Vosk petit allemand | 46 Mo | 16/40 · 25 % · 11/34 | 12/40 · 27 % · 9/34 | 21 % / 41 % | publié : ne démarre pas (demande `unsafe-eval`) ; corrigé par nous : démarre, 1 s par phrase, mots pendant qu'on parle |
+| Whisper base (q8) | 77 Mo | 14/40 · 20 % · 17/34 | 10/40 · 37 % · 11/34 | 24 % / 54 % | démarre ; 3,5 s par phrase (pas de fils parallèles sans un en-tête de plus) |
+| Whisper small (q8) | 249 Mo | 21/40 · 15 % · 18/34 | 19/40 · 15 % · 18/34 | 11 % / 27 % | démarre ; 11 s par phrase |
+| Whisper tiny | 41 Mo | écarté : 54 % de mots faux | | | |
+
+Les noms sont le vrai trou : un sur deux raté par tous. Un rapprochement grossier avec la liste de la maison donne 11 → 28 noms sur 34 pour Vosk : c'est la part de Z4 (`namen1224.js`).
+
+| Chose | État | Où |
+|---|---|---|
+| Moteur sur l'appareil pour la question de Josan, allemand, bureau et téléphone | écrit, clé `josan:stimme_geraet_1224` éteinte, à poser | 7f9f00cbd69, `c4/fonctions-2-stimme-geraet-1224` |
+| Question dite au faux micro de Chromium → posée → réponse de Josan | prouvé à 1440 et 390 dans l'app montée ; aucune demande hors de la maison | images `compte4/captures/fonctions-2/voix-1-josan-*.jpg` |
+| Un seul modèle : le micro appelle le modèle gardé de SRV2 (`lib/stimme/geraet.js`) | écrit, à poser | ed0e357146e, `c4/fonctions-2-stimme-einig-1224` |
+| Noms rapprochés de nos listes | prouvé au faux micro avec `josan:namen_1224` (Z4, à la porte de la question) : « musterstadt güterbahnhof » → « Musterstadt Gbf », « brach fällt » → « Arvid Brachfeld ». Pas rattrapé : « albert test man » (Wily propose alors « Alba Testmann » à toucher) | ed0e357146e |
+| Liste de mots donnée à Vosk | mesuré, écarté : il refuse tout nom absent de son dictionnaire ; avec la liste exacte des 177 mots des 40 phrases, 9 phrases justes au lieu de 16 | `fonctions2-outils/voix/vosk_g.py` |
+| Ordres longs à la voix (« Plane Arvid Brachfeld am Montag von sechs bis vierzehn Uhr … ein ») | encore mal entendus une fois sur deux (« Plan a wie … ») : limite du petit modèle | — |
+| Même moteur pour les dictées du Tagesbericht et du Chat | pas fait | — |
+| fr, en, tr, pl, ro | pas fait : la dictée du navigateur reste pour ces langues | — |
+| Whisper small comme deuxième moteur au bureau | pas fait | — |
+| 60 phrases dites dans l'app, temps jusqu'au texte, téléphone lent | pas fait (SRV2 mesure le poids et le temps) | — |
+| Vrai téléphone, iPhone installé, vrai micro, accent | pas prouvé | — |
+
+**La voix d'homme de Wily (ordre du Chef, 16:21).**
+
+| Chose | État | Où |
+|---|---|---|
+| Wily lit avec la voix d'homme de l'appareil quand il y en a une ; d'abord une voix locale ; jamais une voix de femme sans le dire | écrit, clé `josan:wily_stimme_1224` éteinte, à poser. Pas prouvé sur un vrai appareil (le genre se lit dans le nom de la voix) | 8314192ca97, `c4/fonctions-2-wily-stimme-1224` |
+| Échantillon à écouter | deux enregistrements de 13 s, voix « Thorsten » (Piper, données CC0) | `compte4/captures/fonctions-2/wily-voix-homme-thorsten-medium.mp3`, `-high.mp3` |
+| Notre propre voix d'homme, dans l'app | écrit, à poser (clé `josan:wily_stimme_1224` éteinte). Voix « Thorsten » 60 Mo gardée sur l'appareil après le premier « Vorlesen », moteur 15 Mo, sons 18 Mo. Banc (4 cœurs, sans fils parallèles) : premier mot après 1,3 à 1,8 s quand la voix est sur l'appareil ; 0 demande hors de la maison | ca5fa0dc257, `c4/fonctions-2-wily-thorsten-1224` ; son pris dans l'app : `compte4/captures/fonctions-2/wily-voix-homme-dans-l-app.mp3` |
+| Licence | voix : CC0. espeak-ng (GPL-3) : programme à part, non modifié, dans son Worker, licence et source servies à côté — décidé par COORD (17:27) | `/stimme/LIZENZEN.txt` |
+| Temps avant que Wily parle, sur un téléphone lent | pas mesuré | — |
+| Le nom « Wily » dit par la voix | dit « Wiili » (i long) ; à décider : l'écrire « Willi » pour la voix seulement | — |
+| Charger la voix d'avance en Wi-Fi | pas fait : elle se charge au premier « Vorlesen » | — |
+| Autres langues (fr, en, tr, pl, ro) : voix d'homme | pas fait ; la règle du choix vaut pour toutes les langues, les listes de noms sont surtout allemandes | — |
+
+
 ## Part de S1 : les questions
 Mesure : 507 questions libres écrites à la main, 16 profils, jouées au banc de calcul, monde inventé (« aujourd'hui » = 16.12.2026). « Avant » = mon lot 2 (52cde28ba05). « Maintenant » = 3e2e104eb80, zug22 réuni. « Répond » veut dire : une réponse sur le sujet ; je n'ai pas relu chacune mot à mot. Aucune n'a été posée sur la vraie base.
 
@@ -877,3 +959,119 @@ En plus des 17 lignes :
 - Une variante gardée reste sur l'appareil de la personne ; elle ne suit pas sur un autre téléphone.
 - Teamleiter : ce profil lit le Wochenplan sans pouvoir y écrire, il n'a donc pas le champ de phrase. L'Einsatzleitung lit les leçons mais ne peut pas en écrire. Ce sont les droits d'aujourd'hui : au Chef de dire s'ils changent.
 <!-- A1-ENDE -->
+
+## N2 — chaque ordre jusqu'au bout, par profil (24.12., 18:10, branche @ 5f8fafe69)
+
+Banc : `scripts/josan-handeln-1223/bis-zum-ende.mjs`. Pour chaque ordre : la phrase, la carte, « Ja », comparaison de la base, « rückgängig », comparaison. Monde inventé, aucune vraie personne.
+Lettres : F fait (FR : défait ensuite par « Rückgängig ») · D fini dans le Planungsassistent (second « Ja » là-bas) · – refus dit avant le Ja (pas le droit) · A réponse (calcul) · S ouvre seulement un écran · M la donnée d'essai manque sur le banc · O/X/E/? pas abouti.
+ATTENTION : Chef, Einsatzleitung, Teamleiter, Verwaltung et QM sont rejoués sur l'état corrigé. Les autres lignes datent d'avant (Lohn, LN, PM : banc cassé ou en cours ; Statistik à Admin : monde d'essai abîmé par ma retouche, noms non reconnus) : elles seront remplacées quand le banc a fini.
+
+| Profil | Ordres | Exécutés (Ja → donnée vérifiée) | dont défaits par « Rückgängig » | Finis dans le Planungsassistent | Refus dit avant le Ja (pas le droit) | Réponse (calcul) | Ouvre un écran | Manque la donnée d'essai | Autre |
+|---|---|---|---|---|---|---|---|---|---|
+| Chef | 84 | 48 | 40 | 0 | 3 | 4 | 10 | 18 | 1 |
+| Admin | 84 | 41 | 34 | 0 | 1 | 4 | 10 | 27 | 1 |
+| EL | 84 | 27 | 21 | 3 | 35 | 1 | 6 | 11 | 1 |
+| TL | 84 | 28 | 19 | 0 | 41 | 3 | 4 | 8 | 0 |
+| Verw | 84 | 24 | 18 | 0 | 48 | 0 | 4 | 8 | 0 |
+| Lohn | 84 | 20 | 15 | 0 | 49 | 1 | 4 | 10 | 0 |
+| LN | 84 | 25 | 16 | 0 | 50 | 1 | 3 | 5 | 0 |
+| PM | 82 | 0 | 0 | 0 | 0 | 34 | 3 | 7 | 38 |
+| QM | 84 | 22 | 15 | 0 | 49 | 3 | 4 | 5 | 1 |
+| Stat | 82 | 16 | 9 | 0 | 50 | 3 | 3 | 9 | 1 |
+| Mat | 82 | 10 | 6 | 0 | 56 | 2 | 3 | 10 | 1 |
+| Fuhr | 82 | 12 | 7 | 0 | 47 | 3 | 7 | 12 | 1 |
+| Kraft | 84 | 16 | 12 | 0 | 51 | 3 | 4 | 9 | 1 |
+| Unt | 84 | 17 | 13 | 0 | 53 | 2 | 3 | 8 | 1 |
+| FG | 84 | 15 | 11 | 0 | 50 | 3 | 7 | 8 | 1 |
+
+| Ordre | Chef | Admin | EL | TL | Verw | Lohn | LN | PM | QM | Stat | Mat | Fuhr | Kraft | Unt | FG |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| plan-a1 | S | S | D | M | M | M | M | M | M | M | M | M | M | M | M |
+| plan-a2 | S | S | D | S | S | S | S | S | S | S | S | S | S | S | S |
+| plan-a3 | FR | FR | FR | – | – | – | – | A | – | – | – | – | – | – | – |
+| plan-a4 | S | S | S | S | S | S | S | S | S | S | S | S | S | S | S |
+| plan-a5 | FR | M | FR | – | – | – | – | M | O | M | M | M | M | M | M |
+| plan-a6 | S | S | S | S | S | S | F0 | A | S | A | A | A | A | A | A |
+| plan-a7 | E | ? | E | FR | FR | FR | FR | A | FR | ? | ? | ? | ? | ? | ? |
+| plan-a8 | Fr? | Fr? | Fr? | FR | – | FR | – | M | FR | – | – | – | – | – | – |
+| plan-a9 | FR | M | FR | FR | Fr? | Fr? | FR | A | FR | – | – | – | – | M | M |
+| plan-a10 | S | S | D | S | S | S | S | S | S | S | S | S | S | S | S |
+| plan-a11 | M | M | M | – | – | – | – | A | – | – | – | – | – | – | – |
+| pers-a1 | FR | FR | FR | FR | FR | FR | FR | M | FR | M | M | M | FR | FR | FR |
+| pers-a2 | F0 | F0 | – | F0 | F0 | – | – | A | – | – | – | – | – | – | – |
+| pers-a3 | – | – | – | – | – | – | – | M | – | – | – | – | – | – | – |
+| pers-a4 | FR | M | FR | FR | FR | FR | FR | A | FR | – | – | – | – | – | – |
+| pers-a5 | FR | FR | – | – | FR | – | – | A | – | – | – | – | – | – | – |
+| pers-a6 | FR | M | – | – | FR | – | – | M | FR | – | – | – | – | – | – |
+| ln-a1 | FR | FR | – | Fr? | – | – | Fr? | A | – | – | – | – | – | – | – |
+| ln-a2 | M | M | M | M | M | M | M | A | – | – | – | M | M | – | – |
+| ln-a3 | FR | FR | – | FR | – | – | FR | A | – | – | – | – | – | – | – |
+| ln-a4 | FR | M | – | FR | – | – | FR | A | – | – | – | – | – | – | – |
+| ln-a5 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | E | F0 | F0 | F0 | F0 | F0 | F0 | F0 |
+| ln-a6 | F | F | F0 | F0 | F | F0 | F0 | E | F0 | F0 | F0 | F0 | F0 | F0 | F0 |
+| lohn-a1 | FR | FR | FR | – | – | FR | – | A | – | – | – | – | – | – | – |
+| lohn-a2 | M | M | – | – | – | M | – | A | – | – | – | – | M | – | – |
+| lohn-a3 | A | A | – | A | – | A | – | A | – | – | – | – | – | – | – |
+| lohn-a4 | M | M | – | – | – | M | – | A | – | – | – | – | – | – | – |
+| lohn-a5 | FR | M | – | – | – | FR | – | A | – | – | – | – | – | – | – |
+| lohn-a6 | M | M | – | – | – | M | – | A | – | – | – | – | – | – | – |
+| mat-a1 | FR | FR | FR | – | – | – | – | A | – | – | M | – | – | – | – |
+| mat-a2 | FR | FR | FR | – | – | – | – | A | – | – | M | – | – | – | – |
+| mat-a3 | M | M | M | – | – | – | – | A | – | – | M | – | – | – | – |
+| mat-a4 | FR | FR | FR | FR | FR | FR | FR | E | – | FR | FR | FR | FR | FR | FR |
+| fz-a1 | M | M | – | – | – | – | – | A | – | – | – | M | – | – | – |
+| fz-a2 | FR | FR | – | – | – | – | – | A | – | – | – | M | – | – | – |
+| fz-a3 | FR | FR | – | – | – | – | – | A | – | – | – | FR | – | – | – |
+| fz-a4 | S | S | S | – | – | – | – | A | – | – | – | S | – | – | S |
+| fz-a5 | A | A | A | – | – | – | – | A | A | – | – | A | A | – | A |
+| fuel-a1 | S | S | – | – | – | – | – | A | – | – | – | – | S | – | – |
+| fuel-a2 | FR | FR | – | – | – | – | – | A | – | – | – | – | FR | – | – |
+| fuel-a3 | M | M | – | – | – | – | – | A | – | – | – | – | M | – | – |
+| fuel-a4 | M | M | – | – | – | M | – | A | – | – | – | – | M | – | – |
+| unt-a1 | FR | M | FR | – | FR | – | – | A | – | – | – | – | – | M | – |
+| unt-a2 | FR | FR | FR | – | FR | – | – | A | – | – | – | – | – | FR | – |
+| unt-a3 | M | M | M | M | M | – | – | M | M | M | – | – | – | M | M |
+| unt-a4 | FR | FR | M | – | FR | – | – | A | – | – | – | – | – | FR | – |
+| fg-a1 | S | S | S | – | – | – | – | A | – | – | – | S | – | – | S |
+| fg-a2 | M | M | M | – | – | – | – | E | – | – | – | M | – | – | M |
+| fg-a3 | S | S | S | – | – | – | – | E | – | – | – | S | – | – | S |
+| fg-a4 | S | S | S | – | – | – | – | E | – | – | – | S | – | – | S |
+| wi-a1 | FR | FR | FR | FR | FR | FR | FR | E | FR | FR | FR | FR | FR | FR | FR |
+| wi-a2 | FR | FR | – | – | – | – | – | E | – | FR | – | – | – | – | – |
+| wi-a3 | M | M | M | M | M | – | – | E | M | M | – | – | – | M | M |
+| wi-a4 | FR | FR | FR | FR | FR | FR | FR | E | FR | FR | FR | FR | FR | FR | FR |
+| wi-a5 | FR | FR | – | – | – | – | – | E | – | FR | – | – | – | – | – |
+| pro-a1 | A | A | – | A | – | – | A | E | A | A | – | – | – | – | – |
+| pro-a2 | FR | FR | – | – | – | – | – | E | – | Fr? | – | – | – | – | – |
+| pro-a3 | FR | FR | – | – | – | – | – | E | – | FR | – | – | – | – | – |
+| pro-a4 | FR | FR | – | Fr? | – | – | Fr? | E | Fr? | Fr? | – | – | – | – | – |
+| pro-a5 | FR | FR | – | – | – | – | – | E | – | – | – | – | – | – | – |
+| qm-a1 | F | F | F | F | F | F | F | E | F | F | F | F | F | F | F |
+| qm-a2 | FR | FR | FR | FR | – | – | – | E | FR | – | – | – | – | – | – |
+| qm-a3 | FR | FR | – | Fr? | – | – | Fr? | E | Fr? | – | – | – | – | – | – |
+| qm-a4 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | E | F0 | F0 | F0 | F0 | F0 | F0 | F0 |
+| qm-a5 | M | M | – | M | – | – | – | E | – | – | – | – | – | – | – |
+| qm-a6 | FR | FR | – | Fr? | – | – | Fr? | E | Fr? | Fr? | – | – | – | – | – |
+| koo-a1 | FR | FR | FR | FR | FR | FR | FR | E | – | FR | FR | FR | FR | FR | FR |
+| koo-a2 | M | M | M | M | M | M | M | E | M | M | M | M | M | M | M |
+| koo-a3 | M | M | M | M | M | M | M | E | M | M | M | M | M | M | M |
+| koo-a4 | FR | FR | FR | FR | FR | M | FR | E | FR | FR | FR | FR | FR | FR | FR |
+| koo-a5 | FR | FR | – | FR | – | – | – | E | – | – | – | – | – | – | – |
+| kom-a1 | FR | FR | FR | FR | FR | FR | FR | E | FR | FR | FR | FR | FR | FR | FR |
+| kom-a2 | F | M | F | – | – | – | – | E | – | – | – | – | – | – | – |
+| kom-a3 | FR | FR | FR | FR | FR | FR | FR | E | FR | M | M | M | FR | FR | FR |
+| kom-a4 | FR | FR | FR | FR | FR | FR | FR | E | FR | M | M | M | FR | FR | FR |
+| dok-a1 | M | M | M | M | M | M | M | E | – | – | – | M | M | – | – |
+| dok-a2 | F | F | – | – | – | – | – | E | – | – | – | F | – | – | – |
+| dok-a3 | A | A | – | A | – | – | – | E | A | A | A | A | A | A | A |
+| sys-a1 | M | M | – | – | M | – | – | E | – | – | – | – | – | – | – |
+| sys-a2 | – | FR | – | – | – | – | – | E | – | – | – | – | – | – | – |
+| sys-a3 | – | M | – | – | – | – | – | E | – | – | – | – | – | – | – |
+| sys-a4 | M | M | M | – | – | – | – | E | – | – | – | – | – | – | – |
+| grp-1 | FR | FR | FR | FR | FR | FR | FR |   | FR |   |   |   | FR | FR | FR |
+| grp-2 | FR | FR | FR | FR | FR | FR | FR |   | FR |   |   |   | FR | FR | FR |
+
+Pourquoi pas (mes domaines) :
+- plan-a4 (offene Posten) : le Planungsassistent propose ligne par ligne ; plan-a6 (Ersatz) : « Ersetzen » là-bas n'écrit rien sur le banc, à voir. Un seul « Ja » dans la conversation pour ces ordres : à faire (portes du Wochenplan).
+- M : ln-a2, dok-a1 (aucun scan sans Baustelle dans le monde), qm-a5 (aucun Vorfall), sys-a1 (pas d'e-mail), sys-a4 (pas de nom inconnu), unt-a3, wi-a3 (règle des Fahrtkosten absente), koo-a2, koo-a3 (les deux tâches d'essai ne sont pas vues).
+- S aux autres fenêtres : plan-a9 Krankmeldung, pers-a4 Urlaub (A6) ; fuel-a1, fz-a4 (A4) ; fg-a1, fg-a3, fg-a4 (A5).

@@ -138,3 +138,18 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224008000 | verlauf_direkt_schnell_1224 (`verlauf_direkt_verdeckt` : les lignes sans montant ni personne répondent tout de suite ; même réponse) | Z1 |
 
 **Prochain libre : 20261224008100**
+
+| 20261224008100 | auftrag_typ_mit_regel_1224 (ordres « Dokumenttyp in den Papierkorb » ouverts : retirés par le système ; l'app rouvre les vrais) | Z2 |
+
+**Prochain libre : 20261224008200**
+
+| 20261224008200 | server_heilung_leichter_1224 (`server_heilung_waechter` : lit une fois par minute les passages NEUFS de pg_cron au lieu de relire tout l'historique pour chacune des 74 tâches ; mêmes décisions) | Z0 |
+| 20261224008300 | schritt_traeger_im_fakt_1224 (le fait « Ein Schritt wartet » porte daten.traeger = ses titulaires ; la feuille du pas lit qui le porte) | JUMEAU-2 |
+| 20261224008500 | assistent_heisst_wily_1224 (les textes du serveur qui disent « Josan » pour l'assistant : cloches, droits, catalogues ; l'entreprise reste Josan) | SRV2 |
+
+**Prochain libre : 20261224008400**
+| 20261224008400 | ks_schaetz_waechter_uhr_1224 (étape 6 de l'alarme carburant au serveur : tic pg_cron + HMAC vers `ks-schaetz-waechter`, et « le serveur a-t-il tourné ? » lu par l'écran) | K7 |
+
+**Prochain libre : 20261224008600**
+
+**Donnés par COORD, 18:01** : 008400 K7 (alarme carburant) · 009600 JUMEAU-1 · 008500 SRV2 (textes Wily) · 008600, 008700 ZWILLING-SMART-4 · 008800, 008900 ZWILLING-SMART-3 · 009000 Z4 (Lexoffice jamais automatique) · 009100 Z1 · 009200, 009300 Z2 (somme du Lohn pour la Statistik) · 009400, 009500 MA-1. **Prochain libre : 20261224009700**

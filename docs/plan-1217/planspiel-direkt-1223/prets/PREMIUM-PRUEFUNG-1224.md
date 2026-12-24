@@ -5,6 +5,16 @@ Verdicts : **peut partir** · **à refaire** (avec la liste) · **refait** (avec
 
 ## Bureau (CSS-BUERO) : 768, 1024, 1440, 1906, clair et sombre
 
+| Écran | Avis (bureau) | À poser avec lui |
+|---|---|---|
+| Carte « Bester Plan » au-dessus de « Plan senden » (5f92d6ed473) | **oui** | la fenêtre « Übernehmen » refaite : 85b01834586eac0188c6f53baf296f7499a8b8bc, `c4/buero-uebernehmen-1224` (claire dans l'app claire, états à droite, rien répété, « Ja » et « Abbrechen » toujours visibles) |
+| « Neue Baustelle: ab wann » (39c76953f64) | **oui, avec** | 9834e3bd924fc1ed2d4d08322e37abe18dac458b, `c4/buero-karte-baustelle-1224` (réglages − et +, la date en titre, trois jours pareils ne se répètent plus) |
+| Page calme : Zwilling-Steuerung et Vergleich (train 27, clé allumée) | **oui** | rien |
+| Page calme : Mein Überblick (train 27, clé allumée) | **oui** | petit reste pour JUMEAU-2 : « Alle zeigen (22) » à côté de « 40 Zeilen », dire de quoi 22 est le compte |
+| Ville calme | **oui pour la page de** 5c2077789bcf2e1d08738a6f569728e65b381ee9 | la page du train 27 n'est pas encore la ville calme : clé allumée, elle reste celle d'aujourd'hui (112 boutons, 300 mots). Ne pas l'annoncer avant que LOTS-VILLE l'ait bâtie |
+
+Images : `captures/ruhe-1224/bureau-avis-zug27.jpg`, `bureau-uebernehmen.jpg`, `bureau-neue-baustelle.jpg`, `bureau-tafel-1440.jpg`.
+
 ### « Besserer Plan » : fenêtre « Übernehmen » (FONCTIONS-1, 6f3de539209) — **à refaire**
 Image : `images-fonctions-1/05-bester-plan-uebernehmen-1440.png` (1440, app claire ; les autres tailles et le sombre manquent).
 1. **La même chose dite trois fois** : le titre, puis « Warum » avec la même phrase mot pour mot. « Warum » doit dire la raison (qui manque, quel jour), ou disparaître ; les 22,5 Std. vont sous le titre.
@@ -31,8 +41,8 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 
 | Écran | Lot | Premium ? | Ce qui manquait | État |
 |---|---|---|---|---|
-| « Besserer Plan möglich », au-dessus de « Plan senden » | FONCTIONS-1, 5f92d6ed473 | **oui**, à 390 clair et sombre | un mot : « +22,5 Std. besetzt » | peut partir ; feuille « Übernehmen » au téléphone et 360 : images demandées |
-| « Ab wann geht ein ganzes Team? » | JUMEAU-3, 39c76953f64 | **non** | boutons pas alignés, phrase grasse de cinq lignes, « Schicht » mêlée au team | à refaire par JUMEAU-3, liste envoyée |
+| « Besserer Plan möglich », au-dessus de « Plan senden » | FONCTIONS-1, 5f92d6ed473 | **oui**, à 390 clair et sombre | un mot : « +22,5 Std. besetzt » | peut partir ; feuille « Übernehmen » : **oui** aussi (0430a689888, puis a02c45d045d), 390 et 360, clair et sombre |
+| « Ab wann geht ein ganzes Team? » | JUMEAU-3, abe0723764d, puis 1d46a88b613 | **oui** | ronds au trait du navigateur | refait : trait de la maison, « − » gris à zéro |
 | Fahrgemeinschaft, « echte Daten » | c4/ma-premium-telefon-1224 @ f20d38b26cf | non | un bloc de texte gras | refait : un chiffre, une note, une ligne par proposition |
 | Heute du Mitarbeiter | idem | non | « Stand » et « Aus deinem echten Plan » en pastilles criardes | refait : texte calme |
 | Verlauf | idem | non | police de machine, auteur en pastille | refait |
@@ -44,4 +54,8 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Mein digitaler Zwilling, calme | 577dd7a75c4 | oui | | dans zug26 |
 | Ville, calme | 8ee584e7568 | oui | | chez LOTS-VILLE |
 | Zwilling-Steuerung, calme | JUMEAU-3, a6e4669f1a1 | en haut oui | les pages d'hier restent ouvertes dessous, 7 000 px (ordre du Chef) | rien à refaire |
+| Wily, bureau au téléphone et Mitarbeiter | c4/ma-wily-telefon-1224 @ 8c82df28105 | non | deux cadres, onglets sur deux lignes, 36 faits aussi gras, « Ja » peu visible, propositions en escalier | refait |
+| Wily, le micro (`josan:stimme_geraet_1224`) | c4/ma-tasten-telefon-1224 @ 1d46a88b613 | non | « Ich höre zu » avant d'écouter ; pour cent dans le champ ; l'accord disait que la voix part ailleurs | refait, joué avec le vrai moteur (52 MB) |
+| Les suites avant un geste (`zwilling:folgen_vor_geste_1224`) | idem | non | la boîte coupait la réponse, boutons en escalier | refait : « Ansehen » en feuille par-dessus l'écran |
+| `zwilling:wege_messen_1224`, `zwilling:ziel_fahrer_zuerst_1224`, `josan:wily_stimme_1224` | idem | **oui** | rien de neuf à l'écran (une phrase au plus) | peut partir |
 <!-- /Telefon -->

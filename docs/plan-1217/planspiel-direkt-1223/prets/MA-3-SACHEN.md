@@ -239,3 +239,22 @@ Base c4/zug11-stand-1336, monde inventé, phrases tapées dans l'app : un Sakra 
 **Ordres de S2 retapés dans l'app** (dc9e8ff4b, 360 et 390) : les six ratés marchent, avec un vrai « Ja », et la base inventée a bien reçu Krank, Urlaub, Vorschuss, message, Abweichung et Anliegen ; le Tausch complet dit « durchgeführt ». Restent chez lui : la phrase « Die Spur im Verlauf konnte nicht geschrieben werden » après chaque ordre, et « Kommt an : Teamleitung » pour les Handschuhe alors que ce sont Geschäftsführung et Administrator qui reçoivent la cloche. Pas vus : le Tankbeleg avec photo et « Ja, rückgängig machen ».
 
 **Questions de S1 retapées dans l'app** (52cde28ba05) : 22 justes sur 22 à 360 (les vingt et les deux ajoutées) ; les sept corrigées sont justes aussi pour un passager et un compte tout neuf à 390. Restent de petites choses, envoyées à S1 : « 3 davon dringend » avant « 6 offen », « dringend » deux fois.
+
+## Lot 16 : réseau lent, coupure au milieu, deux appareils (24.12., audit serveur F2)
+`c4/ma3-netz-mitte-1224` @ 355ec52ffa6df42fa15480c6b30628893cc5cb80, clé `ma:zwei_geraete_1224` (éteinte), aucune migration. App montée à 360, 1,5 Mbit/s et 300 ms, monde inventé.
+
+| Trouvé | Maintenant, clé allumée |
+|---|---|
+| Krank, Urlaub et Tankbeleg faits sur deux appareils : deux lignes | une seule |
+| Zusage faite sur deux appareils : bloquée en file, sans fin | elle part |
+| Avis d'arrivée du Team perdu pendant une coupure | gardé, renvoyé seul |
+| Rien ne disait que c'était parti | « Alles gesendet. Deine Eingaben sind angekommen. », seulement après la réponse du serveur |
+| App rouverte une heure après : l'écran de connexion ne disait rien | il dit que des saisies attendent ; tout part après la connexion |
+| Index des fichiers écrit sans compte : garé pour toujours | jamais écrit sans compte |
+
+Joué après correction : Bestätigen, Feierabend, Krank, Urlaub, Tankbeleg et Bautagebuch avec photo, message, Anwesenheit du Team ; app fermée puis rouverte, et deux appareils. Tout est arrivé une fois. Schicht starten : vu sur le bâti d'avant.
+- « Hat gearbeitet » et « Tagesbericht » sont des écrans du bureau (Z3). Au téléphone j'ai joué « Präsenz deines Teams melden » et le Bautagebuch.
+- Un message tapé deux fois reste deux messages.
+- Pas joué : 390, et la clé éteinte à l'écran (seulement par essai).
+
+**Trouvé, pas dans ce lot :** deux Bautagebuch différents de la même Schicht sur deux appareils. Le plus ancien, parti après la coupure, remplace le texte et la photo du second sans un mot. Corrigé dans un lot à part, `c4/ma3-bautagebuch-zwei-1224`.
