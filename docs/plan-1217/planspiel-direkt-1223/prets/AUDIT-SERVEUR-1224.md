@@ -239,8 +239,10 @@ Détail : R/Z3-LECTURE-F1.txt, partie 3.
 F1, les demandes refusées :
 - 14 profils ouvrent les 68 écrans, le Mitarbeiter 13 adresses : **0 refus réel**. Les seules erreurs sont des demandes que le banc ne sait pas imiter. Les questions sans droit relevées le 23.12. ne sont plus vues.
 - Le compteur de l'app a 1 764 erreurs le 22.12. et 381 le 23.12. ; le serveur annule environ 23 000 transactions par jour en moyenne depuis le 22.10. L'app n'explique donc qu'une petite part.
-- Piste, pas prouvée : une migration d'octobre (20261021225500) note que PostgREST rejouait le code 40001 sans fin ; ces annulations seraient restées dans le compte. Aujourd'hui une seule fonction porte encore ce code (kv_blob_aus_trg).
-- **Attendu de COORD** : trois lectures en production (message de Z3), dont « qui envoie les ROLLBACK ». Sans elles, F1 n'est pas fini.
+- **La cause la plus probable : le temps réel, pas des demandes qui échouent** (17:09). Essai sur un vrai PostgreSQL 16 : 200 erreurs attrapées dans une fonction ajoutent 0 au compteur ; 300 écritures normales relues par un canal de réplication y ajoutent 300 « annulations », et rien n'est annulé. Chaque écriture envoyée aux appareils en direct y compte donc une fois.
+- Production (lue par COORD) : deux canaux de ce genre sont actifs, ceux du temps réel (`supabase_realtime_replication_slot`, `supabase_realtime_messages_replication_slot`), une connexion ouverte. De 16:17:50 à 16:19:11 : 6 annulations pour 310 transactions (2 %), 0 tâche en échec sur 5 minutes.
+- Pas prouvé : la part exacte des 8 % qui vient de là ; la mesure en production n'a duré que 81 secondes. Les boucles d'octobre (code 40001) peuvent avoir laissé une part ancienne.
+- Aucune personne ne voit de refus : **F1 fermé**, rien à corriger. Le compteur n'est pas une alarme ; les vraies erreurs se lisent dans le compteur de l'app.
 
 F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session expirée, deux appareils :
 | Geste | Résultat |
