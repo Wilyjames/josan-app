@@ -8,7 +8,7 @@
 //    · Artikel     — grille QR, Ausgeben / Zurücknehmen, étiquettes.
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
-import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { stammFehlt } from "../../../lib/quellenGelesen1223.js"; import { nichtAllesGeladen, oderLuecke, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import Papierkorb1224 from "./Papierkorb1224.jsx"; import { KORB_SATZ, papierkorbAn } from "../papierkorb1224.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { stammFehlt } from "../../../lib/quellenGelesen1223.js"; import { nichtAllesGeladen, oderLuecke, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
 import { tt } from "../../../i18n.js"; import MaterialZwillingPanel from "../../zwillingRegler/verhalten/MaterialZwilling.jsx"; /* Z1 F5b (13.12) : Rückgaben am Baustellenende, clé zwilling:modul_verhalten_1213 (AUS : rien) */ import { uebergabeWort } from "../ausgabeArtWort.js"; import { keinFalscherNullAn } from "../../../lib/keinFalscherNull.js"; import NichtGelesenZustand from "../../../components/NichtGelesenZustand.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // HOTFIX ausgabe-art (Inhaber 13.11.) : Persönlich / Abgelegt + Ort im Verlauf
 import { frage } from "../../../lib/frage.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
@@ -554,7 +554,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       // chaque sortie et de chaque retour — n'était nommé nulle part.
       details: tt("Der gesamte Bewegungsverlauf (Ausgaben, Rückgaben, Verluste) wird gelöscht.")
         + " " + tt("Inventar und QR-Einstellungen bleiben erhalten.")
-        + " " + tt("Dieser Schritt ist unwiderruflich."),
+        + " " + (papierkorbAn() ? tt(KORB_SATZ) : tt("Dieser Schritt ist unwiderruflich.")),
       gefahr: true,
       eingabe: { label: "Grund für das Zurücksetzen (Pflicht)", pflicht: true },
       wort: tt("ZURÜCKSETZEN"), okLabel: tt("Zurücksetzen"),
@@ -1290,7 +1290,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="sec-b">
             {admin && <div className="mat-admin-danger no-print" style={{marginBottom:10}}><div className="mat-audit-row"><b>🔐 {tt("Administrator-Werkzeuge")}</b><span className="grow"/>
               <button className="btn-mini red" data-anker="chefin-material-admin" onClick={journalLeeren}>{tt("Material-Dashboard zurücksetzen")}</button></div>
-              <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div></div>}
+              <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div><Papierkorb1224 art="journal" mat={mat} akteur={wer} toast={toast} /></div>}
             {!journal.length
               ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">🕓</span>{tt(leerSatz("Noch keine Bewegungen erfasst.", QUELLE.material))}</div></LeerOderFehlerSchalter>
               : <div className="table-scroll tbl-karten mv-journal-wrap" data-anker="material.journal.liste"><table className="tbl mv-journal">

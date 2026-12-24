@@ -41,7 +41,8 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   B(`ist die ki(?: gerade| jetzt)? (?:an|aus|eingeschaltet|ausgeschaltet|aktiv|aktiviert)|(?:läuft|arbeitet) die ki(?: gerade)?|(?:nutzt|benutzt|verwendest) du(?: gerade)? (?:eine |die )?ki|arbeitest du mit(?: einer| der)? ki|bist du(?: eine)? ki`, Z("sm-f6", "")),
   B(`(?:schalt|schalte|mach|mache|stell|stelle)(?: bitte)? die ki (?:aus|an|ein|ab)|ki (?:aus|an|ein)(?:schalten)?`, Z("sm-f6", "schalten")),
   // Radar und Audit-Probe
-  B(`(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? (?:den|unseren)(?: compliance)?[ -]?radar|wie steht(?: der| unser)(?: compliance)?[ -]?radar|wie (?:gut )?sind wir(?: für ein audit| für das audit)? (?:gedeckt|abgedeckt|vorbereitet)`, "Welche Audit-Proben gibt es"),
+  B(`(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? (?:den|unseren)(?: compliance)?[ -]?radar|wie steht(?: der| unser)(?: compliance)?[ -]?radar|wie (?:gut )?sind wir(?: für ein audit| für das audit)? (?:gedeckt|abgedeckt|vorbereitet)`, Z("sm-f16", "")),
+  B(`(?:zeig|zeige|öffne|offene|geh zu|wo ist)(?: mir)?(?: bitte)? (?:die|der|den|unsere)?(?: letzten?)? ?audit[ -]?proben?|(?:wie war|wie lief|was ergab|was sagt)(?: die| unsere)?(?: letzte)? audit[ -]?probe|(?:welche|gibt es|wie stehen)(?: die)? audit[ -]?proben(?: gibt es| haben wir)?`, Z("sm-f16", "")),
   // Bilanz
   B(`hilft (?:josan|wily|willy)(?: uns)?(?: wirklich| überhaupt| etwas)?|was bringt(?: uns)? (?:josan|wily|willy)(?: uns)?(?: wirklich)?|(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? die bilanz(?: von josan| von wily| der woche)?|was hat (?:josan|wily|willy)(?: schon| bisher| uns)* (?:gebracht|geholfen|genützt)`, Z("wi-f7", "")),
   // Vorschau
@@ -71,13 +72,19 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   B(`was (?:war|ist|lief)(?: (?:im|in) (\\S+))? anders(?: gewesen| als sonst)?`, Z("wi-f3", "$1"), ["chefin", "statistiker", "master"]),
   // freie Fragen der Verwaltung, die noch daneben gingen : ein Stück Schutzausrüstung, das jemandem fehlt ; Schulungen eines Zeitraums ; lückenhafte Akten
   B(`welche schulungen?(?: sind| ist| gibt es| stehen| laufen| finden| haben wir| kommen)?((?: im \\S+| in \\S+| nächsten monat| diesen monat| nächste woche| diese woche| \\S+ \\d{4}))(?: statt| an| geplant| eingetragen)*`, Z("pers-f8", "$1")),
+  // Recht 6 (Chef, 18:44) : die Verwaltung liest die fehlenden Nachweise ohne Gesundheit ; die anderen wie bisher
+  B(`bei wem (?:fehlen|fehlt)(?: noch)? (?:dokumente|unterlagen|papiere)|wem fehlen(?: noch)? (?:dokumente|unterlagen|papiere)`, Z("pers-f2", "dokumente personal"), ["verwaltung"]),
   B(`bei wem (?:fehlen|fehlt)(?: noch)? (?:dokumente|unterlagen|papiere)|wem fehlen(?: noch)? (?:dokumente|unterlagen|papiere)`, Z("pers-f2")),
   // der Satz, den ein Dauerauftrag später allein stellt (« Sag mir jeden Abend, was morgen ansteht »)
   B(`zeig mir,? was (morgen|heute) ansteht|was (morgen|heute) ansteht`, "Wer arbeitet $1$2"),   // wie « Was steht morgen an? » (gesprochen.js)
   // Sätze, die bei einem Leser landeten, den das Profil nicht hat : die Frage gehört zum eigenen Bildschirm
-  [...B(`welche (?:dokumente|unterlagen|papiere) (?:fehlen|fehlt)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f3", "〔$1〕"), ["verwaltung", "chefin", "master"]), istMensch],
+  [...B(`welche (?:dokumente|unterlagen|papiere) (?:fehlen|fehlt)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f2", "dokumente personal 〔$1〕"), ["verwaltung"]), istMensch],   // Recht 6 : ohne Gesundheit
+  [...B(`welche (?:dokumente|unterlagen|papiere) (?:fehlen|fehlt)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f3", "〔$1〕"), ["chefin", "master"]), istMensch],
   B(`wer braucht(?: bald| wieder| noch)? eine(?: neue)? (?:unterweisung|schulung|auffrischung)|bei wem (?:läuft|ist) (?:die|eine) (?:unterweisung|schulung) (?:ab|abgelaufen)`, Z("pers-f8"), ["verwaltung"]),
   B(`wie viel (?:haben wir|wurde)((?: \\S+){0,3}?) (?:ausgegeben|bezahlt)`, "Wie viel hat der Kraftstoff$1 gekostet", ["kraftstoff"]),
+  // « Miete » : das Haus, wo das Profil die Unterkünfte sieht ; sonst das gemietete Material (Recht 9 des Chefs : der Statistiker sieht diese Preise)
+  ...[[Z("unt-f10", ""), ["unterkunft", "verwaltung", "chefin", "master", "einsatzleiter", "teamleiter"]], [Z("wi-f17", ""), ["statistiker", "material", "lohn"]]].map(([ziel, wer]) =>
+    B(`(?:welche|was für|wie hoch sind|zeig mir|zeige mir|wie sind)(?: die| alle| unsere)? mietpreise(?: haben wir| gibt es| zahlen wir| für das material)?|was (?:kostet|kosten|zahlen wir für)(?: uns)?(?: die| unsere)? mieten?(?: insgesamt| gerade)?`, ziel, wer)),
   // Ziele, Aufschub, Plan, Hilfe
   B(`welche ziele (?:sind|liegen|stehen)(?: gerade| diese woche| noch)* (?:unter soll|offen|nicht erreicht|in gefahr|verfehlt|rot)|wo (?:liegen|sind|stehen) wir unter soll|welche ziele haben wir(?: diese woche)?(?: noch)?(?: nicht)?(?: erreicht)?`, Z("koo-f6", "")),
   B(`(?:verschieb|verschiebe|leg|lege)(?: bitte)? (?:die|das|den) (?:erste|oberste|dringendste|nächste|letzte)[nrs]? (?:sache|punkt|fall|eintrag|hinweis)(?: in der lage)? auf (?:morgen|später|übermorgen|nächste woche)`, Z("sm-f7", "spaeter")),

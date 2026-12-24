@@ -156,7 +156,7 @@
     [
      1,
      96,
-     "Kopf (reine Lohnfunktionen Profil P7, kein I/O) und Importe (lib/lohn lohnVoll/kategorienLohn/vma/mindest, lohnMineurs, lohnGruppeMaId, Lohnarten, abschlussVermerk, zeitbefund/leser karteOder, minijobMindest); LOHN_KONFIG_DEF (ausfallBezahltZuschlaege false, nurBestaetigt true, rundung none, zielStundenWoche 40) und normLohnKonfig mit bisTag/bisJetzt; rundeBetrag (cent/euro/none). Die Konfig state:lohnkonfig ist ein fachlicher Schalter, kein Autonomieregler. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     "Kopf (reine Lohnfunktionen Profil P7, kein I/O) und Importe (lib/lohn lohnVoll/kategorienLohn/vma/mindest, lohnMineurs, lohnGruppeMaId, Lohnarten, abschlussVermerk, zeitbefund/leser karteOder, minijobMindest); LOHN_KONFIG_DEF (ausfallBezahltZuschlaege false, nurBestaetigt true, rundung none, zielStundenWoche 40) und normLohnKonfig mit bisTag/bisJetzt; rundeBetrag (cent/euro/none). Die Konfig state:lohnkonfig ist ein fachlicher Schalter, kein Autonomieregler. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      97,
@@ -176,7 +176,7 @@
     [
      409,
      512,
-     "berechneLohnMonat Teil 2: bezahlte Kategorien (Urlaub/Krank/UP/Feiertag) über lohnStamm/kategorienLohn mit katTage, AZK-Auszahlung und Ausgleich des wieder geöffneten Vormonats als Lohnzeilen, mindestJeTag (8-h-Boden, Lohnart 1006), geldLinie-Rundung je Lohnart, Brutto nie < 0 (ausgleichOffen, AZK-Einbehalt gekappt), VMA je Tag, Zeilen sortiert, Summe gerundet, abgelehntMitIst mit Berliner Tag. Ergebnis ist reiner Rückgabewert — Erkennungsstelle für einen künftigen Lohnmonat-Ablauf. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "berechneLohnMonat Teil 2: bezahlte Kategorien (Urlaub/Krank/UP/Feiertag) über lohnStamm/kategorienLohn mit katTage, AZK-Auszahlung und Ausgleich des wieder geöffneten Vormonats als Lohnzeilen, mindestJeTag (8-h-Boden, Lohnart 1006), geldLinie-Rundung je Lohnart, Brutto nie < 0 (ausgleichOffen, AZK-Einbehalt gekappt), VMA je Tag, Zeilen sortiert, Summe gerundet, abgelehntMitIst mit Berliner Tag. Ergebnis ist reiner Rückgabewert — Erkennungsstelle für einen künftigen Lohnmonat-Ablauf. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      513,
@@ -186,7 +186,7 @@
     [
      635,
      691,
-     "maVerlauf Teil 2: AZK-Geld, Ausgleich und VMA aus der Lohn-Monatszeile (monatsZeile) nur für Monat/Jahr, mindestJeTag je Gruppe, geldLinie, Jahr = Summe der Monate unter verlaufJahrSummeAn, Abzüge je Periode (abzuegeJeKey) und Auszahlung = Brutto + VMA − Abzüge, Summenzeile ohne leere Felder."
+     "maVerlauf Teil 2: AZK-Geld, Ausgleich und VMA aus der Lohn-Monatszeile (monatsZeile) nur für Monat/Jahr, mindestJeTag je Gruppe, geldLinie, Jahr = Summe der Monate unter verlaufJahrSummeAn, Abzüge je Periode (abzuegeJeKey) und Auszahlung = Brutto + VMA − Abzüge, Summenzeile ohne leere Felder. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      692,
@@ -271,17 +271,17 @@
    ]
   },
   "src/modules/lohn/lohnAusgleich.js": {
-   "lignes": 202,
+   "lignes": 208,
    "tranches": [
     [
      1,
-     127,
-     "Kopf LN-Abgleich Entscheid B (wieder geöffneter Monat wird im Folgemonat ausgeglichen, Lohnarten 1012/1013, keine AZK-Stunde doppelt); wiedergeoeffnet (wiedergeoeffnetAm oder Verlauf 'geoeffnet' im state:monatsabschluss), bereitsAusgezahltStand, ausgleichNoetig, abschlussVorher (erste Photo nie überschrieben, Sperre wenn Stand alte Regel noch nicht gerechnet), altRegelAbschluss, auszahlungsStand, vorMonatsende mit Berliner Tag. Rein, Ereignis wäre das Wieder-Öffnen eines Monats (abschluss.monatOeffnen). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+     131,
+     "Kopf LN-Abgleich Entscheid B (wieder geöffneter Monat wird im Folgemonat ausgeglichen, Lohnarten 1012/1013, keine AZK-Stunde doppelt); wiedergeoeffnet (wiedergeoeffnetAm oder Verlauf 'geoeffnet' im state:monatsabschluss), bereitsAusgezahltStand, ausgleichNoetig, abschlussVorher (erste Photo nie überschrieben, Sperre wenn Stand alte Regel noch nicht gerechnet), altRegelAbschluss, auszahlungsStand, vorMonatsende mit Berliner Tag. Rein, Ereignis wäre das Wieder-Öffnen eines Monats (abschluss.monatOeffnen). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     128,
-     202,
-     "lohnAusgleich: je Person neu − offenWeiter − bereits ausgezahlt (unbekannt bei Photo ohne Brutto, kein erfundener Ausgleich), AZK-Aufbau bereits ausgezahlt (1012), Nachberechnung, auch Personen ohne heutige Zeile; Summe und Gesamt; ausgleichFuer rekursiv über die Kette der ausgezahlten Vormonate (Tiefe 24); naechsterMonat. Schreibt nichts; die Spur lohn_ausgleich_vorgemerkt schreibt MonatsAbschluss.jsx beim Wieder-Schließen. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. 24.12 (gelesen): nachtragGleichtAus, dieselbe Aussage für Brutto und Auszahlung nur, wenn beide Differenzen gleich sind; kein Betrag ändert sich."
+     132,
+     208,
+     "lohnAusgleich: je Person neu − offenWeiter − bereits ausgezahlt (unbekannt bei Photo ohne Brutto, kein erfundener Ausgleich), AZK-Aufbau bereits ausgezahlt (1012), Nachberechnung, auch Personen ohne heutige Zeile; Summe und Gesamt; ausgleichFuer rekursiv über die Kette der ausgezahlten Vormonate (Tiefe 24); naechsterMonat. Schreibt nichts; die Spur lohn_ausgleich_vorgemerkt schreibt MonatsAbschluss.jsx beim Wieder-Schließen. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. 24.12 (gelesen): nachtragGleichtAus, dieselbe Aussage für Brutto und Auszahlung nur, wenn beide Differenzen gleich sind; kein Betrag ändert sich. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici. · Am 24.12.2026 nachgelesen (ec896fa09c8): mit lohn:nachtrag_vma_1224 kommt auch der Unterschied beim VMA in den Folgemonat (nie im Brutto, nur ohne gerundete Auszahlung und nur mit bekanntem VMA der Photo); nachtragGleichtAus rechnet ihn beim Vergleich mit. Schreibt nichts."
     ]
    ]
   },
@@ -561,7 +561,7 @@
     [
      571,
      672,
-     "nachweisMonat Teil 4: Zuschlagslinien je ÜZ/NZ/SZ/FZ/sonst mit Rest auf die jüngste Version (Entscheidung 39), stdUndZulagen, 8-h-Boden aus der Paie oder mindestJeTag, Gesamt; AZK-Kette: gefuehrt, Standard-Referenz, azkMonat, manuelle Korrekturen, Merkmale, Monatsentscheid des Lohnmanagers (azkEntscheidAnwenden), azkFolgemonat mit Deckel, Minijob-Deckel, Schlussauszahlung bei Austritt, AZK-Geld in Lohnkosten. Reine Rechnung; die AZK-Entscheidung selbst ist eine Hand-Eingabe in state:azkeinstellungen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "nachweisMonat Teil 4: Zuschlagslinien je ÜZ/NZ/SZ/FZ/sonst mit Rest auf die jüngste Version (Entscheidung 39), stdUndZulagen, 8-h-Boden aus der Paie oder mindestJeTag, Gesamt; AZK-Kette: gefuehrt, Standard-Referenz, azkMonat, manuelle Korrekturen, Merkmale, Monatsentscheid des Lohnmanagers (azkEntscheidAnwenden), azkFolgemonat mit Deckel, Minijob-Deckel, Schlussauszahlung bei Austritt, AZK-Geld in Lohnkosten. Reine Rechnung; die AZK-Entscheidung selbst ist eine Hand-Eingabe in state:azkeinstellungen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      673,
@@ -591,7 +591,7 @@
     [
      1232,
      1373,
-     "kategorienVerlauf (alle Monate mit möglichen Kategorien, berechnete Feiertage unter Schalter), KATEGORIE_VORRANG Büro>Feiertag>Krank>UP>Urlaub mit Begründung, einTagEineKategorie (eine Kategorie je Tag, Büro-Blöcke addiert, verdrängte genannt), parseHMdiff. Rein. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "kategorienVerlauf (alle Monate mit möglichen Kategorien, berechnete Feiertage unter Schalter), KATEGORIE_VORRANG Büro>Feiertag>Krank>UP>Urlaub mit Begründung, einTagEineKategorie (eine Kategorie je Tag, Büro-Blöcke addiert, verdrängte genannt), parseHMdiff. Rein. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -696,7 +696,7 @@
     [
      108,
      189,
-     "nachweisVorlageDaten Teil 1: Kopf mit Stundenzählern, Zählerfeld inkl. '(offen)' nur bei Stunden, Tagestabelle mit Gesamtzeile, Lohnkosten-Zeilen: Grundlohn (je Satzversion), je Funktionscode (fest/implizit), Kategorien mit 'im Grundlohn', AZK Auf/Ab als Bewertung oder bezahlte Summe, unter Schalter die beiden AZK-Folgemonat-Geldzeilen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "nachweisVorlageDaten Teil 1: Kopf mit Stundenzählern, Zählerfeld inkl. '(offen)' nur bei Stunden, Tagestabelle mit Gesamtzeile, Lohnkosten-Zeilen: Grundlohn (je Satzversion), je Funktionscode (fest/implizit), Kategorien mit 'im Grundlohn', AZK Auf/Ab als Bewertung oder bezahlte Summe, unter Schalter die beiden AZK-Folgemonat-Geldzeilen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      190,

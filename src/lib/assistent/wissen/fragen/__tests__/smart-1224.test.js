@@ -132,11 +132,28 @@ describe("freie Fragen der Verwaltung, die daneben gingen", () => {
     ["Wer hat keine Warnweste bekommen?", "pers-f17", "Warnweste: Bei 2 Personen ist keine Ausgabe eingetragen.", "Beispiel Ben"],
     ["Welche Schulungen sind im Dezember?", "pers-f8", "Dezember 2026: 1 Schulung ist eingetragen.", "Erste Hilfe, Anna Musterfrau: 15.12.2026 bis 18.12.2026"],
     ["Welche Schulungen sind im Januar?", "pers-f8", "Januar 2027: Keine Schulung ist eingetragen."],
-    ["Bei wem fehlen noch Unterlagen?", "pers-f2", "1 Person ist nicht oder nur teilweise planbar."],
+    ["Bei wem fehlen noch Unterlagen?", "pers-f2", "Beim Personal fehlt bei 1 Person ein Pflicht-Nachweis"],
   ]);
   it("eine Frage bleibt beim eigenen Bildschirm : fehlende Dokumente einer Person, neue Unterweisung, Ausgaben für Kraftstoff", () => {
-    expect(id(frag("verwaltung", "Welche Dokumente fehlen bei Max Muster?"))).toBe("pers-f3"); expect(id(frag("verwaltung", "Welche Dokumente fehlen für Bahnhof Muster?"))).not.toBe("pers-f3");
+    expect(id(frag("verwaltung", "Welche Dokumente fehlen bei Max Muster?"))).toBe("pers-f2"); expect(id(frag("chefin", "Welche Dokumente fehlen bei Max Muster?"))).toBe("pers-f3"); expect(id(frag("verwaltung", "Welche Dokumente fehlen für Bahnhof Muster?"))).not.toBe("pers-f3");
     expect(id(frag("verwaltung", "Wer braucht eine neue Unterweisung?"))).toBe("pers-f8"); expect(id(frag("kraftstoff", "Wie viel haben wir letzte Woche ausgegeben?"))).toBe("fuel-f4");
   });
   it("« zuletzt angemeldet » : die Liste ist schon nach der Zeit geordnet", () => expect(text(frag("master", "Wer hat sich zuletzt angemeldet?"))).not.toContain("kann ich hier nicht ordnen"));
+});
+
+it("« Öffne die Audit-Probe » liest die gezogenen Proben ; es startet keine neue", async () => {
+  for (const t of ["Öffne die Audit-Probe", "Zeig mir die Audit-Proben", "Wie war die letzte Audit-Probe?"]) expect(schriftlich(t, W, "qm")).toMatch(/^⇢sm-f16/);
+  const { siebenOrdre } = await import("../../../../../modules/assistent/siebenOrdre1224.js"), o = (t) => siebenOrdre(t, { welt: welt(), kontext: { drole: "qm" } });
+  expect(o("Öffne die Audit-Probe")).toBe(null); expect(o("mach mal ne audit probe für bahnhof muster")).toContain("Starte die Audit-Probe für Bahnhof Muster");
+});
+it("die Audit-Proben : Stand, keine gezogen, nicht eingeschaltet, kein Recht", () => {
+  const f = (P) => text(frag("qm", "Öffne die Audit-Probe", mitSmart({ smartProben: P })));
+  expect(f({ liste: [] })).toContain("Es ist noch keine Audit-Probe gezogen."); expect(f({ aus: true })).toContain("nicht eingeschaltet"); expect(f({ recht: true })).toContain("gehört nicht zu deinem Bereich");
+});
+
+it("« Mietpreise », « Was kostet uns die Miete? » : das Haus, wo das Profil es sieht ; sonst das Mietmaterial (Recht 9)", () => {
+  for (const q of ["Was kostet uns die Miete?", "Welche Mietpreise haben wir?", "Wie hoch sind die Mietpreise?"]) {
+    for (const p of ["statistiker", "material", "lohn"]) expect(schriftlich(q, {}, p), `${p} ${q}`).toMatch(/^⇢wi-f17/);
+    for (const p of ["unterkunft", "verwaltung", "chefin", "einsatzleiter"]) expect(schriftlich(q, {}, p), `${p} ${q}`).toMatch(/^⇢unt-f10/);
+  }
 });

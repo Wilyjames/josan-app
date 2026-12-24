@@ -21,10 +21,13 @@ function festeSaetze(q) {
   for (const a of Array.isArray(q && q.auftraege) ? q.auftraege : []) { const t = a && a.status === "fehler" && a.ergebnis && typeof a.ergebnis === "object" ? a.ergebnis.text : null; if (typeof t === "string" && NICHT_GESCHRIEBEN_TEXTE.includes(t)) m.set(`auftrag:${a.id}`, t); }
   return m;
 }
-function zeile(s, name) {
-  return { id: s.id, von: s.von, um: s.zeit == null ? "" : `${uhrDe(s.zeit)} Uhr`, name: (s.name && name(s.name)) || "Ablauf ohne Namen", was: [s.was === "Auftrag" ? "" : s.was, s.schritt].filter(Boolean).map((x) => name(x)).join(" · "),   // « Auftrag » seul ne dit rien
+/** « bis » : l'heure ; un autre jour que `tag` : la date devant (« Einspruch bis 21:15 Uhr » à 21:15 voulait dire demain). */
+const bisText = (ms, tag) => { const t = tagIso(ms); return `${t === tag ? "" : `${t.slice(8, 10)}.${t.slice(5, 7)}., `}${uhrDe(ms)} Uhr`; };
+function zeile(s, name, tag) {
+  const titel = (s.name && name(s.name)) || "Ablauf ohne Namen";
+  return { id: s.id, von: s.von, um: s.zeit == null ? "" : `${uhrDe(s.zeit)} Uhr`, name: titel, was: [s.was === "Auftrag" ? "" : s.was, s.schritt].filter(Boolean).map((x) => name(x)).filter((x, i, l) => x !== titel && l.indexOf(x) === i).join(" · "),   // « Auftrag » seul ne dit rien
     art: s.art === "getan" ? (s.nachJa ? "nachJa" : "allein") : s.art === "wartet" ? "angekuendigt" : s.art === "korrigiert" ? "zurueck" : "fehler",
-    ergebnis: s.art === "getan" && s.ergebnis ? s.ergebnis.wort : s.grund || "", geprueft: !!(s.ergebnis && s.ergebnis.geprueft), bis: s.art === "wartet" && s.bis != null ? `${uhrDe(s.bis)} Uhr` : "" };
+    ergebnis: s.art === "getan" && s.ergebnis ? s.ergebnis.wort : s.grund || "", geprueft: !!(s.ergebnis && s.ergebnis.geprueft), bis: s.art === "wartet" && s.bis != null ? bisText(s.bis, tag) : "" };
 }
 
 /** → { gelesen, tag, allein, nachJa, angekuendigt, zurueck, fehler (listes de lignes), lohn, gekuerzt, nichtGelesen } */
@@ -32,11 +35,11 @@ function zeile(s, name) {
 export function berichtVon(q = {}, { jetzt, name = (t) => t } = {}) {
   const r = spurenVon(q, { jetzt }), tag = tagIso(jetzt);
   if (!r.spuren) return { vertrag: BERICHT_VERTRAG, gelesen: false, tag, nichtGelesen: r.nichtGelesen.map((x) => x.name) };
-  const fest = festeSaetze(q), mitSatz = (s) => { const z = zeile(s, name), t = z.art === "fehler" ? fest.get(s.id) : null; return t ? { ...z, ergebnis: t } : z; };
+  const fest = festeSaetze(q), mitSatz = (s) => { const z = zeile(s, name, tag), t = z.art === "fehler" ? fest.get(s.id) : null; return t ? { ...z, ergebnis: t } : z; };
   const heute = r.spuren.filter((s) => amTag(s, tag)), von = (f) => heute.filter(f).map(mitSatz);
   return { vertrag: BERICHT_VERTRAG, gelesen: true, tag,
     allein: von((s) => s.art === "getan" && !s.nachJa), nachJa: von((s) => s.art === "getan" && s.nachJa),
-    angekuendigt: r.spuren.filter((s) => s.art === "wartet" && !s.vorbei).map((s) => zeile(s, name)),
+    angekuendigt: r.spuren.filter((s) => s.art === "wartet" && !s.vorbei).map((s) => zeile(s, name, tag)),
     zurueck: von((s) => s.art === "korrigiert"), fehler: von((s) => s.art === "fehler" || s.art === "steckt"),
     lohn: r.lohn > 0, gekuerzt: r.gekuerzt, nichtGelesen: r.nichtGelesen.map((x) => x.name) };
 }
@@ -53,14 +56,20 @@ export function berichtSatz(b) {
 }
 
 const GRUPPEN = [["angekuendigt", "Angekündigt"], ["fehler", "Nicht gelungen"], ["allein", "Allein erledigt"], ["nachJa", "Nach einem Ja erledigt"], ["zurueck", "Zurückgenommen"]];
+/** Les lignes que l'œil ne peut pas distinguer n'en font qu'une, avec leur nombre (`mal`). La phrase et les nombres comptent toujours chaque pas. */
+function gleicheZusammen(l) {
+  const m = new Map();
+  for (const z of l) { const k = [z.name, z.was, z.ergebnis, z.um, z.bis].join("|"), da = m.get(k); if (da) da.mal += 1; else m.set(k, { ...z, mal: 1 }); }
+  return [...m.values()];
+}
 /** Ce que l'écran montre : la phrase, les groupes non vides, le pied (ce qui n'est pas lu, ce qui n'est pas listé). */
 export function berichtSicht(b) {
   const satz = berichtSatz(b);
   if (!satz) return null;
-  const gruppen = GRUPPEN.map(([k, titel]) => ({ k, titel, zeilen: b[k] })).filter((g) => g.zeilen.length);
+  const gruppen = GRUPPEN.map(([k, titel]) => ({ k, titel, zeilen: gleicheZusammen(b[k]) })).filter((g) => g.zeilen.length);
   const fuss = [];
   if (b.nichtGelesen.length) fuss.push(`Nicht gelesen: ${b.nichtGelesen.join(", ")}.`);
-  if (b.gekuerzt) fuss.push("Nur die letzten 200 Aufträge sind gelesen.");
+  if (b.gekuerzt) fuss.push("Die ältesten Aufträge sind nicht gelesen.");
   if (b.lohn) fuss.push("Schritte der Lohnabrechnung sind hier nicht aufgeführt.");
   return { satz, tag: b.tag, gruppen, fuss: fuss.join(" "), zahl: { allein: b.allein.length, nachJa: b.nachJa.length, angekuendigt: b.angekuendigt.length, zurueck: b.zurueck.length, fehler: b.fehler.length } };
 }

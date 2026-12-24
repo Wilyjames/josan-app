@@ -15,6 +15,7 @@ import { besterPlanVorSendenAn } from '../../einsatzsteuerung/besterPlan/schalte
 import { stadtSprechenAn } from '../stadtSprechen/schalter.js'
 import { lesenMit, hinZeigen, mitFaellen } from '../stadtSprechen/frage.js'
 import { warumFrage } from './warumFrage1224.js'
+import { fassungGesteAn } from '../geste/schalter.js'
 
 // réponse, lecture et moteur : chargés à la première question pour le jumeau, jamais avant (clé éteinte : jamais)
 let TEILE = null
@@ -63,7 +64,8 @@ export async function weltMitPlan(plan, maxMs = 8000) {
  */
 export async function zwillingAntwort(v, kontext, o = {}) {
   let da = false; const zeig = o.zeig || (() => {}), uhr = setTimeout(() => { if (!da) zeig(NOCH_NICHT) }, o.fristMs || FRIST_MS)
-  try { return await antwortHolen(v, kontext, { ...o, zeig: (f) => { da = true; clearTimeout(uhr); zeig(f) } }) } finally { da = true; clearTimeout(uhr) }
+  const mitTun = v.q && v.q.art === 'wenn' && stadtSprechenAn() ? await import('../stadtSprechen/antwort.js').then((A) => A.mitErsatz, () => (f) => f) : (f) => f   // « Mach das » après « Was wäre, wenn … ausfällt? » (stadtSprechen, T1)
+  try { return mitTun(await antwortHolen(v, kontext, { ...o, zeig: (f) => { da = true; clearTimeout(uhr); zeig(mitTun(f)) } })) } finally { da = true; clearTimeout(uhr) }
 }
 async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = null, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
   if (v.q && v.q.art === 'besterPlan') { try { return await (await import('../../einsatzsteuerung/besterPlan/josan.js')).besterPlanAntwort({ text: v.q.roh, jetzt: jetzt() }) } catch { return alt() } }
@@ -83,7 +85,7 @@ async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = 
   // rien de gardé : la ville se lit en 6 à 8 s. La liste que l'app a déjà se montre tout de suite ; la lecture la remplace, jamais l'inverse
   if (v.q && v.q.art === 'brennt' && !v.fall) sofort(kontext.drole).then((f) => { if (nr === 0) zeig(f) }, () => {})
   const bau = async (b) => {
-    const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await (v.q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()), liste }) : null
+    const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await (v.q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()), liste, uebernehmen: fassungGesteAn() && planer(kontext) }) : null
     const f = await mitFall(stadt || mitWeg(alt(), v.q), v.fall, b, rechne); return stadt || v.fall ? mitStand(f, b) : f
   }
   try {

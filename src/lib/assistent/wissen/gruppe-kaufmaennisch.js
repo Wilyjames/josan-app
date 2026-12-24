@@ -408,7 +408,7 @@ function leserNotation(p, welt) {
 // ============================================================
 function leserAuditProbe(p, welt) {
   const titel = "Audit-Probe";
-  const ziel = zielIn(p, ["auditmappe", "projekte"]);
+  const ziel = zielIn(p, ["auditprobe", "auditmappe", "projekte"]);
   const q = quelleVon(welt, "kfAuditProbe");
   if (q && q.aus) return antwort("Die Übersicht der Audit-Proben ist nicht eingeschaltet.", [], { ziel, grenze: "Eine Probe zieht man in der Akte eines Projekts." });
   if (!istListe(q)) return nichtGemessen(titel, ziel);
@@ -454,7 +454,7 @@ function leserVerlauf(p, welt) {
   const zurueck = /\bvorgestern\b/.test(n) ? 2 : /\bgestern\b/.test(n) ? 1 : /\bheute\b/.test(n) ? 0 : null, tag = zurueck == null ? null : plusTage(heuteVon(welt), -zurueck), amTag = (e) => { const d = new Date(e.ts); return !Number.isNaN(d.getTime()) && isoDay(d) === tag; };
   const auswahl = (bereich ? q.filter((e) => bereichName(e.domaene) === bereichName(bereich[0])) : q).filter((e) => !tag || amTag(e));
   const zeit = (ts) => { const d = new Date(ts); return Number.isNaN(d.getTime()) ? "" : `${tagDe(isoDay(d))} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
-  const zeilen = auswahl.slice(0, 10).map((e) => ({ text: [zeit(e.ts), bereichName(e.domaene), aktionLabel(e.aktion) || txt(e.aktion), txt(e.akteur)].filter(Boolean).join(" · "), ziel }));
+  const zeilen = auswahl.slice(0, 10).map((e) => ({ text: [zeit(e.ts), bereichName(e.domaene), aktionLabel(e.aktion) || txt(e.aktion), txt(e.akteur).replace(/^\S+@\S+$/, "Konto ohne Namen")].filter(Boolean).join(" · "), ziel }));
   if (tag) return antwort(auswahl.length ? `${tagDe(tag)}: ${zahlWort(auswahl.length, "Aktion", "Aktionen")} im Verlauf${bereich ? ` (${bereichName(bereich[0])})` : ""}${auswahl.length > 10 ? ", die letzten 10" : ""}:` : `Am ${tagDe(tag)} steht im Verlauf keine Aktion${bereich ? ` (${bereichName(bereich[0])})` : ""}.`, zeilen, { ziel, grenze: "Lohn-Einträge zeigt Wily hier nicht." });
   return antwort(auswahl.length ? `Die letzten Aktionen${bereich ? ` (${bereichName(bereich[0])})` : ""}:` : "Im Verlauf steht dazu nichts aus den letzten 7 Tagen.", zeilen, { ziel, grenze: "Lohn-Einträge zeigt Wily hier nicht." });
 }

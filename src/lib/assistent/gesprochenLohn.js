@@ -44,6 +44,9 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`(?:welche|wie viele|gibt es|bei wem sind) (?:schichten|einsätze) ?(?:zählen|laufen|stehen|sind|haben|die)?${M}(?: zählen)? (?:mit|auf|für|bei|zu|nur)? ?(?:null|0|0,00) ?(?:euro|€)?(?: zählen| stehen)?${M}`, Z("lohn-f17", "$1$2"), LOHN),
     B(`(?:welche|wie viele|gibt es) (?:schichten|einsätze) (?:sind|haben|zählen|gibt es)?${M} ?(?:ohne|keinen) (?:stundensatz|stundenlohn|lohnsatz|satz)${M}`, Z("lohn-f17", "$1$2"), LOHN),
     person(`(?:welchen|was für einen|wie hoch ist der|wie viel|was ist der) (?:stundenlohn|stundensatz|lohnsatz)(?: hat| bekommt| kriegt| verdient| von| für)* (.+?)(?: gerade| jetzt| aktuell)?`, Z("lohn-f17", "satz 〔$1〕")),
+    // Z0 24.12 : « Wie viel kostet eine Stunde von … » : der Satz einer Person ; wer Beträge des Lohns nicht sieht, bekommt keinen und kann fragen lassen
+    person(`(?:was|wie viel) kostet(?: uns)?(?: denn)? (?:eine|die|jede) (?:arbeits)?stunde (?:von|mit|bei) (.+)`, Z("lohn-f17", "satz 〔$1〕")),
+    person(`(?:was|wie viel) kostet(?: uns)? (?!(?:der|die|das|ein|eine|einen|unser|unsere) )(.+?) (?:pro|je|in der|die) stunde`, Z("lohn-f17", "satz 〔$1〕")),
     person(`(?:was|wie viel(?:e)?)(?: stunden)? (?:steht|ist|sind|hat|stehen) (?:auf dem|im|beim) (?:stundenkonto|zeitkonto|arbeitszeitkonto|azk) (?:von |für )?(.+)`, Z("lohn-f8", "〔$1〕")),
     person(`(?:wie viele stunden|was) hat (.+?)(?: noch| gerade)? auf (?:dem|seinem|ihrem) (?:stundenkonto|zeitkonto|arbeitszeitkonto|konto|azk)`, Z("lohn-f8", "〔$1〕")),
     B(`(?:zeig(?:e|t)?(?: mir| uns)?|welche|wo sind|gibt es|wer hat)(?: bitte)?(?: die| alle| eine| gerade)* ?(?:azk|stundenkonto|zeitkonto|arbeitszeitkonto)[- ]?abweichung(?:en)?(?: an| gibt es| sind offen| offen)?`, Z("lohn-f8", "azk abweichung"), LOHN),   // Z0 24.12 : das Register der Qualität antwortete hier « Keine Abweichung ist offen »

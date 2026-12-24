@@ -29,13 +29,13 @@
 import { clean } from "../../lib/format.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js";   // QCM LOS-R1 C7
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
-import { LOHNART_GRUNDLOHN, geldLinie, lohnSchalterAn, RENTABILITAET_WIE_PAIE } from "../../lib/lohn.js";   // D14 ⑩ : clé lohn:rentabilitaet_wie_paie (AUS = Rentabilität d'avant)
+import { lohnAufCentAn, linienInCent, aufteilen } from "./lohnAufCent1224.js"; import { LOHNART_GRUNDLOHN, geldLinie, lohnSchalterAn, RENTABILITAET_WIE_PAIE } from "../../lib/lohn.js";   // D14 ⑩ : clé lohn:rentabilitaet_wie_paie (AUS = Rentabilität d'avant)
 // BEFUND LNS-005 : le numéro du VMA vient de la table des Lohnarten de la
 // maison — cette porte le LIT, elle ne le décide pas (n°292).
 import { VMA_LOHNART } from "../../lib/lohnarten.js";
 // BEFUND LNS-007 : le nom lisible d'une catégorie vit dans SA table (une seule
 // autorité, déjà partagée par l'inventaire et l'écran de Zuordnung).
-import { KAT_LABEL } from "./kostenKategorien.js";
+import { KAT_LABEL } from "./kostenKategorien.js"; import { proMonat, proMonatPasst } from "./jahresKosten1224.js"; import { kostenVollAn } from "./kostenVoll1224.js"; import { bezahlteWochen, istBezahlt, jeWocheAn } from "./kraftstoffBezahlt1224.js";
 
 import { activeLocale, tt } from "../../i18n.js";
 // ---------- Arrondi au centime (agrégats en centimes entiers) ----------
@@ -225,7 +225,7 @@ export function zuordnungStatusInfo(status) {
 export const KOSTEN_WIRKUNG = ["pauschal_tage", "pauschal_umsatz", "pauschal_schichten", "pauschal_gleich", "direkt", "aufteilen", "nicht_umlegen"];
 
 export const WIRKUNG_META = {
-  pauschal_tage:  { label: "Pauschal auf alle Baustellen (nach Einsatztagen)", regel: "pro_kopf_tag",  ic: "⚖" },
+  pauschal_tage:  { get label() { return kostenVollAn() ? "Pauschal auf alle Baustellen (pro Kopf & Tag)" : "Pauschal auf alle Baustellen (nach Einsatztagen)"; }, regel: "pro_kopf_tag",  ic: "⚖" },
   pauschal_umsatz:{ label: "Pauschal auf alle Baustellen (nach Umsatz)",       regel: "umsatzanteil", ic: "📊" },
   // Konzept 07.08 §D : le moteur porte aussi « nach Anzahl der Schichten »
   // et « nach gleichmäßiger Verteilung » — deux clés que le concept nomme.
@@ -320,7 +320,7 @@ export function kostenInventar({ kostenPositionen = [], einstellungen = null,
   periode = null, ankerIso = new Date(), satzBasis = {} } = {}) {
   const modell = kostenmodell(einstellungen);
   const alle = periode
-    ? positionenDerPeriode(expandRecurring(kostenPositionen || [], { bis: kostenHorizont(periode, ankerIso) }), periode, ankerIso)
+    ? positionenDerPeriode(expandRecurring(kostenPositionen || [], { bis: kostenHorizont(periode, ankerIso), jeMonat: true }), periode, ankerIso)
     : (kostenPositionen || []);
   const kats = [...new Set([...Object.keys(KOSTENMODELL_STANDARD), ...Object.keys(modell),
     ...alle.map(modellSchluessel)])];
@@ -648,7 +648,7 @@ function positionTageBuchen(row, kp, betragCt) {
  *  Un chantier de l'ensemble SANS position datée ici garde l'ancienne règle (silence
  *  partout). `null` sans ensemble. */
 export function echteKraftstoffMonate(positionen = [], echterKraftstoff = null) {
-  if (!(echterKraftstoff instanceof Set)) return null;
+  if (!(echterKraftstoff instanceof Set)) return null; if (jeWocheAn()) return bezahlteWochen(positionen, echterKraftstoff);   // 24.12.2026 : je Woche (kraftstoffBezahlt1224.js)
   const out = new Map();
   for (const p of positionen || []) {
     if (!p || !(p.quelle === "kraftstoff_anfrage" || p.quelle === "kraftstoff_postfach" || (!p.quelle && p.kategorie === "kraftstoff"))) continue;
@@ -705,7 +705,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
   // Les deux régimes mêlés se disent en DEUX pastilles chiffrées : « teils »
   // cacherait combien de semaines sont réellement datées.
   const echt = echterKraftstoff instanceof Set ? echterKraftstoff : null;
-  const bs = new Map();
+  const bs = new Map(), jeKopf = kostenVollAn();
   const get = (name) => {
     const key = clean(name) || "—";
     if (!bs.has(key)) {
@@ -754,11 +754,12 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
   //  même une fois par mois, jamais par Schicht — la règle ne dépend pas de la
   //  bonne volonté de l'appelant.
   // ------------------------------------------------------------
+  const jePerson = lohnAufCentAn() && lohnSchalterAn(RENTABILITAET_WIE_PAIE) ? new Map() : null; let person = "";   // statistik:lohn_auf_cent_1224
   const lohnLinie = (row, monat, lohnart, eur, tag = "") => {
     const v = +eur;
     if (!Number.isFinite(v) || !v) return;
     const k = `${monat}|${lohnart}`;
-    row._lohnLinien.set(k, (row._lohnLinien.get(k) || 0) + v);
+    row._lohnLinien.set(k, (row._lohnLinien.get(k) || 0) + v); if (jePerson) { const m = jePerson.get(k) || new Map(); jePerson.set(k, m); m.set(person, (m.get(person) || 0) + v); }
     // R3.4 S1 : le JOUR de chaque euro de la ligne, pour la série mensuelle.
     if (!row._lohnTage) row._lohnTage = new Map();
     if (!row._lohnTage.has(k)) row._lohnTage.set(k, new Map());
@@ -776,7 +777,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     if (!row.anr && e.anr) row.anr = e.anr;
     const lohnMonat = lohnMonatVon(e.date);
     const eTag = tagIsoVon(e.date);
-    const teile = lohnTeile && lohnTeile[e.id];
+    const teile = lohnTeile && lohnTeile[e.id]; person = String(e.maId || clean(e.name).toLowerCase() || e.id);
     if (teile) {
       lohnLinie(row, lohnMonat, LOHNART_GRUNDLOHN, teile.grund, eTag);
       for (const z of (teile.zu || [])) lohnLinie(row, lohnMonat, z.lohnart || LOHNART_GRUNDLOHN, z.eur, eTag);
@@ -790,7 +791,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     }
     // LAUF 4 · R3 : le réel ne remplace l'estimation que dans le MOIS où il existe (`echtMonate`,
     // Baustelle → mois) — un ticket d'octobre n'efface plus septembre. Sans carte : comme avant.
-    if (!(echt && echt.has(row.baustelle) && (!(echtMonate instanceof Map) || !echtMonate.has(row.baustelle) || echtMonate.get(row.baustelle).has(lohnMonat)))) {
+    if (!istBezahlt(echtMonate, echt, row.baustelle, echtMonate && echtMonate.jeWoche ? eTag : lohnMonat)) {
       row.kraftstoffCt += ct(fuelBy[e.id]); if (e.auto && e.wirk && e.wirk.fuel) row.kraftstoffOffen = (row.kraftstoffOffen || 0) + 1;   // 24.12. : Fahrten, deren Kraftstoff nur die Schätzung kennt (quellenGelesen1224.js)
       tagBuchen(row, eTag, ct(fuelBy[e.id])); if (ct(fuelBy[e.id])) (row._herkunft = row._herkunft || []).push({ id: "schaetzung:" + e.id, spalte: "kraftstoff", kategorie: "kraftstoff", label: "Kraftstoff-Schätzung (km × Verbrauch × Preis)", quelle: "schaetzung", datum: eTag || null, betrag: eur2(ct(fuelBy[e.id])) });   // EXT-01 : la cellule Kraftstoff nomme aussi son estimation (Herkunft = cellule)
     }
@@ -804,22 +805,23 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     const ohneStunden = e.net != null && !(+e.net > 0) && !(+lohnBy[e.id] > 0);
     if (e.wirk && e.wirk.zaehlt && !ohneStunden) {
       row.anzahl += 1; (row._personen || (row._personen = new Set())).add(clean(e.name).toLowerCase() || String(e.id));   // QCM C7 : Personen je Baustelle
-      row._tage.add(`${e.baustelle}|${e.wi}|${e.tag}`);
+      row._tage.add(`${e.baustelle}|${e.wi}|${e.tag}`); if (jeKopf) (row._kopfTage || (row._kopfTage = new Set())).add(`${eTag}|${clean(e.name).toLowerCase() || e.id}`);
       if (!row._tagDatum) row._tagDatum = new Map();
       row._tagDatum.set(`${e.baustelle}|${e.wi}|${e.tag}`, eTag);
     }
   }
   // Décision 4 : l'arrondi tombe ICI, une fois par ligne (mois, Lohnart).
+  const inCent = jePerson ? linienInCent([...bs.values()], jePerson) : null;
   for (const row of bs.values()) {
-    row.tage = row._tage.size;
+    row.tage = row._tage.size; if (row._kopfTage) row.kopfTage = row._kopfTage.size;
     let lohnCt = 0;
-    const wiePaie = lohnSchalterAn(RENTABILITAET_WIE_PAIE); for (const eur of row._lohnLinien.values()) lohnCt += ct(wiePaie ? geldLinie(eur) : eur);   // audit-1111 ⑩ (terrain ba-07 F8) : l'arrondi de la PAIE (geldLinie, lib/lohn.js) — 213,525 → 213,53 comme le Brutto, jamais 213,52
-    row.lohnCt = lohnCt;   if (wiePaie) row.lohnVmaCt = [...row._lohnLinien.entries()].reduce((a, [k, v]) => a + (row._vmaLa && row._vmaLa.has(k.split("|")[1]) ? ct(geldLinie(v)) : 0), 0);   // audit-1111 ⑩ : la part VMA de `lohnCt`
+    const wiePaie = lohnSchalterAn(RENTABILITAET_WIE_PAIE); if (inCent) for (const c of inCent.get(row).values()) lohnCt += c; else for (const eur of row._lohnLinien.values()) lohnCt += ct(wiePaie ? geldLinie(eur) : eur);   // audit-1111 ⑩ (terrain ba-07 F8) : l'arrondi de la PAIE (geldLinie, lib/lohn.js) — 213,525 → 213,53 comme le Brutto, jamais 213,52
+    row.lohnCt = lohnCt;   if (wiePaie) row.lohnVmaCt = [...row._lohnLinien.entries()].reduce((a, [k, v]) => a + (row._vmaLa && row._vmaLa.has(k.split("|")[1]) ? (inCent ? inCent.get(row).get(k) || 0 : ct(geldLinie(v))) : 0), 0);   // audit-1111 ⑩ : la part VMA de `lohnCt`
     // R3.4 S1 : chaque ligne (mois, Lohnart) se rend à ses jours au centime —
     // la somme des jours vaut `ct(ligne)`, donc Σ jours = `lohnCt`.
-    for (const jt of (row._lohnTage || new Map()).values()) {
+    for (const [k, jt] of row._lohnTage || new Map()) {
       const tage = [...jt.keys()];
-      groessteResteCt(tage.map((t) => jt.get(t))).forEach((c, i) => tagBuchen(row, tage[i], c));
+      (inCent ? aufteilen(tage.map((t) => jt.get(t)), inCent.get(row).get(k) || 0) : groessteResteCt(tage.map((t) => jt.get(t)))).forEach((c, i) => tagBuchen(row, tage[i], c));
     }
   }
   // BEFUND LNS-001 : et l'Erlös se répartit AU CENTIME, une seule fois.
@@ -1336,7 +1338,7 @@ export const BASIS_WORT = { tage: "pro Kopf & Tag", anzahl: "nach Schichten",
 
 const basisWert = (r, b) => {
   if (!r) return 0;
-  if (b === "tage") return +r.tage || 0;
+  if (b === "tage") return (r.kopfTage != null ? +r.kopfTage : +r.tage) || 0;   // 24.12.2026 (C6, COORD) : « pro Kopf & Tag » zählt Personen je Tag
   if (b === "anzahl") return +r.anzahl || 0;
   if (b === "erloes") return Math.max(0, +r.erloesCt || 0);   // ST-02 : un Erlös négatif ne prend jamais une part négative (ni l'autre > 100 %)
   return (+r.lohnCt || 0) + (+r.kraftstoffCt || 0) + (+r.materialCt || 0) + (+r.unterkunftCt || 0) + (+r.sonstigeCt || 0);
@@ -1790,7 +1792,7 @@ const CSV_LOHN_SEAUE = new Set(["mindest", "kategorien", "buero", "azk"]);   // 
 const CSV_SEAU_WORT = {
   kategorien: "Bezahlte Abwesenheiten (ohne Baustelle)", mindest: "Mindestlohn-Aufstockung (ohne Baustelle)",
   buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)",
-  offen: "Nicht zugeordnet / ohne aktive Baustelle", azk: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)",
+  offen: "Nicht zugeordnet / ohne aktive Baustelle", azk: "AZK-Geld (abgeschlossene Monate, Grundlohn, ohne Baustelle)",
 };
 /** R3.3 — les seaux « ohne Baustelle » comme LIGNES d'export, aux colonnes de
  *  la Rentabilität : la Summe les contient, les lignes doivent les porter
@@ -1941,8 +1943,8 @@ export function rhythmusLabel(r) {
 // Avec `bis` (le horizon = fin de la période affichée), on déplie jusque-là,
 // pas plus loin ; sans `bis`, l'ancien plafond `maxSteps` reste.
 const HORIZONT_DECKEL = 1200;
-export function expandRecurring(positionen, { maxSteps = 60, bis: horizont = null } = {}) {
-  const out = [];
+export function expandRecurring(positionen, { maxSteps = 60, bis: horizont = null, jeMonat = false } = {}) {
+  const out = [], verteilen = jeMonat && !!horizont && kostenVollAn();   // 24.12.2026 : Jahres- und Quartalskosten zählen je Monat (jahresKosten1224.js) ; DATEV behält die Fälligkeit
   const hz = horizont ? new Date(String(horizont).slice(0, 10) + "T23:59:59") : null;
   const mitHorizont = !!hz && !isNaN(hz.getTime());
   const schritte = mitHorizont ? HORIZONT_DECKEL : maxSteps;
@@ -1972,6 +1974,7 @@ export function expandRecurring(positionen, { maxSteps = 60, bis: horizont = nul
     //  est celle de toute échéance mensuelle, et c'est ce que `new Date(an,
     //  mois + 1, 0)` donne sans table écrite à la main.
     // ============================================================
+    if (verteilen && step > 1 && proMonatPasst(kp)) { out.push(...proMonat(kp, step, String(horizont).slice(0, 10))); continue; }
     const tagImMonat = start.getDate();
     for (let i = 0; i < schritte; i++) {
       const jahr = start.getFullYear();
