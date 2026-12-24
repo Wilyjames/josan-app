@@ -49,10 +49,10 @@ export function standText(v) {
 }
 
 const WER = Object.freeze({
-  4: "Josan macht es selbst, du kannst widersprechen.",
-  3: "Josan macht es nach deinem Ja.",
-  2: "Josan schlägt vor, du entscheidest.",
-  1: "Josan meldet es; ein Mensch trägt es ein.",
+  4: "Wily macht es selbst, du kannst widersprechen.",
+  3: "Wily macht es nach deinem Ja.",
+  2: "Wily schlägt vor, du entscheidest.",
+  1: "Wily meldet es; ein Mensch trägt es ein.",
   0: "Aus.",
 });
 

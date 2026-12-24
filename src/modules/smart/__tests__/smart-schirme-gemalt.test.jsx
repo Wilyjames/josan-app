@@ -31,7 +31,7 @@ const WELT = {
 const PROFIL = "einsatzleiter";
 const male = (C, p) => renderToStaticMarkup(createElement(C, p));
 
-describe("Josan · les écrans peignent avec leur objet, et se taisent sans", () => {
+describe("Wily · les écrans peignent avec leur objet, et se taisent sans", () => {
   it("TÉMOIN : sans objet, aucun des trois ne peint", () => {
     expect(male(JosanBand, {})).toBe("");
     expect(male(JosanKnopf, {})).toBe("");

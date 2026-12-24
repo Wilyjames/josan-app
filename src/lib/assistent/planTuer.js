@@ -45,19 +45,19 @@ const R = (code, text) => Object.freeze({ code, text });
 
 /** Les refus de la porte — une phrase allemande chacun, traduite à l'écran. */
 export const PLAN_REFUS = Object.freeze({
-  ohne_freigabe: R("ohne_freigabe", "Ohne dein Ja schreibt Josan nichts in den Plan."),
+  ohne_freigabe: R("ohne_freigabe", "Ohne dein Ja schreibt Wily nichts in den Plan."),
   ohne_tuer: R("ohne_tuer", "Die Prüfung der Einplanung ist hier nicht erreichbar; es wird nichts geschrieben."),
   nicht_gelesen: R("nicht_gelesen", "Die Unterlagen für die Prüfung sind noch nicht gelesen; es wird nichts geschrieben."),
-  nur_plane: R("nur_plane", "Im Plan schreibt Josan vorerst nur « Plane … »; Duplizieren und Tauschen machst du selbst."),
-  ohne_person: R("ohne_person", "Wen soll Josan einplanen? Es fehlt ein Name."),
+  nur_plane: R("nur_plane", "Im Plan schreibt Wily vorerst nur « Plane … »; Duplizieren und Tauschen machst du selbst."),
+  ohne_person: R("ohne_person", "Wen soll Wily einplanen? Es fehlt ein Name."),
   person_unbekannt: R("person_unbekannt", "Diesen Namen gibt es in den Stammdaten nicht."),
-  person_mehrdeutig: R("person_mehrdeutig", "Dieser Name gehört mehreren Mitarbeitern; Josan plant ihn nicht."),
+  person_mehrdeutig: R("person_mehrdeutig", "Dieser Name gehört mehreren Mitarbeitern; Wily plant ihn nicht."),
   ohne_ort: R("ohne_ort", "Auf welche Baustelle? Es fehlt der Name des Kastens."),
   ohne_tag: R("ohne_tag", "An welchem Tag? Es fehlt ein Datum oder ein Wochentag."),
   keine_woche: R("keine_woche", "Für diesen Tag gibt es keine Woche im Plan."),
   keine_schicht: R("keine_schicht", "An diesem Tag gibt es auf dieser Baustelle keine Schicht; ein neuer Kasten wird nicht angelegt."),
   mehrere_schichten: R("mehrere_schichten", "Mehrere Schichten passen; bitte genauer sagen, welche."),
-  keine_zeile: R("keine_zeile", "Keine freie Zeile mit dieser Funktion in der Schicht; neue Zeilen legt Josan nicht an."),
+  keine_zeile: R("keine_zeile", "Keine freie Zeile mit dieser Funktion in der Schicht; neue Zeilen legt Wily nicht an."),
   mehrere_zeilen: R("mehrere_zeilen", "Mehrere freie Zeilen passen; bitte die Funktion nennen."),
   doppelt: R("doppelt", "Die Person ist an diesem Tag schon eingeplant."),
   tuer_verweigert: R("tuer_verweigert", "Die Prüfung der Einplanung lässt diese Person nicht zu."),
@@ -69,7 +69,7 @@ export const PLAN_REFUS = Object.freeze({
 /** Le code d'action de la trace : celui que le plan à la main écrit déjà. */
 export const PLAN_AKTION = "schicht_zugewiesen";
 /** Celui qui signe la trace ; la personne qui a dit oui est dans le détail. */
-export const PLAN_AKTEUR = "Josan";
+export const PLAN_AKTEUR = "Wily";
 
 const klein = (s) => clean(s).toLowerCase();
 const nein = (refus, extra = {}) => ({ ok: false, refus, ...extra });

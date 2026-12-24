@@ -1,0 +1,124 @@
+// JOSAN HANDELN 16 (A5, 24.12.2026) — Unterkunft und Fahrgemeinschaft, zweite Reihe : Treffpunkt und Abfahrt eines Autos ändern, eine Fahrgemeinschaft auflösen,
+// das Bett wechseln, einen Aufenthalt stornieren. Jede Tür ist die des Bildschirms (aendern, statusSetzen, belegungAendern, aufenthaltEntfernen, freigeben) ; nichts geht ohne « Ja ».
+import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { txt, klein, nein, stand, nachrichten, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm, UK_TUER } from "./haus-unterkunft.js"; import { A5_TUER, A5_INNEN } from "./haus-a5.js";
+
+const { lebend, gleich, bildFg, KEINE_FRAGE, leute, fahrtText, autoWort, autos, UK_NICHT, FG_NICHT, GRUND, UK, FG, AUTO } = A5_INNEN;
+export const A5B_TUER = Object.freeze({ ANGABEN: "fahrtAngabenSetzen", BETT: "unterkunftBettSetzen", STORNO: "unterkunftAufenthaltStornieren" });
+const bildAngabe = (f) => [f.status, txt(f.treffpunkt), txt(f.abfahrtZeit)].join("|");
+
+// ---- Fahrgemeinschaft : Treffpunkt und Abfahrt --------------------------------------------
+const BSP_ZEIT = "Zum Beispiel: Verschiebe die Abfahrt von Max Muster morgen auf 5:30 Uhr"; const BSP_ORT = "Zum Beispiel: Ändere den Treffpunkt von Max Muster morgen auf Bahnhof Musterstadt";
+/** « auf 5:30 Uhr », « um 6 Uhr », « auf 05.45 » → "05:30". `null` : keine Uhrzeit gesagt ; `""` : keine echte Uhrzeit. */
+export function uhrIm(satz) {
+  const m = /\b(?:auf|um)\s+(\d{1,2})(?:[:.](\d{2})(?:\s*uhr)?|\s*uhr)(?![\d.])/iu.exec(txt(satz)); if (!m) return null; const h = Number(m[1]), mi = Number(m[2] || 0);
+  return h < 24 && mi < 60 ? `${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}` : "";
+}
+/** Der neue Treffpunkt, so geschrieben wie gesagt. */
+export function treffpunktIm(satz) {
+  const s = txt(satz).replace(/[.!]+$/u, ""); const m = /\b[Tt]reffpunkt\b[^:]*?(?::\s*|\s(?:auf|nach|zu|zum|zur|an|am|ist|wird)\s+(?:den\s+|die\s+|das\s+|dem\s+|der\s+)?)(\p{Lu}.+)$/u.exec(s) || /\b(?:[Tt]reffen|[Tt]reffpunkt)\b.*\b(?:am|an|bei|vor)\s+(?:dem\s+|der\s+)?(\p{Lu}.+)$/u.exec(s);
+  return m ? txt(m[1]).replace(new RegExp(`\\s+(?:${TAGWORT})$`, "iu"), "") : "";
+}
+async function einAuto(o, ohne = []) {
+  const { personen, halt } = leuteIm(o.satz, o, ohne); if (halt) return { halt }; const A = await autos(o, personen); if (!A) return { halt: FG_NICHT }; const { tag, l } = A; const zeilen = [["Tag", anzeigeTag(tag)]];
+  if (!l.length) return { zeilen, halt: `Am ${anzeigeTag(tag)} steht keine bestätigte Fahrgemeinschaft. Das geht: Stell die Autos für diesen Tag zusammen.` };
+  const drin = personen.length ? l.filter((f) => personen.some((p) => leute(f).some((x) => gleich(x, p)))) : l;
+  if (!drin.length) return { zeilen, halt: `${personen.map((p) => p.name).join(", ")}: am ${anzeigeTag(tag)} in keiner bestätigten Fahrgemeinschaft. Es fahren: ${kurz(l.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}.` };
+  if (drin.length > 1) return { zeilen, halt: `Welches Auto? Am ${anzeigeTag(tag)} fahren: ${kurz(drin.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}. Nenn bitte den Fahrer.` };
+  return { f: drin[0], tag, zeilen: [...zeilen, ["Auto", autoWort(drin[0])]], personen };
+}
+async function angabenLesen(o) {
+  const zeit = uhrIm(o.satz); const ort = /\b(?:treffpunkt|treffen)\b/iu.test(o.satz) ? treffpunktIm(o.satz) : ""; const A = await einAuto(o, ort ? [ort] : []); if (!A.f) return A; const { f, zeilen } = A;
+  if (zeit === "") return { zeilen, halt: `Diese Uhrzeit verstehe ich nicht. ${BSP_ZEIT}` }; if (!zeit && !ort) return { zeilen, halt: /\btreffpunkt\b/iu.test(o.satz) ? `Wohin? ${BSP_ORT}` : `Auf wie viel Uhr? ${BSP_ZEIT}` };
+  const patch = { ...(zeit ? { abfahrtZeit: zeit } : {}), ...(ort ? { treffpunkt: ort } : {}) }; const gleichGeblieben = (!zeit || txt(f.abfahrtZeit) === zeit) && (!ort || klein(f.treffpunkt) === klein(ort));
+  if (zeit) zeilen.push(["Abfahrt bisher", f.abfahrtZeit ? `${txt(f.abfahrtZeit)} Uhr` : "nicht eingetragen"], ["Abfahrt neu", `${zeit} Uhr`]); if (ort) zeilen.push(["Treffpunkt bisher", txt(f.treffpunkt) || "nicht eingetragen"], ["Treffpunkt neu", ort]);
+  if (gleichGeblieben) return { zeilen, halt: "Das steht schon so in der Fahrgemeinschaft." };
+  const neu = { ...f, ...patch }; const post = nachrichten(leute(f).map((p) => ({ name: txt(p.name), maId: txt(p.maId), text: `Geändert. ${fahrtText(neu)}.` })), { ...o, zeilen: [], mitText: false });
+  return { zeilen, offen: [`Im Auto: ${leute(f).map((x) => txt(x.name)).join(", ")}. Jede Person bekommt die neue Angabe.`, ...((post && post.offen) || [])],
+    schritte: [{ porte: A5B_TUER.ANGABEN, args: { id: f.id, vorher: bildAngabe(f), patch, ...profil(o) }, text: [zeit ? `Die Abfahrt auf ${zeit} Uhr setzen` : "", ort ? `${zeit ? "den" : "Den"} Treffpunkt auf ${ort} setzen` : ""].filter(Boolean).join(", ") }, ...((post && post.schritte) || [])] };
+}
+async function aufloesenLesen(o) {
+  const A = await einAuto(o); if (!A.f) return A; const { f, tag, zeilen } = A; const alle = leute(f);
+  const post = nachrichten(alle.map((p) => ({ name: txt(p.name), maId: txt(p.maId), text: `Die Fahrgemeinschaft am ${anzeigeTag(tag)} nach ${txt(f.baustelle)} fällt aus. Du kommst an diesem Tag selbst zur Baustelle.` })), { ...o, zeilen: [], mitText: false });
+  return { zeilen: [...zeilen, ["Im Auto", alle.map((x) => txt(x.name)).join(", ")], ["Danach", "Die Fahrgemeinschaft ist beendet"]], offen: ["Wie die Personen dann zur Baustelle kommen, entscheidest du. Neu einteilen geht mit: Stell die Autos zusammen.", ...((post && post.offen) || [])],
+    schritte: [{ porte: A5_TUER.MITFAHRER, args: { id: f.id, vorher: bildFg(f), mitfahrer: [], ...profil(o) }, text: `Die Fahrgemeinschaft von ${txt((f.fahrer || {}).name) || "diesem Auto"} am ${anzeigeTag(tag)} beenden` }, ...((post && post.schritte) || [])] };
+}
+
+// ---- Unterkunft : Bett wechseln, stornieren ------------------------------------------------
+const bettWort = (b) => (txt(b) ? (/^(?:bett|zimmer)\b/iu.test(txt(b)) ? txt(b) : `Bett ${txt(b)}`) : "ohne Bett");
+/** Der Aufenthalt der genannten Person, der läuft oder kommt. */
+async function aufenthalt(o, bsp) {
+  const q = await o.lesen.unterkuenfte(); if (!q) return { halt: UK_NICHT }; const heute = berlinTag(o.jetzt); const h = hausIm(o.satz, q);
+  const { personen, halt } = leuteIm(o.satz, o, h.haus ? [h.haus.name, h.wort] : []); if (halt) return { halt }; if (personen.length !== 1) return { halt: `Für wen? ${bsp}` }; const p = personen[0];
+  const l = lebend(q).flatMap((u) => (u.belegungen || []).filter((b) => b && gleich(b, p) && (!b.bis || txt(b.bis).slice(0, 10) >= heute)).map((b) => ({ u, b }))).sort((x, y) => txt(x.b.von).localeCompare(txt(y.b.von)));
+  if (!l.length) return { zeilen: [["Person", p.name]], halt: `${p.name} ist in keiner Unterkunft eingetragen, die noch läuft.` };
+  const e = l.find((x) => txt(x.b.von).slice(0, 10) <= heute) || l[0]; return { ...e, p, q, h, heute, zeilen: [["Person", p.name], ["Unterkunft", txt(e.u.name)], ["Aufenthalt", spanne({ von: txt(e.b.von).slice(0, 10), bis: txt(e.b.bis).slice(0, 10) })]] };
+}
+const BSP_BETT = "Zum Beispiel: Leg Max Muster in Bett 2";
+async function bettLesen(o) {
+  const A = await aufenthalt(o, BSP_BETT); if (!A.b) return A; const { u, b, p, h, zeilen } = A; const L = await import("../../unterkunft/logic.js");
+  if (h.haus && h.haus.id !== u.id) return { zeilen, halt: `${p.name} wohnt in ${txt(u.name)}, nicht in ${txt(h.haus.name)}. Ein Umzug in ein anderes Haus sind zwei Schritte: „Trag den Auszug von ${p.name} am … ein“, dann „Buche ${p.name} in ${txt(h.haus.name)} ab …“.` };
+  const m = /\b(?:in|ins|auf|nach)\s+(?:das\s+|die\s+)?((?:bett|zimmer)\s*(?:nr\.?\s*|nummer\s+)?[\p{L}\d]{1,6})(?=[\s,.!]|$)(?!\s+um\b\s*\S)/iu.exec(o.satz); const roh = m ? txt(m[1]).replace(/\s*(?:nr\.?|nummer)\s*/iu, " ") : "";
+  const neu = roh && !/\s(?:um|von|der|des|im|in)$/iu.test(roh) ? `${roh[0].toUpperCase()}${roh.slice(1)}`.replace(/^(Bett|Zimmer)(\S)/u, "$1 $2") : "";
+  const andere = (u.belegungen || []).filter((x) => x && x.id !== b.id && txt(x.bett) && (!x.bis || txt(x.bis).slice(0, 10) >= A.heute)); zeilen.push(["Bett bisher", bettWort(b.bett)]);
+  if (!neu) return { zeilen, halt: `In welches Bett? ${andere.length ? `Belegt sind: ${kurz(andere.map((x) => `${bettWort(x.bett)} (${txt(x.name)})`))}. ` : ""}${BSP_BETT.replace("Max Muster", p.name)}` };
+  if (klein(bettWort(b.bett)) === klein(neu)) return { zeilen, halt: `${p.name} hat schon ${neu}.` }; zeilen.push(["Bett neu", neu]);
+  const belegt = (bett) => L.bettKonflikte(u, { bett, von: b.von, bis: b.bis || "" }, { ausser: b.id }); const bk = belegt(neu);
+  if (bk.length) { const frei = Array.from({ length: Number(u.plaetze) || 0 }, (_, i) => `Bett ${i + 1}`).filter((x) => klein(x) !== klein(bettWort(b.bett)) && !belegt(x).length); return { zeilen, halt: `${neu} ist in dieser Zeit schon belegt, mit ${bk.map((x) => x.wer).join(", ")}. ${frei.length ? `Frei ist: ${kurz(frei)}.` : "In diesem Haus ist in dieser Zeit kein anderes Bett frei."}` }; }
+  return { zeilen, offen: ["Haus, Tage und Miete ändern sich nicht."],
+    schritt: { porte: A5B_TUER.BETT, args: { unterkunftId: u.id, belegungId: b.id, bett: neu, vorher: { von: b.von, bis: b.bis || "", bett: txt(b.bett) }, ...profil(o) }, text: `${p.name} in ${neu} eintragen` } };
+}
+const BSP_STORNO = "Zum Beispiel: Storniere die Unterkunft von Max Muster";
+async function stornoLesen(o) {
+  const A = await aufenthalt(o, BSP_STORNO); if (!A.b) return A; const { u, b, p, heute, zeilen } = A; const von = txt(b.von).slice(0, 10);
+  if (von <= heute) {   // schon begonnen : die Nächte bis heute bleiben, der Aufenthalt endet heute (Tür des Auszugs)
+    if (txt(b.bis).slice(0, 10) === heute) return { zeilen, halt: `Der Aufenthalt von ${p.name} endet schon heute.` };
+    return { zeilen: [...zeilen, ["Neu", `Auszug heute, ${anzeigeTag(heute)}`]], offen: [`Der Aufenthalt hat am ${anzeigeTag(von)} begonnen: die Nächte bis heute bleiben stehen. Soll er an einem anderen Tag enden, sag: Trag den Auszug von ${p.name} am … ein`],
+      schritt: { porte: UK_TUER.AUSZUG, args: { unterkunftId: u.id, belegungId: b.id, tag: heute, vorher: { von: b.von, bis: b.bis || "" }, ...profil(o) }, text: `Den Auszug heute eintragen${txt(b.maId) ? "; die Person bekommt eine Nachricht" : ""}` } };
+  }
+  return { zeilen: [...zeilen, ["Neu", "Der Aufenthalt wird entfernt"]], offen: ["Der Aufenthalt hat noch nicht begonnen: er wird ganz entfernt, keine Nacht zählt.", "Vertrag und Miete der Unterkunft ändern sich nicht."],
+    schritt: { porte: A5B_TUER.STORNO, args: { unterkunftId: u.id, belegungId: b.id, vorher: { maId: b.maId || null, name: txt(b.name), von: b.von, bis: b.bis || "", bett: txt(b.bett) }, ...profil(o) }, text: `Den Aufenthalt von ${p.name} entfernen` } };
+}
+
+export const A5B_HAUS_GESTEN = Object.freeze([
+  { id: "fg_angaben", titel: "Abfahrt oder Treffpunkt ändern", ...FG, re: new RegExp(`^(?:bitte\\s+)?(?:(?:änder|verschieb|verleg|setz|leg|mach|stell)\\S*\\b.*\\b(?:abfahrt|abfahrtszeit|treffpunkt|losfahren|${AUTO})\\b.*|(?:der|die)\\s+(?:treffpunkt|abfahrt)\\b.*\\b(?:ist|wird)\\s+(?:jetzt|neu|ab\\s+jetzt)\\b.*|${AUTO}\\b.*\\b(?:fährt|startet)\\b.*\\b(?:früher|später|schon\\s+um|erst\\s+um)\\b.*)$`, "iu"), passt: (s) => KEINE_FRAGE(s) && (/\b(?:abfahrt|abfahrtszeit|treffpunkt)\b/iu.test(s) || uhrIm(s) != null) && !/\b(?:zum|als|zur)\s+fahrer/iu.test(s) && !/\b(?:in\s+(?:das|den|die)|ins)\s+(?:auto|wagen|bus)\b/iu.test(s), lesen: angabenLesen },
+  { id: "fg_aufloesen", titel: "Fahrgemeinschaft auflösen", ...FG, re: /^(?:bitte\s+)?(?:(?:l[oö]s|stornier|streich|beend|lösch)\S*\b.*\b(?:fahrgemeinschaft|fahrt|auto)\b.*|sag\S*\b.*\b(?:fahrgemeinschaft|fahrt)\b.*\bab\s*[.!]*)$/iu, passt: (s) => KEINE_FRAGE(s) && !/\baus\s+(?:der|dem)\s+(?:fahrgemeinschaft|auto|wagen|bus|fahrt)\b/iu.test(s) && !/\b(?:fahrten|fahrgemeinschaften|autos)\b/iu.test(s), lesen: aufloesenLesen },
+  { id: "uk_bett", titel: "Bett wechseln", ...UK, re: /^(?:bitte\s+)?(?:(?:zieh|verleg)\S*\b.*\b(?:bett|zimmer|um)\b.*|(?:gib|leg|setz|pack)\S*\b.*\b(?:(?:ein\s+)?(?:anderes|neues)\s+(?:bett|zimmer)|(?:in|ins|auf)\s+(?:das\s+)?(?:bett|zimmer)\s*(?:nr\.?\s*)?[\p{L}\d]{1,6})\b.*|\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)*\s+(?:zieht|wechselt|soll|kommt)\s+.*\b(?:in|ins|auf)\s+(?:das\s+|ein\s+)?(?:anderes\s+|neues\s+)?(?:bett|zimmer)\b.*)$/iu, passt: (s) => KEINE_FRAGE(s) && !/\b(?:auszug|zieht\s+.*\baus)\b/iu.test(s) && !/\b(?:buch|reservier)/iu.test(s), lesen: bettLesen },
+  { id: "uk_storno", titel: "Aufenthalt stornieren", ...UK, re: /^(?:bitte\s+)?(?:(?:stornier|streich|lösch|entfern)\S*\b.*\b(?:unterkunft|buchung|aufenthalt|belegung|reservierung|zimmer|bett)\b.*|sag\S*\b.*\b(?:unterkunft|buchung|reservierung|zimmer)\b.*\bab\s*[.!]*)$/iu, passt: (s) => KEINE_FRAGE(s) && /\b(?:von|für)\s+\p{Lu}/u.test(s), lesen: stornoLesen },
+]);
+
+export function a5bHausTueren() {
+  const haeuser = async () => { const { UNTERKUNFT_KEY } = await import("../../unterkunft/repository.js"); const x = await stand(UNTERKUNFT_KEY, { unterkuenfte: [] }); return x && !x.gefallen ? (Array.isArray(x.unterkuenfte) ? x.unterkuenfte : []) : null; };
+  const fgs = async () => { const x = await stand("state:fahrgemeinschaften", { fahrgemeinschaften: [] }); return x && !x.gefallen ? x.fahrgemeinschaften || [] : null; }; const R = async () => (await import("../../fahrgemeinschaft/repository.js")).fahrgemeinschaftenRepository;
+  const U = async () => (await import("../../unterkunft/repository.js")).unterkunftRepository; const beleg = (q, uid, bid) => ((q.find((u) => u.id === uid) || {}).belegungen || []).find((x) => x && x.id === bid);
+  return {
+    [A5B_TUER.ANGABEN]: async ({ id, vorher, patch = {}, von: wer } = {}) => {
+      const l = await fgs(); if (!l) return nein("nicht_gelesen", FG_NICHT); const f = l.find((x) => x && x.id === id); if (!f) return nein("weg", "Diese Fahrgemeinschaft gibt es nicht mehr.");
+      if (Object.keys(patch).every((k) => txt(f[k]) === txt(patch[k]))) return { ok: true, neu: false, hinweis: "Das stand schon so in der Fahrgemeinschaft." }; if (bildAngabe(f) !== vorher) return nein("geaendert", "Diese Fahrgemeinschaft wurde inzwischen geändert. Es wird nichts überschrieben: bitte noch einmal fragen.");
+      await (await R()).aendern(id, patch, wer); return { ok: true, neu: true, alt: Object.fromEntries(Object.keys(patch).map((k) => [k, f[k] || ""])) };
+    },
+    fahrtAngabenSetzenZurueck: async ({ id, patch = {}, ergebnis, von: wer } = {}) => {
+      if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das stand schon vorher so."); const l = await fgs(); if (!l) return nein("nicht_gelesen", FG_NICHT); const f = l.find((x) => x && x.id === id);
+      if (!f || !Object.keys(patch).every((k) => txt(f[k]) === txt(patch[k]))) return nein("geaendert", "Diese Fahrgemeinschaft wurde inzwischen geändert. Es wird nichts überschrieben."); await (await R()).aendern(id, ergebnis.alt, wer); return { ok: true };
+    },
+    [A5B_TUER.BETT]: async ({ unterkunftId, belegungId, bett, vorher = {}, von: wer } = {}) => {
+      const q = await haeuser(); if (!q) return nein("nicht_gelesen", UK_NICHT); const b = beleg(q, unterkunftId, belegungId); if (!b) return nein("weg", "Diesen Aufenthalt gibt es nicht mehr.");
+      if (klein(b.bett) === klein(bett)) return { ok: true, neu: false, hinweis: "Dieses Bett stand schon so." }; if (b.von !== vorher.von || (b.bis || "") !== vorher.bis || txt(b.bett) !== vorher.bett) return nein("geaendert", "Der Aufenthalt wurde inzwischen geändert. Es wird nichts überschrieben.");
+      await (await U()).belegungAendern(unterkunftId, belegungId, { bett }, wer); return { ok: true, neu: true };
+    },
+    unterkunftBettSetzenZurueck: async ({ unterkunftId, belegungId, bett, vorher = {}, ergebnis, von: wer } = {}) => {
+      if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das Bett stand schon vorher so."); const q = await haeuser(); if (!q) return nein("nicht_gelesen", UK_NICHT); const b = beleg(q, unterkunftId, belegungId);
+      if (!b || klein(b.bett) !== klein(bett)) return nein("geaendert", "Der Aufenthalt wurde inzwischen geändert. Es wird nichts überschrieben."); await (await U()).belegungAendern(unterkunftId, belegungId, { bett: vorher.bett }, wer); return { ok: true };
+    },
+    [A5B_TUER.STORNO]: async ({ unterkunftId, belegungId, vorher = {}, von: wer } = {}) => {
+      const q = await haeuser(); if (!q) return nein("nicht_gelesen", UK_NICHT); const b = beleg(q, unterkunftId, belegungId); if (!b) return { ok: true, neu: false, hinweis: "Diesen Aufenthalt gab es schon nicht mehr." };
+      if (b.von !== vorher.von || (b.bis || "") !== vorher.bis) return nein("geaendert", "Der Aufenthalt wurde inzwischen geändert. Es wird nichts entfernt."); const { aufenthaltRepository, aufenthaltKuenftig } = await import("../../unterkunft/aufenthaltEntfernen.js");
+      if (!aufenthaltKuenftig(b)) return nein("begonnen", "Der Aufenthalt hat inzwischen begonnen. Trag bitte einen Auszug ein."); await aufenthaltRepository.aufenthaltEntfernen(unterkunftId, belegungId, GRUND, wer); return { ok: true, neu: true };
+    },
+    unterkunftAufenthaltStornierenZurueck: async ({ unterkunftId, vorher = {}, ergebnis, von: wer } = {}) => {
+      if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen."); const q = await haeuser(); if (!q) return nein("nicht_gelesen", UK_NICHT); const u = q.find((x) => x && x.id === unterkunftId); if (!u || u.deletedAt) return nein("weg", "Diese Unterkunft gibt es nicht mehr.");
+      if ((u.belegungen || []).some((x) => x && gleich(x, vorher) && x.von === vorher.von)) return nein("nichts", "Der Aufenthalt steht schon wieder da."); await (await U()).belegen(unterkunftId, { maId: vorher.maId, name: vorher.name, von: vorher.von, bis: vorher.bis, bett: vorher.bett, grund: RUECKNAHME }, wer); return { ok: true };
+    },
+  };
+}

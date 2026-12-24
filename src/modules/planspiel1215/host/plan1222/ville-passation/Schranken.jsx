@@ -18,17 +18,17 @@ export function Schranke({ stand, hier, ziel = false }) {
 }
 export default function Schranken({ schranken }) {
   const [wahl, setWahl] = useState(null);
-  if (!schranken.length) return <p className="vp-leise">Für dieses Haus kennt die App keinen Schritt, den Josan übernehmen könnte. Hier macht alles ein Mensch.</p>;
+  if (!schranken.length) return <p className="vp-leise">Für dieses Haus kennt die App keinen Schritt, den Wily übernehmen könnte. Hier macht alles ein Mensch.</p>;
   const g = schranken.find((x) => x.id === wahl) || schranken[0];
   return (
     <div className="vp-doss">
       <div className="vp-tueren" role="group" aria-label="Schritte in diesem Haus">
-        {schranken.map((o) => <button type="button" key={o.id} aria-pressed={o.id === g.id} data-vp-geste={o.id} onClick={() => setWahl(o.id)}><b>{o.name}</b><span>{o.allein ? "darf Josan allein" : o.halt === 5 ? "wartet auf dich" : o.halt === 1 ? "eigene Regel" : "nur Vorschlag"}</span></button>)}
+        {schranken.map((o) => <button type="button" key={o.id} aria-pressed={o.id === g.id} data-vp-geste={o.id} onClick={() => setWahl(o.id)}><b>{o.name}</b><span>{o.allein ? "darf Wily allein" : o.halt === 5 ? "wartet auf dich" : o.halt === 1 ? "eigene Regel" : "nur Vorschlag"}</span></button>)}
       </div>
       <p className="vp-zeit"><b>{g.fazit}</b> {g.herkunft}</p>
       <ol className="vp-flur" aria-label={`Fünf Schranken: ${g.name}`}>
         {g.barrieren.map((b, i) => <li key={b.titel} data-stand={b.stand === "zu" ? "wartet" : b.stand === "auf" ? "erledigt" : "spaeter"}><div className="vp-stelle"><Schranke stand={b.stand} hier={g.halt === i + 1} /><b>{i + 1}. {b.titel}</b><span>{b.text}</span></div></li>)}
-        <li><div className="vp-stelle"><Schranke ziel hier={g.allein} /><b>Josan handelt</b><span>{g.allein ? "Der Weg ist frei." : "Bis hier kommt der Schritt heute nicht."}</span></div></li>
+        <li><div className="vp-stelle"><Schranke ziel hier={g.allein} /><b>Wily handelt</b><span>{g.allein ? "Der Weg ist frei." : "Bis hier kommt der Schritt heute nicht."}</span></div></li>
       </ol>
     </div>
   );

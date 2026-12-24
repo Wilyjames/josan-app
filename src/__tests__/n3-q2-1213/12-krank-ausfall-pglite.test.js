@@ -223,7 +223,7 @@ describe("⑦ t6 (Q7x) : un Mitarbeiter ne fait pas naître d'Ausfall sur les Sc
   const da = async (id) => (await q("select count(*)::int n from public.app_state a, jsonb_array_elements(a.value::jsonb) e where a.key = 'state:antraege' and e ->> 'id' = $1", [id]))[0].n;
 
   it("maId = le sien, mitarbeiterId = un collègue : l'absence est écrite, AUCUN fait ; la même, honnête : le fait de SA Schicht seulement", async () => {
-    await setzen("app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt", email: "ma@m2droits.test", tel: "1" }, { id: "bernd-b", name: "Bernd Baum", email: "ma2@m2droits.test", tel: "2" }] });
+    await setzen("app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt", email: "ma@m2droits.test", tel: "1" }, { id: "bernd-b", name: "Bernd Baum", email: "ma2@m2droits.test", tel: "2" }] });
     const B = ZELLE("Bernd Baum", "bernd-b");
     await setzen(`plan:week:${W2}`, { tag: W2, monday: plus(MONTAG, 7), blocks: [{ t: Array.from({ length: 7 }, (_, d) => (d < 5 ? "Baustelle Süd (erfunden)" : "")), d: [],
       p: [[B, B, B, B, B, null, null], [null, ZELLE("Anna Arndt", "anna-a"), null, null, null, null, null]] }] });

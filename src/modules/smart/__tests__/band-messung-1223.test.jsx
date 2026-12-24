@@ -32,7 +32,7 @@ describe("compter", () => {
     a.abgleichen("lnb", { ...liste(), gelesen: false }); a.abgleichen("qm", liste()); a.abgleichen("lnb", { ...liste("s"), vertagt: [{ id: "x", ids: ["x"] }] }); expect(n()).toBe(undefined);
     w.t += 864e5; a.abgleichen("lnb", liste("x")); expect(n()).toBe(undefined);
   });
-  it("un écran où Josan se tait compte une fois ; pas lu, ou la Lage elle-même : rien", () => {
+  it("un écran où Wily se tait compte une fois ; pas lu, ou la Lage elle-même : rien", () => {
     const a = welt().neu(); a.schirm("lnb", "ln", { gelesen: true, grund: "nichts", saetze: [] }); a.schirm("lnb", "ln", { gelesen: true, saetze: [satz("x")] }); a.schirm("lnb", "plan", { gelesen: true, saetze: [satz("x")] });
     a.schirm("lnb", "kosten", { gelesen: false, saetze: [] }); a.schirm("lnb", "lage", { gelesen: true, grund: "kompass_hier", saetze: [] });
     expect(a._paket()).toEqual({ "ln|-|still": 1, "plan|-|sprach": 1 });

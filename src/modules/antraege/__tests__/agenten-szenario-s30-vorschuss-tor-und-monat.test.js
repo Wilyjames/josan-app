@@ -81,7 +81,7 @@ async function genehmigt(betrag = 300) {
   const a = await repo.antragStellen({ typ: "vorschuss", name: MA.name,
     mitarbeiterId: MA.id, betrag, grund: "Miete Familie", datum: "2026-09-11" });
   const g = await repo.antragBearbeiten({ id: a.id, status: "genehmigt",
-    bearbeitetVon: "Frau Josan", akteur: "Frau Josan", rolle: "chefin",
+    bearbeitetVon: "Frau Wily", akteur: "Frau Wily", rolle: "chefin",
     darfEntscheiden: true, notiz: "2 Monatsraten" });
   return g;
 }
@@ -152,7 +152,7 @@ describe("S30 · le mois de paie arrêté ne reçoit plus de coupe", () => {
     await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-A2-LOHN",
       rolle: "lohn", monat: "2026-09", betrag: 150, aenderungsGrund: "erste Rate" });
     await abschlussRepository.schliessen({ monat: "2026-09",
-      akteur: "Frau Josan", rolle: "chefin" });
+      akteur: "Frau Wily", rolle: "chefin" });
     // Le second tiers ne peut pas revenir sur septembre : deux refus se
     // superposent, et le premier qui parle est celui du MOIS ARRÊTÉ.
     await expect(repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-A2-LOHN",
@@ -165,7 +165,7 @@ describe("S30 · le mois de paie arrêté ne reçoit plus de coupe", () => {
     await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-A2-LOHN",
       rolle: "lohn", monat: "2026-09", betrag: 150, aenderungsGrund: "erste Rate" });
     await abschlussRepository.schliessen({ monat: "2026-09",
-      akteur: "Frau Josan", rolle: "chefin" });
+      akteur: "Frau Wily", rolle: "chefin" });
     const n = await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-A2-LOHN",
       rolle: "lohn", monat: "2026-10" });
     expect(n.abzuege.map((z) => [z.monat, z.betrag]))
@@ -176,7 +176,7 @@ describe("S30 · le mois de paie arrêté ne reçoit plus de coupe", () => {
   it("un mois de paie OUVERT reste ouvert à la coupe", async () => {
     const g = await genehmigt();
     await abschlussRepository.schliessen({ monat: "2026-08",
-      akteur: "Frau Josan", rolle: "chefin" });
+      akteur: "Frau Wily", rolle: "chefin" });
     // Août est clos, septembre ne l'est pas : la coupe de septembre passe.
     const n = await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-A2-LOHN",
       rolle: "lohn", monat: "2026-09", betrag: 150, aenderungsGrund: "erste Rate" });

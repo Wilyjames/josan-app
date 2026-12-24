@@ -100,7 +100,7 @@ const FAELLE = [
   ["wochenplan", "Wie sieht der Wochenplan aus?", "Montre-moi le planning de la semaine", "data"],
 ];
 
-describe("Josan voll — groupe betrieb", () => {
+describe("Wily voll — groupe betrieb", () => {
   it("chaque domaine du groupe a son banc, des objekte dans les six langues, un id unique", () => {
     expect(FAELLE.map((f) => f[0]).sort()).toEqual(DOMAENEN.map((d) => d.id).sort());
     expect(new Set(DOMAENEN.map((d) => d.id)).size).toBe(DOMAENEN.length);

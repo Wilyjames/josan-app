@@ -181,7 +181,7 @@ describe("RALLUMAGE R1 + R2 · lecteur en échec ou rien déposé : « nicht gel
   });
 });
 
-describe("RALLUMAGE R2 · Josan (concept:v2_assistent_1218) sur l'état réel", () => {
+describe("RALLUMAGE R2 · Wily (concept:v2_assistent_1218) sur l'état réel", () => {
   const FRAGEN = ["Was ist diese Woche nicht möglich?", "Wer ist doppelt eingeplant?", "Sollen wir mehr Fahrzeuge kaufen?", "Lohnt es sich zu investieren?",
     "Sollen wir Personal einstellen?", "Wie sieht die Woche aus?"];
   const s = STAND();
@@ -216,7 +216,7 @@ describe("RALLUMAGE R0–R2 · « aucun € » hors GELD_PROFILE (montant piég�
         expect(betraege(await text(el()))).toEqual([]);
       });
     }
-    it(`${profil} · Josan : 0 montant`, () => {
+    it(`${profil} · Wily : 0 montant`, () => {
       welt(profil, true);
       const s = STAND();
       const a = v2Antworten({ text: "Lohnt es sich zu investieren?" }, { data: { weeks: s.weeks, stammdaten: s.sd }, verfuegbarkeit: s.verf, qualis: s.qualis, antraege: s.antraege, jetzt: Date.parse("2026-12-16T10:00:00Z") });

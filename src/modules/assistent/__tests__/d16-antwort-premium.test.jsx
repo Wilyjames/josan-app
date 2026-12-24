@@ -154,7 +154,7 @@ describe("D16 ③ ④ — le composant", () => {
   });
 });
 
-describe("D16 ⑤ — sur les vraies réponses de Josan", () => {
+describe("D16 ⑤ — sur les vraies réponses de Wily", () => {
   const FRAGEN = [
     [zwillingWelt, "chefin", "Wie steht die Kette der Stunde?"],
     [zwillingWelt, "chefin", "Wie steht mein Regelkreis?"],

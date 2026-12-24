@@ -1,7 +1,6 @@
 // JOSAN · Fragen des Katalogs : PLANUNG (plan-f4 … plan-f10). Les calculs sont ceux du Wochenplan (woche.js, wochePruefen.js, schichtVollstaendig.js, arbzg.js).
 // plan-f1 à plan-f3, un jour : la famille « tageslage » du Faktenraum répond (cartes, fonctions, disponibilités) ; ici, seulement la semaine, le mois et la Baustelle dits.
 import { ruheVerstoesse } from "../../../../woche.js";
-import { offenePosten } from "../../../../../modules/einsatzsteuerung/wochePruefen.js";
 import { sollLueckenDerWoche } from "../../../../../modules/einsatzsteuerung/sollZuTun.js";
 import { wocheLuecken, lueckeKurz } from "../../../../schichtVollstaendig.js";
 import { nachtMinutenImDienst, ARBZG_NACHT_MINUTEN } from "../../../../arbzg.js";
@@ -14,7 +13,7 @@ import { aktionLabel } from "../../../../../modules/verlauf/aktionen.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { stadtZeigen } from "../../../../../modules/planspielFassung/josan/oeffnen.js";
 import { BUERO_PROFILE } from "../../szenario.js";
-import { satz, zaehlen, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, uhr, txt, liste, lebt, einmal, zahl, stunden, zeitpunkt, tagVon, plusTage, rueckfrage, aktive, nichtGelesen, sehenKann, zeitraumDavor, bewegung } from "../werkzeug.js";
+import { satz, zaehlen, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, uhr, txt, liste, lebt, einmal, zahl, stunden, zeitpunkt, tagVon, plusTage, rueckfrage, aktive, nichtGelesen, sehenKann, zeitraumDavor, bewegung, offenePostenMit, offenWort } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
 const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von));
@@ -117,12 +116,12 @@ export const PLANUNG = {
     leser(x) {
       const z = abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
       const W = wochenIn(x, z);
-      const posten = W.flatMap((w) => offenePosten(w) || []).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle));
+      const posten = W.flatMap((w) => offenePostenMit(w)).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle));   // 24.12 : aussi les Schichten sans personne et sans fonction
       const soll = W.flatMap((w) => sollLueckenDerWoche(w) || []).filter((p) => inZeit(p.datum, z) && istOrt(x, p.baustelle));
       const n = posten.reduce((s, p) => s + p.offen.reduce((t, o) => t + o.anzahl, 0), 0), m = soll.reduce((s, p) => s + (Number(p.fehlt) || 0), 0);
       if (!n && !m) return satz(`${z.wort}${ortWort(x)}: Alle geplanten Posten sind besetzt.`, [], { ziel: PLAN });
       const zeilen = [
-        ...posten.map((p) => ({ iso: p.iso, text: `${tagWort(p.iso)}, ${p.baustelle || "ohne Baustelle"}${p.uhrzeit ? `, ${p.uhrzeit}` : ""}: ${p.offen.map((o) => `${o.anzahl} × ${funktionsLabel(o.code)}`).join(", ")} ohne Person`, ziel: PLAN })),
+        ...posten.map((p) => ({ iso: p.iso, text: `${tagWort(p.iso)}, ${p.baustelle || "ohne Baustelle"}${p.uhrzeit ? `, ${p.uhrzeit}` : ""}: ${offenWort(p)}`, ziel: PLAN })),
         ...soll.map((p) => ({ iso: p.datum, text: `${tagWort(p.datum)}, ${p.baustelle || "ohne Baustelle"}: ${p.fehlt} × ${p.funktion} fehlt laut Sollbesetzung`, ziel: PLAN })),
       ].sort((a, b) => txt(a.iso).localeCompare(txt(b.iso))).map(({ text, ziel }) => ({ text, ziel }));
       return satz(`${z.wort}${ortWort(x)}: ${zahlWort(n, "Posten ist", "Posten sind")} ohne Person${m ? `, dazu ${m} unter der Sollbesetzung` : ""}.`, zeilen, { ziel: PLAN });

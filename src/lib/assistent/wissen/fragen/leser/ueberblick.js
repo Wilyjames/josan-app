@@ -2,7 +2,6 @@
 // Jede Zahl kommt von dem Leser oder der Regel, die der Bildschirm schon benutzt ; was nicht gelesen ist, steht in der Grenze und zählt nie als null. PUR.
 import { PLANUNG } from "./planung.js";
 import { MATERIAL } from "./material.js";
-import { offenePosten } from "../../../../../modules/einsatzsteuerung/wochePruefen.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { bestaetigteFunktionen } from "../../../../funktionsliste.js";
 import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
@@ -15,7 +14,7 @@ import { gleicherName } from "../../../../format.js";
 import { isoDay, dayDate } from "../../../../dates.js";
 import { register } from "./qualitaet.js";
 import { funktionIm } from "./einsatz.js";
-import { satz, zahlWort, zeitraum, wochenIn, wochenUm, schichtenIn, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, stunden, txt, liste, lebt, einmal, aktive, plusTage, nichtGelesen } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, wochenUm, schichtenIn, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, stunden, txt, liste, lebt, einmal, aktive, plusTage, nichtGelesen, offenePostenMit, offenWort } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
 const ortWort = (x) => (x.f.baustelle ? ` auf ${x.f.baustelle}` : "");
@@ -24,7 +23,7 @@ const kommend = (x, z) => (z.von >= x.heute || z.bis < x.heute ? z : { ...z, von
 const mitZeit = (x, z) => ({ ...x, f: { ...x.f, zeit: { ...x.f.zeit, genannt: "spanne", spanne: { von: z.von, bis: z.bis, wort: z.wort } } } });
 const tageVon = (z) => { const l = []; for (let t = z.von; t <= z.bis && l.length < 62; t = plusTage(t, 1)) l.push(t); return l; };
 const dieselbe = (e, m) => (txt(e.maId) && txt(m.id) ? txt(e.maId) === txt(m.id) : gleicherName(e.name, m.name));
-const offenAm = (x, z) => wochenIn(x, z).flatMap((w) => offenePosten(w) || []).filter((p) => inZeit(p.iso, z));
+const offenAm = (x, z) => wochenIn(x, z).flatMap((w) => offenePostenMit(w)).filter((p) => inZeit(p.iso, z));   // 24.12 : aussi les Schichten sans personne et sans fonction
 const weggeher = (x, z) => { const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: x.q.maVerfuegbar || {}, mitarbeiter: x.leute, heute: `${z.von}T12:00:00` }); return [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z)); };
 const istWeg = (weg, m, t) => weg.some((a) => beruehrt(a.von, a.bis, { von: t, bis: t }) && ((txt(a.maId) && txt(a.maId) === txt(m.id)) || gleicherName(a.name, m.name)));
 
@@ -37,7 +36,7 @@ export const UEBERBLICK = {
       if (!S.length && !offen.length) return satz(`${z.wort}${ortWort(x)}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });
       const y = mitZeit(x, z), nicht = [], T = [];
       const frage = (id, L, was) => { const a = L[id].leser(y); if (a.gemessen === false) { nicht.push(was); return []; } return liste(a.zeilen); };
-      const n = offen.reduce((s, p) => s + p.offen.reduce((k, o) => k + o.anzahl, 0), 0); if (n) T.push([zahlWort(n, "Posten ohne Person", "Posten ohne Person"), offen.map((p) => ({ text: `${tagWort(p.iso)}, ${p.baustelle || "ohne Baustelle"}: ${p.offen.map((o) => `${o.anzahl} × ${funktionsLabel(o.code)}`).join(", ")} ohne Person`, ziel: PLAN }))]);
+      const n = offen.reduce((s, p) => s + p.offen.reduce((k, o) => k + o.anzahl, 0), 0); if (n) T.push([zahlWort(n, "Posten ohne Person", "Posten ohne Person"), offen.map((p) => ({ text: `${tagWort(p.iso)}, ${p.baustelle || "ohne Baustelle"}: ${offenWort(p)}`, ziel: PLAN }))]);
       const luecken = frage("plan-f7", PLANUNG, "Angaben"); if (luecken.length) T.push([zahlWort(luecken.length, "Schicht mit fehlenden Angaben", "Schichten mit fehlenden Angaben"), luecken]);
       const zusage = frage("plan-f4", PLANUNG, "Zusagen"); if (zusage.length) T.push([zahlWort(zusage.length, "Schicht ohne Zusage", "Schichten ohne Zusage"), zusage.map((k) => ({ ...k, text: /\(abgelehnt\)$/.test(k.text) ? k.text : `${k.text}, noch keine Zusage` }))]);
       const ruhe = frage("plan-f5", PLANUNG, "Ruhezeit"); if (ruhe.length) T.push([`${ruhe.length}-mal zu wenig Ruhezeit`, ruhe]);

@@ -81,7 +81,7 @@ async function szene(Ecran, k, klicks = []) {
 }
 
 const REPRISE = "Wiederaufnahme — Behalten: Auto (ausgeführt 18.12.2026 22:30) · Aussetzen: 1 wartender Auftrag zum selben Objekt, Abhängigkeit nicht gelesen · Vorschlag: andere Option: Bett B · Andere Lösung suchen, dann neu berechnen.";
-const KORREKTUR_INFO = "Nicht umkehrbar: nur eine Korrektur ist möglich. Die Wirkung bleibt im Dossier. · Zu senden (Josan sendet nichts selbst): Korrektur: „Info an das Team senden“ vom 19.12.2026 08:00 gilt nicht mehr.";
+const KORREKTUR_INFO = "Nicht umkehrbar: nur eine Korrektur ist möglich. Die Wirkung bleibt im Dossier. · Zu senden (Wily sendet nichts selbst): Korrektur: „Info an das Team senden“ vom 19.12.2026 08:00 gilt nicht mehr.";
 
 describe("① pur", () => {
   it("un dossier = une opération ; le retour suit le geste (défaisable ou non) ; geste inconnu → null", () => {
@@ -113,8 +113,8 @@ describe("① pur", () => {
     expect(korrekturStattRueckzug(D_BETT, GESTEN["u.bett"])).toBe(null);
     expect(korrekturZeile(D_INFO, GESTEN["n.info"])).toBe(KORREKTUR_INFO);
     expect(korrekturZeile(D_AUTO, GESTEN["f.auto"])).toBe("");
-    expect(korrekturZeile(D_AUTO, GESTEN["f.auto"], { offen: true })).toBe("Schon empfangen: nicht gelesen — Rückgängig zieht nichts still zurück, was angekommen ist: Korrektur ausdrücklich senden · Zu senden (Josan sendet nichts selbst): Korrektur: „Fahrzeug reservieren“ vom 18.12.2026 22:30 gilt nicht mehr.");
-    expect(korrekturZeile(D_ZURUECK, GESTEN["f.auto"])).toBe("Zurückgenommen; schon empfangen: nicht gelesen — was angekommen ist, braucht eine ausdrückliche Korrektur · Zu senden (Josan sendet nichts selbst): Korrektur: „Fahrzeug reservieren“ vom 18.12.2026 22:30 gilt nicht mehr.");
+    expect(korrekturZeile(D_AUTO, GESTEN["f.auto"], { offen: true })).toBe("Schon empfangen: nicht gelesen — Rückgängig zieht nichts still zurück, was angekommen ist: Korrektur ausdrücklich senden · Zu senden (Wily sendet nichts selbst): Korrektur: „Fahrzeug reservieren“ vom 18.12.2026 22:30 gilt nicht mehr.");
+    expect(korrekturZeile(D_ZURUECK, GESTEN["f.auto"])).toBe("Zurückgenommen; schon empfangen: nicht gelesen — was angekommen ist, braucht eine ausdrückliche Korrektur · Zu senden (Wily sendet nichts selbst): Korrektur: „Fahrzeug reservieren“ vom 18.12.2026 22:30 gilt nicht mehr.");
   });
 });
 

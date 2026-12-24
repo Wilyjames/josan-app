@@ -48,14 +48,34 @@ export function tarifAus(R, { toleranzGelesen = true } = {}) {
 }
 
 /** Les contrats, forme d'origine ; les montants du calcul viennent du jumeau économique de l'app (wirtschaftModell1222.js). */
-export function vertraegeAus(projekte, bild) {
+/**
+ * JUMEAU-1, 24.12. (N8) : le prix de vente d'une heure se cherche partout où l'app le tient, dans l'ordre de l'app
+ * (plan1222/wirtschaft/leistung.js) : le projet (Auftrag), le catalogue du Kunde, le Leistungsverzeichnis.
+ * Dans le LV : la règle des groupes (`lv` = sollLvGruppen(projekt)), sinon la position en heures dont la quantité est le Soll de la fonction,
+ * si elle est seule ou si toutes ont le même prix. → { preis: { code: €/h }, quelle: { code: 'projekt' | 'kunde' | 'lv' } }. Jamais un prix deviné.
+ */
+export function preiseAus(p, katalogKunde = null, lv = null) {
+  const preis = {}, quelle = {}, setz = (c, v, q) => { if (preis[c] == null && v != null) { preis[c] = v; quelle[c] = q } }
+  for (const [c, v] of Object.entries((p && p.preise) || {})) setz(c, plus(v), 'projekt')
+  for (const [c, v] of Object.entries(katalogKunde || {})) setz(c, plus(v), 'kunde')
+  for (const [c, f] of Object.entries((lv && lv.funktionen) || {})) setz(c, plus(f && f.preis), 'lv')
+  const std = L(p && p.lose).flatMap((l) => L(l && l.positionen)).filter((q) => q && (txt(q.einheit).toLowerCase() === 'h' || /^\[h\]/i.test(txt(q.kurztext))))
+  for (const [c, s] of Object.entries((p && p.sollStunden) || {})) {
+    if (preis[c] != null || plus(s) == null) continue
+    const m = std.filter((q) => plus(q.mengeLV) === plus(s)), pr = [...new Set(m.map((q) => plus(q.preis)))]
+    if (m.length && pr.length === 1) setz(c, pr[0], 'lv')
+  }
+  return { preis, quelle }
+}
+export function vertraegeAus(projekte, bild, { kataloge = null, lvVon = null } = {}) {
   const G = new Map(L(bild && bild.projekte).map((k) => [txt(k.projektId), k])), zahlen = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, x]) => x != null && x !== '').map(([k, x]) => [k, Number(x)]))
   return L(projekte).filter((p) => p && !p.geloescht).map((p) => {
     const g = G.get(txt(p.id)) || {}, v = g.vertrag || {}, los = L(p.lose)[0] || {}, z = p.zeitraum || {}, u = (g.urteil && g.urteil.vollstaendigkeit) || {}
-    return { t: p.titel, pnr: p.pnr || '', los: los.kurz || '', lv: (los.lv || {}).bezeichnung || '', bs: L(p.baustellen), von: z.von ?? null, bis: z.bis ?? null, preis: zahlen(p.preise), soll: zahlen(p.sollStunden),
+    const P = preiseAus(p, kataloge && kataloge[p.kunde], lvVon ? lvVon(p) : null)
+    return { t: p.titel, pnr: p.pnr || '', los: los.kurz || '', lv: (los.lv || {}).bezeichnung || '', bs: L(p.baustellen), von: z.von ?? null, bis: z.bis ?? null, preis: { ...zahlen(p.preise), ...P.preis }, preisQuelle: P.quelle, soll: zahlen(p.sollStunden),
       sollG: v.stundenSoll ?? null, ist: v.stundenIst ?? null, summe: v.lv ?? null, verbraucht: v.verbraucht ?? null, quote: v.quote ?? null, budget: (p.budget || {}).gesamt ?? null,
       kosten: g.kosten ? g.kosten.bekannt : null, arten: g.kosten ? L(g.kosten.arten).map((a) => [a.wort, a.betrag]) : [], nt: g.nachtraege ? { offen: g.nachtraege.nOffen, genehmigt: g.nachtraege.nGenehmigt } : null,
-      voll: u.prozent ?? null, warum: u.grund || '', pos: L(los.positionen).map((q) => [q.nr ?? null, q.einheit ?? null, q.mengeLV ?? null, q.preis ?? null, txt(q.kurztext).replace(/^\[[^\]]*\]\s*/, ''), q.titelBez || '']) }
+      voll: u.prozent ?? null, warum: u.grund || '', pos: L(los.positionen).map((q) => [q.nr ?? null, q.einheit ?? ((/^\[([^\]]+)\]/.exec(txt(q.kurztext)) || [])[1] || null), q.mengeLV ?? null, q.preis ?? null, txt(q.kurztext).replace(/^\[[^\]]*\]\s*/, ''), q.titelBez || '']) }
   })
 }
 /** Les heures qui restent dans le contrat, par Baustelle. Une Baustelle portée par plusieurs contrats ne se partage pas au jugé : elle est omise. */

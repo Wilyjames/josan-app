@@ -106,7 +106,7 @@ async function abgezogen() {
   const a = await repo.antragStellen({ typ: "vorschuss", name: MA.name,
     mitarbeiterId: MA.id, betrag: 300, grund: "Miete Familie", datum: "2026-09-11" });
   await repo.antragBearbeiten({ id: a.id, status: "genehmigt",
-    bearbeitetVon: "Frau Josan", akteur: "Frau Josan", rolle: "chefin",
+    bearbeitetVon: "Frau Wily", akteur: "Frau Wily", rolle: "chefin",
     darfEntscheiden: true, notiz: "2 Monatsraten" });
   const n = await repo.vorschussAbziehen({ id: a.id, abgezogenVon: "P-KETTE-LOHN",
     rolle: "lohn", monat: MONAT, betrag: 150, aenderungsGrund: "erste Rate" });
@@ -183,7 +183,7 @@ describe("S30 · le ↩ obéit au droit de la coupe, surcharge comprise", () => 
   it("la Geschäftsführung, elle, garde le droit dans cette même surcharge", async () => {
     const id = await abgezogen();
     const n = await repo.abzugStornieren({ id, abzugIndex: 0, grund: MOTIF,
-      akteur: "Frau Josan", rolle: "chefin", schreibRechte: OHNE_ABZUEGE });
+      akteur: "Frau Wily", rolle: "chefin", schreibRechte: OHNE_ABZUEGE });
     expect(n.abzuege, "la surcharge nomme master+chefin : la chefin passe").toHaveLength(0);
   });
 
@@ -194,7 +194,7 @@ describe("S30 · le ↩ obéit au droit de la coupe, surcharge comprise", () => 
     expect(n.abzuege).toHaveLength(0);
     // …et le mois ARRÊTÉ, lui, refuse toujours — deuxième serrure, intacte.
     const id2 = await abgezogen();
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Wily", rolle: "master" });
     await expect(repo.abzugStornieren({ id: id2, abzugIndex: 0, grund: MOTIF,
       akteur: "P-KETTE-LOHN", rolle: "lohn" })).rejects.toThrow(/abgeschlossen|geschlossen/);
     expect((await lies(id2)).abzuege).toHaveLength(1);

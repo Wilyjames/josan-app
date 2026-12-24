@@ -86,7 +86,7 @@ describe("Beträge", () => {
 
 describe("Mitarbeiter: nur das Eigene", () => {
   const ich = (t) => fragenStellen(schriftlich(t, W), { person: { name: "Max Muster", maId: "m1" } }, { ...welt(), maWochen: welt().data.weeks });
-  it("ma-f16: mein Vorschuss, was noch abgezogen wird", () => { const e = ich("Was ist mit meinem Vorschuss?"); expect(text(e)).toContain("Von deinem Vorschuss werden noch 200,00 € abgezogen. 1 Antrag wartet auf Antwort."); expect(text(e)).not.toContain("777"); expect(ich("Wie beantrage ich einen Vorschuss?").frageStand.id).toBe("ma-f10"); });
+  it("ma-f16: mein Vorschuss, was noch abgezogen wird", () => { const e = ich("Was ist mit meinem Vorschuss?"); expect(text(e)).toContain("Von deinem Vorschuss werden noch 200,00 € abgezogen. 1 Antrag wartet auf Antwort."); expect(text(ich("Ist mein Vorschuss genehmigt?"))).toMatch(/genehmigt|wartet auf Antwort/); expect(text(e)).not.toContain("777"); expect(ich("Wie beantrage ich einen Vorschuss?").frageStand.id).toBe("ma-f10"); });
   it("meine Abrechnung: da oder nicht ; der Betrag steht in der Datei", () => { for (const t of ["Wie viel verdiene ich?", "Warum habe ich weniger bekommen?"]) { const e = ich(t); expect(e.frageStand.id, t).toBe("ma-f13"); expect(e.antwort.grenze).toBe("Den Betrag kann ich nicht lesen. Er steht in der Datei."); } });
   it("fragt ein Mitarbeiter nach dem Lohn eines anderen: nichts", () => { for (const t of ["Was verdient Beispiel Ben?", "Wie hoch ist die Lohnsumme?", "Welcher Vorschuss ist offen?"]) expect(JSON.stringify(ich(t) || ""), t).not.toMatch(/1\.200|2\.950|777|Beispiel Ben:/); });
 });

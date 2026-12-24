@@ -166,12 +166,13 @@ function Katalog({ einer, setEiner, je = null, onOeffnen = null }) {
  * @param profil     le profil courant (« Bei dir ») ; `ich` { name, drole } pour les gestes ; `darf` : la Leitung (weitergeben, abbrechen)
  * @param weiteres   () => l'écran d'hier (propositions, modèles, réglages), rendu seulement une fois ouvert
  * @param onVertretung () => l'onglet « Vertretung » ; `oeffneSchirm(vue)` : la porte de navigation de l'app
+ * @param nachGeste  (r) => appelé après un geste réussi : l'écran porteur relit sa propre liste (Mein digitaler Zwilling)
  * @param neuer      () => le formulaire « Neuer Ablauf » d'aujourd'hui, à un clic
  * @param hand       handRecht(profil) : le oui d'une chaîne peut se donner ici ; `handPorten` : bancs
  * @param einzeln    un seul Ablauf : son détail, sans liste (autres écrans du Zwilling : AblaufEinzelnHost) ; `onSchliessen` : le retour
  * @param quellen    bancs : les lectures déjà faites (aucune lecture)
  */
-export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ich = {}, darf = false, weiteres = null, quellen = null, lesen = ZUERST, nachlesen = DANACH, hoeren = HOEREN, gesten = null, onVertretung = null, oeffneSchirm = schirmOeffnen, neuer = null, hand = null, handPorten = null, einzeln = null, onSchliessen = null }) {
+export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ich = {}, darf = false, weiteres = null, quellen = null, lesen = ZUERST, nachlesen = DANACH, hoeren = HOEREN, gesten = null, onVertretung = null, oeffneSchirm = schirmOeffnen, neuer = null, nachGeste = null, hand = null, handPorten = null, einzeln = null, onSchliessen = null }) {
   const [q, setQ] = useState(quellen), [ansicht, setAnsicht] = useState("laufend"), [filter, setFilter] = useState("alle"), [offen, setOffen] = useState(() => einzeln || (lohnBlattWunsch() ? "lohn" : einzeln)), [einer, setEiner] = useState(null);
   const [alle, setAlle] = useState(false), [meldung, setMeldung] = useState(null), [laeuft, setLaeuft] = useState(false), sperre = useRef(false), wurzel = useRef(null);
   const [uhr] = useState(() => berlinTag(new Date())), heute = heuteVorgabe || uhr;
@@ -196,6 +197,11 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
   useEffect(() => { lohnBlattWunschWeg(); }, []);
   const nachOben = () => zumAnfang(wurzel.current);
   const oeffnen = (id) => { setJa(null); setOffen(id); setMeldung(null); nachOben(); };
+  // JUMEAU-2 24.12 : un profil qui ne fait que proposer (Qualitätsmanagement) ne peut pas poser la tâche du pas suivant : la porte le refuse.
+  //  On ne lui montre donc que « Erledigt melden » ; la règle reste celle de la Koordination (darfAufgabeZuweisen), aucun droit ne change.
+  const [darfZuweisen, setDarfZuweisen] = useState(null);
+  useEffect(() => { let lebt = true; import("../../koordination/logic.js").then((m) => { if (lebt) setDarfZuweisen(() => m.darfAufgabeZuweisen); }, () => {}); return () => { lebt = false; }; }, []);
+  const ohneWeiter = (m) => (m && m.weiter && !(darfZuweisen && darfZuweisen(ich && ich.drole)) ? { ...m, weiter: null } : m);
   const tun = async (fn, ok) => {
     if (sperre.current) return;
     sperre.current = true; setLaeuft(true); setMeldung(null);
@@ -204,6 +210,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
     const f = !r || r.refus || r.fehler;
     setMeldung(f ? { fehler: true, text: (r && r.refus && r.refus.text) || (r && typeof r.fehler === "string" && r.fehler.length > 3 ? r.fehler : "") || tt("Nicht gespeichert – bitte erneut versuchen.") } : { text: tt(typeof ok === "function" ? ok(r) : ok) });
     try { await holen(); } finally { sperre.current = false; setLaeuft(false); }
+    if (!f && typeof nachGeste === "function") { try { nachGeste(r); } catch { /* la relecture de l'écran porteur ne casse pas le geste */ } }   // JUMEAU-2 24.12 : le pas fait quitte aussi la liste de l'écran qui porte cette feuille
   };
   const geste = (x) => { const a = x.geste.art;
     if (a === "weitergeben") return alt ? undefined : tun((g) => g.leitungWeitergeben({ ketteId: x.id, nr: x.nr, ich }), "Weitergegeben.");
@@ -228,8 +235,8 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
       </nav> : null}
       {meldung ? <p className="abn-meldung" data-fehler={meldung.fehler ? "" : undefined} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {ansicht === "katalog" ? <Katalog je={je} onOeffnen={(id) => { setAnsicht("laufend"); setEiner(null); oeffnen(id); }} einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : lohnAuf ? <LohnDetail profil={profil} z={lohn} zurueck="Laufend" onZurueck={() => oeffnen(null)} oeffneSchirm={oeffneSchirm} darfSehen={(v) => (ansichtenVon(profil) || []).includes(v)} /> : e
-        ? <Detail key={e.id} e={e} ja={ja ? <KetteJa kette={ja.hand} nein={ja.nein} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /> : null} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
-          onGeste={geste} onAbbrechen={(x, grund) => x.kette ? (alt ? undefined : (setMeldung(null), setOffen(x.id), setJa({ ...x, nein: grund }), nachOben())) : tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), "Ablauf abgebrochen.")} />
+        ? <Detail key={e.id} e={e} ja={ja ? <KetteJa kette={ja.hand} nein={ja.nein} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /> : null} mein={ohneWeiter(meinSchritt(q, e.id, e.nr, ich))} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
+          onGeste={geste} onAbbrechen={(x, grund) => x.kette ? (alt ? undefined : (setMeldung(null), setOffen(x.id), setJa({ ...x, nein: grund }), nachOben())) : tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), (r) => (r && r.aufgabenOffen ? "Ablauf abgebrochen. Eine Aufgabe dazu ist noch offen: bitte unter „Alle Aufgaben“ schließen." : "Ablauf abgebrochen."))} />
         : einzeln ? <><Knopf art="text" data-geste="abn-zurueck" onClick={() => (onSchliessen ? onSchliessen() : undefined)}>‹ {tt("Zurück")}</Knopf><p className="abn-kasten" role="status">{tt(!s ? "Wird gelesen …" : s.gelesen ? "Dieser Ablauf läuft nicht mehr." : "Dieser Ablauf ist nicht gelesen.")}</p></>
         : <>
           {!s ? <p className="abn-kasten" role="status">{tt("Wird gelesen …")}</p> : null}
@@ -246,6 +253,6 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
             {fertig === null ? <p className="zn-hinweis">{tt("Heute erledigte Abläufe: nicht gelesen.")}</p> : fertig.length ? <div data-anker="abn.fertig"><h3>{tt("Heute erledigt")} ({fertig.length})</h3><ul>{fertig.map((x) => <li key={x.id} className="abn-satz"><b>✓</b> {x.name}{x.anlass ? `, ${x.anlass}` : ""}</li>)}</ul></div> : null}
           </div></details> : null}
         </>}
-    </Zn>{ansicht === "mehr" ? weiteres() : ansicht === "neu" ? neuer() : null}</div>
+    </Zn>{ansicht === "mehr" ? weiteres() : ansicht === "neu" ? neuer(holen) : null}</div>
   );
 }

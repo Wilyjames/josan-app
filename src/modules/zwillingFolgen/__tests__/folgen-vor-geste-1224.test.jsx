@@ -1,0 +1,199 @@
+// ============================================================
+//  24.12.2026 · T2 (SMART-ZWILLING-TIEF-1224) — DIE FOLGEN VOR JEDER GESTE. Clé zwilling:folgen_vor_geste_1224. Ce que l'essai tient :
+//   ① le geste devient l'événement du moteur, ou rien ; ② la ligne dit les heures et la solution du moteur, sur la semaine inventée du
+//   SIMKERN (_woche.js), calculée de tête ; ③ UN SEUL CALCUL : ce que la ligne annonce AVANT le geste est ce que le Zwilling compte APRÈS,
+//   quand l'absence est vraiment dans l'app ; ④ pas lu, refusé, personne inconnue : la ligne se tait ; ⑤ le coût seulement pour qui voit
+//   les montants, jamais 0 ; ⑥ à l'écran (rendu sans navigateur) : la ligne, ses gestes selon les droits, « Ansehen » ouvert ;
+//   ⑦ le message pour la feuille « Übernehmen » est accepté par son contrat ; ⑧ clé éteinte : l'aperçu d'hier, exactement.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../v2/anschluss/werkzeugTor.js";
+import { fahrzeugNutzungssperre, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
+import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
+import { rechnen } from "../../planspiel1215/host/plan1222/simkern/index.js";
+import { voll, KARTE, MO, MI, DO, SUED, materialWerkzeuge } from "../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
+import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
+import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
+import { ereignisseAus, personId, GESTEN_NAMEN } from "../ereignis.js";
+import { folgenSicht, kostenSatz, std } from "../sicht.js";
+import { mitPersonId } from "../rechnen.js";
+import { FolgenZeile } from "../FolgenVorGeste.jsx";
+import { folgenVorGesteAn, folgenVorGesteSetzen, FOLGEN_VOR_GESTE } from "../schalter.js";
+import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";
+
+beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, ...materialWerkzeuge }); });
+afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); });
+afterEach(() => folgenVorGesteSetzen(null));
+
+const antrag = (id, von, bis) => ({ id: "a1", typ: "urlaub", name: `Person ${id}`, maId: id, von, bis });
+const R = (stand, ereignisse) => rechnen({ stand, heute: MO }, ereignisse);
+const spiel = (id, von, bis) => R(voll(), ereignisseAus("urlaub", { antrag: antrag(id, von, bis) }).ereignisse);
+
+describe("T2 · du geste à l'événement (ereignis.js)", () => {
+  it("① Urlaub genehmigen = la personne n'est pas einsetzbar, de von à bis ; la ville ouvre sa panne", () => {
+    expect(ereignisseAus("urlaub", { antrag: antrag("p3", MI, DO) })).toEqual({ ereignisse: [{ art: "ausfall", personId: "p3", von: MI, bis: DO }], wer: "Person p3", ziel: { ausfall: { wie: "person", name: "Person p3" } } });
+    expect(ereignisseAus("urlaub", { antrag: { name: "Person p3", von: MI } }).ereignisse).toEqual([{ art: "ausfall", personId: "name:Person p3", von: MI, bis: MI }]);
+    expect(personId({})).toBe("");
+  });
+  it("① Krankmeldung bestätigen = l'événement « krank » du moteur : la personne et les dates, aucune raison", () => {
+    const q = ereignisseAus("krank", { antrag: { ...antrag("p3", MI, DO), typ: "krank", detail: "geheim", diagnose: "geheim" } });
+    expect(q.ereignisse).toEqual([{ art: "krank", personId: "p3", von: MI, bis: DO }]);
+    expect(JSON.stringify(q)).not.toMatch(/geheim/);
+    expect(folgenSicht(R(voll(), q.ereignisse))).toMatchObject({ art: "folgen", zahl: "15 Std.", was: "offen in 1 Schicht" });
+  });
+  it("① Rückmeldung : si la personne refuse, elle manque à chacune de ses Schichten ouvertes ; la ligne dit de quelle issue elle parle", () => {
+    const e = (tag, mehr = {}) => ({ id: `e${tag}`, name: "Person p1", maId: "p1", monday: "2026-12-21T11:00:00.000Z", tag, baustelle: "Nord", ...mehr });
+    const q = ereignisseAus("bestaetigung", { einsaetze: [e(1), e(0), e(3, { status: "Storniert" })] });
+    expect(q.ereignisse).toEqual([{ art: "ausfall", personId: "p1", von: MO, bis: MO }, { art: "ausfall", personId: "p1", von: "2026-12-22", bis: "2026-12-22" }]);
+    expect(q.fall).toBe("Wenn abgelehnt");
+    expect(folgenSicht(R(voll(), q.ereignisse))).toMatchObject({ art: "folgen", zahl: "30 Std.", was: "offen in 2 Schichten" });   // Nord lundi et mardi, West jeudi n'est pas touché
+    expect(ereignisseAus("bestaetigung", { einsaetze: [e(0), { ...e(1), name: "Person p2", maId: "p2" }] })).toBeNull();          // deux personnes : pas une Rückmeldung
+    expect(ereignisseAus("bestaetigung", { einsaetze: [{ id: "x", name: "Person p1" }] })).toBeNull();                          // sans jour lisible : rien
+  });
+  it("① un geste inconnu, une date illisible, une fin avant le début : rien", () => {
+    expect(ereignisseAus("unbekannt", { antrag: antrag("p3", MI, MI) })).toBeNull();
+    expect(ereignisseAus("urlaub", {})).toBeNull();
+    expect(ereignisseAus("urlaub", { antrag: antrag("p3", "23.12.", MI) })).toBeNull();
+    expect(ereignisseAus("urlaub", { antrag: antrag("p3", DO, MI) })).toBeNull();
+    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung"]);
+  });
+  it("① un nom sans fiche retrouve l'id si UNE seule personne le porte", () => {
+    const stand = voll();
+    expect(mitPersonId([{ art: "ausfall", personId: "name:person P3", von: MI, bis: MI }], stand)[0].personId).toBe("p3");
+    expect(mitPersonId([{ art: "ausfall", personId: "name:Niemand", von: MI, bis: MI }], stand)[0].personId).toBe("name:Niemand");
+    const doppelt = { ...stand, sd: { mitarbeiter: [...stand.sd.mitarbeiter, { id: "p9", name: "Person p3" }] } };
+    expect(mitPersonId([{ art: "ausfall", personId: "name:Person p3", von: MI, bis: MI }], doppelt)[0].personId).toBe("name:Person p3");
+  });
+});
+
+describe("T2 · ce que la ligne dit (sicht.js), semaine inventée du SIMKERN", () => {
+  it("② p3 absent mercredi : Süd perd sa Schicht, 15 Std. ; la meilleure option la sauve entièrement", () => {
+    const r = spiel("p3", MI, MI), s = folgenSicht(r);
+    expect(r.summe.minuten).toBe(900);
+    expect(s).toMatchObject({ art: "folgen", zahl: "15 Std.", was: "offen in 1 Schicht" });
+    expect(s.loesung).toEqual({ da: true, satz: `Beste Lösung: ${r.optionen[0].titel}. Davon bleibt nichts offen.` });
+    expect(s.satz).toBe(`15 Std. offen in 1 Schicht. ${s.loesung.satz}`);
+    expect(s.teile.map((t) => t.key)).toEqual(["fahrzeug"]);                        // p3 conduit F1 : le véhicule et son conducteur passent au rouge
+    expect(s.teile[0].text).toBe("Süd: Fahrzeug oder Fahrer fehlt.");
+    expect(s.wer.join(" ")).toMatch(/LN-Management: ohne Schicht kein Leistungsnachweis\./);
+    expect(s.dazu.join(" ")).toMatch(/Unterkunft nötig: 1 Personennacht ohne Bett\./);
+    expect(s.kosten).toBe("");                                                      // sans droit aux montants : aucun mot sur le coût
+    expect(JSON.stringify(s)).not.toMatch(/Person p\d|NaN|undefined/);              // aucun nom dans la ligne
+  });
+  it("② p1 absent lundi à jeudi : trois Schichten, 45 Std.", () => {
+    const s = folgenSicht(spiel("p1", MO, DO));
+    expect(s).toMatchObject({ art: "folgen", zahl: "45 Std.", was: "offen in 3 Schichten" });
+    expect(s.loesung.da).toBe(true);
+  });
+  it("② une personne de la réserve : rien n'est touché, une ligne calme", () => {
+    expect(folgenSicht(spiel("p5", MO, DO))).toEqual({ art: "ruhig", satz: "Keine geplante Schicht betroffen. Der Plan bleibt, wie er ist." });
+  });
+  it("② le reste après la solution est la part de CE geste : ce qui était déjà ouvert avant n'y entre pas", () => {
+    const r = spiel("p3", MI, MI), o = r.optionen[0];
+    const teil = { ...r, lage: { ...r.lage, vorher: { ...r.lage.vorher, minutenOffen: 450 } }, optionen: [{ ...o, lage: { ...o.lage, minutenOffen: 900 } }] };
+    expect(folgenSicht(teil).loesung.satz).toMatch(/Davon bleiben 7,5 Std\. offen\.$/);
+  });
+  it("② une Schicht déjà ouverte avant le geste : aucune heure de plus, donc jamais « 0 Std. » ; elle perd une personne, et c'est dit", () => {
+    const r = spiel("p3", MI, MI), o = r.optionen[0];
+    const schon = { ...r, summe: { ...r.summe, minuten: 0 }, lage: { ...r.lage, vorher: { ...r.lage.vorher, minutenOffen: 900 } } };
+    const s = folgenSicht(schon);
+    expect(s).toMatchObject({ zahl: "1 Schicht", was: "ist schon offen und verliert noch eine Person" });
+    expect(s.satz).not.toMatch(/0 Std/);
+    expect(s.loesung.satz).toBe(`Beste Lösung: ${o.titel}. Danach ist alles besetzt.`);
+    const teil = folgenSicht({ ...schon, optionen: [{ ...o, lage: { ...o.lage, minutenOffen: 450 } }] });
+    expect(teil.loesung.satz).toMatch(/Danach bleiben in der Woche 7,5 Std\. offen\.$/);
+  });
+  it("② aucun remplaçant : dit, avec la raison du moteur", () => {
+    const r = spiel("p3", MI, MI), ohne = { ...r, optionen: [], ohneOption: { text: "Niemand mit gültigem Nachweis ist frei.", gruende: [] } };
+    expect(folgenSicht(ohne).loesung).toEqual({ da: false, satz: "Dafür gibt es heute keinen Ersatz: Niemand mit gültigem Nachweis ist frei." });
+  });
+  it("③ UN SEUL CALCUL : les heures annoncées avant le geste sont celles que le Zwilling compte quand l'absence est dans l'app", () => {
+    const vor = spiel("p3", MI, MI);
+    const echt = voll({ antraege: [{ id: "u1", typ: "urlaub", status: "genehmigt", maId: "p3", mitarbeiterId: "p3", name: "Person p3", von: MI, bis: MI }] });
+    const nach = R(echt, []);
+    expect(nach.gelesen).toBe(true);
+    expect(nach.lage.vorher.minutenOffen).toBe(vor.lage.danach.minutenOffen);
+    expect(std(nach.lage.vorher.minutenOffen - vor.lage.vorher.minutenOffen)).toBe(folgenSicht(vor).zahl);
+    expect(nach.woche.find((w) => w.schichtId === SUED).minutenOffen).toBe(vor.woche.find((w) => w.schichtId === SUED).minutenOffen);
+  });
+  it("④ pas lu, événement refusé, personne inconnue : la ligne se tait, rien n'est inventé", () => {
+    expect(folgenSicht(null)).toBeNull();
+    expect(folgenSicht(rechnen({ stand: null, heute: MO }, [{ art: "ausfall", personId: "p3", von: MI, bis: MI }]))).toBeNull();
+    expect(folgenSicht(R(voll(), [{ art: "ausfall", personId: "name:Niemand", von: MI, bis: MI }]))).toBeNull();
+  });
+  it("⑤ le coût : seulement pour qui voit les montants ; avec le prix de la maison, sinon dit, jamais 0", () => {
+    const r = spiel("p3", MI, MI);
+    expect(folgenSicht(r, { geld: true, bettJeNacht: 35 }).kosten).toBe("Mehrkosten: 35 € (1 Nacht Unterkunft zu 35 €).");
+    expect(folgenSicht(r, { geld: true }).kosten).toBe("1 Nacht Unterkunft zu suchen.");
+    expect(folgenSicht(r, { geld: false, bettJeNacht: 35 }).kosten).toBe("");
+    expect(kostenSatz({ mengen: {} }, 35)).toBe("");                                // aucune nuit à chercher : aucun mot
+  });
+});
+
+describe("T2 · à l'écran (FolgenZeile) et la feuille « Übernehmen »", () => {
+  const r = () => spiel("p3", MI, MI), stand = voll();
+  const plan = (x) => besterPlanSicht(x, { name: namenAus(stand), fahrzeug: fahrzeugeAus(stand) });
+  it("⑥ fermée : le chiffre, la phrase, et les gestes que le profil a", () => {
+    const x = r(), s = folgenSicht(x), nichts = () => {};
+    const alle = renderToStaticMarkup(h(FolgenZeile, { sicht: s, plan: plan(x), geste: "urlaub", onAuf: nichts, onNehmen: nichts, onStadt: nichts }));
+    expect(alle).toContain('data-anker="zwilling.folgen"');
+    expect(alle).toContain(">15 Std.<");
+    expect(alle).toContain("Davon bleibt nichts offen.");
+    for (const g of ["folgen-uebernehmen", "folgen-ansehen", "folgen-stadt"]) expect(alle).toContain(`data-geste="${g}"`);
+    expect(alle).not.toContain("zwilling.folgen.auf");
+    const nurLesen = renderToStaticMarkup(h(FolgenZeile, { sicht: s, plan: plan(x), geste: "urlaub", onAuf: nichts }));
+    expect(nurLesen).not.toContain("folgen-uebernehmen");                           // n'écrit pas au plan : pas de bouton pour prendre
+    expect(nurLesen).not.toContain("folgen-stadt");                                 // n'a pas la ville : pas de bouton pour l'ouvrir
+    expect(nurLesen).toContain("folgen-ansehen");
+  });
+  it("⑥ un geste à deux issues nomme celle que la ligne décrit", () => {
+    const x = r(), html = renderToStaticMarkup(h(FolgenZeile, { sicht: folgenSicht(x), geste: "bestaetigung", fall: "Wenn abgelehnt", onAuf: () => {} }));
+    expect(html).toContain('class="zfg-fall">Wenn abgelehnt<');
+  });
+  it("⑥ « Ansehen » : les pas avec le nom, ce qui reste à régler, ce qui passe au rouge, qui l'apprend, le coût, puis l'aperçu d'hier", () => {
+    const x = r(), s = folgenSicht(x, { geld: true, bettJeNacht: 35 });
+    const html = renderToStaticMarkup(h(FolgenZeile, { sicht: s, plan: plan(x), geste: "urlaub", auf: true, onAuf: () => {}, mehr: h("i", { id: "gestern" }) }));
+    expect(html).toContain("Die Lösung, Schritt für Schritt");
+    expect(html).toContain("Person p5");                                            // le nom vient des Stammdaten, pas du moteur
+    expect(html).toContain("Noch zu klären");
+    expect(html).toContain("Fahrzeug und Fahrer");
+    expect(html).toContain("Wer davon erfährt");
+    expect(html).toContain("Mehrkosten: 35 €");
+    expect(html).toContain("Gerechnet, nicht ausgeführt. Du entscheidest.");
+    expect(html).toContain('id="gestern"');
+  });
+  it("⑥ rien de touché : une ligne calme, sans bouton ; en calcul : dit, et l'aperçu d'hier reste dessous", () => {
+    const ruhig = renderToStaticMarkup(h(FolgenZeile, { sicht: folgenSicht(spiel("p5", MO, DO)), geste: "urlaub" }));
+    expect(ruhig).toContain('data-art="ruhig"'); expect(ruhig).not.toContain("<button");
+    const rechnet = renderToStaticMarkup(h(FolgenZeile, { sicht: { art: "rechnet" }, geste: "urlaub", mehr: h("i", { id: "gestern" }) }));
+    expect(rechnet).toContain('data-art="rechnet"'); expect(rechnet).toContain('id="gestern"');
+  });
+  it("⑦ « Übernehmen » : le message vient de la même option et le contrat de la feuille l'accepte", () => {
+    const x = r(), g = gesteAus(x, plan(x), { ruf: "folgen-1" });
+    expect(g).toMatchObject({ art: "uebernehmen", ruf: "folgen-1" });
+    expect(g.schichten.map((s) => s.id)).toEqual([SUED]);
+    expect(g.schichten[0].personen.map((p) => p.id)).toEqual(["p5"]);
+    expect(wahlLesen(g)).toBeTruthy();
+  });
+});
+
+describe("T2 · la clé", () => {
+  it("⑧ livrée éteinte ; éteinte, l'aperçu d'hier est rendu tel quel", () => {
+    expect(FOLGEN_VOR_GESTE).toBe("zwilling:folgen_vor_geste_1224");
+    expect(folgenVorGesteAn()).toBe(false);
+    const props = { geste: "urlaub", antrag: antrag("p3", MI, MI), einsaetze: [{ id: "e1", baustelle: "Süd", uhrzeit: "06:00-14:00" }], an: true, welt: null, profil: "verwaltung", lektionen: [], q2an: false };
+    const aus = renderToStaticMarkup(h(ImpaktVorschau, props));
+    expect(aus).toContain('data-anker="zwilling.impakt"');
+    expect(aus).not.toContain("zwilling.folgen");
+    folgenVorGesteSetzen(true);
+    expect(folgenVorGesteAn()).toBe(true);
+    // allumée, un geste que la pièce ne joue pas encore garde l'aperçu d'hier, exactement
+    const tausch = { ...props, geste: "tausch", antrag: { id: "t1", typ: "tausch", schichtRef: { baustelle: "Süd", uhrzeit: "06:00-14:00" } } };
+    expect(renderToStaticMarkup(h(ImpaktVorschau, tausch))).toBe((folgenVorGesteSetzen(false), renderToStaticMarkup(h(ImpaktVorschau, tausch))));
+    // éteinte, la Krankmeldung ne reçoit rien (elle n'avait pas d'aperçu hier)
+    expect(renderToStaticMarkup(h(ImpaktVorschau, { geste: "krank", antrag: { ...antrag("p3", MI, MI), typ: "krank" }, welt: null, profil: "chefin", lektionen: [] }))).toBe("");
+  });
+});

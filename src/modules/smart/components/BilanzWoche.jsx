@@ -36,7 +36,7 @@ export default function BilanzWoche({ wochen = null, fileJetzt = null, verlauf =
     [z, fileJetzt, verlauf, aufschuebe, akten]);
 
   return (
-    <section className="bzw" data-anker="bilanz.tor" aria-label={tt("Was hat Josan verhindert?")}>
+    <section className="bzw" data-anker="bilanz.tor" aria-label={tt("Was hat Wily verhindert?")}>
       {zeitraeume === null
         ? <p className="bz-leer" data-anker="bilanz.wochen-ungelesen">{tt("Die Momentaufnahmen wurden nicht gelesen.")}</p>
         : !zeitraeume.length

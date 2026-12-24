@@ -518,7 +518,7 @@ function LageSchirm({
       {/* MEHR : Vorschau, Dossiers, Dimensionen, Bilanz und Aufträge an Josan —
           unverändert, nur nicht mehr die erste Wand der Seite. */}
       <NachZahlen an={drole === "chefin" || drole === "master"}><details className="sx-mehr" data-anker="start.mehr">
-        <summary className="sx-mehr-knopf"><span className="sx-mehr-t">{tt("Mehr")}</span><span className="sx-mehr-wer">{tt("Vorschau, Dossiers, Josan")}</span><StartIcon name="rechts" className="sx-chevron" groesse={18} /></summary>
+        <summary className="sx-mehr-knopf"><span className="sx-mehr-t">{tt("Mehr")}</span><span className="sx-mehr-wer">{tt("Vorschau, Dossiers, Wily")}</span><StartIcon name="rechts" className="sx-chevron" groesse={18} /></summary>
         <div className="sx-mehr-inhalt">
       <section className="lage-horizonte" data-anker="lage.horizonte" aria-label={tt("Vorschau")}>
         <div className="lage-tabs" role="tablist">
@@ -571,8 +571,8 @@ function LageSchirm({
 
       {bilanz ? <section className="lage-bilanz" data-anker="lage.bilanz">{bilanz}</section> : null}
 
-      <section className="lage-auftraege" data-anker="lage.auftraege" aria-label={tt("Deine Aufträge an Josan")}>
-        <h3 className="lage-h">{tt("Deine Aufträge an Josan")}</h3>
+      <section className="lage-auftraege" data-anker="lage.auftraege" aria-label={tt("Deine Aufträge an Wily")}>
+        <h3 className="lage-h">{tt("Deine Aufträge an Wily")}</h3>
         <p className="lage-beruf start-josan" data-anker="lage.beruf"><JosanMarke /> <span>{tt(berufFuer(drole))}</span></p>
         <AuftraegeListe auftraege={l.auftraege.gelesen ? l.auftraege.liste : null}
           lage={l.auftraege.gelesen ? auftraegeLage(l.auftraege.liste, { jetzt: jetzt ? String(jetzt) : null }) : null}

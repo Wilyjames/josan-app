@@ -310,7 +310,7 @@
   "ww.35": {
    "datei": "src/lib/assistent/dauerauftraege.js",
    "funktion": "DAUER_STAENDE · wartet auf Ja",
-   "schirm": "Josan-Assistent",
+   "schirm": "Wily",
    "route": "/assistent",
    "komponente": null,
    "rollen": "jedes Profil",
@@ -337,7 +337,7 @@
   "ww.38": {
    "datei": "src/lib/zustaendigkeit.js",
    "funktion": "PROZESSE · ROLLEN",
-   "schirm": "Josan-Assistent",
+   "schirm": "Wily",
    "route": "/assistent",
    "komponente": null,
    "rollen": "jedes Profil",
@@ -1174,7 +1174,7 @@
   "ww.1331": {
    "datei": "src/lib/assistent/wissen/stellen.js",
    "funktion": "I-0331 · gruppe-zwilling-kette.js",
-   "schirm": "Josan-Assistent",
+   "schirm": "Wily",
    "route": "/assistent",
    "komponente": null,
    "rollen": null,

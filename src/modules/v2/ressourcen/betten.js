@@ -32,7 +32,7 @@ export const BETT_TEXT = Object.freeze({
   FEHLT: "Kein Bett in den erfassten Unterkünften",
   DOPPELT: "Dasselbe Bett ist in derselben Nacht zweimal belegt",
   ZWEI_HAEUSER: "Dieselbe Person ist in derselben Nacht in zwei Häusern eingetragen",
-  SUCHE: "Suche nötig — Josan bucht nie selbst",
+  SUCHE: "Suche nötig — Wily bucht nie selbst",
   NICHT_GELESEN: "Unterkünfte nicht gelesen",
   KEINE_NAECHTE: "Keine Nacht angefragt",
 });

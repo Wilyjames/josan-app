@@ -7,6 +7,8 @@
 //      (le montage lui-même se joue dans app2-c2-montage.test.jsx)
 //   ⑤ (réserve m3/tb-app2) seules les requêtes allumées sont montées : clé AUS → 0 requête, 0 observer dans le cache
 // ============================================================
+import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_komplemente.js";
+const HINWEISE = PLANEN_KOMPLEMENTE_APP.find(([neu]) => neu.startsWith("if(view===\"plan\")wochenHinweiseMelden("))[0];   // l.4577 : complément d'un autre lot, retiré avant de lire
 import { ohneStart } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // Z4 23.12 : compléments nommés du calcul au démarrage (perf:app_start_spaeter_1223), retirés avant de lire
 import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
@@ -68,7 +70,7 @@ describe("② une clé AN", () => {
 
 describe("③ le patch de la coque", () => {
   const ROOT = process.cwd();
-  const app = ohneStart(fs.readFileSync(path.join(ROOT, "src", "legacy", "App.jsx"), "utf8"), "src/legacy/App.jsx").split("\n");
+  const app = ohneStart(fs.readFileSync(path.join(ROOT, "src", "legacy", "App.jsx"), "utf8"), "src/legacy/App.jsx").replace(HINWEISE, "").split("\n");
   const doc = fs.readFileSync(path.join(ROOT, "docs", "tagesbericht", "C2-APP-PATCH.md"), "utf8");
   const re = /^## Ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/gm;
   const bl = [...doc.matchAll(re)].map((m) => ({ n: +m[1], vor: m[2], nach: m[3] }));

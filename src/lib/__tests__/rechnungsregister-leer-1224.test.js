@@ -53,7 +53,7 @@ describe("Rechnungsregister ist leer", () => {
     const e = wasLiegtBei({ profil: "lnb", jetzt: `${HEUTE}T09:00:00Z`, teile: { FILES: { lnb: { faelle: [] } }, DRAN: { vorgaenge: [], nichtGelesen: [] }, FAELLE: { faelle: [{ id: "rechnung-fehlt", sorte: "Rechnung fehlt", titel: "Rechnungsregister ist leer", was: "U", zustaendig: "lnb", folgen: [], gesten: [{ name: "Rechnungen öffnen", ziel: "/?ort=%2Fln" }] }], nichtGelesen: [] } } }).eintraege[0];
     expect(e).toMatchObject({ was: "Rechnungsregister ist leer", folge: "Die App sieht nicht, was schon abgerechnet ist.", geste: "Rechnungsliste importieren", ziel: { view: "ln", unteransicht: "rechnung" } });
   });
-  it("les Aufgaben : une proposition ; Josan garde chaque Baustelle", () => {
+  it("les Aufgaben : une proposition ; Wily garde chaque Baustelle", () => {
     const t = autoTodos({ rechnungOffen: rechnungFehltFuerTodo(quelle(LEER)) }).filter((x) => String(x.vorschlagKey).startsWith("auto:re:"));
     expect(t.map((x) => x.titel)).toEqual(["Rechnungsregister ist leer"]);
     expect(W.kaestenVon(quelle(LEER)).map((x) => x.baustelle)).toEqual(quelle({ rows: [{ nr: "1" }] }).map((x) => x.baustelle)); expect(W.kaestenVon(null)).toBe(null);

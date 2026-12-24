@@ -5,7 +5,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 
-const NAV = [["FAHRGEMEINSCHAFT", [["fahrgemeinschaft", "Fahrgemeinschaften", null]]], ["KRAFTSTOFF", [["fuel", "Kraftstoff", null]]], ["ASSISTENZ", [["lage", "Lage", null], ["assistent", "Josan-Assistent", null]]], ["PLANUNG", [["projektierung", "Projektierung", null]]], ["MATERIAL", [["material", "Material", null], ["matverfolgung", "Material-QR", null]]]];
+const NAV = [["FAHRGEMEINSCHAFT", [["fahrgemeinschaft", "Fahrgemeinschaften", null]]], ["KRAFTSTOFF", [["fuel", "Kraftstoff", null]]], ["ASSISTENZ", [["lage", "Lage", null], ["assistent", "Wily", null]]], ["PLANUNG", [["projektierung", "Projektierung", null]]], ["MATERIAL", [["material", "Material", null], ["matverfolgung", "Material-QR", null]]]];
 const BEREICHE = [{ id: "vorschlag", icon: "auto", titel: "Vorschläge", unter: "u1", segs: ["v"] }, { id: "bestaetigt", icon: "check", titel: "Bestätigt", unter: "u2", segs: ["b"] }];
 
 async function lade(karte) {

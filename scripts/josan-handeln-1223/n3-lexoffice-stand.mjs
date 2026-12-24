@@ -1,0 +1,16 @@
+// N3 (A4, 24.12.2026) — « Welche Belege sind noch nicht in Lexoffice? » dans l'app montée, contre la base du banc (rien ne part vers Lexoffice : seule notre table de suivi est lue).
+//   BANK_TMP=<d> node scripts/josan-handeln-1223/n3-lexoffice-stand.mjs --karte <CLES.tsv> --bilder <dossier>
+process.env.TZ = "Europe/Berlin"; const arg = (n) => process.argv[process.argv.indexOf("--" + n) + 1]; const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs");
+const bank = await bankStarten({ karte: arg("karte"), an: ["josan:zwilling_eins_1223"], ohne: [], weltFertig: async (db) => {
+  const roh = (await db.query("select value from public.app_state where key='state:fuelreq'")).rows[0].value, w = typeof roh === "string" ? JSON.parse(roh) : roh; const mit = w.anfragen.filter((a) => a.status !== "eingereicht").slice(0, 2);
+  for (const a of mit) { let t = w.transaktionen.find((x) => x.anfrageId === a.id); if (!t) { t = { id: `n3-t-${a.id}`, anfrageId: a.id, betrag: 1, gesendetAm: a.createdAt }; w.transaktionen.push(t); } let b = w.belege.find((x) => x.transaktionId === t.id); if (!b) { b = { id: `n3-k-${a.id}`, transaktionId: t.id, createdAt: a.createdAt }; w.belege.push(b); } Object.assign(b, { status: "geprueft", belegBetrag: 1 }); }
+  await db.query("update public.app_state set value = $1 where key='state:fuelreq'", [typeof roh === "string" ? JSON.stringify(w) : w]); try { await db.query("select public.kv_spiegel_angleichen('state:fuelreq', true)"); } catch { /* sans miroir */ }
+  const id = w.belege.find((b) => b.transaktionId === w.transaktionen.find((t) => t.anfrageId === mit[0].id).id).id; await db.query("delete from public.kraftstoff_lexoffice_belege"); await db.query("insert into public.kraftstoff_lexoffice_belege (beleg_id, voucher_nummer, status, beleg_datum, gesendet_am, lexoffice_voucher_id) values ($1, 'TB-0123456789', 'gesendet', current_date, now(), '00000000-0000-4000-8000-000000000001')", [id]);
+} });
+console.log("BASE", JSON.stringify((await bank.db.query("select beleg_id, status from public.kraftstoff_lexoffice_belege")).rows));
+for (const [drole, breite, dunkel] of [["kraftstoff", 1440, false], ["kraftstoff", 390, true], ["einsatzleiter", 1440, false]]) {
+  const s = await bank.sitzung({ drole, breite, dunkel, planspiel: false, skala: 2 }), p = s.page; await s.ruhig(20000); if (dunkel) await p.evaluate(() => { document.documentElement.dataset.theme = "dark"; }); await s.geh("/assistent"); await s.ruhig(15000, 1500);
+  await p.locator("[data-anker='assistent.frage'] input, [data-anker='assistent.eingabe']").last().fill("Welche Belege sind noch nicht in Lexoffice?"); await p.locator("[data-anker='assistent.fragen']").last().click(); await p.waitForTimeout(2500); await s.ruhig(12000, 1500);
+  console.log(drole, breite, "·", (await p.evaluate(() => [...document.querySelectorAll(".ja-antwort")].pop()?.innerText.replace(/\s+/g, " ") || "")).slice(0, 600)); await p.evaluate(() => [...document.querySelectorAll(".ja-antwort")].pop()?.scrollIntoView({ block: "center" })); await p.waitForTimeout(400); await p.screenshot({ path: `${arg("bilder")}/lex-${drole}-${breite}-${dunkel ? "dunkel" : "hell"}.png` }); await s.zu();
+}
+await bank.zu(); process.exit(0);

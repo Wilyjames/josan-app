@@ -92,7 +92,7 @@ function useLauf(rechnen, machen) {
   useEffect(() => { let weg = false; Promise.resolve().then(() => rechnen(machen, () => weg)).then((r) => { if (!weg && r) setE({ r }); }, (f) => { console.warn("[planung] satz", f); if (!weg) setE({ fehler: true }); }); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- un ordre = un montage (clé posée par le panneau)
   return e;
 }
-const Laeuft = ({ e }) => <p className="ps-satz">{tt(e.fehler ? "Das ließ sich nicht berechnen." : "Josan prüft Fahrt, Bett und Fahrzeug …")}</p>;
+const Laeuft = ({ e }) => <p className="ps-satz">{tt(e.fehler ? "Das ließ sich nicht berechnen." : "Wily prüft Fahrt, Bett und Fahrzeug …")}</p>;
 
 function Ersatz({ befehl, week, ctxFuer, gewichte, rechnen, onUebernehmen, tagText }) {
   const [stellen] = useState(() => stellenVon(week, befehl.person.name, befehl.tage));

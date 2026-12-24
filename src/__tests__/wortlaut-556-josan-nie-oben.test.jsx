@@ -94,7 +94,7 @@ describe("die Bande am Ende ist eingeklappt, nichts gelöscht", () => {
   });
   it("Wortlaut 556 steht im Register der Inhaber-Worte", () => {
     const w = fs.readFileSync(path.join(SRC, "..", "docs/ANFORDERUNGEN-WORTLAUT.md"), "utf8");
-    expect(w).toContain("« Le Josan Denkt mit. C'est trop envahissant. Ça ne doit jamais être en début de page. Jamais. … ça rend l'architecture de l'application non conviviale… enlève ça sur toutes les fenêtres en haut de l'écran »");
+    expect(w).toContain("« Le Wily Denkt mit. C'est trop envahissant. Ça ne doit jamais être en début de page. Jamais. … ça rend l'architecture de l'application non conviviale… enlève ça sur toutes les fenêtres en haut de l'écran »");
     expect(w).toContain("[→ (556)");
   });
 });

@@ -12,6 +12,8 @@ const HABEN = "(?:haben|besitzen|führen) wir|gibt es(?: bei uns)?|sind im (?:fu
 /** S1 hat 457 freie Fragen gestellt ; diese achtzehn bekamen keine Antwort (24.12., zweiter Teil). */
 const nochFrei = ({ B: b, Z, ZEIT }, B = ganz(b)) => [
   // Fuhrpark
+  B(`(?:wie hoch ist|was ist|zeig(?: mir)?|wie ist)(?: der| den| unser)?(?: durchschnittliche)? (?:sprit|diesel|benzin|kraftstoff)?verbrauch(?: (?:der|unserer|aller|von allen|je|pro|im) (?:${FZ}|fuhrpark|flotte)n?)?`, Z("fz-f15", "verbrauch"), FUHR),
+  B(`(?:wie hoch ist|was ist|zeig(?: mir)?|wie ist)(?: der| den)? (?:sprit|diesel|benzin|kraftstoff)?verbrauch (?:von|vom|bei|beim|des)(?: (?:dem|der|den))? (.+)`, Z("fz-f15", "verbrauch 〔$1〕"), FUHR),
   B(`(?:wann war|wann hatte|wann waren)(?: die| der| das)? (?:letzte[rns]?|vorige[rns]?) (?:inspektion|wartung|service|durchsicht|reparatur|werkstattbesuch|werkstatttermin)(?: (?:von|vom|für|beim|bei|an))?(?: (?:dem|der|den|unserem|auto|wagen))* (.+)`, Z("fz-f10", "zuletzt 〔$1〕"), FUHR),
   B(`(?:welche[rs]? ${FZ} (?:ist|sind)|welche ${FZ} haben wir|haben wir|gibt es)(?: ${FZ})?(?: noch| gerade)*(?: gemietet(?:e|es|en)?(?: ${FZ})?| geliehen| gemietete ${FZ}| ein(?:en)? mietwagen| mietwagen| ein(?:en)? leihwagen| leihwagen)`, Z("koo-f7", "mietwagen"), FUHR),
   B(`(?:bis )?wann (?:muss|müssen|geht|gehen|soll)(?: der| die| das| unser)? (?:mietwagen|leihwagen|mietauto|gemietete[rn]? (?:auto|wagen|bus|autos))(?: wieder)? (?:zurück|abgegeben werden|weg)(?:gebracht werden| gegeben werden|gegeben werden)?`, Z("koo-f7", "mietwagen"), FUHR),

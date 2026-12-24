@@ -22,7 +22,7 @@ const hostBloc = () => {
 };
 
 describe("SOURCE · l'hôte donne la porte à l'assistant", () => {
-  it("planSchreiben est dans les portes de l'écran Josan-Assistent, bâtie par planSchreibenTuer", () => {
+  it("planSchreiben est dans les portes de l'écran Wily, bâtie par planSchreibenTuer", () => {
     expect(hostBloc()).toMatch(/planSchreiben:planSchreibenTuer\(/);
     expect(APP).toMatch(/import \{ planSchreibenTuer \} from "\.\.\/lib\/assistent\/planTuer\.js"/);
   });
@@ -69,7 +69,7 @@ describe("SOURCE · aucune écriture du plan hors de la porte", () => {
     expect(TUER.match(/Object\.assign\(/g)).toHaveLength(1);
   });
 
-  it("la trace est le code du plan à la main, signé Josan, avec celui qui a dit oui", () => {
+  it("la trace est le code du plan à la main, signé Wily, avec celui qui a dit oui", () => {
     expect(TUER).toMatch(/aktion: "schicht_zugewiesen"/);
     expect(TUER).toMatch(/akteur: PLAN_AKTEUR/);
     expect(TUER).toMatch(/freigegebenVon: von/);

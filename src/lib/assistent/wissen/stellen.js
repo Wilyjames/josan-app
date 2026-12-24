@@ -27,7 +27,7 @@ export const ALLE_DOMAENEN = Object.freeze([...ZWILLING, ...BETRIEB, ...RESSOURC
 export const KETTE_DOMAENEN = Object.freeze([...KETTE]);
 export const aktiveDomaenen = () => v2DomaeneDazu(ketteWissenAn() ? [...KETTE_DOMAENEN, ...ALLE_DOMAENEN] : ALLE_DOMAENEN, v2AssistentAn);   // V2-RACCORD LOT 5 (15.3) : AUS → même liste
 
-const HILFE = /\b(was kannst du|was weisst du|hilfe|help|aide|que sais tu|yardim|pomoc|ajutor)\b/;
+const HILFE = /^(?:hallo|hi|hey|guten (?:morgen|tag|abend)|servus|moin)$|\b(wer bist du|wie heisst du|wie ist dein name|was kannst du|was weisst du|hilfe|help|aide|que sais tu|yardim|pomoc|ajutor)\b/;
 
 /** Le droit : la vue du domaine est-elle dans le menu vivant du profil ? */
 export function darfDomain(domain, kontext) {
@@ -91,7 +91,7 @@ export function wissenStellen(text, kontext = null, welt = null) {
   if (HILFE.test(n.normalize("NFD").replace(/[̀-ͯ]/g, ""))) {
     return { ...kopf, frage: "wissen:hilfe", parameter: {},
       antwort: { art: "wissen", domain: "hilfe", gemessen: true,
-        kopf: `Ich lese für dich ${erlaubt.length} Bereiche der App. Frag mich zum Beispiel:`,
+        kopf: `Ich bin Wily. Ich lese für dich ${erlaubt.length} Bereiche der App. Frag mich zum Beispiel:`,
         zeilen: [...erlaubt.slice(0, 40).map((d) => ({ text: `${d.titel}: „${d.beispiel}“` })),
           ...(erlaubt.length > 40 ? [{ text: `… und ${erlaubt.length - 40} weitere Bereiche: frag einfach in deinen Worten.` }] : [])] } };
   }

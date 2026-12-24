@@ -16,6 +16,7 @@ import { QUELLEN as dokumente } from "./dokumente.js";
 import { QUELLEN as system } from "./system.js";
 import { QUELLEN as mitarbeiter } from "./mitarbeiter.js";
 import { QUELLEN as rest } from "./rest.js";
+import { QUELLEN as smart } from "./smart.js";
 
-export const GRUPPEN = Object.freeze({ grund, ln, lohn, material, fuhrpark, kraftstoff, unterkunft, fahrt, wirtschaft, projekte, qualitaet, koordination, kommunikation, dokumente, system, mitarbeiter, rest });
+export const GRUPPEN = Object.freeze({ grund, ln, lohn, material, fuhrpark, kraftstoff, unterkunft, fahrt, wirtschaft, projekte, qualitaet, koordination, kommunikation, dokumente, system, mitarbeiter, rest, smart });
 export const FRAGEN_QUELLEN = Object.freeze(Object.assign({}, ...Object.values(GRUPPEN)));

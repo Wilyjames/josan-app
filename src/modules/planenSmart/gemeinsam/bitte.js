@@ -13,8 +13,8 @@ export const BITTE = Object.freeze({
   ist: { kurz: "ist", titel: "Ist-Zeiten anfordern", text: "Bitte trage deine Arbeitszeiten ein:" },
   bestaetigung: { kurz: "bst", titel: "An Bestätigung erinnern", text: "Bitte bestätige diese Schichten:", ohne: "Bitte bestätige deine offenen Schichten im Plan." },
   beleg: { kurz: "tank", titel: "Belege anfordern", text: "Bitte schick den fehlenden Tankbeleg.", typ: "tankbeleg_anfordern" },
-  nachweis: { kurz: "nw", titel: "Nachweis anfordern", typ: "dokument_anfordern", kopf: "Josan fragt jede Person einzeln, nur nach ihren eigenen Nachweisen. Frist" },
-  einspringen: { kurz: "ein", titel: "Fragen, wer einspringen kann", typ: "verfuegbarkeit_abfragen", kopf: "Josan fragt nur, ob jemand kann. Eingeteilt wird dadurch niemand. Antwort bis" },
+  nachweis: { kurz: "nw", titel: "Nachweis anfordern", typ: "dokument_anfordern", kopf: "Wily fragt jede Person einzeln, nur nach ihren eigenen Nachweisen. Frist" },
+  einspringen: { kurz: "ein", titel: "Fragen, wer einspringen kann", typ: "verfuegbarkeit_abfragen", kopf: "Wily fragt nur, ob jemand kann. Eingeteilt wird dadurch niemand. Antwort bis" },
 });
 export const datumDe = (iso) => { const [y, m, d] = String(iso || "").slice(0, 10).split("-"); return d ? `${d}.${m}.${y}` : ""; };
 const rein = (s) => String(s == null ? "" : s).trim();

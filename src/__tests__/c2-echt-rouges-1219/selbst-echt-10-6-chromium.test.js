@@ -97,7 +97,7 @@ describe("§10.6 — Selbstständigkeit, echte_daten « an » : les dossiers du 
   it("valeurs réelles à l'écran, aucune de la Kopie, 0 [data-v2-kopie] ; Lohn exclu sans chiffre ; aucun montant", async () => {
     const b = await zeigen("echt");
     expect(echtPruefen(b, { zeigt: ECHT, nie: KOPIE })).toEqual([]);
-    expect(b.text).toContain("Josan liest Lohn nicht, zählt nichts, schickt nichts.");
+    expect(b.text).toContain("Wily liest Lohn nicht, zählt nichts, schickt nichts.");
     expect(b.text).not.toMatch(/€/);
   }, 60000);
 });

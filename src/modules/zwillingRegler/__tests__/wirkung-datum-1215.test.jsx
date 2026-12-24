@@ -87,13 +87,14 @@ describe("② AN : jointure par lundi", () => {
     expect(w.wirkt.map((x) => x.nr)).toEqual([3]);
     expect(w.wirkt.some((x) => x.nr === 5)).toBe(false);
   });
-  it("un lien réel est rendu avec son nombre de semaines communes ; sous 4 : « zu wenig Verlauf »", async () => {
+  it("un lien réel est rendu avec son nombre de semaines communes ; une seule semaine commune : « zu wenig Verlauf » (24.12. : plus de minimum de 4)", async () => {
     const { K, W } = await lade({ [SCHALTER]: "an" });
     const w = W.wirkungGemessen(K.anteileAusHistorie(MEHR), 3, HEBEL);
     expect(w.wirkt).toEqual([{ nr: 3 }, { nr: 4, r: 1, n: 4 }]);
     expect(w.zuWenig).toEqual([{ nr: 6, n: 1 }]);
     const kurz = W.wirkungGemessen(K.anteileAusHistorie(REVUE.filter((z) => z.montag >= S[3])), 3, HEBEL);
-    expect(kurz).toMatchObject({ gemessen: false, grund: "zu_wenig_verlauf", n: 2, nArt: "eigene" });
+    expect(kurz).toEqual({ datiert: true, gemessen: true, wirkt: [{ nr: 3 }], zuWenig: [], n: 2 });   // deux semaines : mesuré, aucun maillon ne suit
+    expect(W.wirkungGemessen(K.anteileAusHistorie(REVUE.filter((z) => z.montag >= S[4])), 3, HEBEL)).toMatchObject({ gemessen: false, grund: "zu_wenig_verlauf", n: 1, nArt: "eigene" });
     const getrennt = W.wirkungGemessen(K.anteileAusHistorie([...S.map((m) => zeile(m, 1, 100)), ...[70, 80, 70, 80].map((v, i) => zeile(S[i], 3, v)), ...[40, 50].map((v, i) => zeile(S[i + 3], 5, v))]), 3, HEBEL);
     expect(getrennt).toMatchObject({ gemessen: false, grund: "zu_wenig_verlauf", n: 1, nArt: "gemeinsam" });   // S4 seule en commun
   });
@@ -131,8 +132,11 @@ describe("④ AN : les mots", () => {
     expect(revue).toContain("kein Glied danach läuft messbar mit");
     expect(revue).not.toContain("Nachgewiesen");
     const kurz = r(h(WA.WirktAuf, { w: W.wirkungGemessen(K.anteileAusHistorie(REVUE.filter((z) => z.montag >= S[3])), 3, HEBEL) }));
-    expect(kurz).toContain("angenommen, nicht gemessen");
-    expect(kurz).toContain("zu wenig Verlauf (2 Wochen Verlauf, nötig: 4 gemeinsame Wochen)");
+    expect(kurz).toContain("Hängt zusammen mit (gemessen): kein Glied danach läuft messbar mit");
+    const eine = r(h(WA.WirktAuf, { w: W.wirkungGemessen(K.anteileAusHistorie(REVUE.filter((z) => z.montag >= S[4])), 3, HEBEL) }));
+    expect(eine).toContain("angenommen, nicht gemessen");
+    expect(eine).toContain("zu wenig Verlauf (1 Woche Verlauf · ein Zusammenhang zeigt sich erst ab der zweiten Woche)");
+    expect(eine).not.toMatch(/nötig|wirkt auf/i);
     expect(kurz).not.toMatch(/wirkt auf/i);
     for (const x of [html, revue, kurz]) expect(x).not.toMatch(/undefined|NaN|<select|type="date"/);
   });

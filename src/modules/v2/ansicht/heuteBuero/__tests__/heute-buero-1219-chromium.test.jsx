@@ -48,7 +48,7 @@ async function messen(inhalt, breite) {
   return m;
 }
 
-describe("Chromium 390 et 1280 : la ligne de Josan tient dans l'écran", () => {
+describe("Chromium 390 et 1280 : la ligne de Wily tient dans l'écran", () => {
   for (const breite of [390, 1280]) for (const p of HEUTE_BUERO_PROFILE) it(`${p} · ${breite}`, async () => {
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JETZT);
     _readFromFuerBank({}); appStandMelden(STAND(), { an: () => true });
@@ -57,7 +57,7 @@ describe("Chromium 390 et 1280 : la ligne de Josan tient dans l'écran", () => {
     _readFromFuerBank(AN); appStandMelden(STAND(), { an: () => true });
     const an = await messen(html(p), breite);
     expect(an.da).toBe(true);
-    expect(an.text.replace(/\s+/g, " ").trim()).toBe(`Josan: ${ERWARTET_SCHICHTEN} Schichten heute offen · ${ERWARTET_ANTRAEGE} Anträge warten`);
+    expect(an.text.replace(/\s+/g, " ").trim()).toBe(`Wily: ${ERWARTET_SCHICHTEN} Schichten heute offen · ${ERWARTET_ANTRAEGE} Anträge warten`);
     expect(an.hoch).toBeGreaterThan(0); expect(an.breitP).toBeGreaterThan(0);
     expect(an.links).toBeGreaterThanOrEqual(0); expect(an.rechts).toBeLessThanOrEqual(an.sicht);
     expect(an.geschnitten).toBe(false);

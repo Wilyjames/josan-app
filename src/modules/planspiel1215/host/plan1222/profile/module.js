@@ -81,7 +81,7 @@ export const MODULE = f([
   m("notifications", "kommunikation", "Benachrichtigungen", [], "lage", "Meldet jedes Ereignis einmal je Profil und löscht die Meldung, wenn es erledigt ist."),
   m("chat", "kommunikation", "Chat", [], "msgs", "Hält eine Nachricht an ihrer Schicht."),
   m("smart", "kommunikation", "Smart", ["teamleiter"], "lage", "Behält Entscheidungen und zeigt sie, wenn dieselbe Lage wiederkommt."),
-  m("assistent", "kommunikation", "Josan", ["teamleiter"], "assistent", "Antwortet mit den Daten der App und handelt erst nach deinem Ja."),
+  m("assistent", "kommunikation", "Wily", ["teamleiter"], "assistent", "Antwortet mit den Daten der App und handelt erst nach deinem Ja."),
   m("erfahrung", "kommunikation", "Erfahrung", ["qm"], "qmcockpit", "Bewahrt Lehren und bringt sie wieder."),
   m("verlauf", "kommunikation", "Verlauf", ["chefin"], "verlauf", "Ist das Gedächtnis: nachsehen und belegen."),
 

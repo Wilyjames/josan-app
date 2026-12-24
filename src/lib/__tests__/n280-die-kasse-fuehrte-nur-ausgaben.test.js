@@ -175,7 +175,7 @@ describe("n280 · KETTE — l'euro de l'ecran et l'euro du fichier sont le MEME 
       ...manuelleRechnungenZuBuchungen(F.rechnungen, registerNummern([])),
       ...kostenZuBuchungen(F.ausgaben),
     ];
-    const csv = datevBuchungenCsv(saetze, { bezeichnung: "Josan 2026-08" });
+    const csv = datevBuchungenCsv(saetze, { bezeichnung: "Wily 2026-08" });
     const zeilen = csv.split("\r\n").slice(2).filter(Boolean);
     expect(zeilen).toHaveLength(2);                       // la depense ET la recette
     const recette = zeilen.find((l) => l.includes("P-N280-M"));

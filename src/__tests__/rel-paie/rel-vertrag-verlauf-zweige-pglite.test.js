@@ -4,7 +4,7 @@ import { setzen, lesen, aendern } from "../w4/_ma-schreiben.js";
 import { r32Base, ok, abgewiesen } from "../w4/_r32.js";
 const OHNE = globalThis.process?.env?.LOHNBUERO_OHNE === "1";
 const MIGRATION = "20261107155000_lohn_buero_vertrag_verlauf_recht.sql";
-const SD = () => ({ firma: "Josan", schreibrechte: {}, austritte: {}, mitarbeiter: [
+const SD = () => ({ firma: "Wily", schreibrechte: {}, austritte: {}, mitarbeiter: [
   { id: "cora-c", name: "Cora C", email: "c@test", tel: "3", vertrag: "werkstudent_80", einsatzbereich: "buero" } ] });
 const BUERO = (s) => ({ ...s, mitarbeiter: s.mitarbeiter.map((m) => ({ ...m, vertragVerlauf: [{ bis: "2026-10-31", vertrag: "minijob" }] })) });
 const NEU = (s) => ({ ...s, mitarbeiter: [...s.mitarbeiter, { id: "dora-d", name: "Dora D", email: "d@test", tel: "4", vertragVerlauf: [{ bis: "2026-10-31", vertrag: "minijob" }] }] });

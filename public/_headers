@@ -104,6 +104,10 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+# 24.12.2026 : la reconnaissance vocale sur l'appareil ; chaque nom porte son empreinte.
+/stimme/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # 23.12.2026 · LE PLANSPIEL EN DIRECT VIT DANS UN CADRE DE L'APP (src/modules/planspielFassung/host). Ses deux pages seulement, direkt.html et
 #  stadt.html, se laissent encadrer, et par NOUS seulement : frame-ancestors 'self' (tout le reste garde 'none' et DENY). « ! » retire
 #  l'en-tête du bloc /* (sinon Cloudflare joint les deux et la plus sévère gagne). La page n'appelle aucun serveur : connect-src 'self'.
