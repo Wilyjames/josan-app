@@ -2,6 +2,23 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 01:59 · Le bas des pages : cinq blocs sur la même chose. UN seul, fermé
+
+Vu dans la vraie app (projekte, 1440 et 360) ; pareil sur ln, durchfuehrung, unterkunft, fahrgemeinschaft, monat, fzliste, qmcockpit. Sous le contenu se suivent :
+1. la ligne du Zwilling (« Keine geplante Funktion außerhalb des LV … ») ;
+2. le bouton « Im Digitalen Zwilling zeigen » ;
+3. la grande carte `zwilling.modul-band` (187 px) : « Punkte warten 5 », trois boutons ;
+4. la ligne de Josan `josan-band-ende` (« Geleistete Stunden haben keine Position … +4 ») ;
+5. la carte neuve `seite.ganz-unten` (« Lage der Projekte … »).
+Les 1, 3, 4 et 5 parlent des mêmes cinq points.
+
+**À faire, une fois pour toutes les pages (CSS-BUERO ou A1)** : un seul bloc tout en bas, une ligne fermée : le nombre, la chose la plus urgente, une flèche. Ouvert, il montre dans l'ordre : ce qui attend (chaque point une fois), ce qui va bien, « Was wäre wenn? », « Im Digitalen Zwilling zeigen ». Rien ne se perd, rien ne se répète.
+**La phrase de concept part** : « LV-Hülle bis zum Ende der Baustelle vorhergesagt; Nachtrag rechtzeitig; Funktion außerhalb des LV schon beim Planen. » ne dit rien à personne. À la place, le fait du jour ; sans fait, pas de phrase. Même chose dans les autres modules : cherchez les phrases fixes de `zwilling.modul-band`.
+
+**Anciens lots, mes deux derniers jugés** : c2/plan-profile-defauts-1222 est en production (contenu présent, lignes améliorées depuis) ; c2/vitesse-serveur-p1-1222 est remplacé par 20261222120000 et la clé perf:autopilot_heute_1221. Il n'en reste donc aucun sans décision chez moi.
+
+**Réunion d'essai de c0149f8d123 sur ffbd151726d** : deux conflits seulement, les listes générées (fichenIndex, schalterManifest). Je la prends dès ton sha vert.
+
 ## 01:56 · « 298 offene Entscheidungen » : 234 sont une seule et même chose. À prendre avant les listes longues
 
 Compté dans la vraie app (gfcockpit, chefin) et dans zwilling_fakten :
