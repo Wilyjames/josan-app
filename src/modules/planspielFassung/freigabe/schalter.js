@@ -3,7 +3,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { projektierungMenue, projektierungNav } from "../../projektierung/schalter.js";
 import { RECHTE_1223 } from "../regeln/tiefe.js";
-export const FREIGABE_ANSICHT = "planspiel_freigabe", FREIGABE_TITEL = "Leitwerk: Wer darf was?";
+export const FREIGABE_ANSICHT = "planspiel_freigabe", FREIGABE_TITEL = "Digitaler Zwilling: Wer darf was?";
 export function freigabeAn(drole) { try { return drole === "master" && schalterAn(RECHTE_1223) === true; } catch { return false; } }
 /** Das Menü eines Profils, mit der Ansicht für den Administrator ; sonst das EMPFANGENE Feld. */
 export const freigabeMenue = (menu, drole) => (Array.isArray(menu) && !menu.includes(FREIGABE_ANSICHT) && freigabeAn(drole) ? [...menu, FREIGABE_ANSICHT] : menu);

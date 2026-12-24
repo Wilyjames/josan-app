@@ -30,6 +30,8 @@ export const tiefRecht = () => recht("planspiel.tief", ["master"]);
 export const tiefDarf = (gestern) => (planspielRechteAn() ? tiefRecht() : gestern);
 /** Lire toute la page du Planspiel : le bureau entier ; ce que la base ne donne pas reste « nicht gelesen ». */
 export const lesenDarf = (gestern) => (planspielRechteAn() ? recht("planspiel.lesen", BUERO) : gestern);
+/** Fristen, Vertretung, Zuständigkeiten : le même droit que le serveur lit (darf_regeln). */
+export const einstellenDarf = (gestern) => (planspielRechteAn() ? recht("planspiel.einstellen", SIMULIEREN) : gestern);
 /** Reprendre ou garder un Szenario. */
 export const simulierenDarf = (gestern) => (planspielRechteAn() ? recht("planspiel.lesen", SIMULIEREN) && recht("planspiel.simulieren", SIMULIEREN) : gestern);
 /** Le texte d'un refus ou d'une lecture seule : hier, ou la phrase commune. */

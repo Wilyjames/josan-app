@@ -8,14 +8,14 @@
 //  keine Nummer, kein Emoji. Das geöffnete Modul ist die goldene Karte.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder, enteteVueAn, enteteAlleAn, ENTETE_ALLE_VIEWS } from "./enteteModell.js"; import { ressourcenStil } from "../../lib/ressourcenCss1222.jsx"; function ZentraleBandModell(p) { return ZentraleBand({ ...p, mb: useModulBand(p.view) }); }   // n°1055 · ui:entete_modell_1123 : sous AN (3 vues), seul ce composant s'abonne ; AUS : aucun hook, la bande d'aujourd'hui
+import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder, enteteVueAn, enteteAlleAn, ENTETE_ALLE_VIEWS } from "./enteteModell.js"; import { ressourcenStil } from "../../lib/ressourcenCss1222.jsx"; function ZentraleBandModell(p) { return ZentraleBand({ ...p, mb: useModulBand(p.view) }); } import { zwillingModulAn, ZWILLING_MODUL, useTeil, modulGlieder } from "../../lib/zwillingModul1224.js"; import { durch } from "../../lib/appRuht.js"; const ZWILLING_VUEN = ZWILLING_MODUL.glieder.map((g) => g.view); function ZentraleBandZwilling(p) { return ZentraleBand({ ...p, mb: null, teil: useTeil() }); }   // nav:zwilling_modul_1224 : la ligne aux trois onglets (AUS : rien) ; n°1055 · ui:entete_modell_1123 : sous AN (3 vues), seul ce composant s'abonne ; AUS : aucun hook, la bande d'aujourd'hui
 import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css"; import { ueberlauf } from "./ueberlauf.js"; import { bereichZahl } from "./modulBereiche.js"; const bandGlieder = (mb) => modulBandGlieder(mb).map((g) => { const zahl = mb.zahlen ? bereichZahl(mb.bereiche, g.view, mb.zahlen, null, mb.da || (() => true)) : 0; return zahl > 0 ? { ...g, zahl } : g; });   // M9 C-3 (03.12) : `zahlen` optionnel du Ressort → pastille ; absent → les Glieder d'hier, à l'octet
 import { hfTexteMelden } from "./hfTexte1214.js";   // hotfix 14.12 : « Std. », « Zwilling-Steuerung », pied du menu
 
 // REFONTE 11.2026 (canvas v32, Szene.dc.html) : le sigle du Ressort dans la pastille de gauche,
 // peint par la feuille (refonte/szene.js, attribut data-kurz) : aucun texte ajoute au DOM.
 // Sans sigle (Mein Konto), l icone au trait reste.
-const KURZ = Object.freeze({ kraftstoff: "KS", fuhrpark: "FP", unterkunft: "UK", fahrgemeinschaft: "FG", planung: "DI", protokoll: "PA", material: "MA", lohn: "LG", statistik: "CO", koordination: "KO", kommunikation: "KM", qualitaet: "QM", projekt: "PJ", assistenz: "AS", leistungsnachweise: "LN", system: "VS", personal: "PE" });
+const KURZ = Object.freeze({ kraftstoff: "KS", fuhrpark: "FP", unterkunft: "UK", fahrgemeinschaft: "FG", planung: "DI", protokoll: "PA", material: "MA", lohn: "LG", statistik: "CO", koordination: "KO", kommunikation: "KM", qualitaet: "QM", projekt: "PJ", assistenz: "AS", leistungsnachweise: "LN", system: "VS", personal: "PE", zwilling: "DZ" });
 
 /** Ein Abschnitt von « Mein Konto » : der Abschnitt, dessen Titel so heißt. */
 function zumAbschnitt(knopf, titel) {
@@ -62,10 +62,11 @@ const zeigeAktiv = (el) => {
 // débordement est posé sur la bande (data-ueberlauf = start | mitte | ende), le fondu se met du côté qui déborde
 // (zentraleBand.css). Rien n'est posé quand tout tient (gemeinsam/ueberlauf.js).
 
-export default function ZentraleBand({ view, nav, go, konto = null, mb = undefined }) { hfTexteMelden(konto ? undefined : view);   // hotfix 14.12 : clé hotfix:texte_1214 (AUS : rien)
+export default function ZentraleBand({ view, nav, go, konto = null, mb = undefined, teil = null }) { hfTexteMelden(konto ? undefined : view);   // hotfix 14.12 : clé hotfix:texte_1214 (AUS : rien)
   if (mb === undefined && !konto && enteteVueAn(view)) return <ZentraleBandModell view={view} nav={nav} go={go} />;
+  if (mb === undefined && !konto && ZWILLING_VUEN.includes(view) && zwillingModulAn()) return <ZentraleBandZwilling view={view} nav={nav} go={go} />;
   // 04.11.2026 : « Mein Konto » trägt seine Zentrale — die Karten sind seine Abschnitte.
-  const z0 = konto ? kontoBand(konto) : (zentraleBand(view, nav) || (mb && mb.zentrale) || null); const z = z0 && mb ? { ...z0, glieder: [...bandGlieder(mb), ...(z0.glieder || []).filter((g) => g.view !== view)] } : z0;   // n°1055 : sous AN, les Bereiche annoncés par l'écran deviennent les pastilles (modèle Personal)
+  const z0 = konto ? kontoBand(konto) : (zentraleBand(view, nav) || (mb && mb.zentrale) || null); const z = z0 && teil ? { ...z0, glieder: modulGlieder(z0.glieder, teil, go, durch) } : z0 && mb ? { ...z0, glieder: [...bandGlieder(mb), ...(z0.glieder || []).filter((g) => g.view !== view)] } : z0;   // n°1055 : sous AN, les Bereiche annoncés par l'écran deviennent les pastilles (modèle Personal)
   if (!z) return null;
   return (
     <section className="zentrale no-print" ref={ueberlauf} data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)} data-kompakt={!mb && EIGENER_KOPF.includes(view) && !(ENTETE_ALLE_VIEWS.includes(view) && enteteAlleAn()) ? "ja" : undefined} data-einzeln={!mb && z.glieder.length === 1 && tt(z.glieder[0].label) === tt(z.titel) ? "" : undefined}>
@@ -79,8 +80,8 @@ export default function ZentraleBand({ view, nav, go, konto = null, mb = undefin
       </div>
       <nav className="zentrale-glieder" ref={ueberlauf} aria-label={tt("Module des Ressorts")}>
         {z.glieder.map((g) => (
-          <button key={g.view} type="button" className={"zentrale-glied" + (g.an ? " an" : "")} aria-current={g.an ? "page" : undefined} ref={g.an ? zeigeAktiv : undefined} title={g.unter ? tt(g.unter) : undefined}
-            data-anker={`zentrale.${z.id}.${g.view}`} onClick={(ev) => { if (konto) { zumAbschnitt(ev.currentTarget, g.titel); return; } if (g.waehle) { g.waehle(); return; } if (!g.an && typeof go === "function") go(g.view); }}>
+          <button key={g.schluessel || g.view} type="button" className={"zentrale-glied" + (g.an ? " an" : "")} aria-current={g.an ? "page" : undefined} ref={g.an ? zeigeAktiv : undefined} title={g.unter ? tt(g.unter) : undefined}
+            data-anker={`zentrale.${z.id}.${g.schluessel || g.view}`} onClick={(ev) => { if (konto) { zumAbschnitt(ev.currentTarget, g.titel); return; } if (g.waehle) { g.waehle(); return; } if (!g.an && typeof go === "function") go(g.view); }}>
             <span className="zentrale-glied-ic" aria-hidden="true">{g.ikone || (g.linie ? <LinienIcon name={g.linie} size={18} /> : null)}</span>
             <span className="zentrale-glied-text">
               <b className="zentrale-glied-t">{tt(g.label)}</b>

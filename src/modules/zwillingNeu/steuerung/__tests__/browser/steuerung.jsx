@@ -1,4 +1,4 @@
-// Scène de « Zwilling-Steuerung » : DONNÉES INVENTÉES, un serveur en mémoire, aucun réseau. ?v=nicht|fehler|lesen|leser  ?dark=1
+// Scène de « Zwilling-Steuerung » : DONNÉES INVENTÉES, un serveur en mémoire, aucun réseau. ?v=nicht|fehler|lesen|leser  ?dark=1  ?profil=fuhrpark
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../../styles.js";
 import { setDemo } from "../../../../../lib/storage.js";
@@ -11,6 +11,8 @@ const st = document.createElement("style"); st.textContent = css; document.head.
 const W = ROH(), D = { ablaeufe: "netz", planung: "plan", terrain: "terrain", leistung: "ln", ressourcen: "res", konformitaet: "verw", kommunikation: "komm" };
 if (v === "nicht") { W.woche = null; W.heute = null; W.verlauf = null; W.stopp = null; }
 if (v === "leser") W.darf = false;
+if (v === "teil") W.stopp.gestoppt = { geld: { seit: "2026-12-22T15:00:00Z", grund: "Prüfung" }, komm: { seit: "2026-12-23T07:30:00Z", grund: "Prüfung" } };
+if (v === "halt") W.stopp.gestoppt = Object.fromEntries(["verw", "plan", "terrain", "res", "komm", "netz", "geld", "ln", "projekte", "notation"].map((k) => [k, { seit: "2026-12-23T08:00:00Z", grund: "Alles angehalten" }]));
 window.GERUFEN = [];
 let sek = 0; const jetzt = () => new Date(Date.parse(JETZT) + 1000 * sek++).toISOString();
 const spur = (ziel, vorher, nachher, grund) => W.verlauf && W.verlauf.unshift({ am: jetzt(), ziel, vorher, nachher, grund, von_profil: "chefin" });
@@ -26,5 +28,5 @@ const lesen = async () => (v === "lesen" ? new Promise(() => {}) : v === "fehler
 createRoot(document.getElementById("root")).render(
   <>
     <header style={{ display: "flex", alignItems: "center", height: "3.5rem", padding: "0 1rem", background: "var(--flaeche)", borderBottom: "1px solid var(--linie)" }}><b>Zwilling-Steuerung</b></header>
-    <main style={{ padding: "1rem" }}><Host lesen={lesen} porten={porten} hoeren={() => () => {}} jetzt={() => JETZT} auftraege={{ kann: () => true, zurueck: async (a) => { window.GERUFEN.push(["auftrag", a.id]); const x = W.heute.liste.find((y) => y.id === a.id); x.status = "rueckgaengig"; return { lief: true }; } }} bisher={<p>Bisherige Seite</p>} /></main>
+    <main style={{ padding: "1rem" }}><Host lesen={lesen} porten={porten} hoeren={() => () => {}} jetzt={() => JETZT} auftraege={{ kann: () => true, zurueck: async (a) => { window.GERUFEN.push(["auftrag", a.id]); const x = W.heute.liste.find((y) => y.id === a.id); x.status = "rueckgaengig"; return { lief: true }; } }} meinsAuf={() => window.GERUFEN.push(["meins"])} profil={() => q.get("profil") || "chefin"} bisher={<p>Bisherige Seite</p>} /></main>
   </>);

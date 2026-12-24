@@ -13,14 +13,17 @@ import { uebernehmen, zurueck, alles, vonAllem } from "./tun.js";
 import { STOPP_BEREICHE } from "../../planspiel1215/host/pupitre/stopp.js";
 import { Zn, ZnKnopf } from "../kern/Karten.jsx";
 import Steuerung from "./Steuerung.jsx";
+import { verlaufAkteur } from "../../../lib/verlauf.js";
 
 export const NEU_MS = 60000;
 const RUECK = Object.freeze({ kein_recht: "Das darfst du nicht zurücknehmen.", vergeben: "Jemand nimmt das gerade zurück.", ohne_rueckweg: "Dieser Schritt lässt sich nicht zurücknehmen.", nicht_ausgefuehrt: "Das ist schon zurückgenommen." });
 const AUFTRAEGE = Object.freeze({ laden: () => import("../../../lib/vernetzung/lauf.js").then((m) => m.wirkungLaden()),   // les gestes ne sont enregistrés que là : sans eux, on ne sait pas encore
   kann: (a) => { const g = a && gesteVon(a.geste); return g ? !!g.rueckgaengig : null; }, zurueck: (a) => rueckgaengigMachen(a) });
+/** Le profil de cet onglet : la page montre ce qui est à lui (fuerWen.js). */
+const profilEcht = () => { try { const a = verlaufAkteur(); return (a && a.drole) || null; } catch { return null; } };
 const hoerenEcht = (f) => zwillingEchtzeit(f, { an: () => true });
 
-export default function Host({ lesen = steuerungLesen, porten = null, hoeren = hoerenEcht, auftraege = AUFTRAEGE, jetzt = () => new Date().toISOString(), meinsAuf = null, bisher = null }) {
+export default function Host({ lesen = steuerungLesen, porten = null, hoeren = hoerenEcht, auftraege = AUFTRAEGE, jetzt = () => new Date().toISOString(), meinsAuf = null, bisher = null, profil = profilEcht }) {
   const [P] = useState(() => porten || pultPorten()), [d, setD] = useState(null), [laeuft, setLaeuft] = useState(false), [meldung, setMeldung] = useState(null), [alt, setAlt] = useState(false);
   const lauf = useRef(0), besetzt = useRef(false);
   const frisch = useCallback(async () => {
@@ -43,7 +46,7 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
     await frisch(); besetzt.current = false; setLaeuft(false); setMeldung(r); return r.ok;
   };
   if (alt) return <><Zn className="zn zst"><ZnKnopf onClick={() => setAlt(false)}>{tt("Zurück zur Zwilling-Steuerung")}</ZnKnopf></Zn>{bisher}</>;
-  return <Steuerung d={d} jetzt={jetzt()} laeuft={laeuft} meldung={meldung} meinsAuf={meinsAuf} onNeu={frisch} onMehr={bisher ? () => setAlt(true) : null} kannZurueck={auftraege.kann}
+  return <Steuerung d={d} jetzt={jetzt()} profil={profil()} laeuft={laeuft} meldung={meldung} meinsAuf={meinsAuf} onNeu={frisch} onMehr={bisher ? () => setAlt(true) : null} kannZurueck={auftraege.kann}
     onUebernehmen={(p, grund) => geste(() => uebernehmen(p, { porten: P, frisch, grund }))} onAlles={(tun) => geste(() => alles(tun, { porten: P }))} onZurueck={(z) => geste(() => zurueck(z, { porten: P, frisch }))}
     onAuftragZurueck={(a) => geste(async () => { const r = await auftraege.zurueck(a); return r && r.lief ? { ok: true, text: "Zurückgenommen." } : { ok: false, text: RUECK[r && r.grund] || "Nicht zurückgenommen. Bitte noch einmal versuchen." }; })} />;
 }

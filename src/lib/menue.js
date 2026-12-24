@@ -381,7 +381,7 @@ export function mobbarAnsichten(nav, nutzung, opt) {
     : alle.slice();
   const aus = [];
   const nimm = (it) => { if (it && !aus.some((x) => x[0] === it[0])) aus.push(it); };
-  if (aktuell) nimm(alle.find((it) => it[0] === aktuell));
+  if (aktuell) nimm(alle.find((it) => it[0] === aktuell) || (quelle !== nav && Array.isArray(nav) ? nav.flatMap((g) => g[1] || []).find((it) => it[0] === aktuell) : null));   // nav:zwilling_modul_1224 : un écran qui n'est qu'un onglet se montre quand il est ouvert
   for (const it of sortiert) { if (aus.length >= anzahl) break; nimm(it); }
   return mitMitte(aus.slice(0, anzahl), alle, text(o.mitte), anzahl);   // nav:mitte_je_profil_1223 : sans `mitte`, la barre d'hier
 }

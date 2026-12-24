@@ -63,7 +63,7 @@ function Rahmen({ titel, art, onZu, children }) {
       <div className="psd-wurzel" data-nacht="">{children}</div>
     </dialog>, document.body);
 }
-const NurSatz = ({ satz, onZu }) => <Rahmen titel="Antwort aus dem Leitwerk" art="satz" onZu={onZu}><Blatt titel="Antwort aus dem Leitwerk" fuss={<Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>}><p role="status">{satz}</p></Blatt></Rahmen>;
+const NurSatz = ({ satz, onZu }) => <Rahmen titel="Antwort aus dem Digitalen Zwilling" art="satz" onZu={onZu}><Blatt titel="Antwort aus dem Digitalen Zwilling" fuss={<Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>}><p role="status">{satz}</p></Blatt></Rahmen>;
 
 export function AntwortBlatt({ wahl, porten, onEnde, onZu, onWeg = null }) {
   const [r, setR] = useState(null), [worte, setWorte] = useState(null), [an, setAn] = useState(null), [grund, setGrund] = useState(""), [laeuft, setLaeuft] = useState(null), [aus, setAus] = useState(null), [hinweis, setHinweis] = useState(""), [nr, setNr] = useState(0);
@@ -80,7 +80,7 @@ export function AntwortBlatt({ wahl, porten, onEnde, onZu, onWeg = null }) {
   const sperre = laeuft !== null ? "Wird gespeichert" : l.length ? "" : "Wähle zuerst eine Zeile aus";
   return (
     <Rahmen titel={TITEL[wahl.tun]} art={wahl.tun} onZu={zu}>
-        <Blatt titel={TITEL[wahl.tun]} unter="Aus dem Leitwerk" onZu={zu} fuss={<Gesten>{offen ? <><Knopf art="haupt" data-pfa-ja="" gesperrt={sperre} onClick={los}>{knopfText(wahl.tun, l.length)}</Knopf><Knopf gesperrt={laeuft !== null ? "Wird gespeichert" : ""} onClick={zu}>Abbrechen</Knopf></> : <>{aus && aus.rueck ? <Knopf data-pfa-rueck="" gesperrt={laeuft !== null ? "Wird zurückgenommen" : ""} onClick={rueck}>Rückgängig</Knopf> : null}<Knopf onClick={zu}>Schließen</Knopf></>}</Gesten>}>
+        <Blatt titel={TITEL[wahl.tun]} unter="Aus dem Digitalen Zwilling" onZu={zu} fuss={<Gesten>{offen ? <><Knopf art="haupt" data-pfa-ja="" gesperrt={sperre} onClick={los}>{knopfText(wahl.tun, l.length)}</Knopf><Knopf gesperrt={laeuft !== null ? "Wird gespeichert" : ""} onClick={zu}>Abbrechen</Knopf></> : <>{aus && aus.rueck ? <Knopf data-pfa-rueck="" gesperrt={laeuft !== null ? "Wird zurückgenommen" : ""} onClick={rueck}>Rückgängig</Knopf> : null}<Knopf onClick={zu}>Schließen</Knopf></>}</Gesten>}>
           {!r ? <Laden>Die Vorschläge werden gelesen …</Laden>
             : aus ? (aus.stand === "ganz" || aus.stand === "zurueck" ? <p role="status">{aus.satz}</p> : <Fehler titel={aus.satz} />)
               : !r.gelesen ? <Fehler titel={`Die Vorschläge sind nicht gelesen. ${WARUM[r.code] || ""}`.trim()}><Gesten><Knopf onClick={() => { setR(null); setNr((x) => x + 1); }}>Neu lesen</Knopf></Gesten></Fehler>

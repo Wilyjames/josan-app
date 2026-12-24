@@ -60,9 +60,9 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 import { konfigWarten } from "../../data/backendFlag.js";
 import { droleListe, istProfil, istAdmin } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
-import { zwillingMenueObenAn } from "../../lib/zwillingMenueOben1206.js";   // hotfix 06.12 : le groupe en tête (AUS : rien)
+import { zwillingMenueObenAn, NUR_REITER } from "../../lib/zwillingMenueOben1206.js";   // hotfix 06.12 : le groupe en tête (AUS : rien)
 import { TAGESBERICHT_SCHALTER } from "./konstanten.js";
-import { navPremium } from "../gemeinsam/zentralen.js"; import { navOrdnungAn } from "../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 : le rangement de la barre (AUS : rien)
+import { steuerungLesbar } from "../../lib/zwillingModul1224.js"; import { navPremium } from "../gemeinsam/zentralen.js"; import { navOrdnungAn } from "../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 : le rangement de la barre (AUS : rien)
 
 export const TAGESBERICHT_ANSICHT = "tagesbericht";
 export const TEAM_ANSICHT = "tagesberichte_team";
@@ -81,8 +81,8 @@ export const MENUE_EINTRAG_STAND = "Tagesbericht · Stand";
  *  sous la clé client `ui:ressort_zwilling_1205` (AUS = l'écran d'hier à l'octet). Libellés et ordre seulement : vues, keys,
  *  segments d'URL et droits ne changent pas. Fiche : docs/schalter/ui-ressort-zwilling-1205.md. */
 export const ZWILLING_NAME_SCHALTER = "ui:ressort_zwilling_1205";
-export const ZWILLING_TITEL = "Digitaler Zwilling";
-export const ZWILLING_SATZ = "Der Betrieb als lebendes Modell: Abläufe, Ziele, Vertretung, Lernen.";
+export const ZWILLING_TITEL = "Leitwerk";   // Chef, 24.12.2026, 00:00 : cette page s'appelle « Leitwerk » ; « Digitaler Zwilling » est maintenant le nom de la ville (l'ancien Planspiel)
+export const ZWILLING_SATZ = "So wird der Betrieb geführt: Abläufe, Ziele, Vertretung, Lernen.";
 /** Le nouveau nom est-il allumé ? Sans carte : éteint (le nom d'hier). */
 export function ressortZwillingAn() {
   try { return schalterAn(ZWILLING_NAME_SCHALTER) === true; } catch { return false; }
@@ -101,7 +101,7 @@ export const REGLER_ANSICHT = "zwilling_regler";
 export const REGLER_SCHALTER = "zwilling:regler_1213";
 export const MENUE_EINTRAG_REGLER = "Regler";
 export function reglerMenueAn(drole) {
-  try { return (drole === "chefin" || drole === "master") && schalterAn(REGLER_SCHALTER) === true; } catch { return false; }
+  try { return (drole === "chefin" || drole === "master" || steuerungLesbar(drole)) && schalterAn(REGLER_SCHALTER) === true; } catch { return false; }   // nav:zwilling_modul_1224 (ordre du Chef, 24.12.) : chaque profil du bureau voit la Steuerung de ses Bereiche ; régler reste jugé par le serveur
 }
 export function meinZwillingAn() {
   try { return tagesberichtAn() && schalterAn(MEIN_ZWILLING_SCHALTER) === true; } catch { return false; }
@@ -355,7 +355,7 @@ function tagesberichtNavRoh(nav, allow, icon) {
   const eintraege = [];
   if (allow.includes(TAGESBERICHT_ANSICHT) && !hatEintrag(nav, TAGESBERICHT_ANSICHT)) eintraege.push([TAGESBERICHT_ANSICHT, MENUE_EINTRAG, icon]);
   if (allow.includes(MEIN_ZWILLING_ANSICHT) && meinZwillingAn() && !hatEintrag(nav, MEIN_ZWILLING_ANSICHT)) eintraege.push([MEIN_ZWILLING_ANSICHT, MENUE_EINTRAG_MEIN_ZWILLING, icon]);   // AUS : jamais
-  if (allow.includes(REGLER_ANSICHT) && !hatEintrag(nav, REGLER_ANSICHT)) { let an = false; try { an = schalterAn(REGLER_SCHALTER) === true; } catch { an = false; } if (an) eintraege.push([REGLER_ANSICHT, MENUE_EINTRAG_REGLER, icon]); }   // Z1 étape 7 (AUS : jamais)
+  if (allow.includes(REGLER_ANSICHT) && !hatEintrag(nav, REGLER_ANSICHT)) { let an = false; try { an = schalterAn(REGLER_SCHALTER) === true; } catch { an = false; } if (an) eintraege.push(allow.includes(TEAM_ANSICHT) ? [REGLER_ANSICHT, MENUE_EINTRAG_REGLER, icon] : [REGLER_ANSICHT, MENUE_EINTRAG_REGLER, icon, NUR_REITER]); }   // Z1 étape 7 (AUS : jamais)
   if (allow.includes(TEAM_ANSICHT) && !hatEintrag(nav, TEAM_ANSICHT)) eintraege.push([TEAM_ANSICHT, ressortZwillingAn() ? ZWILLING_TITEL : MENUE_EINTRAG_TEAM, icon]);   // hotfix 05.12 : AUS, la chaîne d'hier
   // M8 design3 (demande de la gérante, clé tagesbericht:design SEULEMENT) : « Stand » est déjà un onglet de la rangée de
   //  Tagesberichte Team (même condition : tagesbericht:erinnerung) — un compte qui a AUSSI la vue Team n'a plus l'entrée

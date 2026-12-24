@@ -32,12 +32,12 @@ export function fehlerFolgen(spuren) {
 
 export function wacheModell({ S, lauf, seite, bereich = null, jetzt, gelesenAm = null, ausgesetzt = [], darfStufe = false, seitUnklar = false }) {
   const karten = [];
-  if (lauf.letzter && lauf.letzter.ueberfaellig) karten.push({ id: "steht", art: "steht", titel: "Der Motor steht", was: `Letzter Durchgang: ${lauf.letzter.zeitText}. Seit ${lauf.letzter.vor} kam keiner mehr.`, folge: "Bis zum nächsten Durchgang startet er nichts, erinnert niemanden und schließt nichts ab.", tun: "Mach fällige Schritte in „Mein Zwilling“ selbst weiter.", bereich: null });
+  if (lauf.letzter && lauf.letzter.ueberfaellig) karten.push({ id: "steht", art: "steht", titel: "Der Motor steht", was: `Letzter Durchgang: ${lauf.letzter.zeitText}. Seit ${lauf.letzter.vor} kam keiner mehr.`, folge: "Bis zum nächsten Durchgang startet er nichts, erinnert niemanden und schließt nichts ab.", tun: "Mach fällige Schritte in „Mein Überblick“ selbst weiter.", bereich: null });
   const alt = istAlt(gelesenAm, jetzt);
   if (alt) karten.push({ id: "alt", art: "alt", titel: "Diese Zahlen sind alt", was: `Gelesen um ${uhrDe(gelesenAm)} Uhr, vor ${dauerDe(jetzt - gelesenAm)}.`, folge: "Stufen kannst du erst wieder ändern, wenn neu gelesen ist.", tun: "Lies neu, dann entscheide.", bereich: null, neu: true });
   for (const { k, folge } of fehlerFolgen(S.spuren)) {
     const s = folge[0], b = SELBST_BEREICHE[s.bereich] && s.bereich !== "geld" ? s.bereich : null;
-    karten.push({ id: `fehler:${k}`, art: "fehler", titel: `${s.name}: ${folge.length}-mal hintereinander nicht gelungen`, was: `${s.was}${s.schritt ? `, ${s.schritt}` : ""}. Zuletzt ${s.zeit == null ? "zu unbekannter Zeit" : `am ${zeitDe(s.zeit)}`}: ${s.grund.replace(/\.$/, "")}.`, folge: "Nichts davon zählt als erledigt. Ohne Änderung kann es wieder passieren.", tun: "Mach diesen Schritt in „Mein Zwilling“ selbst weiter.", bereich: b });
+    karten.push({ id: `fehler:${k}`, art: "fehler", titel: `${s.name}: ${folge.length}-mal hintereinander nicht gelungen`, was: `${s.was}${s.schritt ? `, ${s.schritt}` : ""}. Zuletzt ${s.zeit == null ? "zu unbekannter Zeit" : `am ${zeitDe(s.zeit)}`}: ${s.grund.replace(/\.$/, "")}.`, folge: "Nichts davon zählt als erledigt. Ohne Änderung kann es wieder passieren.", tun: "Mach diesen Schritt in „Mein Überblick“ selbst weiter.", bereich: b });
   }
   for (const x of ausgesetzt) karten.push({ id: `aus:${x.id}`, art: "ausgesetzt", titel: `${x.titel}: ausgesetzt`, was: `Zweimal hintereinander nicht gelungen. Seit ${x.geaendertAm == null ? "unbekannter Zeit" : zeitDe(x.geaendertAm)} schlägt er nur noch vor und macht es nicht mehr selbst.`,
     folge: x.vorher == null ? "Vorher: Stufe nicht gelesen." : `Vorher: Stufe ${x.vorher}${x.eigen == null && !x.eigenUnklar ? ", wie der Bereich" : ""}.`, tun: "Klärt den Fehler und macht den Schritt bis dahin selbst.", bereich: null,

@@ -38,7 +38,7 @@ export default function PlanspielFreigabe({ supabase = null, tt = (s) => s, star
     <section className="pfg" data-anker="planspiel.freigabe" aria-label={tt(FREIGABE_TITEL)}>
       <style>{STIL}</style>
       <h2>{tt(FREIGABE_TITEL)}</h2>
-      <p className="pfg-unter">{tt("Lege für jedes Profil fest, was es im Leitwerk darf. Der Server hält sich sofort daran, offene Geräte zeigen es kurz danach.")}</p>
+      <p className="pfg-unter">{tt("Lege für jedes Profil fest, was es im Digitalen Zwilling darf. Der Server hält sich sofort daran, offene Geräte zeigen es kurz danach.")}</p>
       {fehler && <div className="pfg-meldung" role="alert"><span>{tt(fehler)}</span><button type="button" className="pfg-neben" onClick={lesen}>{tt("Erneut laden")}</button></div>}
       {!stand && !fehler && <p className="pfg-unter" role="status">{tt("Die Freigaben werden gelesen …")}</p>}
       {stand && <>

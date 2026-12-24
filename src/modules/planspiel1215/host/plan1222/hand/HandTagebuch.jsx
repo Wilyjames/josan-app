@@ -19,7 +19,7 @@ export default function HandTagebuch({ k = null, lesen = tagebuchLesen, offen = 
   if (!auf) return <div className="hd-tagebuch" data-hand-tagebuch="zu"><Gesten><Knopf aria-expanded="false" onClick={() => setAuf(true)}>Was wurde hier entschieden?</Knopf></Gesten></div>;
   return (
     <section className="hd-tagebuch" data-hand-tagebuch="auf" aria-label="Entscheidungen">
-      <Teil titel="Entscheidungen im Leitwerk">
+      <Teil titel="Entscheidungen im Digitalen Zwilling">
         {roh === undefined ? <Laden>Das Tagebuch wird gelesen …</Laden> : roh === null ? <Fehler titel="Das Tagebuch ist nicht gelesen."><Gesten><Knopf onClick={() => { setRoh(undefined); laden(); }}>Neu lesen</Knopf></Gesten></Fehler>
           : !zeilen.length ? <Leer titel="Noch nichts übernommen.">Hier steht später, was, wann und von wem übernommen wurde, und was es gebracht hat.</Leer>
             : <Liste name="Entscheidungen">{(mehr ? zeilen : zeilen.slice(0, ERST)).map((z) => <li key={z.id} className="hd-pas">

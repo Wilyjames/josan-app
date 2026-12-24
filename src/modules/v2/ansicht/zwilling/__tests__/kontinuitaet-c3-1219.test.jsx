@@ -28,7 +28,7 @@ const DIR = "src/modules/v2/ansicht/zwilling";
 const git = (...a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 24 });
 const REEL = "concept:v2_zwilling_reel_1219";
 const BASIS = { [V2_ECRAN_STEUERUNG]: "an", [V2_ECRAN_SZENARIEN]: "an", [V2_ECRAN_MODI]: "an", [V2_ZWILLING_SUITE]: "an", [V2_ZWILLING_ECHT]: "an", [V2_AUDIT_ZWILLING]: "an" };
-const TABS = [["ziele", "Ziele"], ["fristen", "Fristen"], ["szenarien", "Szenarien"], ["autonomie", "Selbstständigkeit"], ["einstellen", "Einstellen"], ["planspiel", "Leitwerk"]];
+const TABS = [["ziele", "Ziele"], ["fristen", "Fristen"], ["szenarien", "Szenarien"], ["autonomie", "Selbstständigkeit"], ["einstellen", "Einstellen"], ["planspiel", "Digitaler Zwilling"]];
 const STAND = { weeks: [{ monday: "2026-12-14", rows: [] }], sd: null, verf: null };
 const ALT_WINDOW = globalThis.window;
 

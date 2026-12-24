@@ -89,7 +89,7 @@ export async function uebersetzen(wahl, p) {
   const zuTun = wahl.offen.filter((x) => x.hand || x.z === "f" || (x.z === "w" && x.profil === "unterkunft"));
   for (const profil of new Set(zuTun.map((x) => x.profil))) {
     const eigen = zuTun.filter((x) => x.profil === profil), l = [...new Set(eigen.map((x) => (x.titel && x.titel !== x.text ? `${x.titel}. ${x.text}` : x.text)))];
-    aktionen.push({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: profil }, werte: { besitzerRolle: profil, titel: aufgabeTitel(wahl, wochen, eigen, l.length), beschreibung: `Aus dem Leitwerk.\n${l.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
+    aktionen.push({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: profil }, werte: { besitzerRolle: profil, titel: aufgabeTitel(wahl, wochen, eigen, l.length), beschreibung: `Aus dem Digitalen Zwilling.\n${l.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
   }
   aktionen.forEach((a, i) => { a.id = `f${i + 1}`; });
   return { aktionen, selbst, punkte, haelt: fertig.length ? [...new Set([...sperre].filter(([t]) => fertig.some((x) => x.weekTag === t)).flatMap(([, l]) => l))] : [] };

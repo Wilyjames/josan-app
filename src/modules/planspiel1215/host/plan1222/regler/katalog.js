@@ -46,7 +46,7 @@ function darfVon(k, recht, nurGf = false) {
   return gelesenJa ? { ja: true, warum: "" } : { ja: false, warum: "Dafür fehlt dir das Recht in der App." };
 }
 const JA_ZURUECK = { moeglich: true, text: "Der Wert von vorher kommt zurück." };
-const GRUND = "Im Leitwerk eingestellt";
+const GRUND = "Im Digitalen Zwilling eingestellt";
 function bauen(o) {
   const r = { gruppe: ARTEN[o.art], grundNoetig: false, grundVorschlag: GRUND, empfohlen: null, zurueck: JA_ZURUECK, wirktAuf: [], orte: [], rang: 50, ...o };
   if (r.fest) { r.darf = { ja: false, warum: r.fest.satz }; r.empfohlen = null; }

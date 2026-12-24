@@ -24,7 +24,7 @@ export function FassungKnopf({ profil, an = fassungAn, oeffnen = fassungSeiteOef
   if (HOST) return <Direkt profil={profil} Host={HOST} />;   // le cadre en direct est là : une seule entrée, l'onglet lui-même
   return (
     <div style={REIHE} data-anker="planspiel-1215.fassung">
-      <button type="button" className="btn-prim" data-geste="planspiel-fassung-oeffnen" onClick={oeffnen}>{tt("Neue Fassung des Leitwerks öffnen")}</button>
+      <button type="button" className="btn-prim" data-geste="planspiel-fassung-oeffnen" onClick={oeffnen}>{tt("Neue Fassung des Digitalen Zwillings öffnen")}</button>
     </div>
   );
 }
