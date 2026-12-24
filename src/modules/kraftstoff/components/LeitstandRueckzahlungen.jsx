@@ -133,12 +133,12 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     finally { gib(f.anfrage.id); }
   };
   const erledigen = async (r, art, mitLohn = false) => {
-    if (busy) return;
+    if (busy) return; let stattdessen = false;
     nimm(r.id);
     try { const q = await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });
       toast && toast("✓ " + (mitLohn ? `${tt("Wird vom Lohn abgezogen")} · ${monthLabel(q && q.lohnMonat)}` : tt("Rückzahlung verbucht")));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
-    finally { gib(r.id); }
+    } catch (e) { toast && toast(tt(e.message), "err"); if (e.code === "LOHN_FREIGEGEBEN" && darfFehlendesGeldBuchen(drole, schreibRechte)) stattdessen = true; }
+    finally { gib(r.id); } if (stattdessen) await alsFehlend(r);   // der andere Weg, mit seiner eigenen Frage (Grund Pflicht)
   };
 
   return (

@@ -6,7 +6,7 @@ vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...x) => rpc(...x) } 
 const { kraftstoffRepository: ks } = await import("../repository.js");
 const { setDemo } = await import("../../../lib/storage.js");
 const { KF, MONAT, S, fordern, lohnFrei, vorschuss, weltNeu } = await import("./paie-1224-helfer.js");
-const { FREIGABE_UNGELESEN_TEXT, lohnFreigabeStand, lohnzeileNeuSperre, lohnzeileZurueckSperre } = await import("../lohnFreigabeStand1224.js");
+const { FREIGABE_UNGELESEN_TEXT, lohnFreigabeStand, lohnzeileNeuSperre } = await import("../lohnFreigabeStand1224.js");
 
 const LOHN = { bearbeiter: "Lohn", rolle: "lohn" };
 beforeEach(() => { weltNeu(); rpc.mockReset(); });
@@ -52,12 +52,8 @@ describe("Freigabe nicht lesbar : das wird gesagt", () => {
   const server = (get) => { setDemo(false); globalThis.window = { storage: { get, set: async () => ({}), delete: async () => ({}) } }; };
   afterEach(() => { setDemo(true); if (alt === undefined) delete globalThis.window; else globalThis.window = alt; });
 
-  it("leer und kein Leserecht = verdeckt ; leer mit Leserecht = offen ; keine Antwort = ungelesen", async () => {
+  it("leer mit Leserecht = offen ; leer und keine Antwort = ungelesen (ohne Leserecht : paie-1224-7)", async () => {
     server(async () => null);
-    rpc.mockResolvedValue({ data: false, error: null });
-    expect(await lohnFreigabeStand(MONAT, "ma-x")).toBe("verdeckt");
-    expect(await lohnzeileNeuSperre(MONAT, "ma-x")).toMatch(/nicht lesen.*Lohnbüro/);
-    expect(await lohnzeileZurueckSperre(MONAT, "ma-x")).toMatch(/nicht lesen/);
     rpc.mockResolvedValue({ data: true, error: null });
     expect(await lohnFreigabeStand(MONAT, "ma-x")).toBe("offen");
     rpc.mockResolvedValue({ data: null, error: { message: "Netz" } });

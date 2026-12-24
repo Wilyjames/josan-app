@@ -52,8 +52,8 @@ export async function abzugErstattenRoh({ maId, betrag, bearbeiter = null, rolle
   const z = zuVielAbgezogen(S, maId);
   if (!(z.betrag > 0)) throw new Error("Es ist nichts mehr zurückzuzahlen. Vielleicht wurde das Geld gerade schon zurückgegeben. Bitte neu laden.");
   if (rund2(+betrag) !== z.betrag) throw new Error(`Der Betrag hat sich geändert (jetzt ${euro(z.betrag)}). Bitte neu laden und noch einmal prüfen.`);
-  const gewuenscht = H.monatHeute(), zu = await H.freigabeSperre(gewuenscht, maId, true); if (zu) throw new Error(zu);
-  const monat = await H.ersterOffenerMonat(gewuenscht, maId);
+  const monat = await H.ersterOffenerMonat(H.monatHeute(), maId);
+  const zu = await H.freigabeSperre(monat, maId, true); if (zu) throw new Error(zu);
   await H.monatsTor(monat);
   const am = new Date().toISOString(), neu = new Map(), gegen = []; let rest = z.betrag;
   for (const { l, frei } of z.zeilen) {
