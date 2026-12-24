@@ -20,7 +20,7 @@ export const LEITSTAND_PLATZ = Object.freeze([
 ]);
 /** 24.12 (c4/h98-gelesen-3) : avant la première lecture, ni « nichts an » ni « 0 » Dossier. */
 const GELESEN_3 = Object.freeze([
-  Object.freeze(["import { LUECKE_TEXT, leerSatz, zahlOderStrich } from \"../../../lib/planUngelesen.js\";", "import { leerSatz, zahlOderStrich } from \"../../../lib/planUngelesen.js\";"]),
+  Object.freeze(["import { LUECKE_TEXT, leerSatz, zahlOderStrich } from \"../../../lib/planUngelesen.js\";", "import { leerSatz } from \"../../../lib/planUngelesen.js\";"]),
   Object.freeze(["{tt(l.unvollstaendig ? LUECKE_TEXT : \"Für diesen Horizont steht nichts an.\")}", "{tt(\"Für diesen Horizont steht nichts an.\")}"]),
   Object.freeze(["{zahlOderStrich(dossiers.zahlen[k], [\"state:dossiers\"])}", "{dossiers.zahlen[k]}"]),
 ]);
