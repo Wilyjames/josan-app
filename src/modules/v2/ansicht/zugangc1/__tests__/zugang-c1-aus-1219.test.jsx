@@ -58,7 +58,7 @@ const DATEI = path.join(path.dirname(new URL(import.meta.url).pathname), "zugang
 describe("C2-ZUGANG-C1 · concept:v2_zugang_c1_1219", () => {
   it("① clé AUS : chaque écran rend à l'octet ce qu'il rendait sur la pose m (empreintes sha256)", () => {
     const jetzt = {};
-    for (const [name, [el, ohne]] of Object.entries(SZENEN)) { setzen({ ohne }); const m = r(el()).replaceAll("Wily", "Wily")/* WILY-1224 : seul le nom de l'assistant a changé */; jetzt[name] = { sha256: sha(m), laenge: m.length }; }
+    for (const [name, [el, ohne]] of Object.entries(SZENEN)) { setzen({ ohne }); const m = r(el()).replaceAll("Wily", "Josan")/* WILY-1224 : seul le nom de l'assistant a changé */; jetzt[name] = { sha256: sha(m), laenge: m.length }; }
     const pose = process.env.ZC1_AUS_SCHREIBEN;
     if (pose) { const alt = fs.existsSync(DATEI) ? JSON.parse(fs.readFileSync(DATEI, "utf8")) : {}; fs.writeFileSync(DATEI, JSON.stringify({ ...alt, [pose]: jetzt }, null, 2) + "\n"); }
     const posen = JSON.parse(fs.readFileSync(DATEI, "utf8"));

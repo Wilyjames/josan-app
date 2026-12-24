@@ -46,6 +46,7 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     person(`(?:welchen|was für einen|wie hoch ist der|wie viel|was ist der) (?:stundenlohn|stundensatz|lohnsatz)(?: hat| bekommt| kriegt| verdient| von| für)* (.+?)(?: gerade| jetzt| aktuell)?`, Z("lohn-f17", "satz 〔$1〕")),
     person(`(?:was|wie viel(?:e)?)(?: stunden)? (?:steht|ist|sind|hat|stehen) (?:auf dem|im|beim) (?:stundenkonto|zeitkonto|arbeitszeitkonto|azk) (?:von |für )?(.+)`, Z("lohn-f8", "〔$1〕")),
     person(`(?:wie viele stunden|was) hat (.+?)(?: noch| gerade)? auf (?:dem|seinem|ihrem) (?:stundenkonto|zeitkonto|arbeitszeitkonto|konto|azk)`, Z("lohn-f8", "〔$1〕")),
+    B(`(?:zeig(?:e|t)?(?: mir| uns)?|welche|wo sind|gibt es|wer hat)(?: bitte)?(?: die| alle| eine| gerade)* ?(?:azk|stundenkonto|zeitkonto|arbeitszeitkonto)[- ]?abweichung(?:en)?(?: an| gibt es| sind offen| offen)?`, Z("lohn-f8", "azk abweichung"), LOHN),   // Z0 24.12 : das Register der Qualität antwortete hier « Keine Abweichung ist offen »
     // Eine Person
     person(`(?:hat|macht|bekommt) (.+?)${M}(?: viele| bezahlte)? (?:überstunden|plusstunden)(?: gemacht| bekommen)?${M}`, Z("lohn-f14", "ueberstunden 〔$1〕$2$3"), 1, LOHN),
     person(`(?:wie viele|wieviele) stunden (?:hat|bekommt|bekam) (.+?)${M} (?:abgerechnet|bezahlt bekommen|bezahlt gekriegt|im lohn|in der abrechnung)${M}`, Z("lohn-f14", "stunden 〔$1〕$2$3"), 1, LOHN),
@@ -85,6 +86,8 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:verdient|bekommt|kriegt|bekam|hat)${M} zu (viel|wenig)(?: geld| lohn)?(?: bekommen| gekriegt)?${M}`, Z("lohn-f13", "vergleich zu $2 $1$3"), LOHN),
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)|wem fehlt|für wen (?:fehlt|gibt es)) ?(?:hat|haben|fehlt)?${NOCH}(?: keine| die| eine| seine)* (?:lohn-?)?(?:abrechnung|lohnabrechnung|lohnzettel)${M}${NOCH}(?: bekommen| erhalten| gekriegt)?`, Z("lohn-f20", "$1")),
     person(`(?:ist|wurde|wird)(?: der| die| das)? ${GELD} (?:von |für )(.+?)${M}(?: nicht)?${NOCH}(?: nicht)? (?:freigegeben|frei)(?: worden)?`, Z("lohn-f16", "〔$1〕$2"), 1, LOHN),
+    B(`(?:wer|welche (?:mitarbeiter|personen|leute)|wessen lohn|bei wem)(?: ist| sind| wurde| wurden)${M}(?: schon| bereits)? (?:freigegeben|frei gegeben)(?: worden)?${M}`, Z("lohn-f16", "frei$1$2"), LOHN),
+    B(`(?:wer|welche (?:mitarbeiter|personen|leute)|wessen lohn|bei wem)(?: ist| sind| wurde| wurden)${M}${NOCH}(?: nicht)? (?:freigegeben|frei gegeben)(?: worden)?${M}`, Z("lohn-f16", "$1$2"), LOHN),
     B(`(?:ist|sind|wurde|wurden|welche|haben wir)(?: der| die| den| alle)* ?(?:lohn|löhne|gehälter)(?: sind| wurden| haben wir)?${M}(?: alle| nicht)*${NOCH}(?: nicht)? (?:freigegeben|frei|offen)(?: worden)?${M}`, Z("lohn-f16", "$1$2"), LOHN),
     person(`(?:ist|wurde|haben wir)(?: der| das| den)? ?(?:lohn|gehalt|geld) (?:von|für|an) (.+?)${M}${NOCH} (?:überwiesen|bezahlt|ausgezahlt|ausbezahlt|auf dem konto|raus)(?: worden)?`, Z("lohn-f16", "bezahlt 〔$1〕$2"), 1, LOHN),
     person(`(?:hat|haben) (.+?)${M}${NOCH} (?:seinen |ihren |den )?(?:lohn|gehalt|geld)${NOCH} (?:bekommen|erhalten|gekriegt)`, Z("lohn-f16", "bezahlt 〔$1〕$2"), 1, LOHN),

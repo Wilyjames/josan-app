@@ -134,6 +134,8 @@ const zahlUngewiss = (quelle) => (quelle ? nichtAllesGeladen(quelle) : wochenUng
 export const zahlenUngewiss = () => zahlUngewiss(null);
 /** Büro : irgendeine Lesung ist gefallen. Dann ist « nichts offen » keine Aussage, sondern eine Lücke. `quelle` : nur diese Schlüssel. */
 export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) || (quelle.includes("plan" + ":*") && wochenUngelesen().length > 0) : leseFehlerListe().length > 0 || abgelehnte().length > 0 || wochenUngelesen().length > 0);
+/** N6 24.12 : was fehlt, fehlt nur, weil dieses Profil es nicht sehen darf (keine gefallene Lesung dabei). */
+export const nurOhneRecht = () => { const l = [...leseFehlerListe(), ...abgelehnte()]; return l.length > 0 && !wochenUngelesen().length && l.every((f) => f.abgelehnt === true || f.status === 403 || /42501|permission denied/i.test(f.roh || "")); };
 export const LUECKE_TEXT = "Gerade ist nicht alles geladen. Hier kann etwas fehlen.";
 /** Der Satz, wenn alles gelesen ist, sonst die Lücke. */
 export const oderLuecke = (satz, quelle = null) => (nichtAllesGeladen(quelle) ? LUECKE_TEXT : satz);

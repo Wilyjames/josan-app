@@ -50,7 +50,7 @@ describe("Schicht ohne Person und ohne Funktion · die Quelle", () => {
   });
 });
 
-describe("Schicht ohne Person und ohne Funktion · die Karte und Wily", () => {
+describe("Schicht ohne Person und ohne Funktion · die Karte und Josan", () => {
   const ohne = ohneFunktionSicht(schichtenOhneFunktion(week), { heute: "2026-12-24" });
   it("④ die Worte: ab heute, mit Tag, Uhrzeit und Ort; Vergangenes zählt nicht", () => {
     expect(ohne).toEqual({ zahl: 2, satz: "2 Schichten haben ab heute niemanden und keine Funktion. Erst die Funktion eintragen, dann kann die App sie besetzen.", zeilen: ["Fr 25.12. · 14:00-22:30 · Ort Zwei", "Sa 26.12. · 20:00-06:00 · Ort Drei"] });
@@ -65,7 +65,7 @@ describe("Schicht ohne Person und ohne Funktion · die Karte und Wily", () => {
     const besser = renderToStaticMarkup(h(BesterPlanZeile, { sicht: { art: "besser", zahl: "+8 Std.", titel: "1 Person springt ein", zeilen: [], klaeren: [] }, ohne }));
     expect(besser).toContain("Nicht mitgerechnet: 2 Schichten ohne Person und ohne Funktion.");
   });
-  it("④ Wily: dieselben Worte, und der Weg zum Wochenplan", () => {
+  it("④ Josan: dieselben Worte, und der Weg zum Wochenplan", () => {
     const stand = { weeks: [week], sd: { mitarbeiter: [] }, fuhrpark: { fahrzeuge: [] } }, jetzt = Date.parse("2026-12-24T10:00:00Z");
     const f = besterPlanAntwortAus({ V: { gelesen: true, lage: { danach: { minutenOffen: 480 } }, optionen: [] }, stand }, { jetzt });
     expect(f.saetze[0].text).toBe("Funktion fehlt: 2 Schichten ohne Person und ohne Funktion.");

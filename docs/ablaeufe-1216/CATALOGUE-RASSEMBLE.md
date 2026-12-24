@@ -9,11 +9,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 |  | nombre |
 |---|---|
 | gestes des dissections (ids uniques) | 1804 |
-| Schritte du catalogue (un geste = un Schritt) | 1377 |
+| Schritte du catalogue (un geste = un Schritt) | 1378 |
 | … dont tirés d'une dissection | 1332 |
-| … dont tirés du scan | 45 |
+| … dont tirés du scan | 46 |
 | Schritte de paie (titre seul, gris) | 16 |
-| Abläufe (un profil chacun) | 534 |
+| Abläufe (un profil chacun) | 535 |
 | gestes du système (pas un Schritt) | 196 |
 | gestes sans écran de l'app (pas un Schritt) | 259 |
 | préférences d'appareil (techniques, pas un Schritt) | 1 |
@@ -39,7 +39,7 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 | fahrgemeinschaft | 22 | 6 |
 | qm | 31 | 13 |
 | mitarbeiter | 246 | 99 |
-| jedes | 7 | 7 |
+| jedes | 8 | 8 |
 
 ## Par source
 
@@ -51,11 +51,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 | D4 | 378 |
 | D5 | 57 |
 | D6 | 1 |
-| scanner | 45 |
+| scanner | 46 |
 
 ## Écarts scanner ↔ dissections (tranchés)
 
-Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de leur fonction est citée).
+Le scan voit 453 gestes. **370** sont repris par une dissection (une ligne de leur fonction est citée).
 
 ### Du scan, classés techniques ou lectures par une dissection : 37 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
@@ -99,7 +99,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | `src/modules/tagesbericht/repository.js:360` | meinZwillingProfilLesen | D2 | zwilling_mein_zwilling_spiegeln (supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql:267) : miroir des faits (zwilling_fakten) juste avant la lecture de Mein Zwilling — projection techniqu… |
 | `src/modules/tagesbericht/repository.js:370` | auftragUebernehmen | D2 | Porte partagée des Aufträge (tagesbericht_auftrag_anlegen / _uebernehmen) : les gestes sont chez les appelants du lot tagesbericht1 — tagesbericht.auftragSenden (auftragDienst.js:64-65), tagesbericht… |
 
-### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 8 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
+### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 9 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
 
 | geste du scan | fonction | écran | profil (scan) | dissection |
 |---|---|---|---|---|
@@ -109,6 +109,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | `src/lib/ketten/repository.js:836` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:279` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:969` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:241` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:1088` | abbrechen | `src/modules/ketten/components/ErsatzKetteHost.jsx:267` | einsatzleiter | D5 |
+| `src/modules/tagesbericht/dialogRepository.js:101` | punkteOffen | `src/modules/tagesbericht/components/NurLesen.jsx:19` | jedes | D2 |
 | `src/modules/tagesbericht/netzVorschlaege.js:423` | verlauf | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | D2 |
 | `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:36` | festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32` | master | D5 |
 
@@ -118,7 +119,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 |---|---|
 | hors périmètre | 37 |
 
-### Des dissections, absents du scan : 1330 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
+### Des dissections, absents du scan : 1333 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
 
 | geste | fichier:ligne | dissection | pourquoi le scan ne le voit pas | dans le catalogue |
 |---|---|---|---|---|
@@ -612,10 +613,13 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | tagesbericht.auftragQuittieren | `src/modules/tagesbericht/auftragDienst.js:38` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.meinZwillingAuftragUebernehmen | `src/modules/tagesbericht/components/MeinZwilling.jsx:123` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.netzPausieren | `src/modules/tagesbericht/components/NetzCockpit.jsx:267` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| tagesbericht.rueckmeldungSchreiben | `src/modules/tagesbericht/dialogRepository.js:57` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.rueckmeldungAntworten | `src/modules/tagesbericht/dialogRepository.js:57` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.rueckmeldungKorrigieren | `src/modules/tagesbericht/dialogRepository.js:64` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.gfPunktSetzen | `src/modules/tagesbericht/dialogRepository.js:79` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.gfPunktZurueckziehen | `src/modules/tagesbericht/dialogRepository.js:85` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.gfPunktErledigen | `src/modules/tagesbericht/dialogRepository.js:90` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.weitergabeAnbieten | `src/modules/tagesbericht/dialogRepository.js:100` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.weitergabeEntscheiden | `src/modules/tagesbericht/dialogRepository.js:106` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.weitergabeZurueckziehen | `src/modules/tagesbericht/dialogRepository.js:111` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.stammSpeichern | `src/modules/tagesbericht/components/StammEditor.jsx:165` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |

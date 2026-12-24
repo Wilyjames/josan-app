@@ -98,6 +98,7 @@ export const JOB_NAMEN = Object.freeze({
   "server-heilung-lauf": "System: ausgefallene Aufgaben nachholen",                                  // server_heilung_lauf
   "sicherung-waechter": "System: prüfen, ob die tägliche Sicherung da ist",                          // sicherung_waechter
   "dok-glocken-geregelt": "Dokumente: Meldungen zu geregelten Dokumenten zurücknehmen",              // dok_glocken_geregelt_1224
+  "glocken-rest-geregelt": "Glocken: Meldungen zu erledigten Sachen zurücknehmen",                   // glocken_rest_geregelt_1224
   "zwilling-vertretung": "Vertretung: Meldungen weitergeben und zurückgeben",                        // zwilling_vertretung_ticken
   "zwilling-vertretung-rechte-1223": "Vertretung: Rechte für den Tag geben",                         // zwilling_vertretung_rechte_erteilen
 });

@@ -7,7 +7,7 @@ for (const l of fs.readFileSync(datei, "utf8").split("\n")) { const [p, q] = l.s
 // PANNE=1 : bei jeder Frage fällt jede Lesung einmal (503) ; Josan muss sie selbst nachholen. Die Kontenliste (Edge-Funktion) kommt aus der erfundenen Datenbank, nur für die Administration.
 const konten = (drole) => async ({ pfad, body }, rest) => { if (!/functions\/v1\/admin-accounts/.test(pfad)) return null; const b = JSON.parse(body || "{}"); if (b.action !== "list" || drole !== "master") return { status: 403, body: '{"error":"kein Recht"}' };
   const r = await rest.db.query("select to_jsonb(p) as p from public.profiles p"); return { status: 200, body: JSON.stringify({ profiles: r.rows.map((z, i) => ({ aktiv: true, ...z.p, last_sign_in_at: i % 3 ? new Date(Date.now() - i * 36e5).toISOString() : null })) }) }; };
-const bank = await bankStarten({ karte: process.env.KARTE, an: [] }), bericht = [];
+const bank = await bankStarten({ karte: process.env.KARTE, an: (process.env.AN || "").split(",").filter(Boolean) }), bericht = [];   // AN=clé,clé : des clés allumées en plus de la carte
 for (const [p, fragen] of je) { const drole = p === "ma" ? "mitarbeiter" : p, B = p === "ma" ? 390 : +breite; try {
   const s = await bank.sitzung({ drole, breite: B, hoehe: 900, planspiel: false, fremdRest: konten(drole) });
   if (p !== "ma") await s.geh("/assistent"); else { await s.page.getByText("Heute", { exact: true }).first().click(); await s.ruhig(8000, 600); await s.page.locator('[data-anker="heute.josan"]').first().click(); }

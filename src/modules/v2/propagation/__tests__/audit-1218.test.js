@@ -36,7 +36,11 @@ describe("AUDIT 1218 · A1 + A2 (12.1 l. 882, 12.2 l. 908)", () => {
     expect(p.stand).toEqual([{ objekt: "fahrzeug:fz-1", version: null, gelesen: false }, { objekt: "engagement:e1", version: 3, gelesen: true }]);
     expect(p.getan).toEqual({ gelesen: true, aktionen: ["Ersatzfahrzeug angefragt"] });
     const s = dossiers.find((d) => d.quelle === "schicht:schicht|e2");
-    expect(s.getan).toEqual({ gelesen: false, aktionen: [] });
+    expect(s.getan).toEqual({ gelesen: true, aktionen: [] });   // JUMEAU-2 24.12 (ordre du Chef, 16:19) : les marques sont lues, ce dossier n'en a aucune = lu et vide (« noch nichts »), pas « nicht gelesen »
+    const ohne = dossiersBilden({ ...EINGABE }).dossiers.find((d) => d.quelle === "schicht:schicht|e2");
+    expect(ohne.getan).toEqual({ gelesen: false, aktionen: [] });   // rien n'a été lu du tout : cela se dit
+    const laedt = dossiersBilden({ ...EINGABE, getan: { laedt: true } }).dossiers.find((d) => d.quelle === "schicht:schicht|e2");
+    expect(laedt.getan).toBeNull();   // pas encore lu : ni « noch nichts » ni « nicht gelesen »
     expect(s.abschluss).toEqual([ereignisDef("nicht_verfuegbar").abschluss]);
     for (const k of FELDER_HEUTE) expect(p).toHaveProperty(k);   // rien d'hier n'est retiré
   });

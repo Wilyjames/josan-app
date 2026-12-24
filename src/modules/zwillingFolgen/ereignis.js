@@ -41,6 +41,11 @@ export const GESTEN = Object.freeze({
     const id = txt(hausId); if (!id) return null;
     return { ereignisse: [{ art: "unterkunft_weg", hausId: id }], wer: txt(name), ziel: null };
   },
+  /** Wochenplan · eine Schicht absagen (Status « Storniert » ou Ausfallschicht) : la Schicht sort du plan. `block`, `tag` : sa case dans la semaine de `datum`. */
+  schicht_absagen({ datum, block, tag, baustelle = "" } = {}) {
+    const d = iso(datum); if (!d || !Number.isInteger(block) || !Number.isInteger(tag) || block < 0 || tag < 0 || tag > 6) return null;
+    return { ereignisse: [{ art: "plan_aenderung", schicht: { datum: d, block, tag }, faelltAus: true }], wer: txt(baustelle), fall: "Wenn die Schicht ausfällt", ziel: null };
+  },
 });
 export const GESTEN_NAMEN = Object.freeze(Object.keys(GESTEN));
 

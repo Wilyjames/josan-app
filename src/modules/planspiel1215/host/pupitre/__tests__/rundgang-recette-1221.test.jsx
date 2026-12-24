@@ -43,7 +43,7 @@ const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/&quot;/g, "\"").re
 const AN = { "concept:vernetzung_1217": "an", ...Object.fromEntries(DOMAENEN.map((d) => [`vernetzung:wirkung_${d}_1217`, "an"])) };
 const P = pupitreLesen({ gen: GEN, karte: AN, ablaufStufen: { stufen: {}, darf: true }, autopilot: { plan: 2 }, auftraege: [] });
 // WILY-1224 (ordre du Chef, 24.12.) : les empreintes de la prod se comparent avec les noms d'avant (la liste est triée par nom) ; le reste au même octet.
-const P_VORHER = pupitreLesen({ gen: JSON.parse(JSON.stringify(GEN).replace(/(Einplanung|Meldung) über Wily/g, "$1 über Wily").replaceAll("Wily", "Wily")), karte: AN, ablaufStufen: { stufen: {}, darf: true }, autopilot: { plan: 2 }, auftraege: [] });
+const P_VORHER = pupitreLesen({ gen: JSON.parse(JSON.stringify(GEN).replace(/(Einplanung|Meldung) über Wily/g, "$1 über den Josan-Assistenten").replaceAll("Wily", "Josan")), karte: AN, ablaufStufen: { stufen: {}, darf: true }, autopilot: { plan: 2 }, auftraege: [] });
 // relevées sur la prod 173df27d63, AVANT le lot (même scène, mêmes props) ; « true » renouvelées le 24.12 (K7) : motif facultatif, seule différence
 const PROD = {
   "chefin|plan|false": "dea47fd5edab9d6bcb85eb7c084bca81659407c40735ddc4962526c8618e4f60",
