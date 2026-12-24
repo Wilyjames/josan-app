@@ -1,6 +1,6 @@
 // 24.12.2026 — un montant lu en partie le dit aussi dans le fichier ; tout lu : la même valeur, le même type.
 import { describe, it, expect } from "vitest";
-import { breitenFuerDatei, spalteFuerDatei } from "../dateiSpalte1224.js";
+import { breiteFuerDatei, spalteFuerDatei } from "../dateiSpalte1224.js";
 import { rentabilitaetCsv } from "../logic.js";
 
 describe("spalteFuerDatei", () => {
@@ -11,8 +11,8 @@ describe("spalteFuerDatei", () => {
     expect(spalteFuerDatei({ ohne: ["kraftstoff"], kraftstoff: 0.48 }, "kraftstoff", "0,48")).toBe("0,48 (nicht alles gelesen)");
   });
   it("Excel : la colonne s'élargit seulement où le mot se tient", () => {
-    const b = [26, 20, 14, 14, 14, 14, 14, 14, 14, 14, 14, 10]; expect(breitenFuerDatei(b, {})).toBe(b); expect(breitenFuerDatei(b, null)).toBe(b);
-    expect(breitenFuerDatei(b, { ohne: ["kraftstoff"] })).toEqual([26, 20, 14, 14, 34, 14, 14, 14, 14, 34, 34, 34]);
+    const b = [26, 20, 14, 14, 14, 14, 14, 14, 14, 14, 14, 10]; expect(b.map(breiteFuerDatei({}))).toEqual(b); expect(b.map(breiteFuerDatei(null))).toEqual(b);
+    expect(b.map(breiteFuerDatei({ ohne: ["kraftstoff"] }))).toEqual([26, 20, 14, 14, 34, 14, 14, 14, 14, 34, 34, 34]);
   });
   it("CSV : la ligne et la Summe", () => {
     const z = { baustelle: "Muster", kunde: "", erloes: 10, lohn: 1, kraftstoff: 0.48, material: 0, unterkunft: 0, sonstige: 0, pauschalUmlage: 0, kosten: 1.48, gewinn: 8.52, marge: 85 };
