@@ -1,5 +1,19 @@
 # Les 255 phrases que le concept V5 cite, jouées chez Josan (Z0, N10, 24.12.)
 
+## Pour le Chef : sept phrases du concept V5 qui butent sur un droit
+Le concept donne la phrase au profil ; les droits d'aujourd'hui non. Aujourd'hui Wily répond « gehört nicht zu deinem Bereich » et propose de demander à qui peut. Rien n'est changé tant que le Chef n'a pas dit. La colonne « proposé » est l'avis de Z0, pas une décision.
+
+| Phrase (profil) | Aujourd'hui, qui voit | Proposé | Qui le verra en plus |
+|---|---|---|---|
+| Was hat sich seit gestern im Plan geändert? (Einsatzleitung) | Geschäftsführung, Teamleiter, QM, Administrator | ouvrir : elle écrit le plan, elle doit voir ce qui y a changé | Einsatzleitung |
+| Zeig mir die 24 ohne Stundensatz (Einsatzleitung) | Lohnbuchhaltung, Geschäftsführung, Administrator | ne pas ouvrir : c'est la paie ; garder « Soll ich fragen? » | personne |
+| Welche Dokumente fehlen für Musterstadt? (Verwaltung) | Geschäftsführung, QM | ouvrir pour les pièces du personnel (son dossier), pas pour l'Audit-Mappe | Verwaltung |
+| Was wurde gestern geändert und von wem? (Verwaltung) | Geschäftsführung, Teamleiter, QM, Administrator | ouvrir seulement pour les changements de son propre domaine (personnel, documents) | Verwaltung, pour son domaine |
+| Zeig mir den Verlauf von Enno Sandmark diese Woche. (Verwaltung) | Teamleiter, Geschäftsführung, QM, Administrator | ouvrir pour le dossier d'une personne, sans paie ni santé | Verwaltung |
+| Was würde ein Prüfer finden? (Projektmanager) | QM, Geschäftsführung, Administrator | ouvrir pour les chantiers de ses propres projets | Projektmanager, pour ses projets |
+| Welche Entscheidung wartet auf die Geschäftsführung? (Teamleiter) | Geschäftsführung, QM, Administrator | ouvrir le nombre et le titre (il coordonne), jamais le contenu de paie | Teamleiter |
+
+
 Chaque phrase de V5 §4.2 (questions et ordres par domaine), §7.4, §7.5, §8 et §3, tapée chez Josan dans l'app montée au banc, sous le profil de son domaine. Monde inventé, clés de la production, base `c4/josan-fragen-1224` @ 0a910d012b5. Lot de ce tableau : `c4/z0-smart-v5-1224`, tête 05c33f3baff (contient b766fbf51b9), pas en ligne. L'assistant s'appelle Wily depuis 16:21 (F/WILY-1224.md) ; les phrases ont été jouées avant, sans « Wily, … » devant. Les noms du concept sont remplacés par ceux du monde inventé. Aucun « Ja » n'a été donné : une carte est lue, puis refermée.
 
 Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 51 valeurs vérifiées justes, 1 fausse (réparée), 1 douteuse, 2 pas tranchées, 19 réponses à côté ; restent environ 50 réponses pas comparées (celles qui demandent de refaire tout un calcul de l'app : planbar, Ruhezeit, Audit, DB-Erklärung, Stundensatz) ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
