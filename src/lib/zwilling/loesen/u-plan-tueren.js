@@ -63,7 +63,7 @@ const planZurueck = (ergebnisse, dinge) => (ergebnisse.length ? { porte: PLAN_LO
 
 // ---------- Zusage ----------
 /** Wer in diesen Schichten noch nicht geantwortet hat : dieselbe Liste wie im Schirm « Unbestätigt », ohne Abwesende. → { je: Map(ding → [{ week, wi, e, letzte }]), nicht } */
-async function ohneZusage({ dinge, namen = {} }, wer, H, { vergangen = false } = {}) {
+async function ohneZusage({ dinge, namen = {}, nur = null }, wer, H, { vergangen = false } = {}) {
   const weeks = wochenVon(wer), jetzt = H.jetzt(), heute = berlinTag(jetzt), nicht = [], je = new Map(), soll = new Map(); if (!weeks) return null;
   const dazu = (wi, x) => soll.set(wi, [...(soll.get(wi) || []), x]);
   for (const id of L(dinge)) { const t = planDing(id); if (t && t.maId) { weeks.forEach((w, wi) => { if (w && w.monday && isoDay(dayDate(w.monday, 6)) >= heute) dazu(wi, { id, maId: t.maId }); }); continue; } const x = schichtVon(id, weeks, heute, namen[id]); if (x.grund) nicht.push([id, x.grund]); else dazu(x.wi, { id, bi: x.bi, d: x.d }); }
@@ -71,12 +71,12 @@ async function ohneZusage({ dinge, namen = {} }, wer, H, { vergangen = false } =
   for (const [wi, l] of soll) {
     const week = weeks[wi], [s, weg, frei] = await Promise.all([H.status(week), H.abwesend(week), H.gesendet(week)]); if (!s || !s.map || !frei) return null;
     for (const z of unbestaetigteZeilen(week, s.map, { erinnerungen: s.erinnerungen || {}, nichtAntreten: weg })) for (const e of [...z.offen, ...z.pendeln, ...z.geaendert]) for (const x of l) {
-      if (x.maId ? txt(e.maId) !== x.maId : e.block !== x.bi || e.tag !== x.d) continue; const ende = schichtEnde(e, week.monday);
+      if (x.maId ? txt(e.maId) !== x.maId : e.block !== x.bi || e.tag !== x.d) continue; if (nur && (nur.maId && txt(e.maId) ? txt(e.maId) !== nur.maId : klein(e.name) !== klein(nur.name))) continue; const ende = schichtEnde(e, week.monday);
       if (!vergangen && ende && ende <= jetzt) { vorbei.add(x.id); continue; } if (!vergangen && !frei(e)) { ungesendet.add(x.id); continue; }
       je.set(x.id, [...(je.get(x.id) || []), { week, wi, e, letzte: L(z.erinnerungen).at(-1) || null }]);
     }
   }
-  for (const id of L(dinge)) if (!je.has(id) && !nicht.some(([x]) => x === id)) nicht.push([id, ungesendet.has(id) ? "Der Plan ist noch nicht gesendet. Sende ihn zuerst, dann kann die Person zusagen." : vorbei.has(id) ? "Diese Schicht ist vorbei. Die Zusage trägst du selbst ein." : "Alle haben schon geantwortet."]);
+  for (const id of L(dinge)) if (!je.has(id) && !nicht.some(([x]) => x === id)) nicht.push([id, ungesendet.has(id) ? "Der Plan ist noch nicht gesendet. Sende ihn zuerst, dann kann die Person zusagen." : vorbei.has(id) ? "Diese Schicht ist vorbei. Die Zusage trägst du selbst ein." : nur ? `${nur.name} hat schon geantwortet.` : "Alle haben schon geantwortet."]);
   return { je, nicht };
 }
 const personKey = (e) => txt(e.maId) || klein(e.name);
