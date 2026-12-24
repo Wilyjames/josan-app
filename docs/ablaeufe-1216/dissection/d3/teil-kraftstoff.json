@@ -1457,20 +1457,20 @@
         {
           "art": "rpc",
           "ziel": "kraftstoff_beleg_ablehnen_protokollieren",
-          "fundstelle": "src/modules/kraftstoff/belegAblehnen.js:140"
+          "fundstelle": "src/modules/kraftstoff/belegAblehnen.js:142"
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/BelegAblehnen.jsx:66",
-        "komponente": "BelegAblehnen (ouvert par « Beleg ablehnen » src/modules/kraftstoff/components/BelegAblehnen.jsx:89, appel src/modules/kraftstoff/components/BelegAblehnen.jsx:81 via src/modules/kraftstoff/hooks.js:238)",
+        "datei": "src/modules/kraftstoff/components/BelegAblehnen.jsx:64",
+        "komponente": "BelegAblehnen (ouvert par « Beleg ablehnen » src/modules/kraftstoff/components/BelegAblehnen.jsx:87, appel src/modules/kraftstoff/components/BelegAblehnen.jsx:79 via src/modules/kraftstoff/hooks.js:238)",
         "knopf_de": "Beleg ablehnen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.belegEinreichen — « Bitte neuen Beleg hochladen » (src/modules/kraftstoff/belegAblehnen.js:135)"
+        "kraftstoff.belegEinreichen — « Bitte neuen Beleg hochladen » (src/modules/kraftstoff/belegAblehnen.js:137)"
       ],
       "profil": "kraftstoff",
-      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:34 ; RPC supabase/migrations/20261128180000_kraftstoff_beleg_ablehnen.sql:207",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:38 ; RPC supabase/migrations/20261128180000_kraftstoff_beleg_ablehnen.sql:207",
       "peutAussi": [
         "master",
         "chefin"
@@ -1501,7 +1501,7 @@
         "src/modules/kraftstoff/repository.js:2306",
         "src/modules/kraftstoff/repository.js:2307",
         "src/modules/kraftstoff/repository.js:2312",
-        "src/modules/kraftstoff/belegAblehnen.js:140",
+        "src/modules/kraftstoff/belegAblehnen.js:142",
         "src/modules/kraftstoff/repository.js:212"
       ]
     },
@@ -1527,8 +1527,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/BelegTeilannahme.jsx:68",
-        "komponente": "BelegTeilannahme (ouvert par « Teilweise annehmen » src/modules/kraftstoff/components/BelegTeilannahme.jsx:90, appel src/modules/kraftstoff/components/BelegTeilannahme.jsx:83 via src/modules/kraftstoff/hooks.js:238)",
+        "datei": "src/modules/kraftstoff/components/BelegTeilannahme.jsx:67",
+        "komponente": "BelegTeilannahme (ouvert par « Teilweise annehmen » src/modules/kraftstoff/components/BelegTeilannahme.jsx:89, appel src/modules/kraftstoff/components/BelegTeilannahme.jsx:82 via src/modules/kraftstoff/hooks.js:238)",
         "knopf_de": "Teilweise annehmen"
       },
       "ausloeser": "klick",
@@ -1536,7 +1536,7 @@
         "kraftstoff.belegErgaenzen — « Den Rest bitte nachreichen » (src/modules/kraftstoff/belegTeilannahme.js:185)"
       ],
       "profil": "kraftstoff",
-      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:34 ; RPC supabase/migrations/20261128400200_kraftstoff_beleg_teilannahme.sql:88",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:38 ; RPC supabase/migrations/20261128400200_kraftstoff_beleg_teilannahme.sql:88",
       "peutAussi": [
         "master",
         "chefin"
@@ -1615,13 +1615,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:221",
-        "komponente": "TeilEntscheidung (appel src/modules/kraftstoff/components/Teilbelege.jsx:208 via src/modules/kraftstoff/hooks.js:238)",
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:220",
+        "komponente": "TeilEntscheidung (appel src/modules/kraftstoff/components/Teilbelege.jsx:207 via src/modules/kraftstoff/hooks.js:238)",
         "knopf_de": "Prüfen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.belegAbschliessen (src/modules/kraftstoff/components/Teilbelege.jsx:272)"
+        "kraftstoff.belegAbschliessen (src/modules/kraftstoff/components/Teilbelege.jsx:271)"
       ],
       "profil": "kraftstoff",
       "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
@@ -1667,8 +1667,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:191",
-        "komponente": "TeilAblehnenForm (ouvert par « Ablehnen » src/modules/kraftstoff/components/Teilbelege.jsx:228, appel src/modules/kraftstoff/components/Teilbelege.jsx:214 via src/modules/kraftstoff/hooks.js:238)",
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:190",
+        "komponente": "TeilAblehnenForm (ouvert par « Ablehnen » src/modules/kraftstoff/components/Teilbelege.jsx:227, appel src/modules/kraftstoff/components/Teilbelege.jsx:213 via src/modules/kraftstoff/hooks.js:238)",
         "knopf_de": "Teilbeleg ablehnen"
       },
       "ausloeser": "klick",
@@ -1731,8 +1731,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:272",
-        "komponente": "TeilbelegePruefung (appel src/modules/kraftstoff/components/Teilbelege.jsx:251 via src/modules/kraftstoff/hooks.js:238)",
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:271",
+        "komponente": "TeilbelegePruefung (appel src/modules/kraftstoff/components/Teilbelege.jsx:250 via src/modules/kraftstoff/hooks.js:238)",
         "knopf_de": "Beleg abschließen"
       },
       "ausloeser": "klick",

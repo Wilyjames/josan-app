@@ -2,7 +2,7 @@
 
 Relevé dans le CODE, lu ligne par ligne (registre `lohn/registre-lecture.json`, contrôle `scripts/lecture/registre-pruefen.mjs`). Rassemblé par `lohn/zusammenfuehren.mjs`. Exception de la Geschäftsführung : la paie est LUE, aucune ligne de code n'est modifiée.
 
-Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 55942 lignes.
+Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 55955 lignes.
 
 ## Zählung
 
