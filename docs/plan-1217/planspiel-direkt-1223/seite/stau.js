@@ -23,6 +23,7 @@ const STAU = (() => {
     absage: ['Abgelehnt, Ersatz fehlt', 'hat jemand abgelehnt, der Ersatz fehlt', 'Ersatz einteilen. Der Fall dazu schlägt jemanden vor.'],
     nachweis: ['Nachweis fehlt oder ist abgelaufen', 'fehlt ein gültiger Nachweis', 'Den neuen Nachweis anfordern und in der Personalakte hinterlegen.', 'wartet'],   // Chef, 23.12., 14:00: Ein alter oder fehlender Nachweis hält allein niemanden auf. Steht deswegen eine Schicht ohne Person da, zählt die Schicht für sich.
     fahrzeug: ['Versicherung, TÜV oder Werkstatt', 'fehlt bei einem Fahrzeug Versicherung, TÜV oder ein Eintrag', 'Das neue Datum eintragen oder ein anderes Fahrzeug nehmen.'],
+    uebernahme: ['Übernahme nicht unterschrieben', 'ist die Übernahme eines Fahrzeugs nicht unterschrieben', 'Das Übernahme-Protokoll aufnehmen.'],
     ablauf: ['Ablauf ist über der Frist', 'ist ein Ablauf über der Frist', 'Den Schritt erledigen und in der App abschließen.'],
     antwort: ['Antwort fehlt, der Beginn war schon', 'fehlt die Antwort, und der Beginn war schon', 'Jetzt entscheiden: annehmen oder ablehnen.'],
     ja: ['Wartet auf ein Ja', 'fehlt ein Ja', 'Ansehen und entscheiden: Ja oder Nein.'],
@@ -80,7 +81,7 @@ const STAU = (() => {
     ['ablauf', (o, t) => o.a === 'uhr' && (o.z === 'x' || /Frist abgelaufen/.test(t))],
     ['recht', (o, t) => /ohne Recht|Recht für den Ablauf/.test(t)],
     ['beleg', (o, t) => /Tankbeleg fehlt|[Kk]ein (Tankb|B)eleg nachgereicht/.test(t)],   // vor „pruefen“: „kein Beleg nachgereicht“ wartet auf keine Prüfung, der Beleg fehlt (COORD2, 23.12.: 19 Fälle)
-    ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|warten? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung/.test(t)],
+    ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|warten? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung|Freigeben geht nicht/.test(t)],
     ['ja', (o, t) => o.a === 'brief' || /nicht entschieden|Anfrage wartet auf|auf die Entscheidung|die Antwort fehlt/.test(t)],
     ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft|kein Haus und kein Bett dafür/.test(t)],
     ['aufenthalt', (o, t) => /Aufenthalt zu bestätigen/.test(t)],
@@ -104,11 +105,12 @@ const STAU = (() => {
     ['projekt', (o, t) => /Projekt|LV-Position|Auftrag/.test(t)],
     ['adresse', (o, t) => /[Aa]dresse|PLZ\/Ort/.test(t)],
     ['konto', (o, t) => /Kont(o|en)/.test(t)],
-    ['bestand', (o, t) => /^Bestand \S.*mindestens|^Bestand .*nicht|^Der Bestand ist nicht eingetragen/.test(o.g || '')],
+    ['bestand', (o, t) => /Unter dem Mindestbestand|^Nur \d+ Stück frei im Lager|^Bestand \S.*mindestens|^Bestand .*nicht|^Der Bestand ist nicht eingetragen/.test(o.g || '')],
     ['defekt', (o, t) => /defekt|noch nicht entschieden|Verlust/.test(t)],
     ['rueckgabe', (o, t) => /draußen|Die Rückgabe ist|Rückgabetag/.test(t)],
     ['material', (o, t) => /^Es fehl(en|t) \S|fehlt das Material|Material ist nicht bereitgestellt/.test(o.g || '')],
     ['lager', (o, t) => /Lager|Baustelle ausgegeben/.test(t)],
+    ['uebernahme', (o, t) => /Übernahme (ist )?nicht unterschrieben/.test(t)],   // vor „fahrzeug“: TÜV und Versicherung sind in Ordnung, nur die Unterschrift fehlt (JUMEAU-1, 24.12.)
     ['fahrzeug', (o, t) => o.a === 'wagen' || o.a === 'bus' || /TÜV|Versicherung|Werkstatt|Fahrzeug/.test(t)],
     ['nachweis', (o, t) => /Nachweis|[Aa]bgelaufen|Führerschein|Pflicht|planbar/.test(t)],
   ];

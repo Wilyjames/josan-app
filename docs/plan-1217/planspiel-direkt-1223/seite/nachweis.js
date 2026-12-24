@@ -7,7 +7,7 @@ const NACHWEIS = (() => {
   function daten() {
     const w = R.woche(); if (!w || !w.gelesen) return null;
     /* Übernommene Schichten zählen erst als gedeckt, wenn sie gesichert sind: zugesagt UND machbar. Angefragtes und Zugesagtes ohne Machbarkeit stehen getrennt da. */
-    const d = w.lage.d, T = NEHMEN.wocheTeil(w), ang = T.ang, nm = T.nm, ver = T.ver, ohne = T.ohne, t = new Date(), jetzt = ZUSATZ.kern.jetzt;
+    const d = STUNDEN.plan(w), T = NEHMEN.wocheTeil(w), ang = T.ang, nm = T.nm, ver = T.ver, ohne = T.ohne, t = new Date(), jetzt = ZUSATZ.kern.jetzt;
     const bedOffen = AN.genommen.flatMap(g => (g.verfallen ? [] : NEHMEN.lage(g).offen.map(c => ({ g, c }))));
     const offene = w.woche.filter(z => z.off > 0).sort((a, b) => a.von - b.von), naechste = offene.find(z => z.von > jetzt), warten = AN.genommen.flatMap(g => (g.verfallen ? [] : g.per.filter(q => q.stand === 'wartet').map(q => ({ g, q }))));
     const annahmen = [...['ab', 'aus', 'fz'].flatMap(a => Object.keys(AN[a]).map(i => AN.text(a, +i))), ...AN.wenn.map(WW.text), ...AN.genommen.map(g => g.kurz + ' übernommen (' + g.kurzwort() + ')')];

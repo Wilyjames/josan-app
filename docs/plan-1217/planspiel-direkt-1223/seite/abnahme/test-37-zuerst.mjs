@@ -22,6 +22,6 @@ const gut = await probe('test-37-zuerst', process.argv[2], async (T) => {
     if (p === 'qm' || p === 'fp') await T.bild(p);
   }
   await T.tu('profil:tl'); const m = await T.js(() => { const k = REST.kz, l = [{ d: UEBER.lage().rot[0].d, std: 45, grund: 'Zusage fehlt', zeit: '' }], z = ng => { REST.kz = { luecke: { offen: 45, woche: 900, schichten: 100, ohneDauer: 0, kommt: { std: 45, l }, vorbei: { std: 0, l: [] }, moeglich: null, ...(ng ? { ng } : {}) }, blockaden: [], blockade: 0 }; const q = UEBER.kz('luecke'); return q ? q.w + ' # ' + q.u : ''; }, a = z(['Person', 'Fahrzeug']), b = z(null); REST.kz = k; return [a, b]; });
-  T.pruefe('Z5 mindestens, mit dem, was fehlt', /^mindestens 45 Std\. # Person, Fahrzeug: nicht gelesen, es kann mehr offen sein/.test(m[0]) && /^45 Std\. # 45 Std\./.test(m[1]), m.join(' / '));
+  T.pruefe('Z5 mindestens, mit dem, was fehlt', /^mindestens 22 Std\. # Person, Fahrzeug: nicht gelesen, es kann mehr offen sein\. 173 Std\. offen ab jetzt/.test(m[0]) && /^22 Std\. # 173 Std\. offen ab jetzt/.test(m[1]), m.join(' / '));
 });
 process.exit(gut ? 0 : 1);

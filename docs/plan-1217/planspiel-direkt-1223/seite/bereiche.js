@@ -40,7 +40,7 @@ const AUFBAU = (() => {
     ['Geld', ['zuordnung', 'kosten', 'wirtschaft', 'defizit', 'monat', 'quartal', 'bilanz', 'lohn', 'abschluss'], ['Zahlen-Cockpit', 'Berichte', 'Monat & Statistik', 'Kosten & Erlöse', 'Rentabilität je Baustelle', 'Kosten-Zuordnung', 'Kostenmodell', 'Wirtschaft', 'Kosten', 'Lohn (automatisch)', 'Lohnabrechnungen', 'Lohn-Monat', 'Stundenlöhne']],
     ['Ressourcen', ['fuhrpark', 'fahrgemeinschaft', 'kraftstoff', 'material', 'unterkunft'], ['Fahrgemeinschaft', 'Unterkunft', 'Kraftstoff', 'Material', 'Material-QR', 'Fahrzeugliste', 'Auto ↔ Mitarbeiter', 'Übergabe-Protokolle', 'Fahrzeugpostfach', 'Führerscheine', 'ADAC', 'TÜV & Wartung', 'Ereignisse', 'Fahrten je Fahrzeug', 'Versicherung', 'Kfz-Kosten', 'Fahrzeuge meines Teams']],
     ['Verwaltung und Nachweise', ['stammdaten', 'datencenter', 'audit', 'rechte_konto', 'verlauf', 'diagnose'], ['Stammdaten', 'Datencenter', 'Dokumentation', 'Verlauf (wer hat was getan)', 'Abweichungen & Maßnahmen', 'QM-Übersicht', 'Audit-Mappe', 'Dokumente & Scheine', 'Schulungen', 'Urlaub', 'Bestätigungen (Personal)', 'PSA & Kleidung', 'Medizin. Unterlagen', 'Speicher', 'System-Health', 'Mein Konto']],
-    ['Kommunikation und Wily', ['dispoteam', 'notifications', 'chat', 'assistent', 'erfahrung'], ['WhatsApp', 'Mitteilungen', 'Wily', 'Showroom']],
+    ['Kommunikation und Wily', ['dispoteam', 'notifications', 'chat', 'assistent', 'erfahrung'], ['WhatsApp', 'Mitteilungen', 'Wily', 'Josan-Assistent' /* so heißt das Fenster in einer älteren Lesung */, 'Showroom']],
     ['Wochenplan und Zentrale', [], ['Wochenplan', 'Wochen-Übersicht', 'Wochenbilanz', 'Cockpit', 'Lage', 'Entscheidungen']],
   ];
   const klar = t => String(t).replace(/&amp;/g, '&');
