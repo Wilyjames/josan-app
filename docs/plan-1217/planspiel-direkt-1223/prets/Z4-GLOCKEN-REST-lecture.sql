@@ -128,3 +128,15 @@ x as (select n.id, n.typ, n.gelesen_am, split_part(coalesce(n.an, ''), ':', 1) |
         when n.an like 'dispo:%' and (n.typ = 'dokument_unterschrieben_zurueck' or (n.prioritaet::text = 'info' and exists (select 1 from public.signal_namen_1223() k where k.typ = n.typ and k.auskunft))) then 'simple information, plus de 14 jours' end raison
       from public.notifications n, g where n.zurueckgezogen_am is null)
 select x.typ, x.chez, count(*) cloches from x where x.raison is null and x.typ in ('schicht_entfernt', 'schicht_aenderung', 'baustelle_storniert', 'zuweisung_status', 'abwesenheit_konflikt', 'baustelle_geloescht', 'antrag_neu', 'schicht_erfasst', 'dokument_unterschrieben', 'dokument_unterschrieben_zurueck') group by 1, 2 order by 3 desc;
+
+-- @5 Kraftstoff au bureau : cloches ouvertes, par état réel de la demande ou du Beleg. « se retire » = ce que 20261224007100 fermerait
+with f as (select nullif(a.value, '')::jsonb v from public.app_state a where a.key = 'state:fuelreq'),
+q as (select e ->> 'id' id, coalesce(e ->> 'status', 'eingereicht') st, coalesce(e ->> 'geloescht', '') = 'true' weg from f, jsonb_array_elements(f.v -> 'anfragen') e),
+b as (select e ->> 'id' id, coalesce(e ->> 'status', 'eingereicht') st, coalesce(e ->> 'geloescht', '') = 'true' weg, e ->> 'createdAt' am from f, jsonb_array_elements(f.v -> 'belege') e),
+o as (select min(case when b.am ~ '^\d{4}-' then b.am::timestamptz else '-infinity'::timestamptz end) am from b where b.st = 'eingereicht' and not b.weg)
+select n.typ, n.prioritaet::text prio, case when n.quelle_id ~ '^(ks-anfrage|tankbeleg-eingereicht|tankbeleg-ergaenzt):' then 'nomme la chose' else 'sans nom' end nom,
+       coalesce(case when q.weg or b.weg then 'supprimé' else coalesce(q.st, b.st) end, case when n.quelle_id !~ '^(ks-anfrage|tankbeleg-eingereicht|tankbeleg-ergaenzt):' then case when n.created_at < coalesce(o.am, now()) - interval '1 day' then 'plus vieille que tout Beleg ouvert' else 'peut-être ouverte' end else 'introuvable' end) etat,
+       case when n.typ = 'kraftstoff_anfrage' then coalesce((q.st <> 'eingereicht' or q.weg) and (n.prioritaet::text <> 'info' or n.created_at < now() - interval '14 days'), false)
+            when b.id is not null then b.st <> 'eingereicht' or b.weg when n.quelle_id ~ '^tankbeleg-(eingereicht|ergaenzt):' then false else n.created_at < coalesce(o.am, now()) - interval '1 day' end se_retire, count(*) cloches, min(n.created_at)::date plus_ancienne
+  from public.notifications n cross join o left join q on n.typ = 'kraftstoff_anfrage' and q.id = split_part(n.quelle_id, ':', 2) left join b on n.typ <> 'kraftstoff_anfrage' and n.quelle_id ~ '^tankbeleg-(eingereicht|ergaenzt):' and b.id = split_part(n.quelle_id, ':', 2)
+ where n.zurueckgezogen_am is null and n.typ in ('kraftstoff_anfrage', 'tankbeleg_eingereicht', 'tankbeleg_ergaenzt') and n.an like 'dispo:%' and n.an <> 'dispo:lohn' group by 1, 2, 3, 4, 5 order by 6 desc;
