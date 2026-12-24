@@ -192,7 +192,8 @@ export function ketteId(code, kontext) {
   return `${txt(code)}:${schicht}:${txt(k.abwesender).toLowerCase()}`;
 }
 
-const findeK = (liste, id) => liste.find((k) => k && k.id === txt(id)) || null;
+const ohneMedizin = (k) => { const c = k && kontextOhneMedizin(k.kontext); return k && c !== k.kontext ? { ...k, kontext: { ...c, objektId: k.kontext.objektId } } : k; };   // l'id reste celui du dossier : les gestes en dépendent
+const findeK = (liste, id) => liste.find((k) => k && k.id === txt(id)) || liste.find((k) => k && gleichesDossier(k.id, txt(id))) || null;   // 24.12 : un dossier médical ouvert sous l'ancien id
 
 /** La définition d'une chaîne, ou `null`. */
 export const definitionVon = (code, kontext = null) =>   // PLAN SMART 12.11 · CH10 : + les étapes de leçon du contexte (fin de chantier seulement ; voir mitLektionSchritten en fin de fichier)
@@ -608,13 +609,13 @@ const _kettenRoh = {
    *  et ses compteurs : aucun champ `stand` ne se saisit, donc aucun ne peut
    *  contredire ses propres étapes. */
   async liste() {
-    return nurListe(await sGet(KETTEN_KEY, null)).map((k) => ({ ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) }));
+    return nurListe(await sGet(KETTEN_KEY, null)).map((k) => ({ ...ohneMedizin(k), stand: ketteStand(k), zaehler: ketteZaehler(k) }));
   },
 
   /** UN dossier, ou `null`. `null` n'est pas un objet vide. */
   async holen(id) {
     const k = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
-    return k ? { ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) } : null;
+    return k ? { ...ohneMedizin(k), stand: ketteStand(k), zaehler: ketteZaehler(k) } : null;
   },
 
   /**
@@ -1205,7 +1206,7 @@ export const kettenRepository = seriellesRepository(KETTEN_KEY, _kettenRoh, {
 // SMART CH8 · 12.11.2026 — les chaînes qu'une échéance propose
 // (docs/PLAN-SMART-1112.md CH8). Import EN FIN de fichier (hissé) : les lignes
 // au-dessus ne bougent pas.
-import { ERNEUERUNG_KETTEN, ERNEUERUNG_AUFGABEN_KETTEN } from "./erneuerung.js";
+import { ERNEUERUNG_KETTEN, ERNEUERUNG_AUFGABEN_KETTEN, kontextOhneMedizin, gleichesDossier } from "./erneuerung.js";
 
 // ============================================================
 //  PLAN SMART 12.11 · CH10 — L'ÉTAPE QU'UNE LEÇON EXIGE (V5 §3 : « les Ketten
