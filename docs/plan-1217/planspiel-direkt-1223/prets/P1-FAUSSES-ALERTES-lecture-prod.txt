@@ -1,0 +1,5 @@
+# Lectures de P1 en production, 24.12. 15:15, lecture seule (COORD). Comptes seuls.
+@0 empreintes : 6 sur 6 égales → la migration 005500 peut se poser.
+@1 ouverts : beleg_fehlt 1 · fahrzeug_bedarf 1 (jour passé : 1) · fahrzeug_tuev_laeuft_ab 7 (1 passé) · kraftstoff_offen 1 · rechnung_fehlt 22 (22 passés, normal : le jour est celui de la Leistung) · stunden_ohne_lv 5
+@3 0/0/0/0 · @4 ouvertes 1, faux_passees 1 · @5 0 · @6 0 · @7 0 · @8 0 · @9 en service 19, dépassés 1, sans date 6, faux 0 · @10 0 · @11 relances 38
+Donc aujourd'hui un seul faux de ta liste : Fahrzeugbedarf d'une période passée. À regarder par P1 : les 22 « rechnung_fehlt » sont-ils tous vrais ? les 38 relances de Tankbeleg aussi ?
