@@ -25,6 +25,9 @@ export const personalFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
   P(`hat (.+?)${ZEIT}(?: schon| noch)? (?:einen |seinen |ihren )?(?:urlaub|urlaubsantrag|urlaubsanträge) (?:beantragt|eingereicht|gestellt|angefragt)${ZEIT}`, Z("pers-f6", "nur Urlaub 〔$1〕"), 1),
   // Wer fehlt, wer kommt wieder
   B(`(?:wer|wie viele ${LEUTE}|welche ${LEUTE}) (?:hat|haben|ist|sind|nimmt|fehlt|fehlen)${FEST}(?: alles)?(?: im| in)?(?: urlaub| frei| weg| nicht da| abwesend)?`, Z("plan-f8", "$1")),
+  B(`(?:wer|welche ${LEUTE}|wie viele ${LEUTE}|gibt es jemanden,? der|ist jemand) (?:ist |sind |fehlt |fehlen )?(?:schon )?(?:seit )?(?:länger als|mehr als|über|länger wie) ((?:einer?|einen|zwei|drei|vier|sechs|\\d+) (?:tage?n?|wochen?|monate?n?))(?: schon| am stück)? ?(?:krank|krankgeschrieben|krankgemeldet|weg|abwesend|nicht da)?(?: ist)?`, Z("plan-f8", "dauer $1")),
+  B(`(?:können|könnten|dürfen|dürften) (.+?) und (.+?) (?:gleichzeitig|zusammen|zur gleichen zeit|zur selben zeit|beide)(.*?) (?:urlaub|frei)(?: haben| nehmen| machen| bekommen| kriegen)?(.*)`, Z("plan-f8", "beide $1 und $2 $3 $4")),
+  B(`(?:können|könnten|dürfen|dürften) (.+?) und (.+?) (.*?)(?:gleichzeitig |zusammen |zur gleichen zeit |beide )?(?:urlaub|frei)(?: haben| nehmen| machen| bekommen| kriegen)(.*)`, Z("plan-f8", "beide $1 und $2 $3 $4")),
   P(`(?:ab )?wann (?:kommt|ist) (.+?)(?: aus dem urlaub)? (?:wieder|zurück|wieder da|wieder zurück|wieder gesund|wieder im dienst|aus dem urlaub zurück)`, Z("plan-f8", "zurück 〔$1〕"), 1),
   P(`(?:wie lange|bis wann) (?:ist|fehlt) (.+?)(?: noch)?(?: weg| abwesend| im urlaub| krank| krankgeschrieben| nicht da)?`, Z("plan-f8", "zurück 〔$1〕"), 1),
   B(`(?:wer|wie viele ${LEUTE}|welche ${LEUTE}) (?:hat|haben|ist|sind)(?: sich)?${ZEIT}(?: neu| alles)? (?:krank ?gemeldet|krank ?geschrieben|abgemeldet)${ZEIT}`, Z("plan-f8", "$1$2 jetzt")),

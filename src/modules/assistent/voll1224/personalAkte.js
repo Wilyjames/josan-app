@@ -1,0 +1,134 @@
+// ============================================================
+//  JOSAN · LA FICHE ET LE CONTRAT (A6, 24.12.2026, ordre du Chef) : clé `josan:zwilling_eins_1223` (appelé par handelnBuero.js).
+//  « Ändere die Telefonnummer von … auf … », « Stell … ab 01.02. auf Teilzeit 80 um », « Setz die Wochenstunden von … auf 35 ab … »,
+//  « Setz den Urlaubsanspruch von … auf 28 ». La carte montre l'ancien et le nouveau ; après le « Ja », la même écriture que l'écran : fiche relue,
+//  un seul champ changé, ligne au Verlauf. Un mois clos reste clos. Entfernen (Austritt) : l'écran demande le mot LÖSCHEN, Josan montre et ouvre.
+// ============================================================
+import { stammGruppeDarf, darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../../lib/roles.js"; import { darfLohnsaetzePflegen, stammdatenLesen, stammdatenSchreiben } from "../../../lib/lohnsaetze.js";
+import { VERTRAGSARTEN, vertragsart, vertragWechsel, vertragAm } from "../../../lib/vertrag.js"; import { wochenstundenSetzen, vertragsWochenstunden, wochenstundenEintraege } from "../../../lib/vertragsWochen.js";
+import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { STUFE } from "../../../lib/assistent/auftraege.js";
+import { txt, klein, nein, RUECKNAHME, maVon, sdVon, stand } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js"; import { zeitraumLesen, personenLesen, namen } from "./personalHilfe.js";
+
+export const AKTE_TUER = Object.freeze({ FELD: "personFeldSetzen", VERTRAG: "vertragsartSetzen", STUNDEN: "wochenstundenSetzen", KONTO: "urlaubskontoSetzen" });
+const NICHT = "Die Personen sind nicht gelesen. Es wird nichts geändert.", wort = (v) => (v == null || v === "" ? "leer" : String(v));
+const rechte = (o) => (sdVon(o.welt) || {}).schreibrechte || o.kontext.schreibRechte || schreibRechteAktuell();
+const FELD = Object.freeze({
+  tel: { titel: "Telefon", re: /\b(?:telefon\p{L}*|handy\p{L}*|mobil\p{L}*|rufnummer)/iu }, email: { titel: "E-Mail", re: /\b(?:e-?mail|mail)(?:-?adresse)?(?![\p{L}])/iu },
+  geburtstag: { titel: "Geburtstag", re: /\b(?:geburtstag|geburtsdatum)/iu, tag: true }, eintritt: { titel: "Eintritt", re: /\b(?:eintritt\p{L}*|eintrittsdatum)/iu, tag: true }, start: { titel: "Startpunkt", re: /\b(?:startpunkt|wohnort|anschrift|adresse|wohnadresse)/iu } });
+const zeig = (f, v) => (!v ? "leer" : FELD[f].tag && /^\d{4}-\d{2}-\d{2}$/.test(v) ? anzeigeTag(v) : v);
+/** « … auf X », « …: X », « … ist jetzt X », « trag … X … ein » ; la phrase sans cette valeur, où se cherchent les noms. */
+function wertIm(satz) {
+  const s = txt(satz).replace(/[\s.!]+$/u, ""); const m = /^(.*?):\s+(\S.*)$/u.exec(s) || /^(.*\S)\s+auf\s+(\S.*?)(?:\s+(?:um|ein|fest))?$/iu.exec(s) || /^(.*\S)\s+(?:ist|lautet)\s+(?:jetzt|nun|ab\s+jetzt)\s+(\S.*)$/iu.exec(s) || /^(.*?)\s+(\S+@\S+|\+?\d[\d\s/()-]{5,}\d|\d{1,2}\.\d{1,2}\.\d{4})\s+ein$/iu.exec(s);
+  return m ? { kopf: m[1], wert: txt(m[2]) } : { kopf: s, wert: "" };
+}
+const vollerTag = (s) => { const m = /(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(s); if (!m) return ""; const d = new Date(Date.UTC(+m[3], +m[2] - 1, +m[1])); return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[1] ? d.toISOString().slice(0, 10) : ""; };
+
+async function feldLesen(o) {
+  const f = Object.keys(FELD).find((k) => FELD[k].re.test(wertIm(o.satz).kopf)), { kopf, wert } = wertIm(o.satz), drole = o.kontext.drole, titel = FELD[f].titel;
+  if (!stammGruppeDarf(f === "email" ? "email" : "mitarbeiter", drole, rechte(o))) return { halt: `${titel} ändert dein Profil nicht. Das macht die Verwaltung.` };
+  const p = personenLesen(kopf, o.welt); if (p.halt) return p; const x = p.personen[0], m = x && maVon(o.welt).find((y) => txt(y.id) === x.maId), bsp = `Zum Beispiel: Ändere die Telefonnummer von ${x ? x.name : "Max Muster"} auf 0170 1234567`;
+  if (!x || p.personen.length > 1) return { halt: `${x ? "Bitte nur eine Person nennen." : "Josan braucht die Person."} ${bsp}` }; if (!m) return { halt: NICHT };
+  if (!wert) return { halt: `Der neue Wert fehlt. ${bsp}`, zeilen: [["Person", x.name], [titel, zeig(f, m[f])]] };
+  let neu = wert; const offen = [], heute = berlinTag(o.jetzt), zeilen = (n) => [["Person", x.name], [`${titel} bisher`, zeig(f, m[f])], [`${titel} neu`, zeig(f, n)]];
+  if (f === "tel") { const { normTel } = await import("../../../lib/format.js"), z = wert.replace(/\D/gu, "").length; if (z < 6 || z > 15) return { halt: "Die Telefonnummer ist nicht vollständig.", zeilen: zeilen(wert) }; neu = normTel(wert); }
+  if (f === "email") { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(wert)) return { halt: "Die E-Mail ist nicht vollständig.", zeilen: zeilen(wert) }; const { emailWarnungen } = await import("../../stammdaten/kontoFix1208.js"); offen.push(...emailWarnungen({ m, neu: wert, konto: null, mitarbeiter: maVon(o.welt) }), "Ob schon ein Konto mit der alten Adresse besteht, steht in den Stammdaten."); }
+  if (FELD[f].tag) { neu = vollerTag(wert); const { eintrittFehler } = await import("../../stammdaten/eintritt.js"), { geburtstagSchritt } = await import("../../stammdaten/maAnlage.js"); const fe = !neu ? "Das ist kein gültiger Tag. Schreib ihn so: 01.02.2027" : f === "eintritt" ? eintrittFehler(neu, heute) : geburtstagSchritt(neu, heute).schreiben ? "" : "Der Geburtstag ist kein gültiger Tag."; if (fe) return { halt: fe, zeilen: zeilen(neu || wert) }; }
+  if (txt(m[f]) === neu) return { halt: "Das steht schon so da.", zeilen: zeilen(neu) }; if (f === "start") offen.push("Die berechneten Strecken dieser Person werden neu gemessen.");
+  return { zeilen: zeilen(neu), offen, schritt: { porte: AKTE_TUER.FELD, args: { maId: x.maId, name: x.name, feld: f, vorher: m[f] ?? "", neu, profil: drole }, text: `${titel} von ${x.name} ändern` } };
+}
+
+/** La Vertragsart dite, seulement si une seule du catalogue convient. */
+export function vertragsartIm(s) {
+  const t = klein(s), ohne = /ohne\s+zuschl/u.test(t), art = /vollzeit/u.test(t) ? "vollzeit" : /teilzeit/u.test(t) ? "teilzeit" : /werkstudent/u.test(t) ? "werkstudent" : /minijob|geringf/u.test(t) ? "geringfuegig" : ""; if (!art) return { l: [] };
+  const h = (/(?:vollzeit|teilzeit|werkstudent|minijob|geringf\p{L}*)\D{0,12}?(\d{2,3})(?!\.)/u.exec(t) || /(\d{2,3})\s*(?:h|std|stunden)/u.exec(t) || [])[1]; return { l: VERTRAGSARTEN.filter((v) => v.id.startsWith(art) && (!h || v.stunden === Number(h)) && (art !== "teilzeit" || v.id.endsWith("_oz") === ohne)) };
+}
+async function lohnRecht(o) { return darfSchreiben("lohn", o.kontext.drole, rechte(o)) && darfLohnsaetzePflegen(o.kontext.drole) ? null : { halt: `Verträge und Vertragsstunden ändert dein Profil nicht. Das macht: ${["lohn", "chefin"].filter((d) => d !== o.kontext.drole && darfLohnsaetzePflegen(d)).map((d) => DROLE_LABEL[d]).join(" oder ") || "Geschäftsführung"}.` }; }
+const abIm = (s, jetzt) => { const m = /\b(?:ab|zum|seit)\s+(.+)$/iu.exec(s), v = m && zeitraumLesen(m[1], jetzt); return v ? v.von : null; };
+
+async function vertragLesen(o) {
+  const nicht = await lohnRecht(o); if (nicht) return nicht; const p = personenLesen(o.satz, o.welt); if (p.halt) return p; const { l } = vertragsartIm(o.satz), bsp = "Zum Beispiel: Stell Max Muster ab 01.02. auf Teilzeit 80 um";
+  if (!p.personen.length || !l.length) return { halt: `Josan braucht ${[!p.personen.length && "die Person", !l.length && "die Vertragsart"].filter(Boolean).join(" und ")}. ${bsp}`, zeilen: [["Vertragsarten", VERTRAGSARTEN.map((v) => v.label).join(" · ")]] };
+  if (l.length > 1) return { halt: `Mehrere Vertragsarten passen: ${l.map((v) => v.label).join(" · ")}. Nenn bitte die Stunden.` }; const [{ vertragMonatZu }, { vertragAbDatumAn, ersterDesFolgemonats }] = await Promise.all([import("../../lohn/vertragAbFrage.js"), import("../../lohn/vertragAbDatum.js")]);
+  const heute = berlinTag(o.jetzt), ma = p.personen.map((x) => maVon(o.welt).find((m) => txt(m.id) === x.maId)); if (ma.some((m) => !m)) return { halt: NICHT }; const gesagt = abIm(o.satz, o.jetzt), ab = gesagt || (vertragAbDatumAn() && ma.some((m) => m.vertrag) ? ersterDesFolgemonats(heute) : heute), neu = l[0], um = ma.filter((m) => m.vertrag !== neu.id);
+  const zeilen = [["Neuer Vertrag", neu.label], ["Gilt ab", anzeigeTag(ab)], ...ma.map((m) => [txt(m.name), `bisher ${(vertragsart(vertragAm(m, ab)) || {}).label || "kein Vertrag"}`])]; if (!um.length) return { halt: "Dieser Vertrag gilt schon.", zeilen };
+  const zu = await (o.lesen.vertragMonatZu || vertragMonatZu)(ab.slice(0, 7)); if (zu) return { halt: zu, zeilen };
+  return { zeilen, offen: [...(gesagt ? [] : ["Du hast kein Datum genannt."]), "Bis zum Vortag gilt der bisherige Vertrag. Soll-Stunden, Krankengeld und Urlaubsanspruch folgen dem neuen.", "Der Stundensatz ändert sich nicht."],
+    schritt: { porte: AKTE_TUER.VERTRAG, args: { faelle: um.map((m) => ({ maId: m.id, name: txt(m.name), vorher: { vertrag: m.vertrag || "", vertragVerlauf: m.vertragVerlauf || null } })), neu: neu.id, ab, profil: o.kontext.drole }, text: `${neu.label} für ${namen(um.map((m) => txt(m.name)))} ab ${anzeigeTag(ab)}` } };
+}
+async function stundenLesen(o) {
+  const nicht = await lohnRecht(o); if (nicht) return nicht; const p = personenLesen(o.satz, o.welt); if (p.halt) return p; const m = /\bauf\s+(\d{1,3}(?:[.,]\d)?)(?![\d.])/iu.exec(o.satz) || /(\d{1,3}(?:[.,]\d)?)\s*(?:h\b|std|stunden)/iu.exec(o.satz), h = m ? Number(m[1].replace(",", ".")) : 0, sd = sdVon(o.welt), ab = abIm(o.satz, o.jetzt) || berlinTag(o.jetzt);
+  if (!p.personen.length || !(h > 0 && h <= 168)) return { halt: `Josan braucht ${[!p.personen.length && "die Person", !(h > 0 && h <= 168) && "die Stunden je Woche"].filter(Boolean).join(" und ")}. Zum Beispiel: Setz die Wochenstunden von Max Muster auf 35 ab 01.02.` };
+  const ma = p.personen.map((x) => maVon(o.welt).find((y) => txt(y.id) === x.maId)), zeilen = [["Neu je Woche", `${String(h).replace(".", ",")} Stunden`], ["Gilt ab", anzeigeTag(ab)], ...ma.map((y) => { const w = vertragsWochenstunden(sd, y, ab, +sd.zielStunden || undefined); return [txt(y.name), `bisher ${String(w.stunden).replace(".", ",")} Stunden${w.quelle === "eigen" ? "" : w.quelle === "vertragsart" ? ", aus der Vertragsart" : ", Standard"}`]; })];
+  const { vertragMonatZu } = await import("../../lohn/vertragAbFrage.js"), zu = await (o.lesen.vertragMonatZu || vertragMonatZu)(ab.slice(0, 7));
+  return { zeilen, offen: [...(zu ? ["In diesem Zeitraum ist schon ein Monat abgeschlossen. Seine Abrechnung ändert sich dadurch nicht."] : []), "Das Stundenkonto rechnet ab diesem Tag damit."],
+    schritt: { porte: AKTE_TUER.STUNDEN, args: { faelle: ma.map((y) => ({ maId: y.id, name: txt(y.name), vorher: (wochenstundenEintraege(sd, y.id).find((e) => e.ab === ab) || {}).stunden ?? "" })), stunden: h, ab, profil: o.kontext.drole }, text: `${String(h).replace(".", ",")} Wochenstunden für ${namen(ma.map((y) => txt(y.name)))} ab ${anzeigeTag(ab)}` } };
+}
+async function kontoLesen(o) {
+  if (!darfSchreiben("urlaubkonto", o.kontext.drole, rechte(o))) return { halt: `Das Urlaubskonto ändert dein Profil nicht. Das macht: ${["verwaltung", "lohn", "chefin"].filter((d) => darfSchreiben("urlaubkonto", d, rechte(o))).slice(0, 2).map((d) => DROLE_LABEL[d]).join(" oder ")}.` };
+  const p = personenLesen(o.satz, o.welt); if (p.halt) return p; const feld = /übertrag/iu.test(o.satz) ? "uebertrag" : "anspruch", titel = feld === "uebertrag" ? "Übertrag" : "Urlaubsanspruch", m = /\bauf\s+(\d{1,2}(?:[.,]\d)?)(?![\d.])/iu.exec(o.satz) || /(\d{1,2}(?:[.,]\d)?)\s*(?:urlaubs)?tage?\b/iu.exec(o.satz), x = p.personen[0];
+  if (p.personen.length !== 1 || !m) return { halt: `Josan braucht ${[p.personen.length !== 1 && "eine Person", !m && "die Tage"].filter(Boolean).join(" und ")}. Zum Beispiel: Setz den Urlaubsanspruch von Max Muster auf 28 Tage` };
+  const vw = await (o.lesen.verwaltung ? o.lesen.verwaltung() : stand("state:verwaltung")); if (!vw) return { halt: "Die Urlaubskonten sind nicht gelesen. Es wird nichts geändert." }; const k = (vw.urlaubKonto || {})[x.maId]; if (!k) return { halt: `${x.name} hat noch kein Urlaubskonto. Leg es bitte im Schirm „Urlaub“ an.` };
+  const j = (/\b(20\d{2})\b/.exec(o.satz) || [])[1], neu = Number(m[1].replace(",", ".")), zeilen = [["Person", x.name], ["Jahr", String(k.jahr)], [`${titel} bisher`, k[feld] == null || k[feld] === "" ? "aus dem Vertrag" : `${k[feld]} Tage`], [`${titel} neu`, `${neu} Tage`]];
+  if (j && Number(j) !== Number(k.jahr)) return { halt: `Das Konto steht auf ${k.jahr}. Den Wechsel auf ${j} machst du bitte im Schirm „Urlaub“.`, zeilen }; if (k[feld] !== "" && k[feld] != null && Number(k[feld]) === neu) return { halt: "Das steht schon so da.", zeilen };
+  return { zeilen, schritt: { porte: AKTE_TUER.KONTO, args: { maId: x.maId, name: x.name, feld, vorher: k[feld] ?? "", neu, jahr: Number(k.jahr), profil: o.kontext.drole }, text: `${titel} von ${x.name} auf ${neu} Tage setzen` } };
+}
+async function entfernenLesen(o) {
+  if (!stammGruppeDarf("mitarbeiter", o.kontext.drole, rechte(o))) return { halt: "Personen entfernt dein Profil nicht. Das macht die Verwaltung." }; const p = personenLesen(o.satz, o.welt); if (p.halt) return p; if (p.personen.length !== 1) return { halt: "Bitte genau eine Person nennen." };
+  const x = p.personen[0], l = schichten(o, x.name, berlinTag(o.jetzt), "2999-12-31"); return { zeilen: [["Person", x.name], schichtZeile(l)], offen: ["Das lässt sich nicht zurücknehmen. Der Schirm fragt deshalb nach dem Wort LÖSCHEN."], schritt: { porte: "gehZu", args: { ziel: "stamm", view: "stamm" }, text: "Die Stammdaten öffnen; entfernen tust du dort" } };
+}
+
+// ---- les portes ---------------------------------------------------------------
+const zahl = (v) => (v === "" || v == null ? "" : Number(v)), gleich = (a, b) => JSON.stringify(a ?? "") === JSON.stringify(b ?? "");
+/** La fiche fraîche, un seul changement, la porte de l'écran (`stammdatenSchreiben`) ; `aendern` rend la nouvelle fiche ou un refus. */
+async function stammAendern(profil, darf, aendern) {
+  const [{ sSet, sSeriell }, { normSd }, { zustandNeuLesen }] = await Promise.all([import("../../../lib/storage.js"), import("../../../lib/lohn.js"), import("../../../lib/leseFehler.js")]);
+  const r = await sSeriell("app:stammdaten", async () => {
+    const s = await stand("app:stammdaten"); if (!s || !Array.isArray(s.mitarbeiter)) return nein("nicht_gelesen", NICHT); const frisch = normSd(await stammdatenLesen()); if (!darf(frisch.schreibrechte || null)) return nein("recht", "Das gehört nicht zu deinem Bereich.");
+    const neu = aendern(frisch); if (neu.refus) return neu; const ok = await stammdatenSchreiben(neu, { schreiben: sSet, drole: profil }); return ok === false ? nein("nicht_gespeichert", "Der Server hat die Änderung abgelehnt.") : { ok: true };
+  }); zustandNeuLesen(["app:stammdaten"]); return r;
+}
+const GEAENDERT = nein("geaendert", "Das wurde inzwischen geändert. Es wird nichts überschrieben.");
+const spur = async (zeile) => { const { logEreignis } = await import("../../../lib/verlauf.js"); await logEreignis(zeile).catch(() => {}); };
+const lohnDarf = (profil) => (r) => darfSchreiben("lohn", profil, r || undefined) && darfLohnsaetzePflegen(profil);
+async function feldSetzen({ maId, name, feld, vorher, neu, profil, grund }) {
+  if (!FELD[feld]) return nein("feld", "Dieses Feld ändert Josan nicht."); const r = await stammAendern(profil, (w) => stammGruppeDarf(feld === "email" ? "email" : "mitarbeiter", profil, w), (sd) => { const m = sd.mitarbeiter.find((x) => x && x.id === maId); if (!m) return nein("weg", "Diese Person ist nicht mehr da."); if (!gleich(m[feld], vorher)) return GEAENDERT; return { ...sd, mitarbeiter: sd.mitarbeiter.map((x) => (x === m ? { ...m, [feld]: neu } : x)) }; });
+  if (!r.ok) return r; let hinweis = null; await spur({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId, vorher: wort(vorher), nachher: wort(neu), ...(grund ? { grund } : {}), details: { feld, name } });
+  if (feld === "start") { try { const { distanzRepository } = await import("../../einsatzsteuerung/repository.js"); const n = await distanzRepository.adresseGeaendert({ alt: vorher, neu }, null); if (n) hinweis = `${n} Strecken verworfen, weil die Adresse neu ist`; } catch (e) { console.warn("[distanz] invalidierung", e); } }
+  return { ok: true, hinweis };
+}
+async function vertragSetzen({ faelle, neu, ab, profil }) {
+  const { vertragMonatZu } = await import("../../lohn/vertragAbFrage.js"), zu = await vertragMonatZu(ab.slice(0, 7)); if (zu) return nein("monat_zu", zu); let getan = [];
+  const r = await stammAendern(profil, lohnDarf(profil), (sd) => { getan = []; const je = new Map(faelle.map((f) => [f.maId, f])); if (faelle.some((f) => { const m = sd.mitarbeiter.find((x) => x && x.id === f.maId); return !m || !gleich(m.vertrag, f.vorher.vertrag) || !gleich(m.vertragVerlauf, f.vorher.vertragVerlauf); })) return GEAENDERT; return { ...sd, mitarbeiter: sd.mitarbeiter.map((m) => { if (!m || !je.has(m.id)) return m; const p = { ...m, ...vertragWechsel(m, neu, ab) }; getan.push({ maId: m.id, nachher: { vertrag: p.vertrag || "", vertragVerlauf: p.vertragVerlauf || null } }); return p; }) }; });
+  if (!r.ok) return r; for (const f of faelle) await spur({ domaene: "lohn", aktion: "vertragsart_geaendert", ref: { mitarbeiter: f.name }, vorher: f.vorher.vertrag || null, nachher: neu, details: { mitarbeiter: f.name, gueltigAb: ab } }); return { ok: true, getan };
+}
+async function vertragZurueck({ faelle, neu, ab, profil, ergebnis }) {
+  const { vertragMonatZu } = await import("../../lohn/vertragAbFrage.js"), zu = await vertragMonatZu(ab.slice(0, 7)); if (zu) return nein("monat_zu", zu); const je = new Map(((ergebnis && ergebnis.getan) || []).map((g) => [g.maId, g.nachher])), alt = new Map(faelle.map((f) => [f.maId, f.vorher])); if (!je.size) return nein("nichts", "Hier ist nichts zurückzunehmen.");
+  const r = await stammAendern(profil, lohnDarf(profil), (sd) => ([...je].some(([id, n]) => { const m = sd.mitarbeiter.find((x) => x && x.id === id); return !m || !gleich(m.vertrag, n.vertrag) || !gleich(m.vertragVerlauf, n.vertragVerlauf); }) ? GEAENDERT : { ...sd, mitarbeiter: sd.mitarbeiter.map((m) => (m && je.has(m.id) ? { ...m, vertrag: alt.get(m.id).vertrag || undefined, vertragVerlauf: alt.get(m.id).vertragVerlauf || undefined } : m)) }));
+  if (r.ok) for (const f of faelle) await spur({ domaene: "lohn", aktion: "vertragsart_geaendert", ref: { mitarbeiter: f.name }, vorher: neu, nachher: f.vorher.vertrag || null, grund: RUECKNAHME, details: { mitarbeiter: f.name, gueltigAb: ab } }); return r;
+}
+async function stundenSetzen({ faelle, stunden, ab, profil }, grund = null) {
+  const da = (sd, id) => (wochenstundenEintraege(sd, id).find((e) => e.ab === ab) || {}).stunden ?? ""; const r = await stammAendern(profil, lohnDarf(profil), (sd) => (faelle.some((f) => !gleich(zahl(da(sd, f.maId)), zahl(f.vorher))) ? GEAENDERT : faelle.reduce((s, f) => wochenstundenSetzen(s, f.maId, ab, f.neu ?? stunden), sd)));
+  if (r.ok) for (const f of faelle) await spur({ domaene: "lohn", aktion: "vertragsvolumen_geaendert", ref: { mitarbeiter: f.name }, vorher: f.vorher, nachher: f.neu ?? stunden, ...(grund ? { grund } : {}), details: { mitarbeiter: f.name, einheit: "h/Woche", gueltigAb: anzeigeTag(ab) } }); return r;
+}
+async function kontoSetzen({ maId, feld, vorher, neu, jahr, name }) {
+  const [{ verwaltungRepository }, { verlaufAkteur }, { urlaubOpJeton }] = await Promise.all([import("../../verwaltung/repository.js"), import("../../../lib/verlauf.js"), import("../../verwaltung/urlaubOp.js")]), vw = await stand("state:verwaltung"), k = vw && (vw.urlaubKonto || {})[maId]; if (!k) return nein("nicht_gelesen", "Das Urlaubskonto ist nicht gelesen. Es wird nichts geändert.");
+  if (Number(k.jahr) !== jahr || !gleich(k[feld], vorher)) return GEAENDERT; const basis = { anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", ...(k.urlaubOpsNr != null ? { opsNr: +k.urlaubOpsNr || 0 } : {}) };
+  await verwaltungRepository.urlaubSpeichern(maId, { anspruch: basis.anspruch, genommen: basis.genommen === "" ? 0 : basis.genommen, uebertrag: basis.uebertrag === "" ? 0 : basis.uebertrag, jahr, basis, opId: urlaubOpJeton(), [feld]: neu }, (verlaufAkteur() || {}).name || null);
+  try { const { queryClient } = await import("../../../data/queryClient.js"); queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* l'écran se relit seul */ } return { ok: true, name };
+}
+export const akteTueren = () => ({
+  [AKTE_TUER.FELD]: (a) => feldSetzen(a), personFeldZurueck: (a) => feldSetzen({ ...a, vorher: a.neu, neu: a.vorher, grund: RUECKNAHME }),
+  [AKTE_TUER.VERTRAG]: vertragSetzen, vertragsartZurueck: vertragZurueck,
+  [AKTE_TUER.STUNDEN]: (a) => stundenSetzen(a), wochenstundenZurueck: (a) => stundenSetzen({ ...a, faelle: a.faelle.map((f) => ({ ...f, vorher: a.stunden, neu: f.vorher })) }, RUECKNAHME),
+  [AKTE_TUER.KONTO]: kontoSetzen, urlaubskontoZurueck: (a) => kontoSetzen({ ...a, vorher: a.neu, neu: a.vorher }),
+});
+
+// ---- les phrases ---------------------------------------------------------------
+const VERB = "^(?:bitte\\s+)?(?:änder|aender|setz|stell|trag|korrigier|aktualisier|berichtig|erhöh|leg|gib|mach|wechs)\\S*\\b", KEIN = /\b(?:aufgabe|baustelle|kunde|kunden|fahrzeug|unterkunft|projekt|schicht|erinnerung|frist)\b/iu, g = (id, titel, re, lesen, mehr = {}) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: null, schirme: ["stamm"], re, passt: (s) => !KEIN.test(s), lesen, ...mehr });
+export const AKTE_GESTEN = Object.freeze([
+  g("vertragsart", "Vertrag ändern", new RegExp(`${VERB}.*(?:vollzeit|teilzeit|werkstudent|minijob|geringfügig)`, "iu"), vertragLesen, { schirme: ["loehne"] }),
+  g("wochenstunden", "Wochenstunden ändern", new RegExp(`${VERB}.*\\b(?:wochenstunden|vertragsstunden|stunden\\s+(?:pro|je|in\\s+der)\\s+woche)`, "iu"), stundenLesen, { schirme: ["loehne"] }),
+  g("urlaubskonto", "Urlaubskonto ändern", new RegExp(`${VERB}.*\\b(?:urlaubsanspruch|(?:urlaubs)?übertrag)`, "iu"), kontoLesen, { schirme: ["urlaubverw"] }),
+  g("person_entfernen", "Person entfernen", /^(?:bitte\s+)?(?:entfern|lösch|nimm)\S*\s+(?:(?:den|die|herrn?|frau)\s+)?(?:mitarbeiter(?:in)?|person)\s/iu, entfernenLesen, { stufe: STUFE.ZEIGEN, auftrag: "oeffnen" }),
+  g("person_feld", "Angabe ändern", new RegExp(`${VERB}.*(?:telefon|handy|mobil|rufnummer|e-?mail|\\bmail|geburtstag|geburtsdatum|eintritt|startpunkt|wohnort|anschrift|adresse)`, "iu"), feldLesen, { passt: (s, welt) => !KEIN.test(s) && !!Object.keys(FELD).find((k) => FELD[k].re.test(wertIm(s).kopf)) && maVon(welt).length > 0 }),
+]);

@@ -25,7 +25,7 @@ vorbereiten:Bereite+vor bearbeiten:Bearbeite bestätigen:Bestätige setzen:Setz 
 zuweisen:Weise+zu zuteilen:Teile+zu zuordnen:Ordne+zu kopieren:Kopiere duplizieren:Dupliziere übernehmen:Übernimm
 füllen:Fülle auffüllen:Fülle besetzen:Besetze suchen:Such finden:Finde fragen:Frag nachfragen:Frag anfragen:Frag tauschen:Tausche zurücknehmen:Nimm+zurück
 erstellen:Erstell machen:Mache zusammenstellen:Stell+zusammen einladen:Lade+ein hochladen:Lade+hoch buchen:Buche beantragen:Beantrage beenden:Beende abschließen:Schließ+ab
-simulieren:Simuliere vergleichen:Vergleiche prüfen:Prüfe vorschlagen:Schlag+vor speichern:Speichere starten:Starte übersetzen:Übersetz genehmigen:Genehmige bewilligen:Bewillige stornieren:Storniere einspielen:Spiel+ein bereinigen:Bereinige vorlesen:Lies+vor
+simulieren:Simuliere vergleichen:Vergleiche prüfen:Prüfe vorschlagen:Schlag+vor speichern:Speichere starten:Starte übersetzen:Übersetz genehmigen:Genehmige bewilligen:Bewillige stornieren:Storniere einspielen:Spiel+ein bereinigen:Bereinige ändern:Ändere umstellen:Stell+um entfernen:Entferne vorlesen:Lies+vor
 `.trim().split(/\s+/).map((z) => { const [inf, r] = z.split(":"), [imp, zu = ""] = r.split("+"); return [inf, { imp, zu }]; })));
 /** « … einzuplanen », « … zu planen » : après « Wärst du so nett, … ». */
 const MIT_ZU = Object.freeze(Object.fromEntries(Object.entries(DE).map(([inf, v]) => [v.zu ? `${v.zu}zu${inf.slice(v.zu.length)}` : `zu ${inf}`, v])));

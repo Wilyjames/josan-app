@@ -74,3 +74,16 @@ it("niemand sieht mehr als sein Menü : das Urlaubskonto nur mit « Urlaub », d
     const e = frag(p, t, reich()); expect(id(e), `${p} ${t}`).toBe(q); expect(darfFrage(q, { drole: p })).toBe(ansichtenVon(p).includes(sicht)); expect(!!e.refus, `${p} ${t}`).toBe(!ansichtenVon(p).includes(sicht)); if (e.refus) expect(e.refus.text).not.toMatch(/4711|20 Tage/);
   }
 });
+
+describe("Zu zweit frei, und wer lange fehlt", () => {
+  const lang = () => reich({ antraege: [U({ id: "l1", typ: "krank", name: "Anna Musterfrau", von: "2026-12-07", bis: "2026-12-11", status: "genehmigt", detail: "Bandscheibe" }), U({ id: "l2", typ: "krank", name: "Anna Musterfrau", von: "2026-12-12", bis: "2026-12-18", status: "genehmigt" }), U({ id: "l3", name: "Beispiel Ben", von: "2026-12-15", bis: "2026-12-17", status: "genehmigt" })] });
+  it("Können beide gleichzeitig Urlaub haben : Schichten, Abwesenheiten, wer sonst fehlt", () => {
+    for (const s of ["Können Max Muster und Anna Musterfrau gleichzeitig Urlaub haben?", "Können Max und Anna gleichzeitig Urlaub haben?", "Dürfen Max Muster und Anna Musterfrau zusammen Urlaub nehmen?"]) { const e = frag("verwaltung", s); expect(id(e), s).toBe("plan-f8"); expect(e.antwort.kopf, s).toContain("Max Muster und Anna Musterfrau, in den nächsten 90 Tagen: Es stehen noch 5 Schichten im Plan, aber nie beide zusammen."); expect(text(e), s).toContain("Sonst schon weg: Beispiel Ben"); }
+    expect(text(frag("verwaltung", "Können Max Muster und Anna Musterfrau diese Woche beide frei haben?"))).toContain("KW 51");
+    expect(frag("verwaltung", "Können Max Muster und Nico Fremd gleichzeitig Urlaub haben?").antwort.kopf).toContain("beide Personen");
+  });
+  it("länger als eine Woche : anschließende Abwesenheiten zählen zusammen ; der Grund bleibt ungesagt", () => {
+    for (const s of ["Wer ist länger als eine Woche krank?", "Wer fehlt länger als eine Woche?", "Wer ist seit mehr als 7 Tagen weg?"]) { const e = frag("verwaltung", s, lang()); expect(id(e), s).toBe("plan-f8"); expect(e.antwort.kopf, s).toBe("1 Person fehlt länger als 7 Tage."); expect(e.antwort.zeilen.map((z) => z.text), s).toEqual(["Anna Musterfrau: 07.12.2026 bis 18.12.2026, 12 Tage"]); expect(text(e), s).not.toMatch(/krank|Bandscheibe/i); }
+    expect(frag("verwaltung", "Wer ist länger als zwei Wochen krank?", lang()).antwort.kopf).toBe("Niemand fehlt gerade länger als 14 Tage."); expect(frag("material", "Wer ist länger als eine Woche krank?", lang()).refus.code).toBe("kein_recht");
+  });
+});
