@@ -64,7 +64,7 @@ function KategorieWahl({ liste, wert, onWahl, busy }) {
   );
 }
 
-export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", busy = false, onSenden, onAbbrechen, start = null, kategorien = null, toast = null }) {
+export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", busy = false, onSenden, onAbbrechen, start = null, kategorien = null, toast = null, abgelehnt = null }) {
   const o = vorschauVorgaben(zeile, name);
   const [f, setF] = useState(() => (start ? { ...o, ...start } : o));
   const [fehler, setFehler] = useState("");
@@ -162,11 +162,15 @@ export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", 
             {belegZuschnittAn() && ids.length > 0 && <span className="glv-klein">{tt("An Lexoffice geht nur das zugeschnittene PDF.")}</span>}
             <div className="glv-anhangreihe">{ids.map((id, i) => <Anhang key={id} id={id} nr={i + 1} toast={toast} />)}</div>
           </div>
+          {/* 24.12 : le pied reste visible (le bouton était sous le bord : 1993 pour un écran de 844) ; un refus s'écrit au-dessus du bouton, jusqu'au prochain essai */}
+          <div className="glv-fuss" data-anker="kraftstoff.lexoffice-vorschau-fuss">
+          {abgelehnt && !busy && !fehler && <p className="kf-chip rot glv-fehler" role="alert" data-anker="kraftstoff.lexoffice-vorschau-abgelehnt">⚠ {tt(abgelehnt.text)}{abgelehnt.grund ? <> {tt("Grund")}: {tt(abgelehnt.grund)}</> : null}</p>}
           {fehler && <p className="kf-chip rot glv-fehler" role="alert" data-anker="kraftstoff.lexoffice-vorschau-fehler">⚠ {fehler}</p>}
           <div className="glv-knoepfe">
             <button type="button" className="btn-ghost" disabled={busy} data-anker="kraftstoff.lexoffice-vorschau-abbrechen" onClick={onAbbrechen}>{tt("Abbrechen")}</button>
             <button type="button" className="btn-prim glv-senden" disabled={busy} data-anker="kraftstoff.lexoffice-vorschau-senden" onClick={senden}>
               {busy ? tt("Wird gesendet …") : tt("An Lexoffice senden")}</button>
+          </div>
           </div>
         </div>
       </div>
