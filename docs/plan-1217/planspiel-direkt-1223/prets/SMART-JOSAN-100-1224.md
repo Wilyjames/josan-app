@@ -158,10 +158,11 @@ Lot 5ed2354a1ad (`c4/z0-josan-profile-1224`, réuni avec zug17). « Vu » = dans
 
 <!-- S5-ANFANG -->
 ## Part de S5 : la Lage de chaque profil, « Josan denkt mit », « Verbunden »
-Essayé dans l'app montée au banc, monde inventé, clés de production. Pas essayé : la vraie base, un vrai téléphone, le mode sombre. Trois lots, tous dans « À poser », aucune clé neuve, aucune migration :
+Essayé dans l'app montée au banc, monde inventé, clés de production. Pas essayé : la vraie base, un vrai téléphone, le mode sombre. Quatre lots, tous passés par « À poser », aucune clé neuve, aucune migration :
 - **A** `c4/josan-tut-es-1224` @ e425106d755
 - **B** `c4/lage-smart-sichtbar-1224` @ 5afd716baff
 - **C** `c4/verbunden-zwoelf-1224` @ d75ff4447fb
+- **D** `c4/josan-einspringen-1224` @ 6c1b5f94664
 
 ### Les 12 lignes de S5-LAGE.md
 | Ligne | État | Preuve |
@@ -184,7 +185,7 @@ Essayé dans l'app montée au banc, monde inventé, clés de production. Pas ess
 |---|---|
 | Demander une pièce, une confirmation ou un accord sans quitter la page | fait, lot A : aperçu, envoi, vraie demande dans la base du banc ; deuxième touche : « Heute schon gefragt » ; une personne sans compte est nommée |
 | Où | sous chaque chose de « Bei dir », dans la bande et dans la fenêtre de Josan ; jamais en haut (ordre 556) |
-| Une Schicht sans personne : demander à un remplaçant « Kannst du einspringen? » | **MANQUE** : il faut un Ja / Nein chez le Mitarbeiter et la réponse chez la Disposition. « Besetzen » mène déjà au bon Kasten |
+| Une place vide : demander à un remplaçant « Kannst du einspringen? » | fait, lot D : trois personnes à la fois, réponse Ja ou Nein dans l'app du Mitarbeiter, retour sur la même carte ; essayé en entier à 390 et 360. Pas de cloche chez la Disposition quand la réponse arrive : elle la lit sur la carte ou dans les Anforderungen |
 
 ### Les 4 lignes de S4-VERBUNDEN.md
 | Ligne | État | Preuve |
