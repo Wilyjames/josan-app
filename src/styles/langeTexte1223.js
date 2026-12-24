@@ -310,5 +310,11 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl td:first-child>.wchip{margin:.25rem 0 0!important}
  .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl td:first-child>.vb-leiste{padding:0;margin:.375rem 0 0;justify-content:flex-start}
 }
+/* ⑲ MA-TELEFON 24.12, téléphone, Dokumente : le même tableau, des colonnes trois fois moins larges, le nom reste à gauche */
+@media (max-width:40rem){
+ .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl th{white-space:normal;letter-spacing:0;text-transform:none;font-size:var(--fs-xs);line-height:1.3;vertical-align:bottom;hyphens:auto;overflow-wrap:anywhere}
+ .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl :is(th,td):not(:first-child){min-width:6.75rem;max-width:7.5rem;padding-inline:.375rem}
+ .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl :is(th,td):first-child{min-width:11rem;max-width:11rem}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
