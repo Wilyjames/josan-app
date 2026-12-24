@@ -87,8 +87,8 @@ export default function ZielDetailPremium({ modell, P, darf, melden, neu, zuruec
         zahlFuss={gap == null ? null : `${signiert(gap, tt("Pkt."))} ${tt(gap < 0 ? "unter Soll" : "zum Soll")}`} fussTon={gap == null ? null : gap < 0 ? "gefahr" : "ok"} />
       <ul className="zpl-zahlen" aria-label={tt("Ziel")}>
         <Kennzahl anker="soll" label="Soll" wert={sollWert != null ? prozent(sollWert) : "—"} fuss={tt(HERKUNFT[z.soll && z.soll.herkunft] || "")} />
-        <Kennzahl anker="erreichbar" label="Erreichbar" wert={z.erreichbar != null ? prozent(z.erreichbar) : "—"} fuss={tt(z.erreichbar != null ? "Mittel der 4 besten Wochen" : "Zu wenig Verlauf")} />
-        <Kennzahl anker="trend" label="Tendenz" wert={trend ? signiert(trend.delta, tt("Pkt.")) : "—"} fuss={tt(trend ? "letzte 4 Wochen gegen die 4 davor" : "Zu wenig Verlauf")} ton={trend && trend.delta <= -1 ? "gefahr" : null} />
+        <Kennzahl anker="erreichbar" label="Erreichbar" wert={z.erreichbar != null ? prozent(z.erreichbar) : "—"} fuss={tt(z.erreichbar == null ? "Zu wenig Verlauf" : z.erreichbar_aus >= 2 && z.erreichbar_aus < 4 ? `aus ${z.erreichbar_aus} Wochen` : "Mittel der 4 besten Wochen")} />
+        <Kennzahl anker="trend" label="Tendenz" wert={trend ? signiert(trend.delta, tt("Pkt.")) : "—"} fuss={tt(!trend ? "Zu wenig Verlauf" : trend.letzte === 4 && trend.davor === 4 ? "letzte 4 Wochen gegen die 4 davor" : `letzte ${trend.letzte} Wochen gegen die ${trend.davor} davor`)} ton={trend && trend.delta <= -1 ? "gefahr" : null} />
         <Kennzahl anker="schritte" label="Stellschrauben" wert={(z.parameter || []).length} fuss={tt("Fristen der Schritte")} ton="nacht" />
       </ul>
       {(z.wochen || []).length ? (

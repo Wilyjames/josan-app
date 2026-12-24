@@ -26,7 +26,7 @@ const JETZT = new Date("2026-12-23T09:00:00Z");
 const EL = { drole: "einsatzleiter", person: { name: "Eva Einsatz" } }; const M = { drole: "master", person: { name: "Mia Master" } };
 const karte = (satz, { kontext = M, welt = WELT, lesen = {}, jetzt = JETZT } = {}) => { const b = bueroBefehl(satz, { welt, kontext, jetzt }); return b && b.buero ? bueroLesen(b, { welt, kontext, jetzt, lesen: { ohneKonto: async () => [], ist: async () => ({}), ln: async () => ({}), ...lesen } }) : Promise.resolve(b); };
 const gesendet = []; const geoeffnet = [];
-const T = () => mitBueroTueren({ sende: async (n) => { gesendet.push(n); return {}; }, gehZu: (z) => { geoeffnet.push(z); } });
+const T = () => mitBueroTueren({ sende: async (n) => { gesendet.push(n); return {}; }, gehZu: (z) => { geoeffnet.push(z); }, planWarten: 40 });
 const ja = (b, kontext = M) => auftragAusfuehren(b.auftrag, { akteur: { name: kontext.person.name, rolle: kontext.drole }, tueren: T(), speicher: null, frage: "x" });
 const zurueck = (lauf) => rueckgaengigAusfuehren(lauf, { tueren: T(), akteur: { name: "Mia Master" } });
 const grund = (b) => b.pruefungen.at(-1).text;
@@ -151,7 +151,7 @@ describe("nouvelles et plan", () => {
   });
   it("le plan : la phrase passe au Planungsassistent, une fois, sur la semaine nommée ; sans la vue Plan : rien", async () => {
     const b = await karte("Kopiere die Woche 52 auf die Woche 53", { kontext: EL }); expect(b.auftrag).toMatchObject({ id: "oeffnen", stufe: "zeigen" }); expect(b.entwurf.zeilen).toContainEqual(["Woche", "KW 52"]);
-    expect((await ja(b, EL)).ok).toBe(true); expect(geoeffnet).toEqual([{ view: "plan", weekTag: "KW52" }]); expect(satzAbholen()).toBe("Kopiere die Woche 52 auf die Woche 53"); expect(satzAbholen()).toBe("");
+    expect((await ja(b, EL)).ok).toBe(true); expect(geoeffnet).toEqual([{ view: "plan", weekTag: "KW52" }]); expect(b.auftrag.schritte[0].args.ja).toBe(true); expect(satzAbholen()).toBe("Kopiere die Woche 52 auf die Woche 53"); expect(satzAbholen()).toBe("");   // 24.12 : la phrase part avec le Ja ; sans retour du plan, « ouvert » comme hier
     expect(bueroBefehl("Kopiere die Woche 52 auf die Woche 53", { welt: WELT, kontext: { drole: "unterkunft" }, jetzt: JETZT })).toBeNull();
   });
 });

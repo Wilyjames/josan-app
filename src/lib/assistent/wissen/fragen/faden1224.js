@@ -29,7 +29,7 @@ const FUELL = new Set("und aber dann auch noch mal bitte so denn wie was ist mit
 const NEIN = /^(?:(?:nein|nee|nö|ne|halt|stopp|quatsch|falsch|sorry|entschuldigung|moment|ach)(?=[\s,.!–-])[\s,.!–-]*)+/iu;
 const MEINTE = /^(?:ich\s+)?(?:meinte?|meine|wollte|(?:hab|habe)(?=\s.*gemeint))(?:\s+(?:doch|eigentlich|natürlich|aber|den|die))*\s+(.+?)(?:\s+gemeint)?$|^gemeint\s+(?:ist|war|waren|sind)\s+(.+)$|^(?:sondern|lieber|stattdessen|doch)\s+(.+)$/iu;
 const SONDERN = /^nicht\s+.+?[, ]+sondern\s+(.+)$/iu;
-const WARUM = /^(?:warum|wieso|weshalb)(?:\s+(?:das|denn|denn das|nicht|ist das so|ist das denn so|so(?:\s+(?:viele?|wenige?|hoch|niedrig|teuer|spät|früh|lange))?))?$|^(?:woher|wie) (?:weißt du das|kommt das|hast du das|kommst du darauf|kommst du drauf|kommt das zustande)(?: denn)?$/iu;
+const WARUM = /^(?:warum|wieso|weshalb)(?:\s+(?:das|denn|denn das|nicht|ist das so|ist das denn so|(?:steht|seh\S*|kommt) (?:ich )?(?:das|dies\S*|es)(?: (?:da|hier|dort|so))?|so(?:\s+(?:viele?|wenige?|hoch|niedrig|teuer|spät|früh|lange))?))?$|^(?:woher|wie) (?:weißt du das|kommt das|hast du das|kommst du darauf|kommst du drauf|kommt das zustande)(?: denn)?$/iu;
 const ZEIG = /^(?:bitte\s+)?(?:zeig|zeige|öffne|mach)\s+(?:mir\s+|uns\s+)?(?:das|es|den|die|ihn|sie|dies)(?:\s+(?:mal|bitte|auf|an|doch|genauer))*$|^(?:zeig|zeigs|zeig's)(?:\s+(?:mir|uns))?(?:\s+(?:mal|bitte))*$|^(?:das|es)\s+(?:zeigen|öffnen)$/iu;
 const SCHICK = /^(?:kannst du\s+)?(?:schick|schicke|schreib|schreibe|sende|send|sag|sage|leite|teil|teile)\s+(.+)$/iu, SCHICKEN = /^(?:kannst du|bitte)\s+(.+?)\s+(?:schicken|schreiben|senden|sagen|mitteilen|weiterleiten)$/iu;
 const GEGENSTAND = ganz(String.raw`(?:das|es|dies|bescheid|die antwort|diese antwort|diese info|die info|die liste)`, "iu");
@@ -96,7 +96,7 @@ export function folgeLesen(roh, G, o = {}) {
   if (DANKE.test(q)) return { f: F("Gern.") };
   const w = flach(q), wahl = L(o.wahl).filter((v) => flach(v.text) === w), teil = wahl.length ? wahl : L(o.wahl).filter((v) => teile(q).length <= 3 && teile(q).every((x) => teile(v.text).includes(x))); if (teil.length === 1) return { satz: teil[0].frage };   // Josan a demandé « Wen meinst du? » : le nom suffit
   const nochNicht = () => ({ f: F("Die Antwort davor lese ich gerade noch. Frag bitte gleich noch einmal.") }), nichts = { f: F("Davor hast du mich noch nichts gefragt.", { mehr: ["Stell mir zuerst eine Frage, zum Beispiel: Wer arbeitet morgen?"] }) }, leer = G && G.wartet, fehlt = G && G.rueck ? { f: F("Dafür fehlt mir noch deine Antwort.", { mehr: [G.kopf] }) } : null;
-  if (WARUM.test(k)) return !G ? nichts : leer ? nochNicht() : fehlt || { f: warumAntwort(G, heute) };
+  if (WARUM.test(k)) return !G || (z && z.drole === null && /^Gut, ich (?:mache|frage) n/u.test(G.kopf || "")) ? (z && z.drole === null ? null : nichts) : leer ? nochNicht() : fehlt || { f: warumAntwort(G, heute) };
   if (ZEIG.test(k)) return !G ? nichts : leer ? nochNicht() : G.geste ? { geste: G.geste } : { f: F("Dazu gibt es keine eigene Seite zum Öffnen.", { mehr: ["Alles, was ich dazu gelesen habe, steht in der Antwort."] }) };
   const an = SCHICK.exec(k) || SCHICKEN.exec(k); if (an) return schicken(an[1], G || {}, z, !G ? nichts : leer ? nochNicht() : fehlt);
   if (!G) return null;
@@ -178,7 +178,7 @@ function warumAntwort(G, heute) {
   if (G.refus) return F(G.kopf, { mehr: ["Das hängt an deinem Profil in der App."] });
   if (/nicht gelesen/u.test(G.kopf)) return F("Ich konnte die Daten dafür gerade nicht lesen, deshalb sage ich dazu nichts.", { grenze: G.grenze || "", gesten: G.geste ? [G.geste] : [] });
   const s = G.stand || {}, fuer = [s.person, s.baustelle, s.kunde, s.fahrzeug, s.artikel, s.haus, s.auftrag, s.zeit && s.zeit.genannt ? (s.zeit.tag ? (s.zeit.tag === heute ? `heute, ${datum(heute)}` : tagWort(s.zeit.tag)) : zeitText(s.zeit, heute, G.zeitWort)) : ""].filter(Boolean);
-  const z = L(G.zeilen).slice(0, 4);
+  const z = L(G.zeilen).filter((t) => !/\?\s*$/u.test(txt(t))).slice(0, 4);
   return F(G.quelle ? `Das steht so hier: ${G.quelle}.` : "Das steht so in den Daten der App.", {
     mehr: [fuer.length ? `Geschaut habe ich nach: ${fuer.join("; ")}.` : "", G.kopf ? `Daraus folgt: ${G.kopf}` : "", z.length ? `Dazu gehört: ${z.map((t) => t.replace(/[.\s]+$/u, "")).join("; ")}.` : ""], grenze: G.grenze || "", gesten: G.geste ? [G.geste] : [] });
 }

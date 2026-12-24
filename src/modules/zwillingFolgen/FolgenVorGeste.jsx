@@ -51,6 +51,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-blatt::backdrop{background:rgb(4 12 20 / .5)}
 .zfg-blatt>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;margin:0 -16px;padding:12px 8px 8px 16px;border-bottom:1px solid var(--linie-weich);background:var(--flaeche)}
 .zfg-blatt>header .zfg-satz{gap:2px 10px}
+.zfg-blatt>header>.zfg-zu:not(#zfg){flex:none}
 .zfg-zu{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--tx-body);font-size:var(--fs-xl);line-height:1}
 .zfg-blatt .zfg-auf{margin:0;border:0}
 .zfg-blatt .zfg-auf>.zfg-tun{position:sticky;bottom:calc(-1 * max(12px,env(safe-area-inset-bottom)));margin:8px -16px 0;padding:10px 16px 12px;border-top:1px solid var(--linie-weich);background:var(--flaeche)}`;
@@ -157,6 +158,8 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   const e = erg.k === schluessel ? erg.e : undefined;
   const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel) }) : null), [e]);
   const plan = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
+  // « Übernehmen » seulement quand l'app sait inscrire la solution elle-même (un remplaçant, un véhicule) ; « Bett suchen » reste un pas à faire, dit sous « Ansehen »
+  const kann = useMemo(() => { try { return !!(plan && plan.art === "besser" && gesteAus(e.r, plan, { ruf: "probe" })); } catch { return false; } }, [e, plan]);
   const mitKette = kette && (geste === "urlaub" || geste === "krank") && !!(daten && daten.antrag && daten.antrag.id != null);
   if (!q) return mehr;                                             // geste inconnu, ou pas le droit de lire le plan : l'écran d'hier
   if (e === undefined) return still ? mehr : <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
@@ -186,7 +189,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
   return <FolgenZeile nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
-    onNehmen={R.nehmen ? nehmen : null} onStadt={e.stadt ? stadt : null} />;
+    onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} />;
 }
 
 /** Qui voit les montants : la règle de la ville (direkt/ich.js), chargée à la demande. Profil inconnu : non. */

@@ -43,7 +43,7 @@ export const VERBEN = Object.freeze({
     en: ["missing", "lack"], tr: ["eksik"], pl: ["brak", "brakuje"], ro: ["lipse", "lipsa"],
   },
   zeig: {
-    de: ["zeig", "zeige", "liste", "welche", "welcher", "welches", "wie", "wo", "was"],
+    de: ["zeig", "zeige", "offne", "oeffne", "liste", "welche", "welcher", "welches", "wie", "wo", "was"],   // Z0 24.12 : « Öffne den Plan » wurde als englisches « plan » (einplanen) gelesen
     fr: ["montre", "affiche", "quels", "quelles", "quel", "quelle", "combien", "comment", "ou", "que", "qu"],
     en: ["show", "list", "which", "what", "where", "how"],
     tr: ["goster", "hangi", "ne", "nerede", "nasil", "kac"],
@@ -565,7 +565,10 @@ export function lesen(text, optionen = {}) {
   //  Hors de ces deux cas, l'ordre de la table décide comme avant.
   const objektWort = new Map(o.alle.map((x) => [x.text, x.id]));
   const verbKandidaten = roh ? alleAusTabelle(z ? z.verben : VERBEN, n, sprache)
-    .filter((x) => !objektWort.has(x.text) || objektWort.get(x.text) === x.id) : [];
+    .filter((x) => !objektWort.has(x.text) || objektWort.get(x.text) === x.id)
+    // Z0 24.12 : dans une phrase allemande, « Plan » au milieu de la phrase est le nom (« Öffne den 22.12. im Plan », « das Recht „Plan schreiben“ »),
+    // pas le verbe anglais « plan ». En tête (« Plan Hanau am Montag »), il reste l'ordre.
+    .filter((x) => !(sprache === "de" && x.id === "plane" && x.text === "plan" && !/^(?:bitte\s+)?plan/u.test(n))) : [];
   const v = verbKandidaten.length
     ? verbKandidaten.filter((x) => x.text === verbKandidaten[0].text)
       .sort((a, b) => b.laenge - a.laenge)[0]

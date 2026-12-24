@@ -30345,7 +30345,7 @@
   {
    "quelle": "D2",
    "id": "D2.tagesbericht3.114",
-   "was": "Filtre de paie de Wily : aucune ligne portant une racine de paie/absence n'est proposée au Tagesbericht",
+   "was": "Filtre de paie de Josan : aucune ligne portant une racine de paie/absence n'est proposée au Tagesbericht",
    "beleg": "src/modules/tagesbericht/josan.js:90",
    "art": "stufe",
    "standard": 0,

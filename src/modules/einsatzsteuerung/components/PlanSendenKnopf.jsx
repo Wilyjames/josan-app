@@ -117,7 +117,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   //  URGENCE KW44 (relève, 24.10) : LA LIGNE DIT AUSSI CEUX QU'ELLE NE PEUT
   //  PAS SERVIR. `planSendenLage` rend `alle` ET `mitFiche` ; la ligne ne
   //  montrait que `mitFiche`, et quand la dette était soldée elle affirmait
-  //  « Alle Eingeplanten haben den Plan erhalten » — alors que les eingeplante
+  //  « Alle Eingeplanten haben den Plan erhalten » (24.12 : « An alle Eingeplanten gesendet », la base ne sait que l'envoi) — alors que les eingeplante
   //  SANS fiche Mitarbeiter (ceux que l'import du classeur laisse sans
   //  dossier) sont bien eingeplant, ne reçoivent rien, et n'étaient comptés
   //  nulle part. Ils se disent maintenant en toutes lettres, dans l'idiome de
@@ -137,13 +137,13 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
       freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
       .then((ok) => { if (ok === true) sendungMelden(week, lage.einsaetze); return ok; }).then((ok) => { if (ok === true) planGesendetMelden(week, lage.zuSenden); return ok; }).catch((e) => toast(e && e.message ? e.message : String(e), "err")); };
   return (
-    <>{besterPlanVorSendenAn() && <BesterPlanVorSenden week={week} darf={darf} toast={toast} onSoSenden={n > 0 && !aktenFehlen ? senden : null} />}{/* au-dessus de la ligne et HORS du dépliant du téléphone (ordre COORD 24.12.) ; clé éteinte : rien */}<DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null} offen={nichtGesendetHinweisAn() && n > 0}>
+    <>{besterPlanVorSendenAn() && <BesterPlanVorSenden week={week} darf={darf} toast={toast} onSoSenden={n > 0 && !aktenFehlen ? senden : null} lage={lage} />}{/* au-dessus de la ligne et HORS du dépliant du téléphone (ordre COORD 24.12.) ; clé éteinte : rien */}<DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null} offen={nichtGesendetHinweisAn() && n > 0}>
       <div className="geld-banner no-print reihe" data-anker={ANKER_ZEILE}>
         <b>📨 {tt("Plan senden")}</b>
         <span className="fns">{aktenFehlen ? tt("Die Mitarbeiter sind gerade nicht geladen. Wer den Plan hat, steht hier noch nicht.") : n
           ? `${n} / ${lage.mitFiche.length} ${lage.veraltet.length ? tt("haben den aktuellen Plan noch nicht erhalten") : tt("haben den Plan noch nicht erhalten")}`   // revue 11.11 TRANCHÉ : la phrase reste vraie quand le compteur porte aussi les modifications
-          : ohneAkte.length ? `${lage.mitFiche.length} / ${lage.mitFiche.length} ${tt("haben den Plan erhalten")}`
-            : tt("Alle Eingeplanten haben den Plan erhalten")}</span>{letzter && <span className="fns" data-testid="plan-senden-letzter">{tt("Zuletzt gesendet")}: {versandWort(letzter)}</span>}
+          : ohneAkte.length ? `${tt("An")} ${lage.mitFiche.length} / ${lage.mitFiche.length} ${tt("gesendet")}`
+            : tt("An alle Eingeplanten gesendet")}</span>{letzter && <span className="fns" data-testid="plan-senden-letzter">{tt("Zuletzt gesendet")}: {versandWort(letzter)}</span>}
         {pruefung === "fehler" && <span className="wchip red" data-testid="plan-senden-pruefung">⚠ {tt("Prüfung nicht möglich")}</span>}
         {!aktenFehlen && ohneAkte.length > 0 && <span className="wchip amber"
           title={ohneAkte.join(", ")}>⚠ {ohneAkte.length} {tt("eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan")}</span>}

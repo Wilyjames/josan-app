@@ -22,7 +22,7 @@ import { frage } from "../../../lib/frage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { urlaubKontoAnzeige } from "../logic.js";
 import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js";
-import { verwaltungRepository } from "../repository.js";   // P1 P37 : la porte existante, appelée avec son 4e argument `opts` (le passe-plat de hooks.js reste celui de Q22)
+import { zahl } from "../urlaubVoraus1223.js"; import { verwaltungRepository } from "../repository.js";   // P1 P37 : la porte existante, appelée avec son 4e argument `opts` (le passe-plat de hooks.js reste celui de Q22)
 
 /** Les Mitarbeiter dont le compte est écrit sur une année ANTÉRIEURE à `jahr`. */
 function kontenImVorjahr(mitarbeiter, urlaubKonto, jahr) {
@@ -36,8 +36,8 @@ function kontenImVorjahr(mitarbeiter, urlaubKonto, jahr) {
 function jahreswechselVorschau(liste, urlaubKonto, jahr, kontoOpts) {
   return liste.map((m) => {
     const a = urlaubKontoAnzeige(urlaubKonto[m.id], new Date(`${jahr}-01-02T12:00:00`), kontoOpts(m.id));
-    return `${m.name}: ${a.vonJahr} → ${jahr} · ${tt("Übertrag")} ${+a.konto.uebertrag || 0}`
-      + ` · ${tt("bereits genommen")} ${+a.konto.genommen || 0}`;
+    return `${m.name}: ${a.vonJahr} → ${jahr} · ${tt("Übertrag")} ${zahl(+a.konto.uebertrag || 0)}`
+      + ` · ${tt("bereits genommen")} ${zahl(+a.konto.genommen || 0)}`;
   });
 }
 

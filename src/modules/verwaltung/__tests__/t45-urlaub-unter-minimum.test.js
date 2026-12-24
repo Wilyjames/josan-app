@@ -45,7 +45,7 @@ describe("T45 · ① ÉTEINT : il n'y a pas de Hinweis, et rien à voir", () => 
     expect(urlaubUnterMinimum(MA, konto({ anspruch: 10 }), 2026)).toBe(null);
   });
   it("le chip n'est rendu QUE si le Hinweis existe — l'écran ne juge rien lui-même", () => {
-    expect(SCHIRM).toContain("{unterMin && <span className=\"kf-chip orange\" data-anker=\"urlaub-unter-minimum\"");
+    expect(SCHIRM).toContain("{unterMin && <span className=\"kf-chip orange\" style={{ marginLeft: 6 }} data-anker=\"urlaub-unter-minimum\"");
     expect(SCHIRM).toContain("const unterMin = urlaubUnterMinimum(m, k, k.jahr);");
   });
 });

@@ -28,7 +28,7 @@ const zeit = (v) => { const ms = Date.parse(t(v)); return Number.isFinite(ms) ? 
 /** PUR : { [weekTag]: { gesendet, offen } } → [{ montag, gesendet, offen }] ; null si rien n'est lu. */
 export function planVersandFlach(weeks, versand) {
   if (!Array.isArray(weeks) || !istObj(versand)) return null;
-  return weeks.map((w) => { const m = montagVon(w), v = w && versand[w.tag]; return m && v && Array.isArray(v.offen) ? { montag: m, gesendet: v.gesendet === true, offen: v.offen } : null; }).filter(Boolean);
+  return weeks.map((w) => { const m = montagVon(w), v = w && versand[w.tag]; return m && v && Array.isArray(v.offen) ? { montag: m, gesendet: v.gesendet === true, offen: v.offen, ...(zeit(v.zuletzt) ? { zuletzt: zeit(v.zuletzt) } : {}) } : null; }).filter(Boolean);
 }
 
 /** PUR : les dates d'un constat et d'un Leistungsnachweis par Schicht. `durch`, `ln` = les deux registres, null = pas lu.
@@ -67,7 +67,7 @@ export function faktDatenFlach(weeks, durch, ln) {
 const kv = (key) => import("../../../lib/storage.js").then((m) => m.sGetStand(key, {})).then((r) => (istObj(r) && !r.gefallen ? r.wert : null)).catch(() => null);
 /** Les lectures, injectables (les bancs ne touchent jamais la base). */
 export const PLAN_STAND_LESEN = Object.freeze({
-  planVersand: async (b) => planVersandFlach(b.weeks, await (await import("../../../lib/v2Zufuhr.js")).v2PlanVersandLaden({ weeks: b.weeks, sd: { mitarbeiter: b.mitarbeiter } })),
+  planVersand: async (b) => planVersandFlach(b.weeks, await (await import("../../../lib/v2Zufuhr.js")).v2PlanVersandLaden({ weeks: b.weeks, sd: { mitarbeiter: b.mitarbeiter }, mitZeit: true })),
   faktDaten: async (b) => { const [d, l] = await Promise.all([kv("state:durchfuehrung"), kv("state:ln")]); return faktDatenFlach(b.weeks, d, l); },
 });
 

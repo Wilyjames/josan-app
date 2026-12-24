@@ -58,7 +58,7 @@ createRoot(document.getElementById("root")).render(v === "imvorschlag" ? (
   <div className="shell">
     <aside className="side no-print" aria-label="Menü (Attrappe)" />
     <main className="main"><div className="content"><section className="sec"><div className="sec-b">
-      <div className="geld-banner no-print reihe"><b>📨 Plan senden</b><span className="fns">Alle Eingeplanten haben den Plan erhalten</span><span className="fns">Zuletzt gesendet: heute 09:00</span></div>
+      <div className="geld-banner no-print reihe"><b>📨 Plan senden</b><span className="fns">An alle Eingeplanten gesendet</span><span className="fns">Zuletzt gesendet: heute 09:00</span></div>
       <Mitgezogen weekTag={WOCHE.tag} />
     </div></section></div></main>
   </div>
