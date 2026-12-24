@@ -200,6 +200,8 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224015400 | lohnkosten_server_abschluss_1224 (la somme du serveur lit aussi `state:monatsabschluss` : un mois clos ne change pas) | Z4, c4/lohn-krank-sofort-1224 |
 | 20261224015500 | dok_ablauf_bestand_ref_1224 (les cloches d'avant signale_v2, réunies) | Z1, c4/z1-dok-glocke-ref-1224, donné par COORD |
 | 20261224015700 | signal_name_krank_tag_1224 (une ligne dans `signal_namen_1223`) | Z1, c4/z1-hebung-einmal-1224 |
-| 20261224014900 | komm_rueckweg_1224 (table fermée `komm_rueckweg`, `komm_mit_rueckweg`, `komm_gruppe_angelegt`, `komm_zurueck` : onze gestes du chat d’équipe se reprennent) | JUMEAU-2, c4/jumeau2-suite-1224 |
+| 20261224016100 | komm_rueckweg_1224 (table fermée `komm_rueckweg`, `komm_mit_rueckweg`, `komm_gruppe_angelegt`, `komm_zurueck` : onze gestes du chat d’équipe se reprennent) | JUMEAU-2, c4/jumeau2-suite-1224 |
+| 20261224014900 | zwilling_nacht_server_1224, tel qu'il est dans les trains 40 et 41 (renommé 015900 sur la branche de SMART-3) | ZWILLING-SMART-3 |
 | 20261224015900 | zwilling_nacht_server_1224 (la nuit au serveur : table de travail fermée, portes du service, horloge 02:10–03:40 ; n'écrit jamais dans le plan) ; inverse et banc PGlite | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224, donné par COORD |
 | 20261224015600 | lohnpfaendung_lesen_1224 (qui lit une Pfändung ; la retenue neutre pour les autres profils du Lohn) | Z4, c4/lohn-krank-sofort-1224, donné par COORD |
+| 20261224016000 | zwilling_ersatz_server_1224 (l'Ersatz sans bureau ouvert, À BLANC : table fermée « le serveur aurait écrit », portes du service, horloge ; n'écrit jamais dans le plan) | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224 |
