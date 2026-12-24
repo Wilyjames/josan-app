@@ -1,3 +1,36 @@
+# S2-HANDELN, lot 25 : la même vérité dans l'app montée, et Josan une journée à la voix (24.12.2026)
+
+**À prendre : `c4/h98-josan-tag-1224` @ `7065af8b6c09ba16020be958bec4656787aa7203`** (base e4e2aac4610). Aucune migration, aucune clé neuve, aucun droit changé. La voix est sous `josan:zwilling_eins_1223` ; clé éteinte, rien n'est lu tout seul et les phrases sont celles d'hier.
+
+**« Diesen Weg nehmen » et les ordres du Zwilling, dans l'app montée**
+- « Plan senden » disait « Alle … haben den aktuellen Plan schon » alors que le plan venait de changer. Corrigé.
+- Une panne se lisait comme un refus. Elle se dit maintenant « nicht bestätigt ». Un Rückgängig qui attend le réseau le dit aussi.
+- Un résultat dont l'annonce se perd est redemandé une fois, puis relu.
+
+**Josan sur la route (Einsatzleitung, 25 phrases dites)**
+
+| Dit | Josan répond |
+|---|---|
+| Dario Beispiel ist heute krank | où il est eingeteilt, puis « Soll ich Ersatz suchen? » |
+| Wir stehen im Stau | « Welcher Baustelle soll ich Bescheid geben? » |
+| Das Auto XX-UE 101 springt nicht an | à qui il est zugeordnet, puis « Soll der Fuhrpark ein Ersatzfahrzeug stellen? » |
+| Ist das Fahrzeug … einsatzbereit | « darf nicht fahren: Der TÜV ist seit dem … abgelaufen » |
+| Ida Fantasius möchte am Montag Urlaub | eingeteilt ou non, puis « Soll die Verwaltung …? » |
+| Ist die Rechnung für Musterstadt schon raus | « „Rechnungen“ gehört nicht zu deinem Bereich. Soll ich fragen? » |
+
+- Une question dite reçoit une réponse dite, avec une seule question à la fois et le lien vers le cas. Rien ne part avant le « ja ».
+- Corrigé aussi : la question et les boutons restaient cachés sous la barre de saisie quand la réponse grandissait.
+
+**Joué** : `tag-stimme.mjs` à 360 et 1440 (micro et voix simulés, personnes inventées), clé éteinte comprise ; `weg-panne.mjs` et `zwilling-panne.mjs` à 360 et 1440. Tous verts à la fin. Bancs serveur de Josan : 369 verts. 151 fichiers voisins : 9 rouges, dont 8 de ce lot, réparés ; le 9e (`dossier-audit-3-1219`, fichiers épinglés) était déjà rouge sur la base. Liens recomptés, 26 épreuves vertes. Réuni en essai avec la ligne de S1 (8fafd6257d3) : la journée reste verte ; seuls les deux fichiers de liens se heurtent, à recompter.
+
+**À savoir**
+- `fix:vernetzung_einmal_1223` n'est pas allumée dans la carte de la production. Sans elle, un ordre dont l'annonce de résultat se perd deux fois peut repartir au passage suivant.
+- À 1440, les boutons des cartes de Josan font moins de 44 px, comme avant ce lot. À 360, tous font au moins 44.
+
+**Pas fait** : vrai téléphone, vrai micro, 768, suite entière du dépôt.
+
+---
+
 # S2-HANDELN, lot 24 : après le « Ja », jamais « erledigt » avant le serveur (24.12.2026)
 
 **À prendre : `c4/h98-josan-ja-1224` @ `e4e2aac46103fa2376cce468d296906d2f690658`** (base c4/h98-suite-1224 @ abad7f0c93c). Une migration avec son retour : `20261223308000_josan_ruf_1223`, essayée sur PGlite, pas posée. Sans elle, l'app marche avec les fonctions d'avant. Aucune clé neuve, aucune allumée, aucun droit changé.

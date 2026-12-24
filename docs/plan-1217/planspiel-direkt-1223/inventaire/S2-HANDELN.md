@@ -62,3 +62,5 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 | La page unique sur l'app avec la production, sous le nom « Digitaler Zwilling » | `c4/seite-eins-1224` @ 76f942813e7, `test-52-name` |
 | Après un « Ja » sans réponse du serveur : jamais « durchgeführt », jamais deux fois | `c4/h98-josan-ja-1224` @ e4e2aac4610, `20261223308000`, `nach-dem-ja.test.js`, `ruf-pglite.test.js`, `hand/stumm-1224`, `vernetzung/stumm-1224`, `ja-panne.mjs` |
 | « Neuer Auftrag » rangé par son jour d'arrivée | `c4/h98-neuer-auftrag-1224` @ c747f50c46d, `lage.test.js` |
+| « Diesen Weg nehmen » et les ordres du Zwilling sous panne, dans l'app montée | `c4/h98-josan-tag-1224` @ 7065af8b6c0, `weg-panne.mjs`, `zwilling-panne.mjs` |
+| Josan une journée à la voix : réponse courte et dite, une question, le lien | même branche, `unterwegs.js`, `unterwegs.test.js`, `tag-stimme.mjs` |
