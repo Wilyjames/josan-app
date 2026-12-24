@@ -3,9 +3,10 @@
 import { PERSONEN_GESTEN, personenTueren } from "./geldPersonen.js";
 import { LOHN_GESTEN, lohnTueren } from "./geldLohn.js";
 import { PLAN_GESTEN, planTueren } from "./geldPlan.js";
+import { KRAFT_GESTEN, kraftTueren } from "./geldKraft.js";
 
-export const GELD_GESTEN = Object.freeze([...PERSONEN_GESTEN, ...LOHN_GESTEN, ...PLAN_GESTEN]);
+export const GELD_GESTEN = Object.freeze([...PERSONEN_GESTEN, ...LOHN_GESTEN, ...PLAN_GESTEN, ...KRAFT_GESTEN]);
 /** Les lectures vraies sont dans chaque geste ; un banc peut en poser d'autres par `lesen`. */
 export const GELD_LESEN = Object.freeze({});
 /** tueren : celles de l'hôte (gehZu, sende …). */
-export const geldTueren = () => ({ ...personenTueren(), ...lohnTueren(), ...planTueren() });
+export const geldTueren = () => ({ ...personenTueren(), ...lohnTueren(), ...planTueren(), ...kraftTueren() });
