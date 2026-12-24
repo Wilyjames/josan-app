@@ -379,3 +379,7 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .antr-item:has([data-anker="ma-antrag-zurueckgezogen"]) :is([data-anker="ma-antrag-status"],[data-anker="ma-antrag-info"],[data-testid="ma-au-nachreichen"]),.mx-rows:has([data-anker="ma-antrag-zurueckgezogen"]) .mx-steps2{display:none}
 /* MA-TELEFON 24.12 : chat Disposition, clavier ouvert — sa hauteur minimale poussait la ligne où l'on écrit sous la barre du bas */
 @media (max-width:1023px) and (max-height:31rem){.maapp.maapp .mx-team-dispo:has(>.mx-comp){flex:1 1 0;min-height:0}}
+/* MA-1 24.12.2026 : am großen Bildschirm drückte der Satz « Dein Team hat dich … vor Ort gemeldet » die Knöpfe « Feierabend » und « Route » zusammen (eine Zeile ohne Umbruch). Mit dem Satz bekommt jede Gruppe ihre Zeile. */
+@media (min-width: 1024px) {
+  .maapp .mx-hero .mx-acts:has(> [data-anker="heute.feierabend.team"]) { flex-wrap: wrap; row-gap: var(--sp-2); }
+}
