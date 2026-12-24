@@ -83,4 +83,16 @@ describe("Eskalation am Ablauftag : eine Glocke, mit der Liste", () => {
     await db.exec(INV); expect(await stand()).toBe(vor); await db.exec(MIG); expect(await stand()).toBe(nach);
     expect((await q("select has_function_privilege('authenticated', 'public.dok_eskalation_sagen_1224(uuid[],jsonb)', 'execute') f"))[0].f).toBe(false);
   }, 300000);
+  it("⑥ 20261224015200 : ein Körper mit Windows-Zeilenenden, ganz oder stellenweise, wird getroffen ; ohne Anker hält alles an", async () => {
+    const M2 = lies("supabase/migrations/20261224015200_dok_eskalation_crlf_1224.sql"), I2 = lies("supabase/rollback/20261224015200_dok_eskalation_crlf_1224_inverse.sql"), F = "'public.erinnerungen_verarbeiten()'::regprocedure";
+    const koerper = async () => (await q(`select pg_get_functiondef(${F}) d`))[0].d, nach = await stand(), neu = await koerper(); await db.exec(M2); expect(await stand()).toBe(nach);
+    for (const wie of ["replace(substr(d, i), E'\\n', E'\\r\\n')", "regexp_replace(substr(d, i), E'(perform[^\\n]*)\\n', E'\\\\1\\r\\n', 'g')"]) {
+      await db.exec(I2); await db.exec(INV); const alt = await koerper(); expect(alt).not.toContain("dok_eskalation_sagen");
+      await db.exec(`do $w$ declare d text := pg_get_functiondef(${F}); i int := position('AS $function$' in d); begin execute left(d, i - 1) || ${wie}; end $w$`); expect(await koerper()).toContain("\r\n");
+      await db.exec(MIG); expect(await koerper()).not.toBe(neu); await db.exec(M2); expect(await koerper()).toBe(neu); await db.exec(I2); expect(await koerper()).toBe(alt); await db.exec(M2);
+    }
+    await db.exec(I2); await db.exec(MIG.replace(/do \$z1\$[\s\S]*$/, "")); await db.exec(`do $w$ begin execute replace(pg_get_functiondef(${F}), 'v_titel text;', 'v_titel  text;'); end $w$`); const fremd = await koerper();
+    await expect(db.exec(M2)).rejects.toThrow(/nicht genau einmal/); expect(await koerper()).toBe(fremd);
+    await db.exec(`do $w$ begin execute replace(pg_get_functiondef(${F}), 'v_titel  text;', 'v_titel text;'); end $w$`); await db.exec(M2);
+  }, 300000);
 });

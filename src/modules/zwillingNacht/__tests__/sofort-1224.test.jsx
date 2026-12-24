@@ -13,7 +13,7 @@ import { namenAus, fahrzeugeAus } from "../../einsatzsteuerung/besterPlan/sicht.
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { probeRechnen, planPruefenMitErgebnis, planPruefen, planSatz } from "../probe.js";
 import { merkAus } from "../merken.js";
-import { panneAusAbwesenheit, gemerktFuer, sofortSicht, sofortGeste } from "../sofort.js";
+import { panneAusAbwesenheit, gemerktFuer, sofortSicht, sofortGeste, ohneBett, bettSatz, bettAufgabe } from "../sofort.js";
 import { ausfallSofort } from "../sofortTor.js";
 import { nachtProbeSetzen } from "../schalter.js";
 import { SofortBild } from "../Sofort.jsx";
@@ -172,5 +172,27 @@ describe("eine Unterkunft wird verlassen", () => {
     const { hausSofortVor } = await import("../sofortTor.js");
     const f = await hausSofortVor("H1"); expect(f()).toBe(false);
     expect((await hausSofortVor(""))()).toBe(false);
+  });
+});
+
+// Lot 6d (MA-TELEFON, COORD 24.12.) : que des lits à trouver → pas de « Übernehmen », une phrase, et ce qui aide.
+describe("Unterkunft ohne freies Bett", () => {
+  const z = (wer, tag, tut = ["Bett suchen"], ort = "Beispielhausen Bf") => ({ wer, tag, tut, ort });
+  const karte = { zeilen: [z("Ida Beispiel", "Fr 25.12."), z("Ida Beispiel", "Sa 26.12."), z("Linus Muster", "Fr 25.12.")] };
+  it("une ligne par personne, avec ses jours ; un autre geste dans le plan : ce n'est pas ce cas", () => {
+    expect(ohneBett(karte)).toEqual([{ name: "Ida Beispiel", tage: ["Fr 25.12.", "Sa 26.12."], ort: ["Beispielhausen Bf"] }, { name: "Linus Muster", tage: ["Fr 25.12."], ort: ["Beispielhausen Bf"] }]);
+    expect(ohneBett({ zeilen: [...karte.zeilen, z("Rosa Test", "Fr 25.12.", ["Bett ist frei"])] })).toBe(null); expect(ohneBett({ zeilen: [z("A", "Fr", ["springt ein", "Bett suchen"])] })).toBe(null); expect([null, {}, { zeilen: [] }].map(ohneBett)).toEqual([null, null, null]);
+    expect([bettSatz(1), bettSatz(3)]).toEqual(["Für 1 Person ist noch kein Bett gefunden.", "Für 3 Personen ist noch kein Bett gefunden."]);
+  });
+  const sicht = { zustand: "plan", titel: "Unterkunft Haus Muster: kein freies Bett", satz: bettSatz(2), weg: "", karte: null, betten: ohneBett(karte), kannNehmen: false, pr: { plan: { id: "H1", tag: "2026-12-25" } } };
+  it("la feuille : « Übernehmen » n'y est pas, l'or ouvre l'Unterkunft, l'Aufgabe à côté ; une fois donnée, elle ne se redonne pas", () => {
+    const h = renderToStaticMarkup(<SofortBild sicht={sicht} onNehmen={() => {}} onSpaeter={() => {}} onUnterkunft={() => {}} onAufgabe={() => {}} />);
+    expect(h).not.toContain("Übernehmen"); expect(h).toMatch(/btn-prim"[^>]*data-geste="ersatzplan-unterkunft"/); expect(h).toContain("Aufgabe an Unterkunft"); expect(h.match(/kein Bett/g)).toHaveLength(1); expect(h.match(/Ida Beispiel/g)).toHaveLength(1);
+    const d = renderToStaticMarkup(<SofortBild sicht={sicht} onSpaeter={() => {}} onUnterkunft={() => {}} onAufgabe={() => {}} aufgabe="Die Aufgabe liegt bei der Unterkunft." />); expect(d).toContain("Die Aufgabe liegt bei der Unterkunft."); expect(d).not.toContain('data-geste="ersatzplan-aufgabe"');
+  });
+  it("l'Aufgabe : à l'Unterkunft, avec noms et jours, au plus tard le premier jour touché, jamais dans le passé", () => {
+    const a = bettAufgabe(sicht, DI);
+    expect(a).toMatchObject({ art: "aufgabe.zuweisen", werte: { besitzerRolle: "unterkunft", titel: "Bett suchen: Unterkunft Haus Muster", deadline: "2026-12-25" } }); expect(a.werte.beschreibung).toContain("Ida Beispiel: Fr 25.12., Sa 26.12. · Beispielhausen Bf");
+    expect(bettAufgabe(sicht, "2026-12-30").werte.deadline).toBe("2026-12-30"); expect(bettAufgabe({ ...sicht, betten: null }, DI)).toBe(null);
   });
 });

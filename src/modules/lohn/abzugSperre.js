@@ -39,7 +39,7 @@ export function abzugSperreVon(abfragen = []) {
 //  Aucun montant n'est calculé : la garde dit seulement si les sources du mois ont été lues.
 // ============================================================
 /** Les sources dont l'argent du mois dépend : retenues, absences payées, Sonderfälle, compte AZK. */
-export const LOHN_QUELLEN = Object.freeze(["state:sonstige_antraege", "state:fuelreq", "state:lohnabzug_fuhrpark",
+export const LOHN_QUELLEN = Object.freeze(["state:sonstige_antraege", "state:fuelreq", "state:lohnabzug_fuhrpark", "state:lohnpfaendung",
   "state:antraege", "state:lohnsonderfall", "state:lohneinstellungen", "state:azkeinstellungen", "state:azkkorrektur", "state:nachweis",
   "app:stammdaten", "state:lohnsaetze", "state:conf", "state:conf2"]);   // A5 (23.12) : les taux et les Bestätigungen portent aussi le montant
 export const GRUNDLAGE_SPERRE_FEHLER = "Lohn-Grundlagen nicht geladen — Freigabe, Export, Abzug und Abschluss gesperrt, sonst wären Beträge falsch. Seite neu laden.";

@@ -79,7 +79,7 @@ export async function ersatzAbsagen(angekuendigt, { teile = teileEcht } = {}) {
 export function ankuendigungSatz(angekuendigt, jetzt = Date.now()) {
   const n = L(angekuendigt).length; if (!n) return "";
   const zeiten = [...new Set(L(angekuendigt).map((x) => Date.parse(x.bis)).filter(Number.isFinite).map((t) => Math.floor(t / 60000) * 60000))].sort((a, b) => a - b);
-  const w = zeiten.map((t) => wannWort(t, jetzt, { wort: "ab" })), wann = !w.length ? "nach der Einspruchsfrist" : w.length === 1 ? w[0] : `${w.slice(0, -1).join(", ")} und ${w[w.length - 1]}`;
+  const w = zeiten.map((t) => wannWort(t, jetzt)), wann = !w.length ? "nach der Einspruchsfrist" : w.length === 1 ? w[0] : `${w.slice(0, -1).join(", ")} und ${w[w.length - 1]}`;
   return `Angekündigt: Wily setzt ${n === 1 ? "den Ersatz" : `die ${n} Ersatzleute`} ${wann} ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.`;
 }
 /** La phrase quand il est trop tard pour agir seul. `eilt` : la liste de ersatzAnkuendigen. */
@@ -92,7 +92,7 @@ export function eiltSatz(eilt, jetzt = Date.now()) {
 /** Une cloche par Schicht à l'Einsatzleitung, sans nom. Même id : la même Schicht ne sonne pas deux fois. → les cloches envoyées. */
 export function eiltGlocken(eilt, jetzt = Date.now(), { lage = schonAn() } = {}) {
   return L(eilt).map((x) => ({ id: `ersatz-eilt:${x.ctx.weekTag}:${x.ctx.block}:${x.ctx.tag}:${x.ctx.pi}`, an: "dispo:einsatzleiter", typ: "ersatz_eilt", prioritaet: "kritisch",
-    titel: "Ersatz jetzt entscheiden", text: `${eiltSatz([x], jetzt)} Der Ersatzplan liegt bereit.`,
+    titel: "Ersatz jetzt entscheiden", text: `${eiltSatz([x], jetzt)} Der Ersatzplan liegt bereit.`, daten: { weg: x.ctx.abwesenderMaId },
     ziel: lage ? { view: "lage" } : { view: "plan", weekTag: x.ctx.weekTag, bi: x.ctx.block } }));
 }
 export async function ersatzEiltMelden(eilt, { jetzt = Date.now(), senden = null } = {}) {

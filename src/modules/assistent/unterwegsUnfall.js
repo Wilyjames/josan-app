@@ -14,9 +14,23 @@ const LISTE = /^(?:bitte\s+)?(?:zeig\S*|öffn\S*|such\S*|find\S*|list\S*|gab|gib
 const RAT = /^was\b.*\b(?:mach\S*|tun|tue|muss|soll\S*)\b|^wie\s+melde\S*\b/iu;
 const WAGEN = /\b(?:auto|wagen|fahrzeug|bus|transporter|sprinter|lkw|kombi|verkehrsunfall|autounfall)\b/iu;
 
+// Z0 24.12 (examen, passage 2) : au téléphone « Kollege gefallen hier, Bein tut weh, sag schnell dem Chef » était pris pour un ordre inconnu. Un blessé passe avant tout ordre ; « Mir gefallen die Pläne » et « Ich bin krank » n'en sont pas.
+const WER = /\b(?:kolleg\p{L}*|jemand|einer|eine|mann|frau|person|mitarbeiter\p{L}*|arbeiter\p{L}*|teamleiter\p{L}*|chef|er|sie|ich|bin)\b/iu;
+const STURZ = /\b(?:(?:hin|runter|herunter|rein|ab|um)gefallen|gefallen|gestürzt|abgestürzt|umgekippt|zusammengebrochen|zusammengeklappt|ohnmächtig|bewusstlos|angefahren|überfahren|eingeklemmt)\b/iu;
+const KOERPER = /\b(?:arm|bein|fuß|fuss|hand|finger|kopf|knie|rücken|schulter|rippe\p{L}*|nase|auge)\b.*\b(?:gebrochen|blutet|eingeklemmt|gequetscht|abgetrennt)\b|\b(?:blutet|verblutet)\b|\b(?:kriegt|bekommt)\s+(?:keine|kaum)\s+luft\b/iu;
+const KEIN_NOTFALL = /\b(?:mir|uns|dir|euch|ihm|ihr)\b.*\bgefallen\b|\bgefallen\s+(?:tun|mir|uns|dir)\b|\b(?:einen|den|nen)\s+gefallen\b|\b(?:krank\p{L}*|gestern|letzte\p{L}*|vorgestern|arzt|preis\p{L}*|ausgefallen)\b/iu;
+export const notfallJetzt = (roh) => { const q = txt(roh); return !!q && !KEIN_NOTFALL.test(q) && !LISTE.test(q) && ((WER.test(q) && STURZ.test(q)) || KOERPER.test(q)); };
+/** « Zug ist gefahren, keine Warnung gekommen » : personne n'est blessé, mais c'est l'évènement le plus grave d'une Sicherung. Rien n'est écrit. */
+const WARNUNG = /\b(?:kein\p{L}*|ohne|nicht|nie)\b.*\b(?:gewarnt|warnung|warnsignal|vorwarnung|warnton|gehupt)\b|\b(?:gewarnt|warnung|warnsignal|warnton)\b.*\b(?:nicht|kein\p{L}*|ausgeblieben|gefehlt)\b/iu;
+const ZUG = /\b(?:zug|züge|bahn|ice|güterzug|lok|gleis)\b/iu, BEINAHE = /\b(?:beinahe?\s*-?\s*unfall|beinaheunfall|fast\s+(?:überfahren|erwischt|angefahren|ein\s+unfall|einen\s+unfall))\b/iu;
+export const beinaheUnfall = (roh) => { const q = txt(roh); return !!q && !LISTE.test(q) && (BEINAHE.test(q) || (ZUG.test(q) && WARNUNG.test(q))); };
+export const BEINAHE_KOPF = "Geht sofort aus dem Gleis und sagt es dem Teamleiter vor Ort. Ist jemand verletzt: 112.";
+
 /** @returns null (la phrase d'hier) · { kopf, mehr, frage, chips } */
 export function unfallGemeldet(roh, { jetzt = new Date() } = {}) {
-  const q = txt(roh); if (!(UNFALL.test(q) || /\b(?:verkehrs|auto)unfall\b/iu.test(q)) || KEINER.test(q) || (/\bverletzt\b/iu.test(q) && SACHE.test(q)) || (LISTE.test(q) && !RAT.test(q))) return null;
+  const q = txt(roh); if (beinaheUnfall(q)) return { kopf: BEINAHE_KOPF, mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich dem Qualitätsmanagement Bescheid geben?",
+    chips: [{ text: "Ja, QM", frage: `Weise dem Qualitätsmanagement eine Aufgabe zu: Es gab einen Beinahe-Unfall, bitte sofort bei mir melden und den Fall aufnehmen, bis ${anzeigeTag(berlinTag(jetzt))}` }] };
+  if (!notfallJetzt(q) && (!(UNFALL.test(q) || /\b(?:verkehrs|auto)unfall\b/iu.test(q)) || KEINER.test(q) || (/\bverletzt\b/iu.test(q) && SACHE.test(q)) || (LISTE.test(q) && !RAT.test(q)))) return null;
   const heute = anzeigeTag(berlinTag(jetzt)), wagen = WAGEN.test(q);
   return { kopf: "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.",
     mehr: ["Die verletzte Person meldet den Unfall in ihrer App: im Bereich Team oben auf „Unfall“."],
