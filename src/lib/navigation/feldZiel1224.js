@@ -9,7 +9,7 @@ let laufend = null;
 
 const css = (s) => (globalThis.CSS && globalThis.CSS.escape ? globalThis.CSS.escape(String(s)) : String(s).replace(/["\\]/g, "\\$&"));
 /** Die Zeile eines Eintrags, wie die Listen der Bereiche sie zeichnen (Suche, Fuhrpark, Verwaltung). */
-export const zeileSelektor = (id) => { const x = css(id); return `[data-such-key$=":${x}"],[data-fuhrpark-key="${x}"],[data-verwaltung-key="${x}"],[data-haus="${x}"]`; };
+export const zeileSelektor = (id) => { const x = css(id); return `[data-such-key$=":${x}"],[data-fuhrpark-key="${x}"],[data-verwaltung-key="${x}"]`; };
 
 /** Zeigt das Element : zu ist, was es verdeckt (<details>), auf ; dann Mitte, Cursor, kurze Marke. */
 export function feldZeigen(el) {

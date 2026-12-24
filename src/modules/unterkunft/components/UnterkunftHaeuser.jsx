@@ -449,7 +449,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           // engagement et la période d'un autre ne se lit pas : elle trompe.
           const zeitraum = vertragsZeitraum(u, vertraege, heute());
           return (
-            <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte" data-haus={u.id} data-such-key={fokusHaus === u.id ? "haus:fokus" : undefined}>
+            <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte" data-such-key={fokusHaus === u.id ? "haus:fokus" : undefined}>
               <div className="uk-kopf">
                 <b className="uk-name" style={{ minWidth: 0, overflowWrap: "anywhere" }}>🏠 {u.name}</b>{/* UK-06 : plus de « · Typ » sur la carte */}
                 {/* Konzept §5A : le statut — dérivé, ou DÉCIDÉ via le select. */}

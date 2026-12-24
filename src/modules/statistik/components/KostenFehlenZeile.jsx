@@ -38,7 +38,7 @@ export function KostenSaisieAnsicht({ fehlt, module, drole = null, goto = null, 
     const A = artenVon(m); if (!kann(m)) return { ...x, teile: x.teile.map((t, i) => ({ ...t, key: `${m.key}:${A[i]}` })) };   // nur lesen : die Namen, keine Felder
     const teile = x.teile ? x.teile.map((t, i) => ({ ...t, key: `${m.key}:${A[i]}` })) : [{ key: `${m.key}:neu`, text: x.grund, view: m.view }]; return { ...x, grund: "", teile, saisie: teile[0].key }; });
   const [alle, setAlle] = useState(false), um = (k) => { setAlle(false); setOffen(offen && offen.k === k ? null : k.startsWith("hin:") ? { k, hin: true } : saisie(k)); };
-  const hin = (e) => { if (e.art === "preis") artikelZielSetzen(e.id); goto(eintragView(e, offen.m.view)); if (e.art !== "preis") feldZiel(eintragZiel(e)); };   // le nom mène à SA ligne ou à son formulaire, pas en haut de l'écran
+  const hin = (e) => { if (e.art === "preis") artikelZielSetzen(e.id); const z = e.art === "preis" ? null : eintragZiel(e); goto(eintragView(e, offen.m.view)); if (z) feldZiel(z); };   // le nom mène à SA ligne ou à son formulaire, pas en haut de l'écran
   const xHin = offen && offen.hin ? roh.find((x) => `hin:${x.key}` === offen.k) : null, Z = xHin ? zieleVon(xHin) : [];
   return <>
     <FehltInKosten fehlt={{ ...fehlt, liste }} drole={drole} goto={goto} auf={{ offen: offen && offen.k, um }} genau />

@@ -7,6 +7,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+import { zielSetzen } from "../suche/ziel.js";
 import { zeileSelektor } from "../../lib/navigation/feldZiel1224.js";
 import { kostenFuerSetzen } from "../fuhrpark/kostenFuer1224.js";
 import { ksAuswertung } from "../kraftstoff/ksAuswertung.js";
@@ -25,6 +26,7 @@ export function wortZiel(x, darf = () => true) {
 const wocheWort = (tag) => clean(tag).replace(/^(\d\d\.\d\d)\.?-/, "$1. bis ");
 /** Der Name in der Liste (KostenEintragen.jsx) : ein Fahrzeug ohne Kosten öffnet « ＋ Kfz-Kosten » mit diesem Fahrzeug ; jeder andere Eintrag hat schon seine Zeile. `merken` : kostenFuer1224.js#kostenFuerSetzen */
 export function eintragZiel(e, merken = kostenFuerSetzen) {
+  if (e.art === "unterkunft") { zielSetzen("unterkunft", "haus:fokus", { hausId: e.id, seg: "haeuser" }); return null; }   // die Karte trägt keine Kennung : das Haus geht allein auf, durch die Tür der Suche
   if (e.art !== "fahrzeug") return { feld: zeileSelektor(e.id) };
   merken(e.id); return { feld: '[data-anker="fuhrpark-kfzkosten-erfassen"] [data-ziel-feld="betrag"]', oeffner: '[data-anker="fuhrpark-kfzkosten-neu"]' };
 }
@@ -43,7 +45,7 @@ export function zielListe(x, t = (s) => s) {
 /** Die letzte Schicht dieser Baustelle bis heute. Der Aufrufer fragt nur für Baustellen ohne jeden Erlös : dort fehlt der LN oder die Rechnung. null : keine. */
 export function lnZielVon({ geld, weeks, baustelle, heute }) {
   const name = clean(baustelle).toLowerCase(); if (!name) return null;
-  const l = ((geld && (geld.valid || geld.all)) || []).filter((e) => e && clean(e.baustelle).toLowerCase() === name && e.date && isoDay(e.date) && isoDay(e.date) <= heute && Number.isInteger(e.wi) && Number.isInteger(e.bi) && (weeks || [])[e.wi]);
+  const l = ((geld && (geld.valid || geld.all)) || []).filter((e) => e && clean(e.baustelle).toLowerCase() === name && e.date && isoDay(e.date) && isoDay(e.date) <= heute && Number.isInteger(e.wi) && Number.isInteger(e.block) && (weeks || [])[e.wi]);
   l.sort((a, b) => (isoDay(a.date) < isoDay(b.date) ? 1 : -1)); const e = l[0];
-  return e ? { genau: true, weekTag: weeks[e.wi].tag, bi: e.bi } : null;
+  return e ? { genau: true, weekTag: weeks[e.wi].tag, bi: e.block } : null;
 }

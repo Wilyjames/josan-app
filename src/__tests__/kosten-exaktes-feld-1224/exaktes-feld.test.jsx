@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from "vitest"; import { renderToStaticMarkup
 import { feldZiel, zeileSelektor } from "../../lib/navigation/feldZiel1224.js";
 import { wortZiel, zielListe, lnZielVon, eintragZiel } from "../../modules/statistik/kostenZiel1224.js";
 import { kostenFuerSetzen, kostenFuerNehmen } from "../../modules/fuhrpark/kostenFuer1224.js";
+import { zielNehmen } from "../../modules/suche/ziel.js";
 import { fehltInKosten } from "../../modules/statistik/fehltInKosten1224.js";
 import { personenOhneSatz } from "../../modules/statistik/useFehltInKosten1224.js";
 import { lohnOhneSatz, namenOhneSatz } from "../../modules/statistik/firmenkosten.js";
@@ -33,7 +34,7 @@ describe("feldZiel", () => {
     b.da.set("#c", b.el("c")); await warte(20); expect(b.doc.activeElement).toBe(null);
     const eins = feldZiel({ feld: "#nie" }, { doc: b.doc, taktMs: 5 }), zwei = feldZiel({ feld: "#c" }, { doc: b.doc, taktMs: 5 }); expect(await eins).toBe(null); expect((await zwei).id).toBe("c");
   });
-  it("die Zeile eines Eintrags : jede Liste hat ihren Selektor", () => { for (const s of ['[data-such-key$=":p-1"]', '[data-fuhrpark-key="p-1"]', '[data-verwaltung-key="p-1"]', '[data-haus="p-1"]']) expect(zeileSelektor("p-1")).toContain(s); });
+  it("die Zeile eines Eintrags : jede Liste hat ihren Selektor", () => { for (const s of ['[data-such-key$=":p-1"]', '[data-fuhrpark-key="p-1"]', '[data-verwaltung-key="p-1"]']) expect(zeileSelektor("p-1")).toContain(s); });
 });
 
 describe("jedes Wort hat sein Ziel", () => {
@@ -54,13 +55,14 @@ describe("jedes Wort hat sein Ziel", () => {
   it("ein Fahrzeug ohne Kosten : das Formular geht mit ihm auf, einmal", () => {
     expect(eintragZiel({ art: "fahrzeug", id: "fz-7" })).toMatchObject({ oeffner: expect.stringContaining("kfzkosten-neu") }); expect(kostenFuerNehmen()).toBe("fz-7"); expect(kostenFuerNehmen()).toBe("");
     kostenFuerSetzen("fz-7", 0); expect(kostenFuerNehmen(60000)).toBe(""); expect(eintragZiel({ art: "psa", id: "p1" })).toEqual({ feld: zeileSelektor("p1") }); expect(kostenFuerNehmen()).toBe("");
+    expect(eintragZiel({ art: "unterkunft", id: "u1" })).toBe(null); expect(zielNehmen(["unterkunft"])).toMatchObject({ schluessel: "haus:fokus", extra: { hausId: "u1" } });
   });
   it("Kraftstoff nennt seine Wochen", () => {
     const l = fehltInKosten({ geld: { all: [{ wi: 0, auto: true, wirk: { fuel: true }, date: new Date("2026-12-02T10:00:00Z"), baustelle: "X" }] }, weeks: [{ tag: "30.11-06.12.26" }], periode: "monat", anker: "2026-12-15", heute: "2026-12-24" }), k = l.find((x) => x.key === "kraftstoff");
     expect(k.wochen).toEqual(["30.11-06.12.26"]); expect(zielListe(k)).toEqual([{ id: "30.11-06.12.26", name: "Woche 30.11. bis 06.12.26", view: "fuel", ziel: undefined, feld: '[data-anker="kraftstoff-auswertung-berechnen"][data-id="30.11-06.12.26"]', oeffner: expect.any(Function) }]); expect(zielListe({ key: "kraftstoff", wochen: ["a", "b"] }).map((z) => z.id)).toEqual(["b", "a"]);
   });
   it("Leistungsnachweis : die letzte Schicht dieser Baustelle bis heute", () => {
-    const g = { valid: [{ baustelle: "Halle", date: new Date("2026-12-01T10:00:00Z"), wi: 0, bi: 2 }, { baustelle: "halle ", date: new Date("2026-12-09T10:00:00Z"), wi: 1, bi: 5 }, { baustelle: "Halle", date: new Date("2026-12-30T10:00:00Z"), wi: 1, bi: 6 }] }, weeks = [{ tag: "w0" }, { tag: "w1" }];
+    const g = { valid: [{ baustelle: "Halle", date: new Date("2026-12-01T10:00:00Z"), wi: 0, block: 2 }, { baustelle: "halle ", date: new Date("2026-12-09T10:00:00Z"), wi: 1, block: 5 }, { baustelle: "Halle", date: new Date("2026-12-30T10:00:00Z"), wi: 1, block: 6 }] }, weeks = [{ tag: "w0" }, { tag: "w1" }];
     expect(lnZielVon({ geld: g, weeks, baustelle: "Halle", heute: "2026-12-24" })).toEqual({ genau: true, weekTag: "w1", bi: 5 }); expect(lnZielVon({ geld: g, weeks, baustelle: "Nord", heute: "2026-12-24" })).toBe(null);
   });
 });
