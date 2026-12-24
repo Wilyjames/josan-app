@@ -59,3 +59,14 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Les suites avant un geste (`zwilling:folgen_vor_geste_1224`) | idem | non | la boîte coupait la réponse, boutons en escalier | refait : « Ansehen » en feuille par-dessus l'écran |
 | `zwilling:wege_messen_1224`, `zwilling:ziel_fahrer_zuerst_1224`, `josan:wily_stimme_1224` | idem | **oui** | rien de neuf à l'écran (une phrase au plus) | peut partir |
 <!-- /Telefon -->
+
+<!-- Büro -->
+| Écran (bureau) | sha | avis | vu | fait |
+|---|---|---|---|---|
+| Anträge (`zwilling:folgen_vor_geste_1224`) | c4/buero-folgen-1224 @ a4489421d0 | **oui** | boutons en escalier, cadre dans le cadre | refait : demande, trait, suite |
+| Mein digitaler Zwilling, cartes et « Wily denkt mit » | c4/buero-zwilling-karten-1224 @ 201fb4aef95 | **oui** | « Mehr » seule sur sa ligne ; « Lage öffnen » collé | refait |
+| `zwilling:nacht_probe_1224` | train 31 | **oui** | une ligne, une liste claire | rien |
+| Leistungsnachweise, Rücklauf (`zwilling:ln_ruecklauf_karte_1224`) | c4/buero-jumeau3-karten-1224 @ 4568993857d | **oui** avec ce lot | boîtes violettes, puces | refait |
+| Neue Baustelle (`zwilling:neue_baustelle_termin_1224`) | train 31 | **oui** | vu dans l'app, 1440 et 390 | rien |
+| La phrase simple (`josan:zwilling_eins_1223`) | 36af3519d14, cbfc014b289 | **oui** | la phrase et la ligne dessous disent deux fois « 19 … 11 dringend » | demandé à Z0 : garder dessous seulement les Fälle |
+<!-- /Büro -->
