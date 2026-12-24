@@ -40,7 +40,7 @@ export const SERVER_JOBS = Object.freeze([
 
 /** Les jobs des migrations du dépôt PAS ENCORE posées (aujourd'hui : aucun). Nommés ici (registre exact), pas encore montrés : l'écran dirait
  *  « nicht eingeplant » pour un job qui n'existe pas. Après la pose : les passer dans SERVER_JOBS et JOB_NAMEN. */
-export const SERVER_JOBS_NOCH_NICHT = Object.freeze([]);
+export const SERVER_JOBS_NOCH_NICHT = Object.freeze(["server-heilung-lauf", "server-heilung-waechter"]);   // Z0 24.12 : 20261224005700
 
 /** Jobs planifiés seulement si pg_cron existait déjà (juillet) et jamais rattrapés : leur fonction est menée par un autre job
  *  (enquête cron 18.12, docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc signale1216/cron-emetteurs-1218). */

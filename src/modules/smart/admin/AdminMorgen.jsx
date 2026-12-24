@@ -13,9 +13,9 @@ import { mailNichtRaus } from "../../stammdaten/mailNichtRaus1223.js";
 import { reglerMenueAn } from "../../tagesbericht/schalter.js";
 import { lnMailAn } from "../../projekte/lnVersand/lnVersandDaten.js";
 import { ZnAbschnitt, ZnKnopf } from "../../zwillingNeu/kern/Karten.jsx";
-import { einladungen, kopfSatz, serverBild, versandBild } from "./bild.js";
+import { einladungen, heilungBild, kopfSatz, serverBild, versandBild } from "./bild.js";
 import { kontenNeu, useAdminKonten } from "./lesen/konten.js";
-import { useAdminServer } from "./lesen/server.js";
+import { useAdminServer } from "./lesen/server.js"; import { useAdminHeilung } from "./lesen/heilung.js";
 import { useAdminVersand } from "./lesen/versand.js";
 import { useAdminVerlauf } from "./lesen/verlauf.js";
 
@@ -25,6 +25,13 @@ const LAGE = Object.freeze({ frisch: "Link noch neu", alt: "Link älter als ein 
 
 function Zeile({ titel, klein, ton, children, ...p }) {
   return <li className="lgn-admin-z" data-ton={ton} {...p}><span><b>{titel}</b>{klein.map((x) => [x].flat().filter(Boolean).join(" · ")).filter(Boolean).map((x) => <small key={x}>{x}</small>)}</span>{children ? <div>{children}</div> : null}</li>;
+}
+
+/** Ce que le serveur fait d'une tâche ratée : il la rejoue seul, il a essayé trois fois, ou il ne la rejoue jamais de lui-même (Lexoffice). */
+function heilSatz(x) {
+  if (x.versuche === undefined) return "";
+  const wieder = x.laeuft ? tt("Der Server holt es gerade nach.") : x.naechster === null ? "" : `${tt(x.allein ? "Nächster Versuch" : "Nächster normaler Lauf")}: ${wann(x.naechster)}`;
+  return [x.versuche ? tt("{n}-mal nachgeholt, noch ohne Erfolg").replace("{n}", x.versuche) : x.allein ? tt("Der Server holt es von allein nach") : tt("Wird nicht von allein nachgeholt"), wieder];
 }
 
 /** Le contenu seul. `antwort` : ce qu'un envoi a répondu, par compte. */
@@ -42,9 +49,11 @@ export function AdminMorgenAnsicht({ offen, server, versand, antwort = {}, laeuf
     </ZnAbschnitt>
     <ZnAbschnitt titel={tt("Server")} data-anker="lage.admin.server">
       {!server ? <p className="zn-satz">{tt(server === null ? "nicht gelesen" : "wird gelesen …")}</p> : <ul className="lgn-reihen lgn-admin">
-        <Zeile data-server="sicherung" ton={si.rot ? "rot" : "gut"} titel={tt("Sicherung der Nacht")} klein={[[si.grund ? tt(si.grund) : tt("gelaufen"), si.am === null ? "" : `${tt("zuletzt")} ${wann(si.am)}`]]}>
+        <Zeile data-server="sicherung" ton={si.rot ? "rot" : "gut"} titel={tt("Sicherung der Nacht")} klein={[[si.grund ? tt(si.grund) : tt("gelaufen"), si.am === null ? "" : `${tt("zuletzt")} ${wann(si.am)}`], si.grund ? tt(si.folge) : "", heilSatz(si)]}>
           {si.rot ? <ZnKnopf onClick={() => geh("diagnose", "master-backup-herunterladen")}>{tt("Jetzt selbst sichern")}</ZnKnopf> : null}</Zeile>
-        {server.steht.map((x) => <Zeile key={x.id} data-server="aufgabe" ton={x.rot ? "rot" : "gelb"} titel={x.name} klein={[[tt(x.grund), x.am === null ? "" : `${tt("zuletzt")} ${wann(x.am)}`]]} />)}
+        {server.steht.map((x) => <Zeile key={x.id} data-server="aufgabe" ton={x.rot ? "rot" : "gelb"} titel={x.name} klein={[[tt(x.grund), x.seit ? `${tt("seit")} ${wann(x.seit)}` : x.am === null ? "" : `${tt("zuletzt")} ${wann(x.am)}`], x.folge ? tt(x.folge) : "", heilSatz(x)]} />)}
+        {server.heilung && server.heilung.steht ? <Zeile data-server="heilung" ton="rot" titel={tt("Der Server repariert nicht mehr von allein")} klein={[server.heilung.steht.seit === null ? "" : `${tt("seit")} ${wann(server.heilung.steht.seit)}`]} /> : null}
+        {server.heilung && server.heilung.geheilt.length ? <Zeile data-server="geheilt" ton="gut" titel={tt("In 24 Stunden von allein repariert")} klein={server.heilung.geheilt} /> : null}
         {!server.steht.length ? <Zeile ton="gut" titel={tt("Aufgaben am Server")} klein={[tt("Alle {n} laufen.").replace("{n}", server.zahl)]} /> : null}
       </ul>}
       <div className="lgn-tun">{neu ? <ZnKnopf data-geste="admin-neu" onClick={neu}>{tt("Neu lesen")}</ZnKnopf> : null}{reglerMenueAn("master") ? <ZnKnopf onClick={() => geh("zwilling_regler")}>{tt("Überwachung öffnen")}</ZnKnopf> : null}</div>
@@ -63,9 +72,9 @@ const wert = (q, f) => (q.isError ? null : q.data === undefined ? undefined : f(
 
 function Gelesen({ Block, profil, plan, geh }) {
   const [auf, setAuf] = useState(false), [antwort, setAntwort] = useState({}), [laeuft, setLaeuft] = useState("");
-  const qc = useQueryClient(), mitLn = lnMailAn(), kq = useAdminKonten(profil), sq = useAdminServer(), vq = useAdminVersand(mitLn), lq = useAdminVerlauf(auf);
+  const qc = useQueryClient(), mitLn = lnMailAn(), kq = useAdminKonten(profil), sq = useAdminServer(), hq = useAdminHeilung(), vq = useAdminVersand(mitLn), lq = useAdminVerlauf(auf);
   const sd = (() => { try { return (plan && plan().sd) || null; } catch { return null; } })();
-  const konten = wert(kq, (d) => einladungen(d, { mitarbeiter: sd && sd.mitarbeiter, verlauf: lq.data })), server = wert(sq, (d) => serverBild(d)), versand = mitLn ? wert(vq, versandBild) : false;
+  const konten = wert(kq, (d) => einladungen(d, { mitarbeiter: sd && sd.mitarbeiter, verlauf: lq.data })), server = wert(sq, (d) => serverBild(d, { heilung: heilungBild(hq.data) })), versand = mitLn ? wert(vq, versandBild) : false;
   const kopf = kopfSatz({ konten, server, versand });
   const senden = async (k) => {
     if (!await frage({ titel: tt("Einladung erneut senden?"), text: k.name === k.email ? k.email : `${k.name} · ${k.email}`, details: tt("Die Person bekommt einen neuen Link, um ihr Passwort zu setzen."), gefahr: false, okLabel: tt("Senden") })) return;

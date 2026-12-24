@@ -16,9 +16,13 @@ const fremdRest = async ({ method, pfad, body }) => {
   if (/admin-accounts/.test(pfad)) { if (LAGE === "zu") return ja({ error: "Keine Berechtigung" }, 403); const b = typeof body === "string" ? JSON.parse(body || "{}") : body || {};
     if (b.action === "reinvite") { gesendet.push(b.email); return /^bo@/.test(b.email) ? ja({ error: "Die E-Mail ging nicht raus.", grund: "mail_versand" }, 502) : ja({ ok: true, delivery: "smtp_accepted", art: "passwort_link" }); } listen += 1; return ja({ profiles: konten() }); }
   if (/rpc\/zwilling_ueberwachung_stand/.test(pfad)) return LAGE === "zu" ? ja({ code: "42501", message: "Keine Berechtigung" }, 403) : ja({ quellen: [], jobs: jobs(), stand: vorH(0) });
+  if (/rpc\/server_heilung_lesen/.test(pfad)) return LAGE === "zu" ? ja({ code: "42501", message: "Keine Berechtigung" }, 403) : ja({ offen: schlecht ? HEILUNG : [], geheilt: [{ name: "ln-mail", grund: "fehlgeschlagen", seit: vorH(3), zu_am: vorH(2.9), versuche: 1 }], puls: vorH(0), stand: vorH(0) });
   return null;
 };
-const bank = await bankStarten({ karte: E.KARTE, dist: E.DIST, an: ["josan:zwilling_eins_1223"], fremdRest }), z = { lage: LAGE, breite: B };
+// HEILT=1 : la clé server:selbstheilung_1224 allumée, réponses inventées
+const fall = (name, versuche, mehr) => ({ name, grund: "fehlgeschlagen", seit: vorH(5), versuche, laeuft: false, naechster: vorH(-0.6), allein: true, ...mehr });
+const HEILUNG = [fall("sicherung-taeglich", 4), fall("kraftstoff-lexoffice", 0, { allein: false }), fall("push-uhr", 1, { grund: "stumm" })];
+const bank = await bankStarten({ karte: E.KARTE, dist: E.DIST, an: ["josan:zwilling_eins_1223", ...(E.HEILT ? ["server:selbstheilung_1224"] : [])], fremdRest }), z = { lage: LAGE, breite: B };
 try {
   const s = await bank.sitzung({ drole: "master", breite: B, hoehe: B < 600 ? 780 : 900, planspiel: false, fremdRest }), p = s.page, bild = (n) => p.screenshot({ path: path.join(aus, `${LAGE}-${B}-${n}.png`) });
   z.start = new URL(p.url()).pathname; await s.geh("/lage"); await s.ruhig(20000, 1200); await p.waitForTimeout(4000);

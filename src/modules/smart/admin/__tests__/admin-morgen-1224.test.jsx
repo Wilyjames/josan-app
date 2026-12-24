@@ -1,9 +1,10 @@
 // Z0 · 24.12.2026 — le matin de l'Administrator. Monde inventé : aucune personne, aucune adresse réelles.
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { einladungen, kopfSatz, serverBild, taktVon, versandBild } from "../bild.js";
+import { einladungen, heilungBild, kopfSatz, serverBild, taktVon, versandBild } from "../bild.js";
 import { AdminMorgenAnsicht } from "../AdminMorgen.jsx";
-import { SERVER_JOBS } from "../../../v2/ansicht/ueberwachung/register.js";
+import { folgeVon } from "../folge.js";
+import { SERVER_JOBS, SERVER_JOBS_NOCH_NICHT } from "../../../v2/ansicht/ueberwachung/register.js";
 import { ansichtenVon } from "../../../../lib/roles.js";
 
 const JETZT = Date.parse("2030-01-10T07:00:00Z"), vorH = (h) => new Date(JETZT - h * 3600000).toISOString();
@@ -70,4 +71,20 @@ describe("La ligne et le bloc", () => {
   });
   it("pas lu n'est jamais « alles gut »", () => { const h = html({ offen: null, server: null, versand: null }); expect(h.match(/nicht gelesen/g)).toHaveLength(3); expect(h).not.toContain("Alle"); });
   it("chaque bouton mène à un écran que l'Administrator ouvre déjà", () => { const da = ansichtenVon("master"); for (const w of ["konto", "stamm", "diagnose", "projekte"]) expect(da).toContain(w); });
+});
+
+describe("Der Server repariert sich selbst (server:selbstheilung_1224)", () => {
+  const f = (name, o = {}) => ({ name, grund: "fehlgeschlagen", seit: vorH(2), versuche: 0, naechster: vorH(-1), laeuft: false, allein: true, ...o });
+  const B = (offen, mehr = {}, o = {}) => serverBild(jobs(o), { jetzt: JETZT, heilung: heilungBild({ offen, geheilt: [], puls: vorH(0), ...mehr }, { jetzt: JETZT }) });
+  const html = (server) => renderToStaticMarkup(<AdminMorgenAnsicht offen={[]} server={server} versand={false} geh={() => {}} />);
+  const FEHL = { "ln-mail": { status: "failed" } };
+  it("noch dabei : gelb, die Zeile oben schweigt ; nach drei Versuchen : rot, seit wann, was leidet, wann wieder", () => {
+    const a = B([f("ln-mail", { versuche: 1 })], {}, FEHL); expect(a.steht[0].rot).toBe(false); expect(kopfSatz({ konten: [], server: a, versand: false })).toEqual({ text: "keine Einladung wartet · Server läuft", rot: false });
+    const b = B([f("ln-mail", { versuche: 3 })], {}, FEHL), h = html(b); expect(b.steht[0].rot).toBe(true); expect(kopfSatz({ konten: [], server: b, versand: false })).toEqual({ text: "keine Einladung wartet · 1 Aufgabe steht", rot: true });
+    for (const w of ["seit 10.01., 06:00", "Leistungsnachweise gehen nicht per E-Mail raus.", "3-mal nachgeholt, noch ohne Erfolg", "Nächster Versuch: 10.01., 09:00"]) expect(h).toContain(w);
+  });
+  it("Lexoffice : nie von allein, sofort rot", () => { const h = html(B([f("kraftstoff-lexoffice", { allein: false })])); expect(h).toContain("Wird nicht von allein nachgeholt"); expect(h).toContain("Nächster normaler Lauf"); });
+  it("die Reparatur selbst steht : dann gilt wieder, was der letzte Lauf sagt", () => { const b = B([f("ln-mail")], { puls: vorH(1) }, FEHL); expect(b.steht[0]).toMatchObject({ id: "ln-mail", rot: true }); expect(kopfSatz({ konten: [], server: b, versand: false }).text).toContain("Reparatur steht"); expect(html(b)).toContain("Der Server repariert nicht mehr von allein"); });
+  it("von allein repariert wird gesagt ; Schlüssel aus oder nicht gelesen : wie ohne", () => { expect(html(B([], { geheilt: [f("ln-mail"), f("ln-mail")] })).match(/Leistungsnachweise: Versand per E-Mail/g)).toHaveLength(1); expect(heilungBild(undefined)).toBe(null); expect(heilungBild({ code: "55000" })).toBe(null); });
+  it("jede Aufgabe des Registers sagt, was ohne sie leidet", () => { for (const n of [...SERVER_JOBS, ...SERVER_JOBS_NOCH_NICHT, "v2-ueberwachung-waechter"]) expect(folgeVon(n), n).toBeTruthy(); expect(folgeVon("x")).toBe(null); });
 });
