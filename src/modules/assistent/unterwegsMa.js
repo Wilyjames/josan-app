@@ -91,6 +91,9 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   if (UNFALL.test(q) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
+  if (q === "Es ist nichts zu melden") return { f: F("Gut. Dann melde ich nichts.") };
+  if (/^arbeiten wir bei regen weiter\?$/iu.test(q)) return { f: F("Ob es bei dem Wetter weitergeht, sagt der Sakra auf der Baustelle.") };
+  if (/^wie viel nachtzuschlag/iu.test(q) || /\b(?:nacht|sonntags|feiertags)zuschl[aä]g\S*/iu.test(q)) return { f: F("Deine Zuschläge stehen auf deiner Lohnabrechnung.", { mehr: ["Fragen dazu beantwortet die Lohnbuchhaltung."], gesten: [PROFIL_TUER], chips: [{ text: "Ist meine Lohnabrechnung da?", frage: "Ist meine Lohnabrechnung da?" }] }) };
   if (folge && /^danke[.!]*$/iu.test(q)) return { f: F("Gern.") };
   if (TOILETTE.test(q)) return { f: F("Wo die Toilette ist, steht nicht in der App.", { mehr: ["Frag auf der Baustelle einen Kollegen."] }) };
   if (UNTERWEGS.test(q)) return { f: F("Gut. Wenn du da bist, sag: Ich bin vor Ort.", { chips: [{ text: "Ich bin vor Ort", frage: "Ich bin vor Ort" }, { text: "Ich komme später", frage: "Ich komme später" }] }) };
