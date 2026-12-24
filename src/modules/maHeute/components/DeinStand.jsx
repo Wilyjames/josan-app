@@ -36,7 +36,7 @@ import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
 import { maUnterkunftAm } from "../../unterkunft/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
-import { mappeSchichtVon } from "../../ma-design/mappeSchicht.js";
+import { mappeSchichtVon } from "../../ma-design/mappeSchicht.js"; import { useFreiUngewiss } from "../../ma-design/nichtGeladenStand.js";
 import { eigeneEinsaetze, eigeneUnterkuenfte, eigeneFahrgemeinschaften, eigenesFahrzeug } from "../nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 import { Zp, ZpKarte, ZpListe, ZpZeile, ZpStatus, ZpErst, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, meinZwillingOeffnen } from "../../zwillingMa/schalter.js";   // DOK 14.12 (ma:mein_zwilling_sichtbar_1214)
 
@@ -113,7 +113,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const meId = (q && q.me && q.me.id) || "";
   const daten = q ? q.data : null;
   const heute = isoDay(zeit);
-  let schicht, e = null;
+  const ungewiss = useFreiUngewiss(daten && daten.weeks, zeit); let schicht, e = null;   // MA-1 24.12 : plan pas lu → « noch nicht bekannt », jamais « Keine Schicht geplant »
   if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
   else {
     // MA-1 (23.12) : la Schicht d'aujourd'hui jusqu'à sa vraie fin, la nuit comprise (avant : dès 6 h après le début, « Stand für » passait à demain).
@@ -126,7 +126,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
     schicht = e ? { datum: isoDay(e.start), von: (String(e.uhrzeit || "").match(/\d{1,2}[:.]\d{2}/) || [""])[0].replace(".", ":").padStart(5, "0"),
       ort: String(e.baustelle || "").split(" · ")[0], duFaehrst: sm && sm.fahrzeug ? !!sm.fahrzeug.du : !!e.auto,   // Z1 13.12 (C) : une Schicht qui n'a pas lieu (Ausfallschicht bezahlt) n'a pas de `fahrzeug`
       mit: sm && sm.fahrzeug && Array.isArray(sm.fahrzeug.mit) && sm.fahrzeug.mit.length ? sm.fahrzeug.mit.map((x) => x && x.name).filter(Boolean).join(", ") : "",
-      material: sm ? (sm.material || []).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : undefined } : null;
+      material: sm ? (sm.material || []).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : undefined } : ungewiss ? undefined : null;
   }
   const datum = schicht ? schicht.datum : heute;
   const fgS = schicht && Array.isArray(fgListe) ? fgDerSchicht(eigeneFahrgemeinschaften(fgListe, meId, name), { maId: meId, name, datum, baustelle: e && e.baustelle }) : null;

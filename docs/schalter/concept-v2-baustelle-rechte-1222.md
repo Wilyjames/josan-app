@@ -21,7 +21,7 @@ une restriction ; une panne réseau cachait **tous** les chantiers à **tout le 
   pour ce compte sur cet appareil ; jamais lu : tout est visible. Un compte restreint reste donc restreint pendant une panne.
 - **Planspiel** : un chantier caché s'appelle « nicht verfügbar » (ni adresse, ni client, ni numéro) ; ses postes restent comptés, une
   personne engagée là-bas ne passe jamais pour libre.
-- Verlauf : une trace par geste (compte, nombre de chantiers), jamais le nom d'un chantier.
+- Verlauf : une trace par geste (compte, nombre de chantiers), jamais le nom d'un chantier. Une écriture directe dans la table laisse la même trace, avec « direkt » (20261223540400).
 
 ## Limites dites à l'écran et ici
 - Le Wochenplan et le Tagesplan classiques ne sont pas filtrés, ni la tuile « Heute im Einsatz » de la Lage (l'écran le dit). C'est un filtre d'affichage : le plan reste lisible par l'API pour un

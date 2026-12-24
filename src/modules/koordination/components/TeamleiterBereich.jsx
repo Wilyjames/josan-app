@@ -342,7 +342,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
 
     <section data-anker="teamleiter-berichte-archiv" className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🗂")}</span>
-        <span className="sec-t">{tt("ARCHIV")} ({archiv.length})</span>
+        <span className="sec-t">{tt("ARCHIV")} (<GeleseneZahl n={archiv.length} quelle={KOORD_KEY} />)</span>
         <span className="grow" />
         <button className="btn-ghost sm no-print" onClick={() => setArchivOffen((o) => !o)}>
           {archivOffen ? "▾ " + tt("Zuklappen") : "▸ " + tt("Aufklappen")}</button>
