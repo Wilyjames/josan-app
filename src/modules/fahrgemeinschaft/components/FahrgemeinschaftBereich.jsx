@@ -11,7 +11,7 @@
 //  Fahrgemeinschaft dans son app (§12), jamais les adresses privées.
 // ============================================================
 import { useMemo, useState } from "react"; import { leerSatz, QUELLE, freiUngewiss } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { fgZahlReiter } from "../fgZahlReiter.js"; /* G4 (T42) : forme (b) dans son module (react-refresh) */   /* G4 (T42), forme (b) décidée par M4 : { [bereichId]: [ { seg, n }, … ] } — la pastille montre la somme des n, le clic ouvre le premier seg qui a n > 0 ; passé à la porte seulement sous ui:bereich_pastille_ziel AN */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { FG_BEREICHE, FG_REITER_LABEL } from "../fgBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1058-b · ui:entete_alle_1123
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, fahrgemeinschaftKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
+import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, fahrgemeinschaftKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import FahrgemeinschaftZwillingPanel from "../../zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx";   /* Z1 F5b (13.12) : Gruppe neu bei Absage oder Planänderung, km-Kompromiss, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { fahrgemeinschaftRepository, FAHRG_QK, fgVorschlagRepository,
@@ -358,7 +358,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                 {f.abfahrtOrt ? <span>📍 {tt("Treffpunkt")}: {f.abfahrtOrt}</span> : null}
                 {f.mitfahrer.map((m) => <span key={"fgp" + (m.maId || m.name)}>👷 {m.name || m.maId}</span>)}
               </div>
-              <div className="fns">{tt("Aus den Vorschlägen bestätigt — ändern unter „Vorschläge“.")}</div>
+              <div className="fns">{tt("Aus den Vorschlägen bestätigt — ändern unter „Vorschläge“.")}</div><VerbundenKnopf objekt={fahrtObjekt(f)} />
             </div>))}
 
           {fahrten.map((f) => (
@@ -409,7 +409,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                     grasses. Il redescend parmi les faits, où il se lit. */}
                 {f.mehrfahrzeugGrund
                   ? <span>🚗+ {tt("Weiteres Fahrzeug — begründet")}: {f.mehrfahrzeugGrund}</span> : null}
-              </div>
+              </div><VerbundenKnopf objekt={fahrtObjekt(f)} />
               <div className="uk-akt kf-lt-akt no-print">
                 {zustieg && zustieg.fahrtId === f.id
                   ? <>
@@ -631,3 +631,6 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
     </div>
   );
 }
+
+/** 24.12. : la Fahrt telle que « Verbunden » la lit (le jour, la Baustelle, qui est assis dedans, le véhicule). */
+const fahrtObjekt = (f) => ({ art: "fahrt", datum: f.datum, baustelle: f.baustelle, fahrzeugId: f.privatAuto ? "" : f.fahrzeugId || "", leute: [f.fahrerName, ...(f.mitfahrer || []).map((m) => m && m.name)].filter(Boolean) });

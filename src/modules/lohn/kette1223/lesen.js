@@ -99,7 +99,9 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   if (D.blocker && D.klaerungen && !leseFehlerFuer(LN.LN_KEY)) {
     const nachweisTage = weeks.flatMap((w) => woche.blockDays(w).filter((x) => String(x.status || "").trim() !== "Storniert").map((x) => ({ key: `${w.tag}|${x.block}|${x.tag}`, date: dates.dayDate(w.monday, x.tag) })).filter((x) => x.date));
     const { lnVorbereitetNurAufWunsch } = await import("../../../lib/lnPapier.js");
-    D.pruefung = abLogik.abschlussPruefung({ einsaetze, statusMap, monat: m, offeneIstZeiten: (D.offen.istOffen || []).length, lnState: lnState || {}, lohnBlocker: D.blocker.gesamt, offeneKlaerungen: D.klaerungen.length, nachweisTage, nurBestaetigt: !!konfig.nurBestaetigt,
+    // Z2 24.12 : les Tankbelege manquants du mois, comme l'écran Lohn-Monat (même interrupteur) ; pas lus : pas comptés, l'étape Kraftstoff le dit
+    const { planenSmartAn } = await import("../../planenSmart/schalter.js"), tank = planenSmartAn() && !leseFehlerFuer("state:fuelreq") ? await oder(() => kraftstoffRepository.leitstand()) : null, { belegeFehlenBis, belegeImMonat } = await import("../../planenSmart/pruefung/quellen1224.js");
+    D.pruefung = abLogik.abschlussPruefung({ einsaetze, statusMap, monat: m, offeneIstZeiten: (D.offen.istOffen || []).length, lnState: lnState || {}, lohnBlocker: D.blocker.gesamt, offeneKlaerungen: D.klaerungen.length, offeneBelege: belegeImMonat(belegeFehlenBis({ anfragen: tank && tank.anfragen, monat: m, jetzt: new Date(jetztMs) })), nachweisTage, nurBestaetigt: !!konfig.nurBestaetigt,
       wochen: lnVorbereitetNurAufWunsch() ? weeks : null, offeneKonstate: L.konstatOffenImMonat({ einsaetze, konfig, ist, befund: befund, monat: m, statusMap }), konstatPflicht: schalterAn(abLogik.KONSTAT_PFLICHT_SCHALTER) === true });
   }
   await atem();

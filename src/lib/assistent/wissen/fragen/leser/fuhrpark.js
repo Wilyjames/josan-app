@@ -97,10 +97,14 @@ export const FUHRPARK = {
   "fz-f6": {
     titel: "Wer fährt was", quelle: "Fuhrpark (Zuordnungen)", braucht: ["fuhrpark", "stammdaten"],
     leser(x) {
-      const z = zeitraum(x.f, /unterwegs/.test(x.f.text) ? "tag" : "woche"), ziel = { view: "fzzuord" }, alle = wagen(x).filter((v) => v.status !== "stillgelegt"), je = alle.map((v) => ({ v, s: fahrerSpannen(x, v, z).filter((s) => istPerson(x, nameVon(x, s.id), s.id)) }));
+      const z = zeitraum(x.f, /unterwegs|^ohne\b/.test(x.f.text) ? "tag" : "woche"), ziel = { view: "fzzuord" }, alle = wagen(x).filter((v) => v.status !== "stillgelegt"), je = alle.map((v) => ({ v, s: fahrerSpannen(x, v, z).filter((s) => istPerson(x, nameVon(x, s.id), s.id)) }));
       const mit = je.filter((e) => e.s.length), text = (e) => e.s.map((s) => `${nameVon(x, s.id)}${s.von === z.von && s.bis === z.bis ? "" : ` (${spanne(s.von, s.bis)})`}`).join(", ");
       if (x.f.fahrzeug && alle.length === 1) return satz(`${z.wort}: ${mit.length ? `${fzName(alle[0])} fährt mit ${text(mit[0])}.` : `${fzName(alle[0])} ist niemandem zugeordnet.`}`, [], { ziel });
       if (x.f.person) return satz(mit.length ? `${z.wort}: ${x.f.person} fährt ${mit.map((e) => fzName(e.v)).join(", ")}.` : `${z.wort}: ${x.f.person} hat kein Fahrzeug.`, mit.filter((e) => e.s.some((s) => s.von !== z.von || s.bis !== z.bis)).map((e) => ({ text: `${fzName(e.v)}: ${text(e)}`, ziel })), { ziel });
+      if (/^ohne\b/.test(x.f.text)) {   // « Wer hat kein Auto? » : qui n'a aucune attribution dans cette période
+        const hat = new Set(je.flatMap((e) => e.s.map((s) => s.id))), l = aktive(x).filter((m) => !hat.has(txt(m.id))).sort((a, b) => txt(a.name).localeCompare(txt(b.name)));
+        return satz(`${z.wort}: ${l.length ? `${zahlWort(l.length, "Person hat", "Personen haben")} kein Fahrzeug` : "Jede Person hat ein Fahrzeug"}.`, l.map((m) => ({ text: txt(m.name), ziel })), { ziel, max: 30, grenze: "Gezählt sind Fahrzeuge, die im Fuhrpark einer Person zugeordnet sind. Mitfahrten stehen in der Fahrgemeinschaft." });
+      }
       return satz(`${z.wort}: ${zahlWort(mit.length, "Fahrzeug ist", "Fahrzeuge sind")} vergeben, ${alle.length - mit.length} ohne Fahrer.`,
         [...mit.map((e) => ({ text: `${fzName(e.v)}: ${text(e)}`, ziel })), ...je.filter((e) => !e.s.length).map((e) => ({ text: `${fzName(e.v)}: niemand`, ziel }))], { ziel, max: 20 });
     },
@@ -121,6 +125,10 @@ export const FUHRPARK = {
       const ziel = { view: "fzliste" }, alle = wagen(x), bei = (v) => { const id = fahrerAm(x, v, x.heute); return id ? `zugeordnet: ${nameVon(x, id)}` : "niemandem zugeordnet"; };
       if (!alle.length) return satz("Im Fuhrpark ist kein Fahrzeug angelegt.", [], { ziel });
       if (x.f.fahrzeug) return satz(alle.length === 1 ? `${fzName(alle[0])}: Status „${statusInfo(alle[0].status).label}“, ${bei(alle[0])}.` : `${zahlWort(alle.length, "Fahrzeug heißt", "Fahrzeuge heißen")} so.`, alle.length === 1 ? [] : alle.map((v) => ({ text: `${fzName(v)}: ${statusInfo(v.status).label}, ${bei(v)}`, ziel })), { ziel, grenze: "Wo ein Fahrzeug steht, misst die App nicht." });
+      if (/^gesperrt\b/.test(x.f.text)) {   // « Welche Autos darf morgen keiner fahren? » : la même règle que « frei »
+        const z = zeitraum(x.f, "tag"), l = alle.map((v) => ({ v, warum: ["werkstatt", "stillgelegt"].includes(v.status) ? statusInfo(v.status).label : fahrzeugNutzungssperre(v, mittag(z.bis)) ? "TÜV abgelaufen" : "" })).filter((e) => e.warum);
+        return satz(`${z.wort}: ${l.length ? `${zahlWort(l.length, "Fahrzeug darf", "Fahrzeuge dürfen")} nicht fahren` : "Kein Fahrzeug ist gesperrt"}.`, l.map((e) => ({ text: `${fzName(e.v)}: ${e.warum}, ${bei(e.v)}`, ziel })), { ziel, grenze: "Geprüft sind Werkstatt, Stilllegung und TÜV." });
+      }
       const da = alle.filter((v) => v.status === "werkstatt"), pannen = x.q.fuhrpark.ereignisse.filter((e) => lebt(e) && e.typ === "panne" && e.panneStatus !== "erledigt" && e.status !== "erledigt" && !da.some((v) => v.id === e.fahrzeugId)).length;
       return satz(da.length ? `${zahlWort(da.length, "Fahrzeug ist", "Fahrzeuge sind")} in der Werkstatt.` : "Kein Fahrzeug ist in der Werkstatt.", da.map((v) => ({ text: `${fzName(v)}, ${bei(v)}`, ziel })), { ziel, ...(pannen ? { grenze: `Dazu ${pannen === 1 ? "ist" : "sind"} ${zahlWort(pannen, "Panne", "Pannen")} offen, ohne den Status „Werkstatt“.` } : {}) });
     },

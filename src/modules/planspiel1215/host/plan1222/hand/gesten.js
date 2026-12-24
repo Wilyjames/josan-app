@@ -6,7 +6,7 @@
 //  Champ = { k, name, art: "person"|"profil"|"liste"|"wahl"|"datum"|"text"|"zahl", pflicht, setzt(o) → werte, optionen?, laden?(porten, werte) }
 // ============================================================
 import { ART } from "./_vertrag.js";
-import { txt, gleich, datum, tagIso, eingeplantUrteil } from "./form.js";
+import { txt, gleich, datum, tagIso, eingeplantUrteil, urteilGefragt } from "./form.js";
 
 const T = (k, name, mehr = {}) => ({ k, name, art: "text", pflicht: true, setzt: (o) => ({ [k]: o.id }), ...mehr });
 const grund = (pflicht = true) => T("grund", "Grund", { pflicht });
@@ -29,9 +29,12 @@ async function ersatzLeute(p, w) {
   const lage = da ? m.lage(f.week, { block: w.block, tag: w.tag, pi: w.pi }) : null, tag = da ? tagIso(f.week.monday, w.tag) : "";
   const e = da && typeof p.einplanen === "function" ? await p.einplanen() : null;
   const ruht = (name) => { try { return !!(e && typeof e.ruheAchtung === "function" && e.ruheAchtung({ week: f.week, block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi), name, wochen: f.weeks, feld: w.abwesender ? "abgerechnet" : "gemeldet" })); } catch { return false; } };
+  const urteil = (x) => eingeplantUrteil(p.fenster() || f, { name: x.name, maId: x.id, datum: tag, funktion: lage.funktion }, w.weekTag);
+  if (lage) await urteilGefragt(p, () => l.map(urteil));   // la liste attend la réponse sur les Nachweise, sinon tout le monde « darf hier nicht »
   return l.filter((x) => !gleich(x.name, w.abwesender || w.statt)).map((x) => {
     if (e && e.schonDa(f.week, { block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi) }, x.name)) return { ...x, neben: "an diesem Tag schon eingeplant", rang: 3, zu: true };
-    const r = lage ? eingeplantUrteil(f, { name: x.name, maId: x.id, datum: tag, funktion: lage.funktion }, w.weekTag) : { ok: null };
+    const r = lage ? urteil(x) : { ok: null };
+    if (r.offen) return { ...x, neben: "noch nicht geprüft", rang: 1, zu: false };
     if (r.ok === true && ruht(x.name)) return { ...x, neben: "weniger als 11 Stunden Ruhe", rang: 1, zu: false };   // AU-7.6 : dit dès la liste, comme avant le Ja ; n'empêche rien
     return { ...x, neben: r.ok === true ? "passt" : r.ok === false ? `darf hier nicht${r.text ? `: ${r.text}` : ""}` : "nicht geprüft", rang: r.ok === true ? 0 : r.ok === false ? 2 : 1, zu: r.ok === false };
   }).sort((a, b) => a.rang - b.rang);

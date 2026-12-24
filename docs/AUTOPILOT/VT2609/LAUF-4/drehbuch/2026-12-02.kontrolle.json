@@ -12,9 +12,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:649)",
    "tor": "kettenRepository.vorbereiten",
-   "torOrt": "src/lib/ketten/repository.js:648",
+   "torOrt": "src/lib/ketten/repository.js:649",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -79,7 +79,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -87,7 +87,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:701",
+     "zeile": "src/lib/ketten/repository.js:702",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -97,7 +97,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:723",
+     "zeile": "src/lib/ketten/repository.js:724",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer vorbereiten avec le même contexte relit le dossier déjà ouvert et ne réécrit rien (unveraendert:true) ; changer le remplaçant tant qu'aucune étape n'est terminée met à jour le même dossier (une ligne kette_kontext_geaendert) ; dès qu'une étape est partie, le contexte est gelé et vorbereiten ne le change plus",
@@ -107,7 +107,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:726",
+     "zeile": "src/lib/ketten/repository.js:727",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_eroeffnet",
@@ -117,7 +117,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:730",
+     "zeile": "src/lib/ketten/repository.js:731",
      "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
      "ergebnis": "ok"
     },
@@ -164,9 +164,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:649)",
    "tor": "kettenRepository.vorbereiten",
-   "torOrt": "src/lib/ketten/repository.js:648",
+   "torOrt": "src/lib/ketten/repository.js:649",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -212,7 +212,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -259,9 +259,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:649)",
    "tor": "kettenRepository.vorbereiten",
-   "torOrt": "src/lib/ketten/repository.js:648",
+   "torOrt": "src/lib/ketten/repository.js:649",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -318,7 +318,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:723",
+     "zeile": "src/lib/ketten/repository.js:724",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1064,9 +1064,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:836)",
    "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:835",
+   "torOrt": "src/lib/ketten/repository.js:836",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -1127,7 +1127,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1135,7 +1135,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:847",
+     "zeile": "src/lib/ketten/repository.js:848",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1145,7 +1145,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:804",
+     "zeile": "src/lib/ketten/repository.js:805",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "freigeben (que starten appelle pour le noyau) ne regarde que le stand pour décider d'écrire zu_genehmigen ; rejouer starten repose toujours une nouvelle freigabe (nouveau rang), même sur une étape déjà erledigt, sans toucher au résultat déjà écrit par schrittAusfuehren",
@@ -1155,7 +1155,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:813",
+     "zeile": "src/lib/ketten/repository.js:814",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_freigegeben",
@@ -1165,7 +1165,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:799",
+     "zeile": "src/lib/ketten/repository.js:800",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1215,9 +1215,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:836)",
    "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:835",
+   "torOrt": "src/lib/ketten/repository.js:836",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -1252,7 +1252,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -1299,9 +1299,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:836)",
    "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:835",
+   "torOrt": "src/lib/ketten/repository.js:836",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": "Geschäftsführung",
@@ -1347,7 +1347,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:804",
+     "zeile": "src/lib/ketten/repository.js:805",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1719,9 +1719,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:772)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:773)",
    "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:772",
+   "torOrt": "src/lib/ketten/repository.js:773",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -1785,7 +1785,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1793,7 +1793,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:776",
+     "zeile": "src/lib/ketten/repository.js:777",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1803,7 +1803,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:804",
+     "zeile": "src/lib/ketten/repository.js:805",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer freigeben sur une étape déjà zu_genehmigen écrase simplement l'ancienne freigabe par une nouvelle, de rang supérieur ; sur une étape déjà erledigt, une nouvelle freigabe est reposée sans toucher au résultat déjà écrit",
@@ -1813,7 +1813,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:813",
+     "zeile": "src/lib/ketten/repository.js:814",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_freigegeben",
@@ -1823,7 +1823,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:799",
+     "zeile": "src/lib/ketten/repository.js:800",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1873,9 +1873,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:772)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:773)",
    "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:772",
+   "torOrt": "src/lib/ketten/repository.js:773",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -1913,7 +1913,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -1960,9 +1960,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:772)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:773)",
    "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:772",
+   "torOrt": "src/lib/ketten/repository.js:773",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -2011,7 +2011,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:804",
+     "zeile": "src/lib/ketten/repository.js:805",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -2054,9 +2054,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:861)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:860",
+   "torOrt": "src/lib/ketten/repository.js:861",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2123,7 +2123,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2131,7 +2131,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:871",
+     "zeile": "src/lib/ketten/repository.js:872",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2146,7 +2146,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:913",
+     "zeile": "src/lib/ketten/repository.js:914",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "même mécanisme que le double clic : répéter schrittAusfuehren sur une étape déjà erledigt la fait basculer en blockiert avec schon_erledigt, au lieu de laisser son résultat erledigt intact",
@@ -2156,7 +2156,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:914",
+     "zeile": "src/lib/ketten/repository.js:915",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_erledigt",
@@ -2214,9 +2214,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:861)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:860",
+   "torOrt": "src/lib/ketten/repository.js:861",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2258,7 +2258,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2305,9 +2305,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:861)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:860",
+   "torOrt": "src/lib/ketten/repository.js:861",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2356,7 +2356,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:913",
+     "zeile": "src/lib/ketten/repository.js:914",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
@@ -2401,9 +2401,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:969)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:968",
+   "torOrt": "src/lib/ketten/repository.js:969",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2459,7 +2459,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2467,7 +2467,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:871",
+     "zeile": "src/lib/ketten/repository.js:872",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2482,7 +2482,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:913",
+     "zeile": "src/lib/ketten/repository.js:914",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer schrittWiederholen sur une étape déjà erledigt est refusé avant toute écriture (schon_erledigt) ; sur une étape encore fehlgeschlagen ou blockiert, chaque appel relance l'exécuteur et écrit un nouveau résultat avec sa propre ligne de Verlauf",
@@ -2492,7 +2492,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:914",
+     "zeile": "src/lib/ketten/repository.js:915",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_erledigt",
@@ -2544,9 +2544,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:969)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:968",
+   "torOrt": "src/lib/ketten/repository.js:969",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2576,7 +2576,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2617,9 +2617,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:969)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:968",
+   "torOrt": "src/lib/ketten/repository.js:969",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2655,7 +2655,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:913",
+     "zeile": "src/lib/ketten/repository.js:914",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
@@ -2744,9 +2744,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1088)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1087",
+   "torOrt": "src/lib/ketten/repository.js:1088",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -2775,7 +2775,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2814,9 +2814,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:772)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:773)",
    "tor": "kettenRepository.freigeben",
-   "torOrt": "src/lib/ketten/repository.js:772",
+   "torOrt": "src/lib/ketten/repository.js:773",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -2854,7 +2854,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2899,9 +2899,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:861)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:860",
+   "torOrt": "src/lib/ketten/repository.js:861",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2943,7 +2943,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2988,9 +2988,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:969)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:968",
+   "torOrt": "src/lib/ketten/repository.js:969",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3020,7 +3020,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3059,9 +3059,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:981)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:980",
+   "torOrt": "src/lib/ketten/repository.js:981",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3100,7 +3100,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3145,9 +3145,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:836)",
    "tor": "kettenRepository.starten",
-   "torOrt": "src/lib/ketten/repository.js:835",
+   "torOrt": "src/lib/ketten/repository.js:836",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -3182,7 +3182,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3227,9 +3227,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:649)",
    "tor": "kettenRepository.vorbereiten",
-   "torOrt": "src/lib/ketten/repository.js:648",
+   "torOrt": "src/lib/ketten/repository.js:649",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -3275,7 +3275,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3379,9 +3379,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:981)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:980",
+   "torOrt": "src/lib/ketten/repository.js:981",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3420,7 +3420,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:982",
+     "zeile": "src/lib/ketten/repository.js:983",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund wird nichts zurückgenommen.",
@@ -3455,9 +3455,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:981)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:980",
+   "torOrt": "src/lib/ketten/repository.js:981",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3521,7 +3521,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3529,7 +3529,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:990",
+     "zeile": "src/lib/ketten/repository.js:991",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3544,7 +3544,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1074",
+     "zeile": "src/lib/ketten/repository.js:1075",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer schrittZurueckziehen sur une étape déjà retirée (zu_genehmigen) est refusé par schrittUmkehrbar (stand !== erledigt) avant toute écriture : aucune seconde marque, aucune seconde ligne",
@@ -3554,7 +3554,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1075",
+     "zeile": "src/lib/ketten/repository.js:1076",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_zurueckgezogen",
@@ -3631,9 +3631,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:981)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:980",
+   "torOrt": "src/lib/ketten/repository.js:981",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3672,7 +3672,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3719,9 +3719,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:980)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:981)",
    "tor": "kettenRepository.schrittZurueckziehen",
-   "torOrt": "src/lib/ketten/repository.js:980",
+   "torOrt": "src/lib/ketten/repository.js:981",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3771,7 +3771,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1074",
+     "zeile": "src/lib/ketten/repository.js:1075",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen.",
@@ -3869,7 +3869,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1064 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
@@ -3948,7 +3948,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1064 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -4052,7 +4052,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1064 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle"
@@ -4067,9 +4067,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1088)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1087",
+   "torOrt": "src/lib/ketten/repository.js:1088",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "",
@@ -4098,7 +4098,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1088",
+     "zeile": "src/lib/ketten/repository.js:1089",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund wird nichts zurückgenommen.",
@@ -4127,9 +4127,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1088)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1087",
+   "torOrt": "src/lib/ketten/repository.js:1088",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -4184,7 +4184,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4192,7 +4192,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1092",
+     "zeile": "src/lib/ketten/repository.js:1093",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4207,7 +4207,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1106",
+     "zeile": "src/lib/ketten/repository.js:1107",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer abbrechen sur un dossier déjà abandonné relit l'état et refuse (schon_abgebrochen) : aucune seconde marque, aucune seconde ligne",
@@ -4217,7 +4217,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1107",
+     "zeile": "src/lib/ketten/repository.js:1108",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_abgebrochen",
@@ -4287,9 +4287,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1088)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1087",
+   "torOrt": "src/lib/ketten/repository.js:1088",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -4318,7 +4318,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1202",
+     "zeile": "src/lib/ketten/repository.js:1203",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -4359,9 +4359,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1087)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1088)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:1087",
+   "torOrt": "src/lib/ketten/repository.js:1088",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "second onglet, même abandon",
@@ -4397,7 +4397,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1106",
+     "zeile": "src/lib/ketten/repository.js:1107",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Kette ist schon abgebrochen.",
@@ -4598,9 +4598,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:860)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:861)",
    "tor": "kettenRepository.schrittAusfuehren",
-   "torOrt": "src/lib/ketten/repository.js:860",
+   "torOrt": "src/lib/ketten/repository.js:861",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -4683,9 +4683,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:968)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:969)",
    "tor": "kettenRepository.schrittWiederholen",
-   "torOrt": "src/lib/ketten/repository.js:968",
+   "torOrt": "src/lib/ketten/repository.js:969",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -4817,9 +4817,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:835)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:836)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:835",
+   "torOrt": "src/lib/ketten/repository.js:836",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon après le démarrage",
@@ -4919,9 +4919,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#abschlussRepository.istGeschlossen, src/modules/abschluss/repository.js:395)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#abschlussRepository.istGeschlossen, src/modules/abschluss/repository.js:396)",
    "tor": "abschlussRepository.istGeschlossen",
-   "torOrt": "src/modules/abschluss/repository.js:395",
+   "torOrt": "src/modules/abschluss/repository.js:396",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -6333,9 +6333,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.aktuell, src/lib/dokument/ablage.js:561)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.aktuell, src/lib/dokument/ablage.js:562)",
    "tor": "dokumentAblage.aktuell",
-   "torOrt": "src/lib/dokument/ablage.js:561",
+   "torOrt": "src/lib/dokument/ablage.js:562",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -6372,9 +6372,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.fuerAkte, src/lib/dokument/ablage.js:573)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.fuerAkte, src/lib/dokument/ablage.js:574)",
    "tor": "dokumentAblage.fuerAkte",
-   "torOrt": "src/lib/dokument/ablage.js:573",
+   "torOrt": "src/lib/dokument/ablage.js:574",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -6414,9 +6414,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.fuerBaustelle, src/lib/dokument/ablage.js:566)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.fuerBaustelle, src/lib/dokument/ablage.js:567)",
    "tor": "dokumentAblage.fuerBaustelle",
-   "torOrt": "src/lib/dokument/ablage.js:566",
+   "torOrt": "src/lib/dokument/ablage.js:567",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -6450,9 +6450,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.kette, src/lib/dokument/ablage.js:553)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.kette, src/lib/dokument/ablage.js:554)",
    "tor": "dokumentAblage.kette",
-   "torOrt": "src/lib/dokument/ablage.js:553",
+   "torOrt": "src/lib/dokument/ablage.js:554",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -6489,9 +6489,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.liste, src/lib/dokument/ablage.js:545)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.liste, src/lib/dokument/ablage.js:546)",
    "tor": "dokumentAblage.liste",
-   "torOrt": "src/lib/dokument/ablage.js:545",
+   "torOrt": "src/lib/dokument/ablage.js:546",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6523,9 +6523,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.revision, src/lib/dokument/ablage.js:591)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentAblage.revision, src/lib/dokument/ablage.js:592)",
    "tor": "dokumentAblage.revision",
-   "torOrt": "src/lib/dokument/ablage.js:591",
+   "torOrt": "src/lib/dokument/ablage.js:592",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6557,9 +6557,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.archivListe, src/modules/dokumentation/repository.js:1243)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.archivListe, src/modules/dokumentation/repository.js:1247)",
    "tor": "dokumentationRepository.archivListe",
-   "torOrt": "src/modules/dokumentation/repository.js:1243",
+   "torOrt": "src/modules/dokumentation/repository.js:1247",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6591,9 +6591,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.fuerEmpfaenger, src/modules/dokumentation/repository.js:1125)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.fuerEmpfaenger, src/modules/dokumentation/repository.js:1129)",
    "tor": "dokumentationRepository.fuerEmpfaenger",
-   "torOrt": "src/modules/dokumentation/repository.js:1125",
+   "torOrt": "src/modules/dokumentation/repository.js:1129",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -6640,9 +6640,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.regelnLesen, src/modules/dokumentation/repository.js:956)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.regelnLesen, src/modules/dokumentation/repository.js:960)",
    "tor": "dokumentationRepository.regelnLesen",
-   "torOrt": "src/modules/dokumentation/repository.js:956",
+   "torOrt": "src/modules/dokumentation/repository.js:960",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6674,9 +6674,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.zusammenstellen, src/modules/dokumentation/repository.js:1000)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dokumentationRepository.zusammenstellen, src/modules/dokumentation/repository.js:1004)",
    "tor": "dokumentationRepository.zusammenstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1000",
+   "torOrt": "src/modules/dokumentation/repository.js:1004",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7577,9 +7577,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.dossierStand, src/lib/ketten/repository.js:1123)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.dossierStand, src/lib/ketten/repository.js:1124)",
    "tor": "kettenRepository.dossierStand",
-   "torOrt": "src/lib/ketten/repository.js:1123",
+   "torOrt": "src/lib/ketten/repository.js:1124",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7618,9 +7618,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.holen, src/lib/ketten/repository.js:615)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.holen, src/lib/ketten/repository.js:616)",
    "tor": "kettenRepository.holen",
-   "torOrt": "src/lib/ketten/repository.js:615",
+   "torOrt": "src/lib/ketten/repository.js:616",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -7657,9 +7657,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.liste, src/lib/ketten/repository.js:610)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.liste, src/lib/ketten/repository.js:611)",
    "tor": "kettenRepository.liste",
-   "torOrt": "src/lib/ketten/repository.js:610",
+   "torOrt": "src/lib/ketten/repository.js:611",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7691,9 +7691,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.vorschau, src/lib/ketten/repository.js:626)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#kettenRepository.vorschau, src/lib/ketten/repository.js:627)",
    "tor": "kettenRepository.vorschau",
-   "torOrt": "src/lib/ketten/repository.js:626",
+   "torOrt": "src/lib/ketten/repository.js:627",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8360,9 +8360,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnManagementRepository.list, src/modules/ln/managementRepository.js:326)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnManagementRepository.list, src/modules/ln/managementRepository.js:335)",
    "tor": "lnManagementRepository.list",
-   "torOrt": "src/modules/ln/managementRepository.js:326",
+   "torOrt": "src/modules/ln/managementRepository.js:335",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8394,9 +8394,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungList, src/modules/ln/managementRepository.js:1110)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungList, src/modules/ln/managementRepository.js:1124)",
    "tor": "lnManagementRepository.tankbelegZuordnungList",
-   "torOrt": "src/modules/ln/managementRepository.js:1110",
+   "torOrt": "src/modules/ln/managementRepository.js:1124",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8702,9 +8702,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.dokumentSperre, src/modules/lohn/repository.js:524)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.dokumentSperre, src/modules/lohn/repository.js:525)",
    "tor": "lohnRepository.dokumentSperre",
-   "torOrt": "src/modules/lohn/repository.js:524",
+   "torOrt": "src/modules/lohn/repository.js:525",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8740,9 +8740,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigaben, src/modules/lohn/repository.js:489)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigaben, src/modules/lohn/repository.js:490)",
    "tor": "lohnRepository.freigaben",
-   "torOrt": "src/modules/lohn/repository.js:489",
+   "torOrt": "src/modules/lohn/repository.js:490",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8774,9 +8774,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigabeSperre, src/modules/lohn/repository.js:498)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigabeSperre, src/modules/lohn/repository.js:499)",
    "tor": "lohnRepository.freigabeSperre",
-   "torOrt": "src/modules/lohn/repository.js:498",
+   "torOrt": "src/modules/lohn/repository.js:499",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8813,9 +8813,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.klaerungSperre, src/modules/lohn/repository.js:553)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.klaerungSperre, src/modules/lohn/repository.js:554)",
    "tor": "lohnRepository.klaerungSperre",
-   "torOrt": "src/modules/lohn/repository.js:553",
+   "torOrt": "src/modules/lohn/repository.js:554",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8886,9 +8886,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konfig, src/modules/lohn/repository.js:486)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konfig, src/modules/lohn/repository.js:487)",
    "tor": "lohnRepository.konfig",
-   "torOrt": "src/modules/lohn/repository.js:486",
+   "torOrt": "src/modules/lohn/repository.js:487",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8920,9 +8920,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.ohneSatzSperre, src/modules/lohn/repository.js:571)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.ohneSatzSperre, src/modules/lohn/repository.js:572)",
    "tor": "lohnRepository.ohneSatzSperre",
-   "torOrt": "src/modules/lohn/repository.js:571",
+   "torOrt": "src/modules/lohn/repository.js:572",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8959,9 +8959,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnSammelRepository.sammelPruefen, src/modules/lohn/sammelfreigabe.js:151)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnSammelRepository.sammelPruefen, src/modules/lohn/sammelfreigabe.js:152)",
    "tor": "lohnSammelRepository.sammelPruefen",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:151",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:152",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8997,9 +8997,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#materialRepository.uebersicht, src/modules/material/repository.js:2898)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#materialRepository.uebersicht, src/modules/material/repository.js:2897)",
    "tor": "materialRepository.uebersicht",
-   "torOrt": "src/modules/material/repository.js:2898",
+   "torOrt": "src/modules/material/repository.js:2897",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9843,9 +9843,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rechnungRepository.list, src/modules/ln/rechnungRepository.js:182)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rechnungRepository.list, src/modules/ln/rechnungRepository.js:183)",
    "tor": "rechnungRepository.list",
-   "torOrt": "src/modules/ln/rechnungRepository.js:182",
+   "torOrt": "src/modules/ln/rechnungRepository.js:183",
    "lesung": true,
    "eingabe": {
     "lesung": []

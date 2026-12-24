@@ -41,7 +41,7 @@ const BODEN_EIN = Object.freeze({
   schalen: 2,
   lageVoll: 16,   // CH11 (12.11) : « Heute zuerst » dans la Lage des quinze profils de bureau, smart.morgen_abend
   radarInLage: 5,   // CH6 (smart-f2, union 12.11) : carte Radar dans la Lage de GF, TL, QM, LN-Management, PM ; smart.radar_lage
-  verbunden: 8,   // CH5 (smart-f4, union 12.11) : VerbundenKnopf sur LN, Fahrzeug, Monat, Dossier, Dokument
+  verbunden: 12,   // 24.12 : Unterkunft, Fahrt, Projekt, Artikel ; CH5 (smart-f4, union 12.11) : VerbundenKnopf sur LN, Fahrzeug, Monat, Dossier, Dokument
   dimensionenVerknuepft: 3,
   bandDimensionen: 7,   // CH1 (smart-f4, union 12.11) : bandSieben.js, la bande parle les sept dimensions, smart.band_sieben
   maPastille: 1,   // CH2 (12.11) : maPastille.js, interrupteur smart.ma_pastille

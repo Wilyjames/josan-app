@@ -121,6 +121,21 @@ html[data-theme=dark] .zst-wahl input:checked~i{border-color:var(--zst-gold);bac
 .zst-innen .zst-auf{padding:.25rem 1rem 1rem}
 .zst-innen .zst-auf>.zst-info{padding-left:clamp(1rem,2cqi,2rem);border-left:1px solid var(--zst-weich)}
 .zst-innen .zst-auf>.zst-leise{grid-column:1/-1}
+/* ── Ruhe (zwilling:ruhe_1224) : le reste des Bereiche, par thème, fermé ; la même grille que les lignes, un trait fin, aucun cadre de plus ── */
+.zst-thema{border-top:1px solid var(--zst-weich)}
+.zst-thema>summary{display:grid;grid-template-columns:1.25rem minmax(0,1fr) auto;align-items:center;gap:0 1rem;min-height:3rem;padding:.5rem var(--rand);list-style:none;cursor:pointer;transition:background-color .15s}
+.zst-thema>summary::-webkit-details-marker{display:none}
+.zst-thema>summary::before{content:"";grid-area:1/1/3;justify-self:center;width:.375rem;height:.375rem;border:solid var(--zst-gold);border-width:0 .09375rem .09375rem 0;transform:rotate(-45deg);transition:transform .18s}
+.zst-thema[open]>summary::before{transform:rotate(45deg)}
+.zst-thema>summary>b{grid-area:1/2;font-size:var(--zst-gross);font-weight:600;line-height:1.3;color:var(--zn-leise)}
+.zst-thema[open]>summary>b{color:inherit}
+.zst-thema>summary>small{grid-area:2/2;font-size:var(--zst-klein);line-height:1.4;color:var(--zn-leise);overflow-wrap:anywhere}
+.zst-thema>summary>.zst-tun{grid-area:1/3/3;min-width:1.5rem;text-align:right;font-variant-numeric:tabular-nums;color:var(--zn-leise)}
+.zst-thema[open]>summary>small{display:none}
+.zst-thema>summary:focus-visible{outline:.125rem solid var(--zn-blau);outline-offset:-.1875rem;border-radius:.75rem}
+.zst-thema>ul{border-top:1px solid var(--zst-weich)}
+@media(hover:hover){.zst-thema>summary:hover{background:color-mix(in srgb,var(--zn-goldhell) 22%,transparent)}}
+@media(prefers-reduced-motion:reduce){.zst-thema>summary,.zst-thema>summary::before{transition:none}}
 /* ── ce qui informe : fermé, tout en bas ── */
 .zst-meldung{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.125rem 1rem;padding:.625rem 1rem;border-radius:.875rem;background:color-mix(in srgb,var(--zn-mint) 12%,var(--zn-flaeche));font-size:var(--zst-gross);font-weight:550;animation:zst-auf .35s cubic-bezier(.2,.8,.2,1) both}
 .zst-meldung[data-fehler]{background:color-mix(in srgb,var(--zn-rot) 12%,var(--zn-flaeche))}

@@ -5,7 +5,7 @@
 //  Une lecture dure : la dernière de CETTE session part tout de suite, avec SON heure ; la neuve la remplace. Un autre compte n'en voit rien.
 //  Clé josan:stadt_bereit_1224 (SRV2, 24.12.2026) : le moteur de la ville est déjà là pour ce compte (préparée, ou quittée il y a peu) → sa lecture, sans une demande de plus.
 // ============================================================
-import { stadtBereitAn } from './bereit.js'
+import { stadtBereitAn, josanLiestWaehrend } from './bereit.js'
 export const FRISCH_MS = 60000
 /** Une lecture plus vieille que ça ne reviendra sans doute plus : « Noch einmal » en commence une neuve au lieu d'attendre la même. */
 export const HAENGT_MS = 15000
@@ -25,6 +25,15 @@ export function bloeckeAus(werte, { gelesen, nichtGelesen = [], ich, filter }) {
   return { D1: b.d1, D2: b.d2, kern: b.d3.kern, ged: b.d3.ged || null, entschieden: b.d3.entschieden || null, liste: (b.d3.profil && b.d3.profil.liste) || [], k: ich.k, gelesen, nichtGelesen, quelle: 'direkt' }
 }
 
+/** So lange hat der Motor der Stadt allein ; danach liest Josan selbst mit, und was zuerst da ist, gilt. Der erste ganze Durchgang der Stadt dauert länger als Josans eigene Lesung. */
+export const VORSPRUNG_MS = 700
+/** `mit` : la lecture du moteur, ou null ; `selbst` : () => la lecture de Josan, lancée seulement s'il le faut. La première qui réussit. */
+export function zuerstDa(mit, selbst, { ms = VORSPRUNG_MS } = {}) {
+  return new Promise((ok, nein) => {
+    let eigen = null; const los = () => { clearTimeout(uhr); if (eigen) return; eigen = Promise.resolve().then(selbst); eigen.then(ok, (e) => m.then((b) => (b ? ok(b) : nein(e)))) }
+    const m = Promise.resolve(mit).catch(() => null), uhr = setTimeout(los, ms); m.then((b) => { if (b) { clearTimeout(uhr); ok(b) } else los() })
+  })
+}
 const PORTEN = {
   wer: () => { try { return window.storage.kontoId() || null } catch { return null } },
   jetzt: () => Date.now(),
@@ -42,8 +51,8 @@ const PORTEN = {
       const b = s && bloeckeAus(s.werte, { gelesen: s.gelesen, nichtGelesen: s.nichtGelesen || [], ich: I.ichVon(profil), filter: O.fuerProfil }); return b && b.D1 && b.D2 && b.kern ? b : null
     } catch (e) { console.warn('[josan] Stand der Stadt nicht übernommen', e); return null }
   },
-  async lesen(profil) {
-    const da = stadtBereitAn() ? await PORTEN.mitgelesen(profil) : null; if (da) return da
+  lesen: (profil) => (stadtBereitAn() ? zuerstDa(PORTEN.mitgelesen(profil), () => josanLiestWaehrend(() => PORTEN.selbst(profil))) : PORTEN.selbst(profil)),
+  async selbst(profil) {
     const [L, C, I, O, N, S] = await Promise.all([import('../direkt/lauf.js'), import('../direkt/kontext.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js'), import('../direkt/nichtGelesen.js'), import('../../../supabase.js')])
     const ich = I.ichVon(profil), { teile } = await L.alleTeile(), meine = teileFuer(teile), K = C.kontextNeu({ sb: S.supabase, profil }), r = await L.laufen(K, meine, { gleichzeitig: 12 /* mesuré le 23.12 (monde inventé, trois passages) : 7,6 s à 4, 7,5 à 8, 6,8 à 12 ; autant de demandes */ })
     return bloeckeAus(K.werte, { gelesen: K.jetzt, nichtGelesen: N.nichtGelesenListe(r.bericht, meine, new Map()), ich, filter: O.fuerProfil })
