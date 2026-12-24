@@ -211,6 +211,19 @@ describe('« Mach das » n’est plus pris pour « ouvre-le » par la conversati
   })
 })
 
+describe('« Mach das » après chaque proposition de Wily : une réponse qui propose UN ordre', () => {
+  const o = (f, mehr = {}) => ({ kontext: { drole: 'chefin' }, welt: null, faden: [{ id: 'a1', f, ...mehr }] }), g = (n) => ({ id: 'auftrag_' + n, art: 'auftrag', label: 'Urlaub genehmigen', auftrag: n })
+  it('un seul bouton d’ordre : « Mach das », « Ja », « Ja, mach das. » le posent ; il attend ensuite son propre Ja', () => {
+    const f = { sprache: 'de', art: 'antwort', saetze: [{ text: 'Ein Urlaubsantrag wartet.', kopf: true }], gesten: [{ id: 'nav', art: 'navigation' }, g('urlaub')] }
+    for (const t of ['Mach das', 'Ja', 'Ja, mach das.', 'ok mach das']) { const r = unterwegs(t, o(f)); expect([t, r && r.geste]).toEqual([t, f.gesten[1]]); expect(r.von.id).toBe('a1') }
+  })
+  it('deux boutons d’ordre, aucun bouton, un refus, ou autre chose que oui : rien de neuf', () => {
+    const zwei = { sprache: 'de', art: 'antwort', saetze: [{ text: 'x', kopf: true }], gesten: [g('a'), g('b')] }, ohne = { ...zwei, gesten: [{ id: 'nav', art: 'navigation' }] }
+    expect(unterwegs('Mach das', o(zwei))).toBe(null); expect(unterwegs('Mach das', o(ohne))).toBe(null); expect(unterwegs('Wer arbeitet morgen?', o({ ...zwei, gesten: [g('a')] }))).toBe(null)
+    expect((unterwegs('Mach das', o({ ...zwei, art: 'refus', gesten: [g('a')] })) || {}).geste).toBeUndefined()
+  })
+})
+
 describe('« zeig mir » dit dans l’assistant : la ville s’ouvre d’elle-même, une fois, quand la réponse est là', () => {
   const OFFEN = { drole: 'chefin' }, alt = () => ({ saetze: [{ text: 'wie gestern' }] })
   it('avec « zeig mir » : le cas et sa chaîne ; sans : rien ne s’ouvre, le bouton reste', async () => {
