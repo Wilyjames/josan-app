@@ -204,9 +204,15 @@ export function unterwegs(roh, o = {}, folge = false) {
   if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return lesen(q, z);
 }
+const OB_KANN = /^(?:bitte\s+)?frag\S*\s+(.+?)[,\s]+(?:ob|wann|nach)\b.*\b(?:arbeiten|kann|können|zeit|verfügbar\S*|einspringen|kommen|frei)\b/iu;
+/** « Frag Kira Vorlage, ob sie am Mittwoch arbeiten kann » : la demande de disponibilité que Josan sait envoyer. */
+function verfuegbar(q, { welt, jetzt }) {
+  const m = OB_KANN.exec(q); if (!m || /\bnach\s+(?:der|ihrer|seiner)\s+verfügbarkeit\b/iu.test(q)) return null; const p = personenImSatz(m[1], maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1) return null;
+  const { iso, gesagt } = tagIm(q, jetzt); return { satz: `Frag ${p.personen[0].name} nach der Verfügbarkeit${gesagt ? ` am ${anzeigeTag(iso)}` : ""}` };
+}
 function lesen(q, z) {
   if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
-  for (const f of [anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return null;
+  for (const f of [verfuegbar, anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return null;
 }
 
 // ---- la voix ----------------------------------------------------------------
