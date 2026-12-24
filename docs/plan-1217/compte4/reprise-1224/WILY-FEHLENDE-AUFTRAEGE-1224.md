@@ -152,11 +152,11 @@ Même cadre pour tous : carte, « Ja », résultat relu dans la base, Rückgäng
 - [ ] A4 · `lnManagement.tankbelegMehrfachZuordnen`
 - [ ] A4 · `lnManagement.tankbelegZuordnungFreigeben`
 - [ ] A4 · `lnManagement.tankbelegZuordnungVerwerfen`
-- [ ] S2 · `buero.bearbeiten`
-- [ ] S2 · `buero.eintragen`
+- [x] S2 · `buero.bearbeiten` f7c2544e114
+- [x] S2 · `buero.eintragen` f7c2544e114
 - [ ] S2 · `buero.konditionEntfernen`
-- [ ] S2 · `buero.monatOeffnen`
-- [ ] S2 · `buero.monatSchliessen`
+- [x] S2 · `buero.monatOeffnen` f7c2544e114
+- [x] S2 · `buero.monatSchliessen` f7c2544e114
 - [ ] S2 · `dateien.statusEntfernen`
 - [ ] S2 · `datencenter.bearbStatusSetzen`
 - [ ] S2 · `datencenter.unterlageAnfordern`
