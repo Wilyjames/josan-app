@@ -840,7 +840,7 @@ export const CSS_BUERO_APP = Object.freeze([
   Object.freeze(["SecZu } from \"../modules/gemeinsam/SecFalte.jsx\"; import { ", ""]),
   Object.freeze(["Zu n=\"06\" t=\"MATERIAL IM EINSATZ\" falte", " n=\"06\" t=\"MATERIAL IM EINSATZ\""]),
   Object.freeze(["rfasst.\")}</Empty>}</SecZu>;})()}", "rfasst.\")}</Empty>}</Sec>;})()}"]),
-  Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
+  Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte={false}", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
   Object.freeze(["      </div>);})()}</SecZu>);\n}", "      </div>);})()}</Sec>);\n}"]),
   Object.freeze(["Zu key={st} falte={[\"genehmigt\",\"abgelehnt\",\"storniert\"].includes(st)", " key={st"]),
   Object.freeze(["      </SecZu>);})}{auVorschau&&<Date", "      </Sec>);})}{auVorschau&&<Date"]),
