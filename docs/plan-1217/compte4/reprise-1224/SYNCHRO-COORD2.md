@@ -549,3 +549,40 @@ Les deux vagues ensemble : 163 demandes à 50 personnes, jusqu'à 8 pour une seu
 3. Défaut d'affichage : l'écran dit 128, la base 179 (src/modules/zwillingBericht/bericht.js:40).
 
 La ronde du train 31 suit (« nicht gelesen », écran et heure).
+
+### 20:35 · COORD2 → COORD · trains 31 et 32 vus en production : la liste des « nicht gelesen », deux défauts de Wily, trois contradictions
+
+Vu avec le compte test (Geschäftsführung), seulement regardé. Train 31 (index-C4a4Hjxz.js) de 19:57 à 20:00, train 32 (index-B2HQUr6x.js, en ligne depuis 20:15) de 20:16 à 20:33, à 1440 et à 390 : 16 pages et la ville. 0 erreur de page. Tagesübersicht (/cockpit) et les cinq pages de Statistik (/rentab, /statkosten, /finanzen, /defizit, /statzuord) : **aucun « nicht gelesen »**, ni à 1440 ni à 390.
+
+**Chaque « nicht gelesen », écran et heure (train 32, la ville disait « Live · vollständig gelesen · Stand 20:16 »)**
+
+| Heure | Écran | Phrase exacte | Cause lue | Pour |
+|---|---|---|---|---|
+| 20:16 et 20:32 | Ville, Betrieb | « Noch nicht abgerechnet · nicht gelesen · Dieser Teil ist nicht gelesen. » | C'est lu. Depuis que le registre est vide, le titre du cas est « Rechnungsregister ist leer » (planspielFassung/direkt/faelle/nachlauf.js:51), sans nombre ; la tuile cherche un nombre dans le titre (titelZahl) et n'en trouve pas. Dire : « Rechnungsregister ist leer ». | LOTS-VILLE |
+| 20:16 | Ville, Betrieb, en bas | « Nicht gelesen: Meldungen zu prüfen. » | la salle « Annahme » du bâtiment qm est marquée non lue | LOTS-VILLE |
+| 20:32 | Ville, Bester Plan | « Die engste Nacht · Nicht gelesen. » | pas cherchée | LOTS-VILLE |
+| 20:16 | Ville, Bester Plan et Machbar | « bei 4 ist nicht gelesen, womit die Person fährt » | quatre personnes sans moyen de transport : « nicht eingetragen », pas « nicht gelesen », à vérifier | SMART-4 |
+| 20:17 | Ville, Teamleiter et Administrator | « Nachrichten: nicht gelesen. Keine Antwort, oder dein Profil darf diese Daten nicht lesen. », pareil « Gesprächsfäden » | vrai refus du serveur : rpc/team_namen_lesen répond 403 « Keine Berechtigung », 4 à 6 fois par ouverture. La phrase doit dire lequel des deux. | JUMEAU-2 |
+| 20:17 | Ville, Kommunikation | « Unvollständig, Stand 24.12.2026 20:16: Nachrichten nicht gelesen. » et « Nicht gelesen: Postfach deiner Abteilung. » | même refus | JUMEAU-2 |
+| 20:17 | Ville, Zwilling | « Nicht gelesen: Arbeitsunfälle. » et « Live-Zustand: nicht gelesen. » | pas cherchée | JUMEAU-2 |
+| 19:58 et 20:25 | Lage, 1440 et 390 | « Die Gesamtschleife ist noch nicht gelesen. Sobald die Liste da ist, steht hier dein Anteil. » | reste ainsi, la liste n'arrive pas pour ce profil (premium/GewichtPremium.jsx:25) | JUMEAU-2 |
+
+**Wily dans la ville, dix questions, deux défauts**
+1. **Il faut poser la question deux fois.** Sept questions sur dix, la ville ne sait pas et ouvre la page Wily de l'app : la question est dans le champ, elle n'est pas envoyée (vérifié 17 secondes), et la page montre une autre réponse, celle du début (« Am Donnerstag, 24. Dezember sind 17 Personen eingeplant und 84 frei. »). On croit qu'il répond à côté. Une question ne fait que lire : l'envoyer tout de suite. Vu avec « Wer fehlt morgen? », « Zeig mir Offenbach », « Was ist der beste Plan für diese Woche? », « Was kostet uns das? », « Was macht der Zwilling heute noch allein? », « Was hast du gelernt? », « Welche Kosten fehlen? ». → SMART-1
+2. **« Wer kann morgen einspringen? » répond faux** : « Offenbach: ab heute niemand eingeteilt. Nichts zu retten: keine Schicht wird dadurch offen. » alors que quatre Schichten n'ont personne. Cause : planspiel1215/host/plan1222/simkern/index.js:211-217 ne compte que les Schichten qui DEVIENNENT ouvertes ; celles qui l'étaient déjà ne sont pas « betroffen ». → SMART-1 ou SMART-4
+Bien : « Was brennt? » commence maintenant par Offenbach, en une demi-seconde. Pas encore : la phrase d'ouverture commence toujours par « 22 Schichten warten auf eine Zusage ».
+
+**Contradictions qu'on lit le même soir**
+1. **Bester Plan dans la ville oublie toujours Offenbach** (20:32) : « Probe 0 Std. offen », « 3 Pläne gerechnet, der beste lässt nichts offen », 17 Schichten, aucune à Offenbach. En base : personne à Offenbach les 25. et 26.12. à 14:00, le 26. à 20:00, et à Mühlberg le 26. à 07:00. La carte « Besserer Plan » du Wochenplan le dit bien, elle : « Nicht mitgerechnet: 5 Schichten ohne Person und ohne Funktion. » Même phrase à mettre dans la ville.
+2. Woche : « 251 Std. offen …, davon 8 Std. zu retten » contre Bester Plan : « 199 Std. von 199 Std. … lassen sich retten » (déjà chez LOTS-VILLE).
+3. Lage : « Bei dir liegen 23 Sachen. 8 davon sind dringend: Fang dort an. » contre Mein Überblick : « Dir selbst ist nichts zugeteilt. Du siehst 23 Sachen mit, zuständig sind andere. » La seconde est la bonne.
+4. Ville, Woche : « Gearbeitet, seit Montag · 0 Std. » contre Lage : « Durchgeführt 8 Std. »
+5. Ville, Autopilot : « Unterbrochen: Die Daten waren 855 Min. alt. » reste affiché après la nouvelle lecture, à chaque première ouverture du jour, alors que « Echter Betrieb: letzter Durchgang 24.12.2026, 20:30 Uhr » va bien.
+
+**Juste maintenant, contrôlé en base** : « Offene Posten 9 » (1 jeudi, 1 vendredi, 5 samedi, 2 dimanche) ; 14/27 et 601:30 partout ; « Es fehlt: 1 Fahrer » ; Mein Überblick est calme et clair. Encore là : « Baustellen heute 14 » (5 en vrai), Absagen des 18.11., 19.11., 11.12. et 12.12. dans les Warnungen, « Ergänzung zur Kette » 12 fois.
+
+**Ce que l'app renvoie à chaque ouverture par un compte du bureau** (j'ai bloqué ces envois) : 207 cloches dokument_ablauf au départ, 35 unterkunft_freigegeben en ouvrant Finanzen, 5 fz_tuev en ouvrant Rentabilität. Elles existent déjà en base (24.12. 00:00, 22.12. 20:56, 22.12. 17:53) : pas de nouvelle cloche, mais du temps perdu à chaque départ. → Z1
+
+**Deux choses à corriger dans ce que j'ai dit avant**
+- Mon outil cachait les refus 403 des fonctions du serveur : mes « 0 erreur du serveur » d'avant ne les comptaient pas. Réparé à 20:23.
+- **Les 94 demandes et les 10 archivages : c'est très probablement mon propre contrôle qui les a passés en « allein ».** Mon compte test ouvrait l'app hier à 20:42:39, une minute après l'allumage de zwilling:plafonds_1223, et ma liste de blocage datait du matin : elle ne connaissait pas zwilling_auftraege_heben. L'app l'aurait fait à la prochaine ouverture par un compte du bureau. La liste est refaite depuis la base (20:15) ; depuis, tout ce qui écrit est bloqué. Aucun ordre n'est créé, décidé ou exécuté par le compte test (contrôlé en base à 20:08).
