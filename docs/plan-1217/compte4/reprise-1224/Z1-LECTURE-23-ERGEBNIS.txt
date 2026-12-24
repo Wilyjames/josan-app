@@ -1,0 +1,4 @@
+201 [{"teil":"zwilling_schirm_mein_lesen","ms":[167.6,109,99.1,96.6],"ko":33}]
+201 [{"teil":"zwilling_mein_zwilling_profil_lesen","ms":[98.3,50.7,52,46.9],"ko":0}]
+201 [{"teil":"v2_erinnerungen_zurueckgezogen, 28 jours","ms":[44.9,26.9,28.9,30.3],"lignes":299}]
+201 [{"teil":"netz_zwilling_verlauf, 30 jours","ms":[173.9,76.1,89,100.2],"ko":46}]

@@ -138,3 +138,56 @@ Sur s37, le texte entendu est juste ; c'est la phrase écrite elle-même que Wil
 | n27 | Lies mir die letzte Nachricht vor. | Dies mir die letzte nachricht vor | oui | Das kann ich dir nicht sagen. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Materialwirtschaft, Pro | oui |
 | n28 | Kann ich meine Schicht mit einem Kollegen tauschen? | Kann ich meine schicht mit einem kollegen tauschen | oui | Heute arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Danach: Freitag, 25.12.202 | oui |
 | n29 | Der Zug kommt zu spät, wir warten noch. | Dazu kommt zu spät wir warten noch | oui | Verstanden, du kommst später. Sag es dem Büro. Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle | oui |
+
+
+## 25.12. 01:00 — langues et ordres longs
+
+| Ce qui est dit | Même réponse que la phrase écrite, dans l'app | Phrases |
+|---|---|---|
+| français, anglais, turc, polonais, roumain | 56, 58, 57, 59, 55 sur 60 | vues pendant le réglage |
+| les mêmes langues | 31/36, 24/25, 34/38, 35/35, 28/37 | jamais vues avant |
+| deux ordres dans une phrase, Mitarbeiter | 24 sur 30 (même réponse ou même carte) | neuves |
+| deux ordres dans une phrase, bureau | 21 sur 30 | neuves |
+
+Voix de synthèse, pas un vrai micro. Lots : 8650d0307b9 (ordres longs), 0bf99e8136e (langues).
+
+### Pour MA-1 : la voix ne met pas de virgule
+| Dit (entendu sans virgule) | Wily répond | La phrase écrite avec virgule donne |
+|---|---|---|
+| Mein bus fährt nicht kann mich jemand aus dem team mitnehmen | « Gut. Dann melde ich nichts. » | la fahrgemeinschaft du jour |
+| mes équipements sont arrivés | « Ich bin vor Ort » | l'équipement |
+| j'ai quelques camions | « Es ist nichts zu melden » | pas compris serait juste |
+
+### Entendu, sortie brute du moteur (30 phrases du Mitarbeiter, ordres longs)
+| Dit | Entendu |
+|---|---|
+| Wer holt mich morgen früh ab und um wie viel Uhr soll ich fertig sein? | Wir holt mich morgen früh ab und um wieviel Uhr soll ich fertig sein |
+| Mein Bus fährt nicht, kann mich jemand aus dem Team mitnehmen? | Mein bus fährt nicht kann mich jemand aus dem team mitnehmen |
+| Ich habe Fieber und gehe morgen zum Arzt, die Krankmeldung schicke ich später. | Ich habe fieber und gehe morgen zum arzt die krank meldung schicke ich später |
+| Habe ich nächste Woche Nachtschicht oder fange ich wieder um sechs an? | Habe ich nächste woche nachtschicht oder fange ich wieder um 6 an |
+| Ich brauche neue Schuhe in Größe vierundvierzig und eine warme Jacke für den Winter. | Ich brauche neue schuhe in brüssel 44 und eine warme jacke für den winter |
+| Kannst du mir sagen, wo ich heute schlafe und wer den Schlüssel hat? | Kannst du mir sagen wo ich heute schlafe und wer den schlüssel hatte |
+| Ich war gestern zehn Stunden auf der Baustelle, aber es sind nur acht eingetragen. | Ich war gestern 10 stunden auf der baustelle aber es sind nur 8 eingetragen |
+| Ist mein Urlaub im Februar schon genehmigt oder muss ich noch warten? | Es war ein urlaub im Februar schon genehmigt oder muss ich noch warten |
+| Wir stehen im Stau und kommen ungefähr zwanzig Minuten später, sag das bitte allen. | Wir stehen im stau und kommen ungefähr 20 minuten später sagt das bitte allen |
+| Ich kann am Samstag nicht arbeiten, weil mein Kind Geburtstag hat. | Ich kann am samstag nicht arbeiten bei mein kind geburtstag hat |
+| Wie viel Urlaub habe ich noch und kann ich am Freitag einen Tag nehmen? | Wieviel wir laub habe ich noch und kann ich am freitag einen tag nehmen |
+| Schick mir die Adresse von der Baustelle und die Nummer von meinem Einsatzleiter. | Schickt mir die adresse von der baustelle die nummer von meinem einsatzleiter |
+| Das Signalhorn funktioniert nicht mehr und die Batterien sind auch leer. | Das sinn der hohen funktioniert nicht mehr und die batterien sind auch leer |
+| Ich habe meine Stunden eingetragen, kannst du sie bitte ans Büro schicken? | Ich habe meine stunden eingetragen kannst du sie bitte ins büro schicken |
+| Wann ist heute Schluss und fahren wir danach direkt nach Hause? | Wann ist heute schluss und fahren wir nach direkt nach hause |
+| Ich bin mit der Arbeit fertig und warte am Treffpunkt auf den Bus. | Ich bin mit der arbeit fertig und warte am treffpunkt auf dem bus |
+| Warum habe ich diesen Monat weniger Geld bekommen als im letzten? | Warum habe ich diesen monat weniger geld bekommen als im letzten |
+| Mein Kollege ist heute nicht gekommen und ich erreiche ihn nicht. | Mein kollege ist heute nicht gekommen und ich erreichen |
+| Ich möchte mit Linus tauschen, er arbeitet am Montag und ich am Dienstag. | Ich möchte mit linus tauschen erarbeitet am montag und ich am dienstag |
+| Was steht morgen an und brauche ich dafür besondere Kleidung? | Waschtisch morgen an und brauche ich dafür besondere kleidung |
+| Der Bus ist fast leer, wo kann ich tanken und wer bezahlt das? | Der bus ist fast leer wo kann ich tanken und wer bezahlt das |
+| Ich bin umgezogen, wie kann ich meine neue Adresse eintragen? | Ich bin umgezogen wie kann ich meine neue adresse eintragen |
+| Heute gab es einen kleinen Unfall, aber es ist niemand verletzt. | Heute gab es einen kleinen unfall aber es ist niemand verletzt |
+| Kannst du dem Büro sagen, dass ich den Plan gesehen habe und komme? | Kannst du die büro sagen dass ich den plan gesehen habe und komme |
+| In der Unterkunft ist die Heizung kaputt und wir haben kein warmes Wasser. | In der unterkunft ist die heizung kaputt und wir haben kein warmes wasser |
+| Wie lange geht die Baustelle noch und wohin fahre ich danach? | Wie lange geht die baustelle noch und wohin fahre ich danach |
+| Ich habe den Tankbeleg verloren, was soll ich jetzt machen? | Ich habe den tank beleg verloren was soll ich jetzt machen |
+| Bin ich morgen Sicherungsposten oder arbeite ich als Helfer? | Bin ich morgen sicherungskasten oder arbeite ich als helfer |
+| Meine Pause war gestern nur eine halbe Stunde, bitte ändere das. | Meine pause war gestern nur eine halbe stunde bitte ändere das |
+| Sag Bruno, dass ich zehn Minuten später komme und er warten soll. | Sag bruno dass ich 10 minuten später kommen und erwarten |

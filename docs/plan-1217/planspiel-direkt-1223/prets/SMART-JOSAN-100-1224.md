@@ -202,6 +202,8 @@ Les noms sont le vrai trou : un sur deux raté par tous. Un rapprochement grossi
 | Page des licences | fait : `public/lizenzen.html`, lien « Lizenzen » en bas de « Mein Konto » | d91e0d1d502 |
 | Ordres longs | écrit, à poser. Plus de coupure à 20 s ni de plafond (sans clé neuve). Second écouteur au bureau (clé `josan:stimme_zweit_1224`, éteinte) : 60 phrases dans l'app, justes 24 → 26 ; sur les 24 réécoutées 6 → 10, noms 27 → 32 sur 40, 18 s au lieu de 5 s | 9fc21f06531 |
 | Ordres dits bien compris | écrit, à poser et à allumer (02710be5079, clé `josan:stimme_haus_1224`). Même réponse que la phrase écrite juste, par le sens : bureau 41 → 55 sur 60 (machine chargée ; perdues au démarrage, 4 redites seules sont bonnes), Mitarbeiter 55 → 58 sur 60. La question part 2,1 s après la fin de la voix (1,5 s avant). Phrases neuves : 23 → 52 sur 100. Téléphone ralenti : 10 sur 10, 2 à 5 s. Pas prouvé : vraie voix, vrai micro | `FONCTIONS-2-ORDRES-DITS.md` |
+| Langues du Mitarbeiter dites à Wily | écrit, à poser (0bf99e8136e, clé `josan:stimme_sprachen_1224`, éteinte). Dans l'app : 285 sur 300, phrases jamais vues 152 sur 171 ; le roumain est le plus faible (28 sur 37). Pas prouvé : vraie voix, vrai micro. |
+| Ordres longs dits à Wily | écrit, à poser (8650d0307b9, même clé que les ordres dits). Dans l'app, phrases neuves : 45 sur 60. Le bruit reste le point faible. |
 | Autres langues (fr, en, tr, pl, ro) : voix d'homme | pas fait ; la règle du choix vaut pour toutes les langues, les listes de noms sont surtout allemandes | — |
 
 
