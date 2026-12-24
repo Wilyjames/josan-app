@@ -86,3 +86,12 @@ describe("les dernières phrases de Z0 (24.12., soir)", () => {
     for (const s of ["Nimm Enno Sandmark aus dem Plan", "Nimm das Material auf die Baustelle mit", "Nimm Enno Sandmark in die Gruppe Nord auf Wunsch"]) expect(re.test(s), s).toBe(false);
   });
 });
+
+describe("« Bereite die Entscheidung über Ennos Anfrage vor » (Kraftstoff)", () => {
+  it("chez Kraftstoff, l'Anfrage est une Tankanfrage ; ailleurs, seule la Tankanfrage nommée l'est", async () => {
+    const { bueroBefehl } = await import("../../modules/assistent/handelnBuero.js"); const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js"); schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" }));
+    const id = (s, drole) => { const b = bueroBefehl(s, { welt: welt(), kontext: { drole, person: { name: "Eva Test" } }, jetzt: new Date("2026-12-24T10:00:00Z") }); return b ? JSON.stringify(b).includes("Tankanfrage vorbereiten") : false; };
+    expect(id("Bereite die Entscheidung über Linus Anfrage vor.", "kraftstoff")).toBe(true); expect(id("Bereite die Entscheidung über die Tankanfrage vor.", "kraftstoff")).toBe(true); expect(id("Bereite die Entscheidung über Linus Anfrage vor.", "verwaltung")).toBe(false);
+    schalterLeserSetzen(null);
+  });
+});

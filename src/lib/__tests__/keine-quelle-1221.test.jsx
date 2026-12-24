@@ -128,7 +128,7 @@ describe("② les trois textes sans donnée", () => {
 
 const WURZEL = path.resolve(__dirname, "../../..");
 const HOSTS = { "src/modules/planspiel1215/host/pupitre/PilotPult.jsx": 2, "src/modules/v2/ansicht/lage/fuenfFragen1220.js": 2, "src/modules/planspiel1215/host/ficheVertrag1221.js": 3 };
-const DAZU = /konzept_auftrag_daten_1222|C2 22\.12|losStand|losAn|losKarte|LosKarte|let lebt|lebt = false|prioritaetLese|PRIORITAET\b|g\.gemessen !== false|LAGE KLAR 23\.12|a\.optionen = \{ text: "Wird gerechnet|hindernis\.rolleTitel/;   // lot « Konzept-Daten » (22.12.), posé après : ses lignes se reconnaissent ; de même les trois lignes de « LAGE KLAR » (d898b1f2907, 23.12.) ; A1 24.12. : « Material fehlt » au lieu de « Offene Rolle »
+const DAZU = /konzept_auftrag_daten_1222|C2 22\.12|losStand|losAn|losKarte|LosKarte|let lebt|lebt = false|prioritaetLese|PRIORITAET\b|g\.gemessen !== false|LAGE KLAR 23\.12|a\.optionen = \{ text: "Wird gerechnet|hindernis\.rolleTitel|`Einsätze: \$\{teile/;   // lot « Konzept-Daten » (22.12.), posé après : ses lignes se reconnaissent ; de même les trois lignes de « LAGE KLAR » (d898b1f2907, 23.12.) ; A1 24.12. : « Material fehlt » au lieu de « Offene Rolle » ; S5 24.12. : « Einsätze: 2 nicht möglich »
 describe("③ hôtes : lignes changées en place", () => {
   it.each(Object.entries(HOSTS))("%s : %i lignes", (p, n) => {
     let alt;

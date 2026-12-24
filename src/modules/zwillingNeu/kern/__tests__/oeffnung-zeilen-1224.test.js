@@ -47,6 +47,11 @@ describe("die Zeilen im Fenster der Öffnung", () => {
     const [z, k] = await Promise.all([zl(sb.rest, ["state:conf2", "state:ketten", "state:ln"]), app(sb.rest, "state:ketten")]); expect(z.map((x) => [x.value, x.grund])).toEqual([["C", undefined], [null, "aus"], ["L", undefined]]); expect(k[0].value).toBe("K"); expect(rufe).toEqual([BUENDEL]);
     expect((await app(sb.rest, "state:conf2"))[0].value).toBe("C"); expect(rufe).toEqual([BUENDEL, "in.(state:conf2)"]);
   });
+  it("der eigene Teil (« ganz », 20261224010100) : fehlt er in der Antwort, heißt das « kein Teil », und niemand fragt noch einmal", async () => {
+    const sb = auftun(); auf = oeffnungsFenster(sb); expect(buendelHolen(sb, () => true)).toBe(true); expect(BUENDEL_RUFE.filter((r) => r.ganz).map((r) => r.f)).toEqual(["app_state_eigen_viele_lesen"]);
+    const eigen = (n, b) => sb.rest.fetch(`${B}rpc/${n}`, { method: "POST", body: JSON.stringify(b), headers: H }).then((x) => x.json());
+    expect(await eigen("app_state_eigen_viele_lesen", { p_keys: ["app:stammdaten", "state:verwaltung"] })).toEqual({}); expect(await eigen("app_state_eigen_lesen", { p_key: "state:fuhrpark" })).toBe(null); expect(rufe).toEqual([BUENDEL]);
+  });
   it("die Liste : genau was die App durch diese Tür liest ; ein Chat im Hintergrund auch durch diese Tür", async () => {
     const z = BUENDEL_RUFE.filter((r) => r.f === "kv_zeilen_neu_lesen"), ks = z.flatMap((r) => r.k); expect(z.length).toBe(1); expect(new Set(ks).size).toBe(ks.length); expect(ks.length).toBeLessThan(61); for (const r of BUENDEL_RUFE) if (r.k && !z.includes(r)) expect(r.ohne).toBe(true);
     const { liesZeileDomaene } = await import("../../../../lib/liesZeile.js"); await Promise.all([import("../../../material/schreibZeile.js"), import("../../../kraftstoff/schreibZeile.js"), import("../../../notifications/repository.js"), import("../../../../lib/kaskade-journal.js"), import("../../../../lib/lohnsaetze.js"),

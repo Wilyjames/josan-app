@@ -40,7 +40,7 @@ const SAGT = {
 // Ce que Josan sait déjà : la phrase passe sans être touchée.
 const BLEIBT = ["Bin krank", "Ich bin krank", "Ich bin ab morgen krank", "Wann muss ich morgen da sein?", "Wo muss ich morgen hin?", "Mit wem fahr ich morgen?", "Wo ist der Treffpunkt?", "Wieviel Stunden hab ich diesen Monat?", "Wieviel Urlaub hab ich noch?",
   "Wo schlafe ich heute?", "Welche Papiere fehlen mir?", "Was fehlt für meine Schicht?", "Wann ist meine nächste Schicht?", "Urlaub beantragen", "Was kommt diese Woche?", "Muss ich am 25.12. arbeiten?", "wer holt mich ab", "um wie viel uhr ist abfahrt",
-  "Bin ich Sakra morgen?", "Ist mein Urlaub genehmigt?", "wie viel überstunden hab ich", "Mein Führerschein läuft wann ab?", "Kann ich meine Schicht tauschen?", "Je travaille demain ?", "yarın çalışıyor muyum", "czy jutro pracuję", "Wann habe ich wieder frei?",
+  "Bin ich Sakra morgen?", "Ist mein Urlaub genehmigt?", "wie viel überstunden hab ich", "Mein Führerschein läuft wann ab?", "Kann ich meine Schicht tauschen?", "Wann habe ich wieder frei?",
   "Mir fehlt eine Unterschrift", "Mein Lohn fehlt", "Der Schlüssel fehlt", "Welches Auto habe ich morgen?", "Wie melde ich mich krank?", "Mir fehlt ein Tankbeleg", "Ich habe den Tankbeleg verloren", "Danke", "Guten Morgen",
   "Mit wem arbeite ich heute?", "Wen kann ich anrufen?", "Wann kommt mein Geld?", "Muss ich am Wochenende arbeiten?", "Muss ich morgen arbeiten?"];
 

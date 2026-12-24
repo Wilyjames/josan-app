@@ -25,11 +25,13 @@ const kurzWort = (e) => txt(e.wo) || txt(e.was).split(/\s+/u).slice(0, 3).join("
 
 // ---- 1. le Dossier d'une chose : il s'ouvre, comme au clic --------------------------------------------------------
 const DOSSIER = /^(?:bitte\s+)?(?:(?:leg|erstell|eröffne|öffne|mach|zeig)\S*\s+(?:mir\s+)?(?:(?:ein|das|den)\s+)?dossier\b(?:\s+an\b)?\s*(?:(?:für|zu|zum|zur|über|von)\s+)?(.*?)(?:\s+an)?|mach\S*\s+(?:daraus|aus\s+(.+?))\s+ein\s+dossier)[.!]*$/iu;
+/** Un Dossier naît d'un fait de la file ; un cas calculé (« fall »), une tâche ou un Ablauf ouvert n'en ont pas (kern/liste.js). */
+const mitDossier = (e) => e.art !== "fall" && e.regel !== "aufgabe" && e.regel !== "ablauf";
 /** `null` : une autre phrase. `{ oeffne }` : le Dossier de la chose. `{ frage }` : laquelle ? */
 export function dossierKurz(q, kontext, o = {}) {
   const m = DOSSIER.exec(txt(q)); if (!m || !kontext || !kontext.drole || kontext.drole === "mitarbeiter") return null;
-  const l = lageJetzt(kontext.drole, o); if (!l) return { frage: "Die Lage ist gerade nicht gelesen. Öffne sie einmal, dann lege ich das Dossier an." };
-  if (!l.length) return { frage: "In deiner Lage steht gerade nichts. Ein Dossier gehört zu einer Sache aus der Lage." };
+  const alle = lageJetzt(kontext.drole, o), l = alle && alle.filter(mitDossier); if (!l) return { frage: "Die Lage ist gerade nicht gelesen. Öffne sie einmal, dann lege ich das Dossier an." };
+  if (!l.length) return { frage: "In deiner Lage steht gerade nichts, was ein Dossier haben kann. Ein Dossier gehört zu einer Meldung aus der Lage." };
   const bsp = (e) => `Leg ein Dossier an zu ${kurzWort(e)}`, r = lageWahl(m[1] || m[2] || "", l);
   if (r.eintrag) return { oeffne: { dossierId: txt((r.eintrag.ids || [])[0]) || txt(r.eintrag.id) }, eintrag: r.eintrag };
   return { frage: r.keine ? `Dazu steht nichts in deiner Lage. Dort steht: ${auswahl(l, bsp)}` : `Zu welcher Sache? ${auswahl(r.mehrere, bsp)}` };

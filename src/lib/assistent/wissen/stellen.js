@@ -16,6 +16,7 @@ import { DOMAENEN as KETTE, ketteWissenAn, istWarumRot, zielErkennen, gliedErken
 import { ABSICHT, absichtenAus, woerter, domainScore } from "./vertrag.js";
 import { zeitAus } from "../grammatik.js";
 import { schalterAn } from "../../schalterKarte.js";   // R-MA3 (fix:assistent_ma_abwesend_1219, lue ici : MA_ABWESEND_SCHALTER de gruppe-betrieb.js)
+import { hilfeAntwort } from "./hilfe1224.js";
 const maAbwesendAn = () => { try { return schalterAn("fix:assistent_ma_abwesend_1219") === true; } catch { return false; } };
 const ABWESEND_FRAGE = /\b(wer\s+fehlt|fehlt\s+wer|fehlen|krank\w*|abwesen\w*|urlaub\w*|absent\w*|malade|izinli|chory|bolnav)/;
 
@@ -90,10 +91,7 @@ export function wissenStellen(text, kontext = null, welt = null) {
   const erlaubt = domaenenFuer(kontext);
   if (HILFE.test(n.normalize("NFD").replace(/[̀-ͯ]/g, ""))) {
     return { ...kopf, frage: "wissen:hilfe", parameter: {},
-      antwort: { art: "wissen", domain: "hilfe", gemessen: true,
-        kopf: `Ich bin Wily. Ich lese für dich ${erlaubt.length} Bereiche der App. Frag mich zum Beispiel:`,
-        zeilen: [...erlaubt.slice(0, 40).map((d) => ({ text: `${d.titel}: „${d.beispiel}“` })),
-          ...(erlaubt.length > 40 ? [{ text: `… und ${erlaubt.length - 40} weitere Bereiche: frag einfach in deinen Worten.` }] : [])] } };
+      antwort: { art: "wissen", domain: "hilfe", gemessen: true, ...hilfeAntwort(text, kontext && kontext.drole, erlaubt) } };
   }
   const kette = ketteWissenAn();
   // J2 : « Warum ist X rot? » va à son lecteur, quel que soit X (maillon, condition, objectif) ; sinon le domaine nommé ;

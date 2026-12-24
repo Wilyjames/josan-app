@@ -46,8 +46,8 @@ describe("Wily voll — le cœur", () => {
     expect(e.antwort).toBeUndefined();
   });
   it("« Was kannst du? » nomme les domaines du profil seulement", () => {
-    expect(wissenStellen("Was kannst du?", { drole: "chefin" }, {}).antwort.zeilen).toHaveLength(1);
-    expect(wissenStellen("Was kannst du?", { drole: "lnb" }, {}).antwort.zeilen).toHaveLength(0);
+    expect(wissenStellen("Was kannst du?", { drole: "chefin" }, {}).antwort.vorschlaege).toHaveLength(2);   // S5 24.12 : die Frage des Bereichs zum Antippen, dann « Alles, was ich kann »
+    expect(wissenStellen("Was kannst du?", { drole: "lnb" }, {}).antwort.vorschlaege).toHaveLength(1);
   });
   it("le Mitarbeiter (drole null, une personne) lit les domaines « soi-même », pas ceux d'une vue", () => {
     const e = wissenStellen("Fahrzeug", { drole: null, person: { name: "Muster" } }, {});

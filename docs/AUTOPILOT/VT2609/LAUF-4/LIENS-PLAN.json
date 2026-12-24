@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T18:35:47.160Z",
+ "erzeugtAm": "2026-12-24T19:11:30.772Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -201936,7 +201936,7 @@
    },
    "resoluParSonEcrivainSigne": "App.savePassword",
    "definiEn": [
-    "src/legacy/App.jsx:21657"
+    "src/legacy/App.jsx:21651"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.savePassword), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -217382,18 +217382,15 @@
     "schreiber": "App.upFoto"
    },
    "resoluParSonEcrivainSigne": "App.upFoto",
-   "definiEn": [
-    "src/legacy/App.jsx:17783",
-    "src/legacy/App.jsx:21648"
+   "ecritHorsPorte": [
+    "kv:foto:*",
+    "kv:foto:d:*"
    ],
-   "parCeQuElleAppelle": [
-    "Math.max",
-    "compressImage",
-    "ctx.drawImage",
-    "dpAvatarId",
-    "istKollision",
-    "readDataUrl",
-    "schreibFehlerText"
+   "orte": [
+    "src/legacy/App.jsx:17777",
+    "src/legacy/App.jsx:17778",
+    "src/legacy/App.jsx:21642",
+    "src/legacy/App.jsx:21645"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.upFoto), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -217687,7 +217684,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18491"
+    "src/legacy/App.jsx:18485"
    ],
    "parCeQuElleAppelle": [
     "bereichDef",
@@ -217711,7 +217708,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18494"
+    "src/legacy/App.jsx:18488"
    ],
    "appellePortes": [
     "notificationsRepository.sende"

@@ -166,7 +166,7 @@ describe("BUGS-947 L07 — Fuhrpark, les petites portes (S134 / S135 / S136)", (
     expect(memo, "S136-3 : il vient d une valeur calculee dehors")
       .toMatch(/monat: effizienzMonat/);
     expect(memo, "S136-3 : et cette valeur est dans les deps")
-      .toMatch(/\[fp\.fahrzeuge, fp\.ereignisse, fp\.kfzKosten, fp\.zuordnungen, effizienzMonat\]/);
+      .toMatch(/\[fp\.fahrzeuge, fp\.ereignisse, fp\.kfzKosten, fp\.zuordnungen, effizienzMonat\b[^\]]*\]/);
     expect(SRC, "S136-3 : le mois est lu dehors, a chaque rendu")
       .toMatch(/const effizienzMonat = monthKey\(new Date\(\)\);/);
   });

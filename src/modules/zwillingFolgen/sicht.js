@@ -20,10 +20,11 @@ const ohnePunkt = (t) => txt(t).replace(/[.\s]+$/, "");
  *   | { art: "ruhig", satz }                              le geste ne touche aucune Schicht
  *   | { art: "folgen", zahl, was, loesung: { da, satz }, satz, teile: [{ key, label, text }], dazu: [texte], wer: [texte], kosten: satz|"", nichtGelesen: [texte] }
  */
-export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o) => o.titel } = {}) {
+export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o) => o.titel, wer: person = "" } = {}) {
   if (!r || r.gelesen !== true || !r.lage || !r.summe) return null;
   if (!L(r.ereignisse).length) return null;
-  const minuten = r.summe.minuten, S = L(r.schichten);
+  // le moteur nomme toute Schicht qui CHANGE, même quand seule son heure bouge : une suite, c'est une heure ouverte, une personne perdue ou un état qui bascule
+  const minuten = r.summe.minuten, S = L(r.schichten).filter((x) => x && (x.minutenOffen > 0 || L(x.verloren).length > 0 || x.vorher !== x.danach));
   if (!(minuten > 0) && !S.length) return { art: "ruhig", satz: "Keine geplante Schicht betroffen. Der Plan bleibt, wie er ist." };
   // une Schicht annulée n'est pas « offen » : ses heures sortent de l'Auftrag et son équipe est libre. Qui doit le savoir vient du moteur (profile).
   if (minuten > 0 && S.length && S.every((s) => s && s.danach === "faellt_weg")) {
@@ -37,7 +38,9 @@ export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o
   // le moteur compte l'heure par Schicht : une Schicht déjà ouverte avant le geste n'ouvre aucune heure de plus, mais elle perd une personne. Dit ainsi, jamais « 0 Std. »
   const schon = !(minuten > 0), n = S.length;
   const zahl = schon ? mz(n, "Schicht", "Schichten") : std(minuten);
-  const was = schon ? (n === 1 ? "ist schon offen und verliert noch eine Person" : "sind schon offen und verlieren noch eine Person") : `offen in ${mz(n, "Schicht", "Schichten")}`;
+  // le moteur compte l'heure de toute l'équipe de la Schicht. Quand UNE personne manque (wer), sa part est dite à côté : chaque nombre porte son mot.
+  const eigen = txt(person) && !schon ? eigeneMinuten(S) : 0, team = eigen > 0 && eigen < minuten;
+  const was = schon ? (n === 1 ? "ist schon offen und verliert noch eine Person" : "sind schon offen und verlieren noch eine Person") : team ? `im Team offen in ${mz(n, "Schicht", "Schichten")}, davon ${std(eigen)} von ${txt(person)}` : `offen in ${mz(n, "Schicht", "Schichten")}`;
   const danach = schon ? (o && o.lage.minutenOffen < vorher ? (o.lage.minutenOffen ? `Danach bleiben in der Woche ${std(o.lage.minutenOffen)} offen.` : "Danach ist alles besetzt.") : "") : rest ? `Davon bleiben ${std(rest)} offen.` : "Davon bleibt nichts offen.";
   const loesung = o && o.minutenGerettet > 0
     ? { da: true, satz: `Beste Lösung: ${ohnePunkt(titelVon(o))}.${danach ? ` ${danach}` : ""}` }
@@ -50,6 +53,18 @@ export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o
   const wer = L(r.profile).map((p) => txt(p && p.grund)).filter(Boolean).slice(0, 6);
   return { art: "folgen", zahl, was, loesung, satz: `${zahl} ${was}. ${loesung.satz}`, teile, dazu, wer,
     kosten: geld && o ? kostenSatz(o, bettJeNacht) : "", nichtGelesen: L(r.nichtGelesen).map(txt).filter(Boolean) };
+}
+/** La part des personnes que le geste retire : la Schicht compte « minuten » pour toute son équipe (celles qui restent + celles perdues), à parts égales.
+ *  Une part qui ne tombe pas juste à la minute n'est pas dite (0). */
+export function eigeneMinuten(S) {
+  let m = 0;
+  for (const s of L(S)) {
+    const v = new Set(L(s && s.verloren).map(String)), alle = new Set([...L(s && s.personen).map(String), ...v]);
+    if (!v.size) continue;
+    const je = s.minuten / alle.size; if (!Number.isInteger(je)) return 0;
+    m += je * v.size;
+  }
+  return m;
 }
 /** Le coût de l'option, pour qui voit les montants : les nuits à chercher (comptées par le moteur) au prix de la maison. Sans prix lu : les nuits seules, aucun montant, jamais 0. */
 export function kostenSatz(o, bettJeNacht = null) {

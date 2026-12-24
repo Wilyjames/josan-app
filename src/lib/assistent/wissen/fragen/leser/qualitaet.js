@@ -134,20 +134,23 @@ export const QUALITAET = {
     },
   },
   "qm-f5": {
-    titel: "Blick des Prüfers", quelle: "Audit-Mappe (Nachweise je Baustelle) und Register der Abweichungen", braucht: ["dokMappe"], auch: ["auditmappe"],
+    titel: "Blick des Prüfers", quelle: "Audit-Mappe (Nachweise je Baustelle) und Register der Abweichungen", braucht: ["dokMappe"], gern: ["projekteListe"], gernNur: { projekteListe: ["projektmanager"] }, auch: ["auditmappe"], ansichtFrei: ["projektmanager"],   // Chef 24.12., 18:44, Recht 7 : der Projektmanager sieht, was ein Prüfer fände, NUR für die Baustellen seiner Projekte (der Filter `eigen`)
     leser(x) {
-      const orte = liste(baustellenAusWochen(x.q.dokMappe.weeks));
+      const pm = x.drole === "projektmanager", P = pm ? x.q.projekteListe : null, MAPPE = { view: pm ? "projekte" : "auditmappe" };
+      if (pm && !(P && Array.isArray(P.projekte))) return nichtGelesen("Blick des Prüfers", "Die Projekte konnten nicht gelesen werden. Ohne sie sage ich nichts zu einer Baustelle.", MAPPE);
+      const eigen = (b) => !pm || P.projekte.some((p) => liste(p.anrs).some((a) => klein(a) === klein(b.aNummer)) || liste(p.baustellen).some((n) => klein(n) === klein(b.name))), alleOrte = liste(baustellenAusWochen(x.q.dokMappe.weeks)), orte = alleOrte.filter(eigen), NUR = pm ? "Nur die Baustellen deiner Projekte. " : "";
       if (x.f.baustelle || x.f.auftrag) {
         const name = x.f.baustelle || x.f.auftrag, meine = orte.filter((b) => (x.f.baustelle ? istOrt(x, b.name) || liste(x.q.dokMappe.weeks).some((w) => liste(w.blocks).some((k) => liste(k.titles).some((t) => istOrt(x, t)) && liste(k.days).some((d) => d && klein(d.anr) === klein(b.aNummer)))) : klein(b.aNummer) === klein(x.f.auftrag)));
+        if (!meine.length && pm && alleOrte.some((b) => (x.f.baustelle ? istOrt(x, b.name) : klein(b.aNummer) === klein(x.f.auftrag)))) return { gemessen: false, recht: true, kopf: `${name} gehört zu keinem deiner Projekte.`, zeilen: [], ziel: MAPPE };
         if (!meine.length) return satz(`${name} steht in keiner lesbaren Woche.`, [], { ziel: MAPPE });
         const K = meine.map((b) => nachweise(x, b)), f = K.flatMap((k) => fehlt(k).map((g) => ({ ...g, nr: k.aNummer }))), un = einmal(K.flatMap((k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.UNGEMESSEN).map((g) => g.wort)));
         const grenze = [un.length ? `Nicht gemessen: ${un.join(", ")}.` : "", x.f.baustelle && meine.some((b) => !istOrt(x, b.name)) ? "Die Nachweise zählen für die ganze A-Nummer." : "", PROBE].filter(Boolean).join(" ");
         if (!meine.some((b) => b.von && b.von <= x.heute)) return satz(`${name} hat noch keinen geleisteten Tag. Ein Prüfer fände noch nichts zu prüfen.`, [], { ziel: MAPPE });
         return satz(f.length ? `Ein Prüfer würde auf ${name} ${zahlWort(f.length, "Lücke", "Lücken")} finden.` : `Ein Prüfer würde auf ${name} keine gemessene Lücke finden.`, f.map((g) => ({ text: `${g.wort}${K.length > 1 ? ` (${g.nr})` : ""}${g.hinweis ? `: ${hinweis(g.hinweis)}` : ""}`, ziel: MAPPE })), { ziel: MAPPE, grenze });
       }
-      const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -28), bis: x.heute, wort: "Letzte vier Wochen" }, l = baustellenIn(x, z).map((b) => ({ b, f: fehlt(nachweise(x, b)) })).sort((p, q) => q.f.length - p.f.length), mit = l.filter((k) => k.f.length);
-      if (!l.length) return satz(`${z.wort}: Keine Baustelle mit geleisteten Tagen.`, [], { ziel: MAPPE });
-      return satz(mit.length ? `${z.wort}: Ein Prüfer würde bei ${mit.length} von ${l.length} Baustellen Lücken finden.` : `${z.wort}: Ein Prüfer würde keine gemessene Lücke finden.`, mit.map(({ b, f }) => ({ text: `${txt(b.name) || b.aNummer}, offen: ${f.map((g) => g.wort).join("; ")}`, ziel: MAPPE })), { ziel: MAPPE, grenze: `Nenne eine Baustelle für die Einzelheiten. ${PROBE}` });
+      const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -28), bis: x.heute, wort: "Letzte vier Wochen" }, l = baustellenIn(x, z).filter(eigen).map((b) => ({ b, f: fehlt(nachweise(x, b)) })).sort((p, q) => q.f.length - p.f.length), mit = l.filter((k) => k.f.length);
+      if (!l.length) return satz(`${z.wort}: Keine Baustelle ${pm ? "deiner Projekte " : ""}mit geleisteten Tagen.`, [], { ziel: MAPPE });
+      return satz(mit.length ? `${z.wort}: Ein Prüfer würde bei ${mit.length} von ${l.length} Baustellen Lücken finden.` : `${z.wort}: Ein Prüfer würde keine gemessene Lücke finden.`, mit.map(({ b, f }) => ({ text: `${txt(b.name) || b.aNummer}, offen: ${f.map((g) => g.wort).join("; ")}`, ziel: MAPPE })), { ziel: MAPPE, grenze: `${NUR}Nenne eine Baustelle für die Einzelheiten. ${PROBE}` });
     },
   },
   "qm-f6": {
