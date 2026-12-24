@@ -83,3 +83,24 @@ Lohn par Baustelle : Grundlohn et Zuschläge. Vérifié : le total des Baustelle
 - Montants : seulement pour qui les voit déjà (`darfLohnGeld`). Aucun droit élargi. Rien ne part vers Lexoffice ; la DATEV-Datei reste sur l'appareil et dans la même Ablage que celle du bouton.
 - Les ordres suivent la même clé que ceux de S2 ; aucune clé neuve, aucune migration.
 - DATEV : réglé comme le Stundensatz (la carte agit après « Ja »). Rangée sous « Lohn-Prüfung », qui ne fait que préparer, elle n'aurait rien fait.
+
+## Troisième salve (24.12., vers 16:30) : c4/josan-lohn-n4-1224 @ 0150f481d8a
+App montée, données inventées, profil Lohn. 18 phrases, 18 justes ; 16 étaient fausses avant.
+
+| Phrase | Avant | Après |
+|---|---|---|
+| Wer ist neu und braucht einen Vertrag? | refus « gehört nicht zu deinem Bereich » | la liste des personnes sans Vertragsart |
+| Wie viele Leute bekommen im November Lohn? | « nicht sicher verstanden » | « 15 Personen haben eine Abrechnung », avec les noms |
+| Wann ist der nächste Lohnlauf? / Bis wann muss der November abgeschlossen sein? | « kenne ich nicht » | « Einen festen Termin … führt die App nicht », et ce qu'elle sait |
+| Wer hat den November abgeschlossen? / Wann wurde der Oktober geschlossen? | « kenne ich nicht » | fermé depuis quand et par qui, ou « noch nicht geschlossen » et ce qui bloque |
+| Wie hoch ist der Mindestlohn? / Was ist eine Aufstockung? | à côté | la réponse en une phrase |
+| Öffne die Lohnabzüge | une vue d'ensemble | l'écran s'ouvre |
+| Mach den Lohn für November fertig | « nicht sicher verstanden » | la carte du Monatsabschluss : ce qui manque, et la phrase pour le demander |
+| Storniere den Abzug von … | « kenne ich nicht » | la carte « Abzug zurücknehmen », avec la raison |
+| Frag die Einsatzleitung nach den fehlenden Bestätigungen | refus | la question part à la Einsatzleitung après « Ja » |
+| Wie viele Stunden hat … abgerechnet? | les heures du plan | les heures que le Lohn compte |
+| Hat … Überstunden? | « zeige ich hier nicht » | oui ou non, avec les heures payées |
+| Schreib …, dass sein Lohn freigegeben ist | texte « Sein Lohn freigegeben ist. » | texte « Dein Lohn ist freigegeben. » |
+| Leg eine Aufgabe für die Verwaltung an: … | « Es fehlt der Termin » | la carte attend « Ja », « ohne Frist » |
+
+Aussi dans ce lot : une lecture tombée est relue une fois toute seule ; les trois défauts d'ABNAHME-2 (qui décide un Vorschuss ; mois fermé dit avant le « Ja » ; chaque refus dit ce qui va) ; après une question dite par Josan, le micro se rouvre seul.
