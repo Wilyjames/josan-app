@@ -8,6 +8,7 @@ import { isX } from "../../../../format.js";
 import { tagGeplant } from "../../../../tagMarken.js";
 import { lnKey } from "../../../../../modules/ln/logic.js";
 import { istStorniert } from "../../../../istStorniert.js";
+import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, datum, plusTage, tagVon, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
 
 const LNZ = { view: "ln" };
@@ -17,9 +18,16 @@ const STATUS = { angefordert: "fehlt noch", eingereicht: "ist eingereicht, aber 
 const statusWort = (s) => STATUS[s] || `hat den Stand „${txt(s).replaceAll("_", " ") || "unbekannt"}“`;
 const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
 const passt = (x, e) => istOrt(x, e.title) && (!x.f.kunde || txt(e.kunde).toLowerCase() === x.f.kunde.toLowerCase()) && (!x.f.auftrag || txt(e.anr).toUpperCase() === x.f.auftrag.toUpperCase());
+/** Wer das LN-Management nicht hat, aber die Projekte, sieht dort den Stand der Leistungsnachweise (LnStandKarte) : Wily sagt genau diese, nicht mehr (Z0, 25.12. : „gehört nicht zu deinem Bereich“ auf die eigene Arbeit). */
+const ausProjekt = (x, e) => !x.menu || x.menu.includes("ln") || liste((x.q.projekteListe || {}).projekte).some((p) => gehoertZuProjekt(p, { baustelle: e.title, anr: e.anr, pnr: e.pnr }));
+export const auchImProjekt = (L) => ({ ...L, ansicht: ["ln", "projekte"], gern: [...(L.gern || []), "projekteListe"], gernNur: { ...L.gernNur, projekteListe: ["projektmanager", "statistiker"] }, leser(x) {
+  if (!x.menu || x.menu.includes("ln")) return L.leser(x);
+  const ziel = { view: "projekte" }; if (!x.q.projekteListe) return { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], ziel, grenze: "Die Projekte konnten gerade nicht gelesen werden. Das ist keine Null." };
+  const a = L.leser(x); return a && !a.rueckfrage ? { ...a, ziel, zeilen: liste(a.zeilen).map((z) => ({ ...z, ziel })), grenze: [a.grenze, "Das sind die Baustellen aus den Projekten."].filter(Boolean).join(" ") } : a;
+} });
 /** Chaque jour de chantier avec le statut de son LN : la liste de l'écran, sur les semaines données. */
 export const tage = (x, weeks) => weeks.flatMap((w) => lnManagementListe(w, x.q.lnMagazin.lnState, x.sd, x.q.lnMagazin.dokumente, x.jetzt)).map((e) => ({ ...e, iso: isoDay(e.dd) }))
-  .filter((e) => e.nachweisPflichtig && passt(x, e)).sort((a, b) => a.iso.localeCompare(b.iso));
+  .filter((e) => e.nachweisPflichtig && passt(x, e) && ausProjekt(x, e)).sort((a, b) => a.iso.localeCompare(b.iso));
 /** Les points de la Prüfliste du dossier (fehlerCheckliste), en mots courts. Le modèle du client n'est pas lu ici : ce point ne se dit pas. */
 const PUNKT = { ohne_baustelle: () => "der Name der Baustelle", ohne_kunde: () => "der Kunde im Plan", ohne_zeitraum: () => "der Leistungszeitraum", tage_ohne_datei: (n) => `eine Datei an ${zahlWort(n, "Tag", "Tagen")}`,
   nur_plan_haken: (n) => `eine Prüfung an ${zahlWort(n, "Tag", "Tagen")} (nur ein Haken im Plan)`, status_unbekannt: (n) => `ein bekannter Status an ${zahlWort(n, "Tag", "Tagen")}` };
@@ -30,7 +38,7 @@ const wannDann = (x) => (x.f.zeit.genannt ? zeitraum(x.f) : null);
 const imZeitraum = (x, z) => (z ? tage(x, wochenIn(x, z)).filter((e) => inZeit(e.iso, z)) : tage(x, x.weeks));
 
 export const LN = {
-  "ln-f1": {
+  "ln-f1": auchImProjekt({
     titel: "Fehlende Leistungsnachweise", quelle: "Wochenplan und LN-Management", braucht: ["plan", "lnMagazin"],
     leser(x) {
       if (/(?:^|\s)(?:alte|älte)|rückst|ruckst/i.test(x.f.text || "")) {   // « älter als eine Woche » : ce qui manque depuis plus de sept jours, dans tout le plan chargé
@@ -53,15 +61,15 @@ export const LN = {
       const teile = lnZahlenSatz({ fehlen: fehlt.length, pruefen: im("pruefen").length, kommen: im("kommt").length, abgelehnt: ab.length }).replaceAll(" · ", ", ");   // la même phrase que l'écran, à voix haute : « 18 … sind offen, 6 davon fehlen (1 abgelehnt), 2 zu prüfen, 10 kommen noch »
       return satz(`${z.wort}${ORT(x)}${fehlt.length ? ", Leistungsnachweise" : ""}: ${fehlt.length ? `${offen.length} ${offen.length === 1 ? "ist" : "sind"} offen, ${teile.replace(/^(\S+) /, "$1 davon ")}` : teile.replace(/^0 [a-z]+/, "Kein Leistungsnachweis fehlt")}.${kaesten ? ` Zusammen betrifft das ${zahlWort(kaesten, "Baustelle", "Baustellen")}.` : ""}`, [...fehlt.filter((e) => !ab.includes(e)), ...ab].map(zeile), { ziel: LNZ, grenze });
     },
-  },
-  "ln-f2": {
+  }),
+  "ln-f2": auchImProjekt({
     titel: "Abgelehnte Leistungsnachweise", quelle: "LN-Management (Prüfung mit Grund)", braucht: ["plan", "lnMagazin"],
     leser(x) {
       const z = wannDann(x), l = imZeitraum(x, z).filter((e) => e.lnStatus === "abgelehnt"), wo = `${z ? `${z.wort}` : "Im geladenen Plan"}${ORT(x)}`;
       return satz(l.length ? `${wo}: ${zahlWort(l.length, "Leistungsnachweis ist", "Leistungsnachweise sind")} abgelehnt und noch nicht ersetzt.` : `${wo}: Kein Leistungsnachweis ist abgelehnt.`,
         l.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}: ${warum(e)}${e.anzahlAblehnungen > 1 ? ` (${e.anzahlAblehnungen}-mal abgelehnt)` : ""}`, ziel: genau(e) })), { ziel: LNZ });
     },
-  },
+  }),
   "ln-f3": {
     titel: "Scans ohne Baustelle", quelle: "Postfach der Leistungsnachweise", braucht: ["plan", "lnMagazin", "lnPostfach"],
     leser(x) {
@@ -72,7 +80,7 @@ export const LN = {
         l.map((s) => ({ text: `${txt(s.titel) || txt(s.name) || "Scan ohne Namen"}${zeitpunkt(s.zeit || NaN) ? `, eingegangen ${zeitpunkt(s.zeit)}` : ""}${txt(s.grund) ? `: ${txt(s.grund)}` : ""}`, ziel })), { ziel });
     },
   },
-  "ln-f4": {
+  "ln-f4": auchImProjekt({
     titel: "Stand der Leistungsnachweise", quelle: "Wochenplan und LN-Management", braucht: ["plan", "lnMagazin"],
     leser(x) {
       const z = zeitraum(x.f), alle = imZeitraum(x, z);
@@ -87,7 +95,7 @@ export const LN = {
         : `${wer}, ${z.wort}: ${alle.filter((e) => e.lnStatus === "akzeptiert").length} von ${zahlWort(alle.length, "Tag", "Tagen")} angenommen${[["fehlen", alle.filter((e) => e.lnStatus === "angefordert" && e.lnStand === "fehlt").length], ["abgelehnt", alle.filter((e) => e.lnStatus === "abgelehnt").length]].filter((p) => p[1]).map(([w, n]) => `, ${n} ${w === "fehlen" && n === 1 ? "fehlt" : w}`).join("")}.`;
       return satz(kopf, alle.map((e) => ({ text: `${tagWort(e.iso)}${x.f.baustelle ? "" : `, ${e.title}`}: ${e.lnStand === "kommt" && e.lnStatus === "angefordert" ? "kommt noch, die Schicht ist nicht fertig" : statusWort(e.lnStatus)}${e.lnStatus === "abgelehnt" ? ` (${warum(e)})` : ""}`, ziel: LNZ })), { ziel: LNZ });
     },
-  },
+  }),
   "ln-f5": {
     titel: "Entwürfe der Leistungsnachweise", quelle: "LN-Dossier (Prüfliste vor dem Versand)", braucht: ["plan", "lnMagazin"],
     leser(x) {
