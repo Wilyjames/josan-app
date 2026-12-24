@@ -60,3 +60,6 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 | 08:30 | base seule | 20261224001100, 001200, 001400, 001500, 001600, 001900 dans les deux bases ; empreintes neuves, réponses identiques par rôle avant et après (contrôle en lecture), sauf 1900 : empreinte seulement |
 | 08:33 | bb5f7a5bef5 | h123 = Lage, tout visible @ 1ffcc6638ed |
 | 08:41 | c2a7bf47348 | h124 = Entscheidungen @ 7aa0253bf32 |
+| 08:48 | aeadb438519 | h112b = Team et Baustellen-Postfach @ ee341c9ac83 |
+| 08:51 | adf43bbb2b4 | h136 = LNW-Vorbereitung, les LN préparés sur la carte @ 1487afeaab9 |
+| 09:00 | e6c08ed7f9b | h137 = Leistungsnachweise-Postfach, toute la liste au bureau @ e769ea9a080 (smoke refait à 09:00 : l'interface de gestion Supabase répondait 502) |
