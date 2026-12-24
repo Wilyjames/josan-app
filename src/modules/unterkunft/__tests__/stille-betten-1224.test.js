@@ -7,7 +7,8 @@ import { _resetDemo, notificationsRepository } from "../../notifications/reposit
 import { unterkunftRepository } from "../repository.js";
 import { aufenthaltRepository } from "../aufenthaltEntfernen.js";
 import { _ukGlockenRuhe } from "../glockenReihe.js";
-import { ohneStille, stilleVon, stilleMitteilen } from "../stilleBetten.js";
+import { ohneStille, stilleVon } from "../stilleBetten.js"; import { stilleMitteilen } from "../stilleMitteilen.js"; import { readFileSync } from "node:fs";
+it("stilleBetten.js bleibt ohne Import : es steckt in den Hintergrund-Rechnern", () => { expect(readFileSync(new URL("../stilleBetten.js", import.meta.url), "utf8")).not.toMatch(/^import |import\(/m); });
 import { eigeneUnterkuenfte } from "../../maHeute/nurIch1219.js";
 import { ukTueren } from "../../assistent/voll1224/haus-unterkunft.js";
 import { planAnAlleSenden } from "../../einsatzsteuerung/planSenden.js";
