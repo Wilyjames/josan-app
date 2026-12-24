@@ -1211,6 +1211,16 @@
     ]
    ]
   },
+  "src/modules/ln/components/PlanAbgleich.jsx": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     64,
+     "Le bloc « ce que le Wochenplan sait et que le LN n'a pas » (carte des LN préparés et LN) : heures manquantes, lignes changées, neuves ou parties, une ligne et un bouton chacune, « Alle übernehmen » et « Alle rückgängig » dès deux lignes. Écrit seulement au clic par planGeste(dokumentAblage) ; darfSchreiben('dateien'), sinon bouton gris avec sa raison ; un refus se dit."
+    ]
+   ]
+  },
   "src/modules/ln/components/RechnungAbgleich.jsx": {
    "lignes": 538,
    "tranches": [
@@ -1578,6 +1588,16 @@
      1,
      29,
      "Neu, lu 23.12 : fix:kette_ln_schirm_1223 (AUS) : wochenMitLnSchirm pose ou retire la croix LN de chaque jour d'après lnManagementListe, sur une COPIE des semaines ; une semaine illisible reste telle quelle. PUR, rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/ln/ketteLnSchirmLesen1224.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "wochenWieLnSchirm(weeks, lnState) : les semaines avec la croix LN de l'écran LN pour la « Kette der Stunde », même règle que le Leitstand (wochenMitLnSchirm) ; clé fix:kette_ln_schirm_1223 éteinte : inchangées. Stammdaten ou Dokumente tombés : sans eux. Lecture seule."
     ]
    ]
   },
@@ -2127,7 +2147,7 @@
    ]
   },
   "src/modules/ln/postfachFile.js": {
-   "lignes": 529,
+   "lignes": 542,
    "tranches": [
     [
      1,
@@ -2136,8 +2156,8 @@
     ],
     [
      281,
-     529,
-     "pruefHinweise (pflicht, unterschrift, papier zu sichten, fassung ersetzt, zeitraum abweichend) ; anfrageEntwurf prépare la matière d'une demande « rien ne part sans le geste du responsable » (l.312-313) ; postfachRechte lit roles.js (ansichtenVon, darfSchreiben('dateien'), et sous LN-ORDRE W6 aussi darfSchreiben('ln') pour annehmen/korrektur/archiv) ; archivVorschlag propose l'archivage après clôture « sans effacement automatique » ; uebergangsTabelle (§12) passerelle classique → document (eindeutig/vorgeschlagen/mehrdeutig/ohne Gegenstück). Pur, aucune écriture ni niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     542,
+     "pruefHinweise (pflicht, unterschrift, papier zu sichten, fassung ersetzt, zeitraum abweichend) ; anfrageEntwurf prépare la matière d'une demande « rien ne part sans le geste du responsable » (l.312-313) ; postfachRechte lit roles.js (ansichtenVon, darfSchreiben('dateien'), et sous LN-ORDRE W6 aussi darfSchreiben('ln') pour annehmen/korrektur/archiv) ; archivVorschlag propose l'archivage après clôture « sans effacement automatique » ; uebergangsTabelle (§12) passerelle classique → document (eindeutig/vorgeschlagen/mehrdeutig/ohne Gegenstück). Pur, aucune écriture ni niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : tageLesbar et hinweisDetails (jours en plages lisibles) ; zeitraum_abweichend compare avec tous les Kästen de la même A-Nr., plus seulement la semaine du sien. Pur."
     ]
    ]
   },
@@ -2416,6 +2436,16 @@
     ]
    ]
   },
+  "src/modules/ln/usePlanAbgleich.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "usePlanAbgleich(dok, data, bueroProjekte) : l'écart entre le LN et le plan d'aujourd'hui, calculé par tranches de 12 ms (inSchritten) ; null tant qu'il se calcule ou sur panne. Lecture seule."
+    ]
+   ]
+  },
   "src/modules/ln/useRechnregEineQuelle1213.js": {
    "lignes": 39,
    "tranches": [
@@ -2681,6 +2711,16 @@
     ]
    ]
   },
+  "src/modules/projekte/auftragssumme1224.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "auftragssummeAus (texte saisi → montant > 0, vide, ou erreur dite), auftragssumme, rechnungenDesProjekts (Rechnungen par les Lose ou les A-Nummern, stornierte dehors, Gutschrift avec son signe, sans montant ou partagée : pas comptée et dite) et margeZeile (la phrase selon laedt, fehlt, verboten, da). Pur."
+    ]
+   ]
+  },
   "src/modules/projekte/behinderungKandidaten.js": {
    "lignes": 44,
    "tranches": [
@@ -2891,6 +2931,16 @@
     ]
    ]
   },
+  "src/modules/projekte/components/MargeAusRechnungen.jsx": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "La marge d'un projet sans Auftragssumme, sur ses Rechnungen, dite comme telle ; useQuery LV_QK (state:rechnreg, Zuordnung, Nachträge), droit relu par useAbgelehnt ; quatre états distincts. Lecture seule."
+    ]
+   ]
+  },
   "src/modules/projekte/components/MehrleistungMelden.jsx": {
    "lignes": 121,
    "tranches": [
@@ -3011,6 +3061,16 @@
     ]
    ]
   },
+  "src/modules/projekte/components/ProjektLnListe.jsx": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     71,
+     "Les LN du projet dans sa fiche (préparés ouverts, versendet et archiviert repliés), même règle que l'onglet « Vorbereitete LN der Projekte » ; panne dite, jamais « aucun » ; « Öffnen » navigue par zuSchirm si le droit ln est là. Lecture seule."
+    ]
+   ]
+  },
   "src/modules/projekte/components/ProjektLnModus.jsx": {
    "lignes": 96,
    "tranches": [
@@ -3103,6 +3163,16 @@
      1,
      41,
      "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/SchrittZumPlan.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Le pas suivant d'un projet sans Schicht (schrittText) et le bouton « → Wochenplan » pour qui a cet écran (hostDarf, hostGeh). Navigation seule."
     ]
    ]
   },
@@ -3231,6 +3301,16 @@
     ]
    ]
   },
+  "src/modules/projekte/components/WarteKnopf.jsx": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Bouton d'enregistrement qui dit « Wird gespeichert … » et ne prend pas de second clic jusqu'à la réponse de onClick ; le geste reste chez l'appelant."
+    ]
+   ]
+  },
   "src/modules/projekte/components/trackerStil.js": {
    "lignes": 9,
    "tranches": [
@@ -3238,6 +3318,16 @@
      1,
      9,
      "Injection des feuilles tracker.css et trackerLoseVergleich.css dans <head> (stilEinsetzen) : technique de mise en page, aucun geste."
+    ]
+   ]
+  },
+  "src/modules/projekte/ehrlichToast1224.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "ehrlichesWort et ehrlichToast : une phrase de réussite devient WARTET_TEXT tant qu'une clé des Projekte attend dans la file ; erreurs, avertissements et la liste fermée NUR_GESAGT passent tels quels ; KONTROLLE_SCHLUESSEL pour la carte Kontrolle. Aucune écriture."
     ]
    ]
   },
@@ -3343,6 +3433,16 @@
      1,
      201,
      "Neuf, lu en entier le 23.12 : la situation en une phrase et ses points (heures au-dessus du Soll, prévision, fonctions hors LV, Nachträge en attente, LN sans Abruf, projets sans Soll, numéros inconnus), chacun avec ses réponses et sa liste ; heures et nombres, aucun montant ; ce qui ne se sait pas est dit ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnDesProjekts.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "lnDesProjekts({ projekt, dokumente, weeks }) : postfachLesen, dossiersAnreichern et projektKaesten pour ce projet seul ; rend vorbereitet, uebrige et archiv, du plus récent au plus ancien. Pur."
     ]
    ]
   },
@@ -3597,12 +3697,12 @@
    ]
   },
   "src/modules/projekte/lvImport.js": {
-   "lignes": 123,
+   "lignes": 143,
    "tranches": [
     [
      1,
-     123,
-     "Lecture d'une Mengenermittlung xlsx (une feuille = un Los ; méta Vergabe/Maßnahme/Projekt-Nr./Zeitraum/Bestell-Nr. ; colonnes « LN n » → Abrufe ausImport sans Rechnungs-Nr.) ; les contacts ne sont pas lus ; loseZusammenfuehren garde les saisies d'écran (Rechnungs-Nr., Bezahlt am, Menge NT manuelle sous tracker). Pur ; l'écriture est lvImportieren (LvLosePanel:249)."
+     143,
+     "Lecture d'une Mengenermittlung xlsx (une feuille = un Los ; méta Vergabe/Maßnahme/Projekt-Nr./Zeitraum/Bestell-Nr. ; colonnes « LN n » → Abrufe ausImport sans Rechnungs-Nr.) ; les contacts ne sont pas lus ; loseZusammenfuehren garde les saisies d'écran (Rechnungs-Nr., Bezahlt am, Menge NT manuelle sous tracker). Pur ; l'écriture est lvImportieren (LvLosePanel:249). 24.12 (Z5) : cellule en erreur lue comme son texte, plus comme un prix ; unlesbar et hinweise (cellule remplie sans nombre, Position en double) ; Projekt-Nr. déjà sur une autre feuille : refusée ; importMeldung = la phrase des deux écrans. Pur, rien n'est écrit ici."
     ]
    ]
   },
@@ -3757,12 +3857,12 @@
    ]
   },
   "src/modules/projekte/nachtragTerrain.js": {
-   "lignes": 155,
+   "lignes": 165,
    "tranches": [
     [
      1,
-     155,
-     "Logique PURE du Nachtrag terrain (projekte:nachtrag_terrain_1208) : droit étroit nachtrag_nachweis (darfNachweisTerrain = nachtrag OU nachtrag_nachweis) ; NACHWEIS_FELDER (dateien, einsaetze, lnIds, mehrleistungBestaetigt) ; Mehrleistung (state:mehrleistungen) sans aucun champ d'argent (mehrleistungFehler/Bauen, ≤ 6 photos) ; offeneMehrleistungen (statut gemeldet = à reprendre) ; nachtragAusMehrleistung (betrag 0, clientRequestId ml:<id>) ; cloches mehrleistung_gemeldet (wichtig) et mehrleistung_bestaetigt (info) à dispo:projektmanager ; nachweisVereinen (union) et nachweisAenderungFehler (listes qui ne font que grandir, confirmation une fois). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     165,
+     "Logique PURE du Nachtrag terrain (projekte:nachtrag_terrain_1208) : droit étroit nachtrag_nachweis (darfNachweisTerrain = nachtrag OU nachtrag_nachweis) ; NACHWEIS_FELDER (dateien, einsaetze, lnIds, mehrleistungBestaetigt) ; Mehrleistung (state:mehrleistungen) sans aucun champ d'argent (mehrleistungFehler/Bauen, ≤ 6 photos) ; offeneMehrleistungen (statut gemeldet = à reprendre) ; nachtragAusMehrleistung (betrag 0, clientRequestId ml:<id>) ; cloches mehrleistung_gemeldet (wichtig) et mehrleistung_bestaetigt (info) à dispo:projektmanager ; nachweisVereinen (union) et nachweisAenderungFehler (listes qui ne font que grandir, confirmation une fois). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : tagDesKastens(el, d) : le jour de la Schicht où l'on a ouvert « Mehrleistung », lu sur les boutons de jour de son Kasten ; rien trouvé : vide. Lecture du DOM."
     ]
    ]
   },
@@ -3783,6 +3883,16 @@
      1,
      140,
      "NT-Antrag PUR d'un Los (projekte:nachtrag_tracker) : ntEingabe (vide → Vorschlag, 0 → refus, négatif → erreur), ntAntragDatum (date figée au 1er PDF, sinon provisoire), ntAntrag (Vorschlag J = max(NT-Vorschlag R, NT-Bedarf W), Antrag L = saisie sinon J, montants, MwSt, budget neu, fertig) — la règle complète d'un Antrag automatique existe déjà ; ntAntragPositionen (L > 0) ; ntAntragEingang (pont du losTracker). Ne lit ni n'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/projekte/nurBekannt1224.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "nurBekannt(lage, liste) : une ligne ne s'ajoute qu'à une liste connue ; jamais lue et serveur tombé : erreur dite, rien n'est écrit. Pur."
     ]
    ]
   },
@@ -3978,6 +4088,16 @@
      766,
      966,
      "Import de zeilenTuer (state:akten au KERN) ; nachtragAendern (l.787 : seulement erfasst/pruefung, diff au verlauf, Verlauf nachtrag_geaendert, porte nachtrag l.824) ; nachtragAbrechnen (l.836 : genehmigt → abgerechnet avec Rechnungs-Nr., sous le droit ln l.844 — appelé par l'écran LN) ; antragDatumFestschreiben (l.855 : date du 1er PDF figée une fois sous projekte:nachtrag_tracker, Verlauf, porte nachtrag l.875) ; nachtragZahlung (l.885 : encaissement sur abgerechnet seulement, projekte:nachtrag_zahlung, porte nachtrag l.906) ; nachtragNachweisSetzen (l.917 : différence relue nachweisDifferenz, Verlauf, porte nachtrag l.937) ; B3_GLOCKEN_SCHALTER ; import n3Emittieren en bas. Aucun niveau d'autonomie lu dans tout le fichier. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/projekte/schrittZumPlan.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "planMerkmale (Projekt-Nr., A-Nummern, Baustellen) et schrittText, les mots du pas suivant. Pur."
     ]
    ]
   },
@@ -6381,6 +6501,16 @@
     ]
    ]
   },
+  "src/modules/projektierung/werktag1224.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "keinWerktag(datum, { stammdaten, namen }) : dimanche, ou jour férié du Land de la Baustelle (Stammdaten, lib/feiertageLand.js) ; sans Land, seulement les fériés des seize Länder. Pur."
+    ]
+   ]
+  },
   "src/modules/projektierung/wochenplan.js": {
    "lignes": 479,
    "tranches": [
@@ -6393,6 +6523,16 @@
      299,
      479,
      "zusatzAbgleich (frei/gleich/nennt_plan/enthaelt/konflikt, champ occupé jamais remplacé), wochenplanPatch, wochenplanMutator (refait la comparaison au moment d'écrire, sid vérifié, bericht), schichtAusPlan (refus: nummer, beispiel, darf, akteur, datum, geltung, vergangen, woche) et kastenAusPlan (bloc neuf geplant, aucune personne). Mutateurs remis à updateWeek par l'écran (geste des lots projektierung1/2). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/projektierung/wochenplanAntwort1224.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "mitAntwort (le même updateWeek, qui sait répondre pour les semaines posées, par planBestaetigungTuer) et nachAntwort (parle une fois : ok, noch nicht gesendet, ou le refus). Le geste reste chez l'appelant."
     ]
    ]
   },
@@ -8357,7 +8497,7 @@
    ]
   },
   "src/modules/tagesbericht/repository.js": {
-   "lignes": 706,
+   "lignes": 707,
    "tranches": [
     [
      1,
@@ -8371,8 +8511,8 @@
     ],
     [
      464,
-     706,
-     "G3 lernen_annehmen (l.471) et _ablehnen (l.487). D2 vertretungRpc (l.524) : lesen, plan, fenster_schreiben (l.527), kann_nicht (l.528) ; rangSetzen/geteiltSetzen (l.559/563) passent par stamm_schreiben. Canal Team : kanalVermerken deux essais (l.589, rpc l.594), teamSendenEcht → dispoNachrichtenRepository.senden (l.615, cloche du message direct). Ziele : ziele_schreiben (l.650), messpunkt (l.655), zielbezug (l.665), lectures jauge/auszuege. A+3 stufen_schwaerzen (l.700). Aucun niveau d'autonomie lu, aucun événement émis hors cloche Team. · Relu 23.12 (diff depuis 3ad4ba9ac80) : planLesen passe par vorabRpc (REGEL.LEITUNG) : un profil que le serveur refuserait ne demande pas. Lecture seule."
+     707,
+     "G3 lernen_annehmen (l.471) et _ablehnen (l.487). D2 vertretungRpc (l.524) : lesen, plan, fenster_schreiben (l.527), kann_nicht (l.528) ; rangSetzen/geteiltSetzen (l.559/563) passent par stamm_schreiben. Canal Team : kanalVermerken deux essais (l.589, rpc l.594), teamSendenEcht → dispoNachrichtenRepository.senden (l.615, cloche du message direct). Ziele : ziele_schreiben (l.650), messpunkt (l.655), zielbezug (l.665), lectures jauge/auszuege. A+3 stufen_schwaerzen (l.700). Aucun niveau d'autonomie lu, aucun événement émis hors cloche Team. · Relu 23.12 (diff depuis 3ad4ba9ac80) : planLesen passe par vorabRpc (REGEL.LEITUNG) : un profil que le serveur refuserait ne demande pas. Lecture seule. 24.12 (Z5) : rpcPanne : serveur tombé, rien n'est jugé, l'éditeur garde le jour et réessaie (serverPanne)."
     ]
    ]
   },
@@ -8663,6 +8803,16 @@
      1,
      85,
      "Démo du Wochenvorrat : signaux posés par la « GF » de démo, rejeu de tagesbericht_vorrat_lesen sur le magasin de démo (titulaire présent, remplaçant si tous absents), petit monde de la file avec sources muettes ; règles non mappées (aufgabe_ueberfaellig, kette_schritt_wartet…). Données inventées, rien n'est écrit ni envoyé."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/vorratKurz1224.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "VORN = 5 et vorn(faelle, alle) : une liste longue montre d'abord ses cinq cas les plus graves ; un clic les montre tous. Pur."
     ]
    ]
   },

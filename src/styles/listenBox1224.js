@@ -62,8 +62,10 @@ ${BLATT_FUSS_1224_CSS}
  .shell .content .lnp-filter>:is([type=search],.lnp-nur,.lnp-hinweis,.datum-feld,.jw+.jw+.jw){grid-column:1/-1}
  .shell .content .lnp-filter>*{min-width:0;width:100%;max-width:none;margin:0}
  .shell .content .kat-wrap.kat-wrap{gap:var(--sp-2)}}
+/* la carte du Zwilling montre six lignes d'office : une boîte n'y faisait défiler que 90 px. Elle ne l'a qu'une fois « Alle zeigen » ouvert (plus de huit lignes) */
 /* au téléphone seulement (24.12., ordre du Chef de remettre les écrans) : au bureau, chacune de ces listes est de nouveau entière dans la page, comme avant */
-@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste,${LISTEN_TELEFON.join(",")})${LANG}{${BOX}}
+@media screen and (max-width:620px){.shell .content .zvh-liste:has(>:nth-child(9)){${BOX}}
+ .shell .content :is(.ki-tabelle,${LISTEN_TELEFON.join(",")})${LANG}{${BOX}}
  .shell .content :is(${LISTEN_TELEFON.join(",")})${LANG}>*{flex-shrink:0}
  .shell .content :is(${LISTEN.join(",")})${LANG}{${BOX}}
  .shell .content .co-finanzen .fin-bst-liste${LANG}{display:block;${BOX}}

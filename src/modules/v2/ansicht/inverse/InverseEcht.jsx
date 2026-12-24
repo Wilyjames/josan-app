@@ -52,7 +52,7 @@ function Strategie({ stand, heute, rolle, funktion }) {
           </div>
         );
       })}
-      <p className="v2e-leise">{s.nichtGelesen.map((x) => `${tt("nicht gelesen")}: ${tt(x)}`).join(" · ")}</p>
+      {s.mittel && s.mittel.length ? <p className="v2e-leise" data-mittel="">{tt("Im Zeitraum, wie geplant")}: {s.mittel.map((x) => tt(x)).join(" · ")}</p> : null}{s.nichtGerechnet ? <p className="v2e-leise" data-nicht-gerechnet="">{s.nichtGerechnet.map((x) => `${tt("noch nicht gerechnet")}: ${tt(x)}`).join(" · ")}</p> : null}<p className="v2e-leise">{s.nichtGelesen.map((x) => `${tt("nicht gelesen")}: ${tt(x)}`).join(" · ")}</p>
     </div>
   );
 }
@@ -112,7 +112,7 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
           </div>
         ))}
         {z.hinweise.map((h) => <p key={h} className="v2e-leise">{tt(h)}</p>)}
-        <p className="v2e-leise" data-quellen="">{tt("nicht gelesen")}: {z.quellenFehlen.map((q) => tt(q)).join(", ") || "—"}{z.wochen.fehlt.length ? ` · ${tt("Wochen ab")} ${z.wochen.fehlt.map(datumText).join(", ")}` : ""}</p>
+        {z.mittel && z.mittel.length ? <p className="v2e-leise" data-mittel="">{tt("Fahrzeug, Unterkunft und Material der Schichten, wie geplant")}: {z.mittel.map((x) => tt(x)).join(" · ")}</p> : null}<p className="v2e-leise" data-quellen="">{z.mittel && !z.quellenFehlen.length ? tt("Alle Quellen gelesen") : <>{tt("nicht gelesen")}: {z.quellenFehlen.map((q) => tt(q)).join(", ") || "—"}</>}{z.wochen.fehlt.length ? ` · ${tt("Wochen ab")} ${z.wochen.fehlt.map(datumText).join(", ")}` : ""}</p>
       </div>
       {gf ? <Strategie stand={stand} heute={heute} rolle={rolle} funktion={n.angespannt ? n.angespannt.engpass : null} /> : null}
     </section>

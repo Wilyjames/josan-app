@@ -43,7 +43,7 @@ export const VERBUNDEN_HOTE = Object.freeze({
    ""
   ],
   [
-   "{zwillingEinsAn() ? <VerbundenKnopf an objekt={{ art: \"baustelle\", name: clean(kasten && kasten.title), key: clean(baustelleKey), anr: clean(((kasten && kasten.anrs) || [])[0]) }} welt={verbundenWelt} profil={clean(drole)} /> : <VerbundenPanel ergebnis={verbunden} />}",
+   "{zwillingEinsAn() ? <VerbundenKnopf an offenAnfang objekt={{ art: \"baustelle\", name: clean(kasten && kasten.title), key: clean(baustelleKey), anr: clean(((kasten && kasten.anrs) || [])[0]) }} welt={verbundenWelt} profil={clean(drole)} /> : <VerbundenPanel ergebnis={verbunden} />}",
    "<VerbundenPanel ergebnis={verbunden} />"
   ],
   [

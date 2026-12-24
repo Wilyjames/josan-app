@@ -333,7 +333,7 @@
       "nach": "D5.leitstand.wocheSichernUndLernen",
       "art": "code",
       "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-      "liest": "src/modules/zwillingRegler/leitstand/laden.js:394",
+      "liest": "src/modules/zwillingRegler/leitstand/laden.js:397",
       "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     },
     {

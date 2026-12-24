@@ -1,5 +1,6 @@
 // Script d'origine : ausfuhr/f/stunde.js. Le chemin de l'heure pour la page : sept gares, huit conditions, les semaines autour.
 // Un seul calcul des heures dans la ville : la semaine en cours EST l'état commun (STUNDE) ; les autres semaines passent par le même standBauen.
+import { standOhneAbwesende } from '../../../../lib/abwesendGedeckt1224.js'
 import { nachmessen } from '../hilfe/nachmessen.js'
 import { schichtenAus } from '../pruefung/zahlen.js'
 import { kwVon } from '../kontext.js'
@@ -98,7 +99,7 @@ export const teil = {
     const bisHeute = (o) => { const t = tagVon(o); return !!t && t <= K.heute }, zahl = (l, std) => ({ schichten: l.length, stunden: r1(l.reduce((s, o) => s + std(o), 0)), objekte: l.map((o) => o.id) })
     // « Bestätigt » compte par personne : 1 sur 2 a dit oui, la moitié des heures est sûre
     const woche = ((Q.leitstand || {}).weeks || []).find((w) => EF.montagDer(w) === K.montag), offenMin = woche && W.bestaetigungsTorLesen()
-      ? ohneZusage(W.weekEinsaetze(woche), { stand: (e) => W.bestaetigungsStand({ ...e, monday: woche.monday }), zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true }) : null
+      ? ohneZusage(W.weekEinsaetze(woche), { stand: (e) => standOhneAbwesende(e, () => W.bestaetigungsStand({ ...e, monday: woche.monday })), zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true }) : null
     const ganz = (o) => o.stunden || 0, ohneJa = (o) => { const k = (/(\d+-\d+)$/.exec(o.id) || [])[1]; return offenMin && offenMin.has(k) ? Math.min(ganz(o), offenMin.get(k) / 60) : ganz(o) }
     const M2 = da0('MOTTEIL2'), horizont = (M2 && M2.kommt.ergebnis.horizonte.find((h) => h.key === '7')) || {}, PRG = new Map((horizont.prognose || []).map((p) => [p.bahnhof, p]))
     // le lundi, l'état commun montre la semaine d'avant, entière : chaque gare le dit
@@ -134,7 +135,7 @@ export const teil = {
     })
     // les heures confirmées de toute la semaine, personne par personne, comme le Wochenplan de l'app (une Schicht à moitié confirmée compte pour ses confirmés) ; pas lues → null
     const plan = ((Q.leitstand || {}).weeks || []).find((w) => EF.montagDer(w) === K.montag)
-    const bestaetigt = plan && W.bestaetigungsTorLesen() ? stundenBestaetigt(W.weekEinsaetze(plan), { zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true, bestaetigt: (e) => W.bestaetigungsStand({ ...e, monday: plan.monday }) }) : null
+    const bestaetigt = plan && W.bestaetigungsTorLesen() ? stundenBestaetigt(W.weekEinsaetze(plan), { zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true, bestaetigt: (e) => standOhneAbwesende(e, () => W.bestaetigungsStand({ ...e, monday: plan.monday })) }) : null
     return { STUNDEOUT: { stand: jetzt.toISOString(), gerechnetFuer: jetzt.toISOString(), heute: K.heute, kw: 'KW ' + K.kw,
       legende: { soll: 'was bis jetzt fertig sein sollte, aus bekannten Fristen', ist: 'was die App wirklich gelesen hat', unterwegs: 'noch nicht abgeschlossen, aber noch nicht verloren', fenster: andere ? fenster : 'Montag bis jetzt, nur Schichten, deren Zeit vorbei ist' },
       engpass: engpassVon(S), summe: ohneBlatt ? { stunden: 0, verloren: 0, unterwegs: 0 } : { stunden: S.summe.stunden, verloren: S.summe.verlust, unterwegs: S.summe.offen },

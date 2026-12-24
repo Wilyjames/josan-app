@@ -32,6 +32,7 @@
 //  d'elles relachera le §3.4.
 // ============================================================
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
+import { alsBerlin } from "../../../lib/dates.js";   // h125 : une heure de Schicht est une heure de Berlin, quelle que soit l'horloge de la machine (Z5, 24.12.)
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
@@ -53,7 +54,7 @@ function KW32() {
   return { tag: "03.08-09.08.26", monday: new Date(2026, 7, 3).toISOString(), blocks: [b] };
 }
 
-const NACH = new Date(2026, 7, 5, 18, 0);   // mercredi 18 h — la Schicht est finie
+const NACH = alsBerlin(new Date(2026, 7, 5, 18, 0));   // mercredi 18 h — la Schicht est finie
 const gezeichnet = (w, e) => {
   const eintrag = (MEM[CONF2_KEY] || {})[wKey(w.tag, MA)];
   return eintrag && eintrag.schichten && eintrag.schichten[sKey(e)];
@@ -104,9 +105,9 @@ describe("R09 rejoue · tenter de signer une Schicht deja finie, par toutes les 
     // L'ecran a affiche le bouton a 14:59 (la Schicht courait encore) ; le
     // clic tombe a 15:01. Le juge est la commande, pas l'ecran : c'est
     // l'heure de L'ECRITURE qui decide.
-    vi.setSystemTime(new Date(2026, 7, 5, 14, 59));
+    vi.setSystemTime(alsBerlin(new Date(2026, 7, 5, 14, 59)));
     expect(selbstAntwortErlaubt(e, w.monday), "a 14:59 la porte etait ouverte").toBe(true);
-    vi.setSystemTime(new Date(2026, 7, 5, 15, 1));
+    vi.setSystemTime(alsBerlin(new Date(2026, 7, 5, 15, 1)));
     await expect(schichtBestaetigen({ week: w, einsatz: e, name: MA,
       status: "bestaetigt", drole: "mitarbeiter" }))
       .rejects.toThrow(/nachträglich bestätigt nur die Einsatzleitung/);
@@ -264,7 +265,7 @@ describe("R09 rejoue · PORTE ⑤ — la cloche du Mitarbeiter, EXECUTEE depuis 
     const w = KW32();
     const e = weekEinsaetze(w)[0];
     // Mercredi 08 h : la Schicht court encore.
-    vi.setSystemTime(new Date(2026, 7, 5, 8, 0));
+    vi.setSystemTime(alsBerlin(new Date(2026, 7, 5, 8, 0)));
     const c = await cloche(w);
     expect(await c.fn(notif(w, e), "bestaetigen")).toBe(true);
     expect(gezeichnet(w, e).st, "et c'est bien une VRAIE Bestaetigung").toBe("bestaetigt");

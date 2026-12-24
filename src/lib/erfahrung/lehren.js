@@ -38,8 +38,8 @@ export const LEHREN_QK = ["lehren"];
 /** Le domaine de la matrice qui garde la leçon (roles.js). */
 export const LEHREN_BEREICH = "erfahrung";
 
-/** Les trois écrans de préparation où une leçon réapparaît (§4). */
-export const LEHRE_BEREICHE = Object.freeze(["ln", "unterkunft", "material"]);
+/** Les écrans de préparation où une leçon réapparaît (§4) ; « plan » (24.12.2026, V5 §7.4.7) : le Wochenplan, sans action proposée. */
+export const LEHRE_BEREICHE = Object.freeze(["ln", "unterkunft", "material", "plan"]);
 
 /**
  *  LES CINQ DIMENSIONS DE LA PORTÉE — celles que la mission nomme, et elles

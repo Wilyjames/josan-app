@@ -275,11 +275,11 @@
     ],
     [
      149,
-     287,
-     "Suite pure : verfuegbarkeitOffen (3 semaines à venir chacune avec au moins un jour posé), fgOffen (Fahrgemeinschaften Bestätigt/Problem sans empfangen ni absage, nom vide exclu), neuInTeam, kopfDatum (KW ISO), alleszurSchichtZeilen (Kontakte, Hinweise, Arbeit & Sicherung, Dokumente, Material, Schicht-Chat), fgDerSchicht, heuteHauptSchicht, neuInTeamGemischt (schonDa filtre les messages futurs), fristHeuteZahl (null si une source n'est pas lue). Aucune écriture. Incohérence : fgDerSchicht l.213 ne protège pas le nom blanc comme fgOffen l.166 (rev-maheute 2) : un name \"  \" matche un fahrer/mitfahrer sans nom. · Nachgelesen 21.12 (Diff seit 62006825d6): fix:zeit_berlin_ma_1218 (6f4d11032c, AUS = rien) : wocheMoSo prend la semaine lundi–dimanche de Berlin (berlinLokalMittag) et range les Schichten par schichtTagBerlin. I157c (90378ec428, ma:sicht_nur_ich_1219, AUS = rien) : meineSchicht exige le nom ET meineId(case, fiche) ; ohneHomonymSchichten rend [] sans fiche et s'applique sans les deux clés d'avant ; fgDerSchicht reconnaît la Fahrgemeinschaft par le maId seul (clé et absagen sans le nom). R-MA1 (553798cb01) : wocheMoSo marque chaque jour ohneId quand une case à son nom ou le compte n'a pas de maId (WocheKarte dit « nicht gelesen », jamais « frei »). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     288,
+     "Suite pure : verfuegbarkeitOffen (3 semaines à venir chacune avec au moins un jour posé), fgOffen (Fahrgemeinschaften Bestätigt/Problem sans empfangen ni absage, nom vide exclu), neuInTeam, kopfDatum (KW ISO), alleszurSchichtZeilen (Kontakte, Hinweise, Arbeit & Sicherung, Dokumente, Material, Schicht-Chat), fgDerSchicht, heuteHauptSchicht, neuInTeamGemischt (schonDa filtre les messages futurs), fristHeuteZahl (null si une source n'est pas lue). Aucune écriture. Incohérence : fgDerSchicht l.213 ne protège pas le nom blanc comme fgOffen l.166 (rev-maheute 2) : un name \"  \" matche un fahrer/mitfahrer sans nom. · Nachgelesen 21.12 (Diff seit 62006825d6): fix:zeit_berlin_ma_1218 (6f4d11032c, AUS = rien) : wocheMoSo prend la semaine lundi–dimanche de Berlin (berlinLokalMittag) et range les Schichten par schichtTagBerlin. I157c (90378ec428, ma:sicht_nur_ich_1219, AUS = rien) : meineSchicht exige le nom ET meineId(case, fiche) ; ohneHomonymSchichten rend [] sans fiche et s'applique sans les deux clés d'avant ; fgDerSchicht reconnaît la Fahrgemeinschaft par le maId seul (clé et absagen sans le nom). R-MA1 (553798cb01) : wocheMoSo marque chaque jour ohneId quand une case à son nom ou le compte n'a pas de maId (WocheKarte dit « nicht gelesen », jamais « frei »). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : heuteSchichten et schichtPhase jugent le jour et l'heure de Berlin (berlinWand), plus ceux du téléphone."
     ]
    ],
-   "lignes": 287
+   "lignes": 288
   },
   "src/modules/maHeute/maKette.js": {
    "tranches": [
@@ -345,11 +345,11 @@
    "tranches": [
     [
      1,
-     48,
-     "Navigation MA de la palette (profil mitarbeiter) : sous 1024 px barre du bas .mx-tabbar, au-delà menu de gauche .mx-side avec LinienLogo et bouton profil (kopfMenuOeffnen sinon onProfil/setTab profil) ; boutons des 6 onglets → setTab (état de navigation, l.22 cité dans D1), pastilles injectées via PastilleKlasseKontext, état local ruhig (menu retiré après clic jusqu'à mouseleave/focus), attribut data-grossziel. Aucune écriture persistante."
+     50,
+     "Navigation MA de la palette (profil mitarbeiter) : sous 1024 px barre du bas .mx-tabbar, au-delà menu de gauche .mx-side avec LinienLogo et bouton profil (kopfMenuOeffnen sinon onProfil/setTab profil) ; boutons des 6 onglets → setTab (état de navigation, l.22 cité dans D1), pastilles injectées via PastilleKlasseKontext, état local ruhig (menu retiré après clic jusqu'à mouseleave/focus), attribut data-grossziel. Aucune écriture persistante. 24.12 (Z5) : hfTexteMa() au rendu : « 37:30 Std. », jamais « h » (hotfix:texte_1214) ; affichage seul."
     ]
    ],
-   "lignes": 48
+   "lignes": 50
   },
   "src/modules/maTabbar/MaTabIcon.jsx": {
    "tranches": [
@@ -660,7 +660,7 @@
  "manques": [],
  "bugs": [
   "src/modules/maTeamB1/TeamMaB1.jsx:139 — oeffneDirekt pose archiviert: !!(aktiv && aktiv.archiviert) : le fil privé hérite du drapeau d'archivage du fil précédemment ouvert, et non de sa propre Schicht/conversation ; un privé ouvert depuis le Plan (aktiv null) n'est jamais jugé archivé.",
-  "src/modules/maHeute/logic.js:221 — fgDerSchicht compare les noms sans exclure le nom blanc (fgOffen l.166 le fait, rev-maheute 2) : un name composé d'espaces matche un fahrer/mitfahrer sans nom, la carte Fahrgemeinschaft de la Schicht peut s'afficher pour une autre voiture.",
+  "src/modules/maHeute/logic.js:222 — fgDerSchicht compare les noms sans exclure le nom blanc (fgOffen l.166 le fait, rev-maheute 2) : un name composé d'espaces matche un fahrer/mitfahrer sans nom, la carte Fahrgemeinschaft de la Schicht peut s'afficher pour une autre voiture.",
   "src/modules/maDesign2/stunden/Stunden.jsx:300 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué.",
   "src/modules/maDesign2/stunden/Stunden.jsx:166 — l'effet qui lit state:antraege et state:buero dépend de vwMa.urlaubKonto : relectures inutiles à chaque changement du compte, et aucune relecture après un nouvel Antrag (seul meineN relit, pour MeineMeldungen).",
   "src/modules/maDesign2/stunden/Stunden.jsx:234 — commentaires VW-18 qui renvoient à l.226/l.225 alors que le code est en l.230/l.229 (références périmées).",

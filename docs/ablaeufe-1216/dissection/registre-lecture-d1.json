@@ -1797,7 +1797,7 @@
    ]
   },
   "src/lib/befehle.metier.js": {
-   "lignes": 375,
+   "lignes": 377,
    "tranches": [
     [
      1,
@@ -1806,8 +1806,8 @@
     ],
     [
      191,
-     375,
-     "Suite : unterkunftZuordnen (impact haus_doppelt = double loyer), nachtragEinreichen (bereich nachtrag ; genehmigt/abgelehnt exigent nachtrag_entscheiden ; motif obligatoire pour abgelehnt/storniert, transition jugée sur le statut du magasin relu via projekteRepository.nachtraege, Rechnungs-Nr. pour abgerechnet, Mengen genehmigt ≥0 ; écrit projekteRepository.nachtragStatus l.255), kostenZuordnen (kosten ; transporte datum/drole/kategorie aux gardes du repository ; statistikRepository.zuordnungSetzen l.311), entscheidungUmsetzen (entscheidung ; refuse de poser « Wirkung bestätigt/Ohne Wirkung » ; entscheidungRepository.statusSetzen l.344), fahrgemeinschaftAblehnen (motif obligatoire ; fahrgemeinschaftenRepository.ablehnen l.370) ; en fin de ligne 375 le Schalter durchfuehrung.befehl_ueberschreibungen. Incohérence : seules plan/material (et durchfuehrung sous Schalter) passent les surcharges de droits (overrides) à rechte.fehler ; fahrgemeinschaft, unterkunft, nachtrag, kosten, entscheidung les ignorent alors que l'écran peut les appliquer. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     377,
+     "Suite : unterkunftZuordnen (impact haus_doppelt = double loyer), nachtragEinreichen (bereich nachtrag ; genehmigt/abgelehnt exigent nachtrag_entscheiden ; motif obligatoire pour abgelehnt/storniert, transition jugée sur le statut du magasin relu via projekteRepository.nachtraege, Rechnungs-Nr. pour abgerechnet, Mengen genehmigt ≥0 ; écrit projekteRepository.nachtragStatus l.255), kostenZuordnen (kosten ; transporte datum/drole/kategorie aux gardes du repository ; statistikRepository.zuordnungSetzen l.311), entscheidungUmsetzen (entscheidung ; refuse de poser « Wirkung bestätigt/Ohne Wirkung » ; entscheidungRepository.statusSetzen l.344), fahrgemeinschaftAblehnen (motif obligatoire ; fahrgemeinschaftenRepository.ablehnen l.370) ; en fin de ligne 375 le Schalter durchfuehrung.befehl_ueberschreibungen. Incohérence : seules plan/material (et durchfuehrung sous Schalter) passent les surcharges de droits (overrides) à rechte.fehler ; fahrgemeinschaft, unterkunft, nachtrag, kosten, entscheidung les ignorent alors que l'écran peut les appliquer. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : un Leerstand (gemeinkosten) : l'aperçu dit que le Betrag bleibt in den Gemeinkosten."
     ]
    ]
   },
@@ -1846,6 +1846,16 @@
     ]
    ]
   },
+  "src/modules/abwesenheit/components/StundenTrotzAbwesenheit.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Une ligne par jour où une absence et une Schicht comptée existent toutes deux, ouverte depuis le Prüfassistent du Lohn ; l'écran se place dessus. Aucune décision, aucune écriture."
+    ]
+   ]
+  },
   "src/modules/abwesenheit/ersatzSchichten.js": {
    "lignes": 61,
    "tranches": [
@@ -1853,6 +1863,16 @@
      1,
      61,
      "Neuf, lu en entier le 23.12 : les Schichten d'une personne absente encore au plan, d'aujourd'hui à la fin de l'absence, triées ; pur. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/ketteAbwesend1224.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "abwesendeLesen (state:antraege et urlaubFreigaben ; lecture tombée = null) et wochenMitAbwesenden : pose abwesendGedeckt sur une copie de chaque semaine, règle de deckung.js, seulement les Anträge qui touchent la semaine. Lecture seule, rien n'est écrit."
     ]
    ]
   },
@@ -1887,12 +1907,12 @@
    ]
   },
   "src/modules/bestaetigung/absenz.js": {
-   "lignes": 136,
+   "lignes": 137,
    "tranches": [
     [
      1,
-     136,
-     "Logique pure A2 Abwesenheit/Zuweisung : abwesenheitsKonflikte (Schichten vertes en conflit avec une absence, maId de la case d'abord, mois clos exclus via grenze.geschlossen), textes du planungs_fall (abwesenheitFallText), interrupteur P48 abwesenheit:kollision_zukunft_abgelehnt (zukunftAbgelehntAn, AUS par défaut) et abwesenheitStatusFuer (abgelehnt seulement pour un jour strictement futur, jour de Berlin), motifs conf2 et deux fabricants de cloches : abwesenheitNotif (an dispo:einsatzleiter, typ abwesenheit_konflikt, wichtig) et abwesenheitMaNotif (an ma:<maId>, priorité wichtig sous N3 sinon normal). Aucune écriture ici : l'application vit dans rueckRepository.abwesenheitAbgleichen. Profil visé : einsatzleiter (notif) et mitarbeiter (notif MA). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     137,
+     "Logique pure A2 Abwesenheit/Zuweisung : abwesenheitsKonflikte (Schichten vertes en conflit avec une absence, maId de la case d'abord, mois clos exclus via grenze.geschlossen), textes du planungs_fall (abwesenheitFallText), interrupteur P48 abwesenheit:kollision_zukunft_abgelehnt (zukunftAbgelehntAn, AUS par défaut) et abwesenheitStatusFuer (abgelehnt seulement pour un jour strictement futur, jour de Berlin), motifs conf2 et deux fabricants de cloches : abwesenheitNotif (an dispo:einsatzleiter, typ abwesenheit_konflikt, wichtig) et abwesenheitMaNotif (an ma:<maId>, priorité wichtig sous N3 sinon normal). Aucune écriture ici : l'application vit dans rueckRepository.abwesenheitAbgleichen. Profil visé : einsatzleiter (notif) et mitarbeiter (notif MA). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : une Schicht où quelqu'un a répondu « Hat gearbeitet » ou « Ist krank gegangen » n'est plus un conflit (grenze.beantwortet) ; sans cette fonction, comme avant. Pur."
     ]
    ]
   },
@@ -4192,7 +4212,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/planSenden.js": {
-   "lignes": 1139,
+   "lignes": 1152,
    "tranches": [
     [
      1,
@@ -4221,8 +4241,8 @@
     ],
     [
      958,
-     1139,
-     "Fin de planAnAlleSenden : SIGNAL cloches en lot notificationsRepository.sendeAlle (l.951, défaut meldeAlle l.848) puis alteAviseZurueckziehen (M10-B1, avis_eine_pro_woche_1204), toast des cloches perdues, finally libère LAUFEND. abwesenheitsLeser (lit state:antraege, state:verwaltung ou urlaubFreigabenLesen), abgelehntLeser (bestaetigungRepository.list, state:conf2), kopieInWocheSchreiben — ÉCRITURE planungRepository.writeWeekZusammengefuehrt(kopie:true, ausServer kopieStempeln) l.1001 —, LAUFEND, msgsOhneGleicheWiederholung (anti-doublon state:msgs), UNVOLLSTAENDIG/versandUnvollstaendig, letzterVersand/versandWort (HF10, l.1030 sur une seule ligne très longue), waMaIdKey/waMaIdEintraege/waMaIdGesendet/waMaIdWoche (clés <tag>#<maId> {am,s}), sitzungsMaId (drole mitarbeiter), waMaIdEinzeln, imports en fin de fichier (akteurKarte, nachweisSperre1213). Profil planificateur ; aucune garde de droit locale. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     1152,
+     "Fin de planAnAlleSenden : SIGNAL cloches en lot notificationsRepository.sendeAlle (l.951, défaut meldeAlle l.848) puis alteAviseZurueckziehen (M10-B1, avis_eine_pro_woche_1204), toast des cloches perdues, finally libère LAUFEND. abwesenheitsLeser (lit state:antraege, state:verwaltung ou urlaubFreigabenLesen), abgelehntLeser (bestaetigungRepository.list, state:conf2), kopieInWocheSchreiben — ÉCRITURE planungRepository.writeWeekZusammengefuehrt(kopie:true, ausServer kopieStempeln) l.1001 —, LAUFEND, msgsOhneGleicheWiederholung (anti-doublon state:msgs), UNVOLLSTAENDIG/versandUnvollstaendig, letzterVersand/versandWort (HF10, l.1030 sur une seule ligne très longue), waMaIdKey/waMaIdEintraege/waMaIdGesendet/waMaIdWoche (clés <tag>#<maId> {am,s}), sitzungsMaId (drole mitarbeiter), waMaIdEinzeln, imports en fin de fichier (akteurKarte, nachweisSperre1213). Profil planificateur ; aucune garde de droit locale. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : jePerson : même nom et deux numéros avec Akte (ma:homonym_kein_namensrueckfall) = une App-Mitteilung et son plan par personne ; sinon une personne, comme avant ; la question compte les Mitteilungen."
     ]
    ]
   },
@@ -4912,12 +4932,12 @@
    ]
   },
   "src/modules/koordination/gfPeriode.js": {
-   "lignes": 39,
+   "lignes": 48,
    "tranches": [
     [
      1,
-     39,
-     "Interrupteur gf:cockpit_periode (gfCockpitPeriodeAn) et GF_COCKPIT_PERIODEN monat/quartal/jahr ; periodeSchritt(anker, periode, richtung) avance/recule d'un jour, d'une semaine, d'un mois, d'un quartal (3 mois, après setDate(1)) ou d'un an sur une copie de la date, rend aujourd'hui si illisible. Logique pure, aucune écriture, aucune garde de droit (le droit rentab est lu ailleurs)."
+     48,
+     "Interrupteur gf:cockpit_periode (gfCockpitPeriodeAn) et GF_COCKPIT_PERIODEN monat/quartal/jahr ; periodeSchritt(anker, periode, richtung) avance/recule d'un jour, d'une semaine, d'un mois, d'un quartal (3 mois, après setDate(1)) ou d'un an sur une copie de la date, rend aujourd'hui si illisible. Logique pure, aucune écriture, aucune garde de droit (le droit rentab est lu ailleurs). 24.12 (Z5) : periodeGrenzen (premier et dernier jour du mois, du trimestre ou de l'année, jour de Berlin) et gfPlanFehlt (une semaine de la période pas lue : Erlöse, Kosten et Gewinn non mesurés, au lieu de 0,00 €). Pur."
     ]
    ]
   },
@@ -5552,12 +5572,12 @@
    ]
   },
   "src/modules/ma-design/vorschau/heuteSeed.js": {
-   "lignes": 91,
+   "lignes": 92,
    "tranches": [
     [
      1,
-     91,
-     "Seed DEV (jamais en prod, importé seulement par HeuteVorschau.jsx) pour le banc d'écart : SEED_JETZT (vor/laeuft/nach/frei), une Schicht s5 BS-014, la semaine KW46, la table Z des lignes à faire (unterschreiben, PSA, Einweisung, Präsenz, LN, Unterweisung, FG, Tankbeleg, bestätigen, Verfügbarkeit), zuDok/zu (documents à signer), mappe, aushaenge, neuInTeam, josanHinweis, et heuteSeed(moment) qui rend les props de MaHeute, l'en-tête et les check-ins. Données fictives en mémoire, callbacks vides : aucune écriture, aucun profil réel, aucun signal."
+     92,
+     "Seed DEV (jamais en prod, importé seulement par HeuteVorschau.jsx) pour le banc d'écart : SEED_JETZT (vor/laeuft/nach/frei), une Schicht s5 BS-014, la semaine KW46, la table Z des lignes à faire (unterschreiben, PSA, Einweisung, Präsenz, LN, Unterweisung, FG, Tankbeleg, bestätigen, Verfügbarkeit), zuDok/zu (documents à signer), mappe, aushaenge, neuInTeam, josanHinweis, et heuteSeed(moment) qui rend les props de MaHeute, l'en-tête et les check-ins. Données fictives en mémoire, callbacks vides : aucune écriture, aucun profil réel, aucun signal. 24.12 (Z5) : les heures du jeu d'essai se lisent en heure de Berlin (alsBerlin, h125)."
     ]
    ]
   },
@@ -6897,7 +6917,7 @@
    ]
   },
   "src/modules/maHeute/logic.js": {
-   "lignes": 287,
+   "lignes": 288,
    "tranches": [
     [
      1,
@@ -6906,8 +6926,8 @@
     ],
     [
      149,
-     287,
-     "Suite pure : verfuegbarkeitOffen (3 semaines à venir chacune avec au moins un jour posé), fgOffen (Fahrgemeinschaften Bestätigt/Problem sans empfangen ni absage, nom vide exclu), neuInTeam, kopfDatum (KW ISO), alleszurSchichtZeilen (Kontakte, Hinweise, Arbeit & Sicherung, Dokumente, Material, Schicht-Chat), fgDerSchicht, heuteHauptSchicht, neuInTeamGemischt (schonDa filtre les messages futurs), fristHeuteZahl (null si une source n'est pas lue). Aucune écriture. Incohérence : fgDerSchicht l.213 ne protège pas le nom blanc comme fgOffen l.166 (rev-maheute 2) : un name \"  \" matche un fahrer/mitfahrer sans nom. · Nachgelesen 21.12 (Diff seit 62006825d6): fix:zeit_berlin_ma_1218 (6f4d11032c, AUS = rien) : wocheMoSo prend la semaine lundi–dimanche de Berlin (berlinLokalMittag) et range les Schichten par schichtTagBerlin. I157c (90378ec428, ma:sicht_nur_ich_1219, AUS = rien) : meineSchicht exige le nom ET meineId(case, fiche) ; ohneHomonymSchichten rend [] sans fiche et s'applique sans les deux clés d'avant ; fgDerSchicht reconnaît la Fahrgemeinschaft par le maId seul (clé et absagen sans le nom). R-MA1 (553798cb01) : wocheMoSo marque chaque jour ohneId quand une case à son nom ou le compte n'a pas de maId (WocheKarte dit « nicht gelesen », jamais « frei »). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     288,
+     "Suite pure : verfuegbarkeitOffen (3 semaines à venir chacune avec au moins un jour posé), fgOffen (Fahrgemeinschaften Bestätigt/Problem sans empfangen ni absage, nom vide exclu), neuInTeam, kopfDatum (KW ISO), alleszurSchichtZeilen (Kontakte, Hinweise, Arbeit & Sicherung, Dokumente, Material, Schicht-Chat), fgDerSchicht, heuteHauptSchicht, neuInTeamGemischt (schonDa filtre les messages futurs), fristHeuteZahl (null si une source n'est pas lue). Aucune écriture. Incohérence : fgDerSchicht l.213 ne protège pas le nom blanc comme fgOffen l.166 (rev-maheute 2) : un name \"  \" matche un fahrer/mitfahrer sans nom. · Nachgelesen 21.12 (Diff seit 62006825d6): fix:zeit_berlin_ma_1218 (6f4d11032c, AUS = rien) : wocheMoSo prend la semaine lundi–dimanche de Berlin (berlinLokalMittag) et range les Schichten par schichtTagBerlin. I157c (90378ec428, ma:sicht_nur_ich_1219, AUS = rien) : meineSchicht exige le nom ET meineId(case, fiche) ; ohneHomonymSchichten rend [] sans fiche et s'applique sans les deux clés d'avant ; fgDerSchicht reconnaît la Fahrgemeinschaft par le maId seul (clé et absagen sans le nom). R-MA1 (553798cb01) : wocheMoSo marque chaque jour ohneId quand une case à son nom ou le compte n'a pas de maId (WocheKarte dit « nicht gelesen », jamais « frei »). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : heuteSchichten et schichtPhase jugent le jour et l'heure de Berlin (berlinWand), plus ceux du téléphone."
     ]
    ]
   },
@@ -7057,12 +7077,12 @@
    ]
   },
   "src/modules/maTabbar/MaNav.jsx": {
-   "lignes": 48,
+   "lignes": 50,
    "tranches": [
     [
      1,
-     48,
-     "Navigation MA de la palette (profil mitarbeiter) : sous 1024 px barre du bas .mx-tabbar, au-delà menu de gauche .mx-side avec LinienLogo et bouton profil (kopfMenuOeffnen sinon onProfil/setTab profil) ; boutons des 6 onglets → setTab (état de navigation, l.22 cité dans D1), pastilles injectées via PastilleKlasseKontext, état local ruhig (menu retiré après clic jusqu'à mouseleave/focus), attribut data-grossziel. Aucune écriture persistante."
+     50,
+     "Navigation MA de la palette (profil mitarbeiter) : sous 1024 px barre du bas .mx-tabbar, au-delà menu de gauche .mx-side avec LinienLogo et bouton profil (kopfMenuOeffnen sinon onProfil/setTab profil) ; boutons des 6 onglets → setTab (état de navigation, l.22 cité dans D1), pastilles injectées via PastilleKlasseKontext, état local ruhig (menu retiré après clic jusqu'à mouseleave/focus), attribut data-grossziel. Aucune écriture persistante. 24.12 (Z5) : hfTexteMa() au rendu : « 37:30 Std. », jamais « h » (hotfix:texte_1214) ; affichage seul."
     ]
    ]
   },

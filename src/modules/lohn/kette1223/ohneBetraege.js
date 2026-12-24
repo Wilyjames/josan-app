@@ -18,11 +18,11 @@ export function ohneBetraege(D) {
     frei[k] = { ...nur(WER)(f), ...(z && freigabeVeraltet(f, z) ? { status: "veraltet" } : {}) };
   }
   const person = (m) => ({ ...nur(["id", "maId", "name", "vertrag", "aktiv", "austritt"])(m), ...(Array.isArray(m && m.vertragVerlauf) ? { vertragVerlauf: m.vertragVerlauf.map(nur(["bis", "vertrag"])) } : {}) });
-  const sd = D.sd || {}, S = (D.abschluss && Object.fromEntries(Object.entries(D.abschluss).map(([m, x]) => [m, nur(["monat", "status", "geschlossenAm", "geschlossenVon"])(x)]))) || null;
+  const sd = D.sd || {}, S = (D.abschluss && Object.fromEntries(Object.entries(D.abschluss).map(([m, x]) => [m, nur(["monat", "status", "geschlossenAm", "geschlossenVon", "wiedergeoeffnetAm"])(x)]))) || null;
   return {
     darf: true, jePerson: false, monat: D.monat, planFehlt: D.planFehlt, planFrueher: D.planFrueher, sperren: D.sperren, ungeprueft: D.ungeprueft,
     sd: { mitarbeiter: (sd.mitarbeiter || []).map(person), ...(sd.austritte ? { austritte: Object.fromEntries(Object.entries(sd.austritte).map(([k, m]) => [k, person(m)])) } : {}) },
-    res: rows ? { rows: rows.map((A) => ({ ...nur(["maId", "name", "ohneSatz"])(A), ...(A.auszahlung != null && +A.auszahlung <= 0 ? { nichts: true } : {}) })) } : null, ...(D.auszahlungen !== undefined ? { auszahlungen: alle(D.auszahlungen, ["monat", "person", "bezahltAm", "von", "zurueck"]) } : {}), freigaben: D.freigaben ? frei : null, abschluss: S,
+    res: rows ? { rows: rows.map((A) => ({ ...nur(["maId", "name", "ohneSatz"])(A), ...(A.auszahlung != null && +A.auszahlung <= 0 ? { nichts: true } : {}) })) } : null, ...(D.auszahlungen !== undefined ? { auszahlungen: alle(D.auszahlungen, ["monat", "person", "bezahltAm", "von", "ts", "zurueck"]) } : {}), freigaben: D.freigaben ? frei : null, abschluss: S,
     // « noch offen : ja » suffit à compter ; combien reste dedans
     zeilen: Array.isArray(D.zeilen) ? D.zeilen.map((z) => ({ ...nur(["maId", "name"])(z), vorschussOffen: +z.vorschussOffen > 0 })) : null,
     anomalien: alle(D.anomalien, ["maId", "name", "typ", "schwere", "ziel"]), blocker: D.blocker ? nur(["gesamt", "ohneSatz", "anomalienHoch", "namen"])(D.blocker) : null,

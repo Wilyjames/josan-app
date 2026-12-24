@@ -23,6 +23,7 @@
 //  `legacyProjektion` sur la MÊME statusMap. Aucun chiffre supposé.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { alsBerlin } from "../../../lib/dates.js";   // h125 : une heure de Schicht est une heure de Berlin, quelle que soit l'horloge de la machine (Z5, 24.12.)
 import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
 import {
   wKey, sKey, wochenStatus, wochenBilanz, legacyProjektion, offeneVon,
@@ -124,7 +125,7 @@ describe("R09 · A5 — les bords que la Bilanz et la relance doivent tenir", ()
     b.pers.push(row);
     const w = { tag: "03.08-09.08.26", monday: new Date(2026, 7, 3).toISOString(), blocks: [b] };
     const e = weekEinsaetze(w)[0];
-    expect(schichtEnde(e, w.monday).getTime()).toBe(new Date(2026, 7, 5, 6, 0).getTime());
+    expect(schichtEnde(e, w.monday).getTime()).toBe(alsBerlin(new Date(2026, 7, 5, 6, 0)).getTime());
   });
 
   it("SAIN · l'escalade tient ses bornes exactes (96 / 48 / 24 / 8) et le passé", () => {

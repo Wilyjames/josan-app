@@ -34,7 +34,7 @@ afterEach(() => schalterLeserSetzen(null));
 describe("GF-21 · les deux nombres de l'entscheid, nommés une seule fois", () => {
   it("la clé, le seuil et la fenêtre", () => {
     expect(BEFUND_WIEDERKEHR_SCHALTER).toBe("koordination:befund_wiederkehr");
-    expect(WIEDERKEHR_MAL).toBe(3);
+    expect(WIEDERKEHR_MAL).toBe(2);   // 24.12 : « qui revient » = la deuxième fois (hier 3)
     expect(WIEDERKEHR_TAGE).toBe(28);
     expect(befundWiederkehrAn()).toBe(false);   // carte vide = AUS
   });
@@ -48,14 +48,14 @@ describe("GF-21 · la règle, sans magasin", () => {
     expect(wiederkehrTage(null, { jetzt })).toEqual([]);
     expect(wiederkehrTage(["  ", ""], { jetzt })).toEqual([]);
   });
-  it("③ trois jours DISTINCTS, pas trois passages", () => {
+  it("③ deux jours DISTINCTS, pas deux passages", () => {
     expect(istWiederkehrend(["2026-11-10", "2026-11-10", "2026-11-10"], { jetzt })).toBe(false);
-    expect(istWiederkehrend(["2026-11-10", "2026-11-11", "2026-11-12"], { jetzt })).toBe(true);
-    expect(istWiederkehrend(["2026-09-01", "2026-11-11", "2026-11-12"], { jetzt })).toBe(false);
+    expect(istWiederkehrend(["2026-11-10", "2026-11-11"], { jetzt })).toBe(true);
+    expect(istWiederkehrend(["2026-09-01", "2026-11-12"], { jetzt })).toBe(false);
   });
   it("wiederkehrendeFakten ne garde que ceux qui ont franchi le seuil, le plus répété d'abord", () => {
     const v = [
-      { faktId: "a", tage: ["2026-11-10", "2026-11-11"] },
+      { faktId: "a", tage: ["2026-11-10"] },
       { faktId: "b", tage: ["2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13"] },
       { faktId: "c", tage: ["2026-11-10", "2026-11-11", "2026-11-12"] },
     ];
@@ -102,11 +102,11 @@ describe("GF-21 · la porte, avec le magasin", () => {
     expect((await koordinationRepository.uebersicht()).todos.filter((t) => t.refTabelle === WIEDERKEHR_REF_TABELLE)).toEqual([]);
   });
 
-  it("② EIN : rien aux deux premiers jours, une Aufgabe au troisième", async () => {
+  it("② EIN : rien le premier jour, une Aufgabe au deuxième", async () => {
     ein();
     expect((await koordinationRepository.faktenGesehen({ fakten: [FAKT], tag: "2026-11-12" })).neueAufgaben).toEqual([]);
-    expect((await koordinationRepository.faktenGesehen({ fakten: [FAKT], tag: "2026-11-13" })).neueAufgaben).toEqual([]);
-    const r = await koordinationRepository.faktenGesehen({ fakten: [FAKT], tag: "2026-11-14" });
+    expect((await koordinationRepository.faktenGesehen({ fakten: [FAKT], tag: "2026-11-12" })).neueAufgaben).toEqual([]);   // le même jour vu deux fois : toujours un jour
+    const r = await koordinationRepository.faktenGesehen({ fakten: [FAKT], tag: "2026-11-13" });
     expect(r.neueAufgaben.length).toBe(1);
     const t = r.neueAufgaben[0];
     expect(t.besitzerRolle).toBe("teamleiter");
@@ -121,7 +121,7 @@ describe("GF-21 · la porte, avec le magasin", () => {
 
   it("④ pas deux fois la même : tâche encore ouverte, puis compteur reparti à zéro", async () => {
     ein();
-    for (const tag of ["2026-11-12", "2026-11-13", "2026-11-14"]) await koordinationRepository.faktenGesehen({ fakten: [FAKT], tag });
+    for (const tag of ["2026-11-13", "2026-11-14"]) await koordinationRepository.faktenGesehen({ fakten: [FAKT], tag });
     // le lendemain, la tâche est encore ouverte : rien ne s'empile
     const r = await koordinationRepository.faktenGesehen({ fakten: [FAKT], tag: "2026-11-15" });
     expect(r.neueAufgaben).toEqual([]);

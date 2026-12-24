@@ -23,9 +23,8 @@
 //    · « un document envoyé n'est pas `akzeptiert` » — et donc `planX` ne
 //      fabrique plus d'`akzeptiert` : la croix du plan dit « le bureau a vu
 //      passer quelque chose », elle ne dit pas « le client a signé » ;
-//    · « une photo reçue non lue n'est pas `geprueft` » — la garde
-//      `entscheidungGesperrt` de management.js reste l'autorité, ce fichier
-//      la cite, il ne la réécrit pas.
+//    · « une photo reçue n'est pas `geprueft` » : quelqu'un décide. Ouvrir le
+//      fichier avant n'est plus exigé (24.12.2026, ordre du Chef).
 //
 //  CLAUSE 237 (29.09) — UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR TOUT SON
 //  LEISTUNGSZEITRAUM. Le dossier ne suit donc NI le jour NI la semaine ISO :
@@ -657,14 +656,9 @@ export function warteschlangeBilanz(liste = []) {
  *    grund    — la phrase que le bouton désactivé porte en `title` (un refus
  *               dit pourquoi) ;
  *    ziel     — l'adresse du dossier, pour le lien « im Dossier öffnen ».
- *  Le paramètre `gelesen` n'est pas oublié : même en lecture seule, la
- *  raison affichée nomme le verrou qui s'appliquerait
- *  (`entscheidungGesperrt`), pour que l'utilisateur comprenne où décider.
  */
-export function klassischNurLesen({ weekTag, bi, d, ungelesen = 0 } = {}) {
-  const grund = ungelesen > 0
-    ? "Klassisch ist nur noch Lesesicht. Entschieden wird im LN-Dossier — und dort erst, wenn alle Dateien geöffnet sind."
-    : "Klassisch ist nur noch Lesesicht. Entschieden wird im LN-Dossier.";
+export function klassischNurLesen({ weekTag, bi, d } = {}) {
+  const grund = "Klassisch ist nur noch Lesesicht. Entschieden wird im LN-Dossier.";
   return {
     nurLesen: true, grund,
     ziel: { view: "ln", unteransicht: "dossier", weekTag: txt(weekTag),

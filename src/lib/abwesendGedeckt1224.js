@@ -16,3 +16,6 @@ export function mitAbwesendGedeckt(liste, week) {
 
 /** « Bestätigt » : prévu, confirmé, et la personne n'est pas absente. `da` : elle a travaillé malgré tout (preuve à SON nom) — la preuve l'emporte. */
 export const schichtBestaetigt = (e, geplant, da = !!e && e.durchgefuehrt === true) => !!geplant && !e.unbestaetigt && !(e.abwesendGedeckt === true && !da);
+
+/** La réponse d'une personne (`stand` : lib/woche.js#bestaetigungsStand), vue par la chaîne : absente et sans preuve de travail = pas de oui. */
+export const standOhneAbwesende = (e, stand) => (e && e.abwesendGedeckt === true && e.durchgefuehrt !== true ? false : stand(e));

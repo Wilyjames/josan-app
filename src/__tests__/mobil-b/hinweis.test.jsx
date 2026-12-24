@@ -75,7 +75,7 @@ describe("les informations utiles au travail portent <Hinweis>", () => {
   const FAELLE = [
     ["src/modules/statistik/components/WirtschaftCockpit.jsx", 'title={r.status.gruende.join(" · ")}', "wchip (la marge et ses motifs)"],
     ["src/modules/bestaetigung/components/UnbestaetigtBoard.jsx", '<Hinweis className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>', "ub-stufe"],
-    ["src/modules/verwaltung/components/VerwaltungBereich.jsx", '<Hinweis text={anspr.ausVertrag ? tt(anspruchHinweis(m)) : tt("abweichend vom Standard gespeichert")}>{anspr.wert}</Hinweis>', "td[urlaub-anspruch]"],
+    ["src/modules/verwaltung/components/VerwaltungBereich.jsx", '<Hinweis text={anspr.ausVertrag ? tt(anspruchHinweis(m, k.jahr)) : tt("abweichend vom Standard gespeichert")}>{anspr.wert}</Hinweis>', "td[urlaub-anspruch]"],
     ["src/modules/material/components/MaterialVerfolgung.jsx", '<Hinweis className="kf-chip rot" title={tt(ueberfaelligGrundLabel(o.grund))}>', "kf-chip rot (überfällig)"],
     ["src/modules/material/components/MaterialVerfolgung.jsx", '<Hinweis key={t.name} className="kf-chip orange" title={tt("Ohne Telefon oder E-Mail', "kf-chip orange (ohne Kontakt)"],
     ["src/modules/fuhrpark/components/FuhrparkBereich.jsx", '<Hinweis className={"kf-chip " + tuev.farbe} title={tt(fz02An()', "kf-chip (TÜV-Ampel)"],

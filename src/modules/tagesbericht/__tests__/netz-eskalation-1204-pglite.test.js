@@ -221,11 +221,11 @@ describe("② AN : seules les étapes à chaîne changent ; paie et argent : rap
     const autres = (z) => z.ak.filter((x) => { const a = JSON.parse(x); return a.erstellt_am === "P0" && a.aktion !== "erinnern"; });
     expect(autres(an.z)).toEqual(autres(aus.z));
   }, 1_800_000);
-  it("passage en tranches (netz:perf_1202, budget 50 ms) : la clé lue au DÉBUT du passage vaut pour toutes ses tranches ; même résultat qu'en un passage", async () => {
+  it("passage en tranches (netz:perf_1202, budget 300 ms) : la clé lue au DÉBUT du passage vaut pour toutes ses tranches ; même résultat qu'en un passage", async () => {
     const einmal = await imTx(async () => { await tabelle(); await schalter({ [CLE]: "an" }); return passage(); });
     const tranchen = await imTx(async () => {
       await tabelle(); await schalter({ [CLE]: "an", "netz:perf_1202": "an" });
-      await q("select set_config('netz.perf_budget_ms', '50', true)");
+      await q("select set_config('netz.perf_budget_ms', '300', true)");   // 24.12. : 50 ms ne laissait qu'une étape par tranche (3064 tranches, 10 min) ; même contrôle, moins de tranches
       let r; let n = 0;
       do { r = (await eins("select public.netz_motor_ticken() r")).r; n += 1; if (n === 2) await ohne(CLE); } while (r.lauf === "teil" && n < 5000);   // la clé éteinte PENDANT le passage : sans effet sur lui
       return { n, z: await zustand(), r };

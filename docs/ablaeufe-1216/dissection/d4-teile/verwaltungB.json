@@ -1054,7 +1054,7 @@
    "titre_de": "Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen",
    "appels": [
     "src/modules/stammdaten/StammdatenSchirm.jsx:1173",
-    "src/modules/verwaltung/urlaubSaisieFest.js:51"
+    "src/modules/verwaltung/urlaubSaisieFest.js:57"
    ],
    "ecrit": [
     {
@@ -1923,7 +1923,7 @@
    "titre_de": "Urlaubskonto korrigieren (Anspruch, Genommen, Übertrag)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1896",
-    "src/modules/verwaltung/urlaubSaisieFest.js:51",
+    "src/modules/verwaltung/urlaubSaisieFest.js:57",
     "src/modules/verwaltung/repository.js:2000",
     "src/modules/verwaltung/repository.js:2119",
     "src/modules/verwaltung/repository.js:3529"

@@ -19,6 +19,7 @@ src/modules/abwesenheit/components/MaAntragAktionen.jsx
 src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx
 src/modules/abwesenheit/components/MaAuNachreichen.jsx
 src/modules/abwesenheit/components/MaUrlaubAenderung.jsx
+src/modules/abwesenheit/components/StundenTrotzAbwesenheit.jsx
 src/modules/abwesenheit/components/UrlaubAenderungen.jsx
 src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx
 src/modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx
@@ -26,6 +27,7 @@ src/modules/abwesenheit/deckung.js
 src/modules/abwesenheit/ersatzSchichten.js
 src/modules/abwesenheit/gespraechTermin.js
 src/modules/abwesenheit/gespraechTerminFrage.js
+src/modules/abwesenheit/ketteAbwesend1224.js
 src/modules/abwesenheit/krankDfSchalter.js
 src/modules/abwesenheit/krankDfTexte.js
 src/modules/abwesenheit/krankIst.js
