@@ -245,6 +245,14 @@ export const ROLLEN16_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  // 24.12 : au bureau aussi, une page s'ouvre en haut (lib/reiterOben.js) ; sans clé, un défaut mesuré.
+  Object.freeze(["useSeiteOben(view);", ""]),
+  Object.freeze(['ersatz={allow.includes("antr")&&allow.includes("plan")?ersatzLage({antraege:(props.antraege||[]).filter(seesAntrag),einsaetze:()=>gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d)),wochen:data&&data.weeks}):null} ', ""]),
+  Object.freeze(["<EinBlock view={view} menue={zaehler(view).zahl} josan=", "<EinBlock view={view} josan="]),
+  Object.freeze(["import { useSeiteOben } from \"../lib/reiterOben.js\"; ", ""]),
+  // 24.12 : une Krankmeldung pour aujourd'hui passe en premier, et la Lage la dit (antraege:krank_zuerst_1224, AUS : l'ordre et la phrase d'hier).
+  Object.freeze(['const list=krankZuerst(antraege.filter(a=>a.status===st&&sees(a)),{einsaetze:gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d)),wochen:data&&data.weeks});', 'const list=antraege.filter(a=>a.status===st&&sees(a));']),
+  Object.freeze(['import { krankZuerst, ersatzLage } from "../modules/abwesenheit/ersatzSchichten.js";', '']),
   // 24.12 : les avertissements de la Planungsqualität comptent dans le bloc unique (seite:ein_block_1224)
   Object.freeze([' punkte={zeilen}', ""]),
   // A1 (23.12) : « 435:00 h geplant » et « 397:30 h geplant » pour la même semaine — un seul compte, ce qui tombe à part
