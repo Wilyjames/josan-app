@@ -1,9 +1,9 @@
 // K7 (23.12.2026) : die Rechte-Tabelle der Seite im Worker des Planspiels (Schlüssel zwilling:rechte_geliehen_1223). Echtes motor.js und lib/rechte.js ; falsch sind Client und antrieb.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-const W = vi.hoisted(() => ({ gelesen: [], recht: 'a.neu' }))
+const W = vi.hoisted(() => ({ gelesen: [], recht: 'a.neu', koepfe: [] }))
 vi.mock('../../../../supabase.js', () => {
   const von = (t) => { const q = new Proxy({}, { get: (_x, k) => (k === 'then' ? (ok) => { W.gelesen.push(t); ok({ data: t === 'role_permissions' ? [{ rolle: 'verwaltung', permission: W.recht }] : t === 'rechte_katalog' ? [{ recht: W.recht }] : [], error: null }) } : () => q) }); return q }
-  return { supabase: { from: von, rest: { url: 'http://banc/rest/v1', fetch: async () => new Response('[]') } } }
+  return { supabase: { from: von, rest: { url: 'http://banc/rest/v1', fetch: async (_u, i) => { W.koepfe.push(new Headers((i || {}).headers)); return new Response('[]') } } } }
 })
 vi.mock('../../host/antrieb.js', () => ({ antriebNeu: () => ({ tabellen: async () => [], wecken: async () => {} }) }))
 import { motorStarten, ohneRechte } from '../arbeiter/motor.js'
@@ -36,4 +36,14 @@ describe('sonst wie bisher', () => {
     await start(l); expect(rechtePfade()).toHaveLength(3)
   })
   it('unvollständig : er liest selbst', async () => { await start({ zeilen: [], katalog: null, vomServer: true }); expect(W.gelesen).toContain('role_permissions'); expect(rechtePfade()).toHaveLength(3) })
+})
+
+describe('das Büro liest mit « alles lesen » vorab wie die Geschäftsführung (K7, 24.12.2026)', () => {
+  const karte = { 'planspiel:alles_lesen_1223': 'an', 'planspiel:rechte_1223': 'an' }, lesen = { zeilen: [...T.zeilen, { rolle: 'einsatzleiter', permission: 'planspiel.lesen' }], katalog: [...T.katalog, 'planspiel.lesen'] }
+  it('jede Vorab-Frage trägt den Ausweis des Planspiels, sonst sagt der Server ab oder gibt zu wenig Zeilen', async () => {
+    let schicken = null; W.koepfe.length = 0; VORRAT.dieser = { vorholen: async (o) => { schicken = o.schicken } }
+    await motorStarten({ profil: 'einsatzleiter', karte, akteur: { drole: 'einsatzleiter' }, geliehen: null, rechte: rechteFuerMotor(lesen), fragen: async () => false, senden() {} })
+    expect(schicken).toBeTypeOf('function'); await schicken('/rest/v1/plan_wochen?select=*', { method: 'GET', headers: { accept: 'application/json' } })
+    expect(W.koepfe).toHaveLength(1); expect(W.koepfe[0].get('x-client-info')).toBe('josan-planspiel'); expect(W.koepfe[0].get('accept')).toBe('application/json')
+  })
 })
