@@ -1,0 +1,22 @@
+Sonde en base de TEST, 24.12.2026, 09:13 (COORD2), lecture seule.
+DATEIEN (erreur voulue, tout est annulé)
+version 1
+Bild-Datei	gibt es 25	ohne objekt 0	andere groesse 0	andere empreinte 0
+Chat	gibt es 0	ohne objekt 0	andere groesse 0	andere empreinte 0
+Foto	gibt es 2	ohne objekt 0	andere groesse 0	andere empreinte 0
+Krankmeldung	gibt es 5	ohne objekt 0	andere groesse 0	andere empreinte 0
+LN	gibt es 5	ohne objekt 0	andere groesse 0	andere empreinte 0
+Lohn	gibt es 0	ohne objekt 0	andere groesse 0	andere empreinte 0
+Material	gibt es 0	ohne objekt 0	andere groesse 0	andere empreinte 0
+Personalakte	gibt es 1	ohne objekt 0	andere groesse 0	andere empreinte 0
+Tankbeleg	gibt es 0	ohne objekt 0	andere groesse 0	andere empreinte 0
+chefin	Bild-Datei 25/25	Foto 2/2	Krankmeldung 5/5	LN 5/5	Personalakte 1/1
+einsatzleiter	Bild-Datei 25/25	Foto 2/2	Krankmeldung 5/5	LN 5/5	Personalakte 0/1
+fuhrpark	Bild-Datei 25/25	Foto 2/2	Krankmeldung 1/5	LN 5/5	Personalakte 0/1
+lnb	Bild-Datei 25/25	Foto 2/2	Krankmeldung 1/5	LN 5/5	Personalakte 0/1
+lohn	Bild-Datei 25/25	Foto 2/2	Krankmeldung 5/5	LN 5/5	Personalakte 1/1
+master	Bild-Datei 25/25	Foto 2/2	Krankmeldung 5/5	LN 5/5	Personalakte 1/1
+material	Bild-Datei 25/25	Foto 2/2	Krankmeldung 1/5	LN 5/5	Personalakte 0/1
+mitarbeiter	Bild-Datei 0/25	Foto 2/2	Krankmeldung 0/5	LN 0/5	Personalakte 0/1
+teamleiter	Bild-Datei 25/25	Foto 2/2	Krankmeldung 5/5	LN 5/5	Personalakte 0/1
+verwaltung	Bild-Datei 25/25	Foto 2/2	Krankmeldung 5/5	LN 5/5	Personalakte 1/1
