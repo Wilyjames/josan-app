@@ -2,7 +2,8 @@
 import { afterEach, expect, it } from "vitest";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
-import { KRANK_HEUTE_SCHALTER, krankAm, krankHeld, mitEigenerKrankmeldung } from "../krankHeute1223.jsx";
+import { heuteSchichten } from "../../maHeute/logic.js";
+import { KRANK_HEUTE_SCHALTER, krankAm, krankHeld, krankTeile, mitEigenerKrankmeldung } from "../krankHeute1223.jsx";
 import { C2Krank } from "../../ma-einreichen/MaC2Einreichen.jsx";
 import { heuteIso } from "../../../lib/dates.js";
 
@@ -26,4 +27,14 @@ it("AN : en attente, puis confirmée ; hors de la période ou retirée, rien", (
   expect(t({ status: "storniert" })).toBeNull(); expect(t({}, new Date("2026-12-26T05:20:00+01:00"))).toBeNull();
   expect(krankAm([K, { ...K, id: "z", status: "genehmigt" }], "p1", "Probe Eins", Z).bestaetigt).toBe(true);
   expect(r(<C2Krank />)).toContain(heuteIso());
+});
+it("AN, K3 (MA-RECETTE) : la nuit commencée la veille garde l'en-tête jusqu'à sa fin ; la Schicht vient de heuteSchichten", () => {
+  an(); const zelle = (d, x) => Array.from({ length: 7 }, (_, i) => (i === d ? x : {}));
+  const data = { weeks: [{ tag: "21.12-27.12.26", monday: new Date(2026, 11, 21).toISOString(), blocks: [{ titles: ["", "", "BS Nacht", "", "", "", ""], days: zelle(2, { uhrzeit: "22:00-06:00", kunde: "Kunde Erfunden" }),
+    pers: [{ perDay: zelle(2, { gemeldet: "Probe Eins", funktion: "150 SA" }) }] }] }], stammdaten: { mitarbeiter: [{ id: "p1", name: "Probe Eins" }] } };
+  const um = (h, m, l = [K]) => { const z = new Date(2026, 11, 24, h, m), s = heuteSchichten(data, "Probe Eins", "p1", z)[0] || null; return { s, ...krankTeile(l, "p1", "Probe Eins", z, s) }; };
+  const nachts = um(4, 7); expect(nachts.s.vortag).toBe(true); expect(nachts.kopf).toBeNull(); expect(r(nachts.darunter)).toMatch(/Krank gemeldet.*nach deiner laufenden Schicht.*bestätigt noch/);
+  expect(r(um(4, 7, [{ ...K, status: "genehmigt" }]).darunter)).not.toContain("Du musst heute nicht zur Schicht");
+  const danach = um(6, 1); expect(danach.s).toBeNull(); expect(danach.darunter).toBeNull(); expect(r(danach.kopf)).toContain("Krank gemeldet");
+  expect(um(4, 7, [])).toMatchObject({ kopf: null, darunter: null }); schalterLeserSetzen(null); expect(um(4, 7)).toMatchObject({ kopf: null, darunter: null });
 });

@@ -145,7 +145,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
             <div className="mx-fld"><span>{tt("Behinderungen")} <small>{tt("gehen als Meldung an die Einsatzleitung")}</small></span>
               {f.behinderungen.map((b, i) => (
                 <div key={b.id} style={{ display: "grid", gap: "var(--sp-2)" }}>
-                  <JosanWahl aria-label={tt("Art der Behinderung")} value={b.art} onChange={(e) => beh.set(i, { art: e.target.value })}>
+                  <JosanWahl className="mx-inp2" aria-label={tt("Art der Behinderung")} value={b.art} onChange={(e) => beh.set(i, { art: e.target.value })}>
                     {BEHINDERUNG_ARTEN.map((a) => <option key={a.k} value={a.k}>{tt(a.t)}</option>)}
                   </JosanWahl>
                   <input type="text" aria-label={tt("Beschreibung")} value={b.text} onChange={(e) => beh.set(i, { text: e.target.value })} />
@@ -169,9 +169,9 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
 
             <div className="mx-fld"><span>{tt("Personal")} <small>{tt("aus dem Plan, änderbar")}</small></span>
               {f.personal.map((p, i) => (
-                <div key={i} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,.6fr) auto", gap: "var(--sp-2)", alignItems: "center" }}>
-                  <input type="text" aria-label={tt("Name")} value={p.name} onChange={(e) => ps.set(i, { name: e.target.value })} />
-                  <input type="text" aria-label={tt("Funktion")} value={p.funktion || ""} onChange={(e) => ps.set(i, { funktion: e.target.value })} />
+                <div key={i} style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center" }}>
+                  <input type="text" style={{ flex: "1 1 14rem", minWidth: 0 }} aria-label={tt("Name")} value={p.name} onChange={(e) => ps.set(i, { name: e.target.value })} />
+                  <input type="text" style={{ flex: "1 1 6rem", minWidth: 0 }} aria-label={tt("Funktion")} value={p.funktion || ""} onChange={(e) => ps.set(i, { funktion: e.target.value })} />
                   <button type="button" className="mx-btn line sm" style={ZIEL} aria-label={tt("Entfernen")} onClick={() => ps.weg(i)}>✕</button>
                 </div>))}
               <button type="button" className="mx-btn line sm" style={ZIEL} onClick={ps.add}>＋ {tt("Person")}</button></div>
