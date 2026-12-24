@@ -16,7 +16,7 @@ import { planVorschlaege } from "../../modules/fahrgemeinschaft/logic.js";
 
 const NFC = "Höchst Nord";                       // so steht es im Carnet (Windows-Tastatur)
 const NFD = "Höchst nord ";                // so kommt es aus dem Plan (Excel/macOS)
-const sd0 = () => ({ firma: "Josan", baustellenAdr: { [NFC]: "Alt 1, 65929 Frankfurt am Main", "Gleis Süd": "Südweg 3, 65929 Frankfurt am Main" } });
+const sd0 = () => ({ firma: "Wily", baustellenAdr: { [NFC]: "Alt 1, 65929 Frankfurt am Main", "Gleis Süd": "Südweg 3, 65929 Frankfurt am Main" } });
 
 const MONTAG = new Date("2026-08-10T00:00:00.000Z").toISOString();
 const tagFelder = { kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "" };
@@ -53,7 +53,7 @@ describe("K1 · Baustellen-Adresse — eine Quelle, alle Leser", () => {
     const sd = mitBaustellenAdresse(sd0(), NFD, "Neue Str. 7, 65929 Frankfurt am Main");
     expect(Object.keys(sd.baustellenAdr).sort()).toEqual(["Gleis Süd", NFC].sort());
     expect(adressSchluessel(sd, "  höchst NORD")).toBe(NFC);
-    expect(sd.firma).toBe("Josan");   // der Rest der Stammdaten bleibt
+    expect(sd.firma).toBe("Wily");   // der Rest der Stammdaten bleibt
   });
 
   it("④ alte Adressen (nur Text) bleiben lesbar und werden nicht umgeschrieben", () => {

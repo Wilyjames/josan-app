@@ -151,7 +151,7 @@ describe("les fonctions pures", () => {
 describe("le câblage", () => {
   const lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
   it("npm run build finit par l'étape .br", () => {
-    expect(JSON.parse(lies("package.json")).scripts.build).toBe("vite build && node scripts/ocr-assets.mjs && node scripts/stimme-assets.mjs && node scripts/sw-version.mjs && node scripts/pose/brotli-vorab-1221.mjs");
+    expect(JSON.parse(lies("package.json")).scripts.build).toBe("vite build && node scripts/ocr-assets.mjs && node scripts/sw-version.mjs && node scripts/pose/brotli-vorab-1221.mjs");
   });
   it.each(["wrangler.jsonc", "wrangler.staging.jsonc"])("%s : ASSETS_BROTLI_1221 « an » depuis le 24.12.2026 (une fois)", (f) => {
     const t = lies(f);

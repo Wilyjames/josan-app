@@ -30,14 +30,14 @@ simulieren:Simuliere vergleichen:Vergleiche prüfen:Prüfe vorschlagen:Schlag+vo
 /** « … einzuplanen », « … zu planen » : après « Wärst du so nett, … ». */
 const MIT_ZU = Object.freeze(Object.fromEntries(Object.entries(DE).map(([inf, v]) => [v.zu ? `${v.zu}zu${inf.slice(v.zu.length)}` : `zu ${inf}`, v])));
 
-const HALLO = "(?:(?:hallo|hey|hi|josan|bitte|sag mal|und|also)[ ,!]+)*";
-const DU = "(?:(?:kannst|könntest|koenntest|würdest|wuerdest|magst|möchtest|willst) du|(?:können|könnten|würden) sie|kannste|(?:kann|könnte) josan)";
+const HALLO = "(?:(?:hallo|hey|hi|josan|w[iy]l+(?:[iy]e?|ey)|bitte|sag mal|und|also)[ ,!]+)*";
+const DU = "(?:(?:kannst|könntest|koenntest|würdest|wuerdest|magst|möchtest|willst) du|(?:können|könnten|würden) sie|kannste|(?:kann|könnte) (?:josan|w[iy]l+(?:[iy]e?|ey)))";
 const FUELL = "(?:(?:bitte|mal|kurz|doch|vielleicht|eben|gleich|auch|noch|schnell|so nett sein und|so gut sein und)[ ,]+)*";
 const FRAGE = new RegExp(`^${HALLO}${DU}\\s+${FUELL}(.+)$`, "iu");
 const NETT = new RegExp(`^${HALLO}(?:wärst du so (?:nett|lieb|gut)|wäre es möglich|(?:könnte|darf) ich dich bitten),?\\s+${FUELL}(.+)$`, "iu");
 /** « Ich möchte Urlaub beantragen » ; « Ich muss … » n'est pas demandé à Josan. */
 const ICH = new RegExp(`^${HALLO}ich (?:möchte|moechte|will|würde gerne?|wuerde gerne?|hätte gerne?)\\s+${FUELL}(?!dass\\b|wissen\\b)(.+)$`, "iu");
-const BITTE = /^(?:(?:hallo|hey|hi|josan)[ ,!]+)*bitte[ ,]+(.+)$/iu;
+const BITTE = /^(?:(?:hallo|hey|hi|josan|w[iy]l+(?:[iy]e?|ey))[ ,!]+)*bitte[ ,]+(.+)$/iu;
 /** À qui l'ordre rend service, pas à qui il s'adresse : « Kannst du mir … suchen? ». */
 const FUER_MICH = /^(?:mir|uns|für mich|für uns)\s+(?:(?:bitte|mal|kurz)\s+)*/iu;
 const AN_MICH = new Set(["sagen", "geben", "schicken", "senden", "schreiben", "vorlesen"]);

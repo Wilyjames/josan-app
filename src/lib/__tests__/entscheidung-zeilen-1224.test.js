@@ -46,7 +46,7 @@ describe("plus de cinq cas pareils", () => {
 });
 
 describe("le même nombre partout", () => {
-  it("Kompass, bouton de Josan et Radar : les mêmes lignes et les mêmes cas, ceux de la pastille du menu ; pas lu : null", () => {
+  it("Kompass, bouton de Wily et Radar : les mêmes lignes et les mêmes cas, ceux de la pastille du menu ; pas lu : null", () => {
     for (const p of ["chefin", "lohn"]) {
       const n = kompassZahl(kompassFuerProfil(p, welt, { jetzt: "2026-12-24T08:00:00Z", aufschuebe: [] }));
       expect(n).toBe(3); expect(josanZahl(p, welt, { jetzt: "2026-12-24T08:00:00Z" })).toMatchObject({ zahl: 14, zeilen: n });

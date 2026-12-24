@@ -18,7 +18,7 @@
 // ============================================================
 // ① vit dans einreichenZiel.js (fichier PUR, sans appel serveur, importé aussi par l'écran
 // T2-a — MJ-D1, décision B) : UNE seule table, ré-exportée ici sans changer une valeur.
-import { kommWelt } from "../../lib/demo/kommWelt.js"; import { rpcFehler } from "../../lib/netzAusfall.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js"; import { rpcFehler } from "../../lib/netzAusfall.js"; import { eingangMeldenOderWarten, eingangPorteSetzen } from "./eingangWarten.js";
 export { TEAM_DISPOSITION, EINREICHEN_ZIEL, einreichenAbteilung, einreichenAbteilungLabel } from "./einreichenZiel.js";
 
 // T2-f — le libellé d'un Eingang. « abwesend » : ce que le serveur rend à un profil Dispo
@@ -50,12 +50,13 @@ const still = async (name, args) => {
 
 // MA-2 (23.12.2026) : « Tag nachmelden » und « Reklamieren » haben kein Ziel in team_einreichen_ziel — der Server antwortete jedes Mal
 // 400 « Unbekannte Art », obwohl die Meldung gespeichert war (sie steht unter Stunden › Meine Meldungen, die Glocke geht wie bisher).
+eingangPorteSetzen((id, art, ref) => rpc("team_eingang_melden", { p_id: id, p_art: art, p_ref: ref }));
 const OHNE_EINGANG = new Set(["nachmeldung", "reklamation"]);
 export const teamServer = {
   /** T2-b : { konv, bauleitung: [{ name, drole }] } d'un fil b_<woche>_b<block>, ou null. */
   fadenRunde: (konvId) => still("team_faden_runde", { p_konv: konvId }),
   /** T2-f (MA) : { id, neu, abteilung, bestaetigt_am } — l'Empfangsbestätigung. Lève sur refus. */
-  eingangMelden: (id, art, ref = null) => OHNE_EINGANG.has(art) ? Promise.resolve(null) : rpc("team_eingang_melden", { p_id: id, p_art: art, p_ref: ref }),
+  eingangMelden: (id, art, ref = null) => OHNE_EINGANG.has(art) ? Promise.resolve(null) : eingangMeldenOderWarten(id, art, ref),   // MA-3 24.12 : sans réseau, l'avis attend et part seul
   /** T2-f : Dispo = tous les Eingänge ; MA = les siens (« Gesendet ») ; sinon null. */
   eingaengeLesen: (seit = null) => { const kw = kommWelt(); return kw ? Promise.resolve(kw.eingaenge) : still("team_eingaenge_lesen", { p_seit: seit }); },   // 08.11 KOMM-DESIGN-3 (DEV)
   /** T2-i : { nachrichten, zaehler: { dispo, baustelle } }, ou null (pas membre). */

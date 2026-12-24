@@ -28,7 +28,7 @@ const oeffnen = (view, text) => ({ porte: "gehZu", args: { ziel: view, view }, t
 const NEUER = /\b(?:dem|den|der)\s+(?:neuen|neue)\b/iu;
 
 /** « dem Neuen » : personne ne s'appelle ainsi, et Josan ne devine pas qui c'est. */
-export const werIstNeu = (satz) => (NEUER.test(satz) ? "Josan weiß nicht, wen du mit „dem Neuen“ meinst. Sag bitte den Namen." : null);
+export const werIstNeu = (satz) => (NEUER.test(satz) ? "Wily weiß nicht, wen du mit „dem Neuen“ meinst. Sag bitte den Namen." : null);
 /** « Gib Max den Kleinwagen 8 », « Gib ihm den Schlüssel » : une remise de véhicule, jamais une nouvelle. */
 export const FAHRZEUG_GEBEN = ab(`(?:weise|gib|teile)\\b.*(?:(?:^|[^\\p{L}])${WAGEN}(?![\\p{L}])|schlüssel)`);
 export const fahrzeugGeben = (s, welt, kontext) => EINFACH(s) && !KEINE_GABE.test(s) && (!/schlüssel/iu.test(s) || (sieht(kontext, "fzzuord") && !/wohnung|zimmer|unterkunft|haus|lager/iu.test(s)));
@@ -37,7 +37,7 @@ export const fahrzeugGeben = (s, welt, kontext) => EINFACH(s) && !KEINE_GABE.tes
 function werIm(o) { const neu = werIstNeu(o.satz); const { personen, mehrdeutig } = personenImSatz(o.satz.replace(/:\s/u, " "), maVon(o.welt)); return mehrdeutig.length ? { halt: homonym(mehrdeutig) } : personen.length > 1 ? { halt: "Bitte nur eine Person nennen." } : { person: personen[0] || null, neu: personen[0] ? null : neu }; }
 
 // ---- Kraftstoff --------------------------------------------------------------------------
-const lexLesen = async () => ({ zeilen: [["An Lexoffice", "Josan schickt nichts dorthin"]], schritt: oeffnen("fuel", "Kraftstoff öffnen; freigeben tust du dort, Beleg für Beleg") });
+const lexLesen = async () => ({ zeilen: [["An Lexoffice", "Wily schickt nichts dorthin"]], schritt: oeffnen("fuel", "Kraftstoff öffnen; freigeben tust du dort, Beleg für Beleg") });
 
 // ---- Material --------------------------------------------------------------------------------
 const artName = (a) => txt(txt(a && a.name).replace(/\s*\([^)]*\)\s*$/u, "")) || txt(a && a.name);

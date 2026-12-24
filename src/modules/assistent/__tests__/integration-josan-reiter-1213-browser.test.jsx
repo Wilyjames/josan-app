@@ -42,7 +42,7 @@ async function messen(mitRegel, breite = 390) {
   return r;
 }
 
-describe("③ Josan : la rangée des onglets au téléphone", () => {
+describe("③ Wily : la rangée des onglets au téléphone", () => {
   it("cinq onglets, dans l'ordre", () => {
     expect(seite().match(/class="ja-reit[^"]*"[^>]*>([^<]+)</g).map((x) => x.replace(/.*>/, "").replace("<", ""))).toEqual(["Heute", "Unterhaltung", "Aufträge", "Favoriten", "Verlauf"]);
   });

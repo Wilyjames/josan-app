@@ -90,7 +90,7 @@ it("Abweichung : au registre de la Qualität, sur le chantier nommé ; dite sans
   expect(rueckgaengigPlan(lauf)[0].art).toBe("nichts"); expect(grund(await karte("Erfass eine Abweichung zu Hanau"))).toContain("was passiert ist");
 });
 
-it("argent, congé à préparer, matériel : les faits, puis l'écran ; Josan n'écrit rien", async () => {
+it("argent, congé à préparer, matériel : les faits, puis l'écran ; Wily n'écrit rien", async () => {
   const t = await karte("Bereite die Entscheidung über eine Tankanfrage vor.", { welt: mit({ r_kraftstoff: { anfragen: [{ id: "a", maId: "m1", name: "Max Muster", status: "eingereicht", createdAt: "2026-12-20T09:00:00Z", betragVorschlag: 40, schichtInfo: { baustelle: "Hanau", datum: "2026-12-21" } }, { id: "b", maId: "m2", status: "angenommen" }] } }) });
   expect(t.entwurf.zeilen).toEqual([["Offen", "1"], ["Älteste von", "Max Muster"], ["Eingereicht am", "20.12.2026"], ["Fahrt zu", "Hanau, 21.12.2026"], ["Vorschlag", "40,00 €"]]);
   const antraege = async () => [{ id: "u", typ: "urlaub", name: "Max Muster", von: "2026-12-28", bis: "2026-12-30", status: "offen" }, { id: "k", typ: "krank", name: "Erika Beispiel", von: "2026-12-29", bis: "2026-12-29", status: "genehmigt" }];

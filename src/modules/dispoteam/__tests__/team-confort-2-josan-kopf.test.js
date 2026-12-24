@@ -41,7 +41,7 @@ function regeln(text) {
 const alle = regeln(css);
 const FIL = '#komm-maquette .app[data-view="thread"]';
 
-describe("① l'entrée actionne le bouton Josan de la maison", () => {
+describe("① l'entrée actionne le bouton Wily de la maison", () => {
   it("elle vise le même ancre que le rond flottant", () => {
     expect(JOSAN_KNOPF).toBe('[data-anker="' + SMART_ANKER.KNOPF + '"]');
   });
@@ -51,7 +51,7 @@ describe("① l'entrée actionne le bouton Josan de la maison", () => {
     expect(josanVomKopf(doc)).toBe(true);
     expect([klicks, gefragt]).toEqual([1, [JOSAN_KNOPF]]);
   });
-  it("sans bouton (profil sans Josan), sans document, ou si le clic casse : false, jamais d'exception", () => {
+  it("sans bouton (profil sans Wily), sans document, ou si le clic casse : false, jamais d'exception", () => {
     expect(josanVomKopf({ querySelector: () => null })).toBe(false);
     expect(josanVomKopf(null)).toBe(false);
     expect(josanVomKopf({ querySelector: () => ({ click: () => { throw new Error("x"); } }) })).toBe(false);
@@ -69,7 +69,7 @@ describe("② dans l'en-tête du fil", () => {
   });
   it("un vrai bouton, nommé en allemand, qui appelle josanVomKopf", () => {
     expect(knopf).toContain('type="button"');
-    expect(knopf).toContain('aria-label={tt("Josan öffnen")}');
+    expect(knopf).toContain('aria-label={tt("Wily öffnen")}');
     expect(knopf).toContain('className="ib km-josan-kopf"');
     expect(knopf).toMatch(/onClick=\{\(\) => \{ josanVomKopf\(\); \}\}/);
   });

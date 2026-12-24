@@ -35,7 +35,7 @@ export function nachDossierAntwort(p = {}, welt = {}) {
   const gelesen = welt && welt.wissen ? welt.wissen.v2_dossiers : undefined;
   const rahmen = (fehlend, aktion = null) => antwortRahmen({ datum: jm, umfang: "Zuletzt entschiedenes Dossier", quelle: "Gespeicherte Dossiers und ihr Auftrag in der Vernetzung (gelesen)",
     rechnung: typ ? typ.rechnung : "", fehlendeDaten: fehlend, aktion });
-  const grenze = "Nur lesen: Josan ändert nichts. Entscheiden und ausführen tut das Büro in „Entscheidung anlegen“ und „Ausführung der Entscheidungen“.";
+  const grenze = "Nur lesen: Wily ändert nichts. Entscheiden und ausführen tut das Büro in „Entscheidung anlegen“ und „Ausführung der Entscheidungen“.";
   if (!typ || typ.typ !== "nach_entscheidung") {
     return { gemessen: false, kopf: "Entscheidungen: ich beantworte hier „Was ist nach meiner Entscheidung passiert?“.", zeilen: [], grenze, rahmen: rahmen(["Frage nicht zugeordnet"]) };
   }

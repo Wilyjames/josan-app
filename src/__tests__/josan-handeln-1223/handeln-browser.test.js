@@ -112,7 +112,7 @@ it("un brouillon passe d'un appareil à l'autre et ne part qu'une fois ; le reto
   await a.context().close(); await b.context().close();
 }, 180000);
 
-it("le serveur se tait : rien ne part, Josan le dit, et l'ordre reste à donner", async () => {
+it("le serveur se tait : rien ne part, Wily le dit, et l'ordre reste à donner", async () => {
   const a = await geraet("eva"); await frage(a, "Schick Max Muster eine Nachricht: Hallo");
   await a.waitForSelector(A("assistent.befehl.ja")); await a.waitForTimeout(800);
   offline = true; await a.click(A("assistent.befehl.ja")); await a.waitForTimeout(600);

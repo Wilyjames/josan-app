@@ -19,7 +19,7 @@ import { wochenbildEintragen } from "../../../lib/smart/bilanzWoche.js";
 
 const html = (c, p) => renderToStaticMarkup(createElement(c, p));
 
-describe("le tiroir de Josan", () => {
+describe("le tiroir de Wily", () => {
   it("fermé, rien ; ouvert sans file, il dit qu'il n'a pas lu", () => {
     expect(html(JosanTiroir, { offen: false, onZu: () => {} })).toBe("");
     const h = html(JosanTiroir, { offen: true, onZu: () => {}, kontext: [{ id: "schirm", wort: "Schirm", wert: "Wochenplan" }], beifahrer: { gelesen: false } });

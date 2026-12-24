@@ -31,7 +31,7 @@ import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import { warumErstesAn } from "../warumErstes.js"; import { BandWarumKette } from "./WarumErstes.jsx"; import JosanTat from "./JosanTat.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
 
-/** L'emblème de la couche : un « J » dans un cercle, dessiné sur place pour
+/** L'emblème de la couche : un « W » (Wily) dans un cercle, dessiné sur place pour
  *  qu'aucune image ne se charge et qu'il suive la couleur d'accent. */
 export function JosanMarke({ gross = false }) {
   const s = gross ? 28 : 18;
@@ -39,7 +39,7 @@ export function JosanMarke({ gross = false }) {
     <svg className="jd-marke" width={s} height={s} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <circle cx="12" cy="12" r="11" fill="currentColor" opacity="0.14" />
       <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M14.6 6.5v7.2c0 2.3-1.4 3.8-3.6 3.8-1.9 0-3.1-1.1-3.4-2.9l1.9-.5c.2 1 .7 1.6 1.5 1.6.9 0 1.5-.7 1.5-2V6.5h2.1z" fill="currentColor" />
+      <path d="M5.8 7.6h2l1.5 6.1L11 7.6h2l1.7 6.1 1.5-6.1h2l-2.5 8.9h-2L12 10.6l-1.7 5.9h-2z" fill="currentColor" />
     </svg>
   );
 }
@@ -144,12 +144,12 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
   }
   if (kompakt && (!b.gelesen || (b.saetze && b.saetze.length))) {
     const s0 = b.gelesen ? b.saetze[0] : null; const mehr = s0 ? (s0.anderswo ? (b.anderswo || 1) - 1 : b.saetze.length - 1 + (b.weitere || 0)) : 0;   // S5-LAGE : rien ici, la chose la plus urgente d'ailleurs, et combien d'autres
-    const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Josan hat die Warteschlange noch nicht gelesen.");
+    const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Wily hat die Warteschlange noch nicht gelesen.");
     const arten = s0 && s0.namen && s0.namen.length ? s0.namen.map((n) => anzeigeTag(n)).filter((n) => !text.includes(n)) : [];
     const woanders = !!(s0 && s0.anderswo && onLage);   // 24.12 (ordre du Chef « tu me les remets ») : rien ici, mais quelque chose dans la Lage → le titre, la phrase et « Lage öffnen » du 22.12. sont de nouveau visibles, sans clic
     return (
-      <section ref={gesehenRef} className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
-        {woanders ? <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Josan denkt mit")}</b></div> : null}
+      <section ref={gesehenRef} className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Wily denkt mit")}>
+        {woanders ? <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Wily denkt mit")}</b></div> : null}
         <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
           {woanders ? null : <JosanMarke />}<span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{s0 && s0.anderswo ? `${tt("Am dringendsten")}: ` : ""}{text}</span>
           {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{(s0.kurz || arten.slice(0, 1)).join(" · ")}</span> : null}
@@ -163,9 +163,9 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
 
   if (!b.gelesen) {
     return (
-      <section className="jd-band jd-band-stumm no-print" data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
-        <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Josan denkt mit")}</b></div>
-        <p className="jd-leer" data-anker="josan-nicht-gelesen">{tt("Josan hat die Warteschlange noch nicht gelesen.")}</p>
+      <section className="jd-band jd-band-stumm no-print" data-anker="josan-band" aria-label={tt("Wily denkt mit")}>
+        <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Wily denkt mit")}</b></div>
+        <p className="jd-leer" data-anker="josan-nicht-gelesen">{tt("Wily hat die Warteschlange noch nicht gelesen.")}</p>
       </section>
     );
   }
@@ -173,9 +173,9 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
   if (b.grund === BEIFAHRER_GRUND.NICHTS) return null;
 
   return (
-    <section ref={gesehenRef} className="jd-band no-print" data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
+    <section ref={gesehenRef} className="jd-band no-print" data-anker="josan-band" aria-label={tt("Wily denkt mit")}>
       <div className="jd-kopf" data-anker="josan-band-kopf">
-        <JosanMarke /><b>{tt("Josan denkt mit")}</b>
+        <JosanMarke /><b>{tt("Wily denkt mit")}</b>
         {b.weitere > 0 ? <span className="sm-chip" data-anker="josan-band-weitere" title={tt("Weitere Punkte auf diesem Bildschirm")}>+{b.weitere}</span> : null}
       </div>
       {b.saetze.length

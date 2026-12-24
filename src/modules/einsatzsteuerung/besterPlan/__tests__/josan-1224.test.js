@@ -18,7 +18,7 @@ const option = () => ({ id: "option-1", rang: 1, titel: "1 Person springt ein, 1
 const V = (mehr = {}) => ({ gelesen: true, lage: { danach: { minutenOffen: 1350 } }, optionen: [option()], ...mehr });
 afterEach(() => besterPlanVorSendenSetzen(false));
 
-describe("bester Plan · die Frage an Josan", () => {
+describe("bester Plan · die Frage an Wily", () => {
   it("① erkennt die Frage, und nur sie", () => {
     for (const t of ["Was ist der beste Plan für diese Woche?", "Gibt es einen besseren Plan?", "bester Wochenplan", "Zeig mir den besten Plan"]) expect(besterPlanFrage(t)).toBe(true);
     for (const t of ["Wer arbeitet morgen?", "Plan senden", "Was ist das Beste?"]) expect(besterPlanFrage(t)).toBe(false);

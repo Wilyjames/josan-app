@@ -217,7 +217,7 @@ describe("S10 ② la porte : 19:40, l'écran tourne, 19:41", () => {
   it("après l'accord de la chefin, un nouveau Vorschuss identique passe — et l'ancien reste seul accordé", async () => {
     const a = await depot();
     await repo.antragBearbeiten({ id: a.id, status: "genehmigt",
-      bearbeitetVon: "Frau Josan", darfEntscheiden: true });
+      bearbeitetVon: "Frau Wily", darfEntscheiden: true });
     const neu = await depot();
     expect(neu.id).not.toBe(a.id);
     const { antraege } = await repo.uebersicht();

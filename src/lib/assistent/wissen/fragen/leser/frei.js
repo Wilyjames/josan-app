@@ -8,7 +8,6 @@ import { teile } from "../erkennen.js";
 import { tage as lnTage } from "./ln.js";
 import { projektName, lebend, sollIst, sollSatz } from "./projekte.js";
 import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
-import { offenePosten } from "../../../../../modules/einsatzsteuerung/wochePruefen.js";
 import { nkSichtbarFuer, NK_STATUS_WORT, NK_SCHWERE_WORT } from "../../../../audit/nichtkonformitaeten.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { weekEinsaetze, sakraOf } from "../../../../woche.js";
@@ -21,7 +20,7 @@ import { gleicherName } from "../../../../format.js";
 import { isoDay, dayDate } from "../../../../dates.js";
 import { istNachtEinsatz } from "./planung.js";
 import { funktionIm } from "./einsatz.js";
-import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, monatWort, uhr, zahl, stunden, txt, liste, lebt, einmal, aktive, plusTage, spanne, nichtGelesen, tagVon } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, monatWort, uhr, zahl, stunden, txt, liste, lebt, einmal, aktive, plusTage, spanne, nichtGelesen, tagVon, offenePostenMit } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, WT = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 const wochentag = (iso) => WT[(new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7];
@@ -68,7 +67,7 @@ function schichtZeilen(x, z, { alle = false } = {}) {
 function tagZeilen(x, z) {
   const Z = z || { von: "0000-01-01", bis: "9999-12-31" }, aus = [];
   for (const w of wochenIn(x, Z)) {
-    const eins = weekEinsaetze(w), posten = liste(offenePosten(w));
+    const eins = weekEinsaetze(w), posten = offenePostenMit(w);
     liste(w.blocks).forEach((b, bi) => { for (let d = 0; d < 7; d++) {
       const D = (b.days || [])[d] || {}, T = b.titles || [], ort = txt(T[d]) || txt(T.find(Boolean)), iso = isoDay(dayDate(w.monday, d)); if (!tagGeplant(D) || istStorniert(D.status) || !inZeit(iso, Z) || !istOrt(x, ort) || !istKunde(x, D.kunde) || !istNr(x, D.anr)) continue;
       const da = eins.filter((e) => e.block === bi && e.tag === d && txt(e.name)), s = sakraOf(w, bi, d, x.sd, eins), o = posten.filter((p) => p.iso === iso && (p.block === undefined || p.block === bi) && klein(p.baustelle) === klein(ort)).reduce((k, p) => k + p.offen.reduce((m, y) => m + y.anzahl, 0), 0);
@@ -237,9 +236,9 @@ const BEDARF = {
     const z = zeitraum(x.f, "woche"); if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür ist kein Wochenplan geladen.`, [], { ziel: PLAN, grenze: geladenWort(x, z) });
     const code = funktionIm(x.f.text), nurOffen = /\bfehlt\b/.test(x.f.text), alle = new Map(), auf = new Map(), plus = (m, k, n) => m.set(k, (m.get(k) || 0) + n), wo = [];
     for (const r of schichtZeilen(x, z)) plus(alle, funktionsCode(r.funktion) || r.funktion || "ohne", 1);
-    for (const p of wochenIn(x, z).flatMap((w) => liste(offenePosten(w))).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle))) for (const o of p.offen) if (!code || o.code === code) { plus(auf, o.code, o.anzahl); wo.push({ text: `${tagWort(p.iso)}: ${p.baustelle}, ${o.anzahl} ${funktionsLabel(o.code)} offen`, ziel: PLAN }); }
+    for (const p of wochenIn(x, z).flatMap((w) => offenePostenMit(w)).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle))) for (const o of p.offen) if (!code || o.code === code) { plus(auf, p.ohneFunktion ? "ohne" : o.code, o.anzahl); wo.push({ text: p.ohneFunktion ? `${tagWort(p.iso)}: ${p.baustelle}, niemand eingeteilt, Funktion fehlt` : `${tagWort(p.iso)}: ${p.baustelle}, ${o.anzahl} ${funktionsLabel(o.code)} offen`, ziel: PLAN }); }
     const K = einmal([...alle.keys(), ...auf.keys()]).filter((c) => !code || c === code), summe = (m) => K.reduce((s, c) => s + (m.get(c) || 0), 0), b = summe(alle), o = summe(auf), kopf = `${z.wort}${ORT(x)}${code ? `, ${funktionsLabel(code)}` : ""}`;
-    if (nurOffen) return satz(`${kopf}: ${o ? `${zahlWort(o, "Posten ist", "Posten sind")} offen: ${K.filter((c) => auf.get(c)).map((c) => `${auf.get(c)} ${funktionsLabel(c)}`).join(", ")}` : "Es fehlt keine Funktion, jeder Posten ist besetzt"}.`, wo, { ziel: PLAN, max: 20 });
+    if (nurOffen) return satz(`${kopf}: ${o ? `${zahlWort(o, "Posten ist", "Posten sind")} offen: ${K.filter((c) => auf.get(c)).map((c) => `${auf.get(c)} ${c === "ohne" ? "ohne Funktion" : funktionsLabel(c)}`).join(", ")}` : "Es fehlt keine Funktion, jeder Posten ist besetzt"}.`, wo, { ziel: PLAN, max: 20 });
     return satz(b + o ? `${kopf}: ${zahlWort(b + o, "Posten ist", "Posten sind")} geplant, ${b} besetzt, ${o} offen.` : `${kopf}: Es ist kein Posten geplant.`, [...K.map((c) => ({ text: `${c === "ohne" ? "Ohne Funktion" : funktionsLabel(c)}: ${(alle.get(c) || 0) + (auf.get(c) || 0)}, davon ${auf.get(c) || 0} offen`, ziel: PLAN })), ...wo], { ziel: PLAN, max: 20, grenze: "Gezählt sind die Posten im Plan, je Tag einmal. Was der Kunde zusätzlich will, sehe ich hier nicht." });
   },
 };

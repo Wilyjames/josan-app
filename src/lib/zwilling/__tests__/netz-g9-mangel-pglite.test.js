@@ -87,7 +87,7 @@ describe("NETZ G9 · 20261129901300 — Rückgabe mit Mangel sans faux positifs"
     MANGEL.forEach((t, i) => expect(m.has(mangelIds[i]), JSON.stringify(t)).toBe(true));
   });
 
-  it("② Josan : les cases seules (Bemerkungen ignorées)", async () => {
+  it("② Wily : les cases seules (Bemerkungen ignorées)", async () => {
     const m = new Set(await mangel());
     expect([m.has(jOk), m.has(jKeine), m.has(jMangel), m.has(jDoku)]).toEqual([false, false, true, true]);
   });

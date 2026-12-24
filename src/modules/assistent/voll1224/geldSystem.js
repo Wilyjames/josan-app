@@ -17,10 +17,10 @@ const zeitVon = (b) => txt(b && (b.erstelltAm || b.am || b.zeit));
 async function sicherungLesen(o) {
   const { rechtOderStandard } = await import("../../../lib/rechteSpeicher.js"); if (!rechtOderStandard("sonder.werksreset", o.kontext.drole, ["master"])) return { halt: "Eine Sicherung einspielen darf nur der Administrator." };
   const s = await (o.lesen.sicherungen || sicherungen)(); if (!s) return { halt: "Die Sicherungen sind nicht gelesen. Es wird nichts eingespielt." }; const da = Object.keys(ARTEN).filter((k) => s[k]); const zeilen = Object.entries(ARTEN).map(([k, a]) => [`Sicherung ${a.wort}`, s[k] ? wann(zeitVon(s[k])) : "gibt es nicht"]);
-  const datei = "Eine Datei, die du selbst gespeichert hast, wählst du unter Diagnose aus. Josan kann sie nicht öffnen."; if (!da.length) return { zeilen, halt: `Die App hat selbst keine Sicherung aufgehoben. ${datei}` };
+  const datei = "Eine Datei, die du selbst gespeichert hast, wählst du unter Diagnose aus. Wily kann sie nicht öffnen."; if (!da.length) return { zeilen, halt: `Die App hat selbst keine Sicherung aufgehoben. ${datei}` };
   const satz = (k) => `Spiel die Sicherung ${ARTEN[k].wort} ein, WIEDERHERSTELLEN`; const gesagt = ["letzte", "monat", "reset"].filter((k) => ARTEN[k].re.test(o.satz)); const k = gesagt.length === 1 ? gesagt[0] : null;
   if (!k) return { zeilen, offen: [datei], halt: `Welche Sicherung? Sag zum Beispiel: ${satz(da[0])}` }; if (!s[k]) return { zeilen, offen: [datei], halt: "Diese Sicherung gibt es nicht." }; const auswahl = [["Sicherung", ARTEN[k].wort], ["Stand vom", wann(zeitVon(s[k]))]];
-  if (!/\bWIEDERHERSTELLEN\b/u.test(o.satz)) return { zeilen: auswahl, halt: `Das ersetzt die Daten der ganzen App. Dafür braucht Josan dein Wort. Sag: ${satz(k)}` };
+  if (!/\bWIEDERHERSTELLEN\b/u.test(o.satz)) return { zeilen: auswahl, halt: `Das ersetzt die Daten der ganzen App. Dafür braucht Wily dein Wort. Sag: ${satz(k)}` };
   return { zeilen: auswahl, offen: ["Alles, was nach diesem Stand eingetragen wurde, wird für alle ersetzt.", `Vorher hebt die App den jetzigen Stand auf. Zurück kommst du nur mit diesem Satz: ${satz("letzte")}`, "Danach lädt die App neu."],
     schritt: { porte: SYSTEM_TUER.SICHERUNG, args: { art: k, stand: zeitVon(s[k]), ruf: rufNeu(), ...wer(o) }, text: `Den Stand vom ${wann(zeitVon(s[k]))} für die ganze App einspielen` } };
 }
@@ -38,7 +38,7 @@ export const systemTueren = () => ({
 async function einspielen({ art, stand, profil, von }, frei) {
   const s = await sicherungen(); if (!s || !s[art] || zeitVon(s[art]) !== stand) frei(); if (!s) return nein("nicht_gelesen", "Die Sicherungen sind nicht gelesen. Es wird nichts eingespielt."); if (!s[art] || zeitVon(s[art]) !== stand) return nein("geaendert", "Diese Sicherung gibt es so nicht mehr. Es wurde nichts eingespielt.");
   const B = await import("../../../lib/backup.js");   // les trois gestes de l'écran, sans `ohneRueckweg` ni `monateBestaetigt` : un refus de la porte reste un refus
-  if (art === "reset") await B.letztesResetBackupWiederherstellen({ rolle: profil }); else if (art === "monat") await B.backupWiederherstellen(s.monat, { wer: von, rolle: profil }); else await B.letzteWiederherstellungRueckgaengig({ wer: von, grund: "Über Josan zurückgeholt", rolle: profil });
+  if (art === "reset") await B.letztesResetBackupWiederherstellen({ rolle: profil }); else if (art === "monat") await B.backupWiederherstellen(s.monat, { wer: von, rolle: profil }); else await B.letzteWiederherstellungRueckgaengig({ wer: von, grund: "Über Wily zurückgeholt", rolle: profil });
   if (typeof window !== "undefined" && window.location && typeof window.location.reload === "function") setTimeout(() => { try { window.location.reload(); } catch { /* la personne recharge elle-même */ } }, 2500);
   return { ok: true, hinweis: "Die Sicherung ist eingespielt. Die App lädt gleich neu." };
 }

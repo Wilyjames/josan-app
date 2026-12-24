@@ -56,7 +56,7 @@ describe("ch. 14 · décider et exécuter depuis le Planspiel", () => {
     expect(stufenNormal({ plan: 4, res: 2 })).toEqual({ plan: 4, res: 2 });
     expect(stufenNormal({ stufen: [{ domaene: "plan", stufe: 3 }] })).toEqual({ plan: 3 });
     expect(stufenNormal(null)).toBe(null);
-    expect(stufeSatz("plan", { plan: 4 }).satz).toMatch(/^Stufe 4 für „plan“: Josan macht es selbst/);
+    expect(stufeSatz("plan", { plan: 4 }).satz).toMatch(/^Stufe 4 für „plan“: Wily macht es selbst/);
     expect(stufeSatz("plan", null).satz).toMatch(/nicht gelesen/);
   });
   it("Einsatzzusagen absentes (P1 AUS) : dit « aus », aucun cas", () => {

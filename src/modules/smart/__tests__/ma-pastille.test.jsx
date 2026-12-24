@@ -45,7 +45,7 @@ const EIN = () => setSmartSchalterLeser(() => ({ "smart.ma_pastille": "ein" }));
 
 afterEach(() => setSmartSchalterLeser(null));
 
-describe("SMART · CH2 — la pastille du bouton Josan du Mitarbeiter", () => {
+describe("SMART · CH2 — la pastille du bouton Wily du Mitarbeiter", () => {
   it("le calcul existe", () => {
     expect(Object.keys(MOD), "src/modules/smart/maPastille.js manque").toHaveLength(1);
   });

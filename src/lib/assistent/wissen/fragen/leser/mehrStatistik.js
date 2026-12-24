@@ -1,6 +1,5 @@
 // JOSAN · Zwanzig weitere Fragen für die STATISTIK (S1-FRAGEN, 24.12.2026). Kosten : die Rechnung des Kosten-Inventars (wirtschaft.js#monatKosten) ; Umsatz : das Bild der Finanzen ; Besetzung und Ausfälle : der Wochenplan. Nie ein Satz je Stunde. PUR.
-import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, inZeit, istOrt, tagWort, monatWort, txt, euro, zahl, nichtGelesen } from "../werkzeug.js";
-import { offenePosten } from "../../../../../modules/einsatzsteuerung/wochePruefen.js";
+import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, inZeit, istOrt, tagWort, monatWort, txt, euro, zahl, nichtGelesen, offenePostenMit } from "../werkzeug.js";
 import { KAT_LABEL } from "../../../../../modules/statistik/kostenKategorien.js";
 import { allEinsaetze } from "../../../../woche.js";
 import { istStorniert } from "../../../../istStorniert.js";
@@ -39,10 +38,10 @@ export const MEHR_STATISTIK = {
     titel: "Wie viel ist besetzt", quelle: "Wochenplan (Personen und offene Posten)", ansicht: "plan", braucht: ["plan"],
     leser(x) {
       const z = zeitraum(x.f), W = wochenIn(x, z), wo = x.f.baustelle ? ` für ${x.f.baustelle}` : ""; if (!W.length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN });
-      const da = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), offen = W.flatMap((w) => offenePosten(w) || []).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle)), n = offen.reduce((s, p) => s + p.offen.reduce((k, o) => k + o.anzahl, 0), 0), alle = da.length + n;
+      const da = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), offen = W.flatMap((w) => offenePostenMit(w)).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle)), n = offen.reduce((s, p) => s + p.offen.reduce((k, o) => k + o.anzahl, 0), 0), alle = da.length + n;
       if (!alle) return satz(`${z.wort}${wo}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });
       const p = da.length / alle * 100;   // « 100 Prozent » nur, wenn wirklich nichts offen ist
-      return satz(`${z.wort}${wo}: ${n ? zahl(Math.min(p, 99.9), p > 99 || !Number.isInteger(p) ? 1 : 0) : "100"} Prozent sind besetzt, ${da.length} von ${zahlWort(alle, "Posten", "Posten")}.`, offen.map((o) => ({ text: `${tagWort(o.iso)}, ${o.baustelle || "ohne Baustelle"}: ${o.offen.reduce((k, y) => k + y.anzahl, 0)} ohne Person`, ziel: PLAN })), { ziel: PLAN, max: 20, grenze: "Ein Posten ist eine Person an einem Tag." });
+      return satz(`${z.wort}${wo}: ${n ? zahl(Math.min(p, 99.9), p > 99 || !Number.isInteger(p) ? 1 : 0) : "100"} Prozent sind besetzt, ${da.length} von ${zahlWort(alle, "Posten", "Posten")}.`, offen.map((o) => ({ text: `${tagWort(o.iso)}, ${o.baustelle || "ohne Baustelle"}: ${o.ohneFunktion ? "niemand eingeteilt, Funktion fehlt" : `${o.offen.reduce((k, y) => k + y.anzahl, 0)} ohne Person`}`, ziel: PLAN })), { ziel: PLAN, max: 20, grenze: "Ein Posten ist eine Person an einem Tag." });
     },
   },
   "plan-f27": {

@@ -47,7 +47,8 @@ export function zielSuchen(stand, { heute, mitStoerung = true, rolle = null, zie
     mandat: [
       "Ziel: die Woche mit allen festen Zusagen halten.",
       n.angespannt ? `Robustheit: die engste Nacht (${n.angespannt.datum}) muss eine Absage aushalten${mitStoerung ? "" : " — von dir herausgenommen"}.` : "Robustheit: keine Nachtschicht, keine Störung vorzuschlagen.",
-      "Hebel: nur Personen, die die Funktion im Plan schon tragen. Qualifikationen prüft diese Rechnung nicht.",
+      // JUMEAU-1, 24.12. (N8) : la phrase suit la lecture. Le registre des Qualifikationen est lu (fix:krise_reserve_echt_1222) : il est le levier ; sinon elle le dit.
+      liste(z.quellenFehlen).includes("Qualifikationen") ? "Hebel: nur Personen, die die Funktion im Plan schon tragen (Qualifikationen nicht gelesen)." : "Hebel: Personen, die frei und nicht abwesend sind und die Funktion laut Qualifikationsregister oder Plan tragen.",
       z.betraegeVerborgen ? "Beträge: nur für die Geschäftsführung sichtbar." : "Beträge: sichtbar, soweit ein Preis gelesen ist.",
     ],
     stoerungMoeglich: !!n.stoerung, mitStoerung: mitStoerung && !!n.stoerung,

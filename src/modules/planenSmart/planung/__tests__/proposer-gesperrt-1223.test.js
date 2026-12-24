@@ -77,7 +77,7 @@ describe("proposée ⇔ pas gesperrt par l'app, réglage par réglage", () => {
     }
     expect(fehler.slice(0, 5), `${fehler.length} écarts`).toEqual([]);
   }, 120000);
-  it(`Josan « Wer kann … » et sa phrase : ${AUSWAHL.length} combinaisons`, () => {
+  it(`Wily « Wer kann … » et sa phrase : ${AUSWAHL.length} combinaisons`, () => {
     const fehler = [];
     for (const f of AUSWAHL.filter((x) => !x.server)) {   // la liste du serveur : le Planungsassistent et la ville la lisent ; ici, la porte seule
       for (const melden of ["plus", ""]) {
@@ -95,7 +95,7 @@ describe("proposée ⇔ pas gesperrt par l'app, réglage par réglage", () => {
       w.week.blocks.push(b); return freiGeworden({ week: w.week, ctxFuer: w.ctxFuer, jeNachRegler }).personen.find((x) => x.name === WER).vorschlaege.map((v) => v.funktion); };
     expect(poste("nur_abgelaufen", true)).toContain("100 SI"); expect(poste("nur_abgelaufen", false)).not.toContain("100 SI"); expect(poste("auch_fehlend", true)).not.toContain("100 SI");
   });
-  it("clé éteinte : Josan et le brouillon d'hier, sans rien de plus", () => {
+  it("clé éteinte : Wily et le brouillon d'hier, sans rien de plus", () => {
     const f = { regel: "nur_abgelaufen", piece: "keine", titel: "fehlt", aus: true }, w = west(f);
     const z = wochenVorschlag({ week: w.week, ctxFuer: w.ctxFuer, tage: [1], kaesten: [0], ausgeschlossen: w.namen.filter((n) => n !== WER) }).zeilen.find((x) => x.funktion === "100 SI");
     expect(z.vorschlag).toBeNull(); expect(z.uebergangen).toEqual([{ name: WER, grund: "nachweis" }]); expect(Object.keys(z)).not.toContain("gesperrtePersonen");

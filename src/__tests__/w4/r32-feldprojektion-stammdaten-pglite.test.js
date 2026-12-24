@@ -12,7 +12,7 @@ import { r32Base, PROFILE, ok, abgewiesen } from "./_r32.js";
 
 const MIGRATION = "20261028020400_r32_feldprojektion_stammdaten.sql";
 const SD = () => ({
-  firma: "Josan", schreibrechte: {}, dispoPin: "1234", chefTel: "0170", psa: { SiPo: { weste: true } }, kunden: ["Kunde A"],
+  firma: "Wily", schreibrechte: {}, dispoPin: "1234", chefTel: "0170", psa: { SiPo: { weste: true } }, kunden: ["Kunde A"],
   baustellenAdr: { "Baustelle A": "Weg 1" },
   mitarbeiter: [
     { id: "anna-a", name: "Anna  Arndt", email: "anna@test", tel: "1", start: "Mainz", vertrag: "vollzeit", steuerklasse: "1", funktionen: ["SiPo"] },
