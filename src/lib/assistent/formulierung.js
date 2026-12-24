@@ -359,7 +359,7 @@ export function formulieren(ergebnis, sprache = "de") {
     const q = a.titel || "Wily"; const woher = a.katalog && a.quelle ? a.quelle : q;   // S1-FRAGEN : une question du catalogue dit d'où vient sa réponse et quand elle a été lue
     satz(a.kopf || "", null, "frage", !a.gemessen, { kopf: true, quelleText: woher });
     for (const k of a.jetzt || []) satz(`${k.name}: ${k.zeile}${k.pastille ? ` ${k.pastille}.` : ""}`, null, "frage", false, { block: "was_jetzt", karte: k, quelleText: "" });   // INFO-STANDARD : la suite, avant la liste
-    for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: a.domain === "hilfe" ? "beispiele" : true, quelleText: woher });   // « Was kannst du? » : des exemples, pas des faits
+    for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: a.domain === "hilfe" ? "beispiele" : true, quelleText: woher, ...(z.tun && z.tun.text ? { tun: z.tun } : {}) });   // « Was kannst du? » : des exemples, pas des faits
     if (a.grenze) satz(a.grenze, null, "frage", true, { quelleText: woher });
     if (a.nachfrage) { for (const t1 of [a.nachfrage.wer, a.nachfrage.frage]) satz(t1, null, "frage", false, { quelleText: "" }); }   // MA-1 24.12 : wer es einträgt, und « Soll ich das Büro fragen? »
     const gesten = [...(a.ziel && a.ziel.view

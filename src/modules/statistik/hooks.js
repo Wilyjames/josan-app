@@ -16,7 +16,7 @@ import { materialErfassung } from "./fehltInKosten1224.js"; import { kostenAusFi
 import { statistikRepository } from "./repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { fuhrparkRepository } from "../fuhrpark/repository.js";
-import { materialRepository } from "../material/repository.js";
+import { materialRepository } from "../material/repository.js"; import { mitMietpreisen } from "./mietpreise1224.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { TANKBELEG_ZUORDNUNG_KEY } from "../ln/managementRepository.js";
 import {
@@ -175,7 +175,7 @@ export async function statistikDatenLaden() {
     statistikRepository.uebersicht(),
     queryClient.fetchQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }), // W2 P12 (26.10.2026) : la requête CANONIQUE de la source,
     queryClient.fetchQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() }), // partagée avec l'écran du domaine : une invalidation
-    queryClient.fetchQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht() }), // ne relit plus deux fois la même source
+    queryClient.fetchQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht() }).then((m) => mitMietpreisen(m)), // ne relit plus deux fois la même source
     sGet(FUELREQ_KEY, {}),
     sGet(TANKBELEG_ZUORDNUNG_KEY, {}),
     sGet("app:stammdaten", null),

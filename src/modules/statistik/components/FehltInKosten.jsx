@@ -1,19 +1,22 @@
 // 24.12.2026 (Chef, par COORD) — la ligne calme en haut de Statistik : « In diesen Kosten fehlt: Material (13 Ausgaben ohne Preis), … ». Règles : ../fehltInKosten1224.js.
 //  Chaque mot ouvre l'écran où on le saisit ; un profil sans cet écran lit le mot, sans bouton. Rien à dire : rien.
 //  Derrière, deux phrases : la part de l'employeur comptée dans le Lohn, et les coûts sans date (règle du Chef du 11.11. : ils comptent dans chaque période).
+//  A4, 24.12.2026 : `x.teile` (kostenFehlen1224.js#eineZeile) = « 16 Artikel ohne Preis », à ouvrir sous la ligne ; `auf` = { offen, um } de KostenFehlenZeile.jsx.
 //  `fehlt` : useFehltInKosten ; `drole`, `goto` : ceux de l'écran.
 import { tt } from "../../../i18n.js"; import "./wirtschaftLageStil.js";
 import { ansichtenVon } from "../../../lib/roles.js";
 import { grundText } from "../fehltInKosten1224.js"; import { arbeitgeberText } from "../arbeitgeberAnteil1224.js";
 
-export default function FehltInKosten({ fehlt, drole, goto }) {
+export default function FehltInKosten({ fehlt, drole, goto, auf = null }) {
   const { liste = [], satz = null, ohneDatum = 0 } = fehlt || {}; if (!liste.length && !satz && !ohneDatum) return null;
   const darf = new Set(drole ? ansichtenVon(drole) : []);
   const wort = (view, tab, text, tipp) => (goto && darf.has(view) ? <button type="button" data-ziel={view} title={tt(tipp)} onClick={() => goto(view, tab ? { tab } : undefined)}>{text}</button> : <span>{text}</span>);
+  const teil = (z) => (auf ? <button type="button" data-ziel={z.view} aria-expanded={auf.offen === z.key} data-anker="statistik.kosten-fehlen-teil" onClick={() => auf.um(z.key)}>{tt(z.text)}</button> : tt(z.text));
+  const klammer = (x) => [x.grund ? grundText(x, tt) : null, ...(x.teile || []).map(teil)].filter(Boolean).map((s, i) => <span key={i}>{i ? ", " : ""}{s}</span>);
   return (
     <p className="fehlt-kosten" role="note" data-anker="statistik.fehlt-in-kosten">
       {liste.length ? <><b>{tt("In diesen Kosten fehlt:")}</b>{" "}
-        {liste.map((x, i) => <span key={x.key}>{wort(x.view, x.tab, tt(x.wort), "Hier eintragen")} ({grundText(x, tt)}){i < liste.length - 1 ? ", " : ". "}</span>)}
+        {liste.map((x, i) => <span key={x.key}>{wort(x.view, x.tab, tt(x.wort), "Hier eintragen")} ({x.teile ? klammer(x) : grundText(x, tt)}){i < liste.length - 1 ? ", " : ". "}</span>)}
         {tt("Der wirkliche Gewinn kann deshalb niedriger sein.")}</> : null}
       {satz ? <span data-teil="arbeitgeber"> {arbeitgeberText(satz, tt)}</span> : null}
       {ohneDatum ? <span data-teil="ohne-datum"> {wort("statkosten", null, `${ohneDatum} ${tt(ohneDatum === 1 ? "Kostenposition ohne Datum" : "Kostenpositionen ohne Datum")}`, "Kosten öffnen")} {tt(ohneDatum === 1 ? "zählt in jedem Zeitraum." : "zählen in jedem Zeitraum.")}</span> : null}
