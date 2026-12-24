@@ -33,7 +33,7 @@ Les 116 : remplacées ou bancs (§ 3 et § 4), en cours dans leurs fenêtres, ou
 | Lot | Aujourd'hui dans l'app | Gain | Avis |
 |---|---|---|---|
 | **fix-frist-kunde** (AU-9.6) | Une Frist vaut pour la Firma, une Baustelle ou un profil. Un client avec cinq Baustellen : cinq saisies, et la sixième est oubliée | Une seule saisie par client, les Baustellen neuves suivent | **Écrit** : le geste « Kunde » dans Zwilling-Steuerung, « Fristen ». À allumer après 20261224000200 |
-| **planspiel-team-ansicht** (« Im Team zeigen », AU-8.9) | Rien : sur un grand écran, la ville montre les noms, les clients et « krank » | Montrer la ville à l'équipe sans aucun nom ni motif | Utile seulement si le Chef projette la ville. À refaire dans la page : le masque existe (teamMaske1222.js) |
+| **planspiel-team-ansicht** (« Im Team zeigen », AU-8.9) | Rien : sur un grand écran, la ville montre les noms, les clients et « krank » | Montrer la ville à l'équipe sans aucun nom ni motif | **Pour la fin (COORD4)**. Pas réunie : son bouton vit dans l'ancienne ville, la nouvelle est une page à part, et son masque emploie un « lookbehind » que les vieux iPhone refusent. À refaire dans la page |
 | **planspiel-tempo** (« Zeit und Tempo ») | La nouvelle page a déjà « Abspielen » avec vitesse, « Was kommt », le calendrier et « vorhergesagt … eingetroffen » | Il ne manque que la proposition d'un Gesamt-Ziel tirée des mois clos | Rien à porter maintenant |
 
 fix-neuladen-nur-fehlende-datei n'est plus oublié : `istDateiFehler` est dans lib/neuladung.js. 20261222181000 est remplacée par 20261224000200 : l'ancienne réécrivait la fonction entière et aurait effacé la garde des droits de 661000. **Ne jamais la poser.**
@@ -83,6 +83,8 @@ direkt-abnahme2 (15 commits), direkt-abnahme3 (77), ma-recette (29), app-recette
 Posées depuis 03:30 : 500000, 678000, 679000.
 
 ## 6. Les clés du code qui ne sont pas « an » en production
+
+**Remplacé par `COMPTE-CLES-1224.md`** (une ligne par clé, trois listes). css:info_unten_1223 est allumée depuis. Le tableau ci-dessous date de 04:35.
 
 | Groupe | Clés |
 |---|---|
