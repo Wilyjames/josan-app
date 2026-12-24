@@ -24,7 +24,16 @@ const GELESEN_3 = Object.freeze([
   Object.freeze(["{tt(l.unvollstaendig ? LUECKE_TEXT : \"Für diesen Horizont steht nichts an.\")}", "{tt(\"Für diesen Horizont steht nichts an.\")}"]),
   Object.freeze(["{zahlOderStrich(dossiers.zahlen[k], [\"state:dossiers\"])}", "{dossiers.zahlen[k]}"]),
 ]);
-export const LAGE_JSX_S5 = Object.freeze([...GELESEN_3, ...LAGE_JSX_WAHR,
+/** Z0 (24.12, COORD4) — « Wird gezählt » autour des nombres pas finis (zahlFertig.js) : à défaire en premier. */
+export const LAGE_JSX_ZAHL = Object.freeze([
+  Object.freeze([" import { Gezaehlt } from \"../../zwillingNeu/kern/zahlFertig.js\";", ""]),
+  Object.freeze(["{\" \"}<Gezaehlt>{zuTun", "{\" \"}{zuTun"]),
+  Object.freeze(["tt(\"Alles im grünen Bereich.\")}</Gezaehlt>", "tt(\"Alles im grünen Bereich.\")}"]),
+  Object.freeze(["aufgaben.zahl\"><Gezaehlt>{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</Gezaehlt></span>", "aufgaben.zahl\">{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</span>"]),
+  Object.freeze(["<Gezaehlt kurz><span", "<span"]),
+  Object.freeze(["}</span></Gezaehlt> : null}", "}</span> : null}"]),
+]);
+export const LAGE_JSX_S5 = Object.freeze([...LAGE_JSX_ZAHL, ...GELESEN_3, ...LAGE_JSX_WAHR,
   // 24.12 : le compteur dit les lignes et les cas, comme le Kompass (lib/entscheidungZeilen.js)
   Object.freeze([" import { kompassFaelle, kompassZahl } from \"../../../lib/entscheidungZeilen.js\"; import { zeilenFaelle } from \"../../../components/zeilenWorte.js\";", ""]),
   Object.freeze(["const offen = kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté", "const offen = k && k.gelesen ? k.aufgaben.length : null;"]),

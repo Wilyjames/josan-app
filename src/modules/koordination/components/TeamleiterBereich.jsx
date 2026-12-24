@@ -29,7 +29,7 @@ import { useKoordination } from "../hooks.js";
 // une seconde liste d'alarmes : il rend les faits de `lib/entscheidungen.js`,
 // avec leur identifiant, leur cause, leur preuve et leur ancre.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
-import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { faelleZahl, lohnMinuten, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { ohneVertagte } from "../../../lib/kompass.js"; import { weltDesSchirms } from "../../../lib/entscheidungen.js"; import { useLnMenueQuellen } from "../../ln/postfachLage.js"; import { zustandAbonnieren, zustandVersionMenue } from "../../zwillingZustand/zustand.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenFaelle } from "../../../components/zeilenWorte.js"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
+import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { faelleZahl, lohnMinuten, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { Gezaehlt } from "../../zwillingNeu/kern/zahlFertig.js"; import { ohneVertagte } from "../../../lib/kompass.js"; import { weltDesSchirms } from "../../../lib/entscheidungen.js"; import { useLnMenueQuellen } from "../../ln/postfachLage.js"; import { zustandAbonnieren, zustandVersionMenue } from "../../zwillingZustand/zustand.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenFaelle } from "../../../components/zeilenWorte.js"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 29.09.2026 · D4 — LE ZÉRO QUI MENTAIT. Ce cockpit passait
 // `bestaetigungOffen: 0` en dur à `eskalationen` (l.297 d'hier) : la ligne
@@ -455,7 +455,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
 
       <section className="sec" data-anker={D4_ANKER.koordination}>
         <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
-          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gelesen ? zeilenFaelle(radarZeilen.length, faelleZahl(geteilt.dran)) : tt("nicht gemessen")})</span>
+          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gelesen ? <Gezaehlt>{zeilenFaelle(radarZeilen.length, faelleZahl(geteilt.dran))}</Gezaehlt> : tt("nicht gemessen")})</span>
           {istErreichbar("entscheidungen") &&
             <div className="sec-act no-print">
               <button className="btn-ghost sm" onClick={() => goto("entscheidungen")}
