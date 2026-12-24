@@ -47,3 +47,22 @@ Comparé au 22.12. à 1440, chefin : Rentabilität, Kosten & Erlöse, Wirtschaft
 - Geschäftsführung : la page du 22.12. est remplacée par la nouvelle (ordre du Chef, 24.12., 00:31). Avec le lot de Z1 (ea08a7d49f0), les onze onglets d'avant sont de nouveau sur la page, sans clic, sous la nouvelle partie ; vu à 1440 et 390, il ne manque que des mots changés.
 - Teamleiter : le 22.12. il n'avait pas cette page, il arrivait sur la Lage. Aujourd'hui il la lit, sans rien régler.
 - « Gleiches Ziel, vier Blickwinkel » restait sur « Wochenplan nicht gelesen » quand on ouvrait cette page la première : corrigé, tête 219cc10cf6a.
+
+## Hauteurs avec un volume comme en production (24.12.)
+Données inventées : 96 personnes, 100 Baustellen, 150 Belege, 8 736 Schichten, 40 Unterkünfte. Page entière, en px.
+Aujourd'hui = 219cc10cf6a + lot Z1 ea08a7d49f0, css:info_unten_1223 éteinte. Pas mesuré sur b48261c71ab.
+
+| Écran | 1440, 22.12. | 1440, aujourd'hui | 360, 22.12. | 360, aujourd'hui |
+|---|---|---|---|---|
+| Finanzen | 68 960 | 69 758 | 105 834 | 3 398 |
+| Rentabilität | 4 580 | 4 867 | 117 960 | 6 358 |
+| Defizite | 16 356 | 15 663 | 69 083 | 8 075 |
+| Monat | 2 450 | 2 590 | 7 814 | 4 629 |
+| Kosten-Zuordnung, avec Leerstand (506 lignes) | 3 561 | 3 775 | 199 986 | 4 111 |
+| Lohn-Monat | 2 224 | 2 362 | 8 626 | 2 992 |
+| Lohn (automatisch) | 3 613 | 4 189 | 36 399 | 6 542 |
+| Zwilling-Steuerung | 3 902 | 5 005 | 7 217 | 8 565 |
+
+- Téléphone : les longues listes restent dans leur boîte. Seule la Zwilling-Steuerung est plus longue qu'au 22.12. : la nouvelle page est au-dessus des onze onglets d'avant.
+- Ordinateur : les listes ne sont pas plus longues. Le reste vient de choses ajoutées depuis : bouton « Im Digitalen Zwilling zeigen » (environ 80 px par écran), comptes DATEV manquants, « Stundensatz eintragen », « Schick das an ».
+- Finanzen sur ordinateur montre toute la liste, comme le 22.12. (67 573 alors, 67 494 aujourd'hui). Les 798 px de plus sont surtout la carte Zwilling « Wirtschaftlichkeit » en haut : avec ce volume, elle ne s'affichait pas le 22.12. ; avec un petit volume, si.
