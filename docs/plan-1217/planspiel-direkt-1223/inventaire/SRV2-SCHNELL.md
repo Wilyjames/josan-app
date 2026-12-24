@@ -62,6 +62,8 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 56 | `planspiel_zeit_lesen_1223` : le droit demandé pour chaque demande de plein | 20261224001500 | environ 400 → 49 ms | FAIT au banc ; voisins en attente |
 | 57 | `zwilling_stufe5_lesen` : seuil cherché pour tout le catalogue | 20261224001600 | environ 45 → 25 ms | FAIT au banc ; voisins en attente |
 | 58 | `plan_wochen_lesen` demandé trois fois, semaines qui se recouvrent | côté app | 316 → 139 ms possibles | CHEZ Z1 |
-| 59 | `zwilling_auftrag_ja` : état lu avant le droit (PT409 au lieu de 42501) | | | À DÉCIDER par COORD4 |
+| 59 | `zwilling_auftrag_ja` : état lu avant le droit (PT409 au lieu de 42501) | 20261224001700 | aucun gain de temps, une réponse plus juste | VERTE, DANS LA FILE |
+| 60 | Prévision seulement après trois semaines | 20261224003000 (COORD2, posée) | l'app suit : c4/lot-prognose-3000-1224 | VOISINS EN COURS |
+| 61 | `zwilling_entscheidung_phase_notieren` : première étape non vérifiée | 20261224001900 | une étape impossible est refusée | VERTE, DANS LA FILE |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.

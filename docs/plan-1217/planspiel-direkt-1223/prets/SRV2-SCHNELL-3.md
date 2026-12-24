@@ -429,3 +429,21 @@ Toujours le même défaut : la même question de droit posée à chaque ligne. T
 **20261224001300** : 12 index en double que la production n'a plus, et la tâche `zwilling-vertretung-rechte-1223`. Rien à poser en production.
 **Voisins :** première moitié, 87 fichiers, 903 essais, 6 rouges. Cinq venaient de l'arbre d'essai sans `docs/` : rejoués verts. Le sixième est le balayage `garde-ausfuehrung` : `planspiel_gedaechtnis_zahlen` et `planspiel_regler_zahlen`, déjà sur la tête commune, n'y sont pas inscrites. Seconde moitié en attente.
 **Constat, à décider :** en production `zwilling_auftrag_ja` regarde si le Ja est tombé avant de vérifier le droit. Un compte sans droit qui connaît l'identifiant reçoit alors PT409 au lieu de 42501 ; il ne peut rien valider. Texte de la production gardé tel quel.
+
+## 23. Un lot, une branche (24.12., sur h108 b57acb64781)
+| Branche | Contenu | État à 07:58 |
+|---|---|---|
+| c4/lot-ja-recht-1224 @ e3a244494f6 | 20261224001700 : « Ja », le droit d'abord | verte, dans la file |
+| c4/lot-dossier-erste-note-1224 @ 89c4c6b47db | 20261224001900 : première note d'un dossier | verte, dans la file |
+| c4/lot-lese-sicht-1224 @ edef1252ab8 | 20261224001100 puis 1200 | banc en attente |
+| c4/lot-tagesbericht-team-1224 @ 5bcc6f88bf5 | 20261224001400 | banc en attente |
+| c4/lot-planspiel-zeit-1224 @ 835f7297cc9 | 20261224001500 | banc en attente |
+| c4/lot-stufe5-1224 @ 2215d928926 | 20261224001600 | banc en attente |
+| c4/lot-prognose-3000-1224 @ cddc6a537dd | prévision dès la première semaine, app seule (003000 déjà en base) ; remplace 9a5105c20ba et la 1800, à ne jamais poser | 84 essais verts, voisins en cours |
+| c4/lot-bancs-rouges-1224 @ 5af8453a698 | essais seulement : rouges d'A5 et de la base | deux bancs du Tagesbericht à rejouer |
+
+## 24. La première note d'un dossier (20261224001900)
+`zwilling_entscheidung_phase_notieren` : sans note encore, « p_von = letzte » valait NULL et la vérification ne refusait rien. Un dossier seulement gespeichert acceptait « ausgeführt → geprüft ». NULL compte maintenant pour non. L'app annonce toujours un départ permis : rien ne change pour elle. Empreinte de la production 91d9d630…, retour exact.
+
+## 25. La base du dépôt contre la photo de la production
+Le banc m02 compte 1 876 écarts : `manifest-produktion.json` est ancien. Une relecture en lecture seule (COORD2, `scripts/db-manifest.mjs`) est nécessaire. Aucun écart n'a été ajouté aux exceptions.
