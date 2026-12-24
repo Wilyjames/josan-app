@@ -432,15 +432,15 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                     : r.status.stufe === "rot" ? <span className="wchip red">{tt("fehlt")}</span> : "—"}</td>
                 </tr>))}
             </tbody></table>
-            {/* E1 (24.12.2026) : der Anschluss an die Rentabilität, in einer Zeile. */}
+          </div>
+            {/* E1 (24.12.2026) : der Anschluss an die Rentabilität, unter der Tabelle, außerhalb ihres Rollrahmens (am Telefon schnitt der Rahmen die letzte Zeile ab). */}
             {(() => { const a = anschlussRentab(res, pilot.rows); if (!a) return null; return (
-              <p className="muted" role="note" data-anker="wirtschaft.cockpit.anschluss" style={{ margin: "var(--sp-2) 0 0", fontSize: "var(--t-klein)" }}>
+              <p className="hint" role="note" data-anker="wirtschaft.cockpit.anschluss" style={{ margin: "var(--sp-2) 0 0" }}>
                 {tt("Baustellen zusammen")}: {tt("Kosten")} <b className="tnum">{euro(a.baustellen.kosten)}</b>, {tt("Ergebnis mit Plan")} <b className="tnum">{euro(a.baustellen.gewinn)}</b>.
                 {a.firma.betrag > 0 ? <>{" "}{tt("Dazu ohne Baustelle")}: <b className="tnum">{euro(a.firma.betrag)}</b>. {tt("Summe wie in der Rentabilität")}: {tt("Kosten")} <b className="tnum">{euro(a.firma.kosten)}</b>, {tt("Ergebnis mit Plan")} <b className="tnum">{euro(a.firma.gewinn)}</b>.</> : <>{" "}{tt("Das ist die Summe der Rentabilität.")}</>}
                 {a.verwaltung > 0 ? <>{" "}{tt("Verwaltungspauschale, nur hier gerechnet")}: <b className="tnum">{euro(a.verwaltung)}</b>.</> : null}
                 {lohnAblageHinweis(rentab, berlinZeit) ? <span data-anker="wirtschaft.cockpit.lohn-ablage" style={{ display: "block" }}>ℹ {lohnAblageHinweis(rentab, berlinZeit)}</span> : null}
               </p>); })()}
-          </div>
           {!pilot.rows.length && <div className="empty" style={{ marginTop: "var(--sp-2)" }}>
             <span className="empty-ic" aria-hidden="true">🎛</span>
             {tt(leerSatz("Keine Baustelle im Zeitraum."))}</div>}
