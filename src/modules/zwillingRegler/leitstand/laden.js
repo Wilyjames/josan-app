@@ -357,6 +357,26 @@ export const leitstandLeserSetzen = (f) => { LESER = typeof f === "function" ? f
 const FRUEH = new Map();   // jour|profil → { wert, ohren }
 const fruehFuer = (k) => { let f = FRUEH.get(k); if (!f) { f = { wert: null, ohren: new Set() }; FRUEH.set(k, f); } return f; };
 
+/** La lecture partagée et ses deux écritures d'historique : lancée par l'écran, ou un peu avant lui (leitstandVorab). */
+async function leitstandLauf(heute, profil, P, fr) {
+  const r = await leitstandLesen(heute, { porten: P, profil, zuerst: zuerstFuer(heute, profil), ...(fr ? { kette: (x) => { fr.wert = x; for (const o of [...fr.ohren]) o(x); } } : {}), ...(appTempoAn() || zwillingEinsAn() ? { vorziehen: leitstandVorziehen } : {}) });   /* perf:app_tempo_1223 : Versandtermin et Messung partent avec la première vague, plus l'un après l'autre (AUS : l'ordre d'hier) */
+  if ((profil === "chefin" || profil === "master") && leitstandSchnellAn()) { Promise.resolve().then(() => vorwocheSichern(r, heute, { porten: P })).catch(() => {}).then(() => prognoseSichern(r, heute, { porten: P })).catch(() => {}); return r; } if (profil === "chefin" || profil === "master") { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
+  if (profil === "chefin" || profil === "master") { try { await prognoseSichern(r, heute, { porten: P }); } catch { /* la prévision attend la prochaine ouverture */ } }   // lot F2B
+  return r;
+}
+/**
+ *  S5 24.12 (clé josan:zwilling_eins_1223) — LA LECTURE PART AVANT L'ÉCRAN. La Lage s'ouvrait, puis la Kette commençait à lire : une à deux secondes de vide au téléphone.
+ *  La même lecture, la même porte (`geteilteLesung` / `zeitGarde`) : l'écran qui se monte trouve celle-ci en route, ou finie, et n'en lance pas une seconde. Rien de plus n'est lu.
+ *  Un autre profil ou un autre jour à l'écran : elle ne lui est pas donnée. Elle ne lève jamais.
+ */
+export function leitstandVorab(heute, profil, { porten = null, lauf = leitstandLauf } = {}) {
+  try {
+    if (!heute || (profil !== "chefin" && profil !== "master") || !leitstandAn() || !zwillingEinsAn() || LESER) return null;
+    const schl = `${heute}|${profil}`, f = () => geteilteLesung(schl, () => lauf(heute, profil, porten || leitstandPorten(), fruehFuer(schl)));
+    return Promise.resolve(zwillingSchnell1216An() ? zeitGarde(schl, f) : f()).catch(() => null).finally(() => { fruehFuer(schl).wert = null; });
+  } catch { return null; }
+}
+
 /** Le crochet : { daten, neu }. AUS : jamais rien lu. */
 export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, porten = null, zuerst = false } = {}) {
   const an = leitstandAn();
@@ -371,12 +391,7 @@ export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, p
     const frueh = (x, gleich = flushSync) => { if (lebt && !ganz && x && (!j || kasse.gilt(j, heute))) { gleich(() => setD((alt) => alt || (j ? periodeStand(j, x) : x))); zahlenDa(); } }; if (fr && zuerst) { fr.ohren.add(frueh); if (fr.wert) frueh(fr.wert, (f) => f()); }   // flushSync : les mêmes lectures réveillent aussi les compteurs du menu (≈ 2 s de calcul au téléphone) ; la Kette se dessine avant eux
     (async () => {
       const P = porten || leitstandPorten();
-      const lauf = async () => {
-        const r = await leitstandLesen(heute, { porten: P, profil, zuerst: zuerstFuer(heute, profil), ...(fr ? { kette: (x) => { fr.wert = x; for (const o of [...fr.ohren]) o(x); } } : {}), ...(appTempoAn() || zwillingEinsAn() ? { vorziehen: leitstandVorziehen } : {}) });   /* perf:app_tempo_1223 : Versandtermin et Messung partent avec la première vague, plus l'un après l'autre (AUS : l'ordre d'hier) */
-        if ((profil === "chefin" || profil === "master") && leitstandSchnellAn()) { Promise.resolve().then(() => vorwocheSichern(r, heute, { porten: P })).catch(() => {}).then(() => prognoseSichern(r, heute, { porten: P })).catch(() => {}); return r; } if (profil === "chefin" || profil === "master") { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
-        if (profil === "chefin" || profil === "master") { try { await prognoseSichern(r, heute, { porten: P }); } catch { /* la prévision attend la prochaine ouverture */ } }   // lot F2B
-        return r;
-      };
+      const lauf = () => leitstandLauf(heute, profil, P, fr);
       const schl = `${heute}|${profil}`; const garde = !lesen && !porten && zwillingSchnell1216An(); const r = garde ? await zeitGarde(schl, () => (n > 0 ? lauf() : geteilteLesung(schl, lauf)), { frisch: n > 0 }) : lesen ? await lesen() : (porten || n > 0 ? await lauf() : await geteilteLesung(`${heute}|${profil}`, lauf));   /* FIX-VITESSE 1216 (perf:zwilling_schnell_1216) : ≈ 12 lectures gardées 90 s par jour et profil ; neu() relit et remplace ; AUS : la ligne d'hier */
       if (lebt && (!j || kasse.gilt(j, heute))) { ganz = true; setD(j ? periodeStand(j, r) : r); zahlenDa(); }   /* R28 : une réponse d'un autre jour (ou dépassée) est ignorée ; AUS : la ligne d'hier */
     })().finally(() => { if (fr) fr.wert = null; });
