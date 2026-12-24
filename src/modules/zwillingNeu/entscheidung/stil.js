@@ -69,7 +69,7 @@ export const ZNE_CSS = `
 .zne .zne-ruhe{padding:.875rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);color:var(--tx-body)}
 .zne .zne-nicht{padding:.625rem .875rem;border:1px dashed var(--st-warn);border-radius:.875rem;color:var(--tx-body);font-size:var(--fs-sm)}
 @media (min-width:45rem){.zne-innen .zne-knopf:not([data-art=text]){align-self:flex-start;min-width:14rem}.zne-mehr>.zne-knopf{width:fit-content}}
-.zne-unten>.zne-teil+.zne-teil{margin-top:1.25rem}
+.zne-unten>.zne-teil+.zne-teil,.zne-lohn-auf>*{margin-top:1.25rem}
 @media (min-width:75rem){.zne{max-width:64rem}}
 `;
 export function stilSetzen(doc = typeof document !== "undefined" ? document : null) {

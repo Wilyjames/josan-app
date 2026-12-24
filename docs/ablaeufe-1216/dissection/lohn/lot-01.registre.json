@@ -586,12 +586,17 @@
    ]
   },
   "src/modules/lohn/abzugSperre.js": {
-   "lignes": 61,
+   "lignes": 63,
    "tranches": [
     [
      1,
-     61,
-     "abzugSperreVon: sperrt Export und Abschluss solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind (Texte ABZUG_SPERRE_FEHLER/LAEDT); reine Garde, schreibt nichts, Schutz gegen Auszahlung ohne Lohnart 2000. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     43,
+     "abzugSperreVon: sperrt Export und Abschluss solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind (Texte ABZUG_SPERRE_FEHLER/LAEDT); reine Garde, schreibt nichts, Schutz gegen Auszahlung ohne Lohnart 2000. LOHN_QUELLEN : les sources dont l'argent du mois dépend, textes GRUNDLAGE_SPERRE_*."
+    ],
+    [
+     44,
+     63,
+     "Relu le 23.12 (2928c45179b) : planSperreText (une semaine du mois non lue ferme Export, Freigabe et Abschluss, la KW est nommée), planFrueherText (une semaine d'un mois d'avant : une phrase et une question, rien n'est fermé), lohnSperreVon : la première raison de ne pas sortir le mois, dans l'ordre plan du mois, retenues, sources, AZK, chargement ; offenerRest : reste dû d'un Vorschuss. Aucun montant calculé ici, rien d'écrit."
     ]
    ]
   },
