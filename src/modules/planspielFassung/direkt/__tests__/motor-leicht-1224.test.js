@@ -36,7 +36,7 @@ describe('der gebaute Worker', () => {
     const da = warm().flatMap((t) => t.module), alles = teile.flatMap((t) => t.module)
     for (const n of ['/src/styles.js', '/components/Bestaetigen.jsx', '/planspiel1215/host/PlanspielTor.jsx', '/planspiel1215/host/spaet.js', '/node_modules/pdf-lib/es/index.js']) expect(da.filter((m) => m.endsWith(n)), n).toEqual([])
     for (const n of Object.keys(NUR_SEITE)) expect(alles.filter((m) => m.endsWith('/' + n)), n).toEqual([])
-    for (const n of ['/planspielFassung/direkt/lauf.js', '/planspielFassung/direkt/arbeiter/motor.js', '/zwillingNeu/kern/rechner.js', '/host/KanalOrt1221.jsx']) expect(alles.some((m) => m.endsWith(n)), n).toBe(true)
+    for (const n of ['/planspielFassung/direkt/lauf.js', '/planspielFassung/direkt/arbeiter/motor.js', '/zwillingNeu/kern/rechner.js', '/host/KanalOrt1221.jsx']) expect(da.some((m) => m.endsWith(n)), n).toBe(true)   // KanalOrt : le calcul y lit le Rückzug ; froid, il ferait descendre tous les écrans
   })
   it('das kleine Stück vorab steht allein, unter 100 KB', () => {
     const v = teile.filter((t) => /^motor-vorab/.test(t.name)); expect(v).toHaveLength(1); expect(v[0].importe.filter((x) => /^motor-/.test(x))).toEqual([]); expect(zlib.gzipSync(v[0].text).length).toBeLessThan(100000)
