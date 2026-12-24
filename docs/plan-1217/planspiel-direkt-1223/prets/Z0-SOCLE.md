@@ -305,3 +305,20 @@ Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination 
 - Script d'ABNAHME-3 rejoué : 14 de ses 20 types ne sont pas dans les Stammdaten du banc, donc le mot y décide encore. Avec ces types ajoutés au catalogue : 5 remplacés, tous médicaux, aucun de trop.
 - COORD2 a compté 0 en production (dit par COORD4) : poser la migration, ne pas lancer le nettoyage.
 - Tests : 7441 verts, 3 rouges déjà rouges sur la base.
+
+## 24.12.2026 · un nombre pas fini n'est jamais montré comme un vrai nombre : c4/h98-zahl-fertig-1224 @ 626af639c0c
+
+- Pendant le compte, le bouton J et le menu montrent le dernier nombre complet du jour (même compte, même profil), sinon « … » avec « Wird gezählt » au survol pour J, et aucune pastille dans le menu. L'Entscheidungsliste, la Lage, le GF-Cockpit et le Teamleiter écrivent « Wird gezählt ».
+- Clé : zwilling:nach_planspiel_1223 (déjà allumée). Éteinte : comme avant. Au plus 20 secondes, puis le nombre qu'on a. Aucune lecture de plus.
+- Mesuré au banc avec les clés de la production, toute première ouverture : EL « … » puis 18 à 6,2 s ; QM 33 à 5,8 s ; GF 99+ à 6,4 s ; Verwaltung 70 à 4,8 s. Le menu passe de rien au nombre complet (3 à 5,5 s). Rechargement : le nombre complet est là à 1,0 s.
+- Prix : à la toute première ouverture du jour, J attend un peu plus longtemps qu'avant son nombre (EL : environ 5 s avant, 6 s maintenant).
+- Tests : 2 138 fichiers voisins, 5 fichiers rouges, tous rouges aussi sur la base.
+- CORRECTION : « 1 pendant 40 à 60 s, puis 16 » et ma comparaison menu / J (production contre tête B) étaient mesurés avec une liste de clés de h96, où il manquait 151 clés. Avec les clés d'aujourd'hui et la construction 140ac79f4ff, le défaut durait 1,5 à 2 s à la première ouverture, et n'existait pas au rechargement.
+
+## 24.12.2026 · type de document inconnu : c4/h98-typ-unbekannt-1224 @ 722559483c1
+
+- Un type que les Stammdaten ne connaissent pas ne garde plus son nom, même anodin : « Dokument » avec sa date. Avec un mot médical : « Pflichtnachweis » sans date, comme avant. Qui a dokumente.medizinisch.select lit le vrai nom dans la proposition.
+- Vaut pour les Ketten et pour les faits publiés (nachweis_laeuft_ab, pflicht_vor_einsatz).
+- Migration 20261224000400 CHANGÉE en place : elle n'était posée nulle part. Poser cette version, pas celle de bd5161337a4. Même inverse, toujours pas de nettoyage.
+- Reste : une chaîne ouverte avant ce lot avec un nom anodin garde ce nom à la lecture ; la garde du serveur la corrige au premier enregistrement des Ketten.
+- Tests : 1 066 + 2 626 verts, 0 rouge, retour de la migration compris. Pas essayé dans le navigateur.
