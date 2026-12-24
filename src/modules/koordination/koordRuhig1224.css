@@ -75,4 +75,5 @@
   .shell .content .v2e.v2e .v2lk-kette > li { padding: 10px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
   .shell .content .v2e.v2e .v2lk-kette > li b { font-weight: 600; }
   .shell .content .v2e.v2e .v2w { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .v2e.v2e .v2e-knopf[data-haupt] { border-color: var(--tinte); background: var(--tinte); color: var(--flaeche); }
 }
