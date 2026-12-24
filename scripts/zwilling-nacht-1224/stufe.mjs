@@ -58,13 +58,14 @@ try {
     await s.page.locator('[data-geste="ersatzplan-spaeter"]').click().catch(() => {}); await s.zu(); s = await auf("einsatzleiter"); await s.geh("/lage"); await s.ruhig(15000, 900);   // ein anderer Schreibtisch
     const e = s.page.locator('[data-anker="lage.ersatz-eilt"]').first(); gut("die Lage zeigt es vor „Bei dir“", await e.waitFor({ timeout: 60000 }).then(() => true, () => false));
     sag("lageEilt", glatt(await e.innerText().catch(() => ""))); await bild("eilt-lage", e); sag("ersatzplaene", glatt(await s.page.locator('[data-anker="lage.ersatzplaene"]').first().innerText().catch(() => "")));
-    await e.locator("button").click().catch(() => {}); gut("„Übernehmen“ öffnet den Ersatzplan", await s.page.locator('[data-geste="ersatzplan-uebernehmen"]').first().waitFor({ timeout: 90000 }).then(() => true, () => false));
+    await e.locator('[data-geste="ersatz-eilt-uebernehmen"]').click().catch(() => {}); gut("„Ansehen“ öffnet den Ersatzplan", await s.page.locator('[data-geste="ersatzplan-uebernehmen"]').first().waitFor({ timeout: 90000 }).then(() => true, () => false));
     await s.page.waitForTimeout(35000); await s.ruhig(15000, 900); gut("danach noch immer dieselbe eine Glocke", (await glocken()).length === 1);   // lot 6d : un passage de glockeWeg est derrière
-    await s.page.locator('[data-geste="ersatzplan-uebernehmen"]').first().click(); const dlg = s.page.locator("dialog[open]").first(); await dlg.waitFor({ timeout: 30000 }); await s.ruhig(8000, 600);
-    for (let i = 0; i < 4; i++) { const w = dlg.getByRole("button", { name: "Weglassen", exact: true }); if ((await w.count()) < 2) break; await w.last().click(); await s.page.waitForTimeout(200); }
-    await dlg.getByRole("button", { name: /^Ja/ }).first().click(); await s.page.waitForTimeout(1500); await s.ruhig(20000, 900); sag("nachJa", glatt(await dlg.innerText().catch(() => "")).slice(0, 500));
-    const nachJa = anders(planVorher, await plan()); sag("planNachJa", nachJa); gut("nach dem Ja steht der Ersatz im Plan", nachJa.length >= 1);
-    let n = 1; for (let i = 0; i < 25 && n; i++) { await s.page.waitForTimeout(2000); n = (await glocken()).filter((x) => !x.zurueckgezogenAm).length; } sag("glockeDanach", await glocken()); gut("die Glocke zieht sich von selbst zurück", n === 0); await bild("eilt-erledigt");
+    await s.page.locator('[data-geste="ersatzplan-spaeter"]').click(); const m6 = s.schreiben.length, tun = s.page.locator('[data-geste="ersatz-eilt-einsetzen"]').first(), getan = s.page.locator('[data-anker="lage.ersatz-eilt-getan"]').first();
+    sag("knopf", glatt(await tun.innerText())); await tun.click(); gut("ein Klick setzt den Ersatz ein", await getan.waitFor({ timeout: 60000 }).then(() => true, () => false)); await s.ruhig(20000, 900);
+    const nach1 = anders(planVorher, await plan()); sag("planNachKlick", nach1); gut("eine Zelle ist geändert, nur sie", nach1.length === 1); sag("getanText", glatt(await getan.innerText().catch(() => ""))); await bild("eilt-getan", getan); gut("kein Mitarbeiter hat eine Nachricht bekommen", nachrichten(s.schreiben.slice(m6)).filter((x) => /"ma:|plan_senden|ln-mail/.test(x)).length === 0); sag("nachrichtenNachKlick", nachrichten(s.schreiben.slice(m6)));
+    await s.page.locator('[data-geste="ersatz-eilt-zurueck"]').click(); await tun.waitFor({ timeout: 60000 }).catch(() => {}); await s.ruhig(20000, 900); gut("Rückgängig: der Plan ist wieder wie vorher", anders(planVorher, await plan()).length === 0); await bild("eilt-zurueck", s.page.locator('[data-anker="lage.ersatz-eilt"]').first());
+    await tun.click(); await getan.waitFor({ timeout: 60000 }).catch(() => {}); await s.ruhig(20000, 900); gut("noch einmal eingesetzt", anders(planVorher, await plan()).length === 1);
+    let n = 1; for (let i = 0; i < 25 && n; i++) { await s.page.waitForTimeout(2000); n = (await glocken()).filter((x) => !x.zurueckgezogenAm).length; } sag("glockeDanach", await glocken()); gut("die Glocke zieht sich von selbst zurück", n === 0);
     throw Object.assign(new Error("fertig"), { fertig: true });
   }
   gut("der Ersatz ist angekündigt", await s.page.locator('[data-anker="zwilling.ersatzplan-angekuendigt"]').first().waitFor({ timeout: 30000 }).then(() => true, () => false));
@@ -84,7 +85,7 @@ try {
     sag("tick", await fristVorbei()); await s.zu(); s = await auf("einsatzleiter"); await s.geh("/plan"); await s.page.waitForTimeout(30000); await s.ruhig(15000, 900);
     const a2 = await auftraege(); sag("nachNein", a2);
     gut("nach dem Nein ist kein Auftrag offen oder ausgeführt", a2.length === a1.length && a2.every((a) => !["einspruch_frist", "faellig", "ausgefuehrt"].includes(a.status)));
-    gut("nach dem Nein bleibt der Plan, wie er war", anders(planVorher, await plan()).length === 0);
+    gut("die Karte sagt, dass niemand eingesetzt wird", /Nicht eingesetzt\. Wily setzt hier niemanden ein\./.test(z.nachNeinText)); gut("nach dem Nein bleibt der Plan, wie er war", anders(planVorher, await plan()).length === 0);
   } else {
     await s.page.locator('[data-geste="ersatzplan-spaeter"]').click().catch(() => {});
     const t1 = await lage("lage-angekuendigt"); sag("lageAngekuendigt", t1); gut("die Lage nennt die Ankündigung", /Einspruch bis/.test(t1));
@@ -100,7 +101,7 @@ try {
     gut("die App hat jeden Ersatz allein eingesetzt", a2.length === a1.length && a2.every((a) => a.status === "ausgefuehrt"));
     const neu = anders(planVorher, planNach); sag("planGeaendert", neu);
     gut("der Ersatz steht im Plan, und nur er", neu.length === a2.length && a2.every((a) => neu.some((x) => x.zelle === [a.entwurf.weekTag, a.entwurf.block, a.entwurf.tag, a.entwurf.pi].join("|") && String(x.nachher).includes(a.entwurf.ersatzMaId))));
-    const t2 = await lage("lage-erledigt"); sag("lageErledigt", t2); gut("die Lage gibt Rechenschaft", /allein erledigt/.test(t2) && !/noch nichts allein/.test(t2));
+    const t2 = await lage("lage-erledigt"); sag("lageErledigt", t2); gut("die Lage gibt Rechenschaft", /Wily hat heute .*allein erledigt/.test(t2) && !/noch nichts allein/.test(t2));
     await s.zu(); s = await auf("chefin"); await s.geh("/zwilling_regler"); await s.ruhig(20000, 900);   // le retour vit chez la direction, dans « Heute passiert »
     const knopf = () => s.page.locator('[data-geste="zst-auftrag-zurueck"]'); await knopf().first().waitFor({ state: "attached", timeout: 60000 }).catch(() => {});
     await s.page.locator('[data-anker="zst.unten"] > summary').click(); await s.page.waitForTimeout(400);   // « Heute passiert » est replié

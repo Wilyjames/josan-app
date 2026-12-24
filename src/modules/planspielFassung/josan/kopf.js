@@ -67,7 +67,9 @@ export async function zwillingAntwort(v, kontext, o = {}) {
   const mitTun = v.q && v.q.art === 'wenn' && stadtSprechenAn() ? await import('../stadtSprechen/antwort.js').then((A) => A.mitErsatz, () => (f) => f) : (f) => f   // « Mach das » après « Was wäre, wenn … ausfällt? » (stadtSprechen, T1)
   try { return mitTun(await antwortHolen(v, kontext, { ...o, zeig: (f) => { da = true; clearTimeout(uhr); zeig(mitTun(f)) } })) } finally { da = true; clearTimeout(uhr) }
 }
-async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = null, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
+/** « Was passiert, wenn … ausfällt? » : le temps laissé à la ville avant de montrer la réponse rapide du Wochenplan. */
+const SCHNELL_MS = 1500
+async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = null, schnellMs = SCHNELL_MS, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
   if (v.q && v.q.art === 'besterPlan') { try { return await (await import('../../einsatzsteuerung/besterPlan/josan.js')).besterPlanAntwort({ text: v.q.roh, jetzt: jetzt() }) } catch { return alt() } }
   if (v.q && v.q.art === 'genehmigen') { try { return await (await import('../stadtSprechen/genehmigen.js')).genehmigenAntwort(v.q) } catch { return alt() } }   // T2 lot 4 : la phrase de la carte avant le geste (zwillingFolgen/), sans attendre la ville
   if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
@@ -77,16 +79,16 @@ async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = 
   const liste = plan ? async (f) => { const E = await import('../../assistent/handelnErsatz.js'); return E.ersatzLesen({ welt: await weltMitPlan(plan), ...f, jetzt: new Date(jetzt()), ...(f.posten ? { stellen: E.stellenFuer(f.posten) } : f.ids ? { stellen: E.offeneStellen(f.ids) } : {}) }) } : null
   if (v.q && v.q.nurOffen && liste) { const f = await import('./antwort.js').then((A) => A.postenAntwort(v.q, liste, { heute: heuteBerlin(jetzt()) })).catch(() => null); if (f) return v.ohneStadt ? f : mitWeg(f, v.q) }
   if (v.ohneStadt) { const w = plan && plan(), sd = (w && w.data && w.data.stammdaten) || {}, f = liste && v.q.art === 'wenn' ? await import('./antwort.js').then((A) => A.wennOhneStadt(v.q, liste, alt, { heute: heuteBerlin(jetzt()), namen: (sd.mitarbeiter || []).filter((m) => m && m.name && !m.archiviert).map((m) => m.name) })).catch(() => null) : null; return f || alt() }
-  let nr = 0, M = null, erst = null
+  let nr = 0, M = null, erst = null, schnell = null, uhr = null   // schnell : la réponse rapide, une fois à l'écran ; elle attend SCHNELL_MS que la ville réponde d'elle-même
   // S1 24.12 (ordre « optimisé et performant ») : la première lecture de la ville prend 6 à 12 s. « Was passiert, wenn … ausfällt? » et « Wer springt ein? » ont déjà une réponse vraie
   //  dans le plan que l'app tient (la liste du Planungsassistent) : elle se montre tout de suite, la ville la remplace quand elle arrive, et elle reste si la ville ne vient pas.
-  if (v.q && !v.fall && liste && v.q.art === 'wenn') { const w = plan && plan(), sd = (w && w.data && w.data.stammdaten) || {}; import('./antwort.js').then((A) => A.wennOhneStadt(v.q, liste, alt, { heute: heuteBerlin(jetzt()), namen: (sd.mitarbeiter || []).filter((m) => m && m.name && !m.archiviert).map((m) => m.name) })).then((f) => { if (nr === 0 && f) { erst = f; zeig(f) } }, () => {}) }
+  if (v.q && !v.fall && liste && v.q.art === 'wenn') { const w = plan && plan(), sd = (w && w.data && w.data.stammdaten) || {}; import('./antwort.js').then((A) => A.wennOhneStadt(v.q, liste, alt, { heute: heuteBerlin(jetzt()), namen: (sd.mitarbeiter || []).filter((m) => m && m.name && !m.archiviert).map((m) => m.name) })).then((f) => { if (nr === 0 && f) { erst = f; uhr = setTimeout(() => { if (nr === 0) { schnell = f; zeig(f) } }, schnellMs) } }, () => {}) }
   else if (v.q && !v.fall && v.q.art === 'einspringen') Promise.resolve().then(alt).then((f) => { if (nr === 0 && f && f.art === 'antwort') { erst = f; zeig(f) } }, () => {})
   // rien de gardé : la ville se lit en 6 à 8 s. La liste que l'app a déjà se montre tout de suite ; la lecture la remplace, jamais l'inverse
   if (v.q && v.q.art === 'brennt' && !v.fall) sofort(kontext.drole).then((f) => { if (nr === 0) zeig(f) }, () => {})
   const bau = async (b) => {
-    const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await (v.q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()), liste, uebernehmen: fassungGesteAn() && planer(kontext) }) : null
-    const f = await mitFall(stadt || mitWeg(alt(), v.q), v.fall, b, rechne); return stadt || v.fall ? mitStand(f, b) : f
+    const { antwortAus, mitFall, mitStand, mitStadtZeile } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await (v.q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()), liste, uebernehmen: fassungGesteAn() && planer(kontext) }) : null
+    const f = await mitFall(stadt || mitWeg(alt(), v.q), v.fall, b, rechne), g = stadt || v.fall ? mitStand(f, b) : f; return schnell ? mitStadtZeile(schnell, g) : g
   }
   try {
     M = await teile(); const b = await (lesung || M.lesung).holen(kontext.drole, (b0) => { const n = ++nr; bau(b0).then((f) => { if (n === nr && !f.ohneFaelle) zeig(f) }, () => {}) })

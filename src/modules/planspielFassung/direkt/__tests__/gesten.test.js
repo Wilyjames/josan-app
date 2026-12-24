@@ -7,6 +7,7 @@ import { NAMEN, SCHIRM, schirmFuer, schirmName } from '../gesten/tabelle.js'
 import { ANTWORT, GESTE, gesteOeffnen, gestenAnschliessen } from '../gesten/anschluss.js'
 import { teil } from '../bauer/gesten.js'
 import { teilFehler } from '../lauf.js'
+import { kontrolleZiel } from '../../../audit/abweichungVorlage.js'
 import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 
 const MO = '2026-03-02', zu = (view, mehr = {}) => linkAdresse(adresseBauen({ view, ...mehr })), g = (name, ziel) => ({ name, ziel })
@@ -24,6 +25,12 @@ describe('planspielFassung · direkt · gesten', () => {
     const id = `schicht:${MO}:3-1`, Z = form({ id, art: 'schicht', gesten: [g('Schicht besetzen', zu('plan', { montag: MO })), g('Leistungsnachweis anfordern', zu('ln', { montag: MO })), g('Tankbeleg prüfen', zu('fuel'))] })
     expect(ziel(Z, 0, 0)).toEqual(['/plan/kw10-2026/kasten-3', 'Wochenplan', 1]); expect(ziel(Z, 0, 1)).toEqual(['/ln/kw10-2026', 'Leistungsnachweise', 1, [MO, 3, 1]]); expect(ziel(Z, 0, 2)[2]).toBe(0)
     expect(stelle({ id: 'schicht:3-1' }, MO)).toEqual({ montag: MO, bi: 3, d: 1 }); expect(stelle({ id: 'schicht:2026-02-23:3-1' }, MO).montag).toBe('2026-02-23')
+  })
+  it('Kontrollbogen: nur mit dem Recht, nur Schichten ab heute, mit dem Kasten der Woche, den der Bildschirm versteht', () => {
+    const d = (i, x = {}) => ({ id: `schicht:${MO}:3-${i}`, art: 'schicht', gesten: [], ...x }), D = { montag: MO, DINGE: [[{ o: d(0) }], [{ o: d(1) }], [{ o: d(4) }], [{ o: d(5, { zustand: 'ohne' }) }], [{ o: { id: 'person:1', gesten: [] } }]], D1: { o: [0, 1, 2, 3, 4].map(() => ({ h: [] })) } }
+    expect(gestenForm(D).k).toBeUndefined(); expect(gestenForm({ ...D, bogen: '2026-03-03', offen: (v) => v !== 'postfach' }).k).toBeUndefined()
+    const k = gestenForm({ ...D, bogen: '2026-03-03' }).k; expect(k.p[1]).toBe('Baustellen-Postfach'); expect(adresseLesen(k.p[0]).view).toBe('postfach'); expect(Object.keys(k).sort()).toEqual(['1', '2', 'p'])
+    expect(k[1]).toEqual(['02.03-08.03.26|3', 1, 1]); expect(k[2]).toEqual(['02.03-08.03.26|3', 4, 0]); expect(kontrolleZiel({ kasten: k[1][0], tag: k[1][1], jetzt: !!k[1][2] })).toMatchObject({ baustelleKey: '02.03-08.03.26|3', tag: 1, jetzt: true })
   })
   it('ein Bildschirm, den das Profil nicht im Menü hat, ist als geschlossen gekennzeichnet ; die Leitung hat alle', async () => {
     const id = `schicht:${MO}:3-1`, D = { montag: MO, DINGE: [[{ o: { id, art: 'schicht', gesten: [g('Schicht besetzen', zu('plan', { montag: MO })), g('Leistungsnachweis anfordern', zu('ln', { montag: MO })), g('Tankbeleg prüfen', zu('fuel'))] }, h: 'wochenplan' }]], D1: { o: [{ h: ['Schicht besetzen', 'Leistungsnachweis anfordern', 'Tankbeleg prüfen'] }] } }

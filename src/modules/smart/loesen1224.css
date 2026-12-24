@@ -1,0 +1,27 @@
+/* 24.12.2026 · CSS-BUERO (ordre du Chef, 23:08 ; ZWILLING-LOEST-1224.md) : la zone « Jetzt lösen » dans l'app (Lage, Wily, « Das brennt »).
+   Mêmes classes et même dessin que dans la ville (planspiel-direkt-1223/seite/stil-zz9-zz-loesen.css) : un bouton plein, les autres chemins calmes, un petit bouton par ligne ;
+   après le geste, au même endroit, ce qui est fait et « Rückgängig ». Toutes les classes commencent par « loes » : rien d'autre ne change. */
+.loes.loes { display: grid; gap: 8px; margin: 12px 0 16px; padding: 0; border: 0; background: none; }
+.loes .loes-haupt { display: flex; flex-wrap: wrap; gap: 8px; }
+:is(.loes, .loes-r) button:is(.loes-ja, .loes-weg, .loes-z) { flex: 0 0 auto; width: auto; max-width: 100%; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--tinte) 18%, transparent); border-radius: 8px; background: none; box-shadow: none; color: var(--tinte); font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0; text-transform: none; text-align: center; white-space: normal; cursor: pointer; transition: background .16s ease-out, border-color .16s ease-out; }
+:is(.loes, .loes-r) button:is(.loes-weg, .loes-z):hover { background: color-mix(in srgb, var(--tinte) 5%, transparent); border-color: color-mix(in srgb, var(--tinte) 28%, transparent); }
+.loes button.loes-ja.loes-ja { border-color: var(--tinte); background: var(--tinte); color: var(--flaeche); }
+.loes button.loes-ja.loes-ja:hover { background: color-mix(in srgb, var(--tinte) 88%, var(--flaeche)); }
+:is(.loes, .loes-r) button:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; }
+:is(.loes, .loes-r) button[aria-busy="true"] { opacity: .62; cursor: progress; }
+.loes .loes-w { margin: 0; font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }
+.loes .loes-w.nein { color: var(--st-gefahr); }
+.loes.loes.fertig { grid-template-columns: 8px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; }
+.loes.fertig > i { width: 8px; height: 8px; border-radius: 50%; background: var(--st-ok); }
+.loes.fertig p { margin: 0; min-width: 0; }
+.loes.fertig p > b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.loes.fertig p > small { display: block; font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); overflow-wrap: anywhere; }
+.loes-r { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; }
+.loes-r > :first-child { min-width: 0; }
+.loes-r button.loes-z.loes-z { min-height: 36px; padding: 0 12px; }
+.loes-r .loes-s { font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media screen and (max-width: 640px) {
+  :is(.loes, .loes-r) button:is(.loes-ja, .loes-weg, .loes-z).loes-ja, .loes button.loes-weg, .loes-r button.loes-z.loes-z { min-height: 44px; }
+  .loes .loes-haupt > .loes-ja { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { :is(.loes, .loes-r) button { transition: none; } }

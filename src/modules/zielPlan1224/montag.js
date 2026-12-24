@@ -1,5 +1,5 @@
 // ZWILLING-SMART-4 · 24.12.2026 — le lundi d'une semaine gardée (jour ISO, instant UTC ou étiquette), lu à Berlin. À part : `uebernehmen.js` et `gebraucht.js` en ont besoin tous les deux.
-import { berlinTeile, isoWoche, istIsoTag } from "../v2/kern/index.js";
+import { berlinTeile, isoWoche, istIsoTag, plusTage } from "../v2/kern/index.js";
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
 export function montagVon(w) {
@@ -9,3 +9,5 @@ export function montagVon(w) {
   const t = txt(w && w.tag).slice(0, 10);
   return istIsoTag(t) ? isoWoche(t).montag : null;
 }
+/** Le lundi de la semaine de `heute`, `n` semaines plus tard (« diese Woche » 0, « nächste Woche » 1). */
+export const montagAb = (heute, n = 0) => plusTage(isoWoche(heute).montag, 7 * n);
