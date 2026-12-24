@@ -48,7 +48,7 @@ async function pasBauen(aktion, i, p0) {
     pas.schirm = { ziel: h.ziel(w, lage), name: h.zielName };
   };
   const setzen = (stand, grund) => { pas.stand = stand; pas.grund = grund; return pas; };
-  if (fehlt.length) { pas.satz = h.titel; pas.schirm = { ziel: h.ziel(w, null), name: h.zielName }; pas.fehlt = fehlt; return setzen(STAND.fehlt, "Es fehlt noch eine Angabe."); }
+  if (fehlt.length) { try { pas.satz = (h.satzOhne && h.satzOhne(w, p, fehlt)) || h.titel; } catch { pas.satz = h.titel; } pas.schirm = { ziel: h.ziel(w, null), name: h.zielName }; pas.fehlt = fehlt; return setzen(STAND.fehlt, "Es fehlt noch eine Angabe."); }
   const bereich = h.bereichVon ? h.bereichVon(w) : h.bereich;
   if (bereich && !p.darf(bereich, p.wer().drole)) { satzSetzen(null); return setzen(STAND.ohneRecht, `Dein Profil darf „${p.bereichName(bereich)}“ nicht ändern.`); }
   const lage = await lesenSicher(h, w, p);

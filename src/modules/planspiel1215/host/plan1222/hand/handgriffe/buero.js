@@ -126,6 +126,8 @@ export const aufgabe = { art: ART.aufgabe, titel: "Aufgabe zuweisen", bereich: "
   },
   pruefen: (w, l) => (l.gleiche ? "Diese Aufgabe ist schon offen." : ""),
   satz: (w, l, p) => `${p.profilName(w.besitzerRolle)} bekommt die Aufgabe „${w.titel}“ bis ${datum(w.deadline)}.`,
+  // la date manque encore : dire quand même qui reçoit quoi, sinon le pas ne dit que « Aufgabe zuweisen »
+  satzOhne: (w, p, fehlt) => (fehlt.join() === "deadline" ? `${p.profilName(w.besitzerRolle)} bekommt die Aufgabe „${w.titel}“.` : ""),
   betroffen: (w, l, p) => [p.profilName(w.besitzerRolle)],
   zurueck: { moeglich: true, satz: "Rückgängig möglich: die Aufgabe wird gelöscht." },
   async tun(w, l, p) {
