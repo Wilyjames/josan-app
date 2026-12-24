@@ -1,7 +1,7 @@
 // JOSAN HANDELN 12 (24.12.2026) — LEISTUNGSNACHWEISE EINER WOCHE FÜR EINEN KUNDEN : la fassung du plan (`lnwPlanFassung`, celle de l'écran et du planFolger), rangée par la porte de l'écran « LNW-Vorbereitung » (`nachfuehren`).
 // Seules les naissances : un LN déjà préparé n'est ni recomposé ni remplacé (`nurGeburt`). Rien ne part au Sakra ni au Kunde.
 import { txt, klein, nein, RUECKNAHME, darf, sdVon } from "../handelnBueroHilfe.js";
-import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
+import { anzeigeTag, berlinTagPlus, berlinTag, dayDate } from "../../../lib/dates.js";
 import { kurz, enthaelt, planWochen, PLAN_FEHLT, wocheDit, kwVonTag } from "./projektHilfe.js";
 
 export const LN_TUER = Object.freeze({ VORBEREITEN: "lnVorbereiten" });
@@ -12,6 +12,8 @@ export function kundenIm(satz, namen) {
   const lang = Math.max(0, ...treffer.map((n) => n.length)); return ganz.length ? treffer.filter((n) => n.length === lang) : treffer;
 }
 const tag = (v) => txt(v).slice(0, 10);
+/** Le lundi d'une semaine du plan est un instant (minuit à Berlin, écrit en UTC) : son jour se lit à Berlin. */
+const wocheTag = (w) => { const d = dayDate(w && w.monday, 0); return d ? berlinTag(d) : ""; };
 const offenText = (e) => (e.zuErgaenzen || []).filter((z) => z && z.pflicht && !z.quittung).map((z) => txt(z.label)).filter(Boolean);
 
 async function vorbereitenLesen(o) {
@@ -21,7 +23,7 @@ async function vorbereitenLesen(o) {
   const treffer = kundenIm(o.satz, [...alle.map(kundeVon), ...((sd && Array.isArray(sd.kunden) ? sd.kunden : []).map((k) => k && k.name))]); const orte = alle.filter((g) => [g.baustelle, ...(g.namen || [])].some((n) => txt(n) && enthaelt(o.satz, n)));
   const zeilen = [["Kunde", treffer.length === 1 ? treffer[0] : treffer.length ? kurz(treffer) : orte.length ? "alle an dieser Baustelle" : "fehlt"], ["Woche", mo ? `KW ${kwVonTag(mo)}, ${anzeigeTag(mo)} bis ${anzeigeTag(so)}` : "fehlt"]];
   if (treffer.length > 1) return { halt: `Mehrere Kunden heißen so. Bitte den ganzen Namen nennen. ${bsp}`, zeilen }; if ((!treffer.length && !orte.length) || !mo) return { halt: `Josan braucht den Kunden und die Woche. ${bsp}`, zeilen };
-  if (!weeks.some((w) => tag(w.monday) === mo)) return { halt: "Diese Woche ist im Plan nicht geladen.", zeilen };
+  if (!weeks.some((w) => wocheTag(w) === mo)) return { halt: "Diese Woche ist im Plan nicht geladen.", zeilen };
   const [anwesen, antraege, akten, projekte, dokumente] = await Promise.all([o.lesen.pjAnwesen(), o.lesen.pjAbwesend(), o.lesen.pjAkten(), o.lesen.pjProjekte(), o.lesen.pjDokumente()]);
   const fehlt = [!anwesen && "Anwesenheit", !antraege && "Abwesenheiten", !akten && "Akten", !projekte && "Projekte", !dokumente && "Leistungsnachweise"].filter(Boolean); if (fehlt.length) return { halt: `Nicht gelesen: ${fehlt.join(", ")}. Es wird nichts vorbereitet.`, zeilen };
   const l = alle.filter((g) => (!treffer.length || klein(kundeVon(g)) === klein(treffer[0])) && (!orte.length || orte.includes(g))); const data = { weeks, stammdaten: sd, anwesen, antraege, ...(lnProjektBueroAn() ? { bueroProjekte: projekte } : {}) };

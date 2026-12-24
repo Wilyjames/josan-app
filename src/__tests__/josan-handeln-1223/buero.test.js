@@ -37,7 +37,8 @@ beforeEach(() => {
 });
 
 it("AUS, sans profil, ou une autre phrase : null, et les portes sont celles d'hier", () => {
-  for (const s of ["Erinnere mich an die Ist-Zeiten", "Wie viele Tankbelege fehlen?", "Fordere die Unterschrift des Kunden an.", "Fordere den Führerschein von Max an", "Wer fragt die Verwaltung?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }), s).toBeNull();
+  expect(bueroBefehl("Fordere die Unterschrift des Kunden an.", { welt: WELT, kontext: M, jetzt: JETZT }).buero.id).toBe("unterschrift");   // 24.12 : la demande va à qui porte le Leistungsnachweis sur place, plus « Empfänger unbekannt »
+  for (const s of ["Erinnere mich an die Ist-Zeiten", "Wie viele Tankbelege fehlen?", "Fordere den Führerschein von Max an", "Wer fragt die Verwaltung?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }), s).toBeNull();
   expect(bueroBefehl("Fordere die fehlenden Ist-Zeiten an.", { welt: WELT, kontext: { drole: null } })).toBeNull();
   delete KARTE["josan:zwilling_eins_1223"]; const t = {};
   expect(bueroBefehl("Fordere die fehlenden Ist-Zeiten an.", { welt: WELT, kontext: M })).toBeNull(); expect(mitBueroTueren(t)).toBe(t);

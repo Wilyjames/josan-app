@@ -87,6 +87,18 @@ async function lnLesen(o) {
     schritt: { porte: BUERO_TUER.LN, args: { boxen: nur }, text: nur.length === 1 ? `Den Leistungsnachweis für ${nur[0].titel} anfordern` : `${nur.length} Leistungsnachweise anfordern` } };
 }
 
+/** « Fordere die Unterschrift des Kunden für … an » : le client n'est pas dans l'app ; la demande va à qui porte le Leistungsnachweis sur place. */
+async function unterschriftLesen(o) {
+  const wochen = wochenLesen(o.satz, o.welt, o.jetzt); if (!wochen) return { halt: "Diese Woche ist im Plan nicht geladen." };
+  const [ln, { lnBaustellenboxen, verantwortlicheDerBox }] = await Promise.all([o.lesen.ln(), import("../ln/management.js")]); if (!ln) return { halt: "Die Leistungsnachweise sind nicht gelesen. Es wird nichts gesendet." };
+  const k = klein(o.satz), leute = new Map(), orte = new Set(), alle = new Set();
+  for (const w of wochen) for (const b of lnBaustellenboxen(w, ln, sdVon(o.welt), null)) { if (!b.needsLn || !txt(b.title)) continue; alle.add(b.title); if (!k.includes(klein(b.title))) continue; orte.add(b.title);
+    for (const p of verantwortlicheDerBox(w, b.bi, sdVon(o.welt)).personen) leute.set(txt(p.id) || klein(p.name), { maId: p.id, name: p.name, text: `Bitte hol für ${b.title} die Unterschrift des Kunden auf dem Leistungsnachweis ein.` }); }
+  const zeilen = [["Woche", wochenWort(wochen)], ...(orte.size ? [["Baustelle", [...orte].join(", ")]] : [])];
+  if (!orte.size) return { halt: alle.size ? `Für welche Baustelle? Zum Beispiel: Fordere die Unterschrift des Kunden für ${[...alle][0]} an` : "In diesen Wochen braucht keine Baustelle einen Leistungsnachweis.", zeilen: alle.size ? [...zeilen, ["Baustellen", [...alle].slice(0, 8).join(" · ")]] : zeilen };
+  return nachrichten([...leute.values()], { kontext: o.kontext, welt: o.welt, erinnern: true, zeilen });
+}
+
 const AUFGABE = /^(?:bitte\s+)?(?:(?:weise|gib|erteile|stell\S*|leg\S*)\s+.*?\baufgabe\b|(?:neue\s+)?aufgabe\s+(?:für|an)\b)/iu;
 const AM_ENDE = new RegExp(`[,;]?\\s*(?:bis\\s+(?:zum\\s+|am\\s+)?|fällig\\s+(?:am\\s+)?)(${TAGWORT})\\s*[.!]*$`, "iu");
 const BRAUCHT_TITEL = "Es fehlt, was zu tun ist. Schreib es nach einem Doppelpunkt, zum Beispiel: Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis Freitag";
@@ -180,6 +192,7 @@ const GESTEN = Object.freeze([
   ...URLAUB_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen (handelnBueroUrlaub.js)
   { id: "ist", titel: "Ist-Zeiten anfordern", auftrag: "erinnern", ansichten: ["plan", "lohnauto"], recht: ["plan", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne|erinnere)\b.*(?:\bist-?zeit|\barbeitszeit|\bstundenzettel)/iu, lesen: istLesen },
   { id: "beleg", titel: "Tankbelege anfordern", auftrag: "erinnern", ansichten: ["fuel"], recht: ["kraftstoff", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*(?:\btankbeleg|\b(?:fehlenden?|offenen?)\s+belege?\b)/iu, lesen: belegLesen },
+  { id: "unterschrift", titel: "Unterschrift des Kunden anfordern", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere|hol\S*|besorg\S*)\b.*\bunterschrift\b.*\b(?:kunde\S*|auftraggeber\S*)/iu, lesen: unterschriftLesen },
   { id: "ln", titel: "Leistungsnachweise anmahnen", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere\b(?!.*unterschrift).*(?:\bfehlend|\boffen|\balle\b)|mahne\b).*(?:\bleistungsnachweis|\blns?\b)/iu, lesen: lnLesen },
   { id: "aufgabe", titel: "Aufgabe zuweisen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: AUFGABE, lesen: aufgabeLesen },
   { id: "frist", titel: "Aufgabe verschieben", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?verschieb\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: fristLesen },
