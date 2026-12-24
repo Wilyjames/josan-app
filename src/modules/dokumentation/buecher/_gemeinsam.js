@@ -12,7 +12,7 @@ import { clean, euro, fmtH } from "../../../lib/format.js";
 import { isoDay, revDate } from "../../../lib/dates.js";
 import { tagVon, tagLabel, imZeitraum, datumVon, namenMaskieren, berlinZeit } from "../logic.js";
 import { objekt, tabelle, absatz, untertitel, postenTabelle, neuesBuch } from "../buch.js";
-import { auffaelligkeit, seitText, tageZwischen } from "../regeln.js";
+import { auffaelligkeit, seitText, tageZwischen } from "../regeln.js"; import { verlaufWertText } from "./feldWorte.js";
 
 export { tagVon, tagLabel, imZeitraum, datumVon, euro, fmtH, clean, namenMaskieren };
 export { objekt, tabelle, absatz, untertitel, postenTabelle, neuesBuch };
@@ -141,9 +141,9 @@ export const istKorrektur = (aktion) => {
 
 export function korrekturenAus(verlauf = [], spanne = null, { nurDomaenen = null, aktionName = (c) => c, maskieren = [] } = {}) {
   const m = (v) => (maskieren && maskieren.length ? namenMaskieren(v, maskieren) : v);
-  const flach = (v) => (v == null || v === "" ? "" : typeof v === "object"
-    ? Object.entries(v).filter(([, x]) => x != null && x !== "").map(([k, x]) => `${k}: ${typeof x === "object" ? JSON.stringify(x) : x}`).join(" · ")
-    : String(v));
+  // 24.12.2026 : les noms de champs du code devenaient du texte imprimé
+  // (« weekTag: 21.12-27.12.26 ») ; le mot de chaque champ vit dans feldWorte.js.
+  const flach = (v) => verlaufWertText(v);
   const out = [];
   for (const e of verlauf || []) {
     if (!e || !istKorrektur(e.aktion)) continue;
