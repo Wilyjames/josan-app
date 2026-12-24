@@ -8,6 +8,7 @@ import { ersatzLauf, wasWaereLauf, variantenLauf, kennzahlen, stundenText } from
 import { distanzLage } from "../../../lib/planung/einstellungen.js";
 import { STRATEGIE_LABEL, STRATEGIE_SATZ } from "../../einsatzsteuerung/logic.js";
 import { ART, BEISPIELE, FRAGE, kastenMehrereTage, stellenVon, tauschLauf, tauschGrundText, tauschGeht, TAUSCH_UNGEPRUEFT, entfernung, naechstePersonen, warumZeilen } from "./saetze.js";
+import { NUR_FRAGEN, NUR_FRAGEN_TEXT } from "./nurFragen.js";
 import { MachbarKopf, ZuBestaetigen } from "./Machbar.jsx";
 import { IstLuecken } from "./Luecken.jsx"; import { Gemerkt, VariantenKosten } from "./VergleichSmart.jsx"; import { useGemerkt } from "./useGemerkt.js";
 import { LehreAntwort } from "./LehreAntwort.jsx"; import { UnterkunftAntwort } from "./UnterkunftAntwort.jsx";
@@ -19,11 +20,11 @@ const gruende = (f) => vorschlagGruende(f, tt).map((g) => g.text).join(" · ");
 /** Le plan lui-même dit si la personne est posée : un clic refusé par la porte ne s'affiche jamais comme fait. */
 const steht = (week, s, name) => { const z = week?.blocks?.[s.bi]?.pers?.[s.pi]?.perDay?.[s.d]; return !!z && namensSchluessel(clean(z.abgerechnet) || clean(z.gemeldet)) === namensSchluessel(name); };
 
-export function SatzBeispiele({ onWahl }) {
+export function SatzBeispiele({ onWahl, liste = BEISPIELE }) {
   return (
     <details className="ps-nicht" data-anker="planung.satz-beispiele">
-      <summary>{tt("Was kann ich schreiben?")}</summary>
-      <div className="pa2-akt">{BEISPIELE.map((b) => <button key={b} type="button" className="pa2-chip" onClick={() => onWahl(b)}>{b}</button>)}</div>
+      <summary>{tt(liste === BEISPIELE ? "Was kann ich schreiben?" : "Was kann ich fragen?")}</summary>
+      <div className="pa2-akt">{liste.map((b) => <button key={b} type="button" className="pa2-chip" onClick={() => onWahl(b)}>{b}</button>)}</div>
     </details>
   );
 }
@@ -36,6 +37,7 @@ export default function SatzAntwort(p) {
 }
 function Inhalt(p) {
   switch (p.befehl.art) {
+    case NUR_FRAGEN: return <p className="ps-satz ps-klar">{tt(NUR_FRAGEN_TEXT)}</p>;
     case ART.RUECKFRAGE: return <Rueckfrage {...p} />;
     case ART.PLANEN: return <Planen {...p} />;
     case ART.ERSATZ: return <Ersatz {...p} />;
@@ -108,7 +110,7 @@ function useLauf(rechnen, machen) {
 }
 const Laeuft = ({ e }) => <p className="ps-satz">{tt(e.fehler ? "Das ließ sich nicht berechnen." : "Wily prüft Fahrt, Bett und Fahrzeug …")}</p>;
 
-function Ersatz({ befehl, week, ctxFuer, gewichte, rechnen, onUebernehmen, tagText, auto, onErgebnis }) {
+function Ersatz({ befehl, week, ctxFuer, gewichte, rechnen, onUebernehmen, tagText, auto, onErgebnis, nurFragen = false }) {
   const [stellen] = useState(() => stellenVon(week, befehl.person.name, befehl.tage)); const wocheJetzt = useRef(week); useEffect(() => { wocheJetzt.current = week; });
   const e = useLauf(rechnen, function* (richter) { const l = []; for (const s of stellen) l.push(yield* ersatzLauf({ week, ctxFuer, gewichte, punkt: { ...s, name: befehl.person.name, art: "tuer" }, richter })); return l; });
   useAuto(auto, !stellen.length || !!e.r || !!e.fehler, () => {   // le premier nom proposé de chaque poste, par `setP` comme le bouton « Ersetzen »
@@ -129,14 +131,14 @@ function Ersatz({ befehl, week, ctxFuer, gewichte, rechnen, onUebernehmen, tagTe
         <b>{tagText(s.d)} · {s.baustelle || tt("ohne Titel")} · {s.funktion}</b>
         {!z ? <p className="ps-satz">{tt("Der Ersatz ließ sich nicht berechnen.")}</p> : da ? <p className="ps-satz ps-klar">✓ {da} {tt("ist eingetragen.")}</p> : !z.vorschlag ? <p className="ps-satz ps-offen">{offenText(z, tt)}</p> : (<>
           <p className="ps-satz ps-klar">→ {z.vorschlag}</p><p className="ps-satz">{gruende(z.fakten)}{x.kosten.minuten == null ? "" : ` · ${tt("Diese Woche")}: ${stundenText(x.kosten.wocheVorher)} → ${stundenText(x.kosten.wocheNachher)}`}</p><ZuBestaetigen fakten={z.fakten} />
-          <div className="pa2-akt"><Knopf stark data-anker="planung.satz-ja" disabled={!onUebernehmen} onClick={() => onUebernehmen({ ...s, art: "tuer" }, z.vorschlag)}>{tt("Ersetzen")}</Knopf>
-            {z.alternativen.map((a) => <button key={a.name} type="button" className="pa2-chip" title={gruende(a.fakten)} disabled={!onUebernehmen} onClick={() => onUebernehmen({ ...s, art: "tuer" }, a.name)}>{a.name}</button>)}</div>
+          {nurFragen ? (z.alternativen.length ? <p className="ps-satz">{tt("Auch möglich")}: {z.alternativen.map((a) => a.name).join(", ")}</p> : null) : <div className="pa2-akt"><Knopf stark data-anker="planung.satz-ja" disabled={!onUebernehmen} onClick={() => onUebernehmen({ ...s, art: "tuer" }, z.vorschlag)}>{tt("Ersetzen")}</Knopf>
+            {z.alternativen.map((a) => <button key={a.name} type="button" className="pa2-chip" title={gruende(a.fakten)} disabled={!onUebernehmen} onClick={() => onUebernehmen({ ...s, art: "tuer" }, a.name)}>{a.name}</button>)}</div>}
         </>)}
       </div>);
   });
 }
 
-function Tausch({ befehl, week, ctxFuer, gewichte, stammdaten, rechnen, onUebernehmen, tagText }) {
+function Tausch({ befehl, week, ctxFuer, gewichte, stammdaten, rechnen, onUebernehmen, tagText, nurFragen = false }) {
   const [start] = useState(week);
   const e = useLauf(rechnen, (richter) => tauschLauf({ week: start, a: befehl.a.name, b: befehl.b.name, d: befehl.d, ctxFuer, gewichte, stammdaten, richter }));
   if (!e.r) return <Laeuft e={e} />;
@@ -150,9 +152,9 @@ function Tausch({ befehl, week, ctxFuer, gewichte, stammdaten, rechnen, onUebern
         <b>{s.stelle.baustelle || tt("ohne Titel")} · {s.stelle.funktion}: {s.geht} → {s.kommt}</b>
         {s.ok ? <><p className="ps-satz">{gruende(s.fakten)}</p><ZuBestaetigen fakten={s.fakten} /></> : <p className="ps-satz ps-offen">{s.kommt} {tt("kann dort nicht hin")}: {tauschGrundText(s, tt)}</p>}
         {steht(week, s.stelle, s.kommt) ? <p className="ps-satz ps-klar">✓ {tt("Eingetragen")}</p>
-          : geht ? <div className="pa2-akt"><Knopf stark data-anker="planung.satz-ja" disabled={!onUebernehmen} onClick={() => onUebernehmen({ ...s.stelle, name: s.geht, art: "tuer" }, s.kommt)}>{s.kommt} {tt("eintragen")}</Knopf></div> : null}
+          : geht && !nurFragen ? <div className="pa2-akt"><Knopf stark data-anker="planung.satz-ja" disabled={!onUebernehmen} onClick={() => onUebernehmen({ ...s.stelle, name: s.geht, art: "tuer" }, s.kommt)}>{s.kommt} {tt("eintragen")}</Knopf></div> : null}
       </div>))}
-    <p className={"ps-satz" + (fertig === 1 ? " ps-offen" : "")}>{!geht ? tt(e.r.ungeprueft && e.r.seiten.every((s) => s.ok) ? TAUSCH_UNGEPRUEFT : "Der Tausch geht so nicht.") : fertig === 2 ? tt("Der Tausch ist vollständig.") : fertig === 1 ? tt("Der Tausch ist erst halb: Bitte auch die zweite Seite eintragen.") : tt("Beide Seiten gehen. Jede wird mit einem eigenen Klick eingetragen.")}</p>
+    <p className={"ps-satz" + (fertig === 1 ? " ps-offen" : "")}>{!geht ? tt(e.r.ungeprueft && e.r.seiten.every((s) => s.ok) ? TAUSCH_UNGEPRUEFT : "Der Tausch geht so nicht.") : fertig === 2 ? tt("Der Tausch ist vollständig.") : fertig === 1 ? tt("Der Tausch ist erst halb: Bitte auch die zweite Seite eintragen.") : tt(nurFragen ? "Der Tausch geht: Beide Seiten passen." : "Beide Seiten gehen. Jede wird mit einem eigenen Klick eingetragen.")}</p>
   </>);
 }
 
@@ -168,7 +170,7 @@ function Wenn({ befehl, week, ctxFuer, gewichte, rechnen, tagText }) {
   </>);
 }
 /** « Vergleiche günstigste mit wenigste Änderungen » : deux brouillons côte à côte, rien n'est écrit. */
-function Vergleich({ befehl, week, ctxFuer, stammdaten, rechnen, tagText }) {
+function Vergleich({ befehl, week, ctxFuer, stammdaten, rechnen, tagText, nurFragen = false }) {
   const e = useLauf(rechnen, (richter) => variantenLauf({ week, ctxFuer, strategien: befehl.strategien, richter })), gemerkt = useGemerkt(week);
   if (!e.r) return <Laeuft e={e} />;
   if (!e.r.gemessen) return <Laeuft e={{ fehler: true }} />;
@@ -177,7 +179,7 @@ function Vergleich({ befehl, week, ctxFuer, stammdaten, rechnen, tagText }) {
     {e.r.varianten.map((x) => (
       <div key={x.strategie} className="ps-luecke" data-anker="planung.satz-variante">
         <b>{tt(STRATEGIE_LABEL[x.strategie] || x.strategie)}</b><Zahlen x={x} /><VariantenKosten week={week} vorschlag={x.vorschlag} stammdaten={stammdaten} />
-        <div className="pa2-akt"><Knopf data-anker="planung.satz-merken" onClick={() => gemerkt.merken(x)}>{tt("Merken")}</Knopf></div>
+        {nurFragen ? null : <div className="pa2-akt"><Knopf data-anker="planung.satz-merken" onClick={() => gemerkt.merken(x)}>{tt("Merken")}</Knopf></div>}
       </div>))}
     {u.length ? <ul className="pa2-diff">{u.map((z) => <li key={`${z.bi}|${z.pi}|${z.d}`}>{tagText(z.d)} · <b>{z.baustelle || tt("ohne Titel")}</b> · {z.funktion}: {z.a || tt("offen")} ↔ {z.b || tt("offen")}</li>)}</ul>
       : <p className="ps-satz ps-klar">{tt("Beide Varianten schlagen dieselben Personen vor: die Reihenfolge ändert in dieser Woche nichts.")}</p>}

@@ -19,7 +19,7 @@ import { kanalRepository } from "../../../modules/ln/kanalRepository.js";
 import { klaerungRepository } from "../../../modules/ln/klaerung.js";
 import { lnManagementRepository } from "../../../modules/ln/managementRepository.js";
 import { rechnungRepository } from "../../../modules/ln/rechnungRepository.js";
-import { klaerungRueckweg, postfachRueckweg, anfrageRueckweg, dossierRueckweg, erloesRueckweg, nummern, INZWISCHEN } from "../../../modules/ln/rueckweg1224.js";
+import { klaerungRueckweg, postfachRueckweg, anfrageRueckweg, dossierRueckweg, erloesRueckweg, nummern } from "../../../modules/ln/rueckweg1224.js"; import { INZWISCHEN, packen, auspacken, geschrieben } from "../../rueckweg.js";
 import { boxKey } from "../../../modules/ln/management.js";
 import { projekteRepository } from "../../../modules/projekte/repository.js";
 import { grundVon, wer } from "../wer.js"; import { ich } from "../ich.js";
@@ -46,9 +46,6 @@ const nur = (grund, deckel = 1) => ({ deckel, deckelGrund: grund });
 const drei = (entwurf, ausfuehren) => ({ entwurf, deckel: 3, deckelGrund: UNWIDERRUF, ausfuehren });
 const paar = (entwurf, ausfuehren, rueckgaengig) => ({ entwurf, ausfuehren, rueckgaengig });
 /** A1 (24.12) : ce qu'il faut pour revenir voyage dans le résultat de l'ordre, en texte, SANS nom de personne ; rien d'écrit → rien à défaire. */
-const packen = (o) => JSON.stringify(o);
-const auspacken = (s) => { try { return JSON.parse(s); } catch { return null; } };
-const geschrieben = (erg, feld) => { const v = erg && erg[feld]; if (v == null || v === "") throw new Error(INZWISCHEN); return v; };
 const ohneAutor = (o) => { if (!o) return null; const { von, phaseVon, ...rest } = o; return rest; };   // eslint-disable-line no-unused-vars
 /** « Woche|Kasten|Tag » (refKey) ou l'objet de la vue → { weekTag, bi, tag }. */
 const bezug = (v) => { if (v && typeof v === "object") return v; const m = /^(.+)\|(\d+)\|(\d+)$/.exec(txt(v)); return m ? { weekTag: m[1], bi: Number(m[2]), tag: Number(m[3]) } : null; };

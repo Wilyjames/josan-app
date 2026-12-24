@@ -1370,7 +1370,7 @@
   },
   "D4.arbeitsunfall.verbandbuch": {
    "domaene": "verw",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -1418,7 +1418,7 @@
   },
   "D4.audit.auditMappeVorbereiten": {
    "domaene": "verw",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 7,
    "paie": false
   },
@@ -1430,7 +1430,7 @@
   },
   "D4.audit.nkBewertungQm": {
    "domaene": "verw",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
@@ -1460,7 +1460,7 @@
   },
   "D4.audit.qmNachfassen": {
    "domaene": "verw",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 1,
    "paie": false
   },
@@ -1562,19 +1562,19 @@
   },
   "D4.dateien.dokumentArchiv": {
    "domaene": "verw",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 1,
    "paie": false
   },
   "D4.dateien.dokumentAusgeben": {
    "domaene": "verw",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
   "D4.dateien.dokumentKorrektur": {
    "domaene": "verw",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 1,
    "paie": false
   },
@@ -1616,7 +1616,7 @@
   },
   "D4.dateien.tankbelegPostfach": {
    "domaene": "verw",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": true,
    "lohnPas": [
@@ -2145,7 +2145,7 @@
   },
   "D4.verwaltung.nachweisAblauf": {
    "domaene": "verw",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 8,
    "paie": false
   },
@@ -2163,7 +2163,7 @@
   },
   "D4.verwaltung.psaAusgabe": {
    "domaene": "verw",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },

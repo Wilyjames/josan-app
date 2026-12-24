@@ -10,6 +10,7 @@
 import { sGet, sSet, seriellesRepository, dualSchreiben } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { clean } from "../../lib/format.js";
+import { INZWISCHEN, mitGrund, nein } from "../../lib/rueckweg.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -21,10 +22,7 @@ import { ERLOES_SCHICHT_KEY, ERLOES_SCHICHT_QK, schichtNummern } from "./erloesS
 import { LN_KEY, spiegleLnRec } from "./repository.js";
 import { abgelehnteTage } from "./abgelehnteTage.js";
 
-export const INZWISCHEN = "Inzwischen geändert: nichts zurückgenommen.";
-const OHNE_GRUND = "Grund ist Pflicht";
-const mitGrund = (g) => { const t = clean(g); if (!t) throw new Error(OHNE_GRUND); return t; };
-const nein = () => { throw new Error(INZWISCHEN); };
+export { INZWISCHEN };
 const neuLesen = (k) => { try { queryClient.invalidateQueries({ queryKey: k }); } catch { /* hors React */ } };
 const glockenWeg = async (ids) => { try { if (ids.length) await notificationsRepository.zurueckziehenAlle(ids); } catch (e) { console.warn("[ln-rueckweg] Glocke", e); } };
 const liste = async (key) => { const l = await sGet(key, []); return Array.isArray(l) ? l : []; };
