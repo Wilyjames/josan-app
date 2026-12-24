@@ -49,6 +49,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - 0cce16b85035cc243bffae292311e43776d7bb97 | c4/h98-lohn-nachtrag-1224 (contient D1) | Un Nachtrag dans un mois fermé est compensé le mois suivant, au centime, et l'écran le dit (« Nachtrag nach dem Abschluss von … ») ; avant, il fallait rouvrir et refermer, sinon la différence était perdue | — | `lohn:nachtrag_ausgleich_1224`, laisser éteinte jusqu'à la relecture d'ABNAHME-3 ; elle ne vaut que pour les mois fermés après
 - e75813294d300a311a005fc66a8e87e70d8a81b6 | c4/h98-dokumente-1224 (8e4372f40db réuni avec h111 ; ne change que la fin de storage.js) | Leistungsnachweis « Annehmen » pendant une panne : la décision part seule au retour du réseau, une deuxième décision n'efface plus la première, et seuls les documents touchés repartent | — | —, à relire par ABNAHME-3 (fin de storage.js) avant la pose
 - 11a2a822e804eca2ce6b2195684d76d67b93634b | c4/fuhrpark-fahrten-1224 | Fuhrpark, « Fahrten je Fahrzeug » : tous les véhicules se lisent de nouveau l'un sous l'autre, au bureau et au téléphone (Z3 ; bâti sur 5377c162bdf) | — | —
+- 97eb712c361fe7dba202f54b5407c146cd68fb53 | c4/h98-schichtende-berlin-1224 | Mitarbeiter : la fin d'une Schicht se lit à l'heure de Berlin, même si le téléphone est réglé ailleurs ; contient aussi 9e66eb15021 (la bonne semaine), qui n'est alors plus à poser à part | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
