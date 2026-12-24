@@ -34,6 +34,10 @@ describe("Lohn lösen, bis in den Speicher", () => {
     const nochmal = await ausfuehren({ ursache: "stunden", loesung: "stunden-ist", dinge, wer: wer() }); expect(nochmal.ok).toBe(false); expect(await korrekturen()).toHaveLength(2);
     const z = await zuruecknehmen(r.zurueck, dinge, wer()); expect(z.ok).toBe(true); expect((await korrekturen()).every((x) => x.zurueckgenommen)).toBe(true);
   });
+  it("unter 8 Stunden : ohne Grund sagt der Knopf warum, mit Grund ist es geschrieben", async () => {
+    await sSet("state:ist", { [eKey(TAG, 0, 0, 0)]: { von: "07:00", bis: "12:00", st: "ok" } }); const dinge = [{ id: "stoerungen:kompass:lohn_ist_abweichung:alle" }], tun = (loesung, eingabe) => ausfuehren({ ursache: "stunden", loesung, dinge, eingabe, wer: wer() });
+    expect((await tun("stunden-ist")).ok).toBe(false); expect(await korrekturen()).toHaveLength(0); expect((await tun("stunden-ist-grund", "")).text).toContain("Es fehlt"); const r = await tun("stunden-ist-grund", "Kunde hat abgebrochen"); expect(r.ok, JSON.stringify(r)).toBe(true); expect(await korrekturen()).toMatchObject([{ minuten: 300, mindestGrund: "Kunde hat abgebrochen" }]);
+  });
   it("im strengen Lohn : zusammen bleibt die nicht gezählte Schicht offen, einzeln entscheidet der Druck", async () => {
     await sSet("state:lohnkonfig", { nurBestaetigt: true }); const alle = await ausfuehren({ ursache: "stunden", loesung: "stunden-ist", dinge: [{ id: "kompass:lohn_ist_abweichung:alle" }], wer: wer() }); expect(alle.ok).toBe(false); expect(alle.text).toContain("einzeln entscheiden"); expect(await korrekturen()).toHaveLength(0);
     const { zeitbefundAus } = await import("../../../../modules/zeitbefund/adapter.js"), sid = zeitbefundAus({ anwesen: {}, ist: await sGet("state:ist", {}), durchfuehrung: {}, antraege: [], conf: {}, zusatz: {}, week: unpackWeek(await sGet(`plan:week:${TAG}`, null)) }).find((z) => z.ist && z.ist.bis === "18:30"), ding = `kompass:lohn_ist_abweichung:${(sid.sid || `ist_abweichung_${sid.id}`).toLowerCase()}`;
