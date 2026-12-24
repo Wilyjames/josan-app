@@ -1,6 +1,6 @@
 # Les fonctions sans écran · départ pour FONCTIONS-1 et FONCTIONS-2 · 24.12.2026
 
-Mission : `compte4/reprise-1224/CINQ-FENETRES-NEUVES.md`. Cette page est à elles : elles la complètent et la tiennent à jour. Calculé par l'ancien COORD2 à 11:28 sur la production h176 (2cb1d990d49), contre le 22.12. (a638160e5ba) : 6 523 fichiers sont ouverts par un écran, 238 ne le sont par aucun.
+Mission : `compte4/reprise-1224/CINQ-FENETRES-NEUVES.md`. Cette page est à elles : elles la complètent et la tiennent à jour. Calculé par l'ancien COORD2 à 11:25 sur la production h176 (2cb1d990d49), contre le 22.12. (a638160e5ba) : 6 523 fichiers sont ouverts par un écran, 238 ne le sont par aucun.
 
 ## 1. Ce que le calcul apprend
 
