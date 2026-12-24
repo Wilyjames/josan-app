@@ -1,0 +1,35 @@
+// MA-TELEFON 24.12.2026 (ordre du Chef) — pendant que Josan écoute : qu'il écoute, et ce qu'il a compris, mot après mot, au-dessus du champ (josanUntenCss.js).
+// Rien ici n'écoute ni n'envoie : `an` et `text` viennent d'AssistentFrage, la voix reste à stimme.js.
+import { useEffect, useRef } from "react";
+import { tt } from "../../../i18n.js";
+import { endeZeigen, insBild } from "../insBild.js"; import { mitwachsen } from "../unterwegs.js";
+
+const letzteKarte = () => { const l = document.querySelectorAll(".ja .ja-faden>.ja-wechsel"); return l[l.length - 1] || null; };
+/** Le clavier s'ouvre ou se ferme : la dernière réponse, si on la regarde, garde sa question et ses boutons (« Ja ») au-dessus de la barre. */
+function beiTastatur() {
+  const karte = letzteKarte(); if (!karte || !karte.scrollIntoView) return;
+  const r = karte.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+  if (endeZeigen(karte)) karte.scrollIntoView({ block: document.documentElement.hasAttribute("data-tastatur") ? "end" : "nearest", behavior: "instant" });
+}
+const TELEFON = "(max-width:1023px)";
+
+export default function JosanHoert({ an, text, frage = null }) {
+  useEffect(() => {
+    const vv = typeof window !== "undefined" ? window.visualViewport : null; if (!vv || !vv.addEventListener) return undefined;
+    let hoch = vv.height, uhr = 0;
+    const neu = () => { const h = vv.height; if (Math.abs(h - hoch) < 80) return; hoch = h; clearTimeout(uhr); uhr = setTimeout(beiTastatur, 120); };   // pas la barre d'adresse : un clavier
+    vv.addEventListener("resize", neu);
+    return () => { vv.removeEventListener("resize", neu); clearTimeout(uhr); };
+  }, []);
+  // Mitarbeiter (`frage` : le numéro de sa dernière question, son fil n'en garde qu'une ; rien au bureau, qui a déjà ce saut) : une question neuve commence en haut, avec son titre, et ses boutons restent au-dessus de la barre.
+  // Le mot du matin, posé tout seul à l'ouverture (rien → la première), ne fait pas bouger la page.
+  const vorher = useRef(frage);
+  useEffect(() => {
+    const war = vorher.current; vorher.current = frage;
+    if (!war || !frage || frage === war || typeof window === "undefined" || !window.matchMedia || !window.matchMedia(TELEFON).matches) return undefined;
+    let aus = null; const id = requestAnimationFrame(() => { const karte = letzteKarte(); if (!karte) return; insBild(karte); if (karte.nextElementSibling) aus = mitwachsen(karte.nextElementSibling); });
+    return () => { cancelAnimationFrame(id); if (aus) aus(); };
+  }, [frage]);
+  if (!an) return null;
+  return <div className="ja-hoert" data-anker="assistent.hoert"><i aria-hidden="true" /><b role="status">{tt("Ich höre zu …")}</b>{String(text || "").trim() ? <span><em>{text}</em></span> : null}</div>;
+}
