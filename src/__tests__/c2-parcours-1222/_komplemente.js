@@ -1126,7 +1126,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 export const CSS_STYLES = Object.freeze([
   // N6 (Z3, 24.12) : le résultat d'une mesure sous sa ligne dans le registre des Abweichungen
   Object.freeze([".nk-m-liste{overflow:hidden;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}", ".nk-m-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}"]),
-  Object.freeze([".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)} .nk-m-e{order:1;flex:1 1 100%;min-width:0;overflow-wrap:anywhere;color:var(--tx-muted)} .nk-m-e b{color:var(--tx-body);font-weight:600}", ".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)}"]),
+  Object.freeze([".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)} .nk-m-e{order:1;flex:1 1 100%;min-width:0;overflow-wrap:break-word;color:var(--tx-muted)} .nk-m-e b{color:var(--tx-body);font-weight:600}", ".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)}"]),
   Object.freeze([" .nk-m{align-items:flex-start;flex-direction:column} .nk-m-e{order:0}", " .nk-m{align-items:flex-start;flex-direction:column}"]),
   // Wily dans l'app du Mitarbeiter (6c7d0fb8339, 24.12) : un peu d'air entre la phrase et la liste ; remis sur la ligne d'avant (Z3)
   Object.freeze([".jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}section.jab .jab-sub+dl{margin-top:var(--sp-2)}", ".jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}"]),
