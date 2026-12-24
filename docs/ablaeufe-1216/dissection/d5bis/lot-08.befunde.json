@@ -1044,7 +1044,7 @@
    "id": "R.selbststaendigkeit.verhalten",
    "art": "nie_gelesen",
    "regler": "zwilling_selbststaendigkeit_setzen (global und je Bereich, SelbstWahl)",
-   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:81",
+   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:83",
    "anschluss_de": "Kein Verhalten dieses Lots (ZwillingBefund-Aktionen, 40+ Panels) liest die Stufe; die Aktion des Befunds müsste die Bereichsstufe lesen (z. B. Stufe 1 = Knopf ausblenden, 4 = selbst ausführen)."
   },
   {

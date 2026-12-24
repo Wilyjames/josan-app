@@ -97,12 +97,12 @@
     [
      1,
      40,
-     "Section « Rentabilität je Kunde » : state local du filtre client, agrégation par rentabilitaetJeKunde(zeilen) (logic.js) ; aucune écriture, choix du filtre en mémoire seulement."
+     "Section « Rentabilität je Kunde » : state local du filtre client, agrégation par rentabilitaetJeKunde(zeilen) (logic.js) ; aucune écriture, choix du filtre en mémoire seulement. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      41,
      78,
-     "Tableau par client (Erlös, Lohn masqué en LOHN_NICHT_SICHTBAR si lohnUnbekannt, Kraftstoff, Material, Unterkunft, Pauschal-Umlage, Gewinn, Marge) et liste des Baustellen du filtre ; affichage pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Tableau par client (Erlös, Lohn masqué en LOHN_NICHT_SICHTBAR si lohnUnbekannt, Kraftstoff, Material, Unterkunft, Pauschal-Umlage, Gewinn, Marge) et liste des Baustellen du filtre ; affichage pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -142,7 +142,7 @@
     [
      1,
      100,
-     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
@@ -152,7 +152,7 @@
     [
      251,
      395,
-     "useRentabilitaet (l.266) calcule buildGeld + rentabilitaetGesamt ; à l'ouverture, un effet (l.363) dépose l'agrégat de Lohnkosten par lohnkostenAblegen (l.371) si torWache('lohnkosten_ablage') le permet — écriture de paie, hors dissection ; baustellenNamen lit le plan. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "useRentabilitaet (l.266) calcule buildGeld + rentabilitaetGesamt ; à l'ouverture, un effet (l.363) dépose l'agrégat de Lohnkosten par lohnkostenAblegen (l.371) si torWache('lohnkosten_ablage') le permet — écriture de paie, hors dissection ; baustellenNamen lit le plan. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      396,
@@ -172,17 +172,17 @@
     [
      916,
      1113,
-     "NachtragErloesStreifen lit projekteRepository (lecture seule) ; RentabilitaetTab : vue export (rentabilitaetExportSicht), herkunftKnopf (état local), csv() téléchargement, modèle KPI/pauschalHinweis ; long commentaire sur le typage des toasts. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "NachtragErloesStreifen lit projekteRepository (lecture seule) ; RentabilitaetTab : vue export (rentabilitaetExportSicht), herkunftKnopf (état local), csv() téléchargement, modèle KPI/pauschalHinweis ; long commentaire sur le typage des toasts. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1114,
      1240,
-     "Exports PDF/Excel (erzeugePremiumPdf/Excel, fichiers locaux), datevLohn (l.1195) ne fait que naviguer vers Lohn › Monat (paie, hors dissection), datevBuchungen (l.1215) construit le Buchungsstapel EXTF depuis state:finanzen/rechnreg/Kosten et le télécharge ; analyse (l.1237) pose DEFIZIT_SEL en sessionStorage (l.1238) puis goto('defizit'). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Exports PDF/Excel (erzeugePremiumPdf/Excel, fichiers locaux), datevLohn (l.1195) ne fait que naviguer vers Lohn › Monat (paie, hors dissection), datevBuchungen (l.1215) construit le Buchungsstapel EXTF depuis state:finanzen/rechnreg/Kosten et le télécharge ; analyse (l.1237) pose DEFIZIT_SEL en sessionStorage (l.1238) puis goto('defizit'). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1241,
      1495,
-     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1496,
@@ -232,7 +232,7 @@
     [
      376,
      637,
-     "Rendu : en-tête collant (sélecteur de Baustelle, complétude, verdict), trois niveaux d'Erlös, « Wer trägt die Lücke » avec bouton « Als Befund » (l.461, ne fait que remplir le formulaire), référence comparable (choix du Nenner en mémoire), séries KW/Monat, budget du projet, simulateur « Szenario rechnen » (l.608, aucune écriture). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Rendu : en-tête collant (sélecteur de Baustelle, complétude, verdict), trois niveaux d'Erlös, « Wer trägt die Lücke » avec bouton « Als Befund » (l.461, ne fait que remplir le formulaire), référence comparable (choix du Nenner en mémoire), séries KW/Monat, budget du projet, simulateur « Szenario rechnen » (l.608, aucune écriture). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      638,
@@ -242,42 +242,42 @@
    ]
   },
   "src/modules/statistik/components/WirtschaftCockpit.jsx": {
-   "lignes": 977,
+   "lignes": 980,
    "tranches": [
     [
      1,
      110,
-     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      111,
-     254,
-     "Calculs : Verwaltungspauschale par règle (l.113), Kennzahlen non confirmées / heures, fehlendBy (Erlös manquant, Forderungen, Lohn vorläufig, Kraftstoff estimé), pilotUebersicht, wirtschaftsAlarme (l.203) ; l'effet l.238 bâtit un lot de cloches à id déterministe stat-alarm:<rôle>:<typ>:<baustelle> pour STATISTIK_ALARM_EMPFAENGER et le met de côté (alarmGlockenVormerken l.251). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     257,
+     "Calculs : Verwaltungspauschale par règle (l.113), Kennzahlen non confirmées / heures, fehlendBy (Erlös manquant, Forderungen, Lohn vorläufig, Kraftstoff estimé), pilotUebersicht, wirtschaftsAlarme (l.203) ; l'effet l.238 bâtit un lot de cloches à id déterministe stat-alarm:<rôle>:<typ>:<baustelle> pour STATISTIK_ALARM_EMPFAENGER et le met de côté (alarmGlockenVormerken l.251). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     255,
-     348,
+     258,
+     351,
      "regelnSpeichern (l.255) valide les seuils puis wirtschaftRegelnRepository.setzen (l.281) ; darfRegeln = darfSchreiben('kosten', drole) l.293 SANS la matrice réglée ; regelnZuruecksetzen (l.294) motif obligatoire → zuruecksetzen (l.311) ; alarmOeffnen défile vers la ligne du pilotage (navigation). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     349,
-     498,
-     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     352,
+     501,
+     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     499,
-     656,
-     "BaustellenDetail : stufen d'Erlös, ursachenAusVergleich, Kennzahlen, simulation locale ; darfEntscheiden = 'entscheidung' (l.555), darfVorschlagen = 'entscheidung_vorschlag' (l.558) ; vorschlagen (l.559) → entscheidungRepository.vorschlagen (l.561) ; statusWechsel (l.566) motif si Abgelehnt/retour → entscheidungUmsetzen (l.592) ; korrigieren (l.638) → entscheidungRepository.korrigieren (l.644). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     502,
+     659,
+     "BaustellenDetail : stufen d'Erlös, ursachenAusVergleich, Kennzahlen, simulation locale ; darfEntscheiden = 'entscheidung' (l.555), darfVorschlagen = 'entscheidung_vorschlag' (l.558) ; vorschlagen (l.559) → entscheidungRepository.vorschlagen (l.561) ; statusWechsel (l.566) motif si Abgelehnt/retour → entscheidungUmsetzen (l.592) ; korrigieren (l.638) → entscheidungRepository.korrigieren (l.644). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     657,
-     866,
-     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     660,
+     869,
+     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     867,
-     977,
-     "Simulation locale (« ändert NIE die echten Daten », aucune écriture) ; nextStatus (cycle Vorgeschlagen→In Prüfung→Entschieden→In Umsetzung→Umgesetzt) ; wirkungGeste (l.940) : clé d'idempotence, deux questions Ersparnis/Mehrerlös puis entscheidungRepository.wirkungErfassen (l.970) ; c3oxPaieTag formate un jour de Berlin."
+     870,
+     980,
+     "Simulation locale (« ändert NIE die echten Daten », aucune écriture) ; nextStatus (cycle Vorgeschlagen→In Prüfung→Entschieden→In Umsetzung→Umgesetzt) ; wirkungGeste (l.940) : clé d'idempotence, deux questions Ersparnis/Mehrerlös puis entscheidungRepository.wirkungErfassen (l.970) ; c3oxPaieTag formate un jour de Berlin. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1068,8 +1068,8 @@
    "id": "statistik.wirtschaftsAlarmeMelden",
    "titre_de": "Wirtschafts-Alarme als Glocken senden",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:251",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:350",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:254",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:353",
     "src/modules/statistik/alarmGlocken.js:64",
     "src/modules/statistik/alarmGlocken.js:52"
    ],
@@ -1091,7 +1091,7 @@
     "statistik.befundAnlegen"
    ],
    "profil": "statistiker",
-   "droit": "aucun droit vérifié : l'envoi part pour tout profil qui ouvre « rentab » (src/lib/roles.js:298 menu statistiker) au premier geste src/modules/statistik/components/WirtschaftCockpit.jsx:350",
+   "droit": "aucun droit vérifié : l'envoi part pour tout profil qui ouvre « rentab » (src/lib/roles.js:298 menu statistiker) au premier geste src/modules/statistik/components/WirtschaftCockpit.jsx:353",
    "peutAussi": [
     "chefin",
     "master"
@@ -1099,7 +1099,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:251",
+     "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:254",
      "quoi": "statistik_<typ> (prognose_rot, rot_ohne_entscheidung, erloes_offen, …) → dispo:statistiker, dispo:chefin",
      "devrait": false
     }
@@ -1110,8 +1110,8 @@
    "id": "statistik.wirtschaftRegelnSetzen",
    "titre_de": "Wirtschafts-Regeln (Schwellen) ändern",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:281",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:491",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:284",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:494",
     "src/modules/statistik/entscheidungen.js:374",
     "src/modules/statistik/entscheidungen.js:389"
    ],
@@ -1121,14 +1121,14 @@
      "cible": "state:statistik_wirtschaftregeln"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln (src/modules/statistik/components/WirtschaftCockpit.jsx:451)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln (src/modules/statistik/components/WirtschaftCockpit.jsx:454)",
    "bouton": "✏ Regeln ändern → Speichern",
    "declencheur": "clic",
    "suivants": [
     "statistik.wirtschaftsAlarmeMelden"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; torWache('kosten') src/modules/statistik/entscheidungen.js:437 ; affichage darfRegeln src/modules/statistik/components/WirtschaftCockpit.jsx:293 (sans matrice réglée)",
+   "droit": "src/lib/roles.js:1374 (kosten) ; torWache('kosten') src/modules/statistik/entscheidungen.js:437 ; affichage darfRegeln src/modules/statistik/components/WirtschaftCockpit.jsx:296 (sans matrice réglée)",
    "peutAussi": [
     "chefin",
     "master"
@@ -1147,8 +1147,8 @@
    "id": "statistik.wirtschaftRegelnZuruecksetzen",
    "titre_de": "Wirtschafts-Regeln auf Standard zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:311",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:465",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:314",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:468",
     "src/modules/statistik/entscheidungen.js:411",
     "src/modules/statistik/entscheidungen.js:418"
    ],
@@ -1158,7 +1158,7 @@
      "cible": "state:statistik_wirtschaftregeln = {}"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln (src/modules/statistik/components/WirtschaftCockpit.jsx:465)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Wirtschafts-Regeln (src/modules/statistik/components/WirtschaftCockpit.jsx:468)",
    "bouton": "↺ Auf Standard zurücksetzen",
    "declencheur": "clic",
    "suivants": [
@@ -1184,8 +1184,8 @@
    "id": "statistik.entscheidungVorschlagen",
    "titre_de": "Entscheidung vorschlagen",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:561",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:861",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:564",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:864",
     "src/modules/statistik/entscheidungen.js:75",
     "src/modules/statistik/entscheidungen.js:105"
    ],
@@ -1195,7 +1195,7 @@
      "cible": "state:statistik_entscheidungen (status Vorgeschlagen)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:730)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:733)",
    "bouton": "+ Entscheidung vorschlagen → Vorschlagen",
    "declencheur": "clic",
    "suivants": [
@@ -1229,8 +1229,8 @@
    "id": "statistik.entscheidungKorrigieren",
    "titre_de": "Vorschlag korrigieren",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:644",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:796",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:647",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:799",
     "src/modules/statistik/entscheidungen.js:191",
     "src/modules/statistik/entscheidungen.js:236"
    ],
@@ -1240,7 +1240,7 @@
      "cible": "state:statistik_entscheidungen (champs corrigés, korrigiertAm)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:796)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:799)",
    "bouton": "✏ Vorschlag korrigieren → Korrigieren",
    "declencheur": "clic",
    "suivants": [
@@ -1267,10 +1267,10 @@
    "id": "statistik.entscheidungStatusSetzen",
    "titre_de": "Entscheidung im Zyklus weiterbewegen oder ablehnen",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:592",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:781",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:786",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:595",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:784",
     "src/modules/statistik/components/WirtschaftCockpit.jsx:789",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:792",
     "src/lib/befehle.metier.js:331",
     "src/modules/statistik/entscheidungen.js:123",
     "src/modules/statistik/entscheidungen.js:165"
@@ -1285,7 +1285,7 @@
      "cible": "state:statistik_entscheidungen (status, verlauf)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:778)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:781)",
    "bouton": "→ In Prüfung / Entschieden / In Umsetzung / Umgesetzt · ✗ Ablehnen (mit Grund) · ↩ Ablehnung aufheben",
    "declencheur": "clic",
    "suivants": [
@@ -1311,9 +1311,9 @@
    "id": "statistik.entscheidungWirkungErfassen",
    "titre_de": "Wirkung einer Entscheidung erfassen oder korrigieren",
    "appels": [
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:970",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:785",
-    "src/modules/statistik/components/WirtschaftCockpit.jsx:792",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:973",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:788",
+    "src/modules/statistik/components/WirtschaftCockpit.jsx:795",
     "src/modules/statistik/entscheidungen.js:276",
     "src/modules/statistik/entscheidungen.js:339"
    ],
@@ -1323,7 +1323,7 @@
      "cible": "state:statistik_entscheidungen (erreicht, wirkung, status Wirkung bestätigt / Ohne Wirkung)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:785)",
+   "ecran": "StatistikBereich › rentab › WirtschaftCockpit › Entscheidungscenter (src/modules/statistik/components/WirtschaftCockpit.jsx:788)",
    "bouton": "📏 Wirkung erfassen / ✏ Messung korrigieren",
    "declencheur": "clic",
    "suivants": [],
@@ -1602,7 +1602,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "doublons détectés par doppelVerdacht (src/modules/statistik/components/WirtschaftCockpit.jsx:234)",
+      "daten": "doublons détectés par doppelVerdacht (src/modules/statistik/components/WirtschaftCockpit.jsx:236)",
       "schwelle": "jamais supprimer seul ; proposer la mise à la corbeille d'un doublon certain",
       "sichtbar": "Verlauf eigene_kosten_geloescht + cloche statistik_kosten_zurueck au retour",
       "zurueck": "eigeneKostenWiederherstellen src/modules/statistik/repository.js:738"
@@ -1825,10 +1825,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "une Baustelle passe au rouge / Prognose rouge / Erlös manquant / données incomplètes dans le calcul du Cockpit",
-    "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:203"
+    "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:205"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:238 (effet de rendu : wirtschaftsAlarme puis alarmGlockenVormerken) — partiel : seulement écran « rentab » ouvert ET premier geste",
+    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:241 (effet de rendu : wirtschaftsAlarme puis alarmGlockenVormerken) — partiel : seulement écran « rentab » ouvert ET premier geste",
     "brancher": "calculer wirtschaftsAlarme côté serveur (cron quotidien sur state:statistik + plan + rechnreg) et émettre les cloches stat-alarm sans écran"
    },
    "signal_aus": [
@@ -1927,10 +1927,10 @@
      "profil": "statistiker",
      "ecran": "StatistikBereich › rentab › WirtschaftCockpit",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/statistik/alarmGlocken.js:89 (alarmGlockenGeste, au premier geste dans l'écran) et src/modules/statistik/components/WirtschaftCockpit.jsx:238",
+     "auto_beleg": "src/modules/statistik/alarmGlocken.js:89 (alarmGlockenGeste, au premier geste dans l'écran) et src/modules/statistik/components/WirtschaftCockpit.jsx:241",
      "regel": {
       "akteur": "autopilot",
-      "daten": "wirtschaftsAlarme(pilot.rows, regeln) src/modules/statistik/components/WirtschaftCockpit.jsx:227",
+      "daten": "wirtschaftsAlarme(pilot.rows, regeln) src/modules/statistik/components/WirtschaftCockpit.jsx:229",
       "schwelle": "statut rot/orange selon margeGruen/margeOrange",
       "sichtbar": "cloches stat-alarm à statistiker et chefin",
       "zurueck": "balai raeumeAuf src/modules/statistik/alarmGlocken.js:52 (sous clé)"
@@ -1958,10 +1958,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Baustelle rouge « Entscheidung fehlt » (Regel 13) ou alarme stat-alarm",
-    "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:429"
+    "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:432"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:199 (pilotUebersicht : entscheidungenOffen / « fehlt » au rendu)",
+    "heute": "src/modules/statistik/components/WirtschaftCockpit.jsx:201 (pilotUebersicht : entscheidungenOffen / « fehlt » au rendu)",
     "brancher": "émettre un signal « Entscheidung fehlt » par Baustelle rouge depuis le calcul serveur des alarmes"
    },
    "signal_aus": [
@@ -2014,7 +2014,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "pilot.rows (status rot, entscheidungenOffen 0) et ursachenAusVergleich (src/modules/statistik/components/WirtschaftCockpit.jsx:521)",
+      "daten": "pilot.rows (status rot, entscheidungenOffen 0) et ursachenAusVergleich (src/modules/statistik/components/WirtschaftCockpit.jsx:524)",
       "schwelle": "Baustelle rouge sans décision ouverte, Hauptursache identifiée ; problème/mesure pré-remplis depuis la cause",
       "sichtbar": "cloche « Entscheidung nötig » + Verlauf entscheidung_vorgeschlagen",
       "zurueck": "statusSetzen 'Abgelehnt' avec motif src/modules/statistik/entscheidungen.js:123"
@@ -2328,10 +2328,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "status et frist de la décision (src/modules/statistik/entscheidungen.js:123) ; nextStatus (src/modules/statistik/components/WirtschaftCockpit.jsx:932)",
+      "daten": "status et frist de la décision (src/modules/statistik/entscheidungen.js:123) ; nextStatus (src/modules/statistik/components/WirtschaftCockpit.jsx:935)",
       "schwelle": "avancer seul seulement « Vorgeschlagen → In Prüfung » à l'ouverture par le teamleiter ; Entschieden/Abgelehnt restent humains",
       "sichtbar": "Verlauf entscheidung_status + cloche à poser",
-      "zurueck": "« ↩ Ablehnung aufheben » src/modules/statistik/components/WirtschaftCockpit.jsx:789"
+      "zurueck": "« ↩ Ablehnung aufheben » src/modules/statistik/components/WirtschaftCockpit.jsx:792"
      },
      "stufen": {
       "1": "rappeler une décision en attente ou en retard (constat statistik_massnahme)",
@@ -2355,10 +2355,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "gewinn de la Baustelle avant/après (pilot.rows, src/modules/statistik/components/WirtschaftCockpit.jsx:199) et potenziel planifié",
+      "daten": "gewinn de la Baustelle avant/après (pilot.rows, src/modules/statistik/components/WirtschaftCockpit.jsx:201) et potenziel planifié",
       "schwelle": "Frist passée + mois clos de la mesure ; règle ≥ 60 % du prévu (wirkungBewerten)",
       "sichtbar": "Verlauf entscheidung_wirkung + cloche à poser",
-      "zurueck": "« ✏ Messung korrigieren » src/modules/statistik/components/WirtschaftCockpit.jsx:792"
+      "zurueck": "« ✏ Messung korrigieren » src/modules/statistik/components/WirtschaftCockpit.jsx:795"
      },
      "stufen": {
       "1": "rappeler la mesure due",
@@ -2441,7 +2441,7 @@
  ],
  "bugs": [
   {
-   "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:293",
+   "ou": "src/modules/statistik/components/WirtschaftCockpit.jsx:296",
    "quoi": "darfRegeln = darfSchreiben('kosten', drole) sans schreibRechte : l'écran juge sur le standard alors que la porte juge sur la matrice réglée (contredit le commentaire l.72-73)."
   },
   {
@@ -2499,11 +2499,11 @@
    "raison": "lohnkostenAblegen (écriture paie à l'ouverture) non vue par le grep"
   },
   {
-   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:592",
+   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:595",
    "raison": "commande befehle.metier entscheidungUmsetzen (écriture state:statistik_entscheidungen) non vue par le grep"
   },
   {
-   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:251",
+   "ort": "src/modules/statistik/components/WirtschaftCockpit.jsx:254",
    "raison": "envoi de cloches par alarmGlockenVormerken/sendeAlle (repo passé en argument) non vu par le grep"
   },
   {

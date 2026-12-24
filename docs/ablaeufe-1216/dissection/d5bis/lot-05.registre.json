@@ -431,7 +431,7 @@
     [
      1,
      117,
-     "Kopf (fix:stundenkette_wahrheit_1213, zwilling:kette_premium_1213); Importe u.a. weekEinsaetze/geplanteSchicht/NICHT_DURCHGEFUEHRT aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), praesenzBrancheVon (zeitbefund), bedingungVorlauf; freigabeStufe Glied 6 liest nur Zeitbefund-Status 'ok' (Lohnnähe), nurAbschlussStatus Monatsabschluss nur Status; schichtWeg je Schicht ja/offen/nein für Glieder 1–5 aus Durchführung/Ist/Anwesenheit/LN. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Kopf (fix:stundenkette_wahrheit_1213, zwilling:kette_premium_1213); Importe u.a. weekEinsaetze/geplanteSchicht/NICHT_DURCHGEFUEHRT aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), praesenzBrancheVon (zeitbefund), bedingungVorlauf; freigabeStufe Glied 6 liest nur Zeitbefund-Status 'ok' (Lohnnähe), nurAbschlussStatus Monatsabschluss nur Status; schichtWeg je Schicht ja/offen/nein für Glieder 1–5 aus Durchführung/Ist/Anwesenheit/LN. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      118,

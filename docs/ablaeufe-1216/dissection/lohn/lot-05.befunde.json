@@ -470,7 +470,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Änderung einer Einstellung im Lohn-Bereich.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2026"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2027"
    },
    "erkennung": {
     "heute": null,
@@ -493,7 +493,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:1050",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2026",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2027",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Glocke, kein Fakt – eine Regeländerung mit Geldwirkung bleibt still (anders als VMA/Kondition).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -539,7 +539,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Speichern der VMA-Regel in den Konditionen.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2211"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2212"
    },
    "erkennung": {
     "heute": null,
@@ -562,7 +562,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:748",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2211",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2212",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocke an chefin und lohn (src/modules/lohn/repository.js:806), aber kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",

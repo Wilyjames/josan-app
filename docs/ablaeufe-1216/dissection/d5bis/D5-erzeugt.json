@@ -288,7 +288,7 @@
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:51",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:110",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:119",
-    "src/modules/zwillingRegler/selbst/selbst.js:81"
+    "src/modules/zwillingRegler/selbst/selbst.js:83"
    ]
   },
   {
@@ -1170,7 +1170,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:58"
+    "src/modules/zwillingZustand/laden.js:68"
    ]
   },
   {
@@ -1242,7 +1242,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:66"
+    "src/modules/zwillingZustand/laden.js:76"
    ]
   },
   {
@@ -1267,7 +1267,7 @@
    "notiz": "Garde serveur « Nur wer den Plan führt » : relue sur le message d'erreur, ligne exacte à recouper.",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:77"
+    "src/modules/zwillingZustand/laden.js:87"
    ]
   },
   {

@@ -204,15 +204,6 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "f0edea4983475c2570ac452ec415da6cbc145cc2",   // Réunion : c4/app-gesamt-1223 @ c638ec8f1d7 (grande version du compte 4) dans h98 ; 14 conflits, les deux côtés
   "19f6ddeb0af0579272a4d406fa66627c8514666d",   // Réunion : h98 @ c22b3c0af98 (h97d, vitesse de Z4) dans la grande version
   "3697a800bd048efb27094d410b9ca7f5a725674e",   // Réunion : Z3 lots 24 et 25 ; sans conflit, une déclaration double (SZ) retirée à la main
-  "b1f31215172e2493703bf2484c53573028781d4c",   // Réunion : app-ma @ 84a467b1b72 (MA-TELEFON lot 4)
-  "5a307a898c13de469f5b1e2598ed6958de76373c",   // Réunion : a1-wochenplan @ fd2d9af97e0 (lot 5)
-  "6e865f8669b0f7bca5d144658232d3669f2e20fd",   // Réunion : a6-lot-7 @ 6f08ced6477
-  "785ddde9f1cfbc07a8406e0088c22f3e197409b9",   // Réunion : l'app entière (4032b698559) et la tête Zwilling, Smart et Josan (6c4556c28b4, gardes 5 et sperre-wor
-  "3def845e4f27a12d8486852fc9727e96de077f49",   // h97a : réunie avec c4/ma-tete-1223b @ 128bb9fb1a7 (app du Mitarbeiter, BON de MA-RECETTE)
-  "cf1f05fe74f36840852a80ce8c24d996926d1e30",   // Réunion : a5-mitteilungen @ 9ec620a1ce5
-  "a649d35658a51f88ce680bf7f3c42a4055803017",   // Réunion : ma-tete-1223b @ 128bb9fb1a7 (Mitarbeiter)
-  "b41e29191f72cd4a516dd3c9277b312d0f4ba04c",   // Réunion : app-a1-wochenplan @ 3c14b340e21
-  "0889cb951f4030b9c2ac8ce8849c2155006d90cd",   // Réunion : a5-mitteilungen @ 01c36446730
   "8f82d759e4cb34d7904a237a6220f65824fee10c",   // Z5 : c4/app-gesamt-1223 @ f5824bffbae dans krank-morgen (« Dein Stand » : l'absence confirmée et la Krankmeldung en attente)
   "7a74104f33d993fe487ff1bed9b1376e91d878bb",   // LOTS-RESTES : Réunion : c4/next-tout-1223, base réparée et ordre du Chef de 23:05
   "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // LOTS-RESTES : Réunion : « Kann nicht » dans le Wochenplan, le Fahrer absent, les Fahrten saisies à la main (Z

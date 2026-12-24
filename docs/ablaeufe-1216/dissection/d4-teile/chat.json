@@ -422,12 +422,12 @@
     [
      1,
      89,
-     "Règles pures des groupes Team : types (allgemein/unterweisung/projekt), nom ≤80, texte ≤4000, id d'envoi g_… ou <uid>_… sous chat:teamchat_id_drossel (l.54-73), état de Lesebestätigung, darfBestaetigungVerlangen = Verwalter d'une Unterweisung (l.85), image data-URL ≤400 000."
+     "Règles pures des groupes Team : types (allgemein/unterweisung/projekt), nom ≤80, texte ≤4000, id d'envoi g_… ou <uid>_… sous chat:teamchat_id_drossel (l.54-73), état de Lesebestätigung, darfBestaetigungVerlangen = Verwalter d'une Unterweisung (l.85), image data-URL ≤400 000. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      90,
      122,
-     "Chemin serveur (rpc l.93-98, supabase.rpc l.95) : meine/lesen/kandidaten/zitate/nachrichtInfo/nachweise/unterweisungOffenBuero (lectures) ; écritures RPC team_gruppe_anlegen(_einmal), _umbenennen, _bild_setzen, _mitglieder_setzen, _senden/_zitat_senden/_dringend_senden, _zurueckziehen, _verlassen, _bestaetigen (l.117, via geteiltSchreiben qui oublie le cache Nachweise). Droit jugé au serveur (schreiben.chat_gruppen + Verwalter, membres)."
+     "Chemin serveur (rpc l.93-98, supabase.rpc l.95) : meine/lesen/kandidaten/zitate/nachrichtInfo/nachweise/unterweisungOffenBuero (lectures) ; écritures RPC team_gruppe_anlegen(_einmal), _umbenennen, _bild_setzen, _mitglieder_setzen, _senden/_zitat_senden/_dringend_senden, _zurueckziehen, _verlassen, _bestaetigen (l.117, via geteiltSchreiben qui oublie le cache Nachweise). Droit jugé au serveur (schreiben.chat_gruppen + Verwalter, membres). · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      123,

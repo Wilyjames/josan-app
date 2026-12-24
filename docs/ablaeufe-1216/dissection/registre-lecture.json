@@ -547,7 +547,7 @@
    ]
   },
   "src/modules/dokumentation/repository.js": {
-   "lignes": 1650,
+   "lignes": 1654,
    "tranches": [
     [
      1,
@@ -561,22 +561,22 @@
     ],
     [
      561,
-     844,
-     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : LESER.statistik reçoit ohnePaie et lohnSumme : AN, ni taux, ni Konfig, ni Sonderfälle ne sont lus, seule la somme déposée par Baustelle entre, et une Baustelle avec Schichten sans somme est marquée lohnkostenFehlen ; sans l'option, la lecture d'hier. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1c3af0d27cb64630276b608f29f78e2ed2395940) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici."
+     848,
+     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : LESER.statistik reçoit ohnePaie et lohnSumme : AN, ni taux, ni Konfig, ni Sonderfälle ne sont lus, seule la somme déposée par Baustelle entre, et une Baustelle avec Schichten sans somme est marquée lohnkostenFehlen ; sans l'option, la lecture d'hier. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1c3af0d27cb64630276b608f29f78e2ed2395940) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     845,
-     1114,
+     849,
+     1118,
      "BUECHER (bauen, domaines, varianten kunde/ohneBetraege, zusammengesetzt) ; standVon (endgültig si chaque mois est geschlossen au Monatsabschluss) ; fachdatenBuch ; BILD_MAX ; bilderBlockFuer ; regelnLesen ; regelnSpeichern (droit sonder.doku_schwellen l.962, sSeriell l.972 + sSet l.978 state:dokumentation_regeln, Verlauf dokumentation_regeln_geaendert) ; zusammenstellen (dokuFehler, lecture sans écriture, livres composés Unternehmensbuch/Mitarbeiter-Chronik avec Abteilungen tombées nommées, fassung ohneBetraege, variante kunde avec photos libérées du Bautagebuch)."
     ],
     [
-     1115,
-     1384,
+     1119,
+     1388,
      "Fin de zusammenstellen (lecture tombée pendant la fabrication → refus nommé) ; fuerEmpfaenger (Teamleiter = fassung sans montants) ; archivieren (numéro serveur, PDF redessiné numéroté, garde avant dépôt, saveFile doku-<uid> l.1186, écriture du carnet dans sSeriell l.1223 + sSet l.1225, Verlauf dokumentation_archiviert) ; archivListe ; monatArchivieren (appelé par le Monatsabschluss abschluss/repository.js:290 : livre de chaque Abteilung archivé endgültig + fassung sans montants, Verlauf dokumentation_monat_archiviert) ; erstellen (archive principale + variante kunde, Verlauf dokumentation_erstellt) ; début senden (dokuFehler, empfaengerVon, dokuGeldSperre)."
     ],
     [
-     1385,
-     1650,
+     1389,
+     1654,
      "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -782,12 +782,12 @@
    ]
   },
   "src/modules/ln/components/ErloesMehrfach.jsx": {
-   "lignes": 120,
+   "lignes": 121,
    "tranches": [
     [
      1,
-     120,
-     "Unter rechnung.register_v5: Tabelle der Schichten mit mehreren Rechnungsnummern (entfernbare Marken, wenn darf → onEntfernen), Feld NummerFeld (Eingabe + datalist des Rechnungsausgangs, Akte rechnungFelder, vorschlaegeFuerSchicht nach A-Nr.) → onZuordnen([s.key], nr); zweite Tabelle « Rechnung für alle Schichten der Baustelle » (onZuordnen aller keys). Kein eigenes Schreiben: die Callbacks sind die von ErloesSchirm.setzen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     121,
+     "Unter rechnung.register_v5: Tabelle der Schichten mit mehreren Rechnungsnummern (entfernbare Marken, wenn darf → onEntfernen), Feld NummerFeld (Eingabe + datalist des Rechnungsausgangs, Akte rechnungFelder, vorschlaegeFuerSchicht nach A-Nr.) → onZuordnen([s.key], nr); zweite Tabelle « Rechnung für alle Schichten der Baustelle » (onZuordnen aller keys). Kein eigenes Schreiben: die Callbacks sind die von ErloesSchirm.setzen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -797,7 +797,7 @@
     [
      1,
      136,
-     "Écran Erlös je Schicht (LN-Management › Rechnungen, LnManagementView.jsx:811, et Statistik › Wirtschaft, StatistikBereich.jsx:2156) : lit erloesSchichtRepository.list (l.46, lecture) et state:finanzen ; darf = darfSchreiben('erloes_zuordnung', drole, schreibRechte) l.50 ; setzen → erloesSchichtRepository.zuordnen (l.66, keys d'une Schicht ou d'une Baustelle, mehrere sous register_v5) ou, numéro vide, frage() avec Begründung obligatoire puis erloesSchichtRepository.entfernen (l.73) ; toast seulement ; Geldeingang par Baustelle calculé (geldeingangJeBaustelle). Aucune cloche, aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Écran Erlös je Schicht (LN-Management › Rechnungen, LnManagementView.jsx:811, et Statistik › Wirtschaft, StatistikBereich.jsx:2156) : lit erloesSchichtRepository.list (l.46, lecture) et state:finanzen ; darf = darfSchreiben('erloes_zuordnung', drole, schreibRechte) l.50 ; setzen → erloesSchichtRepository.zuordnen (l.66, keys d'une Schicht ou d'une Baustelle, mehrere sous register_v5) ou, numéro vide, frage() avec Begründung obligatoire puis erloesSchichtRepository.entfernen (l.73) ; toast seulement ; Geldeingang par Baustelle calculé (geldeingangJeBaustelle). Aucune cloche, aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2457,7 +2457,7 @@
     [
      1,
      300,
-     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -2467,12 +2467,12 @@
     [
      601,
      900,
-     "NotationSkelett ; StellungnahmeBereich : garde darf = darfSchreiben(\"notation\", drole, schreibRechteAktuell()) l.624 ; listes offen/erledigt/offeneSchuldfragen/wartenAufEntscheid ; useSinnMelden(\"notation\", notationKonstate, …) l.658 envoie au jumeau les nombres de propositions/affaires ouvertes (Schalter zwilling:alle_sinne_1213) ; calcul live de la Bestätigungs-Quote (useBestaetigung, lecture) ; handlers save/erledigen/entscheiden/antworten/ereignisEntscheiden/punktZuruecknehmen/objektivBuchen (clientRequestId par homme+motif) ; rendu des affaires ouvertes et de celles closes par réponse mais Schuldfrage ouverte ; bascule q2An() ? NotationFakten : NotationZwilling l.881 puis section des propositions VorschlagZeile. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "NotationSkelett ; StellungnahmeBereich : garde darf = darfSchreiben(\"notation\", drole, schreibRechteAktuell()) l.624 ; listes offen/erledigt/offeneSchuldfragen/wartenAufEntscheid ; useSinnMelden(\"notation\", notationKonstate, …) l.658 envoie au jumeau les nombres de propositions/affaires ouvertes (Schalter zwilling:alle_sinne_1213) ; calcul live de la Bestätigungs-Quote (useBestaetigung, lecture) ; handlers save/erledigen/entscheiden/antworten/ereignisEntscheiden/punktZuruecknehmen/objektivBuchen (clientRequestId par homme+motif) ; rendu des affaires ouvertes et de celles closes par réponse mais Schuldfrage ouverte ; bascule q2An() ? NotationFakten : NotationZwilling l.881 puis section des propositions VorschlagZeile. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
      1044,
-     "NOTEN-ÜBERSICHT : texte d aide sous Schalter notation:hilfe_objektiv, ligne par Mitarbeiter (note objektiv via objektivAnzeige, quote, gesamt, postes), NotenPosten, boutons objektivAktionen (LN verspätet / Tankbeleg fehlt / Dokument spät) → objektivBuchen → bewertungHinzufuegen ; sélecteur du premier point pour les Mitarbeiter sans note (ersterPunktBuchen l.1044) ; section ERLEDIGT en lecture seule (details). Aucun niveau d autonomie lu, aucune cloche émise par l écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "NOTEN-ÜBERSICHT : texte d aide sous Schalter notation:hilfe_objektiv, ligne par Mitarbeiter (note objektiv via objektivAnzeige, quote, gesamt, postes), NotenPosten, boutons objektivAktionen (LN verspätet / Tankbeleg fehlt / Dokument spät) → objektivBuchen → bewertungHinzufuegen ; sélecteur du premier point pour les Mitarbeiter sans note (ersterPunktBuchen l.1044) ; section ERLEDIGT en lecture seule (details). Aucun niveau d autonomie lu, aucune cloche émise par l écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6507,17 +6507,17 @@
    ]
   },
   "src/modules/tagesbericht/components/AblaufVerwaltung.jsx": {
-   "lignes": 379,
+   "lignes": 380,
    "tranches": [
     [
      1,
-     190,
-     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand."
+     191,
+     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     190,
-     379,
-     "Liste des modèles (bouton Starten désactivé sans Anlass, Bearbeiten, Archivieren), formulaire 1–8 étapes (JosanWahl Funktion, Profil Cockpit sous clé, parties parallèles 2–4, « Verknüpfung lösen »), Laufende Abläufe : état vivant, « An ‹Funktion› weitergeben » (leitungWeitergeben l.317) pour une étape « wartet », « Weitergaben eintragen » (nachziehen l.328), « Ablauf abbrechen » avec Grund (l.336) ; NetzCockpit en tête si netz:cockpit_1202, l'écran d'hier sous « Expertenansicht ». Aucun signal émis par l'écran : seulement la Meldung locale."
+     192,
+     380,
+     "Liste des modèles (bouton Starten désactivé sans Anlass, Bearbeiten, Archivieren), formulaire 1–8 étapes (JosanWahl Funktion, Profil Cockpit sous clé, parties parallèles 2–4, « Verknüpfung lösen »), Laufende Abläufe : état vivant, « An ‹Funktion› weitergeben » (leitungWeitergeben l.317) pour une étape « wartet », « Weitergaben eintragen » (nachziehen l.328), « Ablauf abbrechen » avec Grund (l.336) ; NetzCockpit en tête si netz:cockpit_1202, l'écran d'hier sous « Expertenansicht ». Aucun signal émis par l'écran : seulement la Meldung locale. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6717,7 +6717,7 @@
     [
      1,
      226,
-     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7012,12 +7012,12 @@
     [
      1,
      240,
-     "En-tête et état : Cockpit de la Leitung sous netz:cockpit_1202 ; « Was ist das hier? » mémorisé dans localStorage ; UNE lecture groupée (151-156 : vorschläge, leitung, echtStatus, versionen, einstufung, automatik ; 167 messung après coup) ; verrou synchrone nach() ; motor() = leitungRepo.entscheiden (217) ; ja() = annehmen pour une proposition, sinon motor ja ; « Alle vermerken » un par un, arrêt au premier refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "En-tête et état : Cockpit de la Leitung sous netz:cockpit_1202 ; « Was ist das hier? » mémorisé dans localStorage ; UNE lecture groupée (151-156 : vorschläge, leitung, echtStatus, versionen, einstufung, automatik ; 167 messung après coup) ; verrou synchrone nach() ; motor() = leitungRepo.entscheiden (217) ; ja() = annehmen pour une proposition, sinon motor ja ; « Alle vermerken » un par un, arrêt au premier refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      241,
      479,
-     "Gestes : nein() = verwerfen ou motor nein ; problem() → gesten.leitungWeitergeben (249), Details ou « nicht mehr verfolgen » confirmé ; pausieren = steuerungRepo.zurueck(version pauseZiel) (267), 55000 → simulation exigée, renvoi à la Steuerung ; fortsetzen = netz_echt_fortsetzen (285, clé netz:echt_fortsetzen_1202), 42501 hors Leitung. Rendu : bannière, trois nombres, Wartet auf dich (Ja/Nein, Nachtragen), Läuft gerade (barre n/m), Probleme (un bouton), Steuern (⏸ ▶ Alles prüfen Expertenansicht). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Gestes : nein() = verwerfen ou motor nein ; problem() → gesten.leitungWeitergeben (249), Details ou « nicht mehr verfolgen » confirmé ; pausieren = steuerungRepo.zurueck(version pauseZiel) (267), 55000 → simulation exigée, renvoi à la Steuerung ; fortsetzen = netz_echt_fortsetzen (285, clé netz:echt_fortsetzen_1202), 42501 hors Leitung. Rendu : bannière, trois nombres, Wartet auf dich (Ja/Nein, Nachtragen), Läuft gerade (barre n/m), Probleme (un bouton), Steuern (⏸ ▶ Alles prüfen Expertenansicht). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      480,
@@ -7192,7 +7192,7 @@
     [
      1,
      219,
-     "Lecteur de rapport d'une personne (leitung, monté par TagesberichteTeam) : choix par carte (nom tiré de namen/email, monogramme, couleur), puis MeinTagesbericht nurLesen ; sous tagesbericht:datenschutz, LeserMitSchwaerzen passe onSchwaerzen → useSchwaerzen (:52-54, repository.schwaerzen) : la leitung noircit le texte d'autrui (serveur juge, 42501) ; boutons « Weiter » (Bericht suivant du jour), « Aufgaben bearbeiten » (ouvre le Stamm), menu « Aa » téléphone. Seule écriture : Schwärzen via hook."
+     "Lecteur de rapport d'une personne (leitung, monté par TagesberichteTeam) : choix par carte (nom tiré de namen/email, monogramme, couleur), puis MeinTagesbericht nurLesen ; sous tagesbericht:datenschutz, LeserMitSchwaerzen passe onSchwaerzen → useSchwaerzen (:52-54, repository.schwaerzen) : la leitung noircit le texte d'autrui (serveur juge, 42501) ; boutons « Weiter » (Bericht suivant du jour), « Aufgaben bearbeiten » (ouvre le Stamm), menu « Aa » téléphone. Seule écriture : Schwärzen via hook. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7312,12 +7312,12 @@
     [
      1,
      300,
-     "Référentiel de la GF : useStamm, onglets Funktionen/Aufgaben/Zuordnungen/Übergabe/Personen/Einstellungen ; chaque geste fabrique des ops (stammOps.js) jugées localement (opsPruefen) puis aperçu « Was sich ändert » ; speichern (:160) → lage.schreiben ou tagesberichtRepository.stammSchreiben (:165) en bloc ; sous tagesbericht:fristen, un renommage déplace la Frist (fristUmziehen :175) ; la GF n'est jamais proposée (schreibt false) ; fokus « Aufgaben von » depuis le lecteur ; Funktionen : ordre, renommer, archiver, anlegen."
+     "Référentiel de la GF : useStamm, onglets Funktionen/Aufgaben/Zuordnungen/Übergabe/Personen/Einstellungen ; chaque geste fabrique des ops (stammOps.js) jugées localement (opsPruefen) puis aperçu « Was sich ändert » ; speichern (:160) → lage.schreiben ou tagesberichtRepository.stammSchreiben (:165) en bloc ; sous tagesbericht:fristen, un renommage déplace la Frist (fristUmziehen :175) ; la GF n'est jamais proposée (schreibt false) ; fokus « Aufgaben von » depuis le lecteur ; Funktionen : ordre, renommer, archiver, anlegen. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      539,
-     "Aufgaben (renommer / entfällt ab date, FristStamm), Zuordnungen (haupt/vertretung, Rang et « geteilt » sous design+vertretung, beenden ab), « Funktion übergeben » (la personne d'avant devient Vertretung), Personen (Standardzeit, couleur), Einstellungen (Standardzeit du bureau) ; rendu de l'aperçu Speichern/Verwerfen, 40001 → « Neu laden ». Aucune cloche aux personnes dont la fonction ou la tâche change."
+     "Aufgaben (renommer / entfällt ab date, FristStamm), Zuordnungen (haupt/vertretung, Rang et « geteilt » sous design+vertretung, beenden ab), « Funktion übergeben » (la personne d'avant devient Vertretung), Personen (Standardzeit, couleur), Einstellungen (Standardzeit du bureau) ; rendu de l'aperçu Speichern/Verwerfen, 40001 → « Neu laden ». Aucune cloche aux personnes dont la fonction ou la tâche change. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7412,12 +7412,12 @@
     [
      1,
      300,
-     "Espace « Tagesberichte · Team » / « Digitaler Zwilling » de la Leitung (vue tagesberichte_team, ouverte par istAdmin = sonder.vollzugriff, src/legacy/App.jsx:4037) : onglets Cockpit/Kalender/Lesen/Stamm + Stand, Aufträge, Vorschläge(Lernen), Vertretung, Ziele, Abläufe sous leurs clés ; ordre design / Zwilling ; « Nur lesen » pour l'Admin (NUR_LESEN_REITER) ; AblaufVerwaltung chargé paresseusement ; périodes jahr/monat/kw ; namenAus depuis dispoKontenLesen. L'écran n'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Espace « Tagesberichte · Team » / « Digitaler Zwilling » de la Leitung (vue tagesberichte_team, ouverte par istAdmin = sonder.vollzugriff, src/legacy/App.jsx:4037) : onglets Cockpit/Kalender/Lesen/Stamm + Stand, Aufträge, Vorschläge(Lernen), Vertretung, Ziele, Abläufe sous leurs clés ; ordre design / Zwilling ; « Nur lesen » pour l'Admin (NUR_LESEN_REITER) ; AblaufVerwaltung chargé paresseusement ; périodes jahr/monat/kw ; namenAus depuis dispoKontenLesen. L'écran n'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      573,
-     "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7577,12 +7577,12 @@
     [
      1,
      300,
-     "Onglet Ziele de la Leitung (clé tagesbericht:ziele) : Gesten d'un Funktionsziel actif (MesspunktForm → messpunkt, Meilenstein coché :54, Ja/Nein :63, Abschließen avec Ergebnis/Warum :84, Archivieren :68) via useZieleSchreiben (hooks.js → repository.js:650 tagesbericht_ziele_schreiben, lot tagesbericht3) ; FunktionszielForm :97 (trimestre civil, messart, jusqu'à 12 jalons) ; EntwicklungszielForm :171 (vereinbart mit der Person, sans résultat) ; Hindernis-Tafel retirée (DSGVO2). Variante design. Aucune ligne extraite."
+     "Onglet Ziele de la Leitung (clé tagesbericht:ziele) : Gesten d'un Funktionsziel actif (MesspunktForm → messpunkt, Meilenstein coché :54, Ja/Nein :63, Abschließen avec Ergebnis/Warum :84, Archivieren :68) via useZieleSchreiben (hooks.js → repository.js:650 tagesbericht_ziele_schreiben, lot tagesbericht3) ; FunktionszielForm :97 (trimestre civil, messart, jusqu'à 12 jalons) ; EntwicklungszielForm :171 (vereinbart mit der Person, sans résultat) ; Hindernis-Tafel retirée (DSGVO2). Variante design. Aucune ligne extraite. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      355,
-     "Rendu classique : cartes des Funktionsziele avec Gesten, liste des Entwicklungsziele (nom, titre, période, Stand tenu par la personne), puis les deux formulaires ; aucun tri ni comparaison entre personnes ; aucune écriture directe."
+     "Rendu classique : cartes des Funktionsziele avec Gesten, liste des Entwicklungsziele (nom, titre, période, Stand tenu par la personne), puis les deux formulaires ; aucun tri ni comparaison entre personnes ; aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7682,7 +7682,7 @@
     [
      1,
      300,
-     "Fonctions PURES des Lagen du « Digitaler Zwilling » premium : Übersicht (abgegeben, ungelesen, quote, ungedeckt → bouton « Vertretung regeln »), Kalender, Berichte, Offene Berichte (bouton « erinnern » = zuAnker vers le bouton existant d'ErfassungsStand, aucun envoi ici), Aufträge, Vertretung, Ziele (« Funktionsziel anlegen » focus), Lernen (propositions par fonction), Stamm, Abläufe/Netz (warten, probleme). zuAnker ne fait que défiler/focaliser. Non lu = « nicht gemessen », jamais 0. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Fonctions PURES des Lagen du « Digitaler Zwilling » premium : Übersicht (abgegeben, ungelesen, quote, ungedeckt → bouton « Vertretung regeln »), Kalender, Berichte, Offene Berichte (bouton « erinnern » = zuAnker vers le bouton existant d'ErfassungsStand, aucun envoi ici), Aufträge, Vertretung, Ziele (« Funktionsziel anlegen » focus), Lernen (propositions par fonction), Stamm, Abläufe/Netz (warten, probleme). zuAnker ne fait que défiler/focaliser. Non lu = « nicht gemessen », jamais 0. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -8152,7 +8152,7 @@
     [
      291,
      579,
-     "annehmen (l.321) : départ existant gesten.starten (l.332) puis décision angenommen (l.337), idempotence localStorage 14 jours ; verwerfen (l.351) ; vieillissement sans verworfen automatique (NETZ_ALT_TAGE 14, nachAlter l.371). Repositories : verbindungen (lecture l.404, entscheiden l.412 bornée 0–1), steuerung (verlauf l.438-439, versionen l.443, simulationMelden l.446, anwenden l.452 exige la simulation, zurueck l.457, fortsetzen l.462 netz_echt_fortsetzen), schutzListe (l.479), einstufung (lesen l.488, einstufen l.491 « frei » exige bestaetigt), automatik (l.500), messung (l.507), leitung (lesen l.519, entscheiden l.523 sur UN jeton pt_…). Clés des liens S100–S112 lues par schalterAn (l.533-566), fristText ADAC/Miete (l.573). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne."
+     "annehmen (l.321) : départ existant gesten.starten (l.332) puis décision angenommen (l.337), idempotence localStorage 14 jours ; verwerfen (l.351) ; vieillissement sans verworfen automatique (NETZ_ALT_TAGE 14, nachAlter l.371). Repositories : verbindungen (lecture l.404, entscheiden l.412 bornée 0–1), steuerung (verlauf l.438-439, versionen l.443, simulationMelden l.446, anwenden l.452 exige la simulation, zurueck l.457, fortsetzen l.462 netz_echt_fortsetzen), schutzListe (l.479), einstufung (lesen l.488, einstufen l.491 « frei » exige bestaetigt), automatik (l.500), messung (l.507), leitung (lesen l.519, entscheiden l.523 sur UN jeton pt_…). Clés des liens S100–S112 lues par schalterAn (l.533-566), fristText ADAC/Miete (l.573). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

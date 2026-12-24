@@ -1792,7 +1792,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/components/RechnungAbgleich.jsx:503 (e.reg.offen)",
-      "src/modules/ln/components/ErloesMehrfach.jsx:73 (statut du registre)"
+      "src/modules/ln/components/ErloesMehrfach.jsx:74 (statut du registre)"
      ],
      "schwelle": "Rechnung confirmée et registre offen ≤ 0,005 € avec date d'encaissement connue",
      "sichtbar": "pastille « bezahlt <date> » + cloche groupée à chefin/lnb",

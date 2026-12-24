@@ -17342,7 +17342,7 @@
        "art": "verlauf",
        "typ": "dokumentation_erstellt (unveraendert si même empreinte) + dokumentation_archiviert (l.1231)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1328"
+       "beleg": "src/modules/dokumentation/repository.js:1332"
       },
       {
        "art": "toast",
@@ -17389,7 +17389,7 @@
      "gesteId": "dokumentation.senden",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:199",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:194",
-     "rechtZeile": "src/modules/dokumentation/repository.js:1366",
+     "rechtZeile": "src/modules/dokumentation/repository.js:1370",
      "ausloeser": {
       "art": "klick"
      },
@@ -17398,13 +17398,13 @@
        "art": "cloche",
        "typ": "« Dokumentation <Abteilung> — <Zeitraum> » au destinataire choisi (info), la pièce s'ouvre au Datencenter",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1444"
+       "beleg": "src/modules/dokumentation/repository.js:1448"
       },
       {
        "art": "verlauf",
        "typ": "dokumentation_gesendet",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1457"
+       "beleg": "src/modules/dokumentation/repository.js:1461"
       }
      ],
      "quelle": "D2"
@@ -17433,7 +17433,7 @@
      "gesteId": "dokumentation.schwellenSpeichern",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:242",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:238",
-     "rechtZeile": "src/modules/dokumentation/repository.js:966",
+     "rechtZeile": "src/modules/dokumentation/repository.js:970",
      "ausloeser": {
       "art": "klick"
      },
@@ -17442,7 +17442,7 @@
        "art": "verlauf",
        "typ": "dokumentation_regeln_geaendert (vorher/nachher)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:985"
+       "beleg": "src/modules/dokumentation/repository.js:989"
       }
      ],
      "quelle": "D2"
@@ -23179,7 +23179,7 @@
      ],
      "gesteId": "tagesbericht.ablaufVorlageSpeichern",
      "geste": "src/modules/tagesbericht/ablaufRepository.js:85",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:146",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:147",
      "rechtZeile": "supabase/migrations/20261125270000_tagesbericht_ablauf.sql:212",
      "ausloeser": {
       "art": "klick"
@@ -23189,7 +23189,7 @@
        "art": "toast",
        "typ": "Meldung « Ablauf gespeichert. » à l'écran seulement",
        "an": [],
-       "beleg": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:121"
+       "beleg": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:122"
       }
      ],
      "quelle": "D2"
@@ -23209,7 +23209,7 @@
      ],
      "gesteId": "tagesbericht.qeAnlegen",
      "geste": "src/modules/tagesbericht/ablaufRepository.js:107",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:174",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:175",
      "rechtZeile": "supabase/migrations/20261202000100_netz_qe_saisie.sql:149",
      "ausloeser": {
       "art": "klick"
@@ -23241,7 +23241,7 @@
      ],
      "gesteId": "tagesbericht.ablaufStarten",
      "geste": "src/modules/tagesbericht/ablaufKette.js:155",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:204",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:205",
      "rechtZeile": "src/lib/roles.js:1721",
      "ausloeser": {
       "art": "klick"
@@ -23408,7 +23408,7 @@
      ],
      "gesteId": "tagesbericht.ablaufDossierLeitung",
      "geste": "src/modules/tagesbericht/ablaufKette.js:155",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:315",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:316",
      "rechtZeile": "src/lib/roles.js:1721",
      "ausloeser": {
       "art": "klick"
@@ -38448,8 +38448,8 @@
       "master"
      ],
      "gesteId": "statistik.wirtschaftRegelnSetzen",
-     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:281",
-     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:451",
+     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:284",
+     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:454",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38480,8 +38480,8 @@
       "master"
      ],
      "gesteId": "statistik.wirtschaftRegelnZuruecksetzen",
-     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:311",
-     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:465",
+     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:314",
+     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:468",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38511,7 +38511,7 @@
       "master"
      ],
      "gesteId": "statistik.wirtschaftsAlarmeMelden",
-     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:251",
+     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:254",
      "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:71",
      "rechtZeile": "src/lib/roles.js:298",
      "ausloeser": {
@@ -38522,7 +38522,7 @@
        "art": "glocke",
        "typ": "statistik_<typ> (prognose_rot, rot_ohne_entscheidung, erloes_offen, …) → dispo:statistiker, dispo:chefin",
        "an": [],
-       "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:251"
+       "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:254"
       }
      ],
      "quelle": "D4"
@@ -38561,8 +38561,8 @@
       "teamleiter"
      ],
      "gesteId": "statistik.entscheidungVorschlagen",
-     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:561",
-     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:730",
+     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:564",
+     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:733",
      "rechtZeile": "src/lib/roles.js:1403",
      "ausloeser": {
       "art": "klick"
@@ -38599,8 +38599,8 @@
       "teamleiter"
      ],
      "gesteId": "statistik.entscheidungKorrigieren",
-     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:644",
-     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:796",
+     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:647",
+     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:799",
      "rechtZeile": "src/lib/roles.js:1403",
      "ausloeser": {
       "art": "klick"
@@ -38881,8 +38881,8 @@
       "master"
      ],
      "gesteId": "statistik.entscheidungStatusSetzen",
-     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:592",
-     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:778",
+     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:595",
+     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:781",
      "rechtZeile": "src/lib/roles.js:1375",
      "ausloeser": {
       "art": "klick"
@@ -38913,8 +38913,8 @@
       "master"
      ],
      "gesteId": "statistik.entscheidungWirkungErfassen",
-     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:970",
-     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:785",
+     "geste": "src/modules/statistik/components/WirtschaftCockpit.jsx:973",
+     "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:788",
      "rechtZeile": "src/lib/roles.js:1375",
      "ausloeser": {
       "art": "klick"
@@ -53041,38 +53041,6 @@
      "bereich": "plan",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1096",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    }
-   ]
-  },
-  {
-   "id": "material_repository",
-   "name": "Material",
-   "profil": "material",
-   "ausloeser": "Ein Geste im Schirm App.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Material: Lesen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Material: Lesen"
-      }
-     ],
-     "profil": "material",
-     "auch": [
-      "einsatzleiter"
-     ],
-     "gesteId": "scan.src/modules/material/repository.js:3763",
-     "geste": "src/modules/material/repository.js:3763",
-     "schirm": "src/legacy/App.jsx:4434",
-     "bereich": "material",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
      },
