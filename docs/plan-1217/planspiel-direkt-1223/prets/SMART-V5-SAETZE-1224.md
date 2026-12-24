@@ -2,7 +2,7 @@
 
 Chaque phrase de V5 §4.2 (questions et ordres par domaine), §7.4, §7.5, §8 et §3, tapée chez Josan dans l'app montée au banc, sous le profil de son domaine. Monde inventé, clés de la production, base `c4/josan-fragen-1224` @ 0a910d012b5. Lot de ce tableau : `c4/z0-smart-v5-1224`, tête 05c33f3baff (contient b766fbf51b9), pas en ligne. L'assistant s'appelle Wily depuis 16:21 (F/WILY-1224.md) ; les phrases ont été jouées avant, sans « Wily, … » devant. Les noms du concept sont remplacés par ceux du monde inventé. Aucun « Ja » n'a été donné : une carte est lue, puis refermée.
 
-Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 39 valeurs vérifiées justes, 1 fausse (réparée), 1 douteuse, 17 réponses à côté ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
+Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 40 valeurs vérifiées justes, 1 fausse (réparée), 1 douteuse, 1 pas tranchée, 17 réponses à côté ; restent environ 65 réponses pas encore comparées ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
 
 | Résultat | Phrases |
 |---|---|
@@ -66,7 +66,7 @@ Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle
 ## Réponses comparées à la base du banc
 La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <welt.tar> "<sql>"`), puis comparée à ce que Josan a répondu.
 
-### Juste (39)
+### Juste (40)
 | Phrase | Josan dit | La base dit |
 |---|---|---|
 | Wer arbeitet am 24.12.? / Wer ist frei? | 11 Personen eingeplant | 11 personnes dans les Schichten du 24.12. |
@@ -107,6 +107,7 @@ La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <w
 | Wo steht der LN Beispielhausen? | 1 von 5 Tagen angenommen, 2 fehlen | lundi contrôlé, mardi et mercredi déposés, jeudi et vendredi sans LN |
 | Soll gegen Ist von Musterstadt? | 5.355 von 3.600 Std. (Projekt Übung Eins) | Soll 2 520 + 1 080 ; Ist 714 lignes × 7,5 h pour les deux chantiers du projet |
 | Wie viele Nächte hat Enno Sandmark diesen Monat? | keine Nacht | 23 Schichten, toutes de jour |
+| Welche Ist-Zeiten fehlen? | 15 von 9 Personen, 10 nicht entschieden | 8 jusqu'à hier + 7 Schichten finies aujourd'hui (sans la Schicht annulée ni la personne malade) : 15, neuf personnes ; 10 Ist « offen » |
 
 Douteux, à S1 : « Welche Nachträge sind fällig? » répond « Es ist kein Nachtrag offen » alors que la base a un Nachtrag à l'état « entwurf » (40 Std.). Un brouillon n'est pas « fällig », mais il n'est pas « kein Nachtrag offen ».
 Pas tranché : « Welche LN fehlen für KW 51? » dit 7 manquants (dont 1 refusé) et 7 à contrôler ; la base a 7 « hochgeladen » (juste), 1 refusé, et 5 ou 6 jours sans LN selon qu'on compte le LN « digital ». À S1.
