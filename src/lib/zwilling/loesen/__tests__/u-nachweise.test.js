@@ -70,3 +70,4 @@ it("im Register : jede Ursache hat ihre Knöpfe, ein Profil ohne Recht bekommt n
     const p = await projekteRepository.anlegen({ titel: "Nord", kunde: "Probe" }, "x"); expect(await wahlLesen({ ursache: "projekt", loesung: "projekt-zuordnen", dinge: ["ohne-projekt:b9"], wer })).toEqual([[p.id, "Nord, Probe"]]);
   } finally { loesungenSetzen(null); tuerenSetzen(null); }
 });
+it("ohne Montag im Namen : die laufende Woche", () => { const a = dingLesen("ln:3-1"), b = dingLesen("ln:2026-12-21:3-1"); expect(a).toMatchObject({ art: "tag", bi: 3, d: 1 }); expect(new Date(`${a.montag}T12:00:00Z`).getUTCDay()).toBe(1); expect(b.montag).toBe("2026-12-21"); });

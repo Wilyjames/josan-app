@@ -5,18 +5,20 @@
 //  `darf(wer)` : ein Recht, das kein Schreibbereich ist (Tagesbericht-Stand) .
 //  Nichts geht von hier an einen Kunden oder an Lexoffice.
 // ============================================================
-import { darfTagesberichtStand } from "../../../modules/tagesbericht/schalter.js";
+import { darfTagesberichtStand } from "../../../modules/tagesbericht/schalter.js"; import { berlinTag, berlinTagPlus } from "../../dates.js";
 
 export const NACHWEIS_TUER = Object.freeze({ LN: "nwLnErinnern", LN_PLAN: "nwLnVorbereiten", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag" });
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
 export const kennung = (d) => txt(d && typeof d === "object" ? d.id : d);
 const ids = (dinge) => [...new Set(L(dinge).map(kennung).filter(Boolean))];
+/** Ohne Montag im Namen : die laufende Woche, in Berlin. */
+const dieseWoche = () => { const h = berlinTag(new Date()); return berlinTagPlus(h, -((new Date(`${h}T12:00:00Z`).getUTCDay() + 6) % 7)); };
 /** Ein Ding der Stadt → was die App davon weiß ; `null` : keins von diesen. */
 export function dingLesen(id) {
   const t = kennung(id); let m;
-  if ((m = /^(?:ln|schicht):(\d{4}-\d\d-\d\d):(\d+)-(\d)$/u.exec(t))) return { art: "tag", montag: m[1], bi: +m[2], d: +m[3] };
-  if ((m = /^ln-woche:(\d{4}-\d\d-\d\d):(\d+)(?::|$)/u.exec(t))) return { art: "woche", montag: m[1], bi: +m[2] };
+  if ((m = /^(?:ln|schicht):(?:(\d{4}-\d\d-\d\d):)?(\d+)-(\d)$/u.exec(t))) return { art: "tag", montag: m[1] || dieseWoche(), bi: +m[2], d: +m[3] };
+  if ((m = /^ln-woche:(?:(\d{4}-\d\d-\d\d):)?(\d+)(?::|$)/u.exec(t))) return { art: "woche", montag: m[1] || dieseWoche(), bi: +m[2] };
   if ((m = /^(lnanfrage|tagesbericht|projekt|ohne-projekt):([\s\S]+)$/u.exec(t))) return { art: m[1], schluessel: m[2] };
   return null;
 }
