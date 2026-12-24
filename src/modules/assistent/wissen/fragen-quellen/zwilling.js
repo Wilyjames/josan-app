@@ -18,6 +18,16 @@ export const QUELLEN = {
     const [offen, getan] = await Promise.all([AUFTRAG_PORTEN.lesen({ p_status: [...OFFEN] }), AUFTRAG_PORTEN.lesen({ p_status: ["ausgefuehrt"] })]), g = auftraegeGruppieren(offen, gesteVon), z = getanHeute(getan, heute, gesteVon);
     return g ? { ...g, getan: z && { zeilen: z, andere: [], mehr: 0 } } : null;
   },
+  /** Heute getan und heute Nacht geplant, nach Sorte : dieselben Zeilen wie « Heute passiert » in der Zwilling-Steuerung, alle, nicht nur die letzten dreißig. */
+  async zwTag(ctx) {
+    const profil = ctx && ctx.drole; if (!profil) return null;
+    const [{ tagUndNacht }, { AUFTRAG_PORTEN }, { auftraegeGanz, istGekuerzt }, { gesteVon }, { wirkungLaden }, { gestopptAus }, { ABLAUF_DOMAENE }, { istAdmin }, zu] = await Promise.all([import("../../../zwillingBericht/tag.js"), import("../../../../lib/vernetzung/ausfuehren.js"), import("../../../../lib/vernetzung/auftraegeGanz.js"),
+      import("../../../../lib/vernetzung/gesten.js"), import("../../../../lib/vernetzung/lauf.js"), import("../../../zwillingNeu/mein/auftraege.js"), import("../../../../lib/vernetzung/domaenen.gen.js"), import("../../../../lib/roles.js"), import("../../../zwillingNeu/mein/zustaendig.gen.json").then((m) => m.default, () => null)]);
+    const [alle, stopp] = await Promise.all([auftraegeGanz(AUFTRAG_PORTEN.lesen), Promise.resolve().then(() => AUFTRAG_PORTEN.stopp()).then(gestopptAus, () => null), wirkungLaden()]);
+    const ganz = istAdmin(profil) === true, meine = new Set(L(zu && zu[profil])), mein = ganz ? () => true : (a) => meine.has(a.ablauf) || (typeof a.fuer_dich === "boolean" ? a.fuer_dich : L(a.profile).includes(profil));
+    const r = tagUndNacht(alle, { jetzt: new Date(), gesteVon, mein, gestoppt: stopp, domaeneVon: (id) => (Object.hasOwn(ABLAUF_DOMAENE, id) ? ABLAUF_DOMAENE[id] : null) });
+    return r && { ganz, gekuerzt: istGekuerzt(alle), ...r };
+  },
   /** Die laufenden Abläufe, wie der Schirm sie ordnet. → { ganz, zahl, haengt, beiMir, eintraege } */
   async zwAblaeufe(ctx) {
     const profil = ctx && ctx.drole; if (!profil) return null;

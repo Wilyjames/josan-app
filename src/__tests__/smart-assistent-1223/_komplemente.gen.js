@@ -43,7 +43,7 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "J\")}</span>\n        <span className=\"ja-wer\">Josan"]),
   Object.freeze(["&& !f.nachfrage ",
     ""]),
-  Object.freeze(["onTun={(t) => (t.ziel ? typeof gehZu === \"function\" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage }))} ",
+  Object.freeze(["onTun={(t) => (t.ziel ? typeof gehZu === \"function\" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} ",
     ""]),
   Object.freeze(["{f.nachfrage || f.ohneWort ? null : <p className=\"ja-quelle\">{tt(f.vorschlagTitel || \"Verfeinern\")}</p>}",
     "<p className=\"ja-quelle\">{tt(\"Verfeinern\")}</p>"]),
