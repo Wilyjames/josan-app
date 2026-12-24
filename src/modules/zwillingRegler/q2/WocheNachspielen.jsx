@@ -3,7 +3,7 @@
 //  Leitstand (trois rendus : classique, D1 premium, Leitstand premium), et, pour une semaine rejouée, « damals gesichert /
 //  heute nachgespielt » maillon par maillon. Calcul : wocheNachspielen.js. AUS : rien.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { oderLuecke, QUELLE } from "../../../lib/planUngelesen.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { GLIEDER } from "../stundenKette.js";
 import { q2An } from "./schalter.js";
@@ -43,11 +43,11 @@ export default function WocheNachspielen({ zeitraum, waehlen, heute, daten, kett
     <div className="zwn" data-anker="zwilling.leitstand.woche-nachspielen">
       <style>{CSS}</style>
       <div className="zwn-zeile" role="group" aria-label={tt("Eine vergangene Woche nachspielen")}>
-        <button type="button" data-geste="frueher" disabled={!frueher} title={!frueher ? tt("Im geladenen Wochenplan liegt keine frühere Woche.") : undefined} onClick={() => frueher && waehlen(frueher)}>‹ {tt("Frühere Woche")}</button>
+        <button type="button" data-geste="frueher" disabled={!frueher} title={!frueher ? tt(oderLuecke("Im geladenen Wochenplan liegt keine frühere Woche.", QUELLE.plan)) : undefined} onClick={() => frueher && waehlen(frueher)}>‹ {tt("Frühere Woche")}</button>
         {frei ? <b data-woche={frei}>{tt("nachgespielt")}</b> : null}
         <button type="button" data-geste="spaeter" disabled={!spaeter || (!frei && !zu)} title={!frei && !zu ? tt("Erst eine frühere Woche nachspielen.") : !spaeter ? tt("Im geladenen Wochenplan liegt keine spätere Woche.") : undefined} onClick={() => spaeter && waehlen(spaeter)}>{tt("Spätere Woche")} ›</button>
       </div>
-      {!frueher && !frei ? <p className="zwn-zeile" style={{ margin: 0, fontSize: "var(--fs-sm)", color: "var(--tx-muted)" }}>{tt("Im geladenen Wochenplan liegt keine frühere Woche.")}</p> : null}
+      {!frueher && !frei ? <p className="zwn-zeile" style={{ margin: 0, fontSize: "var(--fs-sm)", color: "var(--tx-muted)" }}>{tt(oderLuecke("Im geladenen Wochenplan liegt keine frühere Woche.", QUELLE.plan))}</p> : null}
       {vgl ? (
         <section className="zwn-vergleich" data-anker="zwilling.leitstand.damals-heute" aria-label={tt("Damals gesichert, heute nachgespielt")}>
           <h4>{tt("Damals gesichert, heute nachgespielt")}</h4>

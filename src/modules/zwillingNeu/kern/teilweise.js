@@ -53,7 +53,8 @@ export function mitEigenen(profil, stand, messung, { alleWochen = false, katalog
     }
     const f = fuerAlle(roh); neu.set(id, { ...(alt || {}), ...f, id, quelle: "kompass", daten: f.daten, katalog_id: f.katalog_id || (alt && alt.katalog_id) || null });
   }
-  for (const [id, f] of da) if (f.quelle === "kompass" && gemessen.has(f.herkunft || f.regel) && !mein.has(id)) gewiss = false;
+  // die Ersatzzahl fällt ohnehin weg (ohneErsatzzahl) : sie macht nichts ungewiss
+  for (const f of ohneErsatzzahl(stand.fakten, messung)) if (f && f.quelle === "kompass" && gemessen.has(f.herkunft || f.regel) && !mein.has(String(f.id).toLowerCase())) gewiss = false;
   const fakten = stand.fakten.map((f) => { const id = f && String(f.id).toLowerCase(), n = neu.get(id); if (n) neu.delete(id); return n || f; });
   return { stand: { ...stand, fakten: [...fakten, ...neu.values()] }, gewiss };
 }

@@ -10,7 +10,7 @@
 //      (0–100 : bestätigt-Quote + Pünktlichkeit) + Gesamt-Zuverlässigkeit.
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
-import { leerSatz } from "../../../lib/planUngelesen.js"; import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { leerSatz, nichtAllesGeladen, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, notationKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // P85 (T41)
 import { frage } from "../../../lib/frage.js";
@@ -144,7 +144,7 @@ const regelLabel = (k) => REGEL_LABEL[k]
 function RegelnVerlauf({ eintraege }) {
   if (!eintraege.length) return (
     <div className="hint st-teil">
-      {tt("Noch keine Änderung am Bewertungsschema aufgezeichnet.")}</div>
+      {tt(leerSatz("Noch keine Änderung am Bewertungsschema aufgezeichnet.", QUELLE.notation))}</div>
   );
   return (
     <div className="st-liste">
@@ -896,7 +896,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("★")}</span>
-          <span className="sec-t">{tt("NOTEN-ÜBERSICHT")} ({noten.length})</span></div>
+          <span className="sec-t">{tt("NOTEN-ÜBERSICHT")} ({zahlOderStrich(noten.length, QUELLE.notation)})</span></div>
         <div className="sec-b">
           {(() => { try { return schalterAn("notation:hilfe_objektiv"); } catch { return false; } })() ? <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote, laufend aus den Antworten gerechnet. LN-Termintreue, Tankbelege und Dokumente zählen nur, wenn sie hier per Knopf gebucht werden.")}</div> : <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + LN-Termintreue + Tankbelege + Dokumente.")}</div>}{/* P85 · QCM K27.3b : texte corrigé sous Schalter notation:hilfe_objektiv EIN ; AUS = texte d'hier */}
           {!noten.length &&
@@ -967,7 +967,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   déjà traduites. La phrase d'explication est proposée à la
                   session dans `i18n_manquant`. */}
               <div className="kf-item-h">
-                <b className="kf-item-t">☆ {tt(leerSatz("Noch keine Bewertungen."))} ({ohneNote.length})</b>
+                <b className="kf-item-t">☆ {tt(leerSatz("Noch keine Bewertungen."))} {nichtAllesGeladen(QUELLE.notation) ? "" : `(${ohneNote.length})`}</b>
               </div>
               <div className="kf-lt-akt no-print st-akt">
                 <JosanWahl className="inp no-print w-text" value={ersterMa}

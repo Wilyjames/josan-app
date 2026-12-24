@@ -32,6 +32,12 @@ describe("l'écart entre ce qui est mesuré et ce qui est montré", () => {
   it("24.12 : toutes les sources sont là, la mesure part aussitôt, une seule fois", async () => {
     zustandBeobachten(m(4)); messungIstGanz(); messungIstGanz(); await lauf(10); expect(gemeldet).toHaveLength(1); expect(abgleichStand()).toBe(null); await lauf(5000); expect(gemeldet).toHaveLength(1); messungIstGanz(); await lauf(10); expect(gemeldet).toHaveLength(1);
   });
+  it("24.12 : la relecture d'une publication d'avant ne clôt pas la comparaison ; le nombre ne recule pas", async () => {
+    const f = (n) => m(n, ["ln_fehlt"], { inhaber: ["chefin"] }), warte = (ms) => new Promise((ok) => setTimeout(ok, ms)); let ablage = [];
+    zustandTorSetzen(nachMelden({ an: () => true, rpc: async (n, a) => { if (n === "zwilling_fakten_melden") { await warte(500); ablage = a.p_fakten; return null; } const da = ablage; await warte(700); return { fakten: da.map((x) => ({ ...x, id: `kompass:${x.id}`, quelle: "kompass" })), ich: ["chefin"] }; } }));
+    zustandBeobachten(f(2)); messungIstGanz(); await lauf(550); zustandBeobachten(f(9)); const soll = liste().zahlen.offen; messungIstGanz(); const gesehen = []; for (let i = 0; i < 40; i++) { await lauf(100); gesehen.push(liste().zahlen.offen); }
+    expect([...new Set(gesehen)]).toEqual([soll]); expect(abgleichStand()).toBe(null);
+  });
   it("des mesures sans pause ne repoussent pas l'envoi au-delà de cinq secondes ; un second lot part cinq secondes après le premier, pas une minute", async () => {
     const t0 = Date.now(); for (let i = 1; i <= 8; i++) { zustandBeobachten(m(i)); await lauf(1000); }
     expect(gemeldet[0][0] - t0).toBe(5000); await lauf(6000); expect(gemeldet.at(-1)[1]).toBe(8); expect(gemeldet).toHaveLength(2); expect(abgleichStand()).toBe(null);

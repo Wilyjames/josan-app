@@ -609,7 +609,50 @@ export const K11_APP = Object.freeze([
 ]);
 
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
+/** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
+export const MA3_QUELLE = Object.freeze({
+  "src/legacy/App.jsx": Object.freeze([
+    Object.freeze([", QUELLE, nichtAllesGeladen, LUECKE_TEXT", ""]),
+    Object.freeze(["u,q", "u"]),
+    Object.freeze(["(v,q", "(v"]),
+    Object.freeze(["k} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan}", "k} onOpen={week?()=>goto(\"plan\",twi):undefined}"]),
+    Object.freeze(["zahlOderStrich(SZ.geplant,QUELLE.plan)} ${tt(\"geplant\")}`} v={SZ.bestaetigt} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan", "SZ.geplant} ${tt(\"geplant\")}`} v={SZ.bestaetigt} onOpen={week?()=>goto(\"plan\",twi):undefined"]),
+    Object.freeze(["zahlOderStrich(fmtH(SZ.nettoGeplant),QUELLE.plan)} ${tt(\"geplant\")}`} v={fmtH(SZ.nettoBestaetigt)} c={C.prim} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan", "fmtH(SZ.nettoGeplant)} ${tt(\"geplant\")}`} v={fmtH(SZ.nettoBestaetigt)} c={C.prim} onOpen={week?()=>goto(\"plan\",twi):undefined"]),
+    Object.freeze([" q={QUELLE.antraege}", ""]),
+    Object.freeze(["e} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan}", "e} onOpen={week?()=>goto(\"plan\",twi):undefined}"]),
+    Object.freeze(["rt} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan}", "rt} onOpen={week?()=>goto(\"plan\",twi):undefined}"]),
+    Object.freeze([" q={QUELLE.warnungen}", ""]),
+    Object.freeze([" q={QUELLE.plan}/><Kpi l={`${tt(\"Schichten\")} ${tt(\"geplant\")} · ${SZ.bestaetigt} ${tt(\"bestätigt\")}`} v={S.schichten} q={QUELLE.pla", "/><Kpi l={`${tt(\"Schichten\")} ${tt(\"geplant\")} · ${SZ.bestaetigt} ${tt(\"bestätigt\")}`} v={S.schichte"]),
+    Object.freeze([" q={QUELLE.plan}/><Kpi l=\"Mitarbeiter\" v={S.maCount} q={QUELLE.plan", "/><Kpi l=\"Mitarbeiter\" v={S.maCount"]),
+    Object.freeze(["zahlOderStrich(pg.basisWochen,QUELLE.kraftstoff)", "pg.basisWochen"]),
+    Object.freeze(["zahlOderStrich(pg.autoSchichten,QUELLE.kraftstoff)", "pg.autoSchichten"]),
+    Object.freeze(["oderLuecke(\"Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.\",QUELLE.kraftstoff)", "\"Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.\""]),
+    Object.freeze(["nichtAllesGeladen(QUELLE.kraftstoff)?tt(LUECKE_TEXT):<>{tt(\"Für\")} {monthLabel(selM)} {tt(\"noch keine Woche berechnet.\")}</>", "tt(\"Für\")} {monthLabel(selM)} {tt(\"noch keine Woche berechnet.\")"]),
+    Object.freeze(["zahlOderStrich(gefiltert.length,QUELLE.material)", "gefiltert.length"]),
+    Object.freeze(["zahlOderStrich(invK.artikel,QUELLE.material)", "invK.artikel"]),
+    Object.freeze(["zahlOderStrich(invK.draussen,QUELLE.material)", "invK.draussen"]),
+    Object.freeze(["zahlOderStrich(invK.unterMindest,QUELLE.material)", "invK.unterMindest"]),
+    Object.freeze(["zahlOderStrich(euro(invK.wert),QUELLE.material", "euro(invK.wert"]),
+    Object.freeze(["oderLuecke(\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\",QUELLE.material)", "\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\""]),
+    Object.freeze(["oderLuecke(tt(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\"),QUELLE.rechnungen", "tt(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\""]),
+    Object.freeze(["(t)=>{setAntrOeffne(null);setTab(t);}", "setTab"]),
+  ]),
+  "src/modules/datencenter/components/DatencenterView.jsx": Object.freeze([
+    Object.freeze([" import { zahlOderStrich } from \"../../../lib/planUngelesen.js\";", ""]),
+    Object.freeze(["OderStrich(zahl)", ""]),
+    Object.freeze(["zahlOderStrich(dz.bilanz.neu)", "dz.bilanz.neu"]),
+    Object.freeze(["zahlOderStrich(dz.bilanz.in_bearbeitung)", "dz.bilanz.in_bearbeitung"]),
+    Object.freeze(["zahlOderStrich(dz.bilanz.bearbeitet)", "dz.bilanz.bearbeitet"]),
+    Object.freeze(["zahlOderStrich(dz.bilanz.archiviert)", "dz.bilanz.archiviert"]),
+  ]),
+  "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
+    Object.freeze([" import { leerSatz, QUELLE } from \"../../../lib/planUngelesen.js\";", ""]),
+    Object.freeze(["leerSatz(\"Noch keine Schicht ist zu Ende.\", QUELLE.plan)", "\"Noch keine Schicht ist zu Ende.\""]),
+    Object.freeze(["leerSatz(\"Noch kein Verlust zu verteilen.\")", "\"Noch kein Verlust zu verteilen.\""]),
+  ]),
+});
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  quelle = (MA3_QUELLE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
   for (const [neu, alt] of Z5_NEUER_MA[pfad] || []) {
     const n = quelle.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément Z5 trouvé ${n} fois : ${neu.slice(0, 80)}`);

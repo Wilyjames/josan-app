@@ -12,7 +12,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { NICHT_GEMESSEN, ZU_WENIG_VERLAUF } from "../etape6/vorausblick.js";
 import { nichtLesbar, gross } from "../../../lib/nichtLesbar1223.js"; import { abwesenheitKacheln, ABW_HINWEIS } from "../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : d.abwesenheit n'existe que clé zwilling:q2_konzept_1213 AN
-import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpAktion } from "./Teile.jsx"; import { nennerAn, deckungFuss, fehlenWort } from "../../../lib/hotfixAbdeckungNenner1215.js"; import { ressourcenAn, deckungWort1215, deckungFuss1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R2
+import { nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpAktion } from "./Teile.jsx"; import { nennerAn, deckungFuss, fehlenWort } from "../../../lib/hotfixAbdeckungNenner1215.js"; import { ressourcenAn, deckungWort1215, deckungFuss1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R2
 
 const ZEIGEN = 4;
 const QUELLE_TEXT = Object.freeze({ weeks: "Wochenplan", maDokumente: "Dokumente", qualis: "Nachweise", antraege: "Anträge",
@@ -100,7 +100,7 @@ export default function VorausblickPremium({ d }) {
         ) : null}
         {d && d.ungewoehnlich ? (
           <ZpAbschnitt titel={tt("Ungewöhnlich im Wochenplan")} zahl={d.ungewoehnlich.ausreisser && d.ungewoehnlich.ausreisser.length ? d.ungewoehnlich.ausreisser.length : null} anker="zwilling.vorausblick.ungewoehnlich">
-            {d.ungewoehnlich.stand === NICHT_GEMESSEN ? <ZpLeer ungemessen titel={tt("Nicht gemessen")} text={tt("Der Wochenplan ist nicht geladen.")} />
+            {d.ungewoehnlich.stand === NICHT_GEMESSEN || (!d.ungewoehnlich.punkte && d.ungewoehnlich.stand === ZU_WENIG_VERLAUF && nichtAllesGeladen(QUELLE.plan)) ? <ZpLeer ungemessen titel={tt("Nicht gemessen")} text={tt("Der Wochenplan ist nicht geladen.")} />
               : d.ungewoehnlich.stand === ZU_WENIG_VERLAUF ? <ZpLeer ungemessen titel={tt("Zu wenig Verlauf für einen Vergleich")} text={`${d.ungewoehnlich.punkte} ${tt("von")} ${d.ungewoehnlich.mindestens} ${tt("Wochen")}`} />
               : !d.ungewoehnlich.ausreisser.length ? <ZpLeer titel={tt("Die geplanten Schichten liegen im üblichen Rahmen.")} /> : (
                 <ZpListe label={tt("Ungewöhnlich im Wochenplan")}>

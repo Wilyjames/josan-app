@@ -239,7 +239,7 @@ describe("S08 · KONF2 ④ — ce que la premiere passe a pose reste pose", () =
 
   it("le panneau n'a toujours AUCUNE sortie anticipee : la tuile reste a 0", () => {
     expect(PANEL).toContain("const bereit = blocker.gesamt === 0;");
-    expect(PANEL).toContain("{zahlOderStrich(blocker.ohneSatz)}");
+    expect(PANEL).toContain("{zahlOderStrich(blocker.ohneSatz, QUELLE.lohn)}");
     expect(PANEL).toContain('{tt("Null-Euro-Schicht")}');
     const i = PANEL.indexOf("const bereit = blocker.gesamt === 0;");
     const j = PANEL.indexOf("return (", i);

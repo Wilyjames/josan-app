@@ -498,7 +498,7 @@ export const einstufungRepository = Object.freeze({
  *  netz:vorschlaege_folgen_1202 (sinon 55000), Leitung seule. → { motor_heute, vorschlaege_heute, laeuft } | { fehler } */
 const AUTOMATIK_NICHT = "Was das Netz heute selbst erledigt hat, konnte nicht geladen werden.";
 export const automatikRepository = Object.freeze({
-  heute() { return aufruf(AUTOMATIK_NICHT, (s) => s.rpc("netz_automatik_heute", {})); },
+  heute() { return aufruf(AUTOMATIK_NICHT, (s) => vorabRpc("netz_automatik_heute", REGEL.AUTOMATIK_HEUTE, () => s.rpc("netz_automatik_heute", {}))); },
 });
 
 /** M9 (03.12) zwilling-messung : les mesures des 30 derniers jours (des nombres) — clé zwilling:messung_1203 (sinon 55000),

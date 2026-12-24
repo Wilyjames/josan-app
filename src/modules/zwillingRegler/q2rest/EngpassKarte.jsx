@@ -8,7 +8,7 @@
 //  Pièces premium du Zwilling (jetons de la maison, clair et sombre), de 390 à 2560 px ; aucun <select>, aucun champ date.
 // ============================================================
 import { useCallback, useEffect, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { zuSchirm } from "../../suche/ziel.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpFehler, ZpFuss } from "../premium/Teile.jsx";
@@ -46,8 +46,8 @@ function Traeger({ t, rang }) {
       mehr={(
         <>
           <ul className="n3ep-werte" aria-label={tt("Kennzahlen")}>
-            <li><b>{t.offen}</b>{tt(Number(t.offen) === 1 ? "offener Schritt" : "offene Schritte")}</li>
-            <li><b data-ton={Number(t.max_tage) > 0 ? "gefahr" : undefined}>{t.max_tage}</b>{tt(Number(t.max_tage) === 1 ? "Tag größter Verzug" : "Tage größter Verzug")}</li>
+            <li><b>{zahlOderStrich(t.offen)}</b>{tt(Number(t.offen) === 1 ? "offener Schritt" : "offene Schritte")}</li>
+            <li><b data-ton={Number(t.max_tage) > 0 ? "gefahr" : undefined}>{zahlOderStrich(t.max_tage)}</b>{tt(Number(t.max_tage) === 1 ? "Tag größter Verzug" : "Tage größter Verzug")}</li>
             <li>{tt("Dahinter")}: <b>{tt(blockiertText(t))}</b></li>
             <li>{tt("Wartezeit")}: <b>{tt(wartenText(t.wartestunden))}</b></li>
           </ul>

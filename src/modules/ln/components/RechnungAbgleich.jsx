@@ -7,7 +7,7 @@
 //  Rétrocompatibilité : confirmer écrit rechnr + haken RE exactement comme
 //  FinanzenView / LNView v1 (source de vérité `week.blocks[bi].rechnr`).
 // ============================================================
-import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ZahlungseingangFeld from "./ZahlungseingangFeld.jsx";   // L3 v2 (C12)
+import { oderLuecke, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ZahlungseingangFeld from "./ZahlungseingangFeld.jsx";   // L3 v2 (C12)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
 import { C } from "../../../styles.js";
@@ -187,7 +187,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   const optionsFor = (e) => rechnungAuswahl(e, alleRows);
 
   if (!rechnreg || !rechnreg.stand)
-    return <div className="hint">{tt("Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Ohne Register kann keine Rechnung automatisch erkannt werden.")}</div>;
+    return <div className="hint">{tt(oderLuecke("Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Ohne Register kann keine Rechnung automatisch erkannt werden.", QUELLE.rechnungen))}</div>;
 
   const RowOpt = (r) => (
     <option key={r.nr} value={clean(r.nr)}>

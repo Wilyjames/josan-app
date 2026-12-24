@@ -103,6 +103,18 @@ export function heuteKarteLesen({ konto = null, heute = null, uhr = "",
 // ============================================================
 export const MA_HEUTE_BLOCK_SCHALTER = "ma:heute_block_1219";
 export const SCHALTER_GEMERKT_KEY = "v2:schalter_gemerkt";
-export function heuteBlockAn(speicher = (typeof localStorage !== "undefined" ? localStorage : null)) {
-  try { return !!speicher && JSON.parse(speicher.getItem(SCHALTER_GEMERKT_KEY) || "{}")[MA_HEUTE_BLOCK_SCHALTER] === "an"; } catch { return false; }
+const gemerktAn = (key, speicher) => { try { return !!speicher && JSON.parse(speicher.getItem(SCHALTER_GEMERKT_KEY) || "{}")[key] === "an"; } catch { return false; } };
+export function heuteBlockAn(speicher = (typeof localStorage !== "undefined" ? localStorage : null)) { return gemerktAn(MA_HEUTE_BLOCK_SCHALTER, speicher); }
+/** Z4 (23.12.2026) — sans carte valable sur ce téléphone, la coque la demande au serveur (ma/heuteSofort.js). AUS : « nicht gelesen », comme hier. */
+export const MA_HEUTE_SOFORT_SCHALTER = "perf:ma_heute_sofort_1223";
+export function heuteSofortAn(speicher = (typeof localStorage !== "undefined" ? localStorage : null)) { return gemerktAn(MA_HEUTE_SOFORT_SCHALTER, speicher); }
+/** Même clé — la coque reste devant l'app tant que celle-ci n'a rien à montrer (sinon la carte lue disparaît 1 à 2 s derrière « WIRD GELADEN »).
+ *  `schale` = l'élément de la coque, l'app est à côté de lui. Vrai dès que l'app a écrit : son contenu (`.macontent`), ou tout autre écran — une
+ *  panne, un avis — qui n'est plus une attente. `textContent` : aucune mise en page forcée. */
+export const SCHALE_HOECHSTENS_MS = 8000;
+export function appHatEtwas(schale) {
+  const haus = schale && schale.parentElement; if (!haus) return true;
+  if (haus.querySelector(".boot,#boot0,.skel-lade")) return false;
+  const m = haus.querySelector(".macontent"), laenge = (e) => (e.textContent || "").trim().length;
+  return m ? laenge(m) > 150 : laenge(haus) - laenge(schale) > 60;
 }

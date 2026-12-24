@@ -9,7 +9,7 @@
 //     articles du Lager, une quantité par ligne, puis UNE Ausgabe par ligne
 //     sur la Baustelle du QR (`bewegungBuchen`, inchangée).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { darfSchreiben } from "../../../lib/roles.js";
@@ -66,7 +66,7 @@ export function BaustellenQrVerwaltung({ baustellen = [], drole = "material", we
   if (!baustellen.length) return (
     <section className="sec no-print" data-anker="material.baustellen-qr">
       <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("Ausgabe-QR je Baustelle")}</span></div>
-      <div className="sec-b"><div className="empty"><span className="empty-ic">🏗</span>{tt("Keine aktive Baustelle — noch kein Ausgabe-QR-Code nötig.")}</div></div>
+      <div className="sec-b"><div className="empty"><span className="empty-ic">🏗</span>{tt(leerSatz("Keine aktive Baustelle — noch kein Ausgabe-QR-Code nötig.", QUELLE.material))}</div></div>
     </section>
   );
   return (
@@ -139,7 +139,7 @@ export function BaustellenAusgabeSheet({ baustelle, inventar = [], bewegungen = 
           <div className="hint">{tt("Materialien und Mengen wählen — die Ausgabe wird auf diese Baustelle gebucht.")}</div>
           <label className="lbl">{tt("Material suchen")}
             <input className="inp" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder={tt("Name")} /></label>
-          {!liste.length && <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📦</span>{tt("Kein Material im Lager verfügbar.")}</div></LeerOderFehlerSchalter>}
+          {!liste.length && <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📦</span>{tt(leerSatz("Kein Material im Lager verfügbar.", QUELLE.material))}</div></LeerOderFehlerSchalter>}
           {liste.map(({ a, frei }) => (
             <label key={a.id} className="lbl" style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
               <span>{matKategorieIcon(a.kategorie)} {a.name} <small className="fns">({tt("im Lager")}: {frei}{einheitZusatz(a)})</small></span>
