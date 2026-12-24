@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { getFile } from "../../../lib/files.js";
 import { frage } from "../../../lib/frage.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { useAnschlaege } from "../hooks.js";
+import { useAnschlaege } from "../hooks.js"; import { ANSCHLAEGE_KEY } from "../repository.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // repris de fix/luecken-fehlertexte-k1b
 import { lesungGueltig, tagLokal } from "../logic.js";
 
 // MA v22 · B.k5 point 2 — la ligne de canal du Brett (Team MA) ; posée au premier rendu en canal.
@@ -60,7 +60,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
   const alsKanal = useContext(BrettKanalKontext);
   const [kanalOffen, setKanalOffen] = useState(false);
 
-  if (an.liste.length === 0) return null;
+  if (an.liste.length === 0) return <LeseFehlerHinweis quelle={ANSCHLAEGE_KEY} className="hint" text={tt("Die Aushänge konnten nicht geladen werden.")} />;   // rien si la lecture a réussi
 
   // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A2-36 : « motif via `eingabe`,
   // pas de phrase ; efface une signature déjà posée »). Le titre n'était même

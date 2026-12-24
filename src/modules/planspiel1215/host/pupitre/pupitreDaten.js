@@ -13,7 +13,7 @@ import { AUFTRAG_PORTEN } from "../../../../lib/vernetzung/ausfuehren.js";
 import { steuerungRepository } from "../../../tagesbericht/netzVorschlaege.js";
 import { readFromKarte } from "../../../../lib/schalterKarte.js"; import { teilen, werLiest, nachStadt } from "../schnell1222.js";
 import { DROLE_LABEL } from "../../../../lib/roles.js";
-import { PLANSPIEL_LEITUNG } from "../schalter.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */
+import { lesenDarf } from "../../../../lib/planspielRechtPult1223.js"; import { PLANSPIEL_LEITUNG } from "../schalter.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */
 import { pupitreLesen, schluesselAus } from "../../lesen/pupitre.js";
 import { pupitreGen } from "../../lesen/katalogD1Schalter1222.js";   // fix:planspiel_katalog_d1_1222 (AUS) : le pupitre d'hier, à l'octet ; AN : D1 réassemblé
 
@@ -42,7 +42,7 @@ export const PULT_LESER = Object.freeze({
 export async function pultRohLesen({ profil = null, leser = PULT_LESER } = {}) {
   let karte = null; try { karte = leser.karte(); } catch { karte = null; }
   const s = schluesselAus(karte);
-  const leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG);
+  const leitung = lesenDarf(rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG));
   const [ablaufStufen, autopilot, auftraege, netzVerlauf] = await Promise.all([
     s && s.kette ? sicher(leser.stufen) : null,
     leitung ? sicher(leser.autopilot) : null,

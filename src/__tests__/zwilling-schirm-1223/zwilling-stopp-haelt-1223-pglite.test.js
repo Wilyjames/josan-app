@@ -67,6 +67,7 @@ describe("Stopp hält Aufträge", () => {
     expect(halt).toBe(2); await weiter(); await q("delete from public.zwilling_auftraege");
   });
   it("⑥ retour au caractère, repose, corps inconnu refusé, rien d'ouvert à l'app", async () => {
+    for (const r of ["661200_planspiel_stopp_saetze", "661100_planspiel_freigabe", "661000_planspiel_rechte"]) await db.exec(lies("rollback", `20261223${r}_1223_inverse`));   // les droits (h97b) sont posés PAR-DESSUS : leur retour vient d'abord, sinon l'inverse refuse, à raison
     const m = async () => (await q("select proname n, md5(prosrc) m, proacl::text a from pg_proc where pronamespace = 'public'::regnamespace and proname in ('vernetzung_tick','zwilling_auftrag_nein','zwilling_bereich_stopp_aufheben') order by 1")), neu = await m();
     for (const f of ["zwilling_stopp_haelt", "zwilling_stopp_halten"]) for (const r of ["anon", "authenticated"]) expect((await q("select has_function_privilege($1, oid, 'execute') h from pg_proc where proname = $2", [r, f]))[0].h).toBe(false);
     await db.exec(lies("rollback", M + "_inverse")); const alt = await m(); expect(alt.slice(0, 2).map((x) => x.m)).toEqual(["d28697f8b2d4f6a0126416314c3072db", "624fbd6266ac051f5fca9b65b6e49079"]);

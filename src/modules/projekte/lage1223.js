@@ -104,7 +104,7 @@ function nichtImLv({ p, name, lv, meine, heute }) {
   const je = new Map(); for (const x of l) je.set(x.code, (je.get(x.code) || 0) + 1);
   const leute = new Set(l.map((x) => x.e.name).filter(Boolean)), erste = l[0].tag, letzte = l[l.length - 1].tag;
   return {
-    key: `${p.id}|lv`, projekt: p.id, ton: "orange", gruppe: erste === heute ? "heute" : erste <= berlinTagPlus(heute, 7) ? "woche" : "spaeter", gewicht: summe(l),
+    key: `${p.id}|lv`, anzahl: l.length, projekt: p.id, ton: "orange", gruppe: erste === heute ? "heute" : erste <= berlinTagPlus(heute, 7) ? "woche" : "spaeter", gewicht: summe(l),
     was: `${name}: ${schicht(l.length)} mit Funktionen geplant, die nicht bestellt sind`, zeit: erste === letzte ? berlinDatum(erste) : `${berlinDatum(erste)} bis ${berlinDatum(letzte)}`,
     folge: `${std(summe(l))} ohne Grundlage im Leistungsverzeichnis.`,
     fragen: [
@@ -121,7 +121,7 @@ function nichtImLv({ p, name, lv, meine, heute }) {
 function nachtraegeWarten({ p, name, nt }) {
   const l = nt.map((n) => ({ n, seit: seitNachtrag(n) })).sort((a, b) => String(a.seit || "9").localeCompare(String(b.seit || "9"))), kunde = l.filter((x) => x.n.status === "eingereicht").length, hier = l.length - kunde;
   return {
-    key: `${p.id}|nt`, projekt: p.id, ton: "orange", gruppe: "woche", gewicht: 0, was: `${name}: ${viele(l.length, "Nachtrag wartet", "Nachträge warten")}`,
+    key: `${p.id}|nt`, anzahl: l.length, projekt: p.id, ton: "orange", gruppe: "woche", gewicht: 0, was: `${name}: ${viele(l.length, "Nachtrag wartet", "Nachträge warten")}`,
     zeit: l[0].seit ? `der älteste seit ${berlinDatum(l[0].seit)}` : "", folge: [hier ? `${z1(hier)} noch nicht beim Kunden` : "", kunde ? `${z1(kunde)} beim Kunden ohne Entscheidung` : ""].filter(Boolean).join(", ") + ".",
     fragen: [
       ["Wen trifft es?", p.kunde ? `Kunde ${String(p.kunde).replace(/^Kunde\s+/i, "")}` : "Kunde nicht eingetragen"],
@@ -143,7 +143,7 @@ function lnOhneAbruf({ p, name, dokumente }) {
   const mit = l.map((v) => ({ v, tag: frei(v) })).sort((a, b) => (a.tag || "9").localeCompare(b.tag || "9"));
   const leer = l.filter((v) => !v.zeilen.length).length;   // un LN sans ligne de personnel : rien à reprendre, à saisir à la main
   return {
-    key: `${p.id}|ln`, projekt: p.id, ton: "orange", gruppe: "woche", gewicht: 0, was: `${name}: ${viele(l.length, "freigegebener Leistungsnachweis fehlt", "freigegebene Leistungsnachweise fehlen")} im Leistungsverzeichnis`,
+    key: `${p.id}|ln`, anzahl: l.length, projekt: p.id, ton: "orange", gruppe: "woche", gewicht: 0, was: `${name}: ${viele(l.length, "freigegebener Leistungsnachweis fehlt", "freigegebene Leistungsnachweise fehlen")} im Leistungsverzeichnis`,
     zeit: mit[0].tag ? `${l.length > 1 ? "der älteste " : ""}seit ${berlinDatum(mit[0].tag)}` : "", folge: `Ohne Abruf gehen ${l.length === 1 ? "seine" : "ihre"} Mengen nie vom Rest ab, auch nicht nach bezahlter Rechnung.`,
     fragen: [
       ["Wen trifft es?", p.kunde ? `Kunde ${String(p.kunde).replace(/^Kunde\s+/i, "")}` : "Kunde nicht eingetragen"], ["Warum?", "Der Nachweis ist freigegeben, seine Mengen sind noch nicht als Abruf übernommen."],
@@ -178,13 +178,13 @@ export function projekteLage({ projekte = [], nachtraege = [], weeks = [], katal
     if (nt.length && !hat) punkte.push(nachtraegeWarten({ p, name, nt }));   // sinon le Nachtrag est déjà nommé dans la ligne des heures : un fait, un endroit
   }
   if (ohneSoll.length) punkte.push({
-    key: "ohne-soll", projekt: ohneSoll[0].p.id, ton: "orange", gruppe: "spaeter", gewicht: -1, was: `${viele(ohneSoll.length, "Projekt hat", "Projekte haben")} keine bestellten Stunden: ${reihe(ohneSoll.map((x) => x.name), 3)}`, zeit: "",
+    key: "ohne-soll", anzahl: ohneSoll.length, projekt: ohneSoll[0].p.id, ton: "orange", gruppe: "spaeter", gewicht: -1, was: `${viele(ohneSoll.length, "Projekt hat", "Projekte haben")} keine bestellten Stunden: ${reihe(ohneSoll.map((x) => x.name), 3)}`, zeit: "",
     folge: "Zu viel gearbeitete Stunden fallen dort nicht auf.",
     fragen: [["Warum?", "Im Projekt ist kein Soll eingetragen."], ["Was passiert sonst?", "Die App kann keinen Nachtrag vorschlagen."], ["Was tun, und wer?", "Bestellte Stunden je Funktion eintragen. Dran: Projektmanagement."], ["Woher weiß die App das?", "Aus den Projekten und dem Wochenplan bis heute."]],
     zahl: viele(ohneSoll.length, "Projekt", "Projekte"), liste: { zeilen: ohneSoll.map((x) => [x.name, schicht(x.n), std(x.h)]), summe: viele(ohneSoll.length, "Projekt", "Projekte") }, knopf: "Bestellte Stunden eintragen", ziel: "projekte.soll",
   });
   if (unbekannt.length) punkte.push({
-    key: "ohne-projekt", projekt: null, ton: "orange", gruppe: "spaeter", gewicht: -2, was: `${viele(unbekannt.length, "Nummer", "Nummern")} im Wochenplan ${unbekannt.length === 1 ? "gehört" : "gehören"} zu keinem Projekt`, zeit: "",
+    key: "ohne-projekt", anzahl: unbekannt.length, projekt: null, ton: "orange", gruppe: "spaeter", gewicht: -2, was: `${viele(unbekannt.length, "Nummer", "Nummern")} im Wochenplan ${unbekannt.length === 1 ? "gehört" : "gehören"} zu keinem Projekt`, zeit: "",
     folge: "Ihre Stunden zählen in keinem Projekt.",
     fragen: [["Warum?", "Für diese Projekt-Nr. oder A-Nummer gibt es noch kein Projekt."], ["Was passiert sonst?", "Budget, Soll und Nachträge fehlen für diese Baustellen."], ["Was tun, und wer?", "Projekt aus der Nummer anlegen oder die Nummer einem Projekt geben. Dran: Projektmanagement."], ["Woher weiß die App das?", "Aus den Nummern der Kästen im Wochenplan."]],
     zahl: viele(unbekannt.length, "Nummer", "Nummern"), liste: { zeilen: unbekannt.map((u) => [u.pnr ? `Projekt-Nr. ${u.pnr}` : `A-Nr. ${u.anr}`, u.baustelle || "Baustelle fehlt", u.kunde || "Kunde fehlt"]), summe: viele(unbekannt.length, "Nummer", "Nummern") }, knopf: "Im Register zuordnen", ziel: "register",

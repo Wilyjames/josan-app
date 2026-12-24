@@ -7,7 +7,7 @@
 //  paie passe par les mécanismes existants (Vorschlag, Zuweisung, Cockpit,
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
-import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { AbwesenheitenLage } from "../../verwaltung/components/PersonalLage.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */ import { darfResturlaubLesen, resturlaubJeName } from "../resturlaub.js"; import { sGet } from "../../../lib/storage.js"; import { luAn, LU_SCHALTER } from "../luSchalter.js";   // P1 P40 · QCM ABW.1
+import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { AbwesenheitenLage } from "../../verwaltung/components/PersonalLage.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */ import { darfResturlaubLesen, resturlaubWort, resturlaubJeName } from "../resturlaub.js"; import { sGet } from "../../../lib/storage.js"; import { luAn, LU_SCHALTER } from "../luSchalter.js";   // P1 P40 · QCM ABW.1
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
@@ -43,9 +43,9 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam, rest = null
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{icon}</span>
-        <span className="sec-t">{titel} ({zahlOderStrich(sichtbar.length)})</span></div>
+        <span className="sec-t">{titel} ({zahlOderStrich(sichtbar.length, QUELLE.abwesend)})</span></div>
       <div className="sec-b">
-        {!sichtbar.length && <div className="hint">{tt(oderLuecke("Niemand — zurzeit keine Einträge."))}</div>}
+        {!sichtbar.length && <div className="hint">{tt(oderLuecke("Niemand — zurzeit keine Einträge.", QUELLE.abwesend))}</div>}
         {/* 04.09.2026, ronde RESPONSIVE — CINQ COLONNES NE TIENNENT PAS DANS
             390 px. Le cadre garde `.table-scroll` (loi L3, et les sondes lisent
             `.table-scroll table`) et prend en plus la forme carte : sous 620 px
@@ -63,7 +63,7 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam, rest = null
                 <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && <span className="abw-quelle"> · {z.tage} {tt(tageWort(z.tage))}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</span>}{mitQuelle && z.tageArt === "kalender" && <span className="abw-quelle"> · {tt("Kalendertage")}</span>}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
                 {mitQuelle ? <td className="abw-quelle abw-md" data-lbl={tt("Quelle")}>{tt(z.quelle)}</td>
                   : <td className="r tnum" data-lbl={tt("Tage")}>{z.tage}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</td>}
-                {rest && <td className="r tnum" data-lbl={tt("Resturlaub")}>{(() => { const r = rest.get(z.name); return !r || r.unbekannt ? "—" : String(r.wert).replace(".", ","); })()}</td>}<td className="c" data-lbl={tt("Status")}><StatusPille status={z.status} /></td>
+                {rest && <td className="r tnum" data-lbl={tt("Resturlaub")}>{resturlaubWort(rest.get(z.name), z)}</td>}<td className="c" data-lbl={tt("Status")}><StatusPille status={z.status} /></td>
               </tr>))}</tbody>
           </table>
         </div>}

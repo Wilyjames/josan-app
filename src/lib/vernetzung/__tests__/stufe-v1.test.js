@@ -39,13 +39,14 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   // + 22.12 (K7, compte 4, clé planspiel:ville_autopilot_1222 AUS : non chargé) : les traces de l'autopilote lisent la table générée
   //   ABLAUF_DOMAENE (domaenen.gen.js) pour nommer le domaine d'un ordre — fichier pur, aucun exécuteur ; gardé ci-dessous
   "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js",
+  // + 23.12 (K7, compte 4) : une Einspruchsfrist passée n'est plus « en cours » ; la file jugée lit la même table générée ABLAUF_DOMAENE — aucun exécuteur ; gardé ci-dessous
+  "src/modules/planspiel1215/host/plan1222/motor/lauf.js",
   // + 23.12 (h96, le direct) : la page lit les niveaux réglés par la porte de lecture (leserRpc.js) et trois tables générées ; ged.js ne fait que nommer un fichier ; aucun
   //   ordre, aucun exécuteur — gardé ci-dessous
   "src/modules/planspielFassung/direkt/bauer/ged.js", "src/modules/planspielFassung/direkt/teile/ablaufBild.js",
   // + 23.12 (C2-ANTWORTEN, clé planspiel:fassung_antwort_1223 AUS : non chargé) : l'oreille des réponses agit par l'exécuteur UNIQUE (jaSagen,
   //   neinSagen, rueckgaengigMachen), après le Ja d'une personne dans la feuille ; vertrag.js ne prend que le texte d'une limite — gardé ci-dessous
   "src/modules/planspielFassung/antwort/AntwortEmpfang.jsx", "src/modules/planspielFassung/antwort/vertrag.js",
-  "src/modules/planspiel1215/host/plan1222/motor/lauf.js",   // 23.12 : la table des domaines seulement (domaenen.gen.js)
   // + 23.12 (Z1, Z2, compte 4, clé zwilling:nach_planspiel_1223 AUS : non chargés) : Mein digitaler Zwilling et la Steuerung agissent par l'exécuteur
   //   UNIQUE (ausfuehren.js, gesten.js, lauf.js) ; beginn.js lit deux tables générées, sans exécuteur
   "src/modules/zwillingNeu/ablaeufe/lohnAuftraege.js" /* Z4 : die vorbereiteten Lohn-Aufträge im Lohn-Monat */, "src/modules/zwillingNeu/ablaeufe/lohnStufen.js" /* Z4 : liest, ob die fünf Lohn-Abläufe eingestellt sind */, "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx", "src/modules/zwillingNeu/steuerung/Host.jsx", "src/modules/zwillingNeu/steuerung/beginn.js",
@@ -103,6 +104,11 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   });
   it("plan1222/ville-autopilot/spuren.js ne prend de la Vernetzung que la table des domaines", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js"), "utf8");
+    expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";']);
+    expect(t).not.toMatch(/import\(|stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN/);
+  });
+  it("plan1222/motor/lauf.js ne prend de la Vernetzung que la table des domaines", () => {
+    const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/motor/lauf.js"), "utf8");
     expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";']);
     expect(t).not.toMatch(/import\(|stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN/);
   });

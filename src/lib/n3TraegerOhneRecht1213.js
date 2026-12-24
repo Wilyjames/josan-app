@@ -63,3 +63,9 @@ export function traegerOhneRechtListe(antwort) {
   }
   return out;
 }
+
+/** MA-2 23.12 : la ligne exacte sous « Alle Rechte » (kern/zielOrt.js) : ce droit, à la rôle du compte. Rôle inconnue : null, le bouton ouvre l'écran comme avant. Se lit de la réponse, à part : la forme de la file ne change pas. */
+export function traegerRechtZeilen(antwort) {
+  const zeilen = antwort && Array.isArray(antwort.zeilen) ? antwort.zeilen : [];
+  return zeilen.filter((z) => z && txt(z.recht) && txt(z.profil)).map((z) => ({ id: `tor:${txt(z.profil_id) || txt(z.name)}:${txt(z.funktion_id) || txt(z.funktion)}:${txt(z.art)}:${txt(z.recht)}`, recht: txt(z.recht), rolle: txt(z.profil) }));
+}

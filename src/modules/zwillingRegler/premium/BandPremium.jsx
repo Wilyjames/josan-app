@@ -21,7 +21,7 @@ export default function BandPremium(p) { return useBlockAktiv() ? <BandImBlock {
 function Band({ s, view, drole, welt, go, listeOffen = false, prognose = null, wasWaere = null, handeln = null, reste = null, faden = null }) {   // Z1 Q2 ligne 83 : `prognose` (AUS : null, la bande d'hier) ; Z1 Zeile 201 : wasWaere { offen, umschalten, panel } (clé zwilling:was_waere_ueberall_1213) ; AUS : absent
   const [liste, setListe] = useState(!!listeOffen);
   const lohn = s.schutz === "lohn";
-  const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
+  const gehe = (e) => { if (typeof go === "function") go((e && e.sicht) || view, e && e.anker ? { anker: e.anker } : undefined); };
   const lueckig = !s.anzahl && nichtAllesGeladen(); const laedt = !s.anzahl && (!!s.laedt || lueckig); const vonKarte = useBefundStand(), karte = !s.anzahl && !laedt && !lohn ? vonKarte : null; const ruhig = !s.anzahl && !s.ungemessen && !laedt && !karte;   // 24.12 (C4) : file vide, mais la carte de l'écran a un fait → son chiffre, ses mots
   return (
     <section className="no-print" data-anker="zwilling.modul-band" data-view={view} aria-label={tt("Digitaler Zwilling")} style={{ margin: "0 0 14px" }}>

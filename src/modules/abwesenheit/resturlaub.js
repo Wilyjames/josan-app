@@ -28,7 +28,16 @@ export function resturlaubJeName({ mitarbeiter = [], urlaubKonto = {}, antraege 
     const k = (urlaubKonto || {})[m.id] || {};
     const belegt = belegteTageAusFakten({ ma: m, antraege, buero, schulungen, feiertage: feiertageFuerKonto(sd, k), einsaetze, ist });
     if (out.has(m.name)) { out.set(m.name, { wert: null, unbekannt: true }); continue; }   // A3-PERSONAL 23.12 : deux personnes du même nom — la liste ne sait pas laquelle ; « — », pas le solde de l'autre
-    out.set(m.name, urlaubRestAnzeige(k, now, urlaubRegelAn() ? urlaubAnspruchStandardFest(m, k.jahr) : urlaubsAnspruchStandard(m, k.jahr), belegt));   /* P1 P54 (d1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date (point 1 ; sans effet sous AUS). CORRECTION M5 (1gag) : ÉTEINT, la ligne d'hier mot pour mot — le défaut du contrat ; ALLUMÉ, la porte `…Fest` des huit autres lecteurs */
+    out.set(m.name, { ...urlaubRestAnzeige(k, now, urlaubRegelAn() ? urlaubAnspruchStandardFest(m, k.jahr) : urlaubsAnspruchStandard(m, k.jahr), belegt), jahr: Number(k.jahr) || now.getFullYear() });   /* P1 P54 (d1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date (point 1 ; sans effet sous AUS). CORRECTION M5 (1gag) : ÉTEINT, la ligne d'hier mot pour mot — le défaut du contrat ; ALLUMÉ, la porte `…Fest` des huit autres lecteurs */
   }
   return out;
+}
+
+/** Le mot de la case. Un congé d'une AUTRE année que le compte ne se prend pas sur ce reste : la case dit l'année du
+ *  compte (« 28 (2026) » à côté d'un congé de janvier 2027), sinon on lirait le reste de 2027. */
+export function resturlaubWort(r, zeile = {}) {
+  if (!r || r.unbekannt) return "—";
+  const wort = String(r.wert).replace(".", ",");
+  const jahre = [zeile.von, zeile.bis].map((d) => Number(String(d || "").slice(0, 4))).filter((j) => j > 1900);
+  return r.jahr && jahre.some((j) => j !== r.jahr) ? `${wort} (${r.jahr})` : wort;
 }

@@ -20,7 +20,7 @@
 //  (docs/schalter/fuhrpark-bussgeld-abzug.md). AUS : ce module ne lit rien et
 //  rend des listes vides.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { torWache } from "../../lib/torwache.js";   // T07 (13.11) : la porte du Lohn, comme azkEinstellungen — la clé entre dans la matrice (r31 ⑤, migration state:lohnabzug_fuhrpark → lohn)
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import { torWache } from "../../lib/torwache.js";   // T07 (13.11) : la porte du Lohn, comme azkEinstellungen — la clé entre dans la matrice (r31 ⑤, migration state:lohnabzug_fuhrpark → lohn)
 import { clean, euro } from "../../lib/format.js";
 import { heuteIso } from "../../lib/dates.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -47,7 +47,7 @@ async function monatOffen(monat, maId) {
   const ziel = await lohnabzugZielMonat(monat, maId);   // décision du propriétaire 10.11 : une paie « freigegeben » ne change jamais → mois suivant
   let zu;
   try { zu = lohnAuditFix1208An() ? await monatZuGelesen(ziel, abschlussRepository, "Fuhrpark-Abzug") : !!(await abschlussRepository.istGeschlossen(ziel)); } catch (e) { if (e && e.sperreUnbekannt) throw e; zu = false; }   // M3 08.12 (n°27, lohn:audit_fix_1208 + lohn:sperre_failclosed) : verrou illisible → « Sperrstand nicht lesbar », pas d'issue « Folgemonat » ; AUS : la ligne d'avant
-  if (zu) throw new Error(`Monat ${ziel} ist abgeschlossen — Abzug in einem offenen Monat buchen`);
+  if (zu) throw zuFehler(`Monat ${ziel} ist abgeschlossen — Abzug in einem offenen Monat buchen`);
   return ziel;
 }
 

@@ -100,7 +100,9 @@ describe("Istzeit libérée = Schicht confirmée (« nur bestätigt »)", () => 
     // ① le panneau : `zeilen` est exactement le résultat de lohnZeilenAus, et lohnAnomalien le reçoit tel quel
     expect(panel).toMatch(/const zeilen = useMemo\(\s*\(\) => lohnZeilenAus\(\{ res, vorschuesse, kraftstoff, statusMap, sd \}\),/);
     expect(panel).toMatch(/\[\.\.\.lohnAnomalien\(zeilen, null, heuteIso\(\)\),/);
-    expect(panel).toMatch(/anomalien: (?:pruefPunkte\()?lohnAnomalien\(lohnZeilenAus\(\{ res: v\.res,/);
+    // A5 (49c63c75548) : les mois passés reçoivent aussi leur `res` (le taux manquant n'est pas une anomalie) ; deux pas au lieu d'un, la même liste entière
+    expect(panel).toMatch(/res: v\.res, anomalien: lohnAnomalien\(lohnZeilenAus\(\{ res: v\.res,/);
+    expect(panel).toMatch(/anomalien: pruefPunkte\(v\.anomalien, v\.res\)/);
     // ② le verrou de clôture (LohnBereich)
     expect(bereich).toMatch(/lohnAnomalien\(\s*lohnZeilenAus\(\{ res, vorschuesse: vorschuesseOffen,/);
     // ③ aucun autre appel dans le module Lohn, et aucun `.filter(` / `.slice(` / `.map(` entre lohnZeilenAus et lohnAnomalien

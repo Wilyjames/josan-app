@@ -1,6 +1,6 @@
 // ZWILLING-LOHN 1223 (Z4) — le mois de paie dans « Abläufe » : une ligne dans la liste, et sa feuille à dix étapes (état, qui, ce qui manque, ce qui bloque, geste).
 //  Rien ne s'écrit ici : le bouton ouvre l'endroit de l'écran Lohn où la personne décide. Montants : seulement pour qui les lit déjà (lesen.js).
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { tt } from "../../../i18n.js";
 import { ansichtenVon, DROLE_LABEL } from "../../../lib/roles.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
@@ -16,7 +16,7 @@ import LohnTeil from "../entscheidung/lohn/LohnTeil.jsx";
 import "./ablaeufe.css";
 import "./lohnMonat.css";
 
-const LohnStunden = lazy(() => import("./LohnStunden.jsx")), StundenGesehen = lazy(() => import("./LohnStunden.jsx").then((m) => ({ default: m.StundenGesehen })));
+const LohnStunden = faul(() => import("./LohnStunden.jsx"), { still: true }), StundenGesehen = faul(() => import("./LohnStunden.jsx").then((m) => ({ default: m.StundenGesehen })), { still: true });
 /** Où se décide, dans l'écran Lohn, ce qui a été refusé à cette étape. */
 const ORT = { abzuege: "abzuege", vorschuss: "abzuege", pruefung: "klaerung", freigabe: "monat" };
 const TON = { fertig: "gut", laeuft: "gut", offen: "gelb", haengt: "rot", wartet: "ruhig", nicht_gelesen: "gelb" };
@@ -97,7 +97,7 @@ export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm,
     <span className="abn-weg" role="img" aria-label={`${k.schritte.filter((s) => s.stand === "fertig").length} ${tt("von")} ${k.schritte.length} ${tt("Schritten fertig")}`}>{k.schritte.map((s) => <i key={s.id} data-s={s.stand === "fertig" ? "fertig" : s.stand === "offen" || s.stand === "haengt" ? "jetzt" : "offen"} />)}</span>
     {A.liste === null ? <p className="zn-hinweis" role="alert">{tt("Vorbereitete Aufträge des Zwillings: nicht gelesen")}</p> : null}
     <Stufen monat={k.monat} profil={profil} />
-    <Suspense fallback={null}>{z.D ? <LohnStunden profil={profil} lesen={z.D.stunden || null} am={z.am} neu={z.neu} einzelnOeffnen={darfSehen("durchfuehrung") ? () => oeffneSchirm("durchfuehrung") : null} /> : null}{z.D && z.D.ungesehen ? <StundenGesehen profil={profil} lesen={z.D.ungesehen} am={z.am} neu={z.neu} /> : null}</Suspense>
+    <>{z.D ? <LohnStunden profil={profil} lesen={z.D.stunden || null} am={z.am} neu={z.neu} einzelnOeffnen={darfSehen("durchfuehrung") ? () => oeffneSchirm("durchfuehrung") : null} /> : null}{z.D && z.D.ungesehen ? <StundenGesehen profil={profil} lesen={z.D.ungesehen} am={z.am} neu={z.neu} /> : null}</>
     {entscheidungen}
     <ol className="abn-schritte abn-kasten" data-anker="abn.lohn">
       {k.schritte.map((s, i) => <li key={s.id} className="abn-schritt" data-schritt={s.id} data-s={s.stand === "fertig" ? "fertig" : s.id === erster ? "jetzt" : "offen"}>

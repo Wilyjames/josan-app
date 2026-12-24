@@ -9,7 +9,7 @@ export const QUELLEN = {
     if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
     const { wirtschaftGemerkt } = await import("../../../planspiel1215/host/wirtschaftLesen1222.js");
     const w = await wirtschaftGemerkt({ heute: berlinTag(new Date()), neu: true });
-    return w && w.bild && Array.isArray(w.bild.baustellen) ? { baustellen: w.bild.baustellen, jahre: w.bild.jahre || [], wochenFehlen: w.bild.wochenFehlen || 0, quellen: w.bild.quellen || {} } : null;
+    return w && w.bild && Array.isArray(w.bild.baustellen) ? { baustellen: w.bild.baustellen, jahre: w.bild.jahre || [], wochenFehlen: w.bild.wochenFehlen || 0, gesamt: w.bild.gesamt || null, quellen: w.bild.quellen || {} } : null;
   },
   /** Die Kostenpositionen aller Abteilungen, wie die Statistik sie liest, ohne Lohnpositionen. */
   async wirtschaftKosten() {

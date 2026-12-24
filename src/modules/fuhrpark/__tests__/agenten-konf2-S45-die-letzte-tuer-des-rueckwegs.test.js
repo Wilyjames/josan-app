@@ -220,7 +220,7 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
     // depot a n avoir aucune serrure de parametre. Le verrou est RELEVE, comme
     // la ligne au-dessus l exige quand une porte s ajoute — jamais assoupli.
     expect((REPO.match(/fuhrparkRechtFehler\(/g) || []).length,
-      "1 définition + 18 portes gardées").toBe(19);
+      "1 définition + 19 portes gardées (A4 23.12.2026 : `rueckholungZurueck`, « Ist zurück »)").toBe(20);
   });
 
   it("⑦ UNE PORTE QUI REFUSE SANS QUE L'ÉCRAN LE DISE EST PIRE QU'UNE PORTE OUVERTE — le geste a désormais une bouche", () => {

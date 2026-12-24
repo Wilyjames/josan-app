@@ -96,6 +96,9 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
   let cris = [];
   const appels = { sende: 0, sendeAlle: 0 };
   const refus = [];
+  // 23.12 : le joueur n'a pas de navigateur ; un envoi qui a besoin du client Supabase (src/supabase.js, première ligne `window.storage`) y tombe avant
+  // la porte. Ce n'est pas un refus d'avis : cette erreur-là seule, reconnue à son type, son message et son fichier, n'est pas comptée comme refus.
+  const ohneBrowser = (e) => e instanceof ReferenceError && e.message === "window is not defined" && /\/src\/supabase\.js:/.test(String(e.stack));
   let parSite = null;
   let parChaine = null;
   let espion = null;
@@ -121,11 +124,11 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
     const vraiSendeAlle = notificationsRepository.sendeAlle.bind(notificationsRepository);
     notificationsRepository.sende = async (n) => {
       appels.sende += 1;
-      try { return await vraiSende(n); } catch (e) { refus.push(String(e && e.message)); throw e; }
+      try { return await vraiSende(n); } catch (e) { if (!ohneBrowser(e)) refus.push(String(e && e.message)); throw e; }
     };
     notificationsRepository.sendeAlle = async (l) => {
       appels.sendeAlle += 1;
-      try { return await vraiSendeAlle(l); } catch (e) { refus.push(String(e && e.message)); throw e; }
+      try { return await vraiSendeAlle(l); } catch (e) { if (!ohneBrowser(e)) refus.push(String(e && e.message)); throw e; }
     };
     // 23.12.2026 : depuis bc3e603810f, une cloche émise AVANT que app_config soit lue attend dans la file de l'appareil (il lui faut un
     //  compte et un navigateur). Le jour joué est celui d'une équipe dont les réglages sont lus : on pose la carte, vide (magasin « kv »).
