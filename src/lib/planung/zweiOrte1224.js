@@ -7,7 +7,7 @@
 // ============================================================
 import { ruheVerstoesse } from "../woche.js";
 import { clean, namensSchluessel, gleicherName, parseHM } from "../format.js";
-import { dayDate, isoDay } from "../dates.js";
+import { berlinTag, dayDate, isoDay } from "../dates.js";
 import { tageKurz } from "../tageKurz1224.js";
 import { schalterAn } from "../schalterKarte.js";
 
@@ -33,6 +33,12 @@ export function zweiOrteDerWoche({ week, weeks = null } = {}) {
   }).sort((x, y) => x.d - y.d || x.b.block - y.b.block);
 }
 
+/** Ceux qui se règlent encore : la deuxième Schicht n'a pas commencé. `nur` { name, maId } : une seule personne. */
+export function zweiOrteKommend({ week, nur = null, jetzt = null } = {}) {
+  const l = zweiOrteDerWoche({ week }).filter((k) => !nur || dieselbe(k, nur)); if (!l.length) return l;
+  const n = jetzt || new Date(), tag = berlinTag(n), uhr = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(n);
+  return l.filter((k) => k.datum > tag || (k.datum === tag && k.b.zeit.split("–")[0].padStart(5, "0") > uhr));
+}
 /** Pour « Zu tun » : un conflit = un point, à la deuxième Schicht. `art` est celui d'un refus de la porte : la ligne a donc « Ersatz vorschlagen ». */
 export function zweiOrtePunkte({ week, weeks = null, art, t = (x) => x } = {}) {
   return zweiOrteDerWoche({ week, weeks }).filter((k) => k.b.weekTag === week.tag).map((k) => ({ art, zweiOrte: true, bi: k.b.block, pi: k.b.pi, d: k.d, datum: k.datum, name: k.name, funktion: k.b.funktion, baustelle: k.b.baustelle,

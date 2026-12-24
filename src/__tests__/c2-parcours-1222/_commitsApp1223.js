@@ -355,4 +355,5 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "ad8840522bda4d5621fe41581337f07133a7dd57",   // Wily liest für das Einplanen mehr (24.12, zug39)
   "06c6707767b5621850b5d2c786f64358dccf684c",   // Cockpit : Abwesende zählen nicht (24.12, zug39)
   "320f8a6a065f99a01e575003cc3d4a3e003684c7",   // ZWILLING-SMART-2 (24.12, lot 21) : zwei Orte zur selben Zeit, rot in der Tagesübersicht (clé wochenplan:zwei_orte_1224, éteinte)
+  "f6ba96074dc534b899c3e18fbefc1d6b91b3c4de",   // ZWILLING-SMART-2 (24.12, lot 21b) : le même import, posé à un endroit où les couches d'avant se relisent
 ]);

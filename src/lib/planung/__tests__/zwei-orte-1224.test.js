@@ -1,6 +1,6 @@
 // ZWILLING-SMART-2 (24.12.2026) · eine Person zur selben Zeit auf zwei Baustellen : gezählt, gesagt, gelöst. Erfundene Welt.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { zweiOrteDerWoche, zweiOrteGruppen, zweiOrtePunkte, zweiOrteInListe, zweiOrteWarnung, zweiOrteSetzen, ZWEI_ORTE_TEXT } from "../zweiOrte1224.js";
+import { zweiOrteDerWoche, zweiOrteGruppen, zweiOrtePunkte, zweiOrteInListe, zweiOrteKommend, zweiOrteWarnung, zweiOrteSetzen, ZWEI_ORTE_TEXT } from "../zweiOrte1224.js";
 import { computeWeek } from "../../woche.js";
 import { voll, KARTE, materialWerkzeuge } from "../../../modules/planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../../modules/v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../../modules/fuhrpark/logic.js";
@@ -25,6 +25,10 @@ describe("eine Person zur selben Zeit auf zwei Baustellen", () => {
     nein(kasten("Süd", T("14:00-22:00", 1), "Carl Probe")); nein(kasten("Nord", T("06:00-14:00", 1), "Carl Probe")); nein(kasten("Süd", T("06:00-14:00", 1), "Carl Probe", { abgerechnet: "Dora Probe" }));
     const st = kasten("Süd", T("06:00-14:00", 1), "Carl Probe"); st.days[1].status = "Storniert"; nein(st);
     const a = kasten("Nord", T("06:00-14:00", 1), "Carl Probe", { maId: "m1" }), b = kasten("Süd", T("06:00-14:00", 1), "Carl Probe", { maId: "m2" }); expect(zweiOrteDerWoche({ week: woche(a, b) })).toEqual([]);
+  });
+  it("was noch kommt, und nur eine Person : eine begonnene Schicht wird hier nicht mehr geregelt", () => {
+    const w = woche(kasten("Nord", T("06:00-14:00"), "Carl Probe"), kasten("Süd", T("06:00-14:00"), "Carl Probe")), n = (jetzt, name = "Carl Probe") => zweiOrteKommend({ week: w, nur: { name }, jetzt: new Date(jetzt) }).length;
+    expect(n("2026-12-24T04:00:00Z")).toBe(4); expect(n("2026-12-24T06:00:00Z")).toBe(3); expect(n("2026-12-20T06:00:00Z", "Dora Probe")).toBe(0);
   });
   it("Tagesübersicht und Band : rot und beim Namen ; Schalter aus : die Zeile von gestern", () => {
     const w = woche(kasten("Nord", T("06:00-14:00", 1), "Carl Probe"), kasten("Süd", T("06:00-14:00", 1), "Carl Probe")), d = computeWeek(w).doppel[0];
