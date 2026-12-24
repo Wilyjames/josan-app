@@ -64,4 +64,7 @@ export const LISTEN_BOX_1224_CSS = `
 /* au téléphone seulement : le Kosten-Inventar et la liste d'une carte du Zwilling, courts au bureau */
 @media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste,${LISTEN_TELEFON.join(",")})${LANG}{${BOX}}
  .shell .content :is(${LISTEN_TELEFON.join(",")})${LANG}>*{flex-shrink:0}}
+/* A4 24.12 : Kraftstoff, « Belege & Konten » : une phase dont un Beleg a des Teile porte « .ganz » (liste entière) ; aujourd'hui chaque Beleg en a, donc aucune des trois listes n'avait sa boîte.
+   Au téléphone seulement ; au bureau, la page du 22.12. */
+@media screen and (max-width:620px){.shell .content [data-anker="kraftstoff.belege-phase"] .kf-liste.ganz${LANG}{${BOX}}}
 `;
