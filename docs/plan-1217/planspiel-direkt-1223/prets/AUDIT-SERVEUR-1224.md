@@ -406,3 +406,7 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - `c4/z1-sicht-teil-1224` @ db07ecd4c8a, 013400 : la question calculait toute la part d'une clé pour n'en garder qu'un mot (state:fuelreq 186 ms en production). Mêmes mots, sans ce calcul.
 
 **Z1 · l'app ne renvoie plus les cloches déjà dites (24.12.)** — `c4/z1-dok-glocke-app-1224` @ c2f51b2b5fd. Avant d'envoyer, l'app demande `dok_ablauf_gesagt_lesen_1224` : cloches retirées, dites dans une liste, personnes sans compte. Porte absente : comme avant.
+
+**Z1 · les dernières cloches seules (24.12.)** — `c4/z1-dok-glocke-ref-1224` @ 56811a18dfe, 015500. Les 146 restantes datent d'avant signale_v2 : leur identifiant est le leur, le papier est dans `ref_id`. Un compte sans droit sur les documents ne reçoit que le nombre, aucun nom.
+
+**Z1 · quatre lectures lentes du Planspiel (24.12.)** — `c4/z1-planspiel-lesen-1224` @ e9e52e65e16, 011900. Au banc : Verlauf du Zwilling 75 → 35 ms, Kommunikation 161 → 82, rappels retirés 24 → 2, Tagesberichte 25 → 5. Mêmes réponses au caractère.
