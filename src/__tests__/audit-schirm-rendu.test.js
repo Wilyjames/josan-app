@@ -546,7 +546,9 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
   "lohn/ZuVielAbgezogenTeil", "verwaltung/UrlaubProrataPruefen",   // A6 24.12. : clés lohn:abzug_erstattung_1224 et urlaub:prorata_fiche_1224 éteintes, ou personne à voir → null ; peints nourris : lohn/__tests__/paie-1224-zu-viel-knopf et verwaltung/__tests__/urlaub-prorata-fiche-1224
   "lohn/LohnSperreBand",   // A5 24.12. : ohne gefallene Lesung kein Band ; gemalt in lohn/__tests__
   "statistik/FehltInKosten",   // 24.12. : nichts fehlt und kein Satz → kein Wort ; gemalt in statistik/__tests__/fehlt-in-kosten-1224
+  "statistik/KostenFehlenZeile",   // 24.12. : eine Hülle um FehltInKosten ; nichts fehlt → kein Wort ; gemalt in statistik/__tests__/kosten-fehlen-zeile-1224
   "statistik/Ohne",   // 24.12. : alles gelesen → kein Vermerk ; gemalt in statistik/__tests__/quellen-gelesen-1224
+  "fuhrpark/Papierkorb1224",   // JUMEAU-3 24.12. : leerer Papierkorb, oder fuhrpark:papierkorb_1224 aus → nichts ; gemalt in fuhrpark/__tests__/papierkorb-schirm-1224
   "statistik/InfoLage",   // A6 23.12. : ohne Lesart keine Karte, die bisherigen Kacheln bleiben
       "fuhrpark/FsEintragen1223",   // A4 (23.12) : sans personne, sans profil ou sans le droit « Führerscheine pflegen » → null
       "durchfuehrung/KrankAmTag", "durchfuehrung/LageZuerst",   // A2-TERRAIN (23.12, durchfuehrung:lage_zuerst_1223) : sans Lage lue → null ; peint nourri : durchfuehrung/__tests__/a2-terrain-1223-lage-zuerst
