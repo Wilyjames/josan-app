@@ -123,3 +123,16 @@ Détail : R/Z3-LECTURE-F1.txt, partie 3.
 **Z1 · V4, première part (24.12.)** — migration 20261224005400, même sha.
 - Au banc, les fichiers temporaires viennent du **résultat** d'une lecture plus grande que la mémoire de travail : 8,3 Mo écrits à chaque lecture de `state:dokumente`. Après : 0 fichier, 122 → 116 ms pour la direction, 137 → 110 pour Lohn. En production, à confirmer par la lecture n° 11 (`compte4/reprise-1224/Z1-LECTURE-11.sql`).
 
+**Z1 · V5, l'historique (24.12.)** — `c4/z1-serveur-verlauf-1224` @ 7f8e7e0d863. Migration 20261224006000 et une ligne dans l'app.
+- La direction reçoit une page par l'index de l'heure : 9 ms. Pour les autres profils, la base jugeait toutes leurs lignes de la période avant d'en garder 500. Maintenant la page se remplit de la plus récente à la plus ancienne et s'arrête quand elle est pleine. `verlauf_seite`, inchangée, juge seule chaque ligne.
+
+| Banc, 40 000 lignes, page de 500 | Avant | Après |
+|---|---|---|
+| 14 jours, Einsatzleiter | 167 ms | 29 ms |
+| 14 jours, Projektmanager | 151 ms | 36 ms |
+| 14 jours, somme de 14 profils | 1 516 ms | 414 ms |
+| Domaine « plan », somme de 14 profils | 1 326 ms | 383 ms |
+
+- **Ce que dit la lecture n° 11** (différence entre le 23.12. 10:06 et le 24.12. 15:06, temps dans la base) : `kv_tabellen_lesen` 142 ms, `app_state_eigen_viele_lesen` 153 ms, `kv_zeilen_lesen` 46 ms, `app_state` par lot 45 ms, `app_state_eigen_lesen` 24 ms. Les 322 ms d'une page d'historique mesurés à l'accès comprennent l'attente et le transport : dans la base, la même page prend 16 à 60 ms pour la direction. Suite : `kv_tabellen_lesen`.
+- Essayé et écarté : `plan_wochen_lesen` en une seule passe (40 → 53 ms au banc).
+
