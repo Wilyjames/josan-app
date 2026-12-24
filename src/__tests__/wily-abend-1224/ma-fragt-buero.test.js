@@ -85,3 +85,4 @@ describe("« Ausgeführt » erst nach dem Nachlesen", () => {
     h.st = "bestaetigt"; expect(await ja()).toEqual({ ok: true }); h.st = "offen"; expect(await ja()).toMatchObject({ ok: false }); expect(JSON.stringify(await ja())).toContain("steht noch nicht im Plan"); h.st = "aus"; expect(JSON.stringify(await ja())).toContain("noch nicht im Plan nachlesen");
   });
 });
+describe("die Glocke am Abend", () => { it("der Klick liest die Woche neu", async () => { const { glockeNeuLesen, maZielTab } = await import("../../modules/notifications/maZiel.js"); const g = []; const n = { typ: "schicht_morgen_abend", ziel: { tab: "plan", weekTag: "W1", block: 0, tag: 4 } }; glockeNeuLesen(n, { zustand: (k) => g.push(k) }); expect(g).toEqual([["plan:week:W1", "state:wa"]]); expect(maZielTab(n.ziel)).toBe("plan"); }); });
