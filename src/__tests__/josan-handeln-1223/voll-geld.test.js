@@ -1,0 +1,89 @@
+// JOSAN HANDELN 12 (24.12.2026) — groupe « geld » : chaque ordre se fait après le « Ja », par la vraie porte. Monde inventé, personne de réel.
+import { it, expect, vi, beforeEach } from "vitest";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+const KARTE = {};
+vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
+const rpcs = []; let antwort = () => null;
+vi.mock("../../supabase.js", () => ({ supabase: { rpc: async (name, args) => { rpcs.push([name, args]); return { data: antwort(name, args), error: null }; }, auth: { getSession: async () => ({ data: { session: null } }) } } }));
+schalterLeserSetzen(() => KARTE);
+const { MEM, setDemo } = await import("../../lib/storage.js");
+const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js");
+const { auftragAusfuehren, rueckgaengigAusfuehren, rueckgaengigPlan } = await import("../../lib/assistent/auftragLauf.js");
+
+const { kwVon } = await import("../../modules/assistent/handelnBueroHilfe.js");
+const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10);
+const MA = [{ id: "m1", name: "Max Muster", email: "max@beispiel.test" }, { id: "m2", name: "Erika Beispiel" }, { id: "m3", name: "Stefan Muster" }, { id: "m4", name: "Stefan Probe" }];
+const mo = (() => { let d = T(7); while (new Date(`${d}T12:00:00Z`).getUTCDay() !== 1) d = new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(0, 10); return d; })();
+const sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d));
+const WOCHE = { tag: "KWx", monday: mo, blocks: [{ titles: sieben(() => "Hanau"), days: sieben(() => ({ uhrzeit: "06:00-14:00", anr: "A-1" })), pers: [
+  { perDay: sieben((d) => (d === 1 ? { gemeldet: "Max Muster", maId: "m1", funktion: "150 SA", status: "bestaetigt" } : {})) }, { perDay: sieben((d) => (d === 1 ? { gemeldet: "Erika Beispiel", maId: "m2", funktion: "100 SI", status: "bestaetigt" } : {})) }] }] };
+const WELT = { wissen: {}, file: {}, data: { stammdaten: { mitarbeiter: MA, kunden: [] }, weeks: [WOCHE] } };
+const M = { drole: "master", person: { name: "Mia Master" } }; const als = (drole) => ({ drole, person: { name: "Lo Lohn" } });
+const karte = (satz, { kontext = M, welt = WELT, lesen = {}, jetzt = JETZT } = {}) => { const b = bueroBefehl(satz, { welt, kontext, jetzt }); return b && b.buero ? bueroLesen(b, { welt, kontext, jetzt, lesen }) : Promise.resolve(b); };
+const Tu = () => mitBueroTueren({ sende: async () => ({}), gehZu: () => {} });
+const ja = (b, k = M) => auftragAusfuehren(b.auftrag, { akteur: { name: k.person.name, rolle: k.drole }, tueren: Tu(), speicher: null, frage: "x" });
+const zurueck = (lauf) => rueckgaengigAusfuehren(lauf, { tueren: Tu(), akteur: { name: "Mia Master" } });
+const grund = (b) => (b.pruefungen.at(-1) || {}).text || ""; const wort = (b) => b.pruefungen.map((p) => p.text).join(" ");
+const ist = async (satz, id, opt) => { const b = await karte(satz, opt); expect(b && b.buero && b.buero.id, satz).toBe(id); return b; };
+const ruhig = (saetze) => { for (const s of saetze) expect((bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }) || {}).buero, s).toBeUndefined(); };
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(false); schalterLeserSetzen(() => KARTE);
+  for (const k of Object.keys(KARTE)) delete KARTE[k]; Object.assign(KARTE, { "josan:zwilling_eins_1223": "an" });
+  rpcs.length = 0; antwort = () => null; MEM["app:stammdaten"] = { mitarbeiter: MA.map((m) => ({ ...m })), kunden: [] };
+});
+
+// ---- pers-a2 ----
+const leute = () => MEM["app:stammdaten"].mitarbeiter;
+it("pers-a2 : la fiche est créée après le Ja, une seule fois ; le retour l'enlève", async () => {
+  const b = await ist("Bereite die Aufnahme von Bernd Neuling vor: Telefon 0170 1234567, E-Mail bernd@beispiel.test, Geburtstag 12.03.1990, Eintritt 01.02.2027, Wohnort Hauptstr. 1, 34117 Kassel, Funktion SIPO", "aufnahme", { jetzt: new Date("2026-12-24T10:00:00Z") });
+  expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen.map(([k]) => k)).toEqual(["Name", "Telefon", "E-Mail", "Geburtstag", "Eintritt", "Startpunkt", "Funktion"]); expect(wort(b)).toContain("keine Einladung"); expect(leute()).toHaveLength(4);
+  const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); await ja(b); expect(leute()).toHaveLength(5);
+  expect(leute().find((m) => m.name === "Bernd Neuling")).toMatchObject({ tel: "0170 1234567", email: "bernd@beispiel.test", geburtstag: "1990-03-12", eintritt: "2027-02-01", start: "Hauptstr. 1, 34117 Kassel" });
+  const r = await zurueck(lauf); expect(r.ok, JSON.stringify(r)).toBe(true); expect(leute().map((m) => m.name)).not.toContain("Bernd Neuling"); expect(leute()).toHaveLength(4);
+});
+it("pers-a2 : variantes ; le nom manque, existe déjà, donnée fausse, autre profil, fiche changée entre-temps", async () => {
+  for (const s of ["Nimm Bernd Neuling neu auf", "Leg Bernd Neuling als neuen Mitarbeiter an", "Leg eine neue Person an: Bernd Neuling, Telefon 0170 1234567", "Bitte bereite die Aufnahme von Frau Berta Neuling vor"]) { const b = await ist(s, "aufnahme"); expect(b.blockiert, `${s}: ${grund(b)}`).toBe(false); expect(b.entwurf.zeilen[0][1]).toMatch(/^Ber(nd|ta) Neuling$/u); }
+  const leer = await ist("Bereite die Aufnahme einer neuen Person vor.", "aufnahme"); expect(leer.blockiert).toBe(true); expect(grund(leer)).toContain("Zum Beispiel");
+  expect(grund(await karte("Nimm Max Muster neu auf"))).toContain("steht schon"); expect(grund(await karte("Bereite die Aufnahme von Bernd Neuling vor: Geburtstag 31.02.1990"))).toContain("kein gültiger Tag"); expect(grund(await karte("Bereite die Aufnahme von Bernd Neuling vor: Schuhe 44"))).toContain("versteht Josan nicht");
+  expect(grund(await karte("Nimm Bernd Neuling neu auf", { kontext: als("fuhrpark") }))).toContain("nicht zu deinem Bereich");
+  const b = await karte("Nimm Bernd Neuling neu auf"); const lauf = await ja(b); leute().find((m) => m.name === "Bernd Neuling").tel = "0170 999999"; expect((await zurueck(lauf)).ok).toBe(false); expect(leute()).toHaveLength(5);
+  const c = await karte("Nimm Karl Zufall neu auf"); MEM["app:stammdaten"].mitarbeiter.push({ id: "x9", name: "Karl Zufall" }); expect((await ja(c)).ok).toBe(false); expect(leute().filter((m) => m.name === "Karl Zufall")).toHaveLength(1);
+  ruhig(["Wer wurde neu aufgenommen?", "Wie viele neue Mitarbeiter haben wir?"]);
+});
+
+// ---- lohn-a5 ----
+const kond = () => (MEM["state:lohnkonditionen"] || []).filter((k) => !k.zurueckgenommen).map((k) => [k.mitarbeiterId, k.wert, k.gueltigAb]);
+it("lohn-a5 : sans montant, qui n'a pas de taux ; avec un montant, la version datée ; une fois ; le retour la reprend", async () => {
+  MEM["state:lohnsaetze"] = { loehne: { m1: { std: 15 }, m3: { std: 16 } } }; MEM["state:buerokonfig"] = { m4: { modus: "fix" } }; const jetzt = new Date("2026-12-24T10:00:00Z");
+  const f = await ist("Trag die fehlenden Stundensätze ein.", "stundensatz", { jetzt }); expect(f.blockiert).toBe(true); expect(f.entwurf.zeilen).toEqual([["Ohne Stundensatz", "Erika Beispiel"], ["Mit festem Gehalt", "Stefan Probe"]]); expect(grund(f)).toContain("Trag bei Erika Beispiel");
+  const b = await ist("Trag bei Erika Beispiel 17,50 € ein ab Januar", "stundensatz", { jetzt }); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen).toEqual([["Person", "Erika Beispiel"], ["Bisher an diesem Tag", "kein Stundensatz"], ["Neuer Stundensatz", "17,50 €"], ["Gilt ab", "01.01.2027"]]); expect(kond()).toEqual([]);
+  const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); await ja(b); expect(kond()).toEqual([["m2", 17.5, "2027-01-01"]]);
+  const r = await zurueck(lauf); expect(r.ok, JSON.stringify(r)).toBe(true); expect(kond()).toEqual([]);
+});
+it("lohn-a5 : variantes, manques, homonyme, inconnu, autre profil, mois clos, changé entre-temps", async () => {
+  const jetzt = new Date("2026-12-24T10:00:00Z"); const o = { jetzt };
+  for (const [s, ab] of [["Setz den Stundensatz von Max Muster auf 18 € ab 15.01.2027", "15.01.2027"], ["Trag für Max Muster einen Stundenlohn von 18,00 Euro ein, ab nächsten Monat", "01.01.2027"], ["Bitte trag bei Max Muster 18 € Stundensatz ein ab Februar 2027", "01.02.2027"]]) { const b = await ist(s, "stundensatz", o); expect(b.blockiert, `${s}: ${grund(b)}`).toBe(false); expect(b.entwurf.zeilen.at(-1)[1]).toBe(ab); }
+  expect(grund(await karte("Setz den Stundensatz von Max Muster auf 18 €", o))).toContain("den Beginn"); expect(grund(await karte("Setz den Stundensatz von Stefan auf 18 € ab Januar", o))).toContain("Mehrere Personen"); expect(grund(await karte("Setz den Stundensatz von Max Falsch auf 18 € ab Januar", o))).toContain("Falsch");
+  expect(grund(await karte("Trag bei Max Muster 18 € Stundensatz ein ab Januar", { ...o, kontext: als("fuhrpark") }))).toMatch(/nicht zu deinem Bereich/u); expect(grund(await karte("Trag bei Max Muster 18 € Stundensatz ein ab Januar", { ...o, lesen: { saetze: async () => null } }))).toContain("nicht gelesen");
+  const b = await karte("Trag bei Max Muster 18 € Stundensatz ein ab Januar", o); MEM["state:lohnsaetze"] = { loehne: { m1: { std: 20 } } }; const l = await ja(b); expect(l.ok).toBe(false); expect(JSON.stringify(l.bericht)).toContain("inzwischen geändert"); expect(kond()).toEqual([]);
+  MEM["state:monatsabschluss"] = { "2027-01": { monat: "2027-01", status: "geschlossen" } }; const c = await ja(await karte("Trag bei Max Muster 18 € Stundensatz ein ab Januar", o)); expect(c.ok).toBe(false); expect(JSON.stringify(c.bericht)).toContain("geschlossen");
+  ruhig(["Wer hat keinen Stundensatz?", "Wie hoch ist der Stundensatz von Max Muster?"]);
+});
+
+// ---- kom-a2 ----
+const { packWeek } = await import("../../lib/woche.js");
+const planHin = (w = WOCHE) => { MEM["plan:index"] = [w.tag]; MEM["plan:week:" + w.tag] = packWeek(JSON.parse(JSON.stringify(w))); };
+const wt = `KW ${kwVon(WOCHE)}`;
+it("kom-a2 : le plan part après le Ja comme Mitteilung, une seule fois ; aucun retour promis", async () => {
+  planHin(); const b = await ist(`Schick den Plan für ${wt}`, "plan-senden"); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen[1]).toEqual(["An (2)", "Erika Beispiel, Max Muster"]); expect(wort(b)).toContain("nicht zurücknehmen"); expect(wort(b)).toContain("nicht über WhatsApp"); expect(MEM["state:msgs"]).toBeUndefined();
+  const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); expect(MEM["state:msgs"].map((m) => m.maId).sort()).toEqual(["m1", "m2"]); expect(MEM["state:msgs"][0].text).toContain("Hanau"); expect(Object.keys(MEM["state:wa"]).length).toBeGreaterThan(0);
+  const noch = await ja(b); expect(MEM["state:msgs"]).toHaveLength(2); expect(noch.bericht[0].ergebnis.hinweis).toContain("schon"); expect(rueckgaengigPlan(lauf)[0].art).toBe("nichts"); expect(grund(await karte(`Schick den Plan für ${wt}`))).toContain("schon");
+});
+it("kom-a2 : la phrase du catalogue, une seule personne, plan changé, lecture tombée, profil sans plan", async () => {
+  planHin(); const e = await ist("Bereite die Nachricht mit dem Plan vor.", "plan-senden"); expect(grund(e).length).toBeGreaterThan(10);
+  const b = await ist(`Schick Max Muster den Plan für ${wt}`, "plan-senden"); expect(b.entwurf.zeilen[1]).toEqual(["An", "Max Muster"]); expect((await ja(b)).ok).toBe(true); expect(MEM["state:msgs"].map((m) => m.maId)).toEqual(["m1"]);
+  expect(grund(await karte(`Schick Stefan Probe den Plan für ${wt}`))).toContain("nicht eingeplant"); for (const s of [`Sende den Einsatzplan für ${wt} an alle`, `Bitte verschick den Wochenplan für ${wt}`]) expect((await ist(s, "plan-senden")).blockiert, s).toBe(false);
+  const c = await karte(`Schick den Plan für ${wt}`); const w2 = JSON.parse(JSON.stringify(WOCHE)); w2.blocks[0].days = sieben(() => ({ uhrzeit: "10:00-18:00", anr: "A-1" })); planHin(w2); const l = await ja(c); expect(l.ok).toBe(false); expect(JSON.stringify(l.bericht)).toContain("geändert"); expect(MEM["state:msgs"]).toHaveLength(1);
+  expect(grund(await karte(`Schick den Plan für ${wt}`, { lesen: { planLage: async () => null } }))).toContain("nicht ganz gelesen"); expect(grund(await karte(`Schick den Plan für ${wt}`, { kontext: als("fuhrpark") }))).toContain("nicht zu deinem Bereich");
+  ruhig(["Wer hat den Plan schon bekommen?", "Wann wird der Plan gesendet?"]);
+});

@@ -1,7 +1,11 @@
 // JOSAN HANDELN 12 (24.12.2026, ordre du Chef : chaque ordre se fait après le « Ja ») — Lohn, Kraftstoff, Kosten, Personen, Rechte, Sicherung. Clé `josan:zwilling_eins_1223` ; appelé par handelnBuero.js seulement.
 // Même forme que handelnBueroDritte.js : `lesen` prépare la carte et n'écrit rien ; la porte est celle de l'écran du module, qui juge le droit ; le retour est dans lib/assistent/widerruf1224/geld.js.
+import { PERSONEN_GESTEN, personenTueren } from "./geldPersonen.js";
+import { LOHN_GESTEN, lohnTueren } from "./geldLohn.js";
+import { PLAN_GESTEN, planTueren } from "./geldPlan.js";
 
-export const GELD_GESTEN = Object.freeze([]);
+export const GELD_GESTEN = Object.freeze([...PERSONEN_GESTEN, ...LOHN_GESTEN, ...PLAN_GESTEN]);
+/** Les lectures vraies sont dans chaque geste ; un banc peut en poser d'autres par `lesen`. */
 export const GELD_LESEN = Object.freeze({});
 /** tueren : celles de l'hôte (gehZu, sende …). */
-export const geldTueren = () => ({});
+export const geldTueren = () => ({ ...personenTueren(), ...lohnTueren(), ...planTueren() });
