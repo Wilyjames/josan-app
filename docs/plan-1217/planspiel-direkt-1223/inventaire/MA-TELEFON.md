@@ -188,3 +188,10 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 170 | Question au Chef par COORD : au téléphone, tableaux larges ou cartes ? Lohn-Monat (71fd283b620) est en cartes | attend |
 | 171 | Lohn-Monat au téléphone : de nouveau un tableau, nom, heures et montant visibles à 360 (tranché par COORD, 22:27) | fait, c4/ma-lohntabelle-1224 @ 560f5f0bf1c, à poser |
 | 172 | « Start », tiroir de navigation, montants, corbeilles, Unterkunft, Tausch, Scheine jugés à 390 | fait, PREMIUM-PRUEFUNG-1224.md |
+| 173 | Mitarbeiter, « Heute », Noch offen : 5 choses sur 5 sans bouton (7 sur 7 avec Dokument et Tankbeleg) | fait, c4/ma-knoepfe-1224 : 7 sur 7 avec leur bouton |
+| 174 | « Als Nächstes » : seulement « Öffnen » | fait : le bouton de la chose elle-même |
+| 175 | Mitteilungen et « Für dich » : 3 rappels sur 3 sans bouton | fait : « Beleg fotografieren », « Bestätigen », « Dokument hochladen » |
+| 176 | Le rappel du bureau (cloche) ouvrait l'onglet, pas la chose | fait pour le Tankbeleg : la photo se choisit tout de suite ; les autres sujets avec un endroit exact par la même règle |
+| 177 | Lien « Nachweise » de Heute : l'ancre ma-nachweise n'existe plus | fait : « Meine Nachweise » du Profil |
+| 178 | Plan, Tank, Material, Profil : la chose qui attend a déjà son bouton (bestätigen, Beleg senden, Ins Lager zurückbringen, Datei) ; Stunden : la tuile « Ist-Zeit fehlt » ouvre le jour | rien à faire |
+| 179 | « Aufgabe erledigt », « Aushang gelesen » en un appui depuis Heute | ouvert : aujourd'hui le bouton mène au texte à lire |

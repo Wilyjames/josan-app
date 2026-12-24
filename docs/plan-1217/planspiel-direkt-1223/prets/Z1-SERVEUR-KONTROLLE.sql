@@ -132,3 +132,7 @@ select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnames
   position('20261224015800' in pg_get_functiondef('public.v2_erinnerungen_zurueckgezogen(date,date)'::regprocedure)) > 0 as cloches,
   public.netz_traeger_tage_1223(current_date - 30, current_date, now() - interval '30 days') is not null as verlauf_rapide,
   public.tagesbericht_traeger_tage_1224(current_date, current_date + 13) is not null as plan_rapide;
+
+-- Z1 · 20261224016400 : attendu « 6 », puis « true »
+select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and position('20261224016400' in p.prosrc) > 0) as einmal,
+  has_function_privilege('authenticated', 'public.planspiel_zeilen_vergleich_alle_1225(text[])', 'execute') and not has_function_privilege('anon', 'public.planspiel_zeilen_vergleich_alle_1225(text[])', 'execute') as rechte;

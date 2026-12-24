@@ -143,3 +143,11 @@
 - NEUE BASIS für alle : c4/zug39-stand-2258.
 - Migrationen gestellt (Test + Produktion) : 012000, 013400, 013500, 015200, 015300. Vergeben : 015400 Z4, 015500 Z1, 015600 Z4. Nächste freie : 20261224015700.
 - Zug 40 wartet auf : A5, LOTS-VILLE (c72d1308e66 + 374dc65e7fc + Simulation), MA-TELEFON, S5 (KI), MAQUETTE Los 5, Z4 krank_sofort, A1/A4 zwei Garden.
+
+## État 00:45 (25.12., COORD)
+- **En production** : 41 (00:30). **42 en route** (test puis production, tête 2e2edff47ee). **Base de tous les lots suivants : `c4/zug43-stand-0045` @ b8b57c800be** (42 + MAQUETTE 50ccb0da06e, SMART-2 50358c38559, CSS-BUERO 57b2635921a, JUMEAU-3 e92368f23fa, FONCTIONS-2 8650d0307b9, A4 e24b60ef70e, Z1 5ad65ed47c3, S1 66fbc8e4954, S2 74fb0b3fcdc).
+- **Migration 20261224016400** posée test + production. Numéros libres : 016300, 016500.
+- **Attendus pour le 43** : page de la ville avec boutons (LOTS-VILLE), noms neufs des neuf moteurs (JUMEAU-1), start-kern (LOTS-RESTES), localStorage plein (K7).
+- **Ordre du Chef 00:34, les mots** : vocabulaire professionnel ET explicatif partout. Moteurs : Wochenziel, Machbarkeit, Auswirkungen, Planempfehlung, Ausfallsicherheit, Fristenvorschau, Mehrkosten, Erfahrungswerte, Autopilot-Freigaben. Valable pour tout mot neuf que vous écrivez.
+- Tranché : l'écoute du navigateur reste le secours des vieux téléphones ; « wie oft krank » reste limité aux profils qui ont déjà ce droit ; plan_wochen_lesen : pas de réécriture.
+- zwilling-nacht mesurée au TEST : 200, 3 pannes, 156 personnes, lesen 806 ms, scheibe 150 ms.

@@ -26,6 +26,7 @@ Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G
 | c4/ma-wochenplan-telefon-1224 | 1b0d6870bc0 | dans zug36 : une carte par personne dans la Schicht |
 | c4/ma-buero-telefon-1224 | d1b1b125a2e | 2c1f8c97e03 dans zug37 ; la suite est dans la branche suivante |
 | c4/ma-lohntabelle-1224 | 560f5f0bf1c | « À poser », train 40 : tout le bureau au téléphone, Lohn-Monat en tableau |
+| c4/ma-knoepfe-1224 | 64e7514243d | « À poser » : un bouton par chose qui attend le Mitarbeiter, sur zug40-stand-2306 |
 
 Déjà en ligne (zug3) : f44706a2f92, bb675646ca2, 5661b96ba88, a8b3d83c40d.
 
@@ -35,8 +36,9 @@ Les pages qui ne sont pas des feuilles (Tausch, Vorschuss, Chat, formulaires du 
 Les fenêtres `.modal-bg` (Übergabe, Verlust, QR) viennent aussi de S5 : e0b95d7121d. Aucun fichier commun.
 
 ## Reste
-Bureau au téléphone : fini. Au téléphone, un tableau large reste un tableau qui glisse, pas de cartes (COORD, 24.12. 22:27).
-À revoir quand l'image arrive : SMART-3 (« Ersatz jetzt entscheiden », « Nicht einsetzen »), Z3 (« Scheine »).
+Attendre et juger à 360 et 390 : la vraie page de LOTS-VILLE avec les boutons du Zwilling, Z3 (« Scheine »), JUMEAU-3 (l32 et l33 après la retouche).
+Ouvert : « Aufgabe erledigt » et « Aushang gelesen » en un appui depuis Heute ; donner alors le nom de la fonction à MA-3.
+Au téléphone, un tableau large reste un tableau qui glisse, pas de cartes (COORD, 24.12. 22:27).
 
 ## Pièges
 - Une série de 1 000 essais, le relevé et un build ensemble dépassent la mémoire : « Target crashed », « STACK_TRACE_ERROR ». Rejouer seul avant de croire un rouge.

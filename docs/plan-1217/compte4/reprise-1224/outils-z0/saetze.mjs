@@ -1,7 +1,7 @@
 // Z0 · 24.12.2026 — die Sätze, die das Konzept V5 wörtlich nennt, in der montierten App (erfundene Welt), jeder unter dem Profil seines Bereichs.
 //  Frage : die Antwort. Auftrag : die Karte vor dem « Ja » wird gelesen und verworfen, nie bestätigt. Nichts wird geschrieben.
 //  KARTE=<cles.tsv> BANK_TMP=<dossier> [DIST=…] node scripts/z0-smart-v5/saetze.mjs <sortie.json> <fichier profil|phrase> [profil,…]
-import fs from "node:fs";
+import { VERSATZ, schieben } from "./uhr.mjs"; import fs from "node:fs";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 const [aus, datei, nur = ""] = process.argv.slice(2), je = new Map();
 for (const l of fs.readFileSync(datei, "utf8").split("\n")) { const i = l.indexOf("|"), p = l.slice(0, i).trim(), q = l.slice(i + 1).trim(); if (i > 0 && q && (!nur || nur.split(",").includes(p))) je.set(p, [...(je.get(p) || []), q]); }
@@ -16,13 +16,14 @@ const anmelden = async () => {
 };
 if (KI) await anmelden();
 const bank = await bankStarten({ karte: process.env.KARTE, dist: process.env.DIST, an: [], ...(process.env.SAAT ? { weltFertig: (db) => db.exec(fs.readFileSync(process.env.SAAT, "utf8")) } : {}) }), bericht = fs.existsSync(aus) ? JSON.parse(fs.readFileSync(aus, "utf8")).filter((x) => !je.has(x.p)) : [];
+if (VERSATZ) { const neu = bank.browser.newContext.bind(bank.browser); bank.browser.newContext = async (...a) => { const c = await neu(...a); await c.addInitScript(`(${schieben.toString()})(${VERSATZ})`); return c; }; }
 const FELD = '[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])', KARTE = '[data-anker="assistent.befehl"]';
 for (const [p, saetze] of je) {
   let s; try {
     const ma = p === "ma"; s = await bank.sitzung({ drole: ma ? "mitarbeiter" : p, breite: ma ? 390 : 1440, hoehe: 900, planspiel: false });
     if (KI) await s.page.route("**/functions/v1/assistent-ki", async (route) => {
       const kopf = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" }; if (route.request().method() === "OPTIONS") return route.fulfill({ status: 200, headers: kopf });
-      const t0 = Date.now(), r = await fetch(`${URL_T}/functions/v1/assistent-ki`, { method: "POST", headers: { apikey: APIKEY, Authorization: `Bearer ${await anmelden()}`, "Content-Type": "application/json" }, body: route.request().postData() || "{}" }).catch((e) => ({ status: 599, text: async () => JSON.stringify({ error: String(e.message) }) })), body = await r.text();
+      const t0 = Date.now(), r = await fetch(`${URL_T}/functions/v1/assistent-ki`, { method: "POST", headers: { apikey: APIKEY, Authorization: `Bearer ${await anmelden()}`, "Content-Type": "application/json" }, body: JSON.stringify({ ...JSON.parse(route.request().postData() || "{}"), ...(process.env.MODELL ? { modell: process.env.MODELL } : {}) }) }).catch((e) => ({ status: 599, text: async () => JSON.stringify({ error: String(e.message) }) })), body = await r.text();
       rufe.push({ status: r.status, ms: Date.now() - t0, d: body.slice(0, 300) }); return route.fulfill({ status: r.status, headers: kopf, contentType: "application/json", body });
     });
     const hin = async () => { if (!ma) await s.geh("/assistent"); else { await s.page.getByText("Heute", { exact: true }).first().click(); await s.ruhig(8000, 600); await s.page.locator('[data-anker="heute.josan"]').first().click(); } await s.ruhig(15000, 900); };
@@ -33,7 +34,7 @@ for (const [p, saetze] of je) {
         if (ort() !== daheim || !(await s.page.locator(FELD).count())) await hin();
         const vor = await bild(), feld = s.page.locator(FELD).first(); rufe = []; await feld.fill(q); await feld.press("Enter"); const t0 = Date.now(); let b;
         do { await s.page.waitForTimeout(150); b = ort() === daheim ? await bild() : null; }
-        while (b && b.kn === vor.kn && (b.n === vor.n && b.a === vor.a || /denkt nach|wird gelesen|wird geprüft|Ich schaue in den Zwilling|noch nicht gelesen. Kommt/.test(b.a) || !b.a) && Date.now() - t0 < (KI ? 20000 : 12000));
+        while (b && b.kn === vor.kn && (b.n === vor.n && b.a === vor.a || /denkt nach|versteht gerade|wird gelesen|wird geprüft|Ich schaue in den Zwilling|noch nicht gelesen. Kommt/.test(b.a) || !b.a) && Date.now() - t0 < (KI ? 20000 : 12000));
         if (KI && b) { let alt = b, ruhe = 0; while (ruhe < 5 && Date.now() - t0 < 22000) { await s.page.waitForTimeout(200); if (ort() !== daheim) { b = null; break; } b = await bild(); ruhe = b.a === alt.a && b.kn === alt.kn && !/denkt nach/.test(b.a) ? ruhe + 1 : 0; alt = b; } }
         z.ms = Date.now() - t0;
         if (!b) { z.art = "schirm"; z.r = ort(); await s.page.waitForTimeout(600); z.r = ort(); }
