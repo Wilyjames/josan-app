@@ -11,4 +11,4 @@ Avant = a638160e5ba avec les clés du 22.12. Aujourd'hui = e693a0bb127 avec les 
 | Aide de la page | « Ersteinrichtung ansehen » | « Diese Seite erklären », même fenêtre | mot changé | laissé |
 
 Limites : le 14.12 (947ff867265) et le 21.12 (5dbcd8167ea) ont été comparés par les mots du code seulement, pas à l'écran ; aucune fonction n'est partie.
-Lohn côté bureau : non comparé à l'écran ici.
+Vu en passant, au bureau (A5, CSS-BUERO, S1) : Lohnabrechnungen, à 1440 et 390 : le bloc « Zwilling · Lohn » était ouvert en bas ; il est aujourd'hui une ligne repliée EN HAUT (« Digitaler Zwilling … Mehr anzeigen »). « Josan denkt mit » : une ligne au lieu de la carte, déjà repris par c4/josan-band-zurueck-1224. Non touché ici.
