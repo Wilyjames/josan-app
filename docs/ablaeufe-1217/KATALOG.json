@@ -9557,7 +9557,7 @@
    ],
    "endSignal": {
     "was": "Abteilung écrite (aucun signal)",
-    "beleg": "src/modules/tagesbericht/repository.js:337"
+    "beleg": "src/modules/tagesbericht/repository.js:338"
    },
    "weiter": [
     "D2.tagesbericht.auftragGeben"
@@ -9676,7 +9676,7 @@
    ],
    "endSignal": {
     "was": "texte noirci, relu",
-    "beleg": "src/modules/tagesbericht/repository.js:331"
+    "beleg": "src/modules/tagesbericht/repository.js:332"
    },
    "weiter": [],
    "suite_hors": [],
@@ -9800,7 +9800,7 @@
    ],
    "endSignal": {
     "was": "message Team + cloche au Mitarbeiter",
-    "beleg": "src/modules/tagesbericht/repository.js:618"
+    "beleg": "src/modules/tagesbericht/repository.js:619"
    },
    "weiter": [
     "D2.tagesbericht.tagesberichtSchreiben"
@@ -9926,7 +9926,7 @@
    ],
    "endSignal": {
     "was": "Bestätigung écrite (cache local relu)",
-    "beleg": "src/modules/tagesbericht/repository.js:299"
+    "beleg": "src/modules/tagesbericht/repository.js:300"
    },
    "weiter": [],
    "suite_hors": [],
@@ -11492,7 +11492,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche arbeitsunfall à dispo:verwaltung ; échéance BG jour+3",
-    "beleg": "src/modules/arbeitsunfall/logic.js:66"
+    "beleg": "src/modules/arbeitsunfall/logic.js:68"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:888"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:907"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Josan",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:654"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:665"
    },
    "schritte": [
     {
@@ -14228,7 +14228,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "bouton Aktivieren / invitation push",
-    "beleg": "src/modules/notifications/components/PushOptIn.jsx:42"
+    "beleg": "src/modules/notifications/components/PushOptIn.jsx:43"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:675"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:686"
    },
    "schritte": [
     {

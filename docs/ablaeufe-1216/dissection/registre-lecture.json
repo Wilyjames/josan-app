@@ -252,7 +252,7 @@
     [
      1,
      175,
-     "Règles pures (clé doku:bautagebuch) : WETTER, BEHINDERUNG_ARTEN (zug_verspaetet, sperrpause_verkuerzt, material_fehlt, wetter, sonstiges), limites (6 photos Sakra), eintragFehler (mots du serveur bautagebuch_pruefen), eintragFormen, personalAusSchicht (homonymes par id), elemente (éléments libérables), fuerAuftraggeber (seuls les libérés), tagesZeile, behinderungMeldung (cloche dispo:einsatzleiter, typ bautagebuch_behinderung, wichtig, ziel view dokumentation — décision ③), nachBaustelle. Aucune écriture."
+     "Règles pures (clé doku:bautagebuch) : WETTER, BEHINDERUNG_ARTEN (zug_verspaetet, sperrpause_verkuerzt, material_fehlt, wetter, sonstiges), limites (6 photos Sakra), eintragFehler (mots du serveur bautagebuch_pruefen), eintragFormen, personalAusSchicht (homonymes par id), elemente (éléments libérables), fuerAuftraggeber (seuls les libérés), tagesZeile, behinderungMeldung (cloche dispo:einsatzleiter, typ bautagebuch_behinderung, wichtig, ziel view dokumentation — décision ③), nachBaustelle. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -262,12 +262,12 @@
     [
      1,
      70,
-     "Porte client du Bautagebuch : rpc() générique (supabase.rpc l.26, panne réseau → ohneNetz) ; magasins locaux bautagebuch:ausstehend / bautagebuch:abgelehnt (localStorage, filtrés par compte, FAUTE-BTB-01) ; meldungenSenden : une cloche « Behinderung » (notificationsRepository.sende l.61) par Behinderung NEUVE dite par le serveur, id fixe ; einmalSenden → rpc bautagebuch_schreiben (l.66)."
+     "Porte client du Bautagebuch : rpc() générique (supabase.rpc l.26, panne réseau → ohneNetz) ; magasins locaux bautagebuch:ausstehend / bautagebuch:abgelehnt (localStorage, filtrés par compte, FAUTE-BTB-01) ; meldungenSenden : une cloche « Behinderung » (notificationsRepository.sende l.61) par Behinderung NEUVE dite par le serveur, id fixe ; einmalSenden → rpc bautagebuch_schreiben (l.66). · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      71,
      139,
-     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2862,7 +2862,7 @@
     [
      161,
      314,
-     "LosBlock (positions Soll/Ist/Rest, Abrufe et statut, AbrufVorschlaege sous clé, bouton « Nachtrag beantragen » si alarme du Los et droit nachtrag, bloqué sous AN si un NT eingereicht/pruefung). LvLosePanel : enveloppe Nachtrag-Modell ou écran d'hier + LvDbPanel. speichern (l.249) = schreibGeste(aendern) ; importieren xlsx (lvAusWorkbook + loseZusammenfuehren) ; nachtrag(s) (l.262-275) : refus si NT du Los en cours (laufenderLosNachtragFrisch), sinon nachtragErfassen (l.269) chiffré par nachtragVorschlagAusLos (ref lv:<losId>, typ budget). Onglets du Tracker (Cockpit, Los, Alarm-Zentrale, Parameter, LV, TrackerAntrag). L'alarme (lvAlarme) est la règle qui pourrait déclencher seule le NT ; aujourd'hui clic. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "LosBlock (positions Soll/Ist/Rest, Abrufe et statut, AbrufVorschlaege sous clé, bouton « Nachtrag beantragen » si alarme du Los et droit nachtrag, bloqué sous AN si un NT eingereicht/pruefung). LvLosePanel : enveloppe Nachtrag-Modell ou écran d'hier + LvDbPanel. speichern (l.249) = schreibGeste(aendern) ; importieren xlsx (lvAusWorkbook + loseZusammenfuehren) ; nachtrag(s) (l.262-275) : refus si NT du Los en cours (laufenderLosNachtragFrisch), sinon nachtragErfassen (l.269) chiffré par nachtragVorschlagAusLos (ref lv:<losId>, typ budget). Onglets du Tracker (Cockpit, Los, Alarm-Zentrale, Parameter, LV, TrackerAntrag). L'alarme (lvAlarme) est la règle qui pourrait déclencher seule le NT ; aujourd'hui clic. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2897,7 +2897,7 @@
     [
      1,
      121,
-     "« Mehrleistung melden » dans le Kasten du plan (clé projekte:nachtrag_terrain_1208, droit darfNachweisTerrain) : formulaire Datum/Menge/Einheit/Beschreibung/Fotos, clientRequestId par geste ; senden → fotosAblegen (upload) puis nachtragTerrainRepository.mehrleistungMelden (l.73, hors extracteur) ; message « der Projektmanager wurde benachrichtigt ». Liste des Mehrleistungen du Einsatz avec NachtragTerrainKarte (Nachweis, bestätigen). Événement de terrain → Ablauf Nachtrag. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "« Mehrleistung melden » dans le Kasten du plan (clé projekte:nachtrag_terrain_1208, droit darfNachweisTerrain) : formulaire Datum/Menge/Einheit/Beschreibung/Fotos, clientRequestId par geste ; senden → fotosAblegen (upload) puis nachtragTerrainRepository.mehrleistungMelden (l.73, hors extracteur) ; message « der Projektmanager wurde benachrichtigt ». Liste des Mehrleistungen du Einsatz avec NachtragTerrainKarte (Nachweis, bestätigen). Événement de terrain → Ablauf Nachtrag. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3167,7 +3167,7 @@
     [
      153,
      270,
-     "Rendu : tableau des LN avec bouton « Korrigieren » (l.217), panneau de correction (l.236-260) avec confirmation « Ja, entfernen » et rappel « Die Änderung steht im Verlauf des Projekts » ; sous rechnungBezahltAn « Bezahlt am » est lu de la Zuordnung (rechnreg) et non saisi : le paiement n'est saisi qu'une fois. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "Rendu : tableau des LN avec bouton « Korrigieren » (l.217), panneau de correction (l.236-260) avec confirmation « Ja, entfernen » et rappel « Die Änderung steht im Verlauf des Projekts » ; sous rechnungBezahltAn « Bezahlt am » est lu de la Zuordnung (rechnreg) et non saisi : le paiement n'est saisi qu'une fois. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3732,7 +3732,7 @@
     [
      1,
      67,
-     "Aides des écrans du modèle : lvRechnungenLesen (sGet state:rechnreg, rechnungzuordnung, nachtraege — lecture), lvImportieren (xlsx → lvAusWorkbook → speichern(patch) fourni par l'appelant : l'écriture state:projekte est chez NachtragModellPanel/LvLosePanel, lot projekte1 ; refus → pas de « importiert »), fuerSchirm (marquage rouge/ocre), modellNachtraege (n° NT). Aucun appel d'écriture propre."
+     "Aides des écrans du modèle : lvRechnungenLesen (sGet state:rechnreg, rechnungzuordnung, nachtraege — lecture), lvImportieren (xlsx → lvAusWorkbook → speichern(patch) fourni par l'appelant : l'écriture state:projekte est chez NachtragModellPanel/LvLosePanel, lot projekte1 ; refus → pas de « importiert »), fuerSchirm (marquage rouge/ocre), modellNachtraege (n° NT). Aucun appel d'écriture propre. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3757,12 +3757,12 @@
    ]
   },
   "src/modules/projekte/nachtragTerrain.js": {
-   "lignes": 155,
+   "lignes": 165,
    "tranches": [
     [
      1,
-     155,
-     "Logique PURE du Nachtrag terrain (projekte:nachtrag_terrain_1208) : droit étroit nachtrag_nachweis (darfNachweisTerrain = nachtrag OU nachtrag_nachweis) ; NACHWEIS_FELDER (dateien, einsaetze, lnIds, mehrleistungBestaetigt) ; Mehrleistung (state:mehrleistungen) sans aucun champ d'argent (mehrleistungFehler/Bauen, ≤ 6 photos) ; offeneMehrleistungen (statut gemeldet = à reprendre) ; nachtragAusMehrleistung (betrag 0, clientRequestId ml:<id>) ; cloches mehrleistung_gemeldet (wichtig) et mehrleistung_bestaetigt (info) à dispo:projektmanager ; nachweisVereinen (union) et nachweisAenderungFehler (listes qui ne font que grandir, confirmation une fois). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     165,
+     "Logique PURE du Nachtrag terrain (projekte:nachtrag_terrain_1208) : droit étroit nachtrag_nachweis (darfNachweisTerrain = nachtrag OU nachtrag_nachweis) ; NACHWEIS_FELDER (dateien, einsaetze, lnIds, mehrleistungBestaetigt) ; Mehrleistung (state:mehrleistungen) sans aucun champ d'argent (mehrleistungFehler/Bauen, ≤ 6 photos) ; offeneMehrleistungen (statut gemeldet = à reprendre) ; nachtragAusMehrleistung (betrag 0, clientRequestId ml:<id>) ; cloches mehrleistung_gemeldet (wichtig) et mehrleistung_bestaetigt (info) à dispo:projektmanager ; nachweisVereinen (union) et nachweisAenderungFehler (listes qui ne font que grandir, confirmation une fois). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -4592,7 +4592,7 @@
     [
      1,
      179,
-     "Liste des Projektierungen : listeAnsicht (recherche numéro/Betriebsstelle/Strecke/Betra, filtre par état, tri, gueltigkeit au jour de Berlin), planBezuege (plan FA ↔ plan des travaux), loeschFrage/loeschenMitFrage (boîte frage de la maison, motif obligatoire, mot « LÖSCHEN » pour un dossier contrôlé) ; gestes rendus au parent : onOeffnen, onDuplizieren (« Als Vorlage »), onLoeschen(zeile, grund), onNeuAufbauen (index refait) — écritures chez ProjektierungBereich (dossierLoeschen, lot projektierung2) ; nichtGelesen affiché (audit 08.12). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Liste des Projektierungen : listeAnsicht (recherche numéro/Betriebsstelle/Strecke/Betra, filtre par état, tri, gueltigkeit au jour de Berlin), planBezuege (plan FA ↔ plan des travaux), loeschFrage/loeschenMitFrage (boîte frage de la maison, motif obligatoire, mot « LÖSCHEN » pour un dossier contrôlé) ; gestes rendus au parent : onOeffnen, onDuplizieren (« Als Vorlage »), onLoeschen(zeile, grund), onNeuAufbauen (index refait) — écritures chez ProjektierungBereich (dossierLoeschen, lot projektierung2) ; nichtGelesen affiché (audit 08.12). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5047,7 +5047,7 @@
     [
      1,
      82,
-     "Tableau de bord sans dossier : tafel() sur weeks+index (KPIs ohne SiPla, ohne Dossier, Entwurf, Zur Prüfung, Geprüft, Plan läuft ab, neu gelesen), liste par Dringlichkeit avec boutons Dossier öffnen / Sicherungsplan lesen / Zur Schicht ; aucune écriture ; ces tâches (überfällig, läuft ab) ne sont signalées qu'à l'écran — l'événement est calculé mais n'émet rien ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Tableau de bord sans dossier : tafel() sur weeks+index (KPIs ohne SiPla, ohne Dossier, Entwurf, Zur Prüfung, Geprüft, Plan läuft ab, neu gelesen), liste par Dringlichkeit avec boutons Dossier öffnen / Sicherungsplan lesen / Zur Schicht ; aucune écriture ; ces tâches (überfällig, läuft ab) ne sont signalées qu'à l'écran — l'événement est calculé mais n'émet rien ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7447,7 +7447,7 @@
     [
      507,
      611,
-     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle."
+     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      612,
@@ -8357,21 +8357,21 @@
    ]
   },
   "src/modules/tagesbericht/repository.js": {
-   "lignes": 706,
+   "lignes": 707,
    "tranches": [
     [
      1,
-     211,
-     "En-tête-contrat de la porte : lots 5 (Stand/Erinnerung : RPC puis message Team au nom de l'expéditeur, puis canal), A+2/A+2b (Datenschutz), G3 (Lernen, droit sonder.tagesbericht_lernen_entscheiden), D2 (Vertretung, PT409→KONFLIKT_CODE), G1 (Auftrag), F2 (Vorschlag, toujours soi). fehlerAus (l.145) traduit PT409/42501/22023/55000 (textes Probelauf/Steuerung sous netz:cockpit_1202). demoAktiv (l.136), tagNutzlast (l.191). Aucune paie importée. · Relu 18.12 (diff depuis 8113e575a1) : import freigabe1216 (l.114) ; meinZwillingLesen refuse avant l'envoi si la porte n'est pas libérée (vorabGesperrt) et retient le refus (refusMerken). Lecture seule ; les appels d'écriture sont les mêmes, décalés de 1 à 3 lignes. · Relu 23.12 (diff depuis 3ad4ba9ac80) : planLesen passe par vorabRpc (REGEL.LEITUNG) : un profil que le serveur refuserait ne demande pas. Lecture seule."
+     212,
+     "En-tête-contrat de la porte : lots 5 (Stand/Erinnerung : RPC puis message Team au nom de l'expéditeur, puis canal), A+2/A+2b (Datenschutz), G3 (Lernen, droit sonder.tagesbericht_lernen_entscheiden), D2 (Vertretung, PT409→KONFLIKT_CODE), G1 (Auftrag), F2 (Vorschlag, toujours soi). fehlerAus (l.145) traduit PT409/42501/22023/55000 (textes Probelauf/Steuerung sous netz:cockpit_1202). demoAktiv (l.136), tagNutzlast (l.191). Aucune paie importée. · Relu 18.12 (diff depuis 8113e575a1) : import freigabe1216 (l.114) ; meinZwillingLesen refuse avant l'envoi si la porte n'est pas libérée (vorabGesperrt) et retient le refus (refusMerken). Lecture seule ; les appels d'écriture sont les mêmes, décalés de 1 à 3 lignes. · Relu 23.12 (diff depuis 3ad4ba9ac80) : planLesen passe par vorabRpc (REGEL.LEITUNG) : un profil que le serveur refuserait ne demande pas. Lecture seule. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     212,
-     463,
+     213,
+     464,
      "tagesberichtRepository : lectures (lesen l.215, team, stamm, stand, vorrat, hinweis, angaben, auskunft, auftraege, mein_zwilling) ; écritures tag_schreiben (l.222), stamm_schreiben (l.238), erinnern (l.252) + envoi Team (teamSendenEcht) + kanalVermerken, hinweis_bestaetigen (l.298), hinweis_angaben_schreiben (l.313), text_schwaerzen (l.330), auftrag_abteilung_setzen (l.336), auftrag_anlegen (l.342), zwilling_mein_zwilling_spiegeln avant la lecture par profil (l.361, écrit zwilling_fakten), auftrag_uebernehmen (l.369), herkunft_setzen (l.395), vorschlag_abwahl (l.401). G3 : lernQuellenLesen (l.425) lit chaque rapport ; démo lernen. · Relu 18.12 (diff depuis 8113e575a1) : import freigabe1216 (l.114) ; meinZwillingLesen refuse avant l'envoi si la porte n'est pas libérée (vorabGesperrt) et retient le refus (refusMerken). Lecture seule ; les appels d'écriture sont les mêmes, décalés de 1 à 3 lignes. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     464,
-     706,
+     465,
+     707,
      "G3 lernen_annehmen (l.471) et _ablehnen (l.487). D2 vertretungRpc (l.524) : lesen, plan, fenster_schreiben (l.527), kann_nicht (l.528) ; rangSetzen/geteiltSetzen (l.559/563) passent par stamm_schreiben. Canal Team : kanalVermerken deux essais (l.589, rpc l.594), teamSendenEcht → dispoNachrichtenRepository.senden (l.615, cloche du message direct). Ziele : ziele_schreiben (l.650), messpunkt (l.655), zielbezug (l.665), lectures jauge/auszuege. A+3 stufen_schwaerzen (l.700). Aucun niveau d'autonomie lu, aucun événement émis hors cloche Team. · Relu 23.12 (diff depuis 3ad4ba9ac80) : planLesen passe par vorabRpc (REGEL.LEITUNG) : un profil que le serveur refuserait ne demande pas. Lecture seule."
     ]
    ]

@@ -1,12 +1,12 @@
 {
  "fichiers": {
   "src/modules/lohn/lohnAutoZiele.css": {
-   "lignes": 21,
+   "lignes": 66,
    "tranches": [
     [
      1,
-     21,
-     "Nur CSS der Lohn-Schirme (Klickflächen), keine Logik."
+     66,
+     "Nur CSS der Lohn-Schirme (Klickflächen), keine Logik. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

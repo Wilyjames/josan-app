@@ -598,7 +598,7 @@
     [
      1,
      101,
-     "Porte des confirmations (state:conf2, state:warueck, state:planungsfaelle, state:erinner) : imports (storage, torwache, d6 positions, dates, woche.js weekEinsaetze/setBestaetigungsTor — appels seulement, paie : B — notifications, logic, rueck, versionierung, zellnameFiche, verlauf, rôles), spure (journal sans attendre), melde, v1 (lecture legacy sous A22), clés, antwortRechtFehler (MA : seulement sa Schicht, nom ou maId ; sinon droit bestaetigung du rôle), REJEU_FENSTER_MS. · Nachgelesen 21.12 (Diff seit 3529e6f760): C2 I161b (1a81538f91, 19.12) : kv.list, après setBestaetigungsTor, pose aussi appTorSetzen({ bestaetigungsTorGeladen: true }) (modules/v2/kern/appTor.js) dans le même try (hors app : rien). I157d (de9830d913, ma:sicht_nur_ich_1219, AUS = rien) : import eigeneSchichtenVon ; antwort (geste du MA lui-même : non stellvertretend, quelle « app ») et wocheBestaetigen (non stellvertretend) filtrent alleSchichten par eigeneSchichtenVon(…, maId) AVANT de déplier la confirmation v1 ; procuration et gestes Dispo inchangés. Mêmes écritures KV/RPC qu'avant, aucun nouvel appel d'écriture. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): import lesungVollstaendigAn sur la ligne 33 ; l.1055, après l'écriture de conf2, la porte des Bestätigungen reçoit la carte qui vient d'être écrite (setBestaetigungsTor), seulement clé AN et dans un try. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "Porte des confirmations (state:conf2, state:warueck, state:planungsfaelle, state:erinner) : imports (storage, torwache, d6 positions, dates, woche.js weekEinsaetze/setBestaetigungsTor — appels seulement, paie : B — notifications, logic, rueck, versionierung, zellnameFiche, verlauf, rôles), spure (journal sans attendre), melde, v1 (lecture legacy sous A22), clés, antwortRechtFehler (MA : seulement sa Schicht, nom ou maId ; sinon droit bestaetigung du rôle), REJEU_FENSTER_MS. · Nachgelesen 21.12 (Diff seit 3529e6f760): C2 I161b (1a81538f91, 19.12) : kv.list, après setBestaetigungsTor, pose aussi appTorSetzen({ bestaetigungsTorGeladen: true }) (modules/v2/kern/appTor.js) dans le même try (hors app : rien). I157d (de9830d913, ma:sicht_nur_ich_1219, AUS = rien) : import eigeneSchichtenVon ; antwort (geste du MA lui-même : non stellvertretend, quelle « app ») et wocheBestaetigen (non stellvertretend) filtrent alleSchichten par eigeneSchichtenVon(…, maId) AVANT de déplier la confirmation v1 ; procuration et gestes Dispo inchangés. Mêmes écritures KV/RPC qu'avant, aucun nouvel appel d'écriture. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): import lesungVollstaendigAn sur la ligne 33 ; l.1055, après l'écriture de conf2, la porte des Bestätigungen reçoit la carte qui vient d'être écrite (setBestaetigungsTor), seulement clé AN et dans un try. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      102,
@@ -628,7 +628,7 @@
     [
      766,
      982,
-     "erinnern (une relance par minute au plus, REJEU_FENSTER_MS, trace) ; zuruecknehmen d'un retour validé (motif, nimmRueckZurueck, mois clos, statut zurueckgenommen, cloche reposée) ; validieren (rétroactif, Schichten couvertes, refus de semaine seulement à venir sous clé, last-write-wins, mois clos sur toutes les Schichten sous sperreAlleSchichten, cloches soldées) ; verwerfen ; fallErledigt. Écritures : state:conf2, state:warueck, state:planungsfaelle. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "erinnern (une relance par minute au plus, REJEU_FENSTER_MS, trace) ; zuruecknehmen d'un retour validé (motif, nimmRueckZurueck, mois clos, statut zurueckgenommen, cloche reposée) ; validieren (rétroactif, Schichten couvertes, refus de semaine seulement à venir sous clé, last-write-wins, mois clos sur toutes les Schichten sous sperreAlleSchichten, cloches soldées) ; verwerfen ; fallErledigt. Écritures : state:conf2, state:warueck, state:planungsfaelle. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      983,
@@ -648,22 +648,22 @@
     [
      1,
      119,
-     "Logique pure du board « Wer hat nicht bestätigt » : délai 24 h, étage de relance (1..3), unbestaetigteZeilen (une ligne par clé de groupe n°149, comptées/à confirmer, « Kein Bestellung » exclu, refus stellvertretend décidés à part, deadline depuis state:wa, en retard), vorZeit."
+     "Logique pure du board « Wer hat nicht bestätigt » : délai 24 h, étage de relance (1..3), unbestaetigteZeilen (une ligne par clé de groupe n°149, comptées/à confirmer, « Kein Bestellung » exclu, refus stellvertretend décidés à part, deadline depuis state:wa, en retard), vorZeit. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      120,
      252,
-     "Retours WhatsApp : neueRueckmeldung (id, umfang woche/schicht, source parmi BESTAETIGUNG_QUELLEN, empfangen_am), istRueckwirkend, gedeckteEinsaetze, wendeRueckAn (last-write-wins par horodatage, empreinte pour bestaetigt, stellvertretend, rueck_id, état d'avant à un niveau), zuruecknehmbar, nimmRueckZurueck (seulement les Schichten encore écrites par ce retour). Pur."
+     "Retours WhatsApp : neueRueckmeldung (id, umfang woche/schicht, source parmi BESTAETIGUNG_QUELLEN, empfangen_am), istRueckwirkend, gedeckteEinsaetze, wendeRueckAn (last-write-wins par horodatage, empreinte pour bestaetigt, stellvertretend, rueck_id, état d'avant à un niveau), zuruecknehmbar, nimmRueckZurueck (seulement les Schichten encore écrites par ce retour). Pur. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/bestaetigung/rueckMaId.js": {
-   "lignes": 34,
+   "lignes": 42,
    "tranches": [
     [
      1,
-     34,
-     "n°149 sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:<maId> de la cellule, fiche par maId sinon maByName (lib/lohn.js — appel seulement, paie : B). Pur."
+     42,
+     "n°149 sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:<maId> de la cellule, fiche par maId sinon maByName (lib/lohn.js — appel seulement, paie : B). Pur. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -683,7 +683,7 @@
     [
      1,
      25,
-     "Clé d'envoi d'une transcription (jour, clé de nom, étendue, Schicht, réponse) et clé de la réponse opposée (M10-B1) : un même geste rejoué garde sa clé, une réponse différente en a une autre. Pur."
+     "Clé d'envoi d'une transcription (jour, clé de nom, étendue, Schicht, réponse) et clé de la réponse opposée (M10-B1) : un même geste rejoué garde sa clé, une réponse différente en a une autre. Pur. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -182,12 +182,12 @@
     [
      1,
      34,
-     "karteDerWoche : l'état jugé de chaque Schicht d'une semaine par wochenStatus (bestaetigung/logic.js), avec jour et Baustelle ; lecture pure."
+     "karteDerWoche : l'état jugé de chaque Schicht d'une semaine par wochenStatus (bestaetigung/logic.js), avec jour et Baustelle ; lecture pure. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      35,
      85,
-     "bestaetigungenVon : lignes de state:conf2 d'un MA (clé de nom ou maId sous A22), état du plan si la semaine est là sinon « non vérifiée » ; rueckmeldungenVon : retours state:warueck du MA. Pur, aucune écriture."
+     "bestaetigungenVon : lignes de state:conf2 d'un MA (clé de nom ou maId sous A22), état du plan si la semaine est là sinon « non vérifiée » ; rueckmeldungenVon : retours state:warueck du MA. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -217,7 +217,7 @@
     [
      1,
      92,
-     "Onglet « Bestätigungen » de la Personalakte : lit state:conf2 et state:warueck par sGet (l.66, relecture l.84 via quelleNeuLaden), calcule bestaetigungenVon / rueckmeldungenVon pour le MA choisi ; aucune porte d'écriture, aucune garde de rôle (le menu filtre)."
+     "Onglet « Bestätigungen » de la Personalakte : lit state:conf2 et state:warueck par sGet (l.66, relecture l.84 via quelleNeuLaden), calcule bestaetigungenVon / rueckmeldungenVon pour le MA choisi ; aucune porte d'écriture, aucune garde de rôle (le menu filtre). · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      93,

@@ -107,7 +107,7 @@
     [
      1,
      67,
-     "Aides des écrans du modèle : lvRechnungenLesen (sGet state:rechnreg, rechnungzuordnung, nachtraege — lecture), lvImportieren (xlsx → lvAusWorkbook → speichern(patch) fourni par l'appelant : l'écriture state:projekte est chez NachtragModellPanel/LvLosePanel, lot projekte1 ; refus → pas de « importiert »), fuerSchirm (marquage rouge/ocre), modellNachtraege (n° NT). Aucun appel d'écriture propre."
+     "Aides des écrans du modèle : lvRechnungenLesen (sGet state:rechnreg, rechnungzuordnung, nachtraege — lecture), lvImportieren (xlsx → lvAusWorkbook → speichern(patch) fourni par l'appelant : l'écriture state:projekte est chez NachtragModellPanel/LvLosePanel, lot projekte1 ; refus → pas de « importiert »), fuerSchirm (marquage rouge/ocre), modellNachtraege (n° NT). Aucun appel d'écriture propre. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -132,12 +132,12 @@
    ]
   },
   "src/modules/projekte/nachtragTerrain.js": {
-   "lignes": 155,
+   "lignes": 165,
    "tranches": [
     [
      1,
-     155,
-     "Logique PURE du Nachtrag terrain (projekte:nachtrag_terrain_1208) : droit étroit nachtrag_nachweis (darfNachweisTerrain = nachtrag OU nachtrag_nachweis) ; NACHWEIS_FELDER (dateien, einsaetze, lnIds, mehrleistungBestaetigt) ; Mehrleistung (state:mehrleistungen) sans aucun champ d'argent (mehrleistungFehler/Bauen, ≤ 6 photos) ; offeneMehrleistungen (statut gemeldet = à reprendre) ; nachtragAusMehrleistung (betrag 0, clientRequestId ml:<id>) ; cloches mehrleistung_gemeldet (wichtig) et mehrleistung_bestaetigt (info) à dispo:projektmanager ; nachweisVereinen (union) et nachweisAenderungFehler (listes qui ne font que grandir, confirmation une fois). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     165,
+     "Logique PURE du Nachtrag terrain (projekte:nachtrag_terrain_1208) : droit étroit nachtrag_nachweis (darfNachweisTerrain = nachtrag OU nachtrag_nachweis) ; NACHWEIS_FELDER (dateien, einsaetze, lnIds, mehrleistungBestaetigt) ; Mehrleistung (state:mehrleistungen) sans aucun champ d'argent (mehrleistungFehler/Bauen, ≤ 6 photos) ; offeneMehrleistungen (statut gemeldet = à reprendre) ; nachtragAusMehrleistung (betrag 0, clientRequestId ml:<id>) ; cloches mehrleistung_gemeldet (wichtig) et mehrleistung_bestaetigt (info) à dispo:projektmanager ; nachweisVereinen (union) et nachweisAenderungFehler (listes qui ne font que grandir, confirmation une fois). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -653,7 +653,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche mehrleistung_gemeldet (state:mehrleistungen status gemeldet)",
-    "erkannt": "src/modules/projekte/nachtragTerrainRepository.js:61 (cloche) ; src/modules/projekte/nachtragTerrain.js:86 (offeneMehrleistungen, à l'écran)",
+    "erkannt": "src/modules/projekte/nachtragTerrainRepository.js:61 (cloche) ; src/modules/projekte/nachtragTerrain.js:96 (offeneMehrleistungen, à l'écran)",
     "brancher": ""
    },
    "signal_aus": "Verlauf mehrleistung_uebernommen (src/modules/projekte/nachtragTerrainRepository.js:83) ; le Nachtrag erfasst (geste nachtragFreiErfassen) porte le Verlauf nachtrag_erfasst",
@@ -662,8 +662,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/projekte/nachtragTerrain.js:86 (offeneMehrleistungen)",
-      "src/modules/projekte/nachtragTerrain.js:102 (nachtragAusMehrleistung, betrag 0, clientRequestId ml:<id>)"
+      "src/modules/projekte/nachtragTerrain.js:96 (offeneMehrleistungen)",
+      "src/modules/projekte/nachtragTerrain.js:112 (nachtragAusMehrleistung, betrag 0, clientRequestId ml:<id>)"
      ],
      "schwelle": "Mehrleistung gemeldet avec projektId connu ; aucun Nachtrag portant clientRequestId ml:<id> ; montant 0 € (le prix reste à poser par le projektmanager)",
      "sichtbar": "Nachtrag « erfasst » (Mehrleistung: …) dans la liste + Verlauf mehrleistung_uebernommen",
@@ -755,8 +755,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/projekte/nachtragTerrain.js:129 (nachweisVereinen)",
-      "src/modules/projekte/nachtragTerrain.js:91 (mehrleistungenDesEinsatzes : même Baustelle / Pnr / A-Nr.)"
+      "src/modules/projekte/nachtragTerrain.js:139 (nachweisVereinen)",
+      "src/modules/projekte/nachtragTerrain.js:101 (mehrleistungenDesEinsatzes : même Baustelle / Pnr / A-Nr.)"
      ],
      "schwelle": "LN freigegeben de la même Baustelle (Pnr ou A-Nr.) dans le Zeitraum de la Mehrleistung, Nachtrag non encore eingereicht ; union seule (jamais de retrait)",
      "sichtbar": "Nachweis listé sur la carte du Nachtrag + Verlauf",

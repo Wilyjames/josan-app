@@ -237,12 +237,12 @@
     [
      1,
      70,
-     "Clé psa:ausgabe_signatur_1130 (lue aussi par le serveur) ; règles pures du formulaire de remise (ausgabeFehler : MA, article, menge > 0, date non future), ausgabeInstant (jour passé → 10:00Z), instantTag au jour de Berlin, ausgabeZeile. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Clé psa:ausgabe_signatur_1130 (lue aussi par le serveur) ; règles pures du formulaire de remise (ausgabeFehler : MA, article, menge > 0, date non future), ausgabeInstant (jour passé → 10:00Z), instantTag au jour de Berlin, ausgabeZeile. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      71,
      151,
-     "meineOffenenAusgaben (non signées, non stornées, du MA) ; ausgabenLesen = select psa_ausgaben (lecture) ; ausgabeAnlegen → RPC psa_ausgabe_anlegen l.105 (insert psa_ausgaben, authorize psa.write, idempotent par client_request_id) ; ausgabeUnterschreiben → RPC psa_ausgabe_unterschreiben l.117 (le MA signe la sienne une fois) ; psaAusgabeSchreibrecht = hatRecht psa.write (repli verwaltung/administrator/GF) ; ausgabeZeileMitStorno. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "meineOffenenAusgaben (non signées, non stornées, du MA) ; ausgabenLesen = select psa_ausgaben (lecture) ; ausgabeAnlegen → RPC psa_ausgabe_anlegen l.105 (insert psa_ausgaben, authorize psa.write, idempotent par client_request_id) ; ausgabeUnterschreiben → RPC psa_ausgabe_unterschreiben l.117 (le MA signe la sienne une fois) ; psaAusgabeSchreibrecht = hatRecht psa.write (repli verwaltung/administrator/GF) ; ausgabeZeileMitStorno. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
