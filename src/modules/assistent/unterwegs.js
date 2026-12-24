@@ -76,6 +76,7 @@ function zuletzt(faden, welt) {
 }
 const ichBin = (p, kontext) => { const k = kontext && kontext.person; return !!k && ((p.maId && txt(k.maId) === p.maId) || klein(k.name) === klein(p.name)); };
 
+const GEZAEHLT = /\b(?:wie\s*oft|wie\s*viele?|wieviele?|wie\s*lange?|dies(?:es)?\s+jahr|letztes\s+jahr|insgesamt)\b/iu;   // « linus wie oft krank dies jahr » : eine Frage, keine Meldung (MA-1)
 const FRAGT = /\?\s*$|^(?:wer|wie|was|wann|wo|warum|welche\S*|gibt|hat|haben|ist|sind|kann|können|darf)\b/iu;
 const FEHLT_JETZT = /\b(?:krank|krankgemeldet|krankgeschrieben|fällt\b.*\baus|ausgefallen|kommt\b.*\b(?:heute |morgen )?nicht|nicht\s+gekommen|nicht\s+(?:da|aufgetaucht|erschienen))\b/iu;
 const SPRINGT = /\b(?:einspringen|ersetzen|vertreten|vertretung|ersatz|springt\b.*\bein)\b|\sübernehmen\b/iu;
@@ -161,7 +162,7 @@ function verspaetet(q, { welt, jetzt }) {
 }
 
 function fehlt(q, { welt, kontext, jetzt }) {
-  if (!FEHLT_JETZT.test(q) || FRAGT.test(q) || /^(?:bitte\s+)?melde\b/iu.test(q) || (SELBST.test(q) && traegtEin(kontext))) return null;
+  if (!FEHLT_JETZT.test(q) || FRAGT.test(q) || GEZAEHLT.test(q) || /^(?:bitte\s+)?melde\b/iu.test(q) || (SELBST.test(q) && traegtEin(kontext))) return null;
   const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) };
   if (p.personen.length !== 1 || ichBin(p.personen[0], kontext)) return null;
   const x = p.personen[0], heute = berlinTag(jetzt), { iso } = tagIm(ohneNamen(q, [x]), jetzt), t = tagWort(iso, heute), E = schichtenAm(welt, x, iso), A = abwesendHeute(welt, x, iso);
@@ -254,7 +255,7 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
  */
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400 || SACHE_FRAGE.test(q)) return null;
-  if (z.kontext.drole && !folge && !(((z.faden || []).at(-1) || {}).f || {}).weiter) { const pf = planFrei(q, z); if (pf && pf.satz) return { satz: pf.satz, zeigt: q }; if (pf) { const da = pf.tag ? orteAm(z.welt, pf.tag) : [], l = (pf.wahl || []).filter(([o]) => !da.length || da.includes(o)); return l.length ? wahl(pf.frage, l.map(([o]) => o), (o) => l.find((x) => x[0] === o)[1]) : { f: F("Das habe ich.", { frage: pf.frage }) }; } }   // S2 24.12 : le plan, dit comme on parle (voll1224/planFrei.js)
+  if (z.kontext.drole && !folge && !(((z.faden || []).at(-1) || {}).f || {}).weiter) { const pf = personalOrdre(q, z) ? null : planFrei(q, z); if (pf && pf.satz) return { satz: pf.satz, zeigt: q }; if (pf) { const da = pf.tag ? orteAm(z.welt, pf.tag) : [], l = (pf.wahl || []).filter(([o]) => !da.length || da.includes(o)); return l.length ? wahl(pf.frage, l.map(([o]) => o), (o) => l.find((x) => x[0] === o)[1]) : { f: F("Das habe ich.", { frage: pf.frage }) }; } }   // S2 24.12 : le plan, dit comme on parle (voll1224/planFrei.js)
   if (z.kontext.drole && !folge) { if (planOrdre(q, z.welt)) return null; const pk = planKurz(q, z); if (pk) return { satz: pk, zeigt: q }; }   // A1 24.12 : die Plan-Aufträge liest handelnBuero.js, niemand davor
   if (z.kontext.drole && !folge && qmKlar(q) !== q && z.ordre && z.ordre(q) && !z.faden?.at?.(-1)?.f?.weiter) return null;   // Z3 24.12 : « Maßnahme … erledigt », « in … fehlt ein Schild, schreib das auf » : le geste du QM les lit entières ; réécrites, elles devenaient une nouvelle Maßnahme ou une demande de matériel
   if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt) || dauerKurz(q) || kurzSatz(q) || planTag(q, z) || planWoche(q, z) || dossierKurz(q, z.kontext); if (sd) return sd.oeffne || sd.f ? sd : sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »

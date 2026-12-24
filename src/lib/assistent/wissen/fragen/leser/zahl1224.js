@@ -48,7 +48,7 @@ function gemeint(x, sonst) {
   const w = x.q.zahlDetail, l = letzteZahl(x.drole), vor = x.welt.fragenVorher || null, roh = txt(x.f.roh || x.f.text);
   const genannt = txt(x.f.baustelle), alle = !genannt && /alle[nr]? baustellen|insgesamt|gesamt|zusammen|(?:die )?summe|ganze firma/iu.test(roh);
   // Die Unterhaltung geht vor, wenn dort eben von einer Baustelle die Rede war ; die eigenen Antworten merken sich ihre Zahl selbst
-  const davor = !genannt && !alle && vor && vor.baustelle && /^wi-/.test(txt(vor.id)) && !/^wi-f(?:18|19|20)$/.test(vor.id) ? txt(vor.baustelle) : "";
+  const davor = !genannt && !alle && vor && vor.baustelle && /^wi-/.test(txt(vor.id)) && !/^wi-f(?:19|20|21)$/.test(vor.id) ? txt(vor.baustelle) : "";
   const ort = genannt || davor, gleich = l && (!ort || klein(l.k) === klein(ort)) && !(alle && l.k !== SUMME) ? l : null, zeit = zeitVon(x, w, gleich);
   const s = (SPALTE.find(([, re]) => re.test(genannt ? roh.replace(new RegExp(genannt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "iu"), " ") : roh)) || [])[0] || (gleich && gleich.s) || sonst;
   return { ort, alle, k: alle ? SUMME : ort || (gleich ? gleich.k : ""), s, zeit };
@@ -119,4 +119,4 @@ export const ZAHL = {
   "wi-f20": { ...KOPF, titel: "Rentabilität", leser: warumMinus },
 };
 /** Nach der offenen Zahl gefragt, ohne Baustelle und ohne Zeit : der Schirm hat sie schon gerechnet. */
-export const nurOffene = (f, drole) => { const l = letzteZahl(drole); return !!(l && l.q && /^wi-f1[89]$/.test(txt(f && f.id)) && !txt(f.baustelle) && !(f.zeit && f.zeit.genannt)); };
+export const nurOffene = (f, drole) => { const l = letzteZahl(drole); return !!(l && l.q && /^wi-f(?:19|21)$/.test(txt(f && f.id)) && !txt(f.baustelle) && !(f.zeit && f.zeit.genannt)); };
