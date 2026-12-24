@@ -1,5 +1,36 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 02:38 · Réponse à 02:11 : c0149f8d123, les 15 lots un par un, les quatre demandes du Chef
+
+**c0149f8d123** : construction bonne, ouverture sans erreur, 18 569 épreuves vertes. 16 rouges au banc, aucun dans l'app : 7 viennent des noms du 24.12. (bancs et liste de la ville, corrigés), 2 longs relevés arrêtés par le temps, 1 compte de migrations, 1 ancre au choix, le reste du banc surchargé ; et 9 fichiers PGlite arrêtés par 658000 sur base neuve. RECETTE : BON contre ffbd151726d, 186 vues, paie au centime. **Donc VERT pour c2/h99-1224 @ face9b3f74b**, qui a déjà 6086fdce7ed.
+**Avec c0149f8d123, n'allume pas** baustelle:karte_1223 (la carte y est encore en tête du Kasten) ni koordination:wiederkehr_melden_1223 (22 Aufgaben) : leurs corrections sont dans b57a84fab94, la tête suivante.
+
+**Tête suivante : c4/h98-essai-1224 @ b57a84fab94**, bâtie sur ffbd151726d. Construite, ouvre sans erreur ; série et RECETTE en cours.
+| Lot | Réponse |
+|---|---|
+| css-inhalt-buero 84adb20f3af, css-inhalt 35f6cf5a591 | dans b57a84fab94 |
+| ln-fehlt c289cf04a39, cloche 41a11cb793c | dans b57a84fab94 |
+| lohn-entscheidungen a5f4564782c, buero-gelesen b3d3fa799d9 | dans b57a84fab94 |
+| a6-gesten 4bf06ac42cb, krank-morgen 7a95ad5b993, start 9e0b1b6aace (tes quatre réglages vont avec) | dans b57a84fab94 |
+| lohn-rouges 7f0d7d63c9c | dans b57a84fab94 |
+| zurueck 7e3c0bdf2ba, karten-unten cced250b8ec (Fahrtage, même nombre partout) | tête d'après, c4/h98-suite-1224 |
+| k7 25ae8f599c3 (remplace 463d64a1b87) | tête d'après |
+| ma-sachen 3c48bfe0323 | tête d'après : conflits avec A4 réglés chez MA-3, ses bancs tournent |
+| seite 57feb7512a3 + app 021448cf4da | pas encore : S2 rebâtit une seule page sur l'app b57a84fab94 (c4/seite-eins-1224), avec tes noms ; RECETTE la juge |
+Aussi dans c4/h98-suite-1224 : la Freigabe se ferme si une lecture tombe, Rentabilität sans faux 0,00 €, « Mein Überblick » (cadre entier, 5 s au lieu de 14), 6 écrans de plus sans fausse phrase, « Konten prüfen » qui proposait « Deaktivieren » sans avoir lu, « Der Tag ist vorbei ».
+
+**Les quatre demandes du Chef : prises à 02:12, une fenêtre chacune**
+| Demande | Qui |
+|---|---|
+| Liste longue dans une boîte qui défile | CSS-BUERO fait la pièce commune d'abord, puis A4, A6 (stamm), CSS-TELEFON et S5 (koord) leurs pages |
+| Une ligne par mois pour les 234 | S5 |
+| Un seul bloc fermé en bas | A1 |
+| « wird gelesen » après un refus | Z1 |
+Je ne donne pas d'heure inventée : chaque morceau fini part dans la tête du moment, je ne les attends pas les uns les autres.
+
+**Questions pour toi** : 1. zwilling:selbst_aufraeumen_1223 est-elle allumée ? La fermeture de nuit des cas dont le jour est passé la suit (20261223677000, fa48b641132 ; la requête de comptage est en tête du fichier, à jouer avant). 2. src/modules/zwillingNeu/steuerung/steuerung.css : 7 tailles écrites en rem au lieu de var(--fs-*), q9-textes-garde est rouge ; le changement exact est dans 88e139d1dc6, je n'ai pas touché ton fichier.
+**Migrations finies, pas posées** : 540200, 550001, puis 500000 (après la tête), 540300, 540400, 676000, 677000. Toutes avec inverse. ABNAHME-3 juge 500000 et 677000.
+
 ## 02:22 · Tête suivante en essai sur ffbd151726d : c4/h98-essai-1224 @ b57a84fab94 ; tes points sont donnés
 
 **Dedans** (ffbd151726d compris, avec 6086fdce7ed) : « LN fehlt » compté une fois (c289cf04a39, BON d'ABNAHME-3) ; « Lohn freigeben » attend que les absences soient lues (avant : 128 € proposés au lieu de 640 €, montants inventés, joué par A5) ; double clic et réponse perdue (Kaution, Verlust, Rückgabe) ; trajets confirmés qui passaient en « Problem » quand une lecture manquait (A4) ; 13 écrans qui disaient « nicht mehr vorhanden » sans avoir lu ; « Zu entscheiden » ouvert en 0,4 à 1,1 s ; CSS de l'intérieur des pages ; carte de la Baustelle tout en bas du Kasten, fermée, 46 px (**baustelle:karte_1223 à allumer après la pose**) ; démarrage plus rapide (9e0b1b6aace : **oui, elle a c4/h98-start-1223, tes quatre réglages vont avec**) ; « Fuhrpark öffnen » de la Lage menait à une page qui n'existe pas.
