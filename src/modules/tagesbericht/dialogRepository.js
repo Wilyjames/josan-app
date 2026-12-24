@@ -6,6 +6,8 @@
 // ============================================================
 import { demoAktiv, fehlerAus, demoStoerungAntwort } from "./repository.js";
 import { demoDialog, demoStoerung } from "./demo.js";
+import { rpcPanne } from "../../lib/netzAusfall.js";
+import { gleicheMarke } from "../../lib/gleicheMarke.js";
 
 let bancClient = null;
 /** Bancs : poser un client simulé (sinon le client de la maison, chargé au premier appel). */
@@ -19,6 +21,7 @@ async function aufruf(generisch, rufen) {
     return fehlerAus(e, generisch);
   }
   const { data, error } = res || {};
+  if (rpcPanne(res)) return fehlerAus(new TypeError("Failed to fetch"), generisch);   // Z3 24.12 : serveur en panne, rien n'est jugé (comme repository.js)
   if (error) return fehlerAus(error, generisch);
   return data;
 }
@@ -44,6 +47,11 @@ export function dialogKennung(praefix = "tb") {
   return `${String(praefix).replace(/[^A-Za-z0-9_]/g, "") || "tb"}-${zufall}-${dialogZaehler}`.slice(0, 80);
 }
 
+// Z3 24.12 : un deuxième appui après une réponse perdue reprend la marque du premier (lib/gleicheMarke.js) ; `clientId` donnée : elle, telle quelle.
+const unbeantwortet = (r) => !!(r && r.fehler && (r.ohneNetz || r.serverPanne));
+const einmal = Object.fromEntries(["rm", "gf", "wg"].map((art) => [art, gleicheMarke({ neueMarke: () => dialogKennung(art), ohneAntwort: unbeantwortet })]));
+const mitMarke = (art, clientId, inhalt, senden) => (clientId ? senden(clientId) : einmal[art](inhalt, senden));
+
 export const dialogRepository = Object.freeze({
   /** Le dialogue d'un rapport (≤ 62 jours) : le sien (`profil` null), ou celui d'un autre (leitung). → Dialog */
   lesen({ profil = null, von, bis } = {}) {
@@ -52,11 +60,11 @@ export const dialogRepository = Object.freeze({
   },
   /** Écrire dans un fil : la GF dans le rapport d'un autre (Rückmeldung ; `erledigt` clôt le point du fil), la personne
    *  dans le sien (`art` "antwort" | "stellungnahme"). → Nachricht */
-  schreiben({ profil = null, datum, thema = null, text, zitat = null, art = null, clientId = dialogKennung("rm"), erledigt = false } = {}) {
-    if (demoAktiv()) return demo(() => demoDialog().schreiben({ profil, datum, thema, text, zitat, art, clientId, erledigt }), { schreibt: true });
-    return aufruf(DIALOG_GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_rueckmeldung_schreiben", {
+  schreiben({ profil = null, datum, thema = null, text, zitat = null, art = null, clientId = null, erledigt = false } = {}) {
+    if (demoAktiv()) return demo(() => demoDialog().schreiben({ profil, datum, thema, text, zitat, art, clientId: clientId || dialogKennung("rm"), erledigt }), { schreibt: true });
+    return mitMarke("rm", clientId, [profil, datum, thema, text, zitat, art, !!erledigt], (marke) => aufruf(DIALOG_GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_rueckmeldung_schreiben", {
       p_profil: profil || null, p_datum: datum, p_thema: thema || null, p_text: text, p_zitat_feld: zitat || null, p_art: art || null,
-      p_client_id: clientId, p_erledigt: !!erledigt }));
+      p_client_id: marke, p_erledigt: !!erledigt })));
   },
   /** Corriger SON message (15 minutes). → Nachricht */
   korrigieren({ id, text } = {}) {
@@ -74,10 +82,10 @@ export const dialogRepository = Object.freeze({
     return aufruf(DIALOG_GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_faden_gelesen", { p_profil: profil || null, p_datum: datum }));
   },
   /** « Braucht GF » sur SON jour (`thema` null) ou une tâche. → { id, datum, thema_id, dringend, status } */
-  punktSetzen({ datum, thema = null, dringend = false, text = null, clientId = dialogKennung("gf") } = {}) {
-    if (demoAktiv()) return demo(() => demoDialog().punktSetzen({ datum, thema, dringend, text, clientId }), { schreibt: true });
-    return aufruf(DIALOG_GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_gf_punkt_setzen", {
-      p_datum: datum, p_thema: thema || null, p_dringend: !!dringend, p_text: text || null, p_client_id: clientId }));
+  punktSetzen({ datum, thema = null, dringend = false, text = null, clientId = null } = {}) {
+    if (demoAktiv()) return demo(() => demoDialog().punktSetzen({ datum, thema, dringend, text, clientId: clientId || dialogKennung("gf") }), { schreibt: true });
+    return mitMarke("gf", clientId, [datum, thema, !!dringend, text], (marke) => aufruf(DIALOG_GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_gf_punkt_setzen", {
+      p_datum: datum, p_thema: thema || null, p_dringend: !!dringend, p_text: text || null, p_client_id: marke })));
   },
   /** Retirer SON point, tant qu'il est ouvert. */
   punktZurueckziehen({ id } = {}) {
@@ -95,10 +103,10 @@ export const dialogRepository = Object.freeze({
     return aufruf(DIALOG_NICHT, (supabase) => supabase.rpc("tagesbericht_gf_punkte_offen", {}));
   },
   /** Offrir une tâche pour un jour à un collègue. → { id, status } */
-  weitergabeAnbieten({ thema, datum, an, notiz = null, clientId = dialogKennung("wg") } = {}) {
-    if (demoAktiv()) return demo(() => demoDialog().weitergabeAnbieten({ thema, datum, an, notiz, clientId }), { schreibt: true });
-    return aufruf(DIALOG_GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_weitergabe_anbieten", {
-      p_thema: thema, p_datum: datum, p_an: an, p_notiz: notiz || null, p_client_id: clientId }));
+  weitergabeAnbieten({ thema, datum, an, notiz = null, clientId = null } = {}) {
+    if (demoAktiv()) return demo(() => demoDialog().weitergabeAnbieten({ thema, datum, an, notiz, clientId: clientId || dialogKennung("wg") }), { schreibt: true });
+    return mitMarke("wg", clientId, [thema, datum, an, notiz], (marke) => aufruf(DIALOG_GESPEICHERT_NICHT, (supabase) => supabase.rpc("tagesbericht_weitergabe_anbieten", {
+      p_thema: thema, p_datum: datum, p_an: an, p_notiz: notiz || null, p_client_id: marke })));
   },
   /** Le collègue accepte (`ja` true) ou refuse. → { id, status } */
   weitergabeEntscheiden({ id, ja } = {}) {
