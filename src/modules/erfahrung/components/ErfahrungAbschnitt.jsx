@@ -43,7 +43,7 @@
 //  composant qui porte son nom (`<ErfahrungAbschnitt`). Deux fichiers auraient
 //  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
-import { imLeerlauf } from "../../../lib/imLeerlauf.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { imLeerlauf } from "../../../lib/imLeerlauf.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useEffect, useId, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import "./erfahrungWahl.css";   // M9 (29.11) : « Gilt für » et « Quelle », une option par ligne aussi au téléphone
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -241,7 +241,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false, vorText = "" 
       });
       if (r && r.refus) { setRefus(r.refus.text || ""); return; }
       setRefus(""); setText("");
-    } catch (e) { setRefus(klartextBreit((e && e.message) || "Aktion fehlgeschlagen")); }
+    } catch (e) { setRefus(klartextBreit(fehlerKlartext(e) || "Aktion fehlgeschlagen")); }
     finally { imFlug.current = false; setLaeuft(false); }
   };
   // r3638 · K1-BAU-MATUX : `eingebettet` — dasselbe Formular, ohne eigenes Aufklappen
