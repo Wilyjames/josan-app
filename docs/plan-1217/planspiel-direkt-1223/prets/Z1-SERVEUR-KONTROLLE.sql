@@ -78,3 +78,13 @@ select p.proname, case when position('20261224011200' in p.prosrc) > 0 then 'ok'
 
 -- Z1 · 20261224011800 : attendu « true »
 select position('mitarbeiter as materialized (' in pg_get_functiondef('public.zwilling_ersatz_optionen(text,integer,integer,integer)'::regprocedure)) > 0 as z1_011800;
+
+-- Z1 · 20261224013700 (une cloche-liste) : attendu « true, true, true, true » ; déjà_dits : autour du nombre de papiers déjà sonnés, jamais 0.
+select position('dok_ablauf_sagen_1224(v_neu)' in pg_get_functiondef('public.dokumente_ablauf_pruefen()'::regprocedure)) > 0 as minuit,
+       position('glocke_empfaenger' in pg_get_functiondef('public.dokumente_ablauf_pruefen()'::regprocedure)) = 0 as plus_une_par_papier,
+       position('dok_ablauf_buendeln_1224' in pg_get_functiondef('public.glocke_senden(jsonb)'::regprocedure)) > 0 as envoi,
+       position('dok_ablauf_listen_geregelt_1224' in pg_get_functiondef('public.dok_glocken_geregelt_1224(uuid,timestamptz)'::regprocedure)) > 0 as retrait,
+       (select count(*) from public.dok_ablauf_gesagt_1224) as deja_dits;
+-- le lendemain : cloches par jour et par type, sans nom. Attendu : au plus une « dokument_ablauf_liste » par compte du bureau.
+select (created_at at time zone 'Europe/Berlin')::date as jour, typ, count(*) as cloches, count(distinct empfaenger_id) as comptes
+  from public.notifications where typ in ('dokument_ablauf', 'dokument_ablauf_liste', 'eskalation_dokument_ablauf') and created_at > now() - interval '3 days' group by 1, 2 order by 1 desc, 2;

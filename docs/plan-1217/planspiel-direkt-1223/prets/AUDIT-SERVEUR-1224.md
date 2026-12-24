@@ -388,3 +388,10 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - Un écran du bureau (`KennzahlenSchirm`), rangé avec 13 petits morceaux dans un fichier commun, entraînait le grand paquet du bureau : 1,9 Mo de plus dans la réserve, et à la première signature d'un client, au premier appel d'urgence ou retrait d'une confirmation sur un téléphone.
 - Il a son fichier à lui. Réserve : 50 → 43 fichiers, **8,7 → 6,3 Mo**. L'essai sur un vrai build regarde maintenant aussi ce fichier commun.
 - `JaWarten1224` (une demande à Wily qui attend un « Ja ») manquait dans la réserve : sans réseau, l'écran tombait en erreur.
+
+**Z1 · « Dokument läuft ab », une cloche avec la liste (24.12.)** — `c4/z1-dok-glocke-liste-1224` @ 9be7d89c5ac, migration 20261224013700.
+- Cause des 941 : une cloche par papier et par compte du bureau. Cause des 207 renvois : la nuit retire les cloches réglées, l'app ne les voit plus, les croit neuves et les renvoie.
+- Dès deux papiers : une seule cloche, « N Dokumente laufen ab », avec les personnes et leur nombre de papiers. Une par jour, complétée si un autre paquet arrive. Un papier seul garde la cloche d'hier.
+- La liste ne nomme jamais un document. Un papier médical ou inconnu est seulement compté. Elle ne part pas au téléphone verrouillé.
+- `glocke_senden` écarte ce qui est déjà dit : les apps déjà ouvertes sont corrigées sans mise à jour.
+- Reste une par papier : la cloche du salarié (elle porte un geste par papier). Encore à faire : la partie app (ne plus envoyer du tout) et l'escalade du jour d'expiration, une par papier elle aussi, le 31.12. au plus tard.
