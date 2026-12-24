@@ -51,13 +51,21 @@ export function bisherOeffnen(ort, fenster = window, { an = bisherAn, warten = (
     await zurKarte(tor, warten);
     if (!ziel.titel && !ziel.knopf && !ziel.geste && !ziel.ort) return "";
     const e = await bis(() => stelleVon(ziel, tor()), 45000, warten); if (!e) return "stelle";
-    if (ziel.titel) { for (let i = 0; i < 4; i += 1) { const x = stelleVon(ziel, tor()); if (x) x.scrollIntoView({ block: "start" }); await warten(500); } return ""; }   // les blocs au-dessus arrivent encore : l'endroit reste en vue
-    e.scrollIntoView({ block: "center" }); if (!ziel.ort) { e.click(); return ""; }
-    // la porte de la ville elle-même : entrer dans le bâtiment. Tant que ses pièces ne sont pas chargées, elle dit non : redemander ; un lieu sans pièce montre sa fiche
-    const drin = await bis(() => { const S = fenster.PL_SEITE; return S && typeof S.innen === "function" && S.innen(ziel.ort) !== false; }, 20000, warten);
-    if (!drin) { e.dispatchEvent(new fenster.KeyboardEvent("keydown", { key: "Enter", bubbles: true })); return ""; }
-    // le lieu se redessine quand ses données arrivent et oublie alors le bouton pressé : le presser de nouveau tant qu'il revient. Sans ce bouton (droit, clé), le lieu lui-même reste ouvert
-    if (ziel.dann) { const w = () => stelleVon({ knopf: ziel.dann }, tor()); if (await bis(w, 15000, warten)) for (let ruhe = 0, i = 0; ruhe < 8 && i < 40; i += 1) { const x = w(); if (x) { x.click(); ruhe = 0; } else ruhe += 1; await warten(300); } }
+    // l'ancienne ville se redessine encore quand ses données arrivent : elle pousse l'endroit plus bas, ferme le bâtiment ou oublie le bouton pressé. L'endroit tient
+    // jusqu'à 2,4 s de calme ; dès que la personne touche l'écran, plus rien ne bouge sans elle
+    let hand = false; const merk = () => { hand = true; }, GESTEN = ["pointerdown", "wheel", "touchstart", "keydown"]; GESTEN.forEach((g) => d.addEventListener?.(g, merk, true));
+    const halten = async (schritt) => { for (let ruhe = 0, i = 0; ruhe < 8 && i < 60 && !hand; i += 1) { ruhe = schritt() ? 0 : ruhe + 1; await warten(300); } };
+    try {
+      if (ziel.titel) { let oben = null; const hoehe = (x) => Math.round(x.getBoundingClientRect?.().top ?? 0); await halten(() => { const x = stelleVon(ziel, tor()); if (!x) return true; if (oben !== null && Math.abs(hoehe(x) - oben) < 5) return false; x.scrollIntoView({ block: "start" }); oben = hoehe(x); return true; }); return ""; }
+      e.scrollIntoView({ block: "center" }); if (!ziel.ort) { e.click(); return ""; }
+      // la porte de la ville elle-même : entrer dans le bâtiment. Tant que ses pièces ne sont pas chargées, elle dit non : redemander ; un lieu sans pièce montre sa fiche
+      const hinein = () => { const S = fenster.PL_SEITE; return !!S && typeof S.innen === "function" && S.innen(ziel.ort) !== false; }, drinnen = () => !!tor()?.querySelector("[data-innen]");
+      if (!(await bis(hinein, 45000, warten))) { e.dispatchEvent(new fenster.KeyboardEvent("keydown", { key: "Enter", bubbles: true })); return ""; }
+      // sans le bouton de l'outil (droit, clé), le lieu lui-même reste ouvert
+      const w = () => (ziel.dann ? stelleVon({ knopf: ziel.dann }, tor()) : null); let war = drinnen(), schon = !ziel.dann; const ende = Date.now() + 30000;
+      while (!schon && !hand && Date.now() < ende) { if (w()) schon = true; else { if (war && !drinnen()) hinein(); war = war || drinnen(); await warten(300); } }
+      await halten(() => { if (war && !drinnen()) { hinein(); return true; } war = war || drinnen(); const x = w(); if (x) x.click(); return !!x; });
+    } finally { GESTEN.forEach((g) => d.removeEventListener?.(g, merk, true)); }
     return "";
   })();
   return "";

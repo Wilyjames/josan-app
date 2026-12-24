@@ -46,6 +46,16 @@ describe("ouvrir un endroit de l'ancienne ville", () => {
     f.PL_SEITE = { innen: vi.fn(() => true) }; bisherOeffnen("ergebnis", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(w.click).toHaveBeenCalledTimes(3);
     const fest = el({ textContent: "Ergebnis und Nutzen ansehen" }), o = welt({ orte: { "org.gedaechtnis": el({}) }, knoepfe: [fest] }).f; o.PL_SEITE = { innen: vi.fn(() => true) }; bisherOeffnen("ergebnis", o, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe("");
   });
+  it("la ville se redessine et renvoie à la carte : le bâtiment s'ouvre de nouveau ; un titre poussé plus bas revient en haut", async () => {
+    let drin = false, blick = 0; const { f, tor } = welt({ orte: { "org.stimme": el({}) } }), q0 = tor.querySelector; tor.querySelector = (s) => (s === "[data-innen]" ? (++blick === 4 && (drin = false), drin || null) : q0(s));
+    f.PL_SEITE = { innen: vi.fn(() => (drin = true)) }; bisherOeffnen("josan", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(f.PL_SEITE.innen).toHaveBeenCalledTimes(2); expect(drin).toBe(true);
+    let oben = 900, mal = 0; const t = el({ textContent: "Verdikte dieser Woche", getBoundingClientRect: () => { if (++mal === 5) oben += 5700; return { top: oben }; }, scrollIntoView: vi.fn(() => { oben = 80; }) }), o = welt({ titel: [t] }).f;
+    bisherOeffnen("verdikte", o, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(oben).toBe(80); expect(t.scrollIntoView).toHaveBeenCalledTimes(2);
+  });
+  it("la personne touche l'écran : plus rien ne bouge sans elle", async () => {
+    const hoert = {}; let oben = 0; const t = el({ textContent: "Verdikte dieser Woche", getBoundingClientRect: () => ({ top: (oben += 50) }) }), { f } = welt({ titel: [t] }); f.document.addEventListener = (n, h) => { hoert[n] = h; }; f.document.removeEventListener = (n) => { delete hoert[n]; };
+    let n = 0; bisherOeffnen("verdikte", f, { an, warten: (ms) => { if (t.scrollIntoView.mock.calls.length === 2 && !n++) hoert.pointerdown(); return gleich(ms); } }); expect(await bisherOeffnen.lauf).toBe(""); expect(t.scrollIntoView).toHaveBeenCalledTimes(2); expect(hoert).toEqual({});
+  });
   it("une pièce restée ouverte se ferme d'abord : retour à la carte par son bouton", async () => {
     const orte = {}, g = el({}), z = el({ textContent: "← Zurück", click: vi.fn(() => { orte.g7 = g; z.getClientRects = () => []; }) }), { f } = welt({ orte, knoepfe: [z] });
     bisherOeffnen("kennzahlen", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(z.click).toHaveBeenCalledTimes(1); expect(g.dispatchEvent).toHaveBeenCalled();
