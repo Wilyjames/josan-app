@@ -44,7 +44,7 @@ const RUHET = (() => {
     const zahlen = S.modus || S.live ? '' : [...$('werte').children].map(b => { const t = b.querySelector('small'), w = b.querySelector('b'), m = b.querySelector('em'); return t && w ? `<button data-do="${b.dataset.do}">${ico('chart')}<span>${t.textContent}</span><span class="st"><b style="color:${w.style.color}">${w.textContent}</b>${m && m.textContent.trim() ? ' ' + m.textContent.trim() : ''}</span></button>` : ''; }).join('');
     const teile = GR.map(([n, l]) => [n, l.map(zeile).join('')]); teile[1][1] += [...da.keys()].map(zeile).join('');   /* kommt etwas Neues dazu, steht es unter „Nachsehen“ */
     if (zahlen) teile.unshift([S.profil === 'gf' ? 'Diese Woche' : 'Deine Zahlen', zahlen]);
-    fenster('Mehr', teile.map(([n, h]) => `<h3 class="grp">${n}</h3><div class="pl rmehr">${h}</div>`).join(''), 'menue:ruheMehr');
+    fenster('Mehr', teile.map(([n, h]) => `<h4 class="grp rgr">${n}</h4><div class="pl rmehr">${h}</div>`).join(''), 'menue:ruheMehr');
   }
   const knopf = () => { const r = $('rechts'); $('rahmen').dataset.modus = S.live ? 'live' : S.modus; if (r && !$('ruheMehr')) r.querySelector('.legk').insertAdjacentHTML('afterend', `<button class="rund" id="ruheMehr" data-do="ruheMehr" title="Mehr" aria-label="Mehr: Rundgang, Legende, Zeitleiste, Listen">${ico('mehr')}</button>`); };
   ACT.ruheMehr = () => mehr(); ACT.ruheMikro = () => hoeren(); ACT.ruheFrage = () => { const f = $('suche'); JOSAN.schicken(f ? f.value : ''); };

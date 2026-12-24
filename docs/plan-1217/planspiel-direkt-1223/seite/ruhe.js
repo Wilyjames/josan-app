@@ -3,16 +3,15 @@
    und <body> die Entfernung data-ruhe = blick | fokus | tiefe. Ohne den Schalter tut sie nichts. Namen mit MA-TELEFON vereinbart :
    #ruheSuche (die eine Leiste « Suchen oder Josan fragen »), #ruheMehr (das Menü « Mehr »), #tafelR mit data-hoehe am Telefon.
    Nichts wird entfernt : Was ruht, bleibt im Dokument und kommt mit einem Klick wieder. */
-const RUHE = (() => {
-  const Z = typeof ZUSATZ !== 'undefined' && ZUSATZ ? ZUSATZ : {}, an = Z.ruhe === true || (Z.kern && Z.kern.ruhe === true);
-  if (!an || typeof document === 'undefined') return { an: false };
-  const H = document.documentElement, B = document.body;
-  H.classList.add('ruhe');
+(() => {
+  if (!RUHE.an) return;   /* ruhe-grund.js */
+  const B = document.body;
   /* Die Entfernung : blick beim Öffnen, fokus bei einem Ort, einem Fall oder einer Frage, tiefe bei Gründen, Quellen und Listen */
   const entfernung = () => { const t = document.getElementById('tafelR'), m = t ? t.dataset.m || 'j' : 'j', mot = document.querySelector('#motoren button[aria-current]'); return B.dataset.ruheListe === 'alle' || (t && t.querySelector('.t-tief,[data-tief]')) ? 'tiefe' : mot || m !== 'j' ? 'fokus' : 'blick'; };
   const setzen = () => { const e = entfernung(); if (B.dataset.ruhe !== e) B.dataset.ruhe = e; };
   /* « Alle n Fälle » : Die Tafel zeigt den dringendsten Fall und zwei weitere. Der Knopf öffnet die ganze Liste, ein zweiter Klick schließt sie wieder. */
   const alleKnopf = () => {
+    if (RUHE.tel()) return;   /* am Telefon zeigt die dritte Höhe des Blatts alles */
     const t = document.getElementById('tafelR'); if (!t) return;
     const teil = [...t.querySelectorAll('.uebt')].find(x => x.querySelector('.uebf')); if (!teil || teil.querySelector('.ruhe-alle')) return;
     const n = teil.querySelectorAll('.uebf').length; if (n <= 3) return;
@@ -25,5 +24,5 @@ const RUHE = (() => {
   let wartet = false; const nach = () => { if (wartet) return; wartet = true; requestAnimationFrame(() => { wartet = false; alleKnopf(); setzen(); }); };
   new MutationObserver(nach).observe(document.getElementById('rahmen') || B, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current', 'data-m'] });
   nach();
-  return { an: true, setzen };
+  RUHE.setzen = setzen;
 })();

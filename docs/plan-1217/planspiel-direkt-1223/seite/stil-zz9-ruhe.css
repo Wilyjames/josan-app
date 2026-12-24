@@ -1,7 +1,7 @@
 /* JUMEAU-1 · 24.12.2026 · Die ruhige Stadt am Schreibtisch (Auftrag des Chefs von 14:32, ZWILLING-RUHE-1224.md ; Schalter zwilling:ruhe_1224).
-   Jede Regel beginnt mit html.ruhe : ohne den Schalter ändert diese Datei nichts. Das Telefon steht in stil-zz4-telefon.css (MA-TELEFON), darum hier alles ab 741 px.
+   Jede Regel beginnt mit html.ruhe : ohne den Schalter ändert diese Datei nichts. Das Telefon steht in stil-zz4-telefon.css (MA-TELEFON), darum hier alles ab 951 px.
    Nichts wird entfernt : was hier ruht, kommt beim Zeigen, beim Fokus, beim Wählen oder im Menü « Mehr » wieder. */
-@media(min-width:741px){
+@media(min-width:951px){
 /* 1 · Die neun Fragen : eine flache Zeile, ein Punkt und ein Wort. Zahl und Satz kommen beim Zeigen, beim Fokus und bei der gewählten Frage. */
 html.ruhe #rahmen:not(.voll){--mvb:41px}
 html.ruhe #motoren button{height:40px;flex-direction:row;align-items:center;gap:var(--a2);padding:0 var(--a3);overflow:visible}
@@ -52,4 +52,4 @@ html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste
 html.ruhe #tafelR .ruhe-alle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;margin-top:var(--a2);padding:0 var(--a2);border:0;border-radius:var(--r1);background:none;color:var(--txt2);font:inherit;font-size:13px;cursor:pointer}
 html.ruhe #tafelR .ruhe-alle:hover{background:var(--hauch);color:var(--txt)}
 }
-@media(min-width:741px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
+@media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
