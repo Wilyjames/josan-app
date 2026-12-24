@@ -44,7 +44,7 @@ export function monatAusSatz(text) {
   const m = /(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(\d{4})/i.exec(t);
   return m ? `${m[2]}-${String(NAMEN.indexOf(m[1].toLowerCase()) + 1).padStart(2, "0")}` : "";
 }
-const ZU = /\bMonat\b(?:(?!nicht)[^.]){0,24}\b(?:ab)?geschlossen\b|abgeschlossenen Monat\b|Monatsabschlusses nicht lesbar|Sperrstand nicht lesbar|^Monatsabschluss nicht gelesen\. /;
+const ZU = /\bMonat\b(?:(?!nicht)[^.]){0,24}\b(?:ab)?geschlossen\b|abgeschlossenen Monat\b|Monatsabschlusses nicht lesbar|Sperrstand nicht lesbar|Monatsabschluss nicht gelesen\. /;
 /** La phrase parle-t-elle d'un mois clos alors que ce mois n'est pas lu ? */
 export const behauptetZu = (text) => typeof text === "string" && monatUngelesenAn() && !/Büro-Monat/.test(text) && ZU.test(text) && istUngelesen(monatAusSatz(text));
 /** Le refus d'une porte : la phrase d'hier, ou la vraie quand le mois n'est pas lu. */
