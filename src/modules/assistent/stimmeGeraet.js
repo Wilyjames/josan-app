@@ -38,6 +38,7 @@ import { dikatVerfuegbar, dikatErlaubt, diktieren } from "./stimme.js";
 import * as GERAET from "../../lib/stimme/geraet.js";
 import * as ZWEIT from "../../lib/stimme/zweit.js";
 import { befehl, hausListe, mitKomma, sichereStuecke, zusammen } from "../../lib/stimme/hausSprache.js";
+import { geraetVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
 
 export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
 /** Sprachen, für die ein Modell auf dem Gerät liegt (lib/stimme/geraet-liste.js). */
@@ -49,17 +50,11 @@ export const STILLE_MS = 9000;
 export const SCHNITT_S = 17, WEITER_MS = 1800;
 /** Vosk hat Wörter gezeigt, schließt den Satz aber nie ab (es hat ihn verworfen) : so lange ohne ein neues Wort, dann gilt « Aufnahme beenden ». Sonst bliebe « Ich höre zu … » stehen. */
 export const FEST_MS = 7000;
+/** Ein Bericht : so lange darf man nachdenken, ohne dass das Diktat endet. */
+export const FREI_MS = 4000;
 
 const fenster = () => (typeof window === "undefined" ? null : window);
 export const geraetAn = () => schalterAn(GERAET_SCHALTER);
-
-/** Kann dieser Browser den Motor tragen ? `null` = kein Browser (Bank). */
-export function geraetVerfuegbar(w = fenster()) {
-  if (!w) return null;
-  const md = w.navigator && w.navigator.mediaDevices;
-  return !!(typeof w.Worker === "function" && typeof w.WebAssembly === "object" && typeof w.DecompressionStream === "function" && w.caches
-    && (w.AudioContext || w.webkitAudioContext) && md && typeof md.getUserMedia === "function");
-}
 
 /** Bietet der Schirm ein Mikrofon an ? Wie `dikatVerfuegbar`, plus der Motor auf dem Gerät unter dem Schalter. */
 export function dikatVerfuegbarWahl(w = fenster()) {
@@ -199,18 +194,18 @@ const mikroGrund = (e) => {
  *  « ende », « fehler:not-allowed », « fehler:audio-capture », « fehler:no-speech », « fehler:geraet »
  *  (Motor oder Modell ließ sich nicht laden ; `onZustand("fehler", { grund, text })` nennt den Kode von
  *  lib/stimme/geraet.js : platz, speicher, browser, netz, beschaedigt …), « nicht_verfuegbar », « nicht_erlaubt ».
- *  `geraet` : nur für Bänke. */
-export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnde, onZustand, w = fenster(), geraet = GERAET, zweit = ZWEIT, namen = null } = {}) {
+ *  `geraet` : nur für Bänke. `frei` : ein Bericht statt eines Auftrags, ohne die Sätze des Hauses, und eine Denkpause beendet ihn nicht ; `darf` : die Erlaubnis ist schon geklärt (Tagesbericht). */
+export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnde, onZustand, w = fenster(), geraet = GERAET, zweit = ZWEIT, namen = null, frei = false, darf = false } = {}) {
   const nichts = { stop: () => {}, verwerfen: () => {} };
   if (geraetVerfuegbar(w) !== true || !SPRACHEN.includes(sprache)) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
-  if (dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
+  if (!darf && dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
 
   let fertig = false, gestoppt = false, verworfen = false, gesagt = false;
   let gehoert = "", strom = null, ctx = null, knoten = null, quelle = null, h = null, uhrStille = null, uhrFest = null;   // keine Obergrenze : weder für die Dauer noch für die Länge des Auftrags (COORD, 24.12.)
   let vorher = "", tonS = 0;   // was Vosk wegen der Länge schon abgeschlossen hat ; Sekunden Ton seit seinem letzten Satzende
   let zweitStand = null, sicher = null, wartetZweit = false; const aufnahme = []; let aufnahmeLaenge = 0;   // der Ton des Satzes, für den zweiten Hörer
   let haus = null; const woerter = [];   // die Sprache des Hauses : ihre Liste, und die Wörter des ersten Hörens mit ihrer Zeit
-const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Promise.resolve().then(() => hausBereit(geraet, typeof namen === "function" ? namen() : namen)).then((l) => { haus = l; }, () => {}) : null);
+const hausHolen = () => (!frei && hausAn() && typeof geraet.vokabeln === "function" ? Promise.resolve().then(() => hausBereit(geraet, typeof namen === "function" ? namen() : namen)).then((l) => { haus = l; }, () => {}) : null);
   if (zweitAn()) Promise.resolve().then(() => zweit.stand()).then((s) => { zweitStand = s || null; if (s && s.kann && s.da) zweit.bereit().catch(() => {}); }, () => {});
   const abbruch = typeof w.AbortController === "function" ? new w.AbortController() : null;
   const zustand = (z, mehr) => { if (onZustand && !fertig) { try { onZustand(z, mehr || {}); } catch { /* der Schirm ist weg */ } } };
@@ -258,7 +253,7 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
   const schluss = () => {   // « Aufnahme beenden » : sagen, was gehört wurde
     if (fertig || gestoppt) return;
     gestoppt = true;
-    if (!h) { if (hausAn() && knoten) { zustand("denkt"); return; } return ende("ende"); }   // mit der Liste des Hauses : was schon gesagt ist, wird gleich noch gehört
+    if (!h) { if ((frei || hausAn()) && knoten) { zustand("denkt"); return; } return ende("ende"); }   // mit der Liste des Hauses : was schon gesagt ist, wird gleich noch gehört
     zustand("denkt");
     Promise.resolve().then(() => h.fertig()).then((alles) => {
       if (fertig) return;
@@ -274,7 +269,7 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
     if (fertig || gestoppt) return ende("ende");
 
     // Der Ton läuft unter josan:stimme_haus_1224 SOFORT an : wer gleich nach dem Griff zum Mikrofon spricht, verliert nichts, auch wenn das Gerät erst seine Dateien prüft.
-    const AC = w.AudioContext || w.webkitAudioContext, nimmtAuf = hausAn(); let takt = 0;
+    const AC = w.AudioContext || w.webkitAudioContext, nimmtAuf = frei || hausAn(); let takt = 0;
     const vorrat = []; let frisch = false;   // der Ton, bis Motor und Liste bereit sind ; `frisch` : das Modell wurde eben erst geladen, der Ton davor zählt nicht
     const anschliessen = async () => {
       try { ctx = new AC(); if (ctx.state === "suspended") await ctx.resume(); } catch { ende("fehler:audio-capture"); return false; }
@@ -283,7 +278,7 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
         quelle = ctx.createMediaStreamSource(strom);
         const nimm = (d) => {
           if (fertig || gestoppt) return;
-          if ((zweitStand && zweitStand.kann && zweitStand.da) || nimmtAuf) { const k = auf16k(d, takt); aufnahme.push(k); aufnahmeLaenge += k.length; }
+          if ((zweitStand && zweitStand.kann && zweitStand.da) || (nimmtAuf && !frei)) { const k = auf16k(d, takt); aufnahme.push(k); aufnahmeLaenge += k.length; }
           tonS += d.length / takt; if (h) h.ton(d, takt); else vorrat.push(Float32Array.from(d));
         };
         //  Unter josan:stimme_haus_1224 kommt der Ton vom Tonfaden des Browsers (public/stimme/mikro-1.js) : ein blockierter Schirm verliert nichts. Geht das nicht, der Weg von vorher.
@@ -321,10 +316,10 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
         if (fertig || gestoppt || !String(t || "").trim()) return;
         gehoert = vorher ? `${vorher} ${t}` : String(t); const s1 = mehr && typeof mehr.sicher === "number" ? mehr.sicher : null;
         sicher = vorher && sicher != null && s1 != null ? Math.min(sicher, s1) : s1;
-        const lang = tonS >= SCHNITT_S; tonS = 0;
+        const lang = frei || tonS >= SCHNITT_S; tonS = 0;
         if (lang && !verworfen) {   // von der Länge geschnitten, nicht von einer Pause : weiter zuhören
           vorher = gehoert; if (onText) onText(textAufbereiten(gehoert), false);
-          if (uhrStille != null) w.clearTimeout(uhrStille); uhrStille = w.setTimeout(() => { uhrStille = null; ende("ende"); }, WEITER_MS);
+          if (uhrStille != null) w.clearTimeout(uhrStille); uhrStille = w.setTimeout(() => { uhrStille = null; ende("ende"); }, frei ? FREI_MS : WEITER_MS);
           return;
         }
         ende("ende");   // sagt den Satz ; zweifelt Vosk, hört am Rechner der zweite Hörer nach
