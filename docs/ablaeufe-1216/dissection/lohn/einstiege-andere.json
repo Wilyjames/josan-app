@@ -232,7 +232,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.antragStellen",
-  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:467) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
+  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:468) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
  },
  {
   "quelle": "D4",
@@ -507,7 +507,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.antraege.vorschuss",
-  "text": "art=eingabe | quoi=le Mitarbeiter ouvre « Vorschuss beantragen » | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:513"
+  "text": "art=eingabe | quoi=le Mitarbeiter ouvre « Vorschuss beantragen » | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:514"
  },
  {
   "quelle": "D4",
@@ -522,7 +522,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.antraege.vorschussStellen",
-  "text": "art=eingabe | quoi=formulaire Vorschuss du Mitarbeiter | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:519"
+  "text": "art=eingabe | quoi=formulaire Vorschuss du Mitarbeiter | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:520"
  },
  {
   "quelle": "D4",
@@ -1157,7 +1157,7 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingRegler/stundenKette.js:22 Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js"
+  "text": "src/modules/zwillingRegler/stundenKette.js:24 Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js"
  },
  {
   "quelle": "D5bis",

@@ -66,7 +66,7 @@
     [
      1,
      64,
-     "Pure Ableitung der Tagesziele: kompassFuerProfil + regelkreisLesen + profilRegelkreis für drole; liefert Ziele in Abweichung, Aktionen mit Zeilentext und erste Thema-ID; uebernehmbar nur wenn Tag nicht in Zukunft; schreibt nichts selbst, Übernahme in Geplant nur per menschlicher Geste (geplantZusatz). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Pure Ableitung der Tagesziele: kompassFuerProfil + regelkreisLesen + profilRegelkreis für drole; liefert Ziele in Abweichung, Aktionen mit Zeilentext und erste Thema-ID; uebernehmbar nur wenn Tag nicht in Zukunft; schreibt nichts selbst, Übernahme in Geplant nur per menschlicher Geste (geplantZusatz). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -436,12 +436,12 @@
     [
      1,
      52,
-     "Kopf, Importe (ketteVoll, sollJeGliederVoll, leitstandPorten, monatsTempo/sollKaskade/monatsLernen), Schalter zwilling:q5_t7_1213 über schalterAn, Formatierer Stunden/Prozent/Punkte, Quellen- und Arttexte sowie CSS der Karte Monat/Soll-Kaskade/Monatsschleife. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Kopf, Importe (ketteVoll, sollJeGliederVoll, leitstandPorten, monatsTempo/sollKaskade/monatsLernen), Schalter zwilling:q5_t7_1213 über schalterAn, Formatierer Stunden/Prozent/Punkte, Quellen- und Arttexte sowie CSS der Karte Monat/Soll-Kaskade/Monatsschleife. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      53,
      171,
-     "TempoKarteAnsicht rechnet aus Leitstand-Daten Monatstempo, Soll-Kaskade (Unternehmen, Projekt, Tag, Schicht) und Monatslernen; einzige Schreibgeste uebernehmen ruft P.sollSetzen (ziel gesamt, geste ersetzen, RPC zwilling_leitstand_soll_setzen) nur wenn darf; Vorschlag nie selbst angewendet, keine Autonomiestufe gelesen; TempoKarte nur bei Schalter an. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "TempoKarteAnsicht rechnet aus Leitstand-Daten Monatstempo, Soll-Kaskade (Unternehmen, Projekt, Tag, Schicht) und Monatslernen; einzige Schreibgeste uebernehmen ruft P.sollSetzen (ziel gesamt, geste ersetzen, RPC zwilling_leitstand_soll_setzen) nur wenn darf; Vorschlag nie selbst angewendet, keine Autonomiestufe gelesen; TempoKarte nur bei Schalter an. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -551,7 +551,7 @@
     [
      1,
      79,
-     "Fahrgemeinschaft Szenario übernehmen: fragen speichert Szenario per fgFragen (P.speichern, uebernehmen false), ja ruft fgJa (uebernehmen true, fgAnalyse-Rejeu, Signaturvergleich, fgVorschlagRepository.speichern mit Akteurname, P.angewendet); abbrechen verwirft; Bestätigung bleibt im Modul; Server prüft Leitung und Planänderung; keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Fahrgemeinschaft Szenario übernehmen: fragen speichert Szenario per fgFragen (P.speichern, uebernehmen false), ja ruft fgJa (uebernehmen true, fgAnalyse-Rejeu, Signaturvergleich, fgVorschlagRepository.speichern mit Akteurname, P.angewendet); abbrechen verwirft; Bestätigung bleibt im Modul; Server prüft Leitung und Planänderung; keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -641,7 +641,7 @@
     [
      1,
      74,
-     "Fahrgemeinschaft-Übernahmefluss: fgWoche, fgSignatur (FNV-Hash ohne Namen), fgFragen speichert Entwurf art fahrgemeinschaft und ruft uebernehmen(false), fgJa ruft uebernehmen(true), wiederholt Analyse, bei gleicher Signatur schreibt R.speichern die Vorschläge des Tages (ersetzt offene) und meldet P.angewendet; Bestätigung bleibt menschlich. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Fahrgemeinschaft-Übernahmefluss: fgWoche, fgSignatur (FNV-Hash ohne Namen), fgFragen speichert Entwurf art fahrgemeinschaft und ruft uebernehmen(false), fgJa ruft uebernehmen(true), wiederholt Analyse, bei gleicher Signatur schreibt R.speichern die Vorschläge des Tages (ersetzt offene) und meldet P.angewendet; Bestätigung bleibt menschlich. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

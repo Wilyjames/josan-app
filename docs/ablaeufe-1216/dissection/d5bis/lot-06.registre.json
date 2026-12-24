@@ -6,7 +6,7 @@
     [
      1,
      97,
-     "Kopf und Konstanten: SCHWELLEN der Kapitel-11-Ziele (alter/vor_woche/nach_woche/wochenende, z. B. kraftstoff:beleg_48h, qm:nk_5t), QUELLE_ZIELE (ziele, befunde, vorschuss, lv_erschoepft, F2B, konto_akte), OHNE_QUELLE (lohn:au_3t Gesundheitsdaten nicht gelesen), GETRENNT (material/fahrgemeinschaft geteilt), HEBEL je Profil mit Katalog-IDs. Reine Daten, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Kopf und Konstanten: SCHWELLEN der Kapitel-11-Ziele (alter/vor_woche/nach_woche/wochenende, z. B. kraftstoff:beleg_48h, qm:nk_5t), QUELLE_ZIELE (ziele, befunde, vorschuss, lv_erschoepft, F2B, konto_akte), OHNE_QUELLE (lohn:au_3t Gesundheitsdaten nicht gelesen), GETRENNT (material/fahrgemeinschaft geteilt), HEBEL je Profil mit Katalog-IDs. Reine Daten, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      98,
@@ -21,7 +21,7 @@
     [
      244,
      379,
-     "profilZieleVoll: berechnet je Profil Zielstand (nicht_messbar/nicht_gemessen/abweichung/erreicht), Faelle spaet/imTakt, Stunden, Top-3-Aktionen (sortiert nach Stunden, Engpass unter q1KonzeptAn, Dringlichkeit unter Messung), Hebel mit Geste (hebelMitGeste). zielOhneHebelGrund verweigert Soll ohne Hebel. Liest nur, schreibt keine Tabelle, liest keine Autonomiestufe: reine Anzeige-/Messlogik ohne Ablauf-Ausloesung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "profilZieleVoll: berechnet je Profil Zielstand (nicht_messbar/nicht_gemessen/abweichung/erreicht), Faelle spaet/imTakt, Stunden, Top-3-Aktionen (sortiert nach Stunden, Engpass unter q1KonzeptAn, Dringlichkeit unter Messung), Hebel mit Geste (hebelMitGeste). zielOhneHebelGrund verweigert Soll ohne Hebel. Liest nur, schreibt keine Tabelle, liest keine Autonomiestufe: reine Anzeige-/Messlogik ohne Ablauf-Ausloesung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -266,7 +266,7 @@
     [
      22,
      58,
-     "BandPremium: Modul-Band mit Zahlen (Punkte, Stunden im Spiel ausser bei schutz lohn, nicht gemessen), Gesten nur Navigation (go zu view/anker, 'Zuerst'), Liste, Was-waere-wenn (simAbsichtSetzen -> sessionStorage), je Fall BandReste/ZpWarum, AbwesenheitErsatz bei regel ausfall, VerbundenKnopf, BandFaden. Lohn-Schutz: s.schutz==='lohn' blendet Stunden und Objekte aus. Keine DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "BandPremium: Modul-Band mit Zahlen (Punkte, Stunden im Spiel ausser bei schutz lohn, nicht gemessen), Gesten nur Navigation (go zu view/anker, 'Zuerst'), Liste, Was-waere-wenn (simAbsichtSetzen -> sessionStorage), je Fall BandReste/ZpWarum, AbwesenheitErsatz bei regel ausfall, VerbundenKnopf, BandFaden. Lohn-Schutz: s.schutz==='lohn' blendet Stunden und Objekte aus. Keine DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -286,7 +286,7 @@
     [
      1,
      34,
-     "GewichtPremium: Anteil des Profils an blockierten Stunden/offenen Punkten der Gesamtschleife (profilGewicht), Balken, Fussnote 8-Std.-Pauschale bei geschaetzt; ungelesen -> Leertext. Reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "GewichtPremium: Anteil des Profils an blockierten Stunden/offenen Punkten der Gesamtschleife (profilGewicht), Balken, Fussnote 8-Std.-Pauschale bei geschaetzt; ungelesen -> Leertext. Reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -305,13 +305,13 @@
    "tranches": [
     [
      1,
-     49,
-     "Aufgabe-Zeile des Kompass: Status nach Schwere, Meta (Baustelle, Tag, Person), Chips fuer fehlenden Verantwortlichen/Frist/Abschluss, vertagt/abgelehnt (Pflicht bleibt), Knoepfe Oeffnen (onGehZu), Vertagen, Mit Grund ablehnen — Callbacks vom Aufrufer, hier keine eigene Schreibung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     50,
+     "Aufgabe-Zeile des Kompass: Status nach Schwere, Meta (Baustelle, Tag, Person), Chips fuer fehlenden Verantwortlichen/Frist/Abschluss, vertagt/abgelehnt (Pflicht bleibt), Knoepfe Oeffnen (onGehZu), Vertagen, Mit Grund ablehnen — Callbacks vom Aufrufer, hier keine eigene Schreibung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     50,
+     51,
      105,
-     "KompassPremium: Entscheidungs-Warteschlange des Profils (lib/kompass.js), Zahl offener Entscheidungen, Luecken-Kacheln, Liste, vertagte eingeklappt, stumme Regeln als nicht gemessen, Aufschuebe ungelesen. Reine Anzeige; Schreibgesten Vertagen/Ablehnen gehoeren dem Aufrufer, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "KompassPremium: Entscheidungs-Warteschlange des Profils (lib/kompass.js), Zahl offener Entscheidungen, Luecken-Kacheln, Liste, vertagte eingeklappt, stumme Regeln als nicht gemessen, Aufschuebe ungelesen. Reine Anzeige; Schreibgesten Vertagen/Ablehnen gehoeren dem Aufrufer, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -396,7 +396,7 @@
     [
      1,
      86,
-     "ProfilZieleVollPremium: Anzeige von profilZieleVoll (Mein Regelkreis voll): Held-Zahl ueberfaellige Stunden, Kette mit eigenen Gliedern, Gewicht, 'Jetzt oeffnen' (geh -> Navigation), Ziele mit Stand, Danach-Liste, Hebel-Knoepfe (hebelKlickAn: hebelZiel/hebelGeh, deaktiviert ohne Menuerecht) oder Chips. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "ProfilZieleVollPremium: Anzeige von profilZieleVoll (Mein Regelkreis voll): Held-Zahl ueberfaellige Stunden, Kette mit eigenen Gliedern, Gewicht, 'Jetzt oeffnen' (geh -> Navigation), Ziele mit Stand, Danach-Liste, Hebel-Knoepfe (hebelKlickAn: hebelZiel/hebelGeh, deaktiviert ohne Menuerecht) oder Chips. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -421,7 +421,7 @@
     [
      1,
      69,
-     "RegelkreisPremium (Startseite Lage): Anzeige von profilRegelkreis: blockierte Stunden am eigenen Glied (geschaetzt mit 8-Std.-Pauschale), Kette, Ziele, 'Jetzt oeffnen'/Oeffnen nur Navigation (geh), Einheit unter chiffresReglerAn. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "RegelkreisPremium (Startseite Lage): Anzeige von profilRegelkreis: blockierte Stunden am eigenen Glied (geschaetzt mit 8-Std.-Pauschale), Kette, Ziele, 'Jetzt oeffnen'/Oeffnen nur Navigation (geh), Einheit unter chiffresReglerAn. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -440,13 +440,13 @@
    "tranches": [
     [
      1,
-     94,
-     "Gemeinsame Premium-Bausteine: ZpStil (Stylesheet einmal in head), FORM-Symbole je Status, ZwillingZeichen, ZpStatus, ZpKarte, ZpKopf/ZpHeld (wert null -> nicht gemessen, nie 0), ZpZahlen/ZpZahl (mit ZeilenKnopf unter hfTexteAn), ZpBalken. Keine Daten, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     95,
+     "Gemeinsame Premium-Bausteine: ZpStil (Stylesheet einmal in head), FORM-Symbole je Status, ZwillingZeichen, ZpStatus, ZpKarte, ZpKopf/ZpHeld (wert null -> nicht gemessen, nie 0), ZpZahlen/ZpZahl (mit ZeilenKnopf unter hfTexteAn), ZpBalken. Keine Daten, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     95,
+     96,
      209,
-     "ZpKette (klickbare oder statische Glieder), ZpUmschalter, ZpAktion, ZpErst, ZpListe/ZpZeile, ZpAbschnitt, ZpRuhig, ZpLeer, ZpFehler (Erneut laden), ZpChips/ZpChip/ZpFuss/ZpMeldung, Zp-Rahmen. Reine Darstellung, kein Stufen- oder Ablaufbezug. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "ZpKette (klickbare oder statische Glieder), ZpUmschalter, ZpAktion, ZpErst, ZpListe/ZpZeile, ZpAbschnitt, ZpRuhig, ZpLeer, ZpFehler (Erneut laden), ZpChips/ZpChip/ZpFuss/ZpMeldung, Zp-Rahmen. Reine Darstellung, kein Stufen- oder Ablaufbezug. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -2769,17 +2769,17 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:660",
-    "komponente": "BaustellenPostfach (addTankbeleg, appel src/modules/dateien/components/BaustellenPostfach.jsx:490 → 1710/1717)",
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:668",
+    "komponente": "BaustellenPostfach (addTankbeleg, appel src/modules/dateien/components/BaustellenPostfach.jsx:498 → 1710/1717)",
     "knopf_de": "Tankbeleg hochladen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.tankbelegDirektLoeschen (src/modules/dateien/components/BaustellenPostfach.jsx:1493)",
+    "kraftstoff.tankbelegDirektLoeschen (src/modules/dateien/components/BaustellenPostfach.jsx:1501)",
     "kraftstoff.doppelbelegFreigeben — refus doublon au Leitstand (src/modules/kraftstoff/repository.js:3774)"
    ],
    "profil": "lnb",
-   "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; libération sur place : darfDoppelbelegFreigeben (src/modules/dateien/components/BaustellenPostfach.jsx:1714)",
+   "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; libération sur place : darfDoppelbelegFreigeben (src/modules/dateien/components/BaustellenPostfach.jsx:1722)",
    "peutAussi": [
     "master",
     "chefin",
@@ -2842,8 +2842,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:1493",
-    "komponente": "BaustellenPostfach (confirmation « Ja, Beleg löschen », appel src/modules/dateien/components/BaustellenPostfach.jsx:1213)",
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:1501",
+    "komponente": "BaustellenPostfach (confirmation « Ja, Beleg löschen », appel src/modules/dateien/components/BaustellenPostfach.jsx:1221)",
     "knopf_de": "Tankbeleg entfernen"
    },
    "ausloeser": "klick",
@@ -4685,7 +4685,7 @@
     "src/modules/material/components/MaterialMaBereich.jsx:377",
     "src/modules/material/components/MaterialMaBereich.jsx:413"
    ],
-   "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:342-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:352-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:391-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:421 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382).",
+   "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:342-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:352-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:391-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:422 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2925 (corps src/modules/material/repository.js:1256)",
    "quelle": "materialRepository.uebergabeBestaetigen"

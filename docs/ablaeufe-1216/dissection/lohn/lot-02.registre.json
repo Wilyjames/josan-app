@@ -431,7 +431,7 @@
     [
      1,
      121,
-     "Schirm Buero-Personal: Importe, Formfelder, Liste aus state:buerokonfig und state:dispoprofiles (nur fuer siehtBueroPersonal), Rechte kRecht/pnr/mail/umstellen aus bueroPersonal.js, Konditionen-Sperre solange nicht gelesen (konditionenSperre), oeffnen fuellt das Formular inkl. Stundenlohn-Anzeige, ficheFelder nur geaenderte Felder. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Schirm Buero-Personal: Importe, Formfelder, Liste aus state:buerokonfig und state:dispoprofiles (nur fuer siehtBueroPersonal), Rechte kRecht/pnr/mail/umstellen aus bueroPersonal.js, Konditionen-Sperre solange nicht gelesen (konditionenSperre), oeffnen fuellt das Formular inkl. Stundenlohn-Anzeige, ficheFelder nur geaenderte Felder. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      122,
@@ -441,7 +441,7 @@
     [
      186,
      306,
-     "Rendering: Hinweise zu fehlenden Rechten und Lesefehlern, Umstellen Baustelle -> Buero (EinsatzbereichFeld), Tabelle des Personals (Konditionen, Soll, Urlaub/J., Arbeitstage), Formular mit Fiche-Feldern, Arbeitstage, nicht-abrechnen-Schalter, Konditionen (Modus, Fixgehalt/Stundenlohn, Soll), Knoepfe Speichern/Austreten/Loeschen mit Pflichtgrund. Nur menschliche Eingabe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Rendering: Hinweise zu fehlenden Rechten und Lesefehlern, Umstellen Baustelle -> Buero (EinsatzbereichFeld), Tabelle des Personals (Konditionen, Soll, Urlaub/J., Arbeitstage), Formular mit Fiche-Feldern, Arbeitstage, nicht-abrechnen-Schalter, Konditionen (Modus, Fixgehalt/Stundenlohn, Soll), Knoepfe Speichern/Austreten/Loeschen mit Pflichtgrund. Nur menschliche Eingabe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -451,7 +451,7 @@
     [
      1,
      150,
-     "Buero-Tab: Importe (buero.js, Plausi, Ausgleich, DATEV-Pruefungen, Abschluss-Vermerk, Verlauf), Zustand (Monat geteilt unter lohn:monat_geteilt, Formulare Erfassung/Kondition/Korrektur/Aufheben/Oeffnen), Rechte darfBuchen = darfSchreiben buero, darfSchliessen = darfBuchen und rechteDienst abschluss, darfExportieren = darfLohn lohn_export; Kommentarblock zu Satz-Lesbarkeit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Buero-Tab: Importe (buero.js, Plausi, Ausgleich, DATEV-Pruefungen, Abschluss-Vermerk, Verlauf), Zustand (Monat geteilt unter lohn:monat_geteilt, Formulare Erfassung/Kondition/Korrektur/Aufheben/Oeffnen), Rechte darfBuchen = darfSchreiben buero, darfSchliessen = darfBuchen und rechteDienst abschluss, darfExportieren = darfLohn lohn_export; Kommentarblock zu Satz-Lesbarkeit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -486,7 +486,7 @@
     [
      912,
      1045,
-     "Monat pruefen und schliessen: 'Alle Eintraege validieren' ruft monatPruefen(monat, wer) OHNE Rolle (Rechtspruefung nur ueber torWache); 'Monat schliessen' gesperrt bei offenen Eintraegen, frage() mit Wort SCHLIESSEN, monatSchliessen mit Rolle. Ventilationstabelle Baustelle/Buero mit Photo-Kaskade, AZK-Chip, Fixgehalt-Abzug, Stundenkonto-Anzeige, Buero-Soll. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Monat pruefen und schliessen: 'Alle Eintraege validieren' ruft monatPruefen(monat, wer) OHNE Rolle (Rechtspruefung nur ueber torWache); 'Monat schliessen' gesperrt bei offenen Eintraegen, frage() mit Wort SCHLIESSEN, monatSchliessen mit Rolle. Ventilationstabelle Baustelle/Buero mit Photo-Kaskade, AZK-Chip, Fixgehalt-Abzug, Stundenkonto-Anzeige, Buero-Soll. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

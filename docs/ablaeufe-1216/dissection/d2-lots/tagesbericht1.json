@@ -31,21 +31,21 @@
    "tranches": [
     [
      1,
-     299,
-     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     300,
      300,
      "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     303,
+     301,
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     302,
+     304,
      "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     304,
+     305,
      327,
      "Fin de meine() : sous netz:profil_empfang_1206, ajoute imProfilErledigt des 7 derniers jours (berlinTagPlus(heute,-7)) relus par ketten.holen, sans nom ; export istFehler. Lecture seule dans cette tranche."
     ]
@@ -262,7 +262,7 @@
     [
      1,
      47,
-     "En-tête « Lage » premium (zwilling:digzw_premium_1213) des onglets Team : UebersichtLage lit useVertretungsplan, useFristenWoche et projette par vertretungQuelle.js (planProjizieren, ungedecktJeFunktion — fichier non ouvert, interdit) ; StammLage. « nicht gemessen » au lieu de 0. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "En-tête « Lage » premium (zwilling:digzw_premium_1213) des onglets Team : UebersichtLage lit useVertretungsplan, useFristenWoche et projette par vertretungQuelle.js (planProjizieren, ungedecktJeFunktion — fichier non ouvert, interdit) ; StammLage. « nicht gemessen » au lieu de 0. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -637,7 +637,7 @@
     [
      1,
      258,
-     "Matrice personne × mois du cockpit (tage : Erfasst/Soll/Offen/Quote ; stunden : Gesamt/Ø/Einsatztage) + variante design3c (tableau unique, liste au téléphone, Offen ≥ 5 en warn, aucune couleur de performance par personne). Composant pur alimenté par teamKennzahlen : clic = onMonatOeffnen, aucune écriture ni signal. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Matrice personne × mois du cockpit (tage : Erfasst/Soll/Offen/Quote ; stunden : Gesamt/Ø/Einsatztage) + variante design3c (tableau unique, liste au téléphone, Offen ≥ 5 en warn, aucune couleur de performance par personne). Composant pur alimenté par teamKennzahlen : clic = onMonatOeffnen, aucune écriture ni signal. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

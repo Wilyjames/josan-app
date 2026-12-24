@@ -82,7 +82,7 @@
     [
      1,
      223,
-     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -557,7 +557,7 @@
     [
      1,
      22,
-     "Neuf, lu en entier le 24.12 : une table de mots et une fonction pure : « plan:fahrzeug_bedarf » se lit « Fahrzeug benötigt », un jour ISO se lit TT.MM.JJJJ, à l'affichage seulement ; aucune lecture, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 24.12 : une table de mots et une fonction pure : « plan:fahrzeug_bedarf » se lit « Fahrzeug benötigt », un jour ISO se lit TT.MM.JJJJ, à l'affichage seulement ; aucune lecture, aucune écriture."
     ]
    ]
   },

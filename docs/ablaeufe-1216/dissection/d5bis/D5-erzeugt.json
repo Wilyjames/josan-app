@@ -425,7 +425,7 @@
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:346",
     "src/modules/zwillingRegler/etape7/stand.js:79",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:47",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:53",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
     "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:240",
     "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:252",
@@ -487,8 +487,8 @@
     "src/modules/zwillingRegler/etape7/stand.js:90",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:35",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:59",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:57",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:65",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:84",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:93"
    ]
@@ -540,9 +540,9 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/stand.js:94",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:63",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:65",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:66",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:69",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:71",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:72",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105"
    ]
   },
@@ -605,11 +605,11 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:35",
-    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:48",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:58",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:64"
+    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:40",
+    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:53",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:48",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:70"
    ]
   },
   {
@@ -681,7 +681,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:51",
-    "src/modules/zwillingRegler/leitstand/laden.js:320"
+    "src/modules/zwillingRegler/leitstand/laden.js:306"
    ]
   },
   {
@@ -715,7 +715,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:61",
-    "src/modules/zwillingRegler/leitstand/laden.js:349"
+    "src/modules/zwillingRegler/leitstand/laden.js:335"
    ]
   },
   {
@@ -1856,7 +1856,7 @@
    "wo": [
     "src/modules/planspiel1215/host/einstellen/steuerung.js:208",
     "src/modules/planspiel1215/host/einstellen/steuerung.js:223",
-    "src/modules/planspiel1215/host/gestenBruecke.js:79"
+    "src/modules/planspiel1215/host/gestenBruecke.js:80"
    ]
   },
   {

@@ -5991,7 +5991,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Übernehmen » — GfCockpit › Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:482, monté src/modules/koordination/components/GfCockpit.jsx:1235)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:587",
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:590",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5999,12 +5999,12 @@
      "geste": "koordination.entscheidungUebernehmen",
      "profil": "chefin",
      "ecran": "Entscheidungen",
-     "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:587"
+     "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:590"
     }
    ],
    "endSignal": {
     "was": "verlauf entscheidung_uebernommen (logEreignis à l'écran)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:606",
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:609",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -6333,7 +6333,7 @@
    "titel_de": "Mitarbeiter antwortet auf seine Fahrgemeinschaft",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ich komme » — Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:871",
+    "was": "clic · « Ich komme » — Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:872",
     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:442",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -6876,7 +6876,7 @@
    "titel_de": "Schicht absagen (Kann nicht)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:534",
+    "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:554",
     "beleg": "src/modules/maDesign2/plan/planGesten.js:62",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -6910,8 +6910,8 @@
    "titel_de": "Wochenplan beantworten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Noch unsicher » — Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:383",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:478",
+    "was": "clic · « Noch unsicher » — Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:391",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:496",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6919,18 +6919,18 @@
      "geste": "maDesign2.schichtUnsicher",
      "profil": "mitarbeiter",
      "ecran": "Plan",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:478"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:496"
     },
     {
      "geste": "maDesign2.schichtBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Plan",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:479"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:497"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:conf2 (useBestaetigung.antworten) (aucun signal hors écran)",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:479",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:497",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -6950,8 +6950,8 @@
    "titel_de": "Zeiten nachmelden oder reklamieren",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Tag nachmelden » — Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:385",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:388",
+    "was": "clic · « Tag nachmelden » — Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:396",
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:399",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6959,12 +6959,12 @@
      "geste": "maDesign2.tagNachmelden",
      "profil": "mitarbeiter",
      "ecran": "Stunden",
-     "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:388"
+     "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:399"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:antraege (submit NACHMELDUNG) (aucun signal hors écran)",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:388",
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:399",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -7026,7 +7026,7 @@
    "titel_de": "Fahrgemeinschaft beantworten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:501",
+    "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:520",
     "beleg": "src/modules/maDesign2/plan/planGesten.js:167",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7062,8 +7062,8 @@
    "titel_de": "Schichttag durchführen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:756",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:760",
+    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:777",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:781",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7071,7 +7071,7 @@
      "geste": "maDesign2.psaBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Plan · PSA & Sicherheit",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:760"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:781"
     },
     {
      "geste": "maHeute.ichBinVorOrt",
@@ -7089,13 +7089,13 @@
      "geste": "maDesign2.istZeitErfassen",
      "profil": "mitarbeiter",
      "ecran": "Plan · Nach der Schicht",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:729"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:750"
     },
     {
      "geste": "maDesign2.lnHochladen",
      "profil": "mitarbeiter",
      "ecran": "Plan · LN hochladen",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:862"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:883"
     }
    ],
    "endSignal": {
@@ -7706,7 +7706,7 @@
    ],
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1444"
+    "beleg": "src/modules/dokumentation/repository.js:1448"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7741,7 +7741,7 @@
    ],
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1280"
+    "beleg": "src/modules/dokumentation/repository.js:1284"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7774,7 +7774,7 @@
    ],
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:982"
+    "beleg": "src/modules/dokumentation/repository.js:986"
    },
    "weiter": [],
    "suite_hors": [],
@@ -8362,7 +8362,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "beleg": "src/modules/ln/rechnungKreis1213.js:96"
+    "beleg": "src/modules/ln/rechnungKreis1213.js:106"
    },
    "schritte": [
     {
@@ -11279,7 +11279,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Mitarbeiter ouvre « Schicht-Tausch beantragen »",
-    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:467"
+    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:468"
    },
    "schritte": [
     {
@@ -11413,7 +11413,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "formulaire Vorschuss du Mitarbeiter",
-    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:519"
+    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:520"
    },
    "schritte": [
     {
@@ -11970,7 +11970,7 @@
     "bewerten n'émet aucune cloche : l'Einsatzleitung n'apprend pas qu'un écart « wesentlich » attend sa Sofortmaßnahme — brancher une cloche nk-bewertet à NK_MELDEN_AN."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1639 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
+    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1640 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
     "kette": "rien ne démarre l'Einsatzleitung en niveau : seule la cloche nk-massnahme (nichtkonformitaeten.js:732) arrive quand une mesure est posée"
    },
    "paie": false,
@@ -12084,7 +12084,7 @@
     }
    ],
    "endSignal": {
-    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1667)",
+    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1668)",
     "beleg": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "weiter": [],
@@ -12467,7 +12467,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Délégation d'un fait depuis Entscheidungsfeld (koordination)",
-    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:619"
+    "beleg": "src/modules/koordination/components/Entscheidungsfeld.jsx:622"
    },
    "schritte": [
     {
@@ -12792,7 +12792,7 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:78 (réponse envoyée)",
+    "was": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (réponse envoyée)",
     "beleg": "src/modules/maHeute/checkin.js:25"
    },
    "weiter": [],
@@ -13112,13 +13112,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "photo de chantier prise",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:517"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:525"
    },
    "schritte": [
     {
      "geste": "dateien.fotoHinzufuegen",
      "profil": "einsatzleiter",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     },
     {
@@ -13209,25 +13209,25 @@
    "ereignis": {
     "art": "eingabe",
     "was": "pièce LN reçue (papier, Datencenter) pour un Kasten du plan",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:340"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:348"
    },
    "schritte": [
     {
      "geste": "dateien.lnHochladen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     },
     {
      "geste": "dateien.rechnungZuordnen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     }
    ],
    "endSignal": {
-    "was": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:435)",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:435"
+    "was": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:443)",
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:443"
    },
    "weiter": [],
    "suite_hors": [
@@ -13239,7 +13239,7 @@
     "Rechnung zuordnen n'est pas proposée quand le LN est complet : brancher sur postfachLn.komplett"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)\",\"src/modules/dateien/components/BaustellenPostfach.jsx:372 schalter ln.box_manuell_nur_ln\",\"src/modules/dateien/components/BaustellenPos…",
+    "regler": "{\"wo\":[\"src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)\",\"src/modules/dateien/components/BaustellenPostfach.jsx:380 schalter ln.box_manuell_nur_ln\",\"src/modules/dateien/components/BaustellenPos…",
     "kette": "rien ne le démarre : chaque pas attend un clic, aucun niveau lu"
    },
    "paie": false,
@@ -13254,7 +13254,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "erreur de dépôt constatée dans le dossier",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1394"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1402"
    },
    "schritte": [
     {
@@ -13272,7 +13272,7 @@
    ],
    "endSignal": {
     "was": "écriture du dernier geste : dateien.rechnungZuordnungEntfernen (aucun signal de fin relevé par D4)",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1147",
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1155",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -13283,7 +13283,7 @@
     "Le retrait de Rechnung n'a pas de corbeille : brancher une sauvegarde de la Zuordnung avant aufheben"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1147 ln:rechnung_aufheben_nr_1206\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1155 ln:rechnung_aufheben_nr_1206\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -13339,13 +13339,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "ticket de carburant déposé",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:449"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:457"
    },
    "schritte": [
     {
      "geste": "dateien.tankbelegHochladen",
      "profil": "kraftstoff",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kas…",
      "beleg": null
     },
     {
@@ -13356,8 +13356,8 @@
     }
    ],
    "endSignal": {
-    "was": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:495)",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:495"
+    "was": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:503)",
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:503"
    },
    "weiter": [],
    "suite_hors": [
@@ -13367,7 +13367,7 @@
     "Le domaine geld a un lecteur (geldAutopilot1214) mais le Postfach ne le consulte pas"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1714 darfDoppelbelegFreigeben\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1722 darfDoppelbelegFreigeben\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -14168,7 +14168,7 @@
      "geste": "maDesign2.problemMelden",
      "profil": "mitarbeiter",
      "ecran": "Plan · Problem melden",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:827"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:848"
     }
    ],
    "endSignal": {
@@ -14201,8 +14201,8 @@
     },
     {
      "art": "eingabe",
-     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:809",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:827",
+     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:830",
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:848",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.maDesign2.problemNotfall"
     }
@@ -14868,7 +14868,7 @@
     "Aucun lien Vertretung → droit temporaire"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/rechte/RechteMatrix.jsx:146 (rechte.je_konto)\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/rechte/RechteMatrix.jsx:147 (rechte.je_konto)\"],\"granularite\":\"aucun\"}",
     "kette": "rien"
    },
    "paie": false,
@@ -15921,7 +15921,7 @@
    "ereignis": {
     "art": "signal",
     "was": "un Beitrag de la lacune (doublon, coût au-dessus de la médiane, facture manquante) sur une Baustelle déficitaire",
-    "beleg": "src/modules/statistik/components/Wirtschaft.jsx:203"
+    "beleg": "src/modules/statistik/components/Wirtschaft.jsx:208"
    },
    "schritte": [
     {
@@ -18586,7 +18586,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le MA a travaillé un jour absent du plan",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:388"
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:399"
    },
    "schritte": [
     {
@@ -18625,7 +18625,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le MA conteste une ligne de ses heures",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:389"
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:400"
    },
    "schritte": [
     {
@@ -20889,20 +20889,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:376"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwocheSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:311"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:297"
     },
     {
      "geste": "leitstand.prognoseSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:339"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:325"
     },
     {
      "geste": "leitstand.gesamtSollAusLernen",
@@ -23329,25 +23329,25 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Leitung wählt unter den Szenarien A–D der Fahrgemeinschaft „Szenario X …“.",
-    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:63"
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68"
    },
    "schritte": [
     {
      "geste": "q6.fgFragen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
-     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:42"
+     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:71",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:48"
     },
     {
      "geste": "fahrgemeinschaft.vorschlaegeSpeichern",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68",
-     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64"
+     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:73",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70"
     }
    ],
    "endSignal": {
     "was": "Meldung „Szenario X übernommen: n Vorschläge“",
-    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:50"
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:55"
    },
    "weiter": [],
    "suite_hors": [],
@@ -26108,7 +26108,7 @@
     {
      "art": "eingabe",
      "was": "le Mitarbeiter ouvre « Vorschuss beantragen »",
-     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:513",
+     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:514",
      "von": "D4.antraege.vorschuss"
     }
    ],
@@ -28144,7 +28144,7 @@
    "titel_de": "Tankbeleg im Baustellen-Postfach (LN-Management)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Tankbeleg hochladen » — src/modules/dateien/components/BaustellenPostfach.jsx:660",
+    "was": "klick · « Tankbeleg hochladen » — src/modules/dateien/components/BaustellenPostfach.jsx:668",
     "beleg": "src/modules/kraftstoff/repository.js:2927",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

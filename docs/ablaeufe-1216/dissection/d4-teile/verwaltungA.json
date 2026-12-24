@@ -352,7 +352,7 @@
     [
      1,
      39,
-     "Remise PSA à un MA sous psa:ausgabe_signatur_1130 ; droit d'écriture psaAusgabeSchreibrecht (psa.write) ; buchenRuf = verwaltungRepository.psaArtikelAusgabeBuchen l.30 (sortie de stock) sous psa:ausgabe_storno_bestand_1201 ; lecture des remises psa_ausgaben au montage. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Remise PSA à un MA sous psa:ausgabe_signatur_1130 ; droit d'écriture psaAusgabeSchreibrecht (psa.write) ; buchenRuf = verwaltungRepository.psaArtikelAusgabeBuchen l.30 (sortie de stock) sous psa:ausgabe_storno_bestand_1201 ; lecture des remises psa_ausgaben au montage. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      40,
@@ -362,7 +362,7 @@
     [
      82,
      137,
-     "Rendu : liste des 50 dernières remises (Unterschrift fehlt / unterschrieben / storniert + motif), formulaire MA/Artikel/Menge/Datum, boutons ＋ Ausgabe l.89 et Speichern l.118 (seulement avec psa.write). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Rendu : liste des 50 dernières remises (Unterschrift fehlt / unterschrieben / storniert + motif), formulaire MA/Artikel/Menge/Datum, boutons ＋ Ausgabe l.89 et Speichern l.118 (seulement avec psa.write). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      138,
@@ -397,12 +397,12 @@
    ]
   },
   "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx": {
-   "lignes": 50,
+   "lignes": 49,
    "tranches": [
     [
      1,
-     50,
-     "Sentinelle montée dans la coquille Dispo (App.jsx:5568) sous LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER : à partir du 01.04, si la marque uebertragVerfallGebucht[jahr] manque et n'a pas été vue/retirée, appelle vw.uebertragVerfallBuchen l.43 une fois par année et par session (porte still sans droit) ; aucun écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     49,
+     "Sentinelle montée dans la coquille Dispo (App.jsx:5568) sous LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER : à partir du 01.04, si la marque uebertragVerfallGebucht[jahr] manque et n'a pas été vue/retirée, appelle vw.uebertragVerfallBuchen l.43 une fois par année et par session (porte still sans droit) ; aucun écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -542,7 +542,7 @@
     [
      1,
      159,
-     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      160,
@@ -567,7 +567,7 @@
     [
      760,
      954,
-     "Formulaire de type (catégorie verrouillée si médical masqué, paliers warnungTage, Pflicht, fonctions conditionnées) ; Speichern l.838 ; registre avec bascule Pflicht l.894, ✎ et 🗑 l.898-900 ; corbeille : Wiederherstellen l.936, Endgültig löschen l.945 (RueckwegKnopf). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Formulaire de type (catégorie verrouillée si médical masqué, paliers warnungTage, Pflicht, fonctions conditionnées) ; Speichern l.838 ; registre avec bascule Pflicht l.894, ✎ et 🗑 l.898-900 ; corbeille : Wiederherstellen l.936, Endgültig löschen l.945 (RueckwegKnopf). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      955,
@@ -617,7 +617,7 @@
     [
      1736,
      1792,
-     "UrlaubTab : gardes urlaubVorlageSetzen et urlaubkonto/urlaubSpeichern l.1742 ; lit state:antraege, state:buero, app:stammdaten (faits) ; belegtParMa ; vorlageWaehlen : saveFile l.1787 puis vw.urlaubVorlageSetzen l.1788. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "UrlaubTab : gardes urlaubVorlageSetzen et urlaubkonto/urlaubSpeichern l.1742 ; lit state:antraege, state:buero, app:stammdaten (faits) ; belegtParMa ; vorlageWaehlen : saveFile l.1787 puis vw.urlaubVorlageSetzen l.1788. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1793,
@@ -632,12 +632,12 @@
     [
      1907,
      2035,
-     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2036,
      2133,
-     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2134,
@@ -652,12 +652,12 @@
     [
      2230,
      2372,
-     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2373,
      2469,
-     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2470,
@@ -667,7 +667,7 @@
     [
      2559,
      2687,
-     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2688,
@@ -692,32 +692,32 @@
     [
      2997,
      3113,
-     "VerwaltungBereich (hôte) : rolle depuis l'acteur, darfRueckweg = sonder.verwaltung_rueckweg l.3045 ; personne ouverte (adresse) ; effet d'échéance l.3066-3070 → ablaufPasseSpielen(dokumentAblaufMelden) l.3068 ; squelette ; routage des onglets (médical seulement si liestGesundheit l.3104), PersonalSuche, PersonalZwilling. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "VerwaltungBereich (hôte) : rolle depuis l'acteur, darfRueckweg = sonder.verwaltung_rueckweg l.3045 ; personne ouverte (adresse) ; effet d'échéance l.3066-3070 → ablaufPasseSpielen(dokumentAblaufMelden) l.3068 ; squelette ; routage des onglets (médical seulement si liestGesundheit l.3104), PersonalSuche, PersonalZwilling. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/verwaltung/hooks.js": {
-   "lignes": 172,
+   "lignes": 165,
    "tranches": [
     [
      1,
-     39,
-     "useVerwaltung : requête ['verwaltung','uebersicht'] (avec échéance sous personal:lese_reprise_1122), lesefehlerMelden(q.isError) ; seconde requête urlaubFreigaben avec état de lecture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     34,
+     "useVerwaltung : requête ['verwaltung','uebersicht'] (avec échéance sous personal:lese_reprise_1122), lesefehlerMelden(q.isError) ; seconde requête urlaubFreigaben avec état de lecture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     40,
-     80,
-     "Objet vw : laedt/lesefehler/fehler, toutes les listes et corbeilles, urlaubFreigaben et stand, marques uebertragVerfallGebucht, urlaubVorlage ; aktion() rafraîchit le cache après chaque appel, même refusé. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     35,
+     75,
+     "Objet vw : laedt/lesefehler/fehler, toutes les listes et corbeilles, urlaubFreigaben et stand, marques uebertragVerfallGebucht, urlaubVorlage ; aktion() rafraîchit le cache après chaque appel, même refusé."
     ],
     [
-     81,
-     126,
+     76,
+     121,
      "Passe-plats d'écriture vers verwaltungRepository : dokumentTyp* (l.76-79, 93), dokument* (94-111), urlaubVorlage* (112-115), uebertragVerfall* (116-117), standardTypen/Dubletten (118-119), medizinischOeffnen (120), personalakteTrennen (121)."
     ],
     [
-     127,
-     172,
-     "dokumentAblaufMelden (126), schulung* (127-129), urlaubSpeichern (132), urlaubJahrUebernehmen (140), kosten* (141-143), funktionenSetzen (144), psa* (145-152) ; état de relecture reposé hors memo (l.161-164). Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     122,
+     165,
+     "dokumentAblaufMelden (126), schulung* (127-129), urlaubSpeichern (132), urlaubJahrUebernehmen (140), kosten* (141-143), funktionenSetzen (144), psa* (145-152) ; état de relecture reposé hors memo (l.161-164). Aucune écriture propre."
     ]
    ]
   },
@@ -1182,7 +1182,7 @@
    "titre_de": "Ablauf-Glocken der Dokumente melden (J-30/J-7)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
-    "src/modules/verwaltung/hooks.js:131",
+    "src/modules/verwaltung/hooks.js:126",
     "src/legacy/App.jsx:1428",
     "src/modules/verwaltung/ablaufBestand.js:139"
    ],
@@ -1220,7 +1220,7 @@
    "titre_de": "Dokument beim Mitarbeiter anfordern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
-    "src/modules/verwaltung/hooks.js:116",
+    "src/modules/verwaltung/hooks.js:111",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:388",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1403"
@@ -1326,7 +1326,7 @@
    "titre_de": "Standard-Dokumenttypen sicherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
-    "src/modules/verwaltung/hooks.js:123"
+    "src/modules/verwaltung/hooks.js:118"
    ],
    "ecrit": [
     {
@@ -1354,7 +1354,7 @@
    "titre_de": "Doppelte Dokumenttypen zusammenführen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
-    "src/modules/verwaltung/hooks.js:124"
+    "src/modules/verwaltung/hooks.js:119"
    ],
    "ecrit": [
     {
@@ -1380,7 +1380,7 @@
    "titre_de": "Sensible Daten in die Personalakte trennen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
-    "src/modules/verwaltung/hooks.js:126"
+    "src/modules/verwaltung/hooks.js:121"
    ],
    "ecrit": [
     {
@@ -1406,7 +1406,7 @@
    "titre_de": "Dokumenttyp anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
-    "src/modules/verwaltung/hooks.js:81",
+    "src/modules/verwaltung/hooks.js:76",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:838"
    ],
    "ecrit": [
@@ -1436,7 +1436,7 @@
    "titre_de": "Dokumenttyp als Pflicht setzen / aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
-    "src/modules/verwaltung/hooks.js:98",
+    "src/modules/verwaltung/hooks.js:93",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:894"
    ],
    "ecrit": [
@@ -1470,7 +1470,7 @@
    "titre_de": "Dokumenttyp in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:740",
-    "src/modules/verwaltung/hooks.js:82",
+    "src/modules/verwaltung/hooks.js:77",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:900"
    ],
    "ecrit": [
@@ -1500,7 +1500,7 @@
    "titre_de": "Dokumenttyp wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:936",
-    "src/modules/verwaltung/hooks.js:83"
+    "src/modules/verwaltung/hooks.js:78"
    ],
    "ecrit": [
     {
@@ -1526,7 +1526,7 @@
    "titre_de": "Dokumenttyp endgültig löschen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:945",
-    "src/modules/verwaltung/hooks.js:84"
+    "src/modules/verwaltung/hooks.js:79"
    ],
    "ecrit": [
     {
@@ -1552,7 +1552,7 @@
    "titre_de": "Funktionen im Unterlagenkasten (Freitext) speichern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
-    "src/modules/verwaltung/hooks.js:149",
+    "src/modules/verwaltung/hooks.js:144",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1237"
    ],
    "ecrit": [
@@ -1586,7 +1586,7 @@
    "titre_de": "Dokument im Unterlagenkasten erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1145",
-    "src/modules/verwaltung/hooks.js:99",
+    "src/modules/verwaltung/hooks.js:94",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1349"
    ],
    "ecrit": [
@@ -1622,7 +1622,7 @@
    "titre_de": "Dokument kontrollieren (geprüft / unklar / ungültig)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1212",
-    "src/modules/verwaltung/hooks.js:113",
+    "src/modules/verwaltung/hooks.js:108",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1397",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1398",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1399"
@@ -1658,7 +1658,7 @@
    "titre_de": "Dokument entfernen (archivieren)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1174",
-    "src/modules/verwaltung/hooks.js:105",
+    "src/modules/verwaltung/hooks.js:100",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1376"
    ],
    "ecrit": [
@@ -1688,7 +1688,7 @@
    "titre_de": "Archiviertes Dokument wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1442",
-    "src/modules/verwaltung/hooks.js:112"
+    "src/modules/verwaltung/hooks.js:107"
    ],
    "ecrit": [
     {
@@ -1714,7 +1714,7 @@
    "titre_de": "Dokument endgültig löschen (Art. 17 DSGVO)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1461",
-    "src/modules/verwaltung/hooks.js:107"
+    "src/modules/verwaltung/hooks.js:102"
    ],
    "ecrit": [
     {
@@ -1740,7 +1740,7 @@
    "titre_de": "Schulung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1522",
-    "src/modules/verwaltung/hooks.js:132",
+    "src/modules/verwaltung/hooks.js:127",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1635"
    ],
    "ecrit": [
@@ -1802,7 +1802,7 @@
    "titre_de": "Schulung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1553",
-    "src/modules/verwaltung/hooks.js:133",
+    "src/modules/verwaltung/hooks.js:128",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1685"
    ],
    "ecrit": [
@@ -1831,7 +1831,7 @@
    "titre_de": "Schulung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1721",
-    "src/modules/verwaltung/hooks.js:134"
+    "src/modules/verwaltung/hooks.js:129"
    ],
    "ecrit": [
     {
@@ -1858,7 +1858,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1787",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1788",
-    "src/modules/verwaltung/hooks.js:117",
+    "src/modules/verwaltung/hooks.js:112",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1934"
    ],
    "ecrit": [
@@ -1891,7 +1891,7 @@
    "titre_de": "Urlaubsantrag-Vorlage entfernen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1932",
-    "src/modules/verwaltung/hooks.js:120"
+    "src/modules/verwaltung/hooks.js:115"
    ],
    "ecrit": [
     {
@@ -1917,7 +1917,7 @@
    "titre_de": "Jahreswechsel eines Urlaubskontos buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
-    "src/modules/verwaltung/hooks.js:145",
+    "src/modules/verwaltung/hooks.js:140",
     "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2011"
    ],
@@ -1949,7 +1949,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1896",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1897",
-    "src/modules/verwaltung/hooks.js:137",
+    "src/modules/verwaltung/hooks.js:132",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2101"
    ],
    "ecrit": [
@@ -1977,8 +1977,8 @@
    "titre_de": "Verfall des Vorjahres-Übertrags buchen (01.04)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
-    "src/modules/verwaltung/hooks.js:121",
-    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44"
+    "src/modules/verwaltung/hooks.js:116",
+    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43"
    ],
    "ecrit": [
     {
@@ -2007,7 +2007,7 @@
    "titre_de": "Verfall des Übertrags aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2165",
-    "src/modules/verwaltung/hooks.js:122"
+    "src/modules/verwaltung/hooks.js:117"
    ],
    "ecrit": [
     {
@@ -2033,7 +2033,7 @@
    "titre_de": "Kostenposition erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2224",
-    "src/modules/verwaltung/hooks.js:146",
+    "src/modules/verwaltung/hooks.js:141",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2181",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2369"
    ],
@@ -2093,7 +2093,7 @@
    "titre_de": "Kostenposition in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2249",
-    "src/modules/verwaltung/hooks.js:147",
+    "src/modules/verwaltung/hooks.js:142",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2402"
    ],
    "ecrit": [
@@ -2122,7 +2122,7 @@
    "titre_de": "Kostenposition wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2454",
-    "src/modules/verwaltung/hooks.js:148"
+    "src/modules/verwaltung/hooks.js:143"
    ],
    "ecrit": [
     {
@@ -2182,7 +2182,7 @@
    "titre_de": "Medizinisches Dokument öffnen (protokolliert)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2499",
-    "src/modules/verwaltung/hooks.js:125",
+    "src/modules/verwaltung/hooks.js:120",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2631"
    ],
    "ecrit": [
@@ -2244,7 +2244,7 @@
    "titre_de": "PSA-Artikel anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2713",
-    "src/modules/verwaltung/hooks.js:150",
+    "src/modules/verwaltung/hooks.js:145",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2811"
    ],
    "ecrit": [
@@ -2274,7 +2274,7 @@
    "titre_de": "PSA-Artikel in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2731",
-    "src/modules/verwaltung/hooks.js:151",
+    "src/modules/verwaltung/hooks.js:146",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2833"
    ],
    "ecrit": [
@@ -2303,7 +2303,7 @@
    "titre_de": "PSA-Artikel wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2961",
-    "src/modules/verwaltung/hooks.js:152"
+    "src/modules/verwaltung/hooks.js:147"
    ],
    "ecrit": [
     {
@@ -2329,7 +2329,7 @@
    "titre_de": "PSA-Bestellung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2736",
-    "src/modules/verwaltung/hooks.js:153",
+    "src/modules/verwaltung/hooks.js:148",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2892"
    ],
    "ecrit": [
@@ -2359,7 +2359,7 @@
    "titre_de": "PSA-Bestellung als geliefert buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2743",
-    "src/modules/verwaltung/hooks.js:154",
+    "src/modules/verwaltung/hooks.js:149",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916"
    ],
    "ecrit": [
@@ -2388,7 +2388,7 @@
    "titre_de": "PSA-Lieferung zurücknehmen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2933",
-    "src/modules/verwaltung/hooks.js:157"
+    "src/modules/verwaltung/hooks.js:152"
    ],
    "ecrit": [
     {
@@ -2414,7 +2414,7 @@
    "titre_de": "PSA-Bestellung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2760",
-    "src/modules/verwaltung/hooks.js:155",
+    "src/modules/verwaltung/hooks.js:150",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2935"
    ],
    "ecrit": [
@@ -2443,7 +2443,7 @@
    "titre_de": "PSA-Bestellung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2985",
-    "src/modules/verwaltung/hooks.js:156"
+    "src/modules/verwaltung/hooks.js:151"
    ],
    "ecrit": [
     {
@@ -3587,7 +3587,7 @@
      "profil": "verwaltung",
      "ecran": "Coquille Dispo (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:30) / Urlaub (effet VB:1815)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 (sentinelle, clé LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:1830 (effet de l'écran Urlaub)",
+     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 (sentinelle, clé LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:1830 (effet de l'écran Urlaub)",
      "stufen": {
       "1": "bandeau « Verfall gebucht »",
       "2": "—",
@@ -3599,7 +3599,7 @@
       "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2145",
       "2": "Regler ohne Wirkung — nicht gelesen : le Verfall se booke sans proposition quel que soit le niveau",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
-      "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
+      "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
      },
      "frist": "01.04 (uebertragVerfaelltAm, src/modules/verwaltung/logic.js:1332)"

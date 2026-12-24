@@ -197,12 +197,12 @@
     [
      446,
      620,
-     "verschieben réordonne les catégories via dz.kategorienSetzen (préférence) ; rendu : DatencenterZwilling, en-tête (Kategorien ordnen, Papierkorb), onglets des regards, DomaenenPostfach derrière POSTFACH_SCHALTER, KPI Neu/In Bearbeitung/Bearbeitet/Archiviert, barres Mein Bereich/Ganzes Haus/Nur unerledigte, recherche, tri (sortSetzen), bouton « Text der Dateien lesen ». · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "verschieben réordonne les catégories via dz.kategorienSetzen (préférence) ; rendu : DatencenterZwilling, en-tête (Kategorien ordnen, Papierkorb), onglets des regards, DomaenenPostfach derrière POSTFACH_SCHALTER, KPI Neu/In Bearbeitung/Bearbeitet/Archiviert, barres Mein Bereich/Ganzes Haus/Nur unerledigte, recherche, tri (sortSetzen), bouton « Text der Dateien lesen ». · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      621,
      800,
-     "Filtres de catégorie, squelette, avis de lecture tombée, vides distincts ; tableau : select Stand (désactivé au Papierkorb ou sans droit) → standSetzen ; boutons Ansehen, Details, Dokument-Ansicht, puis si darfDateien : Wiederherstellen (Papierkorb) ou Prüfen, Bearbeiten, 🗑, « Wieder in Arbeit » (archiviert/geloescht), « Stand entfernen » (hatManuellenStand). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
+     "Filtres de catégorie, squelette, avis de lecture tombée, vides distincts ; tableau : select Stand (désactivé au Papierkorb ou sans droit) → standSetzen ; boutons Ansehen, Details, Dokument-Ansicht, puis si darfDateien : Wiederherstellen (Papierkorb) ou Prüfen, Bearbeiten, 🗑, « Wieder in Arbeit » (archiviert/geloescht), « Stand entfernen » (hatManuellenStand). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      801,

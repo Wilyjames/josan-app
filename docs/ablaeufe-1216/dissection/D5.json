@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94467
+  "lignes": 94452
  },
  "gestes": [
   {
@@ -466,7 +466,7 @@
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:346",
     "src/modules/zwillingRegler/etape7/stand.js:79",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:47",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:53",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
     "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:240",
     "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:252",
@@ -528,8 +528,8 @@
     "src/modules/zwillingRegler/etape7/stand.js:90",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:35",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:59",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:57",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:65",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:84",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:93"
    ]
@@ -581,9 +581,9 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/stand.js:94",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:63",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:65",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:66",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:69",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:71",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:72",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105"
    ]
   },
@@ -646,11 +646,11 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:35",
-    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:48",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:58",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:64"
+    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:40",
+    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:53",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:48",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:70"
    ]
   },
   {
@@ -722,7 +722,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:51",
-    "src/modules/zwillingRegler/leitstand/laden.js:320"
+    "src/modules/zwillingRegler/leitstand/laden.js:306"
    ]
   },
   {
@@ -756,7 +756,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:61",
-    "src/modules/zwillingRegler/leitstand/laden.js:349"
+    "src/modules/zwillingRegler/leitstand/laden.js:335"
    ]
   },
   {
@@ -1897,7 +1897,7 @@
    "wo": [
     "src/modules/planspiel1215/host/einstellen/steuerung.js:208",
     "src/modules/planspiel1215/host/einstellen/steuerung.js:223",
-    "src/modules/planspiel1215/host/gestenBruecke.js:79"
+    "src/modules/planspiel1215/host/gestenBruecke.js:80"
    ]
   },
   {
@@ -3946,7 +3946,7 @@
    "ausloeser": "lecture",
    "profil": "master",
    "profil_text": "master/chefin (netzLeitung)",
-   "recht": "src/modules/planspiel1215/host/quellen.js:85",
+   "recht": "src/modules/planspiel1215/host/quellen.js:86",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3984,7 +3984,7 @@
    "ausloeser": "lecture",
    "profil": "master",
    "profil_text": "master/chefin mit Serverrecht",
-   "recht": "src/modules/planspiel1215/host/gestenBruecke.js:71",
+   "recht": "src/modules/planspiel1215/host/gestenBruecke.js:72",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3992,7 +3992,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/gestenBruecke.js:79"
+    "src/modules/planspiel1215/host/gestenBruecke.js:80"
    ]
   },
   {
@@ -4382,7 +4382,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:376",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:362",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4400,7 +4400,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:377",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:363",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4743,7 +4743,7 @@
    "notiz": "D5bis, Lot 7",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:64"
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:70"
    ]
   },
   {
@@ -5037,7 +5037,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "LN-Management (darf vom Host)",
-   "recht": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18",
+   "recht": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:21",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5045,7 +5045,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18"
+    "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:21"
    ]
   },
   {
@@ -7671,7 +7671,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:376",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:362",
    "peutAussi": [
     "master"
    ],
@@ -7681,7 +7681,7 @@
    "notiz": "D5bis, D5.leitstand.wocheSichernUndLernen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:311"
+    "src/modules/zwillingRegler/leitstand/laden.js:297"
    ]
   },
   {
@@ -7691,7 +7691,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:377",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:363",
    "peutAussi": [
     "master"
    ],
@@ -7701,7 +7701,7 @@
    "notiz": "D5bis, D5.leitstand.wocheSichernUndLernen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:339"
+    "src/modules/zwillingRegler/leitstand/laden.js:325"
    ]
   },
   {
@@ -8916,7 +8916,7 @@
    "id": "q6.fgFragen",
    "titel": "Szenario speichern und Rückfrage holen",
    "schreibt": "RPC zwilling_szenario_speichern + zwilling_szenario_uebernehmen(false)",
-   "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
+   "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:71",
    "ausloeser": "lecture",
    "profil": "chefin",
    "recht": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
@@ -8927,7 +8927,7 @@
    "notiz": "D5bis, D5.zwillingRegler.fgSzenarioUebernehmen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:42"
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:48"
    ]
   },
   {
@@ -15136,10 +15136,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:376"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362"
    },
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:376-319",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:362-319",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -15157,12 +15157,12 @@
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
      "nr": 1,
      "titel_de": "Abgeschlossene Vorwoche einmal in die Wochenhistorie schreiben",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:311",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:297",
      "schreibt": "RPC zwilling_kette_woche_schreiben (Tabelle zwilling_kette_woche)",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:376",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:362",
      "stufen": {
       "1": "Schreibt die Vorwoche still beim Öffnen; keine Meldung",
       "2": "Regler ohne Wirkung: kein Vorschlag, es wird sofort geschrieben",
@@ -15171,16 +15171,16 @@
       "5": "Regler ohne Wirkung: kein Lernen in diesem Schritt"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/leitstand/laden.js:320",
+      "1": "src/modules/zwillingRegler/leitstand/laden.js:306",
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/leitstand/laden.js:320",
+      "4": "src/modules/zwillingRegler/leitstand/laden.js:306",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:376"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362"
      },
      "schutz": null
     },
@@ -15190,12 +15190,12 @@
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
      "nr": 2,
      "titel_de": "Prognose der Glieder 1–3 der nächsten Woche festhalten",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:339",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:325",
      "schreibt": "RPC zwilling_prognose_schreiben (zwilling_prognose_woche)",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:377",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:363",
      "stufen": {
       "1": "Schreibt still beim Öffnen",
       "2": "Regler ohne Wirkung: kein Vorschlag",
@@ -15204,16 +15204,16 @@
       "5": "Regler ohne Wirkung: Prognose wird nie mit dem gelernten Faktor korrigiert (prognoseKorrigiert ungenutzt)"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/leitstand/laden.js:349",
+      "1": "src/modules/zwillingRegler/leitstand/laden.js:335",
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/leitstand/laden.js:349",
+      "4": "src/modules/zwillingRegler/leitstand/laden.js:335",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:377"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:363"
      },
      "schutz": null
     },
@@ -20624,7 +20624,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-     "liest": "src/modules/zwillingRegler/leitstand/laden.js:376",
+     "liest": "src/modules/zwillingRegler/leitstand/laden.js:362",
      "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     }
    ],
@@ -21481,7 +21481,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Leitung wählt unter den Szenarien A–D der Fahrgemeinschaft „Szenario X …“.",
-    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:63"
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68"
    },
    "erkennung": {
     "heute": null,
@@ -21489,20 +21489,20 @@
    },
    "signal": {
     "name": "Szenario-Entwurf art fahrgemeinschaft mit Gruppensignatur",
-    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:47"
+    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:53"
    },
    "endSignal": {
     "name": "Meldung „Szenario X übernommen: n Vorschläge“",
-    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:50"
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:55"
    },
    "schritte": [
     {
      "geste": "q6.fgFragen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
+     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:71",
      "nr": 1,
      "titel_de": "Szenario speichern und Rückfrage holen",
-     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:48",
      "schreibt": "RPC zwilling_szenario_speichern + zwilling_szenario_uebernehmen(false)",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
@@ -21515,7 +21515,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
+      "2": "src/modules/zwillingRegler/q6/fgUebernehmen.js:57",
       "3": null,
       "4": null,
       "5": null
@@ -21523,17 +21523,17 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:23"
+      "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:29"
      },
      "schutz": null
     },
     {
      "geste": "fahrgemeinschaft.vorschlaegeSpeichern",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68",
+     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:73",
      "nr": 2,
      "titel_de": "Nach Ja: Analyse wiederholen, bei gleicher Signatur Vorschläge des Tages ersetzen",
-     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70",
      "schreibt": "fgVorschlagRepository.speichern (Fahrgemeinschaft-Vorschläge) + zwilling_szenario_angewendet",
      "auch": [],
      "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:699",
@@ -21547,14 +21547,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+      "3": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:58"
+      "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64"
      },
      "schutz": null
     }
@@ -23334,9 +23334,9 @@
    "ablauf": "D5.leitstand.wocheSichernUndLernen",
    "art": "frist_cron",
    "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:376",
+   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362",
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:376-319",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:362-319",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -24272,14 +24272,14 @@
    "ablauf": "D5.zwillingRegler.fgSzenarioUebernehmen",
    "art": "app_eingabe",
    "text_de": "Leitung wählt unter den Szenarien A–D der Fahrgemeinschaft „Szenario X …“.",
-   "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:63",
+   "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Kein Ereignis (z. B. Planänderung) stößt den Szenariovergleich an."
    },
    "signal": {
     "name": "Szenario-Entwurf art fahrgemeinschaft mit Gruppensignatur",
-    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:47"
+    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:53"
    }
   },
   {
@@ -24848,7 +24848,7 @@
    "id": "ROW.planspiel.stellschraubeOhneKnopf",
    "art": "nie_gelesen",
    "regler": "Stellschrauben der Vues ohne Geste ('Fuer diese Stellschraube gibt es noch keinen Knopf')",
-   "beleg": "src/modules/planspiel1215/host/vues/filter.js:72",
+   "beleg": "src/modules/planspiel1215/host/vues/filter.js:74",
    "anschluss_de": "Fehlende Gesten (z. B. schwelle) an vorhandene RPCs anbinden.",
    "lot": 3
   },
@@ -24856,7 +24856,7 @@
    "id": "ROW.planspiel.netzInStadt",
    "art": "gelesen_ohne_wirkung",
    "regler": "netz.steuerung.* in der Stadt-Bruecke (eingabeAus kennt netz nicht, ja antwortet 'Das wird in der App eingestellt')",
-   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:14",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:15",
    "anschluss_de": "netz in gestenBruecke.eingabeAus aufnehmen wie in einstellen/steuerung.js:88.",
    "lot": 3
   },
@@ -26811,7 +26811,7 @@
    "lot": 7
   },
   {
-   "beleg": "src/modules/zwillingRegler/stundenKette.js:22",
+   "beleg": "src/modules/zwillingRegler/stundenKette.js:24",
    "text_de": "Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js",
    "marke": "Lohn — D-LOHN",
    "lot": 8
