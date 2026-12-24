@@ -39,9 +39,6 @@ Nur CSS `order` ; `.content` und die genannten Bildschirm-Behälter, die `block`
 `order` nicht). Kein `overflow` : kein zweites Scrollen. DOM, Lesereihenfolge und Tastatur bleiben ; nichts wird
 entfernt oder versteckt.
 
-**Ausnahme (Chef, 24.12.: « tu me les remets »)** : Eine Karte mit einem Arbeitsknopf bleibt an ihrem Platz oben. Heute: Fuhrpark,
-„Vorschlag übernehmen“ (`ARBEIT_OBEN` in `src/lib/neuUnten1221.jsx`). Ohne den Knopf ist sie nur Information und steht unten.
-
 **Rückweg** : Clé absent ou ≠ « an » → keine Feuille ; HTML der Prod à l'octet.
 
 **Standardwerte** : aucune. Keine Pixelwerte, keine Auswahlliste.
