@@ -549,6 +549,11 @@ export const A6_APP = Object.freeze([
   Object.freeze(["    regelSchutz.schreiben({...sd,zuschlaege:{...Z,regeln}});};", "    setStammdaten({...sd,zuschlaege:{...Z,regeln}});};"]),
   Object.freeze(["    regelSchutz.schreiben(mitLnMarkeNachLoeschen({", "    setStammdaten(mitLnMarkeNachLoeschen({"]),
   Object.freeze(["<tbody key={regelSchutz.runde}>", "<tbody>"]),
+  // paie-textes (24.12) : le dépôt d'une Abrechnung propose le mois passé tant qu'il en manque (modules/lohn/abrechnungMonat.js)
+  Object.freeze([" import { abrechnungMonat } from \"../modules/lohn/abrechnungMonat.js\";", ""]),
+  Object.freeze(["useState(()=>abrechnungMonat(ft3Monat(ft3()),lohn,mas));", "useState(ft3Monat(ft3()));"]),
+  // paie-ecrans (24.12) : le bandeau des montants sait quel écran il précède (modules/lohn/components/LohnBetragHinweis.jsx)
+  Object.freeze(["<LohnBetragHinweis drole={drole} schirm=\"lohnauto\"/>", "<LohnBetragHinweis drole={drole}/>"]),
   Object.freeze(["  const send=async()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht", "  const send=()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht"]),
   Object.freeze(["if((await Promise.resolve(lauf).catch(()=>true))===false){setTxt(x=>x||t);return;}   // A6 23.12 : abgelehnt → der Text kommt zurück, keine Glocke, kein « gesendet »", ""]),
   Object.freeze(["if(!t)return toast(tt(\"Bitte zuerst die Nachricht schreiben.\"),\"warn\");", "if(!t)return;"]),
