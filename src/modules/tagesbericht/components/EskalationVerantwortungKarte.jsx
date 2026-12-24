@@ -9,13 +9,13 @@
 //   · « Eskalationskette » : la partie du lot G2 (EskalationKetteTeil.jsx, inchangée), juge du serveur par étape.
 //  Lecture (verlauf + liste) à l'OUVERTURE seulement — jamais au rendu du Cockpit ; « nicht gelesen » quand elle manque.
 // ============================================================
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { steuerungRepository } from "../netzVorschlaege.js";
 import { verantwortungRepository } from "../zwillingEskalationVerantwortung.js";
-import { lastZeilen, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js";
+import { lastZeilen, GRUND_MAX } from "../rejeuReglage.js";
 import { verantwortungAenderung, verantwortungPlanSchritte, verantwortungErgebnis, verantwortungText, verantwortungZeilen, verantwortungFehlerText,
   verantwortungVersionZeilen, verantwortungZeile, verantwortungWort, erlaubtVon, antwortLesbar, VERANTWORTUNG_TEXT as T } from "../eskalationVerantwortung.js";
 import EskalationKetteTeil from "./EskalationKetteTeil.jsx";
@@ -75,7 +75,7 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
   const roh = { ablaufId, funktionId: gewaehlt === STANDARD ? null : gewaehlt };
   const schluessel = JSON.stringify([ablaufId, roh.funktionId, zeile ? zeile.version : null]);
   const simAktuell = !!(sim && sim.schluessel === schluessel && sim.r && !sim.r.fehler);
-  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const grundOk = grundFrei(grund);
   const motorFehlt = !!(antwort && antwort.motor !== true);
 
   const anhalten = () => { const l = lauf.current; lauf.current = null; if (l) l.abbrechen(); setRechnet(null); };
@@ -128,7 +128,7 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
     setLaeuft(true); setMeldung(null);
     let res;
     try {
-      res = await repo.anwenden({ entwurf: { art: "eskalation_verantwortung", ablauf_id: a.ablaufId, funktion_id: a.funktionId }, grund: grund.trim(), stand: a.stand, ergebnis: r.ergebnis });
+      res = await repo.anwenden({ entwurf: { art: "eskalation_verantwortung", ablauf_id: a.ablaufId, funktion_id: a.funktionId }, grund: grundSatz(grund), stand: a.stand, ergebnis: r.ergebnis });
     } catch { res = { fehler: T.nicht_gespeichert, code: null }; }
     setLaeuft(false);
     if (istFehler(res)) { await fehler(res); return; }

@@ -160,12 +160,12 @@ describe("h-css-postfach · forme de la feuille de densité téléphone", () => 
     }
   });
 
-  it("⑨ la ligne de contact ne peut pas sortir : le nom s'élide, les actions ne rétrécissent pas", () => {
+  it("⑨ la ligne de contact ne peut pas sortir : le nom passe à la ligne, les actions ne rétrécissent pas", () => {
     const pille = regel(RS, "html[data-schirm-postfach] .team-pill");
     expect(wert(pille, "overflow")).toBe("hidden");
     expect(wert(pille, "min-width")).toBe("0");
     const name = regel(RS, "html[data-schirm-postfach] .team-pill .bp-name");
-    expect(wert(name, "text-overflow")).toBe("ellipsis");
+    expect(wert(name, "white-space")).toBe("normal"); expect(wert(name, "overflow-wrap")).toBe("break-word");   // 23.12 : un nom long s'écrit en entier (ordre du Chef), il ne s'élide plus
     expect(wert(name, "min-width")).toBe("0");
     const akt = regel(RS, "html[data-schirm-postfach] .team-pill .kontakt-akt");
     expect(wert(akt, "flex")).toMatch(/^0 0 auto/);

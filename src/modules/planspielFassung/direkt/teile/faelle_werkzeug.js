@@ -1,6 +1,7 @@
 // Script d'origine : ausfuhr/f/f0.js (avec kombi et wannSg de f2, kernR, startF et ohneO de f3 et f4). Les outils des Fälle (lire et calculer seulement), partagés par toutes les parties des Fälle.
 // Écarts voulus : la semaine vient de K.montag ; BAU vient du passage et non d'un fichier ; les faits du Zwilling viennent de la porte de
 // lecture `planspiel_fassung_fakten` (la table est fermée au navigateur, et `zwilling_fakten_lesen` écrit et ne rend que les siens).
+import { radarEinmal } from '../../../zwillingZustand/radarEinmal.js'
 import { wochenTag, de, iso } from '../faelle/regeln.js'
 import { kwVon } from '../kontext.js'
 import { zusammen } from '../klareSaetze.js'
@@ -77,7 +78,7 @@ export const teil = {
     const ZT = await import('../../../v2/kern/zeit.js'), { data, error } = await K.sb.rpc(['chefin', 'master'].includes(K.profil) ? 'planspiel_fassung_fakten' : 'planspiel_fassung_fakten_meine_1223')
     if (error) throw new Error('planspiel_fassung_fakten: ' + (error.message || error.code || 'nicht gelesen'))
     if (!data || !Array.isArray(data.fakten) || !data.meldungen) throw new Error('planspiel_fassung_fakten: nicht gelesen')
-    const FAKT = data.fakten.map((x) => ({ ...x, erste_am: iso(x.erste_am), letzte_am: iso(x.letzte_am), gemeldet_am: iso(x.gemeldet_am) })), FW = werkzeugBauen({ BAU: K.BAU, ST: K.ST, K1216: K.K1216, ABL: K.ABL, VERLAUF: K.VERLAUF, KO: K.KO, WO: K.WO, FUNKNAME: K.FUNKNAME, FAKT, MELDTYP: data.meldungen, SK: K.SK, EIN: K.EIN, ZT, montag: K.montag })
+    const FAKT = radarEinmal(data.fakten).map((x) => ({ ...x, erste_am: iso(x.erste_am), letzte_am: iso(x.letzte_am), gemeldet_am: iso(x.gemeldet_am) })), FW = werkzeugBauen({ BAU: K.BAU, ST: K.ST, K1216: K.K1216, ABL: K.ABL, VERLAUF: K.VERLAUF, KO: K.KO, WO: K.WO, FUNKNAME: K.FUNKNAME, FAKT, MELDTYP: data.meldungen, SK: K.SK, EIN: K.EIN, ZT, montag: K.montag })
     return { FW, FAKT, MELDTYP: data.meldungen, ORTP, WK: FW.WK }
   },
 }

@@ -229,7 +229,7 @@ export default function ZieleTeam({ heute: heuteProp, namen = {}, onLage = null 
   const heute = heuteProp || heuteIso();   // audit-schirm-rendu : sans prop, le jour de Berlin (jamais une chute)
   const [anker, setAnker] = useState(heute);
   const q = quartalVon(anker) || quartalVon(heute);
-  const { ziele: daten, laedt, fehler } = useZiele(q.von, q.bis);
+  const { ziele: daten, laedt, fehler } = useZiele(q.von, q.bis); const nichtGelesen = keinFalschesGruenAn() && !daten;   // 24.12.2026 : ohne Antwort (unterwegs oder gefallen) steht nie « keine Ziele »
   const { jauge } = useZieleJauge(q.von, q.bis);
   const { stamm, fehler: stammFehler } = useStamm(); const stammUnbekannt = keinFalschesGruenAn() && (!stamm || !!stammFehler);   // fix:kein_falsches_gruen_1219 : Stamm non lu → les Funktionen sont inconnues, pas « aucune »
   const { schreiben, messpunkt } = useZieleSchreiben();
@@ -267,10 +267,10 @@ export default function ZieleTeam({ heute: heuteProp, namen = {}, onLage = null 
         <section className="tb-zt-sektion" aria-labelledby="tbzt-funktion">
           <header className="tb-zt-skopf">
             <h3 className="tb-zt-stitel" id="tbzt-funktion">{tt("Funktionsziele")}</h3>
-            <p className="tb-zt-meta">{q.label} · {funktionsziele.length} {funktionsziele.length === 1 ? tt("Ziel") : tt("Ziele")}</p>
+            <p className="tb-zt-meta">{q.label} · {nichtGelesen ? "–" : funktionsziele.length} {funktionsziele.length === 1 ? tt("Ziel") : tt("Ziele")}</p>
           </header>
           <p className="tb-ziel-zweck">{tt(ZWECK_SATZ)}</p>
-          {!laedt && !funktionsziele.length ? <p className="tb-zt-leer">{tt("Für dieses Quartal sind keine Funktionsziele hinterlegt.")}</p> : null}
+          {!laedt && !nichtGelesen && !funktionsziele.length ? <p className="tb-zt-leer">{tt("Für dieses Quartal sind keine Funktionsziele hinterlegt.")}</p> : null}
           <div className="tb-ziel-karten tb-zt-karten">
             {funktionsziele.map((z) => (
               <ZielKarte key={z.id} variante="design" ziel={z} heute={heute} funktionName={fName(z.funktion_id)} jauge={jaugeVon(z.id)}>
@@ -292,7 +292,7 @@ export default function ZieleTeam({ heute: heuteProp, namen = {}, onLage = null 
             <h3 className="tb-zt-stitel" id="tbzt-entwicklung">{tt("Entwicklungsziele")}</h3>
             <p className="tb-zt-meta">{tt("Mit der Person vereinbart; den Stand führt sie selbst. Kein Ergebnis, keine Bewertung, kein Vergleich.")}</p>
           </header>
-          {!entwicklung.length ? <p className="tb-zt-leer">{tt("Keine Entwicklungsziele in diesem Zeitraum.")}</p> : (
+          {!entwicklung.length ? (nichtGelesen ? null : <p className="tb-zt-leer">{tt("Keine Entwicklungsziele in diesem Zeitraum.")}</p>) : (
             <ul className="tb-zt-liste">
               {entwicklung.map((z) => (
                 <li key={z.id} data-ziel={z.id} className="tb-zt-zeile">
@@ -324,7 +324,7 @@ export default function ZieleTeam({ heute: heuteProp, namen = {}, onLage = null 
 
       <section aria-label={tt("Zielkarten")}>
         <h3 className="tb-kopf-titel">{tt("Funktionsziele")}</h3>
-        {!laedt && !funktionsziele.length ? <p className="tb-hinweis">{tt("Für dieses Quartal sind keine Funktionsziele hinterlegt.")}</p> : null}
+        {!laedt && !nichtGelesen && !funktionsziele.length ? <p className="tb-hinweis">{tt("Für dieses Quartal sind keine Funktionsziele hinterlegt.")}</p> : null}
         <div className="tb-ziel-karten">
           {funktionsziele.map((z) => (
             <ZielKarte key={z.id} ziel={z} heute={heute} funktionName={fName(z.funktion_id)} jauge={jaugeVon(z.id)}>
@@ -337,7 +337,7 @@ export default function ZieleTeam({ heute: heuteProp, namen = {}, onLage = null 
       <section aria-label={tt("Entwicklungsziele")}>
         <h3 className="tb-kopf-titel">{tt("Entwicklungsziele")}</h3>
         <p className="tb-hinweis">{tt("Mit der Person vereinbart; den Stand führt sie selbst. Kein Ergebnis, keine Bewertung, kein Vergleich.")}</p>
-        {!entwicklung.length ? <p className="tb-hinweis">{tt("Keine Entwicklungsziele in diesem Zeitraum.")}</p> : (
+        {!entwicklung.length ? (nichtGelesen ? null : <p className="tb-hinweis">{tt("Keine Entwicklungsziele in diesem Zeitraum.")}</p>) : (
           <ul className="tb-ziel-auszug-liste">
             {entwicklung.map((z) => (
               <li key={z.id} data-ziel={z.id}>

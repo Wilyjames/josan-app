@@ -78,7 +78,7 @@ describe("③ les maillons", () => {
     const vorbei = maKette({ ...GUT, dokumente: { ablauf: [{ name: "Sehtest G25", bis: "2026-12-12", schichtTage: ["2026-12-14", "2026-12-15"], sperrt: true }], unterschreiben: 2, aushaenge: 1 } });
     expect(g(vorbei, "dokumente").wert).toBe("Sehtest G25 ist am 12.12.2026 abgelaufen — deine Schicht am Mo 14.12. fällt weg (und 1 weitere Schicht) · 2 zum Unterschreiben · 1 Aushang zu lesen");
     // 23.12. (ohne Sperre kein Blockieren) : la même pièce sans Sperre activée est un rappel
-    const nurErinnerung = maKette({ ...GUT, dokumente: { ablauf: [{ name: "Sehtest G25", bis: "2026-12-12", schichtTage: ["2026-12-14"] }], unterschreiben: 0, aushaenge: 0 } });
+    const nurErinnerung = maKette({ ...GUT, dokumente: { ablauf: [{ name: "Sehtest G25", bis: "2026-12-12", schichtTage: ["2026-12-14"], sperrt: false }], unterschreiben: 0, aushaenge: 0 } });
     expect(g(nurErinnerung, "dokumente")).toMatchObject({ wert: "Sehtest G25 ist am 12.12.2026 abgelaufen — deine Schicht bleibt geplant", stand: "warn" });
     const ohneSchicht = maKette({ ...GUT, dokumente: { ablauf: [{ name: "Erste Hilfe", bis: "2027-01-31", schichtTage: [] }], unterschreiben: 0, aushaenge: 2 } });
     expect(g(ohneSchicht, "dokumente")).toMatchObject({ wert: "Erste Hilfe läuft am 31.01.2027 ab · 2 Aushänge zu lesen", stand: "warn" });

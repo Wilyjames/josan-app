@@ -3,7 +3,7 @@
 //   ① AUS : le Steuerpult de P1 à l'octet (rendu) ; aucune feuille posée ;
 //   ② qui règle : la Geschäftsführung seule, et le serveur d'accord (darf) ; jamais la paie ;
 //   ③ le plan : 0 … plafond du code, jamais au-dessus de 4, jamais baisser un Bereich, Geld sans Bereich, Lohn jamais ;
-//   ④ l'exécution : Grund obligatoire, un réglage à la fois, arrêt au premier refus, Rückgängig remet les valeurs d'avant ;
+//   ④ l'exécution : Grund facultatif, un réglage à la fois, arrêt au premier refus, Rückgängig remet les valeurs d'avant ;
 //   ⑤ les portes : les fonctions serveur EXISTANTES (migrations), les mêmes que KettenRegler et le geste « selbst ».
 //  DONNÉES INVENTÉES, aucun nom.
 // ============================================================
@@ -47,7 +47,7 @@ describe("② qui règle", () => {
     const html = r(h(Pupitre, { start: lesen(true), profil: "chefin", regelnAn: () => true }));
     expect(html).toContain("Alles auf Maximum (außer Lohn)");
     expect(html).toContain("Stufe einstellen");
-    expect(html).toContain("Grund (Pflicht, 3 bis 300 Zeichen)");
+    expect(html).toContain("Grund (freiwillig, höchstens 300 Zeichen)");
     expect(html).not.toMatch(/<select/i);
   });
   it("Administrator, autre profil, ou serveur « darf: false » : aucun bouton, la phrase « nur die Geschäftsführung »", () => {
@@ -124,14 +124,14 @@ describe("③ le plan", () => {
 
 describe("④ l'exécution", () => {
   const plan = { bereiche: [{ domaene: "plan", bereich: "planung", von: 2, nach: 4 }], ablaeufe: [{ id: "a1", titel: "A", von: 1, nach: 3 }, { id: "a2", titel: "B", von: 2, nach: 4 }, { id: "a3", titel: "C", von: 0, nach: 2 }] };
-  it("Grund obligatoire (3–300) : rien n'est appelé sans lui", async () => {
+  it("Grund facultatif : vide, le Verlauf dit « Ohne Grund » ; au-delà de 300 signes, rien n'est appelé", async () => {
     const porten = { ablauf: vi.fn(), bereich: vi.fn() };
-    for (const g of ["", "  ", "ab", "x".repeat(301)]) {
+    for (const g of ["x".repeat(301)]) {
       const res = await planAnwenden(plan, g, porten);
       expect(res.fehler.code).toBe("22023"); expect(res.gemacht).toEqual([]);
     }
     expect(porten.ablauf).not.toHaveBeenCalled(); expect(porten.bereich).not.toHaveBeenCalled();
-    expect(grundOk("abc")).toBe(true); expect(grundOk("x".repeat(300))).toBe(true);
+    expect(grundOk("")).toBe(true); const s = { ablauf: vi.fn(async () => ({})), bereich: vi.fn(async () => ({})) }; await planAnwenden(plan, " ", s); expect(s.ablauf.mock.calls[0][0].grund).toBe("Ohne Grund"); expect(grundOk("abc")).toBe(true); expect(grundOk("x".repeat(300))).toBe(true);
   });
   it("Bereiche d'abord, un à la fois ; arrêt au premier refus du serveur ; vorher du serveur sinon la Stufe lue", async () => {
     const ordre = [];

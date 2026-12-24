@@ -56,7 +56,7 @@ export const REGLER_TEXT = Object.freeze({
   verworfen: "Verworfen — nichts gespeichert.",
   uebernommen: "Übernommen — neue Version",
   zurueck: "Zurückgesetzt — neue Version",
-  grund_fehlt: "Bitte gib einen Grund an (3–300 Zeichen).",
+  grund_fehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   kein_recht: "Nur die Geschäftsführung ändert Schwellen und Priorität.",
   aus: "Schwellen in Tagen und Priorität sind ausgeschaltet.",
   konflikt: "Die Einstellung wurde inzwischen geändert — neu geladen. Bitte erneut simulieren.",

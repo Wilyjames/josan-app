@@ -457,7 +457,9 @@ export function personUrteil(K, x, { bett = undefined } = {}) {
   ]);
   const echte = B.filter((b) => b.zustand === "blockiert" || b.zustand === "offen");
   const ohne = B.filter((b) => b.zustand === "ohne" && b.id !== "bett");
-  return { zustand, grund: schlimm && n ? `${schlimm.name}.` : null, verantwortlich: schlimm && n ? (schlimm.id === "nachweis" ? x.anzeige : schlimm.id === "gilt" ? "Verwaltung" : "Einsatzleitung") : null,
+  // C2 O5 : les Schichten À VENIR qui attendent encore une réponse. « Bestätigt: 0 von 4 » compte aussi les passées, et un refus est une réponse
+  const antwortFehlt = K.bestaetigungen ? offen.filter(([, p]) => p.abwesend !== true && p.bestaetigt != null && p.bestaetigt !== "bestaetigt" && p.bestaetigt !== "abgelehnt").map(([s]) => s.id) : null;
+  return { zustand, ...(antwortFehlt ? { antwortFehlt } : {}), grund: schlimm && n ? `${schlimm.name}.` : null, verantwortlich: schlimm && n ? (schlimm.id === "nachweis" ? x.anzeige : schlimm.id === "gilt" ? "Verwaltung" : "Einsatzleitung") : null,
     frist: n && zustand !== "ok" && erste ? datum((problem ? problem[0] : erste).datum) : null, stunden, bedingungen: B, gesten,
     fuenf: {
       geplant: n ? `${zahlWort(n, "Schicht", "Schichten")} auf ${[...new Set(E.map(([s]) => s.baustelle))].join(", ")}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.` : "Diese Woche ist nichts geplant.",

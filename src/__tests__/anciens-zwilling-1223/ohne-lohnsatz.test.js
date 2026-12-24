@@ -11,6 +11,6 @@ describe("Mitarbeiter ohne Lohnsatz im Cockpit", () => {
     expect(lohnOhneSatz({ all: [e("a", "Alba Test"), e("b", "Alba Test"), e("c", "Zoe Muster"), e("d", "Kim Probe")], netBy: { a: 60, b: 60, c: 60, d: 60 }, rateBy: { c: 20 } }, { periode: "jahr", anker: tag })).toBe(2);
   });
   it("die Zahl geht durch, der Hinweis steht nur bei mehr als null und nie ohne Lohn", () => {
-    expect(F).toContain("lohnUnbekanntExportAn() ? { ohneSatz:"); expect(Q).toContain("ohneSatz: +(jahr && jahr.ohneSatz) || 0"); expect(Q).toContain('!ohneLohn && !geldStumm && zahlen.ohneSatz > 0 && <span className="kf-chip orange" data-anker="koordination.gf.ohne-lohnsatz"');
+    expect(F).toContain("lohnUnbekanntExportAn() ? { ohneSatz:"); expect(Q).toContain("ohneSatz: +(jahr && jahr.ohneSatz) || 0"); expect(Q).toContain('!ohneLohn && !geldStumm && zahlen.ohneSatz > 0 && <span className="kf-chip orange" style={{ margin: ".375rem 0 .375rem auto" }} data-anker="koordination.gf.ohne-lohnsatz"');
   });
 });

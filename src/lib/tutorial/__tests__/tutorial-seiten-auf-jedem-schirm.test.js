@@ -70,6 +70,8 @@ describe("① les visites écrites des écrans les plus utilisés", () => {
     // compte par son PRÉFIXE écrit en clair : l'écran la compose, le banc lit
     // le morceau fixe (au moins quatre caractères, pour ne rien avaler).
     const praefixe = [...quelle.matchAll(/data-anker=\{\s*[`"']([a-zA-Z0-9._-]{4,})/g)].map((m) => m[1]);
+    // Eine Wahl zwischen zwei Ankern (`data-anker={x ? "a" : "b"}`) : beide stehen im Klartext.
+    const gewaehlt = new Set([...quelle.matchAll(/data-anker=\{[^}?`]*\?\s*"([^"]+)"\s*:\s*"([^"]+)"\}/g)].flatMap((m) => [m[1], m[2]]));
     const fehlend = [];
     for (const [k, seite] of Object.entries(SEITEN)) {
       for (const x of seite.schritte) {
@@ -77,7 +79,7 @@ describe("① les visites écrites des écrans les plus utilisés", () => {
         // ModulKopf / ModulBereiche posent `${anker}.kopf` et `${anker}.bereiche` :
         // l'écran leur passe `anker="kraftstoff"` (ou `anker: "…"`), en clair.
         const geteilt = /^(.+)\.(kopf|bereiche)$/.exec(x.anker);
-        const da = quelle.includes('data-anker="' + x.anker + '"') || praefixe.some((p) => x.anker.startsWith(p))
+        const da = quelle.includes('data-anker="' + x.anker + '"') || gewaehlt.has(x.anker) || praefixe.some((p) => x.anker.startsWith(p))
           || (geteilt && new RegExp('anker[=:]\\s*\\{?\\s*"' + geteilt[1].replace(/[.]/g, "\\.") + '"').test(quelle));
         if (!da) fehlend.push(k + " → " + x.anker);
       }

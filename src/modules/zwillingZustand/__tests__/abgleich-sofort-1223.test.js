@@ -61,6 +61,6 @@ describe("l'écart entre ce qui est mesuré et ce qui est montré", () => {
 it("das Menü rechnet neu, wenn sich die gemeinsame Lage ändert ; Schlüssel aus: wie bisher nie deshalb", async () => {
   const { zustandSetzen, zustandVersionMenue } = await import("../zustand.js"), neu = () => zustandSetzen({ fakten: [], dossiers: [] });
   const vorher = new Set(KARTE.an); KARTE.an.clear(); neu(); neu(); expect(zustandVersionMenue()).toBe(0);
-  KARTE.an.add("zwilling:nach_planspiel_1223"); const a = zustandVersionMenue(); neu(); expect(zustandVersionMenue()).toBeGreaterThan(a);
+  KARTE.an.add("zwilling:ein_zustand_1213"); const a = zustandVersionMenue(); neu(); expect(zustandVersionMenue()).toBeGreaterThan(a);
   KARTE.an.clear(); for (const k of vorher) KARTE.an.add(k);
 });

@@ -75,7 +75,8 @@ async function probe(fn, lesen) {
 }
 
 beforeAll(async () => {
-  W = await welt();
+  W = await welt({ ohne: ["20261223653000_heure_pleine_1223.sql"] });
+  await W.db.exec(fs.readFileSync("supabase/rollback/20261223647000_waisen_nur_neues_1223_inverse.sql", "utf8"));   // ce banc juge le corps d'avant 20261223647000 (c2-waisen-1223) : son retour le remet
   for (const [datei, name] of Object.values(ALT)) await W.db.exec(altDef(datei, name, name + "_alt"));
 }, 900000);
 afterAll(async () => { if (W) await W.db.close(); });

@@ -33,7 +33,6 @@ const GELD_WORT = /(zahlung|ueberweis|rueckzahl|auszahl|erstatt|bezahl|kaution|t
 const KUNDE_WORT = /(kunde|auftraggeber|angebot|rechnung|nachtrag|ausschreib|mahn|lieferschein|gutschrift|inkasso|reklamation|aufmass)/;
 export const FRIST_MAX = 30;   // la règle du modèle (tagesbericht_ablauf_schreiben : 0–30 jours ouvrés)
 export const REJEU_MAX_SCHRITTE = 5000;
-export const GRUND_MIN = 3;
 export const GRUND_MAX = 300;
 /** Les changements que CE lot écrit lui-même (versionnés par netz_reglage_*) ; « stufe » et « eskalation » passent par la
  *  Steuerung existante (netz_steuerung_*), « signal_schwelle » n'existe pas dans le réseau. */
@@ -63,7 +62,7 @@ export const REJEU_TEXT = Object.freeze({
   verworfen: "Verworfen — nichts gespeichert.",
   uebernommen: "Übernommen — neue Version",
   zurueck: "Zurückgesetzt — neue Version",
-  grund_fehlt: "Bitte einen Grund angeben (3–300 Zeichen).",
+  grund_fehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   kein_recht: "Nur die Geschäftsführung ändert Abläufe.",
   aus: "Das Testen von Einstellungen ist ausgeschaltet.",
   konflikt: "Der Ablauf wurde inzwischen geändert — neu geladen. Bitte erneut simulieren.",

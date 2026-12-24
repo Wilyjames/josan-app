@@ -101,7 +101,7 @@ describe("② AN (Leitung)", () => {
     expect(attr(r, "data-schwelle-ergebnis").length).toBe(1);
     expect(r.allesText()).toContain(`Schwelle · ${SIG}: 2 Stunden → 6 Stunden`);
     expect(attr(r, "data-schwelle-zeile", "starts").length).toBe(1);
-    expect(sGeste(r, "uebernehmen").props.disabled).toBe(true);   // sans motif : gris
+    expect(sGeste(r, "uebernehmen").props.disabled).toBe(false);   // motif facultatif (24.12)
     attr(r, "data-schwelle-grund")[0].props.onChange({ target: { value: "Fehlstarts vermeiden" } }); r = zeichnen(m.el);
     await sGeste(r, "uebernehmen").props.onClick(); r = await m.neu();
     expect(p.schwelle.anwenden).toHaveBeenCalledTimes(1);

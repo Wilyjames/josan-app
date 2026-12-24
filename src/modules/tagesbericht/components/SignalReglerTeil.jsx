@@ -9,7 +9,7 @@
 //  « nicht gelesen » quand une source manque, jamais « in Ordnung » — et alors pas d'Übernehmen.
 //  L'écran dit que les gardiens ne lisent pas encore ce réglage (REGLER_TEXT.wirkung) : aucune promesse fausse.
 // ============================================================
-import { useId, useState } from "react";
+import { useId, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -18,7 +18,7 @@ import { reglerRepository } from "../zwillingSignalRegler.js"; import { tiefZu }
 import { reglerKatalog, geltenderRegler, reglerAenderung, reglerVergleich, reglerText, reglerZeilen, reglerFehler, reglerVersionZeilen,
   reglerName, reglerStandText, REGLER_TEXT as T, REGLER_PRIO, REGLER_GESPERRT } from "../signalRegler.js";
 
-const GRUND_MIN = 3;
+// der Grund ist freiwillig (lib/grundFrei.js)
 const GRUND_MAX = 300;
 const antwortOk = (a) => !!a && typeof a === "object" && Array.isArray(a.katalog) && Array.isArray(a.regler);
 
@@ -65,7 +65,7 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
   const roh = { art: "signal_regler", signal: sig, tage: tageJetzt.map((t) => (/^\d{1,4}$/.test(String(t).trim()) ? Number(t) : NaN)), prioritaet: prioJetzt, quelle: "hand" };
   const schluessel = JSON.stringify([sig, tageJetzt, prioJetzt, gilt ? gilt.version : null]);
   const simAktuell = !!(sim && sim.schluessel === schluessel && sim.r && !sim.r.fehler);
-  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const grundOk = grundFrei(grund);
 
   const simulieren = () => {
     if (!antwort) { setMeldung({ fehler: true, text: tt(T.regler_nicht_gelesen) }); return; }
@@ -88,7 +88,7 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
     setLaeuft(true); setMeldung(null);
     let res;
     try {
-      res = await repo.anwenden({ entwurf: { art: "signal_regler", signal: a.signal, tage: a.tage, prioritaet: a.prioritaet, quelle: a.quelle }, grund: grund.trim(), stand: a.stand, ergebnis: r.ergebnis });
+      res = await repo.anwenden({ entwurf: { art: "signal_regler", signal: a.signal, tage: a.tage, prioritaet: a.prioritaet, quelle: a.quelle }, grund: grundSatz(grund), stand: a.stand, ergebnis: r.ergebnis });
     } catch { res = { fehler: T.nicht_gespeichert, code: null }; }
     setLaeuft(false);
     if (istFehler(res)) { await fehler(res); return; }

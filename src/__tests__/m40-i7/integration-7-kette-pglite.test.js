@@ -36,6 +36,9 @@ const NEU = [...T15BIS, ...T6ABIS];
 // PREMIER à rebours (refuse 55000 sous sa clé ln:offenbach_signal_1208), rejouée EN DERNIER. Les 7 et leurs exigences ne changent pas.
 const APRES_I7 = ["20261206100000_netz_s80_objet_stable", "20261208003400_ln_offenbach_signal"];
 const CHAINE = [...NEU, ...APRES_I7];
+// P1 (24.12) : 20261223144100 lit netz_plan_berlin_tag (202110) et 20261223158400 lit netz_plan_js_wahr (202100). Sans la chaîne elles ne se
+// posent pas : elles restent dehors dans LES DEUX mondes, sinon la comparaison compte leurs 16 fonctions comme un reste de la chaîne.
+const DEHORS = ["20261223649000_plan_fakten_gemerkt_1223.sql", /* ce banc juge le corps d\'avant ; le nouveau a son banc (c2-plan-fakten-1223) */ "20261223144100_zuordnung_suchen_server_1223.sql", "20261223158400_zwilling_fenster_serveur_1223.sql"];
 const CLE = Object.fromEntries([...T15BIS.map((m) => [m, "netz:signale_server_plan_1204"]),
   [T6ABIS[0], "zwilling:signal_regler_1204"], [T6ABIS[1], "netz:material_lage_1204"]]);
 CLE[APRES_I7[0]] = "netz:signale_server_plan_1204";   // M40-P8 (06.12) : l'inverse de 20261206100000 refuse sous la même clé
@@ -60,8 +63,8 @@ const code = async (p) => { try { await p; return "ok"; } catch (e) { return e.c
 
 describe("M40-I7 · intégration 7 — la chaîne entière", () => {
   beforeAll(async () => {
-    db = await weltAufbauen();
-    ohne = await weltAufbauen({ ohne: CHAINE.map((m) => `${m}.sql`) });
+    db = await weltAufbauen({ ohne: DEHORS });
+    ohne = await weltAufbauen({ ohne: [...DEHORS, ...CHAINE.map((m) => `${m}.sql`)] });
   }, 900_000);
   afterAll(async () => { await db?.close(); await ohne?.close(); });
 

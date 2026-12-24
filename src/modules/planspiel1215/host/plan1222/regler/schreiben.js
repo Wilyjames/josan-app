@@ -23,6 +23,7 @@ import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuer
 import { werteVon } from "../../../../../lib/zwilling/reglerSimulation.js";
 import { PULT_FEHLER } from "../../pupitre/regeln.js";
 import { schalterAn } from "../../../../../data/backendFlag.js";
+import { grundFrei, grundSatz } from "../../../../../lib/grundFrei.js";
 
 /** C2-EINSTELLEN (23.12.2026) : « Rückgängig » d'une Stufe héritée la libère (20261223150800) au lieu de la réécrire comme Stufe propre. */
 export const STUFE_LOESEN = "fix:stufe_loesen_1223";
@@ -141,8 +142,8 @@ export async function reglerUebernehmen(regler, wert, { quellen = {}, profil = n
   if (!regler || !TUN[regler.art]) return nein("Das wird hier nicht eingestellt.");
   if (!regler.darf.ja) return nein(regler.darf.warum, "42501");
   const falsch = wertPruefen(regler, wert); if (falsch) return nein(falsch);
-  const g = String(grund || regler.grundVorschlag || "").trim();
-  if (regler.grundNoetig && (g.length < 3 || g.length > 300)) return nein(TEXT.grundFehlt);
+  const g = grundSatz(grund || regler.grundVorschlag);
+  if (regler.grundNoetig && !grundFrei(g)) return nein(TEXT.grundFehlt);
   const f = await frisch(regler, { quellen, profil, rechte, P, heute });
   if (!f.r || f.r.heute.nichtGelesen) return nein("Der heutige Wert ist gerade nicht lesbar. Es wurde nichts geändert.");
   if (!f.r.darf.ja) return nein(f.r.darf.warum, "42501");

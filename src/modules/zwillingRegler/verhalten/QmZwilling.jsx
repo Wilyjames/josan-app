@@ -3,14 +3,16 @@
 //  rien calculé, RIEN LU). Règles : qmZwilling.js. Chaque panneau lit ce que son écran a déjà lu ; seul le panneau du
 //  QM-Cockpit lit le registre des écarts lui-même (la même requête NK_QK que le registre), et seulement allumé.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { NK_QK, nichtkonformitaetenRepository } from "../../../lib/audit/nichtkonformitaeten.js";
 import { entscheidungenFuer, entscheidungAbgleich } from "../../../lib/entscheidungen.js";
-import { modulVerhaltenAn } from "./schalter.js";
+import { modulVerhaltenAn } from "./schalter.js"; import { zustandAbonnieren, zustandVersionMenue } from "../../zwillingZustand/zustand.js";
 import { wirksamkeitBefund, mappeUrsacheBefund, kontrollRisikoBefund, koordAufgabenBefund, aufgabenReiheBefund } from "./qmZwilling.js";
 import ZwillingBefund from "./ZwillingBefund.jsx";
 
+/** La file vient de l'état commun : le panneau se recompte quand il arrive, comme la pastille du menu (24.12.). */
+const useStand = () => useSyncExternalStore(zustandAbonnieren, zustandVersionMenue, zustandVersionMenue);
 const ein = (an) => (an === undefined ? modulVerhaltenAn() : !!an);
 
 /** abweichungen (NkRegister) : `nks` = la liste visible de l'écran, null tant qu'elle n'est pas lue. */
@@ -37,7 +39,7 @@ function faelleAus(profil, welt) {
 function QmRisikoInnen({ welt, profil, oeffnen }) {
   const q = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
   const nks = q.data !== undefined && !q.isError && Array.isArray(q.data) ? q.data : null;
-  const daten = useMemo(() => ({ faelle: faelleAus(profil, welt), nks, oeffnen }), [profil, welt, nks, oeffnen]);
+  const stand = useStand(), daten = useMemo(() => { void stand; return { faelle: faelleAus(profil, welt), nks, oeffnen }; }, [profil, welt, nks, oeffnen, stand]);
   return <ZwillingBefund an rechne={kontrollRisikoBefund} daten={daten} ueber="Zwilling · Kontrollen nach Risiko" anker="zwilling.qm-risiko" />;
 }
 /** qmcockpit (QmUebersicht, écran sans requête : la lecture n'existe que dans le composant interne, allumé). */
@@ -49,8 +51,8 @@ export function QmRisikoPanel({ welt = null, profil = "qm", oeffnen = null, an =
 /** koord · todosall · ueberwachung (TeamleiterBereich) : la Koordination lue (`ko`), le monde de l'écran, le registre lu. */
 export function KoordZwillingPanel({ view, ko, welt = null, profil = "teamleiter", nks = undefined, goto = null, istErreichbar = null, an = undefined }) {
   const da = ein(an) && ["koord", "todosall", "ueberwachung"].includes(view || "koord");
-  const daten = useMemo(() => {
-    if (!da) return null;
+  const stand = useStand(), daten = useMemo(() => {
+    void stand; if (!da) return null;
     const faelle = faelleAus(profil, welt);
     const todos = ko && ko.gelesen !== false && Array.isArray(ko.todos) ? ko.todos : null;
     if (view === "todosall") return { faelle, todos };
@@ -61,7 +63,7 @@ export function KoordZwillingPanel({ view, ko, welt = null, profil = "teamleiter
     let abgleich;
     try { abgleich = todos && welt ? entscheidungAbgleich(todos.map((t) => t && t.refId).filter(Boolean), welt) : null; } catch { abgleich = null; }
     return { faelle, todos, abgleich };
-  }, [da, view, ko, welt, profil, nks, goto, istErreichbar]);
+  }, [da, view, ko, welt, profil, nks, goto, istErreichbar, stand]);
   if (!daten) return null;
   if (view === "todosall") return <ZwillingBefund an rechne={aufgabenReiheBefund} daten={daten} ueber="Zwilling · Aufgaben nach Wirkung" anker="zwilling.aufgaben-reihe" />;
   if (view === "ueberwachung") return <ZwillingBefund an rechne={kontrollRisikoBefund} daten={daten} ueber="Zwilling · Kontrollen nach Risiko" anker="zwilling.ueberwachung-risiko" />;

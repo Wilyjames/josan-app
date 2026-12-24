@@ -146,3 +146,8 @@ Ordre de la Chefin : « tous les Abläufe reliés, paie comprise… quand on par
 **Rückweg** : clé absente → rien n'est lu ni créé. Un ordre déjà là qui arrive à échéance est marqué « Fehler » (geste inconnu) et n'écrit rien ; un Nachtrag déjà créé reste, il se storniert à la main.
 
 **Bancs** : `src/__tests__/p3-projekt-auto-1223/`.
+
+## Lohn (vernetzung:wirkung_lohn_1217), Nachtrag 23.12.2026 (Z4)
+Sept départs lus dans la chaîne du mois (`wirkung/paieMonat1223.js`) : Abzug Kraftstoff, Abzug Fuhrpark, Vorschuss, Klärung, Freigabe de tous ceux qui sont prêts (3, « nach Ja ») ; Abschluss et DATEV (2, proposition). Un niveau réglé sur l'Ablauf décide s'ils partent.
+L'ordre porte le mois, un nombre et un numéro interne, ni nom ni montant. La personne qui a l'écran Lohn voit qui et combien à l'étape du Lohn-Monat (`zwilling:lohn_kette_1223`, exigée pour répondre) ; sans l'avoir vu, pas de Ja.
+Rückweg : clé absente → aucun départ, la paie garde son plafond 0.
