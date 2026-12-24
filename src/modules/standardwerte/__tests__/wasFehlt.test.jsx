@@ -55,7 +55,7 @@ describe("l'écran", () => {
   });
   it("clé éteinte : le Stammdaten ne monte rien, et n'importe le bloc qu'à la demande", () => {
     schalterLeserSetzen(() => ({})); expect(wasFehltAn()).toBe(false);
-    const q = fs.readFileSync("src/modules/stammdaten/StammdatenSchirm.jsx", "utf8"); expect(q.match(/<WasFehlt /g)).toHaveLength(1); expect(q).toMatch(/wasFehltAn\(\)&&<Sec [^\n]*<WasFehlt /); expect(q).not.toMatch(/import WasFehlt from/);
+    const q = fs.readFileSync("src/modules/stammdaten/StammdatenSchirm.jsx", "utf8"); expect(q.match(/<WasFehlt /g)).toHaveLength(1); expect(q).toMatch(/wasFehltAn\(\)&&<(?:Sec|StammUnten) [^\n]*<WasFehlt /); expect(q).not.toMatch(/import WasFehlt from/);
   });
 });
 
