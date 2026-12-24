@@ -1,0 +1,75 @@
+// JOSAN HANDELN 12 (24.12.2026) — « Trag die fehlenden Stundensätze ein. » : Josan nomme qui n'a pas de taux ; avec une personne, un montant et une date,
+// la version datée passe par la porte de l'écran « Stundenlöhne » (lohnRepository.konditionenSetzen), qui refuse un mois clos.
+import { txt, maVon, sdVon, nein, stand, tagLesen, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { eine, euro, betragIm, monatWort, tagVoll, tagWort, kurz, wer } from "./geldHilfe.js";
+import { berlinTag } from "../../../lib/dates.js";
+
+export const LOHN_TUER = Object.freeze({ SATZ: "stundensatzSetzen" });
+const BSP = "Zum Beispiel: Trag bei Max Muster 17,50 € Stundensatz ein ab Januar";
+const RE = /^(?:bitte\s+)?(?:trag|trage|setz|setze|erfass|erfasse|ändere?|leg|lege|gib)\b(?=.*(?:stundens[aä]tz|stundenl[oö]hn|grundlohn|\d\s*(?:€|euro\b)))/iu;
+const LOHNWORT = /stundens[aä]tz|stundenl[oö]hn|grundlohn|(?:pro|je|die)\s+stunde/iu;
+const AB = new RegExp(`\\bab\\s+(?:dem\\s+|sofort|(${TAGWORT}))`, "iu");
+
+/** Le jour d'effet dit : « ab 15.01.2027 », « ab Januar » (le prochain premier du mois), « ab morgen », « ab sofort ». */
+export function abTag(satz, jetzt) {
+  const s = txt(satz); const i = s.search(/\bab\s/iu); if (i < 0) return null; const r = s.slice(i); const heute = berlinTag(jetzt);
+  if (/^ab\s+(?:dem\s+)?\d{1,2}\.\d{1,2}\.\d{4}/iu.test(r)) return tagVoll(r); if (/^ab\s+(?:sofort|jetzt)\b/iu.test(r)) return heute;
+  if (/^ab\s+(?:dem\s+)?(?:nächste[nm]?|kommende[nm]?)\s+monat/iu.test(r)) { const [j, m] = heute.split("-").map(Number); return m === 12 ? `${j + 1}-01-01` : `${j}-${String(m + 1).padStart(2, "0")}-01`; }
+  const t = AB.exec(r.replace(/^ab\s+dem\s+/iu, "ab ")); if (t && t[1]) return tagLesen(t[1], jetzt);
+  const w = monatWort(r); if (!w) return null; const j = w.j || (w.m < Number(heute.slice(5, 7)) ? Number(heute.slice(0, 4)) + 1 : Number(heute.slice(0, 4))); return `${j}-${String(w.m).padStart(2, "0")}-01`;
+}
+
+/** Les taux, lus pour de vrai : une lecture tombée rend `null`, jamais « personne n'a de taux ». */
+async function saetze() {
+  const [sd, ls, k, buero] = await Promise.all([stand("app:stammdaten"), stand("state:lohnsaetze", {}), stand("state:lohnkonditionen", []), stand("state:buerokonfig", {})]);
+  if (!sd || !ls || !Array.isArray(k) || !buero || !Array.isArray(sd.mitarbeiter)) return null;
+  const { verschmelzen } = await import("../../../lib/lohnsaetze.js"); return { sd: verschmelzen(sd, ls), k, buero };
+}
+const NICHT = "Die Stundensätze sind nicht gelesen. Es wird nichts eingetragen.";
+const fingerabdruck = (s, version) => JSON.stringify([s.satz ?? null, version ? [version.id, version.wert, version.gesetztAm] : null]);
+const lage = async (q, maId, ab) => {
+  const [{ stundensatzAm }, { konditionAm, konditionSchluessel }] = await Promise.all([import("../../lohn/stundensatz.js"), import("../../lohn/konditionen.js")]);
+  const schluessel = konditionSchluessel({ art: "grundlohn", mitarbeiterId: maId }); const s = stundensatzAm(q.sd, maId, "std", ab, q.k); const v = konditionAm(q.k, schluessel, ab);
+  const spaeter = q.k.filter((x) => x && !x.zurueckgenommen && x.art === "grundlohn" && x.mitarbeiterId === maId && txt(x.gueltigAb) > ab).sort((a, b) => txt(a.gueltigAb).localeCompare(txt(b.gueltigAb)))[0] || null;
+  return { s, v, spaeter, stempel: fingerabdruck(s, v) };
+};
+
+async function satzLesen(o) {
+  const { darfLohnsaetzePflegen } = await import("../../../lib/lohnsaetze.js"); if (!darfLohnsaetzePflegen(o.kontext.drole)) return { halt: "Stundensätze trägt nur ein, wer die Löhne pflegt. Dein Profil darf das nicht." };
+  const q = await (o.lesen.saetze ? o.lesen.saetze() : saetze()); if (!q) return { halt: NICHT }; const heute = berlinTag(o.jetzt);
+  const p = eine(o.satz, o); if (p.halt) return p; const wert = betragIm(o.satz); const ab = abTag(o.satz, o.jetzt);
+  if (!p.person) {
+    const { stundensatzAm } = await import("../../lohn/stundensatz.js"); const da = maVon(o.welt).filter((m) => m && txt(m.name) && !m.deletedAt); const ohne = da.filter((m) => stundensatzAm(q.sd, m.id, "std", heute, q.k).satz == null); const fix = ohne.filter((m) => (q.buero[m.id] || {}).modus === "fix"); const l = ohne.filter((m) => !fix.includes(m)).map((m) => txt(m.name));
+    const zeilen = [["Ohne Stundensatz", l.length ? kurz(l, 12) : "niemand"], ...(fix.length ? [["Mit festem Gehalt", kurz(fix.map((m) => txt(m.name)))]] : [])];
+    return { halt: l.length ? `Josan erfindet keinen Betrag. Nenn bitte Person, Betrag und Beginn. ${BSP.replace("Max Muster", l[0])}` : "Alle haben einen Stundensatz. Es fehlt keiner.", zeilen };
+  }
+  const zeilen = [["Person", p.person.name], ["Neuer Stundensatz", wert ? euro(wert) : "fehlt"], ["Gilt ab", ab ? tagWort(ab) : "fehlt"]];
+  if (Number.isNaN(wert)) return { halt: `Bitte nur einen Betrag nennen. ${BSP}`, zeilen }; if (!wert || !ab) return { halt: `Josan braucht ${[!wert && "den Betrag", !ab && "den Beginn"].filter(Boolean).join(" und ")}. ${BSP}`, zeilen };
+  if (wert > 100) return { halt: "Das ist ein ungewöhnlich hoher Stundensatz. Trag ihn bitte selbst bei den Stundenlöhnen ein.", zeilen };
+  const g = await lage(q, p.person.maId, ab); zeilen.splice(1, 0, ["Bisher an diesem Tag", g.s.satz == null ? "kein Stundensatz" : euro(g.s.satz)]);
+  if (g.s.satz === wert) return { halt: "Dieser Stundensatz gilt an diesem Tag schon.", zeilen };
+  return { zeilen, offen: [...(g.spaeter ? [`Ab ${tagWort(txt(g.spaeter.gueltigAb))} gilt schon ein anderer Satz: ${euro(g.spaeter.wert)}. Der bleibt.`] : []), "Zuschläge für Funktionen ändern sich nicht. Schichten vor dem Beginn behalten ihren Satz.", "Geschäftsführung und Lohnbuchhaltung bekommen eine Nachricht."],
+    schritt: { porte: LOHN_TUER.SATZ, args: { maId: p.person.maId, name: p.person.name, wert, ab, stempel: g.stempel, ...wer(o) }, text: `${euro(wert)} je Stunde für ${p.person.name} ab ${tagWort(ab)} eintragen` } };
+}
+
+export const LOHN_GESTEN = Object.freeze([
+  { id: "stundensatz", titel: "Stundensatz eintragen", auftrag: "aufgabe-zuweisen", ansichten: ["loehne"], recht: ["lohn"], re: RE, passt: (s) => LOHNWORT.test(s) || (/^(?:bitte\s+)?trage?\s+(?:bei|für)\s/iu.test(s) && /\bab\s/iu.test(s)), lesen: satzLesen },
+]);
+
+const repo = async () => (await import("../../lohn/repository.js")).lohnRepository;
+export const lohnTueren = () => ({
+  [LOHN_TUER.SATZ]: async ({ maId, wert, ab, stempel, profil, von } = {}) => {
+    const q = await saetze(); if (!q || !sdVon({ data: { stammdaten: q.sd } })) return nein("nicht_gelesen", NICHT); if (!q.sd.mitarbeiter.some((m) => m && m.id === maId)) return nein("weg", "Diese Person ist nicht mehr da.");
+    const g = await lage(q, maId, ab); const alt = g.v && g.v.gueltigAb === ab ? g.v : null;
+    if (alt && alt.wert === wert) return { ok: true, neu: false, hinweis: "Dieser Stundensatz ist schon eingetragen." };
+    if (g.stempel !== stempel) return nein("geaendert", "Der Stundensatz wurde inzwischen geändert. Es wird nichts überschrieben.");
+    const r = await (await repo()).konditionenSetzen({ kondition: { art: "grundlohn", mitarbeiterId: maId, wert, gueltigAb: ab }, akteur: von, drole: profil });
+    return { ok: true, neu: true, id: r.id, gesetztAm: r.gesetztAm, ersetzt: alt ? alt.wert : null };
+  },
+  stundensatzZurueck: async ({ maId, wert, ab, profil, ergebnis, von } = {}) => {
+    if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: der Stundensatz stand schon da."); const l = await stand("state:lohnkonditionen", []); if (!Array.isArray(l)) return nein("nicht_gelesen", NICHT);
+    const x = l.find((k) => k && k.id === ergebnis.id && !k.zurueckgenommen); if (!x || x.gesetztAm !== ergebnis.gesetztAm || x.wert !== wert) return nein("geaendert", "Der Stundensatz wurde inzwischen geändert. Es wird nichts überschrieben.");
+    const r = await repo(); if (ergebnis.ersetzt != null) await r.konditionenSetzen({ kondition: { art: "grundlohn", mitarbeiterId: maId, wert: ergebnis.ersetzt, gueltigAb: ab }, akteur: von, drole: profil }); else await r.konditionenZuruecknehmen({ id: ergebnis.id, grund: RUECKNAHME, akteur: von, drole: profil });
+    return { ok: true };
+  },
+});
