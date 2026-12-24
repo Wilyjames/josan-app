@@ -1,7 +1,7 @@
 // ZWILLING-SMART-4 · 24.12 — les boutons des Meldungen et des Abläufe, par le contrat (register, ausfuehren) et les VRAIES portes, backend en mémoire :
 // exactement les lignes montrées, relu avant d'être « fait », repris et relu. DONNÉES INVENTÉES.
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { MEM, setDemo, setGlobalDemo } from "../../../storage.js";
+import { MEM, sGet, sSet, setDemo, setGlobalDemo } from "../../../storage.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { LOESUNGEN, PROFIL_NAME, glockenIds, nachrichtVon, profilVon, schrittVon } from "../u-meldungen.js";
 import { TUEREN, meldungenSchliessen } from "../u-meldungen-tueren.js";
@@ -65,11 +65,11 @@ describe("un appui, relu dans la base en mémoire", () => {
   });
   it("Aufgabe : une par Abteilung, avec sa Frist ; Rückgängig la supprime, sauf si quelqu'un y travaille", async () => {
     const d = [M("a"), M("b")], t = async () => (await K.uebersicht({ drole: "einsatzleiter" })).todos.filter((x) => /^2 Punkte klären/.test(x.titel)), r = await tu("anders", "anders-aufgabe-dran", d); expect(r.text).toBe("Aufgabe an Fuhrpark, 11:00");
-    expect(await t()).toMatchObject([{ besitzerRolle: "fuhrpark", deadline: "2026-12-25", titel: "2 Punkte klären: Meldung a, Meldung b" }]); expect(await zuruecknehmen(r.zurueck, r.getan, WER)).toMatchObject({ ok: true }); expect(await t()).toEqual([]);
+    expect(await t()).toMatchObject([{ besitzerRolle: "fuhrpark", deadline: "2026-12-25", titel: "2 Punkte klären: Meldung a, Meldung b" }]); expect(await zuruecknehmen(r.zurueck, r.getan, WER)).toMatchObject({ ok: true }); expect(await t()).toEqual([]); expect([...(await glocke("fuhrpark")).values()].filter((n) => n.typ === "aufgabe_zugewiesen" && /Meldung a/.test(n.text))).toEqual([]);
   });
   it("Schritt erledigt : la porte des Abläufe juge ; un pas disparu ou d'un autre reste, avec sa raison ; pas de faux « Rückgängig »", async () => {
     const F = { ...WER, drole: "fuhrpark" }; A.liste.mockResolvedValue({ ketten: [{ kette: { id: "k:1" }, lage: [{ nr: 1, stand: "offen", aufgabe: { id: "t1" } }, { nr: 2, stand: "offen", aufgabe: { id: "t2" } }] }] });
-    const w = A.weitergeben.mockImplementation(async ({ aufgabeId }) => (aufgabeId === "t2" ? { erledigt: "t2" } : { refus: { text: "Dieser Schritt ist nicht deine Aufgabe." } })), d = ["k:1:2", "k:1:1", "k:9:1"].map((x) => ({ id: `ablauf:${x}`, name: "TÜV", dran: "Fuhrpark" }));
+    const w = A.weitergeben.mockImplementation(async ({ aufgabeId }) => (aufgabeId === "t2" ? { erledigt: "t2", weitergegeben: "t3" } : { refus: { text: "Dieser Schritt ist nicht deine Aufgabe." } })), d = ["k:1:2", "k:1:1", "k:9:1"].map((x) => ({ id: `ablauf:${x}`, name: "TÜV", dran: "Fuhrpark" }));
     expect(await tu("ablauf", "ablauf-erledigen", d, "", F)).toMatchObject({ getan: ["ablauf:k:1:2"], nicht: [["ablauf:k:1:1", "Dieser Schritt ist nicht deine Aufgabe."], ["ablauf:k:9:1", "Diesen Schritt gibt es nicht mehr."]], text: "1 Schritt erledigt und weitergegeben, 11:00", zurueck: null }); expect(w).toHaveBeenCalledTimes(2);
     expect((await tu("ablauf", "ablauf-erledigen", d)).ok).toBe(false); expect(w).toHaveBeenCalledTimes(2);
   });
@@ -86,5 +86,40 @@ describe("la Gruppe, sur place", () => {
     await zuruecknehmen(r.zurueck, r.getan, WER); expect(await g()).toHaveLength(2);
     await G.senden(B, "n3", { text: "Noch eine" }); expect(await tu("nachricht", "nachricht-lesen", [neu, mein])).toMatchObject({ getan: ["gruppe:neu"] }); expect((await g()).find((n) => n.id === "n3").gelesenAm).toHaveProperty([ICH.email]);
     expect(worte("nachricht", [mein])[0].id).toBe("nachricht-nochmal"); expect(await tu("nachricht", "nachricht-nochmal", [mein])).toMatchObject({ getan: ["gruppe:n2"], text: "Fuhrpark erinnert, 11:00" }); expect([...(await glocke("fuhrpark")).values()].filter((n) => /^zw-/.test(n.id)).map((n) => n.titel)).toEqual(["Bitte lies die Gruppe der Disposition"]);
+  });
+});
+
+describe("les messages des Mitarbeiter et le Postfach, sur place", () => {
+  const msg = (id, maId, name, mehr = {}) => ({ id, maId, name, from: "ma", topic: "allgemein", text: "Erfunden", ts: "2026-12-23T08:00:00Z", rd: false, rm: true, ...mehr }), Z = (id, name) => ({ id: `mitteilung:${id}`, name: `Nachricht von ${name}`, dran: "Du" });
+  const lies = async () => (await sGet("state:msgs", [])) || [];
+  it("Gelesen et Antwort senden : le message choisi seulement, une réponse et une cloche par personne ; Rückgängig, sauf si la personne l'a lue", async () => {
+    await sSet("state:msgs", [msg("m:1", "ma-1", "Übung Eins"), msg("m2", "ma-1", "Übung Eins"), msg("m3", "ma-2", "Übung Zwei"), msg("m4", "ma-3", "Übung Drei")]); const d = [Z("m_1", "Übung Eins"), Z("m2", "Übung Eins"), Z("m3", "Übung Zwei")];
+    expect(worte("nachricht", d).map((x) => x.knopf).slice(0, 2)).toEqual(["Alle 3 gelesen", "Allen 3 antworten"]); const rd = async () => (await lies()).filter((m) => m.from === "ma").map((m) => m.rd);
+    let r = await tu("nachricht", "nachricht-lesen", [d[0]]); expect(r).toMatchObject({ getan: ["mitteilung:m_1"], text: "1 Nachricht gelesen, 11:00" }); expect(await rd()).toEqual([true, false, false, false]); await zuruecknehmen(r.zurueck, r.getan, WER); expect(await rd()).toEqual([false, false, false, false]);
+    r = await tu("nachricht", "nachricht-antworten", d, "Mache ich."); expect(r).toMatchObject({ getan: d.map((x) => x.id), text: "2 Personen haben deine Antwort, 11:00" }); expect((await lies()).filter((m) => m.from === "dispo").map((m) => [m.maId, m.text, m.von, m.topic])).toEqual([["ma-1", "Mache ich.", "Übungsleitung", "allgemein"], ["ma-2", "Mache ich.", "Übungsleitung", "allgemein"]]); expect(await rd()).toEqual([true, true, true, false]);
+    const ma = async (id) => (await N.list({ art: "ma", id })).filter((n) => n.typ === "mitteilung" && /Mache ich/.test(n.text)); expect([(await ma("ma-1")).length, (await ma("ma-2")).length]).toEqual([1, 1]);
+    expect(await zuruecknehmen(r.zurueck, r.getan, WER)).toMatchObject({ ok: true }); expect((await lies()).filter((m) => m.from === "dispo")).toEqual([]); expect(await rd()).toEqual([false, false, false, false]); expect((await ma("ma-1")).length).toBe(0);
+    r = await tu("nachricht", "nachricht-antworten", [d[2]], "Ja."); await sSet("state:msgs", (await lies()).map((m) => (m.from === "dispo" ? { ...m, rm: true } : m))); expect(await zuruecknehmen(r.zurueck, r.getan, WER)).toMatchObject({ ok: false, text: expect.stringContaining("schon gelesen") }); expect((await lies()).some((m) => m.text === "Ja.")).toBe(true);
+  });
+  it("un thème que le profil ne lit pas, un message disparu, « weitere Nachrichten » : rien n'est touché, la raison est dite", async () => {
+    await sSet("state:msgs", [msg("l1", "ma-1", "Übung Eins", { topic: "lohn" })]); const F = { ...WER, drole: "fuhrpark" }; expect((await tu("nachricht", "nachricht-lesen", [Z("l1", "Übung Eins"), Z("weg", "X")], "", F)).nicht).toEqual([["mitteilung:l1", "Dein Profil liest dieses Thema nicht."], ["mitteilung:weg", "Diese Nachricht gibt es nicht mehr."]]); expect((await lies())[0].rd).toBe(false);
+    expect(worte("nachricht", [Z("rest", "")]).map((x) => x.id)).toEqual(["aufgabe-nachricht"]); expect(worte("nachricht", [{ id: "postfach:a_verwaltung_x", dran: "Verwaltung", grund: "Zuletzt hat der Mitarbeiter geschrieben, das Büro noch nicht" }])[0].id).toBe("nachricht-antworten");
+  });
+  it("Postfach : le fil de l'Abteilung est lu, puis on y répond ; Rückgängig retire la réponse", async () => {
+    const { chatRepository: C } = await import("../../../../modules/chat/repository.js"), { abteilungKonvId } = await import("../../../../modules/chat/logic.js"), V = { ...WER, drole: "verwaltung", id: "konto-ueb" }; await sSet("app:stammdaten", { mitarbeiter: [{ id: "ma-1", name: "Übung Eins" }] });
+    const k = abteilungKonvId("verwaltung", "Übung Eins"); await C.senden(k, { text: "Frage", vonId: "ma-1", vonName: "Übung Eins" }); const d = [{ id: `postfach:${k}`, name: "Übung Eins an Verwaltung", dran: "Verwaltung", grund: "1 Nachricht noch nicht gelesen" }];
+    const r = await tu("nachricht", "nachricht-antworten", d, "Kommt morgen.", V); expect(r, JSON.stringify(r)).toMatchObject({ getan: [d[0].id], text: "1 Person hat deine Antwort, 11:00" }); const t = async () => (await C.nachrichten(k)).filter((m) => !m.zurueckgezogen).map((m) => m.text); expect(await t()).toEqual(["Frage", "Kommt morgen."]);
+    expect(await zuruecknehmen(r.zurueck, r.getan, V)).toMatchObject({ ok: true }); expect(await t()).toEqual(["Frage"]);
+  });
+});
+
+describe("de la ville à la porte, par le canal", () => {
+  it("la ligne réunie nomme ses copies ; la page dit la chose, l'app confirme toutes ses cloches et garde le retour", async () => {
+    const { loesenForm } = await import("../../../../modules/planspielFassung/direkt/bauer/loesen.js"), { empfangNeu } = await import("../../../../modules/planspielFassung/loesen/empfang.js"); welt(false); await laeute("a", "a2", "b");
+    const F = loesenForm({ o: [{ z: "w" }, { z: "w" }] }, [[{ o: { id: "signal:a", auch: ["signal:a", "signal:a2"] } }], [{ o: { id: "signal:b", auch: ["signal:b"] } }]]); expect([F.i, F.a]).toEqual([{ 0: "signal:a", 1: "signal:b" }, { "signal:a": ["signal:a", "signal:a2"] }]);
+    const post = [], annehmen = empfangNeu({ wer: () => WER, erinnert: async () => ({}), darf: () => true }), ruf = (m) => annehmen({ v: 1, ...m }, (x) => post.push(x)), dinge = [{ id: "signal:a", name: "Meldung a", dran: "Fuhrpark", auch: F.a["signal:a"] }];
+    await ruf({ nr: "1", art: "loesung-lesen", ursache: "offen", dinge }); expect(post[0].knoepfe.map((k) => [k.knopf, k.kurz])).toEqual([["Bestätigen", "Bestätigen"], ["Fuhrpark jetzt erinnern", "Erinnern"], ["Aufgabe an Fuhrpark", "Aufgabe geben"]]);
+    await ruf({ nr: "2", art: "loesung-tun", ursache: "offen", loesung: "offen-bestaetigen", dinge }); expect(post.at(-1)).toMatchObject({ art: "loesung-stand", ok: true, zurueck: true, text: "1 Meldung bestätigt, 11:00" }); const b = async () => { const m = await glocke(); return ["a", "a2", "b"].map((i) => !!m.get(i).bestaetigt_am); }; expect(await b()).toEqual([true, true, false]);
+    await ruf({ nr: "3", art: "loesung-zurueck", von: "2" }); expect(post.at(-1)).toMatchObject({ ok: true, zurueckgenommen: true }); expect(await b()).toEqual([false, false, false]);
   });
 });

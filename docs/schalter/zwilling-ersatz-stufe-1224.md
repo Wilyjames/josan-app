@@ -15,6 +15,8 @@
 - **Délai d'Einspruch (COORD, 20:15)** : 24 h ; sinon il finit au plus tard 2 h avant le début de la Schicht (heures entières, 1 h au minimum). S'il ne reste pas une heure : aucun ordre pour tout ce plan ; « Übernehmen » reste, la Lage montre la carte « Ersatz jetzt entscheiden » devant « Bei dir » (avec `zwilling:schon_ausgefallen_1224`), et l'Einsatzleitung reçoit une cloche par Schicht, sans nom.
 - **Lot 6d (COORD, 21:59)** : l'heure dite est l'heure exacte (« um … Uhr »). Le serveur regarde les délais finis chaque minute (migration 20261224013500 ; rien de fini : il sort aussitôt), et l'app se réveille juste après cette minute. Sans la migration : le passage d'avant, toutes les 5 min côté app, 15 min côté serveur ; la phrase dirait alors une heure trop tôt, donc poser la migration avant ou avec le train.
 - **La cloche « Ersatz jetzt entscheiden » se retire seule** quand la personne absente ne tient plus la case (ou que la Schicht n'est plus au plan) : un poste du bureau ouvert le voit dans le plan qu'il tient déjà, en 30 s au plus. Aucun bureau ouvert : elle reste jusqu'au prochain.
+- **Lot 6f (MA-TELEFON, ordre du Chef de 23:08)** : sur la carte « Ersatz jetzt entscheiden », le bouton doré nomme la personne et agit lui-même (« … einsetzen »). La carte dit ensuite « Ersatz eingesetzt », avec « Zum Wochenplan » et « Rückgängig ». Aucun message ne part : c'est « Plan senden » qui l'annonce. « Ansehen » ouvre la feuille.
+- **Lot 6g (même ordre ; clé commune `zwilling:loest_alles_1224`)** : deux autres noms au plus, sur la carte et dans la feuille (« Oder jemand anderes »), seulement s'ils couvrent la Schicht aussi bien. Un clic inscrit cette personne ; ce que Wily avait annoncé est retiré d'abord. Pour un véhicule tombé : un autre véhicule, par la feuille « Übernehmen » de l'app. Clé éteinte : un seul nom, comme avant.
 - Semaine changée entre-temps, semaine ou mois fermés, droit absent, plan pas lu : rien n'est écrit, et le compte rendu le dit par une phrase fixe (« Nichts geschrieben: … »).
 - Le reste du plan (lit, trajet, « Plan senden ») reste à la personne.
 
@@ -25,5 +27,5 @@
 
 **Empfehlung: an**, après la pose de la migration 20261224011100 et le contrôle du niveau enregistré.
 
-Banc : `src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js` (clé, niveau déjà enregistré, 1 → 4 pour cet Ablauf seul, inverse), `src/modules/zwillingNacht/__tests__/ersatz-stufe-1224.test.jsx` (46 essais), `src/modules/zwillingBericht/__tests__/bericht-1224.test.jsx`.
+Banc : `src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js` (clé, niveau déjà enregistré, 1 → 4 pour cet Ablauf seul, inverse), `src/modules/zwillingNacht/__tests__/ersatz-stufe-1224.test.jsx` (51 essais), `src/modules/zwillingBericht/__tests__/bericht-1224.test.jsx`.
 De bout en bout dans l'app montée, monde inventé : `scripts/zwilling-nacht-1224/stufe.mjs` (annonce, délai, exécution, Rückgängig ; `NEIN=1` : « Nicht einsetzen » ; `EILT=1` : trop tard pour un délai ; trois postes ouverts, un seul écrit).

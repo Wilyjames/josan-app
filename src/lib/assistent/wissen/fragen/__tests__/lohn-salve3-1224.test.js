@@ -15,7 +15,7 @@ describe("Lohn, dritte Salve", () => {
     expect(text(frag("lohn", "Ist der November geschlossen?"))).toMatch(/^Ja, November 2026 ist geschlossen/); expect(text(frag("lohn", "Wer hat den November abgeschlossen?"))).toContain("Wer ihn geschlossen hat, ist nicht eingetragen");
   });
   it("die abgerechneten Stunden nennen keinen Betrag ; ohne das Recht auf Beträge gibt es sie nicht", () => {
-    expect(text(frag("lohn", "Wie viele Stunden hat Max Muster im November abgerechnet?"))).not.toMatch(/€/); expect(id(frag("lohn", "Wie viele Stunden hat Max Muster im November gemacht?"))).toBe("plan-f12");
+    expect(text(frag("lohn", "Wie viele Stunden hat Max Muster im November abgerechnet?"))).not.toMatch(/€/); expect(id(frag("lohn", "Wie viele Stunden hat Max Muster im November gemacht?"))).toBe("plan-f40");
     for (const d of ["einsatzleiter", "verwaltung", "qm"]) expect((frag(d, "Wie viele Leute bekommen im November Lohn?") || {}).refus?.code ?? "andere", d).not.toBe(undefined);
   });
   it("diktierte Nachricht : « dass sein Lohn freigegeben ist » wird ein Satz an diese Person", () => {

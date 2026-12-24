@@ -1,5 +1,5 @@
 // A5 (24.12.2026) — les ordres du Lohn : libérer, reprendre, rouvrir, Vorschuss, retenue, Lohnabrechnung, DATEV. Chaque ordre après le « Ja », par la vraie porte. Monde inventé.
-import { it, expect, vi, beforeEach } from "vitest";
+import { it, expect, vi, beforeEach } from "vitest"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const KARTE = {};
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
@@ -10,7 +10,7 @@ const { MEM, setDemo } = await import("../../lib/storage.js");
 const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js");
 const { auftragAusfuehren, rueckgaengigAusfuehren, rueckgaengigPlan } = await import("../../lib/assistent/auftragLauf.js");
 
-const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10);
+const JETZT = new Date(); const T = (n) => berlinTagPlus(berlinTag(JETZT), n);
 const MA = [{ id: "m1", name: "Max Muster", email: "max@beispiel.test" }, { id: "m2", name: "Erika Beispiel" }, { id: "m3", name: "Stefan Muster" }, { id: "m4", name: "Stefan Probe" }];
 const mo = (() => { let d = T(7); while (new Date(`${d}T12:00:00Z`).getUTCDay() !== 1) d = new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(0, 10); return d; })();
 const sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d));
@@ -48,6 +48,11 @@ it("lohn-freigeben : eine Person nach dem Ja, einmal ; das Zurück nimmt sie wie
   const m = hin(); const b = await ist(`Gib den Lohn von Max Muster im ${monatText(m)} frei`, "lohn-freigeben", { kontext: L }); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen[0]).toEqual(["Monat", monatText(m)]); expect(b.entwurf.zeilen[1]).toEqual(["Person", "Max Muster"]); expect(b.entwurf.zeilen[2][1]).toMatch(/€$/u); expect(fr()).toEqual({});
   const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(fr()).toEqual({ [`${m}|m1`]: "freigegeben" }); expect(grund(await karte(`Gib den Lohn von Max Muster im ${monatText(m)} frei`, { kontext: L }))).toContain("schon freigegeben");
   expect((await ja(b, L)).bericht[0].ergebnis.neu).toEqual([]); expect((await zurueck(lauf)).ok).toBe(true); expect(fr()[`${m}|m1`]).not.toBe("freigegeben"); expect((await zurueck(lauf)).ok).toBe(false);
+});
+it("lohn-freigeben : zwei Personen in einem Satz, eine Karte ; eine Person ohne Abrechnung wird genannt", async () => {
+  const m = hin(); const b = await ist(`Gib den Lohn von Max Muster und Erika Beispiel im ${monatText(m)} frei`, "lohn-freigeben", { kontext: L }); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen[1]).toEqual(["Personen (2)", "Erika Beispiel, Max Muster"]);
+  const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(fr()).toEqual({ [`${m}|m1`]: "freigegeben", [`${m}|m2`]: "freigegeben" });
+  expect(grund(await karte(`Gib den Lohn von Max Muster und Stefan Probe im ${monatText(m)} frei`, { kontext: L }))).toContain("Stefan Probe: in diesem Monat keine Abrechnung");
 });
 it("lohn-freigeben : alle, wer nicht geht, wird genannt ; ein geänderter Betrag : nichts", async () => {
   const m = hin(); MEM["state:lohnsaetze"].loehne.m2 = {}; const b = await ist(`Gib alle Löhne im ${monatText(m)} frei`, "lohn-freigeben", { kontext: L }); expect(b.blockiert, grund(b)).toBe(false); expect(wort(b)).toMatch(/Nicht dabei: Erika Beispiel: Schicht ohne Stundensatz \(\d+×\)/); const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(fr()).toEqual({ [`${m}|m1`]: "freigegeben" });

@@ -24,8 +24,8 @@ const andererOrt = (a, b) => !!clean(a.baustelle) && !!clean(b.baustelle) && cle
 const dieselbe = (a, b) => (a.maId && b.maId ? String(a.maId) === String(b.maId) : gleicherName(a.name, b.name));
 
 /** Les conflits qui touchent la semaine `week`. → [{ name, maId, d, datum, a, b }] ; `d` : le jour de la deuxième Schicht dans cette semaine (ou de la première, si la deuxième est ailleurs). */
-export function zweiOrteDerWoche({ week, weeks = null } = {}) {
-  if (!zweiOrteAn() || !week || !Array.isArray(week.blocks) || !week.monday) return [];
+export function zweiOrteDerWoche({ week, weeks = null, immer = false } = {}) {   // `immer` : le bouton du Zwilling, qui a sa propre clé
+  if ((!immer && !zweiOrteAn()) || !week || !Array.isArray(week.blocks) || !week.monday) return [];
   const alle = Array.isArray(weeks) && weeks.some((w) => w && w.tag === week.tag) ? weeks.map((w) => (w && w.tag === week.tag ? week : w)).filter(Boolean) : [week];
   return ruheVerstoesse({ weeks: alle }).filter((v) => v.ueberschneidung && andererOrt(v.vonE, v.zuE) && dieselbe(v.vonE, v.zuE) && (v.vonE.weekTag === week.tag || v.zuE.weekTag === week.tag)).map((v) => {
     const d = v.zuE.weekTag === week.tag ? v.zuE.tag : v.vonE.tag;
@@ -34,8 +34,8 @@ export function zweiOrteDerWoche({ week, weeks = null } = {}) {
 }
 
 /** Ceux qui se règlent encore : la deuxième Schicht n'a pas commencé. `nur` { name, maId } : une seule personne. */
-export function zweiOrteKommend({ week, nur = null, jetzt = null } = {}) {
-  const l = zweiOrteDerWoche({ week }).filter((k) => !nur || dieselbe(k, nur)); if (!l.length) return l;
+export function zweiOrteKommend({ week, nur = null, jetzt = null, immer = false } = {}) {
+  const l = zweiOrteDerWoche({ week, immer }).filter((k) => !nur || dieselbe(k, nur)); if (!l.length) return l;
   const n = jetzt || new Date(), tag = berlinTag(n), uhr = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(n);
   return l.filter((k) => k.datum > tag || (k.datum === tag && k.b.zeit.split("–")[0].padStart(5, "0") > uhr));
 }

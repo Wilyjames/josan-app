@@ -113,3 +113,4 @@ export const koTueren = () => ({
     const R = await fuRepo(); return schreiben(async () => { if (g.vorher) await R.versicherungSpeichern({ ...g.vorher, rolle, schreibRechte }); else await R.versicherungLoeschen({ id: g.id, grund: RUECKNAHME, rolle, schreibRechte }); return { ok: true }; });
   },
 });
+export const policeStand = (v) => standVon(v);   // A4 24.12 : dieselbe Fassung für den Zwilling (zwilling/loesen/u-ressourcen-tueren.js)
