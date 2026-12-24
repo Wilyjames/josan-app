@@ -12,7 +12,8 @@
 //    haupt         true : le bouton plein. Un seul par cause et par sorte de Ding ; les autres sont les autres chemins
 //    einzeln       true : aussi sur chaque ligne            nurEinzeln: true : seulement sur une ligne ou sur la carte d'une chose
 //    knopf(n, dinge)    le mot du bouton, avec son effet et son nombre : « 6 Personen jetzt erinnern »
-//    kurz          facultatif : le mot sur une ligne, « Erinnern »
+//    kurz          facultatif : le mot sur une ligne, « Erinnern » ; ou kurz(n, dinge)
+//    wissen        facultatif : le nom d'une porte qui LIT seulement et calcule d'avance ; les boutons sont montrés tout de suite, puis refaits avec les noms (« … einsetzen »)
 //    wirkung(n, dinge)  une phrase : ce que l'appui fait
 //    recht         ['kraftstoff', …] un de ces droits d'écriture suffit (lib/roles.js#darfSchreiben) ; null : tout profil du bureau
 //    passt(ding, wer)   facultatif : cette solution vaut-elle pour cette chose (et pour ce profil) ? (« pruefen » : anfrage:… ou ln:…)
