@@ -40,7 +40,7 @@ describe('die Stadt', () => {
   })
 })
 describe('der Anstoß', () => {
-  const o = (x) => ({ an: () => true, wer: () => 'k', profil: () => 'chefin', darf: async () => true, liste: vi.fn(async () => {}), stadt: vi.fn(async () => {}), ...x })
+  const o = (x) => ({ an: () => true, wer: () => 'k', profil: () => 'chefin', darf: async () => true, seiten: vi.fn(async () => {}), liste: vi.fn(async () => {}), stadt: vi.fn(async () => {}), ...x })
   it('Schlüssel AUS: nichts, auch kein Merken ; AN: Liste, dann Stadt, einmal je Sitzung', async () => {
     const a = o({ an: () => false }); expect(await vorbereiten(a)).toBe(false); expect(a.liste).not.toHaveBeenCalled()
     const b = o(); expect(await vorbereiten(b)).toBe(true); expect(await vorbereiten(b)).toBe(false); expect(b.liste).toHaveBeenCalledTimes(1); expect(b.stadt).toHaveBeenCalledTimes(1); expect(b.liste.mock.invocationCallOrder[0]).toBeLessThan(b.stadt.mock.invocationCallOrder[0])

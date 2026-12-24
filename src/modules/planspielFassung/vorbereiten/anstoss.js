@@ -1,6 +1,6 @@
 // ============================================================
 //  DAS ERSTE ÖFFNEN IM VORAUS (Z1, 24.12.2026) — read_from["planspiel:vorbereiten_1224"] === "an" (AUS par défaut ; fiche docs/schalter/planspiel-vorbereiten-1224.md).
-//  Auf jeder Seite des Büros: Hat dieses Konto noch keine aufgehobene Lesung, wird sie einmal gerechnet, wenn die App ruht und sichtbar ist. Erst « Mein Überblick », dann die Stadt.
+//  Auf jeder Seite des Büros: Hat dieses Konto noch keine aufgehobene Lesung, wird sie einmal gerechnet, wenn die App ruht und sichtbar ist. Erst Leitwerk und Zwilling-Steuerung (zwei kurze Lesungen, nur Leitung), dann « Mein Überblick », dann die Stadt.
 //  Liegt schon etwas da, gleich wie alt: nichts. Einmal je Sitzung, Konto und Profil. AUS: kein Aufruf, kein Code geladen.
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
@@ -24,6 +24,19 @@ export async function listeVorbereiten(profil, { teile = null, maxMs = LISTE_MAX
   try { await new Promise((ok) => { const sieh = () => { const s = B.stand(); if (!s.rechnet) ok(); }; uhr = setTimeout(ok, maxMs); ab = B.abonnieren(sieh); sieh(); }); } finally { clearTimeout(uhr); if (ab) ab(); B.halt(); }
   return true;
 }
+/** 24.12: Leitwerk und Zwilling-Steuerung, für die Leitung (nur sie hat beide im Menü): Code und eine Lesung, damit die Seite sofort steht. Was fehlt, liest die Seite selbst, wie bisher. */
+const LEITUNG = ["chefin", "master"];
+export async function seitenVorbereiten(profil, { leitwerk = async () => {
+  const [{ tagesberichtAn }] = await Promise.all([import("../../tagesbericht/schalter.js")]); if (tagesberichtAn() !== true) return;
+  await Promise.all([import("../../tagesbericht/index.js"), import("./leitwerk.js").then((m) => m.leitwerkLesen())]);
+}, steuerung = async () => {
+  const [{ steuerungNeuAn }, { reglerAn }] = await Promise.all([import("../../zwillingNeu/steuerung/schalter.js"), import("../../zwillingRegler/etape7/stand.js")]); if (!steuerungNeuAn() || !reglerAn()) return;
+  const [{ steuerungLesen }, { merken }] = await Promise.all([import("../../zwillingNeu/steuerung/lesen.js"), import("./gemerkt.js"), import("../../zwillingNeu/steuerung/Eingang.jsx")]); merken("steuerung", await steuerungLesen());
+} } = {}) {
+  if (!LEITUNG.includes(profil)) return false;
+  for (const f of [steuerung, leitwerk]) { try { await f(); } catch (e) { console.warn("[vorbereiten]", String((e && e.message) || e).slice(0, 200)); } }
+  return true;
+}
 /** Die Stadt, nur für wen sie offen ist: zuerst der Katalog in Stücken (SRV2, teileVorab.js: höchstens einmal je Stunde, meist 4 KB), auch wenn schon eine Lesung liegt ; dann die Lesung selbst. */
 export async function stadtTeile(profil, { offen = async (p) => (await import("../../planspiel1215/host/fassungRecht1223.js")).fassungFuer(p, (await import("../../planspiel1215/host/schalter.js")).fassungAn), katalog = async () => (await import("../direkt/arbeiter/teileVorab.js")).teileVorab({ sb: (await import("../../../supabase.js")).supabase, konto: window.storage.kontoId() }), sparen = () => !!(globalThis.navigator && navigator.connection && navigator.connection.saveData) } = {}) {
   if (!(await offen(profil))) return false;
@@ -34,13 +47,13 @@ async function stadt(profil) {
   if (!(await stadtTeile(profil))) return false;
   const { aufgehobenAm, stadtVorbereiten } = await import("./stadt.js"); return (await aufgehobenAm()) === null ? stadtVorbereiten({ profil }) : false;   // nicht gelesen: nicht geraten, beim nächsten Start
 }
-const ausDerApp = { an: vorbereitenAn, wer: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, profil: () => (verlaufAkteur() || {}).drole || null, darf: async (p) => (await import("../../planspiel1215/host/schalter.js")).PLANSPIEL_PROFILE.includes(p), liste: listeVorbereiten, stadt };
+const ausDerApp = { an: vorbereitenAn, wer: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, profil: () => (verlaufAkteur() || {}).drole || null, darf: async (p) => (await import("../../planspiel1215/host/schalter.js")).PLANSPIEL_PROFILE.includes(p), seiten: seitenVorbereiten, liste: listeVorbereiten, stadt };
 
 /** Ein Lauf. Ein Fehler kostet nichts: das Öffnen rechnet dann wie bisher. */
 export async function vorbereiten(o = ausDerApp) {
   const wer = o.wer(), profil = o.profil(), k = `${wer}|${profil}`; if (!o.an() || !wer || !profil || GETAN.has(k)) return false;
   GETAN.add(k); if (!(await o.darf(profil))) return false;
-  for (const f of [o.liste, o.stadt]) { if (o.wer() !== wer || o.profil() !== profil) return false; try { await f(profil); } catch (e) { console.warn("[vorbereiten]", String((e && e.message) || e).slice(0, 200)); } }
+  for (const f of [o.seiten, o.liste, o.stadt]) { if (o.wer() !== wer || o.profil() !== profil) return false; try { await f(profil); } catch (e) { console.warn("[vorbereiten]", String((e && e.message) || e).slice(0, 200)); } }
   return true;
 }
 /** Aus der Hülle der App. Rückgabe: abbrechen. */
