@@ -16,7 +16,7 @@ import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js"; import
 import { istHM } from "../../lib/bugs947/zeit.js";
 import { DAYS, DAYS_S, dateLabel, dayDate, isoDay, isoWeek, monthKey, monthLabel, tageBis } from "../../lib/dates.js";
 import { PDF_ACCEPT, nurPdfPruefen } from "../../lib/dokument/nurPdf.js"; import { lnFotosAlsPdf, lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../lib/lnPapier.js";   // P75 D9 : sous ln:foto_pdf AUS, la piece passe telle quelle
-import { WARTET_TEXT, rueckmeldung, wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js";
+import { WARTET_TEXT, rueckmeldung, wartetInSchlange, PROBLEM_WARTET } from "../../lib/ehrlicheRueckmeldung.js";
 import { dateiEntfernen, downloadText, prepFile, saveFile } from "../../lib/files.js";
 import { clean, fmtCountdown, fmtH, gleicherName, normTel, slug, uid } from "../../lib/format.js";
 import { frage } from "../../lib/frage.js";
@@ -311,7 +311,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
     const dd=prob.date?` ${dateLabel(prob.date)}`:"";const m={id:uid(),maId:me.id,name,from:"ma",topic:"problem",
       text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true};const gespeichert=setMsgs(p=>[...(p||[]),m]);
     const merkProb=prob;setProb(null);setPtxt("");let ok;try{const urteil=await Promise.resolve(gespeichert).then(x=>x,()=>"fehler");if(urteil===false||urteil==="fehler"){setProb(merkProb);setPtxt(ptxt);if(urteil==="fehler")toast(tt("Problem NICHT gemeldet — die Meldung wurde nicht gespeichert. Bitte erneut versuchen."),"err");return;}ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text, von: name});}finally{bstLaufend.current.delete("problem");}   // AUDIT A1 (30.11) : le verdict de setMsgs est LU — refusé : ni cloche vers une Meldung absente, ni « gemeldet », la feuille et le texte restent · G2 (vague 4) : refusé (false), App.jsx l.1965 a dit le refus et retiré l'entrée (couche G2MSGS) → aucun second toast ici ; promesse rejetée (rien de dit) → le toast d'ici
-    ok?toast(tt("Problem gemeldet — Einsatzleitung & Cockpit sind informiert")):toast(tt("Problem im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");};
+    if(wartetInSchlange("state:msgs"))return toast(tt(PROBLEM_WARTET),"warn");ok?toast(tt("Problem gemeldet — Einsatzleitung & Cockpit sind informiert")):toast(tt("Problem im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");};
   // ============================================================
   //  08.10.2026 · Wortlaut 477 et clause 460 — LE BOUTON « BROWSER-ERINNERUNG »
   //  ÉTAIT UNE SECONDE PORTE DE PERMISSION, ET IL MENTAIT.

@@ -204,7 +204,7 @@ const SPIEGELSTAND=(k)=>"spiegelstand:"+k;
 const spiegelStandMerken=(k,erw)=>{
   if(SPIEGEL_AUS(k)||!erw||typeof erw!=="object")return;
   try{localStorage.setItem(SPIEGELSTAND(k),
-    JSON.stringify({da:!!erw.da,v:erw.v==null?null:erw.v}));}catch{/* quota plein → tant pis */}
+    JSON.stringify({da:!!erw.da,v:erw.v==null?null:erw.v,am:Date.now()}));}catch{/* quota plein → tant pis */}
 };
 /** La version que portait le dernier état LU ou ÉCRIT avec succès sur cet
  *  appareil — `null` quand cette clef n'a jamais abouti ici. */
@@ -488,7 +488,7 @@ const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===fals
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
-      if(istSitzungTot(e)){sitzungTotMelden();if(aus&&typeof aus==="object")aus.gefallen="sitzung";}else{leseFehlerMelden(key,e);leseOhneVersion.add(key);if(aus&&typeof aus==="object")aus.gefallen="netz";}   // F27 (11.11.2026) : la chute se dit AUSSI à l'appelant qui la demande (`sGetStand`) · G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien » · H2 · 492 : et elle est notée sans version (un seul `istSitzungTot` par attrapeur, n339 ⑲)
+      if(istSitzungTot(e)){sitzungTotMelden();if(aus&&typeof aus==="object")aus.gefallen="sitzung";}else{leseFehlerMelden(key,e,kopieDa(key));leseOhneVersion.add(key);if(aus&&typeof aus==="object")aus.gefallen="netz";}   // F27 (11.11.2026) : la chute se dit AUSSI à l'appelant qui la demande (`sGetStand`) · G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien » · H2 · 492 : et elle est notée sans version (un seul `istSitzungTot` par attrapeur, n339 ⑲)
       if(!fremdImGeste)versionen.parken=key;if(!fremdImGeste)versionen.delete(key);   // version inconnue → pas de CAS au prochain write · PR-dispo-c-08 : la chute d'une relecture d'écran n'efface pas la version du geste en cours
       // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
       // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
@@ -505,7 +505,7 @@ const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===fals
  *  distingue pas « absent » de « injoignable ». Ici : `{ wert, gefallen }` — `wert` est exactement ce que `sGet`
  *  rend ; `gefallen` vaut `null` (lue au serveur, ou démo / poste seul), `"netz"` (lecture tombée : `wert` est le
  *  miroir ou le repli) ou `"sitzung"` (session morte). Banc : src/__tests__/l-storage-1111/f27-sget-stand-sagt-gefallen.test.js */
-export async function sGetStand(rohKey,fb){const aus={gefallen:null};const wert=await sGet(rohKey,fb,aus);return{wert,gefallen:aus.gefallen};}
+export async function sGetStand(rohKey,fb){const aus={gefallen:null};const wert=await sGet(rohKey,fb,aus);return{wert,gefallen:aus.gefallen};}/** MA-1 24.12 : l'heure du dernier échange réussi (lu ou écrit) de cette clé sur cet appareil, en ms ; `null` si inconnue. */export function kopieVom(rohKey){const key=echteKey(rohKey);if(SPIEGEL_AUS(key))return null;try{const o=JSON.parse(localStorage.getItem(SPIEGELSTAND(key))||"null");return o&&Number.isFinite(o.am)?o.am:null;}catch{return null;}}function kopieDa(key){try{return MEM[key]!=null||ausstandWert(key)!=null||spiegelLesen(key,undefined)!=null;}catch{return false;}}   // MA-1 24.12 : la lecture tombée dit s'il reste une copie sur l'appareil (sans copie, l'écran ne montre que le repli)
 // ============================================================
 //  26.10.2026 · PERF WP3 — LIRE PLUSIEURS CLEFS NOMMÉES D'UN COUP.
 //
@@ -1601,7 +1601,7 @@ async function ausstandSendenIntern(){
       // en differe. Elle reste dans la file (rien n'est perdu), elle porte
       // desormais son motif, et — comme au n°404 — elle attend un geste
       // (`ausstandBestaetigen`) au lieu de repartir seule par-dessus l'autre.
-      if(istKollision(e)&&e.ficheKonflikt){teilVerweigertMerken(key);zurueckgehalten++;if(!abbruch)abbruch={grund:"kollision",key};console.warn("[storage] "+e.message+":",key);continue;}if(istKollision(e)){ausstandGrundSetzen(key,"kollision");try{if(await ausstandSelbstErledigen(key,{...o[key],grund:"kollision"},{serverStand:e.serverStand||null})==="gesendet"){gesendet++;continue;}}catch{/* repart seule au tour suivant */}zurueckgehalten++;
+      if(istKollision(e)&&e.ficheKonflikt){teilVerweigertMerken(key,{kollision:true});zurueckgehalten++;if(!abbruch)abbruch={grund:"kollision",key};console.warn("[storage] "+e.message+":",key);continue;}if(istKollision(e)){ausstandGrundSetzen(key,"kollision");try{if(await ausstandSelbstErledigen(key,{...o[key],grund:"kollision"},{serverStand:e.serverStand||null})==="gesendet"){gesendet++;continue;}}catch{/* repart seule au tour suivant */}zurueckgehalten++;
         // La collision RETIENT une saisie qui ne repartira plus seule : c'est
         // une coupure, même si la boucle continue. La PREMIÈRE fait foi — la
         // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
@@ -2379,7 +2379,7 @@ export function ueberschriebeneWerte(){
     for(const k of Object.keys(o))if(!Array.isArray(o[k]))o[k]=[o[k]];return o;}catch{return{};}
 }
 async function verweigertBeiseitelegen(key,eintrag,fehler=null){
-  const sg=fehler&&abgelehntGrundAn()?serverGrundAus(fehler):null; const neu={...eintrag,...(sg?{serverGrund:sg}:{}),verworfenAm:Date.now(),   /* UI-TEXTE 1119 (a50h) : AN = la cause du refus serveur, pour le bandeau */
+  const sg=fehler&&abgelehntGrundAn()?serverGrundAus(fehler):null; const neu={...eintrag,...(sg?{serverGrund:sg}:{}),...(fehler?{teilFehler:teilFehlerArt(fehler)}:{}),verworfenAm:Date.now(),   /* UI-TEXTE 1119 (a50h) : AN = la cause du refus serveur, pour le bandeau */
     verworfenGrund:BEISEITE_GRUND,verworfenVon:null,gesehen:false};   /* K3-FIX-BEISEITE 29.10 : `gesehen:false` — chaque mise de côté se dit (OfflineLeiste), même la deuxième après « Wiederherstellen » */
   if(!korbAnhaengen(key,neu))return"offen";   // K1-BAU-MAT3 (M1) : la 2e et la 3e mise de côté s'ajoutent, la 1re reste
   const n={...ausstandLesen()};fileJournal("beiseitegelegt",key,n[key]);delete n[key];ausstandSchreiben(n);basisVergessen(key);
@@ -2794,15 +2794,15 @@ export const TEIL_AUTO_MAX=3;
 function teilAutoAus(eintrag){return !!eintrag&&(Number(eintrag.teilVersuche)||0)>=TEIL_AUTO_MAX;}
 function teilFehlerArt(e){
   const code=String(e&&e.code||"").slice(0,12),st=Number(e&&e.status),msg=String(e&&e.message||"");
-  const art=e&&e.kollision?"kollision":code==="42501"||st===403||/Keine Berechtigung/i.test(msg)?"recht"
+  const art=e&&e.kollision?"kollision":/_monat_zu\b/.test(String(e&&e.hint||e&&e.cause&&e.cause.hint||""))||/Monat\b.*(ab)?geschlossen/i.test(msg)?"monat_zu":code==="42501"||st===403||/Keine Berechtigung/i.test(msg)?"recht"
     :code==="PGRST202"||code==="42883"||st===404?"fehlt":code==="54000"||st===413?"zu_gross"
     :/^(22|23)/.test(code)?"form":"sonst";
   return {art,code:code||null,status:Number.isFinite(st)?st:null};
 }
-const TEIL_GRUND_TEXT={recht:"keine Berechtigung für diesen Eintrag",kollision:"jemand anderes hat diesen Eintrag geändert",
+const TEIL_GRUND_TEXT={monat_zu:"Der Monat ist abgeschlossen",recht:"keine Berechtigung für diesen Eintrag",kollision:"jemand anderes hat diesen Eintrag geändert",
   form:"der Server hat den Inhalt als ungültig abgelehnt",zu_gross:"die Eingabe ist für den Server zu groß",
   fehlt:"die Server-Funktion fehlt noch (Update ausstehend)"};
-function teilMitGrund(x){
+/** 24.12 · A5 : le motif d'une saisie refusée (en file ou mise de côté), en allemand ; « » s'il n'y en a pas. */ export function refusText(e){const f=e&&e.teilFehler;return f&&f.art?TEIL_GRUND_TEXT[f.art]||"":"";} function teilMitGrund(x){
   const e=ausstandLesen()[x.key]||{},f=e.teilFehler||null;
   const art=f&&f.art?f.art:null;
   const teilText=!art?"vom Server abgelehnt":TEIL_GRUND_TEXT[art]||`vom Server abgelehnt (Code ${f.code||f.status||"?"})`;
@@ -2812,7 +2812,7 @@ function teilMitGrund(x){
 // (server = le dernier état lu du serveur, le miroir) ou null ; sans entrée en file, la saisie « automatisch beiseitegelegt » au Papierkorb
 // (grund « beiseitegelegt », K1-MATERIAL-FIX-2 : c'est là que Prod les a mises, 3 × le 30.10). Lecture seule : ni la file ni le Papierkorb ne sont touchés.
 // K1-BAU-MAT3 (M1) : le Papierkorb est une liste par clé — `alle` porte les AUTRES saisies mises de côté de la clé (la plus récente reste `json`).
-export function ausstandEintrag(rohKey){if(DEMO||!istTeamModus())return null;const key=echteKey(rohKey);const id=kontoAngleichen();const beiseite=(korbListenLesen()[key]||[]).filter((k)=>k.verworfenGrund===BEISEITE_GRUND&&typeof k.json==="string"&&(!k.konto||!id||k.konto===id));let e=ausstandLesen()[key];if(!e||typeof e.json!=="string"){const k=beiseite[beiseite.length-1];e=k?{...k,grund:"beiseitegelegt"}:null;}if(!e)return null;const alle=beiseite.map((k)=>k.json).filter((j)=>j!==e.json);let server=null;try{server=typeof localStorage!=="undefined"?localStorage.getItem("spiegel:"+key):null;}catch{/* miroir illisible : server reste null */}return {json:e.json,grund:e.grund||"netz",teilVersuche:Number(e.teilVersuche)||0,server,alle};}
+export function ausstandEintrag(rohKey){if(DEMO||!istTeamModus())return null;const key=echteKey(rohKey);const id=kontoAngleichen();const beiseite=(korbListenLesen()[key]||[]).filter((k)=>k.verworfenGrund===BEISEITE_GRUND&&typeof k.json==="string"&&(!k.konto||!id||k.konto===id));let e=ausstandLesen()[key];if(!e||typeof e.json!=="string"){const k=beiseite[beiseite.length-1];e=k?{...k,grund:"beiseitegelegt"}:null;}if(!e)return null;const alle=beiseite.map((k)=>k.json).filter((j)=>j!==e.json);let server=null;try{server=typeof localStorage!=="undefined"?localStorage.getItem("spiegel:"+key):null;}catch{/* miroir illisible : server reste null */}return {json:e.json,grund:e.grund||"netz",teilVersuche:Number(e.teilVersuche)||0,server,alle,...(e.vorab?{vorab:true}:{}),...(e.teilFehler?{teilFehler:e.teilFehler}:{})};}
 
 // ============================================================
 //  K1-UMZUG-U1 · KERN (31.10.2026, Koordinator #43 6541892984, KV-PLAN

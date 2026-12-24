@@ -7,11 +7,12 @@
 // ============================================================
 const txt = (v) => (v == null ? "" : String(v)).replace(/\s+/g, " ").trim();
 export const JOSAN_AKTION = "assistent_anfrage_gesendet"; export const JOSAN_ZURUECK = "assistent_auftrag_zurueckgenommen"; export const JOSAN_AKTIONEN = Object.freeze([JOSAN_AKTION, JOSAN_ZURUECK]);
-export const AUSGANG = Object.freeze({ GANZ: "ganz", TEIL: "teilweise", NICHTS: "nichts", ZURUECK: "zurueck", ZURUECK_TEIL: "zurueck_teilweise" });
-const WORT = Object.freeze({ ganz: "ausgeführt", teilweise: "nur teilweise ausgeführt", nichts: "ging nicht" });
+export const AUSGANG = Object.freeze({ GANZ: "ganz", TEIL: "teilweise", NICHTS: "nichts", ZURUECK: "zurueck", ZURUECK_TEIL: "zurueck_teilweise", UNKLAR: "unklar" });
+const WORT = Object.freeze({ ganz: "ausgeführt", teilweise: "nur teilweise ausgeführt", nichts: "ging nicht", unklar: "nicht bestätigt, bitte prüfen" });
 
 export function ausgangVon(bericht) {
   const l = Array.isArray(bericht) ? bericht : []; const n = l.filter((b) => b && b.stand === "durch").length;
+  if (l.some((b) => b && (b.stand === "unklar" || b.stand === "wartet"))) return AUSGANG.UNKLAR;   // 24.12 : le serveur n'a pas confirmé
   return !n ? AUSGANG.NICHTS : n === l.length ? AUSGANG.GANZ : AUSGANG.TEIL;
 }
 

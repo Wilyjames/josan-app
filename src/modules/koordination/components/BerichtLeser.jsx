@@ -76,7 +76,7 @@ import {
   // PURE : un banc doit pouvoir la jouer sans rendre un seul pixel.
   LESER_BREITE_MIN, LESER_BREITE_MAX, leserBreiteKlemmen,
   leserBreiteLesen, leserBreiteSchreiben, kennzahlWert,
-} from "../logic.js";
+} from "../logic.js"; import { kennzahlWort } from "../kennzahlWorte.js";
 
 const rolleName = (r) => tt(DROLE_LABEL[r] || r || "");
 // ------------------------------------------------------------
@@ -414,7 +414,7 @@ export default function BerichtLeser({
           <dl className="blr-kz-l">
             {kennzahlen.map((k) => (
               <div key={k.schluessel}>
-                <dt>{k.schluessel}</dt>
+                <dt>{tt(kennzahlWort(k.schluessel, bericht.abteilung))}</dt>
                 <dd className="num">{kennzahlWert(k.schluessel, k.wert)}</dd>
               </div>
             ))}

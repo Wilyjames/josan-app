@@ -23179,7 +23179,7 @@
      ],
      "gesteId": "tagesbericht.ablaufVorlageSpeichern",
      "geste": "src/modules/tagesbericht/ablaufRepository.js:85",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:146",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:147",
      "rechtZeile": "supabase/migrations/20261125270000_tagesbericht_ablauf.sql:212",
      "ausloeser": {
       "art": "klick"
@@ -23189,7 +23189,7 @@
        "art": "toast",
        "typ": "Meldung « Ablauf gespeichert. » à l'écran seulement",
        "an": [],
-       "beleg": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:121"
+       "beleg": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:122"
       }
      ],
      "quelle": "D2"
@@ -23209,7 +23209,7 @@
      ],
      "gesteId": "tagesbericht.qeAnlegen",
      "geste": "src/modules/tagesbericht/ablaufRepository.js:107",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:174",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:175",
      "rechtZeile": "supabase/migrations/20261202000100_netz_qe_saisie.sql:149",
      "ausloeser": {
       "art": "klick"
@@ -23241,7 +23241,7 @@
      ],
      "gesteId": "tagesbericht.ablaufStarten",
      "geste": "src/modules/tagesbericht/ablaufKette.js:155",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:204",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:205",
      "rechtZeile": "src/lib/roles.js:1721",
      "ausloeser": {
       "art": "klick"
@@ -23408,7 +23408,7 @@
      ],
      "gesteId": "tagesbericht.ablaufDossierLeitung",
      "geste": "src/modules/tagesbericht/ablaufKette.js:155",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:315",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:316",
      "rechtZeile": "src/lib/roles.js:1721",
      "ausloeser": {
       "art": "klick"
@@ -24457,7 +24457,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.netzSteuerungUebernehmen",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:447",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:433",
      "schirm": "src/modules/tagesbericht/components/NetzSteuerung.jsx:300",
      "rechtZeile": "supabase/migrations/20261201003100_netz_steuerung.sql:111",
      "ausloeser": {
@@ -24635,7 +24635,7 @@
        "art": "cloche",
        "typ": "der Zuständige des Schritts, dessen Reihenfolge, Ende oder Automatik sich ändert, wird nicht benachrichtigt",
        "an": [],
-       "beleg": "src/modules/tagesbericht/schrittSteuerung.js:116",
+       "beleg": "src/modules/tagesbericht/schrittSteuerung.js:115",
        "soll": true
       }
      ],
@@ -24655,7 +24655,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.schrittSteuerungZuruecksetzen",
-     "geste": "src/modules/tagesbericht/schrittSteuerung.js:125",
+     "geste": "src/modules/tagesbericht/schrittSteuerung.js:124",
      "schirm": "src/modules/tagesbericht/components/SchrittSteuerung.jsx:285",
      "rechtZeile": "supabase/migrations/20261204201000_netz_schritt_steuerung.sql:533",
      "ausloeser": {
@@ -24672,7 +24672,7 @@
        "art": "verlauf",
        "typ": "Zeile « Zurückgesetzt » in der Versionsgeschichte",
        "an": [],
-       "beleg": "src/modules/tagesbericht/schrittSteuerung.js:311"
+       "beleg": "src/modules/tagesbericht/schrittSteuerung.js:310"
       }
      ],
      "quelle": "D2"
@@ -24691,7 +24691,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.netzSchutzEinstufen",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:492",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:478",
      "schirm": "src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:94",
      "rechtZeile": "supabase/migrations/20261202000480_netz_schutz_erweitert.sql:1081",
      "ausloeser": {
@@ -24865,7 +24865,7 @@
        "art": "cloche",
        "typ": "die Zuständige der Schritte, die auf Stufe 3 wechseln, erfahren nicht, dass das Netz allein handeln wird",
        "an": [],
-       "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:107",
+       "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:106",
        "soll": true
       }
      ],
@@ -24885,7 +24885,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.stufe3VorschlagZuruecksetzen",
-     "geste": "src/modules/tagesbericht/stufe3Vorschlag.js:112",
+     "geste": "src/modules/tagesbericht/stufe3Vorschlag.js:111",
      "schirm": "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:209",
      "rechtZeile": "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:238",
      "ausloeser": {
@@ -24971,7 +24971,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.netzVerbindungEntscheiden",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:412",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:398",
      "schirm": "src/modules/tagesbericht/components/NetzVerbindungen.jsx:149",
      "rechtZeile": "supabase/migrations/20261128900200_netz_draht_entscheidungen.sql:105",
      "ausloeser": {
@@ -25007,7 +25007,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.netzSteuerungZuruecksetzen",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:458",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:444",
      "schirm": "src/modules/tagesbericht/components/NetzSteuerung.jsx:348",
      "rechtZeile": "supabase/migrations/20261201003100_netz_steuerung.sql:111",
      "ausloeser": {
@@ -25121,7 +25121,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.netzVorschlagAnnehmen",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:63",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:64",
      "schirm": "src/modules/tagesbericht/components/NetzVorschlaege.jsx:137",
      "rechtZeile": "supabase/migrations/20261128900300_netz_vorschlaege.sql:260",
      "ausloeser": {
@@ -25157,7 +25157,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.netzVorschlagVerwerfen",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:63",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:64",
      "schirm": "src/modules/tagesbericht/components/NetzVorschlaege.jsx:124",
      "rechtZeile": "supabase/migrations/20261128900300_netz_vorschlaege.sql:260",
      "ausloeser": {
@@ -28396,7 +28396,7 @@
      ],
      "gesteId": "kraftstoff.tankbelegDirektAnlegen",
      "geste": "src/modules/kraftstoff/repository.js:2927",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:660",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:668",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
       "art": "klick"
@@ -28453,7 +28453,7 @@
      ],
      "gesteId": "kraftstoff.tankbelegDirektLoeschen",
      "geste": "src/modules/kraftstoff/repository.js:2928",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1493",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1501",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
       "art": "klick"
@@ -29986,7 +29986,7 @@
      "profil": "mitarbeiter",
      "gesteId": "material.rueckgabeEinreichen",
      "geste": "src/modules/material/repository.js:2941",
-     "schirm": "src/modules/material/components/MaterialMaBereich.jsx:595",
+     "schirm": "src/modules/material/components/MaterialMaBereich.jsx:596",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -30201,7 +30201,7 @@
      ],
      "gesteId": "material.verlustMaEntscheiden",
      "geste": "src/modules/material/repository.js:2963",
-     "schirm": "src/modules/material/components/VerlustMelden.jsx:141",
+     "schirm": "src/modules/material/components/VerlustMelden.jsx:146",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -30245,7 +30245,7 @@
      ],
      "gesteId": "material.verlustFeststellen",
      "geste": "src/modules/material/repository.js:2965",
-     "schirm": "src/modules/material/components/VerlustMelden.jsx:71",
+     "schirm": "src/modules/material/components/VerlustMelden.jsx:76",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -30261,7 +30261,7 @@
        "art": "glocke",
        "typ": "verlust_verschuldet",
        "an": [],
-       "beleg": "src/modules/material/components/VerlustMelden.jsx:77"
+       "beleg": "src/modules/material/components/VerlustMelden.jsx:82"
       },
       {
        "art": "verlauf",
@@ -30333,7 +30333,7 @@
      ],
      "gesteId": "material.verlustNachtraeglichStornieren",
      "geste": "src/modules/material/repository.js:2966",
-     "schirm": "src/modules/material/components/VerlustMelden.jsx:90",
+     "schirm": "src/modules/material/components/VerlustMelden.jsx:95",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -31596,7 +31596,7 @@
      ],
      "gesteId": "unterkunft.kautionBuchen",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:176",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:40",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:52",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -31637,7 +31637,7 @@
      ],
      "gesteId": "unterkunft.schluesselAusgeben",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:177",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:42",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:55",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -31670,7 +31670,7 @@
      ],
      "gesteId": "unterkunft.protokollAnlegen",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:179",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:46",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:60",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -31703,7 +31703,7 @@
      ],
      "gesteId": "unterkunft.schluesselZurueck",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:178",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:69",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:83",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -35230,7 +35230,7 @@
        "art": "glocke",
        "typ": "fahrgemeinschaft_geaendert",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:44"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:45"
       }
      ],
      "quelle": "D3"
@@ -35347,13 +35347,13 @@
        "art": "glocke",
        "typ": "fahrgemeinschaft_geaendert",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:49"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:50"
       },
       {
        "art": "zurueckziehen",
        "typ": "fahrgemeinschaft_fahrer_fehlt",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:37"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:38"
       }
      ],
      "quelle": "D3"
@@ -35392,13 +35392,13 @@
        "art": "glocke",
        "typ": "fahrgemeinschaft_geaendert",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:60"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:61"
       },
       {
        "art": "zurueckziehen",
        "typ": "fahrgemeinschaft_fahrer_fehlt",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:63"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:64"
       }
      ],
      "quelle": "D3"
@@ -35437,7 +35437,7 @@
        "art": "glocke",
        "typ": "fahrgemeinschaft_geaendert",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:66"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:67"
       }
      ],
      "quelle": "D3"
@@ -35992,9 +35992,9 @@
       "master"
      ],
      "gesteId": "verwaltung.plansperreZelleSetzen",
-     "geste": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+     "geste": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
      "schirm": "src/modules/verwaltung/components/VerwaltungBereich.jsx:510",
-     "rechtZeile": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:45",
+     "rechtZeile": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:47",
      "ausloeser": {
       "art": "klick"
      },
@@ -36003,7 +36003,7 @@
        "art": "glocke",
        "typ": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
        "an": [],
-       "beleg": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+       "beleg": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
        "soll": true
       }
      ],
@@ -38641,8 +38641,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAnlegen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:344",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:630",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:345",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:634",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38684,8 +38684,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAufgabeVerknuepfen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:707",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:705",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:711",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:709",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38721,8 +38721,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAbschliessen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:734",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:727",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:738",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:731",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -41602,7 +41602,7 @@
    ],
    "weiterOffen": [
     "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:776) fait commander le décompte",
-    "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:161)"
+    "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:169)"
    ]
   },
   {
@@ -42636,8 +42636,8 @@
       "master"
      ],
      "gesteId": "dateien.lnHochladen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:387",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:548",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:395",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:85",
      "ausloeser": {
       "art": "klick"
@@ -42647,7 +42647,7 @@
        "art": "glocke",
        "typ": "LN eingegangen (au LN-Prüfer)",
        "an": [],
-       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:401",
+       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:409",
        "soll": true
       }
      ],
@@ -42669,8 +42669,8 @@
       "master"
      ],
      "gesteId": "dateien.rechnungZuordnen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:428",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:548",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:436",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:86",
      "ausloeser": {
       "art": "klick"
@@ -42705,9 +42705,9 @@
       "master"
      ],
      "gesteId": "dateien.lnEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1084",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1374",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1393",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1092",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1382",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1401",
      "ausloeser": {
       "art": "klick"
      },
@@ -42729,9 +42729,9 @@
       "master"
      ],
      "gesteId": "dateien.rechnungZuordnungEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1122",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1425",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1460",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1130",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1433",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1468",
      "ausloeser": {
       "art": "klick"
      },
@@ -42740,7 +42740,7 @@
        "art": "verlauf",
        "typ": "Verlauf de la porte aufheben seulement sous ln:rechnung_aufheben_nr_1206 AN (nr passée)",
        "an": [],
-       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1147"
+       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1155"
       }
      ],
      "quelle": "D4"
@@ -42773,8 +42773,8 @@
       "master"
      ],
      "gesteId": "dateien.tankbelegHochladen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:490",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:548",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:498",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:87",
      "ausloeser": {
       "art": "klick"
@@ -42798,9 +42798,9 @@
       "master"
      ],
      "gesteId": "dateien.tankbelegEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1188",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1465",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1493",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1196",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1473",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1501",
      "ausloeser": {
       "art": "klick"
      },
@@ -42833,8 +42833,8 @@
       "master"
      ],
      "gesteId": "dateien.fotoHinzufuegen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:527",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:548",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:535",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:93",
      "ausloeser": {
       "art": "klick"
@@ -42871,9 +42871,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoVerschieben",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1054",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1547",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1547",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1062",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1555",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1555",
      "ausloeser": {
       "art": "klick"
      },
@@ -42909,9 +42909,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoLoeschen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:968",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1530",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1544",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:976",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1538",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1552",
      "ausloeser": {
       "art": "klick"
      },
@@ -43002,9 +43002,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoWiederherstellen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1019",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1579",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1589",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1027",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1587",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1597",
      "ausloeser": {
       "art": "klick"
      },
@@ -45455,7 +45455,7 @@
     }
    ],
    "weiterOffen": [
-    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:130)",
+    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:134)",
     "antraege : décision de l'Urlaubsantrag (vue antr)"
    ]
   },
@@ -46445,7 +46445,7 @@
      ],
      "gesteId": "assistent.befehlAblehnen",
      "geste": "src/modules/assistent/components/AssistentFrage.jsx:545",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:104",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:107",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46480,7 +46480,7 @@
      ],
      "gesteId": "assistent.auftragAusfuehren",
      "geste": "src/modules/assistent/components/AssistentFrage.jsx:538",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:101",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:104",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46490,7 +46490,7 @@
        "art": "verlauf",
        "typ": "assistent_anfrage_gesendet",
        "an": [],
-       "beleg": "src/lib/assistent/auftragLauf.js:256"
+       "beleg": "src/lib/assistent/auftragLauf.js:263"
       }
      ],
      "quelle": "D4"
@@ -46523,7 +46523,7 @@
      ],
      "gesteId": "assistent.auftragZuruecknehmen",
      "geste": "src/modules/assistent/components/AssistentFrage.jsx:550",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:123",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:126",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46533,7 +46533,7 @@
        "art": "verlauf",
        "typ": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
        "an": [],
-       "beleg": "src/lib/assistent/auftragLauf.js:353"
+       "beleg": "src/lib/assistent/auftragLauf.js:361"
       }
      ],
      "quelle": "D4"
@@ -46573,9 +46573,9 @@
       "master"
      ],
      "gesteId": "assistent.szenarioSpeichern",
-     "geste": "src/modules/assistent/vollHandelnTueren.js:74",
+     "geste": "src/modules/assistent/vollHandelnTueren.js:77",
      "schirm": "src/modules/assistent/components/AssistentFrage.jsx:680",
-     "rechtZeile": "src/modules/assistent/vollHandelnTueren.js:95",
+     "rechtZeile": "src/modules/assistent/vollHandelnTueren.js:98",
      "ausloeser": {
       "art": "klick"
      },
@@ -46636,7 +46636,7 @@
        "art": "verlauf",
        "typ": "assistent_anfrage_gesendet",
        "an": [],
-       "beleg": "src/lib/assistent/auftragLauf.js:256"
+       "beleg": "src/lib/assistent/auftragLauf.js:263"
       }
      ],
      "quelle": "D4"
@@ -50759,7 +50759,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.lektion_beachten",
-     "geste": "src/lib/ketten/repository.js:1224",
+     "geste": "src/lib/ketten/repository.js:1225",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50816,7 +50816,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.fuehrerschein_erneuern",
-     "geste": "src/lib/ketten/erneuerung.js:66",
+     "geste": "src/lib/ketten/erneuerung.js:68",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50835,7 +50835,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.fuehrerschein_einsaetze_sichern",
-     "geste": "src/lib/ketten/erneuerung.js:57",
+     "geste": "src/lib/ketten/erneuerung.js:59",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50865,7 +50865,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.materialrueckgabe_erneuern",
-     "geste": "src/lib/ketten/erneuerung.js:68",
+     "geste": "src/lib/ketten/erneuerung.js:70",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50884,7 +50884,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.materialrueckgabe_einsaetze_sichern",
-     "geste": "src/lib/ketten/erneuerung.js:57",
+     "geste": "src/lib/ketten/erneuerung.js:59",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50914,7 +50914,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.nachweis_erneuern",
-     "geste": "src/lib/ketten/erneuerung.js:62",
+     "geste": "src/lib/ketten/erneuerung.js:64",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50933,7 +50933,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.nachweis_einsaetze_sichern",
-     "geste": "src/lib/ketten/erneuerung.js:57",
+     "geste": "src/lib/ketten/erneuerung.js:59",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50966,7 +50966,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.tuev_erneuern",
-     "geste": "src/lib/ketten/erneuerung.js:64",
+     "geste": "src/lib/ketten/erneuerung.js:66",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50985,7 +50985,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.tuev_einsaetze_sichern",
-     "geste": "src/lib/ketten/erneuerung.js:57",
+     "geste": "src/lib/ketten/erneuerung.js:59",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51015,7 +51015,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.ersatz_schichten_suchen",
-     "geste": "src/lib/ketten/erneuerung.js:73",
+     "geste": "src/lib/ketten/erneuerung.js:75",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51034,7 +51034,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.ersatz_nachweis_pruefen",
-     "geste": "src/lib/ketten/erneuerung.js:75",
+     "geste": "src/lib/ketten/erneuerung.js:77",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51065,7 +51065,7 @@
       "fahrgemeinschaft"
      ],
      "gesteId": "ketten.unterkunft_fahrt",
-     "geste": "src/lib/ketten/repository.js:581",
+     "geste": "src/lib/ketten/repository.js:582",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51087,7 +51087,7 @@
       "teamleiter"
      ],
      "gesteId": "ketten.kundeninformation",
-     "geste": "src/lib/ketten/repository.js:599",
+     "geste": "src/lib/ketten/repository.js:600",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "rechtZeile": "src/lib/roles.js:1594",
      "ausloeser": {
@@ -51581,8 +51581,8 @@
      ],
      "profil": "jedes",
      "gesteId": "zwillingMa.bruecheZeigen",
-     "geste": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120",
-     "schirm": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120",
+     "geste": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119",
+     "schirm": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119",
      "rechtZeile": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:6",
      "ausloeser": {
       "art": "ereignis"
@@ -52400,8 +52400,8 @@
      "auch": [
       "teamleiter"
      ],
-     "gesteId": "scan.src/lib/ketten/repository.js:835",
-     "geste": "src/lib/ketten/repository.js:835",
+     "gesteId": "scan.src/lib/ketten/repository.js:836",
+     "geste": "src/lib/ketten/repository.js:836",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:269",
      "bereich": "kette",
      "recht": "chemin du fichier",
@@ -52424,8 +52424,8 @@
      "auch": [
       "teamleiter"
      ],
-     "gesteId": "scan.src/lib/ketten/repository.js:968",
-     "geste": "src/lib/ketten/repository.js:968",
+     "gesteId": "scan.src/lib/ketten/repository.js:969",
+     "geste": "src/lib/ketten/repository.js:969",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
      "bereich": "kette",
      "recht": "chemin du fichier",
@@ -52448,8 +52448,8 @@
      "auch": [
       "teamleiter"
      ],
-     "gesteId": "scan.src/lib/ketten/repository.js:1087",
-     "geste": "src/lib/ketten/repository.js:1087",
+     "gesteId": "scan.src/lib/ketten/repository.js:1088",
+     "geste": "src/lib/ketten/repository.js:1088",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
      "bereich": "kette",
      "recht": "chemin du fichier",
@@ -52472,8 +52472,8 @@
      "auch": [
       "teamleiter"
      ],
-     "gesteId": "scan.src/lib/ketten/repository.js:772",
-     "geste": "src/lib/ketten/repository.js:772",
+     "gesteId": "scan.src/lib/ketten/repository.js:773",
+     "geste": "src/lib/ketten/repository.js:773",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
      "bereich": "kette",
      "recht": "chemin du fichier",
@@ -53064,8 +53064,8 @@
       }
      ],
      "profil": "jedes",
-     "gesteId": "scan.src/modules/tagesbericht/netzVorschlaege.js:437",
-     "geste": "src/modules/tagesbericht/netzVorschlaege.js:437",
+     "gesteId": "scan.src/modules/tagesbericht/netzVorschlaege.js:423",
+     "geste": "src/modules/tagesbericht/netzVorschlaege.js:423",
      "schirm": "src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19",
      "bereich": "koordination",
      "recht": "module",

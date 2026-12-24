@@ -32,7 +32,7 @@ describe("V-12 · le départ pré-rempli n'est jamais une adresse que la fiche r
 
 describe("V-13 · aucune requête photon quand le réseau est fermé", () => {
   it("la frappe d'adresse est gardée par netzGesperrt() avant le fetch", () => {
-    const i = quelle.indexOf('fetch("https://photon.komoot.io');
+    const i = quelle.indexOf('karteHolen("https://photon.komoot.io');
     expect(i).toBeGreaterThan(0);
     const avant = quelle.slice(Math.max(0, i - 400), i);
     expect(avant).toMatch(/if \(netzGesperrt\(\)\) return;/);

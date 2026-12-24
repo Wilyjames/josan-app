@@ -30,5 +30,7 @@ export const zaehlen = (p) => antworten(p).antworten.filter((a) => a.da).length 
 const rang = (p) => { const i = GRUPPEN.findIndex(([k]) => k === p.gruppe); return i < 0 ? GRUPPEN.length - 1 : i; }, z = (x) => (Number.isFinite(x) ? x : 0);
 /** L'ordre du Chef : le groupe, la perte la plus grande (heures, puis personnes), l'échéance la plus proche. À égalité, l'ordre reçu. */
 export const ordnen = (punkte) => (punkte || []).filter(Boolean).map((p, i) => [p, i]).sort(([a, i], [b, j]) => rang(a) - rang(b) || z(b.stunden) - z(a.stunden) || z(b.personen) - z(a.personen) || String(a.bisZeit || "9999").localeCompare(String(b.bisZeit || "9999")) || i - j).map(([p]) => p);
+/** Ce que la liste montre en premier (la ligne fermée d'une carte l'annonce). */
+export const erster = (punkte) => { const p = ordnen(punkte)[0]; return p ? T(p.was) : ""; };
 export function gruppieren(punkte) { const l = ordnen(punkte); return GRUPPEN.map(([k, titel], i) => ({ k, titel, punkte: l.filter((p) => rang(p) === i) })).filter((g) => g.punkte.length); }
 export const suchen = (punkte, wort) => { const w = T(wort).toLocaleLowerCase("de").split(" ").filter(Boolean); return !w.length ? punkte : punkte.filter((p) => { const t = [p.was, p.wen, p.warum, p.folge, p.tun && p.tun.text, p.tun && p.tun.dran, ...(p.eintraege || []).map((e) => e && e.text)].map(T).join(" ").toLocaleLowerCase("de"); return w.every((x) => t.includes(x)); }); };

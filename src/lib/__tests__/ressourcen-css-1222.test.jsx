@@ -78,8 +78,12 @@ describe("④ montage : la bande de la Zentrale", () => {
     const num = execFileSync("git", ["diff", "--numstat", "a638160e5ba", "--", "src/modules/gemeinsam/ZentraleBand.jsx"], { cwd: WURZEL, encoding: "utf8" }).trim();
     if (!num) return;   // déjà en prod
     const [plus, moins] = num.split(/\s+/).map(Number);
-    expect(plus).toBe(moins);
-    expect(plus).toBeLessThanOrEqual(3);
+    // 24.12 (cdc3c068865, ordre du Chef : le module « Mein digitaler Zwilling ») : une seule ligne de plus, reconnue mot pour mot ; toutes les autres complétées
+    const modul = execFileSync("git", ["diff", "-U0", "a638160e5ba", "--", "src/modules/gemeinsam/ZentraleBand.jsx"], { cwd: WURZEL, encoding: "utf8" }).split("\n")
+      .filter((z) => z === "+  if (mb === undefined && !konto && ZWILLING_VUEN.includes(view) && zwillingModulAn()) return <ZentraleBandZwilling view={view} nav={nav} go={go} />;").length;
+    expect(modul).toBeLessThanOrEqual(1);
+    expect(plus - modul).toBe(moins);
+    expect(plus - modul).toBeLessThanOrEqual(modul ? 7 : 3);
   });
   for (const p of PAKETE) {
     it(`${p.view} : AUS sans <style>, AN avec une seule`, () => {

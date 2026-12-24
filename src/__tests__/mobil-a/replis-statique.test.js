@@ -35,11 +35,11 @@ describe("MOBIL-A · ① le repli des feuilles est posé au démarrage", () => {
     expect(fs.existsSync(MODUL), "src/lib/altSafariStil.js").toBe(true);
     const imports = [...lies("src/main.jsx").matchAll(/^\s*import\s+[^;]*?["']([^"']+)["']|import\s+["']([^"']+)["']/gm)].map((m) => m[1] || m[2]);
     expect(imports[0]).toBe("./lib/kompat.js");
-    // 23.12 : appRuht.js passe entre les deux, il doit être là avant react-dom. Il ne prend que « scheduler » et ne pose aucune feuille : le repli reste le premier à en toucher une.
-    expect(imports[1]).toBe("./lib/appRuht.js");
+    expect(imports[1]).toBe("./lib/altSafariStil.js");
+    // 23.12 : appRuht.js vient juste après, il doit être là avant react-dom. Il ne prend que « scheduler » et ne pose aucune feuille.
+    expect(imports[2]).toBe("./lib/appRuht.js");
     expect([...lies("src/lib/appRuht.js").matchAll(/^\s*import\s+[^;]*?["']([^"']+)["']/gm)].map((m) => m[1])).toEqual(["scheduler"]);
     expect(lies("src/lib/appRuht.js")).not.toMatch(/createElement|insertRule|styleSheets/);
-    expect(imports[2]).toBe("./lib/altSafariStil.js");
   });
   it("un navigateur récent ne déclenche rien ; un iOS 15 déclenche la réécriture", async () => {
     if (!fs.existsSync(MODUL)) throw new Error("altSafariStil.js absent");

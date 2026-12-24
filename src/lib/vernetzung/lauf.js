@@ -7,6 +7,7 @@
 //  fichier du domaine n'est même pas chargé (import dynamique), rien n'est lu.
 //  Le lanceur passe à l'ouverture de « Mein Zwilling » (ZwillingAuftraege), avant l'exécution des ordres échus.
 // ============================================================
+import { lesungenGefallenSeitLaden } from "../lesungGefallen.js";
 import { schalterAn } from "../schalterKarte.js";
 import { VERNETZUNG_SCHALTER } from "./stufe.js";
 import { ausfuehrerAn, vernetzungQuellen, REAL_STANDARD_SCHALTER } from "./leser.js";
@@ -84,7 +85,7 @@ export const vernetzungLaufAm = () => fertigAm;
  */
 async function bekannteOrdres(faelle, porten) {
   const keys = [...new Set(faelle.map((f) => txt(f.schluessel)))];
-  if (keys.length < 2 || typeof porten.bekannt !== "function") return new Map();
+  if (!keys.length || typeof porten.bekannt !== "function") return new Map();
   const teile = []; for (let i = 0; i < keys.length; i += 1000) teile.push(keys.slice(i, i + 1000));
   const da = new Map();
   for (const p_schluessel of teile) { const l = await porten.bekannt({ p_schluessel }); if (Array.isArray(l)) for (const z of l) if (z && z.schluessel) da.set(z.schluessel, z); }
@@ -93,6 +94,11 @@ async function bekannteOrdres(faelle, porten) {
 /** 24.12.2026 (production : 101 demandes tombées d'affilée, une par ordre restant) — après autant d'échecs de RÉSEAU de suite, le passage s'arrête ; le reste
  *  part au passage suivant, qui relit d'abord ce qui existe déjà. Un refus du serveur (il a un code) n'arrête rien. */
 export const NETZ_WEG_MAX = 3;
+/** 24.12.2026 — UNE LECTURE TOMBÉE N'EST PAS UN FAIT. Mesuré : la lecture de la Verwaltung tombe, `sGet` rend son repli, et le passage demandait 24 ordres
+ *  « Funktion fehlt » pour des gens dont la fonction est connue. Ce qu'un déclencheur trouve pendant qu'une lecture tombe ne part pas ; le passage suivant
+ *  relit. Les autres déclencheurs continuent, au plus tant que les lectures tombées n'ont pas pris ce temps. */
+export const BLIND_MAX_MS = 20000;
+const lesungGefallenSeit = () => { const vor = lesungenGefallenSeitLaden(); return () => lesungenGefallenSeitLaden() !== vor; };
 /**
  * Un passage : pour chaque déclencheur d'un domaine allumé, ses faits → stufeHandeln. Jamais d'exception ; un seul passage
  * à la fois (un second appel pendant le premier rend le même résultat).
@@ -105,11 +111,12 @@ export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
     if (!ausfuehrerAn()) return out;
     const cache = new Map();
     const quellen = laufQuellen();
-    const alle = [];
+    const alle = []; let blind = 0;
     for (const a of ausloeser.values()) {
       if (!wirkungAn(a.domaene)) continue;
-      let faelle;
+      let faelle; const da0 = new Set(cache.keys()), ab = Date.now(), merk = lesungGefallenSeit();
       try { faelle = await a.finden(cache); } catch { out.fehler += 1; continue; }
+      if (merk()) { out.ungelesen = (out.ungelesen || 0) + 1; for (const k of [...cache.keys()]) if (!da0.has(k)) cache.delete(k); blind += Date.now() - ab; if (blind >= BLIND_MAX_MS) break; continue; }   // rien n'est demandé sur une lecture tombée ; le déclencheur suivant relit lui-même
       out.gelesen += 1;
       for (const f of Array.isArray(faelle) ? faelle : []) if (f && txt(f.schluessel)) alle.push({ a, f, schluessel: f.schluessel });
     }
@@ -124,7 +131,7 @@ export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
       const k = r.lief ? r.effekt : `nicht:${r.grund}`;
       out.ergebnisse[k] = (out.ergebnisse[k] || 0) + 1;
     }
-    await gesehenMelden(alle.map((x) => x.schluessel), porten); if (heben.length) await wartendeHeben(heben, porten);
+    await gesehenMelden(alle.map((x) => x.schluessel), porten, out.ungelesen ? { ganz: false } : {}); if (heben.length) await wartendeHeben(heben, porten);
     return out;
   })();
   return laeuft.finally(() => { laeuft = null; fertigAm = Date.now(); });

@@ -31,7 +31,7 @@ import {
   STUFE, STAND, auftragNeu, auftragMerken, auftragSetzen, auftragPerson, auftraegeLesen,
 } from "./auftraege.js";
 import { TUER } from "./auftragKatalog.js";
-import { ausgangVon, ausgangZurueck } from "./auftragWahl.js";
+import { ausgangVon, ausgangZurueck } from "./auftragWahl.js"; import { urteil, urteilRefus, ausstandBild, neuImAusstand, WARTET_AUF_NETZ } from "./antwortFehlt.js"; import { spurJetzt } from "../antwortSpur.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -91,8 +91,13 @@ export function tuerAntwortRefus(ergebnis) {
 
 /** L'état d'une étape du compte rendu. */
 export const SCHRITT_STAND = Object.freeze({
-  DURCH: "durch", GESCHEITERT: "gescheitert", NICHT_VERSUCHT: "nicht_versucht",
+  DURCH: "durch", GESCHEITERT: "gescheitert", NICHT_VERSUCHT: "nicht_versucht", UNKLAR: "unklar", WARTET: "wartet",   // 24.12 : le serveur n'a pas répondu (peut-être fait) ; l'écriture attend sur l'appareil
 });
+const STAND_AUS = Object.freeze({ nein: SCHRITT_STAND.GESCHEITERT, unklar: SCHRITT_STAND.UNKLAR, wartet: SCHRITT_STAND.WARTET });
+/** L'étape qui a arrêté l'ordre : refusée, pas confirmée, ou en attente sur l'appareil. */
+export const gefallenerSchritt = (bericht) => (Array.isArray(bericht) ? bericht : []).find((b) => b && [SCHRITT_STAND.GESCHEITERT, SCHRITT_STAND.UNKLAR, SCHRITT_STAND.WARTET].includes(b.stand)) || null;
+/** Vrai si personne ne sait encore : ni « ausgeführt » ni « nicht ausgeführt ». */
+export const laufOffen = (lauf) => { const g = gefallenerSchritt(lauf && lauf.bericht); return !!g && g.stand !== SCHRITT_STAND.GESCHEITERT; };
 
 // ------------------------------------------------------------
 //  revue 11.11 (F19, revue 05 H1) — UN ORDRE RESTAIT « OFFEN » POUR TOUJOURS.
@@ -209,11 +214,13 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
     if (s.porte === "sende" && !txt(args.titel) && txt(args.betreff)) {
       args = { ...args, titel: txt(args.betreff), text: txt(args.text) || txt(args.betreff) };
     }
+    const ab = spurJetzt(), liegt = ausstandBild(opt.ausstand);
     try {
       const ergebnis = await tuer({ ...args, von: name });
-      const nein2 = tuerAntwortRefus(ergebnis);
+      const nein2 = tuerAntwortRefus(ergebnis) || (neuImAusstand(liegt, ausstandBild(opt.ausstand)) ? WARTET_AUF_NETZ : null);   // 24.12 : la porte a rendu la main, mais son écriture est restée dans la file de l'appareil : pas « durchgeführt »
       if (nein2) {
-        bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.GESCHEITERT, refus: nein2, ergebnis });
+        bericht.push({ porte: s.porte, text: s.text, stand: STAND_AUS[urteilRefus(nein2)], refus: nein2, ergebnis });
+        if (ergebnis && ergebnis.teil === true) getan.push({ porte: s.porte, args, text: s.text, ergebnis });   // une partie est sûre : elle se défait
         gefallen = true;
         continue;
       }
@@ -221,8 +228,8 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
       getan.push({ porte: s.porte, args, text: s.text, ergebnis: ergebnis == null ? null : ergebnis });
     } catch (err) {
       bericht.push({
-        porte: s.porte, text: s.text, stand: SCHRITT_STAND.GESCHEITERT,
-        refus: { code: "tuer_verweigert", text: txt(err && err.message) || LAUF_REFUS.ohne_tuer.text },
+        porte: s.porte, text: s.text, stand: STAND_AUS[urteil(err, ab).art],
+        refus: urteil(err, ab).refus || { code: "tuer_verweigert", text: txt(err && err.message) || LAUF_REFUS.ohne_tuer.text },
       });
       gefallen = true;
     }
@@ -241,7 +248,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
   if (gemerkt && (eintrag.stand !== STAND.ERLEDIGT || !ok)) {
     //  Wortlaut 456 ⑤ : le motif est celui du REFUS de la porte ; le nom de
     //  l'étape ne vient qu'à défaut (avant, c'était toujours lui).
-    const gef = bericht.find((b) => b.stand === SCHRITT_STAND.GESCHEITERT) || {};
+    const gef = gefallenerSchritt(bericht) || {};
     const grund = ok ? null : (gef.refus && gef.refus.text) || gef.text || LAUF_REFUS.ohne_tuer.text;
     auftragSetzen(speicher, eintrag.id, ok ? STAND.ERLEDIGT : STAND.GESCHEITERT, grund, jetzt);
   }
@@ -264,7 +271,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
     } catch { spur = false; }
   }
 
-  if (typeof tueren.jaMessen === "function") Promise.resolve().then(() => tueren.jaMessen({ auftrag: a.id || null, lauf: eintrag.id, ausgang: ok ? "ausgefuehrt" : "abgebrochen" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : le « Ja » mesuré pour l'autonomie (la porte n'existe que sous la clé, vollHandelnTueren.js) ; hors du chemin, ne change rien au lauf
+  if (typeof tueren.jaMessen === "function" && !laufOffen({ bericht })) Promise.resolve().then(() => tueren.jaMessen({ auftrag: a.id || null, lauf: eintrag.id, ausgang: ok ? "ausgefuehrt" : "abgebrochen" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : le « Ja » mesuré pour l'autonomie (la porte n'existe que sous la clé, vollHandelnTueren.js) ; hors du chemin, ne change rien au lauf
   return { ok, refus: null, auftragId: eintrag.id, gemerkt, bericht, spur, rueckgaengig: getan };
 }
 
@@ -328,16 +335,17 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
       bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.GESCHEITERT, refus: LAUF_REFUS.ohne_tuer });
       continue;
     }
+    const ab = spurJetzt(), liegt = ausstandBild(opt.ausstand);
     try {
       //  Le nom de celui qui dit oui au retour, comme à l'aller (`von`).
       const ergebnis = await tuer({ ...(p.args || {}), von: auftragPerson(opt.akteur) || null });
-      const nein3 = tuerAntwortRefus(ergebnis);
-      if (nein3) { bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.GESCHEITERT, refus: nein3 }); continue; }
+      const nein3 = tuerAntwortRefus(ergebnis) || (neuImAusstand(liegt, ausstandBild(opt.ausstand)) ? WARTET_AUF_NETZ : null);
+      if (nein3) { bericht.push({ porte: p.porte, text: p.text, stand: STAND_AUS[urteilRefus(nein3)], refus: nein3 }); continue; }
       bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.DURCH, ergebnis: ergebnis == null ? null : ergebnis });
     } catch (err) {
       bericht.push({
-        porte: p.porte, text: p.text, stand: SCHRITT_STAND.GESCHEITERT,
-        refus: { code: "tuer_verweigert", text: txt(err && err.message) || LAUF_REFUS.ohne_tuer.text },
+        porte: p.porte, text: p.text, stand: STAND_AUS[urteil(err, ab).art],
+        refus: urteil(err, ab).refus || { code: "tuer_verweigert", text: txt(err && err.message) || LAUF_REFUS.ohne_tuer.text },
       });
     }
   }
@@ -351,5 +359,5 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
     } catch { /* le retour est fait ; seule sa ligne manque */ }
   }
   if (typeof tueren.jaMessen === "function" && plan.some((p) => p.art !== "nichts")) Promise.resolve().then(() => tueren.jaMessen({ lauf: lauf && lauf.auftragId, ausgang: "korrigiert" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : l'humain défait (ou reprend par un second message) ce que Josan a fait → « korrigiert »
-  return { bericht, vorschlaege, ok: bericht.every((b) => b.stand !== SCHRITT_STAND.GESCHEITERT) };
+  return { bericht, vorschlaege, ok: !gefallenerSchritt(bericht) };
 }

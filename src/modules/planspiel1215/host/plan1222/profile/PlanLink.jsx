@@ -5,9 +5,15 @@ import { createPortal } from "react-dom";
 import { tt } from "../../../../../i18n.js";
 import { zuSchirm } from "../../../../suche/ziel.js";
 import { ZpAktion, Zp } from "../../../../zwillingRegler/premium/Teile.jsx";
-import { planZielSetzen } from "./planZiel.js";
+import { planZielSetzen } from "./planZiel.js"; import { useBlockAktiv, useBlockTeil } from "../../../../gemeinsam/einBlock.js";
 
-export default function PlanLink({ view }) {
+const Knopf = ({ view }) => <ZpAktion art="leise" data-geste="im-planspiel-zeigen" onClick={() => { planZielSetzen(`mod.${view}`); zuSchirm("mein_zwilling", ""); }}>{tt("Im Digitalen Zwilling zeigen")}</ZpAktion>;
+/** Le seul portail du fichier : la place, dès qu'elle existe. */
+const hin = (ziel, was) => (ziel ? createPortal(was, ziel) : null);
+/** seite:ein_block_1224 : le bouton est la dernière ligne du bloc unique. */
+function ImBlock({ view }) { const el = useBlockTeil("planspiel.modul-link", { art: "zeigen" }); return hin(el, <Zp><div data-anker="planspiel.modul-link"><Knopf view={view} /></div></Zp>); }
+export default function PlanLink({ view }) { return useBlockAktiv() ? <ImBlock view={view} /> : <Unten view={view} />; }
+function Unten({ view }) {
   const ref = useRef(null), [platz, setPlatz] = useState(null);
   useLayoutEffect(() => {
     const seite = ref.current && ref.current.parentElement; if (!seite) return undefined;
@@ -15,6 +21,6 @@ export default function PlanLink({ view }) {
     unten(); setPlatz(p); const w = new MutationObserver(unten); w.observe(seite, { childList: true });
     return () => { w.disconnect(); p.remove(); };
   }, []);
-  return <><span ref={ref} hidden />{platz ? createPortal(<Zp><div className="no-print" data-anker="planspiel.modul-link" style={{ display: "flex", justifyContent: "center", margin: "1.5rem 0 .75rem" }}>
-    <ZpAktion art="leise" data-geste="im-planspiel-zeigen" onClick={() => { planZielSetzen(`mod.${view}`); zuSchirm("mein_zwilling", ""); }}>{tt("Im Digitalen Zwilling zeigen")}</ZpAktion></div></Zp>, platz) : null}</>;
+  return <><span ref={ref} hidden />{hin(platz, <Zp><div className="no-print" data-anker="planspiel.modul-link" style={{ display: "flex", justifyContent: "center", margin: "1.5rem 0 .75rem" }}>
+    <Knopf view={view} /></div></Zp>)}</>;
 }
