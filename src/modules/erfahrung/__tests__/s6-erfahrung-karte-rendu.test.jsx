@@ -68,7 +68,7 @@ describe("S6-R ① les ancres, dans les deux sens", () => {
   const SCENEN = [
     peindre({ erfahrung: null }),
     peindre({ erfahrung: welt(), kontakte: [], ...GESTEN }),
-    peindre({ erfahrung: welt({ dossiers: DOSSIERS.slice(0, 2), lehren: [] }) }),
+    peindre({ erfahrung: welt({ dossiers: [], lehren: [] }) }),
   ];
   const peintes = new Set(SCENEN.flatMap(ancres));
   it("toute ancre déclarée est peinte — ou dévoilée par un geste PEINT, et écrite dans la source", () => {
@@ -115,9 +115,10 @@ describe("S6-R ② ce que la carte montre", () => {
     expect(html).toContain("dieselbe Leistungsart");
     expect(html).toContain("nicht angewandt");
   });
-  it("sous trois cas : la phrase qui refuse de conclure, et le compte", () => {
-    const html = peindre({ erfahrung: welt({ dossiers: DOSSIERS.slice(0, 2), lehren: [] }) });
-    expect(html).toContain("Weniger als drei vergleichbare Dossiers");
+  it("aucun cas : la phrase le dit ; deux cas : la conclusion (ordre du 24.12, hier trois)", () => {
+    const html = peindre({ erfahrung: welt({ dossiers: [], lehren: [] }) });
+    expect(html).toContain("Noch kein vergleichbares Dossier");
+    expect(peindre({ erfahrung: welt({ dossiers: DOSSIERS.slice(0, 2), lehren: [] }) })).toContain("davon mit Rückgabe wegen");
     expect(html).not.toContain("davon mit Rückgabe wegen");
     expect(html).toContain("Für diese Vorbereitung gibt es keine Lehre.");
   });

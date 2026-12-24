@@ -86,7 +86,7 @@ import HeuteKarte, { heuteListe, ersterUngelesen, naechsterNach } from "./HeuteK
 // Z1 HOTFIX 4 (13.12) : « Digitaler Zwilling » ULTRA PREMIUM, clé zwilling:digzw_premium_1213 (AUS : l'écran d'hier, aucun nœud ni requête de plus)
 import { digzwPremiumAn } from "../../zwillingRegler/premium/schalter.js";
 import { ZwRuhig } from "../../zwillingRegler/premium/Lage.jsx";
-import UebersichtLage, { LageAus, StammLage } from "./DigZwLage.jsx";   import { V2Modi } from "../../v2/ansicht/zwilling/V2Zwilling.jsx";   /* LOT D-2 (fenêtre P) : concept:v2_ecran_modi_1218 — AUS : rien */
+import UebersichtLage, { LageAus, StammLage } from "./DigZwLage.jsx";   import { V2Modi } from "../../v2/ansicht/zwilling/V2Zwilling.jsx"; import { WocheLesen } from "../ruhigeSignale1223.jsx";   /* LOT D-2 (fenêtre P) : concept:v2_ecran_modi_1218 — AUS : rien */
 import { useCockpitBefund } from "../digzwBefund.js";
 import { DIGZW_CSS } from "../digzwStil.js";
 import { HEUTE_UNTERWEGS /* keinFalschesGruen */, kalenderLage, berichteLage, standLage, auftraegeLage, vertretungLage, zieleLage, lernenLage, ablaufLage } from "../digzwLage.js";
@@ -437,7 +437,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   };
   const premiumPanel = premium ? (
     <div role="tabpanel" data-panel={reiter} data-digzw="premium">
-      {reiter === "cockpit" ? <V2Modi /> : null}{reiter === "cockpit" ? <UebersichtLage fehlerHeute={heuteR.fehler || null} heute={heute} heuteDaten={heuteDaten} gesehen={gesehen} gesamt={gesamt} periode={p.label} gesten={premiumGesten} /> : null}
+      {reiter === "cockpit" ? <><WocheLesen /><V2Modi /></> : null}{reiter === "cockpit" ? <UebersichtLage fehlerHeute={heuteR.fehler || null} heute={heute} heuteDaten={heuteDaten} gesehen={gesehen} gesamt={gesamt} periode={p.label} gesten={premiumGesten} /> : null}
       {reiter === "kalender" ? <LageAus lage={kalenderLage({ gesamt, personen: personen.length, periode: p.label, laedt: laden && keinFalschesGruenAn(), ...(keinFalschesGruenAn() && fehler ? { fehler: `Tagesberichte nicht gelesen: ${fehler}` } : {}) }, premiumGesten)} /> : null}
       {reiter === "lesen" && !liestPerson ? <LageAus lage={berichteLage({ heute: heuteDaten, gesehen, personen: personen.length, ...((laden || fehler) && !personen.length && keinFalschesGruenAn() ? { personen: null } : {}), ...(keinFalschesGruenAn() && heuteR.fehler ? { fehler: `Berichte von heute nicht gelesen: ${heuteR.fehler}` } : {}) }, premiumGesten)} /> : null}
       {reiter === "stand" ? <LageAus lage={standLage(lagen.stand)} /> : null}

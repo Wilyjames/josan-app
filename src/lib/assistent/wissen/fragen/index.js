@@ -89,8 +89,8 @@ const FUERWORT = /\b(?:hat|ist|verdient|bekommt|arbeitet|wohnt|schläft|fährt|k
 const WENIG = /\b(?:am|die|den|das|der) (?:wenigsten?|niedrigsten?|geringsten?|kleinsten?|gunstigsten?|billigsten?|seltensten?)\b/;
 const VIEL = /\b(?:am|die|den|das|der) (?:meisten?|hochsten?|grossten?|teuersten?|haufigsten?|besten?)\b/;
 /** Qui sait ranger dans l'autre sens, ou par date ; les autres le disent, au lieu de rendre l'inverse de ce qui est demandé. */
-const KANN_ZEIT = { zuletzt: new Set(["fz-f10", "ln-f8", "fuel-f6", "plan-f11", "pers-f15", "unt-f6", "kom-f1", "kom-f2", "kom-f3"]), zuerst: new Set(["fuel-f6", "plan-f11", "pers-f15", "pers-f1", "fz-f3", "fz-f4", "unt-f7", "unt-f9", "koo-f1", "koo-f3"]) };
-const KANN_WENIG = new Set(["fz-f9", "lohn-f19", "wi-f1", "lohn-f14", "plan-f18", "pro-f7", "fuel-f4", "fuel-f6", "koo-f5", "fz-f5", "unt-f10"]);
+const KANN_ZEIT = { zuletzt: new Set(["qm-f14", "qm-f13", "koo-f7", "mat-f12", "fz-f11", "fz-f10", "ln-f8", "fuel-f6", "plan-f11", "pers-f15", "unt-f6", "kom-f1", "kom-f2", "kom-f3"]), zuerst: new Set(["qm-f14", "koo-f7", "fuel-f6", "plan-f11", "pers-f15", "pers-f1", "fz-f3", "fz-f4", "unt-f7", "unt-f9", "koo-f1", "koo-f3"]) };
+const KANN_WENIG = new Set(["wi-f12", "wi-f13", "fg-f8", "plan-f25", "mat-f15", "fz-f15", "fz-f9", "lohn-f19", "wi-f1", "lohn-f14", "plan-f18", "pro-f7", "fuel-f4", "fuel-f6", "koo-f5", "fz-f5", "unt-f10"]);
 /** Les noms possibles, à toucher : la même question avec le nom entier. */
 const vorschlagNamen = (name, personen, roh) => (name ? aehnliche(name, personen).map((p) => ({ text: p, ersetzen: mitName(roh, teile(name), p) })) : []);
 const personAntwort = (kopf, zeilen = []) => ({ erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_person", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_person", titel: "Person", quelle: "Stammdaten", gemessen: true, rueckfrage: true, kopf, zeilen } });
@@ -120,7 +120,7 @@ const zeichen = (v) => (typeof v === "string" ? v.replace(/« ?([^«»]*?) ?»/g
 const deutsch = (a) => ({ ...a, kopf: zeichen(a.kopf), ...(a.grenze ? { grenze: zeichen(a.grenze) } : {}), ...(Array.isArray(a.zeilen) ? { zeilen: a.zeilen.map((z) => (z && z.text ? { ...z, text: zeichen(z.text) } : z)) } : {}) });
 
 /** Les lecteurs qui filtrent sur la personne dite (le banc person-1224 les relit dans la source) : même quand ils n'ont trouvé personne à filtrer. */
-export const MIT_PERSON = new Set("plan-f21 plan-f22 plan-f24 pers-f17 lohn-f19 lohn-f20 dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6".split(" "));
+export const MIT_PERSON = new Set("pers-f22 qm-f12 ln-f10 fuel-f8 fuel-f9 fuel-f10 unt-f12 fz-f11 lohn-f21 lohn-f22 pers-f18 pers-f20 pers-f21 plan-f21 plan-f22 plan-f24 pers-f17 lohn-f19 lohn-f20 dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6".split(" "));
 /** Une personne est dite : la réponse la nomme, ou dit qu'elle vaut pour tous. */
 function zurPerson(a, wer, nachPerson) {
   const namen = wer.toLowerCase().split(/[\s,]+/).filter((w) => w.length >= 3), kopf = String(a.kopf || "");

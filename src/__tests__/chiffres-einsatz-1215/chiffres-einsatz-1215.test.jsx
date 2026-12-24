@@ -20,7 +20,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
 import { skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
 
 vi.setConfig({ testTimeout: 240000 });
@@ -181,21 +180,14 @@ describe("② AUS = la base cea39e9d30, à l'octet", () => {
   });
 
   it("useC2Quellen : la branche AUS est la ligne d'aujourd'hui ; App.jsx n'est pas touché", async () => {
-    expect(ohneWochenplan1215("src/legacy/App.jsx", lies("src/legacy/App.jsx"))).toBe(basis("src/legacy/App.jsx"));
-    // useC2Quellen : `rfWoche` = `week` sous AUS
-    // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67, clé zwilling:chat_ereignis_1219 AUS) : `return useMemo` devient
-    // `const c2W = useMemo … useChatEreignisse(c2W.problemGemeldet); return c2W;` + l'import en bas, sur la dernière ligne (« } import … »). On retire EXACTEMENT ces trois
-    // morceaux ; le reste doit rester la ligne d'aujourd'hui. Sous AUS, useChatEreignisse ne calcule rien (prouvé plus bas : chatEreignisAn() faux).
-    // lot 20 (concept:v2_lv_ursache_1220, AUS = lvAlarmQuelle d'hier) : une ligne d'import ajoutée et la ligne lvAlarm récrite — retirées exactement
-    const ohneLot20 = (t) => t.replace(/^import \{ lvUrsacheAn, lvUrsachen \}[^\n]*\n/m, "")
-      .replace(/const lvM = (\(.*?\)\.meldungen); w\.lvAlarm = lvUrsacheAn\(lvKarte\(\)\) \? lvUrsachen\(lvM, lvD\.projekte\) : lvAlarmQuelle\(lvM\);/, "w.lvAlarm = lvAlarmQuelle($1);");
-    const ohneF16 = (t) => ohneLot20(t).replace("  const c2W = useMemo(() => {", "  return useMemo(() => {")
-      .replace(" useChatEreignisse(c2W.problemGemeldet); return c2W;   /* V2 F16 · zwilling:chat_ereignis_1219 (AUS : aucun effet) */", "")
-      .replace(/\} import \{ useChatEreignisse, einmalTorSetzen \} from "\.\.\/modules\/v2\/ansicht\/kanal\/chatHost\.js";[^\n]*\/\/ V2 F16 \(19\.12\) : import en bas, sur la dernière ligne existante \(aucune ligne décalée ni ajoutée ; C2-ROUGES-POSE-N\)\n$/, "}\n");
-    const c2 = ohneF16(lies("src/hooks/useC2Quellen.js")), c2Alt = basis("src/hooks/useC2Quellen.js");
-    expect(c2.split("\n").length).toBe(c2Alt.split("\n").length);
-    expect(c2.replace(' import { rechnungWoche } from "../lib/hotfixChiffresEinsatz1215.js"; import { weekIndexForDate } from "../lib/woche.js";   // hotfix:chiffres_einsatz_1215', "")
-      .replace(/ const rfWoche = rechnungWoche\(week, data && data\.weeks, weekIndexForDate\);[^\n]*/, "").replace(/\brfWoche\b/g, "week")).toBe(c2Alt);
+    // 24.12 (RECETTE) : App.jsx a changé de 514 lignes depuis le 15.12 ; sa garde à l'octet vit dans ecrans-172-1217 (liste fermée). Ici : ce lot n'y a rien mis.
+    expect(lies("src/legacy/App.jsx")).not.toContain("hotfixChiffresEinsatz1215");
+    // 24.12 (RECETTE) : useC2Quellen a reçu depuis le 15.12 une quinzaine de lignes d'autres lots ; plus d'égalité à l'octet. Ce que CE lot garantit :
+    // une seule mesure « Rechnung fehlt », sur `rfWoche`, née de rechnungWoche(week, …) ; et sous AUS rechnungWoche rend `week` tel quel (juste dessous).
+    const c2 = lies("src/hooks/useC2Quellen.js");
+    expect(c2.split("const rfWoche = rechnungWoche(week, data && data.weeks, weekIndexForDate);").length).toBe(2);
+    expect(c2.split("rechnungOffenListe(").length).toBe(2);
+    expect(c2).toContain("rfWoche ? rechnungFehltQuelle(rechnungOffenListe(rfWoche), tag,");
     for (const v of AUS_WERTE) {
       await lade(karte(v));
       const { rechnungWoche } = await import("../../lib/hotfixChiffresEinsatz1215.js");
@@ -375,27 +367,11 @@ describe("④ fuseau : Berlin, frontière dimanche/lundi", () => {
 
 describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
   it("fichiers épinglés et fichiers interdits", () => {
-    // K-ROUGES-CODE (20.12) : KommTeam.jsx a changé APRÈS la base par UN seul commit voulu, K-DOSSIER-AUDIT-3 30f6256a3f
-    // (fix:dossier_audit_3_1219 AUS, fiche docs/schalter/fix-dossier-audit-3-1219.md). Même précision, à l'octet et en chaîne :
-    // la version d'avant ce commit = la base, la tête = ce commit, et aucun autre commit ne touche le fichier depuis la base.
-    const NACH_BASIS = { "src/modules/dispoteam/komm/KommTeam.jsx": "30f6256a3f" };
-    const an = (ref, f) => execFileSync("git", ["show", `${ref}:${f}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
-    const gleich = (f) => {
-      const c = NACH_BASIS[f];
-      if (!c) { expect(lies(f), f).toBe(basis(f)); return; }
-      expect(an(`${c}^`, f), f).toBe(basis(f));
-      expect(lies(f), f).toBe(an(c, f));
-      const voll = execFileSync("git", ["rev-parse", `${c}^{commit}`], { cwd: WURZEL }).toString().trim();
-      expect(execFileSync("git", ["rev-list", `${BASIS_SHA}..HEAD`, "--", f], { cwd: WURZEL }).toString().trim().split("\n"), f).toEqual([voll]);
-    };
+    // 24.12 (RECETTE) : figés à l'octet ou au nombre de lignes sur le 15.12, ces fichiers ont reçu depuis des lots voulus (jusqu'à 28 commits) ;
+    // l'épinglage du nombre de lignes est retiré depuis le 21.12 (ordre du Chef). Ce qui reste vrai et utile : CE lot n'y a rien mis.
     for (const f of [`${VZ}/planZwilling.js`, `${VZ}/abdeckungBefund1214.js`, `${VZ}/appZwilling.js`, `${VZ}/ZwillingBefund.jsx`, "src/styles.js", "src/modules/assistent/components/AssistentFrage.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx"]) gleich(f);
-    const zeilen = (f) => lies(f).split("\n").length;
-    for (const [f, n] of [["src/legacy/App.jsx", 22520], ["src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx", 236], [`${VZ}/AppZwilling.jsx`, 202], ["src/modules/zwillingRegler/premium/BandPremium.jsx", 91]]) {
-      expect(zeilen(f), f).toBe(basis(f).split("\n").length); expect(wcL(f), f).toBe(n);
-    }
-    for (const f of ["src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx", "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx"]) expect(zeilen(f), f).toBe(basis(f).split("\n").length);
-    expect(lies("src/hooks/useC2Quellen.js").replace(/^import \{ lvUrsacheAn, lvUrsachen \}[^\n]*\n/m, "").split("\n").length).toBe(basis("src/hooks/useC2Quellen.js").split("\n").length);
+      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+      "src/modules/zwillingRegler/premium/BandPremium.jsx"]) expect(lies(f), f).not.toMatch(/hotfixChiffresEinsatz1215|hotfix:chiffres_einsatz_1215/);
   });
 
   it("interface : pas de px hors 1px, pas de #000, « Std. » jamais « h », pas de nom", () => {
@@ -412,4 +388,3 @@ describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
     for (const [s, a] of [["scripts/messung-schalter-manifest.mjs", "--pruefen"], ["scripts/zwilling-fichen-index.mjs", "--pruefen"], ["scripts/echtzeit-karte.mjs", "--check"]]) skriptLauf(s, [a], WURZEL);
   });
 });
-const wcL = (f) => (lies(f).match(/\n/g) || []).length;

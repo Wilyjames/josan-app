@@ -277,6 +277,7 @@ describe("S1 · retest-dual contre PGlite, 16 rôles", () => {
     for (const r of schreibende) {
       expect(r.fremd, r.rolle).toEqual({ schreiben1: "gleich", schreiben2: "gleich" });
       expect(r.status.ausKv, r.rolle).toBe(0);
+      expect(r.stumm, r.rolle).toBe("aus der Basis");
       expect(r.fremdStatus, r.rolle).toMatchObject({ ausKv: 0, ausBucket: 2, signierRunden: 2 });   // l'empreinte a changé → une signature neuve
       expect(r.rueckweg, r.rolle).toMatchObject({ gleich: true, storageAufrufe: 0, bucketAufrufe: 0 });
     }
@@ -298,6 +299,7 @@ describe("S1 · retest-dual contre PGlite, 16 rôles", () => {
     const kaputt = await retestRolle("master", weltFuer("master", { cdnJeToken: true, bucketKaputt: true }), { modus: "storage", lauf: "st503" });
     expect(kaputt.befunde.join(" | ")).toMatch(/nicht aus dem Bucket|Objekt/);
     expect(kaputt.gruen).toBe(false);
+    expect(r355.befunde.join(" | ")).toMatch(/Speicher stumm : wartet/);   // l'ancien code attend sans fin
   }, 120_000);
 
   it("④ kontenLesen : un compte par rôle, étiquette rôle/sous-rôle ou rôle seul ; commentaires ignorés", () => {

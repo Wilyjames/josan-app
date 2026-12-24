@@ -151,7 +151,8 @@ export async function reglerUebernehmen(regler, wert, { quellen = {}, profil = n
   const w = regler.form === "zahl" ? Number(wert) : wert, o = { profil, rechte: f.rechte, quellen: f.q, P, heute, grund: g };
   const t = await tun(regler.art, f.r, w, o); if (t.nein) return t.nein;
   const neu = await nachlesen(regler, o), nr = reglerNach(reglerKatalog({ quellen: neu, profil }), regler.id);
-  const vorher = regler.art === "frist" ? f.r.frist.zeile : ["soll", "profilziel"].includes(regler.art) && f.r.heute.herkunft.key !== "leitung" ? null : regler.art === "ablauf" && Number.isInteger(t.a.vorher) ? t.a.vorher : f.r.heute.wert;
+  // un objectif standard (20261223150300) est une valeur gardée au serveur : « Rückgängig » la remet, il ne l'efface pas
+  const vorher = regler.art === "frist" ? f.r.frist.zeile : ["soll", "profilziel"].includes(regler.art) && f.r.heute.herkunft.key !== "leitung" && !f.r.heute.herkunft.gespeichert ? null : regler.art === "ablauf" && Number.isInteger(t.a.vorher) ? t.a.vorher : f.r.heute.wert;
   const beleg = { id: regler.id, art: regler.art, name: regler.name, vorher, nachher: w, vorherText: f.r.heute.text, nachherText: nr && !nr.heute.nichtGelesen ? nr.heute.text : null, am: jetzt().toISOString(), grund: g,
     ...(regler.art === "schwelle" ? { stufeVorher: f.r.stufeVorher } : {}), ...(["ablauf", "autonomie"].includes(regler.art) && f.r.heute.herkunft && f.r.heute.herkunft.key !== "leitung" ? { geerbt: true, ...(f.r.ausKette != null ? { ausKette: f.r.ausKette } : {}) } : {}), moeglich: !(regler.id === "soll.gesamt" && vorher === null) };
   return { ok: true, text: TEXT.gespeichert, beleg, quellen: neu };

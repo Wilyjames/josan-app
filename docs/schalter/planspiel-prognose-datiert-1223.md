@@ -13,7 +13,8 @@ et par le serveur (`planspiel_prognose_datiert_an()`).
   et les hypothèses (les semaines de base avec leur valeur du jour, les semaines manquantes).
 - **Écran** : la carte « Festgehaltene Prognosen » sous « Prognose gegen Ist » du Vorausblick ; et le champ `dat` de `Z_kom` pour la page du Planspiel.
 - **Résultat réel** : lu dans la chaîne mesurée (`zwilling_kette_woche`) au moment où l'on regarde. Une semaine manque : « nicht gemessen », jamais 0.
-- Moins de 5 comparaisons : aucune qualité n'est affirmée.
+- Dès la première semaine mesurée (20261224003000, ordre du Chef, 24.12.2026 ; avant : trois). La ligne dit sur combien de semaines elle s'appuie ; la Spanne vient avec la deuxième.
+- La qualité se dit dès la première comparaison, avec leur nombre (24.12.2026 ; avant : cinq).
 
 Une prévision gardée n'est jamais modifiée ni effacée : un déclencheur le refuse, même au serveur. Aucune date n'est acceptée de l'extérieur.
 Lecture : comptes actifs du bureau (RLS). Aucun nom, aucun montant, aucune paie.

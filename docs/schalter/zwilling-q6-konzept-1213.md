@@ -47,6 +47,9 @@ Les corrections Q6 du Regler (Soll général comme objectif, effets croisés cal
   de la file) et `zwilling_vorwarnung_melden()` (préavis « frist_droht » avant l'écart, n'écrit que des lignes `vorwarnung:%`).
   Client : carte « Aus den Fakten » (`q6/FaktenVorausblick.jsx`, `q6/vorausblick.js`), préavis demandé à l'ouverture du
   Leitstand. Bancs `q6-vorausblick-1213-pglite`, `q6-vorausblick-1213`.
+  **24.12.2026**, `20261224003600_vorausblick_ab_erster_woche_1224` : la prévision vient dès la première semaine close (avant : 5) et
+  l'écran dit sur combien de semaines elle s'appuie. Les semaines d'avant le premier fait de la règle ne comptent plus comme des zéros.
+  Une règle avec 8 semaines d'historique ou plus : même réponse. L'app et la migration se posent dans n'importe quel ordre.
 - **15.11 (suite)** `20261213640600_q6_hebel_vorschuss` : `zwilling_hebel_rejeu` re-posée sur son dernier corps + « vorschuss_2t »
   MESURÉ (Vorschuss-Anträge ouverts lus par `zwilling_messung_lesen`, clé `zwilling:messung_alles_1213`) ; refus nommés
   (`nur_traeger`, `messung_aus`), plus de « nicht gemessen ». Banc `q6-hebel-vorschuss-1213-pglite`.
