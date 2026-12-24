@@ -3071,7 +3071,7 @@
   },
   "fuhrpark.ablauf.flotte": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 7,
    "paie": false
   },

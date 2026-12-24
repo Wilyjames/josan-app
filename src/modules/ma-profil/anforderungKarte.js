@@ -21,6 +21,7 @@
 //  Banc : src/__tests__/nuit-1121-personal/anforderung-karte-bleibt.test.js
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
+import { offeneStuecke, sammelText } from "../verwaltung/anforderungSammeln.js";
 
 export const KARTE_BIS_DOKUMENT = "ma:anforderung_karte_bis_dokument_1121";
 const ANFORDERUNG_ERLEDIGT = "verwaltung:anforderung_erledigt_1121";
@@ -33,4 +34,11 @@ export function karteBisDokumentAn() {
 /** Les réclamations que le profil montre en carton. Pur (`an` forçable au banc). */
 export function angeforderteKarten(glocken, { an = karteBisDokumentAn() } = {}) {
   return (Array.isArray(glocken) ? glocken : []).filter((n) => n && n.typ === "dokument_angefordert" && (an || !n.gelesen_am));
+}
+
+/** JUMEAU-2 (24.12.2026) : une demande de plusieurs pièces (verwaltung/anforderungSammeln.js) → la carte dit ce qui MANQUE ENCORE ; tout est là : pas de carte. Une demande simple passe telle quelle. */
+export function listeAlsKarte(n, verw) {
+  if (!n || !Array.isArray(n.stuecke) || !n.stuecke.length) return n;
+  const docs = verw && Array.isArray(verw.maDokumente) ? verw.maDokumente : [], typen = verw && Array.isArray(verw.dokumentTypen) ? verw.dokumentTypen : [], offen = offeneStuecke(n, docs);
+  return !offen.length ? null : offen.length === n.stuecke.length ? n : { ...n, stuecke: offen, text: sammelText(offen, (id) => typen.find((x) => x && x.id === id && !x.deletedAt) || null) };
 }
