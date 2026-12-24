@@ -303,3 +303,7 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 |---|---|---|
 | Direction | 2,7 Mo | 0,85 Mo |
 | Einsatzleiter | 1,3 Mo | 0,74 Mo |
+
+**Z1 · V5, le journal lu en direct (24.12.)** — `c4/z1-journal-1224` @ 547740a0661. Migration 20261224008000.
+- La règle de lecture d'`event_log` appelle `verlauf_direkt_verdeckt` pour chaque ligne. Presque aucune ligne n'est concernée ; la réponse part maintenant sans requête.
+- PostgreSQL 17, 40 000 lignes : 2 001 lignes lues en 50 → 10 ms, soit 17 → 2 µs par ligne.
