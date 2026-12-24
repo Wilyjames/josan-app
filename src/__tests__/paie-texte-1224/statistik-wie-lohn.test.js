@@ -30,6 +30,13 @@ describe("Statistik = Lohn-Monat", () => {
       expect(stat["Linus Tannreich"]).toBe(16800);
     }
   });
+  it("6 h tranchées par le Lohn-Manager : aucun plancher, à la paie comme à la Statistik", () => {
+    const D = welt(), ziel = buildGeld(D, normFin({}), {}).all.find((e) => im(e.date) && e.name === "Enno Sandmark" && e.net === 450);
+    const befund = { ...leererBefund(), istFuer: (e) => (e && e.id === ziel.id ? { abrechnung: { minuten: 360 } } : null) };
+    const { lohn, stat } = kosten(D, befund);
+    expect(lohn["Enno Sandmark"]).toBe(30000);   // (6 h + 8 h) × 19,50 € + 27,00 € de Zuschläge
+    expect(stat["Enno Sandmark"]).toBe(30000);
+  });
   it("tout le monde : le même coût, au centime", () => {
     const { lohn, stat } = kosten(welt(), leererBefund());
     expect(Object.keys(stat).length).toBeGreaterThan(3);

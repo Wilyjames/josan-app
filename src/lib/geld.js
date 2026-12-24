@@ -535,7 +535,7 @@ export function buildGeld(data,fin,opts){return durchziehen(buildGeldSchritte(da
   //  paie, il doit se retrouver dans les Lohnkosten de la Baustelle, sous SON
   //  numéro de Lohnart et avec son arrondi à lui. En régime « hinweis » il
   //  vaut 0 et rien ne change — pas un centime de Rentabilität ne bouge.
-  const lohnBy={};const lohnNicht=new Set();const zuBy={};const netBy={};const lohnTeileBy={};const rateBy={}; // A (26.10) : le taux voyage, pour que le plancher 8 h se relise (`lohn/logic.js#mindestAusGeld`)
+  const lohnBy={};const lohnNicht=new Set(),lohnEntschieden=new Set();const zuBy={};const netBy={};const lohnTeileBy={};const rateBy={}; // A (26.10) : le taux voyage, pour que le plancher 8 h se relise (`lohn/logic.js#mindestAusGeld`)
   // LAUF 4 · R2 (audit remontée) : l'Ist d'une Schicht se lit comme la PAIE —
   // par le Zeitbefund (`befund.istFuer`, décompte du Lohn-Manager compris) quand
   // l'appelant le donne ; et `lohnZaehlt(e, ist)` (la porte de la paie :
@@ -546,7 +546,7 @@ export function buildGeld(data,fin,opts){return durchziehen(buildGeldSchritte(da
   const lohnZaehlt=zweite.size?(e,i)=>!zweite.has(e.id)&&(!tuer||tuer(e,i)):tuer;
   //  (aligné sur L-M7, coord/paie-reelle : une Schicht non comptée n'a ni minutes ni taux → pas de plancher 8 h)
   yield;const uezV=new Map();if(O.uezJeTag!=null?O.uezJeTag===true:lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG))mitUezTagesVorlauf(all.filter(e=>e&&e.id!=null&&!(lohnZaehlt&&!lohnZaehlt(e,istVon(e)))&&!konstatOffen(e,istVon(e),e.date)),e=>istEinsatz(e,istVon(e),e.date).e.net).forEach(x=>{if(x&&x.uezVorlaufMin>0)uezV.set(x.id,x.uezVorlaufMin);}); /* m6 (07.11, coord/lohn-mineurs ; D1 13.11 : sous lohn:uez_je_tag seulement) : l'ÜZ se juge PAR JOUR, comme la paie — le Vorlauf des Einsätze payés du même jour. */ yield;let nr50=0;for(const e of all){if(++nr50%50===0)yield;const istRec=istVon(e);if(lohnZaehlt&&!lohnZaehlt(e,istRec)){lohnNicht.add(e.id);lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};continue;}
-    const L=lohnVoll(sd,uezV.has(e.id)?{...e,uezVorlaufMin:uezV.get(e.id)}:e,e.date,istRec);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
+    const L=lohnVoll(sd,uezV.has(e.id)?{...e,uezVorlaufMin:uezV.get(e.id)}:e,e.date,istRec);lohnBy[e.id]=L.total;if(istRec&&istEinsatz(e,istRec,e.date).abrechnung)lohnEntschieden.add(e.id);zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
     const vmaR=vmaRegelAm(sd,e.date);
     const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn&&vmaVertragErlaubt(maByName(sd,e.name),sd,e.date))?vmaTagesSatz(L.net,vmaR):0;   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
     lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
@@ -561,7 +561,7 @@ export function buildGeld(data,fin,opts){return durchziehen(buildGeldSchritte(da
   const doppelt=doppelteZuordnung(data,O.rechnreg);
   // 03.09.2026 (Q23 bis) — `fuelModus` voyage avec les euros : sans lui, un
   // écran ne peut pas savoir si « pro Tag » est une mesure ou une moyenne.
-  return{all,valid,erloes,lohnBy,lohnNicht,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen,rechnungen,sd};}   // `sd` voyage (aligné sur L-M7 : mindestAusGeld lit sd.mindestAus…)
+  return{all,valid,erloes,lohnBy,lohnNicht,lohnEntschieden,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen,rechnungen,sd};}   // `sd` voyage (aligné sur L-M7 : mindestAusGeld lit sd.mindestAus…)
 
 // ------------------------------------------------------------
 //  03.09.2026 — PROPRIETAIRE TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE
