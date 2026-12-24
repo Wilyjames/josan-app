@@ -582,7 +582,7 @@
     [
      1,
      202,
-     "Personalbuch pur : documents (ablaufVon lit ablauf|gueltigBis|ablaufAm, S115-3), masque médical si mitGesundheit=false (typenMaskiert), Pflichttypen, Schulungen, absences via abwesenheitsListe/krankOhneAU, Anträge sonstige, PSA, Kosten ; Auffälligkeiten « Dokument abgelaufen », « Dokument läuft ab » (> dokumentTage 30), « Pflichtdokument fehlt », « AU fehlt » (Mahnstufe), « Antrag ohne Entscheidung » ; ouverture datée (S115-1) — aucun signal, aucun niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Personalbuch pur : documents (ablaufVon lit ablauf|gueltigBis|ablaufAm, S115-3), masque médical si mitGesundheit=false (typenMaskiert), Pflichttypen, Schulungen, absences via abwesenheitsListe/krankOhneAU, Anträge sonstige, PSA, Kosten ; Auffälligkeiten « Dokument abgelaufen », « Dokument läuft ab » (> dokumentTage 30), « Pflichtdokument fehlt », « AU fehlt » (Mahnstufe), « Antrag ohne Entscheidung » ; ouverture datée (S115-1) — aucun signal, aucun niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

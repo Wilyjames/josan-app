@@ -649,7 +649,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:139",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:140",
      "schutz": null,
      "nr": 2,
      "geste": "lohn.bueroKonditionenSetzen",
@@ -668,7 +668,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:139",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:140",
       "4": null,
       "5": null
      },
@@ -733,7 +733,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122"
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:123"
    },
    "erkennung": {
     "heute": "src/modules/lohn/bueroPersonal.js:105",
@@ -750,7 +750,7 @@
       "chefin",
       "master"
      ],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:191",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:192",
      "schutz": null,
      "nr": 1,
      "geste": "lohn.bueroPersonAnlegen",
@@ -769,7 +769,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:129",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:130",
       "4": null,
       "5": null
      },
@@ -781,7 +781,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:287",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:288",
      "schutz": null,
      "nr": 2,
      "geste": "lohn.bueroFicheAendern",
@@ -800,7 +800,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:153",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:154",
       "4": null,
       "5": null
      },
@@ -812,7 +812,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:298",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:299",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 3,
      "geste": "lohn.bueroPersonLoeschen",
@@ -831,7 +831,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:167",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:168",
       "4": null,
       "5": null
      },
@@ -845,7 +845,7 @@
      "auch": [
       "master"
      ],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:239",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:240",
      "schutz": null,
      "nr": 4,
      "geste": "lohn.bueroPersonWiederherstellen",
@@ -864,7 +864,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:178",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:179",
       "4": null,
       "5": null
      },

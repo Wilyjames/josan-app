@@ -41586,7 +41586,7 @@
     "d4_zeitbefund_lohn_abrechnung"
    ],
    "weiterOffen": [
-    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:674)",
+    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:675)",
     "Bestätigung et Durchführung rattrapées (bestaetigung/istzeitTor.js, durchfuehrung/repository.js)"
    ]
   },

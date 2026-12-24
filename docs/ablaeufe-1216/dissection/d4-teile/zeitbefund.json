@@ -67,7 +67,7 @@
     [
      1,
      16,
-     "Interrupteur zeit:zf_mineurs (ZF-m1 chevauchement d'absences par maId, ZF-m3 pause vérifiée sur le LNW, ZF-m5 Krank repris prévient l'Einsatzleitung). Lecture de clé, aucune écriture."
+     "Interrupteur zeit:zf_mineurs (ZF-m1 chevauchement d'absences par maId, ZF-m3 pause vérifiée sur le LNW, ZF-m5 Krank repris prévient l'Einsatzleitung). Lecture de clé, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -347,16 +347,16 @@
    ]
   },
   "src/modules/zeitbefund/leser.js": {
-   "lignes": 236,
+   "lignes": 237,
    "tranches": [
     [
      1,
-     107,
-     "Porte de lecture Z3 des consommateurs (paie, Nachweis, LNW, Klärung, clôture) : tagIsoVon unifie les trois formes de date, clé de cache par case+identité ; MAGAZINE nomme les cinq magasins lus. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     108,
+     "Porte de lecture Z3 des consommateurs (paie, Nachweis, LNW, Klärung, clôture) : tagIsoVon unifie les trois formes de date, clé de cache par case+identité ; MAGAZINE nomme les cinq magasins lus. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     108,
-     236,
+     109,
+     237,
      "befundKarte : fuerEinsatz (cache, zeitbefundFuerEinsatz), istFuer (avec décompte du Lohn-Manager via istMitAbrechnung), praesenzFuer/durchfuehrungFuer avec gemessen, abwesenheitFuer/AmTag, wirkungFuer (NICHT_DURCHGEFUEHRT, statusWirkung de lib/lohn.js) ; karteOder. Lecture pure."
     ]
    ]
@@ -377,27 +377,27 @@
    ]
   },
   "src/modules/zeitbefund/adapter.js": {
-   "lignes": 653,
+   "lignes": 659,
    "tranches": [
     [
      1,
      167,
-     "Adaptateur pur quatre magasins ↔ Zeitbefund : eKey (= e.id), anwesenLesen (objet ou chaîne), praesenzBrancheVon (liste blanche PRAESENZ_STATUS) / fahrtBrancheVon (unterwegs/vorort/feierabend à part), istBrancheVon (garde geprueft/meldung), tagVonEinsatz, sidVonZelle. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "Adaptateur pur quatre magasins ↔ Zeitbefund : eKey (= e.id), anwesenLesen (objet ou chaîne), praesenzBrancheVon (liste blanche PRAESENZ_STATUS) / fahrtBrancheVon (unterwegs/vorort/feierabend à part), istBrancheVon (garde geprueft/meldung), tagVonEinsatz, sidVonZelle. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      168,
-     348,
-     "zeitbefundFuerEinsatz : plan (copie), versprechen (state:conf2 via wochenEintrag), présence (sous zeit:schicht_fahrt_nachtrag la branche fahrt est séparée ; anwesenGehoertZu), ist (istGehoertZu), Durchführung (dwKey/dsKey), absence approuvée, puis mitZusatz ; zeitbefundAus par semaine, une ligne par personne et Schicht (weitereFunktionen). Lecture pure. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     349,
+     "zeitbefundFuerEinsatz : plan (copie), versprechen (state:conf2 via wochenEintrag), présence (sous zeit:schicht_fahrt_nachtrag la branche fahrt est séparée ; anwesenGehoertZu), ist (istGehoertZu), Durchführung (dwKey/dsKey), absence approuvée, puis mitZusatz ; zeitbefundAus par semaine, une ligne par personne et Schicht (weitereFunktionen). Lecture pure. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     349,
-     500,
+     350,
+     501,
      "Absences sans Schicht (un Zeitbefund de jour abwesend par Antrag en vigueur), antragInKraft (abwesenheit/regeln.js), antragDecktTag, antraegeMaTeil (part MA : motif d'un collègue réduit à « abwesend »), antragFuerTag, zusatzFuerZeitbefund/mitZusatz (provenances, corrections, abrechnungVon dérivé). Pur. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     501,
-     653,
-     "zurueckInAlteSchluessel : calcule les écritures miroir (anwesen, ist, durchfuehrung) d'un Zeitbefund sans les exécuter (null = retirer la case) ; zeitbefundFinden ; interrupteurs zeitbefund:ist_folgt_person (L25), zeitbefund:abrechnung_ohne_sid (AB-ZB1), zeitbefund:anwesen_folgt_person_1121. Calcul pur ; l'écriture est faite par repository.js. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     502,
+     659,
+     "zurueckInAlteSchluessel : calcule les écritures miroir (anwesen, ist, durchfuehrung) d'un Zeitbefund sans les exécuter (null = retirer la case) ; zeitbefundFinden ; interrupteurs zeitbefund:ist_folgt_person (L25), zeitbefund:abrechnung_ohne_sid (AB-ZB1), zeitbefund:anwesen_folgt_person_1121. Calcul pur ; l'écriture est faite par repository.js. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -432,7 +432,7 @@
    ]
   },
   "src/modules/zeitbefund/zeiterfassung.js": {
-   "lignes": 773,
+   "lignes": 774,
    "tranches": [
     [
      1,
@@ -441,27 +441,27 @@
     ],
     [
      133,
-     282,
-     "zeilenAus : une ligne par Zeitbefund (plan, Ist, écart au jour vécu, présence, Durchführung, absence, doppelwert du décompte, fehlt, Klärungen via refKey de ln/klaerung.js, canaux) + andereMinutenTag pour le motif 8 h par jour. Lecture pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     283,
+     "zeilenAus : une ligne par Zeitbefund (plan, Ist, écart au jour vécu, présence, Durchführung, absence, doppelwert du décompte, fehlt, Klärungen via refKey de ln/klaerung.js, canaux) + andereMinutenTag pour le motif 8 h par jour. Lecture pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     283,
-     398,
+     284,
+     399,
      "Filtres (vor_abschluss, ohne_befund, abweichung, klaerung) cumulés, zaehler, filterWerte, gruppieren par chantier puis Kasten-jour, flachAusGruppen. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     399,
-     488,
+     400,
+     489,
      "Gestes de masse PRÉPARÉS (pas écrits) : kastenAnwesendAuftrag (seules les lignes offen, pas de jour futur, erwartet offen), kastenNachPlanAuftrag (pas d'Ist déjà saisie), ruecknahmeUebersprungen, kastenDurchfuehrungAuftrag (pas de ligne déjà constatée, REV-ZB-19). Aucune écriture."
     ],
     [
-     489,
-     643,
+     490,
+     644,
      "Clôture du mois : ABSCHLUSS_OHNE_ZIEL (« im Lohn-Monat abgeschlossen ») et EXPORT_WO, abschlussSperrGrund (quatre causes), abschlussHindernis (offeneNamen) ; clavier SPALTEN/tastenZiel ; historieVon (provenances, corrections, Verlauf lu). Pur."
     ],
     [
-     644,
-     773,
+     645,
+     774,
      "Sorties fuerLnwVorbereitung et fuerNachweis (carte ist via zurueckInAlteSchluessel, nomme ce qui n'est pas freigegeben) ; abwesenheitPerson (résolution sur la fiche) ; imLauf (refus dit, rend null) ; istRueckfrage (Ist > 14 h ou passant minuit à confirmer). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -502,7 +502,7 @@
     [
      561,
      640,
-     "abwesenheitEintragen : canal, nom, dates (tagIsoAus), type urlaub/krank, abwesenheitDatumFehler, mois clos sur toute la période ; clientRequestId idempotent ; chevauchement refusé ; ÉCRIT state:antraege (sSeriell l.609, sSet l.614) statut genehmigt (ou eingereicht pour un Urlaub sans droit urlaubkonto), quelle buero ; sidecar par jour l.626 ; Verlauf zeitbefund_abwesenheit. Aucune cloche (Verwaltung/Lohn non prévenus)."
+     "abwesenheitEintragen : canal, nom, dates (tagIsoAus), type urlaub/krank, abwesenheitDatumFehler, mois clos sur toute la période ; clientRequestId idempotent ; chevauchement refusé ; ÉCRIT state:antraege (sSeriell l.609, sSet l.614) statut genehmigt (ou eingereicht pour un Urlaub sans droit urlaubkonto), quelle buero ; sidecar par jour l.626 ; Verlauf zeitbefund_abwesenheit. Aucune cloche (Verwaltung/Lohn non prévenus). · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      641,
@@ -552,7 +552,7 @@
     [
      1,
      135,
-     "Imports de l'écran (repository Z1, logique pure, abrechnung.js, lohn/mindestGrund.js paie non lu, PlanIstAbgleich du jumeau sous zwilling:modul_verhalten_1213, IstOhnePerson) ; libellés de canaux ; neuerRuf (clientRequestId par geste) ; monatZuIn ; festeGesten (gestes fixes pour lignes mémorisées). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "Imports de l'écran (repository Z1, logique pure, abrechnung.js, lohn/mindestGrund.js paie non lu, PlanIstAbgleich du jumeau sous zwilling:modul_verhalten_1213, IstOhnePerson) ; libellés de canaux ; neuerRuf (clientRequestId par geste) ; monatZuIn ; festeGesten (gestes fixes pour lignes mémorisées). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,
@@ -562,7 +562,7 @@
     [
      216,
      357,
-     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      358,
@@ -602,7 +602,7 @@
     [
      1213,
      1345,
-     "Colonnes Abweichung, Abrechnung (AbrechnungZelle), Präsenz (« abwesend » ouvre le champ motif sans écrire, onBlur pose l'absence), Durchführung (motif AUSFALL_GRUENDE, GRUND_NEUTRAL affiché seulement), Mehr : Verlauf, Korrektur l.1301, Klärung (onKlaerung de l'hôte, fermé sans vue ln), détail de provenance. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "Colonnes Abweichung, Abrechnung (AbrechnungZelle), Präsenz (« abwesend » ouvre le champ motif sans écrire, onBlur pose l'absence), Durchführung (motif AUSFALL_GRUENDE, GRUND_NEUTRAL affiché seulement), Mehr : Verlauf, Korrektur l.1301, Klärung (onKlaerung de l'hôte, fermé sans vue ln), détail de provenance. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1346,
@@ -1675,7 +1675,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:447), Durchführung",
+      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:448), Durchführung",
       "schwelle": "absence signalée couverte par un Antrag genehmigt → abwesend avec le type de l'Antrag comme motif ; Meldung anwesend du Sakra → confirmer ; sinon laisser à l'humain",
       "sichtbar": "Verlauf zeitbefund_qualifiziert src/modules/zeitbefund/repository.js:461 ; retrait de la cloche qualifiziertGlocke.js:45",
       "zurueck": "qualifizierungZuruecknehmen src/modules/zeitbefund/repository.js:1253"
@@ -1864,7 +1864,7 @@
    },
    "erkennung": {
     "heute": null,
-    "brancher": "cron fin de Schicht + J+1 : cases sans Ist avec plan (kastenNachPlanAuftrag src/modules/zeitbefund/zeiterfassung.js:436)"
+    "brancher": "cron fin de Schicht + J+1 : cases sans Ist avec plan (kastenNachPlanAuftrag src/modules/zeitbefund/zeiterfassung.js:437)"
    },
    "signal_aus": [
     {
@@ -1937,7 +1937,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "présence anwesend et Ist (src/modules/zeitbefund/leser.js:154, :164), Bestätigung (src/modules/zeitbefund/istDurchfuehrung.js:25)",
+      "daten": "présence anwesend et Ist (src/modules/zeitbefund/leser.js:155, :164), Bestätigung (src/modules/zeitbefund/istDurchfuehrung.js:25)",
       "schwelle": "anwesend + Ist dans la tolérance + Schicht bestaetigt → durchgefuehrt ; jamais un jour futur (src/modules/zeitbefund/logic.js:448)",
       "sichtbar": "Verlauf zeitbefund_durchfuehrung src/modules/zeitbefund/repository.js:684 et cloche MA de durchfuehrungRepository",
       "zurueck": "fehlt (la Durchführung n'a pas de retour dans Z1, Zeiterfassung.jsx:670)"
@@ -2016,7 +2016,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:728), Anträge existants (src/modules/zeitbefund/repository.js:613)",
+      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:729), Anträge existants (src/modules/zeitbefund/repository.js:613)",
       "schwelle": "MA identifié, période lisible, aucun chevauchement → krank genehmigt ; Urlaub → eingereicht si le profil n'a pas urlaubkonto (repository.js:1510)",
       "sichtbar": "Verlauf zeitbefund_abwesenheit src/modules/zeitbefund/repository.js:632 et abwesenheitWirkung (Zeiterfassung.jsx:656)",
       "zurueck": "abwesenheitZuruecknehmen src/modules/zeitbefund/repository.js:1292"
@@ -2252,13 +2252,13 @@
     "D4.zeitbefund.lohnAbrechnung"
    ],
    "weiter_extern": [
-    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:674)",
+    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:675)",
     "Bestätigung et Durchführung rattrapées (bestaetigung/istzeitTor.js, durchfuehrung/repository.js)"
    ],
    "ereignis": {
     "art": "db",
     "quoi": "state:ist case avec heures, st ≠ ok",
-    "ou": "src/modules/zeitbefund/zeiterfassung.js:674"
+    "ou": "src/modules/zeitbefund/zeiterfassung.js:675"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:119",

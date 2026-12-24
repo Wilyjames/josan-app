@@ -273,7 +273,7 @@
      "geste": "abwesenheit.krankAusDurchfuehrungZuruecknehmen",
      "profil": "einsatzleiter",
      "ecran": "Durchführung (Korrektur)",
-     "beleg": "src/modules/abwesenheit/repository.js:289"
+     "beleg": "src/modules/abwesenheit/repository.js:290"
     }
    ],
    "endSignal": {
@@ -348,7 +348,7 @@
    ],
    "endSignal": {
     "was": "verlauf urlaub_aenderung_beantragt",
-    "beleg": "src/modules/abwesenheit/repository.js:428",
+    "beleg": "src/modules/abwesenheit/repository.js:429",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -384,7 +384,7 @@
    ],
    "endSignal": {
     "was": "verlauf urlaub_aenderung_angenommen",
-    "beleg": "src/modules/abwesenheit/repository.js:475",
+    "beleg": "src/modules/abwesenheit/repository.js:476",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -18189,7 +18189,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "state:ist case avec heures, st ≠ ok",
-    "beleg": "src/modules/zeitbefund/zeiterfassung.js:674"
+    "beleg": "src/modules/zeitbefund/zeiterfassung.js:675"
    },
    "schritte": [
     {
@@ -18213,7 +18213,7 @@
     "D4.zeitbefund.lohnAbrechnung"
    ],
    "suite_hors": [
-    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:674)",
+    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:675)",
     "Bestätigung et Durchführung rattrapées (bestaetigung/istzeitTor.js, durchfuehrung/repository.js)"
    ],
    "trous": [
@@ -24147,7 +24147,7 @@
     {
      "geste": "lohn.bueroKonditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:139",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:140",
      "beleg": "src/modules/lohn/bueroPersonal.js:221"
     },
     {
@@ -24270,31 +24270,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122"
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:123"
    },
    "schritte": [
     {
      "geste": "lohn.bueroPersonAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:191",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:192",
      "beleg": "src/modules/lohn/bueroPersonal.js:252"
     },
     {
      "geste": "lohn.bueroFicheAendern",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:287",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:288",
      "beleg": "src/modules/lohn/bueroPersonal.js:297"
     },
     {
      "geste": "lohn.bueroPersonLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:298",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:299",
      "beleg": "src/modules/lohn/bueroPersonal.js:379"
     },
     {
      "geste": "lohn.bueroPersonWiederherstellen",
      "profil": "chefin",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:239",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:240",
      "beleg": "src/modules/lohn/bueroPersonal.js:411"
     }
    ],

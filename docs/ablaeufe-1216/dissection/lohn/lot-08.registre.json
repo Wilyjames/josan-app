@@ -146,7 +146,7 @@
     [
      111,
      209,
-     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts."
+     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -372,6 +372,26 @@
      1,
      11,
      "krankTagBoden: wie viele Minuten das Tagesminimum hinzugefügt hätte, wäre der Tag ganz gearbeitet worden; fragt mindestJeTag, denselben Richter wie der Lohn. Schalter lohn:krank_tag_antwort_1224 (AUS). Rein, schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/ZuVielAbgezogenTeil.jsx": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Schalter lohn:abzug_erstattung_1224 (AUS: null, keine Abfrage): Liste der nach einer Belegkorrektur zu viel abgezogenen Beträge; Knopf mit Rückfrage ruft kraftstoffErstattung.abzugErstatten; nichts geschieht von allein; nicht gelesen wird gesagt."
+    ]
+   ]
+  },
+  "src/modules/lohn/klaerungPerson.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Wessen Klärungsfall: neue Fälle tragen die maId einer bekannten Person. Verglichen wird über sie nur mit lohn:gruppe_maid_1122 und zwei echten Nummern, sonst über den Namen (im Zweifel hält der Fall). Auswahl und Text für gleiche Namen. Rein, schreibt nichts (MA-2 24.12)."
     ]
    ]
   }

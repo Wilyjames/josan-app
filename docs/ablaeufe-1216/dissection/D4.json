@@ -1832,7 +1832,7 @@
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1897",
     "src/modules/verwaltung/hooks.js:137",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2101",
-    "src/modules/verwaltung/urlaubSaisieFest.js:51",
+    "src/modules/verwaltung/urlaubSaisieFest.js:57",
     "src/modules/verwaltung/repository.js:2000",
     "src/modules/verwaltung/repository.js:2119",
     "src/modules/verwaltung/repository.js:3529"
@@ -2784,7 +2784,7 @@
    "titre_de": "Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen",
    "appels": [
     "src/modules/stammdaten/StammdatenSchirm.jsx:1173",
-    "src/modules/verwaltung/urlaubSaisieFest.js:51"
+    "src/modules/verwaltung/urlaubSaisieFest.js:57"
    ],
    "ecrit": [
     {
@@ -23915,7 +23915,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:447), Durchführung",
+      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:448), Durchführung",
       "schwelle": "absence signalée couverte par un Antrag genehmigt → abwesend avec le type de l'Antrag comme motif ; Meldung anwesend du Sakra → confirmer ; sinon laisser à l'humain",
       "sichtbar": "Verlauf zeitbefund_qualifiziert src/modules/zeitbefund/repository.js:461 ; retrait de la cloche qualifiziertGlocke.js:45",
       "zurueck": "qualifizierungZuruecknehmen src/modules/zeitbefund/repository.js:1253"
@@ -24105,7 +24105,7 @@
    },
    "erkennung": {
     "heute": null,
-    "brancher": "cron fin de Schicht + J+1 : cases sans Ist avec plan (kastenNachPlanAuftrag src/modules/zeitbefund/zeiterfassung.js:436)"
+    "brancher": "cron fin de Schicht + J+1 : cases sans Ist avec plan (kastenNachPlanAuftrag src/modules/zeitbefund/zeiterfassung.js:437)"
    },
    "signal_aus": [
     {
@@ -24179,7 +24179,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "présence anwesend et Ist (src/modules/zeitbefund/leser.js:154, :164), Bestätigung (src/modules/zeitbefund/istDurchfuehrung.js:25)",
+      "daten": "présence anwesend et Ist (src/modules/zeitbefund/leser.js:155, :164), Bestätigung (src/modules/zeitbefund/istDurchfuehrung.js:25)",
       "schwelle": "anwesend + Ist dans la tolérance + Schicht bestaetigt → durchgefuehrt ; jamais un jour futur (src/modules/zeitbefund/logic.js:448)",
       "sichtbar": "Verlauf zeitbefund_durchfuehrung src/modules/zeitbefund/repository.js:684 et cloche MA de durchfuehrungRepository",
       "zurueck": "fehlt (la Durchführung n'a pas de retour dans Z1, Zeiterfassung.jsx:670)"
@@ -24259,7 +24259,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:728), Anträge existants (src/modules/zeitbefund/repository.js:613)",
+      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:729), Anträge existants (src/modules/zeitbefund/repository.js:613)",
       "schwelle": "MA identifié, période lisible, aucun chevauchement → krank genehmigt ; Urlaub → eingereicht si le profil n'a pas urlaubkonto (repository.js:1510)",
       "sichtbar": "Verlauf zeitbefund_abwesenheit src/modules/zeitbefund/repository.js:632 et abwesenheitWirkung (Zeiterfassung.jsx:656)",
       "zurueck": "abwesenheitZuruecknehmen src/modules/zeitbefund/repository.js:1292"
@@ -24497,13 +24497,13 @@
     "D4.zeitbefund.lohnAbrechnung"
    ],
    "weiter_extern": [
-    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:674)",
+    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:675)",
     "Bestätigung et Durchführung rattrapées (bestaetigung/istzeitTor.js, durchfuehrung/repository.js)"
    ],
    "ereignis": {
     "art": "db",
     "quoi": "state:ist case avec heures, st ≠ ok",
-    "ou": "src/modules/zeitbefund/zeiterfassung.js:674"
+    "ou": "src/modules/zeitbefund/zeiterfassung.js:675"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:119",
