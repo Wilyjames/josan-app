@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "1134f00b5c0b9147e642c7187db3c0fc0005ea4c",   // S5 (24.12) : am Handy sind die Tabellen wieder wie am 22.12., ein Wort in App.jsx
   "a2294ffdf4105cc129be1c0b16f4c9d3bfd6d1cb",   // A6, lu le 24.12 : les jours rendus dans l'unité du compte (urlaub:rueckgabe_einheit_1224, éteinte) ; un paramètre
   "bd7b5aff86fdbd73fb97f551be00ca031d64afa0",   // A6, lu le 24.12 : en janvier, le téléphone lit le droit de l'année montrée ; deux valeurs
   "4b7a5e816991bc9406f25457428958a7e372e32e",   // A6, lu le 24.12 : la garde des jours déjà posés compare le maId ; trois appels
@@ -292,10 +293,4 @@ export const FUSIONEN_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
-  "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Z2 24.12, relu ligne par ligne : les imports et les conditions des deux côtés (stand, morgenKarte, krankT.darunter), rien d'autre
-  "ba551a4c68c05d43791a4c8f32b6bab6e6a6919b",   // Z2 24.12, relu ligne par ligne : les imports des deux côtés ; MaHeute sans ligne neuve
-  "87910406c7c7305faeecf8aa172b92c97fbb091f",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés ; MaHeute sans ligne neuve
-  "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 24.12, relu ligne par ligne : les paramètres de Kpi et la condition de MaHeute, des deux côtés
-  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // Z2 24.12, relu ligne par ligne : aucune ligne neuve
-  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés
 ]);
