@@ -1,15 +1,15 @@
-# Tête B, état du 24.12. (c4/next-tout-1223 @ 683ad3103c1)
+# Tête B, état du 24.12. (c4/next-tout-1223 @ dfdd284a4a0)
 
-**À ne pas poser, à ne pas allumer :** 20261223540100 (planspiel:personalkosten_summe_1223) et 520400 touchent l'argent ; le Chef les lit d'abord. La clé reste éteinte. 674000 et 150700 sont absentes.
+Contient la production b0fc4a154d08, les suites de COORD4 (abad7f0c93c, ee74bfef6aa), K7 (d87ecf7f6e2, 2a9bff2f406), K11 (252a83ac0e6) et S1 (c2126a22656, relu BON par C4-ABNAHME-2). Clés et migrations : `TETE-B-1224.md`.
 
-**Pas de mise en ligne pour l'instant :** la tête contient « Josan répond sur le Lohn » (d72d4200a8b), jugé PAS BON par C4-ABNAHME-2. On attend la correction de S1.
+**À ne pas poser, à ne pas allumer :** 20261223540100 et 520400 touchent l'argent, le Chef les lit d'abord ; 674000 et 150700 aussi restent dehors. Les quatre sont absentes de la tête.
 
-- Vrai défaut corrigé : `platzStil1223.jsx` amenait la paie dans les écrans V2.
-- Relevé des gestes : repris de h98 (7b6a26c8463), suivi jusqu'à cette tête. Douze fichiers neufs lus en entier.
-- `ma-optionen-1219` : chaque commit d'App.jsx et de MaHeute.jsx est nommé dans la bonne liste.
-- `liens-format` : le registre déplié dépasse la plus longue chaîne de Node ; même égalité, comparée en morceaux. Le fichier posé fait 17,9 Mo pour une borne de 20 : à surveiller.
-- Grande série : parts 00 à 02 jouées sur b09e61e9e98, 5 rouges, 4 corrigés ; à rejouer sur 683ad3103c1. Parts 03 à 05 chez P1. Listes : docs/plan-1217/compte4/serie-b/.
-- Non joués : 431 bancs « à serveur » (interdits), bancs PGlite des migrations touchées, chaîne LAUF-4 et liens.
+- Bancs ciblés sur 0e1404840f1 : 744 fichiers, 12 rouges (15 essais). Corrigés dans la tête d'après ; la preuve est la série ci-dessous.
+- Série : toute la suite en six parties (`--shard=N/6`), Z2 1 et 2, K11 3 et 4, P1 5 et 6. **En cours.**
+- Construire, ouvrir, en-tête contre la production : construit ; mesure en cours.
+- Pas encore faits sur ce sha : LAUF-4 seul, bancs PGlite des migrations neuves (17 fichiers, en local).
+- `liens-format` : le registre LAUF-4 fait 18,17 Mo pour une borne de 20 : à surveiller.
+- Non joués : 431 bancs « à serveur » (interdits, ils pourraient toucher un vrai serveur).
 
 # Z2 · Gardes de la tête Zwilling et Josan (compte 4, 23.12.)
 
