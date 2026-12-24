@@ -9,7 +9,7 @@ import { abgelehnteSchichten } from "../../../lib/smart/lageMitarbeiter.js";
 import { isAbsent } from "../../../lib/woche.js";
 import { dayDate, isoWeek, revDate } from "../../../lib/dates.js";
 
-/** → [{ wi, kw, n }], de la plus proche à la plus lointaine ; [] quand rien n'attend ailleurs. */
+/** → [{ wi, kw, n, schichten: [{ tag, uhrzeit }] }], de la plus proche à la plus lointaine ; [] quand rien n'attend ailleurs. */
 export function offeneAndereWochen({ data = null, name = "", maId = "", wi = 0, abs = null, ausser = null, freigegeben = null, jetzt = new Date() } = {}) {
   if (!data || !Array.isArray(data.weeks) || !name) return [];
   const alle = naechsteSchichtenVon(data, name, maId, jetzt), nein = abgelehnteSchichten(data, alle), je = new Map();
@@ -18,7 +18,7 @@ export function offeneAndereWochen({ data = null, name = "", maId = "", wi = 0, 
     const w = data.weeks[e.wi];
     if (!w || (abs && isAbsent(abs, name, dayDate(w.monday, e.tag)))
       || (ausser && ausser({ ...e, weekTag: w.tag })) || (freigegeben && !freigegeben(w))) continue;
-    je.set(e.wi, (je.get(e.wi) || 0) + 1);
+    je.set(e.wi, [...(je.get(e.wi) || []), { tag: e.start || dayDate(w.monday, e.tag), uhrzeit: e.uhrzeit }]);
   }
-  return [...je].sort((a, b) => a[0] - b[0]).map(([i, n]) => ({ wi: i, kw: isoWeek(revDate(data.weeks[i].monday)), n }));
+  return [...je].sort((a, b) => a[0] - b[0]).map(([i, l]) => ({ wi: i, kw: isoWeek(revDate(data.weeks[i].monday)), n: l.length, schichten: l }));
 }

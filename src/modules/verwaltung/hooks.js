@@ -9,7 +9,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { verwaltungRepository } from "./repository.js"; import { lesefehlerMelden, lesestandMelden, ohneWertNachlesen, UNGELESENE_LISTE } from "./leseFehlerUrteil.js";   // VW-17
+import { verwaltungRepository, VERWALTUNG_KEY } from "./repository.js"; import { useAbgelehnt } from "../../lib/leseAbgelehnt.js"; import { abwesendVergessen } from "../../lib/storage.js"; import { lesefehlerMelden, lesestandMelden, ohneWertNachlesen, UNGELESENE_LISTE } from "./leseFehlerUrteil.js";   // VW-17
 import { urlaubFreigabenLesen, freigabenSicht } from "./urlaubFreigabenLesen.js"; import { personalLeseAn, personalLeseOptionen } from "./personalLeseReprise1122.js";
 
 const LEER = {
@@ -21,7 +21,12 @@ const LEER = {
 };
 
 const nachlesen = (q) => ohneWertNachlesen(q.state.data, q.state.dataUpdateCount), antworten = () => queryClient.getQueryState(["verwaltung", "uebersicht"])?.dataUpdateCount || 0;   // R24 : « rien » n'est pas « lu et vide »
-export function useVerwaltung() {
+/** MA-1 24.12 — für die Büroschirme : hat der Server « nichts » geantwortet, wird gefragt, ob dieses Konto lesen darf. Solange : « wird geladen » ;
+ *  darf es nicht : ein Lesefehler (« Personal konnte nicht geladen werden »), nie « 0 von 0 Dokumenten ». Sonst dasselbe Objekt wie `useVerwaltung`. */
+function mitAblehnung(vw, stand) {
+  return !stand ? vw : { ...vw, laedt: vw.laedt || stand === "offen", ...(stand === "nein" ? { lesefehler: true, leseOhneDaten: true, refresh: () => { abwesendVergessen(VERWALTUNG_KEY); return vw.refresh(); } } : {}) };
+}
+export function useVerwaltung({ buero = false } = {}) {
   const leseAn = personalLeseAn(); const q = useQuery(leseAn ? { ...personalLeseOptionen(["verwaltung", "uebersicht"], () => verwaltungRepository.uebersicht(), queryClient), refetchInterval: nachlesen } : {   // n°145 : personal:lese_reprise_1122 AN = échéance 2,5 s, l'erreur se dit (personalLeseReprise1122.js) ; AUS = la requête d'avant, à l'identique
     queryKey: ["verwaltung", "uebersicht"],
     queryFn: () => verwaltungRepository.uebersicht(), refetchInterval: nachlesen,
@@ -42,7 +47,7 @@ export function useVerwaltung() {
       finally { refresh(); }
     };
     return {
-      laedt: q.isLoading, lesefehler: q.isError === true, fehler: q.isError ? (q.error || null) : null, ...(leseAn ? { leseOhneDaten: q.isError === true && q.data === undefined } : {}),   // VW-17 : l'échec de lecture se DIT ; sous AUS rien ne change pour qui ne le lit pas
+      ohneWert, laedt: q.isLoading, lesefehler: q.isError === true, fehler: q.isError ? (q.error || null) : null, ...(leseAn ? { leseOhneDaten: q.isError === true && q.data === undefined } : {}),   // VW-17 : l'échec de lecture se DIT ; sous AUS rien ne change pour qui ne le lit pas
       dokumentTypen: daten.dokumentTypen,
       maDokumente: ohneWert ? UNGELESENE_LISTE : daten.maDokumente,
       schulungen: daten.schulungen,
@@ -159,8 +164,9 @@ export function useVerwaltung() {
   // react-query est en erreur (et que lesefehlerMelden(true) a levé le drapeau global). L'état de lecture est
   // donc reposé ici, sur ses propres dépendances ; tout le reste est l'objet d'avant, inchangé.
   // Banc : b4-verwaltung-lesefehler-refetch-browser.
+  const abgelehnt = useAbgelehnt(VERWALTUNG_KEY, buero && ohneWert);
   const lesefehler = q.isError === true, fehler = q.isError ? (q.error || null) : null;
-  return useMemo(() => (vw.lesefehler === lesefehler && vw.fehler === fehler ? vw
-    : { ...vw, lesefehler, fehler, ...(leseAn ? { leseOhneDaten: lesefehler && q.data === undefined } : {}) }),
-  [vw, lesefehler, fehler, leseAn, q.data]);
+  return useMemo(() => mitAblehnung(vw.lesefehler === lesefehler && vw.fehler === fehler ? vw
+    : { ...vw, lesefehler, fehler, ...(leseAn ? { leseOhneDaten: lesefehler && q.data === undefined } : {}) }, abgelehnt),
+  [vw, lesefehler, fehler, leseAn, q.data, abgelehnt]);
 }

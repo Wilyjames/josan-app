@@ -63,10 +63,12 @@ export function morgenAusKompass(profil, kompass) {
   // Le poste n'a pas de lecture servie par la file, ou aucune ne porte de
   // tâche : « zuerst » vient alors de la tâche la plus haute du Kompass (il
   // les range déjà, du plus grave au moins grave).
-  const erste = lesungen.find((l) => l.gemessen && l.zahl > 0);
+  // A2 n° 63 : ce que ce profil voit sans le trancher n'est jamais « zuerst » ; il le retrouve dans « Deine Aufgaben ».
+  const erste = lesungen.find((l) => l.gemessen && l.zahl > 0 && !l.aufgaben[0].nurSehen);
+  const eigene = kompass.aufgaben.filter((a) => !(a && a.nurSehen));
   const zuerst = erste
     ? { wort: erste.wort, zahl: erste.zahl, aufgabe: erste.aufgaben[0] }
-    : (kompass.aufgaben.length ? { wort: null, zahl: kompass.aufgaben.length, aufgabe: kompass.aufgaben[0] } : null);
+    : (eigene.length ? { wort: null, zahl: eigene.length, aufgabe: eigene[0] } : null);
   return { gelesen: true, zuerst, lesungen, stumm: lesungen.filter((l) => !l.gemessen).length };
 }
 

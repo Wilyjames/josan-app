@@ -11,7 +11,8 @@ const ab = (kopf, ende) => { const i = APP.indexOf(kopf); expect(i, kopf).toBeGr
 describe("material-2 · la consigne matérielle sonne chez le Mitarbeiter", () => {
   it("send écrit la Mitteilung puis émet une cloche par homme", () => {
     const send = ab("function MatTeamMsg({", "if(!days.length)return null;");
-    expect(send).toContain("setMsgs([...msgs,...add]);");
+    expect(send).toContain("const lauf=ft3()?setMsgs(p=>[...(p||msgs||[]),...add]):setMsgs([...msgs,...add]);");
+    expect(send).toContain("if((await Promise.resolve(lauf).catch(()=>true))===false){setTxt(x=>x||t);return;}");   // A6 23.12 : le verdict du serveur d'abord, la cloche après
     expect(send).toContain("add.map(o=>mitteilungNotif(o.maId,{msgId:o.id,text:o.text,thema:TOPICS.material}))");
     expect(send).toContain("notificationsRepository.sendeAlle(glocken)");
   });

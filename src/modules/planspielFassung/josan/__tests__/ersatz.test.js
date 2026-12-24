@@ -77,4 +77,10 @@ describe('la réponse de Josan', () => {
     const mit = text(await antwortAus(q, b, r, { heute: '2026-12-23', liste: async (x) => { expect(x).toMatchObject({ person: 'Joris Fernbach', von: '2026-12-23', bis: SO }); return { gelesen: true, stellen: [platz] } } })); expect(mit).toContain('1. Kira Vorlage'); expect(mit).not.toMatch(/Ida Fantasius|gerettet/); expect(mit).toContain('Dafür gibt es einen Vorschlag; vorher ist noch etwas zu klären.')
     const ohne = text(await antwortAus(q, b, r, { heute: '2026-12-23', liste: async () => ({ gelesen: false }) })); expect(ohne).toContain('Ida Fantasius'); expect(ohne).toContain(LISTE_UNGELESEN)
   })
+  it('wer schon als offen zählt, hat trotzdem Schichten : Josan sagt nie « keine Schicht »', async () => {
+    const n = 'Joris Fernbach', b = { D1: { ma: [{ n }], o: [], bs: [] }, D2: { f: [] }, kern: { f: [], jetzt: 0 } }, r = async () => ({ gelesen: true, schichten: [], opt: [], ng: [], summe: 0 }), frag = async (liste) => text(await antwortAus({ art: 'wenn', wer: n }, b, r, { heute: '2026-12-23', liste }))
+    const zwei = await frag(async () => ({ gelesen: true, stellen: [platz, platz] })); expect(zwei).toContain('fehlt die Person in 2 Schichten'); expect(zwei).toContain('schon jetzt als offen'); expect(zwei).not.toMatch(/keine Schicht/)
+    expect(await frag(async () => ({ gelesen: true, stellen: [] }))).toContain('keine Schicht. Fällt die Person aus, wird nichts offen')
+    const zu = await frag(async () => ({ gelesen: false })); expect(zu).toContain('konnte ich gerade nicht lesen'); expect(zu).not.toMatch(/hat in dieser Zeit/)
+  })
 })

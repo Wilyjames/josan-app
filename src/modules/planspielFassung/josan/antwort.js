@@ -6,9 +6,10 @@
 //  null : la ville ne sait pas répondre à cela (nom inconnu, autre semaine) ; Josan répond alors comme hier. Pas lu : dit, jamais 0.
 // ============================================================
 import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt.js'
-import { finde, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
+import { finde, flach, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
 import { zahlAntwort } from './zahlen.js'
 import { wasJetzt } from '../../../lib/assistent/wissen/fragen/folgen.js'
+import { ersatzName, nichtGefunden, aehnliche } from '../../../lib/assistent/wissen/fragen/personFrage.js'
 import { erfahrungSatz, entschiedenAntwort } from './gedaechtnis.js'
 
 const L = (x) => (Array.isArray(x) ? x : []), ein = (l) => [...new Set(l.filter(Boolean))], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }
@@ -100,7 +101,17 @@ export async function postenAntwort(q, liste, { heute }) {
 
 const WEGE = 'zwilling_wege'
 const EINSATZ = /^(Niemand eingeteilt|Stelle unbesetzt|Zusage abgelehnt|Zusage fehlt|Pflicht vor dem Einsatz|Nachweis abgelaufen)$/
+/** Un lieu ou un véhicule de la ville porte tous ces mots : ce n'est pas une personne inconnue. */
+const istOrtOderWagen = (name, b) => { const m = flach(name).split(' '); return [...L(b.D1.bs).map((x) => x.n), ...L(b.D1.o).filter((x) => x && x.a !== 'person').map((x) => x.n)].some((n) => { const t = flach(n).split(' '); return m.every((w) => t.includes(w)) }) }
+/** Un nom que la ville ne connaît pas : dit, avec les noms possibles à toucher ; jamais la réponse d'une autre Schicht. */
+function nichtDa(name, b) {
+  const da = aehnliche(name, L(b.D1.ma).map((m) => m.n))
+  return { sprache: 'de', art: 'praezisierung', saetze: [satz(nichtGefunden(name)), ...(da.length ? [{ text: 'Meinst du eine dieser Personen?' }] : [])], gesten: [], vorschlaege: da.map((n) => ({ text: n, frage: `Was passiert, wenn ${n} ausfällt?` })) }
+}
 async function einspringen(q, b, rechne, { heute, fallOffen, liste }) {
+  const leute = b.D1 && b.kern ? L(b.D1.ma).map((m) => m.n) : [], wen = leute.length ? ersatzName(q.text, { roh: true }) : null, form = wen && ersatzName(q.text)
+  const da = wen && (finde(wen, leute) || (form ? null : flach(wen).split(' ').filter((w) => w.length > 2).map((w) => finde(w, leute)).find((g) => g && g.i >= 0))); if (da) return wenn({ wer: da.i >= 0 ? b.D1.ma[da.i].n : flach(wen) }, b, rechne, { heute, liste })
+  if (form && !istOrtOderWagen(form, b)) return nichtDa(form, b)   // « Wer kann für Joris einspringen? » : ses Schichten à lui, jamais le cas d'un autre
   if (q.nurOffen) return null   // « Wer kann … übernehmen? » : Josan juge les Nachweise plus strictement que la ville ; il répond, le bouton mène à la ville
   if (andereWoche(q.text)) return null
   if (!b.D1 || !b.D2 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann keinen Ersatz rechnen.')])
@@ -135,15 +146,22 @@ export async function wennOhneStadt(q, liste, alt, { heute, namen }) {
 async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
   if (andereWoche(q.wer)) return null
   if (!b.D1 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann den Ausfall nicht spielen.')])
-  const wagen = b.D1.o.flatMap((x, i) => (x && x.a === 'wagen' && L(b.kern.f).includes(i) ? [i] : [])), p = finde(q.wer, b.D1.ma.map((m) => m.n)), w = p ? null : finde(q.wer, wagen.map((i) => b.D1.o[i].n)), g = p || w; if (!g) return null
+  const wagen = b.D1.o.flatMap((x, i) => (x && x.a === 'wagen' && L(b.kern.f).includes(i) ? [i] : [])), p = finde(q.wer, b.D1.ma.map((m) => m.n)), w = p ? null : finde(q.wer, wagen.map((i) => b.D1.o[i].n)), g = p || w; if (!g) { const n = q.roh ? ersatzName(q.roh) : null; return n && !istOrtOderWagen(n, b) ? nichtDa(n, b) : null }
   const name = (i) => (p ? b.D1.ma[i].n : b.D1.o[wagen[i]].n)
   if (g.mehrere) return { sprache: 'de', art: 'praezisierung', saetze: [satz(`${g.mehrere.length} ${p ? 'Personen' : 'Fahrzeuge'} passen zu „${q.wer}“.`), { text: 'Wen meinst du?' }], gesten: [], vorschlaege: ein(g.mehrere.map(name)).slice(0, 6).map((n) => ({ text: n, frage: `Was passiert, wenn ${n} ausfällt?` })) }
   const wie = p ? 'person' : 'fahrzeug', i = p ? g.i : wagen[g.i], n = name(g.i), sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7), r = await rechne({ art: 'punkt', wie, i })
   if (!r.gelesen) return fertig([satz(`Den Ausfall von ${n} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
   const zeit = heute !== echt ? (heute === sonntag ? `am ${T(heute)}` : `vom ${T(heute)} bis Sonntag, ${T(sonntag)}`) : heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`, knopf = [offnen({ ausfall: { wie, name: n } }, `Im Digitalen Zwilling öffnen: ${n} fällt aus`)], S = L(r.schichten), o = r.opt[0]
-  if (!S.length) return fertig([satz(`Fällt ${n} aus (${zeit}), wird dadurch keine Schicht offen.`), grenze(NUR_GERECHNET)], knopf)
   // une personne : qui la remplace vient du Planungsassistent, le même calcul et le même ordre que « Such einen Ersatz » (ABNAHME-2, 325 BÜP)
   const plan = p && liste ? await liste({ person: n, von: heute, bis: sonntag }).catch(() => null) : null
+  if (!S.length) {   // le moteur ne nomme que les Schichten qui CHANGENT : celles d'une personne au Nachweis périmé sont déjà ouvertes chez lui. « Keine Schicht » serait faux, elle en a.
+    if (!p) return fertig([satz(`Fällt ${n} aus (${zeit}), wird dadurch keine Schicht offen.`), grenze(NUR_GERECHNET)], knopf)
+    if (!plan || !plan.gelesen) return fertig([satz(`Fällt ${n} aus (${zeit}), kommt im Digitalen Zwilling keine neue offene Schicht dazu.`), grenze('Ob diese Person in der Zeit eingeteilt ist, konnte ich gerade nicht lesen.'), grenze(NUR_GERECHNET)], knopf)
+    if (!plan.stellen.length) return fertig([satz(`${n} hat in dieser Zeit (${zeit}) keine Schicht. Fällt die Person aus, wird nichts offen.`), grenze(NUR_GERECHNET)], knopf)
+    const f = (faelleVon(b) || []).find((x) => String(x.ti || '').includes(n))
+    return fertig([satz(`Fällt ${n} aus (${zeit}), ${plan.stellen.length === 1 ? 'fehlt die Person in 1 Schicht' : `fehlt die Person in ${plan.stellen.length} Schichten`}. ${ersatzZahl(plan.stellen)}`), ...karten(plan.stellen.map((s) => ersatzKarte(s)), LISTE),
+      grenze(`Der Digitale Zwilling zählt ${plan.stellen.length === 1 ? 'diese Schicht' : 'diese Schichten'} schon jetzt als offen${f ? `: ${ende(f.ti)}` : '.'} Es kommen also keine neuen Stunden dazu.`), grenze(NUR_GERECHNET)], [...knopf, ...(f ? [fallKnopf(f)] : [])])
+  }
   if (plan && plan.gelesen && plan.stellen.length) return fertig([
     satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${ersatzZahl(plan.stellen)}`),
     { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },

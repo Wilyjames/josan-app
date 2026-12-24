@@ -10102,7 +10102,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maTeamHeute"
@@ -10114,7 +10114,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maTeamHeute"
@@ -10126,7 +10126,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.maTeamHeute"
@@ -10138,7 +10138,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.maTeamHeute"
@@ -20826,7 +20826,7 @@
    "fall": "nie_gelesen",
    "regler": "Stellschrauben der Vues ohne Geste ('Fuer diese Stellschraube gibt es noch keinen Knopf')",
    "brancher": "Fehlende Gesten (z. B. schwelle) an vorhandene RPCs anbinden.",
-   "beleg": "src/modules/planspiel1215/host/vues/filter.js:72",
+   "beleg": "src/modules/planspiel1215/host/vues/filter.js:74",
    "domaene": "netz",
    "lot": "V6.netz.2",
    "gruppe": "planspiel1215"
@@ -20840,7 +20840,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "netz.steuerung.* in der Stadt-Bruecke (eingabeAus kennt netz nicht, ja antwortet 'Das wird in der App eingestellt')",
    "brancher": "netz in gestenBruecke.eingabeAus aufnehmen wie in einstellen/steuerung.js:88.",
-   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:14",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:15",
    "domaene": "netz",
    "lot": "V6.netz.2",
    "gruppe": "planspiel1215"
@@ -22058,7 +22058,7 @@
    "fall": "nie_gelesen",
    "regler": "Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen / netzSteuerung",
    "brancher": "Keine einzige Lohntür des Loses liest eine Autonomiestufe (grep über alle 40 Dateien: kein stufe/autopilot/autonomie). Anschluss: vor freigeben/sammelFreigeben die Stufe des Ablaufs DL.lohn.freigabe lesen; Standard = 1 (heute).",
-   "beleg": "src/modules/lohn/repository.js:582",
+   "beleg": "src/modules/lohn/repository.js:583",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -22100,7 +22100,7 @@
    "fall": "nie_gelesen",
    "regler": "Schalter lohn:sammelruecknahme (Bank-Override schalter)",
    "brancher": "Kein Autonomieregler, sondern Feature-Schalter; als Ablauf-Regler könnte er ‚Sammel-Rücknahme erlaubt‘ (Stufe 3) ausdrücken.",
-   "beleg": "src/modules/lohn/sammelfreigabe.js:261",
+   "beleg": "src/modules/lohn/sammelfreigabe.js:263",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -29296,7 +29296,7 @@
    "quelle": "D2",
    "id": "D2.anschlaege1.9",
    "was": "seuils écrits en série (sSeriell) pour ne pas écraser une écriture concurrente",
-   "beleg": "src/modules/dokumentation/repository.js:976",
+   "beleg": "src/modules/dokumentation/repository.js:980",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29586,7 +29586,7 @@
    "quelle": "D2",
    "id": "D2.ln3.38",
    "was": "Refus, retrait et retour arrière d'une Rechnungs-Zuordnung exigent un motif",
-   "beleg": "src/modules/ln/rechnungRepository.js:310, 372, 405",
+   "beleg": "src/modules/ln/rechnungRepository.js:311, 372, 405",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29596,7 +29596,7 @@
    "quelle": "D2",
    "id": "D2.ln3.39",
    "was": "Mois de paie clos : la Zuordnung passe mais se note au Verlauf (« erlauben, aber verfolgen »)",
-   "beleg": "src/modules/ln/rechnungRepository.js:114-121",
+   "beleg": "src/modules/ln/rechnungRepository.js:115-121",
    "art": "stufe",
    "standard": 0,
    "paie": true,
@@ -32791,7 +32791,7 @@
   {
    "quelle": "DL",
    "id": "DL.S.lohn.export_garden",
-   "was": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:871) verhindern Export/Abschluss mit falschem Plafond.",
+   "was": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:889) verhindern Export/Abschluss mit falschem Plafond.",
    "beleg": "src/modules/lohn/components/LohnBereich.jsx:512",
    "art": "stufe",
    "standard": 3,
@@ -32934,7 +32934,7 @@
   {
    "quelle": "DL",
    "id": "DL.S-monat-zu",
-   "was": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:588), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), So…",
+   "was": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:589), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), So…",
    "beleg": "src/modules/lohn/repository.js:477",
    "art": "stufe",
    "standard": 0,
@@ -32945,7 +32945,7 @@
   {
    "quelle": "DL",
    "id": "DL.S-freigabe-sperren",
-   "was": "Dokument- (src/modules/lohn/repository.js:596), Klärungs- (src/modules/lohn/repository.js:602) und ohne-Satz-Sperre (src/modules/lohn/repository.js:608) verbieten die Freigabe eines Mitarbeiters; Sammelfreigabe gleich (src/modules/lohn/sam…",
+   "was": "Dokument- (src/modules/lohn/repository.js:596), Klärungs- (src/modules/lohn/repository.js:603) und ohne-Satz-Sperre (src/modules/lohn/repository.js:609) verbieten die Freigabe eines Mitarbeiters; Sammelfreigabe gleich (src/modules/lohn/sam…",
    "beleg": "src/modules/lohn/repository.js:596",
    "art": "stufe",
    "standard": 0,
@@ -39608,7 +39608,7 @@
   {
    "ablauf": "DL.lohn.freigabe",
    "nr": 1,
-   "text": "DL.lohn.freigabeZuruecknehmen — Bei freigabeVeraltet (src/modules/lohn/repository.js:180, Brutto geändert) Rücknahme bzw. Neu-Freigabe vorschlagen.",
+   "text": "DL.lohn.freigabeZuruecknehmen — Bei freigabeVeraltet (src/modules/lohn/repository.js:181, Brutto geändert) Rücknahme bzw. Neu-Freigabe vorschlagen.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "DL.lohn.freigabeZuruecknehmen",
    "domaene": "lohn",
@@ -39788,7 +39788,7 @@
   {
    "ablauf": "DL.lohn.konditionSetzen",
    "nr": 1,
-   "text": "DL.lohn.freigabe — Eine Kondition, die eine freigegebene Zeile ändert, macht die Freigabe veraltet (src/modules/lohn/repository.js:180) – Hinweis an lohn anschließen.",
+   "text": "DL.lohn.freigabe — Eine Kondition, die eine freigegebene Zeile ändert, macht die Freigabe veraltet (src/modules/lohn/repository.js:181) – Hinweis an lohn anschließen.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "DL.lohn.freigabe",
    "domaene": "lohn",
@@ -40038,7 +40038,7 @@
   {
    "ablauf": "DL.lohn.rechnungsausgangImport",
    "nr": 1,
-   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2777) braucht das Register.",
+   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2798) braucht das Register.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "DL.lohn.monatAbschluss",
    "domaene": "lohn",

@@ -48,7 +48,7 @@ export const nkGesteWort = (nom) => NK_GESTE_WORT[nom] || "Gespeichert";
 //  der Konsole. Pur : nur die Form des Fehlers wird gelesen.
 // ============================================================
 export const NK_SCHREIB_REFUS = {
-  keine_berechtigung: "Keine Berechtigung: dein Profil darf diesen Teil der Nichtkonformität nicht ändern. Nichts wurde gespeichert.",
+  keine_berechtigung: "Keine Berechtigung: dein Profil darf diesen Teil der Abweichung nicht ändern. Nichts wurde gespeichert.",
   kollision: "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
   abgelehnt: "Speichern abgelehnt – bitte neu laden.",
 };

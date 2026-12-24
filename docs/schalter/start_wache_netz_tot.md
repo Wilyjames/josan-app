@@ -55,3 +55,7 @@ retour en ligne (voir ⚠).
 EIN, quand la dernière requête est tombée sans réponse du serveur (moins de 30 s), les lectures ne sont plus rejouées
 3 fois et storage.js sert le miroir sans requête (src/data/netzTot.js ; PATCH docs/PATCHS-fautes-app-1112/off-l-03-netz-tot-lesen.md).
 Toujours rien à compter au serveur : le comportement est local à l'appareil.
+
+**23.12.2026 (K11), sans clé** : l'événement « online » efface « réseau mort » tout de suite. Avant, les lectures lancées par le
+retour tombaient sans partir (la note valait encore jusqu'à 30 s) et repartaient toutes ensemble 15 s plus tard. Banc local, un
+téléphone, 130 s de coupure : 49 → 30 appels, 21 → 14 dans la seconde la plus chargée.

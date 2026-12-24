@@ -66,7 +66,7 @@
 // ============================================================
 import { useBueroProjekte } from "../useBueroProjekte.js"; import { bueroVarianteLeser, bueroProjektFuerDokument, lnProjektBueroAn, bueroFreigabeErlaubt, FREIGABE_NACH_BUERO_TEXT } from "../projektBuero.js"; import { freigabeFragen } from "../freigabeVersand1223.js"; import { lnDokumentAbrechenbar } from "../abrechenbarGlocke.js"; import { lnQrRueckgabeVersuchen, LN_QR_TEXT } from "../lnQr.js"; /* OF-1 (03.12, AUS) : le QR du retour Büro */ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { LnDrehKnopf } from "./LnDrehAnsicht.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js"; import LnIkon, { mitQuelleIkon } from "./LnIkon.jsx"; import { LAGE_ROT, LAGE_AMBER, kernLage, aktZeile } from "../postfachKarte.jsx"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";   // M13 (04.12) format LN : LnIkon, les icônes du module à la place des emoji (règle 9)
+import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { tt } from "../../../i18n.js"; import LnIkon, { mitQuelleIkon } from "./LnIkon.jsx"; import { LAGE_ROT, LAGE_AMBER, kernLage, aktZeile } from "../postfachKarte.jsx"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";   // M13 (04.12) format LN : LnIkon, les icônes du module à la place des emoji (règle 9)
 import { clean } from "../../../lib/format.js"; import "../lnPostfachBreite.css";   // 17.11 : rangée de filtres pleine largeur au bureau (LN-Management)
 import { useAssistentMelden, postfachRadarKonstate } from "../../zwillingZustand/assistenten.js"; /* Z1 étape 2b (zwilling:ein_zustand_1213, AUS : rien ne part ; zeilenneutral) */ import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
 import { dateLabel, revDate, isoDay } from "../../../lib/dates.js"; import { berlinTag, berlinZeit } from "../../../lib/dates.js";   // M3 GROS-3 n°16/17
@@ -159,7 +159,7 @@ export default function LnPostfach({
   sichtAnfang = "", achseAnfang = "", ausschliessenDateien = null,   // M9 (03.12) LN-STRUKTUR C : monté dans « Zu prüfen » (clé ln:struktur_1203), les pièces déjà dans la file — retirées de la vue Eingang SEULE (C-2 e) ; null : rien ne change
   toast, stammdaten = null, mutiereStammdaten = null,   // B-06 (K1E-08) : le réglage « Korrektur-Gründe als Auswahlliste » (`sd.lnKorrekturGrundListe`) — sans eux, le texte libre d'aujourd'hui
 }) {
-  const qc = useQueryClient();
+  const lnGefallen = !!useLeseFehler("state:ln");   const qc = useQueryClient();
   // 01.10.2026 · L3b (§10, §11) — LES DROITS, GESTE PAR GESTE, LUS DANS LA
   // MATRICE QUE LES PORTES LISENT. Chaque bouton prend le sien ; le motif du
   // refus vient de la même lecture, et il est le même partout (S38).
@@ -526,7 +526,7 @@ export default function LnPostfach({
   // ------------------------------------------------------------
   //  LA BARRE DES COMPTES. Quatre nombres CÔTE À CÔTE, jamais additionnés.
   // ------------------------------------------------------------
-  const z = lesung.zaehler;
+  const z = lnGefallen && !lesung.zaehler.gesamt ? { ...lesung.zaehler, gemessen: false } : lesung.zaehler;   // 23.12. : Lesung gefallen → « — », nicht 0
   const zahlenBlock = () => (
     <div className="lnp-zahlen" data-anker="ln-postfach.zahlen">
       <span className="lnp-zahl"><b>{z.gemessen ? z.gesamt : "—"}</b>{tt("Leistungsnachweise")}</span>

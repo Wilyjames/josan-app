@@ -7,7 +7,7 @@
 //  cas (« Fälle », condition de gestion), et trois actions au plus, triées par heures débloquées.
 //  Pur : ni React, ni réseau. Aucune donnée de paie n'est lue : seuls le code de règle et le compte d'un fait comptent.
 // ============================================================
-import { schalterAn } from "../../../data/backendFlag.js"; import { stundenVollstaendig, stundenOderNull } from "../../../lib/hotfixChiffresZwilling1215.js";   /* REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-10 ; AUS : la somme d'hier) */ import { zielMitZeitbefund } from "../../ln/zeitbefundLnRegel1214.js"; export { zielMitZeitbefund };   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 (AUS : l'objectif d'hier, le même objet) */
+import { schalterAn } from "../../../data/backendFlag.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { nurSehenRang } from "../../../lib/nurSehen.js"; import { stundenVollstaendig, stundenOderNull } from "../../../lib/hotfixChiffresZwilling1215.js";   /* REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-10 ; AUS : la somme d'hier) */ import { zielMitZeitbefund } from "../../ln/zeitbefundLnRegel1214.js"; export { zielMitZeitbefund };   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 (AUS : l'objectif d'hier, le même objet) */
 const wahrheitSchalterAn = () => { try { return schalterAn("fix:stundenkette_wahrheit_1213") === true; } catch { return false; } };   // ligne 44
 
 export const REGELKREIS_SCHALTER = "zwilling:profil_regelkreis_1213";
@@ -15,6 +15,8 @@ export function regelkreisAn() {
   try { return schalterAn(REGELKREIS_SCHALTER) === true; } catch { return false; }
 }
 
+/** S5 23.12 (josan:zwilling_eins_1223) : l'événement du serveur « Schicht ohne Besetzung » (ausfall) est aussi une Schicht non occupée. Sans lui, la boucle disait « 0 unbesetzte Schichten · erreicht » à côté de quatre. La ville le compte déjà (plan1222/profile/kreise.js). */
+const gleichwie = (regel) => (regel === "ausfall" && zwillingEinsAn() ? "schicht_problem" : regel);
 /** La chaîne de l'heure (ch. 3) et les conditions. */
 export const GLIEDER = Object.freeze({
   bestellt: { nr: 1, name: "Bestellt" }, geplant: { nr: 2, name: "Geplant" }, bestaetigt: { nr: 3, name: "Bestätigt" },
@@ -141,7 +143,7 @@ export function profilRegelkreis(profil, kompass, lesen = null) {
     if (fremd.some((r) => !(l[r] && l[r].gemessen === true && Array.isArray(l[r].treffer)))) {
       return { id: zl.id, text: zl.text, stand: "nicht_gemessen", faelle: null, stunden: null, geschaetzt: false, gesamt: true };
     }
-    const treffer = [...aufgaben.filter((a) => zl.regeln.includes(a.regel) && !fremd.includes(a.regel)), ...fremd.flatMap((r) => l[r].treffer)];
+    const treffer = [...aufgaben.filter((a) => zl.regeln.includes(gleichwie(a.regel)) && !fremd.includes(a.regel)), ...fremd.flatMap((r) => l[r].treffer)];
     const faelle = treffer.reduce((s, a) => s + zahl(a), 0);
     let stunden = null; let geschaetzt = false;
     for (const a of treffer) { const h = stundenVon(a); if (h) { stunden = (stunden || 0) + h.h; geschaetzt = geschaetzt || h.geschaetzt; } }
@@ -152,9 +154,9 @@ export function profilRegelkreis(profil, kompass, lesen = null) {
   for (const { a, h } of mitH) { faelle += zahl(a); if (h) { stunden = (stunden || 0) + h.h; geschaetzt = geschaetzt || h.geschaetzt; } }
   const aktionen = mitH
     .slice()
-    .sort((x, y) => ((y.h ? y.h.h : -1) - (x.h ? x.h.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)))
+    .sort((x, y) => (nurSehenRang(x.a) - nurSehenRang(y.a)) || ((y.h ? y.h.h : -1) - (x.h ? x.h.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)))
     .slice(0, 3)
-    .map(({ a, h }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: zahl(a), stunden: h ? h.h : null, geschaetzt: h ? h.geschaetzt : false, aktion: a.aktion || null }));
+    .map(({ a, h }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: zahl(a), stunden: h ? h.h : null, geschaetzt: h ? h.geschaetzt : false, aktion: a.aktion || null, ...(a.nurSehen ? { nurSehen: true } : null) }));
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");   // correctif 13.12 : « Alles erledigt » seulement si TOUS les objectifs sont « erreicht »
   return { profil, rolle: def.rolle, glied: def.glied || null, glieder: def.glieder || (def.glied ? [def.glied] : []), bedingung: def.bedingung || null,
     regler: def.regler === true, gelesen, ziele, stunden: stundenOderNull(stunden, stundenVollstaendig(aufgaben, stundenVon, STUNDEN_JE_FALL)), geschaetzt, faelle, aktionen, alleWahr };
