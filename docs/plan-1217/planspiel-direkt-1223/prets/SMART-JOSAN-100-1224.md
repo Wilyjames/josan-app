@@ -131,6 +131,7 @@ Lot 5ed2354a1ad (`c4/z0-josan-profile-1224`, réuni avec zug17). « Vu » = dans
 | « Dein Tag » (matin) et « Dein Abend » (dès 16 h) dans la Lage et maintenant chez Josan, avec gestes | la carte oui, les gestes non | FAIT | matin 15 profils, soir 3 | |
 | « Wartet auf morgen » compté dans la même liste | non | FAIT | oui | |
 | Un seul chiffre pour « hilft Josan ? » : « 30 % der Hinweise von Josan führten dazu, dass die Sache erledigt wurde » | les quatre nombres oui, le chiffre non | FAIT ; l'onglet « Heute » compte aussi | aux essais | des semaines de vraies données |
+| Matin de l'Administrator : invitations qui attendent et santé du serveur (sauvegarde, tâches, envois), réglées depuis la Lage | non, trois écrans à ouvrir | FAIT, lot b130274892a (`c4/z0-admin-morgen-1224`) : « Erneut senden » sur place | 390 et 1440 | relancer une tâche du serveur : aucun geste n'existe, l'écran s'ouvre |
 | Rien en haut de l'écran (ordre 556) | oui | inchangé : la Lage garde sa place et sa hauteur | oui | |
 
 ### Par profil : le geste que Josan fait d'une chose qui attend
@@ -195,3 +196,35 @@ Essayé dans l'app montée au banc, monde inventé, clés de production. Pas ess
 | « Was wäre, wenn » ailleurs que dans la Lage | fait | présent sur au moins 18 pages ; pas sur les pages de la paie |
 | Herkunft, appui long, écran Audit-Probe | fait par S4 | prets/S4-VERBUNDEN.md ; pas rejoué par moi |
 <!-- S5-ENDE -->
+
+<!-- A1-ANFANG -->
+## Part de A1 : le Wochenplan qui planifie, prévient, compare et retient (V5 §7.4)
+Écrit le 24.12. vers 15:00. « Vu » = dans l'app montée au banc, monde inventé, Einsatzleitung, à 1440 (et 390 où c'est écrit). Rien n'a été essayé en vraie production. Clé : josan:zwilling_eins_1223, déjà allumée. Les 17 lignes MANQUE de inventaire/S6-PLANEN.md : 11 au Wochenplan (ici), 6 à la paie (§7.5, chez A5 et A6).
+
+| N° | Ligne | État | Preuve |
+|---|---|---|---|
+| 1 | Véhicule jugé avant de proposer quelqu'un | fait, était déjà là | richter.js ; « Woche vorschlagen » vu |
+| 2 | Trajet jugé | fait, était déjà là | richter.js ; km dans la raison |
+| 3 | Lit jugé, y compris le lit libéré par un échange | fait, était déjà là | richter.js, bettenNachWechsel |
+| 4 | Même règle pour Ersatz, variantes, « Was wäre wenn » | fait, était déjà là | les phrases vues une par une |
+| 5 | Raisons d'une proposition, « Warum A und nicht B? » | fait, était déjà là | vu |
+| 6 | Pourquoi quelqu'un est écarté | fait, était déjà là | vu |
+| 7 | Distances : « Wie weit ist … », « Wer wohnt am nächsten … », Strecken manquantes | fait, était déjà là | vu |
+| 8 | Unterkunft « nicht beurteilbar » : qui, quoi, à qui de le saisir ; « Prüfe die Unterkunft für … neu » | fait ; la phrase est neuve | c4/a1-smart-wege-1224, dans « À poser » ; vu, 390 aussi |
+| 9 | Plan / Ist : à qui est l'écart, « Fordere die Ist-Zeiten an » | fait ; la phrase est neuve | c4/a1-smart-varianten-1224, dans zug18 ; vu |
+| 10 | Phrases : plusieurs jours, Fülle, Dupliziere, Tausche, Ersatz, Kopiere, changer l'ordre ; « Bevorzuge kurze Wege » | fait ; « kurze Wege » est neuf | c4/a1-smart-wege-1224, dans « À poser » ; vu, 390 aussi |
+| 11 | Comparer deux variantes : km, nuits, heures, Lohn estimé, équité du mois ; variantes gardées après un rechargement | fait ; Lohn estimé et variantes gardées sont neufs | c4/a1-smart-varianten-1224, dans zug18 ; vu |
+
+En plus des 17 lignes :
+
+| Quoi | État | Preuve |
+|---|---|---|
+| Il prévient dans le plan (§7.4.7) | les phrases étaient calculées, mais ne se voyaient pas ; maintenant en tête de « Zu tun » | c4/a1-smart-warnt-1224, dans « À poser » ; vu, 390 aussi : Doppelschicht, place, véhicule, Schicht incomplète. Ruhezeit, Nachweis et lit : essais seulement |
+| Enregistrer une leçon (« Merke dir für … ») | fait, neuf | c4/a1-smart-lehre-1224, dans zug18 ; vu, revient sous « Zu tun » |
+| « Diese Woche prüfen » (contrôle de la semaine) | était déjà là, marche | vu |
+
+**Ce qui manque, dit franchement**
+- Le coût d'une variante est le Lohn estimé des Schichten proposées, sans Fahrt ni Unterkunft : l'écran le dit.
+- Une variante gardée reste sur l'appareil de la personne ; elle ne suit pas sur un autre téléphone.
+- Teamleiter : ce profil lit le Wochenplan sans pouvoir y écrire, il n'a donc pas le champ de phrase. L'Einsatzleitung lit les leçons mais ne peut pas en écrire. Ce sont les droits d'aujourd'hui : au Chef de dire s'ils changent.
+<!-- A1-ENDE -->
