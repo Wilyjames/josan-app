@@ -44371,7 +44371,7 @@
     "anker": [
      "kraftstoff.beleg-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/BelegAblehnen.jsx:87 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegAblehnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › ✕ Ablehnen › Grund, Kommentar, Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/BelegAblehnen.jsx:85 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegAblehnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › ✕ Ablehnen › Grund, Kommentar, Ablehnen »"
    },
    "nach": [
     "2026-11-27|kraftstoff|passage|kraftstoffRepository.belegAblehnen#kontrolle"
@@ -44477,7 +44477,7 @@
     "anker": [
      "kraftstoff.beleg-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/BelegAblehnen.jsx:87 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegAblehnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › ✕ Ablehnen › Grund, Kommentar, Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/BelegAblehnen.jsx:85 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegAblehnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › ✕ Ablehnen › Grund, Kommentar, Ablehnen »"
    },
    "nach": [
     "2026-11-27|kraftstoff|passage|kraftstoffRepository.belegAblehnen#kontrolle"
