@@ -34,6 +34,8 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - a1265b3457b7cd0af1cda45ab83c238f129cd32b | c4/material-zurueck-1224 (sur b57acb64781) | Material : l'Echtzeit-Übersicht (Material-QR) montre de nouveau 200 lignes au lieu de 60, et 10 au téléphone ; au téléphone, un article planifié tient en trois lignes, tout se lit | — | —
 - d18ac77c013b596cd4a756a3710b2a0ec2e4076c | c4/h98-lohn-entscheidungen-1223 | Entscheidungen, « Übernehmen » : à deux en même temps, une seule décision compte et l'autre voit laquelle et par qui ; après une panne, le reste nomme chaque pas ouvert, « Plan senden » compris ; ce qui est déjà en place compte comme fait (Z3 ; contient b57acb64781) | — | —
 - bd00539945061e634d2b8f4ab764043531106d1c | c4/akte-verbunden-offen-1224 | Akte d'une Baustelle : ce qui y est relié (Schichten, LN, Aufgaben, Fahrten, Marge) se lit de nouveau sans clic, comme avant le 23.12. | — | —
+- d67aba7cb778019e2a408364af96bc4bcdfdefda | c4/lot-verlauf-sparsam-1224 (sur 5377c162bdf) | Verlauf : ouvert, il demande toutes les 30 s seulement les nouvelles lignes ; après une panne il redemande à 30, 60 puis 120 s, et tout de suite au toucher ; un Verlauf de plus de 5000 lignes n'est plus relu en entier | — | —
+- 08acdc77901c048095039ccd1890d1c43f7f06b5 | c4/lot-buero-leer-1224 (contient d67aba7cb77, donc après lui ou à sa place) | Bureau : quand le serveur refuse une lecture, Fuhrpark, Unterkunft, Projekte, Finanzen, Lohn, QM, Anträge, Kraftstoff, Material et Bestätigungen disent « nicht gelesen » avec « Erneut laden », au lieu de « 0 » ou « alles in Ordnung » | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
