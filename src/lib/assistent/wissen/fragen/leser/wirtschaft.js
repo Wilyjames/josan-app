@@ -3,6 +3,8 @@
 import { defizitAnalyse, kostenZuordnungListe, kostenInventar, kostenPositionLabel, kostenQuelleLabel, periodenFenster, satzBasisImFenster } from "../../../../../modules/statistik/logic.js";
 import { unterkunftBelegungenAufloesen } from "../../../../../modules/statistik/sammler.js";
 import { KAT_LABEL } from "../../../../../modules/statistik/kostenKategorien.js";
+import { BUERO_PROFILE } from "../../szenario.js";
+import { rechtOderListe1219 } from "../../../../rollenRecht1219.js";
 import { reiheMessen } from "../../../anomalien.js";
 import { bilanzZeitraeume, bilanzDerWoche } from "../../../../smart/bilanzWoche.js";
 import { entscheidungen, ZWILLING_GESCHUETZT } from "../../../../entscheidungen.js";
@@ -35,7 +37,10 @@ const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.st
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
 /** Warum es keine Marge gibt, in den Worten des Bildschirms. */
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
-export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { gemessen: false, recht: true, kopf: `${was}: für dein Profil verborgen.`, zeilen: [], grenze: b.hinweis || "Beträge sind für dein Profil verborgen.", ziel: RENTAB } : null; }
+/** Wer Umsatz und Marge sieht : dieselbe Tür wie der Schirm (planspiel1215/host/wirtschaftGeld1222.js). `nur` macht daraus eine Absage, die weiterfragen kann. */
+const GELD_SICHT = ["chefin", "master"];
+export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; if (!b.verborgen) return null; const nur = BUERO_PROFILE.filter((p) => p !== x.drole && rechtOderListe1219("sonder.gewinn_sehen", p, GELD_SICHT));
+  return { gemessen: false, recht: true, nur, kopf: `${was}: für dein Profil verborgen.`, zeilen: [], grenze: b.hinweis || "Beträge sind für dein Profil verborgen.", ziel: RENTAB }; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;
   if (k.ergebnis == null) return `${k.titel}: Die Marge lässt sich noch nicht sagen, es fehlen Angaben.`;
@@ -150,7 +155,7 @@ export const WIRTSCHAFT = {
       const erster = liste(x.q.wirtschaftKosten.positionen).map((k) => txt(k.datum).slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)).sort()[0];
       const monate = [-5, -4, -3, -2, -1, 0].map((n) => monatPlus(ziel, n)).filter((m) => erster && m >= erster), je = new Map(monate.map((m) => [m, monatKosten(x, m, eins)]));
       const arten = [...new Set([...je.values()].flatMap((m) => [...m.keys()]))];
-      if (monate.length < 5) return { gemessen: false, kopf: `${monatWort(ziel)}: Ob Kosten auffällig sind, lässt sich noch nicht sagen, es sind zu wenige Monate erfasst.`, zeilen: [], ziel: KOSTEN, grenze: "Wily braucht mindestens fünf Monate mit Kosten." };
+      if (monate.length < 5) return { gemessen: true, leer: true, kopf: `${monatWort(ziel)}: Ob Kosten auffällig sind, lässt sich noch nicht sagen, es sind zu wenige Monate erfasst.`, zeilen: [], ziel: KOSTEN, grenze: "Wily braucht mindestens fünf Monate mit Kosten." };
       const auff = arten.map((k) => { const r = reiheMessen(monate.map((m) => ({ titel: m, wert: je.get(m).get(k) || 0, gemessen: true }))), t = r.ausreisser.find((o) => o.titel === ziel); return t ? { k, ...t, median: r.median } : null; }).filter(Boolean).sort((a, b) => Math.abs(b.ueberMedian) - Math.abs(a.ueberMedian));
       const grenze = `Verglichen mit ${monatWort(monate[0])} bis ${monatWort(monate[monate.length - 1])}. ${OHNE_LOHN}`;
       if (!auff.length) return satz(`${monatWort(ziel)}: Keine Kostenart fällt auf.`, arten.filter((k) => je.get(ziel).get(k)).map((k) => ({ text: `${kat(k)}: ${euro(je.get(ziel).get(k))}`, ziel: KOSTEN })), { ziel: KOSTEN, grenze });

@@ -968,7 +968,7 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Jeder Lohnmonat mit AZK-Bewegung eines Baustellen-MA; ohne Entscheid gilt der Regelvorschlag im Monatslauf.",
-    "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:142"
+    "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:151"
    },
    "erkennung": {
     "heute": "src/modules/lohn/components/AzkMonatsentscheid.jsx:56",
@@ -986,10 +986,10 @@
      "nr": 1,
      "geste": "lohn.azkVorschlagAnwenden",
      "titel_de": "Regelvorschlag ohne Entscheid automatisch anwenden",
-     "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:142",
+     "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:151",
      "schreibt": "nichts (wirkt in der Lohnrechnung: azk.abbau, Auszahlung 1008/1007)",
      "profil": "system",
-     "rechtZeile": "src/modules/lohn/azkMonatsentscheidRegel.js:145",
+     "rechtZeile": "src/modules/lohn/azkMonatsentscheidRegel.js:154",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Der Schirm zeigt den Vorschlag mit Wirkung in h und Euro.",
@@ -1007,7 +1007,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:145"
+      "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:154"
      }
     },
     {
@@ -1111,7 +1111,7 @@
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/AzkEinstellungen.jsx:149",
+     "schirm": "src/modules/lohn/components/AzkEinstellungen.jsx:152",
      "schutz": null,
      "nr": 1,
      "geste": "lohn.azkEinstellungSetzen",
@@ -1510,7 +1510,7 @@
      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36",
      "schreibt": "state:lohnabzug_fuhrpark (bestaetigt) + Glocke MA/Fuhrpark (im Repository)",
      "profil": "lohn",
-     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Vorschlag des Fuhrparks mit Beleg in der Liste.",
@@ -1541,7 +1541,7 @@
      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:47",
      "schreibt": "state:lohnabzug_fuhrpark (abgelehnt) + Glocke",
      "profil": "lohn",
-     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -1980,7 +1980,7 @@
    "id": "rw.azk.vorschlagFest",
    "art": "gelesen_ohne_wirkung",
    "regler": "keiner (Regel fest verdrahtet)",
-   "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:145",
+   "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:154",
    "anschluss_de": "Ohne Entscheid zahlt die Regel automatisch (faktisch Stufe 4). Als Regler: Stufe 3 = Vorschlag nur nach Ja des Lohnmanagers, Stufe 4 = heute; Standard = heute."
   },
   {
@@ -2321,14 +2321,14 @@
    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36",
    "schreibt": "state:lohnabzug_fuhrpark (bestaetigt) + Glocke MA/Fuhrpark (im Repository)",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126"
+   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131"
   },
   {
    "id": "lohn.fuhrparkAbzugAblehnen",
    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:47",
    "schreibt": "state:lohnabzug_fuhrpark (abgelehnt) + Glocke",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126"
+   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131"
   },
   {
    "id": "lohn.datevPnrUebernehmen",

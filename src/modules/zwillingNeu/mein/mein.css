@@ -161,7 +161,7 @@
 /* 24.12. (CSS-BUERO) : les cartes remplissent toujours leurs lignes, quel que soit leur nombre ; jamais une carte seule sur la deuxième ligne. */
 @media(min-width:48rem) and (max-width:79.99rem){.zn .zn-fach{grid-template-columns:repeat(2,minmax(0,1fr))}.zn .zn-fach>:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:80rem){.zn .zn-fach{grid-template-columns:repeat(12,minmax(0,1fr))}.zn .zn-fach>*{grid-column:span 3}
-.zn .zn-fach:is(:has(>:nth-child(3):last-child),:has(>:nth-child(5):last-child),:has(>:nth-child(6):last-child),:has(>:nth-child(9):last-child))>*{grid-column:span 4}
-.zn .zn-fach>:only-child{grid-column:1/-1}.zn .zn-fach:has(>:nth-child(2):last-child)>*{grid-column:span 6}
-.zn .zn-fach:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 6}.zn .zn-fach:has(>:nth-child(7):last-child)>:nth-child(n+5){grid-column:span 4}}
+.zn .zn-fach:is(:has(>:nth-child(3):last-child),:has(>:nth-child(5):last-child),:has(>:nth-child(6):last-child),:has(>:nth-child(9):last-child))>:where(.zn-zu,.zn-mehr){grid-column:span 4}
+.zn .zn-fach>:only-child{grid-column:1/-1}.zn .zn-fach:has(>:nth-child(2):last-child)>:where(.zn-zu,.zn-mehr){grid-column:span 6}
+.zn .zn-fach:has(>:nth-child(5):last-child)>:where(.zn-zu,.zn-mehr):nth-child(n+4){grid-column:span 6}.zn .zn-fach:has(>:nth-child(7):last-child)>:where(.zn-zu,.zn-mehr):nth-child(n+5){grid-column:span 4}}
 @media(min-width:48rem){.zn .zn-fach>.zn-zu.zn-zu[open]{grid-column:1/-1}}

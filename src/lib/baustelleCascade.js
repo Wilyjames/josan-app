@@ -405,7 +405,7 @@ const TIEF_SPEICHER = Object.freeze({
   "state:statistik_befunde": ["befunde"],
   "state:statistik_entscheidungen": ["entscheidungen"],
   "state:unterkunft_entscheidungen": ["entscheidungen", "kandidaten"],
-  "state:fahrgemeinschaft_papierkorb": null,
+  "state:fahrgemeinschaft_papierkorb": null, "state:unterkunft_papierkorb": null,
   "state:baustellenfotos_papierkorb": null,
   "state:lnanfragen": null,
   "state:sakrakanal": ["messages"],

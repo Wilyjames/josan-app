@@ -1,0 +1,289 @@
+qm|Wie viele Dokumente sind ohne Objekt?|datencenter ohne Objekt
+qm|Welche Dokumente sind noch zu klären?|datencenter Zu klären
+qm|Welche Zuordnungen muss ich bestätigen?|datencenter Zuordnungen zu bestätigen
+qm|Welche Dokumente sind neu?|datencenter Neu
+qm|Was liegt im Papierkorb?|datencenter Papierkorb
+qm|Welche Dokumente gibt es zu Musterstadt Gbf?|datencenter Objekt
+qm|Was ist im Datencenter unvollständig?|datencenter unvollständig
+chefin|Welche Anfragen im Datencenter sind erfüllt?|datencenter Anfragen erfüllt
+qm|Welche Pflicht ist vor dem Einsatz nicht gedeckt?|datencenter Pflicht nicht gedeckt
+qm|Bei welcher Abweichung ist die Wirksamkeit offen?|abweichungen Wirksamkeit offen
+qm|Welche Abweichungen sind wesentlich?|abweichungen Schwere
+qm|Welche Sofortmaßnahmen laufen?|abweichungen Sofortmaßnahme
+qm|Wie viele Abweichungen sind geschlossen?|abweichungen Geschlossen
+qm|Welche Maßnahme war nicht wirksam?|abweichungen Nicht wirksam
+unterkunft|Wie viele bezahlte Nächte stehen leer?|unterkunft bezahlte leere Nächte
+unterkunft|Welche Buchungen haben keine Schicht?|unterkunft Buchungen ohne Schicht
+unterkunft|Welche Unterkunft ist überbelegt?|unterkunft überbelegte
+unterkunft|Bei welcher Unterkunft fehlt die Adresse?|unterkunft Adresse fehlt
+unterkunft|Welche Probleme wurden in den Unterkünften gemeldet?|unterkunft Gemeldete Probleme
+unterkunft|Wie weit ist Haus Übungsblick von der Baustelle weg?|unterkunft Entfernung
+unterkunft|Was kostet eine Nacht in der Pension Probe?|unterkunft Preis pro Nacht
+unterkunft|Wie viele Plätze hat Haus Übungsblick?|unterkunft Plätze
+unterkunft|Wie hoch sind die Stornokosten?|unterkunft Stornokosten
+unterkunft|Wie viel sparen wir mit Unterkunft statt Fahrt?|unterkunft Ersparnis
+unterkunft|Für wen ist die Fahrt zu weit?|unterkunft Fahrbelastung
+unterkunft|Was kosten unsere Unterkünfte im Monat?|unterkunft Fixkosten
+unterkunft|Welche Entscheidung ist dringend?|unterkunft Dringlichkeit
+fahrgemeinschaft|Wie viele Kilometer können wir sparen?|fahrgemeinschaft km sparbar
+fahrgemeinschaft|Welche Vorschläge sind offen?|fahrgemeinschaft offene Vorschläge
+fahrgemeinschaft|Was wurde heute entschieden?|fahrgemeinschaft Entschieden an diesem Tag
+fahrgemeinschaft|Welche Fahrten sind bestätigt?|fahrgemeinschaft Bestätigt
+einsatzleiter|Wo ist gerade der Engpass?|cockpit Engpass
+einsatzleiter|Wie viele Einsätze haben wir heute?|cockpit Einsätze heute
+einsatzleiter|Welche Schichten sind ohne Person?|cockpit Schicht ohne Person
+einsatzleiter|Wie viele Warnungen gibt es?|cockpit Warnungen
+einsatzleiter|Was ist kritisch?|cockpit Kritisch
+einsatzleiter|Wie viele Bestätigungen fehlen noch?|cockpit Unbestätigt
+chefin|Wie hoch ist die Bedarfsdeckung?|gfcockpit Bedarfsdeckung
+chefin|Wie steht die Einsatzbereitschaft?|gfcockpit Einsatzbereitschaft
+chefin|Wie hoch ist die Dokumentdeckung?|gfcockpit Dokumentdeckung
+chefin|Wie viele Stunden sind beauftragt?|gfcockpit Beauftragt
+chefin|Wie viele Schichten sind diese Woche durchgeführt?|gfcockpit Durchgeführt
+chefin|Wie viele Schichten sind nachgewiesen?|gfcockpit Nachgewiesen
+chefin|Wie viele Schichten sind freigegeben?|gfcockpit Freigegeben
+chefin|Welche Rolle ist offen?|gfcockpit Offene Rolle
+chefin|Was kann den Plan noch scheitern lassen?|gfcockpit
+chefin|Welches Team ist vollständig?|gfcockpit Team vollständig
+chefin|Welche Berichte der Abteilungen gibt es?|berichte
+chefin|Hat die Verwaltung ihren Bericht abgegeben?|berichte Status
+chefin|Wie viele Ziele haben wir diese Woche?|koord Ziele Woche
+chefin|Welche Ziele gibt es heute?|koord Ziele heute
+chefin|Wie viele Aufgaben sind offen?|koord Aufgaben offen
+chefin|Welche Aufgaben sind zur Abnahme?|koord zur Abnahme
+chefin|Was ist eskaliert?|koord Eskalationen
+chefin|Welche Aufgaben hat der Fuhrpark?|todosall Fuhrpark
+chefin|Welche Aufgaben sind kritisch?|todosall kritisch
+chefin|Welche Aufgaben kommen aus einer Abweichung?|todosall aus Abweichung
+chefin|Wie viele Aufgaben sind erledigt?|todosall erledigt
+chefin|Welches Ziel ist nicht erreicht?|ziele Widerspruch
+chefin|Welche Ziele haben keine Kennzahl?|ziele ohne Kennzahl
+chefin|Welche Baustellen haben ein Risiko?|ueberwachung Baustellen mit Risiko
+chefin|Welche Abteilung hat die meisten überfälligen Aufgaben?|ueberwachung
+chefin|Wie viele Aufgaben sind in Bearbeitung?|ueberwachung in Bearbeitung
+statistiker|Wie viele Stunden sind diesen Monat geleistet?|monat geleistet
+statistiker|Wie viele Stunden sind noch geplant?|monat noch geplant
+statistiker|Wie ist die Prognose für den Monat?|monat Prognose
+statistiker|Wie viele aktive Mitarbeiter hatten wir im Dezember?|monat Aktive Mitarbeiter
+statistiker|Wie viele Einsätze mit Auto gab es?|monat Auto-Einsätze
+statistiker|Wie viele Doppelschichten gab es?|monat Doppel
+statistiker|Wie viele Netto-Stunden hatten wir im November?|monat Netto-Stunden
+statistiker|Wie viele Ist-Stunden haben wir?|monat Ist Std.
+chefin|Wie viel Geld ist eingegangen?|finanzen Eingegangen
+chefin|Welche Rechnung ist überfällig?|finanzen Rechnung überfällig
+chefin|Wie hoch ist der Gewinn bis heute?|finanzen Gewinn bis heute
+chefin|Welche Wochen sind noch ohne Zahlungseingang?|finanzen ohne Zahlungseingang
+chefin|Ist die Prognose im Minus?|finanzen Prognose im Minus
+chefin|Welche Rechnungsnummer hat Beispielhausen Bf?|finanzen Rechnungs-Nr.
+statistiker|Welche Baustelle hat die beste Marge?|rentab Marge
+statistiker|Welche Baustelle macht Verlust?|rentab Defizit
+statistiker|Wie hoch sind die Erlöse von Musterstadt Gbf?|rentab Erlöse
+statistiker|Wie hoch sind die Kosten von Musterstadt Gbf?|rentab Kosten
+statistiker|Wie viel Lohn kostet uns Beispielhausen Bf?|rentab Lohn
+statistiker|Wie hoch ist die Prognose bis Projektende?|rentab Prognose bis Projektende
+statistiker|Was müssen wir noch kassieren?|rentab zu kassieren
+statistiker|Wie hoch sind die Gemeinkosten?|rentab Gemeinkosten
+statistiker|Wie hoch ist die Mindestlohn-Aufstockung?|rentab Mindestlohn-Aufstockung
+statistiker|Welcher Kontenrahmen ist eingestellt?|rentab Kontenrahmen
+statistiker|Welcher Kunde bringt am meisten Gewinn?|rentab Kunde
+statistiker|Welche Kosten sind ohne Baustelle?|statzuord ohne Baustelle
+statistiker|Welche Zuordnungen sind offen?|statzuord Vorschläge offen
+statistiker|Welche Festbeträge sind offen?|statzuord Festbeträge offen
+statistiker|Welche eigenen Kosten sind eingetragen?|statkosten Eigene Kosten
+statistiker|Wie werden die Pauschalkosten verteilt?|statkosten Verteilung
+statistiker|Wie viele Baustellen sind im Minus?|defizit im Minus
+statistiker|Wie hoch ist der Verlust insgesamt?|defizit Verlust gesamt
+statistiker|Wo fehlt der Erlös?|defizit Erlös fehlt
+statistiker|Wie hoch sind die offenen Forderungen?|defizit Offene Forderungen
+statistiker|Was ist erbracht, aber noch nicht berechnet?|defizit Erbracht, noch nicht fakturiert
+statistiker|Was kostet uns ein Einsatztag?|defizit je Einsatztag
+statistiker|Ist das Datenbild vollständig?|defizit Datenbild
+einsatzleiter|Welche Konflikte gibt es im Plan?|plan Konflikte
+einsatzleiter|Für welche Schichten muss ich noch Ist-Zeiten anfordern?|plan Ist-Zeiten anfordern
+einsatzleiter|Was wurde heute automatisch erledigt?|plan Heute automatisch erledigt
+einsatzleiter|Welche Entfernungen fehlen?|plan Entfernungs-Matrix
+einsatzleiter|Welche A-Nummer hat Musterstadt Gbf?|plan A-Nummer
+einsatzleiter|Welche Betra gilt morgen in Musterstadt Gbf?|plan Betra
+einsatzleiter|Wer ist Ansprechpartner in Musterstadt Gbf?|plan Ansprechpartner
+einsatzleiter|Wo ist der Treffpunkt in Beispielhausen Bf?|plan Treffpunkt
+einsatzleiter|Welches Auto fährt morgen nach Musterstadt Gbf?|plan Fahrzeug
+einsatzleiter|Welches Material ist für Musterstadt Gbf eingeplant?|plan Material
+einsatzleiter|Welche Pause ist für Musterstadt Gbf eingetragen?|plan Pause
+einsatzleiter|Welche Schichten sind storniert?|plan Status
+einsatzleiter|Welche Notiz steht bei Musterstadt Gbf?|plan Notiz
+statistiker|Wie viele Schichten hatten wir im letzten Quartal?|quartal Σ Schichten
+statistiker|Wie viele Stunden hatten wir im letzten Quartal?|quartal Σ Std.
+teamleiter|Wie viele Stunden hat jede Funktion diese Woche?|bilanz Stunden pro Funktion
+teamleiter|Welche Einsätze sind ohne LN?|bilanz ohne LN
+teamleiter|Wie viele Schichten wurden abgelehnt?|bilanz Abgelehnt
+teamleiter|Welches Material ist im Einsatz?|bilanz Material im Einsatz
+teamleiter|Wer war diese Woche am meisten im Einsatz?|bilanz Mitarbeiter der Woche
+teamleiter|Wie viele Baustellentage haben wir diese Woche?|bilanz Baustellen-Tage
+chefin|Welche Wochen sind ohne Rechnungsfreigabe?|bilanz Ohne Rechnungsfreigabe
+teamleiter|Was gibt es Neues im Baustellen-Postfach?|postfach
+teamleiter|Welche Fotos gibt es von Musterstadt Gbf?|postfach Fotos
+teamleiter|Welches Material ist auf Beispielhausen Bf?|postfach Material aktuell vor Ort
+teamleiter|Welche Ereignisse gab es auf Musterstadt Gbf?|postfach Ereignisse
+teamleiter|Bei welcher Baustelle muss ich nachfassen?|postfach jetzt nachfassen
+kraftstoff|Wie viel haben wir diesen Monat für Kraftstoff ausgegeben?|fuel bisher diesen Monat
+kraftstoff|Wie viel wird der Kraftstoff bis Monatsende kosten?|fuel hochgerechnet
+kraftstoff|Welches Fahrzeug ist am teuersten?|fuel teuerstes Fahrzeug
+kraftstoff|Welche Anfragen sind ohne Baustelle?|fuel Ohne Baustelle
+kraftstoff|Wie viele Anfragen sind abgeschlossen?|fuel abgeschlossen
+kraftstoff|Wie viel wurde Enno Sandmark freigegeben?|fuel Freigegeben
+kraftstoff|Welcher Kraftstoffpreis ist eingestellt?|stamm Kraftstoffpreis
+fuhrpark|Welche Fahrzeuge sind verfügbar?|fzliste verfügbar
+fuhrpark|Welches Auto ist niemandem zugeordnet?|fzliste niemand zugeordnet
+fuhrpark|Welches Fahrzeug ist unwirtschaftlich?|fzliste Unwirtschaftlich
+fuhrpark|Wie viele Punkte hat jedes Fahrzeug?|fzliste Effizienz Punkte
+fuhrpark|Wie hoch ist der Verbrauch der Autos?|fzliste Verbrauch
+fuhrpark|Was kostet der Fuhrpark unnötig?|fzliste was der Fuhrpark unnötig kostet
+fuhrpark|Wann war die letzte Übergabe?|fzliste Letzte Übergabe
+fuhrpark|Welche Pannen gab es?|fzereignis Panne
+fuhrpark|Für welchen Einsatz fehlt ein Fahrzeug?|fzzuord
+fuhrpark|Wer fährt mit dem Privatauto?|fzzuord Privatauto
+fuhrpark|Welche Führerscheinklasse hat Enno Sandmark?|fzzuord Klasse
+fuhrpark|Wer ist fahrbereit?|fzfuehrerschein fahrbereit
+fuhrpark|Wer hatte das Auto letzte Woche?|fzprotokoll Fahrtenbuch
+fuhrpark|Wie lange hatte Enno Sandmark das Auto?|fzprotokoll Dauer
+fuhrpark|Welche Papiere fehlen bei den Fahrzeugen?|fzpostfach Papier fehlt
+fuhrpark|Welche Rechnung hat keine Kosten?|fzpostfach Rechnung ohne Kosten
+fuhrpark|Welche Fahrzeuge haben keinen ADAC?|fzadac kein ADAC
+fuhrpark|Welche Wartungen stehen an?|fzwartung
+fuhrpark|Welche Fahrten weichen vom Plan ab?|fzfahrten weichen ab
+fuhrpark|Wie viele Kilometer ist jedes Auto gefahren?|fzfahrten Kilometer
+fuhrpark|Wie hoch sind die Versicherungsbeiträge?|fzversicherung Gesamte Versicherungsbeiträge
+fuhrpark|Welche Versicherungsnummer hat das Auto von Enno Sandmark?|fzversicherung Versicherungsnummer
+fuhrpark|Wie hoch sind die Kfz-Kosten insgesamt?|fzkosten Gesamt
+fuhrpark|Welche Kfz-Kosten gibt es im Dezember?|fzkosten
+material|Welche Artikel sind unter Minimum?|material unter Minimum
+material|Welche Rückgaben sind fällig?|material Rückgaben fällig
+material|Welche Rückgabe wartet auf die Prüfung?|material Rückgabe eingereicht
+material|Welche Artikel sind draußen?|matverfolgung Artikelarten draußen
+material|Auf wie vielen Baustellen liegt Material?|matverfolgung Baustellen mit Material
+material|Wie viele Stück sind draußen?|matverfolgung Stück draußen gesamt
+material|Wo steht das Absperrgitter?|matverfolgung Standort
+material|Wer hat das Rottenwarngerät?|matverfolgung Empfänger
+material|Wann war die letzte Bewegung der Warnleuchte?|matverfolgung Letzte Bewegung
+material|Welche Artikel gehören zur Kategorie Absperrung?|matverfolgung Kategorie
+material|Was wurde heute ausgegeben?|material Ausgabe
+material|Welches Material ist gemietet?|material Miete
+material|Was kostet das Mietmaterial?|material Miete Preis
+material|Wann muss der Bauzaun zurück?|material Miete Rückgabe
+lnb|Welche LN sind diese Woche erledigt?|ln Erledigt
+lnb|Was liegt im Postfach?|ln Postfach
+lnb|Welche LN fehlen für bestätigte Schichten?|ln
+einsatzleiter|Wer hat kein Telefon eingetragen?|wa kein Telefon
+einsatzleiter|Wer hat die Schicht abgelehnt?|unbest abgelehnt
+einsatzleiter|Bei wem ist das Risiko hoch?|unbest Personen mit hohem Risiko
+einsatzleiter|Welche Planungsfälle sind offen?|unbest Planungs-Fälle
+einsatzleiter|Wem wurde der Plan per WhatsApp geschickt?|wa gesendet
+einsatzleiter|Welche Schichten sind durchgeführt?|durchfuehrung Durchgeführt
+einsatzleiter|Welche Schichten wurden nicht durchgeführt?|durchfuehrung Nicht durchgeführt
+einsatzleiter|Wo gibt es Widersprüche?|durchfuehrung Widersprüche
+einsatzleiter|Welche Schichten sind noch nicht festgestellt?|durchfuehrung Noch nicht festgestellt
+einsatzleiter|Was war anders als geplant?|durchfuehrung Was anders war
+einsatzleiter|Wo fehlt die Präsenz?|durchfuehrung ohne Präsenz
+einsatzleiter|Welche Schichten sind zur Freigabe bereit?|durchfuehrung zur Freigabe bereit
+einsatzleiter|Wer will tauschen?|antr Schicht-Tausch
+einsatzleiter|Wer war heute verspätet?|antr verspätet
+verwaltung|Welche Vorschüsse sind beantragt?|antr Vorschüsse
+verwaltung|Wer hat keine AU abgegeben?|abwesenheiten ohne AU
+verwaltung|Wie viele Schichten sind von Abwesenheiten betroffen?|abwesenheiten Schichten betroffen
+verwaltung|Wer ist ohne Vertretung abwesend?|abwesenheiten ohne Vertretung
+verwaltung|Wessen Urlaub ist genehmigt?|abwesenheiten Urlaub genehmigt
+verwaltung|Wer hat sich nicht verfügbar gemeldet?|abwesenheiten Nicht verfügbar
+lohn|Wie hoch ist das Brutto insgesamt?|lohnauto Brutto gesamt
+lohn|Wie viele Schichten haben null Euro?|lohnauto Null-Euro-Schicht
+lohn|Wer hat keinen Stundensatz?|lohnauto Kein Stundensatz
+lohn|Wie hoch ist der Grundlohn von Enno Sandmark?|lohnmonat Grundlohn
+lohn|Wie hoch sind die Abzüge?|lohnauto Abzüge
+lohn|Wie hoch ist die Auszahlung insgesamt?|lohnauto Auszahlung
+lohn|Wie viele Stunden stehen auf dem Arbeitszeitkonto von Enno Sandmark?|lohnauto AZK
+lohn|Wie viele Stunden waren bezahlter Urlaub?|lohnauto Urlaub
+lohn|Wie viele Feiertagsstunden gibt es?|lohnauto Feiertag
+lohn|Welche Schichten sind im Lohn-Monat nicht bestätigt?|lohnmonat Nicht bestätigt
+lohn|Welche Abwesenheit ist unbezahlt?|lohnmonat unbezahlt
+lohn|Welchen Stundenlohn hat Enno Sandmark?|loehne
+lohn|Seit wann gilt der Stundenlohn von Enno Sandmark?|loehne gültig ab
+lohn|Welche Steuerklasse hat Enno Sandmark?|loehne StKl.
+lohn|Welche DATEV-Personalnummer hat Enno Sandmark?|loehne DATEV-PNr.
+lohn|Wie viele Wochenstunden hat Enno Sandmark im Vertrag?|loehne h/Woche
+lohn|Wer arbeitet Teilzeit?|loehne Teilzeit
+lohn|Wer ist Werkstudent?|loehne Werkstudent
+lohn|Was kann ich freigeben?|lohnauto Alle prüfbaren freigeben
+master|Wie viele LN sind ungeprüft im Speicher?|speicher LN ungeprüft
+master|Wie viel Speicher ist belegt?|speicher
+master|Welche Wochen kann ich archivieren?|speicher Wochen bereit
+master|Wie viele Einträge hat der Verlauf heute?|verlauf heute
+master|Wer hat zuletzt etwas geändert?|verlauf Wer
+master|Was hat die Verwaltung heute geändert?|verlauf Bereich
+master|Welche Prüfungen sind rot?|diagnose rot
+master|Welche Fehler gibt es im System?|diagnose Fehler
+master|Wann war die letzte Messung?|diagnose Letzte Messung
+master|Wie viele Dateien gibt es?|diagnose Dateien
+projektmanager|Wie hoch ist der Auftragswert von Projekt Übung Eins?|projekte Auftragswert
+projektmanager|Wie viel ist abgerufen?|projekte Abgerufen
+projektmanager|Welche Nachträge gibt es?|projekte Nachträge
+projektmanager|Wie hoch ist der Rest von Projekt Übung Eins?|projekte Rest
+projektmanager|Welches Budget ist fast verbraucht?|projekte Budget
+projektmanager|Wie viele Projekte hat Kunde Zwei?|projekte Kunde
+projektmanager|Welche Projekt-Nr. hat Projekt Übung Zwei?|projekte
+master|Welche Ziel-Stunden sind eingestellt?|stamm Ziel-Stunden
+master|Welche Funktionen gibt es?|stamm Funktionen
+master|Was bedeutet HBÜP?|stamm Bezeichnung
+master|Welche Kunden haben wir?|stamm Kunden
+master|Welche Adresse hat Kunde Eins?|stamm Kunde Adresse
+master|Welche Aufnahmen sind offen?|stamm Aufnahmen offen
+master|Wer hat keine Personalnummer?|stamm
+master|Welche zweite Funktion hat Enno Sandmark?|stamm Zweite Funktion
+master|Wie heißt die E-Mail von Enno Sandmark?|stamm E-Mail
+verwaltung|Welche Schichten sind wegen Nachweisen gefährdet?|dokumente Schichten gefährdet
+verwaltung|Welche Dokumenttypen gibt es?|dokumente Dokumenttypen
+verwaltung|Welcher Schein ist Pflicht?|dokumente Pflicht
+verwaltung|Welcher Schein ist Voraussetzung für Sakra?|dokumente Voraussetzung für
+verwaltung|Wer hat den SiPo-Schein?|dokumente
+verwaltung|Wann läuft der SiPo-Schein von Alba Testmann ab?|dokumente
+verwaltung|Was kosten die Schulungen?|schulungen Kosten
+verwaltung|Welche Schulungen sind bezahlt?|schulungen Bezahlt
+verwaltung|Wie viel Urlaubsanspruch hat Alba Testmann?|urlaubverw Anspruch
+verwaltung|Wie viel Urlaub hat Alba Testmann genommen?|urlaubverw Genommen
+verwaltung|Wer hat noch Übertrag vom letzten Jahr?|urlaubverw Übertrag
+verwaltung|Welche Kosten hat die Verwaltung eingetragen?|kosten
+verwaltung|Welche PSA ist unter Mindestbestand?|psakleidung unter Mindestbestand
+verwaltung|Welche PSA-Bestellung ist offen?|psakleidung Bestellungen
+verwaltung|Welche Größe haben die Schuhe?|psakleidung Größe
+verwaltung|Welche PSA-Ausgabe ist ohne Unterschrift?|psakleidung ohne Unterschrift
+verwaltung|Welcher Lieferant liefert die PSA?|psakleidung Lieferant
+chefin|Welche Stellungnahmen sind offen?|notation Stellungnahmen
+chefin|Welche Note hat Enno Sandmark?|notation Noten-Übersicht
+teamleiter|Welche Aufgaben habe ich ohne Frist?|todos Ohne Frist
+teamleiter|Welche Aufgaben sind blockiert?|todos Blockiert
+teamleiter|Welche Aufgaben muss ich prüfen?|todos Zu prüfen
+teamleiter|Was muss ich heute erledigen?|todos Heute zu erledigen
+teamleiter|Welche Rolle habe ich?|konto Rolle
+teamleiter|Welche Telefonnummer steht bei mir?|konto Telefon
+chefin|Welche Entscheidungen sind kritisch?|entscheidungen Kritisch
+chefin|Welche Entscheidung hat eine Frist?|entscheidungen Frist
+chefin|Welche Auswirkung hat die fehlende Rechnung?|entscheidungen Auswirkung
+chefin|Wie viele Stunden sind zu prüfen?|lage Stunden zu prüfen
+qm|Welche Lücken hat die Audit-Mappe?|auditmappe Lücken
+qm|Wer entscheidet bei der Einsatzplanung?|auditmappe Entscheidet
+qm|Welche Nachweise fehlen für das Audit?|auditmappe Prüfmappe
+qm|Wer kontrolliert den Prozess Leistungsnachweise?|auditmappe Kontrolliert
+ma|Wie viele Stunden habe ich diese Woche?|ma stunden
+ma|Wer ist mein Sakra?|ma plan
+ma|Welche Nummer hat mein Ansprechpartner?|ma plan
+ma|Was habe ich beantragt?|ma antraege
+ma|Wie viele Urlaubstage habe ich genommen?|ma urlaub
+ma|Wann bekomme ich mein Tankgeld?|ma tank
+ma|Welche Mitteilungen habe ich?|ma mitteilungen
+ma|Welches Auto fahre ich morgen?|ma fahrzeug
+ma|Wo schlafe ich nächste Woche?|ma unterkunft
+ma|Was steht am Schwarzen Brett?|ma brett
+ma|Welches Material habe ich noch?|ma material
+ma|Wie viele Nachtstunden habe ich?|ma stunden
+ma|Wie viele Schichten habe ich im Dezember?|ma stunden
+ma|Welche Dokumente fehlen mir?|ma profil
+ma|Welche Adresse hat meine Baustelle?|ma plan
+ma|Was muss ich heute noch machen?|ma heute

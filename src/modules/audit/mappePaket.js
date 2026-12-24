@@ -14,7 +14,7 @@
 //      gedeckt, « fehlt » offen, « nicht gemessen » NICHT BEWERTET — das
 //      Manifest führt die beiden letzten als Lücke (befund_offen,
 //      befund_nicht_bewertet), nichts wird verschwiegen.
-//  Nur lesen und herunterladen ; die Mappe selbst wird nicht geschrieben.
+//  Lesen und herunterladen ; an der Mappe steht danach nur der Tag des ersten Pakets (N6 24.12), wenn der Leser sie schreiben darf.
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay, dayDate, isoTageLesbar } from "../../lib/dates.js";
@@ -99,7 +99,7 @@ export async function mappePaketVorbereiten({ mappe, ketten, baustellen, weeks, 
  *  herunterladen, wie in der Akte. Rendert den Stand für den Schirm :
  *  `{ kaesten, luecken, vollstaendig, fehler }` oder `{ fehler }`. Wirft nie.
  *  `geraet` und `vorbereiten` sind für den Banc injizierbar. */
-export async function mappePaketHerunterladen(args = {}, { geraet = null } = {}) {
+export async function mappePaketHerunterladen(args = {}, { geraet = null, merken = null } = {}) {
   try {
     let von = args.von;
     if (von == null) { const v = await import("../../lib/verlauf.js"); von = v.akteurPerson(v.verlaufAkteur() || {}) || null; }
@@ -108,6 +108,7 @@ export async function mappePaketHerunterladen(args = {}, { geraet = null } = {})
     const m = r.manifest;
     const g = geraet || await import("../../lib/dokument/geraet.js");
     await g.nachweisPaketHerunterladen(m);
+    try { const id = args.mappe && args.mappe.id; if (id) await (merken || (await import("../../data/repositories/auditMappe.js")).auditMappeRepository.paketFertig)({ id, vollstaendig: !!m.vollstaendig }); } catch (e) { console.warn("[auditmappe] Paket-Tag", e); }
     let fehler = "";
     try { await g.nachweisPaketPdfHerunterladen(m, { erstelltVon: m.erstelltVon || null }); }
     catch (e) { fehler = "Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden." + (e && e.message ? ` (${e.message})` : ""); }

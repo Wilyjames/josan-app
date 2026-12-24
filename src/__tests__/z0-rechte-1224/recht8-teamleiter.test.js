@@ -16,7 +16,7 @@ describe("Recht 8 : Teamleiter, was auf die Geschäftsführung wartet", () => {
     expect(a.kopf).toBe("3 Entscheidungen warten auf die Geschäftsführung."); expect(a.zeilen.map((z) => z.text)).toEqual(["Rechnung fehlt (2)", "Angebot wartet auf Freigabe, Frist 18.12.2026"]); expect(a.grenze).toContain("Lohn und Gesundheit sieht nur die Geschäftsführung");
     expect(frag(mit([])).kopf).toBe("Auf die Geschäftsführung wartet gerade keine Entscheidung."); const n = frag(mit(null)); expect(n.gemessen).toBe(false); expect(JSON.stringify(n)).toContain("keine Null");
   });
-  it("die Quelle liest nur für den Teamleiter, und nur die Funktion des Servers", () => {
-    const q = fs.readFileSync("src/modules/assistent/wissen/fragen-quellen/koordination.js", "utf8"); expect(q).toContain('if (!ctx || ctx.drole !== "teamleiter") return null;'); expect(q).toContain('supabase.rpc("zwilling_wartet_auf_gf_1224")');
+  it("die Quelle liest für die vier Profile, die der Server erlaubt (eine Zahl für alle, Z0 24.12), und nur die Funktion des Servers", () => {
+    const q = fs.readFileSync("src/modules/assistent/wissen/fragen-quellen/koordination.js", "utf8"); expect(q).toContain('if (!ctx || !["teamleiter", "chefin", "master", "qm"].includes(ctx.drole)) return null;'); expect(q).toContain('supabase.rpc("zwilling_wartet_auf_gf_1224")');
   });
 });

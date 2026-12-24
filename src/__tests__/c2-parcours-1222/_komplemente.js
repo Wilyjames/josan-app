@@ -531,6 +531,10 @@ export const A2_APP = Object.freeze([
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const RESTES_APP = Object.freeze([
+  // lu le 24.12 (MA-3), train 37 : une cible exacte passe par la porte qui sait la poser (FONCTIONS-1) ; deux ancres du Kraftstoff
+  Object.freeze(["if(ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel({...ziel,genau:false,view:v});return true;}/* FONCTIONS-1 24.12 : une cible exacte (la personne, la Schicht) passe par la porte qui sait la poser */", ""]),
+  Object.freeze([" data-anker=\"kraftstoff.auswertung\"", ""]),
+  Object.freeze([" data-anker=\"kraftstoff.verlauf\"", ""]),
   // « Welche Kosten fehlen? » (8f798c3edf1, 24.12.2026) : le clic ouvre l'article sur son prix (material/artikelZiel1224.js)
   Object.freeze([" import { artikelZielOffen, artikelZielNehmen, artikelPreisZeigen } from \"../modules/material/artikelZiel1224.js\";", ""]),
   Object.freeze(["  useEffect(()=>{if(artikelZielOffen())setSeg(\"bestand\");const a=kannMaterial&&artikelZielOffen()&&(mat.inventar||[]).find(x=>x&&x.id===artikelZielOffen());if(a){artikelZielNehmen();setInvForm({...a,mindest:a.mindest??\"\",preis:a.preis||\"\",_basis:a});artikelPreisZeigen();}},[mat.inventar,kannMaterial]); const[invLager", "  const[invLager"]),
@@ -1025,6 +1029,32 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // Z3 24.12 : la ligne « Scheine enden am … » en tête de trois écrans
+  Object.freeze(["MatPapierkorb from \"../modules/material/components/Papierkorb1224.jsx\"; import { KORB_SATZ as MAT_KORB_SATZ, papierkorbAn as matKorbAn } from \"../modules/material/papierkorb1224.js\"; import ", ""]),
+  Object.freeze(["const SCHEINE_WO=[\"lage\",\"cockpit\",\"mein_zwilling\"],SCHEINE_WER=[\"verwaltung\",\"einsatzleiter\",\"chefin\",\"master\"],ScheineEnde=faul(()=>import(\"../modules/verwaltung/components/ScheineEnde.jsx\"),{still:true});", ""]),
+  Object.freeze(["anker)zumAnker(z.anker);/* Z0 24.12 : une cible avec une ancre (Wily, « à la bonne ligne ») y mène ; elle était perdue ici */if(z.", ""]),
+  Object.freeze(["SCHEINE_WO.includes(view)&&SCHEINE_WER.includes(drole)&&<ScheineEnde weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} drole={drole} onListe={allow.includes(\"dokumente\")?()=>go(\"dokumente\"):null}/>}{", ""]),
+  Object.freeze(["if(matKorbAn())zeilen.push(tt(MAT_KORB_SATZ));else{", ""]),
+  Object.freeze(['Dieser Schritt ist unwiderruflich."));}', 'Dieser Schritt ist unwiderruflich."));']),
+  Object.freeze(["<MatPapierkorb art=\"artikel\" mat={mat} akteur={verlaufAkteur()?.name||\"Material\"} rolle={drole||null} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={toast} nurLesen={!kannMaterial}/>", ""]),
+  // 24.12 (train 36) : une cible exacte passe par oeffneZiel ; deux ancres du Kraftstoff
+  Object.freeze(["ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel({...ziel,genau:false,view:v});return true;}/* FONCTIONS-1 24.12 : une cible exacte (la personne, la Schicht) passe par la porte qui sait la poser */if(", ""]),
+  Object.freeze(["data-anker=\"kraftstoff.auswertung\" ", ""]),
+  Object.freeze(["data-anker=\"kraftstoff.verlauf\" ", ""]),
+  // 24.12 (beb5abd63c0, 0a96b9aa34c) : les ordres du Mitarbeiter à Wily, et un « Ja » donné sans réseau part seul
+  Object.freeze(["JaWarten=faul(()=>import(\"../modules/assistent/components/JaWarten1224.jsx\")); const ", ""]),
+  Object.freeze(["!nurLesen&&<JaWarten name={name} toast={toast} tueren={{maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}}}/>}{/* MA-3 24.12 : un « Ja » donné sans réseau part seul, sur tous les onglets */}{", ""]),
+  Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,anwesen,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
+  Object.freeze([",maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}", ""]),
+  // 24.12 (1cbf138d3e9) : fünf Tage auf einmal entfernt, eine Meldung
+  Object.freeze([" import { entferntSammler } from \"../lib/entferntSammeln1224.js\";", ""]),
+  Object.freeze(["const entferntMelden=useRef(null);if(!entferntMelden.current)entferntMelden.current=entferntSammler();", ""]),
+  Object.freeze(["if(!entferntMelden.current.wartet())", ""]),
+  Object.freeze(["entferntMelden.current(clean(altName),imp,toast,tt);   /* 24.12 : fünf Tage auf einmal, eine Meldung (lib/entferntSammeln1224.js) */", "toast(`${imp.titel} — ${imp.folgen.map(f=>tt(f.text)).join(\" · \")}`,\"warn\");"]),
+  // 24.12 (8f798c3edf1) : Wily öffnet den Artikel, dem ein Preis fehlt ; der Bestand springt dorthin
+  Object.freeze(["import { artikelZielOffen, artikelZielNehmen, artikelPreisZeigen } from \"../modules/material/artikelZiel1224.js\"; ",""]),
+  Object.freeze(["useEffect(()=>{if(artikelZielOffen())setSeg(\"bestand\");const a=kannMaterial&&artikelZielOffen()&&(mat.inventar||[]).find(x=>x&&x.id===artikelZielOffen());if(a){artikelZielNehmen();setInvForm({...a,mindest:a.mindest??\"\",preis:a.preis||\"\",_basis:a});artikelPreisZeigen();}},[mat.inventar,kannMaterial]); ",""]),
+  Object.freeze([" data-artikel-preis=\"\"",""]),
   // JUMEAU-2 (40951644295, 24.12) : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte ; ligne existante complétée
   Object.freeze(["if(v===\"plan\"&&ziel&&ziel.regel===\"rechnung_fehlt\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(ziel.tag||\"\")){const zi=weekIndexForDate(data,new Date(ziel.tag+\"T12:00:00\"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */",""]),
   // 24.12 (train 27) : factures sans semaine (JUMEAU-2), fausses alertes (Z2)
@@ -1053,6 +1083,20 @@ const ZUG25_APP = Object.freeze([
   Object.freeze(["(r.name?`${r.name} (${tt(\"selbst gemeldet\")})`:tt(\"vom Mitarbeiter gemeldet\")", "tt(\"nicht gemessen\""]),   // N6 (24.12.2026, « nicht gelesen ») : die Quelle der Ist-Zeit nennt sich
   Object.freeze(["const fuelSelbst=useRef(\"\");useEffect(()=>{const k=fuelMissing.map(w=>w.tag).join(\"|\");if(!k||fuelSelbst.current===k||busyFuel||!setFuelwk||!darfSchreiben(\"kraftstoff\",drole||\"\",(sd&&sd.schreibrechte)||null))return undefined;return imLeerlauf(()=>{fuelSelbst.current=k;computeFuel();},1500);},[fuelMissing,busyFuel]);   /* N6 24.12 : die fehlenden Wochen rechnet der Schirm selbst, einmal je Stand ; ohne Schreibrecht Kraftstoff bleibt der Hinweis */", ""]),   // N6 (24.12.2026, « nicht gelesen ») : fehlende Kraftstoff-Wochen rechnen sich selbst
   Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}})}/* JOSAN HANDELN 12 : ses ordres (assistent/voll1224/ma.js) */\n        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});},...antragTuer({oeffne:(m)=>setModal(ANTRAG_TUER_ARTEN.includes(m)?m:\"urlaub\"),nurLesen:()=>nurLesen}),maKern:{name,me,nurLesen,data,submit,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}","})}\n        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});},...antragTuer({oeffne:(m)=>setModal(ANTRAG_TUER_ARTEN.includes(m)?m:\"urlaub\"),nurLesen:()=>nurLesen})"]),
+  // Trains 35 et 36 (24.12) : le clic du coût manquant jusqu'au champ exact (819bbaba3ea, bf484a2d98b) pose deux repères Kraftstoff ; FONCTIONS-1 ouvre la cible exacte, sous le même contrôle du droit
+  Object.freeze(["if(ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel({...ziel,genau:false,view:v});return true;}/* FONCTIONS-1 24.12 : une cible exacte (la personne, la Schicht) passe par la porte qui sait la poser */", ""]),
+  Object.freeze([" data-anker=\"kraftstoff.auswertung\"", ""]),
+  Object.freeze([" data-anker=\"kraftstoff.verlauf\"", ""]),
+  Object.freeze([" import { handFensterLeihen } from \"../modules/planspiel1215/host/plan1222/hand/leihe.js\";", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
+  Object.freeze(["const bauen=(week)=>{const kontext=planungsKontext", "const kontext=planungsKontext"]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
+  Object.freeze(["};return Object.assign(bauen(week),{fuer:bauen});   /* T5 lot 6c (24.12.) : le même jugement pour une autre semaine que celle à l écran */", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
+  Object.freeze(["handFensterLeihen({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,antraege:props.antraege,darf:planTuerDarf});useEffect(()=>()=>handFensterLeihen(null),[]);   /* T5 lot 6c (COORD, 24.12. 20:15) : le plan prêté au Zwilling depuis n importe quel écran du bureau ; clé zwilling:ersatz_stufe_1224 éteinte : rien */", ""]),   // T5 lot 6c (24.12.) : la coque prête le plan au Zwilling depuis tout écran (zwilling:ersatz_stufe_1224)
+  // Train 37 (24.12), lu (A4) : la corbeille du Material (JUMEAU-3, sous sa clé, en lecture sans le droit) ; Z0 suit l'ancre d'une cible, l'écran déjà permis par go()
+  Object.freeze([" import MatPapierkorb from \"../modules/material/components/Papierkorb1224.jsx\"; import { KORB_SATZ as MAT_KORB_SATZ, papierkorbAn as matKorbAn } from \"../modules/material/papierkorb1224.js\";", ""]),
+  Object.freeze(["if(z.anker)zumAnker(z.anker);/* Z0 24.12 : une cible avec une ancre (Wily, « à la bonne ligne ») y mène ; elle était perdue ici */", ""]),
+  Object.freeze(["if(matKorbAn())zeilen.push(tt(MAT_KORB_SATZ));else{", ""]),
+  Object.freeze(["zeilen.push(tt(\"Dieser Schritt ist unwiderruflich.\"));}\n    // 17.09.2026 (Gate Sweep ⑤)", "zeilen.push(tt(\"Dieser Schritt ist unwiderruflich.\"));\n    // 17.09.2026 (Gate Sweep ⑤)"]),
+  Object.freeze(["<MatPapierkorb art=\"artikel\" mat={mat} akteur={verlaufAkteur()?.name||\"Material\"} rolle={drole||null} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={toast} nurLesen={!kannMaterial}/>", ""]),
 ]);
 /** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier (AssistentFrage.jsx : ses mots sont dans la liste générée de smart-assistent-1223) ; toute autre ligne reste rouge. */
 export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
@@ -1117,6 +1161,10 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // N6 (Z3, 24.12) : le résultat d'une mesure sous sa ligne dans le registre des Abweichungen
+  Object.freeze([".nk-m-liste{overflow:hidden;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}", ".nk-m-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}"]),
+  Object.freeze([".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)} .nk-m-e{order:1;flex:1 1 100%;min-width:0;overflow-wrap:break-word;color:var(--tx-muted)} .nk-m-e b{color:var(--tx-body);font-weight:600}", ".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)}"]),
+  Object.freeze([" .nk-m{align-items:flex-start;flex-direction:column} .nk-m-e{order:0}", " .nk-m{align-items:flex-start;flex-direction:column}"]),
   // Wily dans l'app du Mitarbeiter (6c7d0fb8339, 24.12) : un peu d'air entre la phrase et la liste ; remis sur la ligne d'avant (Z3)
   Object.freeze([".jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}section.jab .jab-sub+dl{margin-top:var(--sp-2)}", ".jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}"]),
   // S2 (24.12, 38cef096a40, h154) : Anträge sur tablette, le texte d'une demande n'est plus écrasé à côté du bouton ; nommé par Z5

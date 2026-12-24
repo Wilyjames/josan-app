@@ -8,5 +8,6 @@ export const quellen = () => ({
     k("k3", { role: "mitarbeiter", drole: null, mitarbeiter_id: "m1", last_sign_in_at: "2026-12-15T05:00:00Z" }),
     k("k4", { name: "Muster Planerin", drole: "gibtsnicht", last_sign_in_at: "2026-12-10T05:00:00Z" }),
   ],
+  zwillingStufen: { darf: true, bereiche: [{ id: "plan", name: "Planung", satz: "Er fragt dich vorher" }], verlauf: [] },
   sysDivergenz: [{ id: "x", gesetzt_am: "2026-12-10T08:00:00Z", geste: "werksreset", wer: "Muster Chefin", grund: "", aufgehoben_am: null }],
 });

@@ -24,7 +24,7 @@
 //  Rend une fonction `(einsatz) → euros`, avec `.ohneEinsatz`.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js"; import { echteKraftstoffMonate, effektiveZuordnung, expandRecurring, kostenHorizont, kostenmodell, wirkungFuer } from "./logic.js"; import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
+import { isoDay } from "../../lib/dates.js"; import { istBezahlt } from "./kraftstoffBezahlt1224.js"; import { echteKraftstoffMonate, effektiveZuordnung, expandRecurring, kostenHorizont, kostenmodell, wirkungFuer } from "./logic.js"; import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
 
 function wocheVon(tag) {
   const d = new Date(String(tag || "").slice(0, 10) + "T12:00:00Z");
@@ -88,7 +88,7 @@ export function kraftstoffJeEinsatz(G, st) {
     if (p.quelleId && zielVon.has(p.quelleId) && buchen(p, zielVon.get(p.quelleId))) continue;
     ohneEinsatz.push({ baustelle: clean(p.baustelle), datum: p.datum || "", betrag: +p.betrag });
   }
-  const mon = echteKraftstoffMonate((S && (S.alleKosten || S.abgeleiteteKosten)) || [], echter); const istEcht = (e) => { const b = clean(e && e.baustelle); return (echter.has(e && e.baustelle) || echter.has(b)) && (!mon || !mon.has(b) || mon.get(b).has(isoDay(e.date).slice(0, 7))); };   // mod-statistik 24 (11.11.2026) : le réel ne fait taire l'estimation que dans le MOIS où il existe — la règle de la Statistik (LAUF 4 · R3, logic.js#echteKraftstoffMonate)
+  const mon = echteKraftstoffMonate((S && (S.alleKosten || S.abgeleiteteKosten)) || [], echter); const istEcht = (e) => { const b = clean(e && e.baustelle); return istBezahlt(mon, echter, b, isoDay(e.date)) || (!(mon && mon.has(b)) && echter.has(e && e.baustelle)); };   // mod-statistik 24 (11.11.2026) : le réel ne fait taire l'estimation que dans le MOIS où il existe — la règle de la Statistik (LAUF 4 · R3, logic.js#echteKraftstoffMonate)
   const fn = (e) => (echtBy[e.id] || 0) + (istEcht(e) ? 0 : (fuelBy[e.id] || 0));   // 24.12.2026 : ein geteiltes Tankgeld zählt auch dort, wo die Schätzung weiterläuft, wie in der Statistik
   fn.ohneEinsatz = ohneEinsatz;
   return fn;

@@ -87,7 +87,8 @@ describe("Falsche Fakten « LN fehlt »", () => {
     await q("update public.zwilling_fakten set offen = true, geschlossen_am = null, ende = null, melder = $2 where id = $1", [ZU[0], [LN[1]]]);
     await db.exec(ZURUECK); await db.exec(ZURUECK); const nach = await alle();
     expect(nach.find((z) => z.id === ZU[0]).melder).toEqual([LN[1]]);
-    const ohne = (l) => l.filter((z) => z.id !== ZU[0]); expect(ohne(nach)).toEqual(ohne(vorher));
+    // 20261224014800 : ein wieder offener Fakt findet seine Katalogzeile (hier ohne Auslöser eingefügt, also leer) ; alles andere bleibt gleich
+    const ohne = (l) => l.filter((z) => z.id !== ZU[0]).map(({ katalog_id: _k, ...z }) => z); expect(ohne(nach)).toEqual(ohne(vorher));
     expect((await q("select to_regclass('public.zwilling_fakt_bereinigt_500') t"))[0].t).toBeNull();
     await db.exec(NEU);
   });
