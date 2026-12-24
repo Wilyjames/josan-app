@@ -8,6 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
+import { qmKlar } from "./voll1224/qmWorte.js";
 import { kraftFrage } from "./kraftFragen1224.js";
 import { istAenderungsauftrag } from "../../lib/assistent/auftragOffen1224.js";
 import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
@@ -255,6 +256,7 @@ export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400 || SACHE_FRAGE.test(q)) return null;
   if (z.kontext.drole && !folge && !(((z.faden || []).at(-1) || {}).f || {}).weiter) { const pf = planFrei(q, z); if (pf && pf.satz) return { satz: pf.satz, zeigt: q }; if (pf) { const da = pf.tag ? orteAm(z.welt, pf.tag) : [], l = (pf.wahl || []).filter(([o]) => !da.length || da.includes(o)); return l.length ? wahl(pf.frage, l.map(([o]) => o), (o) => l.find((x) => x[0] === o)[1]) : { f: F("Das habe ich.", { frage: pf.frage }) }; } }   // S2 24.12 : le plan, dit comme on parle (voll1224/planFrei.js)
   if (z.kontext.drole && !folge) { if (planOrdre(q, z.welt)) return null; const pk = planKurz(q, z); if (pk) return { satz: pk, zeigt: q }; }   // A1 24.12 : die Plan-Aufträge liest handelnBuero.js, niemand davor
+  if (z.kontext.drole && !folge && qmKlar(q) !== q && z.ordre && z.ordre(q) && !z.faden?.at?.(-1)?.f?.weiter) return null;   // Z3 24.12 : « Maßnahme … erledigt », « in … fehlt ein Schild, schreib das auf » : le geste du QM les lit entières ; réécrites, elles devenaient une nouvelle Maßnahme ou une demande de matériel
   if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt) || dauerKurz(q) || kurzSatz(q) || planTag(q, z) || planWoche(q, z) || dossierKurz(q, z.kontext); if (sd) return sd.oeffne || sd.f ? sd : sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
   if (!folge && !txt((((z.faden || []).at(-1) || {}).f || {}).weiter) && !(z.kontext.drole && SCHREIB.test(q)) && (notfallJetzt(q) || (z.kontext.drole !== "qm" && beinaheUnfall(q)))) { const n = z.kontext.drole ? unfallGemeldet(q, { jetzt: z.jetzt }) : unterwegsMa(q, z); if (n) return n.f ? n : { f: F(n.kopf, { mehr: n.mehr, frage: n.frage, chips: n.chips }) }; }   // Z0 24.12 : un blessé passe avant tout ordre
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle

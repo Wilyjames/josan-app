@@ -19,5 +19,10 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   berichtStand: { porte: "berichtStandZurueck", text: "Den Bericht wieder auf seinen alten Stand setzen" },
   berichtArchiv: { porte: "berichtArchivZurueck", text: "Den Bericht wieder dorthin legen, wo er war" },
   entscheidungFall: { porte: "entscheidungFallZurueck", text: "Die Entscheidung wieder zurücknehmen" },
+  abweichungSchliessen: { porte: "abweichungSchliessenWeg", text: "Die Abweichung wieder öffnen" },
+  erklaerungAnfordern: { porte: "erklaerungAnfordernWeg", text: "Die Frage wieder zurückziehen" },
+  schulungEntfernen: { porte: "schulungEntfernenZurueck", text: "Die Schulung aus dem Papierkorb zurückholen" },
+  schulungZurueckholen: { porte: "schulungZurueckholenZurueck", text: "Die Schulung wieder in den Papierkorb legen" },
+  schulungAendern: { porte: "schulungAendernZurueck", text: "Den alten Stand der Schulung wieder eintragen" },
   varianteFesthalten: { porte: "varianteWeg", text: "Die Variante wieder verwerfen" },
 });
