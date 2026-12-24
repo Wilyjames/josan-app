@@ -168,7 +168,7 @@ describe("E7 · « davon Besondere Fahrten » steht nicht mehr mit 0,00 € da",
 
 describe("D5 · der Stand der Lohn-Ablage steht auch in Wirtschaft und im Cockpit", () => {
   it("Profil mit Ablage : Datum und der Satz zu späteren Stunden ; sonst nichts", () => {
-    expect(lohnAblageHinweis({ ausAgregat: true, agregatTs: "x", fehlend: 2 }, () => "20.12.2026, 10:29")).toBe("Lohnkosten aus der hinterlegten Summe je Baustelle (20.12.2026, 10:29). Später geänderte Stunden sind nicht drin. Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht. 2 Baustelle(n) ohne hinterlegte Lohnkosten.");
+    expect(lohnAblageHinweis({ ausAgregat: true, agregatTs: "x", fehlend: 2 }, () => "20.12.2026, 10:29")).toBe("Lohnkosten aus der hinterlegten Summe je Baustelle (20.12.2026, 10:29). Änderungen der letzten Minuten können fehlen. Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht. 2 Baustelle(n) ohne hinterlegte Lohnkosten.");
     expect(lohnAblageHinweis({ ausAgregat: false })).toBe(null);
   });
   it("beide Schirme zeigen ihn", () => {
