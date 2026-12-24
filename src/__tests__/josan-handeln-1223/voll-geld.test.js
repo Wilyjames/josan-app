@@ -146,3 +146,49 @@ it("lohn-a6 : points ouverts nommés, mois en cours, pas lu, autre profil, quest
 it("lohn-a6 : chaque phrase proposée est comprise par Josan", async () => {
   const { HILFE } = await import("../../modules/assistent/voll1224/geldMonat.js"); for (const s of Object.values(HILFE)) expect((bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }) || {}).buero, s).toBeTruthy();
 });
+
+// ---- sys-a2 ----
+const { setRechteZeilen, ROLLE_ZU_DROLE } = await import("../../lib/rechteSpeicher.js");
+const serverRolle = (d) => Object.keys(ROLLE_ZU_DROLE).find((r) => ROLLE_ZU_DROLE[r] === d) || d;
+let zeilenR = [];
+const rechteHin = () => { zeilenR = [["master", "rechte.write"], ["master", "schreiben.material"], ["material", "schreiben.material"], ["chefin", "schreiben.material"], ["chefin", "schreiben.kosten"], ["master", "schreiben.kosten"], ["master", "schreiben.plan"], ["master", "ansicht.stamm"], ["chefin", "ansicht.stamm"]].map(([d, permission]) => ({ rolle: serverRolle(d), permission })); setRechteZeilen(zeilenR);
+  antwort = (n, a) => { if (n !== "rechte_setzen") return null; for (const x of a.p_aenderungen) { zeilenR = zeilenR.filter((z) => !(z.rolle === x.rolle && z.permission === x.recht)); if (x.an) zeilenR.push({ rolle: x.rolle, permission: x.recht }); } setRechteZeilen(zeilenR); return true; }; };
+const hatR = (d, r) => zeilenR.some((z) => z.rolle === serverRolle(d) && z.permission === r);
+it("sys-a2 : avant et après sur la carte, le droit posé par la porte serveur après le Ja ; une fois ; le retour", async () => {
+  rechteHin(); try {
+    const f = await ist("Setz ein Recht für eine Rolle.", "recht-setzen"); expect(f.blockiert).toBe(true); expect(grund(f)).toContain("Zum Beispiel"); const b = await ist("Gib der Rolle Fuhrpark das Schreibrecht für Material", "recht-setzen"); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen.slice(0, 4)).toEqual([["Rolle", "Fuhrpark"], ["Schreibrecht", "Material"], ["Vorher", "darf nur lesen"], ["Nachher", "darf schreiben"]]);
+    expect(rpcs.filter(([n]) => n === "rechte_setzen")).toEqual([]); const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); expect(hatR("fuhrpark", "schreiben.material")).toBe(true); await ja(b); expect(rpcs.filter(([n]) => n === "rechte_setzen")).toHaveLength(1);
+    const r = await zurueck(lauf); expect(r.ok, JSON.stringify(r)).toBe(true); expect(hatR("fuhrpark", "schreiben.material")).toBe(false); expect((await zurueck(lauf)).ok).toBe(false);
+    for (const [s, w] of [["Setz das Schreibrecht für Kosten-Zuordnung für die Rolle Verwaltung", "darf schreiben"], ["Nimm der Rolle Materialwirtschaft das Schreibrecht für Material", "darf nur lesen"], ["Entzieh der Rolle Materialwirtschaft das Recht Material zu schreiben", "darf nur lesen"]]) { const c = await ist(s, "recht-setzen"); expect(c.blockiert, `${s}: ${grund(c)}`).toBe(false); expect(c.entwurf.zeilen[3][1]).toBe(w); }
+    expect(grund(await karte("Nimm der Rolle Administrator das Schreibrecht für Material"))).toMatch(/eigenen Rechte|behält alle/u); expect(grund(await karte("Gib der Rolle Fuhrpark das Schreibrecht für Material", { kontext: als("chefin") }))).toContain("nur der Administrator"); expect(grund(await karte("Gib der Rolle Zauberer das Schreibrecht für Material"))).toContain("braucht die Rolle");
+    const d = await karte("Gib der Rolle Fuhrpark das Schreibrecht für Material"); zeilenR.push({ rolle: serverRolle("lohn"), permission: "schreiben.material" }); setRechteZeilen(zeilenR); expect((await ja(d)).ok).toBe(false); expect(hatR("fuhrpark", "schreiben.material")).toBe(false);
+    setRechteZeilen(null); expect(grund(await karte("Gib der Rolle Fuhrpark das Schreibrecht für Material"))).toContain("nicht vom Server gelesen"); ruhig(["Wer hat das Schreibrecht für Material?", "Welche Rechte hat die Verwaltung?"]);
+  } finally { setRechteZeilen(null); }
+});
+
+// ---- sys-a4 ----
+const { unpackWeek } = await import("../../lib/woche.js");
+const FREMD = () => { const w = JSON.parse(JSON.stringify(WOCHE)); w.blocks[0].pers = [{ perDay: sieben((d) => (d === 1 || d === 2 ? { gemeldet: "Muster, Max", funktion: "150 SA" } : {})) }, { perDay: sieben((d) => (d === 1 ? { gemeldet: "Erika Beispil", funktion: "100 SI" } : d === 2 ? { gemeldet: "Zora Fremd", funktion: "100 SI" } : {})) }]; return w; };
+const zelle = (p, d) => { const c = unpackWeek(MEM["plan:week:KWx"]).blocks[0].pers[p].perDay[d]; return [c.gemeldet, c.maId || null]; };
+it("sys-a4 : la fiche qui correspond est proposée, puis posée au plan après le Ja ; une fois ; le retour remet l'ancien nom", async () => {
+  planHin(FREMD()); const b = await ist("Bereinige die unbekannten Namen eines Imports.", "import-namen"); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen.map(([k, v]) => [k, v.split(",")[0]])).toEqual([["Muster, Max", "Max Muster"], ["Erika Beispil", "Erika Beispiel"]]); expect(wort(b)).toContain("Zora Fremd: niemand passt"); expect(zelle(0, 1)).toEqual(["Muster, Max", null]);
+  const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); expect([zelle(0, 1), zelle(0, 2), zelle(1, 1), zelle(1, 2)]).toEqual([["Max Muster", "m1"], ["Max Muster", "m1"], ["Erika Beispiel", "m2"], ["Zora Fremd", null]]); expect((await ja(b)).bericht[0].ergebnis.zellen).toEqual([]);
+  const r = await zurueck(lauf); expect(r.ok, JSON.stringify(r)).toBe(true); expect([zelle(0, 1), zelle(1, 1)]).toEqual([["Muster, Max", null], ["Erika Beispil", null]]);
+  const c = await ist("Ordne den Namen „Zora Fremd“ Stefan Probe zu", "import-namen"); expect(c.blockiert, grund(c)).toBe(false); expect(c.entwurf.zeilen[0][1]).toContain("Stefan Probe"); const w = FREMD(); w.blocks[0].pers[1].perDay[2].gemeldet = "Jemand Anders"; planHin(w); expect((await ja(c)).ok).toBe(false); expect(zelle(1, 2)).toEqual(["Jemand Anders", null]);
+});
+it("sys-a4 : variantes, double présence, personne inconnue, lecture tombée, autre profil, question", async () => {
+  planHin(FREMD()); for (const s of ["„Zora Fremd“ ist Stefan Probe", "Korrigiere die unbekannten Namen im Plan", "Bitte ordne den Namen „Muster, Max“ Max Muster zu"]) { const b = await ist(s, "import-namen"); expect(b.blockiert, `${s}: ${grund(b)}`).toBe(false); }
+  expect(grund(await karte("„Zora Fremd“ ist Bernd Falsch"))).toContain("kennt Josan nicht"); expect(grund(await karte("Bereinige die unbekannten Namen", { lesen: { wochen: async () => null } }))).toContain("nicht ganz gelesen"); expect(grund(await karte("Bereinige die unbekannten Namen", { kontext: als("fuhrpark") }))).toContain("nicht zu deinem Bereich");
+  const w = FREMD(); w.blocks[0].pers.push({ perDay: sieben((d) => (d === 1 ? { gemeldet: "Max Muster", maId: "m1", funktion: "150 SA" } : {})) }); planHin(w); const b = await karte("Bereinige die unbekannten Namen"); expect(wort(b)).toContain("schon eingeplant"); expect(b.entwurf.zeilen[0][1]).toContain("1 Schicht"); ruhig(["Welche Namen sind unbekannt?"]);
+});
+
+// ---- sys-a3, kom-a3 ----
+it("sys-a3 : la photo gardée revient après le Ja, seulement avec le mot de l'écran ; sans photo : dit ; un autre profil : non", async () => {
+  expect(grund(await ist("Spiel eine Sicherung ein.", "sicherung"))).toContain("wählst du unter Diagnose aus"); const B = await import("../../lib/backup.js"); MEM["state:hinweise"] = { a: "alt" }; await B.dashboardsZuruecksetzen({ wer: "Mia Master", grund: "Probe", rolle: "master" }); expect(await B.letztesResetBackup()).toBeTruthy();
+  const f = await ist("Spiel eine Sicherung ein.", "sicherung"); expect(f.blockiert).toBe(true); expect(grund(f)).toContain("Welche Sicherung"); const ohne = await karte("Spiel die Sicherung vor der Zurücksetzung ein"); expect(ohne.blockiert).toBe(true); expect(grund(ohne)).toContain("WIEDERHERSTELLEN");
+  const s = grund(ohne).split("Sag: ")[1]; const b = await ist(s, "sicherung"); expect(b.blockiert, grund(b)).toBe(false); expect(wort(b)).toContain("für alle ersetzt"); expect(grund(await karte(s, { kontext: als("chefin") }))).toMatch(/nur der Administrator|nicht zu deinem Bereich/u);
+  MEM["app:stammdaten"] = { mitarbeiter: [{ id: "m9", name: "Neu Danach" }], kunden: [] }; const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); expect(leute().map((m) => m.id)).toContain("m1"); const netz = JSON.stringify(await B.vorWiederherstellungBackup()); expect((await ja(b)).bericht[0].ergebnis.hinweis).toContain("schon eingespielt"); expect(JSON.stringify(await B.vorWiederherstellungBackup())).toBe(netz); expect(rueckgaengigPlan(lauf)[0].art).toBe("nichts"); expect(await B.vorWiederherstellungBackup()).toBeTruthy(); ruhig(["Wann war die letzte Sicherung?"]);
+});
+it("kom-a3 : Josan ne fait pas semblant de traduire ; il dit la langue et la phrase qui marche", async () => {
+  const b = await ist("Übersetz das für eine Person.", "uebersetzen"); expect(b.blockiert).toBe(true); expect(grund(b)).toContain("übersetzt keine Nachrichten"); const welt = { ...WELT, data: { ...WELT.data, stammdaten: { mitarbeiter: [{ ...MA[0], sprache: "pl" }, MA[1]] } } }; expect((await karte("Übersetze das für Max Muster", { welt })).entwurf.zeilen).toEqual([["Person", "Max Muster"], ["Sprache in der App", "Polnisch"]]);
+});

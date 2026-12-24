@@ -6,4 +6,6 @@ export const GELD_WIDERRUF = Object.freeze({
   einbehaltungVorschlagen: { porte: "einbehaltungZurueck", text: "Den Vorschlag zur Einbehaltung zurücknehmen" },
   kostenZuordnen: { porte: "kostenZurueck", text: "Die Zuordnung der Kosten zurücknehmen" },
   monatSchliessen: { porte: "monatWiederOeffnen", text: "Den Monat wieder öffnen" },
+  rechtSetzen: { porte: "rechtZurueck", text: "Das Recht wieder wie vorher setzen" },
+  importNamenZuordnen: { porte: "importNamenZurueck", text: "Die alten Namen wieder in den Plan setzen" },
 });
