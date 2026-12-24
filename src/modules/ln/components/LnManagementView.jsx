@@ -685,7 +685,7 @@ export default function LnManagementView(props) {
         </Sec>}
 
       {/* ---------- UPDATE 5 : préparer le LNW FWD / InfraGO ---------- */}
-      {seg === "lnw" && pflichtListeAn() && <PflichtListe onZuStammdaten={props.goto ? () => props.goto("stamm", { anker: "stammdaten.kunden" }) : undefined} onZumPlan={props.goto ? (k, von) => props.goto("plan", wocheIndexFuer(data.weeks, von, wi)) : undefined} stammdaten={data.stammdaten} setStammdaten={pflichtTypAn() && darfBetriebsregeln(drole) ? props.setStammdaten : undefined} toast={toast} />}{seg === "lnw" &&   /* HF15 : « Pflichtangaben nachtragen », sous ln:pflicht_liste */
+      {seg === "lnw" && pflichtListeAn() && <PflichtListe plan={data} drole={drole} onZuStammdaten={props.goto ? () => props.goto("stamm", { anker: "stammdaten.kunden" }) : undefined} onZumPlan={props.goto ? (k, von) => props.goto("plan", wocheIndexFuer(data.weeks, von, wi)) : undefined} stammdaten={data.stammdaten} setStammdaten={pflichtTypAn() && darfBetriebsregeln(drole) ? props.setStammdaten : undefined} toast={toast} />}{seg === "lnw" &&   /* HF15 : « Pflichtangaben nachtragen », sous ln:pflicht_liste */
         <Sec n="LNW" t="Leistungsnachweis vorbereiten" anker="ln.lnw-vorbereitung" rf="rf-ln-lnw-vorbereitung"
           sub="Nach Kunde und Periode, aus dem Muster des Kunden. Die Vorbereitung ist KEIN angenommener Leistungsnachweis und kein Stundennachweis: sie geht zur Unterschrift. Ein Kunde ohne geregelten LNW-Typ wird gefragt, nie geraten; ein Rollencode ohne Zuordnung blockiert die Finalisierung und bleibt sichtbar.">
           {/* `props.ist` — les heures RÉELLES validées. Sans elles, le
