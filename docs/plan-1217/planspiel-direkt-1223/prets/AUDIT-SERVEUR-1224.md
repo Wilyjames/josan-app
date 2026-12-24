@@ -51,3 +51,22 @@ Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une 
 - **`kv-dateien` et `tagesbericht-anhang`** (schéma storage posé en petit sur le banc, politiques des migrations) : bloqué tout refusé ; Mitarbeiter ne lit que les photos, n'écrit rien ; Teamleiter : pièce médicale et bulletin de paie refusés, pièce jointe d'un Tagesbericht refusée, change une photo de fiche (droit `mitarbeiter.write`).
 - **Historique, Mitarbeiter** : son écran ne montre aucun historique et il n'en lit rien. Y ajouter une ligne est un droit donné exprès (l'app écrit ses gestes, dont une ligne « paie » à la correction après clôture), toujours sous son nom : pas de correction sans que le Chef le demande.
 - **Remarque, pas une faille d'écran** : les tables `berichte`, `bericht_anlagen`, `bericht_kennzahlen` se changent et s'effacent avec le seul droit de lecture `berichte.select`. L'app range les rapports ailleurs (magasin KV) et la table est vide au banc. À compter en production : si elle est vide, rien ne presse.
+
+**MA-2 · S2 et F3 (24.12, 15:20)** — les douze fonctions Edge, branche `c4/edge-audit-1224` @ 45b1f569c03, sur zug17-stand-1440. Migration 20261224005000 et son inverse.
+
+| Mesure (code livré, joué au banc) | Avant | Après |
+|---|---|---|
+| Fonctions sans délai maximum vers la base ou la connexion | 12 sur 12 | 0 ; 30 s au plus, réponse comprise |
+| Lecture perdue en route | erreur tout de suite | une reprise, puis l'erreur ; une écriture n'est jamais rejouée |
+| Fonctions qui lisent une demande de taille illimitée | 11 | 0 ; refus propre (413), sauf « pruefen » de lexoffice : 401 |
+| Origines acceptées par `lexoffice-tankbeleg` | toutes | celles de l'app, comme les autres |
+| Fonctions appelées par une personne sans frein | 3 (`ln-mail`, `backfill`, `lexoffice-tankbeleg`) | 0 |
+| Texte interne de la base rendu à l'appelant | 1 (`ks-schaetz-waechter`) | 0 |
+| « Erneut senden » déclenché deux fois | deux mails | un mail |
+
+- **Qui peut appeler** : `notify` et `kartenlink`, tout compte actif ; `assistent-ki`, le droit de l'assistant ou un Mitarbeiter ; `admin-accounts`, `konfig`, `backfill`, la direction (l'invitation aussi à la Verwaltung) ; `ln-mail`, le droit d'envoyer les LN, ou le serveur ; `lexoffice-tankbeleg`, le serveur, et la recherche avant l'accord pour le Kraftstoff-Manager ou la direction ; les quatre autres, le serveur seul. Aucun droit changé.
+- **Compte bloqué** : refusé (403) par les sept fonctions du navigateur, joué ; `lexoffice-tankbeleg` le refuse par la base (lu dans le texte, joué avec un compte sans droit).
+- **Freins** : `ln-mail` 200 et `backfill` 60 appels par compte en dix minutes, `lexoffice-tankbeleg` 120 recherches par minute. Le passage automatique n'est jamais freiné.
+- **Le dehors** : Microsoft, Lexware (lecture), carte et KI : une reprise dans un délai borné. Un mail et un envoi vers Lexware : jamais rejoués.
+- **Pas fait ici** : aucune fonction n'est déployée, donc rien n'est mesuré en production. Rien n'est parti vers Lexoffice, aucun mail, aucune clé lue.
+- Banc : `src/__tests__/ma2-edge-1224/`, 38 essais ; joués sur l'ancien code, 19 des 33 essais des fonctions sont rouges.
