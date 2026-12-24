@@ -115,3 +115,5 @@ html.ruhe #ebenen #ebAn{display:none}
 }
 @media(min-width:951px) and (max-width:1320px){html.ruhe #rahmen>.ruhe-leiste .ruhe-such{width:36px;padding:0;justify-content:center}html.ruhe #rahmen>.ruhe-leiste .ruhe-such :is(span,kbd){display:none}html.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + var(--a4)*2);overflow-x:auto}}
 @media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
+/* 13 · Im Gebäude steht der Satz des Hauses einmal: in der Tafel rechts, nicht noch einmal über der Zeichnung (Bemerkung CSS-BUERO, 24.12.2026) */
+@media(min-width:951px){html.ruhe #rahmen:not(.voll) #innenKopf .antw.hausw{display:none}}
