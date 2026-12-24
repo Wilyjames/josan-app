@@ -48,7 +48,7 @@ import { auftragAusfuehren, rueckgaengigAusfuehren, gefallenerSchritt, laufOffen
 // ouvre le brouillon du Planungsassistent, une seule vérité, deux entrées.
 import { planSatz } from "../../../lib/planung/planSatz.js";
 import { satzAblegen } from "../../../lib/planung/satzPost.js";
-import { formulieren } from "../../../lib/assistent/formulierung.js"; import { namenDavor } from "../namenDavor.js";
+import { formulieren } from "../../../lib/assistent/formulierung.js"; import { namenDavor } from "../namenDavor.js"; import { ohneAnrede, rufNamen } from "../../../lib/assistent/anrede1224.js";
 import { mitWoher } from "../woher.js"; import Herkunft from "../../smart/components/Herkunft.jsx";   // JA3 (12.11) : « Woher? » sur chaque chiffre, interrupteur josan.woher (AUS = comme avant)
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
 // SMART-JA09 (12.11.2026, josan.ma_heute, AUS = prod) — l'onglet Heute du Mitarbeiter : Josan parle le premier, quatre exemples, le vers du jour.
@@ -245,7 +245,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
     <article className={"ja-antwort ja-art-" + f.art} data-anker={anker}>
       <header className="ja-antwort-kopf">
         <span className="ja-marke" aria-hidden="true">{tt("J")}</span>
-        <span className="ja-wer">Josan</span>
+        <span className="ja-wer">Wily</span>
         <span className="ja-zeit">{zeitText(eintrag.zeit)}</span>
         {kannLesen ? (
           <button type="button" className={"ja-ic" + (spricht ? " ja-ic-an" : "")} data-anker="assistent.vorlesen"
@@ -451,7 +451,7 @@ export default function AssistentFrage({
   const kannDiktieren = dikatVerfuegbar() === true;
 
   const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null, befehlStatt = null, vorbereitung = null, entwurfId = null, wortlaut = false, gesprochen = false, tiefe = 0, paket = null, statt = null, bleib = false, zeigt = null } = {}) => { if (gesprochen) sprichDann.current = { vor: zaehler.current }; else if (!ersetzt && !tiefe) sprichDann.current = null;   // Z1 josan:voll_handeln_1213 : `befehlStatt` = le befehl d'un geste de Josan voll, posé tel quel (attend « Ja »)
-    const q0 = String(frage == null ? text : frage).trim(), nam = ersetzt || befehlStatt || kiSatz || vorbereitung || entwurfId ? null : namenDavor(q0, { welt: weltJetzt(), kontext }), q = (nam && nam.q) || q0;   // josan:namen_1224 : le nom exact de la maison, avant tous les lecteurs (AUS : la phrase telle quelle)
+    const q0 = ohneAnrede(String(frage == null ? text : frage).trim(), rufNamen(weltJetzt())), nam = ersetzt || befehlStatt || kiSatz || vorbereitung || entwurfId ? null : namenDavor(q0, { welt: weltJetzt(), kontext }), q = (nam && nam.q) || q0;   // josan:namen_1224 : le nom exact de la maison, avant tous les lecteurs (AUS : la phrase telle quelle)
     const qB = befehlStatt || wortlaut ? null : alsBefehl(q), qs = qB || q; if (!q) return; if (!ersetzt && diktat.current && diktat.current.verwerfen) diktat.current.verwerfen();   // audit 11.11 : une question partie à la main ne repart pas une 2e fois par la dictée encore ouverte
     const w0 = weltJetzt(); if (!ersetzt && !befehlStatt) { const fo = zeigt || kiSatz || vorbereitung || entwurfId || wortlaut || dauerId || tiefe ? null : folge(q, w0); if (fo) return folgeTun(fo, q, gesprochen); } if (nam && nam.e) { zaehler.current += 1; const xN = { id: `a${zaehler.current}`, text: q, e: nam.e, f: formulieren(nam.e, sprache), zeit: (jetzt || new Date()).toISOString() }; setErgebnis(null); setFaden((l) => (gross ? [...l, xN] : [xN])); setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); return; } if (!befehlStatt && !vorbereitung && kontoHandelnAn() && willZurueck(qs) && (faden.some((y) => y.lauf && y.lauf.ok && y.stand === "lauf") || !bueroBefehl(qs, { welt: w0, kontext, jetzt: jetzt || new Date() }))) { zuletztZurueck(q); return; } const istOrdre = (s) => !!((kontext && kontext.drole && katalogOrdre(s)) || bueroBefehl(s, { welt: w0, kontext, jetzt: jetzt || new Date() }) || (kontext && kontext.drole && !nurFrage(s) && empfaengerBefehl(auftragAusSatz(satzDeutsch(s, w0), { erkannt: false, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString() }), satzDeutsch(s, w0), { welt: w0, jetzt: jetzt || new Date() }))); const teile = tiefe || ersetzt || befehlStatt || kiSatz || vorbereitung || entwurfId || dauerId || wortlaut || !kontoHandelnAn() ? null : teileOrdre(q, istOrdre, w0); if (teile) { const p = laufIdNeu(), g = teileOrdnen(teile); g.l.forEach((s) => stellen(s, { gesprochen, tiefe: 1, paket: p, bleib: g.bleib })); return; }
     if ((!ersetzt && !befehlStatt) || kiSatz) { if (!ersetzt) { if (zeigt) worte.current.set(q, zeigt); else worte.current.delete(q); } fragen.beginnt(q, kiSatz ? kiSatz.frage : null); }   // DIE UNTERHALTUNG (MA-2, 24.12, faden1224.js) : « und am Dienstag? », « warum? », « schick ihm das » se lisent avec la question d'avant · SMART-JA09 : « meine nächste Schicht », « was kommt », dans le plan de l'hôte
@@ -570,7 +570,7 @@ export default function AssistentFrage({
     const weg = gefallenerSchritt(lauf.bericht); const grund = lauf.ok ? null : (weg && weg.refus && weg.refus.text) || (lauf.refus && lauf.refus.text) || null;
     if (x.vorbereitung) dauerKonto().ausgang(x.vorbereitung, lauf.ok, grund); else if (mussEinmal(x.befehl.auftrag)) laufMelden(x.entwurfId || x.laufId, lauf.ok, grund);
   };
-  const vorbereitungGelesen = (v, verstanden) => { dauerKonto().nehmen(v, true).then((n) => { if (!n) dauerKonto().ausgang(v, verstanden, verstanden ? null : "Josan hat den Satz nicht verstanden."); }); };
+  const vorbereitungGelesen = (v, verstanden) => { dauerKonto().nehmen(v, true).then((n) => { if (!n) dauerKonto().ausgang(v, verstanden, verstanden ? null : "Wily hat den Satz nicht verstanden."); }); };
   const befehlGegen = async (x) => {
     const a = gegenAuftrag(x);
     if (laeuft || jaRef.current || !a || x.gegen) return;
@@ -771,7 +771,7 @@ export default function AssistentFrage({
           </div>
         </header>
       ) : (
-        <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Josan")}</label>
+        <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Wily")}</label>
       )}
       {maModus ? <MaVers jetzt={jetzt} /> : null}{gross ? <KiSchalter drole={kontext && kontext.drole} /> : null}{/* train 37 : même ligne (liens ⑦, lignes citées par numéro) */}
 
@@ -934,7 +934,7 @@ export default function AssistentFrage({
 
       {zustimmung ? (
         <div className="ja-zustimmung" data-anker="assistent.zustimmung" role="dialog" aria-label={tt("Spracheingabe erlauben")}>
-          <p>{tt("Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Josan selbst sendet nichts. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.")}</p>
+          <p>{tt("Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Wily selbst sendet nichts. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.")}</p>
           <div className="ja-gesten">
             <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.zustimmung-ja" onClick={erlauben}>{tt("Erlauben")}</button>
             <button type="button" className="ja-btn" onClick={() => setZustimmung(false)}>{tt("Nicht jetzt")}</button>
@@ -976,7 +976,7 @@ export default function AssistentFrage({
       <div className="ja-eingabe"><JosanHoert an={hoert} text={text} frage={gross || !letzte ? null : letzte.id} />
         <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe" onFocus={() => zwillingWaermen(kontext)}
           value={text} placeholder={hoert ? tt("Ich höre zu …") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}
-          aria-label={tt("Frage an Josan")}
+          aria-label={tt("Frage an Wily")}
           onChange={(ev) => setText(ev.target.value)}
           onKeyDown={(ev) => { if (ev.key === "Enter") stellen(); }} />
         {kannDiktieren ? (

@@ -85,7 +85,7 @@ describe("Lohn, die Rechte", () => {
     const ANDERE = ["teamleiter", "einsatzleiter", "verwaltung", "qm", "statistiker", "projektmanager", "lnb", "fuhrpark", "kraftstoff", "material", "unterkunft", "fahrgemeinschaft"];
     for (const d of ANDERE) for (const [t] of FAELLE) { const e = frag(d, t); if (e) expect(`${d} ${t} ${text(e)}`).not.toMatch(/\d,\d\d €/); }
   });
-  it("den Stundensatz nennt Josan niemandem", () => { for (const d of ["lohn", "chefin", "master"]) expect(text(frag(d, "Welchen Stundenlohn hat Max Muster?"))).not.toMatch(/€/); });
+  it("den Stundensatz nennt Wily niemandem", () => { for (const d of ["lohn", "chefin", "master"]) expect(text(frag(d, "Welchen Stundenlohn hat Max Muster?"))).not.toMatch(/€/); });
   it("fehlt kein Stundensatz, steht auch kein « Was jetzt? » da", () => { expect(frag("lohn", "Welchen Stundenlohn hat Max Muster?").antwort.jetzt).toBeUndefined(); expect(frag("lohn", "Welchen Stundenlohn hat Beispiel Ben?").antwort.jetzt).toHaveLength(2); });
   it("im anderen Beruf behält das Wort seinen Sinn", () => { expect(id(frag("teamleiter", "Wer hat Überstunden im Dezember?"))).toBe("lohn-f8"); expect(id(frag("fuhrpark", "Wer hat noch keine Abrechnung?") || {})).not.toBe("lohn-f2"); });
 });

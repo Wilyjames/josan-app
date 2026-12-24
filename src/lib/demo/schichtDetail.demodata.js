@@ -77,7 +77,7 @@ function befundVon(wochen) {
       // ② L'AUFTRAG TRANCHÉ, des deux côtés. « fremd » sans la firme ne compte
       //    pas : une entreprise étrangère non nommée est un demi-fait.
       const e = b.eigentum || null;
-      if (e && e.massnahme === "josan") merken("Auftrag Josan", titel);
+      if (e && e.massnahme === "josan") merken("Auftrag Wily", titel);
       if (e && e.massnahme === "fremd" && e.firma) merken("Auftrag Fremdfirma", titel);
 
       // ③ LE MATÉRIEL ET SES STATUTS, par le chemin de l'écran.
@@ -110,7 +110,7 @@ function befundVon(wochen) {
 /** Les points attendus, dans l'ordre où la démonstration les raconte. */
 export const ERWARTET = Object.freeze([
   "Betra", "SiPla", "Art der Arbeit",
-  "Auftrag Josan", "Auftrag Fremdfirma",
+  "Auftrag Wily", "Auftrag Fremdfirma",
   "Status Aufbau", "Status Vorhaltung", "Status Abbau", "Status Aufbau und Abbau",
   "Freier Status", "Ohne Status", "ATWS mit Box-Anzahl",
 ]);

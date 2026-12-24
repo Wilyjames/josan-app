@@ -144,12 +144,12 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
   }
   if (kompakt && (!b.gelesen || (b.saetze && b.saetze.length))) {
     const s0 = b.gelesen ? b.saetze[0] : null; const mehr = s0 ? (s0.anderswo ? (b.anderswo || 1) - 1 : b.saetze.length - 1 + (b.weitere || 0)) : 0;   // S5-LAGE : rien ici, la chose la plus urgente d'ailleurs, et combien d'autres
-    const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Josan hat die Warteschlange noch nicht gelesen.");
+    const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Wily hat die Warteschlange noch nicht gelesen.");
     const arten = s0 && s0.namen && s0.namen.length ? s0.namen.map((n) => anzeigeTag(n)).filter((n) => !text.includes(n)) : [];
     const woanders = !!(s0 && s0.anderswo && onLage);   // 24.12 (ordre du Chef « tu me les remets ») : rien ici, mais quelque chose dans la Lage → le titre, la phrase et « Lage öffnen » du 22.12. sont de nouveau visibles, sans clic
     return (
-      <section ref={gesehenRef} className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
-        {woanders ? <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Josan denkt mit")}</b></div> : null}
+      <section ref={gesehenRef} className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Wily denkt mit")}>
+        {woanders ? <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Wily denkt mit")}</b></div> : null}
         <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
           {woanders ? null : <JosanMarke />}<span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{s0 && s0.anderswo ? `${tt("Am dringendsten")}: ` : ""}{text}</span>
           {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{(s0.kurz || arten.slice(0, 1)).join(" · ")}</span> : null}
@@ -163,9 +163,9 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
 
   if (!b.gelesen) {
     return (
-      <section className="jd-band jd-band-stumm no-print" data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
-        <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Josan denkt mit")}</b></div>
-        <p className="jd-leer" data-anker="josan-nicht-gelesen">{tt("Josan hat die Warteschlange noch nicht gelesen.")}</p>
+      <section className="jd-band jd-band-stumm no-print" data-anker="josan-band" aria-label={tt("Wily denkt mit")}>
+        <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Wily denkt mit")}</b></div>
+        <p className="jd-leer" data-anker="josan-nicht-gelesen">{tt("Wily hat die Warteschlange noch nicht gelesen.")}</p>
       </section>
     );
   }
@@ -173,9 +173,9 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
   if (b.grund === BEIFAHRER_GRUND.NICHTS) return null;
 
   return (
-    <section ref={gesehenRef} className="jd-band no-print" data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
+    <section ref={gesehenRef} className="jd-band no-print" data-anker="josan-band" aria-label={tt("Wily denkt mit")}>
       <div className="jd-kopf" data-anker="josan-band-kopf">
-        <JosanMarke /><b>{tt("Josan denkt mit")}</b>
+        <JosanMarke /><b>{tt("Wily denkt mit")}</b>
         {b.weitere > 0 ? <span className="sm-chip" data-anker="josan-band-weitere" title={tt("Weitere Punkte auf diesem Bildschirm")}>+{b.weitere}</span> : null}
       </div>
       {b.saetze.length

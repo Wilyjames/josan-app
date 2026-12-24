@@ -50,7 +50,7 @@ const urlaub = (id, von, bis) => ({ id, name: "Bert Brandt", maId: "bert-b", typ
 
 beforeAll(async () => {
   db = await baseAufbauen();
-  await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+  await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt", email: "anna@test", tel: "1" }, { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2" }] });
   await db.query("insert into auth.users (id, email) values ($1, 'master@n5e.test')", [KONTO.master]);
   await db.query("insert into public.profiles (id, email, role, drole, name) values ($1, 'master@n5e.test', 'disposition', 'master', 'Vera Verwaltung')", [KONTO.master]);

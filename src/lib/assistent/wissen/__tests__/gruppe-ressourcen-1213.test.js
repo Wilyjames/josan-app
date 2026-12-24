@@ -91,7 +91,7 @@ const FAELLE = {
 };
 const alleTexte = (a) => [a.kopf, a.grenze || "", ...(a.zeilen || []).map((z) => z.text)].join("\n");
 
-describe("Josan voll — groupe ressourcen", () => {
+describe("Wily voll — groupe ressourcen", () => {
   it("chaque domaine a un banc, des ids uniques, six langues et une vue réelle", () => {
     expect(Object.keys(FAELLE).sort()).toEqual(DOMAENEN.map((d) => d.id).sort());
     const ids = ALLE_DOMAENEN.map((d) => d.id);

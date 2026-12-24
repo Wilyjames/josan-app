@@ -97,7 +97,7 @@ beforeAll(async () => {
   }
   await q(`insert into public.app_config (key, value) values ('kv_spiegel', '{"tankbelegzuordnung": "an"}'::jsonb)
     on conflict (key) do update set value = public.app_config.value || excluded.value`);
-  await setze("app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+  await setze("app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
     { id: "ma-1", name: "Anna Muster", email: "ma-1@h0311.test" }, { id: "ma-2", name: "Bert Beispiel", email: "ma-2@h0311.test" }] });
   await setze("state:fuelreq", FUEL);
   await setze(TB, ZUORDNUNG);

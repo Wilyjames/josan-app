@@ -336,8 +336,8 @@ export const SIGNALE = Object.freeze([
   // « dispo:<profil compétent> ») était déjà une cloche, sans place dans le plan ; ici rattachée au pas qui y répond. Sous la
   // clé hotfix:signal_trous_1217 seulement. Aucune ligne au serveur (signale_v2_plan) : une ligne sans profil ferait tomber les
   // questions relayées à « dispo:master » (règle de signale_v2_vor_einfuegen : master seulement pour ses décisions).
-  T("assistent_relais", "Weitergegebene Frage", "d4_smart_relais_antwort#1", ["traeger"], "sofort", "Wenn Josan dir eine Frage weitergibt, die nur du beantworten kannst",
-    { moment: { art: "ereignis" }, schalter: TROUS_SCHALTER, traegerGrund: "Das Profil, an das Josan die Frage weitergibt (im Katalog: Teamleiter).",
+  T("assistent_relais", "Weitergegebene Frage", "d4_smart_relais_antwort#1", ["traeger"], "sofort", "Wenn Wily dir eine Frage weitergibt, die nur du beantworten kannst",
+    { moment: { art: "ereignis" }, schalter: TROUS_SCHALTER, traegerGrund: "Das Profil, an das Wily die Frage weitergibt (im Katalog: Teamleiter).",
       grund: "Die Glocke gab es schon (assistent_relais), ohne Platz im Plan: jetzt dem Schritt „Weitergegebene Frage beantworten“ zugeordnet; kein Eintrag beim Server." }),
   // R4 (18.12, fenêtre DOSSIER, LOT E) : un dossier de décision stocké (R6) dont l'ordre de la Vernetzung attend un Ja, court
   // dans son délai d'Einspruch ou a échoué — le lien mène à SON dossier (« ?v2dossier=ent-… », V2Ausfuehrung.jsx / stand.js

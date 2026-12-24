@@ -139,7 +139,7 @@ describe("c · eine Nacht bestätigt den ganzen Aufenthalt (R06, R42–R43)", ()
     expect(naechteDecken({ ...fuenf, personen: 1 }, [{ id: "b0", anreise: "2026-10-10", abreise: "2026-10-12", betten: 1 }]).gedeckt).toBe(0);
     const v = bettVerdikt({ engagementId: "C", segment: segment(0, 1), ergebnis: r, quellen: { unterkunft: "gelesen" } });
     expect(v.zustand).toBe("zu_bestaetigen");
-    expect(v.gruende[0].text).toBe("1 von 5 Personen-Nächten gedeckt, 4 offen. Suche ein Bett über die Links der Unterkunft; Josan bucht nicht selbst.");
+    expect(v.gruende[0].text).toBe("1 von 5 Personen-Nächten gedeckt, 4 offen. Suche ein Bett über die Links der Unterkunft; Wily bucht nicht selbst.");
   });
   it("② L0 R06 : 4 Personen, 5 Nächte, eine Personen-Nacht belegt → 19 von 20 offen", () => {
     const r = naechteDecken({ ...fuenf, personen: 4 }, [{ id: "b1", anreise: "2026-10-12", abreise: "2026-10-13", betten: 1 }]);

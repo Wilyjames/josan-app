@@ -69,8 +69,8 @@ describe("① AUS : à l'octet de la prod", () => {
   });
 });
 
-describe("② AN : une feuille avant la ligne Josan, profils Leitung seulement", () => {
-  it("chefin, master, einsatzleiter : <style data-v2-lage-desktop> en premier, puis Josan, puis l'élément", () => {
+describe("② AN : une feuille avant la ligne Wily, profils Leitung seulement", () => {
+  it("chefin, master, einsatzleiter : <style data-v2-lage-desktop> en premier, puis Wily, puis l'élément", () => {
     setzen("an");
     for (const p of PROFILE) {
       const html = renderToStaticMarkup(heuteBueroDazu(p, EL));

@@ -8,7 +8,7 @@ const u = (q, { drole = "teamleiter", faden = [] } = {}) => unterwegs(q, { welt,
 const kopf = (q, o) => { const r = u(q, o); return r && r.f ? r.f.saetze[0].text : null; }, HILFE = "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.";
 beforeEach(() => { an.wert = true; });
 
-describe("Josan: ein Unfall", () => {
+describe("Wily: ein Unfall", () => {
   it.each(["Es hat einen Unfall gegeben", "Unfall!", "Wir hatten einen Arbeitsunfall", "Dario Beispiel ist verletzt", "Dario ist gestürzt und kommt heute nicht", "Einer blutet stark", "Ein Kollege ist bewusstlos", "Wir brauchen einen Krankenwagen", "Unfall mit dem Bus", "Es gab einen Verkehrsunfall",
     "Was mache ich bei einem Unfall?", "Wie melde ich einen Unfall?"])("%s : d'abord les secours", (q) => { for (const drole of ["teamleiter", "einsatzleiter", "chefin"]) expect(kopf(q, { drole }), drole).toBe(HILFE); });
   it.each(["Gab es diese Woche einen Unfall?", "Welche Unfälle sind offen?", "Hat es einen Unfall gegeben?", "Zeig mir den Unfall von gestern", "Es gab keinen Unfall", "Niemand ist verletzt", "Die Ruhezeit ist verletzt", "Hier wurde eine Regel verletzt", "Unfallverhütung Schulung", "Wer fehlt heute?",

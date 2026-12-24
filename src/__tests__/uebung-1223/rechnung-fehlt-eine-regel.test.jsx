@@ -74,7 +74,7 @@ describe("tous les lecteurs prennent cette liste", () => {
     F._readFromFuerBank({ [KEY]: "an" }); expect(sag()).toContain(`auto:re:${TAG}|0Rechnung fehlt: Übungsheim`);
     for (const x of [undefined, null, []]) { rechnungFehltMerken(x); expect(sag()).toBe("<i></i>"); }
   });
-  it("Josan : la liste lue, sinon « nicht gelesen » ; jamais la liste de la semaine en cours", async () => {
+  it("Wily : la liste lue, sinon « nicht gelesen » ; jamais la liste de la semaine en cours", async () => {
     F._readFromFuerBank({ [KEY]: "an" });
     const w = { jetzt: "2027-01-13T09:00:00Z", data: { weeks: woche(kasten([tag()])) } };
     expect(await antworteKaufmaennischTest(w)).not.toMatch(/1 .*ohne Rechnung/);

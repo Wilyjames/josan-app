@@ -370,12 +370,12 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJ
     const r = rid.get(z.ressourceId);
     if (r.typ === "bett" && eig(r).bestaetigt !== true && !suchAuftraege.some((s) => s.ressourceId === r.id)) {
       suchAuftraege.push({ ressourceId: r.id, engagementId: z.engagementId, art: "bett_bestaetigen", zustand: "zu_bestaetigen",
-        text: `Bett für die Nacht prüfen und bestätigen lassen (${r.id}). Suche mit den vorhandenen Links (suchLinks, suchFiche); Josan bucht nie selbst.` });
+        text: `Bett für die Nacht prüfen und bestätigen lassen (${r.id}). Suche mit den vorhandenen Links (suchLinks, suchFiche); Wily bucht nie selbst.` });
     }
   }
   for (const p of offenePosten) if (p.blockade.art === "kein_kandidat") for (const s of p.blockade.slots.filter((x) => x.slot.art === "bett")) {
     suchAuftraege.push({ engagementId: p.engagementId, nacht: s.slot.nacht, art: "bett_suchen", zustand: "zu_bestaetigen",
-      text: `Kein Bett in den erfassten Unterkünften für die Nacht ${s.slot.nacht}. Suche mit suchLinks/suchFiche; Josan bucht nie selbst.` });
+      text: `Kein Bett in den erfassten Unterkünften für die Nacht ${s.slot.nacht}. Suche mit suchLinks/suchFiche; Wily bucht nie selbst.` });
   }
 
   // hypothèses décisives : retirer chaque dépendance non confirmée de la variante retenue et recalculer (sa composante

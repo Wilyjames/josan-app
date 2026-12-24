@@ -64,12 +64,12 @@ export default function AssistentFrageSpaet(props) {
   return (
     <section className="card ja" data-anker="assistent.feld"
       data-ap-spaet={schalterAn("josan:assistent_premium_1213") ? (geweckt ? "laedt" : "ruhe") : undefined} onPointerEnter={wecken} onFocus={(ev) => merke(ev)}>
-      <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Josan")}</label>
+      <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Wily")}</label>
       <div className="ja-faden" data-anker="assistent.faden"><span /></div>
       <div className="ja-eingabe">
         <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe"
           value={text} placeholder={eingabePh} ref={eingabeFeld} title={eingabeTitel}
-          aria-label={tt("Frage an Josan")}
+          aria-label={tt("Frage an Wily")}
           onChange={(ev) => { setText(ev.target.value); merke(ev); }}
           onKeyDown={(ev) => { if (ev.key === "Enter") merke(ev, "fragen"); }} />
         {kannDiktieren ? (

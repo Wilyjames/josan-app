@@ -519,9 +519,9 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   </Sheet> : null;
   const leiseKern = ((onAbweichung || q) && !nurLesen) || onJosan ? <div className="mx-quiet">
     {(onAbweichung || q) && !nurLesen ? <button type="button" data-anker="heute.abweichung" onClick={q && q.me ? () => setAbwOffen(true) : onAbweichung}><Ic n="flag" />{tt("Abweichung melden")}</button> : null}
-    {onJosan ? <button type="button" data-anker="heute.josan" onClick={onJosan}><Ic n="spark" />{tt("Frag Josan")}</button> : null}</div> : null, leise = platz ? <><div ref={setStandUnten} data-anker="heute.stand-unten" />{leiseKern}</> : leiseKern;
+    {onJosan ? <button type="button" data-anker="heute.josan" onClick={onJosan}><Ic n="spark" />{tt("Frag Wily")}</button> : null}</div> : null, leise = platz ? <><div ref={setStandUnten} data-anker="heute.stand-unten" />{leiseKern}</> : leiseKern;
   const josan = josanHinweis ? <div className="mx-josan" data-anker="heute.josan-denkt-mit"><Ic n="spark" />
-    <span><b>{tt("Josan denkt mit:")}</b> {josanHinweis.text} {josanHinweis.onZiel ? <button type="button" className="mx-lnk" onClick={josanHinweis.onZiel}>{tt("Im Profil ansehen")}</button> : null}</span></div> : null;
+    <span><b>{tt("Wily denkt mit:")}</b> {josanHinweis.text} {josanHinweis.onZiel ? <button type="button" className="mx-lnk" onClick={josanHinweis.onZiel}>{tt("Im Profil ansehen")}</button> : null}</span></div> : null;
   const neu = neuInTeam ? <NeuInTeamKarte {...neuInTeam} jetzt={zeit} /> : null;
 
   return (

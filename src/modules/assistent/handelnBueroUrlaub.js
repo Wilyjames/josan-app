@@ -27,7 +27,7 @@ async function entscheidenLesen(o) {
     schritt: oeffnen("urlaubverw", `Die Urlaubsanträge öffnen; ${/^(?:bitte\s+)?lehn/iu.test(o.satz) ? "ablehnen" : "genehmigen"} tust du dort`) };
 }
 async function stornoLesen(o) {
-  const p = person(o); if (p.halt) return p; if (!p.person) return { halt: "Josan braucht die Person. Zum Beispiel: Storniere den Urlaub von Max Muster" };
+  const p = person(o); if (p.halt) return p; if (!p.person) return { halt: "Wily braucht die Person. Zum Beispiel: Storniere den Urlaub von Max Muster" };
   const roh = await o.lesen.antraege(); if (!Array.isArray(roh)) return UNGELESEN;
   const { antragInKraft } = await import("../zeitbefund/adapter.js"), heute = berlinTag(o.jetzt), l = urlaubVon(roh, p.person).filter((a) => antragInKraft(a) && tage(a).bis >= heute);
   if (!l.length) return { halt: `Für ${p.person.name} ist ab heute kein genehmigter Urlaub eingetragen.` };
@@ -35,7 +35,7 @@ async function stornoLesen(o) {
 }
 const eintragenLesen = (beispiel, mitAnderen) => async (o) => {
   const p = person(o); if (p.halt) return p; const v = periodeLesen(o.satz, o.jetzt), zeilen = [...(p.person ? [["Person", p.person.name]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
-  if (!p.person || !v) return { halt: `Josan braucht die Person und den Zeitraum. Zum Beispiel: ${beispiel}`, zeilen };
+  if (!p.person || !v) return { halt: `Wily braucht die Person und den Zeitraum. Zum Beispiel: ${beispiel}`, zeilen };
   const roh = mitAnderen ? await o.lesen.antraege() : null; if (mitAnderen && !Array.isArray(roh)) return { ...UNGELESEN, zeilen };
   return { zeilen: [...zeilen, schichtZeile(schichten(o, p.person.name, v.von, v.bis)), ...(roh ? [await auchWeg(roh, p.person.name, v)] : [])], schritt: oeffnen("abwesenheiten", "Die Abwesenheiten öffnen; eintragen tust du dort") };
 };

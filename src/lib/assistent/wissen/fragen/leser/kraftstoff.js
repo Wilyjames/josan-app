@@ -120,7 +120,7 @@ export const KRAFTSTOFF = {
   "fuel-f7": {
     titel: "Tankbelege zu prüfen", quelle: "Kraftstoff (eingereichte Belege)", ansicht: "fuel", braucht: ["kraftstoff"],
     leser(x) {
-      if (/^lexoffice\b/.test(x.f.text)) return satz("Welche Belege schon bei Lexoffice sind, lese ich hier nicht. Der Stand steht im Modul Kraftstoff bei jedem Beleg.", [], { ziel: FUEL, grenze: "Josan schickt nichts an Lexoffice." });
+      if (/^lexoffice\b/.test(x.f.text)) return satz("Welche Belege schon bei Lexoffice sind, lese ich hier nicht. Der Stand steht im Modul Kraftstoff bei jedem Beleg.", [], { ziel: FUEL, grenze: "Wily schickt nichts an Lexoffice." });
       const { l, wo } = auswahl(x), f = l.filter((a) => a.beleg && a.beleg.status === "eingereicht").sort((a, b) => tag(a).localeCompare(tag(b)));
       return satz(f.length ? `${wo}${zahlWort(f.length, "Tankbeleg wartet", "Tankbelege warten")} auf die Prüfung.` : `${wo}Kein Tankbeleg wartet auf die Prüfung.`, f.map((a) => ({ text: [wer(x, a), wofuer(a)].filter(Boolean).join(": "), ziel: FUEL })), { ziel: FUEL });
     },

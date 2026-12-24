@@ -55,7 +55,7 @@ it("ces gestes montrent et ouvrent : aucun n'écrit, aucun ne part ; et pas de m
   expect((await karte("Lehn die Tankanfrage von Max Muster ab, zu teuer")).entwurf.zeilen).toContainEqual(["Dein Grund", "zu teuer"]); expect((await karte("Nimm die Rückgabe an")).entwurf.zeilen).toEqual([["Erika Beispiel", "2 × Warnleuchte, Hanau"]]);
 });
 it("ce qui manque se dit, avec ce qui est déjà su ; « dem Neuen » n'est pas deviné", async () => {
-  expect(halt(await karte("Gib Max Muster den Kleinwagen 8"))).toBe("Josan braucht den Zeitraum. Zum Beispiel: Weise Max Muster das Fahrzeug XX-UE 103 zu, von Montag bis Freitag");
+  expect(halt(await karte("Gib Max Muster den Kleinwagen 8"))).toBe("Wily braucht den Zeitraum. Zum Beispiel: Weise Max Muster das Fahrzeug XX-UE 103 zu, von Montag bis Freitag");
   expect(halt(await karte("Gib dem Neuen den Schlüssel"))).toContain("Sag bitte den Namen."); expect(halt(await karte("Gib dem Neuen eine Warnleuchte"))).toContain("Sag bitte den Namen."); expect(halt(await karte("Gib Erika Beispiel einen Helm"))).toBe("„Helm“ steht nicht im Material. Leg den Artikel dort zuerst an.");
   expect(halt(await karte("Lehn die Tankanfrage von Erika Beispiel ab"))).toBe("Von Erika Beispiel wartet keine Tankanfrage auf eine Entscheidung."); expect(halt(await karte("Der Kleinwagen 8 ist wieder da"))).toContain("schon verfügbar"); expect(halt(await karte("Gib Stefan den Bus 6"))).toContain("Mehrere Personen heißen so");
 });
@@ -74,6 +74,6 @@ it("les questions vont à la bonne réponse", () => {
 });
 it("et la réponse dit ce qui était demandé", () => {
   expect(alles(antwort("Welche Autos darf morgen keiner fahren?", "fuhrpark"))).toMatch(/2 Fahrzeuge dürfen nicht fahren.*Bus 5.*Werkstatt.*Sprinter.*TÜV abgelaufen/); expect(alles(antwort("Wer hat kein Auto?", "fuhrpark"))).toMatch(/3 Personen haben kein Fahrzeug/);
-  expect(alles(antwort("Ist die Anfrage von Max Muster ok?", "kraftstoff"))).not.toContain("€"); expect(alles(antwort("Ist die Anfrage von Erika Beispiel ok?", "kraftstoff"))).toContain("Von Erika Beispiel wartet keine Tankanfrage"); expect(alles(antwort("Was ist heute noch zu tun beim Tanken?", "kraftstoff"))).toContain("1 Tankanfrage entscheiden"); expect(alles(antwort("Welche Belege sind noch nicht in Lexoffice?", "kraftstoff"))).toContain("Josan schickt nichts an Lexoffice");
+  expect(alles(antwort("Ist die Anfrage von Max Muster ok?", "kraftstoff"))).not.toContain("€"); expect(alles(antwort("Ist die Anfrage von Erika Beispiel ok?", "kraftstoff"))).toContain("Von Erika Beispiel wartet keine Tankanfrage"); expect(alles(antwort("Was ist heute noch zu tun beim Tanken?", "kraftstoff"))).toContain("1 Tankanfrage entscheiden"); expect(alles(antwort("Welche Belege sind noch nicht in Lexoffice?", "kraftstoff"))).toContain("Wily schickt nichts an Lexoffice");
   expect(alles(antwort("Wer hat noch was, obwohl er nicht mehr da ist?", "material"))).toMatch(/1 Person ist nicht mehr aktiv.*Ada Fort/); expect(alles(antwort("Wer hat die meisten Sachen?", "material"))).toContain("Am meisten hat Erika Beispiel: 4 Stück"); expect(alles(antwort("Welche Rückgaben muss ich noch prüfen?", "material"))).toMatch(/1 Rückgabe wartet.*Erika Beispiel: 2 Stück Warnleuchte/);
 });

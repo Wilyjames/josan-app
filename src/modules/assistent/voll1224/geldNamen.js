@@ -35,7 +35,7 @@ async function namenLesen(o) {
   const zitat = (/["„“”»«]([^"„“”»«]+)["„“”»«]/u.exec(o.satz) || [])[1]; const genannt = zitat ? txt(zitat) : [...je.values()].map((l) => l[0].alt).filter((n) => klein(o.satz).includes(klein(n))).sort((a, b) => b.length - a.length)[0] || null;
   if (genannt && !je.has(namensSchluessel(genannt))) return { halt: `„${genannt}“ steht ab heute nicht als unbekannter Name im Plan.`, zeilen: [["Unbekannte Namen", kurz([...je.values()].map((l) => l[0].alt))]] };
   const rest = genannt ? klein(o.satz).split(klein(genannt)).join(" ") : ""; const ziel = genannt ? leute.filter((m) => m && txt(m.name) && ` ${worte(rest).join(" ")} `.includes(` ${worte(m.name).join(" ")} `)) : []; if (ziel.length > 1) return { halt: "Bitte nur eine Person nennen. Tragen zwei denselben Namen, ordne es bitte im Plan selbst zu." };
-  if (genannt && !ziel.length && /["„“”»«]\s+(?:ist\s+|(?:zu\s+)?)\p{Lu}/u.test(o.satz)) return { halt: "Diese Person kennt Josan nicht. Schreib den Namen bitte so wie bei den Personen." };
+  if (genannt && !ziel.length && /["„“”»«]\s+(?:ist\s+|(?:zu\s+)?)\p{Lu}/u.test(o.satz)) return { halt: "Diese Person kennt Wily nicht. Schreib den Namen bitte so wie bei den Personen." };
   const zuordnen = []; const offen = []; const zeilen = []; const { schonEingeplantAmTag } = await import("../../antraege/logic.js");
   for (const [k, l] of je) {
     if (genannt && k !== namensSchluessel(genannt)) continue; const treffer = ziel.length ? ziel : aehnliche(l[0].alt, leute);
@@ -43,7 +43,7 @@ async function namenLesen(o) {
     const m = treffer[0]; const doppelt = l.filter((z) => schonEingeplantAmTag(wochen.find((w) => w.tag === z.tag), { block: z.b, tag: z.d, pi: z.p }, txt(m.name))); const gut = l.filter((z) => !doppelt.includes(z)); if (doppelt.length) offen.push(`${l[0].alt}: ${txt(m.name)} ist am ${kurz([...new Set(doppelt.map((z) => tagWort(z.datum)))])} schon eingeplant, das bleibt offen`);
     if (gut.length) { zeilen.push([l[0].alt, `${txt(m.name)}, ${gut.length === 1 ? "1 Schicht" : `${gut.length} Schichten`} (${kurz([...new Set(gut.map((z) => tagWort(z.datum)))], 4)})`]); zuordnen.push(...gut.map(({ tag, b, p, d, alt, datum }) => ({ tag, b, p, d, alt, datum, neu: txt(m.name), maId: txt(m.id) }))); }
   }
-  const bsp = "Zum Beispiel: Ordne den Namen „Mustr Max“ Max Muster zu"; if (!zuordnen.length) return { halt: `Josan rät nicht. Sag bitte, wer gemeint ist. ${bsp}`, zeilen: [["Unbekannte Namen", kurz([...je.values()].map((l) => l[0].alt))]], offen };
+  const bsp = "Zum Beispiel: Ordne den Namen „Mustr Max“ Max Muster zu"; if (!zuordnen.length) return { halt: `Wily rät nicht. Sag bitte, wer gemeint ist. ${bsp}`, zeilen: [["Unbekannte Namen", kurz([...je.values()].map((l) => l[0].alt))]], offen };
   return { zeilen, offen: [...(offen.length ? [`Bleibt offen: ${offen.join(" · ")}`] : []), "Bitte prüf jeden Namen. Nur Schichten ab heute ändern sich, frühere bleiben.", "Es geht keine Nachricht hinaus. Den Plan sendest du danach selbst."], schritt: { porte: NAMEN_TUER.ZUORDNEN, args: { zellen: zuordnen, ...wer(o) }, text: `${zeilen.length === 1 ? "Diesen Namen" : `Diese ${zeilen.length} Namen`} im Plan der richtigen Person geben` } };
 }
 export const NAMEN_GESTEN = Object.freeze([{ id: "import-namen", titel: "Unbekannte Namen zuordnen", auftrag: "plan-schreiben", ansichten: ["stamm", "plan"], recht: ["plan"], re: RE, lesen: namenLesen }]);

@@ -17,7 +17,7 @@ export const homonym = (l) => `Mehrere Personen heißen so: ${l.join(", ")}. Bit
 export const ICH = /^(?:bitte\s+)?(?:erinner\S*|sag\S*|frag\S*)\s+(?:mich|mir)\b/iu;
 export const NICHT_GELESEN = "Das ist gerade nicht gelesen. Es wird nichts gesendet.";
 export const nein = (code, text) => ({ ok: false, refus: { code, text } });
-export const RUECKNAHME = "Über Josan zurückgenommen";
+export const RUECKNAHME = "Über Wily zurückgenommen";
 /** L'écran le permet aussi : le même droit d'écriture que ses boutons (la porte et le serveur jugent encore après). */
 export const darf = (bereiche, kontext) => (bereiche || []).some((b) => { try { return darfSchreiben(b, kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } });
 
@@ -69,7 +69,7 @@ export function unbekannt(satz, welt) {
   for (const m of satz.matchAll(/(?:^|\s)(?:von|bei|für)\s+(?:(?:der|dem|den|die)\s+)?(?:(?:Baustelle|Herrn?|Frau)\s+)?(\p{Lu}[\p{L}'’]+)/gu)) { const w = klein(m[1]); if (!KEIN_NAME.test(w) && !leute.includes(w) && !orte.some((x) => x.includes(w))) return m[1]; }
   return null;
 }
-export const unbekanntText = (w) => `Josan findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
+export const unbekanntText = (w) => `Wily findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
 export const wochenWort = (l) => [...new Set(l.map((w) => `KW ${kwVon(w)}`))].join(", ");
 /** `leer` : ce que vaut un magasin LU qui n'a encore rien (jamais une panne). */
 export async function stand(schluessel, leer = null) {

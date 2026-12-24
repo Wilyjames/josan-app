@@ -370,7 +370,7 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
     it("SAIN — clé refusée par la RLS : la fusion ne recopie rien, et rien ne casse", async () => {
       // La RLS rend ZÉRO LIGNE sur `state:lohnsaetze` : côté client, `sGet`
       // rend donc son repli — `null`. On le joue en ne posant QUE le blob.
-      await sSet(STAMMDATEN_KEY, { mitarbeiter: [{ id: "m1", name: "Sakra Josan" }], psa: { std: 3 } });
+      await sSet(STAMMDATEN_KEY, { mitarbeiter: [{ id: "m1", name: "Sakra Wily" }], psa: { std: 3 } });
       const vu = await stammdatenLesen();
       for (const f of LOHN_FELDER) expect(vu[f], f + " ne doit pas atteindre ce navigateur").toBeUndefined();
       // Et l'app reste utilisable : le reste des Stammdaten arrive entier.
@@ -446,7 +446,7 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
       const mitGardeAmClient = (sd, ls, drole) =>
         darfLohnsaetze(drole) ? verschmelzen(sd, ls) : ohneLohnTeil(verschmelzen(sd, ls));
       // La maison a un taux réglé, du bon côté de la serrure.
-      await sSet(STAMMDATEN_KEY, { mitarbeiter: [{ id: "m1", name: "Sakra Josan" }] });
+      await sSet(STAMMDATEN_KEY, { mitarbeiter: [{ id: "m1", name: "Sakra Wily" }] });
       await sSet(LOHNSAETZE_KEY, { loehne: { m1: { std: 18.5 } } });
       // AU MONTAGE, `session` vaut `null` (App.jsx l.375) et l'effet de
       // chargement est fermé sur `[]` (l.682) : le garde ne connaît AUCUN

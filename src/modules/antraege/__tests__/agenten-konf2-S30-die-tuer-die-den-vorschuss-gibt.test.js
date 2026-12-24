@@ -221,7 +221,7 @@ describe("S30 ⑫ — ce qui ne bouge pour personne", () => {
   it("un NOM PROPRE n'est pas un droit : la porte ne juge que ce que la maison reconnaît comme rôle", async () => {
     // Le contrat des ~150 appels de bancs qui signent d'une PERSONNE. Une
     // garde inconditionnelle les refuserait tous et ne dirait rien de vrai.
-    for (const wer of ["Vera Klein", "Frau Josan", "Verwaltung", "Lohn", "Mitarbeiter"]) {
+    for (const wer of ["Vera Klein", "Frau Wily", "Verwaltung", "Lohn", "Mitarbeiter"]) {
       expect(Object.prototype.hasOwnProperty.call(DROLE_LABEL, wer),
         `« ${wer} » est devenu une clé de rôle — la garde le jugerait`).toBe(false);
       const a = await vorschuss();

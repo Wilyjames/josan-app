@@ -41,10 +41,10 @@ async function satzLesen(o) {
   if (!p.person) {
     const { stundensatzAm } = await import("../../lohn/stundensatz.js"); const da = maVon(o.welt).filter((m) => m && txt(m.name) && !m.deletedAt); const ohne = da.filter((m) => stundensatzAm(q.sd, m.id, "std", heute, q.k).satz == null); const fix = ohne.filter((m) => (q.buero[m.id] || {}).modus === "fix"); const l = ohne.filter((m) => !fix.includes(m)).map((m) => txt(m.name));
     const zeilen = [["Ohne Stundensatz", l.length ? kurz(l, 12) : "niemand"], ...(fix.length ? [["Mit festem Gehalt", kurz(fix.map((m) => txt(m.name)))]] : [])];
-    return { halt: l.length ? `Josan erfindet keinen Betrag. Nenn bitte Person, Betrag und Beginn. ${BSP.replace("Max Muster", l[0])}` : "Alle haben einen Stundensatz. Es fehlt keiner.", zeilen };
+    return { halt: l.length ? `Wily erfindet keinen Betrag. Nenn bitte Person, Betrag und Beginn. ${BSP.replace("Max Muster", l[0])}` : "Alle haben einen Stundensatz. Es fehlt keiner.", zeilen };
   }
   const zeilen = [["Person", p.person.name], ["Neuer Stundensatz", wert ? euro(wert) : "fehlt"], ["Gilt ab", ab ? tagWort(ab) : "fehlt"]];
-  if (Number.isNaN(wert)) return { halt: `Bitte nur einen Betrag nennen. ${BSP}`, zeilen }; if (!wert || !ab) return { halt: `Josan braucht ${[!wert && "den Betrag", !ab && "den Beginn"].filter(Boolean).join(" und ")}. ${BSP}`, zeilen };
+  if (Number.isNaN(wert)) return { halt: `Bitte nur einen Betrag nennen. ${BSP}`, zeilen }; if (!wert || !ab) return { halt: `Wily braucht ${[!wert && "den Betrag", !ab && "den Beginn"].filter(Boolean).join(" und ")}. ${BSP}`, zeilen };
   if (wert > 100) return { halt: "Das ist ein ungewöhnlich hoher Stundensatz. Trag ihn bitte selbst bei den Stundenlöhnen ein.", zeilen };
   const g = await lage(q, p.person.maId, ab); zeilen.splice(1, 0, ["Bisher an diesem Tag", g.s.satz == null ? "kein Stundensatz" : euro(g.s.satz)]);
   if (g.s.satz === wert) return { halt: "Dieser Stundensatz gilt an diesem Tag schon.", zeilen };

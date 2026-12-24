@@ -87,7 +87,7 @@ async function vorschussGenehmigt(betrag = 300) {
   const a = await repo.antragStellen({ typ: "vorschuss", name: MA.name,
     mitarbeiterId: MA.id, betrag, grund: "P-KETTE S19 Sol", datum: "2026-10-05" });
   return repo.antragBearbeiten({ id: a.id, status: "genehmigt",
-    bearbeitetVon: "Frau Josan", akteur: "Frau Josan", rolle: "chefin",
+    bearbeitetVon: "Frau Wily", akteur: "Frau Wily", rolle: "chefin",
     darfEntscheiden: true, notiz: "S19" });
 }
 

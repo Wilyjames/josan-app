@@ -194,7 +194,7 @@ describe("UNITÉ · ② Wortlaut 254 — la marque du Baustellenkasten, et « le
     expect(Z.kastenEigentumNormalisieren(null)).toBeNull();
     expect(Z.kastenEigentumNormalisieren({ massnahme: "unbekannt" }), "un inconnu muet n'est pas une marque").toBeNull();
     expect(Z.kastenEigentumNormalisieren({ massnahme: "JOSAN" })).toEqual({ massnahme: "josan" });
-    expect(Z.kastenEigentumNormalisieren({ massnahme: "irgendwas" }), "hors catalogue : inconnu, jamais Josan").toBeNull();
+    expect(Z.kastenEigentumNormalisieren({ massnahme: "irgendwas" }), "hors catalogue : inconnu, jamais Wily").toBeNull();
     expect(Z.kastenEigentumNormalisieren({ massnahme: "fremd", firma: "  " + FREMDFIRMA + " " }))
       .toEqual({ massnahme: "fremd", firma: FREMDFIRMA });
     expect(() => Z.kastenEigentumSetzen(null, "personal", "josan")).toThrow("Unbekanntes Eigentums-Feld");
@@ -224,12 +224,12 @@ describe("UNITÉ · ② Wortlaut 254 — la marque du Baustellenkasten, et « le
     expect(L.tagEigentum({ massnahme: "fremd", firma: "X" }, null),
       "le Kasten se tait : le jour importé parle, et entraîne le reste").toEqual(F("schicht", "X"));
     expect(L.tagEigentum({ massnahme: "josan", firma: "X" }, null).firma,
-      "jamais une firme à côté de « Josan »").toBeUndefined();
+      "jamais une firme à côté de « Wily »").toBeUndefined();
     expect(L.tagEigentum(null, null), "rien ne dit rien : null, jamais un objet vide").toBeNull();
     expect(L.tagEigentum(null, { firma: FREMDFIRMA }), "une firme sans Maßnahme ne décide rien").toBeNull();
   });
 
-  it("le Kasten seul suffit : Josan remplit A, Fremdfirma remplit B avec la firme", () => {
+  it("le Kasten seul suffit : Wily remplit A, Fremdfirma remplit B avec la firme", () => {
     const a = entwurf([woche({ kasten: { massnahme: "josan" } })]);
     expect([a.sektion, a.auftrag]).toEqual(["A", L.AUFTRAG.JOSAN]);
     expect(a.zuErgaenzen.some((z) => z.feld === "auftrag"), "plus rien à trancher").toBe(false);
@@ -446,7 +446,7 @@ describe("CHAÎNE · les écrans rendus : la Checkliste et le panneau du Kasten"
     expect(html).toContain("Abschnitt A bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten festgelegt ist.");
   });
 
-  it("le panneau du Kasten : l'état dans sa pastille, trois choix, jamais « Josan » par habitude", async () => {
+  it("le panneau du Kasten : l'état dans sa pastille, trois choix, jamais « Wily » par habitude", async () => {
     const { default: BaustelleEigentum } = await import("../../modules/einsatzsteuerung/components/BaustelleEigentum.jsx");
     const leer = rendre(createElement(BaustelleEigentum, { eigentum: null, onChange: () => {} }));
     expect(leer).toContain('data-anker="baustelle-eigentum"');

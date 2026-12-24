@@ -85,7 +85,7 @@ const renduVorher = (drole) => renderToStaticMarkup(props(drole, LageVorher));
 const SATZ_RE = /<p class="sx-satz" role="status" data-anker="lage\.heute\.buero">[\s\S]*?<\/p>/;
 const ohneSatz = (h) => h.replace(SATZ_RE, "");
 const satzText = (h) => { const m = SATZ_RE.exec(h); return m ? m[0].replace(/<[^>]+>/g, "") : null; };
-const zahlenStimmen = (t, s, a) => t === `Josan: ${s} ${s === 1 ? "Schicht heute offen" : "Schichten heute offen"} · ${a} ${a === 1 ? "Antrag wartet" : "Anträge warten"}`;
+const zahlenStimmen = (t, s, a) => t === `Wily: ${s} ${s === 1 ? "Schicht heute offen" : "Schichten heute offen"} · ${a} ${a === 1 ? "Antrag wartet" : "Anträge warten"}`;
 // aucun montant (chiffre décimal, €, EUR, « Betrag », « Lohn »), aucun motif, aucun id technique, aucune ville/Baustelle
 const VERBOTEN = [/\d+[.,]\d{2}/, /€|EUR\b/i, /Betrag|Lohn|Stundensatz/i, /krank|Grippe|Familienfeier|urlaub|Abwesend|Grund/i, /\bp00\d\b|MA-00\d|a-(ein|gen|abg)-\d|v2-|v2·|engagement/i, /Baustelle|Nord|Süd|West|Ost|Mitte/];
 const sauber = (t) => VERBOTEN.every((r) => !r.test(t));
@@ -119,7 +119,7 @@ describe("① AUS : l'accueil est identique à l'octet à l'avant calculé, pour
   });
 });
 
-describe("② AN + echte AN : Josan dit d'abord les comptes réels du jour", () => {
+describe("② AN + echte AN : Wily dit d'abord les comptes réels du jour", () => {
   it("le monde de banc : 2 Schichten aujourd'hui avec un poste ouvert, 2 Anträge eingereicht", () => {
     expect(ERWARTET_SCHICHTEN).toBe(2); expect(ERWARTET_ANTRAEGE).toBe(2);
   });
@@ -132,7 +132,7 @@ describe("② AN + echte AN : Josan dit d'abord les comptes réels du jour", () 
     expect(wartendeAntraege(STAND(), L)).toBe(ERWARTET_ANTRAEGE);
     const a = rendu(p), v = renduVorher(p);
     const t = satzText(a);
-    expect(t).toBe(`Josan: ${ERWARTET_SCHICHTEN} Schichten heute offen · ${ERWARTET_ANTRAEGE} Anträge warten`);
+    expect(t).toBe(`Wily: ${ERWARTET_SCHICHTEN} Schichten heute offen · ${ERWARTET_ANTRAEGE} Anträge warten`);
     expect(zahlenStimmen(t, ERWARTET_SCHICHTEN, ERWARTET_ANTRAEGE)).toBe(true);
     expect(sauber(t)).toBe(true);
     expect(ohneSatz(a)).toBe(v);   // seule nouveauté : la phrase de Josan
@@ -144,19 +144,19 @@ describe("② AN + echte AN : Josan dit d'abord les comptes réels du jour", () 
     // (a0) 23.12.2026 : l'app vient de s'ouvrir, la première lecture court encore
     alsProfil("chefin"); _ladephaseSetzen(JETZT.getTime ? JETZT.getTime() : new Date(JETZT).getTime());
     let t = satzText(rendu("chefin"));
-    expect(t).toBe("Josan: Offene Schichten heute werden geladen … · Wartende Anträge werden geladen …");
+    expect(t).toBe("Wily: Offene Schichten heute werden geladen … · Wartende Anträge werden geladen …");
     // (a) rien relayé (appStand vide)
     _ladephaseSetzen(0);
     t = satzText(rendu("chefin"));
-    expect(t).toBe("Josan: Offene Schichten heute nicht gelesen · Wartende Anträge nicht gelesen");
+    expect(t).toBe("Wily: Offene Schichten heute nicht gelesen · Wartende Anträge nicht gelesen");
     // (b) relayé, droit plan mais pas Anträge
     appStandMelden(STAND(), { an: () => true }); alsProfil("master", { antr: false });
     t = satzText(rendu("master"));
-    expect(t).toBe(`Josan: ${ERWARTET_SCHICHTEN} Schichten heute offen · Wartende Anträge nicht gelesen`);
+    expect(t).toBe(`Wily: ${ERWARTET_SCHICHTEN} Schichten heute offen · Wartende Anträge nicht gelesen`);
     // (c) droit Anträge mais pas plan
     alsProfil("einsatzleiter", { plan: false });
     t = satzText(rendu("einsatzleiter"));
-    expect(t).toBe(`Josan: Offene Schichten heute nicht gelesen · ${ERWARTET_ANTRAEGE} Anträge warten`);
+    expect(t).toBe(`Wily: Offene Schichten heute nicht gelesen · ${ERWARTET_ANTRAEGE} Anträge warten`);
     // (d) aujourd'hui hors de la semaine lue (lundi suivant)
     vi.setSystemTime(new Date("2026-12-21T09:00:00.000Z")); alsProfil("chefin");
     t = satzText(rendu("chefin"));
@@ -164,7 +164,7 @@ describe("② AN + echte AN : Josan dit d'abord les comptes réels du jour", () 
     // (e) antraege non relayé (null)
     _appStandLeeren(); vi.setSystemTime(JETZT); appStandMelden({ ...STAND(), antraege: null }, { an: () => true });
     t = satzText(rendu("chefin"));
-    expect(t).toBe(`Josan: ${ERWARTET_SCHICHTEN} Schichten heute offen · Wartende Anträge nicht gelesen`);
+    expect(t).toBe(`Wily: ${ERWARTET_SCHICHTEN} Schichten heute offen · Wartende Anträge nicht gelesen`);
     for (const x of [t]) expect(x).not.toMatch(/\b0\b/);
   });
   it("pur : un plan d'équipe illisible ou le Wochenplan non lu → null ; aucune Schicht ouverte aujourd'hui → 0 (un vrai 0, lu)", () => {
@@ -202,14 +202,14 @@ describe("③ contre-épreuves (chacune doit être ROUGE)", () => {
   it("compte faux : la phrase rendue avec 3 au lieu de 2 Schichten est refusée par le contrôle", () => {
     const t = renderToStaticMarkup(createElement(HeuteBueroAnsicht, { schichten: ERWARTET_SCHICHTEN + 1, antraege: ERWARTET_ANTRAEGE })).replace(/<[^>]+>/g, "");
     expect(zahlenStimmen(t, ERWARTET_SCHICHTEN, ERWARTET_ANTRAEGE)).toBe(false);
-    expect(() => expect(t).toBe(`Josan: ${ERWARTET_SCHICHTEN} Schichten heute offen · ${ERWARTET_ANTRAEGE} Anträge warten`)).toThrow();
+    expect(() => expect(t).toBe(`Wily: ${ERWARTET_SCHICHTEN} Schichten heute offen · ${ERWARTET_ANTRAEGE} Anträge warten`)).toThrow();
   });
   it("montant glissé dans le texte : refusé", () => {
-    const t = "Josan: 2 Schichten heute offen · 2 Anträge warten · 1.234,56 €";
+    const t = "Wily: 2 Schichten heute offen · 2 Anträge warten · 1.234,56 €";
     expect(sauber(t)).toBe(false);
-    expect(sauber("Josan: 2 Schichten heute offen · 2 Anträge warten (Grippe)")).toBe(false);
-    expect(sauber("Josan: 2 Schichten heute offen in Baustelle Nord")).toBe(false);
-    expect(sauber("Josan: 2 Schichten heute offen · p001")).toBe(false);
+    expect(sauber("Wily: 2 Schichten heute offen · 2 Anträge warten (Grippe)")).toBe(false);
+    expect(sauber("Wily: 2 Schichten heute offen in Baustelle Nord")).toBe(false);
+    expect(sauber("Wily: 2 Schichten heute offen · p001")).toBe(false);
   });
   it("profil MA qui voit la phrase : une porte cassée (sans contrôle de profil) est détectée", () => {
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JETZT);

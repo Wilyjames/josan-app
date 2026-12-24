@@ -28,7 +28,7 @@ it("un moment : sonne une fois à l'heure, chez la personne seule ; retiré, il 
   expect(await takt()).toBe(0);
   const spaet = new Date(Date.now() + 2 * 86400000).toISOString();
   expect([await takt(spaet), await takt(spaet)]).toEqual([1, 0]);
-  expect((await glocken(db, "tom", "assistent_wache")).map((g) => [g.titel, g.text])).toEqual([["Josan erinnert dich", "TÜV"]]);
+  expect((await glocken(db, "tom", "assistent_wache")).map((g) => [g.titel, g.text])).toEqual([["Wily erinnert dich", "TÜV"]]);
   expect(await glocken(db, "eva", "assistent_wache")).toEqual([]);
   expect((await tom("josan_dauer_lage")).wachen).toEqual([]);
   expect(await code(tom("josan_wache_setzen", { p_id: "alt", p_art: "zeit", p_satz: "x", p_faellig_am: "2020-01-01T00:00:00Z" }))).toBe("22023");

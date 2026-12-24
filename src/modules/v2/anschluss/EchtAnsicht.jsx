@@ -145,7 +145,7 @@ function VergleichInhalt() {
           </div>
         ))}
       </div>
-      <p className="v2e-leise">{tt("Für Verstärkung kennt die App keinen Preis: „nicht gemessen“, nie geschätzt. Josan bucht und teilt nie selbst ein.")}</p>
+      <p className="v2e-leise">{tt("Für Verstärkung kennt die App keinen Preis: „nicht gemessen“, nie geschätzt. Wily bucht und teilt nie selbst ein.")}</p>
     </section>
   );
 }

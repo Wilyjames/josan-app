@@ -59,7 +59,7 @@ describe("R01 · le Belegdatum du Buchungsstapel, rejoue de bout en bout", () =>
       kategorie: "Miete", bezeichnung: "Container" }]);
     expect(saetze).toHaveLength(1);
     expect(datevDatum(saetze[0].datum)).toBe("10082026");
-    const csv = datevBuchungenCsv(saetze, { bezeichnung: "Josan" });
+    const csv = datevBuchungenCsv(saetze, { bezeichnung: "Wily" });
     expect(csv).toContain("10082026");
     // 08.10.2026 : la PREMIERE ligne (en-tete EXTF) porte l horodatage du
     // jour de l export. Le 08.10 il vaut « 08102026… » et ce banc rougissait

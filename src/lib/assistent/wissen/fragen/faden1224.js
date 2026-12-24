@@ -16,7 +16,7 @@ import { ganz } from "../../wortgrenze.js";   // ohne Rückblick-Schreibweise: �
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const L = (l) => (Array.isArray(l) ? l : []);
-const VORN = /^(?:(?:und|aber|ok|okay|ja|gut|also|dann|danke|josan|ach|ach so|bitte)(?=[\s,.!:–-])[\s,.!:–-]*)+/iu;
+const VORN = /^(?:(?:und|aber|ok|okay|ja|gut|also|dann|danke|josan|w[iy]l+(?:[iy]e?|ey)|ach|ach so|bitte)(?=[\s,.!:–-])[\s,.!:–-]*)+/iu;
 const TAGE = "montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonnabends?|sonntags?";
 const MONATE = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
 const EIN = `(?:(?:am|an|im|in|für|ab|vom|zum|seit|bis|zu|auf|der|den|dem|das|die|diese[nrsm]?|nächste[nrsm]?|kommende[nrsm]?|letzte[nrsm]?|vorige[nrsm]?|ganze[nr]?)\\s+)*(?:übermorgen|vorgestern|gestern|heute|morgen|${TAGE}|wochenende|woche|monat|quartal|jahr|kw\\s*\\d{1,2}|\\d{1,2}\\.\\s?\\d{1,2}\\.?(?:\\s?\\d{4}|\\s?\\d{2})?|(?:\\d{1,2}\\.\\s)?(?:${MONATE})(?:\\s\\d{4})?)(?:\\s+(?:früh|vormittag|mittag|nachmittag|abend|nacht))?`;
@@ -36,7 +36,7 @@ const GEGENSTAND = ganz(String.raw`(?:das|es|dies|bescheid|die antwort|diese ant
 const ALLE = /^(?:ihnen|denen|den beiden|beiden|allen|den leuten|den dreien|allen dreien)$/iu, EINER = /^(?:ihm|ihr|dem|der|dem kollegen|der kollegin|dem mitarbeiter|der mitarbeiterin)$/iu;
 const ANDERER_ORT = /^(?:(?:wie sieht es|was ist|wie ist es)\s+)?(?:mit\s+|bei\s+|auf\s+|in\s+|an\s+)*(?:der|die|den)\s+(?:andere[nr]?|zweite[nr]?|übrigen)(?:\s+(?:baustellen?|strecken?|orte?n?))?(?:\s+aus)?$/iu;
 const ANDERER_MENSCH = /^(?:(?:wie sieht es|was ist)\s+)?(?:mit\s+|bei\s+)?(?:der|dem|den)\s+andere[nr]?(?:\s+(?:person|kollegen?|mitarbeiter|mann))(?:\s+aus)?$/iu;
-const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:\s+(?:dir|josan|schön|sehr))*$/iu;
+const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:\s+(?:dir|josan|w[iy]l+(?:[iy]e?|ey)|schön|sehr))*$/iu;
 const FRAGT = /^(?:wer|wen|wem|was|wie|wo|wohin|woher|wann|welche[rsnm]?|gibt|hat|haben|ist|sind|kann|können|fehlt|fehlen|arbeitet|arbeiten|braucht|brauchen|kommt|kommen|fährt|schläft|warum|wieso)(?![\p{L}])/iu;
 const DORT = ganz(String.raw`(?:dort|an (?:dem|diesem) tag|am (?:selben|gleichen) tag|auf (?:der|dieser) baustelle|bei (?:der|dieser) baustelle)`, "iu");
 const FUERWORT = ganz(String.raw`(?:er|ihn|ihm|sie)`, "u"), SIE_KEINE = ganz(String.raw`sie`, "u");

@@ -45,7 +45,7 @@ it("pers-a2 : la fiche est créée après le Ja, une seule fois ; le retour l'en
 it("pers-a2 : variantes ; le nom manque, existe déjà, donnée fausse, autre profil, fiche changée entre-temps", async () => {
   for (const s of ["Nimm Bernd Neuling neu auf", "Leg Bernd Neuling als neuen Mitarbeiter an", "Leg eine neue Person an: Bernd Neuling, Telefon 0170 1234567", "Bitte bereite die Aufnahme von Frau Berta Neuling vor"]) { const b = await ist(s, "aufnahme"); expect(b.blockiert, `${s}: ${grund(b)}`).toBe(false); expect(b.entwurf.zeilen[0][1]).toMatch(/^Ber(nd|ta) Neuling$/u); }
   const leer = await ist("Bereite die Aufnahme einer neuen Person vor.", "aufnahme"); expect(leer.blockiert).toBe(true); expect(grund(leer)).toContain("Zum Beispiel");
-  expect(grund(await karte("Nimm Max Muster neu auf"))).toContain("steht schon"); expect(grund(await karte("Bereite die Aufnahme von Bernd Neuling vor: Geburtstag 31.02.1990"))).toContain("kein gültiger Tag"); expect(grund(await karte("Bereite die Aufnahme von Bernd Neuling vor: Schuhe 44"))).toContain("versteht Josan nicht");
+  expect(grund(await karte("Nimm Max Muster neu auf"))).toContain("steht schon"); expect(grund(await karte("Bereite die Aufnahme von Bernd Neuling vor: Geburtstag 31.02.1990"))).toContain("kein gültiger Tag"); expect(grund(await karte("Bereite die Aufnahme von Bernd Neuling vor: Schuhe 44"))).toContain("versteht Wily nicht");
   expect(grund(await karte("Nimm Bernd Neuling neu auf", { kontext: als("fuhrpark") }))).toContain("nicht zu deinem Bereich");
   const b = await karte("Nimm Bernd Neuling neu auf"); const lauf = await ja(b); leute().find((m) => m.name === "Bernd Neuling").tel = "0170 999999"; expect((await zurueck(lauf)).ok).toBe(false); expect(leute()).toHaveLength(5);
   const c = await karte("Nimm Karl Zufall neu auf"); MEM["app:stammdaten"].mitarbeiter.push({ id: "x9", name: "Karl Zufall" }); expect((await ja(c)).ok).toBe(false); expect(leute().filter((m) => m.name === "Karl Zufall")).toHaveLength(1);
@@ -144,7 +144,7 @@ it("lohn-a6 : points ouverts nommés, mois en cours, pas lu, autre profil, quest
   expect(grund(await karte("Mach den Monatsabschluss", mitD({ planFehlt: "KW 47" })))).toContain("KW 47"); expect(grund(await karte("Mach den Monatsabschluss", mitD({ monat: "2099-01" })))).toContain("läuft noch"); expect(grund(await karte("Mach den Monatsabschluss", mitD({ jePerson: false, pruefung: { bereit: true, offenGesamt: 0, punkte: [] } })))).toContain("Beträge je Person");
   expect(grund(await karte("Mach den Monatsabschluss", { kontext: als("fuhrpark") }))).toContain("nicht zu deinem Bereich"); ruhig(["Ist der Monat November abgeschlossen?", "Wer schließt den Monat ab?"]);
 });
-it("lohn-a6 : chaque phrase proposée est comprise par Josan", async () => {
+it("lohn-a6 : chaque phrase proposée est comprise par Wily", async () => {
   const { HILFE } = await import("../../modules/assistent/voll1224/geldMonat.js"); for (const s of Object.values(HILFE)) expect((bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }) || {}).buero, s).toBeTruthy();
 });
 
@@ -179,7 +179,7 @@ it("sys-a4 : la fiche qui correspond est proposée, puis posée au plan après l
 });
 it("sys-a4 : variantes, double présence, personne inconnue, lecture tombée, autre profil, question", async () => {
   planHin(FREMD()); for (const s of ["„Zora Fremd“ ist Stefan Probe", "Korrigiere die unbekannten Namen im Plan", "Bitte ordne den Namen „Muster, Max“ Max Muster zu"]) { const b = await ist(s, "import-namen"); expect(b.blockiert, `${s}: ${grund(b)}`).toBe(false); }
-  expect(grund(await karte("„Zora Fremd“ ist Bernd Falsch"))).toContain("kennt Josan nicht"); expect(grund(await karte("Bereinige die unbekannten Namen", { lesen: { wochen: async () => null } }))).toContain("nicht ganz gelesen"); expect(grund(await karte("Bereinige die unbekannten Namen", { kontext: als("fuhrpark") }))).toContain("nicht zu deinem Bereich");
+  expect(grund(await karte("„Zora Fremd“ ist Bernd Falsch"))).toContain("kennt Wily nicht"); expect(grund(await karte("Bereinige die unbekannten Namen", { lesen: { wochen: async () => null } }))).toContain("nicht ganz gelesen"); expect(grund(await karte("Bereinige die unbekannten Namen", { kontext: als("fuhrpark") }))).toContain("nicht zu deinem Bereich");
   const w = FREMD(); w.blocks[0].pers.push({ perDay: sieben((d) => (d === 1 ? { gemeldet: "Max Muster", maId: "m1", funktion: "150 SA" } : {})) }); planHin(w); const b = await karte("Bereinige die unbekannten Namen"); expect(wort(b)).toContain("schon eingeplant"); expect(b.entwurf.zeilen[0][1]).toContain("1 Schicht"); ruhig(["Welche Namen sind unbekannt?"]);
 });
 

@@ -100,7 +100,7 @@ describe("① les 18 Aufträge sont les actions du catalogue", () => {
 describe("② l'échelle d'autonomie de la ligne", () => {
   const befehl = (id, stufe, schritte) => ({ titel: id, auftrag: { id, titel: id, stufe, schritte, vorschau: schritte.map((s) => s.text) }, fehlt: [] });
   const erinnern = () => befehl("erinnern", "ausfuehren", [{ porte: "sende", args: { an: "Max Muster" }, text: "Die Erinnerung senden" }]);
-  it("niveau non lu : le départ (aktion → 2) — « Erinnern » (3) est seulement préparé, et Josan dit pourquoi", () => {
+  it("niveau non lu : le départ (aktion → 2) — « Erinnern » (3) est seulement préparé, et Wily dit pourquoi", () => {
     const b = autonomieAnwenden(erinnern(), { welt: welt() });
     expect(b.auftrag.id).toBe("erinnern:vorbereitet");
     expect(b.auftrag.schritte.map((s) => s.porte)).toEqual(["gehZu"]);
@@ -242,7 +242,7 @@ describe("⑤ Vorausblick : ce qui manquait", () => {
   });
 });
 
-describe("⑥ clé éteinte = Josan voll d'aujourd'hui, au caractère près", () => {
+describe("⑥ clé éteinte = Wily voll d'aujourd'hui, au caractère près", () => {
   it("chaque crochet rend son entrée", () => {
     setzen({ ...AN });
     const e = { erkannt: true, frage: "wissen:kf_ln", antwort: { art: "wissen", domain: "kf_ln", gemessen: true, zeilen: [{ text: "x" }] } };

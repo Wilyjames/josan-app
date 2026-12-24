@@ -69,7 +69,7 @@ describe("M13 · F3 josan.vorwarnen — la Lage parle quand une source est là",
     }
     await ctx.close();
     expect(r.arbzg, "ArbZG reste muette (planung:arbzg_streng = aus)").toBe(0);
-    expect(r.rueckstand, "au moins une ligne Josan warnt vor (Rückstand) — " + r.text).toBeGreaterThanOrEqual(1);
+    expect(r.rueckstand, "au moins une ligne Wily warnt vor (Rückstand) — " + r.text).toBeGreaterThanOrEqual(1);
   }, 600000);
   it("aucune requête hors de 127.0.0.1", () => { expect(fremd).toEqual([]); });
 });

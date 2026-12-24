@@ -132,7 +132,7 @@ export function ketteEinsatz(v, einsaetze = null, { jetzt = null } = {}) {
 // ============================================================
 //  SOUS-LOT 3 · LE VOLET DE DÉCISION — ce que le Chef peut décider ; RIEN n'est exécuté
 // ============================================================
-export const NICHTS_AUSGEFUEHRT = "Josan führt nichts aus. Jede Entscheidung bleibt bei dir.";
+export const NICHTS_AUSGEFUEHRT = "Wily führt nichts aus. Jede Entscheidung bleibt bei dir.";
 
 /**
  * → [{ key, text, folge, geste }] ; `geste` = "schichten" (vue « Schichten prüfen »), "varianten" (Dossier 17.2) ou null.
@@ -148,7 +148,7 @@ export function entscheidOptionen(v, kette, { dossierAn = false, schichtenAn = f
   if (bruchNr === 3) o.push({ key: "nachfassen", text: "Bestätigung nachfassen",
     folge: schichtenAn ? "Schichten prüfen öffnet die offenen Antworten" : "Schichten prüfen ist in dieser Ansicht nicht verfügbar.", geste: schichtenAn ? "schichten" : null });
   if (offenQ.length) o.push({ key: "quelle", text: sauber(`Quelle prüfen lassen: ${offenQ.join(", ")}`), folge: `Zuständig: ${NG}`, geste: null });
-  if (k.key === "blockiert") o.push({ key: "kunde", text: "Mit dem Auftraggeber verschieben oder absagen", folge: "Nur nach deiner Entscheidung · Josan schreibt nichts", geste: null });
+  if (k.key === "blockiert") o.push({ key: "kunde", text: "Mit dem Auftraggeber verschieben oder absagen", folge: "Nur nach deiner Entscheidung · Wily schreibt nichts", geste: null });
   if (k.key === "bereit" && !o.length) o.push({ key: "beobachten", text: "Nichts zu entscheiden · im Blick behalten", folge: "", geste: null });
   if (!o.length) o.push({ key: "warten", text: "Noch nichts zu entscheiden", folge: `Grund: ${k.grund}`, geste: null });
   return o;

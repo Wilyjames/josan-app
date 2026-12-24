@@ -9,7 +9,7 @@ import { BettZiel } from "./bettZiel.js";
 export function UnterkunftAntwort({ befehl, week, stammdaten }) {
   const [q, setQ] = useState({ stand: "laeuft", daten: null }), zumBett = useContext(BettZiel);
   useEffect(() => { let da = true; queryClient.fetchQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), staleTime: 0 }).then((d) => da && setQ({ stand: "da", daten: d }), () => da && setQ({ stand: "fehler", daten: null })); return () => { da = false; }; }, [befehl]);
-  if (q.stand === "laeuft") return <p className="ps-satz" role="status">{tt("Josan liest die Unterkünfte neu …")}</p>;
+  if (q.stand === "laeuft") return <p className="ps-satz" role="status">{tt("Wily liest die Unterkünfte neu …")}</p>;
   const r = q.stand === "da" ? unterkunftPruefung({ week, baustelle: befehl.baustelle, unterkuenfte: q.daten, stammdaten, t: tt }) : null;
   if (!r) return <p className="ps-satz ps-offen">{tt("Die Unterkünfte ließen sich nicht lesen. Bitte gleich noch einmal.")}</p>;
   const zeile = (x) => `${x.name} (${x.tage})`;

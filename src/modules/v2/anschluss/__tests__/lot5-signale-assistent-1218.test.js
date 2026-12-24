@@ -91,7 +91,7 @@ describe("② 12.3 — la porte existante de SIGNALE (meinZwillingSignale)", () 
   });
 });
 
-describe("③ 15.3 — Josan lit le modèle V2", () => {
+describe("③ 15.3 — Wily lit le modèle V2", () => {
   const welt = (s, jetzt = new Date(DI_MITTAG * 60000)) => ({ data: { weeks: s.weeks, stammdaten: s.sd }, verfuegbarkeit: s.verf, antraege: s.antraege, qualis: s.qualis, jetzt });
   it("le domaine respecte le contrat des domaines", () => {
     expect(Object.keys(V2_DOMAENE).sort()).toEqual(["ansicht", "beispiel", "id", "leser", "objekte", "quelle", "titel"]);
@@ -131,7 +131,7 @@ describe("③ 15.3 — Josan lit le modèle V2", () => {
     expect(a).toMatchObject({ gemessen: false, zeilen: [] });
     expect(a.rahmen.fehlendeDaten).toContain("Wochenplan nicht gelesen");
   });
-  it("par la porte de Josan : clé AN : la chefin reçoit la réponse V2 ; clé AUS : jamais", () => {
+  it("par la porte de Wily : clé AN : la chefin reçoit la réponse V2 ; clé AUS : jamais", () => {
     karte({ [V2_ASSISTENT]: "an" });
     const r = wissenStellen("Welche Verdikte sind diese Woche nicht möglich?", { drole: "chefin" }, welt(MITTWOCH_NEIN()));
     expect(r.antwort).toMatchObject({ domain: "v2_verdikte", gemessen: true });

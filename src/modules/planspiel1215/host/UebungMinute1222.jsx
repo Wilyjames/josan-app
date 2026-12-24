@@ -17,7 +17,7 @@ export function UebungMinute({ woche, personen, ausfall, heute = "", merk = {}, 
   if (!u) return (
     <div data-planspiel-uebung="">
       <h4 className="pl-h4">Übung</h4>
-      <p className="pl-satz klein">Josan friert die Woche dieser Minute ein und stellt dir einen echten Fall. Am Plan ändert sich nichts.</p>
+      <p className="pl-satz klein">Wily friert die Woche dieser Minute ein und stellt dir einen echten Fall. Am Plan ändert sich nichts.</p>
       <button type="button" className="pl-kn" data-uebung="start" onClick={starten}>Übung starten</button>
     </div>
   );
@@ -32,12 +32,12 @@ export function UebungMinute({ woche, personen, ausfall, heute = "", merk = {}, 
           {a.zeilen.map((z, i) => { const x = r && r.zeilen[i]; return (
             <div key={i} className="pl-z pl-wenn-z" role="group" aria-label={`${z.wo} · ${z.wann}`} data-zustand={x ? (x.ok ? "bereit" : "nicht_moeglich") : undefined}>
               <span>{`${z.wo} · ${z.wann}`}</span>
-              {x ? <p className="pl-wenn-w" data-uebung-loesung={x.ok ? "ok" : "falsch"}>{`${x.ok ? "Richtig" : "Anders gerechnet"} · deine Antwort: ${x.deine} · Josan: ${x.gerechnet} · ${x.warum}`}</p>
+              {x ? <p className="pl-wenn-w" data-uebung-loesung={x.ok ? "ok" : "falsch"}>{`${x.ok ? "Richtig" : "Anders gerechnet"} · deine Antwort: ${x.deine} · Wily: ${x.gerechnet} · ${x.warum}`}</p>
                 : <div className="pl-liste">{ANTWORTEN.map(([id, t]) => <button key={id} type="button" className="pl-z" aria-pressed={u.antworten[i] === id} data-uebung-antwort={id} onClick={() => setU({ ...u, antworten: { ...u.antworten, [i]: id } })}><span>{t}</span></button>)}</div>}
             </div>); })}
         </div>
         {r ? <p className="pl-satz" role="status" data-uebung-stand="">{`${r.richtig} von ${r.von} richtig. Gerechnet wie „Jemand fällt aus“, auf deiner Kopie.`}</p>
-          : <button type="button" className="pl-kn haupt" data-uebung="loesen" disabled={!alle} title={alle ? undefined : "Erst jede Zeile beantworten."} onClick={() => setU({ ...u, geloest: true })}>Mit Josan vergleichen</button>}
+          : <button type="button" className="pl-kn haupt" data-uebung="loesen" disabled={!alle} title={alle ? undefined : "Erst jede Zeile beantworten."} onClick={() => setU({ ...u, geloest: true })}>Mit Wily vergleichen</button>}
         {r && a.nichtGelesen.length ? <p className="pl-hinweis">{`Nicht gelesen: ${a.nichtGelesen.join(", ")}`}</p> : null}
         {r && u.nr + 1 < u.aufgaben.length ? <button type="button" className="pl-kn" data-uebung="weiter" onClick={() => setU({ ...u, nr: u.nr + 1, antworten: {}, geloest: false })}>Nächster Fall</button> : null}
       </>}

@@ -12,7 +12,7 @@ const setze = (k) => { karte = k; sk.schalterLeserSetzen(() => karte); };
 beforeEach(() => setze({}));
 
 describe("JOSAN · Katalog-Ziel 1214", () => {
-  it("① jeder genannte Bereich existiert in Josan", () => {
+  it("① jeder genannte Bereich existiert in Wily", () => {
     const ids = new Set([...ALLE_DOMAENEN, ...KETTE_DOMAENEN].map((d) => d.id));
     const fehlt = Object.entries(KATALOG_ZIEL).filter(([, d]) => !ids.has(d));
     expect(fehlt).toEqual([]);
