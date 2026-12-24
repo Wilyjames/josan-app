@@ -190,8 +190,9 @@ export function vorwarnungNachMeldung(melden) {
   vorwarnung = melden;
   if (!vorwarnUhr) vorwarnUhr = setTimeout(() => { vorwarnUhr = null; if (vorwarnung) vorwarnung(); }, VORWARNUNG_WARTE_MS);   // reste rangé : une publication plus tardive les relance
 }
-/** Le menu garde ses nombres en mémoire (App.jsx, fileZaehler) : sans cette dépendance, il montrait l'ancienne file jusqu'au prochain changement d'autre chose. AUS : 0, donc comme hier. */
-export const zustandVersionMenue = () => (vorwarnungEineZeileAn() ? VERSION : 0);
+/** Le menu garde ses nombres en mémoire (App.jsx, fileZaehler) : sans cette dépendance, il montrait l'ancienne file jusqu'au prochain changement d'autre chose.
+ *  Aussi avec zwilling:nach_planspiel_1223 : la pastille « Koordination » restait vide toute la première session. Les deux AUS : 0, donc comme hier. */
+export const zustandVersionMenue = () => (vorwarnungEineZeileAn() || sofortAn() ? VERSION : 0);
 function vorwarnungLos() { gemeldet = true; if (vorwarnUhr) { clearTimeout(vorwarnUhr); vorwarnUhr = null; } const f = vorwarnung; vorwarnung = null; if (f) f(); }
 /** Une publication tombée est refaite après MELDEN_MS, même si rien n'a été recalculé entre-temps. */
 function nochEinmal(m) {

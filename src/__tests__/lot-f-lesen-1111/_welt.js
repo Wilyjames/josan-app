@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, spielenOhne, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 export const MA = "00000000-0000-4000-8000-0000000f1101";
 export const BUERO = "00000000-0000-4000-8000-0000000f1102";
@@ -43,7 +43,7 @@ export function daten() {
 export async function welt({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (!ohne.includes(f)) await spielen(db, f);
+  for (const f of migrationsListe()) if (!ohne.includes(f)) await (ohne.length ? spielenOhne : spielen)(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;

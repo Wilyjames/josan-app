@@ -1,14 +1,13 @@
 // ============================================================
 //  S5-LAGE · 23.12.2026 — LA LAGE, REFAITE SUR LA LISTE COMMUNE (V5 §2.3 ; clé josan:zwilling_eins_1223).
-//  L'ORDRE DE LA PAGE est celui du Chef (23.12., 19:40) : 1. la Lage qu'il connaît : le salut en une ligne, la Kette der Stunde, les tuiles ;
+//  L'ORDRE DE LA PAGE est celui du Chef (23.12., 19:40) : 1. la Lage qu'il connaît : le salut (grand et accueillant, 23:45 : LageGruss.jsx), la Kette der Stunde, les tuiles ;
 //   2. une seule ligne « Bei dir: n offen · n dringend » : fermée ; un toucher ouvre la liste sur place, une ligne par chose (la feuille dit le reste) ;
 //   3. un seul bloc fermé « Mehr zur Lage » : chez les autres, le jour, les sujets, ce qui vient, les dimensions, les ordres à Josan, ce qui n'est pas lu, et le reste de l'ancienne Lage.
 //  RENDU PUR : rien n'est lu ni écrit ici. Josan n'est pas en haut (ordre 556). « nicht gelesen », jamais un faux 0.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { grussFuer, vorname } from "../../../lib/assistent/lesart.js";
-import { startDatum, startKw } from "../../../lib/smart/startseite.js";
+import LageGruss from "./LageGruss.jsx";
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
 import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
@@ -83,8 +82,6 @@ function Auftraege({ auftraege, onAssistent }) {
   );
 }
 
-/** Le jour du salut, court : « Mi 23.12. » (la semaine suit). */
-const kurzDatum = (d) => (isNaN(d) ? "" : `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`);
 const hatAnker = (a) => { try { return !!document.querySelector(`[data-anker="${CSS.escape(a)}"]`); } catch { return true; } };
 
 /** Un bloc fermé, sur une ligne de hauteur fixe ; ouvert, son contenu, sur place (monté seulement là). `laedt` : une petite marque à droite, sa place est toujours gardée. */
@@ -108,7 +105,7 @@ function Block({ anker, knopf = undefined, titel, rot = false, laedt = null, auf
  */
 export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, offen = false }) {
   const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(offen), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false);
-  const zeit0 = new Date(jetzt), zeit = Number.isFinite(zeit0.getTime()) ? zeit0 : new Date(), vn = vorname(name), l = useMemo(() => (liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? inDerLage(liste) : null), [liste]), da = l && l.eintraege.length, nochNicht = !l || !l.gelesen; usePlanUngelesen();
+  const zeit0 = new Date(jetzt), zeit = Number.isFinite(zeit0.getTime()) ? zeit0 : new Date(), l = useMemo(() => (liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? inDerLage(liste) : null), [liste]), da = l && l.eintraege.length, nochNicht = !l || !l.gelesen; usePlanUngelesen();
   const karten = (l && l.karten) || (l && l.eintraege) || [];   // la même liste, ce qui se répète réuni en une ligne (Z0) ; le nombre reste celui de chaque fait
   const rest = da ? l.eintraege.length - l.vorn.length : 0, bestand = !l || l.bestand === undefined ? { offen: da || 0, rot: da ? l.eintraege.filter((e) => tonVon(e) === "rot").length : 0 } : l.bestand, dringend = bestand ? bestand.rot : 0;   // null : la lecture n'est pas entière, aucun nombre ne bouge sous les yeux (kern/bestand.js)
   // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
@@ -121,7 +118,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
   }); }, []);
   return (
     <Zn data-anker="lage.neu" className="zn lgn">
-      <header className="lgn-gruss"><h2>{tt(grussFuer(zeit))}{vn ? `, ${vn}` : ""}</h2><p title={startDatum(zeit)}>{[kurzDatum(zeit), startKw(zeit)].filter(Boolean).join(" · ")}</p></header>
+      <LageGruss jetzt={zeit} name={name} />
       {alt ? alt("oben") : null}
       <Block anker="lage.liegt" knopf="lage.beidir" titel={<><b>{tt("Bei dir")}:</b> {stand}</>} rot={dringend > 0} laedt={nochNicht || !!(l.laedt && l.laedt.length)} auf={auf} setAuf={setAuf}>
         {l && l.hinweis ? <p className="zn-hinweis">{tt(l.hinweis)}</p> : null}

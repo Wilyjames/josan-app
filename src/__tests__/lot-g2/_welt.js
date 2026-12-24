@@ -13,7 +13,7 @@ import path from "node:path";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, spielenOhne, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 export const uid = (i) => `00000000-0000-4000-8000-0000000c77${String(i).padStart(2, "0")}`;
 export const KONTEN = {
@@ -155,7 +155,7 @@ export async function basisAbbild(NEU, { schluessel = Object.keys(werte()) } = {
   if (merk && fs.existsSync(merk)) return new Blob([fs.readFileSync(merk)]);
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (!NEU.includes(f)) await spielen(db, f);
+  for (const f of migrationsListe()) if (!NEU.includes(f)) await spielenOhne(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   for (const [n, k] of Object.entries(KONTEN)) {
