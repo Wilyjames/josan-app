@@ -217,3 +217,12 @@ describe("D2 am Schirm gesehen (Bank, 24.12.) : zwei Fehler der ersten Fassung",
     expect(lies("modules/statistik/components/Wirtschaft.jsx")).toContain("...lohnLuecke(zeile, rentab)");
   });
 });
+
+describe("E4 am Schirm gesehen : die genannte Basis sind die Tage des Zeitraums", () => {
+  it("« aus N gelaufenen Tagen » nennt die Tage im Fenster, nicht die seit Projektbeginn", () => {
+    const quelle = lies("modules/statistik/wirtschaft.js");
+    expect(quelle).toContain("zeit.tageImFenster != null ? zeit.tageImFenster : zeit.tageGelaufen");
+    const r = pilotUebersicht({ zeilen: [Z[0]], zeitraumBy: { nord: { tageGelaufen: 300, tageRest: 100, tageImFenster: 0 } } }).rows[0];
+    expect(r.prognose == null || r.prognose.kostenEnde === 3000).toBe(true);   // kein Projekttag im Zeitraum : kein Takt
+  });
+});
