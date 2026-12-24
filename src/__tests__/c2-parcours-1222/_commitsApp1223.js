@@ -278,4 +278,5 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // Z2 24.12, relu ligne par ligne : aucune ligne neuve
   "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés
   "2ffbceb2f191cb675ca84ed030e580c26ccb143c",   // A4 24.12 : « Auto · Kraftstoff » ouvert au téléphone (falte={false}), aucune ligne neuve
+  "d708c3b2daeb8064f701bea5b4df03cb411c0cd5",   // Z2 24.12 : « Material im Einsatz » ouvert au téléphone (falte={false}), aucune ligne neuve
 ]);
