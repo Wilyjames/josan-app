@@ -1,3 +1,7 @@
+Spracherkennung auf dem Gerät
+Modell: vosk-model-small-de-0.15, Copyright 2020 Alpha Cephei Inc, Apache License 2.0 (https://alphacephei.com/vosk/models)
+Programm: vosk-browser 0.0.8 (https://github.com/ccoreilly/vosk-browser) mit Vosk und Kaldi, Apache License 2.0; geändert in scripts/stimme/vosk-packen.mjs
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
