@@ -1,5 +1,7 @@
 # Clés qui peuvent s'allumer maintenant · K7, 24.12.2026 (liste PARTIELLE)
 
+**État (COORD)** : toutes les clés du § 1 sont déjà « an » dans la carte de production de 18:00, ou ont été allumées à 18:11 et 19:54. Cette page dit ce qui a été joué, elle n'est plus une liste à faire.
+
 Banc : app montée (build de `build-schalter.json`), base PGlite inventée, clés lues à 11:48, 1440 et 390, clé éteinte puis allumée. Rien allumé nulle part, aucune vraie base.
 Code : `c4/zug28-stand-1708` (fcc2b395fd8) ; branche `c4/k7-cles-1224` @ 65eebb07d61 (seuls changements : liste CSS critique et son outil de relevé).
 Images : `bilder-CLES-K7/<nom>-off|on-1440|390.jpg`. Essais existants : 1 487 verts sur 1 488 ; le rouge (`dossier-warum-1219` ④, fichiers épinglés : `AssistentFrageSpaet.jsx`) ne vient pas d'une clé ni de ma branche.
@@ -34,9 +36,9 @@ Déjà allumées à la construction : `perf:brotli_1221`, `perf:ma_leicht_1223`.
 `lohn:wieder_offen_zeigen_1224` (A6) · `kraftstoff:nicht_durchgefuehrt_lesen_1224` (A6 ; le rouge ci-dessus est dans ses essais) · `tank:beleg_ausgang_1224` (MA-3) · `abwesenheit:nach_maid_1224` (h199, migration 003500) · `urlaub:einheit_jahreswechsel_1224`, `urlaub:prorata_fiche_1224`, `urlaub:rueckgabe_einheit_1224`, `urlaub:uebertrag_halbtag_1224` (h200 ; changent des soldes en jours, avant le 31.12.) · `josan:namen_1224`, `josan:stadt_bereit_1224`, `josan:stimme_geraet_1224`, `josan:wily_stimme_1224` · `server:selbstheilung_1224` (migration 005700) · `zwilling:ruhe_1224`, `zwilling:wege_messen_1224` · `perf:huelle_leitstand_1123` (build ; sa fiche dit « aus »)
 Code absent de cette branche, aucun essai lancé : `planspiel:bisher_orte_1224` (`c4/ruhe-app-1224` et autres), `lohn:ablage_monat_1224` (`c4/lohn-ablage-monat-1224`).
 
-## 4. À regarder tout de suite (hors de ma tâche)
+## 4. Réglé, relu à 18:00
 
-La table des clés de 11:48 donne `seite:ein_block_1224`, `css:info_unten_1223` et `planung:kasten_fluss_1121` à « an » en production ET en test, alors que `CLES-PAS-ALLUMEES.md` les dit éteintes sur ordre du Chef (08:00 à 08:13). À relire dans la base. Mes essais les avaient allumées, sauf `wie_vorher` (rejouée sans).
+Les cinq clés que ce paragraphe signalait sont absentes de la carte de production de 18:00, donc éteintes (relu par COORD). Rien à faire. La table de 11:48 que j'avais était dépassée.
 
 ## 5. EXCLUES
 
