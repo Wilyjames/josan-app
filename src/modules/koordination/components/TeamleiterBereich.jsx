@@ -39,7 +39,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx"; import KostenJeAbteilung from "./KostenJeAbteilung.jsx"; import { ueberwachungKostenAn } from "../kostenAbteilung.js";   // n°1020 (22.11) : Kosten je Abteilung, sous ueberwachung:kosten_abteilung_1122 (AUS : non rendu, rien lu)
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { dossierGelesen } from "../../verwaltung/dossierGelesen.js"; import { pflichtVorEinsatzFuerSchale, mitNachweisErinnerungen } from "../../datencenter/deckungLage.js";   // P016-F2
+import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { dossierGelesen } from "../../verwaltung/dossierGelesen.js"; import { personenLage } from "../../abwesenheit/trittAn1224.js"; import { pflichtVorEinsatzFuerSchale, mitNachweisErinnerungen } from "../../datencenter/deckungLage.js";   // P016-F2
 import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand, nurBeantwortet } from "../../verwaltung/medizinUrteil.js"; import { nurUeberfaellige, anfragenLage, aufgabeUnterKreuz, aufgabeUnterDazu, aufgabeDateiDazu } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js"; import { lnZahlenSatz } from "../../ln/lnZahlen1223.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
@@ -110,7 +110,7 @@ export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, w
   // son compte, seulement l'échéance de relance, qui ne sert pas ici.
   const ub = useUnbestaetigt(week);
 
-  const medTakt = medizinStand(); return useMemo(() => { void medTakt;   // DROITS-FUITES B2 : la réponse du serveur (planbar_medizinisch) refait le calcul
+  const medTakt = medizinStand(), leute = personenLage(); return useMemo(() => { void medTakt;   // DROITS-FUITES B2 : la réponse du serveur (planbar_medizinisch) refait le calcul
     const anfragen = lt.anfragen || [];
     const kraftstoffOffen = anfragen.filter((a) => a.status === "eingereicht").length;
     const belegeFehlen = anfragen.filter((a) => belegFehlt(a)).length;
@@ -155,7 +155,7 @@ export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, w
       // et c'est le défaut que D1 a nommé sur CETTE ligne-ci.
       bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
     };
-  }, [weeks, qualis, einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt, ltGelesen, lt.laedt]);
+  }, [weeks, qualis, einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt, ltGelesen, lt.laedt, leute]);
 }
 
 // ============================================================

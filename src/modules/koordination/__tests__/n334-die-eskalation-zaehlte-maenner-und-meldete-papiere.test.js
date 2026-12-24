@@ -119,7 +119,7 @@ describe("n°334 — l'escalade nomme des hommes, pas des papiers périmés", ()
     const txt = E.map((x) => x.text);
     expect(txt).toContain("2 Schicht(en) auf Problem-Status — Ursache klären");
     expect(txt).toContain("1 LN abgelehnt — Eskalation (Sakra nachfassen)");
-    expect(txt).toContain("3 Schicht(en) nicht bestätigt");
+    expect(txt).toContain("3 Bestätigungen offen");
     expect(txt).toContain("4 Kraftstoff-Anfrage(n) offen");
     expect(txt).toContain("5 Tankbeleg(e) fehlen");
     expect(txt).toContain("6 Aufgabe(n) überfällig");

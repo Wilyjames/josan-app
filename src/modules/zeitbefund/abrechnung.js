@@ -696,10 +696,10 @@ export function ungeseheneAbrechnungen(zeitbefunde, { monat = "" } = {}) {
  *  `null` entre, `null` sort : une liste non lue vaut « nicht gemessen », et
  *  la file l'écrit ainsi plutôt que d'annoncer « aucun écart ».
  */
-export function entscheidungsQuelleAbrechnung(zeitbefunde) {
-  const liste = ungeseheneAbrechnungen(zeitbefunde);
+export function entscheidungsQuelleAbrechnung(zeitbefunde, { rolle = "" } = {}) {   // Z4 24.12 : wer schon hingesehen hat, bekommt die Zeile nicht mehr ; für die anderen bleibt sie
+  const liste = ungeseheneAbrechnungen(zeitbefunde), ich = clean(rolle).toLowerCase();
   if (liste == null) return null;
-  return liste.map((x) => ({
+  return liste.filter((x) => x.istNachAbrechnung || !BLICK_ROLLEN.includes(ich) || x.offen.includes(ich)).map((x) => ({
     title: x.person.name,
     baustelle: x.baustelle || "",
     sid: x.sid || "",

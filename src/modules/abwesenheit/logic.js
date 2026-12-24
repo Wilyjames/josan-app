@@ -477,7 +477,7 @@ export function auMahnungen(antraege = [], mitarbeiter = [], jetzt = new Date())
     // (n°112) — mais il sort du `soll`, donc `raeumeAuf` (n°266) retire
     // aussi les avis déjà partis : une liste qu'on ne peut plus vider est ce
     // qui a fait naître le n°213.
-    if (f.abgeschlossen) continue;
+    if (f.abgeschlossen || (f.maId && (antraege || []).some((a) => a && a.id !== f.id && a.maId === f.maId && !a.deletedAt && antragInKraft(a) && krankMitAU(a) && a.von && tag(a.von) <= f.von && tag(a.bis || a.von) >= f.bis))) continue;   // Z4 24.12 : die AU liegt schon an einer anderen Krankmeldung, die diese Tage ganz deckt
     const cle = `au-fehlt:${f.id}:${f.stufe.tage}`;
     // 24.09.2026 · n°453 (relecture) — LE ZEITRAUM SE LIT EN ALLEMAND.
     // Depuis que le compte de jours a quitté ce message, ces deux dates SONT

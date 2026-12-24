@@ -186,10 +186,31 @@ const ohneZahl = (t, pfad) => {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de zahlFertig (${n.join(", ")})`);
   return ZAHL_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 };
+/** Z4 (24.12.2026) — keine falschen Alarme, Seite Personen : ausgetretene und abwesende Personen, eine Regel für « LN fehlt », gesehene und abgeschlossene Stunden. Alles oder nichts. */
+export const PERSONEN_APP = Object.freeze([
+  ["boxKey, lnManagementListe } from", "boxKey } from"],
+  [" import { usePersonenLageMelden } from \"../modules/abwesenheit/usePersonenLage1224.js\"; import { personenLage } from \"../modules/abwesenheit/trittAn1224.js\";", ""],
+  ["import { useOhneGeschlosseneMonate } from \"../modules/zeitbefund/ohneGeschlossen1224.js\";", ""],
+  ["entscheidungsQuelleAbrechnung(befunde,{rolle:session&&session.drole})", "entscheidungsQuelleAbrechnung(befunde)"],
+  ["antraege,conf2,session&&session.drole],", "antraege,conf2],"],
+  ["const lohnIstRoh=useSpaeter(", "const lohnIstAbweichung=useSpaeter("],
+  ["const lohnIstAbweichung=useOhneGeschlosseneMonate(lohnIstRoh);   // Z4 24.12 : ein abgeschlossener Monat meldet keine Abweichung mehr", ""],
+  ["  //  24.12.2026 — UNE SEULE RÈGLE. Ce compteur refaisait la sienne et se\n  //  trompait : il disait « LN fehlt » pour un jour déjà couvert par le\n  //  Leistungsnachweis d'un autre jour (Zeitraum), et pour un Kasten où\n  //  personne n'est posé. Il lit maintenant la liste du LN-Management :\n  //  `lnStand` « fehlt » = la Schicht est finie et rien n'est là, ou le\n  //  Nachweis est refusé. Le menu, la Lage et le module disent le même\n  //  nombre. `minuteTick` : une Schicht qui finit entre au compte sans\n  //  attendre que l'écran change pour une autre raison.\n  //  Banc : src/__tests__/alarm-wahr-personen-1224/\n  const lnOffen=useMemo(()=>week?lnManagementListe(week,props.lnState||{}).filter(e=>e.nachweisPflichtig&&e.lnStand===\"fehlt\").length:0,[week,props.lnState,minuteTick]);", "  const lnOffen=(()=>{if(!week)return 0;let n=0;\n    week.blocks.forEach((b,bi)=>{\n      const box=(props.lnState||{})[`${week.tag}|${bi}|box`];\n      for(let d=0;d<7;d++){const D=b.days[d];\n      if(!(tagGeplant(D)))continue;\n      if(clean(D.status)===\"Storniert\")continue;\n      if(isX(D.ln))continue;\n      if(box&&box.bestaetigt)continue;if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;\n      const rec=lnRecMitInhalt((props.lnState||{})[lnKey(week.tag,bi,d)]);\n      if(!rec||rec.st===\"abgelehnt\")n++;}});return n;})();"],
+  ["usePersonenLageMelden({antraege,mitarbeiter:data.stammdaten&&data.stammdaten.mitarbeiter});", ""],
+  ["props.qualis,medizinStand(),personenLage()],", "props.qualis,medizinStand()],"],
+  ["data.stammdaten,data.weeks,personenLage()],", "data.stammdaten,data.weeks],"],
+  ["tagVon(e)<=bis&&geplanteSchicht(e)", "tagVon(e)<=bis&&clean(e.status)!==\"Storniert\""],
+].map((p) => Object.freeze(p)));
+const ohnePersonen = (t, pfad) => {
+  const n = PERSONEN_APP.map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de alarm-wahr-personen-1224 (${n.join(", ")})`);
+  return PERSONEN_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+};
 const START_ERST = Object.freeze([["import { istOkInWoche } from \"../lib/start1223/istWoche.js\";", ""], START_APP[6]]);
 export function ohneStart(text, pfad) {
   if (!norm(pfad).endsWith("src/legacy/App.jsx")) return String(text);
-  const t = ohneMenueZeile(ohneMedizin(ohneZahl(String(text), pfad), pfad), pfad);
+  const t = ohneMenueZeile(ohneMedizin(ohneZahl(ohnePersonen(String(text), pfad), pfad), pfad), pfad);
   if (t.includes(START_ERST[0][0]) && !t.includes(START_APP[0][0])) {   // la première écriture (6dfcb148d2c) : deux compléments seulement
     if (START_ERST.some(([neu]) => t.split(neu).length !== 2)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (première écriture)`);
     return START_ERST.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
@@ -199,7 +220,7 @@ export function ohneStart(text, pfad) {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (${n.join(", ")})`);
   return START_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 }
-const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? [...ZAHL_APP, ...MEDIZIN_APP, ...START_APP, ...MENUE_ZEILE_APP].reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
+const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? [...PERSONEN_APP, ...ZAHL_APP, ...MEDIZIN_APP, ...START_APP, ...MENUE_ZEILE_APP].reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
 const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
 export function reiterHost(pfad) {

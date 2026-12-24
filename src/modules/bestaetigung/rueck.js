@@ -18,7 +18,7 @@
 //      app strictement plus récente reste gagnante). AUCUN blocage, aucun
 //      planungs_fall décisionnel.
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze } from "../../lib/woche.js"; import { berlinTag, dayDate, isoDay } from "../../lib/dates.js"; import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sKey, wKey, fingerprint, schichtEnde } from "./logic.js";
 import { BESTAETIGUNG_QUELLEN } from "./versionierung.js"; import { gruppenSchluessel, gehoertPerson } from "./rueckMaId.js";   // n°149 : la ligne est l'homme (A22, AUS)
@@ -36,7 +36,7 @@ export const stufeFuer = (erinnert) => Math.min(3, 1 + (erinnert || []).length);
 /** Zeilen du board : un MA par ligne, seulement s'il reste des Schichten
  *  en attente (offen / pendeln / geändert). Trié : überfällig d'abord,
  *  puis nombre d'attentes décroissant, puis nom. */
-export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerungen = {}, jetzt = new Date() } = {}) {
+export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerungen = {}, jetzt = new Date(), nichtAntreten = null } = {}) {   // 24.12 : wer abwesend oder ausgetreten ist, schuldet keine Antwort (trittAn1224.js)
   if (!week || !statusMap) return [];
   const proName = new Map();
   for (const e of weekEinsaetze(week)) {
@@ -47,6 +47,7 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
     if ((!e.wirk.zaehlt && !e.unbestaetigt) || istKeinName(e.name)) continue; // W3 : « Kein Bestellung » est une remarque, pas un salarié à relancer
     const eintrag = statusMap.get(e.id) || { st: "offen" };
     const st = eintrag.st;
+    if (nichtAntreten && st !== "abgelehnt" && nichtAntreten(e)) continue;
     // « Le board des non confirmés indexe par nom BRUT : un homme fait deux
     // lignes et prend deux crans de relance » (02.09.2026, agents). n°321 :
     // tout le reste du module COMPARE les noms (`gleicherName`) ou les indexe
@@ -102,6 +103,28 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
   }
   return zeilen.sort((a, b) =>
     (b.ueberfaellig - a.ueberfaellig) || (b.wartend - a.wartend) || a.name.localeCompare(b.name));
+}
+
+/**
+ * 24.12.2026 — Welche offenen Planungs-Fälle verlangen noch etwas ? Die Liste zeigt weiter alle ; gezählt wird nicht mehr :
+ *  · ein Fall, dessen Tag vorbei ist (« Ersatz prüfen » hat keinen Sinn mehr) ;
+ *  · ein Fall, dessen Person nicht mehr auf dem Platz steht (ersetzt, oder die Schicht ist storniert) ;
+ *  · ein Fall, dessen abgelehnte Schicht schon in der Zeile der Person steht (sonst zählt dieselbe Schicht zweimal).
+ * Ein Fall ohne lesbaren Tag oder ohne Schicht zählt wie bisher.
+ */
+export function faelleZuTun(week, faelle, zeilen = [], jetzt = new Date()) {
+  const liste = (faelle || []).filter(Boolean);
+  if (!week || !liste.length) return liste;
+  const heute = berlinTag(jetzt), plan = weekEinsaetze(week);
+  const schonGezaehlt = new Set((zeilen || []).flatMap((z) => (z.abgelehnt || []).map((e) => `${namensSchluessel(e.name)}#${sKey(e)}`)));
+  return liste.filter((f) => {
+    if (f.tag && f.tag !== week.tag) return true;
+    const t = Number.isInteger(f.day) ? dayDate(week.monday, f.day) : null;
+    if (t && isoDay(t) < heute) return false;
+    if (!f.schichtKey || !f.name) return true;
+    if (schonGezaehlt.has(`${namensSchluessel(f.name)}#${f.schichtKey}`)) return false;
+    return plan.some((e) => sKey(e) === f.schichtKey && gleicherName(e.name, f.name) && (e.wirk.zaehlt || e.unbestaetigt));
+  });
 }
 
 /** « vor 5 min / vor 3 h / vor 2 T » — ancienneté compacte (Dispo). */

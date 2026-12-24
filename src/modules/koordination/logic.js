@@ -1941,7 +1941,7 @@ export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belege
     push("rot", "✅", `${lnAbgelehnt2x.length} LN abgelehnt — Eskalation (Sakra nachfassen)`, "ln",
       eskalationsNamen(lnAbgelehnt2x));
   if (num(bestaetigungOffen) > 0)
-    push("orange", "🕒", `${bestaetigungOffen} Schicht(en) nicht bestätigt`, "unbest");
+    push("orange", "🕒", num(bestaetigungOffen) === 1 ? "1 Bestätigung offen" : `${bestaetigungOffen} Bestätigungen offen`, "unbest");
   if (num(kraftstoffOffen) > 0)
     push("orange", "⛽", `${kraftstoffOffen} Kraftstoff-Anfrage(n) offen`, "fuel");
   if (num(belegeFehlen) > 0)

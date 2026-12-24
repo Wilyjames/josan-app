@@ -48,7 +48,7 @@ import { geplanteSchicht } from "../../lib/woche.js"; import { weekEinsaetzeGeme
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { dokumentRegel, funktionenVon } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js"; import { funktionsSchluessel } from "../verwaltung/logic.js"; import { strengFuer } from "../verwaltung/plansperreFunktion.js"; import { plansperreHauptAn } from "../verwaltung/plansperreHaupt1223.js";
-import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js"; import { dossierGelesen } from "../verwaltung/dossierGelesen.js";
+import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js"; import { nichtAntretenPruefer, personenLage } from "../abwesenheit/trittAn1224.js"; import { dossierGelesen } from "../verwaltung/dossierGelesen.js";
 
 /** Les résultats qui ouvrent un fait AVANT une vacation. Les mêmes que S1
  *  (`OEFFNET_ENTSCHEIDUNG` : manquant, échu, refusé ou en conflit), traduits
@@ -85,13 +85,14 @@ export function fensterVon(jetzt, horizontTage = VORSCHAU_HORIZONT_STANDARD) {
 }
 
 /** Les vacations prévues dans la fenêtre. `null` quand le plan n'est pas lu. */
-export function einsaetzeImFenster(weeks, fenster) {
+export function einsaetzeImFenster(weeks, fenster, { jetzt = null, lage = null } = {}) {   // 24.12 : mit `jetzt`, ohne die Schichten, die niemand mehr antritt (trittAn1224.js)
   if (!Array.isArray(weeks) || !fenster) return null;
   const out = [];
   for (const w of weeks) {
     if (!w || typeof w !== "object" || !wocheBeruehrt(w, fenster.vonIso, fenster.bisIso)) continue;
+    const weg = jetzt ? nichtAntretenPruefer({ monday: w.monday, jetzt, lage: lage || personenLage() }) : null;
     for (const e of weekEinsaetze(w)) {
-      if (!geplanteSchicht(e)) continue;
+      if (!geplanteSchicht(e) || (weg && weg(e))) continue;
       const name = clean(e.name);
       if (!name) continue;
       const d = dayDate(w.monday, e.tag);
@@ -173,7 +174,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
     quellen: { verwaltung: mitPlanPieces(verwaltung), mitarbeiter, _stand: { gelesenAm: stand.jetzt, fehlendeQuellen: [] } },
     weeks, register: Array.isArray(register) ? register : [], zeiger: Array.isArray(zeiger) ? zeiger : [],
   });
-  const einsaetze = einsaetzeImFenster(weeks, fenster);
+  const einsaetze = einsaetzeImFenster(weeks, fenster, { jetzt: jetzt instanceof Date ? jetzt : revDate(jetzt), lage: { ...personenLage(), mitarbeiter } });
   const jeFall = new Map();
   const jePruefung = new Map();   // EXT-10b : pièce présente, non contrôlée — porte fermée, aucun cas
   let ohnePerson = 0;
@@ -331,7 +332,7 @@ export function pflichtVorEinsatzFuerSchale({ verwaltung = null, stammdaten = nu
 let gemerkt = null;
 function lageGemerkt(a) {
   const v = a.verwaltung || {};
-  const k = [v.maDokumente, v.dokumentTypen, v.maFunktionen, a.mitarbeiter, a.weeks, a.stammdaten, isoDay(a.jetzt), readFromKarte(), plansperreHauptAn(), medizinVerdeckt()];
+  const k = [v.maDokumente, v.dokumentTypen, v.maFunktionen, a.mitarbeiter, a.weeks, a.stammdaten, Math.floor(+a.jetzt / 9e5), personenLage(), readFromKarte(), plansperreHauptAn(), medizinVerdeckt()];
   if (!gemerkt || gemerkt.k.some((x, i) => x !== k[i])) gemerkt = { k, lage: personenDeckungsLage(a) };
   return gemerkt.lage;
 }
