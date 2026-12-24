@@ -149,5 +149,5 @@ FAIT aussi (`prets/A6-GESTES-1224.md`) : Kaution, Schlüssel, Protokoll, Ausgabe
 FAIT aussi : double clic et réponse perdue sur l'argent et les pièces ; deux défauts de plus, corrigés (Verlust, Rückgabe).
 FAIT aussi (`prets/A6-TELEFON-1224.md`) : lot « platz » d'A4 relu à 360 ; Verwaltung et Lohn regardés à 360 et 390.
 FAIT aussi : les quatre points du téléphone, sans clé (Stammdaten 7,4 écrans, Lohn-Monat en cartes, explications en bas, PSA).
-RESTE au téléphone : tableaux à glisser dans Lohn (automatisch), Dokumente et Stundenlöhne.
+FAIT aussi : tableaux de Lohn (automatisch), Dokumente et Stundenlöhne en cartes au téléphone (`c4/h98-tabellen-telefon-1224`).
 FAIT aussi : migration 20261223550001 (pas posée) ; Freigabe fermée quand une lecture tombe ; Schaden, Lohnabzug, Tankbeleg et Leistungsnachweis cliqués, justes.
