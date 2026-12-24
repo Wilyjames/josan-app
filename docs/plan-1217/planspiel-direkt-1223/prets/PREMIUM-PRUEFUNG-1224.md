@@ -98,6 +98,10 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Leistungsnachweise | idem @ 6f7e05d71e7 | **oui** | un bouton plus petit que les autres | refait |
 | Lage | idem @ d95c706dbf3 | non | valeurs sur quatre lignes, flèches de semaine l'une sous l'autre, boutons sur deux lignes, ombre grise au bas des listes | refait |
 | Anträge, les trois boutons | idem @ 7bb97b90ebf | non | escalier | refait |
+| Lexoffice au téléphone (Kraftstoff) et retenue côté Lohn | A4, 5abc9276a4e | **OUI**, 390 clair et sombre, joué ici sur le simulateur | | peut partir |
+| Papierkorb Material, sombre | JUMEAU-3, 01cfdea65bd | **OUI**, 390 sombre, photographié ici | | peut partir |
+| Durchführung, personne « abwesend » (22) | SMART-2 | **OUI**, 390 clair et sombre | | peut partir |
+| Wily : « Ja, … » en principal, puis la carte | ZWILLING-SMART-1, 53a4be10b82 | **OUI**, 390 clair et sombre | boutons de 40 px ; une bande de texte coupée sous le champ | boutons : SMART-1 ; bande : MA-TELEFON |
 <!-- /Telefon -->
 
 <!-- Büro -->
