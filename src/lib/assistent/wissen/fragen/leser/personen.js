@@ -7,7 +7,7 @@ import { antraegeFuer, antragWartetAufEntscheidung, typInfo, sichtbarTyp, ANTRAG
 import { einweisungFehltListe } from "../../../../smart/qmQuellen.js";
 import { unterweisungStand } from "../../../../unterweisung-stand.js";
 import { funktionsLabel } from "../../../../funktionen.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
 import { BUERO_PROFILE } from "../../szenario.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { kontaktVon } from "./alltag.js";
@@ -191,7 +191,7 @@ export const PERSONEN = {
     leser(x) {
       const ziel = { view: "stamm" }, jahr = x.heute.slice(0, 4), z = /dieses jahr/i.test(txt(x.f.text)) ? { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` } : x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -90), bis: plusTage(x.heute, 60), wort: "In den letzten 90 Tagen" }, alle = aktive(x), ohne = alle.filter((m) => !datum(m.eintritt)).length;
       const l = alle.filter((m) => inZeit(m.eintritt, z)).sort((a, b) => txt(b.eintritt).localeCompare(txt(a.eintritt))), da = l.filter((m) => txt(m.eintritt) <= x.heute).length, kommt = l.length - da;
-      if (ohne === alle.length) return { gemessen: false, kopf: "Neue Mitarbeiter: nicht gelesen.", zeilen: [], ziel, grenze: "Bei niemandem ist der Eintritt eingetragen." };
+      if (ohne === alle.length) return leerImFeld("Wer neu ist, kann ich nicht sagen: Bei niemandem ist der Eintritt eingetragen.", ziel);
       return satz(`${z.wort}: ${da ? zahlWort(da, "Person hat", "Personen haben") : "Niemand hat"} neu angefangen${kommt ? `, ${kommt} ${kommt === 1 ? "kommt" : "kommen"} noch` : ""}.`, l.map((m) => ({ text: `${txt(m.name)}: ${txt(m.eintritt) <= x.heute ? "seit" : "ab"} ${datum(m.eintritt)}`, ziel })), { ziel, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Person", "Personen")} fehlt der Eintritt.` } : {}) });
     },
   },
