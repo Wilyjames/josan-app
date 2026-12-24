@@ -1042,7 +1042,7 @@ Tête c4/h98-naechste-1224 @ e95490ce4d8, app montée, données inventées. Part
 | `zwilling:vertretung_lauf_1223` | **PAS BON, santé** | Verwaltung absente : le QM lit le nom d'un examen médical dans sa cloche |
 | `zwilling:vorschlag_ja_1223` | **PAS BON sur la page de production** | « Ja, ausführen » n'y est pas pour une proposition ; la suite après le Ja est bonne |
 | `zwilling:unfall_alarm_1223` | BON côté serveur | une alarme à la Geschäftsführung, sans nom ni blessure ; compte GF désactivé : la Vertretung. Pas jouée depuis le téléphone |
-| `zwilling:selbst_aufraeumen_1223` | lue, pas encore jugée | tests de la fiche pas encore rejoués |
+| `zwilling:selbst_aufraeumen_1223` | BON côté serveur | 34 tests sur 34 rejoués, retrait avec la raison, retour si le fait revient ; pas suivi dans l'app sur plusieurs jours |
 
 **vertretung_lauf, deux chemins.** (1) Le serveur copie « Dokument läuft ab » avec le nom de l'examen : `zwilling_glocke_geschuetzt` ne connaît pas Untersuchung, Arzt, Eignung, G25, AU, schwanger. (2) Plus ancien : l'app envoie la cloche au remplaçant (`zwilling:katalog_ueberall_1213`, `ueberall.js`), avec le nom de la personne ET de l'examen. Le QM n'a pas `personal.gesundheit_lesen` ; son écran Dokumente lui cache ces documents. Contre-essai, Verwaltung présente : rien au QM. Correction proposée : la catégorie du type décide, et la copie dit « Ein Nachweis läuft ab ».
 Petit : la cloche d'origine passe de « 1 offen » à « 5 offen », la copie garde l'ancien texte et ne sonne plus.
