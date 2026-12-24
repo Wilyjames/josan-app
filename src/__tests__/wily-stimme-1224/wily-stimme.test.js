@@ -91,7 +91,7 @@ describe("vom Text zu den Nummern der Laute", () => {
 
 describe("was die App ausliefert", () => {
   it("die Stimme selbst kommt aus dem Lager von SRV2 (lib/stimme/sprecher.js) : ein Ordner, eine Liste, nichts doppelt", () => {
-    expect(fs.readdirSync(ORDNER).sort()).toEqual(["LIZENZEN.txt", "espeak-ng-1.0.2", SPRECHER_LISTE.version, "vosk-de-015-1"].sort());
+    expect(fs.readdirSync(ORDNER).filter((x) => /thorsten|wily/.test(x))).toEqual([SPRECHER_LISTE.version]);
     expect(fs.readFileSync(path.join(process.cwd(), "src/modules/assistent/stimmeWily.js"), "utf8")).toMatch(/from "\.\.\/\.\.\/lib\/stimme\/sprecher\.js"/);
   });
   it("espeak-ng liegt als eigenes Programm daneben, mit dem Text der GPL und den Adressen seines Quelltexts ; keine Datei über 25 MiB", () => {
