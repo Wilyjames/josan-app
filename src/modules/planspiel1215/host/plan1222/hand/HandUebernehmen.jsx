@@ -86,7 +86,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const zurueck = (nur) => tun(async () => { if (!(await frei())) return; const e = await mitEnde(() => handZurueck(erg, { nur, porten, onSchritt: setzePas(setErg) })); if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
 
   const da = erg || plan, geht = accordAn && plan && !erg ? wasGeht(plan.schritte, { ohne: weg, zugestimmt }) : null, nimmt = geht ? geht.ids.size : plan && !erg ? plan.schritte.filter((s) => s.stand === S.bereit && !weg.includes(s.id)).length : 0;
-  const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.teil, S.unklar, S.zurueck].includes(s.stand)) : [];
+  const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.teil, S.zurueck].includes(s.stand)) : [];   // « nicht bestätigt » aussi : la relecture dit si c'est écrit
   const nochZurueck = erg ? erg.schritte.filter(kannZurueck).length : 0;
   const jetzt = laeuft && plan ? plan.schritte.filter((s) => ![S.schirm, S.gesperrt, S.ohneRecht, S.fehlt, S.nichtGelesen, S.unbekannt].includes(s.stand) && !weg.includes(s.id)).length : 0;
   const jaZu = laeuft ? "Läuft gerade" : plan && plan.veraltet ? "Erst neu rechnen" : !nimmt ? (accordAn && plan && plan.schritte.some((x) => x.stand === S.bereit && x.accord === "neu") ? "Erst dem geänderten Schritt zustimmen" : "Kein Schritt ist bereit") : "";

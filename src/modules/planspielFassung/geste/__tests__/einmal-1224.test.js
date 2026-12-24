@@ -1,7 +1,7 @@
 // UN CAS, UNE SEULE DÉCISION (einmal.js) : deux personnes, le même Fall. Le serveur du banc tient la règle de verlauf_anhaengen : une id ne s'écrit qu'une fois.
 import { describe, it, expect } from "vitest";
 import { einmalNeu, kennungVon, sperreVon, standVon, STUMM, ABLAUF_MS, BEGONNEN, FERTIG } from "../einmal.js";
-import { wahlLesen, KANAL } from "../vertrag.js";
+import { wahlLesen, wegFuerVerlauf, KANAL } from "../vertrag.js";
 
 const T0 = Date.parse("2026-12-24T08:00:00Z");
 function server({ zeileAn = false } = {}) {
@@ -42,6 +42,11 @@ describe("ein Fall, eine Entscheidung", () => {
     S.t += 60000; expect(await S.person("Cem", { stand: new Date(S.t).toISOString() }).nehmen()).toBe("");
     expect(S.zeilen.filter((z) => z.aktion === BEGONNEN)).toHaveLength(2);
   });
+  it("der andere liest, ob es sein Weg ist ; der rohe Titel steht nicht im Verlauf", async () => {
+    const S = server(); await S.person("Anna", { weg: "die Person springt ein", wegRoh: "Muster springt ein" }).nehmen();
+    expect((await S.person("Ben", { wegRoh: "Muster springt ein" }).lage()).satz).toContain("Das ist derselbe Weg wie deiner."); expect((await S.person("Ben", { wegRoh: "Probe springt ein" }).lage()).satz).toContain("Das ist ein anderer Weg als deiner.");
+    expect(JSON.stringify(S.zeilen)).not.toContain("Muster springt");
+  });
   it("nichts geschehen, oder zurückgenommen: der Fall ist wieder offen", async () => {
     for (const st of ["nichts", "zurueck"]) { const S = server(), a = S.person("Anna"), b = S.person("Ben"); await a.nehmen(); await a.fertig(erg(st, 0, 2)); expect(await b.lage()).toBe(null); expect(await b.nehmen()).toBe(""); }
   });
@@ -51,6 +56,12 @@ describe("ein Fall, eine Entscheidung", () => {
     expect(await b.nehmen()).toContain("noch nicht fertig");
     expect(await a.nehmen()).toBe(""); expect((await b.lage()).art).toBe("laeuft"); await a.fertig(erg("teilweise", 2, 3));
     await b.lage(); b.weiter(); expect(await b.nehmen()).toBe(""); expect(await a.nehmen()).toContain("von Ben");
+  });
+  it("der zweite Versuch der ersten Person ändert nichts: das Fertige zählt weiter ; ein Schritt, der dort auf Netz wartet, wird nicht doppelt angeboten", async () => {
+    const S = server(), a = S.person("Anna"), b = S.person("Ben"); await a.nehmen(); await a.fertig(erg("teilweise", 1, 3)); await a.nehmen(); await a.fertig(erg("nichts", 0, 2));
+    expect((await b.lage()).satz).toContain("1 von 3 Schritten ist erledigt."); await a.nehmen(); await a.fertig(erg("ganz", 2, 2)); expect((await b.lage()).art).toBe("entschieden");
+    const Z = server(), c = Z.person("Cem"), d = Z.person("Ben"); await c.nehmen(); await c.fertig({ stand: "teilweise", schritte: [{ stand: "erledigt" }, { stand: "erledigt" }, { stand: "wartet" }] });
+    expect(await d.lage()).toMatchObject({ art: "entschieden" }); expect((await d.lage()).satz).toContain("2 von 3 Schritten sind erledigt, einer wartet dort noch auf Netz.");
   });
   it("das Telefon stirbt unterwegs: fünf Minuten gesperrt, dann frei für genau einen", async () => {
     const S = server(), a = S.person("Anna"), b = S.person("Ben"), c = S.person("Cem"); await a.nehmen();
@@ -74,7 +85,8 @@ describe("ein Fall, eine Entscheidung", () => {
   it("die Kennung ist fest, und trägt nichts vom Fall ; der Vertrag gibt den Fall weiter, ohne ihn bleibt die Wahl wie gestern", () => {
     expect(kennungVon("a")).toMatch(/^[0-9a-f]{16}$/); expect(kennungVon("tuev-1")).not.toBe(kennungVon("tuev-2")); expect(`ueb-${kennungVon("a")}-123456`).toMatch(/^[A-Za-z0-9_-]{4,64}$/);
     const m = { kanal: KANAL, v: 1, art: "uebernehmen", ruf: "r", schichten: [{ id: "21.12-27.12.26|1|2", personen: [{ name: "Muster" }] }] };
-    expect(wahlLesen({ ...m, fall: " absage-1 " }).wahl.fall).toBe("absage-1"); expect("fall" in wahlLesen(m).wahl).toBe(false);
+    const w = wahlLesen({ ...m, fall: " absage-1 ", titel: "Musterstadt: Nachweis X fehlt: Muster springt ein", weg: "Muster springt ein" }).wahl;
+    expect(w).toMatchObject({ fall: "absage-1", weg: "Muster springt ein" }); expect(wegFuerVerlauf(w).nur).toBe("die Person springt ein"); expect("nur" in wegFuerVerlauf(wahlLesen(m).wahl)).toBe(false); expect("fall" in wahlLesen(m).wahl).toBe(false);
     expect(standVon([{ aktion: BEGONNEN, id: "ueb-anders-1" }], "k")).toBe(null); expect(sperreVon(null, {})).toBe(null);
   });
 });

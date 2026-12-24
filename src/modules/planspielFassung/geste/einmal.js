@@ -5,7 +5,8 @@
 //    · « uebernahme_fertig »,   id uef-<Fall>-<n> : ce qui est fait. ganz et teilweise ferment le Fall pour qui l'avait lu avant ; nichts et zurueck le rouvrent.
 //    · Pas de « fertig » après cinq minutes (téléphone mort en route) : le n suivant est libre, et la feuille relit d'abord le plan.
 //  Sans Fall (la page du Planspiel ne le dit pas), ou Verlauf éteint : null, la feuille d'hier.
-//  Au Verlauf : un hachage du Fall et le titre du Weg sans nom de personne (vertrag.js#wegFuerVerlauf). Le serveur pose lui-même qui et quand.
+//  Au Verlauf : un hachage du Fall et le titre du Weg sans nom de personne (vertrag.js#wegFuerVerlauf), jamais celui du Fall : il peut nommer un
+//  document qu'un autre profil n'a pas à lire. « gleich » : le hachage du Weg, pour dire à l'autre si c'est le même que le sien. Le serveur pose lui-même qui et quand.
 // ============================================================
 export const BEGONNEN = "uebernahme_begonnen", FERTIG = "uebernahme_fertig", ABLAUF_MS = 5 * 60000, WARTE_MS = 12000;
 const txt = (x) => String(x ?? "").trim(), n1 = (n) => (n === 1 ? "1 Schritt" : `${n} Schritten`);
@@ -20,20 +21,22 @@ export function kennungVon(fall) {
 /** Les lignes du Verlauf de ce Fall → la dernière prise : { nr, marke, von, profil, weg, seit, stand, um, fertig, alle } ; null : personne encore. PUR. */
 export function standVon(zeilen, k) {
   let b = null; const L = Array.isArray(zeilen) ? zeilen : [], nrVon = (z, art) => { const m = new RegExp(`^${art}-${k}-(\\d{1,6})$`).exec(txt(z && z.id)); return m ? Number(m[1]) : 0; };
-  for (const z of L) { const nr = z && z.aktion === BEGONNEN ? nrVon(z, "ueb") : 0; if (nr && (!b || nr > b.nr)) { const d = z.details || {}; b = { nr, marke: txt(d.marke), von: txt(z.akteur), profil: txt(d.profil), weg: txt(d.weg), seit: Date.parse(z.ts), stand: "" }; } }
+  for (const z of L) { const nr = z && z.aktion === BEGONNEN ? nrVon(z, "ueb") : 0; if (nr && (!b || nr > b.nr)) { const d = z.details || {}; b = { nr, marke: txt(d.marke), von: txt(z.akteur), profil: txt(d.profil), weg: txt(d.weg), gleich: txt(d.gleich), seit: Date.parse(z.ts), stand: "" }; } }
   if (!b) return null;
   const f = L.find((z) => z && z.aktion === FERTIG && nrVon(z, "uef") === b.nr);
-  return f ? { ...b, stand: txt(f.nachher) || "teilweise", um: Date.parse(f.ts), fertig: Number((f.details || {}).fertig) || 0, alle: Number((f.details || {}).alle) || 0 } : b;
+  return f ? { ...b, stand: txt(f.nachher) || "teilweise", um: Date.parse(f.ts), fertig: Number((f.details || {}).fertig) || 0, alle: Number((f.details || {}).alle) || 0, wartet: Number((f.details || {}).wartet) || 0 } : b;
 }
 const uhr = (ms) => (Number.isFinite(ms) ? new Date(ms).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "");
 /** Qui a la main, si ce n'est pas moi → { art: "laeuft"|"entschieden"|"teilweise", titel, satz } ; null : libre. `basis` : jusqu'où ma liste a lu (ms). PUR. */
-export function sperreVon(s, { marke, basis, jetzt }) {
+export function sperreVon(s, { marke, basis, jetzt, eigen = "" }) {
   if (!s || s.marke === marke) return null;
-  const name = s.von.includes("@") ? "" : s.von, wer = name ? `${name}${s.profil && s.profil !== name ? ` (${s.profil})` : ""}` : s.profil || "jemand anderem", weg = s.weg ? `„${s.weg}“, ` : "";
-  if (!s.stand) return jetzt - s.seit < ABLAUF_MS ? { art: "laeuft", nr: s.nr, titel: "Wird gerade übernommen", satz: `${weg}von ${wer}, seit ${uhr(s.seit)} Uhr. Hier wurde nichts geändert.` } : null;
+  const name = s.von.includes("@") ? "" : s.von, wer = name ? `${name}${s.profil && s.profil !== name ? ` (${s.profil})` : ""}` : s.profil || "jemand anderem", weg = s.weg ? `„${s.weg}“, ` : "", dazu = `${eigen && s.gleich ? (eigen === s.gleich ? "Das ist derselbe Weg wie deiner. " : "Das ist ein anderer Weg als deiner. ") : ""}Hier wurde nichts geändert.`;
+  if (!s.stand) return jetzt - s.seit < ABLAUF_MS ? { art: "laeuft", nr: s.nr, titel: "Wird gerade übernommen", satz: `${weg}von ${wer}, seit ${uhr(s.seit)} Uhr. ${dazu}` } : null;
   if (!["ganz", "teilweise"].includes(s.stand) || !(s.um > basis)) return null;
-  return s.stand === "ganz" ? { art: "entschieden", nr: s.nr, titel: "Schon entschieden", satz: `${weg}von ${wer}, ${uhr(s.um)} Uhr. Alles davon ist erledigt. Hier wurde nichts geändert.` }
-    : { art: "teilweise", nr: s.nr, titel: "Schon entschieden, noch nicht fertig", satz: `${weg}von ${wer}, ${uhr(s.um)} Uhr. ${s.alle ? `${s.fertig} von ${n1(s.alle)} ${s.fertig === 1 ? "ist" : "sind"} erledigt. ` : ""}Hier wurde nichts geändert.` };
+  const rest = s.alle ? `${s.fertig} von ${n1(s.alle)} ${s.fertig === 1 ? "ist" : "sind"} erledigt` : "";
+  if (s.stand === "teilweise" && s.wartet && s.fertig + s.wartet >= s.alle) return { art: "entschieden", nr: s.nr, titel: "Schon entschieden", satz: `${weg}von ${wer}, ${uhr(s.um)} Uhr. ${rest}, ${s.wartet === 1 ? "einer wartet" : `${s.wartet} warten`} dort noch auf Netz. ${dazu}` };   // der Rest geht von dort hinaus: niemand macht ihn ein zweites Mal
+  return s.stand === "ganz" ? { art: "entschieden", nr: s.nr, titel: "Schon entschieden", satz: `${weg}von ${wer}, ${uhr(s.um)} Uhr. Alles davon ist erledigt. ${dazu}` }
+    : { art: "teilweise", nr: s.nr, titel: "Schon entschieden, noch nicht fertig", satz: `${weg}von ${wer}, ${uhr(s.um)} Uhr. ${rest ? `${rest}. ` : ""}${dazu}` };
 }
 
 /** Le Verlauf du serveur. null : éteint, ou pas en table ; rien ne peut réserver, la feuille reste celle d'hier. */
@@ -48,13 +51,13 @@ const frist = (p) => { let t; return Promise.race([p, new Promise((_, nein) => {
  * La main sur UN Fall. `stand` : l'heure de la lecture qui montre ce Fall ; décidé après elle par quelqu'un d'autre → fermé.
  * lage() → sperre | null ; nehmen() → "" (à moi) ou la phrase ; fertig(erg) → ce qui est fait ; weiter() → la personne a vu, elle regarde le reste.
  */
-export function einmalNeu({ fall, stand = "", weg = "", wer = () => ({}), tuer = echteTuer, jetzt = () => Date.now(), warten = (ms) => new Promise((r) => { setTimeout(r, ms); }) }) {
-  const k = kennungVon(fall), ref = `uebernahme:${k}`, marke = `${jetzt().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
-  let basis = Date.parse(stand), meins = 0, letzte = null, sperre = null, T;
+export function einmalNeu({ fall, stand = "", weg = "", wegRoh = "", wer = () => ({}), tuer = echteTuer, jetzt = () => Date.now(), warten = (ms) => new Promise((r) => { setTimeout(r, ms); }) }) {
+  const k = kennungVon(fall), ref = `uebernahme:${k}`, gleich = txt(wegRoh) ? kennungVon(wegRoh) : "", marke = `${jetzt().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+  let basis = Date.parse(stand), meins = 0, letzte = null, sperre = null, bisher = null, T;
   if (!Number.isFinite(basis)) basis = jetzt();
   const tor = async () => (T === undefined ? (T = await tuer()) : T);
   const spur = (id, aktion, z) => frist(T.schreiben({ id, domaene: "planung", aktion, ref, ...z }));
-  const lesen = async () => { letzte = standVon(await frist(T.lesen(ref)), k); sperre = sperreVon(letzte, { marke, basis, jetzt: jetzt() }); return sperre; };
+  const lesen = async () => { letzte = standVon(await frist(T.lesen(ref)), k); sperre = sperreVon(letzte, { marke, basis, jetzt: jetzt(), eigen: gleich }); return sperre; };
   return {
     lage: async () => ((await tor()) ? lesen() : null),
     sperre: () => sperre,
@@ -65,7 +68,7 @@ export function einmalNeu({ fall, stand = "", weg = "", wer = () => ({}), tuer =
         if (letzte && letzte.marke === marke && !letzte.stand && jetzt() - letzte.seit < ABLAUF_MS) { meins = letzte.nr; return ""; }   // ma prise d'avant court encore (réponse perdue, ou fin pas encore notée)
         const w = wer();
         for (let nr = (letzte ? letzte.nr : 0) + 1, i = 0; i < 40; i += 1, nr = Math.max(nr, letzte ? letzte.nr : 0) + 1) {   // un n pris et plus lisible (Verlauf archivé) : le suivant
-          const r = await spur(`ueb-${k}-${nr}`, "uebernahme_begonnen", { akteur: w.name || null, details: { marke, ...(w.profil ? { profil: w.profil } : null), ...(weg ? { weg: weg.slice(0, 160) } : null) } }).catch((e) => ({ fehler: e }));
+          const r = await spur(`ueb-${k}-${nr}`, "uebernahme_begonnen", { akteur: w.name || null, details: { marke, ...(gleich ? { gleich } : null), ...(w.profil ? { profil: w.profil } : null), ...(weg ? { weg: weg.slice(0, 160) } : null) } }).catch((e) => ({ fehler: e }));
           if (!r.fehler && Number(r.neu) > 0 && !Number(r.konflikt)) { meins = nr; return ""; }
           await lesen();   // pas la première, ou pas de réponse : le serveur sait à qui est ce n
           if (letzte && letzte.nr === nr && letzte.marke === marke) { meins = nr; return ""; }
@@ -78,8 +81,12 @@ export function einmalNeu({ fall, stand = "", weg = "", wer = () => ({}), tuer =
     /** Rejoué tant que le réseau manque (cinq minutes au plus) : sans cette ligne, le Fall resterait « wird gerade übernommen » jusqu'à la fin du délai. */
     async fertig(erg) {
       if (!meins) return false;
-      const nr = meins, S = (erg && erg.schritte) || [], st = erg && ["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise"; meins = 0;
-      const zeile = () => spur(`uef-${k}-${nr}`, "uebernahme_fertig", { akteur: wer().name || null, nachher: st, details: { marke, fertig: S.filter((s) => s.stand === "erledigt").length, alle: S.length, ...(weg ? { weg: weg.slice(0, 160) } : null) } });
+      const nr = meins, S = (erg && erg.schritte) || [], zahl = (w) => S.filter((s) => s.stand === w).length, davor = bisher && S.length < bisher.alle ? bisher : null; meins = 0;
+      let st = erg && ["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise";
+      if (davor && st === "nichts") st = "teilweise";   // der Rest ging nicht: was davor geschah, bleibt geschehen
+      const alle = davor ? davor.alle : S.length, fertig = st === "ganz" ? alle : Math.min(alle, (davor ? davor.fertig : 0) + zahl("erledigt")), wartet = zahl("wartet");
+      bisher = st === "teilweise" ? { alle, fertig } : null;
+      const zeile = () => spur(`uef-${k}-${nr}`, "uebernahme_fertig", { akteur: wer().name || null, nachher: st, details: { marke, fertig, alle, ...(wartet ? { wartet } : null), ...(weg ? { weg: weg.slice(0, 160) } : null) } });
       for (let i = 0, bis = jetzt() + ABLAUF_MS; ; i += 1) {
         try { await zeile(); return true; } catch (e) { console.warn("[einmal]", e && e.message); }
         if (jetzt() > bis) return false;

@@ -74,7 +74,13 @@ export const besetzen = {
   async tun(w, l, p) {
     const f = await wocheStellen(p, w.weekTag), [m, e] = await Promise.all([p.plan(), p.einplanen()]), wer = p.wer(), O = ort(w), woche = appWoche(p, w.weekTag);
     if (!woche) throw new HandNein("Der Wochenplan ist nicht gelesen.");
-    if (!gleich((m.lage(woche, O) || {}).abwesender, l.person)) throw new HandNein("Der Plan auf diesem Gerät ist nicht der letzte Stand. Bitte neu laden.");
+    const hier = (m.lage(woche, O) || {}).abwesender;
+    if (gleich(hier, w.name) && !gleich(l.person, w.name)) {   // le même geste, tombé pendant une panne : l'écran le porte, le serveur non. Il repart tel quel, jamais une deuxième fois
+      const fehler = await schreiben(p, w, e, () => true);
+      if (fehler) throw fehler.hart ? new HandNein(fehler.text) : new HandUnklar(fehler.text);
+      return { merk: null, hinweis: `Jetzt gespeichert. ${w.name} bekommt die Schicht mit „Plan senden“.` };
+    }
+    if (!gleich(hier, l.person)) throw new HandNein("Der Plan auf diesem Gerät ist nicht der letzte Stand. Bitte neu laden.");
     if (e.schonDa(woche, O, w.name)) throw new HandNein(`${w.name} ist an diesem Tag schon eingeplant.`);
     const urteil = eingeplantUrteil(f, { name: w.name, maId: w.maId, datum: l.datum, funktion: l.funktion }, w.weekTag);
     if (urteil.ok !== true) throw new HandNein(urteil.ok === false ? `${w.name} darf hier nicht eingeplant werden${urteil.text ? `: ${urteil.text}` : ""}.` : "Die App konnte die Person nicht prüfen. Nichts wurde geändert.");
