@@ -395,3 +395,7 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - La liste ne nomme jamais un document. Un papier médical ou inconnu est seulement compté. Elle ne part pas au téléphone verrouillé.
 - `glocke_senden` écarte ce qui est déjà dit : les apps déjà ouvertes sont corrigées sans mise à jour.
 - Reste une par papier : la cloche du salarié (elle porte un geste par papier). Encore à faire : la partie app (ne plus envoyer du tout) et l'escalade du jour d'expiration, une par papier elle aussi, le 31.12. au plus tard.
+
+**Z1 · « Dokument läuft ab », la suite (24.12.)** — `c4/z1-dok-glocke-app-1224` @ bc852995f36.
+- 20261224015000 : par compte, dès deux cloches non lues, une liste ; les cloches réunies sont retirées, rien n'est effacé, l'inverse les rouvre. Un rejeu ne fait rien.
+- 20261224015100 : le jour de l'expiration, chaque papier sonnait une fois par rappel ouvert et par compte. Maintenant une liste, avec le nombre de papiers qui bloquent la personne ; le deuxième rappel du même papier se tait ; l'Einsatzplaner reçoit un nombre.

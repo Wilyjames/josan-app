@@ -88,3 +88,13 @@ select position('dok_ablauf_sagen_1224(v_neu)' in pg_get_functiondef('public.dok
 -- le lendemain : cloches par jour et par type, sans nom. Attendu : au plus une « dokument_ablauf_liste » par compte du bureau.
 select (created_at at time zone 'Europe/Berlin')::date as jour, typ, count(*) as cloches, count(distinct empfaenger_id) as comptes
   from public.notifications where typ in ('dokument_ablauf', 'dokument_ablauf_liste', 'eskalation_dokument_ablauf') and created_at > now() - interval '3 days' group by 1, 2 order by 1 desc, 2;
+
+-- Z1 · 20261224015000 (cloches déjà posées) : avant et après la pose, sans nom. Attendu après : ouvertes_non_lues 0 ou 1 par compte, une liste par compte qui en avait plusieurs.
+select row_number() over (order by count(*) desc) as compte, count(*) filter (where typ = 'dokument_ablauf') as ouvertes_non_lues, count(*) filter (where typ = 'dokument_ablauf_liste') as listes
+  from public.notifications where typ in ('dokument_ablauf', 'dokument_ablauf_liste') and an = 'dispo:verwaltung' and quelle_id like 'dok-ablauf%' and zurueckgezogen_am is null and gelesen_am is null group by empfaenger_id;
+-- Z1 · 20261224015100 (escalade) : attendu « true, true, 2 »
+select position('dok_eskalation_sagen_1224(v_erst, v_esk)' in pg_get_functiondef('public.erinnerungen_verarbeiten()'::regprocedure)) > 0 as escalade,
+       position('eskalation_dokument_ablauf_liste' in pg_get_functiondef('public.dok_ablauf_listen_geregelt_1224(timestamptz)'::regprocedure)) > 0 as retrait,
+       (select count(*) from public.signal_namen_1223() where typ like '%dokument_ablauf_liste') as noms;
+-- ce que le 31.12. aurait sonné : rappels ouverts de papiers, par jour et étape
+select naechste_am::date as jour, stufe, count(*) as rappels, count(distinct ref_id) as papiers from public.erinnerungen where aktiv and typ = 'dokument_ablauf' group by 1, 2 order by 1, 2 limit 10;
