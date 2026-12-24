@@ -105,9 +105,30 @@ Remplace les « PAS BON » des sections 3, 6 et 8 et le point du Teamleiter de l
 
 **Lot 3 (zug14) : BON.** Statistik = Lohn-Monat (35.587,88 €, puis 36.013,13 € après un décompte à 6 h). Zuschlag daté dans un mois fermé : refusé, rien d'écrit. Verlauf, CSV et PDF : pas de fichier si Anträge, Kraftstoff-Anfragen ou Sonstige Anträge ne sont pas lus. CSV : pareil sans les Bestätigungen (zug18). Lohnabrechnungen propose le mois passé. Vorschuss repris chez deux personnes du même nom : montant et cloche à la bonne.
 
-## 11. Reste
+## 11. Josan dans la paie, mois fermé, janvier 2027
+Données inventées, 1440 px. A5 jugé sur sa tête a8cb4f327cc (il n'est pas dans c2/zug21-stand-1522) ; le reste sur zug21 (586c1dd2b6c).
+
+**Josan, Lohn (A5) : BON, deux petits défauts.** Chaque montant comparé est celui de l'écran (3.045,63 €, 2.432,00 €, 35.587,88 €, 40,00 €, 408,00 €). Jusqu'au « Ja » : Vorschuss genehmigen, Löhne frei, Freigabe zurück, DATEV-Datei (35.587,88 €), mois fermé (35.427,88 / 35.587,88 €), mois rouvert, Stundensatz au 01.01.2027. Rien d'écrit avant « Ja ». Six profils sans droit, 11 phrases chacun : aucun montant, aucun « Ja ».
+**Josan, Urlaub et Personal (A6) : BON pour les chiffres (20 pris, 8 et 17,5 restants, droit 24), trois défauts.** Jamais le motif d'un refus ni d'une maladie ; le « Ja » ouvre l'écran, rien n'est écrit.
+**Krank arrivé après la clôture, Wochenplan ouvert ensuite : les montants tiennent.** Les Schichten restent confirmées, novembre reste à 35.427,88 €, décembre ne bouge pas. Mais la ligne n'a pas de bouton (défaut 1).
+**Janvier 2027 : BON.** Übertrag et prorata comme sur zug14. Nouveaux taux au 01.01. : 19 € au lieu de 17,50 € → 45 h = 855,00 € ; Nachtzuschlag 30 % → 122,40 €. Décembre fermé ne bouge pas (42.258,50 €).
+
+| | Écran | Texte exact | Ce qui ne va pas | Pour |
+|---|---|---|---|---|
+| 1 | Durchführung, mois fermé | « Krankmeldung und Schicht am selben Tag: noch nicht geklärt, ob gearbeitet wurde. » | Pas de bouton, et rien ne dit de rouvrir le mois | Z4 |
+| 2 | Josan, Projektmanager et Statistiker, « Genehmige den Vorschuss von … » | « Das macht die Teamleitung, die Einsatzleitung oder die Verwaltung. » | C'est la Lohnbuchhaltung ou la Geschäftsführung | A5 |
+| 3 | Josan, Lohn, Stundensatz daté dans un mois fermé | « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen » | Dit après le « Ja », pas avant ; rien n'est écrit | A5 |
+| 4 | Josan, Verwaltung, « Trag … von heute bis Freitag krank ein » | « Soll die Verwaltung die Abwesenheit eintragen? » | On EST la Verwaltung, et la date de fin est perdue. « Trag eine Krankmeldung für … ein » marche | A6 |
+| 5 | Josan, Verwaltung, « Melde … krank von heute bis Freitag » | « Die Krankmeldung öffnen; abgeschickt wird erst dort, mit deinem Ja » | La carte ne nomme ni la personne ni les jours | A6 |
+| 6 | Josan, « Warum wurde der Urlaub von … abgelehnt? » | « Nächster Schritt: Zusagen oder ablehnen. » | Déjà refusé : il n'y a rien à décider | A6 |
+| 7 | Lohn (automatisch), Teamleiter, Mitarbeiter-Verlauf (vu sur zug14) | « 0,00 € » | Devrait dire « nicht gelesen » | A6 |
+
+Question pour le Chef, pas un défaut : les heures retenues sur l'AZK en décembre à l'ancien taux (78,75 €) sont payées en janvier au nouveau (85,50 €).
+À savoir : sur zug21, « Tankbelege fehlen » bloque la clôture ; sur zug18, le même mois se fermait sans forcer.
+
+## 12. Reste
 - Bandeau du Teamleiter : juste quand les taux sont dans leur propre case, faux s'ils sont encore dans le bloc Stammdaten. À vérifier en production.
-- A6 : le Mitarbeiter-Verlauf du Teamleiter affiche 0,00 € au lieu de « nicht gelesen ».
+- Josan, pas joué : Vorschuss vom Lohn abziehen jusqu'au « Ja », Vorschuss ablehnen, « rückgängig machen », le téléphone, la Geschäftsführung. Le taux de 19 € de l'essai de janvier était posé dans les données du banc, pas à l'écran.
 - Pas joué à l'écran : Doppelzeile dans la Statistik (essai automatique vert seulement).
 - Tour des écrans : 353 ouvertures sur zug11, cinq profils, 1440 et 360 px (Verwaltung à 360 seulement), rien de cassé, rien ne déborde. Chaque écran est ouvert, pas ses gestes. Pas refait sur zug14 ni zug18.
 - Homonymes dans la Zeiterfassung : lignes identiques, on ne voit pas laquelle on décompte (aucun montant faux).
