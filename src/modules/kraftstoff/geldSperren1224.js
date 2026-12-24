@@ -15,3 +15,7 @@ export function freigabeSperrText(S, tx, stand) {
 }
 export const WIEDER_OEFFNEN_SCHULD_TEXT = "Dieser Vorschuss ist als fehlendes Geld auf dem Konto gebucht. Bitte zuerst beim Tankbeleg „Buchung zurücknehmen“, dann die Rückzahlung wieder öffnen.";
 export const AUSNAHME_NICHTS_OFFEN_TEXT = "Der Betrag steht schon ganz auf dem Kraftstoff-Konto. Es gibt nichts zurückzuzahlen, eine Ausnahme ist nicht nötig.";
+
+/** « Beleg ablehnen » : die Beleg-Differenz am Konto gehört zur Forderung ; sie zurückzubuchen ließe einen Teil des Geldes offen. */
+export const ablehnenSperrText = (stand, verbucht) => (stand && +verbucht < 0
+  ? "Dieser Vorschuss ist schon zurückgefordert. Der Beleg kann nicht mehr abgelehnt werden. Bitte den Beleg stattdessen prüfen: Am Konto ändert sich dabei nichts." : null);
