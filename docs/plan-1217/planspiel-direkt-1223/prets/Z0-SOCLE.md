@@ -298,4 +298,4 @@ Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination 
 - Seul écart : Verwaltung & System 6 → 5. Une « Vertretung ohne Recht » se tait par 20261223307000, voulu : l'horloge donne déjà ce droit ce jour-là.
 - Bouton J : il compte des lignes, dans les deux versions. Einsatzleitung 47 cas en 16 lignes (32 cas dans une ligne) ; QM 74 cas en 31 lignes (32 et 13). Chaque cas une seule fois, aucun perdu.
 - À regarder : pendant 40 à 60 s au banc, le bouton J et l'Einsatzleitung disent « 1 offene Entscheidung » avant 16. Un nombre pas fini se montre comme un vrai nombre. Pareil en production.
-- La tête B n'a pas encore 083db383495 (Wochenplan, 51 → 8 Konflikte) ni la correction « Neuer Auftrag : neu seit » de la production.
+- La tête B mesurée (c7af9f9dafa) n'avait ni 083db383495 (Wochenplan, 51 → 8 Konflikte) ni « Neuer Auftrag : neu seit ». Sa version suivante, a16b572d78d, a le premier ; « neu seit » : présent.
