@@ -10,9 +10,9 @@
 //  alte Chunk fehlte wieder, die Sperre gegen Schleifen griff, und der Knopf
 //  « Neu laden » machte genau dasselbe noch einmal.
 //
-//  DAS HARTE NEULADEN : die eigenen Caches (josan-cockpit-*) löschen, den
+//  DAS HARTE NEULADEN : die Seiten der eigenen Caches (josan-cockpit-*) löschen, den
 //  Worker nach seiner neuen Fassung fragen (registration.update()), dann neu
-//  laden. Ohne Kopie im Cache wartet der Worker auf das Netz : die Seite kommt
+//  laden. Ohne Seite im Cache wartet der Worker auf das Netz : die Seite kommt
 //  sicher neu, in jedem Browser ; die Offline-Schale füllt sich danach neu.
 //  Der Worker wird NICHT abgemeldet : an seiner Registrierung hängt das
 //  Push-Abonnement des Geräts (abmelden = keine Benachrichtigung mehr).
@@ -39,6 +39,19 @@ const PRAEFIX = "josan-cockpit-";
 const FRIST_MS = 2500;   // hängt ein Browser in getRegistrations / caches, wird trotzdem neu geladen
 const WARTET = typeof WeakSet === "function" ? new WeakSet() : null;   // Fenster, die schon auf `online` warten (ein Klick, eine Lauscherin)
 
+// 24.12.2026 · START-DIFFERENZ — DIE DATEIEN MIT ABDRUCK BLEIBEN. Die Versionswache lädt nach JEDER Veröffentlichung hart neu ;
+// mit dem ganzen Cache gingen auch alle /assets/-Dateien, und das Telefon holte 4 MB neu. Ihr Name trägt ihren Abdruck : sie können
+// nicht veralten, und aus der alten Fassung baut der Worker die neue (public/sw.js, assetHolen). Weg müssen nur die Seiten.
+async function ohneDateien(cs, name) {
+  if (typeof cs.open !== "function") return cs.delete(name);
+  const c = await cs.open(name);
+  if (!c || typeof c.keys !== "function") return cs.delete(name);
+  const alle = await c.keys(), weg = alle.filter((r) => !/^https?:\/\/[^/]+\/assets\/[^?#]+$/.test(String((r && r.url) || r)));
+  if (weg.length === alle.length) return cs.delete(name);
+  await Promise.all(weg.map((r) => c.delete(r)));
+  return true;
+}
+
 export function hartNeuLaden({ fenster = (typeof window === "undefined" ? null : window) } = {}) {
   if (!fenster) return false;
   const los = () => { try { fenster.location.reload(); } catch { /* Fenster schon weg */ } };
@@ -58,7 +71,7 @@ export function hartNeuLaden({ fenster = (typeof window === "undefined" ? null :
   let fertig = false;
   const einmal = () => { if (fertig) return; fertig = true; los(); };
   try { fenster.setTimeout(einmal, FRIST_MS); } catch { /* ohne Uhr : unten */ }
-  const leeren = () => (cs ? cs.keys().then((ks) => Promise.all(ks.filter((k) => String(k).startsWith(PRAEFIX)).map((k) => cs.delete(k)))) : null);
+  const leeren = () => (cs ? cs.keys().then((ks) => Promise.all(ks.filter((k) => String(k).startsWith(PRAEFIX)).map((k) => ohneDateien(cs, k)))) : null);
   // true = das Netz hat geantwortet (oder kein Worker bedient diesen Cache) ; false = keine Antwort vom Server
   const netzBewiesen = () => (sw
     ? sw.getRegistrations().then((rs) => (rs.length

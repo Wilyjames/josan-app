@@ -1253,21 +1253,21 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | ln.planUploadVerbinden | `src/modules/zwillingZustand/uploadsVerbunden1214.js:42` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | nk.fotoAblegen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:64` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | band.handeln | `src/modules/zwillingRegler/verhalten/useBandHandeln.js:48` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| kraftstoff.schaetzGlockeFuehren | `supabase/functions/ks-schaetz-waechter/index.ts:49` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| konten.verwalten | `supabase/functions/admin-accounts/index.ts:792` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| backfill.phasen | `supabase/functions/backfill/index.ts:558` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| konfig.setzen | `supabase/functions/konfig/index.ts:257` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| kraftstoff.lexofficeVoucherSenden | `supabase/functions/lexoffice-tankbeleg/index.ts:249` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| kraftstoff.lexofficeAbgleich | `supabase/functions/lexoffice-tankbeleg/index.ts:92` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| ln.mailVersenden | `supabase/functions/ln-mail/index.ts:177` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| ln.glocke | `supabase/functions/ln-mail/index.ts:158` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| ln.testmailErgebnis | `supabase/functions/ln-mail/index.ts:537` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| ln.eingangAblegen | `supabase/functions/ln-mail/index.ts:447` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| netz.vorschlaegeSchreiben | `supabase/functions/netz-vorschlaege/index.ts:101` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| notify.senden | `supabase/functions/notify/index.ts:548` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| notify.zurueckziehen | `supabase/functions/notify/index.ts:355` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| push.dispatch | `supabase/functions/push-dispatch/index.ts:432` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| tagesbericht.anhangLoeschen | `supabase/functions/tagesbericht-anhang-loeschen/index.ts:74` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kraftstoff.schaetzGlockeFuehren | `supabase/functions/ks-schaetz-waechter/index.ts:94` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| konten.verwalten | `supabase/functions/admin-accounts/index.ts:833` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| backfill.phasen | `supabase/functions/backfill/index.ts:619` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| konfig.setzen | `supabase/functions/konfig/index.ts:298` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kraftstoff.lexofficeVoucherSenden | `supabase/functions/lexoffice-tankbeleg/index.ts:352` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kraftstoff.lexofficeAbgleich | `supabase/functions/lexoffice-tankbeleg/index.ts:194` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.mailVersenden | `supabase/functions/ln-mail/index.ts:235` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.glocke | `supabase/functions/ln-mail/index.ts:216` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.testmailErgebnis | `supabase/functions/ln-mail/index.ts:599` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.eingangAblegen | `supabase/functions/ln-mail/index.ts:505` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.vorschlaegeSchreiben | `supabase/functions/netz-vorschlaege/index.ts:139` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| notify.senden | `supabase/functions/notify/index.ts:589` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| notify.zurueckziehen | `supabase/functions/notify/index.ts:396` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| push.dispatch | `supabase/functions/push-dispatch/index.ts:472` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| tagesbericht.anhangLoeschen | `supabase/functions/tagesbericht-anhang-loeschen/index.ts:120` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | mitarbeiter.planbarSperren | `supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:236` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zugaenge.profilDeaktivieren | `supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:84` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | unterkunft.fristenGlocke | `supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:320` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1387,8 +1387,8 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | ln.klaerungErinnern | `supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ln.kwFehltBuero | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:250` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ln.kwFehltAlle | `supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:98` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| ln.versandNachholenGlocke | `supabase/functions/ln-mail/index.ts:338` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| ln.unterschriftErinnern | `supabase/functions/ln-mail/index.ts:392` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.versandNachholenGlocke | `supabase/functions/ln-mail/index.ts:396` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.unterschriftErinnern | `supabase/functions/ln-mail/index.ts:450` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ln.mailTicken | `supabase/migrations/20261203001200_ln_mail.sql:593` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ln.freigabePruefen | `supabase/migrations/20261203001200_ln_mail.sql:447` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ln.ruecklaufGlocke | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:120` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1552,11 +1552,11 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | ketten.abbrechen | `src/lib/ketten/repository.js:1107` | D5 | ErsatzKetteHost.jsx (« Kette abbrechen ») |
 | ketten.schrittWiederholen | `src/modules/ketten/steuerung.js:72` | D5 |  |
 | koordination.todoSpeichern | `src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:118` | D5 |  |
-| kraftstoff.lexofficeAbgleich | `supabase/functions/lexoffice-tankbeleg/index.ts:92` | D5 |  |
+| kraftstoff.lexofficeAbgleich | `supabase/functions/lexoffice-tankbeleg/index.ts:194` | D5 |  |
 | leitstand.vorwarnungMelden | `src/modules/zwillingRegler/leitstand/laden.js:49` | D5 |  |
 | ln.eingangErledigen | `supabase/migrations/20261203001200_ln_mail.sql:561` | D5 |  |
 | messung.stundenSetzen | `src/modules/zwillingRegler/messung/stundenAbgleich.js:43` | D5 |  |
-| notify.senden | `supabase/functions/notify/index.ts:548` | D5 |  |
+| notify.senden | `supabase/functions/notify/index.ts:589` | D5 |  |
 | psa.ausgabeStornieren | `supabase/migrations/20261130235200_psa_ausgabe_storno.sql:98` | D5 |  |
 | aushang.risikoZeigen | `src/modules/zwillingRegler/q2/aushangRisiko.js:58` | D5 |  |
 | bewertung.verursacherDelta | `supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:468` | D5 |  |
@@ -1719,11 +1719,11 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | zustand.kompassMelden | `src/modules/zwillingZustand/zustand.js:157` | D5 |  |
 | ln.planUploadVerbinden | `src/modules/zwillingZustand/uploadsVerbunden1214.js:42` | D5 |  |
 | nk.fotoAblegen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:64` | D5 |  |
-| konten.verwalten | `supabase/functions/admin-accounts/index.ts:792` | D5 |  |
-| backfill.phasen | `supabase/functions/backfill/index.ts:558` | D5 |  |
-| konfig.setzen | `supabase/functions/konfig/index.ts:257` | D5 |  |
-| ln.testmailErgebnis | `supabase/functions/ln-mail/index.ts:537` | D5 |  |
-| notify.zurueckziehen | `supabase/functions/notify/index.ts:355` | D5 |  |
+| konten.verwalten | `supabase/functions/admin-accounts/index.ts:833` | D5 |  |
+| backfill.phasen | `supabase/functions/backfill/index.ts:619` | D5 |  |
+| konfig.setzen | `supabase/functions/konfig/index.ts:298` | D5 |  |
+| ln.testmailErgebnis | `supabase/functions/ln-mail/index.ts:599` | D5 |  |
+| notify.zurueckziehen | `supabase/functions/notify/index.ts:396` | D5 |  |
 | push.geplantUpsert | `supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:112` | D5 |  |
 | ln.einstellungenAendern | `supabase/migrations/20261203001200_ln_mail.sql:256` | D5 |  |
 | system.wiederherstellung | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:252` | D5 |  |
@@ -1761,7 +1761,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | aufbewahrung.purgen | `supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:157` | D5 | system |
 | papierkorb.fristLeeren | `supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:130` | D5 | system |
 | system.aufbewahrungPurgen | `supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:109` | D5 | system |
-| tagesbericht.anhangLoeschen | `supabase/functions/tagesbericht-anhang-loeschen/index.ts:74` | D5 | system |
+| tagesbericht.anhangLoeschen | `supabase/functions/tagesbericht-anhang-loeschen/index.ts:120` | D5 | system |
 | bestaetigung.maErinnern | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:192` | D5 | system |
 | bestaetigung.einsatzplanungErinnern | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:303` | D5 | system |
 | push.zustellen | `supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:315` | D5 | system |
@@ -1789,18 +1789,18 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | komm.weitergabeEntscheiden | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:278` | D5 | system |
 | komm.weitergabeGlockeErloeschen | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:171` | D5 | system |
 | kraftstoff.schaetzGlocke | `supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:231` | D5 | system |
-| kraftstoff.schaetzGlockeFuehren | `supabase/functions/ks-schaetz-waechter/index.ts:49` | D5 | system |
-| kraftstoff.lexofficeVoucherSenden | `supabase/functions/lexoffice-tankbeleg/index.ts:249` | D5 | system |
+| kraftstoff.schaetzGlockeFuehren | `supabase/functions/ks-schaetz-waechter/index.ts:94` | D5 | system |
+| kraftstoff.lexofficeVoucherSenden | `supabase/functions/lexoffice-tankbeleg/index.ts:352` | D5 | system |
 | kraftstoff.lexofficeTicken | `supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql:73` | D5 | system |
 | kv.spiegelFehlerMelden | `supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:154` | D5 | system |
 | leitstand.nachmessen | `src/modules/zwillingRegler/q1Konzept/regelschleife.js:63` | D5 | system |
 | ln.klaerungErinnern | `supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181` | D5 | system |
 | ln.kwFehltBuero | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:250` | D5 | system |
 | ln.kwFehltAlle | `supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:98` | D5 | system |
-| ln.mailVersenden | `supabase/functions/ln-mail/index.ts:177` | D5 | system |
-| ln.versandNachholenGlocke | `supabase/functions/ln-mail/index.ts:338` | D5 | system |
-| ln.unterschriftErinnern | `supabase/functions/ln-mail/index.ts:392` | D5 | system |
-| ln.eingangAblegen | `supabase/functions/ln-mail/index.ts:447` | D5 | system |
+| ln.mailVersenden | `supabase/functions/ln-mail/index.ts:235` | D5 | system |
+| ln.versandNachholenGlocke | `supabase/functions/ln-mail/index.ts:396` | D5 | system |
+| ln.unterschriftErinnern | `supabase/functions/ln-mail/index.ts:450` | D5 | system |
+| ln.eingangAblegen | `supabase/functions/ln-mail/index.ts:505` | D5 | system |
 | ln.mailTicken | `supabase/migrations/20261203001200_ln_mail.sql:593` | D5 | system |
 | ln.versandBeginnen | `supabase/migrations/20261203001200_ln_mail.sql:360` | D5 | system |
 | ln.freigabePruefen | `supabase/migrations/20261203001200_ln_mail.sql:447` | D5 | system |
@@ -1819,7 +1819,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | notation.stellungnahmeMaErinnern | `supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:231` | D5 | system |
 | notation.stellungnahmeDispoMelden | `supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:238` | D5 | system |
 | notify.taeglichErinnern | `supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:153` | D5 | system |
-| push.dispatch | `supabase/functions/push-dispatch/index.ts:432` | D5 | system |
+| push.dispatch | `supabase/functions/push-dispatch/index.ts:472` | D5 | system |
 | plan.ohneErsatzMelden | `supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:151` | D5 | system |
 | plan.ohneErsatzEskalieren | `supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:163` | D5 | system |
 | plan.planungsfallGlocke | `supabase/migrations/20261214130000_autopilot_planung.sql:172` | D5 | system |
@@ -1847,7 +1847,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | netz.vorschlag | `src/lib/zwilling/drahtT15.js:36` | D5 | system |
 | zwilling.ketteWocheGlocke | `supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:49` | D5 | system |
 | netz.vorschlagZeileSchreiben | `src/lib/zwilling/netzLauf.js:291` | D5 | system |
-| netz.vorschlaegeSchreiben | `supabase/functions/netz-vorschlaege/index.ts:101` | D5 | system |
+| netz.vorschlaegeSchreiben | `supabase/functions/netz-vorschlaege/index.ts:139` | D5 | system |
 | zwillingRegler.verteilungNeuLesen | `src/modules/zwillingRegler/laden.js:60` | D5 | system |
 | server.cron.au-fehlt-server | `supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36` | D5 | system |
 | server.cron.aufbewahrung-inventar | `supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:174` | D5 | system |
@@ -1909,7 +1909,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | server.edge.push-dispatch | — | D5 | system |
 | server.edge.tagesbericht-anhang-loeschen | — | D5 | system |
 | zwilling.bandVerlauf | `src/modules/zwillingRegler/verhalten/bandHandeln.js:159` | D5 | system |
-| ln.glocke | `supabase/functions/ln-mail/index.ts:158` | D5 | system |
+| ln.glocke | `supabase/functions/ln-mail/index.ts:216` | D5 | system |
 | netz.ausfuehren | `supabase/migrations/20261202000400_netz_perf_lauf.sql:199` | D5 | system |
 | netz.aktionAnlegen | `supabase/migrations/20261202000400_netz_perf_lauf.sql:146` | D5 | system |
 | netz.vorgangOeffnen | `supabase/migrations/20261202000400_netz_perf_lauf.sql:183` | D5 | system |

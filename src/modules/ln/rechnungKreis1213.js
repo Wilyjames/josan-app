@@ -19,11 +19,11 @@
 //     pas vivante) redevient « ohne RE ».
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { isRegStorno } from "../../lib/geld.js";
+import { isRegStorno, istGutschrift, gutschriftenMindern, istSammelZeile, nrmBst } from "../../lib/geld.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { bezahltNachNr, nrSchluessel } from "./rechnungBezahlt.js";
 import { lnBaustellenboxen } from "./management.js";
-import { rechnungZeitraum } from "./rechnung.js";
+import { rechnungZeitraum, rowAnrs } from "./rechnung.js";
 import { lnRecAkzeptiert } from "./logic.js";
 import { kastenHatAngenommenesDokument, annahmenAmDokument } from "./lnDokumentAngenommen.js"; import { berlinerTag } from "./klaerungFrist.js"; import { istWerktagRP } from "../tagesbericht/fristen.js";
 
@@ -54,16 +54,23 @@ export function rechnregMitZahlung(rechnreg, zuordnung) {
 }
 
 // ---------- ② ----------
+/** 24.12.2026 (falsche Alarme) : une facture dont tout l'argent est là, ou que ses avoirs couvrent, n'est plus en retard, même si son statut dit encore « offen ».
+ *  Prouvé par des montants lus (> 0) seulement ; un montant absent ne solde rien. `ab` = l'avoir déjà imputé, en cents nets. */
+function gedeckt(r, ab) {
+  const brutto = Number(r.brutto) || 0, netto = Number(r.netto) || 0;
+  if (brutto > 0 && (Number(r.eingB) || 0) >= brutto - 0.005) return true;
+  return netto > 0 && (Number(r.eingNetto) || 0) + (ab || 0) / 100 >= netto - 0.005;
+}
 /** Les factures échues ni payées ni stornées : [{ id, name, frist, grund, tage, stand }], la plus ancienne d'abord. */
 export function rechnungUeberfaelligListe(rechnreg, zuordnung, heute) {
   const h = tagOk(heute); if (!h) return [];
-  const idx = bezahltNachNr(zuordnung);
+  const idx = bezahltNachNr(zuordnung), abzug = gutschriftenMindern(zeilenVon(rechnreg)).abJeZeile;
   const gesehen = new Set();
   const out = [];
   for (const r of zeilenVon(rechnreg)) {
     if (!r || !clean(r.nr) || r.nichtMehrImRegister) continue;
     const f = tagOk(r.faellig);
-    if (!f || f >= h || isRegStorno(r.status) || bezahltVon(r, idx)) continue;
+    if (!f || f >= h || isRegStorno(r.status) || istGutschrift(r) || bezahltVon(r, idx) || gedeckt(r, abzug.get(r))) continue;
     const k = nrSchluessel(r.nr); if (gesehen.has(k)) continue; gesehen.add(k);
     const tage = tageZwischen(f, h);
     out.push({ id: clean(r.nr), name: `Rechnung ${clean(r.nr)}`, frist: f, tage, grund: `${tage} ${tage === 1 ? "Tag" : "Tage"} überfällig`, stand: "offen", baustelle: clean(r.baustelle) });
@@ -102,6 +109,19 @@ function fehltAb(annahme, sonntag) {
   return d > montag ? d : montag;
 }
 
+/** 24.12.2026 (falsche Alarme) : la facture de ce Kasten est au registre, seul son numéro manque au plan : elle ne « fehlt » pas. Certaine seulement :
+ *  même A-Nummer ou même Baustelle, UNE seule facture vivante (ni Storno, ni Gutschrift, ni Sammelrechnung), et sa Leistungszeit lue couvre tous les jours du Kasten. */
+function imRegister(rechnreg, box, block) {
+  const von = box.von ? isoDay(box.von) : "", bis = box.bis ? isoDay(box.bis) : ""; if (!von || !bis) return false;
+  const anrs = new Set((block.days || []).map((d) => clean(d && d.anr)).filter(Boolean)), titel = nrmBst(box.title);
+  const da = zeilenVon(rechnreg).filter((r) => {
+    if (!r || !clean(r.nr) || r.nichtMehrImRegister || isRegStorno(r.status) || istGutschrift(r) || istSammelZeile(r)) return false;
+    const ra = rowAnrs(r); if (!((anrs.size && [...anrs].every((a) => ra.includes(a))) || (titel && nrmBst(r.baustelle) === titel))) return false;
+    const z = rechnungZeitraum(r); return z.hat && isoDay(z.von) <= von && isoDay(z.bis) >= bis;
+  });
+  return new Set(da.map((r) => nrSchluessel(r.nr))).size === 1;
+}
+
 /** « Rechnung fehlt » de toutes les semaines : [{ baustelle, key, datum, grund, nr }] (key = `${tag}|${bi}`, comme rechnungOffenListe). */
 export function rechnungFehltAlleWochen(weeks, { lnState = {}, dokumente = null, rechnreg = null, heute = "", fensterTage = 90 } = {}) {
   const h = tagOk(heute); if (!h) return [];
@@ -122,6 +142,7 @@ export function rechnungFehltAlleWochen(weeks, { lnState = {}, dokumente = null,
       const hatRe = !!nr || box.reFlag;
       const gestorniert = !!nr && storno.has(nrSchluessel(nr));
       if (hatRe && !gestorniert) continue;
+      if (!hatRe && imRegister(rechnreg, box, b)) continue;
       if (!gestorniert && h < fehltAb(lnAnnahmeTag(lnState, dokumente, kasten), so)) continue;   // une facture stornée existait déjà : elle manque tout de suite
       out.push({ baustelle: box.title, key: kasten, datum: box.bis || null, grund: gestorniert ? "storniert" : "ohne_re", nr: gestorniert ? nr : "" });
     }

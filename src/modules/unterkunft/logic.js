@@ -1940,6 +1940,7 @@ export function zahlungStatus(z, datum = new Date()) {
   const ist = +(z && z.betragIst) || 0;
   if (ist >= soll && soll > 0) return "Bezahlt";
   if (ist > 0) return "Teilbezahlt";
+  if (!(soll > 0)) return "Geplant";   // 24.12.2026 (falsche Alarme) : « Miete Überfällig … 0,00 € offen » : ohne Betrag ist nichts überfällig
   const heute = tag(datum), faellig = tag(z && z.faelligAm);
   if (faellig && faellig < heute) return "Überfällig";
   if (faellig && faellig === heute) return "Fällig";
@@ -1978,6 +1979,15 @@ export const zahlungBetragFehler = (text) => {
  *  `replace(",", ".")` (1,20 €) ; « 1.234,56 » passait la garde puis partait
  *  en NaN. Une seule lecture : celle-ci. `null` = illisible. */
 export const zahlungBetragZahl = (text) => zahlAusDe(text);
+
+/** 24.12.2026 (falsche Alarme) — « Vertrag endet » alors que la suite est déjà signée : un autre contrat vivant de la même maison commence au plus tard
+ *  le lendemain de la fin et va plus loin. Il n'y a alors plus rien à décider. Miroir au serveur : uk_fristen_soll. */
+export function vertragFortgesetzt(v, vertraege = []) {
+  const ende = tag(v && v.bis); if (!ende || !v.unterkunftId) return false;
+  const d = new Date(ende + "T12:00:00"); d.setDate(d.getDate() + 1); const danach = isoDay(d);
+  return (vertraege || []).some((w) => w && w !== v && w.id !== v.id && w.unterkunftId === v.unterkunftId && clean(w.status) !== "Beendet" && !vertragStorniert(w)
+    && tag(w.von) && tag(w.von) <= danach && (!tag(w.bis) || tag(w.bis) > ende));
+}
 
 /** La date limite pour résilier : Vertragsende − Kündigungsfrist. */
 export function kuendigungsDeadline(v) {

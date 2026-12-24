@@ -189,7 +189,7 @@ export function RelaisKarte({ r }) {
   );
 }
 
-const reiterZu = (view, regel) => { const r = view === "ln" && zwillingEinsAn() ? reiterFuer(regel) : null; return r ? { unteransicht: r } : {}; };   /* S5 1223 (A2) : « LN fehlt » öffnet den Reiter « Fehlend » ; AUS : wie gestern */ const ZAHL_FMT = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "");
+const reiterZu = (view, regel) => { const r = view === "ln" && zwillingEinsAn() ? (regel === "rechnung_fehlt" ? "rechnung" : reiterFuer(regel)) : null; return r ? { unteransicht: r } : {}; };   /* S5 1223 (A2) : « LN fehlt » öffnet den Reiter « Fehlend » ; AUS : wie gestern */ const ZAHL_FMT = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "");
 
 /** Eine Zahl mit ihrem Wort, als Stat : Wert oben, Wort darunter. */
 function Stat({ zahl, wort, anker }) {

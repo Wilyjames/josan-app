@@ -4,7 +4,7 @@ import { wochenStatus } from "../../../../../modules/bestaetigung/logic.js";
 import { weekEinsaetze } from "../../../../woche.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 import { isoDay, dayDate } from "../../../../dates.js";
-import { satz, zahlWort, datum, tagWort, txt, liste, einmal, zeitpunkt, plusTage, tagVon, istOrt, istPerson, uhr, zeitraum, inZeit, wochenIn, nichtGelesen } from "../werkzeug.js";
+import { satz, zahlWort, datum, tagWort, txt, liste, einmal, zeitpunkt, plusTage, tagVon, istOrt, istPerson, uhr, zeitraum, inZeit, wochenIn, nichtGelesen, ohnePlan } from "../werkzeug.js";
 import { seitWann } from "./planung.js";
 import { abteilungIn } from "./koordination.js";
 
@@ -34,7 +34,7 @@ export const KOMMUNIKATION = {
     titel: "Unbeantwortete Nachrichten", quelle: "Postfächer der Abteilungen, die dein Profil lesen darf", braucht: ["chatFaeden"],
     leser(x) {
       const { faeden, abteilungen } = x.q.chatFaeden, ab = abteilungIn(x.f.text), h = stundenIn(x.f.text), ms = x.jetzt.getTime();
-      if (!liste(abteilungen).length) return nichtGelesen(this.titel, "Dein Profil hat kein eigenes Postfach für Mitarbeiter.", MSGS);
+      if (!liste(abteilungen).length) return { gemessen: false, recht: true, kopf: "Dein Profil hat kein eigenes Postfach für Mitarbeiter.", zeilen: [], ziel: MSGS };
       const l = liste(faeden).filter((f) => !f.archiviert && !f.vomBuero && (!ab || f.abteilungId === ab.id) && (!x.f.person || istPerson(x, f.wer, f.maId)))
         .map((f) => ({ ...f, min: (ms - Date.parse(f.letzteTs)) / 60000 })).filter((f) => f.min >= h * 60).sort((a, b) => b.min - a.min);
       const grenze = "Gezählt ist jede letzte Nachricht eines Mitarbeiters ohne Antwort danach, auch wenn sie keine Frage ist.", wo = ab ? ` an ${ab.label}` : "";
@@ -48,7 +48,7 @@ export const KOMMUNIKATION = {
     leser(x) {
       const ziel = { view: "unbest" }, z = x.f.zeit.genannt ? zeitraum(x.f) : null, zeilen = [];
       const W = (z ? wochenIn(x, z) : x.weeks).filter((y) => y && y.monday && isoDay(dayDate(y.monday, 6)) >= x.heute);
-      if (!W.length) return nichtGelesen(this.titel, "Für diesen Zeitraum ist kein Wochenplan geladen, der noch kommt.", ziel);
+      if (!W.length) return ohnePlan(x, this.titel, null, ziel);
       for (const w of W) {
         const st = wochenStatus(w, x.q.bestStand.conf, x.q.bestStand.conf2);
         for (const e of weekEinsaetze(w)) {

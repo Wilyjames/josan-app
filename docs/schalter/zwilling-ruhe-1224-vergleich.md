@@ -24,3 +24,10 @@ Plan non chargé, clé de la Zielsuche (`concept:v2_inverse_reel_1219`) éteinte
 ## Essais
 
 `src/modules/v2/ansicht/inverse/__tests__/vergleich-ruhe-1224.test.jsx` (6).
+
+## Ajouté le 24.12., après le relevé de CSS-BUERO (`prets/RELEVE-JUMEAUX-1224.md`), même clé
+
+- Carte « Warum geht es nicht weiter? » : quand rien ne bloque, la question et sa réponse (« Alles geht weiter ») se contredisaient. Clé allumée : le titre est « Alles geht weiter », la phrase « Kein Punkt hängt fest. ». Quand quelque chose bloque, la question reste.
+- Les pages d'hier portaient en grand titre « Zwilling-Steuerung », déjà dit par l'onglet. Clé allumée : « Alle weiteren Einstellungen ». Les pages restent là, sans clic.
+- Leurs onglets sortaient de l'écran à 768 et 1024 sans signe. Clé allumée, à partir de 44 rem : ils passent à la ligne, aucun n'est caché.
+- La longue phrase de la carte des variantes était en gros gras. Clé allumée : taille et graisse du texte courant ; la décision est dans la carte du haut.
