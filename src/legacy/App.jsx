@@ -4687,7 +4687,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
       if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"instant",block:"start"});
     }catch{/* un sélecteur refusé ne coûte jamais la navigation */}});}
     catch{/* pas de rAF (banc, rendu serveur) : la vue est ouverte, cela suffit */}};
-  const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);setTabZiel(tabZielFuer(v,ziel,allow));if(v==="plan"&&ziel&&ziel.regel==="rechnung_fehlt"&&/^\d{4}-\d{2}-\d{2}$/.test(ziel.tag||"")){const zi=weekIndexForDate(data,new Date(ziel.tag+"T12:00:00"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */if(v==="stamm"&&stammdatenStartSucheAn()&&stammStartSetzen(ziel))zumAnker("stammdaten.mitarbeiter-suche");   /* F1 VT2609 #26 : sous la clé, le nom reçu sème la recherche ; sans nom, la recherche revient vide */
+  const go=(v,ziel)=>{if(ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel({...ziel,genau:false,view:v});return true;}/* FONCTIONS-1 24.12 : une cible exacte (la personne, la Schicht) passe par la porte qui sait la poser */if(rechtNochDa()&&allow.includes(v)){setView(v);setTabZiel(tabZielFuer(v,ziel,allow));if(v==="plan"&&ziel&&ziel.regel==="rechnung_fehlt"&&/^\d{4}-\d{2}-\d{2}$/.test(ziel.tag||"")){const zi=weekIndexForDate(data,new Date(ziel.tag+"T12:00:00"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */if(v==="stamm"&&stammdatenStartSucheAn()&&stammStartSetzen(ziel))zumAnker("stammdaten.mitarbeiter-suche");   /* F1 VT2609 #26 : sous la clé, le nom reçu sème la recherche ; sans nom, la recherche revient vide */
     if(ziel&&ziel.anker)zumAnker(ziel.anker);
     return true;}
     if(!rechtNochDa()){props.toast&&props.toast(
@@ -15046,7 +15046,7 @@ function KraftstoffFuelView(props){
       {/* P5 (Wortlaut 18.07 : « tout le menu fuhrpark qui est dans kraftstoff doit
           être transféré au profil fuhrpark et effacé de kraftstoff ») : le cockpit
           Fuhrpark n'est PLUS ici — il vit dans le profil Fuhrpark (drole fuhrpark). */}
-      <button className={seg==="v1"?"on":""} onClick={()=>setSeg("v1")}><LinienIcon name="chart" size={16}/> {tt("Auswertung (Wochen-Tabelle)")}</button>
+      <button className={seg==="v1"?"on":""} data-anker="kraftstoff.auswertung" onClick={()=>setSeg("v1")}><LinienIcon name="chart" size={16}/> {tt("Auswertung (Wochen-Tabelle)")}</button>
     </div>}
     {seg==="leitstand"&&fgKonflikte.length>0&&<section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
@@ -15251,7 +15251,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     <div className="plan-toolbar no-print">
       <div className="seg2">
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche")}</button>
-        <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf & Bericht")}</button>
+        <button className={seg==="verlauf"?"on":""} data-anker="kraftstoff.verlauf" onClick={()=>setSeg("verlauf")}>{tt("Verlauf & Bericht")}</button>
         <button className={seg==="adressen"?"on":""} onClick={()=>setSeg("adressen")}>{reiterEmoji("📍 ")}{tt("Adressen")}</button></div>
       {seg==="verlauf"&&<div className="conf-pill">{known.length}/{rowsAll.length} {tt("Wochen berechnet")}</div>}
       {seg==="adressen"&&<div className="conf-pill">{adrCount}/{baustellen.length} {tt("Adressen erfasst")}</div>}
