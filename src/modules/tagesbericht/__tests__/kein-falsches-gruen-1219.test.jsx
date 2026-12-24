@@ -142,10 +142,7 @@ describe("⑥ lot B · écrans", () => {
     expect(q).toContain("{...(keinFalschesGruenAn() && qs.some((q) => q && q.isError) ? { nichtGelesen: true } : {})} />;");
   });
   it("Rückzahlungen : Durchführung non lue → plus de « alles sauber » (sous la clé) ; le Leitstand épinglé n'est pas touché", () => {
-    // A4 23.12 (COORD4) : la bande « Tankbelege fehlen » ne répète plus les noms sous ressourcen:info_1223 — trois compléments nommés, l'expression d'hier rendue mot pour mot ; ni calcul ni droit
-    const ohneInfo = (t) => [[' import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 : qui, combien et depuis quand sont dans la ligne du Zwilling, une seule fois */', ""],
-      ['infoAn() ? tt(ohneBeleg.length === 1 ? "Tankbeleg fehlt" : "Tankbelege fehlen") : ', ""], ["{infoAn() ? null : personen", "{personen"], ["{!infoAn() && personen", "{personen"]].reduce((x, [k, v]) => { expect(x.split(k).length, k).toBe(2); return x.replace(k, v); }, t);
-    expect(ohneReiterEmoji(ohneInfo(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")).toBe(execFileSync("git", ["show", `${PROD}:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
+    expect(ohneReiterEmoji(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")).toBe(execFileSync("git", ["show", `${PROD}:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
     const z = vorMa3Zeilen("LeitstandRueckzahlungen.jsx", lies("src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx"));
     expect(z).toContain("const durchUngelesen = keinFalschesGruenAn() && ((st) => ");
     expect(z).not.toMatch(/useQuery\(/);
