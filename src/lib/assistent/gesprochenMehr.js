@@ -3,7 +3,7 @@
 //  Un bloc par métier, lu avant les listes de gesprochen.js. Les outils (B, P, Z, ZEIT …) viennent de là : une seule écriture des mots du temps.
 //  Une question dont la donnée n'existe pas dans l'app va à koo-f7 : la réponse le dit, au lieu d'une réponse à côté.
 // ============================================================
-import { freiSaetze } from "./gesprochenFrei1224.js"; import { smartSaetze } from "./gesprochenSmart1224.js";
+import { freiSaetze } from "./gesprochenFrei1224.js"; import { smartSaetze } from "./gesprochenSmart1224.js"; import { zwillingSaetze } from "./gesprochenZwilling1224.js";
 const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
 const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
@@ -12,7 +12,7 @@ const GELD = ["statistiker", "chefin", "master", "projektmanager", "verwaltung",
 const VERW = ["verwaltung"];
 const TAG = "(heute|morgen|übermorgen|(?:am |an diesem |diesen |nächsten |am nächsten |kommenden |am kommenden )?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const GANZ = ["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"];
-export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...smartSaetze({ B, P, Z }), ...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
+export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...zwillingSaetze({ B, Z }), ...smartSaetze({ B, P, Z }), ...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
   // Z0 24.12 (COORD) : « Was ist am Freitag? » : der wirkliche Tag (Plan, Abwesende, Löcher) statt « Diese Frage kenne ich nicht »
   B(`was (?:ist|steht|liegt|läuft|passiert|haben wir|gibt es|geht)(?: denn| so| alles| bei uns)* ${TAG}(?: los| an| geplant| im plan| alles| so| bei uns| denn)*`, Z("plan-f28", "tageslage $1"), GANZ),
   B(`wie (?:sieht|schaut)(?: es| der plan| der tag)?(?: denn)? ${TAG}(?: denn)? aus`, Z("plan-f28", "tageslage $1"), GANZ),
@@ -33,8 +33,13 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`(?:ist|sind|klappt|geht) (?:die |unsere |alle )?(?:schichten|schicht|das|der plan|einsätze|einsatz)${ZEIT}(?: so| denn| wirklich)*(?: möglich| machbar| zu schaffen| durchführbar| abgesichert| gesichert| besetzt und bereit)`, Z("plan-f28", "$1"), GANZ),
   // Chef 24.12., 18:44, Recht 6 : die Verwaltung fragt nach den fehlenden Dokumenten des PERSONALS (nicht der Audit-Mappe) und nach dem Verlauf einer Person in IHREM Bereich
   B(`(?:welche|was für|wo|bei wem|wem)(?: sind)? ?(?:dokumente|unterlagen|papiere|nachweise|scheine|pflichtnachweise|pflicht-nachweise) fehl(?:en|t)(?: uns| noch| gerade| denn| bei uns| beim personal| im personal| bei den mitarbeitern| bei den leuten| vom personal| in der personalakte| in den personalakten| in den akten| dokumente| unterlagen| nachweise)*`, Z("pers-f2", "dokumente personal"), VERW),
-  [...B(`(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)?(?: den| der| im)? ?verlauf (?:von|für|zu) (.+?)${ZEIT}`, Z("dok-f3", "wer geaendert 〔$1〕$2"), VERW), 1],
-  [...B(`(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)?(?: den| der| im)? ?verlauf (?:von|für|zu) (.+?) in (?:dieser|der) woche`, Z("dok-f3", "wer geaendert 〔$1〕 diese woche"), VERW), 1],
+  [...B(`(?:(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)? ?)?(?:den |der |im )?verlauf (?:von|für|zu) (.+?)${ZEIT}`, Z("dok-f3", "wer geaendert 〔$1〕$2"), VERW), 1],
+  [...B(`(?:(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)? ?)?(?:den |der |im )?verlauf (?:von|für|zu) (.+?) in (?:dieser|der) woche`, Z("dok-f3", "wer geaendert 〔$1〕 diese woche"), VERW), 1],
+  [...B(`was ist${ZEIT} (?:mit|bei) (.+?)${ZEIT} passiert`, Z("dok-f3", "wer geaendert 〔$2〕$1$3"), VERW), 2],
+  [...B(`wer hat${ZEIT} (?!.*(?:lohn|gehalt|stundensatz))(.+?) (?:von|bei) (.+?)${ZEIT} geändert`, Z("dok-f3", "wer geaendert 〔$3〕$1$4"), VERW), 3],
+  B(`(?:wem|bei wem) fehl(?:en|t)(?: noch| gerade| denn)*(?: ein| eine| einen)? (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?)`, Z("pers-f2", "dokumente personal"), VERW),
+  [...B(`(?:welche|was für) (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?) fehl(?:en|t)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f2", "dokumente personal 〔$1〕"), VERW), 1],
+  [...B(`fehl(?:en|t)(?: noch)? (?:bei )?(.+?)(?: noch)?(?: ein| eine| etwas| irgendein)? (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?)`, Z("pers-f2", "dokumente personal 〔$1〕"), VERW), 1],
   [...B(`was (?:wurde|hat sich)${ZEIT} (?:bei|an|für) (.+?)${ZEIT} geändert`, Z("dok-f3", "wer geaendert 〔$2〕$1$3"), VERW), 2],
   // Leistungsnachweise und Dateien, wie P1 sie im Büro gefragt hat (24.12.)
   B(`welche[rsn]? ${NACHWEIS} (?:muss|soll|kann|müssen|sollen) (?:ich|wir)(?: heute| noch| jetzt)* (?:prüfen|kontrollieren|anschauen|ansehen|freigeben)`, Z("ln-f7")),

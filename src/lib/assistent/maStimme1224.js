@@ -6,7 +6,7 @@
 //  RIEN N'EST DEVINÉ : chaque mot doit être connu dans UNE langue (une idée ou un mot de remplissage). Un seul mot inconnu, un « ne … pas »,
 //  le nom d'un collègue : null, et la phrase suit le chemin d'hier. Un ordre ouvre seulement sa carte, qui attend le « Ja ».
 // ============================================================
-import { falten } from "./handelnSprachen.js"; import { MEHR } from "./maStimmeWorte1224.js";
+import { falten } from "./handelnSprachen.js"; import { MEHR } from "./maStimmeWorte1224.js"; import { TAG } from "./maStimmeTag1224.js";
 
 /** Idée → mots, écrits pliés (sans accent). « * » : la suite du mot est libre. Les groupes de mots passent avant les mots seuls. */
 const LEX = Object.freeze({
@@ -71,65 +71,80 @@ const LEX = Object.freeze({
     zeit: { heute: "azi|astazi|in seara asta|diseara|la noapte", morgen: "maine", uebermorgen: "poimaine", woche: "saptamana asta|saptamana aceasta", nwoche: "saptamana viitoare", monat: "luna asta|luna aceasta", vmonat: "luna trecuta", tage: ["luni", "marti", "miercuri", "joi", "vineri", "sambata", "duminica"] },
   },
 });
-const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"], ZEITWORT = { heute: "heute", morgen: "morgen", uebermorgen: "übermorgen", woche: "diese Woche", nwoche: "nächste Woche", monat: "diesen Monat", vmonat: "letzten Monat" };
+const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"], ZEITWORT = { gestern: "gestern", heute: "heute", morgen: "morgen", uebermorgen: "übermorgen", woche: "diese Woche", nwoche: "nächste Woche", monat: "diesen Monat", vmonat: "letzten Monat" };
 
-const flach = (s) => falten(String(s == null ? "" : s)).replace(/[’`´]/g, "'").replace(/[?!…„“”":;()]/g, " ").replace(/,/g, " ").replace(/(\D)\.(?=\s|$)/g, "$1 ").replace(/\s+/g, " ").trim();
+const flach = (s) => falten(String(s == null ? "" : s)).replace(/[’`´]/g, "'").replace(/€/g, " euro ").replace(/(\d{1,2})\s?h\s?(\d{2})\b/g, "$1:$2").replace(/(\d{1,2})\s?h\b/g, "$1").replace(/(\d)'\p{L}+/gu, "$1").replace(/:(?!\d\d)/g, " ").replace(/[?!…„“”";()]/g, " ").replace(/,/g, " ").replace(/(\D)\.(?=\s|$)/g, "$1 ").replace(/\s+/g, " ").trim();
 /** Par langue : tous les groupes de mots, les plus longs d'abord ; chaque entrée porte son idée ("" : remplissage) ou son temps. */
 const TAFEL = {};
 function tafel(l) {
   if (TAFEL[l]) return TAFEL[l]; const L = LEX[l], aus = [], dazu = (woerter, was) => { for (const w of woerter.split("|")) { const f = flach(w.replace(/\*/g, "§")).replace(/§/g, "*"); if (f) aus.push({ t: f.split(" "), was, stern: f.includes("*") }); } };
   for (const [k, w] of Object.entries(L)) { if (k === "fuell") dazu(w, ""); else if (k === "zeit") { for (const [z, x] of Object.entries(w)) { if (z === "tage") x.forEach((y, i) => dazu(y, `@${TAGE[i]}`)); else dazu(x, `@${ZEITWORT[z]}`); } } else dazu(w, k); }
-  for (const [k, w] of Object.entries(MEHR[l] || {})) if (w) dazu(w, k === "fuell" ? "" : k === "zeit_nwoche" ? `@${ZEITWORT.nwoche}` : k);
+  for (const Q of [MEHR, TAG]) for (const [k, w] of Object.entries(Q[l] || {})) if (w) dazu(w, k === "fuell" ? "" : k.startsWith("zeit_") ? `@${ZEITWORT[k.slice(5)]}` : k);
   aus.sort((a, b) => b.t.length - a.t.length || (a.was ? 0 : 1) - (b.was ? 0 : 1) || (a.stern ? 1 : 0) - (b.stern ? 1 : 0)); TAFEL[l] = aus; return aus;
 }
 const DATUM = /^\d{1,2}\.\d{1,2}(?:\.(?:\d{2,4})?)?$/u;
+/** « 7 », « 15:30 », « 15.30 » (kein Datum : keinen Monat 30) : eine Zahl, die nur die Regeln lesen, die eine erwarten. */
+const UHR = /^\d{1,3}(?:[:.]\d{2})?$/u, istDatum = (w) => { const m = DATUM.exec(w) && /^(\d+)\.(\d+)/u.exec(w); return !!m && Number(m[2]) >= 1 && Number(m[2]) <= 12 && Number(m[1]) >= 1 && Number(m[1]) <= 31; };
 const passt = (muster, wort) => { if (muster === "*") return true; if (!muster.endsWith("*")) return muster === wort; const m = muster.slice(0, -1); return wort.startsWith(m); };
 /** L'élision et le trait d'union : « j'ai », « l'adresse », « spune-mi » se lisent entiers d'abord, puis coupés. */
 const teile = (s) => s.split(" ").flatMap((w) => (/^(?:l|d|j|m|qu|s|n|t)'(?=.)/.test(w) && !/^(?:d'ici)$/.test(w) ? [w.slice(0, w.indexOf("'") + 1), w.slice(w.indexOf("'") + 1)] : [w])).filter(Boolean);
 
-/** Les idées d'une phrase dans une langue, ou null dès qu'un mot n'est pas connu. */
-export function ideen(roh, l) {
-  const w = teile(flach(roh)), T = tafel(l), da = new Set(), zeit = [], daten = []; if (!w.length || w.length > 22) return null;
+/** Les idées d'une phrase dans une langue, ou null dès qu'un mot n'est pas connu. `zeitZuerst` : le jour est sorti d'abord (« kto mnie DZISIAJ zabiera »). */
+export function ideen(roh, l, zeitZuerst = false) {
+  let w = teile(flach(roh)); const T = tafel(l), da = new Set(), zeit = [], daten = [], zahlen = []; if (!w.length || w.length > 22) return null;
+  if (zeitZuerst) { const Z = T.filter((e) => e.was.startsWith("@")), rest = []; for (let i = 0; i < w.length;) { const z = Z.find((e) => e.t.length <= w.length - i && e.t.every((m, j) => passt(m, w[i + j]))); if (z) { if (!zeit.includes(z.was.slice(1))) zeit.push(z.was.slice(1)); i += z.t.length; } else { rest.push(w[i]); i += 1; } } if (!zeit.length || !rest.length) return null; w = rest; }
   for (let i = 0; i < w.length;) {
-    if (DATUM.test(w[i])) { daten.push(w[i]); i += 1; continue; }
+    if (istDatum(w[i])) { daten.push(w[i]); i += 1; continue; } if (UHR.test(w[i])) { zahlen.push(w[i].replace(".", ":")); i += 1; continue; }
     const x = T.find((e) => { const t = e.gross || (e.gross = teile(e.t.join(" "))); return i + t.length <= w.length && t.every((m, j) => passt(m, w[i + j])); }); if (!x) return null;
     if (x.was.startsWith("@")) { if (!zeit.includes(x.was.slice(1))) zeit.push(x.was.slice(1)); } else if (x.was) { da.add(x.was); if (x.gross.includes("*")) { const mitte = w.slice(i, i + x.gross.length)[x.gross.indexOf("*")]; const y = T.find((e) => e.t.length === 1 && passt(e.t[0], mitte)); if (!y) return null; if (y.was.startsWith("@")) { if (!zeit.includes(y.was.slice(1))) zeit.push(y.was.slice(1)); } else if (y.was) da.add(y.was); } }
     i += x.gross.length;
   }
-  return { da, zeit, daten };
+  return { da, zeit, daten, zahlen };
 }
 
 const am = (z) => (TAGE.includes(z) ? `am ${z}` : z), mitZ = (z) => (z ? ` ${am(z)}` : "");
 const THEMA = { VERTRAG: "meinem Vertrag", LOHN: "meiner Lohnabrechnung", URLAUB: "meinem Urlaub", STD: "meinen Stunden", UEBER: "meinen Überstunden", GELD: "meinem Lohn", VOR: "meinem Vorschuss", PSA: "meiner Schutzkleidung", KURS: "meiner nächsten Schulung", SCHICHT: "meiner Schicht", SCHLAF: "meiner Unterkunft", AUTO: "meinem Auto", FS: "meinem Führerschein" };
 /** [idées nécessaires (« A/B » : l'une d'elles), idées permises en plus, la phrase allemande]. Une idée en trop : la règle ne vaut pas. L'ordre compte. */
+const HEUTE = (z) => !z || z === "heute", TAGNAH = (z) => HEUTE(z) || z === "morgen";
 const REGELN = [
+  ["DANKE", "OK", (z) => (TAGNAH(z) ? "Danke" : null)],
+  ["GEARB/ARBEIT", "BIS ARBEIT", (z, d, da, n) => ((HEUTE(z) || z === "gestern") && n.length === 2 && (da.has("GEARB") || z === "heute") ? `Ich habe ${z || "heute"} von ${n[0]} bis ${n[1]} gearbeitet` : null), 2],
+  ["VOR", "WILL KRIEG", (z, d, da, n) => (!z && n.length === 1 && da.has("WILL") ? `Ich brauche einen Vorschuss von ${n[0]} Euro` : null), 1],
+  ["ORT", "BAU KOMM OK", (z) => (HEUTE(z) ? "Ich bin vor Ort" : null)], ["UNTERWEGS", "KOMM BAU ARBEIT FAHREN JA OK", (z) => (HEUTE(z) ? "Ich bin unterwegs" : null)],
+  ["FERTIG", "ENDE ARBEIT SCHICHT BAU FAHREN", (z) => (HEUTE(z) ? "Ich mache Feierabend" : null)],
+  ["PAUSE", "WANN BIS VIEL OFFEN", (z, d, da) => (TAGNAH(z) && da.size > 1 ? "Wann habe ich Pause?" : null)], ["WC", "WO BAU ZEIG FEHLT", (z) => (HEUTE(z) ? "Wo ist die Toilette?" : null)],
+  ["KAPUTT AUTO", "FAHREN", (z) => (HEUTE(z) ? "Das Auto ist kaputt" : null)], ["MAT FEHLT", "BAU WILL", (z) => (HEUTE(z) ? "Hier fehlt Material" : null)],
+  ["BELEG", "KRIEG OK FEHLT ORT TANK DA", (z) => (z ? null : "Ist mein Tankbeleg angekommen?")],
+  ["NIMM", "WAS WELCH WILL PSA MAT ARBEIT SCHICHT BAU", (z, d, da) => (/Woche|Monat/.test(z) || !(da.has("WAS") || da.has("WELCH") || da.has("NIMM")) ? null : `Welche PSA brauche ich${mitZ(z)}?`)],
   ["ABEND ARBEIT/WO/SCHICHT/BAU", "SAG ZEIG WO WANN ARBEIT SCHICHT BAU FOLGE WELCH FAHREN", (z) => (!z || z === "morgen" ? "Sag mir jeden Abend, wo ich morgen arbeite" : null)],
   ["FRAG", `WILL WAS OK ${Object.keys(THEMA).join(" ")}`, (z, d, da) => { const t = Object.keys(THEMA).filter((k) => da.has(k)); return !z && t.length === 1 ? `Frag das Büro nach ${THEMA[t[0]]}` : null; }],
-  ["KRANK", "NKOMM", (z) => (!z || z === "heute" ? "Ich bin krank" : null)],
+  ["KRANK", "NKOMM", (z) => (HEUTE(z) ? "Ich bin krank" : z === "morgen" ? "Ich bin morgen krank" : null)],
   ["NKOMM", "", (z) => (!z ? "Ich komme nicht" : ["heute", "morgen"].includes(z) ? `Ich komme ${z} nicht` : null)],   // die Antwort fragt nach krank und nennt die Einsatzleitung ; nichts wird gesendet
-  ["SPAET", "STAU KOMM", (z) => (!z || z === "heute" ? "Ich komme später" : null)],
+  ["SPAET", "STAU KOMM FAHREN", (z) => (!z || z === "heute" ? "Ich komme später" : null)],
   ["ZUSAGE SCHICHT", "JA OK KOMM", (z) => `Bestätige meine Schicht${mitZ(z)}`],
   ["JA SCHICHT", "WILL OK KOMM", (z) => `Bestätige meine Schicht${mitZ(z)}`], ["SCHICHT KOMM", "OK JA WILL", (z) => `Bestätige meine Schicht${mitZ(z)}`], ["KOMM JA", "OK", (z) => `Bestätige meine Schicht${mitZ(z)}`],
   ["URLAUB OK", "KRIEG CHEF", (z) => (z ? null : "Ist mein Urlaub genehmigt?")],
   ["URLAUB VIEL/REST", "VIEL REST WAS", (z) => (z ? null : "Wie viel Urlaub habe ich noch?")],
+  ["FREI WILL", "", (z, d) => (!z && d.length === 2 ? `Ich möchte Urlaub vom ${d[0]} bis ${d[1]}` : null)],
   ["URLAUB", "WILL ZEIG", (z, d, da) => (z ? null : d.length === 2 ? `Ich möchte Urlaub vom ${d[0]} bis ${d[1]}` : !d.length && da.has("WILL") ? "Ich möchte Urlaub beantragen" : null)],
   ["VOR OK", "CHEF", (z) => (z ? null : "Ist mein Vorschuss genehmigt?")],
   ["VOR", "WILL KRIEG", (z, d, da) => (z || !da.has("WILL") ? null : "Ich brauche einen Vorschuss")],
   ["TANKG OK", "GELD WILL CHEF", (z) => (z ? null : "Ist mein Tankgeld genehmigt?")], ["TANK OK", "GELD WILL CHEF", (z) => (z ? null : "Ist mein Tankgeld genehmigt?")],
   ["TANKG/TANK", "WILL GELD OFFEN TANK AUTO", (z, d, da) => ((z && z !== "heute") || (!da.has("WILL") && !da.has("TANK")) ? null : "Ich muss tanken")],
   ["VERTRAG", "WO ZEIG WILL", (z) => (z ? null : "Wo ist mein Vertrag?")],
+  ["PSA WELCH/WAS", "WILL SCHICHT ARBEIT KURS WELCH WAS", (z) => (/Woche|Monat/.test(z) ? null : `Welche PSA brauche ich${mitZ(z)}?`)],
   ["PSA", "KRIEG WO OK", (z) => (z ? null : "Habe ich meine Schutzkleidung bekommen?")],
   ["KURS", "WANN NAECHST WELCH FAHREN", (z) => (z ? null : "Wann ist meine nächste Schulung?")],
   ["FS", "WANN AB BIS ENDE VIEL", (z) => (z ? null : "Wann läuft mein Führerschein ab?")],
   ["LN", "FEHLT OFFEN WO", (z) => (z ? null : "Fehlt noch ein Leistungsnachweis von mir?")],
   ["LOHN", "WO GELD ZEIG", (z) => (z ? null : "Wo ist meine Lohnabrechnung?")],
-  ["GELD WANN", "KRIEG", (z) => (z ? null : "Wann kriege ich mein Geld?")],
+  ["GELD WANN", "KRIEG WILL", (z) => (z ? null : "Wann kriege ich mein Geld?")],
   ["UEBER", "VIEL STD WAS", (z) => (z ? null : "Wie viele Überstunden habe ich?")],
   ["STD", "VIEL ARBEIT", (z) => (!z || /Woche|Monat/.test(z) ? `Wie viele Stunden habe ich${z ? ` ${z}` : " diesen Monat"}?` : null)],
   ["SCHLAF", "WO WELCH", (z) => `Wo schlafe ich${mitZ(z || "heute")}?`],
-  ["RUF", "WER WELCH WO WILL PROBLEM CHEF", (z) => (z ? null : "Wen kann ich anrufen?")],
-  ["CHEF WER", "", (z) => (z ? null : "Wer ist mein Teamleiter?")], ["CHEF", "WER", (z, d, da) => (z || !da.has("WER") ? null : "Wer ist mein Teamleiter?")],
-  ["ADRESSE", "BAU WELCH WAS WO ZEIG WILL", (z) => `Wie ist${mitZ(z)} die Adresse der Baustelle?`],
+  ["RUF", "WER WELCH WO WILL PROBLEM CHEF ZEIG BAU OK", (z) => (z ? null : "Wen kann ich anrufen?")],
+  ["CHEF WER", "BAU", (z) => (!z ? "Wer ist mein Teamleiter?" : TAGNAH(z) ? `Wer ist ${z} mein Teamleiter?` : null)], ["CHEF", "WER", (z, d, da) => (z || !da.has("WER") ? null : "Wer ist mein Teamleiter?")],
+  ["ADRESSE", "BAU WELCH WAS WO ZEIG SAG WILL", (z) => `Wie ist${mitZ(z)} die Adresse der Baustelle?`],
   ["TREFF", "WO WELCH WAS", (z) => `Wo ist${mitZ(z)} der Treffpunkt?`],
   ["FMIT", "AUTO", (z) => `Mit wem fahre ich${mitZ(z || "morgen")}?`], ["HOLT", "AUTO", (z) => `Mit wem fahre ich${mitZ(z || "morgen")}?`],
   ["MITWEM FAHREN/LOS", "WER AUTO", (z) => `Mit wem fahre ich${mitZ(z || "morgen")}?`],
@@ -150,25 +165,35 @@ const REGELN = [
   ["WANN", "", (z) => (z && !/Woche|Monat/.test(z) ? `Wann fange ich${mitZ(z)} an?` : null)],
   ["OFFEN", "WAS WILL REST", (z) => (!z || z === "heute" ? "Was ist für mich offen?" : `Was arbeite ich${mitZ(z)}?`)],
   ["ARBEIT", "WAS WELCH SCHICHT", (z) => (!z || /Monat/.test(z) ? null : /Woche/.test(z) ? `Was arbeite ich ${z}?` : `Muss ich${mitZ(z)} arbeiten?`)],
-].map(([noetig, dazu, satz]) => ({ noetig: noetig.split(" ").map((x) => x.split("/")), darf: new Set([...noetig.split(/[ /]/), ...dazu.split(" ")]), satz }));
+].map(([noetig, dazu, satz, zahl = 0]) => ({ zahl, noetig: noetig.split(" ").map((x) => x.split("/")), darf: new Set([...noetig.split(/[ /]/), ...dazu.split(" ")]), satz }));
 
 /** La phrase allemande de ces idées, ou null. */
-function satzAus({ da, zeit, daten }) {
-  if (zeit.length > 1) return null; const z = zeit[0] || "";
-  for (const r of REGELN) if (r.noetig.every((g) => g.some((x) => da.has(x))) && [...da].every((x) => r.darf.has(x)) && (!daten.length || (da.has("URLAUB") && daten.length === 2))) return r.satz(z, daten, da);
+function satzAus({ da: alle, zeit, daten, zahlen = [] }) {
+  if (zeit.length > 1) return null; const z = zeit[0] || "", da = alle.has("DANKE") && alle.size > 1 && ![...alle].every((x) => x === "DANKE" || x === "OK") ? new Set([...alle].filter((x) => x !== "DANKE")) : alle; if (z === "gestern" && !da.has("GEARB")) return null;
+  for (const r of REGELN) if (r.zahl === zahlen.length && r.noetig.every((g) => g.some((x) => da.has(x))) && [...da].every((x) => r.darf.has(x)) && (!daten.length || ((da.has("URLAUB") || da.has("FREI")) && daten.length === 2))) return r.satz(z, daten, da, zahlen);
   return null;
 }
+/** Zweiter Versuch : der Tag steht mitten in einer festen Wendung. */
+const spaet = (roh, l) => { const x = ideen(roh, l, true); return x && satzAus(x); };
 /** « evet », « tak », « oui », « no » : seulement comme réponse entière, quand Wily vient de demander ; la phrase allemande ou null. */
 const JN = { Ja: "oui|ouais|d'accord|oui merci|oui s'il te plait|yes|yeah|yep|yes please|sure|evet|olur|tamam|evet lutfen|tak|dobrze|tak prosze|da|da te rog|bine|sigur", Nein: "non|non merci|no|nope|no thanks|hayir|yok|hayir tesekkurler|nie|nie dziekuje|nu|nu multumesc" };
 export function jaNein(roh) { const t = flach(roh); return Object.keys(JN).find((k) => JN[k].split("|").includes(t)) || null; }
 /** Allemand cassé : le mot de question suivi du sujet, « ich » suivi d'un infinitif sans verbe devant, ou une phrase sans verbe. L'allemand correct n'est pas touché. */
 const MODAL = /\b(?:muss|mussen|soll|kann|darf|mochte|will|werde|wurde|hab|habe|bin|ist|sind|hat|wird)\b/u;
 export function brichtDeutsch(roh) {
-  const t = flach(roh); return /^(?:wann|wo|wen|mit wem|bis wann|wie lange|was|was fur \S+|welche\S* \S+|wie viele?\S*(?: \S+)?|wieviel\S*(?: \S+)?) (?:ich|wir|mein\S*)\b/u.test(t) || /\bwer (?:arbeiten|fahren)\b|\bdu \S+en\b|\bvon baustelle\b|\bzu mein\b|^buro frag/u.test(t) || (/ bitte$/u.test(t) && !MODAL.test(t) && !/^(?:sag|frag|meld|bestatig|zeig|schick|gib)/u.test(t)) || (/\b(?:ich|wir|i) (?:\S+ ){0,3}?(?:arbeiten|arbeit|kommen|fahren|schlafen|bestatigen|brauchen|wollen|haben|anrufen|machen|anfangen)\b/u.test(t) && !MODAL.test(t.split(/\b(?:ich|wir|i)\b/u)[0]) && !/\b(?:ich|wir) (?:muss|mussen|soll|kann|darf|mochte|will|werde|hab|habe|bin|sind)\b/u.test(t) && !/^wir\b/u.test(t));
+  const t = flach(roh); return /^(?:wann|wo|wen|mit wem|bis wann|wie lange|was|was fur \S+|welche\S* \S+|wie viele?\S*(?: \S+)?|wieviel\S*(?: \S+)?) (?:ich|wir|mein\S*)\b/u.test(t) || /\bwer (?:arbeiten|fahren)\b|\bdu \S+en\b|\bvon baustelle\b|\bzu mein\b|^buro frag/u.test(t) || / und was noch$/u.test(t) || /\b(?:arbeiten|mitnehmen|anziehen|kommen|fahren|schlafen|machen|anfangen) (?:heute|morgen)$|\bholt mich ab (?:heute|morgen)$|^(?:ich|wir) (?:jetzt )?fertig\b|^mein \S+ (?:\S+ )?(?:noch )?fehlen$/u.test(t) || (/ bitte$/u.test(t) && !MODAL.test(t) && !/^(?:sag|frag|meld|bestatig|zeig|schick|gib)/u.test(t)) || (/\b(?:ich|wir|i) (?:\S+ ){0,3}?(?:arbeiten|arbeit|kommen|fahren|schlafen|bestatigen|brauchen|wollen|haben|anrufen|machen|anfangen|gehen|schicken)\b/u.test(t) && !MODAL.test(t.split(/\b(?:ich|wir|i)\b/u)[0]) && !/\b(?:ich|wir) (?:muss|mussen|soll|kann|darf|mochte|will|werde|hab|habe|bin|sind)\b/u.test(t) && !/^wir\b/u.test(t));
 }
 const FREMD = ["fr", "en", "tr", "pl", "ro"];
+/** MA-3 (24.12) : les annonces de la journée, la phrase ENTIÈRE seulement (un mot de plus : l'autre chemin). La carte et son « Ja » suivent. */
+const GANZ = new Map(Object.entries({
+  "Ich bin vor Ort": "je suis sur place|je suis arrive|je suis arrivee|je suis sur le chantier|je suis au chantier|i am on site|i'm on site|i have arrived|i've arrived|i arrived|i am here|i'm here|geldim|buradayim|santiyedeyim|is yerindeyim|jestem na miejscu|jestem na budowie|dojechalem|dojechalam|przyjechalem|am ajuns|sunt la santier|sunt pe santier|sunt aici|ich da|bin da",
+  "Ich mache Feierabend": "j'ai fini|j'ai termine|j'ai fini ma journee|j'ai fini le travail|fin de journee|i'm done|i am done|i finished|i have finished|i'm finished|finished for today|done for today|isim bitti|paydos|mesaim bitti|skonczylem|skonczylam|koniec pracy|fajrant|am terminat|am terminat lucrul|am terminat munca|gata pe azi|ich schluss|ich fertig fur heute",
+  "Mein Team ist da": "mon equipe est la|l'equipe est la|tout le monde est la|my team is here|the team is here|everyone is here|everybody is here|ekibim burada|ekip burada|herkes burada|moj zespol jest|zespol jest na miejscu|wszyscy sa|wszyscy sa na miejscu|echipa mea este aici|echipa este aici|toti sunt aici|team da|alle da",
+}).flatMap(([satz, l]) => l.split("|").map((x) => [x, satz])));
+const JETZT = /(?:^(?:ok|okay|bonjour|hello|hi|merhaba|czesc|salut|buna)\s+)|(?:\s+(?:maintenant|now|simdi|teraz|juz|acum|deja|already|jetzt))$/gu;
 /** Une phrase du Mitarbeiter → la phrase allemande que Wily connaît, ou null. `kennt` : l'app comprend déjà la phrase telle quelle (l'allemand seulement). */
 export function maStimme(roh, { kennt = () => false } = {}) {
-  const de = ideen(roh, "de"); if (de) { const s = brichtDeutsch(roh) || de.da.has("ABEND") || de.da.has("ZUSAGE") || (de.da.has("ENDE") && de.da.has("WANN") && !/^wann (?:hab|habe|mach|mache) ich\b/u.test(flach(roh))) || (de.da.has("JA") && /^(?:ich|mach)\b/u.test(flach(roh))) || !kennt(roh) ? satzAus(de) : null; if (s || kennt(roh)) return s && flach(s) !== flach(roh) ? s : null; }
-  for (const l of FREMD) { const x = ideen(roh, l), s = x && satzAus(x); if (s) return s; } return null;
+  const ganz = GANZ.get(flach(roh).replace(JETZT, "").trim()); if (ganz && !/\?\s*$/u.test(String(roh))) return ganz;
+  const de = ideen(roh, "de"); if (de) { const s = brichtDeutsch(roh) || de.da.has("ABEND") || de.da.has("ZUSAGE") || (de.da.has("ENDE") && de.da.has("WANN") && !/^wann (?:hab|habe|mach|mache) ich\b/u.test(flach(roh))) || ["NIMM", "ADRESSE", "ORT", "UNTERWEGS"].some((k) => de.da.has(k)) || (de.da.has("KRANK") && de.da.has("NKOMM")) || (de.da.has("SCHICHT") && de.da.has("KOMM") && de.da.has("OK")) || (de.da.has("JA") && /^(?:ich|mach)\b/u.test(flach(roh))) || !kennt(roh) ? satzAus(de) || spaet(roh, "de") : null; if (s || kennt(roh)) return s && flach(s) !== flach(roh) ? s : null; }
+  for (const l of FREMD) { const x = ideen(roh, l), s = (x && satzAus(x)) || spaet(roh, l); if (s) return s; } return null;
 }

@@ -75,7 +75,7 @@ ${alle(".kf-chip", "border-radius:999px;padding:2px 10px")}
 
 /* ---- Cockpit (planche 20) : le jour en titre, quatre tuiles, deux colonnes ---- */
 .dispo-cockpit{display:flex;flex-direction:column;gap:20px}
-.dispo-cockpit>*{margin-top:0;margin-bottom:0}
+.dispo-cockpit>*{margin-top:0;margin-bottom:0;flex-shrink:0}
 .dispo-cockpit .cock-head{background:transparent;border:0;border-radius:0;box-shadow:none;padding:4px 0 0;align-items:flex-end;gap:18px}
 [data-theme=dark] .dispo-cockpit .cock-head{background:transparent;border:0}
 .dispo-cockpit .cock-date{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--tinte)}

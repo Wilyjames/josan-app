@@ -259,7 +259,7 @@ export function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 const SEAU_WORT = {
   kategorien: "Bezahlte Abwesenheiten (ohne Baustelle)",
-  mindest: "Mindestlohn-Aufstockung (ohne Baustelle)", buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)", offen: "Nicht zugeordnet / ohne aktive Baustelle", azk: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)",   // 26.10.2026 : firmenkosten.js · B-13 Folge r363.6 : `azk` (Lohnart 1007, dieselbe Zahl wie Lohn-Monat/DATEV)
+  mindest: "Mindestlohn-Aufstockung (ohne Baustelle)", buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)", offen: "Nicht zugeordnet / ohne aktive Baustelle", azk: "AZK-Geld (abgeschlossene Monate, Grundlohn, ohne Baustelle)",   // 26.10.2026 : firmenkosten.js · B-13 Folge r363.6 : `azk` (Lohnart 1007, dieselbe Zahl wie Lohn-Monat/DATEV)
 };
 
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
@@ -1636,7 +1636,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
               </label>
             </> : (
               <label>{tt("Betrag")} (€)
-                <input className="inp num" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} />
+                <input className="inp num" inputMode="decimal" value={form.betrag} data-ziel-feld="statkosten.betrag" onChange={(e) => setForm({ ...form, betrag: e.target.value })} />
               </label>
             )}
             <label>{tt("Datum")}

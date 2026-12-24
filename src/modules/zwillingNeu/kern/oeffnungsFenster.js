@@ -15,7 +15,7 @@ import { aufFrischEreignis } from "../../../lib/frische.js";
 import { schalterAn } from "../../../lib/schalterKarte.js"; import { seitLesen, seitNeu } from "../../../lib/nurNeues1224.js";
 import { kontoAktuell } from "../../../lib/storage.js"; import { geraetTeile } from "../../../lib/geraetTeile1224.js";
 import { AUS_SCHALTER, buendelNeu } from "../../planspielFassung/direkt/arbeiter/buendel.js";
-import { FENSTER as VORAB_FENSTER, BUENDEL, BUENDEL_SCHALTER, buendelRufe, vorabNehmen } from "../../../lib/oeffnungVorab.js";
+import { FENSTER as VORAB_FENSTER, BUENDEL, BUENDEL_SCHALTER, buendelRufe, buendelWege, vorabNehmen } from "../../../lib/oeffnungVorab.js";
 
 export const OEFFNEN_MS = 20000;
 /** So lange wartet beim Öffnen eine kleine Lesung auf die nächsten (die Seite ruft sie im Abstand von 10 bis 20 ms). */
@@ -115,11 +115,17 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
       e.fertig = { m }; return m; } catch { weg(); return null; } }, () => { weg(); return null; });
     z.netz++; return antwortAus(await p);
   }
-  /** Die eine Anfrage : ihre Teile liegen sofort als « unterwegs » bereit, wer einen braucht, wartet mit. */
+  /** Die Öffnung, auf drei Wegen gleichzeitig : ihre Teile liegen sofort als « unterwegs » bereit, wer einen braucht, wartet mit. */
   async function buendel(u, o, wer) {
     // das Tor hat sie vielleicht schon losgeschickt, während der Code der App noch kam
-    const vor = vorabNehmen(jetzt()); let rufe = vor && vor.rufe; if (!vor) { try { rufe = JSON.parse(o.body).p_rufe; } catch { return echt(u, o); } }
-    const seit = vor ? vor.seit : jetzt(), basis = String(u).slice(0, -BUENDEL.length), roh = vor ? vor.p : Promise.resolve(echt(u, o)).then(async (r) => ({ text: await r.text(), status: r.status, statusText: r.statusText, headers: [...r.headers] }));
+    const vor = vorabNehmen(jetzt()), seit = vor ? vor.seit : jetzt(), basis = String(u).slice(0, -BUENDEL.length); let wege = vor && vor.wege;
+    if (!vor) { let rufe; try { rufe = JSON.parse(o.body).p_rufe; } catch { return echt(u, o); } if (!Array.isArray(rufe)) return echt(u, o);
+      wege = buendelWege(rufe).map((l) => ({ rufe: l, p: Promise.resolve(echt(u, { ...o, body: JSON.stringify({ p_rufe: l }) })).then(async (r) => ({ text: await r.text(), status: r.status })) })); }
+    for (const w of wege) weg1(w, o, wer, seit, basis);
+    return antwortAus({ text: "[]", status: 200, headers: [["content-type", "application/json"]] });   // den Rufer kümmert die Antwort nicht : jeder nimmt seinen Teil
+  }
+  /** Ein Weg der Öffnung : seine Teile liegen bereit, sobald ER da ist ; die anderen halten ihn nicht auf. */
+  function weg1({ rufe, p: roh }, o, wer, seit, basis) {
     z.netz++; let uhr; const zuLang = new Promise((r) => { uhr = setTimeout(r, BUENDEL_MS, null); });
     const teile = Promise.race([roh.then((a) => { const j = a.daten !== undefined ? a.daten : a.status === 200 ? JSON.parse(a.text) : null; return Array.isArray(j) && j.length === rufe.length ? j : null; }, () => null), zuLang]).catch(() => null).finally(() => clearTimeout(uhr));
     rufe.forEach((r, i) => {
@@ -137,8 +143,6 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
       e.p.then((x) => { if (x && r.k) e.fertig = { m: x }; else if (x && r.f !== "wochen" && r.f !== "plan_wochen") e.fertig = { a: x };   // fertig : darf dem Worker geliehen werden
         if (!x) for (const n of namen) if (merk.get(n) === e) merk.delete(n); });
     });
-    if (vor) return antwortAus({ text: "[]", status: 200, headers: [["content-type", "application/json"]] });   // den Rufer kümmert die Antwort nicht : jeder nimmt seinen Teil
-    return antwortAus(await roh);
   }
   async function antworten(u, o, t, wer) {
     const w = merk.get(name(wer, WOCHEN, "")), eine = t.art === "plan_wochen_lesen" || (t.art === "app_state" && t.keys.some((k) => k.startsWith(KV_WOCHE)));

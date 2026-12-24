@@ -37,7 +37,7 @@ import { notificationsRepository } from "../../notifications/repository.js"; imp
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { lnAlarmZiel } from "../kostenZiel1224.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 /* 04.09.2026, ronde RESPONSIVE — LES QUATRE COULEURS D'ETAT SONT DES CLASSES,
@@ -357,16 +357,16 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length}{res.summe && res.summe.ohne ? ` · ${ohneText(res.summe, tt)}` : ""})</span></div>
           <div className="sec-b">
-            {alarme.map((a, i) => {
-              const ziel = alarmZiel(a.baustelle);
+            {alarme.map((a, i, l) => {
+              const ziel = alarmZiel(a.baustelle), ln = lnAlarmZiel(l, i, { zeilen: zeilenMitVerwaltung, geld, weeks: ctx.data && ctx.data.weeks, goto: ctx.goto, drole });   // FONCTIONS-1 24.12 : « LN/Rechnung fehlt » führt zur Schicht im LN-Schirm
               /* 14.10.2026, ANC3 — `statistiker-alarme` (2 cit.) : « la lecture et
                  l'ouverture d'une alarme ». `alarmOeffnen` fait défiler la ligne du
                  Pilotage ; la ligne qui le déclenche n'avait pas d'ancre. Elle la
                  porte, avec le chantier à côté — c'est lui qui identifie l'alarme. */
               return (
-                <div key={i} className={"drow" + (ziel ? " klickbar" : "")}
+                <div key={i} className={"drow" + (ziel && !ln ? " klickbar" : "")}
                   data-anker="statistiker-alarme" data-id={a.baustelle}
-                  {...(ziel ? {
+                  {...(ziel && !ln ? {   /* zwei Ziele : zwei Knöpfe, kein Knopf im Knopf */
                     role: "button", tabIndex: 0,
                     title: `${tt("Öffnen")}: ${ziel}`,
                     onClick: () => alarmOeffnen(a.baustelle),
@@ -377,7 +377,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   <span className={"wchip " + (a.prio === "wichtig" ? "red" : "amber")}>
                     {a.baustelle || tt("gesamt")}</span>
                   <span className="grow">{a.text}</span>
-                  {ziel && <span className="fns no-print">▸ {tt("Öffnen")}</span>}
+                  {ln ? <span className="wl-alarm-tat no-print">{ziel ? <button type="button" className="btn sm" onClick={() => alarmOeffnen(a.baustelle)}>{tt("Öffnen")}</button> : null}<button type="button" className="btn sm" data-anker="statistik.alarm-ln" onClick={() => ctx.goto("ln", ln)}>{tt("Leistungsnachweis öffnen")}</button></span> : ziel && <span className="fns no-print">▸ {tt("Öffnen")}</span>}
                 </div>);
             })}
             {doppel.map((d, i) => (

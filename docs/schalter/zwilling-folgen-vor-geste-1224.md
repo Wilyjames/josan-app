@@ -28,9 +28,11 @@
 - Lot 12 : une personne manque : l'heure de l'équipe et sa part (« 15 Std. im Team …, davon 7,5 Std. von … ») ; l'ancien panneau « Auswirkungen » du même Antrag se retire.
 - Lot 13 : Material, « Ausgabe » d'un article : la ligne dit si une Schicht du jour n'a plus assez de cet article après la sortie (stock du module Material, besoin du plan, juge `v2/ressourcen/material.js` ; aucun événement).
 - Lot 14 : Wochenplan, dans le même bandeau : une personne retirée (« Ohne <Name> », avec la solution ; pas d'« Übernehmen » si sa ligne est supprimée, il n'y a plus de place) ; un jour copié, seulement s'il laisse des heures ouvertes.
+- Lot 15 : Bestätigungen, « Ablehnen und Ersatz übernehmen » : l'app inscrit le refus (Grund obligatoire, comme hier), puis la feuille s'ouvre avec le remplacement. « Schicht absagen » : la question dit qui devient libre et à quoi cela sert ; l'absage faite, le bandeau porte « Übernehmen ». Une Schicht « Storniert » n'occupe plus personne à la réception du geste (`planspielFassung/geste/uebersetzen.js`, règle `lib/woche.js#niemandVorOrt`).
+- Lot 16 : Schichttausch (Anträge) : l'échange est posé sur une copie de la semaine par la règle de l'app (`antraege/logic.js#tauschImPlan`), le moteur juge avant et après. « Mit <Name> bleibt der Plan so besetzt wie jetzt. », ou les heures ouvertes avec la meilleure solution (jamais la personne qui rend sa Schicht), ou le motif quand l'app refuserait d'inscrire l'échange. Quand la ligne parle, l'ancienne carte « Wirkung auf den Plan » de la même demande se retire. Un jour copié propose maintenant la meilleure solution, avec « Übernehmen ».
 
 ## Ce qu'elle ne fait pas encore
-- « Schicht absagen » et « Rückmeldung abgelehnt » en un seul « Ja » ; les autres gestes du Wochenplan dans le bandeau.
+- Une ligne supprimée en entier : pas d'« Übernehmen ». Schichttausch : la solution se lit, elle ne se prend pas d'un bouton.
 - Material : la ligne regarde l'article sorti et le jour visé, pas les jours suivants.
 
 Bancs : `src/modules/zwillingFolgen/__tests__/` (folgen-vor-geste-1224, eine-zahl-1224, material-ausgabe-1224).

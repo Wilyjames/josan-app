@@ -12,7 +12,7 @@ describe("die vierzig häufigsten Bitten", () => { for (const l of SPRACHEN) it(
 it("zwei blind geschriebene Listen : keine Bitte fehlt", () => { expect(BLIND.filter(([t, , q]) => t !== "none" && !Z[t].split(",").includes(lauf(q).ziel)).map((x) => x[2])).toEqual([]); });
 it("Verneinung, Kollegen, gestern, etwas anderes : 102 Sätze, keiner wird zu einer Bitte gemacht", () => { const n = BLIND.filter((x) => x[0] === "none"); expect(n.length).toBe(102); expect(n.filter((x) => maStimme(x[2])).map((x) => x[2])).toEqual([]); });
 it("ein unbekanntes Wort : nichts geraten ; Datum und Tag bleiben", () => {
-  expect(maStimme("je suis malade de ce chantier pourri")).toBe(null); expect(maStimme("chef krank")).toBe(null); expect(maStimme("ich nix krank")).toBe(null); expect(maStimme("chcę urlop od 11.1. do 15.1.")).toBe("Ich möchte Urlaub vom 11.1. bis 15.1."); expect(maStimme("vardiyamı onayla cuma")).toBe("Bestätige meine Schicht am Freitag"); expect(maStimme("je suis malade demain")).toBe(null);
+  expect(maStimme("je suis malade de ce chantier pourri")).toBe(null); expect(maStimme("chef krank")).toBe(null); expect(maStimme("ich nix krank")).toBe(null); expect(maStimme("chcę urlop od 11.1. do 15.1.")).toBe("Ich möchte Urlaub vom 11.1. bis 15.1."); expect(maStimme("vardiyamı onayla cuma")).toBe("Bestätige meine Schicht am Freitag"); expect(maStimme("je suis malade demain")).toBe("Ich bin morgen krank"); expect(maStimme("je suis malade lundi")).toBe(null);
   for (const q of ["Muss ich morgen arbeiten?", "Wo arbeite ich morgen?", "Ist mein Urlaub genehmigt?"]) expect(maStimme(q, { kennt: () => true })).toBe(null);
 });
 it("richtiges Deutsch behält seinen Weg, auch ein Feierabend", () => { for (const q of ["Feierabend", "Schluss für heute", "Wer holt mich ab?", "Mit wem fahr ich morgen?", "Wieviel Urlaub hab ich noch?", "Wann hab ich Feierabend?"]) expect([q, maStimme(q, { kennt: () => true })]).toEqual([q, null]); expect(maStimme("Feierabend")).toBe(null); });
@@ -30,4 +30,8 @@ it("MA-3 : « Schicht ist ok, ich komme » bestätigt, in sechs Sprachen ; ein N
 it("« ich komme » mit « nicht », « später » oder « aber » bestätigt nie, in keiner Sprache", () => {
   for (const q of ["Schicht ist ok, ich komme nicht", "Schicht ist ok, ich komme später", "Schicht ist ok, aber ich komme später", "Ja, ich komme, aber erst um 9", "Ja, ich komme morgen nicht", "Ich komme, aber nicht morgen", "Die Schicht geht klar, aber ich komme später", "le poste est ok mais je viens plus tard", "the shift is ok but I'm coming later", "the shift is ok I'm not coming", "vardiya tamam ama gelmiyorum", "vardiya tamam geç kalacağım", "zmiana ok ale nie przyjdę", "tura este ok dar nu vin"])
     expect([q, lauf(q).ziel === "g:ma_ja" || (maGeste(q) || {}).id === "ma_ja" || /Bestätige/u.test(maStimme(q) || "")]).toEqual([q, false]);
+});
+it("welche Schutzkleidung brauche ich : die Liste der Schicht ; « ich brauche einen Helm » ist keine Frage danach", () => {
+  for (const [q, de] of [["what safety gear do i need tomorrow", "Welche PSA brauche ich morgen?"], ["hangi iş kıyafeti lazım", "Welche PSA brauche ich?"], ["quels vêtements de sécurité il me faut", "Welche PSA brauche ich?"]]) { expect([q, maStimme(q)]).toEqual([q, de]); expect(lauf(q).ziel).toBe("ma-f29"); }
+  for (const q of ["i need a helmet", "ich brauche helm", "j'ai besoin d'un casque"]) expect(maStimme(q) || "").not.toMatch(/Welche PSA/u);
 });

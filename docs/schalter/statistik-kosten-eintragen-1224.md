@@ -8,6 +8,8 @@
 
 **Enregistrement** : par les portes de chaque domaine (`inventarFeld`, `mieteSpeichern`, `kfzKostenSpeichern`, `versicherungSpeichern`, `ereignisSpeichern`, `schulungSpeichern`, `psaBestellungSpeichern`, `unterkunftRepository`) : leurs droits, leur mois clos, leur trace. « Rückgängig » sur chaque ligne ; si quelqu'un a changé le montant entre-temps, le sien reste. Aucune migration, aucun droit changé.
 
+**Bis ins Feld (FONCTIONS-1, 24.12., zweiter Teil)** : Lohnsätze nennt die Personen (nur mit « Stundenlöhne » im Menü), Kraftstoff die Wochen, je Name das genaue Feld ; Versicherung und Fuhrpark öffnen ihr Formular ; Weitere Ausgaben führt zu « Eigene Kosten » ; ein Alarm « LN/Rechnung fehlt » hat « Leistungsnachweis öffnen ». Am Telefon steht zuerst eine Zeile « 7 Bereiche ».
+
 **Rückweg** : « aus » ; ce qui a été enregistré reste dans son domaine.
 
 **Empfehlung: an**

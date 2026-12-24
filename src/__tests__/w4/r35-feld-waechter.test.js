@@ -37,7 +37,7 @@ const KLASSIFIZIERT = {
   "state:fuhrpark": {
     sichtbar: ["dokumente", "einstellungen", "fahrzeuge", "fahrzeugeArchiv", "fuehrerscheine", "protokolle", "zuordnungen"],   // fuhrpark-f1 F1-2 (06.11.2026) : la fiche d'un véhicule retiré, comme fahrzeuge (+ date, auteur, motif)
     ausgenommen: ["fahrzeugAnfragen"],
-    kosten: ["kfzKosten", "versicherungen", "ereignisse"],
+    kosten: ["kfzKosten", "versicherungen", "ereignisse", "papierkorb"],   // papierkorb (24.12.2026) : was gelöscht wurde, Kosten inbegriffen ; nur fuhrpark.voll_lesen
   },
   "state:notation": {
     sichtbar: ["bewertungEreignisse", "regeln", "stellungnahmen"],
@@ -195,8 +195,14 @@ function specAusMigration(schluessel) {
       else (r.recht ? aus.kosten : aus.ausgenommen).push(p[0]);
     }
   }
+  // Später dazugekommene Pfade : jede Migration, die eine Regel an diese Spec hängt, trägt sie als v_regel.
+  for (const d of SPAETER[schluessel] || []) {
+    const r = JSON.parse(fs.readFileSync(path.join(WURZEL, "supabase/migrations", d), "utf8").match(/v_regel constant jsonb := '([^']*)'/)[1]);
+    for (const p of r.pfade) (r.recht ? aus.kosten : aus.ausgenommen).push(p[0]);
+  }
   return aus;
 }
+const SPAETER = { "state:fuhrpark": ["20261224013000_fuhrpark_papierkorb_sicht_1224.sql"] };
 
 const QUELLEN = alleQuellen().map((datei) => ({ datei, src: fs.readFileSync(datei, "utf8") }));
 const sortiert = (a) => [...new Set(a)].sort();
