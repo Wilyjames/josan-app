@@ -1600,7 +1600,7 @@
   "src/modules/planspiel1215/host/plan1222/regler/__tests__/einsatzleitung-1223-pglite.test.js",
   "src/modules/planspiel1215/host/plan1222/regler/__tests__/frist-wirkung-1222-pglite.test.js",
   "src/modules/planspiel1215/host/plan1222/regler/__tests__/serveur-1222-pglite.test.js",
-  "src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/aussetzen-pglite.test.js",
+  "src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/seit-aenderung-pglite.test.js",
   "src/modules/planspielFassung/direkt/__tests__/buendel-pglite.test.js",
   "src/modules/planspielFassung/direkt/__tests__/erinnerungen-zurueck-pglite.test.js",
   "src/modules/planspielFassung/direkt/__tests__/fakten-1223-pglite.test.js",

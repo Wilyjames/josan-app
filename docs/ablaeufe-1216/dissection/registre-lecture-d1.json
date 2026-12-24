@@ -4587,7 +4587,7 @@
     [
      331,
      510,
-     "Fin de useGfZahlen : weltFuerKoordination (bestaetigungOffen undefined si non lu, ln, problemSchichten, Vorschau, pflichtVorEinsatz, dokVeille) et retour (kennzahlen, kacheln, welt, digest). ZuweisenBox : formulaire « AUFGABE ZUWEISEN » (« ＋ Neue Aufgabe », An Abteilung parmi KOORD_ROLLEN, Priorität, Deadline, Titel, Beschreibung, boutons « Zuweisen » / « Abbrechen ») ; save → ÉCRITURE ko.todoSpeichern l.378 avec clientRequestId stable (anti-doublon), quelle zugewiesen, zugewiesenVon = akteur, puis glockeToast (cloche ziel). Aucune validation locale des champs obligatoires (* Abteilung/Titel) : la porte doit refuser. ZahlenCockpit début : geldStumm, ohneLohn, dash (mitarbeiterDashboard avec noten), digestSicht, Kompass (kompassFuerProfil + useEffektPlan), UnfallAlarm, SicherheitsAlarm, GfKette, RessourcenKarte. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la répétition d'un fait est notée sous koordination:wiederkehr_melden_1223 (AUS : aucun appel) ; « ohne Lohnsatz » compté ; la liste des personnes non planifiables se tait tant que le serveur médical n'a pas répondu."
+     "Fin de useGfZahlen : weltFuerKoordination (bestaetigungOffen undefined si non lu, ln, problemSchichten, Vorschau, pflichtVorEinsatz, dokVeille) et retour (kennzahlen, kacheln, welt, digest). ZuweisenBox : formulaire « AUFGABE ZUWEISEN » (« ＋ Neue Aufgabe », An Abteilung parmi KOORD_ROLLEN, Priorität, Deadline, Titel, Beschreibung, boutons « Zuweisen » / « Abbrechen ») ; save → ÉCRITURE ko.todoSpeichern l.378 avec clientRequestId stable (anti-doublon), quelle zugewiesen, zugewiesenVon = akteur, puis glockeToast (cloche ziel). Aucune validation locale des champs obligatoires (* Abteilung/Titel) : la porte doit refuser. ZahlenCockpit début : geldStumm, ohneLohn, dash (mitarbeiterDashboard avec noten), digestSicht, Kompass (kompassFuerProfil + useEffektPlan), UnfallAlarm, SicherheitsAlarm, GfKette, RessourcenKarte. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la répétition d'un fait est notée sous koordination:wiederkehr_melden_1223 (AUS : aucun appel) ; « ohne Lohnsatz » compté ; la liste des personnes non planifiables se tait tant que le serveur médical n'a pas répondu. · Lignes réancrées le 23.12 (diff depuis fee1b8b84e7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      511,
@@ -4997,7 +4997,7 @@
    ]
   },
   "src/modules/koordination/repository.js": {
-   "lignes": 2242,
+   "lignes": 2257,
    "tranches": [
     [
      1,
@@ -5051,8 +5051,8 @@
     ],
     [
      2000,
-     2242,
-     "Fin de la façade _koordinationRepositoryRoh (27 portes déléguées à kv). koordinationRepository = seriellesRepository(state:koordination) : écritures sérialisées, uebersicht en lecture seule, torWache domaine koordination avec surcharges zielSpeichern/zielLoeschen → ziele, berichtAlsGelesen/berichtAnlageNachreichen → berichte_lesen, berichtGelesen sans garde propre (droit = SCHREIB_BEREICHE via torWache, profil de session). seedeDemoKoordination : semis démo (7 todos des 3 sources, 4 ziele, 4 berichte), ÉCRITURE sSet l. 2163 (écrase entscheidungen/aufschuebe/faktenVerlauf), invalidateQueries l. 2166. zielAnAlleSchreiben (HOTFIX Nr. 3) : refuse un Ziel existant, plan pur zielAnAllePlan, UNE écriture sSet l. 2189, UNE spure ziel_angelegt l. 2190, lot de cloches notificationsRepository.sendeAlle l. 2200. faktenGesehenLauf (interrupteur koordination:befund_wiederkehr, AUS = rien) : sSet faktenVerlauf l. 2221, création de tâches de récurrence via kv.todoSpeichern l. 2231, invalidateQueries l. 2236. Bugs/doutes : l. 2236 invalidateQueries hors try (contrairement au semis l. 2165) ; l. 2227 une tâche erledigt non encore geprüft n est pas comptée ouverte → une seconde tâche de récurrence peut naître ; faktenGesehen n est pas en nurLesen, donc un profil sans droit koordination qui ouvre le digest voit cette écriture refusée par torWache. · Nachgelesen 21.12 (Diff seit 3aab8f456e): RACCORD 19.12 (01c42051d0, ziele-pglite ⑨) : en fin de module, import zieleQuellePorteSetzen (tagesbericht/zieleQuelle.js) et pose de la porte (drole) => koordinationRepository.uebersicht({ drole }) au chargement : Tagesbericht lit les Ziele par elle sans nommer Koordination. Lecture seule, aucune écriture."
+     2257,
+     "Fin de la façade _koordinationRepositoryRoh (27 portes déléguées à kv). koordinationRepository = seriellesRepository(state:koordination) : écritures sérialisées, uebersicht en lecture seule, torWache domaine koordination avec surcharges zielSpeichern/zielLoeschen → ziele, berichtAlsGelesen/berichtAnlageNachreichen → berichte_lesen, berichtGelesen sans garde propre (droit = SCHREIB_BEREICHE via torWache, profil de session). seedeDemoKoordination : semis démo (7 todos des 3 sources, 4 ziele, 4 berichte), ÉCRITURE sSet l. 2163 (écrase entscheidungen/aufschuebe/faktenVerlauf), invalidateQueries l. 2166. zielAnAlleSchreiben (HOTFIX Nr. 3) : refuse un Ziel existant, plan pur zielAnAllePlan, UNE écriture sSet l. 2189, UNE spure ziel_angelegt l. 2190, lot de cloches notificationsRepository.sendeAlle l. 2200. faktenGesehenLauf (interrupteur koordination:befund_wiederkehr, AUS = rien) : sSet faktenVerlauf l. 2221, création de tâches de récurrence via kv.todoSpeichern l. 2231, invalidateQueries l. 2236. Bugs/doutes : l. 2236 invalidateQueries hors try (contrairement au semis l. 2165) ; l. 2227 une tâche erledigt non encore geprüft n est pas comptée ouverte → une seconde tâche de récurrence peut naître ; faktenGesehen n est pas en nurLesen, donc un profil sans droit koordination qui ouvre le digest voit cette écriture refusée par torWache. · Nachgelesen 21.12 (Diff seit 3aab8f456e): RACCORD 19.12 (01c42051d0, ziele-pglite ⑨) : en fin de module, import zieleQuellePorteSetzen (tagesbericht/zieleQuelle.js) et pose de la porte (drole) => koordinationRepository.uebersicht({ drole }) au chargement : Tagesbericht lit les Ziele par elle sans nommer Koordination. Lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis fee1b8b84e7) ; le contenu du changement n'est pas relu ici. · Lu le 24.12 (K7) : sammelGesehen, une Aufgabe pour toutes les sortes, écrit le Verlauf des faits et la clôture automatique signée « Automatisch » (l.2253)."
     ]
    ]
   },
@@ -5102,12 +5102,22 @@
    ]
   },
   "src/modules/koordination/wiederkehrMelden1223.js": {
-   "lignes": 80,
+   "lignes": 96,
    "tranches": [
     [
      1,
-     80,
-     "Neu, gelesen 23.12 : koordination:wiederkehr_melden_1223 (AUS : aucun appel) : après la première geste, et la file lue, dit à la porte faktenGesehen les sortes de problèmes du jour, une fois par jour et par chargement ; un fait médical n'y entre pas ; un échec se réessaie. L'écriture est celle de la porte."
+     96,
+     "Neuf, lu en entier le 24.12 : clé koordination:wiederkehr_melden_1223 (AUS : aucun appel) : après la première geste, dit à la porte faktenGesehen tout ce que le digest montre et ce qu'il n'a pas lu, une fois par état et par jour ; un échec se réessaie."
+    ]
+   ]
+  },
+  "src/modules/koordination/wiederkehrSammel.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Neuf, lu en entier le 24.12 : calcul pur : une seule Aufgabe pour tout ce qui revient, au plus une neuve par jour ; elle change et se ferme d'après ce qui est vu ; ce qui n'est pas lu n'est jamais tenu pour réglé ; aucune écriture ici."
     ]
    ]
   },

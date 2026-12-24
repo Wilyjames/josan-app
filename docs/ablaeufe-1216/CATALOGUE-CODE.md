@@ -18,9 +18,9 @@
 | | nombre |
 |---|---|
 | fichiers lus | 6310 |
-| fonctions qui écrivent | 752 |
+| fonctions qui écrivent | 753 |
 | gestes (atteints par un écran) = Schritte | 454 |
-| tâches du système (aucun écran) | 298 |
+| tâches du système (aucun écran) | 299 |
 | gestes couverts par un Ablauf | 454 / 454 = 100 % |
 | Abläufe | 135 |
 | Schritte en titre seul (paie) | 1 |

@@ -1827,7 +1827,8 @@
       "appels": [
         "src/modules/koordination/hooks.js:99",
         "src/modules/koordination/repository.js:2221",
-        "src/modules/koordination/repository.js:2231"
+        "src/modules/koordination/repository.js:2231",
+        "src/modules/koordination/repository.js:2253"
       ],
       "ecrit": [
         {
@@ -2362,7 +2363,7 @@
     },
     {
       "appels": [
-        "src/modules/koordination/wiederkehrMelden1223.js:62"
+        "src/modules/koordination/wiederkehrMelden1223.js:75"
       ],
       "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)"
     }
