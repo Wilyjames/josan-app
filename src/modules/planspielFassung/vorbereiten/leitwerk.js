@@ -26,6 +26,7 @@ function Lesen({ heute }) {
 export async function leitwerkLesen({ heute = heuteIso(), client = queryClient, maxMs = 30000, schrittMs = 100 } = {}) {
   client.setQueryDefaults(TB_SCHLUESSEL, { gcTime: HALTBAR_MS });
   const w = createRoot(document.createElement("div")), ende = Date.now() + maxMs; w.render(createElement(Lesen, { heute }));
-  try { do { await new Promise((ok) => setTimeout(ok, schrittMs)); } while (client.isFetching({ queryKey: TB_SCHLUESSEL }) > 0 && Date.now() < ende); } finally { w.unmount(); }
+  // zuerst: hat React überhaupt schon gefragt? Dann: ist alles beantwortet?
+  try { do { await new Promise((ok) => setTimeout(ok, schrittMs)); } while ((!client.getQueryCache().findAll({ queryKey: TB_SCHLUESSEL }).length || client.isFetching({ queryKey: TB_SCHLUESSEL }) > 0) && Date.now() < ende); } finally { w.unmount(); }
   return true;
 }

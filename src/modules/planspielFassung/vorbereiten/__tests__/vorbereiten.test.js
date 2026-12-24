@@ -55,7 +55,7 @@ describe('der Anstoß', () => {
   })
   it('der Katalog kommt nur für wen die Stadt offen ist, und nicht beim Sparen von Daten', async () => {
     const katalog = vi.fn(async () => 3), sparen = () => false; expect(await stadtTeile('qm', { offen: async () => false, katalog, sparen })).toBe(false); expect(katalog).not.toHaveBeenCalled()
-    expect(await stadtTeile('chefin', { offen: async () => true, katalog, sparen: () => true })).toBe(true); expect(katalog).not.toHaveBeenCalled(); await stadtTeile('chefin', { offen: async () => true, katalog, sparen }); expect(katalog).toHaveBeenCalledTimes(1)
+    expect(await stadtTeile('chefin', { offen: async () => true, dateien: async () => 0, katalog, sparen: () => true })).toBe(true); expect(katalog).not.toHaveBeenCalled(); await stadtTeile('chefin', { offen: async () => true, dateien: async () => 0, katalog, sparen }); expect(katalog).toHaveBeenCalledTimes(1)
   })
   it('wartet, bis die Seite sichtbar ist, und läuft dann einmal', () => {
     let h = null; const dok = { visibilityState: 'hidden', addEventListener: (_n, f) => { h = f }, removeEventListener: () => { h = null } }, los = vi.fn(async () => {}), ruhe = (f) => { f(); return () => {} }

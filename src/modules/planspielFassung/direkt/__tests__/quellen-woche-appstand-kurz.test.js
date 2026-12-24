@@ -1,6 +1,7 @@
 // C2-PLAN-QUELLEN 1223 : les quatre Teile de base, sans base ni réseau. L'égalité avec les scripts d'origine et la lecture après un changement
 // se prouvent sur la base inventée : scripts/planspiel-direkt-1223/gleich.mjs.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
 const z = vi.hoisted(() => ({ tor: null, conf2: {}, wochen: ['05.01-11.01.26'], plan: { weeks: [], week: null }, porten: null, selbst: [], quellen: {}, halten: false, stand: [], vertretung: null, app: null, gemeldet: [] }))
 vi.mock('../../../../data/repositories/planung.js', () => ({ planungRepository: { listWeeks: async () => z.wochen }, wochenLesen: async () => [] }))
 vi.mock('../../../../data/backendFlag.js', () => ({ konfigWarten: async () => null, schalterAn: () => false, readFromKarte: () => ({}) }))
@@ -15,7 +16,7 @@ vi.mock('../../../v2/anschluss/appStand.js', () => ({ appStand: () => z.app, app
 vi.mock('../../../planspiel1215/host/quellen.js', () => ({ LESER: { soll: async () => 1, leitstand: async () => { throw new Error('der schreibende Weg') }, meinZwilling: async () => { throw new Error('der schreibende Weg') } }, quellenLesen: async ({ leser }) => { const o = {}; for (const [n, f] of Object.entries(leser)) o[n] = n in z.quellen ? z.quellen[n] : await f({ profil: 'chefin', heute: '2026-01-05' }); return o } }))
 vi.mock('../../../planspiel1215/host/plan1222/quellen/halten.js', () => ({ haltendeLeser: (l) => l, QUELLE_NAME: { soll: 'Soll der Leitung' }, quellenHaltenAn: () => z.halten, quellenStand: () => z.stand }))
 vi.mock('../../../planspiel1215/host/plan1222/quellen/warum.js', () => ({ warumNull: (n) => (n === 'soll' && z.recht ? { zustand: 'kein_recht', grund: 'recht' } : null) }))
-vi.mock('../../../zwillingRegler/leitstand/laden.js', () => ({ leitstandPorten: () => ({ vorwarnungMelden: () => 1, historieLesen: () => 2 }), leitstandLesen: async (_h, { porten, bild }) => { z.porten = porten; z.gelesen++; if (bild && z.bild !== undefined) bild(z.bild); if (z.halt) await z.halt; return { weeks: [], wahr: { durch: z.durchDa } } } }))
+vi.mock('../../../zwillingRegler/leitstand/laden.js', () => ({ leitstandPorten: () => ({ vorwarnungMelden: () => 1, historieLesen: () => 2 }), leitstandLesen: async (_h, { porten, bild }) => { z.porten = porten; z.gelesen++; if (bild && z.bild !== undefined) bild(z.bild); if (z.halt) await z.halt; return { weeks: [], wahr: { durch: z.durchDa }, ...(z.ln !== undefined ? { lnState: z.ln } : {}) } } }))
 vi.mock('../../../planspiel1215/host/schnell1222.js', async (echt) => ({ ...(await echt()), leitstandVorziehen: null }))
 vi.mock('../../../zwillingRegler/q2/meinZwillingProfil.js', () => ({ meinZwillingProfilLesen: (r) => r.meinZwillingProfilLesen() }))
 vi.mock('../../../zwillingRegler/q2/useSchlange.js', () => ({ schlangeSchirmeAn: () => true }))
@@ -26,7 +27,7 @@ const meine = (l) => l.filter((x) => ['soll', 'leitstand', 'meinZwilling', 'best
 const { kontextNeu } = await import('../kontext.js'), { laufen } = await import('../lauf.js')
 const { teil: quellen, zuLesen, HAENGT_AN, ersteSicht, restUndNeues } = await import('../teile/quellen.js'), { teil: woche } = await import('../teile/woche.js'), { teil: appstand } = await import('../teile/appstand.js'), { teil: kurzTeil, kurz, leise, namenAus } = await import('../teile/kurz.js'), { bestaetigungRepository } = await import('../../../bestaetigung/repository.js')
 const rpc = vi.fn(), K = () => kontextNeu({ sb: { rpc }, jetzt: Date.UTC(2026, 0, 5, 9) }), je = (b) => Object.fromEntries(b.map((e) => [e.name, e]))
-beforeEach(() => { Object.assign(z, { tor: null, conf2: {}, wochen: ['05.01-11.01.26'], plan: { weeks: [1], week: null }, quellen: { soll: 1 }, halten: false, stand: [], recht: false, vertretung: null, app: null, gemeldet: [], zusatz: 0, gefallen: null, durch: null, durchDa: { a: 1 }, bild: undefined, halt: null, gelesen: 0 }); rpc.mockReset(); rpc.mockImplementation(async (n) => ({ data: n === 'zwilling_traeger_lesen' ? { konten: [{ id: '1', name: 'Bruno Beispiel', drole: 'chefin', profile: ['chefin', 'qm'] }, { id: '2', name: 'x@bank.test', drole: 'qm' }], profile: [{ profil: 'qm', gewaehlt: [{ konto: '1' }] }] } : { schritte: [] } })); bestaetigungRepository.list.mockClear() })
+beforeEach(() => { Object.assign(z, { tor: null, conf2: {}, wochen: ['05.01-11.01.26'], plan: { weeks: [1], week: null }, quellen: { soll: 1 }, halten: false, stand: [], recht: false, vertretung: null, app: null, gemeldet: [], zusatz: 0, gefallen: null, durch: null, durchDa: { a: 1 }, bild: undefined, halt: null, gelesen: 0, ln: undefined }); _leseFehlerVergessen(); rpc.mockReset(); rpc.mockImplementation(async (n) => ({ data: n === 'zwilling_traeger_lesen' ? { konten: [{ id: '1', name: 'Bruno Beispiel', drole: 'chefin', profile: ['chefin', 'qm'] }, { id: '2', name: 'x@bank.test', drole: 'qm' }], profile: [{ profil: 'qm', gewaehlt: [{ konto: '1' }] }] } : { schritte: [] } })); bestaetigungRepository.list.mockClear() })
 describe('quellen', () => {
   it('schreibt nicht: kein Vorwarnen, kein Spiegeln', async () => { const k = K(); const { bericht } = await laufen(k, [quellen]); expect(bericht[0].grund).toBeUndefined(); expect(z.porten.vorwarnungMelden).toBe(null); expect(z.porten.historieLesen()).toBe(2); expect(rpc.mock.calls.map((c) => c[0])).toEqual(['zwilling_mein_zwilling_profil_lesen']); expect(meine(k.QSTAND)).toEqual([]) })
   it('sagt, was fehlt, mit Grund und mit der Uhrzeit des letzten Werts', async () => {
@@ -37,7 +38,7 @@ describe('quellen', () => {
   it('ohne Bestätigungen wird der Rest trotzdem gelesen, und die Lücke gesagt', async () => { z.conf2 = 'weg'; const k = K(); await laufen(k, [quellen]); expect(k.Q.leitstand).toBeTruthy(); expect(meine(k.QSTAND).map((x) => x.quelle)).toEqual(['bestaetigung']) })
   it('„Durchgeführt“ steht bereit, bevor jemand rechnet; nicht gelesen heißt nicht 0', async () => { let k = K(); await laufen(k, [quellen]); expect(z.durch).toEqual({ a: 1 }); z.durch = null; z.durchDa = null; k = K(); await laufen(k, [quellen]); expect(z.durch).toBe(null); expect(meine(k.QSTAND).map((x) => x.quelle)).toEqual(['durchfuehrung']) })
   // 24.12 (Z1) : das erste Bild wartet nur auf seine eigenen Quellen
-  const erstes = async (dossiers = { d: 1 }) => { let los; z.halt = new Promise((ok) => { los = ok }); z.quellen = { soll: 1, dossiers }; z.bild = { weeks: ['früh'], wahr: { durch: { a: 1 } } }; const k = K(); k.erst = true; return { k, los, p: laufen(k, [quellen]) } }
+  const erstes = async (dossiers = { d: 1 }) => { let los; z.halt = new Promise((ok) => { los = ok }); z.quellen = { soll: 1, dossiers }; z.bild = { weeks: ['früh'], wahr: { durch: { a: 1 } }, ...(z.ln !== undefined ? { lnState: z.ln } : {}) }; const k = K(); k.erst = true; return { k, los, p: laufen(k, [quellen]) } }
   it('erstes Öffnen: das Bild steht, bevor der ganze Leitstand da ist, und sagt „wird gelesen“; der zweite Teil nimmt die laufende Lesung, ohne neu zu lesen', async () => {
     const { k, los, p } = await erstes(); await p; expect(k.Q.leitstand.weeks).toEqual(['früh']); expect(k.Q.dossiers).toEqual({ d: 1 }); expect(k.Q.soll).toBe(null); expect(k.QSTAND).toEqual([{ quelle: 'rest', name: 'Regeln und Kataloge', zustand: 'wird', grund: 'wird gelesen', gelesenAm: null }])
     k.erst = false; const p2 = laufen(k, [quellen], { tabellen: ['oeffnen:rest'] }); los(); await p2; expect(z.gelesen).toBe(1); expect(k.Q.leitstand.weeks).toEqual([]); expect(k.Q.soll).toBe(1); expect(k.QSTAND.some((x) => x.quelle === 'rest')).toBe(false)
@@ -45,6 +46,22 @@ describe('quellen', () => {
   })
   it('geht die laufende Lesung zwischen den zwei Zeiten verloren, wird ganz gelesen: „wird gelesen“ bleibt nie stehen', async () => {
     const { k, los, p } = await erstes(); await p; los(); z.halt = null; k.erst = false; k.quellenRest = null; await laufen(k, [quellen], { tabellen: ['oeffnen:rest'] }); expect(z.gelesen).toBe(2); expect(k.Q.soll).toBe(1); expect(k.QSTAND.some((x) => x.quelle === 'rest')).toBe(false)
+  })
+  // 24.12 : die zwei Zeiten und eine Lesung, die fällt (state:ln). Die Kopie des Geräts darf nie als gelesen zurückkommen
+  const LN = { fall: () => leseFehlerMelden('state:ln', { status: 503, message: 'aus' }), da: () => leseFehlerFrei('state:ln') }
+  it('state:ln fällt in der ersten Zeit und ist in der zweiten zurück: alles neu gelesen, nichts aus der laufenden Lesung', async () => {
+    z.ln = { alt: 1 }; const { k, los, p } = await erstes(); LN.fall(); await p; expect(k.Q.leitstand.lnState).toBe(null); expect(k.Q.leitstand.gefallen).toEqual(['ln']); expect(k.werte.has('Q')).toBe(true)
+    LN.da(); los(); z.halt = null; z.ln = { neu: 1 }; k.erst = false; const { bericht } = await laufen(k, [quellen], { tabellen: ['oeffnen:rest'] }); expect(bericht[0].zustand).toBe('fertig'); expect(z.gelesen).toBe(2); expect(k.Q.leitstand.lnState).toEqual({ neu: 1 }); expect(k.Q.leitstand.gefallen).toBeUndefined()
+  })
+  it('… fällt in beiden: nicht gelesen, mit seinem Namen ; der Plan steht', async () => {
+    z.ln = { alt: 1 }; const { k, los, p } = await erstes(); LN.fall(); await p; los(); z.halt = null; k.erst = false; const p2 = laufen(k, [quellen], { tabellen: ['oeffnen:rest'] }); LN.fall(); const { bericht } = await p2
+    expect(k.Q.leitstand.lnState).toBe(null); expect(k.Q.leitstand.weeks).toEqual([]); expect(bericht[0].luecke || bericht[0].kopie).toEqual(['state:ln'])
+  })
+  it('… fällt nur zwischen den beiden, auch wenn es bis dahin wieder da ist: die laufende Lesung gilt nicht, neu gelesen', async () => {
+    for (const zurueck of [true, false]) {
+      LN.da(); z.gelesen = 0; z.ln = { alt: 1 }; const { k, los, p } = await erstes(); await p; expect(k.Q.leitstand.gefallen).toBeUndefined(); LN.fall(); if (zurueck) LN.da(); los(); z.halt = null; z.ln = { neu: 1 }; k.erst = false; if (!zurueck) setTimeout(LN.da, 0)
+      await new Promise((ok) => setTimeout(ok, 2)); await laufen(k, [quellen], { tabellen: ['oeffnen:rest'] }); expect(z.gelesen, String(zurueck)).toBe(2); expect(k.Q.leitstand.lnState).toEqual({ neu: 1 })
+    }
   })
   it('fehlt eine Quelle des Bildes, wartet es auf die ganze Lesung, wie bisher', async () => {
     const k = { profil: 'chefin', heute: 'h' }, lesen = async (l) => { const o = {}; for (const [n, f] of Object.entries(l)) o[n] = await f(); return o }

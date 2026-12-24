@@ -38,9 +38,9 @@ export async function seitenVorbereiten(profil, { leitwerk = async () => {
   return true;
 }
 /** Die Stadt, nur für wen sie offen ist: zuerst der Katalog in Stücken (SRV2, teileVorab.js: höchstens einmal je Stunde, meist 4 KB), auch wenn schon eine Lesung liegt ; dann die Lesung selbst. */
-export async function stadtTeile(profil, { offen = async (p) => (await import("../../planspiel1215/host/fassungRecht1223.js")).fassungFuer(p, (await import("../../planspiel1215/host/schalter.js")).fassungAn), katalog = async () => (await import("../direkt/arbeiter/teileVorab.js")).teileVorab({ sb: (await import("../../../supabase.js")).supabase, konto: window.storage.kontoId() }), sparen = () => !!(globalThis.navigator && navigator.connection && navigator.connection.saveData) } = {}) {
+export async function stadtTeile(profil, { offen = async (p) => (await import("../../planspiel1215/host/fassungRecht1223.js")).fassungFuer(p, (await import("../../planspiel1215/host/schalter.js")).fassungAn), katalog = async () => (await import("../direkt/arbeiter/teileVorab.js")).teileVorab({ sb: (await import("../../../supabase.js")).supabase, konto: window.storage.kontoId() }), dateien = async () => (await import("./stadtDateien.js")).stadtDateien(), sparen = () => !!(globalThis.navigator && navigator.connection && navigator.connection.saveData) } = {}) {
   if (!(await offen(profil))) return false;
-  if (!sparen()) await katalog();
+  if (!sparen()) { await dateien(); await katalog(); }
   return true;
 }
 async function stadt(profil) {

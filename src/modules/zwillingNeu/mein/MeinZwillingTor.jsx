@@ -29,6 +29,7 @@ import { ansichtenVon } from "../../../lib/roles.js";
 import { lohnBeiDir } from "../ablaeufe/lohnSchalter.js";
 import { useLohnMonat } from "../ablaeufe/lohnSicht.js";
 import { qmInfoAn } from "../../audit/qmInfo.js";
+import { stadtVerlangt } from "../../planspielFassung/vorbereiten/stadtDateien.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
 const QmTafel = faul(() => import("../../audit/components/QmTafel.jsx"));   // A2 1223 : seulement chez le Quality Manager, sous sa clé
@@ -154,6 +155,7 @@ function useAuftraege(profil, porten, gelesenAm) {
 }
 
 export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
+  useEffect(() => stadtVerlangt(profil), [profil]);
   const lohnS = useLohnStand(), useL = porten.useListe, roh = useL(profil), stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), gelesenAm = (stand && stand.gelesenAm) || null;
   const A = useAuftraege(profil, porten, gelesenAm), [standFehlt, setStandFehlt] = useState(false);
   useEffect(() => {
