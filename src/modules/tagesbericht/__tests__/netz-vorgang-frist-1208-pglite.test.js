@@ -48,6 +48,8 @@ const KORPUS = { VE: ["netz_motor_vorgang_oeffnen(text,integer,text,text,text,uu
   MZP: ["tagesbericht_mein_zwilling_lesen()"], DF: ["netz_motor_ticken()"] };
 const KOERPER = (fs_) => `select coalesce(jsonb_object_agg(p.oid::regprocedure::text, p.prosrc), '{}'::jsonb) r from pg_proc p
   where p.oid in (${fs_.map((f) => `'public.${f}'::regprocedure`).join(", ")})`;
+// P1 (24.12) : 20261221900000 greffe le délai réglé (« eing:1 ») dans netz_motor_vorgang_oeffnen, que ce lot repose : dehors dans les deux mondes
+const EING = "20261221900000_planspiel_eingestellt_real.sql";
 const nurName = (f) => f.replace(/\(.*$/, "");
 
 const helfer = (db) => {
@@ -160,7 +162,7 @@ beforeAll(async () => {
   // DF_EF=<fichier> : le lot « faits de fin » (20261208010500, autre branche, posé AVANT ce lot ; il redéfinit ticken et
   // ausfuehren, que ce lot ne touche pas) joué dans les DEUX mondes (corps de fonctions seulement) — la même batterie doit tenir
   const ef = process.env.DF_EF ? fs.readFileSync(process.env.DF_EF, "utf8") : null;
-  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", "20261216400100_jumeau_nr_grenze.sql"] }), weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", ...LOT] })]);   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
+  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", EING] }), weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", EING, ...LOT] })]);   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
   if (ef) { await W.exec(ef); await B.exec(ef); }
   if (ef) zeigen(`[DF] monde avec 20261208010500 (faits de fin) : ${(await W.query("select to_regprocedure('public.netz_ende_fakten_an()') is not null r")).rows[0].r}`);
   await seed(W); await seed(B);
