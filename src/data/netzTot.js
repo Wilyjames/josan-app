@@ -54,6 +54,12 @@ export function ohneNetz(jetzt = Date.now()) {
   return (typeof navigator !== "undefined" && navigator.onLine === false) || netzTotJetzt(jetzt);
 }
 
+// 23.12.2026 · K11 — LE RÉSEAU REVIENT : CE QU'ON SAVAIT NE VAUT PLUS RIEN. Mesuré au banc (Mitarbeiter, 130 s de coupure) : la
+// dernière requête tombée datait de moins de 30 s, donc les lectures lancées par le retour (« online ») tombaient SANS PARTIR,
+// allaient au bandeau « Quelle fehlt », et repartaient toutes ensemble 15 s plus tard (lib/leseFehler.js, NACHLESEN_MS) : une
+// seconde salve, à la même seconde sur chaque appareil. En capture : effacé avant que les autres écouteurs ne lisent.
+try { if (typeof window !== "undefined" && typeof window.addEventListener === "function") window.addEventListener("online", () => { netzAntwort(); }, true); } catch { /* hors navigateur */ }
+
 /** Un rejet de fetch qui n'est PAS un abandon voulu (AbortSignal) : le réseau n'a pas répondu. */
 export function istNetzRejet(e) {
   return !!e && !(e.name === "AbortError" || e.code === "ABORT_ERR");

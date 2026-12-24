@@ -17342,7 +17342,7 @@
        "art": "verlauf",
        "typ": "dokumentation_erstellt (unveraendert si même empreinte) + dokumentation_archiviert (l.1231)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1328"
+       "beleg": "src/modules/dokumentation/repository.js:1332"
       },
       {
        "art": "toast",
@@ -17389,7 +17389,7 @@
      "gesteId": "dokumentation.senden",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:199",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:194",
-     "rechtZeile": "src/modules/dokumentation/repository.js:1366",
+     "rechtZeile": "src/modules/dokumentation/repository.js:1370",
      "ausloeser": {
       "art": "klick"
      },
@@ -17398,13 +17398,13 @@
        "art": "cloche",
        "typ": "« Dokumentation <Abteilung> — <Zeitraum> » au destinataire choisi (info), la pièce s'ouvre au Datencenter",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1444"
+       "beleg": "src/modules/dokumentation/repository.js:1448"
       },
       {
        "art": "verlauf",
        "typ": "dokumentation_gesendet",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1457"
+       "beleg": "src/modules/dokumentation/repository.js:1461"
       }
      ],
      "quelle": "D2"
@@ -17433,7 +17433,7 @@
      "gesteId": "dokumentation.schwellenSpeichern",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:242",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:238",
-     "rechtZeile": "src/modules/dokumentation/repository.js:966",
+     "rechtZeile": "src/modules/dokumentation/repository.js:970",
      "ausloeser": {
       "art": "klick"
      },
@@ -17442,7 +17442,7 @@
        "art": "verlauf",
        "typ": "dokumentation_regeln_geaendert (vorher/nachher)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:985"
+       "beleg": "src/modules/dokumentation/repository.js:989"
       }
      ],
      "quelle": "D2"
@@ -18201,7 +18201,7 @@
      "gesteId": "ln.zahlungseingangSetzen",
      "geste": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
      "schirm": "src/modules/ln/components/RechnungAbgleich.jsx:503",
-     "rechtZeile": "src/modules/ln/rechnungRepository.js:429",
+     "rechtZeile": "src/modules/ln/rechnungRepository.js:430",
      "ausloeser": {
       "art": "klick"
      },
@@ -19735,7 +19735,7 @@
      "gesteId": "ln.rechnungBestaetigenMitPlan",
      "geste": "src/modules/ln/rechnungInsPlan.js:134",
      "schirm": "src/modules/ln/components/RechnungAbgleich.jsx:410",
-     "rechtZeile": "src/modules/ln/rechnungRepository.js:429",
+     "rechtZeile": "src/modules/ln/rechnungRepository.js:430",
      "ausloeser": {
       "art": "klick"
      },
@@ -19744,13 +19744,13 @@
        "art": "cloche",
        "typ": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin und dispo:projektmanager (info, feste id)",
        "an": [],
-       "beleg": "src/modules/ln/rechnungRepository.js:70"
+       "beleg": "src/modules/ln/rechnungRepository.js:71"
       },
       {
        "art": "verlauf",
        "typ": "rechnung_zugeordnet / rechnung_manuell_zugeordnet (+ vermerk nach Abschluss)",
        "an": [],
-       "beleg": "src/modules/ln/rechnungRepository.js:228"
+       "beleg": "src/modules/ln/rechnungRepository.js:229"
       },
       {
        "art": "toast",
@@ -23859,8 +23859,8 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.vorratAlsAufgabe",
-     "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:117",
-     "schirm": "src/modules/tagesbericht/components/WochenVorrat.jsx:164",
+     "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:118",
+     "schirm": "src/modules/tagesbericht/components/WochenVorrat.jsx:165",
      "rechtZeile": "src/modules/koordination/repository.js:250",
      "ausloeser": {
       "art": "klick"
@@ -23870,7 +23870,7 @@
        "art": "texte",
        "typ": "« Aufgabe angelegt. » ; la ligne dit ensuite « Aufgabe läuft »",
        "an": [],
-       "beleg": "src/modules/tagesbericht/components/WochenVorrat.jsx:127"
+       "beleg": "src/modules/tagesbericht/components/WochenVorrat.jsx:128"
       }
      ],
      "quelle": "D2"
@@ -35627,7 +35627,7 @@
      "gesteId": "verwaltung.dokumentAblaufMelden",
      "geste": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
      "schirm": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3066",
-     "rechtZeile": "src/modules/verwaltung/ablaufBestand.js:111",
+     "rechtZeile": "src/modules/verwaltung/ablaufBestand.js:110",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -38641,8 +38641,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAnlegen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:345",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:634",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:350",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:641",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38684,8 +38684,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAufgabeVerknuepfen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:711",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:709",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:718",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:716",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38721,8 +38721,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAbschliessen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:738",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:731",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:745",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:738",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -40287,8 +40287,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "chat.anforderungAntworten",
-     "geste": "src/modules/chat/maKanaele/MaTodoKarten.jsx:78",
-     "schirm": "src/modules/chat/maKanaele/MaTodoKarten.jsx:45",
+     "geste": "src/modules/chat/maKanaele/MaTodoKarten.jsx:81",
+     "schirm": "src/modules/chat/maKanaele/MaTodoKarten.jsx:46",
      "rechtZeile": "src/modules/chat/maKanaele/todoKarten.js:7",
      "ausloeser": {
       "art": "klick"
@@ -40975,8 +40975,8 @@
       "master"
      ],
      "gesteId": "chat.faktFadenSenden",
-     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:619",
-     "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:619",
+     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:622",
+     "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:622",
      "rechtZeile": "src/modules/chat/faktFaden.js:89",
      "ausloeser": {
       "art": "klick"
@@ -43909,7 +43909,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.antragStellen",
      "geste": "src/modules/antraege/repository.js:415",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:467",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:468",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -43948,7 +43948,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschZurueckziehen",
      "geste": "src/modules/antraege/repository.js:1085",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:556",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:557",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -43999,7 +43999,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschKollegeAntwort",
      "geste": "src/modules/antraege/repository.js:479",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:481",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:482",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -44393,7 +44393,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.checkinBuchen",
      "geste": "src/modules/antraege/repository.js:1603",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:459",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:460",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -44689,7 +44689,7 @@
      "profil": "mitarbeiter",
      "gesteId": "zeitMeldung.nachmelden",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:388",
+     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:399",
      "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
@@ -44730,7 +44730,7 @@
      "profil": "mitarbeiter",
      "gesteId": "zeitMeldung.reklamieren",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:389",
+     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:400",
      "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
@@ -45455,7 +45455,7 @@
     }
    ],
    "weiterOffen": [
-    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:134)",
+    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:130)",
     "antraege : décision de l'Urlaubsantrag (vue antr)"
    ]
   },
@@ -51696,8 +51696,8 @@
      ],
      "profil": "chefin",
      "gesteId": "q6.fgFragen",
-     "geste": "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
-     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
+     "geste": "src/modules/zwillingRegler/q6/fgUebernehmen.js:48",
+     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:71",
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
      "ausloeser": {
       "art": "ereignis"

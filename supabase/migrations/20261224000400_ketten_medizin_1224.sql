@@ -3,8 +3,7 @@
 -- VORHER : « Erneuerung als Kette vorbereiten » schrieb in state:ketten den Namen der Untersuchung und die Person ; der Server gibt die ganze Zeile jedem Büroprofil
 --   (auch der Einsatzleitung, ohne dokumente.medizinisch.select). Die Kennung der Kette endete auf den Typ (« …:dt-g25 »).
 -- NACHHER, gleich mit dieser Datei : jedes Schreiben von state:ketten (auch einer alten App) legt « Pflichtnachweis » ohne Frist ab, nie den Namen. Ebenso im Spiegel
---   planung_kv_eintraege. Die Person bleibt. Es entscheidet die Kategorie des Typs in den Stammdaten ; kennt sie den Typ nicht, heißt es « Dokument » mit seinem Datum (mit einem
---   medizinischen Wort : « Pflichtnachweis » ohne Frist). Ein unbekannter Typ behält seinen Namen nie, auch einen harmlosen nicht.
+--   planung_kv_eintraege. Die Person bleibt. Es entscheidet die Kategorie des Typs in den Stammdaten ; nur bei unbekanntem Typ das Wort.
 -- NACHHER, NUR AUF AUFRUF : public.ketten_medizin_bereinigen() ZÄHLT (nichts geschrieben) ; public.ketten_medizin_bereinigen(true) räumt den Bestand auf : Namen und
 --   Kennungen, in den Ketten und in den Aufgaben und Glocken, die auf sie zeigen. Die neue Kennung ist dieselbe, die die App rechnet (erneuerung.js, kurzHash) :
 --   die offene Kette bleibt offen und wird wiedergefunden ; wer das Recht hat, liest den echten Namen weiter im Dossier der Person.
@@ -22,10 +21,11 @@
 -- BANK : src/__tests__/ketten-medizin-1224/ketten-medizin-pglite.test.js · NUR GESCHRIEBEN : COORD2 setzt sie. Zweimal spielbar.
 -- =============================================================================
 
--- MED aus nachweisName.js, eigene Kopie : die Umkehr von 672000 darf diese Wache nicht brechen.
+-- MED und HARMLOS aus nachweisName.js, eigene Kopie : die Umkehr von 672000 darf diese Wache nicht brechen.
 create or replace function public.ketten_medizin_geheim(p text)
 returns boolean language sql immutable set search_path = '' as $$
-  select coalesce(p, '') ~* 'untersuch|arzt|[äÄ]rzt|medizin|psych|tauglich|eignung|attest|krank|gesund|impf|befund|sehtest|h[öÖ]rtest|drogen|alkohol|blut|schwanger|behinder|reha\y|\yG\s?\d{2}\y|\yAU\y';
+  select coalesce(p, '') ~* 'untersuch|arzt|[äÄ]rzt|medizin|psych|tauglich|eignung|attest|krank|gesund|impf|befund|sehtest|h[öÖ]rtest|drogen|alkohol|blut|schwanger|behinder|reha\y|\yG\s?\d{2}\y|\yAU\y'
+      or coalesce(p, '') !~* 'schein|unterweisung|lehrgang|ausbildung|schulung|erste.?hilfe|bef[äÄ]hig|qualifikation|f[üÜ]hrer|zertifikat|ausweis|einweisung|pr[üÜ]fung|nachweis|sakra|sipo|bahnerder|bediener|posten|ersthelfer|brandschutz|stapler|kran\y|aufenthalt|erlaubnis|reisepass|\ypass\y|visum|visa\y|f[üÜ]hrungszeugnis|steuer|sozialversicherung|geburts|heirat|meldebescheinigung|vertrag|quittung|\ypsa\y';
 $$;
 
 -- kurzHash (src/modules/zwillingZustand/kurzHash.js) : FNV-1a, zweimal 32 Bit.
@@ -42,7 +42,7 @@ end;
 $$;
 
 -- DIE KATEGORIE DES TYPS ENTSCHEIDET, nicht das Wort (ABNAHME-3, 24.12.) : medizinisch oder ohne Kategorie = geheim (wie app_state_verwaltung_med_ids).
--- Der Typ : das Ende der Kennung (Typ, oder Dokument → sein Typ), sonst der Name. Passt kein Typ : « Dokument » mit Datum, bei einem medizinischen Wort « Pflichtnachweis » ohne.
+-- Der Typ : das Ende der Kennung (Typ, oder Dokument → sein Typ), sonst der Name. Nur wenn kein Typ passt, entscheidet das Wort.
 -- Rendert { « id:… » | « dok:… » | « name:… » : geheim ? } für die gefragten Ketten ; state:verwaltung wird nur gelesen, wenn ein Name zu beurteilen ist.
 drop function if exists public.kette_ohne_medizin(jsonb);
 create or replace function public.ketten_medizin_typen(p_ketten jsonb)
@@ -72,11 +72,11 @@ $$;
 -- EINE KETTE, wie sie abgelegt werden darf. Alles andere kommt unverändert zurück.
 create or replace function public.kette_ohne_medizin(p jsonb, p_typen jsonb)
 returns jsonb language sql immutable set search_path = '' as $$
-  select case when jsonb_typeof(p) is distinct from 'object' or p #>> '{kontext,quelle}' is distinct from 'nachweisLaeuftAb' or p #>> '{kontext,name}' = 'Pflichtnachweis' or e.g = false then p
-              when e.g or public.ketten_medizin_geheim(p #>> '{kontext,name}') then jsonb_set(p, '{kontext}', (p -> 'kontext') || '{"name": "Pflichtnachweis", "frist": null}'::jsonb)
-              else jsonb_set(p, '{kontext,name}', '"Dokument"'::jsonb) end
-    from (select coalesce((p_typen ->> ('id:' || w.w))::boolean, (p_typen ->> ('dok:' || w.w))::boolean, (p_typen ->> ('name:' || lower(btrim(p #>> '{kontext,name}'))))::boolean) g
-            from (select lower(btrim(coalesce(substring(p #>> '{kontext,objektId}' from '[^:|]*$'), ''))) w) w) e;
+  select case when jsonb_typeof(p) = 'object' and p #>> '{kontext,quelle}' = 'nachweisLaeuftAb' and p #>> '{kontext,name}' is distinct from 'Pflichtnachweis'
+                   and coalesce((p_typen ->> ('id:' || e.w))::boolean, (p_typen ->> ('dok:' || e.w))::boolean, (p_typen ->> ('name:' || lower(btrim(p #>> '{kontext,name}'))))::boolean,
+                                public.ketten_medizin_geheim(p #>> '{kontext,name}'))
+              then jsonb_set(p, '{kontext}', (p -> 'kontext') || '{"name": "Pflichtnachweis", "frist": null}'::jsonb) else p end
+    from (select lower(btrim(coalesce(substring(p #>> '{kontext,objektId}' from '[^:|]*$'), ''))) w) e;
 $$;
 
 create table if not exists public.ketten_medizin_kopie_1224 (
@@ -120,6 +120,14 @@ $$;
 drop trigger if exists trg_12_ketten_medizin on public.app_state;
 create trigger trg_12_ketten_medizin before insert or update of value on public.app_state
   for each row when (new.key in ('state:ketten', 'demo:state:ketten')) execute function public.ketten_medizin_wache();
+-- Die Probe (dokumente_wache_probe) folgt den BEFORE-UPDATE-Auslösern von app_state, wie nach 20261113432980.
+do $do$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$do$;
 do $do$
 begin
   if to_regclass('public.planung_kv_eintraege') is null then return; end if;
@@ -144,9 +152,9 @@ begin
   v_t := public.ketten_medizin_typen(v_l);
   for r in select x.k ->> 'id' id, x.k #> '{kontext,frist}' f, x.k #>> '{kontext,name}' n, x.k #>> '{kontext,objektId}' o from jsonb_array_elements(v_l) x(k)
             where jsonb_typeof(x.k) = 'object' and x.k #>> '{kontext,quelle}' = 'nachweisLaeuftAb'
-              and (x.k #>> '{kontext,name}' in ('Pflichtnachweis', 'Dokument') or public.kette_ohne_medizin(x.k, v_t) is distinct from x.k)
+              and (x.k #>> '{kontext,name}' = 'Pflichtnachweis' or public.kette_ohne_medizin(x.k, v_t) is distinct from x.k)
             order by length(x.k ->> 'id') desc loop
-    if coalesce(r.n, '') not in ('Pflichtnachweis', 'Dokument') then
+    if r.n is distinct from 'Pflichtnachweis' then
       v_namen := v_namen + 1;
       if p_schreiben and r.id is not null then
         insert into public.ketten_medizin_kopie_1224 (alte_id, name, frist) values (r.id, r.n, r.f)
@@ -236,7 +244,7 @@ begin
         select * into c from public.ketten_medizin_kopie_1224 x where x.alte_id = k ->> 'id';
         if found and k #>> '{kontext,quelle}' = 'nachweisLaeuftAb' then
           if c.alt_objekt is not null and k #>> '{kontext,objektId}' = c.neu_objekt then k := jsonb_set(k, '{kontext,objektId}', to_jsonb(c.alt_objekt)); end if;
-          if c.name is not null and k #>> '{kontext,name}' in ('Pflichtnachweis', 'Dokument') then
+          if c.name is not null and k #>> '{kontext,name}' = 'Pflichtnachweis' then
             k := jsonb_set(k, '{kontext}', (k -> 'kontext') || jsonb_build_object('name', c.name, 'frist', c.frist)); if s.o = 1 then v_namen := v_namen + 1; end if;
           end if;
         end if;

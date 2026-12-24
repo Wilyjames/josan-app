@@ -30,7 +30,7 @@ export function sagen(bericht, teile, wann, rechte = null, qstand = [], gefallen
   const luecke = { grund: 'Zahlen dazu sind unvollständig' }, erklaert = bericht.flatMap((e) => e.luecken || [])
   for (const n of [...erklaert, ...gefallen]) nenne(wortFuer(n), luecke)
   if (erklaert.some((n) => !wortFuer(n))) nenne('Weitere Angaben', luecke)
-  for (const q of qstand) if (q.zustand !== 'aus' && !aus.some((x) => x.was === q.name)) aus.push({ was: q.name, ...(/recht|gesperrt|verweigert|verborgen/.test(`${q.zustand} ${q.grund}`) ? { grund: KEIN_RECHT } : Number.isFinite(Date.parse(q.gelesenAm)) || Number.isFinite(q.gelesenAm) ? { stand: iso(new Date(q.gelesenAm).getTime()) } : {}) })
+  for (const q of qstand) if (q.zustand !== 'aus' && !aus.some((x) => x.was === q.name)) aus.push({ was: q.name, ...(/recht|gesperrt|verweigert|verborgen/.test(`${q.zustand} ${q.grund}`) ? { grund: KEIN_RECHT } : q.zustand === 'wird' ? { grund: q.grund } : Number.isFinite(Date.parse(q.gelesenAm)) || Number.isFinite(q.gelesenAm) ? { stand: iso(new Date(q.gelesenAm).getTime()) } : {}) })
   if (rechte && rechte.geprueft === false) aus.push({ was: 'Rechte', grund: 'leere Stellen können verborgen sein' })
   if (rechte && rechte.geprueft) for (const w of new Set(berichtMitRechten(b, teile, rechte).flatMap((e) => e.nichtSichtbar || []))) aus.push({ was: w, grund: KEIN_RECHT })
   return aus

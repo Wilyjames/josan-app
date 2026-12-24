@@ -18,7 +18,7 @@
 //  « 07:00-15:00 », un nombre absent devant une fonction vaut UN poste parce
 //  que « die SA » en désigne un, et cela se dit (`anzahlAngenommen`).
 // ============================================================
-import { normalisieren, datumAus, uhrzeitAus } from "../assistent/faktenraum.js";
+import { normalisieren, datumAus, uhrzeitAus } from "../assistent/lesehilfe.js";   // 23.12 : là où ces trois lectures vivent ; faktenraum.js emmenait la connaissance de Josan dans le Wochenplan
 import { FUNKTIONS_KATALOG } from "../funktionen.js";
 import { emptyBlock } from "../woche.js";
 import { dayDate, isoDay } from "../dates.js";

@@ -44,7 +44,8 @@ function netzZeile(quellen, art, element) {
  * @param {{ ablauf?: string|null, schritt?: string|null, katalogId?: string|null, domaene?: string|null, ausgeloestVon?: string|null }} ziel
  * @param {{ netz?: Object<string, number|{stufe:number, schutz?:string|null}>, katalog?: Object<string, {stufe?:number|null, deckel?:number|null}>,
  *           ablauf?: Object<string, number>, domaenen?: Object<string, number>, ablaufDomaene?: Object<string, string>, standard?: number,
- *           schutzRegler?: Object<string, number>, kette?: boolean }} quellen   (schutzRegler : V3 ; kette false : V4 AUS, pas d'héritage)
+ *           schutzRegler?: Object<string, number>, kette?: boolean, nurEigen?: string[] }} quellen   (schutzRegler : V3 ; kette false : V4 AUS, pas d'héritage ;
+ *           nurEigen : domaines où, sans réglage propre, le niveau est 1 — ce que le serveur compte quand on lui demande un ordre, lauf.js#anfrageQuellen)
  * @returns {{ stufe:number, quelle:string, deckel:number, deckelQuelle:string, wirksam:number, ohneEinspruch:boolean, grund:string }}
  */
 export function stufeFuer(ziel = {}, quellen = {}, _tiefe = 0) {
@@ -65,6 +66,7 @@ export function stufeFuer(ziel = {}, quellen = {}, _tiefe = 0) {
     if (eigen != null) { stufe = eigen; quelle = "ablauf"; }
     else if (za) { stufe = za.stufe; ohneEinspruch = za.ohneEinspruch; quelle = "ablauf"; if (deckel == null) { deckel = za.deckel; deckelQuelle = "ablauf"; } }
   }
+  if (stufe == null && domaene && Array.isArray(q.nurEigen) && q.nurEigen.includes(domaene)) { stufe = 1; quelle = "standard"; }
   // 4 · la chaîne : le niveau du déclencheur, s'il ne vient pas lui-même du domaine ou du défaut
   //     V4 (17.12) : `quellen.kette === false` (clé vernetzung:kette_1217 AUS, posé par leser.js) → aucun héritage
   if (stufe == null && ausgeloestVon && q.kette !== false && _tiefe < KETTE_TIEFE && ausgeloestVon !== ablauf) {

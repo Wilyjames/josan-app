@@ -52,7 +52,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
   // Les gares et les ponts sont à tous : l'Einsatzleitung fermée à ce profil, LEIT porte les Schichten de la semaine lues avec SES droits (teile/wochenkette.js).
-  const nurPlan = zu('einsatzleitung'), leitDa = nurPlan ? (LEIT && LEIT.schichten ? { objekte: LEIT.schichten } : null) : modell('einsatzleitung')
+  const nurPlan = zu('einsatzleitung'), ausPlan = LEIT && LEIT.schichten ? { objekte: LEIT.schichten } : null, leitDa = nurPlan ? ausPlan : modell('einsatzleitung') || ausPlan   // das Haus fehlt, der Plan nicht (K7)
   // Ohne die Schichten der Woche stehen die Häuser trotzdem (C2-PROFILE13, COORD2 23.12. : „die Stadt öffnet immer“). Bahnhöfe, Brücken und Baustellen sagen dann
   // „Nicht gelesen.“ (ohnePlan), nie „keine Schicht“; der Host legt so eine Lesung nie ab und nie über eine gute (host/buehne.js).
   const ohnePlan = !leitDa, leit = leitDa || { objekte: [] }
@@ -116,24 +116,27 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   }
 
   const luB = (EINZEL.luecke || {}).bs, luM = (EINZEL.luecke || {}).ma
+  // Nicht einzeln gelesen (teile/einzel.js#offenLassen) : Schichten, Stunden und Personen kommen dann aus dem Plan der Woche ; die Räume bleiben leer und sagen „Nicht gelesen.“
+  const kwDa = (Object.values(BAU).find((b) => b && b.m && b.m.kw) || {}).m, planVon = (z) => (ohnePlan ? [] : leit.objekte.filter((o) => o.art === 'schicht' && !(/^ma/.test(z) && (L(o.weg)[0] || {}).zustand === 'entfaellt') && (L(o.links).map(linkId).filter(Boolean).map(lk).includes(z) || bsNam.get(s(o.name).toLowerCase()) === z)))
+  const offen = (e, z) => (e && e.fehler && e.raeume ? { ...e, kw: kwDa && kwDa.kw, objekte: planVon(z) } : e || {}), leereRaeume = (e) => L(e.raeume && e.raeume.stufen).map(() => [])
   /* je Baustelle ein Haus: diese Woche, sonst die letzte Woche mit Schichten */
   const bs = BS.map((b) => {
-    const eins = EINZEL.bs[b.id] || {}, jetzt = L(eins.objekte).length > 0, alt = BSALT && BSALT[b.id], m = !jetzt && alt && alt.achse ? alt : eins, ob = L(m.objekte), sch = ob.filter((o) => o.art === 'schicht'), zs = new Set(ob.map((o) => o.zustand))
+    const eins = offen(EINZEL.bs[b.id], 'bs.' + bsNr.get(b.id)), jetzt = L(eins.objekte).length > 0, alt = BSALT && BSALT[b.id], m = !jetzt && alt && alt.achse ? alt : eins, ob = L(m.objekte), sch = ob.filter((o) => o.art === 'schicht'), zs = new Set(ob.map((o) => o.zustand))
     return {
       n: s(b.name), kw: s(jetzt ? m.kw : m.kwAlt), j: jetzt && sch.length ? 1 : 0, sch: sch.length, std: Math.round(sch.reduce((a, o) => a + (o.stunden || 0), 0) * 10) / 10,
       z: zs.has('blockiert') ? 'x' : zs.has('offen') ? 'w' : zs.has('ok') ? 'ok' : 's',
       p: eindeutig(ob.flatMap((o) => L(o.links).map(linkId)).filter((x) => x && x.startsWith('mitarbeiter:')).map((x) => maNr.get(x.slice(12))).filter((x) => x != null)),
-      r: dinge(m, 'baustelle'), a: eins.achse && !ohnePlan ? haltSatz(luB, 'baustelle') + txt(m.antwort) : NICHT,
+      r: m.raeume ? leereRaeume(m) : dinge(m, 'baustelle'), a: eins.achse && !ohnePlan ? haltSatz(luB, 'baustelle') + txt(m.antwort) : NICHT,
     }
   })
   // Une Schicht à venir déjà rouge à l'Einsatzleitung (véhicule sans TÜV …) : sa Baustelle ne dit plus « Ja, mit … » à côté d'elle (C2-UEBUNG 23.12.)
   for (const x of roteSchichten(leit.objekte, { heute, uhr })) for (const b of bs) if (b.j && b.z !== 'x' && b.n.toLowerCase() === s(x.name).toLowerCase() && /^(Ja|Noch nicht sicher)\b/.test(b.a)) { b.z = 'x'; b.a = txt(`Nein: ${s(x.grund).replace(/\.$/, '')}, am ${x.tag}.`) }
-  const achse = (o, art) => { const m = Object.values(o).find((x) => x && x.achse); return L(m && m.achse.stufen).map((q) => [s(q.name), s(q.text), leerSatz(art, q.id, q.leer)]) }
+  const achse = (o, art) => { const m = Object.values(o).find((x) => x && x.achse), nur = !m && Object.values(o).find((x) => x && x.raeume); if (nur) return L(nur.raeume.stufen).map((q) => [s(q.name), s(q.text), NICHT]); return L(m && m.achse.stufen).map((q) => [s(q.name), s(q.text), leerSatz(art, q.id, q.leer)]) }
   const achseBs = achse(EINZEL.bs, 'bs')
 
   /* je Person ein Haus */
   const leute = L((modell('mitarbeiter') || {}).objekte), vonId = new Map(); for (const o of leute) if (!vonId.has(o.id)) vonId.set(o.id, o)
-  const ma = MA.map((p) => { const m = EINZEL.ma[p.id] || {}, v = vonId.get('mitarbeiter:' + p.id); return { n: s(p.name), st: v ? v.stufe : '', z: v ? zc(v.zustand) : 's', k: v ? s(v.kurz) : '', g: v ? s(v.grund) : '', r: dinge(m, 'mitarbeiter'), a: m.achse ? haltSatz(luM, 'mitarbeiter') + txt(m.antwort) : NICHT, sch: L(m.objekte).filter((o) => o.art === 'schicht').length } })
+  const ma = MA.map((p) => { const m = offen(EINZEL.ma[p.id], 'ma.' + maNr.get(p.id)), v = vonId.get('mitarbeiter:' + p.id); return { n: s(p.name), st: v ? v.stufe : '', z: v ? zc(v.zustand) : 's', k: v ? s(v.kurz) : '', g: v ? s(v.grund) : '', r: m.raeume ? leereRaeume(m) : dinge(m, 'mitarbeiter'), a: m.achse ? haltSatz(luM, 'mitarbeiter') + txt(m.antwort) : NICHT, sch: L(m.objekte).filter((o) => o.art === 'schicht').length } })
   const achseMa = achse(EINZEL.ma, 'ma')
   /* Wer im Wochenplan steht, aber nicht in der Stammdatei, bekommt trotzdem sein Haus */
   const platzVon = new Map()
@@ -146,8 +149,8 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   }
   /* wer heute arbeitet, steht auf seiner Baustelle */
   MA.forEach((p, i) => {
-    ma[i].h = 0; const o = L((EINZEL.ma[p.id] || {}).objekte).find((x) => x.art === 'schicht' && amTag(x.unter, (x.fuenf || {}).geplant, x.name, x.titel)); if (!o) return
-    const l = L(o.links).map(linkId).map(lk).find((x) => x && x.startsWith('bs.')); if (l) { ma[i].h = 1; ma[i].b = +l.slice(3) }
+    ma[i].h = 0; const o = L(offen(EINZEL.ma[p.id], 'ma.' + i).objekte).find((x) => x.art === 'schicht' && amTag(x.unter, (x.fuenf || {}).geplant, x.name, x.titel)); if (!o) return
+    const l = L(o.links).map(linkId).map(lk).find((x) => x && x.startsWith('bs.')) || bsNam.get(s(o.name).toLowerCase()); if (l) { ma[i].h = 1; ma[i].b = +l.slice(3) }
   })
   for (const [nr, n] of platzVon) { ma[nr].h = 1; ma[nr].b = n }
 

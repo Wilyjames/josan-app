@@ -114,6 +114,19 @@ export function rueckgabeKarte(p) {
   };
 }
 
+/** P106 (repris de m4/t42-p106-1114) : ce que la personne garde encore (`meinMaterialOhneUnterwegs`) et dont la sortie porte une
+ *  date de retour → une carte dans le fil Material. La date vient de la dernière sortie à SON nom, même Baustelle (comme MaterialMa). */
+export function rueckgabeKartenAus(mein, bewegungen, maName) {
+  const wer = s(maName).toLowerCase();
+  const letzte = [...(bewegungen || [])].reverse();
+  return (mein || []).map((m) => {
+    if (!m || !m.artikelId || !(m.menge > 0)) return null;
+    const frist = letzte.find((b) => b && b.typ === "ausgabe" && b.artikelId === m.artikelId
+      && (s(b.baustelle) || "—") === m.baustelle && s(b.rueckgabeBis) && s(b.empfaenger).toLowerCase() === wer);
+    return frist ? rueckgabeKarte({ id: m.artikelId + "|" + m.baustelle, name: m.name, rueckgabeBis: frist.rueckgabeBis }) : null;
+  }).filter(Boolean);
+}
+
 /** Des Nachweise demandés → carte (Profil). */
 export function nachweisKarte(n) {
   if (!n || !n.id || !s(n.titel)) return null;

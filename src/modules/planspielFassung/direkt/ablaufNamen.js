@@ -4,6 +4,8 @@
 // catalogue et cas) et par l'écran « Abläufe » (zwillingNeu/ablaeufe) : même nom des deux côtés. Les ids, les étapes et leur ordre
 // ne changent pas ; `heuteVon` compare toujours les titres d'origine. PUR.
 import { klarName } from '../../planspiel1215/host/plan1222/heute/worte.js'
+import { TITEL_1223 as SEITE } from '../../planspiel1215/host/plan1222/heute/worteTitel1223.js'
+import { TITEL_1223 as TITEL } from '../../planspiel1215/host/plan1222/heute/titel1223.js'
 
 /** « id de l'Ablauf|titre » : le même mot veut dire autre chose ailleurs. */
 const HIER = Object.freeze({
@@ -80,6 +82,7 @@ const FEST = Object.freeze({
   // Meldungen auf dem Handy, Pfeile
   'Abgelehnte Schicht ohne Ersatz — Einsatzplanung, am Vortag Eskalation Teamleitung': 'Abgelehnte Schicht ohne Ersatz: Einsatzleitung und Teamleitung informieren',
   'Art der Arbeit, SiPla, Unterlagen, Betra eintragen': 'Art der Arbeit, Sicherungsplan, Unterlagen und Betra eintragen', 'Dauerauftrag auf dem Konto: vom Server vorbereitet, bestätigt': 'Dauerauftrag: Josan bereitet vor, du bestätigst', 'Konto prüfen: verwaiste Konto verknüpfen, ZweitKonto deaktivieren': 'Konten prüfen: verwaiste Konten verknüpfen, Zweitkonten deaktivieren',
+  'RE-Haken (Rechnungsfreigabe) des Tages setzen': 'Rechnung für den Tag abhaken (RE)', 'Rechnung der Baustelle im Plan bestätigen (RE-Haken)': 'Rechnung der Baustelle im Plan bestätigen',
   'Push aktivieren': 'Meldungen auf dem Handy einschalten', 'Push deaktivieren': 'Meldungen auf dem Handy ausschalten', 'Push auf dem Gerät einrichten': 'Meldungen auf dem Handy einrichten', 'Push-Test senden': 'Test-Meldung an das Handy senden', 'Test-Push senden': 'Test-Meldung an das Handy senden', 'Push-Gerät abgleichen': 'Handy bei der Anmeldung eintragen', 'Push abmelden': 'Handy bei der Abmeldung austragen',
   'Push auf diesem Gerät aktivieren': 'Meldungen auf diesem Handy einschalten', 'Push auf diesem Gerät deaktivieren': 'Meldungen auf diesem Handy ausschalten', 'Push-Benachrichtigungen auf diesem Gerät aktivieren': 'Meldungen auf diesem Handy einschalten', 'Push-Benachrichtigungen auf diesem Gerät abschalten': 'Meldungen auf diesem Handy ausschalten', 'Push-Gerät bei der Anmeldung abgleichen': 'Handy bei der Anmeldung eintragen', 'Push-Gerät bei der Abmeldung austragen': 'Handy bei der Abmeldung austragen',
   'Module je Profil speichern': 'Bereiche je Profil festlegen', 'Einsatztabelle per Befehl ändern': 'Schicht im Wochenplan ändern', 'Dauerauftrag des Assistenten: Server bereitet zur Fälligkeit vor, wartet auf Ja': 'Dauerauftrag: Josan bereitet vor und wartet auf dein Ja', 'Vom Server vorbereiteten Auftrag bestätigen oder ablehnen': 'Vorbereiteten Auftrag bestätigen oder ablehnen', 'Nachweise und betroffene Schichten in Lage und Modul-Band zeigen': 'Nachweise und betroffene Schichten zeigen',
@@ -103,12 +106,16 @@ const ZUSATZ = / \((?:[a-z]+, )?(?:Kern|Kaskade|ohne Aufrufer|alte Karte, ohne A
 const WORT = [[/ \((?:[A-Za-zäöü]+, )?(?:zwei|drei|vier|fünf|sechs) (?:Schritte|Aufgaben)[^)]*\)/g, ''], [/ — /g, ': '], [/\bMA\b/g, 'Mitarbeiter'], [/\bGF\b/g, 'Geschäftsführung'], [/\bAuto-Erinnerung/g, 'automatische Erinnerung'], [/\bschliesst\b/g, 'schließt'], [/\babschliessen\b/g, 'abschließen'], [/\bSchliessen\b/g, 'Schließen'], [/\bTUEV\b/g, 'TÜV'], [/\bTodo\b/g, 'Aufgabe']]
 const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k)
 
+/** klarName a ses propres listes depuis le 23.12. : le même titre brut y a parfois une autre phrase. Celle d'ici l'emporte, que le titre arrive brut ou déjà passé par klarName. */
+const DANACH = Object.freeze(Object.fromEntries(Object.keys({ ...TITEL, ...SEITE }).filter((roh) => hat(FEST, roh)).map((roh) => [klarName(roh), FEST[roh]]).filter(([nach]) => !hat(FEST, nach))))
+
 /** Un titre du catalogue (brut ou déjà passé par klarName) → la phrase du bureau. `id` : l'Ablauf, pour les mots qui en dépendent. */
 export function ablaufName(titel, id = null) {
   let t = klarName(titel); if (t === 'Schliessen') t = 'Schließen'
   if (id && hat(HIER, `${id}|${t}`)) return HIER[`${id}|${t}`]
   if (hat(FEST, titel)) return FEST[titel]   // les mots du Chef d'abord : heute/titel1223.js a sa propre phrase pour le même titre
   if (hat(FEST, t)) return FEST[t]
+  if (hat(DANACH, t)) return DANACH[t]
   t = t.replace(ZUSATZ, ''); if (hat(FEST, t)) return FEST[t]
   for (const [re, n] of WORT) t = t.replace(re, n)
   return t.trim()

@@ -208,7 +208,7 @@ export function Fahrtenbuch({ fp, maName = (id) => id, onAkte, Eingabe }) {
         {abweichungen.length > 0 && <div className="fz-akte-alarme" data-anker="fp.fahrtenbuch-abweichungen">
           <b>{fzI("⚠")}{tt("Fahrer laut Fuhrpark ≠ letztes Protokoll")} ({abweichungen.length})</b>
           {abweichungen.slice(0, 8).map(({ f, a }) => <div key={f.id} className="kf-abl kf-hinweis"><Knopf className="linkbtn" onClick={() => onAkte(f)}>{f.kennzeichen}</Knopf> — {tt(a.text)}</div>)}
-          {abweichungen.length > 8 && <div className="hint">+ {abweichungen.length - 8}</div>}
+          {abweichungen.length > 8 && <div className="hint">+ {abweichungen.length - 8} {tt("weitere")}</div>}
         </div>}
         <div className="fz-fb-filter">
           <label>{tt("Fahrzeug")}<F className="inp" value={fz} placeholder={tt("Kennzeichen")} onChange={(e) => setFz(e.target.value)} /></label>

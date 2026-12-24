@@ -111,7 +111,7 @@ export const AKTION_LABEL = {
   // 04.09.2026 (13 h), session — quatre codes de la ronde ABC sans libelle (superviseur) : la paie d un homme
   // et les refus de cascade ne sortent pas en snake_case brut au Verlauf.
   lohn_freigegeben: "Lohn freigegeben", lohn_freigabe_nicht_angenommen: "Lohn-Freigabe vom Server nicht angenommen", lohn_freigabe_angenommen: "Lohn-Freigabe jetzt beim Server",
-  lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen",
+  lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen", lohn_auszahlung_bestaetigt: "Lohn als bezahlt bestätigt", lohn_auszahlung_zurueck: "Bestätigung « Lohn bezahlt » zurückgenommen",
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
   verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert", kaskade_foto_unlesbar: "Sicherung vor der Kaskade nicht lesbar",   // F8 (14.11.2026, TRAIN-42 Z.44) · AUS planung:kaskade_foto_h3 — emetteur pose dans le MEME lot : src/lib/kaskadeFotoH3.js#fotoMitNotiz, appele par baustelleCascade.js:3077. REMPLACER JAMAIS INSERER
   // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
@@ -581,7 +581,7 @@ export const AKTION_LABEL = {
   fahrzeug_zuordnungen_beendet: "Fahrzeugzuordnungen beendet",
   fahrzeug_geloescht: "Fahrzeug gelöscht",
   fahrzeug_uebernommen: "Fahrzeug übernommen",
-  fahrzeug_zurueckgegeben: "Fahrzeug zurückgegeben",
+  fahrzeug_zurueckgegeben: "Fahrzeug zurückgegeben", fahrzeug_zurueck: "Fahrzeug und Schlüssel sind zurück",
   fall_antwort_zurueckgenommen: "Fallantwort zurückgenommen",
   fall_beantwortet: "Fall beantwortet",
   "feiertag entfernt": "Feiertag entfernt",

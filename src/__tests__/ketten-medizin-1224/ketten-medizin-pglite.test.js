@@ -7,7 +7,8 @@ import { kurzHash } from "../../modules/zwillingZustand/kurzHash.js";
 import { gleichesDossier } from "../../lib/ketten/erneuerung.js";
 
 const N = "20261224000400_ketten_medizin_1224", J = JSON.stringify, LECK = /bahnarzt|tragetest|dt-g25|2026-12-02/i;
-const NEU = fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8"), ZURUECK = fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8");
+const N2 = "20261224003100_ketten_typ_unbekannt_1224", NEU2 = fs.readFileSync(`supabase/migrations/${N2}.sql`, "utf8"), ZURUECK2 = fs.readFileSync(`supabase/rollback/${N2}_inverse.sql`, "utf8");
+const NEU = fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8") + "\n" + NEU2, ZURUECK = fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8");
 const ZAEHLEN = fs.readFileSync("docs/plan-1217/compte4/kette-medizin-1224-zaehlen.sql", "utf8");
 let db; const q = async (s, p) => (await db.query(s, p)).rows;
 const kette = (code, rest, name, mehr = {}) => ({ id: `${code}:nachweislaeuftab:${rest.toLowerCase()}`, kette: code, kontext: { objektId: `nachweisLaeuftAb:${rest}`, quelle: "nachweisLaeuftAb", name, person: "Jo Probe", baustelle: "", frist: "2026-12-02" }, schritte: [{ code: "nachweis_erneuern", stand: "offen" }], abgebrochen: null, ...mehr });
@@ -98,6 +99,11 @@ describe("state:ketten ohne medizinischen Namen", () => {
     await setze("state:ketten", b); expect(await lies("state:ketten")).toEqual(b);   // zweimal schreiben ändert nichts
     await q("select public.ketten_medizin_zuruecksetzen(true)"); expect((await lies("state:ketten")).at(-1)).toEqual(K.at(-1)); await setze("state:ketten", b);
     await setze("state:verwaltung", alt);
+  });
+  it("20261224003100 : die Umkehr gibt das Verhalten von 000400 zurück, zweimal ; noch einmal gesetzt gilt wieder « Dokument »", async () => {
+    const K = [kette("erneuerung_nachweis", "p1|dokument|weg2", "Ersthelfer")], name = async () => { await setze("state:ketten", K); return (await lies("state:ketten"))[0].kontext.name; };
+    await db.exec(ZURUECK2); await db.exec(ZURUECK2); expect(await name()).toBe("Ersthelfer"); expect((await als("einsatzleiter", "select public.ketten_medizin_bereinigen(true)")).code).toBe("42501");
+    await db.exec(NEU2); await db.exec(NEU2); expect(await name()).toBe("Dokument"); expect((await als("einsatzleiter", "select public.ketten_medizin_bereinigen(true)")).code).toBe("42501");
   });
   it("dieselbe Erkennung und derselbe Abdruck wie die App", async () => {
     for (const n of ["Bahnarzt-Untersuchung", "G25", "Tragetest Stufe 2", "SiPo-Schein", "Führerschein", "Aufenthaltstitel", "ÄRZTLICHES Attest", "Erste Hilfe", "", "AU"]) expect((await q("select public.ketten_medizin_geheim($1) r", [n]))[0].r, n).toBe(geheim(n, false));

@@ -67,7 +67,7 @@ beforeEach(async () => {
   setDemo(true);
   setVerlaufAkteur({ name: "Proprietaire", rolle: "master" });
   await sSet(FUHRPARK_KEY, FAHRZEUGE());
-  vi.useFakeTimers();
+  vi.useFakeTimers({ toFake: ["Date"] });   // P1 (24.12) : seule la DATE est jouée ; la clôture fait une pause (setTimeout 0) entre deux mois lus (dokumentation/repository.js), une minuterie arrêtée la retenait pour toujours
 });
 afterEach(() => { vi.useRealTimers(); });
 

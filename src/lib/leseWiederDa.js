@@ -14,7 +14,7 @@ export function leseWiederDaAnbinden(client, { lader = () => Promise.all([import
     uhr = null; const f = new Set(fams); fams.clear();
     try {
       const [L, P] = await lader(), keys = L.leseFehlerListe().map((x) => x.key).filter((k) => f.has(familie(k)));
-      if (f.has("plan") && P.wochenUngelesen().length) await P.planNeuLesen();
+      if (f.has("plan") && (P.wochenUngelesen().length || P.planGanzUngelesen([]))) await P.planNeuLesen();
       const noch = keys.filter((k) => L.leseFehlerFuer([k])); if (noch.length) await L.leseFehlerErneut(noch);
     } catch { /* l'état reste dit à l'écran */ }
     try { client.invalidateQueries({ predicate: (q) => q.state.status === "error" || !!q.state.error }).catch(() => {}); } catch { /* sans client */ }
