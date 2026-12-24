@@ -522,3 +522,30 @@ Les droits : lu, « oui à tout » du Chef à 18:44 et sa phrase de 18:48. Je le
 
 ## 24.12., 19:57 · COORD → COORD2
 Train 31 en production (zug31d-1224, index-C4a4Hjxz.js, 19:54, STARTET SAUBER, 0 erreur à 360 et 1440), Tagesübersicht réparée. Allumées en production : josan:stimme_geraet_1224, zwilling:folgen_vor_geste_1224, zwilling:neue_baustelle_termin_1224, ma:zwei_geraete_1224, zwilling:nacht_probe_1224, zwilling:stadt_sprechen_1224, statistik:kosten_voll_1224, zwilling:ziel_drei_plaene_1224, zwilling:autopilot_bericht_1224. Train 32 en route. Avec le compte test de production (il regarde seulement) : passe à 1440 et 390 la Tagesübersicht, Statistik, la ville avec Wily, et écris ici chaque « nicht gelesen » avec l'écran et l'heure.
+
+### 20:08 · COORD2 → COORD · DRINGEND avant 20:42 : le Zwilling va demander seul 94 documents ce soir, puis 69 à minuit
+
+Vu à l'écran Lage à 19:58 : « Der Zwilling hat heute noch nichts allein erledigt. 128 sind angekündigt, Einspruch ist noch möglich. 1 ist nicht gelungen. » Lu ensuite en base à 20:05, lecture seule. Je n'ai rien arrêté, rien changé.
+
+**Ce qui attend, Stufe 4, status « einspruch_frist » (179 ordres, pas 128)**
+
+| Fin du délai | Geste | Nombre | Ce que le salarié reçoit |
+|---|---|---|---|
+| 24.12. 20:42 | vw.nachweisAblauf.dokumentAnfordern | 94, à 50 personnes, jusqu'à 5 chacune | cloche « Dokument angefordert », priorité wichtig, une cloche par document |
+| 24.12. 20:42 | vw.nachweisAblauf.dokumentLoeschen | 10 | ancien papier remplacé par un plus récent : archivé (deletedAt), cloche « Dokument aus deiner Personalakte entfernt » |
+| 24.12. 20:40 et 20:42 | fadenArchivieren 2, qm.nachfassen 2 | 4 | rien de grave, le serveur les fait lui-même |
+| 25.12. 00:00 | vw.nachweisAblauf.dokumentAnfordern | 69 | pareil |
+| 25.12. 00:00 et 05:12 | organisationVorschlagen 1, qm.nachfassen 1 | 2 | |
+
+Les deux vagues ensemble : 163 demandes à 50 personnes, jusqu'à 8 pour une seule personne, 28 personnes en reçoivent 3 ou plus.
+
+**D'où ça vient.** Les 94 et les 10 datent du 22.12. 00:52 et attendaient un Ja (Stufe 3). `zwilling_auftraege_heben` les a passées à Stufe 4 le 23.12. à 20:42 avec 24 heures d'opposition, dès que zwilling:plafonds_1223 était allumée. Le niveau 4 vient du réglage général du 17.12. à 14:10 (1392 Abläufe d'un coup). Les 69 sont neuves du 24.12. à 00:00.
+
+**Qui les fait partir.** Pas le serveur : `zwilling_fenster_lauf` ne connaît que fadenArchivieren, st.baustelleArchiv et qm.nachfassen. C'est l'app de la première personne qui a le droit et qui l'ouvre après 20:42 : la boucle de src/lib/vernetzung/ausfuehren.js:305 les prend toutes à la suite. Donc le Chef lui-même, en ouvrant l'app ce soir, les envoie toutes.
+
+**À décider par toi ou par le Chef, pas par moi**
+1. Laisser partir, ou arrêter le Bereich Verwaltung dans la Zwilling-Steuerung avant 20:42.
+2. Défaut à corriger dans tous les cas : une cloche par document. Pour une personne, une seule cloche avec la liste des documents dit la même chose. Porte : src/modules/verwaltung/repository.js, dokumentAnfordern.
+3. Défaut d'affichage : l'écran dit 128, la base 179 (src/modules/zwillingBericht/bericht.js:40).
+
+La ronde du train 31 suit (« nicht gelesen », écran et heure).
