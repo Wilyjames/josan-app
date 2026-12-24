@@ -71,7 +71,7 @@ export default function LohnStunden({ profil, lesen, am, neu, einzelnOeffnen = n
       {darfNicht ? <p className="abn-satz" role="status">{tt(darfNicht)}</p> : null}
       <ul className="abn-std-liste">{(mehr ? gruppen : gruppen.slice(0, VORN)).map((g) => <Gruppe key={`${art}:${g.key}`} g={g} art={art} wahl={wahl} setWahl={setWahl} sperre={!!darfNicht || stand != null} />)}</ul>
       {gruppen.length > VORN && !mehr ? <ZnKnopf data-art="text" onClick={() => setMehr(true)}>{tt("Alle zeigen")} ({gruppen.length})</ZnKnopf> : null}
-      {einzelnOeffnen && hier.some((f) => f.einzeln) ? <ZnKnopf data-geste="lohn-stunden-einzeln" onClick={() => einzelnOeffnen(monat)}>{tt("Einzelne in der Zeiterfassung entscheiden")}</ZnKnopf> : null}
+      {einzelnOeffnen && hier.some((f) => f.einzeln) ? <ZnKnopf data-geste="lohn-stunden-einzeln" onClick={() => einzelnOeffnen(monat, hier.filter((f) => f.einzeln).map((f) => f.id))}>{tt("Einzelne in der Zeiterfassung entscheiden")}</ZnKnopf> : null}
       {gewaehlt.length ? <div className="abn-std-tun">
         <p className="abn-satz"><b>{mz(gewaehlt.length)}, {std(summe(gewaehlt))}</b></p>
         <p className="abn-klein">{tt("Abgerechnet wird die Ist-Zeit, mit der der Lohn schon rechnet. Der Betrag ändert sich nicht. Ändert jemand die Ist-Zeit später, bleibt die Abrechnung stehen.")}</p>

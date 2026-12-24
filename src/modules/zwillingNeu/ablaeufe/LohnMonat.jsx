@@ -105,7 +105,7 @@ export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm,
     <span className="abn-weg" role="img" aria-label={`${schritte.filter((s) => s.stand === "fertig").length} ${tt("von")} ${schritte.length} ${tt("Schritten fertig")}`}>{schritte.map((s) => <i key={s.id} data-s={s.stand === "fertig" ? "fertig" : s.stand === "offen" || s.stand === "haengt" ? "jetzt" : "offen"} />)}</span>
     {A.liste === null ? <p className="zn-hinweis" role="alert">{tt("Vorbereitete Aufträge des Zwillings: nicht gelesen")}</p> : null}
     <Stufen monat={k.monat} profil={profil} />
-    <>{z.D ? <LohnStunden profil={profil} lesen={z.D.stunden || null} am={z.am} neu={z.neu} onOffen={setOffen} einzelnOeffnen={darfSehen("lohnmonat") ? (m) => { lohnZeitWuenschen(m); oeffneSchirm("lohnmonat"); } : darfSehen("durchfuehrung") ? () => oeffneSchirm("durchfuehrung") : null} /> : null}{z.D && z.D.ungesehen ? <StundenGesehen profil={profil} lesen={z.D.ungesehen} am={z.am} neu={z.neu} /> : null}</>
+    <>{z.D ? <LohnStunden profil={profil} lesen={z.D.stunden || null} am={z.am} neu={z.neu} onOffen={setOffen} einzelnOeffnen={darfSehen("lohnmonat") ? (m, ids) => { lohnZeitWuenschen(m, Date.now(), ids); oeffneSchirm("lohnmonat"); } : darfSehen("durchfuehrung") ? () => oeffneSchirm("durchfuehrung") : null} /> : null}{z.D && z.D.ungesehen ? <StundenGesehen profil={profil} lesen={z.D.ungesehen} am={z.am} neu={z.neu} /> : null}</>
     {entscheidungen}
     <ol className="abn-schritte abn-kasten" data-anker="abn.lohn">
       {schritte.map((s, i) => <li key={s.id} className="abn-schritt" data-schritt={s.id} data-s={s.stand === "fertig" ? "fertig" : s.id === erster ? "jetzt" : "offen"}>

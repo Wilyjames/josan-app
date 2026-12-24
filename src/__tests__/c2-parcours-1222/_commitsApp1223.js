@@ -5,6 +5,8 @@
 export const COMMITS_APP_1223 = Object.freeze([
   "0910c2000a1cb4bd92eafc748ab21a53ba9b05a1",   // A6, lu le 24.12 : l'absence se lit au numéro de la personne (abwesenheit:nach_maid_1224, éteinte) ; un import et deux appels
   "2514f7a68e5d2b3c5f0f80c386b0ecd466516aa2",   // Z4 : le Lohn-Monat s'ouvre sur le volet Zeiterfassung quand la feuille y envoie
+  "dda8e8a7bc6308465d7c57a83f55d44cfc8b64a5",   // MA-TELEFON (24.12) : « 📎 AU » seulement pour une Krankmeldung ; une ligne changée, aucune ajoutée
+  "3e0f3ac431359938e67600cf8c459c2fff8d1762",   // MA-TELEFON (24.12) : « Abwesend und trotzdem Stunden » ouvre les Abwesenheiten sur le mois et la personne ; un import et une porte d'oeffneZiel
   "c8eec8514081417d9afdc065afe1bfcb818c12e4",   // A1 24.12 : une page s'ouvre en haut ; Krank pour aujourd'hui en premier (antraege:krank_zuerst_1224) ; le nombre du menu au bloc unique
   "7fa9d81f4d54a30b469496f65350860a45950a6f",   // Z5 : Urlaub refait au retour du serveur (fix:urlaub_nachholen_1224)
   "99fb017ae8b7e0c1191ad2545e7937fb968c955c",   // Z4 (24.12) : Material au téléphone, les deux tables comme le 22.12. (18 paires de moins dans A6_APP)
