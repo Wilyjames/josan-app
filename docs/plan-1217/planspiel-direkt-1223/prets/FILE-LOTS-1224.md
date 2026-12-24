@@ -31,6 +31,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - f5afe7c26bf3a34fb9e1b6b0232b513213cbf04c | c4/lohn-ecrans-1224 | Lohn-Monat : « Aggregat ablegen » et ses périodes de nouveau en haut ; Lohn (automatisch) : le Prüfassistent de nouveau entier. Contient les écrans remis par CSS-BUERO (3f80f62895e) : poser celui-ci suffit | — | —
 - 5bcc6f88bf5fcc15c5a2d59e30491e6a38626323 | c4/lot-tagesbericht-team-1224 | Tagesberichte de l'équipe plus vite (183 ms en production aujourd'hui, 68 → 10 ms au banc) | 20261224001400, seule (supabase/migrations) ; rouges déjà sur la production : ablauf, auftrag, datenschutz, erinnerung, ziele, tagesbericht-basis, verts avec c4/lot-bancs-rouges-1224 | aucune clé
 - 2215d9289260543dcbf92a2c42c2ec9e0631ddd6 | c4/lot-stufe5-1224 | Stufe 5 plus vite (78 ms en production aujourd'hui, environ 45 → 25 ms au banc) | 20261224001600, seule (supabase/migrations) ; rouges déjà sur la production : zwilling-autonomie-lesen, zwilling-regler-lesen, zwilling-eine-hand-lesen (durée) | aucune clé
+- a1265b3457b7cd0af1cda45ab83c238f129cd32b | c4/material-zurueck-1224 (sur b57acb64781) | Material : l'Echtzeit-Übersicht (Material-QR) montre de nouveau 200 lignes au lieu de 60, et 10 au téléphone ; au téléphone, un article planifié tient en trois lignes, tout se lit | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —

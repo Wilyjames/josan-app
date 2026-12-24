@@ -14,6 +14,8 @@ Comparé : a638160e5ba (clés d'alors) et e693a0bb127 (clés d'aujourd'hui), app
 | PSA & Kleidung | Mindestbestand, Bestand, Bestellungen, Ausgabe | les quatre là ; les explications passent sous la liste | info_unten (CSS-BUERO) | rien |
 | Tous, bas de page | bloc « Josan denkt mit », Zwilling | Josan sur une ligne, Zwilling · Material aussi replié en dernière ligne | informations en bas, demande du Chef | rien ; CSS-BUERO juge |
 
+Réunis en un lot : **a1265b3457b** (`c4/material-zurueck-1224`), sur la production b57acb64781.
+
 ## Joué aussi
 - PSA rempli (6 articles, 5 Bestellungen inventés), profils Chef et Verwaltung, 1440 et 390 : rien de parti. Material sous le profil Materialwirtschaft : pareil que le Chef.
 - Vu en passant, pas touché (S5) : une adresse interdite ramenait la Materialwirtschaft sur « Aufgaben », aujourd'hui sur « Lage ». « Aufgaben » s'ouvre toujours et reste complet.

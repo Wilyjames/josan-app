@@ -1,4 +1,7 @@
 # Relecture Z4 du lot d'A6 « Krank et Schicht le même jour » (24.12)
+**308c2b829d3 : BON** (24.12.). Les deux cas « non » du tableau sont justes : 160 € et 430 €, Krank et l'alerte restent. lohn + durchfuehrung : 4 363 verts. Écran pas joué.
+**Avant d'allumer la clé, une règle à trancher par le Chef** : la personne part malade après 2 h, le Lohn-Manager décompte 2 h → 40 €, Krank ne compte plus. Le reste de ce jour doit-il être payé ?
+
 `c4/h98-krank-gearbeitet-1224` @ 15bc47c687c. **Pas encore BON : deux défauts, seulement clé allumée.** Monde inventé, 20 €/h, un jour Krank, les clés de paie du banc ci-dessous allumées.
 
 | Cas | clé éteinte | clé allumée | juste ? |
