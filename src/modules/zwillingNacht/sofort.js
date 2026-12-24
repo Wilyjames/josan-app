@@ -9,6 +9,7 @@ import { kurz } from "./merken.js";
 
 const L = (v) => (Array.isArray(v) ? v : []), txt = (v) => (v == null ? "" : String(v)).trim();
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
+export const AUSSER_BETRIEB = Object.freeze(["werkstatt", "stillgelegt"]);
 
 /**
  * Une absence accordée → la panne à jouer : { art: "person", id, tag, bis } | null.
@@ -25,12 +26,41 @@ export function panneAusAbwesenheit(a, stand, heute) {
   return { art: "person", id: String(gleich[0].id), tag: txt(a.von) < heute ? heute : txt(a.von), bis };
 }
 
+/**
+ * L'état SANS l'absence de cette personne dans la fenêtre de la panne. Quand l'absence est déjà dans l'état, le moteur compte ses heures
+ * comme déjà ouvertes : la panne « n'ouvre plus rien » et aucun plan ne sort. Le plan se calcule donc sur l'état d'avant l'absence, exactement
+ * celui que la nuit a joué. Rien d'autre n'est retiré.
+ * Un véhicule : même constat (statut « werkstatt » ou « stillgelegt » déjà dans l'état) ; dans la copie il redevient « verfuegbar ». C'est une
+ * hypothèse dite : le statut d'avant n'est pas gardé par l'app. Une maison rend l'état tel quel.
+ */
+export function standOhne(stand, panne) {
+  if (!stand || !panne) return stand;
+  if (panne.art === "fahrzeug") {
+    const fz = L(stand.fuhrpark && stand.fuhrpark.fahrzeuge), i = fz.findIndex((f) => f && String(f.id) === panne.id && AUSSER_BETRIEB.includes(f.status));
+    return i < 0 ? stand : { ...stand, fuhrpark: { ...stand.fuhrpark, fahrzeuge: fz.map((f, k) => (k === i ? { ...f, status: "verfuegbar" } : f)) } };
+  }
+  if (panne.art !== "person") return stand;
+  const p = L(stand.sd && stand.sd.mitarbeiter).find((x) => x && String(x.id) === panne.id), name = p ? txt(p.name) : "", bis = panne.bis || panne.tag;
+  const seine = (a) => txt(a.maId) === panne.id || txt(a.mitarbeiterId) === panne.id || (!txt(a.maId) && !txt(a.mitarbeiterId) && !!name && txt(a.name) === name);
+  const trifft = (a) => { const v = txt(a.von), b = ISO.test(txt(a.bis)) ? txt(a.bis) : v; return ISO.test(v) && v <= bis && b >= panne.tag; };
+  const alle = L(stand.antraege), antraege = alle.filter((a) => !(a && seine(a) && trifft(a)));
+  return antraege.length === alle.length ? stand : { ...stand, antraege };
+}
+
 /** Un véhicule vient de tomber (panne signalée, atelier, stillgelegt) → la panne à jouer, à partir d'aujourd'hui, sans fin connue. */
 export function panneAusFahrzeug(fahrzeugId, stand, heute) {
   const id = txt(fahrzeugId);
   if (!id || !ISO.test(txt(heute))) return null;
   const da = L(stand && stand.fuhrpark && stand.fuhrpark.fahrzeuge).some((f) => f && String(f.id) === id);
   return da ? { art: "fahrzeug", id, tag: heute, bis: null } : null;
+}
+
+/** Une maison va être quittée → la panne à jouer, à partir d'aujourd'hui. `stand` : l'état AVANT l'écriture (après, le moteur ne connaît plus la maison). */
+export function panneAusHaus(hausId, stand, heute) {
+  const id = txt(hausId);
+  if (!id || !ISO.test(txt(heute))) return null;
+  const da = L(stand && stand.unterkuenfte).some((u) => u && String(u.id) === id);
+  return da ? { art: "haus", id, tag: heute, bis: null } : null;
 }
 
 /** L'empreinte que l'appareil a gardée pour cette panne (merken.js), ou null. Vaut seulement pour le jour répété, seul. */
@@ -53,12 +83,13 @@ export function ohneEintragen(pr) {
  * @returns null (rien à proposer : pas lu, ou la panne n'ouvre aucune heure)
  *        | { zustand, vergleich, titel, satz, karte (besterPlanSicht | null), kannNehmen }
  */
-export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = () => "", wochenTag = "", abwesenheitDa = false } = {}) {
+export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = () => "", haus = () => "", wochenTag = "", abwesenheitDa = false } = {}) {
   const pr = abwesenheitDa ? ohneEintragen(pr0) : pr0;
   if (!pr || !pr.gelesen || !pr.plan || pr.plan.zustand === "ruhig") return null;
-  const p = pr.plan, vergleich = !gemerkt ? "neu" : gemerkt.zustand === p.zustand && gemerkt.plan === kurz(p.abdruck) ? "gleich" : "anders";
+  const p = pr.plan, vergleich = !gemerkt || gemerkt.zustand === "ruhig" ? "neu" :   // « ruhig » gardé : aucun plan de la nuit à comparer
+    gemerkt.zustand === p.zustand && gemerkt.plan === kurz(p.abdruck) ? "gleich" : "anders";
   const karte = p.option && pr.ergebnis ? besterPlanSicht(pr.ergebnis, { name, fahrzeug, wochenTag }) : null, besser = karte && karte.art === "besser" ? karte : null;
-  const wer = p.art === "person" ? name(p.id) : p.art === "fahrzeug" ? (fahrzeug(p.id) ? `Fahrzeug ${fahrzeug(p.id)}` : "") : "";
+  const wer = p.art === "person" ? name(p.id) : p.art === "fahrzeug" ? (fahrzeug(p.id) ? `Fahrzeug ${fahrzeug(p.id)}` : "") : haus(p.id) ? `Unterkunft ${haus(p.id)}` : "";
   return { zustand: p.zustand, vergleich, titel: p.zustand === "ohne" ? `Ausfall${wer ? ` ${wer}` : ""}: noch keine Lösung` : `Ersatzplan${wer ? ` für ${wer}` : ""}`,
     pr, satz: planSatz(p, vergleich), weg: p.option ? p.option.titel : txt(p.ohneOption && p.ohneOption.text), karte: besser, kannNehmen: !!besser && besser.zeilen.length > 0 };
 }

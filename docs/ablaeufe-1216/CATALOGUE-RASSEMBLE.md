@@ -103,8 +103,8 @@ Le scan voit 453 gestes. **370** sont repris par une dissection (une ligne de le
 
 | geste du scan | fonction | écran | profil (scan) | dissection |
 |---|---|---|---|---|
-| `src/lib/erfahrung/repository.js:182` | lehreSchliessen | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:497` | teamleiter | D5 |
-| `src/lib/erfahrung/repository.js:212` | lehreWiederoeffnen | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:503` | teamleiter | D5 |
+| `src/lib/erfahrung/repository.js:182` | lehreSchliessen | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:501` | teamleiter | D5 |
+| `src/lib/erfahrung/repository.js:212` | lehreWiederoeffnen | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:507` | teamleiter | D5 |
 | `src/lib/ketten/repository.js:773` | freigeben | `src/modules/ketten/components/ErsatzKetteHost.jsx:243` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:836` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:279` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:969` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:241` | einsatzleiter | D5 |

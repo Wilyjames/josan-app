@@ -352,7 +352,7 @@ export function stimmeFuer(sprache, w = fenster()) {
  *  peut pas partir, et `onFehler` reçoit alors la raison nommée ; `true` si
  *  elle est partie, ou si elle part dès que les voix du système arrivent.
  *  `onEnde` est appelé quand la lecture s'achève D'ELLE-MÊME (S092-8). */
-export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null, onEnde = null, onStimme = null, eigene = wily } = {}) {
+export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null, onEnde = null, onStimme = null, onLaden = null, eigene = wily } = {}) {
   const sag = (grund) => {
     if (onFehler) { try { onFehler(grund); } catch { /* l'appelant ne casse pas la voix */ } }
     return false;
@@ -373,7 +373,11 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
           onFehler: () => { vorlesen(text, { sprache, w, onFehler, onEnde, onStimme, eigene: null }); },
         });
         if (ok) { if (onStimme) { try { onStimme({ art: "mann", name: "Thorsten", fern: false, eigen: true }); } catch { /* l'appelant ne casse pas la voix */ } } return true; }
-      } else { try { s.holen(); } catch { /* das Laden darf das Vorlesen nicht stören */ } }
+      } else if (netzFrei(w)) { try { s.holen(); } catch { /* das Laden darf das Vorlesen nicht stören */ } }   // im WLAN : von selbst
+      else if (onLaden) {   // sonst NIE, ohne es zu sagen : der Schirm bietet es an (« Wilys Stimme laden, 34 MB, einmal »)
+        const bieten = () => { if (s.da() === false && s.kann()) { try { onLaden(s.mb()); } catch { /* l'appelant ne casse pas la voix */ } } };
+        if (s.da() === null && w && typeof w.setTimeout === "function") w.setTimeout(bieten, 700); else bieten();
+      }
     }
   }
   if (!vorlesenVerfuegbar(w)) return sag(STIMME_GRUND.NICHT_UNTERSTUETZT);
@@ -431,6 +435,21 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
   return true;
 }
 
+/** Darf die Stimme von SELBST geladen werden ? Ja im WLAN oder am Kabel ; nie mit « Daten sparen ». Sagt der Browser das Netz nicht
+ *  (Rechner : meist ; iPhone : immer), gilt der Rechner als WLAN und das Telefon als unbekannt : dort wird gefragt. */
+export function netzFrei(w = fenster()) {
+  const n = w && w.navigator, c = n && (n.connection || n.mozConnection || n.webkitConnection);
+  if (c && c.saveData) return false;
+  if (c && c.type) return c.type === "wifi" || c.type === "ethernet";
+  return plattformVon(w) === "desktop";
+}
+
+/** Lädt die Stimme von Wily, weil die Person es will (« Wilys Stimme laden, 34 MB, einmal »). `onFortschritt(anteil 0..1)`. */
+export function wilyStimmeLaden({ onFortschritt, w = fenster(), eigene = wily } = {}) {
+  if (!schalterAn(WILY_STIMME_SCHALTER)) return Promise.resolve(false);
+  try { const s = eigene(w); return s ? s.holen({ onFortschritt }) : Promise.resolve(false); } catch { return Promise.resolve(false); }
+}
+
 /** Macht die eigene Stimme von Wily bereit, OHNE zu sprechen und OHNE zu laden : nur wenn sie schon auf dem Gerät liegt.
  *  Gerufen, wenn eine Frage abgeht : bis die Antwort da ist, ist die Stimme wach, und das erste Wort kommt schnell. */
 export function vorlesenVorbereiten(sprache = "de", w = fenster(), eigene = wily, nochmal = true) {
@@ -438,6 +457,7 @@ export function vorlesenVorbereiten(sprache = "de", w = fenster(), eigene = wily
   try {
     const s = eigene(w); if (!s) return false; const d = s.da();
     if (d === true) { s.bereit().catch(() => {}); return true; }
+    if (d === false && s.kann() && netzFrei(w)) { s.holen().catch(() => {}); return false; }   // im WLAN lädt die Stimme von selbst, sobald eine Frage abgeht
     if (d === null && nochmal && w && typeof w.setTimeout === "function") w.setTimeout(() => vorlesenVorbereiten(sprache, w, eigene, false), 600);
   } catch { /* keine eigene Stimme : die Stimme des Geräts liest */ }
   return false;

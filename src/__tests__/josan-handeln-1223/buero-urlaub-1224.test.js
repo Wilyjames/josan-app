@@ -124,7 +124,7 @@ it("abgeschlossener Monat : mit Grund oder gar nicht", async () => {
 });
 it("andere Sätze bleiben, wie sie waren ; Schalter aus : nichts", () => {
   const w = (s) => { const b = bueroBefehl(s, { welt: WELT, kontext: P("master"), jetzt: JETZT }); return b && b.buero ? b.buero.id : null; };
-  expect(w("Lehn die Aufgabe „Urlaub planen“ ab: keine Zeit")).toBe("ablehnen"); expect(w("Bereite die Genehmigung eines Urlaubs vor.")).toBe("urlaub");
+  expect(w("Lehn die Aufgabe „Urlaub planen“ ab: keine Zeit")).toBe("ablehnen"); expect(w("Bereite die Genehmigung eines Urlaubs vor.")).toBe("urlaub_vorbereiten"); expect(w("Urlaub für Max Muster vom 11.01.2027 bis 15.01.2027")).toBe("urlaub_kurz"); expect(w("Krankmeldung für Max Muster vom 11.01.2027 bis 12.01.2027")).toBe("urlaub_kurz"); expect(w("Urlaub für Max Muster")).not.toBe("urlaub_kurz"); expect(w("Urlaub für Max Muster vom 11.01.2027 bis 15.01.2027?")).not.toBe("urlaub_kurz");
   for (const s of ["Trag die Urlaubstage von Max Muster ein", "Lösche die Urlaubsliste", "Wer ist krank?", "Ist Max Muster krank?", "Wie lange ist Max Muster krank?", "Melde mich krank", "Beantrage meinen Urlaub vom 04.01. bis 05.01."]) expect(String(w(s)), s).not.toMatch(/^(urlaub_|krank_)/);
   delete KARTE["josan:zwilling_eins_1223"]; expect(bueroBefehl("Genehmige den Urlaub von Max Muster", { welt: WELT, kontext: V })).toBeNull();
 });

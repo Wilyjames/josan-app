@@ -1362,7 +1362,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
         <td className="r tnum" data-lbl={tt("Einsätze")}>{A.count}</td>
         <td className="r tnum" data-lbl={tt("Netto h")}>{fmtH(A.netMin)}</td>
         <td className="r tnum" data-lbl={tt("Grundlohn")}>{geld(eur(A.grund), A.grund)}</td>
-        <td className="r tnum" data-lbl={tt("Zuschläge")}>{A.zuschlagSum ? eur(A.zuschlagSum) : blind ? tt(NICHT_GELESEN) : "–"}</td>
+        <td className="r tnum" data-lbl={tt("Zuschläge")}>{A.zuschlagSum ? eur(A.zuschlagSum) : blind ? tt(satzWort()) : "–"}</td>
         <td className="r tnum b" data-lbl={tt("Brutto €")}>{geld(eur(A.brutto), A.brutto)}</td>
         {/* n°113 : ce qui a été coupé sur CE mois, et ce qu'il reste à virer.
             Un versement négatif veut dire qu'on a retenu plus que le mois ne

@@ -67,6 +67,11 @@ function aufgaben() {
     }
   }
   todos.push({ id: `kette:funktion_folge:${MODELL}:kx:folge_1`, status: "storniert", createdAt: new Date(jetzt - 3 * tag).toISOString(), erledigtAm: null });
+  // JUMEAU-3 24.12.2026 (migration 20261224009700) : deux modèles courts : 2 semaines de 4 étapes, et 1 semaine de 4 étapes ; toutes finies le jour même
+  for (const [modell, wochen] of [["r7_kurz", 2], ["r7_eins", 1]]) for (let w = 1; w <= wochen; w++) for (let i = 0; i < 4; i++) {
+    const erstellt = jetzt - (w * 7 + i) * tag;
+    todos.push({ id: `kette:funktion_folge:${modell}:k${w}${i}:folge_1`, status: "erledigt", createdAt: new Date(erstellt).toISOString(), erledigtAm: new Date(erstellt + 3600000).toISOString() });
+  }
   return todos;
 }
 
@@ -76,6 +81,7 @@ beforeAll(async () => {
   await H.q("insert into public.tagesbericht_funktionen (id, name, position) values ('verwaltung', 'Verwaltung', 1) on conflict do nothing");
   await H.q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, 'Banc Ablauf', 1, $2) on conflict do nothing",
     [MODELL, J([{ nr: 1, funktion_id: "verwaltung", titel: "Unterlagen prüfen", frist_werktage: 2 }, { nr: 2, funktion_id: "verwaltung", titel: "Freigeben", frist_werktage: 3 }])]);
+  for (const m of ["r7_kurz", "r7_eins"]) await H.q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $1, 1, $2) on conflict do nothing", [m, J([{ nr: 1, funktion_id: "verwaltung", titel: "Unterlagen prüfen", frist_werktage: 2 }])]);
   await H.q("insert into public.app_state (key, value) values ('state:koordination', $1) on conflict (key) do update set value = excluded.value", [J({ todos: aufgaben() })]);
 }, 600000);
 afterAll(async () => { if (W) await W.close(); });
@@ -129,6 +135,21 @@ describe("③ Regler", () => {
     expect(z.wochen.length).toBeGreaterThanOrEqual(11);
     expect(z.erreichbar).not.toBeNull();
     expect(z.soll).toMatchObject({ herkunft: "verlauf", wert: z.erreichbar });
+    expect(z.erreichbar_aus).toBe(4); expect(z.soll.aus_wochen).toBe(4);   // douze semaines : les quatre meilleures (20261224009700)
+  });
+  it("20261224009700 : « Erreichbar » dès deux semaines, avec le nombre de semaines ; une seule : rien, le Soll reste la valeur de départ", async () => {
+    const H = helfer(W);
+    await H.schalter({ [CLE]: "an" });
+    const k = await H.als("lohn", "select public.zwilling_regler_ziel('r7_kurz') r"), wk = k.wochen.filter((w) => w.anzahl >= 3).length;
+    expect(wk).toBeGreaterThanOrEqual(2); expect(wk).toBeLessThan(4);
+    expect(k.erreichbar).not.toBeNull(); expect(k.erreichbar_aus).toBe(wk); expect(k.soll).toMatchObject({ herkunft: "verlauf", wert: k.erreichbar, aus_wochen: wk });
+    const e = await H.als("lohn", "select public.zwilling_regler_ziel('r7_eins') r");
+    if (e.wochen.filter((w) => w.anzahl >= 3).length < 2) { expect(e.erreichbar).toBeNull(); expect(e.erreichbar_aus).toBeNull(); expect(e.soll).toMatchObject({ herkunft: "ausgangswert", wert: 90 }); }
+  });
+  it("paramètres rejoués (monotones)", async () => {
+    const H = helfer(W);
+    await H.schalter({ [CLE]: "an" });
+    const z = await H.als("lohn", `select public.zwilling_regler_ziel('${MODELL}') r`);
     expect(z.parameter.map((p) => p.nr)).toEqual([1, 2]);
     const p1 = z.parameter[0];
     expect(p1.frist).toMatchObject({ wert: 2, herkunft: "abgeleitet" });
