@@ -10,7 +10,7 @@ montant, etc. On doit pouvoir TOUT paramétrer avant l'envoi. »
     - Lieferant (Tankstelle) → `contactName` ;
     - Bezeichnung / Verwendungszweck → `remark` ;
     - Belegdatum → `voucherDate` ;
-    - Leistungsdatum → `shippingDate` ;
+    - Leistungsdatum → dans la Bemerkung (« · Leistungsdatum: TT.MM.JJJJ ») depuis le 24.12. : Lexware refuse `shippingDate` sur une facture d'achat ;
     - Fälligkeit (optionnelle) → `dueDate` ;
     - Bruttobetrag ;
     - MwSt-Satz (19 / 7 / 0) et MwSt-Betrag ; le Netto est calculé ;

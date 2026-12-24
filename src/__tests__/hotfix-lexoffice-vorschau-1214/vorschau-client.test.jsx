@@ -135,7 +135,7 @@ describe("③ logique", () => {
     expect(V.vorschauGeaendert(f, o)).toEqual({ lieferant: "Erika Beispiel", brutto: "60,00", datum: "2026-12-06", leistung_datum: "", mwst_satz: 19, steuer: "9,58", bemerkung: "Tankbeleg TB-4444444444" });
     expect(V.vorschauFehler({ ...o, faellig: "2030-01-01" }, o)).toMatch(/^Fälligkeit/);
     expect(V.vorschauAuftrag(f, o)).toEqual({ aend: { bezeichnung: "Tankstelle Nord", betrag: 58 },
-      werte: { datum: "2026-12-05", leistung_datum: "2026-12-04", mwst_satz: 7, steuer: 3.5, bemerkung: "Diesel Woche 49" } });
+      werte: { datum: "2026-12-05", mwst_satz: 7, steuer: 3.5, bemerkung: "Diesel Woche 49 · Leistungsdatum: 04.12.2026" } });
   });
   it("l'envoi passe par kraftstoff_lexoffice_vorschau_senden, avec ce qui a été réglé", async () => {
     await V.lexofficeVorschauSenden("b-frei", null, { bezeichnung: "Tankstelle Nord", betrag: 58 }, { mwst_satz: 7 });
