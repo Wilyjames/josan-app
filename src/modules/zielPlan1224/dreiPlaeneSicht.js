@@ -28,7 +28,7 @@ export const ZP_CSS = ".zp .zp-kopf{display:flex;flex-wrap:wrap;align-items:base
   + ".zp .zp-ziel input{min-height:2.75rem;padding:0 .75rem;border:1px solid var(--linie);border-radius:.625rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);max-width:22rem}"
   + ".zp .zp-gruppe{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem .75rem;font-size:var(--fs-sm)}.zp .zp-gruppe>span:first-child{min-width:6.5rem;color:var(--tx-muted)}"
   + ".zp .zp-ziel .v2e-wahl button{min-height:2.75rem;min-width:2.75rem}"
-  + ".zp .zp-kopf h3{font-size:var(--fs-lg,1.25rem);line-height:1.25}.zp .v2e-karte>.v2e-satz{font-size:var(--fs-md);font-weight:500;line-height:1.5;letter-spacing:0;margin:0}"
+  + ".zp .zp-kopf h3{font-size:var(--fs-lg,1.25rem);line-height:1.25}.zp :is(.v2e-karte,.zp-mitte,.zp-getan)>.v2e-satz{font-size:var(--fs-md);font-weight:500;line-height:1.5;letter-spacing:0;margin:0}"
   + ".zp .v2e-karte>details>summary{font-size:var(--fs-sm);font-weight:600}"
   + ".zp .zp-vor,.zp .zp-getan{display:flex;flex-direction:column;gap:.5rem;padding:1rem;border:1px solid var(--akzent-tx);border-radius:.875rem;background:var(--flaeche)}.zp .zp-vor>p,.zp .zp-getan>p{margin:0}"
   + ".zp .zp-vor .zp-zeilen,.zp .zp-getan .zp-zeilen{max-width:34rem}.zp .zp-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}.zp .zp-fehler{color:var(--st-gefahr);font-size:var(--fs-sm);font-weight:600}"

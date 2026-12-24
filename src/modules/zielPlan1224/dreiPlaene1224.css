@@ -14,3 +14,7 @@
 .zp.zp.zp .zp-plan > .v2e-knopf { min-height: 36px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
 .zp.zp.zp .zp-gelernt { padding: 0; border: 0; border-radius: 0; background: none; }
 @media (max-width: 640px) { .zp.zp.zp .zp-plan > .v2e-knopf { min-height: 44px; } }
+/* ZWILLING-SMART-4 · la partie qui se recalcule, au-dessus du volet « Ziel ändern » : mêmes écarts que la carte */
+.zp.zp.zp .zp-mitte { display: grid; gap: inherit; align-content: start; min-width: 0; }
+.zp.zp.zp .zp-mitte > * { min-width: 0; }
+.zp.zp.zp .zp-getan > .v2e-satz { font-weight: 600; }
