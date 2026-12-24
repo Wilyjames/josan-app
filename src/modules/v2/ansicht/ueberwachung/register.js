@@ -60,10 +60,10 @@ const BEREICH_NACH_NAME = [
   [/^unterkunft-/, "Unterkunft"],
   [/^(kraftstoff-|geld-|zuordnung-)/, "Kraftstoff und Geld"],
   [/^(ln-|n3-ln-|n3-lv-|signale-v2-ln-)/, "Leistungsnachweise"],
-  [/^(ma-|dokumente-|au-|n3-bg-)/, "Personal und Dokumente"],
+  [/^(ma-|dokumente-|dok-|au-|n3-bg-)/, "Personal und Dokumente"],
   [/^(bestaetigung-|planungsfall-|team-anforderung-|abwesenheit-|l[123]-)/, "Planung"],
   [/^(tagesbericht-|netz-|komm-)/, "Tagesberichte und Abläufe"],
-  [/^(vernetzung-|ketten-|zwilling-|signale-|waechter-|waisen-|smart-|v2-|josan-|planspiel-|stufe4-)/, "Zwilling und Vernetzung"],
+  [/^(vernetzung-|ketten-|zwilling-|signale-|glocken-|waechter-|waisen-|smart-|v2-|josan-|planspiel-|stufe4-)/, "Zwilling und Vernetzung"],
 ];
 export const bereichVonJob = (name) => (BEREICH_NACH_NAME.find(([re]) => re.test(String(name || ""))) || [null, "System"])[1];
 
