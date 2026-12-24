@@ -80,10 +80,11 @@ export function stadtWahlen(eintraege, { tagebuchAus, messung = null }, { jetzt 
   if (!Array.isArray(eintraege)) return null
   const ab = jetzt - TAGE_ZURUECK * TAG, roh = new Map(eintraege.map((e) => [e.id, e])), aus = []
   const weg = new Map(eintraege.filter((e) => /zurueck$|zurueckgenommen$/.test(e.aktion) && e.nachher === 'zurueck').map((e) => [e.ref, e]))
+  const halb = new Set(eintraege.filter((e) => /zurueck$|zurueckgenommen$/.test(e.aktion) && e.nachher === 'teilweise').map((e) => e.ref))   // un pas repris, d'autres restent (un plan envoyé reste envoyé) : ce n'est plus « übernommen »
   for (const t of tagebuchAus(eintraege, messung) || []) {
     const e = roh.get(t.id); if (!e || (ms(e.ts) || 0) < ab || /zurueck/.test(e.aktion)) continue
     const d = obj(e.details) ? e.details : {}, r = weg.get(e.ref)
-    aus.push({ id: String(e.id), art: 'stadt', titel: txt(d.weg) || t.titel, um: e.ts, von: txt(e.rolle) || null, grund: grundText(e.grund || d.grund), stand: t.wort, schritte: t.schritte || (d.weg ? t.titel : null), offen: t.offen || null, wirkung: t.wirkung ? t.wirkung.satz : null, zurueck: r ? { um: r.ts, grund: grundText(r.grund) } : null })
+    aus.push({ id: String(e.id), art: 'stadt', titel: txt(d.weg) || t.titel, um: e.ts, von: txt(e.rolle) || null, grund: grundText(e.grund || d.grund), stand: !r && halb.has(e.ref) ? 'zum Teil zurückgenommen' : t.wort, schritte: t.schritte || (d.weg ? t.titel : null), offen: t.offen || null, wirkung: t.wirkung ? t.wirkung.satz : null, zurueck: r ? { um: r.ts, grund: grundText(r.grund) } : null })
   }
   for (const e of eintraege) { if (!ZURUECK[e.aktion] || (ms(e.ts) || 0) < ab) continue; const r = obj(e.ref) ? e.ref : {}; aus.push({ id: String(e.id), art: 'antwort', titel: ZURUECK[e.aktion], um: e.ts, von: txt(e.rolle) || null, person: txt(r.name) || null, grund: grundText(e.grund), stand: 'gilt', zurueck: null }) }
   return aus

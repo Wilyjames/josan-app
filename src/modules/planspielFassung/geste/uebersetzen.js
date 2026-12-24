@@ -12,6 +12,7 @@ import { ART } from "../../planspiel1215/host/plan1222/hand/_vertrag.js";
 import { txt, gleich, datum, tagIso, TAGE } from "../../planspiel1215/host/plan1222/hand/form.js";
 import { abwesendGemeldet } from "../../planspiel1215/host/plan1222/hand/handgriffe/plan.js";
 import { fahrzeug as fzGriff } from "../../planspiel1215/host/plan1222/hand/handgriffe/wege.js";
+import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import { ort } from "./vertrag.js";
 import { funktionsCode, funktionsName, funktionsLabel } from "../../../lib/funktionen.js";
 
@@ -61,7 +62,8 @@ export async function uebersetzen(wahl, p) {
       if (z.some((x) => gleich(x.wer, wer.name))) continue;   // déjà fait, par exemple par quelqu'un d'autre entre-temps
       const frei = z.filter((x) => !weg.has(x.pi) && gleicheFunktion(q.funktion, x.funktion) && !springt.has(klein(x.wer)));
       const krank = (x) => abwesendGemeldet(Array.isArray(f.antraege) ? f.antraege : [], x.wer, tag);
-      const x = frei.find((y) => y.wer && krank(y)) || frei.find((y) => y.wer && fehlt(y.wer)) || frei.find((y) => !y.wer) || frei.find((y) => s.bleiben && y.wer && !bleibt(y.wer));
+      // d'abord la personne que le cas nomme : une autre, malade le même jour dans la même Schicht, n'est pas celle que ce choix remplace
+      const x = frei.find((y) => y.wer && fehlt(y.wer)) || frei.find((y) => y.wer && krank(y)) || frei.find((y) => !y.wer) || frei.find((y) => s.bleiben && y.wer && !bleibt(y.wer));
       if (!x) { von(satz(q), "Die App findet dafür keinen eindeutigen Platz im Wochenplan."); continue; }
       weg.add(x.pi);
       const platz = { weekTag: s.weekTag, block: s.block, tag: s.tag, pi: x.pi }, objekt = { typ: "schicht", id: s.id, name: s.bau };
@@ -111,7 +113,12 @@ async function fahrzeuge(wahl, p, f, selbst, halten) {
     je.set(t[0].id, wer.maId);
     if (txt(t[0].mitarbeiterId) === wer.maId) continue;   // il l'a déjà
     // le Fuhrpark le refusera (droit, TÜV, permis, deuxième véhicule) : l'équipe ne doit pas recevoir un plan sans véhicule
-    const w = { fahrzeugId: t[0].id, mitarbeiterId: wer.maId, mitarbeiterName: wer.name }, lage = await fzGriff.lesen(w, { ...p, accord: true }).catch(() => null), refus = lage ? fzGriff.pruefen(w, lage) : "nicht gelesen";
+    const w = { fahrzeugId: t[0].id, mitarbeiterId: wer.maId, mitarbeiterName: wer.name }, lage = await fzGriff.lesen(w, { ...p, accord: true }).catch(() => null);
+    // la personne tient encore un véhicule qui ne peut plus rouler (TÜV) : c'est lui que ce choix remplace, il est rendu d'abord. Un véhicule en règle reste : le refus est dit
+    const alt = lage && lage.zweites ? l.find((x) => txt(x.id) === lage.zweitesId && txt(x.mitarbeiterId) === wer.maId && fahrzeugNutzungssperre(x, p.jetzt())) : null;
+    const frei = alt ? { art: ART.fahrzeug, objekt: { typ: "fahrzeug", id: alt.id, name: txt(alt.kennzeichen) }, werte: { fahrzeugId: alt.id, mitarbeiterId: "", mitarbeiterName: "" }, basis: { maId: wer.maId } } : null;
+    if (frei) aus.push(frei);
+    const refus = lage ? fzGriff.pruefen(w, lage, { davor: frei ? [frei] : [] }) : "nicht gelesen";
     if (refus || !p.darf("fuhrpark", p.wer().drole)) halten(s.weekTag, `Fahrzeug ${q.name} kann nicht übergeben werden`);
     aus.push({ art: ART.fahrzeug, objekt: { typ: "fahrzeug", id: t[0].id, name: q.name }, werte: w, basis: { maId: txt(t[0].mitarbeiterId) } });
   }

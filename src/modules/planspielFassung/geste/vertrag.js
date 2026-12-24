@@ -60,7 +60,8 @@ export function ablageNehmen(sp, jetzt = Date.now()) {
   if (!t) return null;
   let o; try { o = JSON.parse(t); } catch { return nein("Die Übernahme aus dem Digitalen Zwilling ist nicht lesbar."); }
   if (!o || !(jetzt - o.am >= 0 && jetzt - o.am < ALT_NACH_MS)) return nein("Die Übernahme aus dem Digitalen Zwilling ist älter als zehn Minuten. Bitte wähle den Vorschlag dort noch einmal.");
-  return wahlLesen(o.geste);
+  const r = wahlLesen(o.geste), weg = typeof o.zurueck === "string" && /^\/[a-z][a-z0-9_/-]{0,80}$/.test(o.zurueck) ? o.zurueck : null;
+  return weg ? { ...r, zurueck: weg } : r;   // l'écran de l'app d'où vient le choix (« Entscheidungen ») : la feuille fermée, on y revient
 }
 /** Vient-il de NOTRE page, dans un cadre de cette fenêtre ? Même origine, et le chemin de la page. */
 export function vonDerSeite(e, w = window) {
