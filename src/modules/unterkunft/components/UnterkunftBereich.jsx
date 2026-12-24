@@ -330,7 +330,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           // requête en erreur ne charge plus non plus, et rendrait un balayage
           // sur du vide. `regeln` en fait partie — `vertragWarnTage` décide la
           // fenêtre d'alarme, donc la liste même que le retrait compare.
-          geladen={qU.isSuccess && qZ.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess}
+          geladen={qU.isSuccess && qZ.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess && !lf /* S2 24.12 : gefallen ist nicht leer, sonst räumt das Abgleichen echte Glocken weg */}
           /* 05.09.2026 · S98 — l'Übersicht ne faisait que LIRE ; la relance
              168 h s'y répond (`nachfassBestaetigen`). Le geste a besoin de
              qui parle (Verlauf) et sous quel rôle (garde de la porte), et

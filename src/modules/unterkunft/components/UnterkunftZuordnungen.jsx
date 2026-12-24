@@ -7,7 +7,7 @@
 //  Dépasser la capacité ALERTE, ne bloque pas (règle 15) — le repository
 //  s'en charge.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
@@ -36,6 +36,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
   // écran : plus personne ne la voyait, donc plus personne ne pouvait dire
   // qu'un ⏹ était tombé sur la mauvaise carte — pendant que la part du loyer
   // qu'elle portait retombait sur le compte général.
+  const fehlt = useUkFehlt(), belegungFehlt = fehlt("haus", "zuordnung");   // nicht gelesen steht als « – » da, nie als 0
   const beendete = useMemo(
     () => zuordnungen.filter((z) => z && z.beendet)
       .sort((a, b) => String(b.bis || "").localeCompare(String(a.bis || ""))),
@@ -174,12 +175,12 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                     <td className="r tnum" data-label={tt("geplant")}>{r.geplant}</td>
                     <td className="r tnum" data-label={tt("Bedarf wahrscheinlich")} title={r.mitBedarf.map((p) => p.name).join(", ")}>{r.mitBedarf.length}</td>
                     <td className="r tnum" data-label={tt("prüfen")} title={r.pruefen.map((p) => p.name).join(", ")}>{r.pruefen.length}</td>
-                    <td className="r tnum" data-label={tt("gedeckt")} title={r.mitBett.map((p) => p.name).join(", ")}>{r.gedeckt}</td>
-                    <td className="r tnum" data-label={tt("frei gesamt")}>{r.freieKapazitaet}</td>
+                    <td className="r tnum" data-label={tt("gedeckt")} title={r.mitBett.map((p) => p.name).join(", ")}>{belegungFehlt ? "–" : r.gedeckt}</td>
+                    <td className="r tnum" data-label={tt("frei gesamt")}>{belegungFehlt ? "–" : r.freieKapazitaet}</td>
                     {/* n°104 : le manque avait sa pastille depuis toujours ;
                         l'EXCÉDENT n'en avait aucune. Un chantier raccourci
                         garde ses lits réservés — et les paie. */}
-                    <td data-label={tt("Stand")}>{r.fehlt > 0
+                    <td data-label={tt("Stand")}>{belegungFehlt ? <span className="wchip slate">{tt("nicht gelesen")}</span> : r.fehlt > 0
                       ? <span className="wchip red">{r.fehlt} {tt("nicht gedeckt")}</span>
                       : r.zuviel > 0
                         ? <span className="wchip amber" title={tt("Die Baustelle wurde verkürzt oder verkleinert — die Betten bleiben gebucht.")}>
@@ -196,8 +197,8 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
       {/* ---------- §5B : les Zuordnungen ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🔗")}</span>
-          <span className="sec-t">{tt("ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT")} ({zuordnungen.filter((z) => !z.beendet).length})</span></div>
-        <div className="sec-b">
+          <span className="sec-t">{tt("ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT")} ({fehlt("zuordnung") ? "–" : zuordnungen.filter((z) => !z.beendet).length})</span></div>
+        <div className="sec-b">{belegungFehlt && <div className="hint">{tt("Gerade nicht gelesen: hier fehlen Häuser oder Zuordnungen.")}</div>}
           <div className="lange-liste">{unterkuenfte.map((u) => {
             // ============================================================
             //  12.08 · DÉFAUT n°101 — LA RÉSERVATION QU'ON ENREGISTRE ET
