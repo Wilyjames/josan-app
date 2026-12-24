@@ -105,3 +105,17 @@ Les Zuschläge ne sont pas affichés au Mitarbeiter ni au Teamleiter ; seul le L
 2. **Même cause au Wochenplan** (397:30 puis 375:00) : corrigé par moi (app 8a9b71fa904), 375:00 dès l'ouverture, à 390 et à 1440. Il reste un éclair « 0/15 · 0:00 Std. » au tout premier chargement, avant que les réponses soient lues : la pastille est dans App.jsx → A1.
 3. **Même cause aux heures et au Lohn** : tant que personne n'a ouvert le Wochenplan, le jour de maladie de jeudi compte comme travaillé (Stunden 8:00, Lohn 15 jours au lieu de 14, en plus des 3 jours « Krank »). La marque « Abwesenheit, Zuweisung prüfen » est écrite par l'écran du Wochenplan. Sur le banc, l'absence est posée directement en base ; je n'ai pas éprouvé si l'accord d'une demande dans l'app écrit déjà cette marque. → fenêtre du Lohn, avec A1.
 4. **Heute du Mitarbeiter malade** : la carte du haut dit « Nächste Schicht: Fr., 07:00 », alors que la personne est malade jusqu'à dimanche ; le jumeau, juste dessous, dit bien lundi 28.12. « Diese Woche » compte aussi 5 Schichten. Image `bilder-J1-NG/J1-64-dario-heute.png` → fenêtre du téléphone (`src/modules/ma-design/MaHeute.jsx`).
+
+# Suite : les Schichten sans personne et sans fonction (24.12., 22:35)
+
+Le monde du banc n'en avait pas, l'épreuve ne pouvait donc pas voir l'écart de la production. Nouveau monde inventé : `seite/abnahme/welt-ohne-funktion.mjs` (trois Schichten vides, une annulée). Pour rejouer : `WELT=abnahme/welt-ohne-funktion.mjs JOSAN_APP=<app> node abnahme/gleiche-zahlen-lage.mjs …`.
+
+| Nombre | Avant | Après |
+|---|---|---|
+| offen, Woche en chargeant | 94,5 Std. | 67,5 Std. |
+| offen, Bester Plan, Geht es auf?, Vom Ziel her | 67,5 Std. | 67,5 Std. |
+| Stunden der Woche | 469,5 et 442,5 | 442,5 partout |
+| les trois Schichten vides | nommées dans aucun plan | « Nicht mitgerechnet: 3 Schichten ohne Person und ohne Funktion » (Woche : 27 Std. à une personne chacune) |
+| gearbeitet, ville contre Lage | 225 et 225 | 225 et 225 |
+
+Résultat : 19 nombres sur 19 égaux ; deux ne se comparent pas pour ce profil, comme avant.

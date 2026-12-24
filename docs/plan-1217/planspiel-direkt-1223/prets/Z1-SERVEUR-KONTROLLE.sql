@@ -78,3 +78,42 @@ select p.proname, case when position('20261224011200' in p.prosrc) > 0 then 'ok'
 
 -- Z1 · 20261224011800 : attendu « true »
 select position('mitarbeiter as materialized (' in pg_get_functiondef('public.zwilling_ersatz_optionen(text,integer,integer,integer)'::regprocedure)) > 0 as z1_011800;
+
+-- Z1 · 20261224013700 (une cloche-liste) : attendu « true, true, true, true » ; déjà_dits : autour du nombre de papiers déjà sonnés, jamais 0.
+select position('dok_ablauf_sagen_1224(v_neu)' in pg_get_functiondef('public.dokumente_ablauf_pruefen()'::regprocedure)) > 0 as minuit,
+       position('glocke_empfaenger' in pg_get_functiondef('public.dokumente_ablauf_pruefen()'::regprocedure)) = 0 as plus_une_par_papier,
+       position('dok_ablauf_buendeln_1224' in pg_get_functiondef('public.glocke_senden(jsonb)'::regprocedure)) > 0 as envoi,
+       position('dok_ablauf_listen_geregelt_1224' in pg_get_functiondef('public.dok_glocken_geregelt_1224(uuid,timestamptz)'::regprocedure)) > 0 as retrait,
+       (select count(*) from public.dok_ablauf_gesagt_1224) as deja_dits;
+-- le lendemain : cloches par jour et par type, sans nom. Attendu : au plus une « dokument_ablauf_liste » par compte du bureau.
+select (created_at at time zone 'Europe/Berlin')::date as jour, typ, count(*) as cloches, count(distinct empfaenger_id) as comptes
+  from public.notifications where typ in ('dokument_ablauf', 'dokument_ablauf_liste', 'eskalation_dokument_ablauf') and created_at > now() - interval '3 days' group by 1, 2 order by 1 desc, 2;
+
+-- Z1 · 20261224015000 (cloches déjà posées) : avant et après la pose, sans nom. Attendu après : ouvertes_non_lues 0 ou 1 par compte, une liste par compte qui en avait plusieurs.
+select row_number() over (order by count(*) desc) as compte, count(*) filter (where typ = 'dokument_ablauf') as ouvertes_non_lues, count(*) filter (where typ = 'dokument_ablauf_liste') as listes
+  from public.notifications where typ in ('dokument_ablauf', 'dokument_ablauf_liste') and an = 'dispo:verwaltung' and quelle_id like 'dok-ablauf%' and zurueckgezogen_am is null and gelesen_am is null group by empfaenger_id;
+-- Z1 · 20261224015100 (escalade) : attendu « true, true, 2 »
+select position('dok_eskalation_sagen_1224(v_erst, v_esk)' in pg_get_functiondef('public.erinnerungen_verarbeiten()'::regprocedure)) > 0 as escalade,
+       position('eskalation_dokument_ablauf_liste' in pg_get_functiondef('public.dok_ablauf_listen_geregelt_1224(timestamptz)'::regprocedure)) > 0 as retrait,
+       (select count(*) from public.signal_namen_1223() where typ like '%dokument_ablauf_liste') as noms;
+-- ce que le 31.12. aurait sonné : rappels ouverts de papiers, par jour et étape
+select naechste_am::date as jour, stufe, count(*) as rappels, count(distinct ref_id) as papiers from public.erinnerungen where aktiv and typ = 'dokument_ablauf' group by 1, 2 order by 1, 2 limit 10;
+
+-- Z1 · 20261224015200 et 20261224015300 : attendu « true » ; puis par compte : einzeln 0 (ou 1), kopien 0, listen 0 ou 1 (2 seulement si une liste du jour, d'autres papiers, est arrivée entre-temps).
+select position('dok_eskalation_sagen_1224(v_erst, v_esk)' in pg_get_functiondef('public.erinnerungen_verarbeiten()'::regprocedure)) > 0 as escalade;
+select row_number() over (order by count(*) desc) as compte, count(*) filter (where typ = 'dokument_ablauf' and quelle_id like 'dok-ablauf:%') as einzeln, count(*) filter (where typ = 'dokument_ablauf' and quelle_id like '%:sv2:%') as kopien,
+       count(*) filter (where typ = 'dokument_ablauf_liste') as listen
+  from public.notifications where typ in ('dokument_ablauf', 'dokument_ablauf_liste') and an not like 'ma:%' and zurueckgezogen_am is null and gelesen_am is null group by empfaenger_id;
+-- Z1 · quels corps de production ont des fins de ligne Windows (des noms de fonctions seulement) : une ancre de plusieurs lignes n'y prend pas.
+select p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and position(E'\r' in p.prosrc) > 0 order by 1;
+-- Z1 · 20261224013400 : attendu « true »
+select position('app_state_eigen_da_1224' in pg_get_functiondef('public.planspiel_lese_sicht_1223(text[],text[])'::regprocedure)) > 0 as z1_013400;
+
+-- Z1 · 20261224015500 : attendu 0 partout dans « einzeln » ; sinon la forme de ce qui reste, sans texte ni nom.
+select case when quelle_id is null then 'ohne' when quelle_id ~ '^[0-9a-f]{8}-[0-9a-f-]{27}$' then 'uuid' when quelle_id like 'dok-ablauf:%' then 'dok-ablauf' when quelle_id like '%:sv2:%' then 'sv2' else 'andere' end as form,
+       ref_id is not null as mit_ref, text ~ 'läuft in \d{1,4} Tagen ab' as mit_tagen, split_part(an, ':', 1) as an, count(*) as einzeln, count(distinct empfaenger_id) as comptes, min(created_at)::date as von, max(created_at)::date as bis
+  from public.notifications where typ = 'dokument_ablauf' and an not like 'ma:%' and zurueckgezogen_am is null and gelesen_am is null group by 1, 2, 3, 4 order by 5 desc;
+
+-- Z1 · 20261224011900 : attendu « 4, true »
+select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('netz_traeger_tage_1223', 'planspiel_kom_lesen', 'v2_erinnerungen_zurueckgezogen', 'planspiel_tagesberichte_kurz_1223') and position('20261224011900' in p.prosrc) > 0) as fonctions,
+       to_regclass('public.notifications_zurueck_1224_idx') is not null as index;

@@ -76,3 +76,42 @@ Défauts trouvés et réparés :
 - Mes règles prenaient mal quatre phrases du banc de MA-2 (`ma2-sprache-1224`), rouge sur la tête 19b8aae3e8 : corrigé. Sept attentes de ce banc sont élargies là où le geste précis répond mieux (Mitfahrer eintragen, Abfahrt mitteilen, Mietvertrag beenden, fin du séjour d'une personne). MA-2 : à relire si tu veux.
 
 Reste, dit franchement : « Buche … dort ein Bett ab Montag » demande encore la fin du séjour (c'est voulu : pas de nuit devinée).
+
+## Quatrième rangée (24.12., 19:45) : encore la conversation
+Mesure : 15 phrases neuves par profil dans l'app montée. Unterkunft 10 justes, Fahrgemeinschaft 11 justes. Corrigé :
+- « Wer kommt nächste Woche neu? » (profil Unterkunft) : les Einzüge.
+- « Wie lange bleibt … noch? » puis « Verlängere ihn bis zum 15.01. » : le séjour de cette personne ; mené jusqu'au « Ja », la question d'après lit la nouvelle fin.
+- « Schick … die Adresse » sans autre mot : l'adresse de sa Unterkunft (avant : une nouvelle au texte « Die Adresse. »).
+- « Wann fährt … morgen los? » puis « Verschieb ihn auf 6:30 Uhr », « Ändere den Treffpunkt auf … » : cette auto, ce jour.
+- « Wer sitzt bei … im Auto? » puis « Nimm … da raus » : cette personne sort de cette auto, le jour que la réponse a nommé.
+- « Nimm … aus dem Auto von … » : le chauffeur nommé désigne l'auto ; avant, la carte voulait le sortir aussi.
+
+Pas réglé, dit franchement : « Was kostet uns das? » juste après une carte de réservation (le prix d'un séjour pas encore écrit n'est pas calculé) ; « Wer muss am weitesten fahren? » (répond par la liste des Fahrten, sans les kilomètres).
+
+Ne pas poser seul : le commit ac54b0224f ne se compile pas (un commentaire coupait une ligne), il est réparé par le suivant, df36c717f4.
+
+## Wily au quotidien, comme un téléphone (24.12., 21:00)
+Mesure dans l'app montée (Geschäftsführung et téléphone du Mitarbeiter, environ 150 phrases) : « Wie spät ist es? », « Welche Kalenderwoche haben wir? », « Ist morgen ein Feiertag? », « Wie viel ist 17 mal 23? » finissaient par « Diese Frage kenne ich nicht » ; « Lies mir das vor » et « Erklär mir das » ouvraient le Wochenplan. Écrit et essayé :
+- Heure, date, jour, KW, jours jusqu'à, jours fériés (la liste de la maison), calculs, heures de … à … avec pause.
+- « Stell einen Wecker auf 5 Uhr », « Timer auf 10 Minuten », « Merk dir, dass … » : la carte de rappel qui existe déjà.
+- « Navigiere nach … », « Navigiere zu meiner Baustelle », « Ruf … an » : un bouton (route, téléphone). Le numéro seulement pour qui voit les Stammdaten.
+- Téléphone : « Mir geht es nicht gut » propose la Krankmeldung ; « Ich habe den Zug verpasst », « Ruf die Dispo an », « Mein Handy ist kaputt » préparent le message à la Disposition ; « Kann ich heute früher gehen? » prépare la question au bureau.
+- « Diese Frage kenne ich nicht » n'est plus montré : une phrase simple, deux idées, et « Im Internet suchen » (jamais quand un nom de la maison est dans la phrase ; rien ne part sans appuyer).
+- « Wie spät ist es? » au milieu d'une conversation ne la coupe plus : « Und am Samstag? » suit la question d'avant.
+- « Informiere die Besatzung von … » donne la bonne carte aussi à la Geschäftsführung.
+
+## Relances courtes, retour, ordres de tous les jours (24.12., 22:10)
+Mesure dans l'app montée, 12 profils, 60 phrases dites à la suite : 14 mal comprises avant, 1 maintenant (« Und welche noch? » après une réponse d'une seule ligne ouvrait le plan ; corrigé ensuite, essayé au banc).
+- « Von wem? », « Seit wann? », « Von welcher Baustelle? », « Wer ist dafür zuständig? », « Wie hoch sind die? », « Welche hatte die meisten? », « Und welche noch? » : la réponse d'avant est relue, rien de neuf n'est montré. Ce qu'elle ne dit pas est dit ainsi.
+- « Wann muss er zum TÜV? » après « Wer fährt den Bus …? » : le Bus, plus la personne.
+- « Nimm … am Freitag aus dem Plan » : l'ordre écrit, prévient la personne si elle avait confirmé, et se défait. « Mach das rückgängig » puis « Ja » : défait pour de bon (avant : la carte revenait et le « Ja » tombait à côté).
+- « … hat gekündigt », « … verlässt uns zum … », « Exportiere den Wochenplan als PDF », « Öffne die Einstellungen », « Übersetze … auf Polnisch », « Wem gehört die Nummer …? » (Stammdaten seulement), « Schalte den Dunkelmodus ein », « Mach die Schrift größer », « Mahne die offenen Rechnungen an », « Mach einen Termin mit … ».
+- « Zeig mir die Kosten von letztem Monat », « Was kosten die Baustellen im November? », « Kosten je Baustelle » : les chiffres ; avant, l'écran du plan ou rien.
+
+## Wily apprend (part 5 de WILY-TRAINING-1224.md)
+Clé `josan:wily_lernt_1224`, migration `20261224013300_wily_lernt_1224.sql`, inverse à côté, fiche `docs/schalter/josan-wily-lernt-1224.md`.
+1. Une phrase pas comprise se compte sans nom, sans jour, sans nombre, sans compte. Rien de la santé, aucun nom des Stammdaten : l'app et le serveur vérifient tous les deux.
+2. Écran Wily, sous le catalogue, pour Geschäftsführung et Administrator : « Das hat Wily nicht verstanden ». « Das heißt … », et toute la firme en profite. Wily refuse une cible qu'il ne comprend pas lui-même.
+3. La personne reformule et ça marche : Wily demande « Meintest du das auch mit „…“? ».
+Essayé dans l'app montée : une phrase inventée apprise avec une personne est comprise aussitôt avec une autre personne.
+À poser dans cet ordre : la migration, puis le code, puis la clé.

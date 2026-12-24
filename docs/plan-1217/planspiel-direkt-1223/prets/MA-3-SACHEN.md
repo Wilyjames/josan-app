@@ -351,3 +351,21 @@ Rien à réparer. À savoir : le bureau voit qui n'a pas répondu, pas si le té
 ## Lot 22 : les sept phrases laissées par MA-2 (24.12.)
 `c4/ma3-sieben-reste-1224`, sur le train 34. Quatre étaient déjà bien répondues (les trois « wer schuldet einen Beleg » nomment la personne ; « kriegen wir den Auftrag gestemmt » dit si des Leute sont frei). Trois réparées : « is am caddy noch was kaputt gemeldet », « GSM-R 7 verloren gegangen, bitte vermerken », « schreib den mitfahrern dass es morgen um fünf losgeht ».
 Défaut trouvé en plus : « sag den Mitfahrern, dass … » envoyait l'heure du plan et perdait les mots dictés. Maintenant ils partent : « Bitte beachten, dass es morgen um fünf losgeht ».
+
+## Les boutons du Mitarbeiter dits à Wily (24.12., branche `c4/ma3-wily-knoepfe-1224`, a59b7276a8c)
+Compte : 62 boutons et gestes de l'app du Mitarbeiter. Une carte : 14 au départ, 22 après le premier morceau, **61 maintenant**. Le 62e, « Ich kann morgen nicht arbeiten », demande d'abord « Bist du krank? », comme avant.
+Dans ces 61, neuf ouvrent le bon endroit au lieu d'écrire : signer, photographier le Leistungsnachweis, déposer un document, changer la langue, le réveil, confirmer un Aushang ou une Aufgabe. C'est la main de la personne qu'il faut.
+
+| Ce qu'on dit | Ce qui part après le « Ja » |
+|---|---|
+| Krankenschein gilt bis 30.12. | la photo, sur la Krankmeldung ouverte ; plus long, elle est prolongée du lendemain ; sans elle, une Krankmeldung jusqu'au jour dit |
+| Meine Stunden vom Dienstag sind falsch · Am Montag … der Tag fehlt | la Reklamation ou la Nachmeldung |
+| urlaub doch nicht, mach weg den antrag | son propre Antrag, tant que personne n'a décidé |
+| Ich kann am Samstag arbeiten · keine Zeit | la Verfügbarkeit, avec retour |
+| Tankgeld, Anfrage zurück, Beleg verloren, Notfall · Material annehmen, ablehnen, zurück, verloren | les dépôts des feuilles Tank et Material |
+| Panne, Schaden · Auto für morgen · Heizung kaputt · Arbeitsunfall | Fuhrpark, Unterkunft, Verbandbuch |
+| neue Telefonnummer, Adresse, Notfallkontakt | sa ligne des Stammdaten, avec retour |
+| sag Linus … · schreib meinem Team … · Eva ist nicht da · Problem: … | privater Chat, chat de la Schicht, Anwesenheit, Disposition |
+
+Joué au téléphone, 360 px, monde inventé : 16 phrases, 14 « Ja » qui écrivent juste dans la base du banc. Le banc a montré deux défauts, réparés : l'heure lue deux fois arrêtait le « Ja » d'un accident ou d'une panne ; une Rückgabe déjà partie était proposée une seconde fois. Tankgeld sur une Baustelle sans adresse exacte : Wily le dit et envoie à la feuille Tank.
+Essais : 5 464 verts ; cinq fichiers rouges parce que des fichiers docs manquent dans l'arbre de travail, pareils sans ce lot.

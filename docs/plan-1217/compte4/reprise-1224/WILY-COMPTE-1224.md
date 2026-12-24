@@ -3,7 +3,7 @@
 Ordre du Chef du 24.12., 21:39 (`WILY-TRAINING-1224.md`). **But : 95 phrases neuves sur 100 comprises au premier passage, dans chaque profil, et zéro réponse fausse.**
 
 ## Comment je compte
-- Chaque ligne garde ses deux nombres (« 93 sur 120 »). Le pour cent s'arrondit toujours **vers le bas**.
+- Chaque ligne garde ses deux nombres (« 93 sur 120 »). Le pour cent des justes s’arrondit toujours **vers le bas**, celui des fausses **vers le haut**.
 - **Neuve** = écrite par quelqu'un qui n'a pas lu le code, et mesurée au premier passage. Après avoir ajouté les mots qui manquaient, la même liste n'est plus neuve : elle ne compte plus pour le but.
 - « Répondu » n'est pas « juste ». Une réponse n'est juste que comparée à la base ou à l'écran.
 - « Demandé » (« Meinst du … oder …? ») n'est ni juste ni faux : colonne à part.
@@ -20,16 +20,28 @@ Ordre du Chef du 24.12., 21:39 (`WILY-TRAINING-1224.md`). **But : 95 phrases neu
 | Voix, mot pour mot | FONCTIONS-2 | 60 | non établi | 24 justes, soit 40 % (Vosk) | 26, soit 43 % (second écouteur) | sans objet : ici on mesure les mots entendus | FONCTIONS-2-60-PHRASES-DITES.md |
 | Ordres | S2 | — | — | pas mesuré | pas mesuré | pas mesuré | — |
 | L'IA qui comprend | S5 | — | — | pas mesuré | pas mesuré | pas mesuré | — |
-| L'examen, 16 profils × 60 | Z0 | 960 prévues | **oui** | pas encore passé | pas encore passé | pas encore passé | WILY-EXAMEN-1224.md, à venir |
+| L'examen, 16 profils × 60 | Z0 | 960 | **oui** | 192 justes, soit 20 % ; 221 pas comprises, 22 demandées, 96 refusées pour le droit | pas encore repassé | **429, soit 45 %** | WILY-EXAMEN-1224.md, IA éteinte au banc |
 
-**Où on en est, honnêtement** : le seul nombre mesuré sur des phrases vraiment neuves est 77 %, et seulement pour le Mitarbeiter. Pour les quinze autres profils, rien n'est mesuré de cette façon. Le but est 95 %, dans chaque profil. L'examen de Z0 est la mesure qui tranche.
+**Où on en est, honnêtement (23:05)** : seules les phrases neuves comptent.
+
+| Phrases neuves, tous profils, IA éteinte | Justes | Fausses |
+|---|---|---|
+| Z0, passage 1 (960) | 192, soit 20 % | 429, soit 45 % |
+| Z0, passage 2 (960, plus dures : 45 % d'ordres, dialecte), base du train 38 | 143, soit 14 % | 465, soit 49 % |
+| dont ordres du passage 1, mesurés par S2 (352) | 33, soit 9 % | pas donné ici |
+
+Le but est 95 justes et zéro fausse : on en est loin. Le passage 2 est plus bas, mais ses phrases sont plus dures : on ne peut pas dire que Wily a reculé, ni qu'il a avancé. Les beaux nombres (S1 : 499 sur 542, FONCTIONS-2 : 56 sur 60) viennent de phrases déjà vues ou pas déclarées neuves. Pas encore reçu : S5, et MA-1 après réparation. L'examen avec l'IA est annoncé par Z0.
 
 MA-1 écrit « 78 % » pour 93 sur 120 : exactement 77,5 %, donc 77 ici.
 
 ## Ce que chaque fenêtre écrit ici le soir (avant 21:30)
 Une ligne dans « Lignes reçues » : fenêtre · phrases · neuves oui/non · comprises · justes · fausses · demandées · pas comprises · sha mesuré. Puis pousser le bus.
 
-- **S1, 24.12. 22:15**, sha bb80d4f3c28 (contient e0fcd2455b9) : les MÊMES 542 phrases rejouées dans l'app montée : justes 444 avant, 499 après ; fausses environ 50 avant, 3 après (réparées ensuite, pas rejouées) ; donnée absente 32 puis 24 ; pas son droit 16 et 16 ; pas compris 0 et 0. Attention : ces phrases sont connues, le chiffre ne vaut pas pour des phrases neuves. Sur l'examen neuf de Z0 : 111 justes sur 528 questions. Pas mesuré : la vraie base, le micro, les autres langues.
 ## Lignes reçues
 
 - **Z0, 22:15** · 960 phrases · neuves : oui (écrites sans le code) · justes 192, soit 20 % · demandées 22 · refusées à cause du droit 96 · fausses 429, soit 45 % · pas comprises 221, soit 23 % · sha mesuré 939bf80a53b (base 36 + mes droits) · IA éteinte au banc · page WILY-EXAMEN-1224.md. C'est plus dur que les 507 de l'après-midi : la réponse doit être celle qui était voulue, pas seulement exister.
+- **S1, 24.12. 22:15**, sha bb80d4f3c28 (contient e0fcd2455b9) : les MÊMES 542 phrases rejouées dans l'app montée : justes 444 avant, 499 après ; fausses environ 50 avant, 3 après (réparées ensuite, pas rejouées) ; donnée absente 32 puis 24 ; pas son droit 16 et 16 ; pas compris 0 et 0. Attention : ces phrases sont connues, le chiffre ne vaut pas pour des phrases neuves. Sur l'examen neuf de Z0 : 111 justes sur 528 questions. Pas mesuré : la vraie base, le micro, les autres langues.
+- **FONCTIONS-2**, repris par K7 de FONCTIONS-2-ORDRES-DITS.md · 60 ordres dits · avant 41, après 56, soit 93 % ; 58 si l'on compte le sens · sha du lot ac112353d8f. La page de FONCTIONS-2 ne dit pas ici si les phrases sont neuves : ce nombre ne compte pas pour le but.
+- **S2, 22:45** · ordres, phrases neuves de Z0 : 352 · justes 33, soit 9 % · c'est le chiffre d'avant réparation (sha 939bf80a53b) · après : pas encore mesuré, et il faudra des phrases neuves · cartes dangereuses 12 avant, 0 après sur ces mêmes phrases (sha af4517803b9) · portes d'écriture de l'app connues de Wily : 227 sur 537, soit 42 % · pas mesuré : le micro, les autres langues, la vraie base.
+- **Z0, 22:53**, passage 2 · 960 phrases · neuves : oui (écrites sans le code, plus dures : 45 % d'ordres, dialecte) · justes 143, soit 15 % · demandées 22 · refusées à cause du droit 14 · ordre pas fait mais dit honnêtement 98, soit 10 % · fausses 465, soit 48 % · pas comprises 218, soit 23 % · base du train 38, IA éteinte · suite : les mêmes phrases avec l'IA
+- **MA-1, 23:00** · Mitarbeiter au téléphone, quatre listes de 120, neuves : oui (écrites sans le code, lues une fois avant réparation) · justes 63, 82, 73, 95 sur 120, soit 52 %, 68 %, 60 %, 79 % · fausses, demandées, pas comprises à la première lecture : pas mesuré à part · après réparation : ces listes ne sont plus neuves, je ne donne pas de nombre · mesuré pendant le travail, avant le sha final d09547b924c ; pas de liste neuve sur ce sha · 1 liste de bureau de 160 phrases, neuve : un peu moins de la moitié juste, estimé à l'œil, donc à ne pas compter · pas mesuré : le micro, la vraie base, l'IA (absente du banc)
