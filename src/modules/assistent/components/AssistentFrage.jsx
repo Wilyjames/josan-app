@@ -67,7 +67,7 @@ import {
 import AuftraegeListe from "./AuftraegeListe.jsx";
 import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import JosanHoert, { ladeWort } from "./JosanHoert.jsx";
 import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11) : un seul stockage pour la coque et l'assistant
-import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { zusammenBefehl, zusammenLesen } from "../zusammen1224.js"; import { gewacht } from "../voll1224/kartenWache.js"; import { planFrei } from "../voll1224/planFrei.js"; import { mitTelefon } from "../telefonLink.jsx"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, warumSache, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
+import { genauOeffnen } from "../genauOeffnen1224.js"; import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { zusammenBefehl, zusammenLesen } from "../zusammen1224.js"; import { gewacht } from "../voll1224/kartenWache.js"; import { planFrei } from "../voll1224/planFrei.js"; import { mitTelefon } from "../telefonLink.jsx"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, warumSache, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatErlaubt, dikatErlauben,
@@ -119,6 +119,11 @@ const zeitText = (iso) => {   // revue 11.11 : l heure se lit en de-DE (activeLo
 /** Un bloc de faits : son titre et son compteur, ses cartes, ses noms en
  *  pastilles, ses phrases, et ses sources en petit dessous. */
 /** « Fuhrpark: 1 Fahrzeug … » : le mot avant les deux-points en gris (teil-ruhe1224.js) ; le texte reste le même. */ const satzTeile = (t) => { const m = /^([^:.!?„“]{2,30}:) (.+)$/s.exec(String(t == null ? "" : t)); return m ? <><span className="ja-satz-w">{m[1]}</span> {mitTelefon(m[2])}</> : mitTelefon(t); };
+/** La liste des remplaçants : une ligne par personne, son nom d'abord, le reste en petit (CSS-BUERO, 24.12.). Le texte est celui de la carte, mot pour mot. */
+function personenZeilen(text) {
+  const l = String(text).split("\n"); if (!l.some((t) => /^\d+\. /.test(t))) return text;
+  return l.map((t, i) => { const m = /^(\d+\. [^:]+)(?:: (.*))?$/u.exec(t); return m ? <span key={i} className="ja-ers"><b>{m[1]}</b>{m[2] ? <span className="ja-ers-k">{m[2]}</span> : null}</span> : <span key={i} className="ja-ers-k">{t}</span>; });
+}
 function Block({ b, onTun = null }) {
   const [offen, setOffen] = useState(false);
   const karten = offen ? b.karten : b.karten.slice(0, BLOCK_SICHTBAR);
@@ -138,7 +143,7 @@ function Block({ b, onTun = null }) {
                 <b className="ja-name">{k.name}</b>
                 {k.pastille ? <span className="ja-pille">{k.pastille}</span> : null}
               </span>
-              {k.zeile ? <span className="ja-karte-z">{k.zeile}</span> : null}
+              {k.zeile ? <span className="ja-karte-z">{b.id === "zwilling_ersatz" ? personenZeilen(k.zeile) : k.zeile}</span> : null}
             </li>
           ))}
         </ul>
@@ -535,7 +540,7 @@ export default function AssistentFrage({
   };
   const auftragNimm = useAuftragPost({ an: gross, wissen: wissenQ, text, setText, stellen });   /** JOSAN UNTERWEGS (24.12, unterwegs.js) : la phrase dite devient une réponse courte, une phrase que Josan prépare déjà, ou la réponse à SA question. */
   const unterwegsTun = (u, q, dauerId, gesprochen, tiefe) => {
-    const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null; if (u.oeffne) { if (!tueren || typeof tueren.gehZu !== "function" || tueren.gehZu(u.oeffne) === false) return false; setText(""); return true; }   // « Öffne den 22.12. im Plan » : la semaine de ce jour s'ouvre tout de suite
+    const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null; if (u.genau) { if (!genauOeffnen(u.genau, tueren && tueren.gehZu)) return false; setText(""); return true; } if (u.oeffne) { if (!tueren || typeof tueren.gehZu !== "function" || tueren.gehZu(u.oeffne) === false) return false; setText(""); return true; }   // « Öffne den 22.12. im Plan » : la semaine de ce jour s'ouvre tout de suite
     if (u.ja) { setText(""); mitwachsen(ende.current, 8000); if (u.alle) (async () => { for (const z of u.alle) await befehlJa(z); })(); else befehlJa(u.ja); return true; } if (u.nein) { setText(""); mitwachsen(ende.current); (u.alle && u.alle.length ? u.alle : [u.nein]).forEach(befehlNein); return true; }
     if (u.geste) { setText(""); ausfuehren(u.von, u.geste); return true; }   // « Mach das » après une réponse qui propose UN ordre : comme un toucher sur son bouton (unterwegs.js#antwortDarauf)
     if (u.relais) { const v = relaisFuer(u.relais); if (v && (v.an || []).length && !u.relais.relaisGesendet) { setText(""); relaisSenden(u.relais, v); return true; } u = nichtsBereit(q, []); if (!u) return false; }
@@ -774,7 +779,7 @@ export default function AssistentFrage({
   const lernenRueckgaengig = (familie) => { lernenZuruecksetzen({ profil: lernProfil, familie }).then((r) => { if (r) setLernStand(r); }, () => {}); };
 
   useWirt({ startFrage, onAntwort, faden, stellen, diktatAus, abbrechen: () => { if (diktat.current) (diktat.current.verwerfen || diktat.current.stop)(); setHoert(false); setLaedt(null); setText(""); } });
-  const vorschlag = (eintrag, v) => v.ergaenzen ? setText(v.ergaenzen) : stellen(v.frage || v.ersetzen || `${lesartSatz(eintrag)}${v.einsetzen}`, v.sofort ? { sofort: true } : {});
+  const vorschlag = (eintrag, v) => v.ziel && genauOeffnen(v, tueren && tueren.gehZu) ? undefined : v.ergaenzen ? setText(v.ergaenzen) : stellen(v.frage || v.ersetzen || `${lesartSatz(eintrag)}${v.einsetzen}`, v.sofort ? { sofort: true } : {});
   const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
 
   // Les exemples : ceux de l'hôte, sinon toutes les questions que CE profil
