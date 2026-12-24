@@ -26,3 +26,14 @@ L'image à 1440 ne montre que le bas de la carte. On y voit « FEHLT NOCH » en 
 `c4/buero-jumeaux-1224` : cinq colonnes serrées → une ligne nom et gain, puis hypothèse, contrôle et boutons sur toute la largeur ; vu à 390, 768, 1024, 1440, 1906, clair et sombre. Et « Alles anhalten » à côté du titre à 1024.
 
 ## Telefon (MA-TELEFON) : 360, 390, clair et sombre
+
+## Telefon (MA-TELEFON)
+Regardé dans l'app montée, données inventées, à 390 et 360, clair et sombre. Images : captures/premium-1224/ et captures/ruhe-1224/.
+
+| Écran | Lot | Premium ? | Ce qui manquait | État |
+|---|---|---|---|---|
+| « Besserer Plan möglich », au-dessus de « Plan senden » | FONCTIONS-1, 6f3de539209 | non, tel quel | deux liens soulignés à la place de boutons, « Übernehmen » avant la liste, 💡, tout du même poids | refait : c4/ma-bester-plan-b-1224 @ b4d287022b9, sur 765bc84acb1 ; **oui** avec ce commit. Reste chez FONCTIONS-1 : des pas du lundi 28.12. sont comptés dans la KW 52, et l'essai hf10 est rouge |
+| Mein digitaler Zwilling, calme | 577dd7a75c4 | oui | | à poser |
+| Ville, calme | 8ee584e7568 | oui | | chez LOTS-VILLE |
+| Zwilling-Steuerung, calme | JUMEAU-3, a6e4669f1a1 | en haut oui | les pages d'hier restent ouvertes dessous, 7 000 px (ordre du Chef) | rien à refaire |
+<!-- /Telefon -->
