@@ -27,12 +27,12 @@ export function useFahrzeugBedarfGlocke({ fp, data = null, mitarbeiter = [] } = 
 
   useEffect(() => {
     if (!bedarf) return;
-    const plan = bedarfGlocken(bedarf, berlinDatum);
+    const plan = bedarfGlocken(bedarf, berlinDatum, tag);
     tor.lauf(sollSignatur(plan.soll, plan.lot.map((x) => x.text)), async () => {
       const { lot, soll } = plan.soll.length ? buendeln(plan, await notificationsRepository.meldungenVomTyp([BEDARF_GLOCKE_TYP]),   // G14b : une cloche avec le nombre, puis une par cas neuf
         { praefix: "fz-bedarf:", titel: (n) => `${n}-mal Fahrzeug benötigt`, name: (m) => m.text.split(" braucht ein Fahrzeug")[0] }) : plan;
       if (lot.length) await notificationsRepository.sendeAlle(lot);
       await notificationsRepository.raeumeAuf({ praefix: "fz-bedarf:", typen: [BEDARF_GLOCKE_TYP], sollIds: soll });
     }).catch((e) => console.warn("[fuhrpark] bedarf notification", e));
-  }, [bedarf, tor]);
+  }, [bedarf, tor, tag]);
 }

@@ -1756,7 +1756,7 @@ export const C2_REGELN = Object.freeze([
     ursache: "Für einen Einsatz mit Auto-Bedarf im Plan ist kein passendes Fahrzeug zugeordnet." }),
   c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"], auchSchalter: "business:rechnung_fehlt_alle_wochen_1213", pastilleSchalter: "business:rechnung_fehlt_alle_wochen_1213",   // Z1 N3 HAUT 6 : la clé N3 allume la règle (toutes les semaines à LN accepté) ET la compte au menu
     schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb", werKann: ["schreiben.ln", "schreiben.erloes_zuordnung"], werKannFuer: ["master", "chefin", "einsatzleiter", "lnb", "statistiker"],
-    text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder das Häkchen „RE“ (Rechnung).",
+    textJeStand: { register_leer: { text: "Rechnungsregister ist leer", ursache: "In der App ist keine einzige Rechnung gespeichert." } }, text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder das Häkchen „RE“ (Rechnung).",
     ursache: "Der Leistungsnachweis ist angenommen, aber die Baustelle hat weder Rechnungs-Nr. noch das Häkchen „RE“ (Rechnung). Gibt es die Rechnung in Lexoffice schon, trag ihre Nummer am Kasten ein." }),
 ]);
 /** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
