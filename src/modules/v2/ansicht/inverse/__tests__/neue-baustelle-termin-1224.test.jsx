@@ -7,7 +7,7 @@ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { welt4Wochen } from "../../../ziel/__tests__/_welt4wochen.js";
 import { terminSuche } from "../../../ziel/termin.js";
 import { schichtSegment } from "../../../kern/index.js";
-import { terminEcht, terminAn, haeufigsteSchicht, TERMIN_SCHALTER } from "../neueBaustelleTermin1224.js";
+import { terminEcht, terminAn, haeufigsteSchicht, fahrzeugJeTag, TERMIN_SCHALTER } from "../neueBaustelleTermin1224.js";
 import { NeueBaustelleTermin } from "../NeueBaustelleTermin1224.jsx";
 
 const karte = (k) => schalterLeserSetzen(() => k);
@@ -75,6 +75,38 @@ describe("le moteur sur le plan", () => {
     const e = { engagementId: "n", baustelle: "n", segment: seg, posten: [{ funktion: "100", anzahl: 1 }, { funktion: "150", anzahl: 1 }, { funktion: "300", anzahl: 1 }] };
     const t = terminSuche({ starts: ["2026-12-14"], engagementFuer: () => e, ressourcen: [p("a", "100"), p("b", "100"), p("c", "100")] });
     expect(t.tage[0]).toMatchObject({ moeglich: false, besetzbar: "1 von 3" });
+  });
+});
+
+describe("le véhicule de l'équipe, jugé par le moteur", () => {
+  const seg = (t) => schichtSegment(t, "06:00", "14:00");
+  const p = (id) => ({ typ: "person", id, verfuegbar: [seg("2026-12-14"), seg("2026-12-15")], eigenschaften: { funktionen: ["100"] } });
+  const e = (t) => ({ engagementId: `neu:${t}`, baustelle: "Neue Baustelle", segment: seg(t), posten: [{ funktion: "100", anzahl: 1, pflicht: true }] });
+  const tage = [{ iso: "2026-12-14", e: e("2026-12-14") }, { iso: "2026-12-15", e: e("2026-12-15") }];
+  //  « b » a un véhicule le 14 seulement ; le faux moteur dit « bereit » quand la Schicht porte « b », rien sinon
+  const stand = { fuhrpark: { zuordnungen: [{ fahrzeugId: "f1", mitarbeiterId: "b", von: "2026-12-14", bis: "2026-12-14" }] } };
+  const gesehen = [];
+  const rechnen = (a) => { gesehen.push(a); return { g: { jeEngagement: a.eingabe.bedarfe.map((b) => ({ engagementId: b.engagementId,
+    domaene: { fahrzeug: a.eingabe.zuteilungen.some((z) => z.engagementId === b.engagementId && z.ressourceId === "b") ? { zustand: "bereit" } : null } })) } }; };
+  const mittel = (q) => ({ quellen: { Fahrzeuge: q }, lesung: { eingabe: { bedarfe: [{ engagementId: "alt" }], zuteilungen: [{ ressourceId: "a", engagementId: "alt" }] } }, stand, opt: {} });
+  it("véhicules non lus : null, le moteur n'est pas appelé", () => {
+    expect(fahrzeugJeTag(mittel("nicht gelesen"), stand, tage, { personen: [p("a"), p("b")], rechnen })).toBeNull();
+    expect(fahrzeugJeTag(null, stand, tage, { personen: [p("a"), p("b")], rechnen })).toBeNull();
+    expect(gesehen.length).toBe(0);
+  });
+  it("la personne qui a un véhicule ce jour-là est essayée en premier ; sans véhicule dans l'équipe : « kein »", () => {
+    const m = fahrzeugJeTag(mittel("gelesen"), stand, tage, { personen: [p("a"), p("b")], rechnen });
+    expect([...m]).toEqual([["2026-12-14", "bereit"], ["2026-12-15", "kein"]]);
+    expect(gesehen.length).toBe(1);   // UN calcul pour tous les jours
+    const z = gesehen[0].eingabe.zuteilungen;
+    expect(z.map((x) => `${x.engagementId}:${x.ressourceId}`)).toEqual(["alt:a", "neu:2026-12-14:b", "neu:2026-12-15:a"]);
+    expect(gesehen[0].eingabe.bedarfe.length).toBe(3);   // le plan lu reste, les deux Schichten d'essai en plus
+  });
+  it("sans les 15 sources : la carte d'hier, « nicht geprüft » pour les trois", () => {
+    const t = terminEcht(STAND, { heute: W.von });
+    expect(t.fahrzeugSatz).toBeUndefined();
+    expect(t.zeilen.some((x) => "fahrzeug" in x)).toBe(false);
+    expect(t.grenzen[0]).toBe("Fahrzeug, Unterkunft und Material der neuen Baustelle sind hier nicht geprüft.");
   });
 });
 
