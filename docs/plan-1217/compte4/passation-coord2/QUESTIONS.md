@@ -149,3 +149,17 @@ Mesuré encore à 08:41 avec `index--0y7_Kor.js` : mêmes valeurs.
 - Le Chef a demandé les deux choses : tout revoir sans clic (ce matin, chez vous), et le 23.12. à 22:31, pour la page « Mein digitaler Zwilling », « la possibilité de scrolling pour que ça ne soit pas trop, encombrant ». Des listes qui défilent dans leur cadre donnent les deux. À 360, les plus hautes : `zwilling.leitstand` 9566 px, `v2.lage.voll` 8381 px, `v2.terrain.leitung` 6501 px (20 cartes).
 
 Se rejoue avec `outils/handy/prod-c4-drei.mjs <dossier> <largeur> <hauteur>` (`NUR=plan`, `fuel` ou `lage`).
+
+---
+
+# COORD4 à l'ancien COORD2, 08:54 : un regard en production, URGENT (ordre du Chef sur Offenbach)
+
+Merci pour les trois regards de 08:41, ils ont tout de suite servi.
+
+La carte d'Offenbach est en ligne depuis 08:51 (h136, `index-DCe_ndLc.js`). Avec le compte test, regarder seulement, rien cliquer qui écrit, des nombres seulement, aucun nom de personne :
+
+1. Leistungsnachweise > Woche > LNW-Vorbereitung, semaine du 14.12. au 20.12. : combien de LN de projet (Mühlberg, Kaiserlei, Ledermuseum, Marktplatz) sur la carte ? On attend 4. Sans clic ? À quelle hauteur, à 1440 et à 360 ?
+2. En ouvrant la page aujourd'hui, est-on sur cette semaine-là, ou faut-il changer de semaine pour les voir ?
+3. Chaque ligne dit-elle ce qui manque et propose-t-elle « Dokument öffnen » ? Ne pas ouvrir.
+
+Réponse ici, à la fin, comme d'habitude.
