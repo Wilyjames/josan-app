@@ -25,7 +25,7 @@
 //  clés des règles, traduisibles ; les noms (chantier, personne, jour) et
 //  les comptes voyagent à côté.
 // ============================================================
-import { kompassFuerProfil, KOMPASS_HEIMAT } from "../kompass.js"; import { kompassZahl, kompassZeilen } from "../entscheidungZeilen.js";
+import { kompassFuerProfil, KOMPASS_HEIMAT } from "../kompass.js"; import { kompassFaelle, kompassZahl } from "../entscheidungZeilen.js";
 import { dimensionVonRegel } from "./dimensionen.js";
 import { erfahrungSaetze } from "./erfahrungSaetze.js";
 
@@ -260,7 +260,7 @@ export function josanZahl(profil, welt, opt = {}) {
   if (!k || !k.gelesen) return { gelesen: false, zahl: null, dringend: null };
   return {
     gelesen: true,
-    zahl: kompassZahl(k),   // S5 (24.12) : des lignes, le même nombre que le Kompass
-    dringend: kompassZeilen(k).filter((a) => a && a.schwere === "rot").length,
+    zahl: kompassFaelle(k), zeilen: kompassZahl(k),   // S5 (24.12) : une pastille compte des cas (Wortlaut 294) ; son titre dit aussi les lignes
+    dringend: k.aufgaben.filter((a) => a && a.schwere === "rot").length,
   };
 }

@@ -6076,7 +6076,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           <TeamleiterBereich view={view} toast={props.toast} akteur={drole}
             mitarbeiter={data.stammdaten.mitarbeiter} week={week} lnState={props.lnState}
             einstellungen={data.stammdaten} weeks={data.weeks} qualis={props.qualis}
-            istErreichbar={(v)=>allow.includes(v)} goto={go}/>}
+            istErreichbar={(v)=>allow.includes(v)} lohnStunden={props.lohnIstAbweichung} goto={go}/>}
         {/* P5 : profil GESCHÄFTSFÜHRUNG — Zahlen-Cockpit (tous les chiffres) +
             Berichte. Réutilise buildGeld (mêmes chiffres que le Gewinn-Cockpit). */}
         {/* 30.09.2026 · D5 — TROIS CHOSES CHANGENT ICI, ET AUCUNE N'EST UN
@@ -6109,7 +6109,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
                dossier par le MÊME geste, et c'est l'effet de la coque
                (Wortlaut 454 ①) qui transforme l'id du fait en dossier. */
             onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}
-            lohnAbrechnungUngesehen={props.lohnAbrechnungUngesehen}
+            lohnAbrechnungUngesehen={props.lohnAbrechnungUngesehen} lohnStunden={props.lohnIstAbweichung}
             qualis={props.qualis}/>}
         {/* 30.09.2026 · D5 — L'AUFGABE-PANEL REMPLACE LE DÉPLIANT DE MEINE
             AUFGABEN (F6, section 5 n°10). L'entrée de menu ne bouge pas d'une
