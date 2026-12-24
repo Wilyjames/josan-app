@@ -114,7 +114,7 @@ const VERBORGEN = (x) => verborgen({ ...x, q: { ...x.q, wirtschaftBild: x.q.zahl
 
 const KOPF = { quelle: "Statistik (Rentabilität)", ansicht: "rentab", nenntSelbst: true, braucht: ["zahlDetail"] };
 export const ZAHL = {
-  "wi-f18": { ...KOPF, titel: "Rentabilität", leser: woraus },
+  "wi-f21": { ...KOPF, titel: "Rentabilität", leser: woraus },
   "wi-f19": { ...KOPF, titel: "Rentabilität", leser: dahinter },
   "wi-f20": { ...KOPF, titel: "Rentabilität", leser: warumMinus },
 };

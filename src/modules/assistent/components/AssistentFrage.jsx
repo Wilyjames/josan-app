@@ -251,7 +251,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
   const g = gliedern(f);
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
   return (
-    <article className={"ja-antwort ja-art-" + f.art} data-anker={anker}>
+    <article className={"ja-antwort ja-art-" + f.art + (f.vorschlaege && f.vorschlaege.length && g.bloecke.some((b) => b.id === "loesung") ? " ja-hat-loesung" : "")} data-anker={anker}>
       <header className="ja-antwort-kopf">
         <span className="ja-marke" aria-hidden="true">{tt("W")}</span>
         <span className="ja-wer">Wily</span>
