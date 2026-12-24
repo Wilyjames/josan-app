@@ -68,3 +68,8 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224005900 | sicherung_kommt_zurueck_1224 (copie extérieure par morceaux de table, compteurs, outil des réglages, alerte si la photo de nuit rate) | A4 |
 
 **Prochain libre : 20261224006000**
+
+| 20261224006000 | kv_politik_einmal_1224 (tables miroirs : le droit demandé une fois par lecture, mêmes droits) | SRV2 |
+| 20261224006100 | realtime_politik_einmal_1224 (règles du direct : le compte demandé une fois par lecture, mêmes droits) | SRV2 |
+
+**Prochain libre : 20261224006200**

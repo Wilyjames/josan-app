@@ -81,11 +81,11 @@ Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une 
 **SRV2 · V2, les dix fonctions (24.12.)** — les moyennes du tableau sont celles de 63 jours. Mesuré ce matin en production (sonde annulée), et cet après-midi au banc PostgreSQL 17 avec 2,5 Mo de documents, 1,5 Mo de messages, 160 pas d'Abläufe.
 | Fonction | Tableau | Aujourd'hui | Reste à faire |
 |---|---|---|---|
-| `netz_zwilling_verlauf` | 3,3 s | 240 à 296 ms en production | rien : 623000 à 642000 en service |
+| `netz_zwilling_verlauf` | 3,3 s | 240 à 296 ms en production, sonde ; 420 ms en vrai le 24.12. (2 appels) | la base : 623000 à 642000 en service. Pas fini vu de l'appareil : le journal d'accès (24 h, réseau et attente compris) dit 1,5 s en moyenne, 4,8 s pour les plus lents ; à relire lundi |
 | `dokument_version_archivieren` | 3,5 s | 620 ms au banc, non remesuré en production | tourne sans que l'écran attende depuis le 16.12., environ six fois par jour ; je ne la refais pas maintenant |
 | `netz_eskalation_lesen` | 2,5 s | 17 à 21 ms en production | rien : 652000 |
 | `dokumente_ketten_der_ids` | 1,2 s | 4 à 6 ms au banc | rien |
-| `zwilling_regler_lesen` | 1,0 s | 73 à 89 ms en production | rien : 643000 |
+| `zwilling_regler_lesen` | 1,0 s | 73 à 89 ms en production, sonde ; 433 ms en vrai (2 appels) | 643000 en service ; deux appels ne prouvent rien, à relire lundi |
 | `zwilling_mein_zwilling_spiegeln` | 0,7 s | banc : 80 → 32 ms avec 30 pas, 267 → 60 avec 160 | lots `20261224004800` et `20261224004900` |
 | `dokument_setzen` | 0,6 s | 42 à 56 ms au banc | rien |
 | `tagesbericht_vertretungsplan` | 0,6 s | 21 à 25 ms en production (59 sur quatre semaines) | rien : 668000 |
@@ -94,6 +94,23 @@ Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une 
 
 En plus, hors tableau : `app_state_eigen_lesen` pour les messages d'un Mitarbeiter, 69 → 27 ms (`004600`) ; `zwilling_fakten_lesen`, 98 568 appels, 77 → 55 ms avec 30 pas, 228 → 60 avec 160 (`004900`).
 Limite honnête : monde inventé, une seule personne à la fois ; la production se relit avec la lecture ci-dessus après la pose.
+
+**SRV2 · ce que la production fait vraiment aujourd'hui (24.12., différence entre les lectures de 05:22 et 14:16)** — les moyennes du tableau mélangent 63 jours ; celles-ci sont du jour.
+| Fonction | Appels | Moyenne | Moyenne sur 63 jours |
+|---|---|---|---|
+| `waechter_uhr_ticken` | 107 | **519 ms** | 3,1 s |
+| `zwilling_fakten_lesen` | 312 | 123 ms | — |
+| `zwilling_fakten_melden` | 195 | 176 ms | — |
+| `zwilling_mein_zwilling_spiegeln` | 15 | 168 ms | 0,7 s |
+| `app_state_eigen_schreiben` | 6 | 450 ms | 0,6 s |
+| `dokumente_ketten_der_ids` | 4 | 97 ms | 1,2 s |
+| `tagesbericht_vertretungsplan` | 85 | 88 ms | 0,6 s |
+| `app_state_eigen_viele` / `app_state_eigen_lesen` | 123 / 119 | 64 / 33 ms | — |
+
+- **`zwilling_fakten_lesen`, pourquoi une lecture écrivait 12,7 Go** : avant de répondre, elle recopie deux miroirs (les Abläufe et les événements) dans `zwilling_fakten`. Jusqu'au 16.12. elle réécrivait chaque ligne à chaque lecture, seulement pour la date « vu pour la dernière fois ». Depuis la clé `zwilling:echo_still_1216`, une ligne sans changement n'est plus réécrite : une lecture répétée écrit 0,1 à 1,8 Ko au banc. Le chiffre est donc surtout du passé. Elle écrit encore quand un fait est nouveau ou changé.
+- **Celle qui écrit encore** : `zwilling_fakten_melden`, +38 Mo pour 201 appels le 24.12., environ 190 Ko par appel, faits sans changement compris. Lot `20261224004700` : 94 → 10 Ko et 43 → 22 ms au banc.
+- **`waechter_uhr_ticken`** : 519 ms, une fois par passage de l'horloge, soit environ 0,17 % d'un cœur. Déjà corrigée le 23.12. ; rien à refaire.
+- 24 décembre : jour calme. La lecture de lundi 11 h dira si cela tient avec du monde.
 
 ## Contrôles officiels de la base (lus le 24.12. à 15:05, production)
 Sécurité : 649/649 tables fermées par RLS. Restent :
@@ -123,3 +140,11 @@ Détail : R/Z3-LECTURE-F1.txt, partie 3.
 **Z1 · V4, première part (24.12.)** — migration 20261224005400, même sha.
 - Au banc, les fichiers temporaires viennent du **résultat** d'une lecture plus grande que la mémoire de travail : 8,3 Mo écrits à chaque lecture de `state:dokumente`. Après : 0 fichier, 122 → 116 ms pour la direction, 137 → 110 pour Lohn. En production, à confirmer par la lecture n° 11 (`compte4/reprise-1224/Z1-LECTURE-11.sql`).
 
+**SRV2 · V6 (24.12.)** — `c4/kv-politik-1224`, migrations 20261224006000 et 006100. Arbre entier au banc PostgreSQL 17.
+- **Clés étrangères sans index : aucun index ajouté.** J'ai pris celles des tables de plus de 300 lignes : il ne reste que « créé par », « changé par », thème ou catalogue, sur des tables de 4 039 lignes au plus. Aucun écran ne lit par ces colonnes, et parcourir une si petite table coûte moins d'une milliseconde. Celles du planning ont déjà leur index partiel, que le contrôle ne compte pas. Un index de plus ralentirait chaque écriture pour rien.
+- **Plusieurs politiques pour la même action : je ne les réunis pas.** Essayé sur 111 tables du banc : 21,5 → 19,9 ms pour les lire toutes, donc 0,02 ms par table. Cela ne vaut pas le risque de toucher aux droits de 111 tables.
+- **Ce qui coûtait vraiment (006000)** : 25 tables miroirs posaient la question du droit à chaque ligne, toujours avec la même clé. Compter 1 290 messages : **455 → 4 ms**. Neuf petites tables corrigées de la même façon. Aucun écran ne lit ces miroirs en direct aujourd'hui : c'est un piège retiré, pas une lenteur que l'on voyait.
+- **`realtime.messages` (006100)** : six règles, pas trois. Chacune demandait le compte ou le droit du canal à chaque ligne ; maintenant une fois par lecture (20 appels → 1 pour 20 lignes).
+- **Mêmes droits, prouvé par compte** : 16 profils, un compte inconnu, sans compte. 34 tables (lignes vues et lignes effaçables), 10 canaux (lignes lues et envois acceptés) : aucune différence. Si une règle en production n'est pas celle attendue, la migration s'arrête et ne change rien.
+- **Tables sans clé primaire** : trois dans l'arbre des migrations (`app_state_ma_zellen`, `audit_g6_nz_sicherung_20261104`, `edge_drossel`), petites ou de sauvegarde. Rien à gagner en vitesse. Les autres des quinze n'existent qu'en production : je ne les ai pas vues.
+- **418 index jamais utilisés** : 5 Mo, laissés.
