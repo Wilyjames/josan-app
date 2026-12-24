@@ -47,11 +47,11 @@ export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = nul
     else if (!m.bewegungen && !da) dazu("material", "Material", "nichts erfasst", "material");
     if (mieteOhnePreis) dazu("miete", "Mietmaterial", "für dieses Profil nicht sichtbar", "material");
   }
-  // Kraftstoff : payé, ou estimé semaine par semaine
+  // Kraftstoff : payé, ou estimé semaine par semaine ; une semaine à venir ne manque pas encore
   if (ungelesen.kraftstoff || schaetzungFehlt) dazu("kraftstoff", "Kraftstoff", "nicht gelesen", "fuel");
   else if (geld && Array.isArray(geld.all)) {
     const echt = st.echterKraftstoff || new Set(), wochen = new Set();
-    for (const e of geld.valid || geld.all) { const w = (weeks || [])[e && e.wi]; if (w && e.auto && e.wirk && e.wirk.fuel && !(fuelwk || {})[w.tag] && !echt.has(clean(e.baustelle)) && drin(e.date && isoDay(e.date))) wochen.add(w.tag); }
+    for (const e of geld.valid || geld.all) { const w = (weeks || [])[e && e.wi]; if (w && e.auto && e.wirk && e.wirk.fuel && !(fuelwk || {})[w.tag] && !echt.has(clean(e.baustelle)) && e.date && isoDay(e.date) <= heute && drin(isoDay(e.date))) wochen.add(w.tag); }
     if (wochen.size) dazu("kraftstoff", "Kraftstoff", wochen.size === 1 ? "{n} Woche nicht berechnet" : "{n} Wochen nicht berechnet", "fuel", { zahl: wochen.size });
   }
   for (const [key, wort, passt, spalte, view] of QUELLEN) {
