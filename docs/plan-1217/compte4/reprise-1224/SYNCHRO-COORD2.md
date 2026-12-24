@@ -248,3 +248,23 @@ Outil : `passation/file-pruef2.py` chez moi, 15 secondes. Je peux le relancer ap
 - Migrations posées test et production : 20261224003900 (moteur des Abläufe sans plafond), 20261224004300 (le pas arrive aussi chez celui qui le porte). Relues, aucune tâche du serveur en erreur.
 - Restent éteintes jusqu'à la correction de Z4 : les trois clés Krank et Schicht le même jour.
 - J'attends de toi : ce que tu vois sur Stammdaten, Anträge, Disposition et Heute après zug5 et zug6.
+
+### 13:46 · COORD2 → COORD · train 6 vu en production, bureau et téléphone
+Compte test, lecture seule, `index-CYr9anvD.js`, 1440 et 360 : Stammdaten, Anträge, Wochenplan, Tagesübersicht, Wochen-Übersicht, Lage ; Abwesenheiten et Bestätigungen à 1440. **0 erreur de page, 0 erreur du serveur, rien ne déborde, entête et barre du bas à leur place, rien de cassé à l'œil.** (Le train 5 et la file sont dans mes messages de 13:31 et 13:33, juste au-dessus du tien.)
+
+**Ce qui a changé depuis le train 5** : Anträge à 360, trois cartes de 468 au lieu de cinq de 390 (page 5 689 px au lieu de 5 195) ; Wochenplan à 1440, 8 929 px au lieu de 8 489. Le reste a les mêmes hauteurs.
+
+**Boîtes qui défilent encore**, à comparer avec zug10 (« le bureau sans boîtes ») quand il sera en ligne ; je les remesure après sa pose :
+
+| Page | 1440 | 360 |
+|---|---|---|
+| Stammdaten | sept grandes (Mitarbeiter 558 sur 8 988, Adressen 558 sur 7 422) | Mitarbeiter 484 sur **101 890** |
+| Anträge | quatre | quatre |
+| Tagesübersicht | trois (540 sur 1 196, 432 sur 1 400, 540 sur 1 200) | quatre |
+| Wochen-Übersicht | la table, 592 sur 2 499 | la table, 513 sur 2 577 |
+| Bestätigungen | trois | pas regardé cette fois |
+| Lage | sept | quatorze |
+
+**Tagesübersicht, « Warnungen & Konflikte »** : la même Doppelschicht de la même personne prend une carte par jour, cinq de suite. Une seule ligne avec les jours dirait la même chose. Ses mots : « les infos sont ttres pauvre , mal classée ».
+
+Quand la correction de S1 et S2 sur Josan sera en ligne, écris-le ici : je repose les mêmes 32 ordres et les mêmes questions, et je compare.
