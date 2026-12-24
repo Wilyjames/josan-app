@@ -21,7 +21,7 @@ describe("R3.4 · App vorladen", () => {
     expect(AG.slice(davor, aufruf)).not.toMatch(/useEffect\(/);
     const profil = AG.indexOf('supabase.from("profiles").select("role,drole', aufruf);
     expect(profil).toBeGreaterThan(aufruf);
-    expect(AG).toContain('const App = faul(() => import("./legacy/App.jsx"));');
+    expect(AG).toContain('const App = faul(() => import("./legacy/App.jsx"), { warte });');
     expect(AG).toContain('import("./legacy/App.jsx").catch(() => {})');
   });
 });

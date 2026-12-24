@@ -390,7 +390,7 @@ export default function Lage(p) { const k = p.lage && p.lage.kompass, wieOben = 
   if (!l) return null;
   const vn = vorname(name);
   const saetze = l.horizonte[horizont] || [];
-  const zeit = jetzt ? new Date(jetzt) : new Date(); onGehZu = fallTuer(onGehZu, drole, berlinTag(zeit));   // A1 24.12 : une ligne qui nomme un cas ouvre CE cas (semaine, Kasten, personne)
+  const zeit = jetzt ? new Date(jetzt) : new Date(); onGehZu = fallTuer(onGehZu, drole, berlinTag(zeit), () => (l.kompass && l.kompass.aufgaben) || []);   // A1 24.12 : une ligne qui nomme un cas ouvre CE cas (semaine, Kasten, personne)
   const k = l.kompass || null;
   // Die Aufgaben des Kompass, nach Regel gebündelt : « 3 × Einweisung fehlt ».
   const gruppen = startKacheln(k, 5);

@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1933,
+ "anzahl": 1934,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1115,6 +1115,7 @@
   "src/__tests__/serveur-1224/oeffnung-zeilen-pglite.test.js",
   "src/__tests__/serveur-1224/plan-wochen-text-pglite.test.js",
   "src/__tests__/serveur-1224/planspiel-lesungen-pglite.test.js",
+  "src/__tests__/serveur-1224/planspiel-teile-schnell-pglite.test.js",
   "src/__tests__/serveur-1224/rechte-gleich-pglite.test.js",
   "src/__tests__/serveur-1224/schutz-abdruck-pglite.test.js",
   "src/__tests__/serveur-1224/verlauf-direkt-pglite.test.js",

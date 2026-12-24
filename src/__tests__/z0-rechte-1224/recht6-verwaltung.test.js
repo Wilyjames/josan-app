@@ -71,6 +71,14 @@ describe("Recht 6 : die Verwaltung", () => {
     expect(F("Wer hat das Urlaubskonto geändert?").kopf).toBe("Letzte 30 Tage: 2 Änderungen in deinem Bereich, Urlaub.");
     expect(schriftlich("Wer hat den Lohn von Max Muster geändert?", { personen: ["Max Muster"] }, "verwaltung")).not.toMatch(/dok-f3/);
   });
+  it("Dokument und Schulung nennen die Person nur in den Einzelheiten : sie wird gelesen, sonst nichts daraus (A6)", () => {
+    const e = eintragFuerVerwaltung({ ts: "2026-12-15T09:00:00Z", domaene: "verwaltung", aktion: "schulung_angelegt", ref: "s-1", details: { mitarbeiterId: "m1", kosten: 777, thema: "Brandschutz" } });
+    expect(e.maId).toBe("m1"); expect(JSON.stringify(e)).not.toMatch(/777/);
+  });
+  it("nach dem Thema gefragt : Dokumente oder Schulungen, nicht Ablauf und nicht freie Leute (A6)", () => {
+    for (const q of ["Welche Dokumente wurden diese Woche geändert?", "Wer hat diese Woche ein Dokument geändert?"]) { const a = F(q); expect([q, a.kopf]).toEqual([q, expect.stringMatching(/in deinem Bereich.*Dokumente/i)]); expect(JSON.stringify(a)).not.toMatch(/GEHEIM|Ersthelfer/); }
+    expect(F("Wer hat diese Woche eine Schulung eingetragen?").kopf).toMatch(/in deinem Bereich.*Schulungen/i);
+  });
   it("fehlende Unterlagen, anders gesagt, und für eine Person", () => {
     for (const q of ["Wem fehlen Unterlagen?", "Welche Dokumente fehlen bei Max Muster?", "Fehlt bei Max Muster ein Dokument?", "Fehlt Max Muster ein Nachweis?"]) expect([q, schriftlich(q, { personen: ["Max Muster"] }, "verwaltung")]).toEqual([q, expect.stringMatching(/^⇢pers-f2 dokumente personal/)]);
     expect(schriftlich("Welche Dokumente fehlen für Bahnhof Muster?", { personen: ["Max Muster"], baustellen: ["Bahnhof Muster"] }, "verwaltung")).not.toMatch(/pers-f2/);

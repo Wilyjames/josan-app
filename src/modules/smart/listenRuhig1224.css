@@ -12,6 +12,7 @@
   .shell :is(.content, .modal) .kf-item :is(.kf-item-g, .kf-item-z, .d4-grund, .d4-gitter dd) { font-size: 12.5px; line-height: 18px; font-style: normal; }
   .shell :is(.content, .modal) .kf-item .d4-w { font-weight: 450; font-style: normal; }
   .shell :is(.content, .modal) .kf-item .d4-gitter dt { font-size: 12.5px; line-height: 18px; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content .sec > .sec-h > .sec-act.fns { font-size: 12.5px; letter-spacing: 0; }
   /* sans jeton d'état, la couleur devient un point devant le titre */
   .shell :is(.content, .modal) .kf-item:is(.rot, .orange):not(:has(.kf-chip, .gf-metrik)) > .kf-item-h > .kf-item-t::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--st-warn); }
   .shell :is(.content, .modal) .kf-item.rot:not(:has(.kf-chip, .gf-metrik)) > .kf-item-h > .kf-item-t::before { background: var(--st-gefahr); }
@@ -24,6 +25,13 @@
   .shell :is(.content, .modal) .warnrow.warnrow.koo-warnzeile::before { inset-block-start: calc(50% - 4px); }
   .shell :is(.content, .modal) .warnrow.warnrow.klickbar:hover { background: var(--flaeche-tief, var(--flaeche)) !important; }
   .shell :is(.content, .modal) .warnrow .btn-ghost.sm { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; }
+
+  /* les petites rangées de nombres (« kf-zahl ») : des colonnes séparées d'un trait, pas des boîtes beiges */
+  .shell .content .kf-zahlen:not(.rf-kraft *):has(> .kf-zahl) { gap: 12px 0; }
+  .shell .content .kf-zahlen:not(.rf-kraft *) > .kf-zahl { padding: 0 16px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .kf-zahlen:not(.rf-kraft *) > .kf-zahl:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .shell .content .kf-zahlen:not(.rf-kraft *) > .kf-zahl > b { font-size: 22px; line-height: 28px; font-weight: 650; letter-spacing: 0; }
+  .shell .content .kf-zahlen:not(.rf-kraft *) > .kf-zahl > span { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
 
   /* les tuiles des Abteilungen : neuf font trois lignes de trois */
   .shell .content .gf-kacheln:has(> :nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
