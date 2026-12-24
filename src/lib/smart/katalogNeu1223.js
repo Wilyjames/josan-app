@@ -78,6 +78,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("plan-f22", "planung", "Wer hat sich heute vor Ort gemeldet?", "plan"),
   E("plan-f23", "planung", "Welcher Sakra ist frei?", "plan"),
   E("plan-f24", "planung", "Ist der Plan schon verschickt?", "plan"),
+  E("plan-f25", "planung", "Welche Baustelle hat die meisten Leute?", "plan"),
   E("ma-f21", "mitarbeiter", "Welches Material habe ich noch?", null),
   E("ma-f22", "mitarbeiter", "Welche Nummer kann ich anrufen?", null),
   E("ma-f23", "mitarbeiter", "Welche Schutzausrüstung habe ich bekommen?", null),
