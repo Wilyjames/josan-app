@@ -121,7 +121,7 @@ function PushAbdeckungZeile() {
     return () => { lebt = false; };
   }, []);
   return (<>
-    {antwort ? <div style={{ marginTop: "var(--sp-3)" }}><PushAufsHandy fest vorab={antwort} /></div> : null}
+    {antwort ? <div className="push-handy-platz" style={{ marginTop: "var(--sp-3)", maxWidth: "80ch", fontSize: "var(--t-klein)" }}><PushAufsHandy fest vorab={antwort} /></div> : null}
     {satz ? <div className="hint" data-anker="push.abdeckung" style={{ marginTop: "var(--sp-3)" }}>👥 {tt(satz)}</div> : null}
   </>);
 }
