@@ -2,7 +2,8 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ohneEinsatzEinbuchen, ohneEinsatzSumme, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js";
+import { rentabilitaetGesamt } from "../modules/statistik/firmenkosten.js";
+import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, ohneEinsatzSumme, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js";
 import { LohnJeEinsatz, OhneLohnsatz, PauschalenNichtImGewinn } from "../modules/statistik/components/FinanzHinweise.jsx";
 
 const APP = fs.readFileSync("src/legacy/App.jsx", "utf8"), STAT = fs.readFileSync("src/modules/statistik/components/StatistikBereich.jsx", "utf8");
@@ -19,6 +20,24 @@ describe("Kraftstoff : die Reihen zählen wie « Pro Tag »", () => {
     expect(ohneEinsatzSumme(null, { mode: "monat", selM: "2026-12" })).toBe(0);
   });
   it("beide Reihen von Kosten & Erlöse nutzen sie", () => { expect(APP.split("ohneEinsatzSumme(fuE,{mode:").length).toBe(3); });
+});
+
+describe("Kraftstoff am Fahrzeug : dieselbe Aufteilung wie die Statistik", () => {
+  const e = (id, t, bst) => ({ id, date: new Date(2026, 11, t, 12), baustelle: bst, name: "Übung", maId: "m-1", auto: true, net: 480, wirk: { zaehlt: true } });
+  const einsaetze = [e("a", 1, "BS-A"), e("b", 2, "BS-B")], G = { valid: einsaetze, all: einsaetze, fuelBy: {}, netBy: { a: 480, b: 480 } };
+  const kp = { id: "k1", quelle: "kraftstoff_anfrage", kategorie: "kraftstoff", datum: "2026-12-02", betrag: 10 };
+  const summe = (st) => { const f = kraftstoffJeEinsatz(G, st); return einsaetze.reduce((s, x) => s + f(x), 0) + ohneEinsatzSumme(f, { mode: "monat", selM: "2026-12" }); };
+  const st = (kosten, mehr = {}) => ({ abgeleiteteKosten: [], alleKosten: kosten, echterKraftstoff: new Set(["BS-A", "BS-B"]), zuordnungen: {}, einstellungen: {}, ...mehr });
+  it("je Baustelle dasselbe wie rentabilitaetGesamt", () => {
+    for (const s of [st([{ ...kp, baustelle: "BS-A" }]), st([kp]), st([{ ...kp, fahrzeugId: "fz-1" }], { fahrzeugPlan: { fahrzeuge: [{ id: "fz-1", kennzeichen: "XX-UE 1", mitarbeiterId: "m-1" }], zuordnungen: [] } }),
+      st([kp], { zuordnungen: { k1: { status: "manuell", baustelle: "BS-B" } } }), st([{ ...kp, verteilungsregel: "aufteilen", aufteilung: [{ baustelle: "BS-A", prozent: 60 }, { baustelle: "BS-B", prozent: 40 }] }])]) {
+      const r = rentabilitaetGesamt({ geld: { ...G, lohnBy: {}, erloes: {} }, st: s, periode: "monat", anker: "2026-12-15" });
+      expect(summe(s)).toBeCloseTo(r.summe.kraftstoff, 2);
+    }
+    expect(summe(st([{ ...kp, baustelle: "BS-A" }]))).toBeCloseTo(10, 9);
+    expect(summe(st([{ ...kp, fahrzeugId: "fz-1" }], { fahrzeugPlan: { fahrzeuge: [{ id: "fz-1", mitarbeiterId: "m-1" }], zuordnungen: [] } })), "am Fahrzeug : geteilt, nicht verloren").toBeGreaterThan(0);
+    expect(summe(st([kp], { zuordnungen: { k1: { status: "manuell", baustelle: "BS-B" } } }))).toBeCloseTo(10, 9);
+  });
 });
 
 describe("die Hinweise", () => {

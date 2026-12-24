@@ -24,13 +24,34 @@
 //  Rend une fonction `(einsatz) → euros`, avec `.ohneEinsatz`.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js"; import { echteKraftstoffMonate } from "./logic.js";
+import { isoDay } from "../../lib/dates.js"; import { echteKraftstoffMonate, effektiveZuordnung, expandRecurring, kostenHorizont, kostenmodell, wirkungFuer } from "./logic.js"; import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
 
 function wocheVon(tag) {
   const d = new Date(String(tag || "").slice(0, 10) + "T12:00:00Z");
   if (isNaN(d)) return "";
   d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
   return d.toISOString().slice(0, 10);
+}
+
+/** 24.12.2026 — DIESELBEN POSITIONEN WIE DIE STATISTIK. Ein Tankgeld, das am Fahrzeug hängt (Besondere Fahrt), teilt sie auf die
+ *  Baustellen seiner Fahrzeugtage auf ; hier fehlte es ganz (gemessen : 62,40 € statt 63,82 €). Also dieselbe Kette wie
+ *  `firmenkosten.js#kostenPositionenFuer` und `verteileKostenPositionen` : wiederkehrende auffalten, nach Fahrzeugtagen teilen, dann
+ *  Entscheidung und Kostenmodell. Pauschal, offen oder « nicht umlegen » steht dort in einer anderen Spalte, also auch hier nicht. */
+function wieDieStatistik(valid, G, st) {
+  if (!st || !Array.isArray(st.alleKosten)) return st;
+  const roh = st.alleKosten.filter((p) => p && p.kategorie === "kraftstoff"), decisions = st.zuordnungen || {}, modell = kostenmodell(st.einstellungen);
+  const letzter = valid.reduce((m, e) => { const d = isoDay(e && e.date); return d > m ? d : m; }, isoDay(new Date()));
+  const teile = fahrzeugKostenAnteilig(expandRecurring(roh, { bis: kostenHorizont("monat", letzter) }), { ...(st.fahrzeugPlan || {}), einsaetze: (G && G.all) || valid },
+    { decisions, ausnehmen: (p) => wirkungFuer(p, modell) === "nicht_umlegen" });
+  const bekannt = [...new Map(valid.map((e) => [clean(e.baustelle), { baustelle: clean(e.baustelle), anr: e.anr }])).values()].filter((b) => b.baustelle);
+  const zugeordnet = teile.flatMap((p) => {
+    const eff = effektiveZuordnung(p, decisions[p.id], modell, bekannt);
+    if (eff.nichtUmlegen || (eff.offen && !eff.baustelle)) return [];
+    const auf = p.verteilungsregel === "aufteilen" && Array.isArray(p.aufteilung) ? p.aufteilung.filter((a) => clean(a && a.baustelle)) : [];
+    if (auf.length) { const summe = auf.reduce((x, a) => x + (+a.prozent || 0), 0); return auf.map((a) => ({ ...p, baustelle: clean(a.baustelle), betrag: +p.betrag * (summe > 0 ? (+a.prozent || 0) / summe : 1 / auf.length) })); }
+    return eff.baustelle ? [{ ...p, baustelle: eff.baustelle }] : [];
+  });
+  return { ...st, abgeleiteteKosten: zugeordnet, alleKosten: teile };
 }
 
 export function kraftstoffJeEinsatz(G, st) {
@@ -46,7 +67,8 @@ export function kraftstoffJeEinsatz(G, st) {
     jeBaustelle.get(bs).push(e);
   }
   const echtBy = {}; const ohneEinsatz = []; const zielVon = new Map();   // quelleId → Einsätze de la position-mère
-  const pos = ((st && st.abgeleiteteKosten) || []).filter((p) => p && p.kategorie === "kraftstoff" && clean(p.baustelle) && Number.isFinite(+p.betrag));
+  const S = wieDieStatistik(valid, G, st);
+  const pos = ((S && S.abgeleiteteKosten) || []).filter((p) => p && p.kategorie === "kraftstoff" && clean(p.baustelle) && Number.isFinite(+p.betrag));
   const passe = (p, alle) => {
     let ziel = alle.filter((e) => isoDay(e.date) === p.datum);
     if (!ziel.length) { const w = wocheVon(p.datum), m = String(p.datum || "").slice(0, 7); ziel = w ? alle.filter((e) => wocheVon(isoDay(e.date)) === w && isoDay(e.date).slice(0, 7) === m) : []; }   // mod-statistik 25 (11.11.2026) : le repli « même semaine » ne change plus de MOIS (ticket du dim. 01.11 posé sur l'Einsatz du 28.10 : octobre à la carte, novembre à la Statistik)
@@ -66,7 +88,7 @@ export function kraftstoffJeEinsatz(G, st) {
     if (p.quelleId && zielVon.has(p.quelleId) && buchen(p, zielVon.get(p.quelleId))) continue;
     ohneEinsatz.push({ baustelle: clean(p.baustelle), datum: p.datum || "", betrag: +p.betrag });
   }
-  const mon = echteKraftstoffMonate((st && (st.alleKosten || st.abgeleiteteKosten)) || [], echter); const istEcht = (e) => { const b = clean(e && e.baustelle); return (echter.has(e && e.baustelle) || echter.has(b)) && (!mon || !mon.has(b) || mon.get(b).has(isoDay(e.date).slice(0, 7))); };   // mod-statistik 24 (11.11.2026) : le réel ne fait taire l'estimation que dans le MOIS où il existe — la règle de la Statistik (LAUF 4 · R3, logic.js#echteKraftstoffMonate)
+  const mon = echteKraftstoffMonate((S && (S.alleKosten || S.abgeleiteteKosten)) || [], echter); const istEcht = (e) => { const b = clean(e && e.baustelle); return (echter.has(e && e.baustelle) || echter.has(b)) && (!mon || !mon.has(b) || mon.get(b).has(isoDay(e.date).slice(0, 7))); };   // mod-statistik 24 (11.11.2026) : le réel ne fait taire l'estimation que dans le MOIS où il existe — la règle de la Statistik (LAUF 4 · R3, logic.js#echteKraftstoffMonate)
   const fn = (e) => (istEcht(e) ? (echtBy[e.id] || 0) : (fuelBy[e.id] || 0));
   fn.ohneEinsatz = ohneEinsatz;
   return fn;

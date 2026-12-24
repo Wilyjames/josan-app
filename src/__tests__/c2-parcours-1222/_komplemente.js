@@ -850,6 +850,7 @@ export const CSS_BUERO_APP = Object.freeze([
 ]);
 /** Z2 (24.12.2026, c4/z2-zahlen-1224, sans clé) : Kosten & Erlöse et Rentabilität disent les mêmes nombres ; nos fragments exacts, prouvés par finanzen-gleiche-zahlen-1224. */
 export const Z2_ZAHLEN_APP = Object.freeze([
+  Object.freeze(["stK.alleKosten,stK.zuordnungen,stK.einstellungen,stK.fahrzeugPlan,", ""]),
   Object.freeze(["ohneEinsatzSumme, OHNE_EINSATZ } from \"../modules/statistik/finanzenKraftstoff.js\"; import { LOHN_JE_EINSATZ, LohnJeEinsatz, OhneLohnsatz, PauschalenNichtImGewinn } from \"../modules/statistik/components/FinanzHinweise.jsx", "OHNE_EINSATZ } from \"../modules/statistik/finanzenKraftstoff.js"]),
   Object.freeze(["Object.keys(m).forEach(k=>{m[k].fuel+=ohneEinsatzSumme(fuE,{mode:\"monat\",selM:k});});", ""]),
   Object.freeze(["+ohneEinsatzSumme(fuE,{mode:\"woche\",montag:w.monday?isoDay(revDate(w.monday)):\"\"})", ""]),

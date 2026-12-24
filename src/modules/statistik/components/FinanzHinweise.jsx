@@ -6,12 +6,12 @@ import { tt } from "../../../i18n.js"; import { euro } from "../../../lib/format
 
 /** « 2 Mitarbeiter ohne Lohnsatz » unter Gewinn und Marge. Niemand : nichts. */
 export function OhneLohnsatz({ zahl, anker }) {
-  return +zahl > 0 ? <div className="hint orange" data-anker={anker}>⚠ {+zahl} {tt("Mitarbeiter ohne Lohnsatz")}: {tt("Ihre Stunden zählen mit 0 €: Kosten zu niedrig, Gewinn und Marge zu hoch.")}</div> : null;
+  return +zahl > 0 ? <div className="hint orange" style={{ marginBottom: 12 }} data-anker={anker}>⚠ {+zahl} {tt("Mitarbeiter ohne Lohnsatz")}: {tt("Ihre Stunden zählen mit 0 €: Kosten zu niedrig, Gewinn und Marge zu hoch.")}</div> : null;
 }
 
 /** Was Kosten & Erlöse kennt und die Statistik nicht im Gewinn hat. */
 export function PauschalenNichtImGewinn({ betrag }) {
-  return +betrag > 0.005 ? <div className="hint" data-anker="finanzen.pauschalen-nicht-im-gewinn">{tt("Nicht in diesem Gewinn: Pauschalen und Ausgaben aus den Stammdaten dieser Seite (sie zählen in den Selbstkosten):")} {euro(betrag)}</div> : null;
+  return +betrag > 0.005 ? <div className="hint" style={{ marginBottom: 12 }} data-anker="finanzen.pauschalen-nicht-im-gewinn">{tt("Nicht in diesem Gewinn: Pauschalen und Ausgaben aus den Stammdaten dieser Seite (sie zählen in den Selbstkosten):")} {euro(betrag)}</div> : null;
 }
 
 export const LOHN_JE_EINSATZ = "Lohn je Einsatz. Was zu keinem Einsatz gehört (z. B. Mindestlohn-Aufstockung), steht nur im Überblick beim Lohn.";
