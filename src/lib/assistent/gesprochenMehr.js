@@ -3,13 +3,14 @@
 //  Un bloc par métier, lu avant les listes de gesprochen.js. Les outils (B, P, Z, ZEIT …) viennent de là : une seule écriture des mots du temps.
 //  Une question dont la donnée n'existe pas dans l'app va à koo-f7 : la réponse le dit, au lieu d'une réponse à côté.
 // ============================================================
+import { freiSaetze } from "./gesprochenFrei1224.js";
 const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
 const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const GELD = ["statistiker", "chefin", "master", "projektmanager", "verwaltung", "lohn", "teamleiter", "einsatzleiter", "qm", "lnb"], QM = ["qm", "chefin", "master"], PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
 const GANZ = ["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"];
-export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [
+export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
   // Über das Ganze (leser/ueberblick.js) : der Tag ist ein Tag, nie ein Name
   B(`(?:ist|sind|haben wir)(?: das| die)?(?: für)?${ZEIT}(?: schon| denn| wirklich| auch)*(?: alles| alle schichten| wir)(?: schon| denn| wirklich)* (?:bereit|fertig|vorbereitet|startklar|gut vorbereitet|geplant|komplett|ok|okay|in ordnung)(?: für)?${ZEIT}`, Z("plan-f28", "$1$2"), GANZ),
   B(`(?:ist|sind)(?: alles| wir)(?: schon)?(?: für)?${ZEIT}(?: schon)? (?:bereit|fertig|vorbereitet|startklar)(?: für)?${ZEIT}`, Z("plan-f28", "$1$2"), GANZ),

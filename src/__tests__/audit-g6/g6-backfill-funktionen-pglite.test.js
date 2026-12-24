@@ -83,6 +83,7 @@ function dienstClient({ rechtFehler = false } = {}) {
     from: (t) => new Anfrage(t),
     async rpc(name) {
       if (name === "hat_recht_fuer") return rechtFehler ? { data: null, error: { message: "canceling statement due to statement timeout" } } : { data: true, error: null };
+      if (name === "edge_drossel_zaehlen") return { data: true, error: null };   // der Zähler der Aufrufe (24.12.) schreibt keine Fachdaten
       spur.schreib.push(`rpc ${name}`);
       return { data: null, error: { message: "nicht gestellt" } };
     },

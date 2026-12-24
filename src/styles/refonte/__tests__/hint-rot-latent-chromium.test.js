@@ -492,7 +492,7 @@ function vbFn(z) { let n = null; for (const d of VB_DEF) if (d.von <= z) n = d.n
 // eux — AbwesenheitenView.jsx en entier ; UrlaubTab FONCTION PAR FONCTION dans VerwaltungBereich.jsx (ses balises : les
 // fonctions du même fichier, ou les fichiers importés, parcourus ensuite avec la paie). Résultat, figé : AUCUNE `.hint.rot`
 // réelle, aucun ZahlFeld. Les règles qui les écraseraient : kommunikation.js:87 (`.rf-komm div.hint:not(.orange)`, 0,3,1 —
-// AbwesenheitenView.jsx:525 porte aussi `rf-komm`) et personal.js:24 (`.rf-personal-root .sec-b>/.kf-liste>.hint:not(.orange)`,
+// AbwesenheitenView.jsx:528 porte aussi `rf-komm`) et personal.js:24 (`.rf-personal-root .sec-b>/.kf-liste>.hint:not(.orange)`,
 // 0,4,0 — VerwaltungBereich.jsx:3101 porte aussi `rf-personal-root`). Le jour où l'une apparaît : la mesurer, et la corriger
 // dans la feuille sœur (modèle hintFehlerVerwaltung.js / hintFehlerPaie.js).
 const ALLE_PAIE = (() => { const out = []; const gehen = (d) => { for (const e of fs.readdirSync(path.join(process.cwd(), d), { withFileTypes: true })) {
@@ -513,7 +513,7 @@ function vbFnErreichbar(name) {
 }
 const ABW = "src/modules/abwesenheit/components/AbwesenheitenView.jsx";
 const RACINES_PAIE = [
-  { name: ".rf-komm-abw (AbwesenheitenView)", regel: "kommunikation.js:87", jeton: "rf-komm-abw", montages: [`${ABW}:525`],
+  { name: ".rf-komm-abw (AbwesenheitenView)", regel: "kommunikation.js:87", jeton: "rf-komm-abw", montages: [`${ABW}:528`],
     befund: () => { const e = erreichbar([`file:${ABW}`], { paie: true }); return { n: e.dateien.size + e.appFns.size, rot: funde(e), zahl: zahlFeldStellen(e), ab: e.dateien.has(ABW) }; } },
   { name: ".rf-personal-urlaub (UrlaubTab)", regel: "personal.js:24", jeton: "rf-personal-urlaub", montages: [`${VB}:3101`],
     befund: () => { const v = vbFnErreichbar("UrlaubTab"); const e = erreichbar(v.dateien, { paie: true });
@@ -522,7 +522,7 @@ const RACINES_PAIE = [
 describe("④ PAIE (avenant 30.11) : les racines de paie latentes", () => {
   it("les montages des deux racines de paie (tout src, paie comprise) sont ceux du recensement", () => {
     for (const r of RACINES_PAIE) expect(montagesPaie(r.jeton), `${r.name} : un nouveau montage → l'ajouter ici`).toEqual(r.montages);
-    expect(zeile(ABW, 525)).toContain('<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">');
+    expect(zeile(ABW, 528)).toContain('<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">');
     expect(zeile(VB, 3101)).toContain('<div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab ');
     expect(vbFn(1741), "VerwaltungBereich.jsx:1741").toBe("UrlaubTab");
   }, 120000);

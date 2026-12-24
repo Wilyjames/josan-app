@@ -1,5 +1,6 @@
 // JOSAN · WIE EIN MITARBEITER FRAGT (S1, 24.12.2026 ; clé josan:zwilling_eins_1223). Vor den Listen von gesprochen.js gelesen, nur für ihn. PUR.
-export const maMehr = ({ B, Z, ZEIT, NACHWEIS = "(?:lns?|leistungsnachweise?)", AUTO = "(?:auto|wagen|fahrzeug|bus|transporter)" }) => [
+import { freiMa } from "./gesprochenFrei1224.js";
+export const maMehr = ({ B, Z, ZEIT, NACHWEIS = "(?:lns?|leistungsnachweise?)", AUTO = "(?:auto|wagen|fahrzeug|bus|transporter)" }) => [...freiMa({ B, Z, ZEIT }),
   B(`was (?:muss|soll|kann) ich${ZEIT}(?: noch| alles)* (?:machen|tun|erledigen)${ZEIT}`, Z("ma-f24")),
   B(`(?:muss|soll) ich${ZEIT}(?: noch)? (?:etwas|was|irgendwas|irgendetwas) (?:machen|tun|erledigen)`, Z("ma-f24")),
   B("(?:was|ist(?: noch)? (?:etwas|was)) (?:ist |bei mir |für mich |von mir )*(?:heute |noch |alles )*(?:offen|zu tun|fällig|unerledigt)(?: bei mir| für mich)?", Z("ma-f24")),

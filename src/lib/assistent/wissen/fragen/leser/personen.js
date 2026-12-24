@@ -28,6 +28,26 @@ const OFFEN = (n) => (n ? { grenze: `${nachweiseOffenText()}.` } : {});
 /** Les motifs que CE profil peut lire : la pièce médicale par son nom seulement avec le droit, sinon « Pflichtnachweis » (wissen/planbar1224.js). */
 const gruende = (x, l) => gruendeFuer(x.drole, x.q.verwaltung, l);
 
+/** Was sonst am Urlaubskonto gefragt wird : genommen, Anspruch, Rest aus dem Vorjahr, was verfällt, wer nichts mehr hat. `null` : die Frage nach dem Rest. */
+function urlaubsKonto(x, l, t, tage, ziel) {
+  const art = (/\b(ohne genommen|genommen|anspruch|vorjahr|verfall|aufgebraucht|zuviel)/.exec(t) || [])[1]; if (!art) return null;
+  const mit = l.filter((r) => !r.unbekannt), fehlt = l.length - mit.length, grenze = fehlt ? { grenze: `Bei ${zahlWort(fehlt, "Person", "Personen")} fehlt der Anspruch, sie sind nicht mitgezählt.` } : {}, leute = (k, wort) => k.map((r) => ({ text: `${r.name}: ${wort(r)}`, ziel }));
+  if (x.f.person && (art === "genommen" || art === "anspruch")) {
+    const r = l[0]; if (!r || r.unbekannt) return null;
+    return art === "genommen" ? satz(`${r.name} hat ${r.jahr} schon ${tage(r.genommen)} Urlaub genommen.`, [{ text: `Noch übrig: ${tage(r.wert)}`, ziel }], { ziel }) : satz(`${r.name} hat ${r.jahr} Anspruch auf ${tage(r.anspruch)} Urlaub.`, [...(r.uebertrag > 0 ? [{ text: `Dazu aus dem Vorjahr: ${tage(r.uebertrag)}`, ziel }] : []), { text: `Noch übrig: ${tage(r.wert)}`, ziel }], { ziel });
+  }
+  if (!mit.length) return null;
+  if (art === "vorjahr") { const k = mit.map((r) => ({ ...r, alt: Math.min(r.uebertrag, r.wert) })).filter((r) => r.alt > 0).sort((a, b) => b.alt - a.alt || a.name.localeCompare(b.name)); return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} noch Urlaub aus dem Vorjahr.` : "Niemand hat noch Urlaub aus dem Vorjahr.", leute(k, (r) => tage(r.alt)), { ziel, ...grenze }); }
+  if (art === "verfall") {   // la règle de la maison : le report d'une année vaut jusqu'au 31.03. de la suivante (uebertragVerfaelltAm)
+    const heute = x.heute, vor = heute.slice(5) < "04-01" && mit.some((r) => r.uebertrag > 0 && r.wert > 0), rest = (r) => (vor ? Math.min(r.uebertrag, r.wert) : r.wert), k = mit.filter((r) => rest(r) > 0).sort((a, b) => rest(b) - rest(a) || a.name.localeCompare(b.name)), jahr = +heute.slice(0, 4) + (vor ? 0 : 1);
+    return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} Urlaub, der nur bis zum 31.03.${jahr} gilt.` : "Bei niemandem ist Urlaub übrig, der verfallen kann.", leute(k, (r) => tage(rest(r))), { ziel, grenze: ["Ob er dann verfällt, zeigt die Verwaltung unter Urlaub.", grenze.grenze].filter(Boolean).join(" ") });
+  }
+  if (art === "aufgebraucht") { const k = mit.filter((r) => r.wert <= 0).sort((a, b) => a.name.localeCompare(b.name)); return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} keinen Resturlaub mehr.` : "Alle haben noch Resturlaub.", leute(k, (r) => (r.wert < 0 ? `${tage(-r.wert)} zu viel genommen` : "aufgebraucht")), { ziel, max: 30, ...grenze }); }
+  if (art === "zuviel") { const k = mit.filter((r) => r.wert < 0).sort((a, b) => a.wert - b.wert || a.name.localeCompare(b.name)); return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} mehr Urlaub genommen, als der Anspruch hergibt.` : "Niemand hat mehr Urlaub genommen, als der Anspruch hergibt.", leute(k, (r) => `${tage(-r.wert)} zu viel`), { ziel, max: 30, ...grenze }); }
+  if (art === "ohne genommen") { const k = mit.filter((r) => !(r.genommen > 0)).sort((a, b) => a.name.localeCompare(b.name)); return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} dieses Jahr noch keinen Urlaub genommen.` : "Alle haben dieses Jahr schon Urlaub genommen.", leute(k, (r) => `noch ${tage(r.wert)}`), { ziel, max: 30, ...grenze }); }
+  return null;
+}
+
 export const PERSONEN = {
   "pers-f1": {
     titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter)", braucht: ["verwaltung", "stammdaten"],
@@ -100,6 +120,7 @@ export const PERSONEN = {
       const l = [...M].map(([name, r]) => ({ name, ...r })).filter((r) => istPerson(x, r.name));
       const unbekannt = l.filter((r) => r.unbekannt), mit = l.filter((r) => !r.unbekannt && r.wert > 0).sort((a, b) => b.wert - a.wert || a.name.localeCompare(b.name));
       const tage = (n) => `${zahl(n, Number.isInteger(n) ? 0 : 1)} ${n === 1 ? "Tag" : "Tage"}`;
+      const t = txt(x.f.text), sonder = urlaubsKonto(x, l, t, tage, ziel); if (sonder) return sonder;
       if (x.f.person) { const r = l[0]; return !r ? satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel }) : r.unbekannt ? satz(`${r.name}: Der Urlaubsanspruch ist nicht eingetragen, deshalb gibt es keinen Rest.`, [], { ziel }) : satz(`${r.name} hat noch ${tage(r.wert)} Urlaub.`, [], { ziel }); }
       if (!mit.length) return unbekannt.length ? { gemessen: false, kopf: `Resturlaub: Bei ${zahlWort(unbekannt.length, "Person", "Personen")} ist kein Anspruch eingetragen, deshalb gibt es dort keinen Rest.`, zeilen: [], ziel, ...(l.length > unbekannt.length ? { grenze: `Von den anderen ${l.length - unbekannt.length} hat niemand mehr Resturlaub.` } : {}) } : satz("Niemand hat noch Resturlaub.", [], { ziel });
       return satz(`${zahlWort(mit.length, "Person hat", "Personen haben")} noch Resturlaub, zusammen ${tage(mit.reduce((s, r) => s + r.wert, 0))}.`, mit.map((r) => ({ text: `${r.name}: ${tage(r.wert)}`, ziel })),
@@ -109,6 +130,10 @@ export const PERSONEN = {
   "pers-f6": {
     titel: "Offene Anträge", quelle: "Anträge (Abwesenheit, Schicht-Tausch und andere)", braucht: ["antraege", "sonstige"], gern: ["plan"],
     leser(x) {
+      if (/\babgelehnt\b/.test(txt(x.f.text))) {   // le jour et la personne ; le motif reste dans la demande
+        const l = x.q.antraege.filter((a) => lebt(a) && a.typ === "urlaub" && a.status === "abgelehnt" && (!x.f.zeit.genannt || inZeit(a.von, zeitraum(x.f))) && istPerson(x, a.name, a.maId || a.mitarbeiterId)).sort((a, b) => txt(b.von).localeCompare(txt(a.von))), wer = x.f.person ? `Von ${x.f.person} ` : "";
+        return satz(l.length ? `${wer}${wer ? (l.length === 1 ? "ist" : "sind") : ""} ${zahlWort(l.length, "Urlaubsantrag", "Urlaubsanträge")}${wer ? "" : l.length === 1 ? " ist" : " sind"} abgelehnt.`.trim().replace(/\s+/g, " ") : `${wer}${wer ? "ist kein" : "Kein"} Urlaubsantrag${wer ? "" : " ist"} abgelehnt.`, l.map((a) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: { view: "antr" } })), { ziel: { view: "antr" }, grenze: "Den Grund nenne ich hier nicht, er steht im Antrag." });
+      }
       const nurUrlaub = /nur Urlaub/i.test(x.f.text), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
       // Une avance est de la paie : comptée à part, sans nom (la règle du Planspiel : direkt/profile/zaehlen.js, « Lohn » à part).
       const vorn = alle.filter((a) => a.typ !== "vorschuss"), lohn = alle.length - vorn.length;

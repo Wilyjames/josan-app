@@ -6,7 +6,7 @@
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { freiSaetze, freiMa } from "./gesprochenFrei1224.js";
+import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { personalFragen } from "./gesprochenPersonal.js";
 
 const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 const WORTE = Object.freeze({
@@ -228,7 +228,7 @@ const TELEFON = [
   B(`wer (?:kommt|fährt)${WANN_MEHR} mit welchem (?:auto|wagen|bus|fahrzeug)${WANN_MEHR} (?:nach|zu|auf|in) (.+?)${WANN_MEHR}`, Z("fg-f1", "〔$3〕$1$2$4")),
 ];
 /** Les mêmes tournures dites par un Mitarbeiter : toujours sur lui. */
-const ALLTAG_MA = [...freiMa({ B, Z, ZEIT: WANN_MEHR }), ...maMehr({ B, Z, ZEIT: WANN_MEHR }),
+const ALLTAG_MA = [...maMehr({ B, Z, ZEIT: WANN_MEHR }),
   B(`(?:habe|arbeite|muss|mache|bin) ich${WANN_MEHR}(?: noch| eine| mal| wieder)* ?(?:nachtschichten|nachtschicht|nachts|in der nacht|nachtdienst)(?: arbeiten| gehabt)?${WANN_MEHR}`, Z("ma-f1", "$1$2")),
   B(`(?:wie viele|welche) (?:nächte|nachtschichten|schichten) (?:habe|mache|arbeite|muss) ich${WANN_MEHR}(?: noch)?${WANN_MEHR}(?: arbeiten)?`, Z("ma-f1", "$1$2")),
   B(`(?:bin|mache|arbeite) ich${WANN_MEHR}(?: der| als| ein)? (?:sakra|sipo|sicherungsposten|sicherungsaufsicht|sas|büp|helfer)${WANN_MEHR}`, Z("ma-f1", "$1$2")),
@@ -252,7 +252,7 @@ const ALLTAG_MA = [...freiMa({ B, Z, ZEIT: WANN_MEHR }), ...maMehr({ B, Z, ZEIT:
   B(`(?:welche adresse hat|wie (?:ist|lautet) die adresse von|wo (?:ist|liegt)) (?:meine|meiner) (?:nächste |nächsten |neue )?baustelle${ZEITEN}`, Z("ma-f20", "$1")),
   B(`(?:wer ist${ZEITEN} (?:mein|der) (?:ansprechpartner|bauleiter)(?: auf (?:der|meiner) baustelle)?|wen rufe ich auf (?:der|meiner) baustelle an)${ZEITEN}`, Z("ma-f20", "$1$2 ansprechpartner")),
 ];
-const MEHR = [...ressourcenFragen({ B, P, Z, ZEIT: WANN_MEHR }), ...geldFragen({ B, Z, ZEIT: WANN_MEHR }), ...freiSaetze({ B, P, Z, ZEIT: WANN_MEHR, LEUTE, HAUS, FU: FUNKTION.replace("(", "(?:") }), ...mehrFragen({ B, P, Z, ZEIT: WANN_MEHR, LEUTE, HAUS, FUNKTION })];
+const MEHR = [...personalFragen({ B, P, Z, ZEIT: WANN_MEHR, LEUTE }), ...ressourcenFragen({ B, P, Z, ZEIT: WANN_MEHR }), ...geldFragen({ B, Z, ZEIT: WANN_MEHR }), ...mehrFragen({ B, P, Z, ZEIT: WANN_MEHR, LEUTE, HAUS, FUNKTION })];
 const FREMDE = fremdeFragen({ B, Z });
 const GELD = null;   // chez tout le bureau : sans le droit, la réponse est le refus, jamais un texte à côté ; le droit se vérifie dans la question (darfLohnGeld)
 const BUERO = [

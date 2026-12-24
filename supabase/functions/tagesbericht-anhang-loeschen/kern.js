@@ -31,7 +31,7 @@
 export const BUCKET = "tagesbericht-anhang";
 export const STANDARD_MENGE = 25;
 export const MAX_MENGE = 100;
-export const FUNKTION_VERSION = "tagesbericht-anhang-loeschen 2026-11-28.2";
+export const FUNKTION_VERSION = "tagesbericht-anhang-loeschen 2026-12-24.1";
 /** Après tant d'échecs, une ligne est mise de côté (la règle vit en SQL : tagesbericht_anhang_loeschauftrag_fehlschlag, 410000). */
 export const VERSUCHE_MAX = 10;
 /** La forme exacte de tagesbericht_anhaenge.pfad (check de 20261127120000 ②). */

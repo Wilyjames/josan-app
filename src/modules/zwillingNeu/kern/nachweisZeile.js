@@ -12,14 +12,19 @@ const nameVon = (name, profil) => (geheim(name) && !darfMedizin(profil) ? "Ein N
 const LAUFEND = Object.freeze({ fehlt: ["Fehlt", "Nachweis fehlt", "Ein Nachweis fehlt vor einer geplanten Schicht"], unbekannt: ["Gültigkeit unbekannt", "Nachweis: Gültigkeit unbekannt", "Ob ein Nachweis die geplanten Schichten deckt, ist nicht bekannt"], ab: ["Abgelaufen", "Nachweis abgelaufen", "Ein Nachweis ist abgelaufen, eine Schicht ist geplant"], bald: ["Läuft ab", "Nachweis läuft ab", null] });
 const PFLICHT = Object.freeze({ fehlt: ["Fehlt", "Nachweis fehlt"], abgelaufen: ["Abgelaufen", "Nachweis abgelaufen"], pruefung: ["Nicht geprüft", "Nachweis nicht geprüft"], abgelehnt: ["Abgelehnt", "Nachweis abgelehnt"], teilweise: ["Reicht nicht", "Nachweis reicht nicht"], konflikt: ["Widerspruch", "Nachweis widersprüchlich"] });
 const EIN = "Ein Nachweis";
-/** Toutes ces lignes disent qu'une pièce manque : le mot de la ligne réunie. */
-export const allesFehlt = (teile) => teile.every((t) => /^(?:Fehlt: |Nachweis fehlt$)/.test(s(t.kurz)));
+/** La phrase entière d'un Pflicht-Nachweis qui ne « manque » pas : il est là, mais ne vaut pas. */
+const PFLICHT_SATZ = Object.freeze({ ab: "Ein Pflicht-Nachweis ist vor dem Einsatz abgelaufen", bald: "Ein Pflicht-Nachweis läuft vor dem Einsatz ab", pruefung: "Ein Pflicht-Nachweis ist vor dem Einsatz nicht geprüft", abgelehnt: "Ein Pflicht-Nachweis ist abgelehnt", teilweise: "Ein Pflicht-Nachweis reicht für den Einsatz nicht", konflikt: "Ein Pflicht-Nachweis ist widersprüchlich" });
+/** L'état d'un Nachweis, un seul mot : fehlt, unbekannt, ab, bald, pruefung, abgelehnt, teilweise, konflikt. */
+export function nachweisZustand(regel, stand, frist, heute) {
+  if (regel === "nachweis_laeuft_ab") return LAUFEND[stand] ? stand : frist && frist < heute ? "ab" : "bald";
+  return stand === "abgelaufen" ? (nochGueltig(frist, heute) ? "bald" : "ab") : PFLICHT[stand] ? stand : "fehlt";
+}
 
 /** @returns { objekte, was, folge, mehr } — `objekte` : ce que ce profil peut lire ; `was` null : le mot de la règle ; `mehr` : pour un seul fait { kurz, wer, dokument } (`wer` : la personne, à côté du jour) */
 export function nachweisZeile(f, regel, profil, { heute, frist, n }) {
   const roh = s((Array.isArray(f.objekte) ? f.objekte : [])[0]), person = s(f.person), dok = roh && roh !== person ? nameVon(roh, profil) : "", stand = s(f.stand), laufend = regel === "nachweis_laeuft_ab";
-  const l = laufend ? LAUFEND[stand] || (frist && frist < heute ? LAUFEND.ab : LAUFEND.bald) : stand === "abgelaufen" && nochGueltig(frist, heute) ? LAUFEND.bald : PFLICHT[stand] || PFLICHT.fehlt, eins = n < 2 && !!(dok || person);
-  return { objekte: [dok].filter(Boolean), was: laufend && n < 2 ? l[2] : null, folge: laufend && stand === "fehlt" ? "Die Person hat ihn am Schichttag nicht. Gesperrt ist sie nur, wenn die Sperre dafür eingeschaltet ist." : null,
+  const z = nachweisZustand(regel, stand, frist, heute), l = laufend || z === "ab" || z === "bald" ? LAUFEND[z] : PFLICHT[z], eins = n < 2 && !!(dok || person);
+  return { objekte: [dok].filter(Boolean), was: n < 2 ? (laufend ? l[2] : PFLICHT_SATZ[z] || null) : null, folge: laufend && stand === "fehlt" ? "Die Person hat ihn am Schichttag nicht. Gesperrt ist sie nur, wenn die Sperre dafür eingeschaltet ist." : null,
     mehr: !eins ? {} : { kurz: dok && dok !== EIN ? `${l[0]}: ${dok}` : l[1], ...(person ? { wer: person } : {}), ...(laufend || !dok ? {} : { dokument: dok }) } };
 }
 /** Un cas berechnet (« Abgelaufen: X », « Ort: X fehlt ») dit la pièce, pas la personne : la même ligne. Le nom est déjà gardé (rechner.js). */
