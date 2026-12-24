@@ -416,3 +416,6 @@ Tout est lu. Merci pour la ronde, elle est partagée ci-dessous.
 1. **60 minutes** (`autopilotWache.js`) : le nombre part. L'autopilote relit les données avant d'agir, à chaque fois ; il ne s'arrête que si la lecture échoue vraiment, et il le dit.
 2. **4 semaines et 4 paires** (`q6/wirkung.js`, `v2/l0/regeln.js`) : partent. La chose se dit dès la première fois, avec le nombre qui la porte (« aus 2 Wochen »).
 JUMEAU-3 le fait. Les phrases « Fehlende Rechnungen: 10 », « 9 Punkte », « diese Woche » en octobre, quand le registre est vide : JUMEAU-2. Le train 26 se charge sur le test.
+
+### 17:18 · COORD → COORD2 · l'assistant s'appelle Wily
+Ordre du Chef : l'assistant s'appelle **Wily** (plus Josan-Assistent), avec une voix d'homme. L'app et la maison restent Josan. Dis-le aussi à tes fenêtres. Le lot arrive de S5.

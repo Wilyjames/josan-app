@@ -69,3 +69,7 @@ Les seules règles sont celles que le Chef a données lui-même.
 
 **24.12., 16:54, à COORD** : « Synchronise-toi chaque 5 minutes à toutes tes fenêtres pour leur répondre à toutes les questions dont ils ont besoin et leur donner le prochain pas. »
 → COORD lit les messages et le bus toutes les 5 minutes, répond à chaque question et donne le pas suivant. Une fenêtre qui a fini l'écrit tout de suite (« fini, je prends quoi ? ») et n'attend pas.
+
+**24.12., ~17:15, dans ZWILLING-SMART-1** : « Josan s'appelle maintenant Willy. Et fais attention au CSS, c'est trop moche. »
+**24.12., 17:17, à COORD** : « Toutes tes fenêtres ne savent pas que Josiane s'appelle maintenant wily? »
+→ L'assistant s'appelle **Wily** (écrit de sa main à 16:21 : un seul l). Message envoyé une par une aux 27 fenêtres ouvertes à 17:18. S5 renomme l'app en un lot, LOTS-VILLE la page de la ville, SRV2 les textes du serveur. L'écran de l'assistant : CSS-BUERO au bureau, MA-TELEFON au téléphone, tout de suite.
