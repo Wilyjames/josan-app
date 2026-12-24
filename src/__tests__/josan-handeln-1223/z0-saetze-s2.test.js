@@ -60,3 +60,29 @@ describe("ce qui était refusé après le Ja se dit avant", () => {
     const b = bueroBefehl("Fordere Cleos Ausweis an.", { welt: W, kontext, jetzt: JETZT }); expect(b && b.buero.id).toBe("dokument"); const k = await bueroLesen(b, { welt: W, kontext, jetzt: JETZT }); expect(k.entwurf.zeilen.slice(0, 2)).toEqual([["An", "Cleo Abendroth"], ["Dokument", "Personalausweis"]]); schalterLeserSetzen(null);
   });
 });
+
+describe("les dernières phrases de Z0 (24.12., soir)", () => {
+  it("« Lehn das ab, weil … » : Wily demande quoi, avec le motif dit ; « Erinnere die 4 an die Bestätigung » devient l'ordre connu", async () => {
+    const { kurzSatz } = await import("../../modules/assistent/voll1224/schickDas.js");
+    expect(kurzSatz("Lehn das ab, weil die Zeit nicht stimmt.").frage).toBe("Was soll ich ablehnen? Sag zum Beispiel: Lehn die Aufgabe „Zeiten prüfen“ ab, weil die Zeit nicht stimmt");
+    expect(kurzSatz("Erinnere die 4 an die Bestätigung").satz).toBe("Erinnere alle, die noch nicht bestätigt haben, an die Bestätigung");
+    for (const s of ["Lehn die Aufgabe „Vertrag prüfen“ ab: dafür fehlt die Zeit", "Erinnere Linus Tannreich an die Bestätigung"]) expect(kurzSatz(s)).toBeNull();
+  });
+  it("« Setz das Recht „Plan schreiben“ für den Teamleiter » : le domaine est « Plan »", async () => {
+    const { rechtTeile } = await import("../../modules/assistent/voll1224/geldRechte.js");
+    expect(rechtTeile("Setz das Recht „Plan schreiben“ für den Teamleiter.")).toEqual({ rolle: "den Teamleiter", bereich: "Plan", an: true });
+    expect(rechtTeile("Gib der Rolle Fuhrpark das Schreibrecht für Material")).toEqual({ rolle: "der Rolle Fuhrpark", bereich: "Material", an: true });
+  });
+  it("« Schließ Musterstadt ab » : le nom court d'une Baustelle trouve son projet ; deux projets du même mot : aucun n'est deviné", async () => {
+    const { projektFinden } = await import("../../modules/assistent/voll1224/projektHilfe.js");
+    const p1 = { id: "p1", titel: "Projekt Übung Eins", baustellen: ["Musterstadt Gbf"] }, p2 = { id: "p2", titel: "Projekt Übung Zwei", baustellen: ["Beispielhausen Bf"] };
+    expect(projektFinden("Schließ Musterstadt ab.", [p1, p2]).projekt).toBe(p1);
+    expect(projektFinden("Schließ Musterstadt ab.", [p1, { id: "p3", baustellen: ["Musterstadt Nord"] }]).mehrere.length).toBe(2);
+    expect(projektFinden("Schließ das Projekt ab.", [p1, p2]).projekt).toBeUndefined();
+  });
+  it("« Nimm Enno Sandmark auf » est l'accueil d'une personne ; « Nimm … aus dem Plan » ne l'est pas", async () => {
+    const { PERSONEN_GESTEN } = await import("../../modules/assistent/voll1224/geldPersonen.js"); const re = PERSONEN_GESTEN[0].re;
+    for (const s of ["Nimm Enno Sandmark auf", "Nimm Frau Ada Winter auf.", "Nimm Enno Sandmark neu auf"]) expect(re.test(s), s).toBe(true);
+    for (const s of ["Nimm Enno Sandmark aus dem Plan", "Nimm das Material auf die Baustelle mit", "Nimm Enno Sandmark in die Gruppe Nord auf Wunsch"]) expect(re.test(s), s).toBe(false);
+  });
+});
