@@ -168,3 +168,16 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 - **Garde ma-optionen :** encore rouge, plus à cause de MaHeute.jsx. Restent sept commits d'App.jsx d'autres fenêtres : 6631d3e9db0, 0a2bcbf77ad, baafecc3901, 37f4f65f55b, 7016a476a5f, 4e27cdbde20, 636ce56336f.
 - **Rouges aussi sur la base, sans moi :** dossier-audit-3-hote (deux essais, Datencenter), ressourcen-css ④ (ZentraleBand).
 - **Relu :** c4/h98-ma-gelesen-1223 @ 1df828d520f, BON (joué à 320 et 1440).
+
+## Le bureau : « refusé » n'est pas « vide » (24.12., 06:40)
+
+| Branche | Sha | Base | Contenu |
+|---|---|---|---|
+| `c4/h98-personal-gelesen-1224` | 11b05d9074eef8b09254d75edea10d20f9dac072 | 87c0118d07a | Personal, Stammdaten, Abwesenheiten : déjà réuni dans h98-naechste-1224 @ 4a2312b81c2 |
+| `c4/h98-verlauf-frisch-1224` | dceaa54854d4bf5ddae98b4a84b89cf9a16f3c7c | 87c0118d07a | Verlauf : panne dite, deux appareils montrent la même chose |
+| `c4/h98-ma-stand-1224` | 23580ae1ba24cbfc1dc2d19fb43d8b15a1822990 | 87c0118d07a | vieille copie : « Alles erledigt · Stand von heute 05:40 » |
+
+- Sans clé, sans migration, droits et paie inchangés.
+- Quand un compte n'a pas le droit de lire, le serveur répond « rien » sans erreur. L'écran pose alors une question qui existe déjà (`app_state_lesbar`), seulement si sa source arrive vide. Outil commun : `src/lib/leseAbgelehnt.js`.
+- Rouges aussi sur la base, sans moi : dossier-audit-3-1219, s2b-copie-appareil, titel-normal-ma-1222.
+- Pas essayé : vraie base, vrai téléphone, un compte dont le droit est vraiment retiré côté serveur (refus simulé dans le navigateur).
