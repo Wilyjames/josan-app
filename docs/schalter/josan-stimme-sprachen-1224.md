@@ -21,7 +21,7 @@ Mesuré le 24.12. DANS L'APP, largeur 390, voix de synthèse. « Bien compris »
 | français | 56 | 31 sur 36 | 1,1 s |
 | anglais | 58 | 24 sur 25 | 0,8 s |
 | turc | 57 | 34 sur 38 | 0,8 s |
-| polonais | 59 | PL2 | 0,8 s |
+| polonais | 59 | 35 sur 35 | 0,8 s |
 | roumain | 55 | 28 sur 37 | 0,6 s |
 
 Après cette mesure : « EPI » et « off » en français, et une quarantaine de phrases roumaines de plus. Hors de l'app, 20 autres phrases roumaines neuves : 14 comprises avant ce dernier ajout. Il faut compter deux phrases roumaines sur trois à la première fois. Rien ne part sans le « Ja ».

@@ -37,7 +37,7 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 import { dikatVerfuegbar, dikatErlaubt, diktieren } from "./stimme.js";
 import * as GERAET from "../../lib/stimme/geraet.js";
 import * as ZWEIT from "../../lib/stimme/zweit.js";
-import { hausListe, mitKomma, sichereStuecke, sprachListe, zusammen } from "../../lib/stimme/hausSprache.js";
+import { befehl, hausListe, mitKomma, sichereStuecke, sprachListe, zusammen } from "../../lib/stimme/hausSprache.js";
 import { rumaenischListe } from "../../lib/stimme/rumaenisch.js";
 import { zahlenSchreiben } from "../../lib/stimme/zahlenSprachen.js";
 import { ideen, maStimme } from "../../lib/assistent/maStimme1224.js";
@@ -205,7 +205,7 @@ export async function hausHoeren({ geraet, liste, ton, woerter, sprache = "de" }
   try { for (let i = 0; i < ton.length; i += 16000) h.ton(ton.subarray(i, i + 16000), ZWEIT_TAKT); await h.fertig(); } finally { h.zu(); }
   if (!zwei.length) return erst && maStimme(erst) ? fertig(erst) : null; const { worte, vertraut } = zusammen(woerter, zwei, liste), roh = worte.join(" ");
   if (erst) { const neu = textDerSprache(liste.zurueck(roh), sprache), n = sicherVerstanden(neu, sprache), e = sicherVerstanden(erst, sprache); return n > e ? fertig(neu) : e ? fertig(erst) : null; }   // das zweite Hören gilt nur, wenn Wily es besser versteht
-  return roh ? { text: mitKomma(textAufbereiten(liste.zurueck(roh))), vertraut, gleich: liste.gleich(roh) } : null;
+  return roh ? { text: mitKomma(textAufbereiten(befehl(liste.zurueck(roh)))), vertraut, gleich: liste.gleich(roh) } : null;
 }
 
 const mikroGrund = (e) => {
