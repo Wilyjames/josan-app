@@ -34,4 +34,10 @@ zug9-stand-1319 (0b265e07fc4) contre a638160e5ba, 11 écrans du Fuhrpark, Gesch�
 - Changé exprès : l'année entière dans les dates ; « 3 Fahrer » au lieu de 5 (une personne sur deux semaines compte une fois) ; à 360 les longues listes défilent dans leur boîte.
 - Une contradiction réparée : titre « 3 Fahrtage », ligne « 4 Tage » (lot 446d7fb2928).
 - Piège corrigé : l'ancien `z3-outils/k-pz.tsv` écrivait « an » pour 384 clés qui valent « ein » ; « Verbunden » semblait perdu, il ne l'était pas. Le fichier est remplacé par la vraie liste. Qui a mesuré avec l'ancien doit refaire.
-- Pas fait : le profil Fuhrpark, la vraie production.
+- Pas fait : la vraie production. Le profil Fuhrpark est fait plus bas.
+
+## Profil Fuhrpark, 24.12. 15:09
+zug19-stand-1500 (3431a018160) contre a638160e5ba, 11 écrans, 1440 et 360.
+- Aucun titre, bouton, champ ni ligne perdu. Les différences sont de texte : année en quatre chiffres, bouton de Josan qui porte son chiffre (8), phrases plus justes, compte par personne.
+- Plus bas : rien. À 360 la page est bien plus courte (Zuordnung 22 429 → 5 902 px).
+- 446d7fb vu à l'écran : « (3 Fahrtage) » en titre et « an 3 von 4 Fahrtagen » en ligne, 1440 et 360.
