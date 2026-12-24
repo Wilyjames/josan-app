@@ -14,7 +14,7 @@ import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFre
 import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx"; import { MeineKraftstoffWochen } from "../kraftstoff/components/KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
-import Blatt from "./Blatt.jsx"; import { leerSatz, QUELLE } from "../../lib/planUngelesen.js"; import { tankPremiumAn, tankPremiumAttr, tankHilfe, TankLeerZeile, TANK_GUTHABEN_SATZ } from "./tankPremium1214.jsx";   // HOTFIX 14.12 hotfix:tank_ma_premium_1214 (AUS : rien)
+import Blatt from "./Blatt.jsx"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../lib/planUngelesen.js"; import { tankPremiumAn, tankPremiumAttr, tankHilfe, TankLeerZeile, TANK_GUTHABEN_SATZ } from "./tankPremium1214.jsx";   // HOTFIX 14.12 hotfix:tank_ma_premium_1214 (AUS : rien)
 import TankBlattKonto from "./TankBlattKonto.jsx";
 import TankBlattDetail from "./TankBlattDetail.jsx";
 import TankBlattBeleg from "./TankBlattBeleg.jsx";
@@ -46,10 +46,11 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   const laedt = kf.laedt;
   const anfragen = useKaNummern(kf.anfragen || []);
   const fehlt = !!kf.gefallen && !anfragen.length && !(kf.bewegungen || []).length;   // MA-3 23.12
+  const offen = laedt || !!kf.gefallen || kf.gelesen === false;   // MA-3 24.12 (S8, S9) : tant que ce n'est pas lu, aucun « 0 », aucun « kein offener Betrag »
   const u = tankUebersicht({ anfragen, saldo: kf.saldo, jetzt: new Date() });
   const n = u.fehlt.length; const P = tankPremiumAn();   // HOTFIX 14.12 : AUS = l'écran d'hier
   const mw = useMeineWoche({ me, name, sd });
-  const kacheln = meineWocheKacheln(mw.z);
+  const kacheln = meineWocheKacheln(mw.z, { ungewiss: offen || nichtAllesGeladen(QUELLE.kraftstoff) });
   const pruef = anfragen.find((x) => x.status === "eingereicht" && !x.offlineWartend);   // MA-TELEFON 23.12 : une demande encore sur le téléphone n'est pas « in Prüfung »
   const wocheLead = mw.weeksQ.isError || mw.fehler ? "Dieser Bereich konnte nicht geladen werden."
     : !mw.weeksQ.data ? leerSatz("Keine Woche im Plan.", QUELLE.kraftstoff)
@@ -94,7 +95,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <div className="mx-hst c3">
             <button data-a="tkJump" data-v="pruef" onClick={() => setAnsicht("liste")}>
               <b>
-                {laedt ? "…" : fehlt ? STRICH : u.inPruefung}
+                {laedt ? "…" : fehlt || (offen && !u.inPruefung) ? STRICH : u.inPruefung}
               </b>
               <small>
                 {"in Prüfung"}
@@ -105,7 +106,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </button>
             <button className={n ? "warn" : ""} data-a="tf" data-v="tank" onClick={() => (n ? beleg(u.fehlt[0].anfrage.id) : setAnsicht("liste"))}>
               <b>
-                {laedt ? "…" : fehlt ? STRICH : n}
+                {laedt ? "…" : fehlt || (offen && !n) ? STRICH : n}
               </b>
               <small>
                 {fehlt || laedt ? "Belege offen" : belegOffenWort(u.fehlt)}
@@ -116,7 +117,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </button>
             <button data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
               <b className={u.saldo < 0 ? "neg" : ""}>
-                {laedt ? "…" : fehlt ? STRICH : minus(euro(u.saldo))}
+                {laedt ? "…" : fehlt || (offen && !u.saldo) ? STRICH : minus(euro(u.saldo))}
               </b>
               <small>
                 {"Mein Konto"}
@@ -212,7 +213,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {"Meine Anfragen"}
             </h3>
             <small className={P ? "tkp-badge" : undefined}>
-              {fehlt ? STRICH : anfragen.length}
+              {laedt ? "…" : fehlt || (offen && !anfragen.length) ? STRICH : anfragen.length}
             </small>
           </div>
           {fehlt && <NichtGeladen was="tank" quelle={FUELREQ_KEY} />}
@@ -294,13 +295,13 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
           <button className="mx-tkk" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
             <b className={u.saldo < 0 ? "mx-r" : ""}>
-              {minus(euro(u.saldo))}
+              {laedt ? "…" : offen && !u.saldo ? STRICH : minus(euro(u.saldo))}
             </b>
             <span>
-              {u.saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : P && u.saldo > 0 ? TANK_GUTHABEN_SATZ : "Kein offener Betrag."}
+              {laedt ? "Wird geladen …" : offen && !u.saldo ? "Dein Konto konnte gerade nicht geladen werden." : u.saldo < 0 ? "Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet." : P && u.saldo > 0 ? TANK_GUTHABEN_SATZ : "Kein offener Betrag."}
             </span>
           </button>
-          {P && !(kf.bewegungen || []).length ? <span className="mx-tkv tkp-still" aria-disabled="true">{"Verlauf: noch keine Buchung"}</span> : <button className="mx-tkv" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
+          {offen && !(kf.bewegungen || []).length ? null : P && !(kf.bewegungen || []).length ? <span className="mx-tkv tkp-still" aria-disabled="true">{"Verlauf: noch keine Buchung"}</span> : <button className="mx-tkv" data-a="tkKonto" onClick={() => setBlatt({ art: "konto" })}>
             {"Verlauf ansehen (" + (kf.bewegungen || []).length + ")"}
           </button>}
         </section>
@@ -360,7 +361,8 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
       {blatt && (
         <Blatt onClose={() => setBlatt(null)}>
           {blatt.art === "konto" && fehlt && <NichtGeladen was="tank" quelle={FUELREQ_KEY} className="mx-nichtgeladen mx-ng-blatt" />}
-          {blatt.art === "konto" && !fehlt && <TankBlattKonto saldo={u.saldo} bewegungen={kf.bewegungen || []} lohnabzuege={kf.lohnabzuege || []} saldoSatz={P && u.saldo > 0 ? TANK_GUTHABEN_SATZ : null}
+          {blatt.art === "konto" && !fehlt && offen && !u.saldo && !(kf.bewegungen || []).length && <p className="mx-lead" role="status">{laedt ? "Wird geladen …" : "Dein Konto konnte gerade nicht geladen werden."}</p>}
+          {blatt.art === "konto" && !fehlt && !(offen && !u.saldo && !(kf.bewegungen || []).length) && <TankBlattKonto saldo={u.saldo} bewegungen={kf.bewegungen || []} lohnabzuege={kf.lohnabzuege || []} saldoSatz={P && u.saldo > 0 ? TANK_GUTHABEN_SATZ : null}
             onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }} />}
           {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)} fahrzeug={((fz && fz.fahrzeuge) || []).find((f) => f.id === (anfragen.find((x) => x.id === blatt.id) || {}).fahrzeugId) || null}
             onClose={() => setBlatt(null)} onTeam={() => fadenOeffnen(blatt.id)}
