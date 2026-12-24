@@ -97,3 +97,5 @@ Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.
 - Pas essayé : vrai téléphone, Safari, voix, vraie base.
 - 66878659662 (17:56) : c4/ma-rueckkehr-rouges-1224. Coupure de 3 secondes, 17 réponses sur 17, la Lohnabrechnung comprise. Coupure de 15 secondes : la réponse revient seule à la 22e seconde. Cinq fichiers d'essais rouges réparés.
 - WebKit : le moteur n'est pas dans ce conteneur (seulement Chromium), et l'environnement interdit d'installer un autre navigateur. Safari reste à essayer ailleurs.
+- bfb2cbf17a5 (18:40) : c4/ma-wily-fragt-buero-1224, sur zug30. Après une réponse « nichts eingetragen », Wily dit qui remplit et propose de demander au bureau ; au banc, « Ja » et le bouton créent bien la demande. L'ordre du soir est enregistré, dit « läuft schon » la deuxième fois et s'arrête sur demande. La Zusage du vendredi, enlevée de la base inventée, y est de nouveau après « Ja ».
+- Pas essayé ensemble : la vraie sonnerie de 19 h (la migration est essayée seule sur PGlite, 9 essais verts). Le message n'est pas envoyé à l'heure exacte si le tick du serveur a du retard.
