@@ -11,6 +11,8 @@ import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { bestaetigungRepository, rueckRepository } from "../repository.js";
 import { sKey, schnappschuss } from "../logic.js";
+import { arbeitsliste } from "../../durchfuehrung/logic.js";
+import { krankTagFolge, krankTagFrage } from "../../durchfuehrung/components/KrankAmTag.jsx";
 const { MEM, setDemo, sGet } = speicher;
 const NAME = "Person Eins (erfunden)", ID = "ma-eins", TAG = "02.11-08.11.26", JETZT = new Date("2026-11-20T09:00:00.000Z"), TAGE = [0, 1, 2];
 const week = (() => { const b = emptyBlock(); b.titles[0] = "Bst Fiktiv"; const p = { perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
@@ -34,5 +36,10 @@ describe("ouvrir le Wochenplan après la réponse", () => {
   it("les réponses ne se lisent pas : rien n'est touché", async () => { await dreiAntworten(); kaputt.key = "state:durchfuehrung"; expect((await abgleich()).faelle).toEqual([]); expect(await stand()).toEqual(["bestaetigt", "bestaetigt", "bestaetigt"]); });
   it("la réponse est retirée (« nicht durchgeführt ») : la Schicht n'est plus protégée, elle ne compte plus dans la paie", async () => { await antworte(0, { tagAntwort: "gearbeitet" }); await antworte(0, { status: "nicht_durchgefuehrt", grundId: "krank" });
     expect(meine().find((e) => e.tag === 0).wirk.lohn).toBe(false); });
+  it("le Wochenplan d'abord, la réponse ensuite : la ligne dit que la Schicht est payée dès qu'elle est confirmée", async () => {
+    const folge = async () => { const state = await sGet("state:durchfuehrung", {}), l = arbeitsliste(week, state, JETZT, meine()), z = l.find((x) => x.schichtKey === key(0)); return krankTagFolge(krankTagFrage(z, { state, week, antrag: { typ: "krank" }, ist: {}, liste: l })); };
+    await abgleich(); await bestaetigungRepository.list(TAG); await antworte(0, { tagAntwort: "gearbeitet" }); expect(await folge()).toContain("Wird bezahlt, sobald die Einsatzleitung die Schicht bestätigt");
+    const e = meine().find((x) => sKey(x) === key(0)); await bestaetigungRepository.antwort({ tag: TAG, name: NAME, maId: ID, schichtKey: key(0), status: "bestaetigt", grund: null, snap: schnappschuss(e, week.monday), quelle: "app" });
+    await bestaetigungRepository.list(TAG); expect(await folge()).toContain("Bezahlt wird die Schicht"); });
   it("clé éteinte : comme hier, les trois basculent", async () => { await dreiAntworten(); lohnEntscheidSetzen(KRANK_TAG_SCHALTER, false); await abgleich(); expect(await stand()).toEqual(["pendeln", "pendeln", "pendeln"]); });
 });

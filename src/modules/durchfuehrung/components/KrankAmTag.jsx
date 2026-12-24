@@ -29,7 +29,7 @@ export function krankTagFrage(z, { state, week, antrag, ist, zusatz = null, list
   const hier = lage(z), andere = liste.filter((x) => x !== z && x.schichtKey !== z.schichtKey && x.tag === z.tag && gleicherName(x.name, z.name) && x.status !== "nicht_durchgefuehrt" && zaehlt(x)).map(lage);
   const ausgefallen = liste.filter((x) => x.tag === z.tag && gleicherName(x.name, z.name) && krankAusgefallen(eintragVon(state || {}, week.tag, x.name, x.schichtKey))), alle = zaehlt(z) ? [hier, ...andere] : andere, urteil = krankTagUrteil(alle);
   const mitBoden = (min) => (min > 0 ? min + krankTagBoden(tag, krankTagVoll(alle, ausgefallen), { name: z.name, sd }) : 0);
-  return { antwort: hier.antwort, istGilt: hier.istGilt, unbezahlt: !bezahlt(z), beide: bezahlt(z) && (z.status === "durchgefuehrt" || hier.istGilt), urteil, rest: urteil.weg ? mitBoden(krankTagRest(alle, urteil.offen ? 0 : summeNet(ausgefallen))) : 0, folgetag };
+  return { antwort: hier.antwort, istGilt: hier.istGilt, unbezahlt: !bezahlt(z), unbestaetigt: !!z.unbestaetigt, beide: bezahlt(z) && (z.status === "durchgefuehrt" || hier.istGilt), urteil, rest: urteil.weg ? mitBoden(krankTagRest(alle, urteil.offen ? 0 : summeNet(ausgefallen))) : 0, folgetag };
 }
 
 /** La question attend-elle encore quelqu'un ? Sans réponse, ou « krank gegangen » sans Ist-Zeit freigegeben : le mois ne se clôt pas, la ligne reste dans « Nur offene ». */
@@ -38,7 +38,8 @@ export const krankFrageOffen = (f) => !!f && (!f.antwort || f.urteil.wartet === 
 const ANTWORT = Object.freeze({ gearbeitet: "Hat trotz Krankmeldung gearbeitet.", frueher_weg: "Ist während der Schicht krank gegangen." });
 /** Ce que la réponse fait dans la paie, dit comme la paie le juge. */
 const stunden = (min) => `${Math.floor(min / 60)}:${String(Math.round(min % 60)).padStart(2, "0")} Std.`;
-export function krankTagFolge({ antwort, istGilt, unbezahlt, urteil, rest = 0, folgetag = false }) {
+export function krankTagFolge({ antwort, istGilt, unbezahlt, unbestaetigt = false, urteil, rest = 0, folgetag = false }) {
+  if (unbezahlt && unbestaetigt) return "Wird bezahlt, sobald die Einsatzleitung die Schicht bestätigt. Bis dahin zählt Krank.";
   if (unbezahlt) return "Diese Schicht wird nicht bezahlt. Krank zählt weiter.";
   if (urteil.wartet && !folgetag) return antwort === "frueher_weg" && !istGilt ? "Es fehlt die freigegebene Ist-Zeit: solange zählt die ganze Schicht als gearbeitet, Krank zählt nicht, und der Monat lässt sich nicht abschließen."
     : "Bei einer anderen Schicht an diesem Tag fehlt die freigegebene Ist-Zeit: solange zählt sie ganz als gearbeitet, und der Monat lässt sich nicht abschließen.";
@@ -51,7 +52,7 @@ export function krankTagFolge({ antwort, istGilt, unbezahlt, urteil, rest = 0, f
 export default function KrankAmTag({ z, frageStand, fragt, busy, setze, zeileText }) {
   if (!z || !frageStand) return null;
   const { antwort, beide, urteil, folgetag } = frageStand;
-  if (antwort) return <div className="kf-item-z" data-testid="krank-tag-antwort"><span>{urteil.weg && !urteil.wartet ? "" : "⚠ "}{tt(folgetag && antwort === "gearbeitet" ? "Die Schicht war früher zu Ende." : ANTWORT[antwort])} {tt(krankTagFolge(frageStand))}</span></div>;
+  if (antwort) return <div className="kf-item-z" data-testid="krank-tag-antwort"><span>{urteil.weg && !urteil.wartet && !frageStand.unbezahlt ? "" : "⚠ "}{tt(folgetag && antwort === "gearbeitet" ? "Die Schicht war früher zu Ende." : ANTWORT[antwort])} {tt(krankTagFolge(frageStand))}</span></div>;
   if (!fragt) return <div className="kf-item-z" data-testid="krank-tag-offen"><span className="fns">⚠ {tt("Krankmeldung und Schicht am selben Tag: noch nicht geklärt, ob gearbeitet wurde.")}</span></div>;
   const nicht = async () => {
     if (!await frage({ titel: tt("Hat nicht gearbeitet?"), text: zeileText(z), details: tt("Bezahlt wird Krank, die Schicht nicht. Der Mitarbeiter wird benachrichtigt."), gefahr: true, okLabel: tt("Hat nicht gearbeitet") })) return;
