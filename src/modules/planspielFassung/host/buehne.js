@@ -14,7 +14,8 @@ import { aufAltePlaetze } from './plaetze.js'
 import { entpacken } from './letzte.js'
 import { textVon } from './texte.js'
 import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
-import { ichVonSeite } from '../direkt/ich.js'
+import { ichVonSeite, profileVonSeite } from '../direkt/ich.js'
+import { wegeMessenAnstossen } from '../direkt/wegeMessen1224.js'
 import { dranSeite } from '../direkt/dranSeite.js'
 import { wegeSeite } from '../direkt/teile/wege.js'
 
@@ -93,6 +94,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       b.d3 = { ...mitR(d3), ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
       jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}), ...(ohnePlan ? { ohnePlan: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = textVon(b[k])
       if (w && !p.erst && !ohnePlan) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
+      if (!p.erst && !ohnePlan) wegeMessenAnstossen({ profile: profileVonSeite(ich.k), weiter: () => lebt })   // N8, 24.12. : les distances qui manquent se mesurent après la lecture (clé éteinte : rien)
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
       senden(jetzt); if (ablage && !p.erst && !p.halb && !ohnePlan) ablage.ablegen(jetzt).catch(() => {})
     },
