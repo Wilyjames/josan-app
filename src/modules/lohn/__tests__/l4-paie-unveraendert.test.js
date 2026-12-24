@@ -44,15 +44,6 @@ const geld = (res) => res.rows.map((r) => [r.name, r.netMin, Math.round(r.brutto
 // fige chaque fuseau tel qu'il est : il prouve l'invariance du lot, il ne valide pas la valeur UTC.
 const FUSEAU = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const ERWARTET = {
-  UTC: {
-    geld: [["Probe Erfunden", 2070, 97125, 13125, 5], ["Testa Erfunden", 2070, 85563, 11563, 5]],
-    summe: { count: 10, netMin: 4140, grund: 1362.75, zuschlagSum: 246.88, brutto: 1826.88, ausfallMin: 0, katStunden: 0, katBetrag: 0,
-      vmaTage: 2, vma: 16, mindestTage: 8, mindestMin: 660, mindest: 217.25, mitarbeiter: 2, bruttoGerundet: 1826.88 },
-    zeilen: [["Probe Erfunden", 34.5, 971.25, 131.25, 50, 22.4], ["Testa Erfunden", 34.5, 855.63, 115.63, 150, 0]],
-    sim: { brutto: 1826.88, stunden: 69, vorschuesse: 200, kraftstoff: 22.4, abzuege: 222.4, ausfallStunden: 0, abwesenheitStunden: 0,
-      auszahlung: 1604.48, offeneKorrekturen: 4, vormonatBrutto: null, veraenderung: null, veraenderungProzent: null, abschlussBereit: false },
-    blocker: [4, 0],
-  },
   "Europe/Berlin": {
     geld: [["Probe Erfunden", 2070, 95025, 11025, 5], ["Testa Erfunden", 2070, 83713, 9713, 5]],
     summe: { count: 10, netMin: 4140, grund: 1362.75, zuschlagSum: 207.38, brutto: 1787.38, ausfallMin: 0, katStunden: 0, katBetrag: 0,
@@ -63,6 +54,9 @@ const ERWARTET = {
     blocker: [4, 0],
   },
 };
+// 24.12.2026 (Z5, avec h125 / MA-TELEFON) : le défaut signalé ci-dessus est réparé. Le lundi d'une semaine est un jour de Berlin
+// (montagLokal, lib/dates.js) : sous TZ=UTC, la nuit et le dimanche rendent maintenant les valeurs de Berlin, au centime (avant : 1.826,88).
+ERWARTET.UTC = ERWARTET["Europe/Berlin"];
 const E = ERWARTET[FUSEAU];
 
 describe.skipIf(!E)(`la paie de novembre (inventée) est la même avant et après le lot L4 (${FUSEAU})`, () => {

@@ -77,7 +77,7 @@ function FristenEcht({ e }) {
       <p className="v2e-leise">{tt("Echte Daten")} · {tt("Quelle")}: {tt("Zwilling-Fakten, offene Entscheidungen mit Frist")}</p>
       {e.zeilen.length ? e.zeilen.map((z, i) => (
         <div key={i} className="v2e-block" data-frist-echt={z.frist} data-schwere={z.schwere}>
-          <b>{tt(z.art)} · {tt(z.quelle)} · {tt(z.schwereText)}</b>
+          {z.titel ? <><b data-feld="was">{z.titel}</b><span className="v2e-leise" data-feld="wo">{z.wo ? `${z.wo} · ` : ""}{tt(z.art)} · {tt(z.quelle)} · {tt(z.schwereText)}</span></> : <><b>{tt(z.art)} · {tt(z.quelle)} · {tt(z.schwereText)}</b>{z.wo ? <span className="v2e-leise" data-feld="wo">{z.wo}</span> : null}</>}
           <div className="v2f-zeit">
             <div data-feld="entscheidung-bis"><span>{tt("Entscheidung bis")}</span><b>{z.fristText}</b><span className="v2e-leise">{tt("Frist der offenen Entscheidung")}</span></div>
             <div data-feld="losgehen"><span>{tt("Losgehen")}</span><b><span className="v2e-ng">{tt("nicht gelesen")}</span></b><span className="v2e-leise">{tt("Abfahrt und Vorlauf stehen nicht in der Quelle")}</span></div>

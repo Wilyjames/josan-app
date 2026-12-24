@@ -12,7 +12,7 @@ import { wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { 
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
-import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js"; import FgWartet from "../../fahrgemeinschaft/components/FgWartet.jsx";
 import { fgDerSchicht } from "../logic.js"; import { tagDe } from "../../fahrgemeinschaft/fgTueren1111.js"; import { absageWeiterAn, eigeneAbsageWeiterText } from "../../fahrgemeinschaft/absageWeiter.js"; const KOMMEN_LAEUFT = new Set();   // rev-maheute 1 : « Ich komme » en cours, par Fahrgemeinschaft — un double tap n'envoie qu'une fois
 
 export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, toast, nurLesen = false }) {
@@ -49,8 +49,8 @@ export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, to
       <div className="mc-line">🚗 <b>{tt("Meine Fahrgemeinschaft")}</b>{" · "}
         {f.binFahrer ? tt("du fährst") : `${tt("Fahrer")}: ${(f.fg.fahrer && f.fg.fahrer.name) || "—"}`}
         {(f.fg.abfahrtZeit || f.fg.uhrzeit) ? ` · ${tt("Abfahrt")} ${f.fg.abfahrtZeit || f.fg.uhrzeit}` : ""}</div>
-      {f.abgesagt ? <div className="warnrow" data-anker="ma-fg-absage-weiter">↩ {tt("Du hast abgesagt")} — {tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f.fg, { maId, name })) || "Die Einsatzleitung organisiert neu.")}</div>
-        : f.zugesagt ? <div className="hint">✓ {tt("Du hast zugesagt")}</div> : null}
+      {f.abgesagt ? <div className="warnrow" data-anker="ma-fg-absage-weiter">↩ {tt("Du hast abgesagt")} — <FgWartet id={f.fg.id}>{tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f.fg, { maId, name })) || "Die Einsatzleitung organisiert neu.")}</FgWartet></div>
+        : f.zugesagt ? <div className="hint"><FgWartet id={f.fg.id}>✓ {tt("Du hast zugesagt")}</FgWartet></div> : null}
       {f.fg.hand ? null : <div className="mc-acts">
         {!f.zugesagt && !f.abgesagt && <button type="button" className="mc-btn gold" data-anker="ma-plan-fg-komme" {...gesperrt} onClick={kommen}>✓ {tt("Ich komme")}</button>}
         {!f.binFahrer && !f.abgesagt && <button type="button" className="mc-btn" data-anker="ma-plan-fg-absage" {...gesperrt} onClick={absagen}>✗ {tt("Kann nicht mitfahren")}</button>}
