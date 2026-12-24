@@ -41,7 +41,7 @@
 /* 24.12.2026 : « In diesen Kosten fehlt … » — du texte courant, pas une alarme ; chaque mot est un lien au doigt (la zone ::after déborde la ligne ; les hauteurs générales des boutons du téléphone écarteraient le texte) */
 .shell .fehlt-kosten{margin:0 0 var(--sp-3);max-width:72rem;font-size:var(--fs-sm);line-height:1.7;color:var(--tx-muted);text-wrap:pretty}
 .shell .fehlt-kosten b{font-weight:600;color:var(--tinte)}
-.shell:not(#tel-tablet#lang) .fehlt-kosten button[data-ziel]{position:relative;display:inline;min-height:0;height:auto;margin:0;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--tinte);text-decoration:underline;text-decoration-color:var(--linie);text-underline-offset:.2em;cursor:pointer}
+.shell:not(#tel-tablet#lang) .fehlt-kosten button[data-ziel]{position:relative;display:inline;min-height:0;min-width:0;height:auto;margin:0;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--tinte);text-decoration:underline;text-decoration-color:var(--linie);text-underline-offset:.2em;cursor:pointer}
 .shell .fehlt-kosten button::after{content:"";position:absolute;inset:-.6rem -.2rem}
 .shell .fehlt-kosten button:hover{text-decoration-color:currentColor}
 .shell .fehlt-kosten button:focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem;border-radius:var(--r-s,.25rem)}
