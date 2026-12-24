@@ -122,24 +122,24 @@ describe("Wochenplan 390 · scène réelle (150 personnes, 40 Baustellen)", () =
       if (process.env.WP_MESS) fs.writeFileSync(`${process.env.WP_MESS}-${wert}.json`, JSON.stringify(messungen, null, 1));
       if (ZIEL) { fs.mkdirSync(ZIEL, { recursive: true }); await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: path.join(ZIEL, `wochenplan-390-${wert}.png`) }); }
       if (wert === "an") {
-        // la section est SOUS le planning, fermée ; aucune pile V2 n'est montée
+        // les trois lignes sont SOUS le planning, visibles sans clic, fermées ; aucune pile V2 n'est montée
         const lage = await page.evaluate(() => { const p = document.querySelector('.dispo-plan[data-anker="plan"]'); const a = document.querySelector('[data-anker="wochenplan.analyse"]');
           return { nachPlan: !!(a && (p.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)), v2: document.querySelectorAll('[data-anker="v2.wochenplan.band"], .v2e-karte').length, bloecke: document.querySelectorAll('[data-anker="wochenplan.analyse.block"]').length }; });
-        expect(lage).toEqual({ nachPlan: true, v2: 0, bloecke: 0 });
-        await page.locator('[data-anker="wochenplan.analyse.knopf"]').click();
+        expect(lage).toEqual({ nachPlan: true, v2: 0, bloecke: 3 });
         const kopf = await page.locator('[data-anker="wochenplan.analyse.block.kopf"]').allInnerTexts();
         expect(kopf.length).toBe(3);
-        for (const k of kopf) expect(k).toContain("nicht berechnet");
+        expect(await page.locator('[data-anker="wochenplan.analyse.block.zahl"]').count(), "pas de nombre avant l'ouverture").toBe(0);
         expect(await page.locator('[data-anker="v2.wochenplan.band"], .v2e-karte').count(), "blocs fermés : rien monté").toBe(0);
         if (ZIEL) { await page.locator('[data-anker="wochenplan.analyse"]').scrollIntoViewIfNeeded(); await page.screenshot({ path: path.join(ZIEL, "wochenplan-390-an-analyse.png") }); }
         const oeffnen = [];
         for (const k of ["heute", "verdikt", "hinweise"]) {
           const t0 = await page.evaluate(() => performance.now());
           await page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.kopf"]`).click();
-          await page.waitForFunction((kk) => { const b = document.querySelector(`[data-block="${kk}"] [data-anker="wochenplan.analyse.block.koerper"]`); const z = document.querySelector(`[data-block="${kk}"] [data-anker="wochenplan.analyse.block.zahl"]`); return b && z && !/nicht berechnet/.test(z.textContent || ""); }, k, { timeout: 15000 }).catch(() => {});   // C2 22.12 : attendre le calcul (sous charge, « hinweise » était lu avant) ; jamais calculé → l'expect ci-dessous le dit
-          oeffnen.push({ block: k, ms: Math.round((await page.evaluate(() => performance.now())) - t0), zahl: await page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.zahl"]`).innerText() });
+          await page.waitForFunction((kk) => { const b = document.querySelector(`[data-block="${kk}"] [data-anker="wochenplan.analyse.block.koerper"]`); const x = b ? (b.textContent || "").trim() : ""; return x && !/wird geladen/.test(x); }, k, { timeout: 60000 });   // le contenu est là, calculé
+          const z = page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.zahl"]`);
+          oeffnen.push({ block: k, ms: Math.round((await page.evaluate(() => performance.now())) - t0), zahl: (await z.count()) ? await z.innerText() : null });
         }
-        expect(oeffnen.every((o) => !/nicht berechnet/.test(o.zahl)), JSON.stringify(oeffnen)).toBe(true);
+        expect(oeffnen.every((o) => o.zahl === null || Number(o.zahl) > 0), "un nombre, ou rien ; jamais un faux 0 : " + JSON.stringify(oeffnen)).toBe(true);
         if (process.env.WP_MESS) fs.writeFileSync(`${process.env.WP_MESS}-oeffnen.json`, JSON.stringify(oeffnen, null, 1));
         expect(page.fehler, "aucune erreur à l'ouverture").toEqual([]);
       }

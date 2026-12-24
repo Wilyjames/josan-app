@@ -26,7 +26,7 @@ import { V2_ECRAN_STEUERUNG, V2_ECRAN_SZENARIEN, V2_ECRAN_MODI, V2_ZWILLING_SUIT
 import { V2Modi, V2Steuerung, V2Szenarien } from "../V2Zwilling.jsx";
 import { UnternehmenEcht, KarteEcht } from "../ReelModi.jsx";
 import { unternehmenBild, karteListe } from "../modell.js";
-import { unternehmenEcht, fristenEcht, karteEcht, karteFiltern, DIENSTE_STUNDEN, FRIST_BALD_STUNDEN, NICHT_GELADEN } from "../reel.js";
+import { unternehmenEcht, fristenEcht, fristenZusammen, karteEcht, karteFiltern, DIENSTE_STUNDEN, FRIST_BALD_STUNDEN, NICHT_GELADEN } from "../reel.js";
 import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
 import { alsProfil, rechteLeeren } from "../../../anschluss/__tests__/_rechte.js";
 import { lauf, _laufLeeren } from "../../../anschluss/echt.js";
@@ -134,6 +134,9 @@ describe("② concept 10.3 · Unternehmen sur le plan réel", () => {
     expect(f.bald.map((x) => [x.id, x.frist])).toEqual([[2, "2026-12-15"], [1, "2026-12-17"]]);
     expect(f.abgelaufen.map((x) => x.id)).toEqual([4]);
     expect(f.ohneFrist).toBe(1);
+    const gleich = [{ id: "a", titel: "LN fehlt (ln_fehlt)", frist: "2026-12-10" }, { id: "b", titel: "LN fehlt (ln_fehlt)", frist: "2026-12-09" }, { id: "c", titel: "TÜV (Fahrzeug)", frist: "2026-12-09" }];
+    expect(fristenZusammen(gleich).map((x) => [x.titel, x.zahl, x.frist])).toEqual([["LN fehlt", 2, "2026-12-09"], ["TÜV (Fahrzeug)", 1, "2026-12-09"]]);
+    expect(fristenZusammen(gleich, { jeTag: true })).toHaveLength(3);
     expect(fristenEcht(null, { heute: "2026-12-15" })).toEqual({ gelesen: false, text: "Nicht gelesen." });
     expect(fristenEcht({ fehler: true, code: "55000" }, { heute: "2026-12-15", fehlerText: (x) => `code ${x.code}` })).toEqual({ gelesen: false, text: "code 55000" });
   });
