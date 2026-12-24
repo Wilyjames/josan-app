@@ -19,3 +19,11 @@ Inventaire : profil Chefin à 1440. L'endroit des LN préparés : aussi LN-Manag
 
 Pas regardé : le détail d'un projet (P1), les autres profils, 390 hors de l'endroit des LN préparés, les écrans du 21.12. et du 14.12.
 Comparaison faite sur les titres, onglets, boutons et colonnes visibles ; pas sur chaque texte.
+
+## Les quatre projets d'Offenbach (24.12., 09:00, app montée, LN inventés, 1440 et 390)
+| Endroit | 12. et 22.12. | b57acb64781 | Commit | Remis par |
+|---|---|---|---|---|
+| Woche › LNW-Vorbereitung (« Pflichtangaben nachtragen ») | les quatre, nommés, « Dokument öffnen » | vide pour eux (LN avec lnProjekt) | b797267b28a, 23.12. 10:05 (« Sakra » n'est plus un manque d'un LN Büro) | c4/h110-lnw-vorbereitung-1224 @ 1487afeaab9 |
+| Archiv › Postfach › Projekte | « Vorbereitet · zu ergänzen » | « Ausgefüllt · zur Unterschrift » | le même | h110 (« Vorbereitet · zur Unterschrift ») et l'onglet sous « Zu prüfen » |
+Le Postfach est sous « Archiv » depuis 7118fbabdfc (03.12., clé ln:struktur_1203, allumée le 03.12. vers 21:36).
+LN sans lnProjekt : ils n'ont jamais quitté ces deux endroits. Les versions du 14. et du 21.12. ne sont pas comparées en entier. Images : bilder-LOTS-RESTES.
