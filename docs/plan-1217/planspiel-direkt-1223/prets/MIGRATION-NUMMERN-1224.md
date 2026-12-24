@@ -167,3 +167,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224010000 | oeffnung_wochen_index_1224 (`oeffnung_buendel_lesen` : la copie des semaines prise par sa clé, au lieu de vérifier tout le magasin ; même réponse) | Z1 |
 
 **Prochain libre : 20261224010100**
+| 20261224010600 | recht8_teamleiter_gf_titel_1224 (Chef 18:44, point 8 : fonction de lecture zwilling_wartet_auf_gf_1224, nombre et titre, jamais paie ni santé) ; 010300 pas utilisé (droit 5 sans migration) | Z0, c4/z0-rechte-1224 |
