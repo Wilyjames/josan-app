@@ -21204,7 +21204,7 @@
    "fall": "nie_gelesen",
    "regler": "zwilling_selbststaendigkeit_setzen (global und je Bereich, SelbstWahl)",
    "brancher": "Kein Verhalten dieses Lots (ZwillingBefund-Aktionen, 40+ Panels) liest die Stufe; die Aktion des Befunds müsste die Bereichsstufe lesen (z. B. Stufe 1 = Knopf ausblenden, 4 = selbst ausführen).",
-   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:81",
+   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:83",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"
@@ -21288,7 +21288,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)",
    "brancher": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen.",
-   "beleg": "src/modules/zwillingZustand/laden.js:63",
+   "beleg": "src/modules/zwillingZustand/laden.js:77",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingZustand"
@@ -32791,7 +32791,7 @@
   {
    "quelle": "DL",
    "id": "DL.S.lohn.export_garden",
-   "was": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:870) verhindern Export/Abschluss mit falschem Plafond.",
+   "was": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:871) verhindern Export/Abschluss mit falschem Plafond.",
    "beleg": "src/modules/lohn/components/LohnBereich.jsx:512",
    "art": "stufe",
    "standard": 3,
@@ -40038,7 +40038,7 @@
   {
    "ablauf": "DL.lohn.rechnungsausgangImport",
    "nr": 1,
-   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2775) braucht das Register.",
+   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2777) braucht das Register.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "DL.lohn.monatAbschluss",
    "domaene": "lohn",
@@ -41241,7 +41241,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
-    "src/modules/tagesbericht/netzVorschlaege.js",
+    "src/modules/tagesbericht/ereignisText1224.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
