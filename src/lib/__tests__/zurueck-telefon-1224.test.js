@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright"), SRC = new URL("../../", import.meta.url);
-const DA = ["/lib/zurueckTelefon.js", "/lib/tastatur1223.js", "/lib/entwurfTelefon.js", "/lib/entwurfFoto.js", "/lib/dateiWarteIdb.js", "/modules/zwillingNeu/kern/blattWeg.js"];
+const DA = ["/lib/zurueckTelefon.js", "/lib/tastatur1223.js", "/lib/entwurfTelefon.js", "/lib/entwurfFoto.js", "/lib/abmeldePutz.js", "/lib/dateiWarteIdb.js", "/modules/zwillingNeu/kern/blattWeg.js"];
 const ERSATZ = { "/lib/storage.js": "export const kontoAktuell = () => window.konto;", "/lib/schalterKarte.js": "export const schalterAn = () => window.schluessel === true;" };
 let b, p, ctx; const fehler = [];
 beforeAll(async () => { b = await chromium.launch(); });
@@ -21,7 +21,7 @@ async function neu(breite = 360) {
 async function start(schluessel = true) {
   await p.goto("https://app.invalid/lage"); await p.evaluate(() => history.pushState(null, "", "/plan"));
   await p.evaluate((s) => { window.schluessel = s; window.konto = "k1"; window.fragen = []; }, schluessel);
-  await p.addScriptTag({ type: "module", content: 'import * as z from "/lib/zurueckTelefon.js"; import * as e from "/lib/entwurfTelefon.js"; z.zurueckTelefonInstallieren({ fragen: (f) => { window.fragen.push(f); return () => { window.zugemacht = true; }; } }); e.entwurfTelefonInstallieren(); window.fertig = true;' });
+  await p.addScriptTag({ type: "module", content: 'import * as z from "/lib/zurueckTelefon.js"; import * as e from "/lib/entwurfTelefon.js"; import * as a from "/lib/abmeldePutz.js"; z.zurueckTelefonInstallieren({ fragen: (f) => { window.fragen.push(f); return () => { window.zugemacht = true; }; } }); window.vergessen = e.entwurfTelefonInstallieren().vergessen; window.abmelden = a.abmeldenPutzen; window.fertig = true;' });
   await p.waitForFunction(() => window.fertig); await p.click("#k");
 }
 beforeEach(() => neu());
@@ -116,5 +116,25 @@ describe("le brouillon (ma:entwurf_bleibt_1224)", () => {
     await start(); await voll(); await warte(500); expect(await p.locator('[data-anker="ma.entwurf.wieder"]').textContent()).toContain("Das Foto bitte neu wählen."); await p.click(".m-x"); await warte();
     await auf(BLATT.replace("<button id", '<input type="file" id="pfFoto"><button id')); await warte(); await p.setInputFiles("#pfFoto", [bild("a.jpg")]); await warte(); expect([await lager(), await magasin()]).toEqual([0, null]);
     await start(false); await voll(); await p.setInputFiles("#bild", [bild("a.jpg")]); await p.click(".jw-zeile"); await warte(); expect([await lager(), await magasin()]).toEqual([0, null]);
+  });
+
+  // ————— un téléphone partagé : rien de la personne partie ne reste (MA-RECETTE T1, 24.12.)
+  const beide = async () => [await magasin(), await lager()], angefangen = async () => { await voll(); await p.setInputFiles("#bild", [bild("a.jpg")]); await p.fill("#grund", "Fieber"); await warte(); expect(await lager()).toBe(1); };
+  it("« Abmelden » : le texte et la photo quittent l'appareil, même une photo encore en train de s'écrire", async () => {
+    await angefangen(); await p.evaluate(() => window.abmelden()); await warte(); expect(await beide()).toEqual([null, 0]);
+    await p.setInputFiles("#bild", [bild("b.jpg", "x".repeat(3e6))]); await p.evaluate(() => window.vergessen()); await warte(); expect(await beide()).toEqual([null, 0]);
+  });
+  it("un autre compte se connecte : tout s'efface aussitôt, sans rechargement ni saisie", async () => {
+    await angefangen(); await p.evaluate(() => { window.konto = ""; document.querySelector(".maapp").classList.remove("maapp"); document.querySelector("#blatt").remove(); }); await warte(); expect((await beide())[1]).toBe(1);
+    await p.evaluate(() => { window.konto = "k2"; document.body.append(document.createElement("i")); }); await warte(); expect(await beide()).toEqual([null, 0]);
+  });
+  it("la session tombe seule : la même personne retrouve sa saisie, avec ou sans rechargement", async () => {
+    await angefangen(); await p.evaluate(() => { window.konto = ""; const m = document.querySelector("main"); m.classList.remove("maapp"); document.querySelector("#blatt").remove(); }); await warte();
+    await p.evaluate(() => { window.konto = "k1"; document.querySelector("main").classList.add("maapp"); }); await voll(); await warte(500); expect([(await stand())[0], (await stand())[3]]).toEqual(["a.jpg=a.jpg", "Fieber"]);
+    await start(); await p.evaluate(() => { window.konto = ""; }); await start(); await voll(); await warte(500); expect((await stand())[3]).toBe("Fieber");
+  });
+  it("après trois jours : le texte et la photo sont effacés, pas seulement ignorés ; la clé éteinte entre-temps n'y change rien", async () => {
+    for (const an of [true, false]) { await start(); await angefangen(); await p.evaluate(() => { const o = JSON.parse(localStorage.getItem("v2:entwurf-telefon")); for (const e of Object.values(o.e)) e.t -= 4 * 86400000; localStorage.setItem("v2:entwurf-telefon", JSON.stringify(o)); });
+      await start(an); await warte(); expect(await beide()).toEqual([null, 0]); }
   });
 });

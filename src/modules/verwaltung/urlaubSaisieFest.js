@@ -63,7 +63,7 @@ export async function urlaubAnspruchAusFiche(maId, urlaubTage, akteur = null) {
 //  fiche (`ma.urlaubTage`). Le contrat n'est pas une saisie.
 //  Banc : verwaltung/__tests__/banc-conges-1111-nicht-erfasst.test.js.
 // ============================================================
-import { urlaubsAnspruchStandard } from "../../lib/vertrag.js"; import { ad4Anteil } from "./urlaubAnteilig.js"; import { urlaubRegelAn } from "../../lib/urlaubRegel.js";   /* P1 P54 (d1), point C de M5 : une règle écrite par le propriétaire n est pas une devinette */
+import { urlaubsAnspruchStandard } from "../../lib/vertrag.js"; import { maFuerUrlaubsjahr } from "./urlaubVertragAm.js"; import { ad4Anteil } from "./urlaubAnteilig.js"; import { urlaubRegelAn } from "../../lib/urlaubRegel.js";   /* P1 P54 (d1), point C de M5 : une règle écrite par le propriétaire n est pas une devinette */
 
 /** Le mot affiché (Verwaltung, Büro, B5, App) — toujours par `tt(…)`. */
 export const URLAUB_NICHT_ERFASST = "nicht erfasst";
@@ -75,7 +75,8 @@ export const URLAUB_NICHT_ERFASST = "nicht erfasst";
 export function urlaubAnspruchStandardFest(ma, jahr = null) {
   return ad4Anteil(festOhneAnteil(ma, jahr), ma, jahr);   // AD-4 (oubli 1221) : prorata Eintritt/Austritt sous verwaltung:ad4_urlaub_anteilig ; AUS = la valeur telle quelle
 }
-function festOhneAnteil(ma, jahr) {
+function festOhneAnteil(maHeute, jahr) {
+  const ma = maFuerUrlaubsjahr(maHeute, jahr);   // urlaub:vertrag_am_1224 (AUS) : le contrat de CETTE année-là, pas celui qui commence plus tard
   if (!urlaubSaisieFestAn()) return urlaubsAnspruchStandard(ma, jahr);
   //  POINT C (M5, 8ozg). Sous `lohn:urlaub_regel` AN, le droit d'une personne
   //  sans saisie est le résultat de la RÈGLE. La garde du 12.11 — « le contrat

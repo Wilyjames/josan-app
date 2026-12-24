@@ -297,4 +297,23 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 }
 /* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
 @media(min-width:641px){.content>.ln-mgmt.rf-ln{margin-bottom:var(--sp-4)}}
+/* CSS-TELEFON 24.12.2026 — Leistungsnachweise › Woche : une personne prenait cinq écrans, la page trente-cinq. Deux cases par rangée, les gestes côte à côte, et les Baustellen défilent dans la boîte commune */
+@media screen and (max-width:40rem){.shell .content .ze-gitter:has(>:nth-child(2)){max-height:80vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+ .shell .content .ze-gitter>*{flex:none}
+ .shell .content .ze-gitter .ze-tbl .ze-zeile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+ .shell .content .ze-gitter .ze-tbl .ze-zeile>*{grid-column:1/-1;min-width:0}
+ .shell .content .ze-gitter .ze-tbl .ze-zeile>.ze-plan{grid-column:auto}
+ .shell .content .ze-gitter .ze-tbl .ze-zeile>.ze-mehr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-1)}
+ .shell .content .ze-gitter .ze-tbl .ze-zeile>.ze-mehr::before,.shell .content .ze-gitter .ze-tbl .ze-zeile>.ze-mehr>:not(button){grid-column:1/-1}
+ .shell .content .ze-gitter .ze-mehr>button{width:100%;padding-inline:var(--sp-1);font-size:var(--fs-sm)}
+ .shell .content .ze-tbl .ze-person,.shell .content .ze-tbl .ze-person *{white-space:normal;overflow-wrap:break-word}
+ /* la flèche d'une ligne reste devant son titre */
+ .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-zeile>summary>b{flex:1 1 calc(100% - 3ch);min-width:0}
+ /* « Vorschlag: » se lit d'un trait ; un bouton sur deux lignes grandit avec son texte */
+ .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-panel-t.ln-panel-t{display:block}
+ .shell .content .rf-ln .ln-panel-t>:first-child:not(b){margin-inline-end:.25rem}
+ .shell .content .rf-ln .btn-mini[data-anker="lnb-box-dateien"]{height:auto;padding-block:.25rem}
+ /* Eingang : la phrase d'un état vide se lit en entier */
+ .ln-p1212.ln-p1212.ln-p1212.ln-p1212>section.lnp-gruppe.lnd-leer>.lnp-g-kopf{flex-wrap:wrap}
+ .ln-p1212.ln-p1212.ln-p1212.ln-p1212>section.lnp-gruppe.lnd-leer>.lnp-g-kopf>.lnp-hinweis{flex:1 1 100%;margin-inline-start:20px;white-space:normal}}
 `;
