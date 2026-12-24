@@ -70,7 +70,7 @@
 .zn-tafel-kopf>.zn-titel{min-width:0;font-size:var(--fs-md);line-height:1.3;font-weight:660;letter-spacing:-.006em}
 .zn-tafel-zahl{display:flex;flex:none;gap:.625rem;margin:0;font-size:var(--fs-sm);line-height:1.3;color:var(--zn-leise)}
 .zn-tafel-zahl b{font-weight:640;color:var(--zn-tinte)}
-.zn-tafel-zahl>[data-ton=rot],.zn-tafel-zahl>[data-ton=rot] b{color:var(--zn-rot)}
+.zn-tafel-zahl [data-ton=rot],.zn-tafel-zahl [data-ton=rot] b{color:var(--zn-rot)}
 .zn-tafel>.zn-knopf.zn-knopf{width:100%;border-width:1px 0 0;border-radius:0;background:none;color:var(--zn-gold)}
 /* rollt innen ; ein Schatten oben oder unten zeigt, dass noch etwas kommt ; am Ende rollt die Seite weiter */
 .zn-rolle{min-width:0;max-height:min(27rem,52dvh);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--zn-linie) transparent;background:linear-gradient(var(--zn-flaeche) 35%,transparent) 0 0/100% 2.5rem no-repeat local,linear-gradient(transparent,var(--zn-flaeche) 65%) 0 100%/100% 2.5rem no-repeat local,linear-gradient(var(--zn-rollschatten),transparent) 0 0/100% .75rem no-repeat scroll,linear-gradient(transparent,var(--zn-rollschatten)) 0 100%/100% .75rem no-repeat scroll}

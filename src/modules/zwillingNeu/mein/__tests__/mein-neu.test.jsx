@@ -18,7 +18,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   it("zeigt die ganze gemeinsame Liste in ihrem Rahmen, die vorderen fünf zuerst, ein Hauptknopf (Chef, 23.12., 22:31)", () => {
     const h = bild(), alle = [...LISTE.vorn, ...LISTE.karten.filter((k) => !LISTE.vorn.some((v) => v.id === k.id))];
     expect([...h.matchAll(/data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual([...alle.filter((e) => e.meins !== false), ...alle.filter((e) => e.meins === false)].map((e) => e.id));
-    expect(h).toMatch(/class="zn-rolle" role="region" tabindex="0"/i); expect(h).toContain(`<b>${LISTE.zeilen.length}</b> Zeilen · <b>${LISTE.faelleOffen}</b> Fälle`);
+    expect(h).toMatch(/class="zn-rolle" role="region" tabindex="0"/i); expect(h).toMatch(new RegExp(`<b>${LISTE.zeilen.length}</b> Zeilen<span data-ton="rot">, \\d+ dringend </span>· <b>${LISTE.faelleOffen}</b> Fälle`));
     expect(LISTE.vorn.length).toBeLessThanOrEqual(5); expect(zahl(h, /data-art="haupt"/g)).toBe(1);
   });
   it("Reihenfolge: jetzt, getan, danach, dann die Vorschläge", () => {
@@ -58,7 +58,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("oben steht dieselbe Zahl wie in der Lage; « Alle zeigen » kommt erst nach achtzig Karten und nennt ihre Zahl", () => {
     const l = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] }, h = bild({ liste: l });
-    expect(h).toContain(`<b>${l.zeilen.length}</b> Zeilen · <b>${l.faelleOffen}</b> Fälle`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain("Alle zeigen");
+    expect(h).toMatch(new RegExp(`<b>${l.zeilen.length}</b> Zeilen(<span data-ton="rot">, \\d+ dringend </span>| )· <b>${l.faelleOffen}</b> Fälle`)); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain("Alle zeigen");
     const viele = Array.from({ length: 95 }, (_, i) => ({ ...LISTE.vorn[0], id: `k${i}` })), v = bild({ liste: { ...LISTE, karten: viele, eintraege: viele, vorn: viele.slice(0, 5), andere: [], laedt: [] } });
     expect(zahl(v, /data-eintrag="k/g)).toBe(80); expect(v).toContain("Alle zeigen (95)");
   });

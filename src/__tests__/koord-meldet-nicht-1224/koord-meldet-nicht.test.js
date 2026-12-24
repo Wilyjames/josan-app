@@ -12,20 +12,22 @@ const zahl = (regel) => messungJetzt().fakten.filter((f) => f.regel === regel).l
 beforeEach(() => { vi.useFakeTimers({ now: new Date(JETZT) }); schalterLeserSetzen(() => ({ [ZUSTAND_SCHALTER]: "an" })); _zustandZuruecksetzen(); });
 afterEach(() => { schalterLeserSetzen(null); vi.useRealTimers(); });
 
+const LN = (...x) => x.map((sid) => ({ sid, id: sid, title: `Baustelle ${sid}`, baustelle: `Baustelle ${sid}`, datum: "2026-12-22" }));
+
 describe("le menu mesure, un écran complète seulement", () => {
   it("sans mesure du menu, l'écran ne publie rien (premier cas : rien n'a encore été mesuré)", () => {
-    entscheidungenFuer("teamleiter", weltDesSchirms({ jetzt: JETZT, lnFehlt: ["Eine Baustelle"] }));
+    entscheidungenFuer("teamleiter", weltDesSchirms({ jetzt: JETZT, lnLeistungOhneNachweis: LN("z") }));
     expect(messungJetzt()).toBeNull();
   });
   it("« LN fehlt » reste celui du menu ; ce que le menu ne mesure pas entre", () => {
-    entscheidungenFuer("teamleiter", { jetzt: JETZT, lnFehlt: ["A", "B", "C"], problemSchichten: [] });
+    entscheidungenFuer("teamleiter", { jetzt: JETZT, lnLeistungOhneNachweis: LN("a", "b", "c"), problemSchichten: [] });
     const vorher = zahl("ln_fehlt"); expect(vorher).toBeGreaterThan(0);
     const menue = messungJetzt().fakten.filter((f) => f.regel === "ln_fehlt").map((f) => f.id);
-    entscheidungenFuer("teamleiter", weltDesSchirms({ jetzt: JETZT, lnFehlt: ["Z"], todosUeberfaellig: 2 }));
+    entscheidungenFuer("teamleiter", weltDesSchirms({ jetzt: JETZT, lnLeistungOhneNachweis: LN("z"), todosUeberfaellig: 2 }));
     expect(messungJetzt().fakten.filter((f) => f.regel === "ln_fehlt").map((f) => f.id)).toEqual(menue);
     const mit = messungJetzt().gemessen; expect(mit).toContain("ln_fehlt"); expect(mit.some((r) => /^(todo|aufgabe)/.test(r))).toBe(true);
     // l'écran quitté, le menu mesure de nouveau seul, et sa mesure prime
-    entscheidungenFuer("teamleiter", { jetzt: JETZT, lnFehlt: [], problemSchichten: [] }); expect(zahl("ln_fehlt")).toBe(0);
+    entscheidungenFuer("teamleiter", { jetzt: JETZT, lnLeistungOhneNachweis: [], problemSchichten: [] }); expect(zahl("ln_fehlt")).toBe(0);
   });
   it("messungErgaenzt : jamais deux fois la même règle", () => {
     const m = messungErgaenzt({ gemessen: ["a"], fakten: [{ id: "a:1", regel: "a" }] }, { gemessen: ["a", "b"], fakten: [{ id: "a:9", regel: "a" }, { id: "b:1", regel: "b" }] });

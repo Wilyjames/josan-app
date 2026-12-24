@@ -16,7 +16,7 @@ const ungelesen = { ...wasLiegtBei({ profil: "chefin", teile: BEISPIEL_TEILE, je
 const malen = (l, mehr = {}) => renderToStaticMarkup(<LageNeu liste={l} jetzt={jetzt} name="Erika Beispiel" auftraege={[]} lektionen={[]} oeffnen={() => {}} offen {...mehr} />);   // `offen` : les deux blocs du bas ouverts
 const zu = (l, mehr = {}) => malen(l, { offen: false, ...mehr });
 // 24.12 (COORD4) : un seul nombre partout, les lignes du Kompass ; à côté, ce qu'il ne connaît pas
-const worte = (l) => { const z = zahlenVon(l); return `${z.offen} Zeilen · ${z.faelle} Fälle${z.weitere ? ` · ${z.weitere} ${z.weitere === 1 ? "weiterer Punkt" : "weitere Punkte"}` : ""}`; };
+const worte = (l, rot = 0) => { const z = zahlenVon(l); return `${z.offen} Zeilen${rot ? `, ${rot} dringend` : ""} · ${z.faelle} Fälle${z.weitere ? ` · ${z.weitere} ${z.weitere === 1 ? "weiterer Punkt" : "weitere Punkte"}` : ""}`; };
 
 describe("la bande d'un écran", () => {
   it("ce qui se règle ici, dans l'ordre de la liste ; trois au plus, le reste compté", () => {
@@ -80,8 +80,8 @@ describe("la Lage", () => {
   it("l'ordre du Chef (19:40) : le salut en une ligne, la Lage qu'il connaît, « Bei dir », la liste fermée, « Mehr zur Lage » fermé ; aucune explication sur la page", () => {
     const html = zu(liste, { alt: (teil) => <p>ALT-{teil}</p> }), rot = zahlenVon(liste, (e) => e.schwere === "rot" || e.dringend).rot;
     const stellen = ["lgn-gruss", "ALT-oben", "Bei dir", "Mehr zur Lage"].map((x) => html.indexOf(x)); expect(stellen).toEqual([...stellen].sort((a, b) => a - b)); expect(stellen[0]).toBeGreaterThan(0);
-    expect(html).toContain(`${worte(liste)} · ${rot} dringend`); expect(html).not.toMatch(/zn-zeile|zn-karte|ALT-rest|Sonst:|Bis:|Mehr dazu|So denkt Josan mit|Deine Aufträge an Josan|Nicht gelesen/);
-    expect(html.split(worte(liste))).toHaveLength(2);   // une seule ligne le dit
+    expect(html).toContain(worte(liste, rot)); expect(html).not.toMatch(/zn-zeile|zn-karte|ALT-rest|Sonst:|Bis:|Mehr dazu|So denkt Josan mit|Deine Aufträge an Josan|Nicht gelesen/);
+    expect(html.split(worte(liste, rot))).toHaveLength(2);   // une seule ligne le dit
     const laedt = zu({ ...liste, laedt: ["Aufgaben"] }), text = (x) => x.replace(/<[^>]+>/g, ""); expect(laedt).toContain("data-laedt"); expect(text(laedt)).toBe(text(zu({ ...liste, laedt: [] })));   // la marque ne change aucun mot, donc aucune hauteur
     { const k = (liste.karten || liste.eintraege).length, v = liste.vorn.length; if (k > v) expect(malen(liste)).toContain(`${worte(liste)} · ${v} von ${k} Karten`); expect(html).not.toContain("Karten"); }   // ouverte : les mots de Mein digitaler Zwilling
     expect(zu(ungelesen)).toContain("wird gelesen"); expect(zu(ungelesen)).not.toMatch(/\d+ offen/);
