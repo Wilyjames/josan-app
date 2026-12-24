@@ -1,7 +1,7 @@
 /* ---------- Mit der Stadt sprechen (T1, ZWILLING-SMART-1, 24.12.2026) ----------
    „Zeig mir, was morgen gefährlich ist.“ Josan antwortet im Fenster (josan-antwort.js), und die Stadt handelt von selbst:
    Sie geht zum Fall, und die Kette dessen, was daran hängt, leuchtet auf (dieselbe Ansicht wie „Folgen“). Das Fenster von Josan bleibt offen und rückt an den Rand (stil-zzd-sprechen.css), damit man die Stadt sieht.
-   Die Antwort der App trägt dafür `zeig`: { fall } oder { haus } (App: planspielFassung/stadtSprechen/, Schalter zwilling:stadt_sprechen_1224).
+   Die Antwort der App trägt dafür `zeig`: { fall }, { ausfall: { wie, name } } oder { haus } (App: planspielFassung/stadtSprechen/, Schalter zwilling:stadt_sprechen_1224).
    Ohne `zeig` (Schalter aus, oder die Person hat nicht „zeig mir“ gesagt) bleibt alles, wie es war. Nichts wird geschrieben. */
 const SPRICH = (() => {
   let LETZT = null, NR = -1;
@@ -12,7 +12,16 @@ const SPRICH = (() => {
   }
   /* Ein Haus: Die Karte fliegt hin; das Haus selbst öffnet der Knopf der Antwort. */
   function haus(h) { if (!HAUS[h]) return false; const o = ort(h); if (!o || o.x == null) return false; S.folgen = 0; flug(o, Math.max(S.zoom || 1, 2)); return true; }
-  const zeig = z => { try { return !!z && (z.fall ? fall(String(z.fall)) : z.haus ? haus(String(z.haus)) : false); } catch (e) { console.warn('[planspiel] Mit der Stadt sprechen: ' + (e && e.message)); return false; } };
+  /* „Was wäre, wenn Ali fehlt?“: Die Annahme wird in der Simulation gesetzt und gespielt, in der Ansicht „Was wäre wenn?“ (was-waere.js, wie ihr Knopf „fällt aus“).
+     Die Tafel „Was wäre wenn?“ tritt an die Stelle von Josans Fenster: Sie zeigt Vorher und Nachher aus derselben Rechnung.
+     Nur eine Annahme dieser Seite: Am Plan ändert sich nichts. Unbekannter Name, oder die Person steht diese Woche nicht im Plan: Die Stadt bleibt, wo sie ist. */
+  function ausfall(a) {
+    const K = ZUSATZ.kern, name = String(a.name || ''); if (!K || K.ohne || !K.welt || !name) return false;
+    const i = a.wie === 'fahrzeug' ? (K.f || []).find(x => FZN(x) === name) : (K.p || []).find(x => x >= 0 && MA[x] && MA[x].n === name); if (i == null) return false;
+    if (a.wie !== 'fahrzeug' && MA.filter(m => m.n === name).length > 1) return false;   /* zwei Personen mit demselben Namen: nicht raten */
+    act(`faelltAus:${a.wie === 'fahrzeug' ? 'fz' : 'ma'}:${i}`); return true;
+  }
+  const zeig = z => { try { return !!z && (z.fall ? fall(String(z.fall)) : z.ausfall ? ausfall(z.ausfall) : z.haus ? haus(String(z.haus)) : false); } catch (e) { console.warn('[planspiel] Mit der Stadt sprechen: ' + (e && e.message)); return false; } };
   /* Nach josan-antwort.js (steht in reihenfolge.txt davor): Die Antwort steht im Fenster, jetzt geht die Stadt hin. Jede Antwort nur einmal (ihre Nummer). */
   addEventListener('message', e => {
     const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== 'josan-hier-stand' || d.stand !== 'antwort') return;

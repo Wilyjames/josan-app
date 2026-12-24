@@ -24,5 +24,11 @@ await probe('test-62-stadt-sprechen', process.argv[2], async T => {
   /* 5 · ein Haus: Die Karte fliegt hin, das Haus geht nicht auf */
   const v5 = await lage(); await frag(antwort({ zeig: { haus: 'fuhrpark' } })); const a5 = await lage(); await T.bild('zeig-haus');
   pruefe('Haus: die Karte hat sich bewegt', a5.px !== v5.px || a5.py !== v5.py); pruefe('Haus: kein Haus offen, Fenster offen', !a5.haus && a5.offen);
+  /* 6 · „Was wäre, wenn … fehlt?“: Die Annahme steht in der Simulation, die Tafel zeigt Vorher und Nachher (dieselbe Rechnung wie Josans Antwort) ; ein unbekannter Name ändert nichts */
+  const wer = await js(() => { const K = ZUSATZ.kern, i = K.p.find(x => x >= 0 && MA[x] && MA.filter(m => m.n === MA[x].n).length === 1); return { i, n: MA[i].n }; });
+  await js(() => { AN.leeren(); }); await frag(antwort({ titel: 'Fällt die Person aus, reißt das 8 Std. auf, in 1 Schicht.', zeig: { ausfall: { wie: 'person', name: 'Gibt Es Nicht' } } })); pruefe('Ausfall, unbekannter Name: keine Annahme', await js(() => AN.zahl() === 0));
+  await frag(antwort({ titel: 'Fällt die Person aus, reißt das 8 Std. auf, in 1 Schicht.', zeig: { ausfall: { wie: 'person', name: wer.n } } })); await T.rechnet(); const a6 = await js(i => ({ an: !!AN.aus[i], zahl: AN.zahl(), modus: S.modus, sim: S.sim, offen: document.getElementById('fenster').open, cls: document.getElementById('fenster').className }), wer.i); await T.bild('zeig-ausfall');
+  pruefe('Ausfall: die Annahme steht', a6.an && a6.zahl === 1); pruefe('Ausfall: Simulation, „Was wäre wenn?“', a6.modus === 2 && a6.sim === 6, a6.modus + '/' + a6.sim); pruefe('Ausfall: die Probe steht an der Tafel, kein Fenster davor', !a6.offen && await js(() => /Probe mit 1 Annahme/.test(document.body.innerText)));
+  await js(() => { AN.leeren(); });
   await js(() => { document.getElementById('fenster').close(); }); await T.tu('fallId:' + ziel); await T.tu('folgen', 600); await T.bild('kette-ohne-fenster');
 });
