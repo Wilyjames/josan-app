@@ -42,4 +42,15 @@ Avant de brancher : chercher si la même chose existe déjà ailleurs sous un au
 |---|---|---|---|---|---|
 | | | | | | |
 
+## 4 a. Tableau de FONCTIONS-1 (Lage, Wochenplan, Koordination, Durchführung, Stunden, Abwesenheit, Urlaub, Anträge, Personal, Team, Teamleiter, Lohn, Leistungsnachweise, Projekte, Projektierung, Finanzen, Kosten, Wirtschaft, Rentabilität, Statistik, Bilanz, Zahlen-Cockpit, Josan)
+
+Banc : production h176 (2cb1d990d49) avec les clés de production (KARTE-Z2 sans `kraftstoff:alarm_server`), contre a638160e5ba avec les clés corrigées du 22.12. (KARTE-2212b). Monde inventé. État : **ouvert**, **fermé** (rien à faire, avec la raison) ou **corrigé** (sha).
+
+| Fonction | Où le 22.12. | Aujourd'hui | Largeurs et profils regardés | État, corrigé par | En production à |
+|---|---|---|---|---|---|
+| Team : rappel « notifications désactivées sur cet appareil » (`TeamPushHinweis.jsx`) | déjà pas branché ; le bandeau est dans la page Team elle-même | pareil : `KommTeam.jsx` (l. 465) montre le même bandeau avec le même geste « aktivieren » | code, les deux versions | **fermé** : existe sous un autre fichier, rien à doubler | — |
+| Team : Aufgaben, quatre filtres Für mich, Von mir vergeben, An Abteilungen, Alle (`TeamAufgaben.jsx`) | rubrique « Aufgaben » du rail de Team | pareil : `AufgabenPanel` dans `KommRubriken.jsx`, mêmes quatre filtres (`TEAM_AUFGABEN_FILTER`), même « Für meine Abteilung übernehmen » | code, les deux versions | **fermé** : existe sous un autre nom | — |
+| La marque « Richtigstellung » sur un jour corrigé du Wochenplan (`RichtigstellungMarke.jsx`) | déjà partie | partie | code ; essai `n160-die-richtigstellung-erreicht-den-schirm` ⑧ | **fermé** : retirée par le Chef lui-même le 15.11. (« Retire » : chaque marque relisait le Verlauf, 3,5 s). Ne pas remettre. La correction se lit toujours dans le Verlauf | — |
+| Le bouton « 📊 Quartalsbilanz » (fiche `statistik.quartal_sprung`) | vue Quartal, à côté de « Übersicht · MA · Wochen », pour qui a Rentabilität ; clé `gf:cockpit_periode` allumée | pareil dans le code (`App.jsx` l. 12727) ; à voir à l'écran | code ; écran à faire | ouvert (écran) | — |
+
 Refaire le calcul : `compte4/reprise-1224/outils-coord2/inventaire/graph.py` (moins d'une minute).
