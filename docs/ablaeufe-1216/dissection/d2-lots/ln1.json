@@ -547,7 +547,7 @@
     [
      1,
      133,
-     "« Pflichtangaben nachtragen » (ln:pflicht_liste) : liste des documents « zu ergänzen » par Kasten (pflichtListe.js), filtre par art, gestes de navigation (Dokument öffnen, → Kundenstammdaten, → Wochenplan) ; sous ln:pflicht_liste_typ + darfBetriebsregeln, confirmation du LNW-Typ d'un Kunde en deux temps → kundenTypSetzen puis setStammdaten (écriture de l'hôte, non vue par l'extracteur) ; toast. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+     "« Pflichtangaben nachtragen » (ln:pflicht_liste) : liste des documents « zu ergänzen » par Kasten (pflichtListe.js), filtre par art, gestes de navigation (Dokument öffnen, → Kundenstammdaten, → Wochenplan) ; sous ln:pflicht_liste_typ + darfBetriebsregeln, confirmation du LNW-Typ d'un Kunde en deux temps → kundenTypSetzen puis setStammdaten (écriture de l'hôte, non vue par l'extracteur) ; toast. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

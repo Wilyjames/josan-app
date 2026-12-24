@@ -355,6 +355,26 @@
     ]
    ]
   },
+  "src/modules/lohn/klaerungPerson.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Wessen Klärungsfall: neue Fälle tragen die maId einer bekannten Person. Verglichen wird über sie nur mit lohn:gruppe_maid_1122 und zwei echten Nummern, sonst über den Namen (im Zweifel hält der Fall). Auswahl und Text für gleiche Namen. Rein, schreibt nichts (MA-2 24.12)."
+    ]
+   ]
+  },
+  "src/lib/zelleSid1224.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Schalter zeitbefund:abrechnung_folgt_schicht_1224 (AUS): die Abrechnung wird über die sid der Schicht gefunden, nicht über den Platz des Kastens; eine doppelte sid zählt nicht, dann entscheidet der Platz. Rein, schreibt nichts."
+    ]
+   ]
+  },
   "src/modules/lohn/zeilenLauf1223.js": {
    "lignes": 41,
    "tranches": [

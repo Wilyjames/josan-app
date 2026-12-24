@@ -17,7 +17,7 @@
     [
      1,
      165,
-     "HF15/HF16 (17.11) : liste pure des pièces « zu ergänzen » groupées par Kasten avec la nature de chaque Pflicht ouverte (pflichtArt : lnwTyp, sakra, auftraggeber, anr, akte, eigentum, ausfall, funktion, sonst) et le geste qui la ferme (GESTEN, ziel kunde|plan|dokument). Schalter ln:pflicht_liste et ln:pflicht_liste_typ (AUS par défaut) lus par schalterAn. kundenTypSetzen est une porte pure qui rend de nouvelles stammdaten via kundeSetzen (lib/kunden.js) : l'écriture réelle est chez l'appelant. Aucun appel d'écriture, aucun événement détecté seul : c'est une lecture d'état exploitable par un jumeau (kundenOhneTyp = déclencheur possible). · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+     "HF15/HF16 (17.11) : liste pure des pièces « zu ergänzen » groupées par Kasten avec la nature de chaque Pflicht ouverte (pflichtArt : lnwTyp, sakra, auftraggeber, anr, akte, eigentum, ausfall, funktion, sonst) et le geste qui la ferme (GESTEN, ziel kunde|plan|dokument). Schalter ln:pflicht_liste et ln:pflicht_liste_typ (AUS par défaut) lus par schalterAn. kundenTypSetzen est une porte pure qui rend de nouvelles stammdaten via kundeSetzen (lib/kunden.js) : l'écriture réelle est chez l'appelant. Aucun appel d'écriture, aucun événement détecté seul : c'est une lecture d'état exploitable par un jumeau (kundenOhneTyp = déclencheur possible). · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

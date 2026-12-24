@@ -1404,7 +1404,7 @@
       "folgende": [
         "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:415)",
         "kraftstoff.lohnabzugVorschlagen — la différence au compte remonte en Saldo (src/modules/kraftstoff/components/LeitstandBelege.jsx:633)",
-        "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:215)"
+        "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:216)"
       ],
       "profil": "kraftstoff",
       "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:517",
@@ -3006,7 +3006,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:141)",
         "knopf_de": "Freigabe bestätigen"
       },
@@ -3037,7 +3037,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
         "komponente": "LexofficeStatus sous la clé Vorschau (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:141)",
         "knopf_de": "Freigabe bestätigen"
       },
@@ -3066,7 +3066,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:142)",
         "knopf_de": "Erneute Freigabe bestätigen"
       },
@@ -3095,7 +3095,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:143)",
         "knopf_de": "Korrektur speichern"
       },
@@ -3124,7 +3124,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:140)",
         "knopf_de": "Doch senden bestätigen"
       },
@@ -3153,8 +3153,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:199",
-        "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:158)",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:200",
+        "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:159)",
         "knopf_de": "Als erledigt markieren"
       },
       "ausloeser": "klick",

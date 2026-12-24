@@ -30845,7 +30845,7 @@
   {
    "quelle": "D4",
    "id": "D4.zeitbefund.27",
-   "was": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:691, :728) — ancres de paie 2",
+   "was": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:699, :728) — ancres de paie 2",
    "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:113",
    "art": "stufe",
    "standard": 0,

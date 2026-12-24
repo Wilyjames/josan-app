@@ -86,7 +86,7 @@
     [
      1,
      32,
-     "freigabeVorabSperre: gleiche Reihenfolge wie die Tür lohnRepository.freigeben — Monat zu, offene Klärung der Person (offeneFaelleFuerPerson), Schichten ohne Stundensatz — liefert Sperrtext; ruecknahmeVorabSperre nur Monat zu. Rein, schreibt nichts; Gardenspiegel der Freigabe (Schutz garde, Tür bleibt Richter)."
+     "freigabeVorabSperre: gleiche Reihenfolge wie die Tür lohnRepository.freigeben — Monat zu, offene Klärung der Person (offeneFaelleFuerPerson), Schichten ohne Stundensatz — liefert Sperrtext; ruecknahmeVorabSperre nur Monat zu. Rein, schreibt nichts; Gardenspiegel der Freigabe (Schutz garde, Tür bleibt Richter). · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -546,7 +546,7 @@
     [
      1,
      132,
-     "Prüfassistent: lohnZeilenAus (Vorschüsse, Kraftstoff, statusMap), lohnAnomalien mit heute, lohnSimulation, vormonatVergleich, lohnBlocker (schwere + ohne Satz), pruefPunkte; useLohnPruefMelden(punkte, monat) (Z.101) meldet unter zwilling:lohn_pruefung_1213 nur Ursachen-Typ und Rollen als Sinn lohn_pruefung an die Zwillings-Warteschlange = einziges Zwillings-Signal dieses Lots (Stufe 1 Informieren). beifahrerKopf mit Abschluss-Stand, pruefGedaechtnis aus Vormonaten. Kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
+     "Prüfassistent: lohnZeilenAus (Vorschüsse, Kraftstoff, statusMap), lohnAnomalien mit heute, lohnSimulation, vormonatVergleich, lohnBlocker (schwere + ohne Satz), pruefPunkte; useLohnPruefMelden(punkte, monat) (Z.101) meldet unter zwilling:lohn_pruefung_1213 nur Ursachen-Typ und Rollen als Sinn lohn_pruefung an die Zwillings-Warteschlange = einziges Zwillings-Signal dieses Lots (Stufe 1 Informieren). beifahrerKopf mit Abschluss-Stand, pruefGedaechtnis aus Vormonaten. Kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      133,
@@ -556,7 +556,7 @@
     [
      239,
      387,
-     "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
+     "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -616,12 +616,12 @@
     [
      200,
      333,
-     "LohnabzuegeTab: Rechte darfZurueck (abschluss) und darfAbzug = darfLohn(lohn_abzuege) mit schreibRechte (Z.215, Z.220); useLohnabzuege, useAzkAuszahlung, useLohnAusgleich; Vorschüsse via sonstigeAntraegeRepository.uebersicht (Z.242) mit abzugStand (fällig am 15., überfällig); bestätigte Fuhrpark-Abzüge unter abzugAllesAn; verfuegbarFuer = Brutto des Zielmonats minus schon Abgezogenes (abzugVerfuegbar) als Plafond. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "LohnabzuegeTab: Rechte darfZurueck (abschluss) und darfAbzug = darfLohn(lohn_abzuege) mit schreibRechte (Z.215, Z.220); useLohnabzuege, useAzkAuszahlung, useLohnAusgleich; Vorschüsse via sonstigeAntraegeRepository.uebersicht (Z.242) mit abzugStand (fällig am 15., überfällig); bestätigte Fuhrpark-Abzüge unter abzugAllesAn; verfuegbarFuer = Brutto des Zielmonats minus schon Abgezogenes (abzugVerfuegbar) als Plafond. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      334,
      455,
-     "abziehen: Sperre solange AZK-Kette fehlt (Z.348), frage gefahr (Z.349), abzugBestaetigenMitAusweg → sonstigeAntraegeRepository.vorschussAbziehen mit rolle, schreibRechte, verfuegbar (Plafond), monat/ausweg (Z.367) — Schreibgeste antraege.vorschussAbziehen, Profil lohn; Toast mit tatsächlich abgezogenem Betrag. stornieren → abzugStornieren mit Grund, Rolle, schreibRechte (Z.446). Stufe 3; die Fälligkeit am 15. (Frist) wird nur angezeigt, nicht ausgelöst. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "abziehen: Sperre solange AZK-Kette fehlt (Z.348), frage gefahr (Z.349), abzugBestaetigenMitAusweg → sonstigeAntraegeRepository.vorschussAbziehen mit rolle, schreibRechte, verfuegbar (Plafond), monat/ausweg (Z.367) — Schreibgeste antraege.vorschussAbziehen, Profil lohn; Toast mit tatsächlich abgezogenem Betrag. stornieren → abzugStornieren mit Grund, Rolle, schreibRechte (Z.446). Stufe 3; die Fälligkeit am 15. (Frist) wird nur angezeigt, nicht ausgelöst. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      456,
@@ -631,7 +631,7 @@
     [
      561,
      653,
-     "Rücknahme je Abzugszeile mit Pflichtgrund (darfAbzug), Stornohistorie; Abschnitt Kraftstoff-Abzüge mit Summen offen/abgezogen, Skelett, Lesefehler, AbzugZeile je Vorschlag; FuhrparkAbzuegeTeil (Z.650, T07, nur unter fuhrpark:bussgeld_abzug). Nur Anzeige und Klick-Auslöser. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rücknahme je Abzugszeile mit Pflichtgrund (darfAbzug), Stornohistorie; Abschnitt Kraftstoff-Abzüge mit Summen offen/abgezogen, Skelett, Lesefehler, AbzugZeile je Vorschlag; FuhrparkAbzuegeTeil (Z.650, T07, nur unter fuhrpark:bussgeld_abzug). Nur Anzeige und Klick-Auslöser. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -696,7 +696,7 @@
     [
      1213,
      1309,
-     "Banner Freigabe wartet auf Klärung, Ausgleich aus wieder geöffnetem/alt ausgezahltem Monat, bereits ausgezahlt, Abweichung seit Abschluss (Monat neu abschließen empfohlen, kein Signal); SammelFreigabeKnopf und SammelRuecknahmeKnopf (Z.1216-1217) mit gesperrt-Prädikat und monatZu; Tabelle FragmentRow je Zeile mit frei, dokSperre, vorab (lohnZeileVorab), Freigabe-Callbacks (Z.1238-1246); Summenzeile über freigabeSumme. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+     "Banner Freigabe wartet auf Klärung, Ausgleich aus wieder geöffnetem/alt ausgezahltem Monat, bereits ausgezahlt, Abweichung seit Abschluss (Monat neu abschließen empfohlen, kein Signal); SammelFreigabeKnopf und SammelRuecknahmeKnopf (Z.1216-1217) mit gesperrt-Prädikat und monatZu; Tabelle FragmentRow je Zeile mit frei, dokSperre, vorab (lohnZeileVorab), Freigabe-Callbacks (Z.1238-1246); Summenzeile über freigabeSumme. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1310,

@@ -1129,7 +1129,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onExport/onHerunterladen/onTeilen → dokumentAblage.exportieren (src/lib/dokument/ablage.js:1842) : PDF rangé + journal de circulation (umlauf heruntergeladen/teilen_angefragt)"
+     "cible": "onExport/onHerunterladen/onTeilen → dokumentAblage.exportieren (src/lib/dokument/ablage.js:1844) : PDF rangé + journal de circulation (umlauf heruntergeladen/teilen_angefragt)"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -1165,7 +1165,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onAppSenden → dokumentAblage.versenden (src/lib/dokument/ablage.js:1912) : cloches aux destinataires + umlauf app_gesendet"
+     "cible": "onAppSenden → dokumentAblage.versenden (src/lib/dokument/ablage.js:1914) : cloches aux destinataires + umlauf app_gesendet"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -1193,7 +1193,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onRueckgabe → dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1792) : fichier rangé, document « zurück erhalten »"
+     "cible": "onRueckgabe → dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1794) : fichier rangé, document « zurück erhalten »"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -1231,7 +1231,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onZustand → dokumentAblage.zustand (src/lib/dokument/ablage.js:1729) + Verlauf du document"
+     "cible": "onZustand → dokumentAblage.zustand (src/lib/dokument/ablage.js:1731) + Verlauf du document"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -1281,7 +1281,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onArchivieren → dokumentAblage.archivieren (src/lib/dokument/ablage.js:1767)"
+     "cible": "onArchivieren → dokumentAblage.archivieren (src/lib/dokument/ablage.js:1769)"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -1307,7 +1307,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onKorrigieren → dokumentAblage.korrigieren (src/lib/dokument/ablage.js:792)"
+     "cible": "onKorrigieren → dokumentAblage.korrigieren (src/lib/dokument/ablage.js:793)"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) › Bearbeiten (LnwBearbeiten)",
@@ -1333,7 +1333,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onFreigeben → dokumentAblage.freigeben (src/lib/dokument/ablage.js:1003) : décision rangée avec le PDF contrôlé"
+     "cible": "onFreigeben → dokumentAblage.freigeben (src/lib/dokument/ablage.js:1005) : décision rangée avec le PDF contrôlé"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -1361,7 +1361,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onUnterschreiben → dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2154) ; dernière zone → retour automatique au LN-Manager"
+     "cible": "onUnterschreiben → dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2156) ; dernière zone → retour automatique au LN-Manager"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) (chez le Sakra : MaDokument)",
@@ -1441,7 +1441,7 @@
    "ecrit": [
     {
      "art": "befehl",
-     "cible": "onKorrekturAnfordern → dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1130) : tâche au LN-Manager"
+     "cible": "onKorrekturAnfordern → dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1132) : tâche au LN-Manager"
     }
    ],
    "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
@@ -2832,7 +2832,7 @@
      "profil": "mitarbeiter",
      "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisch",
-     "auto_beleg": "src/lib/dokument/ablage.js:2154 (unterschreiben : retour automatique à la dernière signature)",
+     "auto_beleg": "src/lib/dokument/ablage.js:2156 (unterschreiben : retour automatique à la dernière signature)",
      "regel": {
       "akteur": "autopilot",
       "daten": "dernière zone signée",
@@ -2848,11 +2848,11 @@
       "5": "idem"
      },
      "ausfuehrung": {
-      "1": "src/lib/dokument/ablage.js:2154",
-      "2": "src/lib/dokument/ablage.js:2154",
-      "3": "src/lib/dokument/ablage.js:2154",
-      "4": "src/lib/dokument/ablage.js:2154",
-      "5": "src/lib/dokument/ablage.js:2154"
+      "1": "src/lib/dokument/ablage.js:2156",
+      "2": "src/lib/dokument/ablage.js:2156",
+      "3": "src/lib/dokument/ablage.js:2156",
+      "4": "src/lib/dokument/ablage.js:2156",
+      "5": "src/lib/dokument/ablage.js:2156"
      }
     }
    ],
@@ -2868,7 +2868,7 @@
     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:899"
    },
    "erkennung": {
-    "heute": "src/lib/dokument/ablage.js:2154",
+    "heute": "src/lib/dokument/ablage.js:2156",
     "brancher": ""
    },
    "signal_aus": [

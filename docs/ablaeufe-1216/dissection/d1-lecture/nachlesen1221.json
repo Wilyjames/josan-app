@@ -602,7 +602,7 @@
     [
      1,
      41,
-     "Neuf, lu en entier le 24.12 : les phrases de l'INFO-STANDARD du Plan (réponse attendue, Ist en contrôle, fonction en clair, numéros) ; pur."
+     "Neuf, lu en entier le 24.12 : les phrases de l'INFO-STANDARD du Plan (réponse attendue, Ist en contrôle, fonction en clair, numéros) ; pur. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -683,6 +683,16 @@
      1,
      24,
      "Neuf, lu en entier le 24.12 : usePasswortNeu, une règle pour deux écrans (10 caractères, deux fois pareil, double clic = un appel, l'erreur garde la saisie). N'écrit rien elle-même. Pas de défaut trouvé."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/abwesendNachMaId1224.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Neuf, lu en entier le 24.12 (abwesenheit:nach_maid_1224, livrée AUS) : une absence appartient au numéro de la personne ; il faut deux numéros connus, sinon le nom décide comme hier ; un numéro n'est repris d'un nom que si une seule fiche le porte. Lit seulement, n'écrit rien. Éteinte : la lecture d'hier telle quelle. Pas de défaut trouvé."
     ]
    ]
   }

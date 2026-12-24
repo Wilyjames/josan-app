@@ -28569,7 +28569,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeFreigeben",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:186",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28592,7 +28592,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeVorschauSenden",
      "geste": "src/modules/kraftstoff/lexofficeVorschau1214.js:145",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28615,7 +28615,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeDochSenden",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:494",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28638,7 +28638,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeErledigt",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:507",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:199",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:200",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28692,7 +28692,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeErneutFreigeben",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:202",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28715,7 +28715,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeBearbeiten",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:218",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:215",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:216",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -31596,7 +31596,7 @@
      ],
      "gesteId": "unterkunft.kautionBuchen",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:176",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:52",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:53",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -31637,7 +31637,7 @@
      ],
      "gesteId": "unterkunft.schluesselAusgeben",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:177",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:55",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:56",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -31670,7 +31670,7 @@
      ],
      "gesteId": "unterkunft.protokollAnlegen",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:179",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:60",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:61",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -31703,7 +31703,7 @@
      ],
      "gesteId": "unterkunft.schluesselZurueck",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:178",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:83",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:84",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -41601,7 +41601,7 @@
     "d4_zeitbefund_nachtrag"
    ],
    "weiterOffen": [
-    "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:776) fait commander le décompte",
+    "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:784) fait commander le décompte",
     "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:169)"
    ]
   },
@@ -51922,8 +51922,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:720",
-     "geste": "src/lib/dokument/ablage.js:720",
+     "gesteId": "scan.src/lib/dokument/ablage.js:721",
+     "geste": "src/lib/dokument/ablage.js:721",
      "schirm": "src/legacy/App.jsx:898",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -51951,8 +51951,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:660",
-     "geste": "src/lib/dokument/ablage.js:660",
+     "gesteId": "scan.src/lib/dokument/ablage.js:661",
+     "geste": "src/lib/dokument/ablage.js:661",
      "schirm": "src/modules/ln/components/LnwTab.jsx:337",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -51980,8 +51980,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:792",
-     "geste": "src/lib/dokument/ablage.js:792",
+     "gesteId": "scan.src/lib/dokument/ablage.js:793",
+     "geste": "src/lib/dokument/ablage.js:793",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:708",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52012,8 +52012,8 @@
       }
      ],
      "profil": "mitarbeiter",
-     "gesteId": "scan.src/lib/dokument/ablage.js:1130",
-     "geste": "src/lib/dokument/ablage.js:1130",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1132",
+     "geste": "src/lib/dokument/ablage.js:1132",
      "schirm": "src/components/MaDokument.jsx:257",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52033,8 +52033,8 @@
       }
      ],
      "profil": "mitarbeiter",
-     "gesteId": "scan.src/lib/dokument/ablage.js:1246",
-     "geste": "src/lib/dokument/ablage.js:1246",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1248",
+     "geste": "src/lib/dokument/ablage.js:1248",
      "schirm": "src/components/MaDokument.jsx:175",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52073,8 +52073,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1358",
-     "geste": "src/lib/dokument/ablage.js:1358",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1360",
+     "geste": "src/lib/dokument/ablage.js:1360",
      "schirm": "src/modules/material/components/MaterialVorschlaege.jsx:201",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52108,8 +52108,8 @@
      "auch": [
       "statistiker"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1699",
-     "geste": "src/lib/dokument/ablage.js:1699",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1701",
+     "geste": "src/lib/dokument/ablage.js:1701",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:919",
      "bereich": "projekte",
      "recht": "appelant",
@@ -52148,8 +52148,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1729",
-     "geste": "src/lib/dokument/ablage.js:1729",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1731",
+     "geste": "src/lib/dokument/ablage.js:1731",
      "schirm": "src/modules/ln/components/LnPostfach.jsx:905",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52183,8 +52183,8 @@
      "auch": [
       "statistiker"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1792",
-     "geste": "src/lib/dokument/ablage.js:1792",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1794",
+     "geste": "src/lib/dokument/ablage.js:1794",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:918",
      "bereich": "projekte",
      "recht": "appelant",
@@ -52223,8 +52223,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1842",
-     "geste": "src/lib/dokument/ablage.js:1842",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1844",
+     "geste": "src/lib/dokument/ablage.js:1844",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:756",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52252,8 +52252,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1912",
-     "geste": "src/lib/dokument/ablage.js:1912",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1914",
+     "geste": "src/lib/dokument/ablage.js:1914",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:696",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52281,8 +52281,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:2077",
-     "geste": "src/lib/dokument/ablage.js:2077",
+     "gesteId": "scan.src/lib/dokument/ablage.js:2079",
+     "geste": "src/lib/dokument/ablage.js:2079",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:677",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52310,8 +52310,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1003",
-     "geste": "src/lib/dokument/ablage.js:1003",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1005",
+     "geste": "src/lib/dokument/ablage.js:1005",
      "schirm": "src/modules/ln/components/LnPostfach.jsx:676",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52339,8 +52339,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1625",
-     "geste": "src/lib/dokument/ablage.js:1625",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1627",
+     "geste": "src/lib/dokument/ablage.js:1627",
      "schirm": "src/modules/ln/components/LnPostfach.jsx:689",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52368,8 +52368,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1767",
-     "geste": "src/lib/dokument/ablage.js:1767",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1769",
+     "geste": "src/lib/dokument/ablage.js:1769",
      "schirm": "src/modules/ln/components/LnPostfach.jsx:501",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52559,8 +52559,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:244",
-     "geste": "src/lib/dokument/ablage.js:244",
+     "gesteId": "scan.src/lib/dokument/ablage.js:245",
+     "geste": "src/lib/dokument/ablage.js:245",
      "schirm": "src/modules/ln/components/LnPostfach.jsx:1282",
      "bereich": "dateien",
      "recht": "chemin du fichier",

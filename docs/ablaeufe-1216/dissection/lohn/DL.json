@@ -304,7 +304,9 @@
   "src/modules/lohn/vertragAbFrage.js",
   "src/modules/lohn/zeilenLauf1223.js",
   "src/modules/lohn/auszahlung1224.js",
-  "src/modules/lohn/tagBezahlt1224.js"
+  "src/modules/lohn/tagBezahlt1224.js",
+  "src/modules/lohn/klaerungPerson.js",
+  "src/lib/zelleSid1224.js"
  ],
  "stufen": [
   {
@@ -339,8 +341,8 @@
    7,
    8
   ],
-  "fichiers": 303,
-  "lignes": 55715
+  "fichiers": 305,
+  "lignes": 55832
  },
  "gestes": [
   {
@@ -2723,7 +2725,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "fuhrpark",
-   "recht": "src/modules/fuhrpark/lohnEntscheidung.js:39",
+   "recht": "src/modules/fuhrpark/lohnEntscheidung.js:40",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -2731,7 +2733,7 @@
    "notiz": "D5bis, DL.lohn.fuhrparkAbzugEntscheiden",
    "aktiv": true,
    "wo": [
-    "src/modules/fuhrpark/lohnEntscheidung.js:32"
+    "src/modules/fuhrpark/lohnEntscheidung.js:33"
    ]
   },
   {
@@ -6560,10 +6562,10 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Fuhrpark liest den Entscheid ohne Betrag über RPC",
-     "beleg": "src/modules/fuhrpark/lohnEntscheidung.js:32",
+     "beleg": "src/modules/fuhrpark/lohnEntscheidung.js:33",
      "schreibt": "nichts (RPC fuhrpark_abzug_entscheid_status)",
      "auch": [],
-     "rechtZeile": "src/modules/fuhrpark/lohnEntscheidung.js:39",
+     "rechtZeile": "src/modules/fuhrpark/lohnEntscheidung.js:40",
      "stufen": {
       "1": "Regler ohne Wirkung: -",
       "2": "Regler ohne Wirkung: -",
@@ -6581,7 +6583,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/fuhrpark/lohnEntscheidung.js:33"
+      "beleg": "src/modules/fuhrpark/lohnEntscheidung.js:34"
      },
      "schutz": null
     },
