@@ -1,6 +1,7 @@
 // Die ruhige Seite am Telefon (Schalter zwilling:ruhe_1224, ruhe-telefon.js, blatt.js). Ordre du Chef, 24.12.2026, 14:32.
 //   PS_NUR=390|360 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-61-ruhe-telefon.mjs
-import { mitD3, probe } from './lib.mjs';
+import { direktDa, mitD3, probe } from './lib.mjs';
+if (!direktDa) { console.log('test-61-ruhe-telefon: nur mit PS_DIREKT'); process.exit(2); }
 /* Was das Auge beim Öffnen bekommt: Knöpfe und Wörter, die wirklich zu sehen sind (nicht verdeckt, nicht nur für die Stimme) */
 const ZAEHLE = () => {
   const da = e => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }), farbig = q => { const s = getComputedStyle(q); return s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none'; };
