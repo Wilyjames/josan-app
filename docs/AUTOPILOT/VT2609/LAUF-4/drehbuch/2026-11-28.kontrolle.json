@@ -14638,7 +14638,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_angenommen",
-      "quelle": "src/lib/dokument/ablage.js:1649"
+      "quelle": "src/lib/dokument/ablage.js:1651"
      },
      "gelesen": "une seule décision angenommen pour la version courante et une seule ligne ausgangsdokument_angenommen"
     },
@@ -14811,7 +14811,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_angenommen",
-    "quelle": "src/lib/dokument/ablage.js:1649",
+    "quelle": "src/lib/dokument/ablage.js:1651",
     "werte": [
      {
       "was": "collision du magasin",
@@ -14851,7 +14851,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_angenommen",
-     "quelle": "src/lib/dokument/ablage.js:1649",
+     "quelle": "src/lib/dokument/ablage.js:1651",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -54707,7 +54707,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_genannten_mangel",
-    "quelle": "src/lib/dokument/ablage.js:1686"
+    "quelle": "src/lib/dokument/ablage.js:1688"
    },
    "lesen": [
     {
@@ -54729,7 +54729,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_genannten_mangel",
-     "quelle": "src/lib/dokument/ablage.js:1686"
+     "quelle": "src/lib/dokument/ablage.js:1688"
     }
    ],
    "deckt": [
@@ -54835,7 +54835,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "nicht_angenommen",
-      "quelle": "src/lib/dokument/ablage.js:1692"
+      "quelle": "src/lib/dokument/ablage.js:1694"
      },
      "gelesen": "le second appel trouve une dernière décision qui n'est plus l'acceptation (la correction vient d'être posée) et refuse nicht_angenommen : une seule reprise"
     },
