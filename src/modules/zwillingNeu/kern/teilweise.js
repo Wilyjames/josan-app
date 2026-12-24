@@ -3,7 +3,7 @@
 // n'étaient ni le vrai nombre, ni un minimum. Il ne mesure plus et ne publie plus ; il lit le nombre complet qu'un autre a mesuré, sans « mindestens ». Personne n'a
 // mesuré : « nicht gelesen », jamais un 0 ni un chargement sans fin. Aucun droit n'est élargi : le serveur choisit les faits qu'il donne. PUR.
 import { ansichtenVon } from "../../../lib/roles.js";
-import { fuerAlle } from "./nachweisName.js";
+import { fuerAlle } from "./nachweisName.js"; import { regelFuer } from "../../zwillingZustand/werKann1224.js";
 
 /** Wie zwillingZustand/zustand.js#GESCHUETZT : solche Fakten gibt der Katalog nie weiter (der Test vergleicht). */
 export const SCHUTZ = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen", "lohn_pruefung", "krankmeldung"]);
@@ -26,11 +26,11 @@ export function ohneErsatzzahl(fakten, messung) {
 /**
  * @param roh      la file du serveur, brute (zwillingZustand)
  * @param messung  { gemessen: [regel], fakten: [{ id, regel }] } de ce navigateur ; null : rien encore
- * @returns { fakten, ungelesen: [regel] } — `ungelesen` : ni ce profil ne la mesure, ni un autre ne l'a fait savoir
+ * @returns { fakten, ungelesen: [regel] } — `ungelesen` : ni ce profil ne la mesure, ni un autre ne l'a fait savoir ; une règle qui n'est pas pour lui n'y est pas
  */
 export function eigeneSicht(profil, roh, messung, { alleWochen = false } = {}) {
   const fakten = ohneErsatzzahl(roh, messung);
-  return { fakten, ungelesen: fremdGemessen(profil, alleWochen).filter((r) => !fakten.some((f) => f && f.regel === r)) };
+  return { fakten, ungelesen: fremdGemessen(profil, alleWochen).filter((r) => regelFuer(profil, r) && !fakten.some((f) => f && f.regel === r)) };
 }
 
 /**

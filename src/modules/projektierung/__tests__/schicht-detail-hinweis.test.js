@@ -102,6 +102,6 @@ describe("Schicht-Detail · la source", () => {
     expect(zeile.trimEnd().endsWith(DIV), "la phrase ferme la ligne").toBe(true);
     const davor = zeile.slice(0, zeile.indexOf(DIV)).trim();
     expect(davor.startsWith("<SchichtProjektierung ") && davor.endsWith("/>"), "devant elle : le raccord, fermé").toBe(true);
-    expect(/[?]|&&|\|\|/.test(davor.replace(/\(verlaufAkteur\(\) \|\| \{\}\)/, "").replace(/\(kasten && kasten\.name\) \|\| ""/, "").replace(/datum \|\| null/, "")), "aucun ternaire ni garde autour de la phrase").toBe(false);
+    expect(/[?]|&&|\|\|/.test(davor.replace(/\(verlaufAkteur\(\) \|\| \{\}\)/, "").replace(/\(kasten && kasten\.name\) \|\| ""/, "").replace(/\(kasten && kasten\.status\) \|\| ""/, "").replace(/datum \|\| null/, "")), "aucun ternaire ni garde autour de la phrase").toBe(false);
   });
 });

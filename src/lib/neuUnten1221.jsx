@@ -33,10 +33,6 @@ export const OBEN_NEU = [
   A("stammdaten.planung_nach_vertrag"),                          // Stammdaten : réglage ajouté par clé
 ];
 
-/** A4 24.12 (Chef : « tu me les remets ») : une carte qui porte un GESTE DE TRAVAIL garde sa place d'avant ; seule l'information descend.
- *  [la carte, le bouton]. Sans son bouton, la carte n'est qu'une information : en bas, comme les autres. */
-export const ARBEIT_OBEN = [["zwilling.fuhrpark", "zwilling.fz-vorschlag"]];   // Fuhrpark : « Vorschlag übernehmen »
-
 const C = ".content";
 /** Niveau 2 — conteneurs d'écran (d'origine) où une clé glisse un bloc en tête : [conteneur, blocs ajoutés, en colonne ?].
  *  « en colonne » seulement pour un conteneur relevé en `block` (les autres sont déjà flex : seul `order` est posé). */
@@ -52,8 +48,8 @@ export const INNEN = [
 const JOSAN_ENDE = A("josan-band-ende");
 
 /** Lage (lage.schirm) : Gruß et Leitstand (ordre du Chef) en tête ; origine ; ajouts ; Josan / Lage V2 / Zähler / Stamm ;
- *  « Mehr » en dernier. */
-const L = '[data-anker="lage.schirm"]'.repeat(2);   // doublée : passe devant css:v2_lage_desktop_ordre_1221 (posée plus loin)
+ *  « Mehr » en dernier. lage.rest : le bas de la même page sous josan:zwilling_eins_1223, avec le même ordre. */
+const L = ':is([data-anker="lage.schirm"],[data-anker="lage.rest"])'.repeat(2);   // doublée : passe devant css:v2_lage_desktop_ordre_1221 (posée plus loin)
 const LAGE_ORIGIN = A("lage.kopf", "entlasten.gruss", "zwilling.leitstand", "start.aufgaben", "start.mehr");
 
 export function neuUntenCss() {
@@ -61,16 +57,19 @@ export function neuUntenCss() {
   z.push(`${C}{display:flex;flex-direction:column}`);
   z.push(`${C}>:is(${OBEN_NEU.join(",")}){order:1}`);
   z.push(`${C}>${JOSAN_ENDE}{order:2}`);
-  for (const [karte, knopf] of ARBEIT_OBEN) z.push(`${C}>${A(karte)}:has(${A(knopf)}){order:0}`);
   for (const [box, neu, spalte] of INNEN) {
     if (spalte) z.push(`${C} ${box}{display:flex;flex-direction:column}`);
     z.push(`${C} ${box}>:is(${neu}){order:1}`);
   }
+  // Durchführung (24.12, Chef : « tu me les remets ») : « gesammelt feststellen » est un geste de travail, sa carte garde sa place
+  // au-dessus des « Beendete Schichten ». Sans son bouton, elle informe seulement : en bas, comme les autres.
+  z.push(`${C} .kf-lt>${A("zwilling.durchfuehrung-abgleich")}:has(${A("zwilling.gesammelt-feststellen")}){order:0}`);
   z.push(`${L}>:is(${A("entlasten.gruss", "lage.kopf")}){order:-2}`);
   z.push(`${L}>${A("zwilling.leitstand")}{order:-1}`);
   z.push(`${L}>:not(style,${LAGE_ORIGIN},.sx-raster){order:1}`);
   z.push(`${L}>:is(${A("lage.heute.buero", "v2.lage.voll", "v2.lage.tafel", "v2.stammqualitaet")}){order:2}`);
   z.push(`${L}>${A("start.mehr")}{order:3}`);
+  z.push(`${A("lage.rest").repeat(2)}>.sx-raster{order:-2}`);   // le bas de la Lage (24.12) : la Kette est déjà au-dessus, le travail du jour vient d'abord
   return z.join("\n");
 }
 

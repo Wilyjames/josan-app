@@ -151,6 +151,25 @@ describe("B6, B7, B8 · créer les Schichten depuis le plan", () => {
   });
 });
 
+it("B8 bis (24.12) · « werktags » : die Feiertage des Bundeslandes der Baustelle sind keine Werktage; ohne Land nur die bundesweiten", async () => {
+  const { keinWerktag } = await import("../werktag1224.js"); const sd = (land) => ({ baustellenAdrFelder: { "Bf Nord": { bundesland: land } } });
+  const f = (d, land) => { const x = keinWerktag(d, { stammdaten: sd(land), namen: ["Bf Nord"] }); return x && x.grund + ":" + x.land; };
+  expect([f("2026-06-04", "HE"), f("2026-06-04", "SN"), f("2026-06-04", ""), f("2026-04-03", ""), f("2026-04-05", "HE"), f("2026-06-06", "HE")]).toEqual(["feiertag:Hessen", null, null, "feiertag:", "sonntag:", null]);   // Fronleichnam, Karfreitag, Ostersonntag, ein Samstag
+  // Freitag 20.03.2026 ist Werktag; der Plan wird auf die Karwoche gelegt: Karfreitag 03.04.2026
+  const t = S.serieTage({ soll: { geltung: { von: "2026-03-30", bis: "2026-04-05" } }, heute: "2026-03-30", weeks: [woche("2026-03-30", [])], namen: ["Bf Nord"], stammdaten: sd("HE"),
+    zeiten: { fenster: [{ art: "taeglich", werktags: true, vonTag: "2026-03-30", bisTag: "2026-04-05", vonZeit: "08:00", bisZeit: "16:00" }] } }).tage;
+  expect(t.filter((x) => x.vorwahl).map((x) => x.datum)).toEqual(["2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-04"]); expect(t[4]).toMatchObject({ feiertag: true, grund: null });
+});
+
+it("B8 bis · die Schicht am Feiertag sagt, warum; dieselbe Schicht ohne den Zusatz « werktags » passt", async () => {
+  const { kontrolleSatz } = await import("../hinweisTextKontrolle.js"); const M = "2026-03-30";
+  const zeile = (dauer, stammdaten = null) => { const m = planMit({}); Object.assign(m.kopf, JSON.parse(JSON.stringify(m.kopf).replaceAll("20.03.2026", "30.06.2026").replaceAll("2026-03-20", "2026-06-30"))); m.abschnitte1[0].dauer = dauer; const { dossier } = dossierMit({ modell: m });
+    return thema(planKontrolle({ dossier, weeks: [woche(M, [kasten({ tage: { 4: {} } })])], heute: M, stammdaten }).schichten[0], "arbeitszeit"); };
+  const z = zeile("30.03.2026 - 10.04.2026, werktags 08:00 - 16:00 Uhr"); expect(z.map((x) => x.code)).toEqual(["schicht_an_feiertag"]);
+  expect(kontrolleSatz(z[0])).toBe("Der 03.04.2026 ist ein gesetzlicher Feiertag: Der Sicherungsplan erlaubt die Arbeiten nach Abschnitt 1.4 nur werktags (30.03.2026 - 10.04.2026, werktags 08:00 - 16:00 Uhr).");
+  expect(zeile("30.03.2026 - 10.04.2026, täglich 08:00 - 16:00 Uhr").map((x) => x.code)).toEqual(["in_arbeitszeit"]);
+});
+
 it("B12 · une Schicht annulée ne demande ni plan, ni matériel, ni heures ; le contrôle la montre encore", () => {
   const w = [woche(H, [kasten({ tage: { 1: {}, 2: { status: "Storniert" }, 3: { status: "Ausfallschicht unbezahlt" } } })])];
   expect(W.schichtenZumPlan(w, kopf()).schichten.map((s) => s.datum)).toEqual(["2026-03-10"]);

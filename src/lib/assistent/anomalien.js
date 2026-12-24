@@ -18,8 +18,9 @@
 //  l'élégance.
 //
 //  CE QU'IL REFUSE DE FAIRE, et c'est la moitié de son travail :
-//   · UNE SÉRIE TROP COURTE NE PRODUIT PAS D'ANOMALIE, elle le dit. Sur trois
-//     points, « le troisième sort » n'est pas une mesure, c'est une opinion.
+//   · CACHER SUR COMBIEN DE POINTS IL PARLE. Plus de nombre minimal inventé
+//     (ordre du Chef, 24.12.2026 ; hier cinq) : `gelesene` est toujours rendu.
+//     Un seul point ne sort de rien : il n'a pas de voisin.
 //   · UNE SÉRIE DONT DES POINTS NE SONT PAS LUS ne se juge pas en silence :
 //     les points manquants sont nommés, et le résultat dit sur combien de
 //     points il a travaillé.
@@ -37,15 +38,10 @@ export const GRUND = Object.freeze({
   NICHTS_GELESEN: "nichts_gelesen",
 });
 
-/**
- *  COMBIEN DE POINTS AU MINIMUM, et pourquoi ce nombre est ÉCRIT ici plutôt
- *  que choisi au cas par cas : en dessous de cinq points lus, la médiane se
- *  déplace d'un point à l'autre, et l'écart médian davantage encore. Le
- *  module le porte dans son résultat, et l'appelant peut l'élever ; il ne
- *  peut pas l'abaisser sous trois, parce qu'une médiane de deux points est
- *  leur moyenne et qu'on retomberait sur ce qu'on voulait éviter.
- */
-export const MINDEST_PUNKTE = 5;
+/** Dès le premier point lu (24.12.2026, hier cinq). L'appelant peut encore
+ *  demander plus ; le résultat le porte. Avec deux points, le calcul ne fait
+ *  sortir personne : chacun est aussi loin de leur milieu que l'autre. */
+export const MINDEST_PUNKTE = 1;
 /** Le seuil par défaut, en écarts médians. Il est NOMMÉ dans le résultat. */
 export const SCHWELLE = 3;
 
@@ -80,12 +76,12 @@ export function reiheMessen(punkte, { mindestens = MINDEST_PUNKTE, schwelle = SC
 
   const basis = {
     punkte: liste.length, gelesene: gelesen.length, ungelesen,
-    mindestens: Math.max(3, mindestens), schwelle,
+    mindestens: Math.max(1, mindestens), schwelle,
     median: null, streuung: null, ausreisser: [], gemessen: false, grund: null,
   };
 
   if (!gelesen.length) return { ...basis, grund: GRUND.NICHTS_GELESEN };
-  // UNE SÉRIE TROP COURTE NE REND PAS UNE ANOMALIE FRAGILE : elle rend son
+  // Seulement si l'appelant a demandé plus de points. UNE SÉRIE TROP COURTE NE REND PAS UNE ANOMALIE FRAGILE : elle rend son
   // motif. C'est la différence entre « je ne trouve rien » et « je ne peux
   // pas chercher », et les deux ne se disent pas de la même façon.
   if (gelesen.length < basis.mindestens) return { ...basis, grund: GRUND.ZU_KURZ };

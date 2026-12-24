@@ -17,7 +17,7 @@ import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import
 import { anzeigeTag } from "../../../lib/dates.js";
 import { SCHRITT_WORT } from "../wortlaut.js";
 import { fristGruppen } from "../../../lib/ketten/erneuerung.js";
-import { darfMedizin, geheim } from "../../zwillingNeu/kern/nachweisName.js";
+import { darfMedizin, DOKUMENT, geheim } from "../../zwillingNeu/kern/nachweisName.js";
 import AufgabenKetteBlock from "./AufgabenKetteBlock.jsx";
 
 /**
@@ -31,7 +31,7 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
   if (vorschlaege === undefined) return null;
   // 24.12 : une ligne par objet (fristGruppen). La personne est nommée : sans le droit, le nom d'une pièce médicale ne s'écrit pas à côté d'elle
   const gruppen = fristGruppen(vorschlaege), sieht = darfMedizin(drole);
-  const wort = (v) => (v.quelle === "fuehrerscheinLaeuftAb" ? tt("Führerschein") : v.quelle === "nachweisLaeuftAb" && !sieht && (v.medizinisch || (!v.typFrei && geheim(v.name, false))) ? tt("Pflichtnachweis") : v.name);
+  const wort = (v) => (v.quelle === "fuehrerscheinLaeuftAb" ? tt("Führerschein") : v.quelle === "nachweisLaeuftAb" && !sieht && (v.medizinisch || (!v.typFrei && geheim(v.name, false))) ? tt("Pflichtnachweis") : v.quelle === "nachweisLaeuftAb" && !sieht && v.typUnbekannt ? tt(DOKUMENT) : v.name);
   const kurz = (g) => [g.frist ? `${tt(g.fristen.length > 1 ? "Nächste" : "Frist")} ${anzeigeTag(g.frist)}` : tt("Keine Frist bekannt"), g.fristen.length > 1 ? `${g.fristen.length} ${tt("Fristen")}` : g.person ? wort(g.fristen[0]) : "",
     g.schichten ? `${g.schichten} ${tt(g.schichten === 1 ? "Schicht" : "Schichten")}` : ""].filter(Boolean).join(" · ");
   return (

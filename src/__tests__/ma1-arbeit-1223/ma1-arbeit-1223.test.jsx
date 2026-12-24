@@ -178,10 +178,12 @@ describe("⑪ ⑫ la nuit après minuit, et « Feierabend » refusé alors que �
   });
 });
 
-describe("⑬ « Ich komme? » ne se demande pas au conducteur", () => {
-  it("il n'a aucun bouton pour y répondre ; ses passagers gardent la question jusqu'à leur réponse", () => {
+describe("⑬ « Ich komme? » : le conducteur aussi, et il peut répondre (24.12., comme le 22.12.)", () => {
+  it("la question part avec sa réponse ; ses passagers gardent la leur jusqu'à leur réponse", () => {
     const f = { id: "f", status: "Bestätigt", datum: "2026-12-24", fahrer: { maId: "a", name: "Anna Probe" }, mitfahrer: [{ maId: "b", name: "Bodo Muster" }] };
-    expect(fgOffen([f], { maId: "a", name: "Anna Probe", heuteIso: "2026-12-23" })).toEqual([]);
+    expect(fgOffen([f], { maId: "a", name: "Anna Probe", heuteIso: "2026-12-23" })).toHaveLength(1);
+    expect(fgOffen([{ ...f, empfangen: { a: "2026-12-23T08:00:00Z" } }], { maId: "a", name: "Anna Probe", heuteIso: "2026-12-23" })).toEqual([]);
+    expect(readFileSync(new URL("../../modules/ma-profil/ProfilMaquette.jsx", import.meta.url), "utf8")).toContain('data-anker="ma-profil-fg-fahrer-komme"');
     expect(fgOffen([f], { maId: "b", name: "Bodo Muster", heuteIso: "2026-12-23" })).toHaveLength(1);
     expect(fgOffen([{ ...f, empfangen: { b: "2026-12-23T08:00:00Z" } }], { maId: "b", name: "Bodo Muster", heuteIso: "2026-12-23" })).toEqual([]);
   });

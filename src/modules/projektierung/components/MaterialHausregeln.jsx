@@ -13,6 +13,7 @@
 //  les bornes, repository.js les revérifie). Monté seulement quand la clé
 //  `projektierung:material_hausregeln` est allumée.
 // ============================================================
+import { wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js";
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { BEDARF_FELD, BEDARF_PARAMETER, POSTEN_AUSRUESTUNG, WARNGEBER_ZUBEHOER, bedarfHausWerte, bedarfWertFehler } from "../bedarf.js";
@@ -56,7 +57,7 @@ export function MaterialHausregeln({ haus, darfAendern, onSpeichern, toast }) {
     setSpeichert(true);
     try {
       const r = await onSpeichern(Object.keys(stand).length ? stand : undefined);
-      if (r === false) { if (toast) toast(tt("Die Vorgaben wurden nicht gespeichert.")); } else { setEntwurf(null); if (toast) toast(tt("Die Vorgaben des Hauses für das Material sind gespeichert.")); }
+      if (r === false) { if (toast) toast(tt("Die Vorgaben wurden nicht gespeichert.")); } else { setEntwurf(null); if (toast) toast(tt(wortOderWartet("Die Vorgaben des Hauses für das Material sind gespeichert.", "state:projektierung_regelwerk"))); }
     } finally { setSpeichert(false); }
   }
   const warum = !darfAendern ? "Dieses Profil darf die Rechenregeln des Hauses nicht ändern." : speichert ? "Die Vorgaben werden gerade gespeichert." : !geaendert ? "Es gibt keine Änderung zu speichern." : "";

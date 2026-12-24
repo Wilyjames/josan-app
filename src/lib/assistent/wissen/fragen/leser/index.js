@@ -20,5 +20,13 @@ import { ALLTAG } from "./alltag.js";
 import { MITARBEITER } from "./mitarbeiter.js";
 import { REST } from "./rest.js";
 import { EINSATZ } from "./einsatz.js";
+import { MEHR } from "./mehr.js";
+import { MEHR_LOHN } from "./mehrLohn.js";
+import { MEHR_FUHRPARK } from "./mehrFuhrpark.js"; import { MEHR_LN } from "./mehrLn.js"; import { MEHR_QUALITAET } from "./mehrQualitaet.js"; import { MEHR_STATISTIK } from "./mehrStatistik.js"; import { MEHR_PROJEKTE } from "./mehrProjekte.js";
+import { MEHR_MATERIAL } from "./mehrMaterial.js";
+import { MEHR_UNTERKUNFT } from "./mehrUnterkunft.js";
+import { MEHR_KRAFTSTOFF } from "./mehrKraftstoff.js";
+import { MEHR_PERSONEN } from "./mehrPersonen.js"; import { MEHR_SYSTEM } from "./mehrSystem.js";
+import { FUEHRT } from "./fuehrtNicht.js";
 
-export const LESER = Object.freeze({ ...PLANUNG, ...ALLTAG, ...PERSONEN, ...LN, ...LOHN, ...LOHN_GELD, ...LOHN_REKLAMATION, ...MEIN_VORSCHUSS, ...MATERIAL, ...FUHRPARK, ...KRAFTSTOFF, ...UNTERKUNFT, ...FAHRT, ...WIRTSCHAFT, ...PROJEKTE, ...QUALITAET, ...KOORDINATION, ...KOMMUNIKATION, ...DOKUMENTE, ...SYSTEM, ...MITARBEITER, ...REST, ...EINSATZ });
+export const LESER = Object.freeze({ ...PLANUNG, ...ALLTAG, ...PERSONEN, ...LN, ...LOHN, ...LOHN_GELD, ...LOHN_REKLAMATION, ...MEIN_VORSCHUSS, ...MATERIAL, ...FUHRPARK, ...KRAFTSTOFF, ...UNTERKUNFT, ...FAHRT, ...WIRTSCHAFT, ...PROJEKTE, ...QUALITAET, ...KOORDINATION, ...KOMMUNIKATION, ...DOKUMENTE, ...SYSTEM, ...MITARBEITER, ...REST, ...EINSATZ, ...MEHR, ...MEHR_LOHN, ...MEHR_FUHRPARK, ...MEHR_LN, ...MEHR_PROJEKTE, ...MEHR_STATISTIK, ...MEHR_QUALITAET, ...MEHR_MATERIAL, ...MEHR_UNTERKUNFT, ...MEHR_KRAFTSTOFF, ...MEHR_PERSONEN, ...MEHR_SYSTEM, ...FUEHRT });

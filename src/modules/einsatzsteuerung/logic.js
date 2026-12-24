@@ -4735,9 +4735,9 @@ export function prognoseGegenRealitaet({ ref = null, plan = {}, ist = {}, lagen 
 //
 //  TROIS GARDES, ET CHACUNE FERME UNE FAÇON DE SE TROMPER.
 //
-//  ① ASSEZ DE MESURES. Deux Schichten ne font pas une tendance. Sous le
-//     seuil, on ne dit rien — et on dit qu'on ne dit rien, plutôt que de
-//     laisser un chiffre s'afficher comme s'il valait quelque chose.
+//  ① LE NOMBRE DE MESURES, TOUJOURS DIT. Depuis le 24.12.2026 (ordre du
+//     Chef) l'écart se dit dès la première Schicht mesurée, avec « 1
+//     Messung » à côté : la personne juge ce que vaut le chiffre.
 //
 //  ② UN SENS COMMUN. Des écarts qui s'annulent (+30 %, −28 %, +25 %, −27 %)
 //     ont une moyenne proche de zéro et ne sont PAS un système : c'est de
@@ -4757,7 +4757,7 @@ export function prognoseGegenRealitaet({ ref = null, plan = {}, ist = {}, lagen 
 
 /** En dessous, on ne conclut pas. Réglable, mais posé ici pour être relu à
  *  un seul endroit — et pour qu'un changement soit une décision. */
-export const SYSTEMATIK_MIN_PROBEN = 5;
+export const SYSTEMATIK_MIN_PROBEN = 1;   // ordre du Chef, 24.12.2026 : plus de minimum inventé (hier 5) : la phrase dit sur combien de mesures
 
 /** Part des écarts qui doivent pointer dans le même sens. En dessous, c'est
  *  de l'imprécision, pas un biais. */
@@ -4835,7 +4835,7 @@ export function systematikText(befund, tt = (x) => x) {
   if (!b || !b.systematisch) return "";
   const was = tt(ACHSE_LABEL[b.achse] || ACHSE_LABEL[ACHSE.STUNDEN]);
   const wie = tt(b.richtung === "unterschaetzt" ? "unterschätzt" : "überschätzt");
-  return `${b.gruppe} : ${was} ${wie} ${tt("um")} ${Math.abs(b.medianProzent)} % (${b.n} ${tt("Messungen")})`;
+  return `${b.gruppe} : ${was} ${wie} ${tt("um")} ${Math.abs(b.medianProzent)} % (${b.n} ${tt(b.n === 1 ? "Messung" : "Messungen")})`;
 }
 
 // ============================================================
@@ -4939,7 +4939,7 @@ export function korrekturText(k, tt = (x) => x) {
   if (!x || !x.aktiv) return tt("Keine Korrektur — Prognose unverändert");
   const teile = [`${tt("Korrektur")} ×${x.faktor}`];
   if (x.gruppe) teile.push(x.gruppe);
-  if (x.n) teile.push(`${x.n} ${tt("Messungen")}`);
+  if (x.n) teile.push(`${x.n} ${tt(x.n === 1 ? "Messung" : "Messungen")}`);
   if (x.seit) teile.push(`${tt("seit")} ${x.seit}`);
   if (x.begrenzt) teile.push(tt("begrenzt — Rohwert wäre") + ` ×${x.rohFaktor}`);
   return teile.join(" · ");
