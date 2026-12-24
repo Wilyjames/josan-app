@@ -239,6 +239,8 @@ const DYNAMISCHE_STELLEN = [
   //  28.10.2026 (EXT-02b · B5) : la MÊME clé, désormais lue et posée dans
   //  bestaetigung/logic.js (uhrzeitMarkeGesehen / uhrzeitMarkeQuittieren, posée
   //  au seul geste « Verstanden ») ; elle porte en plus le nom — relu, même préfixe.
+  // 24.12 (Wily « Später », Zurück) : la constante de lib/smart/aufschub.js, « josan:smart:aufschuebe », admise
+  "modules/assistent/voll1224/lageGesten.js  A.AUFSCHUB_KEY",
   "modules/bestaetigung/logic.js  marke.schluessel",
   // 15.11.2026 · VERLAUF (M4 9c1a) — MÊME ACCÈS, AUTRE FICHIER : 5C-R1 a sorti
   //  l écran Speicher d App.jsx vers src/modules/dateien/SpeicherView.jsx, et le

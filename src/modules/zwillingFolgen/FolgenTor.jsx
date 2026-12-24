@@ -6,15 +6,15 @@
 //  `frage` : le geste part dès le choix (une liste, pas de bouton « Speichern ») : la ligne attend derrière une question discrète,
 //  rien n'est calculé avant le clic.
 // ============================================================
-import { lazy, Suspense, useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { faul } from "../../components/FaulerBildschirm.jsx";
 import "./reihen1224.css";
 import { tt } from "../../i18n.js";
 import { folgenVorGesteAn } from "./schalter.js";
 import { ausPlanAenderung, kopierteZellen } from "./ereignis.js";
 
-const FolgenVorGeste = lazy(() => import("./FolgenVorGeste.jsx"));
-const FolgenMaterial = lazy(() => import("./FolgenMaterial.jsx"));
-const FolgenKopie = lazy(() => import("./FolgenKopie.jsx"));
+const FolgenVorGeste = faul(() => import("./FolgenVorGeste.jsx"), { warte: (p) => p.mehr || null });
+const FolgenMaterial = faul(() => import("./FolgenMaterial.jsx"), { still: true });
+const FolgenKopie = faul(() => import("./FolgenKopie.jsx"), { still: true });
 export default function FolgenTor(props) {
   if (!folgenVorGesteAn()) return null;
   return props.frage ? <Gefragt {...props} /> : <Offen {...props} />;
@@ -25,9 +25,13 @@ function Gefragt({ frage, ...rest }) {
   return <Offen {...rest} />;
 }
 function Offen(props) {
-  if (props.geste === "material_ausgabe") return <Suspense fallback={null}><FolgenMaterial {...props} /></Suspense>;   // pas un événement : l'état du stock suffit (material.js)
-  return <Suspense fallback={props.mehr || null}><FolgenVorGeste {...props} /></Suspense>;
+  if (props.geste === "material_ausgabe") return <FolgenMaterial {...props} />;   // pas un événement : l'état du stock suffit (material.js)
+  return <FolgenVorGeste {...props} />;
 }
+
+/** « Schichttausch genehmigen » (Anträge) : `mehr`, l'aperçu d'hier, reste là tant que rien n'est lu. */
+const FolgenTausch = lazy(() => import("./FolgenKopie.jsx").then((m) => ({ default: m.FolgenTausch })));
+export const FolgenTauschTor = ({ antrag, mehr = null }) => <Suspense fallback={mehr}><FolgenTausch antrag={antrag} mehr={mehr} /></Suspense>;
 
 /**
  * Dans le bandeau « Wirkung dieser Änderung » du Wochenplan (einsatzsteuerung/planWirkung) : le geste vient d'être fait, le bandeau porte déjà
@@ -40,6 +44,6 @@ export function FolgenImBand({ stand }) {
 }
 function ImBand({ stand }) {
   const kopie = useMemo(() => kopierteZellen(stand), [stand]), g = useMemo(() => (kopie.length ? null : ausPlanAenderung(stand)), [stand, kopie]);
-  if (kopie.length) return <Suspense fallback={null}><FolgenKopie stand={stand} zellen={kopie} /></Suspense>;
+  if (kopie.length) return <FolgenKopie stand={stand} zellen={kopie} />;
   return g ? <Offen still geste={g.geste} daten={g.daten} /> : null;
 }

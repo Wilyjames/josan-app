@@ -38,7 +38,7 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
         </label>
       </div>
       <div className="tbl-wrap ts-karten">
-        <table className="tbl">
+        <table className="tbl st-rent">
           <thead><tr>
             <th>{tt("Kunde")}</th><th className="r">{tt("Baustellen")}</th>
             <th className="r">{tt("Erlös")}</th><th className="r">{tt("Lohn")}</th>

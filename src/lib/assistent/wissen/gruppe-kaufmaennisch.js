@@ -408,7 +408,7 @@ function leserNotation(p, welt) {
 // ============================================================
 function leserAuditProbe(p, welt) {
   const titel = "Audit-Probe";
-  const ziel = zielIn(p, ["auditmappe", "projekte"]);
+  const ziel = zielIn(p, ["auditprobe", "auditmappe", "projekte"]);
   const q = quelleVon(welt, "kfAuditProbe");
   if (q && q.aus) return antwort("Die Übersicht der Audit-Proben ist nicht eingeschaltet.", [], { ziel, grenze: "Eine Probe zieht man in der Akte eines Projekts." });
   if (!istListe(q)) return nichtGemessen(titel, ziel);

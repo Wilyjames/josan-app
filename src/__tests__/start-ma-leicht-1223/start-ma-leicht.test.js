@@ -40,6 +40,9 @@ describe("le démarrage du Mitarbeiter ne tire pas le bureau", () => {
   it("chaque écran du Mitarbeiter, à sa première ouverture : sans le bureau", () => {
     expect(MA_FAUL.filter((q) => M[q]).flatMap((q) => dateien(q).filter((f) => BUERO.test(f)).map((f) => `${q} → ${f}`))).toEqual([]);
   });
+  it("les petits morceaux réunis (faul-klein) : le téléphone en ouvre plusieurs (signature du client, appel d'urgence, retrait d'une confirmation), aucun ne tire le bureau", () => {
+    const k = Object.keys(M).find((x) => /\/faul-klein-[^/]+\.js$/.test("/" + M[x].file)); expect(k).toBeTruthy(); expect(dateien(k).filter((f) => BUERO.test(f))).toEqual([]);
+  });
   it("la réserve hors ligne du Service Worker : sans le bureau, et elle attend que la page soit ouverte", () => {
     const sw = fs.readFileSync(path.join(dist, "sw.js"), "utf8"), liste = JSON.parse(sw.match(/MA_VORRAT ?= ?(\[[^;]*?\])/)[1]);
     expect(liste.length).toBeGreaterThan(10); expect(liste.filter((f) => BUERO.test(f))).toEqual([]); expect(Number(sw.match(/VORRAT_VERZUG_MS ?= ?(\d+)/)[1])).toBeGreaterThanOrEqual(8000);

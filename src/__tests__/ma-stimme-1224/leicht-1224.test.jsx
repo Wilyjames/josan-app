@@ -32,9 +32,9 @@ it("die Karte : einfache Worte, der Text der Nachricht bleibt Wort für Wort", (
   const b = { titel: "Verspätung melden", wartetAufJa: true, entwurf: { zeilen: [["An", "Disposition"], ["Text", "Ich komme später. Die Disposition weiß es."]] }, pruefungen: [], auftrag: { id: "x", vorschau: ["Die Nachricht im Chat an die Disposition senden", "Den Vorgang im Verlauf eintragen"] } }, h = (leicht) => renderToStaticMarkup(createElement(AuftragKarte, { befehl: b, stand: "offen", onJa() {}, onNein() {}, leicht })).replace(/<[^>]+>/gu, "|").replace(/\|+/gu, "|");
   expect(h(true)).toBe("|Verspätung melden|Noch nicht gesendet. Drück auf „Ja“.|An|das Büro|Text|Ich komme später. Die Disposition weiß es.|Nach deinem „Ja“:|Die Nachricht im Chat an das Büro senden|Das wird gespeichert|Ja|Nein|"); expect(h(false)).toMatch(/Entwurf — wartet auf dein Ja\|An\|Disposition/u); expect(leichteKarte("Schicht bestätigen")).toBe("Schicht bestätigen");
 });
-it("nach einer leichten Antwort spricht auch die Karte nach dem « Ja » leicht, nicht aber eine neue deutsche Frage", () => {
+it("nach einer leichten Antwort spricht auch die Karte nach dem « Ja » leicht, und das Gespräch bleibt leicht", () => {
   const a = { id: "a1", text: "kiedy dostanę wypłatę", f: { saetze: [], vorschlaege: [{ text: "Ja, Büro fragen", frage: "Frag das Büro nach meiner Lohnabrechnung" }] } }, neu = (text) => leichtErbt([{ id: "a2", text, f: {} }], [a])[0].leichtVor;
-  expect(["ja", "Ja, Büro fragen", "Frag das Büro nach meiner Lohnabrechnung", "Tak"].map(neu)).toEqual([true, true, true, true]); expect(["Wo arbeite ich morgen?", "Ja, und wann hab ich frei?"].map(neu)).toEqual([undefined, undefined]);
+  expect(["ja", "Ja, Büro fragen", "Frag das Büro nach meiner Lohnabrechnung", "Tak"].map(neu)).toEqual([true, true, true, true]); expect(["Wo arbeite ich morgen?", "Ja, und wann hab ich frei?"].map(neu)).toEqual([true, true]);
   const b = { id: "a1", text: "Ist mein Lohn da?", f: {} }; expect(leichtErbt([{ id: "a2", text: "ja" }], [b])[0].leichtVor).toBe(undefined); expect(leichtErbt([a], [a])[0]).toBe(a);
 });
 it("nicht verstanden : ein ruhiger Satz und drei Fragen zum Antippen ; ein fremdes « ja » ist ein Ja", async () => {
