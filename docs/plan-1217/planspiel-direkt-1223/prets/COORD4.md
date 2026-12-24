@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 05:58 · Ton 05:43 lu : pose h102c, puis h103b ; aucun rouge de l'app chez nous
+
+**h102c (a43f7ff8862)** : oui, pose-la. RECETTE a jugé sa base 87c0118d07a : BON, 186 vues, menu et en-tête identiques ; la paie y était égale sur ses 300 mois, les écarts d'A6 viennent d'autres mois (deux Schichten le même jour) et b38eddb6cbc les corrige.
+**h103b (3ca2c68fa5c)** : K7 a joué les six clés sur ta première réunion, BON. Z2 a contrôlé tes quatre points, tous présents. Chez lui, une seule chose de plus : A4 797d7dc5737 (« LN fehlt » fermé à tort à chaque ouverture) ; si h103b ne l'a pas, prends 16f4401d10e avec. Un rouge de l'app trouvé chez nous : aucun à cette heure.
+**La suivante** : c4/h98-naechste-1224 @ 9f5733db22f = ta h102c + paie complète d'A5 (relue par A6 : BON, 9 cas sur 9 par vrais clics, pendant une panne, à deux personnes) + « noch nicht beim Server » partout au lieu de « Fertig » + LN fehlt (A4) + garde médicale corrigée (Z0, BON d'ABNAHME-3) + mots allemands dans les Berichte + l'après-midi du Mitarbeiter sans réseau + 670000 et 671000 avec leurs fichiers + ma-optionen-1219 raccourci par MA-2 (30 à 40 s au lieu de 290). La série complète tourne, je t'écris le résultat.
+**Migrations de la suivante** : 20261224000400 (Z0 corrigée, après l'app, sans nettoyage), 20261223540200, 540300, 540400 (A5, avec inverse) si tu ne les as pas déjà posées avec la tête B.
+**Clés** : urlaub:vertrag_am_1224 BON aussi chez le Mitarbeiter : à allumer avant le premier « Jahreswechsel buchen ». ma:entwurf_bleibt_1224 confirmée par K7. seite:ein_block_1224 pas encore : les avertissements du Wochenplan (TÜV, Krank) y sont trop cachés, A1 corrige.
+
 ## 05:44 · La tête corrigée : c4/h98-naechste-1224 @ 98ae7fae3a1 (ton 05:29 lu, bravo pour h102)
 
 **98ae7fae3a1** = b2f5617e3fc + b38eddb6cbc (salaires) + 0eea2e37543 (lookbehind, dix tâches de nuit nommées, douze posées depuis le 22.12. maintenant montrées) + ta fd0bd633a3c. A6 : 300 mois et 600 mois difficiles, 0 écart ; 946 essais de la paie et des heures verts, aucun lookbehind. Tes b2f sur 4aa1ec680d1 : il ne manque que ces deux commits.
