@@ -1,5 +1,5 @@
 // ============================================================
-//  24.12.2026 · T5 (ORDRE DU CHEF, 15:47 ; SMART-ZWILLING-TIEF-1224) — « Der Zwilling hat heute 4 Schritte allein erledigt. »
+//  24.12.2026 · T5 (ORDRE DU CHEF, 15:47 ; SMART-ZWILLING-TIEF-1224) — « Wily hat heute 4 Schritte allein erledigt. »
 //  Une ligne calme de la Lage, sous les Ersatzpläne : UN compte rendu pour tous les moteurs (Netz et ordres des domaines).
 //   · lue après l'affichage (imLeerlauf), par les portes que la ville emploie déjà ; son code n'est chargé qu'alors ;
 //   · « Ansehen » : ce qui est annoncé (Einspruch encore possible), ce qui n'a pas réussi, ce qui est fait, ce qui est repris ;
