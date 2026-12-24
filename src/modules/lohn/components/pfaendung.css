@@ -1,0 +1,12 @@
+/* 24.12.2026 · Pfändungen (Lohn › Abzüge, Konditionen) : un formulaire en grille calme, les valeurs avec leur mot au-dessus.
+   Le champ, la liste et le mois de la maison n'ont pas la même hauteur : ici, une rangée n'en a qu'une. */
+.pfd-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px 16px; margin: 14px 0 4px; align-items: end; }
+.pfd-form label { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 13px; }
+.pfd-form label .inp { width: 100%; min-width: 0; height: 44px; min-height: 44px; box-sizing: border-box; }
+.pfd-akt { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pfd-akt > button { min-height: 40px; padding-block: 0; }
+.pfd-karte { margin-top: 12px; }
+.pfd-werte { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 10px; font-size: 14px; }
+.pfd-werte > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.pfd-werte i { font-style: normal; font-size: 12px; opacity: .7; }
+.pfd-knoepfe { margin-top: 12px; flex-wrap: wrap; gap: 8px; }

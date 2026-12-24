@@ -22,6 +22,15 @@ export function wilyZeile({ nurLesen = false, letzte = nurLesen ? null : letzteA
 /** Les lignes à montrer : Wily d'abord, sous la recherche, avant les Baustellen. Il n'entre dans aucun compteur. */
 export const mitWilyZeile = (zeilen, wahl) => (wilyFadenAn() ? [wilyZeile(wahl), ...zeilen] : zeilen);
 
+/** Le menu de l'avatar est une feuille : en se fermant, elle retire son entrée d'historique au tour suivant (maB3/rueckTaste.js). Team déjà ouvert sur sa liste, le chat
+ *  posait la sienne avant ce retour, et le retour refermait le chat aussitôt. Il s'ouvre donc après lui ; aucune feuille au sommet : tout de suite. */
+export function nachDerFeuille(tun, win = typeof window === "undefined" ? null : window, ms = 400) {
+  let st = null; try { st = win && win.history ? win.history.state : null; } catch { /* historique refusé : tout de suite */ }
+  if (!st || !st.maB3Vue || !win.addEventListener) { tun(); return; }
+  let fertig = false; const los = () => { if (fertig) return; fertig = true; clearTimeout(t); win.removeEventListener("popstate", los); tun(); };
+  const t = setTimeout(los, ms); win.addEventListener("popstate", los);
+}
+
 /** « Für dich » : le modèle de useTeamFuerDich, plus le groupe « Wartet auf dein Ja » en tête. Pas encore lu, Nur-Ansicht, ou rien qui attende : l'objet reçu. */
 export function mitWilyFuerDich(daten, { name = null, nurLesen = false, warten = null } = {}) {
   if (!wilyFadenAn() || nurLesen || !daten || daten.laedt) return daten;

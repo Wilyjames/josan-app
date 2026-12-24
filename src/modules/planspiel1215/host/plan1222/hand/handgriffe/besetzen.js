@@ -23,6 +23,13 @@ export function zeileZurueck(x, w) {
   if (!txt(c.gemeldet) && !txt(c.abgerechnet) && !txt(c.funktion)) c.funktion = txt(w.neueZeile);
   return x;
 }
+/** « Rückgängig » : die Zeile, die nur dieses Ja zurückgeholt hat, geht wieder, wenn sie die letzte ist und niemand sie seither benutzt. `x` est changée sur place. */
+export function zeileWeg(x, w) {
+  const b = ((x || {}).blocks || [])[Number(w.block)], pi = Number(w.pi), tag = Number(w.tag); if (!txt(w.neueZeile) || !b || !Array.isArray(b.pers) || pi < 1 || b.pers.length !== pi + 1) return x;
+  const benutzt = ((b.pers[pi] || {}).perDay || []).some((c, d) => c && (txt(c.gemeldet) || txt(c.abgerechnet) || txt(c.auto) || (txt(c.funktion) && !(d === tag && txt(c.funktion) === txt(w.neueZeile)))));
+  if (!benutzt) b.pers.pop();
+  return x;
+}
 const mitZeile = (woche, w) => (woche && txt(w.neueZeile) ? zeileZurueck(structuredClone(woche), w) : woche);
 
 /** La semaine telle que la porte doit la voir : seulement CETTE Baustelle et CETTE ligne libre (les autres noms restent, pour « doppelt »). */
@@ -104,6 +111,7 @@ export const besetzen = {
     const nein = e.stundenNein({ week: woche, ...O, name: w.name, stammdaten: f.stammdaten, drole: wer.drole, wochen: f.weeks, feld: l.person ? "abgerechnet" : "gemeldet" });
     if (nein) throw new HandNein(nein);
     if (!l.person) {
+      const neu = !!txt(w.neueZeile) && (((appWoche(p, w.weekTag) || {}).blocks || [])[O.block] || { pers: [] }).pers.length <= O.pi;
       const best = e.bestaetigung(f.wocheFertig), seit = best.marke();
       let r;
       try { r = await e.planSchreiben({ weeks: () => [nurDieseZeile(woche, O)], stammdaten: () => f.stammdaten, darf: f.darf, updateWeek: (i, mut) => f.updateWeek(w.weekTag, txt(w.neueZeile) ? (x) => { zeileZurueck(x, w); return mut(x); } : mut), bestaetigung: best })({ was: "plane", person: w.name, ort: l.baustelle, zeit: { iso: l.datum }, funktion: l.funktion, von: wer.name }); }
@@ -111,7 +119,7 @@ export const besetzen = {
       const b = await best.warten(w.weekTag, seit);
       if (!b || b.ok !== true) throw b && b.hart ? new HandNein(b.refus.text) : new HandUnklar(txt(b && b.refus && b.refus.text));
       await warteAufName(p, m, w, w.name);
-      return { merk: { tuer: r }, hinweis: `${w.name} bekommt die Schicht mit „Plan senden“.` };
+      return { merk: neu ? { tuer: r, zeile: true } : { tuer: r }, hinweis: `${w.name} bekommt die Schicht mit „Plan senden“.` };
     }
     if (await e.monatZu(l.datum)) throw new HandNein("Der Monat ist abgeschlossen: keine Änderung mehr möglich.");
     const zugesagt = await e.hatZugesagt(woche, w).catch(() => false), id = e.idVon(f.stammdaten, w.name, w.maId), altId = m.zelle(woche, O);
@@ -131,7 +139,7 @@ export const besetzen = {
   async rueck(w, merk, p) {
     const f = p.fenster(), e = await p.einplanen(), m = await p.plan(), wer = p.wer(), O = ort(w);
     if (!f || typeof f.updateWeek !== "function") throw new HandNein("Der Wochenplan ist hier nicht geladen.");
-    if (merk.tuer) { neinWenn(await e.zurueck({ weeks: () => p.fenster().weeks, updateWeek: (i, mut) => f.updateWeek(w.weekTag, mut), bestaetigung: e.bestaetigung(f.wocheFertig) })({ von: wer.name, ergebnis: merk.tuer })); return; }
+    if (merk.tuer) { neinWenn(await e.zurueck({ weeks: () => p.fenster().weeks, updateWeek: (i, mut) => f.updateWeek(w.weekTag, merk.zeile ? (x) => { const r = mut(x); if (r !== false) zeileWeg(x, w); return r; } : mut), bestaetigung: e.bestaetigung(f.wocheFertig) })({ von: wer.name, ergebnis: merk.tuer })); return; }
     const woche = appWoche(p, w.weekTag), tag = woche ? tagIso(woche.monday, w.tag) : "";
     if (tag && await e.monatZu(tag)) throw new HandNein("Der Monat ist abgeschlossen: keine Änderung mehr möglich.");
     if (woche && e.schonDa(woche, O, w.statt)) throw new HandNein(`${w.statt} ist an diesem Tag inzwischen woanders eingeplant. Bitte zuerst den späteren Schritt zurücknehmen.`);

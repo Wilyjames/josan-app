@@ -29,7 +29,7 @@
 //      porte une ligne PAR version (taux · heures · €). Le damier, lui,
 //      ne gagne aucune case.
 // ============================================================
-import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js"; import { schalterAn as nvSchalterAn } from "../../data/backendFlag.js"; export const NACHWEIS_PDF_AZK_FOLGEMONAT_SCHALTER = "lohn:nachweis_pdf_azk_folgemonat";   /* L16 (M1.ba-03) : interrupteur AUS — le PDF porte les lignes AZK « Folgemonat » de l écran (NachweisTab.jsx:448) : ses lignes refont le Gesamt */
+import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, AUSFALL_MOTIVE } from "../../lib/funktionen.js"; import { schalterAn as nvSchalterAn } from "../../data/backendFlag.js"; export const NACHWEIS_PDF_AZK_FOLGEMONAT_SCHALTER = "lohn:nachweis_pdf_azk_folgemonat";   /* L16 (M1.ba-03) : interrupteur AUS — le PDF porte les lignes AZK « Folgemonat » de l écran (NachweisTab.jsx:448) : ses lignes refont le Gesamt */
 import { festsatzImplizit } from "./nachweisFestsatz.js"; import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; import { zuschlagSatzLabel } from "./nachweis.js"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
 
 /** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
@@ -148,7 +148,7 @@ export function nachweisVorlageDaten(n) {
     { label: "Feiertag", wert: R2(n.zaehler.kategorien.feiertag), farbe: VORLAGE_FARBEN.feiertag },
     { label: "UP", wert: R2(n.zaehler.kategorien.up), farbe: VORLAGE_FARBEN.up },
     // n°71 : les heures Büro validées ont leur compteur au damier.
-    { label: "Büro", wert: R2(n.zaehler.kategorien.buero) },
+    { label: "Büro", wert: R2(n.zaehler.kategorien.buero) }, ...AUSFALL_MOTIVE.filter((m) => n.zaehler.kategorien[m.id] > 0).map((m) => ({ label: m.name, wert: R2(n.zaehler.kategorien[m.id]) })),
     { label: "AZK Aufbau (-)", wert: R2(n.azk.aufbau), farbe: VORLAGE_FARBEN.azk },
     { label: "AZK Abbau (+)", wert: R2(n.azk.abbau), farbe: VORLAGE_FARBEN.azk },
     { label: "AZK Vormonat", wert: R2(n.azk.vormonat), farbe: VORLAGE_FARBEN.azk },

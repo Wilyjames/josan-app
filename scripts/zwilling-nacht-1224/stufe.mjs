@@ -59,7 +59,12 @@ try {
     const e = s.page.locator('[data-anker="lage.ersatz-eilt"]').first(); gut("die Lage zeigt es vor „Bei dir“", await e.waitFor({ timeout: 60000 }).then(() => true, () => false));
     sag("lageEilt", glatt(await e.innerText().catch(() => ""))); await bild("eilt-lage", e); sag("ersatzplaene", glatt(await s.page.locator('[data-anker="lage.ersatzplaene"]').first().innerText().catch(() => "")));
     await e.locator("button").click().catch(() => {}); gut("„Übernehmen“ öffnet den Ersatzplan", await s.page.locator('[data-geste="ersatzplan-uebernehmen"]').first().waitFor({ timeout: 90000 }).then(() => true, () => false));
-    await s.ruhig(15000, 900); gut("danach noch immer dieselbe eine Glocke", (await glocken()).length === 1);
+    await s.page.waitForTimeout(35000); await s.ruhig(15000, 900); gut("danach noch immer dieselbe eine Glocke", (await glocken()).length === 1);   // lot 6d : un passage de glockeWeg est derrière
+    await s.page.locator('[data-geste="ersatzplan-uebernehmen"]').first().click(); const dlg = s.page.locator("dialog[open]").first(); await dlg.waitFor({ timeout: 30000 }); await s.ruhig(8000, 600);
+    for (let i = 0; i < 4; i++) { const w = dlg.getByRole("button", { name: "Weglassen", exact: true }); if ((await w.count()) < 2) break; await w.last().click(); await s.page.waitForTimeout(200); }
+    await dlg.getByRole("button", { name: /^Ja/ }).first().click(); await s.page.waitForTimeout(1500); await s.ruhig(20000, 900); sag("nachJa", glatt(await dlg.innerText().catch(() => "")).slice(0, 500));
+    const nachJa = anders(planVorher, await plan()); sag("planNachJa", nachJa); gut("nach dem Ja steht der Ersatz im Plan", nachJa.length >= 1);
+    let n = 1; for (let i = 0; i < 25 && n; i++) { await s.page.waitForTimeout(2000); n = (await glocken()).filter((x) => !x.zurueckgezogenAm).length; } sag("glockeDanach", await glocken()); gut("die Glocke zieht sich von selbst zurück", n === 0); await bild("eilt-erledigt");
     throw Object.assign(new Error("fertig"), { fertig: true });
   }
   gut("der Ersatz ist angekündigt", await s.page.locator('[data-anker="zwilling.ersatzplan-angekuendigt"]').first().waitFor({ timeout: 30000 }).then(() => true, () => false));

@@ -33,7 +33,18 @@ const istAblauf = (id) => id.startsWith("dok-ablauf:") || id.startsWith("dok-abl
 
 /** Les ids déjà posés : chez le bureau (`schonDa`) et chez chaque porteur
  *  (`maSchonDa`), en UNE lecture. Même règle de livraison que `list(who)`. */
-export async function ablaufBestandLesen(maIds) {
+// Z1 (24.12.2026, 20261224013700) — WAS SCHON GESAGT IST, KLINGELT NICHT WIEDER. Die Nacht zieht geregelte Glocken zurück ; `meldungenVomTyp` zeigt sie
+// nicht mehr, die Passe hielt sie für neu und schickte sie bei jeder Öffnung (207 am 24.12.). Der Server merkt sich, was gesagt ist, einzeln oder in der
+// Liste, und nennt die Personen ohne Konto (ihre Glocke fand nie einen Empfänger). Fehlt die Tür : wie bisher ; der Server siebt trotzdem.
+async function gesagtLesen(liste, maIds) {
+  if (!liste.length || typeof notificationsRepository.ablaufGesagt !== "function") return null;
+  try {
+    const data = await notificationsRepository.ablaufGesagt([...new Set(liste.map((d) => String(d.id)))], maIds.map(String));
+    return data && Array.isArray(data.gesagt) ? data : null;
+  } catch { return null; }
+}
+
+export async function ablaufBestandLesen(maIds, liste = []) {
   let alle = [];
   let fehler = false;
   try { alle = ((await notificationsRepository.meldungenVomTyp(ABLAUF_TYPEN)) || []).filter((m) => m && istAblauf(String(m.id || ""))); }
@@ -43,6 +54,15 @@ export async function ablaufBestandLesen(maIds) {
   for (const maId of maIds) {
     const who = { art: "ma", id: maId };
     maSchonDa.set(maId, new Set(alle.filter((m) => wirdGeliefert(m, who)).map((m) => String(m.id))));
+  }
+  const gesagt = await gesagtLesen(liste, maIds);
+  if (gesagt) {
+    const da = new Set(gesagt.gesagt.map(String));
+    for (const d of liste) for (const id of da) {   // nur mit dem heutigen Datum : eine alte Glocke gilt nicht als veraltet und wird nicht noch einmal zurückgezogen
+      if (id.startsWith(`dok-ablauf:${d.id}:${d.ablaufAm || ""}:`)) schonDa.add(id);
+      else if (d.mitarbeiterId && id.startsWith(`dok-ablauf-ma:${d.id}:`)) maSchonDa.get(d.mitarbeiterId)?.add(id);
+    }
+    for (const ma of gesagt.ohneKonto || []) maSchonDa.delete(ma);   // ohne Konto : niemand, der sie lesen könnte
   }
   return { schonDa, maSchonDa, fehler };
 }
