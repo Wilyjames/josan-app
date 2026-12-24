@@ -1,0 +1,16 @@
+// wp.mjs <distAlt> <distNeu> : KW52 je Profil, normal, dann mit einem abgelaufenen nicht medizinischen und einem abgelaufenen medizinischen Papier. Erfundene Daten.
+import path from "node:path"; import fs from "node:fs";
+const link = process.argv[4]; const setz = (x) => { try { fs.unlinkSync(link); } catch {} fs.symlinkSync(path.resolve(x), link); }; setz(process.argv[2]);
+const bank = await (await import(process.cwd() + "/scripts/planspiel-abnahme-1222/bank.mjs")).bankStarten({ karte: process.env.KARTE, dist: link }); const q = async (s, p) => (await bank.db.query(s, p)).rows;
+const lies = async (d, w) => { const s = await bank.sitzung({ drole: d, breite: 1440, hoehe: 900, planspiel: false }), p = s.page; let leck = 0; const wo = new Set(), pl = []; p.on("response", async (r) => { if (!/rest\/v1|functions/.test(r.url())) return; const b = await r.text().catch(() => ""); const n = (b.match(/bahn[aä]rzt|psycholog/gi) || []).length; if (n) { leck += n; wo.add(r.url().split("/v1/")[1].split("?")[0] + (/key=eq\.([^&]+)/.exec(r.url()) || ["", ""])[1]); } if (/planbar_medizinisch/.test(r.url())) pl.push(r.status()); });
+ await s.ruhig(20000); await s.geh("/plan/kw52-2026"); await p.waitForTimeout(9000); const f = p.locator("main button:visible").filter({ hasText: /^Konflikte/ }).first(); const kopf = (await f.count()) ? (await f.innerText()).replace(/\s+/g, " ") : "–"; if (await f.count()) { await f.click(); await p.waitForTimeout(2500); } await p.evaluate(() => { for (const e of document.querySelectorAll("main details:not([open]) > summary")) e.click(); }); await p.waitForTimeout(1000);
+ const t = await p.evaluate(() => document.querySelector("main").innerText); const n = (re) => (t.match(re) || []).length;
+ console.log(`${w} ${d}: ${kopf} | Zeilen Pflichtnachweis ${n(/· Pflichtnachweis[^\n]*/g)} (nicht möglich ${n(/Prüfung nicht möglich/g)}, abgelaufen ${n(/abgelaufen/g)}) | Abwesend ${n(/· [^\n]*Abwesend/g)} | Summen ${(t.match(/\d+ × [^\n]+/g) || []).join(", ")} | Satz ${(t.match(/Pflichtnachweise: [^\n]+/g) || []).join(" / ") || "–"} | Bildschirm Arztwort ${n(/bahn[aä]rzt|psycholog/gi)}, Antworten ${leck} [${[...wo].join(", ")}] | planbar ${pl.join(",") || "–"}`);
+ if (process.env.BILD) await p.screenshot({ path: `${process.env.BILD}-${w}-${d}.png` }); await s.zu(); return t; };
+const P = process.env.NUR.split(",");
+const beide = async (w) => { for (const [k, x] of [["alt", process.argv[2]], ["neu", process.argv[3]]]) { setz(x); for (const d of P) await lies(d, `${w}/${k}`).catch((e) => console.log(d, "FEHLER", e.message.slice(0, 200))); } };
+await beide("normal");
+const st = JSON.parse(JSON.stringify((await q("select value from public.app_state where key='state:verwaltung'"))[0].value)), v = typeof st === "string" ? JSON.parse(st) : st;
+console.log("Typen:", v.dokumentTypen.map((t) => `${t.id}:${t.kategorie || "?"}${t.pflicht ? ":pflicht" : ""}`).join(" ; ").slice(0, 1500), "\nDok:", JSON.stringify(v.maDokumente.slice(0, 2)).slice(0, 700));
+const typ = (id) => v.dokumentTypen.find((t) => t.id === id) || {}; const D = v.maDokumente.filter((x) => x.gueltigBis || x.ablaufAm || x.bis); const F = ["gueltigBis", "ablaufAm", "bis"].find((k) => D[0] && D[0][k]); console.log("Feld", F, "mit Datum", D.length);
+await bank.zu(); process.exit(0);
