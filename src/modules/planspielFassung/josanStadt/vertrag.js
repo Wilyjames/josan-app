@@ -7,7 +7,7 @@
 //    ANTWORT : { titel, saetze: [texte], karten: [{ name, zahl, zeilen: [texte] }], grenzen: [texte], knoepfe: [{ text, ziel }], fragen: [{ text, frage }],
 //                quelle: { art, haus?, raum? }, gelesen: ISO | null, alt: true quand c'est une ancienne lecture }
 //      zeig? : { fall } | { haus } : la page y va d'elle-même, sans bouton (clé zwilling:stadt_sprechen_1224, seite/stadt-sprechen.js)
-//      ziel : { fall } | { ausfall: { wie, name } } | { haus, raum? } : ce que la page sait ouvrir elle-même (seite/josan.js#ziel).
+//      ziel : { fall } | { ausfall: { wie, name } } | { haus, raum? } | { motor: 0…8 } : ce que la page sait ouvrir elle-même (seite/josan.js#ziel).
 //  La réponse vient du cerveau de Josan (josan/antwort.js, compte 4), sur la lecture que la page montre : même lecture, même calcul, même nombre.
 // ============================================================
 export const FRAGE = "josan-hier", STAND = "josan-hier-stand", MARKE = "josan-planspiel-josan-an", FRAGE_MAX = 300;
@@ -23,6 +23,7 @@ function zielRein(z) {
   if (!z || typeof z !== "object") return null;
   if (typeof z.fall === "string" && z.fall) return { fall: z.fall };
   if (z.ausfall && ["person", "fahrzeug"].includes(z.ausfall.wie) && T(z.ausfall.name, 200)) return { ausfall: { wie: z.ausfall.wie, name: T(z.ausfall.name, 200) } };
+  if (Number.isInteger(z.motor) && z.motor >= 0 && z.motor <= 8) return { motor: z.motor };
   return typeof z.haus === "string" && z.haus ? { haus: z.haus, ...(T(z.raum, 80) ? { raum: T(z.raum, 80) } : {}) } : null;
 }
 /** La réponse de Josan ({ saetze, gesten, vorschlaege }) → ce que la page montre. null : rien à dire, donc l'assistant. */
