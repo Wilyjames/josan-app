@@ -206,6 +206,9 @@ export function migrationsBild() {
         }
         continue;
       }
+      // SRV2-SCHNELL (24.12) : une migration retire du catalogue des tables NOMMÉES (20261224000500, deux tables remplacées) ; seule cette forme est lue
+      const weg = /^(?:do \$[a-z_]+\$ begin )?(?:if to_regclass\('public\.tabellen_klassen'\) is not null then )?delete from public\.tabellen_klassen(?: ([a-z]+))? where (?:\1\.)?tabelle in \(((?:'[a-z0-9_]+'(?:, )?)+)\)$/i.exec(norm);
+      if (weg) { for (const t of weg[2].match(/[a-z0-9_]+/gi)) klassen.delete(t); continue; }
       // La photographie de masse : « tout le reste est de la saisie », prise
       // sur le schéma tel qu il était à cet instant. Elle ne nomme personne,
       // donc elle ne se lit pas ligne à ligne ; ce qu on retient d elle est sa
