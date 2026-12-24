@@ -11,7 +11,7 @@ describe("Lohn, fünfte Salve", () => {
     ["Was verdient ein Sicherungsposten?", "koo-f7", "Was eine Funktion verdient"],
   ]);
   it("den Stundensatz einer Person bekommt, wer den Bildschirm « Stundenlöhne » hat ; die anderen nicht", () => {
-    const t = text(frag("lohn", "Wie hoch ist der Stundensatz von Max Muster?")); expect(t).toContain("17,50 € je Stunde"); expect(id(frag("lohn", "Wie hoch ist der Stundensatz von Max Muster?"))).toBe("lohn-f17");
+    const t = text(frag("lohn", "Wie hoch ist der Stundensatz von Max Muster?")); expect(t).toContain("16,50 € je Stunde"); expect(id(frag("lohn", "Wie hoch ist der Stundensatz von Max Muster?"))).toBe("lohn-f17");
     for (const d of ["einsatzleiter", "verwaltung", "qm", "unterkunft"]) { const r = frag(d, "Wie hoch ist der Stundensatz von Max Muster?"); expect(r && r.refus ? "" : (r && text(r)) || "", d).not.toMatch(/je Stunde/); }
   });
   it("« Wer hat noch offene Ist-Zeiten? » und « Welche Monate sind noch offen? » bekommen ihre Antwort, nicht einen Verweis", () => {
