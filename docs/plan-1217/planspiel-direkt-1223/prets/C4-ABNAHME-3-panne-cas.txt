@@ -1,0 +1,44 @@
+// Cas d'essai C4-ABNAHME-3 : à ajouter à la fin de k4/a5-annahme-geht-allein-1224-pglite.test.js, avec les numéros 31 à 39 dans la liste des documents du début.
+for (const modus of ["schluessel", "fiche"]) describe(`ABN3 (${modus})`, () => {
+  const x = (n) => `lnw-${modus}-${n}`;
+  beforeAll(() => modusSetzen(modus));
+  const lage = (D) => ({ q: dokuQueue(D.S).map((e) => e.grund), abgelehnt: D.S.teilAbgelehnteSchreibungen().length });
+  const aendern = (D, i, o) => D.A.dokumentAblage.speichern({ ...i, ...o }, { von: BERTA });
+  it("A Antwort verloren, dann dasselbe Dokument noch einmal (noch Panne)", async () => {
+    leeren(); const D = await alsBuero(); const l = await D.S.sGet(KEY, []); const d0 = l.find((d) => d.id === x(31)); let f1 = null, f2 = null;
+    let auf = panne(D.SB, { ankommen: true }); try { await aendern(D, d0, { kunde: "eins" }).catch((e) => { f1 = e.message; }); } finally { auf(); }
+    auf = panne(D.SB); try { await aendern(D, (await D.S.sGet(KEY, [])).find((d) => d.id === x(31)), { kunde: "zwei" }).catch((e) => { f2 = e.message; }); } finally { auf(); }
+    const g = await senden(D); process.stdout.write("ERG A " + modus + JSON.stringify([(await serverDok(x(31))).kunde, g, lage(D), f1, f2]) + "\n");
+  }, 120000);
+  it("A2 Antwort verloren, dann dasselbe Dokument noch einmal (Server wieder da)", async () => {
+    leeren(); const D = await alsBuero(); const l = await D.S.sGet(KEY, []); const d0 = l.find((d) => d.id === x(32)); let f2 = null;
+    const auf = panne(D.SB, { ankommen: true }); try { await aendern(D, d0, { kunde: "eins" }).catch(() => {}); } finally { auf(); }
+    await aendern(D, (await D.S.sGet(KEY, [])).find((d) => d.id === x(32)), { kunde: "zwei" }).catch((e) => { f2 = e.message; });
+    const g = await senden(D); process.stdout.write("ERG A2 " + modus + JSON.stringify([(await serverDok(x(32))).kunde, g, lage(D), f2]) + "\n");
+  }, 120000);
+  it("B vom Server verweigert, dann eine zweite Entscheidung", async () => {
+    leeren(); const D = await alsBuero(); await D.S.sGet(KEY, []); const l = await D.S.sGet(KEY, []); const echt = D.SB.supabase.rpc; let f1 = null;
+    D.SB.supabase.rpc = function (name, args) { if (name !== "dokument_setzen") return echt.call(D.SB.supabase, name, args); const p = Promise.resolve({ data: null, error: { code: "42501", message: "permission denied" }, status: 403 }); return { abortSignal() { return this; }, then: (a, b) => p.then(a, b) }; };
+    try { await aendern(D, l.find((d) => d.id === x(33)), { kunde: "verweigert" }).catch((e) => { f1 = e.message; }); } finally { D.SB.supabase.rpc = echt; }
+    const vor = lage(D); await aendern(D, l.find((d) => d.id === x(34)), { kunde: "zweite" });
+    const mitte = lage(D); await senden(D); process.stdout.write("ERG B " + modus + JSON.stringify([f1, vor, mitte, lage(D), (await serverDok(x(33))).kunde, (await serverDok(x(34))).kunde]) + "\n");
+  }, 120000);
+  it("C dasselbe Dokument zweimal, die erste noch unterwegs, beide fallen aus", async () => {
+    leeren(); const D = await alsBuero(); const l = await D.S.sGet(KEY, []); const d0 = l.find((d) => d.id === x(35)); const echt = D.SB.supabase.rpc;
+    D.SB.supabase.rpc = function (name, args) { if (name !== "dokument_setzen") return echt.call(D.SB.supabase, name, args); const p = new Promise((f) => setTimeout(() => f({ data: null, error: { message: "TypeError: Failed to fetch" }, status: 0 }), 400)); return { abortSignal() { return this; }, then: (a, b) => p.then(a, b) }; };
+    try { const a = aendern(D, d0, { kunde: "eins" }).catch(() => {}); await new Promise((f) => setTimeout(f, 100)); const b = aendern(D, d0, { kunde: "zwei" }).catch(() => {}); await Promise.all([a, b]); } finally { D.SB.supabase.rpc = echt; }
+    await fremdeFiche("cc" + modus); const g = await senden(D); process.stdout.write("ERG C " + modus + JSON.stringify([(await serverDok(x(35))).kunde, g, lage(D)]) + "\n");
+  }, 120000);
+  it("D erste unterwegs und kommt an, zweite (anderes Dokument) fällt aus", async () => {
+    leeren(); const D = await alsBuero(); const l = await D.S.sGet(KEY, []); const echt = D.SB.supabase.rpc; let n = 0;
+    D.SB.supabase.rpc = function (name, args) { if (name !== "dokument_setzen") return echt.call(D.SB.supabase, name, args); n += 1; const p = n === 1 ? (async () => { await new Promise((f) => setTimeout(f, 400)); return echt.call(D.SB.supabase, name, args); })() : Promise.resolve({ data: null, error: { message: "TypeError: Failed to fetch" }, status: 0 }); return { abortSignal() { return this; }, then: (a, b) => p.then(a, b) }; };
+    try { const a = aendern(D, l.find((d) => d.id === x(36)), { kunde: "eins" }).catch(() => {}); await new Promise((f) => setTimeout(f, 100)); const b = aendern(D, l.find((d) => d.id === x(37)), { kunde: "zwei" }).catch(() => {}); await Promise.all([a, b]); } finally { D.SB.supabase.rpc = echt; }
+    const g = await senden(D); process.stdout.write("ERG D " + modus + JSON.stringify([(await serverDok(x(36))).kunde, (await serverDok(x(37))).kunde, g, lage(D)]) + "\n");
+  }, 120000);
+  it("E ein anderer löscht das wartende Dokument", async () => {
+    leeren(); const D = await alsBuero(); const l = await D.S.sGet(KEY, []);
+    const auf = panne(D.SB); try { await aendern(D, l.find((d) => d.id === x(38)), { kunde: "eins" }).catch(() => {}); } finally { auf(); }
+    await fremd((v) => v.filter((d) => d.id !== x(38))); await D.S.sGet(KEY, []); const g = await senden(D);
+    process.stdout.write("ERG E " + modus + JSON.stringify([await anzahl(x(38)), g, lage(D)]) + "\n");
+  }, 120000);
+});

@@ -1110,3 +1110,17 @@ Phrase qui justifie la clé (20261111111970) : la liste entière, avec les motif
 Essai sur le banc, même version h124, données inventées, compte QM : clé « ein » → « Antragsdatum für dein Profil nicht sichtbar » ; clé absente → « wartet seit 178 Arbeitsstunden · Überfällig ».
 Version du 22.12. avec les mêmes clés : « — ». **Je corrige ma phrase d'hier : je ne retrouve pas les 176 h affichées au QM.** Le 22.12. il ne voyait déjà plus la date.
 Attention : éteindre la clé rendrait la liste plus large à tous les profils qu'elle limite, pas seulement au QM. Rien n'est changé au serveur ; c'est une décision d'accès pour le Chef.
+
+## 24.12. — Relecture de c4/h98-paie-alles-1224 @ 8e4372f40db (A5), les documents après une panne
+Six gestes joués sur le banc, dans les deux modes, puis les mêmes sur h124. Cas : C4-ABNAHME-3-panne-cas.txt. Données inventées.
+
+| Geste | h124 | Lot A5 |
+|---|---|---|
+| A. Le serveur écrit, la réponse se perd ; la personne change **le même** document, encore en panne | le dernier état arrive seul | **reste retenu, « von jemand anderem geändert » : c'était elle-même** |
+| A2. Pareil, mais le serveur est revenu pour le deuxième geste | arrive | arrive |
+| B. Une décision refusée par le serveur, puis une décision sur un autre document | la refusée quitte la file sans un mot | pareil |
+| C. Deux changements du même document, le premier encore en route, les deux tombent | une fois, le dernier état | pareil |
+| D. Le premier arrive, le deuxième (autre document) tombe | les deux arrivent, 2 envois | les deux arrivent, 1 envoi |
+| E. Un autre supprime le document qui attend | la saisie disparaît sans un mot | le document ne revient pas, la saisie reste visible : mieux |
+
+**Verdict : rien ne se perd, rien ne part deux fois, rien d'un autre n'est écrasé dans ces gestes. Un défaut nouveau, A : il faut un toucher de trop, et la phrase est fausse. B existait avant.**
