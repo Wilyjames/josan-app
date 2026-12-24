@@ -35,7 +35,7 @@ beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(fals
 it("les phrases du catalogue ont leur geste et demandent ce qui manque ; AUS : rien ; une question n'est pas un ordre", async () => {
   const satz = (id) => SMART_KATALOG.find((e) => e.id === id).satz;
   for (const [id, g] of [["pro-a2", "projektneu"], ["pro-a3", "projektab"], ["pro-a4", "kundentermin"], ["pro-a5", "nachtrag"], ["ln-a1", "lnbereit"]]) { const b = await karte(satz(id)); expect(b && b.buero && b.buero.id, id).toBe(g); expect(b.blockiert, id).toBe(true); expect(grund(b), id).toContain("Zum Beispiel"); }
-  for (const s of ["Wer schließt die Baustelle Hanau ab?", "Wie viele Nachträge gibt es für Hanau?", "Schließ den Monat November ab", "Schließ die Abweichung auf der Baustelle Hanau ab", "Lege die Baustelle Hanau im Wochenplan an", "Welche Leistungsnachweise fehlen?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M }), s).toBeNull();
+  for (const s of ["Wer schließt die Baustelle Hanau ab?", "Wie viele Nachträge gibt es für Hanau?", "Schließ die Abweichung auf der Baustelle Hanau ab", "Lege die Baustelle Hanau im Wochenplan an", "Welche Leistungsnachweise fehlen?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M }), s).toBeNull();
   expect(alsBefehl("Kannst du bitte die Baustelle Hanau abschließen?")).toMatch(/^Schließ die Baustelle Hanau ab/u);
   delete KARTE["josan:zwilling_eins_1223"]; expect(bueroBefehl(satz("pro-a3"), { welt: WELT, kontext: M })).toBeNull();
 });
@@ -169,6 +169,10 @@ it("Variante : la simulation du projet, rangée au projet ; le plan ne bouge pas
   expect((await zurueck(lauf)).ok).toBe(true); expect((await v())[0].status).toBe("verworfen"); expect((await zurueck(lauf)).ok).toBe(false); const zwei = await ja(b); lief(zwei); await projekteRepository.varianteAnnehmen("p1", zwei.bericht[0].ergebnis.id, { bedingungen: ["x"], grund: "y" }, "x", { drole: "master" }); expect((await zurueck(zwei)).ok).toBe(false); expect(grund(await karte("Speichere die Variante für Hanau"))).toContain("die Leute, den Zeitraum und den Grund");
 });
 
+it("Machbarkeit : la réponse, avec l'offre de la garder ; rien n'est rangé", async () => {
+  MEM["state:projekte"] = [P()]; expect(grund(await karte("Prüfe die Machbarkeit eines Auftrags."))).toContain("Zum Beispiel"); const b = await karte(`Prüfe die Machbarkeit für Hanau: 2 SA vom ${de(T(40))} bis ${de(T(42))}, 22:00-06:00`); expect(b.antwort.saetze[0].kopf).toBe(true); expect(b.antwort.saetze.at(-1).text).toContain("Wochenplan ändert sich nicht"); expect((await projekte())[0].varianten || []).toHaveLength(0);
+  const s = b.antwort.vorschlaege[0].frage; expect(s).toMatch(/^Speichere die Variante für Hanau: 2 SA/u); gut(await karte(s));
+});
 it("Variante A : les candidats d'une autre Baustelle, sinon elle se refuse ; et mes gestes ne prennent aucune autre phrase du catalogue", async () => {
   MEM["state:projekte"] = [P()]; const satz = (w) => `Speichere die ${w} für Hanau: 5 SA vom ${de(T(40))} bis ${de(T(41))}, 22:00-06:00, weil der Kunde angefragt hat`; for (const w of ["Variante A", "Variante B", "Variante C"]) { const b = await karte(satz(w)); gut(b); lief(await ja(b)); } expect((await projekte())[0].varianten.map((v) => v.option)).toEqual(["A", "B", "C"]); expect((await projekte())[0].varianten[0].schnappschuss.option_A.length).toBeGreaterThan(0);
   const MEINE = { scanzu: ["ln-a2", "dok-a1"], nachweispaket: ["ln-a6", "qm-a4"], dokumonat: ["dok-a2"], auditprobe: ["qm-a3"], lektion: ["qm-a5"], meldungag: ["qm-a6"], monatsbericht: ["wi-a4"], variante: ["wi-a5"], projektneu: ["pro-a2"], projektab: ["pro-a3"], kundentermin: ["pro-a4"], nachtrag: ["pro-a5"], lnbereit: ["ln-a1"] };

@@ -35,7 +35,7 @@ it("celui qui n'a pas encore de geste ouvre SON écran, nommé, sans « Ja » ; 
   const kontext = { drole: "master", person: { name: "Eva Test" } }; const ohne = [];
   for (const e of alle) { const { k, b } = befehlFuer(e.satz, kontext); if (b.buero || b.auftrag.schritte[0].porte !== "gehZu") continue; const a = schirmAuf(b, { kontext, kat: k }); if (!a || !a.ziel || a.ziel.view !== REGEL[e.id].oeffnen || !a.f.saetze[0].text.includes(SCHIRM_NAME[a.ziel.view])) ohne.push([e.id, a && a.f.saetze[0].text]); }
   expect(ohne).toEqual([]); for (const e of alle) if (ansichtenVon("master").includes(e.ansicht)) expect(SCHIRM_NAME[REGEL[e.id].oeffnen]).toBeTruthy();
-  const { k, b } = befehlFuer("Spiel eine Sicherung ein.", { drole: "fuhrpark" }); const z = schirmAuf(b, { kontext: { drole: "fuhrpark" }, kat: k }); expect(z.ziel).toBe(null); expect(z.f.saetze[0].text).toContain("gehört nicht zu deinem Profil");
+  const k = katalogOrdre("Spiel eine Sicherung ein."); const z = schirmAuf(katalogSchirm(k), { kontext: { drole: "fuhrpark" }, kat: k }); expect(z.ziel).toBe(null); expect(z.f.saetze[0].text).toContain("gehört nicht zu deinem Profil");
 });
 it("une vraie question, une autre phrase, la clé éteinte : jamais un ordre du catalogue", () => {
   for (const s of ["Welche Stundensätze fehlen?", "Wer hat offene Kosten zugeordnet?", "Sind die Fahrten der Woche vorbereitet?", "Wie bereite ich den Abschluss des Monats vor?", "Was passiert ohne die offenen Punkte beim Abschluss?", "Hallo Josan", "Bitte die Einbehaltung nicht vorschlagen", "Plane Max Muster morgen in Hanau ein", "Zeig mir die Fahrten"]) expect([s, katalogOrdre(s)]).toEqual([s, null]);
@@ -43,3 +43,7 @@ it("une vraie question, une autre phrase, la clé éteinte : jamais un ordre du 
 });
 it("la carte ne montre plus les mots de la machine", () => { const b = vollBefehl(auftragAusSatz("Schick Max Muster eine Nachricht: Bitte melden", { tueren: { sende: () => {}, gehZu: () => {} } })); expect(JSON.stringify([b.entwurf, b.pruefungen])).not.toMatch(/Aktion im Katalog|Stufe \d/); });
 it("un ordre que rien ne prépare ouvre son écran au lieu de répondre à côté", () => { const k = katalogOrdre("Bereite die Leistungsnachweise einer Woche für einen Kunden vor."); expect(k.regel).toBe(null); const a = schirmAuf(katalogSchirm(k), { kontext: { drole: "lnb" }, kat: k }); expect(a.ziel).toEqual({ view: "ln" }); expect(a.f.saetze[0].text).toBe("Ich öffne „Leistungsnachweise“."); expect(katalogSchirm(null)).toBe(null); });
+it("garde : quels ordres du catalogue n'ouvrent encore qu'un écran (chacun nommé ; un nouvel ordre sans geste fait rougir)", () => {
+  const kontext = { drole: "master", person: { name: "Eva Test" } }; const nurSchirm = SMART_KATALOG.filter((e) => e.art === "auftrag" && e.ansicht && e.id !== "dok-a3" && e.ansicht !== "ma").map((e) => { const x = befehlFuer(e.satz, kontext); const b = x && x.b; return !b || (!b.buero && !b.gruppe && b.auftrag && b.auftrag.schritte[0].porte === "gehZu") ? e.id : null; }).filter(Boolean);
+  expect(nurSchirm).toEqual([]);
+});

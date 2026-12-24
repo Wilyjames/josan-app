@@ -11,7 +11,7 @@ export function monatDesSatzes(satz, jetzt) {
   const heute = berlinTag(jetzt); const w = monatWort(satz); const j = Number(heute.slice(0, 4)); const m = Number(heute.slice(5, 7)); const f = (a, b) => `${a}-${String(b).padStart(2, "0")}`;
   if (w) return f(w.j || (w.m > m ? j - 1 : j), w.m); if (/\b(?:letzten?|vorigen?|vergangenen?|des\s+letzten)\s+monats?\b/iu.test(satz)) return m === 1 ? f(j - 1, 12) : f(j, m - 1); return /\bdiese[rnms]?\s+monats?\b/iu.test(satz) ? heute.slice(0, 7) : null;
 }
-const lesenMonat = async (monat, profil) => (await import("../../lohn/kette1223/lesen.js")).lohnKetteLesen({ monat, profil });
+export const lesenMonat = async (monat, profil) => (await import("../../lohn/kette1223/lesen.js")).lohnKetteLesen({ monat, profil });
 /** Ce qui sera photographié : un euro ou une personne de plus depuis la carte se voit. */
 const abdruck = (D) => JSON.stringify([D.monat, ((D.res && D.res.rows) || []).map((r) => [txt(r.maId || r.name), Math.round((Number(r.brutto) || 0) * 100), Math.round((Number(r.auszahlung) || 0) * 100), Number(r.netMin) || 0]).sort((a, b) => a[0].localeCompare(b[0]))]);
 /** Le jugement, le même pour la carte et pour la porte. `halt` : pourquoi le mois ne se ferme pas. */
@@ -26,7 +26,7 @@ export async function abschlussUrteil(D) {
   return { alt, ab };
 }
 export const HILFE = Object.freeze({ ist: "Fordere die fehlenden Ist-Zeiten an", ln: "Fordere die fehlenden Leistungsnachweise an", kosten: "Ordne die offenen Kosten zu", belege: "Mahne die fehlenden Tankbelege an", lohnpruefung: "Trag die fehlenden Stundensätze ein" });
-async function monatLesen(o) {
+export async function monatLesen(o) {
   const m = monatDesSatzes(o.satz, o.jetzt); const D = await (o.lesen.lohnMonat || lesenMonat)(m, o.kontext.drole); const u = await abschlussUrteil(D); const M = D && D.monat ? monatText(D.monat) : ""; const zeilen = M ? [["Monat", M]] : [];
   if (u.text) { const bitten = [...new Set(u.punkte.map((p) => HILFE[p.id]).filter(Boolean))]; return { zeilen: [...zeilen, ...u.text.map((t, i) => [i ? "Und" : "Fehlt noch", t])], halt: `${u.halt}${bitten.length ? ` Josan kann das anfordern. Sag zum Beispiel: ${bitten.slice(0, 2).join(" · oder: ")}` : " Die offenen Punkte stehen im Lohn-Monat."}` }; }
   if (u.halt) return { zeilen, halt: u.halt }; const s = D.res.summe || {}; zeilen.push(["Personen", String((D.res.rows || []).length)], ["Brutto", euro(s.brutto || 0)], ["Offene Punkte", "keine"]);
