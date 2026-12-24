@@ -43,12 +43,14 @@ export const REGISTER_LEER = "register-leer", REGISTER_STAND = "register_leer";
 export const istRegisterLeer = (f) => /(^|:)rechnung_fehlt:register-leer$/.test(s(f && f.id));
 /** Vrai seulement si le registre a été LU et ne contient rien : pas lu, illisible ou clé absente (`ungelesen`) ne disent pas « vide ». */
 const leerGelesen = (r) => !!r && !r.ungelesen && Array.isArray(r.rows) && r.rows.length === 0;
+const NENNEN = 10;   // le serveur garde 300 signes d'une phrase (zwilling_daten_filtern) : l'action d'abord, la liste ensuite
 /** Les lignes de nachWochen, ou une seule qui nomme la cause ; elle garde ses Kästen dans `alle` (kaestenVon). */
 export function registerZuerst(zeilen, rechnreg) {
   if (!Array.isArray(zeilen) || !zeilen.length || !leerGelesen(rechnreg)) return zeilen;
   const n = zeilen.reduce((m, x) => m + (x.zaehlt || 1), 0);
-  return [{ id: REGISTER_LEER, baustelle: "", tag: "", stand: REGISTER_STAND, alle: zeilen,
-    satz: `${n === 1 ? "Ein Kasten mit angenommenem Leistungsnachweis hat" : `${n} Kästen mit angenommenem Leistungsnachweis haben`} keine Rechnungsnummer. In der App ist keine einzige Rechnung gespeichert: Zuerst die Rechnungsliste importieren.` }];
+  const orte = [...zeilen].sort((a, b) => s(b.tag).localeCompare(s(a.tag))).map((x) => `${s(x.baustelle) || "ohne Namen"}${x.woche ? ` (${x.woche})` : ""}`);   // les vrais cas restent nommés, le plus récent d'abord
+  const kopf = `In der App ist keine einzige Rechnung gespeichert. Zuerst die Rechnungsliste importieren. ${n === 1 ? "Ein Kasten mit angenommenem Leistungsnachweis hat" : `${n} Kästen mit angenommenem Leistungsnachweis haben`} keine Rechnungsnummer: `;
+  return [{ id: REGISTER_LEER, baustelle: "", tag: "", stand: REGISTER_STAND, alle: zeilen, satz: `${kopf}${orte.slice(0, NENNEN).join("; ")}${orte.length > NENNEN ? `; und ${orte.length - NENNEN} weitere` : ""}.` }];
 }
 /** Pour qui répond sur une Baustelle (Josan) : les Kästen un à un, comme si la ligne « leer » n'existait pas. */
 export const kaestenVon = (liste) => (Array.isArray(liste) ? liste.flatMap((x) => (x && x.alle) || [x]) : liste);

@@ -19,8 +19,9 @@ afterEach(() => F._readFromFuerBank({}));
 describe("Rechnungsregister ist leer", () => {
   it("gelesen und leer : une ligne, qui dit combien de Kästen attendent", () => {
     const l = quelle(LEER); expect(l).toHaveLength(1);
-    expect(l[0]).toMatchObject({ id: "register-leer", stand: "register_leer" }); expect(l[0].satz).toMatch(/^4 Kästen /);
-    expect(quelle(LEER, roh.slice(0, 1))[0].satz).toMatch(/^Ein Kasten /);
+    expect(l[0]).toMatchObject({ id: "register-leer", stand: "register_leer" }); expect(l[0].satz).toBe("In der App ist keine einzige Rechnung gespeichert. Zuerst die Rechnungsliste importieren. 4 Kästen mit angenommenem Leistungsnachweis haben keine Rechnungsnummer: Abzweig (KW 51); Brücke (KW 51); Abzweig (2 ältere Wochen, KW 46 bis KW 47).");
+    expect(quelle(LEER, roh.slice(0, 1))[0].satz).toMatch(/ Ein Kasten .* hat keine Rechnungsnummer: Abzweig \(KW 51\)\.$/);
+    const viele = quelle(LEER, Array.from({ length: 22 }, (_, i) => ({ ...roh[0], key: `14.12-20.12.26|${i}`, baustelle: `Baustelle ${i} am Bahnhof` })))[0].satz; expect(viele).toMatch(/Baustelle 9 am Bahnhof \(KW 51\); und 12 weitere\.$/); expect(viele.slice(0, 300)).toContain("Zuerst die Rechnungsliste importieren");
   });
   it("jamais quand on ne sait pas : pas lu, illisible, clé absente, sans liste ; ni avec une facture ; ni sans Kasten", () => {
     for (const r of [undefined, null, {}, { rows: null }, { rows: [], ungelesen: true }, { rows: [{ nr: "1" }] }]) expect(quelle(r).some((x) => x.id === "register-leer"), JSON.stringify(r)).toBe(false);
@@ -29,7 +30,7 @@ describe("Rechnungsregister ist leer", () => {
   it("la Lage : un seul fait, son propre texte, compté une fois", () => {
     F._readFromFuerBank({ "entscheidungen:rechnung_fehlt": "an", "business:rechnung_fehlt_alle_wochen_1213": "an" });
     const e = entscheidungen({ rechnungFehlt: quelle(LEER) }).filter((x) => x.regel === "rechnung_fehlt");
-    expect(e).toHaveLength(1); expect(e[0]).toMatchObject({ id: "rechnung_fehlt:register-leer", text: "Rechnungsregister ist leer", anzahl: 1 }); expect(e[0].ursache).toMatch(/^4 Kästen /);
+    expect(e).toHaveLength(1); expect(e[0]).toMatchObject({ id: "rechnung_fehlt:register-leer", text: "Rechnungsregister ist leer", anzahl: 1 }); expect(e[0].ursache).toMatch(/ 4 Kästen /);
   });
   it("les mots et le bouton : l'import pour qui en a le droit, l'onglet Rechnungen pour les autres", () => {
     const f = { id: "rechnung_fehlt:register-leer", regel: "rechnung_fehlt", ziel: "plan" };
