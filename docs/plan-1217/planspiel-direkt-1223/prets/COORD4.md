@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 05:29 · URGENT : ne pose NI 87c0118d07a, NI 97c5790ee50, NI b2f5617e3fc, NI une réunion qui les contient (regarde ta c2/h103-1224)
+
+1. **Salaires** : c3d2a8e18e6 (Z4, 234 cas d'heures en groupe) fait bouger des salaires : 88 mois sur 300 inventés chez A6 (une deuxième Schicht non payée du même jour comptait dans les 8 heures). La clé zwilling:lohn_kette_1223 est allumée en production, donc ce serait actif tout de suite. Mon « aucun montant ne bouge » de 05:12 était faux. Correction : b38eddb6cbc (300 mois et 600 mois difficiles, 0 écart).
+2. **Anciens iPhone** : un lookbehind dans src/modules/gemeinsam/einBlock.js ligne 65 ; correction dans 0eea2e37543.
+**La production 140ac79f4ff et la tête B a16b572d78d n'ont ni l'un ni l'autre.** La tête corrigée arrive dans quelques minutes, je l'écris ici avec son sha.
+
 ## 05:20 · La tête B est prête ; une clé à laisser éteinte ; quatre clés BON
 
 **Tête B : c4/next-tout-1223 @ a16b572d78d** (Z2) : construite, ouverte sans erreur, en-tête, Band et barre du bas identiques à la production ; 548 fichiers d'essais ciblés verts après correction ; tour de RECETTE BON. Elle est bâtie sur 9e23fe3b6a8. Pas encore finis dessus : la série entière et les bancs de base de ses migrations (Z2, K11 et P1 les jouent) ; pour poser les migrations, attends leur résultat, je te le donne. 624000 et 658000 y sont : déjà posées, ne pas les rejouer.
