@@ -2,7 +2,7 @@
 //  Seulement là où une heure est attendue : après von, bis, um, ab, gegen, seit, halb, viertel, ou devant « Uhr ».
 const ZAHL = { ein: 1, eins: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, fuenf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, zwoelf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, fuenfzehn: 15,
   sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, einundzwanzig: 21, zweiundzwanzig: 22, dreiundzwanzig: 23, vierundzwanzig: 24, dreißig: 30, dreissig: 30, fünfunddreißig: 35, vierzig: 40, fünfundvierzig: 45, fünfzig: 50 };
-const W = `(?:${Object.keys(ZAHL).sort((a, b) => b.length - a.length).join("|")}|\\d{1,2})`, VOR = "(?<=\\b(?:von|bis|um|ab|gegen|seit)\\s+)", E = "(?![\\p{L}\\d:.])";
+const W = `(?:${Object.keys(ZAHL).sort((a, b) => b.length - a.length).join("|")}|\\d{1,2})`, VOR = "(\\b(?:von|bis|um|ab|gegen|seit)\\s+)", E = "(?![\\p{L}\\d:.])";
 const n = (w) => (/^\d+$/u.test(w) ? Number(w) : ZAHL[w.toLowerCase()]);
 const vorher = (h) => (h === 1 ? 12 : h - 1);
 const uhr = (h, m) => `${h}:${String(m).padStart(2, "0")}`;
@@ -13,7 +13,7 @@ const REGELN = [
   [new RegExp(`\\bviertel\\s+vor\\s+(${W})${E}`, "giu"), (_, h) => uhr(vorher(n(h)), 45)],
   [new RegExp(`\\b(${W})\\s+uhr\\s+(${W})${E}`, "giu"), (g, h, m) => (n(h) <= 24 && n(m) < 60 ? uhr(n(h), n(m)) : g)],
   [new RegExp(`\\b(${W})(?=\\s+uhr\\b)`, "giu"), (_, h) => String(n(h))],
-  [new RegExp(`${VOR}(${W})${E}`, "giu"), (_, h) => String(n(h))],
+  [new RegExp(`${VOR}(${W})${E}`, "giu"), (_, v, h) => v + String(n(h))],   // ohne Rückblick : Safari vor 16.4 lädt die Datei sonst nicht (MA-1)
 ];
 export const uhrWorte = (satz) => REGELN.reduce((s, [re, um]) => s.replace(re, um), String(satz == null ? "" : satz));
 
