@@ -29,8 +29,9 @@ export const QUELLEN = {
   async sonstige() { const { sonstigeAntraegeRepository } = await import("../../../antraege/repository.js"); const s = await sonstigeAntraegeRepository.uebersicht(); return s && !leseFehlerFuer("state:sonstige_antraege") ? L(s.antraege) : null; },
   async verlauf(ctx, f) {
     const { verlaufListe } = await import("../../../../lib/verlauf.js");
-    const heute = berlinTag(new Date()), z = f.zeit, von = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : berlinTagPlus(heute, -1);
+    const heute = berlinTag(new Date()), z = f.zeit, von = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : f.verlaufSeit || berlinTagPlus(heute, -1);
     const l = await verlaufListe(null, { von, bis: heute }); if (!Array.isArray(l) || l.unvollstaendig) return null;
+    if (ctx && ctx.drole === "verwaltung") { const { imBereichVerwaltung, eintragFuerVerwaltung } = await import("../../../../lib/assistent/wissen/verlaufVerwaltung1224.js"); return l.filter(imBereichVerwaltung).map(eintragFuerVerwaltung); }   // Recht 6 : was nicht ihr Bereich ist, kommt gar nicht erst an
     return l.filter((e) => e && e.domaene !== "lohn").map((e) => ({ ts: e.ts || "", domaene: e.domaene || "", aktion: e.aktion || "", ref: typeof e.ref === "string" ? e.ref : "", akteur: typeof e.akteur === "string" ? e.akteur : (e.akteur && e.akteur.name) || "" }));
   },
 };

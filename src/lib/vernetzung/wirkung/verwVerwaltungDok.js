@@ -19,6 +19,7 @@
 // ============================================================
 import { verwaltungRepository as vw } from "../../../modules/verwaltung/repository.js";
 import { warnStufe, dokumentFehler, dokumentPruefung, istMedizinisch } from "../../../modules/verwaltung/logic.js";
+import { schonAngefordert } from "../../../modules/verwaltung/anforderungSammeln.js";
 import { serverTyp } from "../../../modules/verwaltung/medizinUrteil.js";
 import { ficheAktiv } from "../../../modules/stammdaten/ficheLuecken.js";
 import { notificationsRepository } from "../../../modules/notifications/repository.js";
@@ -80,7 +81,10 @@ const TYP_PURGE_REGISTER = { id: "vw.dokumentRegister.dokumentTypEndgueltigLoesc
 
 const ANFORDERN = { id: "vw.nachweisAblauf.dokumentAnfordern", ablauf: A("nachweisAblauf"), schritt: "verwaltung.dokumentAnfordern", text: "Ablaufendes Dokument beim Mitarbeiter anfordern",
   entwurf: (c) => ({ ma: c.ma, typ: c.typ, dok: c.dok, stufe: c.stufe }),
-  ausfuehren: async (e) => { pruefen(await vw.dokumentAnfordern({ mitarbeiterId: e.ma, typId: e.typ, dokumentId: e.dok, notiz: "" })); return { ma: e.ma, typ: e.typ }; } };
+  ausfuehren: async (e) => { pruefen(await vw.dokumentAnfordern({ mitarbeiterId: e.ma, typId: e.typ, dokumentId: e.dok, notiz: "" })); return { ma: e.ma, typ: e.typ }; },
+  // une seule cloche par personne et par passage, avec la liste (24.12., COORD2 : jusqu'à 8 pour une personne)
+  sammelSchluessel: (e) => txt(e.ma) || null,
+  sammelAusfuehren: async (l) => (await vw.dokumenteAnfordern({ mitarbeiterId: l[0].ma, stuecke: l.map((e) => ({ typId: e.typ, dokumentId: e.dok })) })).map((r, i) => (r instanceof Error ? r : { ma: l[i].ma, typ: l[i].typ })) };
 const PRUEFEN = { id: "vw.nachweisAblauf.dokumentPruefen", ablauf: A("nachweisAblauf"), schritt: "verwaltung.dokumentPruefen", text: "Neues Dokument ohne Auffälligkeit als geprüft markieren",
   entwurf: (c) => ({ dok: c.dok }),
   ausfuehren: async (e) => { pruefen(await vw.dokumentPruefen({ id: e.dok, status: "geprueft", akteur: null, notiz: "Ohne Auffälligkeit (Vorschlag des Zwillings)" })); return { dok: e.dok }; } };
@@ -162,7 +166,7 @@ export const VERW_VERWALTUNG_DOK_AUSLOESER = Object.freeze([
     const typen = new Map(liste(S.dokumentTypen).filter(lebend).map((t) => [t.id, t]));
     const m = await einmal(cache, "vw:angefordert", () => notificationsRepository.meldungenVomTyp(["dokument_angefordert"]));
     if (!Array.isArray(m)) return [];
-    const offen = new Set(m.map((x) => txt(x && x.id)));
+    const offen = schonAngefordert(m);
     const docs = liste(S.maDokumente).filter((d) => lebend(d) && txt(d.id) && aktiv.has(txt(d.mitarbeiterId)) && typen.has(d.typId));
     const neueste = new Map();
     for (const d of docs) { const k = `${d.mitarbeiterId}|${d.typId}`; const a = neueste.get(k); if (!a || txt(d.ablaufAm) > txt(a.ablaufAm)) neueste.set(k, d); }
@@ -170,7 +174,7 @@ export const VERW_VERWALTUNG_DOK_AUSLOESER = Object.freeze([
     for (const d of neueste.values()) {
       const t = typen.get(d.typId);
       const s = warnStufe(d.ablaufAm, t.warnungTage, jetzt);
-      if (s == null || offen.has(`dokument-angefordert:${d.mitarbeiterId}:${d.typId}`)) continue;
+      if (s == null || offen.has(`${d.mitarbeiterId}:${d.typId}`)) continue;
       out.push({ schluessel: `vw.dokumentAnfordern:${d.id}:${s}`, ctx: { ma: txt(d.mitarbeiterId), typ: txt(d.typId), dok: txt(d.id), stufe: String(s) } });
     }
     return out;

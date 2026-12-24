@@ -11,6 +11,9 @@ describe("der Wirt", () => {
   it("jede Frage geht einmal weg, dieselbe mit neuem t noch einmal", () => {
     expect(neueFrage({ text: " Wer bist du? ", t: 1 }, null)).toEqual({ text: "Wer bist du?", marke: "1" }); expect(neueFrage({ text: "Wer bist du?", t: 1 }, "1")).toBe(null); expect(neueFrage({ text: "Wer bist du?", t: 2 }, "1").marke).toBe("2");
     for (const x of [null, {}, { text: " " }]) expect(neueFrage(x, null)).toBe(null);
+    expect(neueFrage({ text: "Tu das", t: 3, entwurfId: "e1" }, "2")).toEqual({ text: "Tu das", marke: "3", entwurfId: "e1" });
   });
   it("ohne Angaben bleibt der Schirm von heute", () => { const s = fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8"); expect(s).toContain("ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null, reiter: reiterWirt = null, onReiter = null, ohneKi: ohneKiKnopf = false"); });
+  it("« ganzerFaden » : kein Weg legt mehr nur die letzte Antwort hin, und ohne die Angabe zählt weiter `gross`", () => { const s = fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8"); expect(s).toContain("ganzerFaden = false, klassen = null"); expect(s).toContain("viel = gross || ganzerFaden"); expect(s).not.toMatch(/gross \? \[\.\.\.|\(gross \? alt/); });
+  it("die Seite des Planspiels und die Stadt nennen den Assistenten « Wily »", () => { const P = "public/planspiel-fassung/"; for (const d of fs.readdirSync(P).filter((x) => x.endsWith(".js"))) expect(fs.readFileSync(P + d, "utf8"), d).not.toMatch(/"assistent", ?"Josan"|"Josan fragen"|fenster\('Josan'|Josan bucht/); });
 });

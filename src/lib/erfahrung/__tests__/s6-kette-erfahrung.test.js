@@ -336,6 +336,7 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
   it("seuls les trois écrans de préparation importent l'Erfahrungsgedächtnis — aucune porte de plan, de paie ou de droits", () => {
     const erlaubt = new Set([
       "modules/ln/components/LnwTab.jsx",
+      "lib/assistent/wissen/fragen/leser/smart.js",   // 24.12 (Z0, « Was lief beim letzten Mal schief? ») : Wily lit et cite les leçons, comme verbunden.js ; aucune porte, aucune écriture
       "modules/unterkunft/components/UnterkunftEntscheidung.jsx",
       "modules/material/components/MaterialVorschlaege.jsx",
       // 02.10.2026 · Wortlaut 345 : le semis de démonstration écrit des leçons

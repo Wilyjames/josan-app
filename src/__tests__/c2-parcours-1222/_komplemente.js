@@ -530,6 +530,10 @@ export const A2_APP = Object.freeze([
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const RESTES_APP = Object.freeze([
+  // « Welche Kosten fehlen? » (8f798c3edf1, 24.12.2026) : le clic ouvre l'article sur son prix (material/artikelZiel1224.js)
+  Object.freeze([" import { artikelZielOffen, artikelZielNehmen, artikelPreisZeigen } from \"../modules/material/artikelZiel1224.js\";", ""]),
+  Object.freeze(["  useEffect(()=>{if(artikelZielOffen())setSeg(\"bestand\");const a=kannMaterial&&artikelZielOffen()&&(mat.inventar||[]).find(x=>x&&x.id===artikelZielOffen());if(a){artikelZielNehmen();setInvForm({...a,mindest:a.mindest??\"\",preis:a.preis||\"\",_basis:a});artikelPreisZeigen();}},[mat.inventar,kannMaterial]); const[invLager", "  const[invLager"]),
+  Object.freeze(["<label className=\"lbl\" data-artikel-preis=\"\">{tt(\"Wert € / Einheit\")}", "<label className=\"lbl\">{tt(\"Wert € / Einheit\")}"]),
   // JOSAN HANDELN 12 (24.12, ordre du Chef) : Josan dans l'app du Mitarbeiter reçoit ses données et ses portes
   Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
   Object.freeze(["/* JOSAN HANDELN 12 : ses ordres (assistent/voll1224/ma.js) */", ""]),
@@ -1020,6 +1024,16 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // 24.12 (beb5abd63c0, 0a96b9aa34c) : les ordres du Mitarbeiter à Wily, et un « Ja » donné sans réseau part seul
+  Object.freeze(["JaWarten=faul(()=>import(\"../modules/assistent/components/JaWarten1224.jsx\")); const ", ""]),
+  Object.freeze(["!nurLesen&&<JaWarten name={name} toast={toast} tueren={{maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}}}/>}{/* MA-3 24.12 : un « Ja » donné sans réseau part seul, sur tous les onglets */}{", ""]),
+  Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,anwesen,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
+  Object.freeze([",maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}", ""]),
+  // 24.12 (1cbf138d3e9) : fünf Tage auf einmal entfernt, eine Meldung
+  Object.freeze([" import { entferntSammler } from \"../lib/entferntSammeln1224.js\";", ""]),
+  Object.freeze(["const entferntMelden=useRef(null);if(!entferntMelden.current)entferntMelden.current=entferntSammler();", ""]),
+  Object.freeze(["if(!entferntMelden.current.wartet())", ""]),
+  Object.freeze(["entferntMelden.current(clean(altName),imp,toast,tt);   /* 24.12 : fünf Tage auf einmal, eine Meldung (lib/entferntSammeln1224.js) */", "toast(`${imp.titel} — ${imp.folgen.map(f=>tt(f.text)).join(\" · \")}`,\"warn\");"]),
   // 24.12 (8f798c3edf1) : Wily öffnet den Artikel, dem ein Preis fehlt ; der Bestand springt dorthin
   Object.freeze(["import { artikelZielOffen, artikelZielNehmen, artikelPreisZeigen } from \"../modules/material/artikelZiel1224.js\"; ",""]),
   Object.freeze(["useEffect(()=>{if(artikelZielOffen())setSeg(\"bestand\");const a=kannMaterial&&artikelZielOffen()&&(mat.inventar||[]).find(x=>x&&x.id===artikelZielOffen());if(a){artikelZielNehmen();setInvForm({...a,mindest:a.mindest??\"\",preis:a.preis||\"\",_basis:a});artikelPreisZeigen();}},[mat.inventar,kannMaterial]); ",""]),
@@ -1117,7 +1131,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 export const CSS_STYLES = Object.freeze([
   // N6 (Z3, 24.12) : le résultat d'une mesure sous sa ligne dans le registre des Abweichungen
   Object.freeze([".nk-m-liste{overflow:hidden;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}", ".nk-m-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}"]),
-  Object.freeze([".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)} .nk-m-e{order:1;flex:1 1 100%;min-width:0;overflow-wrap:anywhere;color:var(--tx-muted)} .nk-m-e b{color:var(--tx-body);font-weight:600}", ".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)}"]),
+  Object.freeze([".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)} .nk-m-e{order:1;flex:1 1 100%;min-width:0;overflow-wrap:break-word;color:var(--tx-muted)} .nk-m-e b{color:var(--tx-body);font-weight:600}", ".nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)}"]),
   Object.freeze([" .nk-m{align-items:flex-start;flex-direction:column} .nk-m-e{order:0}", " .nk-m{align-items:flex-start;flex-direction:column}"]),
   // Wily dans l'app du Mitarbeiter (6c7d0fb8339, 24.12) : un peu d'air entre la phrase et la liste ; remis sur la ligne d'avant (Z3)
   Object.freeze([".jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}section.jab .jab-sub+dl{margin-top:var(--sp-2)}", ".jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}"]),

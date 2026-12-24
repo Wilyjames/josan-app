@@ -48,8 +48,12 @@ let n = 0;
 async function zeile(x = {}) {
   n += 1;
   const id = "hv-" + n;
-  await q(`insert into public.kraftstoff_lexoffice_belege (beleg_id, voucher_nummer, status, betrag_gesendet, betrag_aktuell, beleg_datum, datei_ids)
-    values ($1, 'TB-' || substr(md5($1), 1, 10), $2, null, 41.70, '2026-12-10', array['f-' || $1])`, [id, x.status || "wartet_freigabe"]);
+  const frei = ["wartet", "fehler"].includes(x.status) ? KONTEN.kraftstoff.sub : null;   // 20261224009000 : « wartet » demande une personne, comme dans l'app
+  await db.exec("begin");
+  if (frei) await q("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: frei, role: "authenticated" })]);
+  await q(`insert into public.kraftstoff_lexoffice_belege (beleg_id, voucher_nummer, status, betrag_gesendet, betrag_aktuell, beleg_datum, datei_ids, freigegeben_von)
+    values ($1, 'TB-' || substr(md5($1), 1, 10), $2, null, 41.70, '2026-12-10', array['f-' || $1], $3)`, [id, x.status || "wartet_freigabe", frei]);
+  await db.exec("commit");
   return id;
 }
 const senden = (k, id, bez, betrag, werte) => als(k,

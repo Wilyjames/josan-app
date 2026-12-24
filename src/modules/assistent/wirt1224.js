@@ -11,16 +11,18 @@ export function antwortFuer(faden) {
   const saetze = (x.f && x.f.saetze) || [], text = satz(saetze.find((s) => s && s.kopf)) || satz(saetze[0]) || String((x.befehl && x.befehl.titel) || "");
   return { id: x.id, frage: x.text, art: x.befehl ? "auftrag" : (x.f && x.f.art) || "antwort", text, befehl: !!x.befehl };
 }
-/** Noch nicht gestellt? Je `t` einmal ; ohne `t` zählt der Satz. */
+/** Noch nicht gestellt? Je `t` einmal ; ohne `t` zählt der Satz. `entwurfId` : der wartende Entwurf kommt mit seinem Ja zurück, kein zweiter. */
 export const neueFrage = (startFrage, letzte) => {
   const text = String((startFrage && startFrage.text) || "").trim(); if (!text) return null;
-  const marke = String(startFrage.t ?? text); return marke === letzte ? null : { text, marke };
+  const marke = String(startFrage.t ?? text); return marke === letzte ? null : { text, marke, ...(startFrage.entwurfId ? { entwurfId: startFrage.entwurfId } : {}) };
 };
 
-export function useWirt({ startFrage, onAntwort, faden, stellen }) {
-  const gestellt = useRef(null), gemeldet = useRef(""), stets = useRef({});
-  useEffect(() => { stets.current = { stellen, onAntwort }; });
-  useEffect(() => { const n = neueFrage(startFrage, gestellt.current); if (!n) return; gestellt.current = n.marke; stets.current.stellen(n.text); }, [startFrage]);
+export function useWirt({ startFrage, onAntwort, faden, stellen, diktatAus = null, abbrechen = null }) {
+  const gestellt = useRef(null), aus = useRef(diktatAus), gemeldet = useRef(""), stets = useRef({});
+  useEffect(() => { stets.current = { stellen, onAntwort, abbrechen }; });
+  useEffect(() => { const n = neueFrage(startFrage, gestellt.current); if (!n) return; gestellt.current = n.marke; stets.current.stellen(n.text, n.entwurfId ? { entwurfId: n.entwurfId } : undefined); }, [startFrage]);
+  /* « Abbrechen » am Diktat des Wirts : eine neue Zahl verwirft das Gehörte, nichts geht weg. */
+  useEffect(() => { if (Object.is(aus.current, diktatAus)) return; aus.current = diktatAus; if (stets.current.abbrechen) stets.current.abbrechen(); }, [diktatAus]);
   useEffect(() => {
     const a = antwortFuer(faden), sig = a ? JSON.stringify(a) : ""; if (!a || sig === gemeldet.current) return;
     gemeldet.current = sig; if (typeof stets.current.onAntwort === "function") stets.current.onAntwort(a);

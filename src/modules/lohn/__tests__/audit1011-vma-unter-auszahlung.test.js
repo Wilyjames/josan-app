@@ -9,7 +9,7 @@ const ROW = LB.slice(LB.indexOf("function FragmentRow("), LB.indexOf("function F
 
 describe("Lohn m4 · l'écart Auszahlung − Brutto se lit sur la ligne", () => {
   it("① la cellule Auszahlung nomme le VMA du mois quand il y en a", () => {
-    expect(ROW).toMatch(/\+A\.vma > 0 && <div className="hint" data-testid="lohn-vma-zeile"/);
-    expect(ROW).toContain('{tt("davon")} {tt("VMA")} {eur(A.vma)} ({A.vmaTage}');
+    expect(ROW).toMatch(/\(\+A\.vma > 0 \|\| A\.ausgleichVma\) && <div className="hint" data-testid="lohn-vma-zeile"/);
+    expect(ROW).toContain('{tt("davon")} {tt("VMA")} {eur(A.vma)} ({A.vmaTage || !A.ausgleichVma ? `${A.vmaTage} ${tt(');   // 24.12. : + « Vormonat +8,00 € » (lohn:nachtrag_vma_1224)
   });
 });

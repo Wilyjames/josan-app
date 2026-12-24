@@ -85,7 +85,7 @@ async function schulungLesen(o) {
   const v = wissen(o, "r_verwaltung"); if (v && Array.isArray(v.schulungen) && v.schulungen.some((s) => s && txt(s.mitarbeiterId) === p.person.maId && klein(s.thema) === klein(thema) && txt(s.von || s.datum).slice(0, 10) === wann.von)) return { halt: "Diese Schulung steht schon in der App.", zeilen };
   const s = { mitarbeiterId: p.person.maId, thema, von: wann.von, bis: wann.bis, ort: ort || null }; const { schulungFehler } = await import("../verwaltung/logic.js"); const fehler = schulungFehler(s); if (fehler) return { halt: fehler, zeilen };
   const da = schichten(o, p.person.name, wann.von, wann.bis);
-  return { zeilen: [...zeilen, schichtZeile(da)], offen: [...(ohneJahr ? [ohneJahr] : []), `An diesen Tagen lässt sich ${p.person.name} nicht mehr neu einplanen.${da.length ? " Die Schichten oben bleiben im Plan stehen: bitte dort umbesetzen." : ""}`, "Kosten trägt Wily nicht ein. Das machst du bei den Schulungen."],
+  return { zeilen: [...zeilen, schichtZeile(da)], offen: [...(ohneJahr ? [ohneJahr] : []), ...(v ? [] : ["Ob diese Schulung schon eingetragen ist, konnte Wily gerade nicht nachsehen."]), `An diesen Tagen lässt sich ${p.person.name} nicht mehr neu einplanen.${da.length ? " Die Schichten oben bleiben im Plan stehen: bitte dort umbesetzen." : ""}`, "Kosten trägt Wily nicht ein. Das machst du bei den Schulungen."],
     schritt: { porte: DRITTE_TUER.SCHULUNG, args: { schulung: s, ruf: rufNeu() }, text: `Die Schulung für ${p.person.name} anlegen` } };
 }
 
@@ -155,13 +155,13 @@ export const GESTEN_DRITTE = Object.freeze([
   { id: "fahrt", titel: "Fahrt bestätigen", auftrag: "fahrgemeinschaft-zusammenstellen", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], alle: true, re: /^(?:bitte\s+)?bestätig\S*\b.*\b(?:fahrt|fahrgemeinschaft)\b/iu, lesen: fahrtLesen },
   { id: "ziel", titel: "Wochenziel setzen", auftrag: "aufgabe-zuweisen", ansichten: ["ziele"], recht: ["ziele"], re: /^(?:bitte\s+)?(?:setz|leg)\S*\b.*\bwochenziel/iu, lesen: zielLesen },
   { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b(?:.*[^\p{L}\n\r])?ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
-  { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*\bschulung/iu, lesen: schulungLesen },
+  { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*\bschulung/iu, lesen: async (o) => { const x = await mitQuelle("r_verwaltung", schulungLesen)(o); return x.ausfall ? schulungLesen(o) : x; } },
   { id: "unterweisung", titel: "Unterweisung zuweisen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /^(?:bitte\s+)?weis\S*\b.*unterweisung/iu, lesen: unterweisungLesen },
   { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: mitQuelle("r_material", ausgabeLesen) },
   { id: "ausgabe_geben", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: MATERIAL_GEBEN, passt: materialGeben, lesen: mitQuelle("r_material", ausgabeLesen) },
   { id: "bedarf", titel: "Bedarf anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["material", "plan"], re: /^(?:bitte\s+)?(?:leg|trag|meld)\S*\b.*\bbedarf\b/iu, lesen: bedarfLesen },
   { id: "bericht", titel: "Wochenbericht senden", auftrag: "nachricht-senden", ansichten: ["berichte", "todos"], recht: ["koordination"], re: /^(?:bitte\s+)?(?:erstell|schreib|send|mach)\S*\b.*\bwochenbericht/iu, lesen: berichtLesen },
-  { id: "einladung", titel: "Zur App einladen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], alle: true, re: /^(?:bitte\s+)?lade?\b.*\b(?:app|josan)\b/iu, lesen: einladungLesen },
+  { id: "einladung", titel: "Zur App einladen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], wer: darfMitarbeiterEinladen, alle: true, re: /^(?:bitte\s+)?lade?\b.*\b(?:app|josan)\b/iu, lesen: einladungLesen },
 ]);
 const koord = async () => (await import("../koordination/repository.js")).koordinationRepository; const chat = async () => (await import("../chat/gruppen.js")).gruppenServer;
 export const LESEN_DRITTE = Object.freeze({
