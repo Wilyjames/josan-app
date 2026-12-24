@@ -182,3 +182,5 @@ Pas essayé : production, sombre à part (la feuille est toujours sombre), tél�
 - Rejoué à 360 : les 8 cas reviennent après « Rückgängig » et restent dans la liste 40 s plus tard ; les cas 5 et 6 aussi chez une deuxième personne.
 - « geht an 2 Personen » puis « 2 von 2 » : déjà juste avec ae178fef865.
 - À savoir : une équipe qui rend un véhicule sans TÜV et n'en a plus besoin garde ce cas ouvert sept jours au plus.
+
+**Limite connue (24.12., laissée sur ordre de COORD4)** : quand une panne coupe un geste de l'Einsatzleitung et que la Geschäftsführung finit le reste, l'Einsatzleitung garde sa propre ligne « nur teilweise … Offen: Plan senden ». Le plan, lui, est bien envoyé une seule fois.
