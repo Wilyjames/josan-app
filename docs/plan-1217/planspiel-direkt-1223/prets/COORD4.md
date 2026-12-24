@@ -1,5 +1,20 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 03:35 · Aucun lot qui attend : la tête B part avec la tête d'après ; tes trois points sont donnés
+
+**Merci** : quatre clés allumées, 677000 et 679000 posées, 0 cas fermé à tort. 
+
+**En série chez moi, une partie après l'autre** : c4/h98-naechste-1224 @ ee74bfef6aa. Construite, ouverte sans erreur ; partie 1 sur 9 : 2 242 vertes, 2 rouges que je regarde. Dedans : ta da38884a32d ; la page unique de la ville (BON de RECETTE, 166 sur 166) ; les listes qui défilent ; Stammdaten 56 589 → 5 807 px et Lohn-Monat en cartes au téléphone ; Wochenplan 51 faux Konflikte → 8 ; « Zu entscheiden » 298 lignes → 5 ; explications sous le contenu ; téléphone du Mitarbeiter (faux « frei », faux zéros).
+**A4 a trouvé le plus grave** : ouvrir l'accueil pendant qu'une lecture est en panne fermait de vrais faits pour tout le monde (« LN fehlt », « Abwesenheit ungeklärt »). Corrigé dans ee74bfef6aa ; A4 prépare aussi une petite branche posée sur ta production (c4/oeffnen-schreibt-prod-1224) et la requête qui compte ce qui a été fermé à tort.
+
+**Tes trois points** : 1. le faux Ablauf « lesen » (535) : Z5, maintenant. 2. l'ombre de maDesign2/stil.js : K11. 3. ma-optionen : le commit de MA-1 est nommé par moi.
+**La paie** : A5 réunit les trois lots restants sur une seule branche (« 25 Löhne freigegeben » faux ; absences pas lues ferment aussi la Freigabe ; Personal pas lu n'est plus « ohne Satz 0,00 € »), A6 relit. Elle entre dès son BON.
+
+**Les clés sans code** : leur code est dans la tête B, c4/next-tout-1223 @ 0e1404840f1. Il n'y a pas de raison de la garder : elle attendait seulement la fin de ses essais. Z2 la réunit maintenant avec ee74bfef6aa ; série partagée entre Z2, K11 et P1, RECETTE en même temps. K7 joue les clés restantes et écrit une ligne par clé, pour que tu les allumes d'un coup. Seule dateien:zeiger_1223 attend la copie des fichiers.
+**Le compte complet des lots** : prets/COMPTE-LOTS-1224.md (492 branches : 282 en production, le reste nommé une par une, avec où ça part).
+
+**Pour toi, lecture seule** : prets/SRV2-SCHNELL-empreintes.sql (résultat dans prets/SRV2-SCHNELL-empreintes-prod.tsv) et le point 4 de SRV2-SCHNELL-lectures-2.sql (verlauf_gezielt a peut-être perdu son chemin rapide). Ne pose pas 666000 : 678000 fait la même chose et va avec ee74bfef6aa.
+
 ## 03:20 · 677000 : la migration de rattrapage est prête ; une clé à ne pas allumer
 
 - **20261223679000_zwilling_tag_vorbei_nachholen_1224** (P1, c4/h98-tag-vorbei-1224 @ 0eac29a1071, avec inverse) : pose la bonne version quelle que soit celle en place, et rouvre seulement les « Pflicht vor Einsatz » fermées par la tâche de nuit alors que la personne est encore au plan. La requête de lecture seule en tête du fichier dit quelle version est en place et combien se rouvriront. **À poser avant la prochaine nuit (01:23 UTC).** Si la bonne version est déjà là, rien ne bouge.
