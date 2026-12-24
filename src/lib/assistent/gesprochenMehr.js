@@ -7,7 +7,7 @@ const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktob
 const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
-const QM = ["qm", "chefin", "master"], PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
+const GELD = ["statistiker", "chefin", "master", "projektmanager", "verwaltung", "lohn", "teamleiter", "einsatzleiter", "qm", "lnb"], QM = ["qm", "chefin", "master"], PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
 export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
   // Teamleiter
   P(`(?:kann|könnte|darf|soll) (.+?)${ZEIT} (?:arbeiten|kommen|einspringen|eingeplant werden)`, Z("plan-f17", "〔$1〕$2"), 1),
@@ -131,6 +131,23 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
   B("wann (?:war|hatten wir)(?: das| unser| ein)? letzte[ns]? audit", Z("koo-f7", "auditdatum")),
   B("was (?:hat|haben)(?: der| die| ein)? (?:prüfer|auditor|auditorin|audit|kontrolleur)(?: beim (?:letzten )?audit)?(?: alles)? (?:bemängelt|gefunden|beanstandet|kritisiert|ergeben|gesagt)|was (?:war|kam)(?: beim)?(?: letzten)? audit(?: raus| heraus| auffällig)?", Z("qm-f13")),
   B("(?:wie oft|welcher fehler|welche fehler|was) (?:ist|passiert|passieren|kommt|kommen|wiederholt sich|wiederholen sich)(?: der| die| das)?(?: gleiche| selbe)?[rsn]?(?: fehler)?(?: immer wieder| öfter| mehrmals| passiert| wieder| vor| oft)*", "Welche Fehler wiederholen sich", QM),
+  // Statistik
+  B(`(?:was|wie viel)(?: geld)? (?:haben wir|hat die firma|haben)${ZEIT}(?: insgesamt| zusammen)? (?:verdient|eingenommen|umgesetzt|umsatz gemacht)${ZEIT}`, Z("wi-f8", "umsatz$1$2"), GELD),
+  B(`(?:welcher|was war der|was ist der)(?: monat (?:war|ist)(?: der)?)? (?:beste|besten|schlechteste|teuerste|günstigste|am besten|am teuersten|am günstigsten|am schlechtesten)[rn]?(?: monat)?${ZEIT}`, Z("wi-f12", "monat"), GELD),
+  B("wie (?:entwickeln|entwickelt|verlaufen|verläuft|verändern|verändert) sich(?: die| der| das| unsere| unser)? (kosten|ausgaben|kraftstoff|kraftstoffkosten|sprit|spritkosten|material|materialkosten|unterkunft|unterkünfte|unterkunftskosten)(?: je monat| pro monat| im jahr)?", Z("wi-f12", "$1"), GELD),
+  B("(?:was|wie viel) kosten(?: uns)? (?:die |unsere )?(unterkünfte|hotels|wohnungen)(?: im monat| je monat)?", Z("wi-f12", "$1"), ["statistiker"]),
+  B(`(?:was kostet(?: uns)?|wie teuer ist)(?: eine| die| jede)? (?:arbeits|mitarbeiter|mann)?-?stunde${ZEIT}`, Z("koo-f7", "stundenkosten")),
+  B(`wie viele ${LEUTE} (?:hatten wir|haben gearbeitet|waren (?:da|im einsatz|eingeplant))${ZEIT}(?: gearbeitet| im einsatz)?`, Z("plan-f13", "$1")),
+  B("(?:welcher kunde|wer)(?: von den kunden)? (?:zahlt(?: uns)?(?: das| den| am)? (besten|meisten|meiste|wenigsten|wenigste)(?: geld)?|(?:bringt|macht|hat)(?: uns)?(?: das| den| am)? (meisten|meiste|größten|wenigsten|wenigste) (?:geld|umsatz))(?: ein)?", Z("wi-f13", "$1$2"), GELD),
+  B("(?:umsatz je kunde|umsatz pro kunde|umsatz der kunden)", Z("wi-f13"), GELD),
+  B("wo (?:sparen wir|haben wir)(?: am)?(?: meisten)?(?: gespart)?", Z("wi-f3"), GELD),
+  B("wo (?:können|könnten|sollten) wir (?:am meisten |noch )?(?:geld )?sparen", Z("wi-f5"), GELD),
+  B(`(?:wie viel|wie viele) prozent(?: der| von den| aller)? (?:schichten|posten|plätze|stellen) (?:sind|waren)${ZEIT} besetzt|wie (?:hoch|gut) (?:ist|sind)(?: die| unsere)? (?:besetzung|besetzungsquote|auslastung|schichten besetzt)${ZEIT}`, Z("plan-f26", "$1$2")),
+  B(`(?:was|welche) (?:sind|waren)(?: die| unsere)? größten? (?:kosten|ausgaben|kostenarten?)${ZEIT}|was kostet(?: uns)?${ZEIT} am meisten`, Z("wi-f9", "größte$1$2"), GELD),
+  B(`(?:ist|war) (?:der |dieser )?${MONATE} (?:besser|schlechter|teurer|günstiger|billiger) als (?:der |letzter )?${MONATE}`, "Vergleiche die Kosten $1 mit $2", GELD),
+  B(`(?:wie viel )?umsatz (?:macht|bringt)(?: uns)?(?: ein| jeder| je)? (?:mitarbeiter|person|kopf|kollege)|wie viel (?:bringt|erwirtschaftet) (?:ein|jeder) mitarbeiter`, Z("koo-f7", "umsatzperson"), GELD),
+  B("(?:welche|wie viele) rechnungen (?:kommen|müssen|sollen)(?: noch)? (?:rein|reinkommen|bezahlt werden)|welches geld kommt noch(?: rein)?|wie viel geld kommt noch(?: rein)?", "Welche Rechnungen sind noch nicht bezahlt", GELD),
+  B(`(?:wie viele|welche|gab es|gibt es) (?:ausfälle|ausfallschichten|ausgefallene schichten|abgesagte schichten|stornierte schichten|stornierungen)(?: hatten wir| gab es| haben wir| sind)?${ZEIT}|wie viele schichten (?:sind|wurden)${ZEIT} (?:ausgefallen|storniert|abgesagt)`, Z("plan-f27", "$1$2")),
   // LN-Management
   B(`(?:wie viele|welche[rs]?) ${NACHWEIS} (?:sind|ist|kamen|kam|haben wir)${ZEIT}(?: neu)?(?: gekommen| reingekommen| eingegangen| rein| angekommen| bekommen)${ZEIT}`, Z("ln-f7", "eingegangen$1$2")),
   B(`(?:wie viele|zeig(?: mir)? alle) ${NACHWEIS}(?: gibt es| haben wir| brauchen wir| sind es)?${ZEIT}(?: gibt es| haben wir| insgesamt)?`, Z("ln-f11", "$1")),
@@ -155,5 +172,6 @@ export const fremdeFragen = ({ B, Z }) => [
   B("combien d['’ ]?heures(?: avons-nous| au total)?(.*)", Z("plan-f11", "$1 stunden")),
   B("qui a fait le plein (?:hier)", Z("fuel-f6", "gestern")), B("qui a fait le plein(?: aujourd['’]hui)?", Z("fuel-f6", "heute")),
   B("(?:quel|quels) (?:chantier|projet|chantiers|projets) (?:commence|commencent|débute|démarre)(?: bientôt)?", Z("pro-f6", "projekt beginnt")),
+  B("(?:quel est (?:le|notre) )?chiffre d['’ ]?affaires(.*)", Z("wi-f8", "umsatz$1")),
   B("co (?:trzeba|mam|musimy) (?:przygotować|spakować|wydać)(?: na)?(.*)", Z("mat-f1", "$1"), LAGER),
 ];
