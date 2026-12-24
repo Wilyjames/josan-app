@@ -52,6 +52,10 @@ describe("Wily unterwegs", () => {
     expect(f.saetze.map((s) => s.text)).toEqual(["Für Dario Beispiel heute passt Ida Fantasius am besten.", "Vorher klären: Nachweis noch nicht geprüft.", "Beispielhausen Bf, 07:00-15:00.", "Danach: Kira Vorlage.", "Soll ich das im Plan vorbereiten?"]); expect(f.vorschlaege[0].frage).toBe("Such einen Ersatz für Dario Beispiel am 24.12.2026");
     expect((await e.lies(welt(), async () => ({ gelesen: false }))).saetze[0].text).toMatch(/nicht gelesen/); expect(u("Wer kann für ihn einspringen")).toBeNull(); expect(u("Wer kann heute übernehmen?", { faden })).toBeNull();
   });
+  it("la Besatzung a sa propre carte : Wily ne demande pas de texte", () => {
+    for (const q of ["Informiere die Besatzung von Dario Beispiel morgen", "Schreib den Mitfahrern von Dario Beispiel am Montag"]) expect(u(q), q).toBeNull();
+    expect(texte(u("Schreib Dario Beispiel")).at(-1)).toBe("Was soll ich schreiben?");
+  });
   it("le retard : à la Baustelle dite, sinon une question", () => {
     expect(u("Wir kommen heute eine Stunde später nach Beispielhausen").satz).toBe("Schick dem Team von Beispielhausen Bf am 24.12.2026 eine Nachricht: Wir kommen heute eine Stunde später.");
     const r = u("Wir stehen im Stau"); eineFrage(r); expect(r.f.vorschlaege.map((v) => v.text)).toEqual(["Beispielhausen Bf", "Musterstadt Gbf"]); expect(u("Musterstadt", { faden: [{ id: "a", text: "Wir stehen im Stau", f: r.f }] }).satz).toBe("Schick dem Team von Musterstadt Gbf am 24.12.2026 eine Nachricht: Wir stehen im Stau."); expect(u("Wer kommt heute später?")).toBeNull();
@@ -65,7 +69,7 @@ describe("Wily unterwegs", () => {
     const r = u("Ida Fantasius möchte am Freitag Urlaub"); eineFrage(r); expect(r.f.vorschlaege[0].frage).toBe("Trag für Ida Fantasius Urlaub ein vom 25.12.2026 bis 25.12.2026"); const tag = u("Ida Fantasius möchte Urlaub"); expect(texte(tag).at(-1)).toBe("An welchem Tag?"); expect(texte(u("Freitag", { faden: [{ id: "a", text: "x", f: tag.f }] }))[0]).toMatch(/morgen nicht eingeteilt/);
     for (const q of ["Bereite die Meldung an die Versicherung für XX-UE 101 vor: Panne am 22.12.", "Lege einen Werkstatt-Termin für XX-UE 101 an: Kupplung defekt"]) expect(JSON.stringify(u(q)), q).not.toContain("fällt aus");   // ein eigener Auftrag, kein Ausfall von heute
     const d = u("Das Auto XX-UE 101 springt nicht an"); eineFrage(d); expect(texte(d)).toEqual(["XX-UE 101 fällt aus.", "Zugeordnet ist es Dario Beispiel.", "Soll der Fuhrpark ein Ersatzfahrzeug stellen?"]); const w = u("Das Auto ist kaputt"); expect(texte(w).at(-1)).toBe("Welches Kennzeichen hat es?"); expect(texte(u("XX-UE 101", { faden: [{ id: "a", text: "x", f: w.f }] }))[0]).toBe("XX-UE 101 fällt aus.");
-    expect(texte(u("Ruf Ida Fantasius an"))).toEqual(["Anrufen kann ich nicht.", "Soll ich Ida Fantasius schreiben?"]); expect(texte(u("Wo bin ich heute eingesetzt"))).toEqual(["Du bist heute nicht im Wochenplan eingeteilt."]);
+    expect(texte(u("Ruf Ida Fantasius an"))).toEqual(["Bei Ida Fantasius ist keine Nummer eingetragen, die ich anrufen kann.", "Soll ich Ida Fantasius schreiben?"]); expect(texte(u("Wo bin ich heute eingesetzt"))).toEqual(["Du bist heute nicht im Wochenplan eingeteilt."]);
   });
   it("« ja » à une carte : la carte elle-même ; retenue, rien ne part", () => {
     const x = { id: "a", stand: "offen", befehl: { auftrag: {}, pruefungen: [] } }; expect(u("ja", { faden: [x] })).toEqual({ ja: x }); expect(u("nein", { faden: [x] })).toEqual({ nein: x }); expect(u("ja", { faden: [{ ...x, stand: "lauf" }] })).toBeNull();

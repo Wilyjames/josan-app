@@ -1,0 +1,13 @@
+/* MA-TELEFON 24.12 — le bouton d'une chose qui attend (LoesKnopf.jsx) : sous le texte, à portée du pouce, 44 px. */
+.maapp .mx-loes{position:relative}
+.maapp .mx-loes+.mx-loes:before{content:"";position:absolute;top:0;left:64px;right:14px;height:1px;background:var(--linie-weich)}
+.maapp .mx-loes>.mx-task{padding-bottom:6px}
+.maapp .mx-loes-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 14px 12px 64px}
+.maapp .mx-loes-f.innen{padding:8px 0 10px}
+.maapp .mx-loes-f>.mx-due{flex:none}
+.maapp .mx-loes-f>.mx-btn{height:44px;margin-left:auto;padding:0 16px;font-size:var(--mx-fs-md);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-auf-nacht) 18%,transparent)}
+.maapp .mx-loes-f.innen>.mx-btn{margin-left:0}
+.maapp .mx-loes-t{flex:1 1 100%;font-size:var(--mx-fs-sm);line-height:1.4;overflow-wrap:break-word}
+.maapp .mx-loes-t.ok{color:var(--st-ok)}
+.maapp .mx-loes-t.nein{color:var(--st-gefahr)}
+@media (max-width:374px){.maapp .mx-loes-f>.mx-btn{padding:0 12px}}

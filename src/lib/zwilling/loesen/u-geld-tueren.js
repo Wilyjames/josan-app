@@ -45,7 +45,7 @@ async function offeneWochen(R, heute) {
   // mit Register : wo keine Rechnung ist (auch nach einem Storno) ; ohne : wo sie im Register steht und am Kasten noch fehlt
   const alle = [R.rechnreg, null].flatMap((rechnreg) => rechnungFehltAlleWochen(R.weeks, { lnState: R.lnState, dokumente: R.dokumente, rechnreg, heute }));
   for (const f of new Map(alle.map((x) => [x.key, x])).values()) {
-    const tag = f.key.split("|")[0]; if (!zeilen.has(tag)) { const w = R.weeks.find((x) => x.tag === tag), a = rechnungAbgleich(w, R.rechnreg, R.zuordnung, { weeks: R.weeks }); zeilen.set(tag, L(a.eintraege).map((e) => { const t = L(e.tage).map(Number).filter((d) => d >= 0 && d < 7); return { ...e, von: isoDay(dayDate(w.monday, t.length ? Math.min(...t) : 0)), bis: isoDay(dayDate(w.monday, t.length ? Math.max(...t) : 6)) }; })); }
+    const tag = f.key.split("|")[0]; if (!zeilen.has(tag)) { const w = R.weeks.find((x) => x.tag === tag), a = rechnungAbgleich(w, R.rechnreg, R.zuordnung, { weeks: R.weeks }); zeilen.set(tag, L(a.eintraege).map((e) => { const t = (Array.isArray(e.tage) ? e.tage : []).map(Number).filter((d) => d >= 0 && d < 7); return { ...e, von: isoDay(dayDate(w.monday, t.length ? Math.min(...t) : 0)), bis: isoDay(dayDate(w.monday, t.length ? Math.max(...t) : 6)) }; })); }
     const e = zeilen.get(tag).find((x) => x.key === f.key), k = klein(f.baustelle); if (e) je.set(k, [...(je.get(k) || []), e]);
   }
   return je;
@@ -80,13 +80,19 @@ async function rechnungPassend({ dinge }, wer, H) {
   return { ...r, halb, text: posten.length ? `${viele(new Set(posten.map((x) => klein(x.nr))).size, "Rechnung", "Rechnungen")} bei ${viele(posten.length, "Woche", "Wochen")} eingetragen, ${uhr()}${rest ? `. ${viele(rest, "Woche bleibt", "Wochen bleiben")} offen: dort passt keine eindeutig.` : ""}` : (r.nicht[0] || [])[1] || "Keine Rechnung zugeordnet", zurueck: zurueckRechnung(posten) };
 }
 
-async function rechnungNummer({ dinge, nr }, wer, H) {
+const ALLE_WOCHEN = "alle", WOCHE_WEG = "Diese Woche ist nicht mehr offen.";
+/** Die Wochen zur Wahl : genau die, für die auf dieser Zeile die Rechnung fehlt ; bei mehreren zuerst « alle ». */
+async function wochenWahl({ dinge }, wer, H) {
+  const R = await H.rechnungen(); if (!R) return { wahl: [] }; const [je, wo] = await Promise.all([offeneWochen(R, H.heute()), orteVon(dinge, H)]), l = [...new Map(L(dinge).flatMap((id) => (wo.get(id).grund ? [] : wochenVon(wo.get(id), je))).map((e) => [e.key, e])).values()].sort((a, b) => b.von.localeCompare(a.von));
+  const orte = new Set(l.map((e) => klein(e.title))).size, w = l.map((e) => [e.key, `KW ${isoWeek(new Date(`${e.von}T12:00:00`))}, ${anzeigeTag(e.von)}${e.bis === e.von ? "" : ` bis ${anzeigeTag(e.bis)}`}${orte > 1 ? `, ${txt(e.title)}` : ""}`]); return { wahl: w.length > 1 ? [[ALLE_WOCHEN, `Alle ${w.length} offenen Wochen`], ...w] : w };
+}
+async function rechnungNummer({ dinge, nr, woche = "" }, wer, H) {
   if (!darf("ln", wer)) return nichts(dinge, KEIN_RECHT); const n = txt(nr); if (!n) return nichts(dinge, "Bitte die Rechnungsnummer eintragen."); const R = await H.rechnungen(); if (!R) return nichts(dinge, UNGELESEN);
   const [je, wo] = await Promise.all([offeneWochen(R, H.heute()), orteVon(dinge, H)]), reg = L(R.rechnreg.rows).find((x) => klein(x.nr) === klein(n)), posten = [], { rechnungZeitraum } = await import("../../../modules/ln/rechnung.js");
   const r = await einzeln(dinge, async (id) => {
     const z0 = wo.get(id); if (z0.grund) return z0.grund; const l = wochenVon(z0, je); if (!l.length) return KEINE_MEHR; if (reg && /^storn/iu.test(txt(reg.status))) return `Rechnung ${n} ist storniert.`;
-    const z = reg ? rechnungZeitraum(reg) : { hat: false }, inZeit = z.hat ? l.filter((e) => e.von <= isoDay(z.bis) && e.bis >= isoDay(z.von)) : [], mit = l.length === 1 ? l : inZeit;
-    if (!mit.length) return z.hat ? `Rechnung ${n} gehört zu einer anderen Zeit als die ${l.length} offenen Wochen.` : `Es fehlen ${l.length} Wochen, und zu Rechnung ${n} steht kein Zeitraum im Rechnungsausgang. Bitte die Woche im Schirm Leistungsnachweise wählen.`;
+    const z = reg ? rechnungZeitraum(reg) : { hat: false }, inZeit = z.hat ? l.filter((e) => e.von <= isoDay(z.bis) && e.bis >= isoDay(z.von)) : [], mit = woche === ALLE_WOCHEN ? l : woche ? l.filter((e) => e.key === woche) : l.length === 1 ? l : inZeit;
+    if (!mit.length && woche) return WOCHE_WEG; if (!mit.length) return z.hat ? `Rechnung ${n} gehört zu einer anderen Zeit als die ${l.length} offenen Wochen.` : `Es fehlen ${l.length} Wochen, und zu Rechnung ${n} steht kein Zeitraum im Rechnungsausgang. Bitte die Woche wählen.`;
     for (const e of mit) { await H.zuordnen({ e, nr: reg ? txt(reg.nr) : n, betrag: reg && reg.eingNetto != null ? reg.eingNetto : null, akteur: wer.name, manuell: true }); posten.push(postenVon(id, e, n)); }
     return "";
   });
@@ -174,7 +180,7 @@ async function loesenZurueck({ posten, aufgabe: t, dinge }, wer, H) {
   const l = []; if (L(posten).length) l.push(await rechnungZurueck({ posten }, wer, H)); if (t) l.push(await aufgabeZurueck(t, wer, H)); const nicht = l.flatMap((x) => x.nicht), zu = new Set(nicht.map(([id]) => id));
   return { getan: L(dinge).filter((id) => !zu.has(id)), nicht, text: zu.size ? nicht[0][1] : `Zurückgenommen, ${uhr()}`, zurueck: null };
 }
-const alle = { geldRechnungPassend: rechnungPassend, [GELD_TUER.LOESEN]: rechnungLoesen, geldLoesenZurueck: loesenZurueck, [GELD_TUER.ORTE]: baustellenWahl, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck };
+const alle = { geldRechnungPassend: rechnungPassend, [GELD_TUER.LOESEN]: rechnungLoesen, geldLoesenZurueck: loesenZurueck, [GELD_TUER.ORTE]: baustellenWahl, [GELD_TUER.WOCHEN]: wochenWahl, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const geldTueren = (H = GELD_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e) === UNGELESEN ? UNGELESEN : `${UNGELESEN} (${wort(e)})`); } }]));
 export const TUEREN = geldTueren();

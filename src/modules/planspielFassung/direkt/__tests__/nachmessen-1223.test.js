@@ -7,6 +7,7 @@ import { standBauen } from '../../../planspiel1215/host/plan1222/stunde/stand.js
 beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-24T11:00:00+01:00') }) })
 afterAll(() => { vi.useRealTimers() })
 const jetzt = new Date('2026-12-23T09:00:00Z')
+beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'], now: jetzt }) }); afterAll(() => { vi.useRealTimers() })   // die Regel der Fahrten liest die Uhr selbst : ohne feste Uhr wird der Test am 25.12. rot
 const tag = (pflicht, status = 'zu_tun') => ({ uhrzeit: '08:00 - 16:00', sid: 'T-3', z: { einweisung: { pflicht, status } } })
 const LEER = {}
 const woche = (d) => ({ tag: '21.12-27.12.26', monday: '2026-12-21', blocks: [{ titles: Array(7).fill('Testbau Nord'), addr: 'Musterweg 1, 10115 Berlin', days: Array.from({ length: 7 }, (_, i) => (i === 3 ? d : LEER)), pers: [{ perDay: { 3: { gemeldet: 'Mara Muster', maId: 'm1', funktion: 'Sipo' } } }] }] })

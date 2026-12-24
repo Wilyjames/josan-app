@@ -2,7 +2,7 @@
 //  DER ZWILLING LÖST · GELD (FONCTIONS-1, 24.12.2026 ; Chef 23:08) — `rechnung`, `zahlung`, `zuordnung`, `defizit`. PUR ; die Türen stehen in u-geld-tueren.js. Vertrag : vertrag.js.
 //  Nichts geht von hier an Lexoffice oder an einen Kunden. Die Aufgabe an den Dienst kommt aus u-aufgabe.js ; hier stehen nur Aufgaben, die mehr wissen (was überfällig ist, welche Woche noch offen ist).
 // ============================================================
-export const GELD_TUER = Object.freeze({ LOESEN: "geldRechnungLoesen", NUMMER: "geldRechnungNummer", BEZAHLT: "geldRechnungBezahlt", KOSTEN: "geldKostenEntscheiden", KOSTEN_ORT: "geldKostenBaustelle", AUFGABE: "geldAufgabe", ORTE: "geldBaustellenWahl" });
+export const GELD_TUER = Object.freeze({ LOESEN: "geldRechnungLoesen", NUMMER: "geldRechnungNummer", BEZAHLT: "geldRechnungBezahlt", KOSTEN: "geldKostenEntscheiden", KOSTEN_ORT: "geldKostenBaustelle", AUFGABE: "geldAufgabe", ORTE: "geldBaustellenWahl", WOCHEN: "geldWochenWahl" });
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim();
 const n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
@@ -22,9 +22,9 @@ export const LOESUNGEN = Object.freeze([
     knopf: (n) => n1(n, "Rechnung zuordnen oder schreiben lassen", (z) => `${z} Rechnungen zuordnen oder schreiben lassen`),
     wirkung: () => "Steht die passende Rechnung im Rechnungsausgang, kommt ihre Nummer in den Plan. Für alles andere entsteht eine Aufgabe an das LN-Management: Rechnung schreiben.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
-  { ...RECHNUNG, id: "rechnung-nummer", ursache: "rechnung", haupt: false, einzeln: true, nurEinzeln: true, porte: GELD_TUER.NUMMER, eingabe: { art: "text", wort: "Rechnungsnummer" },
-    knopf: () => "Rechnungsnummer eintragen", wirkung: () => "Trägt die Nummer bei den offenen Wochen dieser Baustelle ein.",
-    args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge).slice(0, 1), nr: txt(eingabe) }) },
+  { ...RECHNUNG, id: "rechnung-nummer", ursache: "rechnung", haupt: false, einzeln: true, nurEinzeln: true, porte: GELD_TUER.NUMMER, eingabe: [{ id: "nr", art: "text", wort: "Rechnungsnummer" }, { id: "woche", art: "wahl", wort: "Woche", quelle: GELD_TUER.WOCHEN }],
+    knopf: () => "Rechnungsnummer eintragen", wirkung: () => "Trägt die Nummer bei der gewählten Woche ein, oder bei allen offenen Wochen dieser Baustelle.",
+    args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge).slice(0, 1), nr: txt(eingabe && typeof eingabe === "object" ? eingabe.nr : eingabe), woche: txt(eingabe && eingabe.woche) }) },
   // --- Zahlung offen
   { ...ZAHLUNG, recht: null, id: "zahlung-nachfassen", ursache: "zahlung", haupt: true, aufgabe: true, einzeln: true, porte: GELD_TUER.AUFGABE,
     knopf: (n) => n1(n, "Beim Kunden nachfassen", (z) => `Bei ${z} Rechnungen nachfassen`), wirkung: () => "Die Verwaltung bekommt eine Aufgabe bis morgen: beim Kunden nach jeder überfälligen Zahlung fragen. An den Kunden geht von hier nichts.",

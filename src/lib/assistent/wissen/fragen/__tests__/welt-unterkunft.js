@@ -11,6 +11,7 @@ export const quellen = () => ({
     vertraege: [{ id: "v1", unterkunftId: "u1", von: "2026-10-01", bis: "2026-12-22", status: "Aktiv", betrag: 900, nebenkosten: 100, zyklus: "monatlich" }],
     zahlungen: [{ id: "za1", unterkunftId: "u1", vertragId: "v1", monat: "2026-10", betragSoll: 1000, betragIst: 1000, faelligAm: "2026-10-05" }, { id: "za2", unterkunftId: "u1", vertragId: "v1", monat: "2026-11", betragSoll: 1000, betragIst: 400, faelligAm: "2026-11-05" }, { id: "za3", unterkunftId: "u1", vertragId: "v1", monat: "2026-12", betragSoll: 1000, betragIst: 0, faelligAm: "2026-12-05" }],
   },
+  unterkunftProbleme: [],
   unterkunftPruefung: {
     entscheidungen: [
       { id: "e1", mitarbeiterId: "m2", mitarbeiterName: "Beispiel Ben", baustelle: "Gleis Beispiel", von: "2026-11-02", bis: "2026-11-06", wahl: "unterkunft", angebotName: "Pension Muster", kostenEuro: 200, naechte: 4, schritt: "beendet", rueckblick: { wieder: true, notiz: "Schlüssel bis 18 Uhr abholen" } },
