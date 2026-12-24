@@ -48,6 +48,18 @@ const ERLAUBT = [
   { datei: "20261222151000_lesejournal_1222.sql", schluessel: "concept:v2_lesejournal_1222",
     ohneTor: { v2_lesejournal_monate: "ne lit que la durée réglée ; fermée à tous" } },   // v2_lesejournal_purgen : la porte vient de 20261223540300, lue dans la base
   { datei: "20261223635000_unterkunft_storno_rest_1223.sql", schluessel: "concept:v2_unterkunft_storno_1220" },
+  // En production depuis le 21.12.2026, rangées dans supabase/ et relues le 24.12.2026 (SRV2-SCHNELL) :
+  { datei: "20261220700000_v2_pilot_passage_1220.sql", schluessel: "concept:v2_pilot_passage_1220", tor: true,
+    ohneTor: { v2_pilot_passage_profil: "ne dit que le profil d'un point, ne lit rien", v2_pilot_passage_sieht: "sql : sa réponse porte la clé (« et v2_pilot_passage_an() ») ; éteinte, elle dit non",
+      v2_pilot_passage_darf: "sql : sa réponse porte la clé (« et v2_pilot_passage_an() ») ; éteinte, elle dit non", v2_pilot_passage_stempel: "déclencheur de la seule table neuve, dont la politique d'écriture porte la clé" },
+    offeneTabelle: { v2_pilot_passage_validierung: "ses deux politiques portent la clé (sieht, darf) : éteinte, écrire est refusé (42501), lire rend 0 ligne" } },
+  { datei: "20261220700100_v2_dossier_phasen_1220.sql", schluessel: "concept:v2_dossier_phasen_1220", ohneTor: { v2_dossier_phasen_pfeil: "ne dit que si une flèche est permise ; fermée à tous" } },
+  { datei: "20261220700200_v2_dossier_mehrere_auftraege_1220.sql", schluessel: "concept:v2_dossier_mehrere_auftraege_1220" },
+  { datei: "20261220700300_v2_dossier_statistik_1220.sql", schluessel: "concept:v2_dossier_statistik_1220" },
+  { datei: "20261220700400_v2_sicht_audit_1220.sql", schluessel: "concept:v2_sicht_audit_1220",
+    ohneTor: { v2_sicht_audit_schreiben: "lit SA clé elle-même, avant d'écrire (55000)", v2_sicht_audit_lesen: "la direction seule (sonder.vollzugriff) relit ce qui est déjà écrit, clé éteinte aussi",
+      v2_sicht_audit_purgen: "efface après 2 mois (décision du Chef 20.12.2026), clé éteinte aussi ; fermée à tous, tâche du serveur" } },
+  { datei: "20261220700500_v2_praeferenzen_1220.sql", schluessel: "concept:v2_praeferenzen_1220" },
   // TOR (relues le même jour) : pas de RPC à fermer, chaque fonction demande la porte de SA clé avant d'agir ; celles qui ne la demandent pas
   // sont nommées dans ohneTor avec leur raison. Vérifié par torJeFunktion et, pour `ruht`, à l'exécution dans ②.
   { datei: "20261219680000_v2_lektion.sql", schluessel: "concept:v2_lernen_1219", tor: true,
