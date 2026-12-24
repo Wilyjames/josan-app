@@ -1,11 +1,13 @@
 -- =============================================================================
--- 24.12.2026 (Z2, ordre du Chef par COORD) — LE LOHN DANS LA STATISTIK, TROIS COMPLÉMENTS À 009200. Aucune table, aucune clé.
+-- 24.12.2026 (Z2, ordre du Chef par COORD) — LE LOHN DANS LA STATISTIK, QUATRE COMPLÉMENTS À 009200. Aucune table, aucune clé.
 --  ① Un écran pouvait encore déposer sa propre somme par-dessus celle du serveur (une page ouverte depuis hier, par exemple). Une somme
 --    plus jeune que le dernier calcul du serveur, pour le mois, son trimestre ou son année, fait recalculer le mois.
 --  ② app:stammdaten.arbeitgeberProzent : le taux des Arbeitgeberanteile, posé par le Lohn. Sans règle de champ, le serveur répondait « ok »
 --    et n'écrivait rien (même faute que L21, 20261111429600).
 --  ③ fuhrpark_abzuege_bestaetigt() : ce que le Lohn a retenu pour un Bußgeld ou une Selbstbeteiligung, pour compter le coût NET. La décision vit
 --    dans une clé de paie ; la porte rend l'Ereignis, le montant et le jour, jamais la personne, à qui lit déjà les coûts de Lohn.
+--  ④ lohnkosten_server_monate.ohne_satz : combien de personnes ont des heures et aucun Lohnsatz (jamais leurs noms). Qui a les taux voyait l'avis,
+--    le Statistiker non. lohnkosten_stand() la rend, avec la date du calcul.
 -- REJOUABLE. RETOUR : supabase/rollback/20261224009300_statistik_kosten_ergaenzt_1224_inverse.sql
 -- =============================================================================
 
@@ -63,3 +65,22 @@ begin
 end $$;
 revoke all on function public.fuhrpark_abzuege_bestaetigt() from public, anon;
 grant execute on function public.fuhrpark_abzuege_bestaetigt() to authenticated, service_role;
+
+alter table public.lohnkosten_server_monate add column if not exists ohne_satz int;
+create or replace function public.lohnkosten_server_ohne_satz(p_monat text, p_anzahl int)
+returns void language sql volatile security definer set search_path = '' as $$
+  update public.lohnkosten_server_monate set ohne_satz = greatest(p_anzahl, 0) where monat = p_monat
+$$;
+revoke all on function public.lohnkosten_server_ohne_satz(text, int) from public, anon, authenticated;
+grant execute on function public.lohnkosten_server_ohne_satz(text, int) to service_role;
+
+create or replace function public.lohnkosten_stand()
+returns table (monat text, gerechnet_am timestamptz, ohne_satz int) language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not (public.authorize('personalkosten.select') or public.authorize('lohn.select')) then
+    raise exception 'lohnkosten_stand : ce compte ne lit pas les coûts de Lohn' using errcode = '42501';
+  end if;
+  return query select m.monat, m.gerechnet_am, m.ohne_satz from public.lohnkosten_server_monate m where m.gerechnet_am is not null order by 1;
+end $$;
+revoke all on function public.lohnkosten_stand() from public, anon;
+grant execute on function public.lohnkosten_stand() to authenticated, service_role;

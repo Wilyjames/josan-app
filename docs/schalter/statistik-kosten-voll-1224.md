@@ -20,6 +20,10 @@ Avec la même clé (Z2, 24.12.2026) :
 - **Arbeitgeberanteile** : sans taux saisi dans Lohn › Konditionen, le Lohn de la Statistik porte la part légale de l'employeur (2026 et 2027 : 21,15 % ; Umlagen et Berufsgenossenschaft non comprises, VMA sans part). Un taux saisi la remplace ; 0 : « nicht enthalten ». Aucun salaire, aucun Nachweis, aucun DATEV ne change. L'écran le dit en haut.
 - **Bußgeld et Selbstbeteiligung** : ce que le Lohn a retenu se déduit, au jour de la décision (porte serveur `fuhrpark_abzuege_bestaetigt`, migration 20261224009300). Sans la migration : le coût entier, et l'écran dit « nicht gelesen ».
 - **Somme du Lohn** : un écran ne dépose plus la sienne par-dessus celle du serveur, tant que celle-ci a moins de 26 heures.
+- **Mietmaterial** : une semaine ou un jour montre la Miete de ses jours, plus tout le mois dans la semaine du Beginn. Le mois ne change pas.
+- **Deux écritures** : « bau nord » compte avec « Bau Nord », l'écriture du plan.
+- **Saisi à la main et déjà donné par une Abteilung**, l'un des deux sans Baustelle : un avis « doppelt? » dans Wirtschaft et son Cockpit, rien n'est effacé.
+- **Personnes sans Lohnsatz** : le Statistiker voit le même nombre que la Geschäftsführung (`lohnkosten_stand`, 009300), jamais un nom.
 
 Sans clé, toujours actif : le prix d'un Verlust constaté après coup est figé quand le prix de l'article change, comme pour les Ausgaben (K05).
 

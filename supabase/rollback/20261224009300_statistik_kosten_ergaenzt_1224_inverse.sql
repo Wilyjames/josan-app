@@ -15,6 +15,9 @@ returns setof text language sql stable security definer set search_path = '' as 
 $$;
 drop function if exists public.lohnkosten_server_fremd(text, timestamptz);
 drop function if exists public.fuhrpark_abzuege_bestaetigt();
+drop function if exists public.lohnkosten_stand();
+drop function if exists public.lohnkosten_server_ohne_satz(text, int);
+alter table if exists public.lohnkosten_server_monate drop column if exists ohne_satz;
 do $r$ begin
   if to_regclass('public.app_state_feldprojektion') is not null then
     update public.app_state_feldprojektion set form = form #- '{teile,arbeitgeberProzent}' where grundschluessel = 'app:stammdaten';

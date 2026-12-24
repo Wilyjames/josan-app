@@ -29,7 +29,7 @@
 //  par l'humain (Wortlaut 26-27) qui décide comment elle se répartit, pas ce
 //  fichier.
 // ============================================================
-import { kostenAusKaution } from "./kostenQuellen1224.js"; import { clean } from "../../lib/format.js"; import { berlinTag, dayDate, monatZahl } from "../../lib/dates.js"; import { schalterAn as leerSchalterAn } from "../../lib/schalterKarte.js";
+import { kostenAusKaution } from "./kostenQuellen1224.js"; import { clean } from "../../lib/format.js"; import { berlinTag, berlinTagPlus, dayDate, monatZahl } from "../../lib/dates.js"; import { schalterAn as leerSchalterAn } from "../../lib/schalterKarte.js";
 import { artikelStand } from "../material/logic.js"; import { artikelPreis, STANDARD_WORT } from "../standardwerte/katalog.js"; import { standardJetzt } from "../standardwerte/jetzt.js";   // C2-EINSTELLEN W8
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 import { kostenVollAn, materialNachtraege } from "./kostenVoll1224.js"; import { groessteResteCt, KFZ_BUSSGELD } from "./logic.js";   // ST-01 : la part d'un Tankbeleg multi-chantier
@@ -984,13 +984,14 @@ function aufZieleTeilen(p, namen = []) {
 //  AM ENDE DER DATEI, der `import` auch (das Sprachmittel hebt ihn an) :
 //  nichts darüber verschiebt sich.
 // ============================================================
-import { kostenImMonat, mieteMonateVon, mieteHeute, mieteTag, istArchiviert } from "../material/miete.js";
+import { mietTage, kostenImMonat, mieteMonateVon, mieteHeute, mieteTag, istArchiviert } from "../material/miete.js";
 
 export const MIETE_KOSTEN_HINWEIS = "aus Mietmaterial";
 export function kostenAusMietmaterial(material = {}, { heute = null } = {}) {
   const liste = Array.isArray(material && material.miete) ? material.miete : [];
   const stichtag = mieteTag(heute) || (heute ? berlinTag(heute) : "") || mieteHeute();
   const out = [];
+  const jeTag = kostenVollAn();   // Gegenprobe C3 (24.12.2026) : eine Woche zeigt die Miete IHRER Tage, nicht den ganzen Monat in der Woche des Beginns
   for (const m of liste) {
     // 24.12.2026 : nur « storniert » hat nie stattgefunden. Ein abgelegter (archivierter) Mietvorgang hat gekostet, bis zur Rückgabe oder bis zum Ablegen.
     if (!m || !m.id || (istArchiviert(m) && m.archiv.art === "storniert")) continue;
@@ -1007,7 +1008,7 @@ export function kostenAusMietmaterial(material = {}, { heute = null } = {}) {
         bezeichnung: `Mietmaterial: ${name} (${monat.slice(5, 7)}/${monat.slice(0, 4)}) — ${MIETE_KOSTEN_HINWEIS}`,
         betrag: r2(betrag),
         datum: beginn.slice(0, 7) === monat ? beginn : `${monat}-01`,
-        baustelle: clean(m.baustelle) || null,
+        baustelle: clean(m.baustelle) || null, ...(jeTag ? mieteFenster(m, monat, beginn, bisTag) : {}),
         quelle: "material_miete", quelleId: `${m.id}:${monat}`,
         hinweis: MIETE_KOSTEN_HINWEIS,
         erstelltRolle: "material", eigen: false, abgeleitet: true,
@@ -1015,4 +1016,9 @@ export function kostenAusMietmaterial(material = {}, { heute = null } = {}) {
     }
   }
   return out;
+}
+/** Von wann bis wann die Miete in diesem Monat lief. */
+function mieteFenster(m, monat, beginn, bisTag) {
+  const n = Math.max(1, mietTage(m, bisTag)), ende = berlinTagPlus(beginn, n - 1), letzter = berlinTagPlus(berlinTagPlus(`${monat}-28`, 4).slice(0, 7) + "-01", -1);
+  return { von: beginn > `${monat}-01` ? beginn : `${monat}-01`, bis: ende < letzter ? ende : letzter };
 }

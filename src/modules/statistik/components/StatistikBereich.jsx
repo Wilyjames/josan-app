@@ -10,7 +10,7 @@
 //    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
-import FehltInKosten from "./FehltInKosten.jsx"; import { useFehltInKosten } from "../useFehltInKosten1224.js"; import { FINANZEN_AUSGABE } from "../kostenQuellen1224.js"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
+import FehltInKosten from "./FehltInKosten.jsx"; import { useOhneSatzServer } from "../lohnStand1224.js"; import { useFehltInKosten } from "../useFehltInKosten1224.js"; import { FINANZEN_AUSGABE } from "../kostenQuellen1224.js"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import { useMemo, useState, useEffect, useRef } from "react"; import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL, datevOhneKontoText, datevOhneKontoSatz } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { vorschlagSatz } from "../zahlenLage.js"; import { InfoSatz } from "./InfoLage.jsx"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
@@ -2166,10 +2166,10 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
 //  est ce que le dépôt transporte au Statistiker.
 // ============================================================
 function useFirmenKosten(basis, roh, fkQ, data, periode, anker, ist = {}, befund = null) {   // B-13 Folge r363.6 : `ist`/`befund` wie Lohn-Monat — für das AZK-Geld (Seau „azk“)
-  return useMemo(() => {
+  const ohneSatzServer = useOhneSatzServer(!!(roh && roh.lohnDatenFehlen), periode, anker); return useMemo(() => {
     if (!basis || !basis.res) return { ...basis, lohnSeaue: null };
     const { res, lohnSeaue } = mitFirmenSeaue(basis.res, { geld: roh.geld, sd: (data && data.stammdaten) || {},
       quellen: fkQ.data, lohnDatenFehlen: roh.lohnDatenFehlen, periode, anker, ist, befund });
-    return { ...basis, res, lohnSeaue, ohneSatz: roh.lohnDatenFehlen ? 0 : lohnOhneSatz(roh.geld, { periode, anker }) };   // 24.12.2026 : ohne diese Zahl blieb der Hinweis « Mitarbeiter ohne Lohnsatz » in CSV, PDF und Excel immer leer
-  }, [basis, roh.lohnDatenFehlen, roh.geld, fkQ.data, data, periode, anker, ist, befund]);
+    return { ...basis, res, lohnSeaue, ohneSatz: roh.lohnDatenFehlen ? ohneSatzServer : lohnOhneSatz(roh.geld, { periode, anker }) };   // 24.12.2026 : ohne diese Zahl blieb der Hinweis « Mitarbeiter ohne Lohnsatz » in CSV, PDF und Excel immer leer
+  }, [basis, roh.lohnDatenFehlen, roh.geld, fkQ.data, data, periode, anker, ist, befund, ohneSatzServer]);
 }

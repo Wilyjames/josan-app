@@ -118,6 +118,11 @@ describe("die Summe der Lohnkosten auf dem Server", () => {
     for (const r of ["statistiker", "lohn", "master"]) expect((await als(db, r, f)).map((x) => ({ ...x, betrag: +x.betrag })), r).toEqual([{ ereignis_id: "e-1", art: "bussgeld", betrag: 60, tag: "2026-12-02" }]);
     await expect(als(db, "ma", f)).rejects.toThrow(/Lohn/);
   });
+  it("009300 : die Zahl der Personen ohne Satz steht beim Monat ; der Statistiker liest sie, ein Mitarbeiter nicht", async () => {
+    const stand = () => als(db, "statistiker", () => q("select * from public.lohnkosten_stand()")), l = await stand(), m = l[0].monat; expect(l.some((x) => x.ohne_satz === 0)).toBe(true);
+    expect((await lauf({ monat: m, rpc, rechner: async (a) => ({ ...(await rechnen(a)), ohneSatz: 3 }) })).ok).toBe(true); expect((await stand()).find((x) => x.monat === m).ohne_satz).toBe(3); await lauf({ monat: m, rpc });
+    await expect(als(db, "ma", () => q("select * from public.lohnkosten_stand()"))).rejects.toThrow(/Lohn/);
+  });
   it("die Türen gehören dem Dienstschlüssel ; krumme Summen werden abgewiesen ; zweimal eingespielt und zurück", async () => {
     for (const f of ["lohnkosten_server_quellen('2026-10')", "lohnkosten_server_wochen('{}')", "lohnkosten_server_ablegen('2026-10', '{}', '', '')", "lohnkosten_server_ticken()"]) await expect(als(db, "master", () => q(`select public.${f}`)), f).rejects.toThrow(/permission denied/);
     for (const p of [{ "2026-10": { A: 1.5 } }, { "2026-10": { A: "x" } }, { "2026-10": {}, frei: {} }, { "2026-09": {} }]) await expect(rpc("lohnkosten_server_ablegen", { p_monat: "2026-10", p_perioden: p, p_stand_plan: "", p_stand_quellen: "" })).rejects.toThrow(/Summe|Summen/);
