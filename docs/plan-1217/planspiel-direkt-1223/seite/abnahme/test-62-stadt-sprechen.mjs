@@ -39,4 +39,16 @@ await probe('test-62-stadt-sprechen', process.argv[2], async T => {
   await js(z => { dispatchEvent(new CustomEvent('ps-app', { detail: { art: 'josan-ziel', ziel: { fall: z, zeig: true } } })); }, ziel); await new Promise(r => setTimeout(r, 900)); const a8 = await lage(); await T.bild('zeig-aus-app');
   pruefe('Ziel aus der App mit zeig: der Fall und Was daran hängt', a8.fall === ziel && a8.folgen === 1 && a8.modus === 0);
   await js(() => { document.getElementById('fenster').close(); }); await T.tu('fallId:' + ziel); await T.tu('folgen', 600); await T.bild('kette-ohne-fenster');
+  /* 8 · Wily öffnen, während „Das brennt“ an der Tafel steht: sein erster Satz ist der erste Fall der Tafel; mit offenem Fall bleibt er bei diesem */
+  for (const p of ['gf', 'el', 'fp']) {
+    const r = await js(q => { document.getElementById('fenster').close(); act('profil:' + q); S.modus = 0; S.haus = ''; S.folgen = 0; S.ueb = 1; S.uebw = ''; const l = faelle(); if (!l.length) return null; S.fall = l[l.length - 1].id; malen({ alles: true }); const zeile = document.querySelector('.uebers .uebf'), id = zeile && zeile.dataset.id; act('josan'); const t = (document.querySelector('#fenster .sprich') || {}).innerText || ''; return { id, erster: SPRICH.erster().id, fall: S.fall, passt: !!id && t.trim().startsWith(KLAR.titel(FALL.find(f => f.id === id))), t: t.slice(0, 90) }; }, p);
+    pruefe(`Wily beginnt mit dem ersten Fall der Tafel (${p})`, !!r && r.id === r.erster && r.fall === r.id && r.passt, JSON.stringify(r)); if (p === 'gf') await T.bild('wily-erster-fall');
+  }
+  const o8 = await js(() => { document.getElementById('fenster').close(); act('profil:gf'); const l = faelle(), z = l[l.length - 1].id; fallSetzen(z, null); act('josan'); const t = (document.querySelector('#fenster .sprich') || {}).innerText || ''; return S.fall === z && t.trim().startsWith(KLAR.titel(FALL.find(f => f.id === z))); });
+  pruefe('Mit offenem Fall spricht Wily von diesem', o8);
+  /* 9 · „Mach das“ im Fenster: der Auftrag geht in den Assistenten; ohne Vorschlag bleibt es eine Frage an die Stadt; „Nein“ schließt */
+  await js(() => document.getElementById('fenster').close()); const auftrag = 'Such einen Ersatz für Probe Person am 25.12.2026 in Probestadt', mit = () => antwort({ fragen: [{ text: 'Ja, Ersatz suchen', frage: auftrag }, { text: 'Weiter: nächste Schicht', frage: 'Mach weiter' }] });
+  for (const wort of ['Mach das', 'Ja, mach das.', 'ok']) { const vor9 = (await T.letzte('josan-frage') || {}).nr || 0; await frag(mit()); await js(w => { document.getElementById('josanText').value = w; act('josanFrage:eigen'); }, wort); await T.p.waitForTimeout(200); const m = await T.letzte('josan-frage') || {}; pruefe(`„${wort}“: der Auftrag geht in die App`, m.nr > vor9 && m.text === auftrag, JSON.stringify(m)); }
+  { const vor9 = (await T.letzte('josan-frage') || {}).nr; await frag(mit()); await js(() => JOSAN.schicken('Nein')); pruefe('„Nein“: das Fenster ist zu, nichts geht hinaus', await js(() => !document.getElementById('fenster').open) && (await T.letzte('josan-frage')).nr === vor9);
+    await frag(antwort()); await js(() => JOSAN.schicken('Mach das')); await T.p.waitForTimeout(200); pruefe('ohne Vorschlag: „Mach das“ ist eine Frage wie bisher', (await T.letzte('josan-hier')).text === 'Mach das' && (await T.letzte('josan-frage')).nr === vor9); }
 });
