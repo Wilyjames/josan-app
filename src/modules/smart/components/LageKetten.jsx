@@ -9,7 +9,7 @@
 //  Trois états : non lu (« nicht gelesen », aucun chiffre), rien n'attend ce
 //  profil, ou la liste de ce qui l'attend avec la date depuis laquelle.
 // ============================================================
-import { tt } from "../../../i18n.js"; import { leerSatz, nichtAllesGeladen, QUELLE, zahlOderStrich } from "../../../lib/planUngelesen.js";
+import { tt } from "../../../i18n.js"; import { leerSatz, nichtAllesGeladen, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
 
@@ -26,7 +26,7 @@ const ART_WORT = Object.freeze({
  */
 export default function LageKetten({ ketten, ziel = null, onGehZu = null }) {
   // MA-3 23.12 : une liste vide dont la lecture est tombée n'est pas « 0 läuft » : elle n'est pas lue.
-  const k = ketten && ketten.gelesen && !ketten.laeuft && !ketten.wartetAufDich.length && nichtAllesGeladen(QUELLE.ketten) ? { ...ketten, gelesen: false } : ketten || null;
+  const k = ketten && ketten.gelesen && !ketten.laeuft && !ketten.wartetAufDich.length && nichtAllesGeladen() ? { ...ketten, gelesen: false } : ketten || null;
   if (!k) return null;
   const oeffnen = onGehZu && ziel ? () => onGehZu({ view: ziel, anker: null }) : null;
   return (
@@ -53,7 +53,7 @@ export default function LageKetten({ ketten, ziel = null, onGehZu = null }) {
               </li>
             ))}
           </ul>
-        ) : <p className="sx-leer" data-anker="lage.ketten.leer">{tt(leerSatz("Keine Kette wartet auf dich.", QUELLE.ketten))}</p>}
+        ) : <p className="sx-leer" data-anker="lage.ketten.leer">{tt(leerSatz("Keine Kette wartet auf dich."))}</p>}
       {k.gelesen && k.wartetAufAndere ? (
         <p className="sx-leer" data-anker="lage.ketten.andere">{k.wartetAufAndere} {tt(k.wartetAufAndere === 1 ? "Kette wartet auf ein anderes Profil." : "Ketten warten auf andere Profile.")}</p>
       ) : null}
