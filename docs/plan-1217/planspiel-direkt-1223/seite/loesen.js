@@ -8,15 +8,16 @@
 const LOESEN = (() => {
   const KANAL = 'josan-planspiel', MARKE = 'josan-planspiel-loesen-an', GEDULD = 60000, L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const Z = new Map(), RUF = new Map(); let NR = 0, SCHRITT = null;   /* Z: Zone → { u, l, dinge, knoepfe, zeilen, schon, fertig, laeuft } · SCHRITT: ein Wert oder eine Rückfrage, bevor es losgeht */
+  const klar = (t, n) => String(t == null ? '' : t).replace(/&#(\d+);/g, (q, c) => String.fromCharCode(c)).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').slice(0, n);   /* Die Seite trägt fertiges HTML ; die App vergleicht mit dem Namen im Plan */
   const quelle = () => (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.loesen) || null;
   const da = () => { try { return !!quelle() && S.modus === 0 && !S.live && window.parent !== window && window.parent.location.origin === location.origin && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
   /** Ein Ding der Seite → die Dinge der App dahinter (eine Zeile kann mehrere zusammenfassen) */
-  function dinge(d) { const q = quelle(), o = OBJ[d], i = q && q.i[d]; if (!o || i == null) return []; const leute = L(q.p[d]), namen = STAU.namen(d); return (Array.isArray(i) ? i : [i]).map(id => ({ id, name: String(o.n || '').slice(0, 200), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen } : {}) })); }
+  function dinge(d) { const q = quelle(), o = OBJ[d], i = q && q.i[d]; if (!o || i == null) return []; const leute = L(q.p[d]), namen = STAU.namen(d); return (Array.isArray(i) ? i : [i]).map(id => ({ id, name: klar(o.n, 200), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen: namen.map(x => klar(x, 200)) } : {}), ...(q.a && q.a[d] ? { auch: q.a[d] } : {}), ...(q.t && q.t[d] ? { tag: q.t[d] } : {}), ...(o.v ? { dran: klar(o.v, 300) } : {}), ...(o.g ? { grund: klar(o.g, 200) } : {}) })); }
   const senden = (art, m, ziel) => { const nr = 'l' + Date.now().toString(36) + (++NR); RUF.set(nr, ziel); parent.postMessage({ kanal: KANAL, v: 1, art, nr, ...m }, location.origin); return nr; };
   const schluessel = (u, l) => { let h = 7; for (const x of l) h = (h * 31 + x) >>> 0; return `${u}-${l.length}-${h.toString(36)}`; };
   function zoneVon(u, l, fall) {
     const k = schluessel(u, l) + (fall ? '-' + String(fall.id).replace(/[^a-z0-9]/gi, '') : ''); let z = Z.get(k); if (z && z.q === quelle()) return z;
-    const D = l.flatMap(dinge), alt = z; if (!D.length && fall) D.push({ id: 'fall:' + fall.id, name: String(fall.f.ti || '').slice(0, 200) }); if (!D.length) return null;
+    const D = l.flatMap(dinge), alt = z; if (!D.length && fall) D.push({ id: 'fall:' + fall.id, name: klar(fall.f.ti, 200) }); if (!D.length) return null;
     z = { k, u, l, q: quelle(), dinge: D, von: new Map(l.map(d => [d, dinge(d).map(x => x.id)])), knoepfe: null, zeilen: {}, schon: {}, fertig: alt && alt.fertig && Date.now() - alt.fertig.um < 120000 ? alt.fertig : null,   /* neue Daten: Das Ergebnis bleibt noch zwei Minuten stehen */
       laeuft: alt ? alt.laeuft : '' }; Z.set(k, z); if (Z.size > 40) Z.delete(Z.keys().next().value);
     senden('loesung-lesen', { ursache: u, dinge: D }, { z, art: 'lesen' }); return z;
@@ -26,7 +27,7 @@ const LOESEN = (() => {
   const nichtT = l => { const m = new Map(); L(l).forEach(q => m.set(q[1], (m.get(q[1]) || 0) + 1)); return [...m].slice(0, 4).map(([g, n]) => `<p class="loes-w nein">${l.length > 1 ? n + '-mal: ' : ''}${rein(g)}</p>`).join(''); };
   const namenT = l => (l.length > 1 ? `<small>${l.slice(0, 12).map(rein).join(', ')}${l.length > 12 ? ` und ${l.length - 12} weitere` : ''}</small>` : '');
   function feld(e) {
-    const id = `loes-${rein(e.id)}`, a = `id="${id}" name="${rein(e.id)}" required`; if (e.art === 'wahl') return `<label for="${id}">${rein(e.wort)}<select ${a}>${e.wahl ? `<option value="">Bitte wählen</option>${e.wahl.map(w => `<option value="${rein(w[0])}">${rein(w[1])}${w[2] ? ` · ${rein(w[2])}` : ''}</option>`).join('')}` : '<option value="">Wird gelesen …</option>'}</select></label>`;
+    const id = `loes-${rein(e.id)}`, a = `id="${id}" name="${rein(e.id)}"${e.frei ? '' : ' required'}`; if (e.art === 'wahl') return `<label for="${id}">${rein(e.wort)}<select ${a}>${e.wahl ? `<option value="">Bitte wählen</option>${e.wahl.map(w => `<option value="${rein(w[0])}">${rein(w[1])}${w[2] ? ` · ${rein(w[2])}` : ''}</option>`).join('')}` : '<option value="">Wird gelesen …</option>'}</select></label>`;
     const vor = e.vor === 'heute' ? new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) : e.vor || ''; return `<label for="${id}">${rein(e.wort)}<input ${a} type="${{ tag: 'date', uhrzeit: 'time', zahl: 'number' }[e.art] || 'text'}"${e.art === 'zahl' ? ' step="any" inputmode="decimal"' : ''} value="${rein(vor)}" autocomplete="off"></label>`;
   }
   const schrittT = q => `${q.b.eingabe ? `<div class="loes-e">${q.b.eingabe.map(feld).join('')}</div>` : ''}<p class="loes-w">${rein(q.b.bestaetigen || q.b.wirkung)}</p><div class="loes-haupt"><button class="loes-ja" data-do="loesungJa">${rein(q.b.knopf)}</button><button class="loes-weg" data-do="loesungNein">Abbrechen</button></div>`;
@@ -60,13 +61,13 @@ const LOESEN = (() => {
   ACT.loesungZ = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), l = z ? z.von.get(+t[2]) || [] : [], b = l.length ? L(z.zeilen[l[0]]).find(q => q.id === t[3]) : null; if (b) drueck(z, b, nurDie(z, l), t[2] + ':' + b.id); };
   ACT.loesungNein = () => { const q = SCHRITT; SCHRITT = null; if (q) malen(q.z); };
   ACT.loesungJa = () => {
-    const q = SCHRITT; if (!q) return; let w = null; if (q.b.eingabe) { const e = document.querySelector(`[data-loes="${q.z.k}"]`), f = [...e.querySelectorAll('input,select')], leer = f.find(x => !x.value.trim() || !x.checkValidity()); if (leer) { leer.focus(); if (leer.reportValidity) leer.reportValidity(); return; } const m = Object.fromEntries(f.map(x => [x.name, x.value.trim()])); w = f.length === 1 && f[0].name === 'f0' ? f[0].value.trim() : m; }
+    const q = SCHRITT; if (!q) return; let w = null; if (q.b.eingabe) { const e = document.querySelector(`[data-loes="${q.z.k}"]`), f = [...e.querySelectorAll('input,select')], leer = f.find(x => (x.required && !x.value.trim()) || !x.checkValidity()); if (leer) { leer.focus(); if (leer.reportValidity) leer.reportValidity(); return; } const m = Object.fromEntries(f.map(x => [x.name, x.value.trim()])); w = f.length === 1 && f[0].name === 'f0' ? f[0].value.trim() : m; }
     SCHRITT = null; los(q.z, q.b, q.D, w, q.an);
   };
   ACT.loesungZurueck = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr); if (!z || z.laeuft) return; z.laeuft = 'zurueck'; malen(z); senden('loesung-zurueck', { von: nr }, { z, art: 'zurueck' }); };
   window.addEventListener('message', e => {
     const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || !/^loesung-/.test(d.art) || !RUF.has(d.nr)) return; const r = RUF.get(d.nr), z = r.z;
-    if (d.art === 'loesung-knoepfe') { z.knoepfe = L(d.knoepfe); z.zeilen = { ...z.zeilen, ...d.zeilen }; return malen(z); }
+    if (d.art === 'loesung-knoepfe') { z.knoepfe = L(d.knoepfe); z.zeilen = { ...z.zeilen, ...d.zeilen }; if (!SCHRITT || SCHRITT.z !== z) malen(z); return; }   /* kommt zweimal, wenn die App erst rechnet: Was gerade getippt wird, bleibt */
     if (d.art === 'loesung-schon') { RUF.delete(d.nr); z.schon = { ...d.schon, ...z.schon }; return malen(z); }
     RUF.delete(d.nr); if (d.art === 'loesung-wahl-da') { r.f.wahl = L(d.wahl); if (SCHRITT && SCHRITT.z === z) malen(z); return; }
     if (d.art !== 'loesung-stand') return; z.laeuft = ''; const getan = L(d.getan), f = { nr: d.nr, ok: !!d.ok, getan, nicht: L(d.nicht), text: String(d.text || ''), namen: L(d.namen).map(String), hinweis: String(d.hinweis || ''), um: Date.now(), einzeln: !!r.einzeln, zurueck: !!d.zurueck, zurueckgenommen: !!d.zurueckgenommen };
