@@ -262,7 +262,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
       {g.kopf ? (
         <p className="ja-kopf" data-anker={g.kopf.grenze ? "assistent.grenze" : "assistent.satz"}>{g.kopf.text}</p>
       ) : null}
-      {g.kopf && !g.bloecke.length && g.kopf.quelleText && f.art === "antwort" ? (
+      {g.kopf && !g.bloecke.length && g.kopf.quelleText && f.art === "antwort" && !f.nachfrage ? (
         <p className="ja-quelle" data-anker="assistent.quelle">{tt("Quelle")}: {g.kopf.quelleText}</p>
       ) : null}
       {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} />)}</div> : null}
@@ -296,10 +296,10 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
       ) : null}
       {!g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
         <div className="ja-rueck" data-anker="assistent.verfeinern">
-          <p className="ja-quelle">{tt("Verfeinern")}</p>
+          {f.nachfrage ? null : <p className="ja-quelle">{tt("Verfeinern")}</p>}
           <div className="ja-chips">
             {f.vorschlaege.map((v, i) => (
-              <button key={i} type="button" className="ja-chip" data-anker="assistent.vorschlag"
+              <button key={i} type="button" className={f.nachfrage ? "ja-btn ja-btn-stark" : "ja-chip"} data-anker="assistent.vorschlag"
                 onClick={() => onVorschlag(eintrag, v)}>{v.text}</button>
             ))}
           </div>
@@ -453,7 +453,7 @@ export default function AssistentFrage({
   const kannLesen = vorlesenVerfuegbar() === true;
   const kannDiktieren = dikatVerfuegbarWahl() === true;
 
-  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null, befehlStatt = null, vorbereitung = null, entwurfId = null, wortlaut = false, gesprochen = false, tiefe = 0, paket = null, statt = null, bleib = false, zeigt = null } = {}) => { vorlesenVorbereiten(sprache); if (gesprochen) sprichDann.current = { vor: zaehler.current }; else if (!ersetzt && !tiefe) sprichDann.current = null;   // Z1 josan:voll_handeln_1213 : `befehlStatt` = le befehl d'un geste de Josan voll, posé tel quel (attend « Ja »)
+  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null, befehlStatt = null, vorbereitung = null, entwurfId = null, wortlaut = false, gesprochen = false, tiefe = 0, paket = null, statt = null, bleib = false, zeigt = null, sofort = false } = {}) => { vorlesenVorbereiten(sprache); if (gesprochen) sprichDann.current = { vor: zaehler.current }; else if (!ersetzt && !tiefe) sprichDann.current = null;   // Z1 josan:voll_handeln_1213 : `befehlStatt` = le befehl d'un geste de Josan voll, posé tel quel (attend « Ja »)
     const q0 = ohneAnrede(String(frage == null ? text : frage).trim(), rufNamen(weltJetzt())), nam = ersetzt || befehlStatt || kiSatz || vorbereitung || entwurfId ? null : namenDavor(q0, { welt: weltJetzt(), kontext }), q = (nam && nam.q) || q0;   // josan:namen_1224 : le nom exact de la maison, avant tous les lecteurs (AUS : la phrase telle quelle)
     const qB = befehlStatt || wortlaut ? null : alsBefehl(q), qs = qB || q; if (!q) return; if (!ersetzt && diktat.current && diktat.current.verwerfen) diktat.current.verwerfen();   // audit 11.11 : une question partie à la main ne repart pas une 2e fois par la dictée encore ouverte
     const w0 = weltJetzt(); if (!ersetzt && !befehlStatt) { const fo = zeigt || kiSatz || vorbereitung || entwurfId || wortlaut || dauerId || tiefe ? null : folge(q, w0); if (fo) return folgeTun(fo, q, gesprochen); } if (nam && nam.e) { zaehler.current += 1; const xN = { id: `a${zaehler.current}`, text: q, e: nam.e, f: formulieren(nam.e, sprache), zeit: (jetzt || new Date()).toISOString() }; setErgebnis(null); setFaden((l) => (gross ? [...l, xN] : [xN])); setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); return; } if (!befehlStatt && !vorbereitung && kontoHandelnAn() && willZurueck(qs) && (faden.some((y) => y.lauf && y.lauf.ok && y.stand === "lauf") || !bueroBefehl(qs, { welt: w0, kontext, jetzt: jetzt || new Date() }))) { zuletztZurueck(q); return; } const istOrdre = (s) => !!((kontext && kontext.drole && katalogOrdre(s)) || bueroBefehl(s, { welt: w0, kontext, jetzt: jetzt || new Date() }) || (kontext && kontext.drole && !reineFrage(s) && empfaengerBefehl(auftragAusSatz(satzDeutsch(s, w0), { erkannt: false, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString() }), satzDeutsch(s, w0), { welt: w0, jetzt: jetzt || new Date() }))); const teile = tiefe || ersetzt || befehlStatt || kiSatz || vorbereitung || entwurfId || dauerId || wortlaut || !kontoHandelnAn() ? null : teileOrdre(q, istOrdre, w0); if (teile) { const p = laufIdNeu(), g = teileOrdnen(teile); g.l.forEach((s) => stellen(s, { gesprochen, tiefe: 1, paket: p, bleib: g.bleib })); return; }
@@ -497,7 +497,7 @@ export default function AssistentFrage({
       const nachLesen = (b2) => {
         if (!b2 || b2 === befehl) return; if (b2.antwort) { fadenSetzen(eintragB.id, { befehl: undefined, stand: undefined, e: { erkannt: true, frage: null, verstanden: [] }, f: b2.antwort }); merken(q, b2.antwort, eintragB.zeit); return; }   // un calcul (voll1224/rechnen.js) : la réponse prend la place de la carte
         const eid = entwurfId ? entwurfId : b2.auftrag && !b2.blockiert && !vorbereitung && !((b2.gruppe || b2.buero) && /:vorbereitet$/.test(b2.auftrag.id)) ? entwurfMerken(sp, b2, { akteur: akteurJetzt(), frage: q }) : null;
-        fadenSetzen(eintragB.id, { befehl: b2, entwurfId: eid });
+        fadenSetzen(eintragB.id, { befehl: b2, entwurfId: eid }); if (sofort && !b2.blockiert) befehlJa({ ...eintragB, befehl: b2, entwurfId: eid });   // MA-1 : « Soll ich das Büro fragen? Ja » ist schon das Ja
         if (gross) setAuftraege(auftraegeLesen(sp));
       };
       if (befehl.buero) { bueroLesen(befehl, { welt: w0, kontext, jetzt: jetzt || new Date() }).then(nachLesen, () => {}); return; }   // JOSAN HANDELN 6 : ce qui manque et chez qui, lu avant le oui
@@ -524,7 +524,7 @@ export default function AssistentFrage({
     const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null;
     if (u.ja) { setText(""); mitwachsen(ende.current, 8000); if (u.alle) (async () => { for (const z of u.alle) await befehlJa(z); })(); else befehlJa(u.ja); return true; } if (u.nein) { setText(""); mitwachsen(ende.current); (u.alle && u.alle.length ? u.alle : [u.nein]).forEach(befehlNein); return true; }
     if (u.relais) { const v = relaisFuer(u.relais); if (!v || !(v.an || []).length || u.relais.relaisGesendet) return false; setText(""); relaisSenden(u.relais, v); return true; }
-    if (u.satz) { if (u.statt) befehlNein(u.statt); stellen(u.satz, { dauerId, gesprochen, tiefe: tiefe + 1, ...(u.zeigt ? { zeigt: u.zeigt } : {}), ...(u.statt ? { statt: u.statt.id, paket: u.statt.paket || null } : {}) }); return true; }
+    if (u.satz) { if (u.statt) befehlNein(u.statt); stellen(u.satz, { dauerId, gesprochen, tiefe: tiefe + 1, ...(u.sofort ? { sofort: true } : {}), ...(u.zeigt ? { zeigt: u.zeigt } : {}), ...(u.statt ? { statt: u.statt.id, paket: u.statt.paket || null } : {}) }); return true; }
     zaehler.current += 1; const zeit = (jetzt || new Date()).toISOString(), id = `a${zaehler.current}`, x = { id, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: u.f || WARTET, zeit };
     setErgebnis(null); setFaden((l) => (gross ? [...l, x] : [x])); setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); if (dauerId) dauerGetan(dauerId);
     if (u.f) merken(q, u.f, zeit); else weltMitPlan(() => weltStets.current()).then((w) => u.lies(w)).then((f) => { fadenSetzen(id, { f }); merken(q, f, zeit); }, () => fadenSetzen(id, { f: { sprache: "de", art: "antwort", saetze: [{ text: "Das ist gerade nicht gelesen. Bitte frag gleich noch einmal.", kopf: true }], gesten: [] } }));
@@ -753,7 +753,7 @@ export default function AssistentFrage({
   };
   const lernenRueckgaengig = (familie) => { lernenZuruecksetzen({ profil: lernProfil, familie }).then((r) => { if (r) setLernStand(r); }, () => {}); };
 
-  const vorschlag = (eintrag, v) => stellen(v.frage || v.ersetzen || `${lesartSatz(eintrag)}${v.einsetzen}`);
+  const vorschlag = (eintrag, v) => stellen(v.frage || v.ersetzen || `${lesartSatz(eintrag)}${v.einsetzen}`, v.sofort ? { sofort: true } : {});
   const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
 
   // Les exemples : ceux de l'hôte, sinon toutes les questions que CE profil
