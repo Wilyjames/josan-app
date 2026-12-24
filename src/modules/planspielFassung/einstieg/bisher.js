@@ -12,11 +12,11 @@ import { UEBERBLICK, teilSetzen, zwillingModulAn } from "../../../lib/zwillingMo
 export const BISHER_SCHALTER = "planspiel:bisher_orte_1224", BISHER_MARKE = "josan-planspiel-bisher-an";
 export function bisherAn() { try { return schalterAn(BISHER_SCHALTER) === true && zwillingModulAn(); } catch { return false; } }
 
-/** L'endroit : un titre de l'ancienne page, un de ses boutons, ou un lieu de la carte (data-o). */
+/** L'endroit : un titre de l'ancienne page, un de ses boutons, ou un lieu de la carte (data-o). `dann` : le bouton du lieu qui ouvre l'outil lui-même (innenAnsichten.js#WERKZEUG). */
 export const ORTE = Object.freeze({
   stadt: {}, steuerpult: { titel: "Steuerpult des Zwillings" }, motor: { titel: "Motor einstellen" }, verdikte: { titel: "Verdikte dieser Woche" },
   pruefungen: { titel: "Rundgang der Prüfungen" }, pilot: { titel: "Pilot der V2" }, quartiere: { knopf: "Quartiere" }, liste: { geste: "planspiel-liste-liste" },
-  kennzahlen: { ort: "g7" }, abwaegen: { ort: "zw.tuerme" }, ergebnis: { ort: "org.gedaechtnis" }, tausch: { ort: "ort.kanal" }, josan: { ort: "org.stimme" }, vergleich: { ort: "org.sim" },
+  kennzahlen: { ort: "g7" }, abwaegen: { ort: "zw.tuerme" }, ergebnis: { ort: "org.gedaechtnis", dann: "Ergebnis und Nutzen ansehen" }, tausch: { ort: "ort.kanal" }, josan: { ort: "org.stimme", dann: "Josan-Assistent fragen" }, vergleich: { ort: "org.sim", dann: "Und wenn? ausprobieren" },
 });
 const KNOPF = '[data-geste="planspiel-fassung-bisher"]', TOR = ".ps1215-tor";
 const kurz = (e) => (e.textContent || "").replace(/\s+/g, " ").trim(), sichtbar = (e) => e.getClientRects().length > 0;
@@ -55,7 +55,8 @@ export function bisherOeffnen(ort, fenster = window, { an = bisherAn, warten = (
     e.scrollIntoView({ block: "center" }); if (!ziel.ort) { e.click(); return ""; }
     // la porte de la ville elle-même : entrer dans le bâtiment. Tant que ses pièces ne sont pas chargées, elle dit non : redemander ; un lieu sans pièce montre sa fiche
     const drin = await bis(() => { const S = fenster.PL_SEITE; return S && typeof S.innen === "function" && S.innen(ziel.ort) !== false; }, 20000, warten);
-    if (!drin) e.dispatchEvent(new fenster.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    if (!drin) { e.dispatchEvent(new fenster.KeyboardEvent("keydown", { key: "Enter", bubbles: true })); return ""; }
+    if (ziel.dann) { const w = await bis(() => stelleVon({ knopf: ziel.dann }, tor()), 15000, warten); if (w) w.click(); }   // sans ce bouton (droit, clé), le lieu lui-même reste ouvert
     return "";
   })();
   return "";

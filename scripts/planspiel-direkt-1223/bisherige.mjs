@@ -24,7 +24,7 @@ try {
       const gruppe = f.locator('#tafelR details.kuz:not([open]):has([data-do^="bisher:"])'); if (await gruppe.count()) { if (ort === orte[0]) ok(N + "am Telefon eine Zeile mit der Zahl der Orte", /Aus der bisherigen Stadt\s*14/.test(await gruppe.first().locator("summary").innerText().then((x) => x.replace(/\s+/g, " ")))); await gruppe.first().locator("summary").click(); await warte(400); }
       if (ort === orte[0]) {
         const l = await f.evaluate(() => [...document.querySelectorAll('#tafelR [data-do^="bisher:"]')].map((e) => [e.dataset.do.slice(7), Math.round(e.getBoundingClientRect().height), !e.closest("details:not([open])")])); const hat = l.map((x) => x[0]);
-        ok(N + "eine Zeile je Ort, offen zu sehen", l.length === (drole === "chefin" ? 14 : 12) && l.every((x) => x[1] >= 44 && x[1] <= 64 && x[2]), JSON.stringify(l)); if (drole !== "chefin") ok(N + "Rundgang und Pilot nur bei der Leitung", !hat.includes("pruefungen") && !hat.includes("pilot"));
+        ok(N + "eine Zeile je Ort, offen zu sehen", l.length === (drole === "chefin" ? 14 : 10) && l.every((x) => x[1] >= 44 && x[1] <= 64 && x[2]), JSON.stringify(l)); if (drole !== "chefin") ok(N + "Rundgang, Pilot, Vergleich und Ergebnis nur bei der Leitung", !["pruefungen", "pilot", "vergleich", "ergebnis"].some((x) => hat.includes(x)));
         await kn.scrollIntoViewIfNeeded().catch(() => {}); await warte(400); await bild("liste");
       }
       for (let k = 0; k < 4; k++) { const g = await bis(stadt, 20000); if (!g) break; try { const x = g.locator(`#tafelR [data-do="bisher:${ort}"]`); if (breite < 951) await x.tap({ timeout: 5000 }); else await x.click({ timeout: 5000 }); break; } catch (e) { if (!/detached|Timeout/.test(e.message)) throw e; await warte(700); } }

@@ -36,6 +36,11 @@ describe("ouvrir un endroit de l'ancienne ville", () => {
     const g = el({}), { f } = welt({ orte: { "org.stimme": g } }); let mal = 0; f.PL_SEITE = { innen: vi.fn(() => ++mal > 2) };   // deux fois « pas encore »
     bisherOeffnen("josan", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(f.PL_SEITE.innen).toHaveBeenLastCalledWith("org.stimme"); expect(mal).toBe(3); expect(g.dispatchEvent).not.toHaveBeenCalled();
   });
+  it("dans le bâtiment, le bouton de l'outil est pressé ; sans lui, le bâtiment reste ouvert", async () => {
+    const w = el({ textContent: "Und wenn? ausprobieren" }), { f } = welt({ orte: { "org.sim": el({}) }, knoepfe: [w] }); f.PL_SEITE = { innen: vi.fn(() => true) };
+    bisherOeffnen("vergleich", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(w.click).toHaveBeenCalledTimes(1);
+    const o = welt({ orte: { "org.sim": el({}) } }).f; o.PL_SEITE = { innen: vi.fn(() => true) }; bisherOeffnen("vergleich", o, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe("");
+  });
   it("une pièce restée ouverte se ferme d'abord : retour à la carte par son bouton", async () => {
     const orte = {}, g = el({}), z = el({ textContent: "← Zurück", click: vi.fn(() => { orte.g7 = g; z.getClientRects = () => []; }) }), { f } = welt({ orte, knoepfe: [z] });
     bisherOeffnen("kennzahlen", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(z.click).toHaveBeenCalledTimes(1); expect(g.dispatchEvent).toHaveBeenCalled();
