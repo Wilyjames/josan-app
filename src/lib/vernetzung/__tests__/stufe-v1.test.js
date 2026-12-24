@@ -49,7 +49,7 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   "src/modules/planspielFassung/antwort/AntwortEmpfang.jsx", "src/modules/planspielFassung/antwort/vertrag.js",
   // + 23.12 (Z1, Z2, compte 4, clé zwilling:nach_planspiel_1223 AUS : non chargés) : Mein digitaler Zwilling et la Steuerung agissent par l'exécuteur
   //   UNIQUE (ausfuehren.js, gesten.js, lauf.js) ; beginn.js lit deux tables générées, sans exécuteur
-  "src/modules/zwillingNeu/ablaeufe/lohnAuftraege.js" /* Z4 : die vorbereiteten Lohn-Aufträge im Lohn-Monat */, "src/modules/zwillingNeu/ablaeufe/lohnStufen.js" /* Z4 : liest, ob die fünf Lohn-Abläufe eingestellt sind */, "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx", "src/modules/zwillingNeu/steuerung/Host.jsx", "src/modules/zwillingNeu/steuerung/beginn.js",
+  "src/modules/zwillingNeu/ablaeufe/lohnAuftraege.js" /* Z4 : die vorbereiteten Lohn-Aufträge im Lohn-Monat */, "src/modules/zwillingNeu/ablaeufe/lohnStufen.js" /* Z4 : liest, ob die fünf Lohn-Abläufe eingestellt sind */, "src/modules/zwillingNeu/mein/Auftraege.jsx" /* 39af34a8bea (24.12) : le nom de la case d'un ordre (pflege1223.js#zusatzGeste, une table) ; aucun exécuteur */, "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx", "src/modules/zwillingNeu/steuerung/Host.jsx", "src/modules/zwillingNeu/steuerung/beginn.js",
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
