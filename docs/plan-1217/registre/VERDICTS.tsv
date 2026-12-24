@@ -10,7 +10,7 @@ annonce	c3/verdicts-a9-1219	MESURE	Branche de bus (documents seuls), PRETS.md C3
 annonce	c4/direkt-k5-eilig-1223	REMPLACÉ	En production sous sa forme h96, 05530410f79 ; eilig est dans lauf.js l.160 et quellen.js l.59	C2-REGISTRE	23.12.
 annonce	c4/direkt-rueckkehr-h96plus-1223	REMPLACÉ	Sa correction est b3124010c52, dans h97 ; son Stopp est a8aa3b917ed, en production, clé éteinte	C2-REGISTRE	23.12.
 annonce	c4/direkt-stopp-1223	REMPLACÉ	Le Stopp en production est a8aa3b917ed, plus récent ; seule une phrase a changé	C2-REGISTRE	23.12.
-annonce	c4/fix-plan-cursor-1223	À POSER	C2-REGISTRE, fait : Perte de données : un curseur posé sans rien taper effaçait ce qu'un collègue venait d'écrire. Repris dans c2/rattrapage-1223 @ 6a82c989a78, clé fix:feld_cursor_1223, décidée oui (DECISIONS-1223)	C2-REGISTRE	23.12.
+annonce	c4/fix-plan-cursor-1223	POSÉE	Par c2/rattrapage-1223, en production ; clé fix:feld_cursor_1223 = an.	COORD2	24.12. 03:43
 annonce	c4/h96b-wirtschaft-1223	REMPLACÉ	Même patch que la tête (git cherry : « - »), réuni par 3453befdbc1.	C2-REGISTRE	23.12.
 annonce	c4/h96c-wirtschaft-1223	REMPLACÉ	Mêmes 2 patchs que la tête (git cherry : « - »).	C2-REGISTRE	23.12.
 annonce	c4/wirtschaft-fix1-1222	REMPLACÉ	Refait par c4/h96c-wirtschaft-1223 et c4/wenn-frisch-h96-1223, comptés « aucune ligne ne manque » dans cet inventaire ; les Finanzen nommées y sont	C2-REGISTRE	23.12.
@@ -178,11 +178,11 @@ fiche	lohn-urlaub-mindest-teilzeit	ABANDONNÉ	Décision écrite dans la fiche lo
 fiche	lohn-urlaub-standard-parameter	REMPLACÉ	Mêmes réglages Vollzeit et Teilzeit : lohn/einstellungen/katalog.js:108-109 et src/lib/urlaubRegel.js (P54 d1, qui dit remplacer P54c), clé lohn:urlaub_regel, allumée en prod.	C2-REGISTRE	23.12.
 fiche	planung-woche-archivieren	ABANDONNÉ	Retiré sur ordre du propriétaire le 15.11 : la migration 20261115100000 (posée en prod) supprime plan_woche_archivieren. Clé « aus » en prod et verrouillée dans src/lib/gesperrteSchalter.js:19.	C2-REGISTRE	23.12.
 fiche	planung-woche-archiviert-schreibschutz	ABANDONNÉ	La garde (431170) est retirée de plan_woche_schreiben par la migration 20261115100000, posée en prod : ordre du propriétaire du 15.11. Sans archivage de semaine, plus d'objet.	C2-REGISTRE	23.12.
-fiche	ma-meine-dokumente-profil	À POSER	Seul reste : un compte sans Akte. Repris dans c2/rattrapage-1223 @ ccd724c11ad, clé ma:profil_ohne_akte_1223 à allumer.	C2-REGISTRE	23.12.
+fiche	ma-meine-dokumente-profil	POSÉE	Clé ma:profil_ohne_akte_1223 = an en production (24.12.).	COORD2	24.12. 03:43
 fiche	verwaltung-schulung-datum-und-avisfolge	REMPLACÉ	Date : verwaltung/schulungDatumPflicht.js et logic.js:696, clé verwaltung:schulung_datum_pflicht, allumée en prod. Ordre des mots : VerwaltungBereich.jsx:1721, avis dit après le succès, sans clé.	C2-REGISTRE	23.12.
 fiche	plan-nicht-gesendet-signal	REMPLACÉ	Signal du haut et dépliant qui s'ouvre seul : einsatzsteuerung/components/PlanSendenKnopf.jsx:55-73 et 135, clé plan:nicht_gesendet_hinweis, allumée en prod.	C2-REGISTRE	23.12.
 fiche	fuhrpark-tuev-neu-ruf	REMPLACÉ	L'envoi du nouveau TÜV porte sa clef (véhicule, date, jour) : fuhrpark/tuevNeu.js:49 et ereignisIdempotentSchalter.js, clé fuhrpark:ereignis_idempotent, allumée en prod.	C2-REGISTRE	23.12.
-fiche	chat-ma-todo-rueckgabe-nachweise-sakra	À POSER	Seul reste : la phrase du Sakra-Kanal sur l'écran d'aujourd'hui. Repris dans c2/rattrapage-1223 @ 6b097bb1845 (texte, sans clé).	C2-REGISTRE	23.12.
+fiche	chat-ma-todo-rueckgabe-nachweise-sakra	POSÉE	Texte par c2/rattrapage-1223, ancêtre de la production (vérifié le 24.12.).	COORD2	24.12. 03:43
 fiche	mae-client	REMPLACÉ	Même clé mae:client, dans la tête et allumée en prod : bestaetigung/maeClient.js, hooks.js:57, 117 et 143, MaPlan.jsx:206, planSenden.js:364 et 872, App.jsx:7237, 12830 et 19580.	C2-REGISTRE	23.12.
 fiche	statistik-st25-personalbuch	MESURE	La fiche dit elle-même « KEIN Schalter » : un inventaire et un banc témoin, aucun code. Les sources citées sont bien lues dans la tête : statistik/sammler.js:809 et hooks.js:193.	C2-REGISTRE	23.12.
 fiche	smart-fuer-dich-einmal	REMPLACÉ	Corrigé sans clé : LageMitarbeiter.jsx:165-168 ne dit plus « Für dich ». L'écran actuel, ma-design/MaHeute.jsx:480, n'affiche ce titre qu'une fois et ne monte pas MaFuerDich.	C2-REGISTRE	23.12.
@@ -322,7 +322,7 @@ clé	ma:netz_stumm_1223	À POSER	Compte 4 (MA-TELEFON) : fiche « an ». Le code
 annonce	c4/fix-start-wiederholt-1223	À POSER	a5b38332920 est dans h97. Après la pose, allumer start_wiederholt_1223 et fix:plan_funkloch_1223 ensemble.	C2-REGISTRE	23.12.
 annonce	c4/fix-sitzung-haengt-1223	À POSER	Compte 4 (K11) : c68c2f4f2f2, clé fix:sitzung_haengt_1223, prêt pour le staging, pas encore dans h97.	C2-REGISTRE	23.12.
 annonce	c2/netz-verlauf-1223	À POSER	Serveur seul : 0d79eb77053, aucune clé (prets/C2-VITESSE-SERVEUR-3.md).	C2-REGISTRE	23.12.
-annonce	c2/index-doppelt-1223	À POSER	Serveur seul : 07ce2752562, index en double (prets/C2-VITESSE-SERVEUR-4.md).	C2-REGISTRE	23.12.
+annonce	c2/index-doppelt-1223	POSÉE	20261223644000 dans les deux bases : 0 des douze index en double reste (lu le 24.12. à 03:42).	COORD2	24.12. 03:43
 annonce	c2/planspiel-haeuser-zahlen-1223	À POSER	686f9cc203a, D10 à D16, les nombres des maisons (prets/C2-NICHT-GELESEN.md) ; pas encore réuni.	C2-REGISTRE	23.12.
 annonce	c4/app-a4-ressourcen-1223	À POSER	Compte 4 : d6ae7584831, lots 1 à 4, clé ressourcen:zuweisen_ab_heute_1223 ; entre quand COORD4 dit BON.	C2-REGISTRE	23.12.
 annonce	c4/ma-sachen-1223	À POSER	Compte 4 : 05e0694e241 n'est pas un ancêtre de la tête en production (17775954119) ; prêt à relire, recette pas passée.	C2-REGISTRE	23.12.
@@ -389,7 +389,7 @@ annonce	c4/zwilling-smart-tete-1223	À POSER	Dans h98 (874256d51a4 est un ancêt
 annonce	c4/zwilling-neu-socle-1223	À POSER	Dans h98 (4c7e87b72e8 est un ancêtre de dd54a2380d2). Part avec h98.	C2-REGISTRE	23.12. 18:40
 lot	reprise/c2-seul-sicht-ma-nur-ich-prod-1219	REMPLACÉ	La clé ma:sicht_nur_ich_1219, son code et sa fiche sont déjà dans la tête ; la branche ne porte plus que des aides de banc.	C2-REGISTRE	23.12. 18:40
 fiche	fix-planspiel-titel-klar-1222	REMPLACÉ	Ancienne ville seulement, et rien sans fix:planspiel_stand_heute_1222. Les titres « Tüv glocke » cités ne sont plus dans les catalogues ni dans la nouvelle page (cherchés).	C2-REGISTRE	23.12. 18:40
-fiche	fix-neuladen-nur-fehlende-datei-1222	À REPRENDRE	compte 4. Vrai défaut possible : une lecture refusée dans un import recharge toute l'app (vite:preloadError). Jamais réuni, absent de la tête. Prendre 6497488dc34, fichier lib/neuladung.js et sa fiche ; vérifier d'abord avec h98.	C2-REGISTRE	23.12. 18:40
+fiche	fix-neuladen-nur-fehlende-datei-1222	REMPLACÉ	istDateiFehler dans lib/neuladung.js fait la même chose, en production (COMPTE-LOTS-1224.md, § 2).	COORD2	24.12. 03:43
 fiche	planspiel-team-ansicht-1222	À REPRENDRE	compte 4. « Im Team zeigen » (AU-8.9) : écrit pour l'ancienne ville seulement (6497488dc34), absent de la nouvelle page. À refaire dans la page.	C2-REGISTRE	23.12. 18:40
 fiche	planspiel-tempo-1222	À REPRENDRE	compte 4. « Zeit und Tempo » (G.4, G.6, AU-3b.4) : écrit pour l'ancienne ville seulement (5abc9dc98a6). À comparer avec la nouvelle page, puis porter ce qui manque.	C2-REGISTRE	23.12. 18:40
 fiche	fix-frist-kunde-1222	À REPRENDRE	compte 4 (plus aucun travail neuf au compte 2, ordre du Chef 18:04). AU-9.6 : une Frist pour tout un client ; serveur et calcul écrits (0ae95acc12a), le geste manque dans la nouvelle page.	C2-REGISTRE	23.12. 18:40
@@ -478,3 +478,16 @@ clé	ln:mail_ersatz_lnb_1223	À POSER	Avec la règle d'envoi de P4 (c4/app-ln-au
 clé	stammdaten:liste_einlesen_1223	À POSER	Quand le Chef a rendu sa liste Excel.	COORD2	23.12. 21:58
 annonce	c4/ma-sachen-next-1223	À POSER	Compte 4 : entre avec h99 quand COORD4 dit BON.	COORD2	23.12. 21:58
 annonce	c4/z1-entscheidet-1223	À POSER	Compte 4 : l'app lit darf_entscheiden ; avant la clé zwilling:ja_nur_zustaendige_1223.	COORD2	23.12. 21:58
+migration	20261223678000_fix_403_zwei_lesungen_1224.sql	POSÉE	Les deux bases, 24.12. 03:39 et 03:40 ; un Mitarbeiter reçoit la forme vide au lieu de 42501, cinq profils du bureau : réponse identique.	COORD2	24.12. 03:43
+migration	20261223160000_planspiel_rechte_1223.sql	REMPLACÉ	Par 20261223661000, posée. Encore inscrite en préproduction.	COORD2	24.12. 03:43
+migration	20261223160100_planspiel_freigabe_1223.sql	REMPLACÉ	Par 20261223661100, posée. Encore inscrite en préproduction.	COORD2	24.12. 03:43
+migration	20261223160200_planspiel_stopp_saetze_1223.sql	REMPLACÉ	Par 20261223661200, posée. Encore inscrite en préproduction.	COORD2	24.12. 03:43
+migration	20261223630000_schritt_aufgaben_einmal_1223.sql	REMPLACÉ	Par 20261223643000, posée (COORD2, 23.12.). Ne pas poser.	COORD2	24.12. 03:43
+migration	20261223674000_verwaltung_typ_name_medizin_1223.sql	ABANDONNÉ	Changeait un droit d'accès. Le Chef, 23.12. 20:21 : les droits restent comme ils sont. Ne pas poser.	COORD2	24.12. 03:43
+migration	20261223520400_verlauf_lohnsaetze_1223.sql	CHEF	Change qui voit quoi. Le Chef, 23.12. 20:21 : les droits restent comme ils sont. Pas posée, rien à demander.	COORD2	24.12. 03:43
+migration	20261223540100_a5_planspiel_personalkosten_summe_1223.sql	CHEF	Change qui voit la somme des salaires. Le Chef, 23.12. 20:21 : les droits restent comme ils sont. Pas posée, rien à demander.	COORD2	24.12. 03:43
+migration	20261223550000_a6_personalkosten_abgeschlossene_monate_1223.sql	CHEF	Suite de 540100, même raison. Pas posée, rien à demander.	COORD2	24.12. 03:43
+lot	c2/index-doppelt-1223	POSÉE	20261223644000 dans les deux bases : 0 des douze index en double reste (lu le 24.12. à 03:42).	COORD2	24.12. 03:43
+lot	c2/dokumente-schreiben-1223	POSÉE	Serveur seul : 645000 et 646000 dans les deux bases (lu le 24.12. à 03:43).	COORD2	24.12. 03:43
+lot	c4/fix-plan-cursor-1223	POSÉE	Par c2/rattrapage-1223, en production ; clé fix:feld_cursor_1223 = an.	COORD2	24.12. 03:43
+lot	c4/wirtschaft-fix1-1222	REMPLACÉ	Par h96c-wirtschaft 3e8b3f59d59 (COMPTE-LOTS-1224.md, § 3).	COORD2	24.12. 03:43
