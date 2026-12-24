@@ -2,6 +2,10 @@
 
 **Mission** : app Mitarbeiter, Heute, Plan et Schicht : remettre ce qui était visible le 22.12. (ordre du Chef), puis J2 et J4 de MA-RECETTE, puis « lecture refusée n'est pas vide » pour les petits Verlauf.
 
+## EN PREMIER : revérifier 740abb6dc00 avant la pose
+Mon « avant » du 22.12. (`cles-alt.tsv`) avait 509 clés mal lues : « autre » pris pour éteint, 384 valent « ein » (COORD4, 09:00Z). L'ordre de Heute n'est donc **pas encore confirmé**, ni les comparaisons d'ECRANS-MA-1.md.
+Pas exact : ouvrir a638160e5ba avec `docs/plan-1217/controle/CLES-AVANT-1222-CORRIGE.tsv`, jouer `ord.js` et `hp.js`, comparer ; dire « tient » ou l'écart à COORD2 et COORD4. Pas fait : fenêtre arrêtée.
+
 ## Fini, dans prets/FILE-LOTS-1224.md
 | Sha | Branche | Quoi | État |
 |---|---|---|---|
@@ -37,7 +41,7 @@ Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.
 `bau7.mjs <dist>` construit ; `K=<cles.tsv> bash start2.sh <port> <dist>` ouvre la base inventée ; `M=<s> P=<port> bash q.sh < x.js` joue. `cles-heute.tsv` = clés du jour, `cles-alt.tsv` = 22.12. `ord.js` = hauteurs des blocs de Heute, `tk.js` = Tank, Material, Stunden, `j24.js` = J2 et J4 (`weg2.js` avant, pour enlever des Ist). Les chemins du dossier de travail sont écrits dedans : à remplacer.
 
 ## J'attends
-- **COORD4** : « Geändert seit deiner Bestätigung » (ajouté le 23.12.) reste-t-il tout en haut de Heute, ou descend-il aussi après « Noch offen » ? Pas touché.
+- Rien de COORD4 : « Geändert seit deiner Bestätigung » reste en haut (décidé). À vérifier : elle disparaît dès que la personne a répondu, et dit l'ancien et le nouvel horaire. Ensuite, avec MA-TELEFON : une journée entière du Mitarbeiter à 360, noter chaque endroit où il doit chercher.
 - **COORD2** : la pose de 740abb6dc00.
 
 **Pas essayé** : un vrai téléphone, Safari, le mode sombre, la vraie base.
