@@ -49,6 +49,6 @@ export async function lohnEntscheidungenLesen(abzugIds, leser = serverLeser, { s
   } catch (e) {
     if (!streng) return [];
     console.warn("[fuhrpark] Entscheidung des Lohns", e);
-    throw new Error("Die Entscheidung der Lohnbuchhaltung ist nicht lesbar — bitte gleich noch einmal versuchen");
+    throw new Error("Die Entscheidung der Lohnbuchhaltung ist nicht lesbar — bitte gleich noch einmal versuchen", { cause: e });
   }
 }
