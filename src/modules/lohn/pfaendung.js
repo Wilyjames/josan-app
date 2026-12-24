@@ -33,7 +33,7 @@ const lesen = async () => pfaendungNorm(await sGet(PFAENDUNG_KEY, null));
 const zahl = (x) => (x == null || x === "" ? null : rund2(+x));
 const recht = (drole) => { if (!pfaendungAn()) throw new Error("Pfändungen sind noch nicht eingeschaltet"); if (!darfPfaendung(drole)) throw new Error("Nur die Lohnbuchhaltung trägt Pfändungen ein"); };
 async function offen(monat) { if (await abschlussRepository.istGeschlossen(monat)) throw new Error("Dieser Monat ist abgeschlossen. Bitte einen offenen Monat wählen."); }
-const spur = (aktion, id, details) => logEreignis({ domaene: "lohn", aktion, ref: id, details }).catch((e) => console.warn("[lohn] Pfändung Verlauf", e));
+const still = (p) => p.catch((e) => console.warn("[lohn] Pfändung Verlauf", e));
 
 const _roh = {
   /** L'état pour la paie, `null` sous AUS (aucune lecture). */
@@ -47,7 +47,7 @@ const _roh = {
     const p = { id: `pf-${crypto.randomUUID()}`, maId: clean(maId), maName: clean(maName), glaeubiger: clean(glaeubiger), aktenzeichen: clean(aktenzeichen),
       stufen: [{ ab: von, betrag: zahl(betrag) }], restschuld: zahl(restschuld), von, bis: bis || null, monate: {}, gebucht: {}, erfasstVon: akteur || null, erfasstAm: new Date().toISOString() };
     await sSet(PFAENDUNG_KEY, { ...S, pfaendungen: [...S.pfaendungen, p] });
-    await spur("lohnpfaendung_angelegt", p.id, { ab: von });
+    await still(logEreignis({ domaene: "lohn", aktion: "lohnpfaendung_angelegt", ref: p.id, details: { ab: von } }));
     return p;
   },
 
@@ -61,7 +61,7 @@ const _roh = {
     const neu = { ...p, glaeubiger: clean(glaeubiger), aktenzeichen: clean(aktenzeichen), bis: bis || null, restschuld: zahl(restschuld),
       stufen: [...p.stufen.filter((s) => s.ab < ab), { ab, betrag: zahl(betrag) }], geaendertVon: akteur || null, geaendertAm: new Date().toISOString() };
     await sSet(PFAENDUNG_KEY, { ...S, pfaendungen: S.pfaendungen.map((x) => (x.id === id ? neu : x)) });
-    await spur("lohnpfaendung_geaendert", id, { ab });
+    await still(logEreignis({ domaene: "lohn", aktion: "lohnpfaendung_geaendert", ref: id, details: { ab } }));
     return neu;
   },
 
@@ -73,7 +73,7 @@ const _roh = {
     await offen(monat);
     const monate = { ...p.monate }; if (betrag == null || betrag === "") delete monate[monat]; else monate[monat] = zahl(betrag);
     await sSet(PFAENDUNG_KEY, { ...S, pfaendungen: S.pfaendungen.map((x) => (x.id === id ? { ...p, monate } : x)) });
-    await spur("lohnpfaendung_geaendert", id, { monat });
+    await still(logEreignis({ domaene: "lohn", aktion: "lohnpfaendung_geaendert", ref: id, details: { monat } }));
   },
 
   async lohnartSetzen({ lohnart, sd = null, drole }) {
@@ -81,7 +81,7 @@ const _roh = {
     if (!(Number.isInteger(+lohnart) && +lohnart > 0)) throw new Error("Lohnart muss eine ganze Zahl sein");
     if (lohnartBelegt(lohnart, lohnartenBelegt(sd))) throw new Error("Diese Lohnart ist schon vergeben");
     await sSet(PFAENDUNG_KEY, { ...(await lesen()), lohnart: +lohnart });
-    await spur("lohnpfaendung_geaendert", "lohnart", { lohnart: +lohnart });
+    await still(logEreignis({ domaene: "lohn", aktion: "lohnpfaendung_geaendert", ref: "lohnart", details: { lohnart: +lohnart } }));
   },
 
   /** À l'Abschluss : ce que le mois a vraiment retenu, par Pfändung. Le reste dû compte avec ce montant. */

@@ -10,7 +10,7 @@
 import { useMemo } from "react"; import { useAbwesende } from "./useAbwesende1224.js"; import { abwesendBezahltVon, ohneAbwesendBezahlte } from "./abwesendBezahlt1224.js";
 import { zaehltMit } from "../lohn/logic.js";
 import { useLohnKonfig } from "../lohn/hooks.js"; import { merkPlaetze } from "../../lib/merkPlaetze1223.js"; const pforteGeteilt = merkPlaetze(2);   // 23.12 : la même porte (même objet) pour chaque écran → buildGeld se partage
-import { lohnMonatKonfig, useLohnStatusMap } from "../lohn/lohnMonatQuelle.js"; import { statusMapMitIst, statusMapMitAbrechnung } from "../lohn/istGilt.js";
+import { lohnMonatKonfig, useLohnStatusMap } from "../lohn/lohnMonatQuelle.js"; import { statusMapMitIst, statusMapMitAbrechnung } from "../lohn/istGilt.js"; import { statusMapOhneAbwesende } from "../lohn/abwesendSofort1224.js";
 
 /** Pur : la porte de la paie pour une Konfig et une carte de statuts. */
 export function lohnPforte(konfig, statusMap, abwesende = null) {
@@ -41,9 +41,9 @@ export async function lohnQuellenLesen(lesen, data, { heute = undefined } = {}) 
   const [{ befundKarte }, { ZEITBEFUND_KEY }, { lohnRepository }, { statusMapAlle }, { schluesselKarteNormalisieren }] = await Promise.all([
     import("../zeitbefund/leser.js"), import("../zeitbefund/logic.js"), import("../lohn/repository.js"), import("../lohn/logic.js"), import("../../lib/format.js")]);
   const sicher = async (k, d) => { try { const v = await lesen(k, d); return v == null ? d : v; } catch { return undefined; } };
-  const [ist, anwesen, durchfuehrung, antraege, conf, conf2, zeitbefunde, verwaltung] = await Promise.all([
+  const [ist, anwesen, durchfuehrung, antraege, conf, conf2, zeitbefunde, verwaltung, abschluesse] = await Promise.all([
     sicher("state:ist", {}), sicher("state:anwesen", {}), sicher("state:durchfuehrung", {}), sicher("state:antraege", []),
-    sicher("state:conf", {}), sicher("state:conf2", {}), sicher(ZEITBEFUND_KEY, {}), sicher("state:verwaltung", {})]);
+    sicher("state:conf", {}), sicher("state:conf2", {}), sicher(ZEITBEFUND_KEY, {}), sicher("state:verwaltung", {}), sicher("state:monatsabschluss", {})]);
   let befund = null;
   if (ist !== undefined && anwesen !== undefined && durchfuehrung !== undefined && antraege !== undefined && conf2 !== undefined && zeitbefunde !== undefined) {
     befund = befundKarte({ anwesen, ist, durchfuehrung: schluesselKarteNormalisieren(durchfuehrung), antraege, conf: conf2, zusatz: zeitbefunde });
@@ -53,7 +53,7 @@ export async function lohnQuellenLesen(lesen, data, { heute = undefined } = {}) 
     const konfig = lohnMonatKonfig(await lohnRepository.konfig(), heute);
     const abwesende = Array.isArray(antraege) ? { antraege, freigaben: jeAntrag(Object.values((verwaltung && verwaltung.urlaubFreigaben) || {})), heute } : null;
     if (!konfig.nurBestaetigt) lohnZaehlt = lohnPforte(konfig, null, abwesende);
-    else if (conf !== undefined && conf2 !== undefined) lohnZaehlt = lohnPforte(konfig, statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, conf || {}, conf2 || {}), ist), zeitbefunde, data), abwesende);   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117
+    else if (conf !== undefined && conf2 !== undefined) lohnZaehlt = lohnPforte(konfig, statusMapMitAbrechnung(statusMapMitIst(statusMapOhneAbwesende(statusMapAlle(data, conf || {}, conf2 || {}), data, verwaltung === undefined ? {} : { antraege, freigaben: verwaltung.urlaubFreigaben, abschluesse, durchfuehrung, ist }), ist), zeitbefunde, data), abwesende);   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117
   } catch { lohnZaehlt = null; }
   return { befund, lohnZaehlt };
 }
