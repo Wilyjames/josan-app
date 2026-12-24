@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean, namensSchluessel } from "../../../lib/format.js";
 import { vorschlagGruende, offenText } from "../../../lib/planung/wochenVorschlag.js";
-import { ersatzLauf, wasWaereLauf, stundenText } from "../../../lib/planung/wochenLots.js";
+import { ersatzLauf, wasWaereLauf, variantenLauf, kennzahlen, stundenText } from "../../../lib/planung/wochenLots.js";
 import { distanzLage } from "../../../lib/planung/einstellungen.js";
 import { STRATEGIE_LABEL, STRATEGIE_SATZ } from "../../einsatzsteuerung/logic.js";
 import { ART, BEISPIELE, FRAGE, kastenMehrereTage, stellenVon, tauschLauf, tauschGrundText, tauschGeht, TAUSCH_UNGEPRUEFT, entfernung, naechstePersonen, warumZeilen } from "./saetze.js";
 import { MachbarKopf, ZuBestaetigen } from "./Machbar.jsx";
+import { IstLuecken } from "./Luecken.jsx"; import { Gemerkt, VariantenKosten } from "./VergleichSmart.jsx"; import { useGemerkt } from "./useGemerkt.js";
 import "./planungSmart.css";
 
 const FEHLT = { baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche", tag_widerspruch: "ein Datum, das zum Wochentag passt", uhrzeit: "die Uhrzeit (von … bis …)", posten: "mindestens eine Funktion" };
@@ -47,6 +48,10 @@ function Inhalt(p) {
     case ART.NAECHSTE: return <Naechste {...p} />;
     case ART.STRECKEN: return <Strecken {...p} />;
     case ART.WARUM: return <Warum {...p} />;
+    case ART.VERGLEICH: return <Vergleich {...p} />;
+    case ART.MERKEN: return <Merken {...p} />;
+    case ART.GEMERKT: return <GemerkteZeigen {...p} />;
+    case ART.IST: return p.istDaten ? <IstLuecken {...p.istDaten} /> : <p className="ps-satz ps-offen">{tt("Die Ist-Zeiten sind noch nicht gelesen.")}</p>;
     default: return null;
   }
 }
@@ -135,6 +140,39 @@ function Wenn({ befehl, week, ctxFuer, gewichte, rechnen, tagText }) {
     <ul className="pa2-diff">{e.r.zeilen.map((z) => <li key={`${z.bi}|${z.pi}|${z.d}`}>{tagText(z.d)} · <b>{z.baustelle || tt("ohne Titel")}</b> · {z.funktion}: {z.vorschlag ? `→ ${z.vorschlag}` : offenText(z, tt)}</li>)}</ul>
     <p className="ps-satz">{tt("Das ist nur durchgerechnet. Am Plan ändert sich nichts.")}</p>
   </>);
+}
+/** « Vergleiche günstigste mit wenigste Änderungen » : deux brouillons côte à côte, rien n'est écrit. */
+function Vergleich({ befehl, week, ctxFuer, stammdaten, rechnen, tagText }) {
+  const e = useLauf(rechnen, (richter) => variantenLauf({ week, ctxFuer, strategien: befehl.strategien, richter })), gemerkt = useGemerkt(week);
+  if (!e.r) return <Laeuft e={e} />;
+  if (!e.r.gemessen) return <Laeuft e={{ fehler: true }} />;
+  const u = e.r.unterschiede;
+  return (<>
+    {e.r.varianten.map((x) => (
+      <div key={x.strategie} className="ps-luecke" data-anker="planung.satz-variante">
+        <b>{tt(STRATEGIE_LABEL[x.strategie] || x.strategie)}</b><Zahlen x={x} /><VariantenKosten week={week} vorschlag={x.vorschlag} stammdaten={stammdaten} />
+        <div className="pa2-akt"><Knopf data-anker="planung.satz-merken" onClick={() => gemerkt.merken(x)}>{tt("Merken")}</Knopf></div>
+      </div>))}
+    {u.length ? <ul className="pa2-diff">{u.map((z) => <li key={`${z.bi}|${z.pi}|${z.d}`}>{tagText(z.d)} · <b>{z.baustelle || tt("ohne Titel")}</b> · {z.funktion}: {z.a || tt("offen")} ↔ {z.b || tt("offen")}</li>)}</ul>
+      : <p className="ps-satz ps-klar">{tt("Beide Varianten schlagen dieselben Personen vor: die Reihenfolge ändert in dieser Woche nichts.")}</p>}
+    <Gemerkt week={week} gemerkt={gemerkt} />
+  </>);
+}
+const Zahlen = ({ x: { zahlen: z, vorschlag: v } }) => <p className="ps-satz">{z.besetzt} / {z.besetzt + z.leer} {tt("Posten besetzt")} · {stundenText(z.minuten)}{v.machbarGelesen ? ` · ${z.km == null ? tt("Kilometer nicht gelesen") : `${z.km} km`} · ${z.naechte} ${tt(z.naechte === 1 ? "Nacht" : "Nächte")}` : ""}</p>;
+/** « Speichere die Variante » : le brouillon ouvert, avec l'ordre qui l'a fait. Sans brouillon, on le dit. */
+function Merken({ week, vorschlag, strategie, stammdaten }) {
+  const gemerkt = useGemerkt(week), [fertig, setFertig] = useState(false);
+  if (!vorschlag || !vorschlag.gemessen) return <p className="ps-satz ps-klar">{tt("Dazu brauche ich einen Vorschlag. Bitte zuerst „Woche vorschlagen“ drücken.")}</p>;
+  const x = { strategie: strategie || "ausgewogen", vorschlag, zahlen: kennzahlen(week, vorschlag) };
+  return (<>
+    <p className="pa2-wer">{tt(STRATEGIE_LABEL[x.strategie] || x.strategie)}</p><Zahlen x={x} /><VariantenKosten week={week} vorschlag={vorschlag} stammdaten={stammdaten} />
+    {fertig ? null : <div className="pa2-akt"><Knopf stark data-anker="planung.satz-ja" onClick={() => { gemerkt.merken(x); setFertig(true); }}>{tt("Merken")}</Knopf></div>}
+    <Gemerkt week={week} gemerkt={gemerkt} />
+  </>);
+}
+function GemerkteZeigen({ week }) {
+  const gemerkt = useGemerkt(week);
+  return gemerkt.liste.length ? <Gemerkt week={week} gemerkt={gemerkt} /> : <p className="ps-satz ps-klar">{tt("Für diese Woche ist noch keine Variante gemerkt.")}</p>;
 }
 const kmText = (x) => `${x.km} km${x.geschaetzt ? ` (${tt("geschätzt")})` : ""}`;
 function Weit({ befehl, matrix, stammdaten }) {

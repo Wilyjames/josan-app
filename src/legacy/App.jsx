@@ -11342,7 +11342,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
          la porte du choix de l'ordre, les réparations de la semaine (calculées
          à l'ouverture, par la même fabrique que « Optimierbar »), la porte de
          navigation et le relais vers le responsable (la porte `sende`). */
-      einstellungen={{matrix:distQ.data||null,strategie,
+      einstellungen={{matrix:distQ.data||null,istDaten:{einsaetze:E,montag:week.monday,befund,ist:frischGelesen("state:ist")?ist:null,nurLesen,maIdVon:(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}},strategie,
         onStrategie:nurLesen?null:strategieWaehlen,
         reparaturen:()=>reparaturenListe(optimierbareSchichten(optimierSchichten()).nichtBewertbar),
         onZiel:oeffneZiel?(ansicht)=>oeffneZiel({view:ansicht}):null,
