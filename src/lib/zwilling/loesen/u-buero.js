@@ -1,15 +1,20 @@
 // ============================================================
 //  DER ZWILLING LÖST · BÜRO (JUMEAU-3, 24.12.2026 ; Chef, 23:08) — `recht`, `konto`, `niemand`. PUR. Vertrag: vertrag.js ; Türen: u-buero-tueren.js.
-//  recht   : « kompass:traeger_ohne_recht:tor:<Konto>:<Funktion>:<haupt|vertretung>:<Recht> »
+//  recht   : « [stoerungen:]kompass:traeger_ohne_recht:tor:<Konto>:<Funktion>:<haupt|vertretung>:<Recht> »
 //  konto   : « zugang:<Akte> » (kein Zugang), « doppelt:<Akte> » (zwei Zugänge), « konto:<Konto> » (Zugang ohne Akte)
 //  niemand : eine Meldung oder ein Ablauf ohne Zuständigen
 // ============================================================
+import { darfRechteAendern, istAdmin } from "../../roles.js";
 import { DIENST, ids, viele } from "./vertrag.js";
 
 const art = (re) => (d) => re.test(d.id), txt = (v) => String(v ?? "").trim(), g1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-const RECHT = { ursache: "recht", recht: null, passt: art(/^kompass:traeger_ohne_recht:tor:/) };
+const RECHT = { ursache: "recht", recht: null, passt: art(/^(?:stoerungen:)?kompass:traeger_ohne_recht:tor:/) };
 const EINLADEN = ["verwaltung"];   // wer einladen darf, prüft die Tür noch einmal (darfMitarbeiterEinladen)
 const OHNE = { ursache: "konto", recht: EINLADEN, passt: art(/^zugang:/) }, DOPPELT = { ursache: "konto", recht: EINLADEN, passt: art(/^doppelt:/) }, LOSE = { ursache: "konto", recht: EINLADEN, passt: art(/^konto:/) };
+
+/** Was die Akten über den Zugang sagen (Tür bueroKontoWissen) : { [ding.id]: { ohneMail, weg } }. Der Knopf verspricht nur Einladungen, die auch hinausgehen. */
+const WISSEN = new Map(); export const kontoWissenSetzen = (je) => { for (const [id, w] of Object.entries(je)) WISSEN.set(id, w); };
+const weg = (d) => !!(WISSEN.get(d.id) || {}).weg, ohneMail = (d) => !!(WISSEN.get(d.id) || {}).ohneMail, KW = "bueroKontoWissen";
 
 /** Zu welcher Abteilung gehört eine Sache, die niemandem gehört? Nach ihrem Namen ; ohne Treffer: die Teamleitung, sie verteilt. */
 const WORTE = [[/lohn|vorschuss/iu, "lohn"], [/fahrgemeinschaft|mitfahr/iu, "fahrgemeinschaft"], [/tank|beleg|kraftstoff/iu, "kraftstoff"], [/fahrzeug|tüv|führerschein|panne|werkstatt|adac/iu, "fuhrpark"], [/unterkunft|bett|hotel|monteurzimmer/iu, "unterkunft"], [/material|lager|bestand|psa/iu, "material"],
@@ -28,14 +33,18 @@ export const LOESUNGEN = [
     wirkung: (n) => `${n === 1 ? "Die Aufgabe geht" : "Jede Aufgabe geht"} ab heute an eine Person, die den Bildschirm dafür schon öffnen darf. Kein Recht ändert sich.`, args: (dinge) => ({ dinge: ids(dinge) }) },
   { ...RECHT, id: "recht-wahl", haupt: false, einzeln: true, nurEinzeln: true, porte: "bueroAufgabeUebergeben", eingabe: { id: "an", art: "wahl", wort: "Person", quelle: "bueroMitRecht" },
     knopf: () => "Person selbst wählen", wirkung: () => "Zeigt alle Personen, die den Bildschirm dafür schon öffnen dürfen.", args: (dinge, { eingabe } = {}) => ({ dinge: ids(dinge).slice(0, 1), an: wert(eingabe, "an") }) },
-  { ...RECHT, id: "recht-geben", haupt: false, einzeln: true, porte: "bueroRechtGeben",
-    knopf: (n) => (n === 1 ? "Recht geben" : `${n} Rechte geben`), wirkung: () => "Alle Personen mit diesem Profil dürfen den Bildschirm dann öffnen. Der Administrator gibt es sofort; die Geschäftsführung gibt es ihm als Aufgabe.", args: (dinge) => ({ dinge: ids(dinge) }) },
+  { ...RECHT, id: "recht-geben", haupt: false, einzeln: true, darf: (wer) => darfRechteAendern(wer.drole), porte: "bueroRechtGeben",
+    knopf: (n) => (n === 1 ? "Recht geben" : `${n} Rechte geben`), wirkung: () => "Alle Personen mit diesem Profil dürfen den Bildschirm dann öffnen.", args: (dinge) => ({ dinge: ids(dinge) }) },
+  { ...RECHT, id: "recht-bitten", haupt: false, einzeln: true, darf: (wer) => istAdmin(wer.drole) && !darfRechteAendern(wer.drole), porte: "bueroRechtGeben",   // Rechte ändert nur der Administrator (Inhaber, 27.10.2026)
+    knopf: (n) => (n === 1 ? "Administrator um das Recht bitten" : `Administrator um ${n} Rechte bitten`), wirkung: () => "Der Administrator bekommt es als Aufgabe, mit Frist morgen. Gibt er das Recht, dürfen alle Personen mit diesem Profil den Bildschirm öffnen.", args: (dinge) => ({ dinge: ids(dinge) }) },
 
   // --- Kein Zugang
-  { ...OHNE, id: "konto-einladen", haupt: true, einzeln: true, porte: "bueroEinladen",
+  { ...OHNE, id: "konto-einladen", haupt: true, einzeln: true, wissen: KW, passt: (d) => OHNE.passt(d) && !ohneMail(d) && !weg(d), porte: "bueroEinladen",
     knopf: (n) => (n === 1 ? "Zur App einladen" : `${n} Personen zur App einladen`), wirkung: (n) => `${n === 1 ? "Die Person bekommt" : "Jede Person bekommt"} sofort eine E-Mail an die Adresse aus ihrer Akte. Die E-Mail lässt sich nicht zurückholen.`, args: (dinge) => ({ dinge: ids(dinge) }) },
-  { ...OHNE, id: "konto-einladen-mail", haupt: false, einzeln: true, nurEinzeln: true, porte: "bueroEinladen", eingabe: { id: "mail", art: "text", wort: "E-Mail" },
+  { ...OHNE, id: "konto-einladen-mail", haupt: false, einzeln: true, nurEinzeln: true, kurz: "E-Mail eingeben", wissen: KW, porte: "bueroEinladen", eingabe: { id: "mail", art: "text", wort: "E-Mail" },
     knopf: () => "An andere E-Mail einladen", wirkung: () => "Die Einladung geht an diese Adresse. Der Zugang gehört zur Akte der Person.", args: (dinge, { eingabe } = {}) => ({ dinge: ids(dinge).slice(0, 1), mail: wert(eingabe, "mail") }) },
+  { ...OHNE, id: "konto-mail-fehlt", haupt: false, einzeln: true, wissen: KW, passt: (d) => OHNE.passt(d) && ohneMail(d), porte: "bueroMailNachtragen",
+    knopf: (n) => (n === 1 ? "E-Mail eintragen lassen" : `${n} fehlende E-Mails eintragen lassen`), wirkung: (n) => `In ${n === 1 ? "der Akte" : `${n} Akten`} steht keine E-Mail. Die Verwaltung bekommt ${n === 1 ? "den Namen" : "die Namen"} als Aufgabe, mit Frist morgen. Danach geht die Einladung.`, args: (dinge) => ({ dinge: ids(dinge) }) },
   // --- Zwei Zugänge
   { ...DOPPELT, id: "konto-doppelt", haupt: true, einzeln: true, porte: "bueroDoppeltSchliessen",
     knopf: (n) => (n === 1 ? "Doppelten Zugang schließen" : `${n} doppelte Zugänge schließen`), wirkung: () => "Der benutzte Zugang bleibt, der andere wird gesperrt. Gelöscht wird nichts. Ohne Rückgängig: je Person gibt es nur einen Zugang.", args: (dinge) => ({ dinge: ids(dinge) }) },
