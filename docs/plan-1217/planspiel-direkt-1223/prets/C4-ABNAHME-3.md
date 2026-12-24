@@ -1008,3 +1008,28 @@ Geschäftsführung, deux fois « Vorherige Woche » jusqu'à la KW 50, puis reto
 - 684000 n'attend donc plus rien de ce côté. **Ordre** : l'app corrigée d'abord, puis la migration ; une ancienne app encore ouverte peut refermer les cas.
 - Non fait : autres profils avec cette version, 360, requête de comptage corrigée par A4 (pas rejouée).
 - Banc nouveau : `scripts/planspiel-direkt-wege-1223/ln-fehlt-erledigt.mjs`.
+
+## 24.12.2026 · Le mois de novembre de la Lohnbuchhalterin, du début à la fin : PAS BON (argent, D1)
+App c4/h98-naechste-1224 @ 02feb39159f, 1440, employé à 390. 15 personnes et montants inventés, neuf clés `lohn:*_1223`, `zwilling:nach_planspiel_1223` et `zwilling:lohn_kette_1223` allumées dans le banc.
+
+**Vu, bon**
+- Groupe de 30 Schichten, serveur coupé au milieu : 1 réglée, 29 restent ouvertes ; repris en 4 s ; rien de perdu, rien de doublé, paie inchangée.
+- Moins de 8 h : décision une par une, motif obligatoire ; seul le salaire de la personne baisse (2 h, −36 €).
+- Mois clos (octobre) : la Lohn ne peut pas, elle lit que c'est à la Geschäftsführung ; celle-ci règle 5 Schichten en Nachtrag, avec motifs, puis « Alle gesehen ».
+- 15 Freigaben d'un coup. Une heure changée après la Freigabe : « neu freigeben » pour cette seule personne.
+- Clôture, réouverture avec motif, nouvelle clôture. DATEV, CSV, Excel et PDF égaux à la clôture : 15 personnes, Brutto 35.794,88, versement 36.082,88.
+- Abrechnung déposée : l'employé la voit dans son profil, l'ouvre, et la cloche le dit. Celle d'un collègue : ni dans son profil, ni par une demande directe du fichier ou de la liste.
+
+**Défauts**
+- **D1, argent, décision du Chef.** Clore (3.064,50), rouvrir et reclore (3.028,50, ce que DATEV exporte), puis Nachtrag de −36 : décembre retient **−72,00 €** au lieu de −36,00 €. `lohnAusgleich.js` et `abschluss/logic.js:306` tiennent toujours la première clôture pour l'argent payé (règle « B », écrite pour octobre). Preuve : le même monde avec la deuxième clôture comme référence donne −36,00 €. Question : à la réouverture, demander « Wurde dieser Monat schon ausgezahlt? » et, si non, retenir la dernière clôture ?
+- **D1b.** Nachtrag dans un mois clos et jamais rouvert : rien en décembre. Le Lohn-Schirm avertit et propose de reclore ; sans ce geste, l'écart n'est pas compensé.
+- **D2 (A5, Z4).** Clore moins de 30 s environ après un changement dans le même onglet fige l'ancien montant, avec « ✓ Unverändert seit dem Abschluss ». L'avertissement vient plus tard. `lohnMonatQuelle.js:163`.
+- **D3 (Z4).** Après la panne, « nicht gelesen » jusqu'à 5 min après le retour, pas de bouton pour relire ; « x abgerechnet, y nicht » n'est pas montré pendant la panne. `lohnSicht.js`, `LohnStunden.jsx`.
+- **D4 (Z4).** « Einzelne in der Zeiterfassung entscheiden » ouvre le Board de la KW 52, pas la Zeiterfassung de la KW 46.
+- **D5 (Z4).** Après la première clôture la feuille passe à décembre, alors que DATEV et 15 Abrechnungen manquent.
+- Petits : « Nachweise und Stunden: Fertig » alors que des Schichten restent à régler ; « Nach der Freigabe … gesperrt » est faux ; « Freigabe zurücknehmen » coupé à 1440 ; « Werksreset ausgeführt: Monat geschlossen → offen » dans la carte de clôture ; l'écran de dépôt propose décembre juste après la clôture de novembre, et se fait une personne à la fois.
+
+**Noté, rien changé** : 684000 est inutile (compte de COORD2 en production) ; `lohn:teamleiter_lesen` est allumée depuis longtemps, aucun droit touché.
+**Non fait** : Vorschuss et Krank en novembre, panne pendant la Freigabe et la clôture (fait par A5), 360 pour la Lohn, effet en argent des Nachträge d'octobre (mon octobre n'avait pas de photo de clôture), les 13 autres dépôts.
+**Limites du banc** : cloche dans l'ancien rangement (en production : tables) ; table du personnel complétée à la main pour deux personnes.
+- Banc : `scripts/planspiel-direkt-wege-1223/offener-stand.mjs` et `lohn-november/01.txt` et suivants.
