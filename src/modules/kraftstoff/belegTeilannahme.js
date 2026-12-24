@@ -29,7 +29,7 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js"; import { zahlAusDe } from "../../lib/format.js";   // P1 23.12 : « 1.250 » se lisait 1,25 et passait sous le montant du Beleg
 import { rund2, belegBasis, belegDifferenz } from "./logic.js";
-import { verbuchtVon, ablehnbar, ablehnungFehler } from "./belegAblehnen.js";
+import { verbuchtVon, ablehnbar, ablehnungFehler, kommentarSatz } from "./belegAblehnen.js";
 
 export const BELEG_TEILANNAHME_SCHALTER = "kraftstoff:beleg_teilannahme_1128";
 export function belegTeilannahmeAn() { try { return schalterAn(BELEG_TEILANNAHME_SCHALTER) === true; } catch { return false; } }
@@ -133,8 +133,8 @@ export function teilOffen(b) {
 }
 
 /** Les fautes du dialogue (vide = on peut confirmer). Pure. */
-export function teilannahmeFehler({ beleg = null, angenommen = [], betrag = null, grund = "", kommentar = "" } = {}) {
-  const fehler = ablehnungFehler({ grund, kommentar });
+export function teilannahmeFehler({ beleg = null, angenommen = [], betrag = null, grund = "" } = {}) {
+  const fehler = ablehnungFehler({ grund });
   const alle = dateienVon(beleg);
   const ang = [...new Set((angenommen || []).filter(Boolean))];
   if (!ang.length || ang.length >= alle.length || ang.some((d) => !alle.includes(d)))
@@ -165,7 +165,7 @@ export function teilannahmeAnwenden(S, { belegId, angenommen, betrag, grund, kom
   const verbucht = rund2(verbuchtVon(b));
   const neu = gesperrt ? verbucht : Math.min(rund2(final - belegBasis(b)), 0);
   const delta = rund2(neu - verbucht);
-  const eintrag = { protokollId: prot.id, grund, kommentar: String(kommentar).trim(), am: prot.am || jetzt, von: bearbeiter || null,
+  const eintrag = { protokollId: prot.id, grund, kommentar: kommentarSatz(kommentar), am: prot.am || jetzt, von: bearbeiter || null,
     rolle: prot.rolle || null, eingereichtAm: b.createdAt || null, teilannahme: true, angenommen: ang, dateiId: weg[0] || null, dateien: weg,
     belegBetrag: b.belegBetrag == null ? null : b.belegBetrag, betragAngenommen: final, verbuchtDifferenz: verbucht, kontoKorrektur: delta };
   const beleg = { ...b, dateiId: ang[0] || null, dateien: ang, dateienSha256: Array.isArray(dateienSha256) ? dateienSha256 : [],
@@ -188,7 +188,7 @@ export function teilMeldungText(grund) { return `Dein Tankbeleg wurde teilweise 
 export async function teilannahmeProtokollieren({ belegId, angenommen, betrag, grund, kommentar }) {
   const { supabase } = await import("../../supabase.js");
   const { data, error } = await supabase.rpc("kraftstoff_beleg_teilannahme_protokollieren",
-    { p_beleg_id: belegId, p_angenommen: angenommen, p_betrag: (zahlAusDe(betrag) ?? NaN), p_grund: grund, p_kommentar: String(kommentar || "").trim() });
+    { p_beleg_id: belegId, p_angenommen: angenommen, p_betrag: (zahlAusDe(betrag) ?? NaN), p_grund: grund, p_kommentar: kommentarSatz(kommentar) });
   if (error) throw new Error(error.message || "Teilannahme abgelehnt");
   return data;
 }

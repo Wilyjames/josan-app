@@ -34,7 +34,7 @@ export function eigeneZelle(schicht, antrag) {
   const l = (schicht && schicht.personen) || [];
   const pi = a.schichtRef && Number.isInteger(+a.schichtRef.pi) ? +a.schichtRef.pi : null;
   return (pi != null && l.find((p) => p.pi === pi && p.name)) || l.find((p) => a.mitarbeiterId && p.maId && p.maId === clean(a.mitarbeiterId))
-    || l.find((p) => p.name && a.name && gleicherName(p.name, a.name)) || null;
+    || l.find((p) => p.name && a.name && !(p.maId && a.mitarbeiterId) && gleicherName(p.name, a.name)) || null;
 }
 
 /** La couverture avant/après l'accord. → { mitSoll, soll, vorher:[manques], nachher:[manques], besetztVorher, besetztNachher, sinkt } */

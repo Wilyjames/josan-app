@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94452
+  "lignes": 94553
  },
  "gestes": [
   {
@@ -4382,7 +4382,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:363",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4400,7 +4400,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:364",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -7671,7 +7671,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:363",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
    "peutAussi": [
     "master"
    ],
@@ -7691,7 +7691,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:364",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:394",
    "peutAussi": [
     "master"
    ],
@@ -15136,10 +15136,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:363"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
    },
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:363-333",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:394-319",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -15162,7 +15162,7 @@
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:363",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394",
      "stufen": {
       "1": "Schreibt die Vorwoche still beim Öffnen; keine Meldung",
       "2": "Regler ohne Wirkung: kein Vorschlag, es wird sofort geschrieben",
@@ -15180,7 +15180,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:363"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
      },
      "schutz": null
     },
@@ -15195,7 +15195,7 @@
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:364",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394",
      "stufen": {
       "1": "Schreibt still beim Öffnen",
       "2": "Regler ohne Wirkung: kein Vorschlag",
@@ -15213,7 +15213,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:364"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
      },
      "schutz": null
     },
@@ -20624,7 +20624,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-     "liest": "src/modules/zwillingRegler/leitstand/laden.js:363",
+     "liest": "src/modules/zwillingRegler/leitstand/laden.js:394",
      "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     }
    ],
@@ -23334,9 +23334,9 @@
    "ablauf": "D5.leitstand.wocheSichernUndLernen",
    "art": "frist_cron",
    "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:363",
+   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394",
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:363-333",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:394-319",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -25516,7 +25516,7 @@
    "id": "S11.erneuerung_nur_vorschlag",
    "art": "garde_2",
    "deckel": 2,
-   "beleg": "src/lib/ketten/erneuerung.js:175",
+   "beleg": "src/lib/ketten/erneuerung.js:173",
    "text_de": "Frist-Vorschlaege oeffnen nie selbst ein Dossier (gestartet:false).",
    "als_regler_de": "Regler je Fristkette: ab Stufe 3 Dossier vorbereiten (ohne Effekt), Standard 2.",
    "lot": 1
@@ -25732,7 +25732,7 @@
    "id": "S5.ketten.eigenesJa",
    "art": "eigenes_ja",
    "deckel": 3,
-   "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:286",
+   "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:285",
    "text_de": "Jeder Kettenschritt behaelt sein eigenes Ja, solange die GF ueber Sammel-Freigabe nicht entschieden hat (wortlaut.js:183, Start nur mit sichtbaren Schritten Zeile 304).",
    "als_regler_de": "Sammel-Freigabe als Regler (Standard: eigenes Ja je Schritt = Stufe 3 max).",
    "lot": 3
@@ -25858,7 +25858,7 @@
    "id": "lohn_freigabe_impakt",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/etape5/impakt.js:229",
+   "beleg": "src/modules/zwillingRegler/etape5/impakt.js:217",
    "text_de": "Impakt-Vorschau 'Einsatz freigeben' gebaut, aber wegen Lohn-Invarianzwache nicht eingehängt",
    "als_regler_de": "Regler 'Impakt auf Abwesenheit' Standard 0; Einhängen nur mit D-LOHN",
    "lot": 5
@@ -26101,7 +26101,7 @@
    "id": "S.vorschuss.keinBetrag",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:240",
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:232",
    "text_de": "Vorschuss: nur das entscheidende Profil, nie Betrag oder Rechnung.",
    "als_regler_de": "Fest Stufe 1 (Information).",
    "lot": 8
@@ -26649,13 +26649,13 @@
    "lot": 4
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:218",
+   "beleg": "src/modules/zwillingMa/quellen.js:221",
    "text_de": "Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273).",
    "marke": "Lohn — D-LOHN",
    "lot": 4
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:145",
+   "beleg": "src/modules/zwillingMa/quellen.js:148",
    "text_de": "abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss).",
    "marke": "Lohn — D-LOHN",
    "lot": 4

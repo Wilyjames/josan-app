@@ -2270,7 +2270,7 @@
    "id": "S11.erneuerung_nur_vorschlag",
    "art": "garde_2",
    "deckel": 2,
-   "beleg": "src/lib/ketten/erneuerung.js:175",
+   "beleg": "src/lib/ketten/erneuerung.js:173",
    "text_de": "Frist-Vorschlaege oeffnen nie selbst ein Dossier (gestartet:false).",
    "als_regler_de": "Regler je Fristkette: ab Stufe 3 Dossier vorbereiten (ohne Effekt), Standard 2."
   },

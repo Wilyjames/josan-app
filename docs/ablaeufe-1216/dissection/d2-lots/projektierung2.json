@@ -2,57 +2,62 @@
  "lot": "projektierung2",
  "fichiers": {
   "src/modules/projektierung/components/ProjektierungBereich.jsx": {
-   "lignes": 909,
+   "lignes": 911,
    "tranches": [
     [
      1,
      300,
-     "En-tête et imports de l'écran Projektierung ; constantes REIHEN/REGEL_*/SPEICHER_SATZ ; BedarfKurz (lecture) ; montage : auflisten l.250/262, regelwerkLesen, laden l.270 sur saut ou dossier mémorisé ; setDossier l.285-297 enchaîne projektierungRepository.speichern l.290 (KV projektierung:dossier:<id> + index) avec rolle=drole, refus affiché (konflikt, keine_berechtigung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "En-tête et imports de l'écran Projektierung ; constantes REIHEN/REGEL_*/SPEICHER_SATZ ; BedarfKurz (lecture) ; montage : auflisten l.250/262, regelwerkLesen, laden l.270 sur saut ou dossier mémorisé ; setDossier l.285-297 enchaîne projektierungRepository.speichern l.290 (KV projektierung:dossier:<id> + index) avec rolle=drole, refus affiché (konflikt, keine_berechtigung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     353,
+     302,
+     "En-tête et imports de l'écran Projektierung ; constantes REIHEN/REGEL_*/SPEICHER_SATZ ; BedarfKurz (lecture) ; montage : auflisten l.250/262, regelwerkLesen, laden l.270 sur saut ou dossier mémorisé ; setDossier l.285-297 enchaîne projektierungRepository.speichern l.290 (KV projektierung:dossier:<id> + index) avec rolle=drole, refus affiché (konflikt, keine_berechtigung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     303,
+     355,
      "En-tête et imports de l'écran Projektierung ; constantes REIHEN/REGEL_*/SPEICHER_SATZ ; BedarfKurz (lecture) ; montage : auflisten l.250/262, regelwerkLesen, laden l.270 sur saut ou dossier mémorisé ; setDossier l.285-297 enchaîne projektierungRepository.speichern l.290 (KV projektierung:dossier:<id> + index) avec rolle=drole, refus affiché (konflikt, keine_berechtigung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     354,
-     653,
-     "oeffnen (laden l.302 + lageplanHolen), lageplanSeiteBehalten/Entfernen (lageplanBehalten = upload fichier puis lageplanDateiSetzen → setDossier), setzen/angabenFertig/unterschrift/blattWert = mutations pures du dossier puis setDossier (donc speichern) ; dateiLesen lit le PDF dans le navigateur, laden l.405 de l'ancien dossier même numéro puis neueLesungUebernehmen/dossierAnlegen ; wochenplanSchreiben l.443 updateWeek par semaine ; pdfAblegen → blattAblegen (registre Dokumente) ; lagerMelden l.519 updateWeek pousse des lignes b.mat dans les blocs ; table des Projektierungsblätter ; carte zusatz des sous-écrans. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     654,
+     356,
      655,
-     "oeffnen (laden l.302 + lageplanHolen), lageplanSeiteBehalten/Entfernen (lageplanBehalten = upload fichier puis lageplanDateiSetzen → setDossier), setzen/angabenFertig/unterschrift/blattWert = mutations pures du dossier puis setDossier (donc speichern) ; dateiLesen lit le PDF dans le navigateur, laden l.405 de l'ancien dossier même numéro puis neueLesungUebernehmen/dossierAnlegen ; wochenplanSchreiben l.443 updateWeek par semaine ; pdfAblegen → blattAblegen (registre Dokumente) ; lagerMelden l.519 updateWeek pousse des lignes b.mat dans les blocs ; table des Projektierungsblätter ; carte zusatz des sous-écrans. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "oeffnen (laden l.302 + lageplanHolen), lageplanSeiteBehalten/Entfernen (lageplanBehalten = upload fichier puis lageplanDateiSetzen → setDossier), setzen/angabenFertig/unterschrift/blattWert = mutations pures du dossier puis setDossier (donc speichern) ; dateiLesen lit le PDF dans le navigateur, laden l.405 de l'ancien dossier même numéro puis neueLesungUebernehmen/dossierAnlegen ; wochenplanSchreiben l.443 updateWeek par semaine ; pdfAblegen → blattAblegen (registre Dokumente) ; lagerMelden l.519 updateWeek pousse des lignes b.mat dans les blocs ; table des Projektierungsblätter ; carte zusatz des sous-écrans. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      656,
-     672,
+     657,
      "oeffnen (laden l.302 + lageplanHolen), lageplanSeiteBehalten/Entfernen (lageplanBehalten = upload fichier puis lageplanDateiSetzen → setDossier), setzen/angabenFertig/unterschrift/blattWert = mutations pures du dossier puis setDossier (donc speichern) ; dateiLesen lit le PDF dans le navigateur, laden l.405 de l'ancien dossier même numéro puis neueLesungUebernehmen/dossierAnlegen ; wochenplanSchreiben l.443 updateWeek par semaine ; pdfAblegen → blattAblegen (registre Dokumente) ; lagerMelden l.519 updateWeek pousse des lignes b.mat dans les blocs ; table des Projektierungsblätter ; carte zusatz des sous-écrans. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     673,
-     909,
-     "Navigation (BEREICHE, bande d'en-tête, Schritte), ErgebnisSeite, accueil sans dossier (dépôt PDF, saisie manuelle), DossierListe : onDuplizieren laden l.713 → Vorlage, onLoeschen loeschen l.716 avec grund+stand, onNeuAufbauen indexNeuAufbauen l.720 ; RegelwerkEditor onSpeichern regelwerkSpeichern l.729 / regelwerkZuruecksetzen l.734 ; MaterialHausregeln l.743 et KiHilfeEinstellung l.750 réécrivent state:projektierung_regelwerk ; garde écran seulement Boolean(akteur), le droit réel est torWache('plan') du repository ; Rechenregeln du dossier (setzen), SystemAbschnitt, Feste Absperrung, Weitere, Lageplan (zeichnungenSetzen → setDossier). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     658,
+     674,
+     "oeffnen (laden l.302 + lageplanHolen), lageplanSeiteBehalten/Entfernen (lageplanBehalten = upload fichier puis lageplanDateiSetzen → setDossier), setzen/angabenFertig/unterschrift/blattWert = mutations pures du dossier puis setDossier (donc speichern) ; dateiLesen lit le PDF dans le navigateur, laden l.405 de l'ancien dossier même numéro puis neueLesungUebernehmen/dossierAnlegen ; wochenplanSchreiben l.443 updateWeek par semaine ; pdfAblegen → blattAblegen (registre Dokumente) ; lagerMelden l.519 updateWeek pousse des lignes b.mat dans les blocs ; table des Projektierungsblätter ; carte zusatz des sous-écrans. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     675,
+     911,
+     "Navigation (BEREICHE, bande d'en-tête, Schritte), ErgebnisSeite, accueil sans dossier (dépôt PDF, saisie manuelle), DossierListe : onDuplizieren laden l.713 → Vorlage, onLoeschen loeschen l.716 avec grund+stand, onNeuAufbauen indexNeuAufbauen l.720 ; RegelwerkEditor onSpeichern regelwerkSpeichern l.729 / regelwerkZuruecksetzen l.734 ; MaterialHausregeln l.743 et KiHilfeEinstellung l.750 réécrivent state:projektierung_regelwerk ; garde écran seulement Boolean(akteur), le droit réel est torWache('plan') du repository ; Rechenregeln du dossier (setzen), SystemAbschnitt, Feste Absperrung, Weitere, Lageplan (zeichnungenSetzen → setDossier). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/projektierung/components/SchichtProjektierung.jsx": {
-   "lignes": 264,
+   "lignes": 265,
    "tranches": [
     [
      1,
-     264,
-     "Puce Projektierung dans le détail d'une Schicht (lecture de l'index via verbindungLaden, contrôle planKontrolle avec laden+regelwerkLesen l.62, lecture seule) et ProjektierungAnschluss invisible dans la coque : saut vers le module, abgleichStandSetzen (état mémoire), puis sentinelle de cloche l.243-246 : notificationsRepository.sendeAlle(meldungen) l.244 et raeumeAuf(praefix projektierung) l.245 via waechterTor ; destinataires = profils projektierungDarf (darfSchreiben plan) ; monté seulement si projektierungModulAn et projektierungDarf(drole) l.170/262."
+     265,
+     "Puce Projektierung dans le détail d'une Schicht (lecture de l'index via verbindungLaden, contrôle planKontrolle avec laden+regelwerkLesen l.62, lecture seule) et ProjektierungAnschluss invisible dans la coque : saut vers le module, abgleichStandSetzen (état mémoire), puis sentinelle de cloche l.243-246 : notificationsRepository.sendeAlle(meldungen) l.244 et raeumeAuf(praefix projektierung) l.245 via waechterTor ; destinataires = profils projektierungDarf (darfSchreiben plan) ; monté seulement si projektierungModulAn et projektierungDarf(drole) l.170/262. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/projektierung/components/SchichtenSerie.jsx": {
-   "lignes": 124,
+   "lignes": 126,
    "tranches": [
     [
      1,
-     124,
-     "Écran « Mehrere Schichten auf einmal anlegen » (Baustein 2, monté par PlanungAusSipla sous clé schichten_serie) : choix des jours du SiPla par KW, anlegen l.60-77 calcule serieAusPlan puis updateWeek(w.weekTag, mutator) l.66 par semaine (un Kasten sans personnel) et logEreignis plan/kasten_angelegt l.70 quelle=projektierung ; garde darf/beispiel l.57 (darf reçu de l'appelant). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     126,
+     "Écran « Mehrere Schichten auf einmal anlegen » (Baustein 2, monté par PlanungAusSipla sous clé schichten_serie) : choix des jours du SiPla par KW, anlegen l.60-77 calcule serieAusPlan puis updateWeek(w.weekTag, mutator) l.66 par semaine (un Kasten sans personnel) et logEreignis plan/kasten_angelegt l.70 quelle=projektierung ; garde darf/beispiel l.57 (darf reçu de l'appelant). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -177,12 +182,12 @@
    ]
   },
   "src/modules/projektierung/components/WochenplanTafel.jsx": {
-   "lignes": 87,
+   "lignes": 82,
    "tranches": [
     [
      1,
-     87,
-     "Tableau de bord sans dossier : tafel() sur weeks+index (KPIs ohne SiPla, ohne Dossier, Entwurf, Zur Prüfung, Geprüft, Plan läuft ab, neu gelesen), liste par Dringlichkeit avec boutons Dossier öffnen / Sicherungsplan lesen / Zur Schicht ; aucune écriture ; ces tâches (überfällig, läuft ab) ne sont signalées qu'à l'écran — l'événement est calculé mais n'émet rien ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     82,
+     "Tableau de bord sans dossier : tafel() sur weeks+index (KPIs ohne SiPla, ohne Dossier, Entwurf, Zur Prüfung, Geprüft, Plan läuft ab, neu gelesen), liste par Dringlichkeit avec boutons Dossier öffnen / Sicherungsplan lesen / Zur Schicht ; aucune écriture ; ces tâches (überfällig, läuft ab) ne sont signalées qu'à l'écran — l'événement est calculé mais n'émet rien ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -547,12 +552,12 @@
    ]
   },
   "src/modules/projektierung/hinweisTextKontrolle.js": {
-   "lignes": 197,
+   "lignes": 198,
    "tranches": [
     [
      1,
-     197,
-     "Phrases du contrôle Schicht ↔ SiPla (planKontrolle.js) : validité, Arbeitszeit 1.4, plan_abgelaufen / plan_laeuft_ab, dossier_nicht_geprueft_schicht_steht_an, schicht_lief_ohne_gepruefte_projektierung, rôles et qualifications (Nachweis abgelaufen), matériel, Betra/km/Gleis, geste « Schicht anlegen » (anlegen_kein_recht, anlegen_ok) ; kontrolleSatz, urteilWort. Ces codes sont les événements que la sentinelle de cloche reprend ; texte seul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     198,
+     "Phrases du contrôle Schicht ↔ SiPla (planKontrolle.js) : validité, Arbeitszeit 1.4, plan_abgelaufen / plan_laeuft_ab, dossier_nicht_geprueft_schicht_steht_an, schicht_lief_ohne_gepruefte_projektierung, rôles et qualifications (Nachweis abgelaufen), matériel, Betra/km/Gleis, geste « Schicht anlegen » (anlegen_kein_recht, anlegen_ok) ; kontrolleSatz, urteilWort. Ces codes sont les événements que la sentinelle de cloche reprend ; texte seul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -637,12 +642,12 @@
    ]
   },
   "src/modules/projektierung/hinweisTextWochenplan.js": {
-   "lignes": 114,
+   "lignes": 115,
    "tranches": [
     [
      1,
-     114,
-     "Phrases de la liaison Wochenplan (validité, état du dossier, Betra/km/voie, Besetzung fehlt, qualification abgelaufen, tableau de bord, réponses d'écriture inzwischen_belegt) ; ROLLE_WORT, FELD_WORT, KLASSE_WORT, MARKE_WORT, DRINGLICHKEIT_WORT, AUFGABE_WORT, wochenplanWerte ; texte seul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     115,
+     "Phrases de la liaison Wochenplan (validité, état du dossier, Betra/km/voie, Besetzung fehlt, qualification abgelaufen, tableau de bord, réponses d'écriture inzwischen_belegt) ; ROLLE_WORT, FELD_WORT, KLASSE_WORT, MARKE_WORT, DRINGLICHKEIT_WORT, AUFGABE_WORT, wochenplanWerte ; texte seul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1895,11 +1900,11 @@
   },
   {
    "was": "Un exemple (istBeispiel) ne va jamais au registre ni au Wochenplan",
-   "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:506"
+   "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:504"
   },
   {
    "was": "Cloches dédoublonnées par signature (tor.lauf sollSignatur)",
-   "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:244"
+   "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:243"
   }
  ],
  "stufen_befunde": [

@@ -16,10 +16,10 @@ export default function MindestGrundFeld({ value = "", onCommit }) {
         <div className="fns" style={{ marginTop: 4 }}>{tt(MINDEST_GRUND_HINWEIS)}</div>
       </div>
       <label className="ze-abr-feld ze-abr-feld-breit" style={{ marginTop: 6 }}>
-        <span className="ze-abr-l">{tt("Grund (unter 8 h)")}</span>
+        <span className="ze-abr-l">{tt("Grund (unter 8 Std.)")}</span>
         <GeduldigesFeld value={value} ankerName="ze-abr-eingabe-mindest-grund" mehrzeilig sichern pauseMs={300}
-          className="inp ze-inp" aria-label={tt("Grund (unter 8 h)")}
-          placeholder={tt("Warum weniger als 8 h? (Pflicht)")}
+          className="inp ze-inp" aria-label={tt("Grund (unter 8 Std.)")}
+          placeholder={tt("Warum weniger als 8 Std.? (Pflicht)")}
           onCommit={onCommit} />
       </label>
     </div>

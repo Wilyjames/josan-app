@@ -92,12 +92,12 @@
    ]
   },
   "src/modules/verwaltung/antragZuordnung.js": {
-   "lignes": 22,
+   "lignes": 29,
    "tranches": [
     [
      1,
-     22,
-     "antragGehoertZu : rattache un Antrag à un MA par identifiant (maId/mitarbeiterId), le nom (gleicherName) seulement en repli pour les anciens Anträge. Pur, aucune écriture."
+     29,
+     "antragGehoertZu : rattache un Antrag à un MA par identifiant (maId/mitarbeiterId), le nom (gleicherName) seulement en repli pour les anciens Anträge. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -327,22 +327,22 @@
    ]
   },
   "src/modules/verwaltung/components/PlansperreJeFunktion.jsx": {
-   "lignes": 159,
+   "lignes": 157,
    "tranches": [
     [
      1,
-     66,
-     "Écran « Plansperre — je Funktion » (VerwaltungBereich.jsx:510) : clé plansperre.je_funktion (AUS = lecture seule), garde useSchreibWache('verwaltung','dokumentTypSpeichern') l.45 ; compteurs sperrt/hinweis par fonction ; lage (gesperrt/hinweis) recalculée à la réponse du serveur médical. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     64,
+     "Écran « Plansperre — je Funktion » (VerwaltungBereich.jsx:510) : clé plansperre.je_funktion (AUS = lecture seule), garde useSchreibWache('verwaltung','dokumentTypSpeichern') l.45 ; compteurs sperrt/hinweis par fonction ; lage (gesperrt/hinweis) recalculée à la réponse du serveur médical. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     67,
-     94,
+     65,
+     92,
      "setzen() : typMitStufe, question « Sperre verschärfen? » si des personnes deviennent bloquées, puis vw.dokumentTypSpeichern({...neu, plansperreZelle}) l.84 (registre state:verwaltung.dokumentTypen) ; « ✓ » seulement si l'écriture est partie (retenue/hors ligne dites)."
     ],
     [
-     95,
-     159,
-     "Rendu : avertissements clé AUS / garde, règle de la maison (auch_fehlend), onglets des fonctions, « kein Dokument sperrt diese Funktion », table Dokumenttyp → stufe (JosanWahl si écriture permise). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     93,
+     157,
+     "Rendu : avertissements clé AUS / garde, règle de la maison (auch_fehlend), onglets des fonctions, « kein Dokument sperrt diese Funktion », table Dokumenttyp → stufe (JosanWahl si écriture permise). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -352,7 +352,7 @@
     [
      1,
      39,
-     "Remise PSA à un MA sous psa:ausgabe_signatur_1130 ; droit d'écriture psaAusgabeSchreibrecht (psa.write) ; buchenRuf = verwaltungRepository.psaArtikelAusgabeBuchen l.30 (sortie de stock) sous psa:ausgabe_storno_bestand_1201 ; lecture des remises psa_ausgaben au montage. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Remise PSA à un MA sous psa:ausgabe_signatur_1130 ; droit d'écriture psaAusgabeSchreibrecht (psa.write) ; buchenRuf = verwaltungRepository.psaArtikelAusgabeBuchen l.30 (sortie de stock) sous psa:ausgabe_storno_bestand_1201 ; lecture des remises psa_ausgaben au montage. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      40,
@@ -362,7 +362,7 @@
     [
      82,
      137,
-     "Rendu : liste des 50 dernières remises (Unterschrift fehlt / unterschrieben / storniert + motif), formulaire MA/Artikel/Menge/Datum, boutons ＋ Ausgabe l.89 et Speichern l.118 (seulement avec psa.write). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     "Rendu : liste des 50 dernières remises (Unterschrift fehlt / unterschrieben / storniert + motif), formulaire MA/Artikel/Menge/Datum, boutons ＋ Ausgabe l.89 et Speichern l.118 (seulement avec psa.write). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      138,
@@ -397,12 +397,12 @@
    ]
   },
   "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx": {
-   "lignes": 49,
+   "lignes": 50,
    "tranches": [
     [
      1,
-     49,
-     "Sentinelle montée dans la coquille Dispo (App.jsx:5568) sous LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER : à partir du 01.04, si la marque uebertragVerfallGebucht[jahr] manque et n'a pas été vue/retirée, appelle vw.uebertragVerfallBuchen l.43 une fois par année et par session (porte still sans droit) ; aucun écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     50,
+     "Sentinelle montée dans la coquille Dispo (App.jsx:5568) sous LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER : à partir du 01.04, si la marque uebertragVerfallGebucht[jahr] manque et n'a pas été vue/retirée, appelle vw.uebertragVerfallBuchen l.43 une fois par année et par session (porte still sans droit) ; aucun écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -542,7 +542,7 @@
     [
      1,
      159,
-     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      160,
@@ -557,7 +557,7 @@
     [
      544,
      645,
-     "MaDokUebersicht : matrice MA × type (exemplaire encore valable le plus tardif, statut recalculé chaque jour), ligne « angefragt gesperrt » ; seul geste : setMaId. Lecture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "MaDokUebersicht : matrice MA × type (exemplaire encore valable le plus tardif, statut recalculé chaque jour), ligne « angefragt gesperrt » ; seul geste : setMaId. Lecture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      646,
@@ -617,7 +617,7 @@
     [
      1736,
      1792,
-     "UrlaubTab : gardes urlaubVorlageSetzen et urlaubkonto/urlaubSpeichern l.1742 ; lit state:antraege, state:buero, app:stammdaten (faits) ; belegtParMa ; vorlageWaehlen : saveFile l.1787 puis vw.urlaubVorlageSetzen l.1788. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "UrlaubTab : gardes urlaubVorlageSetzen et urlaubkonto/urlaubSpeichern l.1742 ; lit state:antraege, state:buero, app:stammdaten (faits) ; belegtParMa ; vorlageWaehlen : saveFile l.1787 puis vw.urlaubVorlageSetzen l.1788. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1793,
@@ -632,12 +632,12 @@
     [
      1907,
      2035,
-     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2036,
      2133,
-     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2134,
@@ -692,32 +692,32 @@
     [
      2997,
      3113,
-     "VerwaltungBereich (hôte) : rolle depuis l'acteur, darfRueckweg = sonder.verwaltung_rueckweg l.3045 ; personne ouverte (adresse) ; effet d'échéance l.3066-3070 → ablaufPasseSpielen(dokumentAblaufMelden) l.3068 ; squelette ; routage des onglets (médical seulement si liestGesundheit l.3104), PersonalSuche, PersonalZwilling. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "VerwaltungBereich (hôte) : rolle depuis l'acteur, darfRueckweg = sonder.verwaltung_rueckweg l.3045 ; personne ouverte (adresse) ; effet d'échéance l.3066-3070 → ablaufPasseSpielen(dokumentAblaufMelden) l.3068 ; squelette ; routage des onglets (médical seulement si liestGesundheit l.3104), PersonalSuche, PersonalZwilling. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/verwaltung/hooks.js": {
-   "lignes": 165,
+   "lignes": 172,
    "tranches": [
     [
      1,
-     34,
-     "useVerwaltung : requête ['verwaltung','uebersicht'] (avec échéance sous personal:lese_reprise_1122), lesefehlerMelden(q.isError) ; seconde requête urlaubFreigaben avec état de lecture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     39,
+     "useVerwaltung : requête ['verwaltung','uebersicht'] (avec échéance sous personal:lese_reprise_1122), lesefehlerMelden(q.isError) ; seconde requête urlaubFreigaben avec état de lecture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     35,
-     75,
-     "Objet vw : laedt/lesefehler/fehler, toutes les listes et corbeilles, urlaubFreigaben et stand, marques uebertragVerfallGebucht, urlaubVorlage ; aktion() rafraîchit le cache après chaque appel, même refusé."
+     40,
+     80,
+     "Objet vw : laedt/lesefehler/fehler, toutes les listes et corbeilles, urlaubFreigaben et stand, marques uebertragVerfallGebucht, urlaubVorlage ; aktion() rafraîchit le cache après chaque appel, même refusé. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     76,
-     121,
+     81,
+     126,
      "Passe-plats d'écriture vers verwaltungRepository : dokumentTyp* (l.76-79, 93), dokument* (94-111), urlaubVorlage* (112-115), uebertragVerfall* (116-117), standardTypen/Dubletten (118-119), medizinischOeffnen (120), personalakteTrennen (121)."
     ],
     [
-     122,
-     165,
-     "dokumentAblaufMelden (126), schulung* (127-129), urlaubSpeichern (132), urlaubJahrUebernehmen (140), kosten* (141-143), funktionenSetzen (144), psa* (145-152) ; état de relecture reposé hors memo (l.161-164). Aucune écriture propre."
+     127,
+     172,
+     "dokumentAblaufMelden (126), schulung* (127-129), urlaubSpeichern (132), urlaubJahrUebernehmen (140), kosten* (141-143), funktionenSetzen (144), psa* (145-152) ; état de relecture reposé hors memo (l.161-164). Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -727,7 +727,7 @@
     [
      1,
      35,
-     "Module pur (miroir des règles serveur P5) ; imports dont einTagEineKategorie/arbeitsTageVon de ../lohn/nachweis.js (paie, non lu) ; tageBis avec cache des minuits (20 000 entrées). Aucune I/O. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Module pur (miroir des règles serveur P5) ; imports dont einTagEineKategorie/arbeitsTageVon de ../lohn/nachweis.js (paie, non lu) ; tageBis avec cache des minuits (20 000 entrées). Aucune I/O. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      36,
@@ -792,7 +792,7 @@
     [
      1114,
      1229,
-     "n°235 : belegteTageAusFakten (Büro validé, Krank/Urlaub en vigueur rattachés par id, Schulungen UP dont Gruppenschulung, Feiertage, jour avec Schicht payée → « Arbeit » via la lecture paie arbeitsTageVon) ; gebuchteUrlaubstage ; verdraengteUrlaubstage (année du compte, demi-journées, mois clos) ; urlaubGenommenEffektiv. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "n°235 : belegteTageAusFakten (Büro validé, Krank/Urlaub en vigueur rattachés par id, Schulungen UP dont Gruppenschulung, Feiertage, jour avec Schicht payée → « Arbeit » via la lecture paie arbeitsTageVon) ; gebuchteUrlaubstage ; verdraengteUrlaubstage (année du compte, demi-journées, mois clos) ; urlaubGenommenEffektiv. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1230,

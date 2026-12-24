@@ -28,7 +28,7 @@ import {
   BESTAETIGT_DURCH, ENTFALL_GRUND, NACHPRUEFUNG,
 } from "../postfachRadar.js";
 import {
-  postfachAufgaben, postfachWelt, zuordnungVorschlaege, pruefHinweise, anfrageEntwurf,
+  postfachAufgaben, postfachWelt, zuordnungVorschlaege, pruefHinweise, hinweisDetails, anfrageEntwurf,
   postfachRechte, archivVorschlag, uebergangsTabelle, LN_POSTFACH_REGELN, POSTFACH_BEREICH,
   PRIO_GRUND, KEINE_FRIST, UEBERGANG,
 } from "../postfachFile.js";
@@ -400,6 +400,17 @@ describe("§9 · rapprocher, vérifier, préparer", () => {
     const p = pruefHinweise(d, { kaesten: [KASTEN_A] });
     expect(p.hinweise.map((h) => h.code)).toContain("papier_zu_sichten");
     expect(p.planGelesen).toBe(true);
+  });
+
+  it("P1 24.12 : un LN de plusieurs semaines cherche ses jours dans tous les Kästen du même chantier ; les jours se lisent en plages", () => {
+    const lang = lies([dok({ zeitraum: { von: "2026-09-27", bis: "2026-10-03" } })]).dossiers[0];
+    const zweite = { ...KASTEN_A, key: "04.10-10.10.26|0", tage: { 5: "2026-10-02", 6: "2026-10-03" } };
+    expect(pruefHinweise(lang, { kaesten: [KASTEN_A, zweite] }).hinweise.map((h) => h.code)).not.toContain("zeitraum_abweichend");
+    expect(pruefHinweise(lang, { kaesten: [KASTEN_A, { ...zweite, anr: "A-999" }] }).hinweise.map((h) => h.code)).toContain("zeitraum_abweichend");
+    const d = (...details) => hinweisDetails({ code: "zeitraum_abweichend", details });
+    expect(d("2026-10-02", "2026-10-03", "2026-10-06")).toBe(": 02.10.2026–03.10.2026, 06.10.2026");
+    expect(d("2026-10-24", "2026-10-25", "2026-10-27", "2026-10-29", "2026-10-31")).toBe(": 24.10.2026–25.10.2026, 27.10.2026, 29.10.2026 … (5 Tage)");
+    expect(hinweisDetails({ code: "pflicht_offen", details: ["A", "B"] })).toBe(": A, B"); expect(hinweisDetails({ code: "x", details: null })).toBe("");
   });
 
   it("une période qui sort des jours du plan, et un chantier que le plan ne connaît pas", () => {

@@ -18,3 +18,5 @@ Lue par `src/modules/kraftstoff/offlineWartend.js` (`offlineWartendAn`), via `sr
 
 ## Bancs
 `src/modules/kraftstoff/__tests__/ba05-offline-wartend.test.js` (AUS, EIN, lecture tombée).
+
+- 24.12.2026 : la dernière valeur lue au serveur est gardée sur le téléphone (`v2:schalter_gemerkt`). App rouverte sans réseau, la clé répond donc comme avant la coupure ; éteinte au serveur, elle s'efface à la première lecture.

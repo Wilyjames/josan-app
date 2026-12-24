@@ -427,7 +427,7 @@
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:354",
-     "schirm": "src/modules/lohn/lohnMonatQuelle.js:185",
+     "schirm": "src/modules/lohn/lohnMonatQuelle.js:188",
      "stufen": {
       "1": "Prüfzähler (konstatOffenImMonat src/modules/lohn/logic.js:1970) und Postfach-Eintrag zeigen den offenen Monat.",
       "2": "Regler ohne Wirkung: kein Vorschlag eines Abrechnungslaufs.",
@@ -458,7 +458,7 @@
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:354",
-     "schirm": "src/modules/lohn/lohnMonatQuelle.js:185",
+     "schirm": "src/modules/lohn/lohnMonatQuelle.js:188",
      "stufen": {
       "1": "Negative Auszahlung wird nur rot angezeigt (src/modules/lohn/logic.js:1080).",
       "2": "Regler ohne Wirkung: kein Vorschlag bei Überzug.",
@@ -606,19 +606,19 @@
     "beleg": "src/modules/lohn/lohnAusgleich.js:51"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/lohnAusgleich.js:64 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136)",
+    "heute": "src/modules/lohn/lohnAusgleich.js:81 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136)",
     "fehlt_de": "Das Wieder-Öffnen (lohn_monat_wieder_geoeffnet) als Fakt an die Paie geben, damit der Folgemonat neu geprüft wird."
    },
    "signal": {
     "name": "Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:207"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:212"
    },
    "schritte": [
     {
      "nr": 1,
      "geste": "lohn.ausgleichRechnen",
      "titel_de": "Ausgleich je Person = neu − bereits ausgezahlt, AZK-Aufbau nicht doppelt",
-     "beleg": "src/modules/lohn/lohnAusgleich.js:116",
+     "beleg": "src/modules/lohn/lohnAusgleich.js:133",
      "schreibt": "nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:471)",
      "profil": "lohn",
      "auch": [],
@@ -983,7 +983,7 @@
    "quelle": "D4",
    "eintrag": "abschluss.monatSchliessen: Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx:207)",
    "ablauf": "DL.lohn.ausgleichFolgemonat",
-   "beleg": "src/modules/lohn/lohnAusgleich.js:116"
+   "beleg": "src/modules/lohn/lohnAusgleich.js:133"
   },
   {
    "quelle": "D4",

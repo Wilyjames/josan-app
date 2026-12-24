@@ -411,7 +411,7 @@ import { useBestaetigung, useUnbestaetigt } from "../modules/bestaetigung/hooks.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
 // on lit la logique à sa source, sans en écrire une seconde.
 import { selbstAntwortErlaubtAusSnap, wocheAnMaIdGesendet } from "../modules/bestaetigung/logic.js"; import { verfuegbarkeitBeantwortet } from "../lib/assistent/verfuegbarkeitAntwort.js"; import { SPERRE as BST_SPERRE } from "../modules/bestaetigung/components/SchichtBestaetigung.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
-import { rueckRepository } from "../modules/bestaetigung/repository.js"; import { bestaetigungNamenRepository } from "../modules/bestaetigung/namenUmhaengen.js"; import { zeitbefundNamenRepository } from "../modules/zeitbefund/namenUmhaengen.js"; import { sonderfallNamenRepository } from "../modules/lohn/sonderfallNamen.js"; import { umbenennenAmServer } from "../lib/bugs947/umbenennenServer.js"; import { planNachServer } from "../lib/bugs947/umbenennenPlanNachziehen.js";   /* R9 P90 18.11 : stammdaten:umbenennen_plan_nachziehen (AUS) */
+import { rueckRepository } from "../modules/bestaetigung/repository.js"; import { absenzenFuer, maIdAusName } from "../modules/bestaetigung/abwesendNachMaId1224.js"; import { bestaetigungNamenRepository } from "../modules/bestaetigung/namenUmhaengen.js"; import { zeitbefundNamenRepository } from "../modules/zeitbefund/namenUmhaengen.js"; import { sonderfallNamenRepository } from "../modules/lohn/sonderfallNamen.js"; import { umbenennenAmServer } from "../lib/bugs947/umbenennenServer.js"; import { planNachServer } from "../lib/bugs947/umbenennenPlanNachziehen.js";   /* R9 P90 18.11 : stammdaten:umbenennen_plan_nachziehen (AUS) */
 // 04.09.2026 — S03/S99 : « le mois est-il verrouillé ? » se pose AUSSI dans
 // App.jsx. Jusqu'ici la seule occurrence du fichier était un commentaire.
 import { abschlussRepository } from "../modules/abschluss/repository.js";
@@ -3354,7 +3354,7 @@ function Login({data,onFile,onDemo,onDispo,onMA,onSharePoint}){
         <div className={"mode-badge "+modus()}>{modus()==="team"?tt("● Team-Modus · geteilte Daten (für alle Nutzer dieser App sichtbar)"):tt("● Lokaler Modus · Daten bleiben auf diesem Gerät")}</div>
         {G&&<div className="lg-kpis">
           <div><b>{G.w}</b><span>{tt("Wochen")}</span></div><div><b>{G.ma}</b><span>{tt("Mitarbeiter")}</span></div>
-          <div><b>{G.s}</b><span>{tt("Einsätze")}</span></div><div><b>{G.h}</b><span>{tt("Netto h")}</span></div></div>}
+          <div><b>{G.s}</b><span>{tt("Einsätze")}</span></div><div><b>{G.h}</b><span>{tt("Netto Std.")}</span></div></div>}
       </div></div>
     <div className="lg-form">
       <div className="lg-card">
@@ -7630,9 +7630,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // `best.statusMap` HORS dépendances — Map neuf à chaque refetch, dont le sien.
   const automatik=useAutomatikDarf();useEffect(()=>{
     if(nurLesen||!week||!week.tag||best.laedt)return;if(!automatik)return;
-    const maId=(name)=>maByName(data.stammdaten,name)?.id;
+    const maId=(name)=>maIdAusName(data.stammdaten,name),alleAbs=abs;
     const istAbwesend=(name,id,isoTag)=>{
-      if(!isoTag)return null;
+      if(!isoTag)return null;const abs=absenzenFuer({antraege,abs:alleAbs,sd:data.stammdaten,name,id,iso:isoTag});
       const a=isAbsent(abs,name,new Date(isoTag+"T12:00:00"))||(()=>{const m=id&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===id);return m&&m.name&&!gleicherName(m.name,name)?isAbsent(abs,m.name,new Date(isoTag+"T12:00:00")):null;})();   /* AUDIT PLANUNG 08.12 (B2) : la case au maId sous un nom ≠ fiche — l'absence se lit aussi au nom de la FICHE */   // FAUTE A.l-woche : même clé que tous les lecteurs de buildAbsences (nom nettoyé ; normalisée n°321 avec l-woche)
       if(a)return a;
       const v=id&&verf&&verf[id]&&verf[id][isoTag];
@@ -7790,8 +7790,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // n°321 : `weekAuslastung` pose désormais ses clés sous l'autorité unique —
   // cette porte-ci les demande de la même façon, quel que soit l'appelant.
   const auslChip=(name,voll=false)=>{const ku=kontingentFuerName({week,sd:data.stammdaten,name,auslastung:weekH});const km=ku?<KontingentMarke urteil={ku} tt={tt} voll={voll} kontext={kontingentDurchgehendAn()?{name,week,sd:data.stammdaten,drole,toast,vonName:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole||"",oeffnen:oeffneZiel?()=>oeffneZiel({view:"stamm"}):null}:null}/>:null;/* 20.11 (clé durchgehend, AUS = null) : la pastille cliquable *//* HOTFIX 19.11 · Planung nach Vertrag : AUS → ku = null, la pastille d hier, seule */const wh=name&&weekH[namensSchluessel(name)];if(!wh)return km;
-    const sigma=<span className="wchip" title={`${tt("Auslastung diese Woche")} — ${tt("Referenz ArbZG")} ${AUSLASTUNG_SEUIL_H} h/W`}
-      style={{background:"var(--flaeche-tief)",color:AUSL_C[auslastungStufe(wh)]}}>Σ {fmtH(wh)} {tt("h/W")}</span>;return km?<>{sigma}{km}</>:sigma;};
+    const sigma=<span className="wchip" title={`${tt("Auslastung diese Woche")} — ${tt("Referenz ArbZG")} ${AUSLASTUNG_SEUIL_H} Std./Woche`}
+      style={{background:"var(--flaeche-tief)",color:AUSL_C[auslastungStufe(wh)]}}>Σ {fmtH(wh)} {tt("Std./Woche")}</span>;return km?<>{sigma}{km}</>:sigma;};
   // RUHEZEIT — ArbZG §5 : onze heures entre la fin d'une Schicht et le début
   // de la suivante. `ruheVerstoesse` calculait cela depuis toujours et
   // N'ÉTAIT APPELÉ PAR PERSONNE (inventaire du 08.08) : la règle existait,
@@ -7833,7 +7833,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // n°321 : clé de personne des deux côtés — l'avertissement de repos ne peut
   // pas dépendre d'une espace.
   const ruheChip=(name,weekTag,tag)=>{if(!arbzgRegelungAn())return null;const r=name&&ruheJeTag[`${namensSchluessel(name)}|${weekTag}|${tag}`];if(!r)return null;
-    return<span className="wchip" title={`${tt("Ruhezeit unter 11 h zwischen zwei Schichten")} — ${tt("Referenz ArbZG")} §5`}
+    return<span className="wchip" title={`${tt("Ruhezeit unter 11 Std. zwischen zwei Schichten")} — ${tt("Referenz ArbZG")} §5`}
       style={{background:"var(--flaeche-tief)",color:"var(--st-gefahr)"}}>⏱ {stunden(r.min)}</span>;};/* AUD-D17-007 : heures au format de-DE */
   // Leistungsnote als Chip (★, Ampel). Nur Dispo/Leitung — nie beim Mitarbeiter.
   // U0.1 : quand la cellule est connue, la note se rattache par l'IDENTIFIANT.
@@ -10452,8 +10452,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                     {`${dz.zahl} km${dz.geschaetzt?" ~":""}`}</em>;})()}
                 {nh.stufe&&<em className="fns" title={nh.grund} style={{fontStyle:"normal",color:nc[nh.stufe]}}>🏠 {nl[nh.stufe]}</em>}
                 {satz>0&&(!stammSchalterAn("plan:kandidat_lohn_nur_recht")||rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin"]))&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:kvFarbe(C.slate),fontWeight:satz===minSatz?800:400}}>{euro(satz)}{tt("/h")}{satz===minSatz?" 💶":""}</em>}   {/* lohn-02 (audit ba-17, 12.11) : sous AN plan:kandidat_lohn_nur_recht, le €/h du candidat suit la garde de G40 ; AUS = aujourd'hui. Fiche docs/schalter/plan-kandidat_lohn_nur_recht.md */}
-                <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[auditFix1208An()?nK:n]||0)]}}>{fmtH(weekH[auditFix1208An()?nK:n]||0)} {tt("h/W")}</em>{/* AUDIT PLANUNG 08.12 (#4, clé planung:audit_fix_1208) : weekAuslastung est indexée par namensSchluessel — la pastille disait 0:00 h/W pour tous */}
-                <em className="fns" style={{fontStyle:"normal"}}>{fmtH(wl)} {tt("h/M")}{wl<20?" 🌱":""}</em>
+                <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[auditFix1208An()?nK:n]||0)]}}>{fmtH(weekH[auditFix1208An()?nK:n]||0)} {tt("Std./Woche")}</em>{/* AUDIT PLANUNG 08.12 (#4, clé planung:audit_fix_1208) : weekAuslastung est indexée par namensSchluessel — la pastille disait 0:00 h/W pour tous */}
+                <em className="fns" style={{fontStyle:"normal"}}>{fmtH(wl)} {tt("Std./Monat")}{wl<20?" 🌱":""}</em>
                 {/* D1 BASCULEE — l etoile ne pese PLUS dans le classement.
                     La laisser telle quelle ferait croire au planificateur
                     qu elle departage encore : l ecran mentirait sur ce qui
@@ -11205,7 +11205,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       // ou dit que la semaine est encore comptée à l'ancienne règle.
       const fuTitel=fu?wochenMonatsTitel(fuelwk[week.tag]):"";
       const saldo=rech-lohnS-fu;const ohneSatz=new Set(EV.filter(x=>x.net>0&&statusWirkung(x.status).lohn&&!(rateFor(data.stammdaten,personDerZelle(data.stammdaten,{gemeldet:x.name,maId:x.maId}).ma?.id,x.funktion,dayDate(week.monday,x.tag))>0)).map(x=>namensSchluessel(x.name))).size;   /* A1 23.12 : une personne sans Stundensatz compte 0 € dans l estimation ; le montant ne change pas, le bandeau le DIT */
-      return(<DispoFalte k="kosten" telefon={telefon} titel={tt("Kosten")} zahl={zahlOderStrich(euro(lohnS),"app:stammdaten")}><div className="geld-banner no-print">🕒 {fmtH(wst.geplant)} {tt("h geplant")}{wst.ausfall>0?<span data-anker="wochenplan.stunden-ausfall" title={tt("Abwesend, abgelehnt oder Ausfall. Im geschätzten Lohn sind diese Stunden mitgerechnet.")}> · {fmtH(wst.ausfall)} {tt("h fallen aus")}</span>:null} {tt("· Lohn ≈")} <b>{zahlOderStrich(euro(lohnS),"app:stammdaten")}</b>{ohneSatz&&!namenUngelesen()?<span data-anker="wochenplan.lohn-ohne-satz" style={{color:"var(--st-warn)"}}> {tt("· nicht vollständig: Stundensatz fehlt bei")} {ohneSatz} {ohneSatz===1?tt("Person"):tt("Personen")}</span>:null}{fu?<> {tt("· Kraftstoff")} <b title={fuTitel||undefined}>{euro(fu)}</b></>:null}
+      return(<DispoFalte k="kosten" telefon={telefon} titel={tt("Kosten")} zahl={zahlOderStrich(euro(lohnS),"app:stammdaten")}><div className="geld-banner no-print">🕒 {fmtH(wst.geplant)} {tt("Std. geplant")}{wst.ausfall>0?<span data-anker="wochenplan.stunden-ausfall" title={tt("Abwesend, abgelehnt oder Ausfall. Im geschätzten Lohn sind diese Stunden mitgerechnet.")}> · {fmtH(wst.ausfall)} {tt("Std. fallen aus")}</span>:null} {tt("· Lohn ≈")} <b>{zahlOderStrich(euro(lohnS),"app:stammdaten")}</b>{ohneSatz&&!namenUngelesen()?<span data-anker="wochenplan.lohn-ohne-satz" style={{color:"var(--st-warn)"}}> {tt("· nicht vollständig: Stundensatz fehlt bei")} {ohneSatz} {ohneSatz===1?tt("Person"):tt("Personen")}</span>:null}{fu?<> {tt("· Kraftstoff")} <b title={fuTitel||undefined}>{euro(fu)}</b></>:null}
         {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"var(--st-ok)":"var(--st-gefahr)"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}
       </div></DispoFalte>);})()}
@@ -11825,7 +11825,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           const std=Math.round(E.reduce((a,e)=>a+(e.net||0),0)/60*10)/10;
           const kp=korrigiertePrognose(std,k);
           return(<span key={"k"+b.gruppe} className="wchip amber"
-            title={`${korrekturText(k,tt)}${kp.aktiv?` · ${kp.roh} h → ${kp.korrigiert} h`:""}`}>
+            title={`${korrekturText(k,tt)}${kp.aktiv?` · ${kp.roh} Std. → ${kp.korrigiert} Std.`:""}`}>
             {kp.aktiv?`✎ ${kp.roh} h → ${kp.korrigiert} h`:`✎ ×${k.faktor}`}</span>);})}{planenSmartAn()?<IstLuecken einsaetze={E} montag={week.monday} befund={befund} ist={frischGelesen("state:ist")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}
       </div></DispoFalte>);
     })()}
@@ -12370,10 +12370,10 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
           `.tbl-karten` + `data-lbl` : une carte par Mitarbeiter, l'en-tete de
           colonne devient l'etiquette. Un seul DOM, la table reste la table. */}
       <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
-      <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Funktionen")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th></tr></thead>
+      <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Funktionen")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto Std.")}</th></tr></thead>
       <tbody>{Object.entries(S.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
         <tr key={n}><td className="b" data-lbl={tt("Mitarbeiter")}>{v.name||n}</td><td className="fns" data-lbl={tt("Funktionen")}>{[...v.fns].join(", ")}</td>
-        <td className="r" data-lbl={tt("Einsätze")}>{v.count}</td><td className="r pet" data-lbl={tt("Netto h")}>{fmtH(v.net)}</td></tr>))}</tbody></table></div></Sec>}
+        <td className="r" data-lbl={tt("Einsätze")}>{v.count}</td><td className="r pet" data-lbl={tt("Netto Std.")}>{fmtH(v.net)}</td></tr>))}</tbody></table></div></Sec>}
     {showSec("04")&&(bilanz04OhneBerechtigung(drole)?<Sec n="04" t="AUTO · KRAFTSTOFF"><Empty>{tt(BILANZ04_HINWEIS)}</Empty></Sec>:<FuelSec week={week} sd={sd} anfragen={anfragen}/>)}   {/* C15 E23 (K1E-03) : Schalter read_from["c15:e23"], Standard AUS */}
     {showSec("05")&&<Sec n="05" t="ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"><ByDay items={EB} render={(e,i)=>(
       <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span>
@@ -12625,11 +12625,11 @@ function MonatView({data,drole,toast,goto,
     <div className="cock-cols">
       <Sec n="MA" t={`Mitarbeiter (${agg.maN}) — Stunden`}>
         <div className="table-scroll"><table className={istH?"tbl monat-ist":"tbl"}>
-          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th>{istH&&<th className="r">{tt("Ist h")}</th>}</tr></thead>
+          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto Std.")}</th>{istH&&<th className="r">{tt("Ist Std.")}</th>}</tr></thead>
           <tbody>{Object.entries(agg.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
             <tr key={n}><td className="b">{v.name||n}</td><td className="r">{v.count}</td>
               <td className="r pet">{fmtH(v.net)}</td>{istH&&<td className="r" data-anker="monat.ist-h">{istH.perMA[n]?fmtH(istH.perMA[n].ist):"—"}{istH.perMA[n]&&istH.perMA[n].ohneIst>0&&<small className="muted" style={{display:"block"}}>{istH.perMA[n].mitIst} {tt("von")} {v.count} {tt("erfasst")}</small>}</td>}</tr>))}</tbody></table></div>
-        <div className="hint" style={{marginTop:8}}>{tt("Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}{istH&&istH.ohneIst>0&&<> <b>{tt("Ist h")}</b>: {istH.ohneIst} {tt("von")} {agg.count} {tt("Einsätzen haben noch keine bestätigte Ist-Zeit; sie zählen bis dahin mit dem Plan.")}</>}</div>
+        <div className="hint" style={{marginTop:8}}>{tt("Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}{istH&&istH.ohneIst>0&&<> <b>{tt("Ist Std.")}</b>: {istH.ohneIst} {tt("von")} {agg.count} {tt("Einsätzen haben noch keine bestätigte Ist-Zeit; sie zählen bis dahin mit dem Plan.")}</>}</div>
       </Sec>
       <div>
         <Sec n="FN" t="FUNKTIONEN">{Object.entries(agg.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
@@ -12737,7 +12737,7 @@ function QuartalView({data,openWeek,anlegen,zurQuartalsbilanz=null}){   // GF-06
         {tt("＋ KW")}{isoWeek(z.monday)}<small>{z.tag}</small></th>)}
       {anlegen&&<th className="kwcol" style={{opacity:.7}} title={tt("Noch mehr zukünftige Wochen anzeigen — unbegrenzt")}
         onClick={()=>setZukunftN(n=>n+12)}>… +12</th>}
-      <th className="sumcol">{tt("Σ h")}</th></tr></thead>
+      <th className="sumcol">{tt("Σ Std.")}</th></tr></thead>
     <tbody>{rows.map(row=>{const tot=row.cells.reduce((s,c)=>s+c.net,0);
       return<tr key={row.name}><td className="stick b">{row.name}</td>
         {row.cells.map((c,i)=><td key={i} className={`mcell ${c.count?"has":""}`} style={c.count?{background:heat(c.net)}:{}}>
@@ -13848,7 +13848,7 @@ export { MsgsView, Avatar, SchwarzesBrett };   // T36 W3 : l'écran réexporté,
 function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lohn","lohnAbrechnungAblegen");   /* P078-F1 : ni formulaire ni « × » pour un profil sans écriture lohn (le serveur refusait déjà) */
   const mas=data.stammdaten.mitarbeiter;
   const[sel,setSel]=useState(mas[0]?.id||"");
-  const[monat,setMonat]=useState(ft3Monat(ft3()));
+  const[monat,setMonat]=useState(()=>abrechnungMonat(ft3Monat(ft3()),lohn,mas));
   const fRef=useRef();
   const[fname,setFname]=useState("");const upLaeuft=useRef(false);   // 056-3 : un geste = un bulletin = une cloche
   const up=async()=>{const f=fRef.current?.files?.[0];if(lohnWache)return toast(lohnWache,"warn");
@@ -16135,7 +16135,7 @@ function printEinsatzplan(week,sagen,wochen=null){
 // contredirait l'écran qui l'a ouvert. `null` = l'appelant n'en a pas passé,
 // et `karteOder` retombe alors sur le seul magasin `ist`, ce qui EST le
 // comportement d'hier, nommé et non deviné.
-import { ft3Lesen, maEindeutig, maVonId, einsatzGehoert, gewaehlteFiche, lohnAbZusammen, ft3Heute, ft3Monat, ft3InTagen } from "../lib/fixTranche3_1208.js"; import { lohnMonatWunsch, lohnZeitWunsch } from "../modules/lohn/monatWunsch1223.js"; function ft3(){return ft3Lesen(schalterAn);}   /* M3 08.12 · read_from["app:fix_tranche3_1208"] (AUS = hier) : fiche docs/schalter/app-fix-tranche3-1208.md */ import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null,maId3=null){
+import { ft3Lesen, maEindeutig, maVonId, einsatzGehoert, gewaehlteFiche, lohnAbZusammen, ft3Heute, ft3Monat, ft3InTagen } from "../lib/fixTranche3_1208.js"; import { lohnMonatWunsch, lohnZeitWunsch } from "../modules/lohn/monatWunsch1223.js"; import { abrechnungMonat } from "../modules/lohn/abrechnungMonat.js"; function ft3(){return ft3Lesen(schalterAn);}   /* M3 08.12 · read_from["app:fix_tranche3_1208"] (AUS = hier) : fiche docs/schalter/app-fix-tranche3-1208.md */ import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null,maId3=null){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   const bef=karteOder(befund,{ist});
   // n°320 — LE BULLETIN DE PAIE. Une espace surnuméraire et le PDF sortait
@@ -17516,7 +17516,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       <div className="hint">{tt("Ausgaben/Pauschalen sind zeitraumbezogen und erscheinen in den Perioden-Summen (oben) — nicht in der Wochenstruktur.")} {tt(LOHN_JE_EINSATZ)}</div></Sec>
     <Sec n="T" t={`Pro Tag · ${label.toUpperCase()}`}>
       <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Tag")}</th><th className="r">h</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th></tr></thead>
+        <thead><tr><th>{tt("Tag")}</th><th className="r">Std.</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th></tr></thead>
         <tbody>{Object.entries(byTag).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,o])=>{const dd=revDate(d);
           return(<tr key={d}><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):d}</td>
             <td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{euro(o.ein)}</td><td className="r">{euro(o.lohn)}</td>
@@ -17546,7 +17546,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       {kannStatistik&&<button className="btn-ghost sm" style={{flex:"0 0 auto"}} onClick={()=>goto("rentab")}>{tt("Zur Statistik")}</button>}</div>
     <Sec n="FN" t={`Selbstkosten je Funktion · ${label.toUpperCase()}`}
       sub={`Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten + ${+F.margeZiel||0} % (Marge-Ziel im Tab ${FIX4()?"Stammdaten":"Daten"}).`}>
-      <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Funktion")}</th><th className="r">h</th><th className="r">{tt("Selbst €/h → Ziel")}</th></tr></thead>
+      <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Funktion")}</th><th className="r">Std.</th><th className="r">{tt("Selbst €/Std. → Ziel")}</th></tr></thead>
         <tbody>{Object.entries(byFn).sort((a,b)=>b[1].h-a[1].h).map(([k,o])=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;return(<tr key={k}><td className="b">{k}</td><td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{o.ohne>0&&!(o.lohn>0)?tt("nicht berechenbar — Lohn fehlt"):<>{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}{o.ohne>0&&<small className="muted" style={{display:"block"}}>{tt("Lohn fehlt für")} {stunden(o.ohne)}</small>}</>}</td></tr>);})}</tbody></table></div></Sec>
     <Sec n="KD" t={`Pro Kunde · ${label.toUpperCase()}`} sub="Kunde je Einsatztag aus dem Wochenplan. Anteil = Abhängigkeit vom Kunden.">
       <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Kunde")}</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Anteil")}</th></tr></thead>

@@ -299,7 +299,7 @@ const kv = {
   // 03.09.2026 — même correction qu'à `schliessen` ci-dessus (Q29) : rouvrir
   // un mois de paie est le geste JUMEAU de le fermer, il passe par la même
   // `rolleFehler`, il perd donc le même défaut de paramètre.
-  async oeffnen({ monat, grund, akteur, rolle, schreibRechte = null }) { monat = String(monat == null ? "" : monat).trim();   // mod-abschluss F3
+  async oeffnen({ monat, grund, akteur, rolle, schreibRechte = null, ausgezahlt = null }) { monat = String(monat == null ? "" : monat).trim();   // mod-abschluss F3
     const rf = rolleFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const S = await sGet(ABSCHLUSS_KEY, {});
@@ -336,7 +336,7 @@ const kv = {
       console.warn("[abschluss] Wiederherstellungspunkt", e);
     }
     const sicherungVom = (sicherung && sicherung.backup && sicherung.backup.erstelltAm) || null;
-    const jetzt = new Date().toISOString();
+    const jetzt = new Date().toISOString(), antwort = alt.ausgezahlt === "ja" ? null : ausgezahlt === "ja" || ausgezahlt === "nein" ? ausgezahlt : null;   // une fois payé, le mois le reste
     const neu = {
       ...alt, status: "offen",
       // « Un mois rouvert porte encore le nom de son fermeur » (02.09.2026,
@@ -350,13 +350,14 @@ const kv = {
       // La photo RESTE : c'est elle qui permet de montrer l'écart ensuite.
       wiedergeoeffnetVon: akteur || null, wiedergeoeffnetAm: jetzt,
       wiedergeoeffnetGrund: String(grund).trim(),
+      ...(antwort ? { ausgezahlt: antwort } : {}),   // D1 (24.12) : « Wurde dieser Monat schon ausgezahlt? » — « nein » : l'Ausgleich compte depuis la dernière clôture (lohn/lohnAusgleich.js)
       // S13 : la date du point de restauration entre dans l'enregistrement du
       // mois — l'écran du mois peut ainsi dire OÙ l'on revient sans aller
       // interroger la Diagnose, et un mois refermé la garde (`...alt`).
       sicherungVorOeffnenVom: sicherungVom,
       verlauf: [...(alt.verlauf || []),
         { id: uid(), aktion: "geoeffnet", akteur: akteur || null, ts: jetzt, grund: String(grund).trim(),
-          sicherungVom, sicherungFehler }],
+          sicherungVom, sicherungFehler, ...(antwort ? { ausgezahlt: antwort } : {}) }],
     };
     await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
     // n°158 — lever un verrou est une décision : elle sort du module.
@@ -368,7 +369,7 @@ const kv = {
         // point de restauration » resterait une parole d'écran. Et quand il
         // n'y en a pas, elle le dit aussi : c'est la moitié qui manque le plus
         // souvent aux journaux.
-        sicherungVom, sicherungFehler },
+        sicherungVom, sicherungFehler, ...(antwort ? { ausgezahlt: antwort } : {}) },
     }); } catch (e) { verlaufFehler = String((e && e.message) || e).slice(0, 160); console.warn("[abschluss] Verlauf", e); }   // rev-abschluss TRANCHÉ 3 : l'écran le DIT
     // 23.09.2026 (Gate Sweep ⑩) — ET CEUX QUI ONT APPRIS LA CLÔTURE APPRENNENT
     // LA RÉOUVERTURE. La Geschäftsführung et la Lohnbuchhaltung ont reçu

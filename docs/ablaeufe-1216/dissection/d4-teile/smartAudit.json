@@ -177,7 +177,7 @@
    ]
   },
   "src/modules/audit/components/QmUebersicht.jsx": {
-   "lignes": 523,
+   "lignes": 530,
    "tranches": [
     [
      1,
@@ -196,8 +196,8 @@
     ],
     [
      321,
-     523,
-     "QmUebersicht : qmLage(welt, profil) range les faits en 3 phases et 6 espaces, montre les sources muettes, les faits hors espace et les règles non rangées ; carte AuditKennzahlenKarte sous audit:parcours_gefuehrt ; QmRisikoPanel (clé zwilling:modul_verhalten_1213). Aucune écriture hors des deux Nachfass. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     530,
+     "QmUebersicht : qmLage(welt, profil) range les faits en 3 phases et 6 espaces, montre les sources muettes, les faits hors espace et les règles non rangées ; carte AuditKennzahlenKarte sous audit:parcours_gefuehrt ; QmRisikoPanel (clé zwilling:modul_verhalten_1213). Aucune écriture hors des deux Nachfass. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -537,7 +537,7 @@
     [
      1,
      64,
-     "Bouton Josan fixe avec pastille (zahl/dringend/anderswo) et retrait au défilement pour le MA (rolltWache) ; navigation seule (onOeffnen). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Bouton Josan fixe avec pastille (zahl/dringend/anderswo) et retrait au défilement pour le MA (rolltWache) ; navigation seule (onOeffnen). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -882,7 +882,7 @@
    ]
   },
   "src/modules/smart/components/JosanBand.jsx": {
-   "lignes": 183,
+   "lignes": 193,
    "tranches": [
     [
      1,
@@ -896,8 +896,8 @@
     ],
     [
      105,
-     183,
-     "JosanBand : mode kompakt une ligne (plan MA) dépliable, « noch nicht gelesen » dit quand la file n'est pas lue, null sur l'écran Kompass ou s'il n'y a rien ; renvoi « Lage öffnen » si quelque chose attend ailleurs. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     193,
+     "JosanBand : mode kompakt une ligne (plan MA) dépliable, « noch nicht gelesen » dit quand la file n'est pas lue, null sur l'écran Kompass ou s'il n'y a rien ; renvoi « Lage öffnen » si quelque chose attend ailleurs. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -967,7 +967,7 @@
     [
      1,
      69,
-     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      70,
@@ -982,7 +982,7 @@
     [
      204,
      290,
-     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      291,
@@ -992,12 +992,12 @@
     [
      358,
      445,
-     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      446,
      512,
-     "Carte « Deine Aufgaben » groupée par règle, brouillons, règles muettes « Nicht gemessen », Kompass complet replié avec onVertagen (écriture portée par Kompass/hôte, hors lot) ; replis Ablauf-Kontrolle, Vorausblick, Ketten, Fristketten, Ziele, Relais, Radar (Öffnen sous radarOeffnenErlaubt). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Carte « Deine Aufgaben » groupée par règle, brouillons, règles muettes « Nicht gemessen », Kompass complet replié avec onVertagen (écriture portée par Kompass/hôte, hors lot) ; replis Ablauf-Kontrolle, Vorausblick, Ketten, Fristketten, Ziele, Relais, Radar (Öffnen sous radarOeffnenErlaubt). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      513,
@@ -2030,7 +2030,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:776)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:757)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -2097,7 +2097,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:686) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:320)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:675) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:320)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -3990,10 +3990,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:686"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:675"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:686 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:675 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -4029,7 +4029,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:686",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:675",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -4038,7 +4038,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:686 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:675 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",

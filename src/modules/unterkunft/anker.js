@@ -146,6 +146,7 @@ export const UNTERKUNFT_UEBERSICHT_ANKER = Object.freeze([
   "unterkunft.uebersicht.kennzahlen", // la rangée des quatre chiffres-clés
   "unterkunft.uebersicht.leer", // l'état vide : aucun logement enregistré
   "unterkunft.uebersicht.nachfassen", // les occupations à relancer
+  "unterkunft.uebersicht.nicht-gelesen", // une des quatre listes n'est pas lue : la phrase dit laquelle
   "unterkunft.uebersicht.optimierung", // le panneau de ce qui peut être économisé
   "unterkunft.uebersicht.verluste", // coûte pour rien, loyers ouverts, échéances
 ]);

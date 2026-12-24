@@ -7,11 +7,11 @@
 // KS-10 (C5, train 41) : INTERRUPTEUR `read_from["kraftstoff:offline_wartet_netz"] = "ein"`, STANDARD AUS
 // (absent ou toute autre valeur). AUS = l'app d'aujourd'hui : quittance « gesendet », aucune demande en file
 // montrée. Fiche : docs/schalter/kraftstoff-offline-wartet-netz.md.
-import { readFromKarte } from "../../lib/schalterKarte.js";
+import { schalterWertGemerkt } from "../../lib/schalterKarte.js";
 export const OFFLINE_SCHALTER = "kraftstoff:offline_wartet_netz";
 /** L'interrupteur : « ein » seulement. */
 export function offlineWartendAn(karte = null) {
-  try { return (karte || readFromKarte())[OFFLINE_SCHALTER] === "ein"; } catch { return false; }
+  try { return (karte ? karte[OFFLINE_SCHALTER] : schalterWertGemerkt(OFFLINE_SCHALTER)) === "ein"; } catch { return false; }
 }
 export const OFFLINE_QUITTUNG = "Offline gespeichert — wird gesendet, sobald Netz da ist";
 export const ONLINE_QUITTUNG = "Anfrage gesendet — die Disposition prüft";

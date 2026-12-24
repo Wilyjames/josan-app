@@ -21,7 +21,7 @@ import DateiLink from "./DateiLink.jsx"; import { ZuschnittKnopf } from "./Beleg
 import { tankFehlerMeldung } from "../tankFehlerText.js";
 import { dateienVorbereiten, abgelehntText, einmalig, VORBEREITUNG_TEXT } from "../../gemeinsam/dateiVorbereitung.js";   // AUDIT 08.12 (G9–G11)
 import { auditFix1208An } from "../../fuhrpark/auditFix1208.js"; import { frage } from "../../../lib/frage.js";   // AUDIT 08.12 (C7, clé fuhrpark:audit_fix_1208)
-import { ABLEHNUNG_GRUENDE, KOMMENTAR_MIN, ablehnungFehler } from "../belegAblehnen.js";
+import { ABLEHNUNG_GRUENDE, ablehnungFehler } from "../belegAblehnen.js";
 import { hatTeile, offenBetrag, freigegebenVon, summeGeprueft, teilWartet, abschliessbar, mehrereBelegeAn, UEBERZOGEN_TEXT } from "../mehrereBelege.js";
 import { BelegAblehnenKnopf } from "./BelegAblehnen.jsx";
 import { BelegTeilannahmeKnopf } from "./BelegTeilannahme.jsx";
@@ -167,7 +167,7 @@ export function TeilbelegeMa({ anfrage, onTeilHinzufuegen = null, toast, nurLese
     </div>);
 }
 
-/** Le refus d'UN Teil : motif (liste fermée, en lignes de choix) et commentaire ≥ 10 caractères. */
+/** Le refus d'UN Teil : motif (liste fermée, en lignes de choix) et commentaire facultatif. */
 function TeilAblehnenForm({ onBestaetigen, onClose }) {
   const [f, setF] = useState({ grund: "", kommentar: "" });
   const [gezeigt, setGezeigt] = useState(false);
@@ -183,9 +183,8 @@ function TeilAblehnenForm({ onBestaetigen, onClose }) {
           <label key={g} className="dup-tag-wahl kf-wahl"><input type="radio" name={name} value={g} checked={f.grund === g} onChange={() => setF((x) => ({ ...x, grund: g }))} /> {tt(g)}</label>))}
       </fieldset>
       {gezeigt && fehler.find((x) => x.feld === "grund") && <div className="hint rot" role="alert">{tt("Grund ist Pflicht")}</div>}
-      <label className="lbl">{tt("Kommentar")} * <span className="hint kf-lbl-zusatz">({tt("mind.")} {KOMMENTAR_MIN} {tt("Zeichen")})</span>
+      <label className="lbl">{tt("Kommentar")} <span className="hint kf-lbl-zusatz">({tt("freiwillig")})</span>
         <textarea className="inp ta" rows={2} value={f.kommentar} onChange={(e) => setF((x) => ({ ...x, kommentar: e.target.value }))} style={{ width: "100%", boxSizing: "border-box" }} /></label>
-      {gezeigt && fehler.find((x) => x.feld === "kommentar") && <div className="hint rot" role="alert">{tt(fehler.find((x) => x.feld === "kommentar").text)}</div>}
       <div className="kf-lt-akt">
         <button type="button" className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
         <button type="button" className="btn-prim" disabled={busy} data-anker="kraftstoff.teilbeleg-ablehnen-bestaetigen" onClick={los}>✗ {tt("Teilbeleg ablehnen")}</button>

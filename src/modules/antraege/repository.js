@@ -33,7 +33,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { stornoGleicherMonat, neueFaelligkeitNoetig } from "./schalter.js"; import { vorschussZielMonat, vorschussSperrstandPruefen, loeschSperre } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
+import { stornoGleicherMonat, neueFaelligkeitNoetig } from "./schalter.js"; import { vorschussZielMonat, vorschussSperrstandPruefen, loeschSperre, stornoFreigabePruefen, abzugStelle } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
@@ -1152,7 +1152,7 @@ const kv = {
   //  sans nommer de rôle, et l'argent déjà écrit sur une paie ne se défait pas
   //  sous un profil anonyme.
   // ============================================================
-  async abzugStornieren({ id, abzugIndex = 0, grund, akteur, rolle, schreibRechte = null }) {
+  async abzugStornieren({ id, abzugIndex = 0, abzug = null, grund, akteur, rolle, schreibRechte = null }) {
     if (!darfLohn("lohn_abzuege", rolle, schreibRechte))
       throw new Error(rechtEntzogenText("lohn_abzuege", schreibRechte));
     if (!clean(grund))
@@ -1177,7 +1177,7 @@ const kv = {
     //  `abzuegeVon` MATÉRIALISE l'ancienne coupe en ligne de liste, et le
     //  `neu` ci-dessous réécrit `abzuege` : la pièce ressort donc au format
     //  courant, l'héritage ne se propage pas.
-    const liste = abzuegeVon(a);
+    const liste = abzuegeVon(a); abzugIndex = abzugStelle(liste, abzugIndex, abzug);   // A6 24.12 : la coupe choisie, pas son rang
     const z = liste[abzugIndex];
     if (!z) throw new Error("Dieser Abzug existiert nicht");
     // Le verrou du mois de PAIE : on ne défait pas une coupe dans un mois
@@ -1188,7 +1188,7 @@ const kv = {
       let zu;
       try { zu = await abschlussRepository.istGeschlossen(monat); }
       catch { zu = false; } // magasin illisible : le doute ne fabrique pas un refus
-      if (zu) throw zuFehler(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+      if (zu) throw zuFehler(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`); await stornoFreigabePruefen(a, monat);   // A6 24.12 : lohnAuditFix1208.js
     }
     const jetztIso = jetzt();
     const rest = liste.filter((_, i) => i !== abzugIndex);

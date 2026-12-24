@@ -898,7 +898,7 @@
    "id": "S5.ketten.eigenesJa",
    "art": "eigenes_ja",
    "deckel": 3,
-   "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:286",
+   "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:285",
    "text_de": "Jeder Kettenschritt behaelt sein eigenes Ja, solange die GF ueber Sammel-Freigabe nicht entschieden hat (wortlaut.js:183, Start nur mit sichtbaren Schritten Zeile 304).",
    "als_regler_de": "Sammel-Freigabe als Regler (Standard: eigenes Ja je Schritt = Stufe 3 max)."
   },

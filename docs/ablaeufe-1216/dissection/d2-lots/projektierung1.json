@@ -432,12 +432,12 @@
    ]
   },
   "src/modules/projektierung/components/BesetzungVorschlag.jsx": {
-   "lignes": 109,
+   "lignes": 111,
    "tranches": [
     [
      1,
-     109,
-     "Sous une Schicht en écart : fehlendePositionen, bouton « offene Positionen im Wochenplan anlegen » → positionenAnlegen puis updateWeek(weekTag, mutator) l.59 (lignes sans nom avec la fonction du jour) et logEreignis domaine plan aktion schicht_geaendert quelle projektierung l.61, toast ; gardé par darf (darfSchreiben plan) et date non passée ; « Besetzung vorschlagen » montre la proposition de wochenVorschlag (titre valable) sans écrire ; « Im Wochenplan besetzen » navigue au Kasten. Les noms ne se posent qu'au Wochenplan (setP)."
+     111,
+     "Sous une Schicht en écart : fehlendePositionen, bouton « offene Positionen im Wochenplan anlegen » → positionenAnlegen puis updateWeek(weekTag, mutator) l.59 (lignes sans nom avec la fonction du jour) et logEreignis domaine plan aktion schicht_geaendert quelle projektierung l.61, toast ; gardé par darf (darfSchreiben plan) et date non passée ; « Besetzung vorschlagen » montre la proposition de wochenVorschlag (titre valable) sans écrire ; « Im Wochenplan besetzen » navigue au Kasten. Les noms ne se posent qu'au Wochenplan (setP). · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -712,12 +712,12 @@
    ]
   },
   "src/modules/projektierung/components/MaterialHausregeln.jsx": {
-   "lignes": 99,
+   "lignes": 100,
    "tranches": [
     [
      1,
-     99,
-     "Hausvorgaben Material (jePosten, jeWarngeber, Reserve %, Reserve Stück, bleibtLiegen) mit Grenzen bedarfWertFehler; Entwurf lokal, speichern → onSpeichern(bedarf) = regelwerkSpeichern (Geste hausregelnAendern projektierung2), gesperrt ohne darfAendern; Toast als einziges Signal; offen-Zähler"
+     100,
+     "Hausvorgaben Material (jePosten, jeWarngeber, Reserve %, Reserve Stück, bleibtLiegen) mit Grenzen bedarfWertFehler; Entwurf lokal, speichern → onSpeichern(bedarf) = regelwerkSpeichern (Geste hausregelnAendern projektierung2), gesperrt ohne darfAendern; Toast als einziges Signal; offen-Zähler · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -752,12 +752,12 @@
    ]
   },
   "src/modules/projektierung/components/PlanungAusSipla.jsx": {
-   "lignes": 164,
+   "lignes": 166,
    "tranches": [
     [
      1,
-     164,
-     "planKontrolle (Soll aus Plan, Verdikt je Schicht die den Plan nennt); anlegen: darf = updateWeek && darfSchreiben('plan',drole) :61, schichtAusPlan ohne Personal (Fehler bei Datum außerhalb Geltung/beispiel), updateWeek(r.weekTag,r.mutator) :67, logEreignis plan/kasten_angelegt quelle projektierung :71, Toast; SchichtenSerie hinter schichtenSerieAn; Vorgaben-Tabellen Personal/Material; keine Glocke an Dispo"
+     166,
+     "planKontrolle (Soll aus Plan, Verdikt je Schicht die den Plan nennt); anlegen: darf = updateWeek && darfSchreiben('plan',drole) :61, schichtAusPlan ohne Personal (Fehler bei Datum außerhalb Geltung/beispiel), updateWeek(r.weekTag,r.mutator) :67, logEreignis plan/kasten_angelegt quelle projektierung :71, Toast; SchichtenSerie hinter schichtenSerieAn; Vorgaben-Tabellen Personal/Material; keine Glocke an Dispo · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -796,7 +796,7 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; garde écran darfSchreiben('plan', drole) src/modules/projektierung/components/PlanungAusSipla.jsx:62",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; garde écran darfSchreiben('plan', drole) src/modules/projektierung/components/PlanungAusSipla.jsx:61",
    "signaux": [
     {
      "type": "verlauf",
@@ -1112,11 +1112,11 @@
   },
   {
    "was": "Schicht/Positionen seulement avec droit plan (darfSchreiben)",
-   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:62"
+   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:61"
   },
   {
    "was": "un exemple (beispiel) n'écrit jamais au Wochenplan ni au registre",
-   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:124"
+   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:122"
   },
   {
    "was": "Abschnitt 1 / Lf / Lageplan : rien n'est gardé hors dossier (outils libres), dossier archivé verrouillé",
@@ -1148,7 +1148,7 @@
      "cible": "registerRepository.ablegen fiche ausgangsdokument + zeigerSetzenViele vers les Kästen du plan"
     }
    ],
-   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:571-510)",
+   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:571-508)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "peutAussi": [

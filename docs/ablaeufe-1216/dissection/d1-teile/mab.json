@@ -139,7 +139,7 @@
     {
       "id": "maB3.tankBelegSenden",
       "titre_de": "Tankbeleg senden",
-      "appels": ["src/modules/maB3/TankBlattBeleg.jsx:127", "src/modules/maB3/TankBlattBeleg.jsx:125"],
+      "appels": ["src/modules/maB3/TankBlattBeleg.jsx:122", "src/modules/maB3/TankBlattBeleg.jsx:125"],
       "ecrit": [{"art": "datei", "cible": "saveFile (Beleg-Fotos/PDF)"}, {"art": "repository", "cible": "kraftstoffRepository.belegEinreichen (state:fuelreq)"}],
       "ecran": "Tank · Feuille « Tankbeleg senden » (TankBlattBeleg) — src/modules/maB3/TankBlattBeleg.jsx:32",
       "bouton": "Beleg senden",
@@ -154,7 +154,7 @@
     {
       "id": "maB3.tankBelegNachreichen",
       "titre_de": "Beleg nachreichen",
-      "appels": ["src/modules/maB3/TankBlattBeleg.jsx:124", "src/modules/maB3/TankBlattBeleg.jsx:127"],
+      "appels": ["src/modules/maB3/TankBlattBeleg.jsx:124", "src/modules/maB3/TankBlattBeleg.jsx:122"],
       "ecrit": [{"art": "datei", "cible": "saveFile"}, {"art": "repository", "cible": "kraftstoffRepository.belegErgaenzen (state:fuelreq)"}],
       "ecran": "Tank · Feuille « Beleg nachreichen » (TankBlattBeleg, modus nachreichen) — src/modules/maB3/TankBlattBeleg.jsx:32",
       "bouton": "Nachreichen",

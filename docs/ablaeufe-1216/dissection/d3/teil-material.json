@@ -880,7 +880,7 @@
         {
           "art": "rpc",
           "ziel": "material_uebergabe_beantworten",
-          "fundstelle": "src/modules/material/uebergabeTuer.js:51 (via src/modules/material/repository.js:1383)"
+          "fundstelle": "src/modules/material/uebergabeTuer.js:50 (via src/modules/material/repository.js:1383)"
         },
         {
           "art": "kv",
@@ -943,7 +943,7 @@
         "src/modules/material/repository.js:3232",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144",
-        "src/modules/material/uebergabeTuer.js:51",
+        "src/modules/material/uebergabeTuer.js:50",
         "src/modules/material/components/MaterialMaBereich.jsx:347",
         "src/modules/material/components/MaterialMaBereich.jsx:377",
         "src/modules/material/components/MaterialMaBereich.jsx:413"

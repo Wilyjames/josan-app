@@ -1128,7 +1128,7 @@
    "id": "S.vorschuss.keinBetrag",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:240",
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:232",
    "text_de": "Vorschuss: nur das entscheidende Profil, nie Betrag oder Rechnung.",
    "als_regler_de": "Fest Stufe 1 (Information)."
   },

@@ -300,10 +300,10 @@ const monatVon = (d) => {
  *  On garde les totaux tels qu'ils étaient au moment de fermer : si quelqu'un
  *  corrige une Schicht le mois suivant, on peut MONTRER l'écart au lieu de le
  *  découvrir au contrôle. */
-export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pruefung = null, vorher = null } = {}) {   // LN-ABGLEICH 04.11.2026 : `vorher` = die Photo, die der Monat schon trug (Wieder-Schließen)
+export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pruefung = null, vorher = null, nachtragZaehlt = false } = {}) {   // LN-ABGLEICH 04.11.2026 : `vorher` = die Photo, die der Monat schon trug (Wieder-Schließen)
   const summe = (lohnRes && lohnRes.summe) || {};
   return {
-    monat, ...(vorher && (vorher.bereitsAusgezahlt || vorher.lohn) ? { bereitsAusgezahlt: bereitsAusgezahltAus(vorher) } : {}),   // LN-ABGLEICH (Inhaber « B ») : was die ERSTE Photo trug, ist ausgezahlt — beim Wieder-Schließen VERERBT, nie überschrieben (lohn/lohnAusgleich.js)
+    monat, ...(vorher && (vorher.bereitsAusgezahlt || vorher.lohn) ? { bereitsAusgezahlt: bereitsAusgezahltAus(vorher) } : {}), ...(nachtragZaehlt ? { nachtragZaehlt: true } : {}),   // LN-ABGLEICH (Inhaber « B ») : was die ERSTE Photo trug, ist ausgezahlt — beim Wieder-Schließen VERERBT, nie überschrieben (lohn/lohnAusgleich.js)
     erstelltAm: new Date().toISOString(),
     lohn: {
       mitarbeiter: summe.mitarbeiter || (lohnRes && lohnRes.rows ? lohnRes.rows.length : 0),

@@ -14,6 +14,7 @@ import { sprungId } from "../stammdaten/stammSchirm.js"; import { hinMelden } fr
 import { STANDARDWERTE, standardLesen } from "./katalog.js";
 import { standardSpeichern, useStandardwerte } from "./repository.js";
 import { bettenStand, nachweisStand, postenOhnePreis, vertragStand } from "./fehlZaehlen.js";
+import { useUrteilMoeglich } from "../../lib/quellenGelesen1223.js";
 import { BETT_STANDARD, STAND_WORT, ordnen, telefonLesen, wasFehlt, wertText } from "./wasFehltRein.js";
 
 const TUEREN = {
@@ -45,8 +46,9 @@ function Feld({ start = "", name, einheit = "", pruefen, speichern, falsch, text
   );
 }
 
-export default function WasFehlt({ sd, setStammdaten, weeks = null, darf = false, drole = null, onZiel = null, toast = () => {}, tueren = TUEREN, startDaten = null }) {
+export default function WasFehlt({ sd: sdRoh, setStammdaten, weeks = null, darf = false, drole = null, onZiel = null, toast = () => {}, tueren = TUEREN, startDaten = null }) {
   const standard = useStandardwerte();
+  const { stamm } = useUrteilMoeglich(null, (sdRoh || {}).mitarbeiter), sd = stamm ? sdRoh : null;   // S2 24.12. : non lue ≠ vide
   const [daten, setDaten] = useState(startDaten || {}), [offenFeld, setOffenFeld] = useState(null), [alles, setAlles] = useState(false);
   useEffect(() => {
     if (startDaten) return undefined;
@@ -56,7 +58,7 @@ export default function WasFehlt({ sd, setStammdaten, weeks = null, darf = false
   }, [tueren, startDaten]);
   const orte = useMemo(() => (Array.isArray(weeks) ? ohneArchivierte(aktiveBaustellenNamen(weeks), sd, weeks) : null), [weeks, sd]);
   const zahlen = useMemo(() => { const { haeuser, verwaltung, projekte, kataloge } = daten; return {
-    betten: aus(() => bettenStand(haeuser), haeuser), vertrag: vertragStand(sd), nachweise: aus(() => nachweisStand(verwaltung, sd), verwaltung),
+    betten: aus(() => bettenStand(haeuser), haeuser), vertrag: aus(() => vertragStand(sd), sd ?? null), nachweise: aus(() => nachweisStand(verwaltung, sd), verwaltung, sd ?? null),
     posten: weeks ? aus(() => postenOhnePreis({ weeks, projekte, kataloge }), projekte, kataloge) : undefined }; }, [daten, sd, weeks]);
   const z = useMemo(() => ordnen(wasFehlt({ sd, standard, orte, ...daten, ...zahlen })), [sd, standard, orte, daten, zahlen]);
   const offenFuer = (view) => view.startsWith("#") || view === "zwilling_regler" || !drole || ansichtenVon(drole).includes(view);

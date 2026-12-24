@@ -262,7 +262,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "arbeitsunfall.verbandbuchBearbeiten",
-  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2834) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
+  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2836) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
  },
  {
   "quelle": "D4",
@@ -307,22 +307,22 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatSchliessen",
-  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:207 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
+  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:212 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatsbuecherArchivieren",
-  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:419 (drole = rolle de la clôture, défaut master) ; src/li"
+  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:420 (drole = rolle de la clôture, défaut master) ; src/li"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatOeffnen",
-  "text": "type=verlauf | ou=src/modules/abschluss/repository.js:364 | quoi=lohn/lohn_monat_wieder_geoeffnet"
+  "text": "type=verlauf | ou=src/modules/abschluss/repository.js:365 | quoi=lohn/lohn_monat_wieder_geoeffnet"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatOeffnen",
-  "text": "type=glocke | ou=src/modules/abschluss/repository.js:381 | quoi=lohn_monat_wieder_geoeffnet (même id que la clôture, remplace)"
+  "text": "type=glocke | ou=src/modules/abschluss/repository.js:382 | quoi=lohn_monat_wieder_geoeffnet (même id que la clôture, remplace)"
  },
  {
   "quelle": "D4",
@@ -452,7 +452,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "art=signal | quoi=file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung | ou=src/modules/zeitbefund/abrechnung.js:728"
+  "text": "art=signal | quoi=file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung | ou=src/modules/zeitbefund/abrechnung.js:736"
  },
  {
   "quelle": "D4",
@@ -577,17 +577,17 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=Lohn — à disséquer après décision de la Chefin"
+  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 | auto=Lohn — à disséquer après décision de la Chefin"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
+  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:326)"
+  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:331)"
  },
  {
   "quelle": "D4",
@@ -602,7 +602,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=Lohn — à disséquer après décision de la Chefin"
+  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 | auto=Lohn — à disséquer après décision de la Chefin"
  },
  {
   "quelle": "D4",
@@ -612,12 +612,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "art=glocke | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:381"
+  "text": "art=glocke | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:382"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "art=verlauf | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:364"
+  "text": "art=verlauf | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:365"
  },
  {
   "quelle": "D4",
@@ -672,7 +672,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:208 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
+  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:213 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
  },
  {
   "quelle": "D4",
@@ -702,7 +702,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:113 | plafond=ancres de paie 2 | quoi=lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:691, :728) | lot=zeitbefund"
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:113 | plafond=ancres de paie 2 | quoi=lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:699, :728) | lot=zeitbefund"
  },
  {
   "quelle": "D4",
@@ -1022,12 +1022,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:200 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
+  "text": "src/modules/zwillingMa/quellen.js:203 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:144 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
+  "text": "src/modules/zwillingMa/quellen.js:147 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
  },
  {
   "quelle": "D5bis",

@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";   import "./belegWahl.css";   import "./belegKommentar.css";   // B1+B5 (M3 b15n) : les lignes de choix, bornées à .kf-wahl-liste
 import { euro } from "../../../lib/format.js";
-import { ABLEHNUNG_GRUENDE, KOMMENTAR_MIN, darfAblehnen } from "../belegAblehnen.js";
+import { ABLEHNUNG_GRUENDE, darfAblehnen } from "../belegAblehnen.js";
 import { belegTeilannahmeAn, teilannehmbar, teilannahmeFehler, dateienVon } from "../belegTeilannahme.js"; import { BLATT_FUSS } from "./blattFuss.js";
 
 function FeldFehler({ x }) { return x ? <div className="hint rot" role="alert" data-fehler={x.feld}>{tt(x.text)}</div> : null; }
@@ -59,10 +59,9 @@ export function BelegTeilannahmeDialog({ a, beleg, onBestaetigen = async () => {
                 <input type="radio" name="kbt-grund" value={g} checked={f.grund === g} onChange={() => setF((x) => ({ ...x, grund: g }))} /> {tt(g)}</label>))}
           </fieldset>
           <FeldFehler x={fehlerVon("grund")} />
-          <label className="lbl" htmlFor="kbt-kommentar">{tt("Kommentar")} * <span className="hint kf-lbl-zusatz">({tt("mind.")} {KOMMENTAR_MIN} {tt("Zeichen")})</span></label>
-          <textarea id="kbt-kommentar" className="inp ta" rows={3} value={f.kommentar} data-feld="kommentar" aria-required="true"
+          <label className="lbl" htmlFor="kbt-kommentar">{tt("Kommentar")} <span className="hint kf-lbl-zusatz">({tt("freiwillig")})</span></label>
+          <textarea id="kbt-kommentar" className="inp ta" rows={3} value={f.kommentar} data-feld="kommentar"
             onChange={(e) => setF((x) => ({ ...x, kommentar: e.target.value }))} style={{ width: "100%", boxSizing: "border-box" }} />
-          <FeldFehler x={fehlerVon("kommentar")} />
           <div className="btn-row" style={BLATT_FUSS}>
             <button type="button" className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
             <button type="button" className="btn-prim" onClick={bestaetigen} disabled={busy} data-knopf="teilannahme" data-anker="kraftstoff.beleg-teilannahme-bestaetigen">

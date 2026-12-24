@@ -8,6 +8,7 @@ import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { secIkonName, secIkone } from "../gemeinsam/SecIkone.jsx";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { FUHRPARK_WARN_STUFEN } from "./logic.js";
+import { tt } from "../../i18n.js"; import { wartetInSchlange, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 
 export const GLOCKE_LOT3_SCHALTER = "fuhrpark:glocke_lot3_1205";
 
@@ -82,7 +83,10 @@ export function fz4I(e, { allein = false, size = 14 } = {}) {
 
 /** Le message d'un toast qui était `"e " + t` : AUS la même chaîne, au caractère près ; AN l'icône puis le texte
  *  (le toast commun d'App.jsx rend tel quel ce qui n'est pas une chaîne : `toastText`). */
-export function fz4Toast(e, t) {
+//  24.12 (Z3) : « ✓ … gespeichert » seulement si c'est au serveur. Le geste est encore dans la file du téléphone : on le dit, rien d'autre
+//  (« der Mitarbeiter wurde benachrichtigt » serait faux aussi). `nurHier` : un message qui n'écrit rien (un PDF).
+export function fz4Toast(e, t, { nurHier = false } = {}) {
+  if (e === "✓" && !nurHier && wartetInSchlange("state:fuhrpark")) return fz4Toast("⚠", tt(WARTET_TEXT));
   if (!lot4An()) return e + " " + t;
   return <><LinienIcon name={name4(e)} size={14} className="zeile-ic" />{" "}{t}</>;
 }

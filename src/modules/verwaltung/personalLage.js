@@ -128,15 +128,16 @@ export function antragFaelle({ antraege = [], schichten = [], heute = "", uhrzei
 export function abwesenheitLage({ liste = {}, heuteWeg = [], gesamt = 0, antraege = [], schichten = [], au = [], freigaben = null, heute = "", uhrzeit = "", gelesen = true } = {}) {
   if (!gelesen) return { satz: "Die Abwesenheiten konnten nicht geladen werden. Wer heute fehlt, ist deshalb nicht bekannt.", faelle: [] };
   const plan = vorne(schichten, heute, uhrzeit), faelle = [], gezaehlt = new Set();
-  const weg = new Map();
+  const weg = new Map(), idVon = new Map((antraege || []).filter(Boolean).map((a) => [a.id, a.maId || a.mitarbeiterId || ""])), idP = (p) => String(p.maId || idVon.get(p.antragId) || ""), idsJeName = new Map();
+  for (const p of Object.values(liste).flatMap((l) => (Array.isArray(l) ? l : []))) if (p && p.name && idP(p)) { const k = namensSchluessel(p.name); idsJeName.set(k, (idsJeName.get(k) || new Set()).add(idP(p))); }   // zwei Personen mit demselben Namen : jede ihre Abwesenheit und ihre Schichten
   for (const [fam, art] of [["urlaub", 0], ["krank", 0], ["abwesend", 0], ["nichtVerfuegbar", 1]]) for (const p of liste[fam] || []) {
     if (iso(p.bis) < heute || !p.name) continue;
-    const k = namensSchluessel(p.name); if (!weg.has(k)) weg.set(k, { name: p.name, perioden: [] });
+    const nk = namensSchluessel(p.name), ids = idsJeName.get(nk) || new Set(), k = ids.size > 1 && idP(p) ? `${nk}#${idP(p)}` : nk; if (!weg.has(k)) weg.set(k, { name: p.name, maId: ids.size > 1 ? idP(p) : [...ids][0] || "", perioden: [] });
     weg.get(k).perioden.push({ von: iso(p.von), bis: iso(p.bis), selbst: !!art, antragId: p.antragId });
   }
   for (const [k, w] of weg) {
     const inZeit = (s) => w.perioden.find((p) => s.datum >= p.von && s.datum <= p.bis);
-    const sch = plan.filter((s) => namensSchluessel(s.name || "") === k && inZeit(s));
+    const sch = plan.filter((s) => passt(s, w) && inZeit(s));
     if (!sch.length) continue;
     sch.forEach((s) => gezaehlt.add(s));
     const t = schichtenText(sch), p = inZeit(sch[0]), selbst = sch.every((s) => inZeit(s).selbst);

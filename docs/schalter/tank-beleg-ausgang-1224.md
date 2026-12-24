@@ -19,3 +19,5 @@ Tout le serveur en panne, téléphone « en ligne » : l'app ne peut pas lire si
 - Un vrai refus n'est pas répété : l'Anfrage dit pourquoi ; la feuille rouverte rend la photo et la saisie.
 - Chaque envoi porte son compte : une autre personne sur le même téléphone ne le voit pas et ne l'envoie pas. Il part quand sa personne se reconnecte.
 - Plus de place sur le téléphone : la feuille reste ouverte avec la saisie, comme avant.
+
+- 24.12.2026 : la dernière valeur lue au serveur est gardée sur le téléphone (`v2:schalter_gemerkt`). App rouverte sans réseau, la clé répond donc comme avant la coupure ; éteinte au serveur, elle s'efface à la première lecture.

@@ -16,7 +16,7 @@
 //  (la même que la paie). Ce fichier ne la recalcule pas.
 // ============================================================
 import { arbeitsTageVon, istLeserFuer } from "../lohn/nachweis.js";
-import { abwesenheitInKraft } from "./regeln.js";
+import { abwesenheitInKraft } from "./regeln.js"; import { schichtenOhneNamensgleiche } from "../verwaltung/antragZuordnung.js";
 import { gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
 import { statusWirkung } from "../../lib/lohn.js";
@@ -36,8 +36,8 @@ export function urlaubArbeitKonflikte({ antraege = [], einsaetze = [], freigaben
   for (const a of Array.isArray(antraege) ? antraege : []) {
     if (!a || a.typ !== "urlaub" || !abwesenheitInKraft(a) || !a.von) continue;
     const von = String(a.von).slice(0, 10), bis = String(a.bis || a.von).slice(0, 10);
-    if (!arbeitJeName.has(a.name)) arbeitJeName.set(a.name, arbeitsTageVon(einsaetze, a.name, null, heute, istLeserFuer(ist, befund)));
-    const arbeit = arbeitJeName.get(a.name);
+    const maId = a.maId || a.mitarbeiterId || "", wer = `${maId}|${a.name}`, seine = schichtenOhneNamensgleiche(Array.isArray(einsaetze) ? einsaetze : [], maId);
+    if (!arbeitJeName.has(wer)) arbeitJeName.set(wer, arbeitsTageVon(seine, a.name, null, heute, istLeserFuer(ist, befund))); const arbeit = arbeitJeName.get(wer);
     const gesehen = new Set();
     for (const t of arbeit) {
       if (t < von || t > bis) continue;
@@ -46,7 +46,7 @@ export function urlaubArbeitKonflikte({ antraege = [], einsaetze = [], freigaben
     }
     const f = freigaben && a.id ? freigaben[a.id] : null;
     if (!f || f.status !== "abgelehnt") continue;
-    for (const e of Array.isArray(einsaetze) ? einsaetze : []) {
+    for (const e of seine) {
       if (!e || !gleicherName(e.name, a.name)) continue;
       const t = tagIso(e);
       if (!t || t < von || t > bis || gesehen.has(t)) continue;

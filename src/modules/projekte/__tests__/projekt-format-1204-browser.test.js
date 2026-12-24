@@ -268,7 +268,7 @@ for (const dunkel of [false, true]) {
       expect(m.rangHaut, "chaque ligne (Soll, Preis, Ist) au même haut d'une fonction à l'autre").toEqual([1, 1, 1]);
       expect(m.kopfMitte, "en-tête centré au-dessus de sa colonne").toBeLessThanOrEqual(1);
       expect(m.hoehen).toEqual([44]);
-      expect(m.lblZeilen, "« Soll (h) », « Preis €/h », « Ist (h) » + icône sur une ligne").toEqual([1, 1, 1]);
+      expect(m.lblZeilen, "« Soll (Std.) », « Preis €/Std. », « Ist (Std.) » + icône sur une ligne").toEqual([1, 1, 1]);
       expect(m.platzhalter, "aucun « — » ni « · » en filigrane").toEqual([]);
       expect(m.felder, "Budget, Personal, Anforderungen, von, bis : une seule hauteur").toEqual([44]);
       expect(m.ueberlauf, "aucun défilement horizontal dans le bloc").toBeLessThanOrEqual(0);
