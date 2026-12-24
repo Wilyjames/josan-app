@@ -44,8 +44,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
-import { laeuftAbListe } from "../../verwaltung/logic.js";
-import { ablaufSperrtFrage } from "../../verwaltung/ablaufSperrt1223.js";
+import { laeuftAbListe } from "../../verwaltung/logic.js"; import { ablaufSperrtFrage } from "../../verwaltung/ablaufSperrt1223.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
@@ -322,8 +321,7 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const re
     const belegeFehlen = anfragen.filter((a) => a.status !== "eingereicht" && belegFehlt(a))
       .map((a) => ({ id: a.id, mitarbeiter: a.mitarbeiter || a.name,
         datum: a.createdAt || a.datum || null }));
-    const sperrt = ablaufSperrtFrage(vw, mitarbeiter || [], new Date());
-    const dokAblauf = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter || [])
+    const sperrt = ablaufSperrtFrage(vw, mitarbeiter || [], new Date()); const dokAblauf = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter || [])
       .map((d) => ({ maName: d.maName, typ: d.typName, refId: d.id, tage: d.tage,
         // n154 : la date de peremption etait DEJA la (`ablaufAm`), le
         // producteur ne transmettait que le nombre de jours restants — donc
