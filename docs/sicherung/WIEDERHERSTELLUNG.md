@@ -88,5 +88,5 @@ select * from jsonb_populate_recordset(null::public.role_permissions, public.sic
 ```
 - Toutes les gardes d'`app_state` restent actives : un mois clos refuse aussi la restauration.
 - Une clé de paie se remet seulement avec le oui du propriétaire.
-- Pas pris : `backup:*` (des photos de photos), `event_log` (le journal), `auth` (mots de passe, chez Supabase), les fichiers de Storage.
+- Pas pris : `backup:*` (des photos de photos), `event_log` (le journal), `auth` (mots de passe, chez Supabase), les fichiers de Storage (leur copie à part : `DATEIEN-KOPIE.md`).
 - **Ces photos vivent dans la même base. Si la base entière est perdue, elles le sont aussi** : il faut la copie extérieure du § 3.

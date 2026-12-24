@@ -1,0 +1,29 @@
+# =============================================================================
+# SRV2-SCHNELL (24.12.2026) · Worker « josan-dateien-kopie » : chaque nuit, les fichiers neufs du casier kv-dateien vers R2.
+# SÉPARÉ de l'app et de « josan-sicherung » : lui seul détient la clé du projet. AUCUN SECRET ICI. Réglage : docs/sicherung/DATEIEN-KOPIE.md.
+# Rien n'est déployé par ce fichier : le déploiement est un geste à part, après le oui du propriétaire.
+# =============================================================================
+name = "josan-dateien-kopie"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false            # aucune adresse publique
+
+# Deux réveils en UTC, un seul travaille : 02:47 à Berlin, été comme hiver (workers/sicherung/src/uhr.js), une demi-heure après la base.
+[triggers]
+crons = ["47 0 * * *", "47 1 * * *"]
+
+[[r2_buckets]]
+binding = "SICHERUNG"
+bucket_name = "josan-sicherung"
+jurisdiction = "eu"
+
+[vars]
+# Le projet dont les fichiers sont copiés. Tant que la valeur n'est pas remplacée, le Worker s'arrête sans rien lire (voulu).
+SUPABASE_REF = "REF_A_REMPLACER"
+
+[observability]
+enabled = true
+
+[limits]
+cpu_ms = 300000

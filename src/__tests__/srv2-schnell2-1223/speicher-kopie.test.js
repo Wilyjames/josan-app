@@ -3,6 +3,7 @@
 //   ① compter n'écrit rien ; ② copier : chaque fichier une fois, chiffré, relu ; rejoué : rien de plus ; contenu changé : une copie de plus, l'ancienne reste ;
 //   ③ la preuve : compte et empreintes ; un fichier abîmé, manquant, neuf ou changé se voit ; ④ la source n'est que lue (GET et liste) ;
 //   ⑤ une erreur : pas de Verzeichnis ; ⑥ R2 : mêmes gestes, jamais d'écrasement.
+//   ⑦ la nuit (Worker) : au plus n fichiers, le reste la nuit suivante ; alarme ; une seule heure de Berlin ; ⑧ la remise : seulement ce que la base attend.
 //  DONNÉES INVENTÉES, aucun réseau.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -10,7 +11,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { schluesselpaarErzeugen } from "../../../scripts/sicherung/hybrid.mjs";
-import { kopieren, pruefen, supabaseQuelle, ordnerZiel, r2Ziel, sha } from "../../../scripts/sicherung/speicher-kopie.mjs";
+import { ordnerZiel, r2Ziel } from "../../../scripts/sicherung/speicher-kopie.mjs";
+import { BUCKET, kopieren, pruefen, sha, supabaseQuelle, supabaseSchreiben, zurueckgeben } from "../../../scripts/sicherung/speicher-kern.mjs";
+import { nachtDateien } from "../../../workers/dateien-kopie/src/nacht.js";
+import nachtWorker from "../../../workers/dateien-kopie/src/index.js";
+import { DATEIEN_BUCKET } from "../../lib/dateienSpeicher.js";
 
 const speicher = new Map(), stand = new Map(); let rufe = [], paar, fremd, wurzel;
 const setzen = (k, b, mitStand = true) => { speicher.set(k, Buffer.from(b)); if (mitStand) stand.set(k, sha(Buffer.from(b))); };
@@ -19,11 +24,12 @@ async function supabase(u, o = {}) {
   const url = new URL(u); rufe.push(`${o.method || "GET"} ${url.pathname.split("/").slice(1, 5).join("/")}`);
   if (url.pathname.startsWith("/storage/v1/object/list/")) {
     const { prefix, limit, offset } = JSON.parse(o.body), pre = prefix ? prefix + "/" : "", m = new Map();
-    for (const [k, b] of speicher) if (k.startsWith(pre)) { const rest = k.slice(pre.length), i = rest.indexOf("/"); if (i < 0) m.set(rest, { name: rest, id: "i", metadata: { size: b.length } }); else m.set(rest.slice(0, i), { name: rest.slice(0, i), id: null }); }
+    for (const [k, b] of speicher) if (k.startsWith(pre)) { const rest = k.slice(pre.length), i = rest.indexOf("/"); if (i < 0) m.set(rest, { name: rest, id: "i", metadata: { size: b.length, eTag: sha(b).slice(0, 32) } }); else m.set(rest.slice(0, i), { name: rest.slice(0, i), id: null }); }
     return antwort(200, JSON.stringify([...m.keys()].sort().slice(offset, offset + limit).map((n) => m.get(n))));
   }
   if (url.pathname === "/rest/v1/kv_dateien_stand") { const nach = url.searchParams.get("key")?.slice(3) ?? ""; return antwort(200, JSON.stringify([...stand].filter(([k]) => k > nach).sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(0, Number(url.searchParams.get("limit"))).map(([key, sha256]) => ({ key, sha256 })))); }
   const n = url.pathname.split("/kv-dateien/")[1].split("/").map(decodeURIComponent).join("/");
+  if (o.method === "POST") { if (speicher.has(n) && o.headers["x-upsert"] !== "true") return antwort(409, ""); speicher.set(n, Buffer.from(o.body)); return antwort(200, "{}"); }
   return speicher.has(n) ? antwort(200, speicher.get(n)) : antwort(404, "");
 }
 const quelle = () => supabaseQuelle("erfunden", "x", supabase);
@@ -77,4 +83,29 @@ describe("copie du casier kv-dateien", () => {
     for (const lauf of ["1", "2"]) expect((await kopieren({ quelle: wenig, ziel, oeffentlich: paar.oeffentlich, ja: true, lauf })).verzeichnis).toBe(true);
     expect(await pruefen({ quelle: wenig, ziel, privat: paar.privat })).toMatchObject({ lauf: "2", gleich: 1, ok: true }); await expect(ziel.legen([...fach.keys()][0], Buffer.from("x"))).rejects.toThrow(/412/); expect(r2).not.toContain("DELETE");
   }, 60000);
+  it("⑦ la nuit : 250 au plus, le reste ensuite ; un trou ou un trop gros fichier lève l'alarme ; une seule heure", async () => {
+    expect(BUCKET).toBe(DATEIEN_BUCKET); stand.set("file:erfunden-0002", sha(speicher.get("file:erfunden-0002"))); stand.delete("file:weg");
+    const o = new Map(), fach = { get: async (n) => (o.has(n) ? { arrayBuffer: async () => o.get(n) } : null), put: async (n, b, opt) => { expect(opt.onlyIf.get("If-None-Match")).toBe("*"); if (o.has(n)) return null; o.set(n, new Uint8Array(b)); return {}; },
+      list: async ({ prefix, cursor }) => { const k = [...o.keys()].filter((x) => x.startsWith(prefix)).sort(), i = Number(cursor || 0); return { objects: k.slice(i, i + 100).map((key) => ({ key })), truncated: i + 100 < k.length, cursor: String(i + 100) }; } };
+    const nacht = (tag, x = {}) => nachtDateien({ ref: "a".repeat(20), schluessel: "x", fach, oeffentlich: paar.oeffentlich, jetzt: new Date(`2026-12-${tag}T01:47:00Z`), holen: supabase, ...x });
+    expect(await nacht(10)).toMatchObject({ objekte: 625, kopiert: 250, fehlt_in_der_kopie: 375, verzeichnis: false, alarm: [] });
+    expect(await nacht(11)).toMatchObject({ kopiert: 250, schon_da: 250, verzeichnis: false }); rufe = [];
+    expect(await nacht(12)).toMatchObject({ kopiert: 125, schon_da: 500, verzeichnis: true, alarm: [] }); rufe = [];
+    expect(await nacht(13)).toMatchObject({ kopiert: 0, schon_da: 625, verzeichnis: true }); expect(rufe).not.toContain("GET storage/v1/object/kv-dateien");   // rien de neuf : aucun contenu relu, sans empreinte non plus
+    const ziel = { lesen: async (n) => o.get(n) || null, liste: async (p) => [...o.keys()].filter((k) => k.startsWith(p)) }; expect(await pruefen({ quelle: quelle(), ziel, privat: paar.privat, stichprobe: 20 })).toMatchObject({ ok: true });
+    setzen("file:gross", "x".repeat(5000)); expect((await nacht(14, { grenze: 4000 }))).toMatchObject({ zu_gross: 1, verzeichnis: false, alarm: [expect.stringMatching(/zu groß/)] }); stand.set("file:weg", sha("weg")); expect((await nacht(15)).alarm).toEqual(["1 fehlen im Dateispeicher"]); stand.delete("file:weg");
+    await expect(nacht(16, { ref: "REF_A_REMPLACER" })).rejects.toThrow(/SUPABASE_REF/); await expect(nacht(16, { oeffentlich: paar.privat })).rejects.toThrow(/PRIVATEN/);
+    const n = o.size; await nachtWorker.scheduled({ scheduledTime: Date.parse("2026-12-20T00:47:00Z") }, {}); await expect(nachtWorker.scheduled({ scheduledTime: Date.parse("2026-12-20T01:47:00Z") }, { SUPABASE_REF: "REF_A_REMPLACER", SICHERUNG_OEFFENTLICH: "{}" })).rejects.toThrow(/SUPABASE_REF/); expect(o.size).toBe(n);
+  }, 240000);
+  it("⑧ la remise : absent → revient ; supprimé exprès → non ; abîmé → seulement si demandé ; rien par-dessus ; compte annoncé obligatoire", async () => {
+    const ziel = ordnerZiel(path.join(wurzel, "z")), schreiben = supabaseSchreiben("erfunden", "x", supabase), Z = (o = {}) => zurueckgeben({ quelle: quelle(), ziel, privat: paar.privat, schreiben, ...o });
+    await kopieren({ quelle: quelle(), ziel, oeffentlich: paar.oeffentlich, ja: true, lauf: "1" }); const gut = new Map(speicher);
+    speicher.delete("file:erfunden-0010"); speicher.delete("foto:bom"); speicher.delete("file:erfunden-0011"); stand.delete("file:erfunden-0011"); speicher.set("file:erfunden-0012", Buffer.from("kaputt")); setzen("file:ganz-neu", "n"); speicher.delete("file:ganz-neu");
+    await kopieren({ quelle: quelle(), ziel, oeffentlich: paar.oeffentlich, ja: true, lauf: "2" });   // une nuit de plus APRÈS la perte : la remise les trouve quand même
+    const vor = new Map(speicher); expect(await Z()).toMatchObject({ fehlt_im_speicher: 3, beschaedigt: 1, ohne_kopie: 1, geplant: 2, zurueck: 0 }); expect((await Z({ ja: true, erwartet: 9 })).abbruch).toMatch(/rien/); expect(speicher).toEqual(vor);
+    expect(await Z({ ja: true, erwartet: 1, nur: "foto:bom" })).toMatchObject({ geplant: 1, zurueck: 1, fehler: 0 }); expect(await Z({ ja: true, erwartet: 1 })).toMatchObject({ zurueck: 1, fehler: 0, beschaedigt: 1 });
+    expect(speicher.get("file:erfunden-0010")).toEqual(gut.get("file:erfunden-0010")); expect(speicher.get("foto:bom")).toEqual(gut.get("foto:bom")); expect(speicher.has("file:erfunden-0011")).toBe(false); expect(String(speicher.get("file:erfunden-0012"))).toBe("kaputt");
+    expect(await Z({ ja: true, erwartet: 1, beschaedigte: true })).toMatchObject({ zurueck: 1, fehler: 0 }); expect(speicher.get("file:erfunden-0012")).toEqual(gut.get("file:erfunden-0012"));
+    await expect(schreiben("file:erfunden-0010", Buffer.from("x"), false)).rejects.toThrow(/409/); await expect(Z({ privat: paar.oeffentlich })).rejects.toThrow();
+  }, 240000);
 });

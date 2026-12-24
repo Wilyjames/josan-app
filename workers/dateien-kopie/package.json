@@ -1,0 +1,6 @@
+{
+  "name": "josan-dateien-kopie",
+  "private": true,
+  "type": "module",
+  "description": "SRV2 : copie chiffrée nocturne du casier kv-dateien vers R2. Rien n'est déployé par ce dépôt."
+}
