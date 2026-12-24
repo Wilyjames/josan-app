@@ -58,6 +58,7 @@ html[data-tastatur] .maapp .mx-sheet>.mx-sh-b:has(>.mx-btn.pri.full:last-child){
 html[data-tastatur] .maapp .mx-sheet>.mx-sh-b>.mx-btn.pri.full:last-child{position:sticky;bottom:0;z-index:1;box-shadow:0 0 0 10px var(--flaeche),0 24px 0 10px var(--flaeche)}
 }
 html[data-tastatur] .modal-bg .modal,html[data-tastatur] .modal-bg .modal-b{scroll-padding-bottom:84px}
+html[data-tastatur] .modal-bg .modal:has(.m-actions),html[data-tastatur] .modal-bg .modal-b:has(.m-actions){scroll-padding-bottom:140px}
 `;
 
 /** MA-TELEFON 24.12.2026 — LE GESTE FINAL RESTE EN BAS DE SA FEUILLE. « Abweichung melden » (App du Mitarbeiter) : « Melden » était sous le bord, sans et
