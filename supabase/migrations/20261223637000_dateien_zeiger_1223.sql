@@ -54,6 +54,13 @@ drop trigger if exists trg_12_kv_dateien_zeiger_garde on public.app_state;
 create trigger trg_12_kv_dateien_zeiger_garde before insert or update of value on public.app_state
   for each row when (new.key ~ '^(demo:)?file:') execute function public.kv_dateien_zeiger_garde();
 
+-- la sonde des gardes (dokumente_wache_probe) porte le jumeau de chaque garde d'app_state
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then perform public.dokumente_probe_wachen_angleichen(); end if;
+end
+$probe$;
+
 create or replace function public.kv_dateien_auslagern(p_max integer default 0, p_alter interval default interval '30 days')
  returns jsonb language plpgsql volatile security definer set search_path to ''
 as $f$

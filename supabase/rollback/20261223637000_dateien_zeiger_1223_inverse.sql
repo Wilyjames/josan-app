@@ -73,6 +73,13 @@ begin
 end
 $m637$;
 drop trigger if exists trg_12_kv_dateien_zeiger_garde on public.app_state;
+
+-- la sonde des gardes (dokumente_wache_probe) porte le jumeau de chaque garde d'app_state
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then perform public.dokumente_probe_wachen_angleichen(); end if;
+end
+$probe$;
 drop function if exists public.kv_dateien_zeiger_garde();
 drop function if exists public.kv_dateien_zurueckholen(text, text);
 drop function if exists public.kv_dateien_auslagern(integer, interval);
