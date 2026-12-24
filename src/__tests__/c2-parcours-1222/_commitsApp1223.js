@@ -3,6 +3,9 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "168c4e86904076ac9a0714c80b56ac17f3c2f64e",   // S1 24.12 : « Josan denkt mit » de nouveau visible au bas de chaque page (le titre, la phrase et « Lage öffnen » du 22.12.)
+  "2ffbceb2f191cb675ca84ed030e580c26ccb143c",   // A4 24.12 : « Auto · Kraftstoff » ouvert au téléphone (falte={false}), aucune ligne neuve
+  "d708c3b2daeb8064f701bea5b4df03cb411c0cd5",   // Z2 24.12 : « Material im Einsatz » ouvert au téléphone (falte={false}), aucune ligne neuve
   "1134f00b5c0b9147e642c7187db3c0fc0005ea4c",   // C4 24.12, relu par S1 : une ligne du Lohn-Monat redevient un tableau au téléphone (deux classes en moins) ; MaHeute.jsx intact
   "0910c2000a1cb4bd92eafc748ab21a53ba9b05a1",   // A6, lu le 24.12 : l'absence se lit au numéro de la personne (abwesenheit:nach_maid_1224, éteinte) ; un import et deux appels
   "2514f7a68e5d2b3c5f0f80c386b0ecd466516aa2",   // Z4 : le Lohn-Monat s'ouvre sur le volet Zeiterfassung quand la feuille y envoie
