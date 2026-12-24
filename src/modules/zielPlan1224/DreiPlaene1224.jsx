@@ -22,6 +22,7 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 
 function Plan({ p, a, namen, gewaehlt, onWahl }) {
   const anders = andereAls(p, a);
+  const eigene = p.tage.flatMap((t) => (t.besetzt ? t.personen.filter((x) => !x.extern) : [])), alleOffen = eigene.length > 0 && eigene.every((x) => x.nachweis !== "gueltig");   // alle offen : das sagt schon die Zeile « Nachweise », nicht noch einmal je Person
   return (
     <article className="zp-plan" data-plan={p.buchstabe} data-art={p.art} data-gewaehlt={gewaehlt ? "" : undefined} aria-label={`${tt("Plan")} ${p.buchstabe}: ${tt(p.titel)}`}>
       <header><span className="zp-buchstabe" aria-hidden="true">{p.buchstabe}</span><span className="zp-titel"><b>{tt(p.titel)}</b><small>{tt(p.bevorzugt)}</small></span></header>
@@ -40,7 +41,8 @@ function Plan({ p, a, namen, gewaehlt, onWahl }) {
             <span>{tt(t.name).slice(0, 2)} {t.datum.slice(0, 6)}</span>
             <span className="zp-leute">{t.besetzt ? t.personen.map((x, i) => (
               <span key={`${x.id || "x"}${i}`} data-extern={x.extern ? "" : undefined}>
-                {x.extern ? tt("Externe Verstärkung") : namen.get(x.id) || tt("eine Person")} <small>{x.rolle}{x.ruheDavor != null ? ` · ${tt("Ruhe")} ${x.ruheText.split(": ")[1]}` : ""}{!x.extern && x.nachweis !== "gueltig" ? <span data-offen="">{` · ${tt("Nachweis offen")}`}</span> : null}</small>
+                <span>{x.extern ? tt("Externe Verstärkung") : namen.get(x.id) || tt("eine Person")} <small>{x.rolle}</small></span>
+                <small>{x.ruheDavor != null ? `${tt("Ruhe")} ${x.ruheText.split(": ")[1]}` : ""}{!x.extern && !alleOffen && x.nachweis !== "gueltig" ? <span data-offen="">{x.ruheDavor != null ? " · " : ""}{tt("Nachweis offen")}</span> : null}</small>
               </span>
             )) : <span data-offen="">{tt("kein ganzes Team")}</span>}</span>
           </div>
