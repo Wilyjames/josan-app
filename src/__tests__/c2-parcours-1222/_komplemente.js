@@ -752,6 +752,7 @@ const K11_RECHNEN_APP = Object.freeze([
 /** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
 export const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    Object.freeze([" import { namenUngelesen } from \"../modules/verwaltung/nameUngelesen1223.js\";", ""]),   // A4 24.12 : l'import seul, déplacé par une réunion
     Object.freeze([", QUELLE, nichtAllesGeladen, LUECKE_TEXT", ""]),
     Object.freeze(["u,q", "u"]),
     Object.freeze(["(v,q", "(v"]),
@@ -789,11 +790,6 @@ export const MA3_QUELLE = Object.freeze({
     Object.freeze(["zahlOderStrich(dz.bilanz.in_bearbeitung)", "dz.bilanz.in_bearbeitung"]),
     Object.freeze(["zahlOderStrich(dz.bilanz.bearbeitet)", "dz.bilanz.bearbeitet"]),
     Object.freeze(["zahlOderStrich(dz.bilanz.archiviert)", "dz.bilanz.archiviert"]),
-  ]),
-  "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
-    Object.freeze([" import { leerSatz, QUELLE } from \"../../../lib/planUngelesen.js\";", ""]),
-    Object.freeze(["leerSatz(\"Noch keine Schicht ist zu Ende.\", QUELLE.plan)", "\"Noch keine Schicht ist zu Ende.\""]),
-    Object.freeze(["leerSatz(\"Noch kein Verlust zu verteilen.\")", "\"Noch kein Verlust zu verteilen.\""]),
   ]),
   "src/modules/ma-profil/ProfilMaquette.jsx": Object.freeze([
     Object.freeze(["Vom Büro ", ""]),
