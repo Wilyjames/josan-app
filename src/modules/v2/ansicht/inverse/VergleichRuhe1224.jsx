@@ -88,9 +88,9 @@ function Ruhe({ kinder }) {
   );
 }
 
-/** Le raccord dans l'hôte de l'onglet (ReglerSeite). Clé AUS, Zielsuche éteinte ou profil sans droit plan : les éléments d'hier, tels quels. */
-export function vergleichRuhe(...kinder) {
-  if (!vergleichRuheAn() || !v2InverseReelAn() || (v2InverseSichtAn() && !aktuellerLeser().darf.plan)) return <>{kinder.map((k, i) => <Fragment1224 key={i}>{k}</Fragment1224>)}</>;
-  return <Ruhe kinder={<>{kinder.map((k, i) => <Fragment1224 key={i}>{k}</Fragment1224>)}</>} />;
+/** Le raccord dans l'hôte de l'onglet (ReglerSeite) : `kinder` = ce que l'onglet rend, `aktiv` = l'onglet est ouvert.
+ *  Clé AUS, autre onglet, Zielsuche éteinte ou profil sans droit plan : `kinder`, le même élément. */
+export function vergleichRuhe(kinder, aktiv = true) {
+  if (!aktiv || !vergleichRuheAn() || !v2InverseReelAn() || (v2InverseSichtAn() && !aktuellerLeser().darf.plan)) return kinder;
+  return <Ruhe kinder={kinder} />;
 }
-const Fragment1224 = ({ children }) => children;

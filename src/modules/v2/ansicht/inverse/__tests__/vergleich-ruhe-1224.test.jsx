@@ -36,11 +36,12 @@ describe("le raccord", () => {
   const A = <p data-a="">eins</p>, B = <p data-b="">zwei</p>;
   it("clé éteinte : les éléments d'hier, tels quels, dans l'ordre", () => {
     expect(vergleichRuheAn()).toBe(false);
-    expect(renderToStaticMarkup(vergleichRuhe(A, B))).toBe('<p data-a="">eins</p><p data-b="">zwei</p>');
+    expect(renderToStaticMarkup(vergleichRuhe(<>{A}{B}</>))).toBe('<p data-a="">eins</p><p data-b="">zwei</p>');
     expect(vergleichRuheAn(() => { throw new Error("kaputt"); })).toBe(false);
+    const k = <>{A}{B}</>; expect(vergleichRuhe(k)).toBe(k); _readFromFuerBank({ [RUHE_SCHALTER]: "an" }); expect(vergleichRuhe(k, false)).toBe(k);   // le même élément ; un autre onglet : rien
   });
   it("clé allumée, Zielsuche éteinte : toujours les éléments d'hier (on ne cache pas ce qu'on ne sait pas résumer)", () => {
     _readFromFuerBank({ [RUHE_SCHALTER]: "an" }); expect(vergleichRuheAn()).toBe(true);
-    expect(renderToStaticMarkup(vergleichRuhe(A, B))).toBe('<p data-a="">eins</p><p data-b="">zwei</p>');
+    expect(renderToStaticMarkup(vergleichRuhe(<>{A}{B}</>))).toBe('<p data-a="">eins</p><p data-b="">zwei</p>');
   });
 });
