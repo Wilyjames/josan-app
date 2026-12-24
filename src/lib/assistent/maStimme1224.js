@@ -160,8 +160,16 @@ export function brichtDeutsch(roh) {
   const t = flach(roh); return /^(?:wann|wo|wen|mit wem|bis wann|wie lange|was|was fur \S+|welche\S* \S+|wie viele?\S*(?: \S+)?|wieviel\S*(?: \S+)?) (?:ich|wir|mein\S*)\b/u.test(t) || /\bwer (?:arbeiten|fahren)\b|\bdu \S+en\b|\bvon baustelle\b|\bzu mein\b|^buro frag/u.test(t) || (/ bitte$/u.test(t) && !MODAL.test(t) && !/^(?:sag|frag|meld|bestatig|zeig|schick|gib)/u.test(t)) || (/\b(?:ich|wir|i) (?:\S+ ){0,3}?(?:arbeiten|arbeit|kommen|fahren|schlafen|bestatigen|brauchen|wollen|haben|anrufen|machen|anfangen)\b/u.test(t) && !MODAL.test(t.split(/\b(?:ich|wir|i)\b/u)[0]) && !/\b(?:ich|wir) (?:muss|mussen|soll|kann|darf|mochte|will|werde|hab|habe|bin|sind)\b/u.test(t) && !/^wir\b/u.test(t));
 }
 const FREMD = ["fr", "en", "tr", "pl", "ro"];
+/** MA-3 (24.12) : les annonces de la journée, la phrase ENTIÈRE seulement (un mot de plus : l'autre chemin). La carte et son « Ja » suivent. */
+const GANZ = new Map(Object.entries({
+  "Ich bin vor Ort": "je suis sur place|je suis arrive|je suis arrivee|je suis sur le chantier|je suis au chantier|i am on site|i'm on site|i have arrived|i've arrived|i arrived|i am here|i'm here|geldim|buradayim|santiyedeyim|is yerindeyim|jestem na miejscu|jestem na budowie|dojechalem|dojechalam|przyjechalem|am ajuns|sunt la santier|sunt pe santier|sunt aici|ich da|bin da",
+  "Ich mache Feierabend": "j'ai fini|j'ai termine|j'ai fini ma journee|j'ai fini le travail|fin de journee|i'm done|i am done|i finished|i have finished|i'm finished|finished for today|done for today|isim bitti|paydos|mesaim bitti|skonczylem|skonczylam|koniec pracy|fajrant|am terminat|am terminat lucrul|am terminat munca|gata pe azi|ich schluss|ich fertig fur heute",
+  "Mein Team ist da": "mon equipe est la|l'equipe est la|tout le monde est la|my team is here|the team is here|everyone is here|everybody is here|ekibim burada|ekip burada|herkes burada|moj zespol jest|zespol jest na miejscu|wszyscy sa|wszyscy sa na miejscu|echipa mea este aici|echipa este aici|toti sunt aici|team da|alle da",
+}).flatMap(([satz, l]) => l.split("|").map((x) => [x, satz])));
+const JETZT = /(?:^(?:ok|okay|bonjour|hello|hi|merhaba|czesc|salut|buna)\s+)|(?:\s+(?:maintenant|now|simdi|teraz|juz|acum|deja|already|jetzt))$/gu;
 /** Une phrase du Mitarbeiter → la phrase allemande que Wily connaît, ou null. `kennt` : l'app comprend déjà la phrase telle quelle (l'allemand seulement). */
 export function maStimme(roh, { kennt = () => false } = {}) {
+  const ganz = GANZ.get(flach(roh).replace(JETZT, "").trim()); if (ganz && !/\?\s*$/u.test(String(roh))) return ganz;
   const de = ideen(roh, "de"); if (de) { const s = brichtDeutsch(roh) || de.da.has("ABEND") || (de.da.has("ENDE") && de.da.has("WANN") && !/^wann (?:hab|habe|mach|mache) ich\b/u.test(flach(roh))) || (de.da.has("JA") && /^(?:ich|mach)\b/u.test(flach(roh))) || !kennt(roh) ? satzAus(de) : null; if (s || kennt(roh)) return s && flach(s) !== flach(roh) ? s : null; }
   for (const l of FREMD) { const x = ideen(roh, l), s = x && satzAus(x); if (s) return s; } return null;
 }

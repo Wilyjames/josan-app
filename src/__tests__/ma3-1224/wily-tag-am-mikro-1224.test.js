@@ -8,7 +8,7 @@ vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), schalterAn:
 vi.mock("../../lib/woche.js", async (o) => { const w = await o(); return { ...w, weekEinsaetze: (x) => (x && x.test ? x.test : w.weekEinsaetze(x)) }; });
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { bueroBefehl, bueroLesen, mitBueroTueren } from "../../modules/assistent/handelnBuero.js"; import { auftragAusfuehren } from "../../lib/assistent/auftragLauf.js";
-import { maGeste } from "../../modules/assistent/voll1224/ma.js"; import { buchText } from "../../modules/assistent/voll1224/ma3.js"; import { uhrWorte, nahAmPlan } from "../../lib/assistent/uhrWorte1224.js"; import * as ZB from "../../modules/zeitbefund/zeiterfassung.js";
+import { maGeste } from "../../modules/assistent/voll1224/ma.js"; import { buchText } from "../../modules/assistent/voll1224/ma3.js"; import { maStimme } from "../../lib/assistent/maStimme1224.js"; import { uhrWorte, nahAmPlan } from "../../lib/assistent/uhrWorte1224.js"; import * as ZB from "../../modules/zeitbefund/zeiterfassung.js";
 
 const E = (id, name, maId, funktion, pi) => ({ id, sid: `s-${id}`, tag: 2, pi, von: "07:00", bis: "15:00", uhrzeit: "07:00-15:00", name, maId, baustelle: "Hanau", block: 0, net: 450, funktion, status: "Bestätigt" });
 const TEAM = [E("a", "Max Muster", "m1", "150 SA", 0), E("b", "Eva Probe", "m2", "200 HELFER", 1), E("c", "Udo Test", "m3", "100 SI", 2)];
@@ -30,6 +30,11 @@ describe("ce que l'on dit devient le bon geste", () => {
   it.each(["Wann habe ich Feierabend?", "Ich bin nicht vor Ort", "Ich bin gleich da", "Mein Team ist nicht da", "Alle sind da außer Udo", "Ist mein Team da?", "Wie viel habe ich von Montag bis Freitag gearbeitet?", "Ich bin krank", "da"])("pas un geste de la journée : %s", (s) => expect(["ma_vorort", "ma_feierabend", "ma_team", "ma_ist"]).not.toContain(maGeste(s) && maGeste(s).id));
   it("« ich bin morgen da » reste la réponse à la Schicht", () => expect(maGeste("Ich bin morgen da")).not.toMatchObject({ id: "ma_vorort" }));
   it("le texte du Bautagebuch", () => { expect(buchText("Schreib ins Bautagebuch, dass Gleis 3 gesperrt ist.")).toBe("Gleis 3 gesperrt ist"); expect(buchText("Bautagebuch: es regnet")).toBe("Es regnet"); expect(buchText("Schreib ins Bautagebuch")).toBe(""); });
+});
+
+describe("en six langues", () => {
+  it.each([["Je suis arrivé", "ma_vorort"], ["I'm on site now", "ma_vorort"], ["Geldim", "ma_vorort"], ["Jestem na miejscu", "ma_vorort"], ["Am ajuns", "ma_vorort"], ["Ich da", "ma_vorort"], ["J'ai fini", "ma_feierabend"], ["İşim bitti", "ma_feierabend"], ["Skończyłem", "ma_feierabend"], ["Am terminat", "ma_feierabend"], ["Everyone is here", "ma_team"], ["Wszyscy są", "ma_team"]])("%s", (s, id) => { const d = maStimme(s); expect(maGeste(d) && maGeste(d).id).toBe(id); });
+  it.each(["Je suis arrivé en retard", "Is everyone here?", "I'm done with this company"])("un mot de plus, une question : pas une annonce : %s", (s) => expect(["Ich bin vor Ort", "Ich mache Feierabend", "Mein Team ist da"]).not.toContain(maStimme(s)));
 });
 
 describe("les heures en mots", () => {
