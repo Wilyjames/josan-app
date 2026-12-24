@@ -10,10 +10,10 @@ Chef, 23.12., 19:40 : « Tout ça ne doit pas encombrer la page. Les trucs infor
 | Écran | Descend sous le travail |
 |---|---|
 | Wochenplan | les bandeaux qui informent seulement, sans bouton (Kosten), et les cartes du Zwilling |
-| Wirtschaft, Kosten & Erlöse, Baustellen-Postfach | la carte du Zwilling |
+| Wirtschaft, Kosten & Erlöse | la carte du Zwilling |
 | Fahrgemeinschaft | la carte de décision du bloc |
 
-**24.12., Chef : « tu me les remets dans tous les modules ».** Revenus à leur place d'avant : la question à Josan, la matrice des distances et les bandeaux à boutons du Wochenplan ; Alarme, Pilotage, Regeln et les notes de Rentabilität ; « Lohnkosten für die Statistik » de Lohn-Monat ; la Arbeitszeitregelung de Stammdaten ; « jetzt erinnern » de WhatsApp ; Lohn garde son Prüfassistent dans 24rem : sans cela le Lohn-Monat descend de 1 051 à 2 170.
+**24.12., Chef : « tu me les remets dans tous les modules ».** Revenus à leur place d'avant : la question à Josan, la matrice des distances et les bandeaux à boutons du Wochenplan ; Alarme, Pilotage, Regeln et les notes de Rentabilität ; « Lohnkosten für die Statistik » de Lohn-Monat ; la Arbeitszeitregelung de Stammdaten ; « jetzt erinnern » de WhatsApp ; Lohn (automatisch) : le Prüfassistent entier, plus de boîte de 24rem ; ses ajouts côte à côte, le Lohn-Monat à 1 566.
 
 ## Ce qui ne change pas
 Navigation, menu, téléphone, impression, données, droits, gestes. Les avertissements, un mode en cours et une saisie ouverte restent en haut.

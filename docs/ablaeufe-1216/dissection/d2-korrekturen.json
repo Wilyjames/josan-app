@@ -2,14 +2,14 @@
  "_zweck": "Corrections de la coordination appliquées par d2-zusammenfuehren.mjs après la fusion des lots (chaque correction relue dans le code, ligne citée).",
  "gestes": {
   "projekte.nachtragZahlungErfassen": {
-   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:910 torWache(\"nachtrag\") — correction relevée par le lot projekte2",
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:911 torWache(\"nachtrag\") — correction relevée par le lot projekte2",
    "peutAussi": [
     "master",
     "chefin"
    ]
   },
   "projekte.nachtragNachweisSetzen": {
-   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:941 torWache(\"nachtrag\") — correction relevée par le lot projekte2",
+   "droit": "src/lib/roles.js:1139 (nachtrag : master, chefin, projektmanager) ; porte src/modules/projekte/repository.js:942 torWache(\"nachtrag\") — correction relevée par le lot projekte2",
    "peutAussi": [
     "master",
     "chefin"

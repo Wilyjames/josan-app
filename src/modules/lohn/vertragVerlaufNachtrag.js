@@ -37,6 +37,7 @@ export function vertragVerlaufAusJournal(sd, ereignisse = []) {
     if (!ma || !ma.name) continue;
     const eigene = ev.filter((e) => gleicherName(nameVon(e), ma.name));
     if (!eigene.length) continue;
+    if (((sd && sd.mitarbeiter) || []).filter((m) => m && gleicherName(m.name, ma.name)).length > 1) { konflikte.push({ maId: ma.id, name: ma.name, grund: "Zwei Personen tragen diesen Namen, und das Journal nennt nur den Namen" }); continue; }
     let stand = { vertrag: id(eigene[0].vorher) || undefined }, grund = null;
     for (const e of eigene) {
       if (id(e.vorher) !== String(stand.vertrag || "")) { grund = `Journal ${tagVon(e.ts)} : vorher « ${id(e.vorher) || "—"} », die Kette hielt « ${stand.vertrag || "—"} »`; break; }

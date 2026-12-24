@@ -47,7 +47,7 @@
     [
      501,
      685,
-     "Eigentum der Maßnahme en lecture seule (marque du Kasten prioritaire, sinon import, sinon « unbekannt »). Einweisung : « Umschalten » Pflicht → einweisungPflichtSetzen l.555, choix de statut → einweisungSetzen l.573 (akteur + jetzt), ImpaktVorschau. Art der Arbeit / SiPla / Unterlagen et Betra par GeduldigesFeld onCommit → textFeldSetzen l.594/l.609 ; SchichtProjektierung montée avec drole de verlaufAkteur. Bemerkungen : « Hinzufügen » → bemerkungHinzufuegen l.639. NachweisPanel (si personen !== null) avec onLnwAendern l.677 qui ne réécrit que z.lnw (F12), onNachweisAendern/onPersonAendern/onAnrAendern/onKundeAendern transmis tels quels. Écritures toutes via onAendern, citées dans D1."
+     "Eigentum der Maßnahme en lecture seule (marque du Kasten prioritaire, sinon import, sinon « unbekannt »). Einweisung : « Umschalten » Pflicht → einweisungPflichtSetzen l.555, choix de statut → einweisungSetzen l.573 (akteur + jetzt), ImpaktVorschau. Art der Arbeit / SiPla / Unterlagen et Betra par GeduldigesFeld onCommit → textFeldSetzen l.594/l.609 ; SchichtProjektierung montée avec drole de verlaufAkteur. Bemerkungen : « Hinzufügen » → bemerkungHinzufuegen l.639. NachweisPanel (si personen !== null) avec onLnwAendern l.677 qui ne réécrit que z.lnw (F12), onNachweisAendern/onPersonAendern/onAnrAendern/onKundeAendern transmis tels quels. Écritures toutes via onAendern, citées dans D1. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

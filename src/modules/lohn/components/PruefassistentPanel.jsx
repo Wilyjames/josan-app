@@ -67,9 +67,10 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   const vergleich = vormonatVergleich({ monat, heute: heuteIso(), veraenderung: sim.veraenderung, veraenderungProzent: sim.veraenderungProzent });
   const jeMa = useMemo(() => {
     const m = new Map();
-    for (const a of anomalien) {
-      if (!m.has(a.name)) m.set(a.name, []);
-      m.get(a.name).push(a);
+    for (const a of anomalien) {   // zwei Personen mit demselben Namen : zwei Karten
+      const k = a.maId && anomalien.some((x) => x.name === a.name && x.maId && x.maId !== a.maId) ? `${a.name}#${a.maId}` : a.name;
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(a);
     }
     return [...m.entries()];
   }, [anomalien]);
@@ -274,7 +275,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             {jeMa.map(([name, liste]) => (
               <div key={name} className={"kf-item " + (liste.some((a) => a.schwere === "hoch") ? "rot" : "orange")}>
                 <div className="kf-item-h">
-                  <b className="kf-item-t">👤 {name}</b>
+                  <b className="kf-item-t">👤 {liste[0].name}</b>
                   <span className="grow" />
                   <span className="kf-chip grau">{liste.length} {tt("Punkt(e)")}</span>
                   <button className="linkbtn no-print"
@@ -306,7 +307,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                   );
                 })}
                 {erklaertFuer === name && (() => {
-                  const z = zeilen.find((x) => gleicherName(x.name, name)) || {};
+                  const z = zeilen.find((x) => liste[0].maId && x.maId === liste[0].maId) || zeilen.find((x) => gleicherName(x.name, liste[0].name)) || {};
                   const stundensatz = z.stunden > 0 ? Math.round((z.brutto / z.stunden) * 100) / 100 : 0;
                   const e = lohnErklaerung({ grundlohn: stundensatz, stunden: z.stunden });
                   return (

@@ -7,10 +7,10 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
+    "heute": "src/modules/lohn/pruefassistent.js:201 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:193 (lohnBlocker)",
     "fehlt_de": "Keine serverseitige oder zeitgesteuerte Erkennung: ohne geöffneten Schirm entsteht kein Befund. Anzuschließen wäre ein frist_cron vor Monatsende, der lohnZeilenAus/lohnAnomalien auf dem berechneten Monat fährt."
    },
    "signal": {
@@ -22,7 +22,7 @@
      "nr": 1,
      "geste": "lohn.anomalienErkennen",
      "titel_de": "Zeilen aus dem Lohnergebnis bauen und zwölf Regeln anwenden (Zukunft, 0 h, Überschneidung, ohne Durchführung, unbestätigt, doppelt, >14 h, abwesend, Zuschlag, AZK, Vorschuss, Kraftstoff, Vertrag, Zulage)",
-     "beleg": "src/modules/lohn/pruefassistent.js:200",
+     "beleg": "src/modules/lohn/pruefassistent.js:201",
      "schreibt": "nichts (reine Berechnung)",
      "profil": "lohn",
      "auch": [
@@ -30,13 +30,13 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/rechte.js:27",
-     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "stufen": {
       "1": "Der Zwilling meldet jeden Ursachencode mit den verantwortlichen Rollen (PRUEF_URSACHE) als Fakt in die geschützte Warteschlange – ohne Beträge, Namen oder maId.",
-      "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:560.",
+      "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:567.",
       "3": "Regler ohne Wirkung: keine Ausführung nach Ja; möglich wäre lohnKlaerungRepository-Anlage je Ursache, nach Bestätigung durch lohn.",
       "4": "Regler ohne Wirkung: Schutz paie (katalog.js:154) deckelt auf 1; nichts korrigiert sich selbst – die Regel ‚jamais un chiffre corrigé en douce‘ steht im Kopf.",
-      "5": "Regler ohne Wirkung: pruefGedaechtnis (src/modules/lohn/pruefassistent.js:620) zählt wiederkehrende Ursachen über drei Monate, aber nichts liest es, um Schwellen (LOHN_PRUEF_REGELN_STANDARD) zu lernen."
+      "5": "Regler ohne Wirkung: pruefGedaechtnis (src/modules/lohn/pruefassistent.js:627) zählt wiederkehrende Ursachen über drei Monate, aber nichts liest es, um Schwellen (LOHN_PRUEF_REGELN_STANDARD) zu lernen."
      },
      "ausfuehrung": {
       "1": "src/modules/zwillingZustand/lohnPruefung.js:36",
@@ -56,7 +56,7 @@
      "nr": 2,
      "geste": "lohn.beifahrerKopf",
      "titel_de": "Kopfsatz ‚Monat abschließbar?‘ mit blockierenden Ursachen",
-     "beleg": "src/modules/lohn/pruefassistent.js:590",
+     "beleg": "src/modules/lohn/pruefassistent.js:597",
      "schreibt": "nichts (Anzeige)",
      "profil": "lohn",
      "auch": [
@@ -64,7 +64,7 @@
       "qm"
      ],
      "rechtZeile": "src/modules/lohn/rechte.js:92",
-     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "stufen": {
       "1": "Regler ohne Wirkung: der Kopfsatz wird nur am Schirm gezeigt; der Zwilling meldet ‚abschließbar‘ nicht als eigenen Fakt (Regel monat_nicht_abschliessbar ist serverseitig vorgesehen, hier nicht gesendet).",
       "2": "Regler ohne Wirkung: kein Vorschlag ‚Monat jetzt schließen‘, wenn beifahrerKopf.abschliessbar true wird.",
@@ -82,7 +82,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/pruefassistent.js:590"
+      "beleg": "src/modules/lohn/pruefassistent.js:597"
      },
      "schutz": "S-katalog-paie-ablauf"
     }
@@ -99,7 +99,7 @@
     },
     {
      "nach": "D4 antraege.vorschussAbziehen",
-     "anschluss_de": "Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:363) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege."
+     "anschluss_de": "Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:369) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege."
     },
     {
      "nach": "Lohn-Klärung (klaerung.js)",
@@ -470,7 +470,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Änderung einer Einstellung im Lohn-Bereich.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2048"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2050"
    },
    "erkennung": {
     "heute": null,
@@ -493,7 +493,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:1050",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2048",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2050",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Glocke, kein Fakt – eine Regeländerung mit Geldwirkung bleibt still (anders als VMA/Kondition).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -539,7 +539,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Speichern der VMA-Regel in den Konditionen.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2233"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2235"
    },
    "erkennung": {
     "heute": null,
@@ -562,7 +562,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:748",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2233",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2235",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocke an chefin und lohn (src/modules/lohn/repository.js:806), aber kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -603,7 +603,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
    },
    "erkennung": {
     "heute": "src/modules/lohn/stundenlohnTabelle.js:96 (stundenlohnWeg entscheidet Grundbestand vs. Kondition)",
@@ -660,7 +660,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:867",
-     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocken an chefin/lohn, kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -706,7 +706,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Rücknahme einer Kondition mit Grund.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136"
    },
    "erkennung": {
     "heute": null,
@@ -729,7 +729,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:940",
-     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocken, kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -1262,7 +1262,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Manueller Lauf (kein Aufrufer außerhalb der Tests gefunden).",
-    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:61"
+    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:62"
    },
    "erkennung": {
     "heute": "src/modules/lohn/vertragVerlaufNachtrag.js:32",
@@ -1277,11 +1277,11 @@
      "nr": 1,
      "geste": "lohn.vertragVerlaufNachtragen",
      "titel_de": "Plan berechnen; mit anwenden unter lohn:vertrag_verlauf_nachtrag app:stammdaten schreiben, Verlauf",
-     "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:71",
+     "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:72",
      "schreibt": "app:stammdaten (vertragVerlauf) + Verlauf vertragsverlauf_nachgetragen",
      "profil": "lohn",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/vertragVerlaufNachtrag.js:68",
+     "rechtZeile": "src/modules/lohn/vertragVerlaufNachtrag.js:69",
      "schirm": null,
      "stufen": {
       "1": "Regler ohne Wirkung: Plan/Konflikte werden nicht gemeldet.",
@@ -1300,14 +1300,14 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:64"
+      "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:65"
      },
      "schutz": null
     }
    ],
    "endSignal": {
     "name": "Verlauf vertragsverlauf_nachgetragen",
-    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:75"
+    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:76"
    },
    "weiter": [],
    "weiter_soll": [],
@@ -1455,7 +1455,7 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    },
    "erkennung": {
     "heute": "src/modules/statistik/lohnkosten.js:476",
@@ -1463,7 +1463,7 @@
    },
    "signal": {
     "name": "Monat geschlossen (Promise des Abschlusses)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    },
    "schritte": [
     {
@@ -1478,7 +1478,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/statistik/lohnkosten.js:205",
-     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehler nur als Toast an den Schließenden.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -1503,7 +1503,7 @@
    ],
    "endSignal": {
     "name": "Invalidierung LOHNKOSTEN_QK",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    },
    "weiter": [
     "DL.statistik.lohnkostenAblegen"
@@ -1511,7 +1511,7 @@
    "weiter_soll": [],
    "verkettung_stufe": {
     "art": "geerbt",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    },
    "katalog_alt": [
     "monatsabschluss_lohn"
@@ -1651,7 +1651,7 @@
    "quelle": "D4",
    "eintrag": "antraege.vorschussEntscheiden: Glocke vorschuss_genehmigt an lohnSchreibRollen('lohn_abzuege')",
    "ablauf": "DL.lohn.pruefAnomalien",
-   "beleg": "src/modules/lohn/pruefassistent.js:363"
+   "beleg": "src/modules/lohn/pruefassistent.js:369"
   },
   {
    "quelle": "D4",
@@ -1684,8 +1684,8 @@
    "id": "vorschuss",
    "urteil": "ersetzt",
    "durch": null,
-   "beleg": "src/modules/lohn/pruefassistent.js:363",
-   "text_de": "Schritt 3 (personal_lohn, Abzug) wird im Los nur als Erkennung getragen: Regel ⑦ vorschuss_offen blockiert den Monat; der eigentliche Abzug liegt in antraege (D4 antraege.vorschussAbziehen), die Fälligkeit über vorschussImLohnMonat (src/modules/lohn/pruefassistent.js:665)."
+   "beleg": "src/modules/lohn/pruefassistent.js:369",
+   "text_de": "Schritt 3 (personal_lohn, Abzug) wird im Los nur als Erkennung getragen: Regel ⑦ vorschuss_offen blockiert den Monat; der eigentliche Abzug liegt in antraege (D4 antraege.vorschussAbziehen), die Fälligkeit über vorschussImLohnMonat (src/modules/lohn/pruefassistent.js:672)."
   }
  ],
  "schreibgesten": [
@@ -1810,10 +1810,10 @@
   },
   {
    "id": "lohn.vertragVerlaufNachtragen",
-   "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:71",
+   "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:72",
    "schreibt": "app:stammdaten (vertragVerlauf) + Verlauf",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/vertragVerlaufNachtrag.js:68"
+   "rechtZeile": "src/modules/lohn/vertragVerlaufNachtrag.js:69"
   },
   {
    "id": "statistik.lohnkostenHinterlegen",

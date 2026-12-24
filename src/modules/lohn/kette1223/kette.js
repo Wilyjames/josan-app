@@ -75,6 +75,11 @@ const jeName = (D, schichten, text) => {
   for (const s of schichten) { const k = s.maId || s.name; const v = je.get(k) || { maId: s.maId || null, name: s.name, n: 0 }; v.n += 1; je.set(k, v); }
   return [...je.values()].sort((a, b) => b.n - a.n).map((v) => person(D, { ...v, text: text(v.n) }));
 };
+/** Qui est nommé dans `l` ({ maId, name }) : par l'id ; par le nom seulement si l'id n'est pas celui d'une autre ligne du mois. Deux homonymes : ce qui est à l'un n'est pas à l'autre. */
+const nennt = (D, z, l) => {
+  const id = (A) => txt(A.maId || lohnZeileFreigabeId(D.sd, A.name, A)), zeilen = new Set(z.map(id)), ids = new Set(l.map((x) => txt(x.maId)).filter(Boolean)), namen = new Set(l.filter((x) => !zeilen.has(txt(x.maId))).map((x) => txt(x.name).toLowerCase()).filter(Boolean));
+  return (A) => ids.has(id(A)) || namen.has(txt(A.name).toLowerCase());
+};
 /** Ce qu'une étape sait dire d'elle-même : { offen, grund, personen, geste, fehlt } ; `offen` null = pas lu. */
 const JE = {
   stunden(D, { heute, laeuft }) {
@@ -137,8 +142,8 @@ const JE = {
     const z = D.res && liste(D.res.rows); if (!z || !D.freigaben) return { offen: null };
     const ohne = z.filter((A) => !istFreigegeben(D.freigaben, monat, lohnZeileFreigabeId(D.sd, A.name, A), A));
     // la porte de l'écran juge par personne : sans Stundensatz, avec une Klärung ou un document manquant, elle refuse ; qui a encore une heure ou une retenue ouverte attend aussi
-    const hat = new Set(vorher.flatMap((v) => v.personen || []).flatMap((p) => [p.maId, txt(p.name).toLowerCase()]).filter(Boolean)), alle = (liste(D.klaerungen) || []).some((f) => !txt(f.name));
-    const id = (A) => A.maId || lohnZeileFreigabeId(D.sd, A.name, A), hatOffen = (A) => alle || hat.has(A.maId) || hat.has(txt(A.name).toLowerCase());
+    const hat = nennt(D, z, vorher.flatMap((v) => v.personen || [])), alle = (liste(D.klaerungen) || []).some((f) => !txt(f.name));
+    const id = (A) => A.maId || lohnZeileFreigabeId(D.sd, A.name, A), hatOffen = (A) => alle || hat(A);
     // jeder Grund wird genannt : wer keinen Stundensatz hat und dessen Dokumente fehlen, ist im Bildschirm Lohn-Monat auch gesperrt
     const gruende = (A) => [+A.ohneSatz > 0 ? "ohne Stundensatz" : "", D.sperren && D.sperren.has(id(A)) ? (D.ungeprueft && D.ungeprueft.has(id(A)) ? "Dokumente nicht geprüft" : "Dokumente nicht in Ordnung") : ""].filter(Boolean);
     // pourquoi une Freigabe déjà donnée ne vaut plus : reprise par quelqu'un (avec sa raison), ou l'heure ou le taux a changé depuis. Reprise : jamais dans un Ja groupé, quelqu'un avait une raison
@@ -161,8 +166,7 @@ const JE = {
   },
   abrechnung(D, { monat }) {
     const a = liste(D.abrechnungen), z = D.res && liste(D.res.rows); if (!a || !z) return { offen: null };
-    const da = new Set(a.filter((x) => x && x.monat === monat).flatMap((x) => [txt(x.maId), txt(x.name).toLowerCase()]).filter(Boolean));
-    const ohne = z.filter((A) => !da.has(txt(lohnZeileFreigabeId(D.sd, A.name, A))) && !da.has(txt(A.name).toLowerCase()));
+    const da = nennt(D, z, a.filter((x) => x && x.monat === monat)), ohne = z.filter((A) => !da(A));
     return { offen: ohne.length, zahl: z.length, leer: !z.length, grund: ohne.length ? [mz(ohne.length, "Person hat ihre Abrechnung noch nicht", "Personen haben ihre Abrechnung noch nicht")] : [],
       personen: ohne.map((A) => person(D, { maId: A.maId || null, name: A.name, text: "Abrechnung fehlt" })), geste: { text: "Abrechnungen hochladen", view: "lohn", anker: null } };
   },

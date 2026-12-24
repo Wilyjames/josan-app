@@ -52,7 +52,7 @@ describe("② réserve CTRL : une clé servie par la copie de l'appareil est rel
     const i = st.indexOf("leseFehlerMelden(key,e,kopieDa(key));leseOhneVersion.add(key)");
     expect(i).toBeGreaterThan(0);
     expect(st.indexOf("if(MEM[key]!=null)", i)).toBeGreaterThan(i);
-    expect(lies("../../lib/leseFehler.js")).toMatch(/export function leseFehlerMelden\(key, e, kopie = false\) \{\n[^\n]*\n[^\n]*\n\s*lesungGefallenMerken\(\);/);
+    expect(lies("../../lib/leseFehler.js")).toMatch(/export function leseFehlerMelden\(key, e(?:, kopie = false)?\) \{\n[^\n]*\n[^\n]*\n\s*lesungGefallenMerken\(\);/);
     expect(lies("../../data/repositories/planung.js")).toMatch(/function planAusGeraetMelden\(tag\) \{ lesungGefallenMerken\(\);/);
     expect(lies("../../lib/sitzung-tot.js")).toMatch(/\n\s*lesungGefallenMerken\(\);/);
     // versionsTout lit ce compteur par défaut

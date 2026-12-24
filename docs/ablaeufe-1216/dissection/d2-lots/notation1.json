@@ -37,7 +37,7 @@
     [
      1,
      300,
-     "Backend kv sur state:notation ; notenMonateFrei (verrou mois clos via abschlussRepository.istGeschlossen l.79) ; identifiants de cloche MELDUNG_BITTE/ISSUE/ANTWORT ; bitteUmStellungnahme envoie la cloche stellungnahme_offen à ma:<id> (l.122) ; zieheMeldungenZurueck retire bitte+issue (l.142) ; spure = logEreignis domaene notation (l.165) ; regelnSpeichern écrit regeln (l.236) + Verlauf bewertungsregeln_geaendert, regelnZuruecksetzen motif obligatoire (l.254) ; bewertungHinzufuegen idempotent par id/clientRequestId écrit bewertungEreignisse (l.294). Aucune garde de rôle dans ces méthodes kv (la porte torWache est plus bas)."
+     "Backend kv sur state:notation ; notenMonateFrei (verrou mois clos via abschlussRepository.istGeschlossen l.79) ; identifiants de cloche MELDUNG_BITTE/ISSUE/ANTWORT ; bitteUmStellungnahme envoie la cloche stellungnahme_offen à ma:<id> (l.122) ; zieheMeldungenZurueck retire bitte+issue (l.142) ; spure = logEreignis domaene notation (l.165) ; regelnSpeichern écrit regeln (l.236) + Verlauf bewertungsregeln_geaendert, regelnZuruecksetzen motif obligatoire (l.254) ; bewertungHinzufuegen idempotent par id/clientRequestId écrit bewertungEreignisse (l.294). Aucune garde de rôle dans ces méthodes kv (la porte torWache est plus bas). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -52,7 +52,7 @@
     [
      901,
      1200,
-     "schuldEntscheiden : garde nommé + motif (schuldEntscheidungFehler), idempotence du second tap, malus verursacherEreignis si verschuldet, verrou mois, sSet l.950, Verlauf schuldfrage_entschieden, retrait bitte + cloche stellungnahme_entschieden à ma:<id> (l.990) ou, au retour à offen, retrait de l issue (l.1008) et nouvelle bitte ; bewertungLoeschen (rôle darfNoteKorrigieren, motif, mois clos l.1047, sSet l.1050) ; stellungnahmeLoeschen (motif, verrou, sSet l.1092, retrait de toutes les cloches l.1100) ; maSperre refuse le compte mitarbeiter ; façade sérialisée seriellesRepository avec torWache(\"notation\") sauf cascades bewertungZuruecknehmen/Einmalig/puenktlichkeitBuchen/Stornieren (l.1177-1179). Seed démo commence. Aucun niveau d autonomie lu."
+     "schuldEntscheiden : garde nommé + motif (schuldEntscheidungFehler), idempotence du second tap, malus verursacherEreignis si verschuldet, verrou mois, sSet l.950, Verlauf schuldfrage_entschieden, retrait bitte + cloche stellungnahme_entschieden à ma:<id> (l.990) ou, au retour à offen, retrait de l issue (l.1008) et nouvelle bitte ; bewertungLoeschen (rôle darfNoteKorrigieren, motif, mois clos l.1047, sSet l.1050) ; stellungnahmeLoeschen (motif, verrou, sSet l.1092, retrait de toutes les cloches l.1100) ; maSperre refuse le compte mitarbeiter ; façade sérialisée seriellesRepository avec torWache(\"notation\") sauf cascades bewertungZuruecknehmen/Einmalig/puenktlichkeitBuchen/Stornieren (l.1177-1179). Seed démo commence. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1201,

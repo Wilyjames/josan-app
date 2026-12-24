@@ -96,7 +96,7 @@
     [
      1,
      136,
-     "Reine LN-Statistik: FENSTER 6, MINDEST_FAELLE 3 (fest im Code, kein Regler), VERGLEICH kunde/modell angewandt, leistungsart nicht erfasst; Grenzen-Texte; motivLabel aus ABLEHNUNG_GRUENDE. faelleAusKlassisch bildet Faelle aus lnWarteschlange-Dossiers und Verlauf ln_abgelehnt (Motiv aus grundId), Muster aus heutigen Kundenstammdaten. Schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Reine LN-Statistik: FENSTER 6, MINDEST_FAELLE 3 (fest im Code, kein Regler), VERGLEICH kunde/modell angewandt, leistungsart nicht erfasst; Grenzen-Texte; motivLabel aus ABLEHNUNG_GRUENDE. faelleAusKlassisch bildet Faelle aus lnWarteschlange-Dossiers und Verlauf ln_abgelehnt (Motiv aus grundId), Muster aus heutigen Kundenstammdaten. Schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      137,
@@ -106,7 +106,7 @@
     [
      226,
      346,
-     "statistik(faelle,kontext,quellen): ohne Kunde/Modell leere Aussage, filtert vergleichbare Faelle vor Datum, Fenster der 6 juengsten, zaehlt Motive pro Dossier, Grenzen; aussage nur ab 3 Faellen und wenn alle Rueckgaben bekannt. Reine Anzeige in der Erfahrung-Karte, keine Personen, keine Autonomie, kein Ereignis."
+     "statistik(faelle,kontext,quellen): ohne Kunde/Modell leere Aussage, filtert vergleichbare Faelle vor Datum, Fenster der 6 juengsten, zaehlt Motive pro Dossier, Grenzen; aussage nur ab 3 Faellen und wenn alle Rueckgaben bekannt. Reine Anzeige in der Erfahrung-Karte, keine Personen, keine Autonomie, kein Ereignis. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -181,17 +181,17 @@
    ]
   },
   "src/lib/ketten/erneuerung.js": {
-   "lignes": 242,
+   "lignes": 244,
    "tranches": [
     [
      1,
-     135,
-     "Fuenf Fristketten (Schalter smart.vorschau_kette): erneuerung_nachweis (verwaltung), erneuerung_tuev (fuhrpark), erneuerung_fuehrerschein (fuhrpark), erneuerung_material (material), je zwei todoSpeichern-Aufgaben (erneuern kern + einsaetze_sichern einsatzleiter); ersatz_schichten (einsatzleiter suchen, verwaltung nachweis pruefen). Kette-ID = objektId klein, Pflicht ohne_objekt. ERNEUERUNG_AUFGABEN_KETTEN fuer repository.js. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     137,
+     "Fuenf Fristketten (Schalter smart.vorschau_kette): erneuerung_nachweis (verwaltung), erneuerung_tuev (fuhrpark), erneuerung_fuehrerschein (fuhrpark), erneuerung_material (material), je zwei todoSpeichern-Aufgaben (erneuern kern + einsaetze_sichern einsatzleiter); ersatz_schichten (einsatzleiter suchen, verwaltung nachweis pruefen). Kette-ID = objektId klein, Pflicht ohne_objekt. ERNEUERUNG_AUFGABEN_KETTEN fuer repository.js. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     136,
-     242,
-     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     138,
+     244,
+     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -301,7 +301,7 @@
     [
      1,
      150,
-     "Tuer der Handlungsketten (state:ketten, KV), Bereich kette (roles.js:1721 master/chefin/einsatzleiter/teamleiter). Grundsatz kein Effekt ohne Ja; SAMMEL_JA_ERLAUBT false. aufSchreiben invalidiert Query ketten. KETTEN_DEFINITIONEN: abwesenheit, baustellenende, neuer_auftrag, aufnahme, audit_probe + fuenf Erneuerungsketten. AUFGABEN_KETTEN mit deterministischer id/pflicht/titel je Aufgabenkette; folgeAufgabenKette fuer funktion_folge."
+     "Tuer der Handlungsketten (state:ketten, KV), Bereich kette (roles.js:1721 master/chefin/einsatzleiter/teamleiter). Grundsatz kein Effekt ohne Ja; SAMMEL_JA_ERLAUBT false. aufSchreiben invalidiert Query ketten. KETTEN_DEFINITIONEN: abwesenheit, baustellenende, neuer_auftrag, aufnahme, audit_probe + fuenf Erneuerungsketten. AUFGABEN_KETTEN mit deterministischer id/pflicht/titel je Aufgabenkette; folgeAufgabenKette fuer funktion_folge. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -331,17 +331,17 @@
     [
      862,
      1001,
-     "schrittAusfuehren (immer durch Menschen ausgeloest, auch bei Stufe 4 kein automatischer Aufruf in dieser Datei): lageLesen, frischeBasis, schrittAusfuehrbar; Refus schon_erledigt/abgebrochen ohne Schreibung, sonst Schritt blockiert + Verlauf kette_schritt_blockiert. AUSFUEHRER bzw. folgeAusfuehren, Stand erledigt/fehlgeschlagen, neue Basis, sSet state:ketten, eineHandMessen (Historie fuer Regler), Verlauf kette_schritt_erledigt/fehlgeschlagen. schrittWiederholen. schrittZurueckziehen Beginn: Grund Pflicht, schrittUmkehrbar, plan_ersetzen via ersatzZurueck + writeWeekZusammengefuehrt."
+     "schrittAusfuehren (immer durch Menschen ausgeloest, auch bei Stufe 4 kein automatischer Aufruf in dieser Datei): lageLesen, frischeBasis, schrittAusfuehrbar; Refus schon_erledigt/abgebrochen ohne Schreibung, sonst Schritt blockiert + Verlauf kette_schritt_blockiert. AUSFUEHRER bzw. folgeAusfuehren, Stand erledigt/fehlgeschlagen, neue Basis, sSet state:ketten, eineHandMessen (Historie fuer Regler), Verlauf kette_schritt_erledigt/fehlgeschlagen. schrittWiederholen. schrittZurueckziehen Beginn: Grund Pflicht, schrittUmkehrbar, plan_ersetzen via ersatzZurueck + writeWeekZusammengefuehrt. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1002,
      1151,
-     "schrittZurueckziehen Rest: bestaetigung_anfordern -> notificationsRepository.zurueckziehen, Aufgabenschritte -> todoLoeschen mit Grund, sonst nicht_umkehrbar; Schritt zurueck auf zu_genehmigen mit freigabe null (neues Ja Pflicht, S066-8), Basis neu, Verlauf kette_schritt_zurueckgezogen. abbrechen: Grund Pflicht, nur Profil mit Recht kette (darfSchreiben), abgebrochen-Eintrag, Verlauf kette_abgebrochen. dossierStand Beginn: Bestaetigung des Ersatzes aus bestaetigungRepository.list (sKey, wochenEintrag)."
+     "schrittZurueckziehen Rest: bestaetigung_anfordern -> notificationsRepository.zurueckziehen, Aufgabenschritte -> todoLoeschen mit Grund, sonst nicht_umkehrbar; Schritt zurueck auf zu_genehmigen mit freigabe null (neues Ja Pflicht, S066-8), Basis neu, Verlauf kette_schritt_zurueckgezogen. abbrechen: Grund Pflicht, nur Profil mit Recht kette (darfSchreiben), abgebrochen-Eintrag, Verlauf kette_abgebrochen. dossierStand Beginn: Bestaetigung des Ersatzes aus bestaetigungRepository.list (sKey, wochenEintrag). · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1152,
      1313,
-     "dossierStand Rest: beobachtet aus Todo-Status erledigt/geprueft je zugewiesenem Schritt, dossierAbschluss, ersatzSichtbarkeit. kettenRepository = seriellesRepository mit torWache(kette). Lektion-Schritte (lektion_beachten_ln/unterkunft/material) nur fuer baustellenende, Schalter ketten.ja_an_ersatz, Import funktion_folge (tagesbericht/ablaufKette.js). Schalter ketten:bestaetigung_nach_senden_1130 fuegt Vorbedingung ersatz_plan_gesendet (zelleBestaetigbar, state:wa) ein; ersatzZiel fuer Glocke. Import eineHandLesen/eineHandMessen am Ende. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "dossierStand Rest: beobachtet aus Todo-Status erledigt/geprueft je zugewiesenem Schritt, dossierAbschluss, ersatzSichtbarkeit. kettenRepository = seriellesRepository mit torWache(kette). Lektion-Schritte (lektion_beachten_ln/unterkunft/material) nur fuer baustellenende, Schalter ketten.ja_an_ersatz, Import funktion_folge (tagesbericht/ablaufKette.js). Schalter ketten:bestaetigung_nach_senden_1130 fuegt Vorbedingung ersatz_plan_gesendet (zelleBestaetigbar, state:wa) ein; ersatzZiel fuer Glocke. Import eineHandLesen/eineHandMessen am Ende. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
