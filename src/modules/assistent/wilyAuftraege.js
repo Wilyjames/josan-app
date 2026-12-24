@@ -1,16 +1,11 @@
 // S2 24.12 — CE QUE WILY A FAIT : la porte de l'onglet « Aufträge » (écran neuf de Wily, MAQUETTE). Elle lit le livre des ordres, dit ce qui se défait
 // encore, et le défait par les MÊMES portes que le bouton de la carte. Elle n'affiche rien et ne décide rien.
-import { auftraegeLesen, STAND } from "../../lib/assistent/auftraege.js"; import { rueckgaengigPlan, rueckgaengigAusfuehren, gefallenerSchritt } from "../../lib/assistent/auftragLauf.js"; import { laufFinden } from "../../lib/assistent/laufSpeicher1224.js";
+import { auftraegeLesen, schonAlsAuftrag, STAND } from "../../lib/assistent/auftraege.js"; import { rueckgaengigPlan, rueckgaengigAusfuehren, gefallenerSchritt } from "../../lib/assistent/auftragLauf.js"; import { laufFinden } from "../../lib/assistent/laufSpeicher1224.js";
 import { geraeteSpeicher } from "../smart/speicher.js"; import { mitBueroTueren } from "./handelnBuero.js"; import { mitKontoTueren, gegenAuftrag } from "./handelnKonto.js"; import { mitVollTueren } from "./vollHandelnTueren.js";
 import { ENTWURF_PRAEFIX } from "./handeln.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 export const WILY_STAND = Object.freeze({ [STAND.OFFEN]: "Wartet auf dein Ja", [STAND.ERLEDIGT]: "Ausgeführt", [STAND.VERWORFEN]: "Verworfen", [STAND.GESCHEITERT]: "Nicht ausgeführt", zurueck: "Zurückgenommen" });
-
-/** Un « Ja » laisse deux lignes au livre : le brouillon soldé, et l'ordre exécuté (même titre, même phrase, pas plus tôt). Une seule se montre : l'ordre, lui
- *  sait se défaire. Un brouillon sans son ordre reste : il est seul à le dire. */
-const schonAlsAuftrag = (l) => (a) => txt(a.titel).startsWith(ENTWURF_PRAEFIX) && [STAND.ERLEDIGT, STAND.GESCHEITERT].includes(txt(a.stand))
-  && l.some((b) => b && b !== a && txt(b.person) === txt(a.person) && txt(b.titel) === txt(a.titel).slice(ENTWURF_PRAEFIX.length) && txt(b.frage) === txt(a.frage) && txt(b.zeit) >= txt(a.zeit));
 
 /** Les ordres, le plus récent d'abord ; `null` : le livre n'est pas lu (à dire, jamais « aucun »). Une ligne :
  *  `{ id, titel, frage, zeit, stand, standText, grund, zurueck: [phrases de ce que le retour ferait] }` ; `zurueck` vide : rien à défaire d'ici. */

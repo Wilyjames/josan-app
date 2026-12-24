@@ -6,7 +6,7 @@
 //   ④ « Für dich » : AUS, pas encore lu, Nur-Ansicht = l'objet reçu ; AN = le groupe « Wartet auf dein Ja » en tête, compté, qui mène au chat ;
 //   ⑤ ce que l'habit lit (zeichen.js) est vraiment écrit par AuftragKarte ;
 //   ⑥ le chat : l'accueil et ses quatre questions, le champ d'AssistentFrage ; une question apportée part tout de suite ;
-//   ⑦ les portes vues de Team ; ⑧ le montage dans App.jsx et dans Team ; ⑨ le style reste sous #wily-faden.
+//   ⑦ les portes vues de Team ; ⑧ le montage dans App.jsx et dans Team ; ⑨ le style reste sous #wily-faden ; ⑩ le menu de l'avatar, Team déjà ouvert.
 //  Monde inventé (s8-welt). Rendu par renderToStaticMarkup ; le doigt, le clavier et le défilement : le banc commun (vraie app), hors de ce fichier.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -20,15 +20,19 @@ import { AUFTRAEGE_KEY } from "../../../lib/assistent/auftraege.js";
 import { VERLAUF_KEY } from "../../../lib/assistent/gedaechtnis.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { hasTeuer } from "../../../../scripts/lib/css-has-eben.mjs";
+import { leichtText } from "../../../lib/assistent/leicht1224.js";
+import { VERLAUF } from "../../assistent/handelnBueroHilfe.js";
 import { welt as s8Welt, MALIK, woche } from "../../../lib/assistent/__tests__/s8-welt.js";
 import TeamChats from "../../maTeamB1/TeamChats.jsx";
 import TeamFuerDich from "../../maTeamB1/TeamFuerDich.jsx";
 import { chatsZeilen, chatsZahlen } from "../../maTeamB1/chatsZeilen.js";
 import { FUER_DICH_LEER } from "../../maTeamB1/useTeamFuerDich.js";
+import { zurueckGeste } from "../../maTeamB1/teamZurueckGeste.js";
+import { rueckTasteEinrichten } from "../../maB3/rueckTaste.js";
 import { WILY_FADEN_SCHALTER, wilyFadenAn, wilyFadenSetzen } from "../schalter.js";
-import { mitWilyZeile, mitWilyFuerDich, wilyZeile } from "../imTeam.js";
+import { mitWilyZeile, mitWilyFuerDich, nachDerFeuille, wilyZeile } from "../imTeam.js";
 import { letzteAntwort, wartetAufJa } from "../vorschau.js";
-import { spalteGeht, standBreit, standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "../zeichen.js";
+import { schrittWort, spalteGeht, standBreit, standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "../zeichen.js";
 import { tuerenImTeam } from "../tueren.js";
 import { WILY_BEISPIELE } from "../ersteFragen.js";
 import WilyFaden from "../WilyFaden.jsx";
@@ -104,6 +108,12 @@ describe("⑤ ce que l'habit lit dans une phrase", () => {
     expect(standWort("Entwurf — so nicht möglich")).toBe("So nicht möglich"); expect(zustandFuer("Dein Auftrag")).toBe("da"); expect(zustandFuer("Schon erledigt, nichts mehr zu tun")).toBe("fertig"); expect(zeilenRolle("Grund")).toBe("");
     for (const [t, z, breit] of [["Entwurf — wartet auf dein Ja", "wartet", false], ["Noch nicht gesendet. Drück auf „Ja“.", "wartet", true], ["Noch nicht gesendet. So geht es nicht.", "da", true], ["Schon erledigt, nichts mehr zu tun", "fertig", true], ["Dein Auftrag", "da", false], ["Es fehlt noch etwas", "da", false]]) { expect(zustandFuer(t), t).toBe(z); expect(standBreit(t), t).toBe(breit); }
     for (const anker of ["assistent.befehl.entwurf", "assistent.befehl.vorschau", "assistent.befehl.ja", "assistent.befehl.nein"]) expect(html).toContain(`data-anker="${anker}"`);
+  });
+  it("l'étape de la trace se dit dans les mots que l'app a déjà pour elle ; toute autre étape reste telle quelle", () => {
+    expect(schrittWort(VERLAUF)).toBe(leichtText(VERLAUF)); expect(schrittWort(VERLAUF)).toBe("Das wird gespeichert"); expect(fs.readFileSync("src/lib/assistent/auftragKatalog.js", "utf8")).toContain(`"${VERLAUF}"`);
+    for (const t of ["Deine Frage an das Büro senden; die Antwort steht unter Anträge", "Das wird gespeichert", "", null]) expect(schrittWort(t), String(t)).toBeNull();
+    const befehl = { titel: "Frage an das Büro", wartetAufJa: true, pruefungen: [], auftrag: { id: "x", vorschau: ["Deine Frage senden", VERLAUF] }, entwurf: { art: "buero", zeilen: [] } }, html = r(h(AuftragKarte, { befehl, stand: "offen", onJa() {}, onNein() {} }));
+    expect([...html.match(/<ol class="jab-vorschau"[^>]*>(.*?)<\/ol>/)[1].matchAll(/<li>([^<]*)<\/li>/g)].map((m) => schrittWort(m[1]))).toEqual([null, "Das wird gespeichert"]);
   });
   it("l'icône d'un fait", () => {
     const F = { "07:00–15:00, Musterstadt Gbf, Sicherungsposten": "uhr", "Einstieg in die Fahrgemeinschaft: Lager Musterstadt, 07:00 Uhr": "auto", "Treffpunkt: Tor 2, 05:40 Uhr": "ort", "Mo., 28.12., Musterstadt Gbf": "tag", "38,5 Stunden diese Woche": "uhr", "Nachweis G25 läuft ab": "papier", "Mit Alba Testmann": "person", "Heute bist du mit Alba Testmann da.": "person", "Fahrt: Mit Alba Testmann": "auto", "Sag es bitte mit anderen Worten.": "punkt", "Alles da.": "punkt" };
@@ -189,5 +199,22 @@ describe("⑨ le style", () => {
       expect(t, f).not.toMatch(/font-style:\s*(?:italic|oblique)/);
     }
     for (const f of fs.readdirSync("src/modules/wilyTeam1224").filter((x) => /\.jsx?$/.test(x))) expect(fs.readFileSync(`src/modules/wilyTeam1224/${f}`, "utf8"), f).not.toMatch(/newsreader|schrift\//i);
+  });
+});
+
+describe("⑩ « Frag Wily » du menu de l'avatar, Team déjà ouvert sur sa liste", () => {
+  // une fenêtre dont le retour arrive au tour suivant, comme dans un navigateur
+  const fenster = () => { const pile = [{ josanOrt: "/ma/chat" }], h = new Set(); return { pile, setTimeout, clearTimeout, location: { href: "https://bank.test/ma/chat" }, addEventListener: (_, f) => h.add(f), removeEventListener: (_, f) => h.delete(f),
+    history: { get state() { return pile[pile.length - 1]; }, pushState: (s) => { pile.push(s); }, replaceState: (s) => { pile[pile.length - 1] = s; }, back: () => { setTimeout(() => { pile.pop(); [...h].forEach((f) => f({})); }, 5); } } }; };
+  const lauf = async (oeffnen) => { const w = fenster(), zu = vi.fn(), menue = rueckTasteEinrichten(w, () => {}); expect(w.pile).toHaveLength(2); menue.ab(); oeffnen(() => zurueckGeste({ offen: true, fenster: w, schliessen: zu }), w); await new Promise((r) => { setTimeout(r, 60); }); return { w, zu }; };
+  it("le chat s'ouvre après le retour du menu et reste ouvert ; ensuite le Retour ramène à la liste, sans entrée morte", async () => {
+    const { w, zu } = await lauf((auf, f) => nachDerFeuille(auf, f)); expect(zu).not.toHaveBeenCalled(); expect(w.pile).toHaveLength(2); expect(w.pile[1].maTeamFaden).toMatch(/^team-/); expect(w.pile[1].maB3Vue).toBeUndefined();
+    w.history.back(); await new Promise((r) => { setTimeout(r, 20); }); expect(zu).toHaveBeenCalledTimes(1); expect(w.pile).toHaveLength(1);
+  });
+  it("témoin : ouvert tout de suite, le retour du menu le refermait", async () => { expect((await lauf((auf) => auf())).zu).toHaveBeenCalledTimes(1); });
+  it("aucune feuille au sommet, ou pas d'historique : tout de suite ; un retour qui ne vient pas : après un court délai, une seule fois", async () => {
+    const w = fenster(), auf = vi.fn(); nachDerFeuille(auf, w); expect(auf).toHaveBeenCalledTimes(1); nachDerFeuille(auf, null); expect(auf).toHaveBeenCalledTimes(2);
+    w.pile.push({ maB3Vue: true }); nachDerFeuille(auf, w, 10); expect(auf).toHaveBeenCalledTimes(2); await new Promise((r) => { setTimeout(r, 30); }); expect(auf).toHaveBeenCalledTimes(3); w.history.back(); await new Promise((r) => { setTimeout(r, 20); }); expect(auf).toHaveBeenCalledTimes(3);
+    expect(fs.readFileSync("src/modules/maTeamB1/TeamMaB1.jsx", "utf8")).toContain('nachDerFeuille(() => oeffne({ art: "wily" }))');
   });
 });

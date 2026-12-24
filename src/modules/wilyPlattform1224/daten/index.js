@@ -68,8 +68,8 @@ export function useKopfDaten(ctx) {
   const tueren = useMemo(() => ({
     /** La ville : sans but, la pilule « Digitaler Zwilling » ; avec un but ({ fall } | { haus, raum? } | { ausfall }), elle s'ouvre dessus. */
     stadtOeffnen: (ziel = null) => stadtTuer(ref.current, ziel && typeof ziel === "object" && !ziel.nativeEvent ? ziel : null),
-    /** « Planspiel » : la même porte — simuler et reprendre se fait dans la ville (mode « Simulation »), qui juge elle-même le droit. */
-    planspielOeffnen: () => stadtTuer(ref.current, null),
+    /** « Simulation » : la même porte, sur ce mode de la ville ; elle juge elle-même le droit de reprendre. */
+    planspielOeffnen: () => stadtTuer(ref.current, { modus: "simulation" }),
   }), [ref]);
   const darfPlanspiel = planspielDarf(profil);   // jugé à chaque dessin : les droits arrivent parfois après l'écran (rechtStand.js) ; null = pas encore lu, sa place est gardée
   // une épingle ouvre SES choses, autant que son nombre, sous le champ (Start.jsx) ; de là, une porte mène à sa maison dans la ville

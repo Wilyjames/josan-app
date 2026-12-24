@@ -63,6 +63,10 @@
 #wily-faden section.jab .jab-vorschau{display:block;overflow:visible;overflow-wrap:break-word;list-style:none;font-size:var(--wtm-12);cursor:pointer}
 #wily-faden section.jab .jab-vorschau>li{display:inline;font-size:inherit;color:#b7c3d3}
 #wily-faden section.jab .jab-vorschau>li+li::before{content:" · "}
+/* une étape redite dans des mots que chacun connaît (data-wort, zeichen.js) */
+#wily-faden section.jab .jab-vorschau>li[data-wort]{font-size:0}
+#wily-faden section.jab .jab-vorschau>li[data-wort]::before,#wily-faden section.jab .jab-vorschau>li[data-wort]::after{font-size:var(--wtm-12)}
+#wily-faden section.jab .jab-vorschau>li[data-wort]::after{content:attr(data-wort)}
 #wily-faden section.jab .jab-vorschau[data-auf]>li{display:block;position:relative;padding:.125rem 0 .125rem .875rem}
 #wily-faden section.jab .jab-vorschau[data-auf]>li::before{content:"";position:absolute;left:.125rem;top:.625rem;width:.25rem;height:.25rem;border-radius:50%;background:var(--wtm-nacht-gold)}
 

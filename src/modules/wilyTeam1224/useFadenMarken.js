@@ -1,10 +1,10 @@
 // « Frag Wily » · CE QUE LE CADRE LIT DANS LA CONVERSATION D'ASSISTENTFRAGE — sans toucher à son texte ni à ses gestes, seulement des marques pour le style.
-//  ① l'icône d'un fait, sa valeur en colonne, l'état d'un ordre, le rôle de ses lignes, un mot plus large que la carte (zeichen.js) ;
+//  ① l'icône d'un fait, sa valeur en colonne, l'état d'un ordre, le rôle de ses lignes, une étape redite simplement, un mot plus large que la carte (zeichen.js) ;
 //  ② Wily parle-t-il ? — l'état du bouton « Vorlesen » de la réponse (aria-pressed), pour l'en-tête ;
 //  ③ la dernière question reste en vue : sa phrase de tête n'est jamais coupée ; un ordre plus haut que l'écran montre ses boutons. Dès que la personne
 //     touche la conversation, elle seule la fait bouger.
 import { useEffect, useState } from "react";
-import { spalteGeht, standBreit, standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "./zeichen.js";
+import { schrittWort, spalteGeht, standBreit, standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "./zeichen.js";
 
 const LUFT = 20, HAND = ["wheel", "touchstart", "pointerdown"], SAETZE = ".ja-frage-t,.ja-antwort :is(.ja-kopf,.ja-satz),section.jab :is(.jab-t,dd),.ja-hoert>span";
 export const LESEN_KNOPF = '[data-anker="assistent.vorlesen"]';
@@ -31,6 +31,7 @@ export function marken(w) {
     for (const z of k.querySelectorAll("dl>div")) { const r = z.firstElementChild ? zeilenRolle(z.firstElementChild.textContent) : "", rolle = r === "wort" && wort ? "" : r; if (rolle === "wort") wort = z; setz(z, "data-rolle", rolle || null); }
     const sub = k.querySelector('[data-anker="assistent.befehl.entwurf"]>.jab-sub'), t = sub ? sub.textContent : "";
     if (sub) setz(sub, "data-wort", standWort(t));
+    for (const s of k.querySelectorAll(".jab-vorschau>li")) setz(s, "data-wort", schrittWort(s.textContent));
     setz(k, "data-wort", wort ? "" : null); setz(k, "data-zustand", sub ? zustandFuer(t) : null); setz(k, "data-breit", sub && standBreit(t) ? "" : null);
   }
 }

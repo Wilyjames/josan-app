@@ -8,6 +8,7 @@ beforeEach(() => { lager.clear(); laeufeVergessen(); schalterLeserSetzen(() => (
 const eva = { name: "Eva Test", rolle: "einsatzleiter" }, basis = { gehZu: () => true }, auftrag = { id: "x", titel: "Frage merken", stufe: "ausfuehren", schritte: [{ porte: "selbstFrageMerken", args: { text: "Wer arbeitet morgen?" }, text: "Die Frage merken" }] };
 const tun = (a = auftrag, wer = eva) => auftragAusfuehren(a, { akteur: wer, tueren: mitBueroTueren(basis), speicher: sp, frage: "Merk dir das", wahl: true });
 
+const { abendBericht } = await import("../../lib/assistent/abend.js");
 describe("l'onglet « Aufträge »", () => {
   it("dit l'ordre, son état et ce que le retour ferait ; le retour le défait une fois", async () => {
     const r = await tun(); expect(r.ok).toBe(true); expect(G.favoritenLesen(sp)).toEqual(["Wer arbeitet morgen?"]);
@@ -32,6 +33,10 @@ describe("l'onglet « Aufträge »", () => {
     const zwei = entwurfMerken(sp, befehl, { akteur: eva, frage: "Merk dir das" }); expect(titel()).toEqual([["Frage merken", "Wartet auf dein Ja"], ["Frage merken", "Ausgeführt"]]);
     const nein = await auftragAusfuehren(auftrag, { akteur: eva, tueren: {}, speicher: sp, frage: "Merk dir das" }); entwurfNachLauf(sp, zwei, nein); expect(titel()).toEqual([["Frage merken", "Nicht ausgeführt"], ["Frage merken", "Ausgeführt"]]);
     const allein = entwurfMerken(sp, befehl, { akteur: eva, frage: "Noch eine" }); entwurfNachLauf(sp, allein, { ok: false, refus: { text: "Nicht erreichbar." } }); expect(titel()[0]).toEqual(["Frage merken", "Nicht ausgeführt"]); expect(titel()).toHaveLength(3);
+  });
+  it("le compte rendu du soir compte un « Ja » une fois, et plus du tout s'il est retiré", async () => {
+    const getan = () => abendBericht(JSON.parse(lager.get("josan:assistent:auftraege"))).getan.map((x) => x.titel), id = entwurfMerken(sp, { wartetAufJa: true, auftrag }, { akteur: eva, frage: "Merk dir das" });
+    const r = await tun(); entwurfNachLauf(sp, id, r); expect(getan()).toEqual(["Frage merken"]); await wilyZurueck(r.auftragId, { tueren: basis, akteur: eva }); expect(getan()).toEqual([]);
   });
   it("une autre personne sur le même appareil ne voit ni ne défait cet ordre ; un livre illisible se dit", async () => {
     const r = await tun(); const max = { name: "Max Test", rolle: "lohn" }; expect(wilyAuftraege({ person: max })).toEqual([]); expect((await wilyZurueck(r.auftragId, { tueren: basis, akteur: max })).ok).toBe(false); expect(G.favoritenLesen(sp).length).toBe(1);

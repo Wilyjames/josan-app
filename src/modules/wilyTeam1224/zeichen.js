@@ -22,6 +22,9 @@ export const standWort = (t) => { const s = txt(t).replace(/^Entwurf\s*[—–-]
 export const zustandFuer = (t) => (/(?:wartet auf dein Ja|Drück auf „Ja“\.?)$/i.test(txt(t)) ? "wartet" : /^Schon erledigt/i.test(txt(t)) ? "fertig" : "da");
 /** Un mot d'état long (« Schon erledigt, nichts mehr zu tun », « Noch nicht gesendet. Drück auf „Ja“. ») prend la ligne entière. */
 export const standBreit = (t) => standWort(t).length > 24;
+/** La dernière étape de presque chaque ordre, la trace : elle a vraiment lieu, elle reste donc dite, mais dans les mots que l'app a déjà pour elle (leicht1224.js) — le
+ *  Mitarbeiter ne connaît pas de « Verlauf ». Toute autre étape : null, elle se lit telle quelle. */
+export const schrittWort = (t) => (/^Den Vorgang im Verlauf eintragen\.?$/.test(txt(t)) ? "Das wird gespeichert" : null);
 
 /** Combien de lettres a le plus long mot d'une phrase ? */
 const laengstes = (satz) => Math.max(0, ...txt(satz).split(/[\s/–—-]+/).map((m) => m.replace(/^\P{L}+|\P{L}+$/gu, "").length));
