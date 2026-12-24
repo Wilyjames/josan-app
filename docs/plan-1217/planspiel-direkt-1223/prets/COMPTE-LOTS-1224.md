@@ -1,20 +1,26 @@
-# Le compte complet des lots du compte 4 · état du 24.12.2026, 04:35 (LOTS-RESTES)
+# Le compte complet des lots du compte 4 · état du 24.12.2026, 05:25 (LOTS-RESTES)
 
-Comparé avec : **production** c68eee04246 · **prochaine** c4/h98-naechste-1224 @ 99464d27f90 (contient la production) · **tête B** c4/next-tout-1223 @ c7af9f9dafa.
-État de la base : registre, lu le 24.12. à 03:52. Ce tableau est refait à chaque version.
+Comparé avec : **production** 140ac79f4ff (c2/h101-1224) · **prochaine** c4/h98-naechste-1224 @ 97c5790ee50 · **tête B** c4/next-tout-1223 @ f218b7757c6 · **page** c4/seite-1223 @ c5c1ebc40b7.
+État de la base : registre, lu le 24.12. à 04:59. Ce tableau est refait à chaque version.
 Preuve pour chaque branche : ancêtre git ; sinon même correctif, sha nommé dans une réunion, ou lignes présentes.
 
-## 1. Les branches c4/* : 521
+## 1. Les branches c4/* : 543
 
-| Où est la tête | 03:30 | 04:35 |
+| Où est la tête | 04:35 (521) | 05:25 (543) |
 |---|---|---|
-| En production | 282 | 282 |
-| Dans la prochaine | 17 | 40 |
-| Dans la tête B seulement | 77 | 77 |
-| Dans la source de la page de la ville | 6 | 6 |
-| Pas contenue telle quelle | 110 | 116 |
+| En production | 282 | **333** |
+| Dans la prochaine | 40 | 22 |
+| Dans la tête B seulement | 77 | 84 |
+| Dans la source de la page de la ville | 6 | 10 |
+| Pas contenue telle quelle | 116 | **94** |
 
-Les 116 : remplacées ou bancs (§ 3 et § 4), en cours dans leurs fenêtres, ou à prendre (§ 2).
+Les 94 : 74 n'ont pas bougé depuis 04:35, leur jugement du § 2, § 3 ou § 4 reste ; 20 sont neuves ou ont bougé :
+- **Prête, à prendre** : h98-nachtjobs-1224 @ 0eea2e37543 (Überwachung, et le lookbehind d'einBlock.js : la prochaine ne doit pas partir sans lui).
+- **Prête selon LOTS-VILLE** : seite-app-1223 @ 737af3e7174, à remettre sur la tête B du jour.
+- **Bancs, rien pour l'app** : direkt-abnahme3, ma-recette.
+- **En cours dans leurs fenêtres, pas jugées ici** : h98-betrag-frage, h98-erste-oeffnung, h98-ja-erst-server, h98-karte-ruhig, h98-listen-telefon, h98-lohn-entscheidungen, h98-ma-abend, h98-ma-stand, h98-paie-alles, h98-panne-ruhig, h98-stunden-boden, h98-worte-bericht, josan-neu-ma-el, naechste-releves, naechste-releves-2, rouges-p1.
+
+h98-frist-kunde-1224 (§ 2) est maintenant dans la prochaine. fakten-wieder-offen-1224 (684000) : inutile, COORD2 a compté 0 partout ; ne pas poser. Les § 2 à § 6 ci-dessous datent de 04:35, sauf les lignes datées autrement.
 
 ## 2. Ce qui n'est nulle part et sert
 
