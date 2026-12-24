@@ -331,6 +331,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .stk :is(.st-massen,.st-actions)>:is(button,.btn,.btn-ghost,.btn-prim,.inp,.jw){flex:1 1 auto;justify-content:center;margin:0}
  .shell .content .stk .st-massen>.fns{flex:1 1 100%}
  .shell .content :has(>[data-anker="statistiker-wirtschaftsregeln-aendern"])>.btn-ghost{flex:1 1 auto;justify-content:center;margin:0}
+ .shell .content .stk table.st-rent.st-rent tbody td[data-lbl]:last-child{justify-content:space-between;padding-top:.5rem}
 }
 /* ㉒ MA-TELEFON 24.12, téléphone, Unterkunft : les filtres remplissent leurs lignes */
 @media (max-width:40rem){
