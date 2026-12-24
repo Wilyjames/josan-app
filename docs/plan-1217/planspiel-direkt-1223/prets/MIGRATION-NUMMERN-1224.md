@@ -168,3 +168,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 **Prochain libre : 20261224010100**
 | 20261224010600 | recht8_teamleiter_gf_titel_1224 (Chef 18:44, point 8 : fonction de lecture zwilling_wartet_auf_gf_1224, nombre et titre, jamais paie ni santé) ; 010300 pas utilisé (droit 5 sans migration) | Z0, c4/z0-rechte-1224 |
+
+| 20261224010100 | oeffnung_teil_nur_wo_noetig_1224 (`oeffnung_buendel_lesen` : la part propre seulement pour les magasins que le compte ne lit pas en entier ; sur demande de l app neuve) | Z1 |
+
+**Prochain libre : 20261224010200**
