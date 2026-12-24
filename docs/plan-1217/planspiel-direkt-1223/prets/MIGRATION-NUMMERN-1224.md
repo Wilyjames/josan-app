@@ -39,6 +39,11 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 **Prochain libre : 20261224004600**
 
-| 20261224004600 | cloche à la Disposition, réponse à « Kannst du einspringen? » | S5 |
+| 20261224004600 | msgs_schnell_1224 (messages : lecture et envoi sans appel par ligne) | SRV2 |
+| 20261224004700 | fakten_still_1224 (`zwilling_fakten_melden` : un fait redit sans changement ne se réécrit pas) | SRV2 |
+| 20261224004800 | spiegeln_ohne_lesung_1224 (`zwilling_mein_zwilling_spiegeln` sans la lecture jetée) | SRV2 |
+| 20261224004900 | archiv_nur_kette_1224 (`dokument_version_archivieren`) | SRV2 |
 
-**Prochain libre : 20261224004700**
+| 20261224005000 | cloche à la Disposition, réponse à « Kannst du einspringen? » | S5 |
+
+**Prochain libre : 20261224005100**
