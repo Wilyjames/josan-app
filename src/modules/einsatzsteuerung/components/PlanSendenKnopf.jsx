@@ -137,7 +137,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
       freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
       .then((ok) => { if (ok === true) sendungMelden(week, lage.einsaetze); return ok; }).then((ok) => { if (ok === true) planGesendetMelden(week, lage.zuSenden); return ok; }).catch((e) => toast(e && e.message ? e.message : String(e), "err")); };
   return (
-    <>{besterPlanVorSendenAn() && <BesterPlanVorSenden week={week} darf={darf} toast={toast} onSoSenden={n > 0 && !aktenFehlen ? senden : null} />}{/* au-dessus de la ligne et HORS du dépliant du téléphone (ordre COORD 24.12.) ; clé éteinte : rien */}<DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null} offen={nichtGesendetHinweisAn() && n > 0}>
+    <>{besterPlanVorSendenAn() && <BesterPlanVorSenden week={week} darf={darf} toast={toast} onSoSenden={n > 0 && !aktenFehlen ? senden : null} lage={lage} />}{/* au-dessus de la ligne et HORS du dépliant du téléphone (ordre COORD 24.12.) ; clé éteinte : rien */}<DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null} offen={nichtGesendetHinweisAn() && n > 0}>
       <div className="geld-banner no-print reihe" data-anker={ANKER_ZEILE}>
         <b>📨 {tt("Plan senden")}</b>
         <span className="fns">{aktenFehlen ? tt("Die Mitarbeiter sind gerade nicht geladen. Wer den Plan hat, steht hier noch nicht.") : n
