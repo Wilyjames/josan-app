@@ -1,7 +1,7 @@
 // ============================================================
 //  ZWILLING · LOT L « APPRENDRE » (M10, 03.12 ; clé CLIENT seule zwilling:lernen_1203, AUS ; spécification
 //  travail/M3/JUMEAU-SUITE-1203.md, fenêtre 1, plan validé par M3). Le jumeau PROPOSE, il n'applique jamais :
-//   (a) un DÉLAI depuis la médiane mesurée — seulement pour une étape qui a au moins 5 cas mesurés (LERN_MIN_FAELLE) ;
+//   (a) un DÉLAI depuis la médiane mesurée — dès le premier cas mesuré (ordre du Chef, 24.12.2026 : plus de minimum inventé, hier 5) ; le nombre de cas est dit ;
 //   (b) des PALIERS D'ESCALADE en brouillon (Erinnerung → Vertretung → Leitung) pour une étape souvent hors délai ;
 //   (c) une ÉTAPE DÉPLAÇABLE : une étape de l'Einsatzleitung qui pourrait passer à Sicherung ou Fuhrpark — INDICE seulement.
 //  Chaque proposition devient un brouillon (zwillingEntwurf.js) que la Leitung tend au lot R (simuler → übernehmen) ; ici,
@@ -30,7 +30,7 @@ export function lernenDarf(drole) { return wasWaereDarf(drole); }
 /** Clé ET rôle : la carte existe-t-elle pour ce compte ? */
 export function lernenSichtbar(ich) { return lernenAn() && lernenDarf(ich && ich.drole); }
 
-export const LERN_MIN_FAELLE = 5;          // (a) « ≥ 5 cas mesurés »
+export const LERN_MIN_FAELLE = 1;
 export const LERN_ANTEIL_MAX = 80;         // (b) une étape à moins de 80 % dans le délai reçoit un brouillon d'escalade
 export const LERN_MAX = 5;                 // lignes montrées par liste ; le reste : « und n weitere »
 export const LERN_MAX_MESSUNG = 50;        // la mesure rend au plus 50 étapes ; au-delà, ignoré
@@ -228,7 +228,7 @@ export const LERN_TEXT = Object.freeze({
   entwurf_knopf: "Als Entwurf öffnen",
   geoeffnet: "In der Steuerung geöffnet: dort simulieren, dann übernehmen oder verwerfen.",
   nicht_verfuegbar: "Simulieren ist nicht verfügbar — die Steuerung prüft keine Entwürfe. Nichts wurde geändert.",
-  zu_wenig: `Noch zu wenig gemessen: ein Vorschlag braucht mindestens ${LERN_MIN_FAELLE} erledigte Schritte.`,
+  zu_wenig: "Noch kein erledigter Schritt gemessen: Der erste ergibt schon einen Vorschlag.",
   nichts: "Keine Vorschläge: die gemessenen Schritte passen zu ihren Fristen.",
   nicht_gelesen: "Die Messung konnte nicht gelesen werden — keine Vorschläge.",
   lohn: "Lohn und Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du.",

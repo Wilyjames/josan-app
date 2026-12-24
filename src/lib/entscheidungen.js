@@ -994,7 +994,7 @@ function objektLesen(x) {
     //  qui ne les écrit pas produit exactement l'entrée d'hier.
     // ------------------------------------------------------------
     stand: text(x.stand), satz: text(x.satz), zaehlt: Number.isInteger(x.zaehlt) && x.zaehlt > 0 ? x.zaehlt : 1,   // A2 23.12 : la phrase propre à l'objet (« KW 45: … ») et combien de cas sa ligne réunit
-    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null), ...(x.medizinisch === true ? { medizinisch: true } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
+    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null), ...(x.medizinisch === true ? { medizinisch: true } : x.typUnbekannt === true ? { typUnbekannt: true } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
   };
 }
 
@@ -1242,7 +1242,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     // liste vide dirait « rien n'est touché ».
     stand: (objekt && objekt.stand) || null,
     betroffen: (objekt && objekt.betroffen) || null,
-    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null), ...(objekt && objekt.medizinisch ? { medizinisch: true } : null),   // SMART CH7
+    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null), ...(objekt && objekt.medizinisch ? { medizinisch: true } : objekt && objekt.typUnbekannt ? { typUnbekannt: true } : null),   // SMART CH7
   };
 }
 
@@ -1380,7 +1380,17 @@ export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
 /** Z1 · ÉTAPE 2 (13.12.2026) — UN SEUL ÉTAT (clé zwilling:ein_zustand_1213). La file locale d'hier (étape 1 comprise),
  *  publiée au serveur pour ce qui a été MESURÉ, puis complétée par la file du serveur (Kompass des autres postes, Netz,
  *  assistants, événements) : Kompass, Lage, bande et pastilles lisent la même. Un fait déjà présent n'entre pas deux fois. */
-const ZUSTAND_GESEHEN = new WeakSet();
+const ZUSTAND_GESEHEN = new WeakSet(), SCHIRM_WELT = new WeakSet(); let SCHALE = null;
+/** S5-LAGE 24.12 — DAS MENÜ MISST, EIN BILDSCHIRM ERGÄNZT NUR. Gemessen (ABNAHME-2) : auf /koord wich der Knopf J 10 bis 40 s vom Radar ab, denn der
+ *  Bildschirm meldete seine eigene, kleinere Messung (« LN fehlt » 3 statt 7) und der Server schloss den Rest für alle. Die Welt eines Bildschirms trägt
+ *  dieses Zeichen : zu einer Regel, die das Menü misst, sagt sie dem Server nichts ; sie bringt nur, was das Menü nicht misst (überfällige Aufgaben). */
+export const weltDesSchirms = (w, stand) => { void stand;   // « stand » : kommt die Datei des Servers neu, entsteht eine neue Welt und der Bildschirm rechnet neu, wie der Knopf J
+  if (w && typeof w === "object") SCHIRM_WELT.add(w); return w; };
+export function messungErgaenzt(menue, eigene) {
+  if (!menue || !eigene) return null;
+  const da = new Set(menue.gemessen);
+  return { gemessen: [...menue.gemessen, ...eigene.gemessen.filter((r) => !da.has(r))], fakten: [...menue.fakten, ...eigene.fakten.filter((f) => !da.has(f.regel))] };
+}
 function entscheidungenMitZustand(profil, welt, nurRechtEin) {
   const p = text(profil);
   const lokal = entscheidungenFuerLokal(profil, welt, nurRechtEin);
@@ -1389,7 +1399,7 @@ function entscheidungenMitZustand(profil, welt, nurRechtEin) {
     ZUSTAND_GESEHEN.add(welt);
     const memo = new Map();
     const inhaber = (c) => { if (!memo.has(c)) memo.set(c, zustandInhaber(c)); return memo.get(c); };
-    try { const zm = weltZumMelden(welt); zustandBeobachten(messungAus(entscheidungen(zm), zm, regelnMitSchalter(), quelleLesen, inhaber)); } catch { /* la publication ne casse jamais la file */ }
+    try { const zm = weltZumMelden(welt); let m = messungAus(entscheidungen(zm), zm, regelnMitSchalter(), quelleLesen, inhaber); if (SCHIRM_WELT.has(welt)) m = messungErgaenzt(SCHALE, m); else SCHALE = m; if (m) zustandBeobachten(m); else ZUSTAND_GESEHEN.delete(welt); } catch { /* la publication ne casse jamais la file */ }
   }
   if (q2An()) { const nur = zustandNurServer(p, new Set(ansichtenVon(p))); if (nur) return nur; }   // Z1 Q2 ligne 140 : la file du serveur seule (pas lue → celle d'hier)
   return zustandMischen(p, lokal, new Set(ansichtenVon(p)));

@@ -168,7 +168,7 @@ async function batterie(db, tag) {
 
 let W; let B; let H; let HB;
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", "20261216400100_jumeau_nr_grenze.sql"] }), weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", MIGRATION] })]);   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
+  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261223638000_dossier_lohn_einmal_1223.sql", "20261223668000_vertretungsplan_ein_gang_1224.sql", "20261216400100_jumeau_nr_grenze.sql", "20261216400100_jumeau_nr_grenze.sql"] }), weltAufbauen({ ohne: ["20261223638000_dossier_lohn_einmal_1223.sql", "20261223668000_vertretungsplan_ein_gang_1224.sql", "20261216400100_jumeau_nr_grenze.sql", MIGRATION] })]);   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
   await seed(W); await seed(B);
   H = helfer(W); HB = helfer(B);
 }, 900_000);

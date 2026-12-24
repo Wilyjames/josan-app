@@ -472,7 +472,7 @@ export const ENTLASTUNG_KOMPLETT_TEXT = Object.freeze({
   einstufung_nicht_gelesen: "Einstufung: nicht gelesen — kein Schritt wird vorgeschlagen.",
 });
 const GRUND_TEXT = Object.freeze({
-  zu_wenig: `noch zu wenig gemessen (mindestens ${LERN_MIN_FAELLE} erledigte Schritte je Schritt)`,
+  zu_wenig: "noch kein erledigter Schritt gemessen",
   geschuetzt: "kein Vorschlag: die gemessenen Schritte sind geschützt (Lohn, Geld oder nicht „frei“ eingestuft)",
   ohne_funktion: "kein Vorschlag: Schritte ohne Funktion",
   einstufung_nicht_gelesen: "Einstufung nicht gelesen — kein anderer Träger, keine Vertretung vorgeschlagen",
@@ -480,7 +480,7 @@ const GRUND_TEXT = Object.freeze({
 export function engpassZeile(z) {
   const last = [z.ueberfaellig ? `${z.ueberfaellig} überfällig` : null, z.median_wt !== null && z.median_wt !== undefined ? `meist ${wt(z.median_wt)}` : null].filter(Boolean).join(", ");
   const kopf = `Engpass ${z.funktionName}${last ? ` (${last})` : ""}`;
-  if (z.art === "frist") return `${kopf}: ${wo(z)} — Frist verlängern ${wt(z.alt)} → ${wt(z.neu)} (Median aus ${z.beleg.n} erledigten Schritten)`;
+  if (z.art === "frist") return `${kopf}: ${wo(z)} — Frist verlängern ${wt(z.alt)} → ${wt(z.neu)} (Median aus ${z.beleg.n} ${z.beleg.n === 1 ? "erledigten Schritt" : "erledigten Schritten"})`;
   if (z.art === "traeger") return `${kopf}: ${wo(z)} — anderer Träger: ${z.nachName}`;
   if (z.art === "vertretung") return `${kopf}: ${wo(z)} — Vertretung einschalten: nach der Erinnerung geht der Schritt an die Vertretung der Funktion ${z.funktionName}`;
   return `${kopf}: ${GRUND_TEXT[z.grund] || GRUND_TEXT.geschuetzt}`;

@@ -141,7 +141,8 @@ const DBS = {};
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (f !== NEU) await spielen(db, f);
+  // 20261223659100 (Leitwerk, alles lesen) greffe sur le corps de 20261223621000, qui n'existe pas dans ce monde (NEU absente) : elle refuse, à raison. Hors du monde ; son propre banc la juge
+  for (const f of migrationsListe()) if (f !== NEU && f !== "20261223659100_planspiel_alles_lesen_schluessel_1223.sql") await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   for (const [name, k] of Object.entries(KONTEN))

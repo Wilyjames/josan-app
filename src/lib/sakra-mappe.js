@@ -36,7 +36,7 @@
 //  déjà, et la Mappe y envoie.
 // ============================================================
 import { clean, gleicherName, splitUhrzeit } from "./format.js";
-import { dayDate, isoDay } from "./dates.js";
+import { alsBerlin, dayDate, isoDay } from "./dates.js";
 import { nextShifts, weekEinsaetze } from "./woche.js";
 import {
   zusatzNormalisieren, hinweiseSortiert, EIGENTUM_FELDER, EIGENTUM_WERT,
@@ -136,7 +136,7 @@ export function schichtenHeute(data, name, jetzt = new Date(), maId = "") {   //
       const v = minuten(von), b = minuten(bis);
       if (v == null || b == null || b > v) return false;      // pas une Schicht de nuit
       const ende = new Date(tagBeginn); ende.setHours(Math.floor(b / 60), b % 60, 0, 0);
-      return ende > jetzt;                                    // encore en cours
+      return alsBerlin(ende) > jetzt;                                    // encore en cours
     });
   return { gemessen: true, liste };
 }

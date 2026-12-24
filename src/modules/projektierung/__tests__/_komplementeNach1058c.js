@@ -43,7 +43,7 @@ export const PROJEKTIERUNG_REUNION_1223 = Object.freeze([
   ["      {modus === \"sipla\" && (dossier || aktiv === \"austausch\") && zusatz[aktiv] && zusatz[aktiv]()}", "      {modus === \"sipla\" && dossier && zusatz[aktiv] && zusatz[aktiv]()}"],
   ["      {modus === \"sipla\" && aktiv === \"dossier\" && dossier && <DossierAblauf key={dossier.id} dossier={dossier} akteur={akteur} haus={haus} onDossier={setDossier} toast={toast} firma={firma} datei={datei} hausGelesen={hausGelesen} onHausNeuLesen={hausNeuLesen}", "      {modus === \"sipla\" && aktiv === \"dossier\" && dossier && <DossierAblauf key={dossier.id} dossier={dossier} akteur={akteur} haus={haus} onDossier={setDossier} toast={toast} firma={firma} datei={datei}"],
   ["        blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => { const r = zeichnungenSetzen(dossierJetzt.current, { zeichnungen: z, akteur, zeit: jetzt() }); if (r.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[r.fehler] || REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); } else setDossier(r.dossier); }} nurLesen={gesperrt} />}", "        blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => { const r = zeichnungenSetzen(dossier, { zeichnungen: z, akteur, zeit: jetzt() }); if (r.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[r.fehler] || REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); } else setDossier(r.dossier); }} nurLesen={gesperrt} />}"],
-  ["      {/* Après le résultat : au téléphone, ce panneau tenait tout le premier écran. */}\n      {dossier && (aktiv === \"uebersicht\" || aktiv === \"personal\") && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || \"\"} />}\n", ""],
+  ["      {/* Après le résultat : au téléphone, ce panneau tenait tout le premier écran. */}\n      {dossier && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || \"\"} />}\n", ""],
 ]);
 export const PROJEKTIERUNG_NACH_1058C = Object.freeze([
   ["      // Le dossier existe mais ne se charge pas : en créer un second, vide, ferait croire que tout est à refaire.\n      if (altes && altes.fehler && !(altes.fehler === \"nicht_gefunden\" && altes.frisch !== false)) {\n        if (toast) toast(`${tt(\"Zu diesem Sicherungsplan gibt es schon ein Dossier. Es konnte nicht geladen werden, darum wird kein zweites angelegt. Bitte erneut versuchen.\")} ${tt(SPEICHER_SATZ[altes.fehler] || SPEICHER_UNBEKANNT)}`);\n        return;\n      }\n      if (listeNichtGelesen && toast) toast(tt(\"Die Liste der Projektierungen konnte nicht gelesen werden. Ob es zu diesem Sicherungsplan schon ein Dossier gibt, ist nicht geprüft.\"));\n",
@@ -74,9 +74,27 @@ export const PROJEKTIERUNG_NACH_1058C = Object.freeze([
     "      {modus === \"sipla\" && aktiv === ANGABEN_REITER && dossier && bearbeitenAn && <ManuellErfassung key={`${dossier.id}#${dossier.version}`} bearbeiten start={dossier.modell}\n"],   // l.781
 ].map((p) => Object.freeze(p)));
 
+/** 24.12.2026 (P1) : « übernommen » quand le serveur a la semaine, « wartet » sinon. */
+export const PROJEKTIERUNG_ANTWORT_1224 = Object.freeze([
+  ["import { mitAntwort, nachAntwort } from \"../wochenplanAntwort1224.js\"; import { wortOderWartet } from \"../../../lib/ehrlicheRueckmeldung.js\";\n",
+    ""],
+  ["import { PROJEKTIERUNG_DOSSIER_PRAEFIX, dossierIdNeu, projektierungRepository } from \"../repository.js\";\n",
+    "import { dossierIdNeu, projektierungRepository } from \"../repository.js\";\n"],
+  ["export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek: updateWeekRoh, wocheFertig = null, qualis, heute, verf, antraege }) {\n  const updateWeek = useMemo(() => mitAntwort(updateWeekRoh, wocheFertig, (data && data.weeks) || []), [updateWeekRoh, wocheFertig, data]);   // P1 24.12 : « übernommen » quand le serveur a la semaine\n",
+    "export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek, qualis, heute, verf, antraege }) {\n"],
+  ["    nachAntwort(updateWeek, { toast, text: tt(\"In den Wochenplan übernommen.\") });\n",
+    "    if (toast) toast(tt(\"In den Wochenplan übernommen.\"));\n"],
+  ["      if (toast) toast(tt(r && !r.fehler ? wortOderWartet(\"Das Dossier liegt in den Dokumenten des Hauses.\", \"state:dokumente\") : \"Das Dossier wurde erzeugt, aber nicht in den Dokumenten des Hauses abgelegt.\"));\n",
+    "      if (toast) toast(tt(r && !r.fehler ? \"Das Dossier liegt in den Dokumenten des Hauses.\" : \"Das Dossier wurde erzeugt, aber nicht in den Dokumenten des Hauses abgelegt.\"));\n"],
+  ["    nachAntwort(updateWeek, { toast, text: tt(\"Der Materialbedarf steht in den Schichten des Wochenplans.\"), dann: (art) => { if (art === \"nein\") gemeldetFuer.current = null; } });\n",
+    "    if (toast) toast(tt(\"Der Materialbedarf steht in den Schichten des Wochenplans.\"));\n"],
+  ["          {!speicher.fehler && speicher.stand && <span data-anker=\"projektierung-gespeichert\">{tt(wortOderWartet(\"Gespeichert\", PROJEKTIERUNG_DOSSIER_PRAEFIX + dossier.id))}{speicher.stand.geaendert ? <>{\" · \"}<span className=\"tnum\">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</span>}\n",
+    "          {!speicher.fehler && speicher.stand && <span data-anker=\"projektierung-gespeichert\">{tt(\"Gespeichert\")}{speicher.stand.geaendert ? <>{\" · \"}<span className=\"tnum\">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</span>}\n"],
+].map((p) => Object.freeze(p)));
+
 export function ohneProjektierungNeu(quelle) {
   let s = quelle;
-  for (const [neu, alt] of [...PROJEKTIERUNG_REUNION_1223, ...PROJEKTIERUNG_NACH_1058C]) {
+  for (const [neu, alt] of [...PROJEKTIERUNG_ANTWORT_1224, ...PROJEKTIERUNG_REUNION_1223, ...PROJEKTIERUNG_NACH_1058C]) {
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`ProjektierungBereich.jsx : ajout trouvé ${n} fois au lieu d'une : ${neu.slice(0, 120)}`);
     s = s.replace(neu, () => alt);

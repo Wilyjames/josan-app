@@ -26,7 +26,8 @@ const E = { baustelle: "B-7", naechte: 3 };
 
 beforeAll(async () => {
   W = await weltAufbauen();
-  await schalter({ "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an" });
+  // le bureau agit sous la clé du Regler (zwilling:regler_1213), allumée en production : sans elle, ses portes refusent 55000 avant tout le reste
+  await schalter({ "zwilling:regler_1213": "an", "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an" });
   await W.exec(ALLER);
 }, 900000);
 afterAll(async () => { if (W) await W.close(); });

@@ -36,7 +36,7 @@
 import { planGanzUngelesen, planTagUngelesen } from "../planUngelesen.js"; import { nextShifts, bestaetigungsTorLesen } from "../woche.js"; import { naechsteSchichtenVon } from "../homonymRestMaId.js";   // M8 nuit 21.11 · n°139 (clé ma:homonym_rest_maid_1121, AUS)
 import { wochenStatus } from "../../modules/bestaetigung/logic.js"; import { lesbarAn } from "../lesbarErledigt1215.js";
 import { mappeKopf } from "../kompass.js";
-import { isoDay, dayDate } from "../dates.js";
+import { alsBerlin, isoDay, dayDate } from "../dates.js";
 import { auftraegeLage } from "../assistent/auftraege.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -83,8 +83,8 @@ function schichtZeiten(e) {
   const bis = m ? `${m[3].padStart(2, "0")}:${m[4]}` : null;
   const start = e.start instanceof Date && !isNaN(e.start) ? e.start : null;
   let ende = null;
-  if (start && bis) { ende = new Date(start); ende.setHours(Number(m[3]), Number(m[4]), 0, 0); if (ende <= start) ende.setDate(ende.getDate() + 1); }
-  return { von, bis, start: start ? start.toISOString() : null, ende: ende ? ende.toISOString() : null, unbestaetigt: !!e.unbestaetigt };
+  if (start && bis) { ende = new Date(start); ende.setHours(Number(m[3]), Number(m[4]), 0, 0); if (ende <= start) ende.setDate(ende.getDate() + 1); ende = alsBerlin(ende); }
+  return { von, bis, start: start ? alsBerlin(start).toISOString() : null, ende: ende ? ende.toISOString() : null, unbestaetigt: !!e.unbestaetigt };
 }
 
 /** Le jour ISO d'une Schicht. */

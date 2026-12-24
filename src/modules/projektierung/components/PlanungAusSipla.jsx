@@ -29,6 +29,7 @@ import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { planKontrolle } from "../planKontrolle.js";
 import { schichtAusPlan } from "../wochenplan.js";
 import { schichtenSerieAn } from "../schalter.js";
+import { nachAntwort } from "../wochenplanAntwort1224.js"; import { WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js";
 import SchichtenSerie from "./SchichtenSerie.jsx";
 import { kontrolleSatz } from "../hinweisTextKontrolle.js";
 import { ROLLE_WORT, datumDe } from "../hinweisTextWochenplan.js";
@@ -68,11 +69,12 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
     // Le même trait au journal que le « + » du Wochenplan (App.jsx, kastenAngelegt), avec sa source.
     const woche = (weeks || []).find((w) => w && w.tag === r.weekTag);
     const block = woche && Array.isArray(woche.blocks) ? woche.blocks.length : 0;
+    nachAntwort(updateWeek, { toast, text: tt(kontrolleSatz({ code: "anlegen_ok" })), dann: (art) => {   // P1 24.12 : après la réponse du serveur
+    setLaeuft(false); if (art === "nein") { setMeldung(null); return; }
     logEreignis({ domaene: "plan", aktion: "kasten_angelegt", ref: r.weekTag, vorher: null, nachher: `Kasten ${block + 1}`,
       details: { woche: r.weekTag, block, tag: r.tag, quelle: "projektierung", sipla: soll.nummer } }).catch(() => {}); pontEnde("D2.projektierung.schichtAusPlan", `${r.weekTag}:${block}`);   // LOT 60 : le pont (clé AUS : rien)
-    setMeldung({ code: "anlegen_ok", uhrzeitOffen: !r.uhrzeit, datum: r.datum });
-    if (toast) toast(tt(kontrolleSatz({ code: "anlegen_ok" })));
-    setTimeout(() => setLaeuft(false), 1500);
+    setMeldung(art === "wartet" ? { wartet: true } : { code: "anlegen_ok", uhrzeitOffen: !r.uhrzeit, datum: r.datum });
+    } });
   };
   const g = soll.geltung;
   const z = k.zaehler;
@@ -125,10 +127,10 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
           </div>
         </div>
         {meldung && <div className="hint" data-anker="projektierung-planung-anlegen-meldung" data-code={meldung.code}>
-          <span className={`kf-chip ${meldung.fehler ? "orange" : "gruen"}`}>{tt(meldung.fehler ? "Nicht angelegt" : "Angelegt")}</span>{" "}{tt(kontrolleSatz({ code: meldung.code }))}
+          {meldung.wartet ? tt(WARTET_TEXT) : <><span className={`kf-chip ${meldung.fehler ? "orange" : "gruen"}`}>{tt(meldung.fehler ? "Nicht angelegt" : "Angelegt")}</span>{" "}{tt(kontrolleSatz({ code: meldung.code }))}</>}
           {meldung.uhrzeitOffen && <>{" "}{tt(kontrolleSatz({ code: "anlegen_uhrzeit_offen" }))}</>}</div>}
         {/* Baustein 2 (17.11.2026) : tous les jours du plan en un geste, derrière sa clé (éteinte). */}
-        {schichtenSerieAn() && <SchichtenSerie dossier={dossier} soll={soll} schichten={k.schichten} weeks={weeks || []} heute={tag} darf={darf} beispiel={beispiel} akteur={akteur} updateWeek={updateWeek} toast={toast} />}
+        {schichtenSerieAn() && <SchichtenSerie stammdaten={data && data.stammdaten} dossier={dossier} soll={soll} schichten={k.schichten} weeks={weeks || []} heute={tag} darf={darf} beispiel={beispiel} akteur={akteur} updateWeek={updateWeek} toast={toast} />}
 
         {vorgaben && <details className="pj-klappe" data-anker="projektierung-planung-vorgaben" open={n === 0}>
           <summary>{tt("Vorgaben aus dem Sicherungsplan")}<span className="pj-klappe-unter">{tt("Gültigkeit, Arbeitszeit, Ort, Personal und Material je Schicht")}</span></summary>

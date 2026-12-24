@@ -11420,7 +11420,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:667 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:660 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -11589,7 +11589,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, accepter le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_akzeptiert porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.340) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:340"
+    "quelle": "src/modules/ln/managementRepository.js:349"
    },
    "lesen": [
     {
@@ -11662,7 +11662,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, marquer reçu le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_erhalten porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.925) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:925"
+    "quelle": "src/modules/ln/managementRepository.js:939"
    },
    "lesen": [
     {
@@ -11742,7 +11742,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, accepter la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_akzeptiert porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.680) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:680"
+    "quelle": "src/modules/ln/managementRepository.js:689"
    },
    "lesen": [
     {
@@ -11823,7 +11823,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, attribuer à la main la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_manuell porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.705) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:705"
+    "quelle": "src/modules/ln/managementRepository.js:714"
    },
    "lesen": [
     {
@@ -11909,7 +11909,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, réattribuer la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_neu_zugeordnet (art box) porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.832) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:832"
+    "quelle": "src/modules/ln/managementRepository.js:845"
    },
    "lesen": [
     {
@@ -11987,7 +11987,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, téléverser le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_hochgeladen porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.906) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:906"
+    "quelle": "src/modules/ln/managementRepository.js:920"
    },
    "lesen": [
     {
@@ -12064,7 +12064,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, réattribuer le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_neu_zugeordnet porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.652) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:652"
+    "quelle": "src/modules/ln/managementRepository.js:661"
    },
    "lesen": [
     {
@@ -12356,7 +12356,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, poser une période de novembre sur tous les chantiers PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_alle porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.738) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:738"
+    "quelle": "src/modules/ln/managementRepository.js:751"
    },
    "lesen": [
     {
@@ -12621,7 +12621,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -14749,7 +14749,7 @@
     "anker": [
      "wirtschaft.befund.aufgabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:726 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -14817,7 +14817,7 @@
     "anker": [
      "wirtschaft.befund.abschliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:749 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:755 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -14899,7 +14899,7 @@
     "anker": [
      "wirtschaft.befund.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -19362,7 +19362,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1494 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -19466,7 +19466,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, refuser (motif donné) le LN d'un Kasten de novembre PASSE, sans refus de la porte. Le FAIT à mesurer : la ligne de Verlauf ln_abgelehnt porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.542) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:542"
+    "quelle": "src/modules/ln/managementRepository.js:551"
    },
    "lesen": [
     {
@@ -19547,7 +19547,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, reprendre l'acceptation d'un LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_akzeptanz_zurueckgenommen porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.399) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:399"
+    "quelle": "src/modules/ln/managementRepository.js:408"
    },
    "lesen": [
     {
@@ -19617,7 +19617,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, lever l'attribution de la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_aufgehoben porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.783) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:783"
+    "quelle": "src/modules/ln/managementRepository.js:796"
    },
    "lesen": [
     {
@@ -19698,7 +19698,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, détacher le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_entkoppelt porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.464) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:464"
+    "quelle": "src/modules/ln/managementRepository.js:473"
    },
    "lesen": [
     {
@@ -19941,7 +19941,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -20009,7 +20009,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"

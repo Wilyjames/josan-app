@@ -13,7 +13,7 @@
 //   · überfällig   : plus vieille que ce centile — elle compte comme manquante, l'observateur ne la rattrape pas ;
 //   · la quote     : sur les Schichten « mûres » (plus vieilles que ce centile), la part (en heures) qui a été mesurée.
 //  Schätzung = gemessen + belegt + unterwegs × quote, avec sa fourchette [gemessen + belegt ; + unterwegs].
-//  Sans assez de Schichten mûres (BEOBACHTER_MINDEST), sans temps mort mesuré, ou sans la source : AUCUN chiffre —
+//  Sans aucune Schicht mûre, sans temps mort mesuré, ou sans la source : AUCUN chiffre —
 //  la raison est dite. Sans constat lu mais avec les LN : seulement une borne basse (« mindestens »), jamais une valeur.
 //  Une estimation n'est jamais une mesure : `geschaetzt: true`, elle n'entre pas dans ketteRechnen (la chaîne, ses
 //  pertes et son goulot restent mesurés). Paie : rien n'est lu ni estimé — « Freigegeben » reste « nicht gemessen ».
@@ -21,7 +21,7 @@
 // ============================================================
 import { totzeitMessen } from "../conceptReste/totzeit.js";
 
-export const BEOBACHTER_MINDEST = 8;
+export const BEOBACHTER_MINDEST = 1;   // ordre du Chef, 24.12.2026 : plus de minimum inventé (hier 8) ; l'écran dit « aus n älteren Schichten »
 export const BEOBACHTER_GLIEDER = Object.freeze([
   { nr: 4, key: "durchfuehrung", label: "Durchgeführt" },
   { nr: 5, key: "ln", label: "Leistungsnachweis eingegangen" },

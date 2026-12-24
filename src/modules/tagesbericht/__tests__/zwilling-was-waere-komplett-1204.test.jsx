@@ -238,12 +238,12 @@ describe("⑥ durées mesurées", () => {
     expect(r.ende).toBe("2026-12-18");
     expect(r.dauerText).toBe("Dauer: jeder Schritt so lange wie seine Frist (Werktage, Feiertage RP).");
   });
-  it("« gemessen » : la médiane là où ≥ 5 cas (Angebot 5 j. au lieu de 2) ; sinon le délai ; l'écran compte les deux", () => {
+  it("« gemessen » : la médiane là où c’est mesuré, dès le premier cas (24.12, hier 5) (Angebot 5 j. au lieu de 2, Sicherungsplan 1 j.) ; sinon le délai ; l'écran compte les deux", () => {
     const r = mehrKomplett({ ...a, messung: MESS, dauerModus: "gemessen" });
     expect(texte(r, "tage")[0]).toBe("03.12. Verwaltung: Angebot (Neue Baustelle)");
     expect(texte(r, "tage")[1]).toBe("10.12. Einsatzleitung: Sicherungspläne erstellen (Neue Baustelle) — eigener Ablauf: Sicherungsplan");
-    expect(r.ende).toBe("2026-12-23");
-    expect(r.dauerText).toBe("Dauer: 1 Schritt wie gemessen (Median, ab 5 Fällen), 5 nach Frist (keine Messung).");
+    expect(r.ende).toBe("2026-12-21");
+    expect(r.dauerText).toBe("Dauer: 2 Schritte wie gemessen (Median), 4 nach Frist (keine Messung).");
     expect(r.nichtGelesen).toEqual([]);
   });
   it("mesure illisible ou absente : tout au délai, et « nicht gelesen » ; sans cas suffisants : dit", () => {
@@ -255,7 +255,7 @@ describe("⑥ durées mesurées", () => {
     }
     const w = dauerQuelle({ modus: "gemessen", messung: { tage: 30, schritte: [] } });
     w.dauer({ nr: 1, frist_werktage: 2 }, "x");
-    expect(w.text()).toBe("Dauer: für diese Schritte gibt es noch keine Messung (ab 5 Fällen) — jeder Schritt so lange wie seine Frist.");
+    expect(w.text()).toBe("Dauer: für diese Schritte gibt es noch keine Messung — jeder Schritt so lange wie seine Frist.");
   });
   it("les dossiers d'une absence suivent la même durée (Angebot mesuré 5 j. : l'étape suivante sort de l'absence)", () => {
     const lauf = [kette("k9", [{ nr: 1, funktion_id: "verwaltung", titel: "Angebot", frist_werktage: 2, stand: "offen" }, { nr: 2, funktion_id: "einsatzleitung", titel: "S", frist_werktage: 1, stand: "wartet" }])];
@@ -350,7 +350,7 @@ describe("⑧ écran, clé AN", () => {
     feld("ereignis").props.onChange({ target: { value: ereignisListe(M, DRAHT_VORSCHLAEGE).find((x) => x.text === "Neue Baustelle").id } }); r = zeichnen(e);
     knopf(r, "data-wasw-geste", "rechnen").props.onClick(); r = zeichnen(e); await ruhe(); r = zeichnen(e);
     expect(r.allesText()).toMatch(/Wenn am \d\d\.12\. «.*» passiert und .* fehlt, laufen/);
-    expect(r.allesText()).toContain("wie gemessen (Median, ab 5 Fällen)");
+    expect(r.allesText()).toContain("wie gemessen (Median)");
   });
   it("verlauf illisible : « nicht gelesen » ; relu au clic suivant", async () => {
     schalterLeserSetzen(() => KARTE_AN);

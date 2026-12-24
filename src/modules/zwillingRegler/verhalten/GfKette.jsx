@@ -14,7 +14,6 @@ const LEITUNG = new Set(["chefin", "master"]);
 export default function GfKette({ kompass = null, akteur = "chefin", oeffne = null, heute = null }) {
   if (!modulVerhaltenAn() || !leitstandAn() || !LEITUNG.has(akteur)) return null;
   return (
-    // Ordre du Chef, 24.12. (« tu me les remets dans tous les modules ») : ouvert, à sa place, comme avant le 24.12. au matin.
     <div data-anker="zwilling.gfcockpit-kette">
       <Leitstand faelle={kompass && kompass.gelesen ? kompass.aufgaben || [] : []} heute={heute || berlinTag(new Date())} darf drole={akteur}
         onGehZu={oeffne ? (z) => oeffne(z && z.view, null, z && z.anker) : null} />

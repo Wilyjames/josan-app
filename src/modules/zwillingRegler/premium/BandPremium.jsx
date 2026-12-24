@@ -10,7 +10,7 @@
 import { useState } from "react"; import { simAbsichtSetzen } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12)
 import { tt } from "../../../i18n.js"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js";
 import { useBlockAktiv } from "../../gemeinsam/einBlock.js"; import BandImBlock from "./BandImBlock.jsx";
-import { Zp, ZpKarte, ZpZahlen, ZpZahl, ZpAktion, ZwillingZeichen } from "./Teile.jsx"; import { bandPremiumResteAn, GEPLANT_IM_BAND_TITEL, ZpGehandelt } from "./bandPremiumReste.jsx"; import { BandFaelle } from "./BandFaelle.jsx";
+import { Zp, ZpKarte, ZpZahlen, ZpZahl, ZpAktion, ZwillingZeichen } from "./Teile.jsx"; import { bandPremiumResteAn, GEPLANT_IM_BAND_TITEL, ZpGehandelt } from "./bandPremiumReste.jsx"; import { BandFaelle } from "./BandFaelle.jsx"; import { useBefundStand } from "../verhalten/befundStand1224.js";
 
 const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
 const SCHWERE_TEXT = Object.freeze({ rot: "dringend", orange: "wichtig", info: "Hinweis" });
@@ -22,19 +22,19 @@ function Band({ s, view, drole, welt, go, listeOffen = false, prognose = null, w
   const [liste, setListe] = useState(!!listeOffen);
   const lohn = s.schutz === "lohn";
   const gehe = (e) => { if (typeof go === "function") go((e && e.sicht) || view, e && e.anker ? { anker: e.anker } : undefined); };
-  const lueckig = !s.anzahl && nichtAllesGeladen(); const laedt = !s.anzahl && (!!s.laedt || lueckig); const ruhig = !s.anzahl && !s.ungemessen && !laedt;
+  const lueckig = !s.anzahl && nichtAllesGeladen(); const laedt = !s.anzahl && (!!s.laedt || lueckig); const vonKarte = useBefundStand(), karte = !s.anzahl && !laedt && !lohn ? vonKarte : null; const ruhig = !s.anzahl && !s.ungemessen && !laedt && !karte;   // 24.12 (C4) : file vide, mais la carte de l'écran a un fait → son chiffre, ses mots
   return (
     <section className="no-print" data-anker="zwilling.modul-band" data-view={view} aria-label={tt("Digitaler Zwilling")} style={{ margin: "0 0 14px" }}>
       <Zp>
-        <ZpKarte held ton={s.schwere === "rot" ? "gefahr" : ruhig ? "ok" : undefined}>
+        <ZpKarte held ton={s.schwere === "rot" || (karte && karte.ton === "rot") ? "gefahr" : ruhig ? "ok" : undefined}>
           <div className="zp-band">
             <div className="zp-band-text">
               <p className="zp-marke"><ZwillingZeichen g={14} />{tt("Zwilling")} · {tt(s.modul)}</p>
               <p className="zp-satz">{tt(s.satz)}{s.geplant && bandPremiumResteAn() ? <> <span className="zp-chip" data-ton="geplant" data-satz="geplant" title={tt(GEPLANT_IM_BAND_TITEL)}>{tt("geplant")}</span></> : null}</p>{prognose ? <p className="zp-satz" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: prognose.ton === "gefahr" ? "var(--st-gefahr)" : prognose.ton === "warn" ? "var(--st-warn)" : "var(--tx-body)", fontWeight: prognose.ton === "offen" ? 400 : 600 }}>{tt(prognose.text)}</p> : null}
             </div>
             <ZpZahlen label={tt("Stand dieses Bildschirms")}>
-              <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={laedt ? "…" : String(s.anzahl)} ton={laedt ? "ungemessen" : !s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : laedt ? tt(s.ladeFehler || lueckig ? "nicht gelesen" : "wird geladen") : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />
-              {/* 23.12. : aucun point du module ne porte d'heures → pas de tuile (elle disait « nicht gemessen » pour toujours, sans geste possible) */}{!lohn && !laedt && s.stunden != null ? <ZpZahl label={tt("Stunden im Spiel")} wert={String(s.stunden).replace(".", ",")} einheit="h" ton={s.stunden ? "warn" : "ok"} fuss={s.stundenBasis ? tt(s.stundenBasis) : undefined} anker="zwilling.modul-band.stunden" /> : null}
+              {karte ? <ZpZahl label={tt(karte.text)} wert={String(karte.n)} ton={SCHWERE[karte.ton]} fuss={tt(SCHWERE_TEXT[karte.ton])} anker="zwilling.modul-band.anzahl" /> : <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={laedt ? "…" : String(s.anzahl)} ton={laedt ? "ungemessen" : !s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : laedt ? tt(s.ladeFehler || lueckig ? "nicht gelesen" : "wird geladen") : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />}
+              {!lohn && !laedt ? <ZpZahl label={tt("Stunden im Spiel")} wert={s.stunden != null ? String(s.stunden).replace(".", ",") : null} einheit="h" ton={s.stunden ? "warn" : "ok"} fuss={s.stundenBasis ? tt(s.stundenBasis) : undefined} anker="zwilling.modul-band.stunden" /> : null}
               {s.ungemessen ? <ZpZahl label={tt("nicht gemessen")} wert={String(s.ungemessen)} ton="ungemessen" fuss={tt("nichts wird angenommen")} /> : null}
             </ZpZahlen>
           </div>

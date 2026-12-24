@@ -36,6 +36,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, unterschriftSetzen, dossierAnlegen, lageplanDateiSetzen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
+import { mitAntwort, nachAntwort } from "../wochenplanAntwort1224.js"; import { wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
 import { faAbschnitt1An, faNurAbschnitt1An, lfAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, lageplanBehaltenAn, lageplanHausAn, lesungErweitertAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
@@ -43,7 +44,7 @@ import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
 import { kmSpanne, kmText } from "../schema.js";
 import { PARAMETER } from "../regelwerk.js";
-import { dossierIdNeu, projektierungRepository } from "../repository.js";
+import { PROJEKTIERUNG_DOSSIER_PRAEFIX, dossierIdNeu, projektierungRepository } from "../repository.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import DossierAblauf from "./DossierAblauf.jsx";
 import SystemAbschnitt from "./SystemAbschnitt.jsx";
@@ -205,7 +206,8 @@ function LageplanAbschnitt(props) {
   return lageplanHausAn() ? <LageplanAbschnittHeute {...props} /> : <LageplanAbschnittVorher {...props} />;
 }
 
-export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek, qualis, heute, verf, antraege }) {
+export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek: updateWeekRoh, wocheFertig = null, qualis, heute, verf, antraege }) {
+  const updateWeek = useMemo(() => mitAntwort(updateWeekRoh, wocheFertig, (data && data.weeks) || []), [updateWeekRoh, wocheFertig, data]);   // P1 24.12 : « übernommen » quand le serveur a la semaine
   const [dossier, setDossierState] = useState(null);
   // Le dossier d'à présent : un geste qui a attendu (envoi d'un fichier, enregistrement) part de lui, jamais de celui d'avant.
   const dossierJetzt = useRef(null);
@@ -507,7 +509,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   function wochenplanSchreiben(patch) {
     const bericht = [];
     for (const wt of (patch && patch.wochen) || []) updateWeek(wt, wochenplanMutator(patch, wt, bericht));
-    if (toast) toast(tt("In den Wochenplan übernommen."));
+    nachAntwort(updateWeek, { toast, text: tt("In den Wochenplan übernommen.") });
     return bericht;
   }
 
@@ -570,7 +572,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     if (!dossier || istBeispiel(dossier) || !akteur) return;
     try {
       const r = await blattAblegen({ bytes, dossier, art: "blatt", weeks, akteur, zeit: jetzt() });
-      if (toast) toast(tt(r && !r.fehler ? "Das Dossier liegt in den Dokumenten des Hauses." : "Das Dossier wurde erzeugt, aber nicht in den Dokumenten des Hauses abgelegt."));
+      if (toast) toast(tt(r && !r.fehler ? wortOderWartet("Das Dossier liegt in den Dokumenten des Hauses.", "state:dokumente") : "Das Dossier wurde erzeugt, aber nicht in den Dokumenten des Hauses abgelegt."));
     } catch { if (toast) toast(tt("Das Dossier wurde erzeugt, aber nicht in den Dokumenten des Hauses abgelegt.")); }
   }
 
@@ -589,7 +591,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     for (const [ziel, zeilen] of jeWoche) updateWeek(ziel, (w) => {
       for (const z of zeilen) { const b = w && w.blocks && w.blocks[z.bi]; if (b && Array.isArray(b.mat)) b.mat.push({ ...z.zeile }); }
     });
-    if (toast) toast(tt("Der Materialbedarf steht in den Schichten des Wochenplans."));
+    nachAntwort(updateWeek, { toast, text: tt("Der Materialbedarf steht in den Schichten des Wochenplans."), dann: (art) => { if (art === "nein") gemeldetFuer.current = null; } });
   }
   // La limite d'Einschaltstellen du système choisi, pour la pose des Handschalter.
   const hsEinschaltMax = useMemo(() => {
@@ -761,7 +763,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         <div className="pj-zf-fuss">
           {dossier.datei && dossier.datei.name ? <span>{dossier.datei.name}</span> : null}
           <HerkunftMarke modell={dossier.modell} />
-          {!speicher.fehler && speicher.stand && <span data-anker="projektierung-gespeichert">{tt("Gespeichert")}{speicher.stand.geaendert ? <>{" · "}<span className="tnum">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</span>}
+          {!speicher.fehler && speicher.stand && <span data-anker="projektierung-gespeichert">{tt(wortOderWartet("Gespeichert", PROJEKTIERUNG_DOSSIER_PRAEFIX + dossier.id))}{speicher.stand.geaendert ? <>{" · "}<span className="tnum">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</span>}
           {lesung && lesung.unklar > 0 && <span className="pj-achtung">{tt("Kästchen nicht eindeutig lesbar")}: {lesung.unklar}</span>}
           {hausNichtGelesen && <span className="pj-achtung" data-anker="projektierung-haus-nicht-gelesen">{tt("Die Rechenregeln des Hauses konnten nicht gelesen werden.")} {tt("Gerechnet wird mit den Standardwerten.")}</span>}
           {speicher.fehler && <span className="pj-achtung" data-anker="projektierung-nicht-gespeichert">{tt("nicht gespeichert")} · {tt(SPEICHER_SATZ[speicher.fehler] || SPEICHER_UNBEKANNT)}</span>}
@@ -903,7 +905,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
       {modus === "lf" && (lfAn ? <LfAbschnitt1Frei toast={toast} firma={firma} akteurName={akteur ? akteur.name : undefined} /> : <LfBereich toast={toast} firma={firma} />)}
       {/* Après le résultat : au téléphone, ce panneau tenait tout le premier écran. */}
-      {dossier && (aktiv === "uebersicht" || aktiv === "personal") && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
+      {dossier && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
     </div>
   );
 }
