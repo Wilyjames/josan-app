@@ -11,7 +11,7 @@
 //    D4.audit.nkAbschlussTl       1 nkSchliessen        → nk.schliessen       (≤ 4 si « gering, nicht wesentlich », sinon ≤ 3 ; Rückgängig = wiedereroeffnen)
 //                                 2 nkWiedereroeffnen   → nk.wiedereroeffnen  (≤ 3 : rouvrir défait une décision)
 //    D4.audit.nkBewertungQm       1 nkErfassen          → nk.erfassen         (≤ 1 : le déclencheur des sources viendra avec V8)
-//                                 2 nkBewerten          → nk.bewerten         (≤ 3 avec un cas antérieur jugé, sinon ≤ 2)
+//                                 2 nkBewerten          → nk.bewerten         (≤ 4 avec un cas antérieur jugé, sinon ≤ 2 ; Rückgängig = bewertungZuruecknehmen, 24.12)
 //                                 3 nkUrsacheFesthalten → nk.ursache          (≤ 2 : l'analyse reste humaine)
 //    D4.audit.nkErklaerungMa      1 nkErklaerungAbgeben → nk.erklaerung       (≤ 1 : parole du Mitarbeiter)
 //    D4.audit.nkMassnahmeEinsatz  1 nkSofortmassnahme   → nk.sofortmassnahme  (≤ 2 : arrêter un chantier reste humain)
@@ -28,6 +28,7 @@ import { gesteRegistrieren } from "../gesten.js";
 import { ausloeserRegistrieren } from "../lauf.js";
 import { nichtkonformitaetenRepository as repo, nkStatus, nkSchritteVorAbschluss, nkOffeneSchritte } from "../../audit/nichtkonformitaeten.js";
 import { berlinTag, berlinTagPlus } from "../../dates.js";
+import { nkRueckweg } from "../../../modules/audit/rueckweg1224.js"; import { wer } from "../wer.js"; import { packen, auspacken, geschrieben } from "../../rueckweg.js";   // A1 24.12 : le retour de l'évaluation
 import { VERW_AUDIT_GESTEN, VERW_AUDIT_AUSLOESER, istAuditKorrektur } from "./verwAudit.js";   // V6.verw.1b : Audit-Mappe et Nachfassen QM
 import { VERW_UNFALL_GESTEN, VERW_UNFALL_AUSLOESER } from "./verwUnfall.js";   // V6.verw.1c : Arbeitsunfall
 import { VERW_DATEIEN_GESTEN, VERW_DATEIEN_AUSLOESER } from "./verwDateien.js";   // V6.verw.1d : Dateien (Ablage, Fotos, Speicher)
@@ -74,8 +75,13 @@ export const VERW_GESTEN = Object.freeze([
     entwurf: (c) => ({ quelle: c.quelle || null }), deckel: 1, deckelGrund: "Noch kein Auslöser aus den Quellen (folgt mit den Ereignissen)" },
   { id: "nk.bewerten", ablauf: "D4.audit.nkBewertungQm", schritt: "audit.nkBewerten", text: "Abweichung bewerten",
     entwurf: (c) => ({ id: c.id, schwere: c.schwere || null, wesentlich: c.schwere ? !!c.wesentlich : null, vorlage: c.vorlage || null }),
-    deckelFuer: (c) => (c.schwere ? 3 : 2),
-    ausfuehren: async (e) => { pruefen(await repo.bewerten({ id: e.id, schwere: e.schwere, wesentlich: e.wesentlich, begruendung: `Wie der frühere Fall ${e.vorlage} (Vorschlag des Zwillings)` })); return { id: e.id }; } },
+    deckelFuer: (c) => (c.schwere ? 4 : 2),
+    ausfuehren: async (e) => {
+      const alt = liste(await repo.liste()).find((x) => x && x.id === e.id), b = alt && alt.bewertung;
+      const r = pruefen(await repo.bewerten({ id: e.id, schwere: e.schwere, wesentlich: e.wesentlich, begruendung: `Wie der frühere Fall ${e.vorlage} (Vorschlag des Zwillings)` }));
+      return { id: e.id, am: (r.nichtkonformitaet && r.nichtkonformitaet.bewertung && r.nichtkonformitaet.bewertung.am) || null, vorher: b ? packen({ schwere: b.schwere, wesentlich: b.wesentlich, begruendung: b.begruendung ?? null, am: b.am }) : null };
+    },
+    rueckgaengig: async (e, ctx, erg) => { await nkRueckweg.bewertungZuruecknehmen({ id: e.id, am: geschrieben(erg, "am"), vorher: auspacken(erg.vorher), akteur: wer(ctx), grund: "Rückgängig: vom Zwilling übernommene Bewertung zurückgenommen" }); } },
   { id: "nk.ursache", ablauf: "D4.audit.nkBewertungQm", schritt: "audit.nkUrsacheFesthalten", text: "Ursachen der Abweichung festhalten",
     entwurf: (c) => ({ id: c.id, erklaerungen: c.erklaerungen || 0 }), deckel: 2, deckelGrund: "Die Ursache kennt nur ein Mensch: ein Vorschlag, kein Schreibweg ohne ihren Text" },
   { id: "nk.erklaerung", ablauf: "D4.audit.nkErklaerungMa", schritt: "audit.nkErklaerungAbgeben", text: "Erklärung zur Abweichung abgeben",

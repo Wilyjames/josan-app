@@ -156,7 +156,7 @@ describe("maVorratListe / plugin — scripts/lib/ma-vorrat.mjs", () => {
   });
   it("un écran sans chunk est signalé (le build échoue)", () => {
     const r = maVorratListe([ch("assets/a.js", ["/r/src/a.jsx"])], MA_FAUL);
-    expect(r.ohne.length).toBe(24);
+    expect(r.ohne.length).toBe(25);
     // restes 2 B (10.11.2026) : la liste EXACTE — les 13 écrans du 06.11, plus l'onglet Team du MA (TeamMaB1), jamais précaché jusque-là.
     expect(MA_FAUL).toEqual(["src/modules/audit/components/MaNkErklaerungen.jsx", "src/modules/notation/components/MaStellungnahme.jsx",
       "src/modules/kraftstoff/components/KraftstoffBereich.jsx", "src/modules/ln/components/SakraLnBereich.jsx", "src/components/MaDokument.jsx",
@@ -168,6 +168,7 @@ describe("maVorratListe / plugin — scripts/lib/ma-vorrat.mjs", () => {
       "src/modules/chat/components/AlleMitarbeiterKanal.jsx", "src/modules/ma-profil/ProfilMaquette.jsx", "src/modules/smart/components/LageMitarbeiter.jsx",
       // MA-TELEFON (23.12.2026) : le protocole de véhicule et les preuves de groupe, rendus par le MA et absents du vorrat
       "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx", "src/modules/chat/components/TeamGruppen.jsx", "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+      "src/modules/assistent/components/JaWarten1224.jsx",   // 24.12.2026 (Z1) : rendu par le MA, absent du vorrat
       // 24.12.2026 (team:wily_faden_1224) : « Frag Wily », le chat de Team ; c'est Team qui le charge (wilyTeam1224/imTeam.js), pas App.jsx
       "src/modules/wilyTeam1224/WilyFaden.jsx"]);
     // chaque écran de la liste existe, et App.jsx le charge bien par `faul(() => import(…))` (un écran statique n'aurait pas de chunk à lui)

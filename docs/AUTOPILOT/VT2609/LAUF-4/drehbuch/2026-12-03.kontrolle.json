@@ -6724,7 +6724,7 @@
      "filter": {
       "key": "eq.state:lohnabzug_fuhrpark"
      },
-     "quelle": "src/modules/lohn/fuhrparkAbzug.js:114"
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:119"
     }
    },
    "erwartet": {
@@ -6773,7 +6773,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:79 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
@@ -6810,7 +6810,7 @@
      "filter": {
       "key": "eq.state:lohnabzug_fuhrpark"
      },
-     "quelle": "src/modules/lohn/fuhrparkAbzug.js:90"
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:95"
     }
    },
    "erwartet": {
@@ -6859,7 +6859,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
@@ -13300,7 +13300,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
@@ -14973,7 +14973,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1729 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1730 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -21364,7 +21364,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:127 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -21896,7 +21896,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1790 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1791 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -24177,7 +24177,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1827 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1828 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"

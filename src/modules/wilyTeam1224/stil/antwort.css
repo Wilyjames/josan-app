@@ -18,6 +18,8 @@
 #wily-faden .ja-antwort .ja-kopf[data-weit="2"]{font-size:var(--wtm-16)}
 /* les blocs s'ouvrent dans la carte : ainsi les sources se rangent après les boutons, en bas, toutes ensemble */
 #wily-faden .ja-antwort :is(.ja-bloecke,.ja-block){display:contents}
+/* une réponse en deux parties (AntwortBreit : la réponse, puis « Zu beachten » et ses boutons) : ici une seule colonne, au même pas que les autres */
+#wily-faden .ja-antwort :is(.jab-raster,.jab-haupt,.jab-seite){position:static;display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0}
 #wily-faden .ja-antwort .ja-block-t{margin:1rem 0 .375rem;font-size:var(--wtm-13);font-weight:600;letter-spacing:0;text-transform:none;color:var(--wtm-blass)}
 #wily-faden .ja-antwort .ja-block-t[data-leise]{height:.875rem;margin:0;overflow:hidden;font-size:0}
 #wily-faden .ja-antwort .ja-block>:first-child:is(.ja-satz,.ja-karten,.ja-namen){margin-top:.875rem}

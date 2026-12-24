@@ -66,15 +66,15 @@ beforeEach(() => { R.stamm = { mitarbeiter: [MA("m1"), MA("m2"), MA("m3", { aust
 afterEach(() => { vi.useRealTimers(); karte([]); vernetzungLeserKarteSetzen(null); wirkungKarteSetzen(null); autopilotLeserSetzen(null); autopilotStufenSetzen(null); });
 
 describe("V6.verw.3a · ① gestes et plafonds", () => {
-  it("46 gestes sur 8 Abläufe, ids uniques ; 5 déclencheurs ; V6.reprise : 34 à 1, 8 à 3, 4 à 4", async () => {
+  it("46 gestes sur 8 Abläufe, ids uniques ; 5 déclencheurs ; V6.reprise et 24.12 : 34 à 1, 6 à 3, 6 à 4", async () => {
     karte(ALLE); await wirkungLaden();
     expect(VERW_VERWALTUNG_DOK_GESTEN.length).toBe(46);
     expect(new Set(VERW_VERWALTUNG_DOK_GESTEN.map((g) => g.id)).size).toBe(46);
     expect(new Set(VERW_VERWALTUNG_DOK_GESTEN.map((g) => g.ablauf)).size).toBe(8);
     expect(ausloeserAlle().filter((a) => VERW_VERWALTUNG_DOK_AUSLOESER.some((b) => b.id === a.id)).length).toBe(5);
     const d = VERW_VERWALTUNG_DOK_GESTEN.map((g) => gesteDeckel(gesteVon(g.id), {}));
-    expect([d.filter((x) => x === 1).length, d.filter((x) => x === 3).length]).toEqual([34, 8]);   // V6.reprise : endgültig löschen ×3 à 3 (Ja) ; Pflicht ×2 et Funktionen ×2 à 4
-    expect(d.filter((x) => x === 4).length).toBe(4);
+    expect([d.filter((x) => x === 1).length, d.filter((x) => x === 3).length]).toEqual([34, 6]);   // V6.reprise : endgültig löschen ×3 à 3 (Ja) ; Pflicht ×2 et Funktionen ×2 à 4
+    expect(d.filter((x) => x === 4).length).toBe(6);
     expect(gesteGrenzeText(gesteVon("vw.nachweisAblauf.medizinischOeffnen"))).toBe("Gesundheitsdaten (Art. 9 DSGVO): nur von Hand: höchstens Stufe 1");
     expect(gesteGrenzeText(gesteVon("vw.dokumentTypen.dokumentTypLoeschen"))).toBe("Ein Dokumenttyp trägt eine Sperrregel: nie allein: höchstens Stufe 3");
   });
@@ -125,10 +125,10 @@ describe("V6.verw.3a · ② ③ les déclencheurs", () => {
 });
 
 describe("V6.verw.3a · niveaux, exécution, Rückgängig ; ④ aucun nom", () => {
-  it("clés AUS : rien ; niveau 4 : tout plafonné à 3 (wartet_ja) ; Ja → la porte ; Rückgängig de l'archive", async () => {
+  it("clés AUS : rien ; niveau 3 : tout attend (wartet_ja) ; Ja → la porte ; Rückgängig de l'archive", async () => {
     R.vw = { dokumentTypen: [TYP("t1"), TYP("t2")], maDokumente: [
       DOK("d1", { ablaufAm: "2026-12-01", pruefung: { status: "geprueft" } }), DOK("d2", { ablaufAm: "2028-12-01", pruefung: { status: "geprueft" } }), DOK("d3", { mitarbeiterId: "m2" }) ] };
-    autopilot(4); await wirkungLaden();
+    autopilot(3); await wirkungLaden();
     const S0 = server(); await vernetzungLauf(S0);
     expect(S0.db.size).toBe(0);
     karte(ALLE); _bancLaufLeeren(); await wirkungLaden();

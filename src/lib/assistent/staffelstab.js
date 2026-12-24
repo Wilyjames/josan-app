@@ -107,6 +107,7 @@ export function traegerFuer({ ansicht = null, besitzer = null, profil = null, nu
   for (const p of (ansicht ? profileMitAnsicht(txt(ansicht)) : [])) {
     if (p !== ich && !aus.includes(p) && (!Array.isArray(nur) || nur.includes(p))) aus.push(p);   // `nur` (S1, 23.12) : la vue ne suffit pas, le refus dit qui voit vraiment (montants du Lohn : le QM ouvre l'écran, sans eux)
   }
+  for (const p of (Array.isArray(nur) ? nur : [])) if (istProfil(txt(p)) && txt(p) !== ich && !aus.includes(txt(p))) aus.push(txt(p));   // Z0 24.12 (COORD) : le refus sait qui a le droit, même quand l'écran n'est pas dans la table des vues ; avant : « sie geht an niemanden »
   //  477, mesuré en direct le 08.10 : la matrice range l'Administrator en
   //  tête, il porte TOUTES les vues. Une question de Lohn partait donc chez
   //  lui, pas chez la Lohnbuchhaltung. Il reste porteur, mais en dernier

@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 95 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 97 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["gelerntFragt, gelerntAntwort, GELERNT_WARTET } from \"../../gedaechtnisEins1224/wily.js\"; import { GelerntHost } from \"../../gedaechtnisEins1224/GelerntHost.jsx\";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » sous les réponses (clé zwilling:ein_gedaechtnis_1224)\nimport { bueroBefehl, bueroLesen, mitBueroTueren, planFrage } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -32,6 +32,10 @@ export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["(s.tun && onTun ? <p key={i} className=\"ja-satz ja-satz-tun\"><span data-anker=\"assistent.satz\">{satzTeile(s.text)}</span><button type=\"button\" className=\"ja-tun\" data-anker=\"assistent.zeile-tun\" onClick={() => onTun(s.tun)}>{tt(s.tun.text)}</button></p> : <p key={i} className=\"ja-satz\" data-anker=\"assistent.satz\">{satzTeile(s.text)}</p>)",
     "<p key={i} className=\"ja-satz\" data-anker=\"assistent.satz\">{s.text}</p>"]),
   Object.freeze([" fahrzeug: \"Fahrzeug\", artikel: \"Material\", haus: \"Unterkunft\", auftrag: \"Auftrag\", kostenart: \"Kostenart\",",
+    ""]),
+  Object.freeze(["(String(x.anzeige || x.",
+    "(String(x."]),
+  Object.freeze(["anzeige || x.",
     ""]),
   Object.freeze(["W\")}</span>\n        <span className=\"ja-wer\">Wily",
     "J\")}</span>\n        <span className=\"ja-wer\">Josan"]),

@@ -30,6 +30,7 @@ export const NK_GESTE_WORT = Object.freeze({
   massnahmeHinzufuegen: "Maßnahme festgehalten",
   massnahmeZurueckziehen: "Maßnahme zurückgezogen",
   korrekturMelden: "Korrektur gemeldet",
+  ergebnisFesthalten: "Ergebnis eingetragen",
   wirksamkeitPruefen: "Wirksamkeitsprüfung festgehalten",
   erklaerungAnfordern: "Erklärung angefordert",
   erklaerungZurueckziehen: "Anfrage zurückgezogen",
