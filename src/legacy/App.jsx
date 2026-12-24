@@ -4612,9 +4612,9 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     if(!wochenbildFaellig(bilanzW.wochen,{file:bilanzFile,jetzt:jetztIso}))return;
     const schluessel=(wocheVon(jetztIso)||{}).woche||jetztIso.slice(0,10);
     if(bilanzGefragt.current===schluessel)return;
-    bilanzGefragt.current=schluessel;
+    const ruhe=setTimeout(()=>{if(nichtAllesGeladen())return;bilanzGefragt.current=schluessel;   // A4 24.12 : la file grandit encore à l'ouverture (30, 48 puis 59 sujets) ; la photo attend 10 s sans changement
     bilanzW.vormerken({file:bilanzFile,jetzt:jetztIso,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,rolle:drole})
-      .catch(()=>{/* R3.4 (27.10.2026) : UN essai par semaine civile et par page, même raté (benannte Ausnahme `wochenbild`, Koordinator 28.10) — l'ancien « on réessaie » redemandait la photo à chaque rendu (banc Wächter : 3 POST state:smart-bilanz refusés au boot) */});
+      .catch(()=>{/* R3.4 (27.10.2026) : UN essai par semaine civile et par page, même raté (benannte Ausnahme `wochenbild`, Koordinator 28.10) — l'ancien « on réessaie » redemandait la photo à chaque rendu (banc Wächter : 3 POST state:smart-bilanz refusés au boot) */});},10000);return()=>clearTimeout(ruhe);
   },[bilanzSichtbar,bilanzW,bilanzFile,drole,automatik]);
   // LE TIROIR DE JOSAN (concept V2 §2.1) : ouvert sur l'écran courant.
   const[josanTiroir,setJosanTiroir]=useState(false);

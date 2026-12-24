@@ -74,5 +74,7 @@ describe("ce qui ne s'écrit qu'une fois attend une lecture entière", () => {
   it("la photo de la semaine (Lage) porte la même garde", () => {
     const app = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toMatch(/\|\|!Array\.isArray\(bilanzFile\)\|\|nichtAllesGeladen\(\)\)return;/);
+    const i = app.indexOf("const ruhe=setTimeout("), stueck = app.slice(i, app.indexOf("},[bilanzSichtbar,bilanzW,", i));   // la file grandit encore : 10 s sans changement
+    expect(stueck.indexOf("if(nichtAllesGeladen())return;")).toBeLessThan(stueck.indexOf("bilanzW.vormerken(")); expect(stueck).toMatch(/},10000\);return\(\)=>clearTimeout\(ruhe\);\s*$/);
   });
 });
