@@ -367,3 +367,5 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 - C4-CSS-BUERO, lot 22 : `c4/app-css-buero-1223` @ b9c19b9046b (PRÊT), base `c4/next-tout-1223` @ f21b0020aca. Sauts au chargement du bureau. Remplace 7a288d54bcb.
 - **MA-2, rouges 6/6 : `c4/rouges-6-1223` @ 999dee351f1 (PRÊT À RELIRE)**, réunie avec h98-konto @ 951edcbcf66. Tableau dans ROUGES-C4-1223.md. Et `c4/ma2-reste-1223` @ **2872ad19eb2** (un commit de plus que 8d1f01db53d) : « Noch kein Fahrzeug » avant la PSA, en orange ; déjà dans `c4/next-tout-1223`. **À ne pas réunir seul dans h98-konto** : sa base (app-gesamt-next) y apporterait 166 commits. Ni clé, ni migration, ni droit, ni paie.
 - C4-CSS-BUERO, lot 23 : `c4/h98-karten-unten-1223` @ f93b62e2b54 (PRÊT), base `c4/h98-konto-1223` @ 9b38214723a. Les cartes des clés tout en bas, fermées.
+- C4-CSS-BUERO, lot 23, suite : `c4/h98-karten-unten-1223` @ 8468de69424 (PRÊT), remplace f93b62e2b54.
+- C4-CSS-BUERO, lot 24 : `c4/h98-css-inhalt-buero-1224` @ 84adb20f3af (PRÊT), base `c4/h98-konto-1223` @ 7b6a26c8463. L'intérieur des pages du bureau, sans en-tête, menu ni barre.

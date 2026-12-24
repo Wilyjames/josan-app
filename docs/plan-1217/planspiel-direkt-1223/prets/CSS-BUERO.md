@@ -1,5 +1,30 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 24 (l'intérieur des pages du bureau, pour la tête A) : `c4/h98-css-inhalt-buero-1224` @ 84adb20f3af
+Base : `c4/h98-konto-1223` @ 7b6a26c8463, réunie. Aucune clé allumée, aucune migration, aucun calcul touché. Repris de `c4/app-css-buero-1223`, sans l'en-tête, le menu ni la barre, et sans les feuilles du téléphone.
+
+**Sauts au chargement**, clés d'aujourd'hui (avant → après ; 0 = rien ne bouge)
+
+| Écran | 768 | 1440 | 1906 |
+|---|---|---|---|
+| Rentabilität | 0,89 → 0,00 | 0,57 → 0,00 | 0,48 → 0,00 |
+| Kosten & Erlöse | 0,48 → 0,00 | 0,26 → 0,01 | 0,17 → 0,04 |
+| Mein digitaler Zwilling | 0,54 → 0,05 | 0,37 → 0,00 | 0,46 → 0,00 |
+| Unterkunft | 0,52 → 0,05 | 0,47 → 0,03 | 0,43 → 0,07 |
+| Durchführung | 0,52 → 0,05 | 0,23 → 0,10 | 0,37 → 0,14 |
+| Material | 0,15 → 0,05 | 0,16 → 0,01 | 0,15 → 0,01 |
+
+**Noms longs en entier** : Tagesübersicht, WhatsApp, Chats, Assistent. Alarme de Rentabilität : une ligne par alarme dès 1024, le nom entier est dans la phrase à côté.
+**En-tête, menu, barre** : place, taille et couleurs de chaque élément comparées avant et après : 4 pages à 4 largeurs en clair et sombre, 8 en clair, 7 en sombre à 1024 et 1440. Identiques, sauf une pastille de nombre du menu qui dépend de l'ordre d'ouverture du banc : elle apparaît et manque aussi sans mes feuilles. Le menu ouvert à 768 n'a pas été photographié.
+**Corrigé en route, vu par les bancs** : un import amenait des modules de paie dans des écrans qui n'en ont pas ; le dialogue du Beleg garde deux champs par rangée ; « Heute nichts für dich » reste lisible pendant la lecture. La branche `c4/app-css-buero-1223` a encore ces trois défauts : prendre ce lot-ci.
+**Banc mis à jour** : la fixture de `chiffres-zwilling-1215` porte les deux règles changées de FokusPremium.
+**Clé éteinte dans le lot** : `css:info_unten_1223` (fiche dans docs/schalter), rien ne change sans elle.
+**Tests** : 713 fichiers avant la réunion de la base, puis 802 fichiers après : 8 696 verts, 4 rouges. Un venait de moi (index des fiches), corrigé, 846 verts rejoués. Restent `band-handeln-1213` et `plan-abgelehnt-zurueck-1223` (2), rouges aussi sur la base. **Pas joué** : la suite entière, les gestes du planspiel.
+Image : `bilder-css-buero/inhalt-1224.jpg` (à gauche avant, à droite après ; monde inventé).
+
+## Suite du lot 23 : `c4/h98-karten-unten-1223` @ 8468de69424
+La phrase d'aide de `projekte:` est enlevée. Une carte demandée depuis un autre endroit s'ouvre et vient à l'écran. `qm-gesten.mjs` ouvre la carte avant le clic : vert à 1440 et 360. Les dix cartes n'ajoutent aucun saut sur 17 écrans à 768, 1440 et 1906. 259 fichiers de tests, 1 893 verts.
+
 ## PRÊT, lot 23 (les cartes des clés tout en bas, ordre du Chef de 23:05) : `c4/h98-karten-unten-1223` @ f93b62e2b54
 Base : `c4/h98-konto-1223` @ 9b38214723a, réunie. Aucune clé neuve, aucune migration, aucun calcul touché.
 
