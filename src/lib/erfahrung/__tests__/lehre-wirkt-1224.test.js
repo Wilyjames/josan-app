@@ -51,7 +51,7 @@ describe("satzMitLehre", () => {
   const e = lehreFuerVorschlag([lehre("a", "Dort immer 21 bis 5 Uhr. Eine SA und zwei SI")], { kunde: "Kunde Eins" });
   it("füllt nur die Lücke, dann ist der Kasten fertig", () => {
     const r = satzMitLehre(planSatz("Plane Hanau am Montag"), e);
-    expect(r.fehlend).toEqual([]); expect(r.lehre).toHaveLength(2); expect(kastenAusSatz(r).pers).toHaveLength(3); expect(kastenAusSatz(r).days[0].uhrzeit).toBe("21:00-05:00");
+    expect(r.fehlend).toEqual([]); expect(r.lehre).toEqual(["Uhrzeit und Posten laut einer Lehre."]); expect(kastenAusSatz(r).pers).toHaveLength(3); expect(kastenAusSatz(r).days[0].uhrzeit).toBe("21:00-05:00");
   });
   it("das Gesagte bleibt", () => {
     const r = satzMitLehre(planSatz("Plane Hanau am Montag, 22 bis 6, eine SA"), e);

@@ -73,8 +73,9 @@ export function hypothesenMitLehre(L, e, { gesagt = {}, plan = {} } = {}) {
 /** « Plane Hanau am Montag » ohne Uhrzeit oder Posten: die Lehre füllt die Lücke, und `lehre` sagt es. Nichts Gesagtes wird ersetzt. */
 export function satzMitLehre(r, e) {
   if (!r || !r.erkannt || !r.werte || !e) return r;
-  const werte = { ...r.werte }, lehre = []; let fehlend = r.fehlend;
-  if (fehlend.includes("uhrzeit") && e.von) { werte.von = e.von; werte.bis = e.bis; fehlend = fehlend.filter((f) => f !== "uhrzeit"); lehre.push(`${wegen(e.aus.zeit.eigen)}: ${e.von}–${e.bis} Uhr.`); }
-  if (fehlend.includes("posten") && e.posten.length) { werte.posten = e.posten.map((p) => ({ ...p, anzahlAngenommen: false })); fehlend = fehlend.filter((f) => f !== "posten"); lehre.push(`${wegen(e.aus.posten.eigen)}: ${e.posten.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")}.`); }
+  const werte = { ...r.werte }, je = { true: [], false: [] }; let fehlend = r.fehlend;
+  if (fehlend.includes("uhrzeit") && e.von) { werte.von = e.von; werte.bis = e.bis; fehlend = fehlend.filter((f) => f !== "uhrzeit"); je[!!e.aus.zeit.eigen].push("Uhrzeit"); }
+  if (fehlend.includes("posten") && e.posten.length) { werte.posten = e.posten.map((p) => ({ ...p, anzahlAngenommen: false })); fehlend = fehlend.filter((f) => f !== "posten"); je[!!e.aus.posten.eigen].push("Posten"); }
+  const lehre = [true, false].filter((x) => je[x].length).map((x) => `${je[x].join(" und ")} ${wegen(x).replace("Laut", "laut")}.`);   // die Werte stehen schon darüber
   return lehre.length ? { ...r, werte, fehlend, lehre } : r;
 }
