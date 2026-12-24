@@ -1,4 +1,6 @@
 // seite:ein_block_1224 : tout le bas de page sous une ligne. DONNÉES INVENTÉES.
+import { renderToStaticMarkup } from "react-dom/server";
+import BandImBlock from "../../zwillingRegler/premium/BandImBlock.jsx";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,6 +34,10 @@ describe("Was die Zeile sagt", () => {
     expect(kopfZeile([{ art: "faelle", faelle: [] }]).titel).toBe("Keine weiteren Punkte");
     expect(kopfZeile([{ art: "faelle", faelle: [], laedt: "laedt" }])).toMatchObject({ zahl: null, text: "Wird noch gelesen …" });
     expect(kopfZeile([{ art: "faelle", faelle: [], laedt: "fehler" }]).text).toBe("Nicht alles ist gelesen.");
+  });
+  it("eine Bande ohne « Was wäre wenn? », ohne Ausblick, ohne Fall lädt trotzdem (Lohn-Monat, 24.12.)", () => {
+    const s = { faelle: [], anzahl: 0, laedt: false, simulator: null, schutz: "lohn" };
+    expect(() => renderToStaticMarkup(<BandImBlock s={s} view="lohnmonat" drole="lohn" />)).not.toThrow();
   });
   it("vom Erklärsatz bleibt nur, was heute fehlt", () => {
     expect(luecken("Bedarf aus dem Plan, Woche für Woche. Nicht gelesen: Anträge — die Abdeckung ist teilweise gemessen.")).toBe("Nicht gelesen: Anträge — die Abdeckung ist teilweise gemessen.");
