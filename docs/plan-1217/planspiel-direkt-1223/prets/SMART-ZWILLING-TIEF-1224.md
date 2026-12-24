@@ -46,3 +46,33 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 ### T2 · ZWILLING-SMART-2
 ### T3 et T5 · ZWILLING-SMART-3
 ### T4 et T6 · ZWILLING-SMART-4
+
+## Les moteurs, comment les appeler, ce qui dort (JUMEAU-3, 24.12., pour ZWILLING-SMART-3 et -4)
+Lu dans le code de `c2/zug21-stand-1534`. « Dort » = aucun fichier de l'app ne l'importe (compté par grep, hors essais).
+
+**Deux familles de moteurs. Ne pas les mélanger : elles ne donnent pas le même nombre.**
+| Famille | Entrée | Appel | Où on le voit |
+|---|---|---|---|
+| Ville (SIMKERN, OPTIMUM) : `planspiel1215/host/plan1222/` | `EIN = eingangAusApp({ stand: mitTuevLuecke(appStand(), jetzt), katalog, jetzt })` (`simkern/eingang.js`) | `OZ.vorschlagen(EIN, { merk })` le meilleur plan · `OZ.heuteLesen` ce qui est rouge · `OZ.zieleVon` les buts · `OZ.umkehrenFuer(EIN, ziel)` ce qu'il faudrait pour un but · `OZ.schwachLauf` les points faibles (`optimum/zwillingModell.js`) ; `SK.rechnen(EIN, ereignisse, { umfang })` joue une panne | page de la ville, `planspielFassung/direkt/teile/eingang.js` et `wochenpruefung.js` |
+| V2 (15 sources) : `v2/` | `a = anschlussLesen(appStand-Felder, { von, bis, richter: RICHTER_OHNE_LOHN, werkzeuge: v2Werkzeuge() })` (`anschluss/lesen.js`) | `gesamtRechnen(a, stand, opt)` → `g.jeEngagement[].domaene.{personal,fahrzeug,bett,material}` (`anschluss/gesamtEcht.js`) ; `variante(welt, { plusRessourcen, ohneRessourcen, plusFahrzeuge, … })` puis `gesamtPruefen` pour un « et si » (`szenario/gesamt.js`) | Zwilling › Lage, Wochenplan, Vergleich |
+
+La ville lit **la semaine d'aujourd'hui** (`montagDes(heute)`), jamais celle affichée. `merk` n'est qu'une mémoire de calcul. Une source non lue rend `gelesen: false` avec `grund` : pas de chiffre.
+
+**Un but → des variantes (T4).** `v2/ziel/` : `realZustand({ wochen, stammdaten, verf, von, bis, echt, mittelQuellen })` fabrique `{ mandat, zustand }` depuis le plan ; `zielSuche(mandat, zustand)` (`varianten.js`) rend `referenz`, `sparsam`, `robust`, chacune avec `abgedeckt`, `zuteilungen`, `volumen`, `kosten`, `zustand`. Raccourcis déjà faits : `zielEcht(stand, { heute })` et `strategieReal(stand, { heute, horizontTage, optionen })` (`v2/ansicht/inverse/reelWelt.js`). Véhicule, lit, matériel d'une variante : `mittelMitTeam(m, variante)` ; une location : `langzeitmieteRechnen(m, { ab, anzahl })` (`alleQuellen1224.js`, clés `zwilling:ziel_alle_quellen_1224` et `zwilling:ziel_mittel_suche_1224`). Message « Übernehmen » : `zwillingNeu/entscheidung/modell.js nachricht(e, w, …)` ; `w` vient de `wegAus`, non exportée.
+
+**Le plan B de la nuit (T3).** Rien ne le fait encore. Les briques : `angespanntesteNacht(zustand, { von, tage })` (`v2/ziel/angespannt.js`) donne la nuit la plus tendue et une panne à jouer ; `SK.rechnen(EIN, [{ art: "ausfall", personId, von, bis }])` rend les options ; `OZ.schonAusgefallen` pose les absences déjà lues. Côté serveur : `netz_motor_ticken()` fait avancer les Abläufe ; aucun calcul de plan n'y tourne (les moteurs sont dans le navigateur).
+
+**L'autopilote (T5).** Niveaux par Bereich et par Ablauf : `zwillingNeu/steuerung/` (`modell.js bereiche`, `planFuer`, `tun.js uebernehmen`) ; ce que chaque Ablauf fait seul : `beginn.js selbstVon`. Sur la page de la ville : `planspielFassung/direkt/autopilotWache.js` (s'arrête quand la lecture a plus de 60 minutes : gardé, ordre confirmé). `autopilot:geld_1214` ne s'allume jamais ; rien vers Lexoffice.
+
+**Ce qui dort**
+| Moteur | Ce qu'il sait faire | État |
+|---|---|---|
+| `v2/ziel/termin.js terminSuche({ starts, engagementFuer, ressourcen })` | nouveau chantier à date négociable : chaque départ possible est essayé avec l'équipe ENTIÈRE (c'est le cœur de T4) | aucun appelant |
+| `v2/ziel/schnittstelle.js` : `fahrzeuge`, `betten`, `artikel` d'un engagement ; ressources `fahrzeug`, `bett`, `artikel` | la recherche sait placer véhicules, lits et articles | `realZustand` ne les remplit jamais : la recherche ne place que des personnes |
+| `v2/ziel/weltBruecke.js zustandAusWelt`, `weltAusZustand` | traduit le monde V2 en état de la recherche et retour, sans perte : la passerelle pour le point d'au-dessus | aucun appelant |
+| `v2/ziel/gewinn.js gewinnRechnen({ mandat, zustand, aktionen })` | heures gagnées par une action, seule et combinée | appelé seulement par `rahmen.js` |
+| `v2/gedaechtnis/lektion.js` (`lektionAnlegen`, `schwelleAdoption`) et `lektionSchalter.js` | la fiche d'une leçon ; un seuil rejoué sur l'historique avant d'être adopté (T6) | `lektionSchalter.js` : aucun appelant |
+| `v2/gedaechtnis/lernenLn1220.js` | relie chaque LN à sa semaine de prestation et mesure le délai (T6) | aucun appelant ; clé `concept:v2_lernen_ln_1220` |
+| `v2/szenario/arbeit11Tor.js` | droits comparés, comptes absents, première échéance à risque | aucun appelant |
+
+Je prends le premier : `terminSuche` sur le plan réel (JUMEAU-3).
