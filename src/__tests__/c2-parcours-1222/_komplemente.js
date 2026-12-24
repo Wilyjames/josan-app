@@ -32,10 +32,6 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
-    Object.freeze([" import { infoAn } from \"../../zwillingRegler/verhalten/ressourcenInfo1223.js\"; /* ressourcen:info_1223 : qui, combien et depuis quand sont dans la ligne du Zwilling, une seule fois */", ""]),
-    Object.freeze(["{infoAn() ? tt(ohneBeleg.length === 1 ? \"Tankbeleg fehlt\" : \"Tankbelege fehlen\") : tt(ohneBeleg", "{tt(ohneBeleg"]),
-    Object.freeze(["{infoAn() ? null : personen.slice", "{personen.slice"]),
-    Object.freeze(["{!infoAn() && personen.length", "{personen.length"]),
   ]),
   "src/legacy/App.jsx": Object.freeze([
     // C2-EINSTELLEN W8 (standardwerte:rechnen_1223, AUS : aucun champ *Standard, budgetStandard rend 0) : un prix, un minimum ou un budget absent prend le Standardwert, marqué.
