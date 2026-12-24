@@ -1,11 +1,12 @@
 // ============================================================
 //  24.12.2026 · PFÄNDUNG, LA PORTE (clé AUS `lohn:pfaendung_1224`). Règle : pfaendungRegel.js.
-//  Rangée dans `state:lohnpfaendung` : comme toute clé « state:lohn… », le serveur ne la rend qu'à qui a le droit Lohn
-//  (lohn.select) et ne la laisse écrire qu'à lohn.write (migration 20261224012000 : la ligne de la matrice).
+//  Rangée dans `state:lohnpfaendung` : le serveur ne la rend qu'à la Lohnbuchhaltung, la Geschäftsführung et l'Administrator
+//  (migration 20261224015600) ; un autre profil qui voit le Lohn-Monat lit la retenue sans créancier ni numéro. Il ne la laisse écrire qu'à lohn.write (migration 20261224012000 : la ligne de la matrice).
 //  Seul le profil Lohnbuchhaltung saisit et voit créancier et numéro. Le Verlauf dit le geste, jamais la personne, le
 //  créancier ni le montant : le Verlauf a d'autres lecteurs. Un mois clos ne change pas. AUS : rien n'est lu.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { DEMO, istGlobalDemo, istTeamModus, sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { torWache } from "../../lib/torwache.js";
 import { clean, rund2 } from "../../lib/format.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -30,6 +31,15 @@ export const lohnartenBelegt = (sd) => [1000, 1010, 1011, 2000, 2001, ...Object.
   ...((((sd && sd.zuschlaege) || {}).regeln) || []).map((r, i) => (r && r.lohnart) || 8100 + i), ...(sd && sd.vma && sd.vma.lohnart ? [sd.vma.lohnart] : [])];
 
 const lesen = async () => pfaendungNorm(await sGet(PFAENDUNG_KEY, null));
+/** Qui lit l'entrée entière au serveur (20261224015600). Sans session connue (banc, démo) : le magasin. */
+const VOLL = new Set(["lohn", "chefin", "master"]);
+const liestVoll = () => { const a = verlaufAkteur(); return DEMO || istGlobalDemo() || !istTeamModus() || !a || !a.drole || kontoProfile(a.drole).some((d) => VOLL.has(d)); };
+/** Personne, montants et mois, sans créancier ni numéro : l'Auszahlung reste juste. La porte manque encore (migration pas posée) : le magasin, comme hier. */
+export async function neutralLesen(rpc = async (name) => (await import("../../supabase.js")).supabase.rpc(name)) {
+  const { data, error } = await rpc("lohn_weitere_abzuege_lesen");
+  if (error) { if (["PGRST202", "42883"].includes(String(error.code))) return lesen(); throw new Error("Weitere Abzüge nicht gelesen"); }
+  return pfaendungNorm(data);
+}
 const zahl = (x) => (x == null || x === "" ? null : rund2(+x));
 const recht = (drole) => { if (!pfaendungAn()) throw new Error("Pfändungen sind noch nicht eingeschaltet"); if (!darfPfaendung(drole)) throw new Error("Nur die Lohnbuchhaltung trägt Pfändungen ein"); };
 async function offen(monat) { if (await abschlussRepository.istGeschlossen(monat)) throw new Error("Dieser Monat ist abgeschlossen. Bitte einen offenen Monat wählen."); }
@@ -37,7 +47,7 @@ const still = (p) => p.catch((e) => console.warn("[lohn] Pfändung Verlauf", e))
 
 const _roh = {
   /** L'état pour la paie, `null` sous AUS (aucune lecture). */
-  async stand() { return pfaendungAn() ? lesen() : null; },
+  async stand() { return pfaendungAn() ? (liestVoll() ? lesen() : neutralLesen()) : null; },
 
   async anlegen({ maId, maName, glaeubiger, aktenzeichen, betrag, restschuld, von, bis, drole, akteur }) {
     recht(drole);
