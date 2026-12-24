@@ -159,3 +159,8 @@ Projekte et Projektierung : 333 fichiers, 3 744 tests, 0 rouge ; leurs 45 bancs 
 - `m3-lv-db-laden` (montants à l'allemande), `regler-messung-1217` (heure de construction du monde), `zwilling-stopp-haelt`, `zwilling-schirm`, `zwilling-direkt` (retour de 20261223213000)
 - restant : `b55-bout-en-bout`, l'Abzug du Lohn répond « kein_recht » depuis 009a8d45492 ; c'est la paie, pour Z4
 - 414 bancs de base comparent « avec » et « sans » : environ un tiers rejoué, la suite tourne
+
+## Part 5/6 sur next-tout a258cf61913 (A4, 24.12.)
+**Trouvés 11 fichiers · réparés 11 · restants 0**, sur `c4/rouges-5-suite-1223` @ a7307df0ac9. Série : 18 259 verts, 44 rouges ; les 11 fichiers rejoués seuls : verts. La série entière n'a pas été rejouée après.
+- Cause commune de 7 fichiers (38 rouges), un vrai défaut de l'app : `platzStil1223.jsx` tirait la paie dans chaque vue V2 ; il lit maintenant la carte des clés par le fichier léger.
+- `liens-format` : comparaison par morceaux (limite de taille d'un texte) ; `sicht-ma-hors-v2` : une fuite de moins dans la liste ; `signale` : 82 migrations de paie ; WORTLAUT-ABDECKUNG recalculé.

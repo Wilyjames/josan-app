@@ -1,3 +1,16 @@
+# Tête B, état du 24.12. (c4/next-tout-1223 @ 683ad3103c1)
+
+**À ne pas poser, à ne pas allumer :** 20261223540100 (planspiel:personalkosten_summe_1223) et 520400 touchent l'argent ; le Chef les lit d'abord. La clé reste éteinte. 674000 et 150700 sont absentes.
+
+**Pas de mise en ligne pour l'instant :** la tête contient « Josan répond sur le Lohn » (d72d4200a8b), jugé PAS BON par C4-ABNAHME-2. On attend la correction de S1.
+
+- Vrai défaut corrigé : `platzStil1223.jsx` amenait la paie dans les écrans V2.
+- Relevé des gestes : repris de h98 (7b6a26c8463), suivi jusqu'à cette tête. Douze fichiers neufs lus en entier.
+- `ma-optionen-1219` : chaque commit d'App.jsx et de MaHeute.jsx est nommé dans la bonne liste.
+- `liens-format` : le registre déplié dépasse la plus longue chaîne de Node ; même égalité, comparée en morceaux. Le fichier posé fait 17,9 Mo pour une borne de 20 : à surveiller.
+- Grande série : parts 00 à 02 jouées sur b09e61e9e98, 5 rouges, 4 corrigés ; à rejouer sur 683ad3103c1. Parts 03 à 05 chez P1. Listes : docs/plan-1217/compte4/serie-b/.
+- Non joués : 431 bancs « à serveur » (interdits), bancs PGlite des migrations touchées, chaîne LAUF-4 et liens.
+
 # Z2 · Gardes de la tête Zwilling et Josan (compte 4, 23.12.)
 
 Suite entière en 12 parts, UTC, sur `ac211e4a39d`. Z2 : parts 1 à 8. S2 : parts 9 à 12. Comparaison : production `630a1ddafe2`. Les 12 parts sont finies.
