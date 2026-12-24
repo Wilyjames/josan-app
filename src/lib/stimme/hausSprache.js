@@ -37,8 +37,8 @@ const FREMD = [[/sz|cz|rz|ł|ą|ę|ś|ż|ź|ć|ń|ó|cki$|wicz|ski$|yk$|ow|zb|ie
   [/ı|ğ|ş|ç|y(?=[aeiouıöü])|öz|ü/, [[/c/g, "dsch"], [/ç/g, "tsch"], [/ş/g, "sch"], [/ğ/g, ""], [/yı/g, "ji"], [/ı/g, "i"], [/y(?=[aeiouöü])/g, "j"], [/z$/g, "s"], [/v/g, "w"]]]];
 const lautVon = (w) => { const k = klein(w), aus = [glatt(k)]; for (const [sieht, regeln] of FREMD) if (sieht.test(k)) aus.push(glatt(regeln.reduce((t, [a, b]) => t.replace(a, b), k))); return [...new Set(aus)].filter(Boolean); };
 
-/** Bis zu `viele` Weisen, ein Wort aus bekannten Wörtern zu sagen, beste zuerst : ganz, in zwei, in drei Stücken. */
-export function stuecke(wort, kennt, viele = 4) {
+/** Bis zu `viele` Weisen, ein Wort aus bekannten Wörtern zu sagen, beste zuerst : ganz, in zwei, in drei Stücken. `gleicheAuch` : auch gleich klingende (« test man »). */
+export function stuecke(wort, kennt, viele = 4, gleicheAuch = false) {
   const ganz = klein(wort).replace(/[^\p{L}]/gu, ""), laute = lautVon(wort); if (!laute.length) return [];
   if (kennt(ganz)) return [[ganz]];
   const eins = (t) => { if (t.length < 2) return []; return schreibungen(t).filter(kennt).map((x, i) => ({ x, preis: (i ? 1 : 0) + (t.length < 3 ? 2.5 : t.length < 4 ? 1 : 0) })); };
@@ -49,7 +49,7 @@ export function stuecke(wort, kennt, viele = 4) {
     if (w.length > 6) for (let j = i + 2; j <= w.length - 2; j++) { const b = eins(w.slice(i, j)); if (b.length) for (const z of eins(w.slice(j))) for (const x of a) for (const y of b) kand.push({ l: [x.x, y.x, z.x], preis: 4 + x.preis + y.preis + z.preis }); }
   } }
   kand.sort((a, b) => a.preis - b.preis); const da = new Set(), aus = [];   // « test mann » und « test man » klingen gleich : eines genügt, sonst teilen sie sich die Sicherheit
-  for (const k of kand) { if (k.preis > kand[0].preis + 2.5) break; const s = k.l.map(klang).join(" "); if (da.has(s)) continue; da.add(s); aus.push(k.l); if (aus.length >= viele) break; }
+  for (const k of kand) { if (k.preis > kand[0].preis + 2.5) break; const s = gleicheAuch ? k.l.join(" ") : k.l.map(klang).join(" "); if (da.has(s)) continue; da.add(s); aus.push(k.l); if (aus.length >= viele) break; }
   return aus;
 }
 
@@ -62,7 +62,7 @@ const ORDNUNG = "ersten zweiten dritten vierten fünften sechsten siebten achten
 const WANN = ["heute", "morgen", "übermorgen", "gestern", "diese woche", "nächste woche", "letzte woche", "am wochenende", "diesen monat", "nächsten monat", "morgen früh", "heute abend", "heute nacht", ...TAGE.map((t) => `am ${t}`), ...MONATE.map((m) => `im ${m}`)];
 const ALS = ["sicherungsposten", "sicherungsaufsicht", "sakra", "sipo", "bahnerder", "fahrer", "helfer", "monteur"];
 /** Worte vom Fach, die Vosk nicht kennt : in Stücken gehört, ganz geschrieben. */
-const FACH = ["Sicherungsposten", "Sicherungsaufsicht", "Sipo", "Bahnerder", "Signalhorn", "Bautagebuch", "Tankbelege", "Tankbeleg", "Bahnübergang", "Güterbahnhof", "Gleissperrung", "Einsatzleiter", "Wochenplan", "Tagesbericht", "Lohnabrechnung", "Warnweste"];
+const FACH = ["Sicherungsposten", "Sicherungsaufsicht", "Sipo", "Bahnerder", "Signalhorn", "Bautagebuch", "Tankbelege", "Tankbeleg", "Bahnübergang", "Güterbahnhof", "Gleissperrung", "Einsatzleiter", "Wochenplan", "Tagesbericht", "Lohnabrechnung", "Warnweste", "Arbeitsschuhe", "Warnjacke", "Führerschein", "Feierabend"];
 /** Die Sätze ohne Namen. */
 const SAETZE = `
 wer arbeitet {T}|wer arbeitet {T} nicht|wer ist {T} eingeplant|wer ist {T} frei|wer ist {T} krank|wer ist krank gemeldet|wer ist {T} im urlaub|wer hat {T} urlaub|wer fehlt {T}|wer kann {T} einspringen|wer kann {T} übernehmen|wer kommt {T}
@@ -87,6 +87,19 @@ plane {T} von sechs bis vierzehn uhr|setze {T} von sieben bis fünfzehn uhr|vers
 um halb sechs|um viertel nach sechs|um viertel vor sieben|um sechs uhr dreißig|um sechs uhr|bis sechs uhr|von zweiundzwanzig bis sechs uhr|am treffpunkt sein soll|dass er {T} um sechs uhr am treffpunkt sein soll|dass sie {T} kommen soll|dass der treffpunkt {T} um sechs uhr ist|bitte melden|an alle
 der kunde möchte ein angebot|der kunde hat angerufen|die lieferung kommt {T}|die lieferung ist da|die unterschrift fehlt noch|die arbeit ist fertig|das material fehlt noch|das werkzeug ist kaputt|der bus ist kaputt|wir sind fertig|wir kommen {T} später
 wie steht das bautagebuch diese woche|wie vollständig ist mein tagesbericht|welche berichte sind noch nicht bearbeitet|was steht in der entscheidungsliste|welches auto ist wem zugeordnet|welche tankanfragen sind auffällig|wann und wo wird {T} gearbeitet|wer hat für den plan noch keine unterkunft|wie viele benachrichtigungen habe ich`.split(/[|\n]/).map((x) => x.trim()).filter(Boolean);
+/** Was ein Mitarbeiter von unterwegs sagt. */
+const UNTERWEGS = `
+wann fange ich {T} an|wann muss ich {T} da sein|um wie viel uhr fange ich {T} an|wo muss ich {T} hin|wo arbeite ich {T}|mit wem arbeite ich {T}|wer arbeitet {T} mit mir|wer ist {T} in meinem team|wer fährt {T} mit mir|wer holt mich {T} ab|mit wem fahre ich {T}|welches auto fahre ich {T}|welchen bus nehme ich {T}
+wann ist {T} feierabend|wann habe ich {T} feierabend|wie lange arbeite ich {T}|wann fahren wir {T} los|wo ist der treffpunkt und wann fahren wir los|wo treffen wir uns {T}|wie komme ich zur baustelle|wie ist die adresse von der baustelle|wie ist die adresse vom hotel|wo schlafe ich {T}|wo ist meine unterkunft|wer schläft in meinem zimmer
+habe ich {T} schicht|habe ich {T} nachtschicht|habe ich {T} frühschicht|habe ich {T} frei|muss ich {T} arbeiten|was mache ich {T}|wer ist mein einsatzleiter|wer ist mein chef {T}|wer ist {T} mein sicherungsposten|wie ist die nummer vom büro|ruf das büro an|ruf meinen chef an
+wie viele stunden habe ich {T}|wie viele stunden habe ich bis jetzt|meine stunden stimmen nicht|meine stunden von {T} stimmen nicht|ich habe {T} bis achtzehn uhr gearbeitet|ich habe {T} von sechs bis vierzehn uhr gearbeitet|meine pause war nur zwanzig minuten|ich hatte keine pause|ich habe eine halbe stunde pause gemacht|ich habe {T} länger gearbeitet
+ist meine lohnabrechnung schon da|wo ist meine lohnabrechnung|zeig mir meine lohnabrechnung|wann kommt mein geld|wann bekomme ich meinen lohn|ich brauche einen vorschuss von zweihundert euro|ich möchte einen vorschuss von fünfhundert euro|ich habe für fünfzig euro getankt|ich brauche geld zum tanken|ich habe noch einen beleg|hier ist der beleg
+wie viel urlaub habe ich noch|wie viele urlaubstage habe ich noch|ich möchte {T} urlaub nehmen|ich möchte im februar zwei wochen urlaub|ich brauche {T} einen tag frei|ist mein urlaub genehmigt|wurde mein urlaub genehmigt|ich möchte vom ersten bis zum zehnten urlaub
+ich bin krank|ich bin krank und kann {T} nicht kommen|ich kann {T} nicht kommen|ich kann {T} nicht arbeiten|ich bin beim arzt|ich habe eine krankmeldung|ich bin wieder gesund|mein kind ist krank|ich habe mich verletzt|es gab einen unfall|ich hatte einen unfall
+ich komme später|ich komme eine halbe stunde später|ich komme {T} eine halbe stunde später|ich komme zehn minuten später|ich verspäte mich|ich stehe im stau|wir stehen im stau|der zug hat verspätung|der zug kommt zu spät|der bus springt nicht an|der bus ist kaputt|das auto ist kaputt|wir haben eine panne|wir warten noch|wir sind da|wir sind auf der baustelle|ich bin auf dem weg|ich bin schon da
+ich brauche neue arbeitsschuhe|ich brauche neue arbeitsschuhe größe dreiundvierzig|ich brauche neue schuhe in größe zweiundvierzig|ich brauche eine neue hose|ich brauche eine jacke|ich brauche einen neuen helm|mein helm ist kaputt|meine schuhe sind kaputt|meine jacke ist kaputt|ich habe meine handschuhe verloren|das werkzeug ist weg|es fehlt material|wir brauchen mehr material
+welche unterlagen fehlen noch von mir|was fehlt noch von mir|was muss ich noch abgeben|was muss ich noch machen|wann läuft mein führerschein ab|wann läuft mein schein ab|wann ist meine nächste schulung|wann ist die unterweisung|bestätige meine schicht|bestätige meine schicht für {T}|ich bestätige die schicht|ich kann die schicht nicht machen|ich möchte meine schicht tauschen|kann ich meine schicht mit einem kollegen tauschen|wer kann mit mir tauschen
+lies mir die letzte nachricht vor|lies mir meine nachrichten vor|habe ich eine neue nachricht|schreib dem büro|schreib dem büro dass ich {T} nicht kommen kann|schreib meinem chef dass ich später komme|sag dem büro bescheid|sag meinem chef dass ich krank bin|sag meinem team dass wir später kommen|frag das büro ob ich {T} frei habe|ich habe eine frage|ich brauche hilfe`.split(/[|\n]/).map((x) => x.trim()).filter(Boolean);
 /** Worte rund um einen Namen : davor (…) und danach. */
 const UM_PERSON = `wo ist {P} {T} eingeplant|wo arbeitet {P} {T}|wo ist {P} {T}|wer kann {T} für {P} einspringen|wer kann {T} für {P} übernehmen|wer arbeitet mit {P}|wann hat {P} urlaub|wann kommt {P}|hat {P} einen gültigen schein|hat {P} einen gültigen sipo schein|hat {P} {T} urlaub|hat {P} {T} frei|hat {P} den plan gelesen|ist {P} {T} krank|ist {P} {T} frei|wie viele stunden hat {P} {T}|wie viele stunden hat {P} {T} gearbeitet|welche scheine hat {P}
 plane {P} {T} ein|plane {P} am {TAG} von sechs bis vierzehn uhr|setze {P} {T} als fahrer ein|setze {P} am {TAG} von sieben bis fünfzehn uhr ein|trage {P} {T} als fahrer ein|trage {P} {T} ein|streiche {P} {T}|streiche die schicht von {P} {T}|verschiebe die schicht von {P} auf {TAG}|verschiebe {P} auf {TAG}|tausche {P} und {P} {T}|tausche {P} mit {P} {T}|ersetze {P} durch {P}
@@ -106,7 +119,7 @@ export function hausListe(namen, kennt) {
   const fach = (s) => s.split(" ").map((w) => { const f = FACH.find((x) => klein(x) === w); return f ? (teile(f)[0] || [w]).join(" ") : w; }).join(" ");
   const rein = (s) => { saetze.push(fach(s)); };
   const oft = Math.max(1, Math.ceil(((namen?.personen?.length || 0) + (namen?.orte?.length || 0)) / 25));   // je mehr Namen, desto öfter die Sätze : sonst hört er überall Namen
-  for (const s of SAETZE) { const k = (s.includes("{T}") ? 3 : s.includes("{TAG}") ? 2 : 1) * oft; for (let i = 0; i < k; i++) rein(fuellen(s)); }
+  for (const s of [...SAETZE, ...UNTERWEGS]) { const k = (s.includes("{T}") ? 3 : s.includes("{TAG}") ? 2 : 1) * oft; for (let i = 0; i < k; i++) rein(fuellen(s)); }
   for (const t of WANN) rein(t); for (const t of TAGE) { rein(`am ${t} von`); rein(`auf ${t} um`); }
   for (const z of ZAHLEN) { rein(`um ${z} uhr`); rein(`von ${z} bis`); rein(`bis ${z} uhr`); rein(`kalenderwoche ${z}`); rein(`${z} uhr`); } for (const z of ["zweiunddreißig", "dreiunddreißig", "vierunddreißig", "fünfunddreißig", "sechsunddreißig", "siebenunddreißig", "achtunddreißig", "neununddreißig", "vierzig", "einundvierzig", "zweiundvierzig", "dreiundvierzig", "vierundvierzig", "fünfundvierzig", "sechsundvierzig", "siebenundvierzig", "achtundvierzig", "neunundvierzig", "fünfzig", "einundfünfzig", "zweiundfünfzig", "dreiundfünfzig"]) rein(`kalenderwoche ${z}`);
   for (const [i, z] of ORDNUNG.entries()) { rein(`am ${z} ${MONATE[i % 12]}`); rein(`vom ${z} bis zum ${ORDNUNG[(i + 4) % 31]} ${MONATE[(i + 5) % 12]}`); }
@@ -116,6 +129,9 @@ export function hausListe(namen, kennt) {
     let u = 0;
     for (const { worte, wert } of liste) {
       let formen = [[]]; for (const w of worte) { const st = teile(w).slice(0, 3); if (!st.length) { formen = []; break; } formen = formen.flatMap((f) => st.map((x) => [...f, ...x])).slice(0, 6); }
+      //  Das freie Hören schreibt dasselbe auch anders (« test man ») : es zählt für den Weg zurück, nicht für die Liste.
+      let auch = [[]]; for (const w of worte) auch = auch.flatMap((f) => stuecke(KURZ[klein(w)] || w, kennt, 6, true).slice(0, worte.length > 2 ? 2 : 6).map((x) => [...f, ...x])).slice(0, 36);
+      for (const f of auch) { const s = f.join(" "); if (s.includes(" ") && !wege.has(s)) wege.set(s, new Set([wert])); }
       for (const f of formen) {
         const s = f.join(" "); if (!s) continue; const da = wege.get(s); if (da) { da.add(wert); } else wege.set(s, new Set([wert]));
         for (let i = 0; i < um.length; i += art) rein(fuellen(um[(u + i) % um.length].replaceAll(marke, s))); u++;
@@ -135,7 +151,9 @@ export function hausListe(namen, kennt) {
   const klaenge = new Map(); for (const [s, w] of wege) { const k = klang(s.replace(/ /g, "")); if (!klaenge.has(k)) klaenge.set(k, new Set()); for (const x of w) klaenge.get(k).add(x); }
   const gleich = (text) => { const t = ` ${text} `; for (const s of [...wege.keys()].sort((a, b) => b.length - a.length)) if (t.includes(` ${s} `)) { const l = [...klaenge.get(klang(s.replace(/ /g, "")))]; if (l.length > 1) return { von: [...wege.get(s)][0], namen: l.sort((a, b) => a.localeCompare(b)).slice(0, 4) }; if (s.includes(" ")) return null; } return null; };
   const drin = new Set(saetze.join(" ").split(" "));
-  return { saetze, zurueck, gleich, kennt: (w) => drin.has(w), name: (t, ganz = false) => (ganz ? wege.has(t) : lang.some((s) => ` ${t} `.includes(` ${s} `))) };
+  const laute = [...new Set([...P, ...O].flatMap((x) => x.worte).map((x) => klang(x)).filter((x) => x.length >= 5))];
+  const klingtWieName = (w) => { const k = klang(w); return k.length >= 5 && laute.some((n) => { const l = Math.max(n.length, k.length); return fehler(k, n, l) / l <= 0.45; }); };
+  return { saetze, zurueck, gleich, klingtWieName, kennt: (w) => drin.has(w), name: (t, ganz = false) => (ganz ? wege.has(t) : lang.some((s) => ` ${t} `.includes(` ${s} `))) };
 }
 
 // ------------------------------------------------------------ zwei Hörer, ein Satz
@@ -160,6 +178,14 @@ function fragewort(l, e, z) {
   if (/^viele?$/.test(w[0]) && w.length > 3 && !/^grüße$/.test(w[1])) w.unshift("wie");   // « viel kraftstoff wurde … getankt »
   return w;
 }
+/** Was beim ersten Hören schon SICHER war, in ununterbrochenen Stücken : es kommt mit in die Liste, damit das zweite Hören ein richtiges Wort nicht verlernt
+ *  (« mein Helm » wurde sonst « mann helm », gemessen am 24.12. an 30 Sätzen von Mitarbeitern).
+ *  Ein fremdes Wort, das wie ein Name des Hauses klingt (« demoskopie » für Demowski), kommt NICHT mit : dort soll der Name gewinnen können. */
+export function sichereStuecke(erst, { kennt = () => true, klingtWieName = () => false } = {}, ab = 0.9) {
+  const aus = []; let l = []; const zu = () => { if (l.length) aus.push(l.join(" ")); l = []; };
+  for (const x of erst || []) if (Number(x.conf) >= ab && (kennt(x.word) || !klingtWieName(x.word))) l.push(x.word); else zu();
+  zu(); return aus;
+}
 /** erst, zweit : [{ word, conf, start, end }] : das freie Hören und das Hören mit der Liste ; kennt(wort) : steht es in der Liste ? name(stücke, ganz) : ist (oder enthält) das ein Name ?
  *  → { worte, vertraut } : die Wörter des Satzes ; `vertraut` : es war ein Satz des Hauses. Ist der Satz des Hauses durchweg sicher und klingt er wie das Gehörte, gilt er. Sonst Stück für Stück : ein Name, der so klang, wird eingesetzt ;
  *  ein Wort, das die Liste gar nicht kennt (« Bagger », « Stellwerk »), bleibt, wie es frei gehört wurde. */
@@ -170,13 +196,14 @@ export function zusammen(erst, zweit, { kennt = () => true, name = () => false }
   const weit = abstand(e, z);
   const teile = schneiden(e, z, name), fremd = (t) => t.a.some((x) => !kennt(x.word) && x.word.length > 3);
   const verdraengt = teile.filter((t) => fremd(t) && !name(worte(t.b)) && mittel(t.a) >= 0.8 && abstand(t.a, t.b) > 0.35).length;
-  if (z.length <= 16 && weit <= 0.4 && z.every((x) => gut(x) >= 0.75) && !teile.some((t) => fremd(t) && mittel(t.a) >= 0.95 && abstand(t.a, t.b) > 0.35 && !name(worte(t.b), true))) return fertig(z.map((x) => x.word), true);
+  const gehoertSicher = (t, i) => i > 0 && t.a.length > 0 && worte(t.a) !== worte(t.b) && t.a.every((x) => gut(x) >= 0.9) && !name(worte(t.b));   // sicher gehört : bleibt, außer ein Name des Hauses klang so
+  if (z.length <= 16 && weit <= 0.4 && !teile.some(gehoertSicher) && z.every((x) => gut(x) >= 0.75) && !teile.some((t) => fremd(t) && mittel(t.a) >= 0.95 && abstand(t.a, t.b) > 0.35 && !name(worte(t.b), true))) return fertig(z.map((x) => x.word), true);
   const vertraut = z.filter((x) => gut(x) >= 0.75).length / z.length >= 0.65 && weit <= 0.5 && verdraengt < 2;
   return fertig(teile.flatMap((t, nr) => {
     const { a, b } = t; if (worte(a) === worte(b)) return b; if (!b.length || b.some((x) => x.word === "[unk]")) return a;
     const d = abstand(a, b), cb = mittel(b);
     if (name(worte(b))) return cb >= 0.6 && (vertraut ? d <= 0.62 : d <= 0.4 && name(worte(b), true)) ? b : a;
-    if (!vertraut) return a;
+    if (!vertraut || gehoertSicher(t, nr)) return a;
     if (nr === 0 && b.length <= 2 && a.length <= 3 && cb >= 0.55 && d <= 0.8 && teile.length > 2) return b;   // das erste Wort trägt den Befehl (« Plane », « Zeig ») und geht am leichtesten unter ; der Rest ist hier schon sicher
     return fremd(t) ? (cb >= 0.6 && d <= 0.35 ? b : a) : (cb >= 0.45 && d <= 0.7 ? b : a);
   }).map((x) => x.word), vertraut);

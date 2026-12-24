@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { stundenText } from "../../kern/index.js";
 import { einstellungenKatalog, einstellungenSuchen, fachBild, adresseMerken, FRAGE_PARAM } from "./kontinuitaet.js";
-import { tagText } from "./modell.js";
+import { tagText } from "./modell.js"; import { bueroJaAn } from "./bueroVorschlag1224.jsx"; import { titelZaehlen, titelKlar } from "./bueroBuendel1224.js";
 
 const SUCHE_CSS = `[data-anker="v2.steuerung.suche"] input{min-height:2.75rem;width:100%;max-width:100%;box-sizing:border-box;padding:0 .75rem;border:1px solid var(--linie);border-radius:.75rem;background:var(--flaeche);color:var(--tinte);font:inherit}
 [data-anker="v2.steuerung.suche"] input:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}`;
@@ -69,13 +69,14 @@ const fristText = (iso) => { const t = String(iso || "").slice(0, 10); return /^
 
 export function BueroUnterschied({ u }) {
   if (!u) return null;
+  const an = bueroJaAn(), text = (l) => { if (!an) return l.join(", "); const z = titelZaehlen(l); return z.slice(0, 6).join(", ") + (z.length > 6 ? ` ${tt("und")} ${z.length - 6} ${tt("weitere Arten")}` : ""); };
   return (
     <div className="v2z-feld" data-anker="v2.buero.unterschied">
       <h3>{tt("Seit der letzten Lesung")}</h3>
       {u.leer ? <p className="v2e-leise" data-unterschied="gleich">{tt("Nichts hat sich geändert.")}</p> : <>
-        {u.neu.length ? <p data-unterschied="neu"><b>{tt("Neu")} · {u.neu.length}</b> · {u.neu.join(", ")}</p> : null}
-        {u.erledigt.length ? <p data-unterschied="erledigt"><b>{tt("Nicht mehr offen")} · {u.erledigt.length}</b> · {u.erledigt.join(", ")}</p> : null}
-        {u.frist.map((f, i) => <p key={f.id != null ? `id:${f.id}` : `n:${i}`} className="v2e-leise" data-unterschied="frist">{f.titel}: {tt(fristText(f.vorher))} → {tt(fristText(f.jetzt))}</p>)}
+        {u.neu.length ? <p data-unterschied="neu"><b>{tt("Neu")} · {u.neu.length}</b> · {text(u.neu)}</p> : null}
+        {u.erledigt.length ? <p data-unterschied="erledigt"><b>{tt("Nicht mehr offen")} · {u.erledigt.length}</b> · {text(u.erledigt)}</p> : null}
+        {u.frist.map((f, i) => <p key={f.id != null ? `id:${f.id}` : `n:${i}`} className="v2e-leise" data-unterschied="frist">{an ? titelKlar(f.titel) : f.titel}: {tt(fristText(f.vorher))} → {tt(fristText(f.jetzt))}</p>)}
       </>}
       <p className="v2e-leise">{tt("Unverändert offen")}: {u.gleich}</p>
       {u.gueltig ? <p className="v2e-leise" data-gueltig="">{tt("Für die gewählte Abwesenheit")}: {u.gueltig.bleibt} {tt("gelten weiter")} · {u.gueltig.geaendert} {tt("anders eingeordnet")}</p> : null}

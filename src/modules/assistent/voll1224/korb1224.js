@@ -34,7 +34,8 @@ const genannt = (s) => Object.keys(ARTEN).filter((a) => ARTEN[a].was.test(s));
 /** « Was liegt im Papierkorb? », « Welche Artikel wurden gelöscht? », « Zeig mir den Papierkorb ». */
 export const korbFrage = (roh) => { const s = txt(roh); return FRAGE.test(s) && !FREMD.test(s) && (KORB.test(s) || (WEG.test(s) && (genannt(s).length > 0 || Object.values(BEREICH).some((r) => r.test(s))))); };
 /** « Hol den gelöschten Artikel zurück », « Stell die Unterkunft … wieder her », « Mach das Löschen vom Bus 5 rückgängig ». */
-export const korbOrdre = (roh) => { const s = txt(roh); return !FRAGE.test(s) && !FREMD.test(s) && !/:\s/u.test(s) && ((HOLT.test(s) && (KORB.test(s) || WEG.test(s) || /lösch/iu.test(s) || (/wieder\s*her/iu.test(s) && genannt(s).length > 0))) || (KORB.test(s) && /^(?:bitte\s+)?(?:hol|nimm|bring|stell)/iu.test(s))); };
+// Ein Tankbeleg hat seinen eigenen Papierkorb (rsKraftBelege.js, A4)
+export const korbOrdre = (roh) => { const s = txt(roh); return !FRAGE.test(s) && !FREMD.test(s) && !/(?:^|[\s,])(?:tank)?(?:belege?|quittung(?:en)?)(?!\p{L})/iu.test(s) && !/:\s/u.test(s) && ((HOLT.test(s) && (KORB.test(s) || WEG.test(s) || /lösch/iu.test(s) || (/wieder\s*her/iu.test(s) && genannt(s).length > 0))) || (KORB.test(s) && /^(?:bitte\s+)?(?:hol|nimm|bring|stell)/iu.test(s))); };
 
 /** Les corbeilles que CE profil voit, lues ensemble. `null` : une lecture est tombée deux fois. */
 async function lesen(o, arten) {

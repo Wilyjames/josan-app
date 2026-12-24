@@ -92,19 +92,19 @@ export function zuordnungBefund({ liste = [], heute = "" } = {}) {
 //  2) statkosten / kosten — « Kosten je Baustelle, gemessen und vorhergesagt. »
 // ------------------------------------------------------------------------------------------------
 /** Les positions directes derrière les lignes de la Rentabilität (`herkunft`), sans Lohn ni estimation. */
-export function postenAusHerkunft(zeilen = []) {
+export function postenAusHerkunft(zeilen = [], kp = null) {   // `kp` : die Position dazu (geldTeile1224.js)
   const out = [];
   for (const z of Array.isArray(zeilen) ? zeilen : []) for (const h of (z && z.herkunft) || []) {
     if (!h || h.quelle === "schaetzung" || LOHN.test(String(h.kategorie || "")) || LOHN.test(String(h.spalte || ""))) continue;
-    out.push({ baustelle: z.baustelle, datum: iso(h.datum), betrag: zahl(h.betrag) });
+    out.push({ baustelle: z.baustelle, datum: iso(h.datum), betrag: zahl(h.betrag), ...(kp ? kp(h) : {}) });
   }
   return out;
 }
 /** Les positions de la Verwaltung qui nomment leur Baustelle (sans Lohn). */
-export function postenAusVerwaltung(kostenPositionen = []) {
+export function postenAusVerwaltung(kostenPositionen = [], kp = null) {
   return (Array.isArray(kostenPositionen) ? kostenPositionen : [])
     .filter((k) => k && String(k.baustelle || "").trim() && !LOHN.test(String(k.kategorie || "")) && !k.geloescht)
-    .map((k) => ({ baustelle: String(k.baustelle).trim(), datum: iso(k.datum), betrag: zahl(k.betrag) }));
+    .map((k) => ({ baustelle: String(k.baustelle).trim(), datum: iso(k.datum), betrag: zahl(k.betrag), ...(kp ? kp(k) : {}) }));
 }
 
 /**
