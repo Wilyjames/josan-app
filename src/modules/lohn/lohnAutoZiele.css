@@ -20,33 +20,43 @@
   .rf-lohn-monat-alt :is(td, th):first-child { width: 34%; }
 }
 
-/* A5 (24.12.2026) — « remets les écrans » : le Prüfassistent est entier et le tableau du mois commence où il commençait le 22.12.
-   Ce qui y a été ajouté depuis va à droite de ce qui y était, sur la même ligne : la question à Josan à côté de la note, les rappels à côté
-   de l'avis orange, les gestes d'une cause à côté de ses noms. « Kommt wieder » se range en colonnes. Rien n'est fermé ni retiré. */
+/* A5 (24.12.2026) — « remets les écrans » : le Prüfassistent est entier et le tableau du mois, avec PDF, Excel, CSV et DATEV, est à sa place du 22.12.
+   Ce qui y a été ajouté depuis va à droite de ce qui y était : les rappels à côté de l'avis orange, la question à Josan à côté de « Nach Ursache /
+   Nach Person », les gestes d'une cause à côté de son titre, « Kommt wieder » à côté des causes, à leur hauteur. Rien n'est fermé ni retiré. */
 @media screen and (min-width: 1024px) {
-  .lohn-pruef > .sec-b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-3); align-items: center; }
+  .lohn-pruef > .sec-b { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 var(--sp-3); align-items: center; }
   .lohn-pruef > .sec-b > * { grid-column: 1 / -1; }
-  .lohn-pruef > .sec-b > .psp-frage:has(+ .hint:not(.orange)):not(:has(> .psp-antwort, > .psp-satz, > details[open])) { grid-column: 1; }
-  .lohn-pruef > .sec-b > .psp-frage:not(:has(> .psp-antwort, > .psp-satz, > details[open])) + .hint:not(.orange) { grid-column: 2; }
-  .lohn-pruef > .sec-b > .hint.orange:has(+ .psp-geste) { grid-column: 1; }
-  .lohn-pruef > .sec-b > .hint.orange + .psp-geste { grid-column: 2; margin-top: 0; }
-  .lohn-pruef .pa-kopf { flex-wrap: nowrap; align-items: baseline; }
+  .lohn-pruef > .sec-b:has(> .pa-tabs) > .psp-frage { order: 2; margin: var(--sp-2) 0 0; }
+  .lohn-pruef > .sec-b > .pa-tabs { order: 1; }
+  .lohn-pruef > .sec-b > .pa-tabs ~ * { order: 3; }
+  .lohn-pruef > .sec-b:has(> .psp-frage) > .pa-tabs { grid-column: 1 / span 3; }
+  .lohn-pruef > .sec-b:has(> .pa-tabs) > .psp-frage:not(:has(> .psp-antwort, > .psp-satz, > details[open])) { grid-column: 4 / -1; margin-top: var(--sp-2); }
+  .lohn-pruef > .sec-b > .hint.orange:has(+ .psp-geste) { grid-column: 1 / span 4; }
+  .lohn-pruef > .sec-b > .hint.orange + .psp-geste { grid-column: 5 / -1; margin-top: 0; }
+  .lohn-pruef .pa-kopf { flex-wrap: nowrap; align-items: baseline; margin-bottom: 0; }
   .lohn-pruef .pa-marke { flex: none; }
   .lohn-pruef :is(.psp-geste, .psp-frage) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
-  .lohn-pruef .psp-frage { margin-block: var(--sp-2); }
-  .lohn-pruef .psp-frage > .psp-feld { flex: 1 1 16rem; }
+  .lohn-pruef .psp-frage > .psp-feld { flex: 1 1 8rem; min-width: 0; }
   .lohn-pruef .psp-mehr:not([open]) { width: auto; }
   .lohn-pruef :is(.psp-geste, .psp-frage) > :is(details[open], .psp-satz, .psp-antwort) { flex: 1 1 100%; }
-  .lohn-pruef .pa-gedaechtnis .kf-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); max-height: 11rem; }
+  .lohn-pruef > .sec-b > .kf-liste:has(+ .pa-gedaechtnis > .kf-liste) { grid-column: 1 / span 6; align-self: start; }
+  .lohn-pruef > .sec-b > .kf-liste + .pa-gedaechtnis:has(> .kf-liste) { grid-column: 7 / -1; display: flex; flex-direction: column; height: 0; min-height: max(100%, 12rem); }
+  .lohn-pruef .kf-liste + .pa-gedaechtnis > .kf-liste { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; flex: 1 1 0; min-height: 0; max-height: none; overflow-y: auto; }
   .lohn-pruef .pa-gedaechtnis .kf-item-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .lohn-pruef .pa-gedaechtnis .kf-item-h > .grow { display: none; }
+  .lohn-pruef .kf-item-z-klick { flex-wrap: nowrap; }
 }
 @media screen and (min-width: 1280px) {
-  .lohn-pruef .kf-item:has(> .psp-geste) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-3); }
-  .lohn-pruef .kf-item:has(> .psp-geste) > * { grid-column: 1; }
+  .lohn-pruef .kf-item:has(> .psp-geste) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-3); align-items: center; }
+  .lohn-pruef .kf-item:has(> .psp-geste) > * { grid-column: 1 / -1; }
+  .lohn-pruef .kf-item:has(> .psp-geste) > .kf-item-h { grid-column: 1; }
+  .lohn-pruef .kf-item > .psp-geste { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .lohn-pruef .kf-item:has(> .psp-geste :is(details[open], .psp-antwort)) > :is(.kf-item-h, .psp-geste) { grid-column: 1 / -1; grid-row: auto; }
+}
+@media screen and (min-width: 1800px) {
+  .lohn-pruef > .sec-b > .kf-liste:has(+ .pa-gedaechtnis > .kf-liste) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .lohn-pruef .kf-item:has(> .psp-geste) > .kf-item-h { grid-column: 1 / -1; }
-  .lohn-pruef .kf-item > .psp-geste { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; }
-  .lohn-pruef .kf-item:has(> .psp-geste :is(details[open], .psp-antwort)) > .psp-geste { grid-column: 1 / -1; grid-row: auto; }
+  .lohn-pruef .kf-item > .psp-geste { grid-column: 1 / -1; grid-row: auto; }
 }
 
 /* A5 (24.12.2026, ABNAHME-3) — zwischen 621 und 1439 px war « Freigabe zurücknehmen » am rechten Rand abgeschnitten : die Spalte mit den Knöpfen
