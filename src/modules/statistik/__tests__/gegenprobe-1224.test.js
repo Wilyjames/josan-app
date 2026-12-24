@@ -41,7 +41,7 @@ describe("Gegenprobe", () => {
   });
 });
 
-describe("Regeln (Vorschlag an COORD, 24.12.)", () => {
+describe("Regeln (COORD, 24.12. 19:48)", () => {
   const T = (id, iso, baustelle = "A") => ({ id, baustelle, date: new Date(`${iso}T12:00:00`), name: "Test", auto: "XX", net: 480, wirk: { fuel: true, zaehlt: true } });
   const geldVon = (all) => ({ all, valid: all, lohnBy: {}, fuelBy: Object.fromEntries(all.map((e) => [e.id, 50])), erloes: {}, lohnTeileBy: {}, netBy: {} });
   const kraft = (geld, st, periode = "monat", anker = "2026-10-15") => rentabilitaetGesamt({ geld, st, periode, anker }).zeilen.reduce((a, z) => a + z.kraftstoff, 0);
@@ -56,7 +56,7 @@ describe("Regeln (Vorschlag an COORD, 24.12.)", () => {
   });
   it("A4 : das Tankgeld am Fahrzeug, verteilt auf A, steht nicht mehr neben der Schätzung derselben Woche", () => {
     const geld = geldVon([{ ...T("1", "2026-10-06"), maId: "m1" }]), st = { alleKosten: [{ id: "k", kategorie: "kraftstoff", quelle: "kraftstoff_anfrage", quelleId: "a", betrag: 80, datum: "2026-10-06", fahrzeugId: "f1" }], echterKraftstoff: new Set(), fahrzeugPlan: { fahrzeuge: [{ id: "f1", kennzeichen: "XX-UE 1", mitarbeiterId: "m1" }], zuordnungen: [], anfragen: [], mitarbeiter: [] } };
-    expect(kraft(geld, st)).toBe(80);
+    expect(kraft(geld, st)).toBe(80); delete K["statistik:kosten_voll_1224"]; expect(kraft(geldVon(geld.all), { ...st })).toBe(130); K["statistik:kosten_voll_1224"] = "an";   // vorher 130 €, 50 € doppelt
   });
   it("C2 : 1.000 € im Jahr : je Monat ein Zwölftel, das Jahr auf den Cent ; Quartal ein Drittel ; Ende gilt ; DATEV behält die Fälligkeit", () => {
     const j = { id: "j", kategorie: "frei", betrag: 1000, datum: "2026-03-31", rhythmus: "jaehrlich" }, q = { id: "q", kategorie: "frei", betrag: 100, datum: "2026-02-10", rhythmus: "quartalsweise", guelltigBis: "2026-06-30" };
