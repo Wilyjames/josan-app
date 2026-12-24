@@ -27,11 +27,11 @@ const GESTEN = (() => {
   const offenZ = i => { const q = Z() && Z().z[i]; return !!q && !q[4]; };
   const auf = i => hin(Z() && Z().z[i]);
   let DANACH = null; const sagt = (ok, grund) => !!(DANACH && DANACH(ok, grund));   /* wer die Antwort selbst sagt (leiste.js), gibt danach(ok, grund) mit und 1 zurück ; grund „still“: keine Antwort, „datei“: ohne die App geöffnet */
-  function hin(q, danach = null) {   /* q = [Pfad, Name, am Ding?, Stelle?] ; auch für Orte, die nicht in z stehen (antwort-app.js) */
+  function hin(q, danach = null) {   /* q = [Pfad, Name, am Ding?, Stelle?, …, Ort der bisherigen Stadt] ; auch für Orte, die nicht in z stehen (antwort-app.js) */
     DANACH = danach; if (!q) return toast('Zu diesem Handgriff ist kein Fenster hinterlegt.'); if (q[4]) return toast(GRUND.nicht_offen); if (!netz()) return sagt(false, 'datei') || toast(`In der App öffnet sich hier: ${q[1]}. Diese Datei ist ohne die App geöffnet.`);
     merken(); if (!imRahmen()) { location.href = '/?ort=' + encodeURIComponent(q[0]); return; }
     const nr = ++NR; clearTimeout(WART); WART = setTimeout(() => { WART = setTimeout(() => { if (nr === NR) { vergessen(); if (!sagt(false, 'still')) toast('Die App hat nicht geantwortet. Es ist nichts passiert.'); } }, 200); }, 3800);   /* zusammen 4 Sekunden, zweimal: Hat die App so lange gerechnet, liegt ihre Antwort schon da und kommt zuerst */
-    parent.postMessage({ art: 'geste-oeffnen', nr, pfad: q[0], ...(q[3] ? { ln: q[3] } : {}), ...(q[5] ? { qm: q[5] } : {}), ...(q[6] ? { lohn: q[6] } : {}) }, location.origin);
+    parent.postMessage({ art: 'geste-oeffnen', nr, pfad: q[0], ...(q[3] ? { ln: q[3] } : {}), ...(q[5] ? { qm: q[5] } : {}), ...(q[6] ? { lohn: q[6] } : {}), ...(q[7] ? { bisher: q[7] } : {}) }, location.origin);
   }
   addEventListener('message', e => { const d = e.data; if (!imRahmen() || e.source !== parent || e.origin !== location.origin || !d || d.art !== 'geste-antwort' || d.nr !== NR) return; clearTimeout(WART); if (!d.ok) vergessen(); if (!sagt(!!d.ok, d.grund) && !d.ok) toast(GRUND[d.grund] || 'Das Fenster ließ sich nicht öffnen. Es ist nichts passiert.'); });
   /* ---------- auf der Karte eines Dings ---------- */

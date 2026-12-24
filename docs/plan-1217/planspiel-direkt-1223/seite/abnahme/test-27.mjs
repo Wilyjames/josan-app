@@ -65,7 +65,7 @@ await probe('test-27', null, async T => {
   const ruhig = await T.js(async () => { const E = document.getElementById('motoren'); let n = 0; const m = new MutationObserver(l => { n += l.length; }); m.observe(E, { subtree: true, childList: true, attributes: true, characterData: true }); await new Promise(r => setTimeout(r, 1500)); m.disconnect(); return n + '|' + E.getAnimations({ subtree: true }).length; });
   T.pruefe('D3 In Ruhe ändert sich im Band nichts, und keine Bewegung läuft', ruhig === '0|0', ruhig);
   /* ---------- E ---------- */
-  await T.js(() => { S.ruhig = false; }); const vor = await schilder(T); await T.js(() => { const x = R.halt().p.find(q => q.art !== 'fahrzeug'); AN.setze('aus', x.i, 1); }); await T.rechnet(LANG); await fertig(T); const nachher = await schilder(T);
+  await T.js(() => { S.ruhig = false; }); const vor = await schilder(T); await T.js(() => { const x = R.halt().p.find(q => q.art !== 'fahrzeug'); AN.setze('aus', x.i, 1); }); await T.tu('modus:2', 200); /* seit R32 ändert eine Annahme das Band nur noch in der Simulation (test-60) */ await T.rechnet(LANG); await fertig(T); const nachher = await schilder(T);
   await klickSchild(T, 3); await T.rechnet(LANG); const v4 = await inAnsicht(T, 3);
   T.pruefe('E1 Ein Ausfall ändert das Schild „Der beste Plan“, und die Ansicht sagt dasselbe', nachher[3].t !== vor[3].t && (!v4 || v4.every(x => nachher[3].t.includes(x.replace(/\s+/g, ' ')))), vor[3].t + ' → ' + nachher[3].t);
   await T.js(() => AN.leeren()); await T.rechnet(LANG); await fertig(T); const wieder = await schilder(T); T.pruefe('E2 Annahme gelöst: Alle Schilder stehen wieder wie zuvor', JSON.stringify(wieder.map(q => q.t)) === JSON.stringify(vor.map(q => q.t)));
