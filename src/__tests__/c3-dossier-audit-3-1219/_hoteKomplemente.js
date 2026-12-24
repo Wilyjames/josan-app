@@ -47,6 +47,7 @@ export const Z5_KOPFZAHL = Object.freeze([
 ]);
 // S5 (24.12, sans clé) : la cloche « … kann einspringen » ouvre sa carte dans Anforderungen ; prouvé par anforderungen/__tests__/glocke-einspringen-karte-1224. LISTE FERMÉE.
 export const S5_ANTWORT = Object.freeze([
+  ['aria-label={tt("Wily öffnen")} title={tt("Wily öffnen")}', 'aria-label={tt("Josan öffnen")} title={tt("Josan öffnen")}'],   // WILY-1224 (ordre du Chef, 24.12.) : le nom de l'assistant
   Object.freeze(['dtZielAnfrage, dtAusstehendNehmen', 'dtAusstehendNehmen']),
   Object.freeze(['const [ziel0] = useState(() => dtAusstehendNehmen()); const [anfZiel, setAnfZiel] = useState(() => dtZielAnfrage(ziel0)); const ausstehend0 = dtZielAnfrage(ziel0) ? null : ziel0; ', '']),
   Object.freeze(['useState(anfZiel ? "outboxVerwalten" : panelStart', 'useState(panelStart']),
