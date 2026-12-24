@@ -135,7 +135,7 @@ export function Plan({ k }) {
   const [offen, setOffen] = useState(null);       // id der Schicht im Blatt
   const [notfall, setNotfall] = useState(false); useEffect(() => { anwesenMerken(me && me.id, k.anwesen); }, [me, k.anwesen]);
   const andere = useMemo(() => offeneAndereWochen({ data, name, maId: (me && me.id) || "", wi, abs }), [data, name, me, wi, abs, best.conf2]);   // MA-1 : la pastille du Plan compte aussi les semaines suivantes — dire lesquelles
-  const breit = useBreit(), platz = !breit && maPlatzAn(); usePlanUngelesen(); useLetzterPlan({ data, name, meId: (me && me.id) || "", nurLesen });   // MA-3 (23.12) : une semaine pas lue n'est pas une semaine libre
+  const breit = useBreit(), platz = !breit && maPlatzAn(); usePlanUngelesen(); useLetzterPlan({ data, name, meId: (me && me.id) || "", nurLesen, woche: (week && week.tag) || "" });   // MA-3 (23.12) : une semaine pas lue n'est pas une semaine libre
   const antwortFehlt = antwortenUngelesen(), [selbst, setSelbst] = useState(false);
   const wochenDa = (data && data.weeks) || [], fehlt = planGanzUngelesen(wochenDa) || planTagUngelesen(wochenDa) || planZeitraumUngelesen(wochenDa, new Date(), new Date(new Date().getTime() + 21 * 864e5)) ? <PlanFehlt meId={(me && me.id) || ""} /> : antwortFehlt ? <AntwortenFehlen /> : null;   // MA-1 24.12 : une semaine pas lue n'est pas une semaine libre
   // Deep-link der Glocke (wie MaPlan) : das Ziel öffnet sein Blatt, einmal je Ziel (t).
