@@ -72,7 +72,7 @@ html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) small{display:none}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) small:not(.uebwa){display:none}
 /* Was zuerst, der Ort danach. Der dringendste Fall : der Ort auf einer eigenen Zeile ; die zwei weiteren : alles auf einer Zeile ; offen (« Alle n Fälle ») : der Ort ganz. */
-html.ruhe #tafelR .uebf .ruhe-was{display:block}
+html.ruhe #tafelR .uebf .ruhe-was{display:block;text-wrap:pretty}
 html.ruhe #tafelR .uebf .ruhe-wo{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) .ruhe-wo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) .uebf strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:76px}

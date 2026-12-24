@@ -21,8 +21,8 @@
     teil.appendChild(k);
   };
   /* Eine Zeile der Liste sagt zuerst, WAS fehlt, dann WO : « Auto fehlt bis 25.12. · Beispielhausen Bf – … » statt vier Zeilen Ortsname vor dem Problem. Der ganze Satz steht im Titel. */
-  const zuerstWas = () => { if (RUHE.tel()) return; document.querySelectorAll('#tafelR .uebf strong:not([data-ruhe-was])').forEach(g => { g.dataset.ruheWas = ''; const t = [...g.childNodes].find(x => x.nodeType === 3 && x.data.trim()); if (!t) return;
-    const q = t.data.trim(), i = q.lastIndexOf(': '); if (i < 12 || i > q.length - 5) return; const wo = q.slice(0, i), was = q.slice(i + 2), w = document.createElement('span'), o = document.createElement('span'); w.className = 'ruhe-was'; o.className = 'ruhe-wo'; w.textContent = was; o.textContent = wo;
+  const zuerstWas = () => { if (RUHE.tel()) return; document.querySelectorAll('#tafelR .uebf strong:not([data-ruhe-was])').forEach(g => { g.dataset.ruheWas = ''; const t = [...g.childNodes].find(x => (x.nodeType === 3 || x.localName === 'nb-t') && x.textContent.trim()); if (!t) return;   /* nb-t : ein Satz mit Uhrzeit, der nicht mitten in der Uhrzeit umbricht */
+    const q = t.textContent.trim(), i = q.lastIndexOf(': '); if (i < 12 || i > q.length - 5) return; const wo = q.slice(0, i), was = q.charAt(i + 2).toUpperCase() + q.slice(i + 3), w = document.createElement('span'), o = document.createElement('span'); w.className = 'ruhe-was'; o.className = 'ruhe-wo'; w.textContent = was; o.textContent = wo;
     t.replaceWith(w, ' ', o); const k = g.closest('button'); if (k && !k.title) k.title = q; }); };
   document.addEventListener('click', e => { const k = e.target && e.target.closest ? e.target.closest('[data-ruhe-alle]') : null; if (!k) return; if (B.dataset.ruheListe === 'alle') delete B.dataset.ruheListe; else B.dataset.ruheListe = 'alle'; k.remove(); alleKnopf(); setzen(); });
   let wartet = false; const nach = () => { if (wartet) return; wartet = true; requestAnimationFrame(() => { wartet = false; zuerstWas(); alleKnopf(); setzen(); }); };
