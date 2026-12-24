@@ -18,7 +18,7 @@ async function stundensaetze(drole, sd) {
   if (!darfLohnsaetze(drole) || !O(sd) || !Array.isArray(sd.mitarbeiter)) return null;
   const [{ lohnRepository, LOHN_KONDITIONEN_KEY }, { matrixZelle }, { FUNKTIONEN }] = await Promise.all([import("../../../lohn/repository.js"), import("../../../lohn/stundensatz.js"), import("../../../../lib/woche.js")]);
   let K; try { K = await lohnRepository.konditionen(); } catch { return null; } if (!Array.isArray(K) || leseFehlerFuer(LOHN_KONDITIONEN_KEY)) return null;
-  const tag = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), z = (m, f) => { const s = matrixZelle(sd, m.id, f, tag, K); return s.satz == null ? null : { f, satz: +s.satz, geerbt: !!s.geerbt, ab: s.gueltigAb || "" }; };
+  const tag = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), z = (m, f) => { const s = matrixZelle(sd, m.id, f, tag, K); if (s.satz == null) return null; const ab = String(s.gueltigAb || "").slice(0, 10), v = f === "std" && /^\d{4}-\d{2}-\d{2}$/.test(ab) ? matrixZelle(sd, m.id, f, new Date(Date.parse(`${ab}T12:00:00Z`) - 864e5).toISOString().slice(0, 10), K) : null; return { f, satz: +s.satz, geerbt: !!s.geerbt, ab: s.gueltigAb || "", ...(v && v.satz != null && +v.satz !== +s.satz ? { davor: +v.satz } : {}) }; };
   return sd.mitarbeiter.filter((m) => m && m.id).map((m) => ({ name: m.name || "", maId: String(m.id), std: z(m, "std"), fn: FUNKTIONEN.map((f) => z(m, f)).filter(Boolean) }));
 }
 

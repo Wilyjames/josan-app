@@ -51,6 +51,8 @@ export const THEMEN = [
   ["plan-f6", "B", "leute|personen|mann brauchen|brauche|fehlen|fehlt|benotigen !@auto !@rechnung !@nachweis !@ln !@haus !unterweisung* !viele"],
   ["plan-f6", "B", "team|mannschaft|kolonne vollstandig|komplett|voll"],
   ["koo-f3", "", "eskaliert*|eskalation*"],
+  ["lohn-f17", "P!", "lohnerhohung*|gehaltserhohung* +letzte +letzten +wann +bekommen", "satz erhoehung", "lohn,chefin,master"],
+  ["lohn-f17", "P!", "@satz|lohn|geld erhoh*|zuletzt|mehr_geld|mehr_lohn +bekommen +wann !@schicht !@tank !vorschuss* !uberwiesen !bezahlt !verdient", "satz erhoehung", "lohn,chefin,master"],
   ["koo-f7", "P", "lohnerhohung*|gehaltserhohung* +letzte +letzten +wann +bekommen", "satzgeaendert"],
   ["wi-f31", "", "@umsatz entwick*|trend|verlauf|steigt|sinkt +wie !@tank !kunde*"],
   ["plan-f40", "PB", "prozent|anteil nacht*|nachtstunden|nachtschichten|wochenende !zuschlag* !@satz"],

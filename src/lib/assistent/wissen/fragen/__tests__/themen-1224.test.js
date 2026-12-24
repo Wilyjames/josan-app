@@ -107,7 +107,7 @@ export const GEFRAGT = [
   ["lohn", "Was macht der Feiertagszuschlag für den 25. Dezember prozentual aus?", "koo-f7"],
   ["lohn", "lohnabrechnung november cleo raus?", "lohn-f20"],
   ["lohn", "wieviel zahlen wir im dezember an löhnen insgesamt bis jetz", "lohn-f30"],
-  ["lohn", "Wann hat Sverre zuletzt mehr Geld bekommen?", "koo-f7"],
+  ["lohn", "Wann hat Sverre zuletzt mehr Geld bekommen?", "lohn-f17"],
   ["lohn", "fahrgeld elif wieviel tage diesen monat", "koo-f7"],
   ["lohn", "verpflegungspauschale für die leute in übungstal wie viele tage je mann", "lohn-f19"],
   ["lohn", "Wer hat mehr als 48 Stunden in der letzten Woche gemacht?", "plan-f40"],
