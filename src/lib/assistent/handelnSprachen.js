@@ -253,3 +253,25 @@ function lesen(s, L, namen, orte, sprache) {
   }
   return null;
 }
+
+/** Les ordres du Mitarbeiter, dans son app (voll1224/ma.js), par langue : [verbe ou tournure, objet]. Écrits pliés. Une question (« ? ») n'est jamais un ordre. */
+const MA = Object.freeze({
+  fr: { krank: ["je (?:suis|reste|serai)|signalez?|declare|dis|previens|mets-moi", "malade|arret maladie"], urlaub: ["demandez?|je (?:veux|voudrais|souhaite)|pose", "conges?|vacances"], material: ["signalez?|declare", "(?:materiel|outil|equipement).*(?:pas (?:recu|arrive|la)|manqu\\w+)|(?:pas recu|manqu\\w+).*(?:materiel|outil|equipement)"], abw: ["signalez?|declare", "ecart|anomalie|non-conformite"], beleg: ["envoie|envoyez?|charge|telecharge|depose", "(?:recu|ticket|justificatif).*(?:carburant|essence|gasoil|plein)|ticket"], ist: ["signalez?|declare|note|saisis|enregistre", "heures|horaires"], ja: ["confirmez?|valide", "service|poste|planning|semaine|travail|journee"] },
+  en: { krank: ["i am|i'm|report|tell|call", "sick|ill"], urlaub: ["request|apply for|i (?:want|need|would like)|book", "leave|vacation|holidays?|time off"], material: ["report", "(?:material|tool|equipment).*(?:not (?:received|arrived|there)|missing)|(?:not received|missing).*(?:material|tool|equipment)"], abw: ["report", "deviation|discrepancy|non-conformity|issue on site"], beleg: ["upload|send|submit", "(?:fuel|petrol|gas).*receipt|receipt"], ist: ["report|log|enter|record", "(?:working |actual )?(?:hours|times)"], ja: ["confirm", "shift|schedule|week|plan"] },
+  tr: { krank: ["", "hastayim|hasta oldugumu|hasta bildir\\w*"], urlaub: ["iste\\w*|talep\\w*", "izin\\w*|izni\\w*|tatil"], material: ["bildir\\w*", "(?:malzeme|alet|ekipman)\\w*.*(?:gelmedi\\w*|almadi\\w*|eksik)|eksik (?:malzeme|alet|ekipman)\\w*"], abw: ["bildir\\w*", "sapma\\w*|uygunsuzlu\\w*"], beleg: ["yukle\\w*|gonder\\w*", "(?:yakit|benzin|mazot) (?:fis|makbuz)\\w*"], ist: ["bildir\\w*|kaydet\\w*|gir", "(?:calisma|mesai|gercek) saat\\w*"], ja: ["onayla\\w*", "vardiya\\w*|hafta\\w*|plan\\w*"] },
+  pl: { krank: ["", "(?:jestem|jestem dzis|zglos\\w*(?: mnie)?(?: jako)?|powiedz.*ze jestem) (?:chor[ya]\\w*)|zwolnienie lekarskie"], urlaub: ["zloz|popros|chce|chcialbym|chcialabym|wniosek", "urlop\\w*"], material: ["zglos", "(?:material|narzedzi|sprzet)\\w*.*(?:nie (?:dotar\\w*|otrzyma\\w*|dosta\\w*)|brak\\w*)|(?:brak\\w*|nieotrzyman\\w*).*(?:material|narzedzi|sprzet)\\w*"], abw: ["zglos", "odchyleni\\w*|niezgodnosc\\w*|nieprawidlowosc\\w*"], beleg: ["wyslij|przeslij|wgraj|zalacz", "paragon\\w*|rachun\\w*"], ist: ["zglos|zapisz|wpisz", "godzin\\w*|czas\\w* pracy"], ja: ["potwierdz", "zmian\\w*|ty(?:dzien|godni\\w*)|plan\\w*|grafik\\w*"] },
+  ro: { krank: ["", "(?:sunt|raman|voi fi) bolnav\\w*|concediu medical"], urlaub: ["cere|solicita|vreau|as vrea|doresc", "concediu\\w*|vacant\\w*"], material: ["raporteaza|anunta|semnaleaza", "(?:material|scul|unealt|echipament)\\w*.*(?:nu (?:a|au|am) (?:ajuns|primit)|neprimit\\w*|lips\\w*)|(?:lips\\w*|neprimit\\w*).*(?:material|scul|echipament)\\w*"], abw: ["raporteaza|anunta|semnaleaza", "abater\\w*|neconformit\\w*"], beleg: ["incarca|trimite", "bon\\w*|chitant\\w*"], ist: ["raporteaza|inregistreaza|noteaza|trimite", "ore\\w*|orele"], ja: ["confirma", "tura\\w*|schimb\\w*|saptaman\\w*|plan\\w*|program\\w*"] },
+});
+const MA_SATZ = Object.freeze([["krank", "Melde mich krank"], ["urlaub", "Beantrage Urlaub"], ["material", "Melde Material als nicht erhalten"], ["abw", "Melde eine Abweichung"], ["beleg", "Lade meinen Tankbeleg hoch"], ["ist", "Melde meine Ist-Zeiten"], ["ja", "Bestätige meine Schicht"]]);
+const MA_UHR = /(\d{1,2})(?:[:.h](\d{2})|h)?(?:\s*uhr)?\s*(?:a|à|au|to|until|till|do|la|pana la|bis|-|–|ile)\s*(\d{1,2})(?:[:.h](\d{2})|h)?(?![\d./])/iu;
+/** `null` : allemand, une question, ou aucun de ces ordres. Sinon la phrase allemande que voll1224/ma.js connaît. */
+export function maSatzAufDeutsch(roh) {
+  const s = txt(roh); if (s.length < 5 || s.length > 600 || /\?\s*$/u.test(s)) return null; const i = s.search(/ ?:(?!\d)/u), kopf = i > 0 ? s.slice(0, i) : s, text = i > 0 ? txt(s.slice(s.indexOf(":", i) + 1)) : "";
+  for (const [sprache, L] of Object.entries(S)) for (const [id, de] of MA_SATZ) {
+    const [verb, objekt] = MA[sprache][id]; const b = blatt(kopf); if (!b.find(objekt) || (verb && !b.find(verb))) continue; const woche = id === "ja" && b.find(L.woche);
+    const uhr = id === "ist" ? MA_UHR.exec(text) || (/\d[:.h]\d{2}/iu.test(kopf) && MA_UHR.exec(kopf)) : null; if (uhr && !text) b.weg({ index: uhr.index, 0: uhr[0] }); const z = zeiten(b, L), zt = id === "krank" || id === "urlaub" ? zeiten(blatt(text), L) : { zeit: "" }; const zeit = [z.zeit, zt.zeit].filter(Boolean).join(" ");
+    const euro = id === "beleg" ? /\d{1,4}(?:[.,]\d{1,2})?\s*(?:€|eur\w*)/iu.exec(s) : null; const dazu = uhr ? `${uhr[1]}:${uhr[2] || "00"} bis ${uhr[3]}:${uhr[4] || "00"}` : euro ? euro[0] : id === "ist" || id === "beleg" || zt.n ? "" : text;
+    return txt(`${woche ? "Bestätige meine Woche" : de} ${zeit}${dazu ? `: ${dazu}` : ""}`).replace(/ :/g, ":");
+  }
+  return null;
+}

@@ -31,7 +31,10 @@ function einer(t, namen, frei = []) {
 }
 const alle = (t, namen) => { const w = t.split(" "), l = [...new Set(namen.map(txt).filter(Boolean))]; return l.filter((n) => { const k = flachSatz(n).split(" "); return k.every((x) => w.includes(x)) || k.some((x) => x.length >= 3 && w.includes(x) && l.filter((m) => flachSatz(m).split(" ").includes(x)).length === 1); }); };
 const orteVon = (welt) => { const s = new Set(); for (const w of liste(welt && welt.data && welt.data.weeks)) for (const b of liste(w && w.blocks)) for (const x of liste(b && b.titles)) if (txt(x)) s.add(txt(x)); return [...s]; };
-const wissen = (welt, q) => (welt && welt.wissen ? welt.wissen[q] : null) || null;
+/** Ce que l'app a lu à l'ouverture, sinon ce qu'une question vient de lire. */
+const wissen = (welt, q) => (welt && welt.wissen ? welt.wissen[q] : null) || ((e) => (e && e.wert) || null)(welt && welt.fragen && welt.fragen[q.slice(2)]);
+/** Les véhicules ne sont pas encore lus : le nom dit reste tel quel, le geste les lit et demande s'il ne le trouve pas. */
+const WAGEN = /(?:^|\s)((?:caddy|vito|combo|sprinter|crafter|ducato|transit|bulli|vivaro|trafic|berlingo|kangoo|bus|kleinwagen|kombi|transporter)(?:\s+\d{1,3})?)(?=$|[\s,.!])/iu;
 const ZAHL = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, zwolf: 12, zwanzig: 20 };
 /** La quantité juste avant l'article (« 3 Rollen Absperrband »), ou rien. */
 function menge(t, artikel) { const a = flachSatz(artikel).split(" ")[0], i = t.split(" ").findIndex((x) => x.startsWith(a)); if (i < 1) return ""; for (const x of t.split(" ").slice(Math.max(0, i - 2), i).reverse()) if (/^\d{1,4}$/.test(x)) return x; else if (ZAHL[x]) return String(ZAHL[x]); return ""; }
@@ -45,12 +48,12 @@ const abweichung = (was, ort) => `Erfasse eine Abweichung${ort ? ` zu ${ort}` : 
 
 const LESER = {
   fuhrpark({ t, klar, p, welt }) {
-    const l = fahrzeugeImSatz(klar, liste((wissen(welt, "r_fuhrpark") || {}).fahrzeuge)), f = l.length === 1 ? l[0] : null, v = f ? txt(f.kennzeichen) || fahrzeugRufname(f) : null, wie = f ? fahrzeugRufname(f) || v : null, z = zeitWorte(klar), fahrer = f && txt((maVon(welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name);   // le Protokoll d'un véhicule se demande à celui qui l'a
+    const l = fahrzeugeImSatz(klar, liste((wissen(welt, "r_fuhrpark") || {}).fahrzeuge)), f = l.length === 1 ? l[0] : null, rohName = !l.length && !wissen(welt, "r_fuhrpark") ? gross((WAGEN.exec(klar) || [])[1] || "") : "", v = f ? txt(f.kennzeichen) || fahrzeugRufname(f) : rohName || null, wie = f ? fahrzeugRufname(f) || v : v, z = zeitWorte(klar), fahrer = f && txt((maVon(welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name);   // le Protokoll d'un véhicule se demande à celui qui l'a
     if (p && /\bgibt\b.*\bab\b|\baustragen\b|\bbraucht\b.*\bnicht mehr\b/.test(t)) return fuge("Nimm", p, wie ? `den ${wie}` : "das Auto", "weg");
     if (/\b(?:nimm|entzieh\w*)\b/.test(t) || /\bmelde\w*\b.*\bversicherung\b/.test(t)) return null;
     if (/protokoll/.test(t)) return /\b(?:anfordern|fordere?|mahne?n?|hol\w*|besorg\w*|erinnere?|brauche?n?|nachreichen|einfordern|einholen)\b|\bhol\b.*\bein\b/.test(t) ? fuge("Fordere das fehlende Protokoll an", p || fahrer ? `von ${p || fahrer}` : v ? `für den ${wie}` : "") : null;
     if (wie && /\bwieder (?:ganz|heile?|da|fit|fertig|ok|okay|in ordnung|fahrbereit|zuruck)\b|\blauft wieder\b|\bfahrt wieder\b|\brepariert\b|\baus der werkstatt\b/.test(t)) return `Der ${wie} ist wieder ganz`;
-    if (/\b(?:olwechsel|inspektion|wartung|reifenwechsel|reifen wechseln|service|werkstatt ?termin|tuv|zur werkstatt|in die werkstatt|bremsen machen)\b/.test(t) && (f || /\btermin\b/.test(t)) && (z || t.split(" ").length > 3 || /\b(?:termin|zum|zur|machen)\b/.test(t))) return /^(?:bitte )?(?:leg|trag|mach|plan|bring)/.test(t) && v && !/^mach/.test(t) ? null : fuge("Leg einen Werkstatt-Termin an", v ? `für ${v}` : "", z, /\btuv\b/.test(t) ? "TÜV" : "");
+    if (/\b(?:olwechsel|inspektion|wartung|reifenwechsel|reifen wechseln|service|werkstatt ?termin|tuv|zur werkstatt|in die werkstatt|bremsen machen)\b/.test(t) && (v || /\btermin\b/.test(t)) && (z || t.split(" ").length > 3 || /\b(?:termin|zum|zur|machen)\b/.test(t))) return /^(?:bitte )?(?:leg|trag|mach|plan|bring)/.test(t) && v && !/^mach/.test(t) ? null : fuge("Leg einen Werkstatt-Termin an", v ? `für ${v}` : "", z, /\btuv\b/.test(t) ? "TÜV" : "");
     if (wie && /\b(?:springt nicht an|kaputt|defekt|platten|panne|qualmt|raucht|streikt|liegen ?geblieben|unfall|beule|kratzer|lampe leuchtet|gerausch\w*|verliert ol)\b/.test(t)) return /springt nicht an/.test(t) ? `Der ${wie} springt nicht an` : /platten/.test(t) ? `Der ${wie} hat einen Platten` : `Der ${wie} ist kaputt`;
     if (v && p && !/\b(?:hat|hatte|kaputt|kein|nicht)\b/.test(t)) return fuge(`Weise ${p} das Fahrzeug ${v} zu,`, z).replace(/,$/, "");
     return null;
@@ -75,18 +78,18 @@ const LESER = {
     if (p && /\b(?:nimm|hol)\b.*\braus\b|\bmelde?\b.*\bab$/.test(t)) return fuge(`Beende die Unterkunft von ${p}`, z);
     if ((p || leute.length) && haus && /\b(?:ins|im|in|fur|steck|bring|pack|setz|leg)\b/.test(t) && !/\b(?:ist|wohnt|hat|schlaft)\b/.test(t)) return fuge("Buche eine Unterkunft für", leute.join(" und "), `in ${haus}`, z);
     if (p && /\b(?:zieht|reist|geht|muss)\b.*\b(?:aus|raus|ab)\b|\bauszug\b|\babmelden\b|\bausgezogen\b/.test(t)) return fuge(`Beende die Unterkunft von ${p}`, z);
-    if (/\b(?:buch\w*|reservier\w*|such\w*|besorg\w*|organisier\w*|finde?|einquartieren|unterbringen)\b/.test(t) && (p || ort || /\b(?:zimmer|hotel|unterkunft|bett|pension)\b/.test(t))) return fuge("Buche eine Unterkunft", p ? `für ${p}` : "", haus ? `in ${haus}` : ort ? `in ${ort}` : "", z);
-    if (p && z && /\b(?:hotel|zimmer|unterkunft|bett|schlafplatz|pension)\b/.test(t) && !/\b(?:hat|hatte|wohnt|schlaft|ist)\b/.test(t)) return fuge("Buche eine Unterkunft für", p, ort ? `in ${ort}` : "", z);
+    if (/\b(?:buch\w*|reservier\w*|such\w*|besorg\w*|organisier\w*|finde?|einquartieren|unterbringen)\b/.test(t) && (p || ort || /\b(?:zimmer|hotel|unterkunft|bett|pension)\b/.test(t))) return fuge("Buche eine Unterkunft", p ? `für ${p}` : "", haus ? `in ${haus}` : "", z);
+    if (p && z && /\b(?:hotel|zimmer|unterkunft|bett|schlafplatz|pension)\b/.test(t) && !/\b(?:hat|hatte|wohnt|schlaft|ist)\b/.test(t)) return fuge("Buche eine Unterkunft für", p, haus ? `in ${haus}` : "", z);
     return null;
   },
-  fahrgemeinschaft({ t, klar, p, leute }) {
-    const z = zeitWorte(klar);
-    if (/\bkrank\b|\bfallt aus\b|\bersatzfahrer\w*|\babsagen\b|^sag\b.*\bab$|\babgesagt\b/.test(t) && (p || /\b(?:fahrer|fahrt|ersatz\w*)\b/.test(t)) && !/\bersatz fur die schicht\b/.test(t)) return /\b(?:fahrt|fahrer|fahrt\w*|ersatzfahrer\w*)\b/.test(t) ? "Prüfe die Fahrten nach einem Ersatz." : null;
-    if (/\b(?:wen|jemand|einen) anders\b|\banders der fahrt\b/.test(t) || /\bfahrer\b/.test(t) && /\b(?:einspringen|statt|anderen|ersatz)\b/.test(t)) return "Prüfe die Fahrten nach einem Ersatz.";
+  fahrgemeinschaft({ t, klar, p, ort, leute }) {
+    const z = zeitWorte(klar), ersatz = p || z ? fuge("Prüfe die Fahrten", p ? `von ${p}` : "", z, "nach einem Ersatz") : "Prüfe die Fahrten nach einem Ersatz.";
+    if (/\bkrank\b|\bfallt aus\b|\bersatzfahrer\w*|\babsagen\b|^sag\b.*\bab$|\babgesagt\b/.test(t) && (p || /\b(?:fahrer|fahrt|ersatz\w*)\b/.test(t)) && !/\bersatz fur die schicht\b/.test(t)) return /\b(?:fahrt|fahrer|fahrt\w*|ersatzfahrer\w*)\b/.test(t) ? ersatz : null;
+    if (/\b(?:wen|jemand|einen) anders\b|\banders der fahrt\b/.test(t) || /\bfahrer\b/.test(t) && /\b(?:einspringen|statt|anderen|ersatz)\b/.test(t)) return ersatz;
     if (/\b(?:prufen|pruf|prufe|anschauen|geandert|plananderung)\b/.test(t)) return null;
     if (/\b(?:bestatig\w*|zusagen|fix machen|festmachen)\b/.test(t) && !/\b(?:nicht|unbestatigt\w*|bestatigt)\b/.test(t)) return fuge("Bestätige die Fahrt", p ? `von ${p}` : "", z);
     if (/\b(?:sag|sagt|schreib\w*|gib|schick\w*|informier\w*|meld\w*|benachrichtig\w*)\b/.test(t) && /\b(?:besatzung|allen|alle|fahrern?|mitfahrern?|leuten|truppe|jedem)\b/.test(t) && !/:\s/u.test(klar)) return fuge("Informiere die Besatzung", p ? `von ${p}` : "", z);
-    if ((/\b(?:mach\w*|stell\w*|plan\w*|teil\w*|organisier\w*|bau\w*|zusammenstellen)\b/.test(t) && /\b(?:autos?|fahrt|fahrten|fahrgemeinschaft\w*|wagen|mitfahrer)\b/.test(t)) || (leute.length >= 2 && /\b(?:nimmt|mitfahren|fahrt|fahren|pack\w*|setz\w*|mit|soll)\b/.test(t) && !/\b(?:nicht|abgeholt)\b/.test(t)) || (p && /^(?:pack|setz)\w* .*\b(?:auto|wagen)\b/.test(t))) return fuge("Stell die Fahrgemeinschaft", z, "zusammen");
+    if ((/\b(?:mach\w*|stell\w*|plan\w*|teil\w*|organisier\w*|bau\w*|zusammenstellen)\b/.test(t) && /\b(?:autos?|fahrt|fahrten|fahrgemeinschaft\w*|wagen|mitfahrer)\b/.test(t)) || (leute.length >= 2 && /\b(?:nimmt|mitfahren|fahrt|fahren|pack\w*|setz\w*|mit|soll)\b/.test(t) && !/\b(?:nicht|abgeholt)\b/.test(t)) || (p && /^(?:pack|setz)\w* .*\b(?:auto|wagen)\b/.test(t))) return fuge("Stell die Fahrgemeinschaft", leute.length ? `für ${leute.join(" und ")}` : ort ? `für ${ort}` : "", z, "zusammen");   // les noms dits restent : le geste ne range que des autos entiers, et il le dit
     return null;
   },
   kraftstoff({ t, klar, p }) {
@@ -94,7 +97,7 @@ const LESER = {
     if (/\blex(?:office|ware)?\b/.test(t)) return /^(?:schick|send|lad|ubertrag|buch|gib)/.test(t) ? null : "Schick die Belege an Lexoffice";
     if (p && /\b(?:verrechnen|verrechne)\b/.test(t)) return `Zieh ${p} das Tankgeld vom Lohn ab`;
     const beleg = /\b(?:tank)?(?:belege?n?|bons?|quittung\w*|zettel|tankzettel)\b/.test(t);
-    if (beleg && /\b(?:ordne|zuordnen)\b|\bzur\b.*\bfahrt\b/.test(t)) return "Ordne einen Beleg seiner Fahrt zu.";
+    if (beleg && /\b(?:ordne|zuordnen)\b|\bzur\b.*\bfahrt\b/.test(t)) return p ? `Ordne den Beleg von ${p} seiner Fahrt zu` : "Ordne einen Beleg seiner Fahrt zu.";
     if (beleg && /\b(?:frag\w*|mahn\w*|anmahnen|erinnere?n?|anfordern|fordere?|brauche|schreib\w*|sag)\b/.test(t)) return p ? `Fordere den Tankbeleg von ${p} an` : "Fordere die fehlenden Belege an.";
     if (!p || beleg) return null; const grund = (/\b(?:weil|wegen|grund:?|ist)\s+(.+)$/iu.exec(klar) || /\b((?:viel )?zu (?:teuer|viel|hoch|weit|oft)|falsch\w*|doppelt|kein \p{L}+ dabei)\b/iu.exec(klar) || [])[1];
     if (/\b(?:ablehnen|ablehn\w*|abgelehnt|lehn\w*|nein|stopp\w*)\b|\b(?:kriegt|bekommt) (?:kein|nichts|keinen)\b/.test(t)) return `Lehn die Tankanfrage von ${p} ab${grund ? `, ${txt(grund).replace(/[.!]+$/, "")}` : ""}`;
@@ -103,11 +106,11 @@ const LESER = {
   },
   qm({ t, klar, p, ort }) {
     const z = zeitWorte(klar), ORT = ort ? [nameWeg(ort)] : [];
-    if (/\b(?:probe ?audit|audit ?probe|testaudit)\b|\b(?:ub|ube|uben)\b.*\baudit\b|\baudit\b.*\b(?:uben|durchspielen|proben|simulieren)\b/.test(t)) return "Starte die Audit-Probe für einen Auftrag.";
-    if (/\bnachweis ?paket\b|\b(?:nachweise|unterlagen|mappe)\b.*\b(?:zusammenstellen|vorbereiten|packen|zusammen|sammeln)\b|\b(?:stell|bereite|pack|sammel)\w*\b.*\b(?:nachweise|unterlagen)\b.*\baudit/.test(t)) return "Bereite das Nachweis-Paket vor.";
-    if (/\b(?:qualitatsbericht|bericht|meldung)\b/.test(t) && /\b(?:kunden?|auftraggeber|ag|gmbh)\b/.test(t)) return "Bereite die Meldung an den Auftraggeber vor.";
-    if (/\blektion\b|\bschreib\w*\b.*\blehre\b|\blehre\b.*\b(?:daraus|aufschreiben|schreiben|festhalten)\b|\bdaraus lernen\b/.test(t)) return "Schreib eine Lektion für eine Baustelle.";
-    if (/\b(?:schreib\w*|meld\w*|sag|informier\w*|meldung)\b.*\b(?:kunden?|auftraggeber)\b/.test(t)) return "Bereite die Meldung an den Auftraggeber vor.";
+    if (/\b(?:probe ?audit|audit ?probe|testaudit)\b|\b(?:ub|ube|uben)\b.*\baudit\b|\baudit\b.*\b(?:uben|durchspielen|proben|simulieren)\b/.test(t)) return ort ? `Starte die Audit-Probe für ${ort}` : "Starte die Audit-Probe für einen Auftrag.";
+    if (/\bnachweis ?paket\b|\b(?:nachweise|unterlagen|mappe)\b.*\b(?:zusammenstellen|vorbereiten|packen|zusammen|sammeln)\b|\b(?:stell|bereite|pack|sammel)\w*\b.*\b(?:nachweise|unterlagen)\b.*\baudit/.test(t)) return ort ? fuge("Bereite das Nachweis-Paket für", `${ort}${z ? "," : ""}`, z, "vor") : "Bereite das Nachweis-Paket vor.";
+    if (/\b(?:qualitatsbericht|bericht|meldung)\b/.test(t) && /\b(?:kunden?|auftraggeber|ag|gmbh)\b/.test(t)) return ort ? `Bereite die Meldung an den Auftraggeber für ${ort} vor` : "Bereite die Meldung an den Auftraggeber vor.";
+    if (/\blektion\b|\bschreib\w*\b.*\blehre\b|\blehre\b.*\b(?:daraus|aufschreiben|schreiben|festhalten)\b|\bdaraus lernen\b/.test(t)) return ort ? `Schreib eine Lektion für ${ort}` : "Schreib eine Lektion für eine Baustelle.";
+    if (/\b(?:schreib\w*|meld\w*|sag|informier\w*|meldung)\b.*\b(?:kunden?|auftraggeber)\b/.test(t)) return ort ? `Bereite die Meldung an den Auftraggeber für ${ort} vor` : "Bereite die Meldung an den Auftraggeber vor.";
     if (/\bmassnahmen?\b/.test(t) && /^(?:(?:bitte|neue|eine) )*(?:mach|leg|trag|erstell|massnahme|setz|neu)/.test(t) && !/\b(?:uberfallig|offen|nicht)\b/.test(t)) {
       const was = inhalt(klar, /^(?:bitte\s+)?(?:mach\p{L}*|leg\p{L}*|trag\p{L}*|erstell\p{L}*|setz\p{L}*)\b/iu, /\b(?:da |daraus |eine |neue )*ma(?:ß|ss)nahmen?\b(?:\s+draus)?/iu, /\s(?:an|ein|anlegen|erstellen|eintragen)(?=\s*$|:)/iu, /^[\s,]*soll\b/iu, ...ORT, p ? nameWeg(p) : /$^/, p ? nameWeg(p.split(" ")[0]) : /$^/, p ? nameWeg(p.split(" ").at(-1)) : /$^/, ZEIT_WEG);
       return fuge("Lege eine Maßnahme", ort ? `zu ${ort}` : "", "an", was ? `: ${was}` : "", p ? `, ${p}` : "", z ? `, ${z}` : "").replace(/^(Lege eine Maßnahme(?: zu .+?)? an)\s*,/, "$1:");
@@ -120,13 +123,15 @@ const LESER = {
     const auf = /^(?:nimm|nehme?)(?: mal| bitte)* auf:?\s*(.+)$/iu.exec(klar); if (auf) return abweichung(inhalt(auf[1], ...ORT), ort);
     return null;
   },
-  projektmanager({ t, klar }) {
-    const pr = /([\p{L}\d]+-Projekt)\b/iu.exec(klar);
-    if (/\bnachtrag\b/.test(t) && (/\b(?:mach\w*|leg\w*|schreib\w*|erstell\w*|anlegen|erfass\w*|erfasen|eintragen|stell\w*)\b/.test(t) || /^(?:neuer |ein )?nachtrag (?:fur|von|uber)\b.*\b(?:mehr|zusatzlich\w*|stunden|euro)\b/.test(t))) return fuge("Lege einen Nachtrag an", pr ? `für ${gross(pr[1])}` : "");
-    if (/\bbaustelle\b/.test(t) && /\b(?:leg\w*|anlegen|erstell\w*|mach\w*|neue?)\b/.test(t) && /\b(?:neue?|an|anlegen|auf)\b/.test(t) && !/\bfertig\b/.test(t)) return "Lege die Baustelle aus dem Auftrag an.";
-    if (/\b(?:abschliessen|abgeschlossen|zumachen|schliessen)\b|^schliess\b.*\bab$|\bmach\w*\b.*\bzu$|\bfertig\b.*\b(?:zu|abhaken|abschliessen)\b/.test(t) && /\b(?:projekt|baustelle|auftrag)\b/.test(t)) return "Schließ eine Baustelle ab.";
-    if (/\b(?:kunden)?(?:termin|besprechung|meeting|treffen|gesprach)\b/.test(t)) return "Bereite den Kundentermin vor.";
-    if (/^(?:pruf\w*|schau|check\w*|guck|rechne?)\b/.test(t) && /\b(?:schaffen|machbar\w*|annehmen|machen konnen|stemmen)\b/.test(t)) return "Prüfe die Machbarkeit eines Auftrags.";
+  projektmanager({ t, klar, ort, welt }) {
+    const pr = /([\p{L}\d]+-Projekt)\b/iu.exec(klar), kunden = liste(welt && welt.data && welt.data.stammdaten && welt.data.stammdaten.kunden).map((k) => txt(k && k.name ? k.name : k)), kunde = kunden.find((k) => flachSatz(k) && ` ${t} `.includes(` ${flachSatz(k)} `)) || (/([\p{L}\d&.-]+\s+(?:GmbH|AG|KG))\b/iu.exec(klar) || [])[1];
+    const was = pr ? pr[1].split("-").map(gross).join("-") : ort || (kunde ? kunde : ""), z = zeitWorte(klar), uhr = (/\bum\s+(\d{1,2}(?:[:.]\d{2})?)/iu.exec(klar) || [])[1];
+    const mehr = inhalt(klar, /^(?:bitte\s+)?(?:mach|leg|schreib|erstell|stell|trag)\p{L}*\b(?:\s+mir)?/iu, /\b(?:(?:einen|ein|den|neuen)\s+)*nachtrag\b(?:\s+(?:an|schreiben|anlegen|erfassen))?/iu, ...(was ? [new RegExp(`(?:\\b(?:fürs?|für das|von|vom|beim|bei|zum)\\s+)*${was.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}])`, "giu")] : []), /,?\s*(?:bitte\s+)?(?:erfassen|anlegen|eintragen|bitte)\s*$/iu);
+    if (/\bnachtrag\b/.test(t) && (/\b(?:mach\w*|leg\w*|schreib\w*|erstell\w*|anlegen|erfass\w*|erfasen|eintragen|stell\w*)\b/.test(t) || /^(?:neuer |ein )?nachtrag (?:fur|von|uber)\b.*\b(?:mehr|zusatzlich\w*|stunden|euro)\b/.test(t))) return fuge("Lege einen Nachtrag an", was ? `für ${was}` : "", mehr && was ? `: ${mehr}` : "");
+    if (/\bbaustelle\b/.test(t) && /\b(?:leg\w*|anlegen|erstell\w*|mach\w*|neue?)\b/.test(t) && /\b(?:neue?|an|anlegen|auf)\b/.test(t) && !/\bfertig\b/.test(t)) { const neu = ort || (/\bbaustelle\s+((?!an\b|auf\b|anlegen\b|ein\b|aus\b|für\b|bitte\b)\p{L}[\p{L}\d .-]*?)(?=\s+(?:an|anlegen|auf|ein|bitte)\b|$)/iu.exec(klar) || [])[1]; return neu ? `Lege die Baustelle ${neu} aus dem Auftrag an` : "Lege die Baustelle aus dem Auftrag an."; }
+    if (/\b(?:abschliessen|abgeschlossen|zumachen|schliessen)\b|^schliess\b.*\bab$|\bmach\w*\b.*\bzu$|\bfertig\b.*\b(?:zu|abhaken|abschliessen)\b/.test(t) && /\b(?:projekt|baustelle|auftrag)\b/.test(t)) return was ? `Schließ ${pr ? "das Projekt" : "die Baustelle"} ${was} ab` : "Schließ eine Baustelle ab.";
+    if (/\b(?:kunden)?(?:termin|besprechung|meeting|treffen|gesprach)\b/.test(t)) return was || z ? fuge("Bereite den Kundentermin", was ? `für ${was}` : "", z, uhr ? `um ${uhr} Uhr` : "", "vor") : "Bereite den Kundentermin vor.";
+    if (/^(?:pruf\w*|schau|check\w*|guck|rechne?)\b/.test(t) && /\b(?:schaffen|machbar\w*|annehmen|machen konnen|stemmen)\b/.test(t)) return was ? `Prüfe die Machbarkeit für ${was}` : "Prüfe die Machbarkeit eines Auftrags.";
     return null;
   },
 };

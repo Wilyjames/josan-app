@@ -110,7 +110,7 @@ describe("20261223650000 · l'ancien magasin dans la photo", () => {
     expect(r.einstellungen.tabellen).toBeGreaterThan(20);
     const t = (await eins("select tabellen t from public.sicherung_kv where sicherung_id = $1", [id])).t;
     for (const x of ["role_permissions", "app_config", "zwilling_autonomie"]) if (Number((await eins(`select count(*) n from public.${x}`)).n)) expect(Object.keys(t)).toContain(x);
-    for (const x of Object.keys(t)) expect(x).not.toMatch(/geheim|_uhr$|^kv_zeilen$|^app_state$|^sicherung/);
+    for (const x of Object.keys(t)) expect(x).not.toMatch(/geheim|^kv_zeilen$|^app_state$|^sicherung/);
     const [a, b] = [await q("select to_jsonb(p) j from public.role_permissions p order by to_jsonb(p)::text"), (await eins("select public.sicherung_einstellung_lesen($1, 'role_permissions') j", [id])).j];
     expect(b).toEqual(a.map((z) => z.j));
     expect((await q("select * from public.wiederherstellung_kv($1) where schluessel ~ 'role_permissions'", [id]))).toEqual([]);

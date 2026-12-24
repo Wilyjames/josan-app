@@ -8,7 +8,7 @@ export function buendelPruefen(text) {
     throw new Error("T18: kein josan-sicherung-Bündel v1");
   }
   for (const [t, v] of Object.entries(b.tabellen)) {
-    if (!Array.isArray(v.zeilen) || v.zeilen.length !== v.anzahl || !/^[0-9a-f]{32}$/.test(v.md5)) {
+    if (!Array.isArray(v.zeilen) || v.zeilen.length !== v.anzahl || !(/^[0-9a-f]{32}$/.test(v.md5) || /^\d+-\d+$/.test(v.summe))) {
       throw new Error(`T18: Tabelle ${t} im Bündel unstimmig (anzahl/zeilen/md5)`);
     }
   }

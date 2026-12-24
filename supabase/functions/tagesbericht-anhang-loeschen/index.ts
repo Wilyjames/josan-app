@@ -36,17 +36,63 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { loeschLauf, FUNKTION_VERSION } from "./kern.js";
 
+// ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
+//  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
+//  fetchMitFrist : kein Ruf der Funktion an Base, Auth oder Ablage wartet ohne Ende (30 s, Antwort eingeschlossen).
+//  Ein LESEN (GET, HEAD), das am Netz oder an 502/503/504 scheitert, wird EINMAL wiederholt ; ein Schreiben nie :
+//  es kann angekommen sein. koerperLesen : ein zu grosser Koerper wird beim Lesen abgebrochen, nie ganz geladen.
+const FRIST_MS = 30_000, WIEDERHOLEN_NACH_MS = 250;
+async function fetchMitFrist(ziel: any, init: any = {}): Promise<Response> {
+  const art = String(init?.method || ziel?.method || "GET").toUpperCase();
+  const einmal = () => {
+    const uhr = AbortSignal.timeout(FRIST_MS);
+    return fetch(ziel, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, uhr]) : uhr });
+  };
+  if (art !== "GET" && art !== "HEAD") return einmal();
+  let r: Response | null = null;
+  try { r = await einmal(); } catch (e) { if (init?.signal?.aborted) throw e; }
+  if (r && ![502, 503, 504].includes(r.status)) return r;
+  try { await r?.body?.cancel(); } catch { /* leer */ }
+  await new Promise((weiter) => setTimeout(weiter, WIEDERHOLEN_NACH_MS));
+  return einmal();
+}
+async function koerperLesen(req: Request, max: number): Promise<{ zuGross: boolean; wert: any }> {
+  if (Number(req.headers.get("content-length") || 0) > max) return { zuGross: true, wert: undefined };
+  try {
+    const leser = req.body?.getReader();
+    const teile: Uint8Array[] = [];
+    let n = 0;
+    while (leser) {
+      const { done, value } = await leser.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { leser.cancel().catch(() => {}); return { zuGross: true, wert: undefined }; }
+      teile.push(value);
+    }
+    return { zuGross: false, wert: JSON.parse(await new Blob(teile as BlobPart[]).text()) };
+  } catch { return { zuGross: false, wert: undefined }; }
+}
+// ---- /f3:grenzen
+/** Vergleich in fester Zeit (wie netz-vorschlaege). */
+function gleich(a: string, b: string): boolean {
+  const x = new TextEncoder().encode(a); const y = new TextEncoder().encode(b);
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) d |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return d === 0;
+}
+
 const FILE = "tagesbericht_anhang_loeschauftraege";
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
   const url = Deno.env.get("SUPABASE_URL") || "";
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  if (!url || !key) return Response.json({ fehler: "env fehlt" }, { status: 500 });
-  if ((req.headers.get("authorization") || "") !== `Bearer ${key}`) return new Response("Unauthorized", { status: 401 });
-  let menge: unknown = undefined;
-  try { const b = await req.json(); if (b && typeof b === "object") menge = (b as { menge?: unknown }).menge; } catch { /* corps vide */ }
-  const sb = createClient(url, key, { auth: { persistSession: false } });
+  if (!key || !gleich(req.headers.get("authorization") || "", `Bearer ${key}`)) return new Response("Unauthorized", { status: 401 });
+  if (!url) return Response.json({ fehler: "env fehlt" }, { status: 500 });
+  const { zuGross, wert: b } = await koerperLesen(req, 64 * 1024);
+  if (zuGross) return Response.json({ fehler: "zu_gross" }, { status: 413 });
+  const menge: unknown = b && typeof b === "object" ? (b as { menge?: unknown }).menge : undefined;   // corps vide = undefined
+  const sb = createClient(url, key, { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
   try {
     const r = await loeschLauf({
       menge,

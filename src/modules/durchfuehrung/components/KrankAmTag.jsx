@@ -49,11 +49,18 @@ export function krankTagFolge({ antwort, istGilt, unbezahlt, unbestaetigt = fals
   return "Die Schicht ist mit 0 Stunden abgerechnet: bezahlt wird Krank.";
 }
 
-export default function KrankAmTag({ z, frageStand, fragt, busy, setze, zeileText, bestaetigtMit = false }) {
+/** Le mois est clos et la question attend encore : répondre n'est possible qu'après la réouverture (ABNAHME-2, 24.12). `monatZu` : { wort, wer, oeffnen } ; `oeffnen` seulement pour qui en a déjà le droit. */
+function MonatZu({ monatZu }) {
+  if (!monatZu) return null;
+  return <div className="kf-lt-akt" data-testid="krank-tag-monat-zu"><span className="fns">🔒 {monatZu.wort} {tt("ist abgeschlossen.")} {tt(monatZu.oeffnen ? "Zum Klären den Monat wieder öffnen, dann hier antworten." : "Zum Klären muss der Monat wieder geöffnet werden.")}{!monatZu.oeffnen && monatZu.wer ? ` ${tt("Das können")}: ${monatZu.wer}.` : ""}</span>
+    {monatZu.oeffnen ? <button className="btn-ghost sm no-print" data-anker="df.krank-monat" onClick={monatZu.oeffnen}>{tt("Zum Monatsabschluss")}</button> : null}</div>;
+}
+
+export default function KrankAmTag({ z, frageStand, fragt, busy, setze, zeileText, bestaetigtMit = false, monatZu = null }) {
   if (!z || !frageStand) return null;
-  const { antwort, beide, urteil, folgetag } = frageStand;
-  if (antwort) return <div className="kf-item-z" data-testid="krank-tag-antwort"><span>{urteil.weg && !urteil.wartet && !frageStand.unbezahlt ? "" : "⚠ "}{tt(folgetag && antwort === "gearbeitet" ? "Die Schicht war früher zu Ende." : ANTWORT[antwort])} {tt(krankTagFolge(frageStand))}</span></div>;
-  if (!fragt) return <div className="kf-item-z" data-testid="krank-tag-offen"><span className="fns">⚠ {tt("Krankmeldung und Schicht am selben Tag: noch nicht geklärt, ob gearbeitet wurde.")}</span></div>;
+  const { antwort, beide, urteil, folgetag } = frageStand, zu = monatZu && krankFrageOffen(frageStand) ? <MonatZu monatZu={monatZu} /> : null;
+  if (antwort) return <div className="kf-item-z" data-testid="krank-tag-antwort"><span>{urteil.weg && !urteil.wartet && !frageStand.unbezahlt ? "" : "⚠ "}{tt(folgetag && antwort === "gearbeitet" ? "Die Schicht war früher zu Ende." : ANTWORT[antwort])} {tt(krankTagFolge(frageStand))}</span>{zu}</div>;
+  if (!fragt) return <div className="kf-item-z" data-testid="krank-tag-offen"><span className="fns">⚠ {tt("Krankmeldung und Schicht am selben Tag: noch nicht geklärt, ob gearbeitet wurde.")}</span>{zu}</div>;
   const nicht = async () => {
     if (!await frage({ titel: tt("Hat nicht gearbeitet?"), text: zeileText(z), details: tt("Bezahlt wird Krank, die Schicht nicht. Der Mitarbeiter wird benachrichtigt."), gefahr: true, okLabel: tt("Hat nicht gearbeitet") })) return;
     await setze(z, "nicht_durchgefuehrt", { grundId: "krank" });

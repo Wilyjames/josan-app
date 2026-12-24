@@ -9,9 +9,9 @@
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
 import { endeInsBild } from "./insBild.js";
-import { kontoHandelnAn } from "./handelnKonto.js";
+import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
-import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
+import { korrigiert } from "./korrektur1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
 import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
@@ -180,13 +180,14 @@ function meinEinsatz(q, { welt, kontext, jetzt }) {
   return { f: F(E === null ? `Der Wochenplan ${t} ist nicht gelesen.` : E.length ? `Du bist ${t} eingeteilt: ${wo(E)}.` : `Du bist ${t} nicht im Wochenplan eingeteilt.`, { gesten: nurSichtbar([zuPlan(E && E[0] && E[0].weekTag), zu("heute", "Meine Aufgaben öffnen")], kontext), tag: iso }) };
 }
 
+const k0 = (q) => klein(q);
 /** La réponse à la question que Josan vient de poser : oui, non, un des choix, ou la suite demandée. */
-function antwortDarauf(q, faden) {
+function antwortDarauf(q, faden, { welt, ordre } = {}) {
   const x = (faden || []).at(-1), k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k), nein = NEIN.test(k); if (!x || (x.f && x.f.kurz === undefined && !x.befehl && x.f.art !== "refus")) return null;
-  if (x.befehl && x.stand === "offen") { if (nein) return { nein: x }; if (!ja) return null; const zu = !x.befehl.auftrag || x.befehl.blockiert, w = (x.befehl.pruefungen || []).find((p) => p && p.stand === "verweigert"); return zu ? { f: F(w ? satzende(w.text) : "Das ist noch nicht bereit. Es ist nichts passiert.") } : { ja: x }; }
+  if (x.befehl && x.stand === "offen") { const paket = x.paket ? faden.filter((y) => y.paket === x.paket && y.stand === "offen" && !y.befehl.blockiert) : []; if (nein) return paket.length > 1 ? { nein: x, alle: paket } : { nein: x }; if (!ja) { const k = korrigiert(q, x, { welt }); return !k || (!/^(?:nein|nee|doch|lieber|sondern|ich\s+mein)/iu.test(k0(q)) && ordre && ordre(q)) ? null : k.nein ? { nein: x } : { satz: k.satz, statt: x }; } if (paket.length > 1) return { ja: x, alle: paket }; const zu = !x.befehl.auftrag || x.befehl.blockiert, w = (x.befehl.pruefungen || []).find((p) => p && p.stand === "verweigert"); return zu ? { f: F(w ? satzende(w.text) : "Das ist noch nicht bereit. Es ist nichts passiert.") } : { ja: x }; }
   const f = x.f || {}, v = f.vorschlaege || []; if (ja && f.art === "refus") return { relais: x }; if (!f.kurz) return null;
-  if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
-  if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q)) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
+  if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage }; const nv = nein && v.find((c) => /^Nein\b/u.test(c.text)); if (nv) return { satz: nv.frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
+  if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q) && !(!f.weiter.endsWith(": ") && ordre && ordre(q))) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
   const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]); return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
 }
 
@@ -196,9 +197,11 @@ function antwortDarauf(q, faden) {
  *           { ja } | { nein } | { relais } : la réponse porte sur cette entrée du fil.
  */
 export function unterwegs(roh, o = {}, folge = false) {
-  if (!kontoHandelnAn() || !o.kontext || !o.kontext.drole) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
-  const ordre = ressourcenOrdre(q, z.welt, z.kontext), offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
-  const kurzO = folge || (z.faden || []).at(-1)?.f?.weiter ? null : siebenOrdre(q, z); if (kurzO) return { satz: kurzO }; if (folge && /^Informiere die Besatzung/u.test(q)) return null; if ((ordre && !schreibt) || (!folge && !(z.faden || []).at(-1)?.f?.weiter && siebenFragt(q, z))) return null; const a = folge ? null : antwortDarauf(q, z.faden); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
+  if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
+  const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
+  const frei = !folge && !(offen && offen.f && offen.f.weiter), kurzO = frei ? siebenOrdre(q, z) : null; if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion)/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
+  if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden, z); if (!o.kontext.drole) return a || (z.ordre && z.ordre(q) ? null : unterwegsMa(q, z));   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
+  if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return lesen(q, z);
 }
 function lesen(q, z) {

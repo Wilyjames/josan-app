@@ -1,6 +1,6 @@
 // ============================================================
 //  JOSAN · SIEBEN PROFILE, WIE MAN SPRICHT (MA-2, 24.12.2026 ; clé josan:zwilling_eins_1223 : l'appelant la lit). PUR.
-//  « tüv caddy », « wer sitzt grad im sprinter », « was wird knapp » : 350 phrases écrites avant d'être essayées, 146 comprises. Chez ces sept profils,
+//  « tüv caddy », « wer sitzt grad im sprinter », « was wird knapp » : 350 phrases écrites avant d'être essayées, 154 comprises. Chez ces sept profils,
 //  le même mot court n'a qu'un sens (« freie plätze » : au Fuhrpark un siège, à l'Unterkunft un lit) ; c'est pourquoi chaque règle a son profil.
 //   · d'abord les mots : parlés (« nen », « gabs ») et mal tapés (« farzeuge », « masnahmen »), jamais un nom de la maison ;
 //   · puis UNE règle : « ⇢fz-f3 … » nomme la question (erkennen.js#ZIEL_MARKE), la phrase entière reste derrière pour les noms, le jour et le mot de tri ;
@@ -111,7 +111,7 @@ const REGELN = Object.freeze({
     r("fg-f4", "\\b(?:gespart\\w*|ersparnis|einsparung\\w*|spart|sparen)\\b|\\bbringt\\b.*\\b(?:zusammen\\w*|fahrgemeinschaft\\w*)"),
     r("fg-f3", "\\b(?:plan|planung)\\b.*\\b(?:anders|geandert|anderung\\w*|neu)\\b|\\bstimm(?:t|en)\\b.*\\bnicht\\b|\\b(?:geandert|aktuell|veraltet)\\b|\\bnoch (?:richtig|gultig)\\b|\\bplananderung\\w*"),
     r("fg-f7", "\\b(?:fallt|fallen)\\b.*\\baus\\b|\\b(?:krank|ausgefallen|klappt nicht|geplatzt|platzt|abgesagt|flach|fahrtausfall\\w*)\\b|\\bfahrt\\b.*\\bnicht$"),
-    r("fg-f6", "\\b(?:un)?bestatigt\\w*|\\bzugesagt\\b|\\bzusagen\\b|\\bnicht geantwortet\\b|\\bfehlt\\b.*\\b(?:ok|zusage|bestatigung\\w*|ja)\\b|\\bbestatigen\\b"),
+    r("fg-f6", "\\b(?:un)?bestatigt\\w*|\\bzugesagt\\b|\\bzusagen\\b|\\bnicht geantwortet\\b|\\bfehlt\\b.*\\b(?:ok|zusage|bestatigung\\w*|ja)\\b|\\bbestatigen\\b", { nicht: /^ist (?:die|meine) fahrt\b/ }),
     r("fg-f8", "\\b(?:am meisten|immer|zu oft|am oftesten|am haufigsten|dauernd|standig|vielfahrer)\\b"),
     r("fg-f2", "\\bsteht\\b.*\\bohne da\\b|\\bohne sitzplatz\\b|\\b(?:kein|keine|keinen|ohne) (?:mitfahr\\w*|auto|platz|fahrer|fahrt|wagen|mitfahrt)\\b|\\bkommt nicht (?:hin|mit)\\b|\\bfehlt .*\\b(?:fahrt|auto|fahrer|platz)\\b|\\b(?:versorgt|mitgenommen)\\b|\\bwer (?:kommt|bleibt) .*\\bnicht\\b"),
     r("fg-f9", "\\b(?:kriegen|bekommen) wir\\b.*\\balle\\b|\\breich(?:en|t)\\b|\\bpassen alle\\b|\\bgenug\\b|\\bbrauchen wir\\b|\\b(?:alle|jeder)\\b.*\\b(?:rein|platz|unter|untergebracht)\\b"),
@@ -146,7 +146,7 @@ const REGELN = Object.freeze({
     r("qm-f2", "\\buberfallig\\w*|\\bzu spat\\b|\\bverpasst\\w*|\\bfrist(?:en)? (?:abgelaufen|vorbei|gerissen)\\b|\\bmassnahmen?\\b.*\\bnicht (?:erledigt|gemacht|fertig|umgesetzt)\\b|\\bnicht (?:erledigt|gemacht|umgesetzt)\\b.*\\bmassnahme"),
     r("qm-f14", "\\b(?:neu|neue|neuen|neues)\\b|\\b(?:reingekommen|dazugekommen)\\b"),
     r("qm-f3", "\\b(?:abweichung\\w*|mangel|fehler|probleme?|schief|punkte)\\b", { nurWenn: (t, da) => da.baustelle }),
-    r("qm-f1", "\\b(?:abweichung\\w*|mangel|probleme?|offene punkte|offenen punkte|behoben|beanstandung\\w*)\\b|^was ist(?: noch| gerade| alles)* offen$|\\bnoch nicht (?:zu|geschlossen|abgeschlossen|erledigt)\\b"),
+    r("qm-f1", "\\b(?:abweichung\\w*|mangel|probleme?|offene punkte|offenen punkte|behoben|beanstandung\\w*)\\b|^was ist(?: noch| gerade| alles)* offen$|\\bnoch nicht (?:zu|erledigt)\\b", { nicht: /\b(?:schlimmste\w*|abgeschlossen|geschlossen|schwerste\w*|alteste\w*)\b/ }),
   ],
   projektmanager: [
     r("pro-f13", "\\bbetra\\b"),

@@ -1,4 +1,4 @@
-// MA-2 (24.12.2026) — 980 phrases de sept profils, lues comme dans l'app (_lauf.js). Avant : 146 des 350 premières ; un jeu écrit par quelqu'un d'autre après les corrections : 66 → 130 de 154, avant qu'on le regarde.
+// MA-2 (24.12.2026) — 980 phrases de sept profils, lues comme dans l'app (_lauf.js). Avant (zug24) : 154 des 350 premières ; un jeu écrit par quelqu'un d'autre après les corrections : 70 → 130 de 154, avant qu'on le regarde.
 import { it, expect, vi, beforeAll, describe } from "vitest";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { A, B, C, D } from "./_saetze.js";
@@ -12,7 +12,7 @@ const { bueroBefehl, bueroLesen } = await import("../../modules/assistent/handel
 beforeAll(async () => { Object.assign(K, KARTE); schalterLeserSetzen(() => K); await laden(); });
 
 const DROLE = { qualitaet: "qm", projektmanagement: "projektmanager" };
-const EIGEN = { fuhrpark: /^fz-|^g:(fz_|fahrzeug|termin)/, material: /^mat-|^g:(mt_|ausgabe|rueckgabe)/, unterkunft: /^unt-|^unterkunft-buchen/, fahrgemeinschaft: /^fg-|^fahrgem|fg-a|besatzung/, kraftstoff: /^fuel-|^g:(kf_|tank|beleg)/, qualitaet: /^qm-|^g:(abweichung|massnahme)|qm-a/, projektmanagement: /^pro-|^nachtrag|pro-a/ };
+const EIGEN = { fuhrpark: /^fz-|^g:(fz_|fahrzeug|termin)/, material: /^mat-|^g:(mt_|ausgabe|rueckgabe)/, unterkunft: /^unt-|^unterkunft-buchen|^g:uk_/, fahrgemeinschaft: /^fg-|^fahrgem|^g:fg_|fg-a|besatzung/, kraftstoff: /^fuel-|^g:(kf_|tank|beleg)/, qualitaet: /^qm-|^g:(abweichung|massnahme)|qm-a/, projektmanagement: /^pro-|^nachtrag|^g:nachtrag|pro-a/ };
 /** Ce qui reste, dit franchement : trois fois « wer schuldet einen Beleg » répond par la liste des Belege qui manquent (juste, autre question du catalogue) ; les autres sont manquées. */
 const OFFEN = ["is am caddy noch was kaputt gemeldet", "wer schuldet mir noch nen beleg", "wer hat seinen tankbon noch nicht abgegeben", "von wem krieg ich noch quittungen", "GSM-R 7 verloren gegangen, bitte vermerken", "schreib den mitfahrern dass es morgen um fünf losgeht", "die Probe GmbH will was im märz, kriegen wir den auftrag überhaupt gestemmt"];
 describe("chaque phrase trouve sa question ou son geste ; « x » reste à l'autre bureau", () => {
@@ -32,6 +32,10 @@ it("la carte du geste est remplie, et ce qui manque se demande", async () => {
   const karte = async (drole, s) => { const o = { ...W(), kontext: { drole, person: { name: "Muster Büro" } } }; return bueroLesen(bueroBefehl(O(drole, s), o), o); }, halt = (b) => ((b.pruefungen || []).find((p) => p.art === "halt") || {}).text;
   expect((await karte("qm", "neue abweichung: helm fehlt, bahnhof muster")).entwurf.zeilen).toEqual([["Baustelle", "Bahnhof Muster"], ["Abweichung", "Helm fehlt"]]);
   expect(halt(await karte("fuhrpark", "gib max den caddy"))).toContain("Josan braucht den Zeitraum"); expect(halt(await karte("material", "absperrband an ben rausgeben"))).toContain("Menge");
+});
+it("vers un geste qui écrit : le lieu et les personnes dits restent, jamais un autre lieu à leur place", () => {
+  expect([O("projektmanager", "leg gleis beispiel als baustele an"), O("projektmanager", "nachtrag für muster-projekt 10 stunden mehr"), O("projektmanager", "gleis beispiel is fertig, mach die baustelle zu"), O("fahrgemeinschaft", "anna fährt morgen bei max mit"), O("fahrgemeinschaft", "Ben is krank, such mir nen ersatzfahrer"), O("unterkunft", "such ne unterkunft für anna am bahnhof muster")]).toEqual([
+    "Lege die Baustelle Gleis Beispiel aus dem Auftrag an", "Lege einen Nachtrag an für Muster-Projekt: 10 stunden mehr", "Schließ die Baustelle Gleis Beispiel ab", "Stell die Fahrgemeinschaft für Max Muster und Anna Musterfrau morgen zusammen", "Prüfe die Fahrten von Beispiel Ben nach einem Ersatz", "Buche eine Unterkunft für Anna Musterfrau"]);
 });
 it("une question n'est jamais un ordre ; un ordre déjà écrit reste mot pour mot", () => {
   for (const [d, s] of [["fuhrpark", "wer hat den caddy"], ["fuhrpark", "ist der caddy kaputt?"], ["material", "wer hat 2 warnbaken"], ["kraftstoff", "warum wurde max abgelehnt"], ["unterkunft", "wann zieht max aus"], ["fahrgemeinschaft", "fährt max mit anna"], ["qm", "welche abweichung ist neu"], ["fuhrpark", "Schick Max Muster eine Nachricht: Der Sprinter ist kaputt"], ["fuhrpark", "Weise Max Muster das Fahrzeug MU-ST 2 zu, ab Montag"]]) expect([s, O(d, s)]).toEqual([s, null]);
