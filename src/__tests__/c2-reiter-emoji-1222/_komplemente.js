@@ -7,6 +7,7 @@
 //  en CE nombre, sont retirés ; tout autre écart reste ROUGE. Un appel en plus, en moins, déplacé ou un emoji changé → l'aide
 //  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
 // ============================================================
+import { ohneAbsageApp } from "../alarm-wahr-personen-1224/_absageApp.js";
 import { MA_TELEFON_APP } from "../ma-telefon-1223/_komplementeApp.js"; import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
 import { ohneLohnBand } from "../zwilling-lohn-1223/_komplemente.js"; import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js";
 const IMP = (rel) => ` import { reiterEmoji } from "${rel}/ohneEmoji1222.js";`;
@@ -209,8 +210,11 @@ export const PERSONEN_APP = Object.freeze([
   ["data.stammdaten,data.weeks,personenLage()],", "data.stammdaten,data.weeks],"],
   ["tagVon(e)<=bis&&geplanteSchicht(e)", "tagVon(e)<=bis&&clean(e.status)!==\"Storniert\""],
   [" onMonat={(m)=>go(allow.includes(\"lohnauto\")?\"lohnauto\":\"monat\",{tab:\"monat\",monat:m})}", ""],   // Krank und Schicht im geschlossenen Monat : der Weg zum Monatsabschluss
+  ["(r.name?`${r.name} (${tt(\"selbst gemeldet\")})`:tt(\"vom Mitarbeiter gemeldet\")", "tt(\"nicht gemessen\""],   // N6 (24.12.2026, « nicht gelesen ») : die Quelle der Ist-Zeit nennt sich
+  ["const fuelSelbst=useRef(\"\");useEffect(()=>{const k=fuelMissing.map(w=>w.tag).join(\"|\");if(!k||fuelSelbst.current===k||busyFuel||!setFuelwk||!darfSchreiben(\"kraftstoff\",drole||\"\",(sd&&sd.schreibrechte)||null))return undefined;return imLeerlauf(()=>{fuelSelbst.current=k;computeFuel();},1500);},[fuelMissing,busyFuel]);   /* N6 24.12 : die fehlenden Wochen rechnet der Schirm selbst, einmal je Stand ; ohne Schreibrecht Kraftstoff bleibt der Hinweis */", ""],   // N6 (24.12.2026, « nicht gelesen ») : fehlende Kraftstoff-Wochen rechnen sich selbst
 ].map((p) => Object.freeze(p)));
-const ohnePersonen = (t, pfad) => {
+const ohnePersonen = (roh, pfad) => {
+  const t = ohneAbsageApp(roh);
   const n = PERSONEN_APP.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de alarm-wahr-personen-1224 (${n.join(", ")})`);

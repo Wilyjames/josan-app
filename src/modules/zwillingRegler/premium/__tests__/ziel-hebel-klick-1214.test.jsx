@@ -18,7 +18,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 const WURZEL = path.resolve(__dirname, "../../../../..");
 // LAGE KLAR 23.12 : dans la capture, le mot de l'état « nicht gemessen » est devenu « noch ohne Zahl » ; rien d'autre
 // A1 (24.12.2026) : quatre mots changent partout (« nach 2 Werktagen », « hängen daran ») ; la capture d'hier les reçoit, le reste reste à l'octet.
-const neueWorte = (x) => x.replace(/(Frist: nach (?!1 )\d+ (?:Werktage|Tage))(?!n)/g, "$1n").replaceAll("nach freigegebenen Stunden", "nach Stunden, die daran hängen").replaceAll("werden frei", "hängen daran").replaceAll("Std. frei", "Std. hängen daran");
+const neueWorte = (x) => x.replace(/(Frist: nach (?!1 )\d+ (?:Werktage|Tage))(?!n)/g, "$1n").replaceAll("nach freigegebenen Stunden", "nach Stunden, die daran hängen").replaceAll("werden frei", "hängen daran").replaceAll("Std. frei", "Std. hängen daran").replaceAll("Fehler im Diagnose", "Fehler in der Diagnose");
 const GOLD = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/hebel-aus-46145857ee.json"), "utf8"));
 const PROFILE = Object.keys(GOLD);
 const BASIS = { "zwilling:leitstand_voll_1213": "an", "zwilling:premium_ueberall_1213": "an", "zwilling:q1_konzept_1213": "an" };

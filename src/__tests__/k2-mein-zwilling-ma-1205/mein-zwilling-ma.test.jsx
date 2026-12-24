@@ -11,6 +11,7 @@
 //      dans LageMitarbeiter.jsx ; ≤ 2 graisses de texte ; feuille propre en jetons seulement, sous .maapp.
 //  Données inventées (seed de DEV).
 // ============================================================
+import { nameVorher } from "../wily-1224/_nameVorher.js";   // WILY-1224 : l'empreinte d'avant se prend avec l'ancien nom
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { ohneInfo1223 } from "../_heute-info-1223.js";
 import { createHash } from "node:crypto";
@@ -37,7 +38,7 @@ const { heuteSeed } = await import("../../modules/ma-design/vorschau/heuteSeed.j
 const K = "zwilling:mein_zwilling_ma_1205";
 const karte = (k) => schalterLeserSetzen(() => k);
 const html = (el) => renderToStaticMarkup(el);
-const md5 = (s) => createHash("md5").update(s).digest("hex");
+const md5 = (s) => createHash("md5").update(nameVorher(s)).digest("hex");
 beforeEach(() => { R.rufe.length = 0; vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-09T09:30:00")); });
 afterEach(() => { schalterLeserSetzen(null); vi.useRealTimers(); });
 

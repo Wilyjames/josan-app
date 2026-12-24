@@ -39,11 +39,16 @@ export const nurLesen = (hole) => async (ein, init = {}) => {
 const kanal = () => { const k = { on: () => k, subscribe: () => k, unsubscribe: async () => 'ok', send: async () => 'ok', track: async () => 'ok', untrack: async () => 'ok', presenceState: () => ({}), state: 'closed', topic: '' }; return k }
 /** Les lectures d'un passage, réunies (vorrat.js) ; `an` est posé par motor.js, quand la carte des clés est là. Dessous, entre deux passages : une même demande en route ne part qu'une fois (gemeinsam.js). */
 export const VORRAT = { an: () => false, dieser: null }
-let unterwegs = null
+let unterwegs = null, holen = (...x) => globalThis.fetch(...x)
+/** Le magasin de ce Worker : un seul, que vorab.js le prépare avant l'app ou que l'app le crée. */
+export function vorratBereit() {
+  if (VORRAT.dieser) return VORRAT.dieser; unterwegs = gemeinsam((...x) => holen(...x))
+  return (VORRAT.dieser = vorratNeu({ hole: unterwegs, an: () => VORRAT.an(), geraet: geraetTeile(() => { const s = sitzungJetzt(); return (s && s.user && s.user.id) || null }) }))
+}
 /** Une sonnette : ce qui est encore en route est parti avant le changement et ne sert plus à qui demande maintenant. */
 export const unterwegsVergessen = () => { if (unterwegs) unterwegs.vergessen() }
 export function createClient(url, key, opts = {}) {
-  const g = opts.global || {}; unterwegs = gemeinsam(g.fetch || ((...x) => globalThis.fetch(...x))); const V = VORRAT.dieser = vorratNeu({ hole: unterwegs, an: () => VORRAT.an(), geraet: geraetTeile(() => { const s = sitzungJetzt(); return (s && s.user && s.user.id) || null }) })
+  const g = opts.global || {}; if (g.fetch) holen = g.fetch; const V = vorratBereit()   // dès ici, chaque demande passe par le fetch de l'app
   const sb = echt(url, key, { ...opts, auth: undefined, accessToken: () => jeton(), global: { ...g, headers: { ...g.headers, 'X-Client-Info': WER_FRAGT }, fetch: nurLesen(V.fetch) } })
   const nein = async () => ({ data: { session: null, user: null }, error: new Error('Der Zwilling-Worker meldet niemanden an oder ab.') })
   const auth = {

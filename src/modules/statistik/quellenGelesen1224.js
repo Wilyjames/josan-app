@@ -46,6 +46,12 @@ export function schaetzungFehlt(fuelwk, { rollen = akteurRollen(verlaufAkteur())
   return rollen.length > 0 && serverSagtNein(FUELWK_RECHTE, rollen);
 }
 
+/** N6 24.12 : fehlt der Kraftstoff nur, weil dieses Profil ihn nicht sehen darf ? */
+export const kraftstoffOhneRecht = ({ rollen = akteurRollen(verlaufAkteur()), fehlerFuer = leseFehlerFuer } = {}) => { const f = fehlerFuer(FUELWK_KEY); return (!f || f.abgelehnt === true || f.status === 403) && rollen.length > 0 && serverSagtNein(FUELWK_RECHTE, rollen); };
+export const NICHT_DEIN_BEREICH = "nicht dein Bereich";
+/** Warum die Quelle fehlt, als Halbsatz : verweigert oder gefallen. */
+export const fehltWeil = (x) => (x && x.ohne && x.ohne.length === 1 && x.ohne[0] === "kraftstoff" && kraftstoffOhneRecht() ? "diese Kosten sieht dein Profil nicht, sie sind nicht 0 €; die Zahl kennt Kraftstoff oder die Geschäftsführung" : "diese Quelle ist nicht gelesen, sie ist nicht 0 €");
+
 /**
  * Trägt in jede Zeile und in die Summe ein, was ihr fehlt : `ohne: ["kraftstoff"]`. Alles gelesen : `res` unverändert.
  * Die Schätzung fehlt nur einer Baustelle, die gefahren ist und für diesen Monat keine echten Tankkosten hat (`kraftstoffOffen`, logic.js).

@@ -78,12 +78,12 @@ function e5() {
   const flach = wochenPaare(reihe([5, 5, 5, 5, 5, 5]), reihe([1, 2, 3, 4, 5, 6]));
   const a = [{ montag: "2025-12-15", wert: 1 }, { montag: "2026-12-14", wert: 0 }, { montag: "2026-12-07", wert: 5 }, { montag: "2026-11-30", wert: 7 }];
   const b = [{ montag: "2026-12-14", wert: 3 }, { montag: "2026-12-07", wert: 2 }, { montag: "2026-11-30", wert: 1 }];
-  const kurz = wochenPaare(a, b);
+  const kurz = wochenPaare(a, b.slice(0, 1));   // 24.12.2026 (ordre du Chef, COORD 17:03) : un lien se dit dès deux semaines ; « zu wenig » = une seule semaine commune
   const ZU = { zu_wenig: "zu wenig Wochen", flach: "Reihe ohne Bewegung", gemessen: "gemessen" };
   return [
     pruefe("R46 · sechs Wochen, je eine fehlt: gemeinsame Wochen / Zusammenhang", "4 / −1", `${zahl(r.n)} / ${zahl(r.r)}`),
     pruefe("R46 · Reihenfolge umgekehrt: Zusammenhang", "−1", zahl(u.r)),
-    pruefe("R47 · drei gemeinsame Wochen: Ergebnis", ZU.zu_wenig, ZU[kurz.zustand] || "nicht gelesen"),
+    pruefe("R47 · eine gemeinsame Woche: Ergebnis", ZU.zu_wenig, ZU[kurz.zustand] || "nicht gelesen"),
     pruefe("R47 · konstante Reihe: Ergebnis", ZU.flach, ZU[flach.zustand] || "nicht gelesen"),
   ];
 }

@@ -149,6 +149,7 @@ export const LOHN = {
   "lohn-f8": {
     titel: "Überstunden im Plan", quelle: "Wochenplan (geplante Stunden ohne Pause)", braucht: ["plan"],
     leser(x) {
+      if (/azk abweichung/i.test(x.f.text)) return { quelle: "Lohn-Monat (Nachweis, Stundenkonto)", ...satz("Das Stundenkonto jeder Person steht im Lohn-Monat, im Nachweis: Vormonat, Aufbau, Abbau, neuer Stand. Einen Abstand von mehr als 20 Stunden prüft die App heute nicht, weil kein erwarteter Stand eingetragen ist.", [], { ziel: MONAT, grenze: "Ich nenne deshalb keine Zahl. Mit dem Register der Abweichungen hat das Stundenkonto nichts zu tun." }) };   // Z0 24.12 : nie eine falsche Null
       if (/minus/i.test(x.f.text)) return satz("Minusstunden stehen auf dem Stundenkonto jeder Person, im Lohn-Monat. Ich rechne sie hier nicht zusammen.", [], { ziel: MONAT });
       const z = zeitraum(x.f, "monat"), grenze = `Gerechnet aus dem Plan: Stunden über ${UEZ_REFERENZ_STANDARD} je Schicht, ohne Pause. Die abgerechneten Überstunden stehen im Lohn-Monat.`;
       if (x.f.person) return satz(`Überstunden und Stundenkonto einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });

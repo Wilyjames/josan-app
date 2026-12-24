@@ -190,7 +190,12 @@ export async function empfaengerLesen(befehl, opt = {}) {
 async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = null, jetzt = new Date(), lesen = unbestaetigtLesen } = {}) {
   const g = befehl && befehl.gruppe;
   if (!g) return befehl;
-  if (g.art === GRUPPE.TAUSCH) return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
+  if (g.art === GRUPPE.TAUSCH) {
+    // Un profil qui n'écrit pas dans le plan l'apprend avant le « Ja » (avant : le « Ja » s'offrait, puis « Der Server hat nicht geantwortet »).
+    const darfPlan = !(kontext && kontext.drole) || (() => { try { return darfSchreiben("plan", kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } })();
+    if (!darfPlan) return { ...befehl, blockiert: true, entwurf: befehl.entwurf, pruefungen: [{ art: "tausch", stand: "verweigert", text: "Das gehört nicht zu deinem Bereich: dein Profil schreibt nicht in den Plan." }] };
+    return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
+  }
   const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
   const halt = (text, zeilen = []) => ({ ...befehl, blockiert: true, entwurf: { art: "nachfassen", zeilen: [...zeilen, ...(g.text ? [["Text", g.text]] : [])] }, pruefungen: [...autonomie, nein(text)] });
   const menue = (() => { try { return ansichtenVon(kontext && kontext.drole) || []; } catch { return []; } })();

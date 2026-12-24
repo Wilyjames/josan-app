@@ -69,10 +69,10 @@ describe("chaque écran de la même source se tait et dit pourquoi", () => {
   const GESPERRT = { stand: "nicht_gemessen", grund: "gesperrt", wochen: [] };
   it("Vorausblick, bande, carte du Wochenplan ; rien n'entre dans la photographie du jour", () => {
     const v = html(h(VorausblickPremium, { d: { abdeckung: GESPERRT, ablauf: { stand: "gemessen", treffer: [] } } }));
-    expect(v).toContain("Nicht lesbar für dein Profil"); expect(v).not.toMatch(/−\d|Wochenplan ist nicht geladen/);
-    expect(bandPrognose("unterkunft", { r: { abdeckung: GESPERRT }, am: 1 })).toEqual({ art: "abdeckung", ton: "offen", text: "Prognose nicht lesbar für dein Profil" });
+    expect(v).toContain("Nur für Einsatzleitung und Verwaltung"); expect(v).not.toMatch(/−\d|Wochenplan ist nicht geladen/);
+    expect(bandPrognose("unterkunft", { r: { abdeckung: GESPERRT }, am: 1 })).toEqual({ art: "abdeckung", ton: "offen", text: "Prognose nur für Einsatzleitung und Verwaltung" });
     expect(bandPrognose("unterkunft", { r: { abdeckung: { ...GESPERRT, grund: "laedt" } }, am: 1 }).text).toBe("Prognose wird geladen …");
-    expect(abdeckungBefund({ abdeckung: GESPERRT })).toMatchObject({ titel: "Abdeckung der nächsten Wochen: nicht lesbar für dein Profil", zahlen: [], zeilen: [] });
+    expect(abdeckungBefund({ abdeckung: GESPERRT })).toMatchObject({ titel: "Abdeckung der nächsten Wochen: nur für Einsatzleitung und Verwaltung", zahlen: [], zeilen: [] });
     expect(schnappschuss({ abdeckung: GESPERRT, heute: "2026-12-23" }).abdeckung).toEqual([]);
   });
   it("la Machbarkeit de la Lage juge les mêmes Nachweise : elle se tait aussi", async () => {

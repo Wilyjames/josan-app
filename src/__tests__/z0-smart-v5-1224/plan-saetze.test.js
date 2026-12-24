@@ -19,7 +19,7 @@ const SAETZE = [
   ["Vergleiche die Variante günstig mit wenigste Änderungen", ART.VERGLEICH], ["Speichere die Variante", ART.MERKEN], ["Was fehlt, damit die Woche optimierbar ist?", ART.BEWERTBAR],
 ];
 
-describe("Wily gibt dem Planungsassistenten, was der lesen kann", () => {
+describe("Josan gibt dem Planungsassistenten, was der lesen kann", () => {
   it.each(SAETZE)("%s", (satz, art) => {
     expect(satzLesen(satz, { week, stammdaten: WELT.data.stammdaten }).art, "der Planungsassistent liest ihn").toBe(art);
     const b = karte(satz); expect(b && b.entwurf.art).toBe("plan-satz"); expect(b.auftrag.schritte[0].args.satz).toBe(satz); expect(b.wartetAufJa).toBe(true);
@@ -29,7 +29,7 @@ describe("Wily gibt dem Planungsassistenten, was der lesen kann", () => {
     expect(planFrage("Wer arbeitet heute?", { drole: "einsatzleiter" })).toBe(false); expect(planFrage("Wer wohnt in Musterstadt?", { drole: "einsatzleiter" })).toBe(false);
   });
   it("wer den Plan nicht schreiben darf, bekommt die Karte nicht", () => { for (const [satz] of SAETZE) expect(karte(satz, "lohn"), satz).toBe(null); });
-  it("andere Fragen bleiben bei Wily", () => {
+  it("andere Fragen bleiben bei Josan", () => {
     for (const satz of ["Wie weit ist es von der Unterkunft bis zur Baustelle?", "Welche Strecken fahren wir morgen?", "Vergleiche November mit Oktober beim Kraftstoff.", "Warum ist die Marge so schlecht?", "Was fehlt Enno Sandmark, um planbar zu sein?", "Wer wohnt in Musterstadt?"]) expect(karte(satz), satz).toBe(null);
   });
 });

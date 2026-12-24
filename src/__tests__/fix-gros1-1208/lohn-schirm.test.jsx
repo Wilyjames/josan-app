@@ -7,6 +7,7 @@
 //  · AUS  : empreinte md5 des rendus = celle de la base b27562e58a (ECRAN_MD5_AUS).
 //  Plus des formes de source pour les gestes non rendables sans DOM (n°3, 5, 6, 7, 15, 16, 17, 18).
 // ============================================================
+import { nameVorher } from "../wily-1224/_nameVorher.js";   // WILY-1224 : l'empreinte d'avant se prend avec l'ancien nom
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -69,7 +70,7 @@ const ECRAN_MD5_AUS = "06858cadfae5dced7a56bfa89e33a6ab";
 describe("AUS · l'écran rendu est celui d'avant, octet pour octet", () => {
   it("md5 des six rendus = la base", () => {
     const h = createHash("md5");
-    for (const [n, p] of FAELLE) { queryClient.clear(); h.update(n + "\n" + rendre(p) + "\n"); }
+    for (const [n, p] of FAELLE) { queryClient.clear(); h.update(n + "\n" + nameVorher(rendre(p)) + "\n"); }
     const md5 = h.digest("hex");
     console.log("[gros-1] ECRAN_MD5_AUS =", md5);
     if (ECRAN_MD5_AUS !== "__BASE_MD5__") expect(md5).toBe(ECRAN_MD5_AUS);

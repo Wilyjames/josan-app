@@ -352,6 +352,6 @@ export function nurGeurteilt(liste) {
     const alle = g.some((y) => !(y.funktionen || []).length); return { ...x, gruende: g, alleFunktionen: alle, gesperrteFunktionen: alle ? [] : [...new Set(g.flatMap((y) => y.funktionen || []))] };
   }).filter(Boolean) };
 }
-export const nachweiseOffenText = (lage = medizinLage()) => (lage === "gesperrt" ? "Pflichtnachweise: für dein Profil nicht lesbar" : lage === "laedt" ? "Pflichtnachweise: werden geprüft" : "Pflichtnachweise: nicht gelesen");
+export const nachweiseOffenText = (lage = medizinLage()) => (lage === "gesperrt" ? "Pflichtnachweise: nur für Einsatzleitung und Verwaltung" : lage === "laedt" ? "Pflichtnachweise: werden geprüft" : "Pflichtnachweise: nicht gelesen");
 /** `liste` : ce que rend `nichtPlanbar`. Une seule personne sans réponse (en route, refusée, tombée) : le nombre n'est pas mesuré → `undefined`, jamais « alle ». */
 export const nurBeantwortet = (liste) => (Array.isArray(liste) && liste.some((x) => x && (x.gruende || []).some((g) => g && g.nichtMoeglich)) ? undefined : liste);

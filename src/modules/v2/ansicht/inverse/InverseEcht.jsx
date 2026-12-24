@@ -9,7 +9,7 @@
 //  Aucune liste déroulante, aucun nom, aucune ville, aucun montant de paie.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js"; import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx";
+import { tt } from "../../../../i18n.js"; import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx"; import { ZielPlanHost } from "../../../zielPlan1224/ZielPlanHost.jsx";
 import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → l'Übung GF devient « nicht gelesen » ; AUS : à l'octet */
 import { useAppStand } from "../../anschluss/QuellenBand.jsx"; import { echtOptionen } from "./reelWelt.js";
 import { v2InverseReelAn, betragRolle, v2InverseSichtAn } from "./reelSchalter.js"; import { aktuellerLeser } from "../../anschluss/sicht.js";   /* I150k : fix:v2_inverse_sicht_1219 (AUS : à l'octet) */
@@ -127,5 +127,5 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
  */
 export function mitInverseEcht(element, { uebung: u = null } = {}) { const uebung = u && ohneKopieAn() ? <NichtGelesen titel="Strategie · 30 und 90 Tage" anker="v2.strategie" /> : u;
   if (!v2InverseReelAn() || (v2InverseSichtAn() && !aktuellerLeser().darf.plan)) return uebung ? <>{element}{uebung}</> : element;   // I150k : sans droit plan, pas de simulation
-  return <>{element}<InverseEcht gf={!!uebung} uebung={uebung} /></>;
+  return <>{element}<InverseEcht gf={!!uebung} uebung={uebung} /><ZielPlanHost /></>;
 }

@@ -26,6 +26,7 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 let STAND = Object.freeze({});
 let TOR = null;
 const HOERER = new Set();
+const LAGE = new Map();   // JUMEAU-2 24.12 : profil → "gelesen" | "fehler"
 const melden = () => HOERER.forEach((f) => { try { f(); } catch { /* un abonné ne casse pas les autres */ } });
 
 /** Les lignes de la table → la forme du moteur. Une ligne sans dossier ou sans profil est ignorée. */
@@ -49,15 +50,23 @@ export const markenTorDa = () => !!TOR;
 export async function markenLaden(profil, { an = v2SignalZustaendeAn } = {}) {
   const p = txt(profil);
   if (!an() || !TOR || !p) return false;
-  try {
-    const zeilen = await TOR.lesen(p);
-    if (!Array.isArray(zeilen)) return false;
-    const neu = { ...Object.fromEntries(Object.entries(STAND).filter(([k]) => !k.endsWith(`|${p}`))), ...markenAusZeilen(zeilen) };
-    STAND = Object.freeze(neu);
-    melden();
-    return true;
-  } catch { return false; }
+  // JUMEAU-2 24.12 : une lecture tombée est refaite une fois toute seule ; l'état de la lecture est gardé par profil (markenLage)
+  for (const versuch of [1, 2]) {
+    try {
+      const zeilen = await TOR.lesen(p);
+      if (Array.isArray(zeilen)) {
+        const neu = { ...Object.fromEntries(Object.entries(STAND).filter(([k]) => !k.endsWith(`|${p}`))), ...markenAusZeilen(zeilen) };
+        STAND = Object.freeze(neu); LAGE.set(p, "gelesen");
+        melden();
+        return true;
+      }
+    } catch { /* deuxième essai */ }
+    if (versuch === 2) { LAGE.set(p, "fehler"); melden(); }
+  }
+  return false;
 }
+/** JUMEAU-2 24.12 — où en est la lecture des marques d'un profil : « gelesen » (lu, même vide), « fehler » (deux essais tombés), « laedt » (pas encore lu). */
+export const markenLage = (profil) => LAGE.get(txt(profil)) || "laedt";
 
 /**
  * Pose UNE marque (« vers l'avant » : une marque posée ne se retire pas ; la base le garantit aussi).
@@ -83,4 +92,4 @@ export async function markeSetzen(dossierId, profil, art, { an = v2SignalZustaen
 }
 
 /** Bancs seulement. */
-export function _markenLeeren() { STAND = Object.freeze({}); TOR = null; melden(); }
+export function _markenLeeren() { STAND = Object.freeze({}); TOR = null; LAGE.clear(); melden(); }
