@@ -1,6 +1,6 @@
 # =============================================================================
 # SRV2-SCHNELL (24.12.2026) · Worker « josan-dateien-kopie » : chaque nuit, les fichiers neufs du casier kv-dateien vers R2.
-# SÉPARÉ de l'app et de « josan-sicherung » : lui seul détient la clé du projet. AUCUN SECRET ICI. Réglage : docs/sicherung/DATEIEN-KOPIE.md.
+# SÉPARÉ de l'app et de « josan-sicherung » : il se connecte avec un compte qui ne sait que lire les fichiers. AUCUN SECRET ICI. Réglage : docs/sicherung/DATEIEN-KOPIE.md.
 # Rien n'est déployé par ce fichier : le déploiement est un geste à part, après le oui du propriétaire.
 # =============================================================================
 name = "josan-dateien-kopie"
@@ -21,6 +21,10 @@ jurisdiction = "eu"
 [vars]
 # Le projet dont les fichiers sont copiés. Tant que la valeur n'est pas remplacée, le Worker s'arrête sans rien lire (voulu).
 SUPABASE_REF = "REF_A_REMPLACER"
+SUPABASE_PUBLISHABLE_KEY = ""  # la clé publique de l'app (celle que tout navigateur reçoit)
+DATEIEN_KOPIE_EMAIL = ""
+# Combien de jours garder la copie d'un fichier supprimé dans l'app. "0" = toujours (la date de suppression est notée quand même). Préparé : "183" (6 mois), après le oui du Chef.
+AUFBEWAHREN_TAGE = "0"
 
 [observability]
 enabled = true

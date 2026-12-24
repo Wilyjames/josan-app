@@ -118,12 +118,47 @@ export async function zurueckgeben({ quelle, ziel, privat, schreiben, ja = false
   return b;
 }
 
-/** Supabase, lecture seule : GET, et la liste du stockage (un POST qui ne fait que lire). */
-export function supabaseQuelle(ref, schluessel, holen = globalThis.fetch) {
-  const basis = `https://${ref}.supabase.co`, kopf = { Authorization: `Bearer ${schluessel}`, apikey: schluessel }, zeit = () => AbortSignal.timeout(300_000);
+const TAG = 86_400_000, WEG = "dateien-weg/";
+/** Conservation. Une copie que ni la base ni le stockage ne demandent plus (fichier supprimé, version remplacée) reçoit une marque datée ; après `tage` jours
+ *  elle part, avec sa marque, et les Verzeichnisse aussi vieux. Redevenue utile avant : la marque part, la copie reste. tage = 0 : on marque, rien ne part.
+ *  Freins : au plus `hoechstens` copies par passage ; si plus du dixième des copies devient inutile d'un coup (base ou stockage perdu ?), rien n'est marqué ni effacé,
+ *  sauf si `erwartet` annonce exactement ce nombre (à la main, après avoir regardé). */
+export async function aufraeumen({ quelle, ziel, tage = 0, jetzt = new Date(), hoechstens = 100, erwartet = null, ja = false }) {
+  const { stand, objekte } = await bestand(quelle), noetig = new Set(), offen = new Set(), heute = jetzt.toISOString().slice(0, 10);
+  for (const [name, soll] of stand) noetig.add(kopieName(name, soll));
+  for (const o of objekte) { const f = fassung(o, stand.get(o.name)); if (f) noetig.add(kopieName(o.name, f)); if (!stand.has(o.name) && !o.etag) offen.add(sha(o.name)); }   // version inconnue : toutes ses copies restent
+  const kopien = await ziel.liste(DATEIEN), da = new Set(kopien), marken = new Map();
+  for (const m of await ziel.liste(WEG)) { const t = m.slice(WEG.length, -4).split("/"); marken.set(`${DATEIEN}${t[0]}/${t[1]}.jsc`, { m, seit: t[2] }); }
+  const weg = kopien.filter((k) => !noetig.has(k) && !offen.has(k.split("/")[1])), neu = weg.filter((k) => !marken.has(k)), alt = (d) => tage > 0 && Date.parse(heute) - Date.parse(d) >= tage * TAG;
+  const reif = weg.filter((k) => marken.has(k) && alt(marken.get(k).seit)), wieder = [...marken].filter(([k]) => !da.has(k) || !weg.includes(k));
+  const b = { kopien: kopien.length, nicht_mehr_gebraucht: weg.length, neu_markiert: 0, wieder_gebraucht: wieder.length, reif: reif.length, entfernt: 0, verzeichnisse_entfernt: 0 };
+  if (!stand.size || !objekte.length || (neu.length > Math.max(20, kopien.length / 10) && !(erwartet != null && Number(erwartet) === neu.length))) return { ...b, bremse: `${neu.length} Kopien auf einmal nicht mehr gebraucht : nichts geändert` };
+  if (!ja) return b;
+  for (const [, { m }] of wieder) await ziel.entfernen(m);
+  for (const k of neu) { const t = k.slice(DATEIEN.length, -4); await ziel.legen(`${WEG}${t}/${heute}.jsc`, Buffer.from(heute)); b.neu_markiert += 1; }
+  for (const k of reif.slice(0, hoechstens)) { await ziel.entfernen(k); await ziel.entfernen(marken.get(k).m); b.entfernt += 1; }
+  const vz = (await ziel.liste(VERZEICHNIS)).sort();
+  for (const v of vz.slice(0, -1).filter((v) => alt(v.slice(VERZEICHNIS.length, VERZEICHNIS.length + 10))).slice(0, hoechstens)) { await ziel.entfernen(v); b.verzeichnisse_entfernt += 1; }
+  return b;
+}
+
+/** Supabase, lecture seule : GET, et la liste du stockage (un POST qui ne fait que lire). `zugang` : la clé du projet (texte), ou le compte de copie
+ *  { oeffentlich, email, passwort } (migration 20261223664000), qui ne lit que ce casier. */
+export function supabaseQuelle(ref, zugang, holen = globalThis.fetch) {
+  const basis = `https://${ref}.supabase.co`, zeit = () => AbortSignal.timeout(300_000), konto = typeof zugang === "object";
+  let marke = null, bis = 0;
+  async function kopfHolen() {
+    if (!konto) return { Authorization: `Bearer ${zugang}`, apikey: zugang };
+    if (Date.now() >= bis) {   // la session dure une heure ; une longue copie en ouvre une autre
+      const r = await holen(`${basis}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: zugang.oeffentlich, "Content-Type": "application/json" }, body: JSON.stringify({ email: zugang.email, password: zugang.passwort }), signal: zeit() });
+      if (!r.ok) throw new Error(`Anmeldung des Kopie-Kontos ${r.status}`);
+      const j = await r.json(); marke = j.access_token; bis = Date.now() + (Math.max(Number(j.expires_in) || 3600, 120) - 60) * 1000 / 2;
+    }
+    return { Authorization: `Bearer ${marke}`, apikey: zugang.oeffentlich };
+  }
   async function* ordner(prefix) {
     for (let offset = 0; ; offset += SEITE) {
-      const r = await holen(`${basis}/storage/v1/object/list/${BUCKET}`, { method: "POST", headers: { ...kopf, "Content-Type": "application/json" }, signal: zeit(),
+      const r = await holen(`${basis}/storage/v1/object/list/${BUCKET}`, { method: "POST", headers: { ...(await kopfHolen()), "Content-Type": "application/json" }, signal: zeit(),
         body: JSON.stringify({ prefix, limit: SEITE, offset, sortBy: { column: "name", order: "asc" } }) });
       if (!r.ok) throw new Error(`Storage liste ${r.status}`);
       const seite = await r.json();
@@ -134,14 +169,19 @@ export function supabaseQuelle(ref, schluessel, holen = globalThis.fetch) {
   return {
     liste: () => ordner(""),
     async lesen(name, soll) {
-      const r = await holen(`${basis}/storage/v1/object/${BUCKET}/${name.split("/").map(encodeURIComponent).join("/")}${soll ? `?cacheNonce=${soll.slice(0, 16)}` : ""}`, { headers: kopf, signal: zeit() });
+      const r = await holen(`${basis}/storage/v1/object/${BUCKET}/${name.split("/").map(encodeURIComponent).join("/")}${soll ? `?cacheNonce=${soll.slice(0, 16)}` : ""}`, { headers: await kopfHolen(), signal: zeit() });
       if (r.status === 404 || r.status === 400) return null; if (!r.ok) throw new Error(`Storage lesen ${r.status}`);
       return Buffer.from(await r.arrayBuffer());
     },
     async *stand() {
       for (let nach = null; ;) {
-        const u = new URL(`${basis}/rest/v1/kv_dateien_stand`); u.searchParams.set("select", "key,sha256"); if (nach != null) u.searchParams.set("key", `gt.${nach}`); u.searchParams.set("order", "key.asc"); u.searchParams.set("limit", String(SEITE));
-        const r = await holen(u, { headers: kopf, signal: zeit() }); if (!r.ok) throw new Error(`kv_dateien_stand ${r.status}`);
+        let r;
+        if (konto) r = await holen(`${basis}/rest/v1/rpc/dateien_kopie_stand`, { method: "POST", headers: { ...(await kopfHolen()), "Content-Type": "application/json" }, body: JSON.stringify({ p_nach: nach, p_zahl: SEITE }), signal: zeit() });
+        else {
+          const u = new URL(`${basis}/rest/v1/kv_dateien_stand`); u.searchParams.set("select", "key,sha256"); if (nach != null) u.searchParams.set("key", `gt.${nach}`); u.searchParams.set("order", "key.asc"); u.searchParams.set("limit", String(SEITE));
+          r = await holen(u, { headers: await kopfHolen(), signal: zeit() });
+        }
+        if (!r.ok) throw new Error(`kv_dateien_stand ${r.status}`);
         const seite = await r.json(); yield* seite; if (seite.length < SEITE) return; nach = seite.at(-1).key;
       }
     },

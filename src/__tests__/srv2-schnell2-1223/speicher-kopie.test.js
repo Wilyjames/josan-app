@@ -12,7 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import { schluesselpaarErzeugen } from "../../../scripts/sicherung/hybrid.mjs";
 import { ordnerZiel, r2Ziel } from "../../../scripts/sicherung/speicher-kopie.mjs";
-import { BUCKET, kopieren, pruefen, sha, supabaseQuelle, supabaseSchreiben, zurueckgeben } from "../../../scripts/sicherung/speicher-kern.mjs";
+import { aufraeumen, BUCKET, kopieren, pruefen, sha, supabaseQuelle, supabaseSchreiben, zurueckgeben } from "../../../scripts/sicherung/speicher-kern.mjs";
 import { nachtDateien } from "../../../workers/dateien-kopie/src/nacht.js";
 import nachtWorker from "../../../workers/dateien-kopie/src/index.js";
 import { DATEIEN_BUCKET } from "../../lib/dateienSpeicher.js";
@@ -22,6 +22,8 @@ const setzen = (k, b, mitStand = true) => { speicher.set(k, Buffer.from(b)); if 
 const antwort = (status, body) => ({ status, ok: status < 300, json: async () => JSON.parse(body), text: async () => String(body), arrayBuffer: async () => { const b = Buffer.from(body ?? ""); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); } });
 async function supabase(u, o = {}) {
   const url = new URL(u); rufe.push(`${o.method || "GET"} ${url.pathname.split("/").slice(1, 5).join("/")}`);
+  if (url.pathname === "/auth/v1/token") return JSON.parse(o.body).password === "geheim" ? antwort(200, JSON.stringify({ access_token: "sitzung", expires_in: 3600 })) : antwort(400, "{}");
+  if (url.pathname === "/rest/v1/rpc/dateien_kopie_stand") { const { p_nach, p_zahl } = JSON.parse(o.body); return antwort(200, JSON.stringify([...stand].filter(([k]) => p_nach == null || k > p_nach).sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(0, p_zahl).map(([key, sha256]) => ({ key, sha256 })))); }
   if (url.pathname.startsWith("/storage/v1/object/list/")) {
     const { prefix, limit, offset } = JSON.parse(o.body), pre = prefix ? prefix + "/" : "", m = new Map();
     for (const [k, b] of speicher) if (k.startsWith(pre)) { const rest = k.slice(pre.length), i = rest.indexOf("/"); if (i < 0) m.set(rest, { name: rest, id: "i", metadata: { size: b.length, eTag: sha(b).slice(0, 32) } }); else m.set(rest.slice(0, i), { name: rest.slice(0, i), id: null }); }
@@ -85,15 +87,16 @@ describe("copie du casier kv-dateien", () => {
   }, 60000);
   it("⑦ la nuit : 250 au plus, le reste ensuite ; un trou ou un trop gros fichier lève l'alarme ; une seule heure", async () => {
     expect(BUCKET).toBe(DATEIEN_BUCKET); stand.set("file:erfunden-0002", sha(speicher.get("file:erfunden-0002"))); stand.delete("file:weg");
-    const o = new Map(), fach = { get: async (n) => (o.has(n) ? { arrayBuffer: async () => o.get(n) } : null), put: async (n, b, opt) => { expect(opt.onlyIf.get("If-None-Match")).toBe("*"); if (o.has(n)) return null; o.set(n, new Uint8Array(b)); return {}; },
+    const ZUGANG = { oeffentlich: "oeffentlich", email: "kopie@erfunden.test", passwort: "geheim" }; await expect(kopieren({ quelle: supabaseQuelle("erfunden", { ...ZUGANG, passwort: "falsch" }, supabase), ziel: ordnerZiel(path.join(wurzel, "k")) })).rejects.toThrow(/Anmeldung/);
+    const o = new Map(), fach = { delete: async (n) => { o.delete(n); }, get: async (n) => (o.has(n) ? { arrayBuffer: async () => o.get(n) } : null), put: async (n, b, opt) => { expect(opt.onlyIf.get("If-None-Match")).toBe("*"); if (o.has(n)) return null; o.set(n, new Uint8Array(b)); return {}; },
       list: async ({ prefix, cursor }) => { const k = [...o.keys()].filter((x) => x.startsWith(prefix)).sort(), i = Number(cursor || 0); return { objects: k.slice(i, i + 100).map((key) => ({ key })), truncated: i + 100 < k.length, cursor: String(i + 100) }; } };
-    const nacht = (tag, x = {}) => nachtDateien({ ref: "a".repeat(20), schluessel: "x", fach, oeffentlich: paar.oeffentlich, jetzt: new Date(`2026-12-${tag}T01:47:00Z`), holen: supabase, ...x });
+    const nacht = (tag, x = {}) => nachtDateien({ ref: "a".repeat(20), konto: ZUGANG, fach, oeffentlich: paar.oeffentlich, jetzt: new Date(`2026-12-${tag}T01:47:00Z`), holen: async (u, o) => { if (!String(u).includes("/auth/")) expect(o.headers).toMatchObject({ Authorization: "Bearer sitzung", apikey: "oeffentlich" }); return supabase(u, o); }, ...x });
     expect(await nacht(10)).toMatchObject({ objekte: 625, kopiert: 250, fehlt_in_der_kopie: 375, verzeichnis: false, alarm: [] });
     expect(await nacht(11)).toMatchObject({ kopiert: 250, schon_da: 250, verzeichnis: false }); rufe = [];
     expect(await nacht(12)).toMatchObject({ kopiert: 125, schon_da: 500, verzeichnis: true, alarm: [] }); rufe = [];
     expect(await nacht(13)).toMatchObject({ kopiert: 0, schon_da: 625, verzeichnis: true }); expect(rufe).not.toContain("GET storage/v1/object/kv-dateien");   // rien de neuf : aucun contenu relu, sans empreinte non plus
     const ziel = { lesen: async (n) => o.get(n) || null, liste: async (p) => [...o.keys()].filter((k) => k.startsWith(p)) }; expect(await pruefen({ quelle: quelle(), ziel, privat: paar.privat, stichprobe: 20 })).toMatchObject({ ok: true });
-    setzen("file:gross", "x".repeat(5000)); expect((await nacht(14, { grenze: 4000 }))).toMatchObject({ zu_gross: 1, verzeichnis: false, alarm: [expect.stringMatching(/zu groß/)] }); stand.set("file:weg", sha("weg")); expect((await nacht(15)).alarm).toEqual(["1 fehlen im Dateispeicher"]); stand.delete("file:weg");
+    setzen("file:gross", "x".repeat(5000)); expect((await nacht(14, { grenze: 4000 }))).toMatchObject({ zu_gross: 1, verzeichnis: false, alarm: [expect.stringMatching(/zu groß/)], ordnung: null }); stand.set("file:weg", sha("weg")); expect((await nacht(15)).alarm).toEqual(["1 fehlen im Dateispeicher"]); stand.delete("file:weg");
     await expect(nacht(16, { ref: "REF_A_REMPLACER" })).rejects.toThrow(/SUPABASE_REF/); await expect(nacht(16, { oeffentlich: paar.privat })).rejects.toThrow(/PRIVATEN/);
     const n = o.size; await nachtWorker.scheduled({ scheduledTime: Date.parse("2026-12-20T00:47:00Z") }, {}); await expect(nachtWorker.scheduled({ scheduledTime: Date.parse("2026-12-20T01:47:00Z") }, { SUPABASE_REF: "REF_A_REMPLACER", SICHERUNG_OEFFENTLICH: "{}" })).rejects.toThrow(/SUPABASE_REF/); expect(o.size).toBe(n);
   }, 240000);
@@ -107,5 +110,18 @@ describe("copie du casier kv-dateien", () => {
     expect(speicher.get("file:erfunden-0010")).toEqual(gut.get("file:erfunden-0010")); expect(speicher.get("foto:bom")).toEqual(gut.get("foto:bom")); expect(speicher.has("file:erfunden-0011")).toBe(false); expect(String(speicher.get("file:erfunden-0012"))).toBe("kaputt");
     expect(await Z({ ja: true, erwartet: 1, beschaedigte: true })).toMatchObject({ zurueck: 1, fehler: 0 }); expect(speicher.get("file:erfunden-0012")).toEqual(gut.get("file:erfunden-0012"));
     await expect(schreiben("file:erfunden-0010", Buffer.from("x"), false)).rejects.toThrow(/409/); await expect(Z({ privat: paar.oeffentlich })).rejects.toThrow();
+  }, 240000);
+  it("⑨ conservation : marqué, gardé 183 jours, effacé ; revenu : gardé ; perte massive : frein ; 0 jour : rien ne part", async () => {
+    const ziel = ordnerZiel(path.join(wurzel, "c")), A = (jetzt, o = {}) => aufraeumen({ quelle: quelle(), ziel, tage: 183, jetzt: new Date(jetzt), ja: true, ...o }), K = (lauf) => kopieren({ quelle: quelle(), ziel, oeffentlich: paar.oeffentlich, ja: true, lauf });
+    for (const k of [...stand.keys()]) if (!speicher.has(k)) stand.delete(k); await K("2026-01-01T00-00-00-000Z");
+    expect(await A("2026-01-01T02:00:00Z")).toMatchObject({ nicht_mehr_gebraucht: 0, neu_markiert: 0, entfernt: 0 }); const voll = (await ziel.liste("dateien/")).length;
+    for (const k of ["file:erfunden-0020", "file:erfunden-0021"]) { speicher.delete(k); stand.delete(k); } setzen("file:erfunden-0022", "neue Fassung"); const alt21 = JSON.stringify({ n: "ä„21", d: "x".repeat(21) });
+    await K("2026-01-02T00-00-00-000Z"); expect(await A("2026-01-02T02:00:00Z", { ja: false })).toMatchObject({ nicht_mehr_gebraucht: 3, neu_markiert: 0 }); expect(await ziel.liste("dateien-weg/")).toEqual([]);
+    expect(await A("2026-01-02T02:00:00Z")).toMatchObject({ nicht_mehr_gebraucht: 3, neu_markiert: 3, entfernt: 0 }); expect(await A("2026-07-03T02:00:00Z")).toMatchObject({ reif: 0, entfernt: 0, neu_markiert: 0, verzeichnisse_entfernt: 1 /* 183 jours */ });
+    setzen("file:erfunden-0021", alt21); await K("2026-07-04T00-00-00-000Z"); expect(await A("2026-07-04T02:00:00Z", { tage: 0 })).toMatchObject({ wieder_gebraucht: 1, nicht_mehr_gebraucht: 2, reif: 0, entfernt: 0, verzeichnisse_entfernt: 0 });
+    expect(await A("2026-07-04T02:00:00Z")).toMatchObject({ reif: 2, entfernt: 2, verzeichnisse_entfernt: 1 }); expect((await ziel.liste("dateien/")).length).toBe(voll - 1); expect(await ziel.liste("dateien-weg/")).toEqual([]);
+    expect((await pruefen({ quelle: quelle(), ziel, privat: paar.privat })).ok).toBe(true);   // ce qui sert encore est entier
+    const s = new Map(speicher), t = new Map(stand); for (const k of [...speicher.keys()].slice(0, 200)) { speicher.delete(k); stand.delete(k); } expect(await A("2026-08-01T02:00:00Z")).toMatchObject({ neu_markiert: 0, entfernt: 0, bremse: expect.stringMatching(/200/) }); expect((await A("2026-08-01T02:00:00Z", { ja: false, erwartet: 200 })).bremse).toBeUndefined(); expect((await A("2026-08-01T02:00:00Z", { ja: false, erwartet: 199 })).bremse).toBeTruthy();
+    for (const k of s.keys()) speicher.delete(k); stand.clear(); expect((await A("2027-08-01T02:00:00Z")).bremse).toBeTruthy(); for (const [k, v] of s) speicher.set(k, v); for (const [k, v] of t) stand.set(k, v); expect((await ziel.liste("dateien/")).length).toBe(voll - 1);
   }, 240000);
 });
