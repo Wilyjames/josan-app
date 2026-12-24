@@ -23,7 +23,8 @@ const ohnePunkt = (t) => txt(t).replace(/[.\s]+$/, "");
 export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o) => o.titel } = {}) {
   if (!r || r.gelesen !== true || !r.lage || !r.summe) return null;
   if (!L(r.ereignisse).length) return null;
-  const minuten = r.summe.minuten, S = L(r.schichten);
+  // le moteur nomme toute Schicht qui CHANGE, même quand seule son heure bouge : une suite, c'est une heure ouverte, une personne perdue ou un état qui bascule
+  const minuten = r.summe.minuten, S = L(r.schichten).filter((x) => x && (x.minutenOffen > 0 || L(x.verloren).length > 0 || x.vorher !== x.danach));
   if (!(minuten > 0) && !S.length) return { art: "ruhig", satz: "Keine geplante Schicht betroffen. Der Plan bleibt, wie er ist." };
   // une Schicht annulée n'est pas « offen » : ses heures sortent de l'Auftrag et son équipe est libre. Qui doit le savoir vient du moteur (profile).
   if (minuten > 0 && S.length && S.every((s) => s && s.danach === "faellt_weg")) {
