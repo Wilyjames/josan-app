@@ -112,7 +112,8 @@ describe("NETZ · le moteur côté serveur (20261201001000 … 001200)", () => {
     const fns = await q(`select p.oid::regprocedure::text s, p.prosecdef d, p.proconfig c,
         has_function_privilege('anon', p.oid, 'execute') anon, has_function_privilege('authenticated', p.oid, 'execute') auth
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'netz\\_motor\\_%'`);
-    expect(fns.length).toBe(28);
+    expect(fns.length).toBe(29);   // 24.12 (A5) : + netz_motor_empfaenger_basis (20261223141000 : le corps d'hier, renommé, fermé comme les autres)
+    expect(fns.map((f) => f.s)).toContain("netz_motor_empfaenger_basis(integer,text,date)");
     const rpc = ["netz_motor_lesen()", "netz_motor_entscheiden(uuid,text)", "netz_motor_stufe_setzen(text,text,text,integer,text)",
       "netz_motor_einstellungen_setzen(jsonb,text,integer)"];
     for (const f of fns) {

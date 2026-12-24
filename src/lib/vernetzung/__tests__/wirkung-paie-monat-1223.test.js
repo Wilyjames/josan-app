@@ -64,6 +64,10 @@ describe("was die Person im Lohn-Monat sieht", () => {
     const l = [auftrag("kraftstoff"), auftrag("vorschuss"), auftrag("freigabe"), { ...auftrag("kraftstoff"), entwurf: { id: "weg", monat: "2026-11" } }, { ...auftrag("fuhrpark"), entwurf: { id: "f1", monat: "2026-10" } }, { geste: "pl.x", entwurf: {} }];
     const r = await lesen(l); expect(r.map((x) => x.schritt)).toEqual(["abzuege", "vorschuss", "freigabe"]); expect(r[1].worauf).toContain("Cem Probe");
   });
+  it("ein abgelehnter Auftrag bleibt mit dem Grund beim Schritt, solange es ansteht ; der Grund steht nicht im Auftrag", async () => {
+    const a = { ...auftrag("vorschuss"), status: "fehler", ergebnis: { fehler: "ausfuehren" } }, r = await lesen([a]); expect(r).toHaveLength(1); expect(r[0]).toMatchObject({ schritt: "vorschuss", abgelehnt: expect.stringContaining("abgelehnt") });
+    expect((await lesen([{ ...a, ergebnis: { fehler: "unklar" } }]))[0].abgelehnt).toContain("nicht klar"); D = { ...D, vorschuesseOffen: [] }; lohnMonatVergessen(); expect(await lesen([a])).toEqual([]);
+  });
   it("nicht gelesen ist null ; ohne Lohn-Bereich oder ohne Schalter wird nicht gefragt", async () => {
     expect(await lesen(null)).toBe(null); let n = 0; const p = { lesen: async () => { n += 1; return []; } };
     R.ich = { ...LOHN, drole: "qm" }; expect(await lohnAuftraegeLesen("2026-11", p)).toEqual([]); R.ich = LOHN; karte({}); expect(await lohnAuftraegeLesen("2026-11", p)).toEqual([]); expect(n).toBe(0);
