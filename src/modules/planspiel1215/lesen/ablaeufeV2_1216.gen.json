@@ -51922,8 +51922,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:721",
-     "geste": "src/lib/dokument/ablage.js:721",
+     "gesteId": "scan.src/lib/dokument/ablage.js:720",
+     "geste": "src/lib/dokument/ablage.js:720",
      "schirm": "src/legacy/App.jsx:898",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -51951,8 +51951,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:661",
-     "geste": "src/lib/dokument/ablage.js:661",
+     "gesteId": "scan.src/lib/dokument/ablage.js:660",
+     "geste": "src/lib/dokument/ablage.js:660",
      "schirm": "src/modules/ln/components/LnwTab.jsx:337",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -51980,8 +51980,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:793",
-     "geste": "src/lib/dokument/ablage.js:793",
+     "gesteId": "scan.src/lib/dokument/ablage.js:792",
+     "geste": "src/lib/dokument/ablage.js:792",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:708",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52012,8 +52012,8 @@
       }
      ],
      "profil": "mitarbeiter",
-     "gesteId": "scan.src/lib/dokument/ablage.js:1132",
-     "geste": "src/lib/dokument/ablage.js:1132",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1130",
+     "geste": "src/lib/dokument/ablage.js:1130",
      "schirm": "src/components/MaDokument.jsx:257",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52033,8 +52033,8 @@
       }
      ],
      "profil": "mitarbeiter",
-     "gesteId": "scan.src/lib/dokument/ablage.js:1248",
-     "geste": "src/lib/dokument/ablage.js:1248",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1246",
+     "geste": "src/lib/dokument/ablage.js:1246",
      "schirm": "src/components/MaDokument.jsx:175",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52073,8 +52073,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1360",
-     "geste": "src/lib/dokument/ablage.js:1360",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1358",
+     "geste": "src/lib/dokument/ablage.js:1358",
      "schirm": "src/modules/material/components/MaterialVorschlaege.jsx:201",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52108,8 +52108,8 @@
      "auch": [
       "statistiker"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1701",
-     "geste": "src/lib/dokument/ablage.js:1701",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1699",
+     "geste": "src/lib/dokument/ablage.js:1699",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:919",
      "bereich": "projekte",
      "recht": "appelant",
@@ -52148,8 +52148,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1731",
-     "geste": "src/lib/dokument/ablage.js:1731",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1729",
+     "geste": "src/lib/dokument/ablage.js:1729",
      "schirm": "src/modules/ln/components/LnPostfach.jsx:905",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52183,8 +52183,8 @@
      "auch": [
       "statistiker"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1794",
-     "geste": "src/lib/dokument/ablage.js:1794",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1792",
+     "geste": "src/lib/dokument/ablage.js:1792",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:918",
      "bereich": "projekte",
      "recht": "appelant",
@@ -52223,8 +52223,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1844",
-     "geste": "src/lib/dokument/ablage.js:1844",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1842",
+     "geste": "src/lib/dokument/ablage.js:1842",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:756",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52252,8 +52252,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1914",
-     "geste": "src/lib/dokument/ablage.js:1914",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1912",
+     "geste": "src/lib/dokument/ablage.js:1912",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:696",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52281,8 +52281,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:2079",
-     "geste": "src/lib/dokument/ablage.js:2079",
+     "gesteId": "scan.src/lib/dokument/ablage.js:2077",
+     "geste": "src/lib/dokument/ablage.js:2077",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:677",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52310,8 +52310,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1005",
-     "geste": "src/lib/dokument/ablage.js:1005",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1003",
+     "geste": "src/lib/dokument/ablage.js:1003",
      "schirm": "src/modules/ln/components/LnPostfach.jsx:676",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52339,8 +52339,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1627",
-     "geste": "src/lib/dokument/ablage.js:1627",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1625",
+     "geste": "src/lib/dokument/ablage.js:1625",
      "schirm": "src/modules/ln/components/LnPostfach.jsx:689",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52368,8 +52368,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:1769",
-     "geste": "src/lib/dokument/ablage.js:1769",
+     "gesteId": "scan.src/lib/dokument/ablage.js:1767",
+     "geste": "src/lib/dokument/ablage.js:1767",
      "schirm": "src/modules/ln/components/LnPostfach.jsx:501",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -52400,9 +52400,9 @@
      "auch": [
       "teamleiter"
      ],
-     "gesteId": "scan.src/lib/ketten/repository.js:838",
-     "geste": "src/lib/ketten/repository.js:838",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:279",
+     "gesteId": "scan.src/lib/ketten/repository.js:836",
+     "geste": "src/lib/ketten/repository.js:836",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:269",
      "bereich": "kette",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1721",
@@ -52424,9 +52424,9 @@
      "auch": [
       "teamleiter"
      ],
-     "gesteId": "scan.src/lib/ketten/repository.js:971",
-     "geste": "src/lib/ketten/repository.js:971",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+     "gesteId": "scan.src/lib/ketten/repository.js:969",
+     "geste": "src/lib/ketten/repository.js:969",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
      "bereich": "kette",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1721",
@@ -52448,9 +52448,9 @@
      "auch": [
       "teamleiter"
      ],
-     "gesteId": "scan.src/lib/ketten/repository.js:1090",
-     "geste": "src/lib/ketten/repository.js:1090",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:267",
+     "gesteId": "scan.src/lib/ketten/repository.js:1088",
+     "geste": "src/lib/ketten/repository.js:1088",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
      "bereich": "kette",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1721",
@@ -52474,7 +52474,7 @@
      ],
      "gesteId": "scan.src/lib/ketten/repository.js:773",
      "geste": "src/lib/ketten/repository.js:773",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:243",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
      "bereich": "kette",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1721",
@@ -52559,8 +52559,8 @@
       "fuhrpark",
       "lohn"
      ],
-     "gesteId": "scan.src/lib/dokument/ablage.js:245",
-     "geste": "src/lib/dokument/ablage.js:245",
+     "gesteId": "scan.src/lib/dokument/ablage.js:244",
+     "geste": "src/lib/dokument/ablage.js:244",
      "schirm": "src/modules/ln/components/LnPostfach.jsx:1282",
      "bereich": "dateien",
      "recht": "chemin du fichier",
@@ -53049,35 +53049,6 @@
    ]
   },
   {
-   "id": "ln_managementrepository",
-   "name": "Management",
-   "profil": "lnb",
-   "ausloeser": "Ein Geste im Schirm EintragKarte.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Management: Ln Art Setzen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Management: Ln Art Setzen"
-      }
-     ],
-     "profil": "lnb",
-     "gesteId": "scan.src/modules/ln/managementRepository.js:1692",
-     "geste": "src/modules/ln/managementRepository.js:1692",
-     "schirm": "src/modules/ln/components/EintragKarte.jsx:159",
-     "bereich": "ln",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1159",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    }
-   ]
-  },
-  {
    "id": "tagesbericht_steuerungrepository",
    "name": "Steuerung",
    "profil": "jedes",
@@ -53096,35 +53067,6 @@
      "gesteId": "scan.src/modules/tagesbericht/netzVorschlaege.js:423",
      "geste": "src/modules/tagesbericht/netzVorschlaege.js:423",
      "schirm": "src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19",
-     "bereich": "koordination",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1567",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    }
-   ]
-  },
-  {
-   "id": "tagesbericht_vertretungrpc",
-   "name": "Vertretung Rpc",
-   "profil": "jedes",
-   "ausloeser": "Ein Geste im Schirm MeineVertretung.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Vertretung Rpc: Kann Nicht",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Vertretung Rpc: Kann Nicht"
-      }
-     ],
-     "profil": "jedes",
-     "gesteId": "scan.src/modules/tagesbericht/repository.js:532",
-     "geste": "src/modules/tagesbericht/repository.js:532",
-     "schirm": "src/modules/tagesbericht/components/MeineVertretung.jsx:292",
      "bereich": "koordination",
      "recht": "module",
      "rechtZeile": "src/lib/roles.js:1567",
