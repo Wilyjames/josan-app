@@ -58,3 +58,21 @@ export function kostenSatz(o, bettJeNacht = null) {
   const n = `${mz(p.menge, "Nacht", "Nächte")} Unterkunft`;
   return k.vollstaendig && k.summeCt > 0 ? `Mehrkosten: ${euro(k.summeCt)} (${n} zu ${euro(Math.round(bettJeNacht * 100))}).` : `${n} zu suchen.`;
 }
+
+/**
+ * « Plan senden » : ce que l'envoi déclenche, pour la carte du meilleur plan (einsatzsteuerung/besterPlan). PUR.
+ * @param V   le résultat du moteur pour la semaine telle qu'elle est (vorschlagen), ou null : les heures ne sont pas dites
+ * @param i   l'aperçu d'hier (zwillingRegler/etape5/impakt.js#planSendenImpakt), ou null : personne n'attend son plan, rien à dire
+ * @returns null | { kopf, offen, satz, wer: [texte], nichtGelesen: [texte] }
+ */
+export function sendenSicht(V, i) {
+  const o = i && L(i.optionen)[0], p = o ? L(o.punkte) : [], personen = p[0] && Number.isInteger(p[0].zahl) ? p[0].zahl : 0, schichten = i && Number.isInteger(i.schichten) ? i.schichten : 0;
+  if (!(personen > 0)) return null;
+  const kopf = `${mz(personen, "Person bekommt", "Personen bekommen")} den Plan.${schichten ? ` ${mz(schichten, "Schicht wartet", "Schichten warten")} danach auf Bestätigung.` : ""}`;
+  const d = V && V.gelesen === true && V.lage ? V.lage.danach : null;
+  const offen = !d ? "" : d.minutenOffen > 0 ? `${std(d.minutenOffen)} ${d.schichtenOffen ? `bleiben offen in ${mz(d.schichtenOffen, "Schicht", "Schichten")}` : "bleiben offen"}.` : "Alles ist besetzt.";
+  const problem = p.find((x) => x && x.art === "rot");
+  return { kopf, offen, satz: [kopf, offen].filter(Boolean).join(" "),
+    wer: [...(problem ? [`${mz(problem.zahl, "Schicht geht", "Schichten gehen")} mit Problem-Status hinaus.`] : []), ...L(o.betroffen).map((b) => (b && txt(b.label) && txt(b.was) ? `${txt(b.label)}: ${txt(b.was)}.` : "")).filter(Boolean)],
+    nichtGelesen: L(V && V.nichtGelesen).map(txt).filter(Boolean) };
+}
