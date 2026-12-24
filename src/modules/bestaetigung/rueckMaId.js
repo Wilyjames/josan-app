@@ -12,7 +12,7 @@
 //  AUS : l'app d'hier, mot pour mot.
 // ============================================================
 import { homonymKeinNamensrueckfallAn } from "./homonymSchluessel.js";
-import { namensSchluessel } from "../../lib/format.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 
 const idText = (maId) => (maId === 0 || maId ? String(maId).trim() : "");
@@ -31,4 +31,12 @@ export function maVon(sd, name, maId) {
     if (m) return m;
   }
   return maByName(sd, name);
+}
+
+/** MA-2 · 24.12.2026 — gehört `x` (Schicht oder Rückmeldung) zu dieser Person ? Unter AN entscheiden zwei Nummern ; fehlt eine
+ *  (alte Rückmeldung, freie Zelle) oder AUS : der Name, wie bisher. Vorher bestätigte « Ganze Woche » der einen auch die
+ *  Schichten der anderen mit gleichem Namen. */
+export function gehoertPerson(x, { name, maId } = {}) {
+  const a = idText(x && x.maId), b = idText(maId);
+  return homonymKeinNamensrueckfallAn() && a && b ? a === b : gleicherName(x && x.name, name);
 }

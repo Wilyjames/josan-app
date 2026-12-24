@@ -6,7 +6,7 @@
 //  règles d'affichage (pures) et le chemin vers le serveur, ou vers le magasin
 //  de démonstration (?demo=…, aucune donnée réelle, rien écrit au serveur).
 // ============================================================
-import { DEMO } from "../../lib/storage.js"; import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js"; import { schalterAn } from "../../data/backendFlag.js";   // P101 A21 : l'interrupteur chat:teamchat_id_drossel
+import { DEMO } from "../../lib/storage.js"; import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js"; import { schalterAn } from "../../data/backendFlag.js"; import { rpcFehler } from "../../lib/netzAusfall.js";   // P101 A21 : l'interrupteur chat:teamchat_id_drossel
 import { geteiltLesen, geteiltSchreiben, LESE_FRISCH_MS } from "../../data/leseGeteilt.js";
 import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
 import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank, gruppeLesenSchlank } from "./bilderSchlank.js"; import { gruppeAnlegenEinmal } from "./gruppeAnlegen.js"; import { erstesZeichen } from "./zeichen.js";
@@ -92,9 +92,9 @@ export const bildGueltig = (b) => b == null || (typeof b === "string" && b.lengt
 // ------------------------------------------------------------
 const rpc = async (name, args) => {
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.rpc(name, args);
-  if (error) { const e = new Error(error.message || "Gruppen nicht erreichbar"); e.code = error.code; throw e; }
-  return data;
+  const r = await supabase.rpc(name, args);
+  if (r.error) throw rpcFehler(r, "Gruppen nicht erreichbar");
+  return r.data;
 };
 const server = {
   // B1-r6 (M13, M24) : monde palette (DEV, ?dev=ma&welt=palette, DEMO faux) : la ligne de team.png, AUCUN appel serveur ; ailleurs le RPC

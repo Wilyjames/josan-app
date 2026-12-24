@@ -26,7 +26,7 @@ export const BEHINDERUNG_ARTEN = Object.freeze([
 export const behinderungLabel = (k) => (BEHINDERUNG_ARTEN.find((a) => a.k === k) || { t: k || "—" }).t;
 
 export const FOTOS_JE_EINTRAG_SAKRA = 6;
-export const OHNE_NETZ_TEXT = "Bautagebuch auf dem Gerät gespeichert — es wird gesendet, sobald Netz da ist.";
+export const OHNE_NETZ_TEXT = "Bautagebuch auf dem Gerät gespeichert — es wird automatisch gesendet, sobald Netz da ist und der Server antwortet.";
 export const FOTOS_NACHREICHEN_TEXT = "Ohne Netz können keine Fotos hochgeladen werden: bitte die Fotos mit Netz nachreichen.";
 
 const clean = (s) => String(s == null ? "" : s).trim();

@@ -34,7 +34,7 @@ async function geboren(start = {}) {
     "ln:vorbereitet_nur_auf_wunsch", "ln:bestellung_gebiert", "dokument:unterschrift_nach_freigabe", "dokument:freigabe_je_fassung"].map((k) => [k, "an"])));
   const { dokumentAblage: A } = await import("../ablage.js"), PF = await import("../planFolger.js"), P = await import("../planAbgleich1224.js"), { durchziehen } = await import("../../inSchritten1223.js");
   const { offenePflicht } = await import("../objekt.js"), { gabaritFuerDokument } = await import("../gabarite.js"), { fassungUeberholt } = await import("../fassungStand.js");
-  await PF.planFolgen({ weeks: plan(start), stammdaten: SD }, { ablage: A, von: "P-Dispo", bueroProjekte: [PROJEKT] });
+  await PF.planFolgen({ weeks: start.weeks || plan(start), stammdaten: start.sd || SD }, { ablage: A, von: "P-Dispo", bueroProjekte: [PROJEKT] });
   const id = (await A.liste()).find((d) => d.vorlage === "LNW-INFRAGO").id;
   const lies = async () => (await A.liste()).find((d) => d.id === id);
   const entwurf = (o, dok) => durchziehen(P.planEntwurfSchritte({ weeks: plan(o), stammdaten: SD }, dok, [PROJEKT]));
@@ -133,5 +133,35 @@ describe("« Plan seither geändert » : la personne choisit", () => {
     const v = await g.lies(); expect(v.tabellen.blatt2.map((r) => r.name || "—")).toEqual(e.tabellen.blatt2.map((r) => r.name || "—")); expect(Object.keys(v.felder).some((k) => k.startsWith("b2_"))).toBe(true);
     for (let n = 0; n < 2; n += 1) await g.P.planGeste(g.A, g.id, "zurueck", g.P.planAbgleich(await g.lies(), e).genommen[0], { von: "P-LN" });
     expect(inhalt(await g.lies())).toEqual(inhalt(v0));
+  }, 60000);
+});
+
+describe("Six nuits au plan, pas au LN : quel que soit le chemin, elles finissent couvertes, et le retour rend le LN d'avant", () => {
+  const TAG = ["P-Tag A", "P-Tag B", "P-Tag C", "P-Tag D"], NACHT = ["P-Nacht U", "P-Nacht V", "P-Nacht W", "P-Nacht X", "P-Nacht Y", "P-Nacht Z"], sechs = [0, 1, 2, 3, 4, 5];
+  const sd = { ...SD, mitarbeiter: [...TAG, ...NACHT].map((name, i) => ({ id: "x" + i, name, personalnr: "48" + i, funktionen: ["130 SIPO"] })) };
+  /** Une semaine pleine de jour (26 lignes) et, au choix, un Kasten de six nuits : une personne par nuit. */
+  const woche = (nacht) => { const k = (sid, u, tage, reihen) => { const b = emptyBlock(); b.titles = Array(7).fill("P-Baustelle Muster");
+    for (const d of tage) b.days[d] = { ...b.days[d], uhrzeit: u, kunde: "P-Infrago", anr: "A-9001", sid: sid + d };
+    b.pers = reihen.map((wer) => ({ perDay: Array(7).fill(null).map((_, d) => (tage.includes(d) ? { funktion: "130 SIPO", gemeldet: wer(d) } : {})) })); return b; };
+    return [{ tag: "15.06-21.06.26", monday: "2026-06-15", blocks: [k("a-", "00:00-08:00", [...sechs, 6], [() => TAG[0], () => TAG[1]]), k("b-", "08:00-16:00", sechs, [() => TAG[2], () => TAG[3]]),
+      ...(nacht ? [k(nacht.sid, nacht.u, sechs, [(d) => (nacht.leute || NACHT)[d]])] : [])] }]; };
+  const heute = { sid: "n-", u: "20:00-06:00" };
+  it.each([
+    ["six personnes de plus", null, heute, "neu"], ["des personnes qui ont aussi un poste ce jour-là", null, { ...heute, leute: [...TAG, TAG[0], TAG[1]] }, "neu"],
+    ["le Kasten refait, avec une autre heure", { sid: "f-", u: "22:00-06:00" }, heute, "anders"], ["le Kasten refait, même heure : la ligne est juste, seule la Schicht manque", { sid: "f-", u: "20:00-06:00" }, heute, "schicht"],
+  ])("%s", async (_, vorher, jetzt, wo) => {
+    const { A, P, id, lies, offenePflicht } = await geboren({ weeks: woche(vorher), sd }), { abgeleiteteLnIndex, abgeleiteterLn } = await import("../abgeleitet.js"), { durchziehen } = await import("../../inSchritten1223.js");
+    const d0 = await lies(), e = durchziehen(P.planEntwurfSchritte({ weeks: woche(jetzt), stammdaten: sd }, d0, [PROJEKT])), ab = async () => P.planAbgleich(await lies(), e), gedeckt = (d) => sechs.filter((n) => abgeleiteterLn(abgeleiteteLnIndex([d]), "n-" + n)).length;
+    expect([(await ab())[wo].length, P.planGeaendert(await ab()), gedeckt(d0)]).toEqual([6, true, 0]);
+    for (let n = 0; n < 6; n += 1) expect((await P.planGeste(A, id, { neu: "zeile", anders: "zeit", schicht: "schicht" }[wo], (await ab())[wo][0], { von: "P-LN", entwurf: e })).refus).toBeUndefined();
+    const v = await lies(); expect([gedeckt(v), P.planGeaendert(await ab()), (await ab()).zeilen, offenePflicht(v).length]).toEqual([6, false, 32, 0]);
+    expect(Object.keys(v.tabellen).filter((t) => /^blatt/.test(t))).toEqual(Object.keys(e.tabellen).filter((t) => /^blatt/.test(t)));
+    for (let n = 0; n < 6; n += 1) expect((await P.planGeste(A, id, "zurueck", (await ab()).genommen[0], { von: "P-LN" })).refus).toBeUndefined();
+    const w = await lies(); expect(inhalt(w)).toEqual(inhalt(d0)); expect(w.sids.slice().sort()).toEqual(d0.sids.slice().sort());
+  }, 60000);
+  it("un LN d'un mois entier se compare aussi ; plus d'un mois, jamais (InfraGO n'imprime que le jour)", async () => {
+    const { P, lies } = await geboren({ zeit0: "00:00-08:00" }), { durchziehen } = await import("../../inSchritten1223.js"), d = await lies();
+    const mit = (von, bis) => P.planAbgleich({ ...d, zeitraum: { von, bis } }, durchziehen(P.planEntwurfSchritte({ weeks: plan({ zeit0: "00:00-08:00", mehr: "20:00-06:00" }), stammdaten: SD }, { ...d, zeitraum: { von, bis } }, [PROJEKT])));
+    expect(kurz(mit("2026-05-25", "2026-06-24").neu)).toEqual(["P-Dora Muster 15.06. →20:00–06:00"]); expect(kurz(mit("2026-06-01", "2026-06-30").neu)).toHaveLength(1); expect(mit("2026-06-01", "2026-07-05")).toBeNull();
   }, 60000);
 });

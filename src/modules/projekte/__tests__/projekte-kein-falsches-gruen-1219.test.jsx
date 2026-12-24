@@ -127,6 +127,6 @@ describe("④ ligne à ligne contre 42dc6dfa54", () => {
     expect(n.length).toBe(a.length);
     const anders = n.map((l, i) => [i + 1, l, a[i]]).filter(([, l, x]) => l !== x);
     expect(anders.length).toBeGreaterThan(0);
-    for (const [k, l] of anders) expect(/projekteKeinFalschesGruen|lvUngelesen|quellenUngelesen/.test(l) || (d === DOKU && P1.test(l)) || C2_LV_ERFASSEN.includes(l), `${d}:${k}`).toBe(true);
+    for (const [k, l] of anders) expect(/projekteKeinFalschesGruen|lvUngelesen|quellenUngelesen/.test(l) || (d === DOKU && P1.test(l)) || C2_LV_ERFASSEN.includes(l) || (d === LV && l.includes("nicht als LV gelesen")), `${d}:${k}`).toBe(true);
   });
 });

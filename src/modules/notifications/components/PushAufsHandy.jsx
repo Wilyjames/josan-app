@@ -12,9 +12,11 @@ import { QrCode } from "../../../components/QrCode.jsx";
 import { pushAbdeckungLesen, istMobil, handyRuht, handyRuheMerken, handyKarteZeigen, handyAdresse } from "../pushAbdeckung.js";
 import { tagFrei, tagBelegen } from "../einladungRhythmus.js";   // une invite par jour, tous endroits confondus
 
-//  `vorab` / `adresseVorab` : nur für den Banc und die Aufnahmen (kein DOM im Depot) —
-//  die App übergibt sie nie, dann fragt die Karte den Server.
-export default function PushAufsHandy({ vorab = null, adresseVorab = "" }) {
+//  `vorab` / `adresseVorab` : für den Banc und die Aufnahmen (kein DOM im Depot) ; ohne `vorab` fragt die Karte den Server.
+//  24.12.2026 (FONCTIONS-2) — seit dem Hotfix vom 06.11. (Startseite ohne Erinnerung) öffnete KEIN Schirm diese Karte mehr.
+//  `fest` : ihr Platz in den Einstellungen (Konto › Benachrichtigungen, Profil des Mitarbeiters), unter PushOptIn, das
+//  die Antwort des Servers als `vorab` mitgibt. Dort ist sie keine Erinnerung : kein Tagesrhythmus, kein « Später ».
+export default function PushAufsHandy({ vorab = null, adresseVorab = "", fest = false }) {
   const [mobil] = useState(() => istMobil());
   const [ruht, setRuht] = useState(() => handyRuht());
   const [abdeckung, setAbdeckung] = useState(vorab);
@@ -27,22 +29,22 @@ export default function PushAufsHandy({ vorab = null, adresseVorab = "" }) {
   }, [vorab, mobil, ruht]);
 
   const adresse = adresseVorab || handyAdresse();
-  const sichtbar = !!adresse && tagFrei("qr") && handyKarteZeigen({ mobil, ruht, abdeckung });
-  useEffect(() => { if (sichtbar) tagBelegen("qr"); }, [sichtbar]);
+  const sichtbar = !!adresse && (fest ? handyKarteZeigen({ mobil, ruht: false, abdeckung }) : tagFrei("qr") && handyKarteZeigen({ mobil, ruht, abdeckung }));
+  useEffect(() => { if (sichtbar && !fest) tagBelegen("qr"); }, [sichtbar, fest]);
   if (!sichtbar) return null;
 
   return (
-    <aside className="push-einladung push-handy" data-anker="start.push-handy" aria-label={tt("Benachrichtigungen aufs Handy")}>
+    <aside className={"push-einladung push-handy" + (fest ? " push-handy-fest" : "")} data-anker={fest ? "push.aufs-handy" : "start.push-handy"} aria-label={tt("Benachrichtigungen aufs Handy")}>
       <span className="push-einladung-zeichen" aria-hidden="true">📱</span>
       <div className="push-einladung-text">
         <b>{tt("Benachrichtigungen aufs Handy holen")}</b>
         <span>{tt("Am PC kommen sie nur, solange der Browser offen ist. Code mit dem Handy scannen, App öffnen und dort „Benachrichtigungen aktivieren“ tippen. iPhone: vorher „Zum Home-Bildschirm“.")}</span>
         <span style={{ marginTop: "var(--sp-2)" }}><QrCode value={adresse} size={132} label={adresse.replace(/^https?:\/\//, "").replace(/\/$/, "")} /></span>
       </div>
-      <div className="push-einladung-knoepfe">
+      {fest ? null : <div className="push-einladung-knoepfe">
         <button type="button" className="push-einladung-spaeter" data-anker="start.push-handy.spaeter"
           onClick={() => { handyRuheMerken(); setRuht(true); }}>{tt("Später")}</button>
-      </div>
+      </div>}
     </aside>
   );
 }
