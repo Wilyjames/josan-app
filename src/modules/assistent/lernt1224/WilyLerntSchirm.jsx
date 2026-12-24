@@ -34,27 +34,27 @@ export default function WilyLerntSchirm({ drole, welt = null, lesen = lerntListe
   };
   const stellen = async (e, stand) => { try { const r = await setzen(e.kern, null, stand); if (r && r.ok) laden(); else sag(e.kern, GRUND[r && r.grund] || "Das wurde nicht gespeichert."); } catch { sag(e.kern, "Das wurde nicht gespeichert. Versuch es gleich noch einmal."); } };
   return (
-    <section className="wb card wl" data-anker="wily-lernt">
+    <section className="wb card wlt" data-anker="wily-lernt">
       <h3 className="wb-t">{tt("Das hat Wily nicht verstanden")}</h3>
       <p className="wb-hinweis">{tt("Sag Wily, was gemeint war. Danach verstehen es alle in der Firma.")}</p>
       {liste === undefined ? <p className="wb-leer">{tt("Wird gelesen …")}</p> : liste === null ? <p className="wb-leer" data-anker="wily-lernt.ungelesen">{tt("Die Liste ist gerade nicht gelesen.")} <button type="button" className="btn-ghost" onClick={laden}>{tt("Noch einmal")}</button></p>
         : !auf.length ? <p className="wb-leer" data-anker="wily-lernt.leer">{tt("Gerade ist kein Satz offen.")}</p>
-          : <ul className="wl-liste">{zeigt.map((e) => {
+          : <ul className="wlt-liste">{zeigt.map((e) => {
             const wert = feld[e.kern] ?? (e.vorschlag ? lesbar(e.vorschlag) : ""), auf1 = offen === e.kern;
             return (
-              <li key={e.kern} className="wl-zeile" data-anker="wily-lernt.zeile">
-                <div className="wl-kopf"><span className="wb-wort">„{lesbar(e.satz)}“</span><span className="wb-her">{mal(e.anzahl)} · {wer(e.profile)} · {tt("zuletzt")} {anzeigeTag(String(e.zuletzt || ""))}</span></div>
-                {e.vorschlag && !auf1 ? <p className="wl-vor">{tt("Wily vermutet")}: „{lesbar(e.vorschlag)}“{e.vorschlag_n > 1 ? ` (${e.vorschlag_n}-mal bestätigt)` : ""}</p> : null}
-                {auf1 ? <form className="wl-form" onSubmit={(ev) => { ev.preventDefault(); merken(e, wert); }}>
-                  <label className="wl-feld"><span>{tt("Das heißt …")}</span><input className="inp" list="wily-lernt-saetze" autoFocus data-anker="wily-lernt.heisst" value={wert} maxLength={160} placeholder={tt("Frage oder Auftrag, wie Wily ihn kennt")} onChange={(ev) => setFeld((f) => ({ ...f, [e.kern]: ev.target.value }))} /></label>
+              <li key={e.kern} className="wlt-zeile" data-anker="wily-lernt.zeile">
+                <div className="wlt-kopf"><span className="wb-wort">„{lesbar(e.satz)}“</span><span className="wb-her">{mal(e.anzahl)} · {wer(e.profile)} · {tt("zuletzt")} {anzeigeTag(String(e.zuletzt || ""))}</span></div>
+                {e.vorschlag && !auf1 ? <p className="wlt-vor">{tt("Wily vermutet")}: „{lesbar(e.vorschlag)}“{e.vorschlag_n > 1 ? ` (${e.vorschlag_n}-mal bestätigt)` : ""}</p> : null}
+                {auf1 ? <form className="wlt-form" onSubmit={(ev) => { ev.preventDefault(); merken(e, wert); }}>
+                  <label className="wlt-feld"><span>{tt("Das heißt …")}</span><input className="inp" list="wily-lernt-saetze" autoFocus data-anker="wily-lernt.heisst" value={wert} maxLength={160} placeholder={tt("Frage oder Auftrag, wie Wily ihn kennt")} onChange={(ev) => setFeld((f) => ({ ...f, [e.kern]: ev.target.value }))} /></label>
                   <button type="submit" className="btn-prim" data-anker="wily-lernt.merken" disabled={!wert.trim()}>{tt("Merken")}</button><button type="button" className="btn-ghost" onClick={() => setOffen(null)}>{tt("Abbrechen")}</button></form>
-                  : <div className="wl-akt">{e.vorschlag ? <button type="button" className="btn-prim" data-anker="wily-lernt.stimmt" onClick={() => merken(e, lesbar(e.vorschlag))}>{tt("Stimmt")}</button> : null}
+                  : <div className="wlt-akt">{e.vorschlag ? <button type="button" className="btn-prim" data-anker="wily-lernt.stimmt" onClick={() => merken(e, lesbar(e.vorschlag))}>{tt("Stimmt")}</button> : null}
                     <button type="button" className={e.vorschlag ? "btn-ghost" : "btn-prim"} data-anker="wily-lernt.oeffnen" onClick={() => { setOffen(e.kern); sag(e.kern, ""); }}>{tt("Das heißt …")}</button><button type="button" className="btn-ghost" data-anker="wily-lernt.weg" onClick={() => stellen(e, "weg")}>{tt("Weg damit")}</button></div>}
-                {meldung[e.kern] ? <p className="wl-meldung" role="status">{tt(meldung[e.kern])}</p> : null}
+                {meldung[e.kern] ? <p className="wlt-meldung" role="status">{tt(meldung[e.kern])}</p> : null}
               </li>); })}</ul>}
       {auf.length > zeigt.length ? <button type="button" className="btn-ghost" onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({auf.length})</button> : null}
-      {da.length ? <details className="wl-da"><summary>{tt("Gelernt")} ({da.length})</summary><ul className="wl-liste">{da.map((e) => (
-        <li key={e.kern} className="wl-zeile"><div className="wl-kopf"><span className="wb-wort">„{lesbar(e.satz)}“</span><span className="wb-bed">{tt("heißt")} „{lesbar(e.heisst)}“</span></div><div className="wl-akt"><button type="button" className="btn-ghost" data-anker="wily-lernt.zurueck" onClick={() => stellen(e, "offen")}>{tt("Rückgängig")}</button></div>{meldung[e.kern] ? <p className="wl-meldung" role="status">{tt(meldung[e.kern])}</p> : null}</li>))}</ul></details> : null}
+      {da.length ? <details className="wlt-da"><summary>{tt("Gelernt")} ({da.length})</summary><ul className="wlt-liste">{da.map((e) => (
+        <li key={e.kern} className="wlt-zeile"><div className="wlt-kopf"><span className="wb-wort">„{lesbar(e.satz)}“</span><span className="wb-bed">{tt("heißt")} „{lesbar(e.heisst)}“</span></div><div className="wlt-akt"><button type="button" className="btn-ghost" data-anker="wily-lernt.zurueck" onClick={() => stellen(e, "offen")}>{tt("Rückgängig")}</button></div>{meldung[e.kern] ? <p className="wlt-meldung" role="status">{tt(meldung[e.kern])}</p> : null}</li>))}</ul></details> : null}
       <datalist id="wily-lernt-saetze">{saetze.map((s) => <option key={s} value={s} />)}</datalist>
     </section>
   );
