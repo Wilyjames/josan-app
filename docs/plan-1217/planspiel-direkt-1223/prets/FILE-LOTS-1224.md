@@ -92,3 +92,5 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 | 09:00 | e6c08ed7f9b | h137 = Leistungsnachweise-Postfach, toute la liste au bureau @ e769ea9a080 (smoke refait à 09:00 : l'interface de gestion Supabase répondait 502) |
 | 09:07 | 8dbe1412619 | h128 = Fuhrpark, « Vorschlag übernehmen » en haut @ 716ce5e535b |
 | 09:11 | 26e20f8439e | h139 = les quatre LN préparés sur une carte @ 9adadf8e733 |
+| 09:20 | c86d304fe36 | h129 = Kraftstoff, noms dans la bande rouge @ bb42b4ee4ec |
+| 09:21 | clés | `ma:platz_1223` et `ressourcen:platz_1223` éteintes en test puis en production (ordre du Chef du 24.12., « tu me les remets dans tous les modules », plus récent que celui du 23.12., 19:40) ; cinq écrans du Mitarbeiter, Material et Unterkunft regardés à 360 en test |
