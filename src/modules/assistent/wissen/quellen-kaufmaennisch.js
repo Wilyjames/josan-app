@@ -27,6 +27,13 @@ const lesen = (views, fn) => async (ctx) => {
 };
 const tag = (d = new Date()) => d.toISOString().slice(0, 10);
 
+/** Les personnes qu'une ligne du Verlauf touche : seulement les champs qui nomment quelqu'un. */
+const PERSON_FELD = /^(?:person|personen|mitarbeiter|mitarbeitername|mitarbeiterid|maid|maname|gemeldet|empfaenger|name|an)$/iu;
+function personenIn(e) {
+  const raus = new Set(); const lauf = (x, k, tief) => { if (raus.size >= 12 || tief > 4 || x == null) return; if (typeof x === "string") { if (PERSON_FELD.test(k) && x.length <= 80) raus.add(x.replace(/^ma:/u, "")); return; } if (Array.isArray(x)) { x.slice(0, 30).forEach((y) => lauf(y, k, tief + 1)); return; } if (typeof x === "object") for (const [n, y] of Object.entries(x)) lauf(y, n, tief + 1); };
+  lauf({ ref: e.ref, details: e.details }, "", 0); return [...raus];
+}
+
 export const QUELLEN = {
   /** Projekte et Nachträge, tels que le module les range. Les champs d'argent ne sont pas lus par Josan. */
   kfProjekte: lesen(["projekte"], async () => {
@@ -97,13 +104,13 @@ export const QUELLEN = {
     return istListe(l) ? l : null;
   }),
 
-  /** Les sept derniers jours du Verlauf, amincis (ni valeurs, ni détails), sans le Lohn. */
+  /** Les sept derniers jours du Verlauf (`zu` : noms et ids des personnes touchées, rien d'autre), amincis (ni valeurs, ni détails), sans le Lohn. */
   kfVerlauf: lesen(["verlauf"], async () => {
     const { verlaufListe } = await import("../../../lib/verlauf.js");
     const bis = new Date(); const von = new Date(bis.getTime() - 7 * 86400000);
     const l = await verlaufListe(null, { von: tag(von), bis: tag(bis) });
     if (!istListe(l)) return null;
     return l.filter((e) => e && e.domaene !== "lohn").slice(0, 200)
-      .map((e) => ({ ts: e.ts || "", domaene: e.domaene || "", aktion: e.aktion || "", akteur: typeof e.akteur === "string" ? e.akteur : "" }));
+      .map((e) => ({ ts: e.ts || "", domaene: e.domaene || "", aktion: e.aktion || "", akteur: typeof e.akteur === "string" ? e.akteur : "", zu: personenIn(e) }));
   }),
 };

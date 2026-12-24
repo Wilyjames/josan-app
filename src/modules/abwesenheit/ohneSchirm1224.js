@@ -31,7 +31,9 @@ export const ENTSCHEIDER = Object.freeze({
   urlaub: Object.freeze({ recht: "sonder.antrag_urlaub", rollen: Object.freeze(["chefin", "teamleiter", "master", "lohn", "verwaltung"]) }),
 });
 export const LABEL = Object.freeze({ krank: "Krankmeldung (AU)", urlaub: "Urlaub / Abwesenheit" });
-export function darfAbwesenheitErfassen(drole) { return !!drole && darfSchreiben("abwesenheit", drole, schreibRechteAktuell()); }
+/** L'absence s'écrit dans `state:antraege` : le serveur demande donc AUSSI le droit « antraege ». Unterkunft et Fahrgemeinschaft ont « abwesenheit » sans lui ;
+ *  leur carte promettait l'inscription et le serveur la refusait après le « Ja » (mesuré le 24.12). Sans les deux, la demande part au service qui décide. */
+export function darfAbwesenheitErfassen(drole) { return !!drole && ["abwesenheit", "antraege"].every((b) => darfSchreiben(b, drole, schreibRechteAktuell())); }
 export function darfAbwesenheitEntscheiden(drole, typ) {
   const e = ENTSCHEIDER[typ]; return !!e && darfAbwesenheitErfassen(drole) && rechtOderStandard(e.recht, drole, [...e.rollen]);
 }
