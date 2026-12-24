@@ -30,7 +30,13 @@ export function fehlerKlasse(status) {
 export function graphBereit(env) {
   return !!(txt(env && env.MS_TENANT_ID) && txt(env && env.MS_CLIENT_ID) && txt(env && env.MS_CLIENT_SECRET));
 }
-export async function mitZeit(fetchFn, url, init) {
+/** Un appel sous délai. F3 (24.12.2026) : une LECTURE (GET) ou la demande du jeton (`nochmal`) qui se perd (réseau, délai,
+ *  502/503/504) est redemandée UNE fois ; un /sendMail jamais : il a pu partir. */
+export async function mitZeit(fetchFn, url, init, { nochmal = init && init.method === "GET" } = {}) {
+  const r = await einmalMitZeit(fetchFn, url, init);
+  return nochmal && [0, 502, 503, 504].includes(r.status) ? einmalMitZeit(fetchFn, url, init) : r;
+}
+async function einmalMitZeit(fetchFn, url, init) {
   const ac = typeof AbortController === "function" ? new AbortController() : null;
   const t = ac ? setTimeout(() => ac.abort(), ZEITLIMIT_MS) : null;
   try {
@@ -59,7 +65,7 @@ export async function graphToken(env, fetchFn, jetzt = Date.now) {
   const form = new URLSearchParams({ client_id: txt(env.MS_CLIENT_ID), client_secret: txt(env.MS_CLIENT_SECRET),
     scope: "https://graph.microsoft.com/.default", grant_type: "client_credentials" });
   const r = await mitZeit(fetchFn, `${LOGIN_BASIS}/${encodeURIComponent(txt(env.MS_TENANT_ID))}/oauth2/v2.0/token`,
-    { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString() });
+    { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString() }, { nochmal: true });
   if (!r.ok || !r.body || typeof r.body.access_token !== "string") return { ok: false, fehler: fehlerText(r.status, r.body && r.body.error), klasse: fehlerKlasse(r.status || 401) };
   const sek = Number(r.body.expires_in);
   if (Number.isFinite(sek) && sek * 1000 > TOKEN_MARGE_MS) TOKEN_CACHE.set(schluessel, { token: r.body.access_token, bis: jetzt() + sek * 1000 - TOKEN_MARGE_MS });

@@ -22,6 +22,45 @@
 // par utilisateur et par dix minutes (par instance).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+// ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
+//  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
+//  fetchMitFrist : kein Ruf der Funktion an Base, Auth oder Ablage wartet ohne Ende (30 s, Antwort eingeschlossen).
+//  Ein LESEN (GET, HEAD), das am Netz oder an 502/503/504 scheitert, wird EINMAL wiederholt ; ein Schreiben nie :
+//  es kann angekommen sein. koerperLesen : ein zu grosser Koerper wird beim Lesen abgebrochen, nie ganz geladen.
+const FRIST_MS = 30_000, WIEDERHOLEN_NACH_MS = 250;
+async function fetchMitFrist(ziel: any, init: any = {}): Promise<Response> {
+  const art = String(init?.method || ziel?.method || "GET").toUpperCase();
+  const einmal = () => {
+    const uhr = AbortSignal.timeout(FRIST_MS);
+    return fetch(ziel, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, uhr]) : uhr });
+  };
+  if (art !== "GET" && art !== "HEAD") return einmal();
+  let r: Response | null = null;
+  try { r = await einmal(); } catch (e) { if (init?.signal?.aborted) throw e; }
+  if (r && ![502, 503, 504].includes(r.status)) return r;
+  try { await r?.body?.cancel(); } catch { /* leer */ }
+  await new Promise((weiter) => setTimeout(weiter, WIEDERHOLEN_NACH_MS));
+  return einmal();
+}
+async function koerperLesen(req: Request, max: number): Promise<{ zuGross: boolean; wert: any }> {
+  if (Number(req.headers.get("content-length") || 0) > max) return { zuGross: true, wert: undefined };
+  try {
+    const leser = req.body?.getReader();
+    const teile: Uint8Array[] = [];
+    let n = 0;
+    while (leser) {
+      const { done, value } = await leser.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { leser.cancel().catch(() => {}); return { zuGross: true, wert: undefined }; }
+      teile.push(value);
+    }
+    return { zuGross: false, wert: JSON.parse(await new Blob(teile as BlobPart[]).text()) };
+  } catch { return { zuGross: false, wert: undefined }; }
+}
+// ---- /f3:grenzen
+const KOERPER_MAX = 256 * 1024;
+
 // ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
 //  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
 //  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
@@ -109,7 +148,7 @@ export function schwaerzen(text: string): string {
 }
 // ---- /sedge:schwaerzen
 const KI_ZEIT_MS = 10000;
-const FUNKTION_VERSION = "assistent-ki 2026-11-11.1";
+const FUNKTION_VERSION = "assistent-ki 2026-12-24.1";
 // Le modèle par défaut du catalogue Workers AI ; KI_MODELL le remplace sans
 // toucher au code (la liste vivante : GET /accounts/<id>/ai/models/search).
 const STANDARD_MODELL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -141,7 +180,7 @@ const behandeln = async (req: Request): Promise<Response> => {
   if (!KEY || !/^[0-9a-f]{32}$/i.test(KONTO)) return json({ error: "KI nicht eingerichtet" }, 503);
   try {
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-      { auth: { persistSession: false } });
+      { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
     const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
     if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
     const { data: u, error: uErr } = await admin.auth.getUser(jwt);
@@ -174,7 +213,9 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (!(await drosselErlaubt(admin, u.user.id, "assistent_ki", PLAFOND, zaehler, jetzt, FENSTER_MS)))
       return json({ error: "Zu viele Fragen — bitte kurz warten" }, 429);
 
-    const body = await req.json().catch(() => ({}));
+    const gelesen = await koerperLesen(req, KOERPER_MAX);
+    if (gelesen.zuGross) return json({ error: "Anfrage zu groß.", grund: "zu_gross" }, 413);
+    const body = gelesen.wert ?? {};
     const frage = schwaerzen(String(body?.frage ?? "").trim().slice(0, MAX_FRAGE));
     if (!frage) return json({ error: "Frage fehlt" }, 400);
     const beispiele = (Array.isArray(body?.beispiele) ? body.beispiele : [])
@@ -201,7 +242,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     let r: Response;
     let daten: any = null;
     try {
-      r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${KONTO}/ai/v1/chat/completions`, {
+      const frage1 = () => fetch(`https://api.cloudflare.com/client/v4/accounts/${KONTO}/ai/v1/chat/completions`, {
         method: "POST", signal: ctl.signal,
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` },
         body: JSON.stringify({
@@ -210,6 +251,11 @@ const behandeln = async (req: Request): Promise<Response> => {
           messages: [{ role: "system", content: SYSTEM }, { role: "user", content: nutzer }],
         }),
       });
+      // F3 (24.12.2026) : EINE Wiederholung bei Netzfehler oder 502/503/504, in derselben Frist (die Frage schreibt nichts)
+      let r1: Response | null = null;
+      try { r1 = await frage1(); } catch (e) { if (ctl.signal.aborted) throw e; }
+      if (!r1 || [502, 503, 504].includes(r1.status)) { try { await r1?.body?.cancel(); } catch { /* leer */ } r1 = await frage1(); }
+      r = r1;
       if (r.ok) daten = await r.json().catch((e) => { if (ctl.signal.aborted) throw e; return null; });
       else { try { await r.body?.cancel(); } catch { /* leer */ } }
     } catch (e) {

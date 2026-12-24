@@ -182,16 +182,16 @@ function neueWelt({ readFrom = {}, fake = fauxLexware(), env = { LEXOFFICE_API_K
 }
 const AN = { "kraftstoff:lexoffice_schon_da_1208": "an", "kraftstoff:lexoffice_streng_1208": "an" };
 const anfrage = (auth, body = { aktion: "pruefen", beleg_id: "kfb-1" }, method = "POST") => new Request("https://x.supabase.co/functions/v1/lexoffice-tankbeleg",
-  { method, headers: { "content-type": "application/json", ...(auth ? { authorization: auth } : {}) }, ...(method === "POST" ? { body: JSON.stringify(body) } : {}) });
+  { method, headers: { "content-type": "application/json", origin: "https://josan-cockpit.de", ...(auth ? { authorization: auth } : {}) }, ...(method === "POST" ? { body: JSON.stringify(body) } : {}) });
 const lesen = async (res) => ({ status: res.status, text: await res.text(), cors: res.headers.get("access-control-allow-origin") });
 
 describe("③ index.ts — clé AN", () => {
   it("navigateur, jeton du Kraftstoff-Manager : trouvé → 200 schon_da, marqué par service_role, droit jugé AVEC le jeton, aucun POST", async () => {
     const w = neueWelt({ readFrom: AN, fake: fauxLexware({ liste: [v()] }) });
     const r = await lesen(await (await handler(w))(anfrage("Bearer jwt-km")));
-    expect(r.status).toBe(200); expect(r.cors).toBe("*");
+    expect(r.status).toBe(200); expect(r.cors).toBe("https://josan-cockpit.de");
     expect(JSON.parse(r.text)).toMatchObject({ schon_da: true, nummer: "RE-2026-77", markiert: true });
-    expect(w.rpc.map((x) => [x.name, x.key])).toEqual([["kraftstoff_lexoffice_streng_auftrag", "anon:jwt-km"], ["kraftstoff_lexoffice_schon_da_melden", "service"]]);
+    expect(w.rpc.map((x) => [x.name, x.key])).toEqual([["kraftstoff_lexoffice_streng_auftrag", "anon:jwt-km"], ["edge_drossel_zaehlen", "service"], ["kraftstoff_lexoffice_schon_da_melden", "service"]]);
     expect(w.fake.posts()).toBe(0);
   });
   it("pas trouvé → 200 schon_da false ; Lexware en panne → 502 ; sans jeton / jeton faux → 401 ; sans droit → 403", async () => {
@@ -202,7 +202,7 @@ describe("③ index.ts — clé AN", () => {
     w = neueWelt({ readFrom: AN, fake: fauxLexware({ liste: [v()] }) });
     const h = await handler(w);
     const ohne = await lesen(await h(anfrage(null)));
-    expect([ohne.status, JSON.parse(ohne.text), ohne.cors]).toEqual([401, { fehler: "jwt_fehlt" }, "*"]);
+    expect([ohne.status, JSON.parse(ohne.text), ohne.cors]).toEqual([401, { fehler: "jwt_fehlt" }, "https://josan-cockpit.de"]);
     expect((await lesen(await h(anfrage("Bearer jwt-falsch")))).status).toBe(401);
     expect((await lesen(await h(anfrage("Bearer " + ANON)))).status).toBe(401);   // la clé anon n'est pas un utilisateur
     const ma = await lesen(await h(anfrage("Bearer jwt-ma")));
