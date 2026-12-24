@@ -14,7 +14,7 @@ import { ansichtenVon } from "../roles.js"; import { kolonneSatz } from "./kolon
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const FRAGE = /^(?:wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|woher|wann|warum|wieso|gibt|ist|sind|hat|haben|habe|kann|konnen|darf|muss)$/;
 const NEIN = /\b(?:nicht|nie|kein\w*|niemals)\b/iu;
-const FUELL = new Set("bitte mal jetzt noch der die das den dem des ein eine einen einem einer eines ich du mir mich uns wir will mochte sollst kannst mochten und oder fur von vom zu zum zur auf an am in im mit ohne uber nach seiner seinem seine ihre ihrer ihren sein aus statt gegen josan heute sind ist nicht".split(" "));
+const FUELL = new Set("bitte mal jetzt noch der die das den dem des ein eine einen einem einer eines ich du mir mich uns wir will mochte sollst kannst mochten und oder fur von vom zu zum zur auf an am in im mit ohne uber nach seiner seinem seine ihre ihrer ihren sein aus statt gegen josan wily willy heute sind ist nicht".split(" "));
 const PARTIKEL = new Set(["ein", "an", "vor", "zu", "ab", "aus", "hoch", "fest", "zusammen", "zuruck", "nach", "um", "bei"]);
 /** « Trag … ein » et « … eintragen » : un seul verbe ; « Such », « Suche », « suchen » : un seul mot. */
 const stamm = (w) => { let s = w; for (let i = 0; i < 3; i += 1) { const k = s.replace(/(?:ungen|ung|ens|en|es|er|em|e|n|s|t)$/u, ""); if (k.length < 4) break; s = k; } return s.slice(0, 9); };
@@ -50,13 +50,14 @@ export const SCHIRM_NAME = Object.freeze({
 /** D'autres mots pour le même écran, comme on les dit. */
 const AUCH = Object.freeze({ plan: ["Plan", "Dienstplan", "Einsatzplan"], fzliste: ["Fahrzeuge", "Fuhrpark", "Autos"], todos: ["Aufgaben"], ln: ["LN", "LNW"], msgs: ["Nachrichten"], projekte: ["Projekte", "Nachträge", "Projekt"], fuel: ["Tanken"], stamm: ["Personal", "Mitarbeiter"], dokumente: ["Dokumente"], qmcockpit: ["Qualität"], finanzen: ["Finanzen", "Erlöse"], unbest: ["Unbestätigt"], rentab: ["Rentabilität"], statzuord: ["Kostenzuordnung"], abweichungen: ["Abweichungen", "Maßnahmen"], lohn: ["Lohn", "Löhne"], lohnauto: ["Lohnabzüge", "Abzüge", "Lohnabzug"], loehne: ["Stundensätze", "Stundenlohn", "Lohnsätze"], fzprotokoll: ["Protokolle"], fzwartung: ["TÜV", "Wartung"], unterkunft: ["Unterkünfte"], fahrgemeinschaft: ["Fahrgemeinschaften"], postfach: ["Postfach"], medizinisch: ["Medizinische Unterlagen"], psakleidung: ["PSA"], berichte: ["Bericht"] });
 const eng = (s) => normalisieren(txt(s)).replace(/[^a-z0-9]+/g, "");
-let _schirme = null;
-const OEFFNE = /^(?:bitte\s+)?(?:öffne?|oeffne|geh\w*|spring\w*|wechs\w+|bring\s+mich|mach\w*|starte?)\s+(?:bitte\s+)?(?:mir\s+)?(?:(?:zu|zum|zur|in|ins|auf|nach|den|die|das|dem|der|meine?n?|bereich|seite|schirm|bildschirm)\s+)*(.+?)(?:\s+(?:auf|bitte))*[.!]*$/iu;
+let _schirme = null; const MIT_MONAT = /\s+(?:(?:für|im|vom|des)\s+)?(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?:\s+20\d\d)?$/iu;
+const OEFFNE = /^(?:bitte\s+)?(?:öffne?|oeffne|geh\w*|spring\w*|wechs\w+|bring\s+mich|mach\w*|starte?|zeige?)\s+(?:bitte\s+)?(?:mir\s+)?(?:(?:zu|zum|zur|in|ins|auf|nach|den|die|das|dem|der|meine?n?|bereich|seite|schirm|bildschirm)\s+)*(.+?)(?:\s+(?:auf|bitte))*[.!]*$/iu;
 /** « Öffne den Lohn-Monat », « Geh zum Wochenplan » : l'écran nommé, tel qu'il s'appelle dans le menu. Un mot de plus, et ce n'est plus seulement un écran. */
 function schirmWort(t) {
   const m = OEFFNE.exec(t); if (!m || (/^mach/iu.test(t) && !/\sauf[.!]*$/iu.test(t))) return null;
   if (!_schirme) { _schirme = new Map(); for (const [v, l] of Object.entries(AUCH)) for (const w of l) _schirme.set(eng(w), v); for (const [v, n] of Object.entries(SCHIRM_NAME)) _schirme.set(eng(n), v); }
-  const v = _schirme.get(eng(m[1])); return v ? { id: null, satz: t, ansicht: v, regel: null, genau: true, schirm: true } : null;
+  const v = _schirme.get(eng(m[1])) || _schirme.get(eng(m[1].replace(MIT_MONAT, "")));   // « Zeig mir den Lohn-Monat November » : le mois dit ne change pas l'écran
+  return v ? { id: null, satz: t, ansicht: v, regel: null, genau: true, schirm: true } : null;
 }
 
 /** Un ordre du catalogue que rien d'autre ne prépare : son écran, plutôt qu'une réponse à côté. */
@@ -74,5 +75,5 @@ export function schirmAuf(befehl, { kontext = null, kat = null, frei = true } = 
   if (!darf) return { ziel: null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [], saetze: [satz(`Das geht im Bereich „${name}“. Er gehört nicht zu deinem Profil.`, { kopf: true })] } };
   const ziel = { ...s.args, view }; delete ziel.ziel;
   return { ziel: frei ? ziel : null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [{ id: view, art: "navigation", ziel, text: `${name} öffnen` }],
-    saetze: [satz(frei ? `Ich öffne „${name}“.` : `Das geht im Bereich „${name}“.`, { kopf: true }), ...(kat && !kat.schirm ? [satz("Dort machst du es selbst. Josan hat nichts geändert.")] : [])] } };
+    saetze: [satz(frei ? `Ich öffne „${name}“.` : `Das geht im Bereich „${name}“.`, { kopf: true }), ...(kat && !kat.schirm ? [satz("Dort machst du es selbst. Wily hat nichts geändert.")] : [])] } };
 }

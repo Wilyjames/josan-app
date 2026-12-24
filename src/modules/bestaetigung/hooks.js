@@ -17,7 +17,7 @@ import { bestaetigungRepository, rueckRepository, CONF_KEY, CONF2_KEY } from "./
 // ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
 import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus, antwortProjektion, wocheNachZellenBestaetigen } from "./befehle.js"; import { maeClientAn } from "./maeClient.js";   // D5 (39) : sous mae:client, une écriture par nom de CELLULE (M3)
-import { unbestaetigteZeilen, faelleZuTun } from "./rueck.js"; import { nichtAntretenPruefer } from "../abwesenheit/trittAn1224.js"; import { usePersonenLage } from "../abwesenheit/usePersonenLage1224.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { bestaetigungVersionDeponieren, BESTAETIGUNG_VERSION_SCHLUESSEL } from "../v2/quellen/bestaetigungVersion.js"; import { schalterAn as bvSchalterAn } from "../../lib/schalterKarte.js";   // A15 (QUELLEN) : fix:bestaetigung_version_1219, AUS = rien déposé
+import { unbestaetigteZeilen, faelleZuTun } from "./rueck.js"; import { geltendeAntworten } from "../../lib/planung/absageImPlan1223.js"; import { nichtAntretenPruefer } from "../abwesenheit/trittAn1224.js"; import { usePersonenLage } from "../abwesenheit/usePersonenLage1224.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { bestaetigungVersionDeponieren, BESTAETIGUNG_VERSION_SCHLUESSEL } from "../v2/quellen/bestaetigungVersion.js"; import { schalterAn as bvSchalterAn } from "../../lib/schalterKarte.js";   // A15 (QUELLEN) : fix:bestaetigung_version_1219, AUS = rien déposé
 import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js"; import { antwortGehalten, kollisionGehaltenAn, wocheGehalten } from "./kollisionGehalten.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
@@ -196,11 +196,11 @@ export function useUnbestaetigt(week, { waState } = {}) {
     enabled: !!tag,
   });
   const daten = q.data || { rueck: [], faelle: [], erinnerungen: {} }; const ungelesen = !!useLeseFehler([CONF_KEY, CONF2_KEY]) && antwortenUngelesen(); const lage = usePersonenLage();   // 24.12 : Anträge und Personal, die der Host schon hält
-
+  const gilt = useMemo(() => geltendeAntworten({ week, statusMap: best.statusMap, msgs: lage.msgs, mitarbeiter: lage.mitarbeiter }), [week, best.statusMap, lage.msgs, lage.mitarbeiter]);   // 24.12 : « ✋ ABSAGE » nach einem Ja ist ein Nein
   const zeilen = useMemo(
-    () => unbestaetigteZeilen(week, best.statusMap, { waState: waState || {}, erinnerungen: daten.erinnerungen, nichtAntreten: week ? nichtAntretenPruefer({ monday: week.monday, lage, beendet: false }) : null }),
+    () => unbestaetigteZeilen(week, gilt, { waState: waState || {}, erinnerungen: daten.erinnerungen, nichtAntreten: week ? nichtAntretenPruefer({ monday: week.monday, lage, beendet: false }) : null }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [week, best.statusMap, q.data, waState, best.minute, lage]   // rev 11.11 (D4) : « überfällig », tri et badge suivent l'heure (battement d'une minute)
+    [week, gilt, q.data, waState, best.minute, lage]   // rev 11.11 (D4) : « überfällig », tri et badge suivent l'heure (battement d'une minute)
   );
 
   return useMemo(() => {
@@ -216,7 +216,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
       zeilen,                       // MA en attente (offen/pendeln/geändert)
       rueck: daten.rueck, offeneRueck,
       faelle: daten.faelle, offeneFaelle,
-      statusMap: best.statusMap,
+      statusMap: gilt,
       // §3.4 — la Disposition doit distinguer « il ne répond pas » de « on
       // vient de lui ajouter une Schicht après qu'il a confirmé sa semaine ».
       neueSeit: best.neueSeit,
@@ -224,5 +224,5 @@ export function useUnbestaetigt(week, { waState } = {}) {
       refresh,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tag, zeilen, q.data, q.isLoading, best.laedt, best.statusMap, ungelesen]);
+  }, [tag, zeilen, q.data, q.isLoading, best.laedt, best.statusMap, gilt, ungelesen]);
 }

@@ -54,7 +54,7 @@ const BUCH = [
   { id: "a5", titel: "Altauftrag", stand: "verworfen", stufe: "vorbereiten", person: "Demo-Konto", grund: "doppelt", zeit: "2026-11-24T08:00:00Z", geaendert: "2026-11-24T12:00:00Z" },
   { id: "a6", titel: "Urlaubsantrag weiterleiten", stand: "offen", stufe: "vorbereiten", person: "Demo-Konto", zeit: "2026-11-24T11:00:00Z" },
 ];
-const buchSpeicher = (liste = BUCH) => ({ getItem: (k) => (k === AUFTRAEGE_KEY ? JSON.stringify(liste) : null), setItem: () => { throw new Error("Josan schreibt hier nichts"); } });
+const buchSpeicher = (liste = BUCH) => ({ getItem: (k) => (k === AUFTRAEGE_KEY ? JSON.stringify(liste) : null), setItem: () => { throw new Error("Wily schreibt hier nichts"); } });
 
 afterEach(() => { karte(null); });
 
@@ -213,7 +213,7 @@ describe("② sources", () => {
   };
   const importe = (q) => [...q.matchAll(/(?:from\s+|import\s*\(\s*)["']([^"']+)["']/g)].map((m) => m[1]);
 
-  it("Josan n'a aucune porte d'écriture : josan.js et la carte n'importent ni dépôt, ni hooks, ni client, ni RPC", () => {
+  it("Wily n'a aucune porte d'écriture : josan.js et la carte n'importent ni dépôt, ni hooks, ni client, ni RPC", () => {
     const ohneKommentar = (q) => q.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
     for (const f of ["josan.js", "components/JosanAbendKarte.jsx"]) {
       const q = ohneKommentar(lesen(f));
@@ -298,7 +298,7 @@ describe("③ rendu réel (react-dom/server)", async () => {
     karte(JOSAN);
     const h = html(BASIS_BERICHT);
     expect(h).toContain('data-anker="tagesbericht.josan"');
-    expect(h).toContain("Josan · Dein Tag");
+    expect(h).toContain("Wily · Dein Tag");
     expect(h).toContain("Vorschlag – nicht gespeichert");
     expect(h).toContain('aria-expanded="false"');
     expect(h).toContain(">Vorschlag ansehen<");
@@ -410,7 +410,7 @@ describe("④ comportement (miniHooks)", async () => {
     await ruhe();
   };
 
-  it("Josan n'écrit jamais seul : carte ouverte, lignes montrées, 10 s d'attente → aucun envoi, aucun champ touché", async () => {
+  it("Wily n'écrit jamais seul : carte ouverte, lignes montrées, 10 s d'attente → aucun envoi, aucun champ touché", async () => {
     umgebung(); k2(JOSAN);
     const e = el();
     let b = await oeffnen(e);
@@ -516,11 +516,11 @@ describe("④ comportement (miniHooks)", async () => {
     expect({ status: tag.status, von: tag.von, bis: tag.bis }).toEqual({ status: "homeoffice", von: "07:45", bis: "16:15" });
   });
 
-  it("livre illisible : « nicht gelesen », jamais « rien fait » ; aucune écriture dans le livre de Josan", async () => {
+  it("livre illisible : « nicht gelesen », jamais « rien fait » ; aucune écriture dans le livre de Wily", async () => {
     umgebung(); k2(JOSAN);
-    D.buch = { getItem: () => "{kaputt", setItem: () => { throw new Error("Josan schreibt hier nichts"); } };
+    D.buch = { getItem: () => "{kaputt", setItem: () => { throw new Error("Wily schreibt hier nichts"); } };
     const b = await oeffnen(el());
-    expect(text(b)).toContain("Josans Auftragsbuch wurde nicht gelesen.");
+    expect(text(b)).toContain("Wilys Auftragsbuch wurde nicht gelesen.");
     expect(text(b)).not.toContain("nichts vorzuschlagen");
     expect(D.schreib).not.toHaveBeenCalled();
   });

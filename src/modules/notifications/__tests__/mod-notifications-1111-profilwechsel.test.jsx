@@ -39,7 +39,7 @@ const knopf = (b) => alle(b, (x) => x.props && x.props["data-anker"] === "schale
 beforeEach(() => {
   zellenLeeren(); welt.bereit = true;
   vi.stubGlobal("window", { location: { href: "https://app.example/" } });
-  vi.stubGlobal("document", { title: "Josan" });
+  vi.stubGlobal("document", { title: "Wily" });
 });
 afterEach(() => { vi.unstubAllGlobals(); });
 

@@ -1,5 +1,5 @@
 // ZWILLING NEU — les pièces réelles de faelle.js : le client de l'app, le moteur du direct sans changement, les sonnettes de l'app, la garde par compte.
-import { supabase } from "../../../supabase.js";
+import { supabase } from "../../../supabase.js"; import { gelesenLeihen } from "../../../lib/nurNeues1224.js";
 import { horchen } from "../../planspielFassung/host/horchen.js";
 import { readFromKarte } from "../../../data/backendFlag.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -35,7 +35,7 @@ export function berechnetPorten(profil) {
   let zu = false;
   const laden = async () => {
     await nachDerStadt(); if (zu) return { teile: [] };   // Z1 24.12 : die offene Stadt deckt diese Liste ganz ; ihre Seite und ihre Lesung gehen vor
-    const w = arbeiterNeu({ profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), vorrat: leihgabe, rechte: () => (schalterAn("zwilling:rechte_geliehen_1223") ? rechteLeihgabe() : null), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
+    const w = arbeiterNeu({ profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), vorrat: leihgabe, rechte: () => (schalterAn("zwilling:rechte_geliehen_1223") ? rechteLeihgabe() : null), gelesen: gelesenLeihen, huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
       sitzung: async () => { const { data } = await supabase.auth.getSession(); return data ? data.session : null; },
       aufSitzung: (f) => { const { data } = supabase.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe(); } });
     A = w; const tabellen = await w.bereit; if (tabellen) return { teile: [{ tabellen }] };

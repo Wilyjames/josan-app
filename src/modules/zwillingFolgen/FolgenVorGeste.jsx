@@ -20,8 +20,9 @@ import { aktuellerLeser } from "../v2/anschluss/sicht.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
+import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt } from "./kette.js";
 
-const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
+const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
 .zfg[data-art=ruhig] svg{flex:none;color:var(--akzent-tx)}
 .zfg[data-art=rechnet]{color:var(--tx-muted)}
@@ -45,7 +46,23 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0 0;
 .zfg-auf p.zfg-leise{color:var(--tx-muted)}
 .zfg-auf .zfg-tun{margin-top:12px;padding-bottom:4px}
 .zfg-mehr{margin-top:8px}
-@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun button{flex:1 1 auto;min-width:0;min-height:44px;padding-inline:10px}.zfg-auf li{flex-direction:column;gap:0}}`;
+@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun button{flex:1 1 auto;min-width:0;min-height:44px;padding-inline:10px}.zfg-auf li{flex-direction:column;gap:0}}
+.zfg-blatt{box-sizing:border-box;position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;margin:0;padding:0 16px max(12px,env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:var(--flaeche);color:var(--tinte);overflow-y:auto;overscroll-behavior:contain;text-align:left}
+.zfg-blatt::backdrop{background:rgb(4 12 20 / .5)}
+.zfg-blatt>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;margin:0 -16px;padding:12px 8px 8px 16px;border-bottom:1px solid var(--linie-weich);background:var(--flaeche)}
+.zfg-blatt>header .zfg-satz{gap:2px 10px}
+.zfg-zu{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--tx-body);font-size:var(--fs-xl);line-height:1}
+.zfg-blatt .zfg-auf{margin:0;border:0}
+.zfg-blatt .zfg-auf>.zfg-tun{position:sticky;bottom:calc(-1 * max(12px,env(safe-area-inset-bottom)));margin:8px -16px 0;padding:10px 16px 12px;border-top:1px solid var(--linie-weich);background:var(--flaeche)}`;
+
+/** Am Telefon öffnet « Ansehen » ein Blatt über dem Schirm (die Liste der Anträge ist eine Box, sie schnitt die Antwort ab) ; am Schreibtisch bleibt es an seiner Stelle. */
+const amTelefon = () => { try { return window.matchMedia("(max-width:620px)").matches && typeof HTMLDialogElement !== "undefined" && !!HTMLDialogElement.prototype.showModal; } catch { return false; } };
+function Blatt({ kopf, onZu, children }) {
+  const ref = useRef(null);
+  useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => { if (d && d.open) d.close(); }; }, []);
+  return <dialog ref={ref} className="zfg-blatt" aria-label={tt("Was das auslöst")} onCancel={(e) => { e.preventDefault(); onZu(); }} onClick={(e) => { if (e.target === e.currentTarget) onZu(); }}>
+    <header>{kopf}<button type="button" className="zfg-zu" aria-label={tt("Schließen")} onClick={onZu}>×</button></header>{children}</dialog>;
+}
 
 const profilJetzt = () => { try { const a = verlaufAkteur(); return (a && a.drole) || ""; } catch { return ""; } };
 /** Ce que ce profil peut faire de la ligne : la lire (droit au plan), prendre la solution (écrit au plan), voir les montants, ouvrir la ville. */
@@ -57,7 +74,7 @@ export function rechteJetzt(profil = profilJetzt()) {
 }
 
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen" }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -73,44 +90,50 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   </>);
   const zeilen = (plan && plan.zeilen) || [], klaeren = (plan && plan.klaeren) || [];
   const tun = <div className="zfg-tun">
-    {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt("Übernehmen")}</button> : null}
+    {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
     <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
     {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
   </div>;
+  const blatt = auf && amTelefon();
+  const satz = <div className="zfg-satz" role="status">
+    {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
+    <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}</b> : tt(sicht.loesung.satz)}</span>
+  </div>;
+  const detail = auf ? <div className="zfg-auf" data-anker="zwilling.folgen.auf">
+    {zeilen.length > 0 && <><h4>{tt("Die Lösung, Schritt für Schritt")}</h4><ul>{zeilen.map((z) => (
+      <li key={z.id}><span className="zfg-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span><span>{z.ort}</span>
+        <span><span className="zfg-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span></li>))}</ul></>}
+    {klaeren.length > 0 && <><h4>{tt("Noch zu klären")}</h4>{klaeren.map((k, i) => <p key={i}>{tt(k.text)}</p>)}</>}
+    {sicht.teile.length > 0 && <><h4>{tt("Was das auslöst")}</h4><ul>{sicht.teile.map((t) => (
+      <li key={t.key} data-bedingung={t.key}><span className="zfg-label">{tt(t.label)}</span><span>{tt(t.text)}</span></li>))}</ul></>}
+    {sicht.wer.length > 0 && <><h4>{tt("Wer davon erfährt")}</h4>{sicht.wer.map((t, i) => <p key={i}>{tt(t)}</p>)}</>}
+    {sicht.kosten ? <><h4>{tt("Kosten")}</h4><p data-anker="zwilling.folgen.kosten">{tt(sicht.kosten)}</p></> : null}
+    {sicht.nichtGelesen.length > 0 && <p className="zfg-leise">{tt("Nicht gelesen")}: {sicht.nichtGelesen.map((x) => tt(x)).join(", ")}. {tt("Die Rechnung gilt ohne sie.")}</p>}
+    <p className="zfg-leise">{tt("Gerechnet, nicht ausgeführt. Du entscheidest.")}</p>
+    {tun}
+    {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
+  </div> : null;
   return (<>
     <style>{CSS}</style>
     <section className="zfg no-print" data-anker="zwilling.folgen" data-art="folgen" data-geste={geste} aria-label={tt("Was das auslöst")}>
       <div className="zfg-kopf">
-        <div className="zfg-satz" role="status">
-          {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
-          <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}</b> : tt(sicht.loesung.satz)}</span>
-        </div>
-        {auf ? null : tun}
+        {satz}
+        {auf && !blatt ? null : tun}
       </div>
-      {auf && <div className="zfg-auf" data-anker="zwilling.folgen.auf">
-        {zeilen.length > 0 && <><h4>{tt("Die Lösung, Schritt für Schritt")}</h4><ul>{zeilen.map((z) => (
-          <li key={z.id}><span className="zfg-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span><span>{z.ort}</span>
-            <span><span className="zfg-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span></li>))}</ul></>}
-        {klaeren.length > 0 && <><h4>{tt("Noch zu klären")}</h4>{klaeren.map((k, i) => <p key={i}>{tt(k.text)}</p>)}</>}
-        {sicht.teile.length > 0 && <><h4>{tt("Was das auslöst")}</h4><ul>{sicht.teile.map((t) => (
-          <li key={t.key} data-bedingung={t.key}><span className="zfg-label">{tt(t.label)}</span><span>{tt(t.text)}</span></li>))}</ul></>}
-        {sicht.wer.length > 0 && <><h4>{tt("Wer davon erfährt")}</h4>{sicht.wer.map((t, i) => <p key={i}>{tt(t)}</p>)}</>}
-        {sicht.kosten ? <><h4>{tt("Kosten")}</h4><p data-anker="zwilling.folgen.kosten">{tt(sicht.kosten)}</p></> : null}
-        {sicht.nichtGelesen.length > 0 && <p className="zfg-leise">{tt("Nicht gelesen")}: {sicht.nichtGelesen.map((x) => tt(x)).join(", ")}. {tt("Die Rechnung gilt ohne sie.")}</p>}
-        <p className="zfg-leise">{tt("Gerechnet, nicht ausgeführt. Du entscheidest.")}</p>
-        {tun}
-        {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
-      </div>}
+      {blatt ? <Blatt kopf={satz} onZu={onAuf}>{detail}</Blatt> : detail}
     </section>
   </>);
 }
 
 /**
  * @param geste   un nom de ereignis.js#GESTEN ; `daten` : ce que l'écran tient déjà (antrag …)
+ * @param still   dans une liste (une ligne par carte) : seulement quand le geste touche quelque chose ; ni « rechnet », ni « nichts betroffen »
+ * @param sonst   la phrase quand le moteur ne lit pas le geste (ligne demandée par un clic) ; sans elle : silence
+ * @param kette   Anträge : « Übernehmen » devient « Genehmigen und Ersatz übernehmen » (kette.js) ; sans bouton du geste à côté : la feuille seule, comme avant
  * @param mehr    l'aperçu d'hier : montré seul tant que rien n'est lu, sous « Ansehen » ensuite. Rien n'est perdu.
  * @param rechnen, uebergeben, oeffnen, rechte, preis   portes de banc (défaut : rechnen.js, chargé à la demande)
  */
-export default function FolgenVorGeste({ geste, daten, mehr = null, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
+export default function FolgenVorGeste({ geste, daten, mehr = null, still = false, sonst = "", kette = false, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
   const R = useMemo(() => rechte || rechteJetzt(), [rechte]);
   const q = useMemo(() => (R.lesen ? ereignisseAus(geste, daten) : null), [R.lesen, geste, daten]);
   const schluessel = gesteSchluessel(q);
@@ -134,14 +157,25 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, toast = () =
   const e = erg.k === schluessel ? erg.e : undefined;
   const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel) }) : null), [e]);
   const plan = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
+  const mitKette = kette && (geste === "urlaub" || geste === "krank") && !!(daten && daten.antrag && daten.antrag.id != null);
   if (!q) return mehr;                                             // geste inconnu, ou pas le droit de lire le plan : l'écran d'hier
-  if (e === undefined) return <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
-  if (!sicht) return mehr;                                         // pas lu, ou refusé par le moteur : l'écran d'hier, rien d'inventé
-  const nehmen = async () => {
+  if (e === undefined) return still ? mehr : <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
+  if (!sicht && sonst && !still) return <FolgenZeile sicht={{ art: "ruhig", satz: sonst }} geste={geste} mehr={mehr} />;   // demandé par un clic : une réponse, même « pas lu »
+  if (!sicht || (still && sicht.art === "ruhig")) return mehr;                                         // pas lu, ou refusé par le moteur : l'écran d'hier, rien d'inventé
+  const nehmen = async (ev) => {
+    const knopf = mitKette ? gesteKnopf(ev && ev.currentTarget) : null;
     const g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
     if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
     try {
       const f = uebergeben || (await import("./rechnen.js")).folgenUebergeben;
+      if (knopf) {   // la chaîne : le geste d'abord (son bouton, ses questions), la feuille de la solution dès qu'il est dans l'app
+        const ort = globalThis.location ? globalThis.location.pathname : "", ST = await import("../../lib/storage.js");
+        knopf.click();
+        const k = await nachGeste({ takt: 1500, istDa: async () => antragGenehmigt({ antraege: await ST.sGet("state:antraege", null) }, daten.antrag.id), bleibt: () => !globalThis.location || globalThis.location.pathname === ort,
+          dann: () => f({ ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }) });
+        if (k.art === "offen" && !k.wert) toast(tt("Genehmigt. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung."), "err");
+        return;
+      }
       if (!(await f({ ...g, titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
@@ -151,7 +185,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, toast = () =
       if (!f(q.ziel)) toast(tt("Der Digitale Zwilling lässt sich gerade nicht öffnen."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  return <FolgenZeile sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
+  return <FolgenZeile nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
     onNehmen={R.nehmen ? nehmen : null} onStadt={e.stadt ? stadt : null} />;
 }
 

@@ -109,7 +109,11 @@ describe("la carte du vehicule", () => {
     expect(html).toContain("In Ordnung");
     expect(html).toContain("Punkte");
     expect(html).toContain("Kilometer");
-    expect(html).toContain("nicht gemessen");
+    expect(html).toContain("nicht gelesen");
+    // N6 24.12 : gelesen und leer ist ein anderes Wort, und ein gelesener Wert steht als Zahl da
+    const g = effizienzAnzeige(FZ[0], { periodeTage: 30, einsatzTage: 30, kostenMonat: 0, pannen: 0, km: 120, kmFahrten: 3, liter: null, personenSchnitt: null, stillstandTage: 0 });
+    const h2 = renderToStaticMarkup(<FahrzeugEffizienz e={g} />);
+    expect(h2).toContain("120 km in 3 erfassten Fahrten"); expect(h2).toContain("nicht eingetragen"); expect(h2).not.toMatch(/nicht gelesen|nicht gemessen/);
   });
   it("sans score, rien ne s affiche", () => {
     expect(renderToStaticMarkup(<FahrzeugEffizienz e={null} />)).toBe("");

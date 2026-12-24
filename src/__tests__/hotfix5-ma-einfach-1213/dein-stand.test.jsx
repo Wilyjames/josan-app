@@ -8,6 +8,7 @@
 //   ③ l'ordre de Heute au téléphone (HOTFIX 11.11 de la propriétaire) ne bouge pas : la carte est collée à l'en-tête.
 //  Données inventées (seed de DEV).
 // ============================================================
+import { nameVorher } from "../wily-1224/_nameVorher.js";   // WILY-1224 : l'empreinte d'avant se prend avec l'ancien nom
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { ohneInfo1223 } from "../_heute-info-1223.js";
 import { createHash } from "node:crypto";
@@ -26,7 +27,7 @@ const { heuteSeed } = await import("../../modules/ma-design/vorschau/heuteSeed.j
 
 // Les empreintes de Heute en prod (banc K2, k2-mein-zwilling-ma-1205/mein-zwilling-ma.test.jsx, constante HIER) : même seed, même horloge.
 const HIER = { vor: "e28f4c4a7e0af6a605000968fa9346a4", laeuft: "de4bb7c26701211ffddbd7556a472d91", nach: "87103a1740f35a18558c50e042346bb9", frei: "25a6f155ed171c729d966d42ac35d41f" };
-const md5 = (s) => createHash("md5").update(s).digest("hex");
+const md5 = (s) => createHash("md5").update(nameVorher(s)).digest("hex");
 const karte = (k) => { schalterLeserSetzen(() => k); _readFromFuerBank(k); };
 const ZW = { "zwilling:mein_zwilling_ma_1205": "an", "zwilling:raccord_7_1213": "an" };
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-09T09:30:00")); });

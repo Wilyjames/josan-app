@@ -32,7 +32,9 @@ const BASIS_SHA = "2cfbe7e8a3";
 const BASIS_FUER = { "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": "429a83a5f6" };
 // REPRISE K8c (registre Z · E8, 15.12) : la ligne de KetteResteKarte passe en plus la KW du curseur (kw=…), lue seulement
 // sous hotfix:lesbar_1215. Ce complément de ligne est posé sur la copie de base — remplacement exact, présent une seule fois.
-const BASIS_ZUSATZ = { "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": [["kette={kette} soll={soll} /> : null}{/* AUTO-LN", "kette={kette} soll={soll} kw={kwText(r.fenster ? r.fenster.montag : null, r.fenster ? r.fenster.bis : null)} /> : null}{/* AUTO-LN"]] };
+// WILY-1224 (ordre du Chef, 24.12.) : la ligne « Mehr » et le titre des Aufträge portent le nouveau nom de l'assistant.
+const ALT = ["Jo", "san"].join("");   // le nom dans la copie de base ; en deux morceaux, un remplacement de texte dans tout le dépôt ne l'emporte plus
+const BASIS_ZUSATZ = { "src/modules/smart/components/Lage.jsx": [["{tt(\"Vorschau, Dossiers, " + ALT + "\")}", "{tt(\"Vorschau, Dossiers, Wily\")}"], ["aria-label={tt(\"Deine Aufträge an " + ALT + "\")}", "aria-label={tt(\"Deine Aufträge an Wily\")}"], [">{tt(\"Deine Aufträge an " + ALT + "\")}<", ">{tt(\"Deine Aufträge an Wily\")}<"]], "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": [["kette={kette} soll={soll} /> : null}{/* AUTO-LN", "kette={kette} soll={soll} kw={kwText(r.fenster ? r.fenster.montag : null, r.fenster ? r.fenster.bis : null)} /> : null}{/* AUTO-LN"]] };
 const PROD = JSON.parse(fs.readFileSync(path.join(HIER, "fixtures/carte-prod-zpkey-plus5.json"), "utf8"));
 for (const k of ["hotfix:machbarkeit_paar_1215", "hotfix:lesbar_1215", "hotfix:regler_messung_1215"]) PROD[k] = "an";
 const AUS_WERTE = [undefined, "aus", "AN", ""];

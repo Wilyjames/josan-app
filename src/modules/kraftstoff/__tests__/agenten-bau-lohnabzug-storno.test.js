@@ -107,13 +107,13 @@ describe("PORTE — un Lohnabzug confirmé se reprend, par une contre-écriture"
       id, grund: "  ", bearbeiter: "Irina Lohn", rolle: "lohn" }))
       .rejects.toThrow(/Grund ist Pflicht/);
 
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Wily", rolle: "master" });
     await expect(kraftstoffRepository.lohnabzugStornieren({
       id, grund: MOTIF, bearbeiter: "Irina Lohn", rolle: "lohn" }),
     "le mois de paie est fermé : la retenue ne se rejoue pas dans le dos de la clôture")
       .rejects.toThrow(new RegExp(MONAT));
     await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur Abzug",
-      akteur: "Frau Josan", rolle: "master" });
+      akteur: "Frau Wily", rolle: "master" });
 
     await kraftstoffRepository.lohnabzugStornieren({
       id, grund: MOTIF, bearbeiter: "Irina Lohn", rolle: "lohn" });

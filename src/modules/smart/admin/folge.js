@@ -25,7 +25,7 @@ const REGELN = Object.freeze([
   [/^abwesenheit-abgleich-server$/, "Wer abwesend ist, bleibt länger im Plan."],
   [/^team-anforderung-auto-erinnern$/, "Team-Anforderungen werden nicht angemahnt."],
   [/^notify-auto-taeglich$/, "Mitarbeiter bekommen ihre tägliche Erinnerung nicht."],
-  [/^(erinnerungen-verarbeiten|josan-wachen|smart-dauerauftraege)$/, "Erinnerungen und Daueraufträge an Josan bleiben liegen."],
+  [/^(erinnerungen-verarbeiten|josan-wachen|smart-dauerauftraege)$/, "Erinnerungen und Daueraufträge an Wily bleiben liegen."],
   [/^waechter-uhr$/, "Fristen und Erinnerungen bleiben liegen."],
   [/^tagesbericht-auto-/, "Niemand wird an den Tagesbericht erinnert."],
   [/^komm-autopilot-/, "Nachrichten werden nicht von allein vorbereitet."],

@@ -47,7 +47,7 @@ describe("les neuf écrans, mêmes chiffres", () => {
     }
     expect(M.sollJeGlieder(d.soll.soll)[6].wert).toBe(0.95);   // le défaut d'hier : la valeur de départ, sans l'historique
   });
-  it("Ist prouvé et ouvert : Lage V2, Steuerung, Planspiel et Josan ne montrent jamais l'ouvert comme freigegeben", async () => {
+  it("Ist prouvé et ouvert : Lage V2, Steuerung, Planspiel et Wily ne montrent jamais l'ouvert comme freigegeben", async () => {
     const M = await lade(MIT, JETZT), d = daten(), q = M.wocheQuelle(d, [], HEUTE, "woche"), s = M.standBauen({ daten: d, faelle: [], heute: HEUTE, jetzt: new Date(JETZT) }), v2 = M.kette7(M.lageErgebnis(d, [], HEUTE).kette), jo = M.ketteFuerJosan(d, HEUTE, "woche");
     const st = M.ketteZiele(M.ketteBerechnen(flach(d), [], HEUTE), M.sollGemeinsam(d, HEUTE)); let mitOffen = 0;
     for (const g of q.glieder) {
@@ -67,7 +67,7 @@ describe("les neuf écrans, mêmes chiffres", () => {
     expect(engpassNachSoll(k, { 3: { wert: 0.98 } }).luecke_h).toBe(5.9);
     const A = await lade(PROD, JETZT); void A; expect((await import("../../../../../zwillingRegler/q1Konzept/q1Konzept.js")).engpassNachSoll(k, { 3: { wert: 0.98 } }).luecke_h).toBe(5.8);   // AUS : la valeur d'hier
   });
-  it("Josan : mêmes heures, même goulot, les jours comptés ; pas lu = aucun chiffre ; AUS = la phrase d'hier", async () => {
+  it("Wily : mêmes heures, même goulot, les jours comptés ; pas lu = aucun chiffre ; AUS = la phrase d'hier", async () => {
     const M = await lade(MIT, JETZT), d = daten(), q = M.wocheQuelle(d, [], HEUTE, "woche"), w = josanWelt(M, d), p = { drole: "chefin", text: "Was ist der Engpass?", absichten: [] };
     const eng = M.J.leseEngpass(p, w), alle = M.J.leseGlieder({ ...p, text: "Soll und Ist der Kette?" }, w), T = (h) => `${String(h).replace(".", ",")} Std.`;
     expect(eng.kopf).toContain(`${q.engpass.nr}. ${q.engpass.label}`); expect(eng.kopf).toContain(T(q.engpass.stunden)); expect(eng.kopf).toContain("07.12.–11.12., bis jetzt"); expect(eng.kopf).not.toContain("letzte Woche");

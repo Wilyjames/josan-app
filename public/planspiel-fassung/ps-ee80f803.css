@@ -3493,5 +3493,9 @@ html.ruhe #rahmen #szene:before{background:linear-gradient(#07131ecc 0,#07131e00
 /* 24.12. (gesehen von CSS-BUERO bei 768) : während des Lesens stand « 61 fehlen noch » ohne Abstand an der Uhrzeit */
 @media(max-width:950px){html.ruhe #rahmen #zband.direkt .zb2z .dz2>span+span{margin-inline-start:7px}}
 @media(max-width:740px){html.ruhe #rahmen #zband.direkt .zb2z .dz2.dzk>span+span{margin-inline-start:0}}
+/* Mit der Stadt sprechen (T1, stadt-sprechen.js): Die Stadt handelt, Josans Antwort rückt an den Rand, damit man die Stadt sieht. Farben, Abstände und Rundungen des Hauses. */
+#fenster.josanrand{position:fixed;inset:96px 24px auto auto;margin:0;width:min(440px,calc(100vw - 48px));max-height:calc(100dvh - 120px);overflow:auto;transform-origin:100% 0}
+#fenster.josanrand::backdrop{background:transparent;animation:none}
+@media(max-width:950px){#fenster.josanrand{inset:auto 0 0;width:100%;max-width:none;max-height:46dvh;border-radius:var(--r3) var(--r3) 0 0;border-width:1px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom));transform-origin:50% 100%}}
 
 #zurApp{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}#zurApp span{font-size:22px;line-height:1;color:#ffe1a0;opacity:.8}#zurApp:hover span,#zurApp:focus-visible span{opacity:1}#zurApp:focus-visible{outline:2px solid #83baff;outline-offset:2px}

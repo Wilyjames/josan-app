@@ -33,7 +33,7 @@ const ZEILEN = [
   ["D5.assistent.dauerauftragVorbereiten", "assistent.vorbereiten", "Dauerauftrag zur Fälligkeit vorbereiten", SELBST],
   ["D5.assistent.dauerauftragVorbereiten", "assistent.vorbereitungAntworten", "Auf die Vorbereitung antworten", ASSISTENT],
   ["D5.assistent.dauerauftragVorbereiten", "assistent.dauerauftraegeSichern", "Daueraufträge sichern", ASSISTENT],
-  ["D4.assistent.lernen", "assistent.rueckmeldungGeben", "Rückmeldung an Josan geben", ASSISTENT],
+  ["D4.assistent.lernen", "assistent.rueckmeldungGeben", "Rückmeldung an Wily geben", ASSISTENT],
   ["D4.assistent.lernen", "assistent.lernenZuruecksetzen", "Gelerntes zurücksetzen", ASSISTENT],
   // V6.netz.1 — Ablauf nommé par la ligne wasWaereKomplett.js:18 (champ gestes) : conduire le moteur du Netz.
   ["D2.tagesbericht.ablaufFuehren", "tagesbericht.ablaufDossierLeitung", "Dossier der Leitung zum Ablauf öffnen", MOTOR],

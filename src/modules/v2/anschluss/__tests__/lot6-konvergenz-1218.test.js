@@ -19,7 +19,7 @@ const JETZT = Math.floor(Date.parse("2026-12-15T11:00:00Z") / 60000);
 const welt = (s) => ({ data: { weeks: s.weeks, stammdaten: s.sd }, verfuegbarkeit: s.verf, antraege: s.antraege, qualis: s.qualis, jetzt: new Date(JETZT * 60000) });
 
 describe("① un seul calcul pour tous les consommateurs (16.4, 16.7)", () => {
-  it("écrans + Meine Signale + Josan sur le même état et le même jour : UN calcul personal", () => {
+  it("écrans + Meine Signale + Wily sur le même état et le même jour : UN calcul personal", () => {
     const s = MITTWOCH_NEIN();
     const o = { heute: HEUTE };
     echteVerdikte(s, o); echterPlan(s, o); echteDoppelbelegungen(s, o); echterVergleich(s, o); echteKrise(s, o);
@@ -28,7 +28,7 @@ describe("① un seul calcul pour tous les consommateurs (16.4, 16.7)", () => {
     v2Lage(s, o);
     expect(_laufZaehler()).toBe(1);
   });
-  it("les MÊMES ids de verdict partout : Lage, Wochenplan, Vergleich P0, Josan", () => {
+  it("les MÊMES ids de verdict partout : Lage, Wochenplan, Vergleich P0, Wily", () => {
     const s = MITTWOCH_NEIN(), o = { heute: HEUTE };
     const ids = v2Lage(s, o).verdikte.map((v) => v.id);
     expect(ids).toHaveLength(5);

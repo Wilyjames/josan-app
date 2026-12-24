@@ -1,0 +1,15 @@
+espeak-ng — Text zu Lauten (Phonemen), für die Stimme von Wily.
+
+Lizenz: GNU General Public License, Version 3 oder später. Der ganze Text steht in LIZENZ-GPL-3.0.txt, in diesem Ordner.
+
+Was hier liegt, unverändert aus dem npm-Paket „espeak-ng“ 1.0.2:
+  espeak-ng.js    (der Start des Programms)
+  espeak-ng.wasm  (das Programm mit seinen Sprachdaten)
+  Paket:  https://registry.npmjs.org/espeak-ng/-/espeak-ng-1.0.2.tgz
+  Bau und Quelltext dieses Pakets:  https://github.com/ianmarmour/espeak-ng.js
+  Quelltext von espeak-ng selbst:   https://github.com/espeak-ng/espeak-ng
+
+espeak-worker.js ist das Programm, das espeak-ng in einem eigenen Worker startet. Es steht unter derselben Lizenz (GPL-3.0-or-later).
+Die App spricht mit diesem Worker nur über Nachrichten: Text hinein, Laute heraus. Kein Ton und kein Text verlässt das Gerät.
+
+Wer den Quelltext haben möchte, findet ihn unter den Adressen oben; auf Anfrage schicken wir ihn auch zu.

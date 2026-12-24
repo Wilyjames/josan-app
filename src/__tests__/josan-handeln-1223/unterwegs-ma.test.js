@@ -44,9 +44,9 @@ const BLEIBT = ["Bin krank", "Ich bin krank", "Ich bin ab morgen krank", "Wann m
   "Mir fehlt eine Unterschrift", "Mein Lohn fehlt", "Der Schlüssel fehlt", "Welches Auto habe ich morgen?", "Wie melde ich mich krank?", "Mir fehlt ein Tankbeleg", "Ich habe den Tankbeleg verloren", "Danke", "Guten Morgen",
   "Mit wem arbeite ich heute?", "Wen kann ich anrufen?", "Wann kommt mein Geld?", "Muss ich am Wochenende arbeiten?", "Muss ich morgen arbeiten?"];
 
-describe("Josan dans l'app du Mitarbeiter", () => {
+describe("Wily dans l'app du Mitarbeiter", () => {
   for (const [soll, liste] of Object.entries(SAGT)) it(soll, () => { expect(liste.map((q) => [q, kopf(q)])).toEqual(liste.map((q) => [q, soll])); });
-  it("ce que Josan sait déjà garde son chemin ; une phrase réécrite ne se réécrit pas", () => { expect(BLEIBT.map((q) => [q, u(q)]).filter(([, r]) => r)).toEqual([]); });
+  it("ce que Wily sait déjà garde son chemin ; une phrase réécrite ne se réécrit pas", () => { expect(BLEIBT.map((q) => [q, u(q)]).filter(([, r]) => r)).toEqual([]); });
   it("le bouton ouvre SA Schicht du jour ; sans Schicht, le chemin par Team", () => {
     expect(u("Wir stehen im Stau").f.gesten[0]).toMatchObject({ text: "Schicht öffnen", ziel: { tab: "plan", weekTag: "21.12-27.12.26", tag: 3 } }); expect(ganz("Wir stehen im Stau")).toContain("Öffne deine Schicht");
     expect(tasten("Wir stehen im Stau", { welt: {} })).toEqual(["Team öffnen"]); expect(ganz("Ich komme morgen eine Stunde später")).toContain("Geh auf Team"); expect(tasten("Ich muss tanken")).toEqual(["Tank öffnen"]);

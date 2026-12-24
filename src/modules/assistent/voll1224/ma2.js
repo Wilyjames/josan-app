@@ -50,7 +50,7 @@ async function anliegenLesen(o) {
   return { zeilen: [["Antrag", "Sonstiges"], ["Dein Anliegen", text], ["Kommt an", einreichenAbteilungLabel("sonstiges")]], schritt: { porte: MA2_TUER.ANLIEGEN, args: { text: text.replace(/\.$/u, ""), ruf: rufNeu() }, text: "Dein Anliegen senden; die Antwort steht unter Anträge" } };
 }
 
-const kahl = (s) => txt(s).replace(/^(?:josan[,:]?\s+|bitte\s+|kannst\s+du\s+)+/iu, "").replace(/\s+bitte(?=[.!]*$)/iu, "");
+const kahl = (s) => txt(s).replace(/^(?:(?:josan|w[iy]l+(?:[iy]e?|ey))[,:]?\s+|bitte\s+|kannst\s+du\s+)+/iu, "").replace(/\s+bitte(?=[.!]*$)/iu, "");
 const passt = (re) => (s) => !/\?\s*$/u.test(s) && re.test(kahl(s));
 const g = (id, titel, auftrag, re, lesen, nicht = null) => ({ id, titel, auftrag, re: { test: (s) => passt(re)(s) && !(nicht && nicht.test(s)) }, lesen });
 /** Lues après « krank » et avant les autres : « Schreib der Dispo, dass ich zwei Stunden später komme » n'est pas une Ist-Zeit. */

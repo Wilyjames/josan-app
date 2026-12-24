@@ -62,7 +62,7 @@ describe("R04 · A3 — demandée, approuvée, vécue, comptée, corrigée, rend
     // LA CORRECTION MANUELLE (n°228) — l'Anspruch passe à 26 : la saisie
     // corrige les chiffres, elle n'efface pas l'histoire des Anträge décomptés.
     k = await verwaltungRepository.urlaubSpeichern(
-      MA, { anspruch: 26, genommen: 5, uebertrag: 0, jahr: 2026 }, "Chefin Josan");
+      MA, { anspruch: 26, genommen: 5, uebertrag: 0, jahr: 2026 }, "Chefin Wily");
     expect(Object.keys(k.gebuchteAntraege || {}), "le registre des Anträge survit à la saisie")
       .toContain("A-LEBEN");
 

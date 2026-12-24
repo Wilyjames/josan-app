@@ -32,7 +32,7 @@ export const B0 = `b_${WS}_b0`; // Anna
 export const B1 = `b_${WS}_b1`; // Bert
 const ZELLE = (name, id) => ["SAKRA", name, "", "", id];
 const SCHLUESSEL = {
-  "app:stammdaten": { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+  "app:stammdaten": { firma: "Wily", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt", email: "ma@df.test" }, { id: "bert-b", name: "Bert Brandt", email: "ma2@t2.test" }] },
   "plan:index": [W],
   [`plan:week:${W}`]: { tag: W, blocks: [{ p: [[ZELLE("Anna Arndt", "anna-a")]] }, { p: [[ZELLE("Bert Brandt", "bert-b")]] }] },

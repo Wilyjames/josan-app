@@ -94,7 +94,7 @@ export function mitVollTueren(tueren, { rpc = null } = {}) {
 export function szenarioBefehl(g, { kontext = null } = {}) {
   if (!darfSzenario(kontext)) return { refus: REFUS_RECHT };
   const s = g && g.szenario;
-  if (!s || !s.eingaben || !s.art) return { refus: { code: "unbekannt", text: "Dieses Szenario kennt Josan nicht." } };
+  if (!s || !s.eingaben || !s.art) return { refus: { code: "unbekannt", text: "Dieses Szenario kennt Wily nicht." } };
   const modus = LEITUNG.has(kontext.drole) && s.art !== "baustelle_stopp" ? "entwurf" : "training";   // J3 : un Baustellen-Stopp reste une Übung (le serveur le refuse en Entwurf)
   const text = s.art === "baustelle_stopp" ? "Den Baustellen-Stopp als Übung im Regler speichern — entschieden wird im Plan, eine Übung ändert nichts"
     : modus === "entwurf"

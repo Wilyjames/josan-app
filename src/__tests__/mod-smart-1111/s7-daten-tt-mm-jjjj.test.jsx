@@ -15,7 +15,7 @@ import { lageMitarbeiter } from "../../lib/smart/lageMitarbeiter.js";
 const rendu = (C, p) => renderToStaticMarkup(createElement(C, p));
 
 describe("S7 · les dates se lisent TT.MM.JJJJ, au jour de Berlin", () => {
-  it("la Frist d'une phrase de Josan", () => {
+  it("la Frist d'une phrase de Wily", () => {
     const s = { id: "x:1", regel: "x", dimension: "kompass", schwere: "info", text: "Aufgabe überfällig", namen: [],
       aktion: { view: null, anker: null }, frist: "2026-11-12" };
     const html = renderToStaticMarkup(createElement("ul", null, createElement(JosanSatzOffen, { s })));

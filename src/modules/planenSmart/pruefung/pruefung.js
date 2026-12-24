@@ -44,7 +44,7 @@ export function gesteFuer(gruppe, { zeilen = [], profil = "" } = {}) {
   const typ = gruppe.key, art = URSACHE_BITTE[typ], personen = art ? offeneSchichten(zeilen, art) || [] : [];
   const g = { bitte: art && personen.length ? { art, personen } : null, relais: gruppe.verantwortlich.filter((r) => r !== "mitarbeiter" && r !== "lohn" && r !== profil), satz: null, ansicht: null };
   if (typ === "ohne_stundensatz") { const l = [...new Map(gruppe.punkte.map((p) => [p.name, p])).values()].sort((a, b) => a.name.localeCompare(b.name)); g.satz = { name: l[0].name, offen: l.length, ziel: l[0].ziel }; }
-  if (typ === "vorschuss_offen") g.ansicht = { text: "Josan schlägt vor: in diesem Monat einbehalten. Entschieden wird bei den Abzügen, von dir.", knopf: "Einbehaltung ansehen", ziel: gruppe.ziel };
+  if (typ === "vorschuss_offen") g.ansicht = { text: "Wily schlägt vor: in diesem Monat einbehalten. Entschieden wird bei den Abzügen, von dir.", knopf: "Einbehaltung ansehen", ziel: gruppe.ziel };
   return g;
 }
 /** La question du relais : cause, noms, jours — sans texte d'anomalie qui porterait un montant. */

@@ -17,7 +17,7 @@
 //  vue « material » OU ne lit pas les montants du Mietmaterial
 //  (`mieteGeldSicht(drole)`, la règle de l'écran) : ligne « nicht gemessen ».
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueries } from "@tanstack/react-query";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
@@ -31,9 +31,10 @@ import { verwaltungRepository } from "../../verwaltung/repository.js";
 import { materialRepository } from "../../material/repository.js";
 import { mieteGeldSicht, mieteHeute } from "../../material/miete.js";
 import {
-  KOSTEN_PERIODEN, KOSTEN_PERIODE_WORT, kostenPeriode, kostenPeriodeSchritt, kostenJeAbteilung, NICHT_GEMESSEN, kostenMaterialAn,
+  KOSTEN_PERIODEN, KOSTEN_PERIODE_WORT, kostenPeriode, kostenPeriodeSchritt, kostenJeAbteilung, kostenMaterialAn,
 } from "../kostenAbteilung.js";
 
+const KEIN_RECHT = "nicht dein Bereich";
 const bereit = (q) => !!q && q.isSuccess && q.data !== undefined;
 
 export default function KostenJeAbteilung({ istErreichbar = () => false, goto = null, heute = null, startPeriode = "woche", drole = null }) {
@@ -61,11 +62,16 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
     unterkunft: darfUk && bereit(qU) && bereit(qV) && bereit(qZa)
       ? { unterkuenfte: qU.data || [], vertraege: qV.data || [], zahlungen: qZa.data || [] } : undefined,
     schulung: darfSchu && bereit(qVw) ? { kostenPositionen: (qVw.data && qVw.data.kostenPositionen) || [] } : undefined,
-    fuhrpark: darfFp && bereit(qFp) ? { kfzKosten: (qFp.data && qFp.data.kfzKosten) || [] } : undefined,
-    ...(matAn ? { material: darfMat && geldMat && bereit(qMat) ? { miete: (qMat.data && qMat.data.miete) || [], heute: mieteHeute() } : undefined } : {}),
+    fuhrpark: darfFp && bereit(qFp) ? { kfzKosten: (qFp.data && qFp.data.kfzKosten) || [], voll: qFp.data || null } : undefined,
+    ...(matAn ? { material: darfMat && geldMat && bereit(qMat) ? { miete: (qMat.data && qMat.data.miete) || [], heute: mieteHeute(), voll: qMat.data || null } : undefined } : {}),
   };
   const t = matAn ? kostenJeAbteilung({ periode, lesbar, quellen, material: true, geldSichtbar: geldMat })
     : kostenJeAbteilung({ periode, lesbar, quellen });
+  // N6 24.12 : kein Recht, unterwegs und gefallen sind drei verschiedene Dinge ; eine gefallene Lesung versucht der Schirm selbst noch einmal.
+  const fragen = [qKf, qU, qV, qZa, qVw, qFp, qMat].filter(Boolean), laedt = fragen.some((q) => q.isFetching), gefallen = fragen.filter((q) => q.isError);
+  const nochmal = () => { gefallen.forEach((q) => q.refetch()); }, zweiter = useRef(false);
+  useEffect(() => { if (!gefallen.length || zweiter.current) return undefined; zweiter.current = true; const u = setTimeout(nochmal, 700); return () => clearTimeout(u); }, [gefallen.length]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const namen = (f) => t.zeilen.filter((z) => !z.gemessen && f(z.grund)).map((z) => z.titel), fremd = namen((g) => g !== "nicht_gelesen"), offen = namen((g) => g === "nicht_gelesen");
 
   return (
     <section className="sec" data-anker="kostenblick-abteilung" data-periode={art} data-von={periode ? periode.von : ""} data-bis={periode ? periode.bis : ""}>
@@ -94,14 +100,15 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
                   ? <button type="button" className="btn-ghost sm" data-anker={`kostenblick-abteilung.oeffnen.${z.rolle}`}
                     onClick={() => goto(z.view)}>{z.ic} {tt(z.titel)} ›</button>
                   : <span>{z.ic} {tt(z.titel)}</span>}</td>
-                <td data-betrag={z.gemessen ? z.betrag.toFixed(2) : ""}>{z.gemessen ? zahlOderStrich(euro(z.betrag)) : <span className="hint">{tt(NICHT_GEMESSEN)}</span>}</td>
+                <td data-betrag={z.gemessen ? z.betrag.toFixed(2) : ""}>{z.gemessen ? zahlOderStrich(euro(z.betrag)) : <span className="hint">{tt(z.grund === "kein_recht" || z.grund === "geld_verborgen" ? KEIN_RECHT : laedt ? "wird gelesen" : "nicht gelesen")}</span>}</td>
               </tr>
             ))}
           </tbody>
           <tfoot><tr data-rolle="gesamt"><th>{t.vollstaendig ? tt("Gesamt") : tt("Gesamt (gemessen)")}</th>
-            <th data-betrag={t.gesamt == null ? "" : t.gesamt.toFixed(2)}>{t.gesamt == null ? tt(NICHT_GEMESSEN) : zahlOderStrich(euro(t.gesamt))}</th></tr></tfoot>
+            <th data-betrag={t.gesamt == null ? "" : t.gesamt.toFixed(2)}>{t.gesamt == null ? tt(laedt ? "wird gelesen" : "nicht gelesen") : zahlOderStrich(euro(t.gesamt))}</th></tr></tfoot>
         </table>
-        {!t.vollstaendig && <div className="hint">{tt("Nicht gemessen (kein Leserecht oder noch nicht gelesen)")}: {t.fehlend.map((x) => tt(x)).join(", ")}</div>}
+        {fremd.length > 0 && <div className="hint" data-anker="kostenblick-abteilung.kein-recht">{tt("Gehört nicht zu deinem Profil, das weiß die jeweilige Abteilung")}: {fremd.map((x) => tt(x)).join(", ")}</div>}
+        {offen.length > 0 && <div className="hint">{tt(laedt ? "Wird gelesen" : "Nicht gelesen")}: {offen.map((x) => tt(x)).join(", ")}{laedt ? null : <> <button type="button" className="btn-ghost sm" onClick={nochmal}>{tt("Nochmal lesen")}</button></>}</div>}
         {matAn && t.zeilen.some((z) => z.grund === "geld_verborgen") && <div className="hint" data-anker="kostenblick-abteilung.geld-verborgen">{tt("Material: Mietbeträge sind für dieses Profil verborgen.")}</div>}
         <div className="hint">{tt("Kraftstoff zählt nur den gesendeten (freigegebenen) Betrag, nie den Vorschlag. Keine Lohnkosten, keine Beträge je Person.")}</div>
       </div>

@@ -203,7 +203,7 @@
    ],
    "tueren": [
     {
-     "weg": "SMART > Josan-Assistent > Unterhaltung",
+     "weg": "SMART > Wily > Unterhaltung",
      "sicht": "assistent",
      "wirt": "src/modules/assistent/components/AssistentFrage.jsx",
      "anker": [
@@ -264,7 +264,7 @@
    ],
    "tueren": [
     {
-     "weg": "SMART > Josan-Assistent > Heute",
+     "weg": "SMART > Wily > Heute",
      "sicht": "assistent",
      "wirt": "src/modules/assistent/components/AssistentFrage.jsx",
      "anker": [
@@ -680,7 +680,7 @@
   },
   {
    "id": "bilanz",
-   "titel": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file",
+   "titel": "Was hat Wily verhindert ? — la semaine choisie et sa photo de la file",
    "geboren": "2026-10-08",
    "klausel": "Wortlaut 455 lot C (tout ce qui manque est programmé), 456 (la coordination tranche), concept V5 SMART V2 §9 et §12.6 ; la dette de la clause 385 (entscheidungenVorher)",
    "phase": "Wortlaut 455, lot C",
@@ -693,7 +693,7 @@
    ],
    "tueren": [
     {
-     "weg": "SMART > Lage > Was hat Josan verhindert ?",
+     "weg": "SMART > Lage > Was hat Wily verhindert ?",
      "sicht": "lage",
      "wirt": "src/legacy/App.jsx",
      "anker": [
@@ -734,7 +734,7 @@
   },
   {
    "id": "bilanz-listen",
-   "titel": "Was hat Josan verhindert ? — les cinq listes de la boucle fermée",
+   "titel": "Was hat Wily verhindert ? — les cinq listes de la boucle fermée",
    "geboren": "2026-10-08",
    "klausel": "Wortlaut 455 lot C (tout ce qui manque est programmé), 456 (la coordination tranche), concept V5 SMART V2 §9",
    "phase": "Wortlaut 455, lot C (l'écran du lot H, monté)",
@@ -747,7 +747,7 @@
    ],
    "tueren": [
     {
-     "weg": "SMART > Lage > Was hat Josan verhindert ?",
+     "weg": "SMART > Lage > Was hat Wily verhindert ?",
      "sicht": "lage",
      "wirt": "src/modules/smart/components/BilanzWoche.jsx",
      "anker": [
@@ -1740,7 +1740,7 @@
   },
   {
    "id": "josan-tiroir",
-   "titel": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place",
+   "titel": "Le tiroir de Wily — le contexte de l'écran, ce que Wily y voit, la question sur place",
    "geboren": "2026-10-08",
    "klausel": "Wortlaut 455 lot C (tout ce qui manque est programmé), 456 (la coordination tranche), concept V5 SMART V2 §2.1",
    "phase": "Wortlaut 455, lot C",
@@ -1764,7 +1764,7 @@
    ],
    "tueren": [
     {
-     "weg": "Tout écran > bouton Josan",
+     "weg": "Tout écran > bouton Wily",
      "sicht": "plan",
      "wirt": "src/legacy/App.jsx",
      "anker": [
@@ -2232,7 +2232,7 @@
   },
   {
    "id": "lage",
-   "titel": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan",
+   "titel": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Wily",
    "geboren": "2026-10-07",
    "klausel": "380 à 388 (le concept SMART V2, ses onze réponses, l'exécution), 384 réponse 1 (l'écran d'arrivée), 384 réponse 2 (le groupe SMART)",
    "phase": "SMART v2, lot B",
@@ -3393,7 +3393,7 @@
   },
   {
    "id": "nav-lupe",
-   "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan",
+   "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Wily",
    "geboren": "2026-10-07",
    "klausel": "407, 417 (réponse 3A)",
    "phase": "Navigation · N3 (la loupe)",
@@ -3450,12 +3450,12 @@
     },
     {
      "id": "lupe-r3",
-     "titel": "Quand rien ne répond, la phrase passe à Josan",
+     "titel": "Quand rien ne répond, la phrase passe à Wily",
      "gesten": [
       "Ouvrir schale-suche-oeffnen, taper « wer hat morgen frei », toucher schale-suche-josan."
      ],
      "lesen": [
-      "La ligne lit « Josan fragen : wer hat morgen frei » ; l'écran Josan-Assistent s'ouvre avec la phrase déjà écrite dans son champ."
+      "La ligne lit « Wily fragen : wer hat morgen frei » ; l'écran Wily s'ouvre avec la phrase déjà écrite dans son champ."
      ]
     }
    ]
@@ -4313,9 +4313,9 @@
     },
     {
      "id": "hoch474-assistent",
-     "titel": "Josan-Assistent tient au téléphone en portrait",
+     "titel": "Wily tient au téléphone en portrait",
      "gesten": [
-      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Josan-Assistent » (vue assistent) par son entrée du menu ; schale-schirm-titel porte son titre."
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Wily » (vue assistent) par son entrée du menu ; schale-schirm-titel porte son titre."
      ],
      "lesen": [
       "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."

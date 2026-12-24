@@ -27,11 +27,12 @@ export function vorabHolen(V, { profil, ganz, schicken }) {
   V.vorholen({ rufe, heute: berlin(Date.now()).tag, profil: lesesicht(profil), schicken }).catch((e) => console.warn('[planspiel-fassung] Worker: Vorab-Lesen', e)); return true
 }
 /** Vor dem Code des Motors. true : unterwegs, motor.js fragt nicht noch einmal. */
-export async function vorabStarten({ profil, karte, akteur, rechte = null, netz = null }) {
+export async function vorabStarten({ profil, karte, akteur, rechte = null, netz = null, gelesen = null, sitzung = null }) {
   if (!netz || !netz.url || !netz.key || !karte || !Object.keys(karte).length || karte[AUS_SCHALTER] === 'an') return false
   schalterLeserSetzen(() => karte); akteurLeserSetzen(() => leseAkteur(akteur, profil))
   const voll = (l) => Array.isArray(l) && l.length > 0, ganz = !!(rechte && rechte.vomServer && voll(rechte.zeilen) && voll(rechte.katalog)); if (ganz) { setRechteKatalog(rechte.katalog); setRechteZeilen(rechte.zeilen) }
   const ausweis = await jeton(); if (!ausweis) return false
-  const V = vorratBereit(); VORRAT.an = () => true; const hole = nurLesen(V.fetch), basis = String(netz.url).replace(/\/rest\/v1\/?$/, '')
+  const V = vorratBereit(); if (gelesen && gelesen.konto && sitzung && sitzung.user && sitzung.user.id === gelesen.konto) V.leihen(gelesen)   // was die Seite kennt, wird schon hier nur auf Änderung gefragt ; nie für ein anderes Konto
+  VORRAT.an = () => true; const hole = nurLesen(V.fetch), basis = String(netz.url).replace(/\/rest\/v1\/?$/, '')
   return vorabHolen(V, { profil, ganz, schicken: (pfad, init) => { const m = mitAusweis(init); return hole(basis + pfad, { ...m, headers: { ...m.headers, apikey: netz.key, authorization: `Bearer ${ausweis}` } }) } })
 }

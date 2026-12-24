@@ -60,7 +60,8 @@ export const tagAktiv = (b, d) => {
  *              « Woche vorschlagen für <Baustelle> » (concept §4.1, V5 §7.4.5)
  *              sont le même brouillon sur un périmètre plus petit.
  */
-export function offenePosten(week, { tage = null, kaesten = null } = {}) {
+export function offenePosten(week, { tage = null, kaesten = null, ohneFunktion = false } = {}) {
+  if (ohneFunktion) return [...offenePosten(week, { tage, kaesten }), ...schichtenOhneFunktion(week, { tage, kaesten })].sort((x, y) => (x.d - y.d) || (x.bi - y.bi));   // tri stable : l'ordre des lignes reste
   const out = [];
   if (!week || !Array.isArray(week.blocks)) return out;
   const erlaubt = Array.isArray(tage) ? new Set(tage) : null;
@@ -84,6 +85,32 @@ export function offenePosten(week, { tage = null, kaesten = null } = {}) {
           uhrzeit: clean(D.uhrzeit), von: von || "", bis: bis || "",
         });
       }); sollPostenAnhaengen(out, week, b, bi, d);   // L-REFUS-7 · F-BA02-01b : la Sollbesetzung compte aussi
+    });
+  }
+  return out;
+}
+
+/**
+ *  UNE SCHICHT SANS PERSONNE ET SANS FONCTION EST UN POSTE OUVERT (24.12.2026, ronde de la production).
+ *  Un jour actif d'un Kasten où aucune ligne ne porte ni nom ni fonction, et où la Sollbesetzung ne demande rien :
+ *  `offenePosten` ne la voyait pas (il lui faut une fonction), donc ni « Zu tun », ni Josan, ni « Der beste Plan ».
+ *  Le brouillon ne peut pas la remplir (sans fonction, personne n'est jugé) : elle se dit « Funktion fehlt », avec
+ *  la saisie. Même règle de jour actif (`tagAktiv`) et mêmes périmètres que `offenePosten`.
+ *  → [{ bi, pi:-1000, d, datum, funktion:"", ohneFunktion:true, baustelle, adresse, uhrzeit, von, bis }]
+ */
+export function schichtenOhneFunktion(week, { tage = null, kaesten = null } = {}) {
+  const out = [];
+  if (!week || !Array.isArray(week.blocks)) return out;
+  const erlaubt = Array.isArray(tage) ? new Set(tage) : null, nurKaesten = Array.isArray(kaesten) ? new Set(kaesten) : null;
+  for (let d = 0; d < 7; d++) {
+    if (erlaubt && !erlaubt.has(d)) continue;
+    week.blocks.forEach((b, bi) => {
+      if (!b || !tagAktiv(b, d) || (nurKaesten && !nurKaesten.has(bi))) return;
+      if ((b.pers || []).some((p) => { const z = (p && p.perDay && p.perDay[d]) || {}; return clean(z.funktion) || clean(z.gemeldet) || clean(z.abgerechnet); })) return;
+      if (sollAbgleich(b, d).length) return;   // la Sollbesetzung dit déjà quelle fonction manque : ce sont des postes de `offenePosten`
+      const D = (b.days && b.days[d]) || {}, [von, bis] = splitUhrzeit(D.uhrzeit);
+      out.push({ bi, pi: -1000, d, datum: week.monday ? isoDay(dayDate(week.monday, d)) : null, funktion: "", ohneFunktion: true,
+        baustelle: clean((b.titles && b.titles[d]) || ""), adresse: clean(b.addr) || null, uhrzeit: clean(D.uhrzeit), von: von || "", bis: bis || "" });
     });
   }
   return out;
@@ -238,7 +265,7 @@ export const ZU_TUN = Object.freeze({ OFFEN: "offen", TUER: "tuer" });
  */
 export function zuTun({ week = null, stammdaten = null, tuerKontext = null, t = (x) => x } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
-  const punkte = offenePosten(week).map((p) => ({ art: ZU_TUN.OFFEN, ...p }));
+  const punkte = offenePosten(week, { ohneFunktion: true }).map((p) => ({ art: ZU_TUN.OFFEN, ...p }));   // 24.12 : une Schicht sans personne et sans fonction compte aussi
   const tuerGemessen = !!tuerKontext; let ungeprueft = 0;   // 24.12 : sans réponse sur les Pflichtnachweise, ce n'est ni un conflit ni rien : compté à part
   if (tuerGemessen) {
     for (let d = 0; d < 7; d++) {

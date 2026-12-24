@@ -36,19 +36,43 @@ export function mitPersonId(ereignisse, stand) {
     return da.length === 1 ? { ...e, personId: String(da[0].id) } : e;
   });
 }
+/** Une Schicht désignée par sa case (« schicht: { datum, block, tag } ») reçoit l'id du moteur « <semaine>|<block>|<tag> ». Semaine pas chargée : pas d'id, le moteur refuse, la ligne le dit. */
+export function mitSchichtId(ereignisse, stand) {
+  const wochen = Array.isArray(stand && stand.weeks) ? stand.weeks : [];
+  const tagIso = (w, d) => { const t = new Date(w && w.monday).getTime() + d * 864e5; return Number.isFinite(t) ? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t)) : ""; };
+  return ereignisse.map((e) => {
+    if (!e || !e.schicht) return e;
+    const { schicht: c, ...rest } = e, da = wochen.filter((w) => w && txt(w.tag) && tagIso(w, c.tag) === c.datum && Array.isArray(w.blocks) && w.blocks[c.block]);
+    return da.length === 1 ? { ...rest, schichtId: `${txt(da[0].tag)}|${c.block}|${c.tag}` } : rest;
+  });
+}
 
 /**
  * @param ereignisse  les événements du geste (ereignis.js)
  * @returns {{ r, stand, titelVon }} | null   null : l'état de l'app n'est pas là, la ligne se tait.
  */
-export async function folgenRechnen(ereignisse, { jetzt = Date.now(), standVon = null } = {}) {
+export async function folgenRechnen(ereignisse, o = {}) {
+  if (o.standVon) return rechnenJetzt(ereignisse, o);
+  const k = JSON.stringify(ereignisse), da = GEMERKT.get(k);
+  if (da && Date.now() - da.am < MERK_MS) return da.p;
+  const p = (REIHE = REIHE.then(() => rechnenJetzt(ereignisse, o), () => rechnenJetzt(ereignisse, o)));   // un seul calcul à la fois, dans l'ordre des demandes
+  GEMERKT.set(k, { am: Date.now(), p }); p.then((x) => { if (!x) GEMERKT.delete(k); }, () => GEMERKT.delete(k));
+  if (GEMERKT.size > 200) for (const [s, v] of GEMERKT) if (Date.now() - v.am >= MERK_MS) GEMERKT.delete(s);
+  return p;
+}
+/** Le même geste redemandé dans la minute (une liste qui se redessine) rend le même calcul ; au-delà, il est refait sur l'état du moment. */
+export const MERK_MS = 60000;
+const GEMERKT = new Map(); let REIHE = Promise.resolve();
+/** Banc : oublie la mémoire courte. */
+export function _folgenVergessen() { GEMERKT.clear(); REIHE = Promise.resolve(); }
+async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null } = {}) {
   const [AS, EI, SK, TL, KG, ZF, MO] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
     import("../planspiel1215/host/plan1222/simkern/index.js"), import("../planspielFassung/direkt/faelle/tuevLuecke.js"),
     import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("../planspielFassung/direkt/teile/motoren.js")]);
   if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
   const stand = standVon ? standVon() : AS.appStand();
   if (!stand || !Array.isArray(stand.weeks)) return null;
-  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), ev = mitPersonId(ereignisse, stand);
+  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), ev = mitSchichtId(mitPersonId(ereignisse, stand), stand);
   let r = await imHintergrund(EIN, ev);                // hors du fil de l'écran : le téléphone ne se fige pas
   if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev); }   // pas de Worker : dans la page, comme le Zwilling
   return { r, stand, titelVon: MO.optionsTitel };

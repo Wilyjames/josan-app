@@ -44,11 +44,13 @@ const KARTEN_AUS = {
 const KARTEN_PROJEKTE = { univers: { [U]: "an" }, alle: { [U]: "an", [NB]: "an" }, pjAus: { [U]: "an", [NB]: "an", [PJ]: "aus" }, pjEin: { [U]: "an", [NB]: "an", [PJ]: "ein" } };
 
 const setzen = (m) => { if (m === null) schalterLeserSetzen(() => { throw new Error("x"); }); else schalterLeserSetzen(() => m); };
+// WILY-1224 (ordre du Chef, 24.12.) : l'assistant porte un nouveau nom ; l'empreinte se prend sur le nom d'avant, le reste au même octet.
+const nameVorher = (t) => t.replaceAll("Wily fragen", "Josan-Assistent fragen").replace(/(Einplanung|Meldung) über Wily/g, "$1 über den Josan-Assistenten").replace(/Wily: (Person|Einplanung|Meldung)/g, "Josan-Assistent: $1").replaceAll("Wily", "Josan");
 async function rendern(F, m, start) {
   setzen(m);
   const A = await ansichtFuer(F.domaene);
   const C = start === "liste" && A && A.liste ? universHuelle(A.liste, F.domaene, { start: "liste" }) : A;
-  return renderToStaticMarkup(<C {...props(F.lesen(F.voll()), F.titel)} />);
+  return nameVorher(renderToStaticMarkup(<C {...props(F.lesen(F.voll()), F.titel)} />));
 }
 
 async function alleEmpreintes() {

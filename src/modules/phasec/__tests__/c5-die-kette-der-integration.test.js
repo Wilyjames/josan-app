@@ -318,7 +318,7 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
     expect(NAVG).toContain('["entscheidungen","Entscheidungen"');
     expect(NAVG).toContain('["abweichungen","Abweichungen & Maßnahmen"');
     expect(NAVG).toContain('["qmcockpit","QM-Übersicht"');
-    expect(NAVG).toContain('["assistent","Josan-Assistent"');
+    expect(NAVG).toContain('["assistent","Wily"');
   });
 
   it("les entrées que la phase C touche existent, avec leur libellé d'origine", () => {

@@ -29,7 +29,7 @@ export function DauerKontoAnsicht({ lage, fehler = false, meldung = null, busy =
   return (
     <section className="jah-teil" data-anker="assistent.dauer.konto">
       <h4 className="jah-h">{tt("Daueraufträge")}</h4>
-      <p className="jah-sub">{tt("Josan bereitet zur Zeit vor und wartet jedes Mal auf dein Ja.")}</p>
+      <p className="jah-sub">{tt("Wily bereitet zur Zeit vor und wartet jedes Mal auf dein Ja.")}</p>
       {meldung ? <p className="ja-hinweis" role="alert">{tt(meldung.text)}</p> : null}
       {!lage ? <p className="ja-stumm" data-anker="assistent.dauer.konto-stumm">{tt(fehler ? "nicht gelesen" : "Wird gelesen …")}</p> : null}
       {warten.length ? (
@@ -63,7 +63,7 @@ export function DauerKontoAnsicht({ lage, fehler = false, meldung = null, busy =
         </ul>) : lage ? <p className="ja-stumm" data-anker="assistent.dauer.konto-keiner">{tt("Noch kein Dauerauftrag.")}</p> : null}
       {wachen.length ? (
         <>
-          <h4 className="jah-h">{tt("Darauf achtet Josan für dich")}</h4>
+          <h4 className="jah-h">{tt("Darauf achtet Wily für dich")}</h4>
           <ul className="jah-liste" data-anker="assistent.wachen">
             {wachen.map((w) => (
               <li key={w.id} className="jah-zeile" data-art={w.art}>
@@ -84,7 +84,7 @@ export function DauerKontoAnsicht({ lage, fehler = false, meldung = null, busy =
         </ul>) : null}
       {lage ? (
         <div className="jah-neu" data-anker="assistent.dauer.konto-neu">
-          <input className="inp" value={satz} placeholder={tt("Was soll Josan vorbereiten?")} aria-label={tt("Was soll Josan vorbereiten?")} onChange={(e) => setSatz(e.target.value)} />
+          <input className="inp" value={satz} placeholder={tt("Was soll Wily vorbereiten?")} aria-label={tt("Was soll Wily vorbereiten?")} onChange={(e) => setSatz(e.target.value)} />
           <JosanWahl className="jah-tag" value={tag} aria-label={tt("Tag")} onChange={(e) => setTag(e.target.value)}>
             {WOCHENTAGE.map((w, i) => <option key={w} value={String(i)}>{tt(w)}</option>)}
             <option value="t">{tt("Täglich")}</option>

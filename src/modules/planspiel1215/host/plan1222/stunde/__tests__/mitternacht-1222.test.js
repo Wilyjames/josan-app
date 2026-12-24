@@ -30,7 +30,7 @@ function alle(M, weeks, heute, jetzt) {
   const s = M.standBauen({ daten: d, faelle: [], heute, jetzt: new Date(jetzt) }), b = /([\d.,]+) Std\. beauftragt/.exec(M.kettenBefund({ quelle: w, heute }).sub), j = M.ketteFuerJosan(d, heute, M.F.startZeitraum(heute)), l = M.lageErgebnis(d, [], heute), k = M.ketteBerechnen({ ...d, ...d.wahr }, [], heute);
   return { stand: s, werte: [w.basis, s.summe.stunden, l.kette.glieder[0].wirksam, k.kette.glieder[0].wirksam, j.basis, M.kettenZieleRechnen(d, heute).basis, b ? Number(b[1].replace(",", ".")) : null].map((x) => x || 0), d };
 }
-const gleich = (r, soll, wo) => expect(r.werte, `${wo} : Leitstand, Planspiel, Lage, Steuerung, Josan, Ziele, Tagesübersicht`).toEqual(Array(7).fill(soll));
+const gleich = (r, soll, wo) => expect(r.werte, `${wo} : Leitstand, Planspiel, Lage, Steuerung, Wily, Ziele, Tagesübersicht`).toEqual(Array(7).fill(soll));
 
 describe("les nuits, au même endroit partout", () => {
   // samedi 24.10 : la nuit de 9 heures d'horloge ; le plan compte 7,5 Std. partout, elle appartient au samedi

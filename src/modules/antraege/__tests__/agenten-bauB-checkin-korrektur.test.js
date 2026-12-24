@@ -54,9 +54,9 @@ const punkte = async () => (await notationRepository.uebersicht()).bewertungErei
 const vorschlaege = async () => (await notationRepository.uebersicht()).notenVorschlaege
   .filter((v) => v.mitarbeiterId === ANNA.id && v.quelle === "puenktlichkeit");
 
-const zu = () => abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+const zu = () => abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Wily", rolle: "master" });
 const auf = () => abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur Check-in",
-  akteur: "Frau Josan", rolle: "master" });
+  akteur: "Frau Wily", rolle: "master" });
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

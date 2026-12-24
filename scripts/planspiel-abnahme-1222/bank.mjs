@@ -118,12 +118,20 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
       if (event === "phx_join") kanaele.set(topic, { ws, arr, jr, pg: (payload && payload.config && payload.config.postgres_changes) || [] });
       if (event === "phx_join") antwort({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
       else if (["heartbeat", "access_token", "phx_leave"].includes(event)) antwort({}); }));
+    // JUMEAU-1, 24.12. (N8) : la fonction de bord « admin-accounts », action « list ». Le banc ne la servait pas : la ville et l'assistant disaient
+    // « Konten nicht gelesen » et « Tagesberichte nicht gelesen » alors que l'app les lit en production. La liste vient de la base du banc ;
+    // comme la vraie fonction, un compte sans profil de bureau reçoit 403. Les autres actions restent sans réponse (elles écrivent).
+    const kontenFrage = (b) => { try { return JSON.parse(b || "{}").action === "list"; } catch { return false; } };
+    const kontenListe = async (h) => { let sub = ""; try { sub = JSON.parse(Buffer.from(String(h.authorization || "").split(".")[1] || "", "base64url").toString("utf8")).sub || ""; } catch { /* sans jeton lisible : refus */ }
+      const ich = sub ? (await db.query("select drole, droles, role from public.profiles where id = $1", [sub])).rows[0] : null;
+      if (!ich || (!ich.drole && !(Array.isArray(ich.droles) && ich.droles.length))) return { status: 403, body: '{"error":"forbidden"}' };
+      const r = await db.query("select * from public.profiles order by created_at"); return { status: 200, body: JSON.stringify({ profiles: r.rows.map((p) => ({ ...p, confirmed: true, last_sign_in_at: null })) }) }; };
     await ctx.route("**/*", async (route) => { const r = route.request(), url = r.url();
       if (url.startsWith(APP) || url.startsWith("data:") || url.startsWith("blob:")) return route.continue();
       if (!url.startsWith(FAKE)) { s.fremd.push(new URL(url).host); return route.abort(); }
       const pfad = new URL(url).pathname; offen++; letzte = performance.now(); const t = performance.now(); let a;
       // stoerung(chemin, méthode, adresse entière et corps) → vrai : cette requête tombe en 503 (panne inventée ; s.stoerung se change en route)
-      if (s.stoerung && s.stoerung(pfad, r.method(), decodeURIComponent(url) + (r.postData() || ""))) a = { status: 503, body: '{"message":"Störung (Bank)"}' }; else try { a = (fremdRest && await fremdRest({ method: r.method(), url, pfad, headers: r.headers(), body: r.postData() }, rest)) || await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
+      if (s.stoerung && s.stoerung(pfad, r.method(), decodeURIComponent(url) + (r.postData() || ""))) a = { status: 503, body: '{"message":"Störung (Bank)"}' }; else if (pfad === "/functions/v1/admin-accounts" && kontenFrage(r.postData())) a = await kontenListe(r.headers()).catch((e) => ({ status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) })); else try { a = (fremdRest && await fremdRest({ method: r.method(), url, pfad, headers: r.headers(), body: r.postData() }, rest)) || await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
       if (nachSchreiben && a.status < 400 && !["GET", "HEAD"].includes(r.method()) && !/\/auth\//.test(pfad)) await nachSchreiben(s, pfad).catch((e) => log("nachSchreiben " + e.message));
       s.rufe.push([r.method(), pfad, Math.round(performance.now() - t)]);
       if (!["GET", "HEAD"].includes(r.method()) && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$|\/auth\//.test(pfad)) s.schreiben.push({ wann: Date.now(), methode: r.method(), pfad, body: String(r.postData() || "").slice(0, 400) });

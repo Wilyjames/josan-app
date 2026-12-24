@@ -31,7 +31,7 @@ async function als(wer, fn) {
 }
 beforeAll(async () => {
   db = await baseAufbauen();
-  await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "bert-b", name: "Bert Brandt" }] });
+  await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "bert-b", name: "Bert Brandt" }] });
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
 

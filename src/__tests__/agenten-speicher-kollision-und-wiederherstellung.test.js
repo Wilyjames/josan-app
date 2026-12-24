@@ -576,7 +576,7 @@ describe("SPEICHER · SAIN — ce que ce banc a verifie et trouve juste", () => 
       .toBe("josan-backup_2026-09-30_0905.json");
   });
 
-  it("⒠ `backupPruefen` refuse ce qui n'est pas une photo Josan, et dit pourquoi", async () => {
+  it("⒠ `backupPruefen` refuse ce qui n'est pas une photo Wily, et dit pourquoi", async () => {
     const B = await ladenBackup();
     expect(B.backupPruefen(null)).toMatch(/JSON/);
     expect(B.backupPruefen("texte")).toMatch(/JSON/);
