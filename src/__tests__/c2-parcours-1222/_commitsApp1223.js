@@ -343,6 +343,9 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "dea0c87e5c41d8a765ff9c342388c9956784a389",   // Z2 : h98-konto de la nuit (9b38214723a)
   "7ad661038a2ccd3cff8215a9a1de16dd8dc60625",   // K7 24.12 (zug25) : lignes combinées 1, morceaux absents des deux parents 0
   "9251be781fa21a14421b4a3660fd8703c3be2074",   // Zug 34 (cff88317f63) in A1s vier Lots gemischt
+  "320f8a6a065f99a01e575003cc3d4a3e003684c7",   // ZWILLING-SMART-2 (24.12, lot 21) : zwei Orte zur selben Zeit, rot in der Tagesübersicht (clé wochenplan:zwei_orte_1224, éteinte)
+  "f6ba96074dc534b899c3e18fbefc1d6b91b3c4de",   // ZWILLING-SMART-2 (24.12, lot 21b) : le même import, posé à un endroit où les couches d'avant se relisent
+  "750f2430e64edf7ab6f9cf20e54300aac3181fb6",   // ZWILLING-SMART-2 (24.12, lot 22b) : la fenêtre prêtée porte wocheFertig
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
