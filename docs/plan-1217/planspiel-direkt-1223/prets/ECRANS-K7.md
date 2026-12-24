@@ -1,8 +1,8 @@
-# Écrans qu'une clé fait disparaître (K7, 24.12., mis à jour à 07:58)
+# Écrans qu'une clé fait disparaître (K7, 24.12., mis à jour à 08:20)
 
 Version en production e693a0bb127, app montée, données inventées. Clés d'aujourd'hui, contre les mêmes sans les 452 clés datées du 20 au 24.12. « Clé seule » = cette clé éteinte seule, l'élément revient à sa place.
 
-Regardé : Geschäftsführung sur 63 pages à 1440 et 20 pages à 390 ; 13 autres profils sur 33 pages à 1440, onglets compris ; Mitarbeiter sur 8 pages à 390. Limites : le nom de la clé donne sa date, pas l'heure où COORD2 l'a allumée ; une clé du 18 ou du 19 allumée après le 20 n'est pas encore regardée.
+Regardé : Geschäftsführung sur 63 pages à 1440 et 59 pages à 390 ; 13 autres profils sur 33 pages à 1440 (onglets compris) et à 390 ; quatre comptes Mitarbeiter sur 8 pages à 390. Les clés du 18 et du 19 (289) aussi, sur 63 pages à 1440. Limite : le nom de la clé donne sa date, pas l'heure où COORD2 l'a allumée.
 
 Règle de COORD4 (07:42) : chaque bouton de travail revient à sa place d'avant ; seules les informations ajoutées restent en bas. Aucune clé n'est éteinte en bloc : la fenêtre du module remet l'élément.
 
@@ -49,7 +49,10 @@ Toutes par `css:neu_unten_1221`. Ce sont des informations avec un bouton qui ouv
 - « Führerschein-Datenbank » et « App-Cache leeren » : seuls les mots ont changé (`fix:klartext_1223`).
 - Kraftstoff : les trois onglets sont là, sans leur petite image.
 - Le bloc « Steuerung » se dessine quand on arrive en bas de la page (`perf:nav_sofort_1223`).
-- Mitarbeiter, 390, 8 pages, un seul compte : aucune perte.
+- Mitarbeiter, 390, 8 pages, quatre comptes : aucune perte. « Im Team melden » est remplacé, au même endroit, par « Öffnen » quand un autre point passe devant.
+- « Pflicht nicht gedeckt vor dem Einsatz » et « Neue Abweichung bewerten » : mêmes lignes, mots plus simples (« Am dringendsten: Ein Nachweis ist abgelaufen … », « Eine Abweichung ist noch nicht bewertet »).
+- Les clés du 18 et du 19 n'enlèvent rien ; dans la Lage, « Einsätze dieser Woche » est rangé ailleurs dans la même page.
+- Au téléphone, les autres profils ont les mêmes lignes descendues qu'à 1440, rien de plus.
 
 ## 5. Pas encore regardé
-Les autres profils au téléphone, d'autres comptes Mitarbeiter, la ville, les clés du 18 et du 19 allumées plus tard.
+La ville du Planspiel ; Safari et un vrai téléphone.
