@@ -60,3 +60,9 @@ Les deux premiers défauts sont donc **en production** : vus sur h136 avec les c
 
 ## J'attends
 Rien de personne. A6 attend le résultat du lot 1 clés allumées ; Z3 et Z4 attendent leur recette ; COORD2 attend le verdict sur la paie d7450a53be7 / 285419308ed, qui n'existe pas encore.
+
+## À faire en premier (demandes de COORD4, 08 h 40 à 09 h 01 UTC, lues après l'arrêt, NON FAITES)
+1. **`c4/paie-decompte-grenzfaelle-1224` @ 285419308ed** (remplace d7450a53be7), ses deux clés allumées : `monat/01` à `07`. Le décompte doit rester à 6 h, 2.980,75 €. COORD2 attend « Bon » ou le défaut pour la production ; répondre aussi à COORD4.
+2. Même sha : absence **encore en cours** et décompte le même jour, le mois compte-t-il la journée deux fois ? Vu sur h136 (clés du matin, décompte 6 h) : 9 h de travail plus 1 jour Krank de 140,00 €, moins 87,50 € retenus par l'AZK, soit 3.098,13 € au lieu de 2.980,75 €. À relire avec les clés.
+3. En plus : « Letzten Schritt zurücknehmen » deux fois ; Kasten déplacé d'un jour. Toujours 6 h.
+4. Ensuite Z4 784f51a06ff à l'écran, puis la correction après clôture.
