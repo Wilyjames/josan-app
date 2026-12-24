@@ -36,6 +36,14 @@ describe("Fuhrpark", () => {
     for (const k of r.zahlen) expect(k.liste).toHaveLength(k.n);
     r.zeilen[1].knoepfe.liste[0].los(); expect(los).toHaveBeenCalledWith(expect.objectContaining({ maId: "m3", von: "2026-12-24", bis: "2026-12-25" }), lage[3].vorschlaege[0]);
   });
+  it("dieselbe Zahl mit Grund auf Fahrzeugliste, TÜV & Wartung und Führerschein; ein Tag mit zwei Gründen zählt einmal", () => {
+    an(); const l = [need({}), need({ maId: "m4", name: "Test Vier", fahrzeugId: "f4", kennzeichen: "XX 4", tuevBis: "", motive: ["fuehrerschein"], tage: t("2026-12-26") })]; Object.defineProperty(l, "fahrtage", { value: 20 });
+    const [a, w, f] = ["fzliste", "fzwartung", "fzfuehrerschein"].map((view) => fuhrparkBefund({ lage: l, view, heute: HEUTE }));
+    for (const r of [a, w, f]) { expect(r.titel).toBe("3 von 20 Fahrtagen der nächsten 8 Wochen sind nicht gesichert, der erste morgen"); expect(r.sub).toMatch(/^Davon 2 wegen des Fahrzeugs, 1 wegen des Fahrers\. /); }
+    expect(w.sub).toMatch(/Auf dieser Seite: 1 Ursache/); expect(f.zeilen).toHaveLength(1);
+    const beide = fuhrparkBefund({ lage: [need({ motive: ["tuev", "fuehrerschein"] })], view: "fzfuehrerschein", heute: HEUTE });
+    expect(beide.titel).toMatch(/^2 Fahrtage der/); expect(beide.sub).toMatch(/^Alle wegen beidem\./);
+  });
   it("nur die Tage, an denen etwas fehlt, gehen in die Zuordnung", () => {
     an(); const los = vi.fn(), tage = t("2026-12-28", "2026-12-29", "2026-12-31"), x = need({ tage, betroffen: tage.slice(2), tageJe: { tuev: tage.slice(2) }, tuevBis: "2026-12-30", vorschlaege: [{ fahrzeugId: "f9", kennzeichen: "XX 9" }] });
     const zl = fuhrparkBefund({ lage: [x], heute: HEUTE, uebernehmen: los }).zeilen[0]; expect(zl.was).toBe("TÜV endet am 30.12.");

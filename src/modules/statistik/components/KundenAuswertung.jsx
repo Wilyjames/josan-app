@@ -13,7 +13,7 @@ import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecI
 import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { rentabilitaetJeKunde } from "../logic.js"; import { LOHN_NICHT_SICHTBAR } from "../lohnSichtbarkeit.js";   // Inhaber C4 : dasselbe Wort wie die Tabelle je Baustelle
+import Ohne, { SpalteOderLuecke } from "./Ohne.jsx"; import { ohneAus } from "../quellenGelesen1224.js"; import { rentabilitaetJeKunde } from "../logic.js"; import { LOHN_NICHT_SICHTBAR } from "../lohnSichtbarkeit.js";   // Inhaber C4 : dasselbe Wort wie die Tabelle je Baustelle
 
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const ALLE = "alle";
@@ -23,7 +23,7 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
   const { kunden } = rentabilitaetJeKunde(zeilen);
   const gueltig = wahl === ALLE || kunden.some((k) => "k:" + k.kunde === wahl);
   const filter = gueltig && wahl !== ALLE ? wahl.slice(2) : null;
-  const { gruppen } = rentabilitaetJeKunde(zeilen, { kunde: filter, sortBy });
+  const gruppen = rentabilitaetJeKunde(zeilen, { kunde: filter, sortBy }).gruppen.map((g) => ({ ...g, ...ohneAus(zeilen.filter((z) => g.baustellen.includes(z.baustelle))) }));
   if (!zeilen.length) return null;
   return (
     <div className="sec" data-testid="renta-je-kunde">
@@ -54,15 +54,15 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
                 <td className="r tnum" data-lbl={tt("Baustellen")}>{g.anzahlBaustellen}</td>
                 <td className="r tnum" data-lbl={tt("Erlös")}>{eur(g.erloes)}</td>
                 <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? tt(LOHN_NICHT_SICHTBAR) : eur(g.lohn)}</td>
-                <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(g.kraftstoff)}</td>
-                <td className="r tnum" data-lbl={tt("Material")}>{eur(g.material)}</td>
-                <td className="r tnum" data-lbl={tt("Unterkunft")}>{eur(g.unterkunft)}</td>
-                <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(g.sonstige)}</td>
+                <td className="r tnum" data-lbl={tt("Kraftstoff")}><SpalteOderLuecke von={g} spalte="kraftstoff">{eur(g.kraftstoff)}</SpalteOderLuecke></td>
+                <td className="r tnum" data-lbl={tt("Material")}><SpalteOderLuecke von={g} spalte="material">{eur(g.material)}</SpalteOderLuecke></td>
+                <td className="r tnum" data-lbl={tt("Unterkunft")}><SpalteOderLuecke von={g} spalte="unterkunft">{eur(g.unterkunft)}</SpalteOderLuecke></td>
+                <td className="r tnum" data-lbl={tt("Sonstige")}><SpalteOderLuecke von={g} spalte="sonstige">{eur(g.sonstige)}</SpalteOderLuecke></td>
                 <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(g.pauschalUmlage)}</td>
-                <td className="r tnum" data-lbl={tt("Kosten")}>{eur(g.kosten)}{lohnUnbekannt ? " *" : ""}</td>
-                <td data-lbl={tt("Gewinn mit Plan")} className={"r tnum " + (g.gewinn < 0 ? "st-rot" : "st-gruen")}>
-                  <b>{g.gewinn >= 0 ? "▲ " : "▼ "}{eur(g.gewinn)}{lohnUnbekannt ? " *" : ""}</b></td>
-                <td className="r tnum" data-lbl={tt("Marge")}>{prozent(g.marge)}{lohnUnbekannt && g.marge != null ? " *" : ""}</td>
+                <td className="r tnum" data-lbl={tt("Kosten")}>{eur(g.kosten)}{lohnUnbekannt ? " *" : ""}<Ohne von={g} /></td>
+                <td data-lbl={tt("Gewinn mit Plan")} className={"r tnum " + (g.gewinn < 0 ? "st-rot" : g.ohne ? "" : "st-gruen")}>
+                  <b>{g.gewinn >= 0 ? "▲ " : "▼ "}{eur(g.gewinn)}{lohnUnbekannt ? " *" : ""}</b><Ohne von={g} /></td>
+                <td className="r tnum" data-lbl={tt("Marge")}>{prozent(g.marge)}{lohnUnbekannt && g.marge != null ? " *" : ""}{g.marge != null ? <Ohne von={g} /> : null}</td>
               </tr>
             ))}
           </tbody>

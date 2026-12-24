@@ -12,7 +12,7 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { clean, euro, prozent } from "../../lib/format.js";
 import { anzeigeTag, isoDay } from "../../lib/dates.js";
 import { inPeriode } from "./logic.js";
-import { rechnungsAnteil, wirtschaftRegelnMitStandard } from "./wirtschaft.js";
+import { ohneAus, ohneText } from "./quellenGelesen1224.js"; import { rechnungsAnteil, wirtschaftRegelnMitStandard } from "./wirtschaft.js";
 
 export const CONTROLLING_INFO_SCHALTER = "controlling:info_standard_1223";
 export const controllingInfoAn = () => { try { return schalterAn(CONTROLLING_INFO_SCHALTER); } catch { return false; } };
@@ -48,7 +48,7 @@ export function wirtschaftLage({ rows = [], schichten = new Map(), heute, zeitra
   nichtZugeordnet = 0, forderungen = [], echterKraftstoff = null, entscheidungenGelesen = true } = {}) {
   const R = wirtschaftRegelnMitStandard(regeln), A = (r) => schichten.get(schl(r.baustelle)) || [], S = (r) => A(r).filter((x) => x.zaehlt);
   const bis = (l) => l.filter((x) => !x.tag || x.tag <= heute), nach = (l) => l.filter((x) => x.tag && x.tag > heute);
-  const faelle = [];
+  const faelle = [], ohne = ohneText(ohneAus(rows));   // 24.12. : nicht gelesene Kostenquellen, einmal gesagt
   const fall = (f) => { if (f.liste.length) faelle.push(f); };
   const namen = (l) => { const n = l.map((x) => x.baustelle); return n.length > 3 ? `${n.slice(0, 3).join(", ")} und ${n.length - 3} weitere` : n.join(", "); };
 
@@ -126,14 +126,14 @@ export function wirtschaftLage({ rows = [], schichten = new Map(), heute, zeitra
   const rang = { geld: 0, unsicher: 1 };
   faelle.sort((a, b) => rang[a.gruppe] - rang[b.gruppe] || (b.typ === "bestaetigung") - (a.typ === "bestaetigung") || (b.betrag - a.betrag));   // eine fehlende Bestätigung kann heute jemand nachholen
 
-  const n = rows.length, ohne = rows.filter((r) => r.anzahl > 0 && !(r.erloes > 0)).length, mit = rows.filter((r) => r.erloes > 0);
+  const n = rows.length, ohneRg = rows.filter((r) => r.anzahl > 0 && !(r.erloes > 0)).length, mit = rows.filter((r) => r.erloes > 0);
   const minus = mit.filter((r) => r.gewinn < 0).length, plus = mit.length - minus;
   const alleS = [...schichten.values()].flat().filter((x) => x.zaehlt), g = nach(alleS), letzte = g.map((x) => x.tag).sort().pop();
   return { faelle,
     satz: !n ? `${zeitraum}: keine Baustelle mit Schichten oder Kosten.`
-      : `${zeitraum}: ${plus} von ${zahl(n, "Baustelle", "Baustellen")} im Plus, ${minus} im Minus, ${ohne} ohne Rechnung. Ergebnis zusammen ${euro(R2(rows.reduce((s, r) => s + (+r.gewinn || 0), 0)))}.`,
+      : `${zeitraum}: ${plus} von ${zahl(n, "Baustelle", "Baustellen")} im Plus, ${minus} im Minus, ${ohneRg} ohne Rechnung. Ergebnis zusammen ${euro(R2(rows.reduce((s, r) => s + (+r.gewinn || 0), 0)))}${ohne ? ` (${ohne})` : ""}.`,
     stand: !n ? "" : g.length ? `Mit ${zahl(g.length, "geplanten Schicht", "geplanten Schichten")} bis ${anzeigeTag(letzte)}; bis heute geleistet: ${alleS.length - g.length} von ${alleS.length}.` : `Alle ${alleS.length} Schichten sind bis heute geleistet.`,
-    luecke: entscheidungenGelesen ? "" : "Die Entscheidungen sind nicht gelesen: ob zu einer roten Baustelle schon entschieden ist, steht hier nicht." };
+    luecke: [ohne ? `Kosten, Ergebnis und Prognose sind ${ohne} gerechnet: diese Quelle ist nicht gelesen, sie ist nicht 0 €.` : "", entscheidungenGelesen ? "" : "Die Entscheidungen sind nicht gelesen: ob zu einer roten Baustelle schon entschieden ist, steht hier nicht."].filter(Boolean).join(" ") };
 }
 
 /** Für das Cockpit : fällt die Lesart, bleibt die Alarmliste wie bisher stehen, die Seite fällt nie mit. */

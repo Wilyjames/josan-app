@@ -46,8 +46,8 @@ describe("netz · probe schreibt nichts", () => {
     expect(p.satz).toBe("Probe · nichts wird gespeichert: vier Wochen nachgespielt, 1 Änderung.");
     for (const f of SCHREIBEN) expect(REPO[f]).not.toHaveBeenCalled();
   });
-  it("ohne Grund, ohne Änderung, ohne Verlauf : abgelehnt", () => {
-    expect(netz.probe({ entwurf: ENTWURF, grund: "x" }, { verlauf: VERLAUF }).nein).toBe("Bitte einen Grund angeben (3–300 Zeichen).");
+  it("Grund zu lang, ohne Änderung, ohne Verlauf : abgelehnt", () => {
+    expect(netz.probe({ entwurf: ENTWURF, grund: "x".repeat(301) }, { verlauf: VERLAUF }).nein).toBe("Der Grund ist zu lang (höchstens 300 Zeichen)."); expect(netz.probe({ entwurf: ENTWURF, grund: "" }, { verlauf: VERLAUF }).ok).toBe(true);
     expect(netz.probe({ entwurf: { werte: {}, stufen: {} }, grund: GRUND }, { verlauf: VERLAUF }).ok).toBe(false);
     expect(netz.probe({ entwurf: ENTWURF, grund: GRUND }, {}).ok).toBe(false);
     for (const f of SCHREIBEN) expect(REPO[f]).not.toHaveBeenCalled();
