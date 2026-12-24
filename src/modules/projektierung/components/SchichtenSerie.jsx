@@ -18,6 +18,7 @@ import { arbeitszeiten } from "../wochenplanBindung.js";
 import { SERIE_GRUND, serieAusPlan, serieTage } from "../schichtenSerie.js";
 import { kontrolleSatz } from "../hinweisTextKontrolle.js";
 import { datumDe } from "../hinweisTextWochenplan.js";
+import { nachAntwort } from "../wochenplanAntwort1224.js"; import { WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const GRUND_KURZ = { [SERIE_GRUND.SCHON]: "schon angelegt", [SERIE_GRUND.WOCHE]: "Woche fehlt im Wochenplan", [SERIE_GRUND.GELTUNG]: "außerhalb der Gültigkeit" };
@@ -35,10 +36,10 @@ const GRUND_KURZ = { [SERIE_GRUND.SCHON]: "schon angelegt", [SERIE_GRUND.WOCHE]:
  * @param {Function} p.updateWeek
  * @param {Function} [p.toast]
  */
-export default function SchichtenSerie({ dossier, soll, schichten = [], weeks = [], heute, darf = false, beispiel = false, akteur = null, updateWeek, toast }) {
+export default function SchichtenSerie({ dossier, soll, schichten = [], weeks = [], heute, darf = false, beispiel = false, akteur = null, updateWeek, toast, stammdaten = null }) {
   const belegt = useMemo(() => schichten.filter((s) => s && !s.entfaellt && s.datum).map((s) => s.datum), [schichten]);
   const zeiten = useMemo(() => arbeitszeiten(dossier && dossier.modell), [dossier]);
-  const liste = useMemo(() => serieTage({ soll, zeiten, heute, weeks, belegt }), [soll, zeiten, heute, weeks, belegt]);
+  const liste = useMemo(() => serieTage({ soll, zeiten, heute, weeks, belegt, stammdaten, namen: [...schichten.map((s) => s && s.baustelle), soll && soll.ort && soll.ort.adresse].filter(Boolean) }), [soll, zeiten, heute, weeks, belegt, stammdaten, schichten]);
   const [wahl, setWahl] = useState(null);          // null = la présélection du plan
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -62,18 +63,19 @@ export default function SchichtenSerie({ dossier, soll, schichten = [], weeks = 
     const r = serieAusPlan({ soll, tage: [...gewaehlt], heute, weeks, darf, beispiel, akteur: akteur && akteur.name ? akteur.name : akteur, belegt });
     if (r.fehler) { setMeldung({ code: r.fehler, fehler: true }); return; }
     setLaeuft(true);
+    for (const w of r.wochen) updateWeek(w.weekTag, w.mutator);
+    nachAntwort(updateWeek, { toast, text: `${r.angelegt} ${tt(r.angelegt === 1 ? "Schicht im Wochenplan angelegt." : "Schichten im Wochenplan angelegt.")}`, dann: (art) => {   // P1 24.12 : après la réponse du serveur
+    setLaeuft(false); if (art === "nein") { setMeldung(null); return; }
     for (const w of r.wochen) {
-      updateWeek(w.weekTag, w.mutator);
       // Le même trait au journal que le « + » du Wochenplan, avec sa source (comme la Schicht d'un seul jour).
       const woche = weeks.find((x) => x && x.tag === w.weekTag);
       const block = woche && Array.isArray(woche.blocks) ? woche.blocks.length : 0;
       logEreignis({ domaene: "plan", aktion: "kasten_angelegt", ref: w.weekTag, vorher: null, nachher: `Kasten ${block + 1}`,
         details: { woche: w.weekTag, block, tage: w.tage, quelle: "projektierung", sipla: soll.nummer } }).catch(() => {});
     }
-    setMeldung({ angelegt: r.angelegt, wochen: r.wochen.length, uebersprungen: r.uebersprungen.length, uhrzeitOffen: !r.uhrzeit });
+    setMeldung(art === "wartet" ? { wartet: true } : { angelegt: r.angelegt, wochen: r.wochen.length, uebersprungen: r.uebersprungen.length, uhrzeitOffen: !r.uhrzeit });
     setWahl(new Set());
-    if (toast) toast(`${r.angelegt} ${tt(r.angelegt === 1 ? "Schicht im Wochenplan angelegt." : "Schichten im Wochenplan angelegt.")}`);
-    setTimeout(() => setLaeuft(false), 1500);
+    } });
   };
 
   return (
@@ -101,7 +103,7 @@ export default function SchichtenSerie({ dossier, soll, schichten = [], weeks = 
                   title={t.grund ? tt(kontrolleSatz({ code: t.grund })) : undefined}>
                   <input type="checkbox" checked={!t.grund && gewaehlt.has(t.datum)} disabled={Boolean(t.grund)} onChange={() => umschalten(t.datum)} />
                   <span className="pj-serie-tag-name">{tt(TAGE[t.wt])} <span className="tnum">{datumDe(t.datum).slice(0, 6)}</span></span>
-                  {t.grund ? <span className="pj-serie-tag-grund">{tt(GRUND_KURZ[t.grund] || "nicht möglich")}</span> : null}
+                  {t.grund || t.feiertag ? <span className="pj-serie-tag-grund">{tt(t.grund ? GRUND_KURZ[t.grund] || "nicht möglich" : "Feiertag")}</span> : null}
                 </label>))}
             </div>}
           </div>))}
@@ -112,7 +114,7 @@ export default function SchichtenSerie({ dossier, soll, schichten = [], weeks = 
         {(!darf || beispiel) && <span className="fns">{tt(warum)}</span>}
       </div>
       {meldung && <div className="hint" data-anker="projektierung-serie-meldung" data-angelegt={meldung.angelegt ?? 0}>
-        {meldung.fehler
+        {meldung.wartet ? tt(WARTET_TEXT) : meldung.fehler
           ? <><span className="pj-achtung">{tt("Nicht angelegt")}</span>{" "}{tt(kontrolleSatz({ code: meldung.code }))}</>
           : <><b>{meldung.angelegt} {tt(meldung.angelegt === 1 ? "Schicht angelegt" : "Schichten angelegt")}</b>{" · "}{meldung.wochen} {tt(meldung.wochen === 1 ? "Woche" : "Wochen")}
             {meldung.uebersprungen > 0 ? <>{" · "}{meldung.uebersprungen} {tt("übersprungen")}</> : null}{". "}
