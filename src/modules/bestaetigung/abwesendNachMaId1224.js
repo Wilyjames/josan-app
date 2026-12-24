@@ -1,6 +1,6 @@
 // 24.12.2026 — abwesenheit:nach_maid_1224 : l'absence appartient au numéro de la personne, pas à son nom.
 //  Hier : à l'ouverture d'une semaine, le congé d'un homonyme levait la confirmation de l'autre ; une demande d'avant un changement de nom ne comptait plus.
-//  AN : deux numéros connus décident ; sinon le nom, comme hier (deckung.js, même règle au serveur : 20261223550002).
+//  AN : deux numéros connus décident ; sinon le nom, comme hier (deckung.js, même règle au serveur : 20261224003500).
 //  AUS (défaut) : la lecture d'hier, à l'identique. Fiche : docs/schalter/abwesenheit-nach-maid-1224.md
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { gleicherName } from "../../lib/format.js";
