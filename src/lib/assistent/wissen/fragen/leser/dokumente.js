@@ -47,7 +47,7 @@ export { imBereichVerwaltung };
 const betroffen = (x, e) => { const id = txt(e.maId) || txt(e.ref), m = liste(x.leute).find((y) => txt(y.id) && txt(y.id) === id); return (m && txt(m.name)) || txt(e.maName); };
 const betrifft = (x, e, person) => { const n = betroffen(x, e); return n ? gleicherName(n, person) : txt(person).toLowerCase().split(/\s+/).filter((w) => w.length >= 3).every((w) => txt(e.ref).toLowerCase().includes(w)); };
 const KENNUNG = /^[a-z0-9:_-]*(?:\d|[-_:])[a-z0-9:_-]*$/i;
-const vwZeile = (x, e) => { const n = betroffen(x, e), ref = n || (KENNUNG.test(txt(e.ref)) ? "" : txt(e.ref)); return verlaufZeile({ ...e, ref: [ref, e.von ? `Urlaub ${datum(e.von)}${e.bis && e.bis !== e.von ? ` bis ${datum(e.bis)}` : ""}` : ""].filter(Boolean).join(", ") }); };
+const vwZeile = (x, e) => { const n = betroffen(x, e), ref = n || (KENNUNG.test(txt(e.ref)) && !/^kw ?\d+$/i.test(txt(e.ref)) ? "" : txt(e.ref)); return verlaufZeile({ ...e, ref: [ref, e.von ? `Urlaub ${datum(e.von)}${e.bis && e.bis !== e.von ? ` bis ${datum(e.bis)}` : ""}` : ""].filter(Boolean).join(", ") }); };
 const VW_THEMA = [[/urlaub/i, "Urlaub"], [/schulung/i, "Schulungen"], [/psa|schutzkleidung/i, "PSA"], [/unterkunft|quartier/i, "Unterkunft"]];
 
 export const DOKUMENTE = {
@@ -111,7 +111,7 @@ export const DOKUMENTE = {
         return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")} zu ${x.f.person}.`, l.map((e) => ({ text: vwZeile(x, e), ziel })), { ziel, grenze });
       }
       if (!l.length) return satz(`${z.wort}: Im Verlauf steht keine Änderung${x.f.person ? ` von ${x.f.person}` : ""}.`, [], { ziel });
-      return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")}${wer.length ? ` von ${wer.length <= 3 ? wer.join(", ") : `${wer.length} Personen`}` : ""}.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel, grenze: "Änderungen am Lohn nenne ich hier nicht." });
+      return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")}${wer.length ? ` von ${wer.length <= 3 ? wer.join(", ") : `${wer.length} Personen`}` : ""}.`, l.map((e) => ({ text: vwZeile(x, e), ziel })), { ziel, grenze: "Änderungen am Lohn nenne ich hier nicht." });
     },
   },
   "dok-f8": {   // Z0 24.12 (A6) : « Was habe ich heute gemacht? » nannte die offenen Aufgaben
