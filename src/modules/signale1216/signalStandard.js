@@ -65,6 +65,7 @@ const HAUS = {
     bestaetigung_zurueckgenommen | Zusage zurückgenommen | absage | unbest
     checkin_korrigiert | Check-in korrigiert | auskunft | durchfuehrung
     ersatz_information | Ersatz eingeplant | auskunft
+    ersatz_eilt | Ersatz jetzt entscheiden | sofort | lage
     baustelle_geloescht | Baustelle gelöscht | auskunft
     baustellen_hinweis | Baustellen-Hinweis | daten
     plan_import | Wochenplan eingelesen | auskunft
