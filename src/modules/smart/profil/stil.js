@@ -5,6 +5,8 @@ export const PROFIL_TAG_STIL_ID = "smart-profil-tag-1223";
 export const PROFIL_TAG_CSS = `
 .pt{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;margin:0;padding:var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-l);background:var(--flaeche);color:var(--tinte);text-align:start}
 [data-anker="lage.schirm"][data-anker="lage.schirm"][data-anker="lage.schirm"]>.pt[data-oben]{order:-2}
+.macontent>.pt{margin:var(--sp-2) var(--sp-4) 0}
+@media (min-width:1024px){.macontent>.pt{margin:var(--sp-1) var(--sp-6) var(--sp-4)}}
 .pt-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3)}
 .pt h3,.pt h4{margin:0;color:var(--tinte)}
 .pt h3{font-size:var(--t-kopf);font-weight:var(--fw-zahl)}

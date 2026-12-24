@@ -61,7 +61,7 @@ import { sGet, sSet, seriellesRepository, aufSchreiben } from "../storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
-import { clean } from "../format.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-13 (13.11) : interrupteur en fin de fichier
+import { clean } from "../format.js"; import { fehlerKlartext } from "../fehlerKlartext.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-13 (13.11) : interrupteur en fin de fichier
 import { darfSchreiben, schreibRechteAktuell, schreibRollen, DROLE_LABEL, istProfil } from "../roles.js";
 import {
   SAMMEL_JA_ERLAUBT, ausfuehrungsSchluessel, naechsterRang, freigabe as freigabeMachen,
@@ -860,7 +860,7 @@ const _kettenRoh = {
    */
   async schrittAusfuehren({ ketteId: id, schritt, von = null, drole = null, jetzt = null,
     woche = null, tuerKontext = null, darfEingeplant = null, kundenregelGeprueft = null,
-    empfaenger = null, wiederholung = false } = {}) {
+    empfaenger = null, wiederholung = false, kundeNein = false /* A1 24.12 : « Muss der Kunde informiert werden? Nein » */ } = {}) {
     const alt = nurListe(await sGet(KETTEN_KEY, null));
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
@@ -918,11 +918,11 @@ const _kettenRoh = {
         details: { kette: k.kette, schritt: code, code: pruef.refus.code } });
       return { ...pruef, kette: { ...neu, stand: ketteStand(neu), zaehler: ketteZaehler(neu) } };
     }
-    const fuehre = AUSFUEHRER[code] || (def.folge === true ? (kk, opt) => folgeAusfuehren(kk, code, opt) : null);   // G2 : l'exécutant de `funktion_folge` (modules/tagesbericht/ablaufKette.js)
+    const fuehre = kundeNein && code === "kundeninformation" ? async () => ({ ok: true, ergebnis: { entscheidung: KUNDE_NICHT_NOETIG, von: person } }) : AUSFUEHRER[code] || (def.folge === true ? (kk, opt) => folgeAusfuehren(kk, code, opt) : null);   // G2 : l'exécutant de `funktion_folge` (modules/tagesbericht/ablaufKette.js)
     if (!fuehre) return schrittRefus("unbekannt");
     let r = null;
     try { r = await fuehre(k, { woche, person, empfaenger }); }
-    catch (e) { r = { ok: false, fehler: { code: "tor_fehler", text: String((e && e.message) || e) } }; }
+    catch (e) { r = { ok: false, fehler: { code: "tor_fehler", text: fehlerKlartext(e) || String((e && e.message) || e) } }; }   // A1 24.12 : plus de « plan_woche_lesen: … » à l'écran
     const am = txt(jetzt) || new Date().toISOString();
     const frisch = nurListe(await sGet(KETTEN_KEY, null));
     const kFrisch = findeK(frisch, id) || k;
@@ -1020,7 +1020,7 @@ const _kettenRoh = {
       // Toutes les tâches que l étape a posées, telles que son résultat les
       // nomme ; un dossier d avant n en nomme aucune et n en avait qu une.
       const ids = aufgabenDesSchritts(k, code);
-      try { for (const aid of ids) await todoRepository.todoLoeschen(aid, txt(grund)); }
+      try { if (((st || {}).ergebnis || {}).entscheidung !== KUNDE_NICHT_NOETIG) for (const aid of ids) await todoRepository.todoLoeschen(aid, txt(grund)); }
       catch (e) { return { art: "fehlgeschlagen", fehler: { code: "aufgabe_nicht_zurueck", text: String((e && e.message) || e) } }; }
       r = { ok: true, ergebnis: { tor: "todoRepository.todoLoeschen", zurueck: true } };
     } else {
@@ -1167,7 +1167,7 @@ const _kettenRoh = {
           return t.status === "erledigt" || t.status === "geprueft";
         });
         beobachtet[BEDINGUNG.unterkunft_geprueft] = fertig("unterkunft_fahrt");
-        beobachtet[BEDINGUNG.kunde_entschieden] = fertig("kundeninformation");
+        beobachtet[BEDINGUNG.kunde_entschieden] = fertig("kundeninformation") || ((schrittStand(k, "kundeninformation") || {}).ergebnis || {}).entscheidung === KUNDE_NICHT_NOETIG;
         // Toute étape ASSIGNÉE d une autre chaîne : sa condition est la réponse
         // de son responsable à SA tâche, lue de la même façon.
         if (def.code !== KETTE_ABWESENHEIT) {
@@ -1310,4 +1310,4 @@ async function ersatzSiehtSchicht(ktx, woche) {
 }
 
 // Z1 · fix 4 (13.12.2026) — « une seule main » (zwilling:alle_sinne_1213) : import EN FIN de fichier (hissé).
-import { eineHandLesen, eineHandMessen } from "./eineHand.js";
+import { eineHandLesen, eineHandMessen } from "./eineHand.js"; const KUNDE_NICHT_NOETIG = "nicht_noetig";   // A1 24.12 : la personne a répondu « Nein » ; aucune tâche posée, la question est tranchée

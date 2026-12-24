@@ -10,6 +10,7 @@
 //  dit déjà le compte des pièces sur cette carte.
 // ============================================================
 import { useRef, useState } from "react";
+import { ehrlichesWort } from "../ehrlichToast1224.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { uid } from "../../../lib/format.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
@@ -32,7 +33,7 @@ function Karte({ n, drole, toast = null, tt = (x) => x, mitNachweis = false, ohn
   const [form, setForm] = useState({ einsaetze: "", lnIds: "", dateien: [] });
   const [hinweis, setHinweis] = useState(null);
   const dateiRef = useRef(null);
-  const melde = (t, art) => { setHinweis({ t, art: art || "ok" }); if (toast) toast(t, art); };
+  const melde = (roh, a0) => { const { text: t, art } = ehrlichesWort(roh, a0); setHinweis({ t, art: art || "ok" }); if (toast) toast(t, art); };
   const nw = nachtragNachweis(n);
   const best = n.mehrleistungBestaetigt;
   const ausMehrleistung = !!best || /^ml:/.test(String(n.clientRequestId || ""));   // 3b ne concerne que le Nachtrag repris d'une Mehrleistung (MehrleistungenListe : clientRequestId « ml:<id> »)

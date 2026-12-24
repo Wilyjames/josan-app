@@ -155,7 +155,8 @@ export const PERSONEN = {
   "pers-f11": {
     titel: "Telefonnummer", quelle: "Stammdaten", ansicht: "stamm", braucht: ["stammdaten"],
     leser(x) {
-      const ziel = { view: "stamm" }; if (!x.f.person) return rueckfrage("Von welcher Person?"); if (/\bmail\b/i.test(x.f.text)) return kontaktVon(x, true);
+      const ziel = { view: "stamm" }; if (!x.f.person && /^ohne\b/.test(txt(x.f.text))) { const da = aktive(x), l = da.filter((m) => !txt(m.tel)).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b)); return satz(l.length ? `Bei ${zahlWort(l.length, "Person", "Personen")} ist keine Telefonnummer eingetragen.` : `Bei allen ${da.length} aktiven Mitarbeitern ist eine Telefonnummer eingetragen.`, l.map((text) => ({ text, ziel })), { ziel, max: 30 }); }
+      if (!x.f.person) return rueckfrage("Von welcher Person?"); if (/\bmail\b/i.test(x.f.text)) return kontaktVon(x, true);
       const m = aktive(x).find((p) => gleicherName(p.name, x.f.person)); if (!m) return satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel });
       return satz(txt(m.tel) ? `${txt(m.name)}: ${txt(m.tel)}` : `${txt(m.name)}: Es ist keine Telefonnummer eingetragen.`, [], { ziel });
     },
@@ -163,7 +164,7 @@ export const PERSONEN = {
   "pers-f10": {
     titel: "Neue Mitarbeiter", quelle: "Stammdaten (Eintritt)", ansicht: "stamm", braucht: ["stammdaten"],
     leser(x) {
-      const ziel = { view: "stamm" }, z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -90), bis: plusTage(x.heute, 60), wort: "In den letzten 90 Tagen" }, alle = aktive(x), ohne = alle.filter((m) => !datum(m.eintritt)).length;
+      const ziel = { view: "stamm" }, jahr = x.heute.slice(0, 4), z = /dieses jahr/i.test(txt(x.f.text)) ? { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` } : x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -90), bis: plusTage(x.heute, 60), wort: "In den letzten 90 Tagen" }, alle = aktive(x), ohne = alle.filter((m) => !datum(m.eintritt)).length;
       const l = alle.filter((m) => inZeit(m.eintritt, z)).sort((a, b) => txt(b.eintritt).localeCompare(txt(a.eintritt))), da = l.filter((m) => txt(m.eintritt) <= x.heute).length, kommt = l.length - da;
       if (ohne === alle.length) return { gemessen: false, kopf: "Neue Mitarbeiter: nicht gelesen.", zeilen: [], ziel, grenze: "Bei niemandem ist der Eintritt eingetragen." };
       return satz(`${z.wort}: ${da ? zahlWort(da, "Person hat", "Personen haben") : "Niemand hat"} neu angefangen${kommt ? `, ${kommt} ${kommt === 1 ? "kommt" : "kommen"} noch` : ""}.`, l.map((m) => ({ text: `${txt(m.name)}: ${txt(m.eintritt) <= x.heute ? "seit" : "ab"} ${datum(m.eintritt)}`, ziel })), { ziel, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Person", "Personen")} fehlt der Eintritt.` } : {}) });

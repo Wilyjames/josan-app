@@ -1,4 +1,4 @@
-// 24.12.2026 — Stammdaten au téléphone : une ligne par section. Le parcours réel est joué dans l'app montée (prets/A6-TELEFON-1224.md).
+// 24.12.2026 — Stammdaten au téléphone : une ligne par section, un toucher l'ouvre, « Alle öffnen » les ouvre toutes. Le parcours réel est joué dans l'app montée (prets/A6-TELEFON-1224.md).
 import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
 import { createElement } from "react";
@@ -26,6 +26,10 @@ describe("Stammdaten, sections repliées au téléphone", () => {
     expect(offenVon(S("stamm-kunden", "", true, 0), 4)).toBe("4 ohne LNW-Typ"); expect(offenVon(S("stamm-kunden", "", true, 0), 0)).toBe("");
     expect(offenVon(S("stamm-adressen", "", true, 6))).toBe("6 unvollständig"); expect(offenVon(S("stamm-adressen", "", true, 0))).toBe(""); expect(offenVon(S("stamm-adressen", "", false, 6))).toBe("nicht gelesen");
     const W = "stammdaten.was_fehlt_abschnitt"; expect([1, 3, 0].map((n) => offenVon(S("", W, true, n)))).toEqual(["1 fehlt", "3 fehlen", ""]); expect(offenVon(S("", "autre", true, 9))).toBe("");
+  });
+  it("Stammdaten : fermée tant que personne ne l'a touchée ; avec `nur` : ouverte ; « Alle öffnen » seulement dans Stammdaten (COORD4, 24.12.)", () => {
+    const q = lies("src/modules/stammdaten/StammFalten.jsx"); expect(q).toContain("istAuf = (s) => stand.current.get(s) ?? !!nur"); expect(q).toContain('istAuf(s) ? "auf" : "zu"');
+    expect(q).toMatch(/koepfe\.length > 1 && !nur \? <button[^>]*sf-alle/); expect(q).toContain('"Alle schließen" : "Alle öffnen"');
   });
   it("au serveur : aucun nœud de plus", () => {
     expect(renderToStaticMarkup(createElement(StammKopf))).not.toMatch(/sf-|data-stamm-falten/);

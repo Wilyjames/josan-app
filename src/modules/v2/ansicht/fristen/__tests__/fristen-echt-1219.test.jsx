@@ -42,10 +42,13 @@ const FAKTEN = [
   { id: "abw:1", quelle: "netz", herkunft: "netz", regel: "abwesenheit_offen", objekt_art: "person", objekt_ref: "ma:carla", titel: "Carla Krankmeldung", daten: {}, frist: "2026-12-20", schwere: "rot" },
   { id: "krank:2", quelle: "ereignis", herkunft: "krank_melden", regel: "x", objekt_art: "person", objekt_ref: "ma:dora", titel: "Dora krank", daten: {}, frist: "2026-12-22", schwere: "rot" },
 ];
-const VERBOTEN = /Anna|Muster|Bert|Carla|Dora|Köln|Düsseldorf|Hauptbahnhof|K-XY|krank|Krank|Lohn|€|1234|2\.345|ma:/;
+// JUMEAU-3, 24.12.2026 (ordre du Chef : rien d'anonymisé) : le titre et le lieu d'une décision NON protégée se lisent, comme dans « Mein Überblick ».
+// Restent interdits : tout fait protégé (paie, absence, maladie), l'objet référencé (`ma:…`), l'id, et les montants des `daten`.
+const VERBOTEN = /Bert|Carla|Dora|krank|Krank|Lohn|€|1234|2\.345|ma:/;
+const ZEIGT = [/Anna Muster · Schicht nicht bestätigt · Köln/, /TÜV K-XY-12/, /Baustelle Hauptbahnhof Düsseldorf/];
 // Le contrôle ECHT : ce que l'écran DOIT montrer sur ces faits, le 19.12.2026.
-const MUSS = [/Fahrzeug · Ereignis · dringend Entscheidung bis 18\.12\.2026/, /seit 1 Tag abgelaufen/, /Baustelle · Kompass · Hinweis Entscheidung bis 19\.12\.2026/,
-  /heute fällig/, /Schicht · Netz · bald Entscheidung bis 21\.12\.2026/, /noch 2 Tage/, /Offene Fakten ohne Frist: 1/, /Geschützte Fakten werden hier nicht gezeigt: 3/];
+const MUSS = [/Fahrzeug · Ereignis · dringend ?Entscheidung bis 18\.12\.2026/, /seit 1 Tag abgelaufen/, /Baustelle · Kompass · Hinweis ?Entscheidung bis 19\.12\.2026/,
+  /heute fällig/, /Schicht · Netz · bald ?Entscheidung bis 21\.12\.2026/, /noch 2 Tage/, /Offene Fakten ohne Frist: 1/, /Geschützte Fakten werden hier nicht gezeigt: 3/];
 const fehlt = (t) => MUSS.filter((m) => !m.test(t)).map(String);
 const ohneStil = (html) => html.replace(/<style[^]*?<\/style>/g, "");   // V2Stil nomme la classe .v2e-kopie dans sa feuille : seul le rendu compte
 const KOPIE = (html) => { const x = ohneStil(html); return [...kopieMarken(x), ...[KOPIE_SATZ, "data-plan=", "Konzept 8.4", "v2e-kopie"].filter((m) => x.includes(m))]; };
@@ -80,13 +83,24 @@ describe("C2-FRISTEN-STADT · Fristen réelles (zwilling_fakten.frist)", () => {
     expect(aufrufe).toBe(1);
   });
 
-  it("ECHT : ni nom, ni motif, ni ville, ni montant, ni objet référencé ; paie et absences écartées", () => {
+  it("ECHT : chaque décision dit ce qu'elle est et où ; ni montant, ni objet référencé ; paie et absences écartées", () => {
     const s = szene();
+    for (const m of ZEIGT) expect(s.text).toMatch(m);
     expect(s.text).not.toMatch(VERBOTEN);
     expect(s.html).not.toMatch(VERBOTEN);
     expect(s.html).not.toContain("2026-12-20");    // les deux faits protégés (paie, absence) n'apparaissent pas
     expect(s.html).not.toContain("2026-12-22");    // herkunft « krank_melden » : écarté aussi
     expect(s.text).not.toMatch(/ Uhr| h\b|px/);
+  });
+
+  it("ECHT : le lieu vient de `daten.objekte` ; sans titre, la ligne d'avant ; un titre qui dit déjà le lieu ne le répète pas", () => {
+    const b = fristenEchtBild({ profile: ["einsatzleiter"], heute: "2026-12-19", fakten: [
+      { regel: "rechnung_fehlt", objekt_art: "baustelle", quelle: "kompass", schwere: "orange", frist: "2026-12-20", titel: "  Rechnung zur  Woche fehlt ", daten: { anzahl: 6, objekte: ["Probeheim Strecke", "Probeheim Strecke", "Testdorf", "Musterstadt"], betrag: 99 } },
+      { regel: "x", objekt_art: "fahrzeug", quelle: "ereignis", schwere: "rot", frist: "2026-12-21", daten: { objekte: ["XX-UE 101"] } },
+      { regel: "y", objekt_art: "baustelle", quelle: "netz", schwere: "info", frist: "2026-12-22", titel: "Plan fehlt · Testdorf", daten: { objekte: ["Testdorf"] } },
+    ] });
+    expect(b.zeilen.map((z) => [z.titel, z.wo])).toEqual([["Rechnung zur Woche fehlt", "Probeheim Strecke und 2 weitere"], ["", "XX-UE 101"], ["Plan fehlt · Testdorf", ""]]);
+    expect(JSON.stringify(b)).not.toMatch(/99|anzahl/);
   });
 
   it("ECHT : file vide → « Keine offene Entscheidung mit Frist. » (lue, rien d'ouvert), toujours sans copie", () => {

@@ -82,7 +82,7 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {}, ln
       if (ln) z.funktion += ` · ${ln.zu ? "" : "nicht abgeschlossen: "}${ln.text}`; if (nw) z.funktion += ` · ${nw.zu ? "" : "nicht abgeschlossen: "}${nw.text}`; if (es) z.funktion += ` · ${es.zu ? "" : "nicht abgeschlossen: "}${es.text}`; if (ba) z.funktion += ` · ${ba.zu ? "" : "nicht abgeschlossen: "}${ba.text}`; out.push(z); if (buendeln && !s.wichtig && s.kanal !== "vorrang" && !s.eskalation) info.set(z, { s, d });
     }
     if (s.eskalation && s.eskalation.an.profil === p) {
-      out.push({ typ: `v2:${s.id}:eskalation`, signalName: `Frist erreicht, Ergebnis nicht geprüft${s.eskalation.ohneInhalt ? "" : ort}`, kanal: "still", ablauf: null, v2: true,
+      out.push({ typ: `v2:${s.id}:eskalation`, signalName: `Frist erreicht, Ergebnis nicht geprüft${l1 && d && !s.eskalation.ohneInhalt ? ` · ${l1Titel(d)}` : ""}${s.eskalation.ohneInhalt ? "" : ort}`, kanal: "still", ablauf: null, v2: true,
         funktion: `ohne Ton · Eskalation an dich · seit ${fristText(s.eskalation.ab)}` });
     }
   }

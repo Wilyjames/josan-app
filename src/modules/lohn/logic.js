@@ -452,7 +452,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       // ============================================================
       A.katTage = (kats || [])
         .filter((x) => x && x.datum)
-        .map((x) => ({ datum: String(x.datum), kuerzel: x.kuerzel, stunden: +x.stunden || 0 }));
+        .map((x) => ({ datum: String(x.datum), kuerzel: x.kuerzel, stunden: +x.stunden || 0, ...(x.krankRest ? { krankRest: true } : {}), ...(x.krankFrage ? { krankFrage: true } : {}) }));
       A.brutto += kl.betrag;
     }
   }
@@ -1804,7 +1804,7 @@ export function lohnSonderfall(name, tagIso, karte = undefined) {
  *  `{ tage: [{tag, minuten, satz, eur}], minuten, eur, sonder }` — `eur`
  *  EXACT, l'arrondi tombe une fois sur la ligne du mois (n°230). */
 export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = null } = {}) {   // LN-KONFORMITÄT : `sd` — der Stichtag `mindestAusAb` der Stammdaten (ohne sd : der Standard)
-  const jeTag = {}; const gearbeitet = {}; const lmTag = {};
+  const jeTag = {}; const gearbeitet = {}; const lmTag = {}; const krankRest = {};
   for (const r of rows || []) {
     const L = r && r.L; if (!L) continue;
     // `date` arrive en Date (la paie) ou déjà en jour ISO (le Nachweis) — les
@@ -1812,7 +1812,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
     const roh = r.date instanceof Date ? isoDay(r.date) : String(r.date || "").slice(0, 10);
     const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : ""; if (!tag) continue;
     (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +(L.netMin != null ? L.netMin : L.net) || 0, rate: +L.rate || 0 });   // R3.3 : `lohnVoll` rend `net` (les écrans du Lohn-Monat, du Verlauf et du PDF), `lohnEinsatz` `netMin`
-    if (L.lmEntschieden === true || r.lmEntschieden === true) lmTag[tag] = true;
+    if (L.lmEntschieden === true || r.lmEntschieden === true) lmTag[tag] = true; if (r.krankRest === true || krankRestZeile(r, L.netMin != null ? L.netMin : L.net, L.ist === true)) krankRest[tag] = true;   // A6 1224 : krank gegangen, le reste de la Schicht est payé en Krank
     // rmh0 (Proprietaire 09.11.2026) : à partir de MINDEST_V2_AB, seul un jour TRAVAILLÉ
     // ouvre le plancher — une ligne qui n'est ni Ausfall ni à 0 minute.
     if (!mindestZeileIstAusfall(r) && (+(L.netMin != null ? L.netMin : L.net) || 0) > 0
@@ -1827,7 +1827,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
     const v2 = tag >= MINDEST_V2_AB;   // rmh0 : la décision du 09.11 remplace LN-KONFORMITÄT (mindestAusAb) à partir de ce jour
     if (!v2 && lnAbgleichGilt(sd, "mindestAusAb", tag)) continue;   // 05.11.2026 · LN-KONFORMITÄT : die Lohnnachweise kennen keinen 8-h-Boden (2-h-Schichten mit 2 h bezahlt) — ab sd.mindestAusAb (Standard 01.09.2026) aus
     if (v2 && !gearbeitet[tag]) continue;   // Ausfall seul, absence, Urlaub, Krank : rien
-    if (v2 && minijob) continue;
+    if (v2 && minijob) continue; if (krankRest[tag]) continue;   // A6 1224 : pas d'Aufstockung en plus du reste en Krank
     if (v2 && LOHN_MANAGER_IST_VOR_BODEN && lmTag[tag]) continue;   // rmh0 L2 : le Lohn-Manager a tranché ce jour — sa valeur est finale, même sous 8 h
     { const sfN = lohnSonderfallName(sd, name); if (sfN != null && lohnSonderfall(sfN, tag, sonderfaelle)) { sonder += 1; continue; } }   // M3.w13b · lohn:gruppe_maid_1122 : AUS ou nom non partagé = `name` ; AN et nom partagé, « #<maId> » de la fiche de la ligne (null : la ligne sans fiche)
     const a = mindestAufstockung(jeTag[tag], { mindestMin: lohnEinstellungWert("mindest.tagMinuten", tag, MINDEST_TAG_MINUTEN) });   // P1 P49 · A14 : le plancher réglé « gültig ab » au jour ; AUS = 480
@@ -2097,4 +2097,4 @@ export function mindestIstMinijob(sd, name) {
   const v = String((st && st.ma && st.ma.vertrag) || "");
   return /^geringfuegig/.test(v);
 }
-import { berlinTag } from "../../lib/dates.js";   // M9 L4 (30.11) : en fin de fichier, pour ne décaler aucune ligne citée (abgelehntMitIst, l.501)
+import { krankRestZeile } from "../../lib/krankTagAntwort1224.js"; import { berlinTag } from "../../lib/dates.js";   // M9 L4 (30.11) : en fin de fichier, pour ne décaler aucune ligne citée (abgelehntMitIst, l.501)

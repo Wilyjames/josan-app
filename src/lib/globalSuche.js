@@ -15,7 +15,7 @@
 //  dédup des chantiers par titre+adresse, 50 résultats au plus.
 // ============================================================
 import { clean, euro } from "./format.js";
-import { registerNummern } from "./geld.js";
+import { registerNummern } from "./geld.js"; import { montagVonWeekTag, isoDay, berlinTag } from "./dates.js";
 import { artikelStand, matArtikelCode, matEinheitCode, scanTreffer } from "../modules/material/logic.js";
 // 30.09.2026 · D5 (clause 219, section 4A, règle ⑦) — « la recherche globale
 // reste et couvre aussi les nouveaux objets : Akte, Dokument, Einweisung,
@@ -194,14 +194,14 @@ export function sucheAlles(q, quellen = {}) {
         allow.includes("bestaetigungen") && m.id ? { personId: String(m.id) } : undefined);
   }
   // Baustellen (blocs des semaines) — dédup par titre + adresse
-  const seen = new Set();
+  const seen = new Map(), jetzt = q0.jetzt || new Date();   // S1 24.12 : eine Zeile je Baustelle, sie öffnet die Woche, die HEUTE am nächsten liegt (vorher : die älteste)
   // W2 P21 (26.10.2026) : la botte de foin de chaque Kasten se bâtit une fois
   // par version du plan (`baustellenIndex`), plus à chaque frappe.
   for (const k of baustellenIndex(weeks)) {
-    if (k.titel && k.hay.includes(query) && !seen.has(k.key)) {
-      seen.add(k.key);
-      add(tt("Baustelle"), "🛠", k.titel, k.sub, ersteErlaubte(allow, "plan"), { weekTag: k.weekTag, bi: k.bi });
-    }
+    if (!k.titel || !k.hay.includes(query)) continue;
+    const alt = seen.get(k.key), fern = wochenAbstand(k.weekTag, jetzt); if (alt && alt.fern <= fern) continue;
+    if (alt) { alt.fern = fern; alt.zeile.sub = k.sub; alt.zeile.ziel = { weekTag: k.weekTag, bi: k.bi }; }
+    else { add(tt("Baustelle"), "🛠", k.titel, k.sub, ersteErlaubte(allow, "plan"), { weekTag: k.weekTag, bi: k.bi }); seen.set(k.key, { fern, zeile: out[out.length - 1] }); }
   }
   // ------------------------------------------------------------
   //  n°300 — LA LOUPE INTERROGE LE LECTEUR, ELLE NE RÉÉCRIT PAS SA RÈGLE.
@@ -367,9 +367,9 @@ export function sucheAlles(q, quellen = {}) {
   // bande et la Lage lisent) ; une ligne ouvre son dossier.
   for (const e of (Array.isArray(q0.entscheidungen) ? q0.entscheidungen : [])) {
     if (!e || !e.id || e.nichtGemessen) continue;   // P030-1 : un signal muet (« nicht gemessen ») n'est pas une décision à prendre — la Lage le range à part, le menu ne le compte pas
-    const hay = norm([e.titel, e.sub].filter(Boolean).join(" "));
+    const sub = clean(e.sub).replace(/\b(\d{4})-(\d\d)-(\d\d)\b/g, "$3.$2.$1"), hay = norm([e.titel, e.sub, sub].filter(Boolean).join(" "));   // S1 24.12 : la date se lit et se cherche en TT.MM.JJJJ
     if (!hay.includes(query)) continue;
-    add(tt("Entscheidung"), "⚖", clean(e.titel) || tt("Entscheidung"), clean(e.sub),
+    add(tt("Entscheidung"), "⚖", clean(e.titel) || tt("Entscheidung"), sub,
       ersteErlaubte(allow, "lage", "entscheidungen"), { dossierId: String(e.id) });
   }
   for (const a of amEnde) add(...a); return out.slice(0, MAX_TREFFER);
@@ -394,4 +394,12 @@ const rechnungenNurRechtAn = () => { try { return schalterAn(RECHNUNGEN_NUR_RECH
 export function schirmStichworte(view, quellen = {}) {
   if (view === "dokumente" && quellen && quellen.papierkorbLesbar === false) return [];
   return SCHIRM_STICHWORTE[view] || [];
+}
+
+// S1 · 24.12.2026 — WELCHE WOCHE ÖFFNET EINE GEFUNDENE BAUSTELLE ? Gemessen von RECETTE : die älteste, in der sie steht. Jetzt die laufende ;
+// steht sie dort nicht, die nächste kommende, sonst die letzte vergangene. Ein Tag, der sich nicht lesen lässt, kommt zuletzt.
+export function wochenAbstand(tag, jetzt = new Date()) {
+  const m = montagVonWeekTag(tag); if (!m) return Infinity;
+  const tage = Math.round((Date.parse(berlinTag(jetzt)) - Date.parse(isoDay(m))) / 86400000);   // > 0 : die Woche hat schon begonnen
+  return tage >= 0 && tage <= 6 ? 0 : tage < 0 ? -tage : 100000 + tage;
 }

@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react"; import { useRueckT
 import { tt } from "../../i18n.js";
 import { useMaterial } from "../material/hooks.js";
 import { maSuchTreffer } from "../../components/MaSearch.jsx"; import { aktivIndex, schritt, zeigen } from "./auswahl.js";
-import { bereichTreffer, karteZeigen } from "./bereiche.js";   // MA-3 (23.12)
+import { bereichTreffer, karteZeigen } from "./bereiche.js"; import { sucheQuellen, sucheNeuLesen } from "../../lib/sucheLuecken.js"; import { maSucheStand } from "../../lib/sucheStand.js"; import { usePlanUngelesen } from "../../lib/planUngelesenHook.js";   // MA-3 (23.12)
 import "../ma-einreichen/ma-c2-host.css";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
@@ -20,7 +20,7 @@ const SUCHE_IKONE = Object.freeze({
   antr: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm2 16H8v-2h8v2Zm0-4H8v-2h8v2Zm-3-5V3.5L18.5 9H13Z",
 });
 
-export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose, onTaste, inputRef, laedt = false }) {
+export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose, onTaste, inputRef, laedt = false, stand = [], onErneut = null }) {
   const query = String(q || "").trim();
   return (
     <div className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>
@@ -38,7 +38,8 @@ export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose,
               role="combobox" aria-autocomplete="list" aria-controls={results.length ? "mas-liste" : undefined} aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
               placeholder={tt("Baustelle, Material, Antrag …")} />
           </label>
-          {query.length >= 2 && !results.length && <p className="mx-hint2">{laedt ? tt("Wird geladen …") : tt("Nichts gefunden.")}</p>}
+          {query.length >= 2 && !results.length && <p className="mx-hint2">{laedt ? tt("Wird geladen …") : stand.length ? tt("Im geladenen Teil nichts gefunden.") : tt("Nichts gefunden.")}</p>}
+          {query.length >= 2 && stand.map((s) => <p key={s} className="mx-hint2" role="status" data-anker="ma-suche-stand">{s}{onErneut && <>{" "}<button type="button" className="btn-ghost sm" onClick={onErneut}>{tt("Erneut laden")}</button></>}</p>)}
           {query.length < 2 && <p className="mx-hint2">{tt("Mindestens 2 Zeichen eingeben.")}</p>}
           {results.length > 0 && (
             <div className="mx-card mx-rows" id="mas-liste" role="listbox" aria-label={tt("Suchen")} data-anker="ma-suche-treffer">
@@ -60,7 +61,7 @@ export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose,
 
 export default function MaC2Suche({ data, name, antraege = [], onNavigate: weiter, onClose, meId = null }) {
   const onNavigate = (tab, ziel) => { if (weiter) weiter(tab, ziel); if (ziel && ziel.karte) karteZeigen(ziel.karte); };   // MA-3 : un résultat du Profil mène à SA carte
-  const material = useMaterial();
+  const material = useMaterial(); usePlanUngelesen();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({ q: "", i: 0 });
   const inputRef = useRef(); const zu = useRueckTaste(true, onClose);   // PR-ma-f-03 : le Retour ferme Suchen (✕, fond, Échap consomment la même entrée)
@@ -86,7 +87,8 @@ export default function MaC2Suche({ data, name, antraege = [], onNavigate: weite
   return (
     <div className="ma-c2-hote ma-c2-fix" data-anker="ma-suche">
       <C2SucheBlatt q={q} onQ={setQ} results={results} aktiv={aktiv} onAktiv={setAktiv} onWahl={waehle}
-        onClose={zu} onTaste={tastatur} inputRef={inputRef} laedt={material.laedt} />
+        onClose={zu} onTaste={tastatur} inputRef={inputRef} laedt={material.laedt}
+        stand={maSucheStand(sucheQuellen({ weeks, antraege, material }))} onErneut={() => sucheNeuLesen(material.refresh)} />
     </div>
   );
 }
