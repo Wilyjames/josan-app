@@ -2,5 +2,5 @@
 let pruefer = null, kurz = null, netz = null;
 export const vorrangSetzen = (fn, k, n) => { pruefer = fn; kurz = k; netz = n; };
 export const maMeldung = (satz) => (netz && netz(satz)) || null;
-export const maKurz = (satz) => (kurz && kurz(satz)) || null;
+export const maKurz = (satz, M = null) => (kurz && kurz(satz, M)) || null;
 export const maVorrang = (satz, M = null) => !!(pruefer && pruefer(satz, M));

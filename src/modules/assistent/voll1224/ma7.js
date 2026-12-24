@@ -3,7 +3,7 @@
 //  sans sujet ni verbe devient la phrase entière que les gestes lisent déjà ; les mots de la personne restent. Pur : rien n'est lu, rien ne s'écrit.
 //  Une phrase pas reconnue rend `null` : le chemin d'hier. Phrases tirées de l'examen (WILY-EXAMEN-1224.md).
 // ============================================================
-import { txt, datumZahlen, EIN_TAG, TAGWORT, tagLesen } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { kahl } from "./ma4.js"; import { ausNebensatz } from "../unterwegs.js"; import { uhrWorte } from "../../../lib/assistent/uhrWorte1224.js";
+import { txt, datumZahlen, EIN_TAG, TAGWORT, tagLesen } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { kahl } from "./ma4.js"; import { ausNebensatz } from "../unterwegs.js"; import { uhrWorte } from "../../../lib/assistent/uhrWorte1224.js"; import { REGELN8 } from "./ma8.js";
 
 const FRAGE = /\?\s*$|^(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\S*|wie\s*viel\S*|ob|ist|sind|darf|kann)\b/iu;
 const gross = (s) => { const t = txt(s).replace(/[\s,.!]+$/u, ""); return t ? `${t[0].toUpperCase()}${t.slice(1)}` : ""; };
@@ -17,7 +17,7 @@ const NE = "(?:ne+|nee|nein|quatsch|halt|stopp|äh+m?|sorry|moment|ich\\s+mein[e
 const TAGN = "(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)";
 /** « vorschuss 200 ne 250 euro », « 7 bis 15, ne, 16 uhr », « montag, nein dienstag » : la dernière valeur dite compte, jamais la première. */
 const KORR = [new RegExp(`(^|[\\s,])\\d[\\d.:,]*\\s*(?:uhr|euro|€)?[\\s,]+${NE}[\\s,]+(?:doch\\s+)?(?=\\d)`, "giu"), new RegExp(`(^|[\\s,])${TAGN}[\\s,]+${NE}[\\s,]+(?:doch\\s+)?(?=${TAGN})`, "giu")];
-const MUND = [[/\b(?:nich|net|nit|ned)(?![\p{L}])/giu, "nicht"], [/\bis(?![\p{L}'])/giu, "ist"], [/\bheut(?![\p{L}])/giu, "heute"], [/\b(?:nen|nem)(?![\p{L}])/giu, "einen"], [/(\s)ne(?=\s+\p{L})/giu, "$1eine"], [/\bkomm(?![\p{L}])/giu, "komme"], [/^schaff(?:e)?'?s(?![\p{L}])/iu, "ich schaffe es"], [/\bschaff(?:e)?'?s(?![\p{L}])/giu, "schaffe es"], [/\b(?:gschafft|gearbeit)(?![\p{L}])/giu, "gearbeitet"], [/\bvorm(?![\p{L}])/giu, "vor dem"], [/\bma(?=\s)/giu, "mal"], [/\bheute\s+nicht\s+komme$/iu, "heute nicht kommen"]];
+const MUND = [[/^(?:i|isch|ick)(?=\s+(?:kann|kahn|bin|hab|brauch|komm|muss|fahr|geh|mach|möcht|hob|schaff))/iu, "ich"], [/^((?:ich\s+)?kann\s.*\s)(schaffe|komme|fahre|arbeite)$/iu, "$1$2n"], [/\b(?:nich|net|nit|ned)(?![\p{L}])/giu, "nicht"], [/\bis(?![\p{L}'])/giu, "ist"], [/\bheut(?![\p{L}])/giu, "heute"], [/\b(?:nen|nem)(?![\p{L}])/giu, "einen"], [/(\s)ne(?=\s+\p{L})/giu, "$1eine"], [/\bkomm(?![\p{L}])/giu, "komme"], [/^schaff(?:e)?'?s(?![\p{L}])/iu, "ich schaffe es"], [/\bschaff(?:e)?'?s(?![\p{L}])/giu, "schaffe es"], [/\b(?:gschafft|gearbeit)(?![\p{L}])/giu, "gearbeitet"], [/\bvorm(?![\p{L}])/giu, "vor dem"], [/\bma(?=\s)/giu, "mal"], [/\bheute\s+nicht\s+komme$/iu, "heute nicht kommen"]];
 /** Un verbe sans « ich » : la personne parle d'elle. */
 const OHNE_ICH = /^(?!(?:kann|will|möchte|muss)\s+(?:der|die|das)\b)(?:hab(?:e)?|bin|brauch(?:e)?|komme?|kann|war|fahr(?:e)?|steh(?:e)?|schaffe|möchte|will|muss|hätt(?:e)?|geh(?:e)?|finde?|heiße|such(?:e)?|nehm(?:e)?|mach(?:e)?(?=\s+(?:heute\s+)?(?:feierabend|schluss|pause)))(?![\p{L}])(?!\s+(?:ich|man|wir|du|es|er|sie|ihr|mir|jemand|wer|einer|mal)\b)/iu;
 const VOLL = { hab: "habe", brauch: "brauche", fahr: "fahre", steh: "stehe", hätt: "hätte", komm: "komme", mach: "mache", geh: "gehe", find: "finde", such: "suche", nehm: "nehme" };
@@ -123,11 +123,11 @@ const REGELN = [
   (s) => (/^(?:mach|gib|geb|trag)\S*\s+(?:dem\s+|der\s+|den\s+)?(?!mich\b|mir\b|bitte\b|meine?\b)\p{L}+\b.*\bfrei\b/iu.test(s) && EIN_TAG.test(s) ? `Schreib der Disposition: ${gross(s)}` : null),
 ];
 /** Une demande dite comme une question. */
-const BITTE = /^(?:kann|könnte|darf|dürfte)\s+ich\b.*\b(?:frei|urlaub)\s+(?:haben|bekommen|kriegen|nehmen|machen)$|^wer\s+kann\s+mich\b|^(?:kann|will|möchte)\s+(?:wer|jemand|einer)\s+meine\s+schicht\b/iu;
+const BITTE = /^(?:kann|könnte|darf)\s+ich\b.*\d.*\bvorschuss\b|^(?:kann|könnte|darf)\s+ich\b.*\bvorschuss\b.*\d|^kann\s+(?:die|meine)\s+schicht\b.*\bnicht\b|^wer\s+(?:fährt|holt|nimmt)\s+mich\b|^(?:kann|könnte|darf|dürfte)\s+ich\b.*\b(?:frei|urlaub)\s+(?:haben|bekommen|kriegen|nehmen|machen)$|^wer\s+kann\s+mich\b|^(?:kann|will|möchte)\s+(?:wer|jemand|einer)\s+meine\s+schicht\b|^wer\s+(?:will|möchte|nimmt|übernimmt)\s+meine\s+schicht\b|^(?:kann|darf|könnte)\s+ich\s+(?:einen\s+)?(?:abschlag|vorschuss)\s+(?:haben|bekommen|kriegen)$/iu;
 /** La phrase entière, ou `null` : rien à changer. */
 /** `kahl` ôte le point final : « bis 12.02 » redevient un jour. */
 const rein = (roh) => kahl(txt(roh).replace(/[\s,]+bitte(?:\s+(?:schnell|dringend))?[\s.!]*$/iu, (m) => (/schnell|dringend/iu.test(m) ? m : ""))).replace(/\s+/gu, " ").replace(/(\s(?:3[01]|[12]\d|0?[1-9])\.(?:1[0-2]|0?[1-9]))$/u, "$1.");
-export function kurzdeutsch(roh) { const s = rein(roh); if (!s || (FRAGE.test(s) && !BITTE.test(s))) return null; for (const r of REGELN) { const n = r(s); if (n) return n; } return null; }
+export function kurzdeutsch(roh) { const s = rein(roh); if (!s || (FRAGE.test(s) && !BITTE.test(s))) return null; for (const r of [...REGELN8, ...REGELN]) { const n = r(s); if (n) return n; } return null; }
 
 const GRUSS = /^(?:hallo|hi|hey|moin|servus|danke\S*|dankeschön|ok|okay|ja|nein|nee|gut|super|tschüss|ciao|bis\s+\S+|guten\s+\S+|alles\s+klar|egal|nichts|nix|test\S*|ich\s+brauch\S*\s+(?:nix|nichts))[\s.!]*$/iu;
 /** Le filet : une déclaration (jamais une question, jamais un salut) que rien ne reconnaît devient un mot à la Disposition. La carte montre le texte ; rien ne part sans « Ja ». */
