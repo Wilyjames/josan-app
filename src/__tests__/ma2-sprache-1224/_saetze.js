@@ -207,7 +207,7 @@ max nimmt donnerstag anna und ben mit = fahrgemeinschaft-zusammenstellen|g:fg_au
 sag der besatzung bescheid = g:besatzung|kat:fg-a2
 schreib allen wann es morgen losgeht = g:besatzung|kat:fg-a2|nachricht-senden|g:fg_abfahrt
 bestätig die fahrt von max = kat:fg-a3|g:fahrt
-fahrt von max absagen = g:fg_absagen|kat:fg-a4|g:fg_pruefen
+fahrt von max absagen = g:fg_absagen|g:fg_aufloesen|kat:fg-a4|g:fg_pruefen
 max is krank wer fährt jetzt = fg-f7|fg-f1|kat:fg-a4|g:fg_pruefen
 `),
 kraftstoff: lesen(`

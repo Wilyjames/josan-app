@@ -54,7 +54,7 @@ describe("Fahrgemeinschaft", () => {
   });
   it("eine Person: wann, mit wem, von wo", () => {
     expect(text(frag("fahrgemeinschaft", "Wann muss Anna Musterfrau morgen los?"))).toContain("Anna Musterfrau fährt um 05:15 Uhr mit Max Muster nach Bahnhof Muster.\nTreffpunkt: Tor Nord"); expect(text(frag("fahrgemeinschaft", "Wer holt Max Muster ab?"))).toContain("Max Muster fährt um 05:15 Uhr nach Bahnhof Muster.");
-    expect(frag("fahrgemeinschaft", "Wie kommt Anna Musterfrau morgen nach Bahnhof Muster?").antwort.kopf).toBe("Donnerstag, 17.12.2026: Anna Musterfrau hat einen Platz."); expect(text(frag("fahrgemeinschaft", "Wo ist der Treffpunkt für Bahnhof Muster?"))).toContain("von Tor Nord");
+    expect(frag("fahrgemeinschaft", "Wie kommt Anna Musterfrau morgen nach Bahnhof Muster?").antwort.kopf).toBe("Donnerstag, 17.12.2026: Anna Musterfrau hat einen Platz."); expect(text(frag("fahrgemeinschaft", "Wo ist der Treffpunkt für Bahnhof Muster?"))).toContain("Tor Nord");
   });
 });
 

@@ -13,7 +13,6 @@ import { maSuchen, personDerZelle } from "../../modules/einsatzsteuerung/logic.j
 import { planBestaetigungFuer } from "../../modules/assistent/planBestaetigt.js";
 import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";
 import { zwillingEinsAn } from "../../modules/planspielFassung/josan/schalter.js";
-import { hatteBestaetigt } from "./planZurueck.js";
 
 const R = (code, text) => Object.freeze({ code, text });
 const nein = (refus) => ({ ok: false, refus });
@@ -86,6 +85,7 @@ export async function entfernenSchreiben(h, args) {
   const von = clean(args.von); pruefen(h, von);
   const r = entfernenPlaetze({ weeks: h.weeks ? h.weeks() : [], args, stammdaten: h.stammdaten ? h.stammdaten() : null }); if (!r.ok) wirf(r.refus);
   if (args.stand && args.stand !== entfernenStand(r)) wirf(ENTFERNEN_REFUS.geaendert); await monatPruefen(h, r);
+  const { hatteBestaetigt } = await import("./planZurueck.js");   // à l'appel : planZurueck passe par planTuer, qui passe par ici
   const bestaetigt = await Promise.all(r.plaetze.map((p) => (r.maId ? hatteBestaetigt(h, { weekTag: r.weekTag, block: p.bi, tag: p.tag, zeile: p.pi, maId: r.maId, wi: r.wi }) : false)));   // avant de vider : après, la Schicht n'a plus de nom
   await schreiben(h, r, (z, p) => bild(z) === p.bild, leeren, heimholen, ENTFERNEN_REFUS.geaendert);
   const spur = await spuren(h, r, von, false); let glocken = 0;
