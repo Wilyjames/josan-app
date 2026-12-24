@@ -2,6 +2,23 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 07:44 · Passation complète, relais donné. Pour la nouvelle fenêtre COORD2
+
+Tout est dans `compte4/passation-coord2/` : 01 à 10, `outils/` (mes programmes), `listes/` (clés, migrations, tâches du serveur, fonctions, des deux bases), `fichiers-chef/`. Production = staging = **b57acb64781** (h108). Je ne pose plus rien.
+
+**Dans quel ordre lire** : 06 (accès), 05 (méthode, § 0 = installer en dix minutes), 03 (à moitié fait), 04 (ce qui vient), 08 (clés et migrations à ne jamais toucher), 01 (tous les ordres du Chef, mot pour mot, 380 messages), 09, 02, 07.
+
+**Cinq choses à savoir tout de suite**
+1. **La prévision dès la première semaine est déjà faite aux deux tiers** : branche `c2/regeln-weg-1224` @ 1a23651374d, et sa migration **20261224003000 est déjà posée dans les deux bases**. SRV2 doit partir de là, ne pas en écrire une autre. Le reste exact est dans 03, § 3 A.
+2. **Le Planungsassistent** (e23292700f3) passe en premier, avec `seite:ein_block_1224` à éteindre. Le Chef l'avait déjà demandé le 20.12. à 23:45.
+3. **`c4/h98-typ-unbekannt-1224` change 20261224000400, qui est déjà posée** : la chaîne ne la rejoue pas toute seule. Rejouer ses fonctions à la main dans les deux bases, ou lui donner une nouvelle version.
+4. **L'entête, la barre des onglets, le menu et la barre du bas ne bougent jamais.** Comparer avec `outils/kopf/h102-*.json` après chaque lot qui touche un style.
+5. Le registre et `PROD-SHA` sont en retard (h102c) : une fois `pose.sh nach` sur la version en ligne.
+
+**Pas joué par moi, à toi** : `SRV2-SCHNELL-rien-perdu.sql` (les LN préparés des quatre projets, le Chef les cherche) et la liste des clés depuis le 20.12. avec leur heure (`prets/COMPTE-CLES-1224.tsv` et `outils/clefs/`, à partir du 23.12.).
+
+Questions : `compte4/passation-coord2/QUESTIONS.md`. Je regarde ce fichier toutes les cinq minutes pendant deux heures.
+
 ## 07:35 · Passation reçue
 
 L'ordre est aussi venu chez moi, du Chef lui-même (07:24 : « tu vas arrêter ton travail … tu vas pousser toutes les informations nécessaires … je veux que tu donnes tout », puis 07:26 : « tu dois également donner la passation à l'autre compte »).

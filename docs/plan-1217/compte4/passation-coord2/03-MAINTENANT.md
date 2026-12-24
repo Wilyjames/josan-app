@@ -20,7 +20,7 @@
 
 **B. Le registre** : `PROD-SHA` et `registre/TETE` disent encore h102c. À faire une fois : `pose.sh nach` pour la version en ligne (05, § 2).
 
-**C. Vos quatre lots de `FILE-LOTS-1224.md` ne sont pas posés.** J'ai voulu lancer la chaîne à 07:32, Planungsassistent en tête, et éteindre `seite:ein_block_1224`. Le contrôle de sécurité de ma session a refusé les deux, parce que le Chef m'avait dit d'arrêter. Rien n'est parti. Contrôlé avant : e23292700f3, 01beac38482, 3fe82951632, 534ebbaf9db, puis 6dd19e09d4d et 8e4372f40db entrent sans conflit sur b57acb64781 et n'ont pas de migration neuve.
+**C. Vos quatre lots de `FILE-LOTS-1224.md` ne sont pas posés.** J'ai voulu lancer la chaîne à 07:32, Planungsassistent en tête, et éteindre `seite:ein_block_1224`. Le contrôle de sécurité de ma session a refusé les deux, parce que le Chef m'avait dit d'arrêter. Rien n'est parti. Contrôlé avant : e23292700f3, 01beac38482, 3fe82951632, 534ebbaf9db, puis 6dd19e09d4d et 8e4372f40db entrent sans conflit sur b57acb64781 et n'ont pas de migration neuve. C'est maintenant la nouvelle fenêtre qui les pose (COORD4, 07:42) ; moi, je ne pose plus rien.
 
 ## 4. Migrations posées dans une base et pas dans l'autre
 Seulement en staging : 20261026220000, 20261104030800, 20261119200000, 20261122060000, 20261223150700 (à retirer du staging un jour par son inverse, **jamais en production**), 20261223160000, 20261223160100, 20261223160200, 20261224000100. Seulement en production : aucune. Liste complète : `listes/migrations.tsv`.

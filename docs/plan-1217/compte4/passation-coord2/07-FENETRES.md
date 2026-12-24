@@ -3,7 +3,7 @@
 ## 1. L'essentiel
 - **Aucune fenêtre du compte 2 ne travaille plus.** Sur l'ordre du Chef (23.12., 17:41 et 18:04), chaque fenêtre finie est archivée et tout ce qui est neuf va au compte 4. Ma fenêtre est la seule ouverte : elle ne s'archive pas (ordre de 07:24).
 - **Aucun travail non poussé** : contrôlé ce matin à 07:34 (`git log --branches --not --remotes` = 0). Les fenêtres archivées avaient poussé avant l'archivage.
-- **Aucune ne doit renaître telle quelle** au compte 4 : leurs branches sont en production ou remplacées (inventaire des 7 992 lots, 24.12.). Ce qui reste à finir est dans 04-PREVU.md, par branche. La seule fenêtre à refaire est la mienne : COORD2 → compte 4.
+- **Aucune ne doit renaître telle quelle** au compte 4 : leurs branches sont en production ou remplacées (inventaire des 7 992 lots, 24.12.). Ce qui reste à finir est dans 04-PREVU.md, par branche. La seule fenêtre à refaire est la mienne ; elle tourne déjà au compte 4 (COORD4, 07:42).
 - **Compte 3** : repris ici le 21.12. Les fenêtres et leurs branches sont dans `compte3/PASSATION-C3-1221.md`. Rien n'y tourne à ma connaissance ; je ne vois pas ce compte.
 - **Une tâche programmée vit encore** : « Rapport de nuit de l'autopilote », tous les jours à 06:41, dans une ancienne fenêtre (`cse_013TyqLF14GnhcS1EXxcosxk`), lecture seule. Voir 04.
 
