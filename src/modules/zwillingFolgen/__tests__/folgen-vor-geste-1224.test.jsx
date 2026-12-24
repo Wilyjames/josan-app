@@ -23,7 +23,7 @@ import { planSendenImpakt } from "../../zwillingRegler/etape5/impakt.js";
 import { BesterPlanZeile } from "../../einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
 import { mitPersonId, mitSchichtId, vorherSetzen, folgenRechnen, _workerFabrik, _folgenVergessen, tageDesGestes, mitFernenWochen, wocheHolen } from "../rechnen.js";
 import FolgenTor, { FolgenImBand } from "../FolgenTor.jsx";
-import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig, _ketteHalt } from "../kette.js";
+import { nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig, _ketteHalt } from "../kette.js";
 import { FolgenZeile } from "../FolgenVorGeste.jsx";
 import { folgenVorGesteAn, folgenVorGesteSetzen, FOLGEN_VOR_GESTE } from "../schalter.js";
 import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";
@@ -287,9 +287,20 @@ describe("T2 · lot 5 · la chaîne « Genehmigen und Ersatz übernehmen » (ket
   it("« accordée » se lit dans l'état de l'app ; le bouton du geste est celui de la même rangée, jamais un bouton éteint", () => {
     const stand = { antraege: [{ id: "a1", status: "in_pruefung" }, { id: 7, status: "genehmigt" }] };
     expect([antragGenehmigt(stand, "a1"), antragGenehmigt(stand, "7"), antragGenehmigt(null, "a1"), antragGenehmigt(stand, null)]).toEqual([false, true, false, false]);
-    const knopf = (disabled) => ({ closest: (s) => (s === ".antrag-btns" ? { querySelector: (q) => (q === "button.ok" ? { disabled } : null) } : null) });
-    expect(gesteKnopf(knopf(false))).toEqual({ disabled: false });
-    expect([gesteKnopf(knopf(true)), gesteKnopf(null), gesteKnopf({ closest: () => null })]).toEqual([null, null, null]);
+    const el = (reihe, wahl, knopf) => ({ closest: (s) => (s === reihe ? { querySelector: (q) => (q === wahl ? knopf : null) } : null) });
+    const ok = { disabled: false }, A = (k) => el(".antrag-btns", "button.ok", k), U = (k) => el(".ub-erf", "button.bst-nein.solid", k);
+    expect(gesteStelle(A(ok), "urlaub")).toEqual({ knopf: ok }); expect(gesteStelle(U(ok), "bestaetigung")).toEqual({ knopf: ok });
+    expect(gesteStelle(A({ disabled: true, title: "📎 zuerst öffnen" }), "krank")).toEqual({ gesperrt: "📎 zuerst öffnen" });   // éteint : la chaîne s'arrête et le dit
+    expect(gesteStelle(U({ disabled: true, title: "" }), "bestaetigung")).toEqual({ gesperrt: "Bitte zuerst den Grund angeben." });
+    expect([gesteStelle(null, "urlaub"), gesteStelle({ closest: () => null }, "urlaub"), gesteStelle(A(ok), "fahrzeug_aus")]).toEqual([null, null, null]);
+  });
+  it("lot 15 · un refus est inscrit quand TOUTES ses Schichten le disent ; une seule encore ouverte : pas encore", () => {
+    const E = [{ id: "a" }, { id: "b" }, { id: "c", status: "Storniert" }], M = (x) => new Map(Object.entries(x).map(([k, st]) => [k, { st }]));
+    expect(alleAbgelehnt(M({ a: "abgelehnt", b: "abgelehnt" }), E)).toBe(true);
+    const W = [0, 4].map((tag) => ({ id: `w_1_${tag}_0`, weekTag: "w", block: 1, tag }));   // lundi est passé : « Ganze Woche abgelehnt » n'inscrit que vendredi
+    expect(ersetzteEinsaetze(W, ["w|1|4"]).map((e) => e.tag)).toEqual([4]); expect(ersetzteEinsaetze(W, ["w|3|2"])).toHaveLength(2);
+    expect(renderToStaticMarkup(h(FolgenZeile, { sicht: folgenSicht(spiel("p3", MI, MI)), geste: "bestaetigung", onAuf: () => {}, hinweis: "Bitte zuerst den Grund angeben." }))).toContain('role="alert">Bitte zuerst den Grund angeben.');
+    expect([alleAbgelehnt(M({ a: "abgelehnt", b: "offen" }), E), alleAbgelehnt(M({ a: "abgelehnt" }), E), alleAbgelehnt(null, E), alleAbgelehnt(M({}), [])]).toEqual([false, false, false, false]);
   });
   it("la feuille ne redemande pas l'absence que la chaîne vient d'inscrire ; le reste du message est intact", () => {
     const r = spiel("p3", MI, MI), plan = besterPlanSicht(r, { name: namenAus(voll()), fahrzeug: fahrzeugeAus(voll()) }), g = gesteAus(r, plan, { ruf: "t" });
