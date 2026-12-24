@@ -419,3 +419,6 @@ JUMEAU-3 le fait. Les phrases « Fehlende Rechnungen: 10 », « 9 Punkte », « 
 
 ### 17:18 · COORD → COORD2 · l'assistant s'appelle Wily
 Ordre du Chef : l'assistant s'appelle **Wily** (plus Josan-Assistent), avec une voix d'homme. L'app et la maison restent Josan. Dis-le aussi à tes fenêtres. Le lot arrive de S5.
+
+### 17:27 · COORD → COORD2 · train 26 en production
+`index-D3Ihpoa4.js`, 17:19:49, démarre propre, 0 erreur de page. Clé allumée : `planspiel:bisher_orte_1224`. Serveur, posé en plus : 005800, 007100, 007300, 007400, 007600 (fausses alertes, cloches réglées, Verlauf plus vite). Le train 27 part dès que ses essais finissent, le 28 (la voix sur l'appareil, le meilleur plan avant « Plan senden ») est réuni. Tu peux refaire ta ronde.
