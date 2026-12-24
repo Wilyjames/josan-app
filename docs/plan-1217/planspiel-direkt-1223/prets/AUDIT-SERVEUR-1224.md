@@ -103,3 +103,23 @@ Vitesse :
 - **V5 (Z1)** : les lectures lentes mesurées sur 24 h, dans l'ordre du temps total : `verlauf_seite_brut` (6 430 × 322 ms), `app_state` (17 910 × 97), `kv_zeilen_lesen` (10 108 × 141), `plan_wochen_lesen` (2 276 × 376), `planspiel_buendel_lesen_1223` (989 × 669, 95 % à 2,6 s), `oeffnung_buendel_lesen` (203 × 1,8 s), `planspiel_lese_sicht_1223` (312 × 1,1 s), `netz_zwilling_verlauf` (159 × 1,5 s, 95 % à 4,8 s).
 - **V6 (SRV2)** : 305 clés étrangères sans index (n'indexer que celles qui servent à une lecture ou à un effacement), 418 index jamais utilisés (5 Mo : sans urgence), 144 tables avec plusieurs politiques pour la même action, 15 tables sans clé primaire, 3 politiques de `realtime.messages` qui recalculent le compte à chaque ligne.
 Détail : R/Z3-LECTURE-F1.txt, partie 3.
+
+**Z1 · V3, les droits (24.12.)** — `c4/z1-serveur-rechte-1224` @ 87a9947d6c5. Migrations 20261224005200 et 005300. Banc PostgreSQL 17, 1 253 vraies demandes de l'app rejouées (direction, Einsatzleiter, Lohn, Mitarbeiter).
+- L'appel par ligne n'était pas dans les politiques : 465 utilisent `authorize`, toutes avec « (select …) ». Il était dans `hat_recht_fuer`, qui relisait les rôles de la personne pour chaque ligne de `role_permissions`, et dans `app_state_ma_sitzung`, qui parcourait la table entière pour un Mitarbeiter.
+
+| Mesure | Avant | Après |
+|---|---|---|
+| Temps des droits, 1 253 demandes | 2 553 ms | 1 106 ms |
+| Juger une clé (`app_state_lesbar`) | 0,63 ms | 0,30 ms |
+| Lectures des rôles d'une personne | 2 172 | 895 |
+| 20 clés de `app_state`, direction | 7,4 ms | 3,2 ms |
+| `kv_tabellen_lesen`, 20 clés, direction | 16,1 ms | 10,4 ms |
+| `kv_zeilen_lesen`, 20 clés, Einsatzleiter | 22,8 ms | 16,2 ms |
+
+- Mêmes droits : 24 tours au sort (rôles, profils, portes, réglages, remplacements, droits changés, aussi par une autre connexion au milieu de la lecture), 19 sessions, 3 525 comparaisons, 0 différence.
+- **`konto_vor_anfrage`** : 0,14 ms à chaud, 2,5 ms sur une connexion neuve. Les 2 à 3 ms de la production sont donc la première demande de chaque connexion, pas la fonction : rien à y gagner.
+- Le nombre de parcours de `app_state_lesematrix` et `profiles` baissera peu : ces tables tiennent dans une page, PostgreSQL les parcourt parce que c'est le plus court. Le compteur est grand, le coût ne l'est pas.
+
+**Z1 · V4, première part (24.12.)** — migration 20261224005400, même sha.
+- Au banc, les fichiers temporaires viennent du **résultat** d'une lecture plus grande que la mémoire de travail : 8,3 Mo écrits à chaque lecture de `state:dokumente`. Après : 0 fichier, 122 → 116 ms pour la direction, 137 → 110 pour Lohn. En production, à confirmer par la lecture n° 11 (`compte4/reprise-1224/Z1-LECTURE-11.sql`).
+
