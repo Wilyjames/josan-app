@@ -137,6 +137,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "4e27cdbde20f32d3359367b30e8850eb3702b3b7",   // ABNAHME-2 (24.12) : Mitarbeiter sans Akte, ma:start_ohne_akte_1224 (éteinte)
   "636ce56336f27574e66a04f78debe5cc1bfa969e",   // M2 (24.12) : une pièce médicale pas lisible n'est pas une pièce qui manque ; première écriture de medizinStand(), la finale est dans la liste fermée des onglets
   "bc23edd9bd7713fde093db6148b2a20acd49b278",   // Krank heute, K3 : la Schicht de nuit en cours garde l'en-tête, « Krank gemeldet » vient dessous (MaHeute.jsx seulement)
+  "8601d7a4ec7bc5b9c81acccbb7befe0b38b72bc1",   // A5 : « Fertig » seulement quand le serveur l'a
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
