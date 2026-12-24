@@ -83,3 +83,11 @@ describe("lot 2c · l'écran et la clé", () => {
     schonSetzen(true); expect(schonAn()).toBe(false); nachtProbeSetzen(true); expect(schonAn()).toBe(true);
   });
 });
+
+describe("lot 2c · la carte ne prétend pas comparer avec la nuit", () => {
+  it("un souvenir « ruhig » (calculé l'absence déjà dans l'état) : « gerade gerechnet », jamais « seit heute Nacht geändert »", () => {
+    const pr = planPruefenMitErgebnis({ stand: standOhne(mit, PANNE), heute: MO }, PANNE);
+    const s = sofortSicht(pr, { name: namenAus(mit), gemerkt: { art: "person", id: "x", zustand: "ruhig", plan: "" }, abwesenheitDa: true });
+    expect(s.vergleich).toBe("neu"); expect(s.satz).not.toMatch(/geändert/);
+  });
+});

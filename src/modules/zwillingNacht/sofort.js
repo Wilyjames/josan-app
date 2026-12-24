@@ -78,7 +78,8 @@ export function ohneEintragen(pr) {
 export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = () => "", haus = () => "", wochenTag = "", abwesenheitDa = false } = {}) {
   const pr = abwesenheitDa ? ohneEintragen(pr0) : pr0;
   if (!pr || !pr.gelesen || !pr.plan || pr.plan.zustand === "ruhig") return null;
-  const p = pr.plan, vergleich = !gemerkt ? "neu" : gemerkt.zustand === p.zustand && gemerkt.plan === kurz(p.abdruck) ? "gleich" : "anders";
+  const p = pr.plan, vergleich = !gemerkt || gemerkt.zustand === "ruhig" ? "neu" :   // « ruhig » gardé : aucun plan de la nuit à comparer
+    gemerkt.zustand === p.zustand && gemerkt.plan === kurz(p.abdruck) ? "gleich" : "anders";
   const karte = p.option && pr.ergebnis ? besterPlanSicht(pr.ergebnis, { name, fahrzeug, wochenTag }) : null, besser = karte && karte.art === "besser" ? karte : null;
   const wer = p.art === "person" ? name(p.id) : p.art === "fahrzeug" ? (fahrzeug(p.id) ? `Fahrzeug ${fahrzeug(p.id)}` : "") : haus(p.id) ? `Unterkunft ${haus(p.id)}` : "";
   return { zustand: p.zustand, vergleich, titel: p.zustand === "ohne" ? `Ausfall${wer ? ` ${wer}` : ""}: noch keine Lösung` : `Ersatzplan${wer ? ` für ${wer}` : ""}`,

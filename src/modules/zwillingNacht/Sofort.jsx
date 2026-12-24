@@ -69,7 +69,8 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
         if (!panne) { if (lebt) onZu(); return; }
         // une personne : l'absence est (ou sera d'un instant à l'autre) dans l'état → le plan se joue sur l'état d'avant cette absence, celui de la nuit
         const pr = await (pruefen || (q.vorher ? (p) => R.planPruefenIn(q.vorher, p) : panne.art === "person" && typeof e.ohne === "function" ? (p) => R.planPruefenIn(e.ohne(p), p) : R.planNeuPruefen))(panne, { jetzt: ms }), a = verlaufAkteur() || {};
-        const gemerkt = gemerktFuer(merkLesen(`${a.drole || ""}|${a.email || a.id || a.name || ""}`, panne.tag), panne), stand = (pr && pr.stand) || e.stand;
+        // lot 2c : une panne déjà dans l'état quand l'appareil a calculé n'a pas de plan « de la nuit » à comparer
+        const gemerkt = q.panne ? null : gemerktFuer(merkLesen(`${a.drole || ""}|${a.email || a.id || a.name || ""}`, panne.tag), panne), stand = (pr && pr.stand) || e.stand;
         const sicht = sofortSicht(pr, { gemerkt, name: namenAus(stand), fahrzeug: fahrzeugeAus(stand), haus: haeuserAus(stand), abwesenheitDa: !!q.antrag || !!q.panne });
         if (!lebt) return;
         if (!sicht) onZu(); else setLage({ pr, sicht });
