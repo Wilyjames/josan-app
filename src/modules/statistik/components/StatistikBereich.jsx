@@ -454,7 +454,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
       // Même fonction, même autorité — mais elle vit désormais des DEUX côtés.
       const { auswirkungen, ergebnis } = await kostenZuordnen({
         kostenId: kp.id, status, baustelle, akteur: akteurName(drole), drole, datum: kp.datum,
-        kategorie: kp.kategorie || null, vorschlagBaustelle: (kp.vorschlag && kp.vorschlag.baustelle) || null });   // AUD-D17-003
+        kategorie: kp.kategorie || null, vorschlagBaustelle: (kp.vorschlag && kp.vorschlag.baustelle) || null, gemeinkosten: !!(kp.vorschlag && kp.vorschlag.nichtUmlegen) });   // AUD-D17-003
       const r = auswirkungen.find((a) => a.was === "rentabilitaet");
       // Le `Zurücksetzen` n'a pas de RPC serveur : sous bascule tables, le
       // serveur garde la décision que l'app vient de défaire. On le DIT à
@@ -649,7 +649,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
             <span className="empty-ic" aria-hidden="true">✅</span>
             {tt("Noch nichts entschieden.")}</div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
-            {erledigt.map((kp) => (
+            {[...erledigt.filter((x) => !x.nichtUmlegen), ...erledigt.filter((x) => x.nichtUmlegen)].map((kp) => (   /* 24.12. : wie vor dem 23.12. zuerst, was sich zurücksetzen lässt ; der Leerstand danach */
               <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf} erledigt />
             ))}
           </div>
@@ -669,7 +669,7 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
   // son motif. Meme famille que la Materialausgabe du lot 523.
   const [bs, setBs] = useState(kp.zielBaustelle || "");
   const bsGueltig = !!bs && namen.includes(bs);
-  const gemein = kp.status === "vorschlag" && !!kp.nichtUmlegen; const chip = zuordnungStatusInfo(gemein ? "gemeinkosten" : kp.status);
+  const gemein = kp.status === "vorschlag" && !!kp.nichtUmlegen; const nieUmgelegt = !!kp.nichtUmlegen; const chip = zuordnungStatusInfo(gemein ? "gemeinkosten" : nieUmgelegt && kp.status === "abgelehnt" ? "gemein_abgelehnt" : kp.status);
   // n°414 : la source se lit sur le coût (Fuhrpark, Kraftstoff, Material…),
   // jamais un booléen qui ne connaît que deux Abteilungen.
   const quelleLabel = tt(kostenQuelleLabel(kp));
@@ -678,7 +678,7 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
   return (
     <div className={"kf-item " + chip.farbe} data-such-key={"zuordnung:" + kp.id}>
       <div className="kf-item-h">
-        {/* La case n'est offerte qu'à qui a le droit d'écrire : cocher une
+        {/* 24.12. (Chef : remettre les écrans) : « annehmen / ablehnen » aussi sur un Leerstand ; son montant reste en Gemeinkosten. La case n'est offerte qu'à qui a le droit d'écrire : cocher une
             ligne qu'on ne peut pas décider serait une promesse en l'air. */}
         {onWaehlen && darf && (
           <label className="st-wahl" title={tt("Für die Auswahl markieren")}>
@@ -698,7 +698,7 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
       <div className="kf-item-g">
         🎯 {tt("Vorschlag")}: <b>{kp.vorschlag.label}</b>
         {kp.status === "manuell" && kp.zielBaustelle ? ` → ${kp.zielBaustelle}` : ""}
-        {kp.status === "abgelehnt" ? ` → ${tt("Pauschal-Umlage")}` : ""}
+        {kp.status === "abgelehnt" ? ` → ${tt(nieUmgelegt ? "Gemeinkosten" : "Pauschal-Umlage")}` : ""}
         {wannWer ? <span className="fns"> · {wannWer}</span> : null}
       </div>
       {!manuell && !darf && (
@@ -706,11 +706,11 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
       )}
       {!manuell && darf && (
         <div className="st-actions">
-          {kp.status !== "bestaetigt" && !gemein &&
+          {kp.status !== "bestaetigt" &&
             <button data-anker="statistiker-vorschlag-entscheiden" className="btn ok" onClick={() => onEntscheide(kp, "bestaetigt")}>{tt("Vorschlag annehmen")}</button>}
           <button className="btn" onClick={() => setManuell(true)}>{tt("Manuell zuordnen")}</button>
-          {kp.status !== "abgelehnt" && !gemein &&
-            <button className="btn warn" onClick={() => onEntscheide(kp, "abgelehnt")}>{tt("Ablehnen → pauschal")}</button>}
+          {kp.status !== "abgelehnt" &&
+            <button className="btn warn" onClick={() => onEntscheide(kp, "abgelehnt")}>{tt(nieUmgelegt ? "Ablehnen" : "Ablehnen → pauschal")}</button>}
           {erledigt && !gemein &&
             <button className="btn ghost" onClick={() => onEntscheide(kp, "vorschlag")}>{tt("Zurücksetzen")}</button>}
         </div>
