@@ -20,6 +20,8 @@ html.ruhe #rahmen>#motoren button>.mvz,html.ruhe #rahmen>#motoren button>.mvt{di
 html.ruhe #rahmen>#motoren button>.mvz{top:calc(100% + 6px);height:38px;padding:var(--a3) var(--a3) 0;border-radius:var(--r2) var(--r2) 0 0;box-shadow:var(--licht)}
 html.ruhe #rahmen>#motoren button>.mvt{top:calc(100% + 44px);padding:2px var(--a3) var(--a3);border-radius:0 0 var(--r2) var(--r2);box-shadow:0 18px 28px -14px #000a;font-size:12.5px;line-height:18px;overflow:visible;-webkit-line-clamp:unset}
 html.ruhe #rahmen>#motoren button:hover>.mvz,html.ruhe #rahmen>#motoren button:hover>.mvt,html.ruhe #rahmen>#motoren button:focus-visible>.mvz,html.ruhe #rahmen>#motoren button:focus-visible>.mvt{display:block}
+/* CSS-BUERO, 24.12. : das Feld eines Motors (Zahl und Satz beim Zeigen) lag über der Meldung oben ; solange es offen ist, steht die Meldung darunter. */
+@media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:has(>#motoren button:is(:hover,:focus-visible)) #toast{translate:0 88px}}
 /* 2 · Die Namen auf der Stadt : dein Platz, der Weg des Falls und was hängt behalten ihren Namen ; die anderen Orte sind leuchtende Punkte, der Name kommt beim Zeigen und beim Fokus. Die Bahnhöfe behalten ihre Nummer. */
 html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible) .n{display:none}
 html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible):not([data-ort^="g"]){width:12px;height:12px;min-width:0;padding:0;border-radius:50%;background:var(--t,var(--txt3));box-shadow:0 0 0 3px #06101a99,0 0 10px var(--t,transparent);opacity:.72}
