@@ -45,7 +45,7 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
     planUndStamm(welt), sGet("state:lohnkonfig", {}), sGet(M.ist, {}), sGet(M.antraege, []), sGet("state:conf", {}), sGet(M.conf2, {}), sGet(M.anwesen, {}), sGet(M.durchfuehrung, {}), sGet(M.zeitbefunde, null), sGet(M.azkEinstellungen, []), sGet(M.merk, {}), sGet(M.azkKorrekturen, []), sGet(M.abschluesse, {}),
     oder(() => sonderfallRepository.alle()), oder(() => verwaltungRepository.uebersicht()), oder(() => sonstigeAntraegeRepository.uebersicht()), oder(() => kraftstoffRepository.lohnabzuege(null)), oder(() => fuhrparkAbzugRepository.uebersicht()), oder(() => lohnExportRepository.liste()), oder(() => lohnRepository.freigaben()),
     oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(() => lohnRepository.konditionen())]);
-  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute);
+  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute, { exporte: leseFehlerFuer("state:lohnexporte") ? null : exporte, abrechnungen: sicher("state:lohn", abrechnungen || []) });
   const antr = sicher("state:antraege", antraege || []), sonst = sonstigeU && !leseFehlerFuer("state:sonstige_antraege") ? sonstigeU.antraege || [] : null;
   const kraft = kraftstoffAlle && !leseFehlerFuer("state:fuelreq") ? kraftstoffAlle.filter((l) => l && l.monat === m) : null;
   const fuhr = fuhrpark && !leseFehlerFuer(["state:fuhrpark", "state:lohnabzug_fuhrpark"]) ? fuhrpark : null;
