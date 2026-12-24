@@ -25,10 +25,29 @@ Avec un jour décompté à 6 h : « Hat gearbeitet » 2.915,88 € ; « krank ge
 1. **Payé deux fois tant que personne n'a répondu**, même avec les trois clés : Linus 3.085,75 € au lieu de 2.980,75 € (production : 3.098,13 €). C'est écrit ainsi dans la fiche ; ce n'est pas ce que COORD4 a tranché. Point bloquant au Prüfassistent, mais « Trotzdem schließen » existe (pas joué).
 2. **Le chemin vers la question** : « Abwesend und trotzdem Stunden » ouvre la semaine EN COURS (KW 52) au lieu de novembre (`lohn/pruefassistent.js:340`, but sans weekTag) ; et dans la bonne semaine l'écran dit « Nichts offen » : la question ne se voit qu'après « Alle » (`DurchfuehrungBoard.jsx:104`, le filtre ne garde que les constats « offen »).
 
-## 4. En cours, pas prouvé
-- « Kasten déplacé d'un jour » : mon essai a touché un autre Kasten, à refaire.
-- Lot 1 neuf d'A6, a07f4e972b5, étapes 01 à 13 : clés éteintes, six clés « Ja », six clés « Nein ».
-- Puis Z3 c457ba53f02.
+## 4. Lot 1 d'A6, a07f4e972b5, étapes 01 à 13
+**Clés éteintes : VERT**, montants d'aujourd'hui. **Six clés allumées : BON.**
+| Geste | Éteintes | Allumées |
+|---|---|---|
+| Vorschuss 300 € | 2.520 → 2.220 € | pareil |
+| Clôture de novembre | 35.287,88 € (Linus 3.045,63, faux) | 35.158,13 € (Linus 2.915,88) |
+| Nachtrag après clôture (17.11., 6 h → 7 h) | décembre ne porte rien | novembre et décembre +17,50 € |
+| Rouvrir, « Ja », refermer | pas de question | décembre garde +17,50 € |
+| Rouvrir, « Nein », refermer | pas de question | décembre ne porte rien |
+| Deux personnes du même nom, décompte de 6 h pour la 1re | les deux perdent 60 € | seule la 1re change |
+
+Texte à corriger : après un Nachtrag, la ligne Brutto dit « Der Folgemonat gleicht den Unterschied aus », la ligne Auszahlung dit « Bitte erklären oder Monat neu abschließen », pour la même somme.
+
+Aussi BON avec les deux clés du décompte : Urlaub posé sur un jour décompté (2.980,75 € avant, pendant, après), ligne du Kasten déplacée. « Kasten déplacé d'un jour » n'existe pas comme geste ; mardi dupliqué sur samedi : montant inchangé, écriture de la copie pas contrôlée.
+
+## 5. Z3 @ 3b4f9b9fa2b : BON à l'écran (360 px, sa série d'essais n'est pas rejouée ici)
+Une seule décision à deux ; « Offenen Rest prüfen » chez la 2e personne ; « Offene Schritte neu prüfen » chez la 1re ; « Rückgängig » ; « wartet auf Netz ». Pareil en production, donc pas de ce lot : après « Alles erledigt: 5 Schritte », le cas du TÜV expiré reste « dringend ».
+
+## 6. En cours, pas prouvé
+- Z4 75953e7038e (avec fb87548a0d0) réuni avec h182 : sans réponse et avec chaque réponse, trois clés allumées.
+- `abwesenheit:nach_maid_1224`, Kraftstoffabzug, retenue changée après clôture : pas joués.
+
+**Piège du banc** : renommer le dossier d'un banc ouvert ne le ferme pas, il continue d'écrire au même endroit. Le fermer avec `ENDE`, puis prendre un nom neuf.
 
 Outils : `start.sh` ouvre le banc, `seq.sh` joue les étapes à la suite, `krank/` les cinq cas. Trois bancs à la fois au plus, jamais avec un build (mémoire).
 
