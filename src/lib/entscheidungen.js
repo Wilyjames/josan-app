@@ -1401,9 +1401,9 @@ function zustandInhaber(regel) {
     "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"].filter((q) => istProfil(q) && new Set(ansichtenVon(q)).has(zielFuer(regel, q)) && regelDarf(r, q, nurRechtAn()));
 }
 
-export { entscheidungenFuerLokal as entscheidungenFuerOhneVeroeffentlichung }; function entscheidungenFuerLokal(profil, welt, nurRechtEin = nurRechtAn()) {   // Z1 5b (13.12) : la file d'un profil SANS publication au serveur — l'aperçu d'impact compare un monde SUPPOSÉ, jamais mesuré
+export { entscheidungenFuerLokal as entscheidungenFuerOhneVeroeffentlichung }; function entscheidungenFuerLokal(profil, welt, nurRechtEin = nurRechtAn(), alle = entscheidungen(welt)) {   // Z1 5b (13.12) : la file d'un profil SANS publication au serveur — l'aperçu d'impact compare un monde SUPPOSÉ, jamais mesuré
   const p = text(profil);
-  return verteilt(p, entscheidungen(welt), nurRechtEin);
+  return verteilt(p, alle, nurRechtEin);   // 24.12 (C4) : `alle` — la file du monde déjà calculée ; l'aperçu la passe à chaque profil au lieu de la refaire dix-sept fois
 }
 /** Ce qui, parmi ces faits, va à ce profil (le même chemin pour la file et pour `regelnVerdeckt`). */
 function verteilt(p, alle, nurRechtEin) {
