@@ -35,3 +35,17 @@ L'épreuve reste :
 2. **Beispielhausen Bf, vendredi** : la ville dit « offen » (une personne absente, TÜV passé). La Lage écrit en haut que cette équipe « gilt nicht als besetzt », et plus bas « zu bestätigen ». → JUMEAU-2 (Lage).
 
 Images : `bilder-J1-NG/J1-59-{woche,betrieb,geht-es-auf}-{vorher,nachher}.png`.
+
+# Suite : Einsatzleitung, avec la Lage et le Wochenplan (24.12., 20:50)
+
+Même épreuve, même monde : `DROLE=einsatzleiter node abnahme/gleiche-zahlen-lage.mjs …`.
+
+| Nombre | Endroit 1 | Endroit 2 | Le calcul juste | Corrigé où |
+|---|---|---|---|---|
+| Schichten bestätigt | Lage 52/58 | Wochenplan 375 Std. = 50 fois 7,5 | 50/58 : une personne absente n'a pas « bestätigt » | app c9f910360d9 |
+| Personen heute | ville 11 | Lage 10 | 10 : la onzième est malade | page 2a921a818fb |
+| Abwesend heute | ville 2 | demandes accordées 3 | 3 : la même personne, encore dans le plan | page 2a921a818fb |
+| Noch nicht abgerechnet | ville 0 | Geschäftsführung 13 | ce profil ne reçoit pas ces cas : « nicht gelesen », jamais 0 | page 2a921a818fb |
+| Leute bestätigt | Wochenplan 397,5 pendant 1,5 seconde | puis 375 | 375 : pas de nombre avant d'avoir lu les messages « Kann nicht » | donné à A1 (App.jsx) |
+
+Après : 17 nombres comparés en Einsatzleitung, 17 égaux ; Geschäftsführung 21 sur 21. Les autres nombres ne sont pas montrés aux deux endroits pour ce profil (l'épreuve le dit).

@@ -91,6 +91,7 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | A-10 | Une mise à jour automatique ne renvoie plus au tableau de bord | Audit 23.12., point 10 | essai de l'app `rueckkehr-1223` vert (dans mes 8 fichiers) ; pas rejoué à la main : il faut une vraie mise à jour de l'app | aucun vu | BON par l'essai, pas vu à l'écran |
 | J1-59 | Un mot, un nombre : tous les nombres de même nom, dans la ville et avec la Lage | ordre COORD, 24.12., 19:02 | 11 écarts trouvés à l'écran, 11 corrigés (9 par moi, 2 par LOTS-VILLE) ; 18 nombres sur 18 égaux après ; tableau GLEICHE-ZAHLEN-1224.md | app 34b4e8174c0, page 0e24e11cd8e | CORRIGÉ sur le banc, à revoir en production |
 | J1-60 | La question des droits partait deux fois à l'ouverture | essai sicht-einmal-1224 rouge depuis ma table « plan geöffnet » | la liste d'avance connaît la table ; une seule demande | app 69c5711050f | CORRIGÉ |
+| J1-61 | Un mot, un nombre, profil Einsatzleitung : ville, Lage, Wochenplan | ordre COORD, 24.12., 20:40 | 5 écarts, 4 corrigés, 1 donné à A1 (faux nombre pendant 1,5 s) ; 17 sur 17 égaux ; suite dans GLEICHE-ZAHLEN-1224.md | app c9f910360d9, page 2a921a818fb | CORRIGÉ sur le banc, à revoir en production |
 
 ## À faire encore
 - Rien d'ouvert dans ce que j'ai pu voir sur le banc. Reste à poser par COORD : c4/jumeau1-1224 @ d248bd57fc7 (J1-10, J1-11, J1-15 à J1-19, J1-21, J1-27, J1-32, J1-35, J1-38, J1-39).
