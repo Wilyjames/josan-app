@@ -5,7 +5,7 @@
 import fs from "node:fs"; import path from "node:path";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }; process.env.TZ = "Europe/Berlin";
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), { stadtFinden } = await import("../planspiel-direkt-abnahme-1223/stadt.mjs");
-const bank = await bankStarten({ karte: arg("karte"), an: ["dokumente:kontrolle_vorbereiten=ein", "planspiel:fassung_1223", "planspiel:plan_konzept_1222", "planspiel:innen_modell_1222", "planspiel:fassung_alle_profile_1223", "qm:lage_zuerst_1223"], dist: arg("dist") }), db = bank.db;
+const bank = await bankStarten({ karte: arg("karte"), an: [...(arg("bogen") === "zu" ? [] : ["dokumente:kontrolle_vorbereiten=ein"]), "planspiel:fassung_1223", "planspiel:plan_konzept_1222", "planspiel:innen_modell_1222", "planspiel:fassung_alle_profile_1223", "qm:lage_zuerst_1223"], dist: arg("dist") }), db = bank.db;
 let rot = 0; const ok = (n, w, d = "") => { console.log(`${w ? "OK  " : "ROT "} ${n}${d ? ` · ${String(d).slice(0, 500)}` : ""}`); if (!w) rot++; return w; }, warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const heute = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()), inT = (n) => new Date(Date.parse(heute + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 // Les mêmes règles et à peu près les mêmes nombres que la production ; noms et lieux inventés. `herkunft` à part : la mesure du navigateur ne referme pas ces cas.
@@ -51,6 +51,8 @@ for (const breite of String(arg("breiten", "1440,360")).split(",").map(Number)) 
       await bild("y-kontrolle-fall"); await (await stadtFinden(p, 20000)).locator('#fenster [data-do^="qmK:"]').click(); const vor = '[data-anker="kontrolle.vorbereiten"], .kvb'; await p.waitForSelector(vor, { timeout: 30000 }).catch(() => 0); await warte(2500);
       const b1 = await p.evaluate(() => { const e = document.querySelector(".kvb"); return e ? e.innerText : ""; }); ok(N + "Kontrolle: der Bogen dieser Baustelle ist offen", f3[1][2] ? b1.toLowerCase().includes(f3[0].toLowerCase()) : b1.length > 50, b1.slice(0, 260)); await bild("y-kontrolle-bogen");
       ok(N + "Kontrolle: bis hier nichts geschrieben", !s.schreiben.slice(n0).some((x) => /dokument|app_state(?!_lesbar)/.test(x.pfad) && !/lesen|stand/.test(x.pfad)), s.schreiben.slice(n0).map((x) => x.pfad).slice(0, 12).join(" "));
+      /* --bogen zu : clé éteinte, comme en production ; l'écran dit qui peut créer le Bogen, aucun bouton qui échouerait */
+      if (arg("bogen") === "zu") { const zu = p.locator('[data-testid="kvb-andere"]'); await zu.waitFor({ timeout: 30000 }).catch(() => 0); const zt = (await zu.count()) ? await zu.innerText() : ""; ok(N + "Kontrolle ohne Recht: der Bildschirm sagt, wer den Bogen anlegt", !f3[1][2] || (/darf den Kontrollbogen nicht anlegen/.test(zt) && /Geschäftsführung/.test(zt) && !(await p.locator('[data-testid="kvb-beginnen"]').count())), zt); await bild("x-bogen-zu"); await s.zu(); continue; }
       /* la même Baustelle a pu être commencée à la largeur d'avant : le Bogen est alors déjà ouvert */
       const kvb = p.locator(f3[1][2] ? '[data-testid="kvb-beginnen"]' : '[data-testid="kvb-vorbereiten"]'); await kvb.waitFor({ timeout: 15000 }).catch(() => 0); if (await kvb.count()) await kvb.click({ timeout: 40000 }).catch((x) => console.log("     ", String(x).slice(0, 600)));
       await p.waitForSelector('[data-testid="kvb-erfassung"]', { timeout: 30000 }).catch(() => 0); await warte(1500);

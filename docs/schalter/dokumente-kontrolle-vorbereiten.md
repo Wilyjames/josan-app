@@ -1,6 +1,6 @@
 # Runbook · Schalter `dokumente:kontrolle_vorbereiten` — C9 legt den Kontrollbogen ab (FAUTE-A2-partiels-06)
 
-24.12.2026 zurückgeholt (C4-LOTS-VILLE): „Kontrolle jetzt machen“ des Quality Managers braucht es. Ursprung: 13.11.2026, M2.a2-partiels (Audit 1113, lot partiels). Client + Migration 20261224000600 (Nummer A.mig, bus …060s).
+24.12.2026 zurückgeholt (C4-LOTS-VILLE): „Kontrolle jetzt machen“ des Quality Managers braucht es. Ursprung: 13.11.2026, M2.a2-partiels (Audit 1113, lot partiels). Client + Migration 20261224000800 (Nummer A.mig, bus …060s).
 
 Befund : das Recht `sonder.kontrolle_vorbereiten` (QCM C9, Migration 20261031137000 : administrator, einsatzleiter,
 qualitaetsmanagement, projektmanager ; rechteKatalog.js:158 « … legt ihn ab, auch ohne das Schreibrecht „Dateien &
@@ -22,7 +22,7 @@ Bank : `src/__tests__/audit-a2-partiels-1113/dokumente-kontrolle-vorbereiten-pgl
 Es ist ein HINZUGEFÜGTES Recht (Entscheidung C9 des Eigentümers) ; trotzdem AUS geliefert, A schaltet nach Beweis.
 
 ## Reihenfolge
-1. Migration 20261224000600 (staging, dann production), Sonde vorher/nachher : nur die Zeile
+1. Migration 20261224000800 (staging, dann production), Sonde vorher/nachher : nur die Zeile
    `state:dokumente|kontrolle_vorbereiten` kommt hinzu (md5 regel = 69968f803c23a53d5151ff60a06ab5e4 im PGlite) ;
    alle anderen Teile unverändert (z. B. dateien = 6b2163b46c133bd574558ffecb31f1aa).
 2. Code ausgerollt (Train 37).

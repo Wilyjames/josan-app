@@ -1,4 +1,4 @@
-// FAUTE-A2-partiels-06 (audit 13.11) · migration 20261224000600 — le droit C9 « sonder.kontrolle_vorbereiten »
+// FAUTE-A2-partiels-06 (audit 13.11) · migration 20261224000800 — le droit C9 « sonder.kontrolle_vorbereiten »
 // pose son Kontrollbogen, côté client (porte nachfuehren) ET côté serveur (part teilrecht), sous l'interrupteur
 // AUS « dokumente:kontrolle_vorbereiten ». Les écritures jouées au serveur sont celles du VRAI client
 // (dokumentAblage.nachfuehren, magasin démo), comme ext03/dokumente-je-tuer-pglite. Monde inventé.
@@ -14,7 +14,7 @@ vi.mock("../../modules/notifications/repository.js", () => ({
   notificationsRepository: { async sendeAlle(l) { return l; }, async sende(n) { return n; } },
 }));
 
-const MIGRATION = "20261224000600_kontrolle_vorbereiten_1224.sql";
+const MIGRATION = "20261224000800_kontrolle_vorbereiten_1224.sql";
 const { MEM, setDemo, sGet } = await import("../../lib/storage.js");
 const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { setSchreibRechteAktuell } = await import("../../lib/roles.js");

@@ -61,3 +61,13 @@ describe("Kontrolle jetzt machen", () => {
     expect(gesteOeffnen({ pfad: "/qmcockpit", qm: { tun: "wochenbericht" } }, {}, () => ({ weeks: [], ziel: () => true }))).toBe(""); expect(berichtSehen()).toBe(true);
   });
 });
+
+describe("24.12. : le Bogen, quand le profil ne peut pas le créer", () => {
+  it("le QM sans la clé : les profils qui le peuvent, par leur nom ; avec la clé, ou pour qui peut : rien à dire", async () => {
+    const { bogenAndereLegen, kontrolleVorbereitenSetzen } = await import("../../../lib/dokument/kontrolleVorbereitenTuer.js"), { setVerlaufAkteur } = await import("../../../lib/verlauf.js");
+    try {
+      kontrolleVorbereitenSetzen(false); setVerlaufAkteur({ name: "Person Übung", drole: "qm" }); const l = bogenAndereLegen(); expect(l).toContain("Geschäftsführung"); expect(l.join()).not.toMatch(/chefin|undefined/);
+      setVerlaufAkteur({ name: "Person Übung", drole: "chefin" }); expect(bogenAndereLegen()).toBe(null); setVerlaufAkteur({ name: "Person Übung", drole: "qm" }); kontrolleVorbereitenSetzen(true); expect(bogenAndereLegen()).toBe(null);
+    } finally { kontrolleVorbereitenSetzen(null); setVerlaufAkteur(null); }
+  });
+});

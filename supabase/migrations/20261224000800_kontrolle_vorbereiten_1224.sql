@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261224000600 · 24.12.2026 (C4-LOTS-VILLE) : le lot du 13.11.2026 (c447b3e2617), sorti du train 37 et jamais repris, sous un numéro neuf.
+-- 20261224000800 · 24.12.2026 (C4-LOTS-VILLE) : le lot du 13.11.2026 (c447b3e2617), sorti du train 37 et jamais repris, sous un numéro neuf.
 -- « Kontrolle jetzt machen » du Quality Manager en a besoin : sans lui, l'app lui montre le bouton et refuse le Bogen.
 -- FAUTE-A2-partiels-06 : LE DROIT C9 « sonder.kontrolle_vorbereiten » ÉCRIT SON KONTROLLBOGEN.
 -- =============================================================================

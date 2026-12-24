@@ -53,6 +53,7 @@ import {
   NACHFUEHRUNG, NACHFUEHRUNG_GRUND, NACHFUEHRUNG_GRUND_OHNE_DATUM,
 } from "../../../lib/dokument/nachfuehrung.js";
 import { tt } from "../../../i18n.js";
+import { bogenAndereLegen } from "../../../lib/dokument/kontrolleVorbereitenTuer.js";
 import { clean } from "../../../lib/format.js";
 // Les sept jours en abrégé viennent de `lib/dates.js` : on ne recopie pas la
 // liste — deux listes auraient divergé au premier correctif.
@@ -345,7 +346,7 @@ export default function KontrolleVorbereiten({
       {gleichApp &&
         <section className="kvb-block" data-testid="kvb-jetzt" data-anker="kontrolle.jetzt">
           <h4>{[ortName, ...tage.filter((t) => gewaehlt.includes(t.tag)).map((t) => `${tt(DAYS_S[t.tag])} ${anzeigeTag(t.datum)}`)].filter(Boolean).join(" · ")}</h4>
-          {heutigerBogen ? erfassung : <>
+          {heutigerBogen ? erfassung : bogenAndereLegen() ? <p className="kvb-warn" data-testid="kvb-andere">{tt("Dein Profil darf den Kontrollbogen nicht anlegen. Anlegen kann ihn:")} {bogenAndereLegen().map((r) => tt(r)).join(", ")}. {tt("Danach füllst du ihn hier aus.")}</p> : <>
             <p className="kvb-leer">{tt("Der Bogen für diese Schicht wird angelegt. Danach bewertest du hier, hältst Mängel fest und machst Fotos.")}</p>
             {darfVorbereiten &&
               <button className="btn-prim" type="button" disabled={laeuft || !!vorbereitung.refus || !freigabeGelesen}
