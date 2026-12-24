@@ -315,7 +315,7 @@ describe("Szenario 1B — Mitarbeiter × Einsatzleitung, WhatsApp compris", () =
     expect(msgAnna, "le point de rendez-vous").toContain("Parkplatz Süd");
     expect(msgAnna, "l'interlocuteur").toContain("Herr Klein");
     expect(msgAnna, "l'itinéraire").toContain("google.com/maps/dir");
-    expect(msgAnna, "le total d'heures").toMatch(/h netto/);
+    expect(msgAnna, "le total d'heures").toMatch(/Std\. netto/);
     expect(msgAnna, "elle est Sakra du lundi").toContain("Du bist Sakra");
     // 21.10.2026, Wortlaut 552 : le 200 s'appelle HELFER ; Anna, Sakra, lit le numéro.
     expect(msgAnna, "son coéquipier avec sa fonction et son numéro").toContain("Bernd Klein (200 HELFER · +4915199999)");

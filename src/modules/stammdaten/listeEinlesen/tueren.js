@@ -1,8 +1,9 @@
 // C2-EINSTELLEN (23.12.2026) — les lectures et les portes réelles de l'import, chargées seulement quand quelqu'un choisit un fichier.
 export async function portale({ drole = null, heute = "" } = {}) {
-  const [v, f, s, u, m, st, r] = await Promise.all([import("../../verwaltung/repository.js"), import("../../fuhrpark/repository.js"), import("../../standardwerte/repository.js"), import("../../unterkunft/repository.js"), import("../../material/repository.js"), import("../../statistik/repository.js"), import("../../planspiel1215/host/plan1222/regler/index.js")]);
+  const [v, f, s, u, m, st, r, ls] = await Promise.all([import("../../verwaltung/repository.js"), import("../../fuhrpark/repository.js"), import("../../standardwerte/repository.js"), import("../../unterkunft/repository.js"), import("../../material/repository.js"), import("../../statistik/repository.js"), import("../../planspiel1215/host/plan1222/regler/index.js"), import("../../../lib/lohnsaetze.js")]);
   const katalog = async () => { const quellen = await r.reglerLesen({ profil: drole, heute }); return { quellen, k: r.reglerKatalog({ quellen, profil: drole }) }; };
   return {
+    stammdatenLesen: () => ls.stammdatenLesen(),   // après le Ja : ce que le serveur a vraiment gardé (il peut retirer un champ sans refuser)
     verwaltung: v.verwaltungRepository, fuhrpark: f.fuhrparkRepository, unterkunft: u.unterkunftEntscheidungRegelnRepository, material: m.materialRepository, statistik: st.statistikRepository,
     standardLaden: async (o) => (await s.standardLaden(o)) || (await import("../../standardwerte/katalog.js")).standardSatz(null), standardSpeichern: s.standardSpeichern,
     regler: {

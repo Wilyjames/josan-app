@@ -98,6 +98,7 @@ const KONTO_PROFILE_DATEI = {
 };
 // revue A5 (24.12.2026) — les écrans du Zwilling et le Planspiel (22 et 23.12), relus un à un, par DÉFINITION (fichier · nom). Deux emplois :
 //  « ich »  : les profils de l'APPELANT, rendus à lui-même (« ich.profile ») ou pour ne lui montrer que ce qui est à lui ;
+//  « eigen » : la même question de droit, posée pour l'appelant écrit en toutes lettres (auth.uid()) ;
 //  « recht » : une question de DROIT posée pour un compte (p_uid = auth.uid() chez tous les appelants, ou le compte qui règle).
 // Aucune n'écrit, n'adresse une étape ni une cloche. Témoin ci-dessous (profilZeuge) : il rougit si l'une fait autre chose.
 const SCHIRM = "« ich.profile » : l'écran rend à l'appelant ses propres profils";
@@ -111,13 +112,14 @@ const KONTO_PROFILE_1223 = {
   "20261223208000_zwilling_schirm_pult.sql · zwilling_schirm_objekte": ["ich", "le nom de la personne : seulement à la Leitung et à qui porte l'étape"],
   "20261223661000_planspiel_rechte_1223.sql · planspiel_darf_fuer": ["recht", "les quatre droits du Planspiel"],
   "20261223661000_planspiel_rechte_1223.sql · planspiel_wer": ["recht", "au nom de quel profil ce compte a réglé (la trace)"],
+  "20261220700000_v2_pilot_passage_1220.sql · v2_pilot_passage_sieht": ["eigen", "qui peut lire le passage : un des quatre profils"], "20261220700000_v2_pilot_passage_1220.sql · v2_pilot_passage_darf": ["eigen", "qui peut poser un point : le profil du point"],
   "20261224000600_lohn_auszahlung_1224.sql · lohn_auszahlung_garde": ["ich", "GARDE DE DROIT : 42501 si l'appelant ne porte aucun des profils admis ; aucune distribution"],
   "20261223662000_zwilling_ja_nur_zustaendige_1223.sql · zwilling_ja_darf_fuer": ["recht", "qui peut dire Ja : le profil de l'étape, sa Vertretung, son Träger, la Leitung"],
 };
 const profilZeuge = (art, body) => {
   const f = [], rufe = [...body.matchAll(/zwilling_konto_profile\(([^()]*(?:\(\))?)\)/g)].map((m) => m[1].trim());
   if (/\b(insert\s+into|update\s+public|delete\s+from)\b|glocke_|notif/i.test(body)) f.push("écrit ou sonne");
-  if (!rufe.length || rufe.some((a) => a !== (art === "ich" ? "ich" : "p_uid"))) f.push("lit les profils d'un autre compte");
+  if (!rufe.length || rufe.some((a) => a !== ({ ich: "ich", eigen: "auth.uid()" }[art] || "p_uid"))) f.push("lit les profils d'un autre compte");
   if (art === "ich" && !/\bich\s+uuid\s*(?::=\s*(?:public\.zwilling_(?:schirm_konto|zustand_garde)|auth\.uid)\(\))?\s*;/.test(body)) f.push("« ich » n'est pas l'appelant");
   return f;
 };

@@ -17,7 +17,7 @@ describe("P039-5 · Projekt : ni prix ni heures négatifs dans la grille du proj
     expect((await projekt()).preise).toEqual({});
   });
   it("Soll (h) « -5 » → refus", async () => {
-    await expect(projekteRepository.aendern(P.id, (p) => ({ sollStunden: { ...(p.sollStunden || {}), 100: -5 } }), "banc")).rejects.toThrow(/Soll \(h\) 100: Zahl ≥ 0/);
+    await expect(projekteRepository.aendern(P.id, (p) => ({ sollStunden: { ...(p.sollStunden || {}), 100: -5 } }), "banc")).rejects.toThrow(/Soll \(Std\.\) 100: Zahl ≥ 0/);
     expect((await projekt()).sollStunden).toEqual({});
   });
   it("une valeur qui n'est pas un nombre (NaN) est refusée aussi", async () => {

@@ -76,7 +76,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
   const topBaustellen = Object.entries(st.jeBaustelle)
     .sort((a, b) => b[1].kmErsparnis - a[1].kmErsparnis).slice(0, 5);
 
-  const ohne = st.ohneStrecke || { geschaetzt: 0, real: 0 }; const betragText = (topf, n) => (n && !topf.km && !topf.betrag ? tt("nicht berechnet") : euro(topf.betrag)); const ohneText = (n) => `${n} ${tt(n === 1 ? "Fahrt ohne Strecke" : "Fahrten ohne Strecke")}`; const unterzeile = (topf, n) => (n && !topf.km && !topf.betrag ? ohneText(n) : `${zahl(topf.km)} km · ${zahl(topf.liter)} L${n ? ` · ${ohneText(n)}` : ""}`); const geschaetzt = betragText(st.geschaetzt, ohne.geschaetzt);   // A4 (23.12) : une distance inconnue n'est pas « 0,00 € · 0 km ». Rien de mesuré : « nicht berechnet » ; en partie : le compte à côté.
+  const ohne = st.ohneStrecke || { geschaetzt: 0, real: 0 }; const betragText = (topf, n) => (n && !topf.km && !topf.betrag ? tt("nicht berechnet") : euro(topf.betrag)); const ohneText = (n) => `${n} ${tt(n === 1 ? "Fahrt ohne Strecke" : "Fahrten ohne Strecke")}`; const unterzeile = (topf, n) => (zahlOderStrich(topf.km, QUELLE.fahrgemeinschaft) === "–" ? tt("nicht gelesen") : n && !topf.km && !topf.betrag ? ohneText(n) : `${zahl(topf.km)} km · ${zahl(topf.liter)} L${n ? ` · ${ohneText(n)}` : ""}`); const geschaetzt = betragText(st.geschaetzt, ohne.geschaetzt);   // A4 (23.12) : une distance inconnue n'est pas « 0,00 € · 0 km ». Rien de mesuré : « nicht berechnet » ; en partie : le compte à côté.
   const real = betragText(st.bestaetigtReal, ohne.real);
 
   return (
@@ -133,7 +133,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
             <span>🪑 {tt("Auslastung der Plätze")}: <b>{st.auslastung != null ? prozent(st.auslastung * 100) : "—"}</b></span>
             <span>✗ {tt("abgelehnt")}: <b>{zahlOderStrich(st.abgelehnt, QUELLE.fahrgemeinschaft)}</b></span>
             <span>⚠ {tt("Problem")}: <b>{zahlOderStrich(st.problem, QUELLE.fahrgemeinschaft)}</b></span>
-            <span>⏹ {tt("beendet")}: <b>{st.beendet}</b></span>
+            <span>⏹ {tt("beendet")}: <b>{zahlOderStrich(st.beendet, QUELLE.fahrgemeinschaft)}</b></span>
           </div>
           {/* Une liste = une ligne par élément : le jeton d'état tient une
               colonne de largeur FIXE, le texte replie, la valeur est à droite

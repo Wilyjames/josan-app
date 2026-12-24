@@ -175,7 +175,7 @@ export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId, ob
     grund: clean(notiz) || grundLabel(grundId) || "",
     schichtDatum: tag, monatsabschlussBis: bis, ...(objekt ? { objekt } : {}),
     betrifftGeld: true, // un constat de Durchführung commande toujours la paie
-  }));
+  }), monat);
 }
 
 const _durchfuehrungRepositoryRoh = {

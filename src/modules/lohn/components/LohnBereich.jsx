@@ -783,7 +783,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const ja = await frage({
       titel: `${tt("Lohn für")} ${name} ${tt("freigeben?")}`,
       text: `${monthLabel(mk)}${auszahlung == null ? "" : " · " + eur(auszahlung)}`,
-      details: <>{A ? <BetragLive frisch={monatFrisch} satz={() => betragAnders([A])} /> : null}{tt("Nach der Freigabe sind Stunden und Sätze dieses Monats für diesen Mitarbeiter gesperrt. Die Freigabe ist der Schritt, mit dem das Geld in die Lohnbuchhaltung geht.")}</>,
+      details: <>{A ? <BetragLive frisch={monatFrisch} satz={() => betragAnders([A])} /> : null}{tt("Die Freigabe gilt genau für diesen Betrag. Ändern sich danach Stunden oder Sätze, gilt sie nicht mehr, und du gibst neu frei. Nur Büro-Stunden sind gesperrt, bis du die Freigabe zurücknimmst. Mit der Freigabe geht das Geld in die Lohnbuchhaltung.")}</>,
       gefahr: true,
       okLabel: tt("Lohn freigeben"),
     });

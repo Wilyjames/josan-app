@@ -201,9 +201,10 @@ describe("⑥ preuve TEXTE de la migration écrite (la preuve PGlite : NON PROUV
   const UP = fs.readFileSync(path.join(process.cwd(), `${B}.sql`), "utf8");
   const DOWN = fs.readFileSync(path.join(process.cwd(), `${B}.down.sql`), "utf8");
   const code = (s) => s.split("\n").filter((l) => !/^\s*--/.test(l)).join("\n");
-  it("rien dans supabase/ ; nom proposé postérieur à la dernière migration de l'arbre", () => {
+  it("supabase/ : le seul fichier du lot, au texte écrit, sous le nom proposé", () => {
     const migs = fs.readdirSync(path.join(process.cwd(), "supabase/migrations"));
-    expect(migs.filter((f) => /pilot_passage|506100/.test(f))).toEqual([]);
+    expect(migs.filter((f) => /pilot_passage|506100/.test(f))).toEqual(["20261220700000_v2_pilot_passage_1220.sql"]);   // en production depuis, rangé le 24.12.2026
+    expect(fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261220700000_v2_pilot_passage_1220.sql"), "utf8")).toContain(UP);
     expect(UP).toMatch(/20261220700000_v2_pilot_passage_1220\.sql/);
     // h79 (COORD2) : garde « nom proposé postérieur à la dernière migration » retirée — d autres migrations (20261221900000) sont posées depuis ; le nom proposé sera renuméroté à la pose.
   });

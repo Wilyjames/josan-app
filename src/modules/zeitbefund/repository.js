@@ -161,7 +161,7 @@ async function abschlussKontext({ tag, rolle, grund, betrifftGeld = true } = {})
   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
     .toISOString().slice(0, 10);
   return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: clean(grund),
-    schichtDatum: t, monatsabschlussBis: bis, betrifftGeld }));
+    schichtDatum: t, monatsabschlussBis: bis, betrifftGeld }), monat);
 }
 
 /** Le refus du mois clos, levé — ou rien. Une seule forme pour les sept
