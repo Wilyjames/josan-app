@@ -210,5 +210,77 @@ export const LANGE_TEXTE_1223_CSS = `
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke{font-size:0;gap:0}
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke>:where(span,svg,i,b):not(input){display:none}
 }
+/* ⑬ MA-TELEFON 24.12, téléphone, décision d'un Antrag : « In Prüfung nehmen » sur sa ligne, « Genehmigen » et « Ablehnen » côte à côte */
+@media (max-width:40rem){
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt.kf-lt-akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt>:not(button){grid-column:1/-1}
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt>button.btn-ghost{width:100%;margin:0;justify-content:center;text-align:center;min-height:var(--tap,44px)}
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))>button:first-of-type{grid-column:1/-1}
+ .shell .content .rf-komm-antr .antrag-tl-schritt+.antrag-tl-schritt::before{content:none}
+}
+/* ⑭ MA-TELEFON 24.12, téléphone, Lohn-Monat : une fiche par personne, tous les montants se lisent sans glisser de côté */
+@media (max-width:40rem){
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]){display:block;width:100%;min-width:0;border:0}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead{display:none}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody{display:block}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem .75rem;position:relative;padding:.875rem 0;border-bottom:1px solid var(--linie)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td:is(td,.r,.b,.fns){display:block;position:static;min-width:0;max-width:none;width:auto;padding:0;border:0;background:none;box-shadow:none;text-align:left;white-space:normal}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td:first-child:is(td,.b,.fns){grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.375rem;padding-inline:0 2rem!important;font-size:var(--fs-md);color:var(--tinte)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td>.wchip{margin:0!important;max-width:100%;border-radius:.625rem;white-space:normal}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td[data-lbl]::before{content:attr(data-lbl);display:block;margin-bottom:.125rem;font-size:var(--fs-xs);font-weight:500;color:var(--tx-muted)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.totrow2){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td>.wchip:not(.amber,.red,.ok,.blue){background:var(--flaeche-hoch);border:1px solid var(--linie)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.lm-det>td:nth-child(6){grid-column:1/-1;display:flex;gap:.5rem;align-items:baseline;font-weight:650;color:var(--tinte)}
+ .shell .content .table-scroll:has(>table>tbody>.lm-row>[data-lbl]){background:none;overflow:visible;box-shadow:none}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.lm-row>td:nth-child(6){font-size:var(--fs-md);color:var(--tinte)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.lm-row>td>.chk{min-height:0;height:1.5rem;padding:0;margin:0}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.lm-row>td:last-child{position:absolute;top:.875rem;right:.25rem;color:var(--tx-muted)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>:is(.lm-row,.lm-det,.totrow2)>td:empty{display:none}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.lm-det{padding-left:.875rem;border-left:2px solid var(--linie)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>tbody>.totrow2{border-top:2px solid var(--linie);border-bottom:0}
+ .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>:is(.btn-ghost,.mp){flex:1 1 auto;margin:0;justify-content:center}
+ .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>.mp{flex:1 1 100%;justify-content:space-between}
+ .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>.chk{padding-left:0}
+ .shell .content .sec-b>.drow:has(>.mono):has(>.w150):has(>.linkbtn){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem .75rem;align-items:center}
+ .shell .content .sec-b>.drow:has(>.mono):has(>.w150):has(>.linkbtn)>:is(.mono,.w150,.fns){grid-column:1;width:auto;min-width:0;text-align:left}
+ .shell .content .sec-b>.drow:has(>.mono):has(>.w150):has(>.linkbtn)>.linkbtn{grid-column:2;grid-row:1/5;align-self:center}
+}
+/* ⑮ MA-TELEFON 24.12, téléphone, Bestätigungen : la personne et son compte sur une ligne, le risque dessous ; les gestes sur toute la largeur */
+@media (max-width:40rem){
+ .shell .content .sec-act:has(>[data-anker^="best-stand.filter"]){display:grid;flex:1 1 100%;width:100%;margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem;padding:.25rem}
+ .shell .content .sec-act:has(>[data-anker^="best-stand.filter"])>button{width:100%;min-width:0;margin:0;padding-inline:.25rem;justify-content:center;text-align:center;font-size:var(--fs-sm)}
+ .shell .content .sec-act:has(>[data-anker^="best-stand.filter"])>button:first-child{grid-column:1/-1}
+ .shell .content .ub-row .ub-name.ub-name>.zvh-warum{order:9;flex:1 1 100%}
+ .shell .content .ub-row .ub-name.ub-name{row-gap:.25rem}
+ .shell .content .ub-row .ub-btns.ub-btns>*{flex:1 1 100%;min-height:0;justify-content:center}
+ .shell .content .ub-row .ub-btns.ub-btns>button{min-height:var(--tap,44px)}
+ .shell .content .ub-row .ub-btns.ub-btns>span{text-align:left}
+ .shell .content [data-anker="bestaetigung.ablehnung-korrigieren"] .btn-ghost.btn-ghost,.shell .content .ub-meta.ub-meta>.linkbtn:only-child{flex:1 1 100%;width:100%;margin:0;justify-content:center;text-align:center}
+}
+/* ⑯ MA-TELEFON 24.12, téléphone, Leistungsnachweise : les trois gestes de la carte ont la même forme */
+@media (max-width:40rem){
+ .shell .content .zp-band-gesten.zp-band-gesten>.zp-aktion.zp-aktion{flex:1 1 100%;width:100%;margin:0;border-radius:.75rem;justify-content:center}
+ .shell .content .ln-mgmt.rf-ln.rf-ln{gap:.75rem}
+ .shell .content .ln-mgmt.rf-ln.rf-ln>.ln-done{margin-block:0}
+}
+/* ⑰ MA-TELEFON 24.12, téléphone, Lage : la valeur sous son nom au lieu d'une colonne de quatre lignes ; la semaine entre ses deux flèches ; boutons sur une ligne ; le bas d'une liste s'efface en douceur */
+@media (max-width:40rem){
+ .shell .content .kvl.kvl :is(.kvl-kopf,.kvl-posten li){grid-template-columns:minmax(0,1fr);gap:.125rem}
+ .shell .content .kvl.kvl :is(.kvl-kopf>b,.kvl-posten b){justify-self:start;text-align:start}
+ .shell .content .zkr4 .zkr4-liste.zkr4-liste>li{grid-template-columns:minmax(0,1fr);gap:.125rem}
+ .shell .content .zkr4 .zkr4-liste.zkr4-liste>li>b{text-align:start;hyphens:none}
+ .shell .content .zqz.zqz{display:flex;flex-wrap:nowrap;width:100%;justify-content:space-between}
+ .shell .content .zqz.zqz>.zqz-woche{flex:1 1 0;min-width:0;padding:0}
+ .shell .content .zqz.zqz>.zqz-pfeil{flex:none;width:2.75rem;min-height:2.75rem}
+ .shell .content .v2t-gesten.v2t-gesten{display:flex;flex-wrap:wrap}
+ .shell .content .v2t-gesten.v2t-gesten>.v2e-knopf{flex:1 1 auto;width:auto;padding-inline:.75rem;white-space:nowrap}
+ .shell .content .v2t-karten .v2e-quellen.v2e-quellen{flex-direction:row;flex-wrap:wrap;align-items:center}
+ .shell .content .v2t-karten .v2e-quellen.v2e-quellen>.v2e-chip{display:inline-flex;width:auto}
+ .shell .content [data-anker="v2.nicht_zugeordnet"] .v2e-stapel>.v2e-satz{font-size:var(--fs-md);font-weight:500;line-height:1.5;letter-spacing:0;margin:0}
+ .shell .content [data-lb-mehr][data-lb-mehr][data-lb-mehr][data-lb-mehr][data-lb-mehr]::after{height:2rem;margin-top:-2rem;box-shadow:none;border-radius:0 0 1rem 1rem;background:linear-gradient(transparent,var(--flaeche))}
+ .shell .content .kvl.kvl .kvl-posten.kvl-posten{gap:.5rem;margin-top:.375rem}
+ .shell .content .kvl.kvl>.kvl-projekt{gap:1rem}
+ .shell .content [data-anker="v2.stammqualitaet"] details.v2e-karte:not([open]){display:block;padding-block:.375rem}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;

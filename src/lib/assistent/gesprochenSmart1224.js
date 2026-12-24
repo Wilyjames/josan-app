@@ -72,11 +72,14 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   B(`was (?:war|ist|lief)(?: (?:im|in) (\\S+))? anders(?: gewesen| als sonst)?`, Z("wi-f3", "$1"), ["chefin", "statistiker", "master"]),
   // freie Fragen der Verwaltung, die noch daneben gingen : ein Stück Schutzausrüstung, das jemandem fehlt ; Schulungen eines Zeitraums ; lückenhafte Akten
   B(`welche schulungen?(?: sind| ist| gibt es| stehen| laufen| finden| haben wir| kommen)?((?: im \\S+| in \\S+| nächsten monat| diesen monat| nächste woche| diese woche| \\S+ \\d{4}))(?: statt| an| geplant| eingetragen)*`, Z("pers-f8", "$1")),
+  // Recht 6 (Chef, 18:44) : die Verwaltung liest die fehlenden Nachweise ohne Gesundheit ; die anderen wie bisher
+  B(`bei wem (?:fehlen|fehlt)(?: noch)? (?:dokumente|unterlagen|papiere)|wem fehlen(?: noch)? (?:dokumente|unterlagen|papiere)`, Z("pers-f2", "dokumente personal"), ["verwaltung"]),
   B(`bei wem (?:fehlen|fehlt)(?: noch)? (?:dokumente|unterlagen|papiere)|wem fehlen(?: noch)? (?:dokumente|unterlagen|papiere)`, Z("pers-f2")),
   // der Satz, den ein Dauerauftrag später allein stellt (« Sag mir jeden Abend, was morgen ansteht »)
   B(`zeig mir,? was (morgen|heute) ansteht|was (morgen|heute) ansteht`, "Wer arbeitet $1$2"),   // wie « Was steht morgen an? » (gesprochen.js)
   // Sätze, die bei einem Leser landeten, den das Profil nicht hat : die Frage gehört zum eigenen Bildschirm
-  [...B(`welche (?:dokumente|unterlagen|papiere) (?:fehlen|fehlt)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f3", "〔$1〕"), ["verwaltung", "chefin", "master"]), istMensch],
+  [...B(`welche (?:dokumente|unterlagen|papiere) (?:fehlen|fehlt)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f2", "dokumente personal 〔$1〕"), ["verwaltung"]), istMensch],   // Recht 6 : ohne Gesundheit
+  [...B(`welche (?:dokumente|unterlagen|papiere) (?:fehlen|fehlt)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f3", "〔$1〕"), ["chefin", "master"]), istMensch],
   B(`wer braucht(?: bald| wieder| noch)? eine(?: neue)? (?:unterweisung|schulung|auffrischung)|bei wem (?:läuft|ist) (?:die|eine) (?:unterweisung|schulung) (?:ab|abgelaufen)`, Z("pers-f8"), ["verwaltung"]),
   B(`wie viel (?:haben wir|wurde)((?: \\S+){0,3}?) (?:ausgegeben|bezahlt)`, "Wie viel hat der Kraftstoff$1 gekostet", ["kraftstoff"]),
   // « Miete » : das Haus, wo das Profil die Unterkünfte sieht ; sonst das gemietete Material (Recht 9 des Chefs : der Statistiker sieht diese Preise)

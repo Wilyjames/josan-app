@@ -19,7 +19,7 @@ export const MIETMATERIAL = {
       const bis = (m) => { const t = istArchiviert(m) && m.archiv.am ? berlinTag(m.archiv.am) : ""; return t && t < x.heute ? t : x.heute; };   // wie die Statistik (sammler.js#kostenAusMietmaterial) : abgelegt zählt bis zum Ablegen
       const l = mitPreis.map((m) => { const k = mietKosten(m, bis(m)); return { m, k, n: monat ? kostenImMonat(m, monat, bis(m)) : k.gesamt }; }).filter((y) => y.n > 0).sort((a, b) => b.n - a.n), summe = l.reduce((s, y) => s + y.n, 0);
       const grenze = [ohne ? `Bei ${zahlWort(ohne, "Miete", "Mieten")} kenne ich keinen Preis, sie ${ohne === 1 ? "fehlt" : "fehlen"} in der Summe.` : "", "Die Kaution zählt nicht als Kosten.", g && monat ? `Gerechnet ist der ganze ${monatWort(monat)}, bis heute.` : ""].filter(Boolean).join(" ");
-      if (!mitPreis.length) return { ...satz("Was das Mietmaterial kostet, weiß ich nicht: Es ist kein Preis da.", [], { ziel, grenze }), gemessen: false };
+      if (!mitPreis.length) return { ...satz("Was das Mietmaterial kostet, weiß ich nicht: Es ist kein Preis da.", [], { ziel, grenze }), leer: true };
       return satz(l.length ? `Das Mietmaterial kostet ${monat ? `im ${monatWort(monat)}` : "bis heute"} ${euro(summe)}.` : `${monat ? `Im ${monatWort(monat)}` : "Bis heute"} hat das Mietmaterial nichts gekostet.`,
         l.map(({ m, k, n }) => ({ text: `${txt(m.bezeichnung) || "Mietmaterial"}: ${euro(n)}, ${mieteTag(m.rueckgabeIst) ? `zurück am ${datum(m.rueckgabeIst)}` : istArchiviert(m) ? "abgelegt" : `läuft seit ${datum(m.beginn)}`}${k.neben > 0 && !monat ? `, davon ${euro(k.neben)} Nebenkosten` : ""}`, ziel })), { ziel, max: 30, grenze });
     },

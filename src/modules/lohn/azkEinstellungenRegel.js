@@ -81,8 +81,9 @@ export const AZK_FELDER = Object.freeze({
   uebertragMonat: { label: "Übertrag zum Monatsende", art: "wahl", werte: ["voll"] },
   uebertragJahr: { label: "Übertrag zum Jahresende", art: "wahl", werte: ["voll"] },
   ueberstunden: { label: "Überstunden", art: "wahl", werte: ["abbau"] },
+  abbauVorschlag: { label: "Vorschlag AZK-Abbau", art: "wahl", werte: ["sofort", "monatsende", "nie"] },   // 24.12.2026 (Z4) — azkMonatsentscheidRegel.js, abbauWartet
 });
-export const WAHL_TEXT = { stunde: "Stundenlohn", monat: "Monatslohn", voll: "voll übertragen", abbau: "Abbau über das AZK (keine Auszahlung)" };
+export const WAHL_TEXT = { stunde: "Stundenlohn", monat: "Monatslohn", voll: "voll übertragen", abbau: "Abbau über das AZK (keine Auszahlung)", sofort: "sofort, auch im laufenden Monat", monatsende: "erst am Monatsende", nie: "kein Vorschlag, nur von Hand" };
 
 /** Prüft EINEN Wert. Rend `{ wert }` (normalisiert, `null` = Rückfall) oder `{ fehler }`. */
 export function feldPruefen(feld, roh, { ziel = ZIEL_STANDARD } = {}) {

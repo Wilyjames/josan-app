@@ -21,7 +21,7 @@ import { aktuellerLeser } from "../v2/anschluss/sicht.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
-import { nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
+import { mitAusfall, nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
 
 const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
@@ -172,7 +172,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   const planRoh = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
   const zeileWeg = geste === "person_weg" && !!daten && daten.platz === false, ohnePlatz = zeileWeg && !(daten.plaetze && daten.tage.every((d) => daten.plaetze[d]));   // la ligne est supprimée : la feuille la rend avec sa fonction ; fonction inconnue : à la main
   // retirée du Kasten, pas absente : « Zuerst die Abwesenheit eintragen » ne se dit pas
-  const ohneAbwesenheit = geste === "person_weg" || geste === "bestaetigung";   // un refus n'est pas une absence non plus
+  const ohneAbwesenheit = geste === "person_weg" || geste === "bestaetigung" || geste === "praesenz_fehlt";   // un refus n'est pas une absence non plus
   const plan = useMemo(() => (planRoh && ohneAbwesenheit ? { ...planRoh, klaeren: (planRoh.klaeren || []).filter((x) => !/^Zuerst die Abwesenheit/.test(String((x && x.text) || ""))).concat(ohnePlatz ? [{ text: "Die Personenzeile ist gelöscht. Für den Ersatz im Kasten zuerst „+ Mitarbeiter“ wählen." }] : []) } : planRoh), [planRoh, ohneAbwesenheit, ohnePlatz]);
   // « Übernehmen » seulement quand l'app sait inscrire la solution elle-même (un remplaçant, un véhicule) ; « Bett suchen » reste un pas à faire, dit sous « Ansehen »
   const kann = useMemo(() => { try { return !ohnePlatz && !(geste === "schicht_absagen" && !(daten && daten.vorher)) /* pas encore annulée : l'équipe est encore prise */ && !!(plan && plan.art === "besser" && gesteAus(e.r, plan, { ruf: "probe" })); } catch { return false; } }, [e, plan, ohnePlatz, geste, daten]);
@@ -185,7 +185,8 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
     const stelle = mitKette ? gesteStelle(ev && ev.currentTarget, geste) : null, knopf = stelle ? stelle.knopf : null;
     if (stelle && stelle.gesperrt) { setAuf(false); setHinweis(stelle.gesperrt); return; }
     setHinweis("");
-    const g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
+    let g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
+    g = mitAusfall(g, e.r, namenAus(e.stand), (e.stand && e.stand.weeks) || []);
     if (g && zeileWeg) g.schichten = (g.schichten || []).map((x) => { const d = daten.tage.find((t) => x.id === `${daten.woche}|${daten.block}|${t}`); return d === undefined ? x : { ...x, platzWeg: [daten.plaetze[d]] }; });
     if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
     try {
