@@ -17,6 +17,7 @@ Modules : `src/lib/nachsendenDoppelt1224.js` (annoncé à `storage.js` par `src/
 
 - Le même geste déjà au serveur (même personne, même genre, mêmes jours ; ou même Tankung, même montant qui la couvre en entier) ne repart pas, ni ses cloches. Une remarque, une pièce jointe, un kilomètre ou un montant différent : les deux restent.
 - Une réponse à une Schicht se juge à la Schicht. Même réponse : rien à faire. Deux réponses différentes de la personne : la plus récente vaut, l'autre reste tracée. Réponse du bureau ou plan renuméroté : comme hier, une personne tranche.
+- Bautagebuch dans la même fraction de seconde (`20261224011400_bautagebuch_stand_1224.sql`) : l'app dit au serveur quelle version elle a lue. Une autre est arrivée entre-temps : rien n'est écrit, l'app réunit et renvoie. Migration pas posée : comme avant.
 - L'avis d'arrivée attend sur le téléphone et part seul, une fois.
 - « Alles gesendet. Deine Eingaben sind angekommen. » (6 s, écran du Mitarbeiter), seulement quand tout est parti et que rien n'a été refusé ni jeté.
 - Écran de connexion : « Auf diesem Gerät liegen noch nicht gesendete Eingaben. … » tant que l'appareil garde quelque chose. Aucun nom ni nombre.
