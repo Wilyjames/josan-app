@@ -1,0 +1,3 @@
+with s as (select a.id, coalesce((x->>'nr')::int, ord::int) nr from public.tagesbericht_ablaeufe a, lateral jsonb_array_elements(case when jsonb_typeof(to_jsonb(a)->'schritte')='array' then to_jsonb(a)->'schritte' else '[]'::jsonb end) with ordinality t(x, ord)),
+v as (select id, nr, public.netz_motor_schutz(id::text, nr, null) neu, case when public.perf_netz_schutz_wort_1222_an() then public.schutz_urteil_kern_1222(id::text, nr, null) else public.schutz_urteil_kern_1214(id::text, nr, null) end alt from s)
+select count(*) as schritte, count(*) filter (where neu is distinct from alt) as anders, count(distinct coalesce(neu,'-')) as klassen from v

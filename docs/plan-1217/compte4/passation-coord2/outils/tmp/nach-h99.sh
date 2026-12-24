@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/431028195639/scratchpad; cd $S/bus; source $S/prod/umgebung-pose.sh; time bash $S/bus/docs/plan-1217/outils/pose/pose.sh nach $S/wt-hotma 'h99: Kopf c0149f8d123 (18 569 Proben grün, 186 Ansichten) auf dem Modul „Mein digitaler Zwilling“'

@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/431028195639/scratchpad/wt-h94
+for p in $(ls /tmp/h104/[abc].* 2>/dev/null | grep -vE '\.(log|fertig)' | sort); do [ -f $p.log.fertig ] && continue; echo "== $(basename $p) $(date +%H:%M:%S)"; TZ=UTC nice npx vitest run --maxWorkers=${1:-3} --testTimeout=90000 $(cat $p) > $p.log 2>&1; touch $p.log.fertig; grep -E "^ *(Test Files|Tests|Errors)|^ FAIL" $p.log | sort -u | cut -c1-260; done; echo "FERTIG $(date +%H:%M:%S)"
