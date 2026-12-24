@@ -6427,7 +6427,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
           {/* Wortlaut 497 ③ (08.10.2026, décision tranchée) : l'Ist-Zeit mesurée se lit avec sa SOURCE, et
               « nicht gemessen » quand elle manque — un inconnu ne se montre pas comme un fait. */}
           <span className="mono">{tt("Plan")} {e?fmtH(e.net):tt("nicht gemessen")} {tt("→ Ist")} {r.von&&r.bis?`${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis,e?dayDate(e.monday,e.tag):undefined))})`:tt("nicht gemessen")}</span>
-          <span className="fns" data-anker="cockpit.ist-quelle">{tt("Quelle")}: {r.wer||(r.quelle&&r.quelle.wer)||tt("nicht gemessen")}{r.ts?` · ${berlinZeit(r.ts)}`:""}</span>
+          <span className="fns" data-anker="cockpit.ist-quelle">{tt("Quelle")}: {r.wer||(r.quelle&&r.quelle.wer)||(r.name?`${r.name} (${tt("selbst gemeldet")})`:tt("vom Mitarbeiter gemeldet"))}{r.ts?` · ${berlinZeit(r.ts)}`:""}</span>
           <span className="grow"/>
           {/* 04.09.2026, règle (1) + décision de la session (§F) — A1-16. Ces
               deux boutons décident d'un relevé d'heures qui ENTRE DANS LE LOHN.
@@ -17024,7 +17024,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const fuelMissing=useMemo(()=>[...new Set(pe.filter(e=>e.auto&&e.wirk.fuel).map(e=>e.wi))].map(wi=>data.weeks[wi]).filter(w=>w&&!fuelwk[w.tag]),[pe,fuelwk,data]);
   const computeFuel=async()=>{if(busyFuel||!setFuelwk)return;if(!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)){toast&&toast(tt("Kraftstoff-Woche: nur mit Schreibrecht Kraftstoff"),"err");return;}setBusyFuel(true);const acc={...fuelwk};   // 03.11.2026 : la porte de state:fuelwk (20261103160000)
     try{for(const w of fuelMissing){const rec=await calcFuelWeek(data,sd,w.tag,acc,()=>{},toast);if(rec)acc[w.tag]=rec;}setFuelwk(acc);} catch(e){if(!FIX4())throw e;console.warn("[kraftstoff] computeFuel",e);if(Object.keys(acc).length>Object.keys(fuelwk||{}).length)setFuelwk(acc);toast&&toast(tt("Kraftstoff-Berechnung abgebrochen — die bereits berechneten Wochen sind gespeichert, die übrigen nicht."),"err");}   /* app:fix_tranche4_1208 (n°14) ; AUS = le rejet d'hier */
-    finally{setBusyFuel(false);}};
+    finally{setBusyFuel(false);}};const fuelSelbst=useRef("");useEffect(()=>{const k=fuelMissing.map(w=>w.tag).join("|");if(!k||fuelSelbst.current===k||busyFuel||!setFuelwk||!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null))return undefined;return imLeerlauf(()=>{fuelSelbst.current=k;computeFuel();},1500);},[fuelMissing,busyFuel]);   /* N6 24.12 : die fehlenden Wochen rechnet der Schirm selbst, einmal je Stand ; ohne Schreibrecht Kraftstoff bleibt der Hinweis */
   // ------------------------------------------------------------
   //  19.08 · DEFAUT n°273 — LA TROISIEME PORTE N'AVAIT PAS DE JOURNAL.
   //

@@ -76,12 +76,12 @@ export function ZpHeld({ wert: wertRoh = null, einheit = "", label = "", ton = u
 
 export const ZpZahlen = ({ children, label = undefined }) => <ul className="zp-zahlen" aria-label={label}>{children}</ul>;
 /** Une tuile chiffrée. wert null = « nicht gemessen » en pointillés, jamais 0. */
-export function ZpZahl({ label, wert: wertRoh = null, einheit = "", fuss = "", ton = undefined, ungefaehr = false, anker = undefined, ziel = undefined }) {
+export function ZpZahl({ label, wert: wertRoh = null, einheit = "", fuss = "", ton = undefined, ungefaehr = false, anker = undefined, ziel = undefined, leer = undefined }) {
   const wert = zahlOderStrich(wertRoh) === wertRoh ? wertRoh : null, gemessen = wert != null && wert !== "";
   return (
     <li className="zp-zahl" data-ton={gemessen ? ton : "ungemessen"} data-anker={anker}>
       <span>{label}</span>
-      <b>{gemessen ? `${ungefaehr ? "≈ " : ""}${wert}${einheit ? ` ${einheitText(einheit)}` : ""}` : tt("nicht gemessen")}</b>
+      <b>{gemessen ? `${ungefaehr ? "≈ " : ""}${wert}${einheit ? ` ${einheitText(einheit)}` : ""}` : leer || tt("nicht gemessen")}</b>
       {fuss ? <small>{fuss}</small> : null}{ziel !== undefined && hfTexteAn() ? <><style>{KACHEL_CSS}</style><ZeilenKnopf ziel={ziel} /></> : null}
     </li>
   );

@@ -43,7 +43,7 @@
 //  composant qui porte son nom (`<ErfahrungAbschnitt`). Deux fichiers auraient
 //  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useId, useMemo, useRef, useState } from "react";
+import { imLeerlauf } from "../../../lib/imLeerlauf.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useId, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import "./erfahrungWahl.css";   // M9 (29.11) : « Gilt für » et « Quelle », une option par ligne aussi au téléphone
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -465,7 +465,11 @@ export default function ErfahrungAbschnitt({
   kontakte = null, aktionen = null, titel = "Erfahrung", toast = null, archiv = "sofort", kompakt = false, vorText = "",
 }) {
   const [archivGeklickt, setArchivGeklickt] = useState(false);
+  // N6 24.12 : das Archiv holt sich die Karte selbst, sobald der Schirm steht (ein gezielter Aufruf für alle Karten) ; scheitert er, noch einmal. Der Knopf bleibt für danach.
+  useEffect(() => (archiv === "auf-klick" ? imLeerlauf(() => setArchivGeklickt(true)) : undefined), [archiv]);
   const { daten: quellen, laedt: archivLaedt, fehlgeschlagen: archivFehler, nochmal } = useErfahrungsQuellenAufKlickStand({ mitLn: bereich === "ln", mitPlan: bereich === "plan", archivAn: archiv !== "auf-klick" || archivGeklickt });   // rev-erfahrung D2
+  const zweiter = useRef(false), fehlt = archivGeklickt && archivFehler;
+  useEffect(() => { if (!fehlt || zweiter.current) return undefined; zweiter.current = true; const t = setTimeout(nochmal, 700); return () => clearTimeout(t); }, [fehlt]);   // eslint-disable-line react-hooks/exhaustive-deps
   const erfahrung = useMemo(
     () => erfahrungFuer({ quellen, bereich, kontext, weeks, stammdaten }),
     [quellen, bereich, kontext, weeks, stammdaten]);
@@ -507,6 +511,6 @@ export default function ErfahrungAbschnitt({
   return (
     <ErfahrungKarte erfahrung={erfahrung} titel={titel} kontakte={kontakte} aktionen={aktionen}
       darfSchreiben={darf} onSchreiben={onSchreiben} onSchliessen={onSchliessen}
-      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => (archivGeklickt ? nochmal() : setArchivGeklickt(true))} kompakt={kompakt} archivLaedt={archivGeklickt && archivLaedt} archivFehler={archivFehler} vorText={vorText} />
+      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => (archivGeklickt ? nochmal() : setArchivGeklickt(true))} kompakt={kompakt} archivLaedt={archiv === "auf-klick" && !archivGeklickt ? true : archivGeklickt && archivLaedt} archivFehler={archivFehler} vorText={vorText} />
   );
 }
