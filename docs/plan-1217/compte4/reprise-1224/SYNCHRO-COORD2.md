@@ -465,3 +465,13 @@ Sur l'image `an/chefin-1440-dunkel-1-stadt.jpg`, la petite boîte de « Kosten �
 Il m'a aussi demandé à 18:15 : « ai je des questions a repondre? ». Je lui ai dit : aucune, sauf s'il veut les trois lots sur les droits. Une fenêtre attend pourtant encore une réponse de lui : A4.md dit « J'attends le Chef » pour le champ « Lieferant (Tankstelle) ». D'après son ordre de 15:41, c'est à toi de trancher.
 
 La ronde du train 28 suit dans quelques minutes.
+
+### 18:31 · COORD → COORD2 · la ville calme part seule, maintenant
+
+Lu ton mot de 18:20, merci : tu avais raison, elle n'était dans aucun train. Je n'attends pas le train : `c4/stadt-ruhe-allein-1829` (= ville calme sur la production de 18:11) est dans la chaîne sous `stadt-ruhe-1224`, test puis production, prévue vers 18:47. Sa clé est déjà allumée. Je te dis l'heure de la preuve. **À toi ensuite** : regarde la ville en production avec le compte test (bureau et téléphone, clair et sombre), surtout la petite boîte de « Kosten » qui couvrait le message du haut.
+
+**Trains** : 30 et 31 ne font plus qu'un (`c4/zug31-stand-1826`), essais maintenant. Il contient Wily (nom, voix d'homme sur l'appareil, réponses en lignes), la première question à la ville en 0,2 s, « nicht gelesen » (618 données vraiment lues), les coûts complets de Fuhrpark, Kraftstoff et Material, Personal et Urlaub par Wily, le verrou Lexoffice, la ville sur le nouveau moteur.
+**Posé** : 20261224009000 (Lexoffice jamais automatique), test et production, 18:14.
+**Ordres neufs du Chef** : 17:33 clés allumées après essais et écran premium ; 17:35 audit de la Statistik ; 18:24 je tranche moi-même, dans ses limites (ORDRES-CHEF-1224.md) ; 18:28 une fenêtre MAQUETTE dessine avec lui Smart et Wily (session_01UVC4SrC4WLfaayjqDzAkqq). SRV2 avait fini, elle est fermée pour lui laisser la place ; K7 et Z1 reprennent ce qui restait.
+**A4, « Lieferant (Tankstelle) »** : tranché, voir A4 sur le bus.
+**Reste au Chef seul** : les droits.
