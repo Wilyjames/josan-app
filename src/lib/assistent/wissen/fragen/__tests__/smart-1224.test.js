@@ -138,6 +138,7 @@ describe("freie Fragen der Verwaltung, die daneben gingen", () => {
     expect(id(frag("verwaltung", "Welche Dokumente fehlen bei Max Muster?"))).toBe("pers-f3"); expect(id(frag("verwaltung", "Welche Dokumente fehlen für Bahnhof Muster?"))).not.toBe("pers-f3");
     expect(id(frag("verwaltung", "Wer braucht eine neue Unterweisung?"))).toBe("pers-f8"); expect(id(frag("kraftstoff", "Wie viel haben wir letzte Woche ausgegeben?"))).toBe("fuel-f4");
   });
+  it("Welche PSA wurde bestellt? : die Bestellungen selbst, nicht ihre Kosten", () => { const e = frag("verwaltung", "Welche PSA wurde bestellt?"); expect(id(e)).toBe("pers-f7"); expect(text(e)).toMatch(/Im Jahr 2026: (\d+ Bestellung|Es ist keine Bestellung)/); expect(text(e)).not.toContain("€"); });
   it("ein Stück, das in keiner Ausgabe steht : Wily sagt es, statt alle zu nennen", () => expect(text(frag("verwaltung", "Wer hat keine Regenjacke bekommen?"))).toContain("„Regenjacke“ steht in keiner Ausgabe"));
   it("« zuletzt angemeldet » : die Liste ist schon nach der Zeit geordnet", () => expect(text(frag("master", "Wer hat sich zuletzt angemeldet?"))).not.toContain("kann ich hier nicht ordnen"));
 });
