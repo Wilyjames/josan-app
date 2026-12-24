@@ -21,6 +21,7 @@ import { arbeitsunfallRepository as unfaelle } from "../../../modules/arbeitsunf
 import { nkAusUnfall, nkNachBearbeitung } from "../../../modules/arbeitsunfall/nkAuto.js";
 import { nichtkonformitaetenRepository as register } from "../../audit/nichtkonformitaeten.js";
 import { berlinTag } from "../../dates.js";
+import { nkRueckweg } from "../../../modules/audit/rueckweg1224.js"; import { wer } from "../wer.js"; import { geschrieben } from "../../rueckweg.js";   // A1 24.12 : le retour
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -56,8 +57,10 @@ export const VERW_UNFALL_GESTEN = Object.freeze([
       if (!satz) throw new Error("unfall_weg");
       const r = await register.erfassen(satz);
       if (r && r.refus && r.refus.code !== "schon_erfasst") throw new Error(r.refus.code || "refus");
-      return { nk: (r && r.nichtkonformitaet && r.nichtkonformitaet.id) || (r && r.refus && r.refus.id) || null };
-    } },
+      const neu = (r && r.nichtkonformitaet) || null;   // « schon_erfasst » : le dossier était là, rien n'est à nous
+      return { nk: (neu && neu.id) || (r && r.refus && r.refus.id) || null, am: (neu && neu.erfasstAm) || null };
+    },
+    rueckgaengig: async (e, ctx, erg) => { await nkRueckweg.erfassungZuruecknehmen({ id: geschrieben(erg, "nk"), am: geschrieben(erg, "am"), akteur: wer(ctx), grund: "Rückgängig: vom Zwilling eröffnete Abweichung zurückgenommen" }); } },
 ]);
 
 export const VERW_UNFALL_AUSLOESER = Object.freeze([

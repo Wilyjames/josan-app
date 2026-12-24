@@ -35,6 +35,8 @@ import { DOMAENE } from "../wirkung/index.js";
 import { HEBUNGEN, PLAFONDS_SCHALTER, _bancPlafondsLeeren } from "../plafonds1223.js";
 
 const SIEBEN = Object.keys(HEBUNGEN), ERINNERN = SIEBEN[0];
+//  A1 24.12 : trois des sept ont reçu leur Rückgängig ; ils sont à 4 sans la clé (le fait relu et le droit de la session restent demandés). Les quatre autres dépendent d'elle.
+const EIGENE = ["qm.nachfassen", "vw.nachweisAblauf.dokumentAnfordern", "vw.psaAusgabe.psaBestandZurueckbuchen"], VIER = SIEBEN.filter((g) => !EIGENE.includes(g)), EIGENE_RUFE = ["anfordern", "nachfassen", "psaZurueck"];
 let karte = {}; let nur = 4;
 const setzen = (...k) => { karte = Object.fromEntries([VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER, wirkungSchalter("verw"), wirkungSchalter("plan"), ...k].map((x) => [x, "an"])); };
 const person = (drole) => setVerlaufAkteur(drole ? { name: "Probe Person", drole } : null);
@@ -70,11 +72,11 @@ beforeEach(() => { R.rufe = []; R.kaputt = false; nur = 4; welt(); setzen(); sch
 afterEach(() => { schalterLeserSetzen(null); vernetzungLeserKarteSetzen(null); wirkungKarteSetzen(null); autopilotLeserSetzen(null); autopilotStufenSetzen(null); person(null); _bancLaufLeeren(); _bancGestenLeeren(); });
 
 describe("C2-PLAFONDS", () => {
-  it("① clé AUS : les sept faits donnent sept questions, rien ne part", async () => {
+  it("① clé AUS : quatre questions, et les trois qui ont leur Rückgängig partent après le délai", async () => {
     const S = server(); await passage(S); S.tick();
-    for (const g of SIEBEN) expect([g, S.von(g).map((x) => x.status)]).toEqual([g, ["wartet_ja"]]);
-    await faelligeAusfuehren({}, S); expect(R.rufe).toEqual([]); expect(S.heben).not.toHaveBeenCalled();
-    for (const g of SIEBEN) expect(gesteDeckel(gesteVon(g))).toBe(3);
+    for (const g of VIER) expect([g, S.von(g).map((x) => x.status)]).toEqual([g, ["wartet_ja"]]);
+    await faelligeAusfuehren({}, S); expect(rufeJe()).toEqual(EIGENE_RUFE); expect(S.heben).not.toHaveBeenCalled();
+    for (const g of VIER) expect(gesteDeckel(gesteVon(g))).toBe(3); for (const g of EIGENE) expect(gesteDeckel(gesteVon(g))).toBe(4);
   });
   it("② clé AN : les sept partent après le délai, une fois chacun ; un second passage ne refait rien ; aucun nom dans les brouillons", async () => {
     setzen(PLAFONDS_SCHALTER); const S = server(); await passage(S);
@@ -86,7 +88,7 @@ describe("C2-PLAFONDS", () => {
   });
   it("② ce qui attendait déjà un Ja reçoit le délai, puis part", async () => {
     const S = server(); await passage(S); setzen(PLAFONDS_SCHALTER); await passage(S);
-    expect(S.heben).toHaveBeenCalledTimes(1); expect(S.heben.mock.calls[0][0].p_schluessel).toHaveLength(7);
+    expect(S.heben).toHaveBeenCalledTimes(1); expect(S.heben.mock.calls[0][0].p_schluessel).toHaveLength(4);
     S.tick(); await faelligeAusfuehren({}, S); expect(rufeJe()).toEqual(ALLE_RUFE);
   });
   it("③ fait disparu pendant le délai : rien n'est écrit, le serveur est prévenu ; lecture tombée : rien, et pas « weg »", async () => {
@@ -105,9 +107,9 @@ describe("C2-PLAFONDS", () => {
     person("kraftstoff"); await faelligeAusfuehren({}, S); expect(rufeJe()).not.toContain("dokLoeschen");
     person("master"); await faelligeAusfuehren({}, S); expect(rufeJe()).toEqual(ALLE_RUFE);
   });
-  it("③ clé rééteinte avant l'exécution : les sept redeviennent une question", async () => {
+  it("③ clé rééteinte avant l'exécution : les quatre redeviennent une question", async () => {
     setzen(PLAFONDS_SCHALTER); const S = server(); await passage(S); S.tick(); setzen(); await faelligeAusfuehren({}, S);
-    expect(R.rufe).toEqual([]); for (const g of SIEBEN) expect(S.von(g)[0]).toMatchObject({ status: "wartet_ja", stufe: 3 });
+    expect(rufeJe()).toEqual(EIGENE_RUFE); for (const g of VIER) expect(S.von(g)[0]).toMatchObject({ status: "wartet_ja", stufe: 3 });
   });
   it("④ réglé sur 3 : une question ; plus de sept jours de retard, ou une Frist illisible : une question", async () => {
     setzen(PLAFONDS_SCHALTER); autopilotStufenSetzen({ verw: 3, plan: 3 }); let S = server(); await passage(S);
@@ -116,11 +118,11 @@ describe("C2-PLAFONDS", () => {
     R.anf = [["b7", f(7)], ["b8", f(8)], ["b0", null]].map(([id, frist]) => ({ ...R.anf[0], id, frist })); await passage(S);
     expect(S.von(ERINNERN).map((x) => x.status)).toEqual(["einspruch_frist", "wartet_ja", "wartet_ja"]);
   });
-  it("⑤ avant / après : 7 pas partaient seuls, 14 maintenant ; jamais la paie ; la liste du serveur est la même", () => {
+  it("⑤ avant / après : la clé en relève quatre, 18 → 22 (7 → 14 le 23.12, onze Rückgängig du domaine verw le 24.12) ; jamais la paie ; la liste du serveur est la même", () => {
     wirkungKarteSetzen(() => true); for (const d of Object.values(DOMAENE)) d.registrieren();
     const mitFakt = new Set(ausloeserAlle().map((a) => a.geste)), allein = () => gestenAlle().filter((g) => mitFakt.has(g.id) && gesteDeckel(g) === 4).map((g) => g.id);
-    const vorher = allein(); expect(vorher).toHaveLength(7); setzen(PLAFONDS_SCHALTER); const nachher = allein();
-    expect(nachher).toHaveLength(14); expect(nachher.filter((x) => !vorher.includes(x)).sort()).toEqual([...SIEBEN].sort());
+    const vorher = allein(); expect(vorher).toHaveLength(18); setzen(PLAFONDS_SCHALTER); const nachher = allein();
+    expect(nachher).toHaveLength(22); expect(nachher.filter((x) => !vorher.includes(x)).sort()).toEqual([...VIER].sort());
     expect(SIEBEN.join()).not.toMatch(/lohn|vorschuss|tankbeleg|lexoffice|abzug/i);
     const sql = fs.readFileSync("supabase/migrations/20261223158000_zwilling_plafonds_1223.sql", "utf8").match(/select array\[([^\]]+)\]/)[1];
     expect([...sql.matchAll(/'([^']+)'/g)].map((x) => x[1])).toEqual(SIEBEN);
