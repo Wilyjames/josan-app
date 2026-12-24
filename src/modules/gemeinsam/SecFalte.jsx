@@ -5,7 +5,7 @@
 //  `zahl`  : le nombre, quand le titre ne le porte pas ; dit seulement sur la section fermée.
 //  `offen` : faux pour qu'elle commence fermée ; seulement sur demande du Chef.
 //  Le style : styles/listenBox1224.js (.sec-falte).
-import React, { useState } from "react"; import { ttSatz } from "../../i18n.js"; import { secIkone } from "./SecIkone.jsx";
+import React, { useState } from "react"; import { ttSatz } from "../../i18n.js"; import { secIkone } from "./SecIkone.jsx"; import "../../lib/boxMehr.js";
 
 export const telefonBreit = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width:620px)").matches;
 
