@@ -157,7 +157,7 @@ export default function LnPostfach({
   // hors d'un navigateur. UN MOT INCONNU NE VIDE PAS L'ÉCRAN : il retombe sur
   // le défaut, parce qu'une faute d'appel ne doit pas se lire comme une panne.
   sichtAnfang = "", achseAnfang = "", ausschliessenDateien = null,   // M9 (03.12) LN-STRUKTUR C : monté dans « Zu prüfen » (clé ln:struktur_1203), les pièces déjà dans la file — retirées de la vue Eingang SEULE (C-2 e) ; null : rien ne change
-  toast, stammdaten = null, mutiereStammdaten = null,   // B-06 (K1E-08) : le réglage « Korrektur-Gründe als Auswahlliste » (`sd.lnKorrekturGrundListe`) — sans eux, le texte libre d'aujourd'hui
+  toast, nurProjekte = false /* 24.12.2026 : l'onglet « Vorbereitete LN der Projekte » — ces LN seuls */, stammdaten = null, mutiereStammdaten = null,   // B-06 (K1E-08) : le réglage « Korrektur-Gründe als Auswahlliste » (`sd.lnKorrekturGrundListe`) — sans eux, le texte libre d'aujourd'hui
 }) {
   const lnGefallen = !!useLeseFehler("state:ln");   const qc = useQueryClient();
   // 01.10.2026 · L3b (§10, §11) — LES DROITS, GESTE PAR GESTE, LUS DANS LA
@@ -845,7 +845,7 @@ export default function LnPostfach({
     <section className={"lnp" + (eingebettet ? " lnp-klein" : "") + (p12 ? " ln-p1212" : "")} data-sicht={p12 ? sicht : undefined}
       aria-label={tt("Leistungsnachweis-Postfach")} data-anker="ln-postfach">
 
-      <div className="lnp-sichten seg2 wrap" role="tablist" data-anker="ln-postfach.sichten">
+      <div className="lnp-sichten seg2 wrap" role="tablist" data-anker="ln-postfach.sichten" style={nurProjekte ? { display: "none" } : undefined}>
         <button type="button" role="tab" aria-selected={sicht === SICHT_ZUTUN}
           className={sicht === SICHT_ZUTUN ? "on" : ""} data-anker="ln-postfach.sicht-zutun"
           onClick={() => setSicht(SICHT_ZUTUN)}>{tt("Zu tun")}</button>
@@ -867,7 +867,7 @@ export default function LnPostfach({
           {kaesten === null ? ` ${tt("Plan")} — ${tt(NICHT_GEMESSEN)}.` : ""}
         </p>)}
 
-      {zahlenBlock()} {sicht === SICHT_EINGANG && zutunAn && offenesDossier && (<div className="lnp-liste" data-testid="ln-postfach-eingang-offen">{Zeile(offenesDossier, null)}</div>)} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={ohneDateien(lesung, ausschliessenDateien)} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} onOeffnen={eingangOeffnen} />)}{teilung && sicht === SICHT_PROJEKTE && (<LnProjektTafel dossiers={teilung.projekt} kaesten={teilung.kaesten} bueroProjekte={bueroProjekte} gemessen={!!lesungBasis.gemessen} gewaehlt={gewaehlt} onOeffnen={(id) => setGewaehlt(gewaehlt === id ? "" : id)} detail={(d) => Zeile(d, null)} />)}
+      {nurProjekte ? null : zahlenBlock()} {sicht === SICHT_EINGANG && zutunAn && offenesDossier && (<div className="lnp-liste" data-testid="ln-postfach-eingang-offen">{Zeile(offenesDossier, null)}</div>)} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={ohneDateien(lesung, ausschliessenDateien)} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} onOeffnen={eingangOeffnen} />)}{teilung && sicht === SICHT_PROJEKTE && (<LnProjektTafel vorbereitetZuerst={nurProjekte} dossiers={teilung.projekt} kaesten={teilung.kaesten} bueroProjekte={bueroProjekte} gemessen={!!lesungBasis.gemessen} gewaehlt={gewaehlt} onOeffnen={(id) => setGewaehlt(gewaehlt === id ? "" : id)} detail={(d) => Zeile(d, null)} />)}
 
       {sicht !== SICHT_EINGANG && sicht !== SICHT_PROJEKTE && (<div className="lnp-filter" data-anker="ln-postfach.filter">
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"
