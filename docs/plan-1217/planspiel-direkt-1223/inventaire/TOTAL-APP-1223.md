@@ -269,7 +269,7 @@ Production = ffbd151726d. Clés de production, les dix cartes allumées. Donnée
 
 - **Listes longues** : elles défilent dans leur boîte. À 360 : Datencenter 295 975 → 3 589 px, Koordination 52 430 → 3 532, Cockpit 87 181 → 25 744. « Fälle zeigen » ouvre tous les cas du groupe, chacun avec son bouton.
 - **Konflikte du Wochenplan** : Material et LN-Beauftragte 22 → 3, comme l'Einsatzleitung ; un vrai Nachweis expiré reste un conflit.
-- **Ouvrir des pages pendant une panne de lecture** : Chefin 78 écritures → 8, Unterkunft 5 → 0. Les 8 restantes : alertes, Nachweis-Ablauf, Aufträge existants redemandés (la production le fait aussi).
+- **Ouvrir des pages pendant une panne de lecture** (chiffres corrigés à 05:05, mon « 78 → 8 » comparait un banc neuf à un banc déjà utilisé) : Chefin, bancs dans le même état, 12 écritures en production → 3. Plus aucun `zwilling_fakten_melden`. Restent `zwilling_messung_stunden_setzen`, `zwilling_vorwarnung_melden`, un `zwilling_auftrag_anlegen` pour un Auftrag déjà là. Sur une base toute neuve, les premiers Vorschläge s'écrivent aussi pendant la panne, comme en production ; rien de perdu dans `state:verwaltung`. Script : `inventaire/recette-skripte/panne-schreiben.js`.
 - **« n von 55 Fahrtagen » (réparé)** : 19 partout, avant 19, 16 ou 3 selon l'écran.
 - **R29 (petit, ouvert)** : à 390, la première carte remplit exactement la boîte (Koordination, Datencenter, Stammdaten) ; rien ne montre que d'autres lignes suivent.
 - **Pas vu** : vrai staging, vrai téléphone, Edge et mails, vitesse ; les cartes Lohn-Monat du téléphone sont mesurées (rien ne dépasse), pas jugées à l'œil.

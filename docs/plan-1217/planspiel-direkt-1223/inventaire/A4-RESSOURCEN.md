@@ -444,3 +444,22 @@ Boutons (chasse « un bouton refuse après le clic ») : unterkunft, material, k
 
 Règle : quand la semaine ouverte n'est pas celle d'aujourd'hui, les règles de la semaine ne sont pas mesurées (lib/offeneWoche1224.js). L'écran montre toujours sa semaine.
 **Cloches** (Chefin, 12 écrans, 15 sources en panne l'une après l'autre) : 0 fausse cloche. **Autres métiers** : teamleiter, qm, einsatzleiter : 0 fait fermé à tort en panne ; fahrgemeinschaft reste à passer.
+
+## Lot 21 — 24.12., pages trop longues au téléphone
+
+Mesuré dans le grand monde inventé (120 personnes), téléphone 360 px, but 6 240 px (8 écrans).
+
+| Page | avant | après |
+|---|---|---|
+| Unterkunft › Unterkünfte / Übersicht / Woche | 62 197 | 4 862 |
+| Fahrgemeinschaft › Fahrten | 32 049 | 3 349 |
+| Unterkunft › Verträge & Zahlungen | 26 474 | 5 367 |
+| Lohn (automatisch) › AZK-Einstellungen | 13 097 | 4 303 |
+| Fuhrpark › Wochenrückblick | 7 229 | 6 118 |
+
+Les pages demandées, déjà bonnes grâce à la boîte commune : fzzuord 6 183, material 6 027, lohnauto 5 879, fuel 5 205, matverfolgung 5 105, unterkunft 4 719, fzwartung 3 898, fzprotokoll 3 712, fzliste 3 617, fzfahrten 3 391, fahrgemeinschaft 3 342, fzpostfach 3 027, fzfuehrerschein 2 736, fzereignis 2 464, fzadac 2 339, fzversicherung 1 956.
+Au bureau (1440 px) : les mêmes onglets passent de 8 400–20 300 à 2 500–3 900 px (Wochenrückblick 4 807 → 4 863, inchangé en pratique).
+
+Cause : une règle de mise en page du téléphone ouvrait toutes les listes de Material, Unterkunft et Kraftstoff ; cinq listes n'avaient pas de boîte. Titre, recherche et formulaire « Neu » restent dehors. Aucune donnée, aucun calcul touché.
+
+Trouvé en route dans la tête commune (c4/h98-naechste-1224 @ 9e23fe3b6a8) : `scripts/lib/css-kritisch-1221.gen.json` contenait des marques de conflit (illisible, donc feuille de style entière au démarrage). Réparé et renouvelé.

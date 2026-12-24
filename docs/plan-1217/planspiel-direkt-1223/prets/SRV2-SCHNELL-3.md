@@ -275,3 +275,52 @@ Banc : PostgreSQL 17, délai de 8 s comme en production, tous les profils du bur
 **Pas fait :** ni staging, ni production, ni suite complète, ni la mesure des 12 à 13 s avec ces changements.
 
 **Chez Z1 :** préparer au repos, une seule lecture du plan, première image d'abord. **Chez MA-3 :** les 190 lectures d'un coup quand la lecture des chats tombe.
+
+## 13. Le catalogue avant la première ouverture, et l'ouverture de l'app (24.12., même branche @ 5c6e88133cf)
+
+**Le catalogue arrive au repos.** `teileVorab({ sb, konto })` (`direkt/arbeiter/teileVorab.js`) demande les deux listes en morceaux et les range sur l'appareil. La toute première ouverture de la ville n'attend alors plus ces 1 190 ko, seulement 4 ko. Au plus une demande par heure et par compte ; rien ne s'affiche, aucune erreur. Il faut 667000 ; sans elle, rien ne se passe. Z1 l'a branché dans `c4/h98-erste-oeffnung-app-1224` : 12 s après le démarrage, seulement pour qui la ville est ouverte, clé `planspiel:vorbereiten_1224`.
+Pas dans le paquet de l'app : ces noms changent en base, et le paquet se télécharge sans connexion.
+
+**L'ouverture de l'app, mesurée avec les clés de la production** (`registre/stand-prod.json`, 24.12. 02:32) : relevée dans l'app montée, rejouée dans PostgreSQL 17, temps du serveur seul, sans le trajet, médiane de 9. Petites données inventées.
+
+| Mitarbeiter, 32 demandes | Avant | Après |
+|---|---|---|
+| `app_state_eigen_viele_lesen` (26 semaines) | 171 ms | **37 ms** |
+| la même, semaines à la taille de la production | 418 ms | **130 ms** |
+| `kv_tabellen_lesen` (13 clés) | 71 ms | **30 ms** |
+| `team_buendel_lesen` | 12 ms | pas touché |
+| `role_permissions` | 10 ms | pas touché |
+| `app_state` (photo), `nicht_stoeren_lesen`, `rechte_katalog` | 8 ms chacune | pas touché |
+| `autopilot_stufen_lesen`, `netz_signal_regler_waechter_tage`, `profiles` | 7 ms chacune | pas touché |
+
+| Geschäftsführung, 55 demandes | Maintenant | |
+|---|---|---|
+| `oeffnung_buendel_lesen` (1,27 Mo, presque tout le démarrage) | 137 à 147 ms | pas touché |
+| `zwilling_fakten_lesen` | 35 ms | pas touché |
+| `zwilling_fakten_melden` | 28 ms | pas touché |
+| `kv_tabellen_lesen` (60 fils de chat) | 21 ms | pas touché |
+| `verlauf_nutzung`, `planspiel_buendel_lesen_1223`, `plan_wochen_lesen`, `team_buendel_lesen` | 13 ms chacune | pas touché |
+| `zwilling_schirm_lage_lesen` | 12 ms | pas touché |
+| `rechte_katalog` | 11 ms | pas touché |
+
+**Honnêtement : deux demandes sur vingt valaient une correction**, les deux premières du Mitarbeiter. Chez la Geschäftsführung, je n'ai trouvé aucune cause isolée comme chez le Mitarbeiter ; le temps se partage entre beaucoup de petites vérifications de droits.
+
+**Ce qui n'allait pas chez le Mitarbeiter :**
+- **670000** : une seule demande posait 452 fois la question « est-ce un Mitarbeiter ? » et relisait 49 fois toutes les Stammdaten. La réponse est gardée le temps de la demande. Elle est jetée à la moindre écriture, avec un autre jeton ou une autre personne.
+- **671000** : pour chaque semaine, PostgreSQL calculait la version visible ET la version vide, puis en jetait une. Et il relisait le magasin pour des semaines passées, visibles de toute façon.
+
+Aucun droit ne change, aucune clé neuve, chaque migration a son inverse. Les quatre fonctions de 670000 et `app_state_b6_woche_sichtbar` ont en production exactement le texte que j'ai lu. `app_state_ma_projektion` y a un autre texte : 671000 cherche sa ligne ; si elle ne la trouve pas une fois, elle prévient et laisse cette fonction. **COORD2 : lire les avertissements.**
+
+**Épreuves :** deux bancs neufs verts. 670000 : chaque compte, chaque clé du magasin sauf `state:dokumente`, même réponse ; le banc devient rouge quand on retire la garde des écritures. 671000 : semaines passées, courante, futures, envoyées par nom ou par numéro, étiquettes impossibles, clé allumée et éteinte.
+VOISINS_ICI
+
+## 14. La production comparée au dépôt (empreintes de COORD2)
+
+5 130 empreintes lues, comparées à une base montée depuis abad7f0c93c.
+- **Égales : toutes les fonctions communes sauf 13**, et 4 déclencheurs d'`app_state`. Pour cela, il faut les étapes 1 à 40, comme en production.
+- **3 des 13 sont expliquées** : l'ordre de pose. La production a la bonne version (`dok_ablauf_ma_glocken`, `dok_ablauf_ma_soll`, `zwilling_frist_wirkung`) ; `4d3569a636d` corrige la base neuve.
+- **1 autre, très probablement la même cause** : `netz_eskalation_lesen`.
+- **9 et les 4 déclencheurs : pas expliqués.** `prets/SRV2-SCHNELL-textes.sql` (lecture seule, du code, aucune donnée) me donne leur texte ; résultat dans `prets/SRV2-SCHNELL-textes-prod.txt`.
+- **31 fonctions existent en production et pas dans cette base.** Fichier trouvé : `dokumente_kopf_stand_nachfuehren_1223` (646000), `netz_schutz_karte_1223` (652000), `v2_unterkunft_storno_rest_…` (635000), `v2_pilot_passage_…` (20261220700000, seulement dans l'ancien commit 3420216feaf).
+  **Aucun fichier trouvé**, ni dans les branches récentes ni dans l'historique depuis le 18.12. : `v2_dossier_mehrere_an`, `v2_dossier_phasen_…`, `v2_dossier_statistik_an`, `v2_ja_veraltet_an`, `v2_praeferenz…`, `v2_sicht_audit_…`, `zwilling_auftrag_ja_entwerten` et `_version`, `zwilling_entscheidung_…`, `zwilling_rueck_darf`. Si la base devait être refaite depuis le dépôt, elles manqueraient. COORD2 : d'où viennent-elles ?
+- Droits d'exécution : deux écarts, `med_maske` et `med_stueck_verdeckt`, plus fermées en production que dans le dépôt.

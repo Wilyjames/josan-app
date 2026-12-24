@@ -1,0 +1,3 @@
+import fs from "node:fs"; const S=process.argv[2]; const a=JSON.parse(fs.readFileSync(S+"/eb/eb-an.json")); let b={}; try{b=JSON.parse(fs.readFileSync(S+"/eb/eb-aus.json"));}catch{}
+for(const k of Object.keys(a)){const x=a[k]; if(k.split("|").length===2){console.log("#",k,"http4",x.http4.length,"konsole",x.konsole.length, [...new Set(x.konsole)].join(" ¦ ").slice(0,300), b[k]?`| aus ${b[k].http4.length}/${b[k].konsole.length}`:"");continue;}
+ console.log(k,x.ort,"Block",x.block,"n",x.n,"|",x.kopf.slice(0,110),"| breit",x.breit,"hoch",(b[k]?b[k].inhalt+"→":"")+x.inhalt,x.nach.length?"NACH: "+x.nach.join("/"):"","sonst:",[...new Set(x.boxen)].join(",").slice(0,120),x.auf?`auf ${x.auf.hoehe}${x.auf.breit>0?" ZU BREIT":""}`:"");}

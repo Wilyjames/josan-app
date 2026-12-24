@@ -22,11 +22,12 @@ Les 116 : remplacées ou bancs (§ 3 et § 4), en cours dans leurs fenêtres, ou
 |---|---|
 | **Chez A5** (la paie, COORD4 l'a donnée à A5, A6 relit) | lohn-rouges-1224 274cb01913b · zwilling-lohn-1223 83b5ef33cf5. Les deux sont aussi réunies dans c4/h98-oublies-1224 @ 61a1b0dba1d : elle sert seulement de comparaison |
 | **PRÊT, à prendre** | **c4/h98-frist-kunde-1224 @ 074f23d5682** (sur 99464d27f90) : une Frist pour un client, clé éteinte, 20261224000200 |
+| **PRÊT selon LOTS-VILLE (05:00), à prendre ensemble** | **La page c4/seite-1223 @ c5c1ebc40b7 et l'app c4/seite-app-1223 @ 737af3e7174** (tête B, la page rebâtie, zwilling-lohn-1223 c785c57b130). Vérifié ici : elle contient tête B, seite-eins ba963bcfc7c et la correction 8e71a27816c que `planspiel:neuer_auftrag_1223` attendait (dans la source). Leurs 17 branches « qui ne servent plus » : 9 y sont par ancêtre ou même correctif, les 8 autres sont remplacées (§ 3 ; lots-ville-h97b : lignes comparées par LOTS-VILLE, moi seulement « Ausgesetzt » et des bancs vus). La tête B a avancé depuis (@ f407fe438af) : cette app est à remettre dessus. Détail : LOTS-VILLE-SEITE.md |
 | **Attend la lecture du Chef** | srv2-dateien-zeiger-1223 4db4ce33b8c : 637000 et 664000 ajoutent des règles d'accès aux fichiers |
 | Repris depuis 03:30 dans la prochaine | h98-lohnmonat-telefon, h98-erklaerung-unten, h98-plan-medizin, h98-k7, oeffnen-schreibt, h98-listen, h98-listen-stamm, h98-listen-ma, h98-ohne-akte, h98-ueberblick, h98-lohn-entscheidungen (ab0a14c494f), srv2-platz, seite-eins, rouges-ganz-2 |
 | Repris depuis 03:30 dans la tête B | k7-next-aussetzen d87ecf7f6e2, smart-josan-fragen c2126a22656, rouges-56 252a83ac0e6 |
 | Remplacée | a6-freigabe-gefallen : 9844c5790fa fait la même chose |
-| En cours, a bougé dans la dernière heure : pas jugé ici | fakten-wieder-offen, feuilleter-tete, h98-chats-zahl, h98-ein-block, h98-eine-zahl, h98-erste-oeffnung, h98-erste-oeffnung-app, h98-josan-ja, h98-ma-gelesen, h98-ma-optionen, h98-panne-ruhig, zwilling-lohn-1224, lauf4-tete-b, seite-1223, seite-app, et la suite de h98-k7, h98-lohn-entscheidungen 9acfde41585, smart-josan-fragen b9d966188d4, seite-eins ba963bcfc7c, rouges-56, rouges-p1 |
+| En cours, a bougé dans la dernière heure : pas jugé ici | fakten-wieder-offen, feuilleter-tete, h98-chats-zahl, h98-ein-block, h98-eine-zahl, h98-erste-oeffnung, h98-erste-oeffnung-app, h98-josan-ja, h98-ma-gelesen, h98-ma-optionen, h98-panne-ruhig, zwilling-lohn-1224, lauf4-tete-b, et la suite de h98-k7, h98-lohn-entscheidungen 9acfde41585, smart-josan-fragen b9d966188d4, rouges-56, rouges-p1 |
 
 ### « Oublié au compte 2 » : ce que le Chef y gagnerait aujourd'hui
 

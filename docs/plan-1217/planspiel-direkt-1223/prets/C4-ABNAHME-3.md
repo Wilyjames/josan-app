@@ -940,3 +940,37 @@ J'avais écrit « aucun mot Bahnarzt / Psycho dans les réponses du serveur ». 
   2. « Wer ist nicht planbar? » (QM, Geschäftsführung) : pour la personne bloquée par la pièce médicale, Josan donne « Erste Hilfe abgelaufen » et dit « deshalb nicht planbar ». La cause est fausse : ce papier ne la bloque pas.
 - **Tuile Koordination : non jugée.** Le nombre changé ne sert que dans le formulaire de Bericht de la Verwaltung, que mon outil n'a pas su ouvrir. Ce profil a le droit de lire les pièces.
 - Cas « sans réponse du serveur » sur ces écrans : non jugé ; les profils essayés ont eu leur réponse ou n'ont pas la page.
+
+## 24.12.2026 · migration 20261223684000 (A4, fd042ff52de) : BON ; mais l'app qui doit la précéder ferme encore 4 vrais cas
+- L'ancienne app ouvre la KW 50 : 9 vrais cas fermés. La migration en rouvre 5, avec titre, données et Frist d'avant (elle en rouvre 6 en tout). Les 4 autres sont des « LN fehlt » dont la Frist est passée : elle les laisse fermés, comme écrit ; la nouvelle app les rouvre à la première Lage.
+- Restent fermés : à la main, par la nuit, fermé depuis 8 jours, Frist passée, autre source. Si une app a mesuré depuis : rien ne bouge. Aucune cloche. Rejouée : rien.
+- Un cas vraiment réglé se rouvre aussi, puis la première app le referme : vu.
+- Petit écart : la requête de comptage ne regarde pas la Frist. Elle peut annoncer un cas de plus (6 annoncés, 5 rouverts).
+- **DÉFAUT, app c4/h98-naechste-1224 @ 99464d27f90 (contient la correction d'A4)** : la Geschäftsführung feuillette le plan jusqu'à la KW 50 : les **4 « LN fehlt » de cette semaine se ferment encore pour tous**, et un « LN fehlt » de la KW 50 s'ouvre. Vu quatre fois, par l'adresse et par la flèche « Vorherige Woche ». Ils reviennent quand la Lage est rouverte. Les autres règles restent bien ouvertes. Chez l'Einsatzleitung : rien ne se ferme. Banc : `scripts/planspiel-direkt-wege-1223/andere-woche-schliesst.mjs`.
+
+## 24.12.2026 · chaînes et pièces médicales (Z0, c4/h98-kette-medizin-1224 @ 5bb8d0208fc, migration 20261224000400) : BON
+- Même une ancienne app n'écrit plus le nom : le serveur garde « Pflichtnachweis », sans Frist. L'identifiant dit encore le type jusqu'au rangement.
+- Rangement : compte 1, range 1, puis 0. La nouvelle app retrouve la chaîne ouverte.
+- Nouvelle app, pièce au nom anodin mais de catégorie médicale : « Pflichtnachweis », identifiant neutre. L'Einsatzleitung ne reçoit plus aucun nom à côté d'une personne ; seule la liste des types reste.
+- **Ordre à tenir** : l'ancienne app ne retrouve pas une chaîne rangée et propose d'en préparer une seconde. Ranger seulement après la nouvelle version de l'app.
+- Reste : l'ancien identifiant (personne + type) demeure dans les journaux `event_log` et `vernetzung_ereignis`, et le compte de la fonction ne les nomme pas. L'Einsatzleitung ne les a pas reçus dans mon essai.
+- Lu dans le code, non essayé : une ancienne app avec une pièce médicale au nom anodin écrirait encore ce nom, car le serveur ne juge que le mot.
+
+## 24.12.2026 · Bericht de la Verwaltung et tuile Koordination (chemin donné par K7) : nombre BON, mots à corriger
+- « nichtPlanbar 3 » = Radar 3, à 360 et 1440. Sans le droit de lire les pièces (retiré dans mon banc) : le nombre n'est plus écrit, au lieu d'un faux.
+- **Défaut de texte** : la ligne montre « kosten », « nichtPlanbar », « dokLaeuftAb », des noms de code.
+- « dokLaeuftAb 5 » : non comparé.
+
+## 24.12.2026 · Rentabilität, fichiers PDF, Excel, CSV : BON, avec un petit manque
+- Lecture du carburant tombée : « nicht gelesen » dans les cases et « (ohne Kraftstoff) » dans les titres Kosten, Gewinn, Marge des trois fichiers. Après le retour : fichiers comme avant la panne. Projektmanager : mêmes mentions.
+- **Petit manque** : quand le carburant n'est lu qu'en partie, l'écran dit « nicht alles gelesen », les trois fichiers montrent le montant partiel seul (0,48 au lieu de 10,96 ; Summe 1,42 au lieu de 63,82), sans mention dans la case. Montants inventés.
+
+## 24.12.2026 · nettoyage des chaînes, 20261224000400 @ faf5ea930de (version avec copie et retour) : BON pour le retour, un défaut sur ce qu'il touche
+Vingt chaînes d'essai avec un papier et trois d'une autre sorte, posées à la main, données inventées.
+- **Il ne touche pas que des noms médicaux.** 4 papiers non médicaux deviennent aussi « Pflichtnachweis » sans Frist : Lichtbild, Bankverbindung, Schweißer-Zulassung, Hochspannung Zulassung. Cause : un mot inconnu compte comme médical.
+- **Il laisse un nom médical** : « Nachweis Stufe 2 », de catégorie médicale mais au nom anodin. La garde à l'écriture laisse passer le même. Je l'avais écrit « lu, non essayé » : maintenant essayé.
+- Cause commune : le serveur juge le mot. La catégorie du type est dans `state:verwaltung`. À corriger chez Z0 : regarder d'abord la catégorie, le mot seulement si le type est inconnu.
+- Bien : SiPo-Schein, Aufenthaltstitel, Erste Hilfe, Führungszeugnis, Prüfungsschein, TÜV, Führerschein et Krank : inchangés. « dt-g2 » n'est pas confondu avec « dt-g25 ». Texte libre des Aufgaben inchangé, leurs liens suivent. Compter n'écrit rien. Un second passage : 0.
+- **Retour essayé** : chaînes, Aufgaben et cloches exactement comme avant, une chaîne ajoutée entre-temps reste. Marche aussi après l'inverse. Copie fermée aux comptes de l'app. Effacée après 30 jours : 31 jours part, 29 reste.
+- Dans l'app, avec cette version : une ancienne app écrit toujours sans le nom, la nouvelle retrouve la chaîne rangée.
+- Banc : `scripts/planspiel-direkt-wege-1223/ketten-aufraeumen-nur-medizin.mjs`.
