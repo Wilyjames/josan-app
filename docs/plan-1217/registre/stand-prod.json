@@ -1,6 +1,6 @@
 {
- "am": "2026-12-24T00:31:28.692Z",
- "paket": "index-D8awg5KP.js",
+ "am": "2026-12-24T01:37:47.434Z",
+ "paket": "index-C7v3WLEY.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1791,6 +1791,8 @@
   "20261223632000",
   "20261223633000",
   "20261223634000",
+  "20261223636000",
+  "20261223638000",
   "20261223639000",
   "20261223640000",
   "20261223641000",
@@ -4150,7 +4152,7 @@
   "versions_tout:gezielt": "an",
   "verwaltung": "tables",
   "verwaltung:ablauf_j7_hoch": "an",
-  "verwaltung:ad4_urlaub_anteilig": "an",
+  "verwaltung:ad4_urlaub_anteilig": "ein",
   "verwaltung:anforderung_erledigt_1121": "an",
   "verwaltung:av02_bestandsschutz_erneuerung": "ein",
   "verwaltung:av17_schulung_monat_zu": "ein",
@@ -4310,14 +4312,9 @@
  },
  "funktionen": [
   {
-   "name": "push-dispatch",
-   "version": 16,
-   "am": "2026-12-23T12:37:10.716Z"
-  },
-  {
-   "name": "assistent-ki",
-   "version": 7,
-   "am": "2026-11-11T17:02:03.910Z"
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 5,
+   "am": "2026-11-28T15:04:02.708Z"
   },
   {
    "name": "konfig",
@@ -4325,14 +4322,9 @@
    "am": "2026-12-23T12:37:02.954Z"
   },
   {
-   "name": "ln-mail",
+   "name": "assistent-ki",
    "version": 7,
-   "am": "2026-12-23T19:38:42.631Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 5,
-   "am": "2026-11-28T15:04:02.708Z"
+   "am": "2026-11-11T17:02:03.910Z"
   },
   {
    "name": "lexoffice-tankbeleg",
@@ -4345,14 +4337,24 @@
    "am": "2026-12-14T20:15:57.840Z"
   },
   {
-   "name": "kartenlink",
-   "version": 7,
-   "am": "2026-12-23T12:36:58.419Z"
-  },
-  {
    "name": "notify",
    "version": 22,
    "am": "2026-12-23T12:37:06.443Z"
+  },
+  {
+   "name": "ln-mail",
+   "version": 7,
+   "am": "2026-12-23T19:38:42.631Z"
+  },
+  {
+   "name": "backfill",
+   "version": 35,
+   "am": "2026-11-11T23:08:34.320Z"
+  },
+  {
+   "name": "push-dispatch",
+   "version": 16,
+   "am": "2026-12-23T12:37:10.716Z"
   },
   {
    "name": "admin-accounts",
@@ -4360,9 +4362,9 @@
    "am": "2026-12-23T15:19:42.688Z"
   },
   {
-   "name": "backfill",
-   "version": 35,
-   "am": "2026-11-11T23:08:34.320Z"
+   "name": "kartenlink",
+   "version": 7,
+   "am": "2026-12-23T12:36:58.419Z"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
- "am": "2026-12-24T00:31:29.909Z",
- "paket": "index-D8awg5KP.js",
+ "am": "2026-12-24T01:37:48.622Z",
+ "paket": "index-Cg-xYd67.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1686,6 +1686,7 @@
   "20261222175000",
   "20261222180700",
   "20261222180710",
+  "20261222180720",
   "20261222181100",
   "20261222188000",
   "20261222188100",
@@ -1784,6 +1785,8 @@
   "20261223520200",
   "20261223520300",
   "20261223540000",
+  "20261223540200",
+  "20261223550001",
   "20261223560000",
   "20261223600000",
   "20261223620000",
@@ -1799,6 +1802,8 @@
   "20261223632000",
   "20261223633000",
   "20261223634000",
+  "20261223636000",
+  "20261223638000",
   "20261223639000",
   "20261223640000",
   "20261223641000",
@@ -4169,7 +4174,7 @@
   "versions_tout:gezielt": "an",
   "verwaltung": "tables",
   "verwaltung:ablauf_j7_hoch": "an",
-  "verwaltung:ad4_urlaub_anteilig": "an",
+  "verwaltung:ad4_urlaub_anteilig": "ein",
   "verwaltung:anforderung_erledigt_1121": "an",
   "verwaltung:av02_bestandsschutz_erneuerung": "ein",
   "verwaltung:av17_schulung_monat_zu": "ein",
@@ -4265,6 +4270,7 @@
   "zwilling:leitstand_voll_1213": "an",
   "zwilling:lernen_1203": "an",
   "zwilling:lernen_komplett_1204": "an",
+  "zwilling:lohn_kette_1223": "an",
   "zwilling:lohn_pruefung_1213": "an",
   "zwilling:ma_erweitert_1208": "an",
   "zwilling:material_lehren_1213": "an",
@@ -4329,6 +4335,26 @@
  },
  "funktionen": [
   {
+   "name": "lexoffice-tankbeleg",
+   "version": 9,
+   "am": "2026-12-14T17:20:14.229Z"
+  },
+  {
+   "name": "backfill",
+   "version": 19,
+   "am": "2026-11-11T23:07:05.862Z"
+  },
+  {
+   "name": "push-dispatch",
+   "version": 14,
+   "am": "2026-12-23T12:35:25.408Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 24,
+   "am": "2026-12-23T15:01:12.351Z"
+  },
+  {
    "name": "konfig",
    "version": 17,
    "am": "2026-12-23T12:35:15.103Z"
@@ -4339,34 +4365,14 @@
    "am": "2026-12-23T19:38:24.404Z"
   },
   {
-   "name": "admin-accounts",
-   "version": 24,
-   "am": "2026-12-23T15:01:12.351Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 4,
-   "am": "2026-11-28T14:56:00.999Z"
-  },
-  {
-   "name": "lexoffice-tankbeleg",
-   "version": 9,
-   "am": "2026-12-14T17:20:14.229Z"
-  },
-  {
-   "name": "assistent-ki",
-   "version": 8,
-   "am": "2026-11-11T17:00:13.137Z"
-  },
-  {
    "name": "kartenlink",
    "version": 6,
    "am": "2026-12-23T12:35:11.492Z"
   },
   {
-   "name": "backfill",
-   "version": 19,
-   "am": "2026-11-11T23:07:05.862Z"
+   "name": "assistent-ki",
+   "version": 8,
+   "am": "2026-11-11T17:00:13.137Z"
   },
   {
    "name": "netz-vorschlaege",
@@ -4379,9 +4385,9 @@
    "am": "2026-12-23T12:35:19.981Z"
   },
   {
-   "name": "push-dispatch",
-   "version": 14,
-   "am": "2026-12-23T12:35:25.408Z"
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 4,
+   "am": "2026-11-28T14:56:00.999Z"
   }
  ]
 }
