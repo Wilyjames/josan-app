@@ -869,3 +869,7 @@ Lecture des LN lente (25 s) ou tombée : pas de « LN fehlt » en plus ; mais l'
 - Après le Postfach (KW 52 puis KW 51) : 10 cas, 4 + 6, exactement les lignes « Leistungsnachweis fehlt » de l'écran Deckung. Modellingen et Übungstal (LN reçus) ont disparu. **Correction de ma première fiche** : en KW 51, 6 LN sur 13 manquaient vraiment.
 - Reste : juste après le Postfach, 14 au lieu de 10 pendant environ 40 s, puis juste.
 - Non essayé : l'automate de demande des LN.
+
+## 24.12.2026 · les 11 « Nachweis fehlt » restés ouverts en production après 675000
+Requête en lecture seule pour COORD2 : `prets/ABNAHME-3-nachweis-fehlt-pruefen.sql`. Une ligne par cas, sans nom ni identifiant : `urteil` (WAHR, FALSCH, ANDERS, VERDACHT, ÜBERHOLT, PRÜFEN) et `warum_noch_offen` (encore signalé, ou le compte qui l'a signalé n'a pas rouvert l'app).
+Essayée sur données inventées, 54 cas dont six préparés exprès (pièce valable, expirée, corbeille, type en double, jour passé, plus de compte actif) : chacun bien rangé. Le verdict sur les 11 vrais cas attend que COORD2 la joue.
