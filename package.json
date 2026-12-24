@@ -16,7 +16,8 @@
     "build:staging": "npm run build",
     "deploy": "npm run build && node scripts/deploy-guard.mjs produktion && node scripts/deploy-alte-assets.mjs produktion && npx wrangler deploy",
     "deploy:staging": "npm run build && node scripts/deploy-guard.mjs staging && node scripts/deploy-alte-assets.mjs staging && npx wrangler deploy --config wrangler.staging.jsonc && node scripts/deploy-zeuge.mjs",
-    "deploy:beide": "npm run build && node scripts/deploy-guard.mjs staging && node scripts/deploy-alte-assets.mjs staging && npx wrangler deploy --config wrangler.staging.jsonc && node scripts/deploy-zeuge.mjs && node scripts/deploy-guard.mjs produktion && node scripts/deploy-alte-assets.mjs produktion && npx wrangler deploy"
+    "deploy:beide": "npm run build && node scripts/deploy-guard.mjs staging && node scripts/deploy-alte-assets.mjs staging && npx wrangler deploy --config wrangler.staging.jsonc && node scripts/deploy-zeuge.mjs && node scripts/deploy-guard.mjs produktion && node scripts/deploy-alte-assets.mjs produktion && npx wrangler deploy",
+    "capacitor:copy:before": "node scripts/pose/csp-app-1224.mjs"
   },
   "dependencies": {
     "@azure/msal-browser": "^5.17.0",
