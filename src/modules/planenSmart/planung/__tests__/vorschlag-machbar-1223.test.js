@@ -63,9 +63,9 @@ describe("S6 · le brouillon et la règle du Planspiel", () => {
     expect(v.machbarGelesen).toBe(false);
     expect(v.zeilen[0].vorschlag).toBeTruthy();
   });
-  it("distance non lue : proposée, « à confirmer » dit en clair", () => {
+  it("distance pas encore mesurée (les deux adresses existent, la paire manque dans la matrice) : proposée, « à confirmer » dit en clair", () => {
     const w = welt({ unterkuenfte: null }), z = mit(w, {}).zeilen[0];
-    expect(zuBestaetigen(z.fakten)).toContain("Entfernung nicht gelesen");
+    expect(zuBestaetigen(z.fakten)).toContain("Entfernung noch nicht gemessen");   // S1 24.12 (N1) : « nicht gelesen » seulement quand la matrice elle-même manque
   });
   it("les deux variantes portent leurs km et leurs nuits", () => {
     const w = welt(), v = variantenVergleich({ week: w.week, ctxFuer: w.ctxFuer, richter: richterBauen({ stand: w.s, matrix: matrix({ p4: 500, p6: 30, p7: 30 }) }) });
