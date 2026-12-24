@@ -6060,7 +6060,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             se lit « non mesuré », qui est le côté sûr — et un catalogue
             réellement vide est de toute façon anormal. */}
         {["dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch"].includes(view)&&
-          <VerwaltungBereich view={view} drole={drole} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
+          <VerwaltungBereich view={view} drole={drole} goto={go} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
             baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten,data.weeks)} einstellungen={data.stammdaten}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"}
             /* n°471 (Wortlaut 260) : le signataire d'un contrôle de document
@@ -17265,7 +17265,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   //  Statistik ; Selbstkosten et Kundenanteil restent, sans Gewinn.
   // ------------------------------------------------------------
   return(<div className="co-finanzen" data-anker="finanzen">
-    <ZwVh.FinanzenZwilling recht={kannStatistik} data={data} fin={fin} fuelwk={fuelwk} rechnreg={rechnreg} ist={ist} befund={befund}/><div className="plan-toolbar no-print">
+    <ZwVh.FinanzenZwilling drole={drole} goto={goto} recht={kannStatistik} data={data} fin={fin} fuelwk={fuelwk} rechnreg={rechnreg} ist={ist} befund={befund}/><div className="plan-toolbar no-print">
       <div className="seg2">{TABS.map(([k,l])=><button key={k} className={tab===k?"on":""} onClick={()=>setTab(k)}>{tt(l)}</button>)}</div>
       <div className="seg2">
         <button className={mode==="woche"?"on":""} onClick={()=>setMode("woche")}>{tt("Woche")}</button>

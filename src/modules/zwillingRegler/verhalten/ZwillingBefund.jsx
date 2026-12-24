@@ -11,12 +11,15 @@
 //    · rien à dire     → une seule ligne calme (« ruhig »), sans tuiles creuses ; `ruhigOffen` : point orange (il reste une chose à contrôler) ;
 //    · calcul en échec → une ligne sobre qui le dit, l'écran d'hier reste entier (jamais de message technique).
 // ============================================================
-import { zahlenOhneNull, leerSatz, nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { Component, useMemo, useState, useSyncExternalStore } from "react"; import { aufLeseFehler, abgelehnte, leseFehlerListe } from "../../../lib/leseFehler.js"; const lesestand = () => [...leseFehlerListe(), ...abgelehnte()].map((f) => f.key).join("|");   // MA-1 24.12 : die Regeln fragen beim Rechnen, was nicht gelesen ist — ändert sich das, wird neu gerechnet
+import { zahlenOhneNull, leerSatz, nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { Component, createContext, useContext, useMemo, useState, useSyncExternalStore } from "react"; import ZahlTeile, { Zahl } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { aufLeseFehler, abgelehnte, leseFehlerListe } from "../../../lib/leseFehler.js"; const lesestand = () => [...leseFehlerListe(), ...abgelehnte()].map((f) => f.key).join("|");   // MA-1 24.12 : die Regeln fragen beim Rechnen, was nicht gelesen ist — ändert sich das, wird neu gerechnet
 import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js"; import WennZahl from "../../smart/components/WennZahl.jsx"; const WENN = Object.freeze({ "zwilling.geld-wirtschaft": "rentab", "zwilling.geld-defizit": "defizit", "zwilling.geld-kosten": "statkosten" });   // « Was wäre, wenn … » sous les nombres (24.12)
 import { ZVH_CSS } from "./stil.js"; import "./bandRuhig1224.css"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx"; import BefundAntworten from "./BefundAntworten1223.jsx"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import BefundImBlock from "./BefundImBlock.jsx"; import { useBefundMelden } from "./befundStand1224.js"; const Frei = ({ children }) => children;   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
 
 const MAX = 6;
+/** Z2 24.12 : die Teile hinter den Beträgen (geldTeile1224.js) ; ohne : der Befund von gestern. */
+const Teile = createContext(null);
+const zt = (t, z, k) => ({ za: t.za, k, z, drole: t.drole, goto: t.goto, fest: true, rechne: t.rechne });
 export const ZVH_RUHIG_CSS = `
 @media(min-width:1800px){.zvh-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}.zvh-liste>li:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:2400px){.zvh-zahlen{max-width:none}}
@@ -29,7 +32,7 @@ export const ZVH_RUHIG_CSS = `
 .zvh-ruhig-t span.zvh-sub{font-size:var(--fs-md)}
 .zvh-warum-zeile{margin-left:10px;vertical-align:baseline}.zvh-warum-zeile>summary{min-height:0!important;padding:0!important}.zvh-warum-zeile[open]{display:block;margin-left:0}
 .zvh-kopf>.zvh-k{max-width:100%}@media(max-width:640px){.zvh-kopf>.zvh-k{white-space:normal;text-align:center;line-height:1.3;padding:10px 14px}}
-.zvh-z[data-ton=info]{border-left-color:var(--st-info)}.zvh-z[data-ton=ok]{border-left-color:var(--st-ok)}.zvh-z[data-ton=ok] .zvh-grund{color:var(--st-ok)}
+.zvh-teile{grid-column:1/-1;min-width:0}.zvh-teile:empty{display:none}.zvh-z[data-ton=info]{border-left-color:var(--st-info)}.zvh-z[data-ton=ok]{border-left-color:var(--st-ok)}.zvh-z[data-ton=ok] .zvh-grund{color:var(--st-ok)}
 `;
 
 function Ruhig({ anker, ueber, text, sub, fehler = false }) {
@@ -53,7 +56,7 @@ class Fang extends Component {
 }
 
 function Zeilen({ zeilen, label }) {
-  const [alle, setAlle] = useState(false);
+  const [alle, setAlle] = useState(false); const t = useContext(Teile), hat = (k, s) => !!t && !!t.rechne({ k, s });
   if (!zeilen || !zeilen.length) return null;
   const sicht = alle ? zeilen : zeilen.slice(0, MAX);
   return (
@@ -62,13 +65,13 @@ function Zeilen({ zeilen, label }) {
         {sicht.map((z, i) => (
           <li key={z.key || i} className="zvh-z" data-ton={z.ton || "orange"} data-anker="zwilling.befund-zeile">
             <span className="zvh-tag">{z.tag ? tt(String(z.tag)) : ""}{z.klein ? <small>{tt(String(z.klein))}</small> : null}</span>
-            <span className="zvh-was">{z.wer ? <b>{z.wer}</b> : null}{z.was ? `${z.wer ? " · " : ""}${tt(z.was)}` : ""}</span>
-            <span className="zvh-grund">{tt(z.grund || "")}{z.knoepfe ? <GrundKnoepfe knoepfe={z.knoepfe} /> : null}{z.antworten ? <BefundAntworten l={z.antworten} /> : z.warum && z.warum.length ? (
+            <span className="zvh-was">{z.wer ? <b>{z.wer}</b> : null}{z.was && hat(z.key, "was") ? <>{z.wer ? " · " : ""}<Zahl za={t.za} k={z.key} s="was">{tt(z.was)}</Zahl></> : z.was ? `${z.wer ? " · " : ""}${tt(z.was)}` : ""}</span>
+            <span className="zvh-grund">{t && hat(z.key, "grund") ? <Zahl za={t.za} k={z.key} s="grund">{tt(z.grund || "")}</Zahl> : tt(z.grund || "")}{z.knoepfe ? <GrundKnoepfe knoepfe={z.knoepfe} /> : null}{z.antworten ? <BefundAntworten l={z.antworten} /> : z.warum && z.warum.length ? (
               <details className="zvh-warum zvh-warum-zeile">
                 <summary><span className="zvh-warum-t">{tt("Warum?")}</span></summary>
                 <ul className="zvh-gruende" aria-label={tt("Warum?")}>{z.warum.map((g, j) => <li key={j}>{tt(g)}</li>)}</ul>
               </details>
-            ) : null}</span>
+            ) : null}</span>{t ? <div className="zvh-teile"><ZahlTeile {...zt(t, z.key, z.key)} /></div> : null}
           </li>
         ))}
       </ul>
@@ -85,7 +88,7 @@ function Aktion({ a }) {
   return <button type="button" className="zvh-k" data-haupt="" data-anker={a.anker || "zwilling.befund-aktion"} disabled={!!grund} title={tt(grund)} onClick={los}>{tt(a.text)}</button>;
 }
 
-function Ansicht({ b: bRoh, anker }) {
+function Ansicht({ b: bRoh, anker }) { const t = useContext(Teile);
   if (!bRoh) return null; const b = nichtAllesGeladen() ? { ...bRoh, zahlen: zahlenOhneNull(bRoh.zahlen) } : bRoh;
   if (b.kurz1215) return <EinsatzRuhig b={b} anker={anker} voll={b.ruhig ? (b.ruhigSub ? tt(b.ruhigSub) : null) : <Ansicht b={{ ...b, kurz1215: null, aktion: null }} anker={anker} />} />; if (b.ruhig || (!(b.zeilen || []).length && !(b.zahlen || []).some((z) => z.n))) return <Ruhig anker={anker} ueber={b.ueber} text={leerSatz(b.ruhigText || b.titel)} sub={nichtAllesGeladen() && leerSatz(b.ruhigText || b.titel) === LUECKE_TEXT ? "" : b.ruhigSub || ""} fehler={!!b.ruhigOffen || leerSatz(b.ruhigText || b.titel) === LUECKE_TEXT} />;
   const Falte = b.frei ? Frei : EntlastenFalte; return (<Falte id={anker} titel={tt(String(b.ueber || "Zwilling").replace(/^Zwilling\s*·\s*/, ""))} kurz={[tt(b.titel || ""), ...(b.zahlen || []).filter((z) => z && z.n).slice(0, 2).map((z) => `${z.n} ${tt(z.text || "")}`)].filter(Boolean).join(" · ")}>{/* hotfix:entlasten_1215 : replié sur son fait (AUS : la section seule) */}
@@ -101,9 +104,9 @@ function Ansicht({ b: bRoh, anker }) {
       </div>
       {(b.zahlen || []).some((z) => z && (z.los || z.liste || z.title)) ? <ZahlenKnoepfe zahlen={b.zahlen} /> : (b.zahlen || []).length ? (
         <ul className="zvh-zahlen" aria-label={tt("Kennzahlen")}>
-          {b.zahlen.map((z, i) => <li key={i} className="zvh-zahl" data-ton={z.ton || (z.n ? "orange" : "ok")}><b>{z.n}</b><span>{tt(z.text)}</span></li>)}
+          {b.zahlen.map((z, i) => <li key={i} className="zvh-zahl" data-ton={z.ton || (z.n ? "orange" : "ok")}><b>{t ? <Zahl za={t.za} k={`kachel:${i}`} s="n" z="kachel" leer={!z.n || !t.rechne({ k: `kachel:${i}`, s: "n" })}>{z.n}</Zahl> : z.n}</b><span>{tt(z.text)}</span></li>)}
         </ul>
-      ) : null}
+      ) : null}{t ? <ZahlTeile {...zt(t, "kachel", "kachel:0")} /> : null}
       {WENN[anker] ? <WennZahl view={WENN[anker]} zahl={b.ueber} /> : null}<Zeilen zeilen={b.zeilen} label={b.listeLabel} />
     </section></Falte>
   );
@@ -120,10 +123,10 @@ function Rechner({ rechne, daten, anker, ueber }) {
  * Le panneau d'un comportement. `rechne(daten)` est pure ; `an` : bancs et scènes (sinon la clé réelle).
  * AUS → null, et `rechne` n'est jamais appelée.
  */
-export default function ZwillingBefund({ rechne, daten, anker = "zwilling.befund", ueber = "Zwilling", an = undefined, bereit = true }) {
-  const ein = an === undefined ? modulVerhaltenAn() : !!an;
+export default function ZwillingBefund({ rechne, daten, anker = "zwilling.befund", ueber = "Zwilling", an = undefined, bereit = true, teile = null }) {
+  const ein = an === undefined ? modulVerhaltenAn() : !!an, za = useZahlAuf(), t = teile && za.an ? { ...teile, za } : null;
   if (!ein || typeof rechne !== "function" || !bereit) return null;
-  return <Fang anker={anker} ueber={ueber}><Rechner rechne={rechne} daten={daten} anker={anker} ueber={ueber} /></Fang>;
+  return <Fang anker={anker} ueber={ueber}><Teile.Provider value={t}><Rechner rechne={rechne} daten={daten} anker={anker} ueber={ueber} /></Teile.Provider></Fang>;
 }
 
 /** Utilitaires partagés par les règles des modules (dates locales, sans fuseau inventé). */

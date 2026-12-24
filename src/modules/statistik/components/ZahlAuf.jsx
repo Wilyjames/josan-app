@@ -1,7 +1,7 @@
 // FONCTIONS-1, 24.12.2026 (COORD) — ein Klick auf eine Zahl der Statistik zeigt gleich darunter ihre Teile, je Teil ein Klick zum Eintrag. Regeln : ../zahlTeile1224.js. Schalter aus : die nackte Zahl von gestern.
 import { useEffect, useRef, useState } from "react"; import "./wirtschaftLageStil.js";
 import { tt } from "../../../i18n.js"; import { euro, prozent } from "../../../lib/format.js"; import { anzeigeTag } from "../../../lib/dates.js";
-import { ansichtenVon } from "../../../lib/roles.js"; import { feldZiel } from "../../../lib/navigation/feldZiel1224.js"; import { zielSetzen } from "../../suche/ziel.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";
+import { ansichtenVon } from "../../../lib/roles.js"; import { zumEintrag } from "../zahlAuf1224.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";
 import { zahlTeile } from "../zahlTeile1224.js"; import { lnZielVon } from "../kostenZiel1224.js"; import { berlinTag } from "../../../lib/dates.js";
 
 const ZUERST = 12, geld2 = (x) => euro(Math.round((+x || 0) * 100) / 100), n1 = (n, ein, viele) => `${n} ${tt(n === 1 ? ein : viele)}`;
@@ -30,7 +30,7 @@ export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, 
   if (!offen) return null;
   const { k: jetzt, s } = za.auf, menue = new Set(drole ? ansichtenVon(drole) : []), darf = (v) => typeof goto === "function" && menue.has(v);
   const x = rechne ? rechne(za.auf, darf) : zahlTeile({ ...q, k: jetzt, s, darf, tagWort: (t) => anzeigeTag(berlinTag(new Date(t))) }); if (!x) return null;
-  const hin = (z) => { if (z.haus) zielSetzen("unterkunft", "haus:fokus", { hausId: z.haus, seg: "haeuser" }); goto(z.view, z.opt); if (z.feld) feldZiel({ feld: z.feld, oeffner: z.oeffner || null }); };
+  const hin = (z) => zumEintrag(goto, z);
   const ln = s === "erloes" && !x.teile.length && darf("ln") ? lnZielVon({ geld: q.geld, weeks: q.weeks, baustelle: jetzt, heute: berlinTag(new Date()) }) : null;
   const zeigt = alle ? x.teile : x.teile.slice(0, ZUERST), wert = s === "marge" ? prozent(x.wert) : (x.form || geld2)(x.wert), zeile = x.zeilenForm || x.form || geld2;   // Z2 24.12 : Stunden und Anzahlen (einsatzTeile1224.js)
   return (
