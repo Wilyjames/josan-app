@@ -28,7 +28,7 @@ function Zeile({ z, vor = null, offen, onAuf, onErinnern, onZurueck, nurLesen, l
       {offen && <div className="dt-anf-detail">
         {z.text && <p className="dt-anf-notiz">{z.text}</p>}
         <ul className="dt-anf-empf">{z.empfaenger.map((e) => (
-          <li key={e.profil} data-status={e.status}><span>{e.name}</span><small>{tt(STATUS_WORT[e.status] || e.status)}{e.erinnert ? " · " + e.erinnert + "×" : ""}</small></li>))}</ul>
+          <li key={e.profil} data-status={e.status}><span>{e.name}</span><small>{tt(e.kann === undefined ? STATUS_WORT[e.status] || e.status : e.kann ? "Kann einspringen" : "Kann nicht")}{e.erinnert ? " · " + e.erinnert + "×" : ""}</small></li>))}</ul>
         {!nurLesen && (z.darfErinnern || z.darfZurueckziehen) && <div className="dt-anf-aktionen">
           {z.darfErinnern && <button type="button" className="btn sm" disabled={laeuft} onClick={onErinnern} data-anker={"team.anforderung.erinnern." + z.id}>{tt("Erinnern")}</button>}
           {z.darfZurueckziehen && <button type="button" className="btn sm" disabled={laeuft} onClick={onZurueck} data-anker={"team.anforderung.zurueck." + z.id}>{tt("Zurückziehen")}</button>}
