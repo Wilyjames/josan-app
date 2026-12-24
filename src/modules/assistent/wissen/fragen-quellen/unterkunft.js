@@ -8,11 +8,11 @@ const oder = async (f) => { try { return (await f()) ?? null; } catch { return n
 
 export const QUELLEN = {
   async unterkunft() {
-    const { unterkunftRepository, unterkunftZuordnungRepository, unterkunftRegelnRepository, UNTERKUNFT_KEY } = await import("../../../unterkunft/repository.js");
+    const { unterkunftRepository, unterkunftZuordnungRepository, unterkunftRegelnRepository, unterkunftVertragRepository, unterkunftZahlungRepository, UNTERKUNFT_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY } = await import("../../../unterkunft/repository.js");
     const liste = L(await unterkunftRepository.liste());
     if (!liste || leseFehlerFuer(UNTERKUNFT_KEY) || !frischGelesen(UNTERKUNFT_KEY)) return null;
-    const [zuordnungen, regeln] = await Promise.all([oder(() => unterkunftZuordnungRepository.liste()), oder(() => unterkunftRegelnRepository.lesen())]);
-    return { liste, zuordnungen: L(zuordnungen), regeln };
+    const [zuordnungen, regeln, vertraege, zahlungen] = await Promise.all([oder(() => unterkunftZuordnungRepository.liste()), oder(() => unterkunftRegelnRepository.lesen()), oder(() => unterkunftVertragRepository.liste()), oder(() => unterkunftZahlungRepository.liste())]);
+    return { liste, zuordnungen: L(zuordnungen), regeln, vertraege: leseFehlerFuer(UNTERKUNFT_VERTRAG_KEY) ? null : L(vertraege), zahlungen: leseFehlerFuer(UNTERKUNFT_ZAHLUNG_KEY) ? null : L(zahlungen) };   // le contrat fait foi sur la fiche (n°254)
   },
   /** Ce que la Prüfung automatique a sous la main (UnterkunftWaechter) : décisions, candidats, règles, distances, Tankanfragen, Fahrgemeinschaften. */
   async unterkunftPruefung() {

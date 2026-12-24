@@ -30,7 +30,7 @@ export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
   let d; if (rpc === echtesRpc) begonnen += 1; ersteDateiBeginnt();
   try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { ersteDateiGefallen(e && e.code); refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
   if (!d || !Array.isArray(d.fakten)) { ersteDateiGefallen(); return null; }
-  const ich = Array.isArray(d.ich) ? d.ich : [], s = { fakten: festeReihe(faktenFuer(ich, d.fakten)), ich, gelesenAm: d.gelesen_am || null };
+  const ich = Array.isArray(d.ich) ? d.ich : [], s = { fakten: festeReihe(faktenFuer(ich, d.fakten)), ich, gelesenAm: d.gelesen_am || null, vertreten: Array.isArray(d.vertreten) ? d.vertreten : [] };
   zustandSetzen(s); ersteDateiGelesen();
   return s;
 }

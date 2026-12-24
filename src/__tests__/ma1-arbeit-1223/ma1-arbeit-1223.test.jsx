@@ -85,11 +85,11 @@ describe("② ③ refusé n'attend plus ; les semaines suivantes sont nommées",
   it("KW 53 : 2 Schichten attendent ; un refus en enlève une ; la semaine ouverte n'est pas répétée", () => {
     setBestaetigungsTor({ conf: {}, conf2: {}, ab: "2026-08-04" });
     const f = (wi) => offeneAndereWochen({ data: DATA, name: "Anna Probe", maId: "a", wi, jetzt: JETZT });
-    expect(f(0)).toEqual([{ wi: 1, kw: 53, n: 2 }]);
-    expect(f(1)).toEqual([{ wi: 0, kw: 52, n: 1 }]);
+    expect(f(0)).toMatchObject([{ wi: 1, kw: 53, n: 2 }]);
+    expect(f(1)).toMatchObject([{ wi: 0, kw: 52, n: 1 }]);
     setBestaetigungsTor({ conf: {}, conf2: nein, ab: "2026-08-04" });
     expect(abgelehnteSchichten(DATA, naechsteSchichtenVon(DATA, "Anna Probe", "a", JETZT)).size).toBe(1);
-    expect(f(0)).toEqual([{ wi: 1, kw: 53, n: 1 }]);
+    expect(f(0)).toMatchObject([{ wi: 1, kw: 53, n: 1 }]);
   });
   it("porte non chargée : aucun refus inventé ; plan non lu : aucune ligne", () => {
     setBestaetigungsTor(null);

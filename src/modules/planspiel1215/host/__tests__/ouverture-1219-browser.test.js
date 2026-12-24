@@ -2,7 +2,7 @@
 //  FENÊTRE P · perf:planspiel_ouverture_1219 — la ville (planspiel.gen.js) démarrée dans Chromium, 1280 et 390 :
 //   ① clé AUS : l'image de la ville (canvas .pl-stadt), le SVG .pl-svg et tout le conteneur ont l'EMPREINTE relevée sur la
 //      base 0dcde1d995 (hotfix-planspiel-1219) (fixtures/ouverture-1219-aus.json, écrit par CE fichier avec OUV_DUMP=1 sur le planspiel.gen.js de
-//      la base) : AUS = la ville d'hier, à l'octet, image comprise ; (empreinte refaite le 21.12.2026 par OUV_DUMP=1 sur c2/planspiel-vivant-1221 : le Kreislauf n'est plus caché dans l'app ; refaite le 23.12.2026 : seul « ganz » change, « Leitwerk » à la place de « Planspiel », 7920a623274, prouvé sur la page d'avant)
+//      la base) : AUS = la ville d'hier, à l'octet, image comprise ; (empreinte refaite le 21.12.2026 par OUV_DUMP=1 sur c2/planspiel-vivant-1221 : le Kreislauf n'est plus caché dans l'app)
 //   ② clé AN : la ville SVG est affichée AVANT l'image de toute la ville (la marque pl-stadt-gemalt-1219 vient après le
 //      premier cadre où .pl-svg est là) ; une fois le repos passé, l'image, le SVG et le conteneur ont la MÊME empreinte
 //      que AUS (même cache, même rendu : seul l'ordre change) ;

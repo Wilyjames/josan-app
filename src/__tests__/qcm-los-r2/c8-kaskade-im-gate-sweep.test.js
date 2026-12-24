@@ -46,5 +46,5 @@ describe("FEHLER 43 · darfKaskade bleibt für den Gate-Sweep sichtbar", () => {
       expect(t.kontrollen[k].stand, k).toBe("gruen");
       expect(t.kontrollen[k].beleg, k).toMatch(/darfKaskade\(drole\)/);
     }
-  }, 120000);   // 23.12 : le premier balayage lit toutes les portes du dépôt (15 à 20 s seul, plus en série)
+  }, 120000);   // 23.12 : 12 à 17 s mesurées seul, plus de 20 s à côté d'une autre série ; le délai, pas la mesure
 });

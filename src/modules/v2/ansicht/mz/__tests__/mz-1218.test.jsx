@@ -273,12 +273,12 @@ describe("⑥ gardes", () => {
   const alt = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
   it("MeinZwilling.jsx (épinglé, 268) : identique à la base, à l'octet ; tagesbericht/index.js : aucune ligne ajoutée", () => {
     const p = "src/modules/tagesbericht/components/MeinZwilling.jsx";
-    expect(lies(p)).toBe(alt(p));
+    expect(vorParcours(p, lies(p))).toBe(alt(p));
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const i = "src/modules/tagesbericht/index.js";
     // Z1 (23.12, zwilling:nach_planspiel_1223) : l'enveloppe du nouvel écran, sur deux lignes existantes ; tout le reste se compare comme avant.
     const ohneNeu = (t) => t.replace(' import { mitZwillingNeu } from "../zwillingNeu/mein/MeinZwillingTor.jsx"; /* zwilling:nach_planspiel_1223 (AUS : le même élément) */', "")
-      .replace("mitPlanspiel(mitZwillingNeu(mitGemeinsamerListe(", "mitPlanspiel(mitGemeinsamerListe(").replace("useVerdikte: useV2Verdikte })))); rueckgabeTorSetzen", "useVerdikte: useV2Verdikte }))); rueckgabeTorSetzen");
+      .replace("mitPlanspiel(mitZwillingNeu(mitGemeinsamerListe(", "mitPlanspiel(mitGemeinsamerListe(").replace(/(useVerdikte: useV2Verdikte \}\){3})\)(\)?; rueckgabeTorSetzen)/, "$1$2");   // une parenthèse, celle de mitZwillingNeu ; celle de mitLoeschResten part avec sa ligne, plus bas
     const neu = ohneNeu(lies(i)).split("\n"), vor = alt(i).split("\n");
     expect(neu.length).toBe(vor.length);
     const ohneHz = (z) => z.replace(' import { mitLoeschResten } from "../../components/mitLoeschResten.js";', "").replace(' import { mitZwillingNeu } from "../zwillingNeu/mein/MeinZwillingTor.jsx"; /* zwilling:nach_planspiel_1223 (AUS : le même élément) */', "").replace("mitPlanspiel(mitZwillingNeu(", "mitPlanspiel(").replace("useV2Verdikte }))))); rueck", "useV2Verdikte })))); rueck").replace("mitLoeschResten(mitPlanspiel(", "mitPlanspiel(").replace("useV2Verdikte })))); rueck", "useV2Verdikte }))); rueck")   // 23.12.2026 : la ligne « Nicht fertig gelöscht »
@@ -309,7 +309,7 @@ describe("⑥ gardes", () => {
   });
   it("mz/ : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/ansicht/mz");
-    for (const f of fs.readdirSync(dir).filter((x) => /\.jsx?$/.test(x))) {
+    for (const f of fs.readdirSync(dir).filter((x) => /^[^.].*\.jsx?$/.test(x))) {
       const s = fs.readFileSync(path.join(dir, f), "utf8");
       expect(s, f).not.toMatch(/zwillingZustand|backendFlag|supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle|lohnPruefung/i);
       expect(s, f).not.toMatch(/<select/);

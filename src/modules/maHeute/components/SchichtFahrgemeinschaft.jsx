@@ -12,8 +12,8 @@ import { wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { 
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
-import { tagDe } from "../../fahrgemeinschaft/fgTueren1111.js"; import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js";
-import { fgDerSchicht } from "../logic.js"; import { absageWeiterAn, eigeneAbsageWeiterText } from "../../fahrgemeinschaft/absageWeiter.js"; const KOMMEN_LAEUFT = new Set();   // rev-maheute 1 : « Ich komme » en cours, par Fahrgemeinschaft — un double tap n'envoie qu'une fois
+import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js";
+import { fgDerSchicht } from "../logic.js"; import { tagDe } from "../../fahrgemeinschaft/fgTueren1111.js"; import { absageWeiterAn, eigeneAbsageWeiterText } from "../../fahrgemeinschaft/absageWeiter.js"; const KOMMEN_LAEUFT = new Set();   // rev-maheute 1 : « Ich komme » en cours, par Fahrgemeinschaft — un double tap n'envoie qu'une fois
 
 export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, toast, nurLesen = false }) {
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });

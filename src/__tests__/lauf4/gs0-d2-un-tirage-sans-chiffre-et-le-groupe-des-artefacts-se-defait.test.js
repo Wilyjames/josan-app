@@ -79,7 +79,7 @@ const essaie = async (f) => { try { return { ok: await f() }; } catch (e) { retu
 
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
-  vi.useFakeTimers();
+  vi.useFakeTimers({ toFake: ["Date"] });   // 24.12.2026 : la date seule — le livre du Lohn rend la main à l’écran entre deux mois (7b0b7f07743), une minuterie figée ne finirait jamais
   setVerlaufAkteur({ name: "VT2609 Master · Proprietaire", drole: "master" });
 });
 afterEach(() => vi.useRealTimers());

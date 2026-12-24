@@ -145,8 +145,10 @@ describe("③ Material · « Material bereitstellen » ouvre les unités du cas"
 describe("④ gardes", () => {
   it("hôtes : lignes existantes complétées, aucune ajoutée ; retirer le complément rend la base", () => {
     const H = [
-      ["src/modules/unterkunft/components/UnterkunftBereich.jsx", [[' import FallNacht from "./FallNacht.jsx"; /* audit 10.4 E-7 : concept:v2_audit_10_4_1219 (AUS : rien) */', ""], ['<FallNacht unterkuenfte={unterkuenfte} geladen={alleGeladen} oeffneHaus={oeffneHaus} />', ""]]],
-      ["src/modules/material/components/MaterialModulKopf.jsx", [[' import FallEinheiten from "./FallEinheiten.jsx";   // audit 10.4 E-7 : concept:v2_audit_10_4_1219 (AUS : rien)', ""], ['<FallEinheiten weeks={weeks} mat={mat} zuSeg={setSeg} />', ""]]],
+      ["src/modules/unterkunft/components/UnterkunftBereich.jsx", [[' import FallNacht from "./FallNacht.jsx"; /* audit 10.4 E-7 : concept:v2_audit_10_4_1219 (AUS : rien) */', ""], ['<FallNacht unterkuenfte={unterkuenfte} geladen={alleGeladen} oeffneHaus={oeffneHaus} />', ""],
+        // A6 (02bcb80df83, 23.12) : l'onglet ouvert reste visible
+        [' import { useReiterSichtbar } from "../../../lib/reiterSichtbar.js";', ""], [', reiterRef = useReiterSichtbar(seg);   // A6 23.12 : der offene Reiter bleibt im Bild', ";"], ['<div ref={reiterRef} className="seg2 wide no-print" data-reiter="uk"', '<div className="seg2 wide no-print" data-reiter="uk"']]],
+      ["src/modules/material/components/MaterialModulKopf.jsx", [[' import FallEinheiten from "./FallEinheiten.jsx";   // audit 10.4 E-7 : concept:v2_audit_10_4_1219 (AUS : rien)', ""], ['<FallEinheiten weeks={weeks} mat={mat} zuSeg={setSeg} />', ""], ["zuSeg={setSeg} seg={seg} />", "zuSeg={setSeg} />"] /* ressourcen:platz_1223 : le panneau sait quel Bereich est ouvert */]],
     ];
     for (const [p, weg] of H) {
       const neu = ohneReiterEmoji(lies(p), p), b = amBasis(p);   // css:v2_reiter_ohne_emoji_1222 : ses compléments nommés d'abord retirés

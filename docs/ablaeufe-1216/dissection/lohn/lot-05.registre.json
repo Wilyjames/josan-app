@@ -80,33 +80,33 @@
    "tranches": [
     [
      1,
-     130,
-     "Kopf, Importe, lohnBackend immer kv; kv.konfig/konfigSetzen auf state:lohnkonfig; anwenden setzt ausfallBezahltZuschlaege im Lohnmotor (Z.125-129) – Konfig wirkt sofort auf lohnVoll."
+     131,
+     "Kopf, Importe, lohnBackend immer kv; kv.konfig/konfigSetzen auf state:lohnkonfig; anwenden setzt ausfallBezahltZuschlaege im Lohnmotor (Z.125-129) – Konfig wirkt sofort auf lohnVoll. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     131,
-     265,
+     132,
+     266,
      "Freigabe-Schlüssel state:lohnfreigabe, istFreigegeben/freigabeVeraltet (Brutto-Cent-Vergleich, Z.180), lohnSperrGrundText = verwaltung.sperrGrundText, Klärungs-Sperrtext – Vorbereitung der Gestensperren, keine Schreibung."
     ],
     [
-     266,
-     380,
+     267,
+     381,
      "ohneSatz-Sperrtext, lohnZeilenVon (Identität vor Name, Homonym-Schutz), gearbeiteteFunktionen, Dokument-Sperrtext, freigabeSpur (logEreignis domaene lohn), freigabeMelde (notificationsRepository.sende), Invalidierung, Nachweis-Schlüssel."
     ],
     [
-     381,
-     484,
+     382,
+     485,
      "VMA-Regeltext/normVmaRegel, Konditionen-Schlüssel state:lohnkonditionen, geschlossenGetroffen, Schalter lohn:vma_regel_geschlossen, lohn:freigabe_sperre_lesefehler, lohn:freigabe_sperre_401_1122 (Z.465); istLohnfreigabeMonatZu/freigabeServerRefus, freigabeNachAbschlussZurueck (setzt alten Stand zurück), monatZu über abschlussRepository.istGeschlossen (Z.477-483)."
     ],
     [
-     485,
-     580,
+     486,
+     581,
      "Lesetüren ohne Wache: freigaben, freigabeSperre (Lesefehler/401 schließen nur unter Schalter, Z.499), dokumentSperre (liest Verwaltungsübersicht frisch, maPlanbar/maPlanbarFuerEinsaetze, wartet medizinische Antwort, Z.544), klaerungSperre (offeneFaelleLesen), ohneSatzSperre (lohnBlocker) – fünf Schutzriegel vor der Freigabe."
     ],
     [
-     581,
+     582,
      652,
-     "freigeben: Rolle lohn (lohnRolleFehler Z.584), Monat zu, Dokument-, Klärungs-, ohneSatz-Sperre, doppelte Freigabe; schreibt state:lohnfreigabe (Z.627) mit Doppelprüfung Monat zu, Verlauf lohn_freigegeben, zieht alte Glocken zurück, Glocke ma:<id> lohn_freigabe wichtig (Z.645). Kein Autonomieregler – nur App-Eingabe Profil lohn."
+     "freigeben: Rolle lohn (lohnRolleFehler Z.584), Monat zu, Dokument-, Klärungs-, ohneSatz-Sperre, doppelte Freigabe; schreibt state:lohnfreigabe (Z.627) mit Doppelprüfung Monat zu, Verlauf lohn_freigegeben, zieht alte Glocken zurück, Glocke ma:<id> lohn_freigabe wichtig (Z.645). Kein Autonomieregler – nur App-Eingabe Profil lohn. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      653,
@@ -136,31 +136,31 @@
    ]
   },
   "src/modules/lohn/sammelfreigabe.js": {
-   "lignes": 355,
+   "lignes": 357,
    "tranches": [
     [
      1,
-     84,
-     "Kopf Sammel-Freigabe (15-H1): dieselben fünf Sperren wie die Einzel-Freigabe; klaerungFuer (offeneFaelleFuerPerson falls vorhanden), dokumentGrund und ohneSatzGrund als reine Nachbauten von repository.dokumentSperre/ohneSatzSperre über eine gemeinsame Lesung."
+     85,
+     "Kopf Sammel-Freigabe (15-H1): dieselben fünf Sperren wie die Einzel-Freigabe; klaerungFuer (offeneFaelleFuerPerson falls vorhanden), dokumentGrund und ohneSatzGrund als reine Nachbauten von repository.dokumentSperre/ohneSatzSperre über eine gemeinsame Lesung. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     85,
-     156,
+     86,
+     157,
      "pruefen: Monat zu (abschlussRepository.istGeschlossen Z.94), liest state:lohnfreigabe, Klärungsfälle und Verwaltungsübersicht (Vorschau aus 30-s-Cache, Schreiben frisch), wartet medizinische Serverantwort, sortiert Kandidaten in frei/draussen/schon (Brutto-veraltet erneut vorgeschlagen); sammelPruefen = reine Vorschau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     157,
-     217,
-     "sammelFreigeben: Rolle lohn, frische Prüfung, nur bestätigte ids gehen (Z.167-173), EIN sSet auf state:lohnfreigabe (Z.195), Verlauf lohn_freigegeben je Person, Glocken zurückziehen und sendeAlle an ma:<id>. Abweichung zur Einzeltür: keine Monat-zu-Nachprüfung nach dem Schreiben (kein freigabeNachAbschlussZurueck) – Rennen mit der Monatsschließung bleibt offen."
+     158,
+     219,
+     "sammelFreigeben: Rolle lohn, frische Prüfung, nur bestätigte ids gehen (Z.167-173), EIN sSet auf state:lohnfreigabe (Z.195), Verlauf lohn_freigegeben je Person, Glocken zurückziehen und sendeAlle an ma:<id>. Abweichung zur Einzeltür: keine Monat-zu-Nachprüfung nach dem Schreiben (kein freigabeNachAbschlussZurueck) – Rennen mit der Monatsschließung bleibt offen. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     218,
-     303,
+     220,
+     305,
      "sammelZuruecknehmen hinter lohn:sammelruecknahme (AUS = Tür existiert nicht, Z.261), Rolle lohn, Pflichtgrund, je Mann sequentiell freigabeZuruecknehmenRoh, Doppelte und Fehlschläge werden genannt; null Aufrufer laut Kommentar."
     ],
     [
-     304,
-     355,
+     306,
+     357,
      "sammelRuecknahmeAn liest backendFlag-Schalter (Bank darf überstimmen), lohnSammelRepository mit torWache('lohn') und nurLesen sammelPruefen, freigabeFehler invalidiert Freigabe-Query bei CAS-Kollision."
     ]
    ]
@@ -516,22 +516,22 @@
     [
      1,
      93,
-     "Kopf Transport der Lohnkosten je Baustelle ohne Namen/Sätze; Schlüssel state:lohnkosten (fällt unter lohn.select), normLohnkosten verwirft alles außer Cent-Summen und _ts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Relu le 24.12 : un refus déjà connu du serveur est dit sans nouvel appel (vorabRpc), même lecture sinon. Aucune formule. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
+     "Kopf Transport der Lohnkosten je Baustelle ohne Namen/Sätze; Schlüssel state:lohnkosten (fällt unter lohn.select), normLohnkosten verwirft alles außer Cent-Summen und _ts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      94,
      167,
-     "A17-Seaux #ohneBaustelle: (bezahlte Abwesenheit, Mindestlohn-Aufstockung) werden mittransportiert; seaueVon, istSeau, agregatVon (Baustelle → Cent, Seaux ohne Null), gleich (ohne _ts) – reine Funktionen."
+     "A17-Seaux #ohneBaustelle: (bezahlte Abwesenheit, Mindestlohn-Aufstockung) werden mittransportiert; seaueVon, istSeau, agregatVon (Baustelle → Cent, Seaux ohne Null), gleich (ohne _ts) – reine Funktionen. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici."
     ],
     [
      168,
      206,
-     "hinterlegen: wartet nachLadefenster (erster Geste), schreibt state:lohnkosten nur bei Änderung mit ohneGeste (Z.185), Verlauf statistik/lohnkosten_hinterlegt ohne Beträge; lohnkostenRepository mit torWache('lohnkosten_ablage') still (Recht schreiben.lohnkosten_ablage: master/chefin/lohn) – Ereignis Bildschirm-Öffnung, kein Mensch-Geste."
+     "hinterlegen: wartet nachLadefenster (erster Geste), schreibt state:lohnkosten nur bei Änderung mit ohneGeste (Z.185), Verlauf statistik/lohnkosten_hinterlegt ohne Beträge; lohnkostenRepository mit torWache('lohnkosten_ablage') still (Recht schreiben.lohnkosten_ablage: master/chefin/lohn) – Ereignis Bildschirm-Öffnung, kein Mensch-Geste. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici."
     ],
     [
      207,
      275,
-     "lohnkostenAblegen: höchstens ein Versuch je Periode/Hash, Im-Flug-Dedupe, im Team-Modus Warten auf Rechte (20 s), abgelehnter Dépôt in sessionStorage gesperrt bis Stand-/Rechtewechsel; liefert {geschrieben, fehler} statt zu werfen – automatische Schreibung Stufe 4 hart verdrahtet. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
+     "lohnkostenAblegen: höchstens ein Versuch je Periode/Hash, Im-Flug-Dedupe, im Team-Modus Warten auf Rechte (20 s), abgelehnter Dépôt in sessionStorage gesperrt bis Stand-/Rechtewechsel; liefert {geschrieben, fehler} statt zu werfen – automatische Schreibung Stufe 4 hart verdrahtet. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      276,
@@ -541,7 +541,7 @@
     [
      366,
      426,
-     "ST-12 Schalter statistik:lohnkosten_server (nur Team-Modus): serverMonate, serverZeilenAgregat, lohnkostenLaden ruft RPC lohnkosten_je_baustelle je Monat und ersetzt die Ablage; Serverfehler werden geworfen – Lesung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Relu le 24.12 : un refus déjà connu du serveur est dit sans nouvel appel (vorabRpc), même lecture sinon. Aucune formule."
+     "ST-12 Schalter statistik:lohnkosten_server (nur Team-Modus): serverMonate, serverZeilenAgregat, lohnkostenLaden ruft RPC lohnkosten_je_baustelle je Monat und ersetzt die Ablage; Serverfehler werden geworfen – Lesung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      427,

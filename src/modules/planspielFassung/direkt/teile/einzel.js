@@ -24,12 +24,27 @@ export function halten({ keys, davor, heute }) {
   const aus = { luecke: {} }
   for (const [feld, ort] of Object.entries(ORT)) {
     const k = fallenFuer(ort, keys); if (!k.length) continue
+    if (davor && davor.wert && ((davor.wert.luecke || {})[feld] || {}).seit === null) return null   // d'avant, ce côté n'était déjà pas lu
     if (!davor || !davor.wert || typeof davor.gelesen !== 'number') return null
     const l = (davor.wert.luecke || {})[feld], seit = l ? l.seit : davor.gelesen
     if (berlin(seit).tag !== heute) return null   // hier : « heute » y serait faux
     aus[feld] = davor.wert[feld]; aus.luecke[feld] = { fehlt: worteFuer(k), seit }
   }
   return aus
+}
+
+/**
+ * Rien d'avant à montrer (première ouverture) : la ville s'ouvre quand même. Le côté touché (toutes les Baustellen, toutes les personnes) dit « nicht gelesen », avec ses
+ * pièces (`raeume`) mais aucune chose ; l'autre côté reste ce qui vient d'être lu. Aucune valeur de la copie n'est montrée, donc aucun « 0 » faux.
+ */
+export function offenLassen({ keys, aus }) {
+  const neu = { luecke: {} }
+  for (const [feld, ort] of Object.entries(ORT)) {
+    const k = fallenFuer(ort, keys); if (!k.length) continue
+    const fehlt = worteFuer(k), raeume = (Object.values(aus[feld]).find((m) => m && m.achse) || {}).achse || null
+    neu[feld] = Object.fromEntries(Object.keys(aus[feld]).map((id) => [id, { fehler: `${fehlt.join(', ')}: nicht gelesen`, raeume }])); neu.luecke[feld] = { fehlt, seit: null }
+  }
+  return neu
 }
 
 export const teil = {
@@ -58,6 +73,7 @@ export const teil = {
       const h = halten({ keys: tot, davor, heute: K.heute })
       if (h) { EINZEL = { ...aus, ...h }; const s = Object.values(h.luecke).map((x) => x.seit); luecke(tot, { worte: worteFuer(tot), seit: s.length ? Math.min(...s) : null }) }
       else if (await tankSelbst(tot)) luecke(tot, { worte: worteFuer(tot), seit: null })   // rien d'avant : les lecteurs de l'intérieur disent eux-mêmes ce trou (K7)
+      else { EINZEL = { ...aus, ...offenLassen({ keys: tot, aus }) }; luecke(tot, { worte: worteFuer(tot), seit: null }) }
     }
     return { EINZEL, STAMM: { baustellen: IQ.baustellen, mitarbeiter: IQ.mitarbeiter } }
   },

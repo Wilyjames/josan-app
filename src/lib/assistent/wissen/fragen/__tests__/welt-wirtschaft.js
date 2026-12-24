@@ -12,7 +12,7 @@ const kosten = (id, kategorie, betrag, datum, mehr = {}) => ({ id, kategorie, be
 export const quellen = () => {
   const b = wirtschaftBild({ projekte: [], jahre: jahre(), forderungen: [], registerGelesen: true, heute: "2026-12-16", weeks: [], nachtraege: [], entscheidungen: [], kataloge: {}, lvDaten: null });
   return {
-    wirtschaftBild: { baustellen: b.baustellen, jahre: b.jahre, wochenFehlen: 0, quellen: b.quellen },
+    wirtschaftBild: { baustellen: b.baustellen, jahre: b.jahre, wochenFehlen: 0, gesamt: b.gesamt, quellen: b.quellen },
     wirtschaftKosten: {
       positionen: [
         ...[["06", 400], ["07", 410], ["08", 390], ["09", 405], ["10", 400], ["11", 900], ["12", 200]].map(([m, n]) => kosten(`k${m}`, "kraftstoff", n, `2026-${m}-10`, { baustelle: "Gleis Beispiel", zuordnung: "automatisch" })),

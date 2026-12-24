@@ -140,7 +140,7 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
     expect(prod(KARTE).length).toBeGreaterThan(5000);
     expect(aktuell(KARTE)).toBe(prod(KARTE));
   });
-  it("Vorausblick.jsx = la prod + six éditions nommées (maFunktionen, dossierGelesen, deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
+  it("Vorausblick.jsx = la prod + six éditions nommées (maFunktionen, dossierGelesen, maFunktionen, deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
     const a = 'import { prognoseIstAn } from "../../q2rest/prognoseIst.js"; import PrognoseIstKarte from "../../q2rest/PrognoseIstKarte.jsx";';
     const b = "<>{karte}<PrognoseIstKarte v={vg} /></>";
     const p = prod(VORAUS);

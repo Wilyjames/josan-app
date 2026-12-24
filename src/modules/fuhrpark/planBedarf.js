@@ -19,7 +19,7 @@
 //  (période valable ce jour-là), TÜV OK, véhicule roulant, permis OK et assez de
 //  places pour son groupe. Sinon il est OUVERT, avec ses motifs.
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js";
+import { rueckholungOffen } from "./austrittRueckholung1223.js"; import { clean, gleicherName } from "../../lib/format.js";
 import { allEinsaetzeGemerkt as allEinsaetze } from "../../lib/woche.js";   // 23.12 : la semaine inchangée ne se redéplie plus (le calcul partait à chaque changement de semaine)
 import { dayDate, isoDay, isoWeek, revDate } from "../../lib/dates.js";
 import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, fahrzeugNutzungssperre, fuehrerscheinSperreFuerZeitraum, tuevInfo, fuehrerscheinStatus, fahrtenJeFahrzeug } from "./logic.js";
@@ -116,7 +116,7 @@ const gesperrt = (f) => f && (f.status === "werkstatt" || f.status === "stillgel
 /** Proposition de véhicules LIBRES pour un besoin : roulants, TÜV valable
  *  jusqu'au dernier jour, assez de places, triés par `fahrzeugEmpfehlung`
  *  (taille, sobriété) ; chacun dit pourquoi. */
-export function fahrzeugVorschlaege({ bedarf, fahrzeuge = [], zuordnungen = [], max = 3 } = {}) {
+export function fahrzeugVorschlaege({ bedarf, fahrzeuge = [], zuordnungen = [], protokolle = [], max = 3 } = {}) {
   if (!bedarf) return [];
   const bisTag = new Date(`${bedarf.bis}T12:00:00`);
   const liste = fahrzeugEmpfehlung(fahrzeuge, { personen: bedarf.plaetzeNoetig || 1 }, {
@@ -124,13 +124,13 @@ export function fahrzeugVorschlaege({ bedarf, fahrzeuge = [], zuordnungen = [], 
     sitzeFn: plaetzeFuerTeam,
     frei: (f) => fahrzeugFrei({ fahrzeug: f, zuordnungen, von: bedarf.von, bis: bedarf.bis, maId: bedarf.maId }),
   });
-  return liste.slice(0, max).map((v) => ({ ...v, gruende: ["frei im Zeitraum", "TÜV gültig", ...v.gruende] }));
+  const weg = new Map((fahrzeuge || []).map((f) => [f && f.id, f && rueckholungOffen({ zuordnungen, protokolle, fahrzeuge }, f.id)])), da = liste.filter((v) => !weg.get(v.fahrzeugId)); return [...da, ...liste.filter((v) => weg.get(v.fahrzeugId))].slice(0, max).map((v) => { const z = weg.get(v.fahrzeugId); return { ...v, gruende: [z ? `noch nicht zurück${z.mitarbeiterName ? ` von ${z.mitarbeiterName}` : ""}` : "frei im Zeitraum", "TÜV gültig", ...v.gruende] }; });   // A4 23.12 : la voiture d'une personne partie vient en dernier, et le dit
 }
 
 /** LE CŒUR : les besoins véhicule du plan pour les semaines demandées.
  *  @returns {Array<{schluessel, montag, kw, maId, name, baustellen, tage, von, bis,
  *    plaetzeNoetig, fahrzeugId, kennzeichen, status:"gedeckt"|"offen", motive:string[], vorschlaege}>} */
-export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge = [], zuordnungen = [], fuehrerscheine = {}, vorschlagMax = 3 } = {}) {
+export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge = [], zuordnungen = [], protokolle = [], fuehrerscheine = {}, vorschlagMax = 3 } = {}) {
   const zeilen = autoZeilen(data, montage);
   const proMa = new Map();
   for (const z of zeilen) {
@@ -174,7 +174,7 @@ export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge
     };
     eintrag.schluessel = bedarfSchluessel(eintrag);
     const brauchtFahrzeug = reihe.some((m) => m === "kein_fahrzeug" || m === "fahrzeug_gesperrt" || m === "tuev" || m === "plaetze");
-    eintrag.vorschlaege = brauchtFahrzeug ? fahrzeugVorschlaege({ bedarf: urteilVon === von ? eintrag : { ...eintrag, von: urteilVon }, fahrzeuge, zuordnungen, max: vorschlagMax }) : [];
+    eintrag.vorschlaege = brauchtFahrzeug ? fahrzeugVorschlaege({ bedarf: urteilVon === von ? eintrag : { ...eintrag, von: urteilVon }, fahrzeuge, zuordnungen, protokolle, max: vorschlagMax }) : [];
     out.push(eintrag);
   }
   return out.sort((a, b) => a.montag.localeCompare(b.montag) || (a.status === b.status ? 0 : a.status === "offen" ? -1 : 1) || a.von.localeCompare(b.von) || a.name.localeCompare(b.name));

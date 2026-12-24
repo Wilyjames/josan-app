@@ -99,13 +99,13 @@ export function istRechtsfrage(fehlt, refus = null) {
  *  portent la vue. Le demandeur lui-même n'est jamais un porteur : on ne se
  *  passe pas le témoin à soi-même.
  */
-export function traegerFuer({ ansicht = null, besitzer = null, profil = null } = {}) {
+export function traegerFuer({ ansicht = null, besitzer = null, profil = null, nur = null } = {}) {
   const ich = txt(profil);
   const aus = [];
   const b = txt(besitzer);
   if (b && b !== ich && istProfil(b)) aus.push(b);
   for (const p of (ansicht ? profileMitAnsicht(txt(ansicht)) : [])) {
-    if (p !== ich && !aus.includes(p)) aus.push(p);
+    if (p !== ich && !aus.includes(p) && (!Array.isArray(nur) || nur.includes(p))) aus.push(p);   // `nur` (S1, 23.12) : la vue ne suffit pas, le refus dit qui voit vraiment (montants du Lohn : le QM ouvre l'écran, sans eux)
   }
   //  477, mesuré en direct le 08.10 : la matrice range l'Administrator en
   //  tête, il porte TOUTES les vues. Une question de Lohn partait donc chez
@@ -134,7 +134,7 @@ export function relaisVorschlagen(lesart, opt = {}) {
   if (!istRechtsfrage(o.fehlt, o.refus)) return null;
 
   const profil = txt(o.profil);
-  const an = traegerFuer({ ansicht: o.ansicht, besitzer: o.besitzer, profil });
+  const an = traegerFuer({ ansicht: o.ansicht, besitzer: o.besitzer, profil, nur: (o.refus && o.refus.nur) || null });
   const frage = txt(lesart && lesart.roh) || txt(o.frage);
 
   //  PERSONNE NE PEUT : on le DIT, au lieu d'envoyer dans le vide. Un message

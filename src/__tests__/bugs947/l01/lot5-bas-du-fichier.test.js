@@ -109,7 +109,7 @@ describe("S027-6 — une lecture non faite ne compte plus zero (postfach)", () =
     // FILE portant la clef a `null`. Avec la seule table ALT a `undefined`,
     // il rend {zahl:0, vollstaendig:true} — « rien d'ouvert », le defaut.
     expect(APP).toContain("if(dokBadgeQ.data===undefined&&!(\"postfach\" in f))f.postfach=null;");
-    expect(APP).toContain("[drole,menueWelt,dokBadgeQ.data,zustandVersionMenue()]);");   // 23.12 (c2241cefec8) : le menu se recompte aussi quand l'état du serveur arrive
+    expect(APP).toContain("[drole,menueWelt,dokBadgeQ.data,zustandVersionMenue()]);");   // 23.12 : aussi quand l'état lu par le menu change
   });
 
   it("la machinerie rend bien « pas mesure » pour ce canal, et un nombre sinon", () => {
