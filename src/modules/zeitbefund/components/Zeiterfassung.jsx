@@ -820,17 +820,17 @@ export default function Zeiterfassung({
           <p className="schirm-sub schirm-lese">{tt(regel.zweck)}</p>
         </div>
         <div data-anker="U-ZE-12" className="schirm-akt ze-akt">
-          {rolleAus && wo("nachweis") ? null : <>{nachweisKnopf && <button type="button" className="btn-ghost" data-anker="ze-export-nachweis"
+          {rolleAus && wo("nachweis") ? null : <>{nachweisKnopf && <button type="button" className="btn-ghost" data-anker="ze-export-nachweis" data-woanders={wo("nachweis") ? "" : undefined}
             disabled={!!wo("nachweis") || befunde == null}
             title={wo("nachweis") ? tt(wo("nachweis"))
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
             onClick={() => exportieren("nachweis")}>{tt("An den Nachweis")}</button>}</>}
-          {!(rolleAus && wo("lnw")) && <button type="button" className="btn-ghost" data-anker="ze-export-lnw"
+          {!(rolleAus && wo("lnw")) && <button type="button" className="btn-ghost" data-anker="ze-export-lnw" data-woanders={wo("lnw") ? "" : undefined}
             disabled={!!wo("lnw") || befunde == null}
             title={wo("lnw") ? tt(wo("lnw"))
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
             onClick={() => exportieren("lnw")}>{tt("An die LNW-Vorbereitung")}</button>}
-          {!rolleAus && <button type="button" className="btn-prim" data-anker="ze-abschluss"
+          {!rolleAus && <button type="button" className="btn-prim" data-anker="ze-abschluss" data-woanders={onMonatAbschliessen ? undefined : ""}
             disabled={!!abschlussSperre} title={abschlussSperre}
             onClick={abschliessen}>{tt("Monat abschließen")}</button>}<IstOhnePerson drole={drole} toast={toast} />
         </div>
