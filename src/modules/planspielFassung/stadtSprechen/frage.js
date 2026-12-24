@@ -62,11 +62,24 @@ export function sprechenLesen(text, heute) {
 export const lesenMit = (frageLesen, an, heute) => (text) => {
   const alt = frageLesen(text); let neu = null
   try { neu = an() ? sprechenLesen(text, heute()) : null } catch { neu = null }
-  return neu && (neu.weiter ? !alt : neu.tag || neu.zeig || !alt) ? { ...neu, roh: String(text) } : alt   // « weiter » ne prend jamais une phrase que Josan lisait déjà
+  return neu && (neu.weiter ? !alt || alt.art === 'liegt' : neu.tag || neu.zeig || !alt) ? { ...neu, roh: String(text) } : alt   // « weiter » ne prend jamais une phrase que Wily lisait déjà, sauf « Mach weiter » juste après une réponse « gefährlich » : c'est la Schicht suivante (sinon : ce qui attend, S1)
 }
 
 /** « Zeig mir … » dit dans l'assistant : la réponse est là, la ville s'ouvre d'elle-même sur le cas (et sa chaîne) ou sur la maison. Sans « zeig mir » : rien, le bouton de la réponse reste. */
 export function hinZeigen(q, f, oeffne) {
   const z = q && q.art === 'gefahr' && q.zeig && f && f.zeig; if (!z) return false
   try { return oeffne(z.fall ? { fall: z.fall, zeig: true } : z) === true } catch { return false }
+}
+
+/**
+ * La ville est arrivée sans ses cas : Wily relit tout seul et complète sa réponse, sans bouton. Pendant ce temps la réponse dit « Ich lese die Fälle noch. ».
+ * Une lecture incomplète ne vaut que HALB_MS (josan/lesung.js) : on attend ce temps, puis on relit ; trois fois au plus, ensuite la réponse dit ce qui manque et garde « Noch einmal lesen ».
+ * @param o.hole () => blocs ; o.bau (blocs) => réponse ; o.zeig (réponse) => l'écran
+ */
+export const NOCHMAL = 3
+export async function mitFaellen(b, o, { pauseMs = 5200, warte = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  const ganz = (x) => !!(x && x.D2 && Array.isArray(x.D2.f)); if (ganz(b)) return o.bau(b)
+  let bb = b
+  for (let i = 0; i < NOCHMAL && !ganz(bb); i++) { try { o.zeig(await o.bau({ ...bb, liestNoch: true })) } catch { /* l'écran attend la suite */ } await warte(pauseMs); try { bb = (await o.hole()) || bb } catch { /* la prochaine lecture */ } }
+  return o.bau(bb)
 }

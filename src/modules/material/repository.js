@@ -606,7 +606,7 @@ const kv = {
   /** LE CHEMIN DE RETOUR (clause 232). Un signalement posé par erreur se
    *  RETIRE avec son motif ; il ne s'efface pas. La ligne reste lisible, et
    *  la file cesse de produire le fait au tour suivant. */
-  async nichtErhaltenZuruecknehmen(id, grund, wer = null, { rolle = null } = {}) {
+  async nichtErhaltenZuruecknehmen(id, grund, wer = null, { rolle = null, nurOffen = false } = {}) {
     if (!clean(grund)) throw new Error(NICHT_ERHALTEN_FEHLER.OHNE_GRUND);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const liste = Array.isArray(S.nichtErhalten) ? S.nichtErhalten : [];
@@ -629,7 +629,7 @@ const kv = {
     if (!alt) throw new Error("Meldung nicht gefunden");
     // IDEMPOTENCE — un second retrait n'écrit rien et ne ment pas : il rend la
     // ligne telle qu'elle est déjà.
-    if (alt.zurueckgezogen === true) return meldungLesen(alt);
+    if (alt.zurueckgezogen === true) return meldungLesen(alt); if (nurOffen && meldungStand(alt, S.bewegungen, { inventar: S.inventar, now: new Date() }) !== NICHT_ERHALTEN_STAND.OFFEN) throw new Error(NICHT_ERHALTEN_FEHLER.SCHON_DA);   // MA-3 24.12 : le Mitarbeiter ne reprend que ce que le Lager n'a pas encore remis
     const ts = new Date().toISOString();
     const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
     const neu = meldungLesen({ ...alt, zurueckgezogen: true,
@@ -835,7 +835,7 @@ const kv = {
   },
 
   /** Édition rapide d'un seul champ (Bestand/Mindest/Preis) depuis la table. */
-  async inventarFeld(id, feld, wert, { rolle, schreibRechte } = {}) { if (inventarFeldRechtAn()) { const rf = materialRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf); } // BA-05 · material_inventarfeld_recht (AUS) — docs/schalter/material-inventarfeld-recht.md
+  async inventarFeld(id, feld, wert, { rolle, schreibRechte, ohneEinfrieren = false } = {}) { if (inventarFeldRechtAn()) { const rf = materialRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf); } // BA-05 · material_inventarfeld_recht (AUS) — docs/schalter/material-inventarfeld-recht.md
     if (!["bestand", "mindest", "preis"].includes(feld)) throw new Error("Unbekanntes Feld");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.inventar.find((a) => a.id === id);
@@ -850,7 +850,7 @@ const kv = {
     if (fehler) throw new Error(fehler);
     const wertNum = feld === "mindest" ? zahl(wert) : (zahl(wert) ?? 0);
     const neu = { ...alt, [feld]: wertNum, ...materialFassungWeiter(alt) };   // PR-verw-c-01 : l'édition rapide avance aussi la version (fin du fichier)
-    await sSet(MATERIAL_KEY, { ...S, ...(feld === "preis" ? preisEinfrieren(S, alt, neu.preis) : {}), inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });   // AUDIT-KOSTEN K05 (fin du fichier)
+    await sSet(MATERIAL_KEY, { ...S, ...(feld === "preis" && !ohneEinfrieren ? preisEinfrieren(S, alt, neu.preis) : {}), inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });   // AUDIT-KOSTEN K05 (fin du fichier)
     // S43 (KONF2) : la porte discrète juge le MÊME nombre que le formulaire et
     // que les deux portes de mouvement — le disponible, jamais le patrimoine.
     // C'est ici que se règle le Mindestbestand : la relever est justement le
@@ -3292,6 +3292,7 @@ async function qrNeuErzeugen(alt, artikel, S, rolle) {
 //  Un ancien prix nul ou absent ne se fige pas : le premier prix saisi d'un
 //  article qui n'en avait pas COMPLÈTE l'historique, il ne le corrige pas
 //  (hypothèse la plus sûre, notée au RENDU). Rend les listes à réécrire, ou {}.
+//  `ohneEinfrieren` (A4 24.12) : reprendre un prix à peine posé ne fige pas le mauvais prix sur les anciennes sorties.
 // ============================================================
 function preisEinfrieren(S, alt, neuPreis) {
   const p = Number(alt && alt.preis);

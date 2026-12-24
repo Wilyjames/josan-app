@@ -27,3 +27,7 @@ it("MA-3 : « Schicht ist ok, ich komme » bestätigt, in sechs Sprachen ; ein N
   for (const q of ["Ich komme heute nicht", "Schicht passt nicht", "Ist meine Schicht ok?", "Ich komme aus Berlin", "Ich komme später"]) expect([q, (maGeste(q) || {}).id === "ma_ja"]).toEqual([q, false]);
   for (const q of ["nie przyjdę", "je ne viens pas", "I'm not coming", "gelmiyorum", "nu vin"]) { expect([q, maStimme(q)]).toEqual([q, "Ich komme nicht"]); expect(lauf(q).text).toMatch(/^Verstanden, du kommst/u); } expect(maStimme("jutro nie przyjdę")).toBe("Ich komme morgen nicht");
 });
+it("« ich komme » mit « nicht », « später » oder « aber » bestätigt nie, in keiner Sprache", () => {
+  for (const q of ["Schicht ist ok, ich komme nicht", "Schicht ist ok, ich komme später", "Schicht ist ok, aber ich komme später", "Ja, ich komme, aber erst um 9", "Ja, ich komme morgen nicht", "Ich komme, aber nicht morgen", "Die Schicht geht klar, aber ich komme später", "le poste est ok mais je viens plus tard", "the shift is ok but I'm coming later", "the shift is ok I'm not coming", "vardiya tamam ama gelmiyorum", "vardiya tamam geç kalacağım", "zmiana ok ale nie przyjdę", "tura este ok dar nu vin"])
+    expect([q, lauf(q).ziel === "g:ma_ja" || (maGeste(q) || {}).id === "ma_ja" || /Bestätige/u.test(maStimme(q) || "")]).toEqual([q, false]);
+});

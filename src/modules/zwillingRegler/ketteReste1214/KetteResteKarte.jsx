@@ -128,7 +128,7 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
           <div className="zkr4-block zkr4-breit"><p className="zkr4-leise" role="status">{tt(lw("Der Wochenplan ist nicht gelesen — Vertrag, LN-Schritte und Quellen erscheinen, sobald er da ist."))}</p></div>
         ) : (
           <>
-            <p className="zkr4-leise zkr4-breit" data-anker="zwilling.leitstand.kette-reste.zeitraum">{tt(lw("Gemessen wie die Kette der Stunde"))}: {z ? tt(z.text) : "—"} · {tt(wahrheitAn() ? standText(stand, jetzt) : frischeText(fr))}{lesbarAn() && w.kette ? <span data-lesbar="rahmen"> · {basisNull ? [tt(BASIS_NULL_TEXT[basisNull]), rahmenText({ basis: null, letzte: letztesGlied(w.kette.glieder) })].filter(Boolean).join(" · ") : rahmenText({ basis: g1 && g1.gemessen ? g1.wirksam : null, letzte: letztesGlied(w.kette.glieder) })}</span> : null}</p>
+            <p className="zkr4-leise zkr4-breit" data-anker="zwilling.leitstand.kette-reste.zeitraum">{tt(lw("Gemessen wie die Kette der Stunde"))}: {z ? tt(z.text) : "—"} · {tt(wahrheitAn() ? standText(stand, jetzt) : frischeText(fr))}{lesbarAn() && w.kette ? <span data-lesbar="rahmen"> · {basisNull ? [tt(BASIS_NULL_TEXT[basisNull]), rahmenText({ bis: z ? z.bis : null, basis: null, letzte: letztesGlied(w.kette.glieder) })].filter(Boolean).join(" · ") : rahmenText({ bis: z ? z.bis : null, basis: g1 && g1.gemessen ? g1.wirksam : null, letzte: letztesGlied(w.kette.glieder) })}</span> : null}</p>
             <div className="zkr4-block" data-anker="zwilling.leitstand.vertrag">
               {vz
                 ? <VertragListe onGehZu={onGehZu} g={{ nr: 1, vertrag: vz.zeilen }} mehr={vz.mehr != null ? vz.mehr : w.kette.mehr || 0} />

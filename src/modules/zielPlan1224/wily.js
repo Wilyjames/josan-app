@@ -63,7 +63,7 @@ export const zpVergessen = () => LETZTE.clear();
 const merken = (wer, wert, jetzt) => { if (txt(wer)) LETZTE.set(klein(wer), { ...wert, um: jetzt.getTime() }); };
 const letztes = (wer, jetzt) => { const x = LETZTE.get(klein(wer)); return x && jetzt.getTime() - x.um <= ZP_GEDAECHTNIS_MS ? x : null; };
 
-const antwortBauen = (kopf, { mehr = [], chips = [] } = {}) => ({ sprache: "de", art: "antwort", kurz: true, saetze: [{ text: punkt(kopf), kopf: true }, ...mehr.filter(Boolean).map((t) => ({ text: punkt(t) }))], gesten: [], ...(chips.length ? { vorschlaege: chips } : {}) });
+const antwortBauen = (kopf, { mehr = [], chips = [] } = {}) => ({ sprache: "de", art: "antwort", kurz: true, saetze: [{ text: punkt(kopf), kopf: true }, ...mehr.filter(Boolean).map((t) => ({ text: punkt(t) }))], gesten: [], ...(chips.length ? { vorschlaege: chips.map((t) => ({ text: t, frage: t })) } : {}) });
 const heuteVon = (jetzt) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(jetzt);
 
 /** Le plan que l'app tient : l'état entier (15 sources) s'il est là, sinon les semaines et les noms que Wily a déjà. */

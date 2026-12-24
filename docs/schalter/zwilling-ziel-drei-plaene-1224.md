@@ -28,9 +28,13 @@ Lot 4 : Wily (`wily.js`). « Baustelle X, 12 Leute, KW 2 » dit ou écrit à Wil
 
 Lot 6 (T6) : la trace du « Ja » au Verlauf porte aussi `geplant` (par jour, les identifiants posés, aucun nom), pour le prévu → réel de `zwilling:ein_gedaechtnis_1224`.
 
+La semaine du but se charge toute seule (`wocheLaden.js`) : si elle n'est pas en mémoire, la page la relit elle-même par la porte du plan (lecture seule), sans bouton. Semaine jamais créée : dit (« … noch nicht angelegt »), rien n'est inventé ; lecture tombée : dit, avec « Noch einmal ».
+
+Anfahrt (`anfahrt.js`) : chaque plan porte la route de ses personnes jusqu'au chantier (« 351 km in der Woche · weiteste 90 km · 2 ohne Strecke »), avec la lecture de distance du Wochenplan (`planenSmart/planung/saetze.js#entfernung` sur `state:distanzmatrix`), remise par l'hôte : aucun second calcul. L'adresse du chantier vient du but (« Ziel ändern ») ou d'un Kasten qui porte déjà ce chantier. Route pas calculée, adresse absente, matrice pas lue : dit, jamais zéro.
+
 ## Ce qui ne change pas
 
-Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). La Anfahrt n'est pas encore comptée (dit dans `grenzen`).
+Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.
 
 ## Essais
 

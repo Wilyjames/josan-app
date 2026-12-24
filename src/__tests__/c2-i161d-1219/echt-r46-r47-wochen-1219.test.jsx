@@ -47,7 +47,7 @@ async function szene(antwort, { k = AN } = {}) {
   const html = renderToStaticMarkup(h(V2Ergebniskontrolle, { anfang: g }));
   return { g, rufe, html, text: sichtbar(html), inhalt: ergebnisEchtInhalt(g) };
 }
-const R46_MUSS = [/Wochenkette · 6 Wochen/, /Glied 5: alte Methode r = 1, ausgerichtet gegenläufig \(r = -1\) · Vorschlag prüfen/, /nichts wird automatisch übernommen/];
+const R46_MUSS = [/Wochenkette · 6 Wochen/, /Glied 5: alte Methode r = 1, ausgerichtet gegenläufig \(r = -1, aus 4 Wochen\) · Vorschlag prüfen/, /nichts wird automatisch übernommen/];
 const fehlt = (t, muss = R46_MUSS) => muss.filter((m) => !m.test(t)).map(String);
 const glied = (inhalt, nr) => {
   const n = inhalt.kette.vergleich.neu;
@@ -104,9 +104,16 @@ describe("R47 · zéro mesuré, absence, trois paires, série constante, même n
     const g = glied(s.inhalt, 5);
     expect(g && g.n).toBe(4);   // S1..S4 : le zéro de S1 (glied 3) et celui de S2 (glied 5) comptent ; S5 et S6 écartées
   });
-  it("trois paires seulement → « nicht messbar », aucun r", async () => {
+  it("trois paires (24.12.2026, plus de minimum de 4) → r sur 3 semaines ; un lien contraire se dit avec son nombre de semaines", async () => {
     const s = await szene({ zeilen: zeilen([75, 90, 75, null, null, null], [35, 60, 35, 60, 35, 60]) });
-    expect(glied(s.inhalt, 5)).toMatchObject({ nr: 5, grund: "zu_wenig_paare", n: 3 });
+    expect(glied(s.inhalt, 5)).toMatchObject({ nr: 5, r: 1, n: 3 });
+    const g = await szene({ zeilen: zeilen([75, 90, 80, null, null, null], [60, 35, 50, 75, 90, 80]) });
+    expect(glied(g.inhalt, 5)).toMatchObject({ nr: 5, n: 3 });
+    expect(g.text).toMatch(/ausgerichtet gegenläufig \(r = -[\d.]+, aus 3 Wochen\)/);
+  });
+  it("une seule paire → « nicht messbar », aucun r", async () => {
+    const s = await szene({ zeilen: zeilen([75, null, null, null, null, null], [35, 60, 35, 60, 35, 60]) });
+    expect(glied(s.inhalt, 5)).toMatchObject({ nr: 5, grund: "zu_wenig_paare", n: 1 });
     expect(glied(s.inhalt, 5).r).toBeUndefined();
   });
   it("série constante → non interprétable, aucun r", async () => {

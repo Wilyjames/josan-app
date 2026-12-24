@@ -12,11 +12,8 @@
 // Env (injectés par la plateforme, aucun secret dans le dépôt) : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { waechterLauf, berlinTag, FUNKTION_VERSION } from "./kern.js";
-import { serverQuellen } from "./serverQuellen.js";
-import { schalterLeserSetzen } from "../../../src/lib/schalterKarte.js";
-import { schaetzLauf } from "../../../src/modules/kraftstoff/schaetzLauf.js";
-import { FAHRZEUG_SPALTEN, FAHRZEUG_AUSSER_DIENST } from "../../../src/modules/kraftstoff/fuelreqRein.js";
+// La règle et les sources viennent d'UN paquet (scripts/ks-waechter-buendel-1224.mjs) : sans lui le déploiement envoie tout src/ (413).
+import { waechterLauf, berlinTag, FUNKTION_VERSION, serverQuellen, schalterLeserSetzen, schaetzLauf, FAHRZEUG_SPALTEN, FAHRZEUG_AUSSER_DIENST } from "./rechner.gen.js";
 
 // ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
 //  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).

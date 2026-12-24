@@ -10,6 +10,7 @@
 // ============================================================
 import { qmFreigabeRepository } from "../../../modules/projekte/qmFreigabe.js";
 import { dokumentAblage } from "../../dokument/ablage.js";
+import { Z_ENTWURF, Z_ZU_ERGAENZEN } from "../../dokument/objekt.js";
 import { freigabeSperre, freigabeVorJa } from "../../../modules/ln/freigabeVersand1223.js";
 import { terrainMeldungGfSetzen, terrainMeldungGfLesen } from "../../../modules/maHeute/autopilotTerrain.js";
 import { grundVon, wer } from "../wer.js";
@@ -18,6 +19,9 @@ const txt = (v) => (v == null ? "" : String(v).trim());
 const RUECK = "Rückgängig (Zwilling)";
 const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
 const lnLesen = async (id) => { const l = await dokumentAblage.liste(); return (Array.isArray(l) ? l : []).find((d) => d && d.id === id) || null; };
+const NUR_VERSION = "Dieser Zustand geht nicht zurück (der Weg zurück ist die nächste Version): nur nach Ja";
+const HIN_UND_HER = [Z_ENTWURF, Z_ZU_ERGAENZEN];
+export const OHNE_ZURUECK = "Dieser Zustand geht nicht zurück: der Weg zurück ist bei einem Dokument die nächste Version — nichts zurückgenommen.";
 const ohneRefus = (r) => { if (r && r.refus) throw new Error(txt(r.refus.code || r.refus.grund || r.refus.text) || "Refus der Ablage"); return r; };
 
 export const TERRAIN_GRUENDE = Object.freeze({
@@ -60,9 +64,13 @@ export const TERRAIN_REPRISE = Object.freeze({
     // P4 (23.12.2026) : avant le Ja, les mêmes faits que l'écran du document ; un trou non confirmé ferme le Ja ET l'exécution.
     vorJa: async (e) => freigabeVorJa(await lnLesen(e.id)),
     ausfuehren: async (e, ctx) => { const nein = freigabeSperre(await lnLesen(e.id)); if (nein) throw new Error(nein.grund); ohneRefus(await dokumentAblage.freigeben(e.id, { von: wer(ctx), grund: grundVon(ctx) })); return { id: e.id }; } },
+  // JUMEAU-3 (24.12.2026, famille B) : « Entwurf » et « zu ergänzen » se rendent l'un à l'autre par cette même porte (ablage.js, Q-B1) :
+  // pour ce pas-là le geste a son retour et monte à 4. Tout autre état ne recule pas (le retour est la version suivante) : 3, comme avant.
   "te.phasec.lnBuero.dokumentZustandSetzen": {
-    entwurf: (c) => ({ id: txt(c.id), nach: txt(c.nach) }), deckel: 3, deckelGrund: UNWIDERRUF,
-    ausfuehren: async (e, ctx) => { ohneRefus(await dokumentAblage.zustand(e.id, e.nach, { grund: grundVon(ctx), von: wer(ctx) })); return { id: e.id, nach: e.nach }; } },
+    entwurf: (c) => ({ id: txt(c.id), nach: txt(c.nach) }), deckelFuer: (c) => (HIN_UND_HER.includes(txt(c && c.nach)) ? 4 : 3), deckelFuerGrund: NUR_VERSION,
+    ausfuehren: async (e, ctx) => { const alt = await lnLesen(e.id); ohneRefus(await dokumentAblage.zustand(e.id, e.nach, { grund: grundVon(ctx), von: wer(ctx) })); return { id: e.id, nach: e.nach, vorher: alt ? txt(alt.zustand) : "" }; },
+    rueckgaengig: async (e, ctx, erg) => { if (!erg || !HIN_UND_HER.includes(erg.vorher) || !HIN_UND_HER.includes(e.nach) || erg.vorher === e.nach) throw new Error(OHNE_ZURUECK);
+      ohneRefus(await dokumentAblage.zustand(e.id, erg.vorher, { grund: RUECK, von: wer(ctx) })); } },
   "te.phasec.dokumentArchiv.dokumentArchivieren": {
     entwurf: (c) => ({ id: txt(c.id) }), deckel: 3, deckelGrund: UNWIDERRUF,
     ausfuehren: async (e, ctx) => { ohneRefus(await dokumentAblage.archivieren(e.id, { grund: grundVon(ctx), von: wer(ctx) })); return { id: e.id }; } },

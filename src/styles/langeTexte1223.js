@@ -129,5 +129,51 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .ze>.ze-kopf .ze-akt>[data-woanders]:disabled,.shell .content .ze>.ze-unten>[data-anker="ze-ruecknahme"]:disabled{display:none}
  .shell .content .ze>.ze-kopf .ze-wo{margin:var(--sp-2) 0 0;padding:0;background:none;border:0;color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.5}
 }
+/* ⑩ MA-TELEFON 24.12, téléphone, cartes d'une liste (Fuhrpark, Kraftstoff) : les boutons remplissent leur ligne au lieu de descendre en escalier ;
+   les pastilles commencent toutes au même bord et gardent leur hauteur, la surface du doigt reste à 44 px ; une phrase n'est pas une pastille. */
+@media (max-width:40rem){
+ .shell .content .kf-item>.kf-lt-akt.kf-lt-akt{justify-content:flex-start;align-items:stretch}
+ .shell .content .kf-item>.kf-lt-akt.kf-lt-akt>:is(.btn-prim,.btn-ghost,.bst-ok,.bst-nein){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
+ .shell .content .kf-item>.kf-item-h>.grow{display:none}
+ .shell .content .kf-item>.vb-leiste{width:100%;margin-top:.5rem}
+ .shell .content .kf-item>.vb-leiste>button{width:100%;margin:0;justify-content:center}
+ .shell:not(#tel-tablet):not(#pille) .content .kf-item .kf-chip.kf-chip[role=button]{position:relative;min-height:0;overflow:visible}
+ .shell:not(#tel-tablet):not(#pille) .content .kf-item .kf-chip.kf-chip[role=button]::after{content:"";position:absolute;inset:-10px 0}
+ .shell .content .rf-kraft .kf-zahlen.kf-zahlen:has(>.kf-chip){gap:.375rem;border:0;border-radius:0;background:none;overflow:visible}
+ .shell .content .rf-fuhrpark-ereignis .conf-pill{display:block;padding:0;border:0;border-radius:0;background:none;color:var(--tx-body);font-weight:500;line-height:1.5}
+ .shell .content .kf-item>.kf-item-g{font-style:normal;line-height:1.45}
+ .shell .content .kf-item>.kf-item-g>.kf-chip{font-style:normal;margin:0 .375rem .375rem 0}
+ .shell .content .mat-mod.mat-mod>.plan-toolbar.plan-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;padding-bottom:.75rem}
+ .shell .content .mat-mod.mat-mod>.plan-toolbar.plan-toolbar>*{grid-column:auto;width:100%;min-width:0;margin:0;justify-content:center}
+ .shell .content .mat-mod.mat-mod>.plan-toolbar.plan-toolbar>.mat-reiter>button{flex:1 1 auto}
+ .shell .content .mat-mod.mat-mod>.plan-toolbar.plan-toolbar>.conf-pill{order:2;grid-column:1/-1;text-align:center}
+ .shell .content .mat-verf.mat-verf [data-anker="material-qr-scannen"]{flex:1 1 100%;width:100%;justify-content:center}
+ .shell .content .lohn-bar>.seg2:has(>button:only-child){display:none}
+ .shell .content .sec-h.sec-h>.hint{margin:0;padding:0;border:0;background:none;letter-spacing:0}
+ .shell .content .jd-anderswo.jd-anderswo{gap:.5rem;margin-top:.625rem;line-height:1.45}
+ .shell .content .kf-lt[data-kf-zentrale] .btn-prim{padding-block:.625rem;line-height:1.35}
+ .shell .content .jd-anderswo.jd-anderswo>span:first-child{flex:1 1 0;min-width:0}
+ .shell .content .jd-anderswo.jd-anderswo>button{flex:1 1 100%;margin:0}
+}
+/* ⑪ MA-TELEFON 24.12 : une rangée de filtres se plie au téléphone, « Suche » reste ; au bureau le bouton n'existe pas */
+.shell .tel-filter-knopf.tel-filter-knopf{display:none}
+/* textes sous 4,5 : 1 (mesurés) : « Σ Pauschale », la phrase d'un groupe du Postfach, le zéro d'une case Lexoffice (gros chiffre, 3 : 1) */
+.shell .content :is(.kf-vorschlag>.kf-vt,.lnp-g-kopf.lnp-g-kopf.lnp-g-kopf.lnp-g-kopf>.lnp-hinweis.lnp-hinweis){color:var(--tx-body)}
+.shell .content [data-kf-lx="1212"]:not(#kfl) .kflx-kachel[data-leer] .kflx-kachel-n{color:var(--tx-muted)}
+@media (max-width:40rem){
+ .shell .content [data-tel-filter]>.tel-filter-knopf.tel-filter-knopf{display:flex;align-items:center;justify-content:space-between;order:1;flex:1 1 100%;width:100%;min-height:var(--tap,44px);margin:0}
+ .shell .content [data-tel-filter]>.tel-filter-knopf::after{content:"";width:.5rem;height:.5rem;margin-right:.25rem;border-right:2px solid var(--tx-muted);border-bottom:2px solid var(--tx-muted);transform:rotate(45deg)}
+ .shell .content [data-tel-filter]>.tel-filter-knopf[aria-expanded="true"]::after{transform:rotate(225deg)}
+ .shell .content [data-tel-filter]>*{order:2}
+ .shell .content .wis-pilot.tbl-karten td>small.muted{white-space:normal;min-width:0;overflow-wrap:break-word}
+ #komm-maquette.teamapp .km-anf-row .pv>.km-anf-txt{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+ .shell .content .ko-aufgaben .sec-act.taa-kopf-akt{flex:1 1 100%;width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin:0}
+ .shell .content .ko-aufgaben .taa-kopf-akt>*{width:100%;margin:0;justify-content:center}
+ .shell .content .ko-aufgaben .taa-kopf-akt>.td-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shell .content .ko-aufgaben .sec-h>.kf-chip{margin-inline:0 auto}
+ .shell .content [data-tel-filter][data-tel-filter]>:is(.wide,.conf-pill){order:0}
+ .shell .content [data-tel-filter][data-tel-filter][data-zu]>:not(.wide,.conf-pill,.tel-filter-knopf){display:none}
+ .shell .content .sec-b>.kf-lt-akt:has(>:is(.btn-prim,.btn-ghost)+:is(.btn-prim,.btn-ghost))>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;

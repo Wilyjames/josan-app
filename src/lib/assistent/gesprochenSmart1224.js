@@ -3,7 +3,17 @@ import { GLOSSAR_MA } from "./wissen/fragen/leser/mitarbeiter.js";
 // Jede Regel trifft den ganzen Satz. Ziel : ein Leser von leser/smart.js, oder ein Satz, den Josan schon kennt. Die Sätze der Lage selbst stehen in planspielFassung/josan/frage.js (LIEGT).
 const ganz = (F) => (quelle, ...rest) => F(`(?:${quelle})`, ...rest);
 const klein = (t) => String(t || "").toLowerCase().replace(/[()]/g, "").trim();
-const imGlossar = (wort) => { const w = klein(wort); return !!w && Object.keys(GLOSSAR_MA).some((k) => klein(k) === w || klein(k).split(" ").includes(w)); };
+/** Der gefangene Name ist eine Person der Liste : sonst antwortet, wer bisher geantwortet hat. */
+const istMensch = (wort, { leute = [] } = {}) => { const w = klein(wort); return !!w && leute.some((o) => { const n = klein(o); return n === w || n.split(/\s+/).includes(w); }); };
+/** Fachwörter der Bahn, die im Wochenplan stehen und im Glossar des Handbuchs fehlen (Z0 : « Was bedeutet Betra? »). */
+export const FACH_WORTE = Object.freeze({
+  Betra: "die Betriebs- und Bauanweisung der Bahn. Sie regelt, wann und wie am Gleis gearbeitet wird. Im Wochenplan steht sie am Tag der Baustelle.",
+  SiPla: "der Sicherungsplan. Er legt fest, wie die Arbeitsstelle gesichert wird. Im Wochenplan steht er am Tag der Baustelle.",
+  Sperrpause: "die Zeit, in der das Gleis für die Arbeit gesperrt ist.",
+});
+const imGlossar = (wort) => { const w = klein(wort); return !!w && [...Object.keys(GLOSSAR_MA), ...Object.keys(FACH_WORTE)].some((k) => klein(k) === w || klein(k).split(" ").includes(w)); };
+/** Der gefangene Name ist eine Baustelle des Plans : sonst antwortet, wer bisher geantwortet hat. */
+const istOrt = (wort, { orte = [] } = {}) => { const w = klein(wort); return !!w && orte.some((o) => { const n = klein(o); return n === w || n.startsWith(`${w} `) || n.split(/\s+/).includes(w); }); };   // « Musterstadt » meint « Musterstadt Gbf », wie überall bei Wily
 const ABT = "(?:verwaltung|einsatzleitung|einsatzleiter|dispo|disposition|lohnbuchhaltung|lohn|lohnbüro|büro|geschäftsführung|chefin|chef|fuhrpark|materialwirtschaft|material|lager|qualitätsmanagement|qm|teamleitung|teamleiter|unterkunft|kraftstoff|fahrgemeinschaft|statistik|statistiker|projektmanager|projektmanagement|administration|ln-management)";
 export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   // Dossier
@@ -48,6 +58,26 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   [...B(`was (?:bedeutet|heißt)(?: das wort| die abkürzung| der begriff| eine?| der| die| das)? (.+?)(?: genau| eigentlich)?|was ist eine? (.+?)(?: genau| eigentlich)?`, Z("sm-f9", "$1$2")), imGlossar],
   // Einspringen ohne Namen : die offenen Posten des Tages und wer mit der Funktion frei ist
   B(`für welche posten kann((?: heute| morgen| übermorgen| am \\S+)?) jemand einspringen`, Z("plan-f32", "$1")),
+  // Z0 (V5) : alles, was abläuft ; was zu einer Baustelle offen ist ; ein Betrag ohne Namen
+  B(`was läuft(?: alles| bald| demnächst)*(?: in (?:den )?(?:nächsten |kommenden )?\\d+ tagen)?(?: alles)? ab|was läuft(?: alles)? (?:bald|demnächst|in (?:den )?(?:nächsten |kommenden )?\\d+ tagen) aus`, Z("sm-f11", "")),
+  [...B(`was ist(?: noch| alles| gerade)* offen (?:zu|bei|für|auf|in) (?:der baustelle )?(.+)|was (?:blockiert|bremst|behindert|stoppt|hält)(?: gerade| noch)? (?:die baustelle |auf |in |bei )?(.+?)(?: auf)?`, Z("sm-f12", "〔$1$2〕")), istOrt],
+  B(`wie kommt (?:der|dieser|ein) betrag zustande|woher kommt (?:der|dieser) betrag|wie (?:ist|wurde) (?:der|dieser) betrag (?:gerechnet|berechnet)`, Z("sm-f7", "betrag")),
+  // Z0 (V5), zweite Hälfte : nicht zugeordnet ; beim letzten Mal ; die Fälle der Unterkunft ohne Urteil ; ein Monat, der anders war
+  B(`was ist(?: noch| alles| gerade)*(?: nicht| keiner baustelle| noch keiner baustelle) zugeordnet|was hat(?: noch)? keine (?:zuordnung|baustelle)`, Z("sm-f13", "")),
+  B(`was (?:lief|ging|war|ist)(?: beim| das)? (?:letzten|letzte|vorigen|vorige) mal (?:in|auf|bei) (.+?) (?:schief|falsch|schlecht|daneben|los)(?: gelaufen| gegangen)?|was (?:lief|ging) (?:in|auf|bei) (.+?)(?: beim letzten mal| zuletzt| letztes mal)? (?:schief|falsch|daneben)`, Z("sm-f14", "〔$1$2〕")),
+  B(`was (?:lief|ging|war)(?: beim| das)? (?:letzten|letzte|vorigen|vorige) mal (?:schief|falsch|schlecht|daneben)`, Z("sm-f14", "")),
+  B(`was fehlt(?: noch)? bei den(?: \\d+)?(?: offenen| unklaren)? fällen|welche fälle sind nicht beurteilbar|warum sind(?: die)?(?: \\d+)? fälle nicht beurteilbar|was fehlt(?: noch)? (?:für|bei) (?:die|der) (?:prüfung|beurteilung) der unterkunft`, Z("sm-f15", "")),
+  B(`was (?:war|ist|lief)(?: (?:im|in) (\\S+))? anders(?: gewesen| als sonst)?`, "Prüfe den Monat $1 und sag mir, was auffällt", ["lohn"]),
+  B(`was (?:war|ist|lief)(?: (?:im|in) (\\S+))? anders(?: gewesen| als sonst)?`, Z("wi-f3", "$1"), ["chefin", "statistiker", "master"]),
+  // freie Fragen der Verwaltung, die noch daneben gingen : ein Stück Schutzausrüstung, das jemandem fehlt ; Schulungen eines Zeitraums ; lückenhafte Akten
+  B(`welche schulungen?(?: sind| ist| gibt es| stehen| laufen| finden| haben wir| kommen)?((?: im \\S+| in \\S+| nächsten monat| diesen monat| nächste woche| diese woche| \\S+ \\d{4}))(?: statt| an| geplant| eingetragen)*`, Z("pers-f8", "$1")),
+  B(`bei wem (?:fehlen|fehlt)(?: noch)? (?:dokumente|unterlagen|papiere)|wem fehlen(?: noch)? (?:dokumente|unterlagen|papiere)`, Z("pers-f2")),
+  // der Satz, den ein Dauerauftrag später allein stellt (« Sag mir jeden Abend, was morgen ansteht »)
+  B(`zeig mir,? was (morgen|heute) ansteht|was (morgen|heute) ansteht`, "Wer arbeitet $1$2"),   // wie « Was steht morgen an? » (gesprochen.js)
+  // Sätze, die bei einem Leser landeten, den das Profil nicht hat : die Frage gehört zum eigenen Bildschirm
+  [...B(`welche (?:dokumente|unterlagen|papiere) (?:fehlen|fehlt)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f3", "〔$1〕"), ["verwaltung", "chefin", "master"]), istMensch],
+  B(`wer braucht(?: bald| wieder| noch)? eine(?: neue)? (?:unterweisung|schulung|auffrischung)|bei wem (?:läuft|ist) (?:die|eine) (?:unterweisung|schulung) (?:ab|abgelaufen)`, Z("pers-f8"), ["verwaltung"]),
+  B(`wie viel (?:haben wir|wurde)((?: \\S+){0,3}?) (?:ausgegeben|bezahlt)`, "Wie viel hat der Kraftstoff$1 gekostet", ["kraftstoff"]),
   // Ziele, Aufschub, Plan, Hilfe
   B(`welche ziele (?:sind|liegen|stehen)(?: gerade| diese woche| noch)* (?:unter soll|offen|nicht erreicht|in gefahr|verfehlt|rot)|wo (?:liegen|sind|stehen) wir unter soll|welche ziele haben wir(?: diese woche)?(?: noch)?(?: nicht)?(?: erreicht)?`, Z("koo-f6", "")),
   B(`(?:verschieb|verschiebe|leg|lege)(?: bitte)? (?:die|das|den) (?:erste|oberste|dringendste|nächste|letzte)[nrs]? (?:sache|punkt|fall|eintrag|hinweis)(?: in der lage)? auf (?:morgen|später|übermorgen|nächste woche)`, Z("sm-f7", "spaeter")),
