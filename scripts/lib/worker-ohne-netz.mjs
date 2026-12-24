@@ -14,24 +14,39 @@ import path from "node:path"; import { fileURLToPath } from "node:url";
 const SRC = fileURLToPath(new URL("../../src/", import.meta.url)), rel = (p) => path.relative(SRC, p).split(path.sep).join("/");
 export const ERSATZ = Object.freeze({ "data/backendFlag.js": "lib/schalterKarte.js", "supabase.js": "lib/ohneNetz.js" });
 export const LIEST = "modules/planspielFassung/direkt/arbeiter/motor.worker.js", KLIENT = "modules/planspielFassung/direkt/arbeiter/klient.js", SCHIRM = "modules/planspielFassung/direkt/arbeiter/keinSchirm.js";
+/** Ce que seule la page fait : dans le moteur, une feuille vide à la place (24.12, Z1). Sans cela, toute l'app de bureau venait avec, jamais exécutée. */
+export const NUR_SEITE = Object.freeze({ "modules/planspielFassung/vorbereiten/anstoss.js": "modules/planspielFassung/direkt/arbeiter/keinVorbereiten.js" });
 /** L'entrée du Worker et ses deux aides : elles doivent être là avant tout module de l'app. */
 const EINGANG = /motor\.worker\.js|arbeiter\/(huelle|zugang)\.js/;
 /** Gros fichiers que le moteur ne demande jamais (relevé du 23.12.) : à part, en un fichier, donc jamais chargés. Tout le reste tient en quelques morceaux, évalué module par module. */
 export const NIE = /node_modules\/(jspdf|html2canvas|exceljs|pdfjs-dist|canvg|jsqr|tesseract|dompurify)|planspiel\.gen\.js|registre\/spaet/;
 /** Ce qu'il faut pour demander avant que le moteur soit là (arbeiter/vorab.js et ses feuilles) : un petit morceau à lui. Banc : vorab-1224.test.js (tout ce que vorab.js importe est ici). */
 export const VORAB = /arbeiter\/(vorab|vorrat|vorratTor|vorratDatum|vorrat\.gen|buendel|gemeinsam|klient|leseRufe\.gen)\.js|direkt\/(kontext|lesesicht|rechte)\.js|src\/lib\/(schalterKarte|akteurKarte|rechteSpeicher|rechteModulKarte|refusVorab1218|leseAufrufe|geraetTeile1224)\.js|node_modules\/(@supabase|tslib|iceberg-js)\//;
+/** 24.12 (Z1) : portes d'écran qu'un calcul nomme sans les ouvrir : montrer une feuille, dessiner la ville, fabriquer un PDF. Un écran (.jsx) demandé à la demande en est une aussi. */
+export const SCHIRM_TUER = /\.jsx$|node_modules\/react-dom\/|planspiel1215\/host\/(spaet|einstellen\/einfach1222\/montage)\.js$|src\/lib\/dokument\/original\/index\.js$/;
+/** Ce que le moteur peut atteindre sans passer une porte d'écran. Le reste est « kalt » : même code, dans des morceaux à part, qui ne descendent que si quelqu'un les demande.
+ *  Fermé par les imports fixes : rien de chaud n'importe du froid, donc aucun morceau froid ne vient avec un chaud. `infos(id)` : { importedIds, dynamicallyImportedIds }. */
+export function warmeModule(start, infos) {
+  const warm = new Set(start), offen = [...start];
+  while (offen.length) { const i = infos(offen.pop()); if (!i) continue; for (const id of [...i.importedIds, ...i.dynamicallyImportedIds.filter((x) => !SCHIRM_TUER.test(x))]) if (!warm.has(id)) { warm.add(id); offen.push(id); } }
+  return warm;
+}
 export const workerOhneNetz = () => {
-  let liest = false;
+  let liest = false, warm = null;
   return {
     name: "josan-worker-ohne-netz", enforce: "pre",
     configResolved(c) { liest = rel(String((c.bundleChain || []).at(-1) || "")) === LIEST; },   // Vite : la chaîne des Workers, le nôtre à la fin
-    outputOptions(o) { return liest ? { ...o, format: "es", strictExecutionOrder: true, codeSplitting: { groups: [{ name: "motor-fern", test: (id) => NIE.test(id) && !EINGANG.test(id), priority: 2 }, { name: "motor-vorab", test: (id) => VORAB.test(id) && !EINGANG.test(id), priority: 3 }, { name: "motor-teile", test: (id) => !EINGANG.test(id), maxSize: 4000000, priority: 1 }] } } : { ...o, codeSplitting: false }; },
+    buildEnd() { if (liest) { const ids = [...this.getModuleIds()]; warm = warmeModule(ids.filter((id) => rel(id) === LIEST), (id) => this.getModuleInfo(id)); } },
+    outputOptions(o) { return liest ? { ...o, format: "es", strictExecutionOrder: true, codeSplitting: { groups: [   // rolldown nimmt die festen Importe eines Stücks mit : darum zuerst das Warme, zuletzt der Rest
+      { name: "motor-vorab", test: (id) => VORAB.test(id) && !EINGANG.test(id), priority: 4 }, { name: "motor-teile", test: (id) => (!warm || warm.has(id)) && !NIE.test(id) && !EINGANG.test(id), maxSize: 4000000, priority: 3 },
+      { name: "motor-fern", test: (id) => NIE.test(id) && !EINGANG.test(id), priority: 2 }, { name: "motor-kalt", test: (id) => !EINGANG.test(id), maxSize: 4000000, priority: 1 }] } } : { ...o, codeSplitting: false }; },
     resolveId(id, von, opt) {
       if (!von) return null; if (liest && opt && opt.kind === "dynamic-import" && /\.jsx(\?|$)/.test(id) && /\.jsx(\?|$)/.test(von)) return path.join(SRC, SCHIRM);
       const aus = rel(von.split("?")[0]);
-      if (liest) return id === "@supabase/supabase-js" && aus === "supabase.js" ? path.join(SRC, KLIENT) : null;
+      if (liest && id === "@supabase/supabase-js") return aus === "supabase.js" ? path.join(SRC, KLIENT) : null;
       if (!/^\.{1,2}\//.test(id)) return null;
       const ziel = rel(path.resolve(path.dirname(von.split("?")[0]), id.split("?")[0]));
+      if (liest) return Object.hasOwn(NUR_SEITE, ziel) ? path.join(SRC, NUR_SEITE[ziel]) : null;
       return Object.hasOwn(ERSATZ, ziel) ? path.join(SRC, ERSATZ[ziel]) : null;
     },
   };
