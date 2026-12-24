@@ -27,7 +27,7 @@ Ses mots, 24.12., vers 11:15 :
 3. **Corriger tout de suite** : la fonction revient à la place qu'elle avait le 22.12. Une fonction qui n'a jamais eu d'écran se branche dans la page de son module, dans le contenu.
 4. **Le CSS de chaque écran** : 360, 390, 768, 1024, 1440 et 1906, clair et sombre. Coupé, caché, replié, bouton hors de l'écran, texte écrasé, texte illisible, liste enfermée, page allongée pour rien. Corriger à la source, pas par-dessus.
 5. **Chaque profil**, les 16, et pas seulement la direction ; et chaque feuille qu'un bouton ouvre, pas seulement les pages.
-6. **Le tableau**, à tenir à jour : F/`FONCTIONS-SANS-ECRAN.md` : fonction, où le 22.12., aujourd'hui, corrigé par quel sha, en production à quelle heure. Fini quand plus aucune ligne n'est ouverte.
+6. **Le tableau**, à tenir à jour : F/`FONCTIONS-SANS-ECRAN.md`, **déjà commencé** (onze fonctions sans écran, une cloche morte) : fonction, où le 22.12., aujourd'hui, corrigé par quel sha, en production à quelle heure. Fini quand plus aucune ligne n'est ouverte.
 
 **Les changements qu'il a interdits : ne jamais les faire**
 - L'entête, la ligne des onglets, le menu, la barre du bas, la navigation du téléphone, la page d'accueil (la Lage pour tous), les droits.
