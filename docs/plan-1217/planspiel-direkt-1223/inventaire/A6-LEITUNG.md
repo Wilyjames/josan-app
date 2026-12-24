@@ -147,4 +147,5 @@ Détail : `inventaire/P7-LOHN.md`, `prets/A6-LOHN-1.md`, `prets/A6-CLES-PAIE-122
 FAIT : recherche des fiches rapide, contrat changé en plein mois, échéance d'un Vorschuss, bloc muet et longue page de « Stundenlöhne », Nachweis coupé à mi-hauteur, somme des Personalkosten, dix clés de paie comparées.
 FAIT aussi (`prets/A6-GESTES-1224.md`) : Kaution, Schlüssel, Protokoll, Ausgabe de matériel, « Entscheidung festhalten » : cinq défauts trouvés, cinq corrigés.
 FAIT aussi : double clic et réponse perdue sur l'argent et les pièces ; deux défauts de plus, corrigés (Verlust, Rückgabe).
-RESTE : lot « platz » d'A4 ; Lohn et Verwaltung au téléphone ; pièces jointes du Postfach à cliquer.
+FAIT aussi (`prets/A6-TELEFON-1224.md`) : lot « platz » d'A4 relu à 360 ; Verwaltung et Lohn regardés à 360 et 390.
+RESTE : corriger les quatre points trouvés au téléphone, avec une clé éteinte ; pièces jointes du Postfach à cliquer.
