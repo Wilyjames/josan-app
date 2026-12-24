@@ -4,9 +4,9 @@ export const LISTE = Object.freeze({
  "basis": "/stimme/vosk-de-015-1/",
  "teilGroesse": 4194304,
  "motor": {
-  "datei": "motor-65b3c01f8550.js",
-  "bytes": 4327868,
-  "sha": "65b3c01f8550b004ae93fe3ae1961c4ea1fcd3cad8cc4bf1c9f06aaed0ec4d9e"
+  "datei": "motor-3b2a9fdb9f27.js",
+  "bytes": 4327515,
+  "sha": "3b2a9fdb9f272afc0db6be6ed9467a1da3661d247f37584bcc2846b9b6e4024e"
  },
  "teile": [
   {

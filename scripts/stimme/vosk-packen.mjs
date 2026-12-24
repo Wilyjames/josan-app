@@ -53,6 +53,7 @@ m = zwischen(m, "load(modelUrl) {", "allocateBuffer(size, recognizer) {", `load(
 m = m.replace(/this\.logger\.\w+\([^\n]*JSON\.stringify\(message\)[^\n]*\);/g, "");   // le journal du moteur recopiait chaque message en texte, son compris
 if (/JSON\.stringify\(message\)\)?\s*;/.test(m) || /new Function|new_\(Function/.test(m)) throw new Error("Es bleibt « new Function » im Motor");
 m = m.replaceAll("Gerät ist beschädigt", "Ger\\u00e4t ist besch\\u00e4digt");
+m = m.replace(/\r\n/g, "\n");   // git changerait les fins de ligne, donc l'empreinte
 const motor = Buffer.from(m, "latin1");
 
 // --- le modèle ---
