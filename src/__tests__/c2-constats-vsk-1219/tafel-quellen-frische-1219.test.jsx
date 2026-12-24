@@ -13,6 +13,7 @@
 //   ④ AN + echte_daten AUS (la copie, instant fixe) → octet ;
 //   ⑤ PAIE : la scène parcourt src/ en testant le nom AVANT la lecture ; 0 fichier de paie lu.
 // ============================================================
+import { nameVorher } from "../wily-1224/_nameVorher.js";   // WILY-1224 : l'empreinte d'avant se prend avec l'ancien nom
 import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -30,7 +31,7 @@ const M0 = Math.floor(T0 / 60000);
 const PROFILE = ["chefin", "master", "einsatzleiter", "mitarbeiter", ""];
 const ALTER = [2, 30, 120];
 const AUS_WERTE = { absent: undefined, aus: "aus", gross: "AN", wahr: true };
-const sha = (s) => createHash("sha256").update(s).digest("hex");
+const sha = (s) => createHash("sha256").update(nameVorher(s)).digest("hex");
 const bild = ({ profil = "chefin", alter = 120, echt = true, wert } = {}) => {
   alsProfil(profil); karte({ echt, extra: { [KEY]: wert } }); melden(echtStand(), M0 - alter);
   return rendern(h(V2Tafel));
