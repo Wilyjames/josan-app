@@ -21,8 +21,8 @@ html[data-tastatur] body .shell .ja.ja-gross .ja-faden>*{scroll-margin-bottom:ca
 .ja>.ja-eingabe:has(>.ja-hoert) .ja-inp{flex:1 1 0}
 .ja-hoert{order:-1;flex:1 0 100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--st-gefahr-fl);color:var(--tinte)}
 .ja-hoert i{width:12px;height:12px;border-radius:50%;background:var(--st-gefahr);animation:ja-hoert 1.2s ease-in-out infinite}
-.ja-hoert b{font-size:var(--fs-lg);line-height:1.35}
-.ja-hoert span{grid-column:1/-1;display:flex;flex-direction:column;justify-content:flex-end;max-height:calc(1.4em * 4);overflow:hidden;font-size:var(--fs-xl);line-height:1.4;overflow-wrap:anywhere}
+.ja-hoert b{font-size:var(--fs-md);line-height:1.35}
+.ja-hoert span{grid-column:1/-1;display:flex;flex-direction:column;justify-content:flex-end;max-height:calc(1.4em * 4);overflow:hidden;font-size:var(--fs-lg);line-height:1.4;overflow-wrap:anywhere}
 .ja-hoert em{font:inherit!important;color:inherit}
 .ja-ic-gross.ja-ic-an{animation:ja-hoert-ring 1.2s ease-out infinite}
 }

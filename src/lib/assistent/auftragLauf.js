@@ -32,9 +32,10 @@ import {
   STUFE, STAND, auftragNeu, auftragMerken, auftragSetzen, auftragPerson, auftraegeLesen,
 } from "./auftraege.js";
 import { TUER } from "./auftragKatalog.js";
-import { ausgangVon, ausgangZurueck } from "./auftragWahl.js"; import { urteil, urteilRefus, ausstandBild, neuImAusstand, WARTET_AUF_NETZ } from "./antwortFehlt.js"; import { spurJetzt } from "../antwortSpur.js";
+import { ausgangVon, ausgangZurueck } from "./auftragWahl.js"; import { urteil, urteilRefus, ausstandBild, bleibtImAusstand, WARTET_AUF_NETZ } from "./antwortFehlt.js"; import { spurJetzt } from "../antwortSpur.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
+import { PERSONAL_WIDERRUF } from "./widerruf1224/personal.js";
 
 /** Les refus de ce module, en allemand ; l'écran les traduit. */
 export const LAUF_REFUS = Object.freeze({
@@ -218,7 +219,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
     const ab = spurJetzt(), liegt = ausstandBild(opt.ausstand);
     try {
       const ergebnis = await tuer({ ...args, von: name });
-      const nein2 = tuerAntwortRefus(ergebnis) || (neuImAusstand(liegt, ausstandBild(opt.ausstand)) ? WARTET_AUF_NETZ : null);   // 24.12 : la porte a rendu la main, mais son écriture est restée dans la file de l'appareil : pas « durchgeführt »
+      const nein2 = tuerAntwortRefus(ergebnis) || ((await bleibtImAusstand(liegt, opt.ausstand, opt.ausstandWarten)) ? WARTET_AUF_NETZ : null);   // 24.12 : la porte a rendu la main, mais son écriture est restée dans la file de l'appareil : pas « durchgeführt »
       if (nein2) {
         bericht.push({ porte: s.porte, text: s.text, stand: STAND_AUS[urteilRefus(nein2)], refus: nein2, ergebnis });
         if (ergebnis && ergebnis.teil === true) getan.push({ porte: s.porte, args, text: s.text, ergebnis });   // une partie est sûre : elle se défait
@@ -282,6 +283,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
 /** Ce qu'on peut défaire, par porte. Une porte absente de cette table ne se
  *  défait pas : on le DIT, on ne l'invente pas. */
 const WIDERRUF = Object.freeze({
+  ...PERSONAL_WIDERRUF,
   [TUER.VEILLE]: { porte: "veilleZuruecknehmen", text: "Die gesetzte Wache zurücknehmen" },
   [TUER.KETTE]: { porte: "ketteAbbrechen", text: "Die begonnene Kette abbrechen" },
   [TUER.PLAN]: { porte: "planZuruecknehmen", text: "Die Änderung im Plan zurücknehmen" },
@@ -341,7 +343,7 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
     try {
       //  Le nom de celui qui dit oui au retour, comme à l'aller (`von`).
       const ergebnis = await tuer({ ...(p.args || {}), von: auftragPerson(opt.akteur) || null });
-      const nein3 = tuerAntwortRefus(ergebnis) || (neuImAusstand(liegt, ausstandBild(opt.ausstand)) ? WARTET_AUF_NETZ : null);
+      const nein3 = tuerAntwortRefus(ergebnis) || ((await bleibtImAusstand(liegt, opt.ausstand, opt.ausstandWarten)) ? WARTET_AUF_NETZ : null);
       if (nein3) { bericht.push({ porte: p.porte, text: p.text, stand: STAND_AUS[urteilRefus(nein3)], refus: nein3 }); continue; }
       bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.DURCH, ergebnis: ergebnis == null ? null : ergebnis });
     } catch (err) {

@@ -35,7 +35,7 @@ export function katalogOrdre(text) {
   const neinSatz = NEIN.test(t); if (neinSatz && !index().some((x) => NEIN.test(x.e.satz) && x.w.every((y) => w.includes(y)))) return null;   // « … bitte nicht … » n'est jamais l'ordre
   const fertig = (x, genau) => ({ id: x.e.id, satz: x.e.satz, ansicht: x.e.ansicht, regel: KATALOG_AUFTRAG_1219[x.e.id] || null, genau });
   const da = index().find((x) => x.k === k); if (da) return fertig(da, true);
-  const l = index().map((x) => { const n = x.w.filter((y) => w.includes(y)).length; return { x, n, ab: n / x.w.length, zu: n / w.length }; }).filter((y) => y.n >= 2 && (y.ab >= 0.75 && y.zu >= 0.6 || y.ab >= 0.6 && y.zu === 1)).sort((a, b) => b.ab + b.zu - a.ab - a.zu);
+  const l = index().map((x) => { const n = x.w.filter((y) => w.includes(y)).length; return { x, n, ab: n / x.w.length, zu: n / w.length }; }).filter((y) => y.n >= 2 && (w.length > 2 || w.includes(y.x.w[0])) && (y.ab >= 0.75 && y.zu >= 0.6 || y.ab >= 0.6 && y.zu === 1)).sort((a, b) => b.ab + b.zu - a.ab - a.zu);
   return l.length && (l.length === 1 || l[0].ab + l[0].zu > l[1].ab + l[1].zu) ? fertig(l[0].x, false) : null;
 }
 
@@ -48,7 +48,7 @@ export const SCHIRM_NAME = Object.freeze({
 });
 
 /** D'autres mots pour le même écran, comme on les dit. */
-const AUCH = Object.freeze({ plan: ["Plan", "Dienstplan", "Einsatzplan"], fzliste: ["Fahrzeuge", "Fuhrpark", "Autos"], todos: ["Aufgaben"], ln: ["LN", "LNW"], msgs: ["Nachrichten"], projekte: ["Projekte", "Nachträge", "Projekt"], fuel: ["Tanken"], stamm: ["Personal", "Mitarbeiter"], dokumente: ["Dokumente"], qmcockpit: ["Qualität"], finanzen: ["Finanzen", "Erlöse"], unbest: ["Unbestätigt"], rentab: ["Rentabilität"], statzuord: ["Kostenzuordnung"], abweichungen: ["Abweichungen", "Maßnahmen"], lohn: ["Lohn", "Löhne"], fzprotokoll: ["Protokolle"], fzwartung: ["TÜV", "Wartung"], unterkunft: ["Unterkünfte"], fahrgemeinschaft: ["Fahrgemeinschaften"], postfach: ["Postfach"], medizinisch: ["Medizinische Unterlagen"], psakleidung: ["PSA"], berichte: ["Bericht"] });
+const AUCH = Object.freeze({ plan: ["Plan", "Dienstplan", "Einsatzplan"], fzliste: ["Fahrzeuge", "Fuhrpark", "Autos"], todos: ["Aufgaben"], ln: ["LN", "LNW"], msgs: ["Nachrichten"], projekte: ["Projekte", "Nachträge", "Projekt"], fuel: ["Tanken"], stamm: ["Personal", "Mitarbeiter"], dokumente: ["Dokumente"], qmcockpit: ["Qualität"], finanzen: ["Finanzen", "Erlöse"], unbest: ["Unbestätigt"], rentab: ["Rentabilität"], statzuord: ["Kostenzuordnung"], abweichungen: ["Abweichungen", "Maßnahmen"], lohn: ["Lohn", "Löhne"], lohnauto: ["Lohnabzüge", "Abzüge", "Lohnabzug"], loehne: ["Stundensätze", "Stundenlohn", "Lohnsätze"], fzprotokoll: ["Protokolle"], fzwartung: ["TÜV", "Wartung"], unterkunft: ["Unterkünfte"], fahrgemeinschaft: ["Fahrgemeinschaften"], postfach: ["Postfach"], medizinisch: ["Medizinische Unterlagen"], psakleidung: ["PSA"], berichte: ["Bericht"] });
 const eng = (s) => normalisieren(txt(s)).replace(/[^a-z0-9]+/g, "");
 let _schirme = null;
 const OEFFNE = /^(?:bitte\s+)?(?:öffne?|oeffne|geh\w*|spring\w*|wechs\w+|bring\s+mich|mach\w*|starte?)\s+(?:bitte\s+)?(?:mir\s+)?(?:(?:zu|zum|zur|in|ins|auf|nach|den|die|das|dem|der|meine?n?|bereich|seite|schirm|bildschirm)\s+)*(.+?)(?:\s+(?:auf|bitte))*[.!]*$/iu;

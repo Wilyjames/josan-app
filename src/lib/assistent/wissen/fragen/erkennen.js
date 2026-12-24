@@ -255,6 +255,8 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
   if (!idee) return null;
   const genannt = marke && /〔([^〕]*)〕/.exec(text);
   const nummer = genannt && !f.fahrzeug && /^\d{2,4}$/.test(genannt[1].trim()) ? (woerter.fahrzeuge || []).filter((k) => new RegExp(`[a-zäöü]{1,2} ?${genannt[1].trim()}[eh]?$`, "i").test(k)) : [];   // « der 103er » : das eine Kennzeichen mit dieser Nummer
+  const ding = genannt && !f.artikel && !f.fahrzeug ? teile(genannt[1]) : [], dinge = ding.length ? (woerter.artikel || []).filter((n) => { const k = teile(n); return ding.every((w) => k.includes(w)); }) : [];   // MA-2 : « wer hat ein GSM-R » : le seul article qui porte ces mots
+  if (dinge.length === 1) { f.artikel = dinge[0]; f.verstanden.push({ feld: "artikel", wert: dinge[0], text: genannt[1].trim() }); }
   if (nummer.length === 1) { f.fahrzeug = nummer[0]; f.verstanden.push({ feld: "fahrzeug", wert: nummer[0], text: genannt[1].trim() }); }
   if (genannt && !["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag", "offen"].some((k) => f[k])) f.unbekannt = genannt[1].trim();
   // Un mois sans année, pour ce qui est passé (heures, coûts) : « im März », en décembre, c'est mars de cette année.

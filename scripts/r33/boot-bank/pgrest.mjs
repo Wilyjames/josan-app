@@ -44,10 +44,18 @@ function inListe(s) {
   return aus;
 }
 
+/** Eine Bedingung in einem « or=(…) » : or(…), and(…) oder spalte.op.wert. */
+function bedingungSql(x, werte, praefix) {
+  const g = /^(or|and)\((.*)\)$/s.exec(x); if (g) return filterSql([[g[1], `(${g[2]})`]], werte, praefix).slice(7);
+  const p = x.indexOf("."), wert = x.slice(p + 1), ohne = wert.replace(/^([a-z]+)\."(.*)"$/s, (_, o, w) => `${o}.${w.replace(/\\(.)/g, "$1")}`);
+  return x.slice(0, p) === "updated_at" ? (werte.push(ohne.slice(ohne.indexOf(".") + 1)), `${praefix}updated_at ${ohne.startsWith("neq.") ? "<>" : "="} $${werte.length}::text::timestamptz`) : filterSql([[x.slice(0, p), ohne]], werte, praefix).slice(7);
+}
+
 function filterSql(params, werte, praefix = "") {
   const where = [];
   for (const [k, roh] of params) {
     if (["select", "order", "limit", "offset", "on_conflict", "columns"].includes(k)) continue;
+    if (k === "or" || k === "and") { where.push(`(${spaltenTeilen(roh.replace(/^\(|\)$/g, "")).map((x) => bedingungSql(x, werte, praefix)).join(` ${k} `)})`); continue; }
     let v = roh; let nicht = false;
     if (v.startsWith("not.")) { nicht = true; v = v.slice(4); }
     const p = v.indexOf(".");
@@ -71,8 +79,8 @@ function filterSql(params, werte, praefix = "") {
 
 /** Teilt an den Kommas außerhalb von Klammern : „a,kind(b,c)“ → ["a", "kind(b,c)"]. */
 export function spaltenTeilen(sel) {
-  const aus = []; let tief = 0, wort = "";
-  for (const z of String(sel || "")) { if (z === "(") tief++; if (z === ")") tief--; if (z === "," && !tief) { aus.push(wort); wort = ""; } else wort += z; }
+  const aus = []; let tief = 0, wort = "", zitat = false;
+  for (const z of String(sel || "")) { if (z === '"' && !wort.endsWith("\\")) zitat = !zitat; if (z === "(" && !zitat) tief++; if (z === ")" && !zitat) tief--; if (z === "," && !tief && !zitat) { aus.push(wort); wort = ""; } else wort += z; }
   return wort ? [...aus, wort] : aus;
 }
 /** `kinder` : Map Kindtabelle → { spalte, eltern } (Fremdschlüssel auf die gelesene Tabelle) ; „kind(a,b)“ wird eine Liste, wie bei PostgREST. */

@@ -9,7 +9,7 @@
 //  Aucune liste déroulante, aucun nom, aucune ville, aucun montant de paie.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js";
+import { tt } from "../../../../i18n.js"; import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx";
 import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → l'Übung GF devient « nicht gelesen » ; AUS : à l'octet */
 import { useAppStand } from "../../anschluss/QuellenBand.jsx"; import { echtOptionen } from "./reelWelt.js";
 import { v2InverseReelAn, betragRolle, v2InverseSichtAn } from "./reelSchalter.js"; import { aktuellerLeser } from "../../anschluss/sicht.js";   /* I150k : fix:v2_inverse_sicht_1219 (AUS : à l'octet) */
@@ -114,7 +114,7 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
         {z.hinweise.map((h) => <p key={h} className="v2e-leise">{tt(h)}</p>)}
         {z.mittel && z.mittel.length ? <p className="v2e-leise" data-mittel="">{tt("Fahrzeug, Unterkunft und Material der Schichten, wie geplant")}: {z.mittel.map((x) => tt(x)).join(" · ")}</p> : null}<p className="v2e-leise" data-quellen="">{z.mittel && !z.quellenFehlen.length ? tt("Alle Quellen gelesen") : <>{tt("nicht gelesen")}: {z.quellenFehlen.map((q) => tt(q)).join(", ") || "—"}</>}{z.wochen.fehlt.length ? ` · ${tt("Wochen ab")} ${z.wochen.fehlt.map(datumText).join(", ")}` : ""}</p>
       </div>
-      {gf ? <Strategie stand={stand} heute={heute} rolle={rolle} funktion={n.angespannt ? n.angespannt.engpass : null} /> : null}
+      <NeueBaustelleTermin stand={stand} heute={heute} />{gf ? <Strategie stand={stand} heute={heute} rolle={rolle} funktion={n.angespannt ? n.angespannt.engpass : null} /> : null}
     </section>
   );
 }

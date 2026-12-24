@@ -19,7 +19,7 @@ import { anschlussLesen } from "../../anschluss/lesen.js";
 import { gesamtRechnen, DOMAENE_NAME, SCHICHT_DOMAENEN } from "../../anschluss/gesamtEcht.js";
 import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn } from "../../anschluss/juges/richter.js";
 import { v2Werkzeuge } from "../../anschluss/werkzeugTor.js";
-import { fahrerEchtAn } from "../../anschluss/fahrerEchtSchalter1219.js";
+import { fahrerEchtAn } from "../../anschluss/fahrerEchtSchalter1219.js"; import { fahrerAusApp } from "../../ressourcen/lesen/fahrzeugeLesen.js";
 import { schlechtester } from "../../kern/verdikt.js"; import { stundenText, berlinMinuten, berlinTeile } from "../../kern/zeit.js";
 
 export const ZIEL_ALLE_QUELLEN_SCHALTER = "zwilling:ziel_alle_quellen_1224";
@@ -29,6 +29,18 @@ export const zielAlleQuellenAn = (an = schalterAn) => { try { return an(ZIEL_ALL
 //  est une option calculée. N'a de sens qu'avec la première clé allumée.
 export const ZIEL_MITTEL_SUCHE_SCHALTER = "zwilling:ziel_mittel_suche_1224";
 export const zielMittelSucheAn = (an = schalterAn) => { try { return an(ZIEL_ALLE_QUELLEN_SCHALTER) === true && an(ZIEL_MITTEL_SUCHE_SCHALTER) === true; } catch { return false; } };
+
+//  TROISIÈME PAS (24.12, clé `zwilling:ziel_mittel_stunden_1224`, AUS par défaut ; fiche docs/schalter/zwilling-ziel-mittel-stunden-1224.md) :
+//  les heures « möglich » d'un plan ne comptent plus une Schicht que véhicule, lit ou matériel refusent avec l'équipe de ce plan.
+//  N'a de sens qu'avec les deux premières clés allumées.
+export const ZIEL_MITTEL_STUNDEN_SCHALTER = "zwilling:ziel_mittel_stunden_1224";
+export const zielMittelStundenAn = (an = schalterAn) => { try { return zielMittelSucheAn(an) && an(ZIEL_MITTEL_STUNDEN_SCHALTER) === true; } catch { return false; } };
+
+//  QUATRIÈME PAS (24.12, clé `zwilling:ziel_fahrer_zuerst_1224`, AUS par défaut ; fiche docs/schalter/zwilling-ziel-fahrer-zuerst-1224.md) :
+//  à valeur égale, la recherche essaie d'abord, sur un poste ouvert, une personne qui a un véhicule dans la période (Zuordnung du Fuhrpark),
+//  puis une personne au permis valable. Ne vaut qu'avec les deux premières clés.
+export const ZIEL_FAHRER_ZUERST_SCHALTER = "zwilling:ziel_fahrer_zuerst_1224";
+export const zielFahrerZuerstAn = (an = schalterAn) => { try { return zielMittelSucheAn(an) && an(ZIEL_FAHRER_ZUERST_SCHALTER) === true; } catch { return false; } };
 
 /** Le nom que `realZustand` donne à la source ← les sources du registre qui la portent. */
 export const MITTEL_QUELLEN = Object.freeze({ Fahrzeuge: ["Fahrzeuge", "Fahrzeug-Zuordnungen"], Unterkunft: ["Unterkünfte"], Material: ["Material", "Material-Bewegungen"] });
@@ -148,6 +160,64 @@ export function langzeitmieteRechnen(m, { ab, anzahl = 1 } = {}, { an = zielMitt
     return { minuten: schichten.reduce((s, x) => s + x.minuten, 0), schichten, anzahl: n, ohneFahrer };
   } catch { return null; }
 }
+/**
+ * Les heures d'un plan que véhicule, lit ou matériel refusent avec SON équipe (`mt` = mittelMitTeam de ce plan) : chaque Schicht
+ * compte une fois, même refusée par deux domaines. → null (clé AUS, pas de calcul) ou { minuten, schichten, wegen: [Name], text }.
+ */
+export function ohneMittel(mt, abgedeckt, { an = zielMittelStundenAn } = {}) {
+  if (!mt || !mt.je || !an()) return null;
+  let minuten = 0, schichten = 0; const wegen = new Set();
+  for (const id of liste(abgedeckt)) {
+    const x = mt.je.get(id);
+    if (!x || !x.blockiert.length) continue;
+    minuten += x.minuten; schichten += 1; for (const n of x.blockiert) wegen.add(n);
+  }
+  const namen = Object.values(DOMAENE_NAME).filter((n) => wegen.has(n));
+  return { minuten, schichten, wegen: namen, text: minuten ? `${stundenText(minuten)} nicht mitgezählt: ${namen.join(", ")} fehlt in ${schichten} ${schichten === 1 ? "Schicht" : "Schichten"}` : "" };
+}
+
+/**
+ * Le départage « d'abord qui amène un véhicule » pour la recherche (`mandat.vorzug`, ziel/vorzugRang.js) : une affectation vaut 2 si la personne
+ * a un véhicule ce jour-là (Zuordnung du Fuhrpark), 1 si son permis est valable (seulement si les permis sont lus, fix:v2_fahrer_echt_1219),
+ * 0 sinon ; véhicules, lits et renforts externes : 0. Ne joue qu'entre solutions que le classement 8.2 laisse à égalité.
+ * → null (clé AUS, aucune Zuordnung et aucun permis : rien à départager) ou la fonction.
+ */
+export function fahrerVorzug(stand, bis, { an = zielFahrerZuerstAn, werkzeuge = null, echt = fahrerEchtAn } = {}) {
+  if (!stand || !an()) return null;
+  const t = (v) => String(v == null ? "" : v).trim(), tag = (v) => t(v).slice(0, 10);
+  const zu = liste(stand.fuhrpark && stand.fuhrpark.zuordnungen).filter((z) => z && z.fahrzeugId && t(z.mitarbeiterId) && t(z.von)).map((z) => ({ id: t(z.mitarbeiterId), von: tag(z.von), bis: t(z.bis) ? tag(z.bis) : "9999-12-31" }));
+  const gueltig = new Map();
+  const permis = (id) => {
+    if (gueltig.has(id)) return gueltig.get(id);
+    let ok = false;
+    try { ok = echt() && !!stand.fuehrerscheine && typeof stand.fuehrerscheine === "object" && fahrerAusApp({ personIds: [id], fuehrerscheine: stand.fuehrerscheine, bis: berlinMinuten(bis, "00:00") }, werkzeuge || v2Werkzeuge())[0].fuehrerschein === "gueltig"; } catch { ok = false; }
+    gueltig.set(id, ok);
+    return ok;
+  };
+  if (!zu.length && !(echt() && stand.fuehrerscheine)) return null;
+  return (z) => {
+    const id = t(z && z.ressourceId), rolle = t(z && z.rolle);
+    if (!id || id.startsWith("extern:") || rolle === "fahrzeug" || rolle === "bett" || rolle === "artikel" || !z.segment) return 0;
+    const d = berlinTeile(z.segment.von).tag;
+    return zu.some((x) => x.id === id && x.von <= d && x.bis >= d) ? 2 : permis(id) ? 1 : 0;
+  };
+}
+/** Les critères 8.2 d'une sortie de zielSuche (tout sauf le choix des personnes à égalité) — même garde que szenario/praeferenzen1220.js. */
+const kriterien = (r) => JSON.stringify([(r && Array.isArray(r.varianten) ? r.varianten : []).map((v) => v && [v.key, v.abgedeckt,
+  v.volumen && v.volumen.minuten, v.kosten && [v.kosten.summe, v.kosten.bekannt, v.kosten.vollstaendig, (v.kosten.fehlt || []).length],
+  (v.reserve || []).length, v.aenderungen, (v.abhaengigkeiten || []).length, v.zustand])]);
+/**
+ * La recherche avec ce départage, GARDÉE : on calcule aussi sans, et on ne garde le résultat « avec » que si tous les critères 8.2 sont les
+ * mêmes (un départage local peut coûter une unité de réserve une fois les composantes réunies). `vorzug` null : la recherche d'hier, elle-même.
+ */
+export function sucheMitVorzug(suche, vorzug) {
+  if (typeof vorzug !== "function") return suche;
+  return (mandat, zustand, opt) => {
+    const ohne = suche(mandat, zustand, opt);
+    try { const mit = suche({ ...mandat, vorzug }, zustand, opt); return kriterien(mit) === kriterien(ohne) ? mit : ohne; } catch { return ohne; }
+  };
+}
+
 const datum = (min) => { const t = berlinTeile(min); return `${t.tag.slice(8, 10)}.${t.tag.slice(5, 7)}.${t.tag.slice(0, 4)} ${t.uhr}`; };
 /** Sous l'option « Langzeitmiete » : la même forme que entlastungAusZustand (jamais « Belegt » : le loueur n'a pas confirmé). */
 export function langzeitmieteEntlastung(m, option, mit = {}) {

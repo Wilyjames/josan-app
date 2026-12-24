@@ -74,7 +74,7 @@ describe("S-075 · l'escalade du Teamleiter", () => {
     expect(E).toHaveLength(1);
     expect(E[0].schwere).toBe("rot");
     expect(E[0].ziel).toBe("plan");
-    expect(E[0].text).toContain("1 Schicht(en)");
+    expect(E[0].text).toContain("1 Schicht auf");
   });
 
   it("⑥ sans Problem, le radar reste vide — l'écran a le droit de dire « rien »", () => {

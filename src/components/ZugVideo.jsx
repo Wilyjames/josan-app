@@ -12,6 +12,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { zugRef } from "./zugVideoLoesen.js";
+import { nachDemCode } from "../lib/codeUnterwegs.js";
 
 export const WARTE_MS = 1500;
 
@@ -29,8 +30,9 @@ export default function ZugVideo({ aus = false, warteMs = WARTE_MS, className = 
   const [bereit, setBereit] = useState(false);
   useEffect(() => {
     if (aus || sparsam()) return undefined;
-    const t = setTimeout(() => setBereit(true), warteMs);
-    return () => clearTimeout(t);
+    let weg = false;
+    const t = setTimeout(() => nachDemCode(() => { if (!weg) setBereit(true); }), warteMs);   // 24.12.2026 : l'app se charge pendant qu'on tape son mot de passe ; la vidéo (1,8 Mo) attend qu'elle soit là
+    return () => { weg = true; clearTimeout(t); };
   }, [aus, warteMs]);
   if (aus || !bereit) return <img className={className} src="/rail-bg.jpg" alt="" aria-hidden="true" data-zug="poster" />;
   return (

@@ -33,7 +33,7 @@ export default function LageKetten({ ketten, ziel = null, onGehZu = null }) {
     <section className="lage-ketten sx-karte" data-anker="lage.ketten" aria-labelledby="lage-ketten-t">
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="lage-ketten-t">{tt("Ketten")}</h3>
-        {k.gelesen ? <span className="sx-zaehler" data-anker="lage.ketten.laeuft">{zahlOderStrich(k.laeuft)} {tt("läuft")}</span> : null}
+        {k.gelesen ? <span className="sx-zaehler" data-anker="lage.ketten.laeuft">{zahlOderStrich(k.laeuft)} {tt(k.laeuft === 1 ? "läuft" : "laufen")}</span> : null}
       </div>
       {!k.gelesen ? <p className="sx-leer" data-anker="lage.ketten.nicht-gelesen">{tt("Die Ketten wurden nicht gelesen.")}</p>
         : k.wartetAufDich.length ? (

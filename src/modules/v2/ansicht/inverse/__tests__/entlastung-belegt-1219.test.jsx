@@ -47,6 +47,9 @@ const KOMPLEMENTE = Object.freeze({
     ["{v.mittel && v.mittel.length ? <span className=\"v2e-leise\" data-variante-mittel=\"\">{tt(\"Mit diesem Team\")}: {v.mittel.map((x) => tt(x)).join(\" · \")}</span> : null}", ""],
     [' import { EntlastungBelegt } from "./EntlastungBelegt.jsx";   /* C3 K-ENTLASTUNG-BELEGT : concept:v2_entlastung_belegt_1219 (+ echte_daten) ; AUS : rend null, à l\'octet */', ""],
     ["<EntlastungBelegt stand={stand} heute={heute} horizontTage={horizont} option={{ id: o.id, art: o.art, anzahl: r.anzahl, verfuegbarAb: o.verfuegbarAb }} funktion={s.funktion} />", ""],
+    // JUMEAU-3 24.12 (zwilling:neue_baustelle_termin_1224, AUS : la carte rend null) : le moteur terminSuche branché, sur deux lignes existantes
+    [' import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx";', ""],
+    ["<NeueBaustelleTermin stand={stand} heute={heute} />", ""],
     // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220, clé fix AUS) : son import et les title des deux boutons bloqués, nommés
     ["   import { knopfGrundRest } from \"../../../../lib/fixKnopfGrundRest1220.js\";   // fix:knopf_grund_rest_1220 (AUS : \u00e0 l'octet)", ""],
     [" title={knopfGrundRest(!r.ab, \"Schon der fr\u00fcheste Termin\")}", ""],
@@ -234,8 +237,11 @@ describe("⑤ sources", () => {
         // départage par la saisie, rien ne change sans saisie) — ses deux lignes, à l'octet.
         "-import { praeferenzRang, PRAEFERENZ_REGEL } from \"./praeferenzRang.js\";   // C2-SOLVEUR : préférences F4, seulement si mandat.praeferenz (clé modell AN)",
         "+import { praeferenzRang, PRAEFERENZ_REGEL } from \"./praeferenzRang.js\"; import { saisieRang } from \"./praeferenzenSaisie1220.js\";   /* concept:v2_praeferenzen_1220 : seulement si mandat.praeferenzenSaisie (clé AN, saisie non vide) */   // C2-SOLVEUR : préférences F4, seulement si mandat.praeferenz (clé modell AN)",
+        // JUMEAU-3 24.12 (zwilling:ziel_fahrer_zuerst_1224, AUS : `mandat.vorzug` absent, rien ne change) : un départage de plus, ses deux lignes, à l'octet.
+        "+import { vorzugRang } from \"./vorzugRang.js\";",
         "-  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang);",
-        "+  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang); if (Array.isArray(mandatRoh.praeferenzenSaisie) && mandatRoh.praeferenzenSaisie.length) ctx.rang = saisieRang(mandatRoh.praeferenzenSaisie, zustand, ctx.rang || rang) || ctx.rang;   // 7.3 (concept:v2_praeferenzen_1220) : départage seulement ; absent → rien ne change",],
+        "+  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang); if (Array.isArray(mandatRoh.praeferenzenSaisie) && mandatRoh.praeferenzenSaisie.length) ctx.rang = saisieRang(mandatRoh.praeferenzenSaisie, zustand, ctx.rang || rang) || ctx.rang;   // 7.3 (concept:v2_praeferenzen_1220) : départage seulement ; absent → rien ne change",
+        "+  if (typeof mandatRoh.vorzug === \"function\") ctx.rang = vorzugRang(mandatRoh.vorzug, ctx.rang || rang);   // JUMEAU-3 24.12 : un départage de plus (ziel/vorzugRang.js) ; absent : rien",],
     };
     const zeilen = (d) => (d == null ? d : d.split("\n").filter((l) => /^[-+]/.test(l) && !/^(\+\+\+|---) /.test(l)));
     for (const p of ["src/modules/v2/versprechen/versprechen.js", "src/modules/v2/ziel/varianten.js"]) expect(zeilen(essaiDiff(p, NUR_IMPORT[p][1].slice(1))), p).toEqual(NUR_IMPORT[p]);
