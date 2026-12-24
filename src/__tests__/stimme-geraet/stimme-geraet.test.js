@@ -1,12 +1,9 @@
 // 24.12.2026 — der Motor auf dem Gerät : der gehörte Text, die Wahl des Motors, der Flicken des Workers.
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import { zahlwort, ordnungswort, textAufbereiten, vertrauen, geraetVerfuegbar, dikatVerfuegbarWahl, diktierenWahl, diktierenGeraet,
-  motorVergessen, GERAET_SCHALTER, MODELLE, WORKER_PFAD } from "../../modules/assistent/stimmeGeraet.js";
+import { zahlwort, ordnungswort, textAufbereiten, geraetVerfuegbar, dikatVerfuegbarWahl, diktierenWahl, diktierenGeraet,
+  GERAET_SCHALTER, SPRACHEN, STILLE_MS } from "../../modules/assistent/stimmeGeraet.js";
 import { STIMME_KEY } from "../../modules/assistent/stimme.js";
-import { workerFlicken, MODELLE as MODELL_ORDNER } from "../../../scripts/stimme-assets.mjs";
 
 const speicher = (ja) => ({ getItem: (k) => (k === STIMME_KEY && ja ? "ja" : null), setItem: () => {}, removeItem: () => {} });
 
@@ -31,67 +28,110 @@ describe("der gehörte Text wird für Josan lesbar", () => {
     expect(textAufbereiten("wir achten auf die nächsten schichten")).toBe("Wir achten auf die nächsten schichten");
     expect(textAufbereiten("")).toBe("");
   });
-  it("Vertrauen : Mittel der Wörter, null ohne Wörter", () => {
-    expect(vertrauen([{ conf: 1 }, { conf: 0.5 }])).toBe(0.75); expect(vertrauen([])).toBe(null); expect(vertrauen(null)).toBe(null);
-  });
 });
+
+// Ein Fenster mit allem, was der Motor braucht ; das Mikrofon liefert einen Strom, der Ton kommt über `sprich`.
+function welt({ mikro = "ok" } = {}) {
+  const spur = { stop: vi.fn() }; let knoten = null;
+  const AC = vi.fn(function () { this.sampleRate = 48000; this.state = "running"; this.destination = {}; this.close = vi.fn();
+    this.createMediaStreamSource = () => ({ connect: vi.fn(), disconnect: vi.fn() });
+    this.createScriptProcessor = () => { knoten = { connect: vi.fn(), disconnect: vi.fn(), onaudioprocess: null }; return knoten; }; });
+  const R = vi.fn(function () { this.start = vi.fn(); this.stop = vi.fn(); this.abort = vi.fn(); });
+  const w = { Worker: vi.fn(), WebAssembly: {}, DecompressionStream: vi.fn(), caches: {}, AudioContext: AC, AbortController,
+    navigator: { mediaDevices: { getUserMedia: vi.fn(() => mikro === "ok" ? Promise.resolve({ getTracks: () => [spur] }) : Promise.reject(Object.assign(new Error("x"), { name: mikro }))) } },
+    setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (x) => clearTimeout(x) };
+  return { w, spur, R, sprich: (n = 4096) => knoten && knoten.onaudioprocess && knoten.onaudioprocess({ inputBuffer: { getChannelData: () => new Float32Array(n) } }), knotenDa: () => !!knoten };
+}
+// Die Hälfte von SRV2, nachgestellt : dieselben fünf Rufe.
+function geraetFalsch({ da = true, kann = true, laden = "ok" } = {}) {
+  const g = { rufe: [], hoerer: null, ton: 0 };
+  g.stand = async () => { g.rufe.push("stand"); return { kann, grund: kann ? null : "speicher", da, mb: 47, fehltMb: da ? 0 : 47 }; };
+  g.laden = async ({ onFortschritt }) => { g.rufe.push("laden"); onFortschritt(0.5); if (laden !== "ok") throw Object.assign(new Error("Keine Verbindung."), { code: laden }); onFortschritt(1); return true; };
+  g.hoerer = (o) => { g.rufe.push("hoerer"); g.o = o; return { ton: () => { g.ton++; return true; }, fertig: async () => g.alles || "", zu: () => g.rufe.push("zu") }; };
+  return g;
+}
+const an = () => schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an" }));
+const warte = () => new Promise((ok) => setTimeout(ok, 0));
 
 describe("die Wahl des Motors", () => {
-  beforeEach(() => { schalterLeserSetzen(null); motorVergessen(); });
-  const mitRek = () => { const R = vi.fn(function () { this.start = vi.fn(); this.stop = vi.fn(); this.abort = vi.fn(); }); return { SpeechRecognition: R, setTimeout: () => 1, clearTimeout: () => {}, navigator: {} }; };
-  const mitMotor = (extra = {}) => ({ Worker: vi.fn(), WebAssembly: {}, AudioContext: vi.fn(), navigator: { mediaDevices: { getUserMedia: vi.fn(() => Promise.reject(Object.assign(new Error("x"), { name: "NotAllowedError" }))) } }, setTimeout: () => 1, clearTimeout: () => {}, ...extra });
+  beforeEach(() => { schalterLeserSetzen(null); });
 
-  it("Schalter AUS : wie vorher, der Motor wird nie angefasst", () => {
-    const w = mitMotor(); const enden = [];
+  it("Schalter AUS : wie vorher, weder Mikrofon noch Motor werden angefasst", () => {
+    const { w } = welt(); const g = geraetFalsch(); const enden = [];
     expect(dikatVerfuegbarWahl(w)).toBe(false);
-    diktierenWahl({ sprache: "de", speicher: speicher(true), onEnde: (g) => enden.push(g), w });
-    expect(enden).toEqual(["nicht_verfuegbar"]); expect(w.Worker).not.toHaveBeenCalled(); expect(w.navigator.mediaDevices.getUserMedia).not.toHaveBeenCalled();
+    diktierenWahl({ sprache: "de", speicher: speicher(true), onEnde: (x) => enden.push(x), w, geraet: g });
+    expect(enden).toEqual(["nicht_verfuegbar"]); expect(g.rufe).toEqual([]); expect(w.navigator.mediaDevices.getUserMedia).not.toHaveBeenCalled();
   });
   it("Schalter AN : ein Browser ohne SpeechRecognition bekommt das Mikrofon", () => {
-    schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an" }));
-    expect(dikatVerfuegbarWahl(mitMotor())).toBe(true); expect(dikatVerfuegbarWahl({ navigator: {} })).toBe(false); expect(geraetVerfuegbar(null)).toBe(null);
+    an(); expect(dikatVerfuegbarWahl(welt().w)).toBe(true); expect(dikatVerfuegbarWahl({ navigator: {} })).toBe(false); expect(geraetVerfuegbar(null)).toBe(null); expect(SPRACHEN).toEqual(["de"]);
   });
   it("ohne Zustimmung öffnet sich kein Mikrofon", () => {
-    schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an" })); const w = mitMotor(); const enden = [];
-    diktierenWahl({ sprache: "de", speicher: speicher(false), onEnde: (g) => enden.push(g), w });
+    an(); const { w } = welt(); const enden = [];
+    diktierenWahl({ sprache: "de", speicher: speicher(false), onEnde: (x) => enden.push(x), w, geraet: geraetFalsch() });
     expect(enden).toEqual(["nicht_erlaubt"]); expect(w.navigator.mediaDevices.getUserMedia).not.toHaveBeenCalled();
   });
-  it("das abgelehnte Mikrofon wird beim Namen genannt, kein Worker startet", async () => {
-    schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an" })); const w = mitMotor();
-    const grund = await new Promise((ok) => diktierenGeraet({ sprache: "de", speicher: speicher(true), onEnde: ok, w }));
-    expect(grund).toBe("fehler:not-allowed"); expect(w.Worker).not.toHaveBeenCalled();
+  it("das abgelehnte Mikrofon wird beim Namen genannt, das Modell wird nicht einmal gefragt", async () => {
+    an(); const { w } = welt({ mikro: "NotAllowedError" }); const g = geraetFalsch();
+    const grund = await new Promise((ok) => diktierenGeraet({ sprache: "de", speicher: speicher(true), onEnde: ok, w, geraet: g }));
+    expect(grund).toBe("fehler:not-allowed"); expect(g.rufe).toEqual([]);
   });
   it("eine Sprache ohne Modell geht an den Browser-Motor", () => {
-    schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an" })); const w = { ...mitMotor(), ...mitRek() }; w.navigator = mitMotor().navigator;
-    diktierenWahl({ sprache: "tr", speicher: speicher(true), w });
-    expect(w.SpeechRecognition).toHaveBeenCalledTimes(1); expect(w.Worker).not.toHaveBeenCalled();
-  });
-  it("lädt der Motor nicht, übernimmt der Browser-Motor", async () => {
-    schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an" }));
-    const strom = { getTracks: () => [{ stop: vi.fn() }] };
-    const W = vi.fn(function () { this.addEventListener = (art, f) => { if (art === "error") setTimeout(() => f({ message: "404" }), 0); }; this.removeEventListener = () => {}; this.postMessage = () => {}; this.terminate = () => {}; });
-    const w = { ...mitRek(), Worker: W, WebAssembly: {}, AudioContext: vi.fn(), navigator: { mediaDevices: { getUserMedia: () => Promise.resolve(strom) } }, setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (x) => clearTimeout(x) };
-    const zust = []; diktierenWahl({ sprache: "de", speicher: speicher(true), onZustand: (z) => zust.push(z), w });
-    await vi.waitFor(() => expect(w.SpeechRecognition).toHaveBeenCalledTimes(1));
-    expect(W).toHaveBeenCalledWith(WORKER_PFAD); expect(zust[0]).toBe("laedt");
+    an(); const { w, R } = welt(); w.SpeechRecognition = R; const g = geraetFalsch();
+    diktierenWahl({ sprache: "tr", speicher: speicher(true), w, geraet: g });
+    expect(R).toHaveBeenCalledTimes(1); expect(g.rufe).toEqual([]);
   });
 });
 
-describe("der Worker aus dem Paket, für unsere CSP", () => {
-  const paket = path.join(process.cwd(), "node_modules", "vosk-browser", "dist", "vosk.js");
-  it.runIf(fs.existsSync(paket))("kein eval mehr, Modell in Teilen, alle vier Stellen genau einmal gefunden", () => {
-    const w = workerFlicken(fs.readFileSync(paket, "utf8"));
-    expect(w).not.toMatch(/new Function|new_\(Function/); expect(w).toContain('event:"ladeteil"'); expect(w.length).toBeGreaterThan(4e6);
+describe("eine Aufnahme mit dem Motor auf dem Gerät", () => {
+  beforeEach(() => { an(); });
+
+  it("Modell schon da : kein Laden ; die Wörter kommen während des Sprechens, das Satzende stellt die Frage, alles wird freigegeben", async () => {
+    const { w, spur, sprich } = welt(); const g = geraetFalsch(); const texte = [], zust = [], enden = [];
+    diktierenGeraet({ sprache: "de", speicher: speicher(true), onText: (t, e) => texte.push([t, e]), onZustand: (z) => zust.push(z), onEnde: (x) => enden.push(x), w, geraet: g });
+    await vi.waitFor(() => expect(zust).toEqual(["hoert"]));
+    sprich(); sprich(); expect(g.ton).toBe(2);
+    g.o.onTeil("wer arbeitet"); g.o.onTeil("wer arbeitet"); g.o.onTeil("wer arbeitet morgen von sechs bis vierzehn uhr");
+    g.o.onText("wer arbeitet morgen von sechs bis vierzehn uhr");
+    expect(texte).toEqual([["Wer arbeitet", false], ["Wer arbeitet morgen von 6 bis 14 Uhr", false], ["Wer arbeitet morgen von 6 bis 14 Uhr", true]]);
+    expect(enden).toEqual(["ende"]); expect(g.rufe).toEqual(["stand", "hoerer", "zu"]); expect(spur.stop).toHaveBeenCalledTimes(1);
+    sprich(); g.o.onText("noch etwas"); expect(g.ton).toBe(2); expect(texte.length).toBe(3);   // nach dem Ende kommt nichts mehr
   });
-  it("ein geändertes Paket bricht ab statt still falsch zu flicken", () => {
-    expect(() => workerFlicken("nichts")).toThrow(/Worker in vosk\.js nicht gefunden/);
-    expect(() => workerFlicken(`createBase64WorkerFactory('${Buffer.from("function x(){}").toString("base64")}'`)).toThrow(/createNamedFunction/);
+  it("erstes Mal : « laedt » mit Anteil und Größe, dann « hoert »", async () => {
+    const { w } = welt(); const g = geraetFalsch({ da: false }); const zust = [];
+    diktierenGeraet({ sprache: "de", speicher: speicher(true), onZustand: (z, m) => zust.push([z, m.anteil, m.mb]), w, geraet: g });
+    await vi.waitFor(() => expect(zust[zust.length - 1][0]).toBe("hoert"));
+    expect(zust).toEqual([["laedt", 0, 47], ["laedt", 0.5, 47], ["laedt", 1, 47], ["hoert", undefined, undefined]]); expect(g.rufe).toEqual(["stand", "laden", "hoerer"]);
   });
-  it("die Teile des Modells liegen im Depot, keiner über 25 MB, und der Pfad der App nennt ihre Zahl", () => {
-    for (const { von, nach } of MODELL_ORDNER) {
-      const teile = fs.readdirSync(path.join(process.cwd(), von)).filter((f) => /^modell\.tar\.gz\.\d\d$/.test(f));
-      expect(teile.length).toBeGreaterThan(0); for (const f of teile) expect(fs.statSync(path.join(process.cwd(), von, f)).size).toBeLessThanOrEqual(25 * 1024 * 1024);
-      const pfad = Object.values(MODELLE).find((p) => p.includes(`/stimme/${nach}/`)); expect(pfad).toBeTruthy(); expect(Number(pfad.split("#")[1])).toBe(teile.length);
-    }
+  it("« Aufnahme beenden » sagt, was gehört wurde ; « verwerfen » sagt nichts", async () => {
+    const a = welt(), g = geraetFalsch(), texte = [], enden = [];
+    const d = diktierenGeraet({ sprache: "de", speicher: speicher(true), onText: (t, e) => texte.push([t, e]), onEnde: (x) => enden.push(x), w: a.w, geraet: g });
+    await vi.waitFor(() => expect(a.knotenDa()).toBe(true));
+    g.o.onTeil("melde mich für morgen"); g.alles = "melde mich für morgen krank"; d.stop(); d.stop();
+    await vi.waitFor(() => expect(enden).toEqual(["ende"]));
+    expect(texte[texte.length - 1]).toEqual(["Melde mich für morgen krank", true]);
+
+    const b = welt(), g2 = geraetFalsch(), t2 = [], e2 = [];
+    const d2 = diktierenGeraet({ sprache: "de", speicher: speicher(true), onText: (t, e) => t2.push([t, e]), onEnde: (x) => e2.push(x), w: b.w, geraet: g2 });
+    await vi.waitFor(() => expect(b.knotenDa()).toBe(true));
+    g2.o.onTeil("falsch"); d2.verwerfen(); await warte();
+    expect(e2).toEqual(["ende"]); expect(t2).toEqual([["Falsch", false]]);
+  });
+  it("niemand spricht : « no-speech » nach der Frist, das Mikrofon wird freigegeben", async () => {
+    vi.useFakeTimers();
+    try {
+      const { w, spur } = welt(); const g = geraetFalsch(); const enden = [];
+      diktierenGeraet({ sprache: "de", speicher: speicher(true), onEnde: (x) => enden.push(x), w, geraet: g });
+      await vi.advanceTimersByTimeAsync(STILLE_MS + 50);
+      expect(enden).toEqual(["fehler:no-speech"]); expect(spur.stop).toHaveBeenCalledTimes(1);
+    } finally { vi.useRealTimers(); }
+  });
+  it("das Modell lädt nicht : der Grund wird genannt, und der Browser-Motor übernimmt, wenn es ihn gibt", async () => {
+    const { w, R } = welt(); w.SpeechRecognition = R; const g = geraetFalsch({ da: false, laden: "netz" }); const zust = [], enden = [];
+    diktierenWahl({ sprache: "de", speicher: speicher(true), onZustand: (z, m) => zust.push([z, m.grund]), onEnde: (x) => enden.push(x), w, geraet: g });
+    await vi.waitFor(() => expect(R).toHaveBeenCalledTimes(1));
+    expect(zust).toContainEqual(["fehler", "netz"]); expect(enden).toEqual([]);
+    const ohne = welt(), g2 = geraetFalsch({ kann: false }), e2 = [];
+    diktierenWahl({ sprache: "de", speicher: speicher(true), onEnde: (x) => e2.push(x), w: ohne.w, geraet: g2 });
+    await vi.waitFor(() => expect(e2).toEqual(["fehler:geraet"]));
   });
 });
