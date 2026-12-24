@@ -21,3 +21,22 @@ AVANT : a638160e5ba avec les clés du 22.12. AUJOURD'HUI : production h112b (aea
 **Trouvé en passant** : la recherche écrivait la date d'une Entscheidung « 2026-12-22 ». Corrigé en 6626b03a415 : 22.12.2026, et on la trouve en tapant l'une ou l'autre forme.
 
 **Pas regardé** : les fenêtres qui s'ouvrent dans ces écrans, 768, et un vrai téléphone.
+
+## Suite, 09:45 (production h139 avec mes quatre lots réunis dedans)
+- **La bande est-elle en double ?** Non. Une seule par page, et une seule fois « Lage öffnen » : Mein digitaler Zwilling, Zwilling-Steuerung, Durchführung, Bestätigungen, Lohn-Monat, Urlaub, Assistent, Zahlen-Cockpit, Material, Plan, Anträge ; Geschäftsführung à 1440 et 390, Einsatzleitung à 1440, Teamleitung à 390. Aucune bande sur la Lage ni sur Entscheidungen. La page Leitwerk elle-même n'a pas été ouverte.
+- **Tableau de RECETTE, mes cinq lignes** :
+  - Abwesenheiten « Abwesenheit ungeklärt » : visible sans clic, sous le nom « Zuerst: Abwesenheit zu bearbeiten ».
+  - Anträge « Schichttausch wartet auf Entscheidung » : visible, sous le nom « Ein Schichttausch wartet auf deine Entscheidung ».
+  - Unbestätigt « Schicht nicht bestätigt » : visible, « Zuerst: Bestätigung noch offen ».
+  - Unbestätigt « … Schichten halten voraussichtlich nicht » : là. Le nombre est passé de 5 à 1, parce que les Schichten déjà commencées ou passées ne comptent plus ; la carte le dit.
+  - Unbestätigt « Als entschieden markieren » : non retrouvé, ni dans l'ancienne version ni dans la nouvelle, avec mes profils (Geschäftsführung, Einsatzleitung). À RECETTE de dire avec quel profil.
+
+## Le nom d'une Untersuchung dans la réponse de Josan
+Demandé par COORD4. Onze phrases posées pour chacun des quinze profils du bureau, monde inventé, code de la production h139.
+
+| Profil | Lit le nom dans la réponse de Josan | A `dokumente.medizinisch.select` |
+|---|---|---|
+| Administrator, Geschäftsführung, Verwaltung | oui (« Was fehlt … um planbar zu sein? », « Warum ist … nicht planbar? », « Wer ist nicht planbar? », « Bei wem fehlt ein Nachweis? », « Welche Nachweise hat …? », « Wer ist gesperrt? ») | oui |
+| Les douze autres | jamais ; refus, ou « Pflichtnachweis » | non |
+
+Josan ne montre donc à personne un nom que ses droits ne lui donnent pas. Rien changé. `profile-eigene-1223` est vert sur h139 (UTC et Berlin) : il nomme ces trois profils. La règle lit le droit lui-même ; la liste des trois sert seulement quand la table des droits n'est pas lue.
