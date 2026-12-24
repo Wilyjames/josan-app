@@ -19,7 +19,7 @@ import { zieleAnhaengen } from "./ziele.js";
 import { bestaetigungsTorLesen } from "../../../../../lib/woche.js";
 import { einsatzWeltStand, einsatzWeltAbonnieren } from "../../../../../lib/einsatzWelt.js";
 import { lesungVollstaendigAn, weltFehlt } from "../../../../../lib/lesungVollstaendig1222.js";   // un repli vide posé sur une lecture tombée n'est pas une porte lue
-import { planKonzeptAn } from "../tor.js";
+import { planKonzeptAn } from "../konzept.js";
 
 /** Une entrée qui n'arrive pas : « wird gelesen » ce temps-là, puis « nicht gelesen ». */
 export const WARTEN_MS = 45 * 1000;
