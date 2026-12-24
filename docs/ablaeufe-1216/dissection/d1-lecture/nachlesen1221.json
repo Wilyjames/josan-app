@@ -452,7 +452,7 @@
     [
      1,
      48,
-     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier."
+     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier. · Lignes réancrées le 23.12 (diff depuis 111a745709b) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -637,12 +637,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/DispoInsBlock.jsx": {
-   "lignes": 11,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     11,
-     "Neuf, lu en entier le 24.12 : affichage sous seite:ein_block_1224 : au bureau, onze panneaux de la Dispo vont dans le bloc du bas, une ligne fermée chacun ; au téléphone ou pendant un mode en cours, rien ne bouge. Kosten ne dit aucun montant sur sa ligne. Aucune écriture."
+     23,
+     "Neuf, lu en entier le 24.12 : affichage sous seite:ein_block_1224 : au bureau, onze panneaux de la Dispo vont dans le bloc du bas, une ligne fermée chacun ; au téléphone ou pendant un mode en cours, rien ne bouge. Kosten ne dit aucun montant sur sa ligne. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 111a745709b) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

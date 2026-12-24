@@ -552,7 +552,7 @@
     [
      1,
      135,
-     "Imports de l'écran (repository Z1, logique pure, abrechnung.js, lohn/mindestGrund.js paie non lu, PlanIstAbgleich du jumeau sous zwilling:modul_verhalten_1213, IstOhnePerson) ; libellés de canaux ; neuerRuf (clientRequestId par geste) ; monatZuIn ; festeGesten (gestes fixes pour lignes mémorisées). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Imports de l'écran (repository Z1, logique pure, abrechnung.js, lohn/mindestGrund.js paie non lu, PlanIstAbgleich du jumeau sous zwilling:modul_verhalten_1213, IstOhnePerson) ; libellés de canaux ; neuerRuf (clientRequestId par geste) ; monatZuIn ; festeGesten (gestes fixes pour lignes mémorisées). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 111a745709b) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,
@@ -562,7 +562,7 @@
     [
      216,
      357,
-     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 111a745709b) ; le contenu du changement n'est pas relu ici."
     ],
     [
      358,

@@ -28396,7 +28396,7 @@
      ],
      "gesteId": "kraftstoff.tankbelegDirektAnlegen",
      "geste": "src/modules/kraftstoff/repository.js:2927",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:668",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:660",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
       "art": "klick"
@@ -28453,7 +28453,7 @@
      ],
      "gesteId": "kraftstoff.tankbelegDirektLoeschen",
      "geste": "src/modules/kraftstoff/repository.js:2928",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1501",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1493",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
       "art": "klick"
@@ -38641,8 +38641,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAnlegen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:345",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:634",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:346",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:637",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38684,8 +38684,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAufgabeVerknuepfen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:711",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:709",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:717",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:715",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38721,8 +38721,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAbschliessen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:738",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:731",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:744",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:737",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -42636,8 +42636,8 @@
       "master"
      ],
      "gesteId": "dateien.lnHochladen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:395",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:387",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:548",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:85",
      "ausloeser": {
       "art": "klick"
@@ -42647,7 +42647,7 @@
        "art": "glocke",
        "typ": "LN eingegangen (au LN-Prüfer)",
        "an": [],
-       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:409",
+       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:401",
        "soll": true
       }
      ],
@@ -42669,8 +42669,8 @@
       "master"
      ],
      "gesteId": "dateien.rechnungZuordnen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:436",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:428",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:548",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:86",
      "ausloeser": {
       "art": "klick"
@@ -42705,9 +42705,9 @@
       "master"
      ],
      "gesteId": "dateien.lnEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1092",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1382",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1401",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1084",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1374",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1393",
      "ausloeser": {
       "art": "klick"
      },
@@ -42729,9 +42729,9 @@
       "master"
      ],
      "gesteId": "dateien.rechnungZuordnungEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1130",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1433",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1468",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1122",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1425",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1460",
      "ausloeser": {
       "art": "klick"
      },
@@ -42740,7 +42740,7 @@
        "art": "verlauf",
        "typ": "Verlauf de la porte aufheben seulement sous ln:rechnung_aufheben_nr_1206 AN (nr passée)",
        "an": [],
-       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1155"
+       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1147"
       }
      ],
      "quelle": "D4"
@@ -42773,8 +42773,8 @@
       "master"
      ],
      "gesteId": "dateien.tankbelegHochladen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:498",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:490",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:548",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:87",
      "ausloeser": {
       "art": "klick"
@@ -42798,9 +42798,9 @@
       "master"
      ],
      "gesteId": "dateien.tankbelegEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1196",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1473",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1501",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1188",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1465",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1493",
      "ausloeser": {
       "art": "klick"
      },
@@ -42833,8 +42833,8 @@
       "master"
      ],
      "gesteId": "dateien.fotoHinzufuegen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:535",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:556",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:527",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:548",
      "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:93",
      "ausloeser": {
       "art": "klick"
@@ -42871,9 +42871,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoVerschieben",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1062",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1555",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1555",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1054",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1547",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1547",
      "ausloeser": {
       "art": "klick"
      },
@@ -42909,9 +42909,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoLoeschen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:976",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1538",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1552",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:968",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1530",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1544",
      "ausloeser": {
       "art": "klick"
      },
@@ -43002,9 +43002,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoWiederherstellen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1027",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1587",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1597",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1019",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1579",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1589",
      "ausloeser": {
       "art": "klick"
      },
@@ -51315,9 +51315,9 @@
       "master"
      ],
      "gesteId": "leitstand.vorwocheSichern",
-     "geste": "src/modules/zwillingRegler/leitstand/laden.js:297",
+     "geste": "src/modules/zwillingRegler/leitstand/laden.js:311",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:362",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:376",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51337,9 +51337,9 @@
       "master"
      ],
      "gesteId": "leitstand.prognoseSichern",
-     "geste": "src/modules/zwillingRegler/leitstand/laden.js:325",
+     "geste": "src/modules/zwillingRegler/leitstand/laden.js:339",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:363",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:377",
      "ausloeser": {
       "art": "ereignis"
      },

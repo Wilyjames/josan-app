@@ -556,17 +556,17 @@
    ]
   },
   "src/modules/zwillingZustand/n3Emittenten1213.js": {
-   "lignes": 91,
+   "lignes": 96,
    "tranches": [
     [
      1,
      49,
-     "Kopf N3 Emittenten (Schalter n3:q2_reste_1213 aus Schalterkarte): vier Ereignisse für die Abläufe der Migration 20261213661000; projektEreignis (neuer_auftrag, Objekt projekt, gehashte projektKette), baustelleEreignis (baustellenende, gehashter Name), ficheEreignis (aufnahme, person)."
+     "Kopf N3 Emittenten (Schalter n3:q2_reste_1213 aus Schalterkarte): vier Ereignisse für die Abläufe der Migration 20261213661000; projektEreignis (neuer_auftrag, Objekt projekt, gehashte projektKette), baustelleEreignis (baustellenende, gehashter Name), ficheEreignis (aufnahme, person). · Lignes réancrées le 23.12 (diff depuis 111a745709b) ; le contenu du changement n'est pas relu ici."
     ],
     [
      50,
-     91,
-     "nachweisEreignisse: je Dossier der Nachweis-Vorschau ein nachweis_ablauf mit frist = gueltigBis, dedupliziert; n3Emittieren ruft ereignisEinmal (RPC zwilling_ereignis_melden), wirft nie; useNachweisEreignisse emittiert beim Rendern der Vorschau. Erkennung client-seitig beim Geste/Schirm, kein Server-Cron für Nachweis-Ablauf."
+     96,
+     "nachweisEreignisse: je Dossier der Nachweis-Vorschau ein nachweis_ablauf mit frist = gueltigBis, dedupliziert; n3Emittieren ruft ereignisEinmal (RPC zwilling_ereignis_melden), wirft nie; useNachweisEreignisse emittiert beim Rendern der Vorschau. Erkennung client-seitig beim Geste/Schirm, kein Server-Cron für Nachweis-Ablauf. · Lignes réancrées le 23.12 (diff depuis 111a745709b) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

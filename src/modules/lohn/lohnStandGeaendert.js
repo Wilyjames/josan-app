@@ -13,6 +13,8 @@ export function betraegeGeaendert(vorher = [], jetzt = [], idVon) {
   return (vorher || []).flatMap((A) => {
     const n = heute.get(idVon(A));
     if (n && cent(n.brutto) === cent(A.brutto) && cent(n.auszahlung) === cent(A.auszahlung)) return [];
+    // gleiche Auszahlung, anderes Brutto : sonst stünde « 640,00 € → 640,00 € » da
+    if (n && cent(n.auszahlung) === cent(A.auszahlung)) return [{ name: A.name, id: idVon(A), alt: A.brutto, neu: n.brutto, wort: "Brutto" }];
     return [{ name: A.name, id: idVon(A), alt: A.auszahlung, neu: n ? n.auszahlung : null }];
   });
 }
@@ -21,7 +23,7 @@ export const freigabenGeaendert = (zeilen = [], vorher, jetzt) => (zeilen || [])
 
 /** « Piet : 640,00 € → 256,00 € » ; höchstens drei, dann die Zahl. */
 export function geaendertText(liste = [], eur, tt = (s) => s) {
-  const teile = liste.slice(0, 3).map((x) => `${x.name}: ${eur(x.alt)} → ${x.neu == null ? tt("keine Zeile mehr") : eur(x.neu)}`);
+  const teile = liste.slice(0, 3).map((x) => `${x.name}: ${x.wort ? `${tt(x.wort)} ` : ""}${eur(x.alt)} → ${x.neu == null ? tt("keine Zeile mehr") : eur(x.neu)}`);
   if (liste.length > 3) teile.push(`+${liste.length - 3}`);
   return teile.join(" · ");
 }

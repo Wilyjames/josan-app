@@ -656,7 +656,7 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/laden.js": {
-   "lignes": 374,
+   "lignes": 388,
    "tranches": [
     [
      1,
@@ -670,13 +670,13 @@
     ],
     [
      176,
-     279,
-     "leitstandLesen: unter q6An ruft bei jedem Lesen porten.vorwarnungMelden() (Server-Vorwarnung ausgelöst durch Öffnen des Schirms, nicht durch Zeit); liest Plan, state:ln, state:ist (Leitung), LV-Cockpit, Soll, Historie, Fristen, Koordination, Befunde, Vorschuss-Anträge (profil lohn/chefin, ohne Betrag), Ersatz offen, Vorausblick-Fakten, Erreichbarkeit (q1), ln_mail_einstellungen (q1), Messung, LV-Alarme. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici."
+     281,
+     "leitstandLesen: unter q6An ruft bei jedem Lesen porten.vorwarnungMelden() (Server-Vorwarnung ausgelöst durch Öffnen des Schirms, nicht durch Zeit); liest Plan, state:ln, state:ist (Leitung), LV-Cockpit, Soll, Historie, Fristen, Koordination, Befunde, Vorschuss-Anträge (profil lohn/chefin, ohne Betrag), Ersatz offen, Vorausblick-Fakten, Erreichbarkeit (q1), ln_mail_einstellungen (q1), Messung, LV-Alarme. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 111a745709b) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     280,
-     374,
-     "vorwocheSichern schreibt die abgeschlossene Vorwoche einmal in zwilling_kette_woche (RPC zwilling_kette_woche_schreiben), prognoseSichern schreibt die Prognose der nächsten Woche (zwilling_prognose_schreiben) — beide nur wenn Profil chefin/master den Leitstand öffnet (kein Cron: ohne Öffnen keine Historie, keine fünfte Schleife); geteilteLesung entdoppelt; useLeitstandDaten mit Perioden-Jeton (hotfix 1215). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
+     282,
+     388,
+     "vorwocheSichern schreibt die abgeschlossene Vorwoche einmal in zwilling_kette_woche (RPC zwilling_kette_woche_schreiben), prognoseSichern schreibt die Prognose der nächsten Woche (zwilling_prognose_schreiben) — beide nur wenn Profil chefin/master den Leitstand öffnet (kein Cron: ohne Öffnen keine Historie, keine fünfte Schleife); geteilteLesung entdoppelt; useLeitstandDaten mit Perioden-Jeton (hotfix 1215). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 111a745709b) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

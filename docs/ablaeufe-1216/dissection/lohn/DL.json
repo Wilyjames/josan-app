@@ -269,7 +269,40 @@
   "supabase/migrations/20261206120500_netz_profil_empfang.sql",
   "supabase/migrations/20261207070500_netz_profil_teile.sql",
   "supabase/migrations/20261208000500_netz_teile_lohn_darf_audit.sql",
-  "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql"
+  "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql",
+  "src/lib/lohnRecht1223.js",
+  "src/modules/lohn/ausgetretenePersonal.js",
+  "src/modules/lohn/betragLive.jsx",
+  "src/modules/lohn/bueroNachweisEuro.js",
+  "src/modules/lohn/components/LohnSperreBand.jsx",
+  "src/modules/lohn/components/MonatRuhig1223.jsx",
+  "src/modules/lohn/exportGesagt.js",
+  "src/modules/lohn/feiertagSchreiben.js",
+  "src/modules/lohn/freigabeWartet.js",
+  "src/modules/lohn/grundlageFreigabe.js",
+  "src/modules/lohn/grundlageTeile.js",
+  "src/modules/lohn/kette1223/kette.js",
+  "src/modules/lohn/kette1223/lesen.js",
+  "src/modules/lohn/kette1223/ohneBetraege.js",
+  "src/modules/lohn/kette1223/vorbereiten.js",
+  "src/modules/lohn/krankAmAustritt.js",
+  "src/modules/lohn/lohnGeteilt1223.js",
+  "src/modules/lohn/lohnSperren1223.js",
+  "src/modules/lohn/lohnStand.js",
+  "src/modules/lohn/lohnStandGeaendert.js",
+  "src/modules/lohn/monatSchritte1223.js",
+  "src/modules/lohn/monatVorab1223.js",
+  "src/modules/lohn/monatWunsch1223.js",
+  "src/modules/lohn/planTor.js",
+  "src/modules/lohn/pruefassistent.css.txt",
+  "src/modules/lohn/sammelFrisch.js",
+  "src/modules/lohn/satzUngelesen.js",
+  "src/modules/lohn/stunden1224/faelle.js",
+  "src/modules/lohn/stunden1224/setzen.js",
+  "src/modules/lohn/tagBezahlt1224.js",
+  "src/modules/lohn/vertragAbDatum.js",
+  "src/modules/lohn/vertragAbFrage.js",
+  "src/modules/lohn/zeilenLauf1223.js"
  ],
  "stufen": [
   {
@@ -301,10 +334,11 @@
    4,
    5,
    6,
-   7
+   7,
+   8
   ],
-  "fichiers": 268,
-  "lignes": 54111
+  "fichiers": 301,
+  "lignes": 55605
  },
  "gestes": [
   {

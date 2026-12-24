@@ -587,7 +587,7 @@
    "titre_de": "Ablauf-Glocken der Dokumente melden (J-30/J-7)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
-    "src/modules/verwaltung/hooks.js:127",
+    "src/modules/verwaltung/hooks.js:132",
     "src/legacy/App.jsx:1428",
     "src/modules/verwaltung/ablaufBestand.js:140",
     "src/legacy/App.jsx:3718",
@@ -652,7 +652,7 @@
    "titre_de": "Dokument beim Mitarbeiter anfordern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
-    "src/modules/verwaltung/hooks.js:112",
+    "src/modules/verwaltung/hooks.js:117",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:388",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1403",
@@ -787,7 +787,7 @@
    "titre_de": "Standard-Dokumenttypen sicherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
-    "src/modules/verwaltung/hooks.js:119",
+    "src/modules/verwaltung/hooks.js:124",
     "src/legacy/App.jsx:4492",
     "src/modules/verwaltung/repository.js:1408",
     "src/modules/verwaltung/repository.js:1665"
@@ -830,7 +830,7 @@
    "titre_de": "Doppelte Dokumenttypen zusammenführen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
-    "src/modules/verwaltung/hooks.js:120",
+    "src/modules/verwaltung/hooks.js:125",
     "src/modules/verwaltung/repository.js:1745"
    ],
    "ecrit": [
@@ -869,7 +869,7 @@
    "titre_de": "Sensible Daten in die Personalakte trennen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
-    "src/modules/verwaltung/hooks.js:122",
+    "src/modules/verwaltung/hooks.js:127",
     "src/modules/verwaltung/repository.js:553",
     "src/modules/verwaltung/repository.js:555"
    ],
@@ -913,7 +913,7 @@
    "titre_de": "Dokumenttyp anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
-    "src/modules/verwaltung/hooks.js:77",
+    "src/modules/verwaltung/hooks.js:82",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:838",
     "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
     "src/modules/verwaltung/repository.js:563",
@@ -972,7 +972,7 @@
    "titre_de": "Dokumenttyp als Pflicht setzen / aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
-    "src/modules/verwaltung/hooks.js:94",
+    "src/modules/verwaltung/hooks.js:99",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:894",
     "src/modules/verwaltung/repository.js:670",
     "src/modules/verwaltung/repository.js:3473"
@@ -1019,7 +1019,7 @@
    "titre_de": "Dokumenttyp in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:740",
-    "src/modules/verwaltung/hooks.js:78",
+    "src/modules/verwaltung/hooks.js:83",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:900",
     "src/modules/verwaltung/repository.js:698",
     "src/modules/verwaltung/repository.js:3457"
@@ -1063,7 +1063,7 @@
    "titre_de": "Dokumenttyp wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:936",
-    "src/modules/verwaltung/hooks.js:79",
+    "src/modules/verwaltung/hooks.js:84",
     "src/modules/verwaltung/repository.js:730",
     "src/modules/verwaltung/repository.js:3462"
    ],
@@ -1107,7 +1107,7 @@
    "titre_de": "Dokumenttyp endgültig löschen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:945",
-    "src/modules/verwaltung/hooks.js:80",
+    "src/modules/verwaltung/hooks.js:85",
     "src/modules/verwaltung/repository.js:763",
     "src/modules/verwaltung/repository.js:3467"
    ],
@@ -1151,7 +1151,7 @@
    "titre_de": "Funktionen im Unterlagenkasten (Freitext) speichern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
-    "src/modules/verwaltung/hooks.js:145",
+    "src/modules/verwaltung/hooks.js:150",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1237",
     "src/modules/verwaltung/repository.js:3027",
     "src/modules/verwaltung/repository.js:3047",
@@ -1199,7 +1199,7 @@
    "titre_de": "Dokument im Unterlagenkasten erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1145",
-    "src/modules/verwaltung/hooks.js:95",
+    "src/modules/verwaltung/hooks.js:100",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1349",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2553",
     "src/modules/verwaltung/repository.js:774",
@@ -1262,7 +1262,7 @@
    "titre_de": "Dokument kontrollieren (geprüft / unklar / ungültig)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1212",
-    "src/modules/verwaltung/hooks.js:109",
+    "src/modules/verwaltung/hooks.js:114",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1397",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1398",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1399",
@@ -1341,7 +1341,7 @@
    "titre_de": "Dokument entfernen (archivieren)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1174",
-    "src/modules/verwaltung/hooks.js:101",
+    "src/modules/verwaltung/hooks.js:106",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1376",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2649",
     "src/modules/verwaltung/repository.js:920"
@@ -1391,7 +1391,7 @@
    "titre_de": "Archiviertes Dokument wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1442",
-    "src/modules/verwaltung/hooks.js:108",
+    "src/modules/verwaltung/hooks.js:113",
     "src/modules/verwaltung/repository.js:1060"
    ],
    "ecrit": [
@@ -1436,7 +1436,7 @@
    "titre_de": "Dokument endgültig löschen (Art. 17 DSGVO)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1461",
-    "src/modules/verwaltung/hooks.js:103",
+    "src/modules/verwaltung/hooks.js:108",
     "src/modules/verwaltung/repository.js:987",
     "src/modules/verwaltung/repository.js:988",
     "src/modules/verwaltung/repository.js:998"
@@ -1497,7 +1497,7 @@
    "titre_de": "Schulung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1522",
-    "src/modules/verwaltung/hooks.js:128",
+    "src/modules/verwaltung/hooks.js:133",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1635",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1683",
     "src/modules/verwaltung/repository.js:1790",
@@ -1599,7 +1599,7 @@
    "titre_de": "Schulung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1553",
-    "src/modules/verwaltung/hooks.js:129",
+    "src/modules/verwaltung/hooks.js:134",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1685",
     "src/modules/verwaltung/repository.js:1945",
     "src/modules/verwaltung/schulungPose.js:300"
@@ -1648,7 +1648,7 @@
    "titre_de": "Schulung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1721",
-    "src/modules/verwaltung/hooks.js:130",
+    "src/modules/verwaltung/hooks.js:135",
     "src/modules/verwaltung/repository.js:1980",
     "src/modules/verwaltung/schulungPose.js:326"
    ],
@@ -1695,7 +1695,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1787",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1788",
-    "src/modules/verwaltung/hooks.js:113",
+    "src/modules/verwaltung/hooks.js:118",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1934",
     "src/modules/verwaltung/repository.js:2460"
    ],
@@ -1741,7 +1741,7 @@
    "titre_de": "Urlaubsantrag-Vorlage entfernen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1932",
-    "src/modules/verwaltung/hooks.js:116",
+    "src/modules/verwaltung/hooks.js:121",
     "src/modules/verwaltung/repository.js:2495",
     "src/modules/verwaltung/repository.js:2496"
    ],
@@ -1785,7 +1785,7 @@
    "titre_de": "Jahreswechsel eines Urlaubskontos buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
-    "src/modules/verwaltung/hooks.js:141",
+    "src/modules/verwaltung/hooks.js:146",
     "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2011",
     "src/modules/verwaltung/repository.js:2154"
@@ -1830,7 +1830,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1896",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1897",
-    "src/modules/verwaltung/hooks.js:133",
+    "src/modules/verwaltung/hooks.js:138",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2101",
     "src/modules/verwaltung/urlaubSaisieFest.js:51",
     "src/modules/verwaltung/repository.js:2000",
@@ -1880,8 +1880,8 @@
    "titre_de": "Verfall des Vorjahres-Übertrags buchen (01.04)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
-    "src/modules/verwaltung/hooks.js:117",
-    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+    "src/modules/verwaltung/hooks.js:122",
+    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
     "src/modules/verwaltung/repository.js:2515"
    ],
    "ecrit": [
@@ -1929,7 +1929,7 @@
    "titre_de": "Verfall des Übertrags aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2165",
-    "src/modules/verwaltung/hooks.js:118",
+    "src/modules/verwaltung/hooks.js:123",
     "src/modules/verwaltung/repository.js:2547"
    ],
    "ecrit": [
@@ -1968,7 +1968,7 @@
    "titre_de": "Kostenposition erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2224",
-    "src/modules/verwaltung/hooks.js:142",
+    "src/modules/verwaltung/hooks.js:147",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2181",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2369",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2207",
@@ -2051,7 +2051,7 @@
    "titre_de": "Kostenposition in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2249",
-    "src/modules/verwaltung/hooks.js:143",
+    "src/modules/verwaltung/hooks.js:148",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2402",
     "src/modules/verwaltung/repository.js:2938",
     "src/modules/verwaltung/repository.js:2953",
@@ -2100,7 +2100,7 @@
    "titre_de": "Kostenposition wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2454",
-    "src/modules/verwaltung/hooks.js:144",
+    "src/modules/verwaltung/hooks.js:149",
     "src/modules/verwaltung/repository.js:2987",
     "src/modules/verwaltung/repository.js:3000",
     "src/modules/verwaltung/repository.js:3006",
@@ -2187,7 +2187,7 @@
    "titre_de": "Medizinisches Dokument öffnen (protokolliert)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2499",
-    "src/modules/verwaltung/hooks.js:121",
+    "src/modules/verwaltung/hooks.js:126",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2631",
     "src/modules/verwaltung/repository.js:1770"
    ],
@@ -2262,7 +2262,7 @@
    "titre_de": "PSA-Artikel anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2713",
-    "src/modules/verwaltung/hooks.js:146",
+    "src/modules/verwaltung/hooks.js:151",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2811",
     "src/modules/verwaltung/repository.js:3069",
     "src/modules/verwaltung/repository.js:3104",
@@ -2307,7 +2307,7 @@
    "titre_de": "PSA-Artikel in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2731",
-    "src/modules/verwaltung/hooks.js:147",
+    "src/modules/verwaltung/hooks.js:152",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2833",
     "src/modules/verwaltung/repository.js:3125",
     "src/modules/verwaltung/repository.js:3134",
@@ -2351,7 +2351,7 @@
    "titre_de": "PSA-Artikel wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2961",
-    "src/modules/verwaltung/hooks.js:148",
+    "src/modules/verwaltung/hooks.js:153",
     "src/modules/verwaltung/repository.js:3149",
     "src/modules/verwaltung/repository.js:3161",
     "src/modules/verwaltung/repository.js:3571"
@@ -2398,7 +2398,7 @@
    "titre_de": "PSA-Bestellung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2736",
-    "src/modules/verwaltung/hooks.js:149",
+    "src/modules/verwaltung/hooks.js:154",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2892",
     "src/modules/verwaltung/repository.js:3180",
     "src/modules/verwaltung/repository.js:3208",
@@ -2443,7 +2443,7 @@
    "titre_de": "PSA-Bestellung als geliefert buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2743",
-    "src/modules/verwaltung/hooks.js:150",
+    "src/modules/verwaltung/hooks.js:155",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916",
     "src/modules/verwaltung/repository.js:3221",
     "src/modules/verwaltung/repository.js:3244",
@@ -2493,7 +2493,7 @@
    "titre_de": "PSA-Lieferung zurücknehmen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2933",
-    "src/modules/verwaltung/hooks.js:153",
+    "src/modules/verwaltung/hooks.js:158",
     "src/modules/verwaltung/repository.js:3263",
     "src/modules/verwaltung/repository.js:3281",
     "src/modules/verwaltung/repository.js:3587"
@@ -2540,7 +2540,7 @@
    "titre_de": "PSA-Bestellung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2760",
-    "src/modules/verwaltung/hooks.js:151",
+    "src/modules/verwaltung/hooks.js:156",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2935",
     "src/modules/verwaltung/repository.js:3299",
     "src/modules/verwaltung/repository.js:3336",
@@ -2584,7 +2584,7 @@
    "titre_de": "PSA-Bestellung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2985",
-    "src/modules/verwaltung/hooks.js:152",
+    "src/modules/verwaltung/hooks.js:157",
     "src/modules/verwaltung/repository.js:3361",
     "src/modules/verwaltung/repository.js:3382",
     "src/modules/verwaltung/repository.js:3585"
@@ -3859,8 +3859,8 @@
    "id": "statistik.befundAnlegen",
    "titre_de": "Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:345",
-    "src/modules/statistik/components/Wirtschaft.jsx:666",
+    "src/modules/statistik/components/Wirtschaft.jsx:346",
+    "src/modules/statistik/components/Wirtschaft.jsx:671",
     "src/modules/statistik/befunde.js:127",
     "src/modules/statistik/befunde.js:172"
    ],
@@ -3870,7 +3870,7 @@
      "cible": "state:statistik_befunde (befunde[] + nouveau, status offen)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:634)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:637)",
    "bouton": "Befund anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -3911,7 +3911,7 @@
    "id": "statistik.befundAufgabeVerknuepfen",
    "titre_de": "Aufgabe zum Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:711",
+    "src/modules/statistik/components/Wirtschaft.jsx:717",
     "src/modules/statistik/befunde.js:284",
     "src/modules/statistik/befunde.js:301",
     "src/modules/statistik/befunde.js:314"
@@ -3926,7 +3926,7 @@
      "cible": "state:statistik_befunde (status in_arbeit, aufgabeId)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:709)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:715)",
    "bouton": "Aufgabe anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -3960,7 +3960,7 @@
    "id": "statistik.befundAbschliessen",
    "titre_de": "Befund mit Vorher/Nachher abschließen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:738",
+    "src/modules/statistik/components/Wirtschaft.jsx:744",
     "src/modules/statistik/befunde.js:217",
     "src/modules/statistik/befunde.js:237"
    ],
@@ -3970,7 +3970,7 @@
      "cible": "state:statistik_befunde (status abgeschlossen, nachherWert, wirkung)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:731)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:737)",
    "bouton": "Abschließen",
    "declencheur": "clic",
    "suivants": [
@@ -8575,7 +8575,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:409",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:401",
      "quoi": "LN eingegangen (au LN-Prüfer)",
      "devrait": true
     }
@@ -8584,15 +8584,15 @@
    "id": "dateien.lnHochladen",
    "titre_de": "Leistungsnachweis im Baustellen-Postfach hochladen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:395",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:387",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:392",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:396",
     "src/modules/dateien/components/BaustellenPostfach.jsx:400",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:404",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:408",
     "src/modules/dateien/logic.js:544",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1746",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1767",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1769",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1770"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1738",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1759",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1761",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1762"
    ],
    "ecrit": [
     {
@@ -8612,13 +8612,13 @@
      "cible": "plan:week:<tag> croix ln=\"X\" (updateWeek, logic.js:544)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📎 LN hochladen / 🗄 Aus Datencenter importieren",
    "suivants": [
     "dateien.rechnungZuordnen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:85 (DARF_LN) ; src/modules/dateien/components/BaustellenPostfach.jsx:289 rechtOderStandard(\"sonder.postfach_ln\") ; garde src/modules/dateien/components/BaustellenPostfach.jsx:738 useSchreibWache(\"dateien\") ; src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:85 (DARF_LN) ; src/modules/dateien/components/BaustellenPostfach.jsx:281 rechtOderStandard(\"sonder.postfach_ln\") ; garde src/modules/dateien/components/BaustellenPostfach.jsx:730 useSchreibWache(\"dateien\") ; src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "doutes": "Le Teamleiter peut déposer (DARF_LN) mais n'écrit ni plan ni ln : son dépôt reste « zu prüfen » sous ln.box_manuell_nur_ln (l.372). Le dépôt ne sonne chez personne : seul un toast local.",
    "lot": "dateien"
   },
@@ -8633,8 +8633,8 @@
    "id": "dateien.rechnungZuordnen",
    "titre_de": "Rechnung dem Zeitraum zuordnen (Postfach)",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:436",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:441",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:428",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:433",
     "src/modules/dateien/logic.js:556"
    ],
    "ecrit": [
@@ -8647,13 +8647,13 @@
      "cible": "plan:week:<tag> rechnr + re=\"X\" (planSchreiben, logic.js:556)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "🧾 Rechnung zuordnen",
    "suivants": [
     "dateien.rechnungZuordnungEntfernen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:86 (DARF_RECH) ; src/modules/dateien/components/BaustellenPostfach.jsx:290 rechtOderStandard(\"sonder.postfach_rechnung\") ; garde plan logic.js via schreibWacheFehler src/modules/dateien/logic.js:555",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:86 (DARF_RECH) ; src/modules/dateien/components/BaustellenPostfach.jsx:282 rechtOderStandard(\"sonder.postfach_rechnung\") ; garde plan logic.js via schreibWacheFehler src/modules/dateien/logic.js:555",
    "doutes": "La croix RE n'est posée que si le profil écrit le plan : lnb ne l'écrit pas (P016-F5), donc la Zuordnung existe sans croix pour lnb.",
    "lot": "dateien"
   },
@@ -8669,10 +8669,10 @@
    "id": "dateien.tankbelegHochladen",
    "titre_de": "Tankbeleg im Baustellen-Postfach hochladen und zuordnen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:498",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1720",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1727",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:503"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:490",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1712",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1719",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:495"
    ],
    "ecrit": [
     {
@@ -8688,13 +8688,13 @@
      "cible": "lnManagementRepository.tankbelegMehrfachZuordnen → state:tankbelegzuordnung (ln/managementRepository.js:1224)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📎 Tankbeleg hochladen",
    "suivants": [
     "dateien.tankbelegEntfernen"
    ],
    "profil": "kraftstoff",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:87 (DARF_TANK) ; src/modules/dateien/components/BaustellenPostfach.jsx:291 rechtOderStandard(\"sonder.postfach_tankbeleg\") ; second Beleg : darfDoppelbelegFreigeben src/modules/dateien/components/BaustellenPostfach.jsx:1722 ; src/lib/roles.js:1255 (kraftstoff)",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:87 (DARF_TANK) ; src/modules/dateien/components/BaustellenPostfach.jsx:283 rechtOderStandard(\"sonder.postfach_tankbeleg\") ; second Beleg : darfDoppelbelegFreigeben src/modules/dateien/components/BaustellenPostfach.jsx:1714 ; src/lib/roles.js:1255 (kraftstoff)",
    "doutes": "Le DOPPELBELEG refusé sonne chez le Kraftstoff-Manager côté repository (commentaire l.1707) — non vérifié dans ce lot.",
    "lot": "dateien"
   },
@@ -8722,7 +8722,7 @@
    "id": "dateien.fotoHinzufuegen",
    "titre_de": "Baustellen-Foto hochladen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:535",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:527",
     "src/modules/dateien/repository.js:401"
    ],
    "ecrit": [
@@ -8735,14 +8735,14 @@
      "cible": "state:baustellenfotos"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📷 Foto hochladen",
    "suivants": [
     "dateien.fotoVerschieben",
     "dateien.fotoLoeschen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:93 (DARF_FOTO) ; src/modules/dateien/components/BaustellenPostfach.jsx:292 ; porte src/modules/dateien/repository.js:376 darfDateien → src/lib/roles.js:1338 (dateien)",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:93 (DARF_FOTO) ; src/modules/dateien/components/BaustellenPostfach.jsx:284 ; porte src/modules/dateien/repository.js:376 darfDateien → src/lib/roles.js:1338 (dateien)",
    "doutes": "La cloche va à TOUTE l'Einsatzleitung (dispo:einsatzleiter), y compris à l'auteur.",
    "lot": "dateien"
   },
@@ -8764,8 +8764,8 @@
    "id": "dateien.fotoLoeschen",
    "titre_de": "Baustellen-Foto in den Papierkorb legen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:976",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:999",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:968",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:991",
     "src/modules/dateien/repository.js:483",
     "src/modules/dateien/repository.js:524",
     "src/modules/dateien/repository.js:802"
@@ -8780,14 +8780,14 @@
      "cible": "statusEntfernen (state:dateien_status)"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1538)",
+   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1530)",
    "bouton": "🗑 entfernen",
    "suivants": [
     "dateien.fotoWiederherstellen",
     "dateien.statusEntfernen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1552 (canFoto && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:747 nichtSchreiben ; porte src/modules/dateien/repository.js:464 darfDateien",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1544 (canFoto && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:739 nichtSchreiben ; porte src/modules/dateien/repository.js:464 darfDateien",
    "doutes": "korbOhneFantome (l.802) est le nettoyage d'un rejeu croisé, rangé ici.",
    "lot": "dateien"
   },
@@ -8815,8 +8815,8 @@
    "id": "dateien.fotoWiederherstellen",
    "titre_de": "Baustellen-Foto aus dem Papierkorb zurückholen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1027",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1034",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1019",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1026",
     "src/modules/dateien/repository.js:588",
     "src/modules/dateien/repository.js:603",
     "src/modules/dateien/repository.js:604"
@@ -8827,11 +8827,11 @@
      "cible": "state:baustellenfotos + state:baustellenfotos_papierkorb"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos › Papierkorb (src/modules/dateien/components/BaustellenPostfach.jsx:1587)",
+   "ecran": "BaustellenPostfach › Fotos › Papierkorb (src/modules/dateien/components/BaustellenPostfach.jsx:1579)",
    "bouton": "↩ Wiederherstellen",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1597 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:574 darfDateien",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1589 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:574 darfDateien",
    "lot": "dateien"
   },
   {
@@ -8858,8 +8858,8 @@
    "id": "dateien.fotoVerschieben",
    "titre_de": "Baustellen-Foto in ein anderes Postfach verschieben",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1062",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1074",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1054",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1066",
     "src/modules/dateien/repository.js:685"
    ],
    "ecrit": [
@@ -8868,11 +8868,11 @@
      "cible": "state:baustellenfotos (deux Kästen)"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1555)",
+   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1547)",
    "bouton": "↪ verschieben / Verschieben",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1555 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:667 darfDateien",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1547 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:667 darfDateien",
    "lot": "dateien"
   },
   {
@@ -8886,10 +8886,10 @@
    "id": "dateien.lnEntfernen",
    "titre_de": "Leistungsnachweise einer Baustelle entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1092",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1110",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1114",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1115"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1084",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1102",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1106",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1107"
    ],
    "ecrit": [
     {
@@ -8901,13 +8901,13 @@
      "cible": "plan:week:<tag> ln=\"\" (planSchreiben)"
     }
    ],
-   "ecran": "BaustellenPostfach › Leistungsnachweise & Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1382)",
+   "ecran": "BaustellenPostfach › Leistungsnachweise & Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1374)",
    "bouton": "🗑 LN entfernen",
    "suivants": [
     "dateien.lnHochladen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1401 (canLn && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:966 rechtOderStandard(\"sonder.postfach_ln\") ; src/lib/roles.js:1159",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1393 (canLn && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:958 rechtOderStandard(\"sonder.postfach_ln\") ; src/lib/roles.js:1159",
    "doutes": "Les croix LN effacées ne reviennent pas avec la restauration du Papierkorb LN : à reposer à la main (texte l.1091).",
    "lot": "dateien"
   },
@@ -8920,7 +8920,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1155",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1147",
      "quoi": "Verlauf de la porte aufheben seulement sous ln:rechnung_aufheben_nr_1206 AN (nr passée)",
      "devrait": false
     }
@@ -8929,9 +8929,9 @@
    "id": "dateien.rechnungZuordnungEntfernen",
    "titre_de": "Rechnungs-Zuordnung einer Baustelle entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1130",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1155",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1156"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1122",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1147",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1148"
    ],
    "ecrit": [
     {
@@ -8943,13 +8943,13 @@
      "cible": "plan:week:<tag> rechnr=\"\" re=\"\""
     }
    ],
-   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1433)",
+   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1425)",
    "bouton": "🗑 Rechnungs-Zuordnung entfernen",
    "suivants": [
     "dateien.rechnungZuordnen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1468 (canRech && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:967",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1460 (canRech && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:959",
    "doutes": "Sans corbeille (irréversible). Sous la clé AUS un Kasten sans entrée state:rechnungzuordnung sort muet (postfachRechnungAufheben.js:5).",
    "lot": "dateien"
   },
@@ -8965,10 +8965,10 @@
    "id": "dateien.tankbelegEntfernen",
    "titre_de": "Tankbeleg aus dem Baustellen-Postfach entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1196",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1221",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1225",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1230"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1188",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1213",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1217",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1222"
    ],
    "ecrit": [
     {
@@ -8980,11 +8980,11 @@
      "cible": "lnManagementRepository.tankbelegDateiLoeschen / tankbelegAufheben → state:tankbelegzuordnung"
     }
    ],
-   "ecran": "BaustellenPostfach › Kraftstoff & Tankbelege (src/modules/dateien/components/BaustellenPostfach.jsx:1473)",
+   "ecran": "BaustellenPostfach › Kraftstoff & Tankbelege (src/modules/dateien/components/BaustellenPostfach.jsx:1465)",
    "bouton": "🗑 (Tankbeleg entfernen)",
    "suivants": [],
    "profil": "kraftstoff",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1501 (canTank && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:968 ; src/lib/roles.js:1255",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1493 (canTank && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:960 ; src/lib/roles.js:1255",
    "lot": "dateien"
   },
   {
@@ -17881,7 +17881,7 @@
      "profil": "verwaltung",
      "ecran": "Sentinelle UebertragVerfallWaechter montée dans l'App (src/legacy/App.jsx:5568) ; onglet Urlaub (src/modules/verwaltung/components/VerwaltungBereich.jsx:1830)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
      "stufen": {
       "1": "signaler à la Verwaltung qu'il faudrait : Verfall des Resturlaubs (01.04) dokumentieren",
       "2": "proposer « Verfall des Resturlaubs (01.04) dokumentieren » pré-rempli, un clic l'accepte",
@@ -17890,10 +17890,10 @@
       "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Verfall des Resturlaubs (01.04) dokumentieren »"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
-      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
-      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
-      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44) quel que soit le niveau réglé",
       "5": "Regler ohne Wirkung"
      }
     },
@@ -18004,7 +18004,7 @@
      "profil": "verwaltung",
      "ecran": "Coquille Dispo (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:30) / Urlaub (effet VB:1815)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 (sentinelle, clé LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:1830 (effet de l'écran Urlaub)",
+     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 (sentinelle, clé LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:1830 (effet de l'écran Urlaub)",
      "stufen": {
       "1": "bandeau « Verfall gebucht »",
       "2": "—",
@@ -18016,7 +18016,7 @@
       "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2145",
       "2": "Regler ohne Wirkung — nicht gelesen : le Verfall se booke sans proposition quel que soit le niveau",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
-      "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+      "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
      },
      "frist": "01.04 (uebertragVerfaelltAm, src/modules/verwaltung/logic.js:1332)"
@@ -20916,7 +20916,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:320)",
+      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:321)",
       "schwelle": "Beitrag « bestätigt » (acte nommé) sur Baustelle en déficit, sans Befund ouvert identique ; une hypothèse reste proposée",
       "sichtbar": "cloche statistik_befund au porteur + Verlauf befund_angelegt",
       "zurueck": "befundZuruecknehmen src/modules/statistik/befunde.js:190"
@@ -20943,7 +20943,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:709)",
+      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:715)",
       "schwelle": "tout Befund offen non zurückgenommen reçoit sa tâche (idempotente par clientRequestId)",
       "sichtbar": "cloche wichtig au porteur (befunde.js:319)",
       "zurueck": "aufgabeTrennen src/modules/statistik/befunde.js:329"
@@ -25910,14 +25910,14 @@
     {
      "geste": "dateien.lnHochladen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
       "daten": "state:ln (BaustellenPostfach.jsx:357), cibles ablageZiele (logic.js:493), pièce entrante (Datencenter / canal)",
       "schwelle": "une seule cible non storniert, pas de LN geprüft sur le jour (lnZieleTeilen logic.js:614)",
       "sichtbar": "toast + LN « zu prüfen » au LnPostfach",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1110 (dateiLoeschen → Papierkorb LN)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1102 (dateiLoeschen → Papierkorb LN)"
      },
      "stufen": {
       "1": "cloche : « LN pour Kasten X arrivé, non rangé »",
@@ -25937,14 +25937,14 @@
     {
      "geste": "dateien.rechnungZuordnen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
       "daten": "rechnreg (ausgangNummern, BaustellenPostfach.jsx:313) et A-Nr du Kasten",
       "schwelle": "une seule Nr. du registre dont l'A-Nr correspond et LN coché sur tous les jours",
       "sichtbar": "ligne 🧾 + chip doppelt (l.1438)",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1155 (aufheben)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1147 (aufheben)"
      },
      "stufen": {
       "1": "signaler un Kasten LN complet sans Rechnung",
@@ -25970,7 +25970,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "pièce LN reçue (papier, Datencenter) pour un Kasten du plan",
-    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:348"
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:340"
    },
    "erkennung": {
     "heute": null,
@@ -25980,29 +25980,29 @@
     {
      "art": "kv",
      "typ": "state:ln",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:395",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:387",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "ln_eingang",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:409",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:401",
      "soll": true
     }
    ],
-   "endSignal": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:443)",
+   "endSignal": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:435)",
    "regler": {
     "wo": [
      "src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)",
-     "src/modules/dateien/components/BaustellenPostfach.jsx:380 schalter ln.box_manuell_nur_ln",
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1155 ln:rechnung_aufheben_nr_1206"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:372 schalter ln.box_manuell_nur_ln",
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1147 ln:rechnung_aufheben_nr_1206"
     ],
     "granularite": "aucun"
    },
    "kette": "rien ne le démarre : chaque pas attend un clic, aucun niveau lu",
    "schutz": [
     {
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:368",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:360",
      "plafond": "garde-fou : Ja exigé pour remplacer un LN geprüft",
      "quoi": "frage « Geprüften Leistungsnachweis ersetzen? »"
     }
@@ -26084,7 +26084,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "erreur de dépôt constatée dans le dossier",
-    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1402"
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1394"
    },
    "erkennung": {
     "heute": null,
@@ -26094,21 +26094,21 @@
     {
      "art": "verlauf",
      "typ": "aufheben (sous clé nr)",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1155",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1147",
      "soll": false
     }
    ],
    "endSignal": null,
    "regler": {
     "wo": [
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1155 ln:rechnung_aufheben_nr_1206"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1147 ln:rechnung_aufheben_nr_1206"
     ],
     "granularite": "aucun"
    },
    "kette": "rien ne le démarre",
    "schutz": [
     {
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1151",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1143",
      "plafond": "garde-fou : Grund exigé",
      "quoi": "motif obligatoire"
     }
@@ -26129,14 +26129,14 @@
     {
      "geste": "dateien.tankbelegHochladen",
      "profil": "kraftstoff",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
       "daten": "Beleg (montant betragAus l.172), cibles ablageZiele",
       "schwelle": "montant lisible, cible unique, pas DOPPELBELEG",
       "sichtbar": "toast + ligne ⛽ du dossier",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1221 (Papierkorb Tankbelege)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1213 (Papierkorb Tankbelege)"
      },
      "stufen": {
       "1": "cloche : Beleg reçu sans Kasten",
@@ -26188,7 +26188,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "ticket de carburant déposé",
-    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:457"
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:449"
    },
    "erkennung": {
     "heute": null,
@@ -26198,14 +26198,14 @@
     {
      "art": "kv",
      "typ": "state:tankbelegzuordnung",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:503",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:495",
      "soll": false
     }
    ],
-   "endSignal": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:503)",
+   "endSignal": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:495)",
    "regler": {
     "wo": [
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1722 darfDoppelbelegFreigeben"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1714 darfDoppelbelegFreigeben"
     ],
     "granularite": "aucun"
    },
@@ -26233,7 +26233,7 @@
     {
      "geste": "dateien.fotoHinzufuegen",
      "profil": "einsatzleiter",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:556) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -26352,7 +26352,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "photo de chantier prise",
-    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:525"
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:517"
    },
    "erkennung": {
     "heute": "src/modules/dateien/repository.js:442 (cloche à l'arrivée)",
@@ -36364,7 +36364,7 @@
   },
   {
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1020"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1012"
    ],
    "raison": "fotoPapierkorb : lecture de la corbeille.",
    "lot": "dateien"
@@ -36897,7 +36897,7 @@
    "lot": "dateien"
   },
   {
-   "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:404",
+   "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:396",
    "quoi": "lnPlanMarkeSetzen et alsErhalten sont sur une même ligne sans accolades : seul lnPlanMarkeSetzen dépend de lnPruefer, alsErhalten part même pour un dépôt « zu prüfen ».",
    "lot": "dateien"
   },
@@ -37344,17 +37344,17 @@
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:408",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:400",
    "raison": "setLnState (spiegelSchreiben state:ln)",
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1746",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1738",
    "raison": "lnPapierOhnePlantagAblegen",
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1767",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1759",
    "raison": "lnPapierMehrfachAblegen",
    "lot": "dateien"
   },
@@ -40615,7 +40615,7 @@
    "schritt": 5,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)",
    "lot": "verwaltungB"
   },
   {
@@ -40623,7 +40623,7 @@
    "schritt": 5,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)",
    "lot": "verwaltungB"
   },
   {
@@ -40631,7 +40631,7 @@
    "schritt": 5,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)",
    "lot": "verwaltungB"
   },
   {
@@ -40639,7 +40639,7 @@
    "schritt": 5,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)",
    "lot": "verwaltungB"
   },
   {
@@ -40647,7 +40647,7 @@
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)",
    "lot": "verwaltungB"
   },
   {
