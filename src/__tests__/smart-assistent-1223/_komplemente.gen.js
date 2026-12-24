@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 39 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 41 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["bueroBefehl, bueroLesen, mitBueroTueren } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -21,6 +21,10 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "0 = weltJetzt(); const e = frageStellen(q, kontext, w0);   //"]),
   Object.freeze([" const jaRef = useRef(false);\n  // JOSAN HANDELN 3 : le livre des ordres change aussi quand un AUTRE appareil écrit ; les ordres qu une app fermée a laissés « offen » se soldent.\n  useEffect(() => {\n    if (!gross || !kontoHandelnAn()) return undefined;\n    const neu = () => { verwaisteLaeufeSchliessen(sp); setAuftraege(auftraegeLesen(sp)); };\n    window.addEventListener(KONTO_EREIGNIS, neu); const t = setTimeout(neu, 0);\n    return () => { window.removeEventListener(KONTO_EREIGNIS, neu); clearTimeout(t); };\n  }, [gross, sp]);",
     ""]),
+  Object.freeze(["fragen.an()) fragen.zeigen(); /* un seul saut, après le dessin : deux sauts bloquaient l'écran (S1-FRAGEN) */ else if (gross && faden.length && ",
+    ""]),
+  Object.freeze(["gth, gross, fragen",
+    "gth, gross"]),
   Object.freeze([", vorbereitung = null, entwurfId = null",
     ""]),
   Object.freeze([" if (!befehlStatt && !vorbereitung && kontoHandelnAn() && willZurueck(q)) { zuletztZurueck(q); return; }",

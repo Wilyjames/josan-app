@@ -18,13 +18,14 @@ export const GESEHEN_MS = 60 * 60 * 1000;
 
 let zuletzt = 0;
 /** Les clés de ce passage existent encore. Au plus une fois par heure et par session ; jamais d'exception. → vrai si le serveur l'a pris. */
-export async function gesehenMelden(schluessel, porten, { jetzt = Date.now(), lies = schalterAn } = {}) {
+export async function gesehenMelden(schluessel, porten, { jetzt = Date.now(), lies = schalterAn, ganz = true } = {}) {
   if (!aufraeumenAn(lies) || !porten || typeof porten.gesehen !== "function" || (zuletzt && jetzt - zuletzt < GESEHEN_MS)) return false;
   const keys = [...new Set((schluessel || []).map((k) => String(k || "").trim()).filter(Boolean))];
   if (!keys.length) return false;
   zuletzt = jetzt;
   try {
     for (let i = 0; i < keys.length; i += 1000) { const r = await porten.gesehen({ p_schluessel: keys.slice(i, i + 1000) }); if (!r || r.fehler) { zuletzt = 0; return false; } }
+    if (!ganz) zuletzt = 0;   // une lecture est tombée : le passage suivant redit ce qui manquait
     return true;
   } catch { zuletzt = 0; return false; }
 }
