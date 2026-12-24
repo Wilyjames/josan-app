@@ -7,6 +7,7 @@ import { kv } from "./grund.js";
 
 import { ansichtenVon } from "../../../../lib/roles.js";
 import { darfLohnGeld } from "../../../../lib/assistent/wissen/fragen/leser/lohnGeld.js";
+import { UEZ_NAME_GENAU } from "../../../../lib/lohn.js";
 import { lohnGeldMonate } from "../../../../lib/assistent/wissen/fragen/index.js";
 
 const O = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : null);
@@ -39,8 +40,11 @@ export const QUELLEN = {
     const { mk, vor } = lohnGeldMonate(f), B = await lohnBuchLesen(vor, mk);
     if (!B || !B.monate || !B.monate[mk] || leseFehlerFuer([...LOHN_QUELLEN, "state:lohnkonfig", "state:verwaltung", LOHN_FREIGABE_KEY, ...Object.values(LOHN_MONAT_LAGER)]) || planZeitraumUngelesen([], `${vor}-01`, `${mk}-28`)) return null;
     const FELDER = ["count", "netMin", "grund", "zuschlagSum", "katBetrag", "mindest", "azkAuszahlung", "ausgleich", "vma", "brutto", "abzuege", "auszahlung", "rundung", "ohneSatz"];
+    // Les retenues par origine (le premier mot du libellé, écrit par abzuegeJeMitarbeiter) et les heures portant l'Überstunden-Zuschlag : déjà sur la ligne de l'écran.
+    const je = (A) => (A.abzugPositionen || []).reduce((o, p) => { const k = String((p && p.bezeichnung) || "").split(" ·")[0].trim(); if (k) o[k] = Math.round(((o[k] || 0) + (+p.betrag || 0)) * 100) / 100; return o; }, {});
+    const uezStd = (A) => Object.values(A.zuschlaege || {}).reduce((h, z) => (z && UEZ_NAME_GENAU.test(z.name || "") ? h + (+z.h || 0) : h), 0);
     const monat = (m) => { const r = B.monate[m]; if (!r) return null; const zahlen = (A) => Object.fromEntries(FELDER.map((k) => [k, +(A && A[k]) || 0]));
-      return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
+      return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), abzugJe: je(A), uezStd: uezStd(A), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
     return { mk, vor, jetzt: monat(mk), davor: monat(vor), frueherFehlt: planWochenFehlen([]) };
   },
 };

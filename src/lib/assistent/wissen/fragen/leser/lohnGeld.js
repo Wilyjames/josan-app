@@ -26,6 +26,38 @@ const zeileVon = (x, M) => (M ? M.zeilen.filter((z) => istPerson(x, z.name, z.ma
 const ohneSatz = (x, M, z) => (x.f.person ? z.ohneSatz : M.zeilen.reduce((n, e) => n + e.ohneSatz, 0));
 const doppelt = (x) => satz(`${x.f.person} steht mehrmals in der Abrechnung. Bitte im Lohn-Monat ansehen.`, [], { ziel: MONAT });
 const G = ["lohnGeld"];
+const nettoSatz = (x) => (/\bnetto/i.test(x.f.roh || "") ? "Das Netto nach Steuern rechnet das Steuerbüro, nicht die App." : "");
+const bisherWort = (x) => (laeuft(x, x.q.lohnGeld.mk) ? " bisher" : "");
+
+/** « Wer verdient mehr als im letzten Monat? », « Wer kriegt zu viel? » : la différence de deux mois finis, par personne. Zu viel, c'est un humain qui le dit. */
+function vergleichAntwort(x) {
+  const { mk, vor, jetzt, davor } = x.q.lohnGeld, neu = monatWort(mk), alt = monatWort(vor), weniger = /weniger|wenig\b/.test(x.f.text), urteil = /^vergleich zu\b/.test(x.f.text), je = new Map(davor.zeilen.map((z) => [z.maId || z.name, z]));
+  const paare = jetzt.zeilen.map((n) => ({ n, a: je.get(n.maId || n.name) })), gut = paare.filter((p) => p.a && !p.n.ohneSatz && !p.a.ohneSatz), ohne = paare.length - gut.length;
+  const l = gut.map((p) => ({ name: p.n.name, d: rund(p.n.auszahlung - p.a.auszahlung), n: p.n.auszahlung, a: p.a.auszahlung })).filter((e) => (weniger ? e.d < 0 : e.d > 0)).sort((p, r) => Math.abs(r.d) - Math.abs(p.d) || p.name.localeCompare(r.name)), wort = weniger ? "weniger" : "mehr";
+  const grenze = [urteil ? `Ob ein Betrag zu ${weniger ? "niedrig" : "hoch"} ist, entscheidet ein Mensch.` : "", ohne ? `${zahlWort(ohne, "Person ist", "Personen sind")} nicht verglichen: Es fehlt ein Stundensatz oder die Abrechnung im ${alt}.` : "", x.f.zeit.genannt ? "" : `${monatWort(x.heute.slice(0, 7))} läuft noch, verglichen ist der letzte fertige Monat.`, frueher(x) || grenzeVon(jetzt, davor)].filter(Boolean).join(" ");
+  if (!gut.length) return satz(`${neu}: Der Vergleich mit ${alt} geht bei keiner Person.`, [], { ziel: MONAT, grenze });
+  return satz(`${neu}: ${l.length ? zahlWort(l.length, "Person bekommt", "Personen bekommen") : "Niemand bekommt"} ${wort} als im ${alt}.`, l.map((e) => ({ text: `${e.name}: ${euro(Math.abs(e.d))} ${wort} (${euro(e.n)}, davor ${euro(e.a)})`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze });
+}
+const ARTEN = [["Kraftstoff", /kraftstoff|sprit|benzin|diesel/], ["Vorschuss", /vorsch/], ["Fuhrpark", /schaden|schäden|fuhrpark/]];
+/** Trois listes du mois pour toute la maison : les colonnes de l'écran, jamais un taux ; une absence payée ne dit pas son motif. */
+const LOHN_LISTEN = {
+  abzuege(x) {
+    const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), art = (ARTEN.find(([, re]) => re.test(x.f.text.toLowerCase())) || [])[0] || null, von = (z) => rund(art ? (z.abzugJe || {})[art] || 0 : z.abzuege), was = art ? `Abzüge für ${art}` : "Abzüge";
+    if (art && jetzt.nichtGelesen.includes(art)) return { gemessen: false, kopf: `${was} im ${wort}: nicht gelesen.`, zeilen: [], grenze: "Das ist keine Null.", ziel: MONAT };
+    const l = jetzt.zeilen.filter((z) => istPerson(x, z.name, z.maId)).map((z) => ({ z, b: von(z) })).filter((e) => e.b).sort((a, b) => b.b - a.b || a.z.name.localeCompare(b.z.name)), summe = rund(l.reduce((s, e) => s + e.b, 0));
+    const teile = (z) => (art ? "" : ARTEN.map(([k]) => [k, rund((z.abzugJe || {})[k] || 0)]).filter(([, b]) => b).map(([k, b]) => `${k} ${b < 0 ? `plus ${euro(-b)}` : euro(b)}`).join(", ")), grenze = [grenzeVon(jetzt), "Gezählt sind bestätigte Abzüge."].filter(Boolean).join(" ");
+    if (!l.length) return satz(`${wort}:${bisherWort(x)} ${art ? `kein Abzug für ${art}` : "keine Abzüge"}.`, [], { ziel: MONAT, grenze });
+    return satz(`${wort}:${bisherWort(x)} ${euro(summe)} ${was} bei ${zahlWort(l.length, "Person", "Personen")}.`, l.map((e) => ({ text: `${e.z.name}: ${e.b < 0 ? `${euro(-e.b)} zurück` : euro(e.b)}${teile(e.z) ? ` (${teile(e.z)})` : ""}`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze });
+  },
+  fortzahlung(x) {
+    const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), l = jetzt.zeilen.filter((z) => z.katBetrag > 0 && istPerson(x, z.name, z.maId)).sort((a, b) => b.katBetrag - a.katBetrag || a.name.localeCompare(b.name)), summe = rund(l.reduce((s, z) => s + z.katBetrag, 0));
+    return satz(l.length ? `${wort}:${bisherWort(x)} ${euro(summe)} für bezahlte Abwesenheit bei ${zahlWort(l.length, "Person", "Personen")}.` : `${wort}:${bisherWort(x)} keine bezahlte Abwesenheit.`, l.map((z) => ({ text: `${z.name}: ${euro(z.katBetrag)}`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze: `Den Grund einer Abwesenheit nenne ich nicht. ${BUERO}` });
+  },
+  ueberstunden(x) {
+    const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), Z = jetzt.zeilen.filter((z) => istPerson(x, z.name, z.maId)), l = Z.filter((z) => z.uezStd > 0).sort((a, b) => b.uezStd - a.uezStd || a.name.localeCompare(b.name)), ohne = Z.reduce((n, z) => n + z.ohneSatz, 0), std = (h) => stunden(Math.round(h * 60));
+    return satz(l.length ? `${wort}: ${l.length === 1 ? "1 Person hat" : `${l.length} Personen haben`}${bisherWort(x)} bezahlte Überstunden, zusammen ${std(l.reduce((s, z) => s + z.uezStd, 0))}.` : `${wort}: Niemand hat${bisherWort(x)} bezahlte Überstunden.`, l.map((z) => ({ text: `${z.name}: ${std(z.uezStd)}`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze: [ohne ? `${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Stundensatz, dort rechnet der Lohn keine Überstunden.` : "", "Gezählt sind Stunden mit Überstunden-Zuschlag im Lohn-Monat.", BUERO].filter(Boolean).join(" ") });
+  },
+};
 
 /** « Spesen » : la Verpflegung du Lohn-Monat, la même somme que la ligne « Verpflegung » de l'écran. */
 export function verpflegungAntwort(x) {
@@ -45,6 +77,7 @@ export const LOHN_GELD = {
       const { mk, vor, jetzt, davor } = x.q.lohnGeld, neu = monatWort(mk), alt = monatWort(vor);
       if (laeuft(x, mk)) return satz(`${neu} läuft noch. Der Vergleich mit ${alt} geht erst am Monatsende.`, [], { ziel: MONAT });
       if (!davor) return { gemessen: false, kopf: `${alt}: nicht gelesen.`, zeilen: [], grenze: "Ohne den Monat davor kann ich nicht vergleichen.", ziel: MONAT };
+      if (/^vergleich\b/.test(x.f.text) && !x.f.person) return vergleichAntwort(x);
       const a = x.f.person ? zeileVon(x, davor) : [davor.summe], n = x.f.person ? zeileVon(x, jetzt) : [jetzt.summe], wer = x.f.person || "Alle Personen der Baustellen";
       if (a.length > 1 || n.length > 1) return doppelt(x);
       if (!a.length && !n.length) return satz(`${wer} hat in ${alt} und ${neu} keine Abrechnung bei den Baustellen.`, [], { ziel: MONAT, grenze: BUERO });
@@ -56,7 +89,7 @@ export const LOHN_GELD = {
       const zeilen = teile.map((t) => ({ text: `${t.wort}: ${euro(Math.abs(t.d))} ${t.k === "abzuege" ? (t.d < 0 ? "höher" : "niedriger") : t.d > 0 ? "mehr" : "weniger"} (${euro(t.n)}, davor ${euro(t.a)})`, ziel: MONAT }));
       if (min || sch) zeilen.push({ text: `Gearbeitet: ${stunden(N.netMin)} in ${zahlWort(N.count, "Schicht", "Schichten")}, davor ${stunden(A.netMin)} in ${zahlWort(A.count, "Schicht", "Schichten")}`, ziel: MONAT });
       const erster = teile[0], grund = !erster ? "" : ` Der größte Grund: ${erster.k === "abzuege" ? (erster.d < 0 ? "höhere Abzüge" : "niedrigere Abzüge") : erster.k === "grund" && min && (min > 0) === (erster.d > 0) ? `${min > 0 ? "mehr" : "weniger"} gearbeitete Stunden` : erster.wort}.`;
-      return satz(d ? `${wer}: Im ${neu} sind es ${euro(Math.abs(d))} ${d > 0 ? "mehr" : "weniger"} als im ${alt} (${euro(N.auszahlung)} statt ${euro(A.auszahlung)}).${grund}` : `${wer}: Der ${neu} und der ${alt} sind gleich hoch, ${euro(N.auszahlung)}.`, zeilen, { ziel: MONAT, grenze: frueher(x) || grenzeVon(jetzt, davor) || "Auszahlung heißt hier: vor Steuern und Sozialabgaben." });
+      return satz(d ? `${wer}: Im ${neu} sind es ${euro(Math.abs(d))} ${d > 0 ? "mehr" : "weniger"} als im ${alt} (${euro(N.auszahlung)} statt ${euro(A.auszahlung)}).${grund}` : `${wer}: Der ${neu} und der ${alt} sind gleich hoch, ${euro(N.auszahlung)}.`, zeilen, { ziel: MONAT, grenze: [frueher(x) || grenzeVon(jetzt, davor) || "Auszahlung heißt hier: vor Steuern und Sozialabgaben.", nettoSatz(x)].filter(Boolean).join(" ") });
     },
   },
   "lohn-f14": {
@@ -65,6 +98,7 @@ export const LOHN_GELD = {
       if (nurEinMonat(x)) return rueckfrage("Ich rechne immer nur einen Monat. Für welchen Monat?");
       const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), bisher = laeuft(x, mk) ? " bisher" : "", Z = x.f.person ? zeileVon(x, jetzt) : [jetzt.summe];
       if (Z.length > 1) return doppelt(x);
+      const sonder = (/^(abzuege|fortzahlung|ueberstunden)\b/.exec(x.f.text) || [])[1]; if (sonder) return LOHN_LISTEN[sonder](x);
       if (/rangliste/.test(x.f.text) && !x.f.person && jetzt.zeilen.length) {   // « Wer verdient am meisten? » : l'Auszahlung de l'écran, jamais un taux ; qui n'a pas de Stundensatz est nommé, pas classé
         const l = jetzt.zeilen.filter((z) => !z.ohneSatz).sort((a, b) => (x.f.wenig ? a.auszahlung - b.auszahlung : b.auszahlung - a.auszahlung) || a.name.localeCompare(b.name)), ohne = jetzt.zeilen.length - l.length; if (!l.length) return satz(`${wort}: Das lässt sich nicht sagen, es fehlen Stundensätze.`, [], { ziel: MONAT });
         const vorn = l.filter((z) => z.auszahlung === l[0].auszahlung).map((z) => z.name);
@@ -86,7 +120,7 @@ export const LOHN_GELD = {
       return satz(`${wer}, ${wort}:${bisher}${ohne ? " mindestens" : ""} ${euro(A.auszahlung)}.`,
         [...TEILE.filter(([k]) => A[k]).map(([k, w]) => ({ text: `${w}: ${k !== "abzuege" ? euro(A[k]) : A[k] < 0 ? `plus ${euro(-A[k])}, war zu viel abgezogen` : `minus ${euro(A[k])}`}`, ziel: MONAT })), { text: `Gearbeitet: ${stunden(A.netMin)} in ${zahlWort(A.count, "Schicht", "Schichten")}`, ziel: MONAT },
           ...(ohne ? [{ text: `${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Stundensatz: Der Betrag ist zu niedrig`, ziel: MONAT }] : []), ...(x.f.person ? [{ text: A.frei ? "Lohn ist freigegeben" : "Lohn ist noch nicht freigegeben", ziel: MONAT }] : [])],
-        { ziel: MONAT, grenze: frueher(x) || grenzeVon(jetzt) || "Vor Steuern und Sozialabgaben." });
+        { ziel: MONAT, grenze: [frueher(x) || grenzeVon(jetzt) || "Vor Steuern und Sozialabgaben.", nettoSatz(x)].filter(Boolean).join(" ") });
     },
   },
   "lohn-f15": {
@@ -114,6 +148,7 @@ export const LOHN_GELD = {
     titel: "Fehlende Stundensätze", quelle: "Lohn-Monat (Schichten ohne Stundensatz)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
     leser(x) {
       const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), l = jetzt.zeilen.filter((z) => z.ohneSatz && istPerson(x, z.name, z.maId)).sort((a, b) => b.ohneSatz - a.ohneSatz), n = l.reduce((s, z) => s + z.ohneSatz, 0);
+      if (x.f.person && /^satz\b/.test(x.f.text)) return satz(`Den Stundensatz von ${x.f.person} nenne ich nicht. Er steht im Modul Lohn.`, [{ text: !zeileVon(x, jetzt).length ? `${wort}: keine Abrechnung bei den Baustellen` : l.length ? `${wort}: Der Stundensatz fehlt bei ${zahlWort(n, "Schicht", "Schichten")}` : `${wort}: Bei jeder Schicht ist ein Stundensatz da`, ziel: LOHNZ }], { ziel: LOHNZ });
       if (x.f.person) return satz(!zeileVon(x, jetzt).length ? `${x.f.person} hat für ${wort} keine Abrechnung bei den Baustellen.` : l.length ? `${x.f.person}, ${wort}: Der Stundensatz fehlt bei ${zahlWort(n, "Schicht", "Schichten")}. Sie ${n === 1 ? "zählt" : "zählen"} mit 0 €.` : `${x.f.person}, ${wort}: Kein Stundensatz fehlt.`, [], { ziel: MONAT, grenze: "Den Stundensatz selbst nenne ich nicht." });
       return satz(l.length ? `${wort}: Bei ${zahlWort(l.length, "Person", "Personen")} fehlt der Stundensatz, ${zahlWort(n, "Schicht zählt", "Schichten zählen")} mit 0 €.` : `${wort}: Kein Stundensatz fehlt.`, l.map((z) => ({ text: `${z.name}: ${zahlWort(z.ohneSatz, "Schicht", "Schichten")}`, ziel: MONAT })), { ziel: MONAT });
     },

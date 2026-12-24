@@ -1,0 +1,49 @@
+// ============================================================
+//  JOSAN · DIE FRAGEN DES LOHNS, WIE MAN SIE STELLT (A5, 24.12.2026 ; clé josan:zwilling_eins_1223 : gesprochen.js la connaît). PUR.
+//  Quarante phrases tapées dans l'app par la Lohnbuchhaltung et la Geschäftsführung : celles-ci répondaient à côté, ou pas du tout. Lues avant gesprochenMehr.js.
+//  Aucun droit ici : la question visée porte le sien (darfLohnGeld). LOHN : le même mot veut dire autre chose dans un autre métier.
+// ============================================================
+const MONATE = "(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
+const LOHN = ["lohn", "chefin", "master"], NOCH = "(?: schon| noch| bereits| gerade| denn)*", ALS = "(?: als .+)?";
+export const lohnSaetze = ({ B, Z, ZEIT }) => {
+  /** Le mois, dit comme on le dit au Lohn : « im November », « für November », « vom November », « November ». */
+  const MUSS = `((?:${ZEIT.slice(4, -3)}| (?:für |vom |von |des )?(?:den |diesen |letzten )?(?:monat )?${MONATE}(?: 20\\d\\d)?))`, M = `${MUSS.slice(0, -1)}?)`;
+  const person = (quelle, neu, stelle = 1, nur = null) => [...B(quelle, neu, nur), stelle];
+  const GELD = "(?:lohn|gehalt|netto|netto-?lohn|brutto|brutto-?lohn|auszahlung|abrechnung|lohnabrechnung)", ANDERS = "(?:kleiner|größer|niedriger|höher|weniger|mehr|anders|geringer|gesunken|gestiegen|so niedrig|so hoch|so wenig|so viel)";
+  return [
+    // Der Monat
+    B(`(?:ist|sind|wurde)(?: der| die)?(?: lohn| lohn-?monat| monat| abschluss)?(?: für| vom| von)?(?: den)? (${MONATE}(?: 20\\d\\d)?)${NOCH} (?:geschlossen|abgeschlossen|zu|offen|fertig)`, Z("lohn-f2", "geschlossen im $1"), LOHN),
+    B(`ist (?:der )?(letzte|dieser)(?: lohn-?)? ?monat${NOCH} (?:geschlossen|abgeschlossen|zu|offen|fertig)`, Z("lohn-f2", "geschlossen $1n monat"), LOHN),
+    B(`was (?:muss|soll|kann) ich(?: heute| jetzt| noch| alles)* (?:im|beim|für den|für die) (?:lohn|abrechnung|lohnabrechnung)(?: noch| alles)* (?:machen|tun|erledigen)`, Z("lohn-f2"), LOHN),
+    B(`was (?:ist|steht|bleibt|fehlt)(?: heute| jetzt| mir| noch)* (?:im|beim|für den|für die) (?:lohn|abrechnung|lohnabrechnung)(?: noch| alles)*(?: zu tun| zu machen| an| offen)?${M}`, Z("lohn-f2", "$1"), LOHN),
+    // Stunden und Schichten
+    B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:hat|haben|hatte|hatten|kommt auf)${M} zu wenig(?:e)? stunden(?: gearbeitet| gemacht)?${M}`, Z("lohn-f6", "unter plan $1$2"), LOHN),
+    B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:hat|haben|hatte|hatten|macht|machte|bekommt)${M}(?: die meisten| viele)? (?:überstunden|plusstunden)(?: gemacht| bekommen| bezahlt)*${M}`, Z("lohn-f14", "ueberstunden $1$2"), LOHN),
+    B(`(?:welche|wie viele|gibt es|bei wem sind) (?:schichten|einsätze) ?(?:zählen|laufen|stehen|sind|haben|die)?${M}(?: zählen)? (?:mit|auf|für|bei|zu|nur)? ?(?:null|0|0,00) ?(?:euro|€)?(?: zählen| stehen)?${M}`, Z("lohn-f17", "$1$2"), LOHN),
+    B(`(?:welche|wie viele|gibt es) (?:schichten|einsätze) (?:sind|haben|zählen|gibt es)?${M} ?(?:ohne|keinen) (?:stundensatz|stundenlohn|lohnsatz|satz)${M}`, Z("lohn-f17", "$1$2"), LOHN),
+    person(`(?:welchen|was für einen|wie hoch ist der|wie viel|was ist der) (?:stundenlohn|stundensatz|lohnsatz)(?: hat| bekommt| kriegt| verdient| von| für)* (.+?)(?: gerade| jetzt| aktuell)?`, Z("lohn-f17", "satz 〔$1〕")),
+    person(`(?:was|wie viel(?:e)?)(?: stunden)? (?:steht|ist|sind|hat|stehen) (?:auf dem|im|beim) (?:stundenkonto|zeitkonto|arbeitszeitkonto|azk) (?:von |für )?(.+)`, Z("lohn-f8", "〔$1〕")),
+    person(`(?:wie viele stunden|was) hat (.+?)(?: noch| gerade)? auf (?:dem|seinem|ihrem) (?:stundenkonto|zeitkonto|arbeitszeitkonto|konto|azk)`, Z("lohn-f8", "〔$1〕")),
+    // Eine Person
+    person(`(?:warum|wieso|weshalb) (?:ist|war|fällt|hat sich)(?: das| der| die)? ${GELD}(?: von| für| bei)? (.+?)${M} ${ANDERS}(?: aus)?${M}${ALS}`, Z("lohn-f13", "netto 〔$1〕$2$3")),
+    person(`(?:wie hoch|was) (?:ist|war)(?: das| der| die)? (?:netto|netto-?lohn|brutto|brutto-?lohn|gehalt|auszahlung)(?: von| für| bei)? (.+?)${M}`, Z("lohn-f14", "netto 〔$1〕$2")),
+    person(`(?:stimmt|passt)(?: das| der| die)? ${GELD}(?: von| für| bei)? (.+?)${M}`, Z("lohn-f3", "〔$1〕$2"), 1, LOHN),
+    person(`(?:lohn|abrechnung|lohnabrechnung)(?: von| für)? (.+?)${M}`, Z("lohn-f14", "〔$1〕$2"), 1, LOHN),
+    person(`(?:zeig|zeige|gib|such|öffne|wo ist|wo finde ich|gibt es|hat)(?: mir)?(?: den| der| einen| schon)* (?:nachweis|stundennachweis|stundenzettel|lohnnachweis) (?:von|für) (.+?)${MUSS}`, Z("lohn-f11", "〔$1〕$2"), 1, LOHN),
+    person(`(?:wie viel|was|welche)(?: an| geld für)? ?(?:vma|verpflegungsmehraufwand|verpflegungsmehraufwendungen|verpflegungspauschale|spesen|auslöse|verpflegung) (?:hat|bekommt|bekam|kriegt|steht) (.+?)${M}(?: bekommen| zu)?`, Z("lohn-f19", "〔$1〕$2")),
+    B(`(?:wie hoch (?:ist|sind|war|waren)|wie viel (?:ist|sind|zahlen wir an|kostet|kosten)|was kostet|was kosten|wer (?:hat|bekommt|bekam))(?: uns)?(?: der| die| das)? (?:vma|verpflegungsmehraufwand|verpflegungsmehraufwendungen|verpflegungspauschalen?)${M}(?: bekommen)?`, Z("lohn-f19", "$1")),
+    // Abzüge
+    B(`(?:wie viel(?:e)?|was)(?: an| für)?(?: (kraftstoff|sprit|benzin|diesel|vorschuss|vorschüsse|schaden|schäden|fuhrpark))? (?:wird|werden|wurde|wurden|geht|gehen|ziehen wir|haben wir)${M}(?: insgesamt| den leuten| allen)?(?: vom| von den| an) (?:lohn|löhnen|gehalt)(?: insgesamt)?${M} (?:abgezogen|ab|einbehalten)(?: worden)?`, Z("lohn-f14", "abzuege $1 $2$3")),
+    B(`(?:wem|bei wem) (?:wird|werden|wurde|wurden|geht|ziehen wir)${M}(?: etwas| was| geld)?(?: (?:für |wegen )?(kraftstoff|sprit|benzin|diesel|vorschuss|schaden|fuhrpark))?(?: vom (?:lohn|gehalt))?${M} (?:abgezogen|ab|einbehalten)`, Z("lohn-f14", "abzuege $2 $1$3")),
+    B(`(?:welche abzüge (?:gibt es|haben wir|sind)|wer (?:hat|hatte)(?: einen)? (?:abzug|abzüge)|wie hoch (?:sind|waren) (?:die |alle )?abzüge)${M}(?: im lohn)?`, Z("lohn-f14", "abzuege $1")),
+    // Bezahlt, ohne zu arbeiten
+    B(`wer (?:war|ist|hat|bekommt|bekam|kriegt|hatte)(?=.*(?:lohnfortzahlung|entgeltfortzahlung))${M}.*?${M}`, Z("lohn-f14", "fortzahlung $1$2")),
+    B(`(?:wie hoch (?:ist|war)|wie viel (?:ist|war|kostet)|was kostet)(?: uns)?(?: die)? (?:lohnfortzahlung|entgeltfortzahlung)${M}`, Z("lohn-f14", "fortzahlung $1")),
+    // Alle Personen
+    B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:verdient|bekommt|kriegt|hat)${M}(?: viel| deutlich| plötzlich)? (mehr|weniger)(?: geld| lohn)?(?: bekommen| verdient)?${M}(?: als (?:im |den |der |in )?(?:letzten|vorigen|vergangenen|vor)-?(?: monat|monat)(?: davor)?| als davor| als sonst| als vorher)`, Z("lohn-f13", "vergleich $2 $1$3")),
+    B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)) (?:verdient|bekommt|kriegt|bekam|hat)${M} zu (viel|wenig)(?: geld| lohn)?(?: bekommen| gekriegt)?${M}`, Z("lohn-f13", "vergleich zu $2 $1$3"), LOHN),
+    B(`(?:wer|welche[rs]? (?:mitarbeiter|person|personen|leute)|wem fehlt|für wen (?:fehlt|gibt es)) ?(?:hat|haben|fehlt)?${NOCH}(?: keine| die| eine| seine)* (?:lohn-?)?(?:abrechnung|lohnabrechnung|lohnzettel)${M}${NOCH}(?: bekommen| erhalten| gekriegt)?`, Z("lohn-f20", "$1")),
+    B(`(?:ist|sind|wurde|wurden|haben wir)(?: der| die| das| den)? ?(?:lohn|löhne|gehalt|gehälter|geld)(?: von .+?| für .+?)?${M}${NOCH} (?:überwiesen|bezahlt|ausgezahlt|ausbezahlt|auf dem konto|raus)(?: worden)?`, Z("koo-f7", "ueberwiesen"), LOHN),
+    B(`(?:wann|bis wann) (?:wird|werden|wurde|wurden|kommt|kommen)(?: der| die| das)? (?:lohn|löhne|gehalt|gehälter|geld)(?: von .+?)?${M}(?: überwiesen| ausgezahlt| bezahlt)?`, Z("koo-f7", "ueberwiesen"), LOHN),
+  ];
+};
