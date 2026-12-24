@@ -34,7 +34,7 @@ export const FENSTER = { holen: null };
 export const TOR = { drole: "" };
 let LAUF = null;   // { seit, rufe, p } : die Anfrage dieses Kontos
 /** Vom Tor bei jedem gelesenen Profil. Ein anderes Konto wirft weg, was für das vorige unterwegs war. */
-export async function oeffnungVorab(profil, { karte = () => import("../data/backendFlag.js").then((m) => m.appConfigZeilen()), client = () => import("../supabase.js").then((m) => m.supabase), an = vorabAn, uhr = Date.now } = {}) {
+export async function oeffnungVorab(profil, { karte = () => import("../data/backendFlag.js").then((m) => m.appConfigAbwarten()), client = () => import("../supabase.js").then((m) => m.supabase), an = vorabAn, uhr = Date.now } = {}) {
   TOR.drole = (profil && profil.drole) || ""; const l = (LAUF = { seit: 0, rufe: null, p: null });
   try {
     if (!profil || profil.role === "mitarbeiter" || profil.role === "ma") return false;
