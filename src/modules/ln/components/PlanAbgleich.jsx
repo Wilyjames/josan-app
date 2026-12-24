@@ -14,7 +14,7 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 
 const LEISE = { color: "var(--tx-muted)", fontSize: "var(--fs-sm)" };
 const ZEILE = { display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "var(--sp-2)", fontSize: "var(--fs-sm)" };
-const REIHE = { display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: "var(--sp-2)", maxWidth: "46rem" }, KNOPF = { minWidth: "9.5rem" };
+const REIHE = { display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: "var(--sp-2)", maxWidth: "46rem" }, KNOPF = { minWidth: "10rem" };
 
 /** Ce manque est-il l'une des heures que le Wochenplan donne ? (il cède alors sa place à la proposition) */
 const vomPlan = (o, zeiten) => /^zeit_/.test(String((o && o.feld) || "")) && zeiten.some((x) => String(o.label).startsWith(`Arbeitszeit — ${x.name}, ${x.tag}`));
