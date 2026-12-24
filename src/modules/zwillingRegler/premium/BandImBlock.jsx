@@ -16,7 +16,7 @@ const FARBE = { gefahr: "var(--st-gefahr)", warn: "var(--st-warn)" };
 
 export default function BandImBlock({ s, view, drole, welt, go, prognose = null, wasWaere = null, handeln = null, reste = null, faden = null }) {
   const teile = useBlockTeile(), gesten = useJosanGesten(), lohn = s.schutz === "lohn";
-  const kurz = s.faelle.map((e) => ({ id: e.id, regel: e.regel, n: lohn ? 1 : e.anzahl || 1, schwere: e.nichtGemessen ? "info" : e.schwere, text: e.text, sid: e.sid || undefined }));
+  const kurz = s.faelle.map((e) => ({ id: e.id, regel: e.regel, n: lohn ? 1 : e.anzahl || 1, faelle: e.anzahl || 1, schwere: e.nichtGemessen ? "info" : e.schwere, text: e.text, sid: e.sid || undefined }));
   const weg = new Set(kurz.filter((k) => istGedeckt(teile, k)).map((k) => k.id)), faelle = nachSchwere(s.faelle.filter((e) => !weg.has(e.id))), gleiche = s.faelle.filter((e) => weg.has(e.id)), warnt = !!prognose && !!FARBE[prognose.ton];
   const laedt = !s.anzahl && (s.laedt || nichtAllesGeladen()) ? (s.ladeFehler || nichtAllesGeladen() ? "fehler" : "laedt") : "";
   const wartet = useBlockTeil("zwilling.modul-band", { art: "faelle", faelle: kurz, laedt, sichtbar: faelle.length > 0 });

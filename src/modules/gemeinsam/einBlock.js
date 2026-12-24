@@ -3,6 +3,7 @@
 // EinBlock.jsx les range sous UNE ligne fermée. Une pièce garde son arbre React et ses gestes : elle se dessine par un portail dans son propre nœud.
 import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { zeilenFaelle } from "../../components/zeilenWorte.js";
 
 export const EIN_BLOCK = "seite:ein_block_1224";
 export const einBlockAn = () => { try { return schalterAn(EIN_BLOCK) === true; } catch { return false; } };
@@ -58,17 +59,17 @@ export const unterDerKarte = (id, liste) => liste.some((t) => t.art === "karte" 
  *  `josan` : les phrases de Josan qu'aucune autre pièce ne dit déjà. */
 export function wartetFolge(liste, josan = []) {
   const band = liste.find((t) => t.art === "faelle"), faelle = nachSchwere(band ? band.faelle.filter((f) => !istGedeckt(liste, f)) : []), saetze = nachSchwere(josan);
-  const gruppe = (art, l, teil) => (l.length ? [{ art, zahl: l.length, text: l[0].text, rot: l[0].schwere === "rot", teil }] : []);
+  const gruppe = (art, l, teil) => (l.length ? [{ art, zahl: l.length, faelle: l.reduce((n, f) => n + (f.faelle || f.n || f.anzahl || 1), 0), text: l[0].text, rot: l[0].schwere === "rot", teil }] : []);
   const listen = [...gruppe("faelle", faelle, band), ...gruppe("josan", saetze, null)];
   const karten = liste.filter((t) => t.art === "karte" && t.zahl > 0), befunde = liste.filter((t) => t.art === "befund" && t.zahl > 0 && !unterDerKarte(t.id, liste));
-  const stueck = (t) => ({ art: t.art, zahl: t.zahl, text: t.zuerst || t.satz, rot: false, teil: t });
+  const stueck = (t) => ({ art: t.art, zahl: t.zahl, faelle: Math.max(t.faelle || 0, t.zahl), text: t.zuerst || t.satz, rot: false, teil: t });
   const rest = listen.filter((x) => !x.rot);
   return [...listen.filter((x) => x.rot), ...karten.map(stueck), ...rest.filter((x) => x.art === "faelle"), ...befunde.map(stueck), ...rest.filter((x) => x.art === "josan")];
 }
-/** Pur : ce que dit la ligne fermée. */
+/** Pur : ce que dit la ligne fermée : des lignes et les cas derrière elles, avec les mots de tout le monde (Wortlaut 294 ; zeilenWorte.js). */
 export function kopfZeile(liste, josan = []) {
   const band = liste.find((t) => t.art === "faelle"), folge = wartetFolge(liste, josan), zahl = folge.reduce((n, x) => n + x.zahl, 0), text = folge.length ? folge[0].text : "";
-  if (zahl) return { zahl, titel: `${zahl} ${zahl === 1 ? "Punkt wartet" : "Punkte warten"} hier`, text: `Zuerst: ${text}` };
+  if (zahl) return { zahl, titel: `Hier wartet: ${zeilenFaelle(zahl, folge.reduce((n, x) => n + x.faelle, 0))}`, text: `Zuerst: ${text}` };
   if (band && band.laedt) return { zahl: null, titel: "Was hier wartet", text: band.laedt === "fehler" ? "Nicht alles ist gelesen." : "Wird noch gelesen …" };
   // La page a sa propre liste au-dessus : on ne dit pas « rien n'attend ici », seulement que rien ne s'y ajoute.
   const stand = liste.find((t) => t.art === "karte" && t.satz) || liste.find((t) => t.art === "befund" && t.satz) || liste.find((t) => t.satz);

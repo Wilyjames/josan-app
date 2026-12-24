@@ -12,7 +12,7 @@
 //  `schicht_entfernt` (le code que le plan à la main écrit déjà), et le
 //  second message à la personne : elle n'est plus planifiée.
 // ============================================================
-import { clean } from "../format.js";
+import { clean } from "../format.js"; import { monatSatz } from "../monatUngelesen1224.js";
 import { PLAN_AKTEUR } from "./planTuer.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // n°1021 (même ligne : ce fichier est cité par numéro de ligne)
 import { tauschZuruecknehmen } from "./planTausch.js"; import { dayDate, monthKey, monthLabel } from "../dates.js";
 import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
@@ -83,7 +83,7 @@ export function planZuruecknehmenTuer(h = {}) {
     //  même autorité que le Wochenplan, et son mot (App.jsx:7634).
     const montag = ((h.weeks ? h.weeks() : [])[r.wi] || {}).monday;
     const zuM = await ersterGesperrterMonat([monthKey(dayDate(montag, r.tag))], h.istGeschlossen);
-    if (zuM) wirf(R("monat_geschlossen", `${monthLabel(zuM)} — Monat abgeschlossen: keine Änderung mehr möglich.`));
+    if (zuM) wirf(R("monat_geschlossen", monatSatz(`${monthLabel(zuM)} — Monat abgeschlossen: keine Änderung mehr möglich.`)));
 
     //  Le mutateur revérifie : entre l'aperçu et le oui, la ligne a pu bouger.
     //  BUGS-947/JOSAN-V2-R08 — et ce qui n'a PAS été repris ne se dit pas

@@ -18,7 +18,7 @@
 //    'tables' → miroir best-effort (kosten_zuordnungen / kosten_positionen)
 //               non consommé tant que la bascule tables n'est pas câblée.
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -129,7 +129,7 @@ export async function monatsWache(datum, kosten = null) {
   let zu;
   try { zu = await abschlussRepository.istGeschlossen(monat); }
   catch { return; }
-  if (zu) throw new Error("Monat " + monat + " ist abgeschlossen — dieser Betrag ist bezahlt "
+  if (zu) throw zuFehler("Monat " + monat + " ist abgeschlossen — dieser Betrag ist bezahlt "
     + "und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).");
 }
 
