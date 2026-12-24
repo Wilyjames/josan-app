@@ -26,13 +26,13 @@
 //  Une remise déposée dans un mois clos reste visible et porte la même phrase,
 //  chez le Mitarbeiter comme sur la tafel. Rien n'est effacé.
 // ============================================================
-import { useEffect, useState } from "react";
-import { abschlussRepository } from "../abschluss/repository.js";
+import { useEffect, useState } from "react"; import { istUngelesen, UNGELESEN_TITEL } from "../../lib/monatUngelesen1224.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { useMonatRunde } from "../../lib/monatRunde1224.js";
 
 /** La phrase du LN dans un Lohnmonat clos (`AAAA-MM` → « MM/JJJJ »). "" sans mois. */
 export function lnLohnWirkungText(monat) {
   const m = /^(\d{4})-(\d{1,2})$/.exec(String(monat == null ? "" : monat).trim());
-  return m ? `Lohnmonat ${m[2].padStart(2, "0")}/${m[1]} geschlossen — keine Lohnwirkung` : "";
+  if (m && istUngelesen(`${m[1]}-${m[2].padStart(2, "0")}`)) return `${UNGELESEN_TITEL} — Lohnwirkung nicht bekannt`; return m ? `Lohnmonat ${m[2].padStart(2, "0")}/${m[1]} geschlossen — keine Lohnwirkung` : "";
 }
 
 /** Le premier mois clos parmi `monate`, demandé à la même autorité que la
@@ -58,7 +58,7 @@ export function ersterZuMonat(monate, zu) {
  *  réponse n'est pas revenue ; une lecture qui jette ne ferme rien. */
 export function useGeschlosseneMonate(monate) {
   const schluessel = [...new Set((Array.isArray(monate) ? monate : []).filter(Boolean))].sort().join(",");
-  const [zu, setZu] = useState({});
+  const [zu, setZu] = useState({}); const runde = useMonatRunde();   // 24.12 : relu dès que le Monatsabschluss est de nouveau lu
   useEffect(() => {
     let ab = false;
     (async () => {
@@ -73,7 +73,7 @@ export function useGeschlosseneMonate(monate) {
       if (!ab) setZu(stand);
     })();
     return () => { ab = true; };
-  }, [schluessel]);
+  }, [schluessel, runde]);
   return zu;
 }
 
@@ -81,5 +81,5 @@ export function useGeschlosseneMonate(monate) {
  *  28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung, Vermerk « nach Abschluss »). */
 export function lnNachAbschlussText(monat) {
   const t = lnLohnWirkungText(monat);
-  return t ? `nach Abschluss — ${t}` : "";
+  return t ? (t.startsWith(UNGELESEN_TITEL) ? t : `nach Abschluss — ${t}`) : "";
 }

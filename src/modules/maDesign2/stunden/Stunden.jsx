@@ -11,7 +11,7 @@
 //  Was die Maquette zeigt und der Server nicht liefert, oder was einen neuen
 //  Anschluss bräuchte, bleibt sichtbar und leer : MQ2_MANQUE_STUNDEN.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { standHalten, standWieder } from "../../ma-design/standHerkunft.js"; import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
+import { useEffect, useMemo, useState } from "react"; import { istUngelesen, monatWort, UNGELESEN_TITEL } from "../../../lib/monatUngelesen1224.js"; import { standHalten, standWieder } from "../../ma-design/standHerkunft.js"; import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
 import { useBreit } from "../breit.js";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
@@ -275,7 +275,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
         <div key={w.key} className="mx-srow st"><span className="mx-tx"><b>KW {w.kw}{wocheLaeuft(ws, w.monday) ? " · " + tt("diese Woche") : ""}</b><small>{w.plan && !w.v ? tt("geplant") : `${tt("geleistet")} · ${w.n} ${tt("Einsätze")}${dazuBoden((r) => (data.weeks[r.e.wi] || {}).tag === w.key)}`}</small></span><b className="mx-hh">{fmtH(w.v || w.plan)}</b></div>
       )) : leer("Noch keine Wochen geplant."))
       : (proMonat.length && !ohneZeiten ? proMonat.map((r) => (
-        <div key={r.mk} className="mx-srow st"><span className="mx-tx"><b>{monthLabel(r.mk)}</b><small>{r.n} {tt("Einsätze")}{dazuBoden((x) => monthKey(x.e.date) === r.mk)}{zu[r.mk] ? " · " + tt("abgeschlossen") : ""}</small></span><b className="mx-hh">{fmtH(r.net)}</b></div>
+        <div key={r.mk} className="mx-srow st"><span className="mx-tx"><b>{monthLabel(r.mk)}</b><small>{r.n} {tt("Einsätze")}{dazuBoden((x) => monthKey(x.e.date) === r.mk)}{zu[r.mk] ? " · " + tt(istUngelesen(r.mk) ? UNGELESEN_TITEL : "abgeschlossen") : ""}</small></span><b className="mx-hh">{fmtH(r.net)}</b></div>
       )) : leer("Noch keine Einsätze."));
 
   // Blöcke der Seite ; am Bureau in zwei Spalten wie dk-stunden.png (links Held + Verlauf,
@@ -409,7 +409,7 @@ export function TagBlatt({ r, zu, nurLesen = false, onClose, onPlan, onReklamier
       {r.korr && <div className="mx-info mx-q-klein"><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b><br />{[r.korr.text || r.korr.label, r.korr.ts ? dateLabel(new Date(r.korr.ts)) : ""].filter(Boolean).join(" · ")}</div>}{r.lohnKorr && <div className="mx-info mx-q-klein" data-testid="ma-stunden-lohn-korrigiert"><b>{tt(r.lohnKorr.label)}</b><br />{tt(r.lohnKorr.text)}</div>}{r.gesperrt && !r.geplant && <div className="mx-info mx-q-klein" data-testid="ma-stunden-geprueft">{tt(r.lesen || MA_IST_GEPRUEFT_LESEN)}</div>}{fremd && <div className="mx-info mx-q-klein" data-testid="ma-stunden-fremd">{tt("Erfasst von")} {fremd.wer}{fremd.kanal === "sakra" ? " (Sakra)" : ""}</div>}
       {r.istFehlt && <div className="mx-sd-warn sm">{WARN}<span>{r.src === "konstat" ? `${tt("Ist-Zeit fehlt")} · ${tt("zählt erst nach Prüfung")}` : r.src === "abgelehnt" ? tt("Deine Ist-Zeit wurde abgelehnt. Bitte trag sie neu ein, bis dahin zählt der Plan.") + (r.ablehnGrund ? ` ${tt("Grund")}: ${r.ablehnGrund}` : "") : tt(istFehltSatz({ datum: isoDay(r.e.date), von: r.e.von, bis: r.e.bis }))}</span></div>}{r.src === "pruef" && <div className="mx-info mx-q-klein" data-testid="ma-stunden-bis-pruefung">{tt(istPruefSatz({ seit: r.seit, istMin: r.gemeldetNet, planMin: r.planNet }))}</div>}
       {r.geplant && <div className="mx-info mx-q-klein">{tt("Geplant. Gezählt wird erst, wenn die Schicht vorbei ist.")}</div>}
-      {zu && <div className="mx-info mx-q-klein">{tt("Monat abgeschlossen: keine Änderung mehr möglich. Fehlt etwas, schreib der Lohnbuchhaltung in Team.")}</div>}
+      {zu && <div className="mx-info mx-q-klein">{tt(monatWort(r.e && monthKey(r.e.date), "Monat abgeschlossen: keine Änderung mehr möglich. Fehlt etwas, schreib der Lohnbuchhaltung in Team."))}</div>}
       <div className="mx-info mx-q-klein mx-q-leise">{tt("Pausen laut Pausenregel (Stammdaten, einstellbar)")}: {pausen}</div>
     </div>
     {/* T05 : « Reklamieren » sur une ligne d'un mois clos ou corrigée par le Lohn — seulement Schalter EIN (onReklamieren) */}
