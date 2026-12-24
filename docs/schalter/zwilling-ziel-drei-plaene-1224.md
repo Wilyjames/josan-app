@@ -24,10 +24,12 @@ Lot 2 : la page calme `DreiPlaene1224.jsx` — le but en une ligne, A, B, C côt
 
 Lot 3 : un « Ja », un « Rückgängig » (`uebernehmen.js`). « Plan B übernehmen » montre d'abord ce qui sera écrit (chantier, semaine, jours, heures, équipe, ce qui reste ouvert). « Ja, eintragen » pose UN Kasten avec l'équipe par UNE écriture de la semaine, relue au serveur dans la file d'écriture ; si le plan n'est plus celui que le calcul a vu, ou si le mois est clos, rien ne s'écrit et la raison se lit. « Rückgängig » enlève ce Kasten s'il est resté tel que posé et s'il est encore le dernier ; sinon il le dit et ne supprime rien. Trace au Verlauf (`schichten_angelegt`, `schicht_geloescht`, « über den Zwilling »). Un poste tenu par un renfort externe reste une ligne ouverte. Les personnes ne sont prévenues qu'avec « Plan senden » ; lit, véhicule et trajet se saisissent après (dit sur la carte).
 
+Lot 4 : Wily (`wily.js`). « Baustelle X, 12 Leute, KW 2 » dit ou écrit à Wily : la même fonction `dreiPlaene` répond par trois phrases (A, B, C) et trois réponses à toucher « Nimm Plan A/B/C ». « Nimm Plan B » montre la carte de ce qui sera écrit ; le « Ja » de Wily passe par la même porte que la page (`zielPlanUebernehmen`), son « Rückgängig » par la même porte de retour. Trois lignes ajoutées dans `assistent/voll1224/haus.js` et `lib/assistent/widerruf1224/haus.js`. Les moteurs ne sont chargés qu'à la demande.
+
 ## Ce qui ne change pas
 
 Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). La Anfahrt n'est pas encore comptée (dit dans `grenzen`).
 
 ## Essais
 
-`src/modules/zielPlan1224/__tests__/` : `drei-plaene-1224.test.js`, `uebernehmen-1224.test.js`, `drei-plaene-1224-chromium.test.js` (monde inventé, dépôt du plan en mémoire) : trois plans différents et complets ; personne prise deux fois, repos tenu ; le même jugement que « Neue Baustelle: ab wann geht ein ganzes Team? » ; montants cachés sans le droit.
+`src/modules/zielPlan1224/__tests__/` : `drei-plaene-1224.test.js`, `uebernehmen-1224.test.js`, `drei-plaene-1224-chromium.test.js`, `host-1224.test.jsx`, `wily-1224.test.js` (monde inventé, dépôt du plan en mémoire) : trois plans différents et complets ; personne prise deux fois, repos tenu ; le même jugement que « Neue Baustelle: ab wann geht ein ganzes Team? » ; montants cachés sans le droit.

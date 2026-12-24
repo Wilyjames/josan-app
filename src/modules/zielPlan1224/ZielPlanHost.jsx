@@ -12,7 +12,7 @@ import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { dreiPlaeneAn } from "./dreiPlaene.js";
 import { DreiPlaene } from "./DreiPlaene1224.jsx";
-import { zielPlanTueren } from "./uebernehmen.js";
+import { zielPlanTuerenFaul } from "./uebernehmen.js";
 
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const akteur = () => { try { return verlaufAkteur() || {}; } catch { return {}; } };
@@ -21,7 +21,7 @@ const darfPlanSchreiben = (a = akteur()) => { try { return !!a.drole && darfSchr
 
 function Innen({ stand: standVon, heute: heuteVon }) {
   const live = useAppStand(), a = akteur(), schreibt = darfPlanSchreiben(a);
-  const tueren = useMemo(() => (schreibt ? zielPlanTueren() : null), [schreibt]);
+  const tueren = useMemo(() => (schreibt ? zielPlanTuerenFaul() : null), [schreibt]);
   return <DreiPlaene stand={standVon === undefined ? live : standVon} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} />;
 }
 
