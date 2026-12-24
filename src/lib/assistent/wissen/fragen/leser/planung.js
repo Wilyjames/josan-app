@@ -13,7 +13,7 @@ import { aktionLabel } from "../../../../../modules/verlauf/aktionen.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { stadtZeigen } from "../../../../../modules/planspielFassung/josan/oeffnen.js";
 import { BUERO_PROFILE } from "../../szenario.js";
-import { satz, zaehlen, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, uhr, txt, liste, lebt, einmal, zahl, stunden, zeitpunkt, tagVon, plusTage, rueckfrage, aktive, nichtGelesen, sehenKann, zeitraumDavor, bewegung, offenePostenMit, offenWort } from "../werkzeug.js";
+import { satz, zaehlen, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, uhr, txt, liste, lebt, einmal, zahl, stunden, zeitpunkt, tagVon, plusTage, rueckfrage, aktive, nichtGelesen, sehenKann, zeitraumDavor, bewegung, offenePostenMit, offenWort, ding, tagDing } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
 const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von));
@@ -95,7 +95,7 @@ export const PLANUNG = {
       if (!offen.length && !abgesagt.length) return satz(`${z.wort}${ortWort(x)}: alle ${alle.length} geplanten Schichten sind bestätigt.`, [], { ziel });
       const wer = einmal(offen.map((e) => e.name));
       return satz(offen.length ? `${z.wort}${ortWort(x)}: ${zahlWort(offen.length, "Schicht ist", "Schichten sind")} noch nicht bestätigt (${zahlWort(wer.length, "Person", "Personen")})${davonAbHeute(x, z, offen)}${dazu}.` : `${z.wort}${ortWort(x)}: ${zahlWort(abgesagt.length, "Schicht ist", "Schichten sind")} abgelehnt, sonst fehlt keine Antwort.`,
-        [...offen, ...abgesagt].map((e) => ({ text: `${e.name}: ${tagWort(e.iso)}, ${[uhr(e), e.baustelle].filter(Boolean).join(", ")}${weg.has(e.id) ? " (abgelehnt)" : ""}`, ziel })), { ziel });
+        [...offen, ...abgesagt].map((e) => ({ text: `${e.name}: ${tagWort(e.iso)}, ${[uhr(e), e.baustelle].filter(Boolean).join(", ")}${weg.has(e.id) ? " (abgelehnt)" : ""}`, ziel, ...(weg.has(e.id) || !txt(e.maId) ? {} : ding(`mitarbeiter:${txt(e.maId)}`, e.name, { id: e.maId, name: e.name })) })), { ziel });
     },
   },
   "plan-f5": {
@@ -121,9 +121,9 @@ export const PLANUNG = {
       const n = posten.reduce((s, p) => s + p.offen.reduce((t, o) => t + o.anzahl, 0), 0), m = soll.reduce((s, p) => s + (Number(p.fehlt) || 0), 0);
       if (!n && !m) return satz(`${z.wort}${ortWort(x)}: Alle geplanten Posten sind besetzt.`, [], { ziel: PLAN });
       const zeilen = [
-        ...posten.map((p) => ({ iso: p.iso, text: `${tagWort(p.iso)}, ${p.baustelle || "ohne Baustelle"}${p.uhrzeit ? `, ${p.uhrzeit}` : ""}: ${offenWort(p)}`, ziel: PLAN })),
+        ...posten.map((p) => ({ iso: p.iso, text: `${tagWort(p.iso)}, ${p.baustelle || "ohne Baustelle"}${p.uhrzeit ? `, ${p.uhrzeit}` : ""}: ${offenWort(p)}`, ziel: PLAN, ...ding(tagDing("schicht", p.iso, p.block), p.baustelle) })),
         ...soll.map((p) => ({ iso: p.datum, text: `${tagWort(p.datum)}, ${p.baustelle || "ohne Baustelle"}: ${p.fehlt} × ${p.funktion} fehlt laut Sollbesetzung`, ziel: PLAN })),
-      ].sort((a, b) => txt(a.iso).localeCompare(txt(b.iso))).map(({ text, ziel }) => ({ text, ziel }));
+      ].sort((a, b) => txt(a.iso).localeCompare(txt(b.iso))).map((r) => { const o = { ...r }; delete o.iso; return o; });
       return satz(`${z.wort}${ortWort(x)}: ${zahlWort(n, "Posten ist", "Posten sind")} ohne Person${m ? `, dazu ${m} unter der Sollbesetzung` : ""}.`, zeilen, { ziel: PLAN });
     },
   },
