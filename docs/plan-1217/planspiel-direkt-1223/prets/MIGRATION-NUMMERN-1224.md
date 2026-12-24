@@ -38,3 +38,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224004500 | traeger_recht_alle_profile_1224 (« Träger ohne Recht » : tous les profils du compte comptent) | COORD, posée test et production 14:50 |
 
 **Prochain libre : 20261224004600**
+
+| 20261224004600 | cloche à la Disposition, réponse à « Kannst du einspringen? » | S5 |
+
+**Prochain libre : 20261224004700**
