@@ -52,7 +52,7 @@ describe("jedes Wort hat sein Ziel", () => {
   });
   it("Kraftstoff nennt seine Wochen", () => {
     const l = fehltInKosten({ geld: { all: [{ wi: 0, auto: true, wirk: { fuel: true }, date: new Date("2026-12-02T10:00:00Z"), baustelle: "X" }] }, weeks: [{ tag: "30.11-06.12.26" }], periode: "monat", anker: "2026-12-15", heute: "2026-12-24" }), k = l.find((x) => x.key === "kraftstoff");
-    expect(k.wochen).toEqual(["30.11-06.12.26"]); expect(zielListe(k)).toEqual([{ id: "30.11-06.12.26", name: "Woche 30.11. bis 06.12.26", view: "fuel", ziel: undefined, feld: '[data-anker="kraftstoff-auswertung-berechnen"][data-id="30.11-06.12.26"]' }]);
+    expect(k.wochen).toEqual(["30.11-06.12.26"]); expect(zielListe(k)).toEqual([{ id: "30.11-06.12.26", name: "Woche 30.11. bis 06.12.26", view: "fuel", ziel: undefined, feld: '[data-anker="kraftstoff-auswertung-berechnen"][data-id="30.11-06.12.26"]', oeffner: expect.any(Function) }]); expect(zielListe({ key: "kraftstoff", wochen: ["a", "b"] }).map((z) => z.id)).toEqual(["b", "a"]);
   });
   it("Leistungsnachweis : die letzte Schicht dieser Baustelle bis heute", () => {
     const g = { valid: [{ baustelle: "Halle", date: new Date("2026-12-01T10:00:00Z"), wi: 0, bi: 2 }, { baustelle: "halle ", date: new Date("2026-12-09T10:00:00Z"), wi: 1, bi: 5 }, { baustelle: "Halle", date: new Date("2026-12-30T10:00:00Z"), wi: 1, bi: 6 }] }, weeks = [{ tag: "w0" }, { tag: "w1" }];

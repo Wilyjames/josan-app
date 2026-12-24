@@ -7,6 +7,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+import { ksAuswertung } from "../kraftstoff/ksAuswertung.js";
 
 const FELDER = Object.freeze({
   versicherung: { feld: '[data-anker="fuhrpark-versicherung-anlegen"] [data-ziel-feld="beitrag"]', oeffner: '[data-anker="fuhrpark-versicherung-neu"]' },
@@ -20,10 +21,12 @@ export function wortZiel(x, darf = () => true) {
 }
 /** « 21.12-27.12.26 » → « 21.12. bis 27.12.26 ». */
 const wocheWort = (tag) => clean(tag).replace(/^(\d\d\.\d\d)\.?-/, "$1. bis ");
+/** Die Wochen-Tabelle liegt im Kraftstoff hinter « Auswertung » : ein Reiter im Kopf des Bereichs, ohne den neuen Kopf ein Knopf. */
+const auswertungAuf = (doc) => { const z = ksAuswertung(); if (z && z.oeffnen) { z.oeffnen(); return true; } const k = doc.querySelector('[data-anker="kraftstoff.auswertung"]'); if (k) k.click(); return !!k; };
 /** Die Einträge hinter Wort und Klammer, wo man nicht hier, sondern in seinem Feld einträgt. [] : keine Liste, das Wort führt zum Schirm. */
 export function zielListe(x, t = (s) => s) {
   if (x.key === "lohnsatz") return (x.personen || []).map((p) => ({ id: p.id, name: p.name, view: "loehne", ziel: { genau: true, name: p.name }, feld: `[data-lohnfeld="${p.id}:std"]` }));
-  if (x.key === "kraftstoff") return (x.wochen || []).map((w) => ({ id: w, name: `${t("Woche")} ${wocheWort(w)}`, view: "fuel", ziel: undefined, feld: `[data-anker="kraftstoff-auswertung-berechnen"][data-id="${w}"]` }));
+  if (x.key === "kraftstoff") return [...(x.wochen || [])].reverse().map((w) => ({ id: w, name: `${t("Woche")} ${wocheWort(w)}`, view: "fuel", ziel: undefined, feld: `[data-anker="kraftstoff-auswertung-berechnen"][data-id="${w}"]`, oeffner: auswertungAuf }));   // die jüngste Woche zuerst
   return [];
 }
 /** Die letzte Schicht dieser Baustelle bis heute. Der Aufrufer fragt nur für Baustellen ohne jeden Erlös : dort fehlt der LN oder die Rechnung. null : keine. */

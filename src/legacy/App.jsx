@@ -15046,7 +15046,7 @@ function KraftstoffFuelView(props){
       {/* P5 (Wortlaut 18.07 : « tout le menu fuhrpark qui est dans kraftstoff doit
           être transféré au profil fuhrpark et effacé de kraftstoff ») : le cockpit
           Fuhrpark n'est PLUS ici — il vit dans le profil Fuhrpark (drole fuhrpark). */}
-      <button className={seg==="v1"?"on":""} onClick={()=>setSeg("v1")}><LinienIcon name="chart" size={16}/> {tt("Auswertung (Wochen-Tabelle)")}</button>
+      <button className={seg==="v1"?"on":""} data-anker="kraftstoff.auswertung" onClick={()=>setSeg("v1")}><LinienIcon name="chart" size={16}/> {tt("Auswertung (Wochen-Tabelle)")}</button>
     </div>}
     {seg==="leitstand"&&fgKonflikte.length>0&&<section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>

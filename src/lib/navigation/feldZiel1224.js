@@ -1,6 +1,6 @@
 // ============================================================
 //  FONCTIONS-1, 24.12.2026 — « Der Klick endet im Feld » : einen Schirm öffnen lassen und dann warten, bis das genaue Feld da ist.
-//  `feld` : der Selektor des Feldes ; `oeffner` : ein Knopf, der sein Formular erst aufmacht (« ＋ Versicherung ») ; er wird höchstens einmal gedrückt.
+//  `feld` : der Selektor des Feldes ; `oeffner` : ein Knopf, der sein Formular erst aufmacht (« ＋ Versicherung ») ; er wird höchstens einmal gedrückt ; oder eine Funktion (doc) → true, sobald sie geöffnet hat.
 //  Das Feld kommt in die Mitte und bekommt den Cursor. Tippt oder klickt der Mensch vorher selbst, hört die Suche auf : nie reißt ihm etwas den Cursor weg.
 //  Rechte prüft der Schirm selbst : ein gesperrtes Feld wird gezeigt, nicht beschrieben. Hier wird nichts gespeichert.
 // ============================================================
@@ -37,7 +37,7 @@ export function feldZiel({ feld, oeffner = null }, { doc = globalThis.document, 
         try { const r = el.getBoundingClientRect(), h = doc.defaultView.innerHeight; if (r.top < 60 || r.bottom > h - 60) el.scrollIntoView({ block: "center", behavior: "instant" }); } catch { /* kein Bildlauf */ }
         ende(el); return;
       }
-      if (oeffner && !gedrueckt) { const k = doc.querySelector(oeffner); if (k && !k.disabled) { gedrueckt = true; k.click(); } }
+      if (typeof oeffner === "function") { if (!gedrueckt) { try { gedrueckt = oeffner(doc) === true; } catch { gedrueckt = true; } } } else if (oeffner && !gedrueckt) { const k = doc.querySelector(oeffner); if (k && !k.disabled) { gedrueckt = true; k.click(); } }
       if (Date.now() - ab > fristMs) { ende(null); return; }
       uhr = setTimeout(schauen, taktMs);
     };
