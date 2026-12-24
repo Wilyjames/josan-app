@@ -28,7 +28,7 @@ const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30r
 .zes h4{margin:0;padding:10px 0 2px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);font-weight:700}
 .zes-klaeren{margin:0;padding:2px 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-body);overflow-wrap:anywhere}
 .zes-tun{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.zes-tun button{flex:1 1 8rem;min-width:0;min-height:40px;margin:0;justify-content:center;white-space:nowrap}
+.zes-tun button{flex:1 1 auto;min-width:max-content;min-height:40px;margin:0;justify-content:center;white-space:nowrap}
 .zes-an{margin:12px 0 0;padding:10px 12px;border:1px solid var(--linie-weich);border-radius:10px;font-size:var(--fs-md);line-height:1.4;color:var(--tinte);overflow-wrap:anywhere}
 body:has(.zes) .toasts{bottom:calc(var(--zes-hoch,0px) + 36px)}
 .zes-fehler{margin:8px 0 0;font-size:var(--fs-sm);color:var(--tx-muted)}
@@ -57,7 +57,7 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, on
       {eilt ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-eilt">{tt(eilt)}</p> : null}
       {fehler ? <p className="zes-fehler" role="alert">{tt(fehler)}</p> : null}
       <div className="zes-tun">
-        {sicht.betten && onUnterkunft ? <button type="button" className="btn-prim" data-geste="ersatzplan-unterkunft" onClick={onUnterkunft}>{tt("Anderes Haus suchen")}</button> : null}
+        {sicht.betten && onUnterkunft ? <button type="button" className="btn-prim" data-geste="ersatzplan-unterkunft" onClick={onUnterkunft}>{tt("Unterkunft öffnen")}</button> : null}
         {sicht.betten && onAufgabe && (!aufgabe || aufgabe === "laeuft") ? <button type="button" className="btn-ghost" data-geste="ersatzplan-aufgabe" disabled={aufgabe === "laeuft"} onClick={onAufgabe}>{tt("Aufgabe an Unterkunft")}</button> : null}
         {ankuendigung && onAbsagen ? <button type="button" className="btn-ghost" data-geste="ersatzplan-absagen" onClick={onAbsagen}>{tt("Nicht einsetzen")}</button> : null}
         {sicht.kannNehmen && !ankuendigung ? <button type="button" className="btn-prim" data-geste="ersatzplan-uebernehmen" onClick={onNehmen}>{tt("Übernehmen")}</button> : null}
