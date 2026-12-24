@@ -156,8 +156,8 @@ export default function LnPostfach({
   // l'axe d'entrée, et c'est aussi ce qui rend ces trois lectures mesurables
   // hors d'un navigateur. UN MOT INCONNU NE VIDE PAS L'ÉCRAN : il retombe sur
   // le défaut, parce qu'une faute d'appel ne doit pas se lire comme une panne.
-  sichtAnfang = "", achseAnfang = "", dossierAnfang = "", ausschliessenDateien = null,   // M9 (03.12) LN-STRUKTUR C : monté dans « Zu prüfen » (clé ln:struktur_1203), les pièces déjà dans la file — retirées de la vue Eingang SEULE (C-2 e) ; null : rien ne change
-  toast, stammdaten = null, mutiereStammdaten = null,   // B-06 (K1E-08) : le réglage « Korrektur-Gründe als Auswahlliste » (`sd.lnKorrekturGrundListe`) — sans eux, le texte libre d'aujourd'hui
+  sichtAnfang = "", achseAnfang = "", ausschliessenDateien = null,   // M9 (03.12) LN-STRUKTUR C : monté dans « Zu prüfen » (clé ln:struktur_1203), les pièces déjà dans la file — retirées de la vue Eingang SEULE (C-2 e) ; null : rien ne change
+  toast, dossierAnfang = "", stammdaten = null, mutiereStammdaten = null,   // B-06 (K1E-08) : le réglage « Korrektur-Gründe als Auswahlliste » (`sd.lnKorrekturGrundListe`) — sans eux, le texte libre d'aujourd'hui
 }) {
   const lnGefallen = !!useLeseFehler("state:ln");   const qc = useQueryClient();
   // 01.10.2026 · L3b (§10, §11) — LES DROITS, GESTE PAR GESTE, LUS DANS LA
