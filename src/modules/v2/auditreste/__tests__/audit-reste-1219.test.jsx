@@ -164,9 +164,10 @@ describe("concept 5.5 · Arbeitsstand aussi sur les écrans terrain (clé concep
   const sicht = () => maSicht({ schichten: maFiktiv("2026-12-18"), online: true, standMs: Date.UTC(2026, 11, 18, 13, 5) });
   it("clé AUS : aucune marque (écrans terrain identiques)", () => {
     karte({});
+    const ohneStil = (t) => t.replace(/<style>[\s\S]*?<\/style>/g, "");   // la marque est un attribut de l'écran ; la feuille de style (22c, 24.12.) peut la nommer
     for (const kopie of [true, false]) {
-      expect(r(h(TerrainLeitungKarten, { karten, kopie }))).not.toContain("data-v2-arbeitsstand");
-      expect(r(h(TerrainMaKarte, { sicht: sicht(), kopie }))).not.toContain("data-v2-arbeitsstand");
+      expect(ohneStil(r(h(TerrainLeitungKarten, { karten, kopie })))).not.toContain("data-v2-arbeitsstand");
+      expect(ohneStil(r(h(TerrainMaKarte, { sicht: sicht(), kopie })))).not.toContain("data-v2-arbeitsstand");
     }
   });
   it("clé AN : copie → « kopie », données réelles → « real »", () => {
