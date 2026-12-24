@@ -137,6 +137,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
       {weiteres ? <details className="zn-mehr zn-zu" data-anker="zn.weiteres" onToggle={(e) => { if (e.currentTarget.open) setMehrOffen(true); }}><Kopf bild="cockpit" titel={tt("Alle Funktionen und Abläufe")} /><div>{mehrOffen ? weiteres() : null}</div></details> : null}
       <Zu data-anker="zn.seite" bild="info" titel={tt("Mehr zu dieser Seite")} zahl={!liste ? "" : laedt.length ? tt("wird geladen …") : fehlt.length ? `${zahl(fehlt.length, "Teil", "Teile")} ${tt(NICHT)}` : von ? tt("ältere Lesung") : ""}>
         {liste && liste.hinweis ? <Hinweis data-anker="zn.vertretung">{tt(liste.hinweis)}</Hinweis> : null}
+        {liste && liste.verdeckt ? <Hinweis data-anker="zn.verdeckt">{tt(liste.verdeckt)}</Hinweis> : null}
         {liste && liste.zuwachs ? <Hinweis role="status" data-anker="zn.zuwachs">{tt(liste.zuwachs.text)}</Hinweis> : null}
         {von ? <Hinweis data-anker="zn.alt">{tt("Letzte Lesung")}: {von} {tt("Uhr")}</Hinweis> : <ZnZeit stand={mitUhr(liste && liste.stand)} />}
         <ZnUngelesen nichtGelesen={fehlt} laedt={laedt} />

@@ -19,7 +19,7 @@
 //    andere     direction seulement : « Eilig bei anderen », ce qui presse chez un autre et que personne n'a pris ; à montrer après les cinq, jamais mêlé ;
 //               null = pas lu ; pour les autres profils, toujours null ;
 //    stand      { gelesen, frisch, rechnet, text } des cas calculés : « Stand 08:52 » ;
-//    hinweis    « Heute vertritt dich … » ou null ; à montrer au-dessus de la liste ;
+//    hinweis    « Heute vertritt dich … » ou null ; à montrer au-dessus de la liste ; `verdeckt` : ce que les droits ferment à un remplaçant, une phrase ou null ;
 //    danach     ce qui vient plus tard, le plus proche d'abord ;
 //    zahlen     { offen, rot, lohn } : offen = PROFILE.dran.gesamt, `offen + lohn` = la Lage ; null = pas lu ;
 //    nichtGelesen  les mots de ce qui manque. Jamais un faux 0.
@@ -241,7 +241,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const heute = berlinJetzt(ms).tag, zeit = new Date(ms).toISOString();
   if (p === MA) return mitarbeiterListe({ personId, ma: T.MA || null, faelle: T.FAELLE || null, heute, ms, vorneVon });
 
-  const nicht = [], laedt = [], rechnet = !!(T.BERECHNET && T.BERECHNET.rechnet), file = T.FILES && T.FILES[p], alle = file && Array.isArray(file.faelle) ? file.faelle.filter(Boolean) : null;
+  const zu = new Set(), nicht = [], laedt = [], rechnet = !!(T.BERECHNET && T.BERECHNET.rechnet), file = T.FILES && T.FILES[p], alle = file && Array.isArray(file.faelle) ? file.faelle.filter(Boolean) : null;
   if (!alle) { const fremd = file && file.grund && file.grund !== "nicht gelesen", wort = fremd ? `Offene Fälle: ${file.grund}` : "Offene Fälle"; nicht.push(wort); if (T.START === true && !fremd) laedt.push(wort); }
   else if (file.ungeprueft) nicht.push(`${file.ungeprueft === 1 ? "1 weiterer Fall" : `${file.ungeprueft} weitere Fälle`}: Stand nicht gelesen`);
   // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète
@@ -254,7 +254,10 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   if (rechnet) laedt.push(...(D ? [] : ["Laufende Abläufe", "Aufgaben"]), ...(F && Array.isArray(F.faelle) ? [] : ["Berechnete Fälle der Woche"]));
   if (!F || !Array.isArray(F.faelle)) nicht.push("Berechnete Fälle der Woche"); else for (const x of L(F.nichtGelesen)) {
     const sorte = s(x && x.sorte ? x.sorte : x), bei = SORTE_BEI[sorte];
-    if (!bei || istLeitung(p) || bei.some((q) => q === p || (vertretung && vertretung[q] === p))) nicht.push(sorte);
+    if (!bei || istLeitung(p) || bei.includes(p)) { nicht.push(sorte); continue; }
+    // seulement parce que ce profil en remplace un autre : une maison que ses droits lui ferment n'est pas « nicht gelesen », elle ne se lira jamais ; ce qu'il en reçoit vient de la file du serveur
+    const fuer = bei.filter((q) => vertretung && vertretung[q] === p); if (!fuer.length) continue;
+    if (/nicht sichtbar$/.test(s(x && x.grund))) fuer.forEach((q) => zu.add(q)); else nicht.push(sorte);
   }
 
   // « Später » : la règle du Kompass (aufschubFuer), sur le fait tel que la file le donne ; la Lage compte de la même façon
@@ -316,7 +319,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
   const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege));
   return {
-    eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
+    eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), verdeckt: zu.size ? `Du vertrittst heute ${[...zu].map(nameVon).join(" und ")}. Einiges davon ist für dein Profil nicht sichtbar.` : null, danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
     nichtGelesen: [...new Set(nicht.filter(Boolean))], themenOffen: L(file && file.ungelesen).map((r) => ({ regel: r, thema: wortVon(r).thema || r })), laedt,
   };
