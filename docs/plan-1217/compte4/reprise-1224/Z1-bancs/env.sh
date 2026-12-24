@@ -1,0 +1,1 @@
+export S=/tmp/claude-0/s/725345787956/scratchpad BANK_TMP=/tmp/claude-0/s/725345787956/scratchpad/bank KARTE=/tmp/claude-0/s/725345787956/scratchpad/bank/cles.tsv TZ=Europe/Berlin AN=zwilling:nach_planspiel_1223,josan:zwilling_eins_1223,planspiel:fassung_1223,perf:start_lesen_1223,nav:zwilling_modul_1224,planspiel:vorbereiten_1224
