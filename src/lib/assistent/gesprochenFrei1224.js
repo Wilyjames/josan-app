@@ -1,12 +1,14 @@
 // JOSAN · DIE LETZTEN SÄTZE OHNE ANTWORT (S1, 24.12.2026 ; clé josan:zwilling_eins_1223 : gesprochen.js la connaît). PUR.
 // Vor den anderen Listen gelesen : jeder Satz hier hatte keine oder eine falsche Antwort (Messung über 457 freie Fragen, 16 Profile). Was die App nicht führt, sagt koo-f7. Alles andere ohne Regel liest leser/frei.js selbst.
-export const freiSaetze = ({ B, P, Z, ZEIT, LEUTE, HAUS, FU }) => [
+/** Der ganze Satz, auch wenn die Regel zwei Formen nennt : ^(?:a|b)$, nie ^a|b$. */
+const ganz = (F) => (quelle, ...rest) => F(`(?:${quelle})`, ...rest);
+export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b), P = ganz(p)) => [
   // Der Plan und die Leute
   B(`(?:welche baustellen?|welcher auftrag|welcher kunde|was) (?:macht|machen|bereitet|bereiten) (?:mir|uns)${ZEIT}(?: gerade| die meisten| am meisten)*(?: sorgen| ärger| kummer| probleme)${ZEIT}`, Z("plan-f31", "baustellen$1$2")),
   B(`(?:wann|um wie viel uhr) (?:fangen|beginnen|starten|fängt|beginnt|startet|hören|endet|enden)(?: wir| die schicht| es| die arbeit)?${ZEIT}(?: an| auf| mit der arbeit)?`, Z("plan-f13", "$1")),
   B(`wo(?:hin)? (?:müssen|sollen|fahren|gehen) wir${ZEIT}(?: alle| überall)*(?: hin| arbeiten)?`, Z("plan-f13", "$1")),
   B(`(?:wann ist|wann war)(?: das| die)? (?:schichtende|feierabend|schichtbeginn|arbeitsbeginn|ende der schicht)${ZEIT}`, Z("plan-f13", "$1")),
-  B(`(?:wie viele) ${LEUTE} (?:habe|haben) (?:ich|wir)${ZEIT}(?: eingeplant| im plan| im einsatz| draußen| auf der baustelle)?${ZEIT}`, Z("frei-f1", "wie viele mitarbeiter eingeplant$1$2")),
+  B(`wie viele ${LEUTE} habe ich${ZEIT}(?: eingeplant| im plan| im einsatz| draußen| auf der baustelle)?${ZEIT}`, Z("frei-f1", "wie viele mitarbeiter eingeplant$1$2")),
   B(`(?:wer|welche ${LEUTE}) (?:ist|sind|hat|haben)(?: sich)?${ZEIT}(?: noch| immer)* nicht (?:eingecheckt|vor ort|da|angekommen|auf der baustelle|gemeldet|vor ort gemeldet)${ZEIT}`, Z("plan-f22", "fehlt$1$2")),
   B(`(?:wer|welche ${LEUTE}) (?:ist|sind|hat|haben)(?: sich)?${ZEIT}(?: schon| bereits)* (?:eingecheckt|vor ort gemeldet)${ZEIT}`, Z("plan-f22", "$1$2")),
   B(`wer ist(?: der| die)? (?:chef|sakra|verantwortliche|aufsicht|zuständige|sas|sicherungsaufsicht)${ZEIT}(?: auf (?:der|den) baustellen?)?`, Z("plan-f23", "sakra$1")),
@@ -16,7 +18,8 @@ export const freiSaetze = ({ B, P, Z, ZEIT, LEUTE, HAUS, FU }) => [
   P(`wann war (.+?) (?:zuletzt|das letzte mal|zum letzten mal) (?:auf|in|bei|an) (?:der baustelle )?(.+)`, Z("frei-f1", "wann war 〔$1〕 zuletzt auf 〔$2〕 schicht"), 1),
   P(`(?:wann|wo) (?:hat|war) (.+?) (?:zuletzt|das letzte mal|zum letzten mal)(?: gearbeitet| im einsatz| eine schicht)?`, Z("frei-f1", "wann hatte 〔$1〕 zuletzt schicht"), 1),
   B(`(?:ist|steht)(?: der| unser)? (?:plan|wochenplan|dienstplan|einsatzplan)(?: für)?(?: die)?${ZEIT}(?: schon| komplett)*(?: fertig| fest| vollständig| komplett| bereit)?`, Z("plan-f28", "$1")),
-  B(`wie viele (${FU}|${LEUTE}) (?:brauche|brauchen|benötige|benötigen|fehlen) (?:ich|wir|uns|mir)${ZEIT}(?: noch)?(?: (?:für|auf|in|bei) (.+?))?${ZEIT}`, Z("frei-f8", "$1$2$4 〔$3〕")),
+  B(`wie viele (${FU}) (?:brauche|brauchen|benötige|benötigen) (?:ich|wir)${ZEIT}(?: noch)?(?: (?:für|auf|in|bei) (.+?))?${ZEIT}`, Z("frei-f8", "$1$2$4 〔$3〕")),
+  B(`wie viele ${LEUTE} (?:brauche|brauchen|benötige|benötigen) (?:ich|wir)${ZEIT}(?: noch)? (?:für|auf|in|bei) (.+?)${ZEIT}`, Z("frei-f8", "posten$1$3 〔$2〕")),
   B(`(?:welche funktion|welche funktionen|welche posten|was für leute) (?:fehlt|fehlen|brauchen wir|brauche ich|sind offen|ist offen)${ZEIT}(?: noch)?(?: (?:auf|in|bei|für) (.+?))?${ZEIT}`, Z("frei-f8", "fehlt$1$3 〔$2〕")),
   B(`was (?:ist|haben wir|steht)${ZEIT} (?:für|auf|bei|in) (?!mich|uns|heute|morgen)(.+?)${ZEIT}(?: alles| noch)* (?:geplant|eingeplant|im plan|vorgesehen)`, Z("plan-f13", "$1$3 〔$2〕")),
   B(`wer (?:wohnt|lebt|kommt aus)(?: der| in der)? ?(?:in der )?nähe(?: von| der| des)* .+`, Z("koo-f7", "naehe")),
@@ -26,14 +29,18 @@ export const freiSaetze = ({ B, P, Z, ZEIT, LEUTE, HAUS, FU }) => [
   B(`(?:wer|welche ${LEUTE}) (?:hat|haben|ist|sind)${ZEIT}(?: noch| schon)*(?: im)? (?:urlaub|frei genommen)${ZEIT}`, Z("plan-f8", "urlaub$1$2")),
   B("welche (?:anträge|urlaubsanträge) (?:warten|liegen)(?: noch)? (?:auf|bei) (?:mich|mir|uns)|(?:habe|hab) ich(?: noch)? offene anträge", Z("pers-f6")),
   // Zahlen
+  B(`welche[rs]? (baustelle|kunde|auftraggeber|funktion|wochentag|monat) (?:hat|hatte|macht|machte|bekommt|bekam)(?: bei uns)?${ZEIT}((?: 20\\d\\d)?)(?: die| am)? (meisten|wenigsten) (stunden|schichten|nachtschichten|einsätze)${ZEIT}((?: 20\\d\\d)?)(?: gehabt| bekommen)?`, Z("frei-f1", "welche $1 hat die $4 $5$2$3$6$7")),
   B(`(?:was|wie viel) kostet (?:uns )?(?:eine|die|so eine)(?: durchschnittliche)? (?:schicht|nachtschicht|stunde)(?: im schnitt| ungefähr)?`, Z("koo-f7", "schichtkosten")),
-  B(`(?:welcher monat|wann) (?:war|ist|hatten wir)(?: der| am)?(?: die)? (?:stärkste|stärksten|beste|meisten schichten|meisten stunden|am meisten los)(?: monat)?(?: dieses jahr)?`, Z("frei-f1", "welcher monat hat die meisten schichten dieses jahr")),
+  B(`(?:welcher monat|wann) (?:war|ist|hatten wir)(?: der| am)?(?: die)? (?:stärkste|stärksten|meisten schichten|meisten stunden|am meisten los)(?: monat)?(?: dieses jahr)?`, Z("frei-f1", "welcher monat hat die meisten schichten dieses jahr")),
   B(`(?:wie viele|welche) (baustellen|kunden) (?:hatten wir|haben wir|gab es)((?: dieses jahr| letztes jahr| im jahr \\d{4}| bisher))${ZEIT}(?: gehabt| betreut)?`, Z("frei-f1", "wie viele $1 schichten$2$3")),
   B(`welche (?:funktion|qualifikation|tätigkeit) (?:wird|brauchen wir|ist)${ZEIT}(?: am)?(?: meisten| häufigsten)(?: gebraucht| eingesetzt| gefragt)?${ZEIT}`, Z("frei-f1", "welche funktion hat die meisten schichten$1$2")),
   B(`wie (?:gut )?(?:ist|sind|war|waren)(?: die| unsere| wir)? ?(?:auslastung|ausgelastet)${ZEIT}|wie (?:ist|sind|war) (?:die|unsere|wir)${ZEIT} (?:auslastung|ausgelastet)${ZEIT}`, Z("frei-f1", "auslastung$1$2$3")),
+  B(`welche baustelle (?:ist|war|kostet|kostete)${ZEIT}(?: die| am)? (?:teuerste|teuersten|meisten|meiste geld|am teuersten)${ZEIT}|(?:welche baustelle|was) kostet(?: uns)?${ZEIT} am meisten(?: geld)?${ZEIT}`, Z("wi-f15", "teuerste$1$2$3$4")),
+  B("wie viele (?:kilometer|km) (?:sind|haben|fahren) (?:wir|alle|unsere autos)(?: .*)?(?: gefahren| zurückgelegt)?", Z("koo-f7", "kilometer")),
   // Unterkunft
+  P(`wie lange (?:bleibt|wohnt|schläft|ist) (.+?)(?: noch| dort| da| in der unterkunft)+`, Z("unt-f3", "〔$1〕"), 1),
   P(`(?:zieht|ziehen) (.+?)${ZEIT} aus`, Z("unt-f3", "〔$1〕$2"), 1),
-  B(`wer zieht(?: aus)? ?(?:am )?(\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?)?${ZEIT}(?: aus)?(?: (?:bei|in|aus) (.+?))?(?: aus)?`, Z("frei-f9", "auszug $1$2 〔$3〕")),
+  B(`wer zieht(?: aus)? ?(?:am )?(\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?)?${ZEIT}(?: aus)? (?:bei|in|von) (.+?)(?: aus)?`, Z("frei-f9", "auszug $1$2 〔$3〕")),
   B(`(?:welche|gibt es|haben wir) (?:schäden|mängel|einen schaden)(?: gibt es| haben wir| sind offen)?(?: in den (?:unterkünften|wohnungen|häusern))?`, Z("frei-f9", "schaden"), ["unterkunft"]),
   B(`wann ist(?: die| der)? (?:nächste )?(?:übergabe|abnahme|einzug|auszug)(?: der wohnung| der unterkunft)?`, Z("frei-f9", "uebergabe"), ["unterkunft"]),
   B(`welche ${HAUS} (?:hat|haben|ist|sind|mit) (?:eine |einen |ein )?(?:küche|waschmaschine|wlan|internet|parkplatz|parkplätze|dusche|bad|fernseher|möbliert|herd|kühlschrank)`, Z("koo-f7", "ausstattung")),
@@ -65,7 +72,7 @@ export const freiSaetze = ({ B, P, Z, ZEIT, LEUTE, HAUS, FU }) => [
   B(`(?:wurde|wurden|ist|war|wird)(?: überall| immer)? die ruhezeit(?:en)?${ZEIT}(?: überall| immer)*(?: eingehalten| ok| in ordnung)${ZEIT}`, Z("plan-f5", "$1$2")),
   // Projekte
   B("welche projekte (?:haben|sind)(?: noch)? (?:keinen plan|ohne plan|nicht geplant|noch nicht geplant|keine schichten|ohne schichten)", Z("frei-f5", "projekte ohne plan")),
-  B("welche betra(?: gilt| haben wir| ist gültig)?(?: für| auf| bei)? (.+)", Z("pro-f13", "〔$1〕")),
+  B("welche betra(?: gilt| haben wir| ist gültig)? (?:für|auf|bei|in) (.+)", Z("pro-f13", "〔$1〕")),
   B("(?:wie (?:ist|weit ist|steht es um)(?: der| den)? (?:baufortschritt|fortschritt|bauarbeiten)|welche meilensteine (?:kommen|gibt es|stehen an|haben wir))(?: .*)?", Z("koo-f7", "meilenstein")),
   B("wie viele schichten hat (.+?)(?: noch| insgesamt)+", Z("frei-f5", "projekt $1 schichten"), ["projektmanager", "chefin", "master"]),
   B("welche (?:aufträge|projekte) (?:haben|machen) wir (?:von|für|bei|mit) (.+)", Z("frei-f5", "projekte 〔$1〕")),
@@ -79,7 +86,7 @@ export const freiSaetze = ({ B, P, Z, ZEIT, LEUTE, HAUS, FU }) => [
   B(`welche (?:benachrichtigungen|nachrichten|mitteilungen|push) (?:sind|wurden)${ZEIT} (?:rausgegangen|verschickt|gesendet|rausgeschickt)`, Z("koo-f7", "glocke")),
   B(`welche (?:e-?mails?|mails?) (?:sind|wurden)${ZEIT} (?:rausgegangen|verschickt|gesendet|rausgeschickt)`, Z("koo-f7", "maillauf")),
 ];
-export const freiMa = ({ B, Z, ZEIT }) => [
+export const freiMa = ({ B: b, Z, ZEIT }, B = ganz(b)) => [
   B(`(?:wie (?:ist|lautet)|was ist|wo finde ich)(?: die)? (?:adresse|anschrift)(?: (?:der|von der|meiner|unserer) baustelle)?${ZEIT}`, Z("ma-f20", "$1")),
   B(`wie (?:komme|fahre|finde) ich${ZEIT} (?:zur|zu meiner|auf die|zu der|die) baustelle${ZEIT}(?: hin)?`, Z("ma-f20", "$1$2")),
   B(`wer ist${ZEIT} (?:mein|unser|der) (?:sakra|sas|aufsicht|sicherungsaufsicht|teamleiter|schichtführer)${ZEIT}`, Z("ma-f20", "$1$2 ansprechpartner")),

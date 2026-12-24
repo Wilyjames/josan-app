@@ -30,6 +30,7 @@ export const FUEHRT_NICHT = Object.freeze({
   version: ["Welche Version auf einem Gerät läuft, führt die App nicht.", "Nach einer neuen Version hilft es, die App einmal ganz zu schließen und neu zu öffnen."],
   passwort: ["Wer sein Passwort vergessen hat, sieht die App nicht.", "In den Stammdaten kannst du beim Konto der Person „Passwort zurücksetzen“ wählen."],
   mails: ["Eine Liste der E-Mails, die nicht rausgegangen sind, führt die App nicht.", "Beim Einladen und beim Passwort zeigt die App den Fehler sofort an."],
+  kilometer: ["Alle gefahrenen Kilometer zählt die App nicht zusammen.", "Kilometerstände stehen in den Übergabe-Protokollen der Fahrzeuge, gesparte Kilometer in der Fahrgemeinschaft."],
   bringer: ["Wer das Material mitbringt, führt die App nicht.", "Welches Material zur Schicht gehört, steht im Wochenplan am Tag der Baustelle."],
   autoschluessel: ["Wo ein Autoschlüssel liegt, führt die App nicht.", "Wer das Fahrzeug hat, sage ich dir. Frag mich: „Wer hat welches Auto?“"],
   schichtkosten: ["Was eine einzelne Schicht oder Stunde kostet, sage ich nicht.", "Sätze je Stunde nenne ich nie. Kosten und Marge gibt es je Baustelle, wenn du sie sehen darfst."],

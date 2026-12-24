@@ -1259,6 +1259,8 @@ export function grammatikErkennen(text, welt = null) {
   return { id: ziel.familie, sprache: lesart.sprache, ausGrammatik: true, lesart };
 }
 
+/** « Wie viele … », « die schlimmste », « geschlossen » : la liste des écarts ouverts n'y répond pas (leser/frei.js). */
+const ABW_FREI = /\b(wie ?viele?|anzahl|meisten|wenigsten|schlimmste\w*|schwerste\w*|geschlossen\w*|abgeschlossen\w*|behoben|ursachen?|wartet|wie lange|dauert)\b/i;
 export function frageStellen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
@@ -1295,7 +1297,7 @@ export function frageStellen(text, kontext = null, welt = null) {
     ? { id: ziel.familie, sprache: lesart.sprache, ausGrammatik: true, lesart } : null;
   const motiv = frageErkennen(text);
   const erk = (gram && (!motiv || (motiv.nurWortUndDatum && gram.id !== motiv.id))) ? gram : motiv;
-  const frei = einsAn() && fragenTuer() && fragenTuer().freiStellen && !(welt && welt.ohneFragen) && (!erk || (erk.id === FRAGE.WAS_FEHLT && !fachArt)) ? fragenTuer().freiStellen(text, kontext, welt, { roh }) : null; if (frei) return { ...leer, ...frei };   // S1 24.12 : la phrase elle-même, avant « pas compris »
+  const frei = einsAn() && fragenTuer() && fragenTuer().freiStellen && !(welt && welt.ohneFragen) && (!erk || (erk.id === FRAGE.WAS_FEHLT && !fachArt) || (erk.id === FRAGE.ABWEICHUNGEN && ABW_FREI.test(text))) ? fragenTuer().freiStellen(text, kontext, welt, { roh }) : null; if (frei) return { ...leer, ...frei };   // S1 24.12 : la phrase elle-même, avant « pas compris »
   if (!erk) {
     //  JOSAN VOLL (Z1, 13.12.2026, clé `josan:wissen_voll_1213`) — avant le refus, les domaines
     //  de toute l'app (lib/assistent/wissen). AUS : le refus d'hier, mot pour mot.
