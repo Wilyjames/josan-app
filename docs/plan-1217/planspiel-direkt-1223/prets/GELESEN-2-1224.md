@@ -37,4 +37,4 @@ Verbandbuch, Einstellungen, Urlaub, « Heute abwesend (0) » et l'onglet Zeiterf
 ## Reste, pour d'autres
 - **Lage (S5-LAGE), prouvé** pour Verwaltung et Einsatzleitung quand le serveur se tait : « Für diese Rolle steht nichts offen. Die Warteschlange wurde gelesen. », « Keine offenen Aufgaben. », « Deine Aufgaben 0 », « Alle Aufgaben 0 », « Keine Aktion offen. », « Nichts weiter offen. » Ces phrases ne paraissent pas quand tout est lu.
 - **A3** (déjà dans `c4/next-tout-1223`) : en panne, « Ziele heute 0/0 », « ESKALATIONEN & RADAR (0) » et « Heute ist noch kein Bericht fällig ». Non refaits ici.
-- **Réunion avec next-tout** : `TagesberichteTeam.jsx` et d'autres fichiers se croisent ; garder les deux côtés.
+- **Réunion avec next-tout** : par rapport à la base, six fichiers de plus se croisent. `TagesberichteTeam.jsx` vient de mes changements. `FahrzeugBedarf.jsx`, `FuhrparkBereich.jsx`, `MaterialZwilling.jsx` et les deux tests `kein-falsches-gruen…` ne sont pas dans mes propres commits : ils viennent du commit d'A4. Garder les deux côtés ; `fichenIndex.json` se régénère.
