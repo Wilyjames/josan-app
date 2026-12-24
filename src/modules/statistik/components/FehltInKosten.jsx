@@ -16,7 +16,7 @@ export default function FehltInKosten({ fehlt, drole, goto, auf = null }) {
   return (
     <p className="fehlt-kosten" role="note" data-anker="statistik.fehlt-in-kosten">
       {liste.length ? <><b>{tt("In diesen Kosten fehlt:")}</b>{" "}
-        {liste.map((x, i) => <span key={x.key}>{wort(x.view, x.tab, tt(x.wort), "Hier eintragen")} ({x.teile ? klammer(x) : grundText(x, tt)}){i < liste.length - 1 ? ", " : ". "}</span>)}
+        {liste.map((x, i) => <span key={x.key}>{x.saisie ? <button type="button" data-ziel={x.view} aria-expanded={auf.offen === x.saisie} title={tt("Hier eintragen")} onClick={() => auf.um(x.saisie)}>{tt(x.wort)}</button> : wort(x.view, x.tab, tt(x.wort), "Hier eintragen")} {x.saisie && x.teile.length === 1 ? <span className="fk-klammer">({klammer(x)})</span> : <>({x.teile ? klammer(x) : grundText(x, tt)})</>}{i < liste.length - 1 ? ", " : ". "}</span>)}
         {tt("Der wirkliche Gewinn kann deshalb niedriger sein.")}</> : null}
       {satz ? <span data-teil="arbeitgeber"> {arbeitgeberText(satz, tt)}</span> : null}
       {ohneDatum ? <span data-teil="ohne-datum"> {wort("statkosten", null, `${ohneDatum} ${tt(ohneDatum === 1 ? "Kostenposition ohne Datum" : "Kostenpositionen ohne Datum")}`, "Kosten öffnen")} {tt(ohneDatum === 1 ? "zählt in jedem Zeitraum." : "zählen in jedem Zeitraum.")}</span> : null}
