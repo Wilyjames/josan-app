@@ -1873,7 +1873,7 @@ const kv = {
 
   /** Mitarbeiter reicht eine Rückgabe mit Foto ein. Der Bestand bleibt bis zur
    * Freigabe unverändert. */
-  async rueckgabeEinreichen({ artikelId, baustelle, menge, maId, maName, fotoId, fotoName, notiz, zustand, einheitNr }) {
+  async rueckgabeEinreichen({ artikelId, baustelle, menge, maId, maName, fotoId, fotoName, notiz, zustand, einheitNr, clientRequestId = null }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
@@ -1882,7 +1882,8 @@ const kv = {
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     const offen = meinMaterial(S.inventar, S.bewegungen, maName)
       .find((x) => x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle));
-    const pending = offeneRueckgabeMenge(mitWartenden(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)))), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
+    const rgId = clean(clientRequestId) || uid(), schonDa = S.rueckgaben.find((r) => r && r.id === rgId) || null; if (schonDa && schonDa.status !== "pruefung") return schonDa;   // A6 24.12 : la réponse perdue puis un second clic renvoient la MÊME Rückgabe (l'id est la clef de la porte) — elle ne compte ni ne s'écrit deux fois
+    const pending = offeneRueckgabeMenge(mitWartenden(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)))).filter((r) => r && r.id !== rgId), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
     { const f = stueckRestFehler(artikel, m, offen ? Math.max(0, offen.menge - pending) : 0); if (f) throw new Error(f); }   // P004-01 : une pièce se rend entière (une longueur garde ses décimales) — §17.22 : juge de FAMILLE ; verdict A …2zfy : le reste exact d'une ancienne demi-pièce rentre
     if (!clean(baustelle)) throw new Error("Baustelle wählen");
     if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
@@ -1890,7 +1891,7 @@ const kv = {
     if (!offen || m > Math.max(0, offen.menge - pending))
       throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // 27.10.2026 · audit n°8 ① — le registre de l'unité est lu DÈS le dépôt
     const neu = {
-      id: uid(), artikelId, baustelle: clean(baustelle), menge: m,
+      id: rgId, artikelId, baustelle: clean(baustelle), menge: m,
       maId: clean(maId) || null, maName: clean(maName), fotoId, einheitNr: unit,
       fotoName: clean(fotoName) || "Material-Rückgabe.jpg", notiz: clean(notiz) || null,
       zustand: clean(zustand) || "einsatzbereit",
@@ -1905,7 +1906,7 @@ const kv = {
       nachher: { status: "Rückgabe in Prüfung" }, ts: neu.createdAt,
       daten: { ...neu, artikelName: artikel.name, einheit: artikel.einheit || "Stück" },
     }];
-    const tuer = !DEMO && istTeamModus() ? await rueckgabeTuerSenden({ rueckgabe: neu, audit: audit[audit.length - 1] }) : null; if (tuer && tuer.gesendet) nachTuerFrisch(); const wartet = !!(tuer && tuer.netz) && ausstehendMerken(neu, audit[audit.length - 1]); if (!(tuer && tuer.gesendet) && !wartet) await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });   // K1-BAU-MAT3 (M2) : Netzfehler → eigene Ausstandsliste, nie der ganze Schlüssel ;   // K1-MATERIAL-FIX 31.10 (Teil A, #43 6541398645) : la porte étroite (20261031151000) n'écrit que CETTE Rückgabe sur la valeur du serveur ; porte absente ou réseau coupé : le chemin d'avant (clé entière, file)
+    const tuer = schonDa ? { gesendet: true, schon: true } : !DEMO && istTeamModus() ? await rueckgabeTuerSenden({ rueckgabe: neu, audit: audit[audit.length - 1] }) : null; if (tuer && tuer.gesendet) nachTuerFrisch(); const wartet = !!(tuer && tuer.netz) && ausstehendMerken(neu, audit[audit.length - 1]); if (!(tuer && tuer.gesendet) && !wartet) await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });   // K1-BAU-MAT3 (M2) : Netzfehler → eigene Ausstandsliste, nie der ganze Schlüssel ;   // K1-MATERIAL-FIX 31.10 (Teil A, #43 6541398645) : la porte étroite (20261031151000) n'écrit que CETTE Rückgabe sur la valeur du serveur ; porte absente ou réseau coupé : le chemin d'avant (clé entière, file)
     // 11.09.2026 — « l'app doit être programmée de telle sorte que TOUT soit
     // documentable ». Le dépôt d'une Rückgabe était l'une des trois écritures
     // de ce module qui n'atteignaient que l'`audit` INTERNE : la décision
