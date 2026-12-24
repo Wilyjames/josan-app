@@ -6,14 +6,15 @@
 
 **AN**, alle fünf Minuten
 - `traeger_ohne_recht` : der Server rechnet die Liste selbst nach, wie der Schirm.
-- `abwesenheit_offen` : zu, wenn keine Anfrage für Urlaub oder Krankheit mehr auf eine Entscheidung wartet.
+- `abwesenheit_offen` : Anfrage für Anfrage (`20261224006700`). Entschieden, zurückgezogen oder ohne Schicht in diesen Tagen: sie zählt nicht mehr, die Zahl sinkt. Bei null geht die Meldung zu.
+- `rechnung_fehlt` : sofort zu, wenn der Kasten keinen angenommenen Leistungsnachweis hat (`20261224006700`).
 - `rechnung_fehlt`, `lohn_ist_abweichung` : zu, wenn ein Träger der Meldung die Regel danach ganz gemessen hat und sie nicht mehr sieht.
 - `nachweis_laeuft_ab` : jedes Profil sieht nur einen Teil. Darum muss es ein Konto mit mindestens denselben Profilen sein.
 - Der Server öffnet nichts, läutet nicht und löscht nichts. Misst niemand (Feiertage), bleibt alles offen.
 
 **AUS** : wie bisher. Eine Meldung wartet auf das Gerät, das sie gemeldet hat.
 
-**Grenze** : `abwesenheit_offen` schließt der Server erst, wenn gar keine Anfrage mehr offen ist. Die Woche, die am Schirm offen war, kennt er nicht. Andere Regeln fasst er nicht an.
+**Grenze** : der Schirm zählt Abwesenheiten der offenen Woche, der Server alle Wochen. Er behält also eher zu viel. Andere Regeln fasst er nicht an.
 
 **Vorher zählen** : `scripts/z0-nachpruefung/zaehlen.sql` (nur lesen, keine Namen).
 

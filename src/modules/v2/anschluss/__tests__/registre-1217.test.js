@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 const R = resolve(__dirname, "../../../../..");
 const SKRIPT = join(R, "scripts/v2-registre/registre.mjs");
 const tmp = mkdtempSync(join(tmpdir(), "registre-"));
-const lauf = (...a) => execFileSync("node", [SKRIPT, "--prod", "HEAD", "--integration", "HEAD", ...a], { cwd: R, encoding: "utf8" });
+const lauf = (...a) => execFileSync("node", [SKRIPT, "--prod", "HEAD", "--integration", "HEAD", ...a], { cwd: R, encoding: "utf8", env: { ...process.env, REGISTRE_GIT_MEMO: join(tmp, "git.json") } });
 const RF = join(tmp, "rf.json");
 writeFileSync(RF, JSON.stringify({ gelesen_am: "2026-12-18T15:40+01:00", prod: { "concept:v2_personal_1216": "an", "concept:v2_echte_daten_1217": null }, staging: { "concept:v2_personal_1216": "an" } }));
 const AUS = join(tmp, "registre.md");

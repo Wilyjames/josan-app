@@ -60,7 +60,7 @@ describe("gemessen und nicht mehr gesagt", () => {
   });
   it("die Zählung vorher sagt nie weniger, als danach geschlossen wird, und sie schreibt nichts", async () => {
     await leer(); await melden("chefin", R, [F(R, "a", I), F(R, "b", I)]); await alt(1440); await melden("verwaltung", R, [F(R, "b", I)]); await sitzung("verwaltung", R, 60);
-    expect((await zaehlen())[R]).toEqual({ regel: R, offen: 2, sicher: 0, hoechstens: 1, koerper_ok: true }); expect(await lauf()).toEqual({ geschlossen: { [R]: 1 } });
+    expect((await zaehlen())[R]).toEqual({ regel: R, offen: 2, sicher: 0, hoechstens: 1, anfragen_noch: null, koerper_ok: true }); expect(await lauf()).toEqual({ geschlossen: { [R]: 1 } });
   });
 });
 
