@@ -176,7 +176,7 @@
     [
      409,
      512,
-     "berechneLohnMonat Teil 2: bezahlte Kategorien (Urlaub/Krank/UP/Feiertag) über lohnStamm/kategorienLohn mit katTage, AZK-Auszahlung und Ausgleich des wieder geöffneten Vormonats als Lohnzeilen, mindestJeTag (8-h-Boden, Lohnart 1006), geldLinie-Rundung je Lohnart, Brutto nie < 0 (ausgleichOffen, AZK-Einbehalt gekappt), VMA je Tag, Zeilen sortiert, Summe gerundet, abgelehntMitIst mit Berliner Tag. Ergebnis ist reiner Rückgabewert — Erkennungsstelle für einen künftigen Lohnmonat-Ablauf. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "berechneLohnMonat Teil 2: bezahlte Kategorien (Urlaub/Krank/UP/Feiertag) über lohnStamm/kategorienLohn mit katTage, AZK-Auszahlung und Ausgleich des wieder geöffneten Vormonats als Lohnzeilen, mindestJeTag (8-h-Boden, Lohnart 1006), geldLinie-Rundung je Lohnart, Brutto nie < 0 (ausgleichOffen, AZK-Einbehalt gekappt), VMA je Tag, Zeilen sortiert, Summe gerundet, abgelehntMitIst mit Berliner Tag. Ergebnis ist reiner Rückgabewert — Erkennungsstelle für einen künftigen Lohnmonat-Ablauf. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      513,
@@ -271,7 +271,7 @@
    ]
   },
   "src/modules/lohn/lohnAusgleich.js": {
-   "lignes": 197,
+   "lignes": 202,
    "tranches": [
     [
      1,
@@ -280,8 +280,8 @@
     ],
     [
      128,
-     197,
-     "lohnAusgleich: je Person neu − offenWeiter − bereits ausgezahlt (unbekannt bei Photo ohne Brutto, kein erfundener Ausgleich), AZK-Aufbau bereits ausgezahlt (1012), Nachberechnung, auch Personen ohne heutige Zeile; Summe und Gesamt; ausgleichFuer rekursiv über die Kette der ausgezahlten Vormonate (Tiefe 24); naechsterMonat. Schreibt nichts; die Spur lohn_ausgleich_vorgemerkt schreibt MonatsAbschluss.jsx beim Wieder-Schließen. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+     202,
+     "lohnAusgleich: je Person neu − offenWeiter − bereits ausgezahlt (unbekannt bei Photo ohne Brutto, kein erfundener Ausgleich), AZK-Aufbau bereits ausgezahlt (1012), Nachberechnung, auch Personen ohne heutige Zeile; Summe und Gesamt; ausgleichFuer rekursiv über die Kette der ausgezahlten Vormonate (Tiefe 24); naechsterMonat. Schreibt nichts; die Spur lohn_ausgleich_vorgemerkt schreibt MonatsAbschluss.jsx beim Wieder-Schließen. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -546,7 +546,7 @@
     [
      254,
      353,
-     "nachweisMonat Teil 1: Zeitbefund-Karte, Ausgeschiedene über lohnStamm, Vertrag am Monatsende, AZK-Einstellung als Soll, Sätze und VMA-Regel des Monats; Tageszeilen der gezählten Einsätze (ÜZ-Tagesvorlauf unter Schalter, lohnZaehltNicht und konstatOffen ausgeschlossen, Ist statt Plan, Abrechnungscode/Zweitfunktion, Pause, Zuschläge nach Vertrag, VMA je Kalendertag, Außendienst), Kategorienzeilen (UP/Krank/Urlaub/Feiertag/Büro mit verdrängter Kategorie und 13-Wochen-Satz), Sortierung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "nachweisMonat Teil 1: Zeitbefund-Karte, Ausgeschiedene über lohnStamm, Vertrag am Monatsende, AZK-Einstellung als Soll, Sätze und VMA-Regel des Monats; Tageszeilen der gezählten Einsätze (ÜZ-Tagesvorlauf unter Schalter, lohnZaehltNicht und konstatOffen ausgeschlossen, Ist statt Plan, Abrechnungscode/Zweitfunktion, Pause, Zuschläge nach Vertrag, VMA je Kalendertag, Außendienst), Kategorienzeilen (UP/Krank/Urlaub/Feiertag/Büro mit verdrängter Kategorie und 13-Wochen-Satz), Sortierung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      354,
@@ -586,12 +586,12 @@
     [
      1152,
      1231,
-     "kategorienAusDaten: Büro-Tage (geprueft), Werktage je Antrag mit Monatsgrenze, Krank am geplanten Wochenende (zeit:zf_mineurs), Urlaub (nicht unbezahlt, nicht an Arbeitstagen, 13-Wochen-Satz), UP aus Schulungen (Einzeltag am Wochenende unter lohn:algo_okt_1114), Feiertag nur nach LN-Abgleich-/Vertragsregeln und ohne Arbeit, Ein-/Austrittsgrenze, feiertagImUrlaub und einTagEineKategorie. Liest genehmigte Anträge — der Abwesenheits-Ablauf (D4/D5) speist hier die Paie ohne eigenes Signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "kategorienAusDaten: Büro-Tage (geprueft), Werktage je Antrag mit Monatsgrenze, Krank am geplanten Wochenende (zeit:zf_mineurs), Urlaub (nicht unbezahlt, nicht an Arbeitstagen, 13-Wochen-Satz), UP aus Schulungen (Einzeltag am Wochenende unter lohn:algo_okt_1114), Feiertag nur nach LN-Abgleich-/Vertragsregeln und ohne Arbeit, Ein-/Austrittsgrenze, feiertagImUrlaub und einTagEineKategorie. Liest genehmigte Anträge — der Abwesenheits-Ablauf (D4/D5) speist hier die Paie ohne eigenes Signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1232,
      1373,
-     "kategorienVerlauf (alle Monate mit möglichen Kategorien, berechnete Feiertage unter Schalter), KATEGORIE_VORRANG Büro>Feiertag>Krank>UP>Urlaub mit Begründung, einTagEineKategorie (eine Kategorie je Tag, Büro-Blöcke addiert, verdrängte genannt), parseHMdiff. Rein. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "kategorienVerlauf (alle Monate mit möglichen Kategorien, berechnete Feiertage unter Schalter), KATEGORIE_VORRANG Büro>Feiertag>Krank>UP>Urlaub mit Begründung, einTagEineKategorie (eine Kategorie je Tag, Büro-Blöcke addiert, verdrängte genannt), parseHMdiff. Rein. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -11,7 +11,7 @@
     [
      57,
      187,
-     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      188,
@@ -26,7 +26,7 @@
     [
      332,
      413,
-     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      414,

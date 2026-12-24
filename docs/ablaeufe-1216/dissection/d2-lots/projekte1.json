@@ -322,7 +322,7 @@
     [
      1,
      200,
-     "Wochenbericht par Baustelle et KW (défaut : semaine écoulée) : droits dokuRechte (projekte|nachtrag|plan|baustellen.write), lectures projektDokuRepository.lesen (l.85), state:hinweise, state:ln, Bautagebuch eintraegeFuerDoku ; dokuInhalt calculé au clic « Dokumentation erzeugen » ; speichern (l.106-117) → projektDokuRepository.speichern (l.110, nouvelle fassung si « Neu erstellen », ersetzt + grund) ; unterschreiben (l.118-125) → projektDokuRepository.unterschreiben (l.122, gèle la fassung, heure posée par le serveur) ; PDF/Drucken local. Le texte dit « montags nach dem Versand des LN » : une Frist hebdomadaire que rien ne déclenche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Wochenbericht par Baustelle et KW (défaut : semaine écoulée) : droits dokuRechte (projekte|nachtrag|plan|baustellen.write), lectures projektDokuRepository.lesen (l.85), state:hinweise, state:ln, Bautagebuch eintraegeFuerDoku ; dokuInhalt calculé au clic « Dokumentation erzeugen » ; speichern (l.106-117) → projektDokuRepository.speichern (l.110, nouvelle fassung si « Neu erstellen », ersetzt + grund) ; unterschreiben (l.118-125) → projektDokuRepository.unterschreiben (l.122, gèle la fassung, heure posée par le serveur) ; PDF/Drucken local. Le texte dit « montags nach dem Versand des LN » : une Frist hebdomadaire que rien ne déclenche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      201,
@@ -342,12 +342,12 @@
    ]
   },
   "src/modules/projekte/components/ProjektLnModus.jsx": {
-   "lignes": 94,
+   "lignes": 96,
    "tranches": [
     [
      1,
-     94,
-     "Réglage LN d'un projet (clé ln:projekt_buero_1203) par la Leitung (sonder.vollzugriff, darf de l'appelant ; serveur trg_18d) : ln_modus (Standard / infrago_buero), unterschrift_vor_freigabe, et ProjektLnBuchstabe (lettre A–Z unique, proposée par buchstabeVorschlag, refus 23505 dit sous ln:audit_fix_1208). Écrit par setzen = sollSetzen de ProjekteBereich (projekteRepository.aendern). Le réglage de projet change le circuit LN (lot ln)."
+     96,
+     "Réglage LN d'un projet (clé ln:projekt_buero_1203) par la Leitung (sonder.vollzugriff, darf de l'appelant ; serveur trg_18d) : ln_modus (Standard / infrago_buero), unterschrift_vor_freigabe, et ProjektLnBuchstabe (lettre A–Z unique, proposée par buchstabeVorschlag, refus 23505 dit sous ln:audit_fix_1208). Écrit par setzen = sollSetzen de ProjekteBereich (projekteRepository.aendern). Le réglage de projet change le circuit LN (lot ln). · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -357,7 +357,7 @@
     [
      1,
      150,
-     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -372,7 +372,7 @@
     [
      451,
      580,
-     "Formulaire « Neues Projekt » (Titel, Kunde, Projekt-Nr., A-Nummern, Share-ID, SAP, von, bis, Budget ; ProjektVorlageNotiz du jumeau Q6) → anlegen ; liste des projets (tri, filtre Kunde, PjpListe premium) avec budgetStand par ligne, Nachträge offen, Soll/Ist/Abweichung. Vorschläge « Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch) » (l.574) : événement détecté (unbekannteNummern) que l'homme doit cliquer. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Formulaire « Neues Projekt » (Titel, Kunde, Projekt-Nr., A-Nummern, Share-ID, SAP, von, bis, Budget ; ProjektVorlageNotiz du jumeau Q6) → anlegen ; liste des projets (tri, filtre Kunde, PjpListe premium) avec budgetStand par ligne, Nachträge offen, Soll/Ist/Abweichung. Vorschläge « Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch) » (l.574) : événement détecté (unbekannteNummern) que l'homme doit cliquer. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      581,
@@ -387,12 +387,12 @@
     [
      861,
      1010,
-     "Zeitraum von/bis, grille Soll/Preis/Ist-Korrektur par fonction (ou SollLvMatrix sous clé), Material Soll — tout par sollSetzen (aendern l.280) au blur si changé ; ProjektLnModus (darf=istAdmin). VERLAUF par KW/Monat/Jahr avec lien Postfach. NACHTRAG-KANDIDATEN (hors modèle) : nachtragErkennen (Mehrstunden, Verlängerung, Personen, Kundenänderungen) en constats « gemessen/Hinweis » puis liste kandidaten avec Begründung — « Die Maschine erkennt, der Mensch entscheidet » : la règle de détection existe, l'erfassen attend le clic. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Zeitraum von/bis, grille Soll/Preis/Ist-Korrektur par fonction (ou SollLvMatrix sous clé), Material Soll — tout par sollSetzen (aendern l.280) au blur si changé ; ProjektLnModus (darf=istAdmin). VERLAUF par KW/Monat/Jahr avec lien Postfach. NACHTRAG-KANDIDATEN (hors modèle) : nachtragErkennen (Mehrstunden, Verlängerung, Personen, Kundenänderungen) en constats « gemessen/Hinweis » puis liste kandidaten avec Begründung — « Die Maschine erkennt, der Mensch entscheidet » : la règle de détection existe, l'erfassen attend le clic. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1011,
      1202,
-     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -917,12 +917,12 @@
    ]
   },
   "src/modules/projekte/components/ProjektStammdaten.jsx": {
-   "lignes": 31,
+   "lignes": 32,
    "tranches": [
     [
      1,
-     31,
-     "Neuf, lu en entier le 23.12 : corrige titre, client, numéros d'un projet ; n'envoie que les champs changés ; refusé, la saisie reste. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     32,
+     "Neuf, lu en entier le 23.12 : corrige titre, client, numéros d'un projet ; n'envoie que les champs changés ; refusé, la saisie reste. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3026,13 +3026,13 @@
   {
    "id": "projekte.projektLnModusSetzen",
    "titre_de": "LN-Modus, Unterschrift vor Freigabe und LN-Buchstabe des Projekts einstellen",
-   "fichier_ligne": "src/modules/projekte/components/ProjektLnModus.jsx:80",
+   "fichier_ligne": "src/modules/projekte/components/ProjektLnModus.jsx:82",
    "appels": [
     "src/modules/projekte/components/ProjekteBereich.jsx:280"
    ],
    "autres_lieux": [
     "src/modules/projekte/components/ProjektLnModus.jsx:46",
-    "src/modules/projekte/components/ProjektLnModus.jsx:86"
+    "src/modules/projekte/components/ProjektLnModus.jsx:88"
    ],
    "ecrit": [
     {
@@ -3040,7 +3040,7 @@
      "cible": "state:projekte (ln_modus, unterschrift_vor_freigabe, ln_buchstabe — gardes serveur trg_18d / trg_18e)"
     }
    ],
-   "ecran": "ProjektLnModus src/modules/projekte/components/ProjektLnModus.jsx:74 (monté l.913 sous ln:projekt_buero_1203)",
+   "ecran": "ProjektLnModus src/modules/projekte/components/ProjektLnModus.jsx:76 (monté l.913 sous ln:projekt_buero_1203)",
    "bouton": "liste LN-Modus, case, « Buchstabe speichern »",
    "declencheur": "clic",
    "suivants": [],
@@ -3081,7 +3081,7 @@
    "stufen": {
     "1": {
      "tut": "Mention « Vorschlag … noch nicht gespeichert »",
-     "pfad": "src/modules/projekte/components/ProjektLnModus.jsx:65 (nur Schirm)"
+     "pfad": "src/modules/projekte/components/ProjektLnModus.jsx:67 (nur Schirm)"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",

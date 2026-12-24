@@ -142,7 +142,7 @@
     [
      1,
      100,
-     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
@@ -182,7 +182,7 @@
     [
      1241,
      1495,
-     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1496,
@@ -207,7 +207,7 @@
     [
      2059,
      2176,
-     "Routage StatistikBereich : periode mémorisée par periodeSchreiben en sessionStorage (l.2069), ctx avec setFin (prop App.jsx:5913), squelette/erreur de lecture ; statzuord = KostenInventar + ZuordnungTab, rentab = WirtschaftCockpit + RentabilitaetTab, statkosten = KostenTab, defizit = Wirtschaft + ErloesSchirm (ln) ; useFirmenKosten (calcul). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Routage StatistikBereich : periode mémorisée par periodeSchreiben en sessionStorage (l.2069), ctx avec setFin (prop App.jsx:5913), squelette/erreur de lecture ; statzuord = KostenInventar + ZuordnungTab, rentab = WirtschaftCockpit + RentabilitaetTab, statkosten = KostenTab, defizit = Wirtschaft + ErloesSchirm (ln) ; useFirmenKosten (calcul). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -312,17 +312,17 @@
    ]
   },
   "src/modules/statistik/finanzenKraftstoff.js": {
-   "lignes": 95,
+   "lignes": 121,
    "tranches": [
     [
      1,
-     73,
-     "kraftstoffJeEinsatz(G, st) répartit le carburant payé (positions kategorie kraftstoff) sur les Einsätze du même chantier le même jour, sinon la même semaine sans changer de mois, sinon via la position-mère (quelleId), le reste dans ohneEinsatz ; l'estimation fuelBy ne parle que hors des mois réels (echteKraftstoffMonate). Pure, aucune écriture."
+     95,
+     "kraftstoffJeEinsatz(G, st) répartit le carburant payé (positions kategorie kraftstoff) sur les Einsätze du même chantier le même jour, sinon la même semaine sans changer de mois, sinon via la position-mère (quelleId), le reste dans ohneEinsatz ; l'estimation fuelBy ne parle que hors des mois réels (echteKraftstoffMonate). Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     74,
-     95,
-     "imZeitraum (mois ou semaine du lundi) et ohneEinsatzEinbuchen ajoutent la ligne « Kraftstoff ohne Einsatz » à un agrégat en mémoire de la carte Finanzen ; calcul pur, aucune écriture."
+     96,
+     121,
+     "imZeitraum (mois ou semaine du lundi) et ohneEinsatzEinbuchen ajoutent la ligne « Kraftstoff ohne Einsatz » à un agrégat en mémoire de la carte Finanzen ; calcul pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

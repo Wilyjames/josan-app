@@ -377,7 +377,7 @@
     [
      1,
      145,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,
@@ -422,7 +422,7 @@
     [
      446,
      597,
-     "StatusHeute : lecture ma_status_lesen toutes les 60 s (statusLesenFuer, droit plan) ; écran SonstigeAntraegeBereich : par type visible (sichtbarTyp), listes offen / bearbeitet triées (nachEingangAbsteigend), chip « liegen zu lange » (liegengebliebene ≥ 3 j), Papierkorb, StatusHeute, anciens Tausch/Vorschuss, protocole des check-ins avec CheckinKorrektur. Aucune écriture propre : seulement les callbacks ci-dessus. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "StatusHeute : lecture ma_status_lesen toutes les 60 s (statusLesenFuer, droit plan) ; écran SonstigeAntraegeBereich : par type visible (sichtbarTyp), listes offen / bearbeitet triées (nachEingangAbsteigend), chip « liegen zu lange » (liegengebliebene ≥ 3 j), Papierkorb, StatusHeute, anciens Tausch/Vorschuss, protocole des check-ins avec CheckinKorrektur. Aucune écriture propre : seulement les callbacks ci-dessus. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      598,
@@ -437,7 +437,7 @@
     [
      1,
      124,
-     "Carte d'impact calculé au bureau (clé n3:q2_reste_1213) : Schicht touchée, heures du plan, couverture avant/après, remplaçants classés, conséquences (lit, Einweisung, matériel) ; Vorschuss : « keine Schicht betroffen ». Lecture seule (useEinreichenImpakt), aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Carte d'impact calculé au bureau (clé n3:q2_reste_1213) : Schicht touchée, heures du plan, couverture avant/après, remplaçants classés, conséquences (lit, Einweisung, matériel) ; Vorschuss : « keine Schicht betroffen ». Lecture seule (useEinreichenImpakt), aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -447,7 +447,7 @@
     [
      1,
      132,
-     "TauschPruefungKarte (bureau : verdict geprüft / gesperrt / Einweisung / nicht prüfbar, interrupteur local « Einweisung des Kollegen bestätigt » — état React, écrit seulement au Genehmigen), TauschPruefungMa et MaTauschZusage (chez le collègue : bloque la Zusage si sperren). Lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "TauschPruefungKarte (bureau : verdict geprüft / gesperrt / Einweisung / nicht prüfbar, interrupteur local « Einweisung des Kollegen bestätigt » — état React, écrit seulement au Genehmigen), TauschPruefungMa et MaTauschZusage (chez le collègue : bloque la Zusage si sperren). Lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

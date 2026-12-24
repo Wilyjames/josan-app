@@ -107,12 +107,12 @@
    ]
   },
   "src/modules/maB3/TankBlattBeleg.jsx": {
-   "lignes": 193,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     193,
-     "Feuille « Tankbeleg senden / Beleg nachreichen » : préparation des fichiers (dateienVorbereiten, prepFile), OCR erkenneDateien (simple Vorschlag), choix des Baustellen servies, km-Stand (ZahlFeld), Betrag, confirmation « Ja, 0 € senden » au premier Beleg à 0 €, verrou einmalig contre double appui. ÉCRITURES : saveFile(ids) l.114, onErgaenzen = kf.belegErgaenzen l.117 (clientRequestId ks-ergaenzen), onEinreichen = kf.belegEinreichen l.118 (clientRequestId beleg-<id>) — citées D1 (maB3.tankBelegSenden / tankBelegNachreichen). Profil mitarbeiter (feuille non ouverte en nurLesen, TankMa.beleg). Risque : l.115 lit a.transaktion.id sans garde (belegModus garantit transaktion, sinon le bouton est absent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     202,
+     "Feuille « Tankbeleg senden / Beleg nachreichen » : préparation des fichiers (dateienVorbereiten, prepFile), OCR erkenneDateien (simple Vorschlag), choix des Baustellen servies, km-Stand (ZahlFeld), Betrag, confirmation « Ja, 0 € senden » au premier Beleg à 0 €, verrou einmalig contre double appui. ÉCRITURES : saveFile(ids) l.114, onErgaenzen = kf.belegErgaenzen l.117 (clientRequestId ks-ergaenzen), onEinreichen = kf.belegEinreichen l.118 (clientRequestId beleg-<id>) — citées D1 (maB3.tankBelegSenden / tankBelegNachreichen). Profil mitarbeiter (feuille non ouverte en nurLesen, TankMa.beleg). Risque : l.115 lit a.transaktion.id sans garde (belegModus garantit transaktion, sinon le bouton est absent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -167,7 +167,7 @@
     [
      205,
      396,
-     "Suite : MeineKraftstoffWochen, liste « Meine Anfragen » (statut, km, Vorschlag, Freigegeben, Absage, Beleg/Teile, stellvertretend, abgelehnt), carte Konto (TANK_GUTHABEN_SATZ seulement sous P : sans P un solde positif dit « Kein offener Betrag. »), en-tête optionnel, montage des feuilles : Konto, Detail + TankBelegAkte (l.362 kf.belegTeilHinzufuegen), TankMaAktionen (l.365), « Anfrage korrigieren » → TankBlattNeu korrektur, Fil (l.367 kf.chatSenden), Beleg (l.370 kf.belegEinreichen/belegErgaenzen), Notfall (l.375 TankBlattNotfall, t04), Neu (l.380). Écritures toutes déléguées ; profil mitarbeiter, garde nurLesen locale. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Suite : MeineKraftstoffWochen, liste « Meine Anfragen » (statut, km, Vorschlag, Freigegeben, Absage, Beleg/Teile, stellvertretend, abgelehnt), carte Konto (TANK_GUTHABEN_SATZ seulement sous P : sans P un solde positif dit « Kein offener Betrag. »), en-tête optionnel, montage des feuilles : Konto, Detail + TankBelegAkte (l.362 kf.belegTeilHinzufuegen), TankMaAktionen (l.365), « Anfrage korrigieren » → TankBlattNeu korrektur, Fil (l.367 kf.chatSenden), Beleg (l.370 kf.belegEinreichen/belegErgaenzen), Notfall (l.375 TankBlattNotfall, t04), Neu (l.380). Écritures toutes déléguées ; profil mitarbeiter, garde nurLesen locale. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

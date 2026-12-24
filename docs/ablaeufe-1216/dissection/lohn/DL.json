@@ -341,7 +341,7 @@
    8
   ],
   "fichiers": 304,
-  "lignes": 55777
+  "lignes": 55784
  },
  "gestes": [
   {
@@ -1241,7 +1241,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
+    "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
    ]
   },
   {
@@ -1259,7 +1259,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/KonditionenGueltigAb.jsx:134"
+    "src/modules/lohn/components/KonditionenGueltigAb.jsx:136"
    ]
   },
   {
@@ -1665,7 +1665,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
+   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:40",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1673,7 +1673,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/VertragsWochenstunden.jsx:44"
+    "src/modules/lohn/components/VertragsWochenstunden.jsx:43"
    ]
   },
   {
@@ -2997,7 +2997,7 @@
    "id": "lohn.mindestGrundPruefen",
    "titel": "Grundpflicht prüfen, sonst Refus 'Unter dem 8-h-Minimum — Grund angeben'",
    "schreibt": "nichts (Wächter vor zeitbefund-Schreibung)",
-   "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1665",
+   "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1666",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/lib/roles.js:1137",
@@ -7503,13 +7503,13 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:69",
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:68",
      "nr": 5,
      "titel_de": "Vertragliche Wochenstunden ab Datum",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:43",
      "schreibt": "Stammdaten (Wochenstunden-Versionen) + Journal vertragsvolumen_geaendert",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
+     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:40",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:90).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -7520,7 +7520,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
+      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:43",
       "4": null,
       "5": null
      },
@@ -7628,7 +7628,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
    },
    "erkennung": {
     "heute": "src/modules/lohn/stundenlohnTabelle.js:96 (stundenlohnWeg entscheidet Grundbestand vs. Kondition)",
@@ -7680,7 +7680,7 @@
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
      "nr": 2,
      "titel_de": "Kondition in state:lohnkonditionen, Motor sofort, Verlauf lohn_kondition_gesetzt, Glocken chefin+lohn",
      "beleg": "src/modules/lohn/repository.js:906",
@@ -7714,10 +7714,10 @@
     {
      "geste": "lohn.konditionenZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:352",
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
      "nr": 3,
      "titel_de": "Version zuruecknehmen (Pflichtgrund)",
-     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
      "schreibt": "Lohn-Konditionen (zurueckgenommen)",
      "auch": [],
      "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88",
@@ -7731,7 +7731,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
+      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:358",
       "4": null,
       "5": null
      },
@@ -8631,7 +8631,7 @@
     {
      "geste": "lohn.mindestGrundPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1665",
+     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1666",
      "nr": 1,
      "titel_de": "Grundpflicht prüfen, sonst Refus 'Unter dem 8-h-Minimum — Grund angeben'",
      "beleg": "src/modules/lohn/mindestGrund.js:55",
@@ -12601,7 +12601,7 @@
    "ablauf": "DL.lohn.konditionSetzen",
    "art": "app_eingabe",
    "text_de": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
    "erkennung": {
     "heute": "src/modules/lohn/stundenlohnTabelle.js:96 (stundenlohnWeg entscheidet Grundbestand vs. Kondition)",
     "fehlt_de": null

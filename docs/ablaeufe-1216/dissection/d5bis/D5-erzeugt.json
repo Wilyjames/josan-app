@@ -1337,8 +1337,8 @@
     "src/lib/ketten/repository.js:175",
     "src/lib/ketten/repository.js:724",
     "src/lib/ketten/repository.js:747",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:267"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:277"
    ]
   },
   {
@@ -1362,7 +1362,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:269"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:279"
    ]
   },
   {
@@ -1391,7 +1391,7 @@
    "wo": [
     "src/lib/ketten/repository.js:567",
     "src/lib/ketten/repository.js:805",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:270"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:280"
    ]
   },
   {
@@ -1422,7 +1422,7 @@
     "src/lib/ketten/eineHand.js:104",
     "src/lib/ketten/repository.js:914",
     "src/lib/ketten/repository.js:946",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:271"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:281"
    ]
   },
   {
@@ -1599,7 +1599,7 @@
     "src/lib/ketten/repository.js:1014",
     "src/lib/ketten/repository.js:1023",
     "src/lib/ketten/repository.js:1075",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:273"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:284"
    ]
   },
   {
@@ -1673,7 +1673,7 @@
    "wo": [
     "src/lib/ketten/ersatzAbgelehnt.js:96",
     "src/lib/ketten/ersatzAbgelehnt.js:120",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:263"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:273"
    ]
   },
   {

@@ -9957,13 +9957,13 @@
   {
    "id": "projekte.projektLnModusSetzen",
    "titre_de": "LN-Modus, Unterschrift vor Freigabe und LN-Buchstabe des Projekts einstellen",
-   "fichier_ligne": "src/modules/projekte/components/ProjektLnModus.jsx:80",
+   "fichier_ligne": "src/modules/projekte/components/ProjektLnModus.jsx:82",
    "appels": [
     "src/modules/projekte/components/ProjekteBereich.jsx:280"
    ],
    "autres_lieux": [
     "src/modules/projekte/components/ProjektLnModus.jsx:46",
-    "src/modules/projekte/components/ProjektLnModus.jsx:86"
+    "src/modules/projekte/components/ProjektLnModus.jsx:88"
    ],
    "ecrit": [
     {
@@ -9971,7 +9971,7 @@
      "cible": "state:projekte (ln_modus, unterschrift_vor_freigabe, ln_buchstabe — gardes serveur trg_18d / trg_18e)"
     }
    ],
-   "ecran": "ProjektLnModus src/modules/projekte/components/ProjektLnModus.jsx:74 (monté l.913 sous ln:projekt_buero_1203)",
+   "ecran": "ProjektLnModus src/modules/projekte/components/ProjektLnModus.jsx:76 (monté l.913 sous ln:projekt_buero_1203)",
    "bouton": "liste LN-Modus, case, « Buchstabe speichern »",
    "declencheur": "clic",
    "suivants": [],
@@ -10012,7 +10012,7 @@
    "stufen": {
     "1": {
      "tut": "Mention « Vorschlag … noch nicht gespeichert »",
-     "pfad": "src/modules/projekte/components/ProjektLnModus.jsx:65 (nur Schirm)"
+     "pfad": "src/modules/projekte/components/ProjektLnModus.jsx:67 (nur Schirm)"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",

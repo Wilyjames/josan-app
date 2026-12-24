@@ -17046,8 +17046,8 @@
    "id": "maB3.tankBelegSenden",
    "titre_de": "Tankbeleg senden",
    "appels": [
-    "src/modules/maB3/TankBlattBeleg.jsx:114",
-    "src/modules/maB3/TankBlattBeleg.jsx:118"
+    "src/modules/maB3/TankBlattBeleg.jsx:122",
+    "src/modules/maB3/TankBlattBeleg.jsx:125"
    ],
    "ecrit": [
     {
@@ -17059,7 +17059,7 @@
      "cible": "kraftstoffRepository.belegEinreichen (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · Feuille « Tankbeleg senden » (TankBlattBeleg) — src/modules/maB3/TankBlattBeleg.jsx:31",
+   "ecran": "Tank · Feuille « Tankbeleg senden » (TankBlattBeleg) — src/modules/maB3/TankBlattBeleg.jsx:32",
    "bouton": "Beleg senden",
    "declencheur": "clic",
    "suivants": [
@@ -17090,8 +17090,8 @@
    "id": "maB3.tankBelegNachreichen",
    "titre_de": "Beleg nachreichen",
    "appels": [
-    "src/modules/maB3/TankBlattBeleg.jsx:117",
-    "src/modules/maB3/TankBlattBeleg.jsx:114"
+    "src/modules/maB3/TankBlattBeleg.jsx:124",
+    "src/modules/maB3/TankBlattBeleg.jsx:122"
    ],
    "ecrit": [
     {
@@ -17103,7 +17103,7 @@
      "cible": "kraftstoffRepository.belegErgaenzen (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · Feuille « Beleg nachreichen » (TankBlattBeleg, modus nachreichen) — src/modules/maB3/TankBlattBeleg.jsx:31",
+   "ecran": "Tank · Feuille « Beleg nachreichen » (TankBlattBeleg, modus nachreichen) — src/modules/maB3/TankBlattBeleg.jsx:32",
    "bouton": "Nachreichen",
    "declencheur": "clic",
    "suivants": [
@@ -24081,7 +24081,7 @@
   {
    "id": "bestaetigung.uhrzeitMarkeQuittieren",
    "appels": [
-    "src/modules/bestaetigung/logic.js:498",
+    "src/modules/bestaetigung/logic.js:499",
     "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
    ],
    "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage",
@@ -25056,7 +25056,7 @@
   },
   {
    "appels": [
-    "src/modules/maB3/TankBlattBeleg.jsx:160",
+    "src/modules/maB3/TankBlattBeleg.jsx:169",
     "src/modules/maDesign2/stunden/kontoErklaerung.js:85",
     "src/modules/maHeute/checkin.js:19",
     "src/modules/maHeute/components/SchichtFahrgemeinschaft.jsx:28",
@@ -26662,7 +26662,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:460 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
+   "text": "src/modules/bestaetigung/logic.js:461 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
   },
   {
    "lot": "bestdurch1",
@@ -26670,7 +26670,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:199 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
+   "text": "src/modules/bestaetigung/logic.js:200 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
   },
   {
    "lot": "bestdurch3",

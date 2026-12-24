@@ -66,16 +66,16 @@
    ]
   },
   "src/modules/zwillingRegler/etape5/impakt.js": {
-   "lignes": 221,
+   "lignes": 233,
    "tranches": [
     [
      1,
-     100,
-     "Reine Funktionen der Impakt-Vorschau (Schlüssel zwilling:modul_band_1213): schichtStunden aus stunden/von-bis/uhrzeit (Nacht über Mitternacht, Pause nicht abgezogen), stundenSumme, impaktDiff vergleicht Entscheidungsliste vorher/nachher je Profil über entscheidungenFuerOhneVeroeffentlichung (keine Publikation an Server), beruehrteFaelle, nachWirkung-Rangfolge nach offenen Stunden und roten Fakten. Kein Schreiben."
+     112,
+     "Reine Funktionen der Impakt-Vorschau (Schlüssel zwilling:modul_band_1213): schichtStunden aus stunden/von-bis/uhrzeit (Nacht über Mitternacht, Pause nicht abgezogen), stundenSumme, impaktDiff vergleicht Entscheidungsliste vorher/nachher je Profil über entscheidungenFuerOhneVeroeffentlichung (keine Publikation an Server), beruehrteFaelle, nachWirkung-Rangfolge nach offenen Stunden und roten Fakten. Kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     101,
-     221,
+     113,
+     233,
      "Gesten-Vorschauen freigabeImpakt (gebaut, aber wegen Lohn-Invarianzwache AbwesenheitenView nicht eingehängt), tauschImpakt, planSendenImpakt (bestaetigungOffen + n), bestaetigungImpakt; IMPAKT_FORMULARE listet 10 Formulare mit Stand angebunden/offen (Präsenz feststellen offen). Reine Vorschau vor menschlichem Klick, keine Autonomiestufe, kein Schreiben."
     ]
    ]

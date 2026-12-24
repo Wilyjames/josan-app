@@ -252,6 +252,7 @@ src/modules/projekte/components/ProjektStammdaten.jsx
 src/modules/projekte/components/ProjektUnklar.jsx
 src/modules/projekte/components/ProjekteBereich.jsx
 src/modules/projekte/components/ProjekteLage.jsx
+src/modules/projekte/components/SchrittZumPlan.jsx
 src/modules/projekte/components/SollLvMatrix.jsx
 src/modules/projekte/components/TrackerAlarm.jsx
 src/modules/projekte/components/TrackerAntrag.jsx
@@ -264,6 +265,7 @@ src/modules/projekte/components/TrackerLv.jsx
 src/modules/projekte/components/TrackerMengeGenehmigt.jsx
 src/modules/projekte/components/TrackerParameter.jsx
 src/modules/projekte/components/TrackerRegister.jsx
+src/modules/projekte/components/WarteKnopf.jsx
 src/modules/projekte/components/trackerStil.js
 src/modules/projekte/ehrlichToast1224.js
 src/modules/projekte/eingabe.js
@@ -335,6 +337,7 @@ src/modules/projekte/punktFolge.js
 src/modules/projekte/qmFreigabe.js
 src/modules/projekte/rechnungOhneLv.js
 src/modules/projekte/repository.js
+src/modules/projekte/schrittZumPlan.js
 src/modules/projekte/sollLvGruppen1212.js
 src/modules/projekte/spur1223.js
 src/modules/projekte/sucheQuellen.js

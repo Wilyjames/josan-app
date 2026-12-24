@@ -603,7 +603,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
    },
    "erkennung": {
     "heute": "src/modules/lohn/stundenlohnTabelle.js:96 (stundenlohnWeg entscheidet Grundbestand vs. Kondition)",
@@ -660,7 +660,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:867",
-     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocken an chefin/lohn, kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -706,7 +706,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Rücknahme einer Kondition mit Grund.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136"
    },
    "erkennung": {
     "heute": null,
@@ -729,7 +729,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:940",
-     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocken, kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
