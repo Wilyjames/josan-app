@@ -22,9 +22,9 @@ export function FassungMeldung({ stand, zurueck, nochmal }) {
   return (
     <main style={FLAECHE} data-anker="planspiel-fassung.laden" data-stand={stand}>
       <div style={KARTE} role="status" aria-live="polite">
-        {stand === "laedt" ? <p style={SATZ}>{tt("Das Leitwerk wird geladen …")}</p> : null}
+        {stand === "laedt" ? <p style={SATZ}>{tt("Der Digitale Zwilling wird geladen …")}</p> : null}
         {stand === "leer" ? <p style={SATZ}>{tt("Für dein Profil ist diese Ansicht nicht freigegeben, oder die Daten dieser Fassung sind noch nicht hinterlegt.")}</p> : null}
-        {stand === "fehler" ? <p style={SATZ}>{tt("Die Daten des Leitwerks konnten gerade nicht gelesen werden. Prüfe die Verbindung und versuche es noch einmal.")}</p> : null}
+        {stand === "fehler" ? <p style={SATZ}>{tt("Die Daten des Digitalen Zwillings konnten gerade nicht gelesen werden. Prüfe die Verbindung und versuche es noch einmal.")}</p> : null}
         {stand === "voll" ? <p style={SATZ}>{tt("Der Browser lässt die Daten dieser Ansicht nicht ablegen: Sein Speicher für diesen Reiter ist voll oder gesperrt.")}</p> : null}
         {stand === "laedt" ? null : (
           <div style={REIHE}>

@@ -19,7 +19,7 @@
 //  Pur : la table et les règles ; la bande ne fait que les lire.
 // ============================================================
 
-import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js";
+import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js"; import { zwillingModulAn, ZWILLING_MODUL } from "../../lib/zwillingModul1224.js";   // le module « Mein digitaler Zwilling » (AUS : la table d'hier)
 import { navOrdnungAn, navOrdnen, ZENTRALE_TITEL_NEU } from "../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 (AUS : rien ne bouge)
 
 export const ZENTRALEN = Object.freeze([
@@ -208,11 +208,15 @@ const navSchluessel = (nav) => {
 const GEMERKT = new Map();   // "art|view|navSchluessel" → Antwort (eine Handvoll NAV je Sitzung)
 function gemerkt(art, view, nav, rechnen) {
   if (!nav) return rechnen();
-  const k = art + (navOrdnungAn() ? "+1214" : "") + "|" + view + "|" + navSchluessel(nav);   // hotfix 14.12 : le nom de la Zentrale suit la clé nav:ordnung_premium_1214 (AUS : la clé d'hier)
+  const k = art + (navOrdnungAn() ? "+1214" : "") + (zwillingModulAn() ? "+1224" : "") + "|" + view + "|" + navSchluessel(nav);   // hotfix 14.12 : le nom de la Zentrale suit la clé nav:ordnung_premium_1214 (AUS : la clé d'hier)
   if (!GEMERKT.has(k)) { if (GEMERKT.size > 2000) GEMERKT.clear(); GEMERKT.set(k, rechnen()); }
   return GEMERKT.get(k);
 }
 const kopie = (z) => (z && typeof z === "object" ? { ...z, ...(Array.isArray(z.glieder) ? { glieder: [...z.glieder] } : {}) } : z);
+
+const MIT_ZWILLING = Object.freeze([...ZENTRALEN, ZWILLING_MODUL]);
+/** Les Zentralen du moment : avec nav:zwilling_modul_1224, celle du Zwilling en plus. */
+const tafel = () => (zwillingModulAn() ? MIT_ZWILLING : ZENTRALEN);
 
 /** HOTFIX 14.12 (clé nav:ordnung_premium_1214, lib/navOrdnungPremium1214.js) — AN : la Zentrale porte son nouveau nom
  *  (« Assistenz » → « Cockpit ») partout où on la nomme (barre, bande, fil d'Ariane, loupe) ; id, vues, droits inchangés.
@@ -227,7 +231,7 @@ export function zentraleVon(view, nav) { return mitTitel(gemerkt("von", view, na
  *  Clé AUS : le tableau reçu, le même. */
 export function navPremium(nav) { return navOrdnen(nav, (v) => { const z = zentraleVon(v, nav); return z ? z.id : null; }); }
 function zentraleVonRoh(view, nav) {
-  const kandidaten = ZENTRALEN.filter((z) => z.glieder.some((g) => g.view === view));
+  const kandidaten = tafel().filter((z) => z.glieder.some((g) => g.view === view));
   if (kandidaten.length < 2 || !nav) return kandidaten.find((z) => !z.glieder.find((g) => g.view === view).ersatz) || kandidaten[0] || null;
   // Ein Schirm in ZWEI Zentralen (Inhaber 03.11 soir : « Berichte … et pour les Leitungs dans
   // Koordination »). Es gilt die Hauptzentrale, wenn DIESER Profil dort mindestens zwei
@@ -309,7 +313,7 @@ export function zentraleZiel(glieder, zaehlen, kopf = null) {
   const z = typeof zaehlen === "function" ? zaehlen : () => null;
   // Chef, 23.12, 19:18 : la navigation reste comme elle est. Avec zwilling:nach_planspiel_1223 le nombre des tâches en retard est connu tout de suite ;
   // « Koordination » continue pourtant d'ouvrir son propre écran, où elles se voient aussi (ABNAHME-3).
-  const bleibt = (v) => kopf === "koord" && v === "todosall" && zwillingNeuAn();
+  const bleibt = (v) => (kopf === "koord" && v === "todosall" && zwillingNeuAn()) || (kopf === "mein_zwilling" && v !== kopf);   // le module du Zwilling s'ouvre toujours sur « Mein Überblick »
   const mitZahl = liste.find((v) => { const r = z(v); return !!r && Number(r.zahl) > 0 && !bleibt(v); });
   return mitZahl || kopf || liste[0] || null;
 }

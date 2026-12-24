@@ -21,10 +21,16 @@ export function zwillingMenueObenAn() {
   try { return schalterAn(ZWILLING_MENUE_OBEN_SCHALTER) === true; } catch { return false; }
 }
 
+/** La marque (4e case) d'une entrée qui n'est qu'un onglet de la ligne de son module (nav:zwilling_modul_1224 : « Zwilling-Steuerung » chez les profils
+ *  qui ne l'avaient pas) : elle donne l'accès à l'écran, elle ne prend aucune place dans la barre du bas du téléphone, qui reste celle d'hier. */
+export const NUR_REITER = "reiter";
+const eigene = (l) => l.filter((it) => !(Array.isArray(it) && it[3] === NUR_REITER));
+
 /** Le groupe [grp, items] est-il celui du module : non vide, et rien que des vues du module ? */
 export function istZwillingGruppe(g) {
-  return Array.isArray(g) && Array.isArray(g[1]) && g[1].length > 0
-    && g[1].every((it) => Array.isArray(it) && ZWILLING_MENUE_OBEN_ORDNUNG.includes(it[0]));
+  if (!Array.isArray(g) || !Array.isArray(g[1])) return false;
+  const l = eigene(g[1]);
+  return l.length > 0 && l.every((it) => Array.isArray(it) && ZWILLING_MENUE_OBEN_ORDNUNG.includes(it[0]));
 }
 
 /** Le menu avec le groupe du module en tête (ordre relatif des autres groupes gardé). Clé AUS, pas un
@@ -53,7 +59,7 @@ export function zwillingNavGestern(nav) {
   const grp = nav.filter(istZwillingGruppe);
   if (!grp.length) return null;
   const rest = nav.filter((g) => !istZwillingGruppe(g));
-  const zurueck = grp.map((g) => [g[0], g[1].slice().sort((a, b) => GESTERN_ORDNUNG.indexOf(a[0]) - GESTERN_ORDNUNG.indexOf(b[0]))]);
+  const zurueck = grp.map((g) => [g[0], eigene(g[1]).sort((a, b) => GESTERN_ORDNUNG.indexOf(a[0]) - GESTERN_ORDNUNG.indexOf(b[0]))]);
   const k = rest.findIndex(hatKonto);
   return k === -1 ? [...rest, ...zurueck] : [...rest.slice(0, k), ...zurueck, ...rest.slice(k)];
 }

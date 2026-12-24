@@ -1615,7 +1615,7 @@ button.stauk:hover b,button.stauk:hover span,button.stauu:hover span,.staur:hove
 .fakd b{font-weight:600;font-size:14px;overflow-wrap:anywhere}
 .fakd>span{grid-column:2;color:var(--soft);font-size:12.5px}
 .fakd.f-nie b,.fakd.f-ng b,.fakd.f-leer b{font-weight:500}
-/* ==== GRUND: die Maße und die Bauteile für das ganze Leitwerk (PREMIUM.md). Lädt nach allen alten Dateien. ====
+/* ==== GRUND: die Maße und die Bauteile für den ganzen Digitalen Zwilling (PREMIUM.md). Lädt nach allen alten Dateien. ====
    Neue Teile nehmen nur diese Werte: fünf Größen, drei Rundungen, eine Linie, vier Flächen. */
 :root{
 --p0:#06101a;--p1:#0b1724;--p2:#101f2e;--p3:#17293b;--haar:#ffffff14;--licht:inset 0 1px 0 #ffffff12;
@@ -2629,7 +2629,7 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 .mvg summary small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12.5px;line-height:16px;font-weight:400;color:var(--txt3)}
 .mvg summary .ico{flex:none;width:14px;height:14px;color:var(--txt3);transition:transform .16s}
 .mvg[open] summary .ico{transform:rotate(90deg)}
-/* ---- C2-PREMIUM-TELEFON: das Leitwerk in der Hand ----
+/* ---- C2-PREMIUM-TELEFON: der Digitale Zwilling in der Hand ----
    Hoch (bis 950 breit): Die Seite rollt nicht mehr. Oben die Stadt, unten eine Tafel mit drei Höhen (blatt.js), darunter die vier Ansichten am Daumen.
    Quer (bis 520 hoch): links die Stadt, rechts die Tafel. Maße und Farben kommen aus stil-zz0-grund.css. */
 #griff{display:none}
@@ -3010,6 +3010,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #tafelR .teil:has(>.kuz:only-child){padding-block:3px}#tafelR .teil:has(>.kuz:only-child)>.kuz{border:0}#tafelR .kuzz{padding-bottom:0;border-bottom:0}
 .kuzh>div>.teil{padding-inline:0}.stau section>.kuz{border:0;margin-left:22px}.kuzt{width:100%;min-height:44px;margin-top:var(--a2)}
 }
+#treffer>.kuz>summary{padding-inline:12px}#treffer>.kuz .grp{margin:0;padding:0}
 /* „Vom Unternehmen zum Schritt“ (achse.js) */
 .achsk>small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
 .achsp{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}.achsp i{display:inline-flex;color:var(--txt2)}.achsp i svg{width:12px;height:12px}
@@ -3105,6 +3106,13 @@ body:has(#alarmb) #rgEin{display:none}
 #fenster div.fadl{cursor:default}#fenster div.fadl:hover{background:none}
 /* „Empfohlen“ (empfohlen.js): eigene Form, damit die Ordnung der Stellen (einst-vorn.js, zählt .wahl) sie nicht mitzählt */
 .empw{margin:0 0 var(--a3)}.empw strong{display:block;font-size:14px;line-height:20px;font-weight:500}.empw p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--txt)}.empw .kleinp{font-size:12.5px;line-height:18px;color:var(--txt2)}
+/* ==== Das Haus Lohn (lohn-haus.js). Zeilen und Blatt wie beim Quality Manager (stil-zz8-qm.css). ==== */
+.lohnz{min-height:56px;align-items:center}.lohnz>.lohnn{margin-top:0}.lohnz .st b{color:var(--t);font-size:13px;font-weight:600;white-space:nowrap}
+.lohnn{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:5px;border-radius:50%;border:1.5px solid var(--t);color:var(--t);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}.lohnn .ico{width:14px;height:14px}
+.lohnw{display:flex;gap:4px;margin-top:var(--a3)}.lohnw i{flex:1;height:4px;border-radius:2px;background:var(--t)}.lohnw i[data-s=wartet]{opacity:.35}
+.lohnl{margin:0;padding:0;list-style:none}.lohnl li{display:flex;align-items:center;justify-content:space-between;gap:var(--a3);min-height:44px;padding:6px 0;border-top:1px solid var(--haar)}.lohnl li small{display:block;color:var(--txt3)}.lohnl li b{flex:none;font-variant-numeric:tabular-nums}
+.lohnl .mini{padding-left:0}
+@media(max-width:740px){.lohnl .mini{min-height:44px;margin:-10px 0}}
 /* ==== Leitwerk des Quality Managers (qm-leitwerk.js). Maße und Farben aus stil-zz0-grund.css. ==== */
 .uebers .uebkopf p.qms{margin:var(--a2) 0 0;font-size:17px;line-height:24px;font-weight:600;color:var(--t,var(--txt));text-wrap:pretty}
 .qmu{color:var(--rot);font-weight:600}

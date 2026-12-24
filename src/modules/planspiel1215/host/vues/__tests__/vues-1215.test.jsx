@@ -142,7 +142,7 @@ describe("③ rendu, clé AN", () => {
     await lade({ ...PROD, [KEY]: "an" });
     const { default: Leitstand } = await import("../../../../zwillingRegler/leitstand/Leitstand.jsx");
     const html = r(h(Leitstand, { faelle: [], heute: "2026-12-15", darf: true, drole: "chefin", lesen: async () => null }));
-    expect(html).toContain("Leitwerk · Ausnahmen");
+    expect(html).toContain("Digitaler Zwilling · Ausnahmen");
     expect(html).toContain("Noch nichts gelesen");
     regeln(html.slice(html.indexOf('data-anker="planspiel-1215.vues.ausnahmen"'), html.indexOf("</details>", html.indexOf('data-anker="planspiel-1215.vues.ausnahmen"'))));   // l'écran hôte garde son CSS d'hier
   });
@@ -161,7 +161,7 @@ describe("③ rendu, clé AN", () => {
     const { ReglerPanel } = await import("../../../../zwillingRegler/etape7/ReglerSeite.jsx");
     const panel = r(h(ReglerPanel, { porten: {}, start: REGLER(true), tabStart: "planspiel", seite: true }));
     expect(panel).toContain('data-tab="planspiel"');
-    expect(panel).toContain("Leitwerk · Einstellen");
+    expect(panel).toContain("Digitaler Zwilling · Einstellen");
     regeln(panel.slice(panel.indexOf('data-anker="planspiel-1215.vues.einstellen"'), panel.indexOf("</section>", panel.indexOf('data-anker="planspiel-1215.vues.einstellen"'))));   // l'écran hôte garde son CSS d'hier
     const { PlanspielEinstellen } = await import("../VuesInnen.jsx");
     const gf = r(h(PlanspielEinstellen, { daten: REGLER(true), profil: "chefin", zuTab: () => {}, leser: LESER_FAKTISCH }));

@@ -1,7 +1,7 @@
 // RECHTE-1223 · die zwei Türen des Servers (20261223661100) und die reinen Regeln des Schirms.
 import { zeitBerlin } from "./zeit.js";
 export const SCHALTER = Object.freeze([
-  { id: "lesen", name: "Ansehen", satz: "Sieht das ganze Leitwerk." },
+  { id: "lesen", name: "Ansehen", satz: "Sieht den ganzen Digitalen Zwilling." },
   { id: "simulieren", name: "Simulieren und übernehmen", satz: "Probiert alles aus und übernimmt ein Ergebnis." },
   { id: "einstellen", name: "Einstellen", satz: "Ändert Fristen, Vertretungen und Zuständigkeiten." },
 ]);
