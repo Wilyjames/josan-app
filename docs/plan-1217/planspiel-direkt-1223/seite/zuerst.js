@@ -27,7 +27,7 @@ const ZUERST = (() => {
       const f = l[0], liste = l.length === 1 ? ZAHLEN.ausFall(f) : null, um = Math.min(...l.map(f => (KLAR.gruppe(f) === 0 ? KLAR.offen(f)[0].von : Infinity))); return { t, um: um < Infinity ? um : null, l: liste && liste.length > 1 ? liste : l, f, eins: l.length === 1, erst: `${titel(f)}, ${UEBER.zeit(f)}`, dran: f.werc, werT: wer(f), fl: l };
     }
     const r = HAUS[a] && HAUS[a].r.find(x => x[0] === b); if (!r || r[9]) return { t, l: null };
-    const l = r[3].filter(d => alle || /^[xw]$/.test(OBJ[d].z)).sort((x, y) => (R[OBJ[x].z] ?? 2) - (R[OBJ[y].z] ?? 2)); return { t, l, h: a, erst: l.length ? OBJ[l[0]].n : '', satz: r[1] };
+    const l = r[3].filter(d => alle || /^[xw]$/.test(OBJ[d].z)).sort((x, y) => (R[OBJ[x].z] ?? 2) - (R[OBJ[y].z] ?? 2)); return { t, l, h: a, erst: l.length ? (o => (o.n.endsWith(t) ? String(o.g || '').replace(/\.$/, '') : '') || o.n)(OBJ[l[0]]) : '', satz: r[1] }; /* „5 Kosten ohne Baustelle“ unter der Überschrift „Kosten ohne Baustelle: 5“ sagte zweimal dasselbe: Dann steht dort der Grund */
   }
   const punkte = p => { if (!P[p]) return []; if (!MEM.has(p)) MEM.set(p, P[p].map((q, i) => { let x; try { x = punkt(q); } catch (e) { x = { t: q[0], l: null }; } return { ...x, i, n: x.l ? x.l.length : null }; })); return MEM.get(p); };
   /* Was eine Schicht sperrt, steht vorn, nach ihrer Uhrzeit, auch wenn gerade ein anderer dran ist (Abnahme, 23.12.2026: Der TÜV für morgen, 07:00 Uhr, stand an vierter Stelle).
