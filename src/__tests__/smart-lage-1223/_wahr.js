@@ -24,7 +24,6 @@ export const LAGE_JSX_WAHR = Object.freeze([
   Object.freeze(["<span>{tt(leerSatz(s.text))}</span>", "<span>{tt(s.text)}</span>"]),
   Object.freeze(["> <b>{zahlOderStrich(s.zahl)}</b><", "> <b>{s.zahl}</b><"]),
   Object.freeze(["(a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) }) : null;", "(a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;"]),
-  Object.freeze(["aufgaben.zahl\">{zahlOderStrich(offen)}</span> ", "aufgaben.zahl\">{offen}</span> "]),
   Object.freeze([" />{tt(leerSatz(\"Keine offenen Aufgaben.\"))}</p>}", " />{tt(\"Keine offenen Aufgaben.\")}</p>}"]),
   Object.freeze(["? (v, a, anker) => onGehZu({ view: v, anker: (zwillingEinsAn() ? anker : a) || null, ...reiterZu(v, a && a.regel) }) : ", "? (v, anker) => onGehZu({ view: v, anker: anker || null }) : "]),
 ]);

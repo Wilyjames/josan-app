@@ -17342,7 +17342,7 @@
        "art": "verlauf",
        "typ": "dokumentation_erstellt (unveraendert si même empreinte) + dokumentation_archiviert (l.1231)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1329"
+       "beleg": "src/modules/dokumentation/repository.js:1333"
       },
       {
        "art": "toast",
@@ -17389,7 +17389,7 @@
      "gesteId": "dokumentation.senden",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:199",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:194",
-     "rechtZeile": "src/modules/dokumentation/repository.js:1367",
+     "rechtZeile": "src/modules/dokumentation/repository.js:1371",
      "ausloeser": {
       "art": "klick"
      },
@@ -17398,13 +17398,13 @@
        "art": "cloche",
        "typ": "« Dokumentation <Abteilung> — <Zeitraum> » au destinataire choisi (info), la pièce s'ouvre au Datencenter",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1445"
+       "beleg": "src/modules/dokumentation/repository.js:1449"
       },
       {
        "art": "verlauf",
        "typ": "dokumentation_gesendet",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1458"
+       "beleg": "src/modules/dokumentation/repository.js:1462"
       }
      ],
      "quelle": "D2"
@@ -17433,7 +17433,7 @@
      "gesteId": "dokumentation.schwellenSpeichern",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:242",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:238",
-     "rechtZeile": "src/modules/dokumentation/repository.js:967",
+     "rechtZeile": "src/modules/dokumentation/repository.js:971",
      "ausloeser": {
       "art": "klick"
      },
@@ -17442,7 +17442,7 @@
        "art": "verlauf",
        "typ": "dokumentation_regeln_geaendert (vorher/nachher)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:986"
+       "beleg": "src/modules/dokumentation/repository.js:990"
       }
      ],
      "quelle": "D2"
@@ -19887,7 +19887,7 @@
      "gesteId": "notation.puenktlichkeitVorschlagen",
      "geste": "src/modules/notation/hooks.js:51",
      "schirm": "src/modules/notation/components/StellungnahmeBereich.jsx:881",
-     "rechtZeile": "src/modules/notation/repository.js:1177",
+     "rechtZeile": "src/modules/notation/repository.js:1178",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -20021,7 +20021,7 @@
        "art": "verlauf",
        "typ": "bewertung_geloescht (grund, Summe vorher/nachher)",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:1056"
+       "beleg": "src/modules/notation/repository.js:1057"
       }
      ],
      "quelle": "D2"
@@ -20066,7 +20066,7 @@
        "art": "verlauf",
        "typ": "stellungnahme_erstellt / stellungnahme_geaendert",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:701"
+       "beleg": "src/modules/notation/repository.js:702"
       }
      ],
      "quelle": "D2"
@@ -20104,13 +20104,13 @@
        "art": "cloche",
        "typ": "« Stellungnahme beantwortet » à dispo:<erstelltVon> (info, ziel view notation)",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:808"
+       "beleg": "src/modules/notation/repository.js:809"
       },
       {
        "art": "verlauf",
        "typ": "stellungnahme_beantwortet (sans le texte)",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:793"
+       "beleg": "src/modules/notation/repository.js:794"
       }
      ],
      "quelle": "D2"
@@ -20153,13 +20153,13 @@
        "art": "verlauf",
        "typ": "stellungnahme_beantwortet (akteur = drole de l'écran)",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:793"
+       "beleg": "src/modules/notation/repository.js:794"
       },
       {
        "art": "cloche",
        "typ": "die Disposition benachrichtigt sich selbst « beantwortet »",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:808"
+       "beleg": "src/modules/notation/repository.js:809"
       }
      ],
      "quelle": "D2"
@@ -20190,13 +20190,13 @@
        "art": "cloche",
        "typ": "« Stellungnahme abgeschlossen » an den Mitarbeiter (wichtig, wenn verschuldet), nie die Zahl",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:989"
+       "beleg": "src/modules/notation/repository.js:990"
       },
       {
        "art": "verlauf",
        "typ": "schuldfrage_entschieden (vorher → nachher, grund, malus)",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:970"
+       "beleg": "src/modules/notation/repository.js:971"
       }
      ],
      "quelle": "D2"
@@ -20227,13 +20227,13 @@
        "art": "verlauf",
        "typ": "stellungnahme_status_geaendert",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:895"
+       "beleg": "src/modules/notation/repository.js:896"
       },
       {
        "art": "cloche",
        "typ": "keine Glocke an den Mitarbeiter: der ohne Entscheidung abgeschlossene Fall sagt ihm nichts (die Bitte wird nur zurückgenommen)",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:885",
+       "beleg": "src/modules/notation/repository.js:886",
        "soll": true
       }
      ],
@@ -20265,7 +20265,7 @@
        "art": "verlauf",
        "typ": "stellungnahme_geloescht (grund, malusEntfernt)",
        "an": [],
-       "beleg": "src/modules/notation/repository.js:1103"
+       "beleg": "src/modules/notation/repository.js:1104"
       }
      ],
      "quelle": "D2"
@@ -21988,7 +21988,7 @@
      "gesteId": "projekte.kontrolleErfassungSpeichern",
      "geste": "src/modules/projekte/kontrolleErfassungSpeichern.js:35",
      "schirm": "src/modules/projekte/components/KontrolleErfassung.jsx:226",
-     "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:1029",
+     "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:1032",
      "ausloeser": {
       "art": "klick"
      },
@@ -22026,7 +22026,7 @@
      "gesteId": "projekte.auditProbeAblegen",
      "geste": "src/modules/projekte/components/AkteAnsicht.jsx:263",
      "schirm": "src/modules/projekte/components/AkteAnsicht.jsx:746",
-     "rechtZeile": "src/modules/smart/radarRepository.js:51",
+     "rechtZeile": "src/modules/smart/radarRepository.js:54",
      "ausloeser": {
       "art": "folge",
       "von": "clic"
@@ -22036,7 +22036,7 @@
        "art": "verlauf",
        "typ": "weder Verlauf noch Glocke: die Probe speist die Lage",
        "an": [],
-       "beleg": "src/modules/smart/radarRepository.js:54"
+       "beleg": "src/modules/smart/radarRepository.js:58"
       }
      ],
      "quelle": "D2"
@@ -22242,8 +22242,8 @@
      ],
      "gesteId": "projekte.lnVersandAbsenderAnlegen",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:78",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:145",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:147",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
      "ausloeser": {
       "art": "klick"
      },
@@ -22252,13 +22252,13 @@
        "art": "verlauf",
        "typ": "ln_mail_einstellungen_verlauf (Änderungen der Einstellungen, trigger serveur)",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371"
       },
       {
        "art": "toast",
        "typ": "Absender hinzugefügt.",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116"
       }
      ],
      "quelle": "D2"
@@ -22278,8 +22278,8 @@
      ],
      "gesteId": "projekte.lnVersandTestmail",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:107",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:169",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:171",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
      "ausloeser": {
       "art": "klick"
      },
@@ -22288,7 +22288,7 @@
        "art": "toast",
        "typ": "Testmail gesendet / fehlgeschlagen",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:154"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:156"
       }
      ],
      "quelle": "D2"
@@ -22308,8 +22308,8 @@
      ],
      "gesteId": "projekte.lnVersandAbsenderAendern",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:81",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:164",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:166",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
      "ausloeser": {
       "art": "klick"
      },
@@ -22318,7 +22318,7 @@
        "art": "verlauf",
        "typ": "ln_mail_einstellungen_verlauf",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371"
       }
      ],
      "quelle": "D2"
@@ -22338,8 +22338,8 @@
      ],
      "gesteId": "projekte.lnVersandEinstellungenSpeichern",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:89",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:135",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:137",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
      "ausloeser": {
       "art": "klick"
      },
@@ -22348,13 +22348,13 @@
        "art": "verlauf",
        "typ": "ln_mail_einstellungen_verlauf",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371"
       },
       {
        "art": "toast",
        "typ": "Gespeichert / Zeitplan gespeichert",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116"
       }
      ],
      "quelle": "D2"
@@ -22386,8 +22386,8 @@
      ],
      "gesteId": "projekte.lnVersandSenden",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:107",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:305",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:307",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -22408,7 +22408,7 @@
        "art": "cloche",
        "typ": "Termin verpasst : liste seulement, aucune cloche",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:347",
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:344",
        "soll": true
       }
      ],
@@ -22430,8 +22430,8 @@
      ],
      "gesteId": "projekte.lnVersandRuecklaufErledigen",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:119",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:380",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:377",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
      "ausloeser": {
       "art": "klick"
      },
@@ -22440,13 +22440,13 @@
        "art": "toast",
        "typ": "Rücklauf zum LN gelegt.",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:327"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:324"
       },
       {
        "art": "cloche",
        "typ": "unterschriebene Rückgabe eingegangen: keine Glocke, die Liste wartet",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:352",
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:349",
        "soll": true
       }
      ],
@@ -22570,7 +22570,7 @@
      ],
      "gesteId": "projekte.qmFreigabeZurueckziehen",
      "geste": "src/modules/projekte/qmFreigabe.js:191",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:1057",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:1060",
      "rechtZeile": "src/lib/roles.js:1608",
      "ausloeser": {
       "art": "klick"
@@ -22666,7 +22666,7 @@
      "gesteId": "projekte.checklistePunktAbzeichnen",
      "geste": "src/modules/projekte/repository.js:219",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:520",
-     "rechtZeile": "src/lib/roles.js:1575",
+     "rechtZeile": "src/lib/roles.js:1586",
      "ausloeser": {
       "art": "klick"
      },
@@ -22845,7 +22845,7 @@
      ],
      "gesteId": "projektierung.dossierSpeichern",
      "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:335",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:701",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:711",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -22922,7 +22922,7 @@
      ],
      "gesteId": "projektierung.wochenplanUebernehmen",
      "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:509",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:656",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:666",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -22932,7 +22932,7 @@
        "art": "toast",
        "typ": "In den Wochenplan übernommen.",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:500"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:510"
       },
       {
        "art": "cloche",
@@ -23007,7 +23007,7 @@
        "art": "toast",
        "typ": "Der Materialbedarf steht in den Schichten des Wochenplans.",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:579"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:592"
       },
       {
        "art": "cloche",
@@ -23097,7 +23097,7 @@
      ],
      "gesteId": "projektierung.dossierLoeschen",
      "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:796",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:781",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:791",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -23113,7 +23113,7 @@
        "art": "toast",
        "typ": "Refus (Stand veraltet, Grund fehlt)",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:787"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:797"
       }
      ],
      "quelle": "D2"
@@ -23134,7 +23134,7 @@
      ],
      "gesteId": "projektierung.hausregelnAendern",
      "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:809",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:797",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:807",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -23859,8 +23859,8 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.vorratAlsAufgabe",
-     "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:120",
-     "schirm": "src/modules/tagesbericht/components/WochenVorrat.jsx:167",
+     "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:118",
+     "schirm": "src/modules/tagesbericht/components/WochenVorrat.jsx:165",
      "rechtZeile": "src/modules/koordination/repository.js:250",
      "ausloeser": {
       "art": "klick"
@@ -23870,7 +23870,7 @@
        "art": "texte",
        "typ": "« Aufgabe angelegt. » ; la ligne dit ensuite « Aufgabe läuft »",
        "an": [],
-       "beleg": "src/modules/tagesbericht/components/WochenVorrat.jsx:130"
+       "beleg": "src/modules/tagesbericht/components/WochenVorrat.jsx:128"
       }
      ],
      "quelle": "D2"
@@ -34567,7 +34567,7 @@
      "gesteId": "fahrgemeinschaft.ablehnungAufheben",
      "geste": "src/modules/fahrgemeinschaft/repository.js:962",
      "schirm": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:505",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1493",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1494",
      "ausloeser": {
       "art": "klick"
      },
@@ -34746,7 +34746,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "fahrgemeinschaft.problemMelden",
-     "geste": "src/modules/fahrgemeinschaft/repository.js:1584",
+     "geste": "src/modules/fahrgemeinschaft/repository.js:1585",
      "schirm": "src/legacy/App.jsx:20207",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
@@ -34757,13 +34757,13 @@
        "art": "verlauf",
        "typ": "logEreignis",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1594"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1595"
       },
       {
        "art": "glocke",
        "typ": "fahrgemeinschaft_sonstiges",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1600"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1601"
       }
      ],
      "quelle": "D3"
@@ -34807,7 +34807,7 @@
      "gesteId": "fahrgemeinschaft.fahrgemeinschaften.aendern",
      "geste": "src/modules/fahrgemeinschaft/repository.js:874",
      "schirm": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:593",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1493",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1494",
      "ausloeser": {
       "art": "klick"
      },
@@ -34846,7 +34846,7 @@
      "gesteId": "fahrgemeinschaft.fahrerWechseln",
      "geste": "src/modules/fahrgemeinschaft/repository.js:997",
      "schirm": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:534",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1493",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1494",
      "ausloeser": {
       "art": "klick"
      },
@@ -34867,13 +34867,13 @@
        "art": "glocke",
        "typ": "fahrgemeinschaft_geaendert",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1715"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1716"
       },
       {
        "art": "zurueckziehen",
        "typ": "fahrgemeinschaft_fahrer_fehlt / fg-empfang",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1724"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1725"
       }
      ],
      "quelle": "D3"
@@ -34897,7 +34897,7 @@
      "gesteId": "fahrgemeinschaft.bestaetigungAufheben",
      "geste": "src/modules/fahrgemeinschaft/repository.js:932",
      "schirm": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:497",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1493",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1494",
      "ausloeser": {
       "art": "klick"
      },
@@ -34936,7 +34936,7 @@
      "gesteId": "fahrgemeinschaft.statusSetzen",
      "geste": "src/modules/fahrgemeinschaft/repository.js:1186",
      "schirm": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:612",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1493",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1494",
      "ausloeser": {
       "art": "klick"
      },
@@ -34973,9 +34973,9 @@
       "fuhrpark"
      ],
      "gesteId": "fahrgemeinschaft.melden",
-     "geste": "src/modules/fahrgemeinschaft/repository.js:1584",
+     "geste": "src/modules/fahrgemeinschaft/repository.js:1585",
      "schirm": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:613",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1661",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1662",
      "ausloeser": {
       "art": "klick"
      },
@@ -34984,13 +34984,13 @@
        "art": "verlauf",
        "typ": "logEreignis",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1594"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1595"
       },
       {
        "art": "glocke",
        "typ": "fahrgemeinschaft_<typ>",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1599"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1600"
       }
      ],
      "quelle": "D3"
@@ -35014,7 +35014,7 @@
      "gesteId": "fahrgemeinschaft.durchgefuehrtSetzen",
      "geste": "src/modules/fahrgemeinschaft/repository.js:1216",
      "schirm": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:575",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1493",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1494",
      "ausloeser": {
       "art": "klick"
      },
@@ -35065,7 +35065,7 @@
      "gesteId": "fahrgemeinschaft.stornoKaskade",
      "geste": "src/modules/fahrgemeinschaft/repository.js:1387",
      "schirm": "src/legacy/App.jsx:9034",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1494",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1495",
      "ausloeser": {
       "art": "folge",
       "von": "plan.meldeStorno"
@@ -35081,13 +35081,13 @@
        "art": "glocke",
        "typ": "fahrgemeinschaft_storno",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1420"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1421"
       },
       {
        "art": "glocke",
        "typ": "fahrgemeinschaft_fahrer_ausgefallen / fahrgemeinschaft_geaendert",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1760"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1761"
       }
      ],
      "quelle": "D3"
@@ -35121,9 +35121,9 @@
       "fuhrpark"
      ],
      "gesteId": "fahrgemeinschaft.geklaert",
-     "geste": "src/modules/fahrgemeinschaft/repository.js:1608",
+     "geste": "src/modules/fahrgemeinschaft/repository.js:1609",
      "schirm": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx:36",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1661",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1662",
      "ausloeser": {
       "art": "klick"
      },
@@ -35132,13 +35132,13 @@
        "art": "verlauf",
        "typ": "logEreignis",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1619"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1620"
       },
       {
        "art": "zurueckziehen",
        "typ": "fahrgemeinschaft_<typ>",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1624"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1625"
       }
      ],
      "quelle": "D3"
@@ -35160,9 +35160,9 @@
       "fuhrpark"
      ],
      "gesteId": "fahrgemeinschaft.wiederOeffnen",
-     "geste": "src/modules/fahrgemeinschaft/repository.js:1637",
+     "geste": "src/modules/fahrgemeinschaft/repository.js:1638",
      "schirm": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx:46",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1661",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1662",
      "ausloeser": {
       "art": "klick"
      },
@@ -35171,13 +35171,13 @@
        "art": "verlauf",
        "typ": "logEreignis",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1647"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1648"
       },
       {
        "art": "glocke",
        "typ": "fahrgemeinschaft_<typ>",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1651"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1652"
       }
      ],
      "quelle": "D3"
@@ -35230,7 +35230,7 @@
        "art": "glocke",
        "typ": "fahrgemeinschaft_geaendert",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:45"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:44"
       }
      ],
      "quelle": "D3"
@@ -35347,13 +35347,13 @@
        "art": "glocke",
        "typ": "fahrgemeinschaft_geaendert",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:50"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:49"
       },
       {
        "art": "zurueckziehen",
        "typ": "fahrgemeinschaft_fahrer_fehlt",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:38"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:37"
       }
      ],
      "quelle": "D3"
@@ -35392,13 +35392,13 @@
        "art": "glocke",
        "typ": "fahrgemeinschaft_geaendert",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:61"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:60"
       },
       {
        "art": "zurueckziehen",
        "typ": "fahrgemeinschaft_fahrer_fehlt",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:64"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:63"
       }
      ],
      "quelle": "D3"
@@ -35437,7 +35437,7 @@
        "art": "glocke",
        "typ": "fahrgemeinschaft_geaendert",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:67"
+       "beleg": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:66"
       }
      ],
      "quelle": "D3"
@@ -35499,7 +35499,7 @@
      "gesteId": "fahrgemeinschaft.fahrgemeinschaften.mitarbeiterEntfernt",
      "geste": "src/modules/fahrgemeinschaft/repository.js:1043",
      "schirm": "src/modules/stammdaten/StammdatenSchirm.jsx:528",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1494",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1495",
      "ausloeser": {
       "art": "folge",
       "von": "verwaltung.mitarbeiterEntfernt"
@@ -35548,9 +35548,9 @@
       "fuhrpark"
      ],
      "gesteId": "fahrgemeinschaft.setzen",
-     "geste": "src/modules/fahrgemeinschaft/repository.js:1523",
+     "geste": "src/modules/fahrgemeinschaft/repository.js:1524",
      "schirm": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx:70",
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1547",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1548",
      "ausloeser": {
       "art": "klick"
      },
@@ -35559,7 +35559,7 @@
        "art": "verlauf",
        "typ": "logEreignis",
        "an": [],
-       "beleg": "src/modules/fahrgemeinschaft/repository.js:1539"
+       "beleg": "src/modules/fahrgemeinschaft/repository.js:1540"
       }
      ],
      "quelle": "D3"
@@ -38641,8 +38641,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAnlegen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:359",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:651",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:349",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:637",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38684,8 +38684,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAufgabeVerknuepfen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:728",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:726",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:714",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:712",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38721,8 +38721,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAbschliessen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:755",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:748",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:741",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:734",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -39338,7 +39338,7 @@
       "qm"
      ],
      "gesteId": "notifications.relaisBeantworten",
-     "geste": "src/modules/notifications/components/NotificationBell.jsx:224",
+     "geste": "src/modules/notifications/components/NotificationBell.jsx:231",
      "schirm": "src/legacy/App.jsx:5580",
      "rechtZeile": "src/lib/roles.js:1748",
      "ausloeser": {
@@ -39383,7 +39383,7 @@
     }
    ],
    "weiterOffen": [
-    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:226)"
+    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:233)"
    ],
    "geteilt": [
     {
@@ -40287,8 +40287,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "chat.anforderungAntworten",
-     "geste": "src/modules/chat/maKanaele/MaTodoKarten.jsx:78",
-     "schirm": "src/modules/chat/maKanaele/MaTodoKarten.jsx:45",
+     "geste": "src/modules/chat/maKanaele/MaTodoKarten.jsx:81",
+     "schirm": "src/modules/chat/maKanaele/MaTodoKarten.jsx:46",
      "rechtZeile": "src/modules/chat/maKanaele/todoKarten.js:7",
      "ausloeser": {
       "art": "klick"
@@ -40975,8 +40975,8 @@
       "master"
      ],
      "gesteId": "chat.faktFadenSenden",
-     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:628",
-     "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:628",
+     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:622",
+     "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:622",
      "rechtZeile": "src/modules/chat/faktFaden.js:89",
      "ausloeser": {
       "art": "klick"
@@ -43909,7 +43909,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.antragStellen",
      "geste": "src/modules/antraege/repository.js:415",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:470",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:468",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -43948,7 +43948,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschZurueckziehen",
      "geste": "src/modules/antraege/repository.js:1085",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:559",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:557",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -43999,7 +43999,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschKollegeAntwort",
      "geste": "src/modules/antraege/repository.js:479",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:484",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:482",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -44393,7 +44393,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.checkinBuchen",
      "geste": "src/modules/antraege/repository.js:1603",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:462",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:460",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -44689,7 +44689,7 @@
      "profil": "mitarbeiter",
      "gesteId": "zeitMeldung.nachmelden",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:421",
+     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:399",
      "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
@@ -44730,7 +44730,7 @@
      "profil": "mitarbeiter",
      "gesteId": "zeitMeldung.reklamieren",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:422",
+     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:400",
      "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
@@ -45455,7 +45455,7 @@
     }
    ],
    "weiterOffen": [
-    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:134)",
+    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:130)",
     "antraege : décision de l'Urlaubsantrag (vue antr)"
    ]
   },
@@ -46161,7 +46161,7 @@
      ],
      "gesteId": "smart.kiSetzen",
      "geste": "src/modules/smart/components/KiSchalter.jsx:31",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:720",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:757",
      "rechtZeile": "src/lib/rechteKatalog.js:119",
      "ausloeser": {
       "art": "klick"
@@ -46201,7 +46201,7 @@
      ],
      "gesteId": "smart.relaisStellen",
      "geste": "src/modules/smart/relaisRepository.js:42",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:638",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:675",
      "rechtZeile": "supabase/migrations/20261112420300_smart_relais.sql:77",
      "ausloeser": {
       "art": "ereignis"
@@ -46235,7 +46235,7 @@
      ],
      "gesteId": "smart.relaisBeantworten",
      "geste": "src/modules/smart/relaisRepository.js:50",
-     "schirm": "src/modules/notifications/components/NotificationBell.jsx:226",
+     "schirm": "src/modules/notifications/components/NotificationBell.jsx:233",
      "rechtZeile": "supabase/migrations/20261112420300_smart_relais.sql:152",
      "ausloeser": {
       "art": "folge",
@@ -46271,7 +46271,7 @@
      "gesteId": "smart.radarAblegen",
      "geste": "src/modules/projekte/components/AkteAnsicht.jsx:263",
      "schirm": "src/modules/projekte/components/AkteAnsicht.jsx:263",
-     "rechtZeile": "src/modules/smart/radarRepository.js:28",
+     "rechtZeile": "src/modules/smart/radarRepository.js:31",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -46401,7 +46401,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.entwurfVorbereiten",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:471",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:478",
      "schirm": "src/legacy/App.jsx:5969",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46444,8 +46444,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.befehlAblehnen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:535",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:97",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:545",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:104",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46479,8 +46479,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:528",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:94",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:538",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:101",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46490,7 +46490,7 @@
        "art": "verlauf",
        "typ": "assistent_anfrage_gesendet",
        "an": [],
-       "beleg": "src/lib/assistent/auftragLauf.js:255"
+       "beleg": "src/lib/assistent/auftragLauf.js:256"
       }
      ],
      "quelle": "D4"
@@ -46522,8 +46522,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragZuruecknehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:540",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:116",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:550",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:123",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46533,7 +46533,7 @@
        "art": "verlauf",
        "typ": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
        "an": [],
-       "beleg": "src/lib/assistent/auftragLauf.js:343"
+       "beleg": "src/lib/assistent/auftragLauf.js:353"
       }
      ],
      "quelle": "D4"
@@ -46574,7 +46574,7 @@
      ],
      "gesteId": "assistent.szenarioSpeichern",
      "geste": "src/modules/assistent/vollHandelnTueren.js:74",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:643",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:680",
      "rechtZeile": "src/modules/assistent/vollHandelnTueren.js:95",
      "ausloeser": {
       "art": "klick"
@@ -46619,8 +46619,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.relaisSenden",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:634",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:634",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:671",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:671",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46630,13 +46630,13 @@
        "art": "glocke",
        "typ": "meldung du relais (porte sende)",
        "an": [],
-       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:634"
+       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:671"
       },
       {
        "art": "verlauf",
        "typ": "assistent_anfrage_gesendet",
        "an": [],
-       "beleg": "src/lib/assistent/auftragLauf.js:255"
+       "beleg": "src/lib/assistent/auftragLauf.js:256"
       }
      ],
      "quelle": "D4"
@@ -46679,8 +46679,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.gesteAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:647",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:647",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:684",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:684",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46739,8 +46739,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAnnehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:662",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:662",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:699",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:699",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46774,8 +46774,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragVerwerfen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:676",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:676",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:713",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:713",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46825,8 +46825,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragAnlegen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:545",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:545",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:582",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:582",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46859,8 +46859,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragStand",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:555",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:555",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:592",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:592",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46893,8 +46893,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragGetan",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:522",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:522",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:532",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:532",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "folge",
@@ -46993,8 +46993,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.rueckmeldungGeben",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:681",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:681",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:718",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:718",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -47028,8 +47028,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.lernenZuruecksetzen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:693",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:693",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:730",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:730",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -51696,8 +51696,8 @@
      ],
      "profil": "chefin",
      "gesteId": "q6.fgFragen",
-     "geste": "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
-     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
+     "geste": "src/modules/zwillingRegler/q6/fgUebernehmen.js:48",
+     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:71",
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
      "ausloeser": {
       "art": "ereignis"
@@ -53387,7 +53387,7 @@
   {
    "gesteId": "fahrgemeinschaft.aktualitaetPruefen",
    "titel": "Aktualität prüfen (FG gegen Plan und Fuhrpark)",
-   "geste": "src/modules/fahrgemeinschaft/repository.js:1434",
+   "geste": "src/modules/fahrgemeinschaft/repository.js:1435",
    "ablauf": "fahrgemeinschaft_ablauf_aktualitaet",
    "quelle": "D3"
   },
@@ -54466,7 +54466,7 @@
   {
    "gesteId": "zwilling.bandVerlauf",
    "titel": "zwilling.bandVerlauf",
-   "geste": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157",
+   "geste": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159",
    "ablauf": "d5_zwilling_band_verlauf",
    "quelle": "D5"
   },

@@ -52,4 +52,12 @@ describe("F-PLAN-11 · zuweisungAvise : der erste Einsatz ist der erste Tag", ()
     expect(s).toContain("BAU-FREITAG");
     expect(s).toContain("BAU-MONTAG");
   });
+
+  // repris de a/l-audit-mix-1111 (d2c7aba6e78), 23.12.2026
+  it("gleicher Tag, zwei Schichten: die frühere zuerst, auch wenn ihr Kasten hinten steht; ohne Uhrzeit zuletzt", () => {
+    const spaet = mk("BAU-SPAET", [1]), frueh = mk("BAU-FRUEH", [1]), ohne = mk("BAU-OHNE", [1]);
+    ohne.days[1].uhrzeit = ""; spaet.days[1].uhrzeit = "14:00-22:00"; frueh.days[1].uhrzeit = "6:00-10:00";
+    const [avis] = zuweisungAvise(weekEinsaetze(woche([ohne, spaet, frueh])));
+    expect(avis.text).toBe("BAU-FRUEH — 3 Schichten, bitte bestätigen."); expect(avis.ziel.schichten.map((x) => x.block)).toEqual([2, 1, 0]);
+  });
 });

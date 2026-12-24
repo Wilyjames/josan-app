@@ -167,7 +167,7 @@
     [
      1,
      38,
-     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1776 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
+     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1774 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
     ]
    ]
   },
@@ -242,12 +242,12 @@
    ]
   },
   "src/modules/projekte/projektPremiumKarten.jsx": {
-   "lignes": 146,
+   "lignes": 150,
    "tranches": [
     [
      1,
-     146,
-     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     150,
+     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Relu le 23.12 : planFehlt (planWochenFehlen), les heures disent « nicht gelesen » quand une semaine du plan n'est pas lue ; lecture seule."
     ]
    ]
   },
@@ -699,7 +699,7 @@
   {
    "id": "projekte.nachtragNachweisErgaenzen",
    "titre_de": "LN / Einsätze / Belege dem Nachtrag beifügen (nur ergänzen)",
-   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:90",
+   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:109",
    "appels": [
     "src/modules/projekte/nachtragTerrainRepository.js:112",
     "src/modules/projekte/nachtragTerrainRepository.js:123",
@@ -792,7 +792,7 @@
   {
    "id": "projekte.mehrleistungBestaetigen",
    "titre_de": "Mehrleistung auf dem Nachtrag bestätigen (einmal)",
-   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:115",
+   "fichier_ligne": "src/modules/projekte/nachtragTerrainRepository.js:134",
    "appels": [
     "src/modules/projekte/nachtragTerrainRepository.js:137",
     "src/modules/projekte/nachtragTerrainRepository.js:144",
@@ -854,7 +854,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projekte/nachtrag.js:376 (nachtragNachweis : lnIds)",
-      "src/modules/projekte/nachtragTerrainRepository.js:122 (déjà confirmé ?)"
+      "src/modules/projekte/nachtragTerrainRepository.js:141 (déjà confirmé ?)"
      ],
      "schwelle": "au moins un lnId joint dont le LN est accepté/unterschrieben par le client et qui porte la Menge de la Mehrleistung ; confirmation posée une fois",
      "sichtbar": "« Mehrleistung bestätigt (Zwilling, LN …) » sur la carte + cloche au projektmanager",
@@ -1011,7 +1011,7 @@
      "cible": "qm_freigabe (wichtig) → dispo:chefin, dispo:teamleiter, dispo:qm sauf l'auteur"
     }
    ],
-   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1057",
+   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1060",
    "bouton": "« Freigabe zurückziehen » (Grund obligatoire)",
    "declencheur": "clic",
    "suivants": [],
@@ -1666,7 +1666,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte) ; écran src/modules/projekte/components/ProjekteBereich.jsx:913 (darfVertragsdaten) ; serveur projekte.write (supabase/migrations/20261223180000_konzept_auftrag_daten_1222.sql)",
+   "droit": "src/lib/roles.js:1574 (projekte) ; écran src/modules/projekte/components/ProjekteBereich.jsx:407 (darfVertragsdaten) ; serveur projekte.write (supabase/migrations/20261223180000_konzept_auftrag_daten_1222.sql)",
    "peutAussi": [
     "master",
     "chefin"
@@ -2372,7 +2372,7 @@
    ],
    "ecran": "PhaseCSchirme (Checkliste) src/modules/phasec/PhaseCSchirme.jsx:520",
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1575 (checkliste_abzeichnen : master, chefin, statistiker, projektmanager, qm, einsatzleiter, material) ; src/modules/projekte/repository.js:210 ; serveur supabase/migrations/20261028030900_w4_checkliste_abzeichnen.sql:12",
+   "droit": "src/lib/roles.js:1586 (checkliste_abzeichnen : master, chefin, statistiker, projektmanager, qm, einsatzleiter, material) ; src/modules/projekte/repository.js:210 ; serveur supabase/migrations/20261028030900_w4_checkliste_abzeichnen.sql:12",
    "peutAussi": [
     "master",
     "chefin",
@@ -2466,7 +2466,7 @@
    ],
    "ecran": "LnwTab src/modules/ln/components/LnwTab.jsx:292 ; PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:302",
    "profil": "lnb",
-   "droit": "src/lib/roles.js:1586 (akte : tous les profils sauf qm) ; src/modules/projekte/repository.js:259",
+   "droit": "src/lib/roles.js:1574 (akte : tous les profils sauf qm) ; src/modules/projekte/repository.js:259",
    "peutAussi": [
     "master",
     "chefin",
@@ -3301,7 +3301,7 @@
   "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:156-162, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte.",
   "Le seuil d'alarme par projet (projekt.tracker.alarm, sinon lvSchwelle — src/modules/projekte/trackerEinstellungen.js:43) est un vrai réglage qui agit : il commande les cloches lv-alarm et lv-verbrauch (lvVerbrauch1213.js:51, lvLose.js:186) et le job serveur (20261213200000:11). Il règle le QUAND du niveau 1, pas le niveau.",
   "Deux automatismes de niveau 1 tournent sans niveau : la cloche lv-verbrauch (navigateur LvWaechter.jsx:45 ou cron n3-lv-verbrauch 05:23) et l'événement jumeau neuer_auftrag à la création d'un projet (repository.js:365). Ils ne s'arrêtent pas sous un niveau « 0 » et ne montent pas au-delà de 1.",
-  "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1776).",
+  "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1774).",
   "Plafond argent : les gestes Nachtrag entscheiden, Machbarkeit annehmen, Preiskatalog, Zahlung, Nachtrag ändern touchent l'argent — si leurs lignes tombent dans le domaine geld, plafond 3 (20261214120200_autopilot_autonomie.sql:117-124) ; aujourd'hui ils tombent dans « projekte » par l'ancre ^nachtrag (:66-73), plafond 4 : à trancher."
  ]
 }

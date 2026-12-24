@@ -33,3 +33,5 @@ Unterkunft und Fahrgemeinschaft sagt, war zu arm. Dieselbe Ursache stand in mehr
 ## Bank
 `src/modules/zwillingRegler/__tests__/a4-info-1223.test.jsx`, `src/modules/fuhrpark/__tests__/a4-letzte-uebergabe-1223.test.js`,
 `src/modules/unterkunft/__tests__/a4-anfragen-je-person-1223.test.js`.
+
+**Ort (Chef, 23.12, 23:05 : « ganz unten »)** : Die Karte liegt ganz unten auf der Seite, nach allem anderen, zu auf einer Zeile; ein Klick öffnet sie. Die Zwilling-Karten, die Fahrzeugkarten, „Eingeplant, noch ohne Unterkunft“ und „Neu von Mitarbeitern“ bleiben wie ohne den Schalter; ihre ausführliche Fassung liegt unten. Die übrige Seite ist die von heute (`src/modules/gemeinsam/GanzUnten.jsx`). Das ersetzt, was oben zum Ort steht.

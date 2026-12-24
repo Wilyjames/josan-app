@@ -59,6 +59,10 @@ export const LANGE_TEXTE_1223_CSS = `
    elles étaient peintes sous le squelette, puis poussées hors de l'écran par le contenu */
 .shell .content:has(>:is(.skel-karte,.koo-skel,.vlf-skel),>.kf-lt.stk>.sec:only-child>.sec-b>.skel-karte,>.kf-lt.stk>.sec>.sec-b[aria-busy="true"],>.rf-qm-projekte [aria-busy="true"])>:is([data-anker="zwilling.modul-band"],[data-anker="t45-5.gf-abteilung-steuerung"],.jd-band-ende){visibility:hidden}
 .shell :where(.content,.modal) [data-anker="auditmappe.schirm"]:has(>[data-anker="auditmappe.laedt"])~:where(div,section,article,details,fieldset,form,table,figure,aside,main,p,h1,h2,h3,h4,h5,h6,ul,ol,dl,pre,hr,button,a,label,input,textarea,span,b,strong,small,em,i,img,svg,canvas,output){visibility:hidden}
+/* « Mein digitaler Zwilling » : tant que les étapes sont lues, ce qui suit garde sa place sans se montrer */
+.content .tb-mzf>.tb-mzf-hinweis~*{visibility:hidden}
+/* « Meine Aufgaben », liste pas encore lue : un écran de place, comme à partir de 768 (koordination.js) */
+@media (max-width:767.98px){.content>.aufg:has(>.aufg-leer){margin-bottom:100svh}}
 /* ③ tablette : une colonne au lieu de deux trop étroites, 44 px pour le doigt */
 @media (max-width:1024px){
  .shell .content .rf-komm-wa .wax-tagz{gap:var(--sp-2)}
@@ -71,6 +75,22 @@ export const LANGE_TEXTE_1223_CSS = `
 }
 /* ⑤ téléphone : les deux champs du filtre « Meine Aufgaben » étaient écrasés à 80 px ; la croix de la Verteilung à 44 */
 @media (max-width:40rem){.shell .content .aufg-filter .aufg-tf>.inp{flex:0 0 auto;width:11rem;max-width:none}}
+/* ⑥ recherche au téléphone : Favoriten et « Zuletzt geöffnet » au même retrait que le champ et l'indice (styles.js .modal>.inp : 22 px, 12 px au téléphone) */
+@media (max-width:47.99rem){.shell .modal.suche-modal>.suche-merk{margin-inline:1.375rem}.shell .modal.suche-modal>.suche-merk:last-child{margin-bottom:var(--sp-3)}}
+@media (max-width:640px){.shell .modal.suche-modal>.suche-merk{margin-inline:.75rem}}
+/* ⑦ Datencenter : « Von » et « Stand » étaient sous la colonne fixe des gestes ; le nom du fichier va à la ligne, les gestes se rangent par deux */
+@media (min-width:641px) and (max-width:1759px){
+ .shell .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl.tbl>tbody>tr>td.b{min-width:10.5rem;max-width:10.5rem;overflow-wrap:break-word}
+ .shell .content [data-anker="datencenter"] .dz-tabelle td:last-child>.kf-lt-akt{display:grid;grid-template-columns:5rem 5.5rem;justify-content:start;justify-items:start;gap:0 var(--sp-1);min-width:10.75rem}
+ .shell .content [data-anker="datencenter"] .dz-tabelle .kf-lt-akt>.linkbtn{white-space:nowrap}
+ .shell .content .dz-tabelle td[data-l="Stand"]>.jw{width:9rem;min-width:0}
+}
+/* ⑧ tablette : le quatrième chiffre reste sur la rangée ; les deux champs du filtre se partagent la leur */
+@media (min-width:641px) and (max-width:1024px){
+ .shell .ko-schirm .kpis>.kpi,.shell .ko-schirm .kf-lt-betraege>.kf-lt-b{flex-basis:9.375rem}
+ .shell .content .aufg-filter>.aufg-tf{flex:1 1 40%;min-width:0}
+ .shell .content .aufg-filter>.aufg-tf>.inp{flex:1 1 0;width:0;min-width:0;max-width:none}
+}
 .zvr-kopf-zeile>.zvr-zu{min-width:var(--tap,44px);min-height:var(--tap,44px)}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;

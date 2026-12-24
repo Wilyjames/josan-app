@@ -376,21 +376,21 @@
    "tranches": [
     [
      1,
-     147,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     149,
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     148,
-     359,
+     150,
+     361,
      "AntragBlock : formulaire Tausch (Schicht de N..N+2 via tauschSchichten, collègue du Baustellen-Personal, motif obligatoire) ou Vorschuss (montant) + document facultatif (anhangOderOhneNetz) ; stellen() (l.226) ÉCRIT via sa.antragStellen (l.244, id du brouillon stable = idempotence) ; refus du magasin affiché sous le bouton ; hors ligne : « wartet in der Schlange ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     360,
-     459,
+     362,
+     461,
      "Écran MaSonstigeAntraege : mes demandes, Tausch qui m'attendent (statut kollege) ; kollegeAntwort (l.386) — « nein » exige un motif (frage) — ÉCRIT via sa.tauschKollegeAntwort (l.412) ; tauschZurueckziehen (l.431) avec motif obligatoire ÉCRIT via sa.tauschZurueckziehen (l.442)."
     ],
     [
-     460,
+     462,
      571,
      "Rendu par ansicht : Check-in, « SCHICHT-TAUSCH BEANTRAGEN », « TAUSCH-ANFRAGEN AN MICH » (boutons « Ich tausche mit dir » / « Geht bei mir nicht » l.493-496, enveloppés par MaTauschZusage sous n3:q2_reste_1213), « VORSCHUSS BEANTRAGEN », liste « MEINE … » avec statut, coupe de Vorschuss lue (vorschussAbzugText), motif entfallen, et « ↩ Zurückziehen » d'un Tausch kollege/beantragt (l.549). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
@@ -607,7 +607,7 @@
     [
      1,
      48,
-     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,
@@ -958,8 +958,8 @@
    "titre_de": "Antrag stellen (Schichttausch oder Vorschuss)",
    "appels": [
     "src/modules/antraege/repository.js:415",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:255",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:340",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:253",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:338",
     "src/modules/antraege/aktionen.js:36"
    ],
    "ecrit": [
@@ -968,7 +968,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:470)",
+   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:468)",
    "bouton": "Antrag senden",
    "declencheur": "clic",
    "suivants": [
@@ -1007,8 +1007,8 @@
    "titre_de": "Eigenen Schichttausch zurückziehen",
    "appels": [
     "src/modules/antraege/repository.js:1085",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:455",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:563",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:453",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:561",
     "src/modules/antraege/hooks.js:63"
    ],
    "ecrit": [
@@ -1017,7 +1017,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:559)",
+   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:557)",
    "bouton": "↩ Zurückziehen",
    "declencheur": "clic",
    "suivants": [],
@@ -1051,7 +1051,7 @@
    "titre_de": "Schichttausch als Kollege zusagen oder ablehnen",
    "appels": [
     "src/modules/antraege/repository.js:479",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:425",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:423",
     "src/modules/anforderungen/components/MaFuerDich.jsx:86",
     "src/modules/anforderungen/tauschAntragRoute.js:44",
     "src/modules/antraege/hooks.js:54"
@@ -1062,7 +1062,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:484) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
+   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:482) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
    "bouton": "Ich tausche mit dir / Geht bei mir nicht (Annehmen / Ablehnen)",
    "declencheur": "clic",
    "suivants": [
@@ -1550,7 +1550,7 @@
     "src/modules/antraege/repository.js:1603",
     "src/modules/antraege/repository.js:1626",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:77",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:129",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:127",
     "src/modules/antraege/hooks.js:46"
    ],
    "ecrit": [
@@ -1563,7 +1563,7 @@
      "cible": "notationRepository.puenktlichkeitBuchen (notenVorschlag Pünktlichkeit)"
     }
    ],
-   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:462)",
+   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:460)",
    "bouton": "📍 Ich bin vor Ort",
    "declencheur": "clic",
    "suivants": [
@@ -1589,7 +1589,7 @@
    "appels": [
     "src/modules/antraege/checkinStatus.js:80",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:61",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:133"
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:131"
    ],
    "ecrit": [
     {
@@ -1853,7 +1853,7 @@
      "cible": "state:antraege (typ nachmeldung)"
     }
    ],
-   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:421)",
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:399)",
    "bouton": "Zur Prüfung senden",
    "declencheur": "clic",
    "suivants": [
@@ -1886,7 +1886,7 @@
      "cible": "state:antraege (typ reklamation, pièce jointe)"
     }
    ],
-   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:422)",
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:400)",
    "bouton": "Reklamation senden / Zeiten bestreiten",
    "declencheur": "clic",
    "suivants": [
@@ -1911,7 +1911,7 @@
    "appels": [
     "src/modules/zeitMeldung/folge.js:119",
     "src/modules/zeitMeldung/folge.js:120",
-    "src/modules/abwesenheit/wirkung.js:328"
+    "src/modules/abwesenheit/wirkung.js:315"
    ],
    "ecrit": [
     {
@@ -1926,7 +1926,7 @@
     "zeitMeldung.folgeErledigen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/abwesenheit/wirkung.js:328 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
+   "droit": "src/modules/abwesenheit/wirkung.js:315 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -2243,7 +2243,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Mitarbeiter ouvre « Schicht-Tausch beantragen »",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:470"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:468"
    },
    "erkennung": {
     "heute": null,
@@ -2309,7 +2309,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung (nicht gelesen)",
       "2": "Regler ohne Wirkung (nicht gelesen)",
-      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:255)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:253)",
       "4": "Regler ohne Wirkung (nicht gelesen)",
       "5": "Regler ohne Wirkung (nicht gelesen)"
      }
@@ -2395,7 +2395,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:131), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
       "schwelle": "collègue déjà planifié ce jour ou non qualifié → Absage proposée ; sinon rien de seul",
       "sichtbar": "cloche tausch_kollege au demandeur",
       "zurueck": "tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1376)"
@@ -2489,7 +2489,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:131), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
       "schwelle": "stufe OK, couverture qui ne baisse pas, Schicht à venir",
       "sichtbar": "cloche antrag_entschieden au MA, Verlauf antrag_genehmigt",
       "zurueck": "genehmigungZuruecknehmen (src/modules/antraege/repository.js:971)"
@@ -2711,7 +2711,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Mitarbeiter ouvre « Vorschuss beantragen »",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:516"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:514"
    },
    "erkennung": {
     "heute": "src/modules/antraege/repository.js:439 (cloche antrag_neu)",
@@ -2778,7 +2778,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "formulaire Vorschuss du Mitarbeiter",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:522"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:520"
    },
    "erkennung": {
     "heute": null,
@@ -3216,7 +3216,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA a travaillé un jour absent du plan",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:421"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:399"
    },
    "erkennung": {
     "heute": null,
@@ -3284,7 +3284,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA conteste une ligne de ses heures",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:422"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:400"
    },
    "erkennung": {
     "heute": null,
@@ -3331,7 +3331,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "ou": "src/modules/abwesenheit/wirkung.js:328"
+    "ou": "src/modules/abwesenheit/wirkung.js:315"
    },
    "erkennung": {
     "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39 (minuterie 5 min, écran Dispo ouvert)",

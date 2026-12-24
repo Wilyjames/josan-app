@@ -232,7 +232,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.antragStellen",
-  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:470) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
+  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:468) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
  },
  {
   "quelle": "D4",
@@ -307,7 +307,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatSchliessen",
-  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:210 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
+  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:207 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
  },
  {
   "quelle": "D4",
@@ -507,7 +507,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.antraege.vorschuss",
-  "text": "art=eingabe | quoi=le Mitarbeiter ouvre « Vorschuss beantragen » | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:516"
+  "text": "art=eingabe | quoi=le Mitarbeiter ouvre « Vorschuss beantragen » | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:514"
  },
  {
   "quelle": "D4",
@@ -522,7 +522,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.antraege.vorschussStellen",
-  "text": "art=eingabe | quoi=formulaire Vorschuss du Mitarbeiter | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:522"
+  "text": "art=eingabe | quoi=formulaire Vorschuss du Mitarbeiter | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:520"
  },
  {
   "quelle": "D4",
@@ -587,7 +587,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:329)"
+  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:326)"
  },
  {
   "quelle": "D4",
@@ -672,7 +672,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:211 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
+  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:208 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
  },
  {
   "quelle": "D4",
@@ -1002,7 +1002,7 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:16 Import weekEinsaetze aus lib/woche.js (Schichten, Ist fehlt)."
+  "text": "src/modules/zwillingMa/quellen.js:15 Import weekEinsaetze aus lib/woche.js (Schichten, Ist fehlt)."
  },
  {
   "quelle": "D5bis",
@@ -1022,12 +1022,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:216 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
+  "text": "src/modules/zwillingMa/quellen.js:200 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:145 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
+  "text": "src/modules/zwillingMa/quellen.js:144 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
  },
  {
   "quelle": "D5bis",
@@ -1157,7 +1157,7 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingRegler/stundenKette.js:22 Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js"
+  "text": "src/modules/zwillingRegler/stundenKette.js:24 Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js"
  },
  {
   "quelle": "D5bis",

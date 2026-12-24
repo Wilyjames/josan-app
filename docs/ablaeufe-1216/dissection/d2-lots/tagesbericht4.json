@@ -82,7 +82,7 @@
     [
      1,
      223,
-     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

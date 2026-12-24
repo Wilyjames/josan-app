@@ -357,7 +357,7 @@
     [
      1,
      150,
-     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -367,7 +367,7 @@
     [
      301,
      450,
-     "zuordnungEntfernen (frage puis sollSetzen) ; projektLoeschen (frage LÖSCHEN + motif → projekteRepository.loeschen l.339, Papierkorb serveur) ; projektArchivieren (l.343, aendern archiviert ; « sein LV-Alarm schweigt ») ; erfassen (l.344-354) : nachtragErfassen (l.346) d'un candidat ; statusSetzen (l.355-412) : pas du circuit par la commande befehlNachtragEinreichen (l.407, lib/befehle.metier.js, hors extracteur), frage « Bist du sicher? » pour genehmigt/abgelehnt/abgerechnet (Rechnungs-Nr. obligatoire)/storniert, Mengen genehmigt sous tracker ; pdf/projektPdf (export local). Étage 1 : liste, ModulKopf, compteur de Nachträge offen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "zuordnungEntfernen (frage puis sollSetzen) ; projektLoeschen (frage LÖSCHEN + motif → projekteRepository.loeschen l.339, Papierkorb serveur) ; projektArchivieren (l.343, aendern archiviert ; « sein LV-Alarm schweigt ») ; erfassen (l.344-354) : nachtragErfassen (l.346) d'un candidat ; statusSetzen (l.355-412) : pas du circuit par la commande befehlNachtragEinreichen (l.407, lib/befehle.metier.js, hors extracteur), frage « Bist du sicher? » pour genehmigt/abgelehnt/abgerechnet (Rechnungs-Nr. obligatoire)/storniert, Mengen genehmigt sous tracker ; pdf/projektPdf (export local). Étage 1 : liste, ModulKopf, compteur de Nachträge offen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      451,
@@ -382,7 +382,7 @@
     [
      710,
      860,
-     "Kennzahlen (Budget, Soll, Ist, Abweichung, Verbraucht, Rest), budgetWarnung (pilotage, sans proposer d'avenant), Forecast (projektForecast : Restbudget, möglich bis, Budget überschritten) ; MachbarkeitPanel et LvLosePanel (darf=projekte, darfNachtrag=nachtrag, darfLeitung=istAdmin → sonder.vollzugriff master/chefin src/lib/roles.js:832) avec modellExtras (PDF, abgerechnet, Bearbeiten, Zahlung, Nachweis) ; ProjektDokumentation sous clé. Baustellen du projet : retrait (zuordnungEntfernen), Vorschläge « nichts geschieht automatisch » (l.809) → uebernehmen, rattachement à la main (sollSetzen). SOLL : Budget, Personal, Anforderungen au blur (sollSetzen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "Kennzahlen (Budget, Soll, Ist, Abweichung, Verbraucht, Rest), budgetWarnung (pilotage, sans proposer d'avenant), Forecast (projektForecast : Restbudget, möglich bis, Budget überschritten) ; MachbarkeitPanel et LvLosePanel (darf=projekte, darfNachtrag=nachtrag, darfLeitung=istAdmin → sonder.vollzugriff master/chefin src/lib/roles.js:832) avec modellExtras (PDF, abgerechnet, Bearbeiten, Zahlung, Nachweis) ; ProjektDokumentation sous clé. Baustellen du projet : retrait (zuordnungEntfernen), Vorschläge « nichts geschieht automatisch » (l.809) → uebernehmen, rattachement à la main (sollSetzen). SOLL : Budget, Personal, Anforderungen au blur (sollSetzen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      861,
@@ -392,7 +392,7 @@
     [
      1011,
      1202,
-     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -906,7 +906,16 @@
     ]
    ]
   },
-  "src/modules/projekte/components/ProjektAuftrag.jsx": {"lignes": 72, "tranches": [[1, 72, "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."]]},
+  "src/modules/projekte/components/ProjektAuftrag.jsx": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
   "src/modules/projekte/components/ProjektStammdaten.jsx": {
    "lignes": 29,
    "tranches": [
@@ -988,12 +997,12 @@
    ]
   },
   "src/modules/projekte/components/ProjekteLage.jsx": {
-   "lignes": 33,
+   "lignes": 39,
    "tranches": [
     [
      1,
-     33,
-     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture."
+     39,
+     "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1028,12 +1037,12 @@
    ]
   },
   "src/modules/tagesbericht/components/TagLage.jsx": {
-   "lignes": 22,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     22,
-     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture."
+     23,
+     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1094,6 +1103,26 @@
      1,
      47,
      "Neuf, lu en entier le 23.12 : les factures du projet que le LV ne connaît pas encore ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektSpur1223.jsx": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Neuf, lu en entier le 24.12 : le plan à venir d'un projet et la trace d'un Nachtrag (spur1223.js) ; plan pas lu en entier : rien ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/spur1223.js": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Neuf, lu en entier le 24.12 : clés projekte:plan_ab_morgen_1223 et projekte:nachtrag_spur_1223 : lit la vorschau de projektIst et le verlauf du Nachtrag ; pur, aucune écriture, aucun droit."
     ]
    ]
   }
@@ -3916,7 +3945,7 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:78"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:179"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:181"
    ],
    "ecrit": [
     {
@@ -3924,27 +3953,27 @@
      "cible": "ln_mail_absender (insert adresse)"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:145",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:147",
    "bouton": "« Hinzufügen »",
    "declencheur": "clic",
    "suivants": [
     "projekte.lnVersandTestmail"
    ],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
      "quoi": "ln_mail_einstellungen_verlauf (Änderungen der Einstellungen, trigger serveur)",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116",
      "quoi": "Absender hinzugefügt.",
      "devrait": false
     }
@@ -4004,8 +4033,8 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:81"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:170",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:171"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:172",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:173"
    ],
    "ecrit": [
     {
@@ -4013,19 +4042,19 @@
      "cible": "ln_mail_absender (abwesend, aktiv)"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:164",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:166",
    "bouton": "case « abwesend » / « Deaktivieren »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
      "quoi": "ln_mail_einstellungen_verlauf",
      "devrait": false
     }
@@ -4085,12 +4114,12 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:92"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:183",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:188",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:195",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:220",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:260",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:300"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:185",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:190",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:197",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:222",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:262",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:302"
    ],
    "ecrit": [
     {
@@ -4098,27 +4127,27 @@
      "cible": "ln_mail_einstellungen (zustaendig, vertretung, an/cc/bcc, betreff, text, plan, aktiv, einladung_absender)"
     }
    ],
-   "ecran": "LnVersandSchirm src/modules/projekte/lnVersand/LnVersandSchirm.jsx:135-138",
+   "ecran": "LnVersandSchirm src/modules/projekte/lnVersand/LnVersandSchirm.jsx:137-138",
    "bouton": "« Speichern » / listes Zuständig, Vertretung",
    "declencheur": "clic",
    "suivants": [
     "projekte.lnVersandSenden"
    ],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
      "quoi": "ln_mail_einstellungen_verlauf",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116",
      "quoi": "Gespeichert / Zeitplan gespeichert",
      "devrait": false
     }
@@ -4127,7 +4156,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "nouveau projet Büro (ln_modus infrago_buero) sans réglage propre",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87",
     "brancher": "le Standard « * » s'applique déjà (repli serveur sous ln:mail_regeln_1204)"
    },
    "signal_aus": "Verlauf des Einstellungen ; prochain Termin affiché",
@@ -4178,10 +4207,10 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:107"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:316",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:318",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:331",
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:334",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:337",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:348",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:345",
     "supabase/migrations/20261203001200_ln_mail.sql:774"
    ],
    "ecrit": [
@@ -4190,14 +4219,14 @@
      "cible": "ln-mail (senden/erneut) → ln_mail_versand, ln_mail_versand_ln ; Verlauf du LN sous ln:mail_verlauf_1204"
     }
    ],
-   "ecran": "LnVersandSchirm › Verlauf src/modules/projekte/lnVersand/LnVersandSchirm.jsx:305",
+   "ecran": "LnVersandSchirm › Verlauf src/modules/projekte/lnVersand/LnVersandSchirm.jsx:307",
    "bouton": "« Jetzt versenden (nur freigegebene) » / « Erneut senden » / « Jetzt versenden » (verpasst)",
    "declencheur": "cron:ln-mail (supabase/migrations/20261203001200_ln_mail.sql:774, toutes les 10 min) + clic",
    "suivants": [
     "projekte.lnVersandRuecklaufErledigen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit",
    "peutAussi": [
     "chefin",
     "master"
@@ -4217,7 +4246,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:347",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:344",
      "quoi": "Termin verpasst : liste seulement, aucune cloche",
      "devrait": true
     }
@@ -4267,7 +4296,7 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:107"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:153"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:155"
    ],
    "ecrit": [
     {
@@ -4275,19 +4304,19 @@
      "cible": "ln-mail testmail → ln_mail_absender.testmail_status/_am/_fehler"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:169",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:171",
    "bouton": "« Testmail senden »",
    "declencheur": "clic (après geste:projekte.lnVersandAbsenderAnlegen)",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:154",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:156",
      "quoi": "Testmail gesendet / fehlgeschlagen",
      "devrait": false
     }
@@ -4296,7 +4325,7 @@
    "ereignis": {
     "art": "db",
     "was": "Absender neu (testmail_status ungeprueft)",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:162",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:164",
     "brancher": ""
    },
    "signal_aus": "chip « Testmail OK » / « Nicht freigegeben »",
@@ -4346,9 +4375,9 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:119"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:326",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:353",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:324"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:323",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:350",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:323"
    ],
    "ecrit": [
     {
@@ -4360,12 +4389,12 @@
      "cible": "state:dokumente (rueckgabe du PDF signé, lot dokument)"
     }
    ],
-   "ecran": "LnVersandSchirm › Verlauf › Rückläufe src/modules/projekte/lnVersand/LnVersandSchirm.jsx:380",
+   "ecran": "LnVersandSchirm › Verlauf › Rückläufe src/modules/projekte/lnVersand/LnVersandSchirm.jsx:377",
    "bouton": "« Unterschrift Bauüberwacher vorhanden ✓ » / « Verwerfen »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
    "peutAussi": [
     "chefin",
     "master"
@@ -4373,13 +4402,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:327",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:324",
      "quoi": "Rücklauf zum LN gelegt.",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:352",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:349",
      "quoi": "unterschriebene Rückgabe eingegangen: keine Glocke, die Liste wartet",
      "devrait": true
     }
@@ -4409,7 +4438,7 @@
    "stufen": {
     "1": {
      "tut": "Liste Rückläufe sans cloche",
-     "pfad": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:351"
+     "pfad": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:348"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -4459,7 +4488,13 @@
    "raison": "Mémoire anti-rafale des cloches LV (src/modules/projekte/lvGesendet.js:4) : technique du Wächter"
   }
  ],
- "lectures": [{"appels": ["src/modules/projekte/lnVersand/lnVersandDaten.js:71"], "raison": "RPC ln_mail_absender_heute_1223 : qui est absent aujourd'hui parmi les adresses d'envoi (lecture)"},
+ "lectures": [
+  {
+   "appels": [
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:71"
+   ],
+   "raison": "RPC ln_mail_absender_heute_1223 : qui est absent aujourd'hui parmi les adresses d'envoi (lecture)"
+  },
   {
    "appels": [
     "src/modules/projekte/components/AkteAnsicht.jsx:206"
@@ -5180,7 +5215,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "projet Büro nouveau ou adresse nouvelle",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87",
     "brancher": ""
    },
    "schritte": [
@@ -5380,7 +5415,7 @@
    "appels": [],
    "autres_lieux": [
     "src/modules/projekte/components/AkteAnsicht.jsx:263",
-    "src/modules/smart/radarRepository.js:54"
+    "src/modules/smart/radarRepository.js:58"
    ],
    "ecrit": [
     {
@@ -5393,7 +5428,7 @@
    "declencheur": "geste:clic Audit-Probe (effet sur probe)",
    "suivants": [],
    "profil": "qm",
-   "droit": "aucune garde client (AkteAnsicht ouvert depuis phasec à tous) ; droit serveur de audit_probe_ablegen non vérifié ici — radarAn() src/modules/smart/radarRepository.js:51",
+   "droit": "aucune garde client (AkteAnsicht ouvert depuis phasec à tous) ; droit serveur de audit_probe_ablegen non vérifié ici — radarAn() src/modules/smart/radarRepository.js:54",
    "peutAussi": [
     "master",
     "chefin"
@@ -5401,7 +5436,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/smart/radarRepository.js:54",
+     "ou": "src/modules/smart/radarRepository.js:58",
      "quoi": "weder Verlauf noch Glocke: die Probe speist die Lage",
      "devrait": false
     }
@@ -5462,7 +5497,7 @@
     "src/modules/projekte/kontrolleErfassungSpeichern.js:35",
     "src/modules/projekte/kontrolleErfassungSpeichern.js:44",
     "src/modules/projekte/kontrolleErfassungSpeichern.js:50",
-    "src/modules/phasec/PhaseCSchirme.jsx:1029"
+    "src/modules/phasec/PhaseCSchirme.jsx:1032"
    ],
    "ecrit": [
     {
@@ -5487,7 +5522,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/modules/phasec/PhaseCSchirme.jsx:1029 (dateien || qm_freigabe) ; src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm), src/lib/roles.js:1338 (dateien), NK : src/lib/roles.js:1661, 1681",
+   "droit": "src/modules/phasec/PhaseCSchirme.jsx:1032 (dateien || qm_freigabe) ; src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm), src/lib/roles.js:1338 (dateien), NK : src/lib/roles.js:1661, 1681",
    "peutAussi": [
     "master",
     "chefin",

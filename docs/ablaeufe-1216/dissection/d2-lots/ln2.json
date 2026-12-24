@@ -227,7 +227,7 @@
     [
      1,
      77,
-     "Table pure des cinq Bereiche du LN-Management (Eingang & Prüfung, Zuordnung, Vorbereitung & Versand, Abrechnung & Belege, Qualität & Archiv) et de leurs 14 onglets, bereichZahlen (compteurs de travail ouvert), lnZielReiter (onglet visé par un lnZiel de la bande « Josan denkt mit »). Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Table pure des cinq Bereiche du LN-Management (Eingang & Prüfung, Zuordnung, Vorbereitung & Versand, Abrechnung & Belege, Qualität & Archiv) et de leurs 14 onglets, bereichZahlen (compteurs de travail ouvert), lnZielReiter (onglet visé par un lnZiel de la bande « Josan denkt mit »). Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -287,7 +287,7 @@
     [
      1,
      85,
-     "Règle L-B1 « un LN ne tombe plus en silence dans un mois clos » : lnLohnWirkungText (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »), lnLohnMonatZu et useGeschlosseneMonate lisent abschlussRepository.istGeschlossen (l.43, l.69 : lectures), ersterZuMonat, lnNachAbschlussText. Le LN passe toujours, le mois clos est seulement noté : ce lien vers la clôture de paie est le seul point Lohn, noté sans suivre la paie. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Règle L-B1 « un LN ne tombe plus en silence dans un mois clos » : lnLohnWirkungText (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »), lnLohnMonatZu et useGeschlosseneMonate lisent abschlussRepository.istGeschlossen (l.43, l.69 : lectures), ersterZuMonat, lnNachAbschlussText. Le LN passe toujours, le mois clos est seulement noté : ce lien vers la clôture de paie est le seul point Lohn, noté sans suivre la paie. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

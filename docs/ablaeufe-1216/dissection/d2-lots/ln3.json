@@ -227,7 +227,7 @@
     [
      1,
      130,
-     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1089,7 +1089,7 @@
    "ereignis": {
     "art": "db",
     "was": "dossier du Postfach dont une zone de signature reste ouverte (naechsteAktion = unterschrift_anfordern, postfach.js:738-740 ; règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/postfach.js:1447 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
+    "erkannt": "src/modules/ln/postfach.js:1464 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
     "brancher": "détacher l'action de bande du bandKontext (écran LnPostfach ouvert, bandHandlungLn.js:9-10) : un Wächter serveur ou planifié qui envoie la demande sans écran"
    },
    "signal_aus": "cloche ln_unterschrift_angefordert (src/modules/ln/unterschriftAnfordern.js:41)",
@@ -1098,7 +1098,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/postfach.js:738-740 (zone ouverte, pas de retour papier)",
+      "src/modules/ln/postfach.js:751-740 (zone ouverte, pas de retour papier)",
       "src/modules/ln/postfachFile.js:317 (anfrageEntwurf : le manque précis)",
       "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:54-56 (garde : cloche déjà envoyée → rien)"
      ],
@@ -1111,7 +1111,7 @@
    "stufen": {
     "1": {
      "tut": "La règle ln_unterschrift_fehlt s'affiche dans la file et la bande ; lnb envoie à la main",
-     "pfad": "src/modules/ln/postfach.js:1447"
+     "pfad": "src/modules/ln/postfach.js:1464"
     },
     "2": {
      "tut": "La bande propose « Zuerst » qui ouvre l'ancre du fait (aucune écriture)",
@@ -1187,7 +1187,7 @@
    "stufen": {
     "1": {
      "tut": "Cloche aux destinataires dès la libération ; rappels serveur",
-     "pfad": "src/modules/ln/zurUnterschrift.js:79"
+     "pfad": "src/modules/ln/zurUnterschrift.js:80"
     },
     "ref": "keiner",
     "regler": "aucun : la cloche suit toujours la libération ; la libération elle-même reste un clic"
@@ -1994,12 +1994,12 @@
    "ereignis": {
     "art": "signal",
     "was": "Fassung libérée (dokumentAblage.freigeben) ; puis zone de signature restée ouverte (règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1447",
+    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1464",
     "brancher": ""
    },
    "endSignal": {
     "was": "cloches ln_unterschrift_angefordert chez les destinataires ; rappels J+2/J+4 et retrait à la signature par le serveur (ma-fristen-glocken)",
-    "beleg": "src/modules/ln/zurUnterschrift.js:79",
+    "beleg": "src/modules/ln/zurUnterschrift.js:80",
     "soll": "un signal au LN-Management quand la Fassung revient signée (aujourd'hui seulement la règle ln_ruecklauf_zu_pruefen dans la file, postfach.js:1448)"
    },
    "stufe_kette": {

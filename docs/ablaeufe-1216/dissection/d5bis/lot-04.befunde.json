@@ -241,10 +241,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Zustände in Konten, Stammdaten, Ablauf-Vorlagen, Netz-Schritten, Anträgen, LN, Kraftstoff-Lohnabzügen und Glocken.",
-    "beleg": "src/modules/zwillingMa/kette.js:407"
+    "beleg": "src/modules/zwillingMa/kette.js:404"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingMa/kette.js:588 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
+    "heute": "src/modules/zwillingMa/kette.js:585 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
     "fehlt_de": "Keine Server-Erkennung: Brüche (Konto fehlt, Schritt ohne Empfänger, offener Antrag in abgeschlossenem Monat) müssten per Cron als Fakt an Verwaltung/Leitung gemeldet werden."
    },
    "signal": {
@@ -270,7 +270,7 @@
       "5": "Regler ohne Wirkung: kein Code lernt aus diesem Schritt."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingMa/kette.js:588",
+      "1": "src/modules/zwillingMa/kette.js:585",
       "2": null,
       "3": null,
       "4": null,
@@ -279,7 +279,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingMa/kette.js:512"
+      "beleg": "src/modules/zwillingMa/kette.js:509"
      },
      "schutz": null
     }
@@ -337,7 +337,7 @@
    "id": "D5.schutz.lohnBereichStufe1",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/modules/planspiel1215/lesen/wasWaere.js:170",
+   "beleg": "src/modules/planspiel1215/lesen/wasWaere.js:171",
    "text_de": "Selbstständigkeit im Bereich Lohn: 'Lohn bleibt immer bei dir: immer Stufe 1' — Vorschau verweigert jede andere Stufe.",
    "als_regler_de": "Bereich Lohn als Regler mit Höchststufe, Standard 1 (heute), nur Chefin darf erhöhen."
   },
@@ -369,7 +369,7 @@
    "id": "D5.schutz.lohnSchrittNieSelbst",
    "art": "lohn_nach_ja",
    "deckel": 3,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:257",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:264",
    "text_de": "Ereignisstart in einen Lohn-Schritt (nicht_anwendbar grund lohn) wird als 'grau, startet nie von selbst, nur mit Ja' ausgewiesen (signale.js:276).",
    "als_regler_de": "Höchststufe je Lohn-Schritt, Standard 3."
   },
@@ -400,7 +400,7 @@
  ],
  "lohn_einstiege": [
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:16",
+   "beleg": "src/modules/zwillingMa/quellen.js:15",
    "text_de": "Import weekEinsaetze aus lib/woche.js (Schichten, Ist fehlt).",
    "marke": "Lohn — D-LOHN"
   },
@@ -420,12 +420,12 @@
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:218",
+   "beleg": "src/modules/zwillingMa/quellen.js:202",
    "text_de": "Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273).",
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:145",
+   "beleg": "src/modules/zwillingMa/quellen.js:144",
    "text_de": "abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss).",
    "marke": "Lohn — D-LOHN"
   }

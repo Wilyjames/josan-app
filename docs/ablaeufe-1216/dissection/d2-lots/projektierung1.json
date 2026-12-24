@@ -582,7 +582,7 @@
     [
      1,
      103,
-     "« Heute zu tun » (Baustein 5, clé projektierung:heute_zu_tun) : lit le verdict de l'Abgleich posé en mémoire (useAbgleichErgebnis, abgleichStand.js) et la tafel du Wochenplan, heuteZuTun range les tâches la plus proche d'abord (aujourd'hui/morgen), un bouton par ligne vers le Kasten (oeffneZiel), le dossier (onOeffnen) ou la lecture du PDF (onLesen) ; affiche « Besetzung wird noch geprüft » tant que le verdict manque. Lecture et navigation seules, aucune cloche ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "« Heute zu tun » (Baustein 5, clé projektierung:heute_zu_tun) : lit le verdict de l'Abgleich posé en mémoire (useAbgleichErgebnis, abgleichStand.js) et la tafel du Wochenplan, heuteZuTun range les tâches la plus proche d'abord (aujourd'hui/morgen), un bouton par ligne vers le Kasten (oeffneZiel), le dossier (onOeffnen) ou la lecture du PDF (onLesen) ; affiche « Besetzung wird noch geprüft » tant que le verdict manque. Lecture et navigation seules, aucune cloche ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -885,7 +885,7 @@
      "cible": "logEreignis domaine plan, aktion schicht_geaendert, quelle projektierung, positionen"
     }
    ],
-   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:792), onglet Abgleich",
+   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:802), onglet Abgleich",
    "bouton": "« N offene Positionen im Wochenplan anlegen »",
    "declencheur": "clic",
    "suivants": [],
@@ -1148,7 +1148,7 @@
      "cible": "registerRepository.ablegen fiche ausgangsdokument + zeigerSetzenViele vers les Kästen du plan"
     }
    ],
-   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:559-508)",
+   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:569-508)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "peutAussi": [

@@ -3,6 +3,8 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "aa4bb2840be3e7ce49c7676d389057a27851e2c1",   // Kraftstoff › Adressen : un plan pas lu ne dit plus « Noch keine Baustellen »
+  "e215c3ac9990c67030c95a8fd552686bf7534f9c",   // Heute du Mitarbeiter : la carte « Morgen » sous la Schicht ; App.jsx intact, les deux lignes de MaHeute.jsx sont dans MA1_HEUTE_PAARE
   "0088a27aaafbd26d71124a43422986cae9ec566b",   // A4 : Material, les positions en fiches (ressourcen:platz_1223, AUS)
   "f70e26ae636a3bd65f23316cbdf8cbc680bcfe78",   // A4 : Material, les Baustellen de la semaine en lignes (ressourcen:platz_1223, AUS), permis par COORD4
   "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase (S5) ; dans App.jsx, un seul mot de plus : `plan` donné à la Lage si le profil a le Wochenplan
@@ -110,10 +112,34 @@ export const COMMITS_APP_1223 = Object.freeze([
   "9ef50f12b7a04765a0287ccb90d7f451aee73e95",   // Wochenplan : les imports du lot sur une ligne que d'autres bancs ne citent pas
   // Part 2 des rouges, tête h98 425c6f4b61d (23.12. la nuit)
   // Part 2 des rouges, tête h98 425c6f4b61d (23.12. la nuit)
+  // Tête B, réunion de la nuit du 23 au 24.12
+  "c5161444b8ad43dce12165e1c5c4ba01f3af589d",   // App.jsx : un import en double ôté ; deux fusions nommées
+  "07ac95105029555f5e621ba6b02a8057265edfc8",   // Z5 : une Absage n'est plus une confirmation (planung:absage_im_plan_1223, éteinte)
+  "6341421f3a843b4401bfdb244930323ccc40d463",   // Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
+  "26822aa4798a364b25aea73ee3fc2e01c33c03fb",   // Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur du registre d'envoi classé
+  "fcca8cab6a7c56a75d36bd8b626323fedb6a8e79",   // Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
+  "92b10aa45e1117efabed205a778553d4c95a16ea",   // Baustelle : une carte en tête du Kasten, où elle en est, ce qui manque et qui le fait (baustelle:karte_1223, éteint)
+  "636ce56336f27574e66a04f78debe5cc1bfa969e",   // M2 : une pièce médicale qu'un profil ne lit pas n'est pas une pièce qui manque
+  "5ef0c0aa1eebaf08c62c95633ecec952f294e03d",   // Bancs de la réunion accordés mot à mot (MA-1, MA-2, production h98e) ; pastille « pas lue » et Antrag refermé remis (COORD4, 23:22
+  "b78faf67951cdaf78b21b282053a02beaa790286",   // Ordre du Chef (23:05) : l'en-tête, le menu et la barre du bas comme en production ; « Direkt zu » et les onglets de Kommunikation 
+  "8d1f01db53d2a87cf19c944a6371d6fb00c65aec",   // Lage : « Rechte öffnen » choisit la rôle, « Rechnung öffnen » ouvre la semaine de la facture
+  "da5e058c008720f3416b15c0a2da49554b4dbe39",   // MA-3 : Fahrgemeinschaft, Material et Datencenter ne disent plus 0 quand la source n'est pas lue
+  "5fa87d79443969bfda6508f14eff57c253f409b9",   // Material au téléphone : le stock et la planification en cartes, toutes les quantités à l'écran ; l'aperçu en direct commence à 10 
+  "656245a9fe3b331858fb186b5985f02fc56e2923",   // Lage : chaque bouton s'arrête sur la chose de sa carte
+  "8036fd1858875ce73cf345539ba46697473d7d81",   // Écrans du Mitarbeiter : l'information descend, ce qu'on touche reste en haut (ma:platz_1223, éteinte)
+  "4e6526e08024cfe73bee04395e2c4cf58f15d06d",   // Material, note d'équipe : refusée, le texte revient, sans cloche ni « gesendet »
+  "61e43de5db0d94820b82375333edddddb90db7c5",   // h98 point 7 : un seul « Zurück » depuis le Wochenplan, et retour à la carte touchée
+  "0ab1879f99044159b5496fe98d12930c2e0df955",   // MA-3 lot 8, gardes : les tests suivent, deux fichiers épinglés rendus
+  "976d306c5dbb22a8803d0a7f1d120c3965597347",   // Verwaltung-Tag: nach einem Abgang verschwinden die Abwesenheiten sofort; Krankmeldung bestätigt; Resturlaub mit Kontojahr; Austrit
+  "fef32ac038fa7cb57f5292024f4883454fff3f16",   // Wochenplan, Kosten : dieselben geplanten Stunden wie Tagesübersicht und Wochenbilanz, Ausfälle daneben
+  "d3837fb327b6df08a404b5cc13a00fea733fbd3c",   // Urlaub: die Genehmigung nennt das Konto des richtigen Jahres, Tage im Voraus stehen an der Zeile; jede Ansicht im Büro öffnet oben
+  "a52c8f4ad786cee5696366a71de9ef70e90be7bb",   // MA-1 : INFO-STANDARD sur Heute, Plan et Schicht (c4/ma-info-1223 @ dd85f431bff), posé sur la réunion
+  "9560888b2b5ae3e555b7ad4e750e3bda545694a4",   // Réunion : tête du Mitarbeiter c4/ma-tete-1223b @ 9b95e052bd5, posée sur c4/app-gesamt-1223 @ 58e6160136e
+  "782ae638f47c912d9a5e5f89d17e06b8822bd765",   // MA-3 lot 8, suite : GF-Cockpit, Tagesberichte, Verwaltung, Unterkunft ; Team montre les chats
+  "b47861db81bf94a3c75622dd49043c4fb207323d",   // « 12/15 Leute bestätigt » : une Absage n'est plus une confirmation
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
-  "13e30c011b2a3cafd445a59d33512bea4a29e9f9",   // Réunion : LOTS-RESTES, suite (7bcbd484071) — une seule ligne à la main : le titre sans null (un parent) et « zu » (l'autre), les deux gardés
   "a2e2b35bbcbb92401090ab6ba9b1efb40e319843",   // h98 réuni dans h97b, tête dd54a2380d2
   "3c290560f22cd1fef2a9060da543c8ed29a617d4",   // h98 réuni dans h97b (c22b3c0af98)
   "7b5379294bc9a7020cac2b5135d43c4b21dd893b",   // Réunion avec h97c (3fa9753750d) et le lot du bandeau
@@ -158,7 +184,6 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "bc6e82bf3f25f00e5c34bd37dfb21be4de52b6e5",   // Réunion h99-konto : une seule ligne en conflit (Lage), les deux côtés gardés : vorausblick (h98f) et teil (l'ordre du Chef, 19:40)
   "fe480e37d7faae0cccaf431ebcd2122fa0b35e1b",   // LOTS-RESTES : réunion avec la tête fraîche de Z2
   "13e30c011b2a3cafd445a59d33512bea4a29e9f9",   // Z2 : Réunion : LOTS-RESTES, suite (7bcbd484071)
-  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // c4/h98-konto-1223 (425c6f4b61d) sous nos gestes : `offen` d'un côté, `platz` et `unten` de l'autre ; l'envoi du Material garde son refus et sa mise à jour sur la liste du moment
   "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 : Réunion : tête fraîche de c4/h98-konto-1223 (bf239b6ab6f)
   "c2c860cfee6e1b4f39c8939a7a903968b5a35b1b",   // Z2 : Réunion : A5, bancs rouges (3ab48fe6bd9)
   "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 : Réunion : c4/h98-konto-1223, la version de production, nos gestes par-dessus
@@ -169,10 +194,13 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "4bcf4f4c8538ac2baf084eb2a76a74d701ae9f93",   // Z2 : Réunion : c4/app-gesamt-1223 @ 493e00334e5 (h99) dans la version d'après
   "047f983f331e37eea8a739adcb364da74fb00741",   // Z2 : Réunion : c4/app-gesamt-next-1223 @ c19350329b8 (la porte Ersatz garde sa cible, les cartes sans code gardent les points 6 et 8)
   "3bbd118fa74284126dfeb97cbb7882e960e7a7c6",   // Z2 : Réunion : a1-lot6 @ 808fe6fa995
+  "d57545500c426b379e62dbe59fbbc5cb407a1438",   // LOTS-RESTES : Réunion : KRANK-MORGEN, suite de Z5
+  "c66491ddaa78daf3e8f4df289cde9ab02ec99844",   // Z2 : h98-konto du soir (66496e7ffc3)
+  "dea0c87e5c41d8a765ff9c342388c9956784a389",   // Z2 : h98-konto de la nuit (9b38214723a)
 ]);
-
-// 24.12.2026 (P1) : fusions résolues à la main sur App.jsx ET MaHeute.jsx, relues ligne par ligne : chaque ligne écrite à la main réunit les ajouts des deux parents, rien d'autre
-export const FUSIONEN_BEIDE_1223 = Object.freeze([
-  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // c4/h98-konto-1223 (425c6f4b61d) sous nos gestes : `offen` d'un côté, `platz` et `unten` de l'autre ; l'envoi du Material garde son refus et sa liste du moment
-  "16094196769f63f75cd0d9b886f116628b30c9aa",   // c4/h98-konto-1223 (bf239b6ab6f) dans la version d'après : la carte « Morgen » d'un côté, « Antworten nicht geladen » et la place de l'autre
+/** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
+export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Réunion : c4/h98-konto-1223, la version de production, nos gestes par-dessus
+  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // Réunion : « Kann nicht » dans le Wochenplan, le Fahrer absent, les Fahrten saisies à la main (Z5, clés éteintes)
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // LOTS-RESTES : tête fraîche de c4/h98-konto-1223 : « Morgen » (josan:zwilling_eins_1223), ma:platz_1223 et « nicht gelesen » sur la même ligne
 ]);

@@ -347,7 +347,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Leitung wählt unter den Szenarien A–D der Fahrgemeinschaft „Szenario X …“.",
-    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:63"
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68"
    },
    "erkennung": {
     "heute": null,
@@ -355,19 +355,19 @@
    },
    "signal": {
     "name": "Szenario-Entwurf art fahrgemeinschaft mit Gruppensignatur",
-    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:47"
+    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:53"
    },
    "schritte": [
     {
      "nr": 1,
      "geste": "q6.fgFragen",
      "titel_de": "Szenario speichern und Rückfrage holen",
-     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:48",
      "schreibt": "RPC zwilling_szenario_speichern + zwilling_szenario_uebernehmen(false)",
      "profil": "chefin",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
-     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
+     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:71",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Stufe gelesen.",
       "2": "Vorschlagen: legt Entwurf an und zeigt Rückfrage.",
@@ -377,7 +377,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
+      "2": "src/modules/zwillingRegler/q6/fgUebernehmen.js:57",
       "3": null,
       "4": null,
       "5": null
@@ -385,7 +385,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:24"
+      "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:34"
      },
      "schutz": null
     },
@@ -393,12 +393,12 @@
      "nr": 2,
      "geste": "fahrgemeinschaft.vorschlaegeSpeichern",
      "titel_de": "Nach Ja: Analyse wiederholen, bei gleicher Signatur Vorschläge des Tages ersetzen",
-     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70",
      "schreibt": "fgVorschlagRepository.speichern (Fahrgemeinschaft-Vorschläge) + zwilling_szenario_angewendet",
      "profil": "chefin",
      "auch": [],
      "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:699",
-     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68",
+     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:73",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Stufe gelesen.",
       "2": "Regler ohne Wirkung: keine Stufe gelesen.",
@@ -409,21 +409,21 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+      "3": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:58"
+      "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64"
      },
      "schutz": null
     }
    ],
    "endSignal": {
     "name": "Meldung „Szenario X übernommen: n Vorschläge“",
-    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:50"
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:55"
    },
    "weiter": [],
    "weiter_soll": [
@@ -967,7 +967,7 @@
   },
   {
    "id": "fahrgemeinschaft.vorschlaegeSpeichern",
-   "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+   "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70",
    "schreibt": "fgVorschlagRepository.speichern (Vorschläge eines Tages ersetzt)",
    "profil": "chefin",
    "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:699"

@@ -10,7 +10,7 @@ import { stufe5Porten, stufe5An } from "../../../../zwillingRegler/stufe5/stand.
 import { fristenKatalog, BEDINGUNG_FRISTEN } from "../../../../zwillingRegler/leitstand/fristenWirken.js";
 import { bedingungSollAn } from "../../../gesten/soll.js";
 import { dossierLesen } from "../../../../zwillingRegler/conceptReste/reglerReste.js";
-import { lesenDarf } from "../../../../../lib/planspielRecht1223.js";
+import { lesenDarf } from "../../../../../lib/planspielRechtPult1223.js";
 import { pultLesen } from "../../pupitre/pupitreDaten.js";
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
 import { hatRecht } from "../../../../../lib/rechte.js";

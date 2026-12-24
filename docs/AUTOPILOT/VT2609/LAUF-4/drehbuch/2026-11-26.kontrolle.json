@@ -24380,7 +24380,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnsonderfall",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/sonderfall.js:83"
+      "clefQuelle": "src/modules/lohn/sonderfall.js:84"
      },
      {
       "was": "état final",
@@ -24417,7 +24417,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnsonderfall",
-      "clefQuelle": "src/modules/lohn/sonderfall.js:83"
+      "clefQuelle": "src/modules/lohn/sonderfall.js:84"
      },
      "endzustand": "les deux clés (26.11 et 28.11) sont là : la porte relit la carte fraîche (karteLesen) avant d'écrire { ...karte, [key]: eintrag }, rien de perdu"
     }
@@ -56266,7 +56266,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnsonderfall",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/sonderfall.js:127"
+      "clefQuelle": "src/modules/lohn/sonderfall.js:128"
      },
      {
       "was": "état final",
@@ -56303,7 +56303,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnsonderfall",
-      "clefQuelle": "src/modules/lohn/sonderfall.js:127"
+      "clefQuelle": "src/modules/lohn/sonderfall.js:128"
      },
      "endzustand": "la clé est retirée une seule fois, avec le motif du premier onglet au Verlauf ; la seconde écriture, rejouée sur la carte fraîche après la collision, ne trouve plus la clé et rend null"
     }

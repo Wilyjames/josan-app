@@ -28,7 +28,7 @@ function useFormularSichtbar(offen) {
   }, [offen]);
   return ref;
 }
-import { tt, ttSatz } from "../../../i18n.js"; import { letzteUebergabeText } from "../letzteUebergabe1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 */ import FuhrparkZwillingPanel from "../../zwillingRegler/verhalten/FuhrparkZwilling.jsx";   /* Z1 F5b (13.12) : Fahrzeug aus dem Plan, TÜV/Führerschein/Versicherung vor der Schicht, Schaden, clé zwilling:modul_verhalten_1213 (AUS : rien) */
+import { tt, ttSatz } from "../../../i18n.js"; import LetzteUebergaben from "./LetzteUebergaben1223.jsx"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 */ import FuhrparkZwillingPanel from "../../zwillingRegler/verhalten/FuhrparkZwilling.jsx";   /* Z1 F5b (13.12) : Fahrzeug aus dem Plan, TÜV/Führerschein/Versicherung vor der Schicht, Schaden, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import ReparaturFreigabe from "./ReparaturFreigabe.jsx"; import { gf11ReparaturFreigabeAn } from "../reparaturFreigabe.js"; import { fz02An } from "../fz02Schalter.js";   /* FZ-02 */   // 11.11 · Lot E
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js"; import { gleichzeitigAn, istGleichzeitig, gleichzeitigAufloesen, GLEICHZEITIG_MELDUNG } from "../gleichzeitig.js"; import GleichzeitigFrage from "./GleichzeitigFrage.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { Erklaerung, Kurz } from "../../gemeinsam/Platz1223.jsx"; import { platzAn } from "../../gemeinsam/platz1223.js";   /* ressourcen:platz_1223 */
@@ -192,7 +192,7 @@ export function FahrzeugEffizienz({ e }) {
   );
 }
 
-function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null, verbundenWelt = null, protokolle = null }) {   // CH5 : le monde du volet Verbunden, lu par la liste
+function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null, verbundenWelt = null, protokolle = null }) {   // protokolle : le véhicule pas encore rendu ; CH5 : le monde du volet Verbunden, lu par la liste
   const st = statusInfo(f.status);
   const tuev = tuevInfo(f.tuevBis);
   const v = effektiverVerbrauch(f, einstellungen);
@@ -228,7 +228,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
         {f.halterName&&<span><LinienIcon name="schloss" size={16} className="zeile-ic" /> {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span><LinienIcon name="schild" size={16} className="zeile-ic" /> {tt("Versicherung")}: {f.versicherungsnummer}</span>}
       </div>
-      {f.notiz && <div className="kf-item-g"><LinienIcon name="stift" size={14} className="zeile-ic" /> {f.notiz}</div>}{infoAn() && letzteUebergabeText(protokolle, f.id) ? <div className="kf-item-g" data-anker="fp.fahrzeug-letzte-uebergabe">{tt(letzteUebergabeText(protokolle, f.id))}</div> : null}<BearbeitetGerade art="fahrzeug" id={f.id} />
+      {f.notiz && <div className="kf-item-g"><LinienIcon name="stift" size={14} className="zeile-ic" /> {f.notiz}</div>}<BearbeitetGerade art="fahrzeug" id={f.id} />
       {effizienz && <FahrzeugEffizienz e={effizienz} />}
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>{ik("stift")}{tt("Bearbeiten")}</button>
@@ -555,7 +555,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
         </div>
         <Erklaerung><div className="hint">{tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Frühere Erinnerung (J-60/J-30) im Menü „TÜV & Wartung“.")}</div></Erklaerung>
         </div>
-      </section>
+      </section>{infoAn() ? <LetzteUebergaben fahrzeuge={fp.fahrzeuge} protokolle={fp.protokolle} /> : null}
     </div>
   );
 }

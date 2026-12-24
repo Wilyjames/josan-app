@@ -97,7 +97,7 @@
     [
      1,
      171,
-     "En-tête du panneau « Planungs-Assistent » (W4) : il n'écrit rien lui-même, les gestes sortent vers l'appelant. Imports (tapSperre anti-double-tap, useSinnMelden/planungHerkunft du Zwilling, planungsErklaerung, planungsVorschlaege, sperrText, interrupteurs r36/q3), constantes TAGE, ART_TON/ART_WORT (Offene Funktion, Sakra, Stammteam, Person, Hinweis), AUSNAHME_WORT (motifs de la Bedarfsprognose), HINDERNIS_WORT (« Monat abgeschlossen », « Nur lesen », « Keine freie Zeile »), basisText (« 7 von 9 Wochen » ou « nicht bekannt »), GrundZeile (une raison de rang), début de la signature du composant (props du jour, candidats, pruefe, nurLesen…). Aucune écriture dans la tranche. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "En-tête du panneau « Planungs-Assistent » (W4) : il n'écrit rien lui-même, les gestes sortent vers l'appelant. Imports (tapSperre anti-double-tap, useSinnMelden/planungHerkunft du Zwilling, planungsErklaerung, planungsVorschlaege, sperrText, interrupteurs r36/q3), constantes TAGE, ART_TON/ART_WORT (Offene Funktion, Sakra, Stammteam, Person, Hinweis), AUSNAHME_WORT (motifs de la Bedarfsprognose), HINDERNIS_WORT (« Monat abgeschlossen », « Nur lesen », « Keine freie Zeile »), basisText (« 7 von 9 Wochen » ou « nicht bekannt »), GrundZeile (une raison de rang), début de la signature du composant (props du jour, candidats, pruefe, nurLesen…). Aucune écriture dans la tranche. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a969fa5e268) ; le contenu du changement n'est pas relu ici."
     ],
     [
      172,
@@ -344,7 +344,7 @@
  },
  "manques": [
   {
-   "ort": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:196",
+   "ort": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:197",
    "ecrit": "rpc:zwilling_fakten_melden (via useSinnMelden → assistentAbgleichen → assistentMelden, src/modules/zwillingZustand/laden.js:56)",
    "ecran": "Einsatztabelle › Planungs-Assistent (panneau ouvert sur un jour)",
    "bouton": null,

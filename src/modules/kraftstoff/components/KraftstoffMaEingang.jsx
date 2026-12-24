@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { datumDe } from "../../gemeinsam/modulNavigation.js";
 import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx";
 import { useZeitOrdnung } from "../ordnungMerken.js";
-import { maEingangNachZeit } from "../zeitOrdnung.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js";
+import { maEingangNachZeit } from "../zeitOrdnung.js";
 import "../ma-eingang.css";   // HOTFIX-KRAFT-CSS (11.11.2026) : la feuille du panneau, bornée à .kme
 
 /** La hauteur bornée de la liste : défile dedans, la page reste lisible. */
@@ -43,7 +43,7 @@ function titelTeile(titel) {
 
 export default function KraftstoffMaEingang({ eintraege = [], titel, baustelle = "", leer }) {
   const [ordnung, setOrdnung] = useZeitOrdnung("ma-eingang", "tag");
-  const [auf, setAuf] = useState(() => !(infoAn() && eintraege.length > 0 && eintraege.every((e) => String(e && e.id).startsWith("ma:"))));   // ressourcen:info_1223 : les seules Anfragen sont déjà listées dessous, le bloc commence replié ; un nouveau Beleg le laisse ouvert
+  const [auf, setAuf] = useState(true);
   const gruppen = useMemo(() => maEingangNachZeit(eintraege, ordnung, { baustelle }), [eintraege, ordnung, baustelle]);
   const n = gruppen.reduce((s, g) => s + g.anzahl, 0);
   return (

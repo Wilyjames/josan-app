@@ -327,7 +327,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohn-Monat wird berechnet; pruefPunkte (Anomalien, Null-Euro-Schichten) entstehen.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:105"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:107"
    },
    "erkennung": {
     "heute": "lohnAnomalien/pruefPunkte PruefassistentPanel.jsx:59-103",
@@ -335,19 +335,19 @@
    },
    "signal": {
     "name": "lohn_pruefung (Sinn, Schalter zwilling:lohn_pruefung_1213)",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
    },
    "schritte": [
     {
      "nr": 1,
      "geste": "lohn.pruefungMelden",
      "titel_de": "Ursachen-Typen und Rollen in die Zwillings-Warteschlange",
-     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
+     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
      "schreibt": "Zwillings-Zustand (Sinn lohn_pruefung, geschützt)",
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/modules/zwillingZustand/zustand.js:19",
-     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:132",
+     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:136",
      "stufen": {
       "1": "Informieren: Typ der Anomalie und zuständige Rollen, ohne Betrag und Namen.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -356,7 +356,7 @@
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
-      "1": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
+      "1": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
       "2": null,
       "3": null,
       "4": null,
@@ -383,7 +383,7 @@
    ],
    "verkettung_stufe": {
     "art": "eigen",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
    },
    "katalog_alt": [
     "monatsabschluss_lohn"

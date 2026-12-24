@@ -622,7 +622,7 @@
         "beleg": "src/modules/zwillingZustand/assistenten.js:409"
       },
       "erkennung": {
-        "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:137",
+        "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:135",
         "fehlt_de": "Serverseitige Messung ohne geöffnete App (Cron), heute nur wenn ein Schirm offen ist."
       },
       "signal": {
@@ -692,10 +692,10 @@
       "ereignis": {
         "art": "signal",
         "text_de": "Ein Fakt der Warteschlange steht als beste Aktion in der Modul-Bande und hat eine Modul-Schreibung mit Rückweg.",
-        "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:52"
+        "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:53"
       },
       "erkennung": {
-        "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:57",
+        "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:58",
         "fehlt_de": "Ausführung ohne offenen Schirm (Server-Worker); heute handelt der Zwilling nur, wenn ein Mensch den Modul-Schirm öffnet."
       },
       "signal": {
@@ -707,11 +707,11 @@
           "nr": 1,
           "geste": "band.handeln",
           "titel_de": "Modul-Schreibung einmal ausführen, im Verlauf mit Rückgängig",
-          "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+          "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
           "schreibt": "Modul-Schreibung der Handlung + Verlauf (logEreignis)",
           "profil": "einsatzleiter",
           "auch": [],
-          "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+          "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
           "schirm": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:null",
           "stufen": {
             "1": "Nichts läuft selbst; Fakt nur angezeigt (Stufe < 3 → grund 'stufe').",
@@ -723,21 +723,21 @@
           "ausfuehrung": {
             "1": null,
             "2": null,
-            "3": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
-            "4": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+            "3": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
+            "4": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
             "5": null
           },
           "regler": {
             "wo": "Regler",
             "ebene": "ablauf",
-            "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:44"
+            "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45"
           },
           "schutz": "band_verbotene_bereiche"
         }
       ],
       "endSignal": {
         "name": "Verlauf band_handeln gehandelt",
-        "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:28"
+        "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:29"
       },
       "weiter": [],
       "weiter_soll": [
@@ -748,7 +748,7 @@
       ],
       "verkettung_stufe": {
         "art": "eigen",
-        "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45"
+        "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46"
       },
       "katalog_alt": []
     },
@@ -901,14 +901,14 @@
       "id": "row.lot09.bandStufe4",
       "art": "gelesen_ohne_wirkung",
       "regler": "Stufe 4 'Selbst in Grenzen' der Bande",
-      "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45",
+      "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46",
       "anschluss_de": "Band-Schwelle ist >= 3; Stufe 4 verhält sich wie 3. Grenze (z. B. Stunden, Betrag) für Stufe 4 einführen bzw. HAND_NOETIG_ALLEIN nutzen."
     },
     {
       "id": "row.lot09.bandStufe5",
       "art": "nie_gelesen",
       "regler": "Stufe 5 'Lernt selbst' der Bande",
-      "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+      "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
       "anschluss_de": "Rückgängig-Quote und Verlauf als Lernsignal auswerten."
     },
     {
@@ -1078,10 +1078,10 @@
     },
     {
       "id": "zustand.kompassMelden",
-      "beleg": "src/modules/zwillingZustand/zustand.js:158",
+      "beleg": "src/modules/zwillingZustand/zustand.js:156",
       "schreibt": "RPC zwilling_fakten_melden (p_quelle kompass)",
       "profil": "angemeldetes Dispositions-Profil",
-      "rechtZeile": "src/modules/zwillingZustand/zustand.js:153"
+      "rechtZeile": "src/modules/zwillingZustand/zustand.js:151"
     },
     {
       "id": "zustand.ereignisMelden",
@@ -1113,10 +1113,10 @@
     },
     {
       "id": "band.handeln",
-      "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+      "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
       "schreibt": "Modul-Schreibung + Verlauf mit Rückgängig",
       "profil": "Profil des Schirms",
-      "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46"
+      "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47"
     },
     {
       "id": "diagnose.vorhersageFesthalten",

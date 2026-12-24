@@ -8,11 +8,12 @@ const text = (k) => (Array.isArray(k) ? k.map(text).join("") : k && typeof k ===
 
 describe("LOT C · P011-3 / P071-4 — la pastille « bestätigt »", () => {
   it("Wochenplan : 0/5 Leute bestätigt quand 6 noms bruts mais 5 personnes comptées", async () => {
-    const i = zeile("{best.bilanz.gruen}/");
+    const i = zeile("{bilanzP.gruen}/");
     const jsx = i.slice(i.indexOf('<div className="conf-pill"'), i.indexOf("</div>") + 6);
-    const el = await jsxAusfuehren(jsx, { tt: (x) => x, fmtH: () => "0:00", best: { bilanz: { gruen: 0, gesamt: 5, minuten: 0 } },
-      withE: ["a", "b", "c", "d", "e", "f"] });
-    expect(text(el.kinder)).toBe("✓ 0/5 Leute bestätigt · 0:00 h");
+    const pille = async (ungelesen) => text((await jsxAusfuehren(jsx, { tt: (x) => x, fmtH: () => "0:00", bilanzP: { gruen: 0, gesamt: 5, minuten: 0 },
+      withE: ["a", "b", "c", "d", "e", "f"], antwortenUngelesen: () => ungelesen })).kinder);
+    expect(await pille(false)).toBe("✓ 0/5 Leute bestätigt · 0:00 h");
+    expect(await pille(true), "réponses pas lues : jamais un faux 0/5").toBe("✓ Antworten nicht gelesen");
   });
   it("Cockpit : l'anneau dit « Leute bestätigt »", async () => {
     const i = zeile("<Ring pct={confGesamt?confN/confGesamt:0}");

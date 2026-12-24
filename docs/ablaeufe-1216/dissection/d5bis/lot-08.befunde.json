@@ -39,9 +39,9 @@
      "ausfuehrung": {
       "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156"
      },
      "regler": {
       "wo": "Regler",
@@ -52,7 +52,7 @@
    ],
    "endSignal": {
     "name": "zwilling_band_gehandelt (Verlauf)",
-    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
    },
    "weiter": [],
    "weiter_soll": [
@@ -105,9 +105,9 @@
      "ausfuehrung": {
       "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156"
      },
      "regler": {
       "wo": "Regler",
@@ -118,7 +118,7 @@
    ],
    "endSignal": {
     "name": "zwilling_band_gehandelt (Verlauf)",
-    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
    },
    "weiter": [],
    "weiter_soll": [
@@ -1183,7 +1183,7 @@
  ],
  "lohn_einstiege": [
   {
-   "beleg": "src/modules/zwillingRegler/stundenKette.js:22",
+   "beleg": "src/modules/zwillingRegler/stundenKette.js:24",
    "text_de": "Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js",
    "marke": "Lohn — D-LOHN"
   },
@@ -1322,7 +1322,7 @@
    "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:71",
    "schreibt": "notificationsRepository.zurueckziehenAlle + Verlauf zwilling_band_rueckgaengig",
    "profil": "wie Auslöser",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:160"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:162"
   },
   {
    "id": "ln.lnAnfordern",
@@ -1340,10 +1340,10 @@
   },
   {
    "id": "zwilling.bandVerlauf",
-   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159",
    "schreibt": "Verlauf zwilling_band_gehandelt (akteur Zwilling)",
    "profil": "system/Zwilling im Namen des Nutzers",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:147"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:149"
   },
   {
    "id": "datencenter.anfrageErledigen",
@@ -1403,10 +1403,10 @@
   },
   {
    "id": "ln.anmahnen",
-   "beleg": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18",
+   "beleg": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:21",
    "schreibt": "LN-Mahnung (mgmt.anmahnen des Hosts)",
    "profil": "LN-Management (darf vom Host)",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:21"
   },
   {
    "id": "regler.selbststaendigkeitSetzen",

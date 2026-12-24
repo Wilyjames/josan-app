@@ -359,9 +359,9 @@
    "titre_de": "Kundenstammdaten (LNW-Typ, Rollencodes, Periodizität) anlegen/ändern",
    "appels": [
     "src/modules/verwaltung/components/KundenStammdaten.jsx:118",
-    "src/modules/verwaltung/components/KundenStammdaten.jsx:128",
-    "src/modules/verwaltung/components/KundenStammdaten.jsx:133",
-    "src/modules/verwaltung/components/KundenStammdaten.jsx:140"
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:129",
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:134",
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:141"
    ],
    "ecrit": [
     {
@@ -587,7 +587,7 @@
    "titre_de": "Ablauf-Glocken der Dokumente melden (J-30/J-7)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
-    "src/modules/verwaltung/hooks.js:129",
+    "src/modules/verwaltung/hooks.js:126",
     "src/legacy/App.jsx:1428",
     "src/modules/verwaltung/ablaufBestand.js:140",
     "src/legacy/App.jsx:3718",
@@ -652,7 +652,7 @@
    "titre_de": "Dokument beim Mitarbeiter anfordern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
-    "src/modules/verwaltung/hooks.js:114",
+    "src/modules/verwaltung/hooks.js:111",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:388",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1403",
@@ -787,7 +787,7 @@
    "titre_de": "Standard-Dokumenttypen sicherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
-    "src/modules/verwaltung/hooks.js:121",
+    "src/modules/verwaltung/hooks.js:118",
     "src/legacy/App.jsx:4492",
     "src/modules/verwaltung/repository.js:1408",
     "src/modules/verwaltung/repository.js:1665"
@@ -830,7 +830,7 @@
    "titre_de": "Doppelte Dokumenttypen zusammenführen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
-    "src/modules/verwaltung/hooks.js:122",
+    "src/modules/verwaltung/hooks.js:119",
     "src/modules/verwaltung/repository.js:1745"
    ],
    "ecrit": [
@@ -869,7 +869,7 @@
    "titre_de": "Sensible Daten in die Personalakte trennen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
-    "src/modules/verwaltung/hooks.js:124",
+    "src/modules/verwaltung/hooks.js:121",
     "src/modules/verwaltung/repository.js:553",
     "src/modules/verwaltung/repository.js:555"
    ],
@@ -913,7 +913,7 @@
    "titre_de": "Dokumenttyp anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
-    "src/modules/verwaltung/hooks.js:79",
+    "src/modules/verwaltung/hooks.js:76",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:838",
     "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
     "src/modules/verwaltung/repository.js:563",
@@ -972,7 +972,7 @@
    "titre_de": "Dokumenttyp als Pflicht setzen / aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
-    "src/modules/verwaltung/hooks.js:96",
+    "src/modules/verwaltung/hooks.js:93",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:894",
     "src/modules/verwaltung/repository.js:670",
     "src/modules/verwaltung/repository.js:3473"
@@ -1019,7 +1019,7 @@
    "titre_de": "Dokumenttyp in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:740",
-    "src/modules/verwaltung/hooks.js:80",
+    "src/modules/verwaltung/hooks.js:77",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:900",
     "src/modules/verwaltung/repository.js:698",
     "src/modules/verwaltung/repository.js:3457"
@@ -1063,7 +1063,7 @@
    "titre_de": "Dokumenttyp wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:936",
-    "src/modules/verwaltung/hooks.js:81",
+    "src/modules/verwaltung/hooks.js:78",
     "src/modules/verwaltung/repository.js:730",
     "src/modules/verwaltung/repository.js:3462"
    ],
@@ -1107,7 +1107,7 @@
    "titre_de": "Dokumenttyp endgültig löschen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:945",
-    "src/modules/verwaltung/hooks.js:82",
+    "src/modules/verwaltung/hooks.js:79",
     "src/modules/verwaltung/repository.js:763",
     "src/modules/verwaltung/repository.js:3467"
    ],
@@ -1151,7 +1151,7 @@
    "titre_de": "Funktionen im Unterlagenkasten (Freitext) speichern",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
-    "src/modules/verwaltung/hooks.js:147",
+    "src/modules/verwaltung/hooks.js:144",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1237",
     "src/modules/verwaltung/repository.js:3027",
     "src/modules/verwaltung/repository.js:3047",
@@ -1199,7 +1199,7 @@
    "titre_de": "Dokument im Unterlagenkasten erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1145",
-    "src/modules/verwaltung/hooks.js:97",
+    "src/modules/verwaltung/hooks.js:94",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1349",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2553",
     "src/modules/verwaltung/repository.js:774",
@@ -1262,7 +1262,7 @@
    "titre_de": "Dokument kontrollieren (geprüft / unklar / ungültig)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1212",
-    "src/modules/verwaltung/hooks.js:111",
+    "src/modules/verwaltung/hooks.js:108",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1397",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1398",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1399",
@@ -1341,7 +1341,7 @@
    "titre_de": "Dokument entfernen (archivieren)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1174",
-    "src/modules/verwaltung/hooks.js:103",
+    "src/modules/verwaltung/hooks.js:100",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1376",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2649",
     "src/modules/verwaltung/repository.js:920"
@@ -1391,7 +1391,7 @@
    "titre_de": "Archiviertes Dokument wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1442",
-    "src/modules/verwaltung/hooks.js:110",
+    "src/modules/verwaltung/hooks.js:107",
     "src/modules/verwaltung/repository.js:1060"
    ],
    "ecrit": [
@@ -1436,7 +1436,7 @@
    "titre_de": "Dokument endgültig löschen (Art. 17 DSGVO)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1461",
-    "src/modules/verwaltung/hooks.js:105",
+    "src/modules/verwaltung/hooks.js:102",
     "src/modules/verwaltung/repository.js:987",
     "src/modules/verwaltung/repository.js:988",
     "src/modules/verwaltung/repository.js:998"
@@ -1497,7 +1497,7 @@
    "titre_de": "Schulung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1522",
-    "src/modules/verwaltung/hooks.js:130",
+    "src/modules/verwaltung/hooks.js:127",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1635",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1683",
     "src/modules/verwaltung/repository.js:1790",
@@ -1599,7 +1599,7 @@
    "titre_de": "Schulung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1553",
-    "src/modules/verwaltung/hooks.js:131",
+    "src/modules/verwaltung/hooks.js:128",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1685",
     "src/modules/verwaltung/repository.js:1945",
     "src/modules/verwaltung/schulungPose.js:300"
@@ -1648,7 +1648,7 @@
    "titre_de": "Schulung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1721",
-    "src/modules/verwaltung/hooks.js:132",
+    "src/modules/verwaltung/hooks.js:129",
     "src/modules/verwaltung/repository.js:1980",
     "src/modules/verwaltung/schulungPose.js:326"
    ],
@@ -1695,7 +1695,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1787",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1788",
-    "src/modules/verwaltung/hooks.js:115",
+    "src/modules/verwaltung/hooks.js:112",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1934",
     "src/modules/verwaltung/repository.js:2460"
    ],
@@ -1741,7 +1741,7 @@
    "titre_de": "Urlaubsantrag-Vorlage entfernen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1932",
-    "src/modules/verwaltung/hooks.js:118",
+    "src/modules/verwaltung/hooks.js:115",
     "src/modules/verwaltung/repository.js:2495",
     "src/modules/verwaltung/repository.js:2496"
    ],
@@ -1785,7 +1785,7 @@
    "titre_de": "Jahreswechsel eines Urlaubskontos buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
-    "src/modules/verwaltung/hooks.js:143",
+    "src/modules/verwaltung/hooks.js:140",
     "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2011",
     "src/modules/verwaltung/repository.js:2154"
@@ -1830,7 +1830,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1896",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1897",
-    "src/modules/verwaltung/hooks.js:135",
+    "src/modules/verwaltung/hooks.js:132",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2101",
     "src/modules/verwaltung/urlaubSaisieFest.js:51",
     "src/modules/verwaltung/repository.js:2000",
@@ -1880,7 +1880,7 @@
    "titre_de": "Verfall des Vorjahres-Übertrags buchen (01.04)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
-    "src/modules/verwaltung/hooks.js:119",
+    "src/modules/verwaltung/hooks.js:116",
     "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
     "src/modules/verwaltung/repository.js:2515"
    ],
@@ -1929,7 +1929,7 @@
    "titre_de": "Verfall des Übertrags aufheben",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2165",
-    "src/modules/verwaltung/hooks.js:120",
+    "src/modules/verwaltung/hooks.js:117",
     "src/modules/verwaltung/repository.js:2547"
    ],
    "ecrit": [
@@ -1968,7 +1968,7 @@
    "titre_de": "Kostenposition erfassen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2224",
-    "src/modules/verwaltung/hooks.js:144",
+    "src/modules/verwaltung/hooks.js:141",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2181",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2369",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2207",
@@ -2051,7 +2051,7 @@
    "titre_de": "Kostenposition in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2249",
-    "src/modules/verwaltung/hooks.js:145",
+    "src/modules/verwaltung/hooks.js:142",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2402",
     "src/modules/verwaltung/repository.js:2938",
     "src/modules/verwaltung/repository.js:2953",
@@ -2100,7 +2100,7 @@
    "titre_de": "Kostenposition wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2454",
-    "src/modules/verwaltung/hooks.js:146",
+    "src/modules/verwaltung/hooks.js:143",
     "src/modules/verwaltung/repository.js:2987",
     "src/modules/verwaltung/repository.js:3000",
     "src/modules/verwaltung/repository.js:3006",
@@ -2187,7 +2187,7 @@
    "titre_de": "Medizinisches Dokument öffnen (protokolliert)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2499",
-    "src/modules/verwaltung/hooks.js:123",
+    "src/modules/verwaltung/hooks.js:120",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2631",
     "src/modules/verwaltung/repository.js:1770"
    ],
@@ -2262,7 +2262,7 @@
    "titre_de": "PSA-Artikel anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2713",
-    "src/modules/verwaltung/hooks.js:148",
+    "src/modules/verwaltung/hooks.js:145",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2811",
     "src/modules/verwaltung/repository.js:3069",
     "src/modules/verwaltung/repository.js:3104",
@@ -2307,7 +2307,7 @@
    "titre_de": "PSA-Artikel in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2731",
-    "src/modules/verwaltung/hooks.js:149",
+    "src/modules/verwaltung/hooks.js:146",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2833",
     "src/modules/verwaltung/repository.js:3125",
     "src/modules/verwaltung/repository.js:3134",
@@ -2351,7 +2351,7 @@
    "titre_de": "PSA-Artikel wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2961",
-    "src/modules/verwaltung/hooks.js:150",
+    "src/modules/verwaltung/hooks.js:147",
     "src/modules/verwaltung/repository.js:3149",
     "src/modules/verwaltung/repository.js:3161",
     "src/modules/verwaltung/repository.js:3571"
@@ -2398,7 +2398,7 @@
    "titre_de": "PSA-Bestellung anlegen / bearbeiten",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2736",
-    "src/modules/verwaltung/hooks.js:151",
+    "src/modules/verwaltung/hooks.js:148",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2892",
     "src/modules/verwaltung/repository.js:3180",
     "src/modules/verwaltung/repository.js:3208",
@@ -2443,7 +2443,7 @@
    "titre_de": "PSA-Bestellung als geliefert buchen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2743",
-    "src/modules/verwaltung/hooks.js:152",
+    "src/modules/verwaltung/hooks.js:149",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916",
     "src/modules/verwaltung/repository.js:3221",
     "src/modules/verwaltung/repository.js:3244",
@@ -2493,7 +2493,7 @@
    "titre_de": "PSA-Lieferung zurücknehmen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2933",
-    "src/modules/verwaltung/hooks.js:155",
+    "src/modules/verwaltung/hooks.js:152",
     "src/modules/verwaltung/repository.js:3263",
     "src/modules/verwaltung/repository.js:3281",
     "src/modules/verwaltung/repository.js:3587"
@@ -2540,7 +2540,7 @@
    "titre_de": "PSA-Bestellung in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2760",
-    "src/modules/verwaltung/hooks.js:153",
+    "src/modules/verwaltung/hooks.js:150",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2935",
     "src/modules/verwaltung/repository.js:3299",
     "src/modules/verwaltung/repository.js:3336",
@@ -2584,7 +2584,7 @@
    "titre_de": "PSA-Bestellung wiederherstellen",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2985",
-    "src/modules/verwaltung/hooks.js:154",
+    "src/modules/verwaltung/hooks.js:151",
     "src/modules/verwaltung/repository.js:3361",
     "src/modules/verwaltung/repository.js:3382",
     "src/modules/verwaltung/repository.js:3585"
@@ -3859,8 +3859,8 @@
    "id": "statistik.befundAnlegen",
    "titre_de": "Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:359",
-    "src/modules/statistik/components/Wirtschaft.jsx:683",
+    "src/modules/statistik/components/Wirtschaft.jsx:349",
+    "src/modules/statistik/components/Wirtschaft.jsx:669",
     "src/modules/statistik/befunde.js:127",
     "src/modules/statistik/befunde.js:172"
    ],
@@ -3870,7 +3870,7 @@
      "cible": "state:statistik_befunde (befunde[] + nouveau, status offen)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:651)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:637)",
    "bouton": "Befund anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -3911,7 +3911,7 @@
    "id": "statistik.befundAufgabeVerknuepfen",
    "titre_de": "Aufgabe zum Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:728",
+    "src/modules/statistik/components/Wirtschaft.jsx:714",
     "src/modules/statistik/befunde.js:284",
     "src/modules/statistik/befunde.js:301",
     "src/modules/statistik/befunde.js:314"
@@ -3926,7 +3926,7 @@
      "cible": "state:statistik_befunde (status in_arbeit, aufgabeId)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:726)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:712)",
    "bouton": "Aufgabe anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -3960,7 +3960,7 @@
    "id": "statistik.befundAbschliessen",
    "titre_de": "Befund mit Vorher/Nachher abschließen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:755",
+    "src/modules/statistik/components/Wirtschaft.jsx:741",
     "src/modules/statistik/befunde.js:217",
     "src/modules/statistik/befunde.js:237"
    ],
@@ -3970,7 +3970,7 @@
      "cible": "state:statistik_befunde (status abgeschlossen, nachherWert, wirkung)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:748)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:734)",
    "bouton": "Abschließen",
    "declencheur": "clic",
    "suivants": [
@@ -4510,7 +4510,7 @@
    "titre_de": "Alle Benachrichtigungen als gelesen markieren",
    "appels": [
     "src/modules/notifications/hooks.js:199",
-    "src/modules/notifications/components/NotificationBell.jsx:322",
+    "src/modules/notifications/components/NotificationBell.jsx:329",
     "src/modules/notifications/repository.js:540",
     "src/modules/notifications/repository.js:545",
     "src/modules/notifications/repository.js:1345",
@@ -4761,7 +4761,7 @@
    "titre_de": "Als ungelesen markieren (mit Grund)",
    "appels": [
     "src/modules/notifications/hooks.js:216",
-    "src/modules/notifications/components/NotificationBell.jsx:241",
+    "src/modules/notifications/components/NotificationBell.jsx:248",
     "src/modules/notifications/repository.js:644",
     "src/modules/notifications/repository.js:1483"
    ],
@@ -4807,7 +4807,7 @@
    "titre_de": "Quittung zurücknehmen",
    "appels": [
     "src/modules/notifications/hooks.js:219",
-    "src/modules/notifications/components/NotificationBell.jsx:246",
+    "src/modules/notifications/components/NotificationBell.jsx:253",
     "src/modules/notifications/repository.js:658",
     "src/modules/notifications/repository.js:1487"
    ],
@@ -4853,7 +4853,7 @@
    "titre_de": "Letzte Lesemarkierung zurücknehmen",
    "appels": [
     "src/modules/notifications/hooks.js:222",
-    "src/modules/notifications/components/NotificationBell.jsx:258",
+    "src/modules/notifications/components/NotificationBell.jsx:265",
     "src/modules/notifications/repository.js:591",
     "src/modules/notifications/repository.js:595",
     "src/modules/notifications/repository.js:597",
@@ -4898,7 +4898,7 @@
    "titre_de": "Grund der Ablehnung korrigieren",
    "appels": [
     "src/modules/notifications/hooks.js:227",
-    "src/modules/notifications/components/NotificationBell.jsx:245",
+    "src/modules/notifications/components/NotificationBell.jsx:252",
     "src/modules/notifications/repository.js:779",
     "src/modules/notifications/repository.js:780",
     "src/modules/notifications/repository.js:1537"
@@ -4944,9 +4944,9 @@
    "id": "notifications.relaisBeantworten",
    "titre_de": "Staffelstab-Frage aus der Glocke beantworten",
    "appels": [
-    "src/modules/notifications/components/NotificationBell.jsx:224",
-    "src/modules/notifications/components/NotificationBell.jsx:225",
-    "src/modules/notifications/components/NotificationBell.jsx:226"
+    "src/modules/notifications/components/NotificationBell.jsx:231",
+    "src/modules/notifications/components/NotificationBell.jsx:232",
+    "src/modules/notifications/components/NotificationBell.jsx:233"
    ],
    "ecrit": [
     {
@@ -6010,9 +6010,9 @@
    "id": "chat.anforderungAntworten",
    "titre_de": "Anforderung im Chat beantworten (Bestätigen, Checkliste, Gelesen)",
    "appels": [
-    "src/modules/chat/maKanaele/MaTodoKarten.jsx:78",
-    "src/modules/chat/maKanaele/MaTodoKarten.jsx:99",
-    "src/modules/chat/maKanaele/MaTodoKarten.jsx:103"
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:81",
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:102",
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:106"
    ],
    "ecrit": [
     {
@@ -6020,10 +6020,10 @@
      "cible": "anforderungenRepository.antworten (RPC team_anforderung_antworten)"
     }
    ],
-   "ecran": "ChatFil › MaTodoKarten (src/modules/chat/maKanaele/MaTodoKarten.jsx:45)",
+   "ecran": "ChatFil › MaTodoKarten (src/modules/chat/maKanaele/MaTodoKarten.jsx:46)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
-   "droit": "serveur team_anforderung_antworten : le MA répond à SA Anforderung (src/modules/chat/maKanaele/todoKarten.js:7-8) ; rien en nurLesen src/modules/chat/maKanaele/MaTodoKarten.jsx:76",
+   "droit": "serveur team_anforderung_antworten : le MA répond à SA Anforderung (src/modules/chat/maKanaele/todoKarten.js:7-8) ; rien en nurLesen src/modules/chat/maKanaele/MaTodoKarten.jsx:79",
    "lot": "chat"
   },
   {
@@ -6719,7 +6719,7 @@
    "id": "chat.faktFadenSenden",
    "titre_de": "Im Faden eines delegierten Fakts schreiben",
    "appels": [
-    "src/modules/koordination/components/Entscheidungsfeld.jsx:628",
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:622",
     "src/modules/chat/repository.js:1185",
     "src/modules/chat/repository.js:1187",
     "src/modules/chat/repository.js:1192"
@@ -6730,7 +6730,7 @@
      "cible": "chat:konv:f_<fait>__<profilA>__<profilB>"
     }
    ],
-   "ecran": "Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:628)",
+   "ecran": "Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:622)",
    "declencheur": "clic",
    "profil": "qm",
    "droit": "src/modules/chat/faktFaden.js:89 (darfFaktFadenSchreiben : les deux profils du fil seulement) ; porte src/modules/chat/repository.js:1186",
@@ -9892,8 +9892,8 @@
    "titre_de": "Antrag stellen (Schichttausch oder Vorschuss)",
    "appels": [
     "src/modules/antraege/repository.js:415",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:255",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:340",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:253",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:338",
     "src/modules/antraege/aktionen.js:36"
    ],
    "ecrit": [
@@ -9902,7 +9902,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:470)",
+   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:468)",
    "bouton": "Antrag senden",
    "declencheur": "clic",
    "suivants": [
@@ -9942,8 +9942,8 @@
    "titre_de": "Eigenen Schichttausch zurückziehen",
    "appels": [
     "src/modules/antraege/repository.js:1085",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:455",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:563",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:453",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:561",
     "src/modules/antraege/hooks.js:63"
    ],
    "ecrit": [
@@ -9952,7 +9952,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:559)",
+   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:557)",
    "bouton": "↩ Zurückziehen",
    "declencheur": "clic",
    "suivants": [],
@@ -9987,7 +9987,7 @@
    "titre_de": "Schichttausch als Kollege zusagen oder ablehnen",
    "appels": [
     "src/modules/antraege/repository.js:479",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:425",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:423",
     "src/modules/anforderungen/components/MaFuerDich.jsx:86",
     "src/modules/anforderungen/tauschAntragRoute.js:44",
     "src/modules/antraege/hooks.js:54"
@@ -9998,7 +9998,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:484) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
+   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:482) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
    "bouton": "Ich tausche mit dir / Geht bei mir nicht (Annehmen / Ablehnen)",
    "declencheur": "clic",
    "suivants": [
@@ -10497,7 +10497,7 @@
     "src/modules/antraege/repository.js:1603",
     "src/modules/antraege/repository.js:1626",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:77",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:129",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:127",
     "src/modules/antraege/hooks.js:46"
    ],
    "ecrit": [
@@ -10510,7 +10510,7 @@
      "cible": "notationRepository.puenktlichkeitBuchen (notenVorschlag Pünktlichkeit)"
     }
    ],
-   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:462)",
+   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:460)",
    "bouton": "📍 Ich bin vor Ort",
    "declencheur": "clic",
    "suivants": [
@@ -10537,7 +10537,7 @@
    "appels": [
     "src/modules/antraege/checkinStatus.js:80",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:61",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:133"
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:131"
    ],
    "ecrit": [
     {
@@ -10808,7 +10808,7 @@
      "cible": "state:antraege (typ nachmeldung)"
     }
    ],
-   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:421)",
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:399)",
    "bouton": "Zur Prüfung senden",
    "declencheur": "clic",
    "suivants": [
@@ -10842,7 +10842,7 @@
      "cible": "state:antraege (typ reklamation, pièce jointe)"
     }
    ],
-   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:422)",
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:400)",
    "bouton": "Reklamation senden / Zeiten bestreiten",
    "declencheur": "clic",
    "suivants": [
@@ -10868,7 +10868,7 @@
    "appels": [
     "src/modules/zeitMeldung/folge.js:119",
     "src/modules/zeitMeldung/folge.js:120",
-    "src/modules/abwesenheit/wirkung.js:328"
+    "src/modules/abwesenheit/wirkung.js:315"
    ],
    "ecrit": [
     {
@@ -10883,7 +10883,7 @@
     "zeitMeldung.folgeErledigen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/abwesenheit/wirkung.js:328 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
+   "droit": "src/modules/abwesenheit/wirkung.js:315 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -12023,7 +12023,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:720)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:757)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -12092,7 +12092,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:638) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:300)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:675) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:320)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -12122,7 +12122,7 @@
      "cible": "smart_relais_beantworten → table smart_relais (update antwort)"
     }
    ],
-   "ecran": "NotificationBell › réponse à la cloche (src/modules/notifications/components/NotificationBell.jsx:226)",
+   "ecran": "NotificationBell › réponse à la cloche (src/modules/notifications/components/NotificationBell.jsx:233)",
    "bouton": null,
    "declencheur": "geste:smart.relaisStellen",
    "suivants": [],
@@ -12141,8 +12141,8 @@
    "titre_de": "Audit-Probe einer Baustelle für den Radar ablegen",
    "appels": [
     "src/modules/projekte/components/AkteAnsicht.jsx:263",
-    "src/modules/smart/radarRepository.js:54",
-    "src/modules/smart/radarRepository.js:36"
+    "src/modules/smart/radarRepository.js:58",
+    "src/modules/smart/radarRepository.js:39"
    ],
    "ecrit": [
     {
@@ -12155,7 +12155,7 @@
    "declencheur": "événement:probe calculée dans l'Akte",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/modules/smart/radarRepository.js:28 (sonder.smart_radar : master, chefin, teamleiter, qm, lnb, projektmanager) ; serveur supabase/migrations/20261112420200_audit_probe_ablage.sql:120",
+   "droit": "src/modules/smart/radarRepository.js:31 (sonder.smart_radar : master, chefin, teamleiter, qm, lnb, projektmanager) ; serveur supabase/migrations/20261112420200_audit_probe_ablage.sql:120",
    "peutAussi": [
     "teamleiter",
     "lnb",
@@ -12627,9 +12627,9 @@
    "id": "assistent.entwurfVorbereiten",
    "titre_de": "Auftrag als Entwurf vorbereiten (wartet auf Ja)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:471",
-    "src/modules/assistent/components/AssistentFrage.jsx:488",
-    "src/modules/assistent/components/AssistentFrage.jsx:490",
+    "src/modules/assistent/components/AssistentFrage.jsx:478",
+    "src/modules/assistent/components/AssistentFrage.jsx:503",
+    "src/modules/assistent/components/AssistentFrage.jsx:503",
     "src/modules/assistent/handeln.js:95",
     "src/modules/assistent/handeln.js:197"
    ],
@@ -12669,7 +12669,7 @@
    "id": "assistent.befehlAblehnen",
    "titre_de": "Auftrag ablehnen (Nein)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:535",
+    "src/modules/assistent/components/AssistentFrage.jsx:545",
     "src/modules/assistent/handeln.js:203"
    ],
    "ecrit": [
@@ -12678,7 +12678,7 @@
      "cible": "livre des ordres : ligne Entwurf → VERWORFEN « Nein gesagt. »"
     }
    ],
-   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:97)",
+   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:104)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
@@ -12705,7 +12705,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:255",
+     "ou": "src/lib/assistent/auftragLauf.js:256",
      "quoi": "assistent_anfrage_gesendet",
      "devrait": false
     }
@@ -12718,10 +12718,10 @@
    "id": "assistent.auftragAusfuehren",
    "titre_de": "Auftrag nach Ja ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:528",
-    "src/modules/assistent/components/AssistentFrage.jsx:530",
+    "src/modules/assistent/components/AssistentFrage.jsx:538",
+    "src/modules/assistent/components/AssistentFrage.jsx:540",
     "src/modules/assistent/handeln.js:281",
-    "src/lib/assistent/auftragLauf.js:212"
+    "src/lib/assistent/auftragLauf.js:213"
    ],
    "ecrit": [
     {
@@ -12733,7 +12733,7 @@
      "cible": "logEreignis → Verlauf assistent_anfrage_gesendet (auftragLauf.js:255)"
     }
    ],
-   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:94)",
+   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:101)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
@@ -12765,7 +12765,7 @@
     "src/modules/assistent/vollHandelnTueren.js:40",
     "src/modules/assistent/vollHandelnTueren.js:62",
     "src/modules/assistent/vollHandelnTueren.js:86",
-    "src/lib/assistent/auftragLauf.js:266"
+    "src/lib/assistent/auftragLauf.js:267"
    ],
    "ecrit": [
     {
@@ -12800,7 +12800,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:343",
+     "ou": "src/lib/assistent/auftragLauf.js:353",
      "quoi": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
      "devrait": false
     }
@@ -12810,9 +12810,9 @@
    "id": "assistent.auftragZuruecknehmen",
    "titre_de": "Ausgeführten Auftrag rückgängig machen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:540",
+    "src/modules/assistent/components/AssistentFrage.jsx:550",
     "src/modules/assistent/vollHandelnTueren.js:82",
-    "src/lib/assistent/auftragLauf.js:315"
+    "src/lib/assistent/auftragLauf.js:316"
    ],
    "ecrit": [
     {
@@ -12820,7 +12820,7 @@
      "cible": "rueckgaengigAusfuehren : portes de retour (planZuruecknehmen, veilleZuruecknehmen, ketteAbbrechen, szenarioVerwerfen)"
     }
    ],
-   "ecran": "AuftragKarte (src/modules/assistent/components/AuftragKarte.jsx:116)",
+   "ecran": "AuftragKarte (src/modules/assistent/components/AuftragKarte.jsx:123)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
@@ -12839,7 +12839,7 @@
    "appels": [
     "src/modules/assistent/vollHandelnTueren.js:74",
     "src/modules/assistent/vollHandelnTueren.js:91",
-    "src/modules/assistent/components/AssistentFrage.jsx:643"
+    "src/modules/assistent/components/AssistentFrage.jsx:680"
    ],
    "ecrit": [
     {
@@ -12874,13 +12874,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:634",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:671",
      "quoi": "meldung du relais (porte sende)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:255",
+     "ou": "src/lib/assistent/auftragLauf.js:256",
      "quoi": "assistent_anfrage_gesendet",
      "devrait": false
     }
@@ -12890,8 +12890,8 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:634",
-    "src/modules/assistent/components/AssistentFrage.jsx:638",
+    "src/modules/assistent/components/AssistentFrage.jsx:671",
+    "src/modules/assistent/components/AssistentFrage.jsx:675",
     "src/modules/smart/relaisRepository.js:42"
    ],
    "ecrit": [
@@ -12947,7 +12947,7 @@
    "id": "assistent.gesteAusfuehren",
    "titre_de": "Vorgeschlagene Geste ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:647",
+    "src/modules/assistent/components/AssistentFrage.jsx:684",
     "src/lib/assistent/geste.js:74",
     "src/lib/assistent/geste.js:84"
    ],
@@ -12986,8 +12986,8 @@
    "id": "assistent.auftragAnnehmen",
    "titre_de": "Auftrag aus der Liste annehmen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:662",
-    "src/modules/assistent/components/AssistentFrage.jsx:667"
+    "src/modules/assistent/components/AssistentFrage.jsx:699",
+    "src/modules/assistent/components/AssistentFrage.jsx:704"
    ],
    "ecrit": [
     {
@@ -13028,7 +13028,7 @@
    "id": "assistent.auftragVerwerfen",
    "titre_de": "Auftrag aus der Liste verwerfen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:676"
+    "src/modules/assistent/components/AssistentFrage.jsx:713"
    ],
    "ecrit": [
     {
@@ -13067,8 +13067,8 @@
    "id": "assistent.dauerauftragAnlegen",
    "titre_de": "Dauerauftrag anlegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:545",
-    "src/modules/assistent/components/AssistentFrage.jsx:547"
+    "src/modules/assistent/components/AssistentFrage.jsx:582",
+    "src/modules/assistent/components/AssistentFrage.jsx:584"
    ],
    "ecrit": [
     {
@@ -13104,7 +13104,7 @@
    "id": "assistent.dauerauftragStand",
    "titre_de": "Dauerauftrag pausieren, fortsetzen oder beenden",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:555"
+    "src/modules/assistent/components/AssistentFrage.jsx:592"
    ],
    "ecrit": [
     {
@@ -13140,9 +13140,9 @@
    "id": "assistent.dauerauftragGetan",
    "titre_de": "Dauerauftrag-Termin als erledigt buchen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:522",
-    "src/modules/assistent/components/AssistentFrage.jsx:497",
-    "src/modules/assistent/components/AssistentFrage.jsx:532"
+    "src/modules/assistent/components/AssistentFrage.jsx:532",
+    "src/modules/assistent/components/AssistentFrage.jsx:507",
+    "src/modules/assistent/components/AssistentFrage.jsx:542"
    ],
    "ecrit": [
     {
@@ -13267,8 +13267,8 @@
    "id": "assistent.rueckmeldungGeben",
    "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:681",
-    "src/modules/assistent/components/AssistentFrage.jsx:690",
+    "src/modules/assistent/components/AssistentFrage.jsx:718",
+    "src/modules/assistent/components/AssistentFrage.jsx:727",
     "src/modules/assistent/lernenRepository.js:29",
     "src/modules/assistent/lernenRepository.js:68"
    ],
@@ -13311,7 +13311,7 @@
    "id": "assistent.lernenZuruecksetzen",
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:693",
+    "src/modules/assistent/components/AssistentFrage.jsx:730",
     "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
@@ -15800,9 +15800,9 @@
    "id": "abschluss.monatSchliessen",
    "titre_de": "Lohnmonat schließen (Schnappschuss)",
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:206",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:337",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:339",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:203",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:334",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:336",
     "src/modules/abschluss/repository.js:197",
     "src/modules/abschluss/repository.js:237"
    ],
@@ -15844,7 +15844,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:210",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
      "quoi": "lohn/lohn_ausgleich_vorgemerkt (si ausgleich)",
      "devrait": false
     }
@@ -15878,7 +15878,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:563",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:560",
      "quoi": "toast d'échec seulement (archivMeldung), aucune cloche",
      "devrait": false
     }
@@ -15890,9 +15890,9 @@
    "id": "abschluss.monatOeffnen",
    "titre_de": "Lohnmonat wieder öffnen",
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:245",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:444",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:456",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:242",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:441",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:453",
     "src/modules/abschluss/repository.js:302",
     "src/modules/abschluss/repository.js:333",
     "src/modules/abschluss/repository.js:361"
@@ -18905,7 +18905,7 @@
     {
      "art": "glocke",
      "typ": "client sans LNW-Typ",
-     "ou": "src/modules/verwaltung/components/KundenStammdaten.jsx:204",
+     "ou": "src/modules/verwaltung/components/KundenStammdaten.jsx:205",
      "soll": true
     }
    ],
@@ -18952,8 +18952,8 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/verwaltung/components/KundenStammdaten.jsx:204",
-      "2": "src/modules/verwaltung/components/KundenStammdaten.jsx:228",
+      "1": "src/modules/verwaltung/components/KundenStammdaten.jsx:205",
+      "2": "src/modules/verwaltung/components/KundenStammdaten.jsx:229",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('ln', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('ln', 4) avant ce geste et brancher le chemin du niveau 4",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
@@ -20841,10 +20841,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "un Beitrag de la lacune (doublon, coût au-dessus de la médiane, facture manquante) sur une Baustelle déficitaire",
-    "ou": "src/modules/statistik/components/Wirtschaft.jsx:218"
+    "ou": "src/modules/statistik/components/Wirtschaft.jsx:208"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/components/Wirtschaft.jsx:218 (beitragsRangliste au rendu) ; le Leitstand du statistiker lit les Befunde ouverts (src/modules/zwillingRegler/leitstand/ziele.js:207)",
+    "heute": "src/modules/statistik/components/Wirtschaft.jsx:208 (beitragsRangliste au rendu) ; le Leitstand du statistiker lit les Befunde ouverts (src/modules/zwillingRegler/leitstand/ziele.js:207)",
     "brancher": "calculer beitragsRangliste côté serveur et signaler un Beitrag bestätigt non suivi d'un Befund"
    },
    "signal_aus": [
@@ -20917,7 +20917,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:334)",
+      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:324)",
       "schwelle": "Beitrag « bestätigt » (acte nommé) sur Baustelle en déficit, sans Befund ouvert identique ; une hypothèse reste proposée",
       "sichtbar": "cloche statistik_befund au porteur + Verlauf befund_angelegt",
       "zurueck": "befundZuruecknehmen src/modules/statistik/befunde.js:190"
@@ -20944,7 +20944,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:726)",
+      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:712)",
       "schwelle": "tout Befund offen non zurückgenommen reçoit sa tâche (idempotente par clientRequestId)",
       "sichtbar": "cloche wichtig au porteur (befunde.js:319)",
       "zurueck": "aufgabeTrennen src/modules/statistik/befunde.js:329"
@@ -21607,7 +21607,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "menu de correction de la cloche",
-    "ou": "src/modules/notifications/components/NotificationBell.jsx:241"
+    "ou": "src/modules/notifications/components/NotificationBell.jsx:248"
    },
    "erkennung": {
     "heute": null,
@@ -21767,13 +21767,13 @@
     {
      "art": "glocke",
      "typ": "réponse relais",
-     "ou": "src/modules/notifications/components/NotificationBell.jsx:224",
+     "ou": "src/modules/notifications/components/NotificationBell.jsx:231",
      "soll": false
     }
    ],
    "endSignal": "avis retirés (glocke_zurueckziehen, src/modules/notifications/aufraeumen.js:255)",
    "weiter_extern": [
-    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:226)"
+    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:233)"
    ],
    "domaene": "komm",
    "regler": {
@@ -21917,7 +21917,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "src/modules/notifications/components/NotificationBell.jsx:221 (relaisAntworten)",
+      "daten": "src/modules/notifications/components/NotificationBell.jsx:228 (relaisAntworten)",
       "schwelle": "réponse type seulement si la question a une réponse connue dans les données",
       "sichtbar": "réponse dans la cloche de l'émetteur",
       "zurueck": "fehlt (la question est retirée l.225)"
@@ -22502,7 +22502,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "fil ouvert, brouillon src/modules/chat/components/MaChatSchichten.jsx:405, Anforderungen ouvertes src/modules/chat/maKanaele/MaTodoKarten.jsx:53",
+      "daten": "fil ouvert, brouillon src/modules/chat/components/MaChatSchichten.jsx:405, Anforderungen ouvertes src/modules/chat/maKanaele/MaTodoKarten.jsx:57",
       "schwelle": "seulement des messages préparés (Vorlage « Bitte abholen », réponse type) ; jamais d'envoi sans texte de l'homme",
       "sichtbar": "le brouillon prérempli dans la saisie",
       "zurueck": "src/modules/chat/components/MaChatSchichten.jsx:485 (retrait 30 min avec motif)"
@@ -22852,11 +22852,11 @@
     {
      "art": "glocke",
      "typ": "Anforderung erinnert (côté Dispo, hors lot)",
-     "ou": "src/modules/chat/maKanaele/MaTodoKarten.jsx:93",
+     "ou": "src/modules/chat/maKanaele/MaTodoKarten.jsx:96",
      "soll": false
     }
    ],
-   "endSignal": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:78 (réponse envoyée)",
+   "endSignal": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (réponse envoyée)",
    "kette": "les Anforderungen viennent d'un Ablauf Dispo hors lot (anforderungen) ; aucun niveau partagé",
    "schritte": [
     {
@@ -22908,7 +22908,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/maKanaele/MaTodoKarten.jsx:78 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
      }
@@ -23728,7 +23728,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Délégation d'un fait depuis Entscheidungsfeld (koordination)",
-    "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:628"
+    "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:622"
    },
    "erkennung": {
     "heute": "src/modules/chat/repository.js:1192 (cloche au profil d'en face)",
@@ -24181,7 +24181,7 @@
      "regel": {
       "akteur": "autopilot",
       "daten": "présence anwesend et Ist (src/modules/zeitbefund/leser.js:154, :164), Bestätigung (src/modules/zeitbefund/istDurchfuehrung.js:25)",
-      "schwelle": "anwesend + Ist dans la tolérance + Schicht bestaetigt → durchgefuehrt ; jamais un jour futur (src/modules/zeitbefund/logic.js:439)",
+      "schwelle": "anwesend + Ist dans la tolérance + Schicht bestaetigt → durchgefuehrt ; jamais un jour futur (src/modules/zeitbefund/logic.js:448)",
       "sichtbar": "Verlauf zeitbefund_durchfuehrung src/modules/zeitbefund/repository.js:684 et cloche MA de durchfuehrungRepository",
       "zurueck": "fehlt (la Durchführung n'a pas de retour dans Z1, Zeiterfassung.jsx:670)"
      },
@@ -27725,7 +27725,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Mitarbeiter ouvre « Schicht-Tausch beantragen »",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:470"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:468"
    },
    "erkennung": {
     "heute": null,
@@ -27791,7 +27791,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung (nicht gelesen)",
       "2": "Regler ohne Wirkung (nicht gelesen)",
-      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:255)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:253)",
       "4": "Regler ohne Wirkung (nicht gelesen)",
       "5": "Regler ohne Wirkung (nicht gelesen)"
      }
@@ -27878,7 +27878,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:131), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
       "schwelle": "collègue déjà planifié ce jour ou non qualifié → Absage proposée ; sinon rien de seul",
       "sichtbar": "cloche tausch_kollege au demandeur",
       "zurueck": "tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1376)"
@@ -27973,7 +27973,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:131), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
       "schwelle": "stufe OK, couverture qui ne baisse pas, Schicht à venir",
       "sichtbar": "cloche antrag_entschieden au MA, Verlauf antrag_genehmigt",
       "zurueck": "genehmigungZuruecknehmen (src/modules/antraege/repository.js:971)"
@@ -28198,7 +28198,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Mitarbeiter ouvre « Vorschuss beantragen »",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:516"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:514"
    },
    "erkennung": {
     "heute": "src/modules/antraege/repository.js:439 (cloche antrag_neu)",
@@ -28266,7 +28266,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "formulaire Vorschuss du Mitarbeiter",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:522"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:520"
    },
    "erkennung": {
     "heute": null,
@@ -28709,7 +28709,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA a travaillé un jour absent du plan",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:421"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:399"
    },
    "erkennung": {
     "heute": null,
@@ -28778,7 +28778,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA conteste une ligne de ses heures",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:422"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:400"
    },
    "erkennung": {
     "heute": null,
@@ -28826,7 +28826,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "ou": "src/modules/abwesenheit/wirkung.js:328"
+    "ou": "src/modules/abwesenheit/wirkung.js:315"
    },
    "erkennung": {
     "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39 (minuterie 5 min, écran Dispo ouvert)",
@@ -29015,7 +29015,7 @@
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1670)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1668)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29075,7 +29075,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:1670 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
+    "heute": "src/lib/entscheidungen.js:1668 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
     "brancher": "allumer qm:nk_bewertung_offen par défaut et faire lire la règle par un moteur qui lance l'évaluation proposée"
    },
    "signal_aus": [
@@ -29108,7 +29108,7 @@
    "domaene": "terrain",
    "regler": {
     "wo": [
-     "src/lib/entscheidungen.js:1642 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
+     "src/lib/entscheidungen.js:1640 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
      "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)"
     ],
     "granularite": "aucun"
@@ -29168,7 +29168,7 @@
       "akteur": "autopilot",
       "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
-      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1670) + Verlauf",
+      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1668) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
      },
      "stufen": {
@@ -29179,7 +29179,7 @@
       "5": "apprendre la gravité à partir des évaluations passées"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:1670 (règle nk_bewertung_offen, sous clé)",
+      "1": "src/lib/entscheidungen.js:1668 (règle nk_bewertung_offen, sous clé)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -29686,7 +29686,7 @@
     "Pas de retrait d'une relance (zurück fehlt)."
    ],
    "weiter_extern": [
-    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:134)",
+    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:130)",
     "antraege : décision de l'Urlaubsantrag (vue antr)"
    ],
    "schritte": [
@@ -29995,7 +29995,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "« Dossier öffnen » sur une phrase de Josan (bande ou Lage)",
-    "ou": "src/modules/smart/components/JosanBand.jsx:96"
+    "ou": "src/modules/smart/components/JosanBand.jsx:97"
    },
    "erkennung": {
     "heute": "src/legacy/App.jsx:4902 (anlegen au clic, sur une entscheidung déjà dans la file)",
@@ -30403,10 +30403,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:638"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:675"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:638 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:675 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -30442,7 +30442,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:638",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:675",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -30451,7 +30451,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:638 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:675 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -30467,7 +30467,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "cloche de relais reçue",
-    "ou": "src/modules/notifications/components/NotificationBell.jsx:226"
+    "ou": "src/modules/notifications/components/NotificationBell.jsx:233"
    },
    "erkennung": {
     "heute": "src/modules/smart/components/Lage.jsx:171 (« Wartet auf dich », lecture)",
@@ -30546,11 +30546,11 @@
     {
      "art": "glocke",
      "typ": "lacune nouvelle → QM",
-     "ou": "src/modules/smart/radarRepository.js:54",
+     "ou": "src/modules/smart/radarRepository.js:58",
      "soll": true
     }
    ],
-   "endSignal": "dernière probe par chantier (src/modules/smart/radarRepository.js:54), lue par RadarKarte (Lage.jsx:106)",
+   "endSignal": "dernière probe par chantier (src/modules/smart/radarRepository.js:58), lue par RadarKarte (Lage.jsx:106)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -30559,7 +30559,7 @@
    "kette": "aucune suite : une lacune ne lance ni NK ni Audit-Mappe",
    "schutz": [
     {
-     "ou": "src/modules/smart/radarRepository.js:28",
+     "ou": "src/modules/smart/radarRepository.js:31",
      "plafond": "garde-fou 2",
      "quoi": "sonder.smart_radar requis"
     }
@@ -30686,7 +30686,7 @@
       ]
      ],
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:488 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:503 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
      "stufen": {
       "1": "Ligne « wartet auf Ja » dans la Lage/Kompass (wartendeEntwuerfe)",
       "2": "Brouillon préparé, l'écran du geste ouvert seulement (niveau de la ligne < requis)",
@@ -30716,8 +30716,8 @@
       "akteur": "autopilot",
       "daten": "niveau de la ligne du catalogue autonomieVon src/lib/assistent/wissen/vollHandeln.js:107 (zwilling_autonomie_lesen) ; contrôles handeln.js:150 (ArbZG, plan, destinataire)",
       "schwelle": "niveau ≥ 4 ET aucun contrôle « verweigert » ET ArbZG frei ; plan-schreiben seulement sur une ligne libre (planTuerDarf)",
-      "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:255) + ligne Aufträge",
-      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:315"
+      "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:256) + ligne Aufträge",
+      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:316"
      },
      "stufen": {
       "1": "Informer : ligne dans Aufträge, rien ne part",
@@ -30729,7 +30729,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:77",
       "2": "src/lib/assistent/wissen/vollHandeln.js:159",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:528",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:538",
       "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:152)",
       "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
      }
@@ -30741,7 +30741,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:291) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
+      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:292) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
       "schwelle": "le serveur a refusé l'écriture OU l'humain défait dans le délai ; jamais pour un message déjà parti",
       "sichtbar": "compte rendu du retour (AuftragKarte.jsx:120) + jaMessen « korrigiert »",
       "zurueck": "fehlt (un retour ne se défait pas ; un message reste parti, AuftragKarte.jsx:125)"
@@ -30754,9 +30754,9 @@
       "5": "Apprendre des retours (korrigiert) pour baisser la ligne"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AuftragKarte.jsx:111",
-      "2": "src/modules/assistent/components/AuftragKarte.jsx:113",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:540",
+      "1": "src/modules/assistent/components/AuftragKarte.jsx:118",
+      "2": "src/modules/assistent/components/AuftragKarte.jsx:120",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:550",
       "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
       "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
      }
@@ -30772,17 +30772,17 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "phrase tapée ou dictée dans le champ Josan, lue comme ordre (auftragAusSatz)",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:471"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:478"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:471 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:478 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
     "brancher": "Faire produire l'ordre par le jumeau sur un fait (file zwilling_fakten / Lage) : zustandLesen → auftragAusSatz → entwurfMerken, sans phrase"
    },
    "signal_aus": [
     {
      "art": "verlauf",
      "typ": "assistent_anfrage_gesendet",
-     "ou": "src/lib/assistent/auftragLauf.js:255",
+     "ou": "src/lib/assistent/auftragLauf.js:256",
      "soll": false
     },
     {
@@ -30794,11 +30794,11 @@
     {
      "art": "glocke",
      "typ": "meldung de la porte sende",
-     "ou": "src/lib/assistent/auftragLauf.js:212",
+     "ou": "src/lib/assistent/auftragLauf.js:213",
      "soll": false
     }
    ],
-   "endSignal": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:245)",
+   "endSignal": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:246)",
    "domaene": "plan",
    "regler": {
     "wo": [
@@ -30918,7 +30918,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "refus de droit e.refus + profil porteur relaisVorschlagen (AssistentFrage.jsx:619) + matrice zustaendigFuer (src/modules/assistent/zustaendig.js:60)",
+      "daten": "refus de droit e.refus + profil porteur relaisVorschlagen (AssistentFrage.jsx:619) + matrice zustaendigFuer (src/modules/assistent/zustaendig.js:61)",
       "schwelle": "refus de DROIT avec un porteur nommé et un responsable dans la matrice",
       "sichtbar": "ligne ergebnis « Die Anfrage ist gesendet » + Verlauf + réponse revenue dans le fil (AssistentFrage.jsx:796)",
       "zurueck": "fehlt (un message parti ne se reprend pas)"
@@ -30931,9 +30931,9 @@
       "5": "Apprendre quels relais reçoivent une réponse"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/zustaendig.js:93",
+      "1": "src/modules/assistent/zustaendig.js:95",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:323",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:634",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:671",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucune lecture des réponses pour régler le relais"
      }
@@ -30946,17 +30946,17 @@
    "ereignis": {
     "art": "signal",
     "quoi": "refus de droit dans une réponse de Josan",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:617"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:654"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:615 (relaisFuer au rendu de la réponse)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:652 (relaisFuer au rendu de la réponse)",
     "brancher": null
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "meldung relais (porte sende)",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:634",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:671",
      "soll": false
     },
     {
@@ -31012,7 +31012,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AssistentFrage.jsx:332",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:335",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:647",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:684",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucun apprentissage des gestes"
      }
@@ -31090,7 +31090,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:63",
       "2": "src/modules/assistent/components/AuftraegeListe.jsx:96",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:662",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:699",
       "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31155,7 +31155,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:108",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:128",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:547",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:584",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
      }
@@ -31165,7 +31165,7 @@
      "profil": "einsatzleiter",
      "ecran": "Josan › Heute → fil",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:522 (dauerGetan appelé après le oui l.532 ou le non l.535)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:532 (dauerGetan appelé après le oui l.532 ou le non l.535)",
      "stufen": {
       "1": "« fällig seit » dans Heute",
       "2": "« Jetzt vorbereiten »",
@@ -31176,7 +31176,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:98",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:101",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:743",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:780",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31342,7 +31342,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/RueckmeldungLeiste.jsx:52",
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:681",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:718",
       "4": "Regler ohne Wirkung — aucun avis implicite",
       "5": "src/modules/assistent/lernenRepository.js:89"
      }
@@ -31367,9 +31367,9 @@
       "5": "Oublier les refus anciens"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:909",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:914",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:693",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:946",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:951",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:730",
       "4": "Regler ohne Wirkung — aucune remise automatique",
       "5": "Regler ohne Wirkung — aucun oubli dans le temps"
      }
@@ -31380,10 +31380,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "réponse affichée sous une question",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:851"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:888"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:851 (zeigtRueckmeldung)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:888 (zeigtRueckmeldung)",
     "brancher": null
    },
    "signal_aus": [
@@ -34161,11 +34161,11 @@
    "ereignis": {
     "art": "frist",
     "quoi": "fin du mois calendaire (abschliessbarAb = 1er du mois suivant) + points de abschlussPruefung à zéro",
-    "ou": "src/modules/abschluss/logic.js:621"
+    "ou": "src/modules/abschluss/logic.js:623"
    },
    "erkennung": {
     "heute": null,
-    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:329)"
+    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:326)"
    },
    "signal_aus": [
     {
@@ -34205,13 +34205,13 @@
      "quoi": "rolleFehler : rôle obligatoire et darfSchreiben('abschluss')"
     },
     {
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:188",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:185",
      "plafond": "garde-fou 1",
      "quoi": "frage() avec mot SCHLIESSEN, motif si erzwungen"
     }
    ],
    "trous": [
-    "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:118) qui sonne dispo:lohn.",
+    "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:123) qui sonne dispo:lohn.",
     "Monatsbücher archivés sans réglage de niveau (src/modules/abschluss/repository.js:290) : Regler ohne Wirkung."
    ],
    "alt": [
@@ -34239,7 +34239,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Bitte de correction d'un mois clos (bouton « Monat wieder öffnen »)",
-    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:444"
+    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:441"
    },
    "erkennung": {
     "heute": null,
@@ -35394,12 +35394,12 @@
    "id": "tech.glockeWarteschlange",
    "titre_de": "Warteschlange offline gesendeter Glocken",
    "appels": [
-    "src/modules/notifications/warteschlange.js:25",
     "src/modules/notifications/warteschlange.js:26",
-    "src/modules/notifications/warteschlange.js:48",
-    "src/modules/notifications/warteschlange.js:72",
-    "src/modules/notifications/warteschlange.js:87",
-    "src/modules/notifications/warteschlange.js:117"
+    "src/modules/notifications/warteschlange.js:27",
+    "src/modules/notifications/warteschlange.js:52",
+    "src/modules/notifications/warteschlange.js:96",
+    "src/modules/notifications/warteschlange.js:110",
+    "src/modules/notifications/warteschlange.js:140"
    ],
    "raison": "mécanisme partagé : file localStorage des envois glocke_senden échoués pour raison provisoire, rejouée au retour du réseau (24 h max) ; garantit la livraison des signaux de tous les gestes.",
    "lot": "notifications"
@@ -35408,10 +35408,10 @@
    "id": "tech.rueckzugWarteschlange",
    "titre_de": "Warteschlange offline Rückzüge",
    "appels": [
-    "src/modules/notifications/warteschlange.js:165",
-    "src/modules/notifications/warteschlange.js:175",
-    "src/modules/notifications/warteschlange.js:184",
-    "src/modules/notifications/warteschlange.js:204"
+    "src/modules/notifications/warteschlange.js:188",
+    "src/modules/notifications/warteschlange.js:198",
+    "src/modules/notifications/warteschlange.js:207",
+    "src/modules/notifications/warteschlange.js:228"
    ],
    "raison": "mécanisme partagé sous clé notifications:rueckzug_warteschlange_1121 (AUS) : file localStorage des retraits glocke_zurueckziehen échoués.",
    "lot": "notifications"
@@ -35442,7 +35442,7 @@
     "src/modules/notifications/repository.js:858",
     "src/modules/notifications/repository.js:1043",
     "src/modules/notifications/repository.js:1619",
-    "src/modules/notifications/repository.js:2517",
+    "src/modules/notifications/repository.js:2509",
     "src/modules/notifications/repository.js:2526"
    ],
    "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf. 23.12 (A5) : l.2526, l'envoi groupé du miroir (spiegelSammler), même porte.",
@@ -35728,12 +35728,12 @@
   {
    "id": "tech.smart.kontoSpeicher",
    "appels": [
-    "src/modules/smart/speicher.js:41",
+    "src/modules/smart/speicher.js:43",
     "src/modules/smart/auftragRepository.js:134",
     "src/modules/smart/auftragRepository.js:142",
     "src/modules/smart/auftragRepository.js:169",
     "src/modules/smart/auftragRepository.js:171",
-    "src/modules/smart/auftragRepository.js:193"
+    "src/modules/smart/auftragRepository.js:204"
    ],
    "raison": "synchronisation du livre des ordres et des « Später » de l'appareil vers le compte (rpc smart_konto_schreiben, clé smart.auftragsbuch_server) — stockage partagé, l'écriture métier est celle de lib/assistent/auftraege.js et lib/smart/aufschub.js",
    "lot": "smartAudit"
@@ -35754,7 +35754,7 @@
   {
    "id": "assistent.verlaufMerken",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:509"
+    "src/modules/assistent/components/AssistentFrage.jsx:519"
    ],
    "raison": "Historique des questions sur l'appareil (gedaechtnis.js ; sur le compte sous josan.gedaechtnis) : mémoire d'affichage, pas un geste métier.",
    "lot": "assistent"
@@ -35762,7 +35762,7 @@
   {
    "id": "assistent.favoritUmschalten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:696"
+    "src/modules/assistent/components/AssistentFrage.jsx:733"
    ],
    "raison": "Favori d'une question (étoile), préférence de l'appareil.",
    "lot": "assistent"
@@ -35770,7 +35770,7 @@
   {
    "id": "assistent.verlaufLeeren",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:775"
+    "src/modules/assistent/components/AssistentFrage.jsx:812"
    ],
    "raison": "Effacer l'historique de l'appareil : préférence locale.",
    "lot": "assistent"
@@ -35778,7 +35778,7 @@
   {
    "id": "assistent.diktatErlauben",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:607",
+    "src/modules/assistent/components/AssistentFrage.jsx:644",
     "src/modules/assistent/stimme.js:47"
    ],
    "raison": "Accord du micro stocké en localStorage (josan:assistent:stimme) : préférence de l'appareil.",
@@ -35787,7 +35787,7 @@
   {
    "id": "assistent.planSatzAblegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:842"
+    "src/modules/assistent/components/AssistentFrage.jsx:879"
    ],
    "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:24) ; rien n'est écrit au plan.",
    "lot": "assistent"
@@ -36130,7 +36130,7 @@
   },
   {
    "appels": [
-    "src/modules/notifications/warteschlange.js:139"
+    "src/modules/notifications/warteschlange.js:162"
    ],
    "raison": "Map.delete en mémoire (nachgespieltMerk), pas une écriture persistante.",
    "lot": "notifications"
@@ -36152,7 +36152,7 @@
   },
   {
    "appels": [
-    "src/modules/notifications/components/NotificationBell.jsx:248"
+    "src/modules/notifications/components/NotificationBell.jsx:255"
    ],
    "raison": "Set.delete du verrou « un geste à la fois » (laufende), mémoire.",
    "lot": "notifications"
@@ -36221,7 +36221,7 @@
   },
   {
    "appels": [
-    "src/modules/chat/maKanaele/MaTodoKarten.jsx:83"
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:86"
    ],
    "raison": "Set.delete sur l'état local des cases cochées (useState), aucune écriture",
    "lot": "chat"
@@ -36644,14 +36644,14 @@
   },
   {
    "appels": [
-    "src/modules/abschluss/logic.js:544"
+    "src/modules/abschluss/logic.js:546"
    ],
    "raison": "commentaire citant fuerMonat, aucun appel",
    "lot": "schale"
   },
   {
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:211"
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    ],
    "raison": "paie — hors dissection (lohnkostenBeimAbschluss, statistik/lohnkosten.js non lu : dépôt de la photo du coût salarial sous abschluss:lohnkosten_beim_abschluss)",
    "lot": "schale"
@@ -37003,7 +37003,7 @@
    "lot": "stammGemeinsam"
   },
   {
-   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:212",
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
    "quoi": "archivFolgen est appelé même si schliessen rend sans archivLaeuft ; sans effet. Pas de bug réel ; noter que l'échec du Verlauf n'empêche pas la cloche (voulu).",
    "lot": "schale"
   },
@@ -37640,7 +37640,7 @@
    "lot": "stammGemeinsam"
   },
   {
-   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:211",
+   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
    "raison": "lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu)",
    "lot": "schale"
   },
@@ -43640,7 +43640,7 @@
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43648,7 +43648,7 @@
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43656,7 +43656,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43664,7 +43664,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:81 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {

@@ -708,6 +708,8 @@ async function stammdatenNorm() {
   return normSd({ ...(sd || {}), ...(ls || {}) });
 }
 
+/** Rend la main à l'écran entre deux calculs (S1-FRAGEN 23.12) : le même résultat, sans figer la page. */
+const luft = () => new Promise((r) => { setTimeout(r, 0); });
 /** Le Lohn-Monat de chaque mois de la période, calculé EXACTEMENT comme
  *  l'écran Lohn-Monat (berechneLohnMonat + mitAbzuegen), jamais autrement. */
 async function lohnMonateLesen(spanne, weeks, sd) {
@@ -717,7 +719,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
     sGet("state:lohnkonfig", {}), sGet("state:ist", {}), sGet("state:antraege", []), verwaltungRepository.uebersicht(), bueroRepository.liste(), sonstigeAntraegeRepository.uebersicht(), sGet("state:conf", {}), sGet("state:conf2", {}), sGet(LOHN_MONAT_LAGER.anwesen, {}), sGet(LOHN_MONAT_LAGER.durchfuehrung, {}), sGet(LOHN_MONAT_LAGER.zeitbefunde, null), sGet(LOHN_MONAT_LAGER.azkEinstellungen, []), sGet(LOHN_MONAT_LAGER.merk, {}), sGet(LOHN_MONAT_LAGER.azkKorrekturen, []), sGet(LOHN_MONAT_LAGER.abschluesse, {}), sonderfallRepository.alle()]);
   const konfig = lohnMonatKonfig(konfigRoh || {}); const statusMap = konfig.nurBestaetigt ? (({ statusMapMitIst, statusMapMitAbrechnung }) => statusMapMitAbrechnung(statusMapMitIst(statusMapAlle({ weeks }, conf || {}, conf2 || {}), ist || {}), zeitbefunde || {}, { weeks }))(await import("../lohn/istGilt.js")) : null; const einsaetze = lohnZaehltMarkiert(allEinsaetze({ weeks, stammdaten: sd }).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date), konfig, statusMap);   // audit 10.11 (lot « reste », suite de Lohn M1) : la porte du Lohn-Monat — « nur bestätigt », bisTag/bisJetzt — et la marque lohnZaehltNicht, comme l'écran
   const sonstige = (sonstigeU && sonstigeU.antraege) || [];
-  const monate = {}; const rechne = lohnMonatRechner({ einsaetze, sd, konfig, statusMap, lager: { ist: ist || {}, anwesen, durchfuehrung, antraege: antraege || [], conf2: conf2 || {}, zeitbefunde, verwaltung: u, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle } });
+  await luft(); const monate = {}; const rechne = lohnMonatRechner({ einsaetze, sd, konfig, statusMap, lager: { ist: ist || {}, anwesen, durchfuehrung, antraege: antraege || [], conf2: conf2 || {}, zeitbefunde, verwaltung: u, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle } });
   // T07 : retenues Fuhrpark CONFIRMÉES par le Lohn (toutes, filtrées par mois plus bas) ; bestaetigte() rend [] sans lecture quand fuhrpark:bussgeld_abzug est AUS
   let fpa, fpaFehlt = false; try { const fpm = await import("../lohn/fuhrparkAbzug.js"); fpa = (await fpm.fuhrparkAbzugRepository.bestaetigte()) || []; } catch { fpa = []; fpaFehlt = true; }   // M3 08.12 (audit Lohn n°12) : lecture tombée ≠ « aucune retenue » — marquée plus bas
   let m = spanne.von.slice(0, 7); let schutz = 0;
@@ -727,7 +729,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
     // AZK-Geld, sans Sonderfälle du plancher 8 h, sans carte des Zeitbefunde (Konstat, décompte du Lohn-Manager), sans
     // Ausgleich : Teilzeit 80 h, 88 h en octobre → écran 1 120,00 €, livre 1 232,00 € ; novembre 672,00 € contre 560,00 €.
     // EXT-15 tient : `kategorienJeMaBauer` et `azkAuszahlungBauer` ne prennent que le personnel de chantier.
-    let res = null;
+    await luft(); let res = null;
     try {
       res = rechne(m);
       let ks = [];
@@ -749,6 +751,8 @@ LESER.lohn = async (spanne) => {
   const [freigaben, klaerung, abschluss, bueroAbschluss] = await Promise.all([sGet(LOHN_FREIGABE_KEY, {}), sGet(LOHN_KLAERUNG_KEY, []), sGet(ABSCHLUSS_KEY, {}), sGet("state:bueroabschluss", {})]);
   return { monate: L.monate, freigaben: freigaben || {}, klaerung: leer(klaerung), abschluss: abschluss || {}, bueroAbschluss: bueroAbschluss || {}, buero: L.buero, mitarbeiter: sd.mitarbeiter || [], sd };
 };
+/** S1-FRAGEN 23.12 : le même livre « Lohn », pour Josan (deux mois). Aucune écriture, aucun calcul d'ici. */
+export const lohnBuchLesen = (von, bis) => LESER.lohn({ von: `${von}-01`, bis: `${bis}-28` });
 LESER.verwaltung = async () => {
   const { verwaltungRepository, QUALIS_KEY } = await import("../verwaltung/repository.js");
   const { sonstigeAntraegeRepository } = await import("../antraege/repository.js"); const { feiertageZeitraum } = await import("../abwesenheit/wirkung.js");

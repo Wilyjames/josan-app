@@ -14,7 +14,7 @@
 //   · profilNamen : DROLE_LABEL (lib/roles.js) — lecture locale
 //  Les lecteurs purs (lesen/*.js, lots O1–O4) reçoivent cet objet tel quel.
 // ============================================================
-import { lesenDarf } from "../../../lib/planspielRecht1223.js";
+import { lesenDarf } from "../../../lib/planspielRechtPult1223.js";
 import { sollLesen } from "../../zwillingRegler/stundenKetteLaden.js";
 import { reglerPorten } from "../../zwillingRegler/etape7/stand.js";
 import { selbstPorten } from "../../zwillingRegler/selbst/selbst.js";

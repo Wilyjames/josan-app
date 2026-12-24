@@ -20,7 +20,7 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { anfragenJePerson, bedarfGrund, gemeinsamerGrund } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js";
+import { anfragenJePerson, bedarfGrund, gemeinsamerGrund } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
 import { oderLuecke, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js"; import { Kurz } from "../../gemeinsam/Platz1223.jsx"; import { usePlatz } from "../../gemeinsam/platz1223.js";   /* ressourcen:platz_1223 */
 import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute, abHeuteAn, abTag } from "../../../lib/abHeute1223.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
@@ -61,8 +61,13 @@ export function BedarfLegende() {
 
 /** Block oben im Modul : « Eingeplant, noch ohne Unterkunft (N) », nach Baustelle und KW. Bis 23.12.2026 « Neue Anfragen von
  *  Mitarbeitern » : niemand hatte angefragt, die Zahl kommt aus dem Plan (DECISIONS-1223). */
-export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], baustellenAdr = {}, regeln = null, onOeffnen, max = 8 }) {
-  const platz = usePlatz(); const jePerson = infoAn(); usePlanUngelesen(); const luecke = planZeitraumUngelesen(weeks, new Date(), new Date(Date.now() + 27 * 864e5));   // ressourcen:info_1223 : une personne = une ligne ; C4 23.12 : eine Woche nicht gelesen, also keine Zahl
+export function NeueAnfragen(p) {
+  // ressourcen:info_1223 : la liste par personne est tout en bas de la page, fermée ; celle d'aujourd'hui reste à sa place
+  return <><AnfragenListe {...p} />{infoAn() ? <AnfragenListe {...p} jePerson /> : null}</>;
+}
+
+function AnfragenListe({ weeks = [], unterkuenfte = [], mitarbeiter = [], baustellenAdr = {}, regeln = null, onOeffnen, max = 8, jePerson = false }) {
+  const platz = usePlatz(); usePlanUngelesen(); const luecke = planZeitraumUngelesen(weeks, new Date(), new Date(Date.now() + 27 * 864e5));   // ressourcen:info_1223 : une personne = une ligne ; C4 23.12 : eine Woche nicht gelesen, also keine Zahl
   const alle = useMemo(() => neueAnfragen({ weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln, wochen: 4 }),
     [weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]); const liste = useMemo(() => (jePerson ? anfragenJePerson(alle) : alle), [alle, jePerson]);
   const lf = useLeseFehler(UNTERKUNFT_KEY); if (lf && !unterkuenfte.length) return null;   // A4 (23.12) : Häuser nicht gelesen ≠ alle ohne Bett — das Banner des Bereichs sagt es
@@ -73,8 +78,9 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
     const g = gruppen.find((x) => x.baustelle === p.baustelle) || (gruppen.push({ baustelle: p.baustelle, ort: p.ort, eintraege: [] }), gruppen[gruppen.length - 1]);
     g.eintraege.push(p);
   }
-  return (
-    <section className="ukb-anfragen" data-anker="unterkunft.neue-anfragen" aria-label={tt("Eingeplant, noch ohne Unterkunft")}>
+  if (jePerson && (luecke || n === 0)) return null;   // celle d'au-dessus le dit déjà
+  const liste1223 = (
+    <section className="ukb-anfragen" data-anker={jePerson ? "unterkunft.anfragen-je-person" : "unterkunft.neue-anfragen"} aria-label={tt("Eingeplant, noch ohne Unterkunft")}>
       <div className="ukb-anfragen-kopf">
         <span className="ukb-anfragen-titel">{tt("Eingeplant, noch ohne Unterkunft")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({luecke ? "–" : zahlDe(jePerson ? personen : n)}{jePerson && !luecke ? ` ${tt(personen === 1 ? "Person" : "Personen")}` : ""})</span></span>
         <span className="ukb-unter">{tt(jePerson ? "Aus dem Plan: diese und die nächsten 3 KW, die erste Nacht zuerst." : "Aus dem Plan: diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
@@ -99,6 +105,7 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
           {n > gezeigt.length ? `${tt("Alle")} ${zahlDe(n)} ${tt("im Bedarf öffnen")} →` : `${tt("Im Bedarf bearbeiten")} →`}</button></div>}
         </>)}
     </section>);
+  return jePerson ? <GanzUnten anker="unterkunft.je-person" titel="Eingeplant, noch ohne Unterkunft" satz={`${zahlDe(personen)} ${tt(personen === 1 ? "Person" : "Personen")}, die erste Nacht zuerst`}>{liste1223}</GanzUnten> : liste1223;
 }
 
 const personenKurz = (e) => { const n = new Set(e.map((p) => p.id || p.name)).size; return `${zahlDe(n)} ${tt(n === 1 ? "Person" : "Personen")}`; }; function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweisen, laeuft }) {

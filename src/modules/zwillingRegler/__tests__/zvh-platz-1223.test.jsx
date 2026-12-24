@@ -20,3 +20,6 @@ it("Kosten & Erlöse, première visite : la place est gardée avant que le morce
   expect(platzStil({ an: () => false })).toBe(null); expect(renderToStaticMarkup(platzStil({ an: () => true }))).toContain("data-platz");
   expect(PLATZ_CSS).toContain(":not(:has(>.zvh,>.zvh-platz))"); expect(PLATZ_CSS).toContain("min-width:768px");
 });
+it("au téléphone : au plus un écran de place, et la carte vide se dessine (CSS-TELEFON)", () => {
+  expect(lies("zvhPlatz.css")).toContain("min(var(--zvh-platz), 85svh)"); expect(PLATZ_CSS).toContain("(max-width:767.98px)"); expect(PLATZ_CSS).toContain("min(616px,85svh)");
+});

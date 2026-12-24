@@ -4,7 +4,7 @@
 //  Verlauf. Avant d'écrire, la valeur en vigueur est RELUE : si elle a changé depuis l'affichage, rien ne part.
 //  « Rückgängig » remet la valeur d'avant (jamais le vide), et refuse si quelqu'un a réglé autre chose entre-temps.
 // ============================================================
-import { TEXT } from "./_vertrag.js"; import { nurAnsehen } from "../../../../../lib/planspielRecht1223.js";
+import { TEXT } from "./_vertrag.js"; import { nurAnsehen } from "../../../../../lib/planspielRechtPult1223.js";
 import { reglerLesen, reglerRechte, REGLER_LESER } from "./lesen.js";
 import { reglerKatalog, reglerNach } from "./katalog.js";
 import * as soll from "../../../gesten/soll.js";

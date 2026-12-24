@@ -611,7 +611,7 @@
    },
    "signal": {
     "name": "Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:210"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:207"
    },
    "schritte": [
     {

@@ -28,7 +28,7 @@ import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreib
 import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { zelleAufStand, zelleAufStandAn } from "./plansperreFunktion.js"; import { bettenGesperrtZaehlenAn } from "./uk11BettenGesperrt.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js"; import { schulungZwischenMonate } from "./schulungMonatZu.js"; import { av02BestandsschutzErneuerungAn, ERNEUERT_FELD } from "./bestandsschutzErneuerung.js"; import { uebertragJahrFeld } from "./uebertragJahr.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // AD-2 : le report garde son année · AV-02 : la marque du renouvellement sans contrôle (interrupteur AUS) · AV-17 : les mois traversés (interrupteur AUS) · DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { freigabeGlockenRaeumen } from "./einsatzFreigabeGlocke.js";   // n°155 (21.11.2026) : une cloche par état de la Einsatz-Freigabe — clé AUS, même ligne (fichier cité par numéro)
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js"; import { psaArtikelAusgabeBuchenKv } from "./psaAusgabeBestand.js";   // M9 (30.11, psa:ausgabe_storno_bestand_1201) : le corps de psaArtikelAusgabeBuchen vit dans un fichier NEUF (ce fichier est cité par ligne)
-import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { namenUngelesen } from "./nameUngelesen1223.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
 // fusions la fait couvrir par le Schein d'une autre, comme SA W par SA).
@@ -2609,7 +2609,7 @@ const kv = {
   // ------------------------------------------------------------
   async dokumentAblaufMelden({ mitarbeiter = [], now = new Date() } = {}) {
     if (mitarbeiter != null && !Array.isArray(mitarbeiter)) throw new Error("Mitarbeiterliste fehlt"); const S = norm(await sGet(VERWALTUNG_KEY, null));   // P1 P43 (l4c-d3 04a305890e) : une porte qui rend un COMPTE refuse une liste qui n'en est pas une, au lieu de casser
-    const liste = laeuftAbListe(S.maDokumente, S.dokumentTypen, mitarbeiter, now);
+    const liste = laeuftAbListe(S.maDokumente, S.dokumentTypen, mitarbeiter, now); if (!(mitarbeiter || []).length && namenUngelesen()) return { geprueft: liste.length, gesendet: 0, meldungen: [], anMitarbeiter: 0, maMeldungen: [], zurueckgezogen: 0, ungelesen: true };   // C4 23.12 : Stammdaten nicht gelesen — ein falscher Name bliebe in der Glocke
     // L'IDEMPOTENCE SE LIT CHEZ LE DESTINATAIRE, ELLE NE S'ÉCRIT PAS ICI.
     // Une marque dans `state:verwaltung` aurait fait de l'OUVERTURE d'un écran
     // une écriture — et une écriture muette, que le garde n°158 refuse à juste
@@ -2659,7 +2659,7 @@ const kv = {
       // Le texte dit la DATE, jamais un compte à rebours : un nombre qui
       // change chaque jour rajeunirait l'alerte (réparation du 03.09, R07/A12).
       const wer = `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""}`;
-      if (!schonDa.has(id)) {                  // diese Stufe hat noch nicht gesprochen
+      if (!schonDa.has(id)) {                  // ce palier n'a pas encore parlé
         gesendet.push({ id, dokumentId: d.id, stufe });
         {
           lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",

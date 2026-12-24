@@ -3,8 +3,8 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { setRechteProfil } from "../rechte.js";
 import { akteurLeserSetzen } from "../akteurKarte.js";
-import { lesenDarf, NUR_ANSEHEN, PLANSPIEL_RECHTE_SCHALTER } from "../planspielRecht1223.js";
-import { rechteInKarte, satzAus, tiefProfil } from "../planspielRechtRein1223.js";
+import { lesenDarf, NUR_ANSEHEN, nurAnsehen, planspielRechteAn, simulierenDarf, tiefDarf } from "../planspielRechtPult1223.js";
+import { PLANSPIEL_PULT_SCHALTER, PLANSPIEL_RECHTE_SCHALTER, rechteInKarte, satzAus, tiefProfil } from "../planspielRechtRein1223.js";
 import { darfRegeln, pultFehler, PULT_FEHLER } from "../../modules/planspiel1215/host/pupitre/regeln.js";
 import { regelnDarf } from "../../modules/planspiel1215/host/vues/filter.js";
 import { grundNurLesen } from "../../modules/planspiel1215/host/einstellen/steuerung.js";
@@ -13,11 +13,23 @@ import { lesenWasWaere } from "../../modules/planspiel1215/lesen/wasWaere.js";
 import { quellenFuer } from "../../modules/planspiel1215/host/quellenLeser.js";
 import { lesenRegelkreis } from "../../modules/planspiel1215/lesen/regelkreis.js";
 
-const AN = { [PLANSPIEL_RECHTE_SCHALTER]: "an" };
+const PROD = { [PLANSPIEL_RECHTE_SCHALTER]: "an" }, AN = { ...PROD, [PLANSPIEL_PULT_SCHALTER]: "an" };
 const als = (profil, karte = AN) => { _readFromFuerBank(karte); akteurLeserSetzen(() => null); setRechteProfil(profil); };
 const ALLE = ["master", "chefin", "einsatzleiter", "teamleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "unterkunft", "fahrgemeinschaft", "projektmanager", "qm"];
 const EINST = ["master", "chefin", "einsatzleiter"];
 beforeEach(() => als(null, {}));
+
+describe("la clé à part, éteinte", () => {
+  const hierNicht = (karte) => {
+    for (const p of ALLE) {
+      als(p, karte); expect(planspielRechteAn(), p).toBe(false); expect(rechteInKarte(karte)).toBe(false);
+      for (const f of [lesenDarf, simulierenDarf, tiefDarf]) for (const x of [true, false]) expect(f(x), p).toBe(x);
+      expect(nurAnsehen("hier")).toBe("hier"); expect(darfRegeln({ darf: true }, p)).toBe(p === "chefin");
+    }
+  };
+  it("comme en production (rechte_1223 seule allumée) : personne ne gagne ni ne perd rien", () => hierNicht(PROD));
+  it("sans rechte_1223, la clé à part ne fait rien", () => hierNicht({ [PLANSPIEL_PULT_SCHALTER]: "an" }));
+});
 
 describe("l'onglet « Einstellen »", () => {
   // Le geste juge lui-même (gesten/rechte.js, COORD2) ; ici : ce que l'onglet dit quand il est fermé.

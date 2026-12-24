@@ -913,7 +913,7 @@
           "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
         }
       ],
-      "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:94",
+      "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:101",
       "bouton": "Ja, ausführen",
       "declencheur": "clic",
       "suivants": [
@@ -930,12 +930,12 @@
         {
           "type": "cloche",
           "ou": "src/legacy/App.jsx:5990",
-          "quoi": "schichtZuweisungNotif au Mitarbeiter planifié (src/lib/assistent/planTuer.js:313)",
+          "quoi": "schichtZuweisungNotif au Mitarbeiter planifié (src/lib/assistent/planTuer.js:314)",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/lib/assistent/auftragLauf.js:255",
+          "ou": "src/lib/assistent/auftragLauf.js:256",
           "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
           "devrait": false
         }
@@ -956,7 +956,7 @@
           "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
         }
       ],
-      "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:116",
+      "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:123",
       "bouton": "Ja, rückgängig machen",
       "declencheur": "clic",
       "suivants": [],
@@ -970,7 +970,7 @@
         {
           "type": "cloche",
           "ou": "src/legacy/App.jsx:5995",
-          "quoi": "schicht-entfernt:… au Mitarbeiter (src/lib/assistent/planZurueck.js:143)",
+          "quoi": "schicht-entfernt:… au Mitarbeiter (src/lib/assistent/planZurueck.js:144)",
           "devrait": false
         }
       ]

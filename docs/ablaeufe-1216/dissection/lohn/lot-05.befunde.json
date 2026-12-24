@@ -7,7 +7,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
    },
    "erkennung": {
     "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
@@ -30,7 +30,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/rechte.js:27",
-     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
+     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
      "stufen": {
       "1": "Der Zwilling meldet jeden Ursachencode mit den verantwortlichen Rollen (PRUEF_URSACHE) als Fakt in die geschützte Warteschlange – ohne Beträge, Namen oder maId.",
       "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:560.",
@@ -64,7 +64,7 @@
       "qm"
      ],
      "rechtZeile": "src/modules/lohn/rechte.js:92",
-     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
+     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
      "stufen": {
       "1": "Regler ohne Wirkung: der Kopfsatz wird nur am Schirm gezeigt; der Zwilling meldet ‚abschließbar‘ nicht als eigenen Fakt (Regel monat_nicht_abschliessbar ist serverseitig vorgesehen, hier nicht gesendet).",
       "2": "Regler ohne Wirkung: kein Vorschlag ‚Monat jetzt schließen‘, wenn beifahrerKopf.abschliessbar true wird.",
@@ -854,14 +854,14 @@
      "nr": 1,
      "geste": "lohn.sonderfallSetzen",
      "titel_de": "state:lohnsonderfall schreiben, Motor-Flag, Verlauf, Glocke an MA (nur mit maId)",
-     "beleg": "src/modules/lohn/sonderfall.js:84",
+     "beleg": "src/modules/lohn/sonderfall.js:83",
      "schreibt": "KV state:lohnsonderfall + Verlauf lohn_sonderfall_gesetzt + Glocke ma:<id>",
      "profil": "lohn",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:144",
      "schirm": null,
      "stufen": {
       "1": "Regler ohne Wirkung: kein Zwilling-Fakt.",
@@ -880,14 +880,14 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/sonderfall.js:73"
+      "beleg": "src/modules/lohn/sonderfall.js:72"
      },
      "schutz": "S-monat-zu"
     }
    ],
    "endSignal": {
     "name": "Glocke lohn_sonderfall",
-    "beleg": "src/modules/lohn/sonderfall.js:102"
+    "beleg": "src/modules/lohn/sonderfall.js:101"
    },
    "weiter": [],
    "weiter_soll": [],
@@ -918,14 +918,14 @@
      "nr": 1,
      "geste": "lohn.sonderfallAufheben",
      "titel_de": "Schlüssel löschen, Motor-Flag, Verlauf – ohne Glocke an MA",
-     "beleg": "src/modules/lohn/sonderfall.js:128",
+     "beleg": "src/modules/lohn/sonderfall.js:127",
      "schreibt": "KV state:lohnsonderfall + Verlauf lohn_sonderfall_aufgehoben",
      "profil": "lohn",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:144",
      "schirm": null,
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis, auch nicht an den Mitarbeiter (Asymmetrie zu setzen).",
@@ -944,14 +944,14 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/sonderfall.js:116"
+      "beleg": "src/modules/lohn/sonderfall.js:115"
      },
      "schutz": "S-monat-zu"
     }
    ],
    "endSignal": {
     "name": "Verlauf lohn_sonderfall_aufgehoben",
-    "beleg": "src/modules/lohn/sonderfall.js:131"
+    "beleg": "src/modules/lohn/sonderfall.js:130"
    },
    "weiter": [],
    "weiter_soll": [
@@ -1455,7 +1455,7 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:211"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    },
    "erkennung": {
     "heute": "src/modules/statistik/lohnkosten.js:478",
@@ -1463,7 +1463,7 @@
    },
    "signal": {
     "name": "Monat geschlossen (Promise des Abschlusses)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:211"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    },
    "schritte": [
     {
@@ -1478,7 +1478,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/statistik/lohnkosten.js:208",
-     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:211",
+     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehler nur als Toast an den Schließenden.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -1503,7 +1503,7 @@
    ],
    "endSignal": {
     "name": "Invalidierung LOHNKOSTEN_QK",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:211"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    },
    "weiter": [
     "DL.statistik.lohnkostenAblegen"
@@ -1511,7 +1511,7 @@
    "weiter_soll": [],
    "verkettung_stufe": {
     "art": "geerbt",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:211"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    },
    "katalog_alt": [
     "monatsabschluss_lohn"
@@ -1617,7 +1617,7 @@
    "id": "S-lohnkosten-geste",
    "art": "garde_geste",
    "deckel": 4,
-   "beleg": "src/modules/statistik/lohnkosten.js:182",
+   "beleg": "src/modules/statistik/lohnkosten.js:185",
    "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:265).",
    "als_regler_de": "Regler ‚Lohnkosten automatisch ablegen‘ mit Standard 4 (heute); 1 = nur Hinweis ‚Aggregat veraltet‘, 3 = Ablegen nach Ja."
   }
@@ -1754,17 +1754,17 @@
   },
   {
    "id": "lohn.sonderfallSetzen",
-   "beleg": "src/modules/lohn/sonderfall.js:84",
+   "beleg": "src/modules/lohn/sonderfall.js:83",
    "schreibt": "state:lohnsonderfall + Verlauf + Glocke ma",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/sonderfall.js:145"
+   "rechtZeile": "src/modules/lohn/sonderfall.js:144"
   },
   {
    "id": "lohn.sonderfallAufheben",
-   "beleg": "src/modules/lohn/sonderfall.js:128",
+   "beleg": "src/modules/lohn/sonderfall.js:127",
    "schreibt": "state:lohnsonderfall + Verlauf",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/sonderfall.js:145"
+   "rechtZeile": "src/modules/lohn/sonderfall.js:144"
   },
   {
    "id": "lohn.sonderfaelleUmhaengen",
