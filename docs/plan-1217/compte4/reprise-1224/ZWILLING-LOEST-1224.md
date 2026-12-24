@@ -1,5 +1,15 @@
 # Der Zwilling löst jedes Problem mit einem Knopf (ordre du Chef, 24.12.2026, 23:08) — PRIORITÉ n° 1
 
+> **PREMIER LOT COMPLET (JUMEAU-1, 25.12., 00:04) : app `c4/jumeau1-loesen-1224` @ aaf858e7986, page `c4/jumeau1-ruhe-1224` @ 52654c472af.** Clé `zwilling:loest_alles_1224`. Avec la migration de Z1 (20261224016000).
+> Vu et fait dans l'app montée (1440 et 390), base du banc relue : `beleg` et `ln`, tous ensemble, une ligne seule, « Rückgängig » ; et « Aufgabe an … » pour toutes les autres causes.
+> - Un domaine = deux fichiers, trouvés tout seuls, personne n'écrit dans `register.js` : `u-<domaine>.js` → `export const LOESUNGEN = […]` (pur) ; `u-<domaine>-tueren.js` → `export const TUEREN = { nom: async (args, wer) => ({ getan, nicht, text, namen?, hinweis?, zurueck: { porte, args } | null }) }`.
+> - Une solution : `{ id, ursache, haupt, einzeln, nurEinzeln?, kurz?, knopf(n, dinge), wirkung(n, dinge), recht: ['kraftstoff'] | null, passt?(ding), porte: 'nom', args(dinge, { eingabe }), eingabe?, bestaetigen?, aufgabe? }`. `kurz` = le mot sur une ligne (« Erinnern »). `aufgabe: true` : cette solution est déjà une tâche, la tâche générale ne s'ajoute pas.
+> - Un Ding : `{ id, name?, leute?, namen? }`, `id` = l'identifiant du moteur (`anfrage:…`, `ln:<Montag>:<Kasten>-<Tag>`, `ln-woche:<Montag>:<Kasten>:…`, `schicht:…`).
+> - Rappeler des personnes : ne refaites pas l'envoi. `erinnern.js#erinnern({ ursache, zeilen: [{ ding, an: 'ma:<id>', name, text, glocke? }], meldung, nicht }, wer)` rend directement le résultat du contrat ; retour : porte `erinnernZurueck`.
+> - Wily et la Lage : `register.js#knoepfeFuer(ursache, dinge, wer)` ; l'appui `ausfuehren.js#ausfuehren({ ursache, loesung, dinge, eingabe })` ; le retour `zuruecknehmen(zurueck, getan)`.
+> - La page : `LOESEN.zone(ursache, [numéros OBJ])` et `LOESEN.zeile(ursache, d, html, liste)` (seite/loesen.js), déjà posés dans la fenêtre d'une cause et dans la liste d'un cas. À LOTS-VILLE : la carte d'une chose, le Gebäude, « Das brennt ».
+> - `data-do` : `loesung:<Zone>:<id>` · `loesungZ:<Zone>:<Nr>:<id>` · `loesungZurueck:<nr>`.
+
 Ses mots : « le jumeau numérique doit avoir pour chaque cas tous les boutons nécessaires pour pouvoir résoudre les problèmes. À chaque problème posé, le jumeau devrait avoir des alternatives proposées de telle sorte qu'il faut seulement qu'il appuie sur un bouton et ça va … on doit pouvoir tout régler du digital Zwilling … appuyer sur un bouton et tous ceux qui n'ont pas encore envoyé leur Tankbeleg reçoivent un rappel. » Puis : « pareil pour les Leistungsnachweise et pour tous les autres profils, modules et Abteilungen ».
 
 L'exemple qu'il montre : la fenêtre « Tankbeleg fehlt: 19 » (Dran: 6 Personen) n'a que « Alle 58 nach Ursache » et « Schließen ». Aucun bouton n'agit.

@@ -120,3 +120,8 @@ select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnames
 
 -- Z1 · 20261224015700 : attendu « true »
 select exists (select 1 from public.signal_namen_1223() where typ = 'krank_tag_gearbeitet') as name_da;
+
+-- Z1 · 20261224016000 : attendu trois fois « true »
+select (select count(*) = 3 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('zwilling_erinnern_1224', 'zwilling_erinnert_lesen_1224', 'zwilling_erinnern_zurueck_1224')) as portes,
+  position('zwilling_erinnert_erledigt_1224' in pg_get_functiondef('public.glocke_zurueckziehen(text[])'::regprocedure)) > 0 as sortie_reglee,
+  not has_table_privilege('authenticated', 'public.zwilling_erinnert_1224', 'select') as table_fermee;

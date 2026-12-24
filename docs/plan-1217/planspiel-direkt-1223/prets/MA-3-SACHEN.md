@@ -354,7 +354,7 @@ Défaut trouvé en plus : « sag den Mitfahrern, dass … » envoyait l'heure du
 
 ## Les boutons du Mitarbeiter dits à Wily (24.12., branche `c4/ma3-wily-knoepfe-1224`, a59b7276a8c)
 Compte : 62 boutons et gestes de l'app du Mitarbeiter. Une carte : 14 au départ, 22 après le premier morceau, **61 maintenant**. Le 62e, « Ich kann morgen nicht arbeiten », demande d'abord « Bist du krank? », comme avant.
-Dans ces 61, neuf ouvrent le bon endroit au lieu d'écrire : signer, photographier le Leistungsnachweis, déposer un document, changer la langue, le réveil, confirmer un Aushang ou une Aufgabe. C'est la main de la personne qu'il faut.
+Dans ces 61, dix ouvrent le bon endroit au lieu d'écrire : signer, photographier le Leistungsnachweis, déposer un document, changer la langue, le réveil, confirmer un Aushang ou une Aufgabe. C'est la main de la personne qu'il faut.
 
 | Ce qu'on dit | Ce qui part après le « Ja » |
 |---|---|
@@ -369,3 +369,30 @@ Dans ces 61, neuf ouvrent le bon endroit au lieu d'écrire : signer, photographi
 
 Joué au téléphone, 360 px, monde inventé : 16 phrases, 14 « Ja » qui écrivent juste dans la base du banc. Le banc a montré deux défauts, réparés : l'heure lue deux fois arrêtait le « Ja » d'un accident ou d'une panne ; une Rückgabe déjà partie était proposée une seconde fois. Tankgeld sur une Baustelle sans adresse exacte : Wily le dit et envoie à la feuille Tank.
 Essais : 5 464 verts ; cinq fichiers rouges parce que des fichiers docs manquent dans l'arbre de travail, pareils sans ce lot.
+
+## Suite : la tête 6588d11730d (24.12., 23:50, sur c4/zug40-stand-2306)
+La ligne de `unterwegs.js` réglée dans le train 40 est vérifiée avec les 62 boutons : chacun donne sa carte ou ouvre son endroit, sauf « Ich kann morgen nicht arbeiten », qui demande d'abord « Bist du krank? ».
+
+**Pourquoi certains boutons ouvrent l'écran au lieu d'écrire**
+
+| Bouton | Pourquoi |
+|---|---|
+| Leistungsnachweis | il faut la photo du papier signé, sur la bonne Schicht |
+| PSA unterschreiben, Unterweisung, Checkliste | il faut la signature du doigt ou des coches une par une |
+| PSA prüfen | chaque pièce a son état et sa photo |
+| Dokument einreichen | il faut le fichier et la date d'expiration |
+| Wecker | c'est le réveil du téléphone ; l'app donne seulement le fichier de l'agenda |
+| Aushang gelesen, Aufgabe erledigt, Sprache | pas encore de geste chez Wily ; c'est faisable, je les prends ensuite |
+
+**Sans réseau (téléphone, 360 px, clé `ma:zwei_geraete_1224` en plus)**
+
+| Dit sans réseau | Pendant la coupure | Au retour |
+|---|---|---|
+| Verfügbarkeit, Problem, Telefonnummer, Reklamation | rien n'est écrit, « Kein Netz » s'affiche | tout arrive en base |
+| Nachricht an Kollege, an das Team, Unfall, Unterkunft | pareil | tout arrive |
+| Krankenschein avec photo | la photo est choisie au « Ja » et gardée | la Krankmeldung part avec son fichier |
+| Panne, Material (la lecture manque) | la phrase devient un message à la Disposition | le message arrive |
+
+**Phrases neuves** : 238 écrites à la main (dialecte, allemand cassé, corrections en cours de phrase, ordre sans verbe, 3e personne, sécurité). 201 trouvent leur carte du premier coup ; les autres reçoivent surtout une question juste ou « Meinst du … oder … ? ». Une déclaration qu'aucun geste ne reconnaît devient une carte « Nachricht an das Büro », jamais une réponse fausse.
+Joué au téléphone sur cette tête : 6 phrases, 5 justes et écrites en base ; « i kann am samstag schaffe » lisait le plan, réparé au lot suivant.
+Essais : 5 473 verts, 7 rouges. Rejoués sans ce lot : audit-schirm (5 écrans), styles.js 21 440 lignes et trois listes « kraftstoff » de ma2-sprache sont rouges pareil sur le train 40 ; « I'm done with this company » est à MA-1 ; un essai du Glossar et trois fichiers vt-lns ne trouvent pas leurs docs dans l'arbre ; regles-ecran-app-1219 n'est pas jugé : il lisait l'historique git en ligne sans finir, je l'ai arrêté.
