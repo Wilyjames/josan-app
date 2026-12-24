@@ -28,10 +28,10 @@ describe("Parcours 096 · Verwaltung — sondes ⑤ ⑥ ⑧ ⑨ ⑩ ⑪", () => 
     const ab = zeile(B, /📅 \{q\.ablauf/);
     expect(ab).toMatch(/berlinDatum\(q\.ablauf\)/);
   });
-  it("P096-08 : la liste du radar « vor einer geplanten Schicht » se lit en entier (kf-liste ganz)", () => {
+  it("P096-08 : la liste du radar « vor einer geplanten Schicht » se lit en entier jusqu'à quatre dossiers ; plus longue, elle défile dans la boîte commune (Chef, 24.12.2026)", () => {
     const i = V.indexOf("vorschau.dossiers.map");
     expect(i).toBeGreaterThan(0);
-    expect(V.slice(V.lastIndexOf("<div", i), i)).toMatch(/className="kf-liste ganz"/);
+    expect(V.slice(V.lastIndexOf("<div", i), i)).toMatch(/vorschau\.dossiers\.length > 4 \? "kf-liste" : "kf-liste ganz"/);
     expect(lies("styles.js")).toMatch(/\.kf-liste\.ganz\{max-height:none/);
   });
   it("P096-09 : hors ligne, « Dokument gespeichert » n'est jamais dit — l'écran dit que l'envoi attend", () => {
