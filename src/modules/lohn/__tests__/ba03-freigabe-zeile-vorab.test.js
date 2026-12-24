@@ -48,7 +48,7 @@ describe("KlaerungTab : anlegen / verwerfen / zurücknehmen lisent le mois clos,
   const KL = readFileSync(new URL("../klaerung.js", import.meta.url), "utf8");
   it("même phrase que klaerung.js#monatVerriegelt", () => {
     expect(KL).toContain('return zu ? monatSatz(`${tt("Der Monat")} ${monat} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`) : null;');
-    expect(KT).toContain('const zuText = (m) => (m && zuStand[m] ? `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : "");');
+    expect(KT).toContain('const zuText = (m) => (m && zuStand[m] ? monatSatz(`${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`) : "");');
   });
   it("les cinq boutons sont grisés par zuText", () => {
     expect(KT).toContain('data-anker="lohn-klaerung-anlegen" disabled={!!zuText(monat)}');
