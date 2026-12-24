@@ -105,8 +105,8 @@ describe("heures distinctes, temps, apprentissage (R05, R10, R23, R44–R47, R51
     const u = { 3: [...r[3]].reverse(), 4: [...r[4]].reverse() };
     for (const x of [r, u]) { const z = lern(x); expect([z.n, Math.round(z.r * 1000) / 1000]).toEqual([4, -1]); }
   });
-  it("R47 : trois paires ou série constante → non interprétable ; zéro mesuré gardé", () => {
-    expect(lern(R({ 3: M.slice(0, 3).map((m, i) => [m, i]), 4: M.slice(0, 3).map((m, i) => [m, 9 - i]) })).messbar).toBe(false);
+  it("R47 : une paire ou série constante → non interprétable ; zéro mesuré gardé", () => {   // 24.12.2026 : le minimum de 4 paires est parti (ordre du Chef), un lien se dit dès deux semaines
+    expect(lern(R({ 3: M.slice(0, 1).map((m, i) => [m, i]), 4: M.slice(0, 1).map((m, i) => [m, 9 - i]) })).messbar).toBe(false);
     expect(lern(R({ 3: M.map((m) => [m, 50]), 4: M.map((m, i) => [m, i]) })).messbar).toBe(false);
     expect(gliederLernen(R({ 2: [[M[0], 0]] }), {})[2].wochen[0].wert).toBe(0);
   });

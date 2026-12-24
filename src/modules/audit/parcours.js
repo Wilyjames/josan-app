@@ -366,8 +366,8 @@ export function mappeNkIds(nks, mappe) {
 }
 
 /** Le rapport du moteur, pour une Mappe (pas 6) ou pour la vue QM. */
-export function parcoursKennzahlen({ nks = null, ids = null, zeitraum = null, ziel = null, jetzt = null } = {}) {
-  return auditKennzahlen({ ziel, zeitraum, quellen: kennzahlenQuellen({ nks, ids, zeitraum }), jetzt });
+export function parcoursKennzahlen({ nks = null, ids = null, zeitraum = null, ziel = null, jetzt = null, mehr = null } = {}) {   // N6 24.12 : `mehr` = lnDeckung, vorschlaege, von der Karte gelesen
+  return auditKennzahlen({ ziel, zeitraum, quellen: { ...kennzahlenQuellen({ nks, ids, zeitraum }), ...(mehr || {}) }, jetzt });
 }
 
 /** Les quatre-vingt-dix jours de la vue QM, jusqu'à aujourd'hui (Berlin). */
@@ -376,7 +376,7 @@ export function qmZeitraum(heute = null) {
   return { von: berlinTagPlus(h, -89), bis: h };
 }
 
-const AUFTEILUNG_WORT = Object.freeze({ pflicht: "Maßnahmen", rueckgabe: "Rückgaben", kontrolle: "Kontrollen", unbekannt: "ohne Art" });
+const AUFTEILUNG_WORT = Object.freeze({ vertagt: "vertagt", abgelehnt: "abgelehnt", pflicht: "Maßnahmen", rueckgabe: "Rückgaben", kontrolle: "Kontrollen", unbekannt: "ohne Art" });
 const komma = (x) => String(x).replace(".", ",");
 const tage = (x) => `${komma(x)} ${Math.abs(x) === 1 ? "Tag" : "Tage"}`;
 
@@ -385,7 +385,7 @@ const tage = (x) => `${komma(x)} ${Math.abs(x) === 1 ? "Tag" : "Tage"}`;
 export function kennzahlZeile(m) {
   if (!m) return { wert: "—", basis: "" };
   if (m.nichtGemessen) {
-    return { wert: "nicht gemessen", basis: kennzahlOhneWert(m.fehlendeQuelle), stumm: true };
+    return { wert: NIE_ERFASST.includes(m.fehlendeQuelle) ? "noch nicht erfasst" : HIER_NICHT.includes(m.fehlendeQuelle) ? "nicht gezählt" : "nicht gelesen", basis: kennzahlOhneWert(m.fehlendeQuelle), stumm: true };
   }
   const p = m.population || {};
   if (m.einheit === "tage") {

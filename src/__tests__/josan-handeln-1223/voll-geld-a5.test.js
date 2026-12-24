@@ -94,6 +94,17 @@ it("vorschuss-abzug : der offene Rest ; ein Teil nur mit Grund ; mehr als der Lo
   const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(V().abzuege).toMatchObject([{ monat: m, betrag: 50 }]); expect((await ja(b, L)).ok).toBe(false); expect(V().abzuege).toHaveLength(1); const r = await rueckgaengigAusfuehren(lauf, { tueren: Tu(), akteur: { name: "Lo Lohn", rolle: "lohn" } }); expect(r.ok, JSON.stringify(r)).toBe(true); expect(V().abzuege).toEqual([]);
   MEM["state:sonstige_antraege"] = { antraege: [antrag({ status: "genehmigt", betrag: 5000, abzugFaellig: `${m}-15` })] }; expect(grund(await karte("Zieh den Vorschuss von Max Muster vom Lohn ab", { kontext: L }))).toContain("gibt der Lohn dieses Monats nicht her"); ruhig(["Was wird Max Muster abgezogen?", "Wie viel ziehen wir Max Muster ab?"]);
 });
+it("abzug-weg : der neueste Abzug kommt zurück, nur mit Grund ; ohne Abzug sagt die Karte es", async () => {
+  const m = hin(); expect(grund(await ist("Storniere den Abzug von Max Muster: doppelt abgezogen", "abzug-weg", { kontext: L }))).toContain("kein Vorschuss vom Lohn abgezogen"); MEM["state:sonstige_antraege"] = { antraege: [antrag({ status: "genehmigt", abzugFaellig: `${m}-15` })] };
+  const hinB = await karte("Zieh den Vorschuss von Max Muster vom Lohn ab", { kontext: L }); expect((await ja(hinB, L)).ok).toBe(true); expect(V().abzuege).toHaveLength(1);
+  expect(grund(await karte("Storniere den Abzug von Max Muster", { kontext: L }))).toContain("braucht es einen Grund"); const b = await karte("Storniere den Abzug von Max Muster: doppelt abgezogen", { kontext: L }); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen.map((z) => z[0])).toEqual(["Person", "Abzug", "Dein Grund"]);
+  const lauf = await ja(b, L); expect(lauf.ok, rot(lauf)).toBe(true); expect(V().abzuege).toEqual([]); expect(V().abzugStornos).toMatchObject([{ stornoGrund: "doppelt abgezogen" }]); expect((await ja(b, L)).ok).toBe(false);
+  expect((await ist("Nimm den Abzug von Max Muster zurück, weil er doppelt war", "abzug-weg", { kontext: L })).buero.id).toBe("abzug-weg"); ruhig(["Welche Abzüge gibt es?", "Wer hat einen Abzug?"]);
+});
+it("eine Aufgabe ohne Termin geht : « ohne Frist » ; « Frag … nach … » wird eine Frage an die Abteilung", async () => {
+  const a = await karte("Leg eine Aufgabe für die Verwaltung an: Vertrag von Max Muster prüfen", { kontext: L }); expect(a.entwurf.zeilen).toContainEqual(["Bis", "ohne Frist"]); expect(wort(a)).not.toContain("Es fehlt der Termin");
+  const f = bueroBefehl("Frag die Einsatzleitung nach den fehlenden Bestätigungen", { welt: WELT, kontext: L, jetzt: JETZT }); expect(f && f.buero && f.buero.id).toBe("fragen");
+});
 it("lohnabrechnung-da : nur wenn sie abgelegt ist, und als Nachricht an diese Person", async () => {
   hin(); expect(grund(await ist("Schick Max Muster seine Lohnabrechnung", "lohnabrechnung-da", { kontext: L }))).toContain("keine Lohnabrechnung"); MEM["state:lohn"] = [{ id: "a1", maId: "m1", name: "Max Muster", monat: "2026-11" }]; const b = await karte("Schick Max Muster seine Lohnabrechnung für November 2026", { kontext: L });
   expect(b.blockiert, grund(b)).toBe(false); expect(b.auftrag.schritte).toHaveLength(1); expect(b.auftrag.schritte[0]).toMatchObject({ porte: "sende", args: { an: "ma:m1", text: "Deine Lohnabrechnung für November 2026 liegt in der App." } }); expect(grund(await karte("Schick Erika Beispiel ihre Lohnabrechnung", { kontext: L }))).toContain("keine Lohnabrechnung");
@@ -104,3 +115,23 @@ it("datev-datei : nur freigegebene Löhne, dieselbe Datei wie der Knopf ; ohne F
   await ja(await karte(`Gib den Lohn von Erika Beispiel im ${monatText(m)} frei`, { kontext: L }), L); expect((await ja(b, L)).ok).toBe(false); expect(dateien).toHaveLength(1); delete MEM["app:stammdaten"].mitarbeiter[0].datevPersonalnr; queryClient.clear(); expect(grund(await karte(satz, { kontext: L }))).toContain("Personalnummer: Max Muster"); expect((await karte(satz, { kontext: als("teamleiter") })).blockiert).toBe(true); ruhig(["Ist die DATEV-Datei aktuell?", "Wann wurde die DATEV-Datei zuletzt erstellt?"]);
 });
 it("Schließ den November : derselbe Abschluss wie « Schließ den Monat November »", async () => { hin(); for (const s of ["Schließ den November", "Schließ den November ab", "Schließe den November 2026"]) await ist(s, "monat-abschluss"); ruhig(["Ist der November geschlossen?"]); });
+it("ABNAHME-2 : wer einen Vorschuss nicht entscheidet, hört, wer es tut : Lohnbuchhaltung oder Geschäftsführung, nie die Teamleitung", async () => {
+  const { werMacht } = await import("../../modules/assistent/voll1224/werMacht.js"); const { LOHN5_GESTEN } = await import("../../modules/assistent/voll1224/geldLohnA5.js");
+  for (const id of ["vorschuss-ja", "vorschuss-nein"]) { const g = LOHN5_GESTEN.find((x) => x.id === id); for (const d of ["projektmanager", "statistiker", "teamleiter", "einsatzleiter"]) expect(werMacht(g, d).sort(), `${id} ${d}`).toEqual(["chefin", "lohn"]); }
+  for (const d of ["projektmanager", "statistiker", "teamleiter"]) { const b = bueroBefehl("Genehmige den Vorschuss von Max Muster", { welt: WELT, kontext: { ...L, drole: d }, jetzt: JETZT }); expect(b && b.buero && b.buero.fremd, d).toBe(true); }
+});
+
+it("« Gib alle Löhne im November frei » und « Schick allen ihre Lohnabrechnung » sind keine Nachricht an ein Team (kolonneSatz1224.js)", async () => {
+  const { anAlle } = await import("../../lib/assistent/kolonneSatz1224.js");
+  for (const s of ["Gib alle Löhne im November frei", "gib alle löhne im november frei", "Schick allen ihre Lohnabrechnung", "Sende alle Lohnabrechnungen", "Schick alle Rechnungen raus"]) expect(anAlle(s), s).toBe(false);
+  for (const s of ["Sag allen Bescheid", "Sag allen in Hanau, dass wir später kommen", "Informiere alle Kollegen", "Schreib dem Team"]) expect(anAlle(s), s).toBe(true);
+});
+it("ein Auftrag der Lohnbuchhaltung mit Grund wird nicht als fehlendes Werkzeug gelesen", async () => {
+  const { unterwegs } = await import("../../modules/assistent/unterwegs.js"); const { istLohnOrdre } = await import("../../modules/assistent/voll1224/geldLohnA5.js");
+  expect(istLohnOrdre("Zieh Max Muster im November 50 Euro ab: Werkzeug verloren")).toBe(true);
+  expect(unterwegs("Zieh Max Muster im November 50 Euro ab: Werkzeug verloren", { welt: { data: { stammdaten: { mitarbeiter: [{ id: "m1", name: "Max Muster" }] }, weeks: [] } }, kontext: { drole: "lohn", person: { name: "Lo Lohn" } }, faden: [] })).toBeNull();
+});
+it("nach einem ausgeführten Auftrag liest die nächste Frage neu, nicht die Lesung von vor einer Minute", async () => {
+  const { fragenVorrat } = await import("../../modules/assistent/wissen/fragenLaden.js"); let n = 0; const v = fragenVorrat({ quellen: { antraege: async () => ++n }, pause: 0 }); const l = [{ name: "antraege", schluessel: "antraege", marke: "m" }];
+  await v.holen(l, {}, null); expect(v.welt.antraege.wert).toBe(1); await v.holen(l, {}, null); expect(v.welt.antraege.wert).toBe(1); v.nachAuftrag(); expect(v.welt.antraege).toBeUndefined(); await v.holen(l, {}, null); expect(v.welt.antraege.wert).toBe(2);
+});

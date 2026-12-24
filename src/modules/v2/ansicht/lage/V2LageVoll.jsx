@@ -107,7 +107,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
             <div className="v2e-reihe"><VerdiktChip v={{ id: e.id, zustand: e.zustand }} /><b>{tt("Baustelle")} {e.ort}</b><span className="v2e-id" {...kennungAttr(e.id)}>{kennungText(kennungTextOhne(e.kurz))}</span></div>
             <dl className="v2l-dl">
               <dt>{tt("Zeit")}</dt><dd>{e.zeit || tt("nicht gelesen")}</dd>
-              <dt>{tt("Offene Rolle")}</dt><dd>{tt(e.rolle)}</dd>
+              <dt>{tt(e.rolleTitel || "Offene Rolle")}</dt><dd>{tt(e.rolle)}</dd>
               <dt>{tt("Zeit bleibt")}</dt><dd data-v2l-frist="">{tt(e.frist)}</dd>
               <dt>{tt("Zuständig · Vertretung")}</dt><dd>{tt(e.zustaendig)}</dd>
               <dt>{tt("Reihenfolge")}</dt><dd>{tt(e.regel || "—")}</dd>

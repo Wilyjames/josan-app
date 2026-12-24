@@ -30,6 +30,9 @@ const MESSUNG = { gelesen: true, seit: "2026-12-01", quellen: {}, lokal: {} };
 afterEach(() => { vi.resetModules(); });
 const ERWARTET_15 = [["a1", "plan", 0], ["a4", "plan", 0], ["a3", "spaet", 1]];   // a1 : Frist du plan atteinte le 15.12 ; a4 : Schicht passée ; a3 : Frist fixe dépassée
 
+// A1 (24.12.2026) : les mots changés de la vue (« nach 2 Werktagen », « hängen daran ») entrent dans la capture d'hier ; le reste à l'octet.
+const neueWorte = (x) => { const o = JSON.parse(x); for (const [k, v] of Object.entries(o)) { v.html = v.html.replace(/((?:Frist: |Frist )?nach (?!1 )\d+ (?:Werktage|Tage))(?!n)/g, "$1n"); if (k.startsWith("premium")) v.html = v.html.replaceAll("nach freigegebenen Stunden", "nach Stunden, die daran hängen").replaceAll("werden frei", "hängen daran").replaceAll("Std. frei", "Std. hängen daran"); } return JSON.stringify(o); };
+
 async function szene(karte, { heute = "2026-12-14", messung = true } = {}) {
   vi.resetModules();
   const F = await import("../../../../data/backendFlag.js");
@@ -52,7 +55,7 @@ describe("① clé AUS : octet (modèle et rendu)", () => {
     const out = {};
     for (const f of FAELLE) { const { r, html } = await szene(karte(f), { heute: f.heute, messung: f.mess }); out[name(f)] = { r: JSON.parse(JSON.stringify(r)), html }; }
     if (process.env.ORDNUNG_CAPTURE) { fs.writeFileSync(process.env.ORDNUNG_CAPTURE, JSON.stringify(out, null, 1)); return; }
-    expect(out).toEqual(JSON.parse(fs.readFileSync(FIX, "utf8")));
+    expect(out).toEqual(JSON.parse(neueWorte(fs.readFileSync(FIX, "utf8"))));
     for (const v of ["aus", "AN", "1"]) {
       const f = FAELLE[0]; const { html } = await szene(karte(f, { [KEY]: v }), { heute: f.heute });
       expect(html, v).toEqual(out[name(f)].html);
@@ -65,20 +68,20 @@ describe("② clé AN : la règle est dite, l'ordre ne change pas", () => {
     for (const f of FAELLE.filter((x) => x.mess)) {
       const aus = await szene(karte(f), { heute: f.heute }), an = await szene(karte(f, { [KEY]: "an" }), { heute: f.heute });
       expect(an.r.aktionen.map((a) => a.id), name(f)).toEqual(aus.r.aktionen.map((a) => a.id));
-      expect(an.html, name(f)).toContain("Reihenfolge: 1. Frist aus dem Plan erreicht (die Schicht steht bevor, nicht mehr nachholbar) · 2. Frist überschritten · 3. im Takt.");
+      expect(an.html, name(f)).toContain("Reihenfolge: 1. was vor der nächsten Schicht geregelt sein muss · 2. was über der Frist liegt oder keine Frist hat · 3. was noch Zeit hat.");
       expect(an.html, name(f)).toContain('data-ordnung-regel=""');
-      expect(an.html, name(f)).toContain("nach Dringlichkeit, dann freigegebenen Stunden");
+      expect(an.html, name(f)).toContain(f.premium ? "nach Dringlichkeit, dann nach Stunden" : "nach Dringlichkeit, dann freigegebenen Stunden");
       if (process.env.ORDNUNG_BILD && f.heute === "2026-12-15") { fs.writeFileSync(`${process.env.ORDNUNG_BILD}/an-${f.premium ? "premium" : "einfach"}.html`, an.html); fs.writeFileSync(`${process.env.ORDNUNG_BILD}/aus-${f.premium ? "premium" : "einfach"}.html`, aus.html); }
     }
     const { r } = await szene({ [MESS]: "an", [KEY]: "an" }, { heute: "2026-12-15" });
     expect(r.aktionen.map((a) => [a.id, a.ordnung.art, a.ordnung.rang])).toEqual(ERWARTET_15);
     expect(r.aktionen[0]).toMatchObject({ id: "a1", ordnung: { rang: 0, art: "plan", frist: "2026-12-15", schicht: "2026-12-16" } });
     const { html } = await szene({ [MESS]: "an", [KEY]: "an" }, { heute: "2026-12-15" });
-    expect(html).toContain("Stufe 1 · Frist aus dem Plan am 15.12.2026 erreicht · Schicht am 16.12.2026");
+    expect(html).toContain("Frist aus dem Plan am 15.12.2026 erreicht · Schicht am 16.12.2026");
   }, 120000);
-  it("Messung AUS : la règle dit « nach freigegebenen Stunden » et que l'urgence n'est pas mesurée", async () => {
+  it("Messung AUS : la règle dit « die meisten Stunden » et que l'urgence n'est pas mesurée", async () => {
     const { html, r } = await szene({ [KEY]: "an" }, { messung: false });
-    expect(r.ordnungRegel).toBe("Reihenfolge: Nach freigegebenen Stunden. Die Dringlichkeit ist hier nicht gemessen.");
+    expect(r.ordnungRegel).toBe("Reihenfolge: die meisten Stunden. Die Dringlichkeit ist hier nicht gemessen.");
     expect(html).toContain("Die Dringlichkeit ist hier nicht gemessen.");
   }, 60000);
 });

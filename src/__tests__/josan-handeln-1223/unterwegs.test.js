@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 const an = vi.hoisted(() => ({ wert: true }));
 vi.mock("../../modules/assistent/handelnKonto.js", async (o) => ({ ...(await o()), kontoHandelnAn: () => an.wert }));
-const { unterwegs, kurzGesagt, ergebnisGesagt, fertigGelesen, ausNebensatz, ortImSatz } = await import("../../modules/assistent/unterwegs.js");
+const { unterwegs, fragtZurueck, kurzGesagt, ergebnisGesagt, fertigGelesen, ausNebensatz, ortImSatz } = await import("../../modules/assistent/unterwegs.js");
 const { emptyBlock } = await import("../../lib/woche.js"); const { teamAmTag } = await import("../../modules/assistent/handelnEmpfaenger.js");
 
 const JETZT = new Date("2026-12-24T05:00:00Z");   // Donnerstag
@@ -56,5 +56,6 @@ describe("Wily unterwegs", () => {
     expect(ergebnisGesagt({ befehl: {}, lauf: { ok: true } })).toBe("Erledigt."); expect(ergebnisGesagt({ befehl: {}, lauf: { ok: false, refus: { text: "Der Server hat nicht geantwortet." } } })).toBe("Nicht erledigt. Der Server hat nicht geantwortet."); expect(ergebnisGesagt({ befehl: {}, stand: "offen" })).toBe(""); expect(kurzGesagt({ f: { art: "refus", saetze: [{ text: "Gehört nicht zu dir.", kopf: true }] } }, { fragt: true })).toBe("Gehört nicht zu dir. Soll ich fragen?");
   });
   it("un ordre du Lohn n'est pas une nouvelle dictée", () => { for (const q of ["Gib den Lohn von Dario Beispiel frei", "Schick Dario Beispiel seine Lohnabrechnung", "Schicke Dario Beispiel die Lohnabrechnung für November"]) expect(u(q), q).toBeNull(); expect(u("Schick Dario Beispiel eine Nachricht")).toBeTruthy(); expect(u("Sag Dario Beispiel, dass die Lohnabrechnung später kommt")).toBeTruthy(); });
+  it("après une question de Josan, le micro se rouvre ; après une réponse, non", () => { const r = u("Dario Beispiel ist heute krank"); expect(fragtZurueck(kurzGesagt({ f: r.f }))).toBe(true); expect(fragtZurueck("Erledigt.")).toBe(false); expect(fragtZurueck(kurzGesagt({ befehl: { titel: "Nachricht senden", auftrag: {}, entwurf: { zeilen: [["An", "A"]] }, pruefungen: [] } }))).toBe(true); });
   it("petits lecteurs", () => { expect(ausNebensatz("dass er morgen kommt.")).toBe("er kommt morgen"); expect(ortImSatz("in Probeheim", ["Probeheim Nord", "Probeheim Süd"]).mehrere).toHaveLength(2); });
 });

@@ -11,7 +11,7 @@ const sicher = (f) => { try { return f(); } catch (e) { console.warn("[controlli
 export function MonatInfo({ zeitraum, liste, plan, agg, istVon, drole, goto, children }) {
   const lage = controllingInfoAn() ? sicher(() => {
     const je = {}; for (const e of liste) if (e.gm) { const k = `${e.gm}|${e.date.getFullYear()}-${e.date.getMonth()}-${e.date.getDate()}`; (je[k] = je[k] || []).push(e); }
-    return { ...monatLage({ liste, plan, zeitraum, heute: heuteIso(), ohneIst: istVon ? (e) => !istEinsatz(e, istVon(e), e.date).ist : null, doppel: Object.values(je).filter((l) => l.length > 1).flat() }),
+    return { ...monatLage({ liste, plan, zeitraum, heute: heuteIso(), ohneIst: istVon ? (e) => !istEinsatz(e, istVon(e), e.date).ist : null, gemeldet: istVon ? (e) => { const r = istVon(e); return !!(r && r.von && r.bis); } : null, doppel: Object.values(je).filter((l) => l.length > 1).flat() }),
       zahlen: [{ was: "Mitarbeiter im Einsatz", wert: agg.maN }, { was: "Baustellen", wert: Object.keys(agg.perB).length }, { was: "Einsätze automatisch geplant", wert: agg.autoN, von: agg.count }] };
   }) : null;
   return <>{children}<InfoLage lage={lage} drole={drole} goto={goto} /></>;

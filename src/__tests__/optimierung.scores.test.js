@@ -138,7 +138,7 @@ describe("§8.2 — le Lohn-Prüfassistent : les dix anomalies", () => {
     const a = lohnAnomalien([Z({ schichten: [
       { datum: "2026-08-03", baustelle: "Speyer Bf", stunden: 6 },
       { datum: "2026-08-03", baustelle: "Speyer Bf", stunden: 6 }] })]);
-    expect(a.find((x) => x.typ === "doppelte_stunden").text).toContain("2026-08-03");
+    expect(a.find((x) => x.typ === "doppelte_stunden").text).toContain("03.08.2026");
   });
   it("deux Schichten différentes le même jour restent légitimes", () => {
     const a = lohnAnomalien([Z({ schichten: [

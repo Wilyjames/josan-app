@@ -170,7 +170,7 @@ const KEINE_FRAGE = (s) => !/\?\s*$/u.test(s) && !/^(?:wer|wann|wo|was|welche\S*
 const FG = { auftrag: "fahrgemeinschaft-zusammenstellen", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"] };
 export const FG_GESTEN = Object.freeze([
   { id: "fg_autos", titel: "Autos zusammenstellen", ...FG, re: /^(?:bitte\s+)?(?:stell\S*\s+.*\b(?:autos?|fahrgemeinschaft(?:en)?|fahrten)\b.*\bzusammen\b|(?:bild|organisier|mach|erstell)\S*\s+.*\b(?:autos|fahrgemeinschaften|fahrten)\b|(?:verteil|teil)\S*\s+.*\bautos\b)/iu, passt: KEINE_FRAGE, lesen: (o) => autosLesen(o) },
-  { id: "fg_woche", titel: "Fahrten vorbereiten", ...FG, re: /^(?:bitte\s+)?(?:bereite?|plane?)\s+.*\b(?:autos|fahrgemeinschaften|fahrten)\b/iu, passt: KEINE_FRAGE, lesen: (o) => autosLesen(o, { woche: true }) },
+  { id: "fg_woche", titel: "Fahrten vorbereiten", ...FG, re: /^(?:bitte\s+)?(?:bereite?|plane?)\s+(?!hat|ist|wurde)\S.*\b(?:autos|fahrgemeinschaften|fahrten)\b/iu, passt: KEINE_FRAGE, lesen: (o) => autosLesen(o, { woche: true }) },
   { id: "fg_pruefen", titel: "Fahrten dem Plan anpassen", ...FG, re: /^(?:bitte\s+)?(?:(?:prüf|kontrollier|korrigier|aktualisier|pass|gleich)\S*|bring)\s+.*\b(?:fahrten|fahrt|fahrgemeinschaft(?:en)?|autos)\b/iu, passt: (s) => KEINE_FRAGE(s) && !/\b(?:tank|beleg|kraftstoff|rechnung|kosten|unterkunft)/iu.test(s), lesen: pruefenLesen },
 ]);
 export const FG_LESEN = Object.freeze({ fahrtWelt });

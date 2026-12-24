@@ -176,7 +176,7 @@ it("la même demande en français, en turc et en polonais : la même carte, la m
 it("une phrase du plan passe au Planungsassistent ; ce qui n'est pas lu se dit et rien ne part", async () => {
   const a = await geraet("eva", { breite: 768, hoehe: 1024, param: "&ist=0" }); await frage(a, "Kopiere die Woche auf die nächste"); await a.waitForSelector(A("assistent.befehl.ja")); await bild(a, "s2-woche-kopieren-768");
   await a.click(A("assistent.befehl.ja")); await a.waitForTimeout(400); expect(await a.evaluate(() => [window.__geoeffnet, sessionStorage.getItem("josan:plan-satz")])).toEqual([{ view: "plan" }, "Kopiere die Woche auf die nächste"]);
-  await frage(a, "Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen"); await a.waitForTimeout(500); expect(await a.locator(A("assistent.befehl")).last().innerText()).toContain("Es fehlt der Termin"); expect(await a.locator(A("assistent.befehl")).last().getAttribute("data-auftrag")).toBe("aufgabe-zuweisen:vorbereitet");
+  await frage(a, "Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen"); await a.waitForTimeout(500); expect(await a.locator(A("assistent.befehl")).last().innerText()).toContain("ohne Frist");   // A5 24.12 : une Aufgabe sans date se fait, « ohne Frist »
   await a.context().close();
 }, 180000);
 

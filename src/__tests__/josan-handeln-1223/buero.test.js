@@ -37,7 +37,8 @@ beforeEach(() => {
 });
 
 it("AUS, sans profil, ou une autre phrase : null, et les portes sont celles d'hier", () => {
-  for (const s of ["Erinnere mich an die Ist-Zeiten", "Wie viele Tankbelege fehlen?", "Fordere die Unterschrift des Kunden an.", "Fordere den Führerschein von Max an", "Wer fragt die Verwaltung?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }), s).toBeNull();
+  expect(bueroBefehl("Fordere die Unterschrift des Kunden an.", { welt: WELT, kontext: M, jetzt: JETZT }).buero.id).toBe("unterschrift");   // 24.12 : la demande va à qui porte le Leistungsnachweis sur place, plus « Empfänger unbekannt »
+  for (const s of ["Erinnere mich an die Ist-Zeiten", "Wie viele Tankbelege fehlen?", "Fordere den Führerschein von Max an", "Wer fragt die Verwaltung?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }), s).toBeNull();
   expect(bueroBefehl("Fordere die fehlenden Ist-Zeiten an.", { welt: WELT, kontext: { drole: null } })).toBeNull();
   delete KARTE["josan:zwilling_eins_1223"]; const t = {};
   expect(bueroBefehl("Fordere die fehlenden Ist-Zeiten an.", { welt: WELT, kontext: M })).toBeNull(); expect(mitBueroTueren(t)).toBe(t);
@@ -75,7 +76,7 @@ describe("demander ce qui manque", () => {
     expect(grund(await karte("Fordere die Ist-Zeiten von Stefan an"))).toContain("Mehrere Personen heißen so: Stefan");
     const n = await karte("Fordere die fehlenden Ist-Zeiten an", { lesen: { ist: async () => null } }); expect(n.blockiert).toBe(true); expect(grund(n)).toContain("nicht gelesen");
     expect(grund(await karte("Fordere die fehlenden Ist-Zeiten der KW 20 an"))).toContain("nicht geladen");
-    expect(grund(await karte("Fordere die fehlenden Tankbelege an"))).toContain("nicht gelesen");
+    expect(grund(await karte("Fordere die fehlenden Tankbelege an"))).toBe("Kein Tankbeleg fehlt.");   // N3 : pas chargé, Josan lit lui-même ; la base du banc est vide
   });
   it("déjà demandé aujourd'hui, sans compte : dit, et le retour ne touche pas la demande d'avant", async () => {
     const b = await karte("Fordere die fehlenden Ist-Zeiten an.");

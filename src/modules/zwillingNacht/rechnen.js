@@ -1,0 +1,56 @@
+// ============================================================
+//  24.12.2026 · T3 — DER ZWILLING PROBT MORGEN : LE CALCUL, À CÔTÉ ET APRÈS L'AFFICHAGE.
+//  L'entrée est celle de la page du Zwilling et de la carte « Plan senden » (einsatzsteuerung/besterPlan/rechnen.js) : l'état que l'app
+//  a déjà lu, complété par sa porte « Zusatz » (véhicules, lits, trajets). Puis probe.js, dans un Worker ; sans Worker, dans la page,
+//  une panne après l'autre, en rendant la main entre deux. Rien n'est écrit sur le serveur, rien n'y est lu de plus.
+// ============================================================
+export const WORKER_MAX_MS = 90000;
+let fabrik = () => new Worker(new URL("./probe.worker.js", import.meta.url), { type: "module" });
+/** Pour les essais : la fabrique du Worker ; null = pas de Worker. */
+export function _workerFabrik(f) { const alt = fabrik; fabrik = f; return () => { fabrik = alt; }; }
+
+/** Un message au Worker → { wert, ms } | null (pas de Worker, entrée qui ne se copie pas, panne, délai). */
+async function imHintergrund(auftrag, { maxMs = WORKER_MAX_MS } = {}) {
+  let w = null, uhr = null;
+  try {
+    if (!fabrik || typeof Worker === "undefined") return null;
+    const [SK, WT] = await Promise.all([import("../../lib/schalterKarte.js"), import("../v2/anschluss/werkzeugTor.js")]);
+    return await new Promise((ja) => {
+      try {
+        w = fabrik(); w.onmessage = (e) => { const d = e.data || {}; if (d.nr === 1) ja(d.fehler || !d.wert ? null : { wert: d.wert, ms: d.ms }); }; w.onerror = () => ja(null); w.onmessageerror = () => ja(null);
+        uhr = setTimeout(() => ja(null), maxMs);
+        w.postMessage({ nr: 1, ...auftrag, karte: { ...SK.readFromKarte() }, werkzeuge: Object.keys(WT.v2Werkzeuge()) });
+      } catch { ja(null); }
+    });
+  } catch { return null; } finally { clearTimeout(uhr); if (w) try { w.terminate(); } catch { /* déjà parti */ } }
+}
+
+/** L'entrée de cette minute, comme la ville : → { EIN, stand } | null (l'état de l'app n'est pas là). */
+export async function eingangHolen({ jetzt = Date.now() } = {}) {
+  const [AS, EI, TL, KG, ZF] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
+    import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js")]);
+  try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[nacht-probe] Zusatz nicht gelesen", e); }
+  const stand = AS.appStand();
+  if (!stand || !Array.isArray(stand.weeks)) return null;
+  return { EIN: EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), stand };
+}
+
+/** Les pannes de `tag` (défaut : demain) → { probe, stand, ms, wo: "worker" | "seite" } | null. */
+export async function probeHolen({ jetzt = Date.now(), tag = null } = {}) {
+  const e = await eingangHolen({ jetzt });
+  if (!e) return null;
+  const h = await imHintergrund({ EIN: e.EIN, tag });
+  if (h) return { probe: h.wert, stand: e.stand, ms: h.ms, wo: "worker" };
+  const P = await import("./probe.js"), t0 = Date.now(), lauf = P.probeLauf(e.EIN, { tag });
+  for (;;) { const s = lauf.next(); if (s.done) return { probe: s.value, stand: e.stand, ms: Date.now() - t0, wo: "seite" }; await new Promise((ok) => setTimeout(ok, 0)); }
+}
+
+/** AU MOMENT de la panne : le plan gardé, rejoué avec l'état de cette minute → { gelesen, plan, gleich, satz, ergebnis, stand } | null. */
+export async function planNeuPruefen(plan, { jetzt = Date.now() } = {}) {
+  const e = await eingangHolen({ jetzt });
+  if (!e) return null;
+  const h = await imHintergrund({ EIN: e.EIN, plan });
+  if (h) return { ...h.wert, stand: e.stand };
+  await new Promise((ok) => setTimeout(ok, 0));
+  return { ...(await import("./probe.js")).planPruefenMitErgebnis(e.EIN, plan), stand: e.stand };
+}

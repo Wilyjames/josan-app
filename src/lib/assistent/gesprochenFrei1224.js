@@ -39,7 +39,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B(`welche baustelle (?:ist|war|kostet|kostete)${ZEIT}(?: die| am)? (?:teuerste|teuersten|meisten|meiste geld|am teuersten)${ZEIT}|(?:welche baustelle|was) kostet(?: uns)?${ZEIT} am meisten(?: geld)?${ZEIT}`, Z("wi-f15", "teuerste$1$2$3$4")),
   B("wie viele (?:kilometer|km) (?:sind|haben|fahren) (?:wir|alle|unsere autos)(?: .*)?(?: gefahren| zurückgelegt)?", Z("koo-f7", "kilometer")),
   // Unterkunft
-  P(`wie lange (?:bleibt|wohnt|schläft|ist) (.+?)(?: noch| dort| da| in der unterkunft)+`, Z("unt-f3", "〔$1〕"), 1),
+  P(`wie lange (?:bleibt|wohnt|schläft|ist) (.+?)(?: noch| dort| da| in der unterkunft)+`, Z("unt-f3", "bis 〔$1〕"), 1),
   P(`(?:zieht|ziehen) (.+?)${ZEIT} aus`, Z("unt-f3", "〔$1〕$2"), 1),
   B(`wer zieht(?: aus)? ?(?:am )?(\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?)?${ZEIT}(?: aus)? (?:bei|in|von) (.+?)(?: aus)?`, Z("frei-f9", "auszug $1$2 〔$3〕")),
   B(`(?:welche|gibt es|haben wir) (?:schäden|mängel|einen schaden)(?: gibt es| haben wir| sind offen)?(?: in den (?:unterkünften|wohnungen|häusern))?`, Z("frei-f9", "schaden"), ["unterkunft"]),

@@ -6,6 +6,7 @@
 //  Un profil qui ne voit pas les montants reçoit des blocs sans montant (direkt/ohneBetraege.js) : retirés ICI, avant tout envoi.
 //  Bild (ce que Host.jsx montre) : { phase: 'laden' | 'seite' | 'fehler', src, grund, anteil }   anteil : part du premier passage déjà lue, 0 à 1
 // ============================================================
+import { harmlos } from "./harmlos.js";
 import { nameVon, OHNE_FRAGE } from '../direkt/nachfrage.js'
 import { nachricht, vonSeite, startFehlt, oeffnetOhnePlan, bloeckeVon, iso, SEITE, BLOECKE } from './protokoll.js'
 import { stueckeFuellen } from './stuecke.js'
@@ -14,7 +15,8 @@ import { aufAltePlaetze } from './plaetze.js'
 import { entpacken } from './letzte.js'
 import { textVon } from './texte.js'
 import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
-import { ichVonSeite } from '../direkt/ich.js'
+import { ichVonSeite, profileVonSeite } from '../direkt/ich.js'
+import { wegeMessenAnstossen } from '../direkt/wegeMessen1224.js'
 import { dranSeite } from '../direkt/dranSeite.js'
 import { wegeSeite } from '../direkt/teile/wege.js'
 
@@ -44,7 +46,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   const hat = {}   // le texte de chaque bloc que la page a déjà
   let bild = { phase: 'laden', src: null, grund: null, anteil: 0 }
   const setz = (x) => { if (!lebt) return; bild = { ...bild, ...x }; zeige(bild) }
-  const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(nachricht(art, rest), ursprung); return true }
+  const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(harmlos(nachricht(art, rest)), ursprung); return true }
   const weg = () => { if (!fremd()) return false; if (lebt) schliessen(); return true }   // die Stadt des einen bleibt nicht vor dem anderen stehen
   /** 'live' : chaque changement arrive tout de suite · 'minute' : le canal rapide est fermé, mais l'app lit (chaque minute, tout) · 'weg' : pas de réseau, ou le serveur ne répond pas */
   const netzArt = (n) => (n === 'offline' || serverWeg ? 'weg' : n === 'live' ? 'live' : liest || (gutAm && Date.now() - gutAm < GUT_MS) ? 'minute' : 'weg')
@@ -93,6 +95,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       b.d3 = { ...mitR(d3), ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
       jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}), ...(ohnePlan ? { ohnePlan: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = textVon(b[k])
       if (w && !p.erst && !ohnePlan) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
+      if (!p.erst && !ohnePlan) wegeMessenAnstossen({ profile: profileVonSeite(ich.k), weiter: () => lebt })   // N8, 24.12. : les distances qui manquent se mesurent après la lecture (clé éteinte : rien)
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
       senden(jetzt); if (ablage && !p.erst && !p.halb && !ohnePlan) ablage.ablegen(jetzt).catch(() => {})
     },

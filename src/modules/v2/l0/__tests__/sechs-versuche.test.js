@@ -209,13 +209,16 @@ describe("e · fehlende Wochen kehren ein Ergebnis um (R46–R47)", () => {
     expect(wochenPaare([...reihe(BEST)].reverse(), [...reihe(NACHW)].reverse()).r).toBe(-1);
     expect(r.text).toBe("4 gemeinsame Wochen · hängt negativ zusammen · kleine Stichprobe, keine Wirkung belegt");
   });
-  it("② L0 R47 : gemessene Null bleibt, Jahr zählt, 3 Paare oder konstante Reihe → nicht messbar", () => {
+  it("② L0 R47 : gemessene Null bleibt, Jahr zählt ; 3 Paare werden gemessen (24.12.: kein Minimum von 4 mehr), 1 Paar oder konstante Reihe → nicht messbar", () => {
     const a = [{ montag: "2025-12-15", wert: 1 }, { montag: "2026-12-14", wert: 0 }, { montag: "2026-12-07", wert: 5 }, { montag: "2026-11-30", wert: 7 }];
     const b = [{ montag: "2026-12-14", wert: 3 }, { montag: "2026-12-07", wert: 2 }, { montag: "2026-11-30", wert: 1 }];
     const r = wochenPaare(a, b);
     expect(r.paare.find((p) => p.woche === "2026-W51")).toEqual({ woche: "2026-W51", a: 0, b: 3 });
     expect(r.ausgeschlossen).toEqual([{ woche: "2025-W51", grund: "B fehlt" }]);
-    expect(r.zustand).toBe("zu_wenig");
+    expect([r.zustand, r.n]).toEqual(["gemessen", 3]);
+    expect(r.r).toBeLessThan(0);
+    const eins = wochenPaare(a.slice(0, 2), b.slice(0, 1));
+    expect([eins.zustand, eins.n, eins.r, eins.text]).toEqual(["zu_wenig", 1, null, "1 gemeinsame Woche · ein Zusammenhang zeigt sich erst ab der zweiten Woche"]);
     expect(wochenPaare(reihe([5, 5, 5, 5, 5, 5]), reihe([1, 2, 3, 4, 5, 6])).zustand).toBe("flach");
   });
 });

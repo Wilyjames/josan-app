@@ -53,7 +53,9 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
   }
 
   const km = +d.km || 0;
-  const kmProTag = einsatzTage > 0 ? R2(km / einsatzTage) : null;
+  // N6 24.12 : Kilometer aus Tankanfragen sind nur ein Teil der Fahrten. Sie werden genannt, aber kein Urteil je Tag oder je km daraus gemacht.
+  const teil = d.kmFahrten > 0; if (teil && km > 0) add(0, `${String(R2(km)).replace(".", ",")} km in ${anzahlText(d.kmFahrten, "erfassten Fahrt", "erfassten Fahrten")}`);
+  const kmProTag = !teil && einsatzTage > 0 ? R2(km / einsatzTage) : null;
   if (kmProTag != null && km > 0) {
     if (kmProTag < R.kmProTagNiedrig) add(-10, `nur ${kmProTag} km je Einsatztag`);
     else add(5, `${kmProTag} km je Einsatztag`);
@@ -70,7 +72,7 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
   }
 
   const kostenMonat = +d.kostenMonat || 0;
-  const kostenProKm = km > 0 && kostenMonat > 0 ? R2(kostenMonat / km) : null;
+  const kostenProKm = !teil && km > 0 && kostenMonat > 0 ? R2(kostenMonat / km) : null;
   if (kostenProKm != null) {
     if (kostenProKm > R.kostenProKmHoch) add(-20, `${euro(kostenProKm)} je km — über dem Richtwert`);
     else add(10, `${euro(kostenProKm)} je km`);
@@ -273,8 +275,10 @@ export const EFFIZIENZ_LUECKEN = Object.freeze({
 /** Quels criteres manquent pour CE vehicule (`daten` tel que bati ci-dessous). */
 export function effizienzLuecken(daten = {}) {
   const d = daten || {};
-  return Object.keys(EFFIZIENZ_LUECKEN).filter((k) => d[k] == null).map((k) => EFFIZIENZ_LUECKEN[k]);
+  return Object.keys(EFFIZIENZ_LUECKEN).filter((k) => d[k] === undefined).map((k) => EFFIZIENZ_LUECKEN[k]);
 }
+/** N6 24.12. — gelesen, aber nichts eingetragen (null) : ein anderes Wort als « nicht gelesen » (undefined). */
+export const effizienzLeer = (daten = {}) => Object.keys(EFFIZIENZ_LUECKEN).filter((k) => (daten || {})[k] === null).map((k) => EFFIZIENZ_LUECKEN[k]);
 
 // ============================================================
 //  BUGS-947 S137-6 — UN JOUR D AFFECTATION N EST PAS UN MOIS ENTIER.
@@ -378,7 +382,7 @@ export function effizienzAnzeige(fahrzeug, daten, regeln = null, opt = {}) {
   // disait « Unwirtschaftlich · −25 Punkte · kaum genutzt » de la voiture qu'on remet en état.
   if (fahrzeug && fahrzeug.status === "werkstatt")
     return { fahrzeugId: fahrzeug.id, kennzeichen: fahrzeug.kennzeichen || "", punkte: [{ p: 0, grund: "steht in der Werkstatt" }], summe: 0, stufe: "werkstatt",
-      auslastung: null, kmProTag: null, verbrauchEcht: null, kostenProKm: null, sitzQuote: null, wort: "Nicht bewertet", luecken: [] };
+      auslastung: null, kmProTag: null, verbrauchEcht: null, kostenProKm: null, sitzQuote: null, wort: "Nicht bewertet", luecken: [], leer: [] };
   const e = fahrzeugEffizienz(fahrzeug, daten, regeln, opt);
-  return { ...e, wort: EFFIZIENZ_WORT[e.stufe], luecken: effizienzLuecken(daten) };
+  return { ...e, wort: EFFIZIENZ_WORT[e.stufe], luecken: effizienzLuecken(daten), leer: effizienzLeer(daten) };
 }

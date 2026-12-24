@@ -143,7 +143,7 @@ export function kostenBefund({ posten = [], einsaetze = [], heute = "", von = ""
     if (ton === "rot" || ton === "orange") auffaellig += 1;
     return {
       key: x.b, _w: x.prog || x.gem, tag: luecke ? "–" : String(x.pt), klein: x.pt === 1 ? "Tag geplant" : "Tage geplant", wer: x.b,
-      was: `gemessen ${eur0(x.gem)} · Prognose ${x.prog != null ? eur0(x.prog) : "nicht gemessen"}`, grund, warum, ton,
+      was: `gemessen ${eur0(x.gem)} · ${x.prog != null ? `Prognose ${eur0(x.prog)}` : x.gem > 0 ? "Prognose braucht einen Einsatztag" : "noch keine Kosten eingetragen"}`, grund, warum, ton,
     };
   }));
   const gem = liste.reduce((s, x) => s + x.gem, 0), prog = liste.reduce((s, x) => s + (x.prog || 0), 0);
@@ -158,7 +158,7 @@ export function kostenBefund({ posten = [], einsaetze = [], heute = "", von = ""
     sub: `Gemessen ${kurz(von)}–${kurz(heute)} (${quelle}). Prognose aus den gemessenen Kosten je Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.`,
     zahlen: [
       { n: eur0(gem), text: "gemessen", ton: "info" },
-      { n: ohneProg ? "–" : eur0(prog), text: ohneProg ? "Prognose 8 Wochen — nicht gemessen" : `Prognose 8 Wochen${teilProg}`, ton: "info" },
+      { n: ohneProg ? "–" : eur0(prog), text: ohneProg ? "Prognose 8 Wochen: noch keine Kosten eingetragen" : `Prognose 8 Wochen${teilProg}`, ton: "info" },
       { n: auffaellig, text: "auffällig", ton: auffaellig ? "rot" : "ok" },
     ],
     zeilen,

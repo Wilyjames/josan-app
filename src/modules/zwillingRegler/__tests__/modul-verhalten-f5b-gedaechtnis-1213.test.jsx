@@ -146,7 +146,7 @@ describe("berichte et gfcockpit : la cause et la chaîne", () => {
     expect(b.titel).toMatch(/^22,5 Std\. fehlen in der Kette dieser Woche — Engpass: Nachgewiesen/);
     expect(b.zeilen[0]).toMatchObject({ ton: "rot", tag: "Nachgewiesen", wer: "Baustelle West an der Autobahnausfahrt" });
     expect(b.zeilen.find((z) => z.key === "b|material").grund).toBe("15 Std. im Plan blockiert");
-    expect(b.sub).toMatch(/Nicht gemessen: Durchgeführt, Freigegeben, Bilanz/);
+    expect(b.sub).toMatch(/Durchgeführt: .+ · Freigegeben: .+ · Bilanz: /); expect(b.sub).not.toMatch(/nicht gemessen/i);
     expect(kettenBefund({ week: null }).ruhigText).toMatch(/nicht gemessen/);
     expect(WOCHE_LAUFEND.blocks).toHaveLength(3);
   });

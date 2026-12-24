@@ -15,7 +15,7 @@ import { lauf, segmentText } from "./echt.js";
 import { ereignisseAusVerdikten, ereignisDef } from "../propagation/ereignisse.js";
 import { dossiersBilden } from "../propagation/dossier.js";
 import { signaleBilden } from "../propagation/benachrichtigung.js";
-import { ZUSTAND_WORT } from "./marken.js";   // R4
+import { ZUSTAND_WORT } from "./marken.js"; import { ortKurz, eskalationenBuendeln } from "./signaleWorte1224.js"; import { DROLE_LABEL } from "../../../lib/profilWort.js";   // R4
 import { auditTerrainAn, ereignisseAusFakten } from "../propagation/audit1218.js"; import { andereVerdikte } from "../propagation/audit1219.js";   // AUDIT 18.12 (A3) : clé AUS = rien ajouté
 import { berlinMinuten } from "../kern/zeit.js"; import { audit12An, ereignisseRejeu, signaleNachAudit12, abschlussStand, abschlussLnAn, lnDossier, lnAbschluss, dossierAkteAn, akteZeilen, abschlussNachweisAn, nachweisDossier, nachweisAbschluss } from "../propagation/audit12.js"; import { v2SignalDoppelAn, schichtFaktenAngleichen } from "./signalDoppel1220.js"; import { zeilenBuendeln } from "./signaleZusatz1220.js"; import { zyklusAn, markenAusSpuren } from "../propagation/zyklus.js"; import { readFromKarte } from "../../../lib/schalterKarte.js"; import { ersteSchichtAn, aufnahmeDossier, ersteSchichtBedingungen } from "../personal/ersteSchicht.js"; import { baustelleAbschlussAn, baustellenendeDossier, baustelleAbschluss } from "../gedaechtnis/baustelleAbschluss.js"; const karteLesen = () => { try { return readFromKarte(); } catch { return {}; } };   // BESOIN I120 (01) : clés concept:v2_audit_12_1219, concept:v2_signal_zyklus_1219 AUS = rien ne change
 
@@ -66,7 +66,7 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {}, ln
   for (const s of signale) {
     const d = dJe.get(s.dossierId);
     const wo = d ? d.engagements.map((id) => baustelle[id]).filter(Boolean) : [];
-    const ort = wo.length ? ` · ${wo.map((x) => `${x.baustelle} · ${x.zeit}`).join("; ")}` : "";
+    const ort = wo.length ? ` · ${ortKurz(wo)}` : "";
     const ln = lnZu ? lnZu[s.dossierId] || null : null; const nw = nwZu ? nwZu[s.dossierId] || null : null; const es = esZu ? esZu[s.dossierId] || null : null; const ba = baZu ? baZu[s.dossierId] || null : null; if (s.an.profil === p && (s.zustand !== "ergebnis_geprueft" || (ln && !ln.zu) || (nw && !nw.zu) || (es && !es.zu) || (ba && !ba.zu))) {   // 12.1 l. 897 : ln présent seulement clé concept:v2_abschluss_ln_1220 AN (v2Signale) ; LN refusé : « Ergebnis geprüft » ne clôt pas sans pièce acceptée lue ; 12.1 l. 894 : nw présent seulement clé concept:v2_abschluss_nachweis_1220 AN, titre échu : ne clôt pas sans preuve lue
       const z = { typ: `v2:${s.id}`, signalName: `${l1 ? l1Titel(d) : "Schicht ohne Besetzung"}${ort}`, kanal: "still", ablauf: null, v2: true,
         funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}${l1 ? l1Zusatz(d) : ""}` };   // L1 (clé concept:v2_terrain_l1_1218) : titre du catalogue, critère de fin, déjà fait
@@ -83,10 +83,10 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {}, ln
     }
     if (s.eskalation && s.eskalation.an.profil === p) {
       out.push({ typ: `v2:${s.id}:eskalation`, signalName: `Frist erreicht, Ergebnis nicht geprüft${l1 && d && !s.eskalation.ohneInhalt ? ` · ${l1Titel(d)}` : ""}${s.eskalation.ohneInhalt ? "" : ort}`, kanal: "still", ablauf: null, v2: true,
-        funktion: `ohne Ton · Eskalation an dich · seit ${fristText(s.eskalation.ab)}` });
+        funktion: `ohne Ton · ${s.an.profil !== p && DROLE_LABEL[s.an.profil] ? `zuständig: ${DROLE_LABEL[s.an.profil]} · ` : ""}Eskalation an dich · seit ${fristText(s.eskalation.ab)}`, eskalationAb: s.eskalation.ab });
     }
   }
-  return buendeln ? zeilenBuendeln(out, info, p, zustaende, fristText) : out;   // 12.3 r. 2 (concept:v2_signale_buendeln_1220) : signaleZusatz1220.js
+  const eins = eskalationenBuendeln(out); return buendeln ? zeilenBuendeln(eins, info, p, zustaende, fristText) : eins;   // 12.3 r. 2 (concept:v2_signale_buendeln_1220) : signaleZusatz1220.js
 }
 
 /** L1 — le titre du catalogue §12.1 (santé : toujours « Schicht ohne Besetzung », jamais le motif). */

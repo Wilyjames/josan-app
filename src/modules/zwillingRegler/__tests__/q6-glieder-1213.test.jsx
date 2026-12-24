@@ -37,8 +37,9 @@ describe("Q6 l.209 ① les effets croisés mesurés", () => {
     expect(w.wirkt.map((x) => x.nr)).toEqual([2, 3]);
     expect(w.wirkt[1].r).toBeGreaterThan(0.9);
   });
-  it("moins de 4 semaines, ou un maillon plat : la liste écrite, marquée angenommen", () => {
-    expect(wirkungGemessen({ 2: [0.5, 0.6, 0.7] }, 2, GLIED_PARAMETER[2][0])).toEqual({ gemessen: false, wirkt: [{ nr: 2 }, { nr: 3 }], grund: "zu_wenig_verlauf" });
+  it("une seule semaine, ou un maillon plat : la liste écrite, marquée angenommen ; dès deux semaines c'est mesuré (24.12. : plus de minimum de 4)", () => {
+    expect(wirkungGemessen({ 2: [0.5] }, 2, GLIED_PARAMETER[2][0])).toEqual({ gemessen: false, wirkt: [{ nr: 2 }, { nr: 3 }], grund: "zu_wenig_verlauf" });
+    expect(wirkungGemessen({ 2: [0.5, 0.6, 0.7] }, 2, GLIED_PARAMETER[2][0])).toEqual({ gemessen: true, wirkt: [{ nr: 2 }] });
     expect(wirkungGemessen(ANTEILE, 5, GLIED_PARAMETER[5][0]).grund).toBe("flach");
   });
 });

@@ -41335,6 +41335,7 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/modules/assistent/voll1224/projektAkte.js",
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
    ],
    "lot": "V10"
