@@ -1,7 +1,7 @@
 // A2-TERRAIN (23.12) — INFO-STANDARD : la phrase et ce qui reste à faire, en tête de « Mein Tagesbericht ». Affichage seul (règles : tagLage.js).
 import { tt } from "../../../i18n.js";
 import GanzUnten from "../../gemeinsam/GanzUnten.jsx";   // Chef, 23.12, 23:05 : tout en bas de la page, fermée
-import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx";
+import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx"; import { erster } from "../../gemeinsam/info/info.js";
 import { tagLage } from "../tagLage.js";
 
 function zumSchritt(id) {
@@ -15,7 +15,7 @@ export default function TagLage({ bericht, heute, gelesen, schritte = null, onTa
   const lage = tagLage({ bericht, heute, gelesen, schritte });
   if (!lage) return null;
   return (
-    <GanzUnten anker="tagesbericht.lage-zuerst" satz={lage.satz} zahl={lage.punkte.length} zuerst={lage.punkte[0] && lage.punkte[0].was}>
+    <GanzUnten anker="tagesbericht.lage-zuerst" satz={lage.satz} zahl={lage.punkte.length} zuerst={erster(lage.punkte)}>
       <p data-testid="tag-lage-satz"><b>{tt(lage.satz)}</b></p>
       {lage.punkte.length ? <InfoListe punkte={lage.punkte} oeffnen={(z) => (z.tag ? onTag(z.tag) : zumSchritt(z.schritt))} /> : null}
     </GanzUnten>

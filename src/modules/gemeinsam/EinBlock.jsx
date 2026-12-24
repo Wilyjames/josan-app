@@ -6,7 +6,7 @@ import { tt } from "../../i18n.js";
 import { falteAnmelden } from "../../lib/hotfixEntlasten1215.js";
 import { JosanSatz } from "../smart/components/JosanBand.jsx";
 import { useGesehen } from "../smart/useBandMessung.js";
-import { aktivSetzen, einBlockFuer, gestenSetzen, istGedeckt, kopfZeile, unterDerKarte, useBlockTeile } from "./einBlock.js";
+import { aktivSetzen, einBlockFuer, gestenSetzen, istGedeckt, kopfZeile, nachSchwere, unterDerKarte, useBlockTeile, wartetFolge } from "./einBlock.js";
 import "./ganzUnten.css";
 
 /** Range les nœuds des pièces, dans l'ordre donné ; React ne touche pas à ces nœuds-là. */
@@ -21,20 +21,22 @@ function Reihe({ teile }) {
 }
 const Teil = ({ titel, art, children }) => <section className="eb-teil" data-teil={art}><h3>{tt(titel)}</h3>{children}</section>;
 
+const teileVon = (l) => l.map((x) => x.teil).filter(Boolean);
 const idsVon = (s) => [s.id, ...(s.gleiche || []).map((g) => g.id), ...((s.eintrag && s.eintrag.ids) || [])].map(String);
 
 function Block({ josan, onGehZu, onSpaeter, onLage, onDossier, onGesehen }) {
   const teile = useBlockTeile(), [offen, setOffen] = useState(false), haus = useRef(null);
   const band = teile.find((t) => t.art === "faelle"), faelle = band ? band.faelle : [];
   const gleich = (s, f) => idsVon(s).includes(String(f.id)) || `${s.regel}|${s.text}` === `${f.regel}|${f.text}`;
-  const saetze = josan && josan.gelesen ? josan.saetze || [] : [], neu = saetze.filter((s) => !istGedeckt(teile, { regel: s.regel, id: s.id, n: s.anzahl, sid: s.sid }) && !faelle.some((f) => gleich(s, f)) && !s.anderswo);
+  const saetze = josan && josan.gelesen ? josan.saetze || [] : [], neu = nachSchwere(saetze.filter((s) => !istGedeckt(teile, { regel: s.regel, id: s.id, n: s.anzahl, sid: s.sid }) && !faelle.some((f) => gleich(s, f)) && !s.anderswo));
   const gesehen = useGesehen(offen ? saetze.filter((s) => !s.anderswo) : null, onGesehen);
   useEffect(() => { gestenSetzen(saetze.map((s) => s.id).join("|"), (f) => { const s = saetze.find((x) => gleich(x, f)); return s ? { spaeter: onSpaeter ? () => onSpaeter(s) : null, dossier: onDossier ? () => onDossier(s) : null } : null; }); });
-  const auf = teile.some((t) => t.auf), kopf = kopfZeile(teile, neu);
+  const auf = teile.some((t) => t.auf), kopf = kopfZeile(teile, neu), folge = wartetFolge(teile, neu), wo = folge.findIndex((x) => x.art === "josan"), vorn = wo < 0 ? folge.length : wo;
+  const gedeckt = teile.filter((t) => t.art === "gedeckt" && t.zahl > 0);   // les cas que la carte dit déjà : fermés sous elle, rien ne se perd
   const reihen = useMemo(() => {
     const nach = (f) => teile.filter(f), unter = (t) => t.art === "befund" && unterDerKarte(t.id, teile);
     return {
-      wartet: [...nach((t) => t.art === "faelle" && t.sichtbar), ...nach((t) => t.art === "karte" && t.zahl > 0), ...nach((t) => t.art === "befund" && t.zahl > 0 && !unter(t)), ...nach(unter)],
+      unten: nach(unter),
       gut: nach((t) => t.art === "gut" || (t.art === "befund" && t.zahl === 0 && !unter(t))),
       stand: [...nach((t) => (t.art === "karte" && t.zahl === 0) || t.art === "stand"), ...nach((t) => t.art === "ausblick")], wenn: nach((t) => t.art === "wenn"), zeigen: nach((t) => t.art === "zeigen"),
     };
@@ -50,7 +52,7 @@ function Block({ josan, onGehZu, onSpaeter, onLage, onDossier, onGesehen }) {
     <details ref={haus} className="gu eb" data-anker="seite.ein-block" open={auf || offen} onToggle={(e) => { if (e.target === e.currentTarget && !auf) setOffen(e.currentTarget.open); }}>
       <summary className="gu-kopf"><b data-anker="seite.ein-block.zahl">{tt(kopf.titel)}</b>{kopf.text ? <span>{tt(kopf.text)}</span> : null}</summary>
       <div className="gu-innen eb-innen">
-        <div ref={gesehen}>{reihen.wartet.length || neu.length || kopf.zahl ? <Teil titel="Was wartet" art="wartet"><Reihe teile={reihen.wartet} />{neu.length ? <ul className="jd-liste eb-josan">{neu.map((s) => <JosanSatz key={s.id} s={s} onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />)}</ul> : null}</Teil> : null}</div>
+        <div ref={gesehen}>{folge.length ? <Teil titel="Was wartet" art="wartet"><Reihe teile={teileVon(folge.slice(0, vorn))} />{neu.length ? <ul className="jd-liste eb-josan">{neu.map((s) => <JosanSatz key={s.id} s={s} onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />)}</ul> : null}<Reihe teile={[...teileVon(folge.slice(vorn)), ...gedeckt, ...reihen.unten]} /></Teil> : null}</div>
         {reihen.gut.length ? <Teil titel="Was gut läuft" art="gut"><Reihe teile={reihen.gut} /></Teil> : null}
         {reihen.stand.length ? <Teil titel="Stand" art="stand"><Reihe teile={reihen.stand} /></Teil> : null}
         {mehr && onLage ? <p className="eb-lage"><button type="button" className="linkbtn" data-anker="josan-lage" onClick={onLage}>{`${tt("Lage öffnen")}: ${mehr} ${tt(mehr === 1 ? "Punkt wartet auf anderen Seiten" : "Punkte warten auf anderen Seiten")}`}</button></p> : null}

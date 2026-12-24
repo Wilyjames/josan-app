@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import { chromium } from "playwright";
-import { einBlockFuer, istGedeckt, kopfZeile, luecken } from "../einBlock.js";
+import { einBlockFuer, istGedeckt, kopfZeile, luecken, wartetFolge } from "../einBlock.js";
 
 const KARTE = { art: "karte", id: "ln.lage-zuerst", zahl: 2, satz: "4 fehlen", zuerst: "Testdorf: 2 Leistungsnachweise fehlen", deckt: { ln_fehlt: { n: 4, sids: ["s-1", "s-2"] } } };
 const fall = (x) => ({ id: `${x.regel}:${x.sid || "gesamt"}`, schwere: "orange", text: "Text", n: 1, ...x });
@@ -25,6 +25,24 @@ describe("Was die Zeile sagt", () => {
     expect(kopfZeile([band, KARTE])).toMatchObject({ zahl: 3, titel: "3 Punkte warten hier", text: "Zuerst: Testdorf: 2 Leistungsnachweise fehlen" });
     band.faelle[1].schwere = "rot"; expect(kopfZeile([band, KARTE]).text).toBe("Zuerst: Beleg fehlt");
     expect(kopfZeile([{ ...KARTE, zahl: 1 }]).titel).toBe("1 Punkt wartet hier");
+  });
+  it("die Zeile nennt, was die offene Liste zuerst zeigt : das Rote, auch wenn es hinten kommt (K7, 24.12.)", () => {
+    const band = { art: "faelle", faelle: [fall({ regel: "rechnung_fehlt", id: "rechnung_fehlt:a", text: "Rechnung zur Woche fehlt" }), fall({ regel: "ausfall", id: "x:1", schwere: "rot", text: "Schicht ohne Besetzung" })] };
+    expect(kopfZeile([band]).text).toBe("Zuerst: Schicht ohne Besetzung");
+    expect(wartetFolge([{ ...KARTE, deckt: undefined }, band]).map((x) => x.art)).toEqual(["faelle", "karte"]);
+    band.faelle.pop(); expect(wartetFolge([band, KARTE]).map((x) => x.art)).toEqual(["karte", "faelle"]);
+    const rot = [{ id: "j:1", schwere: "info", text: "ruhig" }, { id: "j:2", schwere: "rot", text: "Josan rot" }];
+    expect(kopfZeile([band, KARTE], rot).text).toBe("Zuerst: Josan rot");
+  });
+  it("derselbe Artikel, dasselbe Projekt zählt einmal ; ein anderer bleibt (K7, 24.12.)", () => {
+    const m = { art: "befund", id: "zwilling.material", zahl: 4, satz: "3 Artikel", deckt: { bestand_niedrig: { ids: ["PA-m3", "pa-m4"] } } };
+    const art = (x) => fall({ regel: "bestand_niedrig", id: `bestand_niedrig:${x}`, text: "Bestand niedrig" });
+    expect(kopfZeile([{ art: "faelle", faelle: [art("pa-m3"), art("pa-m4")] }, m]).zahl).toBe(4);
+    expect(kopfZeile([{ art: "faelle", faelle: [art("pa-m3"), art("pa-m33")] }, m]).zahl).toBe(5);
+    const p = { ...KARTE, deckt: { lv_alarm: { ids: ["lv-ursache:pj-1:"] } } };
+    expect(istGedeckt([p], fall({ regel: "lv_alarm", id: "lv_alarm:lv-ursache:pj-1:los-2" }))).toBe(true);
+    expect(istGedeckt([p], fall({ regel: "lv_alarm", id: "lv_alarm:lv-ursache:pj-12:los-2" }))).toBe(false);
+    expect(istGedeckt([p], fall({ regel: "stunden_ohne_lv", id: "stunden_ohne_lv:ohne-lv:pj-1:200" }))).toBe(false);
   });
   it("die Rechnung unter der Karte zählt nicht noch einmal ; ohne Karte zählt sie", () => {
     const b = { art: "befund", id: "zwilling.projekte", zahl: 3, satz: "3 Projekte" };

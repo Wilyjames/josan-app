@@ -35,5 +35,7 @@ export default function ProjekteLage({ projekte, nachtraege, weeks, kataloge, un
   // ohne den Plan ist « Alle Projekte bleiben bei den bestellten Stunden » nicht gemessen : kein Satz, keine Punkte, der Hinweis
   if (planFehlt) return <GanzUnten anker="projekte.lage" titel="Lage der Projekte" satz="Der Wochenplan ist nicht ganz gelesen."><PlanNichtGelesen weeks={weeks || []} /></GanzUnten>;
   const punkte = l.punkte.map((p) => ({ ...p, los: p.ziel === "register" ? register : () => { wache(); oeffnen(p.projekt); hin(p.ziel); } }));
-  return <ReicheTafel titel="Lage der Projekte" satz={l.satz} punkte={punkte} hinweis={hinweis} leer={l.punkte.length ? "" : "Hier ist gerade nichts zu tun."} anker="projekte.lage" />;
+  // seite:ein_block_1224 : un projet au-dessus de ses heures commandées dit déjà, avec le même geste (Nachtrag), son LV épuisé et ses heures sans position.
+  const ueber = l.punkte.filter((p) => p.ton === "rot" && p.key === `${p.projekt}|mehr`).map((p) => p.projekt), deckt = ueber.length ? { lv_alarm: { ids: ueber.map((id) => `lv-ursache:${id}:`) }, stunden_ohne_lv: { ids: ueber.map((id) => `ohne-lv:${id}:`) } } : undefined;
+  return <ReicheTafel titel="Lage der Projekte" satz={l.satz} punkte={punkte} hinweis={hinweis} leer={l.punkte.length ? "" : "Hier ist gerade nichts zu tun."} anker="projekte.lage" deckt={deckt} />;
 }
