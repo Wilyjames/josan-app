@@ -18,4 +18,9 @@ drop function if exists public.zwilling_traeger_wahr();
 drop function if exists public.zwilling_regel_zeuge_merken();
 drop function if exists public.zwilling_nachpruefung_an();
 drop table if exists public.zwilling_regel_zeuge;
-do $kl$ begin if to_regclass('public.tabellen_klassen') is not null then delete from public.tabellen_klassen where tabelle = 'zwilling_regel_zeuge'; end if; end $kl$;
+do $kl$   -- une sauvegarde de nuit cite peut-être déjà la ligne : elle reste alors, sans effet
+begin
+  if to_regclass('public.tabellen_klassen') is not null then delete from public.tabellen_klassen where tabelle in ('zwilling_regel_zeuge'); end if;
+exception when foreign_key_violation then raise notice 'tabellen_klassen : eine Sicherung nennt die Zeile noch, sie bleibt';
+end
+$kl$;
