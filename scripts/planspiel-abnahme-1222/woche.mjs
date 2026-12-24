@@ -306,7 +306,7 @@ export async function wocheBauen(db, { tags = [], konten = [] } = {}) {
 
   // ---- ⑮ Nachrichten (en-têtes sans rien de réel), Anträge divers, Nichtkonformität ----
   await kv("state:msgs", [[0, "Plan gesehen, passt."], [5, "Ich melde mich wegen morgen."], [11, "Wo ist der Treffpunkt?"]].map(([i, text], j) => ({ id: `pa-msg-${j}`, maId: P[i].id, name: P[i].name, from: "ma", topic: "allgemein", text, ts: vor(2 + j * 5), rd: false, rm: false })));
-  await kv("state:nichtkonformitaeten", [{ id: "pa-nk-1", titel: "Absperrung unvollständig (Übung)", beschreibung: "Übung", baustelle: BAUSTELLEN[2].name, status: "offen", schwere: "mittel", frist: inT(4), createdAt: vor(60) }]);
+  await kv("state:nichtkonformitaeten", [{ id: "pa-nk-1", titel: "Absperrung unvollständig (Übung)", beschreibung: "Übung", baustelle: BAUSTELLEN[2].name, ziel: { art: "baustelle", id: BAUSTELLEN[2].name, bezeichnung: BAUSTELLEN[2].name }, erfasstAm: vor(60), status: "offen", schwere: "mittel", frist: inT(4), createdAt: vor(60) }]);   // Z0 24.12. : `ziel` est la forme de l'app (sans lui, aucun filtre par chantier ne trouve la ligne)
 
   // ---- ⑯ Soll de la Leitung ----
   for (const [ziel, wert] of [["gesamt", 0.95], ["glied:3", 0.98], ["glied:4", 0.97], ["glied:5", 0.9]]) await q(`insert into public.zwilling_soll (ziel, wert, einheit, art, geaendert_von) values ($1, $2, 'anteil', 'bestaetigt', $3) on conflict (ziel) do update set wert = excluded.wert, geaendert_am = now()`, [ziel, wert, konto("chefin") ? konto("chefin").id : null]);
