@@ -77,6 +77,7 @@ describe("« Start » de Wily, page d'accueil du bureau", () => {
     for (const o of [{ poste: () => "" }, { ort: () => ORT(linkAdresse("/plan/kw52-2026")) }, { ort: () => ORT("/plan/kw52-2026") }, { ort: () => ORT("/?mat=x") }, { karte: async () => { throw new Error("hors ligne"); } }]) {
       v = VORAB(o); expect(await wilyStartVorab(null, v.opt)).toBe(false); expect(v.los).not.toHaveBeenCalled();
     }
+    { let ort = ORT(linkAdresse("/plan")); v = VORAB({ ort: () => ort, karte: vi.fn(async () => { ort = ORT("/"); }) }); expect(await wilyStartVorab(null, v.opt)).toBe(false); expect(v.los).not.toHaveBeenCalled(); }   // l'app a déjà retiré le lien quand les clés arrivent
     for (const a of ["/assistent", linkAdresse("/assistent"), "/?notif=n1"]) { v = VORAB({ ort: () => ORT(a) }); expect(await wilyStartVorab(null, v.opt), a).toBe(true); }
   });
 
@@ -97,5 +98,15 @@ describe("« Start » de Wily, page d'accueil du bureau", () => {
     expect(await auf("/", BEIDE, "/plan/kw52-2026")).toContain("wily.warten");   // rechargé sur le plan : le chemin est redevenu l'accueil avant le premier dessin
     expect(await auf(linkAdresse("/plan"), { [WILY_PLATTFORM_SCHALTER]: "an" })).toContain("wily.warten");
     expect(await auf(linkAdresse("/plan"), {})).toContain("Feld");
+  });
+});
+
+describe("les images de la scène", () => {
+  it("ne partent qu'à l'appel de « Start », une seule fois, dans les deux ordres d'arrivée", async () => {
+    for (const zuerst of ["ruf", "da"]) {
+      vi.resetModules(); const { lichtRufen, beiRuf } = await import("../teile/lichtRuf.js"), los = vi.fn();
+      if (zuerst === "ruf") { lichtRufen(); beiRuf(los); } else { beiRuf(los); expect(los).not.toHaveBeenCalled(); lichtRufen(); }
+      lichtRufen(); expect(los).toHaveBeenCalledTimes(1);
+    }
   });
 });
