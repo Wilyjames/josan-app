@@ -13,7 +13,8 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { erstNachAntwort } from "../erstNachAntwort.js";
 import { dokumenteListeAbfrage, useVolleDokumente } from "../../../lib/dokument/listenLeser.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
-import { pflichtListe, pflichtGeste, PFLICHT_ARTEN, kundenTypSetzen, brauchtFiche } from "../pflichtListe.js";
+import { pflichtListe, pflichtGeste, PFLICHT_ARTEN, kundenTypSetzen, brauchtFiche, projektVorbereitet } from "../pflichtListe.js";
+import { PROJEKT_ZUSTAND } from "../lnProjektPostfach.js"; import { useBueroProjekte } from "../useBueroProjekte.js";
 import { kundeEntscheidung, LNW_TYPEN_MIT_MUSTER, LNW_TYP_LABEL } from "../../../lib/kunden.js";
 
 const tag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
@@ -40,8 +41,26 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
   const L = useMemo(() => pflichtListe(quelle, { art }), [quelle, art]);
   const gesamt = useMemo(() => (art ? pflichtListe(quelle).dokumente : L.dokumente), [quelle, art, L]);
   const gelesen = Array.isArray(quelle);
+  const bueroProjekte = useBueroProjekte();
+  const vorbereitet = useMemo(() => projektVorbereitet(quelle, bueroProjekte), [quelle, bueroProjekte]);   // 24.12 (Chef) : les LN préparés des projets, là où ils étaient
   const zumZiel = (geste, kasten) => (geste.ziel === "kunde" ? onZuStammdaten : geste.ziel === "plan" && onZumPlan ? () => onZumPlan(kasten) : null);
-  return (
+  return (<>
+    {vorbereitet.length > 0 && <section className="sec" data-anker="ln-projekte-vorbereitet">
+      <div className="sec-h"><span className="sec-n">LN</span><span className="sec-t">{tt("VORBEREITETE LEISTUNGSNACHWEISE DER PROJEKTE")} ({vorbereitet.length})</span></div>
+      <div className="sec-b"><div className="kf-liste">
+        {vorbereitet.map((d) => (
+          <div key={d.id} className="kf-item" data-anker="ln-projekt-vorbereitet" data-dokument={d.id}>
+            <div className="kf-item-h"><b className="kf-item-t">{d.baustelle}</b>{d.kunde && <span className="kf-chip grau">{d.kunde}</span>}
+              <span className="grow" /><span className="kf-chip">{tt(PROJEKT_ZUSTAND.entwurf.label)}</span></div>
+            <div className="kf-item-z" style={{ flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)" }}>
+              {d.nummer && <b>{d.nummer}</b>}{zeitraumText(d.zeitraum) && <span>{zeitraumText(d.zeitraum)}</span>}{d.projekt && d.projekt !== d.baustelle && <span style={LEISE}>{d.projekt}</span>}
+              {d.version > 1 && <span className="kf-chip grau">v{d.version}</span>}
+              <span className="grow" /><button type="button" className="btn-ghost" data-anker="ln-projekt-oeffnen" onClick={() => oeffne(d.id)}>{tt("Dokument öffnen")}</button>
+            </div>
+            {d.offen.length > 0 && <div style={LEISE} data-anker="ln-projekt-offen">{tt("Noch leer (hält nichts auf)")}: {d.offen.join(" · ")}</div>}
+          </div>))}
+      </div></div>
+    </section>}
     <section className="sec" data-anker="ln-pflicht-liste">
       <div className="sec-h"><span className="sec-n">!</span>
         <span className="sec-t">{tt("PFLICHTANGABEN NACHTRAGEN")} ({gelesen ? gesamt : "…"})</span></div>
@@ -105,5 +124,5 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
         </div>
       </div>
     </section>
-  );
+  </>);
 }
