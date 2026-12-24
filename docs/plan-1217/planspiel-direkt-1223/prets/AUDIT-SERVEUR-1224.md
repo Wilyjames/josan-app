@@ -344,3 +344,8 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - Lecture n° 13 en production : l'ouverture entière prend 1,0 s ; la part « wochen » 0,6 s, dont le plan rangé seulement 0,09. Le reste est la copie ancienne des semaines.
 - Cause : `key = any (select …)` n'utilise pas la clé. La base lisait tout `app_state` et demandait le droit de lire pour chaque ligne. Avec `any (array(select …))` elle ne juge que les semaines voulues : 53 → 0,8 ms au banc.
 - Suite de la même lecture : `kv_zeilen_neu_lesen` 0,22 s et `kv_tabellen_lesen` 0,20 s de l'ouverture ; `netz_eskalation_lesen` 0,64 s et `netz_zwilling_verlauf` 0,44 s du Planspiel.
+
+**Z1 · V5, l'ouverture, suite (24.12., 20:00)** — `c4/z1-oeffnung-teil-1224` @ eb25333d526. Migration 20261224010100 et un mot dans l'app.
+- Neuf magasins partaient deux fois : entiers, puis comme « part propre ». L'app ne prend la part que si la ligne entière est refusée. Le serveur ne calcule plus que les parts utiles ; une app plus ancienne reçoit la même réponse au caractère.
+- Lecture n° 14 : les verdicts de protection gardés servent bien ; ils s'effacent à chaque clé changée ou migration posée, donc souvent aujourd'hui, rarement un jour normal. `netz_eskalation_lesen` (0,64 s) et `netz_zwilling_verlauf` (0,44 s) étaient des premières fois. Le lot 009900 prévu pour elles est abandonné : 8 ms gagnées avec les vraies données.
+- Correction sur 009100 : les 112 → 8 ms des points de note valent pour un gros volume. En production cette lecture ne prenait déjà que 13 ms ; le vrai gain de 009100 est le catalogue.

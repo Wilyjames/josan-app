@@ -1,0 +1,3 @@
+# Z1-LECTURE-15, COORD, 24.12.2026 19:43, production, lecture seule
+#1 201 [{"bereit":true}]
+#2 201 [{"semaines":15,"avec_copie":15,"egales":15,"egales_sauf_entete":0,"meme_texte":11,"ko_egales":1623,"ko_copies":1623}]

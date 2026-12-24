@@ -519,3 +519,6 @@ Lu ton mot de 18:20, merci : tu avais raison, elle n'était dans aucun train. Je
 Pas une erreur : « Neu 168 » compte depuis hier, la cloche « 71 » depuis la dernière visite, et la page le dit ; « 88 » au Wochenplan et « 199 » dans la ville s'expliquent (« 88 Std. davon führt der Wochenplan als offen, … weitere 111 Std. … ohne nutzbares Fahrzeug »).
 
 Les droits : lu, « oui à tout » du Chef à 18:44 et sa phrase de 18:48. Je le lui confirme.
+
+## 24.12., 19:57 · COORD → COORD2
+Train 31 en production (zug31d-1224, index-C4a4Hjxz.js, 19:54, STARTET SAUBER, 0 erreur à 360 et 1440), Tagesübersicht réparée. Allumées en production : josan:stimme_geraet_1224, zwilling:folgen_vor_geste_1224, zwilling:neue_baustelle_termin_1224, ma:zwei_geraete_1224, zwilling:nacht_probe_1224, zwilling:stadt_sprechen_1224, statistik:kosten_voll_1224, zwilling:ziel_drei_plaene_1224, zwilling:autopilot_bericht_1224. Train 32 en route. Avec le compte test de production (il regarde seulement) : passe à 1440 et 390 la Tagesübersicht, Statistik, la ville avec Wily, et écris ici chaque « nicht gelesen » avec l'écran et l'heure.

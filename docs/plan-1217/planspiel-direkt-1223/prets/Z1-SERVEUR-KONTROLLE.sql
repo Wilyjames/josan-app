@@ -58,3 +58,7 @@ select 'planspiel_teile_kurz_1224', case when not has_function_privilege('anon',
 -- 20261224010000 (oeffnung_wochen_index_1224) : la part « wochen » cherche par la clé. Attendu : une ligne « ok ».
 select case when position('any (array(select ''plan:week:'' || x' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as oeffnung_wochen
   from pg_proc p where p.oid = to_regprocedure('public.oeffnung_buendel_lesen(jsonb)');
+
+-- 20261224010100 (oeffnung_teil_nur_wo_noetig_1224) : la part propre seulement là où la ligne est refusée. Attendu : une ligne « ok ».
+select case when position('20261224010100' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as oeffnung_teil
+  from pg_proc p where p.oid = to_regprocedure('public.oeffnung_buendel_lesen(jsonb)');
