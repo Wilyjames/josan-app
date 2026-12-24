@@ -48,7 +48,7 @@
 }
 @media screen and (min-width: 1280px) {
   .lohn-pruef .kf-item:has(> .psp-geste) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-3); align-items: center; }
-  .lohn-pruef .kf-item:has(> .psp-geste) > * { grid-column: 1 / -1; }
+  .lohn-pruef .kf-item > * { grid-column: 1 / -1; }   /* Z5 (24.12.) : même effet (sans grille, rien) ; avec :has(…) > *, chaque changement recalculait toute la page */
   .lohn-pruef .kf-item:has(> .psp-geste) > .kf-item-h { grid-column: 1; }
   .lohn-pruef .kf-item > .psp-geste { grid-column: 2; grid-row: 1; margin-top: 0; }
   .lohn-pruef .kf-item:has(> .psp-geste :is(details[open], .psp-antwort)) > :is(.kf-item-h, .psp-geste) { grid-column: 1 / -1; grid-row: auto; }
