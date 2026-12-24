@@ -5,6 +5,7 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { gesteRegistrieren } from "../../../../lib/vernetzung/gesten.js";
 
 let zustand = [];   // la ligne ouverte se monte sans navigateur : les états d'une Gruppe, dans l'ordre du code (auf, frage, liste, fertig)
+// eslint-disable-next-line react-hooks/rules-of-hooks -- faux useState du banc, pas un composant
 vi.mock("react", async (echt) => { const R = await echt(); return { ...R, useState: (x) => (zustand.length ? [zustand.shift(), () => {}] : R.useState(x)) }; });
 const { renderToStaticMarkup } = await import("react-dom/server");
 const { default: Auftraege } = await import("../Auftraege.jsx");
