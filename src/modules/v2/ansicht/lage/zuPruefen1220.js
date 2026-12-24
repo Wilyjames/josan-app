@@ -10,7 +10,7 @@
 //  Chaque Einsatz reçoit `weg` (le chemin de résolution), en texte allemand, sans id technique ni nom.
 //  PUR : aucune horloge, aucune écriture, aucune paie.
 // ============================================================
-import { schalterAn } from "../../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js"; import { fehltText, istSache } from "./fehltWort1224.js";
 import { dienstStand } from "../../versprechen/versprechen.js";
 
 export const V2_LAGE_ZU_PRUEFEN = "fix:v2_lage_zu_pruefen_1220";
@@ -30,7 +30,7 @@ const liste = (l) => (Array.isArray(l) ? l.filter(Boolean) : []);
 export function wegText(v, stand) {
   if (stand === "verhindert") {
     const f = liste(v && v.fehlend).map((x) => (typeof x === "object" ? txt(x.funktion || x.text || x.art) : txt(x))).filter(Boolean);
-    return f.length ? `Fehlt: ${f.join(", ")} – Ersatz suchen oder Zusage neu verhandeln` : "Nicht möglich: Ersatz suchen oder Zusage neu verhandeln";
+    return f.length ? `Fehlt: ${fehltText(f)} – ${f.every(istSache) ? "beschaffen" : "Ersatz suchen"} oder Zusage neu verhandeln` : "Nicht möglich: Ersatz suchen oder Zusage neu verhandeln";
   }
   if (stand === "zu_pruefen") {
     if (!v || v.zustand !== "zu_bestaetigen") return "Zustand nicht gelesen: Daten prüfen";

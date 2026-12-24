@@ -62,9 +62,9 @@ describe("A42 · Widerspruch in der Lage (Chromium)", () => {
       await page.evaluate(() => window.__zeigen(true));
       await page.locator('[data-anker="v2.lage.voll"] [data-v2-widerspruch]').waitFor();
       const t = await page.locator("[data-v2w-text]").allInnerTexts();
-      expect(t).toEqual(["Widerspruch · Anna Beispiel · 22.12.2026: abwesend (Abwesenheiten, Stand 09:15) ≠ eingeteilt (Wochenplan, Stand 07:30) · Abgleich nötig"]);
+      expect(t).toEqual(["Anna Beispiel ist am 22.12.2026 abwesend (Abwesenheiten, Stand 09:15), steht im Wochenplan (Stand 07:30) aber auf Baustelle Nord."]);
       expect(await page.locator("[data-v2w-schluss]").getAttribute("data-folge")).toBe("ausgesetzt");
-      expect(await page.locator("[data-v2w-schluss]").innerText()).toMatch(/besetzt · ausgesetzt/);
+      expect(await page.locator("[data-v2w-schluss]").innerText()).toMatch(/gilt nicht als besetzt/);
       expect(await page.locator("body").innerText()).not.toMatch(/urlaub/i);
       expect(await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]), `${wo} : pas de défilement en largeur`).toSatisfy(([a, b]) => a <= b);
       expect(page.anfragen).toEqual([]);
