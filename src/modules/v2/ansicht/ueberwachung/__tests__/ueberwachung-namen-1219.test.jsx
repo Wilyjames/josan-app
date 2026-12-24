@@ -27,7 +27,8 @@ const ROH = {
   quellen: [{ quelle: "kompass", herkunft: "a", zuletzt: "2026-12-18T17:30:00Z", offen: 2, nicht_mehr_gemeldet: 3, geschlossen: 1, ohne_grund: 0 }],
 };
 // le sha de l'écran sur la prod caa573cb95 SANS le lot (UTC et Europe/Berlin), mesuré avant tout changement
-const AUS_SHA = { lu: "b57a975f2410e1a3", ohneJobs: "22915ce82f0753e4" };
+// 24.12 (677000) : une tâche de nuit de plus dans SERVER_JOBS, « zwilling-tag-vorbei » ; avant elle : b57a975f2410e1a3
+const AUS_SHA = { lu: "a50e1412cc6c8bad", ohneJobs: "22915ce82f0753e4" };
 const sichtbar = (html) => html.replace(/<[^>]*>/g, " ");   // le texte seul : les attributs data-* gardent l'id, c'est voulu
 
 describe("clé AUS : l'écran à l'octet", () => {
