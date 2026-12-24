@@ -50,22 +50,23 @@ describe("V394 ② · clé AUS = hier", () => {
 });
 
 describe("V394 ② · clé AN", () => {
-  it("le seuil est 2 semaines", () => { expect(NETZ_MINDEST_WOCHEN).toBe(2); });
+  // 24.12.2026, ordre du Chef : plus de minimum (hier : deux semaines). Sous une semaine, l'écran dit que l'extrait est court.
+  it("une semaine couverte suffit", () => { expect(NETZ_MINDEST_WOCHEN).toBe(1); });
   it("aucun Verlauf : 0 von 4 Wochen, et le dit", () => {
     an(); const x = html(KEIN);
     expect(x).toContain("Verlauf: 0 von 4 Wochen"); expect(x).toContain("Noch kein Verlauf"); expect(x).toContain('data-verlauf-abdeckung="kein"');
     expect(nachgespieltSatz(KEIN, REJEU_TEXT.simuliert)).toContain("Noch kein Verlauf");
   });
-  it("5 jours : en jours, trop peu", () => {
+  it("5 jours : en jours, et l'écran dit que l'extrait est court", () => {
     an(); const x = html(TAGE5);
     expect(x).toContain("Verlauf: 5 Tage von 4 Wochen (seit 08.12.)");
-    expect(x).toContain("Noch zu wenig Verlauf: 5 Tage – ein belastbarer Test braucht mindestens 2 Wochen.");
+    expect(x).toContain("Der Verlauf umfasst erst 5 Tage. Das Ergebnis zeigt nur diesen kurzen Ausschnitt.");
     expect(nachgespieltSatz(TAGE5, REJEU_TEXT.simuliert)).toBe("Simuliert: 5 Tage von 4 Wochen nachgespielt — nichts gespeichert. Prüf den Unterschied, dann „Übernehmen“ oder „Verwerfen“.");
   });
-  it("1 semaine : « Verlauf: 1 von 4 Wochen » et l'avertissement", () => {
+  it("1 semaine : « Verlauf: 1 von 4 Wochen », sans avertissement", () => {
     an(); const a = rejeuAbdeckung(EINE);
-    expect(a).toMatchObject({ text: "Verlauf: 1 von 4 Wochen (seit 04.12.)", zuWenig: true });
-    expect(html(EINE)).toContain('data-verlauf-abdeckung="zu_wenig"');
+    expect(a).toMatchObject({ text: "Verlauf: 1 von 4 Wochen (seit 04.12.)", zuWenig: false, warnung: "" });
+    expect(html(EINE)).toContain("Verlauf: 1 von 4 Wochen"); expect(html(EINE)).not.toContain('data-verlauf-abdeckung="zu_wenig"');
   });
   it("2 semaines : la couverture, sans avertissement ; la phrase dit 2 von 4", () => {
     an(); const x = html(ZWEI);

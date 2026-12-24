@@ -6,10 +6,8 @@ export const VERLAUF_EHRLICH_SCHALTER = "zwilling:verlauf_ehrlich_1213";
 
 // ORDRE DU CHEF, 24.12.2026 : aucun nombre minimal inventé. ①, ③ et PROJEKTE montrent la prévision dès la première valeur (hier : 3 Baustellen, 14 jours,
 //  3 LN) et disent sur combien elle repose. Sans aucune valeur : pas de prévision, et l'écran le dit.
-// ② NETZ — le rejeu des 4 dernières semaines. En dessous de DEUX semaines couvertes, chaque jour ouvré n'a été vu qu'une
-//  fois et une Frist de quelques Werktage n'a pas eu le temps d'aller jusqu'à l'échéance ET à la relance : le résultat est
-//  dit, mais signalé comme trop mince.
-export const NETZ_MINDEST_WOCHEN = 2;
+// ② NETZ — le rejeu des 4 dernières semaines : sous une semaine couverte, l'écran dit que l'extrait est court (hier : sous deux).
+export const NETZ_MINDEST_WOCHEN = 1;
 
 const plural = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
@@ -31,7 +29,7 @@ export function netzAbdeckungText(ab, { mindest = NETZ_MINDEST_WOCHEN } = {}) {
   const text = ab.wochen >= 1 ? `Verlauf: ${ab.wochen} von ${von}${seit}` : `Verlauf: ${plural(ab.tage, "Tag", "Tage")} von ${von}${seit}`;
   const zuWenig = ab.wochen < mindest;
   return { kein: false, zuWenig, text,
-    warnung: zuWenig ? `Noch zu wenig Verlauf: ${ab.wochen >= 1 ? plural(ab.wochen, "Woche", "Wochen") : plural(ab.tage, "Tag", "Tage")} – ein belastbarer Test braucht mindestens ${mindest} Wochen. Das Ergebnis zeigt nur diesen kurzen Ausschnitt.` : "" };
+    warnung: zuWenig ? `Der Verlauf umfasst erst ${ab.wochen >= 1 ? plural(ab.wochen, "Woche", "Wochen") : plural(ab.tage, "Tag", "Tage")}. Das Ergebnis zeigt nur diesen kurzen Ausschnitt.` : "" };
 }
 
 /** ② « Simuliert: vier Wochen nachgespielt » ne doit pas mentir quand le Verlauf en couvre moins. */
