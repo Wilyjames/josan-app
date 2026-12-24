@@ -164,9 +164,10 @@ describe("③ LN : préparé, contrôlé avant envoi, Rücklauf prévu, Postfach
     expect(vorVersandPruefen(kasten("x", "2026-12-07", { anr: "ABC" }))[0]).toMatch(/enthält keine Ziffer/);
     expect(vorVersandPruefen(kasten("x", "2026-12-07", { teamFns: [{ name: "Person B (erfunden)", funktion: "" }], sakra: "", kunde: "" }))).toEqual(["Funktion fehlt bei Person B (erfunden)", "keine Sicherungsaufsicht zum Unterschreiben", "Auftraggeber fehlt"]);
   });
-  it("Rücklauf : délai habituel du client (médiane ≥ 3), sinon aucun délai inventé", () => {
+  it("Rücklauf : délai habituel du client (dès le premier LN revenu, ordre du 24.12, hier 3), sinon aucun délai inventé", () => {
     expect(ruecklaufGewohnheit(ALT).je(kasten("y", "2026-12-07"))).toEqual({ tage: 3, proben: 3, quelle: "kunde" });
-    expect(ruecklaufGewohnheit(ALT.slice(0, 2)).je(kasten("y", "2026-12-07"))).toBe(null);
+    expect(ruecklaufGewohnheit(ALT.slice(0, 2)).je(kasten("y", "2026-12-07"))).toEqual({ tage: 3, proben: 2, quelle: "kunde" });
+    expect(ruecklaufGewohnheit([]).je(kasten("y", "2026-12-07"))).toBe(null);
   });
   it("le Befund : à compléter et refusés d'abord, puis « jetzt nachfassen », puis « erwartet » ; futur et déposés ignorés", () => {
     const liste = [
