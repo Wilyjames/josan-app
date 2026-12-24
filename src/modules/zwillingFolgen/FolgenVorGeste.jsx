@@ -27,6 +27,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
 .zfg[data-art=ruhig] svg{flex:none;color:var(--akzent-tx)}
 .zfg[data-art=rechnet]{color:var(--tx-muted)}
+.zfg[data-geste=tausch][data-art=folgen]~.eim,.zfg[data-geste=tausch][data-ton=nein]~.eim{display:none}
 .zfg-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .zfg-satz{flex:1 1 18rem;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;overflow-wrap:anywhere}
 .zfg-fall{flex:1 1 100%;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
@@ -86,8 +87,8 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   </>);
   if (sicht.art === "ruhig") return (<>
     <style>{CSS}</style>
-    <div className="zfg no-print" data-anker="zwilling.folgen" data-art="ruhig" data-geste={geste} role="status">
-      <LinienIcon name="check" size={18} /><span>{tt(sicht.satz)}</span>
+    <div className="zfg no-print" data-anker="zwilling.folgen" data-art="ruhig" data-geste={geste} data-ton={sicht.ton || undefined} role="status">
+      <LinienIcon name={sicht.ton === "nein" ? "alert" : "check"} size={18} /><span>{tt(sicht.satz)}</span>
     </div>
     {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
   </>);
@@ -228,6 +229,6 @@ async function gesteIstDa(geste, daten, ids) {
   };
 }
 /** Qui voit les montants : la règle de la ville (direkt/ich.js), chargée à la demande. Profil inconnu : non. */
-async function geldVon(profil) { try { return (await import("../zwillingNeu/entscheidung/anschluss.js")).geldSicht(profil) === true; } catch { return false; } }
+export async function geldVon(profil) { try { return (await import("../zwillingNeu/entscheidung/anschluss.js")).geldSicht(profil) === true; } catch { return false; } }
 /** Qui ouvre la ville : la règle de son bouton (josan/oeffnen.js#stadtZeigen). Pas lu : pas de bouton. */
 async function stadtDa(profil) { try { return (await import("../planspielFassung/josan/oeffnen.js")).stadtZeigen(profil) === true; } catch { return false; } }
