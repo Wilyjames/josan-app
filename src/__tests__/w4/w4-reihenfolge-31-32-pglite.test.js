@@ -81,6 +81,26 @@ NACH_32.push("20261213600400");   // N1 (13.12) : 600400 ajoute la colonne meldu
 NACH_32.push("20261213670100", "20261213696300");   // N1 (13.12) : 670100 (HF2) re-pose eigene_meldungs_kanaele dont la tête est 20261111423130 (dans NACH_32), 696300 la suit — après, comme en Production
 NACH_32.push("20261213650000");   // t6 Q7b (13.12) : 650000 re-pose client_fehler_zaehlen (search_path vide), créée par 20261130040000 et étendue par 600400 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261213200500");   // N3 (13.12) : 200500 redéfinit tankbeleg_einreichen sur le corps de lot L 20261111111200 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261222150000");   // rechte_je_baustelle (22.12) : sa politique konto_gueltig_sperre appelle konto_gueltig() de 20261111424000 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261223152100");   // ablauf_glocken_sperre_1223 : function public.plan_sperre_pruefen(text,date,uuid,jsonb,integer[]) does not exist (objet posé ou redéfini dans NACH_32) — après, comme en Production
+NACH_32.push("20261223207000");   // zwilling_schirm_fuer_dich : relation public.rechte_je_konto does not exist (objet posé ou redéfini dans NACH_32) — après, comme en Production
+NACH_32.push("20261223520100");   // verlauf_antrag_motiv_1223 : verlauf-antrag-motiv : verlauf_zu_refs : 1 lectures du motif, 2 attendues (objet posé ou redéfini dans NACH_32) — après, comme en Production
+NACH_32.push("20261223520200");   // verlauf_antrag_motiv_rest_1223 : verlauf-antrag-motiv-rest : poser 20261223520100 d'abord (objet posé ou redéfini dans NACH_32) — après, comme en Production
+NACH_32.push("20261223520300");   // verlauf_personendaten_ohne_wert_1223 : function public.verlauf_korrigierte_aktion(text, jsonb) does not exist (objet posé ou redéfini dans NACH_32) — après, comme en Production
+NACH_32.push("20261223520400");   // verlauf_lohnsaetze_1223 : function public.verlauf_korrigierte_aktion(text, jsonb) does not exist (objet posé ou redéfini dans NACH_32) — après, comme en Production
+NACH_32.push("20261223540200");   // eskalation_dokument_nennt_1223 : function public.app_state_verwaltung_frei_typen(jsonb) does not exist (objet posé ou redéfini dans NACH_32) — après, comme en Production
+NACH_32.push("20261223621000");   // lesbar_plan_behalten (23.12) : redéfinit app_state_lesbar, dont le corps d'avant (180000, 429930) est dans NACH_32 — après, sinon il est recouvert
+NACH_32.push("20261223659100");   // planspiel_alles_lesen_schluessel_1223 : Planspiel alles lesen : app_state_lesbar steht nicht wie erwartet ; nichts geändert (objet posé ou redéfini dans NACH_32) — après, comme en Production
+NACH_32.push("20261223674000");   // verwaltung_typ_name_medizin_1223 : 674000 : app_state_ma_projektion(text, text, jsonb) hat einen anderen Text als erwartet (0 mal) (objet posé ou redéfini dans NACH_32) — après, comme en Production
+NACH_32.push("20261219550000");   // redéfinit app_state_ma_kvd_nk_sicht (corps de 433730 dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
+NACH_32.push("20261222180710");   // greffe client_fehler_uebersicht de 20261130040000 (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
+NACH_32.push("20261223149100");   // greffe client_fehler_uebersicht et planbar_medizinisch (corps dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
+NACH_32.push("20261223624000");   // redéfinit les fonctions du masque des Lohnsätze du Verlauf (corps de 432360 dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
+NACH_32.push("20261223633000");   // verlauf_gezielt en un passage, sous garde du corps de verlauf_seite (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
+NACH_32.push("20261223639000");   // redéfinit planbar_medizinisch de 20261106120500 (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
+NACH_32.push("20261223672000");   // greffe zwilling_schirm_rechte_stand de 20261223207000 (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
+NACH_32.push("20261223152000", "20261223655000");   // 152000 greffe waechter_ablauf_stempel_1223 de 20261223135000 ; 655000 reprend zwilling_frist_wirkung de 20261223149100 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261223135000");   // redéfinit dokumente_ablauf_pruefen de 20261130030000 (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });

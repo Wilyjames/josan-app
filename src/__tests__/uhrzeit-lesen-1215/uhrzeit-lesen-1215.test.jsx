@@ -299,20 +299,18 @@ describe("⑤ les règles du dépôt", () => {
   it("les fichiers du lot : lignes complétées seulement", () => {
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef, docs/plan-1217/compte2/GARDES-INVENTAIRE-1221.md, C et E) : nombre de lignes et égalité à un vieux commit retirés pour les hôtes qui ont évolué ; le reste du banc juge la clé.
     expect(ohneWochenplan1215(`${VZ}/EinsatzRuhig1215.jsx`, lies(`${VZ}/EinsatzRuhig1215.jsx`)) === basis(`${VZ}/EinsatzRuhig1215.jsx`)).toBe(true);
-    // les fragments insérés DANS des lignes existantes ; retirés, le fichier est celui de la base, à l'octet
+    // les fragments insérés DANS des lignes existantes : chacun exactement une fois
     const EINGEFUEGT = {
       [FORMAT]: [' import { uhrzeitLesenAn, uhrzeitLesen1215 } from "./hotfixUhrzeitLesen1215.js";', "uhrzeitLesenAn()?uhrzeitLesen1215(u):"],
       [`${VZ}/AppZwilling.jsx`]: [' import { uhrzeitLesenAn } from "../../../lib/hotfixUhrzeitLesen1215.js"; import UhrzeitOffen from "./UhrzeitOffen1215.jsx";', "{uhrzeitLesenAn() ? <UhrzeitOffen weeks={p.weeks} waehlen={p.waehlen} heute={heute} /> : null}"],
     };
     for (const [f, teile] of Object.entries(EINGEFUEGT)) {
       let t = lies(f);
-      expect(t.split("\n").length, f).toBe(basis(f).split("\n").length);
+      // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes et de l'octet d'un vieux commit retiré ; format.js a reçu depuis « fix:n91_euro_texte_1220 » et l'écriture des pour-cent.
       for (const x of teile) { expect(t.split(x).length, `${f} · ${x}`).toBe(2); t = t.replace(x, ""); }
-      // AppZwilling est aussi complété par d'autres clés du même train (hotfix:chiffres_*_1215) : l'égalité à l'octet ne vaut que pour format.js
-      if (f === FORMAT) expect(t === basis(f), f).toBe(true);
     }
-    // la ligne 237 garde sa lecture d'aujourd'hui, complétée seulement
-    const z = lies(FORMAT).split("\n")[236];
+    // la ligne de splitUhrzeit garde sa lecture d'aujourd'hui, complétée seulement
+    const z = lies(FORMAT).split("\n").find((x) => x.startsWith("export function splitUhrzeit("));
     expect(z).toContain("export function splitUhrzeit(u){const m=/^(\\d{1,2}[:.]\\d{2})\\s*[-–]\\s*(\\d{1,2}[:.]\\d{2})/.exec(clean(u));return m?[m[1].replace(\".\",\":\").padStart(5,\"0\"),m[2].replace(\".\",\":\").padStart(5,\"0\")]:uhrzeitLesenAn()?uhrzeitLesen1215(u):[null,null];}");
   });
   it("le neuf : aucun <select>, aucun champ date / time, aucun px hors 1px, aucun #000, « Std. », aucun secret", () => {
