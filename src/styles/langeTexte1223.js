@@ -224,7 +224,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr{display:flex;width:max-content;min-width:100%}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td){flex:none;box-sizing:border-box;width:5.5rem;max-width:none;min-width:0;padding:.625rem .25rem;white-space:normal;order:3;font-size:var(--fs-sm)}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>th:is(th){letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(1){order:0;width:7.25rem;position:sticky;left:0;z-index:2;padding-inline:.5rem .25rem!important;overflow-wrap:anywhere}
+ .shell .content .table-scroll>table.tbl.tbl.tbl.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(1){order:0;width:7.25rem;position:sticky;left:0;z-index:2;padding-inline:.5rem .25rem;overflow-wrap:break-word}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>td:is(td,.b):nth-child(1){background:var(--flaeche)}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(3){order:1;width:5.75rem}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(6){order:2;width:5.75rem}
@@ -234,7 +234,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.wchip:not(.amber,.red,.ok,.blue){background:var(--flaeche-hoch);border:1px solid var(--linie)}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) .lm-det>td{font-size:var(--fs-xs)}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead, .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead>tr{position:static;overflow:visible}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead>tr>th:is(th):first-child{position:sticky!important;left:0!important;z-index:3!important}
+ .shell .content .table-scroll>table.tbl.tbl.tbl.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead>tr>th:is(th):first-child{position:sticky;left:0;z-index:3}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.chk{min-height:0;height:1.5rem;padding:0;margin:0;justify-content:center}
  .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>:is(.btn-ghost,.mp){flex:1 1 auto;margin:0;justify-content:center}
  .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>.mp{flex:1 1 100%;justify-content:space-between}
@@ -291,7 +291,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2)>.gf,.shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2) .inp{width:10rem;min-width:0}
  .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2) .inp{padding-inline:.625rem}
  .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) th{letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
- .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2) .inp::-webkit-calendar-picker-indicator{display:none!important}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2) .inp.inp.inp.inp::-webkit-calendar-picker-indicator{display:none}
  .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(3)>.gf,.shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(3) .inp{width:3.25rem;min-width:0}
  .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(3) .inp{padding-inline:.375rem;text-align:center}
  .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(6)>.gf,.shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(6) .inp{width:11rem;min-width:0}
@@ -310,7 +310,7 @@ export const LANGE_TEXTE_1223_CSS = `
 }
 /* ⑲ MA-TELEFON 24.12, téléphone, Dokumente : le même tableau, des colonnes trois fois moins larges, le nom reste à gauche */
 @media (max-width:40rem){
- .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl th{white-space:normal;letter-spacing:0;text-transform:none;font-size:var(--fs-xs);line-height:1.3;vertical-align:bottom;hyphens:auto;overflow-wrap:anywhere}
+ .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl th{white-space:normal;letter-spacing:0;text-transform:none;font-size:var(--fs-xs);line-height:1.3;vertical-align:bottom;hyphens:auto;overflow-wrap:break-word}
  .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl :is(th,td):not(:first-child){min-width:6.75rem;max-width:7.5rem;padding-inline:.375rem}
  .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl :is(th,td):first-child{min-width:11rem;max-width:11rem}
 }
@@ -338,8 +338,8 @@ export const LANGE_TEXTE_1223_CSS = `
 }
 /* ㉓ MA-TELEFON 24.12, téléphone, Fuhrpark : pas de ligne « Vorschlag » vide ; Postfach sur toute la largeur */
 @media (max-width:40rem){
- .shell .content [data-anker="fzbedarf-zeile"]>td:empty{display:none!important}
- .shell .content .fp-postfach-liste.fp-postfach-liste{width:100%!important;max-width:none;margin-inline:0!important;padding-right:0;box-sizing:border-box}
+ .shell .content [data-anker="fzbedarf-zeile"][data-anker][data-anker][data-anker][data-anker]>td:empty{display:none}
+ .shell .content .fp-postfach-liste.fp-postfach-liste.fp-postfach-liste.fp-postfach-liste.fp-postfach-liste{width:100%;max-width:none;margin-inline:0;padding-right:0;box-sizing:border-box}
  .shell .content .fp-postfach-liste .fp-postfach-kopf.fp-postfach-kopf{grid-template-columns:minmax(0,1fr);justify-items:stretch}
  .shell .content .fp-postfach-liste .fp-postfach-kopf .kf-chip{justify-self:start}
 }
@@ -349,7 +349,7 @@ export const LANGE_TEXTE_1223_CSS = `
 }
 /* ㉕ MA-TELEFON 24.12, téléphone, Wily : plus de bande de texte coupé entre le champ et la barre du bas */
 @media (max-width:40rem){
- .shell .content .ja.ja-gross>.ja-eingabe.ja-eingabe{clip-path:inset(0 -1.5rem -.5rem)!important}
+ .shell .content .ja.ja-gross>.ja-eingabe.ja-eingabe.ja-eingabe.ja-eingabe.ja-eingabe{clip-path:inset(0 -1.5rem -.5rem)}
 }
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
