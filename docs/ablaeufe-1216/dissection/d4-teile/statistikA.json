@@ -262,7 +262,7 @@
     [
      349,
      498,
-     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      499,
@@ -272,7 +272,7 @@
     [
      657,
      866,
-     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      867,
@@ -347,7 +347,7 @@
     [
      66,
      170,
-     "firmenSeaue (l.67) : plancher Mindestlohn, absences payées par fiche (firmenFichenGleichName sous lohn:gruppe_maid_1122), coût Büro avec borne du fixe (fixAbMonat), AZK des mois clos ; mitFirmenKosten ajoute les seaux au total de l'entreprise sans toucher aux lignes de chantier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "firmenSeaue (l.67) : plancher Mindestlohn, absences payées par fiche (firmenFichenGleichName sous lohn:gruppe_maid_1122), coût Büro avec borne du fixe (fixAbMonat), AZK des mois clos ; mitFirmenKosten ajoute les seaux au total de l'entreprise sans toucher aux lignes de chantier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
@@ -357,12 +357,12 @@
    ]
   },
   "src/modules/statistik/firmenkostenGruppe.js": {
-   "lignes": 33,
+   "lignes": 34,
    "tranches": [
     [
      1,
-     33,
-     "Sous lohn:gruppe_maid_1122, firmenFichenGleichName rend une entrée par fiche quand un nom est porté par plusieurs fiches (lohnGruppeResolver, lohnStamm), et firmenQuellenDerFiche trie Anträge/Einsätze par fiche ; sinon null. Pur, aucune écriture."
+     34,
+     "Sous lohn:gruppe_maid_1122, firmenFichenGleichName rend une entrée par fiche quand un nom est porté par plusieurs fiches (lohnGruppeResolver, lohnStamm), et firmenQuellenDerFiche trie Anträge/Einsätze par fiche ; sinon null. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

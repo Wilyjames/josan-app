@@ -245,6 +245,14 @@ export const ROLLEN16_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  // 24.12 : au bureau aussi, une page s'ouvre en haut (lib/reiterOben.js) ; sans clé, un défaut mesuré.
+  Object.freeze(["useSeiteOben(view);", ""]),
+  Object.freeze(['ersatz={allow.includes("antr")&&allow.includes("plan")?ersatzLage({antraege:(props.antraege||[]).filter(seesAntrag),einsaetze:()=>gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d)),wochen:data&&data.weeks}):null} ', ""]),
+  Object.freeze(["<EinBlock view={view} menue={zaehler(view).zahl}/>", "<EinBlock view={view}/>"]),
+  Object.freeze(["import { useSeiteOben } from \"../lib/reiterOben.js\"; ", ""]),
+  // 24.12 : une Krankmeldung pour aujourd'hui passe en premier, et la Lage la dit (antraege:krank_zuerst_1224, AUS : l'ordre et la phrase d'hier).
+  Object.freeze(['const list=krankZuerst(antraege.filter(a=>a.status===st&&sees(a)),{einsaetze:gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d)),wochen:data&&data.weeks});', 'const list=antraege.filter(a=>a.status===st&&sees(a));']),
+  Object.freeze(['import { krankZuerst, ersatzLage } from "../modules/abwesenheit/ersatzSchichten.js";', '']),
   // 24.12 : les avertissements de la Planungsqualität comptent dans le bloc unique (seite:ein_block_1224)
   Object.freeze([' punkte={zeilen}', ""]),
   // A1 (23.12) : « 435:00 h geplant » et « 397:30 h geplant » pour la même semaine — un seul compte, ce qui tombe à part
@@ -468,6 +476,8 @@ export const A4_UNGELESEN_APP = Object.freeze([
   // une lecture tombée : pas de photo de la semaine non plus (elle ne se refait jamais) ; banc a4-oeffnen-schreibt-1224
   Object.freeze(["const ruhe=setTimeout(()=>{if(nichtAllesGeladen())return;bilanzGefragt.current=schluessel;   // A4 24.12 : la file grandit encore à l'ouverture (30, 48 puis 59 sujets) ; la photo attend 10 s sans changement", "bilanzGefragt.current=schluessel;"]),
   Object.freeze(["},10000);return()=>clearTimeout(ruhe);", ""]),
+  // cac90e83c63 (24.12) : la Projektierung attend que l'écriture de la semaine soit passée
+  Object.freeze([" updateWeek={props.updateWeek} wocheFertig={props.wocheFertig} qualis={props.qualis} verf={props.verf}", " updateWeek={props.updateWeek} qualis={props.qualis} verf={props.verf}"]),
   Object.freeze(["offeneWocheMelden(week,data&&data.weeks,weekIndexForDate(data,today0()));", ""]),   // feuilleter le plan ne ferme plus de faits au serveur
 ]);
 /** La ligne des Kosten porte A1 (stunden-ausfall) puis A4 : la paire d'A1 qui rend « h geplant · Lohn ≈ » se retire d'abord, sinon celle d'A4 ne se trouve pas (réunion f133cf8e3bd). */
@@ -574,8 +584,7 @@ export const A6_APP = Object.freeze([
   Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Std.\")}>{satz}</td>", "<td className=\"r fns\">{satz}</td>"]),
   Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Funktionen\")}>{feste?", "<td className=\"r fns\">{feste?"]),
   Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Zusätze\")}>{zus?", "<td className=\"r fns\">{zus?"]),
-  // 24.12 : Lohn-Monat au téléphone, la ligne devient une carte (classes et étiquettes, aucun chiffre).
-  Object.freeze(["<div className=\"table-scroll ts-karten\"><table className=\"tbl tbl-karten lohn-tbl\">\n        <thead><tr><th>{tt(\"Mitarbeiter\")}</th><th className=\"r\">{tt(\"Einsätze\")}</th><th className=\"r\">{tt(\"Netto h\")}</th><th className=\"r\">{tt(\"Grundlohn\")}", "<div className=\"table-scroll\"><table className=\"tbl\">\n        <thead><tr><th>{tt(\"Mitarbeiter\")}</th><th className=\"r\">{tt(\"Einsätze\")}</th><th className=\"r\">{tt(\"Netto h\")}</th><th className=\"r\">{tt(\"Grundlohn\")}"]),
+  // 24.12 : Lohn-Monat, chaque cellule porte le nom de sa colonne ; la table reste une table au téléphone, comme le 22.12. (S5).
   Object.freeze(["<td className=\"r\" data-lbl={tt(\"Einsätze\")}>{v.count}</td><td className=\"r pet\" data-lbl={tt(\"Netto h\")}>{fmtH(v.net)}</td>\n            <td className=\"r\" data-lbl={tt(\"Grundlohn\")}>{euro(v.grund)}</td><td className=\"r\" data-lbl={tt(\"Zuschläge\")}>{v.zu?euro(v.zu):\"–\"}</td>\n            <td className=\"r b\" data-lbl={tt(\"Brutto €\")}>{euro(v.brutto)}</td>\n            <td data-lbl={tt(\"abgerechnet\")} onClick={e=>e.stopPropagation()}><label className=\"chk\"><input type=\"checkbox\" checked={!!abM[id]}", "<td className=\"r\">{v.count}</td><td className=\"r pet\">{fmtH(v.net)}</td>\n            <td className=\"r\">{euro(v.grund)}</td><td className=\"r\">{v.zu?euro(v.zu):\"–\"}</td>\n            <td className=\"r b\">{euro(v.brutto)}</td>\n            <td onClick={e=>e.stopPropagation()}><label className=\"chk\"><input type=\"checkbox\" checked={!!abM[id]}"]),
   Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Funktion\")}>{funktionAnzeige(r.funktion,r.zweitfunktion)||\"—\"}</td>\n            {/* n°195 : la ligne de detail", "<td className=\"r fns\">{funktionAnzeige(r.funktion,r.zweitfunktion)||\"—\"}</td>\n            {/* n°195 : la ligne de detail"]),
   Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Netto h\")}>{(r.L.ist&&r.L.von&&r.L.bis)?`${r.L.von}-${r.L.bis}`:(r.uhrzeit||\"—\")} · {fmtH(r.L.net)}</td>", "<td className=\"r fns\">{(r.L.ist&&r.L.von&&r.L.bis)?`${r.L.von}-${r.L.bis}`:(r.uhrzeit||\"—\")} · {fmtH(r.L.net)}</td>"]),
@@ -763,6 +772,8 @@ export const K11_APP = Object.freeze([
 /** Version d'après h99 (23.12.2026), sans clé, retirées EN DERNIER, mot pour mot [aujourd'hui, avant] : d3837fb327b (chaque vue du bureau s'ouvre en haut),
  *  976d306c5db (« Krankmeldung bestätigt »), e230585b6f3 et 73214ff913d (la recherche reste en vue, « Ersatz suchen » : leurs imports, côte à côte depuis la réunion). */
 export const NEXT_APP = Object.freeze([
+  // Projektierung (cac90e83c63) : la Bedarfsplanung reçoit « wocheFertig » (App.jsx:6018)
+  Object.freeze([" updateWeek={props.updateWeek} wocheFertig={props.wocheFertig} qualis={props.qualis}", " updateWeek={props.updateWeek} qualis={props.qualis}"]),
   Object.freeze(["useReiterOben(view);const aufLage=view===\"lage\";", "const aufLage=view===\"lage\";"]),
   Object.freeze(["(status===\"genehmigt\"?(a&&a.typ===\"krank\"?\"Krankmeldung bestätigt\":\"Antrag genehmigt\"):status===", "(status===\"genehmigt\"?\"Antrag genehmigt\":status==="]),
   Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", ""]),
@@ -871,6 +882,24 @@ export const CSS_BUERO_APP = Object.freeze([
   Object.freeze(["Zu key={bi} anker=\"mat.baustelle\" falte={b.mat.length?false:\"0\"}", " key={bi} anker=\"mat.baustelle\""]),
   Object.freeze(["      </SecZu>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}", "      </Sec>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}"]),
 ]);
+/** Z2 (24.12.2026, c4/z2-zahlen-1224, sans clé) : Kosten & Erlöse et Rentabilität disent les mêmes nombres ; nos fragments exacts, prouvés par finanzen-gleiche-zahlen-1224. */
+export const Z2_ZAHLEN_APP = Object.freeze([
+  Object.freeze(["stK.alleKosten,stK.zuordnungen,stK.einstellungen,stK.fahrzeugPlan,", ""]),
+  Object.freeze(["Object.keys(m).forEach(k=>{m[k].fuel+=ohneEinsatzSumme(fuE,{mode:\"monat\",selM:k});});", ""]),
+  Object.freeze(["+ohneEinsatzSumme(fuE,{mode:\"woche\",montag:w.monday?isoDay(revDate(w.monday)):\"\"})", ""]),
+  Object.freeze(["${nochOffen?\"GEWINN MIT PLAN\":\"GEWINN\"}", "GEWINN"]),
+  Object.freeze(["${erg&&erg[0]&&erg[0].ohneSatz>0?`${erg[0].ohneSatz} Mitarbeiter ohne Lohnsatz: Kosten zu niedrig, Gewinn und Marge zu hoch.\\n`:\"\"}", ""]),
+  Object.freeze(["(pe.some(e=>e.date>today0())?\"GEWINN MIT PLAN \":\"GEWINN \")", "\"GEWINN \""]),
+  Object.freeze([" {tt(LOHN_JE_EINSATZ)}", ""]),
+  Object.freeze(["<LohnJeEinsatz anker=\"finanzen.lohn-je-monat\" rest={mode===\"monat\"&&SE?SE.lohn-sum.lohn:0} label={label}/>", ""]),
+  Object.freeze(["-Umlage. Die Pauschalen aus den Stammdaten dieser Seite zählen nur in den Selbstkost", ""]),
+  Object.freeze(["ohneEinsatzSumme, OHNE_EINSATZ }", "OHNE_EINSATZ }"]),
+  Object.freeze([" import { LohnJeEinsatz, NichtGelesen, OhneLohnsatz, PauschalenNichtImGewinn } from \"../modules/statistik/components/FinanzHinweise.jsx\"; import { LOHN_JE_EINSATZ, nichtGelesenText, useSummeEhrlich } from \"../modules/statistik/finanzSumme1224.js\";", ""]),
+  Object.freeze(["const SE=useSummeEhrlich(R0,fuelwk,stK),SV=", "const SE=(R0&&R0.summe)||null,SV="]),
+  Object.freeze(["SE&&(SE.ohne||[]).includes(\"kraftstoff\")?tt(\"nicht gelesen\"):", ""]),
+  Object.freeze(["{SE&&<><NichtGelesen von={SE}/><OhneLohnsatz zahl={erg&&erg[0]&&erg[0].ohneSatz} anker=\"finanzen.ohne-lohnsatz\"/><PauschalenNichtImGewinn betrag={sum.aus+orphan}/></>}", ""]),
+  Object.freeze(["${nichtGelesenText(SE)?`Nicht gelesen: ${nichtGelesenText(SE)}. Gewinn und Marge stehen ohne diese Kosten.\\n`:\"\"}", ""]),
+]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of K11_RECHNEN_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément K11 trouvé ${n} fois`); quelle = quelle.replace(neu, () => alt); }
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of RESTES_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // d'abord les plus récentes : elles récrivent des lignes d'import que d'autres paires citent
@@ -902,7 +931,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...CSS_BUERO_APP, ...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...Z2_ZAHLEN_APP, ...CSS_BUERO_APP, ...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
@@ -918,6 +947,8 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // Anträge : la ligne passe à la ligne au lieu d'écraser son texte (styles.js:869)
+  Object.freeze([".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item{flex-wrap:wrap}.antr-item>.grow{flex:1 1 200px;min-width:min(100%,9rem)}", ".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}"]),
   // C2-UEBUNG O7 (9a447e04349, 24.12) : la case du coin reste au-dessus des noms qui défilent
   [".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}.table-scroll .tbl thead th:first-child{z-index:3}", ".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}"],
   // QM (49817e2dcfc) : la liste de choix d'une Abweichung n'a plus deux cadres ; `.jw` seul, le champ d'avant ne bouge pas

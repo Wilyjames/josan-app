@@ -98,8 +98,11 @@ describe("droits : qui voit quoi", () => {
 
 describe("lecture Supabase : SELECT seul, clé AUS = rien", () => {
   const client = (fail = []) => {
-    const daten = { rechnungen: RECHNUNGEN, rechnung_zuordnungen: ZUORDNUNGEN, nachtraege: NACHTRAEGE, nachtrag_verlauf: VERLAUF };
-    const from = vi.fn((t) => ({ select: vi.fn(async () => (fail.includes(t) ? { data: null, error: { message: "x" } } : { data: daten[t], error: null })) }));
+    // state:nachtraege (P1, 24.12) : les mêmes Nachträge dans la forme que l'app écrit
+    const stand = NACHTRAEGE.map((n) => ({ id: n.id, projektId: n.projekt_id, typ: n.typ, verlauf: VERLAUF.filter((v) => v.nachtrag_id === n.id).map((v) => ({ nach: v.nach_status, ts: v.ts })) }));
+    const daten = { rechnungen: RECHNUNGEN, rechnung_zuordnungen: ZUORDNUNGEN, app_state: { value: stand } };
+    const from = vi.fn((t) => { const antwort = fail.includes(t) ? { data: null, error: { message: "x" } } : { data: daten[t], error: null };
+      return { select: vi.fn(() => Object.assign(Promise.resolve(antwort), { eq: () => ({ maybeSingle: async () => antwort }) })) }; });
     return { from };
   };
   it("AUS (défaut, carte illisible) : le client n'est jamais touché", async () => {
@@ -110,11 +113,11 @@ describe("lecture Supabase : SELECT seul, clé AUS = rien", () => {
     expect(await geldAuftragLesen(c, { profil: "chefin" })).toEqual({ aus: true, ereignisse: [], nichtGelesen: [], fehlend: [], summe: null });
     expect(c.from).not.toHaveBeenCalled();
   });
-  it("AN : chefin lit les quatre tables, rien d'autre que SELECT ; Mitarbeiter ne lit rien", async () => {
+  it("AN : chefin lit ses trois sources, rien d'autre que SELECT ; Mitarbeiter ne lit rien", async () => {
     an(true);
     const c = client();
     const r = await geldAuftragLesen(c, { profil: "chefin" });
-    expect(c.from.mock.calls.map((x) => x[0])).toEqual(["rechnungen", "rechnung_zuordnungen", "nachtraege", "nachtrag_verlauf"]);
+    expect(c.from.mock.calls.map((x) => x[0])).toEqual(["rechnungen", "rechnung_zuordnungen", "app_state"]);
     expect(Object.keys(c.from.mock.results[0].value)).toEqual(["select"]);
     expect(r.ereignisse).toHaveLength(4);
     expect(r.summe).toEqual({ wert: 2500, anzahl: 4 });
@@ -123,7 +126,7 @@ describe("lecture Supabase : SELECT seul, clé AUS = rien", () => {
     expect(m.from).not.toHaveBeenCalled();
     const e = client();
     const re = await geldAuftragLesen(e, { profil: "einsatzleiter" });
-    expect(e.from.mock.calls.map((x) => x[0])).toEqual(["nachtraege", "nachtrag_verlauf"]);
+    expect(e.from.mock.calls.map((x) => x[0])).toEqual(["app_state"]);
     expect(re.summe).toBe(null);
   });
   it("table illisible : « nicht gelesen », jamais 0 ni événement inventé", async () => {

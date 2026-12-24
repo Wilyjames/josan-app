@@ -51,15 +51,27 @@ export function bedingungEinheit(key) {
 }
 
 // ---- une lecture commune pour toutes les cartes de la matrice (15 profils, un seul appel) ----
-let cache = null, gelesen = null;
+// A4 · 24.12.2026 : la lecture vaut 5 minutes, plus toute la vie de la page (un Soll changé sur un autre poste n'arrivait qu'au rechargement).
+// Une lecture tombée garde la dernière bonne et se redemande au bout de 30 s : avant, elle valait « rien de réglé » jusqu'au rechargement.
+export const SOLL_FRISCH_MS = 300000, SOLL_NOCHMAL_MS = 30000;
+let cache = null, gelesen = null, gilt = 0;
 const hoerer = new Set();
 export function profilSollNeu() { cache = null; for (const f of [...hoerer]) f(); }
 export function profilSollHolen(porten = sollZielePorten()) {
-  if (!cache) cache = porten.profilLesen().then(profilSollKarte).catch(() => new Map()).then((k) => { gelesen = k; return k; });
+  if (cache && Date.now() < gilt) return cache;
+  gilt = Infinity;   // en cours : une seule demande à la fois
+  const diese = porten.profilLesen().catch(() => null).then((l) => {
+    const gut = !!l && !l.fehler;
+    if (cache !== diese && cache) return cache;   // une demande plus récente est partie entre-temps
+    if (gut) gelesen = profilSollKarte(l);
+    gilt = Date.now() + (gut ? SOLL_FRISCH_MS : SOLL_NOCHMAL_MS);
+    return gelesen || new Map();
+  });
+  cache = diese;
   return cache;
 }
 /** La dernière lecture, tout de suite (les calculs hors React) ; rien de lu : null, et la lecture part. Clé AUS : null, rien n'est lu. */
-export function profilSollStand() { if (!profilzielWirktAn()) return null; if (!cache) profilSollHolen(); return gelesen; }
+export function profilSollStand() { if (!profilzielWirktAn()) return null; profilSollHolen(); return gelesen; }
 /** Le hook : Map « profil:ziel » → Soll ; `an` false : rien n'est lu (null). */
 export function useProfilSoll(an) {
   const [karte, setKarte] = useState(null);
@@ -68,7 +80,8 @@ export function useProfilSoll(an) {
     let lebt = true;
     const lies = () => { profilSollHolen().then((k) => { if (lebt) setKarte(k); }); };
     lies(); hoerer.add(lies);
-    return () => { lebt = false; hoerer.delete(lies); };
+    const uhr = setInterval(lies, SOLL_NOCHMAL_MS);   // ne lit au serveur que si la lecture a vieilli
+    return () => { lebt = false; clearInterval(uhr); hoerer.delete(lies); };
   }, [an]);
   return an ? karte : null;
 }

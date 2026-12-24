@@ -151,7 +151,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     const tageMitStunden = new Set(schichten
       .filter((s) => s && +s.stunden > 0 && s.datum).map((s) => s.datum));
     const abwesendTage = [...new Set((r.katTage || [])
-      .filter((t) => t && t.datum && istAbwesenheit(t.kuerzel) && !t.krankRest && tageMitStunden.has(t.datum))
+      .filter((t) => t && t.datum && istAbwesenheit(t.kuerzel) && (!t.krankRest || t.krankFrage) && tageMitStunden.has(t.datum))
       .map((t) => String(t.datum)))].sort();
     return {
       maId: r.maId, name: r.name, ...(r.doppelzeilen ? { doppelzeilen: r.doppelzeilen } : {}),   // C2 (17.11)
@@ -171,7 +171,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       // `abwesendTage` NOMME les journées en cause — un constat qui ne dit pas
       // son jour oblige à rechercher, et le §8.2 veut le contraire.
       abwesend: abwesendTage.length > 0,
-      abwesendTage,
+      abwesendTage, krankTage: abwesendTage.filter((d) => (r.katTage || []).some((t) => t && String(t.datum) === d && t.kuerzel === "Krank")),   // Z4 1224 : la question « hat gearbeitet? » n'existe que pour Krank
       krankOhneMeldung: (r.rows || []).filter((e) => e && e.date && krankRestZeile(e, e.L && e.L.netMin, !!(e.L && e.L.ist)) && !(r.katTage || []).some((t) => t && istAbwesenheit(t.kuerzel) && t.datum === schichtTag(e.date))),   // A6 1224 : krank gegangen, mais aucun Krank accordé ce jour-là (retiré depuis)
       schichten,
       // 04.11.2026 · AUD-D16-G5-015 : une absence du mois que la grille ne paie
@@ -337,7 +337,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       const tage = (z.abwesendTage || []).filter(Boolean);
       add(z, "abwesend_mit_stunden", "hoch",
         "als abwesend geführt, aber Stunden erfasst" + (tage.length ? ` — ${tage.map((x) => berlinDatum(x)).join(", ")}` : ""),
-        krankTagAn() ? { view: "durchfuehrung" } : { view: "abwesenheiten" });   // A6 1224 : la question « hat gearbeitet? » attend au constat
+        krankTagAn() && (z.krankTage || []).length ? wochenZiel("durchfuehrung", tagSchicht.get(z.krankTage[0])) : { view: "abwesenheiten" });   // A6 1224 : la question « hat gearbeitet? » attend au constat, dans la semaine de ce jour (Z4)
     }
 
     // ④ bis (A6 1224) : krank gegangen, die Krankmeldung ist weg — der Rest der Schicht ist mit nichts bezahlt
@@ -627,15 +627,15 @@ export function abschlussAngabe(ab) {
 export function pruefGedaechtnis(monate = null) {
   if (!Array.isArray(monate)) return { gemessen: false, wiederholt: [] };
   const drei = monate.filter((m) => m && Array.isArray(m.anomalien)).slice(0, 3);
-  const je = new Map();
+  const je = new Map(), nummern = new Map(); for (const m of drei) for (const a of m.anomalien) if (a && a.maId) { const n = clean(a.name); nummern.set(n, (nummern.get(n) || new Set()).add(a.maId)); }   // MA-2 24.12 : zwei Personen mit gleichem Namen — einmal hier, einmal dort ist keine Wiederholung
   for (const m of drei) {
     const gesehen = new Set();
     for (const a of m.anomalien) {
       if (!a) continue;
-      const k = `${clean(a.name)}\u0000${a.typ}`;
+      const nr = a.maId && (nummern.get(clean(a.name)) || new Set()).size > 1 ? a.maId : "", k = `${clean(a.name)}\u0000${a.typ}\u0000${nr}`;
       if (gesehen.has(k)) continue;
       gesehen.add(k);
-      const e = je.get(k) || { name: clean(a.name), typ: a.typ, monate: [] };
+      const e = je.get(k) || { name: clean(a.name), typ: a.typ, ...(nr ? { maId: nr } : {}), monate: [] };
       e.monate.push(clean(m.monat));
       je.set(k, e);
     }

@@ -1943,7 +1943,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1669 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    }
   },
   {
@@ -2115,7 +2115,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1669 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|gf|ohne-grund|zeitbefundRepository.abrechnungNachtragen#kontrolle"
@@ -2211,7 +2211,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1669 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle"
@@ -2327,7 +2327,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1669 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle"
@@ -2491,7 +2491,7 @@
     "anker": [
      "ze-abr-gesehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1584 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
@@ -2570,7 +2570,7 @@
     "anker": [
      "ze-abr-gesehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1584 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
@@ -2671,7 +2671,7 @@
     "anker": [
      "ze-abr-gesehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1584 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle"
@@ -8155,7 +8155,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1669 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8255,7 +8255,7 @@
     "anker": [
      "ze-abr-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1653 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8339,7 +8339,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle",
@@ -8431,7 +8431,7 @@
     "anker": [
      "ze-abwesenheit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1058 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1059 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8515,7 +8515,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle",
@@ -8609,7 +8609,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8700,7 +8700,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1178 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8812,7 +8812,7 @@
     "anker": [
      "ze-nach-plan"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:989 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:990 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8902,7 +8902,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlanZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlanZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -8986,7 +8986,7 @@
     "anker": [
      "ze-abr-gesehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1584 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle",
@@ -9082,7 +9082,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1299 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -9172,7 +9172,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1235 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -9260,7 +9260,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1235 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -9346,7 +9346,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
@@ -10584,7 +10584,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1178 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche istzeitBestaetigungRepository.antwortDurchIstzeit : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche istzeitBestaetigungRepository.antwortDurchIstzeit : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    }
   },
   {
@@ -26584,7 +26584,7 @@
     "anker": [
      "ze-abr-nachtrag"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1669 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle"
@@ -26664,7 +26664,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -26735,7 +26735,7 @@
     "anker": [
      "ze-abr-gesehen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1584 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrekturAlsGelesen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
@@ -29945,7 +29945,7 @@
     "anker": [
      "kette.start"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:305 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
    }
   },
   {
@@ -32566,7 +32566,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
@@ -35378,7 +35378,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
@@ -35546,7 +35546,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
@@ -35632,7 +35632,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
@@ -35737,7 +35737,7 @@
     "anker": [
      "ze-abr-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",

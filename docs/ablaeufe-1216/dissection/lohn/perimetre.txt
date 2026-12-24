@@ -301,3 +301,6 @@ src/modules/lohn/vertragAbFrage.js
 src/modules/lohn/zeilenLauf1223.js
 src/modules/lohn/auszahlung1224.js
 src/modules/lohn/tagBezahlt1224.js
+src/modules/lohn/krankTagBoden1224.js
+src/modules/lohn/components/ZuVielAbgezogenTeil.jsx
+src/modules/lohn/klaerungPerson.js

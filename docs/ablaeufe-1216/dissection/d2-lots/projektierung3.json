@@ -207,7 +207,7 @@
    ]
   },
   "src/modules/projektierung/planKontrolle.js": {
-   "lignes": 409,
+   "lignes": 410,
    "tranches": [
     [
      1,
@@ -221,8 +221,8 @@
     ],
     [
      315,
-     409,
-     "Fin de planKontrolle (jours de Gültigkeit sans Schicht, aucune Schicht au Wochenplan), Sollvorgaben (heure 1.4 si univoque, lieu, Betra, personnel par rôle, matériel), sollvorgaben sans Wochenplan, detailWoche (semaine d'un seul Kasten pour SchichtDetail), materialAmTag. Calcul pur, aucun signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     410,
+     "Fin de planKontrolle (jours de Gültigkeit sans Schicht, aucune Schicht au Wochenplan), Sollvorgaben (heure 1.4 si univoque, lieu, Betra, personnel par rôle, matériel), sollvorgaben sans Wochenplan, detailWoche (semaine d'un seul Kasten pour SchichtDetail), materialAmTag. Calcul pur, aucun signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

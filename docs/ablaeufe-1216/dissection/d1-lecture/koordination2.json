@@ -12,12 +12,12 @@
    ]
   },
   "src/modules/koordination/eskalationServer.js": {
-   "lignes": 11,
+   "lignes": 21,
    "tranches": [
     [
      1,
-     11,
-     "Interrupteur pur : ESKALATION_SERVER_SCHALTER = « koordination:eskalation_server_1130 » et eskalationServerFuehrt() (schalterAn, false sur exception). Sous « an », la Wächter-Uhr serveur (aufgabe_eskalation_fuehren) pose/retire les cloches « aufgabe-eskal:* » et KoordinationWaechter se tait. Aucune écriture, aucun profil ni garde de droit ici."
+     21,
+     "Interrupteur pur : ESKALATION_SERVER_SCHALTER = « koordination:eskalation_server_1130 » et eskalationServerFuehrt() (schalterAn, false sur exception). Sous « an », la Wächter-Uhr serveur (aufgabe_eskalation_fuehren) pose/retire les cloches « aufgabe-eskal:* » et KoordinationWaechter se tait. Aucune écriture, aucun profil ni garde de droit ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

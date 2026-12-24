@@ -157,17 +157,17 @@
    ]
   },
   "src/modules/antraege/checkinStatus.js": {
-   "lignes": 123,
+   "lignes": 145,
    "tranches": [
     [
      1,
      49,
-     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      50,
-     123,
-     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     145,
+     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -377,7 +377,7 @@
     [
      1,
      145,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,
@@ -547,17 +547,17 @@
    ]
   },
   "src/modules/arbeitsunfall/repository.js": {
-   "lignes": 87,
+   "lignes": 89,
    "tranches": [
     [
      1,
-     44,
-     "Porte client : helper rpc (l.19-30, supabase.rpc, panne réseau → erreur ohneNetz), sitzungUid (uid de session lu hors réseau, clé de la file), neueUnfallId. Aucune écriture propre."
+     45,
+     "Porte client : helper rpc (l.19-30, supabase.rpc, panne réseau → erreur ohneNetz), sitzungUid (uid de session lu hors réseau, clé de la file), neueUnfallId. Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     45,
-     87,
-     "arbeitsunfallRepository : melden (l.47) → RPC arbeitsunfall_melden puis cloches unfallGlocken (l.53, best-effort) et Verlauf unfallSpur (l.55) ; meldenOderWarten (l.60) : sans réseau, met la déclaration en file locale ; nachholen (l.70) rejoue la file ; wartende/verwerfen (file locale) ; eigene (lecture) ; krankVerknuepfen (l.76 → RPC arbeitsunfall_krank_verknuepfen, ÉCRIT, absent du grep) ; verbandbuch (lecture) ; bearbeiten (l.80 → RPC verbandbuch_bearbeiten, ÉCRIT, absent du grep). Au chargement : rejeu de la file à l'événement online (l.85) et 5 s après (l.86)."
+     46,
+     89,
+     "arbeitsunfallRepository : melden (l.47) → RPC arbeitsunfall_melden puis cloches unfallGlocken (l.53, best-effort) et Verlauf unfallSpur (l.55) ; meldenOderWarten (l.60) : sans réseau, met la déclaration en file locale ; nachholen (l.70) rejoue la file ; wartende/verwerfen (file locale) ; eigene (lecture) ; krankVerknuepfen (l.76 → RPC arbeitsunfall_krank_verknuepfen, ÉCRIT, absent du grep) ; verbandbuch (lecture) ; bearbeiten (l.80 → RPC verbandbuch_bearbeiten, ÉCRIT, absent du grep). Au chargement : rejeu de la file à l'événement online (l.85) et 5 s après (l.86). · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -572,16 +572,16 @@
    ]
   },
   "src/modules/arbeitsunfall/logic.js": {
-   "lignes": 131,
+   "lignes": 133,
    "tranches": [
     [
      1,
-     50,
-     "Pur : wannText (heure de Berlin), clé ma:arbeitsunfall, textes (hors ligne, envoyé, AU-Hinweis), unfallFehler (mêmes refus que le serveur : date, futur, Baustelle, Hergang, Körperteil, Erste Hilfe, AU), jetztLokal."
+     52,
+     "Pur : wannText (heure de Berlin), clé ma:arbeitsunfall, textes (hors ligne, envoyé, AU-Hinweis), unfallFehler (mêmes refus que le serveur : date, futur, Baustelle, Hergang, Körperteil, Erste Hilfe, AU), jetztLokal. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     51,
-     131,
+     53,
+     133,
      "Pur : unfallGlocken — cloche « Arbeitsunfall gemeldet » à dispo:verwaltung (vue medizinisch, l.66) et dispo:einsatzleiter (vue plan, l.68), sans rien de médical ; sous zwilling:q5_t7_1213 aussi dispo:qm (l.84) et dispo:fuhrpark (l.86) ; unfallSpur (Verlauf idempotent par id) ; VERBANDBUCH_KOPF, verbandbuchZeilen ; clé arbeitsunfall:bearbeitung_1130 et unfallStand (offen / bg_offen / erledigt). Aucune écriture."
     ]
    ]
@@ -592,12 +592,12 @@
     [
      1,
      73,
-     "Feuille du MA : à l'ouverture rejoue la file (l.45) puis lit la file (l.44) ; senden (l.48) : unfallFehler, photo sous arbeitsunfall:foto (unfallFotoAblegen → magasin de fichiers), puis arbeitsunfallRepository.meldenOderWarten (l.64) ; toast envoyé / en attente / photo plus tard. Verrou laeuft, id du brouillon stable (idempotence serveur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Feuille du MA : à l'ouverture rejoue la file (l.45) puis lit la file (l.44) ; senden (l.48) : unfallFehler, photo sous arbeitsunfall:foto (unfallFotoAblegen → magasin de fichiers), puis arbeitsunfallRepository.meldenOderWarten (l.64) ; toast envoyé / en attente / photo plus tard. Verrou laeuft, id du brouillon stable (idempotence serveur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      74,
      133,
-     "Rendu : avertissement 112, liste des déclarations en attente avec « Verwerfen » (l.96, frage puis arbeitsunfallRepository.verwerfen → file locale), champs date/Baustelle/Hergang/Körperteil/Zeuge, Ja/Nein Erste Hilfe et AU, photo (clé), bouton « Unfall melden » (l.121) ; écran final avec AU-Hinweis (renvoie à la Krankmeldung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rendu : avertissement 112, liste des déclarations en attente avec « Verwerfen » (l.96, frage puis arbeitsunfallRepository.verwerfen → file locale), champs date/Baustelle/Hergang/Körperteil/Zeuge, Ja/Nein Erste Hilfe et AU, photo (clé), bouton « Unfall melden » (l.121) ; écran final avec AU-Hinweis (renvoie à la Krankmeldung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -742,12 +742,12 @@
    ]
   },
   "src/modules/zeitMeldung/components/FolgeWaechter.jsx": {
-   "lignes": 43,
+   "lignes": 54,
    "tranches": [
     [
      1,
-     43,
-     "Sentinelle montée par AbwesenheitWaechter (shell Dispo) sous zeit:meldung_folge_1130 : toutes les 5 min, pour les suites que porte CE profil, lit state:zeitbefunde (l.32, lecture) puis folgeLauf (l.33) avec la porte zeitMeldungFolgeErledigen (marque l'Antrag erledigt) et notificationsRepository (retrait de la tâche). Tourne seulement tant que l'écran Dispo est ouvert."
+     54,
+     "Sentinelle montée par AbwesenheitWaechter (shell Dispo) sous zeit:meldung_folge_1130 : toutes les 5 min, pour les suites que porte CE profil, lit state:zeitbefunde (l.32, lecture) puis folgeLauf (l.33) avec la porte zeitMeldungFolgeErledigen (marque l'Antrag erledigt) et notificationsRepository (retrait de la tâche). Tourne seulement tant que l'écran Dispo est ouvert. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1667,9 +1667,9 @@
    "id": "arbeitsunfall.unfallMelden",
    "titre_de": "Arbeitsunfall melden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:48",
+    "src/modules/arbeitsunfall/repository.js:49",
     "src/modules/arbeitsunfall/repository.js:22",
-    "src/modules/arbeitsunfall/repository.js:61",
+    "src/modules/arbeitsunfall/repository.js:62",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:66",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:126",
     "src/modules/arbeitsunfall/foto.js:26"
@@ -1697,13 +1697,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "ou": "src/modules/arbeitsunfall/repository.js:54",
      "quoi": "arbeitsunfall → dispo:verwaltung (logic.js:66) et dispo:einsatzleiter (logic.js:68) ; + qm/fuhrpark sous zwilling:q5_t7_1213",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/arbeitsunfall/repository.js:55",
+     "ou": "src/modules/arbeitsunfall/repository.js:56",
      "quoi": "arbeitsunfall_gemeldet",
      "devrait": false
     }
@@ -1714,9 +1714,9 @@
    "id": "arbeitsunfall.unfallNachholen",
    "titre_de": "Wartende Unfallmeldungen nachsenden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:70",
-    "src/modules/arbeitsunfall/repository.js:85",
+    "src/modules/arbeitsunfall/repository.js:71",
     "src/modules/arbeitsunfall/repository.js:86",
+    "src/modules/arbeitsunfall/repository.js:87",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47"
    ],
    "ecrit": [
@@ -1737,7 +1737,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "ou": "src/modules/arbeitsunfall/repository.js:54",
      "quoi": "dieselben Glocken wie bei der Meldung",
      "devrait": false
     }
@@ -1748,7 +1748,7 @@
    "id": "arbeitsunfall.krankVerknuepfen",
    "titre_de": "Krankmeldung mit Unfallmeldung verknüpfen",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:76",
+    "src/modules/arbeitsunfall/repository.js:77",
     "src/modules/ma-einreichen/MaC2Antrag.jsx:90"
    ],
    "ecrit": [
@@ -1771,7 +1771,7 @@
    "id": "arbeitsunfall.verbandbuchBearbeiten",
    "titre_de": "Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige)",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:80",
+    "src/modules/arbeitsunfall/repository.js:81",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:59",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:62",
@@ -1947,7 +1947,7 @@
    "id": "zeitMeldung.folgeErledigen",
    "titre_de": "Nachmeldung/Reklamation als erledigt markieren",
    "appels": [
-    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:33",
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:44",
     "src/modules/zeitMeldung/folge.js:135",
     "src/modules/zeitMeldung/folge.js:137",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:37"
@@ -2979,7 +2979,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:112)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:134)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -3023,13 +3023,13 @@
     {
      "art": "glocke",
      "typ": "arbeitsunfall (verwaltung, einsatzleiter)",
-     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "ou": "src/modules/arbeitsunfall/repository.js:54",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "arbeitsunfall_gemeldet",
-     "ou": "src/modules/arbeitsunfall/repository.js:55",
+     "ou": "src/modules/arbeitsunfall/repository.js:56",
      "soll": false
     }
    ],
@@ -3088,7 +3088,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:74)",
+      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:75)",
       "schwelle": "une seule déclaration des 3 derniers jours",
       "sichtbar": "case pré-cochée sur la Krankmeldung",
       "zurueck": "fehlt (pas de déliaison)"
@@ -3116,7 +3116,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "cloche arbeitsunfall à dispo:verwaltung ; échéance BG jour+3",
-    "ou": "src/modules/arbeitsunfall/logic.js:66"
+    "ou": "src/modules/arbeitsunfall/logic.js:68"
    },
    "erkennung": {
     "heute": "supabase/migrations/20261213200200_n3_bg_frist.sql:87 (cron n3-bg-frist 06:17, n3_bg_frist_ticken)",
@@ -3334,7 +3334,7 @@
     "ou": "src/modules/abwesenheit/wirkung.js:323"
    },
    "erkennung": {
-    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39 (minuterie 5 min, écran Dispo ouvert)",
+    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:50 (minuterie 5 min, écran Dispo ouvert)",
     "brancher": "déplacer la vérification Ist ↔ Antrag côté serveur (cron), pour ne plus dépendre d'un écran ouvert"
    },
    "domaene": "plan",
@@ -3523,7 +3523,7 @@
     "src/modules/arbeitsunfall/warteschlange.js:48",
     "src/modules/arbeitsunfall/warteschlange.js:58",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:98",
-    "src/modules/arbeitsunfall/repository.js:72"
+    "src/modules/arbeitsunfall/repository.js:73"
    ],
    "raison": "brouillon local hors ligne (localStorage, clé par uid) : mise en file, retrait après envoi, marque d'erreur, « Verwerfen » par le MA"
   }
@@ -3545,7 +3545,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:101",
+    "src/modules/antraege/checkinStatus.js:123",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)"
@@ -3578,7 +3578,7 @@
   },
   {
    "appels": [
-    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:32"
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:43"
    ],
    "raison": "lecture de state:zeitbefunde"
   }
@@ -3609,17 +3609,17 @@
    "quoi": "La Nichtkonformität ouverte automatiquement ne prévient personne (aucune cloche à la QM)."
   },
   {
-   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39",
+   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:50",
    "quoi": "La clôture d'une Nachmeldung/Reklamation accordée n'a lieu que si un profil porteur garde l'écran Dispo ouvert."
   }
  ],
  "manques": [
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:76",
+   "ort": "src/modules/arbeitsunfall/repository.js:77",
    "raison": "krankVerknuepfen → rpc() helper : écriture RPC non détectée par le grep (appel via rpc(name, args))"
   },
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:80",
+   "ort": "src/modules/arbeitsunfall/repository.js:81",
    "raison": "bearbeiten → RPC verbandbuch_bearbeiten : écriture non détectée"
   },
   {

@@ -17,6 +17,7 @@
 //  un texte allemand.
 // ============================================================
 
+import { rpcPanne } from "../../lib/netzAusfall.js";
 export const UEBERGABE_TUER = "material_uebergabe_beantworten";
 export const UEBERGABE_SCHALTER = "material:uebergabe_tuer";
 export const BEREITS_BEANTWORTET_TEXT = "Diese Übergabe wurde inzwischen beantwortet — bitte die Ansicht neu laden.";
@@ -52,7 +53,7 @@ export async function uebergabeTuerSenden({ id, neu, dazu = [], audit = null, cl
     const { data, error, status } = antwort || {};
     if (!error) return { gesendet: true, wiederholt: netzZuvor, version: data && data.version != null ? Number(data.version) : null };
     if (OHNE_RPC(error, status)) { if (netzZuvor) break; return { fehlt: true }; }
-    if (NETZ(error, status)) { netzZuvor = true; continue; }
+    if (NETZ(error, status) || rpcPanne(antwort)) { netzZuvor = true; continue; }
     const bereits = error.code === "22023" && /bereits beantwortet/i.test(String(error.message || ""));
     const unsere = bereits && neu && new RegExp("annahme\\s+" + String(neu.annahme || "") + "\\b").test(String(error.details || error.detail || ""));
     if (bereits && netzZuvor && unsere) return { gesendet: true, wiederholt: true, version: null };

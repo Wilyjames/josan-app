@@ -37,7 +37,7 @@
     [
      1,
      149,
-     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -212,7 +212,7 @@
     [
      161,
      314,
-     "LosBlock (positions Soll/Ist/Rest, Abrufe et statut, AbrufVorschlaege sous clé, bouton « Nachtrag beantragen » si alarme du Los et droit nachtrag, bloqué sous AN si un NT eingereicht/pruefung). LvLosePanel : enveloppe Nachtrag-Modell ou écran d'hier + LvDbPanel. speichern (l.249) = schreibGeste(aendern) ; importieren xlsx (lvAusWorkbook + loseZusammenfuehren) ; nachtrag(s) (l.262-275) : refus si NT du Los en cours (laufenderLosNachtragFrisch), sinon nachtragErfassen (l.269) chiffré par nachtragVorschlagAusLos (ref lv:<losId>, typ budget). Onglets du Tracker (Cockpit, Los, Alarm-Zentrale, Parameter, LV, TrackerAntrag). L'alarme (lvAlarme) est la règle qui pourrait déclencher seule le NT ; aujourd'hui clic. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "LosBlock (positions Soll/Ist/Rest, Abrufe et statut, AbrufVorschlaege sous clé, bouton « Nachtrag beantragen » si alarme du Los et droit nachtrag, bloqué sous AN si un NT eingereicht/pruefung). LvLosePanel : enveloppe Nachtrag-Modell ou écran d'hier + LvDbPanel. speichern (l.249) = schreibGeste(aendern) ; importieren xlsx (lvAusWorkbook + loseZusammenfuehren) ; nachtrag(s) (l.262-275) : refus si NT du Los en cours (laufenderLosNachtragFrisch), sinon nachtragErfassen (l.269) chiffré par nachtragVorschlagAusLos (ref lv:<losId>, typ budget). Onglets du Tracker (Cockpit, Los, Alarm-Zentrale, Parameter, LV, TrackerAntrag). L'alarme (lvAlarme) est la règle qui pourrait déclencher seule le NT ; aujourd'hui clic. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -247,7 +247,7 @@
     [
      1,
      121,
-     "« Mehrleistung melden » dans le Kasten du plan (clé projekte:nachtrag_terrain_1208, droit darfNachweisTerrain) : formulaire Datum/Menge/Einheit/Beschreibung/Fotos, clientRequestId par geste ; senden → fotosAblegen (upload) puis nachtragTerrainRepository.mehrleistungMelden (l.73, hors extracteur) ; message « der Projektmanager wurde benachrichtigt ». Liste des Mehrleistungen du Einsatz avec NachtragTerrainKarte (Nachweis, bestätigen). Événement de terrain → Ablauf Nachtrag. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "« Mehrleistung melden » dans le Kasten du plan (clé projekte:nachtrag_terrain_1208, droit darfNachweisTerrain) : formulaire Datum/Menge/Einheit/Beschreibung/Fotos, clientRequestId par geste ; senden → fotosAblegen (upload) puis nachtragTerrainRepository.mehrleistungMelden (l.73, hors extracteur) ; message « der Projektmanager wurde benachrichtigt ». Liste des Mehrleistungen du Einsatz avec NachtragTerrainKarte (Nachweis, bestätigen). Événement de terrain → Ablauf Nachtrag. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -412,7 +412,7 @@
     [
      1,
      82,
-     "Onglet Alarm-Zentrale du Tracker en lecture : blocs par Los, Handlungsbedarf (top 3 + RE offen) calculé par alarmZentrale ; les seuls boutons sont onAktion « beantragen » / « nachfassen » qui ouvrent le NT-Antrag ou rappellent l'échéance — aucun geste écrit ici, le « nachfassen » ne pousse rien vers le client. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Onglet Alarm-Zentrale du Tracker en lecture : blocs par Los, Handlungsbedarf (top 3 + RE offen) calculé par alarmZentrale ; les seuls boutons sont onAktion « beantragen » / « nachfassen » qui ouvrent le NT-Antrag ou rappellent l'échéance — aucun geste écrit ici, le « nachfassen » ne pousse rien vers le client. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -457,7 +457,7 @@
     [
      153,
      270,
-     "Rendu : tableau des LN avec bouton « Korrigieren » (l.217), panneau de correction (l.236-260) avec confirmation « Ja, entfernen » et rappel « Die Änderung steht im Verlauf des Projekts » ; sous rechnungBezahltAn « Bezahlt am » est lu de la Zuordnung (rechnreg) et non saisi : le paiement n'est saisi qu'une fois. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rendu : tableau des LN avec bouton « Korrigieren » (l.217), panneau de correction (l.236-260) avec confirmation « Ja, entfernen » et rappel « Die Änderung steht im Verlauf des Projekts » ; sous rechnungBezahltAn « Bezahlt am » est lu de la Zuordnung (rechnreg) et non saisi : le paiement n'est saisi qu'une fois. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -982,7 +982,7 @@
     [
      1,
      39,
-     "Neuf, lu en entier le 23.12 : les trois positions les plus pressantes d'un Los et la première facture non payée, sorties mot pour mot d'alarmZentrale.js pour couper un cycle ; sans prognose, le dit ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : les trois positions les plus pressantes d'un Los et la première facture non payée, sorties mot pour mot d'alarmZentrale.js pour couper un cycle ; sans prognose, le dit ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

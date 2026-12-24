@@ -76,12 +76,21 @@ export async function sperrenNurLesen(lesen, kontext = {}) {
 
 const standardLesen = () => import("../../../lib/storage.js").then((m) => m.sGetStand(SPERREN_KEY, null));
 
+/** Ces deux domaines lisent `schichten[].abwesend` (fahrgemeinschaft.js, unterkunft.js) : sans la lecture, un absent y restait « Fahrer ». */
+const SCHICHT_DOMAENEN = new Set(["fahrgemeinschaft", "unterkunft"]);
+const schichtenMitAbwesend = (schichten, sperren) => {
+  const weg = new Set(sperren.map((s) => `${s.maId}|${s.datum}`));
+  return schichten.map((s) => (istObj(s) && txt(s.ma) ? { ...s, abwesend: weg.has(`${txt(s.ma)}|${isoTag(s.datum)}`) } : s));
+};
+
 /** L'hôte : pour le domaine « wochenplan », clé AN et vue « plan » permise → quellen.sperren lue. Sinon l'objet reçu tel quel. */
 export async function innenSperren1220(domaene, quellen, { an, rechte = null, lesen = standardLesen } = {}) {
-  if (domaene !== "wochenplan" || !sperrenLesenAn(an) || !istObj(quellen) || Array.isArray(quellen.sperren)) return quellen;
-  if (!darfInnen(rechte, WOCHENPLAN_ANSICHTEN)) return quellen;
+  const nurSchichten = SCHICHT_DOMAENEN.has(domaene);
+  if ((domaene !== "wochenplan" && !nurSchichten) || !sperrenLesenAn(an) || !istObj(quellen) || Array.isArray(quellen.sperren)) return quellen;
+  if (!darfInnen(rechte, WOCHENPLAN_ANSICHTEN) || (nurSchichten && !Array.isArray(quellen.schichten))) return quellen;
   const sperren = await sperrenNurLesen(lesen, { weeks: quellen.weeks, mitarbeiter: quellen.mitarbeiter });
-  return sperren ? { ...quellen, sperren } : quellen;
+  if (!sperren) return quellen;
+  return nurSchichten ? { ...quellen, schichten: schichtenMitAbwesend(quellen.schichten, sperren) } : { ...quellen, sperren };
 }
 
 const datumLang = (iso) => { const s = isoTag(iso); return s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : "—"; };

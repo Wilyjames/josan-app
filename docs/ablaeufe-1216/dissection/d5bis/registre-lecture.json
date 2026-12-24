@@ -825,17 +825,17 @@
     [
      1,
      14,
-     "Client-Schluessel zwilling:verlauf_ehrlich_1213 (schalterAn aus data/backendFlag.js, Fehler = AUS); reexportiert Texte und Schwellen aus verlaufEhrlichText; verlaufEhrlichAn() liefert nur den Schalterzustand. Keine Schreibwirkung, keine Ablauflogik."
+     "Client-Schluessel zwilling:verlauf_ehrlich_1213 (schalterAn aus data/backendFlag.js, Fehler = AUS); reexportiert Texte und Schwellen aus verlaufEhrlichText; verlaufEhrlichAn() liefert nur den Schalterzustand. Keine Schreibwirkung, keine Ablauflogik. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/lib/zwilling/verlaufEhrlichText.js": {
-   "lignes": 62,
+   "lignes": 50,
    "tranches": [
     [
      1,
-     62,
-     "Reine Texte und Schwellen fuer ehrlichen Verlauf: MATERIAL_MINDEST 3 aehnliche Baustellen, NETZ_MINDEST_WOCHEN 2 (Rejeu-Abdeckung), WIRTSCHAFT_MINDEST_TAGE 14, PROJEKT_MINDEST_LN 3; materialVerlaufText, netzAbdeckungText (Verlauf x von y Wochen, Warnung zu wenig), nachgespieltText, wirtschaftVerlaufText, projektVerlaufText. Keine Imports, kein Schreiben, keine Prognose erfunden. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     50,
+     "Reine Texte und Schwellen fuer ehrlichen Verlauf: MATERIAL_MINDEST 3 aehnliche Baustellen, NETZ_MINDEST_WOCHEN 2 (Rejeu-Abdeckung), WIRTSCHAFT_MINDEST_TAGE 14, PROJEKT_MINDEST_LN 3; materialVerlaufText, netzAbdeckungText (Verlauf x von y Wochen, Warnung zu wenig), nachgespieltText, wirtschaftVerlaufText, projektVerlaufText. Keine Imports, kein Schreiben, keine Prognose erfunden. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1335,7 +1335,7 @@
     [
      1,
      88,
-     "Rendert lage.fristKetten (lib/ketten/erneuerung.js erneuerungVorschlaege): je Frist (Nachweis, TUEV, Fuehrerschein, Material) Name, Frist, betroffene Schichten, Schrittkette der vorgeschlagenen Kette und AufgabenKetteBlock nur wenn k.oeffnen (sonst Hinweis EL/TL/GF). Ereignis Fristablauf wird als Vorschlag angezeigt (Stufe 2 Vorschlagen faktisch fest), nichts wird geschrieben, kein Regler gelesen. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Rendert lage.fristKetten (lib/ketten/erneuerung.js erneuerungVorschlaege): je Frist (Nachweis, TUEV, Fuehrerschein, Material) Name, Frist, betroffene Schichten, Schrittkette der vorgeschlagenen Kette und AufgabenKetteBlock nur wenn k.oeffnen (sonst Hinweis EL/TL/GF). Ereignis Fristablauf wird als Vorschlag angezeigt (Stufe 2 Vorschlagen faktisch fest), nichts wird geschrieben, kein Regler gelesen. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2380,7 +2380,7 @@
     [
      1,
      34,
-     "bandMitStunden sortiert Bandfakten nach gemessenen Stunden im Spiel (effekt.js), Lohn-Schirm unverändert (kein Lesen von Schichten/Personen); useBandReste liest Plan/Server-Fakten und ruft useStundenAbgleich (messung/stundenAbgleich.js: Stunden an Server abgelegt, anderer Lot). Sortierung, keine Stufe."
+     "bandMitStunden sortiert Bandfakten nach gemessenen Stunden im Spiel (effekt.js), Lohn-Schirm unverändert (kein Lesen von Schichten/Personen); useBandReste liest Plan/Server-Fakten und ruft useStundenAbgleich (messung/stundenAbgleich.js: Stunden an Server abgelegt, anderer Lot). Sortierung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2620,12 +2620,12 @@
    ]
   },
   "src/modules/zwillingRegler/eineSeite/sollZiele.js": {
-   "lignes": 74,
+   "lignes": 87,
    "tranches": [
     [
      1,
-     74,
-     "sollZielePorten: zwilling_profilziel_soll_lesen/_setzen (Profilziel-Soll = zulässige offene Fälle) und Bedingungs-Soll über leitstandPorten.sollSetzen (ziel 'bedingung:<key>', ersetzen/zuruecksetzen, Einheit Stunden oder Fälle); Eingabeprüfer faelleLesen/stundenLesen; useProfilSoll mit gemeinsamem Cache. Schreibtüren der Leitung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     87,
+     "sollZielePorten: zwilling_profilziel_soll_lesen/_setzen (Profilziel-Soll = zulässige offene Fälle) und Bedingungs-Soll über leitstandPorten.sollSetzen (ziel 'bedingung:<key>', ersetzen/zuruecksetzen, Einheit Stunden oder Fälle); Eingabeprüfer faelleLesen/stundenLesen; useProfilSoll mit gemeinsamem Cache. Schreibtüren der Leitung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2790,12 +2790,12 @@
     [
      1,
      74,
-     "Kopf; Importe entscheidungenFuer/entscheidungRang, modulFuer, gemeinsamerSimulator, REGEL_AUSLOESER, satzStand; stundenImSpiel gibt Stunden nur zurück wenn der Fakt sie trägt (null statt 0). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopf; Importe entscheidungenFuer/entscheidungRang, modulFuer, gemeinsamerSimulator, REGEL_AUSLOESER, satzStand; stundenImSpiel gibt Stunden nur zurück wenn der Fakt sie trägt (null statt 0). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      75,
      104,
-     "nachEffekt sortiert Fakten nach Stunden, Rang, id; warumKette baut Kette Fakt/Ursache/Auslöser/Katalog/erstes Ereignis (Autor+Zeit ausgeblendet bei schutz lohn); fadenObjekt nur Schicht/Baustelle; simulatorFuer; bandStand filtert Entscheidungen auf ziel===view und setzt 'geplant' wenn satzStand != 'fait'. Reine Funktionen, kein Schreiben, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "nachEffekt sortiert Fakten nach Stunden, Rang, id; warumKette baut Kette Fakt/Ursache/Auslöser/Katalog/erstes Ereignis (Autor+Zeit ausgeblendet bei schutz lohn); fadenObjekt nur Schicht/Baustelle; simulatorFuer; bandStand filtert Entscheidungen auf ziel===view und setzt 'geplant' wenn satzStand != 'fait'. Reine Funktionen, kein Schreiben, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3850,17 +3850,17 @@
    ]
   },
   "src/modules/zwillingRegler/premium/KompassPremium.jsx": {
-   "lignes": 105,
+   "lignes": 106,
    "tranches": [
     [
      1,
      50,
-     "Aufgabe-Zeile des Kompass: Status nach Schwere, Meta (Baustelle, Tag, Person), Chips fuer fehlenden Verantwortlichen/Frist/Abschluss, vertagt/abgelehnt (Pflicht bleibt), Knoepfe Oeffnen (onGehZu), Vertagen, Mit Grund ablehnen — Callbacks vom Aufrufer, hier keine eigene Schreibung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Aufgabe-Zeile des Kompass: Status nach Schwere, Meta (Baustelle, Tag, Person), Chips fuer fehlenden Verantwortlichen/Frist/Abschluss, vertagt/abgelehnt (Pflicht bleibt), Knoepfe Oeffnen (onGehZu), Vertagen, Mit Grund ablehnen — Callbacks vom Aufrufer, hier keine eigene Schreibung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      51,
-     105,
-     "KompassPremium: Entscheidungs-Warteschlange des Profils (lib/kompass.js), Zahl offener Entscheidungen, Luecken-Kacheln, Liste, vertagte eingeklappt, stumme Regeln als nicht gemessen, Aufschuebe ungelesen. Reine Anzeige; Schreibgesten Vertagen/Ablehnen gehoeren dem Aufrufer, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     106,
+     "KompassPremium: Entscheidungs-Warteschlange des Profils (lib/kompass.js), Zahl offener Entscheidungen, Luecken-Kacheln, Liste, vertagte eingeklappt, stumme Regeln als nicht gemessen, Aufschuebe ungelesen. Reine Anzeige; Schreibgesten Vertagen/Ablehnen gehoeren dem Aufrufer, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -4615,7 +4615,7 @@
     [
      1,
      108,
-     "React-Karte Engpass je Träger: nur Profil chefin/master (engpassDarf) liest RPC n3_engpass_traeger über engpassLesen, sortiert per traegerNachEngpass nach Engpass-Glied; Knopf Vertretung vorschlagen navigiert nur zu tagesberichte_team/vertretung, keine Umverteilung, keine Schreibgeste, keine Stufe; Import von engpassFuehrt am Dateiende. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "React-Karte Engpass je Träger: nur Profil chefin/master (engpassDarf) liest RPC n3_engpass_traeger über engpassLesen, sortiert per traegerNachEngpass nach Engpass-Glied; Knopf Vertretung vorschlagen navigiert nur zu tagesberichte_team/vertretung, keine Umverteilung, keine Schreibgeste, keine Stufe; Import von engpassFuehrt am Dateiende. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5075,12 +5075,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/FaktenVorausblick.jsx": {
-   "lignes": 36,
+   "lignes": 45,
    "tranches": [
     [
      1,
-     36,
-     "Karte Aus den Fakten: zeigt je benannter Regel Fälle dieser Woche, Erwartung nächste Woche (Schnitt 4 Wochen), Fristen heute/morgen bereits vorgewarnt (zwilling_vorwarnung_melden serverseitig) und Ungewöhnliches; nur Anzeige."
+     45,
+     "Karte Aus den Fakten: zeigt je benannter Regel Fälle dieser Woche, Erwartung nächste Woche (Schnitt 4 Wochen), Fristen heute/morgen bereits vorgewarnt (zwilling_vorwarnung_melden serverseitig) und Ungewöhnliches; nur Anzeige. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5480,17 +5480,17 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx": {
-   "lignes": 130,
+   "lignes": 131,
    "tranches": [
     [
      1,
      47,
-     "Kopf und Leiter-Komponente der Selbstständigkeit: fünf Stufenknöpfe je Katalogzeile mit Zuständen erreicht/aktuell/nächste/gesperrt; gesperrt über z.grenze (Obergrenze vom Server, Lohn bei 1), über Stufe 2 erst mit Verlauf (verlauf.erlaubt) und Stufe 5 nur bei stufe5Frei; Knopf ruft setze nur wenn darf. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopf und Leiter-Komponente der Selbstständigkeit: fünf Stufenknöpfe je Katalogzeile mit Zuständen erreicht/aktuell/nächste/gesperrt; gesperrt über z.grenze (Obergrenze vom Server, Lohn bei 1), über Stufe 2 erst mit Verlauf (verlauf.erlaubt) und Stufe 5 nur bei stufe5Frei; Knopf ruft setze nur wenn darf. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      48,
-     130,
-     "AutonomiePremium liest P.autonomieLesen (RPC zwilling_autonomie_lesen), useNetzStufen (zweite Skala Netz mit Quelle) und useStufe5; Verteilung der Zeilen auf Stufen, Filter/Suche; setze schreibt P.autonomieSetzen({id,stufe}) = RPC zwilling_autonomie_setzen plus Verlauf, nur wenn d.darf_autonomie (Geschäftsführung); zeigt Verlauf 4 Wochen ausgeführt/korrigiert/Fehler; Stufe5Zeile für Grenzen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     131,
+     "AutonomiePremium liest P.autonomieLesen (RPC zwilling_autonomie_lesen), useNetzStufen (zweite Skala Netz mit Quelle) und useStufe5; Verteilung der Zeilen auf Stufen, Filter/Suche; setze schreibt P.autonomieSetzen({id,stufe}) = RPC zwilling_autonomie_setzen plus Verlauf, nur wenn d.darf_autonomie (Geschäftsführung); zeigt Verlauf 4 Wochen ausgeführt/korrigiert/Fehler; Stufe5Zeile für Grenzen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5635,7 +5635,7 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/modell.js": {
-   "lignes": 301,
+   "lignes": 302,
    "tranches": [
     [
      1,
@@ -5655,12 +5655,12 @@
     [
      155,
      230,
-     "ersatzVergleich und fristVergleich (vorher/nachher der Simulation); naechsteStufe spiegelt Server-Regeln zwilling_autonomie_verlauf (Stufe 3: ≥10 Läufe ≤10 % korrigiert; 4: ≥30, ≤5 %, kein Fehler); Stufe ≥4 → 'Stufe 5 kommt später' (Stufe 5 in dieser Anzeige nie erreichbar); stufenVerteilung; uebersicht der Matrix."
+     "ersatzVergleich und fristVergleich (vorher/nachher der Simulation); naechsteStufe spiegelt Server-Regeln zwilling_autonomie_verlauf (Stufe 3: ≥10 Läufe ≤10 % korrigiert; 4: ≥30, ≤5 %, kein Fehler); Stufe ≥4 → 'Stufe 5 kommt später' (Stufe 5 in dieser Anzeige nie erreichbar); stufenVerteilung; uebersicht der Matrix. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      231,
-     301,
-     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein."
+     302,
+     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6200,12 +6200,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/GfKette.jsx": {
-   "lignes": 22,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     22,
-     "GfKette: unter modul_verhalten und leitstandAn und nur für chefin/master montiert den Leitstand (Kette der 7 Glieder, Ausnahmen, Soll) im Zahlen-Cockpit mit Kompass-Aufgaben, darf=true, Navigation onGehZu — keine neue Schreibgeste. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     23,
+     "GfKette: unter modul_verhalten und leitstandAn und nur für chefin/master montiert den Leitstand (Kette der 7 Glieder, Ausnahmen, Soll) im Zahlen-Cockpit mit Kompass-Aufgaben, darf=true, Navigation onGehZu — keine neue Schreibgeste. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -193,7 +193,7 @@
     [
      1,
      11,
-     "Importe: lohnEinstellungWert, format, einsatzWelt, lnOptimierung, lnAbgleich, schalterAn (als lohnFlagAn), ohnePauseSchicht, lohnEntscheidAn, feiertageLand, lohnPauseDeklariert, dates, ROLLEN_DEF, stammdaten, funktionen, vertrag, VMA_LOHNART; reiner Rechenkern ohne DB-Zugriff. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Importe: lohnEinstellungWert, format, einsatzWelt, lnOptimierung, lnAbgleich, schalterAn (als lohnFlagAn), ohnePauseSchicht, lohnEntscheidAn, feiertageLand, lohnPauseDeklariert, dates, ROLLEN_DEF, stammdaten, funktionen, vertrag, VMA_LOHNART; reiner Rechenkern ohne DB-Zugriff. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12,
@@ -238,7 +238,7 @@
     [
      882,
      1011,
-     "PAUSENREGEL-Modulzustand, normPausen, setPausenregel/setPausenregelAb/mitPausenregelAb (melden einsatzWeltGeaendert), pauseMinFor (LN-Stufen 9 h und 6 h), normFnSchluessel, normMaFunktionen, normSd: setzt globale Pausen-, Funktions- und Kombinationskataloge als Nebenwirkung und normalisiert Stammdaten (Kunden, Kundenstammdaten, Mitarbeiter, Löhne, Zuschläge mit LN-Versionen, Null als Wert); kein DB-Schreiben."
+     "PAUSENREGEL-Modulzustand, normPausen, setPausenregel/setPausenregelAb/mitPausenregelAb (melden einsatzWeltGeaendert), pauseMinFor (LN-Stufen 9 h und 6 h), normFnSchluessel, normMaFunktionen, normSd: setzt globale Pausen-, Funktions- und Kombinationskataloge als Nebenwirkung und normalisiert Stammdaten (Kunden, Kundenstammdaten, Mitarbeiter, Löhne, Zuschläge mit LN-Versionen, Null als Wert); kein DB-Schreiben. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1012,
@@ -348,7 +348,7 @@
     [
      38,
      61,
-     "Durchführungs-Modulzustand: setDurchfuehrung (state:durchfuehrung, meldet einsatzWelt), durchfuehrungStatus je Woche/Name/Block/Tag/Person, NICHT_DURCHGEFUEHRT-Wirkung (kein Lohn); reine Speicherung im Modul, kein DB-Schreiben."
+     "Durchführungs-Modulzustand: setDurchfuehrung (state:durchfuehrung, meldet einsatzWelt), durchfuehrungStatus je Woche/Name/Block/Tag/Person, NICHT_DURCHGEFUEHRT-Wirkung (kein Lohn); reine Speicherung im Modul, kein DB-Schreiben. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      62,
@@ -453,7 +453,7 @@
    ]
   },
   "src/modules/abwesenheit/components/AbwesenheitenView.jsx": {
-   "lignes": 573,
+   "lignes": 576,
    "tranches": [
     [
      1,
@@ -477,23 +477,23 @@
     ],
     [
      454,
-     520,
-     "MonatsRaster-Tabelle, AbwesenheitenView: Filterzustand, darfEntscheiden über darfEinsatzFreigabe (SCHREIB_BEREICHE einsatz_freigabe), abwesenheitsListe mit Feiertagen, heuteAbwesend, Suche, Resturlaub-Spalte nur unter abwesenheit:resturlaub_spalte und darfResturlaubLesen (liest verwaltung uebersicht und state:buero), CSV-Export. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     523,
+     "MonatsRaster-Tabelle, AbwesenheitenView: Filterzustand, darfEntscheiden über darfEinsatzFreigabe (SCHREIB_BEREICHE einsatz_freigabe), abwesenheitsListe mit Feiertagen, heuteAbwesend, Suche, Resturlaub-Spalte nur unter abwesenheit:resturlaub_spalte und darfResturlaubLesen (liest verwaltung uebersicht und state:buero), CSV-Export. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     521,
-     573,
+     524,
+     576,
      "Render der Übersicht: heute abwesend, Filter, CSV/Druck, Monatsraster, UrlaubArbeitHinweis, EinsatzFreigaben, AuFehlt, UrlaubAenderungen, Familien Urlaub/Krank/Abwesend/Nicht verfügbar; Lohnwirkung nur über Konditionen, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/antraege/lohnAuditFix1208.js": {
-   "lignes": 74,
+   "lignes": 83,
    "tranches": [
     [
      1,
      15,
-     "Kopfkommentar Audit Lohn 08.12 (Vorschuss-Garden n°2/16/22/27) unter lohn:audit_fix_1208; Importe auditFix1208An, lohnabzugZielMonat (kraftstoff), sGetStand, sperrLesung; LOHN_FREIGABE_KEY_V = state:lohnfreigabe. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "Kopfkommentar Audit Lohn 08.12 (Vorschuss-Garden n°2/16/22/27) unter lohn:audit_fix_1208; Importe auditFix1208An, lohnabzugZielMonat (kraftstoff), sGetStand, sperrLesung; LOHN_FREIGABE_KEY_V = state:lohnfreigabe. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      16,
@@ -502,8 +502,8 @@
     ],
     [
      37,
-     74,
-     "vorschussSperrstandPruefen wirft Sperrstand unbekannt unter lohn:audit_fix_1208 und lohn:sperre_failclosed; loeschSperre verbietet Löschen eines bereits abgezogenen Vorschusses; Garde-Funktionen (Schutz) ohne Stufe. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     83,
+     "vorschussSperrstandPruefen wirft Sperrstand unbekannt unter lohn:audit_fix_1208 und lohn:sperre_failclosed; loeschSperre verbietet Löschen eines bereits abgezogenen Vorschusses; Garde-Funktionen (Schutz) ohne Stufe. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -618,17 +618,17 @@
    ]
   },
   "src/modules/lohn/abzugVerfuegbar.js": {
-   "lignes": 72,
+   "lignes": 73,
    "tranches": [
     [
      1,
      37,
-     "Kopfkommentar Lot K1: verfügbarer Brutto für einen Abzug; Schalter lohn:abzug_verfuegbar_altformat (L11) und lohn:abzug_verfuegbar_alles_1117 (Fuhrpark und maId), monatVon. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopfkommentar Lot K1: verfügbarer Brutto für einen Abzug; Schalter lohn:abzug_verfuegbar_altformat (L11) und lohn:abzug_verfuegbar_alles_1117 (Fuhrpark und maId), monatVon. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      38,
-     72,
-     "abzugVerfuegbar: Zeile der Person (Name, unter audit_fix_1208 maId), Brutto minus Vorschussabzüge (Altformat unter Schalter) und bestätigte Kraftstoff-/Fuhrpark-Abzüge des Monats, nie negativ; zeileUeberMaId; reine Rechnung als Obergrenze für die Abzugsgeste."
+     73,
+     "abzugVerfuegbar: Zeile der Person (Name, unter audit_fix_1208 maId), Brutto minus Vorschussabzüge (Altformat unter Schalter) und bestätigte Kraftstoff-/Fuhrpark-Abzüge des Monats, nie negativ; zeileUeberMaId; reine Rechnung als Obergrenze für die Abzugsgeste. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1228,7 +1228,7 @@
     [
      52,
      118,
-     "AZK-Monatsentscheid im Lohn-Monat: liest state:azkeinstellungen und die AZK-Kette, rechnet azkEntscheidUebersicht, zeigt je MA Vorschlag der Regel und Wirkung in Stunden/Euro; speichern ruft azkEinstellungenRepository.entscheiden (Zeile art monatsentscheid, Recht lohn) fuer den Wirkungsmonat (Vormonat-Aufbau, Abbau, Aufbau Folgemonat). Nur lesend ohne Recht oder im geschlossenen Monat. Klassische Stufe 2 (Vorschlag) mit Stufe 3 (menschlicher Entscheid); ohne Entscheid gilt der Vorschlag im Monatslauf. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "AZK-Monatsentscheid im Lohn-Monat: liest state:azkeinstellungen und die AZK-Kette, rechnet azkEntscheidUebersicht, zeigt je MA Vorschlag der Regel und Wirkung in Stunden/Euro; speichern ruft azkEinstellungenRepository.entscheiden (Zeile art monatsentscheid, Recht lohn) fuer den Wirkungsmonat (Vormonat-Aufbau, Abbau, Aufbau Folgemonat). Nur lesend ohne Recht oder im geschlossenen Monat. Klassische Stufe 2 (Vorschlag) mit Stufe 3 (menschlicher Entscheid); ohne Entscheid gilt der Vorschlag im Monatslauf. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1258,21 +1258,21 @@
    ]
   },
   "src/modules/lohn/components/BueroPersonal.jsx": {
-   "lignes": 306,
+   "lignes": 307,
    "tranches": [
     [
      1,
-     121,
-     "Schirm Buero-Personal: Importe, Formfelder, Liste aus state:buerokonfig und state:dispoprofiles (nur fuer siehtBueroPersonal), Rechte kRecht/pnr/mail/umstellen aus bueroPersonal.js, Konditionen-Sperre solange nicht gelesen (konditionenSperre), oeffnen fuellt das Formular inkl. Stundenlohn-Anzeige, ficheFelder nur geaenderte Felder. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     122,
+     "Schirm Buero-Personal: Importe, Formfelder, Liste aus state:buerokonfig und state:dispoprofiles (nur fuer siehtBueroPersonal), Rechte kRecht/pnr/mail/umstellen aus bueroPersonal.js, Konditionen-Sperre solange nicht gelesen (konditionenSperre), oeffnen fuellt das Formular inkl. Stundenlohn-Anzeige, ficheFelder nur geaenderte Felder. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     122,
-     185,
+     123,
+     186,
      "Gesten: speichern (neu -> bueroPersonAnlegen, sonst bueroFicheAendern und bueroKonditionenSetzen mit Frist, Toast mit Gueltig-ab), austreten (setzt nur das Austrittsdatum ueber bueroFicheAendern; loest keine Schlussabrechnung und kein Signal aus), loeschen (weich mit Grund) und wiederherstellen; Liste wird im finally neu gelesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     186,
-     306,
+     187,
+     307,
      "Rendering: Hinweise zu fehlenden Rechten und Lesefehlern, Umstellen Baustelle -> Buero (EinsatzbereichFeld), Tabelle des Personals (Konditionen, Soll, Urlaub/J., Arbeitstage), Formular mit Fiche-Feldern, Arbeitstage, nicht-abrechnen-Schalter, Konditionen (Modus, Fixgehalt/Stundenlohn, Soll), Knoepfe Speichern/Austreten/Loeschen mit Pflichtgrund. Nur menschliche Eingabe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -1388,17 +1388,17 @@
     [
      1,
      123,
-     "Klaerung-Tab (Lohn-Faelle): Importe (klaerung.js, klaerungSchirm, Monatssperre), Statusfarben, verantwortlichFuer (Ball bei Einsatzleitung nur im Status Frage gesendet), Fakt-Komponente, Zustaende der Formulare, Ein-Geste-Sperre einmal() gegen Doppelklick. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "Klaerung-Tab (Lohn-Faelle): Importe (klaerung.js, klaerungSchirm, Monatssperre), Statusfarben, verantwortlichFuer (Ball bei Einsatzleitung nur im Status Frage gesendet), Fakt-Komponente, Zustaende der Formulare, Ein-Geste-Sperre einmal() gegen Doppelklick. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      124,
      248,
-     "Rechte: darfZuruecknehmen ueber rechteDienst abschluss, Schreibrecht ueber useSchreibWache(lohn) wie die Porte torWache lohn; Lesen lohnKlaerungRepository.liste, Kandidaten aus dem Plan (klaerungsKandidaten: Ausfall offen, nicht bestaetigt) ohne bereits offene Faelle, anlegen (lohnKlaerungRepository.anlegen, gesperrt im geschlossenen Monat), Zaehler, Sperrhinweis 'Lohn-Freigabe wartet auf Klaerung'. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "Rechte: darfZuruecknehmen ueber rechteDienst abschluss, Schreibrecht ueber useSchreibWache(lohn) wie die Porte torWache lohn; Lesen lohnKlaerungRepository.liste, Kandidaten aus dem Plan (klaerungsKandidaten: Ausfall offen, nicht bestaetigt) ohne bereits offene Faelle, anlegen (lohnKlaerungRepository.anlegen, gesperrt im geschlossenen Monat), Zaehler, Sperrhinweis 'Lohn-Freigabe wartet auf Klaerung'. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      249,
      402,
-     "Rendering: Kandidatenliste mit Knopf Fall anlegen (Erkennung heute ohne automatische Anlage: Stufe 2), Formular Fall von Hand mit optionaler Frist (nur Anzeige ueberfaellig, keine Erinnerung, keine Automatik), Lesestand-Hinweise, Fallkarte mit Fakten und Gespraechsfaden (Frage, Antwort, Entscheidung, Ruecknahme). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rendering: Kandidatenliste mit Knopf Fall anlegen (Erkennung heute ohne automatische Anlage: Stufe 2), Formular Fall von Hand mit optionaler Frist (nur Anzeige ueberfaellig, keine Erinnerung, keine Automatik), Lesestand-Hinweise, Fallkarte mit Fakten und Gespraechsfaden (Frage, Antwort, Entscheidung, Ruecknahme). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      403,
@@ -1408,26 +1408,26 @@
    ]
   },
   "src/modules/lohn/components/KonditionenGueltigAb.jsx": {
-   "lignes": 363,
+   "lignes": 366,
    "tranches": [
     [
      1,
-     122,
-     "Kopf und Zustand des Schirms Konditionen mit Gueltig-ab: Recht darfLohnsaetzePflegen und useSchreibWache(lohn, konditionenSetzen), Lesen lohnRepository.konditionen mit konditionenBefund (null ungleich leer), Entwurf, Ruecknahme, Serien, konditionFehler, Sperre fuer geschlossene Monate (useGeschlosseneMonate, lohnMonatZuText)."
+     124,
+     "Kopf und Zustand des Schirms Konditionen mit Gueltig-ab: Recht darfLohnsaetzePflegen und useSchreibWache(lohn, konditionenSetzen), Lesen lohnRepository.konditionen mit konditionenBefund (null ungleich leer), Entwurf, Ruecknahme, Serien, konditionFehler, Sperre fuer geschlossene Monate (useGeschlosseneMonate, lohnMonatZuText). 24.12 (gelesen): gefallen = Lesefehler von state:lohnkonditionen ohne Daten; der Befund ist dann unbekannt, nicht leer."
     ],
     [
-     123,
-     201,
-     "Mutationen setzen (lohnRepository.konditionenSetzen mit drole, Kollision benannt und Liste neu gelesen) und zurueck (konditionenZuruecknehmen mit Grund), Knopfgrund, Probe des Satzes am Stichtag (satzAm) und des Funktionszusatzes fuer alle; Rendering Kopf, Rechte-Hinweis, Lese-/Leer-/Verworfen-Hinweise."
+     125,
+     204,
+     "Mutationen setzen (lohnRepository.konditionenSetzen mit drole, Kollision benannt und Liste neu gelesen) und zurueck (konditionenZuruecknehmen mit Grund), Knopfgrund, Probe des Satzes am Stichtag (satzAm) und des Funktionszusatzes fuer alle; Rendering Kopf, Rechte-Hinweis, Lese-/Leer-/Verworfen-Hinweise. 24.12 (gelesen): nicht gelesen sperrt Probe und Speichern, der Grund steht am Knopf, LeseFehlerHinweis bietet « Erneut laden »."
     ],
     [
-     202,
-     293,
+     205,
+     296,
      "Entwurfsformular: Mitarbeiter (entfaellt beim Zusatz fuer alle), Art, Funktion, Betrag je Stunde (GeduldigesFeld mit Pruefung), Gueltig ab, Notiz, Proben-Karte, Speichern-Knopf gesperrt ohne Recht, mit Fehler oder im geschlossenen Monat. Menschliche Satzpflege, wirkt datiert auf die Lohnrechnung."
     ],
     [
-     294,
-     363,
+     297,
+     366,
      "Serien und Verlauf je Kondition (Status gilt/kuenftig/abgeloest, Spanne, Notiz) mit Zuruecknehmen-Knopf je Version (gesperrt im geschlossenen Monat) und Ruecknahme-Karte mit Pflichtgrund; schreibt nur ueber die Porte des Repositorys (torWache lohn)."
     ]
    ]
@@ -1518,7 +1518,7 @@
     [
      1,
      32,
-     "freigabeVorabSperre: gleiche Reihenfolge wie die Tür lohnRepository.freigeben — Monat zu, offene Klärung der Person (offeneFaelleFuerPerson), Schichten ohne Stundensatz — liefert Sperrtext; ruecknahmeVorabSperre nur Monat zu. Rein, schreibt nichts; Gardenspiegel der Freigabe (Schutz garde, Tür bleibt Richter)."
+     "freigabeVorabSperre: gleiche Reihenfolge wie die Tür lohnRepository.freigeben — Monat zu, offene Klärung der Person (offeneFaelleFuerPerson), Schichten ohne Stundensatz — liefert Sperrtext; ruecknahmeVorabSperre nur Monat zu. Rein, schreibt nichts; Gardenspiegel der Freigabe (Schutz garde, Tür bleibt Richter). · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1843,16 +1843,16 @@
    ]
   },
   "src/modules/lohn/components/VertragsWochenstunden.jsx": {
-   "lignes": 115,
+   "lignes": 114,
    "tranches": [
     [
      1,
-     52,
-     "Vertragliche Wochenstunden: setzen() ignoriert bei gesperrt (lohnSperre aus LohnSaetze, Z.39), wochenstundenSetzen → setStammdaten (Z.42, kein Rücklesen), Journal vertragsvolumen_geaendert (Z.43). Schreibgeste lohn.wochenstundenSetzen, Profil lohn (lohnsaetzeSetzen-Wache), App-Eingabe, gültig ab je Eintrag. · Relu en entier le 24.12 : au téléphone cinq lignes d'abord, un geste montre toutes (Z.29, 36, 99) ; le Journal seulement après une écriture acceptée (Z.44). · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     51,
+     "Vertragliche Wochenstunden: setzen() ignoriert bei gesperrt (lohnSperre aus LohnSaetze, Z.39), wochenstundenSetzen → setStammdaten (Z.42, kein Rücklesen), Journal vertragsvolumen_geaendert (Z.43). Schreibgeste lohn.wochenstundenSetzen, Profil lohn (lohnsaetzeSetzen-Wache), App-Eingabe, gültig ab je Eintrag. · Relu en entier le 24.12 : au téléphone cinq lignes d'abord, un geste montre toutes (Z.29, 36, 99) ; le Journal seulement après une écriture acceptée (Z.44). · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. 24.12 (gelesen): alle Zeilen auch am Telefon; nur eine gezielt geöffnete Person steht zuerst allein."
     ],
     [
-     53,
-     115,
+     52,
+     114,
      "Tabelle mit Quelle (eingetragen / aus Vertragsart × 12 ÷ 52 / fehlt), Entfernen per × (setzen mit leer), Zeileneingabe unter Schalter lohn:vws_zeile_eingabe_1121 (vwsZeileAn Z.111), Block DatevPnrUebernahme. Fehlende Vertragsstunden nur als Chip angezeigt, kein Signal, kein Regler. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -1978,7 +1978,7 @@
     [
      1,
      132,
-     "Prüfassistent: lohnZeilenAus (Vorschüsse, Kraftstoff, statusMap), lohnAnomalien mit heute, lohnSimulation, vormonatVergleich, lohnBlocker (schwere + ohne Satz), pruefPunkte; useLohnPruefMelden(punkte, monat) (Z.101) meldet unter zwilling:lohn_pruefung_1213 nur Ursachen-Typ und Rollen als Sinn lohn_pruefung an die Zwillings-Warteschlange = einziges Zwillings-Signal dieses Lots (Stufe 1 Informieren). beifahrerKopf mit Abschluss-Stand, pruefGedaechtnis aus Vormonaten. Kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
+     "Prüfassistent: lohnZeilenAus (Vorschüsse, Kraftstoff, statusMap), lohnAnomalien mit heute, lohnSimulation, vormonatVergleich, lohnBlocker (schwere + ohne Satz), pruefPunkte; useLohnPruefMelden(punkte, monat) (Z.101) meldet unter zwilling:lohn_pruefung_1213 nur Ursachen-Typ und Rollen als Sinn lohn_pruefung an die Zwillings-Warteschlange = einziges Zwillings-Signal dieses Lots (Stufe 1 Informieren). beifahrerKopf mit Abschluss-Stand, pruefGedaechtnis aus Vormonaten. Kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      133,
@@ -1988,7 +1988,7 @@
     [
      239,
      387,
-     "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
+     "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2038,17 +2038,17 @@
     [
      1,
      105,
-     "Kraftstoff-Abzüge (Doktrin: Kraftstoff schlägt vor, Lohn entscheidet): AbzugZeile ok() fragt zuerst (frage gefahr, Z.82), dann abzugBestaetigenMitAusweg mit Folgemonat-Rückfrage bei geschlossenem Monat (Z.92) → kraftstoff lohnabzugBestaetigen (setzt Kraftstoff-Konto auf 0, Glocke MA); nein() → ablehnen mit Grund (Z.100). Stufe 3 (nach Ja), Profil lohn (lohn_abzuege). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kraftstoff-Abzüge (Doktrin: Kraftstoff schlägt vor, Lohn entscheidet): AbzugZeile ok() fragt zuerst (frage gefahr, Z.82), dann abzugBestaetigenMitAusweg mit Folgemonat-Rückfrage bei geschlossenem Monat (Z.92) → kraftstoff lohnabzugBestaetigen (setzt Kraftstoff-Konto auf 0, Glocke MA); nein() → ablehnen mit Grund (Z.100). Stufe 3 (nach Ja), Profil lohn (lohn_abzuege). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
      199,
-     "storno() → stornieren mit Pflichtgrund (Z.119); Darstellung Status/Chips (vorgeschlagen, bestätigt, abgelehnt, storniert), Rechtstext lohn_abzuege bei fehlendem Recht, Rücknahme nur mit darfZurueck und ohne aufgerechnete Rückzahlung (Z.164). Schreibgesten über kraftstoff-Repository, kein Zwillings-Regler."
+     "storno() → stornieren mit Pflichtgrund (Z.119); Darstellung Status/Chips (vorgeschlagen, bestätigt, abgelehnt, storniert), Rechtstext lohn_abzuege bei fehlendem Recht, Rücknahme nur mit darfZurueck und ohne aufgerechnete Rückzahlung (Z.164). Schreibgesten über kraftstoff-Repository, kein Zwillings-Regler. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      200,
      333,
-     "LohnabzuegeTab: Rechte darfZurueck (abschluss) und darfAbzug = darfLohn(lohn_abzuege) mit schreibRechte (Z.215, Z.220); useLohnabzuege, useAzkAuszahlung, useLohnAusgleich; Vorschüsse via sonstigeAntraegeRepository.uebersicht (Z.242) mit abzugStand (fällig am 15., überfällig); bestätigte Fuhrpark-Abzüge unter abzugAllesAn; verfuegbarFuer = Brutto des Zielmonats minus schon Abgezogenes (abzugVerfuegbar) als Plafond. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "LohnabzuegeTab: Rechte darfZurueck (abschluss) und darfAbzug = darfLohn(lohn_abzuege) mit schreibRechte (Z.215, Z.220); useLohnabzuege, useAzkAuszahlung, useLohnAusgleich; Vorschüsse via sonstigeAntraegeRepository.uebersicht (Z.242) mit abzugStand (fällig am 15., überfällig); bestätigte Fuhrpark-Abzüge unter abzugAllesAn; verfuegbarFuer = Brutto des Zielmonats minus schon Abgezogenes (abzugVerfuegbar) als Plafond. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      334,
@@ -2063,7 +2063,7 @@
     [
      561,
      653,
-     "Rücknahme je Abzugszeile mit Pflichtgrund (darfAbzug), Stornohistorie; Abschnitt Kraftstoff-Abzüge mit Summen offen/abgezogen, Skelett, Lesefehler, AbzugZeile je Vorschlag; FuhrparkAbzuegeTeil (Z.650, T07, nur unter fuhrpark:bussgeld_abzug). Nur Anzeige und Klick-Auslöser. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "Rücknahme je Abzugszeile mit Pflichtgrund (darfAbzug), Stornohistorie; Abschnitt Kraftstoff-Abzüge mit Summen offen/abgezogen, Skelett, Lesefehler, AbzugZeile je Vorschlag; FuhrparkAbzuegeTeil (Z.650, T07, nur unter fuhrpark:bussgeld_abzug). Nur Anzeige und Klick-Auslöser. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2113,7 +2113,7 @@
     [
      907,
      1007,
-     "datev: Sentinelle meldeLohnDivergenz je Freigabe-Zeile (Summe DATEV-Zeilen gegen Brutto, Z.916) = Erkennung lohn_cent ohne Stufe, csvDatev + ladeCsv + exportSpur datev (Z.923); gesamt: liest state:lohnabschluss (Abgerechnet), csvLohnGesamt, exportSpur gesamt; pdf-Beginn mit Freigabe-Auswahl und Vermerk. Export-Gesten Profil lohn_export, Stufe 3 (Klick + Rückfragen). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "datev: Sentinelle meldeLohnDivergenz je Freigabe-Zeile (Summe DATEV-Zeilen gegen Brutto, Z.916) = Erkennung lohn_cent ohne Stufe, csvDatev + ladeCsv + exportSpur datev (Z.923); gesamt: liest state:lohnabschluss (Abgerechnet), csvLohnGesamt, exportSpur gesamt; pdf-Beginn mit Freigabe-Auswahl und Vermerk. Export-Gesten Profil lohn_export, Stufe 3 (Klick + Rückfragen). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1008,
@@ -2128,7 +2128,7 @@
     [
      1213,
      1309,
-     "Banner Freigabe wartet auf Klärung, Ausgleich aus wieder geöffnetem/alt ausgezahltem Monat, bereits ausgezahlt, Abweichung seit Abschluss (Monat neu abschließen empfohlen, kein Signal); SammelFreigabeKnopf und SammelRuecknahmeKnopf (Z.1216-1217) mit gesperrt-Prädikat und monatZu; Tabelle FragmentRow je Zeile mit frei, dokSperre, vorab (lohnZeileVorab), Freigabe-Callbacks (Z.1238-1246); Summenzeile über freigabeSumme. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+     "Banner Freigabe wartet auf Klärung, Ausgleich aus wieder geöffnetem/alt ausgezahltem Monat, bereits ausgezahlt, Abweichung seit Abschluss (Monat neu abschließen empfohlen, kein Signal); SammelFreigabeKnopf und SammelRuecknahmeKnopf (Z.1216-1217) mit gesperrt-Prädikat und monatZu; Tabelle FragmentRow je Zeile mit frei, dokSperre, vorab (lohnZeileVorab), Freigabe-Callbacks (Z.1238-1246); Summenzeile über freigabeSumme. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1310,
@@ -2218,7 +2218,7 @@
     [
      1,
      60,
-     "Kopfkommentar (Bloc 13: Lohn-Klärungsfälle je MA und Monat, fünf Status) und Importe: storage sGet/sSet, seriellesRepository, torWache, lohnMineurAn, Verlauf logEreignis/zugriffVerweigert, notificationsRepository, roles darfSchreiben, abschlussRepository, klaerungNummer, klaerungMonatSchalter. Konstanten LOHN_KLAERUNG_KEY=state:lohnklaerung (KV), QK, LOHN_KLAERUNG_STATUS (5 Status), FREI. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "Kopfkommentar (Bloc 13: Lohn-Klärungsfälle je MA und Monat, fünf Status) und Importe: storage sGet/sSet, seriellesRepository, torWache, lohnMineurAn, Verlauf logEreignis/zugriffVerweigert, notificationsRepository, roles darfSchreiben, abschlussRepository, klaerungNummer, klaerungMonatSchalter. Konstanten LOHN_KLAERUNG_KEY=state:lohnklaerung (KV), QK, LOHN_KLAERUNG_STATUS (5 Status), FREI. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
@@ -2228,12 +2228,12 @@
     [
      167,
      241,
-     "offeneFaelleLesen: liest KV state:lohnklaerung, fängt Fehler ab und gibt [] zurück (Speicher stumm => kein Block der Freigabe), filtert je Person; naechsteNummer; heuteIso und istUeberfaellig/ueberfaelligeFaelle: Frist ist reine Lesung, keine Uhr, kein Cron, keine Erinnerung — ein überfälliger Fall wird nur angezeigt, kein Ereignis wird ausgelöst (Erkennung fehlt für Stufe>1). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "offeneFaelleLesen: liest KV state:lohnklaerung, fängt Fehler ab und gibt [] zurück (Speicher stumm => kein Block der Freigabe), filtert je Person; naechsteNummer; heuteIso und istUeberfaellig/ueberfaelligeFaelle: Frist ist reine Lesung, keine Uhr, kein Cron, keine Erinnerung — ein überfälliger Fall wird nur angezeigt, kein Ereignis wird ausgelöst (Erkennung fehlt für Stufe>1). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      242,
      338,
-     "GRUND_DATUM_UNLESBAR und isoTag; klaerungsKandidaten (rein): Einsätze mit offenem Ausfall-Entscheid (wirk.pending), unbestätigte Schichten des Monats und Schichten mit unlesbarem Datum (monatsunabhängig) werden Kandidaten, Namen 'Kein Bestellung' übersprungen; nichts wird geschrieben bis der Lohnmanager anlegt — hier läge die Erkennung eines autonomen Ablaufs. rid(), invalidiere (React-Query), melde (Glocke, Fehler geschluckt), lkZieheZurueck (Glocken-Rückzug nur unter glocke:erledigt_raeumt)."
+     "GRUND_DATUM_UNLESBAR und isoTag; klaerungsKandidaten (rein): Einsätze mit offenem Ausfall-Entscheid (wirk.pending), unbestätigte Schichten des Monats und Schichten mit unlesbarem Datum (monatsunabhängig) werden Kandidaten, Namen 'Kein Bestellung' übersprungen; nichts wird geschrieben bis der Lohnmanager anlegt — hier läge die Erkennung eines autonomen Ablaufs. rid(), invalidiere (React-Query), melde (Glocke, Fehler geschluckt), lkZieheZurueck (Glocken-Rückzug nur unter glocke:erledigt_raeumt). · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      339,
@@ -2243,7 +2243,7 @@
     [
      463,
      573,
-     "_roh.liste (nummeriert beim Lesen); anlegen: Pflicht Name/Grund, Monatsriegel (Schalter lohn:klaerung_monat_real), Dublettenschutz auf offenen Fall, Nummer via fallNummerVergeben/serverNummer/nummerWaehlen, schreibt KV state:lohnklaerung Status 'Klärung erforderlich' mit optionaler Frist, Verlauf lohnklaerung_angelegt; fragen: Status 'Frage gesendet', Idempotenz über clientRequestId, Verlauf, Glocke an dispo:einsatzleiter ziel durchfuehrung mit deterministischer id."
+     "_roh.liste (nummeriert beim Lesen); anlegen: Pflicht Name/Grund, Monatsriegel (Schalter lohn:klaerung_monat_real), Dublettenschutz auf offenen Fall, Nummer via fallNummerVergeben/serverNummer/nummerWaehlen, schreibt KV state:lohnklaerung Status 'Klärung erforderlich' mit optionaler Frist, Verlauf lohnklaerung_angelegt; fragen: Status 'Frage gesendet', Idempotenz über clientRequestId, Verlauf, Glocke an dispo:einsatzleiter ziel durchfuehrung mit deterministischer id. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      574,
@@ -2253,7 +2253,7 @@
     [
      679,
      820,
-     "fallVerwerfen (Recht abschluss, Grund Pflicht, optionaler erwarteter Status als 6. Argument, Monatsriegel, Flag verworfen, monatFreigeraeumt, Glocke an Einsatzleitung); verwerfenZuruecknehmen (Grund Pflicht, Fall hält Monat wieder); Export lohnKlaerungRepository = seriellesRepository mit torWache('lohn', antworten→durchfuehrung); offeneFaelleFuerPerson; fallNummerVergeben über nummerZiehen (Schalter nummern_server), fallNummerErledigt, nummerVomServer. Keine Stufe, kein Regler wird gelesen: alles Handarbeit."
+     "fallVerwerfen (Recht abschluss, Grund Pflicht, optionaler erwarteter Status als 6. Argument, Monatsriegel, Flag verworfen, monatFreigeraeumt, Glocke an Einsatzleitung); verwerfenZuruecknehmen (Grund Pflicht, Fall hält Monat wieder); Export lohnKlaerungRepository = seriellesRepository mit torWache('lohn', antworten→durchfuehrung); offeneFaelleFuerPerson; fallNummerVergeben über nummerZiehen (Schalter nummern_server), fallNummerErledigt, nummerVomServer. Keine Stufe, kein Regler wird gelesen: alles Handarbeit. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2368,7 +2368,7 @@
     [
      1,
      96,
-     "Kopf (reine Lohnfunktionen Profil P7, kein I/O) und Importe (lib/lohn lohnVoll/kategorienLohn/vma/mindest, lohnMineurs, lohnGruppeMaId, Lohnarten, abschlussVermerk, zeitbefund/leser karteOder, minijobMindest); LOHN_KONFIG_DEF (ausfallBezahltZuschlaege false, nurBestaetigt true, rundung none, zielStundenWoche 40) und normLohnKonfig mit bisTag/bisJetzt; rundeBetrag (cent/euro/none). Die Konfig state:lohnkonfig ist ein fachlicher Schalter, kein Autonomieregler. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopf (reine Lohnfunktionen Profil P7, kein I/O) und Importe (lib/lohn lohnVoll/kategorienLohn/vma/mindest, lohnMineurs, lohnGruppeMaId, Lohnarten, abschlussVermerk, zeitbefund/leser karteOder, minijobMindest); LOHN_KONFIG_DEF (ausfallBezahltZuschlaege false, nurBestaetigt true, rundung none, zielStundenWoche 40) und normLohnKonfig mit bisTag/bisJetzt; rundeBetrag (cent/euro/none). Die Konfig state:lohnkonfig ist ein fachlicher Schalter, kein Autonomieregler. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      97,
@@ -2388,7 +2388,7 @@
     [
      409,
      512,
-     "berechneLohnMonat Teil 2: bezahlte Kategorien (Urlaub/Krank/UP/Feiertag) über lohnStamm/kategorienLohn mit katTage, AZK-Auszahlung und Ausgleich des wieder geöffneten Vormonats als Lohnzeilen, mindestJeTag (8-h-Boden, Lohnart 1006), geldLinie-Rundung je Lohnart, Brutto nie < 0 (ausgleichOffen, AZK-Einbehalt gekappt), VMA je Tag, Zeilen sortiert, Summe gerundet, abgelehntMitIst mit Berliner Tag. Ergebnis ist reiner Rückgabewert — Erkennungsstelle für einen künftigen Lohnmonat-Ablauf."
+     "berechneLohnMonat Teil 2: bezahlte Kategorien (Urlaub/Krank/UP/Feiertag) über lohnStamm/kategorienLohn mit katTage, AZK-Auszahlung und Ausgleich des wieder geöffneten Vormonats als Lohnzeilen, mindestJeTag (8-h-Boden, Lohnart 1006), geldLinie-Rundung je Lohnart, Brutto nie < 0 (ausgleichOffen, AZK-Einbehalt gekappt), VMA je Tag, Zeilen sortiert, Summe gerundet, abgelehntMitIst mit Berliner Tag. Ergebnis ist reiner Rückgabewert — Erkennungsstelle für einen künftigen Lohnmonat-Ablauf. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      513,
@@ -2413,7 +2413,7 @@
     [
      838,
      913,
-     "abzuegeJeMitarbeiter Teil 2: Vorschuss-Anträge (typ vorschuss) mit abzuege[] oder Status abgezogen (abzugMonat/abzugBetrag/abzugGrund), Motiv der Kürzung vor dem Antragsmotiv; bestätigte Kraftstoff-Lohnabzüge und bestätigte Fuhrpark-Abzüge (Schalter fuhrpark:bussgeld_abzug) des Monats. Kommentar zu mitAbzuegen (Rundung nur der Auszahlung, Q49). Kein Schreiben; die Kürzung selbst schreibt antraege/repository vorschussAbziehen."
+     "abzuegeJeMitarbeiter Teil 2: Vorschuss-Anträge (typ vorschuss) mit abzuege[] oder Status abgezogen (abzugMonat/abzugBetrag/abzugGrund), Motiv der Kürzung vor dem Antragsmotiv; bestätigte Kraftstoff-Lohnabzüge und bestätigte Fuhrpark-Abzüge (Schalter fuhrpark:bussgeld_abzug) des Monats. Kommentar zu mitAbzuegen (Rundung nur der Auszahlung, Q49). Kein Schreiben; die Kürzung selbst schreibt antraege/repository vorschussAbziehen. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      914,
@@ -2463,7 +2463,7 @@
     [
      1771,
      1840,
-     "Sonderfall-Karte als Modulzustand (setLohnSonderfaelle, aus state:lohnsonderfall vom Schirm gesetzt), lohnSonderfallKey, lohnSonderfall; mindestJeTag: 8-h-Boden je Tag ab MINDEST_PFLICHT_AB, LN-Konformität vor MINDEST_V2_AB, nur gearbeitete Baustellentage, Minijob-Ausnahme, Lohnmanager-Ist vor Boden, Sonderfälle übersprungen, Mindestminuten über lohnEinstellungWert (Schalter lohn:einstellungen)."
+     "Sonderfall-Karte als Modulzustand (setLohnSonderfaelle, aus state:lohnsonderfall vom Schirm gesetzt), lohnSonderfallKey, lohnSonderfall; mindestJeTag: 8-h-Boden je Tag ab MINDEST_PFLICHT_AB, LN-Konformität vor MINDEST_V2_AB, nur gearbeitete Baustellentage, Minijob-Ausnahme, Lohnmanager-Ist vor Boden, Sonderfälle übersprungen, Mindestminuten über lohnEinstellungWert (Schalter lohn:einstellungen). · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1841,
@@ -2478,12 +2478,12 @@
     [
      2023,
      2100,
-     "konstatOffenJeName je Namensschlüssel; MINDEST_V2_AB 2026-11-09, mindestZeile, mindestZeileIstAusfall, LOHN_MANAGER_IST_VOR_BODEN true, MINDEST_NUR_BAUSTELLE, MINDEST_OHNE_MINIJOB, mindestOhneMinijob (Schalter lohn:minijob_baustelle_mindest), MINDEST_BUERO_CODE 999, mindestZeileIstBuero, mindestIstMinijob; Import berlinTag am Dateiende. Feste Konstanten statt Regler."
+     "konstatOffenJeName je Namensschlüssel; MINDEST_V2_AB 2026-11-09, mindestZeile, mindestZeileIstAusfall, LOHN_MANAGER_IST_VOR_BODEN true, MINDEST_NUR_BAUSTELLE, MINDEST_OHNE_MINIJOB, mindestOhneMinijob (Schalter lohn:minijob_baustelle_mindest), MINDEST_BUERO_CODE 999, mindestZeileIstBuero, mindestIstMinijob; Import berlinTag am Dateiende. Feste Konstanten statt Regler. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/lohn/lohnAusgleich.js": {
-   "lignes": 197,
+   "lignes": 202,
    "tranches": [
     [
      1,
@@ -2492,8 +2492,8 @@
     ],
     [
      128,
-     197,
-     "lohnAusgleich: je Person neu − offenWeiter − bereits ausgezahlt (unbekannt bei Photo ohne Brutto, kein erfundener Ausgleich), AZK-Aufbau bereits ausgezahlt (1012), Nachberechnung, auch Personen ohne heutige Zeile; Summe und Gesamt; ausgleichFuer rekursiv über die Kette der ausgezahlten Vormonate (Tiefe 24); naechsterMonat. Schreibt nichts; die Spur lohn_ausgleich_vorgemerkt schreibt MonatsAbschluss.jsx beim Wieder-Schließen. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+     202,
+     "lohnAusgleich: je Person neu − offenWeiter − bereits ausgezahlt (unbekannt bei Photo ohne Brutto, kein erfundener Ausgleich), AZK-Aufbau bereits ausgezahlt (1012), Nachberechnung, auch Personen ohne heutige Zeile; Summe und Gesamt; ausgleichFuer rekursiv über die Kette der ausgezahlten Vormonate (Tiefe 24); naechsterMonat. Schreibt nichts; die Spur lohn_ausgleich_vorgemerkt schreibt MonatsAbschluss.jsx beim Wieder-Schließen. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. 24.12 (gelesen): nachtragGleichtAus, dieselbe Aussage für Brutto und Auszahlung nur, wenn beide Differenzen gleich sind; kein Betrag ändert sich."
     ]
    ]
   },
@@ -2548,17 +2548,17 @@
    ]
   },
   "src/modules/lohn/lohnGruppeZeile.js": {
-   "lignes": 92,
+   "lignes": 93,
    "tranches": [
     [
      1,
-     92,
-     "Unter lohn:gruppe_maid_1122: lohnZeileAustritt (Austrittsdatum der Fiche), lohnZeileVorab (Vor-Sperre der Freigabe: Monat zu oder 'Kein Stammdatensatz — Lohn nicht freigebbar', sonst freigabeVorabSperre), lohnVerlaufOptionen, lohnVerlaufFreigabeId, lohnVerlaufSicht (Verlauf auf eine Fiche eingeengt), lohnVerlaufTrifft (Kürzung gehört zur Fiche nur per maId). Lesehilfen ohne Schreibstelle; die Freigabe selbst geschieht im Repository."
+     93,
+     "Unter lohn:gruppe_maid_1122: lohnZeileAustritt (Austrittsdatum der Fiche), lohnZeileVorab (Vor-Sperre der Freigabe: Monat zu oder 'Kein Stammdatensatz — Lohn nicht freigebbar', sonst freigabeVorabSperre), lohnVerlaufOptionen, lohnVerlaufFreigabeId, lohnVerlaufSicht (Verlauf auf eine Fiche eingeengt), lohnVerlaufTrifft (Kürzung gehört zur Fiche nur per maId). Lesehilfen ohne Schreibstelle; die Freigabe selbst geschieht im Repository. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/lohn/lohnGruppeMaId.js": {
-   "lignes": 258,
+   "lignes": 265,
    "tranches": [
     [
      1,
@@ -2567,8 +2567,8 @@
     ],
     [
      123,
-     258,
-     "Schlüsselhelfer für Legacy-Karte und Exporte: lohnKarteSchluessel, lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge, lohnFicheSchluessel, lohnZeileSchluessel, lohnZeileFreigabeId ('?name' ohne Freigabe), lohnZeileAnzeigeKey, lohnSonderfallName; lohnSonderfallNameSchreiben verweigert das Schreiben eines Sonderfalls bei unlesbaren Stammdaten oder Homonym ohne maId (Fehlertexte SONDERFALL_STAMM_FEHLT/FICHE_FEHLT). Nur Schutz gegen Fehlzuordnung, keine eigene Schreibstelle. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     265,
+     "Schlüsselhelfer für Legacy-Karte und Exporte: lohnKarteSchluessel, lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge, lohnFicheSchluessel, lohnZeileSchluessel, lohnZeileFreigabeId ('?name' ohne Freigabe), lohnZeileAnzeigeKey, lohnSonderfallName; lohnSonderfallNameSchreiben verweigert das Schreiben eines Sonderfalls bei unlesbaren Stammdaten oder Homonym ohne maId (Fehlertexte SONDERFALL_STAMM_FEHLT/FICHE_FEHLT). Nur Schutz gegen Fehlzuordnung, keine eigene Schreibstelle. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2748,7 +2748,7 @@
     [
      1,
      125,
-     "Kopf Stundenzettel/Nachweis (rein, Einsätze bereits mit wirk), umfangreiche Importe inkl. vieler Fachschalter (lohn:nachweis_feiertag_vertrag_am, _verlauf_feiertage_berechnet, _zuschlag_vertrag_tag, _feiertag_unbezahlte_schicht, _pause_gelebt), nwSpanne, nwSchalter; NACHWEIS_SAETZE_STANDARD, prozAusRegeln (datierte Zuschlagsregel), nachweisSaetze, VMA_STANDARD, zuschlagSatzLabel, vmaRegel. Keine Schreibstelle, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Kopf Stundenzettel/Nachweis (rein, Einsätze bereits mit wirk), umfangreiche Importe inkl. vieler Fachschalter (lohn:nachweis_feiertag_vertrag_am, _verlauf_feiertage_berechnet, _zuschlag_vertrag_tag, _feiertag_unbezahlte_schicht, _pause_gelebt), nwSpanne, nwSchalter; NACHWEIS_SAETZE_STANDARD, prozAusRegeln (datierte Zuschlagsregel), nachweisSaetze, VMA_STANDARD, zuschlagSatzLabel, vmaRegel. Keine Schreibstelle, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      126,
@@ -2758,12 +2758,12 @@
     [
      254,
      353,
-     "nachweisMonat Teil 1: Zeitbefund-Karte, Ausgeschiedene über lohnStamm, Vertrag am Monatsende, AZK-Einstellung als Soll, Sätze und VMA-Regel des Monats; Tageszeilen der gezählten Einsätze (ÜZ-Tagesvorlauf unter Schalter, lohnZaehltNicht und konstatOffen ausgeschlossen, Ist statt Plan, Abrechnungscode/Zweitfunktion, Pause, Zuschläge nach Vertrag, VMA je Kalendertag, Außendienst), Kategorienzeilen (UP/Krank/Urlaub/Feiertag/Büro mit verdrängter Kategorie und 13-Wochen-Satz), Sortierung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "nachweisMonat Teil 1: Zeitbefund-Karte, Ausgeschiedene über lohnStamm, Vertrag am Monatsende, AZK-Einstellung als Soll, Sätze und VMA-Regel des Monats; Tageszeilen der gezählten Einsätze (ÜZ-Tagesvorlauf unter Schalter, lohnZaehltNicht und konstatOffen ausgeschlossen, Ist statt Plan, Abrechnungscode/Zweitfunktion, Pause, Zuschläge nach Vertrag, VMA je Kalendertag, Außendienst), Kategorienzeilen (UP/Krank/Urlaub/Feiertag/Büro mit verdrängter Kategorie und 13-Wochen-Satz), Sortierung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      354,
      480,
-     "nachweisMonat Teil 2: Zählerfeld je Funktionscode/Lohngruppe/Kategorie/ohneFunktion mit Liste ohneZaehler; Lohnkosten-Vorbereitung: grundlohnAm am letzten Tag, kategorienLohn, eigene Kategorienzeilen unter lohn:nachweis_eigene_zeilen_1114, AZK-Ist-Basis (unbezahltes Krank erzeugt keinen Aufbau), lange Begründung, dass der Nachweis die Paie liest statt neu rechnet."
+     "nachweisMonat Teil 2: Zählerfeld je Funktionscode/Lohngruppe/Kategorie/ohneFunktion mit Liste ohneZaehler; Lohnkosten-Vorbereitung: grundlohnAm am letzten Tag, kategorienLohn, eigene Kategorienzeilen unter lohn:nachweis_eigene_zeilen_1114, AZK-Ist-Basis (unbezahltes Krank erzeugt keinen Aufbau), lange Begründung, dass der Nachweis die Paie liest statt neu rechnet. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      481,
@@ -2773,7 +2773,7 @@
     [
      571,
      672,
-     "nachweisMonat Teil 4: Zuschlagslinien je ÜZ/NZ/SZ/FZ/sonst mit Rest auf die jüngste Version (Entscheidung 39), stdUndZulagen, 8-h-Boden aus der Paie oder mindestJeTag, Gesamt; AZK-Kette: gefuehrt, Standard-Referenz, azkMonat, manuelle Korrekturen, Merkmale, Monatsentscheid des Lohnmanagers (azkEntscheidAnwenden), azkFolgemonat mit Deckel, Minijob-Deckel, Schlussauszahlung bei Austritt, AZK-Geld in Lohnkosten. Reine Rechnung; die AZK-Entscheidung selbst ist eine Hand-Eingabe in state:azkeinstellungen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "nachweisMonat Teil 4: Zuschlagslinien je ÜZ/NZ/SZ/FZ/sonst mit Rest auf die jüngste Version (Entscheidung 39), stdUndZulagen, 8-h-Boden aus der Paie oder mindestJeTag, Gesamt; AZK-Kette: gefuehrt, Standard-Referenz, azkMonat, manuelle Korrekturen, Merkmale, Monatsentscheid des Lohnmanagers (azkEntscheidAnwenden), azkFolgemonat mit Deckel, Minijob-Deckel, Schlussauszahlung bei Austritt, AZK-Geld in Lohnkosten. Reine Rechnung; die AZK-Entscheidung selbst ist eine Hand-Eingabe in state:azkeinstellungen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      673,
@@ -2798,12 +2798,12 @@
     [
      1152,
      1231,
-     "kategorienAusDaten: Büro-Tage (geprueft), Werktage je Antrag mit Monatsgrenze, Krank am geplanten Wochenende (zeit:zf_mineurs), Urlaub (nicht unbezahlt, nicht an Arbeitstagen, 13-Wochen-Satz), UP aus Schulungen (Einzeltag am Wochenende unter lohn:algo_okt_1114), Feiertag nur nach LN-Abgleich-/Vertragsregeln und ohne Arbeit, Ein-/Austrittsgrenze, feiertagImUrlaub und einTagEineKategorie. Liest genehmigte Anträge — der Abwesenheits-Ablauf (D4/D5) speist hier die Paie ohne eigenes Signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "kategorienAusDaten: Büro-Tage (geprueft), Werktage je Antrag mit Monatsgrenze, Krank am geplanten Wochenende (zeit:zf_mineurs), Urlaub (nicht unbezahlt, nicht an Arbeitstagen, 13-Wochen-Satz), UP aus Schulungen (Einzeltag am Wochenende unter lohn:algo_okt_1114), Feiertag nur nach LN-Abgleich-/Vertragsregeln und ohne Arbeit, Ein-/Austrittsgrenze, feiertagImUrlaub und einTagEineKategorie. Liest genehmigte Anträge — der Abwesenheits-Ablauf (D4/D5) speist hier die Paie ohne eigenes Signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1232,
      1373,
-     "kategorienVerlauf (alle Monate mit möglichen Kategorien, berechnete Feiertage unter Schalter), KATEGORIE_VORRANG Büro>Feiertag>Krank>UP>Urlaub mit Begründung, einTagEineKategorie (eine Kategorie je Tag, Büro-Blöcke addiert, verdrängte genannt), parseHMdiff. Rein. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "kategorienVerlauf (alle Monate mit möglichen Kategorien, berechnete Feiertage unter Schalter), KATEGORIE_VORRANG Büro>Feiertag>Krank>UP>Urlaub mit Begründung, einTagEineKategorie (eine Kategorie je Tag, Büro-Blöcke addiert, verdrängte genannt), parseHMdiff. Rein. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2918,47 +2918,47 @@
    ]
   },
   "src/modules/lohn/pruefassistent.js": {
-   "lignes": 672,
+   "lignes": 679,
    "tranches": [
     [
      1,
      56,
-     "Importe, Schalter lohn:pruef_vertrag_volumen (Z.10, AUS-Lesung über backendFlag), vorschussAbzuegeVon (Rückwärtslesung alter Vorschüsse ohne abzuege-Array), ABWESEND_KATEGORIEN krank/urlaub aus dem Funktionskatalog, LOHN_PRUEF_REGELN_STANDARD (Zuschlag 40 %, AZK 20 h, 14 h/Tag) – reine Logik, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Importe, Schalter lohn:pruef_vertrag_volumen (Z.10, AUS-Lesung über backendFlag), vorschussAbzuegeVon (Rückwärtslesung alter Vorschüsse ohne abzuege-Array), ABWESEND_KATEGORIEN krank/urlaub aus dem Funktionskatalog, LOHN_PRUEF_REGELN_STANDARD (Zuschlag 40 %, AZK 20 h, 14 h/Tag) – reine Logik, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      57,
-     186,
-     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
+     187,
+     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     187,
-     235,
+     188,
+     236,
      "lohnBlocker zählt hoch-Anomalien plus ohneSatz-Schichten (Z.192-198) — einzige Autorität des Freigabe-/Abschluss-Blockers; Beginn lohnAnomalien mit Ziel-Konvention view/lohnSeg (Klick führt zur Person), heute wird übergeben, nie geraten."
     ],
     [
-     236,
-     330,
+     237,
+     331,
      "Regeln ⓪ Zukunft gezählt, Beginn=Ende (0 h), Überschneidung nur unter lohn:pruefassistent_mineurs (Z.277), ① ohne Durchführung, ② nicht bestätigt (mittel), ③ identische Doppelerfassung inkl. doppelzeilen und >14 h/Tag; alle hoch außer ② – Ergebnis nur Anzeige/Blocker, kein Schreiben."
     ],
     [
-     331,
-     407,
-     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     332,
+     413,
+     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     408,
-     496,
+     414,
+     502,
      "gemischteStunden (Büro/Baustelle getrennt gerechnet), lohnSimulation (Brutto, Vorschuss+Kraftstoff als Abzüge, voraussichtliche Auszahlung, Vormonatsvergleich, abschlussBereit = keine hoch-Anomalie) und lohnErklaerung (Stundensatz-Herleitung) – reine Rechnung ohne Schreibzugriff. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     497,
-     612,
-     "SMART-v2 Prüfassistent: PRUEF_URSACHE mit Verantwortlichen je Profil (einsatzleiter, lohn, verwaltung, chefin, kraftstoff), pruefPunkte (ohne_stundensatz ergänzt), pruefGruppen nach Ursache/Person, beifahrerKopf (Monat abschließbar ja/nein), abschlussAngabe – der Zwilling informiert nur (Stufe 1), keine Ausführung, kein Regler."
+     503,
+     619,
+     "SMART-v2 Prüfassistent: PRUEF_URSACHE mit Verantwortlichen je Profil (einsatzleiter, lohn, verwaltung, chefin, kraftstoff), pruefPunkte (ohne_stundensatz ergänzt), pruefGruppen nach Ursache/Person, beifahrerKopf (Monat abschließbar ja/nein), abschlussAngabe – der Zwilling informiert nur (Stufe 1), keine Ausführung, kein Regler. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     613,
-     672,
-     "pruefGedaechtnis (wiederkehrende Ursachen über 3 Monate), schichtTag (Berliner Tag), vorschussImLohnMonat hinter lohn:pruef_vorschuss_faellig (AUS = jeder genehmigte Vorschuss zählt, Z.665) mit vorschussAbzugFehler aus antraege – reine Lesung."
+     620,
+     679,
+     "pruefGedaechtnis (wiederkehrende Ursachen über 3 Monate), schichtTag (Berliner Tag), vorschussImLohnMonat hinter lohn:pruef_vorschuss_faellig (AUS = jeder genehmigte Vorschuss zählt, Z.665) mit vorschussAbzugFehler aus antraege – reine Lesung. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3018,12 +3018,12 @@
     [
      486,
      581,
-     "Lesetüren ohne Wache: freigaben, freigabeSperre (Lesefehler/401 schließen nur unter Schalter, Z.499), dokumentSperre (liest Verwaltungsübersicht frisch, maPlanbar/maPlanbarFuerEinsaetze, wartet medizinische Antwort, Z.544), klaerungSperre (offeneFaelleLesen), ohneSatzSperre (lohnBlocker) – fünf Schutzriegel vor der Freigabe."
+     "Lesetüren ohne Wache: freigaben, freigabeSperre (Lesefehler/401 schließen nur unter Schalter, Z.499), dokumentSperre (liest Verwaltungsübersicht frisch, maPlanbar/maPlanbarFuerEinsaetze, wartet medizinische Antwort, Z.544), klaerungSperre (offeneFaelleLesen), ohneSatzSperre (lohnBlocker) – fünf Schutzriegel vor der Freigabe. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      582,
      652,
-     "freigeben: Rolle lohn (lohnRolleFehler Z.584), Monat zu, Dokument-, Klärungs-, ohneSatz-Sperre, doppelte Freigabe; schreibt state:lohnfreigabe (Z.627) mit Doppelprüfung Monat zu, Verlauf lohn_freigegeben, zieht alte Glocken zurück, Glocke ma:<id> lohn_freigabe wichtig (Z.645). Kein Autonomieregler – nur App-Eingabe Profil lohn. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "freigeben: Rolle lohn (lohnRolleFehler Z.584), Monat zu, Dokument-, Klärungs-, ohneSatz-Sperre, doppelte Freigabe; schreibt state:lohnfreigabe (Z.627) mit Doppelprüfung Monat zu, Verlauf lohn_freigegeben, zieht alte Glocken zurück, Glocke ma:<id> lohn_freigabe wichtig (Z.645). Kein Autonomieregler – nur App-Eingabe Profil lohn. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      653,
@@ -3058,12 +3058,12 @@
     [
      1,
      85,
-     "Kopf Sammel-Freigabe (15-H1): dieselben fünf Sperren wie die Einzel-Freigabe; klaerungFuer (offeneFaelleFuerPerson falls vorhanden), dokumentGrund und ohneSatzGrund als reine Nachbauten von repository.dokumentSperre/ohneSatzSperre über eine gemeinsame Lesung. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Kopf Sammel-Freigabe (15-H1): dieselben fünf Sperren wie die Einzel-Freigabe; klaerungFuer (offeneFaelleFuerPerson falls vorhanden), dokumentGrund und ohneSatzGrund als reine Nachbauten von repository.dokumentSperre/ohneSatzSperre über eine gemeinsame Lesung. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      86,
      157,
-     "pruefen: Monat zu (abschlussRepository.istGeschlossen Z.94), liest state:lohnfreigabe, Klärungsfälle und Verwaltungsübersicht (Vorschau aus 30-s-Cache, Schreiben frisch), wartet medizinische Serverantwort, sortiert Kandidaten in frei/draussen/schon (Brutto-veraltet erneut vorgeschlagen); sammelPruefen = reine Vorschau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "pruefen: Monat zu (abschlussRepository.istGeschlossen Z.94), liest state:lohnfreigabe, Klärungsfälle und Verwaltungsübersicht (Vorschau aus 30-s-Cache, Schreiben frisch), wartet medizinische Serverantwort, sortiert Kandidaten in frei/draussen/schon (Brutto-veraltet erneut vorgeschlagen); sammelPruefen = reine Vorschau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      158,
@@ -3128,12 +3128,12 @@
    ]
   },
   "src/modules/lohn/stundenkontoGutschrift.js": {
-   "lignes": 175,
+   "lignes": 176,
    "tranches": [
     [
      1,
      92,
-     "Kopf 03-M1/T45: Gutschrift genehmigter Abwesenheit im Stundenkonto; Schalter lohn:gutschrift_personentage (Z.66, AUS = Lun–Fr und ÷5), Bank-Override gutschriftPersonentageSetzen, Lesung über schalterKarte – reine Rechenregel, schreibt nichts."
+     "Kopf 03-M1/T45: Gutschrift genehmigter Abwesenheit im Stundenkonto; Schalter lohn:gutschrift_personentage (Z.66, AUS = Lun–Fr und ÷5), Bank-Override gutschriftPersonentageSetzen, Lesung über schalterKarte – reine Rechenregel, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      93,
@@ -3142,8 +3142,8 @@
     ],
     [
      148,
-     175,
-     "stundenkontoGutschrift: je gedienter Woche h/teiler Minuten für jeden Abwesenheitstag ohne Schicht vor bis (Z.165-171); pure Funktion, Ereignis wäre Antrag genehmigt, keine Ausführung, kein Autonomieregler."
+     176,
+     "stundenkontoGutschrift: je gedienter Woche h/teiler Minuten für jeden Abwesenheitstag ohne Schicht vor bis (Z.165-171); pure Funktion, Ereignis wäre Antrag genehmigt, keine Ausführung, kein Autonomieregler. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5243,12 +5243,12 @@
    ]
   },
   "src/modules/lohn/lohnAutoZiele.css": {
-   "lignes": 21,
+   "lignes": 66,
    "tranches": [
     [
      1,
-     21,
-     "Nur CSS der Lohn-Schirme (Klickflächen), keine Logik."
+     66,
+     "Nur CSS der Lohn-Schirme (Klickflächen), keine Logik. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5388,7 +5388,7 @@
     [
      111,
      209,
-     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts."
+     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5604,6 +5604,36 @@
      1,
      41,
      "Merkt die Nachweis-Zeilen eines Monats während eines Rechenlaufs und vergisst sie danach; gibt Kopien. Nur Tempo."
+    ]
+   ]
+  },
+  "src/modules/lohn/krankTagBoden1224.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "krankTagBoden: wie viele Minuten das Tagesminimum hinzugefügt hätte, wäre der Tag ganz gearbeitet worden; fragt mindestJeTag, denselben Richter wie der Lohn. Schalter lohn:krank_tag_antwort_1224 (AUS). Rein, schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/lohn/components/ZuVielAbgezogenTeil.jsx": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Schalter lohn:abzug_erstattung_1224 (AUS: null, keine Abfrage): Liste der nach einer Belegkorrektur zu viel abgezogenen Beträge; Knopf mit Rückfrage ruft kraftstoffErstattung.abzugErstatten; nichts geschieht von allein; nicht gelesen wird gesagt."
+    ]
+   ]
+  },
+  "src/modules/lohn/klaerungPerson.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Wessen Klärungsfall: neue Fälle tragen die maId einer bekannten Person. Verglichen wird über sie nur mit lohn:gruppe_maid_1122 und zwei echten Nummern, sonst über den Namen (im Zweifel hält der Fall). Auswahl und Text für gleiche Namen. Rein, schreibt nichts (MA-2 24.12)."
     ]
    ]
   }

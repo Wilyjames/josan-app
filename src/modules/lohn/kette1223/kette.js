@@ -135,7 +135,7 @@ const JE = {
     const kl = punkte.find((p) => p.id === "klaerung");
     return { offen: punkte.reduce((n, p) => n + p.offen, 0),
       grund: [...(b.ohneSatz ? [mz(b.ohneSatz, "Schicht hat keinen Stundensatz", "Schichten haben keinen Stundensatz")] : []), ...(b.anomalienHoch ? [mz(b.anomalienHoch, "schwere Auffälligkeit", "schwere Auffälligkeiten")] : []), ...(kl ? [punktText(kl)] : [])],
-      personen: [...(b.namen || []).map((n) => person(D, { name: n, text: "Auffällig" })), ...(liste(D.klaerungen) || []).map((f) => person(D, { name: f.name || "Ganzer Monat", text: txt(f.status) || "In Klärung" }))],
+      personen: [...(b.namen || []).map((n) => person(D, { name: n, text: "Auffällig" })), ...(liste(D.klaerungen) || []).map((f) => person(D, { maId: f.maId || null, name: f.name || "Ganzer Monat", text: txt(f.status) || "In Klärung" }))],
       geste: !b.gesamt && kl ? LOHN("klaerung", "Klärungen öffnen") : LOHN("monat", "Auffälligkeiten prüfen", "lohn-pruefassistent") };
   },
   freigabe(D, { monat, vorher }) {

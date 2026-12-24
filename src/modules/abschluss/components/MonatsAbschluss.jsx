@@ -19,7 +19,7 @@ import { C } from "../../../styles.js"; import { leseZustand } from "../../../li
 // irréversible ». Fermer un mois de paie est l'exemple que la règle cite mot
 // pour mot, et le module `abschluss` n'importait même pas `frage` (audit
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
-import { frage } from "../../../lib/frage.js"; import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher, ausgezahltFrageNoetig, nurNachtrag } from "../../lohn/lohnAusgleich.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
+import { frage } from "../../../lib/frage.js"; import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher, ausgezahltFrageNoetig, nachtragGleichtAus, nurNachtrag } from "../../lohn/lohnAusgleich.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
 import { rechteDienst } from "../../../lib/dienste.js"; import { q2An } from "../../zwillingRegler/q2/schalter.js"; import AbschlussHindernisse from "../../zwillingRegler/q2/AbschlussHindernisse.jsx";   // Z1 Q2 6.L4 (zwilling:q2_konzept_1213 ; AUS : rien)
 import "./monatZiele.css";   // M3.css-cibles-app (12.11.2026, wagon W7) : flèches ‹ › du mois ≥ 44 px en tactile
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz, nurEinmal, feldFuerMonat, verlaufWarnung, nachRefus } from "../dialogTexte.js";   // 17-M1/M2/M3
@@ -429,7 +429,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 ⚠ {tt("Die Auszahlung hat sich seit dem Abschluss verändert")}:
                 {" "}{euro(abweichung.auszahlungDamals)} → {euro(abweichung.auszahlungJetzt)}
                 {" "}({abweichung.auszahlungDifferenz > 0 ? "+" : ""}{euro(abweichung.auszahlungDifferenz)}).
-                {" "}{tt("Bitte erklären oder Monat neu abschließen.")}
+                {" "}{tt(nachtragGleichtAus(ab, abweichung) ? "Der Folgemonat gleicht den Unterschied aus." : "Bitte erklären oder Monat neu abschließen.")}
               </div>}
             {abweichung && !abweichung.auffaellig && (abweichung.damals != null || abweichung.auszahlungDifferenz != null) &&
               <div className="hint" style={{ color: C.green }}>
@@ -462,7 +462,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                     className={ausgezahlt === w ? "on" : ""} onClick={() => setZahltSatz({ monat, wert: w })}>{tt(t)}</button>)}</div>
                   {ausgezahlt && <div className="fns">{tt(ausgezahlt === "ja" ? "Was sich ändert, gleicht der Folgemonat aus." : "Ausgezahlt wird, was der neue Abschluss festhält.")}</div>}
                 </div>}
-                <button className="btn-ghost sm" disabled={busy || !grund.trim() || (zahltFrage && !ausgezahlt)} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={() => nurEinmal(geste, oeffnen)}>
+                <button className="btn-ghost sm" disabled={busy || !grund.trim() || (zahltFrage && !ausgezahlt)} title={!grund.trim() ? tt("Bitte zuerst den Grund schreiben") : zahltFrage && !ausgezahlt ? tt("Bitte zuerst sagen, ob schon ausgezahlt wurde") : ""} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={() => nurEinmal(geste, oeffnen)}>
                   {tt("Öffnen")}</button>
               </div>
             )}

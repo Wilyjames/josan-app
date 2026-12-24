@@ -6,8 +6,8 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { q2An } from "./schalter.js";
-import { ersatzNachWirkung, ersatzFuerAusfall, ersatzZeilen } from "../verhalten/ersatzNachWirkung.js";
+import { q2An } from "./schalter.js"; import StilEinmal from "../../gemeinsam/StilEinmal.jsx";
+import { ersatzNachWirkung, ersatzFuerAusfall, ersatzZeilen, ersatzMerken } from "../verhalten/ersatzNachWirkung.js";
 import { MAX_SCHICHTEN } from "./abwesenheitErsatz.js";
 
 const kurz = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${String(iso).slice(8, 10)}.${String(iso).slice(5, 7)}.` : "");
@@ -45,7 +45,7 @@ export default function AbwesenheitErsatz({ zellen = null, faktId = null, start 
   const [r, setR] = useState(start === undefined ? {} : start);
   useEffect(() => {
     if (!an || !schluessel || start !== undefined) return undefined;
-    let lebt = true;
+    let lebt = true; const fertig = ersatzMerken();   // la même Schicht dans dix demandes : une question
     (async () => {
       if (faktId) { const x = await ersatzFuerAusfall(faktId, { rpc }); if (lebt) setR({ [`fakt:${faktId}`]: x }); return; }
       for (const z of sicht) {
@@ -54,13 +54,13 @@ export default function AbwesenheitErsatz({ zellen = null, faktId = null, start 
         setR((v) => ({ ...v, [`${z.tag}|${z.block}|${z.tagnr}|${z.pi}`]: x }));
       }
     })();
-    return () => { lebt = false; };
+    return () => { lebt = false; fertig(); };
   }, [an, schluessel, start, rpc]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!an || !schluessel) return null;
   const mehr = Array.isArray(zellen) ? zellen.length - sicht.length : 0;
   return (
     <section className="zae" data-anker="zwilling.abwesenheit-ersatz" aria-label={tt("Deckung: Ersatz nach Wirkung")}>
-      <style>{CSS}</style>
+      <StilEinmal id="zae-stil" css={CSS} />
       <h4>{tt("Deckung: Ersatz nach Wirkung")}</h4>
       <p>{tt("Gereiht nach der Wochenlast; niemand, der an dem Tag schon eingeplant ist. Kein Abwesenheitsgrund, kein Lohnsatz.")}</p>
       {faktId ? <div className="zae-schicht"><Liste r={r[`fakt:${faktId}`]} /></div>

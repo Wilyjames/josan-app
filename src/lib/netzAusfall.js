@@ -23,6 +23,19 @@ const NETZ_WORTE = /Failed to fetch|NetworkError|Network request failed|Load fai
  *  Un refus (4xx : droit, mois clos, contrainte) n'en est pas un. 23.12.2026, A1 (fix:plan_funkloch_1223). */
 export function istServerPanne(fehler) { const st = Number(fehler && fehler.status); return (st >= 500 && st < 600) || st === 429; }
 
+/** MA-3 24.12.2026 — la réponse d'un appel `supabase.rpc` : le serveur est-il EN PANNE ? supabase-js met le statut à côté de l'erreur, pas dedans.
+ *  Une règle de la maison peut aussi sortir en 500 (raise … errcode 55000) : son code SQL dit que c'est une décision, donc pas une panne.
+ *  Restent des pannes : pas de code, PGRST000 à 003 (base injoignable), et les classes 08, 53, 57, 58 (connexion, ressources, arrêt, système). */
+export function rpcPanne(res) {
+  if (!res || !res.error || !istServerPanne({ status: res.status })) return false;
+  const code = String(res.error.code || "");
+  return !code || /^PGRST00[0-3]$/.test(code) || /^(08|53|57|58)[0-9A-Z]{3}$/.test(code) || /^\d{3}$/.test(code);
+}
+/** L'erreur levée après un appel : porte-t-elle une panne du serveur ? (`serverPanne` posé par `rpcFehler`, ou un statut 5xx sans code de règle.) */
+export const istPanne = (f) => !!f && (f.serverPanne === true || rpcPanne({ error: f, status: f.status }));
+/** Le refus d'un appel `supabase.rpc`, avec sa phrase et son code ; `serverPanne` si le serveur n'a rien jugé. */
+export const rpcFehler = (res, text) => Object.assign(new Error((res && res.error && res.error.message) || text), { ...(res && res.error && res.error.code != null ? { code: res.error.code } : {}), ...(rpcPanne(res) ? { serverPanne: true } : {}) });
+
 /** Vrai si l'erreur dit « aucune réponse du serveur ». */
 export function istNetzAusfall(fehler) {
   if (typeof navigator !== "undefined" && navigator && navigator.onLine === false) return true;

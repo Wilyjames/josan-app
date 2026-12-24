@@ -1,5 +1,6 @@
 // 24.12.2026 · Lohn-Lektüre, Fehler 5 und 7 : ein bestätigter Abzug wurde nach der Lohn-Freigabe storniert (1.990 € → 2.000 €,
 // die Freigabe blieb gültig) ; und wer die Freigabe nicht lesen darf, bekam « nicht freigegeben ».
+import { leerVergessen } from "../../../lib/leereAntwort.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 const rpc = vi.fn();
 vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...x) => rpc(...x) } }));
@@ -56,6 +57,7 @@ describe("Freigabe nicht lesbar : das wird gesagt", () => {
     server(async () => null);
     rpc.mockResolvedValue({ data: true, error: null });
     expect(await lohnFreigabeStand(MONAT, "ma-x")).toBe("offen");
+    leerVergessen();   // das « ja » des Servers gilt sonst 10 Minuten (lib/leereAntwort.js)
     rpc.mockResolvedValue({ data: null, error: { message: "Netz" } });
     expect(await lohnzeileNeuSperre(MONAT, "ma-x")).toBe(FREIGABE_UNGELESEN_TEXT);
   });

@@ -12,7 +12,7 @@
 //  le bureau (psa.write) enregistre, le Mitarbeiter signe la SIENNE, une fois.
 //  Fiche : docs/schalter/psa-ausgabe-signatur-1130.md
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { rpcFehler } from "../../lib/netzAusfall.js";
 import { berlinTag, heuteIso } from "../../lib/dates.js";
 import { clean, zahlAusDe } from "../../lib/format.js";
 
@@ -127,9 +127,9 @@ export async function ausgabeAnlegen({ mitarbeiterId, artikelName, artikelRef = 
 /** Le Mitarbeiter signe SA remise (une fois). `sid` : la Schicht où il signe, si l'écran la connaît. */
 export async function ausgabeUnterschreiben(id, sid = null) {
   const supabase = await sb();
-  const { data, error } = await supabase.rpc("psa_ausgabe_unterschreiben", { p_id: id, p_sid: clean(sid) || null });
-  if (error) throw new Error(error.message || "abgelehnt");
-  return data;
+  const r = await supabase.rpc("psa_ausgabe_unterschreiben", { p_id: id, p_sid: clean(sid) || null });
+  if (r.error) throw rpcFehler(r, "abgelehnt");
+  return r.data;
 }
 
 

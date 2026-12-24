@@ -42,12 +42,12 @@
    ]
   },
   "src/modules/projektierung/components/SchichtProjektierung.jsx": {
-   "lignes": 264,
+   "lignes": 265,
    "tranches": [
     [
      1,
-     264,
-     "Puce Projektierung dans le détail d'une Schicht (lecture de l'index via verbindungLaden, contrôle planKontrolle avec laden+regelwerkLesen l.62, lecture seule) et ProjektierungAnschluss invisible dans la coque : saut vers le module, abgleichStandSetzen (état mémoire), puis sentinelle de cloche l.243-246 : notificationsRepository.sendeAlle(meldungen) l.244 et raeumeAuf(praefix projektierung) l.245 via waechterTor ; destinataires = profils projektierungDarf (darfSchreiben plan) ; monté seulement si projektierungModulAn et projektierungDarf(drole) l.170/262."
+     265,
+     "Puce Projektierung dans le détail d'une Schicht (lecture de l'index via verbindungLaden, contrôle planKontrolle avec laden+regelwerkLesen l.62, lecture seule) et ProjektierungAnschluss invisible dans la coque : saut vers le module, abgleichStandSetzen (état mémoire), puis sentinelle de cloche l.243-246 : notificationsRepository.sendeAlle(meldungen) l.244 et raeumeAuf(praefix projektierung) l.245 via waechterTor ; destinataires = profils projektierungDarf (darfSchreiben plan) ; monté seulement si projektierungModulAn et projektierungDarf(drole) l.170/262. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -187,7 +187,7 @@
     [
      1,
      82,
-     "Tableau de bord sans dossier : tafel() sur weeks+index (KPIs ohne SiPla, ohne Dossier, Entwurf, Zur Prüfung, Geprüft, Plan läuft ab, neu gelesen), liste par Dringlichkeit avec boutons Dossier öffnen / Sicherungsplan lesen / Zur Schicht ; aucune écriture ; ces tâches (überfällig, läuft ab) ne sont signalées qu'à l'écran — l'événement est calculé mais n'émet rien ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Tableau de bord sans dossier : tafel() sur weeks+index (KPIs ohne SiPla, ohne Dossier, Entwurf, Zur Prüfung, Geprüft, Plan läuft ab, neu gelesen), liste par Dringlichkeit avec boutons Dossier öffnen / Sicherungsplan lesen / Zur Schicht ; aucune écriture ; ces tâches (überfällig, läuft ab) ne sont signalées qu'à l'écran — l'événement est calculé mais n'émet rien ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -889,7 +889,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
+     "ou": "src/modules/projektierung/components/SchichtProjektierung.jsx:245",
      "quoi": "der Wechsel zu zur_pruefung benachrichtigt den Prüfer erst beim nächsten Lauf des Wächters (Erinnerung « pruefung »), nicht bei der Geste",
      "devrait": true
     }
@@ -901,7 +901,7 @@
     "erkannt": "src/modules/projektierung/components/ProjektierungBereich.jsx:448 (dateiLesen : lecture du PDF choisi, reprise de l'ancienne lecture du même numéro)",
     "brancher": ""
    },
-   "signal_aus": "Verlauf projektierung (src/modules/projektierung/repository.js:152) ; statut dossier.zustand dans le KV ; Erinnerung au gardien (src/modules/projektierung/components/SchichtProjektierung.jsx:244) au prochain rendu",
+   "signal_aus": "Verlauf projektierung (src/modules/projektierung/repository.js:152) ; statut dossier.zustand dans le KV ; Erinnerung au gardien (src/modules/projektierung/components/SchichtProjektierung.jsx:245) au prochain rendu",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -920,7 +920,7 @@
    "stufen": {
     "1": {
      "tut": "Zustand und Hinweise nur am Schirm (Übersicht, heuteZuTun) ; Erinnerung per Glocke erst beim nächsten Wächterlauf",
-     "pfad": "src/modules/projektierung/components/SchichtProjektierung.jsx:244"
+     "pfad": "src/modules/projektierung/components/SchichtProjektierung.jsx:245"
     },
     "2": {
      "tut": "Bedarf aus dem Sicherungsplan gegen die Vorplanung im Zwilling-Panel (Schlüssel zwilling:modul_verhalten_1213)",
@@ -1378,10 +1378,10 @@
   {
    "id": "projektierung.erinnerungenGlocke",
    "titre_de": "Erinnerungen der Projektierung als Glocke senden und aufräumen (Prüfung, Ablauf, Besetzung)",
-   "fichier_ligne": "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
+   "fichier_ligne": "src/modules/projektierung/components/SchichtProjektierung.jsx:245",
    "appels": [
-    "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
-    "src/modules/projektierung/components/SchichtProjektierung.jsx:245"
+    "src/modules/projektierung/components/SchichtProjektierung.jsx:245",
+    "src/modules/projektierung/components/SchichtProjektierung.jsx:246"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -1390,7 +1390,7 @@
      "cible": "notifications (sendeAlle / raeumeAuf, préfixe MELDUNG_PRAEFIX)"
     }
    ],
-   "ecran": "ProjektierungAnschluss src/modules/projektierung/components/SchichtProjektierung.jsx:262 (monté dans la coque, src/legacy/App.jsx:6018)",
+   "ecran": "ProjektierungAnschluss src/modules/projektierung/components/SchichtProjektierung.jsx:263 (monté dans la coque, src/legacy/App.jsx:6018)",
    "bouton": "aucun",
    "declencheur": "chargement",
    "suivants": [
@@ -1401,11 +1401,11 @@
     "master",
     "chefin"
    ],
-   "droit": "projektierungDarf(drole) src/modules/projektierung/components/SchichtProjektierung.jsx:262 (darfSchreiben plan, src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")))",
+   "droit": "projektierungDarf(drole) src/modules/projektierung/components/SchichtProjektierung.jsx:263 (darfSchreiben plan, src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")))",
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
+     "ou": "src/modules/projektierung/components/SchichtProjektierung.jsx:245",
      "quoi": "Erinnerungen (pruefung an das genannte Konto, wenn Schalter pruefer_person, sonst an die Profile; Besetzung, wenn abgleich_melden)",
      "devrait": false
     }
@@ -1414,18 +1414,18 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist : plan läuft ab, Dossier wartet auf Prüfung, Besetzung fehlt (projektierungMeldungen, besetzungMeldungen)",
-    "erkannt": "src/modules/projektierung/components/SchichtProjektierung.jsx:238 (projektierungMeldungen au rendu, besetzungMeldungen :239)",
+    "erkannt": "src/modules/projektierung/components/SchichtProjektierung.jsx:239 (projektierungMeldungen au rendu, besetzungMeldungen :239)",
     "brancher": ""
    },
-   "signal_aus": "cloche (src/modules/projektierung/components/SchichtProjektierung.jsx:244)",
+   "signal_aus": "cloche (src/modules/projektierung/components/SchichtProjektierung.jsx:245)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:244"
+    "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:245"
    },
    "stufen": {
     "1": {
      "tut": "Glocke an die Planer bzw. den benannten Prüfer",
-     "pfad": "src/modules/projektierung/components/SchichtProjektierung.jsx:244"
+     "pfad": "src/modules/projektierung/components/SchichtProjektierung.jsx:245"
     },
     "2": {
      "tut": "Vorschlag in Mein Zwilling (Entwurf des Schritts)",
@@ -1641,7 +1641,7 @@
    "weiter_ausloesung": [
     {
      "ablauf": "D2.projektierung.pruefung",
-     "wie": "automatisch src/modules/projektierung/components/SchichtProjektierung.jsx:244 (Erinnerung « pruefung » au prochain passage du gardien)",
+     "wie": "automatisch src/modules/projektierung/components/SchichtProjektierung.jsx:245 (Erinnerung « pruefung » au prochain passage du gardien)",
      "brancher": "cloche au geste même (speichern zur_pruefung) plutôt qu'au rendu suivant"
     }
    ],
@@ -1673,7 +1673,7 @@
    "ereignis": {
     "art": "signal",
     "was": "endSignal de D2.projektierung.planLesen (zur_pruefung) → cloche Erinnerung",
-    "erkannt": "src/modules/projektierung/components/SchichtProjektierung.jsx:238",
+    "erkannt": "src/modules/projektierung/components/SchichtProjektierung.jsx:239",
     "brancher": ""
    },
    "endSignal": {
@@ -1765,12 +1765,12 @@
    "ereignis": {
     "art": "frist",
     "was": "Fristen des plans (Ablauf, Prüfung offen, Besetzung fehlt)",
-    "erkannt": "src/modules/projektierung/components/SchichtProjektierung.jsx:238",
+    "erkannt": "src/modules/projektierung/components/SchichtProjektierung.jsx:239",
     "brancher": "un cron serveur au lieu du rendu navigateur"
    },
    "endSignal": {
     "was": "cloches à jour (sendeAlle + raeumeAuf des obsolètes)",
-    "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:245",
+    "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:246",
     "soll": ""
    },
    "weiter_ausloesung": [
@@ -1908,7 +1908,7 @@
   }
  ],
  "stufen_befunde": [
-  "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:713, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau.",
-  "Le niveau 1 réel du domaine pour la projektierung est la cloche du gardien côté navigateur (src/modules/projektierung/components/SchichtProjektierung.jsx:244), adressée aux profils plan (einsatzleiter) ou au compte Prüfer nommé, pas au projektmanager comme le dit la référence."
+  "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:713, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:223, clé zwilling:alle_sinne_1213) touchent le jumeau.",
+  "Le niveau 1 réel du domaine pour la projektierung est la cloche du gardien côté navigateur (src/modules/projektierung/components/SchichtProjektierung.jsx:245), adressée aux profils plan (einsatzleiter) ou au compte Prüfer nommé, pas au projektmanager comme le dit la référence."
  ]
 }

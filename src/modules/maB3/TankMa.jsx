@@ -266,7 +266,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                           {"Tankbeleg fehlt"}
                         </i>}
                       </span>
-                      {!fehlt && tankSatz(a) && <small data-testid="mx-tk-info">{tankSatz(a)}</small>}
+                      {(!fehlt || a.belegAbgewiesen) && tankSatz(a) && <small data-testid="mx-tk-info">{tankSatz(a)}</small>}
                       {a.status === "abgelehnt" && a.ablehnungsgrund && <span className="mx-tkc-x">
                         {"✕ Ablehnungsgrund: " + a.ablehnungsgrund}
                       </span>}

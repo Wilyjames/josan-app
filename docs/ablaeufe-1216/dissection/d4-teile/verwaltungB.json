@@ -27,21 +27,21 @@
    ]
   },
   "src/modules/verwaltung/medizinUrteil.js": {
-   "lignes": 354,
+   "lignes": 357,
    "tranches": [
     [
      1,
-     125,
-     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     128,
+     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     126,
-     256,
-     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     129,
+     259,
+     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     257,
-     354,
+     260,
+     357,
      "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -237,12 +237,12 @@
     [
      1,
      70,
-     "Clé psa:ausgabe_signatur_1130 (lue aussi par le serveur) ; règles pures du formulaire de remise (ausgabeFehler : MA, article, menge > 0, date non future), ausgabeInstant (jour passé → 10:00Z), instantTag au jour de Berlin, ausgabeZeile. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Clé psa:ausgabe_signatur_1130 (lue aussi par le serveur) ; règles pures du formulaire de remise (ausgabeFehler : MA, article, menge > 0, date non future), ausgabeInstant (jour passé → 10:00Z), instantTag au jour de Berlin, ausgabeZeile. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ],
     [
      71,
      151,
-     "meineOffenenAusgaben (non signées, non stornées, du MA) ; ausgabenLesen = select psa_ausgaben (lecture) ; ausgabeAnlegen → RPC psa_ausgabe_anlegen l.105 (insert psa_ausgaben, authorize psa.write, idempotent par client_request_id) ; ausgabeUnterschreiben → RPC psa_ausgabe_unterschreiben l.117 (le MA signe la sienne une fois) ; psaAusgabeSchreibrecht = hatRecht psa.write (repli verwaltung/administrator/GF) ; ausgabeZeileMitStorno. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "meineOffenenAusgaben (non signées, non stornées, du MA) ; ausgabenLesen = select psa_ausgaben (lecture) ; ausgabeAnlegen → RPC psa_ausgabe_anlegen l.105 (insert psa_ausgaben, authorize psa.write, idempotent par client_request_id) ; ausgabeUnterschreiben → RPC psa_ausgabe_unterschreiben l.117 (le MA signe la sienne une fois) ; psaAusgabeSchreibrecht = hatRecht psa.write (repli verwaltung/administrator/GF) ; ausgabeZeileMitStorno. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -452,12 +452,12 @@
    ]
   },
   "src/modules/verwaltung/urlaubAnspruch.js": {
-   "lignes": 52,
+   "lignes": 54,
    "tranches": [
     [
      1,
-     52,
-     "anspruchZumSpeichern (l.21, nom de fonction pure) : vide ou égal au standard → \"\" (sauf urlaub_saisie_fest EIN) ; anspruchQuelle/anspruchHinweis disent la source du droit (Stammdaten « Urlaub/J. », règle de congé lohn:urlaub_regel, contrat). Aucune écriture."
+     54,
+     "anspruchZumSpeichern (l.21, nom de fonction pure) : vide ou égal au standard → \"\" (sauf urlaub_saisie_fest EIN) ; anspruchQuelle/anspruchHinweis disent la source du droit (Stammdaten « Urlaub/J. », règle de congé lohn:urlaub_regel, contrat). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -512,27 +512,27 @@
    ]
   },
   "src/modules/verwaltung/urlaubMaAnzeige.js": {
-   "lignes": 23,
+   "lignes": 28,
    "tranches": [
     [
      1,
-     23,
-     "urlaubMaKonto : le compte de congés vu par le Mitarbeiter (MaStunden, maDesign2) ; clé urlaub:jahreswechsel_18h : AN = compte tel que le passage d'année l'écrira, titre à l'année du compte. Lecture pure."
+     28,
+     "urlaubMaKonto : le compte de congés vu par le Mitarbeiter (MaStunden, maDesign2) ; clé urlaub:jahreswechsel_18h : AN = compte tel que le passage d'année l'écrira, titre à l'année du compte. Lecture pure. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/verwaltung/urlaubMinimum.js": {
-   "lignes": 128,
+   "lignes": 131,
    "tranches": [
     [
      1,
-     76,
-     "Clé verwaltung:urlaub_unter_minimum : minimumStichtag (min(aujourd'hui, 31.12 de l'année du compte)), zaehlTageJeWoche (cases P54d2 sinon 5), urlaubMinimumTage = 4 semaines × jours de décompte. Aucune écriture."
+     78,
+     "Clé verwaltung:urlaub_unter_minimum : minimumStichtag (min(aujourd'hui, 31.12 de l'année du compte)), zaehlTageJeWoche (cases P54d2 sinon 5), urlaubMinimumTage = 4 semaines × jours de décompte. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     77,
-     128,
-     "urlaubWertEffektiv (compte > fiche > standard, avec la source) ; unterMinimumSatz ; urlaubUnterMinimum rend le Hinweis strictement sous le minimum — ne relève ni ne refuse rien. Lecture seule."
+     79,
+     131,
+     "urlaubWertEffektiv (compte > fiche > standard, avec la source) ; unterMinimumSatz ; urlaubUnterMinimum rend le Hinweis strictement sous le minimum — ne relève ni ne refuse rien. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -587,16 +587,16 @@
    ]
   },
   "src/modules/verwaltung/urlaubSaisieFest.js": {
-   "lignes": 92,
+   "lignes": 98,
    "tranches": [
     [
      1,
-     57,
-     "Clé verwaltung:urlaub_saisie_fest « ein » : anspruchStempel (anspruchAm) ; urlaubAnspruchAusFiche : la saisie « Urlaub/J. » d'une fiche passe au compte par verwaltungRepository.urlaubSpeichern l.51 (base = compte frais, jeton si op_id_einmal). Appelé par StammdatenSchirm.jsx:1173 (et par un écran de paie, non lu)."
+     63,
+     "Clé verwaltung:urlaub_saisie_fest « ein » : anspruchStempel (anspruchAm) ; urlaubAnspruchAusFiche : la saisie « Urlaub/J. » d'une fiche passe au compte par verwaltungRepository.urlaubSpeichern l.51 (base = compte frais, jeton si op_id_einmal). Appelé par StammdatenSchirm.jsx:1173 (et par un écran de paie, non lu). · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     58,
-     92,
+     64,
+     98,
      "« nicht erfasst » : urlaubAnspruchStandardFest — AUS : urlaubsAnspruchStandard ; EIN : seule la saisie Urlaub/J., ou la règle lohn:urlaub_regel si allumée. Lecture pure. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -1054,7 +1054,7 @@
    "titre_de": "Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen",
    "appels": [
     "src/modules/stammdaten/StammdatenSchirm.jsx:1173",
-    "src/modules/verwaltung/urlaubSaisieFest.js:51"
+    "src/modules/verwaltung/urlaubSaisieFest.js:57"
    ],
    "ecrit": [
     {
@@ -1923,7 +1923,7 @@
    "titre_de": "Urlaubskonto korrigieren (Anspruch, Genommen, Übertrag)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1896",
-    "src/modules/verwaltung/urlaubSaisieFest.js:51",
+    "src/modules/verwaltung/urlaubSaisieFest.js:57",
     "src/modules/verwaltung/repository.js:2000",
     "src/modules/verwaltung/repository.js:2119",
     "src/modules/verwaltung/repository.js:3529"
@@ -4835,17 +4835,17 @@
  "nonEcritures": [
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:186"
+    "src/modules/verwaltung/medizinUrteil.js:189"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur"
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:118",
-    "src/modules/verwaltung/medizinUrteil.js:194",
-    "src/modules/verwaltung/medizinUrteil.js:208",
-    "src/modules/verwaltung/medizinUrteil.js:216",
-    "src/modules/verwaltung/medizinUrteil.js:221"
+    "src/modules/verwaltung/medizinUrteil.js:121",
+    "src/modules/verwaltung/medizinUrteil.js:197",
+    "src/modules/verwaltung/medizinUrteil.js:211",
+    "src/modules/verwaltung/medizinUrteil.js:219",
+    "src/modules/verwaltung/medizinUrteil.js:224"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture"
   },
