@@ -33,7 +33,8 @@ const CSS = `.bpvs{margin:0 0 12px;padding:10px 16px;border:1px solid var(--lini
 .bpvs-liste{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
 .bpvs-ohne{margin:0;padding:8px 0 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-body);overflow-wrap:anywhere}
 .bpvs[data-art="ohne"]{display:block}.bpvs[data-art="ohne"] .bpvs-ohne{padding:0}
-.bpvs-ohne-liste{margin:6px 0 0;padding:0;list-style:none;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted)}
+.bpvs .bpvs-ohne-liste{margin:6px 0 0;padding:0;list-style:none;font-size:var(--fs-sm);line-height:1.6;color:var(--tx-muted);max-height:none;overflow:visible}
+.bpvs .bpvs-ohne-liste li{border:0;padding:0;margin:0}
 .bpvs-hinweis{margin:0;padding:10px 0 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-muted)}
 .bpvs-liste ul{margin:0;padding:0;list-style:none;max-height:26rem;overflow-y:auto}
 .bpvs-liste li{min-width:0}
