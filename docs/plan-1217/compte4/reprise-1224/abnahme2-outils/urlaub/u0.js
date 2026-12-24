@@ -1,0 +1,4 @@
+Z.auf=async(d,o={})=>{const s=await bank.sitzung({drole:d,breite:1440,hoehe:1000,planspiel:false,...o});await s.ruhig(20000);return s;};
+log("KV",(await q("select key from public.app_state where key not like 'plan:%' order by 1")).map(x=>x.key).join(" "));const v=await G("state:verwaltung");log("vw",JSON.stringify(v).slice(0,1500));
+for(const k of ["state:stammdaten","state:stamm","stammdaten","state:mitarbeiter"]){const x=await G(k);if(x)log(k,JSON.stringify(x.mitarbeiter?x.mitarbeiter.slice(0,3):x).slice(0,1500));}
+const s=await Z.auf("verwaltung"),p=s.page;for(const w of ["/urlaubverw"]){await s.geh(w);await p.waitForTimeout(6000);log(new URL(p.url()).pathname,(await p.evaluate(()=>document.querySelector("main").innerText)).slice(0,3500));}await p.screenshot({path:R+"/u.png",fullPage:true});await s.zu();

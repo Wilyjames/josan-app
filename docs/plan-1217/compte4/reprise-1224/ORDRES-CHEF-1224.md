@@ -13,3 +13,7 @@ Mot pour mot : « Tu dois faire un audit du serveur. Je ne sais pas si ça a dé
 
 ## 24.12., vers 14:40 : la bande du haut se cache quand la ville est ouverte (dit directement à JUMEAU-1)
 Mot pour mot : « Quand le zwilling est ouvert l entete doiz automatiquement se ausblenden..qur ca soit en vollbild ou pas » (avec une capture du téléphone où la rangée « Mein Überblick · Digitaler Zwilling · Zwilling-Steuerung » est entourée). Recopié par JUMEAU-1 ; l'heure est celle que COORD a notée. Fait dans c4/jumeau1-1224 @ b5f9723e191 (une règle dans `gemeinsam/zentraleBand.css`).
+
+## 24.12., vers 15:17 (question du Chef, mot pour mot)
+> « U as integrer tt le smart ds le josan assistant xomme je te l aidemander? » « Quel est ton concept? »
+Répondu : pas encore tout. Concept = une seule tête (V5) : Smart réfléchit, Josan parle et agit, le Zwilling montre et joue, une seule liste pour les trois. Reste dehors : « Heute » de Josan sur la liste commune (Z0), Urlaub/Personal après « Ja » (A6), voix mesurée (FONCTIONS-2), phrases libres (S1), groupes et traduction (S2). Ces lots passent en premier.

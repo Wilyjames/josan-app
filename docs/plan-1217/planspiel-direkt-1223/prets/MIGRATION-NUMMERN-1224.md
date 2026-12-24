@@ -42,7 +42,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224004600 | msgs_schnell_1224 (messages : lecture et envoi sans appel par ligne) | SRV2 |
 | 20261224004700 | fakten_still_1224 (`zwilling_fakten_melden` : un fait redit sans changement ne se réécrit pas) | SRV2 |
 | 20261224004800 | spiegeln_ohne_lesung_1224 (`zwilling_mein_zwilling_spiegeln` sans la lecture jetée) | SRV2 |
-| 20261224004900 | archiv_nur_kette_1224 (`dokument_version_archivieren`) | SRV2 |
+| 20261224004900 | netz_spiegeln_ein_gang_1224 (`zwilling_netz_spiegeln` écrit ses faits en une fois) | SRV2 |
 
 | 20261224005000 | edge_grenzen_1224 (frein des fonctions Edge ln-mail, backfill, lexoffice ; « Erneut senden » une seule fois) | MA-2 |
 | 20261224005100 | cloche à la Disposition, réponse à « Kannst du einspringen? » | S5 |
@@ -55,4 +55,22 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 | 20261224005500 | falsche_alarme_sachen_1224 (LV, Unterkunft, Fahrt, Fahrzeug, Material : plus d'alerte fausse côté serveur) | P1 |
 
-**Prochain libre : 20261224005600**
+| 20261224005600 | falsche_alarme_personen_1224 (Ausfall, Planungsfall, Dokument läuft ab, AU fehlt : plus d'alerte fausse côté serveur) | Z4 |
+
+**Prochain libre : 20261224005700**
+
+| 20261224005700 | server_selbstheilung_1224 (le serveur rejoue une tâche automatique ratée ou arrêtée ; clé éteinte) | Z0 |
+
+| 20261224005800 | fausses alertes, autres règles (Funktion ungedeckt, Vorwarnung, Auftrag offen, Kettenwoche, Stau, Sicherheitsrisiko) | Z2 |
+
+**Prochain libre : 20261224005900**
+
+| 20261224005900 | sicherung_kommt_zurueck_1224 (copie extérieure par morceaux de table, compteurs, outil des réglages, alerte si la photo de nuit rate) | A4 |
+
+**Prochain libre : 20261224006000**
+
+| 20261224006000 | verlauf_seite_brut_fenster_1224 (l'historique d'un profil par fenêtres de temps, mêmes pages) | Z1 |
+
+| 20261224006100 | zwilling_nachpruefung_1224 (le serveur rejuge les faits « kompass » et ferme ceux qui ne sont plus vrais) | Z0 |
+
+**Prochain libre : 20261224006200**

@@ -1,0 +1,9 @@
+# Lecture 2 de P1 en production, 24.12. 15:21, lecture seule (COORD). Comptes seuls.
+-- @1 Rechnung fehlt : les Kästen des 90 derniers jours sans numéro ni RE, à LN accepté (state:ln). « facture_… » = la facture existe déjà au registre.
+201 [{"kaesten_sans_numero":0,"ln_accepte":0,"deja_zugeordnet":0,"deja_facture_unique":0,"a_regarder_plusieurs_factures":0,"a_regarder_facture_partielle":0,"a_regarder_facture_sans_periode":0,"vrais_aucune_facture":0}]
+-- @2 Rechnung fehlt : les cas ouverts de la Lage, une semaine seule ou plusieurs vieilles semaines réunies, et depuis quand personne ne les redit
+201 [{"ouverts":22,"lignes_de_vieilles_semaines":1,"plus_redits_depuis_un_jour":13,"plus_ancien":"2026-12-20"}]
+-- @3 état des registres : le registre est-il vivant ? (sans lui, @1 ne prouve rien)
+201 [{"factures_au_registre":0,"facture_la_plus_recente":null}]
+-- @4 Tankbeleg : chaque relance (une par demande). La Schicht a-t-elle eu lieu ? Une pièce est-elle là ? Un même versement deux fois ?
+201 [{"relances":38,"depuis_14_jours":18,"sans_schicht_nommee":6,"semaine_absente":0,"faux_kasten_supprime":0,"faux_schicht_storniert":0,"faux_ausfall":0,"faux_nicht_durchgefuehrt":0,"faux_piece_sur_un_autre_versement":0,"faux_demande_non_accordee":0,"a_regarder_montant_inconnu":0}]

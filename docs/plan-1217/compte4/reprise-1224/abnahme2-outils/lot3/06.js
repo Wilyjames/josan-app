@@ -1,0 +1,4 @@
+// frische Bank : Teamleiter auf Lohn ; Statistik November vor der Abrechnung
+{const s=await Z.auf("teamleiter"),p=s.page;await s.geh("/lohnauto");await p.waitForTimeout(9000);const t=await Z.t(s);log("## Teamleiter, frische Bank",await p.locator('[data-anker="lohn.betrag_hinweis"]').allInnerTexts(),t.split("\n").filter(x=>/^(Alba T|Linus T|Summe)/.test(x)).slice(0,5).map(x=>x.slice(0,200)));await s.zu();}
+Z.stat=async(w)=>{const s=await Z.auf("chefin"),p=s.page;for(const v of ["rentab","defizit","finanzen"]){await s.geh("/"+v);await p.waitForTimeout(7000);log("\n## "+w+" /"+v,(await Z.t(s)).split("\n").filter(x=>/lohn|personal|brutto|november|zeitraum/i.test(x)).slice(0,24).map(x=>x.slice(0,180)));await p.screenshot({path:R+"/st-"+v+"-"+w+".png",fullPage:true});}await s.zu();};
+await Z.stat("vor");
