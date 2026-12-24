@@ -74,6 +74,7 @@ html.ruhe #tafelR .uebf .ruhe-wo{display:block;font-size:12.5px;line-height:18px
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) .ruhe-wo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) .uebf strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:76px}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) :is(.uebpl){display:none}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) .uebf strong:has(.uebpl.kurz){margin-right:20px}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) :is(.ruhe-was,.ruhe-wo){display:inline}
 /* Ein leerer Wert ruht ; bleibt keiner, ruht der Kasten */
 html.ruhe #werte>.ruhe-stumm{display:none}
