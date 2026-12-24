@@ -76,4 +76,4 @@ Banc `src/__tests__/c2-migrations-aller-retour-1219/kette-2324-pglite.test.js` (
 - 11 retours laissent quelque chose exprès (le plus souvent une table de données). Ils sont nommés avec leur raison dans le banc (`GEWOLLT`).
 - **Un défaut réel, corrigé** : le retour de 20261223140000 remettait `zwilling_auftraege_lesen` sans la correction 403 du 18.12. L'aller avait perdu la même chose, et 20261223678000 l'a déjà remise. Seul le fichier de retour change : rien à poser.
 - Limite : PGlite remplace pg_cron par un décor ; l'ordre joué est celui des numéros, pas celui de tes poses.
-- Bancs restants de B : `sicht-ma-hors-v2` (24 cas) et `p057` (4 cas) verts, rejoués seuls. `simulation-profile` tourne encore.
+- Bancs restants de B : `sicht-ma-hors-v2` (24 cas) et `p057` (4 cas) verts, rejoués seuls. `simulation-profile` : coupé par ma limite de 25 minutes, donc ni vert ni rouge ; je le rejoue par profil.
