@@ -1,0 +1,14 @@
+import { bankStarten, DIST, KARTE, AUS, welt, holen } from "./p1-kopf.mjs"; import http from "node:http";
+const bank = await bankStarten({ karte: KARTE, dist: DIST, bauen: false, welt }); const G = { bank, holen, AUS };
+G.auf = async (drole = "chefin", breite = 1440) => { if (G.s) await G.s.zu(); G.s = await bank.sitzung({ drole, breite, planspiel: false, ruhig: 400 }); G.p = G.s.page;
+  await G.p.evaluate(() => { window.__t = []; new MutationObserver(() => document.querySelectorAll('[data-testid="toast"]').forEach((e) => { const x = e.getAttribute("data-typ") + "|" + e.innerText.replace(/\s+/g, " "); if (!window.__t.includes(x)) window.__t.push(x); })).observe(document.body, { childList: true, subtree: true }); }); };
+G.b = (re, n = 0) => G.p.locator("button:visible, [role=button]:visible, summary:visible, a:visible, [role=tab]:visible").filter({ hasText: re }).nth(n);
+G.k = async (re, n = 0) => { await G.b(re, n).click({ timeout: 6000 }); await G.p.waitForTimeout(400); await G.s.ruhig(8000); await G.p.waitForTimeout(500); return G.toasts(); };
+G.f = async (re, v, n = 0) => { const l = G.p.locator("label:visible").filter({ hasText: re }).nth(n).locator("input,textarea").first(); await l.fill(v); await l.blur(); };
+G.toasts = () => G.p.evaluate(() => { const t = window.__t || []; window.__t = []; return t; });
+G.text = (max = 3000, sel = "main") => G.p.evaluate(([m, q]) => ((document.querySelector(q) || document.body).innerText || "").replace(/[ \t]+/g, " ").replace(/\n+/g, "\n").slice(0, m), [max, sel]);
+G.knoepfe = () => G.p.evaluate(() => [...document.querySelectorAll("main button, main summary, [role=dialog] button")].filter((e) => e.getBoundingClientRect().width).map((e) => (e.innerText || e.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 50) + (e.disabled ? " [zu]" : "")).filter(Boolean).join(" ¦ "));
+G.bild = (n) => G.p.screenshot({ path: `${AUS}/${n}.png` });
+const AF = Object.getPrototypeOf(async function () {}).constructor;
+http.createServer((q, r) => { let b = ""; q.on("data", (d) => (b += d)); q.on("end", async () => { try { const k = Object.keys(G); const v = await new AF(...k, "G", b)(...k.map((x) => G[x]), G); r.end(typeof v === "string" ? v : JSON.stringify(v, null, 1) || "ok"); } catch (e) { r.end("FEHLER " + String(e.message).slice(0, 700)); } }); }).listen(4477, "127.0.0.1");
+console.log("bereit");
