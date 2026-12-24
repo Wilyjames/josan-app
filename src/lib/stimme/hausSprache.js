@@ -237,5 +237,15 @@ export function zusammen(erst, zweit, { kennt = () => true, name = () => false, 
   }).map((x) => x.word), vertraut);
 }
 
+/** Der Befehl an Wily : « sagt mir », « zeigen mir », « legt eine » klingt wie « sag mir », « zeig mir », « leg eine », gemeint ist immer der Befehl. Nur am Anfang und nach « und », nur vor einem Wort, das keine Frage daraus macht ;
+ *  was hinter « dass » oder « ob » steht, ist schon Nachricht und bleibt (gemessen am 24.12. an 60 langen Befehlen). */
+const RUFT = "(sag|schick|zeig|schreib|leg|such|frag)(?:t|en)", AN_WEN = "(?=(?:mir|bitte|ihm|ihnen|allen|dem|den|eine|einen|meinem|meiner)(?: |$))";
+const BEFIEHLT = /^(sag|schick|zeig|schreib|leg|mach|plan|setz|trag|nimm|streich|verschieb|genehmig|lehn|meld|buch|erinner|such|ruf|öffne|lösch|erstell|bestell|prüf|tausch|ersetz|notier|lies|find|druck|send|reservier|bestätig|frag|änder|ich |wir )/;
+export function befehl(text) {
+  const t = String(text || ""), i = t.search(/ (?:dass|ob) /), kopf = i < 0 ? t : t.slice(0, i), rest = i < 0 ? "" : t.slice(i);
+  let k = kopf.replace(new RegExp(`^${RUFT} ${AN_WEN}`), "$1 ").replace(new RegExp(`( und )${RUFT} (?=bitte )`, "g"), "$1$2 ");
+  if (BEFIEHLT.test(k)) k = k.replace(new RegExp(`( und )${RUFT} ${AN_WEN}`, "g"), "$1$2 ").replace(/( und )suchen wir (?=einen ersatz)/g, "$1such mir ").replace(/( und )gibt (?=(?:ihr|ihm|mir|ihnen) )/g, "$1gib ").replace(/( und )(sag|schick|schreib)(?:t|en) (?=ihr )/g, "$1$2 ");
+  return k.replace(/^macht (?=.* rückgängig)/, "mach ") + rest;
+}
 /** Wie es ein Mensch schriebe : das Komma vor « dass » und « ob » nach einem Auftrag an jemanden. Ohne es liest Wily keine Nachricht (« Schreibe Joris Fernbach dass er … »). */
 export const mitKomma = (text) => (/^(schreibe?|sage?|frage?|schicke?|erinnere|teile?|bitte)\s/i.test(text) ? String(text).replace(/([^,\s])\s+(dass|ob)\s/i, "$1, $2 ") : String(text));
