@@ -438,7 +438,7 @@
     [
      1,
      45,
-     "Colonne Resturlaub (QCM ABW.1) : droit = vue urlaubverw du profil (aucun droit neuf) ; resturlaubJeName réutilise belegteTageAusFakten et urlaubRestAnzeige de la Verwaltung (Anspruch fixe sous la règle), fériés du compte. Lecture seule, profil verwaltung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : le reste et le droit de l'année montrée, comme la Verwaltung (urlaubMaKonto, urlaubAnspruchAnzeige). Lecture seule. · Lignes réancrées le 23.12 (diff depuis 988db695645) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 360ece39cdd) ; le contenu du changement n'est pas relu ici."
+     "Colonne Resturlaub (QCM ABW.1) : droit = vue urlaubverw du profil (aucun droit neuf) ; resturlaubJeName réutilise belegteTageAusFakten et urlaubRestAnzeige de la Verwaltung (Anspruch fixe sous la règle), fériés du compte. Lecture seule, profil verwaltung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : le reste et le droit de l'année montrée, comme la Verwaltung (urlaubMaKonto, urlaubAnspruchAnzeige). Lecture seule. · Lignes réancrées le 23.12 (diff depuis 988db695645) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 360ece39cdd) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4ae10ed50b4) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

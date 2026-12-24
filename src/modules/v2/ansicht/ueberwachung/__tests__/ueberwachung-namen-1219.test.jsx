@@ -31,7 +31,9 @@ const ROH = {
 // 24.12 (677000) : une tâche de nuit de plus dans SERVER_JOBS, « zwilling-tag-vorbei » ; avant elle : b57a975f2410e1a3 et 22915ce82f0753e4
 // 24.12 (LOTS-RESTES) : 21 jobs planifiés en production de plus, huit jobs fondus sous leur job commun ; avant : a50e1412cc6c8bad et 187b434368e0f580
 // 24.12 (Z0) : une tâche de nuit de plus, « ketten-medizin-kopie-weg », posée en production avec 20261224000400 ; avant : c87c25f36ecc3a80 et e251a78f750eb5bf
-const AUS_SHA = { lu: "05e0d3d32b56d562", ohneJobs: "e323f8274aa5a26e" };
+// 24.12 (Zug 25) : six tâches de plus (Selbstheilung, Nachprüfung, Sicherung, Glocken) ; avant : 05e0d3d32b56d562 et e323f8274aa5a26e
+// 24.12 (Z2) : une tâche de plus, « zwilling-ereignis-ausgang » (007600) ; avant : 4208635721344fc4 et 154065c45c38055f
+const AUS_SHA = { lu: "3407605c208a3e78", ohneJobs: "d6056c19de719988" };
 const sichtbar = (html) => html.replace(/<[^>]*>/g, " ");   // le texte seul : les attributs data-* gardent l'id, c'est voulu
 
 describe("clé AUS : l'écran à l'octet", () => {

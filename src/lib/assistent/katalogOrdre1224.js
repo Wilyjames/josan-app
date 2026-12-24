@@ -9,7 +9,7 @@ import { fragenAn } from "./wissen/fragen/schalter.js";
 import { normalisieren } from "./lesehilfe.js";
 import { SMART_KATALOG, ART } from "../smart/katalog.js";
 import { KATALOG_AUFTRAG_1219 } from "./auftragKatalog1219.js";
-import { ansichtenVon } from "../roles.js";
+import { ansichtenVon } from "../roles.js"; import { kolonneSatz } from "./kolonneSatz1224.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const FRAGE = /^(?:wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|woher|wann|warum|wieso|gibt|ist|sind|hat|haben|habe|kann|konnen|darf|muss)$/;
@@ -29,13 +29,13 @@ const index = () => (_index = _index || SMART_KATALOG.filter((e) => e.art === AR
 
 /** L'ordre du catalogue que dit cette phrase : { id, satz, regel, genau }, sinon `null`. */
 export function katalogOrdre(text) {
-  if (!fragenAn()) return null; const t = txt(text); if (!t || t.length > 200 || /\?\s*$/u.test(t)) return null;
+  if (!fragenAn()) return null; const t = txt(text); if (!t || t.length > 200 || /\?\s*$/u.test(t) || kolonneSatz(t)) return null;
   const erstes = normalisieren(t).split(/[^a-z0-9]+/).filter(Boolean)[0]; if (!erstes || FRAGE.test(erstes)) return null;
   const auf = schirmWort(t); if (auf) return auf; const w = worte(t); if (w.length < 2) return null; const k = w.join(" ");
   const neinSatz = NEIN.test(t); if (neinSatz && !index().some((x) => NEIN.test(x.e.satz) && x.w.every((y) => w.includes(y)))) return null;   // « … bitte nicht … » n'est jamais l'ordre
   const fertig = (x, genau) => ({ id: x.e.id, satz: x.e.satz, ansicht: x.e.ansicht, regel: KATALOG_AUFTRAG_1219[x.e.id] || null, genau });
   const da = index().find((x) => x.k === k); if (da) return fertig(da, true);
-  const l = index().map((x) => { const n = x.w.filter((y) => w.includes(y)).length; return { x, n, ab: n / x.w.length, zu: n / w.length }; }).filter((y) => y.n >= 2 && (y.ab >= 0.75 && y.zu >= 0.6 || y.ab >= 0.6 && y.zu === 1)).sort((a, b) => b.ab + b.zu - a.ab - a.zu);
+  const l = index().map((x) => { const n = x.w.filter((y) => w.includes(y)).length; return { x, n, ab: n / x.w.length, zu: n / w.length }; }).filter((y) => y.n >= 2 && (w.length > 2 || w.includes(y.x.w[0])) && (y.ab >= 0.75 && y.zu >= 0.6 || y.ab >= 0.6 && y.zu === 1)).sort((a, b) => b.ab + b.zu - a.ab - a.zu);
   return l.length && (l.length === 1 || l[0].ab + l[0].zu > l[1].ab + l[1].zu) ? fertig(l[0].x, false) : null;
 }
 

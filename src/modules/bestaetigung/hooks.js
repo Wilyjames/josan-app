@@ -195,12 +195,10 @@ export function useUnbestaetigt(week, { waState } = {}) {
     queryFn: () => rueckRepository.uebersicht(tag),
     enabled: !!tag,
   });
-  const daten = q.data || { rueck: [], faelle: [], erinnerungen: {} }; const ungelesen = !!useLeseFehler([CONF_KEY, CONF2_KEY]) && antwortenUngelesen();
+  const daten = q.data || { rueck: [], faelle: [], erinnerungen: {} }; const ungelesen = !!useLeseFehler([CONF_KEY, CONF2_KEY]) && antwortenUngelesen(); const lage = usePersonenLage();   // 24.12 : Anträge und Personal, die der Host schon hält
 
-  const lage = usePersonenLage();   // 24.12 : Anträge und Personal, die der Host schon hält
   const zeilen = useMemo(
-    () => unbestaetigteZeilen(week, best.statusMap, { waState: waState || {}, erinnerungen: daten.erinnerungen,
-      nichtAntreten: week ? nichtAntretenPruefer({ monday: week.monday, lage, beendet: false }) : null }),
+    () => unbestaetigteZeilen(week, best.statusMap, { waState: waState || {}, erinnerungen: daten.erinnerungen, nichtAntreten: week ? nichtAntretenPruefer({ monday: week.monday, lage, beendet: false }) : null }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [week, best.statusMap, q.data, waState, best.minute, lage]   // rev 11.11 (D4) : « überfällig », tri et badge suivent l'heure (battement d'une minute)
   );

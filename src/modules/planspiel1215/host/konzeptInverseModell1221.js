@@ -47,7 +47,7 @@ export function zielSuchen(stand, { heute, mitStoerung = true, rolle = null, zie
     mandat: [
       "Ziel: die Woche mit allen festen Zusagen halten.",
       n.angespannt ? `Robustheit: die engste Nacht (${n.angespannt.datum}) muss eine Absage aushalten${mitStoerung ? "" : " — von dir herausgenommen"}.` : "Robustheit: keine Nachtschicht, keine Störung vorzuschlagen.",
-      "Hebel: nur Personen, die die Funktion im Plan schon tragen (Qualifikationen nicht gelesen).",
+      "Hebel: nur Personen, die die Funktion im Plan schon tragen. Qualifikationen prüft diese Rechnung nicht.",
       z.betraegeVerborgen ? "Beträge: nur für die Geschäftsführung sichtbar." : "Beträge: sichtbar, soweit ein Preis gelesen ist.",
     ],
     stoerungMoeglich: !!n.stoerung, mitStoerung: mitStoerung && !!n.stoerung,

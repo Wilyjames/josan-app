@@ -1235,8 +1235,10 @@ export function woerterDerWelt(welt) {
   return {
     baustellen: [...baustellen],
     kunden: sd && Array.isArray(sd.kunden) ? sd.kunden.map(txt).filter(Boolean) : [],
-    personen: sd && Array.isArray(sd.mitarbeiter)
-      ? sd.mitarbeiter.map((m) => txt(m && m.name)).filter(Boolean) : [],
+    // 24.12.2026 : un profil qui ne reçoit pas la liste du personnel (QM, Statistik …) connaît les noms du plan qu'il lit.
+    personen: (() => { const l = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter.map((m) => txt(m && m.name)).filter(Boolean) : []; if (l.length) return l;
+      const n = new Set(); for (const w of weeks) for (const b of (Array.isArray(w && w.blocks) ? w.blocks : [])) for (const z of (Array.isArray(b && b.pers) ? b.pers : [])) for (const c of (Array.isArray(z && z.perDay) ? z.perDay : [])) if (c && txt(c.gemeldet)) n.add(txt(c.gemeldet));
+      return [...n]; })(),
     funktionen: FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel)).filter(Boolean),
   };
 }

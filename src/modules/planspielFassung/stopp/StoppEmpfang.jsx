@@ -3,6 +3,7 @@
 //  ou nomme un Bereich ; l'app relit l'état et le droit, montre la question du Steuerpult, et n'écrit qu'au « Ja » de la Geschäftsführung.
 //  Mêmes fonctions et mêmes droits qu'aujourd'hui (pultPorten : zwilling_bereich_stopp_*), même trace au Verlauf.
 // ============================================================
+import { harmlos } from "../host/harmlos.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Blatt, Knopf, Gesten, Laden, Fehler } from "../../planspiel1215/host/plan1222/design/Bauteile.jsx";
@@ -59,7 +60,7 @@ export function StoppBlatt({ wahl, porten, onEnde, onZu }) {
 /** Écoute la page ; une seule feuille à la fois. */
 export default function StoppEmpfang({ porten = null }) {
   const [P] = useState(() => porten || pultPorten()), [auf, setAuf] = useState(null), offen = useRef(null);
-  const sag = useCallback((an, m) => { try { if (an) an.postMessage(m, window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
+  const sag = useCallback((an, m) => { try { if (an) an.postMessage(harmlos(m), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
   useEffect(() => {
     const hoeren = (e) => {
       const d = e.data; if (!d || d.kanal !== KANAL || !["stopp", "stopp-lesen"].includes(d.art) || !vonDerSeite(e)) return;

@@ -1,0 +1,17 @@
+// ============================================================
+//  24.12.2026 · ORDRE DU CHEF (NICHT-GELESEN-1224, part P) — LE MEILLEUR PLAN, PROPOSÉ AVANT « PLAN SENDEN ».
+//  CLÉ NEUVE, ÉTEINTE : planung:bester_plan_vor_senden_1224.
+//   AUS (absente, autre valeur, carte illisible) : la ligne « Plan senden » d'hier, rien de lu, rien de calculé.
+//   AN : au-dessus de la ligne, le meilleur plan de la semaine en cours (le calcul de « Der beste Plan » du Zwilling).
+// ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+export const BESTER_PLAN_VOR_SENDEN = "planung:bester_plan_vor_senden_1224";
+let forciert = null;
+/** Vrai seulement si la clé vaut « an » (ou si un banc l'a forcée). */
+export function besterPlanVorSendenAn() {
+  if (forciert !== null) return forciert;
+  try { return schalterAn(BESTER_PLAN_VOR_SENDEN) === true; } catch { return false; }
+}
+/** Banc seulement : true / false force la clé, null rend la main à la carte. */
+export function besterPlanVorSendenSetzen(an) { forciert = an == null ? null : !!an; }

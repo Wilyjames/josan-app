@@ -19,11 +19,15 @@ export function terminSuche({ starts = [], engagementFuer, ressourcen = [], erla
   const tage = starts.map((iso) => {
     const e = engagementFuer(iso);
     const personenSlots = slotsVon(e).filter((s) => s.art === "person");
-    const kand = new Set();
-    for (const s of personenSlots) for (const r of ressourcen) if (passt(r, s, e, { pruefer }).ok) kand.add(r.id);
-    const personentage = Math.min(kand.size, personenSlots.length);
+    //  JUMEAU-3 24.12 : les postes tenables UN PAR UN = couplage postes ↔ personnes (chemins augmentants). Hier : min(personnes
+    //  admises, postes) — trois personnes de la même fonction donnaient « 3 von 3 » pour une équipe de trois fonctions.
+    const kann = personenSlots.map((s) => ressourcen.filter((r) => passt(r, s, e, { pruefer }).ok).map((r) => r.id));
+    const wer = new Map();
+    const setzen = (i, gesehen) => { for (const id of kann[i]) { if (gesehen.has(id)) continue; gesehen.add(id); if (!wer.has(id) || setzen(wer.get(id), gesehen)) { wer.set(id, i); return true; } } return false; };
+    const personentage = personenSlots.reduce((n, _, i) => n + (setzen(i, new Set()) ? 1 : 0), 0);
     if (erlaubt && !erlaubt.includes(iso)) return { datum: iso, gesperrt: true, moeglich: false, personentage, bereitMinuten: 0, text: `${iso}: vom Projekt nicht erlaubt.` };
-    const ok = alleLoesungen([e], ressourcen, { pruefer, limit: 1 }).loesungen.length > 0;
+    //  JUMEAU-3 24.12 : un poste sans personne → pas de recherche (60 postes pour 40 personnes : la recherche essayait tous les sous-ensembles)
+    const ok = personentage === personenSlots.length && alleLoesungen([e], ressourcen, { pruefer, limit: 1 }).loesungen.length > 0;
     return { datum: iso, gesperrt: false, moeglich: ok, personentage, besetzbar: `${personentage} von ${personenSlots.length}`, bereitMinuten: ok ? serviceMinuten(e) : 0, gefragt: serviceMinuten(e),
       text: ok ? `${iso}: ganzes Team möglich, unter Vorbehalt der übrigen Prüfungen.` : `${iso}: ${personentage} von ${personenSlots.length} Posten einzeln besetzbar, kein ganzes Team.` };
   });

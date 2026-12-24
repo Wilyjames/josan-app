@@ -23,6 +23,7 @@
 // ============================================================
 /* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { nachSchluesselZeilen } from "../audit-serveur-1224/_leseregel.js";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -166,7 +167,7 @@ describe("F1 · ④ ⑤ ⑥ Spiegel, Füllen, Register (20261031091000)", () => 
     const s = await eins("select spiegel, schluessel, praefix, spec, zeilen, tabelle from public.kv_lese_quellen where domaene = $1", [DOM]);
     const c = KV_LESE_QUELLEN[DOM];
     expect(s).toEqual({ spiegel: DOM, schluessel: c.schluessel, praefix: false, spec: c.spec, zeilen: c.zeilen, tabelle: c.tabelle });
-    expect(await q("select cmd, qual from pg_policies where tablename = 'monatsabschluss_kv_eintraege'")).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+    expect(nachSchluesselZeilen(await q("select cmd, qual from pg_policies where tablename = 'monatsabschluss_kv_eintraege'"))).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
     for (const r of ["master", "chefin", "lohn"]) expect((await als(r, () => q("select count(*)::int n from public.monatsabschluss_kv_eintraege")))[0].n, r).toBeGreaterThan(0);
     for (const r of ROLLEN.filter((x) => !["master", "chefin", "lohn"].includes(x))) {
       expect((await als(r, () => q("select count(*)::int n from public.monatsabschluss_kv_eintraege")))[0].n, `${r} sieht keine Zeile`).toBe(0);

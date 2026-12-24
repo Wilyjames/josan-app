@@ -31,7 +31,7 @@ describe("Heute de Josan", () => {
   it("le geste donne la phrase entière, « öffnen » reste dans la feuille ; rien à faire pour Josan : la chose telle quelle", () => {
     const auf = [], a = mitGeste(L1[0], "lnb", (x) => auf.push(x.satz), { jetzt: JETZT }); a.tun(); expect(auf).toEqual(["Mahne die fehlenden Leistungsnachweise der KW 52 an."]);
     expect(a.auch[0]).toMatchObject({ geste: "Leistungsnachweis öffnen", ziel: { view: "ln" } }); expect(a.auch[0].tun).toBeUndefined();
-    expect(mitGeste(L1[1], "lnb", () => {}, { jetzt: JETZT })).toBe(L1[1]);
+    const still = { ...L1[1], regel: "ln_ruecklauf_zu_pruefen" }; expect(mitGeste(still, "lnb", () => {}, { jetzt: JETZT })).toBe(still);   // S5 24.12 : « LN abgelehnt » a maintenant sa question
   });
   it("pas lu : jamais « nichts »", () => { const h = text(male(<HeuteListeAnsicht liste={null} profil="lnb" oeffnen={() => {}} />)); expect(h).toContain("wird gelesen"); expect(h).not.toContain("nichts"); });
   it("clé éteinte : l'onglet d'hier", () => {

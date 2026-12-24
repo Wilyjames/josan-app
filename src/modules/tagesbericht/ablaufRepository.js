@@ -46,6 +46,7 @@ import { schliessenKatalogAn, katalogDarfSchliessen } from "../zwillingRegler/sc
 import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js";   // N1 (13.12)
 
 /** C2-BLOCKADEN (23.12) : un dossier d'un Ablauf supprimé le 17.12. (même clé, hotfix:alt_weg_1217) n'attend plus personne : il ne se montre ni ne se compte. Le Monatsabschluss (paie) reste comme hier ; rien n'est effacé. */
+const AUFGABE_ZU = Object.freeze(["erledigt", "geprueft", "storniert", "verworfen"]);   // JUMEAU-2 24.12 : une tâche fermée ne se referme pas
 const alterDossier = (k) => { const id = k.kontext && k.kontext.folge && k.kontext.folge.modell && k.kontext.folge.modell.id; return altWegAn() && istAltAblauf(id) && !/lohn/i.test(String(id)); };
 
 export const GELESEN_NICHT = "Abläufe konnten nicht geladen werden.";
@@ -256,8 +257,16 @@ export const ablaufGesten = Object.freeze({
   /** Interrompre une chaîne (motif obligatoire ; ce qui est fait reste fait). */
   async abbrechen({ ketteId, grund, ich = {} } = {}) {
     try {
-      const { ketten } = await tore();
-      return await ketten.abbrechen({ ketteId, grund, von: txt(ich.name) || null, drole: txt(ich.drole) || null });
+      const { ketten, todos } = await tore();
+      const r = await ketten.abbrechen({ ketteId, grund, von: txt(ich.name) || null, drole: txt(ich.drole) || null });
+      if (!r || r.art !== "abgebrochen") return r;
+      // JUMEAU-2 24.12 : un dossier arrêté ne laisse plus sa tâche ouverte chez son porteur — chaque tâche encore ouverte du dossier
+      // passe à « storniert » par la porte des tâches (ses gardes décident ; le motif reste dans le dossier arrêté) ; ce qui est fait reste fait.
+      const blieb = [];
+      for (const t of (await todosLesen(todos)).filter((x) => x && String(x.id || "").startsWith(`kette:${ketteId}:folge_`) && !AUFGABE_ZU.includes(x.status))) {
+        try { await todos.todoStatus({ id: t.id, status: "storniert", wer: txt(ich.name) || null, rolle: txt(ich.drole) || null, grund: `Ablauf abgebrochen: ${txt(grund)}` }); } catch { blieb.push(t.id); }
+      }
+      return blieb.length ? { ...r, aufgabenOffen: blieb } : r;
     } catch (e) { return alsFehler(e); }
   },
 
