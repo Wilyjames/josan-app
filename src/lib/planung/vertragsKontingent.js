@@ -128,7 +128,7 @@ export function kontingentText(u, tt = (x) => x) { return kontingentTextKern(u, 
   if (!u || !u.stufe) return "";
   if (u.stufe === STUFE.OHNE_VERTRAG) return tt(KONTINGENT_TEXT.ohneVertrag);
   const wort = tt(u.quelle === "plan" ? KONTINGENT_TEXT.kontingent : KONTINGENT_TEXT.vertrag);
-  const kopf = u.monat ? monatKopf(u, wort, tt) : `${stundenText(u.istMin)} h / ${stundenText(u.sollMin)} h ${wort}`;
+  const kopf = u.monat ? monatKopf(u, wort, tt) : `${stundenText(u.istMin)} Std. / ${stundenText(u.sollMin)} Std. ${wort}`;
   if (u.stufe === STUFE.FREI) return kopf;
   const p = `(+${prozentText(u.monat ? u.monat.prozent : u.prozent)} %)`; const tol = u.toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : u.toleranz;   // 20.11 : le réglage d'entreprise (sous AN de planung:vertrag_kontingent_durchgehend_1120)
   if (u.stufe === STUFE.TOLERANZ) return `${kopf} ${p}, ${tt(KONTINGENT_TEXT.toleranz)} ${tol} %`;
@@ -388,7 +388,7 @@ const monatName = (schluessel) => { const [j, m] = String(schluessel).split("-")
 function monatAnhang(u, tt) {
   const b = u && u.beides;
   if (!b || b.grund !== "woche" || !b.monat || u.stufe === STUFE.OHNE_VERTRAG) return "";
-  return ` · ${tt("Monat")} ${monatName(b.monat.schluessel)}: ${stundenText(b.monat.istMin)} h / ${stundenText(b.monat.sollMin)} h`;
+  return ` · ${tt("Monat")} ${monatName(b.monat.schluessel)}: ${stundenText(b.monat.istMin)} Std. / ${stundenText(b.monat.sollMin)} Std.`;
 }
 /** POURQUOI une Freigabe : ce qui dépasse, avec les chiffres. Rien ne dépasse (ou clé éteinte) : "". */
 export function kontingentGrundText(u, tt = (x) => x) {
@@ -396,7 +396,7 @@ export function kontingentGrundText(u, tt = (x) => x) {
   if (!b || u.stufe !== STUFE.UEBER || !b[b.grund]) return "";
   const g = b[b.grund]; const tol = u.toleranz == null ? KONTINGENT_TOLERANZ_PROZENT : u.toleranz;
   const wo = b.grund === "monat" ? `${tt("Im Monat")} ${monatName(g.schluessel)}` : tt("In dieser Woche");
-  return `${tt("Freigabe nötig")}: ${wo} ${tt("sind")} ${stundenText(g.istMin)} h ${tt("geplant, erlaubt sind")} ${stundenText(g.sollMin)} h (+${prozentText(g.prozent)} %, ${tt("Toleranz")} ${tol} %).`;
+  return `${tt("Freigabe nötig")}: ${wo} ${tt("sind")} ${stundenText(g.istMin)} Std. ${tt("geplant, erlaubt sind")} ${stundenText(g.sollMin)} Std. (+${prozentText(g.prozent)} %, ${tt("Toleranz")} ${tol} %).`;
 }
 /** L'infobulle d'UNE somme (`was` : "woche" ou "monat"). Somme inconnue : "". */
 export function kontingentInfobulle(u, was, tt = (x) => x) {
@@ -404,12 +404,12 @@ export function kontingentInfobulle(u, was, tt = (x) => x) {
   if (!g) return "";
   const kopf = was === "monat" ? `${tt("Monat")} ${monatName(g.schluessel)}` : tt("Woche");
   const mehr = g.istMin > g.sollMin ? ` (+${prozentText(g.prozent)} %)` : "";
-  return `${kopf}: ${stundenText(g.istMin)} h ${tt("geplant")} · ${stundenText(g.sollMin)} h ${tt(was === "monat" ? "im Monat" : "Wochenkontingent")}${mehr} — ${tt(b.grund === was ? "maßgeblich" : "nur zur Information")}`;
+  return `${kopf}: ${stundenText(g.istMin)} Std. ${tt("geplant")} · ${stundenText(g.sollMin)} Std. ${tt(was === "monat" ? "im Monat" : "Wochenkontingent")}${mehr} — ${tt(b.grund === was ? "maßgeblich" : "nur zur Information")}`;
 }
 /** « Woche 16,0 h · Monat 11.2026: 32,0 h / 40,0 h Vertrag ». */
 function monatKopf(u, wort, tt) {
   const [j, m] = String(u.monat.schluessel).split("-");
-  return `${tt("Woche")} ${stundenText(u.istMin)} h · ${tt("Monat")} ${m}.${j}: ${stundenText(u.monat.istMin)} h / ${stundenText(u.monat.sollMin)} h ${wort}`;
+  return `${tt("Woche")} ${stundenText(u.istMin)} Std. · ${tt("Monat")} ${m}.${j}: ${stundenText(u.monat.istMin)} Std. / ${stundenText(u.monat.sollMin)} Std. ${wort}`;
 }
 
 // 22.11 (8) · les semaines du mois que la page n'a PAS chargées, relues par la porte d'écriture

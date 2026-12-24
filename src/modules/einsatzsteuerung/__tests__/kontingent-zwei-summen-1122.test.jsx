@@ -17,8 +17,8 @@ describe("la pastille à deux sommes", () => {
     const h = renderToStaticMarkup(<KontingentMarke urteil={urteil(1920, STUFE.FREI)} />);
     expect(h).toContain('class="kt2"'); expect(h).not.toContain("wchip");
     expect(h).toContain('data-anker="plan.vertrag-kontingent"');
-    expect(h).toContain('title="Woche: 16,0 h geplant · 9,2 h Wochenkontingent (+73,9 %) — nur zur Information"');
-    expect(h).toContain('title="Monat 11.2026: 32,0 h geplant · 40,0 h im Monat — maßgeblich"');
+    expect(h).toContain('title="Woche: 16,0 Std. geplant · 9,2 Std. Wochenkontingent (+73,9 %) — nur zur Information"');
+    expect(h).toContain('title="Monat 11.2026: 32,0 Std. geplant · 40,0 Std. im Monat — maßgeblich"');
     expect(h).toMatch(/data-seg="monat" data-stufe="frei" data-massgeblich=""/);
     expect(h).not.toMatch(/data-seg="woche"[^>]*data-massgeblich/);
   });
@@ -32,7 +32,7 @@ describe("le panneau : les deux sommes et le pourquoi", () => {
   it("au-delà : la phrase qui dit pourquoi, avec les chiffres", () => {
     const h = renderToStaticMarkup(<KontingentZweiSummen urteil={urteil(2880, STUFE.UEBER)} />);
     expect(h).toContain("Diese Woche"); expect(h).toContain("Monat 11.2026");
-    expect(h).toContain("Freigabe nötig: Im Monat 11.2026 sind 48,0 h geplant, erlaubt sind 40,0 h (+20 %, Toleranz 15 %).");
+    expect(h).toContain("Freigabe nötig: Im Monat 11.2026 sind 48,0 Std. geplant, erlaubt sind 40,0 Std. (+20 %, Toleranz 15 %).");
   });
   it("dans le contrat : pas de phrase ; sans `beides` : rien", () => {
     expect(renderToStaticMarkup(<KontingentZweiSummen urteil={urteil(1920, STUFE.FREI)} />)).not.toContain("Freigabe nötig");

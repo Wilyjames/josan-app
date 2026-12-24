@@ -15,7 +15,7 @@ import { useQuery } from "@tanstack/react-query"; import { premiumAn, mitLvBudge
 import { tt } from "../../../i18n.js"; import { infoProjekteAn } from "../lage1223.js"; import ProjekteLage from "./ProjekteLage.jsx"; import GeleseneZahl from "../../gemeinsam/GeleseneZahl.jsx"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx"; import { planWochenFehlen } from "../../../lib/planUngelesen.js"; import { nachtragGruppeAn } from "../nachtragGruppe1223.js"; import { gruppeErfassen } from "../nachtragGruppeGeste1223.js"; import { ProjekteZwillingPanel } from "../../zwillingRegler/verhalten/ProjekteZwilling.jsx"; /* Z1 F5b (13.12) : LV-Hülle vorhergesagt, Nachtrag rechtzeitig, Funktion außerhalb LV beim Planen, clé zwilling:modul_verhalten_1213 (AUS : rien) */  import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
-import { euro, prozent, stunden } from "../../../lib/format.js";
+import { euro, prozent, stunden, stundenStd } from "../../../lib/format.js";
 import { FUNKTIONEN } from "../../../lib/woche.js"; import { useProjektVorlage, ProjektVorlageNotiz } from "../../zwillingRegler/q6/projektVorlage.js";   // Z1 · Q6 l.166 (13.12) : « Neue Baustelle » übernommen (clé zwilling:q6_konzept_1213 ; AUS : rien)
 import { berlinDatum, berlinTag } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
 import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../repository.js";
@@ -630,12 +630,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           <div className="kf-item no-print pj-abstand pj-kat" data-pj-teil="katalog" data-anker="pm-projekt-bearbeiten">
             <div className="kf-item-h">
               <LinienIcon name="euro" size={18} />
-              <b className="kf-item-t">{tt("Preiskatalog je Kunde (€/h Verkauf)")}</b>
+              <b className="kf-item-t">{tt("Preiskatalog je Kunde (€/Std. Verkauf)")}</b>
             </div>
             <label className="pj-kat-kunde"><span className="lbl">{tt("Kunde")}</span>
               <input className="inp w-kurz" list="pj-kunden" placeholder={tt("Kunde wählen/tippen …")}
                 value={katalogKunde} onChange={(e) => setKatalogKunde(e.target.value)} /></label>{!katalogKunde && <div className="hint pj-leer" data-testid="pj-kat-leer">{tt("Kunde wählen — dann erscheinen seine Verkaufspreise je Funktion.")}</div>}
-            {katalogKunde && <div className="pj-sm pj-kat-raster"><div className="pj-sm-raster" role="group" aria-label={tt("Preiskatalog je Kunde (€/h Verkauf)")}>
+            {katalogKunde && <div className="pj-sm pj-kat-raster"><div className="pj-sm-raster" role="group" aria-label={tt("Preiskatalog je Kunde (€/Std. Verkauf)")}>
                 {/* ============================================================
                     17.09.2026 — LE CATALOGUE S'ÉCRIVAIT À CHAQUE FRAPPE.
                     Le champ était contrôlé et appelait `katalogSetzen` sur `onChange` : taper « 48.5 » posait QUATRE prix de vente
@@ -647,10 +647,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     changer de client doit remonter des champs neufs, sinon
                     un champ non contrôlé garderait le prix du précédent.
                    ============================================================ */}
-                <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Preis €/h")}</span></div>
+                <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Preis €/Std.")}</span></div>
                 {CODES.map((c) => (
                   <div key={katalogKunde.trim() + "|" + c} className="pj-sm-spalte" data-fn={c} data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}><span className="pj-sm-kopf">{c}</span>
-                    <label className="pj-sm-zelle" data-zeile="preis"><span className="pj-sm-mlbl">{tt("Preis €/h")}</span><TarifFeld className="inp cell w-betrag" aria-label={`${c} · ${tt("Preis €/h")}`}
+                    <label className="pj-sm-zelle" data-zeile="preis"><span className="pj-sm-mlbl">{tt("Preis €/Std.")}</span><TarifFeld className="inp cell w-betrag" aria-label={`${c} · ${tt("Preis €/Std.")}`}
                     defaultValue={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} disabled={!darfProjekt}
                     onBlur={(e) => projekteRepository.katalogSetzen(katalogKunde.trim(), c, e.target.value, akteur)
                       .catch((err) => toast && toast(err.message, "err"))} /></label></div>))}
@@ -877,7 +877,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Mise en forme seule : mêmes champs, mêmes valeurs, mêmes écritures (sollSetzen), mêmes classes de largeur
               nommées (w-menge / w-betrag, que la feuille étire à la colonne). Feuille : styles/projektFormat.js. */}
           {sollLv ? <SollLvMatrix lv={sollLv} projekt={projekt} katalog={katalog} planIst={planIst} ist={ist} darf={darfProjekt} sollSetzen={sollSetzen} /> : <><div className={"pj-sm" + (sollAlle ? " alle" : "")} data-pj-soll="matrix"><div className="pj-sm-raster" role="group" aria-label={tt("Soll, Preis und Ist je Funktion")}>
-            <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Soll (h)")}</span><span className="pj-sm-lbl">{tt("Preis €/h")}</span><span className="pj-sm-lbl" title={darfProjekt ? tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch") : undefined}>{tt("Ist (h)")} <LinienIcon name="stift" size={12} /></span></div>
+            <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Soll (Std.)")}</span><span className="pj-sm-lbl">{tt("Preis €/Std.")}</span><span className="pj-sm-lbl" title={darfProjekt ? tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch") : undefined}>{tt("Ist (Std.)")} <LinienIcon name="stift" size={12} /></span></div>
             {CODES.map((c) => {
               // n°109 : le IST est ÉDITABLE — le plan propose (filigrane), la réalité corrige ; champ vidé = retour à
               // l'automatique. Le rouge du dépassement et le fond d'une valeur corrigée : classes `.inp.ueber` / `.inp.korr`.
@@ -886,16 +886,16 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               return (
                 <div key={c} className="pj-sm-spalte" data-fn={c} data-leer={(projekt.sollStunden || {})[c] == null && (projekt.preise || {})[c] == null && (korr == null || korr === "") && !planIst.stunden[c] ? "1" : undefined}>
                   <span className="pj-sm-kopf">{c}</span>
-                  <label className="pj-sm-zelle" data-zeile="soll"><span className="pj-sm-mlbl">{tt("Soll (h)")}</span><TarifFeld className="inp cell w-menge" disabled={!darfProjekt}
-                    aria-label={`${c} · ${tt("Soll (h)")}`} defaultValue={(projekt.sollStunden || {})[c] ?? ""} onFocus={fixGros3An() ? fokusMerken("soll.h." + c) : undefined}
+                  <label className="pj-sm-zelle" data-zeile="soll"><span className="pj-sm-mlbl">{tt("Soll (Std.)")}</span><TarifFeld className="inp cell w-menge" disabled={!darfProjekt}
+                    aria-label={`${c} · ${tt("Soll (Std.)")}`} defaultValue={(projekt.sollStunden || {})[c] ?? ""} onFocus={fixGros3An() ? fokusMerken("soll.h." + c) : undefined}
                     onBlur={(e) => { if (fixGros3An() && !feldGeaendert("soll.h." + c, e)) return; const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ sollStunden: { ...(p.sollStunden || {}), [c]: v } })); }} /></label>
-                  <label className="pj-sm-zelle" data-zeile="preis"><span className="pj-sm-mlbl">{tt("Preis €/h")}</span><TarifFeld className="inp cell w-betrag" disabled={!darfProjekt}
-                    aria-label={`${c} · ${tt("Preis €/h")}`} defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? kommaText(katalog[c]) : ""} onFocus={fixGros3An() ? fokusMerken("soll.p." + c) : undefined}
+                  <label className="pj-sm-zelle" data-zeile="preis"><span className="pj-sm-mlbl">{tt("Preis €/Std.")}</span><TarifFeld className="inp cell w-betrag" disabled={!darfProjekt}
+                    aria-label={`${c} · ${tt("Preis €/Std.")}`} defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? kommaText(katalog[c]) : ""} onFocus={fixGros3An() ? fokusMerken("soll.p." + c) : undefined}
                     onBlur={(e) => { if (fixGros3An() && !feldGeaendert("soll.p." + c, e)) return; const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ preise: { ...(p.preise || {}), [c]: v } })); }} /></label>
-                  <label className="pj-sm-zelle" data-zeile="ist"><span className="pj-sm-mlbl">{tt("Ist (h)")} <LinienIcon name="stift" size={12} /></span><TarifFeld
+                  <label className="pj-sm-zelle" data-zeile="ist"><span className="pj-sm-mlbl">{tt("Ist (Std.)")} <LinienIcon name="stift" size={12} /></span><TarifFeld
                     className={"inp cell w-menge" + (ueber ? " ueber" : "") + (korr != null && korr !== "" ? " korr" : "")}
-                    disabled={!darfProjekt} aria-label={`${c} · ${tt("Ist (h)")}`}
-                    defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stunden(planIst.stunden[c]) : ""}
+                    disabled={!darfProjekt} aria-label={`${c} · ${tt("Ist (Std.)")}`}
+                    defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stundenStd(planIst.stunden[c]) : ""}
                     title={korr != null && korr !== "" ? tt("von Hand korrigiert — leeren = zurück zum Plan") : tt("Plan-Wert — tippen zum Korrigieren")} onFocus={fixGros3An() ? fokusMerken("soll.i." + c) : undefined}
                     onBlur={(e) => { if (fixGros3An() && !feldGeaendert("soll.i." + c, e)) return; const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ istKorrektur: { ...(p.istKorrektur || {}), [c]: v } })); }} /></label>
                 </div>);

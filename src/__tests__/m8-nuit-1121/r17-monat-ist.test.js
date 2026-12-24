@@ -4,7 +4,7 @@
 //  AUCUN écran ne l'appelait : la Geschäftsführung ne lisait que les heures du plan.
 //  Le banc reprend les exigences du banc ajouté par l'ancienne tête (f9-monat-ist-neben-plan) :
 //  MonatView reçoit `ist` et `befund` ; istH est calculé PAR LE MODULE sur la même liste que le plan ;
-//  la colonne « Ist h » suit « Netto h » ; n°5 tient (aucun euro). Écart voulu : tout cela sous la clé
+//  la colonne « Ist Std. » suit « Netto Std. » ; n°5 tient (aucun euro). Écart voulu : tout cela sous la clé
 //  neuve AUS statistik:monat_ist_1121 (lue === true) — AUS = la prod, aucune colonne, rien ne se lit.
 //  Il LIT et EXÉCUTE les vraies lignes d'App.jsx avec le vrai module. Monde inventé.
 // ============================================================
@@ -48,8 +48,8 @@ describe("R17 · clé AN : l'Ist à côté du plan dans Monat & Statistik", () =
     expect(r.ohneIst).toBe(1);
     expect(Object.values(r.perMA)).toEqual([{ plan: 960, ist: 657 + 480, mitIst: 1, ohneIst: 1 }]);
   });
-  it("la colonne « Ist h » suit « Netto h », la cellule lit istH.perMA[n].ist", () => {
-    expect(MONAT.join("\n")).toContain('<th className="r">{tt("Netto h")}</th>{istH&&<th className="r">{tt("Ist h")}</th>}');
+  it("la colonne « Ist Std. » suit « Netto Std. », la cellule lit istH.perMA[n].ist", () => {
+    expect(MONAT.join("\n")).toContain('<th className="r">{tt("Netto Std.")}</th>{istH&&<th className="r">{tt("Ist Std.")}</th>}');
     expect(zelle).toContain("fmtH(istH.perMA[n].ist)");
   });
 });

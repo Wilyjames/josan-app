@@ -298,7 +298,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
             <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} title={mi >= monate.length - 1 ? tt("Kein späterer Monat") : tt("Nächster Monat")} aria-label={tt("Nächster Monat")} className="mx-q-ziel">{CHEV}</button>
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
-          <h2>{monFehlt ? "–" : fmtH(mNet)}{" "}<small>h</small></h2>
+          <h2>{monFehlt ? "–" : fmtH(mNet)}{" "}<small>Std.</small></h2>
           <div className="mx-meta"><span>{monFehlt ? NG : <>{done.length} {tt("Einsätze")}</>}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {planFehlt ? NG : `${fmtH(qNet)} h`}</span></div>
         </section>{planKarte}</>
   );

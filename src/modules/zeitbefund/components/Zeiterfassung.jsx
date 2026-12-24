@@ -1378,7 +1378,7 @@ function stundenWort(min, datum = null) {
   if (m == null) return null;
   const h = Math.floor(m / MIN_JE_STUNDE);
   const r = m % MIN_JE_STUNDE;
-  return `${h} h ${String(r).padStart(2, "0")}`;
+  return `${h}:${String(r).padStart(2, "0")} Std.`;
 }
 
 /** D'où vient la proposition, dit en un mot. `null` n'est pas « zéro heure » :

@@ -120,7 +120,7 @@ function WochenKontingentFeld({ ma, darf, mutiere, toast }) {
   };
   return (
     <GeduldigesFeld className="inp cell w-menge" disabled={!darf} ankerName="ma-wochenkontingent" type="text" inputMode="decimal" autoComplete="off"
-      value={ma.planKontingentH ?? ""} placeholder={tt("h/Woche")} title={tt("Wochenkontingent ohne Vertrag — nur Planung, nie Lohn.")}
+      value={ma.planKontingentH ?? ""} placeholder={tt("Std./Woche")} title={tt("Wochenkontingent ohne Vertrag — nur Planung, nie Lohn.")}
       pruefen={(v) => zahlUrteil(v, { min: 0, max: KONTINGENT_MAX_H })} onCommit={setzen} />
   );
 }
