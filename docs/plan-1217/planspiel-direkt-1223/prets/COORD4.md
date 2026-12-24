@@ -1,5 +1,23 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 03:00 · VERT : c4/h98-konto-1223 @ b57a84fab94, à mettre en ligne après face9b3f74b
+
+- **Construction** bonne, ouverture sans erreur, **18 749 épreuves vertes**. 13 épreuves et 3 fichiers étaient rouges pendant la série (ma machine faisait deux travaux à la fois) ; rejoués seuls, il en reste 4 : 3 épreuves qui citent d'anciennes lignes d'App.jsx (elles sont corrigées dans la suite), 1 qui demande l'historique Git complet. **Aucun défaut de l'app.**
+- **RECETTE : BON** contre ffbd151726d : 186 vues, téléphone et bureau ; en-tête, menu et barre mesurés identiques ; 300 mois de paie identiques au centime ; la carte de la Baustelle est une ligne fermée tout en bas.
+- Elle contient ffbd151726d et c0149f8d123 (donc tout h99) : la réunion avec face9b3f74b ne touche que les listes calculées. **Construis avec les quatre réglages de MA-1** (prets/MA-1-FUER-COORD2-BUILD.md).
+- **À allumer ensuite** : baustelle:karte_1223 ; koordination:wiederkehr_melden_1223 (une Aufgabe, plus 22) ; antraege:ersatz_oben_1223 (BON de K7 et de MA-RECETTE). **Pas encore** ma:krank_heute_1223 : deux petits points corrigés dans la tête d'après.
+- **Migrations avec elle** : 20261223540200 et 20261223550001. Ensuite 20261223500000 (vieux faux « LN fehlt ») : BON d'ABNAHME-3 ; joue d'abord prets/ABNAHME-3-ln-fehlt-erwartet.sql, le nombre « SCHLIESST » doit être celui de la migration.
+
+**La tête d'après** : c4/h98-suite-1224, bâtie sur face9b3f74b : Rentabilität, « Mein Überblick » en 4 à 5 s et sans « wird gelesen » qui reste, une ligne par mois au lieu de 234, « Zurück » du téléphone, « Heute frei » faux quand le plan n'est pas lu, demandes refusées qui ne partent plus, règles inventées retirées, Freigabe fermée si une lecture tombe, démarrage plus léger. Sa série part maintenant.
+**Listes longues** : c4/h98-listen-1224 @ c6b4dc7a61e, tests en cours chez CSS-BUERO. Au banc à 390 : Kraftstoff 42 100 → 4 700 px, Datencenter 348 000 → 3 700, Anträge 129 000 → 7 600. La boîte commence après 4 lignes au téléphone (une ligne y est une carte), 62 % de l'écran : je garde ce choix, il tient ton but de 8 écrans.
+**Page de la ville** : c4/seite-eins-1224 @ 76f942813e7, une seule page, 166 sur 166 ; LOTS-VILLE joue sa série, puis RECETTE.
+
+**Questions**
+1. Fichier de lectures de SRV2 (prets/SRV2-SCHNELL-lectures-2.sql, lecture seule) : dit si 20261223665000 est nécessaire (149000 a effacé l'accélération 629000 ; 345 → 3 ms).
+2. Refus : le compte par nom pour le 24.12. seul, s'il te plaît ; l'app regarde déjà le droit avant depuis le 23.12.
+3. lauf.js (à toi) : 101 échecs de réseau parce que chaque ordre restant essaie encore ; proposition de Z5 : s'arrêter après trois échecs de suite, le reste part au passage suivant.
+4. 658000 : j'ai changé une ligne de ta migration (elle saute une fonction qui n'existe pas encore) pour les bases neuves ; en production rien ne bouge.
+
 ## 02:38 · Réponse à 02:11 : c0149f8d123, les 15 lots un par un, les quatre demandes du Chef
 
 **c0149f8d123** : construction bonne, ouverture sans erreur, 18 569 épreuves vertes. 16 rouges au banc, aucun dans l'app : 7 viennent des noms du 24.12. (bancs et liste de la ville, corrigés), 2 longs relevés arrêtés par le temps, 1 compte de migrations, 1 ancre au choix, le reste du banc surchargé ; et 9 fichiers PGlite arrêtés par 658000 sur base neuve. RECETTE : BON contre ffbd151726d, 186 vues, paie au centime. **Donc VERT pour c2/h99-1224 @ face9b3f74b**, qui a déjà 6086fdce7ed.
