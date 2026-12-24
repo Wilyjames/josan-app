@@ -394,9 +394,9 @@ export const A5_APP = Object.freeze([
 // A4 (24.12, c4/h98-buero-gelesen-1224) : SANS clé, le personnel non lu ne fait plus dire « Lohn ≈ 0,00 € », « Stundensatz fehlt », « Adresse prüfen » ; banc a4-personal-ungelesen-1224.
 export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze([" zahl={zahlOderStrich(euro(lohnS),\"app:stammdaten\")}><div className=\"geld-banner", " zahl={euro(lohnS)}><div className=\"geld-banner"]),
-  Object.freeze(["{tt(\"h geplant · Lohn ≈\")} <b>{zahlOderStrich(euro(lohnS),\"app:stammdaten\")}</b>{ohneSatz&&!nichtAllesGeladen(\"app:stammdaten\")?<span", "{tt(\"h geplant · Lohn ≈\")} <b>{euro(lohnS)}</b>{ohneSatz?<span"]),
-  Object.freeze(["{fail>0&&!run&&!nichtAllesGeladen(\"app:stammdaten\")&&<div", "{fail>0&&!run&&<div"]),
-  Object.freeze(["leerSatz, zahlOderStrich, oderLuecke, nichtAllesGeladen } from \"../lib/planUngelesen.js\"", "leerSatz, zahlOderStrich, oderLuecke } from \"../lib/planUngelesen.js\""]),
+  Object.freeze(["{tt(\"h geplant · Lohn ≈\")} <b>{zahlOderStrich(euro(lohnS),\"app:stammdaten\")}</b>{ohneSatz&&!namenUngelesen()?<span", "{tt(\"h geplant · Lohn ≈\")} <b>{euro(lohnS)}</b>{ohneSatz?<span"]),
+  Object.freeze(["{fail>0&&!run&&!namenUngelesen()&&<div", "{fail>0&&!run&&<div"]),
+  Object.freeze(["import { namenUngelesen } from \"../modules/verwaltung/nameUngelesen1223.js\"; import { fehlerzustandAn } from", "import { fehlerzustandAn } from"]),
 ]);
 // A2-TERRAIN (23.12, c4/app-a2-terrain-1223, demande de COORD4) : SANS clé, un onglet du LN-Management visé sans Leistungsnachweis précis
 //  (« Leistungsnachweise öffnen » du Zwilling) ; prouvé par src/__tests__/a2-terrain-1223-ln-reiter-ohne-ln.test.js.
