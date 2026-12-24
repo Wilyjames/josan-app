@@ -49,6 +49,11 @@ describe("Baustellen und Buchhaltung", () => {
     const t = text(h(UnterkunftZuordnungen, plan));
     expect(t).toContain("|–|–|"); expect(t).toContain("nicht gelesen");
   });
+  it("Bedarf je Baustelle ohne gelesenen Plan : « – », nicht « 0 » und nicht « keine Baustelle »", () => {
+    const leer = () => text(h(UnterkunftZuordnungen, { weeks: [] }));
+    expect(leer()).toContain("Keine aktive Baustelle"); leseFehlerMelden("plan:index", PANNE);
+    expect(leer()).toMatch(/BEDARF JE BAUSTELLE \((\|)?–/); expect(leer()).not.toContain("Keine aktive Baustelle"); expect(leer()).toContain("Gerade ist nicht alles geladen");
+  });
   it.each([UNTERKUNFT_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY])("Buchhaltung ohne %s : keine 0,00 €, keine CSV", (k) => {
     expect(text(h(UnterkunftBuchhaltung, {}))).toContain("Keine Nächte in diesem Monat.");
     leseFehlerMelden(k, PANNE);

@@ -7,7 +7,7 @@
 //  Dépasser la capacité ALERTE, ne bloque pas (règle 15) — le repository
 //  s'en charge.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
@@ -28,7 +28,8 @@ const FORM_LEER = { unterkunftId: "", baustelle: "", von: "", bis: "", geplant: 
 
 export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen = [],
   baustellen = [], baustellenAdr = {}, planEintraege = {}, regeln = {}, toast, akteur = "Verwaltung",
-  drole = "verwaltung", schreibRechte = null }) {
+  drole = "verwaltung", schreibRechte = null, weeks = null }) {
+  const urteil = useUrteilMoeglich(weeks, null), planFehlt = !urteil.plan || !urteil.conf;   // S2 24.12 : ohne gelesenen Plan ist « keine Baustelle » erfunden
   const [form, setForm] = useState({ ...FORM_LEER, von: heute() });
   const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);
   // 04.09.2026, ronde ABC (liste A n°7) — LA VUE « BEENDETE ». `beenden`
@@ -151,13 +152,13 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
       {/* ---------- §6 : le besoin, chantier par chantier ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span>
-          <span className="sec-t">{tt("BEDARF JE BAUSTELLE")} ({bedarf.length})</span></div>
+          <span className="sec-t">{tt("BEDARF JE BAUSTELLE")} ({planFehlt && !bedarf.length ? "–" : bedarf.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Wer weit von der Baustelle wohnt, braucht wahrscheinlich ein Bett — die Schwelle ist einstellbar (Regeln, Reiter Verträge). Das System zeigt, es entscheidet nicht: kein Mitarbeiter wird still ausgeschlossen, unklare Adressen stehen als Prüfen da.")}</div>
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
           {!bedarf.length && <LeerOderFehlerSchalter quelle={UNTERKUNFT_ZUORDNUNG_KEY}><div className="empty uk-empty">
             <span className="empty-ic" aria-hidden="true">🏗</span>
-            {tt("Keine aktive Baustelle mit geplanten Mitarbeitern.")}</div></LeerOderFehlerSchalter>}
+            {tt(planFehlt ? LUECKE_TEXT : "Keine aktive Baustelle mit geplanten Mitarbeitern.")}</div></LeerOderFehlerSchalter>}
           {/* 04.09.2026, ronde RESPONSIVE (loi L1/L3) — SEPT COLONNES DE
               LECTURE. Aucun champ, aucun bouton : sous 620 px `.tbl-karten`
               rend un chantier par carte, chaque nombre sur sa ligne avec son

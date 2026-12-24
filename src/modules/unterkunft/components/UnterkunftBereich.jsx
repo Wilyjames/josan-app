@@ -346,7 +346,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           fokusHaus={fokusHaus} fokusLoeschen={() => setFokusHaus(null)} zuVertraegen={() => setSeg("vertraege")} />}
       {alleGeladen && seg === "zuordnungen" &&
         <UnterkunftZuordnungen unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
-          baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege}
+          baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege} weeks={weeks}
           /* 04.09.2026, ronde ABC : la vue « beendete » et sa réouverture
              lisent la même matrice que les deux autres écrans. */
           regeln={regeln} toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte} />}
