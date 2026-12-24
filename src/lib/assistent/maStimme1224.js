@@ -106,6 +106,7 @@ const REGELN = [
   ["ABEND ARBEIT/WO/SCHICHT/BAU", "SAG ZEIG WO WANN ARBEIT SCHICHT BAU FOLGE WELCH FAHREN", (z) => (!z || z === "morgen" ? "Sag mir jeden Abend, wo ich morgen arbeite" : null)],
   ["FRAG", `WILL WAS OK ${Object.keys(THEMA).join(" ")}`, (z, d, da) => { const t = Object.keys(THEMA).filter((k) => da.has(k)); return !z && t.length === 1 ? `Frag das Büro nach ${THEMA[t[0]]}` : null; }],
   ["KRANK", "NKOMM", (z) => (!z || z === "heute" ? "Ich bin krank" : null)],
+  ["NKOMM", "", (z) => (!z ? "Ich komme nicht" : ["heute", "morgen"].includes(z) ? `Ich komme ${z} nicht` : null)],   // die Antwort fragt nach krank und nennt die Einsatzleitung ; nichts wird gesendet
   ["SPAET", "STAU KOMM", (z) => (!z || z === "heute" ? "Ich komme später" : null)],
   ["ZUSAGE SCHICHT", "JA OK KOMM", (z) => `Bestätige meine Schicht${mitZ(z)}`],
   ["JA SCHICHT", "WILL OK KOMM", (z) => `Bestätige meine Schicht${mitZ(z)}`], ["SCHICHT KOMM", "OK JA WILL", (z) => `Bestätige meine Schicht${mitZ(z)}`], ["KOMM JA", "OK", (z) => `Bestätige meine Schicht${mitZ(z)}`],
