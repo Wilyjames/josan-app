@@ -123,7 +123,7 @@ Données inventées, 1440 px. A5 jugé sur sa tête a8cb4f327cc (il n'est pas da
 | 6 | Josan, « Warum wurde der Urlaub von … abgelehnt? » | « Nächster Schritt: Zusagen oder ablehnen. » | Déjà refusé : il n'y a rien à décider | A6 |
 | 7 | Lohn (automatisch), Teamleiter, Mitarbeiter-Verlauf (vu sur zug14) | « 0,00 € » | Devrait dire « nicht gelesen » | A6 |
 
-Question pour le Chef, pas un défaut : les heures retenues sur l'AZK en décembre à l'ancien taux (78,75 €) sont payées en janvier au nouveau (85,50 €).
+Décidé par le Chef le 24.12.2026 : les heures retenues sur l'AZK sont payées au nouveau taux (retenues 78,75 € en décembre, payées 85,50 € en janvier). L'app le fait déjà, rien à changer.
 À savoir : sur zug21, « Tankbelege fehlen » bloque la clôture ; sur zug18, le même mois se fermait sans forcer.
 
 ## 12. Reste
