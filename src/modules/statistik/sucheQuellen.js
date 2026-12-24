@@ -9,7 +9,7 @@
 //    Kosten-Zuordnung → « Kosten-Zuordnung », la carte (offen ou entschieden) ;
 //    Eigene Kosten    → « Kostenmodell », la carte.
 // ============================================================
-import { euro as euroFmt } from "../../lib/format.js";
+import { ohneText } from "./quellenGelesen1224.js"; import { euro as euroFmt } from "../../lib/format.js";
 const s = (v) => (v === null || v === undefined ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : []);
 const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s(iso)); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
@@ -30,7 +30,7 @@ export function controllingSuchQuellen({ zeilen, zuordnung, eigeneKosten, label 
       id: "baustelle", titel: "Baustellen (Rentabilität)",
       lesen: () => liste(zeilen).filter((r) => r && s(r.baustelle)),
       felder: (r) => [r.baustelle, r.kunde, r.anr, r.defizit ? "Defizit" : ""],
-      zeile: (r) => ({ titel: s(r.baustelle), art: r.defizit ? "Defizit" : "", bezug: [s(r.kunde), r.gewinn != null ? "Gewinn " + euro(r.gewinn) + (ohneLohn ? " (ohne Lohn)" : "") : ""].filter(Boolean).join(" · ") }),
+      zeile: (r) => ({ titel: s(r.baustelle), art: r.defizit ? "Defizit" : "", bezug: [s(r.kunde), r.gewinn != null ? "Gewinn " + euro(r.gewinn) + (r.ohne ? ` (${ohneText(r)})` : ohneLohn ? " (ohne Lohn)" : "") : ""].filter(Boolean).join(" · ") }),
       schluessel: (r) => "baustelle:" + s(r.baustelle),
       oeffnen: (r) => geh("rentab", "baustelle:" + s(r.baustelle)),
     },

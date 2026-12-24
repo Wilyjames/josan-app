@@ -3,7 +3,10 @@
 // n'étaient ni le vrai nombre, ni un minimum. Il ne mesure plus et ne publie plus ; il lit le nombre complet qu'un autre a mesuré, sans « mindestens ». Personne n'a
 // mesuré : « nicht gelesen », jamais un 0 ni un chargement sans fin. Aucun droit n'est élargi : le serveur choisit les faits qu'il donne. PUR.
 import { ansichtenVon } from "../../../lib/roles.js";
+import { fuerAlle } from "./nachweisName.js";
 
+/** Wie zwillingZustand/zustand.js#GESCHUETZT : solche Fakten gibt der Katalog nie weiter (der Test vergleicht). */
+export const SCHUTZ = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen", "lohn_pruefung", "krankmeldung"]);
 const OHNE_LN = (p) => { const a = ansichtenVon(p); return !(a.includes("ln") && a.includes("plan")); };   // la même porte que useC2Quellen (toutes les semaines)
 /** Les règles que ce profil ne mesure pas lui-même. `alleWochen` : la clé « toutes les semaines » ; sans elle, chacun mesure la même semaine. */
 export const fremdGemessen = (profil, alleWochen) => (alleWochen && OHNE_LN(profil) ? ["rechnung_fehlt"] : []);
@@ -28,4 +31,29 @@ export function ohneErsatzzahl(fakten, messung) {
 export function eigeneSicht(profil, roh, messung, { alleWochen = false } = {}) {
   const fakten = ohneErsatzzahl(roh, messung);
   return { fakten, ungelesen: fremdGemessen(profil, alleWochen).filter((r) => !fakten.some((f) => f && f.regel === r)) };
+}
+
+/**
+ * WAS DIESES GERÄT GEMESSEN HAT, STEHT SOFORT IN DER LISTE (23.12.2026). Es geht an den Server und kommt von dort zurück ; das waren zwei Wege nacheinander, in denen die
+ * Zahl fehlte. Hier werden dieselben Fakten mit derselben Regel dazugelegt, mit der der Server sie ablegt (gleicher Name : der neue Text gilt ; Träger : wer in `inhaber` steht).
+ * `gewiss` : der Server kann danach nichts anderes sagen. Zwei Dinge weiß dieses Gerät nicht, dann wartet die Zahl auf ihn : ein Fakt einer hier gemessenen Regel, den es
+ * selbst nicht gefunden hat (von einem anderen Platz, oder erledigt), und ein eigener Fakt, den nur der Katalog diesem Profil gibt, solange er es noch nie
+ * gesehen hat (katalogMerk.js). null : nichts zu mischen.
+ */
+export function mitEigenen(profil, stand, messung, { alleWochen = false, katalog = () => undefined } = {}) {
+  if (!stand || !stand.ich.includes(profil) || !messung || !messung.gemessen.length) return null;
+  const fremd = fremdGemessen(profil, alleWochen), gemessen = new Set(messung.gemessen.filter((r) => !fremd.includes(r))), da = new Map(stand.fakten.filter((f) => f && f.id).map((f) => [String(f.id).toLowerCase(), f])), mein = new Set(), neu = new Map();
+  let gewiss = true;
+  for (const roh of messung.fakten) {
+    if (!gemessen.has(roh.regel)) continue;
+    const id = `kompass:${roh.id}`, alt = da.get(id); mein.add(id);
+    if (!alt && !(roh.inhaber || []).some((p) => stand.ich.includes(p))) {
+      const kommt = roh.katalog_id && !SCHUTZ.includes(roh.regel) ? katalog(roh.regel) : false;
+      if (kommt === undefined) gewiss = false; if (!kommt) continue;
+    }
+    const f = fuerAlle(roh); neu.set(id, { ...(alt || {}), ...f, id, quelle: "kompass", daten: f.daten, katalog_id: f.katalog_id || (alt && alt.katalog_id) || null });
+  }
+  for (const [id, f] of da) if (f.quelle === "kompass" && gemessen.has(f.herkunft || f.regel) && !mein.has(id)) gewiss = false;
+  const fakten = stand.fakten.map((f) => { const id = f && String(f.id).toLowerCase(), n = neu.get(id); if (n) neu.delete(id); return n || f; });
+  return { stand: { ...stand, fakten: [...fakten, ...neu.values()] }, gewiss };
 }

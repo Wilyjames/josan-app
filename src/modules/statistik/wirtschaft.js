@@ -16,7 +16,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { 
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
 import { isoWeek, isoDay, tagStart, monatZahl } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
-import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
+import { ohneText } from "./quellenGelesen1224.js"; import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 import { VERLAUF_EHRLICH_SCHALTER, WIRTSCHAFT_MINDEST_TAGE, wirtschaftVerlaufText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213, lue par le lecteur de la carte (AUS : la ligne d'hier)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -160,7 +160,7 @@ export const WIRTSCHAFT_REGELN_STANDARD = {
 export const wirtschaftRegelnMitStandard = (r) => ({ ...WIRTSCHAFT_REGELN_STANDARD, ...(r || {}) });
 
 export function baustellenStatus({ marge = null, prognoseMarge = null,
-  datenQualitaet = null, regeln = null, lohnVorlaeufig = 0 } = {}) {   // ba-07 F7 : `lohnVorlaeufig` = Schichten dont la paie ne compte pas encore le Lohn
+  datenQualitaet = null, regeln = null, lohnVorlaeufig = 0, ohne = "" } = {}) {   // ba-07 F7 : `lohnVorlaeufig` = Schichten dont la paie ne compte pas encore le Lohn
   const R = wirtschaftRegelnMitStandard(regeln);
   const gruende = [];
   let stufe = "gruen";
@@ -175,6 +175,8 @@ export function baustellenStatus({ marge = null, prognoseMarge = null,
   }
   const provisorisch = (datenQualitaet != null && datenQualitaet < R.qualitaetMin) || lohnVorlaeufig > 0;   // ba-07 F7 : un Lohn inconnu n'est jamais 0 € (G15 GESAMT-K4)
   if (datenQualitaet != null && datenQualitaet < R.qualitaetMin) gruende.push(`Datenqualität ${prozent(datenQualitaet)} — Bild unvollständig`); if (lohnVorlaeufig > 0) { if (stufe === "gruen") stufe = "unvollstaendig"; gruende.push(`${lohnVorlaeufig} Schichten nicht bestätigt — Lohn vorläufig`); }
+  // 24.12. : eine Kostenquelle ist nicht gelesen — die Marge kann nur schlechter sein : Rot bleibt Rot, Grün und Orange sind nicht bewiesen.
+  if (ohne) { if (stufe !== "rot") stufe = "unvollstaendig"; gruende.push(`${ohne} gerechnet — Kosten zu niedrig`); return { stufe, provisorisch: true, gruende }; }
   return { stufe, provisorisch, gruende };
 }
 
@@ -423,7 +425,7 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
     const prognoseAktiv = !zuKurz && (!!zeit || erloesOffen > 0 || restKosten > 0);
     const status = baustellenStatus({ marge: z.marge,
       prognoseMarge: prognoseAktiv ? prognose.marge : null,
-      datenQualitaet: qualitaet.prozent, regeln: R, lohnVorlaeufig: (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0) }); const lohnVorlaeufig = (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0);   // ba-07 F7
+      datenQualitaet: qualitaet.prozent, regeln: R, lohnVorlaeufig: (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0), ohne: ohneText(z) }); const lohnVorlaeufig = (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0);   // ba-07 F7
     const offen = offeneJeBaustelle.get(k) || { anzahl: 0, potenzial: 0 };
     return { ...z, status, prognose: prognoseAktiv ? prognose : null, ...(zuKurz ? { prognoseVerlauf: { tage: +zeit.tageGelaufen || 0, mindest: WIRTSCHAFT_MINDEST_TAGE, text: wirtschaftVerlaufText(+zeit.tageGelaufen || 0) } } : {}),
       erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl, lohnVorlaeufig };   // ba-07 F7 : la ligne porte le compte, l'alarme le lit
@@ -469,10 +471,10 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
     if (r.prognose && r.prognose.marge != null && r.prognose.marge < R.margeOrange
       && r.marge != null && r.marge >= R.margeOrange)
       alarme.push({ typ: "prognose_rot", baustelle: r.baustelle, prio: "wichtig",
-        text: `${r.baustelle}: aktuell ${prozent(r.marge)} Marge, aber die Prognose fällt auf ${prozent(r.prognose.marge)} — Gegensteuern jetzt.` });
+        text: `${r.baustelle}: aktuell ${prozent(r.marge)} Marge, aber die Prognose fällt auf ${prozent(r.prognose.marge)} — Gegensteuern jetzt.${r.ohne ? ` (${ohneText(r)})` : ""}` });
     if (r.status && r.status.stufe === "rot" && !r.entscheidungenOffen)
       alarme.push({ typ: "rot_ohne_entscheidung", baustelle: r.baustelle, prio: "wichtig",
-        text: `${r.baustelle} ist rot, aber es gibt keine offene Entscheidung dazu.` });
+        text: `${r.baustelle} ist rot, aber es gibt keine offene Entscheidung dazu.${r.ohne ? ` (${ohneText(r)})` : ""}` });
     if (r.erloesOffen > 0 && (!(r.erloes > 0) || r.erloesOffen >= r.erloes * 0.1))
       alarme.push({ typ: "erloes_offen", baustelle: r.baustelle, prio: "info",
         text: `${r.baustelle}: ${euro(r.erloesOffen)} Erlöse noch nicht gesichert.` });

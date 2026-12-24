@@ -37,7 +37,7 @@ export const VERANTWORTUNG_TEXT = Object.freeze({
   verworfen: REJEU_TEXT.verworfen,
   uebernommen: REJEU_TEXT.uebernommen,
   zurueck: REJEU_TEXT.zurueck,
-  grund_fehlt: "Bitte gib einen Grund an (3–300 Zeichen).",
+  grund_fehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   kein_recht: "Nur die Geschäftsführung ändert die verantwortliche Funktion.",
   aus: "Die verantwortliche Funktion je Ablauf ist ausgeschaltet.",
   konflikt: "Die verantwortliche Funktion wurde inzwischen geändert — neu geladen. Bitte erneut simulieren.",

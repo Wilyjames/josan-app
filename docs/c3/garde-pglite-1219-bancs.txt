@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 578, via une aide : 1208, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 578, via une aide : 1209, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -583,6 +583,7 @@ src/modules/zeitbefund/__tests__/z1-migration-zeitbefunde-pglite.test.js
 scripts/c2-403/__tests__/c2-403-c2.test.mjs
 scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs
 scripts/c2-403/__tests__/c2-403-scan.test.mjs
+src/__tests__/a1-ln-fehlt-1224/falsche-schliessen-pglite.test.js
 src/__tests__/a2-sql-fix-1113/buero-alter-monat-pglite.test.js
 src/__tests__/a2-sql-fix-1113/smart-relais-zweitprofile-pglite.test.js
 src/__tests__/a2-sql-mineurs-1113/buero-tag-storniert-pglite.test.js
@@ -1439,6 +1440,7 @@ src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-stopp-haelt-1223-pglite.test.js
+src/__tests__/zwilling-tag-vorbei-1224/tag-vorbei-pglite.test.js
 src/lib/__tests__/alt-weg-1217-pglite.test.js
 src/lib/audit/__tests__/nk-rang-mitarbeiter-kollision-pglite.test.js
 src/lib/autopilot/__tests__/autopilot-1214-glocken-pglite.test.js

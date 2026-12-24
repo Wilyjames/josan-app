@@ -171,6 +171,9 @@ export const ERLAUBTE_PREFIXE = [
   "josan:ville_fristen_annahmen",        // localStorage : les minutes supposées du calcul des Fristen (ville-fristen/bestand.js GERAET), des nombres seuls
   "josan:ville_fristen_blick:",          // localStorage : ce que cet appareil a déjà montré, une clé par profil (merkenAus : identifiants, limites, empreintes)
   // 23.12.2026 · PLANSPIEL-FASSUNG (h95, h96) — ce que la page et l'app se passent dans CET onglet, sessionStorage, pris une fois puis ôté :
+  // 23.12.2026 · OUVERTURE DE L'APP — localStorage, aucune valeur lue, aucun nom de personne :
+  "josan:lese_stufen_1223",               // les NOMS des clés que ce compte ne lit qu'en part ou en entier (lib/leseStufen1223.js)
+  "josan:zwilling_katalog_1223",          // profils du compte et codes de règles : lesquelles le serveur lui donne en plus (zwillingNeu/kern/katalogMerk.js)
   "josan-planspiel-fassung",             // le paquet empaqueté de la page, posé après la connexion (planspielFassung/laden.js), ôté par la page dès sa lecture
   "josan-planspiel-geste",               // « In der App übernehmen » : identifiants du choix, dix minutes au plus ; « …-an » = « 1 », l'app écoute (geste/vertrag.js)
   "josan-planspiel-projekt",             // un geste vers un projet, dix minutes au plus ; « …-an » = « 1 », l'app écoute (projekt/vertrag.js, ProjektEmpfang.jsx)
