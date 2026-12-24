@@ -23,6 +23,12 @@ const GELESEN_COCKPIT = Object.freeze([
   Object.freeze(["unklar ? leereZeile(\"🚧\", T.probleme_titel, \"–\", unklar === \"laedt\" ? \"Wird geladen …\" : \"Nicht alles gelesen — ob etwas hängt, ist gerade unbekannt.\", \"probleme\") : ", ""]),
 ]);
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
+  // 24.12, Punkt 11 : « Heute nichts für dich » widersprach « Bei dir : 25 Zeilen » ; der Satz sagt jetzt, dass nur keine FUNKTION da ist
+  "src/modules/tagesbericht/components/MeinZwilling.jsx": Object.freeze([
+    Object.freeze(["hältst oder vertrittst, stehen hier ihre Schritte. Deine übrigen Aufgaben zeigt die Lage unter „Bei dir“.\";", "hältst oder vertrittst, erscheint hier, was bei dir liegt.\";"]),
+    Object.freeze(["data-anker=\"mein-zwilling.leer\" aria-label={tt(\"Heute keine Funktion\")}>", "data-anker=\"mein-zwilling.leer\" aria-label={tt(\"Heute nichts für dich\")}>"]),
+    Object.freeze(["<h3>{tt(\"Heute keine Funktion\")}</h3>", "<h3>{tt(\"Heute nichts für dich\")}</h3>"]),
+  ]),
   // fa24d6f58a3 (23.12, sans clé) : « Ursprung » en mots de tous les jours (« Gemeldet von », « Quelle »), rien de vide ; quatre morceaux, mot pour mot
   "src/modules/smart/components/DossierSchirm.jsx": Object.freeze([
     Object.freeze(["import { melderWort, quelleWort, schichtWort } from \"../../../lib/smart/quellenWorte.js\";", "import { quelleWort, schichtWort, herkunftTeile } from \"../../../lib/smart/quellenWorte.js\";"]),

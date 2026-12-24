@@ -8,7 +8,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { echteVerdikte } from "../../echt.js";
 import { echtStand } from "../../__tests__/_echtWelt.js";
-import { maPlanbarOhneLohn, RICHTER_OHNE_LOHN, serverGesperrt, sperrSchalterStand } from "../index.js";
+import { maPlanbarOhneLohn, RICHTER_OHNE_LOHN, serverGesperrt, sperrSchalterStand, pruefungDeckt } from "../index.js";
 import { personenLesen } from "../../../personal/lesen/personenLesen.js";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { DOKUMENT_FAELLE } from "./_dokumente-faelle.js";
@@ -73,8 +73,9 @@ describe("① par réglage : MA-05 écarté ⇔ gesperrt dans l'app", () => {
       // non gesperrt : jamais « nicht möglich » (SAKRA MA-06 valable), au plus « zu bestätigen » avec la remarque
       if (!soll) {
         expect(w.zustand === "nicht_moeglich").toBe(false);
-        // 24.12. (ordre du Chef du 23.12.) : un titre absent ou échu sans Sperre ne se confirme plus ; aucun motif ne le nomme
-        expect(w.gruende.join(" ")).not.toMatch(/Nachweis für 100 (abgelaufen|erfasst)|kein Nachweis für 100/);
+        const deckt = f.abdeckung && pruefungDeckt(s.maDokumente, s.dokumentTypen, "100", DONNERSTAG);   // la Prüfung vaut le titre (clé AN)
+        if (f.titel === "abgelaufen" && !deckt) expect(w.gruende.join(" ")).toMatch(/Nachweis für 100 abgelaufen, nicht gesperrt/);
+        if (f.titel === "fehlt" && !f.abdeckung) expect(w.gruende.join(" ")).toMatch(/kein Nachweis für 100 erfasst, nicht gesperrt/);
       }
     }
     expect(fehler.slice(0, 5)).toEqual([]);

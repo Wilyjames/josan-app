@@ -16,6 +16,7 @@ describe("Nachweis sans Sperre : la personne travaille, le Team est prêt", () =
     const v = personalPruefen(welt([person("X", [], mit(extra))])).verdikte[0];
     expect(v.zustand).toBe("bereit");
     expect(v.gruende.map((g) => g.code)).not.toContain("BESTAETIGUNG_OFFEN");
+    expect(v.gruende[v.gruende.length - 1]).toMatchObject({ code, text: expect.stringContaining("X (") });   // le rappel, en dernier
     const p = v.detail.teams[0].posten[0];
     expect(p).toMatchObject({ ressourceId: "X", sicher: true });
     expect(p.kandidaten[0].gruende).toEqual([GRUND[code]]);

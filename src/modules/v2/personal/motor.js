@@ -505,6 +505,9 @@ export function personalPruefen({
       gruende.push(datenFehlen(fehlendeQuellen.map((q) => `${q} nicht gelesen`), fehlendeQuellen.join(", ")));
     }
     gruende.push({ code: "NUR_PERSONAL", text: "Nur Personal geprüft: Fahrzeug, Unterkunft und Material sind in diesem Verdikt nicht enthalten.", quelle: "Personal" });
+    // le rappel, en dernier et sans rien demander : qui travaille avec un Nachweis absent ou échu (le Verwaltung le renouvelle, la Schicht part)
+    for (const s of meineSlots) { const bel = belegung.get(s.key); if (!bel) continue;
+      for (const g of urteil.get(s.key).get(bel.rid).vorbehalt) if (NUR_HINWEIS.has(g)) gruende.push({ code: g, text: `${name(n.personen.get(bel.rid))} (${s.funktion}: ${grundText(g, s.funktion, ruhe)})`, quelle: "Personal" }); }
     const zustand = unmoeglich ? ZUSTAND.NICHT_MOEGLICH : vorbehalt ? ZUSTAND.ZU_BESTAETIGEN : ZUSTAND.BEREIT;
     // Le verdict est construit par le kern (id stable, règle 1, validation) ; le détail du lot s'y ajoute.
     const kernV = verdikt({ engagementId: b.engagementId, segment: b.segment, domaene: DOMAENE, zustand, gruende, fehlend, quellen: quellenStand });

@@ -11,7 +11,7 @@ import { anzeigeTag } from "../../../lib/dates.js";
 import { nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS } from "../../../lib/kompass.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpRuhig } from "./Teile.jsx";
-import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { sortenVon, sortenZahl, teileVon } from "../../../lib/kompassSorten.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { useZaehltNoch } from "../../zwillingNeu/kern/zahlFertig.js"; import { spaeterFaelle, zeilenFaelle, zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
+import { useGleicherBestand } from "../../smart/lageBestand1224.js"; import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { sortenVon, sortenZahl, teileVon } from "../../../lib/kompassSorten.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { useZaehltNoch } from "../../zwillingNeu/kern/zahlFertig.js"; import { spaeterFaelle, zeilenFaelle, zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
 
 const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
 

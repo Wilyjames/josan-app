@@ -154,10 +154,12 @@ const ohneMenueZeile = (t, pfad) => {
 /** Z2 (24.12.2026) — die Lage liest zu jeder offenen Kette auch, worauf sie wartet (lib/ketten/bedingungenLesen1224.js) : ein Wort in einer Zeile, einmal oder gar nicht. */
 export const KETTEN_APP = Object.freeze([Object.freeze(["kettenRepository.listeMitBedingungen()});", "kettenRepository.liste()});"]),
   // 24.12., Punkt 15 : « ⛔ 111 Schichten unvollständig » sagt jetzt, was fehlt (vier vorhandene Zeilen, keine neue)
-  Object.freeze(["lueckenWort, lueckenJeWort, lueckenSatz, confTitel }", "lueckenWort, confTitel }"]),
+  Object.freeze([" import { lueckenJeWort, lueckenSatz } from \"../modules/einsatzsteuerung/karteGruende1223.js\";", ""]),
   Object.freeze([",wasFehlt=unvollstaendig?lueckenJeWort(week,span):[];", ";"]),
   Object.freeze(["title={(nurLuecken?tt(\"Alle Schichten zeigen\"):tt(\"Nur unvollständige Schichten zeigen\"))+\" — \"+lueckenSatz(wasFehlt,tt)}", "title={nurLuecken?tt(\"Alle Schichten zeigen\"):tt(\"Nur unvollständige Schichten zeigen\")}"]),
-  Object.freeze([": {lueckenSatz(wasFehlt,tt,2)}</button>", "</button>"])]);
+  Object.freeze([": {lueckenSatz(wasFehlt,tt,2)}</button>", "</button>"]),
+  // JUMEAU-2 (24.12, 4095164429) : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte
+  Object.freeze(["if(v===\"plan\"&&ziel&&ziel.regel===\"rechnung_fehlt\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(ziel.tag||\"\")){const zi=weekIndexForDate(data,new Date(ziel.tag+\"T12:00:00\"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */", ""])]);
 const ohneKetten = (t, pfad) => {
   if (!norm(pfad).endsWith("src/legacy/App.jsx")) return String(t);
   if (KETTEN_APP.some(([neu]) => String(t).split(neu).length > 2)) throw new Error(`${pfad} : complément inconnu de fehlalarme-1224`);

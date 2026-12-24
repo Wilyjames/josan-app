@@ -3,6 +3,7 @@
 const REGELN = Object.freeze([
   [/^sicherung-taeglich$/, "Es fehlt eine Sicherung der Daten."],
   [/^sicherung-waechter$/, "Eine fehlende Sicherung bliebe unbemerkt."],
+  [/^glocken-rest-geregelt$/, "Erledigte Meldungen bleiben in der Glocke stehen."],
   [/^dok-glocken-geregelt$/, "Meldungen zu geregelten Dokumenten bleiben stehen."],
   [/^push-uhr$/, "Nachrichten kommen nicht aufs Handy."],
   [/^push-abo-erinnerung$/, "Niemand wird erinnert, Nachrichten aufs Handy einzuschalten."],
