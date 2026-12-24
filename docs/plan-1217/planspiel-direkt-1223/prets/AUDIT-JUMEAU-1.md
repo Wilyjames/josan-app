@@ -49,6 +49,7 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | J1-28 | Les quatorze autres profils au téléphone (390) | balayage (4 modes, 9 moteurs, lieux) | Einsatzleiter, Teamleiter, Fuhrpark, Unterkunft, LNB, Projektmanager, QM, Material, Kraftstoff, Lohn, Statistiker, Verwaltung, Fahrgemeinschaft, Master : aucun « undefined », rien qui déborde ; un seul texte coupé (J1-27) | aucun autre | BON |
 | J1-29 | Série complète de la page (95 essais, 1440 et 390) | `abnahme/reihe.sh` | sur 5fb543a0ee7 : 190 verts ; sur 4c10e2c3de3 : 190 verts. Les deux dernières corrections (J1-21, J1-27 : une phrase et une règle CSS) sont venues après, vues à l'écran | aucun rouge | BON |
 | J1-30 | Page fusionnée pour LOTS-VILLE | c4/jumeau1-seite-fusion-1224 @ 35792c77a27 | posée sur le banc : neuf moteurs, quatre modes, huit conditions, boîte « Übernehmen », console vide. À noter : c4/seite-1223 reprend déjà mes corrections une à une (jusqu'à J1-21 à 6c522d52ada) | aucun | BON |
+| J1-31 | Vitesse d'ouverture de la ville | mesure sur le banc, Chefin, 1440, trois fois de suite | clic sur « Digitaler Zwilling » : la ville est là après 1,1 s, 0,8 s, 1,0 s ; « vollständig gelesen » après 18,2 s la première fois, puis 0,8 s et 1,0 s (la copie lue est gardée). Le banc n'est pas le vrai serveur : la première lecture y dépend de la machine | aucun sur le banc | BON sur le banc (le vrai serveur : Z1) |
 | A-08 | « Träger ohne Recht » ouvre exactement les cas annoncés | Audit 23.12., point 8 | le chiffre « 5 Rollen » ouvre « 5 Aufgaben, deren Träger kein Recht hat », cinq lignes, « Zum Fall », « Gebäude ansehen » | aucun (titre : J1-15) | BON |
 | A-13 | Rouge, jaune, vert ; première cause et qui la lève | Audit 23.12., point 13 | crise : « Daran scheitert es zuerst: Kein Bett zu bekommen … Das löst: Unterkunft », « Zuerst aufgetaucht » | aucun | BON |
 | A-14 | « In drei Versuchen keine Lösung gefunden » | Audit 23.12., point 14 | la phrase est là, avec « Das heißt nicht, dass es keine Lösung gibt » | aucun | BON |
@@ -64,6 +65,5 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 
 ## À faire encore
 - Rien d'ouvert dans ce que j'ai pu voir sur le banc. Reste à poser par COORD : c4/jumeau1-1224 @ 275307f89cb (J1-10, J1-11, J1-15 à J1-19, J1-21, J1-27).
-- La vitesse d'ouverture de la ville : mesurée seulement sous charge (16 s à 200 s selon ce qui tourne à côté) ; une mesure propre est le sujet de Z1.
 - Pas rejoué par moi, faute d'y avoir accès : le vrai serveur de test (point 17), une vraie mise à jour de l'app (point 10), le tableau « Im Konflikt » (pas de conflit dans le monde du banc).
 - Je repasse sur la ville dès que la suite est posée, pour revoir chaque ligne « CORRIGÉ » sur la page en production.
