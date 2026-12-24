@@ -25,8 +25,8 @@ describe("S1-FRAGEN · Wirtschaft", () => {
   it("wi-f1: ein Profil ohne Beträge bekommt keine", () => {
     const e = frag("Wie ist die Marge von Gleis Beispiel?", mit("wirtschaftBild", { verborgen: true, hinweis: "" })); expect(e.antwort.gemessen).toBe(false); expect(text(e)).not.toContain("€");
   });
-  it("wi-f2: woher das Minus kommt ; Arbeit nur in der Summe", () => {
-    const e = frag("Warum verdienen wir auf Gleis Beispiel so wenig?"); expect(e.antwort.kopf).toContain("Am meisten zieht Kraftstoff nach unten: 1.950,00 €"); expect(text(e)).not.toMatch(/Lohn:/); expect(e.antwort.grenze).toContain("nur in der Summe");
+  it("wi-f2: woher das Minus kommt ; Arbeit nur in der Summe ; verglichen mit demselben Kunden, wie der Schirm", () => {
+    const e = frag("Warum verdienen wir auf Gleis Beispiel so wenig?"); expect(e.antwort.kopf).toContain("Am meisten zieht Kraftstoff nach unten: 2.000,00 €"); expect(text(e)).not.toMatch(/Lohn:/); expect(e.antwort.grenze).toContain("nur in der Summe");
     expect(frag("Warum ist die Marge von A-9001 so schlecht?").antwort.rueckfrage).toBe(true);
   });
   it("wi-f3: zwei genannte Monate, sonst dieser gegen den letzten", () => {

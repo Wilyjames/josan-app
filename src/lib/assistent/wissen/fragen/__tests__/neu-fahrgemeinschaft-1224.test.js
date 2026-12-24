@@ -1,0 +1,17 @@
+// S1-FRAGEN · zwanzig neue Fragen für die Fahrgemeinschaft (24.12.), wie man spricht : ein Test je Frage. Erfundene Namen.
+import { describe, it, expect } from "vitest";
+import { jede, frag, text, mit } from "./hilfe-neu-1224.js";
+import { welt } from "./welt.js";
+
+const Q = (f) => { const m = structuredClone(welt().fragen.fahrtListe.wert); f(m.gemeinschaften); return mit("fahrtListe", m); }, A = "Anna Musterfrau";
+describe("Fahrgemeinschaft", () => {
+  jede("fahrgemeinschaft", [
+    ["wer fährt morgen mit wem", "fg-f1", "1 Fahrt ist eingetragen"], ["Wer hat noch keinen Fahrer?", "fg-f2", "1 Person hat noch keinen Platz im Auto"], ["Wann geht's morgen los?", "fg-f1", "Donnerstag, 17.12.2026: 1 Fahrt"], ["Wo ist morgen der Treffpunkt?", "fg-f1", "Donnerstag, 17.12.2026: 1 Fahrt"], [`In welchem Auto sitzt ${A}?`, "fg-f1", `${A} fährt um 05:15 Uhr mit Max Muster`],
+    ["Wie viele Plätze sind morgen noch frei?", "fg-f5", "2 Plätze sind noch frei, in 1 Auto"], ["Wer kann noch jemanden mitnehmen?", "fg-f5", "2 Plätze sind noch frei"], ["Wer fährt allein?", "fg-f1", "Niemand fährt ohne Mitfahrer"], ["Welche Fahrt fällt aus?", "fg-f7", "Keine Fahrt ist als ausgefallen eingetragen"], ["Hat Max Muster ein Auto?", "fz-f6", "Max Muster fährt MU-ST 1"],
+    ["Wer hat die Fahrt noch nicht bestätigt?", "fg-f6", "Keine eingetragene Fahrt wartet"], ["Wer fährt am meisten?", "fg-f8", "Dezember 2026: Am meisten fährt Max Muster, 2 Fahrten"], ["Passen alle in ein Auto?", "fg-f9", "Bei jeder Baustelle passen alle in ein Auto"], ["Wie viele Autos fahren morgen?", "fg-f1", "1 Fahrt ist eingetragen"], [`wer wohnt in der nähe von ${A}`, "koo-f7", "Wer in der Nähe einer Person wohnt, sage ich nicht"],
+    ["Wer fährt am Montag nach Bahnhof Muster?", "fg-f1", "Montag, 21.12.2026"], ["Wer hat für morgen abgesagt?", "plan-f4", "kein_recht"], ["Wie viel sparen wir mit den Fahrgemeinschaften?", "fg-f4", "sparen 72 km"], ["Kim yarın araba kullanıyor?", "fz-f6", "Donnerstag, 17.12.2026"], ["Welche Fahrt ist nach Planänderung falsch?", "fg-f3", "nach einer Planänderung zu prüfen"],
+  ]);
+  it("allein und ausgefallen, wie eingetragen", () => { const w = Q((g) => { g[0].mitfahrer = []; g.push({ id: "g9", status: "Abgelehnt", datum: "2026-12-18", baustelle: "Gleis Beispiel", fahrer: { name: "Beispiel Ben" }, mitfahrer: [] }); }); expect(text(frag("fahrgemeinschaft", "Wer fährt allein?", w))).toMatch(/1 Person fährt ohne Mitfahrer[\s\S]*Max Muster nach Bahnhof Muster/); expect(text(frag("fahrgemeinschaft", "Welche Fahrt fällt aus?", w))).toContain("Freitag, 18.12.2026: Beispiel Ben nach Gleis Beispiel (Abgelehnt)"); });
+  it("viele Personen : ein Auto reicht nicht, die Plätze stehen dabei", () => { const w = welt(), b = w.data.weeks[1].blocks[0]; for (let i = 0; i < 6; i++) b.pers.push({ perDay: Array.from({ length: 7 }, (_, d) => (d === 3 ? { gemeldet: `Person ${"ABCDEF"[i]}`, maId: `x${i}`, funktion: "SIPO" } : {})) }); const t = text(frag("fahrgemeinschaft", "Passen alle in ein Auto?", w)); expect(t).toContain("Bei 1 Baustelle reicht ein Auto nicht"); expect(t).toContain("Bahnhof Muster: 7 Personen, braucht einen Bus oder zwei Autos"); expect(t).toContain("5 Plätzen im Auto und 9 im Bus"); });
+  it("nicht gelesen ist nie « keine Fahrt »", () => { for (const t of ["Wann geht's morgen los?", "Welche Fahrt fällt aus?", "Wer fährt am meisten?"]) expect(frag("fahrgemeinschaft", t, mit("fahrtListe", null)).antwort.gemessen, t).toBe(false); expect(frag("lnb", "Wer fährt am meisten?").refus.code).toBe("kein_recht"); });
+});

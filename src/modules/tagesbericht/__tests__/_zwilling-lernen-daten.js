@@ -29,8 +29,8 @@ export const LMESS = {
   tage: 30, von: "2026-11-04", bis: "2026-12-03", gekappt: false, gesamt: { n: 52, median_wt: 2, mit_frist: 50, im_soll: 36 },
   schritte: [
     s("baustelle_vorbereiten", 1, "einsatzleitung", 9, 5, 9, 3),     // 9 cas, médiane 5 > Frist 3 : Frist 3 → 5 ; 33 % : escalade ; mot « Verkehr… schild » → Sicherung
-    s("fahrzeugwechsel", 1, "einsatzleitung", 5, 2, 5, 5),           // 5 cas (seuil exact), médiane = Frist : pas de délai ; voisin Fuhrpark → wandern
-    s("baustelle_vorbereiten", 3, "einsatzleitung", 4, 6, 4, 0),     // 4 cas : rien (sous le seuil)
+    s("fahrzeugwechsel", 1, "einsatzleitung", 5, 2, 5, 5),           // 5 cas, médiane = Frist : pas de délai ; voisin Fuhrpark → wandern
+    s("baustelle_vorbereiten", 3, "einsatzleitung", 4, 6, 4, 0),     // 4 cas : proposé aussi depuis le 24.12 (hier sous le seuil de 5)
     s("monatsabschluss_lohn", 1, "einsatzleitung", 8, 4, 8, 2),      // Lohn : Frist oui, escalade seulement Erinnerung, jamais wandern
     s("auslagen", 3, "einsatzleitung", 6, 1, 6, 1),                  // Geld (Erstatten) : Frist 2 → 1, escalade seulement Erinnerung, jamais wandern
     s("auslagen", 1, "einsatzleitung", 7, 2, 7, 7),                  // = Frist, 100 % : rien ; Ablauf « Auslagen » (Geld, par le mot) : jamais wandern malgré le voisin Fuhrpark (n° 4)

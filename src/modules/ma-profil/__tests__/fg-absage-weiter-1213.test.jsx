@@ -61,7 +61,7 @@ const alle = (el, f, out = []) => {
   if (el.props) { if (f(el)) out.push(el); alle(el.props.children, f, out); }
   return out;
 };
-const text = (e) => [].concat(e.props.children).flat(9).filter((x) => typeof x === "string").join("");
+const text = (e) => [].concat(e.props.children).flat(9).map((x) => (x && x.type && x.type.name === "FgWartet" ? x.props.children : x)).filter((x) => typeof x === "string").join("");
 
 const fpLeer = () => ({ laedt: false, fehler: null, fahrzeuge: [], panneMelden: spy.panne, fahrzeugAnfrageStellen: spy.anfrage });
 const { schalterLeserSetzen } = await import("../../../lib/schalterKarte.js");

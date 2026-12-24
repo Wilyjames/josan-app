@@ -16,17 +16,17 @@ import { satz, zahlWort, zeitraum, schichtenIn, plusTage, istOrt, datum, tagVon,
 
 const PROJEKTE_ZIEL = { view: "projekte" };
 const klein = (s) => txt(s).toLowerCase();
-const projektName = (p) => txt(p.titel) || txt(p.pnr) || "Projekt ohne Titel";
-const lebend = (l) => liste(l).filter((p) => !p.geloescht && !p.archiviert);
+export const projektName = (p) => txt(p.titel) || txt(p.pnr) || "Projekt ohne Titel";
+export const lebend = (l) => liste(l).filter((p) => !p.geloescht && !p.archiviert);
 /** « Projekt Übung Zwei » : le titre entier dit dans la phrase, le plus long seul. */
 function genannt(x) {
   if (x.genannt !== undefined) return x.genannt;
   const s = ` ${teile(x.f.text).join(" ")} `, l = lebend((x.q.projekteListe || {}).projekte).map((p) => ({ p, t: teile(p.titel).join(" ") })).filter((k) => k.t.length >= 4 && s.includes(` ${k.t} `)).sort((a, b) => b.t.length - a.t.length);
   return (x.genannt = l.length && (l.length === 1 || l[0].t !== l[1].t) ? l[0].p : null);
 }
-const wasGefragt = (x) => txt(x.f.auftrag || x.f.baustelle || x.f.kunde) || (genannt(x) ? projektName(genannt(x)) : "");
+export const wasGefragt = (x) => txt(x.f.auftrag || x.f.baustelle || x.f.kunde) || (genannt(x) ? projektName(genannt(x)) : "");
 /** Gehört das Projekt zur Frage? Die Regel des Moduls (Projekt-Nr, A-Nummer, Baustelle), dazu der Kunde. Eine Baustelle gehört auch über ihre Schichten im Plan dazu. */
-function projektPasst(x, p) {
+export function projektPasst(x, p) {
   if (x.f.auftrag) return gehoertZuProjekt(p, { pnr: x.f.auftrag, anr: x.f.auftrag });
   if (x.f.baustelle) return gehoertZuProjekt(p, { baustelle: x.f.baustelle }) || x.weeks.some((w) => weekEinsaetze(w).some((e) => istOrt(x, e.baustelle) && gehoertZuProjekt(p, e)));
   if (!x.f.kunde && genannt(x)) return p === genannt(x);
@@ -96,8 +96,8 @@ function grenzeVon(laeufe) {
 }
 
 // ---------- Soll gegen Ist ----------
-function sollIst(x, p) { return pjpZahlen({ p, ist: projektIstGemerkt({ weeks: x.weeks, projekt: p, katalogKunde: {}, heute: x.heute }), heute: x.heute }).h; }
-function sollSatz(p, h) {
+export function sollIst(x, p) { return pjpZahlen({ p, ist: projektIstGemerkt({ weeks: x.weeks, projekt: p, katalogKunde: {}, heute: x.heute }), heute: x.heute }).h; }
+export function sollSatz(p, h) {
   const n = projektName(p), i = zahl(h.ist, Number.isInteger(h.ist) ? 0 : 1), s = h.soll == null ? "" : zahl(h.soll, Number.isInteger(h.soll) ? 0 : 1);
   if (h.soll == null) return `${n}: ${i} h geleistet, ein Soll ist nicht eingetragen.`;
   return h.ueber ? `${n} liegt über dem Soll: ${i} von ${s} h, ${zahl(h.mehr, Number.isInteger(h.mehr) ? 0 : 1)} h zu viel.` : `${n} liegt im Soll: ${i} von ${s} h, ${zahl(h.rest, Number.isInteger(h.rest) ? 0 : 1)} h sind noch frei.`;
@@ -177,6 +177,10 @@ export const PROJEKTE = {
       const wortVon = (p) => (am(p) ? `${projektName(p)} ${start ? (am(p) < x.heute ? "läuft seit" : "beginnt am") : am(p) < x.heute ? "war bis" : "endet am"} ${datum(am(p))}${rest(am(p))}` : `${projektName(p)}: ${start ? "Beginn" : "Ende"} nicht eingetragen`);
       if (wasGefragt(x) && !P.length) return satz(`${wasGefragt(x)} gehört zu keinem Projekt.`, [], { ziel: PROJEKTE_ZIEL });
       if (wasGefragt(x) && P.length === 1) return satz(`${wortVon(P[0])}.`, [], { ziel: PROJEKTE_ZIEL });
+      if (x.f.zeit.genannt) {   // « Was muss diese Woche fertig werden? » : nur dieser Zeitraum
+        const z = zeitraum(x.f), D = P.filter((p) => am(p) && am(p) >= z.von && am(p) <= z.bis).sort((a, b) => am(a).localeCompare(am(b))), offen = P.filter((p) => !am(p)).length;
+        return satz(`${z.wort}: ${D.length ? zahlWort(D.length, `Projekt ${start ? "beginnt" : "endet"}`, `Projekte ${start ? "beginnen" : "enden"}`) : `Kein Projekt ${start ? "beginnt" : "endet"}`}.`, D.map((p) => ({ text: wortVon(p), ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, ...(offen ? { grenze: `Bei ${zahlWort(offen, "Projekt", "Projekten")} ist kein ${start ? "Beginn" : "Ende"} eingetragen.` } : {}) });
+      }
       const l = P.filter((p) => am(p) && am(p) >= x.heute).sort((a, b) => am(a).localeCompare(am(b))), ohne = P.filter((p) => !am(p)).length;
       return satz(l.length ? `Als Nächstes ${start ? "beginnt" : "endet"} ${projektName(l[0])} am ${datum(am(l[0]))}${rest(am(l[0]))}.` : `Kein Projekt ${start ? "beginnt" : "endet"} ab heute.`, l.map((p) => ({ text: wortVon(p), ziel: PROJEKTE_ZIEL })),
         { ziel: PROJEKTE_ZIEL, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Projekt", "Projekten")} ist kein ${start ? "Beginn" : "Ende"} eingetragen.` } : {}) });
@@ -198,6 +202,8 @@ export const PROJEKTE = {
       const l = [...je.values()].filter((g) => !name || klein(g.name) === klein(name)).sort((a, b) => (x.f.wenig ? a.a.size - b.a.size || a.n - b.n : b.a.size - a.a.size || b.n - a.n) || a.name.localeCompare(b.name)), auf = (g) => zahlWort(g.a.size, "Auftrag", "Aufträge");
       const grenze = `Gezählt sind die A-Nummern mit Schichten im Wochenplan.${ohne ? ` ${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Kunden und zählen nicht mit.` : ""}`;
       if (!l.length) return satz(`${z.wort}: ${name ? `Für ${name} ist keine Schicht` : "Es ist keine Schicht mit Kunde"} geplant.`, [], { ziel: MONAT, grenze });
+      const alle = new Set(l.flatMap((g) => [...g.a])).size;
+      if (!name && /^\s*wie viele auftr/i.test(txt(x.f.roh)) && !/kunde/i.test(txt(x.f.roh))) return satz(`${z.wort.replace(/^Im Wochenplan vom/, "Vom")}: ${zahlWort(alle, "Auftrag steht", "Aufträge stehen")} im Wochenplan.`, l.map((g) => ({ text: `${g.name}: ${auf(g)}, ${zahlWort(g.n, "Schicht", "Schichten")}`, ziel: MONAT })), { ziel: MONAT, grenze });
       if (name) return satz(`${z.wort}: ${l[0].name} hat ${auf(l[0])}.`, [{ text: `${zahlWort(l[0].n, "Schicht", "Schichten")}`, ziel: MONAT }], { ziel: MONAT, grenze });
       const vorn = l.filter((g) => g.a.size === l[0].a.size);
       return satz(vorn.length === 1 ? `${z.wort}: ${l[0].name} hat die ${x.f.wenig ? "wenigsten" : "meisten"} Aufträge, ${l[0].a.size} von ${new Set(l.flatMap((g) => [...g.a].map((a) => `${g.name}|${a}`))).size}.` : `${z.wort}: ${`${vorn.slice(0, -1).map((g) => g.name).join(", ")} und ${vorn[vorn.length - 1].name}`} haben gleich viele Aufträge, je ${l[0].a.size}.`,

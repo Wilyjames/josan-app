@@ -9,11 +9,11 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { tt } from "../i18n.js"; import { statusWort } from "../modules/gemeinsam/statusWort.js";   // T27 : LA table statut → mot (M2 13:00Z)
 import { C } from "../styles.js";
 import { clean, gleicherName } from "../lib/format.js";
-import { dateLabel } from "../lib/dates.js";
+import { dateLabel, dayDate } from "../lib/dates.js";
 import { weekEinsaetze } from "../lib/woche.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
-import { lesbar } from "../lib/farbeLesbar.js"; import { schalterAn } from "../data/backendFlag.js"; import { dialogA11y } from "../lib/dialogFokus.js"; import { detailMitDeDatum } from "../modules/ma-einreichen/krankDatumDe.js";
+import { lesbar } from "../lib/farbeLesbar.js"; import { schalterAn } from "../data/backendFlag.js"; import { dialogA11y } from "../lib/dialogFokus.js"; import { sucheQuellen, sucheNeuLesen } from "../lib/sucheLuecken.js"; import { maSucheStand } from "../lib/sucheStand.js"; import { usePlanUngelesen } from "../lib/planUngelesenHook.js"; import { detailMitDeDatum } from "../modules/ma-einreichen/krankDatumDe.js";
 
 const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiger Antrag", sonst: "Sonstiger Antrag" };   // REV-COMPONENTS 10 (H2) + 17 (P010-5) : les mots du Mitarbeiter (chat/gesendetAnsicht.js#TITEL, « Urlaubsantrag »), pas les codes bruts
 
@@ -39,7 +39,7 @@ export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], ma
         if (!gleicherName(e.name, name) || (e.wirk && e.wirk.label === "Storniert")) continue;   // n°320
         const hay = norm([e.baustelle, e.kunde, e.anr, e.funktion, e.tp].filter(Boolean).join(" "));
         if (!hay.includes(query)) continue;
-        const dd = w.monday ? new Date(new Date(w.monday).getTime() + e.tag * 86400000) : null;
+        const dd = w.monday ? dayDate(w.monday, e.tag) : null;
         const sammeln = (...args) => schichten.push({ t: dd ? dd.getTime() : NaN, i: schichten.length, args });
         sammeln(tt("Schicht"), "🛠", e.baustelle || "—",
           [dd ? dateLabel(dd) : w.tag, e.uhrzeit, e.funktion].filter(Boolean).join(" · "),
@@ -100,8 +100,8 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const query = norm(q).trim();
-  const weeks = useMemo(() => (data && data.weeks) || [], [data]);
+  const query = norm(q).trim(); usePlanUngelesen();
+  const weeks = useMemo(() => (data && data.weeks) || [], [data]); const stand = maSucheStand(sucheQuellen({ weeks, antraege, material }));   // S1 24.12 : was nicht gelesen ist, wird gesagt
 
   const results = useMemo(() => {
     return maSuchTreffer({ q, weeks, name, antraege, material: { inventar: material.inventar, bewegungen: material.bewegungen } });
@@ -130,7 +130,7 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
           role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
           placeholder={tt("Baustelle, Material, Antrag …")} />
         {query.length >= 2 && !results.length &&
-          <div className="hint" style={{ marginTop: 10 }}>{material.laedt ? tt("Wird geladen …") : tt("Nichts gefunden.")}</div>}   {/* REV-COMPONENTS 11 (H1·S2) : pas « Nichts gefunden. » tant que le matériel se lit */}
+          <div className="hint" style={{ marginTop: 10 }}>{material.laedt ? tt("Wird geladen …") : stand.length ? tt("Im geladenen Teil nichts gefunden.") : tt("Nichts gefunden.")}</div>}{query.length >= 2 && stand.map((s) => <div key={s} className="hint" role="status" data-anker="ma-suche-stand" style={{ marginTop: 10 }}>{s} <button type="button" className="btn-ghost sm" onClick={() => sucheNeuLesen(material.refresh)}>{tt("Erneut laden")}</button></div>)}   {/* REV-COMPONENTS 11 (H1·S2) : pas « Nichts gefunden. » tant que le matériel se lit */}
         {query.length < 2 &&
           <div className="hint" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben.")}</div>}
         <div role="listbox" style={{ margin: "8px 22px 20px", display: "flex", flexDirection: "column", gap: 6 }}>

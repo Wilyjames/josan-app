@@ -154,10 +154,10 @@ describe("VERT · « Auffälligkeiten ? »", () => {
     expect(text(e)).toMatch(/sticht heraus/);
     expect(formulieren(e, "de").gesten.map((g) => g.art)).toEqual(["navigation"]);
   });
-  it("une série trop courte ne juge pas, elle le dit", () => {
+  it("une seule valeur : rien à comparer, et c’est dit (24.12 : plus de minimum)", () => {
     const e = frage("Auffälligkeiten?", EINSATZLEITUNG, basisWelt());
-    expect(e.antwort.grund).toBe("reihe_zu_kurz");
-    expect(text(e)).toMatch(/Zu wenige Werte/);
+    expect(e.antwort.grund).toBe("reihe_ohne_streuung");
+    expect(text(e)).toMatch(/Erst ein Wert gelesen/);
   });
 });
 

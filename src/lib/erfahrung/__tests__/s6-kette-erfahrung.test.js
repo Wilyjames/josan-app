@@ -146,11 +146,10 @@ describe("S6-K ① la statistique dit 4 sur 6, avec son périmètre, sur les ret
     expect(json).not.toContain("Theo Muster");
     expect(json).not.toContain("Nora Beispiel");
   });
-  it("sous trois cas (Beispielbahn, un dossier), le compte et aucune conclusion", async () => {
+  it("un seul dossier (Beispielbahn) : la conclusion et son compte (ordre du 24.12, hier trois)", async () => {
     const e = await lesenLn({ kunde: "Beispielbahn", vor: "2026-09-28" });
     expect(e.statistik.faelle).toBe(1);
-    expect(e.statistik.aussage).toBeNull();
-    expect(e.statistik.grund).toBe("zu_wenig_faelle");
+    expect(e.statistik.aussage).toMatchObject({ faelle: 1, motivFaelle: 1 });
   });
 });
 

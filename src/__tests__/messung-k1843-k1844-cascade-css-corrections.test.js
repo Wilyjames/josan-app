@@ -35,9 +35,9 @@ describe("K-1843 (R07) — la colonne des noms de la matrice Dokumente reste col
 
   it("la matrice « Alle Mitarbeiter × Dokumenttypen » vit bien dans .table-scroll > table.tbl, et sa premiere cellule de ligne porte bien className=\"b\" en premier enfant du <tr>", () => {
     const jsx = lire("modules/verwaltung/components/VerwaltungBereich.jsx");
-    // 24.12.2026 : au téléphone, une personne = une carte (ts-karten, tbl-karten) ; au-dessus de 620 px, la même table
+    // 24.12.2026 (ordre du Chef) : le même tableau au bureau et au téléphone, une ligne par personne, comme avant
     // le cadre + le tableau, exactement les classes visees par le selecteur
-    expect(jsx).toMatch(/<div className="table-scroll ts-karten"[^>]*>\s*<table className="tbl tbl-karten vw-tbl"><thead><tr>\s*<th>\{tt\("Mitarbeiter"\)\}<\/th>\s*\{vw\.dokumentTypen/);
+    expect(jsx).toMatch(/<div className="table-scroll"[^>]*>\s*<table className="tbl"><thead><tr>\s*<th>\{tt\("Mitarbeiter"\)\}<\/th>\s*\{vw\.dokumentTypen/);
     // le <tr> de chaque ligne Mitarbeiter : SON PREMIER ENFANT est le td.b
     // (aucune balise avant lui dans le <tr> — sinon td.b ne serait plus
     // :first-child et le selecteur ne matcherait rien).

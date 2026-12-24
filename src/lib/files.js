@@ -424,7 +424,7 @@ async function lager() {
 async function dateiWartet(id, wert) {
   const l = await lager();
   if (!l) throw Object.assign(new Error(DATEI_OHNE_NETZ_TEXT), { code: "datei_ohne_netz" });
-  try { await l.set(String(id), { wert, am: new Date().toISOString() }); }
+  const konto = kontoDerDatei(); try { await l.set(String(id), { wert, am: new Date().toISOString(), ...(konto ? { konto } : {}) }); }
   catch { throw Object.assign(new Error(DATEI_OHNE_NETZ_TEXT), { code: "datei_ohne_netz" }); }
 }
 async function dateiAusWarteschlange(id) {
@@ -437,12 +437,12 @@ let warteLauf = null;
 export function dateiWarteschlangeNachholen() {
   if (warteLauf) return warteLauf;
   const lauf = (async () => {
-    const l = await lager(); if (!l) return [];
+    const l = await lager(); if (!l) return []; let fremd = false;
     for (const id of (await l.keys().catch(() => [])) || []) {
       if (dateiOhneNetz()) break;
       const e = await l.get(id).catch(() => null);
       if (!e || !e.wert) { await l.del(id).catch(() => {}); continue; }
-      if (e.verweigert) continue;   // HOTFIX 07.12.2026 (M2) : refusée définitivement — gardée sur l'appareil, plus renvoyée en boucle
+      if (e.konto && e.konto !== kontoDerDatei()) { fremd = fremd || !e.verweigert; continue; } if (e.verweigert) continue;   // MA-3 24.12 : la pièce d'un autre compte (téléphone partagé, ou personne connecté) attend le sien — HOTFIX 07.12.2026 (M2) : refusée définitivement — gardée sur l'appareil, plus renvoyée en boucle
       try {
         await sSet("file:" + id, e.wert);
         const kopf = await sKopf("file:" + id), da = kopf ? kopf.da : !!((await sGet("file:" + id, null)) || {}).data;
@@ -456,7 +456,7 @@ export function dateiWarteschlangeNachholen() {
         await l.set(id, { ...e, verweigert: { code: String((err && (err.code || err.status)) || ""), am: new Date().toISOString() } }).catch(() => {});
       }
     }
-    return ((await l.keys().catch(() => [])) || []).map(String);
+    if (fremd) nochmalSpaeter(); return ((await l.keys().catch(() => [])) || []).map(String);
   })();
   warteLauf = lauf;
   lauf.finally(() => { if (warteLauf === lauf) warteLauf = null; }).catch(() => {});
@@ -499,3 +499,5 @@ async function wartendeOhneRefus() {
 /** J5 (24.12.2026) — serveur en panne et pas de place dans la file de l'appareil : une phrase, jamais le texte brut du serveur (page d'erreur, code). */
 export const SERVER_PANNE_TEXT = "Der Server antwortet gerade nicht. Die Datei wurde nicht gespeichert — bitte in ein paar Minuten noch einmal senden.";
 function pannenSatz(e) { return istServerPanne(e) && !istNetzAusfall(e) ? Object.assign(new Error(SERVER_PANNE_TEXT), { status: e.status, code: e.code, cause: e }) : e; }
+/** MA-3 24.12.2026 — le compte à qui appartient une pièce en attente, lu comme la file des saisies le lit (storage.js). Sans compte connu : null. */
+function kontoDerDatei() { try { return typeof Speicher.kontoAktuell === "function" ? Speicher.kontoAktuell() || null : null; } catch { return null; } }

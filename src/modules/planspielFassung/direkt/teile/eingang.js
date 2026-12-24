@@ -5,13 +5,14 @@ export const SCHWER_MS = 250
 let schwer = 0   // la durée des trois, au dernier calcul
 const pause = () => new Promise((ok) => setTimeout(ok, 0))   // l'écran respire entre deux calculs, et avant le premier : l'état déposé par `appstand` fait redessiner les pages ouvertes
 import { kernMerk } from '../kern/merk.js'
+import { mitTuevLuecke } from '../faelle/tuevLuecke.js'
 export const teil = {
   name: 'eingang', braucht: ['AS'], liefert: ['EIN', 'SK', 'OZ', 'KATALOG', 'VORSCHLAG', 'HEUTEROT', 'ZIELE'],
   tabellen: ['uhr'],   // l'heure (ce qui est encore à venir) ; un changement du plan passe par AS
   async rechne(K, { alt = null, spaeter = null } = {}) {
     const [EI, SK, OZ, KG] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/eingang.js'), import('../../../planspiel1215/host/plan1222/simkern/index.js'),
       import('../../../planspiel1215/host/plan1222/optimum/zwillingModell.js'), import('../../../planspiel1215/lesen/ablaeufeKatalog1217.gen.json')])
-    const KATALOG = KG.default || KG, stand = K.AS.appStand()
+    const KATALOG = KG.default || KG, stand = mitTuevLuecke(K.AS.appStand(), K.jetzt)
     if (!stand || !Array.isArray(stand.weeks)) throw new Error('Wochenplan nicht gelesen')   // lu mais vide : les moteurs répondent eux-mêmes « gelesen: false » avec leur raison
     await pause(); const EIN = EI.eingangAusApp({ stand, katalog: KATALOG, jetzt: K.jetzt })
     // première vague, et c'était long la dernière fois : la réponse d'avant reste, et `spaeter` le dit ; le passage entier la refait
