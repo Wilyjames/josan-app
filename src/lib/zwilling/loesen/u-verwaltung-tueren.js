@@ -3,7 +3,7 @@
 //  und die Entscheidung über Anträge, dieselbe wie im Schirm und bei Wily (abwesenheitTueren, antragTueren). Eine Tür handelt auf GENAU die gezeigten Dinge und liest vorher frisch.
 //  Gesundheit : ein Gesundheits-Nachweis wird nie beim Namen genannt, und nur bearbeitet, wer ihn im Schirm liest.
 // ============================================================
-import { darfSchreiben, schreibRechteAktuell } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, dayDate, isoDay } from "../../dates.js"; import { VERW_TUER, verwDing } from "./u-verwaltung.js"; import { nichts, uhr, viele } from "./vertrag.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, dayDate, isoDay } from "../../dates.js"; import { VERW_TUER, nachweisWissenSetzen, verwDing } from "./u-verwaltung.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), kurz = (v) => txt(v).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler", RUECK = "Im Zwilling zurückgenommen", UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.", KEIN_RECHT = "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter.";
@@ -72,6 +72,11 @@ async function anfordern({ dinge }, wer, H) {
   for (const [id, x] of S.aus) if (x.l) { const g = x.l.map((s) => weil.get(txt(s.ma.id)) ?? raus.get(`${txt(s.ma.id)}|${s.typId}`) ?? "Nicht gesendet."); if (g.some((y) => !y)) getan.push(id); else nicht.push([id, g[0]]); }
   const nach = getan.length ? await glockenIds(G) : new Map(), neu = [...nach.keys()].filter((i) => !vorher.has(i) && [...je.keys()].some((k) => i.startsWith(`dokument-angefordert:${k}:`)));
   return fertig(getan, nicht, `${viele(n, "Nachweis", "Nachweise")} von ${viele(namen.length, "Person", "Personen")} angefordert, ${uhr(wer.jetzt)}`, { namen, zurueck: neu.length ? { porte: "vwAnforderungZurueck", args: { dinge: getan, glocken: neu } } : null });
+}
+/** Liest nur : wer eine Nachricht bekäme, und was schon geprüft ist. */
+async function wissen({ dinge }, wer, H) {
+  if (!darf("verwaltung", wer)) return; const S = await stueckeVon(dinge.map((d) => (typeof d === "object" ? d.id : d)), wer, H); if (!S) return;
+  nachweisWissenSetzen(Object.fromEntries([...S.aus].map(([id, x]) => [id, x.grund === UNGELESEN ? null : x.grund ? { grund: x.grund } : { an: L(x.l).map((s) => [txt(s.ma.id), txt(s.ma.name)]), ...(x.d && txt(x.d.pruefung && x.d.pruefung.status) === "geprueft" ? { geprueft: true } : {}) }])));
 }
 async function anfordernZurueck({ dinge, glocken }, wer, H) { const G = await H.glocken(); for (const id of L(glocken)) await G.zurueckziehen(id); return fertig(L(dinge), [], `Anforderung zurückgenommen, ${uhr(wer.jetzt)}`); }
 
@@ -145,7 +150,7 @@ async function ersatzAufgabe({ dinge }, wer, H) {
 }
 
 export const verwLoesenTueren = (H = VERW_HAUS) => ({
-  [VERW_TUER.ANFORDERN]: (a, w) => anfordern(a, w, H), vwAnforderungZurueck: (a, w) => anfordernZurueck(a, w, H), [VERW_TUER.STUECKE]: (a, w) => stuecke(a, w, H), [VERW_TUER.DATUM]: (a, w) => datum(a, w, H), vwDatumZurueck: (a, w) => datumZurueck(a, w, H),
+  [VERW_TUER.WISSEN]: (a, w) => wissen(a, w, H), [VERW_TUER.ANFORDERN]: (a, w) => anfordern(a, w, H), vwAnforderungZurueck: (a, w) => anfordernZurueck(a, w, H), [VERW_TUER.STUECKE]: (a, w) => stuecke(a, w, H), [VERW_TUER.DATUM]: (a, w) => datum(a, w, H), vwDatumZurueck: (a, w) => datumZurueck(a, w, H),
   [VERW_TUER.GEPRUEFT]: (a, w) => pruefen(a, w, H), vwGeprueftZurueck: ({ dinge, vorher }, w) => pruefen({ dinge }, w, H, "", vorher),
   [VERW_TUER.GENEHMIGEN]: (a, w) => entscheiden(a, w, H, "genehmigt"), [VERW_TUER.ABLEHNEN]: (a, w) => entscheiden(a, w, H, "abgelehnt"), [VERW_TUER.FRAGEN]: (a, w) => entscheiden(a, w, H, "rueckfrage"), vwAntragZurueck: (a, w) => antragZurueck(a, w, H),
   [VERW_TUER.ANTRAEGE]: (a, w) => offene(a, w, H), [VERW_TUER.ERSATZ]: (a, w) => ersatzAufgabe(a, w, H),
