@@ -11,23 +11,40 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { besterPlanVorSendenAn } from "./schalter.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "./sicht.js";
 
-const CSS = `.bpvs-liste{margin:0 0 8px;padding:10px 14px;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche);min-width:0}
-.bpvs-liste ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+// Habillage (MA-TELEFON, 24.12., « des écrans premium seulement ») : une carte de la maison, le chiffre d'abord ; ouverte, on lit avant d'accepter.
+const CSS = `.bpvs{margin:0 0 12px;padding:14px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh);min-width:0}
+.bpvs[data-art=bester]{display:flex;align-items:center;gap:8px;padding:10px 16px;box-shadow:none;font-size:var(--fs-sm)}
+.bpvs[data-art=bester] svg{flex:none;color:var(--akzent-tx)}
+.bpvs-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.bpvs-satz{display:flex;flex:1 1 20rem;align-items:center;gap:4px 16px;min-width:0}
+.bpvs-zahl{flex:none;font-size:var(--fs-xl,1.375rem);font-weight:700;line-height:1.2;white-space:nowrap}
+.bpvs-text{min-width:0;font-size:var(--fs-sm);line-height:1.4;overflow-wrap:anywhere}
+.bpvs-text b{display:block;font-weight:700}
+.bpvs-text span{color:var(--tx-muted)}
+.bpvs-tun{display:flex;flex-wrap:wrap;gap:8px}
+.bpvs-tun button{min-height:44px;margin:0;justify-content:center;white-space:nowrap}
+.bpvs-liste{margin-top:12px;border-top:1px solid var(--linie-weich);min-width:0}
+.bpvs-liste ul{margin:0;padding:0;list-style:none;max-height:26rem;overflow-y:auto}
 .bpvs-liste li{min-width:0}
-.bpvs-liste label{display:flex;gap:8px;align-items:flex-start;min-height:28px;font-size:var(--fs-sm);line-height:1.4;overflow-wrap:anywhere;cursor:pointer}
-.bpvs-liste input{flex:none;margin-top:3px;width:16px;height:16px}
-.bpvs-liste .bpvs-aus{color:var(--tx-muted);text-decoration:line-through}
-.bpvs-liste .bpvs-offen{display:block;color:var(--tx-muted);font-size:var(--fs-xs)}
-.bpvs-liste h4{margin:10px 0 4px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
-.bpvs-liste p{margin:0;font-size:var(--fs-sm);line-height:1.4;overflow-wrap:anywhere}
-.bpvs .bpvs-satz{flex:1 1 16rem;min-width:0;overflow-wrap:anywhere;color:var(--tinte)}
-.bpvs .linkbtn{min-height:28px}
-@media (max-width:620px){.bpvs .linkbtn{min-height:44px;padding:0 10px}.bpvs-liste label{min-height:44px;align-items:center}.bpvs-liste input{width:20px;height:20px;margin-top:0}}`;
+.bpvs-liste li+li{border-top:1px solid var(--linie-weich)}
+.bpvs-liste label{display:flex;gap:12px;align-items:flex-start;min-height:44px;margin:0;padding:10px 0;font-size:var(--fs-sm);font-weight:400;line-height:1.4;color:var(--tinte);overflow-wrap:anywhere;cursor:pointer}
+.bpvs-liste label>input[type=checkbox]{flex:none;width:20px;height:20px;min-width:0;min-height:0;align-self:flex-start;margin:1px 0 0;accent-color:var(--akzent)}
+.bpvs-liste label>span{min-width:0}
+.bpvs-liste b{font-weight:650}
+.bpvs-liste small{display:block;font-size:var(--fs-sm);color:var(--tx-muted)}
+.bpvs-liste .bpvs-aus>span{opacity:.6;text-decoration:line-through}
+.bpvs-liste h4{margin:0;padding:12px 0 4px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
+.bpvs-liste .bpvs-klar{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:44px;padding:4px 0;font-size:var(--fs-sm);line-height:1.4}
+.bpvs-klar>span{min-width:0;overflow-wrap:anywhere}
+.bpvs-klar>button{flex:none;min-height:44px;margin:0}
+.bpvs-liste>.bpvs-tun{margin-top:12px}
+@media (max-width:620px){.bpvs{padding:14px}.bpvs-kopf{display:block}.bpvs-satz{display:block}.bpvs-text{margin-top:2px}.bpvs-tun{margin-top:14px}.bpvs-tun button{flex:1 1 8rem;padding-inline:8px}.bpvs-liste .bpvs-klar{flex-wrap:wrap;gap:6px 12px;min-height:0;padding:6px 0}.bpvs-klar>span{flex:1 1 11rem}}`;
 
 /** LA PLACE (FONCTIONS-1). Au téléphone le Wochenplan range ses dépliants sous la grille (styles/wochenplan.js ⑥, order:1) : la carte les suit,
  *  juste devant « Plan senden », hors de son dépliant. Au bureau cette page n'est pas une colonne flex : la règle n'y fait rien. */
@@ -41,31 +58,36 @@ export function montagHeute(jetzt = Date.now()) {
 }
 
 /** Ce qui se voit, sans état : la ligne, ses trois gestes, et sous « Ansehen » les pas à cocher. */
-export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, onUm, onNehmen, onSoSenden = null }) {
+export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, onUm, onNehmen, onSoSenden = null, onGeste = null }) {
   if (!sicht) return null;
-  if (sicht.art === "bester") return (
-    <div className="geld-banner no-print reihe bpvs" data-anker="plan.bester-plan" data-art="bester" role="status">
-      <span className="fns bpvs-satz">✓ {tt(sicht.satz)}</span>
-    </div>);
-  const [kopf, ...rest] = sicht.satz.split(": ");
-  const alleAus = sicht.schritte.length > 0 && sicht.schritte.every((s) => aus.has(s.nr));
+  if (sicht.art === "bester") return (<>
+    <style>{CSS}</style>
+    <div className="bpvs no-print" data-anker="plan.bester-plan" data-art="bester" role="status"><LinienIcon name="check" size={18} /><span>{tt(sicht.satz)}</span></div>
+  </>);
+  const alleAus = sicht.zeilen.length > 0 && sicht.zeilen.every((z) => aus.has(z.id));
+  const tun = <div className="bpvs-tun">
+    <button type="button" className="btn-prim" data-geste="bester-plan-uebernehmen" disabled={alleAus} onClick={onNehmen}>{tt("Übernehmen")}</button>
+    <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="bester-plan-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
+    {onSoSenden && <button type="button" className="btn-ghost" data-geste="bester-plan-so-senden" onClick={onSoSenden}>{tt("So senden")}</button>}
+  </div>;
   return (<>
     <style>{CSS}</style>
-    <div className="geld-banner no-print reihe bpvs" data-anker="plan.bester-plan" data-art="besser" role="status">
-      <span className="fns bpvs-satz"><b>💡 {tt(kopf)}:</b> {tt(rest.join(": "))}</span>
-      <button type="button" className="linkbtn" aria-expanded={auf} data-geste="bester-plan-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
-      <button type="button" className="linkbtn" data-geste="bester-plan-uebernehmen" disabled={alleAus} onClick={onNehmen}>{tt("Übernehmen")}</button>
-      {onSoSenden && <button type="button" className="linkbtn" data-geste="bester-plan-so-senden" onClick={onSoSenden}>{tt("So senden")}</button>}
-    </div>
-    {auf && <div className="bpvs-liste no-print" data-anker="plan.bester-plan-schritte">
-      <ul>{sicht.schritte.map((s) => (
-        <li key={s.nr}><label className={aus.has(s.nr) ? "bpvs-aus" : undefined}>
-          <input type="checkbox" checked={!aus.has(s.nr)} onChange={() => onUm(s.nr)} />
-          <span>{s.fahrzeugId ? <><b>{s.fahrzeug || tt("Fahrzeug")}: </b>{tt(s.text)}{s.person ? <> · {tt("Fahrer")}: {s.person}</> : null}</> : <>{s.person ? <b>{s.person}: </b> : null}{tt(s.text)}</>}
-            {s.offen.length > 0 && <span className="bpvs-offen">{tt("Noch zu bestätigen")}: {s.offen.map((t) => tt(t)).join(" · ")}</span>}</span>
-        </label></li>))}</ul>
-      {sicht.fehlt.length > 0 && <><h4>{tt("Fehlt noch")}</h4>{sicht.fehlt.map((h, i) => <p key={i}>{tt(h.text)}</p>)}</>}
-    </div>}
+    <section className="bpvs no-print" data-anker="plan.bester-plan" data-art="besser" aria-label={tt("Besserer Plan möglich")}>
+      <div className="bpvs-kopf">
+        <div className="bpvs-satz" role="status"><strong className="bpvs-zahl">{sicht.zahl} {tt("besetzt")}</strong><div className="bpvs-text"><b>{tt("Besserer Plan möglich")}</b>{sicht.titel ? <span>{tt(sicht.titel)}</span> : null}</div></div>
+        {auf ? null : tun}
+      </div>
+      {auf && <div className="bpvs-liste" data-anker="plan.bester-plan-schritte">
+        <ul>{sicht.zeilen.map((z) => (
+          <li key={z.id}><label className={aus.has(z.id) ? "bpvs-aus" : undefined}>
+            <input type="checkbox" checked={!aus.has(z.id)} onChange={() => onUm(z.id)} />
+            <span><b>{z.wer}</b> {z.tut.map((t) => tt(t)).join(", ")}<small>{[z.tag, z.zeit, z.ort].filter(Boolean).join(" · ")}</small></span>
+          </label></li>))}</ul>
+        {sicht.klaeren.length > 0 && <><h4>{tt("Noch zu klären")}</h4>{sicht.klaeren.map((k, i) => <div key={i} className="bpvs-klar"><span>{tt(k.text)}</span>
+          {k.geste && onGeste ? <button type="button" className="btn-ghost sm" onClick={() => onGeste(k.geste.view)}>{tt(k.geste.label)}</button> : null}</div>)}</>}
+        {tun}
+      </div>}
+    </section>
   </>);
 }
 
