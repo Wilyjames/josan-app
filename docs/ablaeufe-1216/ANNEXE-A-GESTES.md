@@ -183,7 +183,7 @@ Modules sans écriture propre (UI / lecture / écrans MA qui écrivent via les r
 | assistent | AssistentFrage, HeuteReiter, AuftraegeListe | lernenRepository.js:62/:72, dauerauftragServer.js:33, vollHandelnTueren.js:40 | 4 | - | technique |
 | demo | (aucun écran) | global.js (37 sSet), maB3Palette.js | 2 | - | technique |
 | planspiel1215 | PlanspielTor, Einstellen | host/planspiel.gen.js (1) | 1 | - | technique |
-| unterkunft | UnterkunftBereich (Meldungen) | unterkunftProblemMelden :2573, unterkunftProblemUebernehmen :2654, unterkunftProblemErledigen :2673 | 3 | unterkunft_problem#1,#3,#4 | métier |
+| unterkunft | UnterkunftBereich (Meldungen) | unterkunftProblemMelden :2585, unterkunftProblemUebernehmen :2666, unterkunftProblemErledigen :2685 | 3 | unterkunft_problem#1,#3,#4 | métier |
 | kraftstoff |  | ersetzenMitBetrag :3574 (Beleg ersetzen) | 1 | tankbeleg#2 | métier |
 | ln |  | managementRepository.js lnAblehnungEskalieren :275, lnArtSetzen :1676 | 2 | ln_anforderung#3-4 | métier |
 | verwaltung |  | dokumentRegelSetzen :3747 | 1 | - | technique |

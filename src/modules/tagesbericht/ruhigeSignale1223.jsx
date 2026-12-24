@@ -2,7 +2,7 @@
 // nouvel état ils le refaisaient pendant le rendu (0,3 à 0,5 s au téléphone ×4). AN : ils lisent le dernier état compté (signalStand),
 // et cette enveloppe redessine l'écran dès que le Worker a compté le nouveau. AUS (une des clés éteinte) : l'écran seul, comme hier.
 import { useEffect } from "react";
-import { jumeauSignaleAn } from "../../lib/zwilling/katalogTor.js";
+import { jumeauSignaleAn } from "../../lib/zwilling/jumeauSchalter.js";
 import { useAppStand, heuteIso } from "../v2/anschluss/QuellenBand.jsx";
 import { laufRuhigAn, signalStandHoeren, useLaufRuhig } from "../v2/anschluss/laufRuhig1223.js";
 

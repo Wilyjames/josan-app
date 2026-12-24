@@ -137,7 +137,7 @@ export const AKTION_LABEL = {
   // PLANSPIEL 1222 (plan1222/hand) : ce que la personne fait depuis la ville, et ce qu'elle reprend
   uebernahme_begonnen: "Entscheidung übernommen", uebernahme_fertig: "Übernahme abgeschlossen", planspiel_geste: "Im Digitalen Zwilling ausgeführt", planspiel_geste_zurueck: "Im Digitalen Zwilling zurückgenommen", szenario_uebernommen: "Szenario aus dem Digitalen Zwilling übernommen", szenario_zurueckgenommen: "Szenario aus dem Digitalen Zwilling zurückgenommen",
   artikel_geaendert: "Artikel geändert",
-  artikel_geloescht: "Artikel gelöscht", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
+  artikel_geloescht: "Artikel gelöscht", artikel_wiederhergestellt: "Artikel wiederhergestellt", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
   au_nachgereicht: "Krankmeldung nachgereicht",
   aufgabe_abgelehnt: "Aufgabe abgelehnt (Dispo-Nachricht ohne Recht)",
   aufgabe_angelegt: "Aufgabe angelegt",
@@ -407,7 +407,7 @@ export const AKTION_LABEL = {
   qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen", qm_nachgefasst: "QM hat nachgefasst", // SIM5 O6 : mon code (audit/nachfassenRepository.js:117) manquait a la table (k1676 ②). J y avais aussi mis aus_schicht_behalten, que la clause nomme avec le mien — le train 3 le porte maintenant en l.1294, mieux dit que moi (« Beim Austritt in der Schicht behalten ») : je RETIRE le mien plutot que de laisser deux autorites pour un mot.
   // 08.10.2026 · clause 396 — L'AUDIT-MAPPE (data/repositories/auditMappe.js) :
   // ouvrir, tirer le périmètre, constater à la main, saisir la Gleissicherung.
-  auditmappe_angelegt: "Audit-Mappe angelegt", auditmappe_rahmen: "Rahmen der Audit-Mappe festgelegt",   // P82 (M2, 11.11.2026 · source 57be28b84c) : le CADRE de la Mappe — le type d'audit (AUDIT_ARTEN) et les exigences visées (codes de la matrice DB) — posé au premier pas du parcours guidé ou corrigé plus tard ; émetteur data/repositories/auditMappe.js:463 (`rahmenSetzen`), parcours sous interrupteur AUS
+  auditmappe_angelegt: "Audit-Mappe angelegt", auditmappe_rahmen: "Rahmen der Audit-Mappe festgelegt", auditmappe_paket: "Nachweis-Paket der Audit-Mappe fertig",   // P82 (M2, 11.11.2026 · source 57be28b84c) : le CADRE de la Mappe — le type d'audit (AUDIT_ARTEN) et les exigences visées (codes de la matrice DB) — posé au premier pas du parcours guidé ou corrigé plus tard ; émetteur data/repositories/auditMappe.js:463 (`rahmenSetzen`), parcours sous interrupteur AUS
   auditmappe_umfang: "Umfang der Audit-Mappe festgelegt",
   auditmappe_befund: "Kettenglied der Audit-Mappe festgehalten",
   auditmappe_gleis: "Gleissicherung der Audit-Mappe erfasst",
@@ -438,6 +438,7 @@ export const AKTION_LABEL = {
   // 27.10.2026 R3.3 : zweite gleiche MA-Meldung ergaenzt den offenen Fall (Inhaber-Entscheid).
   nichtkonformitaet_ergaenzt: "Nichtkonformität ergänzt",
   nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
+  nichtkonformitaet_massnahme_ergebnis: "Ergebnis der Maßnahme eingetragen",
   nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
   nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
   nichtkonformitaet_geschlossen: "Nichtkonformität geschlossen",
@@ -567,7 +568,7 @@ export const AKTION_LABEL = {
   fahrzeug_anfrage_gestellt: "Fahrzeug angefragt",
   fahrzeug_angelegt: "Fahrzeug angelegt",
   fahrzeug_dokument_angelegt: "Fahrzeugdokument angelegt",
-  fahrzeug_dokument_geloescht: "Fahrzeugdokument gelöscht",
+  fahrzeug_dokument_geloescht: "Fahrzeugdokument gelöscht", fahrzeug_dokument_wiederhergestellt: "Fahrzeugdokument wiederhergestellt", fahrzeug_wiederhergestellt: "Fahrzeug wiederhergestellt",
   fahrzeug_ereignis_angelegt: "Fahrzeugereignis angelegt",
   fahrzeug_ereignis_geaendert: "Fahrzeugereignis geändert",
   fahrzeug_ereignis_geloescht: "Fahrzeugereignis gelöscht",
@@ -638,7 +639,7 @@ export const AKTION_LABEL = {
   kette_schritt_zurueckgezogen: "Ketten-Schritt zurückgezogen",
   kfz_kosten_erfasst: "Fahrzeugkosten erfasst",
   kfz_kosten_geaendert: "Fahrzeugkosten geändert",
-  kfz_kosten_geloescht: "Fahrzeugkosten gelöscht",
+  kfz_kosten_geloescht: "Fahrzeugkosten gelöscht", kfz_kosten_wiederhergestellt: "Fahrzeugkosten wiederhergestellt",
   klaerung_abgeschlossen: "Klärung abgeschlossen",
   klaerung_beantwortet: "Klärung beantwortet",
   klaerung_gefragt: "Klärung angefragt",
@@ -721,7 +722,7 @@ export const AKTION_LABEL = {
   lohnklaerung_geklaert: "Fall als entschieden markiert",
   lohnklaerung_verworfen: "Fall verworfen",
   lohnklaerung_verwerfen_zurueckgenommen: "Fall wieder geöffnet",
-  material_dashboard_zurueckgesetzt: "Material-Übersicht zurückgesetzt",
+  material_dashboard_zurueckgesetzt: "Material-Übersicht zurückgesetzt", material_dashboard_wiederhergestellt: "Material-Übersicht wiederhergestellt",
   medizinisch_geoeffnet: "Medizinische Akte geöffnet",
   mitarbeiter_angelegt: "Mitarbeiter angelegt",
   mitarbeiter_entfernt: "Mitarbeiter entfernt",
@@ -807,7 +808,7 @@ export const AKTION_LABEL = {
   psa_bestellung_geaendert: "PSA-Bestellung geändert",
   psa_bestellung_geliefert: "PSA-Bestellung geliefert",
   psa_bestellung_geloescht: "PSA-Bestellung gelöscht",
-  psa_bestand_ausgabe: "PSA-Ausgabe aus dem Bestand gebucht", psa_bestand_ausgabe_storniert: "PSA-Ausgabe aus dem Bestand storniert",   // M9 (01.12) : verwaltung/psaAusgabeBestand.js l.183 (hier : repli brut, k1676 ②)
+  psa_bestand_ausgabe: "PSA-Ausgabe aus dem Bestand gebucht", psa_bestand_ausgabe_storniert: "PSA-Ausgabe aus dem Bestand storniert", ausgangsdokument_archivierung_zurueckgenommen: "Archivierung eines Dokuments zurückgenommen", ausgangsdokument_fassung_zurueckgenommen: "Neue Fassung eines Dokuments zurückgenommen", ausgangsdokument_unterschrift_zurueckgenommen: "„Unterschrieben“ eines Dokuments zurückgenommen", dokument_anforderung_zurueckgenommen: "Anforderung eines Dokuments zurückgenommen", dokument_pruefung_zurueckgenommen: "Prüfung eines Dokuments zurückgenommen", erloes_schicht_wiederhergestellt: "Rechnungsnummern der Schichten wiederhergestellt", klaerung_wieder_offen: "Klärung wieder offen", klaerung_zurueckgenommen: "Klärung zurückgenommen", ln_anfrage_wieder_offen: "LN-Anforderung wieder offen", ln_anfrage_zurueckgenommen: "LN-Anforderung zurückgenommen", ln_kw_oeffnung_zurueckgenommen: "Öffnung der Woche zurückgenommen", ln_phase_wiederhergestellt: "Phase des Leistungsnachweises wiederhergestellt", ln_prioritaet_zurueckgesetzt: "Priorität im Postfach zurückgesetzt", ln_zeitraum_wiederhergestellt: "Zeitraum des Leistungsnachweises wiederhergestellt", nichtkonformitaet_bewertung_zurueckgenommen: "Bewertung einer Nichtkonformität zurückgenommen", nichtkonformitaet_erfassung_zurueckgenommen: "Erfassung einer Nichtkonformität zurückgenommen", nichtkonformitaet_korrektur_wieder_offen: "Korrektur einer Nichtkonformität wieder offen", psa_rueckbuchung_zurueckgenommen: "Rückbuchung in den PSA-Bestand zurückgenommen", qm_nachfassen_zurueckgenommen: "Nachfassen des QM zurückgenommen",   /* A1 24.12 : die Rückwege (rueckweg1224.js) */   // M9 (01.12) : verwaltung/psaAusgabeBestand.js l.183 (hier : repli brut, k1676 ②)
   qr_einzel_kategorie_gesetzt: "QR-Kategorie gesetzt",
   re_gesetzt: "Rechnungsnummer gesetzt",
   rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet", erloes_schicht_zugeordnet: "Rechnung der Schicht zugeordnet (Erlös)", erloes_schicht_entfernt: "Rechnung von der Schicht entfernt (Erlös)",   // QCM A1 · K1-ERLOES
@@ -924,7 +925,7 @@ export const AKTION_LABEL = {
   verdraengt: "Vom Schwarzen Brett verdrängt",
   versicherung_angelegt: "Versicherung angelegt",
   versicherung_geaendert: "Versicherung geändert",
-  versicherung_geloescht: "Versicherung gelöscht",
+  versicherung_geloescht: "Versicherung gelöscht", versicherung_wiederhergestellt: "Versicherung wiederhergestellt",
   vertrag_angelegt: "Vertrag angelegt",
   vertrag_beendet: "Vertrag beendet",
   vertrag_geaendert: "Vertrag geändert",
@@ -1266,7 +1267,7 @@ export const AKTION_LABEL = {
   empfang_zurueckgezogen: "Zusage zur Fahrgemeinschaft zurückgezogen",
   // 11.09.2026 · VT2609 : le refus d'un passager (« Kann nicht mitfahren ») a sa porte et son mot.
   mitfahrt_abgesagt: "Mitfahrt abgesagt — Fahrgemeinschaft zu überarbeiten",
-  fahrt_wiederhergestellt: "Fahrt wiederhergestellt",
+  fahrt_wiederhergestellt: "Fahrt wiederhergestellt", vorschlag_wiederhergestellt: "Vorschlag wiederhergestellt",
   fahrzeug_protokoll_widerrufen: "Fahrzeug-Protokoll widerrufen",
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
   ln_entkoppelt: "Leistungsnachweis entkoppelt",

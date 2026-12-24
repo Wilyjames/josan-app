@@ -19,6 +19,7 @@ import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser
 import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
 import { nachfrageFuer } from "./nachfrage1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
+import { zwillingDazu } from "../../gesprochenZwilling1224.js"; import { zwillingZeile, ZWILLING_QUELLE } from "./leser/zwilling.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
 export const FRISCH_MS = 60000;
@@ -138,6 +139,7 @@ function zurPerson(a, wer, nachPerson) {
 }
 
 /** La réponse d'une question déjà comprise (le catalogue et le jumeau l'appellent aussi avec leurs propres cases). */
+const EIGENE_LISTE = new Set(["fuel-f1", "pro-f5"]);
 export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const f = f0.id === "dok-f3" && kontext && kontext.drole === "verwaltung" && f0.zeit && !f0.zeit.genannt && f0.zeit.heute ? { ...f0, verlaufSeit: plusTage(f0.zeit.heute, -30) } : f0;   // Recht 6 : ohne genannte Zeit die letzten 30 Tage, nicht nur gestern (A6)
   const L = LESER[f.id], k = KATALOG.get(f.id);
@@ -147,7 +149,8 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
   if (f.offen && !(L.zuZweit && L.zuZweit.test(f.text))) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
-  for (const [namen, muss] of [[liste(L.braucht), true], [liste(L.gern), false]]) for (const n of namen) {
+  const zwDazu = kontext && kontext.drole && !f.id.startsWith("zw-") && EIGENE_LISTE.has(f.id) ? zwillingDazu(f.roh || f.text) : null;   // die eigene Liste zuerst, dann eine Zeile vom Zwilling
+  for (const [namen, muss] of [[liste(L.braucht), true], [[...liste(L.gern), ...(zwDazu ? [ZWILLING_QUELLE[zwDazu]] : [])], false]]) for (const n of namen) {
     if (L.gernNur && L.gernNur[n] && !L.gernNur[n].includes(kontext && kontext.drole)) { q[n] = null; continue; }   // eine Quelle nur für die genannten Profile : die anderen warten nicht auf sie
     const w = U && !(welt.fragen && welt.fragen[n]) && U.fehlt(n, f.zeit ? zeitraum(f) : null) ? null : quelleLesen(n, f, welt, ms);
     if (w === undefined) fehlt.push(n); else if (w === null && muss) tot.push(n);
@@ -173,6 +176,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const teile = U && a ? [...new Set([...liste(L.braucht), ...liste(L.gern)].map((n) => U.teil(n)).filter(Boolean))] : [];
   if (teile.length && NG && !NG.has(`teil:${f.id}`)) return nochEinmal([...liste(L.braucht), ...liste(L.gern)].filter((n) => U.teil(n)), `teil:${f.id}`);   // ein Teil fehlt : Josan holt ihn, bevor er eine Zahl nennt, die falsch sein kann
   if (teile.length) a = { ...a, ...(NG ? { nochmal: f.roh || f.text } : {}), grenze: [`Gerade nicht gelesen: ${teile.join(", ")}. Die Zahl kann deshalb falsch sein.`, a.grenze].filter(Boolean).join(" ") };
+  if (zwDazu && a && !a.rueckfrage) a = { ...a, grenze: [a.grenze, zwillingZeile(zwDazu, q)].filter(Boolean).join(" ") };
   const jetztKarten = wasJetzt(f.id, a, x.drole);
   const loesung = jetztKarten.length && !a.nachfrage && !a.nochmal ? loesungFuer(f.id, a, { kontext, titel: L.titel, morgen: datum(plusTage(x.heute, 1)), tag: datum((f.zeit && f.zeit.genannt === "tag" && f.zeit.tag) || x.heute) }) : null;   // ZWILLING-SMART-1 24.12 (josan:loesung_knopf_1224) : der Knopf, der es löst
   return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}), ...(loesung ? { nachfrage: loesung } : {}) }, stand || jetzt.toISOString());

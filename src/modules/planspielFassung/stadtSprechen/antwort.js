@@ -11,6 +11,7 @@ import { fallVon, faelleVon, PN } from '../josan/stadt.js'
 import { wegTitel, std, NUR_GERECHNET } from '../josan/antwort.js'
 import { plusTage } from '../josan/frage.js'
 import { gefahrMerken } from './frage.js'
+import { wegUebernehmen } from './wegUebernehmen.js'
 
 const L = (x) => (Array.isArray(x) ? x : [])
 const WT = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }, wt = (iso) => new Date(iso + 'T12:00:00Z').getUTCDay()
@@ -90,10 +91,11 @@ function karte(s, f, weg, mitTag) {
 
 /**
  * @param q { art: 'gefahr', tag, zeig } (frage.js#sprechenLesen) ; `b` : les blocs de la ville (josan/lesung.js) ; `rechne` : la question au moteur de la ville
+ * @param o.uebernehmen ce profil écrit au plan et la feuille « Übernehmen » est là : le meilleur Weg a son bouton (wegUebernehmen.js)
  * @param o.heute « JJJJ-MM-TT » (Berlin), le jour de la lecture
  * @returns la forme que l'assistant affiche, ou null (un jour hors de la semaine lue : Josan répond comme hier)
  */
-export async function gefahrAntwort(q, b, rechne, { heute }) {
+export async function gefahrAntwort(q, b, rechne, { heute, uebernehmen = false }) {
   const so = sonntagVon(heute); if (q.tag && (q.tag < heute || q.tag > so)) return null   // la ville joue d'aujourd'hui à dimanche
   const alle = gefahrVon(b)
   if (!alle) return { sprache: 'de', art: 'antwort', saetze: [satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann nicht sagen, was in Gefahr ist.')], gesten: [], vorschlaege: [{ text: 'Noch einmal lesen', frage: q.roh || 'Was ist diese Woche gefährlich?' }] }
@@ -104,10 +106,11 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
   // « Mach weiter » (q.ab) : la Schicht suivante de la même liste, une seule carte ; la liste finie se dit
   const ab = q.ab || 0; gefahrMerken({ tag: q.tag, zeig: q.zeig, ab: Math.min(ab, l.length) })
   if (ab >= l.length) return { sprache: 'de', art: 'antwort', saetze: [satz(l.length === 1 ? `Das war die einzige Schicht in Gefahr, ${klein(wann)}.` : `Das waren alle ${l.length} Schichten in Gefahr, ${klein(wann)}.`)], gesten: [haus], zeig: null, vorschlaege: [] }
-  const h = summe(l), zeig = l.slice(ab, ab + (ab ? 1 : MAX)), s = [], gesten = [], da = new Set(); let tun = null
+  const h = summe(l), zeig = l.slice(ab, ab + (ab ? 1 : MAX)), s = [], gesten = [], da = new Set(); let tun = null, nehmen = null
   for (const x of zeig) {
     const f0 = x.fall ? fallVon(b.D2, x.fall) : null, f = f0 && sicht.includes(f0) ? f0 : null   // un cas que ce profil ne voit pas : la Schicht se dit, le cas non
     const weg = f ? await besterWeg(f, b, rechne) : null; if (!tun) { const t = tunVon(x, f, weg, b.D1); if (t) tun = { ...t, satz: x === zeig[0] ? t.dort : t.satz } }   // la première Schicht qui a un Weg : la phrase nomme le jour et le lieu
+    if (uebernehmen && !nehmen && weg && weg.o) { const g = wegUebernehmen(f, weg.o, b); if (g) nehmen = { id: 'weg_uebernehmen', art: 'zwilling', ziel: { uebernehmen: g }, text: x === zeig[0] ? 'Besten Weg übernehmen' : `Besten Weg übernehmen: ${x.bn}` } }
     s.push({ text: '', block: BLOCK, karte: karte(x, f, weg, !q.tag) })
     if (f && !da.has(f.id)) { da.add(f.id); gesten.push({ id: 'zwilling', art: 'zwilling', ziel: { fall: f.id }, text: `Im Digitalen Zwilling öffnen: ${f.ti}` }) }
   }
@@ -122,7 +125,7 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
     ...(ohneFaelle ? [grenze(b.liestNoch ? 'Ich lese die Fälle noch. Gleich steht hier mehr.' : 'Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : []),
     ...(tun ? [{ text: tun.satz }] : []),   // la question finit la phrase : dite à voix haute, le micro se rouvre (unterwegs.js#fragtZurueck) et « Mach das » ou « Ja » suffit ; « dort » = la Schicht nommée dans « Zuerst »
     ...(ab ? [] : [grenze('Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.')]), grenze(NUR_GERECHNET),
-  ], gesten, zeig: q.zeig ? gesten[0].ziel : null,
+  ], gesten: nehmen ? [nehmen, ...gesten] : gesten, zeig: q.zeig ? gesten[0].ziel : null,
     // « Mach das », « Ja », « ok » : unterwegs.js#antwortDarauf prend la première proposition qui commence par « Ja » d'une réponse `kurz`
     ...(tun ? { kurz: true } : {}),
     vorschlaege: [...(tun ? [{ text: tun.text, frage: tun.frage }] : []), ...(ohneFaelle && q.roh && !b.liestNoch ? [{ text: 'Noch einmal lesen', frage: q.roh }] : []), { text: 'Wer kann einspringen?', frage: `Wer kann am ${T(erste.tag)} auf ${erste.bn} einspringen?` }, ...(l.length > ab + 1 ? [{ text: 'Weiter: nächste Schicht', frage: 'Mach weiter' }] : [])] }

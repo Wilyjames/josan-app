@@ -15,7 +15,9 @@
 // ============================================================
 import { grundVon, wer } from "../wer.js";
 import { fahrgemeinschaftRepository, fgVorschlagRepository, fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../../../modules/fahrgemeinschaft/repository.js";
+import { vorschlagKorb, vorschlagKorbAn } from "../../../modules/fahrgemeinschaft/vorschlagKorb1224.js";
 import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
+import { fuhrparkPapierkorb, papierkorbAn } from "../../../modules/fuhrpark/papierkorb1224.js"; import { materialPapierkorb, papierkorbAn as materialKorbAn } from "../../../modules/material/papierkorb1224.js";
 import { fuhrparkAbzugTuer } from "../../../modules/fuhrpark/abzugTuer.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { lexofficeAbgleichen, lexofficeFreigeben, lexofficeErneutFreigeben } from "../../../modules/kraftstoff/lexofficeStatus.js";
@@ -44,6 +46,25 @@ export const RES_GRUENDE = Object.freeze({
 const G = RES_GRUENDE;
 const nur = (grund, deckel = 1) => ({ deckel, deckelGrund: grund });
 const drei = (entwurf, ausfuehren) => ({ entwurf, deckel: 3, deckelGrund: UNWIDERRUF, ausfuehren });
+/**
+ * JUMEAU-3 (24.12.2026) — supprimer au Fuhrpark a son retour dès que la corbeille est allumée (fuhrpark:papierkorb_1224) : 4 ; sans elle
+ * la suppression reste sans retour : 3, avec Ja. `ausfuehren` rend le rangement lu à l'instant : « Rückgängig » ne ressort que ce que CE pas a rangé.
+ */
+const mitKorb = (art, loeschen) => ({ entwurf: (c) => ({ id: txt(c.id), rolle: r0(c) }), deckelFuer: () => (papierkorbAn() ? 4 : 3), deckelFuerGrund: UNWIDERRUF,
+  ausfuehren: async (e, ctx) => { await loeschen(e, ctx);
+    const satz = papierkorbAn() ? (await fuhrparkPapierkorb.papierkorb()).find((x) => x.id === e.id && x.art === art) : null;
+    return { id: e.id, ...(satz ? { geloeschtAm: satz.geloeschtAm } : {}) }; },
+  rueckgaengig: async (e, ctx, erg) => {
+    const satz = erg && erg.geloeschtAm ? (await fuhrparkPapierkorb.papierkorb()).find((x) => x.id === e.id && x.art === art) : null;
+    if (!satz || satz.geloeschtAm !== erg.geloeschtAm) throw new Error("Nicht mehr im Papierkorb: nichts zurückgenommen.");
+    await fuhrparkPapierkorb.wiederherstellen({ id: e.id, art, grund: RUECK, akteur: wer(ctx), rolle: e.rolle }); } });
+/** JUMEAU-3 (24.12.2026) — le même au Material (material:papierkorb_1224) : l'article avec ses mouvements, ou le journal entier. */
+const matKorb = (art, entwurf, loeschen) => ({ entwurf, deckelFuer: () => (materialKorbAn() ? 4 : 3), deckelFuerGrund: UNWIDERRUF,
+  ausfuehren: async (e, ctx) => { const alt = materialKorbAn() ? (await materialPapierkorb.papierkorb()).map((x) => x.id + x.geloeschtAm) : [], r = await loeschen(e, ctx);
+    const satz = materialKorbAn() ? (await materialPapierkorb.papierkorb()).find((x) => x.art === art && !alt.includes(x.id + x.geloeschtAm) && (!e.id || x.id === e.id)) : null;
+    return { ...r, ...(satz ? { korbId: satz.id, geloeschtAm: satz.geloeschtAm } : {}) }; },
+  rueckgaengig: async (e, ctx, erg) => { if (!erg || !erg.korbId) throw new Error("Nicht mehr im Papierkorb: nichts zurückgenommen.");
+    await materialPapierkorb.wiederherstellen({ id: erg.korbId, geloeschtAm: erg.geloeschtAm, grund: RUECK, akteur: wer(ctx) }); } });
 /** Un champ d'un patch (aendern(id, patch)) : { id, feld, wert } → { [feld]: wert } ; jamais un champ vide. */
 const feld = (c) => ({ id: txt(c.id), feld: txt(c.feld), wert: c.wert == null ? "" : String(c.wert) });
 const patch = (e) => { if (!e.feld) throw new Error("Feld fehlt"); return { [e.feld]: e.wert }; };
@@ -114,7 +135,10 @@ export const RES_REPRISE = Object.freeze({
   "rs.fahrgemeinschaft.ablauf.storno.stornoKaskade": nur(G.OBJEKT, 2),
   "rs.fahrgemeinschaft.ablauf.vorschlag.speichern": nur(G.OBJEKT, 2),
   "rs.fahrgemeinschaft.ablauf.vorschlag.bestaetigen": nur(G.OBJEKT, 2),
-  "rs.fahrgemeinschaft.ablauf.vorschlag.entfernen": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await fgVorschlagRepository.entfernen(e.id, wer(ctx), grundVon(ctx)); return { id: e.id }; }),
+  "rs.fahrgemeinschaft.ablauf.vorschlag.entfernen": { entwurf: (c) => ({ id: txt(c.id) }), deckelFuer: () => (vorschlagKorbAn() ? 4 : 3), deckelFuerGrund: UNWIDERRUF,   // fahrgemeinschaft:vorschlag_korb_1224
+    ausfuehren: async (e, ctx) => { if (!vorschlagKorbAn()) { await fgVorschlagRepository.entfernen(e.id, wer(ctx), grundVon(ctx)); return { id: e.id }; }
+      return { id: e.id, geloeschtAm: await vorschlagKorb.entfernen(e.id, wer(ctx), grundVon(ctx)) || "" }; },
+    rueckgaengig: async (e, ctx, erg) => { await vorschlagKorb.wiederherstellen({ id: e.id, geloeschtAm: (erg && erg.geloeschtAm) || "-", grund: RUECK, akteur: wer(ctx) }); } },
   // ================= Fuhrpark =================
   "rs.fuhrpark.ablauf.anfrage.anfrageZuordnen": nur(G.OBJEKT, 2),
   "rs.fuhrpark.ablauf.anfrage.fahrzeugAnfrageErledigen": drei((c) => ({ id: txt(c.id), antwort: txt(c.antwort), entscheidung: txt(c.entscheidung) || null, rolle: r0(c) }),
@@ -122,15 +146,15 @@ export const RES_REPRISE = Object.freeze({
   "rs.fuhrpark.ablauf.einstellungen.einstellungenSpeichern": nur(G.OBJEKT, 2),
   "rs.fuhrpark.ablauf.einstellungen.versicherungSpeichern": nur(G.OBJEKT, 2),
   "rs.fuhrpark.ablauf.einstellungen.kfzKostenSpeichern": nur(G.OBJEKT, 2),
-  "rs.fuhrpark.ablauf.einstellungen.versicherungLoeschen": drei((c) => ({ id: txt(c.id), rolle: r0(c) }), async (e, ctx) => { await fuhrparkRepository.versicherungLoeschen({ id: e.id, grund: grundVon(ctx), rolle: e.rolle }); return { id: e.id }; }),
-  "rs.fuhrpark.ablauf.einstellungen.kfzKostenLoeschen": drei((c) => ({ id: txt(c.id), rolle: r0(c) }), async (e, ctx) => { await fuhrparkRepository.kfzKostenLoeschen({ id: e.id, grund: grundVon(ctx), rolle: e.rolle }); return { id: e.id }; }),
+  "rs.fuhrpark.ablauf.einstellungen.versicherungLoeschen": mitKorb("versicherung", (e, ctx) => fuhrparkRepository.versicherungLoeschen({ id: e.id, grund: grundVon(ctx), rolle: e.rolle, akteur: wer(ctx) })),
+  "rs.fuhrpark.ablauf.einstellungen.kfzKostenLoeschen": mitKorb("kosten", (e, ctx) => fuhrparkRepository.kfzKostenLoeschen({ id: e.id, grund: grundVon(ctx), rolle: e.rolle, akteur: wer(ctx) })),
   "rs.fuhrpark.ablauf.flotte.fuehrerscheinSetzen": nur(G.VOR_ORT),
   "rs.fuhrpark.ablauf.flotte.speichern": nur(G.OBJEKT, 2),
   "rs.fuhrpark.ablauf.flotte.fahrzeugDokumentAnlegen": nur(G.DATEI),
-  "rs.fuhrpark.ablauf.flotte.fahrzeugDokumentLoeschen": drei((c) => ({ id: txt(c.id), rolle: r0(c) }), async (e, ctx) => { await fuhrparkRepository.fahrzeugDokumentLoeschen({ id: e.id, grund: grundVon(ctx), rolle: e.rolle }); return { id: e.id }; }),
+  "rs.fuhrpark.ablauf.flotte.fahrzeugDokumentLoeschen": mitKorb("dokument", (e, ctx) => fuhrparkRepository.fahrzeugDokumentLoeschen({ id: e.id, grund: grundVon(ctx), rolle: e.rolle, akteur: wer(ctx) })),
   "rs.fuhrpark.ablauf.flotte.tuevNeuEintragen": nur(G.VOR_ORT),
   "rs.fuhrpark.ablauf.flotte.protokollWiderrufen": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await fuhrparkRepository.protokollWiderrufen(e.id, grundVon(ctx), wer(ctx)); return { id: e.id }; }),
-  "rs.fuhrpark.ablauf.flotte.loeschen": drei((c) => ({ id: txt(c.id), rolle: r0(c) }), async (e, ctx) => { await fuhrparkRepository.loeschen(e.id, wer(ctx), { rolle: e.rolle, grund: grundVon(ctx) }); return { id: e.id }; }),
+  "rs.fuhrpark.ablauf.flotte.loeschen": mitKorb("fahrzeug", (e, ctx) => fuhrparkRepository.loeschen(e.id, wer(ctx), { rolle: e.rolle, grund: grundVon(ctx) })),
   "rs.fuhrpark.ablauf.reparaturAbschluss.panneStatusSetzen": nur(G.VOR_ORT),
   "rs.fuhrpark.ablauf.reparaturFreigabe.reparaturFreigeben": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await fuhrparkRepository.panneStatusSetzen(e.id, { panneStatus: "freigegeben", akteur: wer(ctx) }); return { id: e.id }; }),
   "rs.fuhrpark.ablauf.schaden.ereignisSpeichern": nur(G.VOR_ORT),
@@ -199,7 +223,7 @@ export const RES_REPRISE = Object.freeze({
     ausfuehren: async (e, ctx) => { const a = ((await materialRepository.uebersicht()).inventar || []).find((x) => x && txt(x.id) === e.id); if (!a) throw new Error("Artikel nicht gefunden");
       const vorher = a.verbrauchsart == null ? null : a.verbrauchsart; await materialRepository.verbrauchsartSetzen(e.id, e.art, { wer: wer(ctx), rolle: e.rolle }); return { id: e.id, art: e.art, vorher }; },
     rueckgaengig: async (e, ctx, erg) => { nurMit(erg, "vorher"); await materialRepository.verbrauchsartSetzen(e.id, erg.vorher, { wer: wer(ctx), rolle: e.rolle, grund: RUECK }); } },
-  "rs.material.ablauf.katalog.inventarLoeschen": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await materialRepository.inventarLoeschen(e.id, grundVon(ctx), wer(ctx)); return { id: e.id }; }),
+  "rs.material.ablauf.katalog.inventarLoeschen": matKorb("artikel", (c) => ({ id: txt(c.id) }), async (e, ctx) => { await materialRepository.inventarLoeschen(e.id, grundVon(ctx), wer(ctx)); return { id: e.id }; }),
   "rs.material.ablauf.miete.mieteSpeichern": nur(G.OBJEKT, 2),
   "rs.material.ablauf.miete.mieteRueckgabeBestaetigen": nur(G.VOR_ORT),
   "rs.material.ablauf.miete.mieteArchivieren": paar((c) => ({ id: txt(c.id), rolle: r0(c) }),
@@ -213,7 +237,7 @@ export const RES_REPRISE = Object.freeze({
   "rs.material.ablauf.rueckgabe_pruefung.defektErledigen": nur(G.VOR_ORT),
   "rs.material.ablauf.system.demoSaeen": nur(G.DEMO),
   "rs.material.ablauf.uebergabe_nachsorge.annahmeKorrigieren": nur(G.VOR_ORT),
-  "rs.material.ablauf.uebergabe_nachsorge.chefin.bewegungenLeeren": drei(() => ({}), async (e, ctx) => { await materialRepository.bewegungenLeeren(wer(ctx), GRUND); return {}; }),
+  "rs.material.ablauf.uebergabe_nachsorge.chefin.bewegungenLeeren": matKorb("journal", () => ({}), async (e, ctx) => { await materialRepository.bewegungenLeeren(wer(ctx), GRUND); return {}; }),
   "rs.material.ablauf.verbrauch.verbrauchBuchen": nur(G.VOR_ORT),
   "rs.material.ablauf.verbrauch.verbrauchZuruecknehmen": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await materialRepository.verbrauchZuruecknehmen(e.id, grundVon(ctx), wer(ctx)); return { id: e.id }; }),
   "rs.material.ablauf.verbrauch.nichtErhaltenZuruecknehmen": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await materialRepository.nichtErhaltenZuruecknehmen(e.id, grundVon(ctx), wer(ctx)); return { id: e.id }; }),

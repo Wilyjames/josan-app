@@ -212,6 +212,6 @@ describe("③ R6-Notizen", () => {
     am("2027-01-05", () => {
       expect(firmenSeaue({ ...arg, periode: "jahr", anker: "2026-12-10" })[AZK_SEAU], "Dezember abgeschlossen").toBe(300);
     });
-    expect(lies("../../statistik/logic.js")).toContain('azk: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)"');
+    expect(lies("../../statistik/logic.js")).toContain('azk: "AZK-Geld (abgeschlossene Monate, Grundlohn, ohne Baustelle)"');
   });
 });

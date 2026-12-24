@@ -103,7 +103,9 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
         ["ohne Funktion: ", "ohne_funktion: "],   // A3 (23.12) : le nom de code ne se montre pas
       ].reduce((h, [neu, alt]) => h.replace(neu, alt), nameVorher(html))
         // 24.12 (A6) : Stundenlöhne au téléphone, chaque champ porte son nom ; dans ces trois tableaux seulement, l'étiquette et la classe d'une case vide.
-        .replace(/<div class="table-scroll tarif-matrix">[\s\S]*?<\/table>/g, (tab) => tab.replace(/ data-lbl="[^"]*"/g, "").replace(/ tm-leer"/g, '"'));
+        .replace(/<div class="table-scroll tarif-matrix">[\s\S]*?<\/table>/g, (tab) => tab.replace(/ data-lbl="[^"]*"/g, "").replace(/ tm-leer"/g, '"'))
+        // 24.12 (FONCTIONS-1) : chaque champ de paie porte une marque invisible, pour que « 397:30 » ouvre le champ exact ; rien d'autre ne bouge.
+        .replace(/ data-lohnfeld="[^"]*"/g, "");
       if (sha(hier) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté
       expect(hier.length).toBe(soll.laenge);
       expect(sha(hier)).toBe(soll.sha);
