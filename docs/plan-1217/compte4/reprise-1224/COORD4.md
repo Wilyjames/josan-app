@@ -102,3 +102,10 @@ Kompass par sorte (pas « quatre groupes ») · tables au téléphone exactement
 - **MA-3** : 92ea98bc854, `tank:beleg_ausgang_1224` éteinte, pas à poser. **MA-TELEFON** : af8899afe1f, essais à finir. **CSS-TELEFON** : b4806b14fc5 (boutons finaux), aucun essai. **MA-2** : 6a2d617c2dd, brouillon.
 - **A5** : ee42844390c à poser. Mois du Lohn : 1589e9bfa6f le met à 1 347 px ; tranché : il part, puis la place exacte du 22.12. (1 065). Conflit à résoudre sur `listenBox1224.js`.
 - Aucun rappel ne tourne plus chez moi.
+
+## Derniers mots, 10:14 : toutes les pages sont là, S2 comprise
+- **TROU, à donner à MA-3 en premier** : Tankbeleg en panne. Avec a8a670e55b1 et le serveur en 503, le Beleg n'est pas gardé et l'app dit à tort « Monat 2026-12 ist abgeschlossen » (MA-RECETTE). MA-3 le reprend sur 92ea98bc854, avec MA-2.
+- **J9, à donner à MA-1** : Heute dit « Krank gemeldet · Gesendet um … » alors que la Krankmeldung est encore sur le téléphone ; et la date « 2026-12-27 » dans « Was sich für dich geändert hat ».
+- **Z3** : c457ba53f02 n'est **pas vert** (11 fichiers rouges à comparer, parties 7 et 8 à finir) : ne pas poser. Ses comparaisons avec le 22.12. (Fuhrpark, Koordination, Kraftstoff) sont à refaire ; ceea9d6525e est confirmé par RECETTE.
+- **S2** : be91c3880f6 et 38cef096a40 finis ; pannes module par module, `c4/s2-panne-1224` @ 2da0253ddf4 : 15 sources sur 29, faux zéros listés, rien de corrigé.
+- **MA-RECETTE** : « An das Team des Tages » n'était pas perdu.
