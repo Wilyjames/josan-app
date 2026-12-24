@@ -66,6 +66,9 @@ export function neuUntenCss() {
     if (spalte) z.push(`${C} ${box}{display:flex;flex-direction:column}`);
     z.push(`${C} ${box}>:is(${neu}){order:1}`);
   }
+  // Durchführung (24.12, Chef : « tu me les remets ») : « gesammelt feststellen » est un geste de travail, sa carte garde sa place
+  // au-dessus des « Beendete Schichten ». Sans son bouton, elle informe seulement : en bas, comme les autres.
+  z.push(`${C} .kf-lt>${A("zwilling.durchfuehrung-abgleich")}:has(${A("zwilling.gesammelt-feststellen")}){order:0}`);
   z.push(`${L}>:is(${A("entlasten.gruss", "lage.kopf")}){order:-2}`);
   z.push(`${L}>${A("zwilling.leitstand")}{order:-1}`);
   z.push(`${L}>:not(style,${LAGE_ORIGIN},.sx-raster){order:1}`);
