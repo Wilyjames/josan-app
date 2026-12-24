@@ -13,7 +13,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 // La règle et les sources viennent d'UN paquet (scripts/ks-waechter-buendel-1224.mjs) : sans lui le déploiement envoie tout src/ (413).
-import { waechterLauf, berlinTag, FUNKTION_VERSION, serverQuellen, schalterLeserSetzen, schaetzLauf, FAHRZEUG_SPALTEN, FAHRZEUG_AUSSER_DIENST } from "./rechner.gen.js";
+import { waechterLauf, waechterProbe, berlinTag, FUNKTION_VERSION, serverQuellen, schalterLeserSetzen, schaetzLauf, FAHRZEUG_SPALTEN, FAHRZEUG_AUSSER_DIENST } from "./rechner.gen.js";
 
 // ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
 //  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
@@ -114,11 +114,29 @@ Deno.serve(async (req: Request) => {
     const { error } = await sb.rpc("ks_schaetz_waechter_melden", { p_ok: ok, p_grund: grund });
     if (error) console.error("ks-schaetz-waechter: Meldung nicht angenommen", error.message);
   };
+  const quellenBauen = ({ karte, heuteIsoTag }: { karte: Record<string, unknown>; heuteIsoTag: string }) => serverQuellen({ db, karte, heuteIsoTag });
+  // Passage à blanc {"trocken":true} : clé service seulement (jamais l'horloge) ; rien n'est écrit.
+  const trocken = dienst && (await koerperLesen(req, 1000)).wert?.trocken === true;
+  const empfaenger = async (an: string) => {
+    const { data, error } = await sb.rpc("glocke_empfaenger", { p_an: an });
+    if (error) throw new Error("glocke_empfaenger: " + error.message);
+    return (data || []).map((z: any) => (typeof z === "string" ? z : z?.glocke_empfaenger));
+  };
+  const bestand = async () => {
+    const alle: unknown[] = [];
+    for (let von = 0; ; von += 1000) {
+      const { data, error } = await sb.from("notifications").select("empfaenger_id,quelle_id,zurueckgezogen_am")
+        .eq("typ", "kraftstoff_ueber_schaetzung").order("id").range(von, von + 999);
+      if (error) throw new Error("notifications: " + error.message);
+      alle.push(...(data || []));
+      if (!data || data.length < 1000) return alle;
+    }
+  };
   try {
-    const r = await waechterLauf({
-      karteLesen, lauf: schaetzLauf, fuehren, heuteIsoTag: berlinTag(), leserSetzen: schalterLeserSetzen, melden,
-      quellenBauen: ({ karte, heuteIsoTag }: { karte: Record<string, unknown>; heuteIsoTag: string }) => serverQuellen({ db, karte, heuteIsoTag }),
-    });
+    const gemeinsam = { karteLesen, lauf: schaetzLauf, heuteIsoTag: berlinTag(), leserSetzen: schalterLeserSetzen, quellenBauen };
+    const r = trocken
+      ? await waechterProbe({ ...gemeinsam, empfaenger, bestand })
+      : await waechterLauf({ ...gemeinsam, fuehren, melden });
     return Response.json({ version: FUNKTION_VERSION, ...r });
   } catch (e) {
     // S2 (24.12.2026) : der rohe Text (Tabellen, Meldungen der Base) bleibt im Server-Protokoll

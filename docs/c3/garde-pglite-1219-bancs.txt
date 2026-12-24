@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 585, via une aide : 1292, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 585, via une aide : 1300, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -1135,6 +1135,8 @@ src/__tests__/ma-erreichbarkeit/tour9-wa-ohne-kv-spiegel-pglite.test.js
 src/__tests__/ma-tausch/tausch-pglite.test.js
 src/__tests__/ma1-arbeit-1223/plan-da-pglite.test.js
 src/__tests__/ma2-edge-1224/edge-grenzen-pglite-1224.test.js
+src/__tests__/ma3-1224/bautagebuch-stand-1224-pglite.test.js
+src/__tests__/ma3-1224/material-zurueck-1224-pglite.test.js
 src/__tests__/mod-unterkunft-1111/p029-uk-karte-format.test.js
 src/__tests__/n1-reseau-1213/reseau-n1-alle-sinne-einmal-pglite.test.js
 src/__tests__/n1-reseau-1213/reseau-n1-antraege-23514-pglite.test.js
@@ -1276,12 +1278,15 @@ src/__tests__/sans-collision/sc1-ma-eigene-zeile-pglite.test.js
 src/__tests__/schalter/d2-egress.test.js
 src/__tests__/serveur-1224/eigen-teil-pglite.test.js
 src/__tests__/serveur-1224/lot-nur-neues-pglite.test.js
+src/__tests__/serveur-1224/oeffnung-kleine-teile-pglite.test.js
+src/__tests__/serveur-1224/oeffnung-kopie-pglite.test.js
 src/__tests__/serveur-1224/oeffnung-teil-pglite.test.js
 src/__tests__/serveur-1224/oeffnung-wochen-pglite.test.js
 src/__tests__/serveur-1224/oeffnung-zeilen-pglite.test.js
 src/__tests__/serveur-1224/plan-wochen-text-pglite.test.js
 src/__tests__/serveur-1224/planspiel-lesungen-pglite.test.js
 src/__tests__/serveur-1224/rechte-gleich-pglite.test.js
+src/__tests__/serveur-1224/schutz-abdruck-pglite.test.js
 src/__tests__/serveur-1224/verlauf-direkt-pglite.test.js
 src/__tests__/serveur-1224/verlauf-fenster-pglite.test.js
 src/__tests__/serveur-1224/zeilen-neu-pglite.test.js
@@ -1514,6 +1519,8 @@ src/__tests__/zwei-tabs-c1/dossier-r6-zwei-tabs-pglite.test.js
 src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js
 src/__tests__/zwilling-medizin-filter-1223/falsch-fehlt-pglite.test.js
 src/__tests__/zwilling-medizin-filter-1223/filter-pglite.test.js
+src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js
+src/__tests__/zwilling-nacht-1224/teilen-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js
@@ -1800,6 +1807,7 @@ src/modules/v2/ansicht/selbst/__tests__/selbst-rueck-recht-a44.test.jsx
 src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8-pglite.test.js
 src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-server-1219-pglite.test.js
 src/modules/v2/ansicht/zwilling/__tests__/buero-offen-1218-pglite.test.js
+src/modules/v2/ansicht/zwilling/__tests__/buero-person-1224-pglite.test.js
 src/modules/v2/autonomie/__tests__/selbst-zahlen-a23-1219.test.js
 src/modules/v2/dossier/__tests__/audit-g3-messung-pglite.test.js
 src/modules/v2/dossier/__tests__/audit-g6-wohnort-pglite.test.js

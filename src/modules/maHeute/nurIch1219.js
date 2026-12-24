@@ -17,7 +17,7 @@
 //  Pur, sans lecture ; aucune paie.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { gleicherName } from "../../lib/format.js";
+import { gleicherName } from "../../lib/format.js"; import { ohneStille } from "../unterkunft/stilleSicht.js";
 
 export const NUR_ICH_SCHALTER = "ma:sicht_nur_ich_1219";
 export function nurIchAn() {
@@ -59,8 +59,8 @@ export function eigeneEinsaetze(liste, meId, an = nurIchAn(), maIdVon = (e) => e
 
 /** Les Unterkünfte, sans les Belegungen d'une autre fiche (maUnterkunftAm cherche aussi par le nom). */
 export function eigeneUnterkuenfte(unterkuenfte, meId, an = nurIchAn()) {
-  if (!an || !Array.isArray(unterkuenfte)) return unterkuenfte;
-  return unterkuenfte.map((u) => (u && Array.isArray(u.belegungen) && u.belegungen.some((b) => !b || fremdeId(b.maId, meId))
+  if (!an || !Array.isArray(unterkuenfte)) return ohneStille(unterkuenfte);   // T4 24.12 : un lit pas encore annoncé ne se lit pas ici
+  return ohneStille(unterkuenfte).map((u) => (u && Array.isArray(u.belegungen) && u.belegungen.some((b) => !b || fremdeId(b.maId, meId))
     ? { ...u, belegungen: u.belegungen.filter((b) => !!b && meineId(b.maId, meId)) } : u));
 }
 

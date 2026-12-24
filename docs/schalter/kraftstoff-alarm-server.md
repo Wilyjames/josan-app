@@ -106,3 +106,9 @@ Mutants tués : 5 sur 5 (porte AN « ≠ aus », bereit ignoré, listeFuerAnfrag
 **Retour** : `select cron.unschedule('ks-schaetz-waechter');` (l'écran reprend la cloche au bout de 2 h), ou tout de suite : éteindre la clé (§4) puis jouer `supabase/rollback/20261224008400_…_inverse.sql`.
 
 **Paquet (24.12, après le refus 413)** : la fonction n'importe que `rechner.gen.js`, bâti par `node scripts/ks-waechter-buendel-1224.mjs` avec les réglages de `build-schalter.json` (le point « drapeaux de build » ci-dessus est ainsi réglé pour les réglages de ce fichier). Après un changement de la règle ou d'un réglage : rebâtir, puis redéployer ; l'essai `ks-waechter-paket-1224` le rappelle.
+
+### Passage à blanc (avant d'allumer)
+Rien n'est écrit, la clé peut rester AUS. Avec la clé service :
+`curl -sS -X POST https://<ref>.supabase.co/functions/v1/ks-schaetz-waechter -H "Authorization: Bearer $SERVICE_ROLE_KEY" -H "Content-Type: application/json" -d '{"trocken":true}'`
+La réponse ne porte que des nombres : `alarme` (dépassements), `personen` (destinataires), `glocken_neu` et `personen_neu`
+(ce qui sonnerait au premier passage, au plus), `glocken_schon_offen`, `glocken_zurueckgezogen`, `alarme_ohne_empfaenger`.

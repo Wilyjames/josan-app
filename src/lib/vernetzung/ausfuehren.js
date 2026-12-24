@@ -183,7 +183,7 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   let ergebnis; const vorher = await ausstandVon(porten), ab = spurJetzt();
   try { ergebnis = await alsZwilling(() => (ctx.sammelnMit ? ctx.sammelnMit(auftrag.entwurf || {}) : g.ausfuehren(auftrag.entwurf || {}, ctx))); }   // sammelnMit : sammeln.js ; LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
   catch (x) { if (urteil(x, ab).art !== "nein") { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "unklar", text: ANTWORT_FEHLT.text }; }   // 24.12 : peut-être fait → la liste « unklar », une personne regarde
-    const warum = g.vierAugen && x && x.message ? { text: String(x.message) } : {}; await melden(false, { fehler: "ausfuehren", ...warum }); return { lief: false, grund: "fehler", ...warum }; }   // Vier Augen : la porte dit pourquoi
+    const warum = (g.vierAugen || (x && x.sagbar === true)) && x && x.message ? { text: String(x.message) } : {};   /* T5 lot 6 (24.12.) : `sagbar` = une phrase fixe, sans nom, que le geste donne lui-même */ await melden(false, { fehler: "ausfuehren", ...warum }); return { lief: false, grund: "fehler", ...warum }; }   // Vier Augen : la porte dit pourquoi
   if (await wartetHier(vorher, porten)) { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "wartet", text: STUMM_TEXT.wartet }; }   // la saisie part plus tard de cet appareil : pas « ausgeführt », et jamais refaite toute seule
   const r = await sicherMelden(() => melden(true, flach(ergebnis)), auftrag, porten);
   if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien

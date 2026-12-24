@@ -5,6 +5,7 @@ import { schichtModell, kontaktText } from "../../../../planNachricht.js";
 import { treffpunktTeile as teileRoh, treffpunktOhneWort } from "../../../../treffpunkt.js";
 import { isoDay, dayDate, berlinTageDiff } from "../../../../dates.js";
 import { gleicherName } from "../../../../format.js";
+import { psaFuer } from "../../../../psa.js";
 import { FUNKTIONS_KATALOG, funktionsCode, funktionsLabel } from "../../../../funktionen.js";
 import { ZU_ART } from "../../../../sakra-mappe.js";
 import { nurIchAn, eigeneEinsaetze } from "../../../../../modules/maHeute/nurIch1219.js";
@@ -150,6 +151,16 @@ export const MITARBEITER = {
       const je = (z ? l : [e]).map((s) => ({ s, m: karte(x, s) })); if (je.some((g) => !g.m)) return nichtGelesen(this.titel, "Dein Team konnte gerade nicht gelesen werden.", PLAN);
       const T = je.map(({ s, m }) => ({ s, team: liste(m.team).filter((p) => txt(p.name) && !gleicherName(p.name, name(x))) })), alle = einmal(T.flatMap((g) => g.team.map((p) => p.name)));
       return satz(alle.length ? `${wann(x, e.iso)} arbeitest du mit ${alle.join(", ")}.` : `${wann(x, e.iso)} bist du allein eingeplant.`, T.flatMap(({ s, team }) => [{ text: schicht(s), ziel: zielTag(s) }, ...team.filter((p) => txt(p.funktion)).map((p) => ({ text: `${p.name}: ${alsWas(p.funktion)}`, ziel: zielTag(s) }))]), { ziel: zielTag(e) });
+    },
+  },
+  "ma-f29": {   // « Welche PSA brauche ich? » (MA-3, 24.12.) : dieselbe Liste wie auf der Karte der Schicht (psaFuer), nie eine eigene
+    titel: "Meine PSA zur Schicht", quelle: "Mein Wochenplan und die PSA-Liste deiner Funktion", braucht: ["plan", "maPsaSoll"],
+    leser(x) {
+      const zu = ohneAkte(x, this.titel, PLAN); if (zu) return zu;
+      const { z, e, geladen } = dieSchicht(x); if (!geladen) return ohnePlan(x, this.titel, z, PLAN);
+      if (!e) return satz(z ? `${wann(x, z.von)} hast du keine Schicht.` : "Du hast keine kommende Schicht im Plan.", [], { ziel: PLAN });
+      const l = psaFuer(x.q.maPsaSoll, e.funktion, e.zweitfunktion), ziel = zielTag(e);
+      return satz(`${wann(x, e.iso)} brauchst du ${zahlWort(l.length, "Sache", "Sachen")} (${schicht(e)}).`, l.map((text) => ({ text, ziel })), { ziel, max: 30 });
     },
   },
   "ma-f18": {

@@ -20,6 +20,7 @@ src/modules/bautagebuch/components/BautagebuchKnopf.jsx
 src/modules/bautagebuch/knopfStand.js
 src/modules/bautagebuch/logic.js
 src/modules/bautagebuch/repository.js
+src/modules/bautagebuch/zusammen1224.js
 src/modules/dokumentation/archiv.js
 src/modules/dokumentation/archivNummer.js
 src/modules/dokumentation/buch.js

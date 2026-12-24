@@ -178,3 +178,14 @@ it("Variante A : les candidats d'une autre Baustelle, sinon elle se refuse ; et 
   const MEINE = { scanzu: ["ln-a2", "dok-a1"], nachweispaket: ["ln-a6", "qm-a4"], dokumonat: ["dok-a2"], auditprobe: ["qm-a3"], lektion: ["qm-a5"], meldungag: ["qm-a6"], monatsbericht: ["wi-a4"], variante: ["wi-a5"], projektneu: ["pro-a2"], projektab: ["pro-a3"], kundentermin: ["pro-a4"], nachtrag: ["pro-a5"], lnbereit: ["ln-a1"] };
   for (const e of SMART_KATALOG) { const b = bueroBefehl(e.satz, { welt: WELT, kontext: M }); const id = b && b.buero && b.buero.id; if (MEINE[id]) expect(MEINE[id], e.satz).toContain(e.id); }
 });
+it("Kontrollbogen (Z0, droit 4 du Chef) : la carte nomme Baustelle et Schicht ; le « Ja » ouvre « Kontrolle vorbereiten » là, rien n'est écrit ; seulement qui en a le droit", async () => {
+  const { phaseCHostSetzen } = await import("../../lib/phasec.js"); const auf = []; const zu = phaseCHostSetzen((d) => auf.push(d));
+  for (const s of ["Erstell den Kontrollbogen für Hanau", "Bereite die Kontrolle für Hanau vor", "Mach die Baustellenkontrolle für Hanau fertig"]) { const b = await karte(s); expect(b && b.buero && b.buero.id, s).toBe("kontrollbogen"); gut(b); expect(b.entwurf.zeilen).toEqual([["Baustelle", "Hanau"], ["Schicht", de(mo)]]); }
+  const b = await karte(`Erstell den Kontrollbogen für Hanau am ${de(new Date(Date.parse(`${mo}T12:00:00Z`) + 864e5).toISOString().slice(0, 10))}`); const vor = JSON.stringify(MEM); lief(await ja(b)); expect(JSON.stringify(MEM["state:dokumente"] || null)).toBe(JSON.stringify(JSON.parse(vor)["state:dokumente"] || null));
+  expect(auf).toHaveLength(1); expect(auf[0]).toMatchObject({ schirm: "kontrolle", baustelleKey: "KWx|0", tag: 1 }); zu();
+  expect(grund(await karte("Erstell den Kontrollbogen"))).toContain("Zum Beispiel"); for (const s of ["Wer macht die Baustellenkontrolle?", "Welche Kontrollen fehlen?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M }), s).toBeNull();
+  const ZWEI = { ...WELT, data: { ...WELT.data, weeks: [{ ...WELT.data.weeks[0], blocks: [block("Kassel", "Muster Bau GmbH", "A-1", MA[1]), block("Hanau", "Muster Bau GmbH", "A-1", MA[0])] }] } };   // même A-Nummer, un seul dossier : la Baustelle dite, pas sa voisine
+  for (const [n, i] of [["Hanau", 1], ["Kassel", 0]]) { const z = await karte(`Erstell den Kontrollbogen für ${n}`, { welt: ZWEI }); expect(z.entwurf.zeilen[0]).toEqual(["Baustelle", n]); expect(z.auftrag.schritte[0].args.kasten).toBe(`KWx|${i}`); }
+  const wer = []; for (const d of ["master", "chefin", "projektmanager", "teamleiter", "einsatzleiter", "lnb", "qm", "lohn", "material", "verwaltung"]) if (!(await karte("Erstell den Kontrollbogen für Hanau", { kontext: { drole: d, person: { name: "Eva Probe" } } })).blockiert) wer.push(d);
+  expect(wer).toEqual(["master", "projektmanager", "einsatzleiter", "qm"]);
+});
