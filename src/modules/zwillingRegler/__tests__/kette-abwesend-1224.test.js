@@ -7,6 +7,8 @@ import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { einsatzIso } from "../../abwesenheit/deckung.js";
 import { abwesendeLesen, wochenMitAbwesenden } from "../../abwesenheit/ketteAbwesend1224.js";
+import { stundenBestaetigt } from "../../planspielFassung/direkt/teile/stunde.js";
+import { standOhneAbwesende } from "../../../lib/abwesendGedeckt1224.js";
 import { ketteVoll, wocheMessenVoll } from "../leitstand/kette.js";
 import { nurFreigabeStatus, nurIstErfasst } from "../leitstand/laden.js";
 import { ketteWahrMessen, ketteWahrRechnen, schichtWeg, zeitraum } from "../kettePremium/wahrheit.js";
@@ -44,6 +46,10 @@ describe("krank n'est pas « bestätigt »", () => {
     const ls = ketteVoll(weeks, { lnState: W.lnState(), istState: nurFreigabeStatus(er.ist), bis: W.HEUTE, wahr: { durch: er.durch, ist: nurIstErfasst(er.ist), anwesen: er.anwesen } }).kette;
     const kd = ketteWahrRechnen(ketteWahrMessen(weeks, { von: z.von, bis: W.HEUTE, ...er, ln: W.lnState() }));
     for (const nr of [2, 3, 4]) expect([nr, R1(ls.glieder.find((g) => g.nr === nr).verlust || 0)]).toEqual([nr, kd.glieder[nr - 1].verlust]);
+  });
+  it("le Planspiel recompte pareil : la réponse « oui » d'une personne absente ne vaut plus oui", () => {
+    const zahl = (weeks) => weeks.reduce((s, w) => s + stundenBestaetigt(weekEinsaetze(w).filter(geplanteSchicht), { zaehlt: () => true, bestaetigt: (e) => standOhneAbwesende(e, () => !e.unbestaetigt) }), 0);
+    expect(R1(zahl(W.wochen()) - zahl(mit(antrag())))).toBe(R1(gedeckt()));
   });
   it("la preuve à SON nom l'emporte ; le LN de l'équipe n'en est pas une", () => {
     const e0 = { ...opfer().e, abwesendGedeckt: true }, tag = e0.weekTag;
