@@ -23,10 +23,14 @@ export function pultFuer(pult, mein) {
 }
 /** Le Lohn se lit à la direction et au Lohnbüro, nulle part ailleurs. */
 export const siehtLohn = (profil) => profil === "lohn" || GANZE_FIRMA.includes(profil);
-/** Les lignes du jour et du Verlauf qui touchent ce profil ; null (pas lu) reste null. */
-export function heuteFuer(heute, mein) {
+/**
+ * Les lignes du jour qui touchent ce profil, et combien d'étapes attendent SON « Ja » (`wartet_je`, par Ablauf). Un serveur qui ne donne que le nombre
+ * de toute la firme : null, jamais ce nombre-là. Le jour du serveur est sans le Lohn : pour le Lohnbüro il n'est donc pas lu (null), jamais un faux zéro.
+ */
+export function heuteFuer(heute, mein, lohn = false) {
   if (!heute || !mein) return heute;
-  const liste = L(heute.liste).filter((a) => a && mein.has(a.ablauf)), zahl = {};
+  if (lohn) return null;
+  const liste = L(heute.liste).filter((a) => a && mein.has(a.ablauf)), zahl = {}, je = heute.wartet_je && typeof heute.wartet_je === "object" ? heute.wartet_je : null;
   for (const a of liste) zahl[a.status] = (zahl[a.status] || 0) + 1;
-  return { ...heute, liste, zahl };
+  return { ...heute, liste, zahl, wartet_ja: je ? [...mein].reduce((n, id) => n + (Number(je[id]) || 0), 0) : null };
 }

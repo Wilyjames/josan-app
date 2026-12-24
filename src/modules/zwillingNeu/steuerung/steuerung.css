@@ -98,8 +98,8 @@ html[data-theme=dark] .zst-wahl input:checked~i{border-color:var(--zst-gold);bac
 .zst-wahl small{display:block;font-size:var(--zst-klein);line-height:1.4;color:var(--zn-leise);max-width:32rem}
 .zst-wahl em{flex:none;font-style:normal;font-size:.75rem;font-weight:600;color:var(--zn-gold)}
 .zst-wahl input:checked~span b{font-weight:650}
-.zst-wahl input:disabled:not(:checked)~span b{color:var(--zn-leise)}.zst-wahl label:has(input:disabled){cursor:default}
-@media(hover:hover){.zst-wahl label:has(input:enabled:not(:checked)):hover i{border-color:var(--zst-gold)}}
+.zst-wahl input:disabled:not(:checked)~span b{color:var(--zn-leise)}.zst-wahl label[data-zu]{cursor:default}
+@media(hover:hover){.zst-wahl label:not([data-zu],[data-da]):hover i{border-color:var(--zst-gold)}}
 .zst-folge{display:flex;flex-direction:column;gap:.75rem;padding:.875rem 1rem;border-radius:.875rem;background:var(--zn-goldhell);animation:zst-auf .3s cubic-bezier(.2,.8,.2,1) both}
 .zst-folge p{font-size:var(--zst-gross);line-height:1.4}.zst-folge p:first-child{font-weight:650;text-wrap:balance}
 .zst-folge small{display:block;margin-top:.125rem;font-size:var(--zst-klein);line-height:1.4;color:var(--zn-leise)}

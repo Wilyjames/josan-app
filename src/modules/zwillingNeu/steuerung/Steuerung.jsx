@@ -39,7 +39,7 @@ const Auskunft = ({ liste }) => <dl className="zst-info">{liste.map((x) => <div 
 /** Le choix d'un niveau et son effet, pour un Bereich ou pour un seul Ablauf : la ligne debout, un arrêt par niveau, ce qu'il veut dire à côté. */
 function Wahl({ d, ziel, jetzt, vorher = null, stufen, darf, darfStopp = darf, laeuft, onUebernehmen }) {
   // RECHTE-1223 : sans le droit, la valeur se lit ; à la Geschäftsführung, l'arrêt en plus
-  const nurStopp = !darf && planspielRechteAn(), frei = (n) => darf || (nurStopp && (n === jetzt || (!n && darfStopp && !!ziel.bereich))), waehlbar = stufen.some((n) => n !== jetzt && frei(n));
+  const nurStopp = !darf && planspielRechteAn(), frei = (n) => darf || (nurStopp && (n === jetzt || (!n && darfStopp && !!ziel.bereich))), waehlbar = stufen.some((n) => n !== jetzt && frei(n)), zuVon = (n) => !waehlbar || !frei(n) || laeuft;
   const [nach, setNach] = useState(null), [grund, setGrund] = useState("");
   const plan = useMemo(() => planFuer(d, ziel, nach), [d, ziel, nach]);
   const w = useMemo(() => wirkung(d, plan), [d, plan]), saetze = wirkungSaetze(w), braucht = !!ziel.ablauf, gewaehlt = nach ?? jetzt;
@@ -48,7 +48,7 @@ function Wahl({ d, ziel, jetzt, vorher = null, stufen, darf, darfStopp = darf, l
     <div className="zst-stellen">
       <fieldset className="zst-wahl" aria-label={tt("Was er allein darf")} data-steht={gewaehlt === 0 ? "" : undefined}>
         {stufen.map((n) => (
-          <label key={n} data-vor={Number.isInteger(gewaehlt) && n < gewaehlt ? "" : undefined}><input type="radio" name={`zst-${ziel.bereich || ziel.ablauf}`} checked={gewaehlt === n} disabled={!waehlbar || !frei(n) || laeuft} onChange={() => setNach(n === jetzt ? null : n)} />
+          <label key={n} data-vor={Number.isInteger(gewaehlt) && n < gewaehlt ? "" : undefined} data-da={gewaehlt === n ? "" : undefined} data-zu={zuVon(n) ? "" : undefined}><input type="radio" name={`zst-${ziel.bereich || ziel.ablauf}`} checked={gewaehlt === n} disabled={zuVon(n)} onChange={() => setNach(n === jetzt ? null : n)} />
             <i aria-hidden="true" /><span data-stufe={n}><b>{tt(satzVon(n))}{n === jetzt ? <em>{tt("gilt jetzt")}</em> : n === vorher ? <em>{tt("galt vorher")}</em> : null}</b><small>{tt(FOLGE[n])}</small></span></label>
         ))}
       </fieldset>
@@ -105,7 +105,8 @@ const kurzVon = (b) => {
   if (b.zustand === "gestoppt") return tt("steht still");
   if (b.zustand !== "aus" && b.satz === "nicht gelesen") return tt("nicht gelesen");
   const n = b.zustand === "aus" ? 0 : [4, 3, 2].find((x) => b.selbst[x]);
-  return n ? `${zahl(b.selbst[n], tt("Ablauf"), tt("Abläufe"))} ${tt(TUT_KURZ[n])}` : tt("meldet nur");
+  // le point peut être plus loin que ce qu'il fait : la ligne dit alors les deux, sans se contredire
+  return n ? `${zahl(b.selbst[n], tt("Ablauf"), tt("Abläufe"))} ${tt(TUT_KURZ[n])}` : tt(b.zustand === "laeuft" && b.stufe >= 2 ? "meldet bisher nur, darf mehr" : "meldet nur");
 };
 /** L'arrêt où se tient le point : le réglage du Bereich ; sans réglage propre, ou pour un profil qui ne voit que ses Abläufe, le plus loin qu'ils aillent ; null = pas lu. */
 const haltVon = (b, eng) => (b.zustand === "gestoppt" ? 0 : b.zustand === "aus" ? 1 : b.stufe != null && !eng ? Math.min(b.stufe, 4) : b.satz === "nicht gelesen" ? null : [4, 3, 2].find((n) => b.selbst[n]) || 1);
@@ -210,7 +211,7 @@ const LEER = Object.freeze({ mein: null, sicht: null, liste: [], h: null, v: nul
 /** Ce que CE profil voit : les données sans ce qui n'est pas à lui, ses Bereiche (le plus d'Abläufe d'abord), son jour, ce qui a été réglé chez lui. `mein` null : la direction, tout. */
 function sichtVon(d, profil) {
   if (!d || d.fehler) return LEER;
-  const zustaendig = mitLohn(d.zustaendig, d.pult), mein = eigeneVon(zustaendig, profil), sicht = { ...d, zustaendig, pult: pultFuer(d.pult, mein), heute: heuteFuer(d.heute, mein) };
+  const zustaendig = mitLohn(d.zustaendig, d.pult), mein = eigeneVon(zustaendig, profil), sicht = { ...d, zustaendig, pult: pultFuer(d.pult, mein), heute: heuteFuer(d.heute, mein, profil === "lohn") };
   const alle = bereiche(sicht).filter((b) => b.id !== "lohn" || siehtLohn(profil)), liste = mein ? [...alle].sort((a, b) => b.ablaeufe - a.ablaeufe) : alle, verlauf = verlaufSicht(sicht.verlauf, sicht.pult);
   return { mein, sicht, liste, h: heuteSicht(sicht.heute, sicht.pult), v: verlauf && mein ? verlauf.filter((x) => x.fuer.some((id) => id === "global" || liste.some((b) => b.id === id))) : verlauf };
 }
