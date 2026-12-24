@@ -607,7 +607,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1178 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche istzeitBestaetigungRepository.antwortDurchIstzeit : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche istzeitBestaetigungRepository.antwortDurchIstzeit : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "kontrollParameter": {
     "RÜCKWEG": {
@@ -715,7 +715,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1178 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche istzeitBestaetigungRepository.antwortDurchIstzeit : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche istzeitBestaetigungRepository.antwortDurchIstzeit : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|istzeitBestaetigungRepository.antwortDurchIstzeit#kontrolle"
@@ -1567,7 +1567,7 @@
     "anker": [
      "kondition.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:286 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:289 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    }
   },
   {
@@ -1643,7 +1643,7 @@
     "anker": [
      "kondition.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:286 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:289 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
@@ -1747,7 +1747,7 @@
     "anker": [
      "kondition.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:286 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:289 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
@@ -1830,7 +1830,7 @@
     "anker": [
      "ze-abr-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1653 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    }
   },
   {
@@ -2001,7 +2001,7 @@
     "anker": [
      "ze-abr-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1653 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|ohne-g0|zeitbefundRepository.abrechnungSetzen#kontrolle"
@@ -2096,7 +2096,7 @@
     "anker": [
      "ze-abr-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1653 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
@@ -2211,7 +2211,7 @@
     "anker": [
      "ze-abr-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1653 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
@@ -2650,7 +2650,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1178 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche istzeitBestaetigungRepository.antwortDurchIstzeit : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche istzeitBestaetigungRepository.antwortDurchIstzeit : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|durchfuehrung|einsatzleiter#kontrolle"
@@ -7804,7 +7804,7 @@
     "anker": [
      "kondition.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:286 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:289 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
@@ -7887,7 +7887,7 @@
     "anker": [
      "kondition.ruecknahme-los"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:352 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
@@ -10312,7 +10312,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-    "quelle": "src/modules/fuhrpark/abzugTuer.js:46"
+    "quelle": "src/modules/fuhrpark/abzugTuer.js:50"
    },
    "lesen": [
     {
@@ -10334,7 +10334,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — {was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
-     "quelle": "src/modules/fuhrpark/abzugTuer.js:46"
+     "quelle": "src/modules/fuhrpark/abzugTuer.js:50"
     }
    ],
    "deckt": [
@@ -11589,7 +11589,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, accepter le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_akzeptiert porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.340) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:340"
+    "quelle": "src/modules/ln/managementRepository.js:349"
    },
    "lesen": [
     {
@@ -11662,7 +11662,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, marquer reçu le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_erhalten porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.925) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:925"
+    "quelle": "src/modules/ln/managementRepository.js:939"
    },
    "lesen": [
     {
@@ -11742,7 +11742,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, accepter la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_akzeptiert porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.680) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:680"
+    "quelle": "src/modules/ln/managementRepository.js:689"
    },
    "lesen": [
     {
@@ -11823,7 +11823,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, attribuer à la main la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_manuell porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.705) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:705"
+    "quelle": "src/modules/ln/managementRepository.js:714"
    },
    "lesen": [
     {
@@ -11909,7 +11909,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, réattribuer la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_neu_zugeordnet (art box) porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.832) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:832"
+    "quelle": "src/modules/ln/managementRepository.js:845"
    },
    "lesen": [
     {
@@ -11987,7 +11987,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, téléverser le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_hochgeladen porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.906) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:906"
+    "quelle": "src/modules/ln/managementRepository.js:920"
    },
    "lesen": [
     {
@@ -12064,7 +12064,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, réattribuer le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_neu_zugeordnet porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.652) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:652"
+    "quelle": "src/modules/ln/managementRepository.js:661"
    },
    "lesen": [
     {
@@ -12356,7 +12356,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, poser une période de novembre sur tous les chantiers PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_alle porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.738) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:738"
+    "quelle": "src/modules/ln/managementRepository.js:751"
    },
    "lesen": [
     {
@@ -13577,7 +13577,7 @@
     "anker": [
      "kondition.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:286 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:289 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
@@ -17122,7 +17122,7 @@
     "anker": [
      "ze-abr-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1653 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
@@ -17197,7 +17197,7 @@
     "anker": [
      "ze-abwesenheit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1058 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1059 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    }
   },
   {
@@ -17278,7 +17278,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1178 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -17360,7 +17360,7 @@
     "anker": [
      "ze-nach-plan"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:989 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:990 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -17440,7 +17440,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1235 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    }
   },
   {
@@ -17518,7 +17518,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1235 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -19466,7 +19466,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-neu, 11:40Z : « toujours pouvoir envoyer les Leistungsnachweise … un Lohn fermé est fermé ») : après la clôture de novembre du 03.12, refuser (motif donné) le LN d'un Kasten de novembre PASSE, sans refus de la porte. Le FAIT à mesurer : la ligne de Verlauf ln_abgelehnt porte details.nachAbschluss et details.vermerk « Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.542) ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-neu)",
-    "quelle": "src/modules/ln/managementRepository.js:542"
+    "quelle": "src/modules/ln/managementRepository.js:551"
    },
    "lesen": [
     {
@@ -19547,7 +19547,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, reprendre l'acceptation d'un LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_akzeptanz_zurueckgenommen porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.399) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:399"
+    "quelle": "src/modules/ln/managementRepository.js:408"
    },
    "lesen": [
     {
@@ -19617,7 +19617,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, lever l'attribution de la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_aufgehoben porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.783) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:783"
+    "quelle": "src/modules/ln/managementRepository.js:796"
    },
    "lesen": [
     {
@@ -19698,7 +19698,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, détacher le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_entkoppelt porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.464) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
-    "quelle": "src/modules/ln/managementRepository.js:464"
+    "quelle": "src/modules/ln/managementRepository.js:473"
    },
    "lesen": [
     {
@@ -20686,7 +20686,7 @@
     "anker": [
      "kondition.ruecknahme-los"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:352 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
@@ -23264,7 +23264,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
@@ -23347,7 +23347,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlanZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlanZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -23424,7 +23424,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1299 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -23500,7 +23500,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1062 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -25290,7 +25290,7 @@
     "anker": [
      "kondition.ruecknahme-los"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:352 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    }
   },
   {
@@ -25448,7 +25448,7 @@
     "anker": [
      "kondition.ruecknahme-los"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:352 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle",
@@ -25532,7 +25532,7 @@
     "anker": [
      "kondition.ruecknahme-los"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:352 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle"
@@ -25635,7 +25635,7 @@
     "anker": [
      "kondition.ruecknahme-los"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:352 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle"
@@ -25796,7 +25796,7 @@
     "anker": [
      "kondition.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:286 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:289 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenSetzen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
@@ -25902,7 +25902,7 @@
     "anker": [
      "ze-abr-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1653 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1654 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungSetzen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
