@@ -147,7 +147,10 @@ describe("④ gardes", () => {
     const H = [
       ["src/modules/unterkunft/components/UnterkunftBereich.jsx", [[' import FallNacht from "./FallNacht.jsx"; /* audit 10.4 E-7 : concept:v2_audit_10_4_1219 (AUS : rien) */', ""], ['<FallNacht unterkuenfte={unterkuenfte} geladen={alleGeladen} oeffneHaus={oeffneHaus} />', ""],
         // A6 (02bcb80df83, 23.12) : l'onglet ouvert reste visible
-        [' import { useReiterSichtbar } from "../../../lib/reiterSichtbar.js";', ""], [', reiterRef = useReiterSichtbar(seg);   // A6 23.12 : der offene Reiter bleibt im Bild', ";"], ['<div ref={reiterRef} className="seg2 wide no-print" data-reiter="uk"', '<div className="seg2 wide no-print" data-reiter="uk"']]],
+        [' import { useReiterSichtbar } from "../../../lib/reiterSichtbar.js";', ""], [', reiterRef = useReiterSichtbar(seg);   // A6 23.12 : der offene Reiter bleibt im Bild', ";"], ['<div ref={reiterRef} className="seg2 wide no-print" data-reiter="uk"', '<div className="seg2 wide no-print" data-reiter="uk"'],
+        [" && !lf /* S2 24.12 : gefallen ist nicht leer, sonst räumt das Abgleichen echte Glocken weg */", ""],   // S2 24.12 (a72a8b86282) : non lu n'est pas vide, aucune cloche ne part
+        ["nAdr={baustellenAdr} planEintraege={planEintraege} weeks={weeks}", "nAdr={baustellenAdr} planEintraege={planEintraege}"],   // S2 24.12 (f61482b226f) : sans plan lu, pas de « Bedarf je Baustelle (0) »
+        [" mitarbeiter={baustellenPersonal(mitarbeiter || [])}\n", "\n"]]],   // 1b1b965ac24 : la personne du Lohnabzug (Kaution) se choisit dans la liste
       ["src/modules/material/components/MaterialModulKopf.jsx", [[' import FallEinheiten from "./FallEinheiten.jsx";   // audit 10.4 E-7 : concept:v2_audit_10_4_1219 (AUS : rien)', ""], ['<FallEinheiten weeks={weeks} mat={mat} zuSeg={setSeg} />', ""], ["zuSeg={setSeg} seg={seg} />", "zuSeg={setSeg} />"] /* ressourcen:platz_1223 : le panneau sait quel Bereich est ouvert */]],
     ];
     for (const [p, weg] of H) {

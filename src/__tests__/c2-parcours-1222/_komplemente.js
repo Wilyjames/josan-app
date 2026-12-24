@@ -769,6 +769,8 @@ export const NEXT_APP = Object.freeze([
 export const SPERRE_1223 = Object.freeze({
   // A6 lot 15 (23.12) : l'onglet ouvert reste visible
   "src/modules/unterkunft/components/UnterkunftBereich.jsx": Object.freeze([
+    Object.freeze([" && !lf /* S2 24.12 : gefallen ist nicht leer, sonst räumt das Abgleichen echte Glocken weg */", ""]),   // S2 24.12 (a72a8b86282) : non lu n'est pas vide, aucune cloche ne part
+    Object.freeze(["nAdr={baustellenAdr} planEintraege={planEintraege} weeks={weeks}", "nAdr={baustellenAdr} planEintraege={planEintraege}"]),   // S2 24.12 (f61482b226f) : sans plan lu, pas de « Bedarf je Baustelle (0) »
     // Lohn-Lektüre 24.12 : la personne du Lohnabzug (Kaution) se choisit dans la liste, plus un texte libre
     Object.freeze([" mitarbeiter={baustellenPersonal(mitarbeiter || [])}\n", "\n"]),
     Object.freeze([" import { useReiterSichtbar } from \"../../../lib/reiterSichtbar.js\";", ""]),
