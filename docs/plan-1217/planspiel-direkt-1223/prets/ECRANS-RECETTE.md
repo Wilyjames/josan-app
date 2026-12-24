@@ -1,5 +1,19 @@
 # Ce qui a bougé sur chaque page : 22.12. contre aujourd'hui (RECETTE, 24.12.2026)
 
+## Monde vide, 24.12. soir : zug15 (366e4789409) contre le 22.12. (LOTS-RESTES)
+
+**Mesuré** : monde presque vide, 1440 et 390, 16 profils, 186 vues de chaque côté. 224 lignes sans les doublons : 114 Stammdaten au téléphone (forme décidée), 30 ordres du Chef, 19 autre mot, 15 dépend du moment, 46 relues à la main.
+
+**Aucun élément perdu. Leistungsnachweise : zéro écart.** Rien de nouveau par rapport au petit monde et au monde rempli :
+- S5, Lage et Startseite à 390 : les blocs d'information sont 1.700 à 2.900 px plus bas, parce que « Heute im Einsatz » et « Jetzt erledigen » sont en haut. Même cause, déjà notée.
+- Cockpit : « Alle in Ordnung » ne se montre plus parce que des heures sont bloquées. **À relire par S5** : la même page dit « 0 blockiert » (Projekte) et « 157,5 Std. blockiert » (Lücke) ; si ce sont deux choses différentes, le mot doit le dire.
+- Koordination : « 1 Abweichung ohne Aufgabe » est devenu « 67 Abweichungen ohne Aufgabe » : même titre, plus de cas trouvés.
+- Fuhrpark, Wochenrückblick : « Fahrer brauchen eine Entscheidung » est à 3.223 px au lieu de 2.933, tout replié ; déplié, la liste entière est au-dessus.
+
+Reste : liens à 390.
+
+---
+
 ## Monde rempli, 24.12. après-midi : zug15 (366e4789409) contre le 22.12. (LOTS-RESTES)
 
 **Mesuré** : monde rempli (600 personnes, 5.000 Einsätze inventés), 1440 et 390, 16 profils, 186 vues de chaque côté. L'outil sort 221 lignes, 206 sans les doublons.
@@ -25,7 +39,6 @@
 | Z2 | Finanzen, 1440 | Selbst €/h → Std. ; le bouton « Vorschau » commun à plusieurs onglets est plus bas parce que la liste entière du monde rempli est au-dessus |
 | A1 | Plan | « Analyse der Woche öffnen » : le bouton est parti, ses lignes sont visibles tout de suite |
 
-Pas encore mesurés : monde vide, liens à 390.
 
 ---
 
