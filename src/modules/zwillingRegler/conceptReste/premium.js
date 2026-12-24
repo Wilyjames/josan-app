@@ -28,7 +28,7 @@ const REGEL_PROFIL = Object.freeze(Object.fromEntries(BEDINGUNGEN.flatMap((b) =>
 export function wahrQuellen(daten) {
   const d = daten || {};
   return { durch: istObjekt(d.durch) ? d.durch : null, ist: istObjekt(d.ist) ? d.ist : null,
-    anwesen: istObjekt(d.anwesen) ? d.anwesen : null, ln: istObjekt(d.lnState) ? d.lnState : null };
+    anwesen: istObjekt(d.anwesen) ? d.anwesen : null, ln: istObjekt(d.lnState) ? d.lnState : null, krank: istObjekt(d.krank) ? d.krank : null };
 }
 
 /**

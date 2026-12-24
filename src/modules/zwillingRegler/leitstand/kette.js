@@ -25,7 +25,7 @@ import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
 import { projektFuer, projektUnklar } from "../../projekte/identitaet1222.js";
 import { GLIEDER, BEDINGUNGEN, STARTWERTE, ketteSumme, sollAbleiten, historienSoll, sollJeGlied } from "../stundenKette.js";
-import { schichtWeg, freigabeStufe } from "../kettePremium/wahrheit.js"; import { gliedWarum, warumDazu, bilanzWegnehmen } from "./lageKlar1223.js";   // LAGE KLAR 23.12 : la raison d'un maillon sans heure jugée
+import { schichtWeg, freigabeStufe } from "../kettePremium/wahrheit.js"; import { istKrank } from "../kettePremium/krankTage.js"; import { gliedWarum, warumDazu, bilanzWegnehmen } from "./lageKlar1223.js";   // LAGE KLAR 23.12 : la raison d'un maillon sans heure jugée
 import { bedingungSollKarte, eineSeiteSollAn } from "../eineSeite/sollZieleRein.js";   // HF1 ligne 13
 import { q1KonzeptAn, gesamtAbgeleitet, verlustBudget } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213) : rangs 2-4 du Soll, budgets des profils ; AUS : rien
 
@@ -102,7 +102,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
   const istGelesen = !vorschau && !!(istState && typeof istState === "object");
   const proj = aktiveProjekte(projekte);
   let durchGelesen = false;
-  const wq = !vorschau && wahr && typeof wahr === "object" ? { durch: wahr.durch || null, ist: wahr.ist || null, anwesen: wahr.anwesen || null, ln: lnGelesen ? lnState : null } : null;
+  const wq = !vorschau && wahr && typeof wahr === "object" ? { durch: wahr.durch || null, ist: wahr.ist || null, anwesen: wahr.anwesen || null, ln: lnGelesen ? lnState : null, krank: wahr.krank || null } : null;
   let abgeschlossen = 0;   // ligne 31 : heures freigegeben d'un mois clos (sous `wahr`, clôture lue)
   const warten = { 4: 0, 5: 0, 6: 0, 7: 0 }, beurteilt = { 4: 0, 5: 0, 6: 0 };   // heures jugées (ja ou nein) par maillon — sous `wahr`
   const alle = weekEinsaetze(week); const nochOffen = vorschau || ganzeWoche ? null : offenPruefer(bis);   // PLAN 1222 (fix:ein_fenster_1222) : une Schicht pas encore finie ne compte pas ; AUS : null
@@ -117,7 +117,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     const p = projektFuer(proj, e);
     const schluessel = p ? txt(p.titel) || txt(p.id) : (projektUnklar(proj, e) ? "nicht zugeordnet · " : "") + (txt(e.baustelle) || "—");   // V2 §5.4 : deux projets la réclament → à aucun
     const geplant = geplanteSchicht(e);
-    const bestaetigt = geplant && !e.unbestaetigt;
+    const bestaetigt = geplant && !e.unbestaetigt && !(wahr && e.durchgefuehrt !== true && istKrank(wahr.krank, e, week.tag, iso));   // Z1 24.12 : krank, donc plus « bestätigt » (aussi la semaine à venir)
     const durch = bestaetigt && e.durchgefuehrt === true;
     let nachgewiesen = false;
     if (bestaetigt && lnGelesen) {
@@ -136,7 +136,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     add(1, stunden, "Wochenplan (alle Schichten, auch Ausfälle)");
     // ligne 44 (HF1) : sous `wahr`, les maillons 2 et 3 suivent LE chemin de la Kette der Stunde (schichtWeg) — une Schicht
     //   constatée « nicht durchgeführt » était planifiée : sa perte appartient au maillon 4, pas au maillon 2. Une seule unité.
-    const w = wq ? schichtWeg(e, week.tag || e.weekTag, wq) : null;
+    const w = wq ? schichtWeg(e, week.tag || e.weekTag, wq, iso) : null;
     add(2, (w ? w[2] === "ja" : geplant) ? stunden : 0, "Wochenplan");
     add(3, (w ? w[3] === "ja" : bestaetigt) ? stunden : 0, "Bestätigungen");
     if (wq) {

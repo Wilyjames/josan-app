@@ -138,7 +138,7 @@ export function weltAusApp({ daten = null, lauf = null, app = null, stand = null
     return Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [n, g.stufen[n] != null ? g.stufen[n] : g.gezaehlt !== true && g.verlorenAn == null && eigen[n] === "offen" ? "offen" : null]));
   };
   const wegEigen = (e) => {
-    const w = schichtWeg(e, week.tag || e.weekTag, { durch: wahr ? wahr.durch : null, ist: wahr ? wahr.ist : null, anwesen: wahr ? wahr.anwesen : null, ln: lnState });
+    const w = schichtWeg(e, week.tag || e.weekTag, { durch: wahr ? wahr.durch : null, ist: wahr ? wahr.ist : null, anwesen: wahr ? wahr.anwesen : null, ln: lnState, krank: wahr ? wahr.krank : null });
     const gelesen4 = !!wahr || !!lnState;
     return { 1: "ja", 2: w[2], 3: w[3], 4: gelesen4 ? w[4] : w[4] === "nein" ? "nein" : null, 5: lnState ? w[5] : null, 6: daten && istObj(daten.istState) ? freigabeStufe(w[5], daten.istState[e.id]) : null, 7: null };
   };

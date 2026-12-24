@@ -23,7 +23,7 @@ import { schalterAn } from "../../../data/backendFlag.js";
 import { geplanteSchicht, NICHT_DURCHGEFUEHRT } from "../../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";   // Z4 23.12 : la semaine découpée une fois pour tous (copies)
 import { dayDate, isoDay, isoWeek, berlinTagPlus } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
-import { dwKey, dsKey } from "../../durchfuehrung/logic.js";
+import { dwKey, dsKey } from "../../durchfuehrung/logic.js"; import { istKrank } from "./krankTage.js";   // Z1 24.12 : krank ne compte plus « bestätigt »
 import { praesenzBrancheVon } from "../../zeitbefund/adapter.js";
 import { vertragFenster } from "./vertrag.js"; import { lnFaktenMessen } from "./lnFakten.js";   // ligne 161
 import { ketteLnSchirmAn } from "../../ln/ketteLnSchirm1223.js";
@@ -86,15 +86,13 @@ export function nurAbschlussStatus(roh) {
  * Le chemin d'UNE Schicht à travers les maillons 1 à 5 : pour chaque maillon "ja" | "offen" | "nein" | null (déjà perdue).
  * `q` : les magasins lus ({ durch, ist, anwesen, ln }) — `null` = pas lu.
  */
-export function schichtWeg(e, weekTag, q) {
+export function schichtWeg(e, weekTag, q, iso = null) {
   // Une Schicht constatée « nicht durchgeführt » sort des Schichten qui comptent dans lib/woche.js (wirk = NICHT_DURCHGEFUEHRT) :
   // elle était pourtant planifiée — sa perte appartient au maillon 4, pas au maillon 2.
   const geplant = geplanteSchicht(e) || e.wirk === NICHT_DURCHGEFUEHRT;
   const bestaetigt = geplant && !e.unbestaetigt;
   const w = { 1: "ja", 2: geplant ? "ja" : "nein", 3: null, 4: null, 5: null };
   if (!geplant) return w;
-  w[3] = bestaetigt ? "ja" : "nein";
-  if (!bestaetigt) return w;
   const lnRec = istObjekt(q.ln) ? q.ln[`${weekTag}|${e.block}|${e.tag}`] : null;
   const lnBelegt = (istObjekt(lnRec) && LN_BELEGT.has(txt(lnRec.st))) || (e.ln === true && ketteLnSchirmAn());   // K2 23.12 (fix:kette_ln_schirm_1223, AUS : l'état brut seul) : la croix dit ce que dit l'écran LN
   const dRec = istObjekt(q.durch) ? q.durch[dwKey(weekTag, e.name)] : null;
@@ -102,9 +100,13 @@ export function schichtWeg(e, weekTag, q) {
   const istRec = istObjekt(q.ist) ? q.ist[e.id] : null;
   const istErfasst = istObjekt(istRec) && !!txt(istRec.von) && !!txt(istRec.bis);
   const praesenz = istObjekt(q.anwesen) ? praesenzBrancheVon(q.anwesen[e.id]).status : "offen";
+  // ③ Bestätigt : la réponse de la personne ; krank ce jour-là, sans aucune preuve qu'elle a travaillé, sa réponse d'avant ne vaut plus.
+  const gearbeitet = dst === "durchgefuehrt" || (dst !== "nicht_durchgefuehrt" && (istErfasst || praesenz === "anwesend" || lnBelegt));
+  w[3] = bestaetigt && (gearbeitet || !istKrank(q.krank, e, weekTag, iso)) ? "ja" : "nein";
+  if (w[3] === "nein") return w;
   // ④ Durchgeführt : le constat de l'Einsatzleitung d'abord ; sans lui, une Ist-Zeit relevée, une présence « anwesend » ou un
   //   LN prouvé sont des preuves de Durchführung. « nicht durchgeführt » (ou « abwesend » sans Ist) : une perte. Sinon : offen.
-  if (dst === "durchgefuehrt" || (dst !== "nicht_durchgefuehrt" && (istErfasst || praesenz === "anwesend" || lnBelegt))) w[4] = "ja";
+  if (gearbeitet) w[4] = "ja";
   else if (dst === "nicht_durchgefuehrt" || praesenz === "abwesend") w[4] = "nein";
   else w[4] = "offen";
   // ⑤ Nachgewiesen : un LN prouvé (ou la case « LN » cochée : aucun LN exigé). Un LN manquant ou renvoyé à corriger peut
@@ -119,8 +121,8 @@ export function schichtWeg(e, weekTag, q) {
  * Mesure la chaîne sur des semaines du plan, jours ÉCHUS seulement (≤ `bis`), à partir de `von` (ISO, inclus).
  * @returns { summe: { [nr]: {ja, offen, nein} }, jeBaustelle: { [bst]: { [nr]: {ja, offen, nein} } }, schichten, quellen }
  */
-export function ketteWahrMessen(weeks = [], { von = null, bis = null, durch = null, ist = null, anwesen = null, ln = null, abschluss = null, mitFreigabe = false } = {}) {
-  const q = { durch, ist, anwesen, ln };
+export function ketteWahrMessen(weeks = [], { von = null, bis = null, durch = null, ist = null, anwesen = null, ln = null, krank = null, abschluss = null, mitFreigabe = false } = {}) {
+  const q = { durch, ist, anwesen, ln, krank };
   const leer = () => Object.fromEntries(GLIEDER.map((g) => [g.nr, { ja: 0, offen: 0, nein: 0 }]));
   const summe = leer();
   const jeBaustelle = {};
@@ -136,7 +138,7 @@ export function ketteWahrMessen(weeks = [], { von = null, bis = null, durch = nu
       schichten += 1;
       const bst = txt(e.baustelle) || "—";
       const b = (jeBaustelle[bst] ||= leer());
-      const weg = schichtWeg(e, week.tag, q);
+      const weg = schichtWeg(e, week.tag, q, iso);
       if (mitFreigabe && istObjekt(ist)) {   // ligne 31 : le maillon 6, même règle que le Leitstand (freigabeStufe)
         weg[6] = freigabeStufe(weg[5], ist[e.id]);
         if (weg[6] === "ja" && istObjekt(abschluss) && abschluss[iso.slice(0, 7)] === "geschlossen") abgeschlossen += stunden;
@@ -187,7 +189,7 @@ export function bilanzEinrechnen(mess, weeks = [], projekte = [], { von = null, 
       if (stunden <= 0 || istKeinName(e.name)) continue;
       const p = projektFuer([...abruf.keys()], e, proj);
       if (!p) continue;
-      const weg = schichtWeg(e, week.tag, q);
+      const weg = schichtWeg(e, week.tag, q, iso);
       if (weg[5] !== "ja") continue;
       const bst = txt(e.baustelle) || "—";
       const r = jeProjekt.get(p) || { ja: 0, bst: new Map() };
@@ -245,7 +247,7 @@ export function lnStufenMessen(weeks = [], lnStufen = null, { von = null, bis = 
       if (!iso || iso > bis || iso < von || (nochOffen && nochOffen(iso, e.von, e.bis))) continue;
       const stunden = (Number(e.net) || 0) / 60;
       if (stunden <= 0 || istKeinName(e.name)) continue;
-      const weg = schichtWeg(e, week.tag, q);
+      const weg = schichtWeg(e, week.tag, q, iso);
       if (weg[5] !== "ja" && weg[5] !== "offen") continue;
       const sid = schichtSid(week, e);
       const st = sid && Object.prototype.hasOwnProperty.call(je, lnStufen.sids[sid]) ? lnStufen.sids[sid] : "ohne";
@@ -425,7 +427,7 @@ export function vorwocheOffen(daten, heute) {
   const l = daten.weeks.filter((w) => montagDer(w) === von);
   if (!l.length) return { ...kopf, stunden: null, label: null };
   const obj = (x) => (istObjekt(x) ? x : null);
-  const k = ketteWahrRechnen(ketteWahrMessen(l, { von, bis, durch: obj(daten.durch), ist: obj(daten.ist), anwesen: obj(daten.anwesen), ln: obj(daten.lnState), mitFreigabe: true }));
+  const k = ketteWahrRechnen(ketteWahrMessen(l, { von, bis, durch: obj(daten.durch), ist: obj(daten.ist), anwesen: obj(daten.anwesen), ln: obj(daten.lnState), krank: obj(daten.krank), mitFreigabe: true }));
   const g = k.glieder.filter((x) => x.nr >= 4 && x.nr <= 6 && x.status !== "nicht_gelesen" && x.status !== "ohne_quelle").pop();
   return { ...kopf, stunden: g ? g.offen : null, label: g ? g.label : null };
 }
@@ -444,7 +446,7 @@ export function ketteBerechnen(daten, faelle, heute) {
   }
   const z = zeitraum(heute), eng = heuteFensterAn() || einFensterAn();   // eng : le passé finit à z.bis (PLAN 1222 : la fenêtre commune)
   const q = { durch: istObjekt(daten.durch) ? daten.durch : null, ist: istObjekt(daten.ist) ? daten.ist : null,
-    anwesen: istObjekt(daten.anwesen) ? daten.anwesen : null, ln: istObjekt(daten.lnState) ? daten.lnState : null };
+    anwesen: istObjekt(daten.anwesen) ? daten.anwesen : null, ln: istObjekt(daten.lnState) ? daten.lnState : null, krank: istObjekt(daten.krank) ? daten.krank : null };
   const mess = ketteWahrMessen(daten.weeks, { von: z ? z.von : null, bis: (z && eng ? z.bis : heute) || null, ...q,   /* G6 : clé AUS = heute */
     abschluss: istObjekt(daten.abschluss) ? daten.abschluss : null, mitFreigabe: true });   // ligne 31 : le maillon 6 lu, comme le Leitstand
   if (z && messungAn() && Array.isArray(daten.projekte)) bilanzEinrechnen(mess, daten.weeks, daten.projekte, { von: z.von, bis: eng ? z.bis : heute, q });   // MESURE · ligne 32

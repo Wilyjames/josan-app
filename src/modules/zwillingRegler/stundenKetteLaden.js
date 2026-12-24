@@ -5,6 +5,7 @@
 //   · le Soll de la Leitung (zwilling_soll_lesen) ; un geste (zwilling_soll_setzen).
 //  Lecture tombée : `null` (« nicht gemessen ») — jamais un zéro inventé. AUS : rien n'est lu.
 // ============================================================
+import { krankTage } from "./kettePremium/krankTage.js";
 import { useEffect, useState } from "react"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
 import { lesungVollstaendigAn, lesungFertig, ohneHalbeNachweise } from "../../lib/lesungVollstaendig1222.js"; import { useLesungVollstaendig } from "../../lib/useLesungVollstaendig1222.js";   // C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet)
 import { stundenKetteAn } from "./stundenKette.js"; import { messungAn } from "./messung/schalter.js"; import { wahrheitAn, nurAbschlussStatus, zeitraum } from "./kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./leitstand/fristenWirken.js";   // ligne 12
@@ -97,13 +98,14 @@ export async function wahrLesen(montag, heute, { stand = null, rpc = null } = {}
   const lies = stand || (await import("../../lib/storage.js")).sGetStand;
   const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
   const bis = new Date(`${montag}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + Math.max(7 * 4, bedingungVorlauf() + 7));   // ligne 12 : le plan lu couvre le Vorlauf réglé
-  const [durch, ist, anwesen, lnState, zukunft, projekte, abschluss] = await Promise.all([
+  const [durch, ist, anwesen, lnState, zukunft, projekte, abschluss, antraege] = await Promise.all([
     eins("state:durchfuehrung"), eins("state:ist"), eins("state:anwesen"), eins("state:ln"),
     wochenImFenster(montag, bis.toISOString().slice(0, 10)).catch(() => null),
     eins("state:projekte"),   // ligne 26 : le Soll du contrat au maillon 1 (lecture tombée : null → le plan, comme avant)
     eins("state:monatsabschluss"),   // ligne 31 : la clôture du mois, réduite au statut aussitôt (aucun chiffre de la paie gardé)
+    eins("state:antraege"),   // Z1 24.12 : les jours krank, sans la raison
   ]);
-  const r = { durch, ist, anwesen, lnState, zukunft, heute, projekte: Array.isArray(projekte) ? projekte : null, abschluss: nurAbschlussStatus(abschluss) };
+  const r = { durch, ist, anwesen, lnState, zukunft, heute, projekte: Array.isArray(projekte) ? projekte : null, abschluss: nurAbschlussStatus(abschluss), krank: krankTage(antraege) };
   // MESURE · ligne 30 (clé zwilling:messung_alles_1213) : l'étape du LN par Schicht (serveur, étapes seules) ; tombée : pas
   //   de champ (« nicht gemessen »). Les projets (ligne 32, maillon 7) sont déjà lus ci-dessus (ligne 26).
   if (messungAn()) {

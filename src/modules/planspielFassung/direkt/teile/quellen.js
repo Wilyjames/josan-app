@@ -48,7 +48,7 @@ export function zuLesen(alle, geaendert, unklar = []) {
 
 /** Ces clés jugent l'argent, les Nachweise et les demandes, pas le plan : à la première ouverture, une seule d'elles tombée ne ferme plus la ville. Le plan, sa porte (conf, conf2), la
  *  Durchführung (lib/lesungVollstaendig1222.js l'exige) et les Stammdaten, si : sans eux il n'y a pas de semaine à montrer. */
-const KOPF = ['state:projekte', 'state:nachtraege', 'state:rechnreg', 'state:rechnungzuordnung'], NICHT_PLAN = new Set([...KOPF, 'state:ist', 'state:ln', 'state:anwesen', 'state:monatsabschluss', 'state:sonstige_antraege'])
+const KOPF = ['state:projekte', 'state:nachtraege', 'state:rechnreg', 'state:rechnungzuordnung'], NICHT_PLAN = new Set([...KOPF, 'state:ist', 'state:ln', 'state:anwesen', 'state:monatsabschluss', 'state:sonstige_antraege', 'state:antraege'])
 /** Rien de la copie de l'appareil ne reste dans la réponse du Leitstand : la source tombée y est `null` (« nicht gelesen »), jamais [] ou 0. null : ces clés-là, on ne sait pas les ôter. */
 export function ohneKopie(L, tot) {
   if (!L || typeof L !== 'object' || !tot.length || !tot.every((k) => NICHT_PLAN.has(k))) return null
@@ -58,6 +58,7 @@ export function ohneKopie(L, tot) {
   if (da('ist')) { neu.istState = null; w.ist = null; weg.push('ist') }
   if (da('anwesen')) { w.anwesen = null; weg.push('anwesen') }
   if (da('monatsabschluss')) w.abschluss = null
+  if (da('antraege')) w.krank = null
   if (da('ln')) { neu.lnState = null; weg.push('ln') }
   if (weg.length) neu.gefallen = [...new Set([...(L.gefallen || []), ...weg])]   // lib/lesungVollstaendig1222.js#ohneHalbeNachweise : une preuve manque, aucune ne juge
   return neu

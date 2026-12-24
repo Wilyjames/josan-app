@@ -196,11 +196,11 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   });
 
   // ── les Schichten : le chemin de chacune (schichtWeg, la règle du Leitstand), et ce qui la bloque ──
-  const wq = daten.wahr && !fenster.vorschau ? { durch, ist: daten.wahr.ist || null, anwesen: daten.wahr.anwesen || null, ln: gel.ln ? daten.lnState : null } : null;
+  const wq = daten.wahr && !fenster.vorschau ? { durch, ist: daten.wahr.ist || null, anwesen: daten.wahr.anwesen || null, ln: gel.ln ? daten.lnState : null, krank: daten.wahr.krank || null } : null;
   const jeBed = BEDINGUNGEN.map((b, i) => ({ key: b.key, gelesen: bedingungen[i].messung.ist != null, f: fl ? fl.filter((f) => f && !f.nichtGemessen && regeln(b).includes(f.regel)) : [] }));
   const tagHeute = fenster.bis || "";
   const schichtAus = (x, gezaehlt) => {
-    const weg = gezaehlt && wq ? schichtWeg(x.e, x.e.weekTag, wq) : null;
+    const weg = gezaehlt && wq ? schichtWeg(x.e, x.e.weekTag, wq, x.iso) : null;
     const stufen = { 1: "ja", 2: null, 3: null, 4: null, 5: null, 6: null, 7: null };
     let verlorenAn = null, offenAn = null;
     for (const nr of [2, 3, 4, 5]) {
