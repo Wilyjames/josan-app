@@ -69,6 +69,7 @@ export const JOB_NAMEN = Object.freeze({
   "waechter-uhr": "Wächter-Uhr (Fristen und Erinnerungen)",                                         // waechter_uhr_ticken
   "waisen-berechnen-stuendlich": "Dateien: verwaiste Dateien markieren",                            // app_state_datei_waisen_berechnen
   "zwilling-kette-woche-mahnen": "Zwilling: fehlende Wochenmessung der Kette mahnen",               // zwilling_kette_woche_mahnen
+  "zwilling-tag-vorbei": "Zwilling: Meldungen zu vergangenen Tagen schließen",               // zwilling_tag_vorbei_schliessen
 });
 
 /** Le libellé d'un job ; inconnu → « eine Hintergrundaufgabe » (jamais l'id). */

@@ -1,0 +1,45 @@
+// ============================================================
+//  DAS ERSTE ÖFFNEN IM VORAUS (Z1, 24.12.2026) — read_from["planspiel:vorbereiten_1224"] === "an" (AUS par défaut ; fiche docs/schalter/planspiel-vorbereiten-1224.md).
+//  Auf jeder Seite des Büros: Hat dieses Konto noch keine aufgehobene Lesung, wird sie einmal gerechnet, wenn die App ruht und sichtbar ist. Erst « Mein Überblick », dann die Stadt.
+//  Liegt schon etwas da, gleich wie alt: nichts. Einmal je Sitzung, Konto und Profil. AUS: kein Aufruf, kein Code geladen.
+// ============================================================
+import { schalterAn } from "../../../data/backendFlag.js";
+import { verlaufAkteur } from "../../../lib/akteurKarte.js";
+import { leerlaufNach } from "../../../lib/leerlauf.js";
+
+export const VORBEREITEN_SCHALTER = "planspiel:vorbereiten_1224";
+/** Der Start der App geht vor. */
+export const ANLAUF_MS = 12000, LISTE_MAX_MS = 90000;
+export const vorbereitenAn = () => { try { return schalterAn(VORBEREITEN_SCHALTER) === true; } catch { return false; } };
+
+const GETAN = new Set();
+export const _vergessen = () => GETAN.clear();
+
+/** Die Liste: dieselbe geteilte Rechnung wie auf der Seite; sie hebt ihr Ergebnis selbst auf. */
+export async function listeVorbereiten(profil, { teile = null, maxMs = LISTE_MAX_MS, an = () => schalterAn("zwilling:nach_planspiel_1223") === true } = {}) {
+  if (!an()) return false;
+  const { berechnetPorten, berechnetGeteilt } = teile || { ...(await import("../../zwillingNeu/kern/anschluss.js")), ...(await import("../../zwillingNeu/kern/faelle.js")) };
+  const p = berechnetPorten(profil); if (!p.ablage || await p.ablage.holen()) return false;
+  const B = berechnetGeteilt(p); let uhr = null, ab = null;
+  try { await new Promise((ok) => { const sieh = () => { const s = B.stand(); if (!s.rechnet) ok(); }; uhr = setTimeout(ok, maxMs); ab = B.abonnieren(sieh); sieh(); }); } finally { clearTimeout(uhr); if (ab) ab(); B.halt(); }
+  return true;
+}
+async function stadt(profil) {
+  const { fassungFuer } = await import("../../planspiel1215/host/fassungRecht1223.js"), { fassungAn } = await import("../../planspiel1215/host/schalter.js"); if (!fassungFuer(profil, fassungAn)) return false;
+  const { aufgehobenAm, stadtVorbereiten } = await import("./stadt.js"); return (await aufgehobenAm()) === null ? stadtVorbereiten({ profil }) : false;   // nicht gelesen: nicht geraten, beim nächsten Start
+}
+const ausDerApp = { an: vorbereitenAn, wer: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, profil: () => (verlaufAkteur() || {}).drole || null, darf: async (p) => (await import("../../planspiel1215/host/schalter.js")).PLANSPIEL_PROFILE.includes(p), liste: listeVorbereiten, stadt };
+
+/** Ein Lauf. Ein Fehler kostet nichts: das Öffnen rechnet dann wie bisher. */
+export async function vorbereiten(o = ausDerApp) {
+  const wer = o.wer(), profil = o.profil(), k = `${wer}|${profil}`; if (!o.an() || !wer || !profil || GETAN.has(k)) return false;
+  GETAN.add(k); if (!(await o.darf(profil))) return false;
+  for (const f of [o.liste, o.stadt]) { if (o.wer() !== wer || o.profil() !== profil) return false; try { await f(profil); } catch (e) { console.warn("[vorbereiten]", String((e && e.message) || e).slice(0, 200)); } }
+  return true;
+}
+/** Aus der Hülle der App. Rückgabe: abbrechen. */
+export function vorbereitenPlanen({ los = vorbereiten, ruhe = leerlaufNach, dok = typeof document === "undefined" ? null : document } = {}) {
+  let ab = null, weg = false; const hin = () => { if (!weg && dok && dok.visibilityState === "visible") { dok.removeEventListener("visibilitychange", hin); los().catch(() => {}); } };
+  ab = ruhe(() => { if (weg || !dok) return; dok.addEventListener("visibilitychange", hin); hin(); }, { verzoegerung: ANLAUF_MS });
+  return () => { weg = true; if (ab) ab(); if (dok) dok.removeEventListener("visibilitychange", hin); };
+}
