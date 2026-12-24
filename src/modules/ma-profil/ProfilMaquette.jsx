@@ -48,7 +48,7 @@ import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
 import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import { handfahrtenProfilAn, handfahrtenRepo } from "../fahrgemeinschaft/handfahrtenProfil.js";
-import { meineHandFahrten } from "../fahrgemeinschaft/meineFahrten.js";
+import { meineHandFahrten } from "../fahrgemeinschaft/meineFahrten.js"; import FgWartet from "../fahrgemeinschaft/components/FgWartet.jsx";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen, pwHinweisAn, pwHinweisText, ohneAkteHilfeAn } from "../../ma/profilHilfen.js"; import { ProfilOhneAkte } from "./ProfilOhneAkte.jsx";
 export { p57aAn, MA_PROFIL_P57A_SCHALTER }; // eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source
@@ -865,8 +865,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             <small>{[binFahrer ? tt("Mitfahrer") + ": " + ((f.mitfahrer || []).map((m) => m.name).join(", ") || "—") : tt("Fahrer") + ": " + ((f.fahrer || {}).name || "—"),
               (f.abfahrtZeit || f.uhrzeit) ? tt("Abfahrt") + " " + (f.abfahrtZeit || f.uhrzeit) : null, tp ? tt("Treffpunkt") + " " + tp.text : null, f.kennzeichen || null].filter(Boolean).join(" · ")}</small>
             {zuFz && <small data-anker="ma-profil-fg-gesperrt">{`⚠ ${zuFz.kennzeichen ? `${zuFz.kennzeichen}: ` : ""}${tt(zuFz.kurz)}. ${tt("So kann die Fahrt nicht stattfinden.")}`}</small>}
-            {eigeneAbsage && <small data-anker="ma-fg-absage-weiter">{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f, { maId: me.id, name: nm })) || "Die Einsatzleitung organisiert neu.")}</small>}
-            {!eigeneAbsage && eigenZurueck && <small>{"↩ " + tt("Du hast deine Zusage zurückgezogen") + (eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
+            {eigeneAbsage && <small data-anker="ma-fg-absage-weiter">{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — "}<FgWartet id={f.id}>{tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f, { maId: me.id, name: nm })) || "Die Einsatzleitung organisiert neu.")}</FgWartet></small>}
+            {!eigeneAbsage && eigenZurueck && <small>{"↩ " + tt("Du hast deine Zusage zurückgezogen") + (eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — "}<FgWartet id={f.id}>{tt("Die Einsatzleitung organisiert neu.")}</FgWartet></small>}
             {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt(absageWeiterAn() ? kollegenAbsageWeiterText(f, "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.") : "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
             {!binFahrer && <div className="mx-fg-a">
               {!nurLesen && !empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}

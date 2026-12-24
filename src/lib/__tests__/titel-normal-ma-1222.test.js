@@ -89,6 +89,10 @@ describe("③ les hôtes contre h90", () => {
       // MA-1 (24.12.2026) : le conducteur répond lui aussi « Ich komme »
       ['["g", (empfangen ? "✓ " : "") + tt("du fährst")]', '["g", tt("du fährst")]', 1],
       ['{!empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" data-anker="ma-profil-fg-fahrer-komme" onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}', "", 1],
+      // MA-1 (24.12.2026, J2) : une Absage encore sur le téléphone ne dit plus « organisiert neu »
+      [' import FgWartet from "../fahrgemeinschaft/components/FgWartet.jsx";', "", 1],
+      ['(eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — "}<FgWartet id={f.id}>{tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f, { maId: me.id, name: nm })) || "Die Einsatzleitung organisiert neu.")}</FgWartet></small>', '(eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt((absageWeiterAn() && eigeneAbsageWeiterText(fgQ.data, f, { maId: me.id, name: nm })) || "Die Einsatzleitung organisiert neu.")}</small>', 1],
+      ['(eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — "}<FgWartet id={f.id}>{tt("Die Einsatzleitung organisiert neu.")}</FgWartet></small>', '(eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>', 1],
       // MA-TELEFON (24.12.2026) : la Fahrgemeinschaft sans réseau ne dit plus « ✓ » avant d'être partie
       ['toast(tt(wortOderWartet("✓ Bestätigt — gute Fahrt!", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"])));', 'toast("✓ " + tt("Bestätigt — gute Fahrt!"));', 1],
       ['toast(tt(wortOderWartet("✓ Gemeldet — die Einsatzleitung organisiert neu", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"])));', 'toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu"));', 1],
