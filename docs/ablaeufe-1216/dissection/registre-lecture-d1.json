@@ -1846,6 +1846,16 @@
     ]
    ]
   },
+  "src/modules/abwesenheit/components/StundenTrotzAbwesenheit.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Une ligne par jour où une absence et une Schicht comptée existent toutes deux, ouverte depuis le Prüfassistent du Lohn ; l'écran se place dessus. Aucune décision, aucune écriture."
+    ]
+   ]
+  },
   "src/modules/abwesenheit/ersatzSchichten.js": {
    "lignes": 61,
    "tranches": [
@@ -1897,12 +1907,12 @@
    ]
   },
   "src/modules/bestaetigung/absenz.js": {
-   "lignes": 136,
+   "lignes": 137,
    "tranches": [
     [
      1,
-     136,
-     "Logique pure A2 Abwesenheit/Zuweisung : abwesenheitsKonflikte (Schichten vertes en conflit avec une absence, maId de la case d'abord, mois clos exclus via grenze.geschlossen), textes du planungs_fall (abwesenheitFallText), interrupteur P48 abwesenheit:kollision_zukunft_abgelehnt (zukunftAbgelehntAn, AUS par défaut) et abwesenheitStatusFuer (abgelehnt seulement pour un jour strictement futur, jour de Berlin), motifs conf2 et deux fabricants de cloches : abwesenheitNotif (an dispo:einsatzleiter, typ abwesenheit_konflikt, wichtig) et abwesenheitMaNotif (an ma:<maId>, priorité wichtig sous N3 sinon normal). Aucune écriture ici : l'application vit dans rueckRepository.abwesenheitAbgleichen. Profil visé : einsatzleiter (notif) et mitarbeiter (notif MA). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     137,
+     "Logique pure A2 Abwesenheit/Zuweisung : abwesenheitsKonflikte (Schichten vertes en conflit avec une absence, maId de la case d'abord, mois clos exclus via grenze.geschlossen), textes du planungs_fall (abwesenheitFallText), interrupteur P48 abwesenheit:kollision_zukunft_abgelehnt (zukunftAbgelehntAn, AUS par défaut) et abwesenheitStatusFuer (abgelehnt seulement pour un jour strictement futur, jour de Berlin), motifs conf2 et deux fabricants de cloches : abwesenheitNotif (an dispo:einsatzleiter, typ abwesenheit_konflikt, wichtig) et abwesenheitMaNotif (an ma:<maId>, priorité wichtig sous N3 sinon normal). Aucune écriture ici : l'application vit dans rueckRepository.abwesenheitAbgleichen. Profil visé : einsatzleiter (notif) et mitarbeiter (notif MA). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : une Schicht où quelqu'un a répondu « Hat gearbeitet » ou « Ist krank gegangen » n'est plus un conflit (grenze.beantwortet) ; sans cette fonction, comme avant. Pur."
     ]
    ]
   },

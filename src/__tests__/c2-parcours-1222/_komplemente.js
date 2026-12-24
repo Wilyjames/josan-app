@@ -917,6 +917,14 @@ export const Z2_ZAHLEN_APP = Object.freeze([
 ]);
 /** Lohn-Kopf (24.12.2026, b13413e5b13) : « Std. » au lieu de « h » dans les titres et les notes d'App.jsx ; des mots seulement, aucun calcul. Retirées en premier : une fois chacune, ou absentes. */
 export const STD_APP = Object.freeze([
+  // A6, Paie, lots 2 et 3 (4b7a5e81699, bd7b5aff86f, a2294ffdf41 ; 24.12), Z4 (2514f7a68e5) et MA-TELEFON (3e0f3ac4313) : la personne se compare au maId, le droit se lit sur l'année montrée, l'écran s'ouvre sur le volet demandé
+  Object.freeze(["name:teN3,maId:(ft3()&&(maVonId(data&&data.stammdaten,teName)||{}).id)||(maByName(data&&data.stammdaten,teN3)||{}).id||null,von:", "name:teN3,von:"]),
+  Object.freeze(["{typ:a.typ,name:a.name,maId:a.maId,von:a.von,", "{typ:a.typ,name:a.name,von:a.von,"]),
+  Object.freeze(["{typ,name,maId:me&&me.id,von:payload.von", "{typ,name,von:payload.von"]),
+  Object.freeze(["const stdKonto=urlaubSaisieFestAn()?", "const std=urlaubSaisieFestAn()?"]),
+  Object.freeze(["belegteTageAusFakten({ma,konto:kontoRoh,antraege:antraegeU", "belegteTageAusFakten({ma,antraege:antraegeU"]),
+  Object.freeze(["const {konto,yr,std}=urlaubMaKonto(kontoRoh,now,{standard:stdKonto,belegt:belegtU,ma});", "const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});"]),
+  Object.freeze(["import { lohnMonatWunsch, lohnZeitWunsch, abwesenheitWuenschen } from", "import { lohnMonatWunsch } from"]),
   Object.freeze(["Netto Std.\")}</s", "Netto h\")}</s"]),
   Object.freeze(["IL_H} Std./Woche`}", "IL_H} h/W`}"]),
   Object.freeze([" {tt(\"Std./Woche\")}</s", " {tt(\"h/W\")}</s"]),
