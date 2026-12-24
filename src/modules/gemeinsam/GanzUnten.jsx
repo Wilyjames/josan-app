@@ -1,0 +1,43 @@
+// CSS-BUERO · 23.12.2026 — ordre du Chef, 23:05 : « Quand tu allumes les clés, ça met des infos qui m'encombrent la page. Soit tu mets ça ganz unten. »
+// Une carte posée par une clé se dessine ici : tout en bas de la page, après tout le reste, fermée sur une ligne ; un clic l'ouvre.
+//   <GanzUnten anker="df.lage-zuerst" satz="3 von 8 Einsätzen …">…la carte…</GanzUnten>
+// La place est le dernier enfant de la page (.content au bureau, .macontent chez le Mitarbeiter) : l'écran au-dessus ne sait rien d'elle et ne bouge pas.
+// `auf` : la carte s'ouvre d'elle-même quand quelqu'un l'a demandée ailleurs (une feuille, un message), et vient sous les yeux si elle n'y est pas. Sans page autour (un banc), elle reste sur place.
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { tt } from "../../i18n.js";
+import "./ganzUnten.css";
+
+const SEITE = ".content,.macontent";
+let platz = null, nutzer = 0;
+
+/** La place commune à toutes les cartes de la page. Son `order` (ganzUnten.css) la garde dernière quand l'écran ajoute des blocs après coup.
+ *  Pas de surveillance du DOM ici : « Quellen » (quellenUnten1221.jsx) se remet déjà lui-même à la fin, deux surveillances se pousseraient sans fin. */
+function platzHolen(seite) {
+  if (!platz) { platz = document.createElement("div"); platz.className = "gu-platz"; platz.setAttribute("data-anker", "seite.ganz-unten"); }
+  if (platz.parentNode !== seite) seite.appendChild(platz);
+  return platz;
+}
+function platzLassen() { if (nutzer === 0 && platz) { platz.remove(); platz = null; } }
+
+export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = "", auf = false, children }) {
+  const [ort, setOrt] = useState(() => (typeof document === "undefined" || !document.querySelector(SEITE) ? "hier" : null)), [offen, setOffen] = useState(false);
+  useLayoutEffect(() => {
+    const seite = document.querySelector(SEITE); if (!seite) return undefined;
+    nutzer += 1;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- la page n'existe qu'une fois montée ; une seule fois, avant la peinture
+    setOrt(platzHolen(seite));
+    return () => { nutzer -= 1; queueMicrotask(platzLassen); };
+  }, []);
+  const el = useRef(null);
+  useEffect(() => {
+    const e = auf && ort ? el.current : null; if (!e || !e.scrollIntoView) return;
+    const r = e.getBoundingClientRect(); if (r.top > window.innerHeight * 0.7 || r.bottom < 80) e.scrollIntoView({ block: "center" });
+  }, [auf, ort]);
+  const karte = (
+    <details ref={el} className="gu" data-anker={anker} open={auf || offen} onToggle={(e) => { if (e.target === e.currentTarget && !auf) setOffen(e.currentTarget.open); }}>
+      <summary className="gu-kopf"><b>{tt(titel)}</b>{satz ? <span>{tt(satz)}</span> : null}</summary>
+      <div className="gu-innen">{children}</div>
+    </details>);
+  return ort === "hier" ? karte : ort ? createPortal(karte, ort) : null;
+}

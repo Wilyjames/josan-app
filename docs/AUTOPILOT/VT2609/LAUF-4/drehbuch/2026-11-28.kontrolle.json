@@ -2820,7 +2820,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:247"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:250"
      },
      {
       "was": "état final",
@@ -2844,7 +2844,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:247"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:250"
      },
      "endzustand": "la porte relit le registre après la collision et y ajoute la seconde fiche : les deux fiches sont présentes, rien de perdu"
     }
@@ -3153,7 +3153,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:326"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:329"
      },
      {
       "was": "état final",
@@ -3177,7 +3177,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:326"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:329"
      },
      "endzustand": "le lot est rejoué sur le registre frais relu après la collision : les deux fiches sont présentes, rien de perdu"
     }
@@ -3462,7 +3462,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:531"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:534"
      },
      {
       "was": "état final",
@@ -3486,7 +3486,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:531"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:534"
      },
      "endzustand": "le lot est rejoué sur les Zeiger frais relus après la collision : les deux Zeiger sont présents, rien de perdu"
     }
@@ -16504,7 +16504,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:142 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -16589,7 +16589,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:142 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -16702,7 +16702,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:142 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -17011,7 +17011,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/managementRepository.js:659"
+      "clefQuelle": "src/modules/ln/managementRepository.js:661"
      },
      {
       "was": "état final",
@@ -17048,7 +17048,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ln",
-      "clefQuelle": "src/modules/ln/managementRepository.js:659"
+      "clefQuelle": "src/modules/ln/managementRepository.js:661"
      },
      "endzustand": "state:ln porte les deux déplacements (B07 vendredi vers dimanche, B04 vendredi vers samedi) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (la porte relit state:ln, l.549), rien n'est perdu"
     }
@@ -36390,7 +36390,7 @@
     "anker": [
      "projektierung-regelwerk-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
    },
    "nach": [
     "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle"
@@ -36476,7 +36476,7 @@
     "anker": [
      "projektierung-regelwerk-alles-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
    },
    "nach": [
     "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle"
@@ -38574,7 +38574,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/datencenter/registerRepository.js:277"
+    "quelle": "src/modules/datencenter/registerRepository.js:280"
    },
    "lesen": [],
    "kontrollen": [
@@ -38589,7 +38589,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/datencenter/registerRepository.js:277"
+     "quelle": "src/modules/datencenter/registerRepository.js:280"
     }
    ],
    "deckt": [
@@ -38859,7 +38859,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:283"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:286"
      },
      {
       "was": "état final",
@@ -38883,7 +38883,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:283"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:286"
      },
      "endzustand": "la porte relit le registre après la collision et en retire la seconde fiche : les deux fiches sont retirées, la première n'est pas rétablie"
     }
@@ -47615,7 +47615,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:376"
+    "quelle": "src/modules/ln/managementRepository.js:378"
    },
    "lesen": [
     {
@@ -47637,7 +47637,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:376"
+     "quelle": "src/modules/ln/managementRepository.js:378"
     }
    ],
    "deckt": [
@@ -61011,7 +61011,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:142 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"

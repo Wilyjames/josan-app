@@ -9,6 +9,7 @@
 **Ce que fait la clé** :
 - Heute et la Schicht du Plan lisent les deux registres, comme le bureau : conducteur, heure, Treffpunkt ;
 - une Fahrt et une Fahrgemeinschaft confirmée du même conducteur le même jour ne comptent qu'une fois, la confirmée gagne ;
+- au bureau, « ohne Fahrt » ne nomme plus une Baustelle dont la Fahrt est saisie à la main sur le même écran ;
 - une Fahrt posée par le bureau ne se confirme pas : pas de « Ich komme » ; la Schicht dit à qui écrire.
 
 **Aucune donnée touchée** : rien n'est écrit ni recopié ; les Fahrten déjà saisies d'un côté ou de l'autre apparaissent telles quelles.

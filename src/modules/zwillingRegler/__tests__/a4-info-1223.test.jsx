@@ -1,13 +1,17 @@
 // A4 · 23.12.2026 — ressourcen:info_1223 : une cause = une ligne, sept réponses, un nombre = sa liste. AUS : rien ne change.
+// Chef, 23.12, 23:05 : la carte d'aujourd'hui reste telle quelle ; la version riche (`unten`) est tout en bas de la page, fermée.
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 const AN = vi.hoisted(() => new Set());
 vi.mock("../../../lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => AN.has(k) }));
-const { fuhrparkBefund } = await import("../verhalten/fuhrparkZwilling.js");
-const { fahrgemeinschaftBefund } = await import("../verhalten/fahrgemeinschaftZwilling.js");
-const { materialBefund } = await import("../verhalten/materialZwilling.js");
-const { unterkunftBefund } = await import("../verhalten/unterkunftZwilling.js");
-const { kraftstoffBefund } = await import("../verhalten/kraftstoffZwilling.js");
+const { fuhrparkBefund: fuhrparkBefund0 } = await import("../verhalten/fuhrparkZwilling.js");
+const { fahrgemeinschaftBefund: fahrgemeinschaftBefund0 } = await import("../verhalten/fahrgemeinschaftZwilling.js");
+const { materialBefund: materialBefund0 } = await import("../verhalten/materialZwilling.js");
+const { unterkunftBefund: unterkunftBefund0 } = await import("../verhalten/unterkunftZwilling.js");
+const { kraftstoffBefund: kraftstoffBefund0 } = await import("../verhalten/kraftstoffZwilling.js");
+/** ce que la carte du bas montre ; sans la clé, le Befund d'aujourd'hui */
+const tief = (f) => (d) => { const b = f(d); return (b && b.unten) || b; };
+const fuhrparkBefund = tief(fuhrparkBefund0), fahrgemeinschaftBefund = tief(fahrgemeinschaftBefund0), materialBefund = tief(materialBefund0), unterkunftBefund = tief(unterkunftBefund0), kraftstoffBefund = tief(kraftstoffBefund0);
 const { default: ZwillingBefund } = await import("../verhalten/ZwillingBefund.jsx");
 const { default: KraftstoffMaEingang } = await import("../../kraftstoff/components/KraftstoffMaEingang.jsx");
 const { wann } = await import("../verhalten/ressourcenInfo1223.js");
@@ -98,14 +102,15 @@ describe("Kraftstoff", () => {
     an(); const r = kraftstoffBefund(o); reich(r);
     expect(r.zeilen[0]).toMatchObject({ tag: "17.12.", klein: "seit 6 Tagen", wer: "B, A (2)", was: "3 Tankbelege fehlen" }); expect(r.zeilen[0].grund).toMatch(/^3,30\s€ Tankgeld ohne Nachweis für die Buchhaltung, dazu 1 ohne Betrag$/);
   });
-  it("Neu von Mitarbeitern: nur Anfragen → zugeklappt; ein neuer Beleg → offen; AUS → offen", () => {
-    const auf = (ids) => /aria-expanded="true"/.test(renderToStaticMarkup(<KraftstoffMaEingang titel="Neu" eintraege={ids.map((id) => ({ id, titel: "A · B", datum: HEUTE }))} />));
-    expect(auf(["ma:1"])).toBe(true); an(); expect(auf(["ma:1"])).toBe(false); expect(auf(["ma:1", "mb:2"])).toBe(true); expect(auf([])).toBe(true);
+  it("Neu von Mitarbeitern: offen wie immer, mit und ohne die Klappe", () => {
+    const html = (ids) => renderToStaticMarkup(<KraftstoffMaEingang titel="Neu" eintraege={ids.map((id) => ({ id, titel: "A · B", datum: HEUTE }))} />);
+    const aus = html(["ma:1"]); expect(aus).toMatch(/aria-expanded="true"/); an(); expect(html(["ma:1"])).toBe(aus);
   });
 });
 
 it("wann: Tage in Worten", () => { expect(["2026-12-23", "2026-12-24", "2026-12-30", "2026-12-22", "2026-12-17", ""].map((d) => wann(d, HEUTE))).toEqual(["heute", "morgen", "in 7 Tagen", "seit gestern", "seit 6 Tagen", ""]); });
-it("Schirm: « Alles dazu » mit sieben Antworten", () => {
-  an(); const html = renderToStaticMarkup(<ZwillingBefund an rechne={fuhrparkBefund} daten={{ lage: [need({})], heute: HEUTE }} />);
-  expect((html.match(/<dt/g) || []).length).toBe(7); expect(html).toMatch(/Alles dazu/); expect(html).not.toMatch(/Warum\?/);
+it("Schirm: die Karte von heute bleibt gleich, die reiche liegt darunter, zu, mit sieben Antworten", () => {
+  const schirm = () => renderToStaticMarkup(<ZwillingBefund an rechne={fuhrparkBefund0} daten={{ lage: [need({})], heute: HEUTE }} anker="zwilling.fuhrpark" ueber="Zwilling · Fuhrpark" />);
+  const aus = schirm(); an(); const html = schirm(); expect(html.startsWith(aus)).toBe(true); const unten = html.slice(aus.length);
+  expect(unten).toMatch(/^<details class="gu" data-anker="zwilling\.fuhrpark\.info"><summary/); expect((unten.match(/<dt/g) || []).length).toBe(7); expect(unten).toMatch(/Alles dazu/); expect(unten).not.toMatch(/Warum\?/);
 });

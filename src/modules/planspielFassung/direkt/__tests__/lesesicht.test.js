@@ -12,7 +12,7 @@ describe('alles lesen', () => {
     for (const p of ['mitarbeiter', 'sakra', '', undefined]) expect(liestAlles(p, mit([ALLES_LESEN], ['mitarbeiter']))).toBe(false)
   })
   it('die Person bleibt sie selbst ; wer anders liest, übernimmt nichts von vorher', () => {
-    const a = { drole: 'lohn', droles: ['qm'], email: 'x@bank.test' }; expect(leseAkteur(a, 'lohn', mit([]))).toBe(a); expect(leseAkteur(a, 'lohn', mit([ALLES_LESEN]))).toEqual({ ...a, drole: 'chefin', droles: ['chefin', 'lohn', 'qm'] }); expect(leseAkteur(null, 'lohn', mit([ALLES_LESEN]))).toBe(null)
+    const a = { drole: 'lohn', droles: ['qm'], email: 'x@bank.test' }; expect(leseAkteur(a, 'lohn', mit([]))).toBe(a); expect(leseAkteur(a, 'lohn', mit([ALLES_LESEN]))).toEqual({ ...a, selbst: { drole: 'lohn', droles: ['qm'] }, drole: 'chefin', droles: ['chefin', 'lohn', 'qm'] }); expect(leseAkteur(null, 'lohn', mit([ALLES_LESEN]))).toBe(null)
     const K = kontextNeu({ profil: 'chefin', wer: 'lohn' }); K.werte.set('A', 1); expect(K.wer).toBe('lohn'); expect(kontextNeu({ profil: 'chefin', wer: 'lohn', alt: K }).werte.get('A')).toBe(1); expect(kontextNeu({ profil: 'chefin', alt: K }).werte.has('A')).toBe(false); expect(kontextNeu({ profil: 'lohn' }).wer).toBe('lohn')
   })
 })

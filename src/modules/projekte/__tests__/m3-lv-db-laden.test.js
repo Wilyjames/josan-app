@@ -143,7 +143,7 @@ describe("③ refus — rien n'est rendu, l'entrée n'est pas modifiée", () => 
   });
   it("LV faux au centime, deux fois la même G-Nummer, état qui n'est pas un tableau : refus", () => {
     const d = doc("G000000201"); d.titel[0].positionen[1].gb = 122.4;
-    expect(() => lvDbLaden(zustand(), [d], { jetzt: JETZT })).toThrow(/Menge × EP = 122\.50 ≠ GB 122\.40/);
+    expect(() => lvDbLaden(zustand(), [d], { jetzt: JETZT })).toThrow(/Menge × EP = 122,50 € ≠ GB 122,40 €/);
     expect(() => lvDbLaden(zustand(), [doc("G000000201"), doc("G000000201")], { jetzt: JETZT })).toThrow(/zweimal/);
     expect(() => lvDbLaden({ projekte: [] }, DOCS(), { jetzt: JETZT })).toThrow(/kein JSON-Array/);
   });

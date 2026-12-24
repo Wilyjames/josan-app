@@ -59,6 +59,19 @@ describe("① WhatsApp : Wann erinnern?", () => {
     const c = p.find((x) => x.name === "Person C (erfunden)");
     expect(c.zeitpunktMs).toBe(c.ersteMs - 48 * 3600000);
   });
+  it("O4 (C2-UEBUNG, 23.12) : qui n'a pas reçu le plan ne se relance pas ; il est nommé à part, « erst senden » ; par nom ou par maId", async () => {
+    await lade({ [MV]: "an" });
+    const { erinnerungsPlan, ohnePlan } = await import("../verhalten/erinnerungZeitpunkt.js"), W = (await import("../verhalten/WaErinnerung.jsx")).default;
+    const tag = WOCHE.tag, am = "2026-12-12T08:00:00Z", eins = EINS.map((x) => ({ ...x, weekTag: tag, maId: x.name === "Person B (erfunden)" ? "ma-b" : null }));
+    const wa = { ...WA, [`${tag}_person c (erfunden)`]: am, [`${tag}#ma-b`]: { am, s: ["b0:t4:p1"] } }, f = { eins, statusVon: STATUS, conf2: CONF2, waState: wa, monday: WOCHE.monday, jetzt: new Date(JETZT) };
+    expect(erinnerungsPlan(f).map((x) => x.name)).toEqual(["Person C (erfunden)", "Person B (erfunden)"]);
+    expect(ohnePlan(f).map((x) => [x.name, x.offen])).toEqual([["Person A (erfunden)", 1]]);
+    expect(ohnePlan({ ...f, eins: EINS })).toEqual([]);   // semaine inconnue : rien d'inventé
+    const x = mitClient(h(W, { week: WOCHE, eins, statusVon: STATUS, waState: wa, an: true, conf2: CONF2, jetzt: JETZT }));
+    expect(x).toContain("1 Person hat den Plan noch nicht bekommen"); expect(x).toContain("Person A (erfunden). Erst den Plan senden, dann erinnern."); expect(x).not.toContain("jetzt erinnern");
+    const leer = mitClient(h(W, { week: WOCHE, eins, statusVon: STATUS, waState: {}, an: true, conf2: CONF2, jetzt: JETZT }));
+    expect(leer).toContain("Noch niemand zu erinnern"); expect(leer).toContain("3 Personen haben den Plan noch nicht bekommen"); expect(leer).not.toContain("beantwortet");
+  });
   it("AN : la liste à l'écran ; AUS : rien rendu", async () => {
     await lade({ [MV]: "an" });
     const W = (await import("../verhalten/WaErinnerung.jsx")).default;

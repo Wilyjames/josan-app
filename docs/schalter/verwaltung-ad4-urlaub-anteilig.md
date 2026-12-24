@@ -19,7 +19,7 @@ Liegt das eingetragene Austrittsdatum VOR dem Eintritt (Rückkehr), zählt es ni
 
 Niemand bekommt weniger als nach der Regel vom 11.11. Beispiele und Zahlen weiter unten, die davon abweichen, sind überholt.
 Bank : `src/modules/verwaltung/__tests__/a3-prorata-minimum-1223.test.js`. Vor dem Einschalten : `docs/plan-1217/planspiel-direkt-1223/prets/A3-PRORATA-ZAHLEN.sql` (Branch `reprise/plan-1217`) ; `unter_minimum` muss 0 sein.
-Der Wert heißt `"ein"`. In der Produktion steht heute `"an"` : das ist AUS.
+Der Wert heißt `"ein"`. In der Produktion steht heute `"an"` : das ist AUS, solange `verwaltung:ad4_zwei_woerter_1223` nicht `"an"` ist (`verwaltung-ad4-zwei-woerter-1223.md`).
 
 ## Worum es geht
 Der Urlaubsanspruch wurde nie anteilig gerechnet (`docs/AUDIT-1111/verwaltung.md` §3 AD-4). Wer am 15.03 eintritt

@@ -4,6 +4,9 @@ import { kontextNeu } from '../kontext.js'
 import { teilFehler, laufen } from '../lauf.js'
 import { hilfen, tagPlus, slug, isoAusDe } from '../faelle/hilfe.js'
 import { teil, faelleBauen } from '../teile/faelle_b.js'
+import { ORTP } from '../teile/signale.js'
+import { projektEreignis } from '../../../zwillingZustand/n3Emittenten1213.js'
+import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 
 const de = (i) => (i ? `${String(i).slice(8, 10)}.${String(i).slice(5, 7)}.${String(i).slice(0, 4)}` : null)
 /** `tag` : le jour de la lecture. Tout le reste s'en déduit. */
@@ -38,6 +41,18 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
     const w = welt('2026-03-11'), r = await bau(w); expect(r.nichtGelesen).toEqual([])
     expect(von(r, 'Fahrzeug benötigt')).toMatchObject({ personId: 'pa-1', baustelle: 'Musterstadt', fristIso: w.d(0) }); expect(von(r, 'Pflicht vor dem Einsatz')).toMatchObject({ personId: 'pa-2', baustelle: 'Beispielhausen' })
     expect(von(r, 'Rechnung fehlt').was).toBe('Die älteste ist Altdorf vom ' + de(w.d(-8)) + '. In dieser Woche ist es eine.'); expect(von(r, 'Schicht nicht beendet').objekt).toBe('schicht:0-0'); expect(von(r, 'Rolle ohne Recht').weitere).toBe('Vertretung: für 1 von 2 Profilen eingetragen')
+  })
+  it('O1 : ein neuer Auftrag ist ein Fall bei der Projektleitung, nur mit dem Schalter ; der Name kommt aus den Projekten, sonst wird das gesagt', async () => {
+    const F = (id, inhaber) => ({ id, regel: 'neuer_auftrag', titel: 'Neuer Auftrag — Baustelle vorbereiten', daten: {}, frist: null, inhaber, erste_am: '2026-03-10T08:00:00.000Z', letzte_am: '2026-03-11T08:00:00.000Z' })
+    const ref = projektEreignis({ id: 'P-1' }).objektRef, neu = (ids, extra = {}) => { const w = welt('2026-03-11', { fakten: ids.map((x) => F(`ereignis:neuer_auftrag:projekt:${x}`, ['projektmanager', 'fuhrpark'])), ohne: { projekte: { m: { objekte: [{ id: 'projekt:P-1', name: 'Übungsheim' }] } } }, ...extra }); w.FW.ORTP = ORTP; return w }
+    try {
+      schalterLeserSetzen(() => ({})); expect(von(await bau(neu([ref])), 'Neuer Auftrag')).toBeUndefined()
+      schalterLeserSetzen(() => ({ 'planspiel:neuer_auftrag_1223': 'an' })); expect(von(await bau(neu([])), 'Neuer Auftrag')).toBeUndefined()
+      const f = von(await bau(neu([ref])), 'Neuer Auftrag'); expect(f).toMatchObject({ zustaendig: 'projektmanager', ort: 'projektmanager', objekt: 'projekt:P-1', titel: 'Übungsheim: neuer Auftrag, Baustelle vorbereiten' })
+      expect(f.folgen.map((x) => x.ort)).toEqual(['projektmanager', 'einsatzleitung', 'material', 'unterkunft', 'fuhrpark'])
+      const zwei = von(await bau(neu([ref, '0123456789abcdef'])), 'Neuer Auftrag'); expect(zwei.titel).toBe('2 neue Aufträge: Baustellen vorbereiten'); expect(zwei.eintraege.map((x) => x.name).sort()).toEqual(['Projekt nicht gelesen', 'Übungsheim'])
+      expect(JSON.stringify(zwei)).not.toMatch(/undefined|NaN|0123456789abcdef/)
+    } finally { schalterLeserSetzen(null) }
   })
   it('die Reihenfolge der Fakten ändert nichts', async () => { const w = welt('2026-03-11'), a = await bau(w), f = [...w.FW.FAKT].reverse(), b = await bau(welt('2026-03-11', { fakten: f })); expect(b).toEqual(a) })
   it('in einer anderen Woche und über den Jahreswechsel: dieselben Fälle, andere Tage', async () => {

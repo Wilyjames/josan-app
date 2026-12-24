@@ -305,7 +305,7 @@ describe("⑥ verrous d'un passage", () => {
       notiere(`[perf] verrous (${an ? "AN" : "AUS"}) en écriture : ${[...new Set(schreib)].sort().join(" ")}`);
       expect(l.filter((x) => x.startsWith("app_state:")).every((x) => x === "app_state:AccessShareLock"), "app_state").toBe(true);
       expect(l.filter((x) => /^tagesbericht_/.test(x)).every((x) => x.endsWith(":AccessShareLock") || x.startsWith("tagesbericht_netz_vorschlaege")), "tagesbericht_*").toBe(true);
-      for (const r of new Set(schreib)) expect(["netz_motor_uhr", "netz_motor_aktionen", "netz_motor_vorgaenge", "notifications", "netz_perf_lauf", "app_config"], r).toContain(r);
+      for (const r of new Set(schreib)) expect(["netz_motor_uhr", "netz_motor_aktionen", "netz_motor_vorgaenge", "notifications", "netz_perf_lauf", "app_config", "netz_schutz_urteile_1223" /* SRV2 636000 : mémoire technique */], r).toContain(r);
       expect(l.some((x) => /ExclusiveLock$/.test(x) && !/RowExclusiveLock$/.test(x) && !/ShareRowExclusive/.test(x)), "aucun verrou de table exclusif").toBe(false);
     }
   }, 300_000);

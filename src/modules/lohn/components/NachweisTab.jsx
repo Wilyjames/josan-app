@@ -377,7 +377,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
             </div>
 
             {/* ---------- Tableau journalier ---------- */}
-            <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+            <div className="table-scroll ts-karten" style={{ marginTop: 10, maxHeight: "none" }}>{/* A6 24.12 : der ganze Monat steht da ; im Rollkasten schien er am 19. zu enden */}
               <table className="tbl tbl-karten lohn-tbl"><thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Datum")}</th><th>{tt("als")}</th>
                 <th>{tt("von")}</th><th>{tt("bis")}</th><th className="r">{tt("Pause")}</th>

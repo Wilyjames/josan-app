@@ -82,7 +82,7 @@ export function zielAusGeste(g) {
   return { view: pfad.split("/")[1], anker: null, reiter: null, pfad };
 }
 
-const ABGLEICH = "Abgleich mit dem Wochenplan";
+export const ABGLEICH = "Abgleich mit dem Wochenplan";
 const EIGENE_AUFGABEN = Object.freeze({ view: "todos", pfad: "/todos", anker: null, reiter: null });
 /** Un bouton n'ouvre jamais un écran fermé à ce profil (`ansichtenVon`, la porte de l'app ; aucun droit n'est élargi). « Alle Aufgaben » fermé : « Meine Aufgaben ».
  *  Sinon la Lage, et la carte dit qui peut ouvrir l'écran : d'abord un métier, présent aujourd'hui, avant la direction. */
@@ -318,7 +318,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   return {
     eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
-    nichtGelesen: [...new Set(nicht.filter(Boolean))], laedt,
+    nichtGelesen: [...new Set(nicht.filter(Boolean))], themenOffen: L(file && file.ungelesen).map((r) => ({ regel: r, thema: wortVon(r).thema || r })), laedt,
   };
 }
 

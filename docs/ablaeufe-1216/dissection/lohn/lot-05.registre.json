@@ -166,22 +166,22 @@
    ]
   },
   "src/modules/lohn/sonderfall.js": {
-   "lignes": 145,
+   "lignes": 146,
    "tranches": [
     [
      1,
-     64,
-     "Kopf Sonderfall des 8-h-Mindestbodens, Magazin state:lohnsonderfall, Fehlertexte, karteLesen setzt setLohnSonderfaelle im Lohnmotor, lokale Kopie von monatZu über abschlussRepository.istGeschlossen (Z.57-63)."
-    ],
-    [
      65,
-     110,
-     "setzen: Name+Tag Pflicht, Grund Pflicht, Monat-zu-Sperre, Schlüssel über lohnSonderfallNameSchreiben (Schalter lohn:gruppe_maid_1122), schreibt state:lohnsonderfall (Z.83), Verlauf lohn_sonderfall_gesetzt, Glocke ma:<id> nur wenn maId mitgegeben (Z.99) – App-Eingabe Profil lohn."
+     "Kopf Sonderfall des 8-h-Mindestbodens, Magazin state:lohnsonderfall, Fehlertexte, karteLesen setzt setLohnSonderfaelle im Lohnmotor, lokale Kopie von monatZu über abschlussRepository.istGeschlossen (Z.58-64)."
     ],
     [
+     66,
      111,
-     145,
-     "aufheben: Pflichtgrund, Monat zu, löscht Schlüssel (Z.126-127), Verlauf lohn_sonderfall_aufgehoben, aber KEINE Glocke an den Mitarbeiter (Asymmetrie zu setzen); sonderfallRepository mit torWache('lohn')."
+     "setzen: Name+Tag Pflicht, Grund Pflicht, Monat-zu-Sperre, Schlüssel über lohnSonderfallNameSchreiben (Schalter lohn:gruppe_maid_1122), schreibt state:lohnsonderfall (Z.84), Verlauf lohn_sonderfall_gesetzt, Glocke ma:<id> nur wenn maId mitgegeben (Z.100) – App-Eingabe Profil lohn. · Relu 24.12 : la date de la cloche s'écrit à l'allemande (berlinDatum) ; règle et écriture inchangées."
+    ],
+    [
+     112,
+     146,
+     "aufheben: Pflichtgrund, Monat zu, löscht Schlüssel (Z.127-128), Verlauf lohn_sonderfall_aufgehoben, aber KEINE Glocke an den Mitarbeiter (Asymmetrie zu setzen); sonderfallRepository mit torWache('lohn')."
     ]
    ]
   },
