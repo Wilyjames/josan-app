@@ -31,7 +31,7 @@ Production : **1 987 « an »**, 385 « ein », 54 « tables », 14 « kv », 14
 | `ln:sakra_aendern` | ce droit n'existera jamais | le Chef, 23.12. |
 | `nav:mitte_je_profil_1223`, `nav:audit_probe_1223`, `zwilling:entscheidungen_einsatzleitung_1223` | changent la navigation | le Chef, 23.12. |
 | `concept:v2_erstes_bild_1219`, `hotfix:entlasten_1215` | remettraient une page refusée | le Chef |
-| `autopilot:geld_1214` | l'argent ne part jamais tout seul | le Chef, 14.12. |
+| `autopilot:geld_1214` | **DANGER, voir § 4 bis : 15 Belege partiraient à Lexoffice sans personne** | le Chef, 14.12. |
 | `concept:v2_events_factures_1219` | touche des factures | le Chef |
 | `zwilling:aussetzen_1222`, `planung:vertrag_kontingent_sperre_1119`, `d8:arbzg_zeilen`, `plansperre.haupt_1223`, `fix:ma_suche_ersatz_1218`, `planspiel:direkt_vorrat_aus_1223`, `smart.kein_modell`, `ln_ma_digital` | arrêtent ou bloquent quelque chose | son ordre : pas de blocage |
 | `notifications:purge_gelesen_1216` | efface | – |
@@ -39,6 +39,12 @@ Production : **1 987 « an »**, 385 « ein », 54 « tables », 14 « kv », 14
 | `sicherung:ohne_dateien_1223`, `dateien:zeiger_1223` | attendent la copie des fichiers | moi |
 Ne jamais éteindre `tagesbericht:design`. `dateien_file` et `dateien_foto` restent « dual », `dokumente:blob` « nachzug ». Paie : jamais `lohn:austritt_abwesenheit_1223` sans `lohn:nach_austritt_unbezahlt_1223` ; les trois clés `urlaub:` ensemble ; `lohn:vertrag_ab_datum_1223` reste allumée.
 **`seite:ein_block_1224` : « an » depuis 07:10.** Le compte 4 demande de l'éteindre avec le lot du Planungsassistent. Retour : `value - 'seite:ein_block_1224'`.
+
+## 4 bis. `autopilot:geld_1214` : pourquoi elle ne s'allume jamais (lu en production à 08:05, lecture seule)
+- Aujourd'hui : aus. La fonction `geld_lexoffice_auto_freigeben`, appelée toutes les quinze minutes, s'arrête à sa première ligne. Aucune libération sans personne n'a jamais eu lieu (0), dernière libération par une personne : 08.12.
+- Depuis le 21.12. (`fix:autonomie_ohne_deckel_1221` = an, retrait des plafonds approuvé par le Chef), le serveur prend la version « ohne_deckel ». Elle libère toute seule au niveau 4, 72 heures après l'annonce.
+- Le domaine Geld est au niveau 4. Les 15 Belege en attente portent encore l'annonce du 14.12., inchangée, et le délai est passé : 15 sur 15 remplissent toutes les conditions.
+- **Allumer cette clé = 15 Tankbelege à Lexoffice en moins de quinze minutes, sans une personne.** « Toutes les clés allumées » ne vaut pas pour elle : le Chef l'a éteinte lui-même.
 
 ## 5. Réglage du moteur
 `public.netz_motor_einstellungen`, ligne 1 : 500 actions et 200 cloches par passage, 50 cloches par personne et par jour, depuis 07:19:35 (ordre du Chef : plus de plafond). Avant : 25, 10, 3. C'est le plus haut que le serveur accepte (`netz_motor_ticken`). `geld_autopilot_glocke` garde 10 par personne, mais l'autopilote d'argent est éteint. Retour : `outils/srv/grenzen-zurueck.sql`.

@@ -11,7 +11,7 @@
 `create_session` avec un titre `C2-SUJET`, l'environnement « Nya », le modèle Opus 5.6 (Sonnet 5.6 pour le travail simple), et un texte qui contient : le but en une phrase, la branche de départ et son sha, les fichiers à lire, ce qui est interdit (production, navigation, règles neuves), comment rendre (`FINI` dans sa fiche `prets/C2-SUJET.md`, sha poussé, essais joués). Modèle complet : `compte4/MANDAT-FENETRES.md`. Une fenêtre qui se tait : `send_message` avec la prochaine étape ; si elle est arrêtée par le Chef, répéter où elle en était. Une fenêtre qui rend : contrôler le sha sur le serveur, puis `archive_session`.
 
 ## 3. Toutes les fenêtres que j'ai ouvertes (305)
-Pour le détail de chaque mission et sa branche : `compte2/etat/<NOM>.md` et `planspiel-direkt-1223/prets/C2-*.md`. « vue ouverte » = c'était son état la dernière fois que je l'ai lue ; je n'ai pas relu celles du 18 et du 19.12. aujourd'hui, leur travail était poussé.
+Pour le détail de chaque mission et sa branche : `compte2/etat/<NOM>.md` et `planspiel-direkt-1223/prets/C2-*.md`. « vue ouverte » = c'était son état la dernière fois que je l'ai lue dans une liste. **Les 24 sont archivées** : mes 24 commandes d'archivage ont réussi (relu à 08:04). Aucune n'est ouverte.
 
 | Ouverte | Nom | Identifiant | État | Dernier résultat connu |
 |---|---|---|---|---|

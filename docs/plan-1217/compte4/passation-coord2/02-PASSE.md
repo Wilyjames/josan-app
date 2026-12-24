@@ -183,7 +183,7 @@ Clés remises à « aus » après essai : `zwilling:freigabe_vorab_1216` (nuit d
 ## 4. Les incidents
 | Date | Ce qui s'est passé | Cause | Ce qui en reste |
 |---|---|---|---|
-| 14.12., 21:49 Z | L'autopilote de l'argent annonce l'envoi automatique de 15 Tankbelege à Lexoffice, dont 12 déjà envoyés | niveau 4 sans la feuille « Vor dem Senden prüfen » | rien n'est parti. Migration 20261214160200 : **l'envoi n'est jamais automatique**. `autopilot:geld_1214` = aus, par le Chef |
+| 14.12., 21:49 Z | L'autopilote de l'argent annonce l'envoi automatique de 15 Tankbelege à Lexoffice, dont 12 déjà envoyés | niveau 4 sans la feuille « Vor dem Senden prüfen » | rien n'est parti. `autopilot:geld_1214` = aus, par le Chef. **Corrigé à 08:06 :** la migration 20261214160200 (« jamais automatique ») n'est plus la version qui travaille depuis le 21.12. ; seule la clé éteinte retient l'envoi. Voir 08, § 4 bis |
 | 15.12. | Page d'accueil refusée par le Chef (« catastrophique, reviens comme avant ») | `hotfix:entlasten_1215` | clé éteinte pour toujours |
 | 17.12. | avant ma fenêtre : je n'ai pas de preuve à moi | – | voir `docs/plan-1217/REPRISE-PROMPT.md` ; je ne l'invente pas |
 | 19.12., nuit | « Der Regler konnte nicht gelesen werden » | `freigabe1216.js` prenait un compte de bureau pour un Mitarbeiter | corrigé (lot C2b) |

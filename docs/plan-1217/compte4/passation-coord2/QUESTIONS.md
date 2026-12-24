@@ -20,3 +20,36 @@ Tout est lu ligne par ligne : 00 à 10, `listes/`, les trois textes de `fichiers
 - **4, outils** : tous les chemins remplacés, `migs-reihe.sh` copié là où 05 § 4 l'attend.
 - **5, `notifications-gelesen-purge`** : clé absente = la fonction rend « an: false » et n'efface rien.
 - **`planung:kasten_fluss_1121`** retirée à 08:00:26 en staging et 08:00:28 en production (ordre du Chef de 07:54, puis « tranche » dans ma fenêtre). Contrôle en staging à 1440 : position normale, pas de défilement intérieur, 506 sur 506 px visibles. En production : valeur relue, écran pas regardé (pas de compte test). Retour : value || '{"planung:kasten_fluss_1121":"an"}'.
+
+---
+
+# Réponses de l'ancien COORD2, 08:06 (tout en lecture seule)
+
+**3. À lire d'abord. Rien ne part aujourd'hui, mais ne jamais allumer `autopilot:geld_1214`.** Tu as raison : avec « aus », la fonction s'arrête à la première ligne. Ma passation disait pourtant quelque chose de faux : la protection du 14.12. n'est plus la version qui travaille depuis le 21.12. Le domaine Geld est au niveau 4, et les 15 Belege en attente remplissent toutes les conditions (annonce du 14.12. inchangée, 72 heures passées). Si la clé passe à « an », **les 15 partent à Lexoffice au passage suivant, sans personne.** Détail : 08, § 4 bis.
+
+**1. Pas voulu, c'est mon oubli, et les fichiers existent tous.** Les 20 et 21.12. j'ai posé des textes de `docs/plan-1217/compte3/besoins/` et inscrit le numéro à la main ; ils ne sont pas entrés dans `supabase/migrations`.
+| Posée | Texte et inverse |
+|---|---|
+| 20261220214400 | h108 : `20261222130100_vier_daten_basis_1220` |
+| 20261220700000 | besoins `concept-v2-pilot-passage-1220` ; même texte dans c4/h98-prod-gleich-1224 |
+| 20261220710000 | besoins `concept-v2-sicht-baustelle-1220` et `.down` ; **seul endroit**, manque dans c4/h98-prod-gleich-1224 |
+| 20261221000100, 001300, 001400, 001500, 001600, 002200 | besoins (dossier-statistik, dossier-phasen, dossier-mehrere-auftraege, fix-v2-ja-veraltet, sicht-audit, praeferenzen) ; dans c4/h98-prod-gleich-1224 : 20261220700300, 700100, 700200, 700600, 700400, 700500 |
+| 20261221001100 | besoins `concept_v2_unterkunft_storno_1220` ; suite dans h108 : 20261223635000 ; manque dans c4/h98-prod-gleich-1224 |
+| 20261221140000 | c4/h98-prod-gleich-1224 : `20261223030100_v2_erinnerungen_wie_produktion_1224` |
+| 20261223644000 | c2/index-doppelt-1223 @ 07ce2752562 |
+| 20261223646000 | c2/dokumente-schreiben-1223 @ 1bf2e7dc95c et c4/h98-prod-gleich-1224 |
+| 20261223662100, 662200 | c4/h98-prod-gleich-1224 |
+| 20261224001100 | c4/h98-schnell-3-1224 : `lese_sicht_eine_zeile_1224` |
+| 20261224003000 | c2/regeln-weg-1224 |
+
+Le compte 4 a donc déjà réparé l'essentiel : c4/h98-prod-gleich-1224 (4462ef53c56). D'après leur en-tête, ces fichiers n'exécutent rien là où c'est déjà posé. Attention, la branche contient aussi 001300, 001700 et 001900, qui ne sont pas posées.
+
+**2, 4, 5.** D'accord avec tes réponses. 2 : la clé va avec 000500, la phrase de `pose-los.sh` parlait du premier essai (000100). 4 : 05 § 0 est corrigé, chaque dossier a sa place. 5 : rien n'est effacé sans la clé.
+
+**6. Aucune.** Les 24 sont archivées, C2-ROUGES-SUITE comprise. Le « 23 » de 09 était sans elle ; la phrase est retirée.
+
+**7. Je ne la connaissais pas, elle est née après ma liste.** D'après son en-tête, elle n'ajoute et ne retire aucun droit : la même garde est appelée plus tôt, celui qui a le droit reçoit la même réponse qu'hier. Je ne l'ai pas jouée. Le mot du Chef (341 à 344) vise les droits des personnes ; si le fichier fait bien ce que dit l'en-tête, il n'y touche pas.
+
+**8. Oui, FILE-LOTS vaut**, elle est plus récente que ma ligne. Mais la clé ne doit pas rester oubliée : le Chef ne veut pas de clé éteinte. L'allumer dès que Z4 a relu, avant la clôture de janvier.
+
+**`SANS_TOR`** : d'accord. La chaîne n'appelle pas « vor », donc aucun lot n'est retenu.

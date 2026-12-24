@@ -10,7 +10,9 @@ git worktree add $S/bus reprise/plan-1217                        # le bus
 git worktree add $S/wt-h94   -b pose/a origin/c2/h108-1224       # deux dossiers de pose, pour la chaîne
 git worktree add $S/wt-hotma -b pose/b origin/c2/h108-1224
 ln -s /home/user/josan-app/node_modules $S/wt-h94/node_modules;  ln -s /home/user/josan-app/node_modules $S/wt-hotma/node_modules
-mkdir -p $S/prod && cp -r $S/bus/docs/plan-1217/compte4/passation-coord2/outils/prod/. $S/prod/   # puis le sed ci-dessus
+O=$S/bus/docs/plan-1217/compte4/passation-coord2/outils; mkdir -p $S/prod $S/sinn $S/blick $S/liste-1224/bau
+cp -r $O/prod/. $S/prod/; for d in srv handy edge inventar clefs kopf; do cp -r $O/$d $S/prod/; done   # chaque dossier à sa place d'avant
+cp -r $O/logs $S/prod/srv/logs; cp -r $O/sinn/. $S/sinn/; cp -r $O/blick/. $S/blick/; cp -r $O/liste-excel/. $S/liste-1224/bau/; cp $O/tmp/* /tmp/   # puis le sed ci-dessus
 mkdir -p $S/prod/lots && touch $S/prod/lots/reihe.txt $S/prod/lots/fertig.txt
 ```
 Le disque est petit : pour gagner de la place, les gros `docs/` d'un worktree de pose peuvent être laissés de côté (`git sparse-checkout`). Les copies de données ne sont pas nécessaires pour poser.
