@@ -1,5 +1,34 @@
 # Ce qui a bougé sur chaque page : 22.12. contre aujourd'hui (RECETTE, 24.12.2026)
 
+## Monde rempli, 24.12. après-midi : zug15 (366e4789409) contre le 22.12. (LOTS-RESTES)
+
+**Mesuré** : monde rempli (600 personnes, 5.000 Einsätze inventés), 1440 et 390, 16 profils, 186 vues de chaque côté. L'outil sort 221 lignes, 206 sans les doublons.
+
+| Quoi | Nombre | À faire |
+|---|---|---|
+| Stammdaten au téléphone : une ligne par rubrique | 113 | rien, forme décidée (h135) |
+| Autre mot, la chose est là | 15 | rien |
+| Dépend du moment | 14 | rien |
+| Ordres du Chef | 7 | rien |
+| Relu à la main | 57 | ci-dessous |
+
+**Leistungsnachweise : zéro écart. Aucun élément perdu.**
+
+| Fenêtre | Page | Relu |
+|---|---|---|
+| S5 | Startseite, 390 | **À décider par S5** : une vingtaine de titres ouverts le 22.12. sont maintenant derrière un clic : Signale, Ungewöhnlich im Wochenplan, Machbarkeit und Kraftstoff, Deckung je KW, Abwesenheiten je KW, LV-Budget bis Projektende, Nachweise, die vor einem Einsatz ablaufen, Zwei Vergleichsbasen, les cartes « Fr … · Team … » et « Angaben vom Büro zu erfassen ». La page passe de 57.301 à 22.623 px. Au bureau, 5 titres seulement : Beauftragte Stunden je Projekt und Funktion, Leistungsnachweise: wo sie stehen, Noch ohne Leistungsnachweis, Woher die Zahlen kommen, fragil |
+| S5 | Lage, Startseite, 390 | « Bilanz schließt den Kreis » à 3.197 px au lieu de 991 : même cause que dans le petit monde (le travail remonte) |
+| S5 | Cockpit, 390 | « Alle in Ordnung » et « nichts blockiert » ne se montrent plus parce qu'il y a maintenant du travail bloqué (« 2 blockiert », « 37,5 Std. blockiert ») : juste |
+| MA | Heute, Stunden | heure de la mesure : avant 15:00 la Schicht court encore (« Läuft »), après elle est finie (« Ist fehlt », « Jetzt nachtragen ») |
+| A4 / Z3 | Wartung | « läuft ab » est devenu « ist abgelaufen » : même bouton, plus exact |
+| A5 | Stundenlöhne, 390 | la table se dessine quand on y descend : fausse alerte connue |
+| Z2 | Finanzen, 1440 | Selbst €/h → Std. ; le bouton « Vorschau » commun à plusieurs onglets est plus bas parce que la liste entière du monde rempli est au-dessus |
+| A1 | Plan | « Analyse der Woche öffnen » : le bouton est parti, ses lignes sont visibles tout de suite |
+
+Pas encore mesurés : monde vide, liens à 390.
+
+---
+
 ## Compte du 24.12., 13:41 : zug10 (e2751cee7a9) contre le 22.12. (LOTS-RESTES)
 
 **Mesuré** : petit monde, 1440 et 390, 16 profils, 186 vues de chaque côté. L'« avant » est refait à neuf (a638160e5ba, KARTE-2212b.tsv), l'« après » est zug10-stand-1324 avec les clés de production de 13 h, sans `ln:box_datei_zuerst_1223` et avec `stammdaten:wie_vorher_1224`.
