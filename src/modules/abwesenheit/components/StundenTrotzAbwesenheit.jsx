@@ -13,7 +13,7 @@ export default function StundenTrotzAbwesenheit({ faelle, zeilen }) {
   useEffect(() => { const t = setTimeout(() => { if (ort.current) ort.current.scrollIntoView({ block: "start" }); }, 60); return () => clearTimeout(t); }, []);
   return <section className="sec" ref={ort} data-anker="abw.stunden-trotz-abwesenheit">
     <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span><span className="sec-t">{tt("Abwesend und trotzdem Stunden")}{viele || !faelle[0].name ? "" : `: ${faelle[0].name}`}</span></div>
-    <div className="sec-b"><ul>{faelle.map((f, i) => <li key={`${f.name}|${f.tag}|${i}`}><b>{viele ? `${f.name}, ` : ""}{berlinDatum(f.tag)}</b>: {[tt(artAmTag(zeilen, f.name, f.tag) || "Abwesend"), f.von && f.bis ? `${tt("Schicht")} ${f.von}–${f.bis}` : tt("Schicht"), std(f.stunden), f.baustelle].filter(Boolean).join(" · ")}</li>)}</ul>
+    <div className="sec-b"><ul style={{ margin: 0, paddingLeft: 18, fontSize: "var(--fs-md)" }}>{faelle.map((f, i) => <li key={`${f.name}|${f.tag}|${i}`}><b>{viele ? `${f.name}, ` : ""}{berlinDatum(f.tag)}</b>: {[tt(artAmTag(zeilen, f.name, f.tag) || "Abwesend"), f.von && f.bis ? `${tt("Schicht")} ${f.von}–${f.bis}` : tt("Schicht"), std(f.stunden), f.baustelle].filter(Boolean).join(" · ")}</li>)}</ul>
       <div className="hint">{tt("Abwesenheit oder Schicht berichtigen.")}</div></div>
   </section>;
 }
