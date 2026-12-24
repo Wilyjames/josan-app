@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU, abwesenheitenFiltern, abwesenheitsNamen, monatsRaster, abwesenheitenCsv,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
-  FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO, monatNormalisiert, tageWort } from "../logic.js"; import { useBerlinTag } from "../useBerlinTag.js";
+  FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO, monatNormalisiert, tageWort } from "../logic.js"; import { useBerlinTag } from "../useBerlinTag.js"; import { abwesenheitWunsch } from "../../lohn/monatWunsch1223.js"; import StundenTrotzAbwesenheit from "./StundenTrotzAbwesenheit.jsx";
 import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js";
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -471,9 +471,9 @@ function MonatsRaster({ raster }) {
 }
 
 export default function AbwesenheitenView({ antraege, verf, data, drole, akteur, setAntraege, toast }) {
-  const [nurAktuelle, setNurAktuelle] = useState(true); const heuteTag = useBerlinTag();   // rev 1111 D4 : écran ouvert à minuit → « heute », statuts et AU suivent le nouveau jour
-  const [filterName, setFilterName] = useState("");
-  const [monatRoh, setFilterMonat] = useState(""); const filterMonat = monatNormalisiert(monatRoh);   // 11.11.2026 (audit module, A2) : la SAISIE reste dans le champ (texte sur Firefox / Safari de bureau) ; seul un mois lisible filtre
+  const [wunsch] = useState(abwesenheitWunsch), [nurAktuelle, setNurAktuelle] = useState(true); const heuteTag = useBerlinTag();   // rev 1111 D4 : écran ouvert à minuit → « heute », statuts et AU suivent le nouveau jour
+  const [filterName, setFilterName] = useState(wunsch ? wunsch.name : "");
+  const [monatRoh, setFilterMonat] = useState(wunsch ? wunsch.monat : ""); const filterMonat = monatNormalisiert(monatRoh);   // 11.11.2026 (audit module, A2) : la SAISIE reste dans le champ (texte sur Firefox / Safari de bureau) ; seul un mois lisible filtre
   // Wortlaut n°33 : c'est l'EINSATZLEITUNG qui libère. Admin et GF gardent leur
   // droit de regard total ; les autres profils voient le conflit sans trancher.
   // 04.09.2026 — la liste vit maintenant A COTE DE LA PORTE qu elle garde
@@ -522,7 +522,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
      (`hoch474-abwesenheiten`, 1 cit., V3 ; décision ④, forme K16), comme
      `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}<AbwesenheitenLage liste={liste} heuteWeg={heute} antraege={antraege} weeks={(data && data.weeks) || null} mitarbeiter={(data && data.stammdaten && data.stammdaten.mitarbeiter) || undefined} heute={heuteTag} gelesen={!abwUngelesen} drole={drole} freigabeDarf={darfEntscheiden} auDarf={!!setAntraege} />
+    <div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}<AbwesenheitenLage liste={liste} heuteWeg={heute} antraege={antraege} weeks={(data && data.weeks) || null} mitarbeiter={(data && data.stammdaten && data.stammdaten.mitarbeiter) || undefined} heute={heuteTag} gelesen={!abwUngelesen} drole={drole} freigabeDarf={darfEntscheiden} auDarf={!!setAntraege} />{wunsch && wunsch.faelle.length && filterMonat === wunsch.monat && filterName === wunsch.name ? <StundenTrotzAbwesenheit faelle={wunsch.faelle} zeilen={raster.zeilen} /> : null}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📅")}</span>
           <span className="sec-t">{tt("ABWESENHEITEN — WER FEHLT WANN")}</span>

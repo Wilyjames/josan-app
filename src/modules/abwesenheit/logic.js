@@ -800,3 +800,6 @@ export const BIS_VOR_VON = "bis_vor_von"; export const BIS_VOR_VON_TEXT = "Bis-D
 // 27.10.2026 · R3.2 — les règles partagées par le compte, le Nachweis et la
 // suite d'une absence vivent dans regeln.js (sans import : le Nachweis les lit).
 export { krankMitAU, urlaubUnbezahlt, krankVerdraengtUrlaub } from "./regeln.js";
+
+/** L'absence lue ce jour-là pour cette personne : son nom dans la grille du mois (« Abwesend » quand le profil ne lit pas le motif), sinon vide. */
+export const artAmTag = (zeilen, name, tag) => { const z = (zeilen || []).find((x) => namensSchluessel(x.name) === namensSchluessel(name)); return (z && z.zellen && z.zellen[tag]) || ""; };
