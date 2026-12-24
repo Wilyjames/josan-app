@@ -299,7 +299,7 @@ function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "", nur
       <span className="mx-tx"><b>{tt(d.wort || "Dokument")}</b>{d.version ? <small>{tt("Version")} {d.version}</small> : null}</span>
       {onDokument && d.id ? <button type="button" className={"mx-mini " + (!nurLesen && Array.isArray(d.fuerMich) && d.fuerMich.length && d.offen > 0 ? "gold" : "line")} onClick={() => onDokument(d.id)}>
         {!nurLesen && Array.isArray(d.fuerMich) && d.fuerMich.length && d.offen > 0 ? tt("Öffnen und unterschreiben") : tt("Öffnen")}</button> : null}</div>))}</div>
-    : leer("Für diese Schicht liegt kein Dokument vor."); }
+    : leer(ms.dokumente && ms.dokumente.gemessen === false ? "Die Dokumente dieser Schicht wurden nicht gelesen." : "Für diese Schicht liegt kein Dokument vor."); }
   if (k === "material") { const m = ms.material || {};
     const P = Array.isArray(m.posten) ? m.posten : (Array.isArray(m.erwartet) ? m.erwartet.map((x) => ({ name: typeof x === "string" ? x : (x && x.name) || "" })) : []);
     return P.length ? <div className="mx-rows">{P.map((p, i) => (

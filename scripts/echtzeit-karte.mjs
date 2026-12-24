@@ -58,10 +58,6 @@ const NICHT_GELESEN = {
     // n'importe data/backendFlag.js QUE pour readFromKarte (la carte des clés, ln:papier_haken_ln_1128, e26a6f9d68),
     // jamais pour lire chat:bilanz, que backendFlag.js nomme pour son propre usage : ["fin"] ne lit pas chat:bilanz.
     "chat:bilanz"],
-  // 24.12.2026 (MA-1) : l'écran Team demande à planUngelesen.js si le plan a été lu (« keine Schicht » pas avant) ; ce
-  // fichier nomme les clés du plan, les deux requêtes ne lisent que la liste des collègues et les groupes (serveur du chat).
-  "team-alle": ["state:conf", "state:verf"],
-  "team-gruppen-meine": ["state:conf", "state:verf"],
 };
 const nichtGelesen = (wurzel, k) => (NICHT_GELESEN[wurzel] || []).includes(k);
 

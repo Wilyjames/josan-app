@@ -2329,15 +2329,32 @@ planFunklochAnschliessen({
 // ============================================================
 import { planLeerMelden, planVorNeuLesenSetzen, wocheGelesen, wocheUngelesenMelden } from "../../lib/planUngelesen.js"; import { abwesendVergessen } from "../../lib/storage.js";
 planVorNeuLesenSetzen(() => abwesendVergessen("plan:"));   // MA-1 24.12
-function wochenStandMerken(liste, gefallen, je) { if (liste.length && !gefallen.size) planLeerMelden(!liste.some((t) => je.get(t))); for (const t of liste) { if (gefallen.has(t)) wocheUngelesenMelden(t); else wocheGelesen(t); } }
+function wochenStandMerken(liste, gefallen, je) { if (liste.length && !gefallen.size) leerMelden(!liste.some((t) => je.get(t))); for (const t of liste) { if (gefallen.has(t)) wocheUngelesenMelden(t); else wocheGelesen(t); } }
 {
   const _puReadWeek = planungRepository.readWeek;
   planungRepository.readWeek = async function readWeek(tag, ...rest) {
-    try { const w = await _puReadWeek.call(this, tag, ...rest); wocheGelesen(tag); planLeerMelden(!w); return w; }
+    try { const w = await _puReadWeek.call(this, tag, ...rest); wocheGelesen(tag); leerMelden(!w); return w; }
     catch (e) { wocheUngelesenMelden(tag); throw e; }
   };
   const _puListWeeks = planungRepository.listWeeks;   // MA-1 24.12 : kein Index = der Server gibt keine Woche her
-  planungRepository.listWeeks = async function listWeeks(...rest) { const l = await _puListWeeks.apply(this, rest); if (!Array.isArray(l) || !l.length) planLeerMelden(true); return l; };
+  planungRepository.listWeeks = async function listWeeks(...rest) { const l = await _puListWeeks.apply(this, rest); if (!Array.isArray(l) || !l.length) await leerMelden(true); return l; };
+}
+/** MA-1 24.12 : leer angekommen — gibt es wirklich noch keinen Plan, oder darf dieses Konto ihn nicht lesen ? Beides kommt als 200 ohne Zeile an.
+ *  Nur `plan_da()` (20261223561000) sagt es : `false` = kein Plan auf dem Server, dann ist « leer » gelesen. Alles andere (true, Störung,
+ *  Funktion noch nicht da) : nicht gelesen. */
+let leerFrage = null, leerWahrBis = 0;
+async function serverSagtNichtsDa() {
+  if (DEMO || !istTeamModus()) return false;
+  const supabase = await sb();
+  const { data, error } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_da"), sig), "plan_da…");
+  return !error && data === false;
+}
+async function leerMelden(leer) {
+  if (!leer) { planLeerMelden(false); return; }
+  if (Date.now() < leerWahrBis) { planLeerMelden(false); return; }
+  leerFrage = leerFrage || serverSagtNichtsDa().catch(() => false).finally(() => { leerFrage = null; });
+  const wahr = await leerFrage; if (wahr) leerWahrBis = Date.now() + 60000;
+  planLeerMelden(!wahr);
 }
 
 /** A1 23.12 : le serveur a dit non et le redirait (droit, colonne, mois clos, Plansperre). Une panne ou une collision : false. */
