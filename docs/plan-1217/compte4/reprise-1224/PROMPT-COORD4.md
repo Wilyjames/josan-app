@@ -1,3 +1,5 @@
+> **REMPLACÉ PAR PROMPT.md (24.12.), à côté dans ce dossier. Ne plus utiliser ce texte.**
+
 # Prompt de reprise · COORD4 · 24.12., 10:12
 
 À coller dans la nouvelle fenêtre de l'autre compte. Si **COORD** (`PROMPT.md`) y tourne déjà seul, il tient aussi ce rôle : ne pas ouvrir une deuxième coordination, lui donner seulement ce fichier.

@@ -1,8 +1,6 @@
 # REPRISE COMPLÈTE · app Josan · 24.12.2026 · un seul prompt pour toutes les fenêtres
 
-État relu à 10:36, heure de Berlin. Ce texte remplace la version de 10:09 et `PROMPT-COORD4.md`. L'ancien COORD2 l'a complété sur ordre du Chef : le passé de chaque fenêtre, ce qu'elle faisait à l'arrêt, ce qu'elle voulait faire, toutes les questions, et onze lots prêts que la file avait oubliés.
-
-> **Ce lien se remplit en direct (24.12., 11:25).** Déjà là : ce prompt, le passé complet de chaque fenêtre (`passe/releve/`), la file complète des lots. En train d'arriver, dans ce même dossier : `CLES-PAS-ALLUMEES.md`, `LOTS-PAS-EN-LIGNE.md`, `REGLES-ET-ERREURS.md`, `passe/LECTURES.md`, `passe/ORDRES-CHEF-COMPTE4.md`. Si un de ces fichiers manque quand tu lis, l'ancienne fenêtre s'est arrêtée avant : la matière est dans F/`COMPTE-CLES-1224.md`, F/`COMPTE-LOTS-1224.md`, P/`02-PASSE.md` et P/`09`.
+Complet à 11:12, heure de Berlin. Ce texte remplace la version de 10:09 et `PROMPT-COORD4.md`. L'ancien COORD2 l'a complété sur ordre du Chef : le statut et tout le passé de chaque fenêtre, toutes les clés pas allumées, tous les lots pas encore en production, les règles, les règles interdites, les erreurs, toutes les questions, et onze lots prêts que la file avait oubliés.
 
 Tu es **COORD**, coordinateur général de l'app Josan (dépôt `Wilyjames/josan-app`) dans ce compte. Le Chef est le propriétaire de l'app. Le 24.12. à 10:01 il a arrêté toutes les fenêtres de l'autre compte. **Tout continue ici, exactement là où chacune s'est arrêtée. Rien ne recommence, rien ne se perd.** Tu réunis deux rôles : COORD2, seul à mettre en ligne, à poser les migrations et à allumer les clés ; COORD4, qui ouvre les fenêtres, les dirige et tranche. Les anciennes fenêtres ne travaillent plus.
 
@@ -24,13 +22,14 @@ Ses mots, 24.12., 10:11 : « Il doit avoir le passé de toutes les fenêtres, ce
 ## 2. Lis, dans cet ordre
 
 **Le présent (avant tout travail)**
+0. **R/`REGLES-ET-ERREURS.md`** : ses règles, les règles interdites, ce qui a cassé l'app, les pièges trouvés par chaque fenêtre. En entier, avant le premier geste.
 1. R/`COORD2.md` : la production, la file, refaire le poste de mise en ligne. La fin du fichier est la plus neuve.
 2. R/`COORD4.md` : promis au Chef, tranché, qui fait quoi. La fin du fichier est la plus neuve.
-3. F/`FILE-LOTS-1224.md` : « À poser », « Posés ».
+3. F/`FILE-LOTS-1224.md` : « À poser », « Posés ». Puis **R/`LOTS-PAS-EN-LIGNE.md`** et **R/`CLES-PAS-ALLUMEES.md`** : tout ce qui n'est pas encore en production, un par un, avec ce qui manque.
 
 **Le passé**
 4. R/`passe/COORD2.md`, puis `R/passe/JOURNAL-COORD2.md` (mot pour mot, 07:53 à 10:12).
-5. R/`passe/releve/<PAGE>.md` : **une page par fenêtre, chaque travail avec l'heure, le sha et s'il est en ligne**, chaque message sur le bus, ses branches, ses pages. Tiré de GitHub, pas de la mémoire de quelqu'un. Les 30 fenêtres déjà fermées : `releve/archives/`. Les 765 branches `c4/` : `releve/BRANCHES.tsv`.
+5. R/`passe/releve/<PAGE>.md` : **tout le passé d'une fenêtre dans une seule page** : où elle en était à l'arrêt, chaque travail avec son explication, l'heure, le sha et s'il est en ligne, ses branches, tout ce qu'elle a écrit, tout ce que les coordinateurs ont décidé avec elle. Tiré de GitHub, pas de la mémoire de quelqu'un. Toi : `COORD4.md`. Les 30 fenêtres déjà fermées : `releve/archives/`. Toutes les branches avec leur verdict : R/`BRANCHES.tsv`.
 6. P/`01-ORDRES-CHEF.md` : ses 380 messages mot pour mot. R/`passe/ORDRES-CHEF-COMPTE4.md` : ceux qu'il a tapés dans l'autre compte.
 7. P/`02-PASSE.md` (151 mises en ligne, les incidents), P/`07-FENETRES.md` (les 305 fenêtres d'avant).
 8. `compte4/DECISIONS-1223.md` et F/`COORD4.md` : tout ce qui est déjà tranché, à ne pas rouvrir.
@@ -54,7 +53,7 @@ Les points 1 à 3 d'abord ; le reste pendant que les mises en ligne tournent. **
 - **Éteintes ce matin, à laisser éteintes** : `planung:kasten_fluss_1121` (08:00), `seite:ein_block_1224` (08:10), `css:info_unten_1223` (08:13), `ma:platz_1223` et `ressourcen:platz_1223` (09:21).
 - **Allumées en TEST seulement** (09:58) : `zeitbefund:abrechnung_trotz_abwesenheit_1224`, `zeitbefund:abrechnung_folgt_schicht_1224`. En production : éteintes.
 - Migrations posées ce matin, test et production : 20261224001100, 001200, 001400, 001500, 001600, 001900. En test seulement : 20261224003100. **Prochain numéro libre : 20261224003900** (003800 est pris par Z4, même si deux pages le disent encore libre).
-- Les 765 branches `c4/` : 480 sont en ligne ; 178 sont portées par un lot de la file ou par une tête en cours ; les 107 autres sont remplacées, des essais ou des outils, sauf ce que la partie 6 nomme.
+- **Toutes les branches du dépôt, 8 233, comparées ligne par ligne à la production** : 7 666 sont en ligne ou sans code d'app ; les 567 autres ont chacune leur verdict dans R/`BRANCHES.tsv`. Rien de fini n'est perdu.
 
 ## 4. Jamais
 
@@ -83,7 +82,7 @@ Les points 1 à 3 d'abord ; le reste pendant que les mises en ligne tournent. **
 
 ## 6. La file : ce qui part, dans l'ordre
 
-La file entière, prête pour la chaîne : **R/`outils-coord2/lots/reihe-complete.txt`** (elle remplace `reihe.txt`). `#` = retenu. Un lot : test puis production, environ six minutes. Bon seulement avec « ALLES DA », « smoke 4 + 4 », « STARTET SAUBER ».
+La file entière, prête pour la chaîne : **R/`outils-coord2/lots/reihe-complete.txt`**. Copie-la à la place de `$S/prod/lots/reihe.txt` : la chaîne lit ce nom-là. 44 lots partent, 16 sont retenus. `#` = retenu, avec la raison juste au-dessus. En phrases simples : R/`LOTS-PAS-EN-LIGNE.md`. Un lot : test puis production, environ six minutes. Bon seulement avec « ALLES DA », « smoke 4 + 4 », « STARTET SAUBER ».
 
 1. **h168, 5d337c8940a**, telle quelle, test puis production.
 2. **h182, 285419308ed** (décompte de paie, deux cas limites), clés éteintes.
@@ -105,24 +104,56 @@ La file entière, prête pour la chaîne : **R/`outils-coord2/lots/reihe-complet
 | h192 | e2c81c747d7 | MA-RECETTE | Stunden sans repli ; sans effet tant que `ma:platz_1223` est éteinte |
 | h193 | 05436c62443 | RECETTE | sans effet tant que `seite:ein_block_1224` est éteinte |
 
-**Avec un geste en plus** : h127 (migration 20261224003100 en production juste avant) · h167 (clé `fix:urlaub_nachholen_1224` = an) · h135 (clé `stammdaten:wie_vorher_1224` = an) · h186 et h187 (ci-dessus).
+**Avec un geste en plus** : h127 (migration 20261224003100 en production juste avant) · h167 (clé `fix:urlaub_nachholen_1224` = an) · h135 (clé `stammdaten:wie_vorher_1224` = an) · h126 (a besoin de 20261224003100) · h186 et h187 (ci-dessus).
 
 **Retenus, et ce qui les libère**
 
 | Lot | sha | Ce qui manque |
 |---|---|---|
-| Bureau sans boîtes (remplace h115 et h138) | 155e0d809b7 | y joindre 2caac606744, jouer les essais (CSS-BUERO). Contient h115 |
+| h195 Bureau sans boîtes (remplace h115 et h138) | 155e0d809b7 | y joindre 2caac606744, jouer les essais (CSS-BUERO). Contient h115 |
 | h132 Wochenplan comme le 22.12. | 44058a2ead1 | rien d'autre que le bureau avant lui : A1 l'a vérifié avec le bon « avant ». Si h171 (bande) est posé d'abord, prendre 09ff4f9e3d7 |
 | h135 Stammdaten | be91c3880f6 | S2 revérifie avec le bon « avant » |
 | h180 Heute | 740abb6dc00 | MA-1 revérifie l'ordre avec le bon « avant » |
-| Anträge (remplace h119) | e312c99f89b | six essais rouges à comparer à la production (Z1) |
-| Zahlen-Cockpit (remplace h131) | 7c1ea8d38cb | essais après la réunion S5 et Z0 |
+| h194 Anträge (remplace h119) | e312c99f89b | six essais rouges à comparer à la production (Z1) |
+| h196 Zahlen-Cockpit (remplace h131) | 7c1ea8d38cb | essais après la réunion S5 et Z0 |
 | h147 Entscheidungen à deux | c457ba53f02 | pas vert : onze fichiers rouges à comparer, parties 7 et 8 (Z3) |
 | h163 téléphone | 488ada20abf | un sha neuf de CSS-TELEFON sans les Stammdaten ni la part Dokumente |
-| LN d'Offenbach | 6bb58787d4c | essai large et app à rejouer une fois (LOTS-RESTES), puis **devant tout** |
-| Krank et Schicht le même jour | 7b48407b725 | cinq cas à l'écran (ABNAHME-2), puis clé `lohn:krank_tag_antwort_1224` |
+| h198 LN d'Offenbach | 6bb58787d4c | essai large et app à rejouer une fois (LOTS-RESTES), puis **devant tout** |
+| h197 Krank et Schicht le même jour | 7b48407b725 | cinq cas à l'écran (ABNAHME-2), puis clé `lohn:krank_tag_antwort_1224` |
+
+La paie, lots 1 à 3 : h199 (40f84e9d7cc), h200 (011c41a5d6b, avant le 31.12.), h201 (c8f1a8fa0f4).
+
+**Deux travaux prêts qui ne sont pas des branches** : la compression des fichiers, `perf:brotli_1221`, oubliée depuis le 22.12. (Lage au bureau 4,34 → 3,45 s à la première ouverture ; gestes dans R/`CLES-PAS-ALLUMEES.md`, partie 1) ; onze migrations déjà en production sans leur fichier dans le code (R/`LOTS-PAS-EN-LIGNE.md`, partie 6, pour SRV2).
+
+**Dix-huit travaux commencés, pas finis** : même page, partie 4. La fenêtre du même nom les continue.
 
 Avant de réunir un nouveau lot : comparer le sha de la file avec le dernier commit de sa branche (h136 était parti avec un seul LN sur quatre pour cette raison).
+
+## 6 bis. Les clés pas allumées
+
+Lu dans les deux bases à 10:44 : 90 noms ne sont pas allumés, **un seul était oublié**, `perf:brotli_1221`. Tous, un par un, avec la raison : **R/`CLES-PAS-ALLUMEES.md`**.
+
+| Quoi | Lesquelles | Geste |
+|---|---|---|
+| Oubliée | `perf:brotli_1221` | l'allumer, un lot seul |
+| Prêtes, attendent un « bon » | `zeitbefund:abrechnung_trotz_abwesenheit_1224` et `zeitbefund:abrechnung_folgt_schicht_1224` (ensemble), `sicherung:ohne_dateien_1223` | partie 7, point 4 ; SRV2 |
+| Neuves : 21, elles arrivent éteintes avec leur lot | dont `fix:urlaub_nachholen_1224`, `stammdaten:wie_vorher_1224`, `zwilling:schwellen_admin_1224`, `lohn:krank_tag_antwort_1224`, les six des congés | les allumer avec leur lot, jamais l'oublier |
+| Éteintes ce matin par lui | les cinq de la partie 3 | laisser |
+| Les 14, et les refusées | navigation, droits, page d'accueil, Sperre, `autopilot:geld_1214` | laisser |
+| Attendent son mot | `lohn:vertrag_anteilig_1223`, `verlauf:personendaten_ohne_wert_1223`, `notifications:purge_gelesen_1216` | ne pas allumer |
+| À l'envers | `unterkunft:nachfassen_nach_recht_1223`, allumée en production, absente en test | « an » en test |
+
+## 6 ter. Les règles interdites et les erreurs, en court
+
+Le tout : **R/`REGLES-ET-ERREURS.md`**. Ce qui l'a le plus fâché, à ne plus jamais refaire :
+1. **Des règles inventées** : attendre un deuxième « bon », livrer les clés éteintes, attendre une grande version, des plafonds, des minimums de cas, des délais, un motif obligatoire. Avant d'écrire une limite : est-ce qu'il l'a dit ? Sinon, ne pas l'écrire.
+2. **Des lots accumulés** puis réunis en une grande version.
+3. **La navigation et l'entête changés**, deux fois.
+4. **Des écrans raccourcis, repliés, descendus** parce qu'une clé de place était allumée sans comparer avec l'ancien écran.
+5. **« C'est en ligne » dit sans preuve**, les réponses vagues, longues, en allemand, « je m'arrête ».
+6. **Le mauvais « avant »** : 509 clés mal lues. Tout ce qui a été comparé le 24.12. avant 10:00 est à revérifier.
+
+S'il demande quelles règles inventées restent dans l'app : la liste est dans la même page, partie 2. h145 (9a893b19cc3) enlève d'un coup presque toutes celles qui restent.
 
 ## 7. Le plus pressé pour le Chef
 
@@ -168,7 +199,9 @@ Avant de réunir un nouveau lot : comparer le sha de la file avec le dernier com
 
 ## 9. Chaque fenêtre : ce qu'elle a fait, ce qu'elle faisait à l'arrêt, ce qu'elle voulait faire
 
-Le détail complet : R/`<PAGE>.md` (où elle en est) et R/`passe/releve/<PAGE>.md` (tout son passé). Les chiffres « en ligne / pas en ligne » comptent ses travaux de code dans h176.
+**Contrôlé à 10:51 : les 28 fenêtres et les 2 coordinateurs ont tous laissé leur statut**, et tous les sha de leurs pages existent sur GitHub. Dernière écriture : A1 10:05 · A4 10:06 · A5 10:08 · A6 10:08 · ABNAHME-2 10:06 · ABNAHME-3 10:04 · COORD2 10:10 · COORD4 10:11 · CSS-BUERO 10:06 · CSS-TELEFON 10:07 · K7 10:05 · LOTS-RESTES 10:04 · LOTS-VILLE 10:04 · MA-1 10:05 · MA-2 10:06 · MA-3 10:08 · MA-RECETTE 10:10 · MA-TELEFON 10:07 · P1 10:04 · RECETTE 10:08 · S1 10:06 · S2 10:11 · S5 10:06 · SRV2 10:04 · Z0 10:07 · Z1 10:05 · Z2 10:04 · Z3 10:09 · Z4 10:08 · Z5 10:06. K11 n'a pas de page : COORD4 l'avait fermée à 07:37, sa feuille de style est chez CSS-BUERO, Unterkunft et Fahrgemeinschaft chez S2.
+
+Le détail complet : R/`passe/releve/<PAGE>.md` (tout son passé, avec sa page d'arrêt au début). Les chiffres « en ligne / pas en ligne » comptent ses travaux de code dans h176.
 
 **COORD2** · mise en ligne · `COORD2`
 - Fait : 19 lots en ligne de 08:09 à 10:04 (h109 à h176), cinq clés éteintes, six migrations, la réunion à blanc de toute la file (`coord2/probe-reihe-0953`).
@@ -327,17 +360,17 @@ Le détail complet : R/`<PAGE>.md` (où elle en est) et R/`passe/releve/<PAGE>.m
 Outil `create_session`, dépôt `Wilyjames/josan-app`, titre = nom de la fenêtre. Une seule par nom : regarde d'abord si elle existe. Si tu ne peux pas toutes les ouvrir d'un coup, dans cet ordre : LOTS-RESTES, S5, A6, ABNAHME-2, Z5, MA-3, CSS-BUERO, S2, MA-1, Z1, Z3, puis les autres. Si l'outil manque, donne au Chef le texte prêt à coller, avec la liste des noms.
 
 > Tu es **NOM**, fenêtre de l'app Josan (`Wilyjames/josan-app`). Tu continues le travail de la fenêtre du même nom dans l'autre compte, arrêtée le 24.12. à 10:01, sans rien recommencer.
-> Lis en entier, sur la branche `reprise/plan-1217`, dossier `docs/plan-1217/compte4/reprise-1224/` : 1. `PAGE.md` : où tu en es ; 2. `passe/releve/PAGE.md` : tout ce que tu as fait, avec l'heure et le sha ; 3. ton bloc dans `PROMPT.md`, partie 9, et les parties 4 et 5 ; 4. `COORD4.md`. Puis les pages de travail que ton relevé nomme à la fin.
+> Lis en entier, sur la branche `reprise/plan-1217`, dossier `docs/plan-1217/compte4/reprise-1224/` : 1. `passe/releve/PAGE.md` : où tu en étais à l'arrêt, tout ce que tu as fait, tout ce qui a été décidé avec toi ; 2. `REGLES-ET-ERREURS.md` : ses règles, les règles interdites, les pièges ; 3. ton bloc dans `PROMPT.md`, partie 9, et les parties 4 et 5 ; 4. `COORD4.md`. Puis les pages de travail que ton passé nomme à la fin.
 > Récupère ta branche au sha écrit dans ta page, vérifie qu'il existe, réunis la dernière version en production (dernière ligne « Posés » de `docs/plan-1217/planspiel-direkt-1223/prets/FILE-LOTS-1224.md`), puis fais ton prochain pas.
 > Tu pousses ta branche `c4/…` et le bus ; tu ne mets jamais en ligne toi-même, tu ne touches ni base ni clé. Un lot prêt = une ligne dans « À poser » et un message à COORD : sha, ce qui change, clé, migration, essais, et si l'écran est comme le 22.12.
 > Dis d'abord en trois lignes : ce qui est fini, ce qui reste, ton prochain pas.
 
 ## 11. Ton rythme
 
-1. Refais le poste de mise en ligne (`COORD2.md`, « Refaire le poste » ; P/`05-METHODE.md`, § 0) et lance la chaîne **en arrière-plan, délai deux heures** : `bash $S/prod/lots-band3.sh 2cb1d990d49 0`. Elle continue pendant que tu diriges. Pas de grande suite d'essais sur la même machine : elle fait croire que l'app ne démarre pas.
+1. Refais le poste de mise en ligne (`COORD2.md`, « Refaire le poste » ; P/`05-METHODE.md`, § 0) et lance la chaîne **en arrière-plan, délai deux heures** : `bash $S/prod/lots-band3.sh 2cb1d990d49 0`. Avant : dans tous les outils copiés, remplacer l'ancien dossier `/tmp/claude-0/s/500686123543/scratchpad` par le tien, et dans `lots-band3.sh` la ligne `Claude-Session` par celle de ta fenêtre. Elle continue pendant que tu diriges. Pas de grande suite d'essais sur la même machine : elle fait croire que l'app ne démarre pas.
 2. Ses mots : « Tu dois te synchroniser chaque 5 minutes avec tes fenêtres. Tu réponds à leurs questions en leur disant la prochaine étape. Tu le fais jusqu'à ce que le travail termine. » Lis leurs messages et la file, réponds, donne le prochain pas, ne laisse personne attendre.
 3. Après chaque pose : l'heure et la version dans « Posés » et `PROD-SHA`, puis un regard sur le vrai écran à 1440 et 360 si tu as le compte test.
-4. Chaque lot trouvé prêt entre dans la file tout de suite. Une fois par demi-journée, compare « À poser » avec la file : c'est là que onze lots s'étaient perdus.
+4. Chaque lot trouvé prêt entre dans la file tout de suite. Une fois par demi-journée, compare « À poser » avec la file : c'est là que onze lots s'étaient perdus. Une fois par jour, refais le compte de toutes les branches et de toutes les clés (R/`outils-coord2/inventaire/`).
 5. Au Chef, court : ce qui est en ligne et depuis quand, ce qui part ensuite, ce que tu as décidé.
 
 ## 12. Rendez-vous
@@ -372,4 +405,6 @@ Dans ton premier compte rendu au Chef, réponds en une ligne chacune, sans arrê
 7. Qu'est-ce qui doit être en ligne avant le 31.12. ?
 8. Quel fichier donne le bon « avant » du 22.12., et pourquoi l'ancien était-il faux ?
 9. Quelle fenêtre n'avait rien à moitié ?
-10. Qu'as-tu lu en entier, et qu'est-ce que tu n'as pas lu ?
+10. Quelle clé était prête et oubliée depuis le 22.12. ?
+11. Cite trois règles inventées qu'il a fait enlever, et une qui reste encore après toute la file.
+12. Qu'as-tu lu en entier, et qu'est-ce que tu n'as pas lu ?
