@@ -69,6 +69,21 @@ describe("Lohn und Kosten", () => {
   it("Was hat Josan eingespart : die Bilanz, die sagt, was sie nicht misst", () => { const e = frag("chefin", "Was hat Josan eingespart?"); expect(id(e)).toBe("wi-f7"); expect(e.antwort.grenze).toContain("misst die Bilanz noch nicht"); });
 });
 
+describe("Rechnungen : ein Wort, eine Zahl", () => {
+  it("wi-f10 : offen heißt nicht bezahlt, bei jedem Profil", () => {
+    for (const d of ["statistiker", "lnb"]) { const e = frag(d, "Welche Rechnungen sind offen?"); expect(id(e), d).toBe("wi-f10"); expect(text(e), d).toContain("2 Rechnungen sind noch nicht bezahlt, 1 davon überfällig.\nRechnung R-1 – Bahnhof Muster: überfällig seit 10 Tagen\nRechnung R-2 – Gleis Beispiel: fällig am 30.12.2026"); expect(text(e)).not.toContain("€"); }
+    expect(frag("statistiker", "Welche Rechnungen sind überfällig?").antwort.kopf).toBe("1 Rechnung ist überfällig."); expect(frag("statistiker", "Wer hat noch nicht bezahlt?").antwort.kopf).toBe("1 Rechnung ist überfällig."); expect(frag("fuhrpark", "Welche Rechnungen sind offen?").refus).toBeTruthy();
+  });
+  it("wi-f11 : ganze Baustellen und einzelne Wochen sind zwei Zahlen mit zwei Sätzen", () => {
+    const w = { ...welt(), file: { rechnungFehlt: [{ id: "a", baustelle: "Bahnhof Muster", tag: "2026-12-04" }, { id: "b", baustelle: "Bahnhof Muster", tag: "2026-11-27" }, { id: "c", baustelle: "Gleis Beispiel", tag: "2026-12-11" }] } };
+    const s = frag("statistiker", "Welche Baustellen haben noch keine Rechnung?", w); expect(id(s)).toBe("wi-f11"); expect(s.antwort.kopf).toBe("Bei 1 Baustelle ist gearbeitet und noch gar keine Rechnung gestellt."); expect(text(s)).toContain("Halle Probe"); expect(text(s)).not.toContain("gearbeitete Woche"); expect(s.antwort.grenze).toContain("sieht das LN-Management");
+    const verborgen = (x) => ({ ...x, fragen: new Proxy(x.fragen, { get: (t, k) => (k === "wirtschaftBild" ? { ...t[k], wert: { verborgen: true } } : t[k]) }) });
+    const l = frag("lnb", "Welche Baustellen haben noch keine Rechnung?", verborgen(w)); expect(l.antwort.kopf).toBe("3 gearbeitete Wochen haben noch keine Rechnung, auf 2 Baustellen."); expect(text(l)).toContain("Bahnhof Muster: 2 Wochen, die älteste bis 27.11.2026");
+    const o = frag("statistiker", "Welche Baustellen haben noch keine Rechnung?", verborgen({ ...welt(), file: { rechnungFehlt: [{ id: "c", baustelle: "Gleis Beispiel", tag: "2026-12-14" }] } })); expect(o.antwort.kopf).toBe("Diese Woche: 1 Baustelle hat noch keine Rechnung."); expect(o.antwort.grenze).toContain("nur die laufende Woche");
+    expect(frag("lnb", "Welche Baustellen haben noch keine Rechnung?", verborgen(welt())).antwort.gemessen).toBe(false);
+  });
+});
+
 describe("Mitarbeiter", () => {
   it("ma-f21 : sein Material, das Überfällige zuerst", () => { for (const t of ["Welches Material habe ich noch?", "Was muss ich zurückgeben?"]) { const e = frag(null, t); expect(id(e), t).toBe("ma-f21"); expect(text(e), t).toContain("Du hast noch 2 Artikel, bei 1 ist die Rückgabe überfällig.\nFunkgerät: 1 Stück, Bahnhof Muster, zurück bis 14.12.2026\nWarnbake: 4 Stück"); } });
   it("ma-f22 : nur Nummern, die seine App schon zeigt", () => {

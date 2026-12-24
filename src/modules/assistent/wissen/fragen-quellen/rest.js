@@ -24,6 +24,14 @@ export const QUELLEN = {
     const l = await kv("state:lohn", []); if (!Array.isArray(l)) return null;
     return l.filter((a) => a && !a.deletedAt).map((a) => ({ maId: txt(a.maId), name: txt(a.name), monat: txt(a.monat), ts: txt(a.ts) }));
   },
+  /** Le Rechnungsausgang, classé par la règle de la maison « Finanzen » (rechnungObjekt) : le même nombre que la ville. Nom, client, échéance et état ; aucun montant ne sort. */
+  async rechnungen() {
+    const [{ JE_FINANZEN_1220 }, { rechnungObjekt }, { isoTag }, { berlinTag }] = await Promise.all([import("../../../planspiel1215/host/innenFinanzenLesen1220.js"), import("../../../planspiel1215/lesen/innen/modell1222/domaenen/finanzen.js"), import("../../../planspiel1215/lesen/innen/modell1222/domaenen/_w3.js"), import("../../../../lib/dates.js")]);
+    const R = await JE_FINANZEN_1220.rechnreg(); if (!R || !Array.isArray(R.rows)) return null;
+    const k = { tag: berlinTag(new Date()), bau: () => null, geste: () => null }, gesehen = new Set(), aus = [];
+    for (const r of R.rows) { const nr = txt(r.nr); if (!nr || gesehen.has(nr)) continue; gesehen.add(nr); const o = rechnungObjekt(k, r); aus.push({ name: o.name, stufe: o.stufe, kunde: txt(r.kunde), baustelle: txt(r.baustelle), faellig: isoTag(r.faellig) || "", unklar: o.zustand === "ohne" }); }
+    return aus;
+  },
   /** « Noch bei mir » de son écran Material (material/logic.js) : ce qui est à SON nom, rien d'un autre. */
   async maMaterial(ctx) {
     const [{ materialRepository }, { meinMaterialOhneUnterwegs }] = await Promise.all([import("../../../material/repository.js"), import("../../../material/logic.js")]);

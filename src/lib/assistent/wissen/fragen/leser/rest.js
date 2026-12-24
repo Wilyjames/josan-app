@@ -87,6 +87,30 @@ export const REST = {
     },
   },
   "wi-f9": { titel: "Kosten eines Monats", quelle: "Statistik (Kosten-Inventar): alle Kostenpositionen der Abteilungen", ansicht: "statkosten", braucht: ["wirtschaftKosten"], gern: ["plan"], leser: monatsKostenAntwort },
+  "wi-f10": {   // « offen » heißt in der ganzen App: noch nicht bezahlt (zahlen.js) ; Beträge nennt Josan hier nicht
+    titel: "Offene Rechnungen", quelle: "Rechnungsausgang", ansicht: ["finanzen", "ln"], braucht: ["rechnungen"],
+    leser(x) {
+      const ziel = { view: (x.menu || []).includes("finanzen") ? "finanzen" : "ln" }, nurSpaet = /berf(ä|a)llig/.test(x.f.text || ""), passt = (r) => istOrt(x, r.baustelle) && (!x.f.kunde || r.kunde.toLowerCase() === x.f.kunde.toLowerCase());
+      const da = liste(x.q.rechnungen).filter(passt), spaet = da.filter((r) => r.stufe === "ueberfaellig").sort((a, b) => a.faellig.localeCompare(b.faellig)), wartet = da.filter((r) => r.stufe === "offen").sort((a, b) => (a.faellig || "9").localeCompare(b.faellig || "9")), l = nurSpaet ? spaet : [...spaet, ...wartet], wo = x.f.kunde || x.f.baustelle ? `${x.f.kunde || x.f.baustelle}: ` : "";
+      const tage = (r) => Math.round((Date.parse(x.heute) - Date.parse(r.faellig)) / 864e5);
+      return satz(`${wo}${l.length ? `${zahlWort(l.length, "Rechnung ist", "Rechnungen sind")} ${nurSpaet ? "überfällig" : "noch nicht bezahlt"}${!nurSpaet && spaet.length ? `, ${spaet.length} davon überfällig` : ""}` : `Keine Rechnung ist ${nurSpaet ? "überfällig" : "offen"}`}.`,
+        l.map((r) => ({ text: `${r.name}${r.stufe === "ueberfaellig" ? `: überfällig seit ${zahlWort(tage(r), "Tag", "Tagen")}` : r.faellig ? `: fällig am ${datum(r.faellig)}` : ": ohne Fälligkeit"}${r.unklar ? ", offener Betrag fehlt" : ""}`, ziel })), { ziel, max: 20, grenze: "Beträge stehen im Rechnungsausgang." });
+    },
+  },
+  "wi-f11": {   // zwei verschiedene Zahlen, zwei verschiedene Sätze: Baustellen ganz ohne Rechnung (Statistik) und einzelne Wochen ohne Rechnung (die Regel der Lage)
+    titel: "Fehlende Rechnungen", quelle: "Statistik (Rentabilität) und Lage (Wochen ohne Rechnung)", ansicht: ["finanzen", "ln"], braucht: ["wirtschaftBild"], gern: ["file"],
+    leser(x) {
+      const menu = x.menu || [], ziel = { view: menu.includes("ln") ? "ln" : "finanzen" }, B = x.q.wirtschaftBild, ganz = B && !B.verborgen && Array.isArray(B.baustellen) ? B.baustellen.filter((k) => k.erloesFehlt && istOrt(x, k.titel)).sort((a, b) => txt(a.titel).localeCompare(txt(b.titel))) : null;
+      const F = x.welt.file && x.welt.file.rechnungFehlt, alleWochen = menu.includes("ln"), W = Array.isArray(F) && (alleWochen || !ganz) ? F.filter((e) => istOrt(x, e.baustelle)) : null, je = new Map(); for (const e of W || []) { const k = txt(e.baustelle) || "Ohne Namen"; if (!je.has(k)) je.set(k, []); je.get(k).push(txt(e.tag)); }
+      const wochen = [...je].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])), satzW = W && `${W.length ? `${zahlWort(W.length, "gearbeitete Woche hat", "gearbeitete Wochen haben")} noch keine Rechnung, auf ${zahlWort(je.size, "Baustelle", "Baustellen")}` : "Jede Woche mit angenommenem Leistungsnachweis hat eine Rechnung"}`;
+      const alt = (t) => t.filter(Boolean).sort()[0], zeileW = ([ort, t]) => ({ text: `${ort}: ${zahlWort(t.length, "Woche", "Wochen")}${alt(t) ? `, die älteste bis ${datum(alt(t))}` : ""}`, ziel }), regel = "Gezählt sind Wochen mit angenommenem Leistungsnachweis und die laufende Woche.";
+      if (!ganz && !W) return nichtGelesen("Fehlende Rechnungen", "Die Liste der Wochen ohne Rechnung ist gerade nicht gelesen. Das ist keine Null.", ziel);
+      if (!ganz && !alleWochen) return satz(W.length ? `Diese Woche: ${zahlWort(je.size, "Baustelle hat", "Baustellen haben")} noch keine Rechnung.` : "Diese Woche fehlt noch keine Rechnung.", wochen.map(([ort]) => ({ text: ort, ziel })), { ziel, max: 20, grenze: "Dein Profil sieht hier nur die laufende Woche. Alle Wochen sieht das LN-Management." });
+      if (!ganz) return satz(`${satzW}.`, wochen.map(zeileW), { ziel, max: 20, grenze: regel });
+      return satz(ganz.length ? `Bei ${zahlWort(ganz.length, "Baustelle", "Baustellen")} ist gearbeitet und noch gar keine Rechnung gestellt.` : "Jede Baustelle mit Kosten hat schon eine Rechnung.", [...ganz.map((k) => ({ text: txt(k.titel), ziel })), ...(W && W.length ? [{ text: `Einzelne Wochen: ${satzW}`, ziel }] : [])],
+        { ziel, max: 20, grenze: W ? regel : "Ob auf den anderen Baustellen einzelne Wochen ohne Rechnung sind, sieht das LN-Management." });
+    },
+  },
   "ma-f21": {
     titel: "Mein Material", quelle: "Mein Material (Ausgaben und Rückgaben auf meinen Namen)", braucht: ["maMaterial"],
     leser(x) {

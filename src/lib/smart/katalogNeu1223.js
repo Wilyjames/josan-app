@@ -71,6 +71,8 @@ export const FRAGEN_NEU = Object.freeze([
   E("lohn-f20", "lohn", "Wer hat seine Abrechnung schon bekommen?", "lohn"),
   E("qm-f11", "qualitaet", "Welche Maßnahme hat nicht gewirkt?", "abweichungen"),
   E("wi-f9", "wirtschaft", "Wie hoch sind die Kosten im Monat?", "statkosten"),
+  E("wi-f10", "wirtschaft", "Welche Rechnungen sind noch nicht bezahlt?", "finanzen"),
+  E("wi-f11", "wirtschaft", "Welche Baustellen haben noch keine Rechnung?", "finanzen"),
   E("ma-f21", "mitarbeiter", "Welches Material habe ich noch?", null),
   E("ma-f22", "mitarbeiter", "Welche Nummer kann ich anrufen?", null),
   E("ma-f23", "mitarbeiter", "Welche Schutzausrüstung habe ich bekommen?", null),
