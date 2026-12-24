@@ -420,6 +420,10 @@ export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze([" zahl={zahlOderStrich(euro(lohnS),\"app:stammdaten\")}><div className=\"geld-banner", " zahl={euro(lohnS)}><div className=\"geld-banner"]),
   Object.freeze(["{tt(\"h geplant · Lohn ≈\")} <b>{zahlOderStrich(euro(lohnS),\"app:stammdaten\")}</b>{ohneSatz&&!namenUngelesen()?<span", "{tt(\"h geplant · Lohn ≈\")} <b>{euro(lohnS)}</b>{ohneSatz?<span"]),
   // S5 (24.12) : la bande du haut garde sa hauteur pendant qu'elle se charge, et son fichier part tôt
+  // S5 (24.12) : au bureau, l'écran de démarrage reste jusqu'au premier dessin (plus de second écran d'attente), avec les premières choses de « Bei dir »
+  Object.freeze(["  const bootBild=()=><div className=\"boot\"><AppStil css={css}/>", "  if(!loaded)return<div className=\"boot\"><AppStil css={css}/>"]),
+  Object.freeze(["\n    </div></div>;if(!loaded)return bootBild();", "\n    </div></div>;"]),
+  Object.freeze(["if(account.role===\"disposition\"&&!demoGlobal&&lageNeuAn())return bootBild();else/* S5 24.12 : im Büro bleibt das Startbild stehen, bis die App gezeichnet ist */\n", "\n"]),
   Object.freeze(["import ZentraleBand from \"../modules/gemeinsam/zentraleBandTor.jsx\";", "const ZentraleBand=faul(()=>import(\"../modules/gemeinsam/ZentraleBand.jsx\"));"]),
   // S5 (24.12) : les heures de la ligne du mois, pour Koordination et gfcockpit
   Object.freeze([" lohnStunden={props.lohnIstAbweichung} goto={go}/>}", " goto={go}/>}"]),

@@ -3031,13 +3031,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       gastgeberPruefen={async(pw)=>(await import("../lib/kundenmodus-gastgeber.js")).gastgeberPruefen(pw)}
       onAbmelden={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);setKundenSperre(null);}}}
       onVerlassen={()=>setKundenSperre(null)}/></div>;
-  if(!loaded)return<div className="boot"><AppStil css={css}/>
+  const bootBild=()=><div className="boot"><AppStil css={css}/>
     <div className="boot-c">
       <LinienLogo farbe="gold" breite={200} className="boot-logo"/>
       <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
       <div className="boot-bar"><span/></div>
       <div className="boot-sub">{tt("wird geladen")}</div><PlanSpeicherWartet/><BootWache/><StartLetzterPlan konto={account}/>
-    </div></div>;
+    </div></div>;if(!loaded)return bootBild();
 
   // Wortlaut 42 : quand la démo globale est branchée, TOUT LE MONDE le voit.
   const demoBanner=demoGlobal?<div style={{position:"fixed",top:0,left:0,right:0,zIndex:9999,
@@ -3133,7 +3133,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       </div></div>);
   // Auto-connexion en cours (données présentes, session en attribution).
   // Exception : la page de CHOIX DU PROFIL (multi-profils) s'affiche sans session.
-  if(account&&!session&&screen!=="profilwahl")
+  if(account&&!session&&screen!=="profilwahl")if(account.role==="disposition"&&!demoGlobal&&lageNeuAn())return bootBild();else/* S5 24.12 : im Büro bleibt das Startbild stehen, bis die App gezeichnet ist */
     return(<div className="app-bg"><AppStil css={css}/>{demoBanner}
       {/* 05.09.2026, coquille premium — L'ATTENTE N'AVAIT AUCUNE FORME : un mot
           gris pose en style EN LIGNE au milieu de l'ivoire, en #8894A2, soit

@@ -17,7 +17,7 @@ export function fuehrtZurLage(drole, l = typeof location === "undefined" ? null 
   return /^\/lage\/?$/.test(l.pathname) || (/^\/?$/.test(l.pathname) && startAnsicht(drole) === "lage");
 }
 /** Wahr nur, wenn die Vorführwelt gelesen UND aus ist. */
-const echteWelt = async () => { const r = await sGetStand(GLOBAL_DEMO_KEY, null); return !!r && !r.gefallen && !(r.wert && r.wert.aktiv); };
+export const echteWelt = async () => { const r = await sGetStand(GLOBAL_DEMO_KEY, null); return !!r && !r.gefallen && !(r.wert && r.wert.aktiv); };
 /** `echt` : die Vorführwelt für alle wird VOR allem anderen gelesen (App.jsx) ; ist sie an oder nicht gelesen, liest nur der Bildschirm. */
 export function vorabStarten({ hier = fuehrtZurLage, vorab = leitstandVorab, akteur = aufAkteur, poste = () => TOR.drole, echt = echteWelt, tag = () => berlinTag(new Date()) } = {}) {
   let von = "";
