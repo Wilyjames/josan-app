@@ -414,7 +414,7 @@ import { selbstAntwortErlaubtAusSnap, wocheAnMaIdGesendet } from "../modules/bes
 import { rueckRepository } from "../modules/bestaetigung/repository.js"; import { bestaetigungNamenRepository } from "../modules/bestaetigung/namenUmhaengen.js"; import { zeitbefundNamenRepository } from "../modules/zeitbefund/namenUmhaengen.js"; import { sonderfallNamenRepository } from "../modules/lohn/sonderfallNamen.js"; import { umbenennenAmServer } from "../lib/bugs947/umbenennenServer.js"; import { planNachServer } from "../lib/bugs947/umbenennenPlanNachziehen.js";   /* R9 P90 18.11 : stammdaten:umbenennen_plan_nachziehen (AUS) */
 // 04.09.2026 — S03/S99 : « le mois est-il verrouillé ? » se pose AUSSI dans
 // App.jsx. Jusqu'ici la seule occurrence du fichier était un commentaire.
-import { abschlussRepository } from "../modules/abschluss/repository.js";
+import { abschlussRepository } from "../modules/abschluss/repository.js"; import { useAblageMonat } from "../modules/lohn/ablageMonat1224.js";
 import MitAutoRecap from "../modules/kraftstoff/components/MitAutoRecap.jsx"; import { useLeitstand, useLeitstandBadge } from "../modules/kraftstoff/hooks.js"; import { seedeDemoKraftstoff, FUELREQ_KEY } from "../modules/kraftstoff/repository.js"; import { wocheDynamisch, besondereFahrten, schichtTag, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/logic.js"; import { fuelPrognoseEhrlich, anomalieBasisReicht } from "../modules/kraftstoff/prognoseVerlauf.js"; import KraftstoffWaechter from "../modules/kraftstoff/components/KraftstoffWaechter.jsx";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
 import { useMaLnOffen } from "../modules/ln/hooks.js"; import { lnTageSatz } from "../modules/ln/lnTage1223.js"; import { lnFreigabeDateien } from "../modules/ln/speicherFreigabe.js"; /* doku-d123 D-1 */ import { maZielTab, maTeamStart, glockeNeuLesen } from "../modules/notifications/maZiel.js"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */ import { maZielAnker, maAnkerSpringen } from "../modules/notifications/maZiel.js"; /* n°159 */
@@ -13848,7 +13848,7 @@ export { MsgsView, Avatar, SchwarzesBrett };   // T36 W3 : l'écran réexporté,
 function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lohn","lohnAbrechnungAblegen");   /* P078-F1 : ni formulaire ni « × » pour un profil sans écriture lohn (le serveur refusait déjà) */
   const mas=data.stammdaten.mitarbeiter;
   const[sel,setSel]=useState(mas[0]?.id||"");
-  const[monat,setMonat]=useState(ft3Monat(ft3()));
+  const[monat,setMonat]=useState(ft3Monat(ft3()));useAblageMonat(monat,setMonat);
   const fRef=useRef();
   const[fname,setFname]=useState("");const upLaeuft=useRef(false);   // 056-3 : un geste = un bulletin = une cloche
   const up=async()=>{const f=fRef.current?.files?.[0];if(lohnWache)return toast(lohnWache,"warn");

@@ -443,6 +443,9 @@ export const A5_APP = Object.freeze([
 ]);
 // A4 (24.12, c4/h98-buero-gelesen-1224) : SANS clé, le personnel non lu ne fait plus dire « Lohn ≈ 0,00 € », « Stundensatz fehlt », « Adresse prüfen » ; banc a4-personal-ungelesen-1224.
 export const A4_UNGELESEN_APP = Object.freeze([
+  // A5 (24.12) : le dépôt des Lohnabrechnungen propose le mois qui vient d'être fermé (lohn:ablage_monat_1224, AUS)
+  Object.freeze([" import { useAblageMonat } from \"../modules/lohn/ablageMonat1224.js\";", ""]),
+  Object.freeze(["useAblageMonat(monat,setMonat);", ""]),
   Object.freeze([" zahl={zahlOderStrich(euro(lohnS),\"app:stammdaten\")}><div className=\"geld-banner", " zahl={euro(lohnS)}><div className=\"geld-banner"]),
   Object.freeze(["<b>{zahlOderStrich(euro(lohnS),\"app:stammdaten\")}</b>{ohneSatz&&!namenUngelesen()?<span", "<b>{euro(lohnS)}</b>{ohneSatz?<span"]),   // sans la phrase devant : la tête B dit aussi les Ausfälle sur cette ligne
   // S5 (24.12) : les heures de la ligne du mois, pour Koordination et gfcockpit
