@@ -58,16 +58,17 @@ as $$
 declare
   v_uid  uuid := auth.uid();
   v_tag  text := btrim(coalesce(p_tag, ''));
-  v_maid uuid;
   v_ma   text;
   v_row  public.ma_plan_geoeffnet;
 begin
   if v_uid is null then
     raise exception 'nicht angemeldet' using errcode = '42501';
   end if;
-  select p.mitarbeiter_uuid, nullif(btrim(coalesce(p.mitarbeiter_id, '')), '') into v_maid, v_ma
+  -- la fiche de la personne : l'id des Stammdaten porté par son profil (mitarbeiter_id). Un profil sans fiche (le bureau) n'écrit rien.
+  -- mitarbeiter_uuid n'est pas exigé : des comptes de personnes ne portent que l'id des Stammdaten.
+  select nullif(btrim(coalesce(p.mitarbeiter_id, '')), '') into v_ma
     from public.profiles p where p.id = v_uid and coalesce(p.aktiv, true);
-  if v_maid is null or v_ma is null then
+  if v_ma is null then
     raise exception 'nur für Mitarbeiter' using errcode = '42501';
   end if;
   if v_tag !~ '^[0-9]{2}\.[0-9]{2}-[0-9]{2}\.[0-9]{2}\.[0-9]{2}$' then

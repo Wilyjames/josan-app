@@ -7,7 +7,8 @@
 //  LU : par qui voit déjà les Zusagen (droit ansicht.unbest), dans la ville (planspielFassung/direkt/teile/anschluss.js).
 //  Banc : src/modules/ma-design/__tests__/plan-geoeffnet-1224.test.js et plan-geoeffnet-pglite-1224.test.js
 // ============================================================
-import { useEffect } from "react";
+import { useEffect, createElement } from "react";
+import { tt } from "../../i18n.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { DEMO } from "../../lib/storage.js";
 import { berlinTag, montagVonWeekTag } from "../../lib/dates.js";
@@ -45,4 +46,10 @@ export const planGeoeffnetVergessen = () => gemeldet.clear();   // bancs
 export function usePlanGeoeffnet({ tag = "", weeks = null, meId = "", nurLesen = false, bereit = true } = {}) {
   const ziel = tag || wocheVon(weeks);
   useEffect(() => { if (bereit && ziel && meId && !nurLesen) planGeoeffnetMelden({ tag: ziel, meId, nurLesen }); }, [ziel, meId, nurLesen, bereit]);
+}
+
+/** La personne le sait : sous sa semaine, une phrase dit que le bureau voit l'heure d'ouverture. Clé éteinte : rien. */
+export const PLAN_GEOEFFNET_SATZ = "Das Büro sieht, wann du deinen Plan geöffnet hast.";
+export function PlanGeoeffnetHinweis() {
+  return planGeoeffnetAn() ? createElement("p", { className: "mx-hint2", "data-anker": "ma-plan.geoeffnet-hinweis" }, tt(PLAN_GEOEFFNET_SATZ)) : null;
 }

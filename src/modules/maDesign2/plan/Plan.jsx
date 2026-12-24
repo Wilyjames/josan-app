@@ -12,7 +12,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import { useQuery } from "@tanstack/react-query";
 import { useBreit } from "../breit.js"; import { maPlatzAn, tagErledigt } from "../../../lib/maPlatz1223.js";
 import { Blatt } from "../Blatt.jsx";
-import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
+import { tt } from "../../../i18n.js"; import { PlanGeoeffnetHinweis } from "../../ma-design/planGeoeffnet1224.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { gleicherName, fmtH, slug } from "../../../lib/format.js";
 import { DAYS, DAYS_S, dayDate, dateLabel, isoDay, isoWeek, monthKey, montagLokal } from "../../../lib/dates.js";
 import { sakraOf, geplanteSchicht, isAbsent, buildICSWecker } from "../../../lib/woche.js"; import "../../../lib/homonymRestMaId.js";   /* AUDIT A1 : branche la porte maId de l'ICS (schichtenVonQuelleSetzen) */ import { sakraBinIch, istIchZelle } from "../../../lib/sakraMaId.js";   // n°148 (clé AUS)
@@ -302,6 +302,7 @@ export function Plan({ k }) {
           <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen} title={notif === "aktiv" ? tt("Testnachricht senden") : lesenGrund(nurLesen)} data-anker="ma-plan.push"><Emo z={notif === "aktiv" ? "🔔" : "🔕"} /><span>{notif === "aktiv" ? tt("Push ist aktiv") : notif === "verweigert" ? tt("Push blockiert") : tt("Push aufs Handy")}</span></button>
           <button onClick={() => setNotfall(true)}>{TEL}{tt("Notfall")}</button>
         </div>
+        <PlanGeoeffnetHinweis />{/* JUMEAU-1 24.12. : la personne sait que le bureau voit l'heure d'ouverture (clé ma:plan_geoeffnet_1224, AUS : rien) */}
         {k.josanZeile}{/* « LN fehlt » (k.lnZeile) : doublon de Heute (Noch offen · Dringend) — masqué ici (A, 08.11), le repli MaPlan le garde */}
         {/* sakraTeil (Zeiterfassung — mein Team) : dans le Schichtblatt de la Schicht du jour où l'on est Sakra (plan.png n'a rien sous la semaine) */}
         </div>

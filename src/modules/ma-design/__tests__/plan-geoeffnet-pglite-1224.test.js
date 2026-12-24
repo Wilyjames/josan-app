@@ -82,6 +82,10 @@ describe("ma_plan_geoeffnet : la personne dit qu'elle a ouvert son plan", () => 
     expect(await fehler(() => als(MA1, () => lesen([W1])))).toMatch(/keine Berechtigung/);
     expect(await fehler(() => als(BUERO, () => lesen([W1])))).toMatch(/keine Berechtigung/);
     expect(await fehler(() => als(EL, () => melden(W1)))).toMatch(/nur für Mitarbeiter/);
+    // un compte de personne qui ne porte que l'id des Stammdaten (sans mitarbeiter_uuid) écrit aussi
+    await db.query("update public.profiles set mitarbeiter_uuid = null where id = $1", [MA2]);
+    expect(await als(MA2, () => melden(W2))).toMatchObject({ tag: W2, anzahl: 1 });
+    expect((await als(EL, () => lesen([W2]))).map((x) => x.mitarbeiterId)).toEqual(["MA-PG1", "MA-PG2"]);
     expect(await als(EL, () => wert("select count(*)::int from public.ma_plan_geoeffnet"))).toBe(0);
   });
   it("④ rien n'est écrit dans app_state ; la table dit sa classe", async () => {
