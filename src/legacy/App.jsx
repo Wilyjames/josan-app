@@ -32,7 +32,7 @@ import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/Lin
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse, adressSchluessel } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js"; import PlanUngelesenBand from "../components/PlanUngelesenBand.jsx"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke } from "../lib/planUngelesen.js"; import { namenUngelesen } from "../modules/verwaltung/nameUngelesen1223.js"; import { fehlerzustandAn } from "../modules/gemeinsam/FehlerZustand.jsx";   // 30.10 G7/G6
+import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js"; import PlanUngelesenBand from "../components/PlanUngelesenBand.jsx"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke } from "../lib/planUngelesen.js"; import { namenUngelesen } from "../modules/verwaltung/nameUngelesen1223.js"; import { nichtAllesGeladen } from "../lib/planUngelesen.js"; import { fehlerzustandAn } from "../modules/gemeinsam/FehlerZustand.jsx";   // 30.10 G7/G6
 import { supabase } from "../supabase.js"; import { rechnungSchonErfasst, rechnungDoppeltText } from "../lib/rechnungDoppelt.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, isoJahr, dateLabel, isoDay, weekTagFor, montagVonWeekTag, nachWoche, jahrOhneAngabe, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag, quartalLabel } from "../lib/dates.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ function tranche1Fix(){try{return schalterAn("app:fix_tranche1_1208");}catch{return false;}}   /* M3 08.12 (lecture complète, App.jsx l.1-5650) : read_from["app:fix_tranche1_1208"] = "an" allume ; AUS = l app d hier. Fiche docs/schalter/app-fix-tranche1-1208.md */
@@ -4612,9 +4612,9 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     if(!wochenbildFaellig(bilanzW.wochen,{file:bilanzFile,jetzt:jetztIso}))return;
     const schluessel=(wocheVon(jetztIso)||{}).woche||jetztIso.slice(0,10);
     if(bilanzGefragt.current===schluessel)return;
-    bilanzGefragt.current=schluessel;
+    const ruhe=setTimeout(()=>{if(nichtAllesGeladen())return;bilanzGefragt.current=schluessel;   // A4 24.12 : la file grandit encore à l'ouverture (30, 48 puis 59 sujets) ; la photo attend 10 s sans changement
     bilanzW.vormerken({file:bilanzFile,jetzt:jetztIso,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,rolle:drole})
-      .catch(()=>{/* R3.4 (27.10.2026) : UN essai par semaine civile et par page, même raté (benannte Ausnahme `wochenbild`, Koordinator 28.10) — l'ancien « on réessaie » redemandait la photo à chaque rendu (banc Wächter : 3 POST state:smart-bilanz refusés au boot) */});
+      .catch(()=>{/* R3.4 (27.10.2026) : UN essai par semaine civile et par page, même raté (benannte Ausnahme `wochenbild`, Koordinator 28.10) — l'ancien « on réessaie » redemandait la photo à chaque rendu (banc Wächter : 3 POST state:smart-bilanz refusés au boot) */});},10000);return()=>clearTimeout(ruhe);
   },[bilanzSichtbar,bilanzW,bilanzFile,drole,automatik]);
   // LE TIROIR DE JOSAN (concept V2 §2.1) : ouvert sur l'écran courant.
   const[josanTiroir,setJosanTiroir]=useState(false);

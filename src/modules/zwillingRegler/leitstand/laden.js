@@ -9,7 +9,7 @@
 //     est retiré dès la lecture).
 //  Une lecture tombée : null (« nicht gemessen »), jamais un zéro. Les portes rendent { … } ou { fehler, code }.
 // ============================================================
-import { useEffect, useState } from "react"; import { flushSync } from "react-dom"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
+import { useEffect, useState } from "react"; import { flushSync } from "react-dom"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
 import { leitstandAn, fristenWirkenAn } from "./schalter.js"; import { kontoOhneAkteAn, kontoOhneAkteLesen, KONTO_OHNE_AKTE_PROFILE } from "../../verwaltung/kontoOhneAkte1214.js";
 import { ketteLnSchirmAn, wochenMitLnSchirm } from "../../ln/ketteLnSchirm1223.js"; import { lesungFertig } from "../../../lib/lesungVollstaendig1222.js"; import { useLesungVollstaendig } from "../../../lib/useLesungVollstaendig1222.js";   // C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet)
 import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
@@ -295,7 +295,7 @@ async function ketteZuerst({ welle, vorab, nah, lnVersand, heute, sGet }) {
 
 /** La semaine close d'avant, écrite une fois dans l'historique si elle n'y est pas encore (le premier compte qui ouvre). */
 export async function vorwocheSichern(daten, heute, { porten = leitstandPorten() } = {}) {
-  if (!daten || !Array.isArray(daten.weeks) || !daten.historie || (daten.gefallen && daten.gefallen.length)) return null; if (ketteHistorieAn()) { const { dayDate: dd, isoDay: id } = await import("../../../lib/dates.js"); return historieNachtragen(daten, heute, { rechnen: (mo) => { const w = daten.weeks.filter((x) => { const m = x && x.monday ? dd(x.monday, 0) : null; return m && id(m) === mo; }); if (!w.length) return null; const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(mo, 6), ganzeWoche: true, stand: daten.stand, wahr: daten.wahr || null }); return v.gemessen.has(1) ? wochenZeile(mo, v.kette) : null; }, porten: { historieSchreiben: porten.historieSchreiben, historieKorrigieren: porten.historieKorrigieren || ((m, g, gr) => tor("zwilling_kette_woche_korrigieren", { p_montag: m, p_glieder: g, p_grund: gr })) } }); }   /* FIX-CHIFFRES 16.12 B1 (hotfix:kette_historie_1216) : les semaines closes < 21 jours recalculées, écrites ou réécrites avec trace ; AUS : la suite, l'écriture d'hier */
+  if (!daten || !Array.isArray(daten.weeks) || nichtAllesGeladen() || !daten.historie || (daten.gefallen && daten.gefallen.length)) return null; if (ketteHistorieAn()) { const { dayDate: dd, isoDay: id } = await import("../../../lib/dates.js"); return historieNachtragen(daten, heute, { rechnen: (mo) => { const w = daten.weeks.filter((x) => { const m = x && x.monday ? dd(x.monday, 0) : null; return m && id(m) === mo; }); if (!w.length) return null; const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(mo, 6), ganzeWoche: true, stand: daten.stand, wahr: daten.wahr || null }); return v.gemessen.has(1) ? wochenZeile(mo, v.kette) : null; }, porten: { historieSchreiben: porten.historieSchreiben, historieKorrigieren: porten.historieKorrigieren || ((m, g, gr) => tor("zwilling_kette_woche_korrigieren", { p_montag: m, p_glieder: g, p_grund: gr })) } }); }   /* FIX-CHIFFRES 16.12 B1 (hotfix:kette_historie_1216) : les semaines closes < 21 jours recalculées, écrites ou réécrites avec trace ; AUS : la suite, l'écriture d'hier */
   const vor = plus(montagVon(heute), -7);
   if ((daten.historie.zeilen || []).some((z) => z && z.montag === vor)) return null;
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
@@ -323,7 +323,7 @@ export function geteilteLesung(schluessel, f) {
 
 /** Lot F2B — la prévision de la semaine SUIVANTE (maillons 1-3, plan en prévision), écrite une fois avant la semaine. */
 export async function prognoseSichern(daten, heute, { porten = leitstandPorten() } = {}) {
-  if (!daten || !Array.isArray(daten.weeks)) return null;
+  if (!daten || !Array.isArray(daten.weeks) || nichtAllesGeladen()) return null;   // A4 24.12 : écrite une fois ; une lecture tombée → elle attend
   const naechste = plus(montagVon(heute), 7);
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
   const w = daten.weeks.filter((x) => { const m = x && x.monday ? dayDate(x.monday, 0) : null; return m && isoDay(m) === naechste; });

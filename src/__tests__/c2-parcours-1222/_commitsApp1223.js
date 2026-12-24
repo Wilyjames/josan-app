@@ -107,6 +107,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "9ef50f12b7a04765a0287ccb90d7f451aee73e95",   // Wochenplan : les imports du lot sur une ligne que d'autres bancs ne citent pas
   "faf9da5eec4b490da9b5c135fff7b384c4adbe31",   // A4 : le personnel non lu ne fait plus dire « nicht mehr vorhanden » ni « Lohn ≈ 0,00 € » (A4_UNGELESEN_APP)
   "9a7b94fea97111f03e13ba87b6dd04b7bdeb3bc1",   // A4 : la même question par namenUngelesen()
+  "fa461b811df22290921656f050fd07a405f70c4c",   // A4 : la photo de la semaine attend une file entière et immobile (A4_UNGELESEN_APP)
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([

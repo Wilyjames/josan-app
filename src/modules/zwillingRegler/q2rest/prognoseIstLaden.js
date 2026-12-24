@@ -7,7 +7,7 @@
 //   ③ l'Ist est recalculé du plan comme la prévision (prognoseIst.js, pur) → le tableau « Prognose gegen Ist ».
 // ============================================================
 import { prognoseIstAn, schnappschuss, prognoseGegenIst, istAbdeckung, istAbwesenheit, PI_ARTEN } from "./prognoseIst.js";
-import { abwesenheitPrognose } from "../q2/abwesenheitPrognose.js";
+import { abwesenheitPrognose } from "../q2/abwesenheitPrognose.js"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js";
 
 export const PI_WOCHEN = 6;
 
@@ -43,7 +43,7 @@ export async function prognoseIstNachziehen({ q = null, f = null, d = null, jetz
   if (!an()) return null;
   const heute = berlinTag(jetzt);
   let gespeichert = null;
-  if (heute && d && !d.fehler && !schonGemerkt(heute)) {
+  if (heute && d && !d.fehler && !schonGemerkt(heute) && !nichtAllesGeladen()) {   // A4 24.12 : la photographie du jour ne se refait pas ; une lecture tombée → elle attend
     merkeTag(heute);
     let abw = d.abwesenheit || null;
     if (!abw) { try { abw = abwesenheitPrognose({ antraege: q && Array.isArray(q.antraege) ? q.antraege : null, weeks: q && Array.isArray(q.weeks) ? q.weeks : null, heute }); } catch { abw = null; } }
