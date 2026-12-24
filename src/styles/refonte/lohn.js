@@ -217,20 +217,4 @@ ${PORTEES.map(bloc).join("")}${auto}${abr}${saetze}${hinweis}}
    Statistik » prend la hauteur de la carte qui vient, pas celle d'une page : le mois, déjà là, était poussé hors de l'écran. */
 @media(min-width:768px){.content>.stk:has(>.sec:only-child>.sec-b[aria-busy="true"]){margin-bottom:100vh;margin-bottom:100svh}
 .shell .content>.skel-lade:has(~[data-anker="lohnmonat"]){box-sizing:border-box;min-height:154px;margin:12px 0}}
-/* 24.12 · A6 : Stundenlöhne au téléphone. 1 092 px de tableau dans 306 : on glissait sans voir la fonction. Une personne = une carte, chaque champ
-   porte son nom au-dessus (data-lbl), trois par ligne. Affichage seulement ; au-dessus de 620 px et à l'impression, le tableau reste le même. */
-@media screen and (max-width:620px){
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne{display:block;width:100%;min-width:0}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>thead{display:none}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody{display:block}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3) var(--sp-2);padding:var(--sp-3);border-bottom:1px solid var(--linie-stark);background:var(--flaeche)}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--sp-1);min-width:0;max-width:none;padding:0;border:0;text-align:start;white-space:normal;background:transparent}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td::before{content:attr(data-lbl);color:var(--tx-muted);font-size:var(--fs-xs);line-height:1.25;overflow-wrap:break-word}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td:not([data-lbl])::before{content:none}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>:is(td.b:first-child,td[colspan],td:has(>.w-vertrag)){grid-column:1/-1}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td.b:first-child{position:static;flex-flow:row wrap;justify-content:flex-start;align-items:center;gap:var(--sp-2)}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td>:is(.inp,.jw,span,div){max-width:100%}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td .inp.inp.cell{box-sizing:border-box;width:100%;min-width:0;max-width:none}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td.tm-leer,.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr.lm-det:where(:has(>td.tm-leer)):not(:has(>td[class="r fns"])){display:none}
-}
 `;

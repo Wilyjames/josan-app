@@ -6,10 +6,10 @@
 //  Cloche et Verlauf sont best-effort : la déclaration posée ne tombe jamais
 //  parce qu'une cloche n'est pas partie.
 // ============================================================
-import { istNetzAusfall } from "../../lib/netzAusfall.js";
+import { istNetzAusfall, rpcPanne } from "../../lib/netzAusfall.js";
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { OHNE_NETZ_TEXT, unfallGlocken, unfallSpur } from "./logic.js";
+import { OHNE_NETZ_TEXT, PANNE_TEXT, unfallGlocken, unfallSpur } from "./logic.js";
 import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js";
 import { einreihen, entfernen, nachholen, wartende } from "./warteschlange.js";
 
@@ -24,6 +24,7 @@ async function rpc(name, args) {
   catch (e) { if (istNetzAusfall(e)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true }); throw e; }
   const { data, error } = res || {};
   if (error) {
+    if (rpcPanne(res)) throw Object.assign(new Error(PANNE_TEXT), { ohneNetz: true, serverPanne: true, code: error.code || null });   // MA-3 24.12 : rien n'est jugé, la déclaration attend sur l'appareil (avant : texte brut du serveur, rien de gardé)
     if (istNetzAusfall(error)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true, code: error.code || null });
     throw Object.assign(new Error(error.message || "Nicht gespeichert"), { code: error.code || null });
   }
@@ -64,7 +65,7 @@ export const arbeitsunfallRepository = Object.freeze({
       if (!(e && e.ohneNetz)) throw e;
       const uid = await sitzungUid();
       if (!einreihen(uid, f)) throw e;
-      return { wartet: true, id: f.id, arbeitsunfaehig: f.arbeitsunfaehig === true };
+      return { wartet: true, ...(e.serverPanne ? { serverPanne: true } : {}), id: f.id, arbeitsunfaehig: f.arbeitsunfaehig === true };
     }
   },
   /** La file du compte connecté : rejouer (au retour du réseau), lire (date + Baustelle à l'écran), retirer. */
