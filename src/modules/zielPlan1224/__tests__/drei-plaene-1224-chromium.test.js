@@ -34,12 +34,13 @@ window.__mitTueren = (karte, rolle, ziel) => {
   window.__root = createRoot(document.getElementById("wurzel"));
   zeichnen();
 };
+const ANFAHRT = () => (id) => { const n = [...String(id)].reduce((x, c) => x + c.charCodeAt(0), 0); return n % 7 === 0 ? { km: null, grund: "Diese Strecke ist noch nicht berechnet." } : { km: 12 + (n % 80) }; };
 window.__zeigen = (karte, rolle, ziel) => {
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   if (window.__root) window.__root.unmount();
   window.__gewaehlt = null;
   window.__root = createRoot(document.getElementById("wurzel"));
-  window.__root.render(h(DreiPlaene, { stand: STAND, heute: W.von, rolle, ziel, onUebernehmen: (p) => { window.__gewaehlt = p.buchstabe; }, onWocheLaden: async (m) => { window.__laden = (window.__laden || []).concat(m); return { ok: false, fehlt: true, text: "Diese Woche ist im Wochenplan noch nicht angelegt. Lege sie dort an, dann rechne ich die drei Pläne." }; } }));
+  window.__root.render(h(DreiPlaene, { stand: STAND, heute: W.von, rolle, ziel, anfahrtVon: ANFAHRT, onUebernehmen: (p) => { window.__gewaehlt = p.buchstabe; }, onWocheLaden: async (m) => { window.__laden = (window.__laden || []).concat(m); return { ok: false, fehlt: true, text: "Diese Woche ist im Wochenplan noch nicht angelegt. Lege sie dort an, dann rechne ich die drei Pläne." }; } }));
 };
 `;
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:120rem;margin:0 auto}";
@@ -96,6 +97,7 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
       expect(m.knoepfeKlein, "cibles d'au moins 36 px").toBe(0);
       expect(m.voll, "aucun bouton plein avant le choix").toBe(0);
       expect(m.kosten, "chefin : la ligne Kosten sur chaque plan").toBe(3);
+      expect(await page.evaluate(() => [...document.querySelectorAll("[data-anfahrt] dd")].map((d) => /^\d[\d.]* km in der Woche · weiteste \d+ km/.test(d.textContent))), "la ligne Anfahrt sur chaque plan").toEqual([true, true, true]);
       await bild(page, `drei-plaene-${breite}-${dunkel ? "dunkel" : "hell"}`);
       //  un choix : un seul bouton plein, et il remet le plan choisi
       await page.click('[data-plan-wahl="B"]');

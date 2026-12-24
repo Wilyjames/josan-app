@@ -5,7 +5,8 @@
 //  d'écrire le plan (lib/roles.js `darfSchreiben("plan")`, la règle des gestes de Wily) ; les autres voient les trois plans, sans bouton.
 //  Le serveur juge de toute façon chaque écriture.
 // ============================================================
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { adresseVon } from "./anfahrt.js";
 import { wocheLadenFuer } from "./wocheLaden.js";
 import { useAppStand } from "../v2/anschluss/QuellenBand.jsx";
 import { betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
@@ -28,7 +29,11 @@ function Innen({ stand: standVon, heute: heuteVon }) {
   const basis = standVon === undefined ? live : standVon;
   const stand = useMemo(() => (basis && Array.isArray(basis.weeks) && dazu.length ? { ...basis, weeks: [...basis.weeks, ...dazu.filter((w) => !basis.weeks.some((x) => x && x.tag === w.tag))] } : basis), [basis, dazu]);
   const laden = useCallback(async (montag) => { const r = await wocheLadenFuer(montag); if (r.ok) setDazu((l) => [...l.filter((w) => w.tag !== r.woche.tag), r.woche]); return r; }, []);
-  return <DreiPlaene stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} />;
+  //  l'Anfahrt : la matrice des distances et LA lecture du Wochenplan, chargées une fois ; pas lues : la ligne dit « nicht gelesen »
+  const [mx, setMx] = useState(null);
+  useEffect(() => { let lebt = true; Promise.all([import("../einsatzsteuerung/repository.js").then((m) => m.distanzRepository.lesen()), import("../planenSmart/planung/saetze.js")]).then(([matrix, S]) => { if (lebt) setMx({ matrix, entfernung: S.entfernung }); }, () => {}); return () => { lebt = false; }; }, []);
+  const anfahrtVon = useMemo(() => (mx && stand ? (ziel) => { const addr = adresseVon(stand.weeks, ziel && ziel.baustelle, ziel && ziel.adresse); return (id) => mx.entfernung(mx.matrix, { id }, { addr }, stand.sd); } : null), [mx, stand]);
+  return <DreiPlaene stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} anfahrtVon={anfahrtVon} />;
 }
 
 export function ZielPlanHost({ stand = undefined, heute = undefined, an = dreiPlaeneAn }) {
