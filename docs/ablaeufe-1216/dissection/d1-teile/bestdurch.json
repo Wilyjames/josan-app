@@ -1781,6 +1781,14 @@
         "src/modules/bestaetigung/boardStil.js:41"
       ],
       "raison": "pose d'une feuille de style dans <head> (présentation)"
+    },
+    {
+      "id": "durchfuehrung.krankTagGlocke",
+      "appels": [
+        "src/modules/durchfuehrung/krankTag1224.js:10",
+        "src/modules/durchfuehrung/krankTag1224.js:11"
+      ],
+      "raison": "Dérivée du constat « Durchgeführt » avec la réponse sur le jour Krank (lohn:krank_tag_antwort_1224, AUS) : une cloche à la Verwaltung (krank_tag_gearbeitet), reprise quand la réponse est retirée ; l'Antrag n'est jamais réécrit"
     }
   ],
   "nonEcritures": [

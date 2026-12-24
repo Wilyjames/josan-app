@@ -345,11 +345,11 @@
    "tranches": [
     [
      1,
-     48,
-     "Navigation MA de la palette (profil mitarbeiter) : sous 1024 px barre du bas .mx-tabbar, au-delà menu de gauche .mx-side avec LinienLogo et bouton profil (kopfMenuOeffnen sinon onProfil/setTab profil) ; boutons des 6 onglets → setTab (état de navigation, l.22 cité dans D1), pastilles injectées via PastilleKlasseKontext, état local ruhig (menu retiré après clic jusqu'à mouseleave/focus), attribut data-grossziel. Aucune écriture persistante."
+     50,
+     "Navigation MA de la palette (profil mitarbeiter) : sous 1024 px barre du bas .mx-tabbar, au-delà menu de gauche .mx-side avec LinienLogo et bouton profil (kopfMenuOeffnen sinon onProfil/setTab profil) ; boutons des 6 onglets → setTab (état de navigation, l.22 cité dans D1), pastilles injectées via PastilleKlasseKontext, état local ruhig (menu retiré après clic jusqu'à mouseleave/focus), attribut data-grossziel. Aucune écriture persistante. 24.12 (Z5) : hfTexteMa() au rendu : « 37:30 Std. », jamais « h » (hotfix:texte_1214) ; affichage seul."
     ]
    ],
-   "lignes": 48
+   "lignes": 50
   },
   "src/modules/maTabbar/MaTabIcon.jsx": {
    "tranches": [

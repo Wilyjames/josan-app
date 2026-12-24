@@ -11,6 +11,7 @@
 //  aux deux endroits (Karte l. 275, panneau l. 532).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { alsBerlin } from "../../lib/dates.js";   // h125 : une heure de Schicht est une heure de Berlin, quelle que soit l'horloge de la machine (Z5, 24.12.)
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
@@ -46,13 +47,13 @@ describe("revue 11.11 · schichtVorbei", () => {
   const week = { monday: new Date(2026, 10, 9).toISOString() };
   const nacht = { tag: 1, von: "20:00", bis: "04:30" }, tag = { tag: 1, von: "07:00", bis: "15:00" };
   it("nuit du mardi : en cours à 00:30 et 04:29, vorbei à 04:30", () => {
-    expect(schichtVorbei(nacht, week, new Date(2026, 10, 11, 0, 30))).toBe(false);
-    expect(schichtVorbei(nacht, week, new Date(2026, 10, 11, 4, 29))).toBe(false);
-    expect(schichtVorbei(nacht, week, new Date(2026, 10, 11, 4, 30))).toBe(true);
+    expect(schichtVorbei(nacht, week, alsBerlin(new Date(2026, 10, 11, 0, 30)))).toBe(false);
+    expect(schichtVorbei(nacht, week, alsBerlin(new Date(2026, 10, 11, 4, 29)))).toBe(false);
+    expect(schichtVorbei(nacht, week, alsBerlin(new Date(2026, 10, 11, 4, 30)))).toBe(true);
   });
   it("Schicht de jour : le jour même jamais vorbei (reste « heute »), le lendemain vorbei ; sans semaine : false", () => {
-    expect(schichtVorbei(tag, week, new Date(2026, 10, 10, 18, 0))).toBe(false);
-    expect(schichtVorbei(tag, week, new Date(2026, 10, 11, 0, 1))).toBe(true);
+    expect(schichtVorbei(tag, week, alsBerlin(new Date(2026, 10, 10, 18, 0)))).toBe(false);
+    expect(schichtVorbei(tag, week, new Date(2026, 10, 11, 0, 1))).toBe(true);   // horloge de l'APPAREIL, exprès : le jour (« heute » / hier) s'y juge encore (signalé le 24.12., Z5)
     expect(schichtVorbei(tag, null)).toBe(false);
   });
 });

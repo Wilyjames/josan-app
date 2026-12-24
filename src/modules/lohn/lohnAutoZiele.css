@@ -7,6 +7,19 @@
   .rf-lohn-auto .sec-act .mp button { min-width: var(--tap, 44px); }
 }
 
+/* S5 (24.12.2026) — am Handy kommt der Monat mit PDF, Excel, CSV und DATEV früher: beide Erinnerungen nebeneinander,
+   « Welche? » neben dem Knopf, « Kommt wieder » (nur Auskunft) rollt in seinem Kasten. Nichts ist zu, nichts fehlt. */
+@media screen and (max-width: 620px) {
+  .lohn-pruef .psp-geste { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .lohn-pruef > .sec-b > .psp-geste > * { flex: 1 1 7rem; min-width: 0; }
+  .lohn-pruef > .sec-b > .psp-geste > :has(:is(details[open], [role="status"], [role="alert"], textarea)) { flex-basis: 100%; }
+  .lohn-pruef .psp-geste button { min-width: 0; max-width: 100%; white-space: normal; }
+  .lohn-pruef .kf-item > .psp-geste > button { flex: 1 1 9rem; }
+  .lohn-pruef .psp-geste > :is(details[open], .psp-satz, .psp-antwort) { flex: 1 1 100%; }
+  .lohn-pruef .psp-mehr:not([open]) { width: auto; }
+  .shell .content .lohn-pruef .pa-gedaechtnis > .kf-liste:has(> :nth-child(5)) { max-height: 12rem; }
+}
+
 /* A5 (23.12.2026) — « Lohn-Monat » auf Papier: eine Zeile bleibt auf einer Seite, der Name hat Platz,
    die Pfeilspalte (nur Bildschirm) fällt weg, damit « Abgerechnet » nicht am Rand abgeschnitten wird. */
 @media print {
@@ -48,7 +61,7 @@
 }
 @media screen and (min-width: 1280px) {
   .lohn-pruef .kf-item:has(> .psp-geste) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-3); align-items: center; }
-  .lohn-pruef .kf-item:has(> .psp-geste) > * { grid-column: 1 / -1; }
+  .lohn-pruef .kf-item > * { grid-column: 1 / -1; }   /* Z5 (24.12.) : même effet (sans grille, rien) ; avec :has(…) > *, chaque changement recalculait toute la page */
   .lohn-pruef .kf-item:has(> .psp-geste) > .kf-item-h { grid-column: 1; }
   .lohn-pruef .kf-item > .psp-geste { grid-column: 2; grid-row: 1; margin-top: 0; }
   .lohn-pruef .kf-item:has(> .psp-geste :is(details[open], .psp-antwort)) > :is(.kf-item-h, .psp-geste) { grid-column: 1 / -1; grid-row: auto; }

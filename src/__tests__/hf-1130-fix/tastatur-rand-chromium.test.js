@@ -24,6 +24,15 @@ const VORLAGEN = {
     <div class="mx-sh-h"><span><b>Neue Kraftstoff-Anfrage</b></span></div>
     <div class="mx-sh-b">${FELDER}</div>
     <div class="mx-sh-f"><button type="button" class="mx-btn gold" data-senden>Senden</button></div></div></div>`,
+  // MA-TELEFON 24.12.2026 : titre, destinataires et avis prenaient presque toute la place (« Krankmeldung ») ; le champ touché restait sous le pied
+  "mx-sheet mit langem Hinweis": `<div class="maapp"><div class="mx-scrim on"></div><div class="mx-sheet on" role="dialog" data-blatt>
+    <div class="mx-sh-h" style="height:150px;flex:none"><span><b>Krankmeldung</b></span></div><div class="mx-info" style="height:150px;flex:none">Geht sofort an das Büro.</div>
+    <div class="mx-sh-b">${FELDER}</div>
+    <div class="mx-sh-f"><button type="button" class="mx-btn gold" data-senden>Senden</button></div></div></div>`,
+  // « Abweichung melden » : le geste final est à la fin du formulaire, pas dans un pied ; il colle au bas de la feuille
+  "mx-sheet, Knopf im Formular": `<div class="maapp"><div class="mx-scrim on"></div><div class="mx-sheet on" role="dialog" data-blatt>
+    <div class="mx-sh-h"><span><b>Abweichung melden</b></span></div>
+    <div class="mx-sh-b"><div class="mam">${FELDER}<div class="mam-akt"><button type="button" class="mx-btn pri" data-senden>Melden</button></div></div></div></div></div>`,
   "modal": `<div class="modal-bg" role="dialog"><div class="modal" data-blatt><div class="modal-h"><b>Material anfragen</b></div>
     <div class="modal-b">${FELDER}<div class="m-actions"><button type="button" class="btn" data-senden>Senden</button></div></div></div></div>`,
   "mc-sheet": `<div class="maapp"><div class="mc-sheet-grund"><div class="mc-sheet" data-blatt><b>Meldung</b>${FELDER}
@@ -120,6 +129,7 @@ describe("Chromium · clavier simulé (fenêtre visible réduite), 320 et 360 px
         expect(l.knopf.top, msg).toBeGreaterThanOrEqual(l.sichtOben - 0.5);
         expect(l.feld.bottom, msg).toBeLessThanOrEqual(l.sichtUnten + 0.5);
         expect(l.feld.top, msg).toBeGreaterThanOrEqual(l.sichtOben - 0.5);
+        expect(await page.evaluate(() => { const f = document.querySelector("[data-feld='5']"), r = f.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === f; }), "le champ touché n'est pas sous le pied " + msg).toBe(true);
         expect(l.blatt.top, msg).toBeGreaterThanOrEqual(l.sichtOben - 0.5);
         expect(l.blatt.bottom, msg).toBeLessThanOrEqual(l.sichtUnten + 0.5);
         await page.evaluate(() => window.__tastatur(0));

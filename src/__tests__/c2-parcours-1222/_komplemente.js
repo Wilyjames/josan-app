@@ -693,6 +693,10 @@ const MA3_SUITE = Object.freeze({
 });
 /** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
 export const Z5_NEUER_MA = Object.freeze({
+  // JUMEAU-2 (24.12, a98a955695b) : « Im Blick behalten » dit aussi le jour ; sans jour, la ligne d'avant
+  "src/modules/v2/ansicht/mz/V2MeinZwilling.jsx": Object.freeze([
+    Object.freeze(["{b.baustelle}{b.tag ? ` · ${b.tag}` : \"\"}</b>", "{b.baustelle}</b>"]),
+  ]),
   "src/legacy/App.jsx": Object.freeze([
     // C4-ABNAHME-2 (24.12, ma:start_ohne_akte_1224, AUS : le texte d'avant) : sans fiche dès la connexion, quoi faire et son mot de passe
     Object.freeze(["const StartOhneAkte=faul(()=>import(\"../modules/ma-profil/StartOhneAkte.jsx\"),{still:true});", ""]),
@@ -858,6 +862,7 @@ export const CSS_BUERO_APP = Object.freeze([
   Object.freeze(["rfasst.\")}</Empty>}</SecZu>;})()}", "rfasst.\")}</Empty>}</Sec>;})()}"]),
   Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte={false}", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
   Object.freeze(["      </div>);})()}</SecZu>);\n}", "      </div>);})()}</Sec>);\n}"]),
+  Object.freeze(["Zu key={st} falte={false}", " key={st}"]),   // Z1 (24.12, 693b82a774a) : au téléphone, Genehmigt, Abgelehnt et Storniert sont de nouveau ouverts ; la paire d'avant reste, pour les révisions plus anciennes
   Object.freeze(["Zu key={st} falte={[\"genehmigt\",\"abgelehnt\",\"storniert\"].includes(st)", " key={st"]),
   Object.freeze(["      </SecZu>);})}{auVorschau&&<Date", "      </Sec>);})}{auVorschau&&<Date"]),
   Object.freeze(["Zu key={bi} anker=\"mat.baustelle\" falte={b.mat.length?false:\"0\"}", " key={bi} anker=\"mat.baustelle\""]),
@@ -881,7 +886,30 @@ export const Z2_ZAHLEN_APP = Object.freeze([
   Object.freeze(["{SE&&<><NichtGelesen von={SE}/><OhneLohnsatz zahl={erg&&erg[0]&&erg[0].ohneSatz} anker=\"finanzen.ohne-lohnsatz\"/><PauschalenNichtImGewinn betrag={sum.aus+orphan}/></>}", ""]),
   Object.freeze(["${nichtGelesenText(SE)?`Nicht gelesen: ${nichtGelesenText(SE)}. Gewinn und Marge stehen ohne diese Kosten.\\n`:\"\"}", ""]),
 ]);
+/** Lohn-Kopf (24.12.2026, b13413e5b13) : « Std. » au lieu de « h » dans les titres et les notes d'App.jsx ; des mots seulement, aucun calcul. Retirées en premier : une fois chacune, ou absentes. */
+export const STD_APP = Object.freeze([
+  Object.freeze(["Netto Std.\")}</s", "Netto h\")}</s"]),
+  Object.freeze(["IL_H} Std./Woche`}", "IL_H} h/W`}"]),
+  Object.freeze([" {tt(\"Std./Woche\")}</s", " {tt(\"h/W\")}</s"]),
+  Object.freeze(["er 11 Std. zwisc", "er 11 h zwisc"]),
+  Object.freeze([" {tt(\"Std./Woche\")}</e", " {tt(\"h/W\")}</e"]),
+  Object.freeze([" {tt(\"Std./Monat\")}{wl", " {tt(\"h/M\")}{wl"]),
+  Object.freeze([" {tt(\"Std. gepla", " {tt(\"h gepla"]),
+  Object.freeze([" {tt(\"Std. falle", " {tt(\"h falle"]),
+  Object.freeze([".roh} Std. → ${k", ".roh} h → ${k"]),
+  Object.freeze(["iert} Std.`:\"\"}`", "iert} h`:\"\"}`"]),
+  Object.freeze(["tt(\"Netto Std.\")}</th></", "tt(\"Netto h\")}</th></"]),
+  Object.freeze(["Netto Std.\")}>{f", "Netto h\")}>{f"]),
+  Object.freeze(["tt(\"Netto Std.\")}</th>{i", "tt(\"Netto h\")}</th>{i"]),
+  Object.freeze(["(\"Ist Std.\")}</t", "(\"Ist h\")}</t"]),
+  Object.freeze(["(\"Ist Std.\")}</b", "(\"Ist h\")}</b"]),
+  Object.freeze(["tt(\"Σ Std.\")}</t", "tt(\"Σ h\")}</t"]),
+  Object.freeze(["\"Tag\")}</th><th className=\"r\">Std.</th><th className=\"r\">{tt(\"Ei", "\"Tag\")}</th><th className=\"r\">h</th><th className=\"r\">{tt(\"Ei"]),
+  Object.freeze(["tion\")}</th><th className=\"r\">Std.</th><th className=\"r\">{tt(\"Se", "tion\")}</th><th className=\"r\">h</th><th className=\"r\">{tt(\"Se"]),
+  Object.freeze(["bst €/Std. → Zie", "bst €/h → Zie"]),
+]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of STD_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : « Std. » trouvé ${n} fois : ${neu.slice(0, 80)}`); quelle = quelle.replace(neu, () => alt); }
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of K11_RECHNEN_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément K11 trouvé ${n} fois`); quelle = quelle.replace(neu, () => alt); }
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of RESTES_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // d'abord les plus récentes : elles récrivent des lignes d'import que d'autres paires citent
   quelle = (MA3_QUELLE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
@@ -928,6 +956,8 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // S2 (24.12, 38cef096a40, h154) : Anträge sur tablette, le texte d'une demande n'est plus écrasé à côté du bouton ; nommé par Z5
+  Object.freeze([".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item{flex-wrap:wrap}.antr-item>.grow{flex:1 1 200px;min-width:min(100%,9rem)}", ".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}"]),
   // C2-UEBUNG O7 (9a447e04349, 24.12) : la case du coin reste au-dessus des noms qui défilent
   [".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}.table-scroll .tbl thead th:first-child{z-index:3}", ".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}"],
   // QM (49817e2dcfc) : la liste de choix d'une Abweichung n'a plus deux cadres ; `.jw` seul, le champ d'avant ne bouge pas

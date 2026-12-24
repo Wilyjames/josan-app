@@ -777,12 +777,12 @@
    ]
   },
   "src/modules/projekte/lvImport.js": {
-   "lignes": 123,
+   "lignes": 143,
    "tranches": [
     [
      1,
-     123,
-     "Lecture d'une Mengenermittlung xlsx (une feuille = un Los ; méta Vergabe/Maßnahme/Projekt-Nr./Zeitraum/Bestell-Nr. ; colonnes « LN n » → Abrufe ausImport sans Rechnungs-Nr.) ; les contacts ne sont pas lus ; loseZusammenfuehren garde les saisies d'écran (Rechnungs-Nr., Bezahlt am, Menge NT manuelle sous tracker). Pur ; l'écriture est lvImportieren (LvLosePanel:249)."
+     143,
+     "Lecture d'une Mengenermittlung xlsx (une feuille = un Los ; méta Vergabe/Maßnahme/Projekt-Nr./Zeitraum/Bestell-Nr. ; colonnes « LN n » → Abrufe ausImport sans Rechnungs-Nr.) ; les contacts ne sont pas lus ; loseZusammenfuehren garde les saisies d'écran (Rechnungs-Nr., Bezahlt am, Menge NT manuelle sous tracker). Pur ; l'écriture est lvImportieren (LvLosePanel:249). 24.12 (Z5) : cellule en erreur lue comme son texte, plus comme un prix ; unlesbar et hinweise (cellule remplie sans nombre, Position en double) ; Projekt-Nr. déjà sur une autre feuille : refusée ; importMeldung = la phrase des deux écrans. Pur, rien n'est écrit ici."
     ]
    ]
   },
@@ -1123,6 +1123,86 @@
      1,
      38,
      "Neuf, lu en entier le 24.12 : clés projekte:plan_ab_morgen_1223 et projekte:nachtrag_spur_1223 : lit la vorschau de projektIst et le verlauf du Nachtrag ; pur, aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/projekte/auftragssumme1224.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "auftragssummeAus (texte saisi → montant > 0, vide, ou erreur dite), auftragssumme, rechnungenDesProjekts (Rechnungen par les Lose ou les A-Nummern, stornierte dehors, Gutschrift avec son signe, sans montant ou partagée : pas comptée et dite) et margeZeile (la phrase selon laedt, fehlt, verboten, da). Pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/MargeAusRechnungen.jsx": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "La marge d'un projet sans Auftragssumme, sur ses Rechnungen, dite comme telle ; useQuery LV_QK (state:rechnreg, Zuordnung, Nachträge), droit relu par useAbgelehnt ; quatre états distincts. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektLnListe.jsx": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     71,
+     "Les LN du projet dans sa fiche (préparés ouverts, versendet et archiviert repliés), même règle que l'onglet « Vorbereitete LN der Projekte » ; panne dite, jamais « aucun » ; « Öffnen » navigue par zuSchirm si le droit ln est là. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/SchrittZumPlan.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Le pas suivant d'un projet sans Schicht (schrittText) et le bouton « → Wochenplan » pour qui a cet écran (hostDarf, hostGeh). Navigation seule."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/WarteKnopf.jsx": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Bouton d'enregistrement qui dit « Wird gespeichert … » et ne prend pas de second clic jusqu'à la réponse de onClick ; le geste reste chez l'appelant."
+    ]
+   ]
+  },
+  "src/modules/projekte/ehrlichToast1224.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "ehrlichesWort et ehrlichToast : une phrase de réussite devient WARTET_TEXT tant qu'une clé des Projekte attend dans la file ; erreurs, avertissements et la liste fermée NUR_GESAGT passent tels quels ; KONTROLLE_SCHLUESSEL pour la carte Kontrolle. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnDesProjekts.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "lnDesProjekts({ projekt, dokumente, weeks }) : postfachLesen, dossiersAnreichern et projektKaesten pour ce projet seul ; rend vorbereitet, uebrige et archiv, du plus récent au plus ancien. Pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/schrittZumPlan.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "planMerkmale (Projekt-Nr., A-Nummern, Baustellen) et schrittText, les mots du pas suivant. Pur."
     ]
    ]
   }
@@ -5379,7 +5459,7 @@
   },
   {
    "was": "Import LV / LV DB : rien de saisi n'est perdu à la fusion ; contrôle au centime",
-   "ou": "src/modules/projekte/lvImport.js:102 ; src/modules/projekte/lvDb.js:193"
+   "ou": "src/modules/projekte/lvImport.js:122 ; src/modules/projekte/lvDb.js:193"
   },
   {
    "was": "Projekt-Doku : garde serveur de la signature",

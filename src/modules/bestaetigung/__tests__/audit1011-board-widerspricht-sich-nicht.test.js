@@ -8,7 +8,7 @@ const B = readFileSync(new URL("../components/UnbestaetigtBoard.jsx", import.met
 
 describe("Urlaub m5 · le board ne se contredit plus", () => {
   it("① une réponse déjà là (bestätigt ou abgelehnt) se lit dans la même règle", () => {
-    expect(B).toMatch(/const hatGeantwortet = \(z\) => \{ const p = zaehlungPro\.get\(namensSchluessel\(z\.name\)\); return !!\(p && p\.n > 0\) \|\| \(z\.abgelehnt \|\| \[\]\)\.length > 0; \};/);
+    expect(B).toMatch(/const hatGeantwortet = \(z\) => \{ const p = zaehlungPro\.get\(gruppenSchluessel\(z\)\); return !!\(p && p\.n > 0\) \|\| \(z\.abgelehnt \|\| \[\]\)\.length > 0; \};/);
   });
   it("② « Plan noch nicht gesendet » n'est plus dit à qui a déjà répondu", () => {
     expect(B).toContain('tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")');

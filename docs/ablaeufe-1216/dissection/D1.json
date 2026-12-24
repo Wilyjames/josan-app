@@ -26,7 +26,7 @@
   },
   "n_gestes": 488,
   "n_ablaeufe": 190,
-  "n_techniques": 131
+  "n_techniques": 135
  },
  "gestes": [
   {
@@ -24571,6 +24571,15 @@
    ],
    "raison": "« Ich kann doch kommen » : retire la cloche de l'Absage devenue fausse ; le message lui-même part par setMsgs de l'hôte et maMeldungSenden (notifications.maMeldungSenden). Une panne laisse la cloche.",
    "teil": "mab"
+  },
+  {
+   "id": "durchfuehrung.krankTagGlocke",
+   "appels": [
+    "src/modules/durchfuehrung/krankTag1224.js:10",
+    "src/modules/durchfuehrung/krankTag1224.js:11"
+   ],
+   "raison": "Dérivée du constat « Durchgeführt » avec la réponse sur le jour Krank (lohn:krank_tag_antwort_1224, AUS) : une cloche à la Verwaltung (krank_tag_gearbeitet), reprise quand la réponse est retirée ; l'Antrag n'est jamais réécrit",
+   "teil": "bestdurch"
   }
  ],
  "nonEcritures": [
@@ -25143,6 +25152,13 @@
    ],
    "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)",
    "teil": "koordination"
+  },
+  {
+   "appels": [
+    "src/modules/abwesenheit/urlaubNachholen1224.js:34"
+   ],
+   "raison": "Note locale de l'appareil (ausstand:urlaub_abzug) : l'identifiant d'un Urlaub dont le décompte attend le retour du serveur ; le décompte lui-même passe par la porte existante (wirkung.js), une seule fois (fix:urlaub_nachholen_1224)",
+   "teil": "abwma"
   }
  ],
  "ecrans": [
@@ -26307,7 +26323,7 @@
   },
   {
    "ecran": "Navigation MA (barre / menu)",
-   "ou": "src/modules/maTabbar/MaNav.jsx:22",
+   "ou": "src/modules/maTabbar/MaNav.jsx:23",
    "profils_vue": [
     "mitarbeiter"
    ],

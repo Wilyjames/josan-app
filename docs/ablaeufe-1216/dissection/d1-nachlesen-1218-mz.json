@@ -658,12 +658,12 @@
    ]
   },
   "src/modules/bestaetigung/rueckMaId.js": {
-   "lignes": 34,
+   "lignes": 42,
    "tranches": [
     [
      1,
-     34,
-     "n°149 sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:<maId> de la cellule, fiche par maId sinon maByName (lib/lohn.js — appel seulement, paie : B). Pur."
+     42,
+     "n°149 sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:<maId> de la cellule, fiche par maId sinon maByName (lib/lohn.js — appel seulement, paie : B). Pur. 24.12 (Z5) : gehoertPerson(x, { name, maId }) : sous la clé, deux numéros décident ; un numéro manquant ou clé éteinte : le nom, comme avant. Pur."
     ]
    ]
   },

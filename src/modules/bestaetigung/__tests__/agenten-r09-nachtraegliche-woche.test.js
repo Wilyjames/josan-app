@@ -44,6 +44,7 @@
 //  ------------------------------------------------------------
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { alsBerlin } from "../../../lib/dates.js";   // h125 : une heure de Schicht est une heure de Berlin, quelle que soit l'horloge de la machine (Z5, 24.12.)
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
@@ -65,8 +66,8 @@ function KW32() {
   return { tag: "03.08-09.08.26", monday: new Date(2026, 7, 3).toISOString(), blocks: [b] };
 }
 
-const NACH = new Date(2026, 7, 5, 18, 0);   // mercredi 18 h — la Schicht est finie
-const VOR = new Date(2026, 7, 5, 9, 0);     // mercredi 9 h — elle court encore
+const NACH = alsBerlin(new Date(2026, 7, 5, 18, 0));   // mercredi 18 h — la Schicht est finie
+const VOR = alsBerlin(new Date(2026, 7, 5, 9, 0));     // mercredi 9 h — elle court encore
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -78,7 +79,7 @@ describe("R09 · A12 — la fin de Schicht, mesurée à la source", () => {
   it("SAIN · `schichtEnde` et `selbstAntwortErlaubt` disent NON après 15:00", () => {
     const e = weekEinsaetze(KW32())[0];
     const w = KW32();
-    expect(schichtEnde(e, w.monday).getTime()).toBe(new Date(2026, 7, 5, 15, 0).getTime());
+    expect(schichtEnde(e, w.monday).getTime()).toBe(alsBerlin(new Date(2026, 7, 5, 15, 0)).getTime());
     expect(selbstAntwortErlaubt(e, w.monday, VOR)).toBe(true);
     expect(selbstAntwortErlaubt(e, w.monday, NACH)).toBe(false);
   });
