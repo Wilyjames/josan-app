@@ -1,0 +1,124 @@
+// S2, 24.12.2026 (ordre du Chef : Wily fait TOUS les ordres) — AUFGABEN, ZIELE, BERICHTE, ENTSCHEIDUNGEN : ce que l'écran « Koordination » et « Meine Aufgaben » font d'un bouton se dit d'une phrase.
+// La porte est koordination/repository.js, avec ses règles (qui a donné la tâche, qui juge un Ziel, qui lit les Berichte). La carte ne s'ouvre que sur UNE chose trouvée ; sinon elle montre celles qui passent.
+import { txt, klein, nein, RUECKNAHME, tagLesen, TAGWORT, datumZahlen } from "../handelnBueroHilfe.js";
+import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { kurz, ohneEnde, mitHalt } from "./projektHilfe.js";
+
+export const KOORD_TUER = Object.freeze({ STATUS: "aufgabeStand", LOESCHEN: "aufgabeLoeschen", WORT: "aufgabeNachricht", ZUSAGE: "aufgabeTermin", ZIEL: "zielMelden", URTEIL: "zielUrteil", BERICHT: "berichtStand", ARCHIV: "berichtArchiv", FALL: "entscheidungFall" });
+const repo = async () => (await import("../../koordination/repository.js")).koordinationRepository; const L = () => import("../../koordination/logic.js");
+const lies = async (o) => { const s = await (o.lesen.koord ? o.lesen.koord(o.kontext.drole) : null); return s; };
+const NICHT = "Die Koordination ist nicht gelesen. Es wird nichts geändert.";
+
+// ---- la chose dont on parle : son titre entier, sinon les mots de la phrase qui s'y trouvent ------------------------------
+const FUELL = new Set("bitte die der das den dem des ein eine einen einer eines als auf ist jetzt schon mal bei mit für von zum zur zu und ich habe hab hat meine meiner meinen unsere ab aus im in am an weg fertig erledigt gemacht geschafft abgehakt offen gelesen bearbeitung arbeit archiv archiviert zurück aufgabe aufgaben todo ziel ziele wochenziel tagesziel bericht berichte wochenbericht entscheidung entscheidungen fall erreicht verfehlt markier markiere setz setze stell stelle hak hake lösch lösche storniere stornier archivier archiviere hol hole vertag vertage verschieb verschiebe lehn lehne schließ schließe entscheide melde meld nimm fang beginn beginne start starte schreib schreibe kommentier kommentiere gib vorschlag termin frist wieder".split(" "));
+const flach = (s) => klein(s).replace(/[^\p{L}\d]+/gu, " ").trim(), w3 = (s) => flach(s).split(" ").filter((x) => x.length > 1 && !FUELL.has(x));
+/** Un titre dit : `{ eins }` ou `{ halt, zeilen }`. `kopf` : la phrase sans son texte, sa raison ni sa date. */
+export function dieSache(kopf, liste, titel, { was, welche, bsp }) {
+  const zitat = (/[„“"»«]\s*([^„“”"»«]{2,}?)\s*[“”"«»]/u.exec(kopf) || [])[1], such = zitat ? flach(zitat) : "", satz = ` ${flach(kopf)} `, woerter = w3(zitat || kopf), t = liste.map((x) => ({ x, f: flach(titel(x)) })).filter((y) => y.f);
+  let l = such ? t.filter((y) => y.f === such) : t.filter((y) => satz.includes(` ${y.f} `)).sort((a, b) => b.f.length - a.f.length); if (l.length > 1 && !such) l = l.filter((y) => y.f.length === l[0].f.length);
+  if (!l.length && woerter.length) { l = t.filter((y) => woerter.every((w) => y.f.includes(w))); if (!l.length) { const r = t.map((y) => ({ ...y, n: woerter.filter((w) => w.length > 3 && y.f.includes(w)).length })).filter((y) => y.n), best = Math.max(0, ...r.map((y) => y.n)); l = best >= Math.max(1, Math.ceil(woerter.length / 2)) ? r.filter((y) => y.n === best) : []; } }
+  if (!l.length && !woerter.length && t.length === 1) l = t; if (l.length === 1) return { eins: l[0].x };
+  const zeig = (l.length ? l.map((y) => y.x) : liste).map((x) => txt(titel(x))).filter(Boolean); return { halt: l.length ? `Mehrere passen. Nenn bitte den ganzen Titel. ${bsp}` : liste.length ? `${welche} meinst du? ${bsp}` : `Hier ist gerade nichts offen.`, zeilen: zeig.length ? [[was, kurz(zeig)]] : [] };
+}
+const GRUND = /[,;.]?\s*\b(?:weil|wegen|denn|grund:?|begründung:?)\s+(.+)$/iu, TEXT = /:\s+(.+)$/u, AUF_TAG = new RegExp(`\\b(?:auf|bis|zum|am)\\s+(?:zum\\s+|den\\s+)?(${TAGWORT})(?=$|[\\s,.;:])`, "iu");
+/** « Vertag X auf Montag, weil … » → { kopf, text, tag }. */
+function zerlegt(satz, jetzt) {
+  const s = datumZahlen(satz), g = GRUND.exec(s), d = !g && TEXT.exec(s), ohne = g ? s.slice(0, g.index) : d ? s.slice(0, d.index) : s, m = AUF_TAG.exec(ohne); return { text: g ? ohneEnde(g[1]) : d ? ohneEnde(d[1]) : "", tag: m ? tagLesen(m[1], jetzt) : null, kopf: m ? `${ohne.slice(0, m.index)} ${ohne.slice(m.index + m[0].length)}` : ohne };
+}
+
+// ---- 1. Aufgaben --------------------------------------------------------------------------------------------
+const TODO_WORT = { offen: "offen", zugewiesen: "zugewiesen", in_arbeit: "in Arbeit", blockiert: "nicht möglich gemeldet", erledigt: "erledigt", geprueft: "geprüft", unzureichend: "zurückgegeben", storniert: "storniert", verworfen: "verworfen" };
+const aufgabeZeilen = async (t) => { const { rolleName } = await import("../../../lib/roles.js").then((r) => ({ rolleName: (x) => txt((r.DROLES && r.DROLES[x] && r.DROLES[x].label) || x) })); return [["Aufgabe", txt(t.titel)], ...(t.besitzerRolle ? [["Bei", rolleName(t.besitzerRolle)]] : txt(t.besitzerName) ? [["Bei", txt(t.besitzerName)]] : []), ...(t.deadline ? [["Bis", anzeigeTag(t.deadline)]] : []), ["Stand", TODO_WORT[t.status] || "offen"]]; };
+async function aufgabe(o, passt, bsp) {
+  const s = await lies(o); if (!s) return { halt: NICHT }; const { istEndzustand, darfAufgabeMelden, darfAufgabePruefen } = await L(), z = zerlegt(o.satz, o.jetzt), ich = o.kontext.drole, h = { istEndzustand, melden: (t) => darfAufgabeMelden(t, ich), pruefen: (t) => darfAufgabePruefen(t, ich) };
+  const alle = (s.todos || []).filter((t) => t && txt(t.titel) && passt(t, h)), eigen = alle.filter((t) => t.besitzerRolle === ich || t.zugewiesenVon === ich), was = { was: "Aufgaben", welche: "Welche Aufgabe", bsp }; let r = dieSache(z.kopf, eigen.length ? eigen : alle, (t) => t.titel, was); if (!r.eins && eigen.length && eigen.length < alle.length) { const r2 = dieSache(z.kopf, alle, (t) => t.titel, was); if (r2.eins) r = r2; }
+  return r.eins ? { t: r.eins, z, h, zeilen: await aufgabeZeilen(r.eins) } : r;
+}
+const STAND = [["geprueft", /\bgeprüft\b|\bin\s+ordnung\b|\bpasst\b|\bbestätig/iu], ["unzureichend", /\b(?:nachbesser\S*|zurückgeben|nicht\s+fertig|unzureichend)\b|\bgib\b.*\bzurück\b/iu], ["erledigt", /\berledigt\b|\bfertig\b|\bgemacht\b|\bgeschafft\b|\babhak|\bhake?\b.*\bab\b|\bschlie(?:ß|ss)\S*\b.*\bab\b/iu], ["in_arbeit", /\bin\s+(?:arbeit|bearbeitung)\b|\b(?:fang|beginn|start)\S*\b/iu], ["offen", /\bwieder\s+(?:auf|öffnen|offen)\b|\böffne\b.*\bwieder\b|\bauf\s+offen\b/iu]];
+export const standIm = (s) => (STAND.find(([, re]) => re.test(s)) || [])[0] || null;
+async function standLesen(o) {
+  const bsp = "Zum Beispiel: Die Aufgabe „Schlüssel zählen“ ist erledigt", nach = standIm(zerlegt(o.satz, o.jetzt).kopf); if (!nach) return { halt: bsp };
+  const r = await aufgabe(o, (t, h) => (nach === "geprueft" || nach === "unzureichend" ? t.status === "erledigt" && h.pruefen(t) : nach === "offen" ? h.istEndzustand(t) || t.status === "erledigt" || t.status === "in_arbeit" : !h.istEndzustand(t) && t.status !== nach && h.melden(t)), bsp); if (!r.t) return r; const { t, z, h } = r;
+  if (nach === "unzureichend" && !z.text) return { halt: `Was fehlt noch? Zum Beispiel: Gib die Aufgabe „${txt(t.titel)}“ zurück: das Foto fehlt`, zeilen: r.zeilen }; const wieder = h.istEndzustand(t); if (wieder && !z.text) return { halt: `Warum soll sie wieder auf? Zum Beispiel: Öffne die Aufgabe „${txt(t.titel)}“ wieder, weil noch etwas fehlt`, zeilen: r.zeilen };
+  const { aufgabeStatusFehler } = await import("../../todo/aufgabe.js"), s = await lies(o); const nachweis = nach === "erledigt" ? z.text : "", fehler = typeof aufgabeStatusFehler === "function" ? aufgabeStatusFehler(t, { status: nach, rolle: o.kontext.drole, wer: txt((o.kontext.person || {}).name), nachbesserung: z.text, blockGrund: "", nachweis, todos: (s && s.todos) || [], grund: z.text, konto: "" }) : null; if (fehler) return { halt: txt(fehler), zeilen: r.zeilen };
+  return { zeilen: [...r.zeilen, ["Danach", TODO_WORT[nach]], ...(z.text ? [[nach === "erledigt" ? "Notiz" : "Grund", z.text]] : [])], schritt: { porte: KOORD_TUER.STATUS, args: { id: t.id, vorher: t.status || "offen", nach, text: z.text, profil: o.kontext.drole }, text: `Die Aufgabe auf „${TODO_WORT[nach]}“ setzen` } };
+}
+async function wegLesen(o) {
+  const bsp = "Zum Beispiel: Lösch die Aufgabe „Schlüssel zählen“, weil sie doppelt ist", r = await aufgabe(o, (t, h) => h.pruefen(t) || (!t.zugewiesenVon && t.besitzerRolle === o.kontext.drole), bsp); if (!r.t) return r; const { t, z, h } = r;
+  if (!h.pruefen(t)) return { halt: "Löschen kann sie nur, wer sie gegeben hat.", zeilen: r.zeilen }; if (!z.text) return { halt: `Warum soll sie weg? ${bsp}`, zeilen: r.zeilen };
+  return { zeilen: [...r.zeilen, ["Grund", z.text]], offen: ["Eine gelöschte Aufgabe lässt sich nicht zurückholen."], schritt: { porte: KOORD_TUER.LOESCHEN, args: { id: t.id, stand: t.status || "offen", grund: z.text, profil: o.kontext.drole }, text: "Die Aufgabe löschen" } };
+}
+async function wortLesen(o) {
+  const m = TEXT.exec(o.satz) || /,\s*(?:dass\s+)?(.+)$/iu.exec(o.satz), bsp = "Zum Beispiel: Schreib zur Aufgabe „Schlüssel zählen“: der dritte Schlüssel fehlt"; if (!m) return { halt: `Was soll dazu stehen? ${bsp}` }; const text = txt(m[1]);
+  const r = await aufgabe({ ...o, satz: o.satz.slice(0, m.index) }, (t, h) => !h.istEndzustand(t) && (h.melden(t) || h.pruefen(t)), bsp); if (!r.t) return r;
+  return { zeilen: [...r.zeilen, ["Text", text]], offen: ["Der Text steht danach im Verlauf der Aufgabe und bleibt dort."], schritt: { porte: KOORD_TUER.WORT, args: { id: r.t.id, text }, text: "Den Text zur Aufgabe schreiben" } };
+}
+async function terminLesen(o) {
+  const ja = /\b(?:nimm|akzeptier|bestätig|genehmig)\S*\b/iu.test(o.satz), bsp = ja ? "Zum Beispiel: Nimm den Termin für die Aufgabe „Schlüssel zählen“ an" : "Zum Beispiel: Schlag für die Aufgabe „Schlüssel zählen“ Freitag vor", tm = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.;:])`, "iu").exec(datumZahlen(o.satz)), tag = tm ? tagLesen(tm[1], o.jetzt) : null;
+  const r = await aufgabe(tm ? { ...o, satz: datumZahlen(o.satz).replace(tm[1], " ") } : o, (t, h) => (ja ? t.organisationStatus === "vorgeschlagen" && h.pruefen(t) : !h.istEndzustand(t) && t.status !== "erledigt" && t.organisationStatus !== "akzeptiert" && h.melden(t)), bsp); if (!r.t) return r; if (!ja && !tag) return { halt: `Welcher Tag? ${bsp}`, zeilen: r.zeilen }; const bis = ja ? r.t.organisationDeadline || null : tag;
+  return { zeilen: [...r.zeilen, [ja ? "Vorgeschlagen" : "Dein Termin", bis ? anzeigeTag(bis) : "wie die Frist"]], offen: [ja ? "Damit gilt der Termin für beide Seiten." : "Wer die Aufgabe gegeben hat, nimmt den Termin an oder nicht."], schritt: { porte: KOORD_TUER.ZUSAGE, args: { id: r.t.id, annehmen: ja, bis, profil: o.kontext.drole }, text: ja ? "Den Termin annehmen" : `Den ${anzeigeTag(bis)} vorschlagen` } };
+}
+
+// ---- 2. Ziele -----------------------------------------------------------------------------------------------
+const ZIEL = { offen: "offen", gemeldet: "gemeldet", unzureichend: "zurückgegeben", erreicht: "erreicht", verfehlt: "verfehlt" };
+async function zielLesen(o) {
+  const s = await lies(o); if (!s) return { halt: NICHT }; const lg = await L(), ich = o.kontext.drole, z = zerlegt(o.satz, o.jetzt), bsp = "Zum Beispiel: Setz das Ziel „Alle Dokumente gültig“ auf erreicht", soll = /\bverfehlt\b|\bnicht\s+(?:erreicht|geschafft)\b/iu.test(z.kopf) ? "verfehlt" : /\bgib\b.*\bzurück\b|\bnachbesser/iu.test(z.kopf) ? "unzureichend" : /\berreicht\b/iu.test(z.kopf) ? "erreicht" : "gemeldet";
+  const alle = (s.ziele || []).filter((x) => x && txt(x.titel)), melden = (x) => lg.darfZielMelden(x, ich) && lg.ZIEL_MELDBAR.includes(x.status || "offen"), urteilen = (x) => lg.darfZielPruefen(x, ich) && (x.status || "offen") !== soll && !["erreicht", "verfehlt"].includes(x.status);
+  let nach = soll, l = soll === "gemeldet" ? alle.filter(melden) : alle.filter(urteilen); if (soll === "erreicht" && !l.length) { l = alle.filter(melden); nach = "gemeldet"; }   // le service dit « erreicht » : c'est sa Rückmeldung, celui qui a posé le Ziel juge
+  const r = dieSache(z.kopf, l, (x) => x.titel, { was: "Ziele", welche: "Welches Ziel", bsp }); if (!r.eins) return r; const x = r.eins, zeilen = [["Ziel", txt(x.titel)], ...(x.datum ? [["Für", `${x.periode === "tag" ? "den" : "die Woche ab"} ${anzeigeTag(x.datum)}`]] : []), ["Stand", ZIEL[x.status || "offen"]]];
+  if (nach === "unzureichend" && !z.text) return { halt: `Was fehlt noch? Zum Beispiel: Gib das Ziel „${txt(x.titel)}“ zurück: zwei Dokumente fehlen`, zeilen };
+  return { zeilen: [...zeilen, ["Danach", ZIEL[nach]], ...(z.text ? [["Notiz", z.text]] : [])], offen: nach === "gemeldet" ? ["Wer das Ziel gesetzt hat, bekommt deine Rückmeldung und beurteilt sie."] : [], schritt: { porte: nach === "gemeldet" ? KOORD_TUER.ZIEL : KOORD_TUER.URTEIL, args: { id: x.id, vorher: x.status || "offen", nach, text: z.text, profil: ich }, text: `Das Ziel auf „${ZIEL[nach]}“ setzen` } };
+}
+
+// ---- 3. Berichte --------------------------------------------------------------------------------------------
+const BSTAND = { neu: "neu", gelesen: "gelesen", in_bearbeitung: "in Bearbeitung", erledigt: "erledigt" };
+async function berichtLesen(o) {
+  const s = await lies(o); if (!s) return { halt: NICHT }; const lg = await L(), ich = o.kontext.drole, z = zerlegt(o.satz, o.jetzt), hol = /\baus\s+dem\s+archiv\b|\bwiederherstell/iu.test(o.satz), archiv = !hol && /\barchiv/iu.test(o.satz), nach = /\bbearbeitung\b|\bin\s+arbeit\b/iu.test(z.kopf) ? "in_bearbeitung" : /\berledigt\b|\bfertig\b/iu.test(z.kopf) ? "erledigt" : /\bgelesen\b/iu.test(z.kopf) ? "gelesen" : null, bsp = hol ? "Zum Beispiel: Hol den Bericht „Woche 51“ aus dem Archiv, weil ich ihn noch brauche" : archiv ? "Zum Beispiel: Archivier den Bericht „Woche 51“" : "Zum Beispiel: Setz den Bericht „Woche 51“ auf gelesen";
+  if (!hol && !archiv && !nach) return { halt: bsp }; if (!(hol || archiv ? lg.darfBerichtArchivieren(ich, o.kontext.schreibRechte || null) : lg.darfBerichteLesen(ich, o.kontext.schreibRechte || null))) return { halt: "Berichte bearbeitet dein Profil nicht." };
+  const name = (b) => [txt(b.titel), txt(b.abteilung), b.datum ? anzeigeTag(b.datum) : ""].filter(Boolean).join(", "), l = (s.berichte || []).filter((b) => b && (hol ? b.archiviert : !b.archiviert) && (hol || archiv || (b.status || "neu") !== nach)), r = dieSache(z.kopf, l, name, { was: "Berichte", welche: "Welcher Bericht", bsp }); if (!r.eins) return r; const b = r.eins, zeilen = [["Bericht", name(b)], ["Stand", b.archiviert ? "im Archiv" : BSTAND[b.status || "neu"] || "neu"]];
+  if (hol && !z.text) return { halt: `Warum? ${bsp}`, zeilen };
+  return hol || archiv ? { zeilen: [...zeilen, ["Danach", hol ? "wieder in der Liste" : "im Archiv"], ...(z.text ? [["Grund", z.text]] : [])], schritt: { porte: KOORD_TUER.ARCHIV, args: { id: b.id, hin: archiv, grund: z.text, profil: ich, rechte: o.kontext.schreibRechte || null }, text: hol ? "Den Bericht zurückholen" : "Den Bericht archivieren" } }
+    : { zeilen: [...zeilen, ["Danach", BSTAND[nach]]], offen: b.gelesenAm ? [] : ["Wer ihn geschrieben hat, sieht danach, dass er gelesen ist."], schritt: { porte: KOORD_TUER.BERICHT, args: { id: b.id, vorher: b.status || "neu", nach, profil: ich, rechte: o.kontext.schreibRechte || null }, text: `Den Bericht auf „${BSTAND[nach]}“ setzen` } };
+}
+
+// ---- 4. Entscheidungen des Kompass ----------------------------------------------------------------------------
+async function fallLesen(o) {
+  const z = zerlegt(o.satz, o.jetzt), art = /^(?:bitte\s+)?(?:vertag|verschieb)/iu.test(o.satz) ? "vertagt" : /^(?:bitte\s+)?lehn/iu.test(o.satz) ? "abgelehnt" : "geschlossen", bsp = art === "vertagt" ? "Zum Beispiel: Vertag die Entscheidung „Leistungsnachweis fehlt“ auf Montag, weil der Kunde noch antwortet" : art === "abgelehnt" ? "Zum Beispiel: Lehn die Entscheidung „Leistungsnachweis fehlt“ ab, weil der Fall doppelt ist" : "Zum Beispiel: Schließ die Entscheidung „Leistungsnachweis fehlt“: der Kunde hat ihn heute geschickt";
+  const datei = (o.welt || {}).file; if (!datei || !Object.keys(datei).length) return { halt: "Die offenen Entscheidungen sind gerade nicht gelesen. Es wird nichts geändert." }; const { entscheidungenFuer } = await import("../../../lib/entscheidungen.js"), l = (entscheidungenFuer(o.kontext.drole, datei) || []).filter((e) => e && txt(e.text)), name = (e) => [txt(e.text), txt(e.baustelle)].filter(Boolean).join(", ");
+  const r = dieSache(z.kopf, l, name, { was: "Offen", welche: "Welche Entscheidung", bsp }); if (!r.eins) return r; const e = r.eins, zeilen = [["Entscheidung", name(e)]]; if (art === "vertagt" && (!z.tag || z.tag <= berlinTag(o.jetzt))) return { halt: `Bis wann? ${bsp}`, zeilen }; if (!z.text) return { halt: `Mit welcher Begründung? ${bsp}`, zeilen };
+  return { zeilen: [...zeilen, ...(art === "vertagt" ? [["Bis", anzeigeTag(z.tag)]] : []), ["Danach", art === "vertagt" ? "vertagt" : art === "abgelehnt" ? "abgelehnt, bleibt offen" : "entschieden"], ["Begründung", z.text]], offen: ["Die zuständige Abteilung bekommt Bescheid."],
+    schritt: { porte: KOORD_TUER.FALL, args: { art, fall: { id: txt(e.id), regel: e.regel || null, sid: e.sid || null, baustelle: e.baustelle || null, besitzer: e.besitzer || null, text: txt(e.text) }, ziel: e.ziel || null, bis: art === "vertagt" ? z.tag : null, grund: z.text }, text: art === "vertagt" ? `Die Entscheidung auf den ${anzeigeTag(z.tag)} vertagen` : art === "abgelehnt" ? "Die Ablehnung festhalten" : "Die Entscheidung schließen" } };
+}
+
+const AUFG = "(?:\\p{L}*aufgabe|to-?do)";
+const g = (id, titel, ansichten, re, lesen, passt) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten, re, lesen, ...(passt ? { passt } : {}) }), KEINE_ZUWEISUNG = (s) => !/^(?:bitte\s+)?(?:weis|gib\s+(?!.*\bzurück\b)|leg|erstell|verschieb|lehn)/iu.test(s) && !/:\s/u.test(s.split(new RegExp(AUFG, "iu"))[0]);
+export const KOORD_GESTEN = Object.freeze([
+  g("aufgabe_weg", "Aufgabe löschen", ["todos"], new RegExp(`^(?:bitte\\s+)?(?:lösch|streich|entfern|stornier)\\S*\\s+.*\\b${AUFG}\\b`, "iu"), wegLesen, (s) => !/\bdauerauf/iu.test(s)),
+  g("aufgabe_wort", "Zur Aufgabe schreiben", ["todos"], new RegExp(`^(?:bitte\\s+)?(?:schreib|kommentier|notier|ergänz)\\S*\\s+(?:zu[rm]?|in|bei|unter|an)?\\s*(?:die\\s+|der\\s+|den\\s+|das\\s+)?${AUFG}\\b`, "iu"), wortLesen),
+  g("aufgabe_termin", "Termin zur Aufgabe", ["todos"], new RegExp(`^(?:bitte\\s+)?schlag\\S*\\s+.*\\b${AUFG}\\b.*\\bvor\\b|^(?:bitte\\s+)?(?:nimm|akzeptier|bestätig)\\S*\\s+.*\\b(?:termin|vorschlag|zusage)\\S*\\b.*\\b${AUFG}\\b`, "iu"), terminLesen),
+  g("aufgabe_stand", "Aufgabe weiterführen", ["todos"], new RegExp(`\\b${AUFG}\\b`, "iu"), standLesen, (s) => KEINE_ZUWEISUNG(s) && !!standIm(s.split(/:\s|\bweil\b/iu)[0]) && !/^(?:wer|wie|was|welche|wann|zeig|erinner|sag|frag|ist)\b/iu.test(s)),
+  g("ziel_stand", "Ziel melden oder beurteilen", ["ziele", "koord", "todos"], /\b(?:(?:tages|wochen)?ziel)\b/iu, zielLesen, (s) => /\b(?:erreicht|verfehlt|geschafft|erledigt|fertig|gemeldet|nachbesser\S*|zurück)\b/iu.test(s.split(/:\s/u)[0]) && !/^(?:bitte\s+)?(?:setz|leg|stell)\S*\s+(?:ein|das\s+wochenziel\s+für)\b/iu.test(s) && !/^(?:wer|wie|was|welche|wann|zeig|sag|frag|ist|sind|haben)\b/iu.test(s)),
+  g("bericht_stand", "Bericht bearbeiten", ["koord", "berichte", "todos"], /^(?:bitte\s+)?(?:archivier|setz|markier|hol|stell|hak)\S*\s+.*\b(?:wochen|monats|tages|qualitäts)?berichte?\b/iu, berichtLesen, (s) => /\barchiv|\bgelesen\b|\bbearbeitung\b|\berledigt\b/iu.test(s)),
+  g("entscheidung_fall", "Entscheidung treffen", ["entscheidungen", "koord", "todos"], /^(?:bitte\s+)?(?:vertag|verschieb|lehn|schlie(?:ß|ss))\S*\s+.*\b(?:entscheidung|kompass-?fall)\b/iu, fallLesen),
+]);
+/** La boîte entière, avec les droits du profil ; `null` : pas lue. */
+export const KOORD_LESEN = Object.freeze({ koord: async (drole) => { const s = await (await repo()).uebersicht({ drole }); return !s || s.leseFehler ? null : s; } });
+
+const finde = async (feld, id) => { const s = await (await repo()).uebersicht({}); return ((s && s[feld]) || []).find((x) => x && x.id === id) || null; }, WEG = (was) => nein("weg", `${was} gibt es nicht mehr.`), ANDERS = (was) => nein("geaendert", `${was} wurde inzwischen geändert. Es wird nichts überschrieben.`);
+export function koordTueren() {
+  return {
+    [KOORD_TUER.STATUS]: async ({ id, vorher, nach, text, profil, von: wer } = {}) => { const t = await finde("todos", id); if (!t) return WEG("Diese Aufgabe"); if ((t.status || "offen") !== vorher) return ANDERS("Diese Aufgabe"); await (await repo()).todoStatus({ id, status: nach, wer, rolle: profil, ...(nach === "unzureichend" ? { nachbesserung: text } : nach === "erledigt" ? { nachweis: text } : {}), grund: text }); return { ok: true }; },
+    aufgabeStandZurueck: async ({ id, vorher, nach, profil, von: wer } = {}) => { const t = await finde("todos", id); if (!t) return WEG("Diese Aufgabe"); if (t.status !== nach) return ANDERS("Diese Aufgabe"); await (await repo()).todoStatus({ id, status: vorher, wer, rolle: profil, grund: RUECKNAHME, nachbesserung: vorher === "unzureichend" ? txt(t.nachbesserung) || RUECKNAHME : "" }); return { ok: true }; },
+    [KOORD_TUER.LOESCHEN]: async ({ id, stand, grund, profil } = {}) => { const t = await finde("todos", id); if (!t) return WEG("Diese Aufgabe"); if ((t.status || "offen") !== stand) return ANDERS("Diese Aufgabe"); await (await repo()).todoLoeschen(id, grund, { rolle: profil }); return { ok: true }; },
+    [KOORD_TUER.WORT]: async ({ id, text, von: wer } = {}) => { await (await repo()).todoNachricht({ id, von: wer, text }); return { ok: true }; },
+    [KOORD_TUER.ZUSAGE]: async ({ id, annehmen, bis, profil, von: wer } = {}) => { const r = await repo(); if (annehmen) await r.todoOrganisationAkzeptieren({ id }); else await r.todoOrganisation({ id, organisationDeadline: bis, wer, rolle: profil }); return { ok: true }; },
+    [KOORD_TUER.ZIEL]: async ({ id, text, profil } = {}) => { await (await repo()).zielRueckmelden({ id, wer: profil, notiz: text }); return { ok: true }; },
+    [KOORD_TUER.URTEIL]: async ({ id, vorher, nach, text, profil, von: wer } = {}) => { const z = await finde("ziele", id); if (!z) return WEG("Dieses Ziel"); if ((z.status || "offen") !== vorher) return ANDERS("Dieses Ziel"); await (await repo()).zielStatus({ id, status: nach, wer, rolle: profil, nachbesserung: text }); return { ok: true }; },
+    zielUrteilZurueck: async ({ id, nach, profil, von: wer } = {}) => { const z = await finde("ziele", id); if (!z) return WEG("Dieses Ziel"); if (z.status !== nach) return ANDERS("Dieses Ziel"); await (await repo()).zielStatus({ id, status: "offen", wer, rolle: profil }); return { ok: true }; },
+    [KOORD_TUER.BERICHT]: async ({ id, nach, profil, rechte, von: wer } = {}) => { await (await repo()).berichtStatusSetzen({ id, status: nach, akteur: wer, rolle: profil, schreibRechte: rechte }); return { ok: true }; },
+    berichtStandZurueck: async ({ id, vorher, nach, profil, rechte, von: wer } = {}) => { const b = await finde("berichte", id); if (!b) return WEG("Dieser Bericht"); if (b.status !== nach) return ANDERS("Dieser Bericht"); await (await repo()).berichtStatusSetzen({ id, status: vorher, akteur: wer, rolle: profil, schreibRechte: rechte }); return { ok: true }; },
+    [KOORD_TUER.ARCHIV]: async ({ id, hin, grund, profil, rechte, von: wer } = {}) => { const r = await repo(); if (hin) await r.berichtArchivieren({ id, akteur: wer, rolle: profil, schreibRechte: rechte }); else await r.berichtWiederherstellen({ id, grund, akteur: wer, rolle: profil, schreibRechte: rechte }); return { ok: true }; },
+    berichtArchivZurueck: async ({ id, hin, profil, rechte, von: wer } = {}) => { const r = await repo(); if (hin) await r.berichtWiederherstellen({ id, grund: RUECKNAHME, akteur: wer, rolle: profil, schreibRechte: rechte }); else await r.berichtArchivieren({ id, akteur: wer, rolle: profil, schreibRechte: rechte }); return { ok: true }; },
+    [KOORD_TUER.FALL]: async ({ art, fall, ziel, bis, grund, von: wer } = {}) => mitHalt(async () => { const r = await repo(), a = { ...fall, grund, wer }; const e = art === "vertagt" ? await r.entscheidungVertagen({ ...a, bis }) : art === "abgelehnt" ? await r.entscheidungAblehnen(a) : await r.entscheidungSchliessen({ ...a, ziel }); return { ok: true, lfd: (e && e.lfd) || null }; }),
+    entscheidungFallZurueck: async ({ art, fall, ergebnis, von: wer } = {}) => { const r = await repo(); if (art === "geschlossen") await r.entscheidungZuruecknehmen({ id: fall.id, grund: RUECKNAHME, wer }); else await r.entscheidungAufschubZuruecknehmen({ lfd: (ergebnis || {}).lfd, grund: RUECKNAHME, wer }); return { ok: true }; },
+  };
+}

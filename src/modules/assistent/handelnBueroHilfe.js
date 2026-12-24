@@ -26,7 +26,7 @@ export const ABTEILUNG = Object.freeze([
   ["lohn", /\blohn(?:buchhaltung|büro|abteilung)?\b/iu], ["verwaltung", /\bverwaltung\b/iu], ["einsatzleiter", /\beinsatzleit(?:ung|er)\b|\bdispo(?:sition)?\b/iu], ["fuhrpark", /\bfuhrpark(?:abteilung)?\b/iu],
   ["kraftstoff", /\bkraftstoff(?:abteilung)?\b|\btankstelle\b/iu], ["material", /\bmaterial(?:wirtschaft|abteilung)?\b|\blager\b/iu], ["lnb", /\bln-?management\b|\bln-?abteilung\b/iu], ["projektmanager", /\bprojektmanage(?:r|ment)\b/iu],
   ["unterkunft", /\bunterkunft(?:sabteilung)?\b/iu], ["fahrgemeinschaft", /\bfahrgemeinschaft(?:en)?\b/iu], ["qm", /\bqualitäts?management\b|\bqualitaetsmanagement\b|\bqm\b/iu], ["statistiker", /\bstatistik(?:er)?\b/iu],
-  ["teamleiter", /\bteamleit(?:er|ung)\b/iu], ["chefin", /\bgeschäftsführung\b|\bgeschaeftsfuehrung\b|\bchef(?:in)?\b/iu]]);
+  ["teamleiter", /\bteamleit(?:er|ung)\b/iu], ["chefin", /\bgeschäftsführung\b|\bgeschaeftsfuehrung\b|\bchef(?:in)?\b/iu], ["master", /\badministrator(?:in)?\b/iu]]);
 /** Le service nommé, un seul ; deux services dans la tête de phrase : aucun. */
 export function abteilungIm(kopf) {
   const l = ABTEILUNG.filter(([, re]) => re.test(kopf)).map(([p]) => p);

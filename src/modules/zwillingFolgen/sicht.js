@@ -134,6 +134,13 @@ export function tauschSicht(vor, nach, id, mit = {}) {
   if (!offen.length) return { art: "ruhig", satz: a && a.minutenOffen > s.minutenOffen ? `Mit ${wer} ist die Schicht besser besetzt: ${std(a.minutenOffen - s.minutenOffen)} weniger offen.` : `Mit ${wer} bleibt der Plan so besetzt wie jetzt.` };
   return nachherZeile(offen, mit.gesperrt ? `offen, wenn die Schicht abgegeben wird: für ${wer} ist der Tausch gesperrt` : `mit ${wer} offen in ${mz(offen.length, "Schicht", "Schichten")}`, nach, mit);
 }
+/** Une personne sur deux Baustellen à la même heure : sa place libérée sur l'une (`ids`), ce qui la comble. `rest` : les minutes qui restent ouvertes, pour choisir laquelle elle garde. */
+export function zweiOrteSicht(nach, ids, mit = {}) {
+  if (!nach || nach.gelesen !== true) return null;
+  const M = new Set(ids), offen = L(nach.woche).filter((x) => x && M.has(x.schichtId) && x.minutenOffen > 0).map((x) => ({ ...x, mehr: x.minutenOffen })); if (!offen.length) return null;
+  const z = nachherZeile(offen, `ungeklärt in ${mz(offen.length, "Schicht", "Schichten")}`, nach, mit), o = L(mit.r && mit.r.optionen)[0], je = new Map(L(o && o.woche).map((x) => [x.schichtId, x.minutenOffen]));
+  return { ...z, rest: offen.reduce((s, x) => s + (z.loesung.da && je.has(x.schichtId) ? je.get(x.schichtId) : x.minutenOffen), 0) };
+}
 /** L'app refuserait d'inscrire cet échange au plan : le motif de sa règle, avant la décision. */
 export function tauschNein(v, texte = {}, mit = null) {
   const g = v && v.grund, wer = txt(v && v.wer), wo = txt(v && v.wo);

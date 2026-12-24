@@ -10,6 +10,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const { R, porte } = vi.hoisted(() => { const R = { rufe: [] };
   const porte = (praefix, namen, rueck = {}) => Object.fromEntries(namen.map((n) => [n, async (...a) => { R.rufe.push([`${praefix}.${n}`, ...a]); return rueck[n] || {}; }]));
   return { R, porte }; });
+vi.mock("../../../modules/chat/rueckweg1224.js", () => ({ kommRueckweg: { mit: async (art, id) => { R.rufe.push(["weg.mit", art, id]); return "nr-1"; }, gruppeAngelegt: async () => "nr-2", zurueck: async (nr) => { R.rufe.push(["weg.zurueck", nr]); } } }));   // la vraie porte : src/__tests__/jumeau2-1224/komm-rueckweg*
 vi.mock("../../../modules/dispoteam/kommServer.js", async (orig) => ({ ...(await orig()), kommServer: porte("komm", ["alleSenden", "alleReagieren", "alleErledigt", "gruppeErledigt", "anheften", "umfrageAnlegen", "umfrageSchliessen"]) }));
 vi.mock("../../../modules/chat/teamRechte.js", async (orig) => ({ ...(await orig()), teamServer: porte("team", ["alleZurueckziehen", "alleEntfernen"]) }));
 vi.mock("../../../modules/chat/gruppen.js", async (orig) => ({ ...(await orig()), gruppenServer: porte("gruppe", ["senden", "zurueckziehen", "anlegen", "verlassen", "mitgliederSetzen"]) }));
@@ -50,7 +51,8 @@ describe("V6.reprise · komm · ② Ordnen, Aufgaben", () => {
     const t = await lauf("km.todo.selbstAufgabe.selbstAufgabeAnlegen", { titel: "Belege sortieren" }); expect(letzter()[1]).toMatchObject({ titel: "Belege sortieren", quelle: "selbst" });
     await t.x.rueckgaengig(t.e, {}, t.erg); expect(letzter()).toEqual(["ko.todoLoeschen", "t9", "Rückgängig (Zwilling)"]);
     const p = await lauf("km.todo.aufgabePruefen.aufgabePruefen", { id: "t1" }); await p.x.rueckgaengig(p.e, {}, p.erg); expect(letzter()[0]).toBe("ko.todoPruefungAufheben");
-    await lauf("km.dispoteam.alleMitarbeiter.alleNachrichtLoeschen", { id: "n1" }); expect(letzter()).toEqual(["team.alleZurueckziehen", "n1"]);
+    const lo = await lauf("km.dispoteam.alleMitarbeiter.alleNachrichtLoeschen", { id: "n1" }); expect(letzter()).toEqual(["weg.mit", "alle_geloescht", "n1"]);
+    await lo.x.rueckgaengig(lo.e, {}, lo.erg); expect(letzter()).toEqual(["weg.zurueck", "nr-1"]);
     await expect(lauf("km.dispoteam.umfrage.umfrageAnlegen", { faden: "f", frage: "Wann?", optionen: "Mo" })).rejects.toThrow(/zwei/);
     expect(KOMM_GESTEN.filter((x) => gesteDeckel(x, {}) === 3).every((x) => typeof x.ausfuehren === "function" && !x.rueckgaengig)).toBe(true);
     expect(KOMM_GESTEN.filter((x) => gesteDeckel(x, {}) === 4).every((x) => typeof x.rueckgaengig === "function")).toBe(true);
@@ -60,7 +62,7 @@ describe("V6.reprise · komm · ② Ordnen, Aufgaben", () => {
 describe("V6.reprise · komm · ③ raisons", () => {
   it("chaque plafond sans exécuteur a sa raison nommée ; plus aucune raison de prudence", () => {
     for (const [id, r] of Object.entries(KOMM_REPRISE)) { const x = g(id); expect(x, id).toBeTruthy(); if (!r.ausfuehren) expect(Object.values(KOMM_GRUENDE)).toContain(x.deckelGrund); }
-    const erlaubt = new Set([...Object.values(KOMM_GRUENDE), "Ohne Rückweg in der Porte: nur nach Ja", "Handlung des Mitarbeiters selbst", "Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an"]);
+    const erlaubt = new Set([...Object.values(KOMM_GRUENDE), "Die Nachricht ist dann schon bei den Leuten und lässt sich nicht zurückholen: nur nach Ja", "Handlung des Mitarbeiters selbst", "Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an"]);
     expect(KOMM_GESTEN.filter((x) => gesteDeckel(x, {}) < 4 && !erlaubt.has(x.deckelGrund)).map((x) => [x.id, x.deckelGrund])).toEqual([]);
   });
 });

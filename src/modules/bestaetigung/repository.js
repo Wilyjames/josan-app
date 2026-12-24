@@ -1004,7 +1004,7 @@ const _rueckRepositoryRoh = {
       || ((abschluss[monat] || {}).status === "geschlossen");
     // lohn:krank_tag_antwort_1224 : une Schicht qui porte la réponse « a travaillé » ou « parti malade » n'est plus un conflit ; la rendre « noch unsicher » lui ôterait ses heures. Réponses pas lues : rien n'est touché.
     let beantwortet = null;
-    if (krankTagAn()) try { beantwortet = krankTagBeantwortet(await sGet("state:durchfuehrung", {}), week.tag); } catch { return { faelle: [], notifs: [] }; }
+    if (krankTagAn()) try { beantwortet = krankTagBeantwortet(await sGet("state:durchfuehrung", {}), week.tag); } catch { return { faelle: [], notifs: [] }; } try { const m = await import("../lohn/abwesendSofort1224.js"); if (m.abwesendSofortAn()) { const vor = beantwortet, [durchfuehrung, ist] = await Promise.all([sGet("state:durchfuehrung", {}), sGet("state:ist", {})]); beantwortet = (e) => !!(vor && vor(e)) || m.arbeitBelegt(e, week.tag, { durchfuehrung, ist }); } } catch { return { faelle: [], notifs: [] }; }   // lohn:abwesend_sofort_1224 : belegte Arbeit bleibt bezahlt
     const konflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, { geschlossen, beantwortet });
     if (!konflikte.length) return { faelle: [], notifs: [] };
     // dédup sur les fälle « abwesenheit » ENCORE ouverts (un conflit re-jugé
@@ -1174,3 +1174,5 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["unbestaetigt"] });
   } catch { /* hors React */ }
 }
+/** JUMEAU-2 (24.12.2026) — les portes nues pour rueckweg1224.js : lui tient déjà la file et la garde du droit. */
+export const bestaetigungTueren1224 = Object.freeze({ woche: _bestaetigungRepositoryRoh, rueck: _rueckRepositoryRoh });

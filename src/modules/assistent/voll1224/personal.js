@@ -1,5 +1,6 @@
 // JOSAN · PERSONAL (A6, 24.12.2026) — ce que handelnBuero.js prend : les gestes et leurs portes. Le retour : lib/assistent/widerruf1224/personal.js.
-import { ABWESENHEIT_GESTEN, abwesenheitTueren } from "./personalAbwesenheit.js"; import { AKTE_GESTEN, akteTueren } from "./personalAkte.js";
+import { ABWESENHEIT_GESTEN, abwesenheitTueren } from "./personalAbwesenheit.js"; import { AKTE_GESTEN, akteTueren } from "./personalAkte.js"; import { ANTRAG_GESTEN, antragTueren } from "./personalAntrag.js"; import { PAPIER_GESTEN, papierTueren } from "./personalPapier.js";
 
-export const PERSONAL_GESTEN = Object.freeze([...ABWESENHEIT_GESTEN, ...AKTE_GESTEN]);
-export const personalTueren = () => ({ ...abwesenheitTueren(), ...akteTueren() });
+/** Nachfragen d'abord : « Gib den Urlaub von … zurück » n'est pas « Gib … Urlaub ». */
+export const PERSONAL_GESTEN = Object.freeze([...ANTRAG_GESTEN.slice(0, 1), ...PAPIER_GESTEN, ...ABWESENHEIT_GESTEN, ...ANTRAG_GESTEN.slice(1), ...AKTE_GESTEN]);
+export const personalTueren = () => ({ ...abwesenheitTueren(), ...antragTueren(), ...papierTueren(), ...akteTueren() });

@@ -35,7 +35,7 @@ it("Schulung : ein freier Werktag, kein zweiter Termin, und zurück", async () =
   const r = await x.tun([{ id: `schulung:${s.id}` }], k); expect(r.nicht).toEqual([]); expect((await vw.uebersicht()).schulungen.filter((y) => y.thema === "Erste Hilfe").map((y) => y.von)).toContain(tag); expect((await x.tun([{ id: `schulung:${s.id}` }], k)).nicht[0][1]).toContain("steht schon"); await x.zurueck(r.getan, k); expect((await vw.uebersicht()).schulungen).toHaveLength(1);
 });
 it("jeder Knopf sagt seine Wirkung mit der Zahl, hat seine Tat ; genau einer ist der erste je Ursache", () => {
-  for (const x of KNOEPFE) { expect(x.knopf(1)).toBeTruthy(); expect(x.knopf(6)).toContain("6"); expect(x.wirkung(6)).toBeTruthy(); expect(l(x.id).recht).toBe(x.recht[0]); expect(l(x.id).fertig(2)).toContain("2"); }
+  for (const x of KNOEPFE) { expect(x.knopf(1)).toBeTruthy(); if (!x.nurEinzeln) expect(x.knopf(6)).toContain("6"); expect(x.wirkung(6)).toBeTruthy(); expect(l(x.id).recht).toBe(x.recht[0]); expect(l(x.id).fertig(2)).toContain("2"); }
   expect(KNOEPFE.map((x) => x.id).sort()).toEqual(LOESUNGEN.map((x) => x.id).sort()); for (const u of ["abweichung", "unfall", "nachweis"]) expect(KNOEPFE.filter((x) => x.ursache === u && x.haupt)).toHaveLength(1);
 });
 it("die Tür : die gezeigten Kennungen, das Recht zuerst, der Rückweg als reine Daten ; auch über die Glocke", async () => {
@@ -44,4 +44,11 @@ it("die Tür : die gezeigten Kennungen, das Recht zuerst, der Rückweg als reine
   const r = await T[x.porte](args, wer); expect(r.getan).toEqual(args.dinge); expect(r.nicht).toEqual([]); expect(r.text).toMatch(/^2 Maßnahmen festgelegt, \d\d:\d\d$/u); expect(JSON.parse(JSON.stringify(r.zurueck))).toEqual(r.zurueck);
   const z = await T[r.zurueck.porte](r.zurueck.args, wer); expect(z.getan).toEqual(args.dinge); expect(z.text).toMatch(/^Zurückgenommen/u); expect((await eins(b.id)).massnahmen[0].zurueckgezogenAm).toBeTruthy();
   const s = await T.qualitaetTun({ loesung: "nk-schliessen", dinge: [`abweichung:${a.id}`] }, wer); expect(s.getan).toEqual([]); expect(s.text).toContain("darf das nicht");
+});
+it("über Register und Druck : jeder Dienst sieht seinen vollen Knopf, eine eigene Maßnahme geht mit Wort, Dienst und Frist, und zurück", async () => {
+  const { knoepfeFuer } = await import("../register.js"), { ausfuehren, zuruecknehmen } = await import("../ausfuehren.js"), a = await neu("Hanau", "Zaun fehlt"), dinge = [{ id: `abweichung:${a.id}`, name: "Zaun fehlt" }], wer = { drole: "qm", name: "Quin Prüfer", jetzt: new Date() };
+  const k = knoepfeFuer("abweichung", dinge, wer); expect(k.knoepfe[0]).toMatchObject({ id: "nk-massnahme", haupt: true, knopf: "Maßnahme festlegen" }); const e = k.zeilen[dinge[0].id].find((x) => x.id === "nk-massnahme-eigene").eingabe; expect(e.map((x) => x.art)).toEqual(["text", "wahl", "tag"]); expect(e[0].vor).toBe("Zaun fehlt: in Ordnung bringen");
+  expect(knoepfeFuer("abweichung", dinge, { drole: "fuhrpark" }).knoepfe.map((x) => x.id)).toEqual(["aufgabe-abweichung"]); expect(knoepfeFuer("unfall", [{ id: "unfall:u1" }], { drole: "verwaltung" }).knoepfe[0].id).toBe("unfall-angaben"); expect(knoepfeFuer("nachweis", [{ id: "schulung:s1" }], { drole: "verwaltung" }).knoepfe.map((x) => x.id)).toContain("schulung-termin");
+  const r = await ausfuehren({ ursache: "abweichung", loesung: "nk-massnahme-eigene", dinge, eingabe: { text: "Neuer Zaun", wer: "Materialwirtschaft", frist: berlinTagPlus(HEUTE, 2) }, wer }); expect(r).toMatchObject({ ok: true, getan: [dinge[0].id], nicht: [] }); expect((await eins(a.id)).massnahmen[0]).toMatchObject({ text: "Neuer Zaun", verantwortlich: "Materialwirtschaft", frist: berlinTagPlus(HEUTE, 2) });
+  expect((await zuruecknehmen(r.zurueck, r.getan, wer)).ok).toBe(true); expect((await eins(a.id)).massnahmen[0].zurueckgezogenAm).toBeTruthy();
 });
