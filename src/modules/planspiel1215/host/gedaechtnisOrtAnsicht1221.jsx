@@ -14,6 +14,7 @@
 import { useEffect, useState } from "react";
 import InnenAnsicht from "../lesen/innen/ansicht/InnenAnsicht.jsx";
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » dans la maison de la mémoire (clé zwilling:ein_gedaechtnis_1224)
 
 export const TEXT = Object.freeze({
   titel: "Was die V2 sich merkt",
@@ -144,7 +145,7 @@ export function mitBasis(Basis) {
     const v = p && p.innen && p.innen.v2Gedaechtnis && typeof p.innen.v2Gedaechtnis === "object" ? p.innen.v2Gedaechtnis : {};
     const springen = () => { try { const el = typeof document !== "undefined" ? document.getElementById(BLOCK_ID) : null; if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "start" }); } catch { /* rien */ } };
     const aktionen = <>{p && p.aktionen}<button type="button" className="pli-kn" data-geste="planspiel-gedaechtnis-v2" onClick={springen}>{SPRUNG}</button></>;
-    return <><B {...p} aktionen={aktionen} /><div id={BLOCK_ID}><Block profil={v.profil || null} /></div></>;
+    return <><B {...p} aktionen={aktionen} /><div id={BLOCK_ID}><GelerntHost profil={v.profil || null} drole={v.profil || null} wo="stadt" /><Block profil={v.profil || null} /></div></>;
   }
   HUELLEN.set(B, GedaechtnisOrtAnsicht);
   return GedaechtnisOrtAnsicht;

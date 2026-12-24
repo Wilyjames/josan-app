@@ -12,6 +12,7 @@
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { DROLE_LABEL, ansichtenVon, istProfil, profileMitAnsicht } from "../../lib/roles.js";
 import { istKontoZiel, zielErsatz } from "./logic.js";
+import { istStauGlocke, stauAbsichtSetzen } from "../zwillingNeu/steuerung/stauAbsicht1224.js";   // JUMEAU-3 24.12 : la cloche « Punkte gehen nicht weiter » mène droit aux raisons
 
 export const GLOCKE_WEG_SCHALTER = "glocke:weg_ehrlich_1223";
 export function glockeWegAn() { try { return schalterAn(GLOCKE_WEG_SCHALTER) === true; } catch { return false; } }
@@ -87,7 +88,7 @@ export function stelleZeigen(stelle, { warte = (f) => setTimeout(f, 250), versuc
 export async function glockeOeffnen(n, who, gesten) {
   const { oeffne, wechsle, toast, frage, tt = (x) => x } = gesten;
   const w = glockeWeg(n, who);
-  if (w.art === "oeffnen") { if (oeffne(w.ziel) !== false) stelleZeigen(w.ziel.stelle); return w; }
+  if (w.art === "oeffnen") { if (istStauGlocke(n)) stauAbsichtSetzen(); if (oeffne(w.ziel) !== false) stelleZeigen(w.ziel.stelle); return w; }
   if (w.art === "liste") { if (toast) toast(tt("Die gesammelten Meldungen stehen in deiner Glocke.")); return w; }
   if (w.art === "wechseln" && typeof wechsle === "function") {
     const name = ansichtName(w.ziel.view, who), profil = tt(DROLE_LABEL[w.profil] || w.profil);

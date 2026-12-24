@@ -22,7 +22,7 @@
         [
           181,
           240,
-          "info() l.181-191 : dans l'app (window.PL_APP) renvoie null pour un élément de groupe chantier (l.184) ; filtre les faits Inventar/Im Code/Tür ; Lohn → zustand « nm », oeffnen null. Risque : name(id) l.192 renvoie l'identifiant brut si info() est null (ex. ww.49, as.L1, g5.s1 visibles si un appelant affiche name() d'un id de chantier). heim() l.205-229 place chaque id (NACH_GRUPPE envoie Phasen/Korrekturen/Umsetzung/Schalter/Audit vers ort.umsetzung, Anschlüsse vers zw.tuerme). bewohner() l.231-234 groupe par lieu en ignorant info null. KANAELE début (Glocke, Chat, Josan). Aucune écriture."
+          "info() l.181-191 : dans l'app (window.PL_APP) renvoie null pour un élément de groupe chantier (l.184) ; filtre les faits Inventar/Im Code/Tür ; Lohn → zustand « nm », oeffnen null. Risque : name(id) l.192 renvoie l'identifiant brut si info() est null (ex. ww.49, as.L1, g5.s1 visibles si un appelant affiche name() d'un id de chantier). heim() l.205-229 place chaque id (NACH_GRUPPE envoie Phasen/Korrekturen/Umsetzung/Schalter/Audit vers ort.umsetzung, Anschlüsse vers zw.tuerme). bewohner() l.231-234 groupe par lieu en ignorant info null. KANAELE début (Glocke, Chat, Wily). Aucune écriture."
         ],
         [
           241,

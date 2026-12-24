@@ -1543,7 +1543,7 @@
    },
    {
     "view": "assistent",
-    "modul": "Josan",
+    "modul": "Wily",
     "satz": "",
     "simulator": null
    },
@@ -1778,7 +1778,7 @@
      "ansichten": 0,
      "halb": 63,
      "von": 63,
-     "text": "„Frage an Josan“ und Üben auf einer Kopie"
+     "text": "„Frage an Wily“ und Üben auf einer Kopie"
     }
    ]
   ],
@@ -1854,7 +1854,7 @@
    {
     "nr": 7,
     "t": "Eine Stimme",
-    "s": "Josan spricht für den Zwilling.",
+    "s": "Wily spricht für den Zwilling.",
     "status": "teil"
    }
   ],

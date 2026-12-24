@@ -31,7 +31,7 @@ export const NEHMEN_REFUS = Object.freeze({
   stumm: { code: "server_stumm", text: "Der Server hat nicht geantwortet. Es wurde nichts ausgeführt." },
 });
 const DAUER_REFUS_TEXT = Object.freeze({ 22023: "Das hat der Server nicht angenommen. Höchstens zwanzig Daueraufträge laufen gleichzeitig.", 42501: "Dafür fehlt dir das Recht auf diesem Schirm." });
-const SCHON_DAUER = Object.freeze({ code: "laeuft_schon", text: "Dieser Dauerauftrag läuft schon. Es wird kein zweiter angelegt." }); const SCHON_WACHE = Object.freeze({ code: "laeuft_schon", text: "Darauf achtet Josan schon. Es wird nichts doppelt notiert." });
+const SCHON_DAUER = Object.freeze({ code: "laeuft_schon", text: "Dieser Dauerauftrag läuft schon. Es wird kein zweiter angelegt." }); const SCHON_WACHE = Object.freeze({ code: "laeuft_schon", text: "Darauf achtet Wily schon. Es wird nichts doppelt notiert." });
 const dauerRefus = (e) => (antwortFehlt(e) ? ANTWORT_FEHLT : { code: txt(e && e.code) || "server_stumm", text: DAUER_REFUS_TEXT[txt(e && e.code)] || "Der Server hat das nicht angenommen. Es wurde nichts gespeichert." });
 /** Les veilles du serveur sur des faits (20261223304000) : leur mot, et l'écran où la personne les lit elle-même. */
 export const WACHE_FAKT = Object.freeze({
@@ -40,7 +40,7 @@ export const WACHE_FAKT = Object.freeze({
   tuev: { wort: "TÜV läuft ab", schritt: "Der Server schaut nach; deine Glocke klingelt einmal, sobald ein TÜV neu in diese Frist kommt" },
   material: { wort: "Unter dem Mindestbestand", schritt: "Der Server schaut alle fünf Minuten nach; deine Glocke klingelt einmal, sobald ein Artikel neu darunter liegt" },
 });
-const WACHE_REFUS_TEXT = Object.freeze({ P0002: "Dazu steht nichts in den Daten. Es wurde nichts notiert.", PGRST202: "Darauf kann der Server noch nicht achten. Es wurde nichts notiert.",  22023: "Dieser Zeitpunkt liegt nicht in der Zukunft.", 42501: "Dafür fehlt dir das Recht.", 54000: "Josan achtet schon auf vierzig Dinge. Nimm zuerst etwas zurück.", 55000: "Der Server kann das gerade nicht beobachten. Es wurde nichts notiert." });
+const WACHE_REFUS_TEXT = Object.freeze({ P0002: "Dazu steht nichts in den Daten. Es wurde nichts notiert.", PGRST202: "Darauf kann der Server noch nicht achten. Es wurde nichts notiert.",  22023: "Dieser Zeitpunkt liegt nicht in der Zukunft.", 42501: "Dafür fehlt dir das Recht.", 54000: "Wily achtet schon auf vierzig Dinge. Nimm zuerst etwas zurück.", 55000: "Der Server kann das gerade nicht beobachten. Es wurde nichts notiert." });
 const wacheRefus = (e) => (antwortFehlt(e) ? ANTWORT_FEHLT : { code: txt(e && e.code) || "server_stumm", text: WACHE_REFUS_TEXT[txt(e && e.code)] || "Der Server hat das nicht angenommen. Es wurde nichts notiert." });
 /** La migration n'est pas encore posée (PostgREST ne connaît pas la fonction). */
 const fehltAmServer = (e) => ["PGRST202", "42883"].includes(txt(e && e.code));
@@ -134,7 +134,7 @@ export function dauerBefehl(satz) {
   const titel = "Dauerauftrag anlegen";
   if (d.fehlt) return { auftrag: null, fehlt: [DAUER_FEHLT[d.fehlt]], titel, lesart: { roh: satz } };
   const w = rhythmusWorte(d.rhythmus);
-  const schritt = "Den Dauerauftrag auf deinem Konto anlegen; Josan bereitet zur Zeit vor und wartet jedes Mal auf dein Ja";
+  const schritt = "Den Dauerauftrag auf deinem Konto anlegen; Wily bereitet zur Zeit vor und wartet jedes Mal auf dein Ja";
   return {
     titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [],
     entwurf: { art: "dauer", zeilen: [["Auftrag", d.satz], ["Tag", w.tag], ["Uhrzeit", w.uhrzeit]] },
@@ -237,7 +237,7 @@ export const istEntwurfZeile = (a) => !!a && txt(a.stand) === "offen" && !a.gest
 export const istLaufZeile = (a) => !!a && txt(a.stand) === "offen" && !!a.geste && txt(a.geste.art) === "auftrag";
 
 // ---- ⑤ « Mach das rückgängig », et la seconde message (§15 réponse 10) ------
-export const NICHTS_ZURUECK = Object.freeze({ code: "nichts_zurueck", text: "In diesem Gespräch gibt es nichts, was Josan zurücknehmen kann." });
+export const NICHTS_ZURUECK = Object.freeze({ code: "nichts_zurueck", text: "In diesem Gespräch gibt es nichts, was Wily zurücknehmen kann." });
 const ZURUECK = /^(bitte\s+)?((mach|mache|nimm)\s+(das|es|den\s+letzten\s+(auftrag|schritt|vorschlag))\s+(wieder\s+)?(rückgängig|rueckgaengig|zurück|zurueck)|rückgängig(\s+machen)?|annule(\s+(ça|cela))?|cofnij(\s+to)?|anulează(\s+asta)?|geri\s+al|undo(\s+(that|this|it))?)\s*[.!]*$/iu;
 export const willZurueck = (satz) => ZURUECK.test(txt(satz));
 

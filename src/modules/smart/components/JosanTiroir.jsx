@@ -47,11 +47,11 @@ export default function JosanTiroir({ offen = false, onZu = null, beruf = "", ko
   return (
     <>
       <div className="jd-tiroir-schleier no-print" aria-hidden="true" onClick={onZu} />
-      <aside className="jd-tiroir jt" data-anker="josan-tiroir" aria-label={tt("Josan")} role="dialog"
+      <aside className="jd-tiroir jt" data-anker="josan-tiroir" aria-label={tt("Wily")} role="dialog"
         onKeyDown={(e) => { if (e.key === "Escape") onZu(); }}>
         <div className="jd-tiroir-kopf">
           <span className="jd-tiroir-titel" tabIndex={-1} ref={kopf}>
-            <JosanMarke /><b>{beruf ? tt(beruf) : tt("Josan")}</b>
+            <JosanMarke /><b>{beruf ? tt(beruf) : tt("Wily")}</b>
           </span>
           <button type="button" className="jd-g" data-anker="josan-tiroir-zu" onClick={onZu}>{tt("Schließen")}</button>
         </div>
@@ -65,10 +65,10 @@ export default function JosanTiroir({ offen = false, onZu = null, beruf = "", ko
             : <p className="jd-leer">{tt("Dieser Schirm gibt keinen Kontext mit.")}</p>}
         </section>
 
-        <ZwillingStimme onGehZu={onGehZu} /><section className="jt-saetze" data-anker="josan-tiroir-saetze" aria-label={tt("Was Josan hier sieht")}>
-          <h3 className="jt-h">{tt("Was Josan hier sieht")}</h3>
+        <ZwillingStimme onGehZu={onGehZu} /><section className="jt-saetze" data-anker="josan-tiroir-saetze" aria-label={tt("Was Wily hier sieht")}>
+          <h3 className="jt-h">{tt("Was Wily hier sieht")}</h3>
           {!b || !b.gelesen
-            ? <p className="jd-leer" data-anker="josan-tiroir-ungelesen">{tt("Josan hat die Warteschlange noch nicht gelesen.")}</p>
+            ? <p className="jd-leer" data-anker="josan-tiroir-ungelesen">{tt("Wily hat die Warteschlange noch nicht gelesen.")}</p>
             : b.saetze.length
               ? <ul className="jd-liste jt-liste">
                 {b.saetze.map((s) => <JosanSatz key={s.id} s={s} onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />)}
@@ -76,7 +76,7 @@ export default function JosanTiroir({ offen = false, onZu = null, beruf = "", ko
               : <p className="jd-leer" data-anker="josan-tiroir-still">
                 {tt(b.grund === BEIFAHRER_GRUND.KOMPASS_HIER
                   ? "Auf diesem Schirm steht der Kompass selbst."
-                  : "Auf diesem Schirm hat Josan nichts zu sagen.")}
+                  : "Auf diesem Schirm hat Wily nichts zu sagen.")}
               </p>}
           {b && b.gelesen && b.weitere > 0
             ? <p className="jt-mehr" data-anker="josan-tiroir-weitere">{tt("Weitere Hinweise auf diesem Schirm")} <span className="sm-chip">{b.weitere}</span></p>

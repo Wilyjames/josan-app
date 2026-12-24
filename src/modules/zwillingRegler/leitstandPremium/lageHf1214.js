@@ -145,7 +145,7 @@ export function totzeitWorte(t) {
     ? `${durchWarten ? `Die älteste wartet schon ${d(aelteste)}` : `Meist dauert es ${d(median)}`} — ${erlaubt}`
     : `Im Rahmen — ${erlaubt}`;
   const details = [];
-  if (t.gemessen) details.push(`üblich ${d(median)} · 9 von 10 bis ${d(t.p90H)} · ${t.n} erledigt`);
+  if (t.gemessen) details.push(`üblich ${d(median)} · 9 von 10 nach höchstens ${d(t.p90H)} · ${t.n} erledigt`);
   else details.push("noch keine erledigt");
   if (t.wartend) details.push(`${t.wartend} ${t.wartend === 1 ? "wartet" : "warten"} noch${durchWarten ? "" : ` (die älteste ${d(aelteste)})`}`);
   return { wert: d(wert), urteil, ok: !t.beobachter, details };

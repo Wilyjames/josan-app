@@ -485,7 +485,7 @@
 },
 "as.J1": {
 "datei": "src/modules/smart/components/JosanKnopf.jsx",
-"funktion": "Josan-Knopf",
+"funktion": "Wily-Knopf",
 "schirm": "jedes Fenster",
 "route": null,
 "komponente": "src/modules/smart/components/JosanKnopf.jsx"
@@ -493,90 +493,90 @@
 "as.J2": {
 "datei": "src/lib/assistent/faktenraum.js",
 "funktion": "frageErkennen",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AssistentFrage.jsx"
 },
 "as.J3": {
 "datei": "src/lib/assistent/wissen/stellen.js",
-"funktion": "Josan voll",
-"schirm": "Josan-Assistent",
+"funktion": "Wily voll",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
 "as.J4": {
 "datei": "src/lib/assistent/wissen/gruppe-zwilling-kette.js",
-"funktion": "Josan Kette",
-"schirm": "Josan-Assistent",
+"funktion": "Wily Kette",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
 "as.J5": {
 "datei": "src/lib/assistent/wissen/szenario.js",
-"funktion": "Josan Szenario",
-"schirm": "Josan-Assistent",
+"funktion": "Wily Szenario",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
 "as.J6": {
 "datei": "src/lib/assistent/wissen/vorausblickVoll.js",
-"funktion": "Josan Vorausblick",
-"schirm": "Josan-Assistent",
+"funktion": "Wily Vorausblick",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
 "as.J7": {
 "datei": "src/lib/assistent/fachfragen.js",
 "funktion": "Fachfragen",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
 "as.J8": {
 "datei": "src/lib/assistent/handbuch.js",
 "funktion": "Handbuch",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
 "as.J9": {
 "datei": "src/modules/assistent/ki.js",
 "funktion": "KI-Umformulierung",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": "src/modules/smart/components/KiSchalter.jsx"
 },
 "as.J10": {
 "datei": "src/lib/assistent/auftragKatalog.js",
 "funktion": "Aufträge",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx"
 },
 "as.J11": {
 "datei": "src/lib/assistent/planTuer.js",
 "funktion": "Plan schreiben",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
 "as.J12": {
 "datei": "src/lib/assistent/dauerauftraege.js",
 "funktion": "Dauerauftrag",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/VorbereitungenServer.jsx"
 },
 "as.J13": {
 "datei": "src/lib/assistent/veille.js",
 "funktion": "Veille",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
 "as.J14": {
 "datei": "src/modules/assistent/vorwarnen.js",
-"funktion": "Josan warnt vor",
+"funktion": "Wily warnt vor",
 "schirm": "Lage",
 "route": "/lage",
 "komponente": "src/modules/assistent/components/JosanVorwarnung.jsx"
@@ -598,42 +598,42 @@
 "as.J17": {
 "datei": "src/lib/assistent/verfuegbarkeitAntwort.js",
 "funktion": "Verfügbarkeit fragen",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
 "as.J18": {
 "datei": "src/lib/assistent/rueckmeldung.js",
 "funktion": "Lernen",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/RueckmeldungLeiste.jsx"
 },
 "as.J19": {
 "datei": "src/lib/assistent/gedaechtnis.js",
 "funktion": "Gedächtnis",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
 "as.J20": {
 "datei": "src/modules/assistent/dimensionen.js",
 "funktion": "Dimensionen in der Antwort",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AntwortDimensionen.jsx"
 },
 "as.J21": {
 "datei": "src/lib/assistent/heute.js",
 "funktion": "abendTagAusKompass",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/HeuteReiter.jsx"
 },
 "as.J22": {
 "datei": "src/modules/assistent/stimme.js",
 "funktion": "Stimme",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": null
 },
@@ -647,13 +647,13 @@
 "as.J24": {
 "datei": "src/lib/smart/katalog.js",
 "funktion": "Katalog",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": "src/modules/smart/components/KatalogSchirm.jsx"
 },
 "as.J25": {
 "datei": "src/modules/tagesbericht/josan.js",
-"funktion": "Josan im Tagesbericht",
+"funktion": "Wily im Tagesbericht",
 "schirm": "Tagesbericht",
 "route": "/tagesbericht",
 "komponente": "src/modules/tagesbericht/components/JosanAbendKarte.jsx"
@@ -681,7 +681,7 @@
 },
 "as.S3": {
 "datei": "src/lib/smart/beifahrerPlan.js",
-"funktion": "„Josan denkt mit\"",
+"funktion": "„Wily denkt mit\"",
 "schirm": "jedes Fenster",
 "route": null,
 "komponente": null
@@ -2827,7 +2827,7 @@
 "ki.feder": {
 "datei": "src/modules/assistent/ki.js",
 "funktion": "kiAnfrage (nur Umformulierung)",
-"schirm": "Josan-Assistent",
+"schirm": "Wily",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AssistentFrage.jsx",
 "rollen": "jedes Profil (Schlüssel smart.ki_knopf)"
@@ -2835,7 +2835,7 @@
 "hand.9c0a071882": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile 9c0a071882 · Tankbeleg einreichen",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "mitarbeiter"
@@ -2843,7 +2843,7 @@
 "hand.9b376beb9c": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile 9b376beb9c · Antrag vorbereiten: Urlaub / Krankmeldung / Material — abges",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "mitarbeiter"
@@ -2851,7 +2851,7 @@
 "hand.599fa6d9fc": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile 599fa6d9fc · Ersatz suchen (Ersatz-Kette öffnen)",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "einsatzleiter"
@@ -2859,7 +2859,7 @@
 "hand.756b7f7980": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile 756b7f7980 · Wache notieren („sag mir, wenn …“)",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "teamleiter"
@@ -2867,7 +2867,7 @@
 "hand.8636d4653c": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile 8636d4653c · Erinnern / Nachricht senden",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "teamleiter"
@@ -2875,7 +2875,7 @@
 "hand.5cea2bb215": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile 5cea2bb215 · Nach der Verfügbarkeit fragen — „Ja, fragen“",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "einsatzleiter"
@@ -2883,7 +2883,7 @@
 "hand.eeff4c629a": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile eeff4c629a · Vorbereitung anlegen",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "lnb"
@@ -2900,7 +2900,7 @@
 "hand.7b889101aa": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile 7b889101aa · Im Plan schreiben (Person in freie Zeile der Schicht)",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "master, einsatzleiter"
@@ -2908,7 +2908,7 @@
 "hand.b1feaac1e1": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile b1feaac1e1 · Unterkunft entscheiden (vorbereiten)",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "unterkunft"
@@ -2916,7 +2916,7 @@
 "hand.95d0a1f080": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile 95d0a1f080 · Auftrag: „Ja, ausführen“ / „Nein“",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "teamleiter"
@@ -2924,7 +2924,7 @@
 "hand.e73f5c47b3": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile e73f5c47b3 · Neues Projekt anlegen (auch aus Plan-Nummern ohne Projekt üb",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "projektmanager"
@@ -2932,7 +2932,7 @@
 "hand.9963932999": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile 9963932999 · Aufgabe zuweisen (Abteilung, Titel, Priorität, Frist)",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "master, teamleiter"
@@ -2940,7 +2940,7 @@
 "hand.0cbe5a38d1": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile 0cbe5a38d1 · Fahrzeug einem Mitarbeiter zuordnen / entziehen (sofort)",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "fuhrpark, material, qm"
@@ -2948,7 +2948,7 @@
 "hand.bdca9bbecc": {
 "datei": "src/lib/assistent/wissen/vollHandeln.js",
 "funktion": "Katalogzeile bdca9bbecc · Fahrt anlegen aus erkanntem Vorschlag",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
 "rollen": "fahrgemeinschaft"
@@ -2956,7 +2956,7 @@
 "hand.eb9e8e1432": {
 "datei": "src/lib/assistent/dauerauftraege.js",
 "funktion": "Katalogzeile eb9e8e1432 · Vom Server vorbereitet — „Ja, vorbereiten“ / „Nein“",
-"schirm": "Josan-Assistent · Auftrag",
+"schirm": "Wily · Auftrag",
 "route": "/assistent",
 "komponente": "src/modules/assistent/components/VorbereitungenServer.jsx",
 "rollen": "teamleiter"

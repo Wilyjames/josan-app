@@ -26,6 +26,7 @@ import { dayDate, isoDay } from "../../lib/dates.js"; import { offenPruefer } fr
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { q1KonzeptAn, SYSTEM_REGELN } from "./q1Konzept/q1Konzept.js";   // Q1 #42
 import { bedingungVorlauf } from "./leitstand/fristenWirken.js";   // HF1 ligne 12
+import { historienSoll as historieRegel, historienWochen as historieWochenRegel } from "./historieRegel1224.js";
 
 export const STUNDENKETTE_SCHALTER = "zwilling:stundenkette_1213";
 export const stundenKetteAn = () => { try { return schalterAn(STUNDENKETTE_SCHALTER) === true; } catch { return false; } };
@@ -153,13 +154,9 @@ export function sollAbleiten(kandidaten = {}) {
   return null;
 }
 
-/** Historie : la médiane des quatre meilleures semaines sur les douze dernières (le meilleur niveau DÉJÀ tenu). */
-export function historienSoll(werte = [], { hoeherBesser = true } = {}) {
-  const w = (Array.isArray(werte) ? werte : []).slice(-12).map(zahl).filter((x) => x !== null);
-  if (w.length < 4) return null;   // pas assez d'historique : la source suivante (Startwert) prend la main
-  const beste = w.sort((a, b) => (hoeherBesser ? b - a : a - b)).slice(0, 4).sort((a, b) => a - b);
-  return Math.round(((beste[1] + beste[2]) / 2) * 10000) / 10000;   // une part (0..1) : quatre décimales, pas un dixième
-}
+// Historie : la règle est dans historieRegel1224.js (une seule fois, partagée avec le Planspiel) ; ici les nombres seulement, comme hier.
+export const historienSoll = (werte = [], { hoeherBesser = true } = {}) => historieRegel(werte, { hoeherBesser, lesen: zahl });
+export const historienWochen = (werte = []) => historieWochenRegel(werte, { lesen: zahl });
 
 /** Le Soll général descendu à un maillon : la part visée (0..1) appliquée au maillon 1 mesuré. */
 export function sollJeGlied(basis, anteil) {

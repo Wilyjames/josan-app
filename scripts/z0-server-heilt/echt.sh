@@ -20,7 +20,8 @@ create function public.lex_ticken() returns void language plpgsql as $$ begin pe
 create function public.langsam() returns void language plpgsql as $$ begin insert into public.effekt values ('langsam', now()); perform nextval('public.z_langsam'); if (select last_value from public.z_langsam) = 1 then raise exception 'kaputt'; end if; perform pg_sleep(100); end $$;
 create function public.takt() returns void language sql as $$ insert into public.effekt values ('takt', now()) $$;
 S
-q -q -f $MIG && q -q -f $MIG; ist "la migration se rejoue sans doublon" "$(q -c "select count(*) from cron.job")" 2
+LEICHT=supabase/migrations/20261224008200_server_heilung_leichter_1224.sql   # le gardien plus léger : mêmes décisions, tout le banc le rejoue
+q -q -f $MIG && q -q -f $MIG; [ -f $LEICHT ] && q -q -f $LEICHT; ist "la migration se rejoue sans doublon" "$(q -c "select count(*) from cron.job")" 2
 plan() { q -c "select extract(minute from now() at time zone 'GMT' + interval '$1')::int || ' ' || extract(hour from now() at time zone 'GMT' + interval '$1')::int || ' * * *'"; }
 P=$(plan '2 min')
 q -q -c "select cron.schedule('probe-rate','$P','select public.rate_ticken(now())'), cron.schedule('probe-lexoffice','$P','select public.lex_ticken()'), cron.schedule('probe-langsam','$P','select public.langsam()'), cron.schedule('probe-takt','* * * * *','select public.takt()'), cron.schedule('probe-aus','$P','select public.rate_ticken(now())')" >/dev/null

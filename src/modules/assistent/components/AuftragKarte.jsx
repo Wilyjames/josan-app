@@ -76,14 +76,14 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       <h4 className="jab-t">{tt(befehl.titel || "Auftrag")}</h4>
       {!a ? (
         <div data-anker="assistent.befehl.fehlt">
-          <p className="ja-hinweis">{tt("Josan kann diesen Auftrag so noch nicht ausführen.")}</p>
+          <p className="ja-hinweis">{tt("Wily kann diesen Auftrag so noch nicht ausführen.")}</p>
           <ul className="jab-fehlt">{(befehl.fehlt || []).map((f) => <li key={f}>{tt(fehltWort(f))}</li>)}</ul>
         </div>
       ) : (
         <>
           {befehl.wartetAufJa ? (
             <div data-anker="assistent.befehl.entwurf" data-art={befehl.entwurf ? befehl.entwurf.art : ""}>
-              <p className="jab-sub">{tt(befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && p.laeuft) ? "Entwurf — wird geprüft" : befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
+              <p className="jab-sub">{tt(stand !== "offen" && kontoHandelnAn() ? "Dein Auftrag" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && p.laeuft) ? "Entwurf — wird geprüft" : befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig) ? "Schon erledigt, nichts mehr zu tun" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && !p.laeuft && /\?/u.test(p.text || "")) ? "Es fehlt noch etwas" : befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
               {befehl.entwurf && befehl.entwurf.zeilen.length ? (
                 <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
               ) : null}
@@ -92,13 +92,13 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
               </ul>
             </div>
           ) : null}
-          {befehl.blockiert && (befehl.buero || (befehl.gruppe && befehl.gruppe.art === "tausch")) ? null : <>
+          {(stand !== "offen" && kontoHandelnAn()) || (befehl.blockiert && (befehl.buero || (befehl.gruppe && befehl.gruppe.art === "tausch"))) ? null : <>
             <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
             <ol className="jab-vorschau" data-anker="assistent.befehl.vorschau">
               {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}
             </ol>
           </>}
-          {stand === "offen" ? (
+          {stand === "offen" && !(befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig)) ? (
             <div className="ja-gesten">
               {typeof onJa === "function" && !befehl.blockiert
                 ? <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.befehl.ja" disabled={busy} onClick={onJa}>{tt("Ja, ausführen")}</button>

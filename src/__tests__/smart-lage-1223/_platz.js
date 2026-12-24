@@ -30,11 +30,21 @@ export const LAGE_JSX_ZAHL = Object.freeze([
   Object.freeze([" import { Gezaehlt } from \"../../zwillingNeu/kern/zahlFertig.js\";", ""]),
   Object.freeze(["{\" \"}<Gezaehlt>{zuTun", "{\" \"}{zuTun"]),
   Object.freeze(["tt(\"Alles im grünen Bereich.\")}</Gezaehlt>", "tt(\"Alles im grünen Bereich.\")}"]),
-  Object.freeze(["aufgaben.zahl\"><Gezaehlt>{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</Gezaehlt></span>", "aufgaben.zahl\">{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</span>"]),
+  Object.freeze(["aufgaben.zahl\"><Gezaehlt>{offen ? zeilenFaelle(wieOben ? wieOben.zeilen : kompassZahl(k), offen) : zahlOderStrich(offen)}</Gezaehlt></span>", "aufgaben.zahl\">{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</span>"]),
   Object.freeze(["<Gezaehlt kurz><span", "<span"]),
   Object.freeze(["}</span></Gezaehlt> : null}", "}</span> : null}"]),
 ]);
 export const LAGE_JSX_S5 = Object.freeze([
+  Object.freeze(["const namen = a ? [a.baustelle, sacheVon(a), a.tag", "const namen = a ? [a.baustelle, a.tag"]),
+  Object.freeze(["new Set([e.baustelle, sacheVon(e), e.tag", "new Set([e.baustelle, e.tag"]),
+  // A1 24.12 (josan:zwilling_eins_1223) : la porte de chaque ligne va au cas nommé (modules/smart/fallOeffnen1224.js)
+  Object.freeze(["onGehZu({ view: z.view, anker: z.id === \"ersatz\" && zwillingEinsAn() ? ERSATZ_STELLE : null, ...reiterZu(z.view, \"ln_fehlt\") })", "onGehZu({ view: z.view, anker: null, ...reiterZu(z.view, \"ln_fehlt\") })"]),
+  Object.freeze(["() => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel), fall: a }) : null;\n  const namen", "() => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) }) : null;\n  const namen"]),
+  Object.freeze(["(a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel), fall: a })", "(a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) })"]),
+  Object.freeze(["...reiterZu(v, a && a.regel), fall: a })", "...reiterZu(v, a && a.regel) })"]),
+  Object.freeze(["  const zeit = jetzt ? new Date(jetzt) : new Date(); onGehZu = fallTuer(onGehZu, drole, berlinTag(zeit));   // A1 24.12 : une ligne qui nomme un cas ouvre CE cas (semaine, Kasten, personne)\n  const k =", "  const zeit = jetzt ? new Date(jetzt) : new Date();\n  const k ="]),
+  Object.freeze(["import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from \"../fallOeffnen1224.js\"; import { lageSichtErlaubt, baustelleZiel } from \"../lageTuer.js\";", "import { lageSichtErlaubt, baustelleZiel } from \"../lageTuer.js\";"]),
+  Object.freeze(["ziel={((l.dimensionen || []).find((d) => d.id === \"kette\") || {}).ziel || null} oeffner={kettenOeffner(drole)}", "ziel={((l.dimensionen || []).find((d) => d.id === \"kette\") || {}).ziel || null}"]),
   // A1 24.12 (antraege:krank_zuerst_1224, AUS : la même liste) : « Ersatz suchen » en premier dans « Jetzt erledigen »
   Object.freeze([" import { ersatzZuerst } from \"../../../lib/smart/startTag.js\";", ""]),
   Object.freeze(["ersatzZuerst(erledigenEhrlich(erledigen), ersatz)", "erledigenEhrlich(erledigen)"]),

@@ -13,7 +13,7 @@ const TEILE = [
   { f: "app_state", k: ["app:demoglobal", "plan:index", "app:ui", "app:stammdaten", ...st("lohnkonfig lohnkonditionen lohnsaetze conf conf2 lohn finanzen lohnabschluss abschluss brett brettack anwesen showroom durchfuehrung zeitbefunde anschlaege anschlag_lesungen verwaltung nichtkonformitaeten lohneinstellungen ketten")] },
   { f: "app_state", k: st("notation lnklaerung planungsfaelle ln_postfach unterkunft distanzmatrix fahrgemeinschaften fahrgemeinschaft woerterbuch lehren projekte nachtraege smart-bilanz material fuhrpark chatindex fuelreq baustellenfotos lohnexporte dateien_archiv dateien_status notifv2 unterkunft_zuordnungen unterkunft_entscheidung_regeln unterkunft_vertraege unterkunft_probleme unterkunft_regeln unterkunft:elmarke fahrgemeinschaft_vorschlaege projektierung_index kaskade_journal datencenter wa_ohne") },
   { f: "kv_tabellen_lesen", k: st("antraege hinweise wa msgs fuelwk qualis rechnreg ln ist verf psaq dispoprofiles dispomsgs sonstige_antraege warueck erinner dokumentregister dokumentregister_zeiger dossiers rechnungzuordnung koordination notifstatus dokumentationen personalakte unterkunft_entscheidungen") },
-  { f: "app_state_eigen_viele_lesen", k: ["app:stammdaten", ...st("zeitbefunde notation lnklaerung chatindex material fuhrpark fuelreq verwaltung")] },
+  { f: "app_state_eigen_viele_lesen", k: ["app:stammdaten", ...st("zeitbefunde notation lnklaerung chatindex material fuhrpark fuelreq verwaltung")], ganz: true },   // Z1 24.12 (20261224010100) : der eigene Teil nur, wo die ganze Zeile verweigert ist
   { f: "plan_wochen" },
   ...["zwilling_ablauf_stufen_lesen", "zwilling_schutz_regler_lesen", "zwilling_fristen_wirksam", "zwilling_katalog_stand", "tagesbericht_vorrat_ruhe", "netz_signal_regler_waechter_tage", "audit_probe_lage", "n3_traeger_ohne_recht", "verbandbuch_lesen"].map((f) => ({ f })),
 ];
@@ -24,7 +24,7 @@ const ZEILEN = [...new Set(TEILE.flatMap((r) => r.k || []))].filter((k) => !ALTE
 export const BUENDEL_RUFE = Object.freeze([{ f: "kv_zeilen_neu_lesen", k: ZEILEN }, ...TEILE.map((r) => (r.k ? { ...r, ohne: true } : r))].map(Object.freeze));
 const TAG = 86400000;
 /** Die Wochen, die die App zuerst lädt (ladeplan.js#wochenFenster : 240 Tage zurück, 420 voraus), einen Tag weiter. */
-export const buendelRufe = (jetzt = Date.now()) => [...BUENDEL_RUFE, { f: "wochen", von: new Date(jetzt - 241 * TAG).toISOString().slice(0, 10), bis: new Date(jetzt + 421 * TAG).toISOString().slice(0, 10) }];
+export const buendelRufe = (jetzt = Date.now()) => [...BUENDEL_RUFE, { f: "wochen", von: new Date(jetzt - 241 * TAG).toISOString().slice(0, 10), bis: new Date(jetzt + 421 * TAG).toISOString().slice(0, 10), gleich_ohne: true }];   // Z1 24.12 (20261224010900) : eine Kopie, die dem Plan gleicht, reist ohne Wert
 /** Die drei Schlüssel, ohne die nichts geschieht (die zwei anderen öffnen das Lesefenster der Lage). */
 export const vorabAn = () => [BUENDEL_SCHALTER, "josan:zwilling_eins_1223", "zwilling:nach_planspiel_1223"].every((k) => schalterAn(k) === true);
 
@@ -34,7 +34,7 @@ export const FENSTER = { holen: null };
 export const TOR = { drole: "" };
 let LAUF = null;   // { seit, rufe, p } : die Anfrage dieses Kontos
 /** Vom Tor bei jedem gelesenen Profil. Ein anderes Konto wirft weg, was für das vorige unterwegs war. */
-export async function oeffnungVorab(profil, { karte = () => import("../data/backendFlag.js").then((m) => m.appConfigZeilen()), client = () => import("../supabase.js").then((m) => m.supabase), an = vorabAn, uhr = Date.now } = {}) {
+export async function oeffnungVorab(profil, { karte = () => import("../data/backendFlag.js").then((m) => m.appConfigAbwarten()), client = () => import("../supabase.js").then((m) => m.supabase), an = vorabAn, uhr = Date.now } = {}) {
   TOR.drole = (profil && profil.drole) || ""; const l = (LAUF = { seit: 0, rufe: null, p: null });
   try {
     if (!profil || profil.role === "mitarbeiter" || profil.role === "ma") return false;

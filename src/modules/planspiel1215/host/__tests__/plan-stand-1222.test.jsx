@@ -110,3 +110,22 @@ describe("le bâtiment Einsatzleitung", () => {
     expect(r.objekte[0].vierDaten[0].name).toBe("Durchführung"); expect(r.objekte[1]).toBe(m.objekte[1]);
   });
 });
+
+//  24.12. (ville, « nicht gelesen ») : l'heure du dernier envoi voyage avec l'état du plan.
+describe("planStand : heure du dernier envoi", () => {
+  it("planVersandFlach garde « zuletzt » quand state:wa le porte, et rien sinon", async () => {
+    const { planVersandFlach: flach } = await import("../planStand1222.js");
+    const W = [{ tag: "w51", monday: "2026-12-14" }];
+    const mit = flach(W, { w51: { gesendet: true, offen: ["0_2"], zuletzt: "2026-12-15T09:05:00.000Z" } });
+    expect(mit[0].zuletzt).toBe("2026-12-15T09:05:00.000Z");
+    expect("zuletzt" in flach(W, { w51: { gesendet: true, offen: [] } })[0]).toBe(false);
+    expect("zuletzt" in flach(W, { w51: { gesendet: true, offen: [], zuletzt: "pas une date" } })[0]).toBe(false);
+  });
+  it("la Schicht changée après l'envoi dit quand le plan est parti la dernière fois", async () => {
+    const { planStandVon } = await import("../../lesen/innen/modell1222/domaenen/_planStand1222.js");
+    const s = { montag: "2026-12-14", bi: 0, d: 2, personen: [{}] };
+    const q = (z) => ({ planStand1222: { versand: [{ montag: "2026-12-14", gesendet: true, offen: ["0_2"], ...z }] } });
+    expect(planStandVon(q({ zuletzt: "2026-12-15T09:05:00.000Z" }), s).text).toBe("Planentwurf, Änderung noch nicht gesendet, zuletzt gesendet 15.12.2026 10:05");
+    expect(planStandVon(q({}), s).text).toBe("Planentwurf, Änderung noch nicht gesendet");
+  });
+});

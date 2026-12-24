@@ -5,7 +5,6 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { GLIEDER } from "../stundenKette.js";
-import { MIN_WOCHEN } from "./wirkung.js";
 
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
 const name = (nr) => tt(GLIEDER[nr - 1] ? GLIEDER[nr - 1].label : String(nr));
@@ -50,7 +49,7 @@ export function WirktAufDatiert({ w }) {
     <small data-wirkung="angenommen" data-datiert="">
       {tt("Verknüpft laut Modell (angenommen, nicht gemessen)")}: {w.wirkt.map((x) => name(x.nr)).join(" → ")} · {w.grund === "flach"
         ? (flachText(w) || tt("der Verlauf ist zu gleichmäßig, um einen Zusammenhang zu messen"))
-        : `${tt("zu wenig Verlauf")} (${w.nArt === "eigene" ? eigene(w.n || 0) : wochen(w.n || 0)}, ${tt("nötig")}: ${MIN_WOCHEN} ${tt("gemeinsame Wochen")})`}
+        : `${tt("zu wenig Verlauf")} (${w.nArt === "eigene" ? eigene(w.n || 0) : wochen(w.n || 0)} · ${tt("ein Zusammenhang zeigt sich erst ab der zweiten Woche")})`}
     </small>
   );
 }

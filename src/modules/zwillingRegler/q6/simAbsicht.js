@@ -6,7 +6,7 @@
 // ============================================================
 import { q6An } from "./schalter.js"; import { ablaeufeNeuAn, REGLER_TABS_NEU } from "../ablaeufeNeu/schalter.js";   // HF-TEXTE Abläufe neu (14.12) : les liens vers Übersicht / Selbstständigkeit (AUS : rien)
 
-export const SIM_GEMEINSAM = Object.freeze({ view: "zwilling_regler", text: "Was wäre, wenn? — Simulator", tab: "szenarien", gemeinsam: true });
+export const SIM_GEMEINSAM = Object.freeze({ view: "zwilling_regler", text: "Im Simulator öffnen", tab: "szenarien", gemeinsam: true });
 const KEY = "zwilling:sim_absicht";
 
 /** Le renvoi commun pour un écran qui n'a pas de simulateur propre (ni vue du Zwilling, ni écran de paie). */

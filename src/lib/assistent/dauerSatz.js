@@ -38,6 +38,7 @@ function uhrFinden(t) {
 const sauber = (s) => s.replace(/\s+/g, " ").replace(/\s+([,;:.!?])/g, "$1").replace(/^[\s,;:.–-]+|[\s,;:–-]+$/g, "").replace(/^(bitte|dann|s'il te pla[iî]t)[\s,]+/iu, "").trim();
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
+const AN_MICH = /^\s*(?:bitte\s+)?(?:sag|sage|zeig|zeige|schick|schicke|nenn|nenne|melde|gib)\s+mir\b/iu;
 /** @returns `null` (pas un ordre permanent), ou `{ satz, rhythmus, fehlt }` — `fehlt` : « uhrzeit », « ein_tag », « auftrag ». */
 export function dauerAusSatz(text) {
   const t = String(text || "").trim();
@@ -49,7 +50,7 @@ export function dauerAusSatz(text) {
       if (mitJeder || /^(mon|diens|mitt?woch|donners|frei|sams|sonn)\p{L}*s$/iu.test(m[1])) funde.push({ tag: i, von: m.index, bis: m.index + m[0].length });
     }
   });
-  const tgl = mitGrenze(`(?:t[äa]glich|quotidiennement|codziennie|zilnic|daily|(?:${JEDER})\\s+(?:${TAG_WORT}))${Z}`).exec(t);
+  const tgl = mitGrenze(`(?:t[äa]glich|quotidiennement|codziennie|zilnic|daily|(?:${JEDER})\\s+(?:${TAG_WORT}|abend|morgen))${Z}`).exec(t);
   if (tgl) funde.push({ taeglich: true, von: tgl.index, bis: tgl.index + tgl[0].length });
   if (!funde.length) return null;
   funde.sort((a, b) => a.von - b.von);
@@ -59,10 +60,10 @@ export function dauerAusSatz(text) {
   const weg = [...funde, ...(u ? [u] : [])].sort((a, b) => b.von - a.von);
   let rest = t;
   for (const w of weg) rest = rest.slice(0, w.von) + " " + rest.slice(w.bis);
-  const satz = gross(sauber(rest));
+  const satz = gross(sauber(rest)).replace(/^(?:sag|sage|nenn|nenne|melde|gib|schick|schicke)(?=\s+mir\b)/iu, "Zeig");   // der Auftrag läuft später allein : « Zeig mir … » liest Wily als Frage, « Sag mir … » nähme er für eine Nachricht
   if (!vorn) {
-    const l = u && satz ? lesen(satz) : null;
-    if (!l || !l.verb || ["plane", "dupliziere", "tausche"].includes(l.verb)) return null;
+    const l = u && satz ? lesen(satz) : null, anMich = !u && !!satz && AN_MICH.test(t);   // S1 24.12 : « Sag mir jeden Montag die offenen Posten » ist ein Dauerauftrag, dem die Uhrzeit fehlt, keine Nachricht an jemanden
+    if (!anMich && (!l || !l.verb || ["plane", "dupliziere", "tausche"].includes(l.verb))) return null;
   } else if (/\?\s*$/.test(t)) return null;
   const tage = new Set(funde.map((f) => (f.taeglich ? "t" : f.tag)));
   if (tage.size > 1 || (vorn && re(`(?:${TAGE.join("|")})${Z}`).test(satz.slice(0, 24)) && /^(und|et|i|și|ve|and)\s/iu.test(satz))) return { satz, rhythmus: null, fehlt: "ein_tag" };

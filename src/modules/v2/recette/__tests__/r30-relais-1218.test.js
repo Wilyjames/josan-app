@@ -74,7 +74,7 @@ describe("R30 · relais expiré : même règle par l'écran, l'ancien lien et l'
     expect(r.text).toMatch(/1 außerhalb der Vertretung \(nicht übernommen\)/);
   });
 
-  it("R30 · par la VRAIE porte de Josan (clé AN) : la réponse V2 du relais vient du Wochenplan (sa propre vue), jamais d'un dossier délégué", () => {
+  it("R30 · par la VRAIE porte de Wily (clé AN) : la réponse V2 du relais vient du Wochenplan (sa propre vue), jamais d'un dossier délégué", () => {
     schalterLeserSetzen(() => ({ [V2_ASSISTENT]: "an" }));
     // V2-RACCORD 4e (fiche concept-v2-echte-daten-1217 : « Sans profil ou sans table lue : rien n'est montré ») : comme dans
     // l'app, la session a un profil (akteurKarte) et la table des droits est lue (rechteSpeicher) — ici le standard du code.

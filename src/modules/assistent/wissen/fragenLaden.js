@@ -16,7 +16,7 @@ export function fragenVorrat({ quellen, jetzt = () => new Date(), pause, app = a
       if (appHaelt(name) && erneut) { await app(name); nachgelesen.setzen(schluessel); return; }   // tenu par l'app : elle le relit, la question le verra dans son monde
       let Q = null; try { Q = quellen || (await import("./fragen-quellen/index.js")).FRAGEN_QUELLEN; } catch (e) { console.warn("[josan] Quelle nicht gelesen:", name, e && e.message); }
       if (erneut) await neu();   // la lecture d'avant est tombée : d'abord ce que l'app tient en échec, puis la source
-      const r = Q && Q[name] ? await selbstLesen(() => Q[name](ctx, f), { versuche: erneut ? 1 : 2, dazwischen: neu, ...(pause === undefined ? {} : { pause }) }) : { wert: null };
+      const r = Q && Q[name] ? await selbstLesen(() => Q[name](ctx, f), { versuche: erneut ? 1 : 3, dazwischen: neu, ...(pause === undefined ? {} : { pause }) }) : { wert: null };
       welt[schluessel] = { wert: r.wert, stand: jetzt().toISOString() }; nachgelesen.setzen(schluessel);
     })().finally(() => unterwegs.delete(schluessel));
     unterwegs.set(schluessel, lauf); return lauf;
@@ -25,6 +25,8 @@ export function fragenVorrat({ quellen, jetzt = () => new Date(), pause, app = a
     welt, nachgelesen,
     holen: (laedt, ctx, f) => Promise.all((laedt || []).map((l) => eine(l, ctx, f))).then(() => { for (const l of laedt || []) nachgelesen.setzen(l.marke); }),
     /** Après une vraie panne dite à la personne : son prochain essai relit tout de suite. */
+    /** Josan vient d'exécuter un ordre (ou son retour) : ce qui a été lu avant ne vaut plus, la question suivante relit (A5, 24.12.). */
+    nachAuftrag() { marken.clear(); for (const k of Object.keys(welt)) delete welt[k]; },
     vergessen() { marken.clear(); for (const k of Object.keys(welt)) if (welt[k] && welt[k].wert === null) delete welt[k]; },
   };
 }

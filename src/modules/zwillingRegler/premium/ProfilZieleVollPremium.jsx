@@ -13,7 +13,7 @@ import { ordnungGrund } from "../leitstand/ordnungRegel1220.js"; import { schalt
 const grundOrdnung = (a) => { if (!a || !a.ordnung) return ""; let rot = false; try { rot = schalterAnOrdnung("fix:v2_rot_datum_1220") === true; } catch { rot = false; } const g = ordnungGrund(a.ordnung, { rotDatum: rot }); return g ? ` · ${tt(g.text)}` : ""; };
 import { Zp, ZpKarte, ZpKopf, ZpKette, ZpStatus, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpAbschnitt, ZpLeer, ZpFuss, ZpChips, ZpChip } from "./Teile.jsx";
 import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js"; import { hebelKlickAn, hebelZiel, hebelGeh, HEBEL_OHNE_MENUE } from "./hebelKlick.js";
-import { ruheText } from "../messung/ziele.js";   // MESURE (13.12) : seulement quand r.messung (clé zwilling:messung_alles_1213)
+import { ruheText, ohneZahlWort } from "../messung/ziele.js";   // MESURE (13.12) : seulement quand r.messung (clé zwilling:messung_alles_1213)
 
 const ZIEL = { erreicht: "ok", abweichung: "gefahr", nicht_gemessen: "ungemessen", nicht_messbar: "offen" };
 const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "noch ohne Zahl", nicht_messbar: "noch nicht messbar" };
@@ -25,7 +25,7 @@ const OHNE_ZIEL = "Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü
 export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = null }) {
   const offen = r.ziele.filter((x) => x.stand === "abweichung").length;
   const held = !r.gelesen ? { wert: null }
-    : r.stunden == null && !offen ? (chiffres1216An() && r.ziele.some((x) => x.stand === "nicht_gemessen") ? { wert: "—", einheit: "", label: tt("nicht gemessen"), ton: undefined } : { wert: "0", einheit: chiffres1216An() ? STD : "h", label: tt("nichts überfällig"), ton: "ok" })   /* FIX-CHIFFRES 16.12 G5 (hotfix:chiffres_1216) : un objectif non mesuré n'est pas « 0 — nichts überfällig » ; « Std. » ; AUS : comme hier */
+    : r.stunden == null && !offen ? (chiffres1216An() && ohneZahlWort(r.ziele) ? { wert: "—", einheit: "", label: tt(ohneZahlWort(r.ziele)), ton: undefined } : { wert: "0", einheit: chiffres1216An() ? STD : "h", label: tt("nichts überfällig"), ton: "ok" })   /* FIX-CHIFFRES 16.12 G5 (hotfix:chiffres_1216) : un objectif non mesuré n'est pas « 0 — nichts überfällig » ; « Std. » ; AUS : comme hier */
     : r.stunden != null ? { wert: zpStunden(r.stunden), einheit: chiffres1216An() ? STD : "h", ungefaehr: r.stundenArt === "geschaetzt", ton: r.stunden > 0 ? "gefahr" : "ok",
       label: `${tt("überfällig an deinem Glied")}${r.stundenArt === "plan" ? ` · ${tt("aus dem Plan")}` : r.stundenArt === "geschaetzt" ? ` · ${tt("geschätzt")}` : ""}` }
     : { wert: String(offen), label: tt(offen === 1 ? "Ziel mit Abweichung" : "Ziele mit Abweichung"), ton: "warn" };

@@ -100,12 +100,12 @@ describe("① les 18 Aufträge sont les actions du catalogue", () => {
 describe("② l'échelle d'autonomie de la ligne", () => {
   const befehl = (id, stufe, schritte) => ({ titel: id, auftrag: { id, titel: id, stufe, schritte, vorschau: schritte.map((s) => s.text) }, fehlt: [] });
   const erinnern = () => befehl("erinnern", "ausfuehren", [{ porte: "sende", args: { an: "Max Muster" }, text: "Die Erinnerung senden" }]);
-  it("niveau non lu : le départ (aktion → 2) — « Erinnern » (3) est seulement préparé, et Josan dit pourquoi", () => {
+  it("niveau non lu : le départ (aktion → 2) — « Erinnern » (3) est seulement préparé, et Wily dit pourquoi", () => {
     const b = autonomieAnwenden(erinnern(), { welt: welt() });
     expect(b.auftrag.id).toBe("erinnern:vorbereitet");
     expect(b.auftrag.schritte.map((s) => s.porte)).toEqual(["gehZu"]);
     expect(b.autonomie).toMatchObject({ zeile: "8636d4653c", stufe: 2, noetig: 3, erlaubt: false, gelesen: false });
-    expect(b.pruefungen[0].text).toMatch(/Stufe 2 · Vorschlagen.*braucht Stufe 3.*Josan bereitet nur vor/);
+    expect(b.pruefungen[0].text).toMatch(/Stufe 2 · Vorschlagen.*braucht Stufe 3.*Wily bereitet nur vor/);
   });
   it("niveau 3 réglé : l'Auftrag part tel quel après « Ja »", () => {
     const w = welt({ zwillingAutonomie: { zeilen: [{ id: "8636d4653c", stufe: 3, grenze: 4 }] } });
@@ -242,7 +242,7 @@ describe("⑤ Vorausblick : ce qui manquait", () => {
   });
 });
 
-describe("⑥ clé éteinte = Josan voll d'aujourd'hui, au caractère près", () => {
+describe("⑥ clé éteinte = Wily voll d'aujourd'hui, au caractère près", () => {
   it("chaque crochet rend son entrée", () => {
     setzen({ ...AN });
     const e = { erkannt: true, frage: "wissen:kf_ln", antwort: { art: "wissen", domain: "kf_ln", gemessen: true, zeilen: [{ text: "x" }] } };
@@ -281,7 +281,8 @@ describe("⑥ clé éteinte = Josan voll d'aujourd'hui, au caractère près", ()
       const neu = formulieren(mitAuftragGesten(frageStellen(q, k, w), { kontext: k, welt: w }), "de");
       const schluessel = `${k.drole} · ${q}`;
       if (base) fixture[schluessel] = JSON.stringify(base.form.formulieren(base.f.frageStellen(q, k, welt()), "de"));
-      expect(JSON.stringify(neu), schluessel).toBe(fixture[schluessel]);
+      if (q === "Was kannst du?") { expect(neu.vorschlagTitel, schluessel).toBe("Zum Beispiel"); n += 1; continue; }   // S5 24.12 (Chef) : kurze Antwort, geprüft in wily-1224/hilfe.test.js
+      expect(JSON.stringify(neu).replaceAll("Wily", "Josan"), schluessel).toBe(fixture[schluessel]);   // WILY-1224 : seul le nom de l'assistant a changé
       n += 1;
     }
     expect(n).toBe(80);

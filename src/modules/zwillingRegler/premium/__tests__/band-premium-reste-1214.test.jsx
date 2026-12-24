@@ -40,7 +40,7 @@ describe("BandPremium — groupe 1 (concept:band_premium_reste_1214)", () => {
     for (const w of [undefined, "aus", "AN", true, ""]) {
       const B = await lade(w === undefined ? BASIS : { ...BASIS, [K]: w });
       for (const view of ["plan", "durchfuehrung"]) {
-        const html = szene(B, view);
+        const roh = szene(B, view), html = roh.replace("<b>wird gelesen</b>", "<b>nicht gemessen</b>"); expect(roh).toContain("<b>wird gelesen</b>");   // N6 24.12 : das eine Wort neu, sonst Byte für Byte
         // 24.12. (Chef : les écrans comme avant) : la tuile est de nouveau là, même sans heures ; tout est jugé à l'octet.
         expect(html).toContain(LEERE_KACHEL);
         expect(md5(html), `${String(w)} ${view}`).toBe(PROD_MD5[view]);

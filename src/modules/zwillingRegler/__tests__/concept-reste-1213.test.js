@@ -69,7 +69,8 @@ describe("② tri par effet", () => {
     expect(b.faelle[0].id).toBe("f-nachw");
     expect(b.stunden).toBe(45);
     expect(b.beste.id).toBe("f-nachw");
-    expect(bandMitStunden(s, null)).toBe(s);
+    expect(bandMitStunden(s, null)).toEqual({ ...s, stundenStand: "wird gelesen" });
+    expect(bandMitStunden(s, { schichten: null }).stundenStand).toBe("nicht gelesen");
     const lohn = { ...s, schutz: "lohn" };
     expect(bandMitStunden(lohn, { schichten: S })).toBe(lohn);
   });

@@ -67,7 +67,7 @@ describe("die Hinweise", () => {
 
 describe("die Schirme", () => {
   it("Rentabilität füllt die Zahl auch für CSV, PDF und Excel", () => {
-    expect(STAT).toContain("ohneSatz: roh.lohnDatenFehlen ? 0 : lohnOhneSatz(roh.geld, { periode, anker })");
+    expect(STAT).toContain("ohneSatz: roh.lohnDatenFehlen ? ohneSatzServer : lohnOhneSatz(roh.geld, { periode, anker })");
     expect(STAT).toContain('<OhneLohnsatz zahl={ctx.rentab.ohneSatz} anker="rentab.ohne-lohnsatz" />');
   });
   it("Kommende Schichten im Zeitraum : « Gewinn mit Plan », wie in der Rentabilität", () => {

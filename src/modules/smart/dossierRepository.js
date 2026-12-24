@@ -134,7 +134,7 @@ const roh = {
       // Chaque constat sous son code ÉCRIT EN CLAIR : le balayage K-1676 et le
       // gate-sweep lisent les codes là où ils sont émis ; un code passé par
       // variable leur serait invisible.
-      const b = { akteur: "Josan", rolle: profil || null, ref: ev.dossierId, details: { beobachtet: true, nr: (r.liste.find((x) => x && x.id === ev.dossierId) || {}).nr } };
+      const b = { akteur: "Wily", rolle: profil || null, ref: ev.dossierId, details: { beobachtet: true, nr: (r.liste.find((x) => x && x.id === ev.dossierId) || {}).nr } };
       if (ev.aktion === "dossier_fakt_geaendert") await spure({ aktion: "dossier_fakt_geaendert", ...b });
       else if (ev.aktion === "dossier_loesung_festgestellt") await spure({ aktion: "dossier_loesung_festgestellt", ...b });
       else if (ev.aktion === "dossier_fakt_wieder_da") await spure({ aktion: "dossier_fakt_wieder_da", ...b });

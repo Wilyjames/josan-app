@@ -323,6 +323,9 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
     const weg = ue || (fahrerNachWiederoeffnen(vorher, nachher) ? "ab" : fahrerWiederOffen(vorher, nachher) ? "frage" : null);
     if (weg) out.fahrer = await fahrerAbwesendFolge(weg, nachher || { ...a, status: "storniert" }, { sage });
   }
+  if (ue === "an" && (a.typ === "krank" || a.typ === "urlaub")) {   // T3 24.12 : le plan de rechange, rejoué et proposé tout de suite (zwilling:nacht_probe_1224 AUS : false, rien n'est chargé)
+    const { ausfallSofort } = await import("../zwillingNacht/sofortTor.js"); out.ersatzplan = ausfallSofort(a);
+  }
   if (a.typ === "nachmeldung" || a.typ === "reklamation") {   // M3 L2 vague 2 (C09) : la tâche de la suite, sous zeit:meldung_folge_1130 (AUS : null, rien n'est posé)
     const { zeitMeldungFolgeNachEntscheid } = await import("../zeitMeldung/folge.js");
     out.zeitMeldungFolge = await zeitMeldungFolgeNachEntscheid({ vorher, nachher, glocke: notificationsRepository });

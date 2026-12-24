@@ -29276,7 +29276,7 @@
    "quelle": "D2",
    "id": "D2.anschlaege1.7",
    "was": "rejeu hors ligne seulement à l'événement online",
-   "beleg": "src/modules/bautagebuch/repository.js:120",
+   "beleg": "src/modules/bautagebuch/repository.js:139",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -30136,7 +30136,7 @@
    "quelle": "D2",
    "id": "D2.tagesbericht1.93",
    "was": "Le porteur suivant est lu AVANT toute écriture ; non couvert / ambigu → rien n'est écrit",
-   "beleg": "src/modules/tagesbericht/ablaufRepository.js:172",
+   "beleg": "src/modules/tagesbericht/ablaufRepository.js:173",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -31055,7 +31055,7 @@
   {
    "quelle": "D4",
    "id": "D4.assistent.48",
-   "was": "zwilling_autonomie_grenze borne la ligne lue par Josan — lohn 1, ancres paie 2, geld 3, sinon 4",
+   "was": "zwilling_autonomie_grenze borne la ligne lue par Wily — lohn 1, ancres paie 2, geld 3, sinon 4",
    "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
    "art": "stufe",
    "standard": 0,
@@ -35518,7 +35518,7 @@
   {
    "ablauf": "D4.assistent.auftragMitJa",
    "nr": 2,
-   "text": "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Josan : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
+   "text": "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Wily : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "netz",
@@ -37138,7 +37138,7 @@
   {
    "ablauf": "D4.todo.aufgabeZuweisen",
    "nr": 2,
-   "text": "Le niveau n'est lu que par Josan, pas par le panneau AufgabePanel",
+   "text": "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "komm",
@@ -40038,7 +40038,7 @@
   {
    "ablauf": "DL.lohn.rechnungsausgangImport",
    "nr": 1,
-   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2801) braucht das Register.",
+   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2805) braucht das Register.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "DL.lohn.monatAbschluss",
    "domaene": "lohn",
@@ -41618,6 +41618,7 @@
    "dateien": [
     "src/lib/altWeg1217.gen.json",
     "src/lib/assistent/gesprochenMehr.js",
+    "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",

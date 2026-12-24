@@ -7,6 +7,8 @@ import { frageLesen } from "../josan/frage.js";
 import { antwortAus } from "../josan/antwort.js";
 import { FRAGEN } from "../josan/zahlen.js";
 import { formen } from "./vertrag.js";
+import { stadtSprechenAn } from "../stadtSprechen/schalter.js";
+import { lesenMit } from "../stadtSprechen/frage.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), berlin = (ms) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 const auf = async (t, entpacken) => { if (typeof t !== "string") return t || null; try { return JSON.parse(/^\s*\{/.test(t) ? t : await entpacken(t)); } catch { return null; } };
@@ -33,12 +35,16 @@ function reserve(q, b) {
  * @returns ANTWORT (vertrag.js), ou null : l'assistant répond.
  */
 export async function stadtAntwort({ text, fall = null }, b, rechne, { jetzt = Date.now } = {}) {
-  const q = frageLesen(text); if (!q || q.art === "liegt" || q.nurOffen || !b || !b.D1) return null;
-  const echt = berlin(jetzt()), f = await antwortAus(q, b, rechne, { heute: (b.kern && b.kern.heute) || echt, echt, fallOffen: fall }); if (!f) return null;
+  const echt0 = berlin(jetzt()), q = lesenMit(frageLesen, stadtSprechenAn, () => (b && b.kern && b.kern.heute) || echt0)(text); if (!q || q.art === "liegt" || q.nurOffen || !b || !b.D1) return null;
+  const echt = berlin(jetzt()), f = await (q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(q, b, rechne, { heute: (b.kern && b.kern.heute) || echt, echt, fallOffen: fall }); if (!f) return null;
   const g = L(f.gesten).map((x) => x && x.ziel).find((z) => z && z.haus), haus = g ? g.haus : (q.id && FRAGEN[q.id] && FRAGEN[q.id].haus) || null;
   const quelle = q.art === "zahl" ? { art: "zahl", ...(haus ? { haus } : {}), ...(g && g.raum ? { raum: g.raum } : {}) } : { art: q.art };
   const dazu = reserve(q, b), z = formen(f, { quelle, gelesen: b.gelesen, alt: b.quelle === "letzte", dazu });
   // la réserve est dans la phrase elle-même : une somme partielle ne se lit jamais comme une somme entière
   if (z && dazu.length) z.titel = /^In Gefahr/.test(z.titel) ? z.titel.replace(/^In Gefahr/, "Mindestens in Gefahr") : "Gelesen ist nur ein Teil. " + z.titel;
+  // MIT DER STADT SPRECHEN (T1) : « zeig mir » → la page va elle-même au cas ou à la maison ; la forme est celle d'un bouton ({ fall } | { haus })
+  if (z && f.zeig && (typeof f.zeig.fall === "string" || typeof f.zeig.haus === "string")) z.zeig = f.zeig.fall ? { fall: f.zeig.fall } : { haus: f.zeig.haus };
+  // « Was wäre, wenn … fehlt? » EST la demande de jouer : la ville pose la panne elle-même dans « Was wäre wenn? » (une simulation, rien n'est écrit). Clé éteinte : le bouton d'hier, rien de plus.
+  const aus = q.art === "wenn" && stadtSprechenAn() ? L(z && z.knoepfe).map((k) => k.ziel && k.ziel.ausfall).find(Boolean) : null; if (aus) z.zeig = { ausfall: { wie: aus.wie, name: aus.name } };
   return z;
 }

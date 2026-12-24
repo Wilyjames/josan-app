@@ -89,7 +89,7 @@ describe("① Nachweise gegen den künftigen Plan (règle paramétrée : dokumen
 });
 
 describe("② Unterweisungen : validité enregistrée contre la date de la Schicht", () => {
-  it("expirée avant une Schicht → orange, à renouveler (23.12 : aucune Sperre n'y tient) ; aucune → orange ; le manque d'un thème est dit « nicht gemessen »", () => {
+  it("expirée avant une Schicht → orange, à renouveler (23.12 : aucune Sperre n'y tient) ; aucune → orange ; le manque d'un thème est lu chez les collègues", () => {
     const b = unterweisungBefund({ mitarbeiter: [A, B, C], heute: HEUTE,
       schulungen: [{ id: "u1", mitarbeiterId: "m1", thema: "Sicherheitsunterweisung (erfunden)", datum: "2025-12-19", ablaufAm: "2026-12-19" }, { id: "u2", mitarbeiterId: "m2", thema: "Sicherheitsunterweisung (erfunden)", datum: "2026-06-01", ablaufAm: "2027-06-01" }],
       schichten: [s(A, "2026-12-15"), s(A, "2026-12-21"), s(B, "2026-12-16"), s(C, "2026-12-17")] });
@@ -97,7 +97,8 @@ describe("② Unterweisungen : validité enregistrée contre la date de la Schic
     expect(b.zeilen[0].warum[0]).toContain("Gesperrt ist die Person dadurch nicht");
     expect(b.zeilen[1]).toMatchObject({ wer: "Clara Probe", ton: "orange" });
     expect(b.zahlen.map((z) => z.n)).toEqual([1, 1, 1]);
-    expect(b.sub).toMatch(/nicht gemessen/);
+    expect(b.sub).toMatch(/Liste der Pflicht-Themen ist in der App nicht eingetragen/);
+    expect(b.zeilen[1].warum[1]).toMatch(/^Kollegen mit .+ haben: Sicherheitsunterweisung \(erfunden\) \(2 von 2\)\.$/);   // N6 24.12 : gelesen aus den Akten der Kollegen
   });
   it("une Gruppenunterweisung sans fin vaut pour chacun → calme", () => {
     const b = unterweisungBefund({ mitarbeiter: [A], heute: HEUTE, schulungen: [{ id: "g", thema: "Gruppe (erfunden)", datum: "2026-01-01" }], schichten: [s(A, "2026-12-15")] });

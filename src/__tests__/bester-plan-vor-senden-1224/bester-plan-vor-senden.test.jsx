@@ -8,8 +8,8 @@
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
-import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, pasLesen, funktionOhneNummer } from "../../modules/einsatzsteuerung/besterPlan/sicht.js";
-import BesterPlanVorSenden, { BesterPlanZeile, montagHeute } from "../../modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
+import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, pasLesen, funktionOhneNummer, montagHeute } from "../../modules/einsatzsteuerung/besterPlan/sicht.js";
+import BesterPlanVorSenden, { BesterPlanZeile } from "../../modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
 import { besterPlanVorSendenSetzen, besterPlanVorSendenAn, BESTER_PLAN_VOR_SENDEN } from "../../modules/einsatzsteuerung/besterPlan/schalter.js";
 import { wahlLesen } from "../../modules/planspielFassung/geste/vertrag.js";
 import PlanSendenZeile from "../../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx";
@@ -128,7 +128,7 @@ describe("le meilleur plan avant « Plan senden » · à l'écran", () => {
   it("⑤ la carte fermée : le chiffre fort, la phrase, puis Übernehmen (seul bouton plein), Ansehen, So senden ; aucun pas", () => {
     const t = html({ sicht: sicht(), onSoSenden: () => {} }), text = t.replace(/<style>[^]*?<\/style>/, "").replace(/<[^>]+>/g, "|");
     expect(t).toContain('data-anker="plan.bester-plan"');
-    expect(text).toContain("|+22,5 Std.|"); expect(text).toContain("Besserer Plan möglich: 1 Person springt ein, 1 Fahrzeug wechselt");
+    expect(text).toContain("|+22,5 Std. besetzt|"); expect(text).toContain("Besserer Plan möglich: 1 Person springt ein, 1 Fahrzeug wechselt");
     expect([...t.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map((m) => m[1])).toEqual(["Übernehmen", "Ansehen", "So senden"]);
     expect((t.match(/class="btn-prim"/g) || []).length).toBe(1);
     expect(t).not.toContain("plan.bester-plan-schritte");

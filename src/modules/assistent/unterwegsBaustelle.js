@@ -31,12 +31,13 @@ export function unterwegsBaustelle(q, z, h) {
   };
 
   const krank = ANDERER_KRANK_SATZ.exec(q);
+  if (krank && /\b(?:bis|ab|seit|von\s+\S+\s+bis)\b/iu.test(q)) return null;   // ein Zeitraum : die Karte « Krankmeldung » nimmt beide Tage (A6, 24.12.), hier ginge das Ende verloren
   if (krank) { const wer = txt(krank[1]).replace(/^(?:den|die|der|herrn?|frau)\s+/iu, "").replace(new RegExp(`\\s*(?:ab\\s+|für\\s+)?\\b(?:heute|morgen|übermorgen)\\b`, "giu"), "").trim();
     return h.kennt(wer, welt) ? { satz: `${wer} ist ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} krank` } : { f: F(`Den Namen „${wer}“ finde ich nicht.`, { frage: "Wer ist krank? Sag bitte Vor- und Nachnamen.", weiter: `Krank ist ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} ` }) }; }
   if (anAlle(q)) return teamWahl("Verstanden, eine Nachricht an ein Team.", "Welches Team meinst du?", (o) => h.anTeam(q, o, iso));
 
   if (WIR_WANN.test(q) && !LANG.test(q) || WIR_WO.test(q)) return { f: beginn(welt, iso, t, F, h) };
-  if (EINSPRINGEN.test(q)) return { f: frei(welt, iso, t, F, h) };
+  if (EINSPRINGEN.test(q)) return darf(["plan"], kontext) ? { satz: `Für welche Posten kann ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} jemand einspringen` } : { f: frei(welt, iso, t, F, h) };   // S1 24.12 (COORD2) : wer den Plan sieht, bekommt die offenen Posten des Tages und je Posten, wer mit der Funktion frei ist (plan-f32)
   if (ZEITEN_FUER.test(q)) return teamWahl("Die Stunden trägt jeder selbst in seiner App ein.", "Welches Team soll ich daran erinnern?", (o) => `Schick dem Team von ${o} am ${anzeigeTag(iso)} eine Nachricht: Bitte tragt eure Stunden in der App ein.`);
   if (FRAGE.test(q)) return null;
   if (/\bwir\b|^(?:feierabend|fertig|schluss|sind|schicht)\b/iu.test(q) && FERTIG.test(q) && !NICHT_FERTIG.test(q) && !/\bfertig\s+mit\b|\bmit\b.*\bfertig\b/iu.test(q)) return teamWahl("Verstanden, ihr seid fertig.", "Welches Team soll ich an den Feierabend erinnern?", (o) => `Schick dem Team von ${o} am ${anzeigeTag(iso)} eine Nachricht: Bitte meldet in der App euren Feierabend.`, ["Feierabend meldet jeder selbst in seiner App."]);

@@ -67,7 +67,7 @@ describe("ch. 09 · P0, P1, P2 (R12)", () => {
   it("lit à obtenir : tâche de recherche « zu_bestaetigen », jamais une réservation", () => {
     expect(r.suchAuftraege).toHaveLength(1);
     expect(r.suchAuftraege[0]).toMatchObject({ ressourceId: "Bett-C2", art: "bett_bestaetigen", zustand: "zu_bestaetigen" });
-    expect(r.suchAuftraege[0].text).toMatch(/Josan bucht nie selbst/);
+    expect(r.suchAuftraege[0].text).toMatch(/Wily bucht nie selbst/);
   });
   it("énumération complète, sans le mot « optimal »", () => {
     expect(r.vollstaendig).toBe(true);

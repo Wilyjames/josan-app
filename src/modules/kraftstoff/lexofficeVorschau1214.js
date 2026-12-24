@@ -97,7 +97,7 @@ const echtesDatum = (t) => DATUM.test(t) && new Date(t + "T12:00:00Z").toISOStri
 /** La première faute (texte allemand), ou null — les règles du serveur (22023). */
 export function vorschauFehler(f, o, person = "") {
   const bez = bezeichnungFehler(f.lieferant);
-  if (bez) return bez.replace(/^Bezeichnung/, "Lieferant");
+  if (bez) return bez.replace(/^Bezeichnung/, "Name der Person");
   const b = betragLesen(f.brutto);
   if (b == null) return "Bruttobetrag: größer als 0, höchstens 5000, höchstens 2 Nachkommastellen";
   for (const [k, titel] of [["datum", "Belegdatum"], ["leistung_datum", "Leistungsdatum"], ["faellig", "Fälligkeit"]]) {

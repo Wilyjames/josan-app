@@ -13,7 +13,7 @@ import { gleicherName, fmtH } from "../../../lib/format.js";
 import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { MA2_GESTEN, MA2_LESEN } from "./ma2.js";
 
 export const MA_TUER = Object.freeze({ JA: "maSchichtBestaetigen", IST: "maIstZeit", BELEG: "maTankbeleg", ANTRAG: "maAntragSenden", MATERIAL: "maMaterialFehlt", ABWEICHUNG: "maAbweichung" });
-const NUR_LESEN = "Du siehst hier die App einer anderen Person. Josan schreibt in dieser Ansicht nichts.";
+const NUR_LESEN = "Du siehst hier die App einer anderen Person. Wily schreibt in dieser Ansicht nichts.";
 const PLAN_FEHLT = "Dein Plan ist gerade nicht gelesen. Es wird nichts gesendet.";
 
 const geplant = (e) => !/storniert|ausfall/iu.test(txt(e && e.status));
@@ -41,7 +41,7 @@ async function jaLesen(o) {
   const frei = kommend.filter((x) => !M.frei || M.frei(x.week)); if (!frei.length) return { halt: "Der Plan für diese Tage ist noch nicht an dich gesendet. Sobald er da ist, kannst du bestätigen.", zeilen: kommend.slice(0, 5).map((x) => ["Schicht", nenn(x)]) };
   const stand = await o.lesen.maBestaetigung([...new Map(frei.map((x) => [x.week.tag, x.week])).values()]); if (!stand) return { halt: "Deine Bestätigungen sind gerade nicht gelesen. Es wird nichts gesendet." };
   const status = (x) => (stand.get(x.week.tag) && stand.get(x.week.tag).get(x.e.id) || { st: "offen" }).st; const offen = frei.filter((x) => status(x) !== "bestaetigt" && status(x) !== "abgelehnt");
-  if (!offen.length) return { halt: frei.some((x) => status(x) === "abgelehnt") ? "Diese Schicht hast du abgesagt. Sprich bitte mit der Einsatzleitung." : "Alles ist schon bestätigt.", zeilen: frei.slice(0, 5).map((x) => ["Schicht", nenn(x)]) };
+  if (!offen.length) return { halt: frei.some((x) => status(x) === "abgelehnt") ? "Diese Schicht hast du abgesagt. Sprich bitte mit der Einsatzleitung." : "Alles ist schon bestätigt.", fertig: !frei.some((x) => status(x) === "abgelehnt"), zeilen: frei.slice(0, 5).map((x) => ["Schicht", nenn(x)]) };
   const nimm = ganz ? (wann ? offen : offen.filter((x) => x.week.tag === offen[0].week.tag)) : wann ? offen : [offen[0]]; const rest = offen.length - nimm.length;
   return { zeilen: nimm.map((x) => ["Schicht", nenn(x)]), offen: rest > 0 ? [`Danach ${rest === 1 ? "wartet noch 1 Schicht" : `warten noch ${rest} Schichten`} auf deine Antwort.`] : [],
     schritte: nimm.map((x) => ({ porte: MA_TUER.JA, args: { weekTag: x.week.tag, sid: x.e.id }, text: `Bestätigen: ${nenn(x)}` })) };
@@ -61,7 +61,7 @@ async function istLesen(o) {
   const [{ istRueckfrage }, zu] = await Promise.all([o.lesen.maIstRegel(), o.lesen.maMonatZu(monthKey(dayDate(x.week.monday, x.e.tag)))]); if (zu === null) return { halt: "Ob dieser Monat schon abgeschlossen ist, ist gerade nicht gelesen. Es wird nichts gesendet.", zeilen };
   if (zu) return { halt: "Dieser Monat ist abgeschlossen. Eine Korrektur fragst du auf der Schichtkarte bei der Lohnabteilung an.", zeilen };
   if (!M.ist || typeof M.ist !== "object") return { halt: "Deine bisherigen Ist-Zeiten sind nicht gelesen. Es wird nichts gesendet.", zeilen };
-  const alt = M.ist[x.e.id] || null; if (alt && alt.von === von && alt.bis === bis) return { halt: "Diese Zeit ist schon gemeldet.", zeilen }; const frage = istRueckfrage({ von: x.e.von, bis: x.e.bis }, von, bis);
+  const alt = M.ist[x.e.id] || null; if (alt && alt.von === von && alt.bis === bis) return { halt: "Diese Zeit ist schon gemeldet.", fertig: true, zeilen }; const frage = istRueckfrage({ von: x.e.von, bis: x.e.bis }, von, bis);
   const netto = netMinutes(von, bis, dayDate(x.week.monday, x.e.tag));
   return { zeilen: [...zeilen, ["Ohne Pause", `${fmtH(netto)} Stunden`], ...(alt && alt.von ? [["Bisher gemeldet", `${alt.von} bis ${alt.bis}`]] : [])], offen: frage ? [frage] : [], schritt: { porte: MA_TUER.IST, args: { weekTag: x.week.tag, sid: x.e.id, ab: von, bis, alt }, text: "Deine Ist-Zeit melden; die Einsatzleitung prüft sie" } };
 }
@@ -74,7 +74,7 @@ const antragLesen = (typ) => async (o) => {
   let v = wannLesen(kopf, o.jetzt) || wannLesen(text, o.jetzt); const bis = BIS.exec(kopf) || BIS.exec(text); if (typ === "krank" && !v) v = { von: heute, bis: heute }; if (typ === "krank" && v.bis < heute && /\bseit\b/iu.test(kopf)) v = { von: v.von, bis: heute }; if (typ === "krank" && bis && v.von === v.bis) { const b = tagLesen(bis[1], o.jetzt); const erster = EIN_TAG.exec(kopf.replace(bis[0], " ")); if (b) v = { von: erster ? v.von : heute, bis: b }; }
   if (!v) return { halt: "Von wann bis wann? Zum Beispiel: Beantrage Urlaub vom 04.01.2027 bis 08.01.2027", zeilen: [["Antrag", "Urlaub"], ["Zeitraum", "fehlt"]] };
   const grund = text && !EIN_TAG.test(text) ? text : ""; const zeilen = [["Antrag", typ === "krank" ? "Krankmeldung" : "Urlaub"], ["Zeitraum", zeitraum(v)], ...(grund ? [["Dazu", grund]] : [])];
-  const L = await o.lesen.maAbwesenheit(); const falsch = L.abwesenheitDatumFehler({ typ, von: v.von, bis: v.bis }); if (falsch || v.bis < v.von) return { halt: "Diese Tage versteht Josan nicht. Bitte nenn beide Tage mit Datum.", zeilen };
+  const L = await o.lesen.maAbwesenheit(); const falsch = L.abwesenheitDatumFehler({ typ, von: v.von, bis: v.bis }); if (falsch || v.bis < v.von) return { halt: "Diese Tage versteht Wily nicht. Bitte nenn beide Tage mit Datum.", zeilen };
   const da = L.abwesenheitUeberschneidung(M.antraege, { typ, name: M.name, von: v.von, bis: v.bis }); if (da) return { halt: "In diesem Zeitraum liegt schon ein Antrag von dir.", zeilen: [...zeilen, ["Schon da", zeitraum({ von: da.von, bis: da.bis || da.von })]] };
   const plan = meine(M), betroffen = plan ? plan.filter((x) => x.tag >= v.von && x.tag <= v.bis) : null;
   return { zeilen: [...zeilen, ["Deine Schichten in dieser Zeit", betroffen ? (betroffen.length ? betroffen.slice(0, 4).map(nenn).join(" / ") : "keine geplant") : "nicht gelesen"]], offen: typ === "krank" ? ["Die Krankmeldung vom Arzt reichst du unter Anträge nach."] : v.von < heute ? ["Dieser Urlaub beginnt in der Vergangenheit."] : [],
@@ -85,7 +85,7 @@ const antragLesen = (typ) => async (o) => {
 async function materialLesen(o) {
   const M = o.welt && o.welt.ma, alle = meine(M); if (!alle) return { halt: PLAN_FEHLT }; if (!M.material || typeof M.material !== "object") return { halt: "Das Material deiner Schichten ist gerade nicht gelesen. Es wird nichts gesendet." };
   const { text } = teilen(o.satz); const wann = wannLesen(o.satz, o.jetzt), heute = berlinTag(o.jetzt); const s = klein(o.satz); const kand = nachTag(alle, wann).filter((x) => wann || x.tag >= heute); const ort = kand.filter((x) => s.includes(klein(x.e.baustelle))); const x = (ort.length ? ort : kand)[0];
-  if (!x) return { halt: "Josan findet keine Schicht von dir zu diesem Tag." }; const posten = M.material[`${x.week.tag}|${x.e.block}`] || []; const zeilen = [["Schicht", nenn(x)], ["Geplantes Material", posten.length ? posten.map((p) => `${p.menge || ""} ${p.name}`.trim()).join(", ") : "keins eingetragen"]];
+  if (!x) return { halt: "Wily findet keine Schicht von dir zu diesem Tag." }; const posten = M.material[`${x.week.tag}|${x.e.block}`] || []; const zeilen = [["Schicht", nenn(x)], ["Geplantes Material", posten.length ? posten.map((p) => `${p.menge || ""} ${p.name}`.trim()).join(", ") : "keins eingetragen"]];
   const treffer = posten.filter((p) => txt(p.name).length > 2 && s.includes(klein(p.name))); const p = treffer.length === 1 ? treffer[0] : posten.length === 1 && !text ? posten[0] : null; const name = p ? txt(p.name) : treffer.length ? "" : text.replace(EIN_TAG, "").replace(/[.\s]+$/u, "");
   if (!name) return { halt: "Welches Material fehlt? Zum Beispiel: Melde Material als nicht erhalten: Signalhorn", zeilen };
   return { zeilen: [...zeilen, ["Nicht erhalten", name]], schritt: { porte: MA_TUER.MATERIAL, args: { sid: x.e.sid || null, weekTag: x.week.tag, block: x.e.block, tag: x.e.tag, datum: x.tag, beginn: txt(x.e.von) || null, baustelle: x.e.baustelle, artikel: name, artikelId: p ? p.artikelId || null : null, menge: p ? p.menge || null : null }, text: "Der Materialwirtschaft melden, dass es fehlt" } };
@@ -110,7 +110,11 @@ async function belegLesen(o) {
   return { zeilen, offen: ["Nach dem Ja wählst du das Foto oder die PDF aus. Ein gesendeter Beleg lässt sich nicht zurückholen."], schritt: { porte: MA_TUER.BELEG, args: { transaktionId: a.transaktionId, betrag, baustellen: a.baustellen || [] }, text: "Das Foto auswählen und den Tankbeleg senden" } };
 }
 
-const V = "^(?:bitte\\s+|kannst\\s+du\\s+|josan,?\\s+)*";
+/** « Schicht ist ok, ich komme » : la réponse de tous les jours à une Schicht ; la carte et son « Ja » suivent. Un « nicht », un retard ou une question : une autre phrase. */
+const KOMME = /^(?:(?:ja|jo|jup|ok|okay|klar|gut|alles\s+klar|passt)[\s,.!]+)*(?:(?:die|meine|der)\s+)?(?:schicht|plan)\b[^.?]*?\b(?:ist\s+)?(?:ok|okay|gut|klar|passt|in\s+ordnung|bestätigt|angenommen)(?![\p{L}])|^(?:(?:ja|ok|okay|klar|gut)[\s,.!]+)*ich\s+(?:komme|bin\s+da|bin\s+dabei|arbeite|nehme|mache)\b(?:\s+(?:heute|morgen|übermorgen|(?:am\s+)?(?:mon|diens|donners|frei|sams|sonn)tag|(?:am\s+)?mittwoch|zur|in\s+die|die|meine[rn]?|schicht|arbeit|auch|gerne?|pünktlich))+[\s.!]*$/iu;
+const KOMME_NICHT = /\?|\b(?:nicht|kein\S*|nie|aber|später|spät\S*|krank|tausch\S*|wann|wo|wer|ob|falsch|nur|statt|absag\S*|arzt)\b/iu;
+const V = "^(?:bitte\\s+|kannst\\s+du\\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\\s+)*";
+const JA_WORT = new RegExp(`${V}(?:bestätig|bestaetig)\\S*\\b.*\\b(?:schicht(?:en)?|woche(?:nplan)?|plan)\\b`, "iu");
 /** Dans l'ordre : la première qui reconnaît la phrase. */
 export const MA_GESTEN = Object.freeze([
   { id: "ma_krank", titel: "Krank melden", auftrag: "krank", re: new RegExp(`${V}(?:meld\\S*\\s+(?:mich|dass\\s+ich)\\b.*\\bkrank|sag\\S*\\b.*\\bdass\\s+ich\\b.*\\bkrank\\b|ich\\s+(?:bin|bleibe)\\b.*\\bkrank\\b|.*\\bkrankmeldung\\b.*(?:senden|schicken|einreichen))`, "iu"), lesen: antragLesen("krank") },
@@ -120,13 +124,13 @@ export const MA_GESTEN = Object.freeze([
   { id: "ma_abweichung", titel: "Abweichung melden", auftrag: "abweichung-melden", re: new RegExp(`${V}meld\\S*\\b.*\\babweichung\\b`, "iu"), lesen: abweichungLesen },
   { id: "ma_ist", titel: "Ist-Zeiten melden", auftrag: "ist-melden", re: new RegExp(`${V}(?:meld|trag|erfass|schreib)\\S*\\b.*\\b(?:ist-?\\s?zeit(?:en)?|arbeitszeit(?:en)?|stunden|zeiten)\\b`, "iu"), passt: (s) => !/\bfür\s+(?:alle|jeden|uns|das\s+(?:ganze\s+)?team|die\s+(?:leute|kolonne|mannschaft|anderen))\b/iu.test(s), lesen: istLesen },
   { id: "ma_beleg", titel: "Tankbeleg senden", auftrag: "tankbeleg-hochladen", re: new RegExp(`${V}(?:(?:lad|schick|send|reich)\\S*\\b.*\\b(?:tank)?(?:beleg|quittung)\\b|ich\\s+(?:will|möchte|muss)\\b.*\\btank(?:beleg|quittung)\\b.*(?:laden|schicken|senden|reichen|abgeben))`, "iu"), lesen: belegLesen },
-  { id: "ma_ja", titel: "Schicht bestätigen", auftrag: "schicht-bestaetigen", re: new RegExp(`${V}(?:bestätig|bestaetig)\\S*\\b.*\\b(?:schicht(?:en)?|woche(?:nplan)?|plan)\\b`, "iu"), lesen: jaLesen },
+  { id: "ma_ja", titel: "Schicht bestätigen", auftrag: "schicht-bestaetigen", re: { test: (s) => JA_WORT.test(s) || (KOMME.test(txt(s)) && !KOMME_NICHT.test(s)) }, lesen: jaLesen },
 ]);
 export const maGeste = (satz) => MA_GESTEN.find((g) => g.re.test(satz) && (!g.passt || g.passt(satz))) || null;
 /** Le brouillon du Mitarbeiter, ou `null` : une autre phrase. Même forme que ceux du bureau ; toujours « Ja » avant d'écrire. */
 export function maBefehl(satz, { welt = null } = {}, { STUFE, VERLAUF }) {
   const g = maGeste(satz); if (!g) return null; const platz = `${g.titel}: was passiert, steht auf der Karte`;
-  return { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: null, fremd: false, zu: welt && welt.ma && welt.ma.nurLesen ? NUR_LESEN : null }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Josan liest nach …" }],
+  return { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: null, fremd: false, zu: welt && welt.ma && welt.ma.nurLesen ? NUR_LESEN : null }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
     auftrag: { id: g.auftrag, titel: g.titel, stufe: STUFE.AUSFUEHREN, schritte: [{ porte: "", args: {}, text: platz }], vorschau: [platz, VERLAUF] } };
 }
 

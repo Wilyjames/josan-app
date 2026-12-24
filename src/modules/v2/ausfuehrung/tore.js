@@ -49,7 +49,7 @@ export const WEITERE_GESTEN = Object.freeze({
   // kraftstoff/geldAutopilot1214.js:38 + migration 20261214160200 : Lexoffice JAMAIS automatique.
   lexoffice_freigabe: { domaene: "geld", regel: "mensch", grund: "Tankbelege gehen nie automatisch an Lexoffice: jeden Beleg prüfen und selbst freigeben." },
   // une tâche humaine (demande à un fournisseur externe, à un profil) : jamais un envoi automatique.
-  aufgabe: { domaene: null, regel: "mensch", grund: "Aufgabe für einen Menschen: Josan schreibt nichts beim Anbieter." },
+  aufgabe: { domaene: null, regel: "mensch", grund: "Aufgabe für einen Menschen: Wily schreibt nichts beim Anbieter." },
 });
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -127,7 +127,7 @@ export function torPruefen(op, lage = {}, { recht, version = null, ja = null, an
   // 4. Niveau.
   const n = L.stufe(g.domaene);
   if (n == null) return r("vorschlag", "Stufe nicht gelesen: nur Vorschlag.");
-  if (n <= AUTOPILOT_REGEL.VORSCHLAG) return r("vorschlag", `Stufe ${n}: Josan schlägt vor.`);
+  if (n <= AUTOPILOT_REGEL.VORSCHLAG) return r("vorschlag", `Stufe ${n}: Wily schlägt vor.`);
   // 5. Accord.
   const kritisch = (op && (op.kunde || op.art === "unumkehrbar")) || g.regel === "einspruch";
   if (n === AUTOPILOT_REGEL.NACH_JA) {
@@ -141,7 +141,7 @@ export function torPruefen(op, lage = {}, { recht, version = null, ja = null, an
   }
   const e = empfaengerSperre(op, g, lage);   // concept:v2_empfaenger_pruefung_1220 : AVANT l'exécution ; clé AUS → null, rien ne change
   if (e && !e.ok) return r("vorschlag", `${e.text}: nur Vorschlag.`);
-  return r("allein", (lage && lage.karte && lage.karte["fix:v2_sprache_1219"] === "an") ? `Stufe ${n}: Josan führt den bestehenden Schritt aus.` : `Stufe ${n}: Josan führt den bestehenden Geste aus.`, e ? { empfaenger: e.an } : {});   // fix:v2_sprache_1219 (E-L3 ; AUS : à l'octet)
+  return r("allein", (lage && lage.karte && lage.karte["fix:v2_sprache_1219"] === "an") ? `Stufe ${n}: Wily führt den bestehenden Schritt aus.` : `Stufe ${n}: Wily führt den bestehenden Geste aus.`, e ? { empfaenger: e.an } : {});   // fix:v2_sprache_1219 (E-L3 ; AUS : à l'octet)
 }
 
 /** concept:v2_empfaenger_pruefung_1220 (C3 20.12, concept 14.5 Terrain) : le destinataire réel et son remplaçant, contrôlés juste

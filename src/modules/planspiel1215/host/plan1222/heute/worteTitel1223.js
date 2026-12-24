@@ -41,7 +41,7 @@ export const TITEL_1223 = Object.freeze({
   "Datierte Kondition (Grundlohn, fester Satz, Zusatz) mit gültig ab setzen": "Lohnbedingung mit Startdatum eintragen",
   "Datierte Kondition / Lohnkonfig geändert: Lohnmotor nachziehen, geschlossene Monate schützen": "Lohnbedingung geändert: Lohn neu rechnen, abgeschlossene Monate bleiben",
   "Dauerauftrag auf dem Gerät: anlegen, vorbereiten, verbuchen": "Wiederkehrenden Auftrag anlegen und ausführen",
-  "Dauerauftrag des Assistenten: Server bereitet zur Fälligkeit vor, wartet auf Ja": "Wiederkehrender Auftrag an Josan: rechtzeitig vorbereitet, wartet auf dein Ja",
+  "Dauerauftrag des Assistenten: Server bereitet zur Fälligkeit vor, wartet auf Ja": "Wiederkehrender Auftrag an Wily: rechtzeitig vorbereitet, wartet auf dein Ja",
   "Demo laden — Module säen": "Übungsdaten laden",
   "Demo-Glocke befüllen": "Übungsmeldungen anlegen",
   "Demo-Start": "Übung starten",

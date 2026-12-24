@@ -23,7 +23,7 @@ export const SERVER_JOBS_VON_HAND = Object.freeze({
 export const SERVER_JOBS = Object.freeze([
   "au-fehlt-server", "aufbewahrung-inventar", "bestaetigung-ep-erinnern", "dokumente-ablauf", "dokumente-blob-nachzug", "erinnerungen-verarbeiten", "event-log-partitionen", "fuhrpark-adac",
   "fuhrpark-fristen", "fuhrpark-fs-60", "fuhrpark-glocken", "fuhrpark-tuev-60", "g6-event-log-pflege", "geld-lexoffice-auto-abgleich",
-  "geld-lexoffice-auto-freigabe", "komm-autopilot-1214", "kraftstoff-lexoffice", "kv-spiegel-fehler-alarm", "l1-abgelehnt-ohne-ersatz",
+  "geld-lexoffice-auto-freigabe", "komm-autopilot-1214", "kraftstoff-lexoffice", "ks-schaetz-waechter", "kv-spiegel-fehler-alarm", "l1-abgelehnt-ohne-ersatz",
   "l2-fristen-glocken", "l3-klaerung-fristen", "ln-mail", "ln-offenbach-ln-fehlt", "ma-fristen-glocken", "material-bestand", "material-miete-ende",
   "n3-bg-frist", "n3-fz-tuev-sortie", "n3-ln-kw-fehlt-alle", "n3-lv-verbrauch", "netz-perf-weiter", "notifications-gelesen-purge",
   "notify-auto-taeglich", "papierkorb-frist", "planungsfall-offen-erinnern", "psa-ausgabe-erinnern", "push-abo-erinnerung", "push-uhr",
@@ -34,13 +34,13 @@ export const SERVER_JOBS = Object.freeze([
   "abwesenheit-abgleich-server", "josan-wachen", "ketten-medizin-kopie-weg", "netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "signale-faelle-zu", "signale-faelle-zu-2",
   "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung", "v2-sicht-audit-purge", "zwilling-vertretung-rechte-1223",
   // 24.12, Zug 25 : posés avec 20261224005600, 005700, 005900, 006100, 006300
-  "server-heilung-lauf", "server-heilung-waechter", "zwilling-nachpruefung", "sicherung-waechter", "dok-glocken-geregelt", "zwilling-ausfall-abgleich", "zwilling-ereignis-ausgang",
+  "server-heilung-lauf", "server-heilung-waechter", "zwilling-nachpruefung", "sicherung-waechter", "dok-glocken-geregelt", "zwilling-ausfall-abgleich", "zwilling-ereignis-ausgang", "glocken-rest-geregelt",
   ...Object.keys(SERVER_JOBS_VON_HAND),
 ]);
 
 /** Les jobs des migrations du dépôt PAS ENCORE posées (24.12, Zug 25 : aucun). Nommés ici (registre exact), pas encore montrés : l'écran dirait
  *  « nicht eingeplant » pour un job qui n'existe pas. Après la pose : les passer dans SERVER_JOBS et JOB_NAMEN. */
-export const SERVER_JOBS_NOCH_NICHT = Object.freeze(["glocken-rest-geregelt"]);   // 24.12 : 20261224007100
+export const SERVER_JOBS_NOCH_NICHT = Object.freeze([]);
 
 /** Jobs planifiés seulement si pg_cron existait déjà (juillet) et jamais rattrapés : leur fonction est menée par un autre job
  *  (enquête cron 18.12, docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc signale1216/cron-emetteurs-1218). */
@@ -58,7 +58,7 @@ const BEREICH_NACH_NAME = [
   [/^(fuhrpark-|n3-fz-|signale-v2-fuhrpark)/, "Fuhrpark"],
   [/^(material-|psa-|aufbewahrung-inventar)/, "Material"],
   [/^unterkunft-/, "Unterkunft"],
-  [/^(kraftstoff-|geld-|zuordnung-)/, "Kraftstoff und Geld"],
+  [/^(kraftstoff-|geld-|zuordnung-|ks-)/, "Kraftstoff und Geld"],
   [/^(ln-|n3-ln-|n3-lv-|signale-v2-ln-)/, "Leistungsnachweise"],
   [/^(ma-|dok-|dokumente-|au-|n3-bg-)/, "Personal und Dokumente"],
   [/^(bestaetigung-|planungsfall-|team-anforderung-|abwesenheit-|l[123]-)/, "Planung"],
@@ -70,7 +70,7 @@ export const bereichVonJob = (name) => (BEREICH_NACH_NAME.find(([re]) => re.test
 /** Ce qui ne tourne QUE dans un navigateur ouvert (preuve : la ligne de code). */
 export const BROWSER = Object.freeze([
   { id: "kompass", quelle: "kompass", text: "Kompass-Prüfungen (Regeln, die ein offener Browser misst und meldet)", bereich: "alle Bereiche",
-    beleg: "src/modules/zwillingZustand/zustand.js:157" },
+    beleg: "src/modules/zwillingZustand/zustand.js:158" },
   { id: "assistent", quelle: "assistent", text: "Befunde der Assistenten", bereich: "alle Bereiche", beleg: "src/modules/zwillingZustand/laden.js:50" },
   { id: "vernetzung-faellig", quelle: null, text: "Fällige Vernetzungs-Aufträge ausführen", bereich: "Zwilling und Vernetzung",
     beleg: "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx:26", hinweis: "Der Server macht sie fällig (vernetzung-tick); ausgeführt werden sie erst, wenn jemand „Mein Überblick“ öffnet." },

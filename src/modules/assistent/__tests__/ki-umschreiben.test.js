@@ -92,7 +92,7 @@ describe("④ ⑤ le fil de l'assistant", () => {
       handbuchStatt: () => handbuchAntwort(q, { erkannt: false }, "de") });
     return { faden, aufrufe };
   };
-  it("la phrase reformulée repart au moteur local, à la place du « Josan denkt nach »", async () => {
+  it("la phrase reformulée repart au moteur local, à la place du « Wily denkt nach »", async () => {
     const { faden, aufrufe } = await lauf(async () => ({ satz: "Wer arbeitet übermorgen?" }));
     expect(faden[0].denkt).toBe(true);
     expect(aufrufe).toEqual([{ frage: "Wer arbeitet übermorgen?", opt: { ohneKi: true, kiSatz: { satz: "Wer arbeitet übermorgen?", frage: "Gib mir mal die Leute von übermorgen" }, ersetzt: "a1" } }]);

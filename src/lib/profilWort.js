@@ -1,0 +1,2 @@
+// Le nom affiché de chaque profil, seul : la ville le lit sans embarquer roles.js (droits, paie).
+export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",teamleiter:"Teamleiter",einsatzleiter:"Einsatzleitung",statistiker:"Statistiker",kraftstoff:"Kraftstoff",fuhrpark:"Fuhrpark",verwaltung:"Verwaltung",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management",projektmanager:"Projektmanager",unterkunft:"Unterkunft",fahrgemeinschaft:"Fahrgemeinschaft",qm:"Qualitätsmanagement"};

@@ -189,7 +189,10 @@ export function anzeigeEcht(v, a, bedarf = null, l = null) {
     gruende: m.gruende.filter((g) => g.code !== "QUELLE_NICHT_GELESEN").map((g) => grundOhneId(g, a.eingabe.bedarfe, segmentText)), fehlend: m.fehlend.map((f) => `${f.anzahl} × ${f.funktion}`), quellen: { ...m.quellen },
     tag: segmentText(v.segment), team: b ? `Team ${b.posten.map((p0) => funktionR2(p0.funktion)).join(" + ")}` : "",   /* R2 (COORD) : « Team 300 RV + 100 SI », l'écriture officielle */ zeile: zustandZeile(m),
     ...(a.bestaetigt && a.bestaetigt[v.engagementId] ? { bestaetigt: { ...a.bestaetigt[v.engagementId] } } : {}),
-    ...(p ? { domaenen: { ...vg.domaenen }, v1: v1Zeile(l.v1, v.engagementId) } : {}), ...(v.detail && Array.isArray(v.detail.teams) ? { planTeams: v.detail.teams.map((t) => ({ posten: (Array.isArray(t && t.posten) ? t.posten : []).map((x) => ({ fest: !!(x && x.fest === true) })) })) } : {}),   // R2 R-6 : le plan de la Schicht pour la Lage (drapeaux « tenu par le plan » seulement, aucun nom)
+    ...(p ? { domaenen: { ...vg.domaenen }, v1: v1Zeile(l.v1, v.engagementId) } : {}), ...(v.detail && Array.isArray(v.detail.teams) ? { planTeams: v.detail.teams.map((t) => ({ posten: (Array.isArray(t && t.posten) ? t.posten : []).map((x) => ({ fest: !!(x && x.fest === true) })) })) } : {}),
+    // JUMEAU-2 (24.12.2026) : le COMPTE du plan, à côté des équipes. Un rôle sans le détail des équipes (verdiktRolle1220.js retire `planTeams`) garde ces deux nombres :
+    // la Lage disait « Posten im Plan: nicht gelesen » et « Bedarfsdeckung: nicht gemessen » alors que le plan est lu. Aucune équipe, aucune personne.
+    ...(v.detail && Array.isArray(v.detail.teams) && v.detail.teams.every((t) => t && Array.isArray(t.posten)) ? { planZahl: { offen: v.detail.teams.flatMap((t) => t.posten).filter((x) => !(x && x.fest === true)).length, voll: v.detail.teams.flatMap((t) => t.posten).every((x) => x && x.fest === true) } } : {}),   // R2 R-6 : le plan de la Schicht pour la Lage (drapeaux « tenu par le plan » seulement, aucun nom)
   };
 }
 // SELBST (19.12, revue du delta R2) : aucun id ni code brut en texte. Tout ce fichier ne tourne que sous concept:v2_echte_daten_1217

@@ -14,7 +14,7 @@
 //  n'est calculé ici : la garde dit seulement si les entrées sont là.
 // ============================================================
 
-import { quellenText } from "../../lib/quellenText.js";
+import { quellenText } from "../../lib/quellenText.js"; import { SATZ_OHNE_RECHT, satzOhneRecht } from "./satzUngelesen.js";
 
 export const ABZUG_SPERRE_FEHLER = "Abzüge nicht geladen — Freigabe, Export und Abschluss gesperrt, sonst fehlten Vorschuss-, Kraftstoff- und Fuhrpark-Abzüge. Seite neu laden.";
 export const ABZUG_SPERRE_LAEDT = "Abzüge werden geladen — gleich noch einmal versuchen.";
@@ -57,7 +57,7 @@ export const planFrueherText = (kw = "") => `Eine frühere Woche im Wochenplan i
 export function lohnSperreVon({ abzug = null, leseFehler = null, azk = null, laedt = false, gefallen = null, planFehlt = false, planKw = "" } = {}) {
   if (planFehlt) return { art: "fehler", text: planSperreText(planKw), detail: "" };
   if (abzug && abzug.art === "fehler") return abzug;
-  if (leseFehler) return { art: "fehler", text: grundlageFehlerText(gefallen && gefallen.length ? gefallen : [leseFehler.key]), detail: leseFehler.key || "", benannt: true };
+  if (leseFehler) return leseFehler.key === "state:lohnsaetze" && satzOhneRecht() && !(gefallen || []).some((k) => k !== "state:lohnsaetze") ? { art: "fehler", text: SATZ_OHNE_RECHT, detail: "", benannt: true } : { art: "fehler", text: grundlageFehlerText(gefallen && gefallen.length ? gefallen : [leseFehler.key]), detail: leseFehler.key || "", benannt: true };
   if (azk && azk.art === "fehler") return { art: "fehler", text: GRUNDLAGE_SPERRE_FEHLER, detail: azk.detail || "" };
   if (abzug) return abzug;
   return azk || laedt ? { art: "laedt", text: GRUNDLAGE_SPERRE_LAEDT } : null;

@@ -30,6 +30,7 @@ import { ansichtenVon } from "../../../lib/roles.js";
 import { lohnBeiDir } from "../ablaeufe/lohnSchalter.js";
 import { useLohnMonat } from "../ablaeufe/lohnSicht.js";
 import { qmInfoAn } from "../../audit/qmInfo.js";
+import { stadtVerlangt } from "../../planspielFassung/vorbereiten/stadtDateien.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
 const QmTafel = faul(() => import("../../audit/components/QmTafel.jsx"));   // A2 1223 : seulement chez le Quality Manager, sous sa clé
@@ -45,7 +46,7 @@ async function rpc(name, args) {
 }
 const PORTEN = {
   unklarLesen: () => rpc("zwilling_auftrag_unklar_lesen", {}), unklarKlaeren: (id, wie) => rpc("zwilling_auftrag_unklar_klaeren", { p_id: id, p_wie: wie }),
-  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: (profil) => (hatRecht("ansicht.entscheidungen", profil) ? <EntscheidungenNeu profil={profil} /> : null),   // dieselbe Liste wie der Schirm « Entscheidungen » ; das alte Formular bleibt unter « Alle Funktionen und Abläufe »
+  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} nachGeste={() => { zustandNeuLesen(); }} />, entscheidung: (profil) => (hatRecht("ansicht.entscheidungen", profil) ? <EntscheidungenNeu profil={profil} /> : null),   // dieselbe Liste wie der Schirm « Entscheidungen » ; das alte Formular bleibt unter « Alle Funktionen und Abläufe »
  
   dossier: { an: () => fassungGesteAn(), hat: (e, profil) => dossierLaden().then((m) => m.istEntscheidung(e.id, profil)), zeigen: (id, profil, zu) => <DossierEinzeln id={id} profil={profil} onSchliessen={zu} /> },
   // gesteOeffnen refuse cette adresse (« schon da » : il est écrit pour le Planspiel) ; même geste que son repli
@@ -162,6 +163,7 @@ function useAuftraege(profil, porten, gelesenAm) {
 }
 
 export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
+  useEffect(() => stadtVerlangt(profil), [profil]);
   const lohnS = useLohnStand(), useL = porten.useListe, roh = useL(profil), stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), gelesenAm = (stand && stand.gelesenAm) || null;
   const A = useAuftraege(profil, porten, gelesenAm), [standFehlt, setStandFehlt] = useState(false);
   useEffect(() => {

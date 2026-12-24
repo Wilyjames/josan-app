@@ -619,7 +619,7 @@
   {
    "id": "D1.app.assistentMeldung",
    "quelle": "D1",
-   "titel_de": "Meldung über den Josan-Assistenten senden",
+   "titel_de": "Meldung über Wily senden",
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Ja » — AssistentFrage src/legacy/App.jsx:5969 ; src/modules/assistent/components/RueckmeldungLeiste.jsx:38",
@@ -653,7 +653,7 @@
   {
    "id": "D1.app.assistentPlan",
    "quelle": "D1",
-   "titel_de": "Einplanung über den Josan-Assistenten",
+   "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:104",
@@ -1076,7 +1076,7 @@
   {
    "id": "D1.app.josanHandeln",
    "quelle": "D1",
-   "titel_de": "Josan im Plan handeln lassen",
+   "titel_de": "Wily im Plan handeln lassen",
    "ereignis": {
     "art": "eingabe",
     "was": "clic — JosanTiroir › AssistentFrage — src/legacy/App.jsx:6156",
@@ -2667,7 +2667,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -2761,7 +2761,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -3077,7 +3077,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -3247,7 +3247,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -3351,7 +3351,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanSendenZeile — src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:73",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -3492,7 +3492,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -5427,7 +5427,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:764",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:774",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5435,7 +5435,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:764"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:774"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -5447,12 +5447,12 @@
      "geste": "einsatzsteuerung.relaisSchicken",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen › Prüfen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:352"
     }
    ],
    "endSignal": {
     "was": "cloche question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:352",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5472,7 +5472,7 @@
    "titel_de": "Schicht-Detail und Nachweis vorbereiten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Josan » — Wochenplan › Baustellenkasten (BaustelleEigentum src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:48, monté App.jsx:9908 → setKastenEigentum)",
+    "was": "clic · « Wily » — Wochenplan › Baustellenkasten (BaustelleEigentum src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:48, monté App.jsx:9908 → setKastenEigentum)",
     "beleg": "src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:59",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -5505,7 +5505,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan › Plan senden",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -5585,7 +5585,7 @@
      "geste": "einsatzsteuerung.kastenAusSatzAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:327"
     },
     {
      "geste": "einsatzsteuerung.zelleNameWaehlen",
@@ -5597,7 +5597,7 @@
      "geste": "einsatzsteuerung.planAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan › Plan senden",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135"
     }
    ],
    "endSignal": {
@@ -6876,7 +6876,7 @@
    "titel_de": "Schicht absagen (Kann nicht)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:554",
+    "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:555",
     "beleg": "src/modules/maDesign2/plan/planGesten.js:62",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -6910,8 +6910,8 @@
    "titel_de": "Wochenplan beantworten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Noch unsicher » — Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:391",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:496",
+    "was": "clic · « Noch unsicher » — Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:392",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:497",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6919,18 +6919,18 @@
      "geste": "maDesign2.schichtUnsicher",
      "profil": "mitarbeiter",
      "ecran": "Plan",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:496"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:497"
     },
     {
      "geste": "maDesign2.schichtBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Plan",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:497"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:498"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:conf2 (useBestaetigung.antworten) (aucun signal hors écran)",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:497",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:498",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -7026,7 +7026,7 @@
    "titel_de": "Fahrgemeinschaft beantworten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:520",
+    "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:521",
     "beleg": "src/modules/maDesign2/plan/planGesten.js:166",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7062,8 +7062,8 @@
    "titel_de": "Schichttag durchführen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:777",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:781",
+    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:778",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:782",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7071,7 +7071,7 @@
      "geste": "maDesign2.psaBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Plan · PSA & Sicherheit",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:781"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:782"
     },
     {
      "geste": "maHeute.ichBinVorOrt",
@@ -7089,13 +7089,13 @@
      "geste": "maDesign2.istZeitErfassen",
      "profil": "mitarbeiter",
      "ecran": "Plan · Nach der Schicht",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:750"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:751"
     },
     {
      "geste": "maDesign2.lnHochladen",
      "profil": "mitarbeiter",
      "ecran": "Plan · LN hochladen",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:883"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:884"
     }
    ],
    "endSignal": {
@@ -7431,7 +7431,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "evenement:plan_gesendet · « Plan an alle senden » — Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7439,12 +7439,12 @@
      "geste": "projekte.planLvGlockeSenden",
      "profil": "einsatzleiter",
      "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:notificationsRepository.sendeAlle (planGesendetMelden → planLvMelden, src/modules/zwillingRegler/q5t7/planLv.js:119, sous zwilling:q5_t7_1213) (aucun signal hors écran)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:138",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -7620,7 +7620,7 @@
    ],
    "endSignal": {
     "was": "bautagebuch_eintraege écrit ; une Behinderung sonne dispo:einsatzleiter",
-    "beleg": "src/modules/bautagebuch/repository.js:61"
+    "beleg": "src/modules/bautagebuch/repository.js:62"
    },
    "weiter": [
     "D2.bautagebuch.freigabe"
@@ -7645,7 +7645,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche Behinderung (endSignal de D2.bautagebuch.eintrag) ou ouverture du livre",
-    "beleg": "src/modules/bautagebuch/repository.js:61"
+    "beleg": "src/modules/bautagebuch/repository.js:62"
    },
    "schritte": [
     {
@@ -9516,7 +9516,7 @@
    ],
    "endSignal": {
     "was": "étape suivante « offen » chez son porteur, ou dossier fertig à la dernière étape",
-    "beleg": "src/modules/tagesbericht/ablaufRepository.js:211"
+    "beleg": "src/modules/tagesbericht/ablaufRepository.js:212"
    },
    "weiter": [
     "D2.tagesbericht.ablaufEinrichten",
@@ -11532,17 +11532,17 @@
   {
    "id": "D4.assistent.auftragMitJa",
    "quelle": "D4",
-   "titel_de": "Josan-Auftrag: Entwurf, Ja, Ausführung, Rückgängig",
+   "titel_de": "Wily-Auftrag: Entwurf, Ja, Ausführung, Rückgängig",
    "ereignis": {
     "art": "eingabe",
-    "was": "phrase tapée ou dictée dans le champ Josan, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:478"
+    "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:492"
    },
    "schritte": [
     {
      "geste": "assistent.entwurfVorbereiten",
      "profil": "einsatzleiter",
-     "ecran": "Josan › Unterhaltung",
+     "ecran": "Wily › Unterhaltung",
      "beleg": null
     },
     {
@@ -11571,7 +11571,7 @@
    ],
    "trous": [
     "Niveau 4 sans effet : vollHandeln.js:152 garde wartetAufJa à tout niveau ≥ 3 — brancher : à stufe ≥ 4 appeler auftragAusfuehren sans carte, avec délai d'opposition et Rückgängig",
-    "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Josan : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
+    "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Wily : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
     "Aucun départ sans phrase humaine (voir erkennung)"
    ],
    "niveau": {
@@ -11597,7 +11597,7 @@
     {
      "geste": "assistent.auftragAnnehmen",
      "profil": "einsatzleiter",
-     "ecran": "Josan › Aufträge",
+     "ecran": "Wily › Aufträge",
      "beleg": null
     }
    ],
@@ -11632,13 +11632,13 @@
     {
      "geste": "assistent.dauerauftragAnlegen",
      "profil": "einsatzleiter",
-     "ecran": "Josan › Heute",
+     "ecran": "Wily › Heute",
      "beleg": null
     },
     {
      "geste": "assistent.dauerauftragGetan",
      "profil": "einsatzleiter",
-     "ecran": "Josan › Heute → fil",
+     "ecran": "Wily › Heute → fil",
      "beleg": null
     }
    ],
@@ -11667,8 +11667,8 @@
    "titel_de": "Vorgeschlagene Geste aus einer Antwort ausführen",
    "ereignis": {
     "art": "eingabe",
-    "was": "réponse de Josan portant un geste",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:332"
+    "was": "réponse de Wily portant un geste",
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:336"
    },
    "schritte": [
     {
@@ -11699,11 +11699,11 @@
   {
    "id": "D4.assistent.lernen",
    "quelle": "D4",
-   "titel_de": "Josan lernt aus Rückmeldungen",
+   "titel_de": "Wily lernt aus Rückmeldungen",
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:907"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:924"
    },
    "schritte": [
     {
@@ -11741,8 +11741,8 @@
    "titel_de": "Frage an das zuständige Profil weitergeben",
    "ereignis": {
     "art": "signal",
-    "was": "refus de droit dans une réponse de Josan",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:665"
+    "was": "refus de droit dans une réponse de Wily",
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:682"
    },
    "schritte": [
     {
@@ -11784,7 +11784,7 @@
     {
      "geste": "assistent.szenarioSpeichern",
      "profil": "chefin",
-     "ecran": "Josan › réponse de domaine",
+     "ecran": "Wily › réponse de domaine",
      "beleg": null
     }
    ],
@@ -14168,7 +14168,7 @@
      "geste": "maDesign2.problemMelden",
      "profil": "mitarbeiter",
      "ecran": "Plan · Problem melden",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:848"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:849"
     }
    ],
    "endSignal": {
@@ -14201,8 +14201,8 @@
     },
     {
      "art": "eingabe",
-     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:830",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:848",
+     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:831",
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:849",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.maDesign2.problemNotfall"
     }
@@ -14981,7 +14981,7 @@
   {
    "id": "D4.smart.bilanzWochenbild",
    "quelle": "D4",
-   "titel_de": "Wochenbild der Josan-Bilanz festhalten",
+   "titel_de": "Wochenbild der Wily-Bilanz festhalten",
    "ereignis": {
     "art": "frist",
     "was": "ouverture de la Lage dans une nouvelle semaine",
@@ -15012,7 +15012,7 @@
    ],
    "niveau": {
     "regler": "{\"wo\":[],\"granularite\":\"aucun\"}",
-    "kette": "aucune suite : l'image est lue par la carte « Was hat Josan verhindert? »"
+    "kette": "aucune suite : l'image est lue par la carte « Was hat Wily verhindert? »"
    },
    "paie": false,
    "weitere_ereignisse": [
@@ -15096,14 +15096,14 @@
    "titel_de": "Dossier zu einer Entscheidung führen (Einsatzleitung)",
    "ereignis": {
     "art": "eingabe",
-    "was": "« Dossier öffnen » sur une phrase de Josan (bande ou Lage)",
+    "was": "« Dossier öffnen » sur une phrase de Wily (bande ou Lage)",
     "beleg": "src/modules/smart/components/JosanBand.jsx:98"
    },
    "schritte": [
     {
      "geste": "smart.dossierAnlegen",
      "profil": "einsatzleiter",
-     "ecran": "Lage / bande Josan › Dossier öffnen",
+     "ecran": "Lage / bande Wily › Dossier öffnen",
      "beleg": null
     },
     {
@@ -15160,7 +15160,7 @@
    "weitere_ereignisse": [
     {
      "art": "eingabe",
-     "was": "evenement:Dossier eines Fakts geöffnet — Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Josan-Band, cloche)",
+     "was": "evenement:Dossier eines Fakts geöffnet — Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Wily-Band, cloche)",
      "beleg": "src/legacy/App.jsx:4891",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.app.dossier"
@@ -15192,7 +15192,7 @@
   {
    "id": "D4.smart.kiSchalter",
    "quelle": "D4",
-   "titel_de": "KI-Modell für Josan ein- oder ausschalten (Chefin)",
+   "titel_de": "KI-Modell für Wily ein- oder ausschalten (Chefin)",
    "ereignis": {
     "art": "eingabe",
     "was": "interrupteur KI dans l'assistant",
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:686"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:703"
    },
    "schritte": [
     {
@@ -16498,7 +16498,7 @@
    "titel_de": "Aufgabe einer Abteilung zuweisen",
    "ereignis": {
     "art": "eingabe",
-    "was": "commande Zuweisen du panneau, ou phrase à Josan « Aufgabe zuweisen »",
+    "was": "commande Zuweisen du panneau, ou phrase à Wily « Aufgabe zuweisen »",
     "beleg": "src/modules/todo/components/AufgabePanel.jsx:309"
    },
    "schritte": [
@@ -16519,7 +16519,7 @@
    "suite_hors": [],
    "trous": [
     "Les niveaux 1 et 2 font la même chose, 4 ne fait rien de plus que 3 — brancher l'exécution seule",
-    "Le niveau n'est lu que par Josan, pas par le panneau AufgabePanel"
+    "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel"
    ],
    "niveau": {
     "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:91\",\"src/lib/assistent/wissen/vollHandeln.js:142\"],\"granularite\":\"ablauf\"}",
@@ -20856,14 +20856,14 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Frist läuft heute oder morgen ab",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:49"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:53"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwarnungMelden",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:189",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:207"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:211"
     }
    ],
    "endSignal": {
@@ -20889,20 +20889,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:397"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:401"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwocheSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:314"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:318"
     },
     {
      "geste": "leitstand.prognoseSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:342"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:346"
     },
     {
      "geste": "leitstand.gesamtSollAusLernen",
@@ -20913,7 +20913,7 @@
    ],
    "endSignal": {
     "was": "Soll gespeichert (zwilling_soll gesamt)",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:53"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:57"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23413,19 +23413,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Öffnen des Leitstands mit Karte Monat/Soll-Kaskade (keine Monatsfrist, kein Cron).",
-    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:168"
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:169"
    },
    "schritte": [
     {
      "geste": "leitstand.gesamtSollSetzen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:154",
-     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85"
+     "ecran": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:155",
+     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:86"
     }
    ],
    "endSignal": {
     "was": "Meldung „Gesamt-Soll gespeichert“",
-    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:87"
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:88"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24959,26 +24959,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2848"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2852"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2381",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2051"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2385",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2055"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2478",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1998"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2482",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2002"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2596",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2236"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2600",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2240"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
@@ -25007,7 +25007,7 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2075"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2079"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25624,26 +25624,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:120"
    },
    "schritte": [
     {
      "geste": "lohn.anomalienErkennen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:120",
      "beleg": "src/modules/lohn/pruefassistent.js:216"
     },
     {
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:120",
      "beleg": "src/modules/lohn/pruefassistent.js:612"
     },
     {
      "geste": "lohn.pruefungMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:137",
-     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109"
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:148",
+     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:120"
     }
    ],
    "endSignal": {
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2801) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2805) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
@@ -28609,7 +28609,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/modules/material/mieteGesten.js:77",
-    "beleg": "src/modules/material/repository.js:3369",
+    "beleg": "src/modules/material/repository.js:3370",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28617,30 +28617,30 @@
      "geste": "material.mieteSpeichern",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3369"
+     "beleg": "src/modules/material/repository.js:3370"
     },
     {
      "geste": "material.mieteRueckgabeBestaetigen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3431"
+     "beleg": "src/modules/material/repository.js:3432"
     },
     {
      "geste": "material.mieteArchivieren",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3498"
+     "beleg": "src/modules/material/repository.js:3499"
     },
     {
      "geste": "material.mieteWiederherstellen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3518"
+     "beleg": "src/modules/material/repository.js:3519"
     }
    ],
    "endSignal": {
     "was": "verlauf material_miete_wiederhergestellt",
-    "beleg": "src/modules/material/repository.js:3530",
+    "beleg": "src/modules/material/repository.js:3531",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -32670,6 +32670,7 @@
    "spuren": [
     "src/lib/altWeg1217.gen.json",
     "src/lib/assistent/gesprochenMehr.js",
+    "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
@@ -33593,6 +33594,7 @@
    "dateien": [
     "src/lib/altWeg1217.gen.json",
     "src/lib/assistent/gesprochenMehr.js",
+    "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",

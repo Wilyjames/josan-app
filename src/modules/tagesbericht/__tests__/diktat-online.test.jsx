@@ -140,7 +140,7 @@ describe("② sources", () => {
   const MODUL_DIR = fileURLToPath(new URL("../", import.meta.url));
   const lesen = (rel) => readFileSync(path.join(MODUL_DIR, rel), "utf8");
   const ohneKommentar = (q) => q.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
-  it("aucun son gardé ni envoyé par Josan : ni micro ouvert, ni enregistrement, ni requête ; seule écriture neuve : l'accord en ligne", () => {
+  it("aucun son gardé ni envoyé par Wily : ni micro ouvert, ni enregistrement, ni requête ; seule écriture neuve : l'accord en ligne", () => {
     for (const f of ["diktatOnline.js", "components/DiktatKnopf.jsx"]) {
       const q = ohneKommentar(lesen(f));
       expect(q, f).not.toMatch(/MediaRecorder|getUserMedia|AudioContext|new Blob|createObjectURL|indexedDB|sessionStorage|fetch\(|sendBeacon|WebSocket|XMLHttpRequest|supabase|\.rpc\(/);

@@ -28,7 +28,7 @@ const KARTE = '<div class="v2e"><div class="v2e-karte v2e-neu"><span class="v2e-
 const SCHIRM = {
   lageV2: ["lage", `<div data-anker="lage.tor">${KARTE}</div>`],
   lageOhneV2: ["lage", '<div data-anker="lage.tor"><section>Lage</section></div>'],
-  assistent: ["assistent", "<section>Josan-Assistent</section>"],
+  assistent: ["assistent", "<section>Wily</section>"],
   entscheidungen: ["entscheidungen", "<section>Entscheidungen</section>"],
   mzV2: ["mein_zwilling", `<div class="v2e"><div class="v2e-karte v2e-neu"><div class="v2mz-kopf">MZ</div></div></div>`],
   mzV1: ["mein_zwilling", "<section class=\"tb-mz\">Mein digitaler Zwilling</section>"],

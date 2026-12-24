@@ -21,7 +21,7 @@ vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.j
 const BERT = "00000000-0000-4000-8000-00000005b201";
 const F = "state:fuelreq";
 const WERTE = {
-  "app:stammdaten": { firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "bert-b", name: "Bert Brandt" }, { id: "carl-c", name: "Carl Cohn" }] },
+  "app:stammdaten": { firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "bert-b", name: "Bert Brandt" }, { id: "carl-c", name: "Carl Cohn" }] },
   [F]: {
     anfragen: [{ id: "an-c", maId: "carl-c", name: "Carl Cohn", status: "beleg_erhalten", betrag: 60, createdAt: "2026-12-07T07:00:00Z" },
       { id: "an-b", maId: "bert-b", name: "Bert Brandt", status: "ausgezahlt", betrag: 60, createdAt: "2026-12-07T07:05:00Z" },

@@ -6,7 +6,7 @@
 
 | Avant | AN |
 |---|---|
-| La phrase entendue par Vosk part telle quelle | quand Vosk doute (8 mots ou plus, ou des mots peu sûrs), la MÊME phrase est réécoutée par Whisper « small » sur l'appareil ; le texte de Vosk reste dans le champ pendant ce temps, avec la ligne « Wily hört bei diesem langen Satz genauer hin … » ; puis la phrase juste part |
+| La phrase entendue par Vosk part telle quelle | quand Vosk doute (8 mots ou plus, ou des mots peu sûrs), la MÊME phrase est réécoutée par Whisper « small » sur l'appareil ; le texte de Vosk reste dans le champ pendant ce temps, et « Wily hört genauer hin … » s'écrit à côté du micro ; puis la phrase juste part. « Fragen » ou Entrée : le texte affiché part tout de suite, la réécoute est abandonnée |
 | — | seulement sur un ordinateur (jamais sur un téléphone ou une tablette, jamais sous 8 Go de mémoire) |
 | — | le chargement (280 Mo, une fois) ne se fait JAMAIS seul : après une phrase longue, l'écran propose « Genaues Hören für lange Sätze laden, 280 MB, einmal » |
 | — | le son ne quitte pas l'appareil : le Worker refuse toute demande au réseau |

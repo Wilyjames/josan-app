@@ -14,7 +14,7 @@ const frage = (text, { weeks = [woche], antraege = [antrag], sonstige = [], file
 };
 afterEach(() => { KEYS.forEach(leseFehlerFrei); _planUngelesenVergessen(); });
 
-describe("Josan bei Panne", () => {
+describe("Wily bei Panne", () => {
   it("alles gelesen : die Zahl, ohne Zusatz", () => {
     const a = frage("Welche Anträge sind offen?");
     expect(a.kopf).toMatch(/^1 Antrag/); expect(a.grenze || "").not.toMatch(/nicht gelesen/);

@@ -12,6 +12,17 @@ export const zeilenStunden = (z) => (!z.monat ? "" : z.stunden ? `${tt("Mehr")}:
 export const zeilenFaelle = (zeilen, faelle, dringend = 0) => (zeilen ? `${zeilen} ${tt(zeilen === 1 ? "Zeile" : "Zeilen")}${dringend ? `, ${dringend} ${tt("dringend")}` : ""} · ${faelle} ${tt(faelle === 1 ? "Fall" : "Fälle")}` : "0");
 /** « · 2 auf später » : ce que la personne a reporté sort de la liste mais reste compté au menu ; la phrase explique l'écart. Des cas, comme au menu ; rien de reporté : rien. */
 export const spaeterFaelle = (vertagt) => { const n = Array.isArray(vertagt) ? faelleZahl(vertagt) : Number(vertagt) || 0; return n ? ` · ${n} ${tt("auf später")}` : ""; };
+/** CSS-BUERO (24.12.2026) : sous la phrase simple, seulement ce qu'elle ne dit pas : « 79 Fälle ». */
+export const nurFaelle = (faelle) => `${faelle} ${tt(faelle === 1 ? "Fall" : "Fälle")}`;
+/** Z0 (24.12.2026) — LA PHRASE SIMPLE au-dessus des nombres : les mêmes nombres que `zeilenFaelle` (des lignes, et celles qui pressent), dits en mots. `bestand` null : pas lu, rien. PUR. */
+export const einfachSatz = (bestand, { mitlesen = false } = {}) => {
+  if (!bestand) return ""; const n = Number(bestand.offen) || 0, rot = Math.min(n, Number(bestand.rot) || 0);
+  // JUMEAU-2 (24.12.2026) : rien n'est à cette personne, elle ne fait que voir : « Bei dir liegen 23 Sachen » et dessous « Dir selbst ist nichts zugeteilt » se contredisaient
+  if (mitlesen && n) return `${tt("Dir selbst ist nichts zugeteilt.")} ${n === 1 ? tt("Du siehst 1 Sache mit, zuständig sind andere.") : `${tt("Du siehst")} ${n} ${tt("Sachen mit, zuständig sind andere.")}`}${rot ? ` ${rot === 1 ? tt("Eine davon ist dringend.") : `${rot} ${tt("davon sind dringend.")}`}` : ""}`;
+  if (!n) return bestand.weitere ? "" : tt("Bei dir liegt gerade nichts.");
+  if (n === 1) return `${tt("Bei dir liegt 1 Sache.")} ${tt(rot ? "Sie ist dringend." : "Sie ist nicht dringend.")}`;
+  return `${tt("Bei dir liegen")} ${n} ${tt("Sachen")}. ${rot === 0 ? tt("Keine davon ist dringend.") : rot === n ? tt("Alle sind dringend.") : rot === 1 ? tt("Eine davon ist dringend: Fang dort an.") : `${rot} ${tt("davon sind dringend: Fang dort an.")}`}`;
+};
 export const zeilenKnopf = (z) => (z.monat ? "Lohn-Monat öffnen" : "Öffnen");
 /** L'écran du Lohn s'ouvre sur le mois de la ligne ; une autre ligne : rien. */
 export const zeileVorOeffnen = (z) => { if (z.gruppe && z.monat) lohnMonatWuenschen(z.monat); };

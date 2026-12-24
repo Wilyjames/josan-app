@@ -126,9 +126,31 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
       if (!offen.some((x) => x.text === k)) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: k, text: k });
     }
   }
-  for (const h of sicht.fehlt) if (PROFILE.includes(h.profil)) offen.push({ profil: h.profil, text: h.text.replace(/\.$/, "") });   // la feuille met elle-même le point
+  const fuerWen = L(sicht.klaeren).map((k) => k.text).find((x) => /^Zuerst die Abwesenheit von /.test(x));   // la feuille dit pour qui, comme la carte
+  for (const h of sicht.fehlt) if (PROFILE.includes(h.profil)) offen.push({ profil: h.profil, text: (fuerWen && /^Zuerst die Abwesenheit eintragen/.test(h.text) ? fuerWen : h.text).replace(/\.$/, "") });   // la feuille met elle-même le point
   const schichten = [...je.values()].filter((s) => s.personen.length || s.fahrzeug), da = new Set(schichten.map((s) => s.id));
   const bleibt = offen.filter((x) => !Array.isArray(x.ids) || x.ids.some((i) => da.has(i)));   // rien d'annoncé pour une Schicht qui ne part pas
   if (!schichten.length) return null;
   return { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf, titel: `Besserer Plan: ${sicht.titel}`.slice(0, 120), grund: sicht.warum || "", ...(stand ? { stand } : {}), schichten, offen: bleibt };   // « Warum » : la raison du moteur, pas le titre redit
 }
+
+/** Le lundi (JJJJ-MM-TT) du jour de Berlin. */
+export function montagHeute(jetzt = Date.now()) {
+  const d = new Date(`${heuteBerlin(jetzt)}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+export const heuteBerlin = (jetzt = Date.now()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(jetzt));
+const TAGE_KURZ = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+/**
+ *  24.12.2026 · Les Schichten sans personne ET sans fonction, à partir d'aujourd'hui (lib/planung/wochenVorschlag.js#schichtenOhneFunktion).
+ *  Le moteur ne peut pas les compter (sans fonction, pas d'heures ni de candidat) : la carte et Josan le disent, pour que « der beste Plan » ne se dise jamais complet à tort.
+ *  → null | { zahl, satz, zeilen:[« Fr 25.12. · 14:00–22:30 · Ort »] }
+ */
+export function ohneFunktionSicht(posten, { heute = heuteBerlin() } = {}) {
+  const l = L(posten).filter((p) => p && p.ohneFunktion && (!p.datum || p.datum >= heute));
+  if (!l.length) return null;
+  const tag = (iso) => { const d = new Date(`${iso}T12:00:00Z`); return Number.isNaN(d.getTime()) ? "" : `${TAGE_KURZ[d.getUTCDay()]} ${iso.slice(8, 10)}.${iso.slice(5, 7)}.`; };
+  return { zahl: l.length, satz: `${l.length === 1 ? "1 Schicht hat" : `${l.length} Schichten haben`} ab heute niemanden und keine Funktion. Erst die Funktion eintragen, dann kann die App sie besetzen.`,
+    zeilen: l.map((p) => [p.datum ? tag(p.datum) : "", txt(p.uhrzeit), txt(p.baustelle) || "ohne Titel"].filter(Boolean).join(" · ")) };
+}
+

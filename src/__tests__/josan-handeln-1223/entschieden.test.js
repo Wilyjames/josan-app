@@ -14,10 +14,10 @@ const lauf = async (opt = {}, a = auf(), tueren = {}) => {
 };
 const wahl = (log) => josanWahlen(log, { jetzt: J });
 
-describe("un ordre de Josan est une décision", () => {
+describe("un ordre de Wily est une décision", () => {
   it("exécuté : une ligne, qui a dit oui, jamais la phrase", async () => {
     const { log } = await lauf({ wahl: true }); const w = wahl(log);
-    expect(w).toHaveLength(1); expect(w[0]).toMatchObject({ art: "josan", titel: "Mit Josan: Aufgabe zuweisen", von: "Einsatzleitung", stand: "ausgeführt", zurueck: null });
+    expect(w).toHaveLength(1); expect(w[0]).toMatchObject({ art: "josan", titel: "Mit Wily: Aufgabe zuweisen", von: "Einsatzleitung", stand: "ausgeführt", zurueck: null });
     expect(JSON.stringify(w)).not.toMatch(/Geheim|Muster/);
   });
   it("repris : la même décision, zurückgenommen", async () => {
@@ -48,6 +48,6 @@ describe("un ordre de Josan est une décision", () => {
     vi.doMock("../../lib/verlaufGanzAus.js", () => ({ verlaufGanzAus: () => false })); vi.doMock("../../lib/verlaufTabelle.js", async (o) => ({ ...(await o()), tabelleGezielt: async (q) => { gefragt.push(...q.aktionen); return { eintraege: log, abgeschnitten: false }; } }));
     const { teil } = await import("../../modules/planspielFassung/direkt/teile/entschieden.js"); const { kontextNeu } = await import("../../modules/planspielFassung/direkt/kontext.js");
     const E = (await teil.rechne(kontextNeu({ jetzt: J, profil: "chefin", sb: { rpc: async () => ({ data: [] }) } }))).ENTSCHIEDEN;
-    expect(gefragt).toEqual(expect.arrayContaining(["assistent_anfrage_gesendet", "assistent_auftrag_zurueckgenommen"])); expect(E.wahlen.map((x) => x.titel)).toEqual(["Mit Josan: Aufgabe zuweisen"]);
+    expect(gefragt).toEqual(expect.arrayContaining(["assistent_anfrage_gesendet", "assistent_auftrag_zurueckgenommen"])); expect(E.wahlen.map((x) => x.titel)).toEqual(["Mit Wily: Aufgabe zuweisen"]);
   });
 });

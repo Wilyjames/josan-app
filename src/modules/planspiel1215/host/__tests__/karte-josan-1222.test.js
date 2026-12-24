@@ -53,7 +53,7 @@ describe("la clé", () => {
   });
   it("la ville générée porte le bloc ; rien n'est écrit", () => {
     const lies = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
-    expect(lies("../planspiel.gen.js")).toMatch(/Frage an Josan/);
+    expect(lies("../planspiel.gen.js")).toMatch(/Frage an Wily/);
     for (const p of ["../../lesen/karteJosan1222.js", "../../../assistent/startFrage.js"]) expect(lies(p)).not.toMatch(/supabase|\.rpc\(|upsert|localStorage|sessionStorage|<select/);
   });
 });

@@ -222,7 +222,7 @@ export function MeineZieleTafel({ drole, ziele, anker = null, melden = null }) {
   const nichts = () => {};
   return (
     <>
-      <section className="sec">
+      <section className="sec" data-anker="todos.meine-ziele">
         <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
           <span className="sec-t">{tt("MEINE ZIELE")}</span>
         </div>

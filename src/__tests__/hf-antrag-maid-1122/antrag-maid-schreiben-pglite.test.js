@@ -38,7 +38,7 @@ const depot = (id, name) => ({ id, typ: "urlaub", name, status: "eingereicht", e
 
 beforeAll(async () => {
   db = await baseAufbauen({ ohne: [] });
-  await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+  await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt", email: "anna@test", tel: "1" }, { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2" }] });
   await setzen(db, KEY, []);
   await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value",

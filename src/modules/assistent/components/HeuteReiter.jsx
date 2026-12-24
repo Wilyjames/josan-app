@@ -92,7 +92,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
 
       {dauerKontoAn() ? <DauerKonto person={person} onVorbereiten={onKonto} busy={busy} /> : <section className="jah-teil" data-anker="assistent.heute.dauer">
         <h4 className="jah-h">{tt("Daueraufträge")}</h4>
-        <p className="jah-sub">{tt("Josan bereitet zur Zeit vor und wartet jedes Mal auf dein Ja.")}</p>
+        <p className="jah-sub">{tt("Wily bereitet zur Zeit vor und wartet jedes Mal auf dein Ja.")}</p>
         {dauer === null ? <p className="ja-stumm">{tt("Die Daueraufträge dieses Geräts sind nicht lesbar.")}</p> : null}
         {dauer && dauer.faellig.length ? (
           <ul className="jah-liste" data-anker="assistent.dauer.faellig">
@@ -131,8 +131,8 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
         ) : (Array.isArray(dauerListe) ? <p className="ja-stumm" data-anker="assistent.dauer.leer">{tt("Noch kein Dauerauftrag auf diesem Gerät.")}</p> : null)}
         {typeof onNeu === "function" && Array.isArray(dauerListe) ? (
           <div className="jah-neu" data-anker="assistent.dauer.neu">
-            <input className="inp" value={satz} placeholder={tt("Was soll Josan regelmäßig vorbereiten?")}
-              aria-label={tt("Was soll Josan regelmäßig vorbereiten?")} onChange={(e) => setSatz(e.target.value)} />
+            <input className="inp" value={satz} placeholder={tt("Was soll Wily regelmäßig vorbereiten?")}
+              aria-label={tt("Was soll Wily regelmäßig vorbereiten?")} onChange={(e) => setSatz(e.target.value)} />
             <JosanWahl className="jah-tag" value={tag} aria-label={tt("Tag")} onChange={(e) => setTag(e.target.value)}>
               {WOCHENTAGE.map((w, i) => <option key={w} value={String(i)}>{tt(w)}</option>)}
               <option value="t">{tt("Täglich")}</option>

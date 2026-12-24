@@ -9,7 +9,7 @@
 //
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js"; import { pflegt } from "../../lib/regelPflege.js"; import { nichtAllesGeladen } from "../../lib/planUngelesen.js"; import { faktenFuer } from "./abweichungTitel.js"; import { radarEinmal, radarVonGestern } from "./radarEinmal.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { inhaberFuer } from "./werKann1224.js"; import { pflegt } from "../../lib/regelPflege.js"; import { nichtAllesGeladen } from "../../lib/planUngelesen.js"; import { faktenFuer } from "./abweichungTitel.js"; import { radarEinmal, radarVonGestern } from "./radarEinmal.js";
 import { spaeterAn, spaeterOffen } from "../../lib/start1223/schlange.js"; import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
@@ -56,6 +56,7 @@ export function faktAlsEintrag(f, erreichbar) {
     objekte: Array.isArray(d.objekte) ? d.objekte : [],
     person: d.person || null, grund: null, stand: d.stand || null, betroffen: null,
     nichtGemessen: false,
+    ...(f.quelle === "netz" && Array.isArray(d.traeger) ? { traeger: d.traeger.map((x) => String(x || "")).filter(Boolean) } : null),   // JUMEAU-2 24.12 : qui porte ce pas, dit par le fait lui-même (miroir du serveur, 20261224008300)
     zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true, ...(d.quelle_fakt ? { quelleFakt: String(d.quelle_fakt), quelleRegel: String(d.quelle_regel || "") } : null),   // 23.12 : une pré-alerte nomme le fait dont l'échéance approche
   };
 }
@@ -117,7 +118,7 @@ export function messungAus(alle, welt, regeln, quelleLesen, inhaberVon) {
       ...(conceptResteAn() ? objektFuerFakt(e) : { objekt_art: e.sid ? "schicht" : e.baustelle ? "baustelle" : null, objekt_ref: e.sid || null }),
       titel: String(e.text || e.regel).slice(0, 300), daten,
       frist: e.frist && ISO.test(String(e.frist)) ? String(e.frist).slice(0, 10) : null,
-      schwere: e.schwere, inhaber: inhaberVon(e.regel), ...(e.medizinisch ? { medizinisch: true } : e.typUnbekannt ? { typUnbekannt: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
+      schwere: e.schwere, inhaber: inhaberFuer(e, inhaberVon(e.regel)), ...(e.medizinisch ? { medizinisch: true } : e.typUnbekannt ? { typUnbekannt: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
     });
   }
   return { gemessen, fakten };
@@ -137,7 +138,7 @@ export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms
   if (!messung || !messung.gemessen.length || nichtAllesGeladen()) return false;   // A4 24.12 : une lecture tombée → rien ne part ; le serveur fermait « LN fehlt » pour tous, faute de l'avoir relu ici
   GEMESSEN = messung; const a = abdruck(messung);
   if (a === letzterAbdruck && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
-  wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const eilt = gewachsen(messung);   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
+  wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const nachGeste = jetzt < gesteBis && !!tor && tor.liestNach === true; if (nachGeste) gesteBis = 0; const eilt = gewachsen(messung) || nachGeste;   /* JUMEAU-2 24.12 : après un geste de la personne (décision fermée), la mesure part en secondes comme un fait neuf */   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
   const warte = eilt ? Math.max(SOFORT_RUHE_MS, letzteZeit + SOFORT_ABSTAND_MS - jetzt) : Math.max(0, letzteZeit + MELDEN_MS - jetzt); if (eilt && sofortPlanen(warte, jetzt, planen)) return true;
   if (!zustandBeobachten.geplant) {
     zustandBeobachten.geplant = true;
@@ -160,7 +161,7 @@ export async function zustandJetztMelden() {
   } catch { MELDUNG = "fehler"; abgleichFehler(); nochEinmal(m); return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
+export function _zustandZuruecksetzen() { gesteBis = 0; clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
@@ -181,7 +182,7 @@ export function zustandFehltNoch(ids, stand = STAND) {
 }
 /** Z4 23.12 — la même question pour toute la dernière mesure d'ici : false = la file du serveur la connaît (ou rien de mesuré). */ export const eigenesFehltNoch = () => (GEMESSEN ? zustandFehltNoch(GEMESSEN.fakten.map((f) => f.id)) : false);
 // Z5 23.12 (fix:vorwarnung_eine_zeile_1223) — les préavis attendent que les cas soient publiés : avant eux, le serveur n'en voit aucun et n'en crée aucun.
-import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js"; import { katalogLernen, katalogSagt } from "../zwillingNeu/kern/katalogMerk.js"; import { eigeneSicht, fremdGemessen, mitEigenen } from "../zwillingNeu/kern/teilweise.js"; import { fuerAlle, NACHWEIS_REGELN, nameFuer } from "../zwillingNeu/kern/nachweisName.js";
+import { kurzHash } from "./kurzHash.js"; import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js"; import { katalogLernen, katalogSagt } from "../zwillingNeu/kern/katalogMerk.js"; import { eigeneSicht, fremdGemessen, mitEigenen } from "../zwillingNeu/kern/teilweise.js"; import { fuerAlle, NACHWEIS_REGELN, nameFuer } from "../zwillingNeu/kern/nachweisName.js";
 export const VORWARNUNG_WARTE_MS = 30 * 1000;   // personne ne publie (rien de mesuré) : ils partent quand même, d'autres ont pu publier
 let gemeldet = false, vorwarnung = null, vorwarnUhr = null;
 /** `melden` : la porte des préavis. AUS, ou sans état commun : tout de suite, comme hier. AN : après la première publication réussie, une fois. */
@@ -235,6 +236,10 @@ function sofortPlanen(warte, jetzt, planen) {
   planen(() => { if (nr !== sofortNr) return; sofortBis = Infinity; sofortZahl += 1; zustandJetztMelden(); }, Math.max(0, Math.min(warte, sofortBis - jetzt)));
   return true;
 }
+/** JUMEAU-2 24.12 — une personne vient de fermer une décision : la mesure qui en sort (sans ce fait) part en secondes, au lieu d'attendre la minute ;
+ *  la porte relit ensuite (nachMelden), la carte quitte donc l'écran tout de suite. Dix secondes pour que la file se recalcule ; sans changement : rien ne part. */
+let gesteBis = 0;
+export function zustandNachGeste({ jetzt = Date.now() } = {}) { gesteBis = jetzt + 10000; }
 /** 24.12 : l'écran sait que toutes les sources sont là : la mesure entière part maintenant, elle n'attend plus le silence. */
 export function messungIstGanz() { if (ABGLEICH !== "laeuft" || !wartend) return; sofortNr += 1; sofortBis = Infinity; sofortZahl += 1; zustandJetztMelden(); }
 // 24.12 (COORD2, en production) : refusée, tombée ou sans réponse, la publication laissait « wird gelesen … » pour toujours. La liste montre alors ce que l'appareil a mesuré.
@@ -261,7 +266,17 @@ export const abgleichStand = () => ABGLEICH;
  *  Il n'y est pas (droit, autre source) → elle reste. */
 export function ohneDoppelteWarnung(liste) {
   const da = new Set(liste.map((e) => String(e.id).toLowerCase()));
-  return liste.filter((e) => !e.quelleFakt || !(da.has(e.quelleFakt.toLowerCase()) || da.has(e.quelleFakt.replace(/^kompass:/, "").toLowerCase())));
+  return ohneZweitenArtikel(liste.filter((e) => !e.quelleFakt || !(da.has(e.quelleFakt.toLowerCase()) || da.has(e.quelleFakt.replace(/^kompass:/, "").toLowerCase()))));
+}
+/** Z0, 24.12.2026 (JUMEAU-2 : « Artikel fast aufgebraucht » trois fois sans nom, et « Lager fast leer: 6 » pour trois articles). Le Nachbestell-Radar (assistenten.js,
+ *  materialKonstate) et la règle `bestand_niedrig` disent le même article : la règle le nomme, le radar ne porte que son empreinte. La règle est dans la file → la ligne du
+ *  radar s'efface. Elle n'y est pas (clé éteinte, droit) → elle reste, avec le nom que son titre porte (« Nachbestellen · X »). */
+const RADAR_ARTIKEL = /^assistent:material_nachbestell_radar:artikel:([0-9a-f]{16})$/i, REGEL_ARTIKEL = /^bestand_niedrig:(.+)$/i;
+export function ohneZweitenArtikel(liste) {
+  if (!liste.some((e) => RADAR_ARTIKEL.test(String(e.id)))) return liste;
+  const genau = new Set(liste.map((e) => REGEL_ARTIKEL.exec(String(e.id))).filter(Boolean).flatMap((m) => [kurzHash(m[1]), kurzHash(m[1].toLowerCase())]));
+  return liste.filter((e) => { const m = RADAR_ARTIKEL.exec(String(e.id)); return !m || !genau.has(m[1].toLowerCase()); })
+    .map((e) => { const n = RADAR_ARTIKEL.test(String(e.id)) && !(e.objekte || []).length ? /^Nachbestellen · (.+)$/.exec(String(e.text || "")) : null; return n ? { ...e, objekte: [n[1]] } : e; });
 }
 
 /** Z2 (24.12.2026) — le serveur répond de nouveau (laden.js) : la mesure dont l'envoi était tombé repart, une seule fois, sans attendre la minute.

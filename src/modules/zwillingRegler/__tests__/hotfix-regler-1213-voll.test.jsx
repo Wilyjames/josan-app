@@ -54,8 +54,8 @@ describe("① le modèle des maillons", () => {
     const { gliederZiele, gliedTrend } = await import("../reglerPremium/modellVoll.js");
     const m = gliederZiele({}, {});
     expect(m.gemessen).toBe(0); expect(m.engpass).toBeNull();
-    expect(gliedTrend([0.9, 0.91])).toBeNull();
-    expect(gliedTrend([0.97, 0.96, 0.9, 0.88]).delta).toBe(-7.5);
+    expect(gliedTrend([0.9])).toBeNull(); expect(gliedTrend([0.9, 0.91])).toMatchObject({ delta: 1, wochen: 2 });   // 24.12.2026 (ordre du Chef, COORD 17:38) : la règle parle dès deux semaines
+    expect(gliedTrend([0.97, 0.96, 0.9, 0.88])).toMatchObject({ delta: -7.5, wochen: 4 });
   });
   it("Fristen : les réglées d'abord ; le modèle « <modell>#<nr> » n'a pas de valeur Standard ; verdict A/B", async () => {
     const { W } = await lade();

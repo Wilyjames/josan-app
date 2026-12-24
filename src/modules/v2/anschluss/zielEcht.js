@@ -59,12 +59,19 @@ export function echtesZiel(stand, { heute = "", L = null, kette = undefined } = 
   const bedingt = summe(l.g.jeEngagement, ids, "bedingt"), exponiert = summe(l.g.jeEngagement, ids, "exponiert");
   const rest = (m, x) => [m ? `${std(m)} unter Bedingungen` : "", x ? `${std(x)} nicht möglich` : ""].filter(Boolean).join(", ");
   const k = meisteStunden(l.g.personal.zuteilungen, ids);
-  let stoer = null, stoerBedingt = null;
+  let stoer = null, stoerBedingt = null, ihre = "";
   if (k) {
     const p = l.welt.personal || {};
     const g2 = gesamtPruefen({ ...l.welt, personal: { ...p, ressourcen: (p.ressourcen || []).filter((r) => r.id !== k.id),
       zuteilungen: (p.zuteilungen || []).filter((z) => z.ressourceId !== k.id) } });
     stoer = summe(g2.jeEngagement, ids, "bereit"); stoerBedingt = summe(g2.jeEngagement, ids, "bedingt");
+    // JUMEAU-3 (24.12.2026, COORD2 16:06 point 8) : « 932,5 Std. statt 932,5 Std. » ne disait pas pourquoi rien ne bouge. Le moteur reforme
+    // les équipes sans elle : la phrase dit dans combien de ses Schichten une autre personne peut tenir le poste, et dans combien non.
+    const sie = new Set((p.zuteilungen || []).filter((z) => z.ressourceId === k.id && ids.has(z.engagementId)).map((z) => z.engagementId));
+    const faellt = g2.jeEngagement.filter((x) => sie.has(x.engagementId) && x.minuten.exponiert > 0).length - l.g.jeEngagement.filter((x) => sie.has(x.engagementId) && x.minuten.exponiert > 0).length;
+    const n = sie.size, sch = (z) => `${z} ${z === 1 ? "Schicht" : "Schichten"}`;
+    ihre = faellt > 0 ? ` Sie steht in ${sch(n)}: ${faellt === n ? (n === 1 ? "sie" : "alle") : `${faellt} davon`} ${faellt === 1 ? "wäre" : "wären"} ohne sie nicht möglich.`
+      : ` Sie steht in ${sch(n)}: in ${n === 1 ? "ihr" : "allen"} kann eine andere Person den Posten halten, das ist noch zu bestätigen.`;
   }
   return {
     echt: true, uebung: false, kopie: true, gelesen: true,
@@ -73,7 +80,7 @@ export function echtesZiel(stand, { heute = "", L = null, kette = undefined } = 
       { id: "ziel", titel: "Angestrebt", wert: std(gefordert), gemessen: true, satz: `Heute bereit: ${std(bereit)}.${rest(bedingt, exponiert) ? ` Dazu ${rest(bedingt, exponiert)}.` : ""}` },
       kette === undefined ? NG_WOCHE : besteVergleichbareWoche(kette, { montag: l.von, angestrebtMinuten: gefordert }), NG_KUENFTIG,
       k ? { id: "stoerfall", titel: "Bei Störung · die Person mit den meisten Std. fällt aus", wert: std(stoer), gemessen: true,
-        satz: `Statt ${std(bereit)} bereit${bedingt || stoerBedingt ? `, unter Bedingungen ${std(stoerBedingt)} statt ${std(bedingt)}` : ""}; sie trägt ${std(k.minuten)} dieser Woche (angenommen, nichts geändert).` }
+        satz: `${stoer === bereit && stoerBedingt === bedingt ? "Die Stunden bleiben gleich" : `Statt ${std(bereit)} bereit${bedingt || stoerBedingt ? `, unter Bedingungen ${std(stoerBedingt)} statt ${std(bedingt)}` : ""}`}; sie trägt ${std(k.minuten)} dieser Woche (angenommen, nichts geändert).${ihre}` }
         : { id: "stoerfall", titel: "Bei Störung", wert: null, gemessen: false, satz: "Niemand ist in dieser Woche eingeteilt: nicht gemessen." },
     ],
   };

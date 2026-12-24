@@ -29,4 +29,10 @@ describe("R53", () => {
     expect(h.hinweise).toHaveLength(2); expect(h.hinweise[0]).toMatch(/43 von 176/); expect(h.nichtGelesen.map((x) => x.id)).toEqual(["kontoMa"]);
     const leer = { modell1222: { nichtGelesen: [] } }; expect(hinweiseImHaus(leer)).toBe(leer);
   });
+  it("la nouvelle ville : une phrase nue de l'ancien modèle ne contredit pas ce que le bâtiment a lu ; un motif, et sa propre liste, restent (K7, 24.12.)", () => {
+    const m = { quellenTexte: ["Einweisungen: nicht gelesen.", "Fahrten: nicht gelesen. Keine Antwort."], modell1222: { hinweise: [], nichtGelesen: ["Schulungen"] } };
+    expect(hinweiseImHaus(m, { ohneGrundWeg: true }).modell1222).toEqual({ hinweise: ["Fahrten: nicht gelesen. Keine Antwort."], nichtGelesen: ["Schulungen"] });
+    expect(hinweiseImHaus(m).modell1222.hinweise).toHaveLength(2);
+    const nackt = { quellenTexte: ["Live-Zustand: nicht gelesen."], modell1222: { nichtGelesen: [] } }; expect(hinweiseImHaus(nackt, { ohneGrundWeg: true })).toBe(nackt);
+  });
 });

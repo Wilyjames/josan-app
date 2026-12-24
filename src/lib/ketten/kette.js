@@ -383,6 +383,12 @@ export const schrittNeu = (code) => ({
   freigabe: null, ergebnis: null, refus: null, versuche: 0,
 });
 
+/** 24.12.2026 — LES ÉTAPES AJOUTÉES APRÈS COUP À UNE CHAÎNE. Un dossier ouvert avant elles ne les attend pas : fini, il reste fini.
+ *  Un oui peut encore les y ajouter (repository.js#freigeben) ; à partir de là, le dossier les attend comme les autres. */
+export const SPAETERE_SCHRITTE = Object.freeze(new Set(["fahrzeug_bereitstellen"]));
+/** Cette étape compte-t-elle dans ce dossier ? */
+export const schrittZaehlt = (kette, code) => !SPAETERE_SCHRITTE.has(txt(code)) || !!schrittStand(kette, code);
+
 /** L'état d'une étape dans cette chaîne, ou `null`. */
 export const schrittStand = (kette, code) =>
   (kette && liste(kette.schritte).find((s) => s.code === txt(code))) || null;
@@ -576,6 +582,7 @@ export function kettenVorschau(def, { darfBereich = null, sammelErlaubt = SAMMEL
 export function dossierAbschluss(def, kette, { beobachtet = null } = {}) {
   const offen = [], ungelesen = [];
   for (const d of liste(def && def.schritte)) {
+    if (!schrittZaehlt(kette, d.code)) continue;
     const st = schrittStand(kette, d.code);
     if (!st || st.stand !== "erledigt") { offen.push(d.code); continue; }
     // Une étape terminée dont la CONDITION ANNONCÉE n'est pas observée garde

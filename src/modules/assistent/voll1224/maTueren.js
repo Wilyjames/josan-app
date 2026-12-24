@@ -6,7 +6,7 @@
 import { nein, RUECKNAHME, txt } from "../handelnBueroHilfe.js";
 import { meine } from "./ma.js"; import { ma2Tueren } from "./ma2Tueren.js";
 
-const ZU = nein("nur_lesen", "Du siehst hier die App einer anderen Person. Josan schreibt in dieser Ansicht nichts.");
+const ZU = nein("nur_lesen", "Du siehst hier die App einer anderen Person. Wily schreibt in dieser Ansicht nichts.");
 const WEG = nein("schicht_weg", "Diese Schicht steht nicht mehr so in deinem Plan. Es ist nichts gesendet.");
 const melden = (fn) => Promise.resolve().then(fn).catch((e) => console.warn("[josan] ma", e));
 
@@ -20,7 +20,11 @@ export function maTueren(K) {
     const x = finde(a); if (!x) return WEG; const [{ schichtBestaetigen, antwortProjektion }, { wKey }, { queryClient }] = await Promise.all([import("../../bestaetigung/befehle.js"), import("../../bestaetigung/logic.js"), import("../../../data/queryClient.js")]);
     const { auswirkungen } = await schichtBestaetigen({ week: x.week, einsatz: x.e, name: x.e.name, status, grund });
     const p = antwortProjektion(auswirkungen, x.e); if (p && K.setConf) { const k = wKey(x.week.tag, p[1] || K.name); K.setConf((alt) => { const c = alt || {}; if (p[0]) return c[k] ? c : { ...c, [k]: new Date().toISOString() }; if (!c[k]) return c; const n = { ...c }; delete n[k]; return n; }); }
-    await queryClient.invalidateQueries({ queryKey: ["bestaetigung", x.week.tag] }); return { ok: true };
+    await queryClient.invalidateQueries({ queryKey: ["bestaetigung", x.week.tag] });
+    // MA-1 24.12 : « Ausgeführt » erst, wenn die Antwort wieder gelesen ist und so dasteht
+    const { MA_LESEN } = await import("./ma.js"), lies = () => MA_LESEN.maBestaetigung([x.week]).catch(() => null), da = (await lies()) || (await new Promise((r) => { setTimeout(r, 1200); }).then(lies));
+    if (!da) return nein("nicht_nachgelesen", "Deine Antwort ist abgeschickt, ich konnte sie aber noch nicht im Plan nachlesen. Schau bitte gleich auf die Schicht.");
+    return ((da.get(x.week.tag) || new Map()).get(x.e.id) || {}).st === status ? { ok: true } : nein("nicht_da", "Deine Antwort steht noch nicht im Plan. Bitte öffne die Schicht und antworte dort.");
   };
 
   // ---- les heures réelles : ce que `saveIst` (MaPlan) écrit, après les mêmes contrôles ----
@@ -78,7 +82,7 @@ export function maTueren(K) {
     maSchichtBestaetigen: tuer((a) => antwort(a, "bestaetigt")), maSchichtUnsicher: tuer((a) => antwort(a, "pendeln", RUECKNAHME)),
     maIstZeit: tuer(ist), maIstZeitZurueck: tuer(istZurueck), maAntragSenden: tuer(antrag), maAntragZurueck: tuer(antragZurueck),
     maMaterialFehlt: tuer(async (a) => { const r = await K.material.nichtErhaltenMelden({ sid: a.sid, weekTag: a.weekTag, block: a.block, tag: a.tag, datum: a.datum, beginn: a.beginn, baustelle: a.baustelle, artikel: a.artikel, artikelId: a.artikelId, menge: a.menge, person: K.name, wer: K.name, rolle: "mitarbeiter" }); return { ok: true, id: r && r.id, schon: !!(r && r.wiederholt) }; }),
-    maMaterialFehltZurueck: tuer(async (a) => { const e = a.ergebnis || {}; if (!e.id) return nein("unbekannt", "Diese Meldung findet Josan nicht mehr."); if (e.schon) return nein("schon_da", "Diese Meldung stand schon vorher da. Josan nimmt sie nicht zurück."); await K.material.nichtErhaltenZuruecknehmen(e.id, RUECKNAHME, K.name, { rolle: "mitarbeiter" }); return { ok: true }; }),
+    maMaterialFehltZurueck: tuer(async (a) => { const e = a.ergebnis || {}; if (!e.id) return nein("unbekannt", "Diese Meldung findet Wily nicht mehr."); if (e.schon) return nein("schon_da", "Diese Meldung stand schon vorher da. Wily nimmt sie nicht zurück."); try { await K.material.nichtErhaltenZuruecknehmen(e.id, RUECKNAHME, K.name, { rolle: "mitarbeiter", nurOffen: true }); } catch (x) { if (/inzwischen ausgegeben/.test(txt(x && x.message))) return nein("schon_bearbeitet", `${txt(x.message)}.`); throw x; } return { ok: true }; }),
     maAbweichung: tuer((a) => abweichung(a)), maAbweichungZurueck: tuer((a) => abweichung(a, true)), maTankbeleg: tuer(beleg), ...ma2Tueren(K, tuer),
     logEreignis: async (e) => { if (K.nurLesen) throw new Error("nur lesen"); const { logEreignis } = await import("../../../lib/verlauf.js"); return logEreignis(e); },   // la trace promise sur la carte (« Den Vorgang im Verlauf eintragen »)
   };

@@ -46,15 +46,50 @@ async function nachrichtLesen(o) {
 // ---- 4. une demande libre : au Teamleiter --------------------------------------------------------
 const DING = "handschuh\\S*|arbeitshose\\S*|hose\\S*|jacke\\S*|warnweste\\S*|weste\\S*|schuhe?|sicherheitsschuh\\S*|arbeitsschuh\\S*|stiefel|helm\\S*|brille|schutzbrille|gehörschutz|arbeitskleidung|kleidung|regenjacke|shirts?|t-shirts?|mütze|ausweis";
 async function anliegenLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = satz1(kahl(o.satz));
-  return { zeilen: [["Antrag", "Sonstiges"], ["Dein Anliegen", text], ["Kommt an", "Teamleitung"]], schritt: { porte: MA2_TUER.ANLIEGEN, args: { text: text.replace(/\.$/u, ""), ruf: rufNeu() }, text: "Dein Anliegen senden; die Antwort steht unter Anträge" } };
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = satz1(kahl(o.satz)), { einreichenAbteilungLabel } = await import("../../chat/einreichenZiel.js");   // les mêmes destinataires que le formulaire
+  return { zeilen: [["Antrag", "Sonstiges"], ["Dein Anliegen", text], ["Kommt an", einreichenAbteilungLabel("sonstiges")]], schritt: { porte: MA2_TUER.ANLIEGEN, args: { text: text.replace(/\.$/u, ""), ruf: rufNeu() }, text: "Dein Anliegen senden; die Antwort steht unter Anträge" } };
 }
 
-const kahl = (s) => txt(s).replace(/^(?:josan[,:]?\s+|bitte\s+|kannst\s+du\s+)+/iu, "").replace(/\s+bitte(?=[.!]*$)/iu, "");
+// ---- 5. une question au bureau (« Frag das Büro nach meinem Vertrag ») : une demande libre, la réponse revient sous Anträge ----
+const AN_BUERO = "(?:(?:im|das|die|den|der|dem|beim|bei|an|mal|bitte|doch)\\s+)*(?:büro|verwaltung|personal\\S*|lohn\\S*|disposition|dispo|einsatzleit\\S*|geschäftsführung|chef\\S*)";
+const FRAG = new RegExp(`^frag\\S*\\s+${AN_BUERO}(?:\\s+(?:mal|bitte|doch))*[,\\s:]+(nach|ob|wann|wie|warum|wieso|wo|was|wer|welche\\S*)\\s+(\\S.*)$`, "iu");
+export function bueroFrage(satz) {
+  const m = FRAG.exec(kahl(satz)); if (!m) return ""; const [kern, ...rest] = m[2].split(/:\s+/u), dazu = txt(rest.join(": ")), k = txt(kern).replace(/[\s.!?]+$/u, ""); if (!k) return "";
+  return `${m[1].toLowerCase() === "nach" ? `Ich habe eine Frage zu ${k}.` : `Ich möchte wissen, ${m[1].toLowerCase()} ${k}.`}${dazu ? ` ${satz1(dazu)}` : ""}`;
+}
+const klar = (s) => klein(s).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+async function frageLesen(o) {
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = bueroFrage(o.satz), { einreichenAbteilungLabel } = await import("../../chat/einreichenZiel.js");
+  const zeilen = [["Deine Frage", text], ["Kommt an", einreichenAbteilungLabel("sonstiges")]], da = (Array.isArray(M.antraege) ? M.antraege : []).find((a) => a && !a.deletedAt && !["genehmigt", "abgelehnt", "erledigt", "entfallen"].includes(txt(a.status)) && klar(a.detail || a.grund) === klar(text));
+  if (da) return { halt: "Diese Frage liegt schon beim Büro. Die Antwort kommt unter Anträge.", fertig: true, zeilen };
+  return { zeilen, schritt: { porte: MA2_TUER.ANLIEGEN, args: { text: text.replace(/\.$/u, ""), ruf: rufNeu() }, text: "Deine Frage an das Büro senden; die Antwort steht unter Anträge" } };
+}
+
+// ---- 6. « Sag mir jeden Abend, wo ich morgen arbeite » : un ordre permanent du compte ; la cloche dit la Schicht (migration 20261224009400) ----
+export const ABEND_SATZ = "Wo arbeite ich morgen?";
+const JEDEN = "(?:jeden\\s+(?:abend|tag)|jede\\s+nacht|täglich|abends|immer\\s+abends)", ARBEIT = "(?:wo|wann|ob|was|meine\\s+schicht|den\\s+plan)";
+const ABEND = new RegExp(`^(?:sag|schreib|schick|zeig|melde?|erinner|gib)\\S*\\s+(?:mir|mich)\\b(?=.*\\b${JEDEN}\\b)(?=.*\\b${ARBEIT}\\b)(?=.*\\b(?:morgen|nächsten\\s+tag|schicht|plan)\\b)`, "iu");
+const ABEND_AUS = new RegExp(`^(?:(?:sag|schreib|schick|melde?|erinner)\\S*\\s+(?:mir|mich)\\b.*\\b(?:nicht\\s+mehr|keine\\S*)\\b.*\\b(?:abend\\S*|täglich|morgen)\\b|(?:stopp\\S*|beend\\S*|hör\\S*)\\b.*\\b(?:abend\\S*|dauerauftrag)\\b)`, "iu");
+function abendZeit(s) { const m = /\b(?:um|gegen|ab)\s+(\d{1,2})(?:[:.]([0-5]\d))?(?:\s*uhr)?\b/iu.exec(s); if (!m) return "19:00"; let h = Number(m[1]); if (h >= 1 && h < 12 && !m[2] && /\babend/iu.test(s)) h += 12; return h > 23 ? null : `${String(h).padStart(2, "0")}:${m[2] || "00"}`; }
+async function abendLesen(o) {
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const uhr = abendZeit(kahl(o.satz)); if (!uhr) return { halt: "Diese Uhrzeit verstehe ich nicht. Zum Beispiel: Sag mir jeden Abend um 19 Uhr, wo ich morgen arbeite" };
+  const zeilen = [["Was", "Wo und wann du morgen arbeitest"], ["Wann", `jeden Tag um ${uhr} Uhr`], ["Wo", "in deiner Glocke, auch wenn die App zu ist"]], da = await o.lesen.maAbend(); if (!da) return { halt: "Deine Daueraufträge sind gerade nicht gelesen. Es wird nichts angelegt.", zeilen };
+  const gleich = da.find((x) => x.rhythmus && x.rhythmus.uhrzeit === uhr); if (gleich) return { halt: `Das läuft schon, jeden Tag um ${uhr} Uhr.`, fertig: true, zeilen };
+  return { zeilen, offen: da.length ? [`Bisher um ${txt(da[0].rhythmus && da[0].rhythmus.uhrzeit)} Uhr. Danach gilt nur noch ${uhr} Uhr.`] : [], schritte: [...da.map((x) => ({ porte: "dauerBeenden", args: { satz: ABEND_SATZ, rhythmus: x.rhythmus, ergebnis: { id: x.id } }, text: `Die alte Uhrzeit beenden: ${txt(x.rhythmus && x.rhythmus.uhrzeit)} Uhr` })), { porte: "dauerAnlegen", args: { satz: ABEND_SATZ, rhythmus: { taeglich: true, uhrzeit: uhr } }, text: `Jeden Tag um ${uhr} Uhr klingelt deine Glocke mit deiner Schicht von morgen` }] };
+}
+async function abendAusLesen(o) {
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const da = await o.lesen.maAbend(); if (!da) return { halt: "Deine Daueraufträge sind gerade nicht gelesen. Es wird nichts geändert." }; if (!da.length) return { halt: "Bei dir läuft keine tägliche Nachricht über deine Schicht." };
+  return { zeilen: [["Was", "Wo und wann du morgen arbeitest"], ["Bisher", `jeden Tag um ${txt(da[0].rhythmus && da[0].rhythmus.uhrzeit)} Uhr`]], schritte: da.map((x) => ({ porte: "dauerBeenden", args: { satz: ABEND_SATZ, rhythmus: x.rhythmus, ergebnis: { id: x.id } }, text: "Die tägliche Nachricht beenden" })) };
+}
+
+const kahl = (s) => txt(s).replace(/^(?:(?:josan|w[iy]l+(?:[iy]e?|ey))[,:]?\s+|bitte\s+|kannst\s+du\s+)+/iu, "").replace(/\s+bitte(?=[.!]*$)/iu, "");
 const passt = (re) => (s) => !/\?\s*$/u.test(s) && re.test(kahl(s));
 const g = (id, titel, auftrag, re, lesen, nicht = null) => ({ id, titel, auftrag, re: { test: (s) => passt(re)(s) && !(nicht && nicht.test(s)) }, lesen });
 /** Lues après « krank » et avant les autres : « Schreib der Dispo, dass ich zwei Stunden später komme » n'est pas une Ist-Zeit. */
 export const MA2_GESTEN = Object.freeze([
+  g("ma_abend_aus", "Tägliche Nachricht beenden", "dauerauftrag-anlegen", ABEND_AUS, abendAusLesen),
+  g("ma_abend", "Jeden Abend Bescheid geben", "dauerauftrag-anlegen", ABEND, abendLesen),
+  g("ma_frage", "Frage an das Büro", "anliegen-senden", FRAG, frageLesen),
   g("ma_vorschuss", "Vorschuss beantragen", "vorschuss-beantragen", /^(?:(?:ich|beantrag\S*|stell\S*)\b.*\bvorschuss\b|vorschuss\b.*(?:\d|beantragen))/iu, vorschussLesen, /\b(?:wie\s+viel|habe\s+ich|bekommen)\b/iu),
   g("ma_nachricht", "Nachricht an die Disposition", "nachricht-disposition", AN_DISPO, nachrichtLesen, /\b(?:krankmeldung|tankbeleg|abweichung)\b/iu),
   g("ma_spaeter", "Verspätung melden", "nachricht-disposition", SPAETER, nachrichtLesen, /\b(?:kann|darf|möchte|vorschuss|urlaub|tausch\S*)\b/iu),
@@ -62,4 +97,6 @@ export const MA2_GESTEN = Object.freeze([
   g("ma_tausch", "Schicht tauschen", "schicht-tauschen", /^(?:(?:ich|tausch\S*)\b.*\b(?:schicht|dienst)\b.*\btausch\S*|tausch\S*\b.*\b(?:schicht|dienst)\b|ich\b.*\btausch\S*\b.*\b(?:schicht|dienst)\b|ich\b.*\bschichttausch\b)/iu, tauschLesen),
   g("ma_anliegen", "Anliegen senden", "anliegen-senden", new RegExp(`^(?:ich\\s+(?:brauche|benötige|bräuchte)\\b.*\\b(?:${DING})(?![\\p{L}])|(?:mein\\S*\\s+)(?:${DING})\\s+(?:ist|sind)\\s+(?:kaputt|verloren|zerrissen|weg|defekt|zu\\s+(?:klein|groß)))`, "iu"), anliegenLesen),
 ]);
-export const MA2_LESEN = Object.freeze({ maTauschSchichten: () => import("../../antraege/tauschSchichten.js") });
+export const MA2_LESEN = Object.freeze({ maTauschSchichten: () => import("../../antraege/tauschSchichten.js"),
+  /** Mes ordres « Wo arbeite ich morgen? » encore en route ; `null` : pas lu. */
+  maAbend: async () => { try { const { dauerauftragServer } = await import("../dauerauftragServer.js"); return (await dauerauftragServer().lesen()).filter((x) => x && x.stand === "aktiv" && x.satz === ABEND_SATZ); } catch { return null; } } });

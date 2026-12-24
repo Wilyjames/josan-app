@@ -34,7 +34,7 @@ export function vorgangAusAblauf(e, { heute, vertretung, namen = null }) {
   // die Hand geht weiter, wenn ein Schritt erledigt ist und der nächste einem anderen Profil gehört
   E.forEach((x, n) => { const y = E[n + 1], t = x.stand === 'erledigt' ? ms(x.aufgabe && x.aufgabe.erledigtAm) : null; if (!y || t == null || !x.profil || !y.profil || x.profil === y.profil) return; const l = verlauf(x.aufgabe).pop(); wechsel.push({ t: iso(t), von: x.profil, nach: y.profil, was: x.titel, wer: (l && l.wer) || null }) })
   const seit = ms(vor && vor.aufgabe && vor.aufgabe.erledigtAm) ?? ms(a.createdAt) ?? ms(k.eroeffnetAm)
-  return { id: s(k.id), art: 'ablauf', name: s(k.kontext && k.kontext.folge && k.kontext.folge.modell && k.kontext.folge.modell.name) || 'Ablauf', anlass: anlassKlar(k.kontext && k.kontext.anlass, namen) || s(k.kontext && k.kontext.anlass) || null,
+  return { id: s(k.id), art: 'ablauf', name: s(k.kontext && k.kontext.folge && k.kontext.folge.modell && k.kontext.folge.modell.name).replace(/ \(Ergänzung zur Kette\)/, '') || 'Ablauf', anlass: anlassKlar(k.kontext && k.kontext.anlass, namen) || s(k.kontext && k.kontext.anlass) || null,
     titel: j.profil === 'lohn' ? 'Lohn, bleibt außen' : j.titel, schritt: j.nr, von: new Set(E.map((x) => x.nr)).size, stand: j.stand === 'hakt' ? 'blockiert' : j.stand, status: j.status, grund: j.grund || null, frist: j.frist || null, seit: iso(seit),
     ...h, daneben: [...new Set(jetzt.slice(1).map((x) => x.profil).filter((p) => p && p !== j.profil))], vorher: vor && vor.stand === 'erledigt' && vor.profil !== j.profil ? vor.profil : null, wechsel }
 }

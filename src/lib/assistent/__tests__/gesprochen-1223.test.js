@@ -31,7 +31,7 @@ describe("gesprochen → geschrieben", () => {
   });
 });
 
-describe("und Josan weiß die Antwort", () => {
+describe("und Wily weiß die Antwort", () => {
   it("wo jemand heute ist, und ob jemand morgen eine Schicht hat", () => {
     expect(frag("wo is der max heute").antwort.kopf).toBe("Max Muster arbeitet am Mittwoch, 16.12.2026.");
     expect(frag("wo is der max heute").antwort.zeilen[0].text).toContain("Bahnhof Muster, 06:00–14:00");

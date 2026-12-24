@@ -70,7 +70,7 @@ const FAELLE = [
 
 const alleTexte = (a) => [a.kopf, a.grenze || "", ...(a.zeilen || []).map((z) => z.text)].join("\n");
 
-describe("Josan voll — groupe kaufmaennisch", () => {
+describe("Wily voll — groupe kaufmaennisch", () => {
   it("jeder Bereich hat einen Fall, Ziele sind echte Menü-Ansichten, sechs Sprachen", async () => {
     const { DISPO_ALLOW } = await vi.importActual("../../../roles.js");
     const echt = new Set(Object.values(DISPO_ALLOW).flat());
