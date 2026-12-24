@@ -25,6 +25,20 @@ export function panneAusAbwesenheit(a, stand, heute) {
   return { art: "person", id: String(gleich[0].id), tag: txt(a.von) < heute ? heute : txt(a.von), bis };
 }
 
+/**
+ * L'état SANS l'absence de cette personne dans la fenêtre de la panne. Quand l'absence est déjà dans l'état, le moteur compte ses heures
+ * comme déjà ouvertes : la panne « n'ouvre plus rien » et aucun plan ne sort. Le plan se calcule donc sur l'état d'avant l'absence, exactement
+ * celui que la nuit a joué. Rien d'autre n'est retiré ; une panne qui n'est pas une personne rend l'état tel quel.
+ */
+export function standOhne(stand, panne) {
+  if (!stand || !panne || panne.art !== "person") return stand;
+  const p = L(stand.sd && stand.sd.mitarbeiter).find((x) => x && String(x.id) === panne.id), name = p ? txt(p.name) : "", bis = panne.bis || panne.tag;
+  const seine = (a) => txt(a.maId) === panne.id || txt(a.mitarbeiterId) === panne.id || (!txt(a.maId) && !txt(a.mitarbeiterId) && !!name && txt(a.name) === name);
+  const trifft = (a) => { const v = txt(a.von), b = ISO.test(txt(a.bis)) ? txt(a.bis) : v; return ISO.test(v) && v <= bis && b >= panne.tag; };
+  const alle = L(stand.antraege), antraege = alle.filter((a) => !(a && seine(a) && trifft(a)));
+  return antraege.length === alle.length ? stand : { ...stand, antraege };
+}
+
 /** Un véhicule vient de tomber (panne signalée, atelier, stillgelegt) → la panne à jouer, à partir d'aujourd'hui, sans fin connue. */
 export function panneAusFahrzeug(fahrzeugId, stand, heute) {
   const id = txt(fahrzeugId);

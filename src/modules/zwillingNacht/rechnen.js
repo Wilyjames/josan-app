@@ -26,13 +26,31 @@ async function imHintergrund(auftrag, { maxMs = WORKER_MAX_MS } = {}) {
 }
 
 /** L'entrée de cette minute, comme la ville : → { EIN, stand } | null (l'état de l'app n'est pas là). */
-export async function eingangHolen({ jetzt = Date.now() } = {}) {
-  const [AS, EI, TL, KG, ZF] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
-    import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js")]);
+export async function eingangHolen({ jetzt = Date.now(), ohne = null } = {}) {
+  const [AS, EI, TL, KG, ZF, SO] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
+    import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("./sofort.js")]);
   try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[nacht-probe] Zusatz nicht gelesen", e); }
-  const stand = AS.appStand();
-  if (!stand || !Array.isArray(stand.weeks)) return null;
-  return { EIN: EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), stand };
+  const roh = AS.appStand();
+  if (!roh || !Array.isArray(roh.weeks)) return null;
+  // `ohne` : une panne de personne dont l'absence est déjà dans l'état → l'entrée d'avant cette absence (sofort.js, standOhne) ; sans relire le serveur
+  const aus = (panne) => { const stand = panne ? SO.standOhne(roh, panne) : roh; return { EIN: EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), stand }; };
+  return { ...aus(ohne), ohne: (panne) => aus(panne) };
+}
+
+/** Lot 2c · ce qui est DÉJÀ tombé (une absence dans l'état, la personne encore inscrite) → { gelesen, plaene, stand } | null.
+ *  La liste vient de la ville (optimum/zwillingModell.js, schonAusgefallen) ; chaque plan est joué sur l'état d'avant l'absence. */
+export async function schonHolen({ jetzt = Date.now() } = {}) {
+  const e = await eingangHolen({ jetzt });
+  if (!e) return null;
+  const [ZM, SC] = await Promise.all([import("../planspiel1215/host/plan1222/optimum/zwillingModell.js"), import("./schon.js")]);
+  const w = ZM.wocheHolen(e.EIN);
+  if (!w.gelesen) return { gelesen: false, grund: w.grund, plaene: [], stand: e.stand };
+  const plaene = [];
+  for (const panne of SC.pannenAus(ZM.schonAusgefallen(w.welt, w.jetzt, w.bis))) {
+    const pr = await planPruefenIn(e.ohne(panne), panne);
+    if (pr && pr.gelesen && pr.plan && pr.plan.zustand !== "ruhig") plaene.push(pr.plan);
+  }
+  return { gelesen: true, grund: null, plaene: SC.geordnet(plaene), stand: e.stand };
 }
 
 /** Les pannes de `tag` (défaut : demain) → { probe, stand, ms, wo: "worker" | "seite" } | null. */
