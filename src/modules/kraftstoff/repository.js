@@ -50,7 +50,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js"; import { stellvertretendAnwenden } from "./stellvertretendAnwenden.js";   // B4 (29.11) : le calcul de l'ersetzen/entfernen stellvertretend (porte kraftstoffStellvertretend, fin de fichier)
 import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { betragDerAnfrage } from "./logic.js"; import { AUSNAHME_STATUS, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen, ausnahmeGlockenZeugen, ausnahmeGlockeZiel } from "./rueckzahlungAusnahme.js"; import { ausnahmeZuruecknehmenRoh } from "./ausnahmeZuruecknehmen.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
-import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { SCHULD_STATT_ZAHLUNG_TEXT, freigabeSperrText, WIEDER_OEFFNEN_SCHULD_TEXT } from "./geldSperren1224.js";
+import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { SCHULD_STATT_ZAHLUNG_TEXT, freigabeSperrText, WIEDER_OEFFNEN_SCHULD_TEXT, AUSNAHME_NICHTS_OFFEN_TEXT } from "./geldSperren1224.js";
 import { belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js"; import { ersetzenAnwenden, belegTeilannahmeAn, teilannehmbar, teilannahmeFehler, teilannahmeAnwenden, teilannahmeProtokollieren, teilMeldungText, teilOffen } from "./belegTeilannahme.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change) · ersetzenAnwenden : clé kraftstoff:beleg_teilannahme_1128 (AUS)
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -3958,12 +3958,12 @@ async function rueckzahlungAusnahmeGewaehrenRoh({ anfrageId, grund, forderungGru
   const gfAG = ausnahmeGrundFehler(grund); if (gfAG) throw new Error(gfAG);
   const S = norm(await sGet(FUELREQ_KEY, null));
   const aAG = (S.anfragen || []).find((x) => x.id === anfrageId) || null;   // sans l'Anfrage, pas de mois : on refuse
-  if (!aAG) throw new Error("Anfrage nicht gefunden");
+  if (!aAG) throw new Error("Anfrage nicht gefunden"); const txAG = S.transaktionen.find((t) => t.anfrageId === anfrageId), belegAG = txAG && S.belege.find((b) => b.transaktionId === txAG.id && !b.geloescht);
   await monatsTor(monatDerAnfrage(aAG));
   const basis = ausnahmeBasis(S.rueckzahlungen, anfrageId); if (ausnahmeNachAbschluss(S.rueckzahlungen, anfrageId)) throw new Error(AUSNAHME_ERLEDIGT_TEXT);   // KS-04 correctif : pas de second terminal
   const neu = ausnahmeEintrag({ basis, anfrageId, maId: aAG.maId || null, maName: aAG.name || aAG.maName || aAG.maId || null,
-    betrag: aAG.betragFreigegeben != null ? +aAG.betragFreigegeben : betragDerAnfrage(aAG), forderungGrund, grund, wer: bearbeiter || null });
-  if (!(neu.betrag > 0)) throw new Error("Betrag fehlt");
+    betrag: rueckforderungBetrag(aAG, belegAG), forderungGrund, grund, wer: bearbeiter || null });
+  if (!(neu.betrag > 0)) throw new Error(belegAG ? AUSNAHME_NICHTS_OFFEN_TEXT : "Betrag fehlt");   // 24.12.2026 : nur der Rest — die Beleg-Differenz steht schon am Konto (wie rueckzahlungsFaelle)
   await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: ausnahmeSetzen(S.rueckzahlungen, neu, basis) });
   for (const drolle of ausnahmeGlockenZeugen()) {   // un id par destinataire : une cloche partagée se marquerait lue chez les autres   // M9 02.12 : + Einsatzleitung (témoin, sans cible d'écran)
     await melde({ an: "dispo:" + drolle, typ: "kraftstoff_rueckzahlung_ausnahme", prioritaet: "wichtig", id: "ks-ausnahme:" + anfrageId + ":" + drolle,
