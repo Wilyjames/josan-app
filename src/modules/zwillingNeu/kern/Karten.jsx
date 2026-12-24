@@ -1,7 +1,7 @@
 // ZWILLING NEU — les pièces communes, au style du nouveau Planspiel : cadre, section, carte d'une chose à faire, groupe, état, bouton, « nicht gelesen ».
 // `oeffnen(ziel, eintrag)` est donné par l'écran : ces pièces n'ouvrent, ne lisent et n'écrivent rien. L'écran ouvert commence en haut, puis vient la ligne de la carte (./zeigen.js).
 import Loesungen from "../../../components/loesen/Loesungen.jsx";
-import { loesenVon } from "./loesen1225.jsx";
+import { loesenVon } from "./loesen1225.js";
 import { tt } from "../../../i18n.js";
 import { useEffect, useId, useRef, useState } from "react";
 import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx";

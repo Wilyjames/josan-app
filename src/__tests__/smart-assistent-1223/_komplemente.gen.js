@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 102 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 104 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["gelerntFragt, gelerntAntwort, GELERNT_WARTET } from \"../../gedaechtnisEins1224/wily.js\"; import { GelerntHost } from \"../../gedaechtnisEins1224/GelerntHost.jsx\"; import { useWilyLernt } from \"../lernt1224/useWilyLernt.js\"; import { lerntSatz } from \"../lernt1224/speicher.js\"; import LerntFrage from \"../lernt1224/LerntFrage.jsx\";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » sous les réponses (clé zwilling:ein_gedaechtnis_1224)\nimport { bueroBefehl, bueroLesen, mitBueroTueren, planFrage } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -39,6 +39,8 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "(String(x."]),
   Object.freeze(["anzeige || x.",
     ""]),
+  Object.freeze(["  const gesten = (f.gesten || []).filter((x) => !(f.loesen && loestAn() && x.art === \"auftrag\"));   // le registre a déjà ce rappel : pas un deuxième bouton pour le même geste\n",
+    ""]),
   Object.freeze([" + (f.vorschlaege && f.vorschlaege.length && g.bloecke.some((b) => b.id === \"loesung\") ? \" ja-hat-loesung\" : \"\")",
     ""]),
   Object.freeze(["W\")}</span>\n        <span className=\"ja-wer\">Wily",
@@ -53,8 +55,10 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "<p className=\"ja-quelle\">{tt(\"Verfeinern\")}</p>"]),
   Object.freeze(["{f.nachfrage ? \"ja-btn ja-btn-stark\" : \"ja-chip\"}",
     "\"ja-chip\""]),
-  Object.freeze(["x.art === \"link\" ? <a key={`${x.id}-${i}`} className=\"ja-btn\" data-anker={\"assistent.geste-\" + x.id} href={x.href} {...(/^https:/.test(x.href) ? { target: \"_blank\", rel: \"noopener noreferrer\" } : {})}>{x.text}</a> : ",
-    ""]),
+  Object.freeze(["  ) : null}\n        </div>\n      ) : null}\n      {gesten.len",
+    "  ) : null}\n        </div>\n      ) : null}\n      {f.gesten && f.gesten.len"]),
+  Object.freeze(["gesten.map((x, i) => x.art === \"link\" ? <a key={`${x.id}-${i}`} className=\"ja-btn\" data-anker={\"assistent.geste-\" + x.id} href={x.href} {...(/^https:/.test(x.href) ? { target: \"_blank\", rel: \"noopener noreferrer\" } : {})}>{x.text}</a> :",
+    "f.gesten.map((x, i) =>"]),
   Object.freeze([" ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null, reiter: reiterWirt = null, onReiter = null, ohneKi: ohneKiKnopf = false, ganzerFaden = false, klassen = null, diktatAus = null,   // `ganzerFaden` : ohne `gross` bleibt jede Frage und Antwort des Besuchs stehen (« Frag Wily » in Team › Chats) ; `klassen` { faden, eingabe } : Klassen des Wirts // S5 24.12 (Bildschirm « Wily », MAQUETTE) : der Rahmen gehört dem Wirt ; `startFrage` { text, t } geht von selbst weg, `onAntwort` sagt ihm jede Antwort",
     ""]),
   Object.freeze(["zeigen = (x) => leichterEintrag(x, !(kontext && kontext.drole)), viel = gross || ganzerFaden, klasse = (k) => (klassen && klassen[k] ? ` ${klassen[k]}` : \"\"), ",

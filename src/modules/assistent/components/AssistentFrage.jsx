@@ -250,6 +250,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
   relais = null, onRelais = null, gehZu = null }) {
   const { f } = eintrag;
   const g = gliedern(f);
+  const gesten = (f.gesten || []).filter((x) => !(f.loesen && loestAn() && x.art === "auftrag"));   // le registre a déjà ce rappel : pas un deuxième bouton pour le même geste
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
   return (
     <article className={"ja-antwort ja-art-" + f.art + (f.vorschlaege && f.vorschlaege.length && g.bloecke.some((b) => b.id === "loesung") ? " ja-hat-loesung" : "")} data-anker={anker}>
@@ -339,9 +340,9 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
           ) : null}
         </div>
       ) : null}
-      {f.gesten && f.gesten.length ? (
+      {gesten.length ? (
         <div className="ja-gesten" data-anker="assistent.gesten">
-          {f.gesten.map((x, i) => x.art === "link" ? <a key={`${x.id}-${i}`} className="ja-btn" data-anker={"assistent.geste-" + x.id} href={x.href} {...(/^https:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{x.text}</a> : (
+          {gesten.map((x, i) => x.art === "link" ? <a key={`${x.id}-${i}`} className="ja-btn" data-anker={"assistent.geste-" + x.id} href={x.href} {...(/^https:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{x.text}</a> : (
             <button key={`${x.id}-${i}`} type="button" className="ja-btn"
               data-anker={"assistent.geste-" + x.id}
               disabled={laeuft || !!x.refus}

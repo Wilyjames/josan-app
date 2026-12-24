@@ -76,7 +76,9 @@ html[data-theme=dark] .zn:not([data-schirm=ma]){--zn-grund:#0f1722;--zn-flaeche:
 .zn:not([data-schirm=ma]) .zn-knopf{border-radius:.75rem}
 .zn:not([data-schirm=ma]) .zn-blatt{border-radius:1.5rem 1.5rem 0 0;box-shadow:0 -1rem 3rem rgb(4 12 20/.28)}
 @media(min-width:48rem){.zn:not([data-schirm=ma]) .zn-blatt{border-radius:1.5rem}}
-/* zwilling:loest_alles_1224 : le bouton du registre dans la ligne (loesen1225.jsx) ; au téléphone et une fois fait, sous le texte, sur toute la largeur. */
+/* zwilling:loest_alles_1224 : le bouton du registre dans la ligne (loesen1225.js) ; au téléphone et une fois fait, sous le texte, sur toute la largeur. */
 .zn-zeile>.loes.loes{margin:0;max-width:18rem;justify-items:end}
+.zn-zeile>.loes.loes button.loes-z{min-height:36px;padding:0 .625rem;font-size:var(--fs-sm)}
+@media (max-width:640px){.zn-zeile>.loes.loes button.loes-z{min-height:44px}}
 .zn-zeile>.loes-ganz{grid-column:1/-1;margin:0 0 .5rem}
 @container zn (max-width:34rem){.zn-zeile>.loes.loes{grid-column:1/-1;max-width:none;margin:0 0 .5rem;justify-items:stretch}}
