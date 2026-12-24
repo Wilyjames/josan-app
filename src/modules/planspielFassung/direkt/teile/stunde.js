@@ -104,17 +104,21 @@ export const teil = {
     // le lundi, l'état commun montre la semaine d'avant, entière : chaque gare le dit
     const andere = S.fenster.montag !== K.montag, fenster = andere ? `${kwText(S.fenster.montag)}, ganze Woche` : 'Montag bis jetzt', vor = andere ? `${kwText(S.fenster.montag)}: ` : ''
     const bahnhoefe = BAHN.map(([n, ort, profil], i) => {
-      const nr = i + 1, g = S.glieder[i], q0 = g.messung || {}, lnS = !ohneBlatt ? nachweisStand(g, da0('LNGELD'), S.fenster.montag, T) : null, q = ohneBlatt ? { soll: 0, ist: 0 } : lnS ? { ...q0, ist: lnS.ist, istQuelle: lnS.quelle, abstandStunden: 0, nichtGelesen: null } : q0, ng = q.nichtGelesen || null, fehlt = q.abstandStunden > 0, je = {}, gruende = {}, wartet = []
+      const nr = i + 1, g = S.glieder[i], q0 = g.messung || {}, lnS = !ohneBlatt ? nachweisStand(g, da0('LNGELD'), S.fenster.montag, T) : null, q = ohneBlatt ? { soll: 0, ist: 0 } : lnS ? { ...q0, ist: lnS.ist, istQuelle: lnS.quelle, abstandStunden: 0, nichtGelesen: null } : q0, ng0 = q.nichtGelesen || null, fehlt = q.abstandStunden > 0, je = {}, gruende = {}, wartet = []
       for (const o of el) {
         const w = (o.weg || [])[i] || {}, std = nr === 3 && w.zustand === 'offen' ? ohneJa(o) : ganz(o), in_ = (n) => (je[n] ||= { schichten: 0, stunden: 0 }), e = in_(WEG[w.zustand] || w.zustand || 'nicht gelesen')
         e.schichten += 1; e.stunden += std; if (std < ganz(o)) in_('erledigt').stunden += ganz(o) - std
         if (w.zustand === 'offen' || w.zustand === 'nein') { wartet.push(o); gruende[w.text] = (gruende[w.text] || 0) + 1 }
       }
       for (const e of Object.values(je)) e.stunden = r1(e.stunden)
-      const satz = ohneBlatt ? KEIN_BLATT : vor + (lnS ? lnS.satz : ng ? `${n}: nicht gelesen (${ng}).` : nr === 1 ? `${T(q.ist)} sind beauftragt, ein Soll gibt es hier nicht.` : fehlt ? `${D.zahlText(r1(q.ist))} von ${T(q.soll)} erreicht, ${T(q.abstandStunden)} fehlen.` : q.soll === 0 ? 'Hier ist bis jetzt nichts fällig.' : `${D.zahlText(r1(q.ist))} von ${T(q.soll)} erreicht.`)
+      // JUMEAU-1, 24.12. (N8) : chaque Schicht de la semaine a son état à cette gare et dit pourquoi elle attend. La gare est donc lue : elle n'a pas encore d'heure.
+      // « nicht gelesen » reste quand une seule Schicht est sans état, ou sans Schicht du tout.
+      const wegDa = !!ng0 && el.length > 0 && !je['nicht gelesen'] && wartet.length > 0, ng = wegDa ? null : ng0
+      const warumT = Object.entries(gruende).filter(([t]) => t && t !== 'undefined').sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, z]) => `${z} ${z === 1 ? 'Schicht' : 'Schichten'}: ${t}`).join(' ; ')
+      const satz = ohneBlatt ? KEIN_BLATT : vor + (lnS ? lnS.satz : wegDa ? `${n}: noch keine Stunde angekommen.${warumT ? ` ${warumT}.` : ''}` : ng ? `${n}: nicht gelesen (${ng}).` : nr === 1 ? `${T(q.ist)} sind beauftragt, ein Soll gibt es hier nicht.` : fehlt ? `${D.zahlText(r1(q.ist))} von ${T(q.soll)} erreicht, ${T(q.abstandStunden)} fehlen.` : q.soll === 0 ? 'Hier ist bis jetzt nichts fällig.' : `${D.zahlText(r1(q.ist))} von ${T(q.soll)} erreicht.`)
       const p = PRG.get('g' + nr), t = g.totzeit
       return { id: 'g' + nr, nr, name: n, ort, verantwortlich: wer(profil), satz, engpass: (S.engpass && g.key === S.engpass.key) || undefined,
-        jetzt: { fenster, soll: ng ? null : r1(q.soll), sollHerkunft: q.sollHerkunft ? q.sollHerkunft.text : null, ist: ng ? null : r1(q.ist), istQuelle: q.istQuelle || null, fehlt: ng ? null : fehlt ? r1(q.abstandStunden) : 0, unterwegs: ohneBlatt ? 0 : lnS && lnS.unterwegs != null ? r1(lnS.unterwegs) : r1(g.offenStunden), verloren: ohneBlatt ? 0 : r1(g.verlustStunden), nichtGelesen: ng, ...(lnS && lnS.geschaetzt ? { geschaetzt: true } : {}) },
+        jetzt: { fenster, soll: ng0 ? null : r1(q.soll), sollHerkunft: q.sollHerkunft ? q.sollHerkunft.text : null, ist: ng0 ? null : r1(q.ist), istQuelle: q.istQuelle || null, fehlt: ng0 ? null : fehlt ? r1(q.abstandStunden) : 0, unterwegs: ohneBlatt ? 0 : lnS && lnS.unterwegs != null ? r1(lnS.unterwegs) : r1(g.offenStunden), verloren: ohneBlatt ? 0 : r1(g.verlustStunden), nichtGelesen: ng, ...(lnS && lnS.geschaetzt ? { geschaetzt: true } : {}) },
         wartezeit: t ? { text: t.text || null, medianTage: t.medianStunden != null ? r1(t.medianStunden / 24) : null, wartend: t.wartend ?? null } : null,
         woche: je, wartetFaellig: zahl(wartet.filter(bisHeute), nr === 3 ? ohneJa : ganz), wartetWoche: zahl(wartet, nr === 3 ? ohneJa : ganz), gruende: haeufig(gruende), prognose7: p ? { wert: p.wert, spanne: p.spanne, satz: p.satz } : null }
     })

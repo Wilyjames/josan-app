@@ -26,7 +26,7 @@ describe('planspielFassung · direkt · stunde', () => {
   })
   it('jede Station: dieselbe Zahl wie der gemeinsame Stand; der Engpass kommt aus den Daten', async () => {
     const { K, S } = welt(), { STUNDEOUT: o } = await teil.rechne(K)
-    o.bahnhoefe.forEach((b, i) => { const q = S.glieder[i].messung; expect(b.jetzt.ist).toBe(q.nichtGelesen ? null : q.ist == null ? null : Math.round(q.ist * 10) / 10); if (q.nichtGelesen) expect(b.satz).toContain('nicht gelesen') })
+    o.bahnhoefe.forEach((b, i) => { const q = S.glieder[i].messung; expect(b.jetzt.ist).toBe(q.nichtGelesen ? null : q.ist == null ? null : Math.round(q.ist * 10) / 10); if (q.nichtGelesen) expect(b.satz).toMatch(b.jetzt.nichtGelesen ? /nicht gelesen/ : /noch keine Stunde angekommen/); if (q.nichtGelesen && !b.jetzt.nichtGelesen) expect(Object.keys(b.woche)).not.toContain('nicht gelesen') })   // N8, 24.12. : chaque Schicht dit son état à la gare = la gare est lue
     expect(o.engpass && o.engpass.bahnhof).toBe(S.engpass ? 'g' + S.glieder.find((g) => g.key === S.engpass.key).nr : null)
     expect(o.bahnhoefe[2].wartetWoche.schichten).toBe(2); expect(o.bahnhoefe[2].wartetFaellig.schichten).toBe(1)   // dimanche n'est pas encore échu mercredi
     expect(o.bedingungen.find((b) => b.id === 'bed.fahrzeug').woche).toMatchObject({ ok: 1, fehlt: 1, offen: 1 })
