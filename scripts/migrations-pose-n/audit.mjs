@@ -83,10 +83,10 @@ for (const ref of quellen) {
   }
 }
 const alle = [...migs.keys()].sort();
-const ordnung = alle.filter((f) => !Object.values(VORHER).includes(f)).flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+const ordnung = alle.filter((f) => !Object.values(VORHER).flat().includes(f)).flatMap((f) => (VORHER[f] ? [...[VORHER[f]].flat(), f] : [f]));
 // la chaîne COMPLÈTE (paie comprise, par le nom seul) : seulement pour l'ordre du rejeu
 const kette = (() => { const a = [...new Set([...migs.keys(), ...paieMigs.keys()])].sort();
-  return a.filter((f) => !Object.values(VORHER).includes(f)).flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f])); })();
+  return a.filter((f) => !Object.values(VORHER).flat().includes(f)).flatMap((f) => (VORHER[f] ? [...[VORHER[f]].flat(), f] : [f])); })();
 const version = (f) => f.split("_")[0];
 const prodListe = JSON.parse(datei(BASE, "supabase/baseline/manifest-produktion.json")).migrationen.map(String);
 const prod = new Set(prodListe);

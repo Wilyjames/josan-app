@@ -7,9 +7,9 @@ import { umgebungVonHost } from "./lib/umgebung.js"; import { HOSTS_PRODUKTION }
 import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch, frischEreignis } from "./lib/frische.js"; import { teilenFetch } from "./lib/startTeilen1223.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
-import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { sitzungErneuernFetch, sitzungHaengtAn } from "./lib/sitzungErneuern.js"; import { bilanzUnsicher } from "./lib/chatBilanzUnsicher.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
+import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { sitzungErneuernFetch, sitzungHaengtAn } from "./lib/sitzungErneuern.js"; import { bilanzUnsicher } from "./lib/chatBilanzUnsicher.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e)); const tuerKeys = (l) => tabellenSchluessel(l, leseModus);   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
 // W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
-import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { ganzStattTeil, ganzNachRefus } from "./lib/kvEigen.js"; import { eigenVorabAn } from "./lib/eigenVorab.js"; import { sitzungErzwungen, sitzungNurAusfall } from "./lib/sitzung-tot.js"; import { mitFrist } from "./lib/ladeWache.js"; import { eigenVorab } from "./lib/eigenVorab.js";   // K4-MA-SPINNER (Hotfix 15) · AUD-D20-G5-003 : la part du MA part avec la ligne
+import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { ganzStattTeil, ganzNachRefus } from "./lib/kvEigen.js"; import { gemerkteTeile, nebeneinander } from "./lib/leseStufen1223.js"; import { eigenVorabAn } from "./lib/eigenVorab.js"; import { sitzungErzwungen, sitzungNurAusfall } from "./lib/sitzung-tot.js"; import { mitFrist } from "./lib/ladeWache.js"; import { eigenVorab } from "./lib/eigenVorab.js";   // K4-MA-SPINNER (Hotfix 15) · AUD-D20-G5-003 : la part du MA part avec la ligne
 
 // ------------------------------------------------------------
 //  UN SEUL BUILD, DEUX MONDES (10.09.2026).
@@ -199,7 +199,7 @@ export function sitzungOertlichSchliessen() {
 //  cohérent avec lui-même même quand il n'est pas celui qui est exposé.
 // ------------------------------------------------------------
 // W4 (27.10.2026) — la part d'une clé partagée que la RLS cache (lib/kvEigen.js).
-const eigenGelesen = eigenGedaechtnis();
+const eigenGelesen = gemerkteTeile(eigenGedaechtnis());   // 23.12 : die Namen der verborgenen Zeilen bleiben auf dem Gerät (lib/leseStufen1223.js ; AUS : nur für diese Sitzung, wie bisher)
 // R3.5 (EXT-14) : le compte du JETON de la session, lu à la source — un changement
 // de compte sans événement (onAuthStateChange muet) ne doit pas hériter des parts
 // du compte d'avant. Sans session lisible : null, donc pas de raccourci.
@@ -224,7 +224,7 @@ const SUPABASE_SPEICHER = {
   alsTeilGelesen(key) { return eigenGelesen.hat(aktuellesKonto, key); }, teilSchluessel(key) { return eigenSchluessel(key); }, async teilVorlesen(key) { if (eigenSchluessel(key) && !eigenGelesen.hat(aktuellesKonto, key)) await SUPABASE_SPEICHER.get(key); },   // r35 : la file relit la part avant de rejouer (storage.js, fin du fichier)
   // Lire une clé -> { value, version, da } ou null
   async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key, z); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée → la part (eigen : on écrira sur elle) ; sans réponse : app_state
-    if (aktuellesKonto && eigenGelesen.hat(aktuellesKonto, key) && await sitzungsKonto() === aktuellesKonto) { const t = await eigenTeil(key, sig); if (t) return t; }   // R3.5 Lohn-Perf : une clé hors porte déjà lue « en part » par CE compte (vérifié sur le jeton de la session, pas sur la seule variable) va droit à sa part ; part absente → la ligne, comme avant
+    eigenGelesen.fuer(aktuellesKonto); if (aktuellesKonto && eigenGelesen.hat(aktuellesKonto, key) && await sitzungsKonto() === aktuellesKonto) { const t = await eigenTeil(key, sig); if (t) return t; }   // R3.5 Lohn-Perf : une clé hors porte déjà lue « en part » par CE compte (vérifié sur le jeton de la session, pas sur la seule variable) va droit à sa part ; part absente → la ligne, comme avant
     if (versionSpalteDa !== false) { const maTeil = eigenVorab(supabase, [key], { abbruch: (q) => mitAbbruch(q, sig) }); const leerTeil = !eigenVorabAn() && eigenGelesen.leer(aktuellesKonto, key) ? eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, teilen: sig ? null : aktuellesKonto }).catch(() => undefined) : null;   // M3.perf-double (12.11.2026) : part constatée VIDE pour ce compte → elle part AVEC la ligne (même RPC que eigenTeil, partagée en vol), prise seulement si la ligne revient absente ; échec → eigenTeil comme avant   // PR-ma-l-02 (11.11.2026) : profil Mitarbeiter, clé partagée → la part part AVEC la ligne (prise seulement si la ligne revient absente, comme getViele / lib/eigenVorab.js)
       const { data, error, status } = await mitAbbruch(supabase
         .from("app_state").select("value,version,updated_at").eq("key", key), sig).maybeSingle();
@@ -274,7 +274,7 @@ const SUPABASE_SPEICHER = {
   // `get` pour chaque ligne ({ value, version, da }), et la même retombée
   // sans colonne `version`. Le plafond (`VIELE_MAX`) tient l'URL courte.
   VIELE_MAX: 60,
-  async getViele(keys, opts) { const sig = opts && opts.signal;   // W2 S03
+  async getViele(keys, opts) { const sig = opts && opts.signal; eigenGelesen.fuer(aktuellesKonto);   // W2 S03
     let liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
     if (!liste.length) return {};
     if (liste.length > SUPABASE_SPEICHER.VIELE_MAX) throw new Error("getViele : trop de clefs (" + liste.length + ")");
@@ -574,7 +574,7 @@ const SUPABASE_SPEICHER = {
     if (error) throw mitStatus(error, status);
     return data ? { version: data.version, am: data.updated_at || null, da: true } : { version: null, am: null, da: false };
   },
-};
+}; nebeneinander(SUPABASE_SPEICHER, tuerKeys);   // 23.12 : Tür der Tabellen und app_state zugleich (lib/leseStufen1223.js)
 
 /** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
  *  le vrai aller-retour, un appelant qui compare les deux magasins). */
