@@ -68,6 +68,7 @@ Aujourd'hui = 219cc10cf6a + lot Z1 ea08a7d49f0, css:info_unten_1223 éteinte. Pa
 - Finanzen sur ordinateur montre toute la liste, comme le 22.12. (67 573 alors, 67 494 aujourd'hui). Les 798 px de plus sont surtout la carte Zwilling « Wirtschaftlichkeit » en haut : avec ce volume, elle ne s'affichait pas le 22.12. ; avec un petit volume, si.
 
 ## Suite du 24.12. (COORD4)
-- **Finanzen, carte du Zwilling** : après la liste (parole du Chef du 21.12. ; aucune parole plus récente ne la veut en haut). e0b382da779.
+- **Finanzen, carte du Zwilling** : elle reste en haut, telle que le 22.12. (tranché par COORD4). 2caac606744.
 - **DATEV, comptes manquants** : l'écran disait quoi faire (« Liste ansehen », « Konto wählen »), pas à qui s'adresser. Il dit maintenant : le numéro vient du Steuerberater ; à qui n'a pas le droit, quels profils peuvent l'entrer ; une dépense sans catégorie doit d'abord en recevoir une, sinon aucun compte n'est possible. Même sha.
 - **Gesamtschleife après une panne** : la file commune du Zwilling, une fois tombée, attendait un tour fixe de deux minutes. Elle écoute maintenant le frein de lecture de MA-3. App montée, panne de 40 s, envoi de la mesure coupé aussi : 93,4 s avant, 10,0 s après, avec le reste ; une lecture de plus, au plus 46 demandes par seconde (61 avant). 277ef9f04f1.
+- **Wochenbilanz au téléphone** : « Material im Einsatz » était ouvert le 22.12. ; rouvert. Gros volume, 360 px : 30 305 le 22.12., 5 075 fermé, 7 040 ouvert, tout le texte visible. 99f1eb48df2.
