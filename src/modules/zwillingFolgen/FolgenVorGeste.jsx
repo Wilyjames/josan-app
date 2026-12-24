@@ -21,7 +21,7 @@ import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzste
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
 
-const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
+const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
 .zfg[data-art=ruhig] svg{flex:none;color:var(--akzent-tx)}
 .zfg[data-art=rechnet]{color:var(--tx-muted)}

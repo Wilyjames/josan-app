@@ -12,8 +12,8 @@ beforeAll(async () => { db = await weltAufbauen({ ohne: [M] }); }, 900_000);
 afterAll(async () => { await db?.close(); });
 
 describe("Wily, côté serveur", () => {
-  it("trois cloches et les catalogues disent Wily ; l'entreprise reste Wily ; droits inchangés ; l'inverse rend tout", async () => {
-    const vor = await alles(); expect(JSON.stringify(vor)).toContain("Wily erinnert dich");
+  it("trois cloches et les catalogues disent Wily ; l'entreprise reste Josan ; droits inchangés ; l'inverse rend tout", async () => {
+    const vor = await alles(); expect(JSON.stringify(vor)).toContain("Josan erinnert dich");
     await db.exec(lies("migrations/" + M)); await db.exec(lies("migrations/" + M));
     const neu = await alles(), text = JSON.stringify(neu);
     for (const s of ["Wily erinnert dich", "Wily hat etwas vorbereitet", "Frage von Wily, für eine andere Stelle", "Menü: Wily", "Wily-Bilanz sehen und anlegen", "Einplanung über Wily"]) expect(text, s).toContain(s);

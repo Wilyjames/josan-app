@@ -6,7 +6,7 @@ import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx";
 import LinienLogo from "./components/LinienLogo.jsx";   // 06.11 design (maquettes validées par Proprietaire) : le logo au trait or, SVG en ligne — plus le PNG doré haché, aucune requête
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
-import NetzBand from "./components/NetzBand.jsx";
+import NetzBand from "./components/NetzBand.jsx"; import { ANMELDUNG_TEXT, wartetVorAnmeldung } from "./lib/wartetHier1224.js";
 import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryClient.js"; import { sitzungsLeser, sitzungWartefrist } from "./lib/sitzung-erstlesung.js";   // 26.10.2026 W2 A04 — le cache suit l'identité
 
 // ============================================================
@@ -1172,7 +1172,7 @@ export default function AuthGate() {
             <button type="button" className="jg-eye" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}
-          {info && <div style={infoStyle}>{info}</div>}
+          {info && <div style={infoStyle}>{info}</div>}{wartetVorAnmeldung() && <div style={infoStyle} data-anker="anmeldung-wartet">{tt(ANMELDUNG_TEXT)}</div>}{/* MA-3 24.12 (F2) */}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>
             {busy ? "…" : tt("Anmelden")}
           </button>
