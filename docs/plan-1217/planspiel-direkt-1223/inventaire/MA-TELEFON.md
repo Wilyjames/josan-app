@@ -97,7 +97,7 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 90 | « Vorschuss » et « Schaden oder Unfall » sont dans la page : « Zurück » quittait l'écran avec le texte | La même question | `c4/h98-zurueck-1224` 4991dd205b3 | FAIT |
 | 91 | L'app se ferme au milieu d'une saisie du Mitarbeiter : texte perdu | Il revient à la réouverture ; clé `ma:entwurf_bleibt_1224`, AUS, Empfehlung : an | `c4/h98-zurueck-1224` 4991dd205b3, 10 formulaires sur 10 | FAIT, clé éteinte |
 | 92 | `20261223658000_name_digitaler_zwilling_1224.sql` ne se rejoue pas sur une base vide : elle cherche des fonctions créées par 20261223661000 et 661100 | Pas touché, pas à moi. Mon banc la saute | signalé à COORD4 | OUVERT |
-| 93 | Un choix fait dans une liste et une photo ne reviennent pas avec le brouillon | Ils reviennent, un Ja / Nein aussi ; même clé `ma:entwurf_bleibt_1224`, AUS. Photo sur le téléphone, effacée à l'envoi, à l'abandon ou si on la retire | `c4/h98-listen-ma-1224` fb937a65c23 | FAIT, clé éteinte |
+| 93 | Un choix fait dans une liste et une photo ne reviennent pas avec le brouillon | Ils reviennent, un Ja / Nein aussi ; même clé `ma:entwurf_bleibt_1224`, AUS. Photo sur le téléphone, effacée à l'envoi, à l'abandon ou si on la retire | `c4/h98-listen-ma-1224` 16652d25446 | FAIT, clé éteinte |
 | 94 | Une photo seule ou un choix de liste seul : « Zurück » jetait sans demander | La question « Eingabe verwerfen? » vient aussi | même branche | FAIT |
 | 95 | Une année de données : Tank 15,9 écrans, Profil 21,5 | 2,7 et 8,0 : la liste défile dans sa boîte, titre et nombre au-dessus | même branche, `welt-ma-gross.mjs` | FAIT |
 | 96 | La croix « Datei entfernen » n'était pas au milieu de son rond | Centrée | même branche | FAIT |

@@ -211,11 +211,11 @@ Aucune clé, aucune migration, rien posé.
 
 ## La photo et le choix reviennent, les longues listes dans leur boîte · c4/h98-listen-ma-1224
 
-- **Où** : `c4/h98-listen-ma-1224` @ fb937a65c23, posé sur `c4/h98-suite-1224` 55c4988151f, avec `c4/h98-listen-1224` c6b4dc7a61e dedans. Ni migration, ni `App.jsx`.
+- **Où** : `c4/h98-listen-ma-1224` @ 16652d25446, posé sur `c4/h98-suite-1224` abad7f0c93c, avec `c4/h98-listen-1224` c6b4dc7a61e dedans. Ni migration, ni `App.jsx`.
 - **Brouillon** (clé `ma:entwurf_bleibt_1224`, AUS) : la photo, le choix de liste et le Ja / Nein reviennent après une fermeture brusque. Joué dans l'app à 360 : Tank sans demande, Krankmeldung, Vorschuss, sonstiger Antrag. La photo reste sur le téléphone, trois jours au plus.
 - **Jamais rejoué** : une photo qui part dès qu'on la choisit (photo de profil, Nachweis à compléter, discussion). Rien ne s'envoie sans un doigt.
 - **Sans clé** : une photo ou un choix seul compte comme une saisie pour « Zurück ».
 - **Listes**, une année inventée, 360 × 780, en écrans : Tank 15,9 → 2,7 ; Profil 21,5 → 8,0 ; Heute 3,7 ; Plan 2,4 ; Stunden 5,6 ; Team 2,8 ; Material 1,8 ; Anträge 2,2. Quatre lignes ou moins : rien ne change.
 - **Une exception** : Profil avec le formulaire « Schaden / Unfall » ouvert : 8,9.
-- **Tests** : 15 essais du téléphone et 4 des listes, verts. 899 fichiers liés, 11 rouges : 2 à moi, corrigés ; 4 déjà là sur `c4/h98-suite-1224` ; 5 viennent de `c4/h98-listen-1224`.
+- **Tests** : 15 essais du téléphone et 4 des listes, verts. 899 fichiers liés, 11 rouges avant correction : 1 à moi, corrigé ; 5 déjà là sur `c4/h98-suite-1224` ; 5 viennent de `c4/h98-listen-1224`.
 - **Pas prouvé** : un vrai téléphone, Safari ; le Ja / Nein et le retrait d'une photo parmi plusieurs, seulement au banc de tests.
