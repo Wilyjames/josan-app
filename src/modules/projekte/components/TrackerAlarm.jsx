@@ -37,7 +37,7 @@ export default function TrackerAlarm({ projekt, daten = {}, heute, an = undefine
         return (
           <section key={lz.id} className="pj-abstand" data-testid={`tracker-alarm-los-${lz.id}`}>
             <h4 data-testid="tracker-alarm-kopf">{lz.kopf}</h4>
-            {lz.prognoseVerlauf ? <p className="fns" role="note" data-verlauf-ehrlich={lz.prognoseVerlauf.ln ? "zu_wenig" : "kein"} data-testid="tracker-alarm-verlauf">{tt(lz.prognoseVerlauf.text)}</p> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien) */}
+            {lz.prognoseVerlauf || lz.prognoseBasis ? <p className="fns" role="note" data-verlauf-ehrlich={lz.prognoseVerlauf ? "kein" : "basis"} data-testid="tracker-alarm-verlauf">{tt((lz.prognoseVerlauf || lz.prognoseBasis).text)}</p> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien) */}
             <ul className="kf-liste" data-testid="tracker-handlungsbedarf">
               {[...hb.positionen, hb.rechnung].map((h, i) => (
                 <li key={i} className="kf-item-z">
