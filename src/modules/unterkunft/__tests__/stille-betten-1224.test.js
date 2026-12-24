@@ -7,7 +7,7 @@ import { _resetDemo, notificationsRepository } from "../../notifications/reposit
 import { unterkunftRepository } from "../repository.js";
 import { aufenthaltRepository } from "../aufenthaltEntfernen.js";
 import { _ukGlockenRuhe } from "../glockenReihe.js";
-import { ohneStille, stilleVon, stilleMitteilen } from "../stilleBetten.js";
+import { stilleVon, stilleMitteilen } from "../stilleBetten.js"; import { ohneStille } from "../ohneStille.js";
 import { eigeneUnterkuenfte } from "../../maHeute/nurIch1219.js";
 import { ukTueren } from "../../assistent/voll1224/haus-unterkunft.js";
 import { planAnAlleSenden } from "../../einsatzsteuerung/planSenden.js";
@@ -20,6 +20,12 @@ afterEach(() => schalterLeserSetzen(() => ({})));
 const haus = () => unterkunftRepository.anlegen({ name: "Haus Eins", adresse: "Teststr. 1, 12345 Musterstadt", plaetze: 3 }, WER);
 const belegt = (u, still = true) => unterkunftRepository.belegen(u.id, { maId: "ma1", name: "Test Eins", von: VON, bis: BIS, still }, WER);
 const ganz = async (id) => (await unterkunftRepository.liste()).find((x) => x.id === id);
+
+it("ohneStille.js lädt nichts : in stilleBetten.js zog es das ganze Unterkunft in die geteilten Module, und « vite build » starb am Speicher (Zug 34)", async () => {
+  const { readFileSync } = await import("node:fs"), lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8").replace(/\/\/.*$/gm, "");
+  expect(lies("../ohneStille.js")).not.toMatch(/import/);
+  for (const p of ["../../maHeute/nurIch1219.js", "../../zwillingMa/quellen.js", "../../ma-profil/ProfilMaquette.jsx", "../components/MaUnterkunftKommend.jsx"]) expect(lies(p), p).not.toMatch(/stilleBetten/);
+});
 
 describe("le lit réservé en silence", () => {
   it("aucun message avant l'envoi ; témoin : sans « still », la cloche part comme hier", async () => {

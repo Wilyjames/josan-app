@@ -12,7 +12,7 @@
 import { useQuery } from "@tanstack/react-query"; import { telefonLink } from "../schirmRegeln.js"; import { heuteIso } from "../../../lib/dates.js";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../repository.js";
-import { maUnterkunftAm, kommendeAufenthalte, datumDe } from "../logic.js"; import { ohneStille } from "../stilleBetten.js";   // 04.11.2026 · AUD-D12-012 : TT.MM.JJJJ côté salarié
+import { maUnterkunftAm, kommendeAufenthalte, datumDe } from "../logic.js"; import { ohneStille } from "../ohneStille.js";   // 04.11.2026 · AUD-D12-012 : TT.MM.JJJJ côté salarié
 
 const lies = () => unterkunftRepository.liste();
 

@@ -31,7 +31,7 @@ import { unterkunftRepository, unterkunftVertragRepository } from "../unterkunft
 import { maUnterkunftAm } from "../unterkunft/logic.js";
 import { notificationsRepository, notifKey } from "../notifications/repository.js";
 import { DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
-import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { vormonat } from "./lohnEigen.js"; import { istPerson } from "./kette.js"; import { eigeneEinsaetze, eigeneUnterkuenfte, meineId, nurIchAn } from "../maHeute/nurIch1219.js"; import { ohneStille } from "../unterkunft/stilleBetten.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
+import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { vormonat } from "./lohnEigen.js"; import { istPerson } from "./kette.js"; import { eigeneEinsaetze, eigeneUnterkuenfte, meineId, nurIchAn } from "../maHeute/nurIch1219.js"; import { ohneStille } from "../unterkunft/ohneStille.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 
 const fehlerText = (e) => String((e && e.message) || e || "Lesefehler");
 /** Lesung d'une requête TanStack : en cours → undefined (pas lue), échec → ok:false, sinon ok:true. */
