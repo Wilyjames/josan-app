@@ -7,7 +7,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 
 ## À poser
 - **URGENT, ordre tapé du Chef (07:15), DEVANT TOUT** : e23292700f30786b6321e49453ef2a91a41b3588 | c4/planungsassistent-oben-1224 | Wochenplan : le Planungsassistent est de nouveau ouvert, en haut du planning, comme avant le 23.12. | — | éteindre `seite:ein_block_1224` avec ce lot (elle range des panneaux de travail dans une ligne fermée)
-- 3fe829516322757f7ff0b1e2c5ff2afbc48a4db7 | c4/lexoffice-zuschneiden-1224 | Tankbeleg : rogner jusqu'à l'envoi vers Lexoffice, bouton visible au téléphone, la clé du serveur n'est plus niée | — | —
+- cf9c9ac91d8e243a0efb7e142d3904f5902094ba (remplace 3fe82951632, le contient) | c4/lexoffice-pruefung-1224 | Tankbeleg : dans la Prüfung, « ✂ Zuschneiden » est de nouveau à côté de chaque pièce et « Prüfen » se débloque par les deux liens ; rogner reste possible jusqu'à l'envoi vers Lexoffice, bouton visible au téléphone, la clé du serveur n'est plus niée | — | —
 - 01beac38482b14b2d118b4c419ef6af314ced689 | c4/listen-schatten-1224 | Longues listes : l'ombre du bas ne passe plus par une animation du navigateur, qui figeait un banc Chromium (CSS-BUERO, mesuré à 390 et 1440 : l'app, elle, ne se fige pas ; pas urgent) | — | —
 - 534ebbaf9db (remplace f808ac27e33) | c4/h98-lohn-kette-1224 | La paie avec le jumeau, jusqu'à l'Auszahlung | 20261224000600, posée dans les deux bases à 07:14 | aucune clé neuve
 - e3a244494f693df9e559d6c1c7fbc135457af06d | c4/lot-ja-recht-1224 | « Ja » à un ordre : le droit se vérifie d'abord, un compte sans droit n'apprend plus rien de l'ordre (rien de visible pour le Chef) | 20261224001700, seule (supabase/migrations) ; attendre « kein warning » | —
