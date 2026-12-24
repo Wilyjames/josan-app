@@ -3,7 +3,6 @@
 //   · steht   : le moteur n'est plus passé depuis plus d'une heure (UEBERFAELLIG_MIN) : il ne fait rien de nouveau ;
 //   · alt     : les nombres de cet écran ont plus d'une heure : aucun changement de niveau avant « Neu lesen » ;
 //   · fehler  : la même étape a échoué au moins deux fois de suite, sans réussite depuis.
-//   · ausgesetzt : le SERVEUR a ramené l'action au niveau 2 après deux erreurs de suite (clé zwilling:aussetzen_1222).
 //  La ville n'arrête rien toute seule : « Anhalten » est le geste EXISTANT (Stopp du Bereich, niveau 1), Geschäftsführung seule,
 //  « Wieder starten » le rend. Lohn et Geld : aucun geste ici, leurs niveaux restent.
 // ============================================================
@@ -29,7 +28,7 @@ export function fehlerFolgen(spuren) {
   return [...je.entries()].map(([k, l]) => { const bis = l.findIndex((s) => s.art === "getan"), f = bis < 0 ? l : l.slice(0, bis); return { k, folge: f, danach: bis < 0 ? null : l[bis] }; }).filter((x) => x.folge.length >= FOLGE_MIN).sort((a, b) => b.folge.length - a.folge.length || a.k.localeCompare(b.k));
 }
 
-export function wacheModell({ S, lauf, seite, bereich = null, jetzt, gelesenAm = null, ausgesetzt = [], darfStufe = false, seitUnklar = false }) {
+export function wacheModell({ S, lauf, seite, bereich = null, jetzt, gelesenAm = null }) {
   const karten = [];
   if (lauf.letzter && lauf.letzter.ueberfaellig) karten.push({ id: "steht", art: "steht", titel: "Der Motor steht", was: `Letzter Durchgang: ${lauf.letzter.zeitText}. Seit ${lauf.letzter.vor} kam keiner mehr.`, folge: "Bis zum nächsten Durchgang startet er nichts, erinnert niemanden und schließt nichts ab.", tun: "Mach fällige Schritte in „Mein Überblick“ selbst weiter.", bereich: null });
   const alt = istAlt(gelesenAm, jetzt);
@@ -38,12 +37,9 @@ export function wacheModell({ S, lauf, seite, bereich = null, jetzt, gelesenAm =
     const s = folge[0], b = SELBST_BEREICHE[s.bereich] && s.bereich !== "geld" ? s.bereich : null;
     karten.push({ id: `fehler:${k}`, art: "fehler", titel: `${s.name}: ${folge.length}-mal hintereinander nicht gelungen`, was: `${s.was}${s.schritt ? `, ${s.schritt}` : ""}. Zuletzt ${s.zeit == null ? "zu unbekannter Zeit" : `am ${zeitDe(s.zeit)}`}: ${s.grund.replace(/\.$/, "")}.`, folge: "Nichts davon zählt als erledigt. Ohne Änderung kann es wieder passieren.", tun: "Mach diesen Schritt in „Mein Überblick“ selbst weiter.", bereich: b });
   }
-  for (const x of ausgesetzt) karten.push({ id: `aus:${x.id}`, art: "ausgesetzt", titel: `${x.titel}: ausgesetzt`, was: `Zweimal hintereinander nicht gelungen. Seit ${x.geaendertAm == null ? "unbekannter Zeit" : zeitDe(x.geaendertAm)} schlägt er nur noch vor und macht es nicht mehr selbst.`,
-    folge: x.vorher == null ? "Vorher: Stufe nicht gelesen." : `Vorher: Stufe ${x.vorher}${x.eigen == null ? ", wie der Bereich" : ""}.`, tun: "Klärt den Fehler und macht den Schritt bis dahin selbst.", bereich: null,
-    weiter: { id: x.id, titel: x.titel, von: x.stufe, nach: x.eigen == null ? null : Math.min(4, x.eigen), darf: darfStufe } });
   // un Bereich arrêté : dit, avec la reprise
   const bereiche = bereich ? [bereich] : Object.keys(SELBST_BEREICHE);
   const gestoppt = bereiche.filter((b) => { const x = bereichStand(seite, b); return x && x.gestoppt; }).map((b) => ({ bereich: b, name: SELBST_BEREICHE[b] }));
-  const seiteDa = obj(seite) && !seite.fehler, unklar = [...S.nichtGelesen.map((x) => x.name), ...(lauf.letzter || lauf.nie ? [] : ["Letzter Durchgang"]), ...(seiteDa ? [] : ["Ob ein Bereich angehalten ist"]), ...(seitUnklar ? ["Ob eine Aktion ausgesetzt ist"] : [])];
+  const seiteDa = obj(seite) && !seite.fehler, unklar = [...S.nichtGelesen.map((x) => x.name), ...(lauf.letzter || lauf.nie ? [] : ["Letzter Durchgang"]), ...(seiteDa ? [] : ["Ob ein Bereich angehalten ist"])];
   return { karten, gestoppt, alt, unklar, darf: seiteDa && seite.darf === true, gut: !karten.length && !gestoppt.length && !unklar.length };
 }
