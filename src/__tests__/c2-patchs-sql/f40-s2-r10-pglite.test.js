@@ -75,7 +75,7 @@ describe("F40 S2 · correctif 20261218595100 — « Schicht nicht beendet » se 
     expect(await fakt(ID2)).toEqual({ offen: true });
   });
   it("inverse : rend exactement le corps de 20261218540300, puis la migration se rejoue à l'identique", async () => {
-    await W.exec(datei("supabase/migrations/20261218595100_v2_r10_schicht_offen_schliessen.sql"));   // le corps a été récrit depuis (005500, 007500) : on juge ici le correctif lui-même
+    await W.exec(datei("supabase/migrations/20261218595100_v2_r10_schicht_offen_schliessen.sql"));   // le corps a été récrit depuis (005500, 007600) : on juge ici le correctif lui-même
     const mit = await def("v2_ereignisse_r10_ticken");
     await W.exec(datei("supabase/rollback/20261218595100_v2_r10_schicht_offen_schliessen_inverse.sql"));
     const ohne = await def("v2_ereignisse_r10_ticken");

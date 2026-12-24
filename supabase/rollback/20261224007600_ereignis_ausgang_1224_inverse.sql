@@ -1,4 +1,4 @@
--- INVERSE de 20261224007500_ereignis_ausgang_1224 : la tâche et la fonction neuve partent, v2_ereignisse_r10_ticken reprend le corps de 20261224005500, mot pour mot. Aucune donnée touchée.
+-- INVERSE de 20261224007600_ereignis_ausgang_1224 : la tâche et la fonction neuve partent, v2_ereignisse_r10_ticken reprend le corps de 20261224005500, mot pour mot. Aucune donnée touchée.
 do $job$
 begin
   if to_regclass('cron.job') is not null and to_regprocedure('cron.unschedule(text)') is not null and exists (select 1 from cron.job where jobname = 'zwilling-ereignis-ausgang') then

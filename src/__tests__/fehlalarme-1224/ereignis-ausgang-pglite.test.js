@@ -5,7 +5,7 @@ import { basisAufbauen, KONTEN } from "../droits-fuites/_basis.js";
 import { kurzHash } from "../../modules/zwillingZustand/kurzHash.js";
 import { ficheEreignis, projektEreignis, baustelleEreignis } from "../../modules/zwillingZustand/n3Emittenten1213.js";
 
-const N = "20261224007500_ereignis_ausgang_1224", lies = (p) => fs.readFileSync(p, "utf8");
+const N = "20261224007600_ereignis_ausgang_1224", lies = (p) => fs.readFileSync(p, "utf8");
 const M = lies(`supabase/migrations/${N}.sql`), I = lies(`supabase/rollback/${N}_inverse.sql`), J = JSON.stringify;
 const JETZT = "2026-12-16T09:00:00Z";   // Mittwoch
 let db;

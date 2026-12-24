@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261224007500_ereignis_ausgang_1224 · Z2 (24.12.2026, ordre du Chef de 14:43 : « Corrige toutes les erreurs. », de 16:24 : le travail en profondeur).
+-- 20261224007600_ereignis_ausgang_1224 · Z2 (24.12.2026, ordre du Chef de 14:43 : « Corrige toutes les erreurs. », de 16:24 : le travail en profondeur).
 -- CONSTAT (production, 24.12., 16:32, comptes seuls) :
 --  ① un événement annoncé par l'app (Aufnahme, Neuer Auftrag, Baustellenende, Nachweis läuft ab) ne se fermait NULLE PART : 6 « Aufnahme » ouvertes,
 --     dont 3 personnes qui ne sont plus dans les Stammdaten et 2 qui travaillent déjà ;
@@ -11,7 +11,7 @@
 --  Une source illisible ou vide : rien n'est jugé. Un événement annoncé il y a moins d'un jour n'est pas jugé « disparu » (la fiche peut encore arriver).
 --  Un nouvel événement rouvre le fait, comme hier. Un fait né d'une chaîne (daten.spiegel) reste à la chaîne.
 -- CLÉS (déjà là) : zwilling:selbst_aufraeumen_1223 (faits), zwilling:meldungen_ablegen_1223 (cloches). AUS : rien n'est écrit.
--- INVERSE : supabase/rollback/20261224007500_ereignis_ausgang_1224_inverse.sql · BANC : src/__tests__/fehlalarme-1224/ereignis-ausgang-pglite.test.js
+-- INVERSE : supabase/rollback/20261224007600_ereignis_ausgang_1224_inverse.sql · BANC : src/__tests__/fehlalarme-1224/ereignis-ausgang-pglite.test.js
 -- =============================================================================
 do $schutz$
 declare v text;
