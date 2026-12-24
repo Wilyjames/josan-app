@@ -219,3 +219,17 @@ Détail : R/Z3-LECTURE-F1.txt, partie 3.
 **Z0 · les alertes déjà réglées se ferment au serveur (24.12, 16:00)** — branche `c4/z0-nachpruefung-1224` @ 5c67ceac13e. Migration 20261224006100 et son inverse, clé `zwilling:nachpruefung_1224` éteinte. 13 essais verts. À jouer avant la pose : `scripts/z0-nachpruefung/zaehlen.sql`.
 - « Träger ohne Recht » : le serveur trouve la même liste que l'écran, cas par cas. Si la fonction de l'écran change un jour, il ne ferme plus rien pour cette règle.
 - « Abwesenheit ungeklärt » se ferme quand plus aucune demande n'attend. L'écran ne compte que la semaine ouverte ; le serveur ne sait pas laquelle, il attend donc plus longtemps.
+
+**Z1 · V5, `kv_zeilen_lesen` : ne plus renvoyer ce que l'app a déjà (24.12.)** — `c4/z1-zeilen-neu-1224` @ 456642c3b0b. Migration 20261224006600.
+- `app_state` et `kv_tabellen_lesen` avaient leur garde (« seulement si la version a changé »). La lecture par lignes passait à côté : chaque écran reprenait les listes entières. Le banc commun coupe les clés de lignes (`bank.mjs`, `kartelesen`), donc cela ne se voyait pas.
+
+| Même parcours, 13 écrans, clés de lignes allumées | Avant | Après |
+|---|---|---|
+| Direction, reçu par lignes | 4,6 Mo | 2,0 Mo |
+| Einsatzleiter, reçu par lignes | 2,2 Mo | 1,4 Mo |
+| Direction, valeurs déjà connues renvoyées | 75 sur 113 | 24 sur 62 |
+
+- Ce qui reste : le Planspiel calcule dans un fil à part, avec sa propre mémoire ; il lit une fois pour lui.
+- `planspiel_lese_sicht_1223` : au banc 40 ms ; les 107 ms du journal ont disparu avec les migrations 001100 et 001200 de SRV2.
+- **Suite, le paquet d'ouverture** : `oeffnung_buendel_lesen` livre les données par l'ancienne porte, l'app les redemande par les lignes. Il sert donc en grande partie pour rien. Je le corrige.
+
