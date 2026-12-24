@@ -33,7 +33,7 @@ import { dayDate, heuteIso } from "../../lib/dates.js";
 import { doppelzeilenVon } from "./doppelzeile.js"; import { istGiltAn, statusMapMitIst, abrechnungGiltAn, statusMapMitAbrechnung } from "./istGilt.js";
 import { monatsPersonal, bisAustritt } from "./ausgetretenePersonal.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
-import { sGet } from "../../lib/storage.js";
+import { sGet } from "../../lib/storage.js"; import { queryClient } from "../../data/queryClient.js";
 import { kategorienAusDaten } from "./nachweis.js"; import { lohnFicheSchluessel } from "./lohnGruppeMaId.js";
 import { normLohnKonfig, statusMapAlle, berechneLohnMonat, zaehltMit } from "./logic.js";
 import { ausgleichFuer as ausgleichKette, naechsterMonat } from "./lohnAusgleich.js";
@@ -149,6 +149,9 @@ export function lohnAusgleichBauer({ abschluesse = null, bezahltAlt = undefined,
 }
 
 export const LOHN_CONFMAP_QK = ["lohn", "confmap"]; export const LOHN_IST_GILT_QK = ["lohn", "ist-gilt"]; export const LOHN_ABR_GILT_QK = ["lohn", "abrechnung-gilt"];
+/** D2 (24.12.2026) — was zählt (bestätigt, erfasst, abgerechnet), neu gelesen. Diese drei Karten blieben 30 s stehen (staleTime) : ein Monat, der gleich nach einer
+ *  Änderung geschlossen wurde, hielt den alten Betrag fest, mit « Unverändert seit dem Abschluss ». */
+export const geltungFrisch = () => [LOHN_CONFMAP_QK, LOHN_IST_GILT_QK, LOHN_ABR_GILT_QK].map((queryKey) => queryClient.refetchQueries({ queryKey, type: "active" }));
 export const LOHN_ANTRAEGE_QK = ["antraege", "lohn"];
 export const LOHN_VERWALTUNG_QK = ["verwaltung", "uebersicht"];   // W2 P12 : la clé canonique de useVerwaltung
 

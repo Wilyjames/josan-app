@@ -17,6 +17,6 @@ export default function BetragLive({ satz, frisch = null }) {
   const lesen = () => (typeof satz === "function" && satz()) || "";
   const [text, setText] = useState(lesen);
   useEffect(() => { const neu = () => setText(lesen()); hoerer.add(neu); neu(); return () => { hoerer.delete(neu); }; }, [satz]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (typeof frisch !== "function") return undefined; frisch(); const t = setInterval(frisch, FRISCH_MS); return () => clearInterval(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (typeof frisch !== "function") return undefined; frisch(true); const t = setInterval(() => frisch(), FRISCH_MS); return () => clearInterval(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return <div role="alert" data-anker="lohn.betrag_geaendert">{text ? <p className="hint rot">⚠ {text}</p> : null}</div>;
 }

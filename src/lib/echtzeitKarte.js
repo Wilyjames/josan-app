@@ -115,6 +115,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:minuten_seit_basis_berlin": [["abschluss"],["akten"],["alle-profil"],["anschlaege"],["antraege"],["audit"],["bestaetigung"],["chat"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["ln-abruf-dokumente"],["lohn"],["material"],["nachweis"],["nichtkonformitaeten"],["notifications"],["papierkorb"],["planungsfaelle"],["projekte"],["projektierung"],["q2"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["tagesbericht"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["unterweisung"],["verwaltung"],["zb-ln-1214"],["zeitbefund"],["zwilling-ma"]],
   "lohn:monat_zu_conf2_durchfuehrung_1118": [["durchfuehrung"]],
   "lohn:nach_austritt_unbezahlt_1223": [["abschluss"],["antraege"],["nachweis"],["verwaltung"]],
+  "lohn:nachtrag_ausgleich_1224": [["abschluss"]],
   "lohn:nachtschicht_gestern_1117": [["lohn"]],
   "lohn:nachweis_eigene_zeilen_1114": [["antraege"],["lohn"],["nachweis"]],
   "lohn:nachweis_feiertag_unbezahlte_schicht": [["abschluss"],["antraege"],["lohn"],["lohnkosten"],["nachweis"],["projekte"],["verwaltung"]],
