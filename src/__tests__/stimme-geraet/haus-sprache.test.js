@@ -75,6 +75,11 @@ describe("zwei Hörer, ein Satz", () => {
     const s = hausListe(HAUS, () => true).saetze; for (const x of ["und schreib ihm dass er", "und such mir einen ersatz für ihn", "und sag mir wer", "dafür ein"]) expect(s).toContain(x);
     expect(s.join(" ")).not.toMatch(/[{}]/);
   });
+  it("Fachwort, das das Modell nicht kennt : in Stücken gehört, ganz geschrieben", () => {
+    const wort = new Set("die kranke krank meldung schicke ich später sperr pause wann ist".split(" ")), h = hausListe({ personen: [], orte: [] }, (w) => wort.has(w));
+    expect(h.zurueck("wann ist die sperr pause")).toBe("wann ist die Sperrpause"); expect(h.zurueck("die krank meldung schicke ich später")).toBe("die Krankmeldung schicke ich später");
+    expect(h.saetze).toContain("wann ist die sperr pause");
+  });
   it("was frei gehört wurde und selbst in einem Satz des Hauses steht, bleibt (« frei haben » wurde « feierabend »)", () => {
     const w = (l) => l.map(([word, conf, start]) => ({ word, conf, start, end: start + 0.3 }));
     const e = w([["kann", 1, 0], ["ich", 1, 0.4], ["am", 1, 0.8], ["montag", 1, 1.2], ["frei", 0.86, 1.6], ["haben", 0.86, 2], ["und", 1, 2.4], ["wer", 1, 2.8]]);

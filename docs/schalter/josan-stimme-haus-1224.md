@@ -18,6 +18,12 @@ Les noms sont seulement ceux que l'écran de cette personne montre déjà ; un M
 
 Sur 120 phrases jamais vues (examen de Z0, écrites par d'autres ; dites deux fois, propre et avec bruit ; texte seul) : mots faux 572 → 511 sur 2 112, phrases abîmées 2 sur 240. Sur les 120 phrases courantes de S5 : textes exacts 130 → 197 sur 240 (certaines ont servi ensuite au réglage).
 
+**Deux ordres dans une phrase** (« Plane … ein und schreib ihm, dass … ») : la liste connaît aussi le début du second ordre. 60 phrases longues, dites deux fois (propre et avec bruit ; texte seul) : exactes 40 → 53 sur 120 ; 60 autres, neuves : 43 → 45, mots faux 176 → 161. « frei haben » ne devient plus « feierabend ».
+
+**Mots du métier que le moteur ignore** (Krankmeldung, Sperrpause, Schutzausrüstung, Bahnübergangsposten, Tankgeld, Kilometerstand, Zeiterfassung, Mietmaterial…) : entendus en morceaux, écrits entiers. 20 phrases neuves dites deux fois : exactes 0 → 16 sur 40, mots faux 106 → 46.
+
+Dans l'app : voir plus bas.
+
 Le micro passe par le fil audio du navigateur (`public/stimme/mikro-1.js`) : un écran qui se fige un instant ne perd plus de son. L'écoute s'ouvre dès que le micro est permis, avant même la vérification des fichiers. Une phrase que le moteur ne ferme jamais part au bout de 7 s sans nouveau mot (aussi sans cette clé) ; avant, « Ich höre zu … » pouvait rester affiché.
 
 Mesuré le 24.12. DANS L'APP (phrases dites au micro de la page, voix de synthèse, une partie avec bruit de chantier). « Bien compris » : Wily donne la même réponse ou la même carte, par le sens, que pour la phrase écrite juste.
