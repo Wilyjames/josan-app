@@ -1,12 +1,12 @@
 // FONCTIONS-1, 24.12.2026 : ein Klick von jedem fehlenden Kostenpunkt der Statistik bis in das genaue Feld.
 import { describe, it, expect, vi } from "vitest"; import { renderToStaticMarkup } from "react-dom/server";
 import { feldZiel, zeileSelektor } from "../../lib/navigation/feldZiel1224.js";
-import { wortZiel, zielListe, lnZielVon, eintragZiel } from "../../modules/statistik/kostenZiel1224.js";
+import { wortZiel, zielListe, lnZielVon, lnAlarmZiel, eintragZiel } from "../../modules/statistik/kostenZiel1224.js";
 import { kostenFuerSetzen, kostenFuerNehmen } from "../../modules/fuhrpark/kostenFuer1224.js";
 import { zielNehmen } from "../../modules/suche/ziel.js";
 import { fehltInKosten } from "../../modules/statistik/fehltInKosten1224.js";
-import { personenOhneSatz } from "../../modules/statistik/useFehltInKosten1224.js";
-import { lohnOhneSatz, namenOhneSatz } from "../../modules/statistik/firmenkosten.js";
+import { personenOhneSatz, namenOhneSatz } from "../../modules/statistik/useFehltInKosten1224.js";
+import { lohnOhneSatz } from "../../modules/statistik/firmenkosten.js";
 import { KostenSaisieAnsicht } from "../../modules/statistik/components/KostenFehlenZeile.jsx";
 import FehltInKosten from "../../modules/statistik/components/FehltInKosten.jsx";
 
@@ -47,7 +47,7 @@ describe("jedes Wort hat sein Ziel", () => {
   const geld = { netBy: { a: 8, b: 8, c: 8 }, rateBy: { c: 15 }, all: [{ id: "a", name: "Ida Beispiel", date: "2026-12-02" }, { id: "b", name: "Marco Muster", date: "2026-12-03" }, { id: "c", name: "Joris Probe", date: "2026-12-03" }] }, wann = { periode: "monat", anker: "2026-12-15" };
   const sd = { mitarbeiter: [{ id: "m1", name: "Ida Beispiel" }, { id: "m2", name: "Marco Muster" }] };
   it("die Zahl und die Liste sind dieselbe Regel ; Namen nur mit « Stundenlöhne » im Menü, und nur wenn alle bekannt sind", () => {
-    expect(lohnOhneSatz(geld, wann)).toBe(2); expect(namenOhneSatz(geld, wann).size).toBe(2);
+    expect(lohnOhneSatz(geld, wann)).toBe(2); for (const w of [wann, { periode: "jahr", anker: "2026-01-01" }, { periode: "monat", anker: "2026-11-15" }]) expect(namenOhneSatz(geld, w).size).toBe(lohnOhneSatz(geld, w));
     expect(personenOhneSatz({ geld, sd, drole: "chefin", ...wann, an: true })).toEqual([{ id: "m1", name: "Ida Beispiel" }, { id: "m2", name: "Marco Muster" }]);
     expect(personenOhneSatz({ geld, sd, drole: "statistiker", ...wann, an: true })).toBe(null); expect(personenOhneSatz({ geld, sd, drole: "chefin", ...wann, an: false })).toBe(null);
     expect(personenOhneSatz({ geld, sd: { mitarbeiter: [sd.mitarbeiter[0]] }, drole: "chefin", ...wann, an: true })).toBe(null);
@@ -64,6 +64,8 @@ describe("jedes Wort hat sein Ziel", () => {
   it("Leistungsnachweis : die letzte Schicht dieser Baustelle bis heute", () => {
     const g = { valid: [{ baustelle: "Halle", date: new Date("2026-12-01T10:00:00Z"), wi: 0, block: 2 }, { baustelle: "halle ", date: new Date("2026-12-09T10:00:00Z"), wi: 1, block: 5 }, { baustelle: "Halle", date: new Date("2026-12-30T10:00:00Z"), wi: 1, block: 6 }] }, weeks = [{ tag: "w0" }, { tag: "w1" }];
     expect(lnZielVon({ geld: g, weeks, baustelle: "Halle", heute: "2026-12-24" })).toEqual({ genau: true, weekTag: "w1", bi: 5 }); expect(lnZielVon({ geld: g, weeks, baustelle: "Nord", heute: "2026-12-24" })).toBe(null);
+    const A = [{ baustelle: "Halle" }, { baustelle: "Halle" }, { baustelle: null }], m = { zeilen: [{ baustelle: "Halle", anzahl: 3, erloes: 0 }], geld: g, weeks, goto: () => {}, drole: "chefin", heute: "2026-12-24", an: () => true };
+    expect(A.map((_, i) => lnAlarmZiel(A, i, m))).toEqual([{ genau: true, weekTag: "w1", bi: 5 }, null, null]); expect(lnAlarmZiel(A, 0, { ...m, zeilen: [{ baustelle: "Halle", anzahl: 3, erloes: 9 }] })).toBe(null); expect(lnAlarmZiel(A, 0, { ...m, an: () => false })).toBe(null); expect(lnAlarmZiel(A, 0, { ...m, drole: "statistiker" })).toBe(null);
   });
 });
 

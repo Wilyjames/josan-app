@@ -1636,7 +1636,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
               </label>
             </> : (
               <label>{tt("Betrag")} (€)
-                <input className="inp num" inputMode="decimal" data-ziel-feld="statkosten.betrag" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} />
+                <input className="inp num" inputMode="decimal" value={form.betrag} data-ziel-feld="statkosten.betrag" onChange={(e) => setForm({ ...form, betrag: e.target.value })} />
               </label>
             )}
             <label>{tt("Datum")}

@@ -37,7 +37,7 @@ import { notificationsRepository } from "../../notifications/repository.js"; imp
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
-import { darfSchreiben, ansichtenVon } from "../../../lib/roles.js"; import { kostenEintragenAn } from "../kostenEintragen1224.js"; import { lnZielVon } from "../kostenZiel1224.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { lnAlarmZiel } from "../kostenZiel1224.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 /* 04.09.2026, ronde RESPONSIVE — LES QUATRE COULEURS D'ETAT SONT DES CLASSES,
@@ -325,12 +325,6 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
      MÊME geste, recopié — pas une invention. Le nom vient du tableau, jamais
      de l'alerte : `schluessel()` réconcilie les casses, et une alerte
      globale (« gesamt ») ou orpheline reste un texte, sans faux bouton. */
-  // FONCTIONS-1, 24.12.2026 : « keine Erlöse erfasst — LN/Rechnung fehlt » führt zur letzten Schicht dieser Baustelle im LN-Schirm (kostenZiel1224.js#lnZielVon).
-  const lnGenannt = new Set(), lnZielFuer = (a) => {
-    if (!a.baustelle || lnGenannt.has(a.baustelle) || !kostenEintragenAn() || typeof ctx.goto !== "function" || !(ansichtenVon(drole) || []).includes("ln")) return null;
-    const k = schluessel(a.baustelle); if (!zeilenMitVerwaltung.some((r) => schluessel(r.baustelle) === k && r.anzahl > 0 && !(r.erloes > 0))) return null;
-    const z = lnZielVon({ geld, weeks: ctx.data && ctx.data.weeks, baustelle: a.baustelle, heute: berlinTag(new Date()) }); if (z) lnGenannt.add(a.baustelle); return z;
-  };
   const alarmZiel = (name) => {
     const n = schluessel(name || "");
     if (!n) return null;
@@ -363,8 +357,8 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length}{res.summe && res.summe.ohne ? ` · ${ohneText(res.summe, tt)}` : ""})</span></div>
           <div className="sec-b">
-            {alarme.map((a, i) => {
-              const ziel = alarmZiel(a.baustelle), ln = lnZielFuer(a);
+            {alarme.map((a, i, l) => {
+              const ziel = alarmZiel(a.baustelle), ln = lnAlarmZiel(l, i, { zeilen: zeilenMitVerwaltung, geld, weeks: ctx.data && ctx.data.weeks, goto: ctx.goto, drole });   // FONCTIONS-1 24.12 : « LN/Rechnung fehlt » führt zur Schicht im LN-Schirm
               /* 14.10.2026, ANC3 — `statistiker-alarme` (2 cit.) : « la lecture et
                  l'ouverture d'une alarme ». `alarmOeffnen` fait défiler la ligne du
                  Pilotage ; la ligne qui le déclenche n'avait pas d'ancre. Elle la

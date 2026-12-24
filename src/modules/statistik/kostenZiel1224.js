@@ -6,7 +6,7 @@
 //   · Weitere Ausgaben : « Eigene Kosten », Feld Betrag. « Finanzen » nimmt seit dem 27.10. keine neue Ausgabe mehr an.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, berlinTag } from "../../lib/dates.js"; import { ansichtenVon } from "../../lib/roles.js"; import { kostenEintragenAn } from "./kostenEintragen1224.js";
 import { zielSetzen } from "../suche/ziel.js";
 import { zeileSelektor } from "../../lib/navigation/feldZiel1224.js";
 import { kostenFuerSetzen } from "../fuhrpark/kostenFuer1224.js";
@@ -48,4 +48,11 @@ export function lnZielVon({ geld, weeks, baustelle, heute }) {
   const l = ((geld && (geld.valid || geld.all)) || []).filter((e) => e && clean(e.baustelle).toLowerCase() === name && e.date && isoDay(e.date) && isoDay(e.date) <= heute && Number.isInteger(e.wi) && Number.isInteger(e.block) && (weeks || [])[e.wi]);
   l.sort((a, b) => (isoDay(a.date) < isoDay(b.date) ? 1 : -1)); const e = l[0];
   return e ? { genau: true, weekTag: weeks[e.wi].tag, bi: e.block } : null;
+}
+/** Die Alarme der Wirtschaft : das LN-Ziel des Alarms `i`, nur beim ersten Alarm einer Baustelle ohne jeden Erlös, und nur wo « Leistungsnachweise » im Menü steht. Schalter aus : null, die Zeile bleibt wie gestern. */
+export function lnAlarmZiel(alarme, i, { zeilen, geld, weeks, goto, drole, heute = berlinTag(new Date()), an = kostenEintragenAn } = {}) {
+  const wort = (b) => clean(b).toLowerCase(), k = wort(alarme[i] && alarme[i].baustelle);
+  try { if (!k || !an() || typeof goto !== "function" || !(ansichtenVon(drole) || []).includes("ln")) return null; } catch { return null; }
+  if (alarme.findIndex((x) => wort(x.baustelle) === k) !== i || !(zeilen || []).some((r) => wort(r.baustelle) === k && r.anzahl > 0 && !(r.erloes > 0))) return null;
+  return lnZielVon({ geld, weeks, baustelle: k, heute });
 }
