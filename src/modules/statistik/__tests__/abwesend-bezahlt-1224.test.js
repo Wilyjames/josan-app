@@ -23,10 +23,10 @@ describe("abwesend und als abwesend bezahlt", () => {
     expect(summe(vor.erloes)).toBeCloseTo(900); expect(summe(nach.erloes)).toBeCloseTo(900); expect(nach.unmatched).toEqual([]);
     const a = nach.all.find((e) => e.name === "Adel Muster"); expect(a).toMatchObject({ abwesendBezahlt: true, wirk: { zaehlt: false } }); expect(nach.lohnBy[a.id]).toBe(0); expect(vor.lohnBy[a.id]).toBeGreaterThan(0);
   });
-  it("la preuve de travail l'emporte (Ist freigegeben) ; un Minijob krank non payé reste un Einsatz ; pas accordé : rien", () => {
+  it("la preuve de travail l'emporte (Ist freigegeben) ; un Minijob krank (jour non payé) n'a pas travaillé non plus ; pas accordé : rien", () => {
     const id = rechne(null).all.find((e) => e.name === "Adel Muster").id;
     expect(namen(rechne([krank("a", "Adel Muster")], { ist: { [id]: { von: "08:00", bis: "16:30", st: "ok" } } }))).toHaveLength(3);
-    expect(namen(rechne([krank("m", "Mini Muster")]))).toHaveLength(3); expect(namen(rechne([krank("a", "Adel Muster", { status: "beantragt" })]))).toHaveLength(3); expect(rechne([]).valid).toHaveLength(3);
+    expect(namen(rechne([krank("m", "Mini Muster")]))).toEqual(["Adel Muster", "Bea Beispiel"]); expect(namen(rechne([krank("a", "Adel Muster", { status: "beantragt" })]))).toHaveLength(3); expect(rechne([]).valid).toHaveLength(3);
   });
   it("Urlaub à venir : payé comme Urlaub, donc pas un Einsatz ; refusé par l'Einsatzleitung, la personne travaille : un Einsatz", () => {
     const u = [{ ...krank("b", "Bea Beispiel"), id: "u1", typ: "urlaub" }];
