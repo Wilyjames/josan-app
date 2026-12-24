@@ -12,7 +12,7 @@ import { erkennen, flach, teile, zeitLesen, VORBEI } from "./erkennen.js";
 import { mitName } from "./personFrage.js"; import { schriftlich } from "../../gesprochen.js";
 import { datum, tagWort, monatWort, zeitraum } from "./werkzeug.js";
 import { berlinTag, berlinTagPlus } from "../../../dates.js";
-import { ganz } from "../../wortgrenze.js";   // ohne « (?<! » : ältere iPhones
+import { ganz } from "../../wortgrenze.js";   // ohne Rückblick-Schreibweise: ältere iPhones
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const L = (l) => (Array.isArray(l) ? l : []);

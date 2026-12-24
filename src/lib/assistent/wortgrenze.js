@@ -1,4 +1,4 @@
-// 24.12.2026 — Ein Wort suchen, vor dem kein Buchstabe steht, ohne « (?<! » : ältere iPhones (vor iOS 16.4) lesen diese Schreibweise nicht, die ganze Datei lädt dann nicht. PUR.
+// 24.12.2026 — Ein Wort suchen, vor dem kein Buchstabe steht, ohne Rückblick-Schreibweise: ältere iPhones (vor iOS 16.4) lesen diese Schreibweise nicht, die ganze Datei lädt dann nicht. PUR.
 /** Wie ein RegExp zu benutzen : `exec` (Treffer mit `index`), `test`, und `text.replace(ganz(…), neu)` ; mit « g » jeder Treffer, sonst der erste. */
 export function ganz(kern, flags = "iu", klasse = "\\p{L}") {
   const alle = flags.includes("g"), re = new RegExp(`(^|[^${klasse}])(${kern})(?![${klasse}])`, flags.replace("g", ""));

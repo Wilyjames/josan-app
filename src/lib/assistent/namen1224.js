@@ -13,7 +13,7 @@
 import { flach, istAuftrag } from "./wissen/fragen/erkennen.js";
 import { fachWort, namensForm } from "./wissen/fragen/personFrage.js";
 import { monatVon } from "./lesehilfe.js";
-import { nichtNach } from "./wortgrenze.js";   // ohne « (?<! » : ältere iPhones
+import { nichtNach } from "./wortgrenze.js";   // ohne Rückblick-Schreibweise: ältere iPhones
 
 export const NAMEN_SCHALTER = "josan:namen_1224";
 
