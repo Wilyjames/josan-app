@@ -2080,7 +2080,7 @@
   {
    "id": "einsatzsteuerung.heuteKarteSchreiben",
    "appels": [
-    "src/modules/einsatzsteuerung/maHeuteKarte.js:106"
+    "src/modules/einsatzsteuerung/maHeuteKarte.js:113"
    ],
    "raison": "localStorage : cache de la carte « heute » du MA sur l'appareil (interrupteur ma:heute_karte)"
   },
@@ -2166,6 +2166,13 @@
     "src/modules/einsatzsteuerung/planSenden.js:997"
    ],
    "raison": "lectures (readWeek, bestaetigungRepository.list)"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:23",
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24"
+   ],
+   "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS"
   }
  ],
  "ecrans": [

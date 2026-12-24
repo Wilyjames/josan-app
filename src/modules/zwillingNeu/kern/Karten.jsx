@@ -84,7 +84,7 @@ export function ZnListe({ eintraege, oeffnen, vorn = 5, gesamt = null, onAlle = 
     {n > sicht.length && (onAlle || eintraege.length > sicht.length) ? <ZnKnopf data-geste="zn-alle-zeilen" onClick={onAlle || (() => setAlle(true))}>{tt("Alle zeigen")} ({n})</ZnKnopf> : null}
   </>;
 }
-export const ZnGruppe = ({ gruppe: g, oeffnen }) => <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span>{g.entscheidet ? <ZnEntscheidet wer={g.entscheidet} /> : <ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf>}</li>;
+export const ZnGruppe = ({ gruppe: g, oeffnen }) => <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl ?? "–"}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span>{g.entscheidet ? <ZnEntscheidet wer={g.entscheidet} /> : <ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf>}</li>;
 export const ZnGruppen = ({ gruppen, oeffnen }) => <ul className="zn-liste">{gruppen.map((g) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={oeffnen} />)}</ul>;
 /** La direction : ce qui presse chez un autre et que personne n'a pris. Rien : rien ne s'écrit. */
 export const ZnAndere = ({ andere, oeffnen }) => (andere && andere.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={andere.length}><ul className="zn-liste">{andere.slice(0, 5).map((e) => <ZnEintrag key={e.id} eintrag={e} oeffnen={oeffnen} />)}</ul>{andere.length > 5 ? <p className="zn-satz">{andere.length - 5} {tt("weitere")}</p> : null}</ZnAbschnitt> : null);

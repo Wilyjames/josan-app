@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 576, via une aide : 1207, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 577, via une aide : 1209, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -131,6 +131,7 @@ src/__tests__/fix-spiegel/kaskaden-offen-ohne-kv-pglite.test.js
 src/__tests__/fix-spiegel/kv-spiegel-f2-domaenen-pglite.test.js
 src/__tests__/fix-spiegel/kv4-abgleich-paket-d-pglite.test.js
 src/__tests__/fp-audit-1208/b1-entscheid-status-pglite.test.js
+src/__tests__/glocke-datum-deutsch-pglite.test.js
 src/__tests__/glocke-droits/a1-glocke-legitime-aufrufer-pglite.test.js
 src/__tests__/glocke-droits/a1-glocke-ma-an-kollegen-pglite.test.js
 src/__tests__/glocke-droits/a6-glocke-zurueckziehen-aufraeumer-pglite.test.js
@@ -1261,6 +1262,7 @@ src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
 src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js
 src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js
 src/__tests__/srv2-schnell2-1223/planbar-medizin.test.js
+src/__tests__/srv2-schnell2-1223/schutz-behalten.test.js
 src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js
 src/__tests__/srv3-grund-1223/dok-ablauf-schnell-pglite.test.js
 src/__tests__/srv3-grund-1223/sicherung-kv-pglite.test.js
@@ -1430,6 +1432,7 @@ src/__tests__/zero-tausch-1111/tausch-nur-entscheider-pglite.test.js
 src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js
 src/__tests__/zwei-tabs-c1/dossier-r6-zwei-tabs-pglite.test.js
 src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js
+src/__tests__/zwilling-medizin-filter-1223/falsch-fehlt-pglite.test.js
 src/__tests__/zwilling-medizin-filter-1223/filter-pglite.test.js
 src/__tests__/zwilling-medizin-filter-1223/typ-name-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js

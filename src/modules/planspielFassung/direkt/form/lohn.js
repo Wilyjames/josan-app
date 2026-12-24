@@ -9,5 +9,5 @@ export function lohnForm(L, { s, maI, schirm, offen, weg }) {
   return { m: s(k.name), mo: k.monat, am: L.am, lf: k.laeuft ? 1 : 0, zu: k.geschlossen ? 1 : 0, bis: k.bis, n: k.offen, ak: k.aktuell ? k.aktuell.id : null, s: k.schritte.map((x) => ({
     id: x.id, n: s(x.name), st: x.stand, w: s(x.wort), z: x.zahl, d: ROLLE[x.dran] || 'zw', me: x.beiMir ? 1 : 0, g: x.grund.map(s), bl: x.blockiert.map(s), nach: nach.get(x.id) || [],
     ge: x.geste ? { t: s(x.geste.text), v: offen(x.geste.view) ? weg(x.geste.view) : null, vn: s(schirm(x.geste.view)), seg: x.geste.lohnSeg || null, an: x.geste.anker || null } : null,
-    p: x.personen.map((y) => [maI(y.name), s(y.name), s(y.text), y.betrag == null || y.text === 'ohne Stundensatz' ? null : Math.round(y.betrag * 100)]) })) }
+    p: x.personen.map((y) => [maI(y.name), s(y.name), s(y.text), y.betrag == null || /^ohne Stundensatz/.test(y.text) ? null : Math.round(y.betrag * 100)]) })) }
 }

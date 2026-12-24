@@ -1615,7 +1615,7 @@ button.stauk:hover b,button.stauk:hover span,button.stauu:hover span,.staur:hove
 .fakd b{font-weight:600;font-size:14px;overflow-wrap:anywhere}
 .fakd>span{grid-column:2;color:var(--soft);font-size:12.5px}
 .fakd.f-nie b,.fakd.f-ng b,.fakd.f-leer b{font-weight:500}
-/* ==== GRUND: die Maße und die Bauteile für das ganze Leitwerk (PREMIUM.md). Lädt nach allen alten Dateien. ====
+/* ==== GRUND: die Maße und die Bauteile für den ganzen Digitalen Zwilling (PREMIUM.md). Lädt nach allen alten Dateien. ====
    Neue Teile nehmen nur diese Werte: fünf Größen, drei Rundungen, eine Linie, vier Flächen. */
 :root{
 --p0:#06101a;--p1:#0b1724;--p2:#101f2e;--p3:#17293b;--haar:#ffffff14;--licht:inset 0 1px 0 #ffffff12;
@@ -2629,7 +2629,7 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 .mvg summary small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12.5px;line-height:16px;font-weight:400;color:var(--txt3)}
 .mvg summary .ico{flex:none;width:14px;height:14px;color:var(--txt3);transition:transform .16s}
 .mvg[open] summary .ico{transform:rotate(90deg)}
-/* ---- C2-PREMIUM-TELEFON: das Leitwerk in der Hand ----
+/* ---- C2-PREMIUM-TELEFON: der Digitale Zwilling in der Hand ----
    Hoch (bis 950 breit): Die Seite rollt nicht mehr. Oben die Stadt, unten eine Tafel mit drei Höhen (blatt.js), darunter die vier Ansichten am Daumen.
    Quer (bis 520 hoch): links die Stadt, rechts die Tafel. Maße und Farben kommen aus stil-zz0-grund.css. */
 #griff{display:none}

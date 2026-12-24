@@ -18,7 +18,7 @@ export const kannNachfassen = (f, profil = "qm") => istProfil(f.wer) && f.wer !=
 /** Ce que la relance écrit et envoie : la sorte du cas et le lieu, jamais une personne. */
 export const nachfassVon = (f) => ({ art: NACHFASS_FALL, refId: f.id, wer: f.wer, titel: f.art, ort: f.wo || "", view: zielFuer(f.regel, f.wer) || "lage" });
 
-/** « Rechnung fehlt » réunit les vieilles semaines d'une Baustelle : la ligne dit combien (« 7 ältere Wochen »). Une seule semaine : rien, la date suffit. */
+/** « Rechnung fehlt » réunit les vieilles semaines d'une Baustelle : le titre court dit combien (« 7 Rechnungen fehlen »), et « 7 ältere Wochen » passe devant le lieu, qui se coupe à 360. Une seule semaine : rien, la date suffit. */
 const wochen = (f) => { const k = f.regel === "rechnung_fehlt" ? wocheKurz(f.warum) : ""; return / ältere /.test(k) ? k : null; };
 
 /** `profil` : la QM-Übersicht est aussi ouverte à la direction et à l'Administrator ; « Dran bist du » et l'écran ouvert suivent celui qui regarde. */
@@ -26,7 +26,7 @@ export function zeileVon(f, heute, profil = "qm", nachfassen = null) {
   const wer = s(f.wer), ziel = f.regel === "abweichung" ? { view: QM_REGISTER, anker: "nk.dossier", reiter: null, pfad: `/${QM_REGISTER}` } : zielVon({ regel: f.regel, ziel: f.ziel && f.ziel.view, sid: f.sid, tag: f.tag, anker: f.ziel && f.ziel.anker }, profil);
   const bis = f.bis ? (f.ueberfaellig ? deTag(f.bis) : bisText(f.bis, heute)) : null, seit = f.seit ? deTag(f.seit) : "", was = f.regel === "abweichung" ? `${f.art}: ${f.was}` : f.ueberfaellig ? f.art.replace(/ läuft ab$/, " ist abgelaufen") : f.art;
   return {
-    id: f.id, art: "meldung", was, kurz: null, wo: [f.wen, f.wo || (f.objekt !== f.wen && f.objekt !== EIN_NACHWEIS ? f.objekt : null), wochen(f)].filter(Boolean).join(", ") || null, wann: f.tag ? wannText(null, f.tag) : null,
+    id: f.id, art: "meldung", was, kurz: wochen(f) ? `${parseInt(wochen(f), 10)} Rechnungen fehlen` : null, wo: [f.wen, wochen(f), f.wo || (f.objekt !== f.wen && f.objekt !== EIN_NACHWEIS ? f.objekt : null)].filter(Boolean).join(", ") || null, wann: f.tag ? wannText(null, f.tag) : null,
     folge: f.sonst, bis, seit: f.ueberfaellig ? f.bis : null, tag: f.ueberfaellig ? f.bis : f.tag || f.bis, warumDu: wer && wer === profil ? "Dran bist du." : wer ? `Dran ist ${DROLE_LABEL[wer] || wer}.` : "Wer dran ist, ist nicht eingetragen.",
     geste: f.tun, ziel, regel: f.regel, schwere: f.schwere, dringend: f.ueberfaellig, anzahl: 1, dran: wer || null, person: f.wen, warum: f.warum, quelle: f.quelle, such: ziel.anker === "nk.dossier" && f.ziel.nk ? [`nk:${f.ziel.nk}`] : [],
     lage: { wen: [f.wen, f.wo, f.objekt !== f.wen ? f.objekt : null, f.stueck > 1 ? `${f.stueck} Stück` : ""].filter(Boolean).join(" · "), seit, bis: f.ueberfaellig ? `überfällig seit ${bis}` : bis || "", warum: f.warum || "", quelle: f.regel === "abweichung" ? "aus dem Abweichungsregister" : "aus der gemeinsamen Lage" },

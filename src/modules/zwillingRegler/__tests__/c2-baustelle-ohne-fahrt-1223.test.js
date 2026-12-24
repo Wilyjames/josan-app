@@ -18,6 +18,12 @@ describe("Baustellen ohne Fahrgemeinschaft", () => {
       .toEqual([{ baustelle: "Nord", tage: ["2026-12-22"], personen: 2 }]);
     expect(baustellenOhneFahrt({ planAm, heute: HEUTE, fahrgemeinschaften: [{ datum: "2026-12-23", baustelle: "Nord", status: "Abgelehnt" }] })[0].tage).toHaveLength(2);
   });
+  it("eine im Büro eingetragene Fahrt zählt ; gelöscht : nicht ; ohne die Liste : wie gestern", () => {
+    const h = (x = {}) => [{ id: "h", datum: "2026-12-23", zielOrt: "Nord", fahrerId: "p1", fahrerName: "Ida", mitfahrer: [], ...x }];
+    const W = [{ tag: "21.12-27.12.26", monday: "2026-12-21", blocks: [{ titles: ["", "", "Nord"], days: [{}, {}, { uhrzeit: "07:00-15:00" }], pers: ["Ida", "Kira"].map((n) => ({ perDay: [null, null, { gemeldet: n, abgerechnet: n }] })) }] }];
+    const ohne = (handfahrten) => fahrgemeinschaftBefund({ weeks: W, heute: HEUTE, handfahrten }).zeilen.filter((z) => z.klein === "ohne Fahrt").map((z) => z.wer);
+    expect(ohne(null)).toEqual(["Nord"]); expect(ohne(h())).toEqual([]); expect(ohne(h({ geloescht: true }))).toEqual(["Nord"]); expect(ohne(h({ datum: "2026-12-25" }))).toEqual(["Nord"]);
+  });
   it("leerer Plan : ruhig wie gestern", () => {
     const b = fahrgemeinschaftBefund({ weeks: [], heute: HEUTE });
     expect(b.ruhig).toBe(true); expect(b.titel).toBe("Alle Fahrgemeinschaften passen zum Plan");

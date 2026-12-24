@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const karte = vi.hoisted(() => ({ an: true }));
 vi.mock("../../data/backendFlag.js", async (echt) => ({ ...(await echt()), schalterAn: (k) => k === "fix:plan_funkloch_1223" && karte.an }));
 import { schreibFile } from "../schreibfile.js";
-import { funklochNachholen, funklochStreitText, gehalteneBasis, planFunklochAnschliessen } from "../planFunkloch.js";
+import { funklochBleibtText, funklochNachholen, funklochStreitText, gehalteneBasis, planFunklochAnschliessen } from "../planFunkloch.js";
 import { planZusammenfuehren } from "../planMerge.js";
 import { antwortUmbasieren, konflikteOffenHalten, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../planAntwortUebernehmen.js";
 import { planBestaetigungTuer, planSchreibGemeldet, tauschPlanWeiter } from "../../modules/assistent/planBestaetigt.js";
@@ -106,6 +106,15 @@ describe("Seite während der Unterbrechung neu geladen", () => {
   });
   it("même champ des deux côtés : le bandeau nomme le lieu, ma valeur et celle qui est enregistrée", () => {
     const f = planZusammenfuehren(start(), mit(start(), (d) => { d.uhrzeit = "06:00-14:00"; }), mit(start(), (d) => { d.uhrzeit = "08:00-16:00"; }));
-    expect(funklochStreitText(f.ergebnis, f.konflikte)).toBe("Während der Unterbrechung hat noch jemand dieselbe Stelle geändert. Halle, Do: deine Eingabe „06:00-14:00“ wurde nicht übernommen, gespeichert ist „08:00-16:00“. Bitte im Wochenplan prüfen.");
+    expect(funklochStreitText(f.ergebnis, f.konflikte)).toBe("Während der Unterbrechung hat noch jemand dieselbe Stelle geändert. Halle, Do, Uhrzeit: deine Eingabe „06:00-14:00“ wurde nicht übernommen, gespeichert ist „08:00-16:00“. Bitte im Wochenplan prüfen.");
+  });
+});
+
+describe("A1 23.12 — le bandeau nomme la case et dit la croix en mots", () => {
+  it("une croix RE : « RE: gesetzt », jamais « „X“ » ; retirée : « nicht gesetzt » ; une heure : « Uhrzeit »", () => {
+    const b = start(), re = mit(b, (d) => { d.re = "X"; });
+    expect(funklochBleibtText("wartet", b, re)).toContain("(Halle, Do, RE: gesetzt)");
+    expect(funklochBleibtText("wartet", re, b)).toContain("(Halle, Do, RE: nicht gesetzt)");
+    expect(funklochBleibtText("wartet", b, mit(b, (d) => { d.uhrzeit = "06:00-14:00"; }))).toContain("(Halle, Do, Uhrzeit: „06:00-14:00“)");
   });
 });

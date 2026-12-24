@@ -1,4 +1,5 @@
 // Haus Lohn : dasselbe Recht wie der Bildschirm Lohn-Monat, Beträge nur mit jePerson, nichts wird abgelegt, die Geste öffnet die richtige Stelle.
+import { lohnMonatWunsch } from '../../../lohn/monatWunsch1223.js'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 const st = vi.hoisted(() => ({ an: true, D: null, rufe: 0, seg: [], stelle: [] }))
 vi.mock('../../../zwillingNeu/ablaeufe/lohnSchalter.js', () => ({ LOHN_KETTE_SCHALTER: 'zwilling:lohn_kette_1223', lohnKetteAn: () => st.an }))
@@ -32,7 +33,7 @@ describe('Haus Lohn', () => {
   it('der Lohn-Monat wird nie abgelegt', () => { const o = { f: [1], lohn: { m: 'Lohn-Monat', s: [] }, z: 'x' }; expect(JSON.parse(ohneLohn(JSON.stringify(o)))).toEqual({ f: [1], z: 'x' }); const p = JSON.stringify({ m: { kosten: { lohn: 'x' } } }); expect(ohneLohn(p)).toBe(p) })
   it('die Geste: Reiter und Stelle des Lohn-Bereichs, ein fremdes Wort wird nicht verfolgt', () => {
     const f = { history: { state: null, pushState() {} }, dispatchEvent() {}, PopStateEvent: class {} }, hand = () => null
-    gesteOeffnen({ pfad: '/lohnauto', lohn: { seg: 'abzuege', anker: 'lohn-freigeben' } }, f, hand); gesteOeffnen({ pfad: '/lohnauto', lohn: { seg: 5, anker: '"]body' } }, f, hand); gesteOeffnen({ pfad: '/fuel', lohn: { seg: 'monat', anker: 'lohn-freigeben' } }, f, hand)
+    gesteOeffnen({ pfad: '/lohnauto', lohn: { seg: 'abzuege', anker: 'lohn-freigeben', monat: '2026-11' } }, f, hand); expect(lohnMonatWunsch(), 'der Schirm öffnet auf dem Monat des Hauses').toBe('2026-11'); gesteOeffnen({ pfad: '/lohnauto', lohn: { seg: 5, anker: '"]body' } }, f, hand); gesteOeffnen({ pfad: '/fuel', lohn: { seg: 'monat', anker: 'lohn-freigeben' } }, f, hand)
     expect(st.seg).toEqual(['abzuege']); expect(st.stelle).toEqual(['lohn-freigeben'])
   })
 })

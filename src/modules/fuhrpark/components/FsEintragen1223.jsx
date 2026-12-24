@@ -4,7 +4,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js"; import { hatRecht } from "../../../lib/rechte.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { FS_KLASSEN } from "../logic.js";
+import { FS_KLASSEN } from "../logic.js"; import { fz4Toast } from "../fzIkon.jsx";
 
 export default function FsEintragen1223({ fp, maId, name = "", akte = null, drole = "", toast }) {
   const [form, setForm] = useState(null); const [busy, setBusy] = useState(false);
@@ -13,7 +13,7 @@ export default function FsEintragen1223({ fp, maId, name = "", akte = null, drol
   const speichern = async () => {
     if (busy) return; if (!String(form.nummer || "").trim()) { toast && toast(tt("Führerschein-Nr. ist Pflicht"), "err"); return; }
     setBusy(true);
-    try { await fp.fuehrerscheinSetzen({ maId, geprueftVon: akteurPerson(verlaufAkteur()) || null, privatAuto: !!(akte && akte.privatAuto), ...form }); setForm(null); toast && toast(`✓ ${tt("Führerschein gespeichert")}`); }
+    try { await fp.fuehrerscheinSetzen({ maId, geprueftVon: akteurPerson(verlaufAkteur()) || null, privatAuto: !!(akte && akte.privatAuto), ...form }); setForm(null); toast && toast(fz4Toast("✓", tt("Führerschein gespeichert"))); }
     catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
   };

@@ -5,14 +5,14 @@ import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "./_app.js";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 
-const code = block("const openAU=async(a)=>{", "setAuVorschau({...f,name:f.name||(\"AU_\"+a.name)});setSeenAU(v=>new Set(v).add(a.id));};");
+const code = block("const openAU=async(a)=>{", "setAuVorschau({...f,name:f.name||(\"AU_\"+a.name)});setSeenAU(v=>new Set(v).add(a.id));glockenErledigt([\"au-eingegangen:\"+a.id]);};");   // 01c36446730 (23.12) : la pièce ouverte ferme aussi sa cloche
 async function openAU(a, getFile) {
-  let gesehen = new Set(); const toasts = []; const vorschau = [];
+  let gesehen = new Set(); const toasts = []; const vorschau = []; const glocken = [];
   const fn = ausfuehren(`${code.slice(0, code.indexOf("};", code.indexOf("setAuVorschau(")) + 2)}\nreturn openAU;`, { tt: (x) => x, fehlerKlartext, toast: (t, k) => { toasts.push([t, k]); },
-    getFile, setSeenAU: (f) => { gesehen = f(gesehen); }, setAuVorschau: (x) => vorschau.push(x) });
+    getFile, setSeenAU: (f) => { gesehen = f(gesehen); }, setAuVorschau: (x) => vorschau.push(x), glockenErledigt: (ids) => { glocken.push(...ids); } });
   await fn(a);
   const locked = !!(a.fileId && !gesehen.has(a.id));   // le verrou de la liste (App.jsx : `const locked=a.fileId&&!seenAU.has(a.id)`)
-  return { locked, toasts, vorschau };
+  return { locked, toasts, vorschau, glocken };
 }
 describe("LOT C · P095-F1 — une AU qui manque ne verrouille plus la décision", () => {
   it("fichier introuvable : prévenu, puis déverrouillé", async () => {
@@ -29,10 +29,12 @@ describe("LOT C · P095-F1 — une AU qui manque ne verrouille plus la décision
     const r = await openAU({ id: "k1", fileId: "f1" }, async () => { throw new Error("Failed to fetch"); });
     expect(r.toasts).toEqual([[fehlerKlartext("Failed to fetch"), "err"]]);
     expect(r.locked).toBe(true);
+    expect(r.glocken).toEqual([]);   // pas ouverte : sa cloche reste
   });
   it("pièce présente : aperçu ouvert, déverrouillé (inchangé)", async () => {
     const r = await openAU({ id: "k1", fileId: "f1", name: "Test Person" }, async () => ({ name: "au.pdf" }));
     expect(r.vorschau).toEqual([{ name: "au.pdf" }]);
+    expect(r.glocken).toEqual(["au-eingegangen:k1"]);
     expect(r.locked).toBe(false);
   });
 });

@@ -57,6 +57,7 @@ src/modules/bestaetigung/components/AblehnungKorrigieren.jsx
 src/modules/bestaetigung/components/BestaetigungsStand.jsx
 src/modules/bestaetigung/components/ErinnerungVermerk.jsx
 src/modules/bestaetigung/components/GanzeWocheLeiste.jsx
+src/modules/bestaetigung/components/KannNichtMarke1223.jsx
 src/modules/bestaetigung/components/RueckzugHinweis.jsx
 src/modules/bestaetigung/components/SchichtBestaetigung.jsx
 src/modules/bestaetigung/components/UnbestaetigtBoard.jsx
@@ -154,7 +155,6 @@ src/modules/dispoteam/komm/kommAudio.js
 src/modules/dispoteam/komm/kommIcons.js
 src/modules/dispoteam/komm/kommMenue.js
 src/modules/dispoteam/komm/kommNachStunden.js
-src/modules/dispoteam/komm/kommReiter1223.js
 src/modules/dispoteam/komm/kommRubriken.js
 src/modules/dispoteam/komm/kommTeile.jsx
 src/modules/dispoteam/komm/langDruck.js
@@ -205,11 +205,14 @@ src/modules/einsatzsteuerung/assistentOben1220.jsx
 src/modules/einsatzsteuerung/auditFix1208.js
 src/modules/einsatzsteuerung/avisEinePlanWoche.js
 src/modules/einsatzsteuerung/aviseNurOffen.js
+src/modules/einsatzsteuerung/baustelleKarte1223.js
+src/modules/einsatzsteuerung/baustelleSchalter1223.js
 src/modules/einsatzsteuerung/bogenEscape1223.js
 src/modules/einsatzsteuerung/components/AdressenErfassen.jsx
 src/modules/einsatzsteuerung/components/AssistentPanel.jsx
 src/modules/einsatzsteuerung/components/BaremEditor.jsx
 src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx
+src/modules/einsatzsteuerung/components/BaustelleKarte.jsx
 src/modules/einsatzsteuerung/components/DispoFalten.jsx
 src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx
 src/modules/einsatzsteuerung/components/ErsatzListe.jsx
@@ -349,6 +352,7 @@ src/modules/ma-design/patchs/ba01-app-heute-tueren.js
 src/modules/ma-design/seedPalette.heute.js
 src/modules/ma-design/seedPalette.js
 src/modules/ma-design/sheetFokus.js
+src/modules/ma-design/standHerkunft.js
 src/modules/ma-design/vorschau/heuteSeed.js
 src/modules/ma-design/zeileBild.js
 src/modules/ma-einreichen/MaC2Antrag.jsx

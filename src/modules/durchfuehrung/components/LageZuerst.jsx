@@ -1,6 +1,6 @@
 // A2-TERRAIN · 23.12.2026 — INFO-STANDARD : la situation en une phrase, puis les causes, chacune dans la ligne commune (gemeinsam/info/InfoZeile.jsx).
 import { tt } from "../../../i18n.js";
-import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import GanzUnten from "../../gemeinsam/GanzUnten.jsx";   // Chef, 23.12, 23:05 : tout en bas de la page, fermée
 import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx";
 import { alsPunkt } from "../lageZuerst.js";
 
@@ -11,11 +11,8 @@ export default function LageZuerst({ lage, darf = false, busy = false, onListe, 
     else if (f.tun.art === "alle") onAlle(f); else if (f.tun.art === "praesenz") onPraesenz(f); else onListe(f);
   };
   return (
-    <section className="sec" data-anker="df.lage-zuerst">
-      <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span><span className="sec-t">{tt("WAS JETZT ZÄHLT")}</span></div>
-      <div className="sec-b">
+    <GanzUnten anker="df.lage-zuerst" satz={lage.satz}>
         <p data-testid="df-lage-satz"><b>{tt(lage.satz)}</b></p>
         {lage.faelle.length > 0 && <InfoListe punkte={lage.faelle.map((f) => alsPunkt(f, { darf: !busy && (darf || f.tun.art === "liste") }))} oeffnen={tu} />}
-      </div>
-    </section>);
+    </GanzUnten>);
 }

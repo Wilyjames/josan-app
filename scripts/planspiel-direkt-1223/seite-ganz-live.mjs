@@ -1,4 +1,4 @@
-// S2-HANDELN · 24.12.2026 — LA PAGE DU LEITWERK MONTÉE DANS L'APP : 360, 768, 1440, clair et sombre, Geschäftsführung, Einsatzleitung, Mitarbeiter. Base INVENTÉE, clés de la prod, aucun hôte réel.
+// S2-HANDELN · 24.12.2026 — LA PAGE DU DIGITALER ZWILLING (la ville) MONTÉE DANS L'APP : 360, 768, 1440, clair et sombre, Geschäftsführung, Einsatzleitung, Mitarbeiter. Base INVENTÉE, clés de la prod, aucun hôte réel.
 //   BANK_TMP=<d> node scripts/planspiel-direkt-1223/seite-ganz-live.mjs --karte <CLES.tsv> [--profile chefin,einsatzleiter,mitarbeiter] [--breiten 360,768,1440] [--farben hell,dunkel] [--bilder d]     rc 0 = tout vert
 import fs from "node:fs"; import path from "node:path";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, viele = (n, d) => String(arg(n, d)).split(","); process.env.TZ = "Europe/Berlin";
@@ -21,8 +21,8 @@ for (const drole of viele("profile", "chefin,einsatzleiter,mitarbeiter")) for (c
       if (!k || (await thema()) !== will) { weg = "Gerät"; await p.evaluate((t) => { for (const k of ["josan:anzeige"]) { let o = {}; try { o = JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch { /* leer */ } o.theme = t; if (o.konten) for (const x of Object.values(o.konten)) if (x) x.theme = t; localStorage.setItem(k, JSON.stringify(o)); } }, farbe); await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForSelector("nav", { timeout: 90000 }); await s.ruhig(15000); } }
     ok(N + "die App ist " + farbe, (await thema()) === will, weg); await s.geh("/mein_zwilling");
     const da = await p.waitForSelector(TAB, { timeout: drole === "mitarbeiter" ? 8000 : 60000 }).then(() => true, () => false);
-    if (drole === "mitarbeiter") { await s.ruhig(8000); await bild("app"); ok(N + "der Mitarbeiter sieht seine App, das Leitwerk wird ihm nicht angeboten", !da && (await p.evaluate(() => document.body.innerText.trim().length)) > 60); ok(N + "nichts ragt hinaus, kein Fehler, kein fremder Rechner", (await quer()) <= 0 && !s.fremd.length && !s.konsole.some((x) => x.startsWith("pageerror")), s.konsole.filter((x) => x.startsWith("pageerror")).join(" | ")); await s.zu(); continue; }
-    if (!ok(N + "das Leitwerk ist im Menü", da)) { await bild("rot"); await s.zu(); continue; }
+    if (drole === "mitarbeiter") { await s.ruhig(8000); await bild("app"); ok(N + "der Mitarbeiter sieht seine App, der Digitale Zwilling wird ihm nicht angeboten", !da && (await p.evaluate(() => document.body.innerText.trim().length)) > 60); ok(N + "nichts ragt hinaus, kein Fehler, kein fremder Rechner", (await quer()) <= 0 && !s.fremd.length && !s.konsole.some((x) => x.startsWith("pageerror")), s.konsole.filter((x) => x.startsWith("pageerror")).join(" | ")); await s.zu(); continue; }
+    if (!ok(N + "der Digitale Zwilling ist im Menü", da)) { await bild("rot"); await s.zu(); continue; }
     await s.ruhig(6000); const t0 = Date.now(); await p.click(TAB);
     const stadt = async () => { for (const f of p.frames()) if (/\/stadt(\.html)?(\?|$)/.test(f.url())) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "")) return f; } catch { /* il part */ } return null; };
     if (!ok(N + "die Stadt steht", !!(await bis(stadt, 90000)), `${Date.now() - t0} ms`)) { await bild("rot"); await s.zu(); continue; }
