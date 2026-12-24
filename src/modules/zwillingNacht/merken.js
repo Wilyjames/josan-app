@@ -3,7 +3,6 @@
 //  son état et une empreinte courte du plan. AUCUN nom, AUCUN geste : le plan lui-même est toujours rejoué avant d'être proposé
 //  (probe.js, planPruefen). Une case par compte et par profil ; un autre compte sur le même appareil ne lit rien.
 // ============================================================
-const KEY = "josan.zwilling.nachtprobe.v1";
 const lager = (w) => { try { return (w || globalThis).localStorage || null; } catch { return null; } };
 
 /** Empreinte courte d'un texte (FNV-1a, 32 bits) : assez pour dire « le même plan ». */
@@ -12,7 +11,7 @@ export function kurz(text) {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
   return (h >>> 0).toString(36);
 }
-const feld = (wer) => `${KEY}|${kurz(String(wer || ""))}`;
+const feld = (wer) => `josan.zwilling.nachtprobe.v1|${kurz(String(wer || ""))}`;
 
 /** Ce qui est gardé d'une PROBE lue : sans nom, sans geste. */
 export function merkAus(probe, gerechnetUm) {

@@ -180,7 +180,7 @@ function neueWelt({ readFrom = {}, fake = fauxLexware(), env = { LEXOFFICE_API_K
   };
   return w;
 }
-const AN = { "kraftstoff:lexoffice_schon_da_1208": "an", "kraftstoff:lexoffice_streng_1208": "an" };
+const AN = { "kraftstoff:beleg_zuschneiden_1208": "an", /* 24.12 : ohne Zuschnitt geht nichts hinaus */ "kraftstoff:lexoffice_schon_da_1208": "an", "kraftstoff:lexoffice_streng_1208": "an" };
 const anfrage = (auth, body = { aktion: "pruefen", beleg_id: "kfb-1" }, method = "POST") => new Request("https://x.supabase.co/functions/v1/lexoffice-tankbeleg",
   { method, headers: { "content-type": "application/json", origin: "https://josan-cockpit.de", ...(auth ? { authorization: auth } : {}) }, ...(method === "POST" ? { body: JSON.stringify(body) } : {}) });
 const lesen = async (res) => ({ status: res.status, text: await res.text(), cors: res.headers.get("access-control-allow-origin") });
@@ -227,7 +227,7 @@ describe("③ index.ts — clé AN", () => {
     expect(w.fake.posts()).toBe(0);
     expect(w.ergebnis, JSON.stringify(w.ergebnis)).toBeUndefined();
     expect(w.rpc.map((x) => x.name)).toContain("kraftstoff_lexoffice_schon_da_melden");
-    w = neueWelt({ readFrom: { "kraftstoff:lexoffice_schon_da_1208": "an" }, fake: fauxLexware({ liste: [v()] }), zeilen: [zeile], doch: { 3: true } });
+    w = neueWelt({ readFrom: { "kraftstoff:beleg_zuschneiden_1208": "an", "kraftstoff:lexoffice_schon_da_1208": "an" }, fake: fauxLexware({ liste: [v()] }), zeilen: [zeile], doch: { 3: true } });
     r = await (await handler(w))(anfrage("Bearer " + SERVICE, {}));
     expect(r.status).toBe(200);
     expect(w.fake.listen()).toEqual([]);
@@ -249,7 +249,7 @@ describe("③b index.ts — EN AMONT : le passage vérifie d'avance les unités 
     expect(w.rpc.map((x) => x.name)).toContain("kraftstoff_lexoffice_holen");
   });
   it("AUS (schon-da seule) : pas de vorab_holen, la réponse d'hier", async () => {
-    const w = neueWelt({ readFrom: { "kraftstoff:lexoffice_schon_da_1208": "an" }, fake: fauxLexware({ liste: [v()] }), vorabZeilen: vz });
+    const w = neueWelt({ readFrom: { "kraftstoff:beleg_zuschneiden_1208": "an", "kraftstoff:lexoffice_schon_da_1208": "an" }, fake: fauxLexware({ liste: [v()] }), vorabZeilen: vz });
     const j = await (await (await handler(w))(anfrage("Bearer " + SERVICE, {}))).json();
     expect(j.vorab).toBeUndefined();
     expect(w.rpc.map((x) => x.name)).not.toContain("kraftstoff_lexoffice_vorab_holen");

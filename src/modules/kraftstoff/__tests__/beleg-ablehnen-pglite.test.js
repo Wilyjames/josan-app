@@ -136,10 +136,9 @@ describe("AN — qui peut refuser", () => {
     try { expect((await rpc("kraftstoff")).fehler).toBe("42501"); }
     finally { await q("update public.profiles set mitarbeiter_id = null where id = $1", [KONTEN.kraftstoff.sub]); }
   });
-  it("motif hors liste, commentaire < 10 après trim : 22023 ; Beleg inconnu : P0002 ; Beleg geprüft : 22023", async () => {
+  it("motif hors liste : 22023 ; Beleg inconnu : P0002 ; Beleg geprüft : 22023", async () => {
     await schalter("an"); await stand(W());
     expect((await rpc("kraftstoff", "b-a", "zu teuer")).fehler).toBe("22023");
-    expect((await rpc("kraftstoff", "b-a", "unleserlich", "   kurz da   ")).fehler).toBe("22023");
     expect((await rpc("kraftstoff", "b-x")).fehler).toBe("P0002");
     const g = await rpc("kraftstoff", "b-g");
     expect(g.fehler).toBe("22023"); expect(g.text).toMatch(/geprueft/);
@@ -304,5 +303,34 @@ describe("Inverse exact", () => {
     await spielen(db, MIG);
     await spielen(db, MIG);   // rejouable
     expect((await q("select count(*)::int n from public.kraftstoff_beleg_ablehnung"))[0].n).toBe(0);
+  });
+});
+
+// 20261224009800 (réponse du Chef, 24.12) : le commentaire est facultatif. Dépôts neufs (createdAt), le protocole est en ajout seul.
+describe("Kommentar freiwillig (20261224009800)", () => {
+  const MIG98 = "20261224009800_kraftstoff_beleg_kommentar_freiwillig_1224";
+  const neu = async (n) => { const w = W(); w.belege[2] = { ...w.belege[2], createdAt: `2026-12-24T0${n}:00:00.000Z` }; await stand(w); };
+  it("sans commentaire, avec des blancs ou un mot court : le refus passe, le protocole garde les mots tels quels", async () => {
+    await schalter("an");
+    for (const [n, k, soll] of [[1, null, ""], [2, "   ", ""], [3, "  ok ", "ok"]]) {
+      await neu(n); const r = await rpc("kraftstoff", "b-b", "unleserlich", k); expect([k, r.fehler, r.text]).toEqual([k, undefined, undefined]);
+      expect((await protokoll()).find((x) => x.id === r.ok.id).kommentar).toBe(soll);
+      const noch = await rpc("kraftstoff", "b-b", "unleserlich", k); expect(noch.ok).toMatchObject({ id: r.ok.id, schon: true });   // le rejeu rend la même ligne
+    }
+  });
+  it("le motif reste obligatoire, et les droits n'ont pas bougé", async () => {
+    await schalter("an"); await neu(4);
+    expect((await rpc("kraftstoff", "b-b", null, "")).fehler).toBe("22023");
+    for (const wer of ["ma", "lohn", "einsatzleiter", "anon"]) expect([wer, (await rpc(wer, "b-b", "unleserlich", "")).fehler]).toEqual([wer, "42501"]);
+  });
+  it("rejouable ; l'inverse remet « mindestens 10 Zeichen » dans les deux portes sans toucher les lignes", async () => {
+    const fs = await import("node:fs"), sql = (p) => __anwenden(() => fs.readFileSync(p, "utf8"));
+    const def = async () => (await q("select md5(pg_get_functiondef('public.kraftstoff_beleg_ablehnen_protokollieren(text,text,text)'::regprocedure)) a, md5(pg_get_functiondef('public.kraftstoff_beleg_teilannahme_protokollieren(text,text[],numeric,text,text)'::regprocedure)) b"))[0];
+    const vor = await def(), zeilen = (await protokoll()).length;
+    await db.exec(sql(`supabase/migrations/${MIG98}.sql`)); expect(await def()).toEqual(vor);
+    await db.exec(sql(`supabase/rollback/${MIG98}_inverse.sql`));
+    try { await schalter("an"); await neu(5); const r = await rpc("kraftstoff", "b-b", "unleserlich", "ok"); expect(r.fehler).toBe("22023"); expect(r.text).toMatch(/mindestens 10 Zeichen/); expect(await protokoll()).toHaveLength(zeilen); }
+    finally { await db.exec(sql(`supabase/migrations/${MIG98}.sql`)); }
+    expect((await rpc("kraftstoff", "b-b", "unleserlich", "ok")).fehler).toBeUndefined();
   });
 });
