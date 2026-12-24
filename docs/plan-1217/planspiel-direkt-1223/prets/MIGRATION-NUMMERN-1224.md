@@ -173,7 +173,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 (voir compte4/reprise-1224/TRAVAIL-DE-CHACUN-1224.md)
 
-| 20261224010700 | messung_leer_ohne_vertraege_1224 (`zwilling_messung_q_leer` : le magasin des contrats absent = lu et vide, basis 0, plus « nicht gemessen ») | JUMEAU-2, c4/jumeau2-suite-1224 |
+| 20261224011500 | messung_leer_ohne_vertraege_1224 (`zwilling_messung_q_leer` : le magasin des contrats absent = lu et vide, basis 0, plus « nicht gemessen ») | JUMEAU-2, c4/jumeau2-suite-1224 |
 
 (voir compte4/reprise-1224/TRAVAIL-DE-CHACUN-1224.md)
 
@@ -184,3 +184,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 | 20261224010800 | schutz_abdruck_schluessel_1224 (verdicts gardés : l'empreinte ne prend que les clés lues) | Z1, donné par COORD |
 | 20261224010900 | oeffnung_wochen_kopie_1224 (`oeffnung_buendel_lesen` : la copie d'une semaine égale au plan ne voyage plus) | Z1, donné par COORD |
+| 20261224011200 | oeffnung_kleine_teile_1224 (n3_traeger_ohne_recht, zwilling_vertreten_von) | Z1, donné par COORD |

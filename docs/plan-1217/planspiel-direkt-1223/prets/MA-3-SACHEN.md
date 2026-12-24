@@ -255,7 +255,7 @@ Base c4/zug11-stand-1336, monde inventé, phrases tapées dans l'app : un Sakra 
 Joué après correction : Bestätigen, Feierabend, Krank, Urlaub, Tankbeleg et Bautagebuch avec photo, message, Anwesenheit du Team ; app fermée puis rouverte, et deux appareils. Tout est arrivé une fois. Schicht starten : vu sur le bâti d'avant.
 - « Hat gearbeitet » et « Tagesbericht » sont des écrans du bureau (Z3). Au téléphone j'ai joué « Präsenz deines Teams melden » et le Bautagebuch.
 - Un message tapé deux fois reste deux messages.
-- 390, clé allumée, clair et sombre : huit gestes, avec deux appareils et avec l'app fermée puis rouverte, tout arrive une fois. Images : bilder-ma3/01-leiste-390.jpg, 02-anmeldung-390.jpg. L'app du Mitarbeiter n'a pas de version sombre : les deux images sont pareilles.
+- 390, clé allumée, clair et sombre : huit gestes, avec deux appareils et avec l'app fermée puis rouverte, tout arrive une fois. Images : bilder-ma3/01-leiste-390.jpg, 02-anmeldung-390.jpg. (Corrigé le soir : l'app du Mitarbeiter a une version sombre, par Profil, « Dunkel ». Mes deux images d'alors étaient toutes les deux claires.)
 - Pas joué : la clé éteinte à l'écran (seulement par essai).
 
 **Trouvé, pas dans ce lot :** deux Bautagebuch différents de la même Schicht sur deux appareils. Le plus ancien, parti après la coupure, remplace le texte et la photo du second sans un mot. Corrigé dans un lot à part, `c4/ma3-bautagebuch-zwei-1224`.
@@ -307,3 +307,30 @@ Réseau coupé au moment du « Ja » : avant, rien ne partait et il fallait redi
 - `c4/ma3-material-zurueck-1224` @ 2fc16fd3e5e1 (sur zug32), migration 20261224010200 : reprendre sa propre annonce « Material nicht erhalten », tant que le Lager n'a pas remis l'article (ce contrôle est dans l'app). Essai avec la base : Mitarbeiter, collègue, Lager, inverse : verts.
 - `c4/ma3-bautagebuch-stand-1224` @ ba42ac8db84b (sur zug32), migration 20261224011400, clé `ma:zwei_geraete_1224` : deux Bautagebuch envoyés dans la même fraction de seconde, aucun ne remplace l'autre. Essais du client et de la base : verts.
 - `c4/ma3-wily-gesten-1224` (sur 4354c6fbc7f de MA-1) : « Schicht ist ok, ich komme » confirme, en six langues ; un ordre à qui il manque un nombre dit « Es fehlt noch etwas » au lieu de « so nicht möglich ».
+
+## Soir du 24.12 : tous les lots
+| Lot | Tête | À savoir |
+|---|---|---|
+| Material « nicht erhalten » reprise | 86a4d8e05f6 | migration 20261224010200 |
+| Bautagebuch, même seconde | bb49dae3a77 | migration 20261224011400 ; joué par essai avec la base, pas à l'écran |
+| PSA sur deux téléphones | 8fea2100d94 | le premier téléphone restait bloqué pour toujours |
+| « Ja » à Wily sans réseau | 111a05c8d0b | « Vor Ort » et « Feierabend » gardent l'heure du geste |
+| Gestes de Wily | 5512d28e625 | sur la branche de MA-1 |
+| Wily au micro, la journée | 1406bce8c57 | sur le précédent |
+
+Les six se fondent ensemble sur zug33 (9819ec171f8) sans conflit ; c'est ce bâti-là que j'ai joué.
+
+## Saisies du téléphone, réseau coupé (ordre de COORD, 17:33)
+| Saisie | Coupure | App fermée puis rouverte | Deux téléphones |
+|---|---|---|---|
+| Stunden, Anwesenheit | arrive une fois | oui | la plus récente reste |
+| Tankbeleg, Krank, Urlaub | arrive une fois | oui | une seule ligne |
+| Leistungsnachweis | arrive une fois | non joué | le plus récent reste |
+| PSA bestätigt | arrive une fois | oui | une seule reste |
+| Schaden avec photo | arrive une fois, photo attachée | oui | non joué |
+| Photo dans le chat | arrive une fois | oui | deux messages restent deux |
+| Material : retour, Verlust, Übergabe | arrive une fois | non joué | total juste |
+| Kontrollbogen | le Mitarbeiter ne le remplit pas, il le signe ; signature pas encore jouée | | |
+
+## Journée à 360 sur zug33
+Six écrans, Mitarbeiter et Sakra, clair et sombre : aucun débordement, aucune erreur, aucun « nicht gelesen ». Au micro : quinze phrases, voir le lot « Wily au micro ». Deux questions données à MA-1 : « Welche PSA brauche ich? », et la phrase inconnue qui cite les questions du bureau.

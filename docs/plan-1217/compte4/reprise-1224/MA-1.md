@@ -112,3 +112,6 @@ Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.
 - 9f3302a4f88 : les 17 phrases ouvertes sont comprises. Elles ont été réparées une à une : ce n'est pas une nouvelle mesure à l'aveugle.
 - 43 demandes rejouées dans l'app montée, sur deux comptes : réponse courte pour les phrases étrangères.
 - Pas essayé : vrai téléphone, vraie voix, vraie base.
+- 6d75e8cfc7c : c4/ma-fragen-rest-suite-1224 réunit S5, MA-3 et mon lot, conflits réglés. « Je ne viens pas » menait au Wochenplan ; maintenant Wily demande si la personne est malade.
+- d394a6db880 : même branche, réunie avec le train 33 (55d7ed87744), pour ouvrir le train 34. Essais de Wily : 4354 verts, puis un essai de plus, vert aussi (« ich komme » avec « nicht », « später » ou « aber » ne confirme jamais).
+- c1863df03c1 (20:43) : c4/ma-psa-beleg-1224, deux points signalés par MA-3 : la PSA de la Schicht et le Tankbeleg. La liste de PSA n'arrivait pas jusqu'à Wily dans l'app montée, alors que les essais étaient verts : source ajoutée (maPsaSoll).

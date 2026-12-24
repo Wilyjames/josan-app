@@ -1,38 +1,38 @@
 # AUDIT STATISTIK · 24.12.2026 (Z2)
 
-## Tableau final pour le Chef (FONCTIONS-1, 24.12. 19:10) : chaque coût arrive-t-il dans la Statistik ?
+## Tableau final pour le Chef (FONCTIONS-1, 24.12. 20:59, version en production : 63003b0f862, train 33) : chaque coût arrive-t-il dans la Statistik ?
 
-**La preuve.** Un mois inventé (octobre 2026), chaque source posée une fois par sa vraie porte, treize montants tous différents : 2 354,00 € de coûts + 273,75 € de Lohn = **2 627,75 €**. La même somme, au centime, à six endroits : le Ledger de la Statistik, la Rentabilität, Kosten & Erlöse, le GF-Cockpit, Wirtschaft, et Wily (Wily compte sans le Lohn et le dit). Le Lohn est calculé deux fois, par l'écran et par la fonction du serveur de Z2 : même nombre. Un profil sans Lohnsätze lit la même somme. Septembre et novembre : aucun de ces coûts n'y passe.
-Essais : `src/__tests__/ein-monat-eine-summe-1224/` (7 cas passés), branche `c4/fonctions-1-ein-monat-eine-summe-1224` @ cfc3c81b533. **Pas encore en production** : la branche attend le train de COORD.
+**Oui : chaque coût saisi par sa porte arrive, une seule fois.** La clé `statistik:kosten_voll_1224` est allumée en production (lu par COORD à 21:01) : la part de l'employeur compte aussi.
 
-« En production aujourd'hui » vient de la lecture jouée par COORD à 18:13 (nombres seulement, aucun nom).
+**La preuve.** Un mois inventé (octobre 2026), chaque source posée une fois par sa vraie porte : 2 354,00 € de coûts + 331,65 € de Lohn = **2 685,65 €**. La même somme, au centime, à six endroits : le Ledger de la Statistik, la Rentabilität, Kosten & Erlöse, le GF-Cockpit, Wirtschaft et Wily (Wily compte sans le Lohn et le dit). Le Lohn contient la part de l'employeur (21,15 %, taux légal 2026, sans Umlagen ni Berufsgenossenschaft). Sans la clé `kosten_voll_1224`, le même mois fait 2 627,75 €, partout pareil. Septembre et novembre : aucun de ces coûts n'y passe.
+Essais : `src/__tests__/ein-monat-eine-summe-1224/`, 8 cas passés. Le code de ces calculs est dans la version en production.
 
-| Coût | Dans l'app, le coût arrive ? | En production aujourd'hui |
+« Saisi en production » vient de la lecture jouée par COORD à 18:13 (nombres seulement, aucun nom).
+
+| Coût | Il arrive dans la Statistik ? | Saisi en production (18:13) |
 |---|---|---|
-| Lohn, Zuschläge, Verpflegung payée | **arrive** (prouvé : écran = serveur, au centime) | saisi ; la somme déposée était vieille, Z2 la fait refaire par le serveur |
-| Urlaub, Krank, Büro, Mindestlohn | **arrive**, « ohne Baustelle » (essai de Z2, pas le mien) | saisi |
-| Part patronale (Arbeitgeberanteil) | **n'arrive pas** dans la version en ligne ; Z2 l'ajoute à 21,15 % dans sa branche | — |
-| Kraftstoff (avance, Beleg, remboursement) | **arrive** (prouvé) | saisi |
-| Tankbeleg du Postfach sans Baustelle | **n'arrive pas** dans la version en ligne ; réparé par Z2 dans sa branche | pas compté par ma lecture |
-| Material sorti, perdu, cassé | **arrive si l'article a un prix** (prouvé) | **16 articles sur 16 sans prix : 13 sorties comptent 0 €** |
-| Material loué (Miete) | **arrive** (prouvé) ; une location archivée disparaît (Z2) | pas compté par ma lecture |
-| Unterkunft (loyer, place vide) | **arrive** (prouvé) | **rien de saisi** |
-| Fahrzeug : Leasing, Steuer, Reparatur | **arrive** (prouvé) | **rien de saisi** (0 facture) |
-| Fahrzeug : Versicherung | **arrive**, une fois (prouvé) | 33 contrats saisis, aucun compté deux fois |
-| Fahrzeug : Panne, Unfall, TÜV | **arrive** (prouvé) | pas compté par ma lecture |
-| Bußgeld | **arrive** (prouvé par sa vraie porte : Fuhrpark › Ereignisse › Bußgeld, avec l'heure et le montant). Dans la version en ligne il s'appelle « Kfz-Reparatur » dans la Statistik ; dans la branche réunie il s'appelle « Bußgeld » (Z2) | pas compté par ma lecture |
-| Schulung | **arrive** (prouvé) | **rien de saisi** |
-| PSA, Kleidung | **arrive** (prouvé) | **rien de saisi** |
-| Verwaltung (Büromiete, etc.) | **arrive** (prouvé) | pas de position sans date ; nombre non relevé |
-| Coût tapé dans la Statistik | **arrive** (prouvé) | **rien de saisi** (0) |
-| Anciennes « Ausgaben (real) » de Finanzen | **n'arrive pas** dans la version en ligne ; réparé par Z2 dans sa branche | pas compté par ma lecture |
-| Kaution gardée par le bailleur | **n'arrive pas** (Z2, en cours) | pas compté |
+| Lohn, Zuschläge, Verpflegung payée | **oui** (prouvé : écran = serveur, au centime) | oui |
+| Urlaub, Krank, Büro, Mindestlohn | **oui**, « ohne Baustelle » (essai de Z2) | oui |
+| Part de l'employeur (Arbeitgeberanteil) | **oui** (clé `kosten_voll_1224` allumée) | se calcule, rien à saisir |
+| Kraftstoff (avance, Beleg, remboursement) | **oui** (prouvé) | oui |
+| Tankbeleg du Postfach sans Baustelle | **oui** depuis le train 33, « Baustelle fehlt » (Z2) | pas compté par ma lecture |
+| Material sorti, perdu, cassé | **oui, si l'article a un prix** (prouvé) | **16 articles sur 16 sans prix : 13 sorties comptent 0 €** |
+| Material loué (Miete) | **oui** (prouvé), aussi une location archivée (Z2) | pas compté par ma lecture |
+| Unterkunft (loyer, place vide) | **oui** (prouvé) | **rien de saisi** |
+| Kaution gardée par le bailleur | **oui** depuis le train 33 (Z2) | pas compté par ma lecture |
+| Fahrzeug : Leasing, Steuer, Reparatur | **oui** (prouvé) | **rien de saisi** (0 facture) |
+| Fahrzeug : Versicherung | **oui**, une fois (prouvé) | 33 contrats, aucun compté deux fois |
+| Fahrzeug : Panne, Unfall, TÜV | **oui** (prouvé) | pas compté par ma lecture |
+| Bußgeld | **oui**, sous son nom « Bußgeld » (prouvé) | pas compté par ma lecture |
+| Schulung | **oui** (prouvé) | **rien de saisi** |
+| PSA, Kleidung | **oui, à la livraison** (prouvé) | **rien de saisi** |
+| Verwaltung (Büromiete, etc.) | **oui** (prouvé) | pas de position sans date ; nombre non relevé |
+| Coût tapé dans la Statistik | **oui** (prouvé) | **rien de saisi** (0) |
+| Anciennes « Ausgaben (real) » de Finanzen | **oui** depuis le train 33 (Z2) | pas compté par ma lecture |
 
-**En une phrase.** Tout coût saisi par sa porte arrive, une seule fois, et tous les écrans disent la même somme. Ce qui manque aujourd'hui en production n'est pas un défaut de calcul : ce sont des saisies absentes (prix des articles, Unterkunft, factures de véhicule, Schulung, PSA) et quatre trous connus (part patronale, Tankbeleg sans Baustelle, anciennes Ausgaben, Kaution), dont trois sont réparés dans la branche de Z2, pas encore en ligne.
+**Ce qui manque encore n'est pas un calcul, ce sont des saisies** : prix des articles, Unterkunft, factures de véhicule, Schulung, PSA. Tant qu'elles manquent, les coûts réels sont plus hauts que ceux affichés, et le bénéfice plus bas. La Statistik le dit en haut : « In diesen Kosten fehlt: … ». Avec le train 34, le bureau les saisit là, dans une liste.
 
-**Mise à jour 19:56, branche réunie (Z2 + A4 + FONCTIONS-1 sur le train 32, `c4/fonctions-1-statistik-reunie-1224` @ 66d207bddaa, pas en ligne).** L'épreuve y est rejouée et verte. La part patronale y est comptée dans le Lohn (21,15 %, taux légal 2026) : le Lohn du mois inventé passe de 273,75 € à 331,65 €, la somme de 2 627,75 € à 2 685,65 €, la même aux six endroits. La ligne « In diesen Kosten fehlt » y nomme chaque coût absent une fois et mène en un clic à son écran : Material (articles sans prix), Fuhrpark, Versicherung, Unterkunft, Schulungen, PSA.
-
-**Ce que cette preuve ne dit pas.** C'est un essai sur des données inventées, pas une lecture des vrais montants. Les cas « doubles » et « mauvais mois » de la contre-épreuve (A3, A4, B2, C2 à C6, C8, D6) sont encore ouverts chez Z2.
+**Ce que cette preuve ne dit pas.** C'est un essai sur des données inventées, pas une lecture des vrais montants de l'entreprise. Une saisie fausse ou jamais faite ne se voit pas dans cet essai.
 
 ---
 
