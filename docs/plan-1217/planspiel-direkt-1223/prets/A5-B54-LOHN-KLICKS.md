@@ -21,6 +21,6 @@ Refus vérifiés : DATEV ne sort pas tant qu'un numéro de personnel manque, et 
 - Une personne partie qui n'a jamais eu un seul Einsatz n'a plus de ligne, clés éteintes ou allumées : c'est écrit ainsi dans la fiche de la clé.
 - La clé `lohn:nach_austritt_unbezahlt_1223` ne se joue pas au clic pour le chantier : l'écran n'a pas de champ « Austritt » pour lui, seulement « Entfernen ».
 - La bibliothèque Excel du banc n'est pas celle de la production : le contenu est vérifié, pas l'aspect chez le Steuerberater.
-- Quand une lecture tombe en panne, l'écran ferme l'export mais laisse la Freigabe ouverte, avec les derniers montants connus. Je n'ai rien changé : c'est une règle à décider.
+- Quand une lecture tombe en panne, l'écran fermait l'export mais laissait la Freigabe ouverte. Décidé par COORD4 le 24.12 et fait (9844c5790fa) : la Freigabe se ferme aussi, un bandeau nomme la source, garde les montants connus avec leur heure et propose « Noch einmal laden » (`freigabe-zu-bei-panne.jpg`).
 
 Captures : `docs/plan-1217/compte4/captures/a5-b54-lohn-1224/`.
