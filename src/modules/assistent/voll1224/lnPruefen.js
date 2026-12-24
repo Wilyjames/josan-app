@@ -4,14 +4,14 @@
 import { txt, klein, nein, RUECKNAHME, sdVon, maVon } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, berlinTagPlus, dayDate, isoDay } from "../../../lib/dates.js";
 import { enthaelt, kurz, planWochen, PLAN_FEHLT, wocheDit, kwVonTag, ohneEnde } from "./projektHilfe.js"; import { tageIm } from "./planFrei.js";
 
-export const LNP_TUER = Object.freeze({ JA: "lnAnnehmen", NEIN: "lnZurueckgeben", AUSNAHME: "lnAusnahme", ZU: "lnWocheSchliessen", AUF: "lnWocheOeffnen" });
+export const LNP_TUER = Object.freeze({ JA: "lnAnnehmen", NEIN: "lnZurueckgeben", AUSNAHME: "lnAusnahme", ZU: "lnWocheSchliessen", AUF: "lnWocheOeffnen", BEZAHLT: "rechnungBezahlt" });
 const LN = "(?:leistungsnachweise?[sn]?|lnw?s?|stundennachweise?)", LNRE = new RegExp(`(?:^|\\s)${LN}(?=[\\s,.:;!?]|$)`, "iu");
 const NICHT = "Die Leistungsnachweise sind nicht gelesen. Es wird nichts geändert.", moTag = (w) => { const d = dayDate(w && w.monday, 0); return d ? berlinTag(d) : ""; };
 const teil = (s, name) => enthaelt(s, name) || (() => { const w = txt(name).split(/\s+/u)[0]; return w.length >= 4 && enthaelt(s, w); })();
 const grundIm = (s) => { const m = /(?::\s+|,?\s+(?:weil|denn|grund(?:\s+ist)?|da)\s+)(.+)$/iu.exec(s); return m ? ohneEnde(m[1]) : ""; };
 const kopfVon = (s) => { const g = /(?::\s+|,?\s+(?:weil|denn|grund|da)\s+)/iu.exec(s); return g ? s.slice(0, g.index) : s; };
 /** Les jours dits, sinon la semaine dite ; `null` : rien de dit. */
-function zeitIm(s, jetzt) { const fern = berlinTagPlus(berlinTag(jetzt), 180), l = tageIm(s, jetzt).map((t) => (t > fern ? `${Number(t.slice(0, 4)) - 1}${t.slice(4)}` : t)); if (l.length) return { tage: l, wort: l.map(anzeigeTag).join(", ") }; const mo = wocheDit(s, jetzt); return mo ? { tage: Array.from({ length: 7 }, (_, i) => berlinTagPlus(mo, i)), wort: `KW ${kwVonTag(mo)}` } : null; }
+function zeitIm(s, jetzt) { const fern = berlinTagPlus(berlinTag(jetzt), 180), g = /\bvorgestern\b/iu.test(s) ? 2 : /\bgestern\b/iu.test(s) ? 1 : 0, l = [...(g ? [berlinTagPlus(berlinTag(jetzt), -g)] : []), ...tageIm(s, jetzt)].map((t) => (t > fern ? `${Number(t.slice(0, 4)) - 1}${t.slice(4)}` : t)); if (l.length) return { tage: l, wort: l.map(anzeigeTag).join(", ") }; const mo = wocheDit(s, jetzt); return mo ? { tage: Array.from({ length: 7 }, (_, i) => berlinTagPlus(mo, i)), wort: `KW ${kwVonTag(mo)}` } : null; }
 
 /** Ce qui attend un jugement, dans les semaines chargées : un Nachweis, une ligne (une période n'apparaît qu'une fois). */
 async function eintraege(o, stufen) {
@@ -19,11 +19,11 @@ async function eintraege(o, stufen) {
   const da = new Set(), l = []; for (const w of weeks) for (const e of M.lnManagementListe(w, st, sdVon(o.welt), dok, o.jetzt)) { if (!e.rec || !stufen.includes(e.lnStatus)) continue; const key = e.gedecktVon || e.key; if (da.has(key)) continue; da.add(key); l.push({ ...e, key0: key, week: w, iso: isoDay(e.dd) }); } return { l };
 }
 const spanne = (e) => { const z = (e.rec || {}).zeitraum; return z && z.von && z.bis ? [z.von, z.bis] : [e.iso, e.iso]; }, wann = (e) => { const [v, b] = spanne(e); return v === b ? anzeigeTag(v) : `${anzeigeTag(v)} bis ${anzeigeTag(b)}`; };
-function waehle(o, l, bsp) {
+function waehle(o, alle0, bsp, viele = true) { const l = [...alle0].sort((a, b) => b.iso.localeCompare(a.iso));
   const s = kopfVon(o.satz), heute = berlinTag(o.jetzt), z0 = zeitIm(s, o.jetzt), z = z0 && { ...z0, tage: z0.tage.map((t) => (t > heute && z0.tage.length < 7 ? berlinTagPlus(t, -7) : t)) }, orte = l.filter((e) => teil(s, e.title)), leute = maVon(o.welt).filter((m) => m && txt(m.name) && teil(s, m.name)).map((m) => klein(m.name)), basis = orte.length ? orte : l.filter((e) => leute.includes(klein(e.sakra || (e.rec || {}).wer)));
   const r = basis.filter((e) => !z || z.tage.some((t) => { const [v, b] = spanne(e); return t >= v && t <= b; })), liste = (x) => x.slice(0, 6).map((e) => [e.title, `${wann(e)}${txt(e.sakra) ? `, von ${txt(e.sakra)}` : ""}`]);
   if (!l.length) return { halt: "Es wartet gerade kein Leistungsnachweis auf eine Prüfung." }; if (!r.length) return { halt: `Dazu wartet kein Leistungsnachweis. ${bsp}`, zeilen: liste(l) };
-  if (r.length > 1 && !(z && orte.length) && !/\balle\b/iu.test(s)) return { halt: `Mehrere passen. Nenn bitte den Tag, oder sag „alle“. ${bsp}`, zeilen: liste(r) }; return { r, zeilen: liste(r) };
+  if (r.length > 1 && !(viele && z && orte.length) && !(viele && /\balle\b/iu.test(s))) return { halt: `Mehrere passen. Nenn bitte den Tag${viele ? ", oder sag „alle“" : ""}. ${bsp}`, zeilen: liste(r) }; return { r, zeilen: liste(r) };
 }
 const posten = (r) => r.map((e) => ({ key: e.key0, st: e.rec.st || "", ts: txt(e.rec.ts), fileId: e.rec.fileId || null, titel: e.title, iso: e.iso, weekTag: e.week.tag, bi: e.bi, d: e.d }));
 async function jaLesen(o) {
@@ -32,7 +32,7 @@ async function jaLesen(o) {
 }
 const GRUENDE = [["unterschrift_fehlt", /unterschrift|unterschrieb/iu], ["unleserlich", /unleserlich|unscharf|nicht\s+(?:zu\s+)?lesen|lesbar|verschwommen/iu], ["falsches_datum", /falsche[sn]?\s+(?:datum|tag)/iu], ["falsche_baustelle", /falsche[rn]?\s+baustelle/iu], ["falsches_formular", /falsche[sn]?\s+(?:formular|vordruck|blatt)/iu], ["unvollstaendig", /fehl|unvollständig|pause|zeiten|stunden/iu]];
 async function neinLesen(o) {
-  const bsp = "Zum Beispiel: Gib den Leistungsnachweis von Hanau vom 22.12. zurück: Unterschrift fehlt", E = await eintraege(o, ["eingereicht", "akzeptiert"]); if (E.halt) return E; const w = waehle(o, E.l, bsp); if (w.halt) return w; const grund = grundIm(o.satz) || (/\b(?:da|dort)?\s*fehl\w*\s+.+$/iu.exec(o.satz) || [])[0] || "";
+  const bsp = "Zum Beispiel: Gib den Leistungsnachweis von Hanau vom 22.12. zurück: Unterschrift fehlt", E = await eintraege(o, ["eingereicht", "akzeptiert"]); if (E.halt) return E; const neu = waehle(o, E.l.filter((e) => e.lnStatus === "eingereicht"), bsp, false), w = neu.r || /^Mehrere/u.test(neu.halt) ? neu : waehle(o, E.l, bsp, false); if (w.halt) return w; const grund = grundIm(o.satz) || (/\b(?:da|dort)?\s*fehl\w*\s+.+$/iu.exec(o.satz) || [])[0] || "";
   if (w.r.length > 1) return { halt: `Bitte einen nach dem anderen, jeder mit seinem Grund. ${bsp}`, zeilen: w.zeilen }; if (!grund) return { halt: `Was stimmt daran nicht? Wer ihn geschickt hat, bekommt den Grund. ${bsp}`, zeilen: w.zeilen }; const e = w.r[0], id = (GRUENDE.find(([, re]) => re.test(grund)) || ["sonstiges"])[0];
   return { zeilen: [...w.zeilen, ["Grund", txt(grund)]], offen: [txt(e.sakra) ? `${txt(e.sakra)} bekommt eine Nachricht mit dem Grund und schickt einen neuen.` : "Wer ihn geschickt hat, bekommt eine Nachricht mit dem Grund.", "Die Nachricht lässt sich danach nicht zurückholen."], schritt: { porte: LNP_TUER.NEIN, args: { posten: posten([e]), grundId: id, note: txt(grund) }, text: "Den Leistungsnachweis zurückgeben" } };
 }
@@ -58,9 +58,18 @@ async function wocheLesen(o, auf) {
   const unklar = erw.filter((e) => !e.bestaetigt).length; const aus = (D.erwartungen || []).filter((e) => e.ausnahme).map((e) => e.ausnahme); return { zeilen: [...kopf, ["Nachgewiesen", String((D.erwartungen || []).filter((e) => e.bestaetigt && !e.ausnahme).length)], ...(unklar ? [["Ohne Eintrag, ob gearbeitet wurde", unklar === 1 ? "1 Tag" : `${unklar} Tage`]] : []), ...(aus.length ? [["Ausnahmen", String(aus.length)]] : [])], offen: ["Das schließt nur die Unterlagen dieser Woche, nicht den Lohn und nicht die Rechnung."], schritt: { porte: LNP_TUER.ZU, args: { kw, ausnahmen: aus }, text: "Die Woche der Leistungsnachweise abschließen" } };
 }
 
+const FRAGT = /^(?:bitte\s+)?(?:wer|wie|was|wann|wo|warum|welche\S*|ist|sind|hat|haben|gibt|zeig|fehl|erinner|schreib|sag|frag|weis)\b/iu;
+/** « Rechnung RE-12 ist am 20.12. bezahlt » : der Zahlungseingang an der zugeordneten Rechnung ; nach Lexoffice geht nichts. */
+async function bezahltLesen(o) {
+  const bsp = "Zum Beispiel: Rechnung RE-2026-12 ist seit 20.12. bezahlt", { rechnungBezahltAn, bezahltNachNr, nrSchluessel } = await import("../../ln/rechnungBezahlt.js"); if (!rechnungBezahltAn()) return { halt: "Der Zahlungseingang ist in der App nicht eingeschaltet." }; const R = await o.lesen.pjRechnungen(); if (!R) return { halt: "Die Rechnungen sind nicht gelesen. Es wird nichts geändert." };
+  const je = new Map(); for (const z of Object.values(R.zuordnung || {})) if (z && z.bestaetigt && !z.abgelehnt && txt(z.nr)) je.set(nrSchluessel(z.nr), txt(z.nr)); const da = [...je.values()].filter((nr) => enthaelt(o.satz, nr)).sort((a, b) => b.length - a.length), nr = da[0], bezahlt = bezahltNachNr(R.zuordnung), offen = [...je.entries()].filter(([k]) => !bezahlt.has(k)).map(([, n]) => n);
+  if (!nr) return { halt: `Welche Rechnung? Sie muss einer Baustelle zugeordnet sein. ${bsp}`, zeilen: offen.length ? [["Noch offen", kurz(offen, 6)]] : [] }; const war = bezahlt.get(nrSchluessel(nr)); if (war) return { halt: `Diese Rechnung ist schon bezahlt, am ${anzeigeTag(war)}.` };
+  const heute = berlinTag(o.jetzt), ohneNr = o.satz.replace(nr, " "), z = tageIm(ohneNr, o.jetzt).map((x) => (x > heute ? `${Number(x.slice(0, 4)) - 1}${x.slice(4)}` : x)), tag = z[0] || heute, p = (R.reg || []).find((x) => x && nrSchluessel(x.nr) === nrSchluessel(nr));
+  return { zeilen: [["Rechnung", nr], ...(p && txt(p.kunde) ? [["Kunde", txt(p.kunde)]] : []), ["Bezahlt am", anzeigeTag(tag)]], offen: ["Das steht danach nur in der App. An Lexoffice geht nichts."], schritt: { porte: LNP_TUER.BEZAHLT, args: { nr, datum: tag }, text: "Den Zahlungseingang eintragen" } };
+}
 const g = (id, titel, recht, re, lesen, passt = () => true) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: ["ln"], recht, re, passt: (s) => LNRE.test(s) && !/\?\s*$/u.test(s) && !/\b(?:rechnung|paket|scan|erinner\S*|mahn\S*)\b/iu.test(s) && passt(s), lesen });
-const FRAGT = /^(?:bitte\s+)?(?:wer|wie|was|wann|wo|warum|welche|ist|sind|hat|haben|gibt|zeig|fehl)\b/iu;
 export const LNP_GESTEN = Object.freeze([
+  { id: "re_bezahlt", titel: "Zahlungseingang eintragen", auftrag: "aufgabe-zuweisen", ansichten: ["ln"], recht: ["ln"], re: /\brechnung(?:en)?\b.*\b(?:bezahlt|überwiesen|eingegangen|zahlungseingang)\b|\bzahlungseingang\b.*\brechnung\b/iu, passt: (s) => !/\?\s*$/u.test(s) && !FRAGT.test(s) && !/\b(?:nachtrag|tank\S*|beleg|werkstatt|noch\s+nicht|nicht)\b/iu.test(s), lesen: bezahltLesen },
   g("ln_woche_zu", "Woche der Leistungsnachweise abschließen", ["dateien"], /^(?:bitte\s+)?(?:schlie(?:ß|ss)\S*|mach\S*)\s.*\b(?:kw|woche)\b/iu, (o) => wocheLesen(o, false), (s) => /\b(?:ab|zu|dicht|fertig)\b|^(?:bitte\s+)?schlie/iu.test(s)),
   g("ln_woche_auf", "Woche der Leistungsnachweise öffnen", ["dateien"], /^(?:bitte\s+)?(?:öffne|mach)\S*\s.*\b(?:kw|woche)\b/iu, (o) => wocheLesen(o, true), (s) => /^(?:bitte\s+)?öffne\b.*\bwieder\b|\bwieder\s+auf\b/iu.test(s)),
   g("ln_ausnahme", "Kein Leistungsnachweis nötig", ["dateien"], new RegExp(`\\b(?:kein(?:en|e)?|ohne)\\s+(?:${LN}\\b|nachweis)`, "iu"), ausnahmeLesen, (s) => /\b(?:kommt|nötig|braucht|brauchen|gibt\s+es|ausnahme)\b/iu.test(s) && !FRAGT.test(s)),
@@ -99,6 +108,8 @@ export function lnpTueren() {
       const w = await planungRepository.readWeek(p.weekTag, { basis: false }), tage = war && w ? hakenTageZurueck(w, p.bi, p.key, rec.zeitraum, await R.list()).filter((d) => !(rec.hakenVorher || []).includes(d)) : [];
       await R.ablehnen({ key: p.key, rec, grundId, note, akteur: wer, baustelle: p.titel, wer: rec.wer, datum: p.iso }); if (tage.length) try { await haken(p, tage, false); } catch { return { ok: true, hinweis: "Im Wochenplan steht der Haken noch. Bitte dort wegnehmen." }; } return { ok: true };
     },
+    [LNP_TUER.BEZAHLT]: async ({ nr, datum, von: wer } = {}) => { const { rechnungRepository: R } = await import("../../ln/rechnungRepository.js"); await R.bezahltSetzen({ nr, datum, akteur: wer }); return { ok: true, nr }; },
+    rechnungBezahltWeg: async ({ nr, von: wer } = {}) => { const { rechnungRepository: R } = await import("../../ln/rechnungRepository.js"); await R.bezahltSetzen({ nr, datum: "", akteur: wer }); return { ok: true }; },
     [LNP_TUER.AUSNAHME]: async ({ sids = [], grund, von: wer } = {}) => { const P = await pf(), neu = []; let fehlt = ""; for (const sid of sids) { const r = await P.ausnahmeSetzen({ sid, von: wer, grund }); if (r && r.refus) fehlt = wort(r); else neu.push(sid); } return neu.length ? { ok: true, neu } : nein("nicht_moeglich", fehlt); },
     lnAusnahmeWeg: async ({ ergebnis, von: wer } = {}) => { const P = await pf(); for (const sid of (ergebnis && ergebnis.neu) || []) { const r = await P.ausnahmeZuruecknehmen({ sid, von: wer, grund: RUECKNAHME }); if (r && r.refus) return nein("nicht_moeglich", wort(r)); } return { ok: true }; },
     [LNP_TUER.ZU]: async ({ kw, ausnahmen = [], von: wer } = {}) => { const r = await (await pf()).kwSchliessen({ kw, offen: 0, ausnahmen, von: wer, grund: "Dokumentarischer Wochenabschluss" }); return r && r.refus ? nein("nicht_moeglich", wort(r)) : { ok: true, kw }; },
