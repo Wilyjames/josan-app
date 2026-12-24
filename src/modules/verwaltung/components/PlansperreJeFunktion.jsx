@@ -37,7 +37,7 @@ const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Einga
 
 // M40-BV2 (04.12, porte visuelle) : icône de ligne alignée sur le texte (styles du composant seulement, CSS commun intouché).
 const Ic = ({ name, size }) => <span aria-hidden="true" style={{ display: "inline-flex", verticalAlign: "-0.15em", marginRight: "var(--sp-1)" }}><LinienIcon name={name} size={size} /></span>;
-// 24.12 : au téléphone, les deux réglages de Dokumente (le registre et la Plansperre) sont une ligne qu'un toucher ouvre, comme dans Stammdaten.
+// 24.12 : au téléphone, les deux réglages de Dokumente (le registre et la Plansperre) se ferment d'un toucher sur leur titre, comme dans Stammdaten ; ouverts d'eux-mêmes.
 const FALTEN = { in: ".kf-lt", was: '[data-anker="verwaltung.dokumenttypen"],[data-anker="verwaltung.plansperre-je-funktion"]' };
 const CHIP = { aus: "grau", hinweis: "blau", sperrt: "orange", streng: "rot", pflicht: "rot", ausgenommen: "grau" };
 

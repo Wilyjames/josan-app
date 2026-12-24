@@ -1,8 +1,8 @@
 // ============================================================
-//  24.12.2026 — STAMMDATEN AU TÉLÉPHONE : UNE LIGNE PAR SECTION, UN TOUCHER L'OUVRE (ordre du Chef, transmis par COORD4 :
-//  au plus huit écrans ; la page en faisait plus de deux cent cinquante).
+//  24.12.2026 — STAMMDATEN AU TÉLÉPHONE : UNE SECTION SE FERME D'UN TOUCHER SUR SON TITRE.
+//  D'elle-même, elle est OUVERTE (Chef, 24.12. : « tu me les remets dans tous les modules ») ; le matin, elle commençait fermée.
 //
-//  La liste des Mitarbeiter reste ouverte, en haut. Les autres sections montrent leur titre ; leur contenu reste monté
+//  La liste des Mitarbeiter n'a pas de bouton. Une section fermée ne montre que son titre ; son contenu reste monté
 //  (une saisie commencée, une lecture, une ancre : tout est encore là), seulement non affiché. Au-dessus de 620 px et à
 //  l'impression : rien ne change. Un geste qui mène DANS une section l'ouvre d'abord : la barre de sauts, `zumAnker`
 //  d'App.jsx (registre `faltenOeffnenFuer`), et l'événement `josan:hin` des sauts sur place (hinZu, WasFehlt, Liste einlesen).
@@ -60,10 +60,10 @@ export function offenVon(s, ohneTyp = 0) {
 export function useStammFalten(marke, ohneTyp = 0, nur = null) {
   const wurzelVon = () => { const m = marke.current; if (nur) return m && m.closest(nur.in); const schirm = m && m.closest(".stamm-schirm"); return schirm && schirm.parentElement; };
   const typ = useRef(ohneTyp), lies = useRef(null); typ.current = ohneTyp;
-  const offen = useRef(new WeakSet());
+  const zu = useRef(new WeakSet());   // 24.12., ordre du Chef (« tu me les remets ») : chaque section est ouverte d'elle-même, un toucher la ferme
   const [koepfe, setKoepfe] = useState([]);
   const [, neu] = useState(0);
-  const setzen = (s, auf) => { if (auf) offen.current.add(s); else offen.current.delete(s); s.setAttribute("data-sf", auf ? "auf" : "zu"); neu((n) => n + 1); };
+  const setzen = (s, auf) => { if (auf) zu.current.delete(s); else zu.current.add(s); s.setAttribute("data-sf", auf ? "auf" : "zu"); neu((n) => n + 1); };
 
   useLayoutEffect(() => {
     const wurzel = wurzelVon();
@@ -75,7 +75,7 @@ export function useStammFalten(marke, ohneTyp = 0, nur = null) {
       for (const [s, ort] of orte) if (!da.includes(s) || !ort.isConnected) { ort.remove(); s.removeAttribute("data-sf"); orte.delete(s); anders = true; }
       for (const s of da) if (!orte.has(s)) {
         const ort = document.createElement("span"); ort.className = "sf-ort no-print";
-        s.querySelector(":scope>.sec-h").appendChild(ort); s.setAttribute("data-sf", offen.current.has(s) ? "auf" : "zu"); orte.set(s, ort); anders = true;
+        s.querySelector(":scope>.sec-h").appendChild(ort); s.setAttribute("data-sf", zu.current.has(s) ? "zu" : "auf"); orte.set(s, ort); anders = true;
       }
       const l = [...orte].map(([s, ort], i) => ({ s, ort, k: `${i}-${s.id || s.getAttribute("data-anker") || ""}`, offen: offenVon(s, typ.current) }));
       setKoepfe((alt) => (!anders && alt.length === l.length && alt.every((x, i) => x.offen === l[i].offen) ? alt : l));

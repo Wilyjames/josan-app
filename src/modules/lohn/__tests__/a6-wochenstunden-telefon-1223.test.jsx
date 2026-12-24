@@ -1,4 +1,4 @@
-// A6 (23.12.2026) — Vertragliche Wochenstunden am Telefon : fünf Zeilen und ein Knopf mit der Zahl ; am Rechner alle. Erfundene Personen.
+// A6 (23.12.2026) — Vertragliche Wochenstunden am Telefon : alle Zeilen, wie am Rechner (24.12., vorher fünf und ein Knopf). Erfundene Personen.
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
@@ -8,5 +8,5 @@ const html = (schmal, mitarbeiter = personen) => { vi.stubGlobal("window", { mat
 const zeilen = (h) => h.split("<tbody>")[1].split("</tbody>")[0].split("<tr").length - 1;
 afterEach(() => vi.unstubAllGlobals());
 it("am Rechner : alle Zeilen, kein Knopf", () => { const h = html(false); expect(zeilen(h)).toBe(12); expect(h).not.toContain("vws-alle"); });
-it("am Telefon : fünf Zeilen, der Knopf nennt alle zwölf", () => { const h = html(true); expect(zeilen(h)).toBe(5); expect(h).toMatch(/vws-alle"[^>]*>[^<]*\(12\)/); });
+it("am Telefon : alle zwölf Zeilen, kein Knopf", () => { const h = html(true); expect(zeilen(h)).toBe(12); expect(h).not.toContain("vws-alle"); });
 it("am Telefon mit drei Personen : kein Knopf", () => { const h = html(true, personen.slice(0, 3)); expect(zeilen(h)).toBe(3); expect(h).not.toContain("vws-alle"); });
