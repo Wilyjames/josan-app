@@ -1,6 +1,8 @@
 /* Mein digitaler Zwilling, ruhig (zwilling:ruhe_1224) : nur mit data-ruhe. Gleiche Farben und Größen wie mein.css. */
-.zn[data-ruhe] .zn-rolle{max-height:none;overflow:visible;background:none}
-.zn[data-ruhe] .zn-rolle .zn-zeile{min-height:3.75rem}
+/* Lange Listen bleiben in ihrem Rahmen (Chef, 24.12.) : nur die drei ersten Zeilen brauchen keinen */
+.zn[data-ruhe=""] .zn-rolle{max-height:none;overflow:visible;background:none}
+.zn[data-ruhe] [data-anker="zn.sicht"] .zn-liste{max-height:min(26rem,60vh);overflow-y:auto}
+.zn[data-ruhe=""] .zn-rolle .zn-zeile{min-height:3.75rem}
 .zn[data-ruhe] .zn-zu>summary>.zn-symbol{background:none;color:var(--zn-leise)}
 .zn[data-ruhe] .zn-zu>summary:has(>small[data-wartet])>.zn-symbol{background:var(--zn-goldhell);color:var(--zn-gold)}
 .zn[data-ruhe] .zn-zu .zn-zu{padding:0}

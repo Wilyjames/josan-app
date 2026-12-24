@@ -92,7 +92,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   useEffect(() => { if (!kam) return undefined; vergessen(); return zurKarte(wurzel.current, kam); }, [kam]);
   // le menu garde la hauteur de l'écran quitté : la page s'ouvrirait en son milieu
   useLayoutEffect(() => { if (!kam) hoeheSetzen(flaecheVon(wurzel.current), 0); }, [kam]);
-  const rolle = useRef(null), ruhe = !vorne && ruheAn(), rahmen = !vorne && !ruhe;   // ruhe (zwilling:ruhe_1224) : drei Zeilen, der Rest zu
+  const rolle = useRef(null), ruhe = !vorne && ruheAn(), rahmen = !vorne && (!ruhe || alle);   // ruhe (zwilling:ruhe_1224) : drei Zeilen, der Rest zu ; die ganze Liste bleibt in ihrem Rahmen (Chef, 24.12.)
   useLayoutEffect(() => (rahmen ? ganzeZeilen(rolle.current) : undefined), [rahmen]);
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
