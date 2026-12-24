@@ -134,7 +134,7 @@ describe("G15 Teil-Ablage · le défaut (rouge sur la prod 1b24a72e31)", () => {
 
   it("les lecteurs des totaux passent par la passe finale (écran Statistik, firmenErgebnis/Cockpit) et l'écran dit « Lohnkosten fehlen »", () => {
     const sb = lies("src/modules/statistik/components/StatistikBereich.jsx");
-    expect(sb).toMatch(/res: lohnkostenFehlenAusSumme\(margeRechnungAnwenden\(fertig\.res/);
+    expect(sb).toMatch(/res: mitLuecken\(lohnkostenFehlenAusSumme\(margeRechnungAnwenden\(fertig\.res/);   // 24.12 : mitLuecken (quellenGelesen1224.js) nomme par-dessus les sources non lues
     expect(sb).toMatch(/r\.lohnkostenFehlen \?/);
     expect(sb).toMatch(/LOHNKOSTEN_FEHLEN_WORT/);
     expect(lies("src/modules/statistik/firmenkosten.js")).toMatch(/res: lohnkostenFehlenAusSumme\(margeRechnungAnwenden\(res, geld/);

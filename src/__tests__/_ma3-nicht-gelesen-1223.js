@@ -17,6 +17,7 @@ export const vorMa3Tafel = (z) => MA3_TAFEL.reduce((t, x) => t.replace(x, () => 
 export const MA3_ZEILEN = {
   "Lage.jsx": [
     [" import { leerSatz, zahlOderStrich, zahlenUngewiss, nichtAllesGeladen, QUELLE, LUECKE_TEXT } from \"../../../lib/planUngelesen.js\";", ""],
+    [" import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from \"../../../lib/planUngelesen.js\";", ""],   // 24.12 : la même ligne après la réunion, les autres noms sont dans GELESEN_3 (smart-lage-1223/_platz.js)
     ["en.js\"; import { ", "en.js\"; import { leerSatz, zahlOderStrich } from \"../../../lib/planUngelesen.js\"; import { "],
     ["l\">{zahlOderStrich(offen)", "l\">{offen"],
     ["leerSatz(\"noch keine Audit-Probe\")", "\"noch keine Audit-Probe\""],
