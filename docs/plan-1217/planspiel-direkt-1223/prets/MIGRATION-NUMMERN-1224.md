@@ -38,3 +38,10 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224004500 | traeger_recht_alle_profile_1224 (« Träger ohne Recht » : tous les profils du compte comptent) | COORD, posée test et production 14:50 |
 
 **Prochain libre : 20261224004600**
+
+| 20261224004600 | msgs_schnell_1224 (messages : lecture et envoi sans appel par ligne) | SRV2 |
+| 20261224004700 | fakten_still_1224 (`zwilling_fakten_melden` : un fait redit sans changement ne se réécrit pas) | SRV2 |
+| 20261224004800 | spiegeln_ohne_lesung_1224 (`zwilling_mein_zwilling_spiegeln` sans la lecture jetée) | SRV2 |
+| 20261224004900 | archiv_nur_kette_1224 (`dokument_version_archivieren`) | SRV2 |
+
+**Prochain libre : 20261224005000**
