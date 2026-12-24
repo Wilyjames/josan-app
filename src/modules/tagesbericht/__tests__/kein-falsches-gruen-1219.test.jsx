@@ -173,7 +173,9 @@ import { ohneUngelesen } from "../../../__tests__/_ohneUngelesen1223.js";   // A
 const ohneAbHeute = (roh) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), ohneUngelesen(roh)).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {");
 // A4 (23.12) : FahrzeugAkte.jsx — l'affectation à durée limitée se lit dans la fiche ; quatre compléments nommés, remis mot pour mot avant la comparaison.
 const ohneBefristet = (s) => [["import { berlinTag, heuteIso } from", "import { berlinTag } from"], [", befristetZugeordnet } from", " } from"], [" const befristet = befristetZugeordnet(fp.zuordnungen, f, heuteIso());   // A4 23.12", ""],
-  [' : befristet ? tt("kein fester Fahrer") : tt("frei")}</b>{befristet && <small>{tt("bis")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt("eine Person")}</small>}</div>', ' : tt("frei")}</b></div>']].reduce((t, [a, b]) => t.replace(a, () => b), s);
+  [' : befristet ? tt("kein fester Fahrer") : tt("frei")}</b>{befristet && <small>{tt("bis")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt("eine Person")}</small>}</div>', ' : tt("frei")}</b></div>'],
+  // 24.12.2026 (C4, tranché par COORD4) : « + 68 » seul ne dit pas de quoi il parle ; la ligne dit « + 68 weitere », avec ou sans clé.
+  ['{abweichungen.length - 8} {tt("weitere")}</div>', '{abweichungen.length - 8}</div>']].reduce((t, [a, b]) => t.replace(a, () => b), s);
 describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda549", () => {
   const DATEIEN = [
     "src/modules/tagesbericht/components/ZieleTeam.jsx", "src/modules/tagesbericht/components/LernVorschlaege.jsx",
