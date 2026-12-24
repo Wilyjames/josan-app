@@ -90,6 +90,7 @@
 .zn-tafel.zn-tafel{gap:0;border:1px solid var(--zn-linie);border-radius:.875rem;background:var(--zn-flaeche);box-shadow:var(--zn-schatten);overflow:hidden}
 .zn-tafel-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem .75rem;min-width:0;padding:.6875rem .875rem .625rem 1rem;border-bottom:1px solid var(--zn-linie)}
 .zn-tafel-kopf>.zn-titel{min-width:0;font-size:var(--fs-md);line-height:1.3;font-weight:660;letter-spacing:-.006em}
+.zn-tafel-satz{flex:1 0 100%;min-width:0;margin:.125rem 0 .0625rem;font-size:var(--fs-sm);line-height:1.45;color:var(--zn-tinte);text-wrap:pretty}
 .zn-tafel-zahl{display:flex;flex:none;gap:.625rem;margin:0;font-size:var(--fs-sm);line-height:1.3;color:var(--zn-leise)}
 .zn-tafel-zahl b{font-weight:640;color:var(--zn-tinte)}
 .zn-tafel-zahl [data-ton=rot],.zn-tafel-zahl [data-ton=rot] b{color:var(--zn-rot)}
