@@ -70,6 +70,8 @@ export function deckungFuss1215(w, alt) {
 }
 
 // ------------------------------------------------------------ R3 · Zwilling · Kraftstoff (kraftstoffZwilling.js)
+/** N6 24.12 : « 2 × Adresse fehlt » ; die Gründe kommen aus der geplanten Fahrt (kraftstoffZwilling.js#ohnePlanGrund). */
+const gruendeText = (m) => { const g = Object.entries(m.gruende || {}).sort((x, y) => y[1] - x[1]); return g.length ? g.map(([w, n]) => `${de(n)} × ${w}`).join(", ") : `${de(m.ohnePlan)} ohne Betrag aus dem Plan`; };
 /**
  * Le Befund du Leitstand Kraftstoff, corrigé. `b` : le Befund d'hier ; `m` : ce que la règle a mesuré en passant
  * ({ eingereicht, vergleichbar, ohnePlan, fzGemessen, belegZu:Set(keys), lexofficeZahl }).
@@ -85,16 +87,16 @@ export function kraftstoffBefund1215(b, m) {
     const begruendet = zeilen.filter((z) => z.rang === 1).length;
     const keinVergleich = m.eingereicht > 0 && !m.vergleichbar;
     const zahlen = [
-      keinVergleich ? { n: "–", text: `passen zum Plan — ${NICHT_GEMESSEN}: ${de(m.ohnePlan)} offene ohne Betrag aus dem Plan`, ton: "info" } : b.zahlen[0],
-      keinVergleich ? { n: "–", text: `ohne Begründung — ${NICHT_GEMESSEN}`, ton: "info" } : b.zahlen[1],
-      !m.fzGemessen ? { n: "–", text: `Fahrzeug auffällig — ${NICHT_GEMESSEN} (keine Strecke von Tank zu Tank)`, ton: "info" } : b.zahlen[2],
+      keinVergleich ? { n: "–", text: `passen zum Plan — ohne Vergleich: ${gruendeText(m)}`, ton: "info" } : b.zahlen[0],
+      keinVergleich ? { n: "–", text: "ohne Begründung — erst mit dem geplanten Weg", ton: "info" } : b.zahlen[1],
+      !m.fzGemessen ? { n: "–", text: "Fahrzeug auffällig — braucht zwei Tankbelege mit Kilometerstand", ton: "info" } : b.zahlen[2],
     ];
     const titel = ohne ? b.titel : begruendet ? b.titel
       : belegOffen ? `${belegOffen} offene${belegOffen === 1 ? "r" : ""} Tankbeleg${belegOffen === 1 ? "" : "e"} über der Auszahlung (noch nicht geprüft)`
         : fzAuff ? (/Tankbeleg/.test(String(b.titel)) ? `${fzAuff} ${fzAuff === 1 ? "Fahrzeug verbraucht" : "Fahrzeuge verbrauchen"} auffällig anders als geplant` : b.titel)
-          : keinVergleich ? `${de(m.eingereicht)} offene ${mehr(m.eingereicht, "Anfrage", "Anfragen")}: kein Betrag aus dem Plan — Abweichung ${NICHT_GEMESSEN}`
+          : keinVergleich ? `${de(m.eingereicht)} offene ${mehr(m.eingereicht, "Anfrage", "Anfragen")}: noch kein Vergleich mit dem Plan (${gruendeText(m)})`
             : /Tankbeleg/.test(String(b.titel)) ? "Alle offenen Anfragen passen zum geplanten Weg" : b.titel;
-    const ruhigText = keinVergleich ? `${de(m.eingereicht)} offene ${mehr(m.eingereicht, "Anfrage", "Anfragen")}: kein Betrag aus dem Plan — Abweichung ${NICHT_GEMESSEN}` : b.ruhigText;
+    const ruhigText = keinVergleich ? `${de(m.eingereicht)} offene ${mehr(m.eingereicht, "Anfrage", "Anfragen")}: noch kein Vergleich mit dem Plan (${gruendeText(m)})` : b.ruhigText;
     let aktion = b.aktion;
     if (aktion && Number.isInteger(m.lexofficeZahl)) aktion = m.lexofficeZahl > 0 ? { ...aktion, text: `${de(m.lexofficeZahl)} ${mehr(m.lexofficeZahl, "Beleg wartet", "Belege warten")} im Lexoffice-Reiter` } : null;
     return { ...b, titel, ruhig: !zeilen.length, ruhigText, zahlen, zeilen, aktion };
