@@ -1,0 +1,5 @@
+const t = Z.T, tp = t.page; 
+const l = JSON.parse((await q("select value from public.app_state where key='state:lohn'"))[0].value); const en = l.find((x) => x.fname === "enno-zettel.pdf"); log(en);
+log("eigene Datei:", await tp.evaluate(async ({ h, base, k }) => { const r = await fetch(base + "/rest/v1/app_state?select=key,value&key=eq." + encodeURIComponent(k), { headers: { apikey: h.apikey, authorization: h.authorization } }); const x = await r.text(); return r.status + " " + x.length; }, { h: Z.kopf.h, base: new URL(Z.kopf.u).origin, k: "file:" + en.fileId }));
+await tp.locator("button:visible").first().click(); await tp.waitForTimeout(2500); log("Glocke:", (await Z.t(t, "body")).replace(/\n+/g, " | ").slice(0, 900)); await tp.screenshot({ path: R + "/m2.png" }); await tp.keyboard.press("Escape"); await tp.waitForTimeout(600);
+for (const u of ["/ma/profil", "/ma/konto", "/ma/unterlagen", "/ma/dokumente"]) { await t.geh(u); await tp.waitForTimeout(3500); const x = await Z.t(t, "body"); log(u, tp.url().split("/").slice(3).join("/"), x.match(/[^\n]*(brechnung|zettel|Lohn)[^\n]*/gi), x.replace(/\n+/g, " | ").slice(100, 500)); }

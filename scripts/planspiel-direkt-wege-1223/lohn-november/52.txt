@@ -1,0 +1,1 @@
+const s = Z.L; Z.setLog(log); for (const [sel, n, t] of [['[data-anker="lohn-export-datev"]', "datev.csv"], ["main button:visible", "lohn.csv", /^CSV$/], ["main button:visible", "lohn.xlsx", /^Excel$/], ["main button:visible", "lohn.pdf", /^PDF$/]]) log(n, await Z.datei(s, sel, n, t));

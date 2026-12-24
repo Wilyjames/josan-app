@@ -1,0 +1,1 @@
+const s = Z.L, p = s.page; log(p.url(), (await Z.t(s, "body")).replace(/\n+/g, " | ").slice(0, 2500)); const zb = await G("state:zeitbefunde"); log(JSON.stringify(zb).slice(0, 700)); log(s.konsole.slice(-8)); log(s.http4.slice(-6));

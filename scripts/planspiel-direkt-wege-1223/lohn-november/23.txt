@@ -1,0 +1,3 @@
+Z.diff = async () => { const t = await Z.tab(), a1 = Z.vor.split("\n"), b1 = t.split("\n"); let n = 0; a1.forEach((x, i) => { if (x !== b1[i]) { n++; log("-", x, "\n+", b1[i]); } }); if (!n) log("gleich"); };
+Z.monat = async () => { const p = Z.M.page; await Z.M.geh("/konto"); await p.waitForTimeout(1500); await Z.M.geh("/lohnauto"); await p.waitForTimeout(8000); const t = await Z.t(Z.M); if (!/November 2026/.test(t.match(/PRÜFASSISTENT · ([^\n]*)/)?.[1] || "")) await p.locator("main button:visible").filter({ hasText: /^‹$/ }).first().click(); await p.waitForTimeout(7000); };
+await Z.M.page.waitForTimeout(5000); log("ohne neu öffnen:"); await Z.diff(); await Z.monat(); log("neu geöffnet:"); await Z.diff();

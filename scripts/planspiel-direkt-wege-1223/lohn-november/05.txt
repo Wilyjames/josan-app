@@ -1,0 +1,1 @@
+const s = Z.L, p = s.page; log(await Z.k(s, '[data-anker="abn.lohn-stunden"] button', /^November 2026/)); log((await Z.t(s, '[data-anker="abn.lohn-stunden"]')).slice(0, 1800)); await p.screenshot({ path: R + "/a3.png", fullPage: true });

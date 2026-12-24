@@ -1,0 +1,8 @@
+const K="state:monatsabschluss"; const roh = await G(K); const x = roh["2026-11"]; const en = (l) => l && l.jeMitarbeiter.find((y) => /Enno/.test(y.name));
+log("wieder", x.wiedergeoeffnetAm, x.status, (x.verlauf||[]).map((v) => v.aktion).join(","), "bereits", en(x.schnappschuss.bereitsAusgezahlt)?.brutto, "photo", en(x.schnappschuss.lohn)?.brutto);
+const lese = async (name) => { const N = await Z.auf("lohn"); await N.geh("/lohnauto"); await N.page.waitForTimeout(9000); const t = await Z.t(N); log(name, "|", (t.match(/[^\n]*Ausgleich Vormonat[^\n]*\n?[^\n]*/g) || ["kein Ausgleich"]).slice(0, 3).join(" ; ").replace(/\n/g," ").slice(0,300)); await N.zu(); };
+try {
+const a = structuredClone(roh); const y = a["2026-11"]; delete y.wiedergeoeffnetAm; y.verlauf = (y.verlauf||[]).filter((v) => v.aktion !== "geoeffnet"); delete y.schnappschuss.bereitsAusgezahlt;
+await W(K, a); await lese("A nie geöffnet, Photo 3028.5, Nachtrag -36");
+const b = structuredClone(roh); delete b["2026-11"].schnappschuss.bereitsAusgezahlt; await W(K, b); await lese("B zweite Photo gilt");
+} finally { await W(K, roh); } await lese("C wie gelebt");

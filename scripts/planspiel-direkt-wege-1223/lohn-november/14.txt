@@ -1,0 +1,2 @@
+const s = Z.L, p = s.page; await s.geh("/konto"); await p.waitForTimeout(25000); await s.geh("/mein_zwilling"); await p.waitForTimeout(12000); log(new Date().toISOString(), (await Z.t(s)).replace(/\n+/g, " | ").slice(0, 300)); 
+await s.geh("/lohnauto"); await p.waitForTimeout(8000); log("Lohn-Schirm:", (await Z.t(s)).replace(/\n+/g, " | ").slice(330, 900));

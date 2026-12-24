@@ -1,0 +1,4 @@
+const st = await G("app:stammdaten"); log(st.mitarbeiter.slice(0, 3).map((m) => `${m.id}:${m.name}`).join(" "));
+const ks = await q("select key, left(value,300) v from public.app_state where key ~ 'lohnzettel|lohnabr|zettel'"); log(ks); 
+log((await q("select drole, person from (select 1) x cross join (select null::text drole, null::text person) y where false")).length);
+Z.mk = {}; for (const pers of ["Alba Testmann", st.mitarbeiter[1].name]) { try { const m = await bank.sitzung({ person: pers, breite: 390, hoehe: 844, planspiel: false }); await m.ruhig(15000); Z.mk[pers] = m; log(pers, m.page.url(), (await Z.t(m, "body")).replace(/\n+/g, " | ").slice(0, 500)); } catch (e) { log(pers, e.message); } }

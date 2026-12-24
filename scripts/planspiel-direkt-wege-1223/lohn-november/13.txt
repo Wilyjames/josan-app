@@ -1,0 +1,1 @@
+const s = Z.L, p = s.page; await s.geh("/konto"); await p.waitForTimeout(2000); await s.geh("/mein_zwilling"); await p.waitForTimeout(9000); log((await Z.t(s)).replace(/\n+/g, " | ").slice(0, 300)); log(await Z.k(s, '[data-geste="lohnkette-oeffnen"]')); await p.waitForTimeout(9000); log((await Z.t(s)).replace(/\n+/g, " | ").slice(0, 700)); 

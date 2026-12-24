@@ -1,0 +1,2 @@
+const z0 = (await q("select value, pg_typeof(value)::text t from public.app_state where key='state:monatsabschluss'"))[0];
+log(z0.t, typeof z0.value, typeof z0.value === "string" ? z0.value.slice(0,120) : Object.keys(z0.value));

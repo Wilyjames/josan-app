@@ -1,0 +1,1 @@
+const s = Z.L, p = s.page; log(await Z.k(s, '[data-geste="lohn-stunden-auf"]')); log((await Z.t(s, '[data-anker="abn.lohn-stunden"]')).slice(0, 1500)); await p.screenshot({ path: R + "/a2.png", fullPage: true });

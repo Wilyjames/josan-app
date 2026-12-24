@@ -1,0 +1,2 @@
+Z.M = await Z.auf("lohn"); const p = Z.M.page; await Z.M.geh("/lohnauto"); await p.waitForTimeout(9000); await p.locator("main button:visible").filter({ hasText: /^‹$/ }).first().click(); await p.waitForTimeout(8000);
+Z.tab = async () => p.evaluate(() => [...document.querySelectorAll("main table")].map((t) => [...t.rows].map((r) => [...r.cells].map((c) => c.innerText.replace(/\s+/g, " ").trim()).join(" | ")).join("\n")).join("\n====\n")); const t = await Z.tab(); Z.vor = t; log(t.slice(0, 3500)); await p.screenshot({ path: R + "/b1.png" });

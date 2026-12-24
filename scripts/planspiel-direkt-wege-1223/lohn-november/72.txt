@@ -1,0 +1,5 @@
+log(await q("select prosrc from pg_proc where proname='meine_lohnabrechnungen'").then((r) => r.map((x) => x.prosrc)));
+for (const f of (await q("select proname, prosrc from pg_proc where proname in ('kvs_an','kvs_lohn','lohn_kv_spiegeln')")).slice(0,4)) log(f.proname, f.prosrc.slice(0, 700));
+log(await q("select tgname, pg_get_triggerdef(oid) d from pg_trigger where tgrelid='public.app_state'::regclass and not tgisinternal").then((r) => r.map((x) => x.tgname).join(" ")));
+log(JSON.stringify((await q("select read_from from public.app_config limit 1"))[0]?.read_from || {}).match(/"[^"]*lohn"?:?"?[^,]{0,30}/g)?.filter((x) => /kvs|lies/.test(x)));
+log(await q("select drole, mitarbeiter_id from public.profiles where mitarbeiter_id is not null").catch((e) => e.message));

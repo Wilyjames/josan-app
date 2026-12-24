@@ -1,0 +1,1 @@
+Z.diff = async (log) => { const t = await Z.tab(), a1 = Z.vor.split("\n"), b1 = t.split("\n"); let n = 0; a1.forEach((x, i) => { if (x !== b1[i]) { n++; log("-", x, "\n+", b1[i]); } }); if (!n) log("gleich"); return t; }; await Z.diff(log);

@@ -1,0 +1,11 @@
+const roh = (await q("select value from public.app_state where key='state:monatsabschluss'"))[0].value;
+const x = roh["2026-11"]; const en = (l) => l && l.jeMitarbeiter.find((y) => /Enno/.test(y.name));
+log("wieder", x.wiedergeoeffnetAm, "status", x.status, "verlauf", (x.verlauf||[]).map((v) => v.aktion).join(","));
+log("bereits", en(x.schnappschuss.bereitsAusgezahlt)?.brutto, "photo", en(x.schnappschuss.lohn)?.brutto);
+globalThis.__roh = roh;
+const setze = (v) => q("update public.app_state set value=$1::jsonb where key='state:monatsabschluss'", [JSON.stringify(v)]);
+const lese = async (name) => { const N = await Z.auf("lohn"); await N.geh("/lohnauto"); await N.page.waitForTimeout(9000); const t = await Z.t(N); log(name, "|", (t.match(/Ausgleich Vormonat[^\n]*\n?[^\n]*/g) || ["kein Ausgleich"]).slice(0, 3).join(" ; ")); await N.zu(); };
+const a = structuredClone(roh); const y = a["2026-11"]; delete y.wiedergeoeffnetAm; y.verlauf = (y.verlauf||[]).filter((v) => v.aktion !== "geoeffnet"); delete y.schnappschuss.bereitsAusgezahlt;
+await setze(a); await lese("A nie geöffnet, Photo 3028.5, Nachtrag -36");
+const b = structuredClone(roh); delete b["2026-11"].schnappschuss.bereitsAusgezahlt; await setze(b); await lese("B wieder geöffnet, zweite Photo gilt");
+await setze(roh); await lese("C wie gelebt");
