@@ -61,4 +61,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 | 20261224005700 | server_selbstheilung_1224 (le serveur rejoue une tâche automatique ratée ou arrêtée ; clé éteinte) | Z0 |
 
-**Prochain libre : 20261224005800**
+| 20261224005800 | fausses alertes, autres règles (Funktion ungedeckt, Vorwarnung, Auftrag offen, Kettenwoche, Stau, Sicherheitsrisiko) | Z2 |
+
+**Prochain libre : 20261224005900**

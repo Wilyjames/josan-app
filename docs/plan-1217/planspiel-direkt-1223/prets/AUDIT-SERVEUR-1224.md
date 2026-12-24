@@ -70,3 +70,36 @@ Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une 
 - **Le dehors** : Microsoft, Lexware (lecture), carte et KI : une reprise dans un délai borné. Un mail et un envoi vers Lexware : jamais rejoués.
 - **Pas fait ici** : aucune fonction n'est déployée, donc rien n'est mesuré en production. Rien n'est parti vers Lexoffice, aucun mail, aucune clé lue.
 - Banc : `src/__tests__/ma2-edge-1224/`, 38 essais ; joués sur l'ancien code, 19 des 33 essais des fonctions sont rouges.
+
+**SRV2 · V1, le temps réel (24.12.)** — le poste le plus gros du cumul, mais pas d'aujourd'hui.
+- Ce que c'est : le service de Supabase interroge lui-même le journal tant qu'un appareil écoute. Rien dans notre code ne l'appelle. Deux tables publiées, `app_state_signal` et `role_permissions` ; les autres sont sorties les 3 et 5.11.
+- Ce que cela coûte aujourd'hui : entre deux lectures de production du 24.12. (05:22 et 05:33), 830 interrogations, environ 6 s sur 652 s : **environ 1 % d'un cœur**. C'était tôt le matin : un jour normal reste à lire. Les 73 800 s s'étalent sur 63 jours, dont le plus gros avant novembre.
+- Supprimer l'interrogation demanderait de faire passer les deux tables par des messages directs, donc de vérifier le droit de chaque compte autrement. Pour 1 % d'un cœur, je ne le propose pas.
+- Ce qui se corrige : chaque interrogation relit tout le journal, donc chaque écriture inutile la rend plus chère. Lot `20261224004700` ci-dessous.
+- Lecture de contrôle pour COORD : `prets/SRV2-AUDIT-lecture.sql` (lecture seule). Une fois maintenant, une fois lundi vers 11 h.
+
+**SRV2 · V2, les dix fonctions (24.12.)** — les moyennes du tableau sont celles de 63 jours. Mesuré ce matin en production (sonde annulée), et cet après-midi au banc PostgreSQL 17 avec 2,5 Mo de documents, 1,5 Mo de messages, 160 pas d'Abläufe.
+| Fonction | Tableau | Aujourd'hui | Reste à faire |
+|---|---|---|---|
+| `netz_zwilling_verlauf` | 3,3 s | 240 à 296 ms en production | rien : 623000 à 642000 en service |
+| `dokument_version_archivieren` | 3,5 s | 620 ms au banc, non remesuré en production | tourne sans que l'écran attende depuis le 16.12., environ six fois par jour ; je ne la refais pas maintenant |
+| `netz_eskalation_lesen` | 2,5 s | 17 à 21 ms en production | rien : 652000 |
+| `dokumente_ketten_der_ids` | 1,2 s | 4 à 6 ms au banc | rien |
+| `zwilling_regler_lesen` | 1,0 s | 73 à 89 ms en production | rien : 643000 |
+| `zwilling_mein_zwilling_spiegeln` | 0,7 s | banc : 80 → 32 ms avec 30 pas, 267 → 60 avec 160 | lots `20261224004800` et `20261224004900` |
+| `dokument_setzen` | 0,6 s | 42 à 56 ms au banc | rien |
+| `tagesbericht_vertretungsplan` | 0,6 s | 21 à 25 ms en production (59 sur quatre semaines) | rien : 668000 |
+| `planspiel_buendel_lesen_1223` | 0,6 s | somme des lectures qu'elle regroupe (vingt au plus) | rien à elle seule |
+| `app_state_eigen_schreiben` | 0,6 s | envoyer un message, banc : 385 → 305 ms | lot `20261224004600` |
+
+En plus, hors tableau : `app_state_eigen_lesen` pour les messages d'un Mitarbeiter, 69 → 27 ms (`004600`) ; `zwilling_fakten_lesen`, 98 568 appels, 77 → 55 ms avec 30 pas, 228 → 60 avec 160 (`004900`).
+Limite honnête : monde inventé, une seule personne à la fois ; la production se relit avec la lecture ci-dessus après la pose.
+
+## Contrôles officiels de la base (lus le 24.12. à 15:05, production)
+Sécurité : 649/649 tables fermées par RLS. Restent :
+- **S4 (K7)** : 38 fonctions sans `search_path` fixe (`function_search_path_mutable`) → une migration qui le fixe sans changer les corps. 3 vues qui lisent avec les droits du propriétaire (filtrées par `authorize`) → prouver ou passer en `security_invoker`.
+- Réglages du compte Supabase (pas dans une migration) : code de connexion valable plus d'une heure ; contrôle des mots de passe volés éteint. K7 écrit le geste exact.
+Vitesse :
+- **V5 (Z1)** : les lectures lentes mesurées sur 24 h, dans l'ordre du temps total : `verlauf_seite_brut` (6 430 × 322 ms), `app_state` (17 910 × 97), `kv_zeilen_lesen` (10 108 × 141), `plan_wochen_lesen` (2 276 × 376), `planspiel_buendel_lesen_1223` (989 × 669, 95 % à 2,6 s), `oeffnung_buendel_lesen` (203 × 1,8 s), `planspiel_lese_sicht_1223` (312 × 1,1 s), `netz_zwilling_verlauf` (159 × 1,5 s, 95 % à 4,8 s).
+- **V6 (SRV2)** : 305 clés étrangères sans index (n'indexer que celles qui servent à une lecture ou à un effacement), 418 index jamais utilisés (5 Mo : sans urgence), 144 tables avec plusieurs politiques pour la même action, 15 tables sans clé primaire, 3 politiques de `realtime.messages` qui recalculent le compte à chaque ligne.
+Détail : R/Z3-LECTURE-F1.txt, partie 3.
