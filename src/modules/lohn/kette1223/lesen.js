@@ -65,8 +65,9 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
   await atem();
   const konfig = quelle.lohnMonatKonfig(konfigRoh || {}, heute, jetztMs);
   const inRuhe = (gen) => inSchritten(gen, { ms: 12 });
+  const { statusMapOhneAbwesende } = await import("../abwesendSofort1224.js"), weg = { antraege, freigaben: verwaltung.urlaubFreigaben, abschluesse: abschluss, durchfuehrung, ist };
   // une semaine après l'autre : la même carte que d'un seul coup (les clés portent la semaine)
-  const map = await inRuhe((function* () { const alle = new Map(); for (const w of weeks) { for (const [k, v] of L.statusMapAlle({ weeks: [w] }, conf || {}, conf2 || {})) alle.set(k, v); yield; } return alle; })());
+  const map = await inRuhe((function* () { const alle = new Map(); for (const w of weeks) { for (const [k, v] of statusMapOhneAbwesende(L.statusMapAlle({ weeks: [w] }, conf || {}, conf2 || {}), { weeks: [w] }, weg)) alle.set(k, v); yield; } return alle; })());
   const statusMap = konfig.nurBestaetigt ? istGilt.statusMapMitAbrechnung(istGilt.statusMapMitIst(map, ist || {}), zeitbefunde || {}, { weeks }) : null;
   // une semaine à la fois ; `wi` est son rang dans le plan
   const roheE = await inRuhe((function* () { const l = []; for (let i = 0; i < weeks.length; i += 1) { l.push(...quelle.lohnEinsaetzeAus({ weeks: [weeks[i]], stammdaten: sd }).map((e) => ({ ...e, wi: i }))); yield; } return l; })());
