@@ -1,6 +1,6 @@
 /* 24.12.2026 · CSS-BUERO : « Wie schnell kommen sie zurück? » — trois nombres en ligne séparés par des traits, puis une table calme par semaine.
    Pas de boîte dans la carte, pas de barre de couleur, pas de puces. */
-.lnr.zpl-karte { border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); }
+.lnr.lnr.lnr.lnr.zpl-karte { border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); box-shadow: none; }
 .lnr.zpl-karte::before { content: none; }
 .lnr :is(p, ul, h3) { margin: 0; }
 .lnr-kopf > span { display: block; font-size: .78125rem; line-height: 1.125rem; color: var(--tx-muted); }
