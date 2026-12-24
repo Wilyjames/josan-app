@@ -316,5 +316,15 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl :is(th,td):not(:first-child){min-width:6.75rem;max-width:7.5rem;padding-inline:.375rem}
  .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl :is(th,td):first-child{min-width:11rem;max-width:11rem}
 }
+/* ⑳ MA-TELEFON 24.12, téléphone, Statistik Monat : les quatre colonnes tiennent dans l'écran, « Ist Std. » n'est plus coupé */
+@media (max-width:40rem){
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist{width:100%;min-width:0;table-layout:fixed}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td){padding-inline:.25rem;white-space:normal;min-width:0;max-width:none;width:auto}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist th{letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):first-child{width:31.5%}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):nth-child(2){width:16.5%}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):nth-child(3){width:17%}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist td small{font-size:var(--fs-xs);line-height:1.25;letter-spacing:-.01em}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
