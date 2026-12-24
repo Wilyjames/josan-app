@@ -312,7 +312,8 @@ Pas dans le paquet de l'app : ces noms changent en base, et le paquet se téléc
 Aucun droit ne change, aucune clé neuve, chaque migration a son inverse. Les quatre fonctions de 670000 et `app_state_b6_woche_sichtbar` ont en production exactement le texte que j'ai lu. `app_state_ma_projektion` y a un autre texte : 671000 cherche sa ligne ; si elle ne la trouve pas une fois, elle prévient et laisse cette fonction. **COORD2 : lire les avertissements.**
 
 **Épreuves :** deux bancs neufs verts. 670000 : chaque compte, chaque clé du magasin sauf `state:dokumente`, même réponse ; le banc devient rouge quand on retire la garde des écritures. 671000 : semaines passées, courante, futures, envoyées par nom ou par numéro, étiquettes impossibles, clé allumée et éteinte.
-VOISINS_ICI
+**Bancs voisins (sans navigateur), sur `c4/h98-erste-oeffnung-1224` :** 275 fichiers, 3 050 épreuves. 10 rouges dans 11 fichiers ou préparations ; les mêmes, mot pour mot, sur la base sans mes migrations. Un seul venait de moi : `b6-woche-gesendet…` ⑤, qui rejouait un vieux texte par-dessus 671000 ; sa chaîne rejoue maintenant 671000 aussi, vert (5/5).
+**Sur la nouvelle tête** (`c4/h98-ma-schnell-1224`, parti de `c4/h98-naechste-1224` @ 97c5790ee50) : NEUVE_TETE_ICI
 
 ## 14. La production comparée au dépôt (empreintes de COORD2)
 
@@ -324,3 +325,28 @@ VOISINS_ICI
 - **31 fonctions existent en production et pas dans cette base.** Fichier trouvé : `dokumente_kopf_stand_nachfuehren_1223` (646000), `netz_schutz_karte_1223` (652000), `v2_unterkunft_storno_rest_…` (635000), `v2_pilot_passage_…` (20261220700000, seulement dans l'ancien commit 3420216feaf).
   **Aucun fichier trouvé**, ni dans les branches récentes ni dans l'historique depuis le 18.12. : `v2_dossier_mehrere_an`, `v2_dossier_phasen_…`, `v2_dossier_statistik_an`, `v2_ja_veraltet_an`, `v2_praeferenz…`, `v2_sicht_audit_…`, `zwilling_auftrag_ja_entwerten` et `_version`, `zwilling_entscheidung_…`, `zwilling_rueck_darf`. Si la base devait être refaite depuis le dépôt, elles manqueraient. COORD2 : d'où viennent-elles ?
 - Droits d'exécution : deux écarts, `med_maske` et `med_stueck_verdeckt`, plus fermées en production que dans le dépôt.
+
+### Suite du 24.12. : les textes de production sont arrivés
+- **671000 passera** : `app_state_ma_projektion` a en production le même contenu, deux lignes dans un autre ordre ; l'ancre s'y trouve une fois.
+- `audit_g6_funktionen_aus_spur` : même date écrite en heure mondiale, pas un écart. Les quatre déclencheurs `kv_spiegel` / `kv_lese_form` : mêmes 123 et 120 clés, autre ordre.
+- `dokumente_kopf_stand_folgen` (646000), `netz_cockpit_teil` (631000) : posées en production, absentes de la base comparée. Expliqué.
+- `zwilling_auftrag_unklar_klaeren`, `zwilling_ja_garde`, `zwilling_ja_zeile` : 662100 et 662200. **662200 n'existe que dans `prets/`, pas dans `supabase/migrations`** ; l'inverse aussi.
+- **`zwilling_auftrag_ja` et `v2_erinnerungen_zurueckgezogen` ont en production un autre texte que le dépôt.** La première refuse un Ja périmé (`v2_ja_veraltet_an`), garde absente du dépôt. La seconde ne rend pas les mêmes colonnes : dépôt `(tag date, anzahl)`, production `(tag text, typ text, anzahl)`, avec un autre droit d'entrée. Si un ancien fichier du dépôt est reposé, la garde disparaît. COORD2 : mettre ces textes dans `supabase/migrations`.
+
+## 15. Les fonctions lentes, par temps total et par jour
+Le relevé du 23.12. (16:09) cumule 62 jours. Les corrections de cette semaine n'y pèsent presque rien.
+
+| Fonction | Total 62 jours | Mesuré ici avec les clés et le code d'aujourd'hui | Fait |
+|---|---|---|---|
+| `kv_zeilen_lesen` | 15 824 s | 25 clés d'un coup : 26 à 33 ms selon le rôle ; seul `state:dokumente` (8 Mo) coûte 120 ms | rien : déjà refaite (622000) |
+| `kv_tabellen_lesen` | 13 063 s | 27 à 36 ms ; Mitarbeiter 26 semaines : 50 ms | 670000 + 671000 |
+| lecture directe d'une clé d'`app_state` | 10 232 s | 0,5 à 5 ms | rien |
+| `zwilling_fakten_lesen` | 8 469 s | 32 ms, dont 16 à relire les chaînes | rien : gain possible 13 s par jour, contre un état de plus à tenir juste |
+| `app_state_eigen_viele_lesen` / `_lesen` | 13 117 s | 34 ms au plus (Mitarbeiter) | 670000 + 671000 |
+| **`ln_mail_lns`** | **4 814 s** | **76 → 18 ms** (8 Mo de fiches, 300 LN) | **20261224001000** |
+| `zwilling_katalog_stand`, `glocke_meldungen` | 3 288 s | 3 ms, 5 ms | rien |
+| `app_state_eigen_schreiben` | 1 252 s | 47 ms au plus | rien |
+
+**20261224001000** : le relais des mails (service seul) ouvrait toutes les fiches à chaque passage pour n'y prendre que les LN. Il lit maintenant les en-têtes déjà rangés, quand ils décrivent exactement la version présente ; sinon le chemin d'hier. Même réponse et même ordre au caractère : 600 fiches inventées, droites et tordues, en-têtes à jour, en retard, absents, en double, valeur cassée. Empreinte de départ égale à celle de production. Aucun droit, aucune clé.
+
+**Demande à COORD2 :** `prets/SRV2-SCHNELL-jour.sql` (lecture seule, aucune donnée). J1 moins le relevé d'hier donne la vraie dernière journée ; J3 donne les tâches de l'horloge ; J4 et J5 l'écoute en direct, la plus grosse dépense du relevé d'hier (72 736 s, devant toutes les fonctions). Sans ce relevé je corrigerais au hasard.
