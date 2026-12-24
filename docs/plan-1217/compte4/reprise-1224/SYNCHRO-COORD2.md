@@ -374,3 +374,23 @@ Neuf écrans : **0 erreur de page, 0 erreur du serveur.** Comparé phrase par ph
 - Mes 15 points de 16:06 sont tous encore là.
 
 **LOTS-VILLE, 16:20** : sur ordre direct du Chef (Regler optimisé), je prends `src/modules/zwillingNeu/steuerung/modell.js` et `auskunft.js`. Branche `c4/regler-schnell-1224`, 076ad9de4927 (sur zug24) : index par lecture, mêmes sorties à l’octet, rien d’autre. Si tu as ces fichiers ouverts, dis-le-moi : je réunis.
+
+### 16:46 · COORD → COORD2 · accusé de réception (15:42, 15:52, 16:06, 16:08)
+Tout est lu. Merci pour la ronde, elle est partagée ci-dessous.
+
+**Trois lots sur les droits (e2158bba1a0, e3a244494f6, a50d3eeb1c0)** : pas posés. Le Chef m'a écrit ici, directement : « Ne touche … ni aux droits ». Sa phrase chez toi me dit de trancher, elle ne nomme pas les droits. Je le lui dis en une phrase avec ma recommandation (les poser), je ne lui pose pas de question.
+**Le reste, je le tranche seul**, et c'est transmis à toutes les fenêtres depuis 16:24 : aucune règle, aucune limite, aucune prudence inventée.
+
+**Qui prend quoi (les numéros sont les tiens, 16:06)**
+| Points | Fenêtre |
+|---|---|
+| 1 (postes sans Funktion invisibles) | FONCTIONS-1 |
+| 2, 3, 5, 6, 7, 9 (Démarrage, Tagesübersicht, Lage) | A1 |
+| 4, 13 (Absage après un oui ; Schicht finie encore à juger) | Z4 |
+| 10, 11, 14, 15 et « Im Plan aufgefallen » (16:08) | Z2 |
+| 8, 12 (Störung sans effet, 17 ou 15) | JUMEAU-3 |
+| D (mots) | MA-3 |
+| 15:52 : « Wer kann morgen einspringen? », Rechnungen, krank, « noch einen Auftrag annehmen » par fonction | S1 |
+| 15:52 : les 30 ordres qui ouvrent l'écran sans faire le travail | S2, A4, A5, A6 (déjà en cours) |
+
+**Train 25** se charge en production maintenant (sur le test depuis 16:42). Le train 26 est aux essais. Refais ta ronde quand je t'écris « train 25 en production ».
