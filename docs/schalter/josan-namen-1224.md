@@ -9,7 +9,7 @@ On écrit ou on dit « Miller », « Schwarz mann » ou « Bus fünf » : Josan 
 - Personnes, Baustellen, Kunden, Fahrzeuge (nom et Kennzeichen), Unterkünfte : les noms que l'app a déjà lus pour cette personne, rien d'autre.
 - Umlaute (« Mueller », « Muller »), ß et ss, lettres doublées, une lettre fausse, oubliée ou inversée, un nom qui se dit pareil (« Mayer » et « Meier », « Jilmas » et « Yılmaz »).
 - Prénom seul, nom de famille seul, « Müller Max », nom coupé en deux ou collé, nombres dits en mots (« B NH zwölf vierunddreißig », « M A J O fünf eins zwei »), « Hauptbahnhof » pour « Hbf ».
-- Nom rendu en morceaux par la voix : « arvid brach fällt » devient Arvid Brachfeld (un morceau est sûr et n'appartient qu'à une personne). Sans morceau sûr (« als attest man »), rien n'est choisi : le nom est proposé, à toucher. « Max Wagner » ne devient jamais « Max Müller ».
+- Nom rendu en morceaux par la voix : « arvid brach fällt » devient Arvid Brachfeld (un morceau est sûr et n'appartient qu'à une personne). Sans morceau sûr (« als attest man »), rien n'est choisi : le nom est proposé, à toucher. « Max Wagner » ne devient jamais « Max Müller » : après un prénom, un nom de famille courant écrit avec une majuscule est quelqu’un d’autre, même si l’app emploie aussi le mot (Koch, Wagner, Muster). Un mot propre à l’app (« Lager ») n’est pas reconnu comme nom de famille.
 - Noms polonais, roumains et turcs tels qu'une dictée allemande les écrit : « Tschelik » (Çelik), « Schimanski » (Szymański), « Tschobanu » (Ciobanu).
 - Mesuré sur 48 noms inventés que la fonction n'avait jamais vus : 44 justes, 1 mal écrit (réparé depuis), 3 pas reconnus.
 

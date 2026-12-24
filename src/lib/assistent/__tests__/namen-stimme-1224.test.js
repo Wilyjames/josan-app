@@ -24,7 +24,7 @@ describe("die Stimme zerlegt Namen", () => {
   ])("nur vorgeschlagen : %s", (ist, von, name) => { const r = R(ist); expect(r.mehrere).toMatchObject({ von, namen: [name], exakt: false }); expect(r.mehrere.saetze[0].ersetzen).toBe(ist.replace(von, name)); });
   it("zu weit weg : nichts geraten", () => { for (const s of ["Wo ist er nur samt mag heute eingeplant", "Der kann morgen für falsch demoskopie einspringen", "Streiche die nachtschicht am sonntag den test tester"]) expect(R(s)).toEqual({ text: s, ersetzt: [], mehrere: null }); });
   it("ein anderer Mensch mit demselben Vornamen bleibt ein anderer", () => {
-    for (const s of ["Wie viele Stunden hat Max Wagner diese Woche?", "Schreib max mustermann eine nachricht", "Fordere die Nachweise von Peter Lager an"]) expect(R(s, M).text).toBe(s);
+    for (const s of ["Wie viele Stunden hat Max Wagner diese Woche?", "Hat Max Muster Urlaub?", "Plane Max Koch morgen ein", "Schreib max mustermann eine nachricht", "Fordere die Nachweise von Peter Becker an"]) expect(R(s, M).text).toBe(s);
   });
   it("gewöhnliche Sätze bleiben, wie sie sind", () => { for (const s of ["Spiele das Szenario Schnee durch", "Wer fällt am Montag aus?", "Die Übersetzung antwortet gerade nicht. Versuch es gleich noch einmal."]) expect(R(s, M).text).toBe(s); });
 });

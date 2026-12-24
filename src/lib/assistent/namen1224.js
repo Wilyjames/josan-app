@@ -44,6 +44,9 @@ schein schlange schleier schloss schluss schlussel schmal schnee schnitt schotte
 speicher sperrt staende staff stamm stande starke starte starts state stats stern steuern stiefel stoc stok stopp strauss streit stueck sturm suchen tagen tanken tausch teller ticker tinte tippen toasts tools topics traeger trager trotz
 tueren turen typen verstehe verstehen versteht voller vorrang wachen waehle wahle wahlen wahlt wars wecker weder weich weiche weichen weise weiss weisst weist welle wende weste width wirken wirkt wirst wirt woerter wohnte worter wurde
 wurdest zaehlen zaehler zaehlt zahle zahler zahlt zeiger zeile zeiten zelle zellen zettel ziehen zielen zubehor`.split(/\s+/));
+/** Les noms de famille les plus courants, plus « Muster » : après un prénom, c'est quelqu'un d'autre, même si l'app emploie aussi le mot (« Max Wagner », « Max Koch »). */
+const NACHNAMEN = new Set(`muller schmidt schneider fischer weber meyer wagner becker schulz hoffmann schafer koch bauer richter klein wolf schroder neumann schwarz zimmermann braun kruger hofmann hartmann lange schmitt werner schmitz krause meier lehmann schmid schulze maier kohler herrmann konig walter mayer huber kaiser fuchs peters lang scholz moller weiss jung hahn schubert vogel friedrich keller gunther
+frank berger winkler roth beck lorenz baumann franke albrecht schuster simon ludwig bohm winter kraus martin schumacher kramer vogt stein jager otto sommer gross seidel heinrich brandt haas schreiber graf schulte dietrich ziegler kuhn kuhne pohl engel horn busch bergmann thomas voigt sauer arnold wolff pfeiffer muster mustermann musterfrau`.split(/\s+/));
 const TAGE = /^(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)(s|e|en|abend|morgen|mittag|nacht)?$/;
 const WOCHENTAG = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonnabend", "sonntag"];   // « Montga » reste un jour mal écrit
 /** Le début d'un nom de lieu ou de maison : seul, il ne désigne rien. */
@@ -196,7 +199,7 @@ export function namenRichten(text, woerter = {}) {
     if (c >= 1 && n === 1 && !T[i].gross && !nah) { if (c > 1 || T[i].s.length < 5) continue; }   // « mal » n'est pas quelqu'un : en minuscules, il faut la place d'un nom
     if (c === 2 && T[i].s.length < 6 && !nah) continue;
     // « Jonas Weber », quand la maison n'a que « Paul Weber » : un autre nom juste à côté, c'est une autre personne. Rien n'est changé.
-    if (l.some((k) => k.x.feld === "person") && [i - 1, i + n].some((j) => T[j] && zu[j] !== true && !schutz[j] && !(j === 0 && befehl) && /^[\s-]+$/.test(j < i ? roh.slice(T[j].e, T[i].i) : roh.slice(T[i + n - 1].e, T[j].i)) && namensForm(T[j].roh))) { for (let j = i; j < i + n; j++) zu[j] = "fremd"; continue; }
+    if (l.some((k) => k.x.feld === "person") && [i - 1, i + n].some((j) => T[j] && zu[j] !== true && !(j === 0 && befehl) && /^[\s-]+$/.test(j < i ? roh.slice(T[j].e, T[i].i) : roh.slice(T[i + n - 1].e, T[j].i)) && ((!schutz[j] && namensForm(T[j].roh)) || (j > i && T[j].gross && NACHNAMEN.has(T[j].f))))) { for (let j = i; j < i + n; j++) zu[j] = "fremd"; continue; }
     if (l.length === 1 && (c <= 1 || nah || T[i].s.length >= 6 || n === 2)) {
       // « Bad Kreuz nach », « Bahnhof Hanau » : les autres mots du même nom, dits juste à côté, en font partie.
       const x = l[0].x, dazu = (j, a, b) => T[j] && !zu[j] && /^[\s-]+$/.test(roh.slice(T[a].e, T[b].i)) && x.w.some((w) => w.s === T[j].s); let von = i, bis = i + n; while (!s && dazu(von - 1, von - 1, von)) von--; while (!s && dazu(bis, bis - 1, bis)) bis++; nehmen(von, bis - von, x, s);
