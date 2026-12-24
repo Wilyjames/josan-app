@@ -77,7 +77,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
         rolle: akteur.drole, feststellungsDatum: feststellung || heute, vermutetesDatum: vermutet || null,
         empfaenger: clean(empfName) || null,
         empfaengerId: vorschlag && normName(empfName) === normName(vorschlag.name) ? vorschlag.id : null,
-        fotoId, fotoName: foto ? foto.name : null, meldungId: vg.id || null, clientRequestId: rufRef.current.id }); if (onGebucht) await onGebucht(r); rufRef.current = null;   // MA-04 : la clef de la reprise
+        fotoId, fotoName: foto ? foto.name : null, clientRequestId: rufRef.current.id, meldungId: vg.id || null }); if (onGebucht) await onGebucht(r); rufRef.current = null;   // MA-04 : la clef de la reprise
       queryClient.invalidateQueries({ queryKey: ["material"] });
       const verwaltung = await verlustVerschuldetMelden({ an: verschuldetFrage, verschuldet, ref: (r && r.eintrag && r.eintrag.id) || neueId(),   // C14 (vague 2) : après la perte écrite, best-effort
         artikel, menge, baustelle: bs, traeger: clean(empfName), grund, gemeldetVon: akteur.name || "", glocke: notificationsRepository });
