@@ -11,7 +11,7 @@
 import { erkennen, flach, teile, zeitLesen, VORBEI } from "./erkennen.js";
 import { mitName } from "./personFrage.js"; import { schriftlich } from "../../gesprochen.js";
 import { datum, tagWort, monatWort, zeitraum } from "./werkzeug.js";
-import { berlinTag, berlinTagPlus } from "../../../dates.js";
+import { berlinTag, berlinTagPlus } from "../../../dates.js"; import { nachfrageLesen } from "./nachfrage1224.js";
 import { ganz } from "../../wortgrenze.js";   // ohne Rückblick-Schreibweise: ältere iPhones
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
@@ -137,6 +137,7 @@ export function folgeLesen(roh, G, o = {}) {
   if (G && !leer && !o.auftragOffen && G.stand && G.stand.id === "lohn-f16" && !G.stand.person && /^(?:dann\s+)?gib\s+(?:sie|die|alle|diese)(?:\s+(?:alle|bitte|jetzt|löhne))*\s+frei$/iu.test(k)) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); return { satz: `Gib alle Löhne${wann ? ` ${wann}` : ""} frei` }; }   // « Gib sie alle frei » nach der Liste der Freigaben
   if (WARUM.test(k)) return !G || (z && z.drole === null && /^Gut, ich (?:mache|frage) n/u.test(G.kopf || "")) ? (z && z.drole === null ? null : nichts) : leer ? nochNicht() : fehlt || { f: warumAntwort(G, heute) };
   if (ZEIG.test(k)) return !G ? nichts : leer ? nochNicht() : G.geste ? { geste: G.geste } : { f: F("Dazu gibt es keine eigene Seite zum Öffnen.", { mehr: ["Alles, was ich dazu gelesen habe, steht in der Antwort."] }) };
+  if (G && !leer && !G.rueck && !o.auftragOffen) { const nf = nachfrageLesen(k, G); if (nf) return nf; }   // « Von wem? », « Seit wann? », « Und welche noch? » (nachfrage1224.js)
   // « Schick ihm die Adresse », « Verlängere seine Unterkunft bis Ende Januar », « Bis wann? » : die Person der letzten Antwort (A5, 24.12.)
   if (G && !leer && !o.auftragOffen) { const eine = (G.stand && G.stand.person) || (L(G.personen).length === 1 ? G.personen[0] : null), s = eine ? fuerwortImAuftrag(k, eine, /vorschuss|vorschüsse/iu.test(txt(G.satz))) : null; if (s) return { satz: s };
     if (eine && G.stand && /^fg-/.test(G.stand.id || "")) { const tagDa = /(\d{2}\.\d{2}\.\d{4})/.exec(txt(G.kopf)), fs = fahrtImAuftrag(k, eine, zeitText(G.stand.zeit, heute, G.zeitWort) || (tagDa ? `am ${tagDa[1]}` : ""), z.woerter.personen); if (fs) return { satz: fs }; }
