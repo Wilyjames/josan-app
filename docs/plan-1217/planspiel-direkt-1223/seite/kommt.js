@@ -53,7 +53,8 @@ function komKarte() {
   /* genau auf der gezeichneten Spur, bei 46 % ihrer Länge (die Spur hat runde Ecken und ist etwas kürzer als der gerade Weg) */
   const mess = g.querySelectorAll('.zmess'), uhr = g.querySelectorAll('.zuhr');
   /* erst alle Spuren messen, dann alle Uhren setzen: abwechselnd rechnete der Browser das Bild für jede Spur neu */
-  [...mess].map(p => { try { const L = p.getTotalLength(); return L > 0 ? p.getPointAtLength(L * UHR_BEI) : null; } catch (e) { return null; /* alter Browser: die Uhr bleibt auf dem geraden Weg */ } }).forEach((q, k) => { if (q && uhr[k]) uhr[k].setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${sz.toFixed(3)})`); });
+  if (mess.length) requestAnimationFrame(() => { if (g._h !== h) return;
+  [...mess].map(p => { try { const L = p.getTotalLength(); return L > 0 ? p.getPointAtLength(L * UHR_BEI) : null; } catch (e) { return null; /* alter Browser: die Uhr bleibt auf dem geraden Weg */ } }).forEach((q, k) => { if (q && uhr[k]) uhr[k].setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${sz.toFixed(3)})`); }); });
 }
 /* Beim Zoomen bleibt die Uhr gleich groß auf dem Bildschirm ; beim bloßen Verschieben der Karte wird nichts neu gerechnet */
 let KOMK = 0; const komKarteBald = () => { if (!KOMK && S.modus === 3 && !S.live) KOMK = requestAnimationFrame(() => { KOMK = 0; const g = $('komK'); if (g && g._sz !== uhrMass().toFixed(3)) komKarte(); }); };

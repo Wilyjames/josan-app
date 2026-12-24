@@ -80,7 +80,7 @@ const MOTV = (() => {
   const eins = () => { lauf = 0; const t = performance.now(); if (!window.FERTIG) return los(); while (reihe.length && performance.now() - t < 12) rechne(reihe.shift()); if (reihe.length) return los(); if (!ruhe && !R.laeuft) { ruhe = true; reihe = [4]; los(); } };
   const los = () => { if (!lauf) { lauf = 1; pause(eins); } };
   const puls = () => {
-    const a = offen(); if (a !== akt) { akt = a; K.forEach((k, i) => { if (i === a) k.setAttribute('aria-current', 'true'); else k.removeAttribute('aria-current'); }); if (a >= 0 && E.scrollWidth > E.clientWidth) { const k = K[a]; E.scrollTo({ left: k.offsetLeft - (E.clientWidth - k.offsetWidth) / 2, behavior: S.ruhig ? 'auto' : 'smooth' }); } }
+    const a = offen(); if (a !== akt) { akt = a; K.forEach((k, i) => { if (i === a) k.setAttribute('aria-current', 'true'); else k.removeAttribute('aria-current'); }); if (a >= 0) requestAnimationFrame(() => { if (akt !== a || E.scrollWidth <= E.clientWidth) return; const k = K[a]; E.scrollTo({ left: k.offsetLeft - (E.clientWidth - k.offsetWidth) / 2, behavior: S.ruhig ? 'auto' : 'smooth' }); }); }
     const s = merk(); if (s !== sig) { sig = s; reihe = MOTOR.map((_, i) => i); los(); }
   };
   /* Pfeile gehen von Schild zu Schild, Pos1 und Ende an den Rand */

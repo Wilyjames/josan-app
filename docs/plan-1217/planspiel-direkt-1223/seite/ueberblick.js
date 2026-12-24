@@ -223,4 +223,4 @@ Object.assign(ACT, { uebR: (n, v, w, s) => { S.ueba = 1; return act('fallId:' + 
     let an = k[0]; k.forEach(b => { const e = document.getElementById('ueb-' + b.dataset.do.split(':')[1]); if (e && e.getBoundingClientRect().top <= y) an = b; });
     k.forEach(b => { const j = b === an; if (b.classList.contains('an') !== j) b.classList.toggle('an', j); if (j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
   let r = 0; const bald = () => { if (!r) r = requestAnimationFrame(() => { r = 0; wo(); }); }; document.addEventListener('scroll', bald, { capture: true, passive: true });
-  const alt = tafelR; tafelR = (...a) => { const z = alt(...a); wo(); return z; }; }
+  const alt = tafelR; tafelR = (...a) => { const z = alt(...a); bald(); /* noch vor dem nächsten Bild ; sofort gemessen setzte der Browser die Seite einmal mehr */ return z; }; }

@@ -21,8 +21,8 @@ const KURZ = (() => {
   const zahlV = l => { const n = l.reduce((s, e) => s + (e.matches(KN) ? 1 : e.querySelectorAll(KN).length), 0); return n > 1 ? String(n) : ''; };
   /** Ein Behälter mit mehreren Überschriften: Jede nimmt mit, was bis zur nächsten darunter steht. laesst: so viele bleiben offen */
   function nachTitel(box, sel, laesst, o = {}) {
-    const kinder = [...box.children], T0 = kinder.filter(e => e.matches(sel) && !e.querySelector('button')); let n = 0;
-    T0.forEach((h, i) => { const l = []; for (let e = h.nextElementSibling; e && !T0.includes(e) && !e.matches('.tun,.fuell,.neben,details.kuz'); e = e.nextElementSibling) l.push(e); if (i < laesst || (hoch(l) < (o.ab || HOCH))) return; falte(l, h, { wert: zahlV(l), vor: h, ...o }); n++; }); return n;
+    const kinder = [...box.children], selbst = !HM; if (selbst) messen(kinder); const T0 = kinder.filter(e => e.matches(sel) && !e.querySelector('button')); let n = 0;
+    T0.forEach((h, i) => { const l = []; for (let e = h.nextElementSibling; e && !T0.includes(e) && !e.matches('.tun,.fuell,.neben,details.kuz'); e = e.nextElementSibling) l.push(e); if (i < laesst || (hoch(l) < (o.ab || HOCH))) return; falte(l, h, { wert: zahlV(l), vor: h, ...o }); n++; }); if (selbst) HM = null; return n;
   }
   const rest = (box, sel, n, wort) => { const l = [...box.children].filter(e => e.matches(sel)); if (l.length < n + 3) return; const r = l.slice(n); falte(r, `${r.length} weitere`, { wert: wort || '', k: key((S.haus || '').split('.')[0] + ' weitere ' + sel) }); };
   /* ---------- Ein Haus ---------- */

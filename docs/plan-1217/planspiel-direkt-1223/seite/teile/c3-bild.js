@@ -7,7 +7,7 @@ const TAKTE = [];
 const laufEnde = () => { const f = F(); return (stufe() <= f.j ? f.j + 1 : f.s.length) * DAU - .01; };
 let LAUF = 0, ZT = 0; const wecken = () => { if (!LAUF) { ZT = performance.now(); LAUF = requestAnimationFrame(bild); } };
 function bild(n) {
-  LAUF = 0; const dt = Math.max(0, Math.min(.25, (n - ZT) / 1000)); ZT = n;   /* nie rückwärts (die Zeit des Bildes kann knapp vor dem Wecken liegen) ; bis 4 Bilder je Sekunde läuft die Uhr mit der echten Zeit, damit 88 Sekunden auch auf einem langsamen Gerät 88 Sekunden sind */ let lebt = false; if (document.hidden) return; const frei = !$('fenster').open;
+  LAUF = 0; const dt = Math.max(0, Math.min(.25, (n - ZT) / 1000)); ZT = n;   /* nie rückwärts (die Zeit des Bildes kann knapp vor dem Wecken liegen) ; bis 4 Bilder je Sekunde läuft die Uhr mit der echten Zeit, damit 88 Sekunden auch auf einem langsamen Gerät 88 Sekunden sind */ let lebt = false; if (document.hidden || KARTE_B) return; /* die Karte wird gleich gezeichnet und weckt danach selbst */ const frei = !$('fenster').open;
   if (S.tour) { if (frei && tourTakt(dt)) lebt = true; }
   else if (S.bezug) { if (frei && BEZUG.takt(dt)) lebt = true; }
   else if (S.live && frei) { const L = S.live; if (!L.halt) { L.ph += dt * S.tempo; if (L.ph >= 2.8) { if (L.i >= NF - 1) { S.live = null; kopf(); malen({ alles: true, oben: true }); toast('Die ' + WDG + ' ist zu Ende. Letzter Eintrag der Kopie: ' + LETZT_E.tag + ' ' + LETZT_E.z + ' Uhr.'); return; } L.i++; L.ph = 0; const e = FAKT[L.i], drin = S.haus && (e.nach === S.haus || 'bs.' + e.b === S.haus); malen({ innen: !!drin, tafel: !S.haus || drin }); return; } if (!S.haus) stellen(); lebt = true; } }

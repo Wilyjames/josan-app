@@ -4,7 +4,10 @@
 const BLATT = (() => {
   const Q = matchMedia('(max-width:950px) and (min-height:521px)'), KL = matchMedia('(max-width:950px)'), s = $('seite'), r = $('rahmen'), NAV = () => $('modi').offsetHeight, HOCH = ['zeile', 'halb', 'gross'], SATZ = { zeile: 'Tafel öffnen', halb: 'Tafel ganz öffnen', gross: 'Tafel verkleinern' };
   s.insertAdjacentHTML('afterbegin', '<button id="griff" type="button"><span></span></button>'); const g = $('griff');
-  const an = () => Q.matches, da = () => !S.voll || VOLL.offen(), platz = () => ($('flaeche').clientHeight || innerHeight) - (S.voll ? NAV() + $('rahmen').querySelector('header').offsetHeight + ($('motoren') || { offsetHeight: 0 }).offsetHeight : 0);
+  const an = () => Q.matches, da = () => !S.voll || VOLL.offen(), platzN = () => ($('flaeche').clientHeight || innerHeight) - (S.voll ? NAV() + $('rahmen').querySelector('header').offsetHeight + ($('motoren') || { offsetHeight: 0 }).offsetHeight : 0);
+  /* Der Platz hängt nur am Fenster, an der Leiste und am Kopf, nicht am Inhalt der Tafel. Gemerkt, bis sich davon etwas in der Größe ändert: Sonst setzt der Browser bei jedem Griff die ganze Seite einmal mehr */
+  let P = {}; const platz = () => { const k = S.voll ? 1 : 0; return P[k] || (P[k] = platzN()); }, vergiss = () => { P = {}; };
+  const waechter = new ResizeObserver(() => { const k = S.voll ? 1 : 0, war = P[k]; P = {}; if (war && war !== platz()) setze(); }); [$('flaeche'), $('modi'), $('rahmen').querySelector('header'), $('motoren')].forEach(e => e && waechter.observe(e));
   const mass = st => { const p = platz(); return st === 'zeile' ? 52 + (s.querySelector('.tun>.haupt') ? 68 : 0) : st === 'gross' ? p - 8 : Math.round(Math.min(p - 200, Math.max(280, p * .46))); };
   let zuletzt = '';
   function setze(st, neu = true) {
@@ -35,7 +38,7 @@ const BLATT = (() => {
   /* ---------- Die Tafel hat neuen Inhalt ---------- */
   let ort = ''; const tafelAlt = tafelR; tafelR = function (...x) { const o = tafelAlt(...x); if (!an()) return o; const h = $('tafelR').querySelector('h2'); g.firstChild.textContent = h ? h.textContent : '';
     const neu = [S.haus, S.einst, S.auto, S.folgen, S.live ? 1 : 0, S.tour ? 1 : 0].join('|'), war = ort; ort = neu; if (!Z) setze(war && war !== neu ? 'halb' : ''); return o; };   /* ein anderer Ort: halb, damit man die Stadt oder das Haus sieht */
-  const um = () => { platzieren(); zuletzt = ''; setze(); }; Q.addEventListener('change', um); KL.addEventListener('change', um); addEventListener('resize', () => setze()); BEW.push(um);
+  const um = () => { platzieren(); vergiss(); zuletzt = ''; setze(); }; Q.addEventListener('change', um); KL.addEventListener('change', um); addEventListener('resize', () => { vergiss(); setze(); }); BEW.push(um);
   { const alt = kopf; kopf = function (...x) { const o = alt(...x); if (window.FERTIG) setze(); return o; }; }
   um(); setTimeout(platzieren);   /* die Fassung kommt erst mit ende.js */ return { an, setze };
 })();
