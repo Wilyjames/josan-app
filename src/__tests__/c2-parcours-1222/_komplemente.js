@@ -32,6 +32,12 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
+    // kraftstoff:nicht_durchgefuehrt_lesen_1224 (24.12, AUS) : une seule lecture du constat ; éteinte, la lecture d'hier
+    Object.freeze([" import { nichtDurchgefuehrtAn, nichtDurchgefuehrtLeser } from \"../nichtDurchgefuehrt1224.js\";", ""]),
+    Object.freeze(["  // 24.12 (kraftstoff:nicht_durchgefuehrt_lesen_1224, AUS) : une seule lecture du constat, partagée avec les Fragen.\n  // AN et lecture tombée : ni chiffre ni « alles sauber », l'écran dit « nicht gelesen ».\n  const durchfuehrungNicht = nichtDurchgefuehrtLeser(durchQ.data);\n  const durchNichtGelesen = nichtDurchgefuehrtAn() && durchFehlt;\n\n", "  const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {\n    const wk = (durchQ.data || {})[`${tag}_${name}`];\n    const rec = wk && wk.schichten && wk.schichten[`b${bi}:t${d}:p${pi}`];\n    return !!(rec && rec.status === \"nicht_durchgefuehrt\");\n  };\n"]),
+    Object.freeze([" : durchNichtGelesen ? { satz: tt(DURCH_UNGELESEN), kennzahl: { wert: \"—\", label: \"offen\" } } : {})} />", " : {})} />"]),
+    Object.freeze(["belege: durchNichtGelesen ? null : zuPruefen", "belege: zuPruefen"]),
+    Object.freeze([" nichtGelesen={durchNichtGelesen}", ""]),
     // kraftstoff:teil_rueckforderung_1224 (24.12, AUS) : les cas passent par faelleHeute ; éteinte, c'est rueckzahlungsFaelle
     Object.freeze(["import { tankbelegeLeitstand, belegFehlt,", "import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt,"]),
     Object.freeze([" import { faelleHeute } from \"../teilRueckforderung1224.js\";", ""]),
@@ -151,6 +157,10 @@ export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).r
 /** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
  *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
 export const MA3_APP = Object.freeze([
+  // MA-3, 24.12 : ce que Josan a compris va dans le formulaire (assistent/antragVorgabe.js), et le Tankbeleg ouvre l'onglet Tank
+  Object.freeze([" import { vorgabeFuer } from \"../modules/assistent/antragVorgabe.js\";", ""]),
+  Object.freeze(["const[von,setVon]=useState(()=>vorgabeFuer(typ).von);const[bis,setBis]=useState(()=>vorgabeFuer(typ).bis);", "const[von,setVon]=useState(\"\");const[bis,setBis]=useState(\"\");"]),
+  Object.freeze(["if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}", ""]),
   // MA-3, 24.12 : « Antworten » auf eine Rückfrage zu Vorschuss oder Tausch (antraege/components/RueckfrageAntworten.jsx), zuerst zurückgenommen
   Object.freeze(["onTeam={(z)=>{setAntrOeffne(null);if(z)setTeamZiel(z===\"dispo\"?{dispo:true}:teamAbteilungZiel(z));}} zurueckZuTeam", "onTeam={()=>setAntrOeffne(null)} zurueckZuTeam"]),
   Object.freeze([" ansicht={bereich} onAntworten={antworten}", " ansicht={bereich}"]),

@@ -63,7 +63,7 @@ export const UNTERKUNFT = {
         const viel = belegt.filter((h) => h.kap && h.n > h.kap);
         return satz(viel.length ? `${z.wort}: ${zahlWort(viel.length, "Haus ist", "Häuser sind")} überbelegt.` : `${z.wort}: Kein Haus ist überbelegt.`, (viel.length ? viel : belegt).map((h) => ({ text: `${h.u.name}: ${h.n}${h.kap ? ` von ${h.kap}` : ""} belegt`, ziel: UK })), { ziel: UK, ...(ohne.length ? { grenze: `Ohne eingetragene Plätze, nicht zu prüfen: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
       }
-      if (/(?:^n?|[^n]|[^u]n)belegt|occup|zajet|zajęt|ocupat|dolu/i.test(x.f.text || "") && !/\bfrei/i.test(x.f.text || "")) {
+      if (/(?:^n?|[^n]|[^u]n)belegt|occup|zajet|zajęt|ocupat|dolu/i.test(x.f.text || "") && !/\bfrei(?!tag)/i.test(x.f.text || "")) {
         const n = belegt.reduce((s, h) => s + h.n, 0), kap = belegt.reduce((s, h) => s + h.kap, 0);
         return satz(`${z.wort}: ${zahlWort(n, "Bett ist", "Betten sind")} belegt${kap ? ` von ${kap}` : ""}.`, belegt.map((h) => ({ text: `${h.u.name}: ${h.n}${h.kap ? ` von ${h.kap}` : ""} belegt`, ziel: UK })), { ziel: UK, ...(ohne.length ? { grenze: `Ohne eingetragene Plätze: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
       }

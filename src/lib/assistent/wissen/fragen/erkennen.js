@@ -249,7 +249,7 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
       const alt = vorher; idee = { id: alt.id };
       for (const k of ["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag"]) if (!f[k] && alt[k]) f[k] = alt[k];
       if (!zeit.genannt && alt.zeit) f.zeit = { ...alt.zeit, heute: zeit.heute };
-      f.suite = true;
+      f.suite = true; f.vorText = alt.text || "";   // « als Sakra », « zurück » : ce que la question d'avant disait hors de ses cases
     }
   }
   if (!idee) return null;

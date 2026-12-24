@@ -10,6 +10,7 @@ export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
   ["if(hausStufeSeau(st)===\"unklar\")unklarFaelle.push({maId:m.id,name:m.name,start:startVon(m.name),addr:b.addr,baustelle:clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`});", ""],   // l.11655
   ["{planenSmartAn()?<UnklarGruppen faelle={unklarFaelle} onAdressen={nurLesen?null:()=>setAdrOffen(true)}/>:null}", ""],   // l.11717
   ["{planenSmartAn()?<IstLuecken einsaetze={E} montag={week.monday} befund={befund} ist={frischGelesen(\"state:ist\")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}", ""],   // l.11829
+  ["istDaten:{einsaetze:E,montag:week.monday,befund,ist:frischGelesen(\"state:ist\")?ist:null,nurLesen,maIdVon:(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}},", ""],   // A1 SMART 24.12 : « Fordere die Ist-Zeiten an », les mêmes données que le bandeau Plan / Ist
   ["import { warnungenBuendeln, doppelOrte } from \"../lib/cockpitWarnungen1224.js\"; ", ""],   // A1 24.12 : Tagesübersicht, une ligne par fait avec ses jours (lib/cockpitWarnungen1224.js)
   ["${doppelOrte(d)}`,tag:d.tag,nach:doppelOrte(d),c:C.amber", "`,c:C.amber"],
   ["tag:e.tag,nach:\"— aber\",", ""],

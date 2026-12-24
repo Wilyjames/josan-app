@@ -11,7 +11,7 @@ import "./gemeinsam.css";
 // les portes de la maison, chargées au clic : la cloche et le Verlauf (l'hôte de paie ne les connaît pas)
 const TUEREN = { sende: async (n) => { const { notificationsRepository } = await import("../../notifications/repository.js"); return notificationsRepository.sende(n); }, logEreignis: async (e) => { const { logEreignis } = await import("../../../lib/verlauf.js"); return logEreignis(e); } };
 
-export default function RelaisKnopf({ an, relais = null, frage, fakten = [] }) {
+export default function RelaisKnopf({ an, relais = null, frage, fakten = [], klasse = "pa2-btn" }) {
   const [offen, setOffen] = useState(false), [laeuft, setLaeuft] = useState(false), [stand, setStand] = useState(null);
   if (!relais || !relais.profil || !an || an === relais.profil) return null;
   const v = relaisVorschlagen(null, { profil: relais.profil, konto: relais.kontoId, refus: { code: "kein_recht" }, besitzer: an, frage, fakten });
@@ -27,7 +27,7 @@ export default function RelaisKnopf({ an, relais = null, frage, fakten = [] }) {
   };
   return (
     <div className="psg-bitte" data-anker={`josan.relais-${an}`}>
-      {!offen && !(stand && stand.ok) ? <button type="button" className="pa2-btn" onClick={() => { setStand(null); setOffen(true); }}>{tt("Schick das an")} {tt(profilWort(an))}</button> : null}
+      {!offen && !(stand && stand.ok) ? <button type="button" className={klasse} onClick={() => { setStand(null); setOffen(true); }}>{tt("Schick das an")} {tt(profilWort(an))}</button> : null}
       {offen ? (<>
         <p className="psg-satz">{frage}</p>{fakten.length ? <ul className="psg-liste">{fakten.map((f) => <li key={f}>{f}</li>)}</ul> : null}
         <div className="psg-akt"><button type="button" className="pa2-btn pa2-btn-stark" data-anker="josan.relais-senden" disabled={laeuft} onClick={senden}>{laeuft ? tt("Wird gesendet …") : tt("Senden")}</button><button type="button" className="pa2-btn" disabled={laeuft} onClick={() => setOffen(false)}>{tt("Abbrechen")}</button></div>

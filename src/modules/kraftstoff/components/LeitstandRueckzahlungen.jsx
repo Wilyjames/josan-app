@@ -21,12 +21,12 @@ import { frage } from "../../../lib/frage.js";
 import RevisionKnopf from "./RevisionKnopf.jsx"; import AusnahmeRegister, { AusnahmeKnopf } from "./RueckzahlungAusnahmen.jsx";   // KS-04 : l'exception du Tankmanager (AUS kraftstoff:rueckzahlung_ausnahme)
 
 export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
-  durchfuehrungNicht, wer = "", schreibRechte = null }) {
+  durchfuehrungNicht, nichtGelesen = false, wer = "", schreibRechte = null }) {
   // BUGS-947 S147-8 : la porte du depot refuse bien une seconde Rueckzahlung
   // ouverte pour la meme Anfrage, mais sa lecture et son ecriture ne sont pas
   // atomiques : deux clics VRAIMENT simultanes passent tous les deux. L ecran
   // ferme le seul chemin qu il controle — le sien.
-  const [busy, setBusy] = useState(null);   const durchUngelesen = keinFalschesGruenAn() && ((st) => !!st && !(st.status === "success" && !leseFehlerFuer(DURCH_KEY)) && (st.status === "error" || st.status === "success"))(queryClient.getQueryState(DURCH_QK));   // fix:kein_falsches_gruen_1219 : la lecture du Leitstand (même cache, aucun hook) ; AUS : rien n'est lu, rien ne change
+  const [busy, setBusy] = useState(null);   const durchUngelesen = keinFalschesGruenAn() && ((st) => !!st && !(st.status === "success" && !leseFehlerFuer(DURCH_KEY)) && (st.status === "error" || st.status === "success"))(queryClient.getQueryState(DURCH_QK)) || nichtGelesen;   // fix:kein_falsches_gruen_1219 : la lecture du Leitstand (même cache, aucun hook) ; AUS : rien n'est lu, rien ne change
   // ------------------------------------------------------------
   //  BUGS-947 S147-8, SECOND TOUR (16.10.2026) — LA LECON DU LOT L02 APPLIQUEE
   //  A MON PROPRE VERROU.
