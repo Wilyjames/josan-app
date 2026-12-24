@@ -158,7 +158,7 @@
    "nach": "DL.lohn.lohnExport",
    "art": "code",
    "schreibt": "src/modules/lohn/repository.js:628",
-   "liest": "src/modules/lohn/components/LohnBereich.jsx:843",
+   "liest": "src/modules/lohn/components/LohnBereich.jsx:845",
    "signal": "state:lohnfreigabe → istFreiFuerExport"
   },
   {
@@ -166,7 +166,7 @@
    "nach": "DL.lohn.lohnExport",
    "art": "code",
    "schreibt": "src/modules/lohn/sammelfreigabe.js:200",
-   "liest": "src/modules/lohn/components/LohnBereich.jsx:843",
+   "liest": "src/modules/lohn/components/LohnBereich.jsx:845",
    "signal": "state:lohnfreigabe → istFreiFuerExport"
   },
   {
@@ -197,16 +197,16 @@
    "von": "DL.lohn.monatAbschluss",
    "nach": "DL.statistik.lohnkostenBeimAbschluss",
    "art": "code",
-   "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
-   "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
+   "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:211",
+   "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
    "signal": "après la fermeture : lohnkostenBeimAbschluss"
   },
   {
    "von": "DL.lohn.monatAbschluss",
    "nach": "DL.lohn.ausgleichFolgemonat",
    "art": "code",
-   "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
-   "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+   "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:211",
+   "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:212",
    "signal": "après la fermeture : lohnAusgleich du mois"
   },
   {

@@ -92,12 +92,12 @@
    ]
   },
   "src/modules/verwaltung/antragZuordnung.js": {
-   "lignes": 22,
+   "lignes": 29,
    "tranches": [
     [
      1,
-     22,
-     "antragGehoertZu : rattache un Antrag à un MA par identifiant (maId/mitarbeiterId), le nom (gleicherName) seulement en repli pour les anciens Anträge. Pur, aucune écriture."
+     29,
+     "antragGehoertZu : rattache un Antrag à un MA par identifiant (maId/mitarbeiterId), le nom (gleicherName) seulement en repli pour les anciens Anträge. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -727,7 +727,7 @@
     [
      1,
      35,
-     "Module pur (miroir des règles serveur P5) ; imports dont einTagEineKategorie/arbeitsTageVon de ../lohn/nachweis.js (paie, non lu) ; tageBis avec cache des minuits (20 000 entrées). Aucune I/O. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Module pur (miroir des règles serveur P5) ; imports dont einTagEineKategorie/arbeitsTageVon de ../lohn/nachweis.js (paie, non lu) ; tageBis avec cache des minuits (20 000 entrées). Aucune I/O. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      36,
@@ -792,7 +792,7 @@
     [
      1114,
      1229,
-     "n°235 : belegteTageAusFakten (Büro validé, Krank/Urlaub en vigueur rattachés par id, Schulungen UP dont Gruppenschulung, Feiertage, jour avec Schicht payée → « Arbeit » via la lecture paie arbeitsTageVon) ; gebuchteUrlaubstage ; verdraengteUrlaubstage (année du compte, demi-journées, mois clos) ; urlaubGenommenEffektiv. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "n°235 : belegteTageAusFakten (Büro validé, Krank/Urlaub en vigueur rattachés par id, Schulungen UP dont Gruppenschulung, Feiertage, jour avec Schicht payée → « Arbeit » via la lecture paie arbeitsTageVon) ; gebuchteUrlaubstage ; verdraengteUrlaubstage (année du compte, demi-journées, mois clos) ; urlaubGenommenEffektiv. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1230,

@@ -470,7 +470,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Änderung einer Einstellung im Lohn-Bereich.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2048"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2050"
    },
    "erkennung": {
     "heute": null,
@@ -493,7 +493,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:1050",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2048",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2050",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Glocke, kein Fakt – eine Regeländerung mit Geldwirkung bleibt still (anders als VMA/Kondition).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -539,7 +539,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Speichern der VMA-Regel in den Konditionen.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2233"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2235"
    },
    "erkennung": {
     "heute": null,
@@ -562,7 +562,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:748",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2233",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2235",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocke an chefin und lohn (src/modules/lohn/repository.js:806), aber kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -1455,7 +1455,7 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    },
    "erkennung": {
     "heute": "src/modules/statistik/lohnkosten.js:476",
@@ -1463,7 +1463,7 @@
    },
    "signal": {
     "name": "Monat geschlossen (Promise des Abschlusses)",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    },
    "schritte": [
     {
@@ -1478,7 +1478,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/statistik/lohnkosten.js:205",
-     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
+     "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehler nur als Toast an den Schließenden.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -1503,7 +1503,7 @@
    ],
    "endSignal": {
     "name": "Invalidierung LOHNKOSTEN_QK",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    },
    "weiter": [
     "DL.statistik.lohnkostenAblegen"
@@ -1511,7 +1511,7 @@
    "weiter_soll": [],
    "verkettung_stufe": {
     "art": "geerbt",
-    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:209"
+    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    },
    "katalog_alt": [
     "monatsabschluss_lohn"

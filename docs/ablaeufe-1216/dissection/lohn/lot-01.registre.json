@@ -6,7 +6,7 @@
     [
      1,
      21,
-     "Reine Textfunktion lohnAusgleichSaetze: baut aus ausgleichMonat/ausgleichEigen die zwei Bandeau-Sätze (Vormonat-Ausgleich, eigener Ausgleich, alte Regel) für LohnBereich; schreibt nichts, kein Ereignis, kein Stufenbezug."
+     "Reine Textfunktion lohnAusgleichSaetze: baut aus ausgleichMonat/ausgleichEigen die zwei Bandeau-Sätze (Vormonat-Ausgleich, eigener Ausgleich, alte Regel) für LohnBereich; schreibt nichts, kein Ereignis, kein Stufenbezug. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
