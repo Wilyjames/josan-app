@@ -133,3 +133,16 @@ Vérifié : 1 512 bancs voisins verts ; reste rouge, déjà avant : ZentraleBand
 - Les profils sans la liste des Leistungsnachweise ne publient plus « LN fehlt » du tout ; leur total reste sur leur écran.
 - `A4-ZU-UNRECHT-GESCHLOSSEN.sql` : même règle de Frist que 684000.
 - Même tête, lot séparé (adefbea4f4b) : une lecture tombée ne crée plus de faux Aufträge « Funktion fehlt » (24 au banc). Mesure finale à suivre.
+
+## Lot 23 — écritures pendant une panne de lecture (24.12.)
+
+**c4/h98-listen-ressourcen-1224 @ 93448ab07b5** (contient les lots 21 et 22). Aucune clé, aucune migration.
+
+- **Faux Aufträge** : la lecture de la Verwaltung tombe → 24 ordres « Funktion fehlt » pour des gens dont la fonction est connue. Après : 0. Ce qu'un déclencheur trouve pendant qu'une lecture tombe ne part plus ; le passage suivant relit (`src/lib/vernetzung/lauf.js`, une seule place pour tous les déclencheurs).
+- **Auftrag déjà là redemandé** : quand un passage n'avait qu'un seul fait, il ne vérifiait pas s'il existait. Il vérifie.
+- **Heures d'un cas** (`zwilling_messung_stunden_setzen`) : rien ne part si le plan n'est pas entièrement lu.
+- **« Nachweis läuft ab »** : l'événement attend que tout soit relu.
+
+Script de RECETTE (panne-schreiben.js), deux tours sans panne d'abord : Chefin 3 → 1, Verwaltung 1. Il reste `zwilling_vorwarnung_melden`, corps vide : l'app n'envoie aucune donnée, le serveur juge ses propres cas.
+Une lecture en panne à la fois, monde inventé : Fuhrpark, Unterkunft, Fahrgemeinschaft, Material (semaine, Stammdaten, Fuhrpark, Unterkunft) et Kraftstoff (semaine, Stammdaten) : 0 cas fermé ; aucune cloche fausse chez Fuhrpark (semaine), Fahrgemeinschaft, Material et Kraftstoff ; cloches de l'Unterkunft non comparées.
+Bancs voisins : 735 verts, 2 rouges déjà là avant (kette-v4, schutz-v3).
