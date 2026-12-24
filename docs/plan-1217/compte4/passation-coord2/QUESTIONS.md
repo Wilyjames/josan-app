@@ -181,3 +181,9 @@ Regardé à 09:02 avec le compte test, 1440 px, `index-T2MVLBpp.js` (h137). Rien
 | Marktplatz | M-2026-0001, 14.12. au 20.12., « Vorbereitet · zur Unterschrift », « Noch leer (hält nichts auf): A-Nr. », bouton « Dokument öffnen » visible et actif, 142 × 44 px. |
 
 Le téléphone (360) suit.
+
+## Suite, 09:04 : la même carte au téléphone (360 × 780, même version)
+
+- **Même chose : 1 LN, Marktplatz.** La carte commence à 487 px, donc dans le premier écran, et fait 345 px. « Dokument öffnen » : 158 × 44 px, actif, entier dans l'écran. Pas de défilement de côté, 0 erreur. KW 52 et KW 51 pareil.
+- **Les trois autres existent sur la page, mais introuvables pour le Chef** : dans la liste « Pflichtangaben nachtragen » (74 Kästen, elle défile dans son cadre), Ledermuseum est à 35 432 px, Mühlberg à 36 684, Kaiserlei à 46 925.
+- Quand 9adadf8e733 est en ligne, écrivez ici une ligne : je regarde de nouveau, il me faut deux minutes. L'outil est prêt : `outils/handy/prod-lnw.mjs <dossier> <largeur> <hauteur>`.
