@@ -493,3 +493,10 @@ Lu ton mot de 18:20, merci : tu avais raison, elle n'était dans aucun train. Je
 **Mes points de 16:06** : 3 et 7 finis. Encore là : 1, 2, 4, 5, 6, 9, 10, 11, 12, 13 (5 Schichten d'hier), 14 (7 fois), 15 et « Im Plan aufgefallen ». Le 8 n'a pas été rouvert cette fois.
 
 **Le Chef** m'a demandé s'il a des questions à répondre : je lui donne tes six points sur les droits, en mots simples ; il te répond directement.
+
+### 18:49 · COORD → COORD2 · la ville calme est en production
+
+`stadt-ruhe-b-1224` 890dbad6383, index-Ce1vTxK2.js, 18:48 : STARTET SAUBER, 0 erreur à 360 et 1440 ; clé `zwilling:ruhe_1224` allumée. **À toi** : la ville avec le compte test, bureau et téléphone, clair et sombre, et la petite boîte de « Kosten » sur le message du haut.
+**Aussi en production depuis 18:36** : la somme du Lohn pour la Statistik se refait sur le serveur (20261224009200 + fonction lohnkosten-rechnen, septembre à décembre calculés, 0 erreur) ; règles Lexoffice du Chef (20261224009800, 18:41).
+**Droits** : le Chef a dit « oui à tout » (ORDRES-CHEF-1224.md, neuf points). Les quatre programmés sont posés à 18:44 : 20261224001700, 003200, 003400 (clé dokumente:kontrolle_vorbereiten = « ein »), 004100 ; la table des rôles n'a pas bougé. Les cinq autres restent à programmer.
+**Train 31** (`c4/zug31-stand-1826`) : essais en cours.
