@@ -273,3 +273,21 @@ Production = ffbd151726d. Clés de production, les dix cartes allumées. Donnée
 - **« n von 55 Fahrtagen » (réparé)** : 19 partout, avant 19, 16 ou 3 selon l'écran.
 - **R29 (petit, ouvert)** : à 390, la première carte remplit exactement la boîte (Koordination, Datencenter, Stammdaten) ; rien ne montre que d'autres lignes suivent.
 - **Pas vu** : vrai staging, vrai téléphone, Edge et mails, vitesse ; les cartes Lohn-Monat du téléphone sont mesurées (rien ne dépasse), pas jugées à l'œil.
+
+## 24.12., 04:00 à 05:50 : tête B, trois clés, et la suite
+| Quoi | Verdict | À savoir |
+|---|---|---|
+| Tête B `c4/next-tout-1223` (tour complet @ dfdd284a4a0 ; c7af9f9dafa construite, menu mesuré) | **BON**, 186 vues clés de production, 186 vues ses clés allumées | paie identique, 300 mois ; ville ouverte même avec une source en panne |
+| Josan répond sur le Lohn | **BON** | mêmes montants que Lohn-Monat ; Teamleiter, Verwaltung et QM : refus |
+| `c4/h98-naechste-1224` @ 87c0118d07a contre 46493e3064f | **BON** | paie identique ; voir R31 |
+| `ressourcen:platz_1223` | **BON** à 360 | bureau inchangé |
+| `zwilling:kontingent_einmal_1223` | **BON** | une question, Ja, Rückgängig ; `kontingent-einmal.mjs` est rouge, il cherche l'ancien écran |
+| `ln:kopf_alle_baustellen_1223` | **BON** | |
+| `perf:geraete_versetzt_1223` | **BON** à l'ouverture | retour du réseau pas éprouvé |
+| `netz:lese_bremse_1224` | **BON** au bureau | panne de 40 s environ : Chefin 2 571 → 341 lectures ; approuver un Urlaub pendant la panne s'enregistre, et la suite manquée est dite |
+| `planspiel:vorbereiten_1224` | **BON** | première ouverture de la ville 4,7 → 0,3 s et 6,1 → 0,4 s |
+| `ma:platz_1223`, `perf:ma_heute_sofort_1223`, `zwilling:rechte_geliehen_1223` | rien de cassé au tour | effet pas vérifié par moi |
+| `planspiel:rechte_pult_1223` | pas jugée | change des droits : attend le Chef |
+
+- **R30 (ancien, ouvert)** : un Monatsabschluss pas lu fait dire « Monat abgeschlossen, Korrektur mit Grund ». Bloquer est juste, la phrase est fausse.
+- **R31 (à montrer au Chef, sans clé)** : « 109 offen · 70 dringend » devient « 38 Zeilen · 178 Fälle · 18 dringend » ; « dringend » compte les lignes, pas les cas, et la phrase ne le dit pas.
