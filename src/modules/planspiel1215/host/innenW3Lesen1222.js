@@ -77,7 +77,7 @@ export const W3_LESER = Object.freeze({
     const da = queryClient.getQueryCache().findAll({ queryKey: ["chat-abt-buero", profil] }).filter((x) => x.queryKey[3] === 0 && Array.isArray(x.state.data)).sort((a, b) => b.state.dataUpdatedAt - a.state.dataUpdatedAt);
     return da.length ? da[0].state.data : null;
   },
-  async konten() { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } }); return error || !data || !Array.isArray(data.profiles) ? null : data.profiles; },
+  async konten() { const { supabase } = await import("../../../supabase.js"), { data, error } = await (await import("../../../lib/kontenListe1223.js")).kontenListeRufen(supabase); return error || !data || !Array.isArray(data.profiles) ? null : data.profiles; },
   // les relances retirées après une réponse : totaux par jour, sept jours ; le serveur juge le droit (la direction). Aucune identité
   async rueckzug(jetzt) { const { rueckzugLesen, rueckzugZeitraum } = await import("./KanalOrt1221.jsx"), r = await rueckzugLesen(rueckzugZeitraum(jetzt)); return r && r.gelesen === true ? r.zeilen : null; },
   belege: async (nur) => { const { belegeLesen } = await import("./innenW3Belege1222.js"); return belegeLesen(nur); },

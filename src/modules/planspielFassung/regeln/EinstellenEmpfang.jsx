@@ -62,7 +62,7 @@ export function EinstellenBlatt({ wahl, onStand, onZu, onWeg = null, laden = vor
     <dialog ref={ref} className="pfe-dialog" aria-label="Einstellungen übernehmen" data-pfe="" onCancel={(e) => { e.preventDefault(); zu(); }}>
       <style>{CSS}</style>
       <div className="psd-wurzel" data-nacht="">
-        <Blatt titel="Einstellungen übernehmen" unter="Aus dem Leitwerk" onZu={zu} fuss={da && da.lage && da.zeilen.length ? <Fuss da={da} onZu={zu} /> : da ? <Gesten><Knopf onClick={zu}>Schließen</Knopf></Gesten> : null}>
+        <Blatt titel="Einstellungen übernehmen" unter="Aus dem Digitalen Zwilling" onZu={zu} fuss={da && da.lage && da.zeilen.length ? <Fuss da={da} onZu={zu} /> : da ? <Gesten><Knopf onClick={zu}>Schließen</Knopf></Gesten> : null}>
           {!da ? <Laden>Die Einstellungen der App werden gelesen …</Laden>
             : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={() => { setDa(null); setNr((n) => n + 1); }}>Neu lesen</Knopf></Gesten></Fehler>
               : <div className="e22">

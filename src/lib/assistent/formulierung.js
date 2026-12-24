@@ -22,7 +22,7 @@
 //     qu'un nom a changé.
 // ============================================================
 import { ttFor } from "../../i18n.js";
-import { sperrText } from "../../modules/einsatzsteuerung/logic.js";
+import { sperrText } from "../../modules/einsatzsteuerung/logic.js"; import { namenUngelesen } from "../../modules/verwaltung/nameUngelesen1223.js";
 import { SPRACHEN, FRAGE, SITUATION, MELDUNG } from "./faktenraum.js";
 import { FACH_FRAGEN, fachSaetze } from "./fachsaetze.js"; import { auftragGesten } from "./wissen/vollHandeln.js";   // Z1 josan:voll_handeln_1213 : les Aufträge proposés par une réponse de domaine (AUS : aucun)
 
@@ -326,7 +326,7 @@ export function formulieren(ergebnis, sprache = "de") {
         { name: p.name, funktion: fn, baustelle: p.baustelle, von: p.von, bis: p.bis }, "plan", false,
         { block: "eingeplant", karte: { name: p.name, pastille: fn, zeile: [p.baustelle, zeit].filter(Boolean).join(" · ") } });
     }
-    if (a.frei === null) satz("tl_stamm_ungelesen", null, "stamm", true);
+    if (a.frei === null || (!a.frei.length && namenUngelesen())) satz("tl_stamm_ungelesen", null, "stamm", true);
     else if (a.frei.length) {
       satz("tl_frei", { zahl: a.frei.length, liste: a.frei.slice(0, 30).join(", ") }, "stamm", false,
         { block: "frei", liste: a.frei.slice() });

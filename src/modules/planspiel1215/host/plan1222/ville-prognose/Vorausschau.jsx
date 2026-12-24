@@ -45,7 +45,7 @@ function Versprechen({ s, speicher, onZiel }) {
   const m = useMemo(() => (v ? versprechenModell(v) : null), [v]);
   if (v === undefined) return <p role="status">Die Entscheidungen werden gelesen …</p>;
   if (v === null) return <p>Verlauf der Entscheidungen: nicht gelesen.</p>;
-  if (!v.faelle.length) return <p>In den letzten {LIVE_TAGE} Tagen wurde keine Entscheidung zu einer Schicht im Leitwerk übernommen. Danach steht hier, ob sie gebracht hat, was sie versprach.</p>;
+  if (!v.faelle.length) return <p>In den letzten {LIVE_TAGE} Tagen wurde keine Entscheidung zu einer Schicht im Digitalen Zwilling übernommen. Danach steht hier, ob sie gebracht hat, was sie versprach.</p>;
   return <>
     <p className="vpg-leise">Verglichen wird erst, wenn die Schicht vorbei ist. Gelesen sind die Entscheidungen der letzten {LIVE_TAGE} Tage. Auch anderes kann gewirkt haben.</p>
     <Ansicht1222 innen={{ modell1222: m }} leiste={false} onZiel={onZiel} thema="dunkel" />

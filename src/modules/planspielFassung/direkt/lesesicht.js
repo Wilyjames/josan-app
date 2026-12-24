@@ -21,5 +21,6 @@ export const lesesicht = (profil, o) => (!LEITUNG.includes(profil) && liestAlles
 /** Les écrans lus en plus : la Geschäftsführung n'a pas le menu « Unterkunft » (droits de la production), et lire comme elle fermait les Betten à ceux qui l'ont.
  *  Avec « alles lesen », la maison se demande donc ; le serveur juge (C2-ANSCHLUSS-MITTEL). Clé éteinte : rien. */
 export const leseMehr = (wer, o = {}) => ((o.an || schalterAn)(ALLES_LESEN) === true && liestAlles(wer, o) ? ['unterkunft'] : [])
-/** La personne de la session, pour les règles « ce refus est certain, on ne demande pas » (lib/refusVorab1218.js) : elles laissent partir l'appel. Dans le Worker seulement. */
-export const leseAkteur = (akteur, profil, o) => (akteur && lesesicht(profil, o) !== profil ? { ...akteur, drole: 'chefin', droles: [...new Set(['chefin', akteur.drole, ...(Array.isArray(akteur.droles) ? akteur.droles : [])].filter(Boolean))] } : akteur)
+/** La personne de la session, pour les règles « ce refus est certain, on ne demande pas » (lib/refusVorab1218.js) : elles laissent partir l'appel. Dans le Worker seulement.
+ *  `selbst` : la personne elle-même, pour ce que « alles lesen » n'ouvre pas (Verbandbuch, Bautagebuch, coût du travail, comptes, Meldungen vor Ort, textes des Tagesberichte). */
+export const leseAkteur = (akteur, profil, o) => (akteur && lesesicht(profil, o) !== profil ? { ...akteur, selbst: { drole: akteur.drole, droles: Array.isArray(akteur.droles) ? akteur.droles : [] }, drole: 'chefin', droles: [...new Set(['chefin', akteur.drole, ...(Array.isArray(akteur.droles) ? akteur.droles : [])].filter(Boolean))] } : akteur)

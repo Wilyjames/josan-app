@@ -8,9 +8,9 @@ import { aufstiegVon, seitAenderung, verlaufText, STUFE_WORT } from "./aufstieg.
 
 export const SEITE = 12;   // actions montrées d'un coup sur une marche
 const LOHN = (z) => txt(z.d) === "lohn" || txt(z.m) === "lohn";
-const RANG = { hoch: 0, runter: 1, unterwegs: 2, ruhig: 3, neu: 4, ungemessen: 5, fest: 6, ausgesetzt: 1 };
+const RANG = { hoch: 0, runter: 1, unterwegs: 2, ruhig: 3, neu: 4, ungemessen: 5, fest: 6 };
 const menge = (x) => (x.verlauf28 ? x.verlauf28.ausgefuehrt + x.verlauf28.korrigiert + x.verlauf28.fehler : 0);
-const urteil = (x) => (x.art === "hoch" ? `Stufe ${x.ziel} möglich` : x.art === "runter" ? `Stufe ${x.ziel} ratsam` : x.art === "ausgesetzt" ? "Ausgesetzt nach zwei Fehlern" : x.art === "neu" ? `Am ${datumDe(x.geaendertAm)} neu eingestellt` : x.art === "fest" ? "Stufe bleibt fest" : null);
+const urteil = (x) => (x.art === "hoch" ? `Stufe ${x.ziel} möglich` : x.art === "runter" ? `Stufe ${x.ziel} ratsam` : x.art === "neu" ? `Am ${datumDe(x.geaendertAm)} neu eingestellt` : x.art === "fest" ? "Stufe bleibt fest" : null);
 
 /** → { gelesen, stufen: [{ n, wort, zahl, gemessen, hoch, runter, aktionen }], ohneStufe, lohn } */
 export function treppeModell(lesung, { bereich = null, q = {}, jetzt = null } = {}) {

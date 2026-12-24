@@ -9,7 +9,7 @@ import { keinMaterialAusgang, lagerInventar, materialEngpass, materialVerlauf, o
 import { modulVerhaltenAn } from "./schalter.js";
 import { materialBefund } from "./materialZwilling.js"; import { infoAn } from "./ressourcenInfo1223.js";
 import { planSchichten } from "./UnterkunftZwilling.jsx";
-import ZwillingBefund from "./ZwillingBefund.jsx";
+import ZwillingBefund from "./ZwillingBefund.jsx"; import { planWochenFehlen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
 
 export default function MaterialZwillingPanel({ mat, weeks, nurRueckgaben = false, zuSeg = null, an = undefined, heute = undefined }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
@@ -23,7 +23,7 @@ export default function MaterialZwillingPanel({ mat, weeks, nurRueckgaben = fals
     let engpass = null; if (infoAn() && !nurRueckgaben) try { const plan = materialVerlauf(w), tag = heute || heuteIso(); engpass = materialEngpass(mat.inventar, bewegungen, w).map((e) => ({ ...e, abTag: plan.filter((v) => String(v.dateIso || "").slice(0, 10) >= tag && v.baustelle === e.baustelle && [e.name, ...(e.planNamen || [])].includes(v.name) && !keinMaterialAusgang(v.dayStatus)).map((v) => v.dateIso.slice(0, 10)).sort()[0] || "" })); } catch { /* der Engpass zeigt sich selbst auf dem Schirm */ }   // ressourcen:info_1223 : welche Baustelle, ab wann
     return { engpass, inventar, rueckgaben, bewegungen, schichten: planSchichten(w), heute: heute || heuteIso(), nurRueckgaben, zuSeg };
   }, [ein, mat, weeks, nurRueckgaben, zuSeg, heute]);
-  if (!daten) return null;
+  usePlanUngelesen(); if (!daten || planWochenFehlen(weeks || [])) return null;   // A4 23.12 : plan non lu ≠ « 0 Stück pro Tag » ; le bandeau du plan le dit
   return <ZwillingBefund an rechne={rechne} daten={daten} ueber={nurRueckgaben ? "Zwilling · Rückgaben" : "Zwilling · Material"} anker="zwilling.material" />;
 }
 const rechne = (d) => { if (d.inventar === null || d.rueckgaben === null) throw new Error("material"); return materialBefund(d); };

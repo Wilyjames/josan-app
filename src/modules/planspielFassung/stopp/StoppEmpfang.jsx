@@ -42,7 +42,7 @@ export function StoppBlatt({ wahl, porten, onEnde, onZu }) {
     <dialog ref={ref} className="pfs-dialog" aria-label={F.titel} data-pfs={wahl.tun} onCancel={(e) => { e.preventDefault(); zu(); }}>
       <style>{CSS}</style>
       <div className="psd-wurzel" data-nacht="">
-        <Blatt titel={F.titel} unter="Aus dem Leitwerk" onZu={zu} fuss={<Gesten>{offen ? <><Knopf art="haupt" data-pfs-ja="" gesperrt={laeuft ? "Wird umgestellt" : ""} onClick={ja}>{F.ja}</Knopf><Knopf gesperrt={laeuft ? "Wird umgestellt" : ""} onClick={zu}>Abbrechen</Knopf></> : <Knopf onClick={zu}>Schließen</Knopf>}</Gesten>}>
+        <Blatt titel={F.titel} unter="Aus dem Digitalen Zwilling" onZu={zu} fuss={<Gesten>{offen ? <><Knopf art="haupt" data-pfs-ja="" gesperrt={laeuft ? "Wird umgestellt" : ""} onClick={ja}>{F.ja}</Knopf><Knopf gesperrt={laeuft ? "Wird umgestellt" : ""} onClick={zu}>Abbrechen</Knopf></> : <Knopf onClick={zu}>Schließen</Knopf>}</Gesten>}>
           {!roh ? <Laden>Der Stand wird gelesen …</Laden>
             : aus ? (aus.stand === "ganz" ? <p role="status">{aus.satz}</p> : <Fehler titel={aus.satz} />)
               : !s.gelesen ? <Fehler titel={`Der Stand ist nicht gelesen. ${LESEN_WARUM[roh.code] || ""}`.trim()}><Gesten><Knopf onClick={() => { setRoh(null); setNr((n) => n + 1); }}>Neu lesen</Knopf></Gesten></Fehler>

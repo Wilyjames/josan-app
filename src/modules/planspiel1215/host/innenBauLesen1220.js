@@ -109,7 +109,7 @@ export const JE_BAU_TB_1220 = Object.freeze({
     const [T, S] = await Promise.all([import("../../tagesbericht/repository.js"), import("../../../supabase.js")]);
     const [team, konten] = await Promise.all([
       T.tagesberichtRepository.team(standFenster()),
-      S.supabase.functions.invoke("admin-accounts", { body: { action: "list" } }).then(({ data, error } = {}) => (error || !istObj(data) || !Array.isArray(data.profiles) ? null
+      import("../../../lib/kontenListe1223.js").then((m) => m.kontenListeRufen(S.supabase)).then(({ data, error } = {}) => (error || !istObj(data) || !Array.isArray(data.profiles) ? null
         : data.profiles.filter(istObj).map((p) => ({ id: p.id, mitarbeiter_id: p.mitarbeiter_id })))),
     ]);
     if (!istObj(team) || T.istFehler(team)) return null;

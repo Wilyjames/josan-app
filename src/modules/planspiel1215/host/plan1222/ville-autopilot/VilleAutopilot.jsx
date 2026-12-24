@@ -79,7 +79,7 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
         <Durchgang l={m.lauf} onNeu={neu} />
         <div aria-live="polite">{meldung ? <p className="va-meldung" data-fehler={meldung.fehler ? "" : undefined}><span>{meldung.text}</span>
           {meldung.zurueck ? <button type="button" className="va-knopf" data-geste="autopilot-zurueck" disabled={laeuft} onClick={() => stelle({ ...meldung.zurueck, grund: "Rückgängig", zurueck: true })}>{tt("Rückgängig")}</button> : null}{meldung.halt ? <button type="button" className="va-knopf" data-geste="autopilot-halt-zurueck" disabled={laeuft} onClick={() => halte(meldung.halt.bereich, meldung.halt.stufe)}>{tt("Rückgängig")}</button> : null}</p> : null}</div>
-        <Wache m={m.wache} laeuft={laeuft} onNeu={neu} onStopp={(b) => halte(b, 1)} onStart={(x) => halte(x.bereich, null)} onWeiter={(x) => stelle({ ...x, grund: "Fehler geklärt", zurueck: true })} />
+        <Wache m={m.wache} laeuft={laeuft} onNeu={neu} onStopp={(b) => halte(b, 1)} onStart={(x) => halte(x.bereich, null)} />
         <Zahlen key={`z:${ort.ort}`} m={m.zahlen} />
         <Gerade key={`g:${ort.ort}`} m={m.gerade} />
         {strasse ? <Strasse m={strasse} onHaus={gehe} /> : null}

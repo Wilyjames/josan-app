@@ -48,7 +48,7 @@ const FELDER = ["id", "email", "role", "aktiv", "mitarbeiter_id", "last_sign_in_
 
 async function listeHolen() {
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } });
+  const { data, error } = await (await import("../../lib/kontenListe1223.js")).kontenListeRufen(supabase);
   if (error || !data || !Array.isArray(data.profiles)) return null;
   return data.profiles;
 }

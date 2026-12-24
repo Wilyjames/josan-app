@@ -9,12 +9,14 @@
 // ============================================================
 import { ich } from "../ich.js";
 import { darfLohnKette } from "../../lohnRecht1223.js";
+import { siehtLohnJePerson } from "../../roles.js";
 import { berlinTag } from "../../dates.js";
 
 export const LESE_MS = 15 * 60 * 1000;
 const FRISCH_MS = 60 * 1000;
 const profil = () => { const i = ich(); return i ? i.drole : null; };
-export const darfLohn = () => darfLohnKette(profil());
+/** Wer den Lohn-Bereich hat, aber keine Beträge je Person sieht, bekommt keine Lohn-Aufträge : er könnte nur blind Ja sagen. */
+export const darfLohn = () => darfLohnKette(profil()) && siehtLohnJePerson(profil());
 /** Die Rolle der Person, die gerade handelt ; sonst die im Auftrag genannte. */
 export const rolleJetzt = (e, ctx) => (ctx && ctx.mensch === true && profil()) || (e && (e.rolle || e.drole)) || null;
 

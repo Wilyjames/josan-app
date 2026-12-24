@@ -52,7 +52,7 @@ describe("② AN, profil du bureau : deux onglets", () => {
       const html = r(h(T, {}));
       expect(html).toContain('data-anker="planspiel-1215.tor"');
       expect(html).toContain('data-geste="planspiel-reiter-planspiel"');
-      expect(html).toMatch(/aria-selected="true"[^>]*data-geste="planspiel-reiter-zwilling"[^>]*>Mein Zwilling</);
+      expect(html).toMatch(/aria-selected="true"[^>]*data-geste="planspiel-reiter-zwilling"[^>]*>Mein Überblick</);
       expect(html).toContain('data-anker="mein-zwilling"');
       expect(html).not.toContain('data-anker="planspiel-1215"');
       expect(html).not.toMatch(/<select|type="date"|type="time"|undefined|NaN|\[object/);

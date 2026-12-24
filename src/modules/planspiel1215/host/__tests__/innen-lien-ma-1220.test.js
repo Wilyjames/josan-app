@@ -176,7 +176,9 @@ describe("P-INNEN-LIEN-MA : le fichier", () => {
   it("lecture seule : admin-accounts seulement en « list », aucune écriture", () => {
     const src = fs.readFileSync(path.resolve(__dirname, "../innenQuellen1220.js"), "utf8");
     const code = src.split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
-    expect([...code.matchAll(/functions\.invoke\(([^)]*)\)/g)].map((m) => m[1].replace(/\s+/g, " "))).toEqual(['"admin-accounts", { body: { action: "list" } }']);
+    // 23.12.2026 : par la porte commune, qui ne demande que « list », et seulement pour qui a le droit
+    expect(code).not.toMatch(/functions\.invoke\(/); expect(code.match(/kontenListeRufen\(S\.supabase\)/g)).toHaveLength(1);
+    expect([...fs.readFileSync(path.resolve(__dirname, "../../../../lib/kontenListe1223.js"), "utf8").matchAll(/functions\.invoke\(([^)]*)\)/g)].map((m) => m[1])).toEqual(['"admin-accounts", { body: { action: "list" } }']);
     expect(code).not.toMatch(/sSet|sEntfernen|\.rpc\(|insert|update\(|upsert|delete\(/);
   });
 });

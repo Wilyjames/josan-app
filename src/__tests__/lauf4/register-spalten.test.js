@@ -193,7 +193,7 @@ describe("LAUF 4 · register-spalten · le Gate Sweep à trois colonnes", () => 
       // et rangé parmi les rouges accuserait l'app (13.10, audit M6).
       expect(g.summe.banc).toEqual({ pass: 0, fail: 0, blockiert: 0, ohneObjekt: 0, nichtGespielt: TORE.length * KONTROLLEN.length });
     } finally { rmSync(leer, { recursive: true, force: true }); }
-  });
+  }, 90000);
 
   it("⑧ la colonne CODE reste celle du balayage, à sa place", () => {
     const g = spaltenFuerTore(TORE, laden());

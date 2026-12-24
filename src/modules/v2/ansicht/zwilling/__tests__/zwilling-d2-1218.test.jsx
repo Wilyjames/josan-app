@@ -20,7 +20,7 @@ const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 afterEach(() => schalterLeserSetzen(null));
 const AUS = [[undefined], ["aus"], ["AN"], ["true"], [""], ["ein"]];
 const an = (...k) => schalterLeserSetzen(() => Object.fromEntries(k.map((x) => [x, "an"])));
-const TABS = [["ziele", "Ziele"], ["szenarien", "Szenarien"], ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", "Dossier"], ["planspiel", "Leitwerk"]];
+const TABS = [["ziele", "Ziele"], ["szenarien", "Szenarien"], ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", "Dossier"], ["planspiel", "Digitaler Zwilling"]];
 
 describe("clés AUS : rien", () => {
   it.each(AUS)("clé %s : les trois écrans ne rendent rien", (v) => {
@@ -46,7 +46,7 @@ describe("Zwilling-Steuerung : 4 choix (E1-392) et gleiches Ziel (E1-394)", () =
     expect(w[3].ziele).toEqual([{ tab: "uebersicht", label: "Übersicht" }, { tab: "verlauf", label: "Dossier" }]);
   });
   it("aucun réglage doublé : Handlungsregeln renvoie au pupitre, aucun bouton n'écrit", () => {
-    expect(STEUERUNG_WAHL.find((x) => x.id === "regeln").hinweis).toMatch(/Steuerpult des Leitwerks; dort steht auch, wer sie einstellen darf/);
+    expect(STEUERUNG_WAHL.find((x) => x.id === "regeln").hinweis).toMatch(/Steuerpult des Digitalen Zwillings; dort steht auch, wer sie einstellen darf/);
     const src = lies("src/modules/v2/ansicht/zwilling/V2Zwilling.jsx") + lies("src/modules/v2/ansicht/zwilling/modell.js");
     expect(src).not.toMatch(/\.rpc\(|supabase|fetch\(|\.from\(/);
   });
