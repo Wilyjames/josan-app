@@ -51,4 +51,8 @@ export const PLANEN_COMMITS_APP = Object.freeze([
   "6db332ade97b81999e03275e5e98195fc2130ef7",   // A1 24.12
   "f552d172a1d9e8926a0bfe3adc7c04506725987a",   // A1 24.12
   "ca8acf40072f5362e1baf9ff59f0823036c4b83a",   // A1 24.12
+  "4e7ef92ba20deae2c66ccd907659844050fc5873",   // Zug 32 / A1 24.12
+  "d91e0d1d5022d79500141ef85824b066b43b6a47",   // Zug 32 / A1 24.12
+  "17d52e4e0bd9afe7c381c29cd81c9db02bcf70b7",   // Zug 32 / A1 24.12
+  "fdbfa0340b74afd7c7bdf197b5c3753da0e0587a",   // Zug 32 / A1 24.12
 ]);
