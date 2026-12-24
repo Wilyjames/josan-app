@@ -1964,7 +1964,7 @@ function mitSchreibFrist(lauf,key){
 export function spiegelVergessen(){
   if(typeof localStorage==="undefined")return 0;
   try{
-    const praefixe=["spiegel:",SPIEGELSTAND("")];
+    const praefixe=["spiegel:",SPIEGELSTAND(""),"josan:ma:letzter_plan"];   /* MA-1 : ses Schichten gardées pour une panne partent avec son compte */
     const weg=[];
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
       if(k&&praefixe.some((p)=>k.startsWith(p)))weg.push(k);}
