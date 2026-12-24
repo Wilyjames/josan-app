@@ -74,4 +74,15 @@ describe("20261224007300 : les gestes d'argent jugés une fois", () => {
     await db.exec("begin"); await db.exec(alt.replace("'kunde_frei', true", "'kunde_frei', false")); await expect(db.exec(MIG)).rejects.toThrow(/erwartet 1/); await db.exec("rollback");
     await db.exec(MIG); expect(await def()).toBe(neu);
   }, 60000);
+  it("⑤ le filtre des pas « 1 à 40 » (jumeau_nr_filter_setzen, en place en production) : posée, reprise et réglée dans les deux sens", async () => {
+    const WEIT = "'^([1-9]|[1-3][0-9]|40)$'", ENG = "'^[1-8]$'", neu = await def(), setzen = (an) => db.query("select public.jumeau_nr_filter_setzen($1)", [an]);
+    await schluessel({ "concept:jumeau_ablaeufe_1216": "an" });
+    await db.exec(INV); const eng = await def(); await setzen(true); const weit = await def(); expect(weit).toBe(eng.replace(ENG, () => WEIT)); expect(weit).not.toBe(eng);
+    await db.exec(weit.replace("public.netz_geld_stufe1_verlauf(", "public.alt_geld_stufe1("));
+    await db.exec(MIG); const neuWeit = await def(); expect(neuWeit).toBe(neu.replace(ENG, () => WEIT)); await db.exec(MIG); expect(await def()).toBe(neuWeit);
+    await db.query("update public.tagesbericht_ablaeufe set schritte = schritte || jsonb_build_array((schritte -> 0) || '{\"nr\": 23, \"titel\": \"Rechnung an den Kunden\"}') where id = (select min(id) from public.tagesbericht_ablaeufe where jsonb_array_length(schritte) > 0)");
+    await schluessel(AN); const r = await beide("w"); expect(r.n).toBe(r.a);
+    await setzen(false); expect(await def()).toBe(neu); await setzen(true); expect(await def()).toBe(neuWeit);
+    await db.exec(INV); expect(await def()).toBe(weit); await setzen(false); await db.exec(MIG); expect(await def()).toBe(neu);
+  }, 60000);
 });

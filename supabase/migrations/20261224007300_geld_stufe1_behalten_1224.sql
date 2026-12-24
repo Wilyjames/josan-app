@@ -14,10 +14,12 @@
 do $do$
 declare
   v_oid oid := to_regprocedure('public.netz_geld_stufe1_verlauf(text)'); v_def text; v_n int; r record;
+  c_weit constant text := '([1-9]|[1-3][0-9]|40)'; v_weit boolean;   -- jumeau_nr_filter_setzen(true) écrit ce filtre à la place de [1-8] : la forme en place est gardée
 begin
   if v_oid is null then raise notice '20261224007300 : netz_geld_stufe1_verlauf fehlt, nichts zu tun'; return; end if;
   v_def := replace(pg_get_functiondef(v_oid), E'\r', '');
   if position('20261224007300' in v_def) >  0 then return; end if;
+  v_weit := position('^' || c_weit || '$' in v_def) > 0;
   for r in select * from (values
     (1, $q$ SET search_path TO ''
 AS $function$
@@ -74,6 +76,7 @@ $q$,
           from jsonb_array_elements(v_g -> 'kunde') z(v)) x), '[]'::jsonb)));
 $q$)
   ) x(nr, alt, neu) order by nr loop
+    if v_weit then r.alt := replace(r.alt, '^[1-8]$', '^' || c_weit || '$'); r.neu := replace(r.neu, '^[1-8]$', '^' || c_weit || '$'); end if;
     v_n := (length(v_def) - length(replace(v_def, r.alt, ''))) / length(r.alt);
     if v_n <> 1 then raise exception '20261224007300 : Stelle % steht % mal in netz_geld_stufe1_verlauf, erwartet 1 : nichts geändert', r.nr, v_n; end if;
     v_def := replace(v_def, r.alt, r.neu);
