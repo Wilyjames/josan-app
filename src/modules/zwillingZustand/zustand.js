@@ -9,7 +9,7 @@
 //
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js"; import { faktenFuer } from "./abweichungTitel.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { faktenFuer } from "./abweichungTitel.js"; import { radarEinmal, radarVonGestern } from "./radarEinmal.js";
 import { spaeterAn, spaeterOffen } from "../../lib/start1223/schlange.js"; import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
@@ -24,7 +24,7 @@ let STAND = null;   // { fakten: [...], ich: [profils], gelesenAm }
 let VERSION = 0;
 const HOERER = new Set();
 export function zustandSetzen(neu) {
-  STAND = neu && Array.isArray(neu.fakten) ? Object.freeze({ fakten: neu.fakten, ich: Array.isArray(neu.ich) ? neu.ich : [], gelesenAm: neu.gelesenAm || null }) : null;
+  STAND = neu && Array.isArray(neu.fakten) ? Object.freeze({ fakten: radarEinmal(neu.fakten), roh: neu.fakten.filter((f) => !radarVonGestern(f)), ich: Array.isArray(neu.ich) ? neu.ich : [], gelesenAm: neu.gelesenAm || null }) : null;
   VERSION += 1; if (GEMELDET && !wartend) { MELDUNG = "ruhig"; GEMELDET = false; }   // P1 23.12 : relu après notre publication
   HOERER.forEach((f) => { try { f(); } catch { /* rien */ } });
 }
