@@ -21,6 +21,8 @@ import { WO_FUNKTION } from "../../modules/tagesbericht/ablaufSicht.js";
 import { traegerOhneRechtListe } from "../../lib/n3TraegerOhneRecht1213.js";
 
 const MIG = "20261213660700_n3_traeger_ohne_recht.sql";
+// les migrations d'après qui recréent la même fonction : le « monde sans » n'en porte aucune
+const MIG_SPAETER = ["20261223307000_josan_vertretung_gedeckt_1223.sql", "20261224004500_traeger_recht_alle_profile_1224.sql"];
 const INVERSE = fs.readFileSync(path.join(process.cwd(), `supabase/rollback/${MIG.replace(".sql", "_inverse.sql")}`), "utf8");
 const MIG_TEXT = fs.readFileSync(path.join(process.cwd(), `supabase/migrations/${MIG}`), "utf8");
 let db, ohne;
@@ -77,7 +79,7 @@ afterAll(async () => { if (db) await db.close(); if (ohne) await ohne.close(); }
 
 describe("⓪ le manque : sans la migration, rien ne nomme le titulaire sans droit", () => {
   it("monde sans 20261213660700 : aucune porte, même clé AN", async () => {
-    ohne = await basisAufbauen({ ohne: [MIG] });
+    ohne = await basisAufbauen({ ohne: [MIG, ...MIG_SPAETER] });
     const r = await probe(async () => { await schalten("an", ohne); return als("master", async () => (await q("select public.n3_traeger_ohne_recht() r", [], ohne))[0].r, ohne); }, ohne);
     expect(r).toBe("42883");   // la fonction n'existe pas : le fait n'est produit nulle part
     const f = await q("select count(*)::int n from pg_proc where proname like '%traeger%recht%'", [], ohne);
