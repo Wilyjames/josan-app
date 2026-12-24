@@ -27,7 +27,7 @@ export const EIL_BAUER = Object.freeze(['haeuser', 'kern', 'bew', 'bau-dok', 'ko
 export async function einzelNach(K, u, { viele = null, quellen = null, merk = null } = {}) {
   const innenViele = viele || (await import('./innenViele.js')).innenViele, E = K.EINZEL, o = { profil: K.profil, heute: K.heute, q: K.Q, quellen: quellen || K.IQ, ...(merk ? { merk } : {}), uhr: K.uhr, jetzt: () => new Date(K.jetzt).toISOString() }
   const eins = async (domaene, feld, ids) => {
-    const da = ids.filter((x) => E[feld] && Object.hasOwn(E[feld], x)); if (!da.length) return E[feld]
+    const da = ids.filter((x) => E[feld] && Object.hasOwn(E[feld], x)); if (!da.length || ((E.luecke || {})[feld] || {}).seit === null) return E[feld]   // ce côté n'est pas lu du tout (teile/einzel.js#offenLassen) : seul un passage complet le rend
     const v = await innenViele(domaene, o), neu = { ...E[feld] }
     for (const x of da) try { const r = await v.lies(x), m = r && r.modell && r.modell.modell1222; neu[x] = m || { art: r && r.art, titel: r && r.modell && r.modell.titel } } catch (e) { neu[x] = { fehler: String(e).slice(0, 120) } }
     return neu

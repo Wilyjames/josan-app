@@ -55,6 +55,9 @@ const ZYKLEN_BEKANNT = {
   "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": "compte 1 (abwesenheit)",
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": "compte 1 (dispoteam)",
   "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/richter.js": "compte 1 (v2/anschluss)",
+  // 24.12 (Z2) : deux anneaux déjà en production (h102, 8e8b22d0e34), vus seulement maintenant depuis les scènes ; aucun appel au chargement (« laden » vide, mesuré).
+  "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js|src/modules/planspiel1215/lesen/innen/signale.js": "compte 1 (planspiel1215/lesen)",
+  "src/modules/planspielFassung/direkt/hilfe/luecke.js|src/modules/planspielFassung/direkt/hilfe/orte.js|src/modules/planspielFassung/direkt/lauf.js": "compte 4 (planspielFassung/direkt)",
 };
 const VERNETZUNG = "src/lib/vernetzung/";   // zone compte 1 : un cycle entièrement dans lib/vernetzung est nommé par son dossier
 const TAGESBERICHT = "src/modules/tagesbericht/";
@@ -123,5 +126,7 @@ const PORTES = {
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": 2,
   // 23.12 (h98) : l'anneau du tagesbericht est rompu ; s'il revient, la garde est rouge
   "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/richter.js": 1,
+  "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js|src/modules/planspiel1215/lesen/innen/signale.js": 1,   // 24.12 : comme en production
+  "src/modules/planspielFassung/direkt/hilfe/luecke.js|src/modules/planspielFassung/direkt/hilfe/orte.js|src/modules/planspielFassung/direkt/lauf.js": 2,   // 24.12 : comme en production
   "src/modules/zwillingZustand/*": 3,
 };

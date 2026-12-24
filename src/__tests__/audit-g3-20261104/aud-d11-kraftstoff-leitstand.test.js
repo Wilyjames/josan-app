@@ -87,6 +87,7 @@ describe("AUD-D11-304 / 305 · les compteurs disent ce qu'ils comptent", () => {
     const s = readFileSync(join(__dirname, "../../modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "utf8");
     expect(s).not.toContain("Tankbeleg(e) FEHLEN");
     expect(s).toContain("Tankbeleg FEHLT — Tankgeld freigegeben (Auszahlung außerhalb der App):"); // AUD-D11-408 : la phrase ne prétend plus un versement que l'app ne voit pas
-    expect(s).toMatch(/jePerson\.set\(n, \(jePerson\.get\(n\) \|\| 0\) \+ 1\)/);
+    // A4 23.12 (ressourcen:info_1223, AUS : la phrase entière) : les noms, le montant et le jour sont dans la ligne du Zwilling, la bande ne garde que le nombre et le chemin.
+    expect(s).toContain('{infoAn() ? null : personen.slice(0, 4).join(", ")}'); expect(s).toMatch(/jePerson\.set\(n, \(jePerson\.get\(n\) \|\| 0\) \+ 1\)/);
   });
 });

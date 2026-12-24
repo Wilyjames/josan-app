@@ -34,18 +34,18 @@ const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ZIEL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json";
 const ZIEL = join(RACINE, ZIEL_REL);
 const J = JSON.stringify;
-
-/** Le premier endroit où deux registres diffèrent (clefs, ordre, contenu), ou null. */
-function abweichung(a, b) {
-  if (J(Object.keys(a)) !== J(Object.keys(b))) return "clefs";
-  for (const k of Object.keys(b)) {
-    const x = a[k], y = b[k];
-    if (!y || typeof y !== "object") { if (x !== y) return k; continue; }
-    if (Array.isArray(x) !== Array.isArray(y) || J(Object.keys(x)) !== J(Object.keys(y))) return `${k} : clefs`;
-    for (const i of Object.keys(y)) if (J(x[i]) !== J(y[i])) return `${k} · ${i}`;
+/** 24.12 : le registre déplié fait 640 Mo, plus que la plus longue chaîne de Node. Le même texte, octet pour octet, en morceaux :
+ *  chaque clef dans son ordre, puis chaque élément d'une liste. Deux suites de morceaux égales = deux JSON égaux. */
+function* morceaux(r) {
+  for (const [k, v] of Object.entries(r)) {
+    yield `${J(k)}:${Array.isArray(v) ? `[${v.length}` : "="}`;
+    if (Array.isArray(v)) for (const x of v) yield J(x); else yield J(v);
   }
-  return null;
 }
+const memeJson = (a, b) => {
+  const x = morceaux(a), y = morceaux(b);
+  for (;;) { const m = x.next(), n = y.next(); if (m.done || n.done) return m.done === n.done; if (m.value !== n.value) return false; }
+};
 
 /** LA BORNE, en octets. Fixée le 11.11.2026 ; on ne la remonte jamais. */
 const BORNE_OCTETS = 20_000_000;
@@ -102,17 +102,25 @@ describe("LAUF 4 · le registre des liens posé : petit, et le même qu'avant", 
     ].filter((id) => !ids.has(id));
     expect(inconnus.slice(0, 5)).toEqual([]);
     // forme 1 -> forme 2 -> forme 1 : identique, clefs et ordre compris
-    // 24.12 : la forme 1 entière dépasse la plus longue chaîne de Node (512 Mo) ; on compare donc morceau par morceau, rien n'est sauté
     const forme2 = alsTextKompakt(r);
-    expect(abweichung(registreAusText(forme2), r), "le registre recodé puis relu diffère").toBe(null);
-    const klein = { ...r, liens: r.liens.slice(0, 5000), fonctions: {}, portes: {} };   // la forme 1 se relit toujours : sur 5 000 liens
-    expect(J(registreAusText(J(klein))) === J(klein), "la forme 1 ne se relit plus").toBe(true);
+    expect(memeJson(registreAusText(forme2), r), "le registre recodé puis relu diffère").toBe(true);
+    // la forme 1 se relit : par tranches de 500 liens, chacune dans le registre entier
+    for (let i = 0; i < r.liens.length; i += 500) {
+      const teil = { ...r, liens: r.liens.slice(i, i + 500) };
+      expect(memeJson(registreAusText(J(teil)), teil), `la forme 1 ne se relit plus (liens ${i} et suivants)`).toBe(true);
+    }
     expect(Object.keys(registreAusText(forme2))).toEqual(Object.keys(r));
     // l'écriture est déterministe : recoder le registre posé rend le fichier posé
     if (brut.format === FORMAT) expect(forme2 === text, "recoder le registre posé ne rend pas le fichier posé").toBe(true);
     // et la forme 2 de ce registre tient sous la borne, que le fichier posé soit ancien ou neuf
     expect(Buffer.byteLength(forme2)).toBeLessThan(BORNE_OCTETS);
   }, 90000);   // 605 000 lecteurs recodés quatre fois : 22 s mesurées dans la série ; le délai, pas la mesure
+
+  it("③ ter la comparaison en morceaux voit ce que le texte entier verrait : une valeur, un ordre de clefs, un élément de moins", () => {
+    const r = { a: 1, liens: [{ id: "x", l: [1, 2] }, { id: "y", l: [] }] };
+    expect(memeJson(r, JSON.parse(J(r)))).toBe(true);
+    for (const s of [{ ...r, a: 2 }, { liens: r.liens, a: 1 }, { ...r, liens: r.liens.slice(1) }, { ...r, liens: [r.liens[0], { l: [], id: "y" }] }, { ...r, b: 0 }]) expect(memeJson(r, s), J(s)).toBe(false);
+  });
 
   it("③ bis registreLesen lit le fichier posé et rend la forme de toujours", () => {
     const r = registreLesen(ZIEL);

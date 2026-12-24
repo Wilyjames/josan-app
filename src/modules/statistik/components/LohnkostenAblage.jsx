@@ -16,7 +16,7 @@
 //  Der Dépôt geht erst auf den Geste los (`ablegen`), nie beim Öffnen.
 // ============================================================
 import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { InsBlock } from "../../gemeinsam/ImBlock.jsx";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { useStatistik } from "../hooks.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
@@ -74,7 +74,7 @@ export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, bef
     : leer ? tt(oderLuecke("Keine Einsätze in dieser Periode — nichts abzulegen."))
     : (ablegen && !satz) ? tt("Wird abgelegt …") : null;
   return (
-    <section className="lka no-print" data-anker="lohn.lohnkosten-ablage" aria-label={tt("Lohnkosten für die Statistik")}>
+    <InsBlock id="lohn.lohnkosten-ablage" titel={tt("Lohnkosten für die Statistik")}><section className="lka no-print" data-anker="lohn.lohnkosten-ablage" aria-label={tt("Lohnkosten für die Statistik")}>
       <style>{STIL}</style>
       <div className="lka-kopf">
         <b>{tt("Lohnkosten für die Statistik")}</b>
@@ -90,6 +90,6 @@ export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, bef
       <small>{tt("Je Baustelle die Summe der Lohnkosten — ohne Einzellöhne. Die Statistik liest sie, ohne die Sätze zu sehen.")}</small>
       {!nurLesen && motiv && <small id="lka-motiv" data-anker="lohn.lohnkosten-ablage.motiv">{motiv}</small>}
       {satz && <small className={satz.art === "fehler" ? "lka-fehler" : satz.art === "ok" ? "lka-ok" : ""} role={satz.art === "fehler" ? "alert" : "status"}>{satz.text}</small>}
-    </section>
+    </section></InsBlock>
   );
 }

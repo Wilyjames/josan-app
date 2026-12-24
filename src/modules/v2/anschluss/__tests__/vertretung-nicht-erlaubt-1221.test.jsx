@@ -159,7 +159,12 @@ describe("⑥ hôtes : lignes changées en place, aucune ajoutée ni retirée", 
   it.each(HOSTS)("%s", (p) => {
     let alt;
     try { alt = execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n"); } catch { return; }   // clone sans la base : rien à comparer
-    const neu = fs.readFileSync(path.join(WURZEL, p), "utf8").split("\n");
+    // C2-PROFILE13 (23.12.) : tagesbericht_team n'est plus demandée par qui n'est pas « leitung » — complément NOMMÉ, à l'octet, une fois au plus.
+    const P13_NEU = 'vorabRpc("tagesbericht_team", REGEL.LEITUNG, () => supabase.rpc("tagesbericht_team", { p_von: von, p_bis: bis })));   // C2-PROFILE13 (23.12.) : tagesbericht_konto = « leitung » ; le QM (tagesbericht_stand) recevait 403';
+    const P13_ALT = 'supabase.rpc("tagesbericht_team", { p_von: von, p_bis: bis }));';
+    const heute = fs.readFileSync(path.join(WURZEL, p), "utf8");
+    expect(heute.split(P13_NEU).length - 1).toBe(p.endsWith("tagesbericht/repository.js") ? 1 : 0);
+    const neu = heute.replace(P13_NEU, () => P13_ALT).split("\n");
     // 23.12. (C2-BAUSTELLE-GANZ) : la petite ligne des sources a reçu un bouton et « Bitte prüfen » ; ces deux fichiers
     // ont donc des lignes de plus. Ce qui reste jugé : seules les lignes nommées ici ont quitté l'ancien texte.
     if (MEHR_1223[p]) {

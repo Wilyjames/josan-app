@@ -31,7 +31,7 @@
 //   · `x || {}` sur un fait : « pas lu », « lu et vide » et « lu » sont trois
 //     états, et une source absente se dit absente (`gemessen: false`).
 // ============================================================
-import { clean, slug } from "../format.js";
+import { clean, slug } from "../format.js"; import { nichtAllesGeladen } from "../planUngelesen.js";
 import {
   normalisieren, relativesDatum, RELATIV, datumAus, uhrzeitAus, kwAus, jahrAus, monatVon,
 } from "./lesehilfe.js";
@@ -45,7 +45,6 @@ import { maByName } from "../lohn.js";
 import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, funktionsCode, normFunktion } from "../funktionen.js";
 import { funktionslisteBauen } from "../funktionsliste.js";
 import { naehe } from "../geo.js";
-import { arbzgMessung, ARBZG_MINUTEN, ARBZG_TEXT } from "../arbzg.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { kandidatenLage } from "../ketten/abwesenheit.js";
 import { schreibRollen, ansichtenVon } from "../roles.js"; import { hatRecht } from "../rechte.js";
@@ -57,7 +56,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { fragenTuer } from "./wissen/fragen/tuer.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
+import { schriftlich } from "./gesprochen.js"; import { einspringenFuer } from "./einspringenFuer.js"; import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { planbarFrageAn, nurFrage, fragtPlanbar } from "./wissen/planbar1224.js"; import { fragenTuer } from "./wissen/fragen/tuer.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -447,35 +446,7 @@ function werKannParameter(text, welt) {
   return { werte: { datum, jahrQuelle, von: zeit ? zeit.von : null, bis: zeit ? zeit.bis : null, funktion, ort }, fehlend };
 }
 
-/** La semaine copiée, avec la Schicht DEMANDÉE posée pour une personne :
- *  c'est sur elle que la mesure du repos de la maison (`arbzgMessung`) dit ce
- *  que coûterait l'affectation. La semaine d'origine n'est jamais touchée. */
-function wocheMitAnfrage(week, tag, { name, von, bis, funktion, ort }) {
-  const leer7 = () => Array.from({ length: 7 }, () => ({}));
-  const days = leer7(); days[tag] = { uhrzeit: `${von}-${bis}`, kunde: "", anr: "", status: "" };
-  const titles = Array(7).fill(""); titles[tag] = ort || "Anfrage";
-  const perDay = leer7(); perDay[tag] = { gemeldet: name, funktion: funktion || "" };
-  return { ...week, blocks: [...(week.blocks || []), { addr: ort || "", titles, days, pers: [{ perDay }] }] };
-}
-
-/** Les lacunes de repos que la Schicht demandée CRÉE pour cette personne :
- *  la différence entre les deux mesures, avant et après. `null` quand la
- *  semaine ne se mesure pas — jamais « repos suffisant » sur rien. */
-export function ruheFuerAnfrage(week, tag, anfrage, { einsaetze = null, vorher: schonGemessen = null, vorwoche = null } = {}) {   // 27.10.2026 : options du brouillon — Einsätze lus une fois, mesure d'avant gardée, semaine précédente (repos du dimanche soir)
-  const vorher = schonGemessen || arbzgMessung(week, anfrage.name, vorwoche, { einsaetze });
-  const mitAnfrage = wocheMitAnfrage(week, tag, anfrage); const nachher = arbzgMessung(mitAnfrage, anfrage.name, vorwoche, { einsaetze: Array.isArray(einsaetze) ? einsaetze.concat(anfrageEinsaetze(mitAnfrage)) : null });
-  if (!vorher.gemessen || !nachher.gemessen) return null;
-  const rest = vorher.ruheLuecken.map((l) => `${l.tag}|${l.minuten}`);
-  const neu = [];
-  for (const l of nachher.ruheLuecken) {
-    const k = `${l.tag}|${l.minuten}`;
-    const i = rest.indexOf(k);
-    if (i >= 0) rest.splice(i, 1); else neu.push(l.minuten);
-  }
-  if (!neu.length) return { gemessen: true, minuten: null, erlaubt: ARBZG_MINUTEN.ruhe, verstoss: false, regel: ARBZG_TEXT.ruhe };
-  const minuten = Math.min(...neu);
-  return { gemessen: true, minuten, erlaubt: ARBZG_MINUTEN.ruhe, verstoss: minuten < ARBZG_MINUTEN.ruhe, regel: ARBZG_TEXT.ruhe };
-}
+export { ruheFuerAnfrage } from "./ruheAnfrage.js"; import { ruheFuerAnfrage } from "./ruheAnfrage.js";   // la mesure du repos vit à part, lue aussi par lib/planung/wochenVorschlag.js
 
 /** La situation d'une personne de la liste, dans l'ordre de gravité du
  *  tableau du §3 : la pièce échue, le repos, le titre absent, puis la
@@ -975,7 +946,7 @@ export function tagesAntwort(p, welt, drole = "") {
   const drin = new Set(geplant.map((x) => x.name.toLowerCase()));
   const sd = welt && welt.data && welt.data.stammdaten ? welt.data.stammdaten : null;
   const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null;
-  const antraege = welt && Array.isArray(welt.antraege) ? welt.antraege : null;
+  const antraege = welt && Array.isArray(welt.antraege) && (welt.antraege.length || !nichtAllesGeladen("state:antraege")) ? welt.antraege : null;   // 23.12. : gefallene Lesung → « nicht gelesen », nie « keine Abwesenheit »
   const gilt = antraege === null ? null : antraege
     .filter((a) => a && ABWESENHEIT_TYP.includes(txt(a.typ)) && ABWESENHEIT_STATUS.includes(txt(a.status)) && txt(a.von))
     .filter((a) => String(a.von).slice(0, 10) <= p.datum && String(a.bis || a.von).slice(0, 10) >= p.datum);
@@ -1291,7 +1262,7 @@ export function grammatikErkennen(text, welt = null) {
 export function frageStellen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
-  if (!txt(text)) return { ...leer, refus: REFUS.leer }; if (fragenTuer() && !(welt && welt.ohneFragen)) { const fk = fragenTuer().fragenStellen(text, kontext, welt, { tages: (t) => tagesFrageStellen(t, text, kontext, welt) }); if (fk) return { ...leer, ...fk }; } { const kz = zielFuerText(text, SMART_KATALOG); const kw = kz ? wissenStellenFuerDomain(kz.domain, text, kontext, welt) : null; if (kw) return { ...leer, ...kw, verstanden: [] }; }   /* Z1 14.12 josan:katalog_ziel_1214 : une question du catalogue va à SON lecteur (AUS : rien) */ const szenario = szenarioStellen(text, kontext, welt); if (szenario) return { ...leer, ...szenario };   // Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> ausfällt / <Baustelle> stoppt » (une personne nommée reste à FACH.SIMULATION) ; AUS : null, rien ne change
+  const roh = text; if (!txt(text)) return { ...leer, refus: REFUS.leer }; if (einsAn()) { const w = woerterDerWelt(welt); text = schriftlich(text, w, (kontext && kontext.drole) || null); if (kontext && kontext.drole && !darfPlanLesen(kontext)) text = einspringenFuer(text, { weeks: wochenVon(welt), personen: w && w.personen, jetzt: welt && welt.jetzt }); } if (fragenTuer() && !(welt && welt.ohneFragen)) { const fk = fragenTuer().fragenStellen(text, kontext, welt, { roh, tages: (t) => tagesFrageStellen(t, text, kontext, welt) }); if (fk) return { ...leer, ...fk }; } if (planbarFrageAn() && kontext && kontext.drole && nurFrage(text) && fragtPlanbar(text)) { const kp = wissenStellenFuerDomain("qualifikationen", text, kontext, welt); if (kp) return { ...leer, ...kp }; } { const kz = zielFuerText(text, SMART_KATALOG); const kw = kz ? wissenStellenFuerDomain(kz.domain, text, kontext, welt) : null; if (kw) return { ...leer, ...kw, verstanden: [] }; }   /* Z1 14.12 josan:katalog_ziel_1214 : une question du catalogue va à SON lecteur (AUS : rien) */ const szenario = szenarioStellen(text, kontext, welt); if (szenario) return { ...leer, ...szenario };   // Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> ausfällt / <Baustelle> stoppt » (une personne nommée reste à FACH.SIMULATION) ; AUS : null, rien ne change
   //  K3/fn-assistent — COMPARER, SIMULER, AUFFÄLLIGKEITEN, SCHRITT FÜR SCHRITT.
   //  Des verbes étroits, jugés AVANT les motifs larges (une date dans
   //  « Vergleiche Oktober mit September » ne fait pas la journée). Lecture
@@ -1407,15 +1378,3 @@ export const frageSchluessel = (ergebnis) => (ergebnis && ergebnis.frage
   ? [ergebnis.frage, ...(ergebnis.parameter ? Object.values(ergebnis.parameter) : [])
     .map((v) => slug(txt(v)) || "-")].join(":")
   : null);
-
-/** 27.10.2026 — Les Einsätze du SEUL Kasten que `wocheMitAnfrage` ajoute en
- *  fin de semaine : `weekEinsaetze` lit un tableau creux sans ses trous, et
- *  l'indice du Kasten (`block`) reste celui de la semaine entière. Ajoutés aux
- *  Einsätze déjà lus de la semaine, ils donnent exactement ceux de la semaine
- *  avec la demande — sans relire tout le plan pour chaque candidat. */
-function anfrageEinsaetze(mitAnfrage) {
-  const n = mitAnfrage.blocks.length - 1;
-  const nur = new Array(n);
-  nur.push(mitAnfrage.blocks[n]);
-  return weekEinsaetze({ ...mitAnfrage, blocks: nur });
-}

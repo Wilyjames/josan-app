@@ -14,12 +14,25 @@ async function sitzungUid() {
   try { const { supabase } = await import("../supabase.js"); const { data } = await supabase.auth.getSession(); return (data && data.session && data.session.user && data.session.user.id) || null; } catch { return null; }
 }
 
-/** `vor` : le préfixe de rangement ; `id` : le champ qui porte l'id du geste ; `senden(eintrag)` : la porte. */
-export function warteliste({ vor, id = "id", senden, verzug = 2000 }) {
+// MA-2 · 23.12.2026 — L'app rouverte sans réseau n'a pas encore lu la carte des interrupteurs (app_config) : chacun y vaut « éteint ».
+// « Material erhalten » prenait alors l'ancien chemin, que le serveur refuse au Mitarbeiter (403), et la réponse disparaissait de l'appareil.
+// Une liste avec `karte: true` choisit sa porte par un interrupteur : rien ne part avant que la carte ait répondu.
+const KARTE_FEHLT = "Keine Verbindung — die Einstellungen der App sind noch nicht geladen.";
+async function karteAbwarten(frist) {
+  const m = await import("../data/backendFlag.js"); m.readFromKarte();
+  for (const ende = Date.now() + frist; m.karteFehlt(); ) {
+    if (Date.now() >= ende) throw new Error(KARTE_FEHLT);
+    m.karteNachholen(); await new Promise((ok) => setTimeout(ok, 250));
+  }
+}
+
+/** `vor` : le préfixe de rangement ; `id` : le champ qui porte l'id du geste ; `senden(eintrag)` : la porte ; `karte` : la porte dépend d'un interrupteur. */
+export function warteliste({ vor, id = "id", senden, verzug = 2000, karte = false }) {
   let banc = {}; const hoerer = new Set(); let lauf = null;
   const lager = () => banc.lager || browserLager();
   const uidJetzt = async () => (banc.uid !== undefined ? banc.uid : sitzungUid());
-  const porte = (e) => { const x = { ...e }; delete x.fehler; return (banc.senden || senden)(x); };
+  const bereit = (frist) => (banc.karte ? banc.karte(frist) : karte ? karteAbwarten(frist) : null);
+  const porte = async (e, frist = 3000) => { const x = { ...e }; delete x.fehler; await bereit(frist); return (banc.senden || senden)(x); };
   const lesen = (uid) => { const l = lager(); if (!l || !uid) return []; try { const v = JSON.parse(l.getItem(vor + uid) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
   const schreiben = (uid, liste) => {
     const l = lager(); if (!l || !uid) return false;
@@ -32,9 +45,9 @@ export function warteliste({ vor, id = "id", senden, verzug = 2000 }) {
   async function nachholen() {
     const uid = await uidJetzt(); let da = 0;
     for (const e of lesen(uid)) {
-      try { await porte(e); da++; schreiben(uid, lesen(uid).filter((x) => x[id] !== e[id] || !gleich(x, e))); }   // changé pendant l'envoi : la nouvelle réponse reste et part au tour suivant
+      try { await porte(e, 20_000); da++; schreiben(uid, lesen(uid).filter((x) => x[id] !== e[id] || !gleich(x, e))); }   // changé pendant l'envoi : la nouvelle réponse reste et part au tour suivant
       catch (err) {
-        if (istNetzAusfall(err)) break;
+        if (istNetzAusfall(err)) { if (err.message === KARTE_FEHLT) bald(15_000); break; }
         schreiben(uid, lesen(uid).map((x) => (gleich(x, e) ? { ...x, fehler: String((err && err.message) || "Nicht gespeichert").slice(0, 200) } : x)));
       }
     }
@@ -58,7 +71,7 @@ export function warteliste({ vor, id = "id", senden, verzug = 2000 }) {
     nachholen() { if (!lauf) lauf = nachholen().finally(() => { lauf = null; }); return lauf; },
     /** L'écran s'abonne : la liste a changé. Rend le désabonnement. */
     auf(f) { hoerer.add(f); return () => hoerer.delete(f); },
-    /** Pour les bancs : { lager, uid, senden }. `null` = la production. */
+    /** Pour les bancs : { lager, uid, senden, karte }. `null` = la production. */
     _banc(b) { banc = b || {}; },
   };
   const etwasDa = () => { const l = lager(); try { return !!l && Array.from({ length: l.length }, (_, i) => l.key(i)).some((k) => String(k).startsWith(vor)); } catch { return false; } };

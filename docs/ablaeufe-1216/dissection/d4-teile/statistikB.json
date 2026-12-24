@@ -67,7 +67,7 @@
     [
      1,
      54,
-     "Trois sources de recherche du Controlling (Baustellen de la Rentabilität, file Kosten-Zuordnung, Eigene Kosten hors corbeille) à la forme de ModulSuche ; oeffnen navigue vers rentab/statzuord/statkosten ; rien n'est lu en plus ni écrit."
+     "Trois sources de recherche du Controlling (Baustellen de la Rentabilität, file Kosten-Zuordnung, Eigene Kosten hors corbeille) à la forme de ModulSuche ; oeffnen navigue vers rentab/statzuord/statkosten ; rien n'est lu en plus ni écrit. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -92,7 +92,7 @@
     [
      1,
      46,
-     "En-tête et ausVerwaltung : normalise une kostenPosition de state:verwaltung vers la forme commune (garde mitarbeiterId, fahrzeugId, zielAnr, von/bis, wirkung, aufteilung) ; pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "En-tête et ausVerwaltung : normalise une kostenPosition de state:verwaltung vers la forme commune (garde mitarbeiterId, fahrzeugId, zielAnr, von/bis, wirkung, aufteilung) ; pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      47,
@@ -102,12 +102,12 @@
     [
      167,
      229,
-     "statistikDatenLaden : lit en parallèle statistikRepository.uebersicht, les files verwaltung/fuhrpark/material (fetchQuery) et en KV FUELREQ_KEY, TANKBELEG_ZUORDNUNG_KEY, app:stammdaten, state:unterkunft(+_zuordnungen/_vertraege/_zahlungen) ; construit alleKosten = Verwaltung + Fuhrpark + eigene + abgeleiteteKosten (sammler.js) ; lecture seule."
+     "statistikDatenLaden : lit en parallèle statistikRepository.uebersicht, les files verwaltung/fuhrpark/material (fetchQuery) et en KV FUELREQ_KEY, TANKBELEG_ZUORDNUNG_KEY, app:stammdaten, state:unterkunft(+_zuordnungen/_vertraege/_zahlungen) ; construit alleKosten = Verwaltung + Fuhrpark + eigene + abgeleiteteKosten (sammler.js) ; lecture seule. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      230,
      277,
-     "useStatistik : query ['statistik','uebersicht'] ; expose six ponts d'écriture (zuordnungSetzen l.262, eigeneKostenSpeichern l.263, eigeneKostenLoeschen l.269-270, eigeneKostenWiederherstellen l.271, kostenmodellSetzen l.272, kostenmodellZuruecksetzen l.273) enveloppés par aktion() qui relit statistik/verwaltung/fuhrpark après l'écriture ; le pont zuordnungSetzen n'a aucun appelant (l'écran passe par la commande kostenZuordnen)."
+     "useStatistik : query ['statistik','uebersicht'] ; expose six ponts d'écriture (zuordnungSetzen l.262, eigeneKostenSpeichern l.263, eigeneKostenLoeschen l.269-270, eigeneKostenWiederherstellen l.271, kostenmodellSetzen l.272, kostenmodellZuruecksetzen l.273) enveloppés par aktion() qui relit statistik/verwaltung/fuhrpark après l'écriture ; le pont zuordnungSetzen n'a aucun appelant (l'écran passe par la commande kostenZuordnen). · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      278,
@@ -202,7 +202,7 @@
     [
      1,
      300,
-     "Fonctions pures : arrondi ct/eur2, périodes (PERIODEN, periodeLesen ; periodeSchreiben l.89 écrit le choix dans sessionStorage — préférence d'onglet), clés et fenêtres de période (règle de Berlin sous statistik.perioden_berlin_tag / _1122), statuts de Zuordnung, KOSTEN_WIRKUNG, KOSTENMODELL_STANDARD, kostenmodell() et wirkungFuer() (position > modèle > standard). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fonctions pures : arrondi ct/eur2, périodes (PERIODEN, periodeLesen ; periodeSchreiben l.89 écrit le choix dans sessionStorage — préférence d'onglet), clés et fenêtres de période (règle de Berlin sous statistik.perioden_berlin_tag / _1122), statuts de Zuordnung, KOSTEN_WIRKUNG, KOSTENMODELL_STANDARD, kostenmodell() et wirkungFuer() (position > modèle > standard). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -217,7 +217,7 @@
     [
      651,
      950,
-     "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul."
+     "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      951,
@@ -242,7 +242,7 @@
     [
      1376,
      1675,
-     "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture."
+     "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1676,
@@ -252,7 +252,7 @@
     [
      1756,
      2055,
-     "csvFeld (anti-formule), seauExportZeilen, rentabilitaetExportSicht (statistik.lohn_unbekannt_export), rentabilitaetCsv (+ colonne VMA sous clé de paie), defizitAnalyse (postes vs médiane, leviers chiffrés), EIGEN_KATEGORIEN, expandRecurring (jour plafonné), aufteilungFehler, eigeneKostenFehler, kostenQuelleLabel, datevLohnZiel (renvoi vers lohnauto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "csvFeld (anti-formule), seauExportZeilen, rentabilitaetExportSicht (statistik.lohn_unbekannt_export), rentabilitaetCsv (+ colonne VMA sous clé de paie), defizitAnalyse (postes vs médiane, leviers chiffrés), EIGEN_KATEGORIEN, expandRecurring (jour plafonné), aufteilungFehler, eigeneKostenFehler, kostenQuelleLabel, datevLohnZiel (renvoi vers lohnauto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2056,
@@ -301,13 +301,18 @@
    "tranches": [
     [
      1,
+     298,
+     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
      299,
-     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     299,
+     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      300,
      599,
-     "ursachenAnalyse, simulation (rend un calcul, n'écrit rien), datenQualitaet, ENTSCHEIDUNG_STATUS/entscheidungFehler (Frist obligatoire sous statistik.entscheidung_frist_pflicht), wirkungBewerten, pilotUebersicht, wirtschaftsAlarme (alertes prêtes pour une cloche émise ailleurs), verwaltungsPauschale, betragPosten/betragSumme/herkunft, début d'erloesStufen ; pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "ursachenAnalyse, simulation (rend un calcul, n'écrit rien), datenQualitaet, ENTSCHEIDUNG_STATUS/entscheidungFehler (Frist obligatoire sous statistik.entscheidung_frist_pflicht), wirkungBewerten, pilotUebersicht, wirtschaftsAlarme (alertes prêtes pour une cloche émise ailleurs), verwaltungsPauschale, betragPosten/betragSumme/herkunft, début d'erloesStufen ; pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      600,

@@ -1,0 +1,20 @@
+/* ZWILLING-LOHN 1224 (Z4) — « Stunden anders als geplant » : ce qui manque au style de « Abläufe ». Jetons --zn-*, pas de px sauf 1px. */
+.abn .abn-std ul{display:flex;flex-direction:column;min-width:0}
+.abn-std-liste>li{border-top:1px solid var(--zn-linie)}
+.abn-std-kopf{display:flex;align-items:center;gap:.5rem;min-width:0}
+.abn-std label:has(input){flex:1 1 auto;display:flex;align-items:center;gap:.75rem;min-width:0;min-height:3rem;padding-block:.25rem;cursor:pointer}
+.abn-std input[type=checkbox]{flex:none;width:1.375rem;height:1.375rem;margin:0;accent-color:var(--zn-mint)}
+.abn-std label>span{min-width:0;font-size:var(--fs-md);line-height:1.35;overflow-wrap:anywhere}
+.abn-std small{display:block;color:var(--zn-leise);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.abn .abn-std-kopf>.zn-knopf[data-art=text]{flex:none;align-self:center}
+.abn .abn-std .abn-std-faelle{padding:0 0 .5rem 2.125rem}
+.abn-std-tun{display:flex;flex-direction:column;gap:.625rem;padding-top:.75rem;border-top:1px solid var(--zn-linie)}
+.abn-std-tun>label{display:flex;flex-direction:column;gap:.25rem}
+.abn-std-kat{display:flex;flex-direction:column;gap:.375rem}
+.abn .abn-std .abn-std-tun .abn-satz b{color:var(--zn-tinte)}
+.abn .abn-std .abn-std-monate[role=group]{flex-wrap:wrap}
+.abn .abn-std .abn-std-monate>.zn-knopf{flex:0 1 auto;padding-inline:.75rem}
+.abn-std{scroll-margin-top:5rem}
+.abn-std-gesehen>li{display:flex;flex-direction:column;gap:.375rem;padding-block:.625rem}
+.abn-std-faelle>li>span{display:block;padding-block:.25rem;font-size:var(--fs-md);overflow-wrap:anywhere}
+.abn .abn-std .abn-std-gesehen .abn-satz b{color:var(--zn-tinte)}

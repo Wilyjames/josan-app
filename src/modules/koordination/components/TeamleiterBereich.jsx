@@ -11,7 +11,7 @@
 //    · ziele         — Tages-/Wochenziele (« erreicht ? ») + anlegen
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
-import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
+import { nichtAllesGeladen, oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import ZieleZwillingPanel from "../../zwillingRegler/verhalten/ZieleZwilling.jsx";
@@ -29,7 +29,7 @@ import { useKoordination } from "../hooks.js";
 // une seconde liste d'alarmes : il rend les faits de `lib/entscheidungen.js`,
 // avec leur identifiant, leur cause, leur preuve et leur ancre.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
-import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { lohnMinuten, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { ohneVertagte } from "../../../lib/kompass.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
+import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { faelleZahl, lohnMinuten, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { ohneVertagte } from "../../../lib/kompass.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenFaelle } from "../../../components/zeilenWorte.js"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 29.09.2026 · D4 — LE ZÉRO QUI MENTAIT. Ce cockpit passait
 // `bestaetigungOffen: 0` en dur à `eskalationen` (l.297 d'hier) : la ligne
@@ -436,26 +436,26 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
               rouge étranger à la palette. */}
           <div className="kf-lt-betraege koo-betraege">
             <div className="kf-lt-b frei"><span className="lbl">{tt("Ziele heute")}</span>
-              <b>{zTag.erreicht}/{zTag.gesamt}{zTag.quote != null ? ` · ${zTag.quote}%` : ""}</b></div>
+              <b>{zTag.gesamt || zahlOderStrich(0) === 0 ? `${zTag.erreicht}/${zTag.gesamt}` : "–"}{zTag.quote != null ? ` · ${zTag.quote}%` : ""}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Ziele Woche")}</span>
-              <b>{zWoche.erreicht}/{zWoche.gesamt}{zWoche.quote != null ? ` · ${zWoche.quote}%` : ""}</b></div>
+              <b>{zWoche.gesamt || zahlOderStrich(0) === 0 ? `${zWoche.erreicht}/${zWoche.gesamt}` : "–"}{zWoche.quote != null ? ` · ${zWoche.quote}%` : ""}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Aufgaben offen")}</span>
-              <b>{tz.offen}</b></div>
+              <b>{zahlOderStrich(tz.offen)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("überfällig")}</span>
-              <b className={"koo-zahl" + (tz.ueberfaellig ? " neg" : "")}>{tz.ueberfaellig}</b></div>
+              <b className={"koo-zahl" + (tz.ueberfaellig ? " neg" : "")}>{zahlOderStrich(tz.ueberfaellig)}</b></div>
           </div>
           <div className="koo-block">
             {anfragenAlleBeantwortet
               ? <div className="okrow">✓ <span>{tt("Alle Anfragen sind beantwortet — nichts offen.")}</span></div>
               : lage !== "offen" ? <div className="warnrow koo-warn" data-anker="koord-anfragen-ungelesen">{tt("Kraftstoff")} · {tt("LN offen")}: {lage === "laedt" ? tt("Wird geladen …") : tt("nicht gemessen")}</div> : <div className="warnrow koo-warn">
-                  {tt("Nicht alle Anfragen beantwortet")}: {kz.kraftstoffOffen} {tt("Kraftstoff")} · {tt("LN diese Woche")}: {kz.lnSatz || `0 ${tt("fehlen")}`}</div>}
+                  {tt("Nicht alle Anfragen beantwortet")}: {zahlOderStrich(kz.kraftstoffOffen)} {tt("Kraftstoff")} · {tt("LN diese Woche")}: {nichtAllesGeladen("state:ln") ? tt("nicht gelesen") : kz.lnSatz || `0 ${tt("fehlen")}`}</div>}
           </div>
         </div>
       </section>
 
       <section className="sec" data-anker={D4_ANKER.koordination}>
         <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
-          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gelesen ? radarZeilen.length : tt("nicht gemessen")})</span>
+          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gelesen ? zeilenFaelle(radarZeilen.length, faelleZahl(geteilt.dran)) : tt("nicht gemessen")})</span>
           {istErreichbar("entscheidungen") &&
             <div className="sec-act no-print">
               <button className="btn-ghost sm" onClick={() => goto("entscheidungen")}
@@ -1651,7 +1651,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                             ? tt("Die Fakten dieser Abteilung aus der Warteschlange zeigen.")
                             : tt("Für diese Abteilung wartet kein gemessener Fakt.")}
                           onClick={(ev) => { ev.stopPropagation(); setFileRolle(fileRolle === r ? "" : r); }}>
-                          {zeilenVon(fakten).length}
+                          {zeilenFaelle(zeilenVon(fakten).length, faelleZahl(fakten))}
                         </button>
                       );
                     })()
@@ -1784,7 +1784,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159). `akteur` porte le
   // PROFIL depuis toujours et vingt endroits de ce fichier le lisent ainsi ;
   // `person` s'ajoute et n'est employée que là où un HOMME est nommé.
-  person = "", weeks = null, qualis = null }) {   // P016-F2 : les semaines et les titres, comme GfCockpit — À CÂBLER chez l hôte (App.jsx l.6078 ne les passe pas encore : rev-koordination, HORS-PERIMETRE.md) ; sans eux les deux sources restent « nicht gemessen »
+  person = "", weeks = null, qualis = null, lohnStunden = undefined }) {   // P016-F2 : les semaines et les titres, comme GfCockpit — À CÂBLER chez l hôte (App.jsx l.6078 ne les passe pas encore : rev-koordination, HORS-PERIMETRE.md) ; sans eux les deux sources restent « nicht gemessen »
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : le droit `berichte_lesen`
   // garde la boîte à la PORTE, pas seulement au menu (App.jsx passe le profil
   // sous le nom `akteur`, comme chez la GF).
@@ -1835,8 +1835,8 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     todosUeberfaellig: kz.todosUeberfaellig,
     todosBlockiert: kz.todosBlockiert, nachweisLaeuftAb: kz.nachweisLaeuftAb, pflichtVorEinsatz: kz.pflichtVorEinsatz,   // P016-F2
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
-    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined,   // QCM E4
-  }), [kz, ko.laedt, ko.entscheidungen, nkOffen]);
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined, lohnStunden,   // QCM E4 · S5 24.12 : les heures de la ligne du mois
+  }), [kz, ko.laedt, ko.entscheidungen, nkOffen, lohnStunden]);
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {

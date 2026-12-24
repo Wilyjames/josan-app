@@ -28,8 +28,20 @@ export const A3_1223_STAMM_TEXT = [
     alt: "(Standard)", anzahl: 1 },
   { neu: "onClick={()=>resetPw(a)}>{tt(\"Passwort zurücksetzen\")}</button>",   // 67484970c31 (23.12) : le mot allemand au lieu de « Reset »
     alt: "onClick={()=>resetPw(a)}>Reset</button>", anzahl: 1 },
+  { neu: "e.funktion===\"ohne_funktion\"?tt(\"ohne Funktion\"):e.funktion}",   // le nom de code ne se montre pas
+    alt: "e.funktion}", anzahl: 1 },
   { neu: "data-testid=\"stamm-konten-fehler\">⚠ {tt(\"Konten nicht gelesen\")}: {kontenFehler} <button type=\"button\" className=\"btn-ghost sm\" data-testid=\"stamm-konten-neu\" disabled={!!busyK} onClick={async()=>{setBusyK(\"konten-neu\");try{await loadKonten();}finally{setBusyK(\"\");}}}>{tt(\"Erneut laden\")}</button></span>:",   // C2-BAUSTELLE-GANZ (23.12) : « Erneut laden » à côté des comptes non lus
     alt: "data-testid=\"stamm-konten-fehler\">⚠ {kontenFehler}</span>:", anzahl: 1 },
+  { neu: "import { abwesenheitenNachlesen } from \"./austrittNachlesen1223.js\"; ",   // après un départ, l'écran relit les absences archivées
+    alt: "", anzahl: 1 },
+  { neu: "setQualis(frisch);abwesenheitenNachlesen();}",
+    alt: "setQualis(frisch);}", anzahl: 1 },
+  { neu: "Der Eintrag und sein Stundenlohn verschwinden. Seine Dokumente, Nachweise und Abwesenheiten werden archiviert (im Verlauf nachlesbar). Geleistete Schichten, Leistungsnachweise und der Verlauf bleiben.",   // la boîte disait que les Nachweise restent : ils sont archivés
+    alt: "Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.", anzahl: 1 },
+  { neu: " import { falteAnmelden } from \"../../lib/hotfixEntlasten1215.js\";",   // MA-2 (23.12) : « Rechte öffnen » de la Lage ouvre l'endroit des droits
+    alt: "", anzahl: 1 },
+  { neu: "useEffect(()=>falteAnmelden({enthaelt:(a)=>a===\"stammdaten.alle_rechte\",oeffnen:()=>setRechteOffen(true)}),[]);",
+    alt: "", anzahl: 1 },
 ];
 /** L'écran sans ces corrections ; une correction absente ou double = erreur. */
 export function vorA3(s) {

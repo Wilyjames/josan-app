@@ -56,6 +56,7 @@ export const RECHNUNG_GLOCKE_EMPFAENGER = ["chefin", "projektmanager"];
  *  annoncer (n°278 : la voie manuelle peut encaisser sans numero — l'acte se
  *  journalise, mais aucune facture ne se nomme). Jamais bloquant : une cloche
  *  qui echoue ne doit pas defaire une attribution deja ecrite (n°82). */
+/** La Zuordnung reprise : sa cloche est retirée (mêmes identifiants que `meldeZuordnung`). Ne lève jamais. */ export async function zuordnungGlockenZurueck(key, nr) { for (const drole of RECHNUNG_GLOCKE_EMPFAENGER) try { await notificationsRepository.zurueckziehen(`rechnung-zugeordnet:${drole}:${key}:${clean(nr)}`); } catch (e) { console.warn("[ln] cloche de la Zuordnung", e); } }
 async function meldeZuordnung({ key, nr, betrag, baustelle, akteur }) {
   const num = clean(nr);
   if (!num) return;

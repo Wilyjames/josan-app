@@ -31,7 +31,7 @@ import { freiePlaetze } from "../../../modules/fahrgemeinschaft/logic.js";
 import { artikelStand, traegerAnteile, normName } from "../../../modules/material/logic.js";
 import { bestandNiedrigNotifikationen, BESTAND_NIEDRIG_PRAEFIX } from "../../../modules/notifications/ereignisse.js";
 import { laeuftAbListe, dokumenteVon, funktionenVon } from "../../../modules/verwaltung/logic.js";
-import { postfachBaustellen } from "../../../modules/dateien/logic.js";
+import { postfachBaustellen } from "../../../modules/dateien/logic.js"; import { planbarFrageAn, fragtPlanbar, planbarAntwort } from "./planbar1224.js";
 
 // ------------------------------------------------------------
 //  Petits outils communs.
@@ -541,7 +541,8 @@ function leseDokumente(p, welt) {
 function leseQualifikationen(p, welt) {
   const T = "Qualifikationen"; const ziel = { view: "dokumente" };
   const liste = ablaufListe(welt, true);
-  const nichtPlanbar = fileVon(welt, "maNichtPlanbar");
+  const nichtPlanbar = fileVon(welt, "maNichtPlanbar"), fragt = planbarFrageAn() && fragtPlanbar(p.text), voll = fragt && (quelleVon(welt, VW_Q) || {}).voll, leuteP = fragt && mitarbeiterVon(welt);   // C4-ABNAHME-3 24.12 : seulement ce qui bloque, la règle du radar (wissen/planbar1224.js ; clé AUS : rien)
+  if (fragt) return voll && leuteP ? planbarAntwort({ vw: voll, leute: leuteP, person: personImText(p, welt), profil: p.drole, jetzt: jetztVon(welt), einstellungen: (welt && welt.data && welt.data.stammdaten && welt.data.stammdaten.einstellungen) || null, ziel }) : nichtGemessen(T, ziel);
   if (!liste) {
     if (typeof nichtPlanbar === "number") return antwort(`${zahlWort(nichtPlanbar, "Mitarbeiter ist", "Mitarbeiter sind")} wegen eines Nachweises nicht planbar.`, [], { ziel, grenze: "Die einzelnen Scheine sind auf diesem Gerät noch nicht gelesen." });
     return nichtGemessen(T, ziel);
@@ -555,7 +556,7 @@ function leseQualifikationen(p, welt) {
     return antwort(seine.length ? `${txt(person.name)} hat ${zahlWort(seine.length, "Schein", "Scheine")} erfasst.` : `${txt(person.name)} hat keinen Schein erfasst.`,
       seine.map((d) => ({ text: `${ohneMedizin(d.typName)}: ${d.status === "abgelaufen" ? `abgelaufen seit ${tag(d.ablaufAm)}` : d.ablaufAm ? `gültig bis ${tag(d.ablaufAm)}` : "unbefristet"}`, ziel })), { ziel });
   }
-  const kopf = `${zahlWort(ab.length, "Schein ist", "Scheine sind")} abgelaufen, ${liste.length - ab.length} laufen bald ab${typeof nichtPlanbar === "number" ? `; ${nichtPlanbar} Mitarbeiter sind deshalb nicht planbar` : ""}.`;
+  const kopf = `${zahlWort(ab.length, "Schein ist", "Scheine sind")} abgelaufen, ${liste.length - ab.length} ${liste.length - ab.length === 1 ? "läuft" : "laufen"} bald ab${typeof nichtPlanbar === "number" ? `; ${nichtPlanbar} Mitarbeiter ${nichtPlanbar === 1 ? "ist" : "sind"} deshalb nicht planbar` : ""}.`;
   return antwort(kopf, hat(p, ABSICHT.ZAEHLEN) ? [] : liste.map((d) => dokZeile(d, ziel)), { ziel });
 }
 

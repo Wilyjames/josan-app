@@ -32,8 +32,10 @@ const C2_HIER = ALLE.filter((f) => C2.test(f));
 // fonctions de garde : citées par une policy, ou nom d'une porte de droits
 const GARDE_NAME = /(garde|recht|darf|berechtig|buero_profile|konto_profile|ist_admin|ist_buero|has_role|is_admin)/i;
 
+// 24.12 (A5) : la place d'une colonne = son RANG parmi les colonnes vivantes. PostgreSQL ne redonne jamais le numéro interne d'une colonne
+// retirée (ordinal_position garde le trou) : aucun inverse ne peut le rendre sans recréer la table. Une colonne déplacée se voit toujours.
 const SNAP = {
-  spalten: `select table_schema||'.'||table_name||'.'||column_name k, data_type||'|'||is_nullable||'|'||coalesce(column_default,'')||'|'||ordinal_position v
+  spalten: `select table_schema||'.'||table_name||'.'||column_name k, data_type||'|'||is_nullable||'|'||coalesce(column_default,'')||'|'||row_number() over (partition by table_schema, table_name order by ordinal_position) v
               from information_schema.columns where table_schema not in ('pg_catalog','information_schema') and table_schema not like 'pg_%'`,
   funktionen: `select n.nspname||'.'||p.proname||'('||pg_get_function_identity_arguments(p.oid)||')' k,
                       pg_get_functiondef(p.oid)||'|acl='||coalesce(p.proacl::text,'') v

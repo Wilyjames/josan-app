@@ -13,7 +13,7 @@
 //  Trois états : `null` (aucune source lue → « nicht gemessen »), liste vide
 //  (« Keine Frist verlangt eine Kette. »), liste.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { SCHRITT_WORT } from "../wortlaut.js";
 import { fristGruppen } from "../../../lib/ketten/erneuerung.js";
@@ -31,19 +31,19 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
   if (vorschlaege === undefined) return null;
   // 24.12 : une ligne par objet (fristGruppen). La personne est nommée : sans le droit, le nom d'une pièce médicale ne s'écrit pas à côté d'elle
   const gruppen = fristGruppen(vorschlaege), sieht = darfMedizin(drole);
-  const wort = (v) => (v.quelle === "fuehrerscheinLaeuftAb" ? tt("Führerschein") : v.quelle === "nachweisLaeuftAb" && !sieht && (v.medizinisch || geheim(v.name, false)) ? tt("Pflichtnachweis") : v.name);
+  const wort = (v) => (v.quelle === "fuehrerscheinLaeuftAb" ? tt("Führerschein") : v.quelle === "nachweisLaeuftAb" && !sieht && (v.medizinisch || (!v.typFrei && geheim(v.name, false))) ? tt("Pflichtnachweis") : v.name);
   const kurz = (g) => [g.frist ? `${tt(g.fristen.length > 1 ? "Nächste" : "Frist")} ${anzeigeTag(g.frist)}` : tt("Keine Frist bekannt"), g.fristen.length > 1 ? `${g.fristen.length} ${tt("Fristen")}` : g.person ? wort(g.fristen[0]) : "",
     g.schichten ? `${g.schichten} ${tt(g.schichten === 1 ? "Schicht" : "Schichten")}` : ""].filter(Boolean).join(" · ");
   return (
     <section className="lage-fristketten sx-karte" data-anker="lage.fristketten" aria-labelledby="lage-fristketten-t">
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="lage-fristketten-t">{tt("Fristen, die eine Kette brauchen")}</h3>
-        {Array.isArray(vorschlaege) ? <span className="sx-zaehler" data-anker="lage.fristketten.zahl">{gruppen.length === vorschlaege.length ? vorschlaege.length : `${gruppen.length} ${tt(gruppen.length === 1 ? "Zeile" : "Zeilen")} · ${vorschlaege.length} ${tt("Fristen")}`}</span> : null}
+        {Array.isArray(vorschlaege) ? <span className="sx-zaehler" data-anker="lage.fristketten.zahl">{gruppen.length === vorschlaege.length ? zahlOderStrich(vorschlaege.length) : `${gruppen.length} ${tt(gruppen.length === 1 ? "Zeile" : "Zeilen")} · ${vorschlaege.length} ${tt("Fristen")}`}</span> : null}
       </div>
       {!Array.isArray(vorschlaege)
         ? <p className="sx-leer" data-anker="lage.fristketten.nicht-gemessen">{tt("nicht gemessen")}</p>
         : !vorschlaege.length
-          ? <p className="sx-leer" data-anker="lage.fristketten.leer">{tt("Keine Frist verlangt eine Kette.")}</p>
+          ? <p className="sx-leer" data-anker="lage.fristketten.leer">{tt(leerSatz("Keine Frist verlangt eine Kette."))}</p>
           : (
             <ul className="sx-tun" data-anker="lage.fristketten.liste">
               {gruppen.map((g) => (

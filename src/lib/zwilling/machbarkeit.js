@@ -166,7 +166,7 @@ export const AUSNAHME_TEXT = Object.freeze({
   [AUSNAHME.ABWESEND]: "abwesend",
   [AUSNAHME.SCHULUNG]: "in Schulung",
   [AUSNAHME.NICHT_VERFUEGBAR]: "nicht verfügbar",
-  [AUSNAHME.NACHWEIS]: "Nachweis fehlt, abgelaufen oder nicht kontrolliert",
+  [AUSNAHME.NACHWEIS]: "Nachweis fehlt, abgelaufen oder nicht kontrolliert — Sperre eingeschaltet",
   [AUSNAHME.SCHEIN_FEHLT]: "Schein fehlt",
   [AUSNAHME.SCHEIN_ABGELAUFEN]: "Schein abgelaufen",
   [AUSNAHME.ANDERWEITIG_EINGEPLANT]: "anderweitig eingeplant",

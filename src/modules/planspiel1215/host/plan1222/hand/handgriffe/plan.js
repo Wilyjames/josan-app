@@ -3,7 +3,7 @@
 //  Un geste = { art, titel, bereich, lesen, pruefen, satz, betroffen, zurueck, tun, rueck, ziel } ; voir ../katalog.js.
 // ============================================================
 import { ART } from "../_vertrag.js";
-import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, neinWenn, RUECK_GRUND, eingeplantUrteil } from "../form.js";
+import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, gescheitert, neinWenn, RUECK_GRUND, eingeplantUrteil } from "../form.js";
 
 const ort = (w) => ({ block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi) });
 const wocheApp = (p, tag) => ((p.fenster() || {}).weeks || []).find((x) => x && x.tag === tag) || null;
@@ -19,11 +19,20 @@ export async function wocheStellen(p, tag) {
   for (let i = 0; i < 20; i += 1) { await p.warten(150); if (da()) return da(); }
   throw new HandNein("Die App konnte nicht prüfen, ob der Ersatz eingeplant werden darf. Nichts wurde geändert.");
 }
+const tagVon = (woche, w) => (((((woche || {}).blocks || [])[Number(w.block)] || {}).days || [])[Number(w.tag)]) || null;
+/** Avec la case vient l'heure de son changement (`stand` du jour, posé au serveur). Sans elle, « Plan senden » ne voyait rien de neuf chez une personne
+ *  déjà servie dans la semaine avant les copies d'envoi : « Alle Eingeplanten haben den aktuellen Plan schon », et la suite du Weg s'arrêtait (24.12, app montée). */
+export function stempelNachziehen(x, woche, w, jetzt = new Date().toISOString()) {
+  const neu = tagVon(woche, w), alt = tagVon(x, w); if (!neu || !alt || txt(neu.sid) !== txt(alt.sid)) return false;
+  const frisch = neu.stand && txt(neu.stand.am) > txt((alt.stand || {}).am);
+  // la réponse n'apporte pas d'heure neuve (elle s'est perdue, la semaine a été relue) : la case vient pourtant de changer. `stand` ne part jamais d'ici : l'écriture le recalcule contre la semaine du serveur (planStand.js)
+  alt.stand = frisch ? JSON.parse(JSON.stringify(neu.stand)) : txt((alt.stand || {}).am) > jetzt ? alt.stand : { am: jetzt, von: null }; return true;   // une heure plus récente sur l'appareil reste
+}
 /** La chaîne a écrit le plan : la semaine ouverte dans l'app reprend SEULEMENT cette case ; on attend qu'elle montre `name` (le pas suivant, Plan senden, la lit). */
 export async function wocheNachziehen(p, f, w, r, name) {
   if (!f || typeof f.updateWeek !== "function") return;
   const m = await p.plan();
-  f.updateWeek(w.weekTag, (x) => m.uebernehmen(x, r.woche, ort(w), (r.ergebnis || {}).nachher || null));
+  f.updateWeek(w.weekTag, (x) => { const da = m.uebernehmen(x, r.woche, ort(w), (r.ergebnis || {}).nachher || null); if (da) stempelNachziehen(x, r.woche, w); return da; });
   for (let i = 0; name && i < 20; i += 1) { const x = wocheApp(p, w.weekTag); if (!x || gleich((m.lage(x, ort(w)) || {}).abwesender, name)) break; await p.warten(150); }
 }
 export const abwesendGemeldet = (liste, name, tag) => liste.some((a) => a && gleich(a.name, name) && !a.deletedAt && !["abgelehnt", "storniert"].includes(txt(a.status))
@@ -78,14 +87,14 @@ export const ersatz = {
     const id = v.kette.id, st = (v.kette.schritte || []).find((s) => s.code === "plan_ersetzen");
     if (!st || !st.freigabe) neinWenn(await m.ketten.freigeben({ ketteId: id, schritte: ["plan_ersetzen"], von, drole }));
     const r = neinWenn(await m.ketten.schrittAusfuehren({ ketteId: id, schritt: "plan_ersetzen", von, drole, woche, darfEingeplant: (x) => eingeplantUrteil(p.fenster() || f, x, w.weekTag).ok }));
-    if (r.art === "fehlgeschlagen") throw new HandNein(r.fehler && r.fehler.text);
+    if (r.art === "fehlgeschlagen") throw gescheitert(r.fehler);
     if (r.woche) await wocheNachziehen(p, f, w, r, w.ersatz);
     return { merk: { ketteId: id }, hinweis: "Die weiteren Schritte (Bescheid, Fahrt, Unterkunft) stehen in der Kette „Ersatz“ und brauchen je ein eigenes Ja." };
   },
   async rueck(w, merk, p) {
     const wer = p.wer(), m = await p.plan(), woche = await p.woche(w.weekTag);
     const r = neinWenn(await m.ketten.schrittZurueckziehen({ ketteId: merk.ketteId, schritt: "plan_ersetzen", grund: RUECK_GRUND, von: wer.name, drole: wer.drole, woche }));
-    if (r.art === "fehlgeschlagen" || r.fehler) throw new HandNein(r.fehler && r.fehler.text);
+    if (r.art === "fehlgeschlagen" || r.fehler) throw gescheitert(r.fehler);
     const f = p.fenster();
     if (r.woche) await wocheNachziehen(p, f, w, r, "");
   },
@@ -97,7 +106,7 @@ const eintritte = (w, p) => ((p && p.davor) || []).filter((a) => a && (a.art ===
   .map((a) => ({ ...ort(a.werte), name: txt(a.art === ART.ersatz ? a.werte.ersatz : a.werte.name), id: txt(a.art === ART.ersatz ? a.werte.ersatzMaId : a.werte.maId) })).filter((e) => e.name);
 /** La semaine telle qu'elle sera à l'envoi (rien n'est écrit) : l'app compte ALORS qui reçoit le plan. Lue telle quelle, la liste disait « geht an 1 Person » en nommant
  *  quelqu'un d'autre que la personne choisie ; et qui n'a plus aucune Schicht après le remplacement ne reçoit rien (les deux vus en Staging le 23.12.2026). */
-export const wocheNachher = (woche, rein) => rein.reduce((x, e) => ({ ...x, blocks: (x.blocks || []).map((b, bi) => (bi !== e.block || !b ? b : { ...b, pers: (b.pers || []).map((z, i) => (i !== e.pi || !z || !z.perDay ? z : { ...z, perDay: z.perDay.map((c, d) => {
+export const wocheNachher = (woche, rein, jetzt = new Date().toISOString()) => rein.reduce((x, e) => ({ ...x, blocks: (x.blocks || []).map((b, bi) => (bi !== e.block || !b ? b : { ...b, ...(Array.isArray(b.days) ? { days: b.days.map((D, d) => (d === e.tag && D ? { ...D, stand: { am: jetzt, von: null } } : D)) } : null), pers: (b.pers || []).map((z, i) => (i !== e.pi || !z || !z.perDay ? z : { ...z, perDay: z.perDay.map((c, d) => {
   if (d !== e.tag || !c) return c;
   const steht = txt(c.abgerechnet) || txt(c.gemeldet);
   return gleich(steht, e.name) ? c : steht ? { ...c, abgerechnet: e.name, abMaId: e.id } : { ...c, gemeldet: e.name, maId: e.id };
@@ -117,6 +126,7 @@ export const planSenden = {
     const s = (await p.senden()).lage({ week: wocheNachher(woche, rein), waState: f.waState, stammdaten: f.stammdaten });
     return rein.reduce((x, e) => (x.some((n) => gleich(n, e.name)) ? x : [...x, e.name]), [...s.zuSenden]).sort();   // qui entre par un pas d'avant a toujours un plan nouveau
   },
+  schonGut: (w, l) => (l && l.offen === 0 ? "Nichts zu senden: alle Eingeplanten haben den aktuellen Plan schon." : ""),
   pruefen(w, l, p) {
     if (!l.offen && !eintritte(w, p).length) return "Alle Eingeplanten haben den aktuellen Plan schon.";
     const f = p.fenster();

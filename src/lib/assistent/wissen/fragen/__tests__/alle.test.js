@@ -5,6 +5,7 @@ import { LESER } from "../leser/index.js";
 import { FRAGEN_QUELLEN, GRUPPEN } from "../../../../../modules/assistent/wissen/fragen-quellen/index.js";
 import { welt } from "./welt.js";
 
+// pers-f2 : la Geschäftsführung a le droit de lire le nom de la pièce ; personen.test.js tient les autres profils.
 const HOST = ["plan", "stammdaten", "file"];
 const ich = (id) => (id.startsWith("ma-") ? { drole: null, person: { name: "Max Muster", maId: "m1" } } : { drole: id.startsWith("sys-") ? "master" : "chefin", person: { name: "Muster Chefin" } });   // System : la vue « diagnose » n'est qu'à Administrator et Qualität
 const mitMa = (id, w) => (id.startsWith("ma-") ? { ...w, maWochen: w.data.weeks } : w);
@@ -20,7 +21,7 @@ describe("S1-FRAGEN · alle Fragen", () => {
     it(`${e.id}: ${e.satz}`, () => {
       const L = LESER[e.id], k = ich(e.id); expect(L.titel && L.quelle, e.id).toBeTruthy(); expect(darfFrage(e.id, k), e.id).toBe(true);
       const da = fragenStellen(e.satz, k, mitMa(e.id, welt())); expect(da && da.parameter.katalog, e.id).toBe(e.id);
-      expect(da.antwort.kopf.length, da.antwort.kopf).toBeGreaterThan(8); expect(da.antwort.quelle).toContain(L.quelle); expect(JSON.stringify(da.antwort)).not.toMatch(/undefined|NaN|\[object|GEHEIM/);
+      expect(String(da.antwort.grenze), e.id).not.toContain("gerade nicht verfügbar"); expect(da.antwort.kopf.length, da.antwort.kopf).toBeGreaterThan(8); expect(da.antwort.quelle).toContain(L.quelle); expect(JSON.stringify(da.antwort)).not.toMatch(e.id === "pers-f2" ? /undefined|NaN|\[object/ : /undefined|NaN|\[object|GEHEIM/);
       const lesen = (L.braucht || []).filter((n) => !HOST.includes(n) && n !== "antraege");
       if (lesen.length) {
         const leer = fragenStellen(e.satz, k, mitMa(e.id, welt({ ohne: lesen }))); expect(leer.antwort.gemessen).toBe(false); expect(leer.laedt.map((x) => x.name)).toEqual(expect.arrayContaining(lesen));

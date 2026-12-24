@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 578, via une aide : 1224, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 578, via une aide : 1237, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -701,6 +701,7 @@ src/__tests__/c2-dokumente-1223/ln-signatur-konto-schnell-pglite.test.js
 src/__tests__/c2-einstellen-1223/buero-abwesenheit-pglite.test.js
 src/__tests__/c2-einstellen-1223/einstellung-wirkt-server.test.js
 src/__tests__/c2-einstellen-1223/einstellung-wirkt-zwilling.test.js
+src/__tests__/c2-einstellen-1223/heute-lesen-pglite.test.js
 src/__tests__/c2-einstellen-1223/ln-mail-ersatz-pglite.test.js
 src/__tests__/c2-einstellen-1223/sakra-recht-pglite.test.js
 src/__tests__/c2-einstellen-1223/standardwerte-pglite.test.js
@@ -736,7 +737,9 @@ src/__tests__/c2-schutz-karte-1223/schutz-karte-gemerkt-pglite.test.js
 src/__tests__/c2-serveur-eins-1223/ensemble-pglite.test.js
 src/__tests__/c2-sicht-ma/sicht-ma-pglite.test.js
 src/__tests__/c2-sperre-1223/ablauf-glocken-pglite.test.js
+src/__tests__/c2-sperre-1223/haupt-je-person-pglite.test.js
 src/__tests__/c2-sperre-1223/haupt-serveur-pglite.test.js
+src/__tests__/c2-sperre-1223/reihenfolge-pglite.test.js
 src/__tests__/c2-sql-eing-1221/1-eingestellt-real-pglite.test.js
 src/__tests__/c2-sql-eing-1221/2-draehte-ja-pglite.test.js
 src/__tests__/c2-stufe4-1223/abgleich-pglite.test.js
@@ -865,7 +868,9 @@ src/__tests__/josan-handeln-1223/handeln-browser.test.js
 src/__tests__/josan-handeln-1223/lauf-pglite.test.js
 src/__tests__/josan-handeln-1223/ohne-konto-pglite.test.js
 src/__tests__/josan-handeln-1223/relais-pglite.test.js
+src/__tests__/josan-handeln-1223/ruf-pglite.test.js
 src/__tests__/josan-handeln-1223/stufe-zuweisen-pglite.test.js
+src/__tests__/josan-handeln-1223/vertretung-gedeckt-pglite.test.js
 src/__tests__/josan-handeln-1223/wachen-fakten-pglite.test.js
 src/__tests__/josan-handeln-1223/wachen-pglite.test.js
 src/__tests__/jumeau-nr-filter-1217/jumeau-nr-filter-1217-pglite.test.js
@@ -874,6 +879,7 @@ src/__tests__/k2-mein-zwilling-ma-1205/rechte-ma-pglite.test.js
 src/__tests__/k3-rechte-w3/pruefung-aufheben-recht-pglite.test.js
 src/__tests__/k3-w1h/plan-woche-gleichstand-pglite.test.js
 src/__tests__/k3-zuschlag/zuschlaege-recht-pglite.test.js
+src/__tests__/ketten-medizin-1224/ketten-medizin-pglite.test.js
 src/__tests__/kollision-0311/schichten-nur-geaenderte-pglite.test.js
 src/__tests__/komm-12/alle-geburtstage-pglite.test.js
 src/__tests__/komm-12/chat-archiv-pglite.test.js
@@ -1101,6 +1107,7 @@ src/__tests__/ma-chat-plus/termine-pglite.test.js
 src/__tests__/ma-chat-plus/umfragen-pglite.test.js
 src/__tests__/ma-erreichbarkeit/tour9-wa-ohne-kv-spiegel-pglite.test.js
 src/__tests__/ma-tausch/tausch-pglite.test.js
+src/__tests__/ma1-arbeit-1223/plan-da-pglite.test.js
 src/__tests__/mod-unterkunft-1111/p029-uk-karte-format.test.js
 src/__tests__/n1-reseau-1213/reseau-n1-alle-sinne-einmal-pglite.test.js
 src/__tests__/n1-reseau-1213/reseau-n1-antraege-23514-pglite.test.js
@@ -1271,10 +1278,14 @@ src/__tests__/srv2-schnell-1223/verlauf-seite-brut.test.js
 src/__tests__/srv2-schnell2-1223/autonomie-nur-gemessene.test.js
 src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
 src/__tests__/srv2-schnell2-1223/fassung-platz-einmal.test.js
+src/__tests__/srv2-schnell2-1223/ich-komme-zurueck.test.js
 src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js
+src/__tests__/srv2-schnell2-1223/ma-wer-bin-ich.test.js
+src/__tests__/srv2-schnell2-1223/ma-woche-eine-sicht.test.js
 src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js
 src/__tests__/srv2-schnell2-1223/planbar-medizin.test.js
 src/__tests__/srv2-schnell2-1223/schutz-behalten.test.js
+src/__tests__/srv2-schnell2-1223/unterkunft-storno-rest.test.js
 src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js
 src/__tests__/srv2-schnell2-1223/vertretungsplan-ein-gang.test.js
 src/__tests__/srv3-grund-1223/dok-ablauf-schnell-pglite.test.js
@@ -1455,6 +1466,7 @@ src/__tests__/zwilling-tag-vorbei-1224/tag-vorbei-nachholen-pglite.test.js
 src/__tests__/zwilling-tag-vorbei-1224/tag-vorbei-pglite.test.js
 src/lib/__tests__/adressen-server-1224-pglite.test.js
 src/lib/__tests__/alt-weg-1217-pglite.test.js
+src/lib/__tests__/frist-kunde-1224-pglite.test.js
 src/lib/audit/__tests__/nk-rang-mitarbeiter-kollision-pglite.test.js
 src/lib/autopilot/__tests__/autopilot-1214-glocken-pglite.test.js
 src/lib/autopilot/__tests__/autopilot-1214-je-bereich-pglite.test.js
@@ -1581,6 +1593,7 @@ src/modules/planspiel1215/__tests__/spiegel/spiegel-a5-1217-pglite.test.js
 src/modules/planspiel1215/gesten/__tests__/gesten-autonomie-1215-pglite.test.js
 src/modules/planspiel1215/gesten/__tests__/gesten-autopilot-netz-a3-1217-pglite.test.js
 src/modules/planspiel1215/gesten/__tests__/gesten-soll-a2-1217-pglite.test.js
+src/modules/planspiel1215/host/plan1222/regler/__tests__/einsatzleitung-1223-pglite.test.js
 src/modules/planspiel1215/host/plan1222/regler/__tests__/frist-wirkung-1222-pglite.test.js
 src/modules/planspiel1215/host/plan1222/regler/__tests__/serveur-1222-pglite.test.js
 src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/seit-aenderung-pglite.test.js

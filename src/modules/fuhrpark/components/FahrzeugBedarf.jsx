@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
-import { berlinDatum } from "../../../lib/dates.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx"; import { abHeute } from "../../../lib/abHeute1223.js";
+import { berlinDatum } from "../../../lib/dates.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx"; import { abHeute } from "../../../lib/abHeute1223.js"; import { platzAn } from "../../gemeinsam/platz1223.js"; import { Erklaerung } from "../../gemeinsam/Platz1223.jsx";
 import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, ortSchluessel, BEDARF_MOTIVE } from "../planBedarf.js";
 import { kfGeldMaske } from "../kfGeld.js";
 import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js";
@@ -42,12 +42,12 @@ function OrtZelle({ ort, r }) {
 
 export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbeiter = [], akteur = "", toast = null, nurLesen = false, heute = null, drole = "", aufloesen = standardAufloesen, orteVorab = null }) {
   const fp = fpRoh || {};
-  const [nurOffen, setNurOffen] = useState(false);
+  const [nurOffen, setNurOffen] = useState(() => platzAn());
   const [busy, setBusy] = useState("");
   const ruf = useRef(new Map());
   const wochen = useMemo(() => bedarfWochen(heute || new Date()), [heute]);
   const bedarf = useMemo(() => fahrzeugBedarf({ data, montage: wochen, mitarbeiter, fahrzeuge: fp.fahrzeuge || [],
-    zuordnungen: fp.zuordnungen || [], fuehrerscheine: fp.fuehrerscheine || {} }), [data, wochen, mitarbeiter, fp.fahrzeuge, fp.zuordnungen, fp.fuehrerscheine]);
+    zuordnungen: fp.zuordnungen || [], protokolle: fp.protokolle || [], fuehrerscheine: fp.fuehrerscheine || {} }), [data, wochen, mitarbeiter, fp.fahrzeuge, fp.zuordnungen, fp.protokolle, fp.fuehrerscheine]);
   const uebersicht = bedarfUebersicht(bedarf, wochen);
   const fsGesperrt = (b) => b.motive.includes("fuehrerschein");
   const [tab, setTab] = useState("bedarf"); const kann = useUrteilMoeglich(data && data.weeks, mitarbeiter);
@@ -93,7 +93,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
           <label className="lbl" style={{ margin: 0 }}><input type="checkbox" checked={nurOffen} onChange={(e) => setNurOffen(e.target.checked)} /> {tt("nur offene")}</label>
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Jede Person mit „Auto“ im Wochenplan braucht ein fahrbereites Fahrzeug mit gültigem TÜV, einen gültigen Führerschein und genug Plätze für ihre Gruppe.")}</div>
+          <Erklaerung><div className="hint">{tt("Jede Person mit „Auto“ im Wochenplan braucht ein fahrbereites Fahrzeug mit gültigem TÜV, einen gültigen Führerschein und genug Plätze für ihre Gruppe.")}</div></Erklaerung>
           <div className="kf-lt-betraege" style={{ marginTop: 10 }} data-anker="fzbedarf-uebersicht">
             {uebersicht.map((w) => (
               <div key={w.montag} className={`kf-lt-b${w.offen ? "" : " frei"}`} data-kw={w.kw}>
@@ -163,7 +163,7 @@ function WochenRueckblick({ wochen, bedarf, data, fp, mitarbeiter, drole = "" })
     return (
       <section className="sec" key={m} data-anker="fzbedarf-rueckblick" data-montag={m}>
         <div className="sec-h"><span className="sec-t">{tt("KW")} {r.kw} · {tt("ab")} {datum(m)} {i === 1 ? <span className="kf-chip blau">{tt("Vorschau")}</span> : null}</span></div>
-        <div className="sec-b">
+        <div className="sec-b lange-liste">
           <div className="kf-lt-betraege">
             <div className={`kf-lt-b${r.bedarf.offen ? "" : " frei"}`}><span className="lbl" style={{ margin: 0 }}>{tt("Bedarf")}</span><b>{r.bedarf.gedeckt}/{r.bedarf.gesamt} {tt("gedeckt")}{r.bedarf.offen ? ` · ${r.bedarf.offen} ${tt("offen")}` : ""}</b></div>
             {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kilometer")}</span><b>{keinFalschesGruenAn() && lt && lt.gelesen === false ? (lt.laedt ? "…" : tt("nicht gelesen")) : <>{String(r.km).replace(".", ",")} km</>}</b></div>}

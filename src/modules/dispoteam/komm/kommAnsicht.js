@@ -40,11 +40,12 @@ export const QUICK = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "�
 /** KOMM-DESIGN-10 · masquage du bloc du haut (demande de Proprietaire) : la pastille du bouton = la somme des compteurs que le bloc
  *  masqué cache — rail (Chats, Mitteilungen, Postfach, Aufgaben, Anträge, Anforderung) et ligne « Archiviert ». La puce
  *  « Ungelesen N » répète Chats : comptée une fois. Rouge si une pastille cachée est rouge (Dringend non lu, Anforderung en retard). */
-export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = false, railFest = false } = {}) {
+export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = false, railFest = false, nurChats = false } = {}) {
   const n = (x) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Number(x) : 0);
   // 09.11 · A (a) : `railFest` valait « au bureau le rail reste visible ». Depuis §46 (kommRahmen.css:1540) le bouton masque le rail
   // à TOUTES les largeurs : KommTeam ne passe plus `railFest`, et la pastille porte bien la somme de ce qui est caché. Le drapeau
-  // reste pour l'écran qui garderait le rail (aucun aujourd'hui) — c'est la seule façon de ne RIEN perdre quand la barre est repliée.
+  // reste pour l'écran qui garderait le rail (aucun aujourd'hui) — c'est la seule façon de ne RIEN perdre quand la barre est repliée. `nurChats` (24.12., fix:team_chats_zahl_1224) :
+  if (nurChats) { const andere = n(zahl.bell) + n(zahl.post) + n(zahl.aufg) + n(zahl.antr) + n(zahl.outbox), summe = n(chatsU) + n(archivU); return { summe, rot: summe > 0 && !!dringend, andere, andereRot: n(zahl.outbox) > 0 }; }   // le nombre à côté de « Chats » = les chats ; le reste : un point sans nombre
   const summe = (railFest ? 0 : n(chatsU) + n(zahl.bell) + n(zahl.post) + n(zahl.aufg) + n(zahl.antr) + n(zahl.outbox)) + n(archivU);
   return { summe, rot: summe > 0 && (!!dringend || (!railFest && n(zahl.outbox) > 0)) };
 }
@@ -184,7 +185,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   if (Array.isArray(brett)) {
     const b = brett.reduce((x, a) => (!x || String(a && a.ts) > String(x.ts) ? a : x), null);
     zeilen.push({ id: FIX.brett, seite: "ma", art: "grp", titel: "Schwarzes Brett", farbe: GRP.brett, ikone: "pin", pin: true, ts: b ? b.ts : "", tm: b ? zeileZeit(b.ts, jetzt) : "",
-      wer: b && b.von ? b.von + ": " : "", pv: b ? "Aushang: " + (b.titel || "") : "Keine Aushänge", mein: false, u: 0, urg: false });
+      wer: b && b.von ? b.von + ": " : "", pv: b ? "Aushang: " + (b.titel || "") : nichtAllesGeladen("state:anschlaege") ? "gerade nicht lesbar" : "Keine Aushänge", mein: false, u: 0, urg: false });
   }
   // HOTFIX 13.11 (propriétaire : « le Sakra-Kanal doit aller également sur Team ») : le canal LN-Management ↔ Sakras, une ligne
   //  épinglée du côté Mitarbeiter, seulement quand KommTeam la passe (rôles du domaine « sakra », jamais en viewAs).
@@ -325,7 +326,7 @@ export function faelligAus(due, jetzt = Date.now()) {
   return plus(0);
 }
 import { bsNachStunden } from "./kommNachStunden.js";   // AUTO-KOMM (14.12) : concept §5/§6, listes par heures en jeu
-import { berlinTeile, berlinTagPlus } from "../../../lib/dates.js";
+import { berlinTeile, berlinTagPlus } from "../../../lib/dates.js"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js";
 
 /** « 8 Dispo · 12 Baustelle · alle sehen alles » (en-tête de Alle Mitarbeiter, maquette). */
 /** 09.11 · Vollbild ⑥ (capture de prod de Proprietaire : « I., O., A., … ») : la ligne des membres d'un groupe. Le prénom de chacun (le premier

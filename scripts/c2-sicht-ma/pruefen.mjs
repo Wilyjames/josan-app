@@ -39,7 +39,9 @@ export const MA_WURZELN = Object.freeze([
   "src/modules/maTeamB1/TeamMaB1.jsx",                 // Team
   "src/modules/chat/components/MaChatSchichten.jsx",   // fils de Schicht
 ]);
-const NIE_DURCH = /(^|\/)legacy\/App\.jsx$/;           // App.jsx monte tout pour tous : jamais traversé
+// App.jsx monte tout pour tous : jamais traversé. planspielFassung/vorbereiten/anstoss.js (24.12) : appelé par la coque commune, il s'arrête avant tout chargement
+// quand le compte n'a pas de profil du bureau (banc vorbereiten.test.js, « ein Mitarbeiter ») ; ses imports, tous à la demande, ne sont donc jamais ceux d'un Mitarbeiter.
+const NIE_DURCH = /(^|\/)(legacy\/App\.jsx|planspielFassung\/vorbereiten\/anstoss\.js)$/;
 
 // ── Motifs relevés ───────────────────────────────────────────────────────────────────────────────────────────────
 export const GARDEN = Object.freeze({

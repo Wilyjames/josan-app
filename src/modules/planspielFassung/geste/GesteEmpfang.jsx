@@ -101,11 +101,13 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
     </dialog>, document.body);
 }
 
+/** Le choix venait d'un autre écran de l'app : on y retourne, sauf si la personne est déjà partie ailleurs. */
+function heim(pfad, w = window) { try { if (!/^\/mein_zwilling(\/|$)/.test(w.location.pathname)) return; w.history.replaceState(w.history.state, "", pfad); w.dispatchEvent(new w.PopStateEvent("popstate", { state: null })); } catch { /* la vue reste */ } }
 /** Écoute la page ; une seule liste à la fois. */
 export default function GesteEmpfang({ porten = null }) {
   const [auf, setAuf] = useState(null), offen = useRef(null), stand = useRef("");
   const melden = useCallback((an, ruf, st, satz) => { stand.current = st; try { if (an) an.postMessage(antwort(ruf, st, satz), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
-  const oeffnen = useCallback((r, an) => { const x = { ...(r.ok ? { wahl: r.wahl } : { nein: r.grund }), an, ruf: r.ok ? r.wahl.ruf : "" }; offen.current = x; setAuf(x); if (r.ok) melden(an, x.ruf, "offen", "Die Liste ist in der App offen. Noch ist nichts passiert."); }, [melden]);
+  const oeffnen = useCallback((r, an) => { const x = { ...(r.ok ? { wahl: r.wahl } : { nein: r.grund }), an, ruf: r.ok ? r.wahl.ruf : "", zurueck: r.zurueck || null }; offen.current = x; setAuf(x); if (r.ok) melden(an, x.ruf, "offen", "Die Liste ist in der App offen. Noch ist nichts passiert."); }, [melden]);
   useEffect(() => {
     const hoeren = (e) => {
       if (!e.data || e.data.kanal !== KANAL || e.data.art !== "uebernehmen" || !vonDerSeite(e)) return;
@@ -122,8 +124,8 @@ export default function GesteEmpfang({ porten = null }) {
     const r = sp && ablageNehmen(sp); if (r) oeffnen(darfPlanspiel("simulieren") ? r : { ok: false, grund: NUR_ANSEHEN }, null);   // la page pleine est revenue dans l'app avec son choix
     return () => { marke(); window.removeEventListener("message", hoeren); };
   }, [oeffnen]);
-  const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Liste ist geschlossen. Nichts wurde geändert."); };
-  const weg = (satz) => { const x = offen.current; if (!x || x.nein) return; melden(x.an, x.ruf, "abgelehnt", satz); offen.current = { nein: satz }; setAuf({ nein: satz }); };
+  const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Liste ist geschlossen. Nichts wurde geändert."); if (x && x.zurueck) heim(x.zurueck); };
+  const weg = (satz) => { const x = offen.current; if (!x || x.nein) return; melden(x.an, x.ruf, "abgelehnt", satz); offen.current = { nein: satz, zurueck: x.zurueck }; setAuf({ nein: satz }); };
   if (!auf) return null;
   if (auf.nein) return <NurSatz satz={auf.nein} onZu={zu} />;
   return <GesteBlatt wahl={auf.wahl} porten={porten} onZu={zu} onWeg={weg} onStand={(st, satz) => melden(auf.an, auf.ruf, st, satz)} />;

@@ -21,32 +21,32 @@
     [
      331,
      441,
-     "Signalplan v2-1216 (planEintrag: Kanal sofort/digest/still, Träger aus profilVerteilung) und Haupteinstieg lesenSignale: wertet Schalterkarte aus, baut Signale (Plan oder REGEL_ANKER) und Ereignisse, sammelt nichtGemessen und Zählstand. Kein Schreiben, keine Stufe/Autonomie-Regler gelesen. · Nachgelesen 19.12 (Diff seit dc158d345f): F55 : EREIGNIS_ALT + chat_problem (einsatzleiter, projektmanager), nur bei zwilling:chat_ereignis_1219 (chatEreignisEin) ; AUS : « aus ». Rein. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Signalplan v2-1216 (planEintrag: Kanal sofort/digest/still, Träger aus profilVerteilung) und Haupteinstieg lesenSignale: wertet Schalterkarte aus, baut Signale (Plan oder REGEL_ANKER) und Ereignisse, sammelt nichtGemessen und Zählstand. Kein Schreiben, keine Stufe/Autonomie-Regler gelesen. · Nachgelesen 19.12 (Diff seit dc158d345f): F55 : EREIGNIS_ALT + chat_problem (einsatzleiter, projektmanager), nur bei zwilling:chat_ereignis_1219 (chatEreignisEin) ; AUS : « aus ». Rein. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/planspiel1215/lesen/wasWaere.js": {
-   "lignes": 302,
+   "lignes": 305,
    "tranches": [
     [
      1,
-     73,
-     "Kopf und Konstanten des Lesers Was wäre wenn: reine Vorschau ohne Speichern (PROBE), Tabellen der App werden vom Host in quellen.code gereicht (CODE_NOETIG), sonst nicht gemessen. GRAU: Lohn und Machbarkeit nie durchgespielt; Glied 6 (Freigabe) gesperrt. LEITUNG=master/chefin, NUR_GF=chefin als Einstellende."
+     74,
+     "Kopf und Konstanten des Lesers Was wäre wenn: reine Vorschau ohne Speichern (PROBE), Tabellen der App werden vom Host in quellen.code gereicht (CODE_NOETIG), sonst nicht gemessen. GRAU: Lohn und Machbarkeit nie durchgespielt; Glied 6 (Freigabe) gesperrt. LEITUNG=master/chefin, NUR_GF=chefin als Einstellende. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     74,
-     165,
+     75,
+     166,
      "sollEintrag: rechnet sollJeGliederVoll vorher/nachher für Gesten ersetzen/bestaetigen/zuruecksetzen (Glied 1 Vertrag, Glied 6 grau). fristEintrag: fristGefunden mit Probe-Frist (Lohn-Element grau). vertretungEintrag: Matrix vorher/nachher, Lohn-Profil grau. Alles nur Anzeige, nichts geschrieben. · Nachgelesen 19.12 (Diff seit dc158d345f): CORRECTIF 19.12 (PLANSPIEL-2) : die Sätze von « Was wäre, wenn? » nennen die Wirkung statt vorher → nachher zu wiederholen (Ziele, Frist, Vertretung, Selbst). Rein, nur Texte."
     ],
     [
-     166,
-     249,
+     167,
+     250,
      "selbstEintrag: Vorschau Selbstständigkeitsstufe 1..5 aus zwilling_selbststaendigkeit_lesen (vorschau, vorschauSatz), Bereich Lohn fest 'immer Stufe 1', nur Chefin darf. netzEintrag: entwurfAuswerten + simuliereEinstellung über 28 Tage, Lohn-Elemente (elementSchutz paie) grau. hebelEintraege: Hebel je Ziel, Wirkung stets 'nicht gemessen', Lexoffice nie automatisch. · Nachgelesen 19.12 (Diff seit dc158d345f): CORRECTIF 19.12 (PLANSPIEL-2) : die Sätze von « Was wäre, wenn? » nennen die Wirkung statt vorher → nachher zu wiederholen (Ziele, Frist, Vertretung, Selbst). Rein, nur Texte."
     ],
     [
-     250,
-     302,
-     "lesenWasWaere: verteilt Versuche (soll/fristen/vertretung/selbst/netz) auf Eintrag-Funktionen, ohne Versuche offene Vertretungsvorschläge (ohne Lohn), Hebel und graue Einträge; darfEinstellen nach stellt-Liste. Reexport vorschlagFuer. Keine Schreibwirkung."
+     251,
+     305,
+     "lesenWasWaere: verteilt Versuche (soll/fristen/vertretung/selbst/netz) auf Eintrag-Funktionen, ohne Versuche offene Vertretungsvorschläge (ohne Lohn), Hebel und graue Einträge; darfEinstellen nach stellt-Liste. Reexport vorschlagFuer. Keine Schreibwirkung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -61,22 +61,22 @@
    ]
   },
   "src/modules/zwillingMa/ZwillingMaAnsicht.jsx": {
-   "lignes": 185,
+   "lignes": 184,
    "tranches": [
     [
      1,
-     69,
-     "Kopf, lokales CSS zwma- mit Haus-Tokens, zwmaStilEinsetzen setzt Style-Tag, geheZu navigiert per pushState+popstate zum Schirm einer Geste (Shell prüft Recht). Kein Datenschreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     68,
+     "Kopf, lokales CSS zwma- mit Haus-Tokens, zwmaStilEinsetzen setzt Style-Tag, geheZu navigiert per pushState+popstate zum Schirm einer Geste (Shell prüft Recht). Kein Datenschreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     70,
-     133,
+     69,
+     132,
      "FadenZeile/BereichKarte/ZwillingMaDarstellung: rendern Fäden (wer am Zug, seit, Einbehalt-Betrag, Blockiert-Grund, Geste als Link), Chips bei dir/beim Büro/blockiert, Kettenbrüche nur in Bürosicht. maKetteOhneLohnwort filtert Lohnwörter in MA-Sicht (Schlüssel ma:mein_zwilling_sichtbar_1214). Nur Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     134,
-     185,
-     "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 05920ee298f) ; le contenu du changement n'est pas relu ici."
+     133,
+     184,
+     "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -636,7 +636,7 @@
     [
      1,
      70,
-     "planSchichten: jede Schicht des Wochenplans mit ISO-Tag, Ende (schichtEnde Berlin, Mitternacht), Stunden aus net, geplant/bestätigt, Durchführung mit Zeit/Akteur aus state:durchfuehrung, LN-Stand aus state:ln. Importiert weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Rein."
+     "planSchichten: jede Schicht des Wochenplans mit ISO-Tag, Ende (schichtEnde Berlin, Mitternacht), Stunden aus net, geplant/bestätigt, Durchführung mit Zeit/Akteur aus state:durchfuehrung, LN-Stand aus state:ln. Importiert weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Rein. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -846,32 +846,32 @@
     [
      1,
      62,
-     "Kopf 'Mein Regelkreis' (zwilling:profil_regelkreis_1213) auf der Lage jedes Profils, Stand-Texte und CSS zpr-*. Nur Darstellung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Kopf 'Mein Regelkreis' (zwilling:profil_regelkreis_1213) auf der Lage jedes Profils, Stand-Texte und CSS zpr-*. Nur Darstellung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      63,
      127,
-     "ProfilRegelkreis: profilRegelkreis(drole, kompass) → Ziele mit Stand, blockierte Stunden (geschätzt 8 Std./Schicht), bis 3 Aktionen nach freigegebenen Stunden als Navigation (onGehZu), 'Alles erledigt' nur wenn wahr; RegelkreisFrische unter concept_reste; Premium-Variante. Kein Schreiben, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "ProfilRegelkreis: profilRegelkreis(drole, kompass) → Ziele mit Stand, blockierte Stunden (geschätzt 8 Std./Schicht), bis 3 Aktionen nach freigegebenen Stunden als Navigation (onGehZu), 'Alles erledigt' nur wenn wahr; RegelkreisFrische unter concept_reste; Premium-Variante. Kein Schreiben, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/zwillingRegler/etape4/profilRegelkreis.js": {
-   "lignes": 183,
+   "lignes": 185,
    "tranches": [
     [
      1,
-     92,
-     "Schlüssel zwilling:profil_regelkreis_1213; GLIEDER 1..7, BEDINGUNGEN; PROFIL_REGELKREISE: 15 Profile mit Rolle, Glied/Bedingung und Startzielen Kap. 11, je Ziel messende Regeln (leer = nicht messbar). Profil lohn: 'Die Lohnberechnung ändert der Zwilling nie' (nur Text, Ziele über Regelcodes monat_nicht_abschliessbar/lohn_ist_abweichung). Reine Tabelle."
+     94,
+     "Schlüssel zwilling:profil_regelkreis_1213; GLIEDER 1..7, BEDINGUNGEN; PROFIL_REGELKREISE: 15 Profile mit Rolle, Glied/Bedingung und Startzielen Kap. 11, je Ziel messende Regeln (leer = nicht messbar). Profil lohn: 'Die Lohnberechnung ändert der Zwilling nie' (nur Text, Ziele über Regelcodes monat_nicht_abschliessbar/lohn_ist_abweichung). Reine Tabelle. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     93,
-     128,
+     95,
+     130,
      "STUNDEN_JE_FALL Pauschale 8 h je Fall (geschätzt), stundenVon: echte Stunden sonst Pauschale, unter fix:stundenkette_wahrheit_1213 keine Pauschale (null). Rein."
     ],
     [
-     129,
-     183,
-     "profilRegelkreis: Ziele je Profil aus Kompass (erreicht/abweichung/nicht_gemessen/nicht_messbar), fremde Regeln über regelkreisLesen der Gesamtdatei (gesamt), Stunden mit hotfixChiffresZwilling1215, bis 3 Aktionen nach Stunden, alleWahr nur wenn alle Ziele erreicht; gliedText, regelnDesProfils, regelkreisRuhig. Reine Auswertung, keine Autonomie."
+     131,
+     185,
+     "profilRegelkreis: Ziele je Profil aus Kompass (erreicht/abweichung/nicht_gemessen/nicht_messbar), fremde Regeln über regelkreisLesen der Gesamtdatei (gesamt), Stunden mit hotfixChiffresZwilling1215, bis 3 Aktionen nach Stunden, alleWahr nur wenn alle Ziele erreicht; gliedText, regelnDesProfils, regelkreisRuhig. Reine Auswertung, keine Autonomie. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

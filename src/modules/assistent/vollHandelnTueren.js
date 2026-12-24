@@ -19,6 +19,7 @@
 //  AUS : `mitVollTueren` rend `tueren` lui-même, `szenarioNachrechnen` rend `null` sans aucun appel, et aucun geste
 //  « auftrag » n'existe (formulierung ne les crée que sous la clé).
 // ============================================================
+import { ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt, codeIstUrteil } from "../../lib/antwortSpur.js";
 import { vollHandelnAn, gesteBefehl, REFUS_RECHT, auftragZeile } from "../../lib/assistent/wissen/vollHandeln.js";
 import { darfSzenario, szenarioMitVorschau } from "../../lib/assistent/wissen/szenario.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
@@ -64,6 +65,8 @@ export async function jaMessen({ auftrag = null, lauf = null, ausgang = null } =
   } catch { return { ok: false, grund: "fehler" }; }
 }
 
+/** 24.12 : ces portes rendent { fehler, code } sans lever ; une écriture sans réponse n'est pas un refus. */
+const stumm = (r, ab) => (!r || r.fehler) && !codeIstUrteil(r && r.code) && spurJetzt() > ab;
 /** ② Les portes du livre des ordres, sous la clé. `rpc` : bancs et scène. */
 export function mitVollTueren(tueren, { rpc = null } = {}) {
   if (!tueren || typeof tueren !== "object" || !vollHandelnAn()) return tueren;
@@ -71,7 +74,7 @@ export function mitVollTueren(tueren, { rpc = null } = {}) {
     ...tueren,
     [SZENARIO_TUER]: async ({ titel, art, modus, eingaben } = {}) => {
       const { p, refusText } = await porten(rpc);
-      const r = await p.speichern({ titel, art, modus, eingaben });
+      const ab = spurJetzt(); const r = await p.speichern({ titel, art, modus, eingaben }); if (stumm(r, ab)) return { ok: false, refus: ANTWORT_FEHLT };
       if (!r || r.fehler) return { ok: false, refus: { code: String((r && r.code) || "fehler"), text: refusText(r) } };
       return { ok: true, id: r.id || null, modus };
     },
@@ -79,7 +82,7 @@ export function mitVollTueren(tueren, { rpc = null } = {}) {
       const id = ergebnis && ergebnis.id;
       if (!id) return { ok: false, refus: { code: "ohne_id", text: "Das Szenario ist nicht bekannt; es wird nichts verworfen." } };
       const { p, refusText } = await porten(rpc);
-      const r = await p.verwerfen(id);
+      const ab = spurJetzt(); const r = await p.verwerfen(id); if (stumm(r, ab)) return { ok: false, refus: ANTWORT_FEHLT };
       if (!r || r.fehler) return { ok: false, refus: { code: String((r && r.code) || "fehler"), text: refusText(r) } };
       return { ok: true, id };
     },

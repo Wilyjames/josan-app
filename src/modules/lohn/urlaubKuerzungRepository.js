@@ -5,7 +5,7 @@
 //  `lohn.urlaubkuerzung_entscheiden`, le mois ouvert. Le serveur juge les deux
 //  dernières à nouveau (migration B5). Un refus s'écrit (`zugriff_verweigert`).
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
@@ -25,7 +25,7 @@ async function gardes({ drole, monat, porte }) {
   }
   if (clean(monat)) {
     const { abschlussRepository } = await import("../abschluss/repository.js");   // dynamique : aucun import statique lohn ↔ abschluss de plus
-    if (await abschlussRepository.istGeschlossen(monat)) throw new Error(`Der Monat ${monat} ist geschlossen.`);
+    if (await abschlussRepository.istGeschlossen(monat)) throw zuFehler(`Der Monat ${monat} ist geschlossen.`);
   }
 }
 

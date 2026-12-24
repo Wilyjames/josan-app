@@ -91,7 +91,7 @@ describe("ein Knopf führt nie vor eine geschlossene Tür", () => {
   });
   it("„Alle Aufgaben“ geschlossen: die eigenen Aufgaben ; sonst die Lage, und wer es öffnen kann", () => {
     const r = alle("lnb", { FILES: { lnb: { faelle: [{ id: "aufgabe_ueberfaellig:t9", regel: "aufgabe_ueberfaellig", schwere: "orange", text: "LN nachfordern", tag: "2030-01-08" }] } } })[0]; expect(r).toMatchObject({ geste: "Meine Aufgaben öffnen", ziel: { view: "todos", pfad: "/todos", text: "Meine Aufgaben öffnen" } });
-    const f = alle("material", { FILES: { material: { faelle: [{ id: "fahrzeug_tuev_laeuft_ab:f1", regel: "fahrzeug_tuev_laeuft_ab", schwere: "rot", text: "TÜV", tag: "2030-01-09" }] } } })[0]; expect(f).toMatchObject({ geste: "Zur Lage", ziel: { pfad: "/lage" } }); expect(f.warumDu).toMatch(/Öffnen kann es: (?!Geschäftsführung|Administrator)/);
+    const f = alle("material", { FILES: { material: { faelle: [{ id: "fahrzeug_tuev_laeuft_ab:f1", regel: "fahrzeug_tuev_laeuft_ab", schwere: "rot", text: "TÜV", tag: "2030-01-09" }] } } })[0]; expect(f).toMatchObject({ geste: "Fall öffnen", ziel: { pfad: "/lage" } }); expect(f.warumDu).toMatch(/Öffnen kann es: (?!Geschäftsführung|Administrator)/);
   });
 });
 
@@ -233,8 +233,17 @@ describe("Worte, Ziele, Zeit, Schlüssel", () => {
     for (const w of Object.values(WORTE)) expect(`${w.thema} ${w.was} ${w.folge} ${w.geste}`).not.toMatch(/[;—]|Netz|Radar|Kompass|Eskalation/);
   });
   it("der Knopf öffnet die Schicht selbst", () => {
+    expect(zielVon({ regel: "nachweis_laeuft_ab", tag: "2027-01-04" }, "teamleiter").pfad).toBe("/plan/kw1-2027");   // une Schicht de la semaine prochaine n'ouvre pas la semaine en cours
     expect(zielVon({ regel: "schicht_problem", sid: "07.01-13.01.30_3_3_0", tag: "2030-01-10" }, "einsatzleiter").pfad).toMatch(/^\/plan\/kw0?2-2030\/kasten-3$/);
     expect(zielAusGeste({ ziel: "/?ort=%2Ffzzuord" }).view).toBe("fzzuord"); expect(zielAusGeste({ ziel: "https://x.invalid/?ort=//boese" })).toBe(null); expect(zielAusGeste(null)).toBe(null);
+  });
+  it("der Knopf öffnet die Sache selbst: Rechnung, Kasten, Woche der Anfrage, Rechte (MA-2, 23.12.)", () => {
+    const re = { regel: "rechnung_ueberfaellig", ziel: "finanzen", baustelle: "Aort" }, eine = (p, f) => wasLiegtBei({ profil: p, teile: { FILES: { [p]: { faelle: [{ schwere: "rot", text: "x", ...f }] } } }, jetzt: "2030-01-09T10:00:00Z" }).eintraege[0];
+    expect(zielVon(re, "chefin")).toMatchObject({ view: "ln", unteransicht: "rechnung" }); expect(eine("chefin", { id: "rechnung_ueberfaellig:1", ...re }).geste).toBe("Rechnung öffnen");
+    expect(zielVon(re, "statistiker")).toMatchObject({ view: "rentab", anker: "pm-rentabilitaet" }); expect(eine("statistiker", { id: "rechnung_ueberfaellig:1", ...re }).geste).toBe("Baustelle ansehen");
+    expect(zielVon({ regel: "rechnung_fehlt", id: "rechnung_fehlt:21.09-27.09.26|4", tag: "2026-09-23" }, "master").pfad).toBe("/plan/kw39-2026/kasten-4");
+    expect(zielVon({ regel: "kraftstoff_offen" }, "kraftstoff", "2026-12-23").pfad).toBe("/fuel/kw52-2026"); expect(zielVon({ regel: "kraftstoff_offen", tag: "2026-09-23" }, "kraftstoff", "2026-12-23").pfad).toBe("/fuel/kw39-2026"); expect(zielVon({ regel: "kraftstoff_offen" }, "kraftstoff").pfad).toBe("/fuel");
+    expect(zielVon({ regel: "traeger_ohne_recht" }, "master")).toMatchObject({ view: "stamm", anker: "stammdaten.alle_rechte" });
   });
   it("Datum in Berlin, TT.MM.JJJJ", () => { expect(wannText("2030-01-09T23:30:00.000Z")).toBe("Do 10.01.2030, 00:30 Uhr"); expect(wannText(null, "05.10.26")).toBe("Mo 05.10.2026"); expect(isoTag("unklar")).toBe(null);
     expect(berlinInstant("2030-01-09T21:00")).toBe("2030-01-09T20:00:00.000Z"); expect(berlinInstant("2030-07-09T21:00")).toBe("2030-07-09T19:00:00.000Z"); });

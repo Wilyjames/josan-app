@@ -23,7 +23,7 @@ export const SEED = path.join(process.cwd(), "supabase", "seed.sql");
 // scripts/lib/migrations-bootstrap.mjs — la même que db-test, db-apply et
 // db-manifest. Une seule copie : deux bancs mesurent la même base.
 export { SUPABASE_DEKOR as DECOR, ohneSupabaseExtension, VORHER } from "../../../../scripts/lib/migrations-bootstrap.mjs";
-import { ohneSupabaseExtension, VORHER } from "../../../../scripts/lib/migrations-bootstrap.mjs";
+import { ohneSupabaseExtension, VORHER, nachher } from "../../../../scripts/lib/migrations-bootstrap.mjs";
 
 /** Les migrations, dans l'ordre, avec les deux que `VORHER` reordonne. */
 export function migrationsListe() {
@@ -47,10 +47,21 @@ export async function spielenOhne(db, f) {
   try { await spielen(db, f); await db.exec("commit"); }
   catch (e) {
     await db.exec("rollback");
-    const c = e.cause && e.cause.code, selbst = f >= STRENG_AB && (c === "P0001" || c === "55000");   // la migration s'est refusée elle-même (raise)
+    const c = e.cause && e.cause.code, selbst = f >= STRENG_AB && (c === "P0001" || c === "55000" || c === "P0002");   // la migration s'est refusée elle-même (raise) ; P0002 (24.12) : « into strict » n'a pas trouvé la fonction d'une migration absente de ce monde (658000 sans 661000)
     if (!selbst && !/does not exist/.test(String(e.message || e))) throw e;
     (db.ausgelassen = db.ausgelassen || []).push(String(e.message || e));
   }
+}
+
+/** 24.12.2026 (A5) — UN MONDE RACCOURCI (un banc retire une migration pour mesurer « avant ») : une migration écrite DEPUIS, qui s'appuie sur
+ *  celle qui manque, ne peut pas s'y poser. Elle est annulée ENTIÈRE et sautée, comme le fait déjà droits-fuites/_basis.js ; rend `false`.
+ *  Deux refus seulement comptent : un objet qui n'existe pas (42883, 42P01, 42703, 42704), ou la garde écrite dans la migration (P0001 : « fehlt »,
+ *  « steht nicht wie erwartet », « anderen Text als erwartet »). Toute autre erreur remonte. Un monde COMPLET passe par `spielen`, sans filet. */
+export const FEHLT_IM_KURZEN_MONDE = (e) => { const c = (e && e.cause) || e || {}; return ["42883", "42P01", "42703", "42704"].includes(c.code) || (c.code === "P0001" && /fehlt|steht nicht wie erwartet|anderen Text als erwartet/.test(String(c.message))); };
+export async function spielenImKurzenMonde(db, f) {
+  await db.exec("begin");
+  try { await spielen(db, f); await db.exec("commit"); return true; }
+  catch (e) { await db.exec("rollback"); if (FEHLT_IM_KURZEN_MONDE(e)) return false; throw e; }
 }
 
 /** LES DROITS DE TABLE QUE SUPABASE POSE PAR DEFAUT, et que les migrations ne

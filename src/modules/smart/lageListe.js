@@ -11,14 +11,15 @@
 // ============================================================
 import { wasLiegtBei } from "../zwillingNeu/kern/liste.js"; import { zahlenVon } from "../zwillingNeu/kern/bestand.js";
 import { teileAusApp } from "../zwillingNeu/kern/teile.js";
+import { gruppeVon } from "../zwillingNeu/kern/info.js";
+import { berlinJetzt } from "../zwillingNeu/kern/zeit.js";
+import { GRUPPEN } from "../gemeinsam/info/info.js";
 import { zustandStand } from "../zwillingZustand/zustand.js";
 import { wocheMitTag } from "../../lib/smart/startTag.js";
 import { DIMENSION, DIMENSIONEN, dimensionVonRegel } from "../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND, BEIFAHRER_MAX, fremderSatz, gleicheZusammen } from "../../lib/smart/beifahrer.js";
 import { erfahrungSaetze } from "../../lib/smart/erfahrungSaetze.js";
 import { HORIZONT, horizontVon } from "../../lib/smart/lage.js";
-import { leerSatz, nichtAllesGeladen } from "../../lib/planUngelesen.js";
-import { absageText } from "./absageHeute.js";
 import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
 
 export const lageNeuAn = () => zwillingEinsAn();
@@ -47,6 +48,48 @@ export function dimensionVon(e) {
   if (e.art === "ablauf") return DIMENSION.KETTE;
   const d = dimensionVonRegel(e.regel);
   return e.art === "fall" && d.id === DIMENSION.KOMPASS ? DIMENSION.ZWILLING : d.id;
+}
+
+/**
+ *  LA PREMIÈRE VUE (INFO-STANDARD § 2) : la même liste, rangée par urgence ; une cause = une ligne.
+ *  Même cause : la même règle, la même phrase, la même raison, le même porteur. La ligne porte le nombre et s'ouvre sur chaque chose.
+ *  `vorn` : trois à cinq lignes, celles qui portent les cinq choses choisies par la liste commune (`liste.vorn`), puis les suivantes. Ce que la personne porte elle-même d'abord, dans l'ordre de la liste.
+ *  Rend [{ k, titel, anzahl, ursachen: [{ id, eintraege, vorn }] }], sans groupe vide ; la somme des `anzahl` = `liste.eintraege.length`.
+ */
+export const START_MIN = 3, START_MAX = 5;
+export function lageStart(liste, jetzt) {
+  const heute = berlinJetzt(jetzt).tag, alle = L(liste.eintraege), gewaehlt = new Set(L(liste.vorn).flatMap((e) => (L(e.ids).length ? e.ids : [e.id]))), m = new Map();
+  for (const e of [...alle.filter((x) => x.meins !== false), ...alle.filter((x) => x.meins === false)]) {
+    const k = gruppeVon(e, heute), id = [k, e.regel, e.was, e.warum, e.warumDu].map(s).join("|"), u = m.get(id);
+    if (u) u.eintraege.push(e); else m.set(id, { id, k, eintraege: [e], vorn: false });
+  }
+  const gruppen = GRUPPEN.map(([k, titel]) => { const ursachen = [...m.values()].filter((u) => u.k === k); return { k, titel, anzahl: ursachen.reduce((n, u) => n + u.eintraege.length, 0), ursachen }; }).filter((g) => g.anzahl);
+  const reihe = gruppen.flatMap((g) => g.ursachen), an = (l, max) => { for (const u of l) if (!u.vorn && reihe.filter((x) => x.vorn).length < max) u.vorn = true; };
+  an(reihe.filter((u) => u.eintraege.some((e) => L(e.ids).concat(e.id).some((x) => gewaehlt.has(x)))), START_MAX); an(reihe, START_MIN);
+  return gruppen;
+}
+/** Les lieux (ou personnes) d'une cause, chacun une fois : « A, B und 3 weitere ». */
+export function orteText(eintraege, max = 2) {
+  const o = [...new Set(eintraege.map((e) => s(e.wo)).filter(Boolean))], mehr = o.length - max;
+  return mehr > 0 ? `${o.slice(0, max).join(", ")} und ${mehr} ${mehr === 1 ? "weitere Stelle" : "weitere Stellen"}` : o.join(", ");
+}
+/** Quarante lignes « Musterstadt Gbf, Mi 23.12. » ne se distinguent pas : même lieu, même personne, même jour, même geste = une ligne avec son nombre. Rend [{ e, n }] ; la somme des n = le nombre de la cause. */
+export function stellenVon(eintraege) {
+  const m = new Map();
+  for (const e of eintraege) { const k = s(e.wo) || s(e.person) ? [e.wo, e.person, e.wann, e.bis, e.geste, e.ziel && e.ziel.view].map(s).join("|") : e.id, x = m.get(k); if (x) x.n += 1; else m.set(k, { e, n: 1 }); }
+  return [...m.values()];
+}
+/** La situation en une ou deux phrases : la journée d'après le plan (`tag` = dispoHeute ; null = pas lue : cela se tait, la liste dit ce qui manque), puis ce qui presse. */
+export function lageSatz(gruppen, tag = null) {
+  const n = (k) => (gruppen.find((g) => g.k === k) || { anzahl: 0 }).anzahl, jetzt = n("jetzt"), heute = n("heute"), aus = [];
+  if (tag && tag.plan) {
+    if (!tag.schichten) aus.push("Heute ist niemand eingeplant.");
+    else { const b = tag.baustellen.length; aus.push(`Heute ${tag.leute === 1 ? "arbeitet 1 Person" : `arbeiten ${tag.leute} Personen`} auf ${b === 1 ? "einer Baustelle" : `${b} Baustellen`}${tag.unbestaetigt ? `, ${tag.unbestaetigt === 1 ? "eine Schicht ist" : `${tag.unbestaetigt} Schichten sind`} noch nicht bestätigt.` : ", alle Schichten sind bestätigt."}`); }
+  }
+  if (jetzt) aus.push(`${jetzt === 1 ? "Eine Sache ist" : `${jetzt} Sachen sind`} schon überfällig.`);
+  if (heute) aus.push(`${heute === 1 ? "Eine Sache ist" : `${heute} Sachen sind`} heute noch zu retten.`);
+  if (!jetzt && !heute && gruppen.length) aus.push("Heute muss nichts mehr gerettet werden.");
+  return aus.join(" ");
 }
 
 /** Heute, diese Woche, dieser Monat : chaque chose une fois, dans l'ordre de la liste ; sans date, à part. */
@@ -112,8 +155,8 @@ export function zusatzVon(view, { planSaetze, lektionen, baustellen } = {}) {
 /** Le bouton J : le compte de la liste, le même sur chaque écran que dans la Lage. `anderswo` : combien ne se règlent pas ici. Pas lu : pas de nombre. */
 export function knopfVon(liste, band) {
   if (!band || !band.gelesen) return { gelesen: false, zahl: null, dringend: null, anderswo: null, beifahrer: band };
-  const z = zahlenVon(liste, (e) => SCHWERE(e) === "rot");   // S5, 24.12 : les lignes du Kompass, comme la Lage, et ce qu'il ne connaît pas
-  return { gelesen: true, zahl: z.offen, dringend: z.rot, weitere: z.weitere || 0, anderswo: band.grund === BEIFAHRER_GRUND.KOMPASS_HIER ? 0 : band.anderswo, beifahrer: band };
+  const z = zahlenVon(liste, (e) => SCHWERE(e) === "rot");   // S5, 24.12 : les cas du Kompass, comme la pastille du menu ; le titre dit aussi les lignes, comme la Lage
+  return { gelesen: true, zahl: z.faelle ?? z.offen, ...(z.faelle === undefined ? {} : { zeilen: z.offen }), dringend: z.rot, weitere: z.weitere || 0, anderswo: band.grund === BEIFAHRER_GRUND.KOMPASS_HIER ? 0 : band.anderswo, beifahrer: band };
 }
 
 /** « Später » : un report par fait que la ligne couvre (Z0, `eintrag.spaeter`) ; un fait qui change fait revenir la chose. */

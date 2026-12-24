@@ -24,6 +24,7 @@ import { spaeterInGruppen } from "./wochenNachlesen1223.js"; import { lesungGefa
 
 const FEHLER = new Map();          // key → { key, am, status, roh }
 const HOERER = new Set();
+const ABGELEHNT = new Map();       // MA-1 24.12 : key → { fehler, fragen } — leer angekommen, weil das Konto nicht lesen darf (lib/leseAbgelehnt.js). Nie im Band.
 const VON_UNS_IM_BAND = new Set();
 let leser = null;
 
@@ -207,12 +208,12 @@ const melden = () => { const l = leseFehlerListe(); for (const f of HOERER) { tr
 const online = () => { try { return typeof navigator === "undefined" || navigator.onLine !== false; } catch { return true; } };
 
 /** Eine Lesung von `key` ist gefallen. Der Originaltext bleibt für die Diagnose. */
-export function leseFehlerMelden(key, e) {
+export function leseFehlerMelden(key, e, kopie = false) {
   const k = grund(key);
   if (!k) return;
   lesungGefallenMerken();
   const neu = !FEHLER.has(k);
-  FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || ""), kurz: leseFehlerVoruebergehend(e) });
+  FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || ""), kurz: leseFehlerVoruebergehend(e), kopie: kopie === true });
   if (online() && !VON_UNS_IM_BAND.has(k)) { if (profilFehlt()) VOR_PROFIL.add(k); else if (gnadeGilt() && leseFehlerVoruebergehend(e) && (!GNADE_NACHLESEN.has(k) || netzGeradeZurueck())) { if (!GNADE_NACHLESEN.has(k)) inGnade(k); } else insBand(k); }   // HOTFIX 10.11 : vor dem Profil gemerkt, nicht gemeldet · TRAIN 37 (lesen:fehler_gnade) : vorübergehend → einmal neu lesen, erst dann das Band
   if (neu) melden();
 }
@@ -228,14 +229,27 @@ export function leseFehlerFrei(key) {
 
 export const leseFehlerListe = () => [...FEHLER.values()];
 
+/** Die Vermerke « abgelehnt » (gleiche Form wie ein Lesefehler). */
+export const abgelehnte = () => [...ABGELEHNT.values()].map((a) => a.fehler);
+/** Leer, weil abgelehnt : `fragen` fragt den Server noch einmal (« Erneut laden ») ; `null` nimmt den Vermerk weg. */
+export function leseAblehnungSetzen(key, fragen) {
+  const k = grund(key), alt = ABGELEHNT.get(k);
+  if (!k || (!fragen && !alt)) return;
+  if (!fragen) ABGELEHNT.delete(k); else ABGELEHNT.set(k, { fragen, fehler: alt ? alt.fehler : { key: k, am: Date.now(), status: 403, roh: "abgelehnt", kurz: false, kopie: false, abgelehnt: true } });
+  if (!fragen || !alt) melden();
+}
+
 /** Der Fehler zu einem der Schlüssel (`string` oder Liste ; `*` am Ende = Familie), sonst `null`. */
 export function leseFehlerFuer(keys) {
   const liste = (Array.isArray(keys) ? keys : [keys]).filter((k) => typeof k === "string" && k).map(grund);
-  if (!liste.length || !FEHLER.size) return null;
-  for (const f of FEHLER.values())
+  if (!liste.length || !(FEHLER.size || ABGELEHNT.size)) return null;
+  for (const f of [...FEHLER.values(), ...abgelehnte()])
     if (liste.some((k) => (k.endsWith("*") ? f.key.startsWith(k.slice(0, -1)) : f.key === k))) return f;
   return null;
 }
+
+/** MA-1 24.12 : gefallen UND keine Kopie auf dem Gerät — der Schirm hält nur den leeren Vorgabewert, jede « 0 » daraus ist erfunden. */
+export const leseFehlerOhneKopie = (keys) => { const l = [].concat(keys).map(grund); for (const f of [...FEHLER.values(), ...abgelehnte()]) if (!f.kopie && l.includes(f.key)) return f; return null; };
 
 weltFehlerFrageSetzen((k) => leseFehlerFuer([k]));
 
@@ -258,13 +272,14 @@ export function leseFehlerLeserSetzen(fn) { leser = typeof fn === "function" ? f
 export async function leseFehlerErneut(keys, danach) {
   const muster = keys == null ? null : (Array.isArray(keys) ? keys : [keys]).filter((k) => typeof k === "string" && k).map(grund);
   const passt = (fk) => !muster || muster.some((g) => (g.endsWith("*") ? fk.startsWith(g.slice(0, -1)) : fk === g));
-  const ziel = leseFehlerListe().map((f) => f.key).filter(passt);
+  const ziel = [...new Set([...leseFehlerListe(), ...abgelehnte()].map((f) => f.key))].filter(passt);
   const spaeter = spaeterInGruppen(ziel, !!relesen), einzeln = (l) => (leser ? Promise.all(l.map((k) => Promise.resolve().then(() => leser(k, null)).catch(() => null))) : null);   // K11 23.12 (perf:wochen_nachlesen_1223, AUS : tout d'abord, comme avant)
   await einzeln(ziel.filter((k) => !spaeter.has(k)));
   if (relesen && ziel.length) { try { await relesen(ziel); } catch { /* der Stand bleibt sichtbar */ } }
   if (spaeter.size) await einzeln([...spaeter].filter((k) => FEHLER.has(k)));
+  await Promise.all([...ABGELEHNT].filter(([k]) => ziel.includes(k)).map(([, a]) => Promise.resolve().then(a.fragen).catch(() => null)));
   if (typeof danach === "function") { try { await danach(ziel); } catch { /* der Schirm entscheidet */ } }
-  return leseFehlerListe().some((f) => passt(f.key));
+  return [...leseFehlerListe(), ...abgelehnte()].some((f) => passt(f.key));
 }
 
 /** Nur für Bänke. */
@@ -273,5 +288,5 @@ export function _leseFehlerVergessen() {
   for (const k of VON_UNS_IM_BAND) { try { quelleWiederDa(k); } catch { /* */ } }
   for (const k of [...GNADE.keys()]) gnadeAus(k); GNADE_NACHLESEN.clear();
   if (RUNDE.uhr) clearTimeout(RUNDE.uhr); Object.assign(RUNDE, { bis: 0, n: 0, uhr: null, laeuft: false });
-  VON_UNS_IM_BAND.clear(); VOR_PROFIL.clear(); FEHLER.clear(); melden();
+  VON_UNS_IM_BAND.clear(); VOR_PROFIL.clear(); FEHLER.clear(); ABGELEHNT.clear(); melden();
 }

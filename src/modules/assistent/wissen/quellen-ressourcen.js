@@ -11,6 +11,7 @@
 // Ce qui touche à la paie ou à la santé ne passe pas : les comptes et
 // Lohnabzüge du Kraftstoff sont retirés, les pièces « medizinisch » aussi.
 import { ansichtenVon } from "../../../lib/roles.js";
+import { planbarFrageAn } from "../../../lib/assistent/wissen/planbar1224.js";
 
 const darf = (ctx, ansichten) => {
   let menu = [];
@@ -67,7 +68,7 @@ export const QUELLEN = {
     if (!d || !Array.isArray(d.maDokumente) || !Array.isArray(d.dokumentTypen)) return null;
     const typen = d.dokumentTypen.filter((t) => t && t.kategorie !== "medizinisch");
     const erlaubt = new Set(typen.map((t) => t.id));
-    return {
+    return { ...(planbarFrageAn() ? { voll: { dokumentTypen: d.dokumentTypen, maDokumente: d.maDokumente, maFunktionen: d.maFunktionen || {} } } : {}),   // seulement pour la règle « nicht planbar » (wissen/planbar1224.js) : la coupe ci-dessous n'a ni Pflicht ni fonctions, elle dirait « alle planbar »
       dokumentTypen: typen.map((t) => ({ id: t.id, name: t.name, kategorie: t.kategorie, warnungTage: t.warnungTage })),
       maDokumente: d.maDokumente.filter((x) => x && erlaubt.has(x.typId)).map((x) => ({ id: x.id, mitarbeiterId: x.mitarbeiterId,
         typId: x.typId, ablaufAm: x.ablaufAm, deletedAt: x.deletedAt, createdAt: x.createdAt,

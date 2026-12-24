@@ -18,9 +18,9 @@ const wer = (f) => t(f.verantwortlich || f.besitzer || (regelVon(f.regel) || {})
 const monatVon = (f) => (/^\d{4}-(0[1-9]|1[0-2])-\d{2}/.test(t(f.tag)) ? t(f.tag).slice(0, 7) : null);
 const RANG = { rot: 0, orange: 1, info: 2 };
 
-/** Les minutes en plus et en moins de chaque cas, d'après la source déjà lue par l'écran (`welt.lohnIstAbweichung`). Plusieurs personnes sur une Schicht : un seul cas, leurs minutes s'ajoutent. Source pas lue : null. */
+/** Les minutes en plus et en moins de chaque cas, d'après la source déjà lue par l'écran (`welt.lohnIstAbweichung`, ou `welt.lohnStunden` là où la règle vient du serveur : gfcockpit, Koordination). Plusieurs personnes sur une Schicht : un seul cas, leurs minutes s'ajoutent. Source pas lue : null. */
 export function lohnMinuten(welt) {
-  const liste = welt && Array.isArray(welt.lohnIstAbweichung) ? welt.lohnIstAbweichung : null;
+  const liste = welt ? [welt.lohnIstAbweichung, welt.lohnStunden].find(Array.isArray) || null : null;
   if (!liste) return null;
   const m = new Map();
   for (const x of liste) {
@@ -32,12 +32,12 @@ export function lohnMinuten(welt) {
   return m;
 }
 
-/** Le total d'une ligne ; un seul cas sans mesure et le total serait faux : null, l'écran dit « nicht gelesen ». */
+/** Le total d'une ligne, et de combien de ses cas il vient (`von`) : l'écran le dit quand il en manque. Aucun : null, « nicht gelesen ». */
 function stundenVon(faelle, minuten) {
   if (!minuten) return null;
-  const s = { mehr: 0, weniger: 0 };
-  for (const f of faelle) { const z = minuten.get(t(f.id).toLowerCase()); if (!z) return null; s.mehr += z.mehr; s.weniger += z.weniger; }
-  return s;
+  const s = { mehr: 0, weniger: 0, von: 0 };
+  for (const f of faelle) { const z = minuten.get(t(f.id).toLowerCase()); if (z) { s.mehr += z.mehr; s.weniger += z.weniger; s.von += 1; } }
+  return s.von ? s : null;
 }
 
 /** Le nom commun des cas : leur phrase si c'est la même, sinon celle de la règle, sinon ce qui précède « · ». Aucun : null, ils restent séparés plutôt que mal nommés. */
@@ -80,5 +80,8 @@ export function zeilenVon(liste, minuten = null) {
 
 /** Les lignes d'un Kompass lu, avec les heures de sa file ; pas lu : null, jamais une liste vide. */
 export const kompassZeilen = (k) => (k && k.gelesen === true && Array.isArray(k.aufgaben) ? zeilenVon(k.aufgaben, k.lohnMinuten || null) : null);
-/** Le nombre que tous les écrans disent : des lignes, pas des cas. Pas lu : null. */
+/** Les cas derrière des lignes, comptés comme la pastille du menu (Wortlaut 294, zaehlerFuerMenue) : une source qui ne rend qu'un nombre (`anzahl: 7`) fait sept cas. */
+export const faelleZahl = (faelle) => (Array.isArray(faelle) ? faelle : []).reduce((n, f) => (!f || f.nichtGemessen ? n : n + (Number.isFinite(f.anzahl) && f.anzahl > 0 ? f.anzahl : 1)), 0);
+export const kompassFaelle = (k) => (k && k.gelesen === true && Array.isArray(k.aufgaben) ? faelleZahl(k.aufgaben) : null);
+/** Les lignes du Kompass. Jamais seules à l'écran : « 5 Zeilen · 298 Fälle » (zeilenWorte.js) ; une pastille, elle, dit les cas. Pas lu : null. */
 export const kompassZahl = (k) => { const z = kompassZeilen(k); return z ? z.length : null; };

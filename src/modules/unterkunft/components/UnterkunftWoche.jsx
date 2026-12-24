@@ -23,7 +23,7 @@ const GRUPPEN = [{ id: "keine", label: "Unterkunft" }, { id: "baustelle", label:
 
 function HausKarte({ h, tage }) {
   return (
-    <div className="table-scroll" data-haus={h.id}>
+    <div className="table-scroll uk-wochen-haus" data-haus={h.id}>
       <div className="uk-kopf">
         <span className="uk-name">🏠 {h.name}</span>
         {h.ort && <span className="fns"> · {h.ort}</span>}
@@ -86,10 +86,10 @@ export default function UnterkunftWoche({ unterkuenfte = [], zuordnungen = [], w
         <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span><span className="sec-t">{tt("Konflikte dieser Woche")} ({lage.konflikte.length})</span></div>
         <div className="sec-b">{lage.konflikte.map((k, i) => <div key={i} className="hint" data-konflikt={k.art}>{k.text}</div>)}</div>
       </section>}
-      {gruppen.map((g) => g.label
+      <div className="stk lange-liste">{gruppen.map((g) => g.label
         ? <ModulGruppe key={g.schluessel || "ohne"} schluessel={g.schluessel} titel={g.label} anzahl={g.anzahl} einheit={["Unterkunft", "Unterkünfte"]}>
           {g.eintraege.map((h) => <HausKarte key={h.id} h={h} tage={lage.tage} />)}</ModulGruppe>
-        : g.eintraege.map((h) => <HausKarte key={h.id} h={h} tage={lage.tage} />))}
+        : g.eintraege.map((h) => <HausKarte key={h.id} h={h} tage={lage.tage} />))}</div>
       <section className="sec" data-anker="unterkunft.woche.bedarf">
         <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span><span className="sec-t">{tt("Bedarf aus dem Plan")} ({bedarf.length})</span></div>
         <div className="sec-b">

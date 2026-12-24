@@ -187,7 +187,7 @@
     [
      1,
      61,
-     "Échéance d'une Klärung sous ln:klaerung_frist_1130 : 2 jours ouvrés (lun–ven, fériés ignorés) depuis le jour berlinois de createdAt, klaerungUeberfaellig pour la puce. Même règle que le serveur (_l3_plus_werktage) dont le job pg_cron l3-klaerung-fristen (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207, '47 * * * *') pose les cloches ln_klaerung_ueberfaellig entre 7 h et 19 h. Pas de Wächter navigateur. · Relu en entier le 23.12 : le format de date de Berlin est construit une seule fois (BERLIN), même résultat."
+     "Échéance d'une Klärung sous ln:klaerung_frist_1130 : 2 jours ouvrés (lun–ven, fériés ignorés) depuis le jour berlinois de createdAt, klaerungUeberfaellig pour la puce. Même règle que le serveur (_l3_plus_werktage) dont le job pg_cron l3-klaerung-fristen (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207, '47 * * * *') pose les cloches ln_klaerung_ueberfaellig entre 7 h et 19 h. Pas de Wächter navigateur. · Relu en entier le 24.12 : le format de date de Berlin construit une seule fois (BERLIN), même résultat ; pur."
     ]
    ]
   },
@@ -222,12 +222,12 @@
    ]
   },
   "src/modules/ln/lnBereiche.js": {
-   "lignes": 76,
+   "lignes": 77,
    "tranches": [
     [
      1,
-     76,
-     "Table pure des cinq Bereiche du LN-Management (Eingang & Prüfung, Zuordnung, Vorbereitung & Versand, Abrechnung & Belege, Qualität & Archiv) et de leurs 14 onglets, bereichZahlen (compteurs de travail ouvert), lnZielReiter (onglet visé par un lnZiel de la bande « Josan denkt mit »). Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     77,
+     "Table pure des cinq Bereiche du LN-Management (Eingang & Prüfung, Zuordnung, Vorbereitung & Versand, Abrechnung & Belege, Qualität & Archiv) et de leurs 14 onglets, bereichZahlen (compteurs de travail ouvert), lnZielReiter (onglet visé par un lnZiel de la bande « Josan denkt mit »). Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -287,7 +287,7 @@
     [
      1,
      85,
-     "Règle L-B1 « un LN ne tombe plus en silence dans un mois clos » : lnLohnWirkungText (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »), lnLohnMonatZu et useGeschlosseneMonate lisent abschlussRepository.istGeschlossen (l.43, l.69 : lectures), ersterZuMonat, lnNachAbschlussText. Le LN passe toujours, le mois clos est seulement noté : ce lien vers la clôture de paie est le seul point Lohn, noté sans suivre la paie."
+     "Règle L-B1 « un LN ne tombe plus en silence dans un mois clos » : lnLohnWirkungText (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »), lnLohnMonatZu et useGeschlosseneMonate lisent abschlussRepository.istGeschlossen (l.43, l.69 : lectures), ersterZuMonat, lnNachAbschlussText. Le LN passe toujours, le mois clos est seulement noté : ce lien vers la clôture de paie est le seul point Lohn, noté sans suivre la paie. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -307,7 +307,7 @@
     [
      1,
      70,
-     "Pont du numéro à la naissance d'un LN Büro : lnNummerFuerGeburt (AUS, projet non Büro, lettre invalide ou année hors borne → null, rien d'inventé) tire via serverZuteilen et garde le tirage en mémoire (GEZOGEN), lnNummerNachGeburt inscrit le LN au journal après la naissance réussie (trous acceptés), lnNummerJahr. Appelé automatiquement par planFolger (src/lib/dokument/planFolger.js:306) et à la main par LnwTab.jsx:341."
+     "Pont du numéro à la naissance d'un LN Büro : lnNummerFuerGeburt (AUS, projet non Büro, lettre invalide ou année hors borne → null, rien d'inventé) tire via serverZuteilen et garde le tirage en mémoire (GEZOGEN), lnNummerNachGeburt inscrit le LN au journal après la naissance réussie (trous acceptés), lnNummerJahr. Appelé automatiquement par planFolger (src/lib/dokument/planFolger.js:310) et à la main par LnwTab.jsx:341."
     ]
    ]
   },
@@ -447,7 +447,7 @@
     [
      1,
      300,
-     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -3468,7 +3468,7 @@
      "cible": "ln_nummer_zuordnen (journal numéro → LN)"
     }
    ],
-   "ecran": "LnwTab src/modules/ln/components/LnwTab.jsx:341 (à la main) ; planFolger src/lib/dokument/planFolger.js:306 (automatique)",
+   "ecran": "LnwTab src/modules/ln/components/LnwTab.jsx:341 (à la main) ; planFolger src/lib/dokument/planFolger.js:310 (automatique)",
    "bouton": "« LN aus dem Plan erzeugen » (ou aucun : naissance par le plan)",
    "declencheur": "geste:ln.lnwAkteAnlegen | événement:naissance d'un LN Büro par planFolger",
    "suivants": [],
@@ -3491,18 +3491,18 @@
    "ereignis": {
     "art": "signal",
     "was": "naissance d'un LN Büro (planFolger ou LnwTab)",
-    "erkannt": "src/lib/dokument/planFolger.js:306",
+    "erkannt": "src/lib/dokument/planFolger.js:310",
     "brancher": "—"
    },
    "signal_aus": "champ lnNummer du document (objet du mail « [LN F-…] »)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/lib/dokument/planFolger.js:306 (lnNummerHolen / lnNummerZuordnen passés à fuehreNach pour un LN Büro)"
+    "beleg": "src/lib/dokument/planFolger.js:310 (lnNummerHolen / lnNummerZuordnen passés à fuehreNach pour un LN Büro)"
    },
    "stufen": {
     "1": {
      "tut": "numéro tiré seul à la naissance",
-     "pfad": "src/lib/dokument/planFolger.js:306"
+     "pfad": "src/lib/dokument/planFolger.js:310"
     },
     "ref": "ln",
     "regler": "aucun niveau lu ; clé ln:projekt_buero_1203"
@@ -4319,7 +4319,7 @@
  ],
  "stufen_befunde": [
   "La relance des Klärungen en retard existe côté serveur : job pg_cron l3-klaerung-fristen '47 * * * *' (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207) qui pose ln_klaerung_ueberfaellig et ln-klaerung-abschliessen (l.181) entre 7 h et 19 h, sous read_from ln:klaerung_frist_1130 (l.162) et waechter_uhr.aktiv (l.158) — corrige le trou « aucune Frist ne relance » de ln1 (D2.ln.klaerung) : ce n'est pas un niveau d'autonomie, c'est un interrupteur.",
-  "Le numéro de LN Büro est tiré sans humain à la naissance d'un LN par planFolger (src/lib/dokument/planFolger.js:306) : automatique, indépendant du curseur « leistung ».",
+  "Le numéro de LN Büro est tiré sans humain à la naissance d'un LN par planFolger (src/lib/dokument/planFolger.js:310) : automatique, indépendant du curseur « leistung ».",
   "Détections existantes sans action automatique dans ce lot : zuPruefenFile / kopfSchritt (src/modules/ln/lnStruktur.js:127, :236) calculent la file « à décider » et le prochain pas ; tankbelegeTeilen (lnStruktur.js:266) isole les Vorschläge machine non libérés ; lnQrRueckgabeVersuchen (src/modules/ln/lnQr.js:145) rattache seul un retour signé par QR — aucun ne lit le niveau « leistung ».",
   "Confirmé : aucun lecteur du niveau « leistung » dans ce lot ni ailleurs (git grep autopilotDarf : seuls plan, res, geld, verw) ; tous les gestes LN restent au niveau 1 réel.",
   "Seul exécuteur de niveau 4 touchant le lot : la Freigabe d'une Zuordnung de Tankbeleg par le Geld-Autopilot (src/modules/kraftstoff/geldAutopilotLauf1214.js:94, appelé par src/modules/kraftstoff/repository.js:199, sous geldAutopilotDarf(4) src/modules/kraftstoff/geldAutopilot1214.js:22), qui passe ohneGlocke (src/modules/ln/managementRepository.js:1143) — domaine geld, pas leistung.",
