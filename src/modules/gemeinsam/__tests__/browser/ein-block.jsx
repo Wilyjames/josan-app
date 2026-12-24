@@ -2,7 +2,7 @@
 import { createRoot } from "react-dom/client";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { faltenOeffnenFuer } from "../../../../lib/hotfixEntlasten1215.js";
-import EinBlock, { ImBlock } from "../../EinBlock.jsx";
+import EinBlock from "../../EinBlock.jsx"; import { ImBlock } from "../../ImBlock.jsx";
 import GanzUnten from "../../GanzUnten.jsx";
 import { EIN_BLOCK } from "../../einBlock.js";
 

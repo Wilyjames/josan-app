@@ -1,33 +1,13 @@
 // A1 · 24.12.2026 — EIN BLOCK AM ENDE DER SEITE, une ligne fermée : le nombre, la chose la plus urgente, une flèche. Ouvert, dans l'ordre : ce qui attend (chaque point une fois),
 // ce qui va bien, où on en est, « Was wäre wenn? », « Im Digitalen Zwilling zeigen ». Les pièces s'inscrivent elles-mêmes (einBlock.js). Clé seite:ein_block_1224.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { createPortal, flushSync } from "react-dom";
+import { flushSync } from "react-dom";
 import { tt } from "../../i18n.js";
 import { falteAnmelden } from "../../lib/hotfixEntlasten1215.js";
 import { JosanSatz } from "../smart/components/JosanBand.jsx";
 import { useGesehen } from "../smart/useBandMessung.js";
-import { aktivSetzen, einBlockFuer, gestenSetzen, istGedeckt, kopfZeile, unterDerKarte, useBlockAktiv, useBlockTeil, useBlockTeile } from "./einBlock.js";
+import { aktivSetzen, einBlockFuer, gestenSetzen, istGedeckt, kopfZeile, unterDerKarte, useBlockTeile } from "./einBlock.js";
 import "./ganzUnten.css";
-
-/** Ici se pose ce qui s'ajoute à une page (lib/neuUnten1221.jsx) : une ligne du Zwilling posée là va dans le bloc ; au milieu d'un écran de travail, elle reste où elle est. */
-const SEITE = '.content,.ub,.kf-lt,.stamm-schirm,.content [data-anker="plan"],.content [data-anker="material"]';
-
-/** Une pièce : dans le bloc s'il est là, sinon `sonst`, à sa place d'hier. */
-export function ImBlock({ id, meta, ueberall = false, sonst = null, children }) {
-  const aktiv = useBlockAktiv(), ref = useRef(null), [passt, setPasst] = useState(ueberall);
-  useLayoutEffect(() => {
-    const eltern = aktiv && !ueberall && ref.current ? ref.current.parentElement : null;
-  
-    if (eltern) setPasst(eltern.matches(SEITE));
-  }, [aktiv, ueberall]);
-  const el = useBlockTeil(id, passt ? meta : null);
-  if (!aktiv) return sonst;
-  return <>{ueberall ? null : <span ref={ref} hidden />}{el ? createPortal(children, el) : sonst}</>;
-}
-
-/** Sous la carte de la page qui compte les mêmes cas : fermée ; le geste qui agit sur plusieurs reste dehors. */
-export const UnterKarte = ({ geste = null, children }) => <>{geste}<details className="gu"><summary className="gu-kopf"><b>{tt("Einzeln, mit Rechnung")}</b></summary><div className="gu-innen">{children}</div></details></>;
-export const Woher = ({ text }) => (text ? <details className="eb-woher"><summary>{tt("Woher kommt das?")}</summary>{tt(text)}</details> : null);
 
 /** Range les nœuds des pièces, dans l'ordre donné ; React ne touche pas à ces nœuds-là. */
 function Reihe({ teile }) {

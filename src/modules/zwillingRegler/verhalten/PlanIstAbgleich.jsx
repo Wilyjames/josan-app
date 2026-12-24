@@ -18,11 +18,10 @@ import { frage } from "../../../lib/frage.js";
 import { planRefVon } from "../../durchfuehrung/planTor.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { durchfuehrungAbgleich, zeitbefundAbgleich } from "./planIstAbgleich.js";
-import { ZVH_CSS } from "./stil.js"; import { ImBlock, UnterKarte, Woher } from "../../gemeinsam/EinBlock.jsx"; import { unterDerKarte, useBlockTeile } from "../../gemeinsam/einBlock.js";
+import { ZVH_CSS } from "./stil.js";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const MAX = 8;
-const WIE = "Präsenz, Ist-Zeit (± 15 Min.), Bestätigung und genehmigte Abwesenheit verglichen. Ohne Präsenz oder Ist-Zeit wird nichts vorgeschlagen.";
 const tagVon = (d) => {
   const x = d instanceof Date ? d : d ? new Date(d) : null;
   return x && !Number.isNaN(x.getTime()) ? `${String(x.getDate()).padStart(2, "0")}.${String(x.getMonth() + 1).padStart(2, "0")}.` : "";
@@ -52,7 +51,7 @@ function Widersprueche({ liste, zeile, label }) {
  * @param {{ zeilen, machbar, ist, anwesen, darf, df, week, akteur, maIdVon, toast, an? }} p — `an` : bancs et scènes.
  */
 export function DurchfuehrungAbgleichPanel({ zeilen = [], machbar = [], ist = null, anwesen = null, darf = false, df = null, week = null, akteur = "", maIdVon = () => null, toast = null, an = undefined } = {}) {
-  const ein = an === undefined ? modulVerhaltenAn() : !!an, unter = unterDerKarte("zwilling.durchfuehrung-abgleich", useBlockTeile());
+  const ein = an === undefined ? modulVerhaltenAn() : !!an;
   const a = useMemo(() => (ein ? durchfuehrungAbgleich({ zeilen, machbar, ist, anwesen }) : null), [ein, zeilen, machbar, ist, anwesen]);
   if (!a || !week) return null;
   const offen = a.stimmt.length + a.widerspruch.length + a.ohneBeleg.length;
@@ -76,22 +75,20 @@ export function DurchfuehrungAbgleichPanel({ zeilen = [], machbar = [], ist = nu
   };
   const zeile = (z) => ({ tag: `${tt(TAGE[z.tag] || "")} ${tagVon(z.datum)}`.trim(), zeit: z.uhrzeit || "", wer: z.name, was: z.baustelle || "" });
   const w = a.widerspruch.length;
-  const knopf = darf || a.stimmt.length ? (
-      <button type="button" className="zvh-k" data-haupt="" data-anker="zwilling.gesammelt-feststellen" disabled={!!grund} title={tt(grund)} onClick={feststellen}>
-        ✓ {a.stimmt.length} {tt(a.stimmt.length === 1 ? "übereinstimmende feststellen" : "übereinstimmende gesammelt feststellen")}
-      </button>
-    ) : null;
-  const titel = w ? `${w} ${tt(w === 1 ? "Widerspruch zwischen Plan und Ist" : "Widersprüche zwischen Plan und Ist")}` : tt("Keine Widersprüche zwischen Plan und Ist");
-  const tafel = (imBlock) => (
+  return (
     <section className="zvh no-print" data-anker="zwilling.durchfuehrung-abgleich" aria-label={tt("Zwilling · Abgleich Plan und Ist")}>
       <style>{ZVH_CSS}</style>
       <div className="zvh-kopf">
         <div className="zvh-kopf-t">
           <span className="zvh-ueber">{tt("Zwilling · Plan gegen Ist")}</span>
-          <h3 className="zvh-titel">{titel}</h3>
-          {imBlock ? null : <p className="zvh-sub">{tt(WIE)}</p>}
+          <h3 className="zvh-titel">{w ? `${w} ${tt(w === 1 ? "Widerspruch zwischen Plan und Ist" : "Widersprüche zwischen Plan und Ist")}` : tt("Keine Widersprüche zwischen Plan und Ist")}</h3>
+          <p className="zvh-sub">{tt("Präsenz, Ist-Zeit (± 15 Min.), Bestätigung und genehmigte Abwesenheit verglichen. Ohne Präsenz oder Ist-Zeit wird nichts vorgeschlagen.")}</p>
         </div>
-        {imBlock && unter ? null : knopf}
+        {darf || a.stimmt.length ? (
+          <button type="button" className="zvh-k" data-haupt="" data-anker="zwilling.gesammelt-feststellen" disabled={!!grund} title={tt(grund)} onClick={feststellen}>
+            ✓ {a.stimmt.length} {tt(a.stimmt.length === 1 ? "übereinstimmende feststellen" : "übereinstimmende gesammelt feststellen")}
+          </button>
+        ) : null}
       </div>
       <ul className="zvh-zahlen" aria-label={tt("Kennzahlen")}>
         <li className="zvh-zahl" data-ton={w ? "orange" : "ok"}><b>{w}</b><span>{tt("Widersprüche")}</span></li>
@@ -101,8 +98,6 @@ export function DurchfuehrungAbgleichPanel({ zeilen = [], machbar = [], ist = nu
       <Widersprueche liste={a.widerspruch} zeile={zeile} label="Widersprüche zwischen Plan und Ist" />
     </section>
   );
-  const drin = <>{tafel(true)}<Woher text={WIE} /></>;   // seite:ein_block_1224 : sous la carte « Was jetzt zählt », qui compte les mêmes Schichten
-  return <ImBlock ueberall id="zwilling.durchfuehrung-abgleich" meta={{ art: w ? "befund" : a.stimmt.length ? "stand" : "gut", titel: "Plan gegen Ist", satz: titel, zahl: w }} sonst={tafel(false)}>{unter && w ? <UnterKarte geste={a.stimmt.length ? knopf : null}>{drin}</UnterKarte> : drin}</ImBlock>;
 }
 
 /**

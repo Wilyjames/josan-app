@@ -25,3 +25,4 @@
 .eb-woher{font-size:.8125rem;color:var(--tx-muted)}.eb-woher>summary{cursor:pointer;min-height:2rem;display:inline-flex;align-items:center}
 .eb .zvh{margin:0}
 .eb-satz{margin:0 0 .375rem}.eb-satz:has(+.wl){display:none}
+.eb [data-anker="zwilling.durchfuehrung-abgleich"] .zvh-sub{display:none}

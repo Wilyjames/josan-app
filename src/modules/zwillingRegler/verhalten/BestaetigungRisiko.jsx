@@ -11,7 +11,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { dayDate } from "../../../lib/dates.js";
 import { RISIKO_WORT, schichtBeginn } from "./bestaetigungRisiko.js";
-import { ZVH_CSS } from "./stil.js"; import { ImBlock, Woher } from "../../gemeinsam/EinBlock.jsx";
+import { ZVH_CSS } from "./stil.js"; import { ImBlock, Woher } from "../../gemeinsam/ImBlock.jsx";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 
