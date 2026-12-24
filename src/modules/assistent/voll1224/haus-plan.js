@@ -2,9 +2,9 @@
 // plan-a3 : le calcul de l'écran (`spurenAnlegen`), écrit par la porte qui relit la semaine au serveur (`writeWeekZusammengefuehrt`, `ausServer`). plan-a11 : les portes de retour qui existent déjà.
 import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../../lib/antwortSpur.js";
 import { spurenAnlegen, spurVon, zeileVon, zeilenBilden, SPUREN } from "../../../lib/schichtSpuren.js"; import { tagGeplant } from "../../../lib/tagMarken.js";
-import { anzeigeTag, berlinTag, dayDate, isoDay, monthKey, monthLabel } from "../../../lib/dates.js"; import { uhrzeitAus } from "../../../lib/assistent/lesehilfe.js";
-import { planRueckgabeVorbereiten } from "../../../lib/assistent/planZurueck.js"; import { personenImSatz, wocheFinden } from "../handelnEmpfaenger.js";
-import { txt, klein, nein, maVon, kwIm, kwVon, TAGWORT, orteImSatz } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
+import { anzeigeTag, berlinTag, berlinTagPlus, dayDate, isoDay, monthKey, monthLabel } from "../../../lib/dates.js"; import { uhrzeitAus } from "../../../lib/assistent/lesehilfe.js";
+import { planRueckgabeVorbereiten } from "../../../lib/assistent/planZurueck.js"; import { entfernenPlaetze, entfernenStand } from "../../../lib/assistent/planEntfernen.js"; import { personenImSatz, wocheFinden } from "../handelnEmpfaenger.js";
+import { txt, klein, nein, maVon, kwIm, kwVon, TAGWORT, tagLesen, orteImSatz } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
 
 export const PL_TUER = Object.freeze({ SCHICHT: "planSchichtAnlegen", LETZTES: "planLetztesZurueck" });
 const NICHT = "Der Plan ist nicht gelesen. Es wird nichts geändert."; const GEAENDERT = "Im Plan wurde inzwischen etwas geändert. Es wird nichts überschrieben. Frag bitte noch einmal.";
@@ -102,6 +102,7 @@ const letzter = (wer) => LETZTE.filter((x) => x.wer === klein(wer)).at(-1) || nu
 function zeigen(x, weeks) {
   const e = x.ergebnis; const uhr = ["Eingetragen um", new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(new Date(x.um))];
   if (x.porte === PL_TUER.SCHICHT) return { text: `Die ${SPUREN[x.args.spur].name} für ${x.args.baustelle} wieder entfernen`, zeilen: [["Was", `${SPUREN[x.args.spur].name} angelegt`], ["Baustelle", x.args.baustelle], uhr] };
+  if (e.art === "entfernt") { const x2 = e.entfernt || {}, t = (x2.plaetze || []).map((p) => anzeigeTag(p.iso)).join(", "); return { text: `${txt(e.person)} am ${t} wieder in den Plan eintragen`, zeilen: [["Was", "Aus dem Plan genommen"], ["Person", txt(e.person)], ["Tag", t], uhr] }; }
   if (e.art === "tausch") { const t = e.tausch || {}; const n = (t.seiten || []).map((s) => txt(s.name)).join(" und "); return { text: `Den Tausch von ${n} zurücknehmen`, zeilen: [["Was", "Tausch"], ["Personen", n], uhr] }; }
   const r = planRueckgabeVorbereiten({ weeks, ergebnis: e }); if (!r.ok) return { halt: r.refus.text, zeilen: [["Person", txt(e.person)], uhr] };
   const tag = anzeigeTag(isoDay(dayDate(weeks[r.wi].monday, r.tag))); return { text: `${r.person} am ${tag} wieder aus dem Plan nehmen`, zeilen: [["Was", "Einplanung"], ["Person", r.person], ["Tag", tag], ["Baustelle", r.baustelle || "offen"], uhr] };
@@ -113,9 +114,29 @@ async function letztesLesen(o) {
   return { zeilen: z.zeilen, offen: ["Das lässt sich danach nicht mit „Rückgängig“ wiederholen. Du kannst es neu eintragen."], schritt: { porte: PL_TUER.LETZTES, args: { nr: x.id }, text: z.text } };
 }
 
+// ---- « Nimm X am Freitag aus dem Plan » (A5, 24.12.) : porte planSchreiben, was: "entferne" (lib/assistent/planEntfernen.js) ----------
+const RAUS = /^(?:bitte\s+)?(?:(?:nimm|streich\S*|entfern\S*|lösch\S*|hol\S*|werf|wirf|schmeiß\S*)\s.*(?:\b(?:aus|von)\s+(?:dem|der|seiner|ihrer)\s+(?:\p{L}*plan|einsatzplan|schicht|schichten|einteilung|baustelle)|(?:^|\s)(?:raus|heraus)|\b(?:schicht(?:en)?|einteilung|einsatz)\s+(?:von|für)\s.*)|plane?\S*\s.*\saus)(?:\s+\S.*)?\s*[.!]*$/iu;
+const ANDERES = /\b(?:auto|wagen|fahrgemeinschaft|fahrt|unterkunft|zimmer|bett|haus|gruppe|chat|projekt|team|lohn|stammdaten)\b|:\s|\?\s*$/iu;
+async function rausLesen(o) {
+  const weeks = ((o.welt || {}).data || {}).weeks, sd = ((o.welt || {}).data || {}).stammdaten; if (!Array.isArray(weeks)) return { halt: NICHT }; const heute = berlinTag(o.jetzt);
+  const { personen, mehrdeutig } = personenImSatz(o.satz, maVon(o.welt)); if (mehrdeutig.length) return { halt: `Den Namen „${txt(mehrdeutig[0].name || mehrdeutig[0])}“ gibt es mehrmals. Nenn bitte Vor- und Nachnamen.` }; if (personen.length !== 1) return { halt: "Bitte nur eine Person auf einmal nennen." };
+  const person = personen[0].name, orte = orteImSatz(o.satz, o.welt), ort = orte.length === 1 ? orte[0] : null, woche = (w) => (w ? Array.from({ length: 7 }, (_, t) => isoDay(dayDate(w.monday, t))) : []), m = new RegExp(`(?:^|[^\\p{L}\\d.])(${TAGWORT})(?=[\\s,;.!]|$)`, "iu").exec(o.satz); let isos = null;
+  if (m) { const iso = tagLesen(m[1], o.jetzt); isos = iso ? [iso] : null; }
+  else { const kw = kwIm(o.satz), naechste = /\bnächste[nr]?\s+woche\b/iu.test(o.satz), diese = /\bdiese[nr]?\s+woche\b/iu.test(o.satz);
+    if (kw != null || naechste || diese) { const w = wocheFinden(o.welt, kw != null ? { kw } : { naechsteWoche: naechste }, o.jetzt); if (!w) return { halt: "Diese Woche ist im Plan nicht geladen." }; isos = woche(w).filter((x) => x >= heute); } }
+  const lage = (l) => entfernenPlaetze({ weeks, args: { person, isos: l, ort }, stammdaten: sd });
+  if (!isos) { const kommend = Array.from({ length: 28 }, (_, i) => berlinTagPlus(heute, i)).filter((x) => { const r = lage([x]); return r.ok; }); if (!kommend.length) return { halt: `${person} ist in den nächsten vier Wochen nicht eingeplant.` };
+    if (kommend.length > 1) return { halt: `An welchem Tag? Zum Beispiel: Nimm ${person} am ${anzeigeTag(kommend[0])} aus dem Plan`, zeilen: [["Person", person], ["Eingeplant", kurz(kommend.map(anzeigeTag))]] }; isos = kommend; }
+  const r = lage(isos); if (!r.ok) return { halt: r.refus.text, zeilen: [["Person", person], ["Tag", kurz(isos.map(anzeigeTag))]] };
+  const tage = r.plaetze.map((p) => anzeigeTag(p.iso)), vorbei = r.plaetze.some((p) => p.iso < heute);
+  return { zeilen: [["Person", person], ...r.plaetze.map((p) => [anzeigeTag(p.iso), [p.baustelle, p.uhrzeit, p.funktion].filter(Boolean).join(", ")])], offen: [r.plaetze.length > 1 ? "Die Posten bleiben offen. Ersatz suchst du danach mit „Such Ersatz“." : "Der Posten bleibt offen. Ersatz suchst du danach mit „Such Ersatz“.", `Hat ${person} die Schicht schon bestätigt, bekommt die Person eine Nachricht.`, ...(vorbei ? ["Dieser Tag ist schon vorbei. Ohne Schicht zählt er nicht mehr für den Lohn."] : [])],
+    schritt: { porte: "planSchreiben", args: { was: "entferne", person, isos: r.plaetze.map((p) => p.iso), ort, stand: entfernenStand(r) }, text: `${person} am ${kurz(tage)} aus dem Plan nehmen` } };
+}
+
 const MIT_SCHICHT = /^(?:bitte\s+)?(?:lege?|stelle?|füge?|trage?|mache?)\s(?:.*\s)?(?:eine|die|noch\s+eine|zusätzliche|weitere)\s+(?:\p{L}+\s+)?(?:nacht|früh|spät|tag)schicht(?=[\s,.!]|$)/iu;
 export const PL_GESTEN = Object.freeze([
   { id: "pl_schicht", titel: "Schicht auf derselben Zeile anlegen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: MIT_SCHICHT, passt: (s, welt) => { const p = personenImSatz(s, maVon(welt)); return !/\?\s*$/u.test(s) && !p.personen.length && !p.mehrdeutig.length; }, lesen: schichtLesen },
+  { id: "pl_raus", titel: "Aus dem Plan nehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: RAUS, passt: (s, welt) => { const p = personenImSatz(s, maVon(welt)); return !ANDERES.test(s) && p.personen.length + p.mehrdeutig.length > 0; }, lesen: rausLesen },
   { id: "pl_letztes", titel: "Letzten Eintrag im Plan zurücknehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: /^(?:bitte\s+)?(?:nimm|mache?|ziehe?)\s+(?:bitte\s+)?(?:den|die|das|deinen|deine)\s+letzten?\s+(?:plan-?\s?)?(?:vorschlag|einplanung|planung|eintrag|änderung|tausch|planvorschlag|planänderung)(?:\s+(?:im|aus\s+dem|vom)\s+(?:wochen)?plan)?\s+(?:wieder\s+)?(?:zurück|rückgängig)\s*[.!]*$/iu, lesen: letztesLesen },
 ]);
 /** tueren : celles de l'hôte. Ses deux portes du plan gardent leur travail ; Josan retient seulement ce qu'elles ont rendu. */

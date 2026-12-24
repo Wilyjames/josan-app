@@ -1,7 +1,7 @@
 // WILY IM ALLTAG (A5, 24.12.2026) : was man ein Telefon fragt, hat eine Antwort ; eine Frage über das Haus behält ihren Weg.
 import { describe, it, expect, vi } from "vitest";
 vi.mock("../../modules/assistent/handelnKonto.js", async (o) => ({ ...(await o()), kontoHandelnAn: () => true }));
-import { alltag, offeneAntwort } from "../../modules/assistent/alltag1224.js"; import { wacheAusSatz } from "../../lib/assistent/wacheSatz.js"; import { ansichtenVon } from "../../lib/roles.js"; import { emptyBlock } from "../../lib/woche.js";
+import { alltag, offeneAntwort, vorFolge } from "../../modules/assistent/alltag1224.js"; import { wacheAusSatz } from "../../lib/assistent/wacheSatz.js"; import { ansichtenVon } from "../../lib/roles.js"; import { emptyBlock } from "../../lib/woche.js";
 
 const JETZT = new Date("2026-12-24T19:30:00Z");   // Donnerstag, 20:30 in Berlin
 const block = (t) => { const b = emptyBlock(); b.titles = Array(7).fill(t); return b; };
@@ -60,6 +60,15 @@ describe("Wily im Alltag", () => {
     expect(u("Mein Handy ist kaputt").f.vorschlaege[0].frage).toBe("Schreib der Dispo: Mein Handy ist kaputt"); expect(u("Ist morgen Arbeit?")).toEqual({ satz: "Arbeite ich morgen?" }); expect(u("Der Kunde ist nicht da")).toEqual({ satz: "Wer ist mein Ansprechpartner?" }); expect(u("Das Auto ist kaputt")).toBeNull();
     const b = emptyBlock(); b.titles = Array(7).fill("Beispielhausen Bf"); b.days = b.days.map((d) => ({ ...d, uhrzeit: "07:00-15:00", tp: "Parkplatz Süd" })); const z = { gemeldet: "Dario Beispiel", maId: "m1", funktion: "100 SI", abgerechnet: "", abMaId: "" }; b.pers = [{ perDay: Array(7).fill(z) }];
     const w = { data: { ...welt.data, weeks: [{ ...welt.data.weeks[0], blocks: [b] }] } }, r = u("Navigiere zu meiner Baustelle", w).f; expect(r.saetze.map((s) => s.text)).toEqual(["Beispielhausen Bf, Freitag, 25.12.2026 um 07:00 Uhr.", "Treffpunkt: Parkplatz Süd"]); expect(r.gesten[0].href).toContain("destination=Parkplatz"); expect(u("Navigiere zu meiner Baustelle").f.saetze[0].text).toMatch(/keine kommende Schicht/);
+  });
+  it("anders gesagt : Vorlesen, Anzeige, Mahnung, Geld, Vormonat, Eintragen, Termin", () => {
+    const w = { data: { ...welt.data, stammdaten: { mitarbeiter: [{ id: "m1", name: "Dario Beispiel" }] } } }, u = (q, faden = []) => alltag(q, { welt: w, kontext: K, jetzt: JETZT, faden });
+    expect(u("Lies mir das vor", [{ f: { art: "antwort" } }])).toEqual({ vorlesen: true }); expect(u("Lies mir das vor").f.saetze[0].text).toMatch(/noch keine Antwort/); expect(vorFolge("Lies mir das vor")).toBe(true); expect(vorFolge("Erklär mir das")).toBe(true); for (const q of ["Und morgen?", "Lies mir meine Nachrichten vor", "Sag Dario Beispiel Bescheid", "Warum?"]) expect(vorFolge(q), q).toBe(false);
+    expect(u("Schalte den Dunkelmodus ein")).toEqual({ anzeige: "dunkel" }); expect(u("Schalte den Dunkelmodus aus")).toEqual({ anzeige: "hell" }); expect(u("Mach es hell")).toEqual({ anzeige: "hell" }); expect(u("Mach die Schrift größer")).toEqual({ anzeige: "groesser" });
+    expect(u("Mahne die offenen Rechnungen an").satz).toBe("Weise der Verwaltung eine Aufgabe zu: Überfällige Rechnungen beim Kunden anmahnen, bis 27.12.2026"); expect(u("Mahne Rechnung UE-1 an").satz).toContain("Rechnung UE-1 beim Kunden"); expect(u("Wie viel Geld bekommen wir noch?")).toEqual({ satz: "Welche Rechnungen sind offen?" });
+    expect(u("Zeig mir die Kosten von letztem Monat")).toEqual({ satz: "Zeig mir die Kosten im November 2026" }); expect(u("Wie war der Lohn im Vormonat?").satz).toBe("Wie war der Lohn im November 2026?");
+    expect(u("Trag Dario Beispiel für Montag in Beispielhausen Bf ein")).toEqual({ satz: "Plane Dario Beispiel am 28.12.2026 in Beispielhausen Bf ein" }); expect(u("Trag Dario Beispiel am Montag krank ein")).toBeNull();
+    const m = u("Mach einen Termin mit Dario Beispiel am Montag um 10 Uhr").f.vorschlaege.map((v) => v.frage); expect(m[0]).toBe("Schick Dario Beispiel eine Nachricht: Können wir uns am Montag um 10 Uhr treffen? Bitte antworte kurz."); expect(wacheAusSatz(m[1], { jetzt: JETZT })).toMatchObject({ art: "zeit", am: "2026-12-28T09:00:00.000Z" }); expect(u("Mach einen Termin mit Dario Beispiel").f.weiter).toBe("Mach einen Termin mit Dario Beispiel ");
   });
   it("die Route : Adresse der Baustelle, sonst der Name ; zwei gleiche Namen werden gefragt", () => {
     expect(t("Navigiere nach Beispielhausen Bf")).toBe("Beispielhausen Bf: Musterweg 1, 00000 Beispielhausen."); expect(l("Bring mich nach Beispielhausen")[0]).toBe("https://www.google.com/maps/dir/?api=1&destination=Musterweg%201%2C%2000000%20Beispielhausen");

@@ -10,7 +10,7 @@ import { feiertageJahr, feiertagKalenderNamen } from "../../lib/feiertagListe.js
 import { kwVon } from "../../lib/hotfixLesbar1215.js";
 import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { treffpunktRoute, treffpunktOhneWort } from "../../lib/treffpunkt.js"; import { weekEinsaetze } from "../../lib/woche.js";
-import { txt, klein, tagLesen, sdVon, orteIm } from "./handelnBueroHilfe.js";
+import { txt, klein, tagLesen, sdVon, maVon, orteIm, orteImSatz, TAGWORT } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js";
 
 const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 const wochentag = (iso) => TAGE[new Date(`${iso}T12:00:00Z`).getUTCDay()];
@@ -185,6 +185,29 @@ function fuerMich(k, { welt, kontext, jetzt }, roh) {
   }
   return null;
 }
+// ---- ce que Wily règle lui-même : lire à voix haute, l'écran ; et des ordres dits autrement --------
+const VOR = /^(?:lies|les|sag|sprich)(?: es| das| mir| mir das| mir die antwort| die antwort| das bitte| das mir)*(?: noch(?: ?mal| einmal)| nochmals)?(?: laut)?(?: vor)?$/u;
+/** Ce qui parle de la réponse affichée et pas d'une chose à ouvrir : lu ici, avant la suite de conversation. */
+export const vorFolge = (q) => { const k = kern(q); return UNKLAR.test(k) || (/\b(?:vor|laut|sag)\b/u.test(k) && VOR.test(k)); };
+const MONAT = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const VORMONAT = /(?:\b(?:von|vom|im|aus|für|des)\s+)?(?:dem\s+|den\s+|des\s+)?(?:\b(?:letzte[mns]|vorige[mns]|vergangene[mns])\s+monats?\b|\bvormonats?\b)/iu;
+function anders(k, q, { welt, kontext, jetzt, faden }) {
+  const davor = (faden || []).at(-1), buero = !!(kontext && kontext.drole); let m;
+  if (vorFolge(q) && !UNKLAR.test(k)) return davor && davor.f ? { vorlesen: true } : F("Es steht noch keine Antwort da, die ich vorlesen kann.");
+  if ((m = /^(?:(?:schalt|mach|stell)\S*(?: bitte)?(?: mir)?(?: (?:den|das|die|es|auf))?(?: (?:app|anzeige|bildschirm))?(?: auf)? )?(dunkelmodus|dunkel|dark ?mode|nachtmodus|hell|hellmodus|heller modus|tagmodus)(?: (?:ein|an|aus|machen|schalten|stellen))?$/u.exec(k))) { const aus = / aus$/u.test(k), dunkel = /dunkel|dark|nacht/u.test(m[1]) !== aus; return { anzeige: dunkel ? "dunkel" : "hell" }; }
+  if ((m = /^(?:mach\S* |stell\S* )?(?:die )?(?:schrift|schriftgröße|buchstaben|text)(?: (?:bitte|etwas|viel|ein bisschen))* (größer|kleiner)(?: machen| stellen)?$/u.exec(k)) || (m = /^(größere|kleinere) schrift$/u.exec(k)) || (/^ich kann (?:das|die schrift|es) (?:nicht|kaum|schlecht) lesen$/u.test(k) && (m = [k, "größer"]))) return { anzeige: m[1].startsWith("größer") ? "groesser" : "kleiner" };
+  if (VORMONAT.test(q) && !/:\s/u.test(q)) { const h = berlinTag(jetzt), j = Number(h.slice(0, 4)), n = Number(h.slice(5, 7)) - 1; return { satz: txt(q.replace(VORMONAT, ` im ${MONAT[(n + 11) % 12]} ${n ? j : j - 1} `)).replace(/\s+([?.!,])/gu, "$1") }; }
+  if (!buero) return null;
+  if (/^(?:wie ?viel geld|welches geld|was) (?:bekommen|kriegen|fehlt|schulden)(?: (?:wir|uns))?(?: die)?(?: kunden)?(?: uns)?(?: noch)?(?: von den kunden)?$/u.test(k) || /^wer (?:schuldet|muss)(?: uns)? (?:geld|bezahlen|zahlen)$/u.test(k)) return { satz: "Welche Rechnungen sind offen?" };
+  if ((m = /^mahn\S*\s+(?:bitte\s+)?(?:die\s+|alle\s+)?((?:offenen?\s+|überfälligen?\s+)?rechnung(?:en)?)(?:\s+(\S*\d\S*))?(?:\s+an)?[.!]*$/iu.exec(q)) || (m = /^(?:schick|schreib|send)\S*\s+.*\bmahnung(?:en)?\b.*?(rechnung(?:en)?)(?:\s+(\S*\d\S*))?[.!]*$/iu.exec(q))) return { satz: `Weise der Verwaltung eine Aufgabe zu: ${m[2] ? `Rechnung ${m[2]}` : "Überfällige Rechnungen"} beim Kunden anmahnen, bis ${anzeigeTag(berlinTagPlus(berlinTag(jetzt), 3))}` };
+  const p = personenImSatz(q, maVon(welt)).personen, wo = orteImSatz(q, welt);
+  if (p.length === 1 && wo.length === 1 && /^(?:bitte\s+)?(?:trag|schreib|setz|pack|teil)\S*\s.*\bein[.!]*$/iu.test(q) && !/\b(?:urlaub|krank|stunden|abzug|bett|unterkunft|haus|auto|fahr\S*)\b/iu.test(q)) { const t = new RegExp(`(?:^|[\\s])(${TAGWORT})(?=[\\s,.!]|$)`, "iu").exec(q), iso = t ? tagLesen(t[1], jetzt) : null; if (iso) return { satz: `Plane ${p[0].name} am ${anzeigeTag(iso)} in ${wo[0]} ein` }; }
+  if (p.length === 1 && (m = /^(?:mach|vereinbar|leg|trag|setz|organisier)\S*\s+(?:mir\s+)?(?:einen\s+|ein\s+)?(?:termin|treffen|besprechung|gespräch)\s+mit\s+(.+?)[.!]*$/iu.exec(q))) {
+    const rest = txt(m[1].replace(p[0].name, " ").replace(/\s+(?:aus|an|ein|fest)$/iu, "")), wann = rest || null; if (!wann) return { f: { ...frag(`Ein Termin mit ${p[0].name}.`, "An welchem Tag und um wie viel Uhr?", []).f, weiter: `Mach einen Termin mit ${p[0].name} ` } };
+    return frag(`Ein Termin mit ${p[0].name}, ${wann}.`, "Soll ich die Person fragen?", [{ text: "Ja, Nachricht schicken", frage: `Schick ${p[0].name} eine Nachricht: Können wir uns ${wann} treffen? Bitte antworte kurz.` }, { text: "Nur mich erinnern", frage: `Erinnere mich ${wann} an den Termin mit ${p[0].name}` }]);
+  }
+  return null;
+}
 export function alltag(roh, o = {}) {
   const q = txt(roh), z = { jetzt: new Date(), ...o }, k = kern(q); if (!k || q.length > 160) return null; const buero = !!(z.kontext && z.kontext.drole);
   if (buero && HEUTE_TUN.test(k)) return { satz: "Was muss ich heute tun?" };
@@ -195,7 +218,7 @@ export function alltag(roh, o = {}) {
   const pl = buero ? PLANEN.exec(k) : null; if (pl) return { satz: `Füll die offenen Posten ${pl[1] || pl[2]} Woche` };
   const im = /^(?:such\S*|google|schau)(?: mir)?(?: bitte)?(?: mal)? (?:im internet|im netz|bei google|online)?(?: ?(?:nach|:))? ?(.{2,})$/u.exec(k); if (im && /internet|netz|google|online/u.test(k)) { const w = txt(im[1]); return F(`Hier ist die Suche nach „${w}“.`, { gesten: [link("netz", "Im Internet suchen", `https://www.google.com/search?q=${encodeURIComponent(w)}`)] }); }
   if (/^mach\S*(?: mir)?(?: ein| einen| eine)? (?:foto|bild|selfie|video|screenshot)$/u.test(k)) return F("Die Kamera öffnest du selbst. Ein Foto als Beleg oder Nachweis hängst du in der App direkt an die Sache an.");
-  const n = notiz(q); if (n) return n;
+  const an = anders(k, q, z); if (an) return an; const n = notiz(q); if (n) return n;
   const er = erinnern(k, q) || fuerMich(k, z, q); if (er) return er; const neben = zeit(k, z) || zahlen(k) || ich(k, z); if (neben) return { ...neben, nebenbei: true };   // « Wie spät ist es? » zwischendurch : « Und am Samstag? » gehört noch zur Frage davor
   return unterwegsHin(k, q, z);
 }
