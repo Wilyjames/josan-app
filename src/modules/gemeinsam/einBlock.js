@@ -75,5 +75,13 @@ export function kopfZeile(liste, josan = []) {
   return { zahl: 0, titel: "Keine weiteren Punkte", text: stand ? stand.satz : "" };
 }
 
+/** Combien attendent dans un Befund du Zwilling : ses lignes ; aucune ligne à montrer (un profil sans la liste) mais un nombre en alerte : la phrase elle-même est un point, jamais « nichts ». */
+const ruhigTon = (x) => ["ok", "info"].includes(x.ton || "orange");
+export function zahlWartet(r) {
+  if (r.ruhig) return 0;
+  const zeilen = r.zeilen || [];
+  return zeilen.length ? zeilen.filter((z) => !ruhigTon(z)).length : (r.zahlen || []).some((z) => z && z.n && !ruhigTon(z)) ? 1 : 0;
+}
+
 /** D'une phrase d'explication, seulement ce qui manque aujourd'hui (« Nicht gelesen: … ») ; le reste dit comment on compte et va sous « Woher kommt das? ». */
 export const luecken = (sub) => String(sub || "").split(/(?<=[.!?])\s+/).filter((s) => /^Nicht (gelesen|gemessen):|ist teilweise gemessen|konnte nicht gelesen|gerade nicht gelesen/.test(s)).join(" ");

@@ -22,12 +22,12 @@ function Reihe({ teile }) {
 const Teil = ({ titel, art, children }) => <section className="eb-teil" data-teil={art}><h3>{tt(titel)}</h3>{children}</section>;
 
 const teileVon = (l) => l.map((x) => x.teil).filter(Boolean);
-const idsVon = (s) => [s.id, ...(s.gleiche || []).map((g) => g.id), ...((s.eintrag && s.eintrag.ids) || [])].map(String);
+const idsVon = (s) => [s.id, ...(s.gleiche || []).map((g) => g.id), ...((s.eintrag && s.eintrag.ids) || [])].map((x) => String(x).toLowerCase());
 
 function Block({ josan, onGehZu, onSpaeter, onLage, onDossier, onGesehen }) {
   const teile = useBlockTeile(), [offen, setOffen] = useState(false), haus = useRef(null);
   const band = teile.find((t) => t.art === "faelle"), faelle = band ? band.faelle : [];
-  const gleich = (s, f) => idsVon(s).includes(String(f.id)) || `${s.regel}|${s.text}` === `${f.regel}|${f.text}`;
+  const gleich = (s, f) => idsVon(s).includes(String(f.id).toLowerCase()) || `${s.regel}|${s.text}` === `${f.regel}|${f.text}`;
   const saetze = josan && josan.gelesen ? josan.saetze || [] : [], neu = nachSchwere(saetze.filter((s) => !istGedeckt(teile, { regel: s.regel, id: s.id, n: s.anzahl, sid: s.sid }) && !faelle.some((f) => gleich(s, f)) && !s.anderswo));
   const gesehen = useGesehen(offen ? saetze.filter((s) => !s.anderswo) : null, onGesehen);
   useEffect(() => { gestenSetzen(saetze.map((s) => s.id).join("|"), (f) => { const s = saetze.find((x) => gleich(x, f)); return s ? { spaeter: onSpaeter ? () => onSpaeter(s) : null, dossier: onDossier ? () => onDossier(s) : null } : null; }); });

@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import { chromium } from "playwright";
-import { einBlockFuer, istGedeckt, kopfZeile, luecken, wartetFolge } from "../einBlock.js";
+import { einBlockFuer, istGedeckt, kopfZeile, luecken, wartetFolge, zahlWartet } from "../einBlock.js";
 
 const KARTE = { art: "karte", id: "ln.lage-zuerst", zahl: 2, satz: "4 fehlen", zuerst: "Testdorf: 2 Leistungsnachweise fehlen", deckt: { ln_fehlt: { n: 4, sids: ["s-1", "s-2"] } } };
 const fall = (x) => ({ id: `${x.regel}:${x.sid || "gesamt"}`, schwere: "orange", text: "Text", n: 1, ...x });
@@ -56,6 +56,11 @@ describe("Was die Zeile sagt", () => {
   it("eine Bande ohne « Was wäre wenn? », ohne Ausblick, ohne Fall lädt trotzdem (Lohn-Monat, 24.12.)", () => {
     const s = { faelle: [], anzahl: 0, laedt: false, simulator: null, schutz: "lohn" };
     expect(() => renderToStaticMarkup(<BandImBlock s={s} view="lohnmonat" drole="lohn" />)).not.toThrow();
+  });
+  it("ein Satz mit einer Zahl im Alarm, ohne Zeilen, ist ein Punkt, nie « Keine weiteren Punkte » (Fuhrpark, Einsatzleitung)", () => {
+    expect(zahlWartet({ titel: "19 von 55 nicht gesichert", zeilen: [], zahlen: [{ n: 0 }, { n: 2, ton: "rot" }] })).toBe(1);
+    expect(zahlWartet({ zeilen: [], zahlen: [{ n: 5, ton: "info" }] })).toBe(0); expect(zahlWartet({ ruhig: true, zahlen: [{ n: 2 }] })).toBe(0);
+    expect(zahlWartet({ zeilen: [{ ton: "ok" }, {}, { ton: "rot" }] })).toBe(2);
   });
   it("vom Erklärsatz bleibt nur, was heute fehlt", () => {
     expect(luecken("Bedarf aus dem Plan, Woche für Woche. Nicht gelesen: Anträge — die Abdeckung ist teilweise gemessen.")).toBe("Nicht gelesen: Anträge — die Abdeckung ist teilweise gemessen.");
