@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 581, via une aide : 1281, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 581, via une aide : 1283, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -673,6 +673,7 @@ src/__tests__/audit-serveur-1224/msgs-schnell-pglite.test.js
 src/__tests__/audit-serveur-1224/netz-spiegeln-ein-gang-pglite.test.js
 src/__tests__/audit-serveur-1224/realtime-politik-einmal-pglite.test.js
 src/__tests__/audit-serveur-1224/spiegeln-ohne-lesung-pglite.test.js
+src/__tests__/audit-serveur-1224/wily-texte-pglite.test.js
 src/__tests__/audit2-serveur/edge2-notify-teilnehmer-pglite.test.js
 src/__tests__/audit2-serveur/sql1-g9-fait-nouveau-sonne-pglite.test.js
 src/__tests__/audit2-serveur/sql2-nachricht-info-ohne-ausgetretene-pglite.test.js
@@ -1470,6 +1471,7 @@ src/__tests__/w4/w4-rechte-matrix-16-rollen.test.jsx
 src/__tests__/wily-1224/wily-server-pglite.test.js
 src/__tests__/z0-nachpruefung-1224/genauer-pglite.test.js
 src/__tests__/z0-nachpruefung-1224/nachpruefung-pglite.test.js
+src/__tests__/z2-auftrag-typ-1224/auftrag-typ-pglite.test.js
 src/__tests__/zeile-b/lies-zeile-pglite.test.js
 src/__tests__/zero-e8-1111/e8-antraege-form-pglite.test.js
 src/__tests__/zero-fautes-app-2/p046-serveur-pruefung-nach-aenderung-pglite.test.js

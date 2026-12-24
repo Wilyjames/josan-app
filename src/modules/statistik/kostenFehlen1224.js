@@ -73,9 +73,10 @@ export function kostenFehlen(q, heute) {
   });
 }
 
-/** Die Zeile der Statistik : was fehlt (zum Anklicken), was noch leer ist, was nicht gelesen ist. */
-export function fehltZeile(module) {
-  const M = l(module);
-  return { teile: M.filter((m) => m.stand === "fehlt").flatMap((m) => m.teile.map((text, i) => ({ key: `${m.key}:${i}`, text, modul: m.key, view: m.view }))),
-    leer: M.filter((m) => m.stand === "leer").map((m) => m.name), ungelesen: M.filter((m) => m.stand === "ungelesen").map((m) => m.name) };
+/** Die eine Zeile der Statistik : `liste` (fehltInKosten1224.js, was in der Summe des Zeitraums fehlt) und dazu, was hier angelegt ist und keinen Betrag hat.
+ *  Steht das Wort schon da, treten die Teile an die Stelle seines Grundes : ein Eintrag je Quelle, der, den man öffnen kann (Z2 : am Telefon ist die Zeile schon lang). Eine nicht gelesene Quelle wird nur einmal genannt. */
+export function eineZeile(liste, module) {
+  const M = l(module), teileVon = (m) => m.teile.map((text, i) => ({ key: `${m.key}:${i}`, text, view: m.view })), da = new Set(l(liste).map((x) => x.key));
+  const alt = l(liste).map((x) => { const m = M.find((y) => y.key === x.key); return m && m.stand === "fehlt" ? { ...x, grund: x.grund === "nicht gelesen" ? x.grund : "", teile: teileVon(m) } : x; });
+  return [...alt, ...M.filter((m) => !da.has(m.key) && (m.stand === "fehlt" || m.stand === "ungelesen")).map((m) => ({ key: m.key, wort: m.name, view: m.view, ...(m.stand === "fehlt" ? { grund: "", teile: teileVon(m) } : { grund: "nicht gelesen" }) }))];
 }

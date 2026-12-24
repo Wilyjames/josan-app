@@ -10,7 +10,7 @@
 //    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
-import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
+import { useOhneSatzServer } from "../lohnStand1224.js"; import { useFehltInKosten } from "../useFehltInKosten1224.js"; import { FINANZEN_AUSGABE } from "../kostenQuellen1224.js"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import { useMemo, useState, useEffect, useRef } from "react"; import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL, datevOhneKontoText, datevOhneKontoSatz } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { vorschlagSatz } from "../zahlenLage.js"; import { InfoSatz } from "./InfoLage.jsx"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
@@ -30,7 +30,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { pauschalZusatz } from "../wirtschaftGleich1224.js"; import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen, lohnkostenFehlenAusSumme, LOHNKOSTEN_FEHLEN_WORT } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat, lohnOhneSatz } from "../firmenkosten.js"; import { OhneLohnsatz } from "./FinanzHinweise.jsx"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
+import { pauschalZusatz, OHNE_SATZ_UNBEKANNT } from "../wirtschaftGleich1224.js"; import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen, lohnkostenFehlenAusSumme, LOHNKOSTEN_FEHLEN_WORT } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat, lohnOhneSatz } from "../firmenkosten.js"; import { OhneLohnsatz, LohnabzugNetto } from "./FinanzHinweise.jsx"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -1218,10 +1218,11 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   function datevStapel() {
       const fin2 = normFin(ctx.fin);
       const regRows = ((ctx.rechnreg && ctx.rechnreg.rows) || []).filter((r) => !isRegStorno(r.status) && inP(r.datum));
-      const ausgaben = (fin2.ausgaben || []).filter((a) => inP(a.datum))
-        .map((a) => ({ id: a.id, kategorie: a.typ, bezeichnung: a.notiz, betrag: a.betrag, datum: a.datum }));
       // Les MÊMES positions que la colonne Kosten de la table (Verwaltung/Fuhrpark/eigene)
-      const positionen = expandRecurring(ctx.st.alleKosten, { bis: periodeGrenzen().bis }).filter((k) => k && inP(k.datum));   // 27.10.2026 R3.3 E2 (5) : jusqu'au horizon affiché
+      const alle = expandRecurring(ctx.st.alleKosten, { bis: periodeGrenzen().bis }).filter((k) => k && inP(k.datum));
+      // 24.12.2026 : die Ausgaben aus Finanzen stehen jetzt in alleKosten ; hier einmal, unter ihrer Art (dem Konto der DATEV-Einstellungen), die monatlichen in jedem Monat
+      const ausgaben = alle.filter((k) => k.quelle === FINANZEN_AUSGABE).map((k) => ({ id: k.quelleId, kategorie: k.art, bezeichnung: k.bezeichnung.split(" · ").slice(1).join(" · "), betrag: k.betrag, datum: k.datum }));
+      const positionen = alle.filter((k) => k.quelle !== FINANZEN_AUSGABE);   // 27.10.2026 R3.3 E2 (5) : jusqu'au horizon affiché
       // n°280 : la SECONDE porte de recette. Les dépenses saisies à la main
       // partaient déjà (`fin.ausgaben`, juste au-dessus) ; les recettes, non.
       // Le dédoublonnage se demande au registre ENTIER, jamais à `regRows` :
@@ -1343,7 +1344,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                   alors que la maison en a un : `berlinZeit` (lib/dates.js), le
                   meme qui signe le controle d'un document. Une forme de date
                   ecrite a deux endroits finit par differer d'un endroit. */}
-              {agregatTs ? " (" + berlinZeit(agregatTs) + ")" : ""}
+              {agregatTs ? " (" + berlinZeit(agregatTs) + ")" : ""}{ctx.rentab.ohneSatz == null ? <>{". "}{tt(OHNE_SATZ_UNBEKANNT)}</> : "."}
               {fehlend > 0 ? " · " + fehlend + " " + tt("Baustelle(n) ohne hinterlegte Lohnkosten") : ""}{res.summe && res.summe.lohnkostenFehlen ? " — " + tt(LOHNKOSTEN_FEHLEN_WORT) + ": " + res.summe.lohnkostenFehlen.baustellen.join(", ") + " (" + tt("Erlös") + " " + eur(res.summe.lohnkostenFehlen.erloes) + ") · " + tt("nicht in Gewinn und Marge der Summe") : ""}
             </div>}
 
@@ -1589,7 +1590,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
   };
 
   return (
-    <div data-anker="statkosten" className="kf-lt stk">
+    <div data-anker="statkosten" className="kf-lt stk"><LohnabzugNetto positionen={st.alleKosten} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("➕")}</span>
           <span className="sec-t">{tt("EIGENE KOSTEN ERFASSEN")}</span></div>
@@ -2076,7 +2077,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // SUCHE-MODULE L4 : la MÊME liste de Zuordnung que l'écran (ZuordnungTab), et la recherche des quatre écrans du Controlling.
   const suchZuordnung = useMemo(() => { const ein = allEinsaetze(data); const bs = [...new Set(ein.map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))].map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; }).filter((b) => b.baustelle && b.baustelle !== "—"); return kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, ein), decisions: st.zuordnungen, einstellungen: st.einstellungen, baustellen: bs }); }, [st.alleKosten, st.zuordnungen, st.einstellungen, data]);
   const suchQuellen = useMemo(() => controllingSuchQuellen({ zeilen: rentab.res && rentab.res.zeilen, zuordnung: suchZuordnung, eigeneKosten: st.eigeneKosten, label: { kosten: kostenPositionLabel, kategorie: kostenKategorieLabel, status: (x) => tt(zuordnungStatusInfo(x).label) }, oeffnen: (zielView, k) => zuSchirm(zielView, k, { aktuelleView: view }), ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat) }), [rentab.res, rentab.lohnDatenFehlen, rentab.ausAgregat, suchZuordnung, st.eigeneKosten, view]);
-  const suchKopf = <><ZentraleKopf anker="controlling-zentrale" titel="Controlling" /><SucheKopf modulId="controlling" quellen={suchQuellen} views={["statzuord", "rentab", "statkosten", "defizit"]} view={view} label={tt("Controlling durchsuchen")} platzhalter={tt("Baustelle, Kunde, Kostenposition oder Vorschlag suchen")} kurz={tt("Controlling durchsuchen")} /><GeldZwillingPanel view={view} rentab={rentab} zuordnung={suchZuordnung} periode={periode} anker={anker} /></>;
+  const fehlt = useFehltInKosten({ rentab, st, data, fuelwk, periode, anker, drole }); const suchKopf = <><ZentraleKopf anker="controlling-zentrale" titel="Controlling" /><SucheKopf modulId="controlling" quellen={suchQuellen} views={["statzuord", "rentab", "statkosten", "defizit"]} view={view} label={tt("Controlling durchsuchen")} platzhalter={tt("Baustelle, Kunde, Kostenposition oder Vorschlag suchen")} kurz={tt("Controlling durchsuchen")} />{view !== "statzuord" && <KostenFehlenZeile fehlt={fehlt} drole={drole} goto={goto} />}<GeldZwillingPanel view={view} rentab={rentab} zuordnung={suchZuordnung} periode={periode} anker={anker} /></>;
 
   // 05.09.2026, langue de design §7 — UN CONTENU DE FORME CONNUE CHARGE EN
   // SQUELETTE. L'ecran qui arrive est toujours le meme : un en-tete, une
@@ -2139,10 +2140,10 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —
   // rouges d'abord, Ursachen/Entscheidungen/Simulation par Baustelle.
   if (view === "rentab")    return (<>{suchKopf}
-    <WirtschaftCockpit ctx={ctx} /><KostenFehlenZeile drole={drole} goto={goto} />
+    <WirtschaftCockpit ctx={ctx} />
     <RentabilitaetTab ctx={ctx} goto={goto} />
   </>);
-  if (view === "statkosten") return <>{suchKopf}<KostenFehlenZeile drole={drole} goto={goto} /><KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} /></>;
+  if (view === "statkosten") return <>{suchKopf}<KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} /></>;
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LA DEFIZITANALYSE
   // DEVIENT L'ÉCRAN WIRTSCHAFT. Le nouvel écran COIFFE l'ancien, il ne
   // l'efface pas : la clé de vue (`defizit`), les droits de `lib/roles.js` et
@@ -2165,10 +2166,10 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
 //  est ce que le dépôt transporte au Statistiker.
 // ============================================================
 function useFirmenKosten(basis, roh, fkQ, data, periode, anker, ist = {}, befund = null) {   // B-13 Folge r363.6 : `ist`/`befund` wie Lohn-Monat — für das AZK-Geld (Seau „azk“)
-  return useMemo(() => {
+  const ohneSatzServer = useOhneSatzServer(!!(roh && roh.lohnDatenFehlen), periode, anker); return useMemo(() => {
     if (!basis || !basis.res) return { ...basis, lohnSeaue: null };
     const { res, lohnSeaue } = mitFirmenSeaue(basis.res, { geld: roh.geld, sd: (data && data.stammdaten) || {},
       quellen: fkQ.data, lohnDatenFehlen: roh.lohnDatenFehlen, periode, anker, ist, befund });
-    return { ...basis, res, lohnSeaue, ohneSatz: roh.lohnDatenFehlen ? 0 : lohnOhneSatz(roh.geld, { periode, anker }) };   // 24.12.2026 : ohne diese Zahl blieb der Hinweis « Mitarbeiter ohne Lohnsatz » in CSV, PDF und Excel immer leer
-  }, [basis, roh.lohnDatenFehlen, roh.geld, fkQ.data, data, periode, anker, ist, befund]);
+    return { ...basis, res, lohnSeaue, ohneSatz: roh.lohnDatenFehlen ? ohneSatzServer : lohnOhneSatz(roh.geld, { periode, anker }) };   // 24.12.2026 : ohne diese Zahl blieb der Hinweis « Mitarbeiter ohne Lohnsatz » in CSV, PDF und Excel immer leer
+  }, [basis, roh.lohnDatenFehlen, roh.geld, fkQ.data, data, periode, anker, ist, befund, ohneSatzServer]);
 }

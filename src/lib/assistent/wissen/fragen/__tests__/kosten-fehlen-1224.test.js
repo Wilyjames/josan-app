@@ -1,7 +1,7 @@
 // A4 (24.12.2026) — « Welche Kosten fehlen? » : die Rechnung, die Sätze, ein Tipp je Zeile, und kein Bereich, den ein Profil nicht sieht. Alles erfunden.
 import { describe, it, expect } from "vitest";
 import { frag, mit, id, text } from "./hilfe-neu-1224.js";
-import { kostenFehlen, fehltZeile } from "../../../../../modules/statistik/kostenFehlen1224.js";
+import { kostenFehlen, eineZeile } from "../../../../../modules/statistik/kostenFehlen1224.js";
 import { formulieren } from "../../../formulierung.js"; import { gliedern } from "../../../lesart.js";
 
 const Q = { material: { inventar: [{ id: "a", name: "Warnweste", einheit: "Stück", preis: 0 }, { id: "b", name: "Helm", preis: 9 }, { id: "c", name: "Horn", preis: null }, { id: "d", name: "Altes", archiviert: true }], bewegungen: [{ typ: "ausgabe", artikelId: "c", menge: 3 }], miete: [] },
@@ -13,7 +13,7 @@ describe("die Rechnung", () => {
   it("vier Zustände ; was draußen ist, steht vorn ; Archiviertes zählt nicht", () => {
     expect(L.map((b) => [b.key, b.stand, b.text])).toEqual([["material", "fehlt", "2 Artikel ohne Preis"], ["fuhrpark", "fehlt", "2 Fahrzeuge ohne Kosten, 1 Versicherung ohne Beitrag, 1 Reparatur ohne Betrag"], ["unterkunft", "leer", "noch nichts eingetragen"], ["schulungen", "ok", "alles hat einen Betrag"], ["psa", "ungelesen", "nicht gelesen"]]);
     expect(L[0].eintraege.map((e) => e.name)).toEqual(["Horn", "Warnweste"]); expect(kostenFehlen({ ...Q, fuhrpark: undefined }, "2026-12-16").map((b) => b.key)).not.toContain("fuhrpark");
-    expect(fehltZeile(L)).toMatchObject({ teile: [{ text: "2 Artikel ohne Preis", view: "material" }, { view: "fzkosten" }, {}, {}], leer: ["Unterkunft"], ungelesen: ["PSA"] });
+    const Z = eineZeile([], L); expect(Z.map((x) => x.wort)).not.toContain("Unterkunft"); expect(Z[0]).toMatchObject({ wort: "Material", teile: [{ text: "2 Artikel ohne Preis", view: "material" }] }); expect(Z.find((x) => x.wort === "Fuhrpark").teile[0].view).toBe("fzkosten"); expect(Z.find((x) => x.wort === "PSA").grund).toBe("nicht gelesen");
   });
 });
 describe("die Fragen", () => {

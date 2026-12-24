@@ -31,7 +31,7 @@ import { premiumUeberallAn } from "../../zwillingRegler/premium/schalter.js"; im
 
 export const MZ_TITEL = "Mein digitaler Zwilling";
 export const MZ_SATZ = "Was heute über deine Funktionen bei dir liegt.";
-export const MZ_LEER = "Dir ist heute keine Funktion zugeordnet. Sobald du eine Funktion hältst oder vertrittst, erscheint hier, was bei dir liegt.";
+export const MZ_LEER = "Dir ist heute keine Funktion zugeordnet. Sobald du eine Funktion hältst oder vertrittst, stehen hier ihre Schritte. Deine übrigen Aufgaben zeigt die Lage unter „Bei dir“.";
 export const MZ_NICHT_GELESEN = "Mein digitaler Zwilling konnte nicht gelesen werden.";
 // Z1 raccordement 7 (13.12, clé zwilling:raccord_7_1213) : le même écran, posé dans l'accueil (Lage) — titre et phrase de la section ; AUS : jamais lus.
 export const MZ_TITEL_LAGE = "Was bei dir liegt";
@@ -175,8 +175,8 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   const michVertreten = liste(v.mich_vertreten);
 
   if (!funktionen.length && !(profilAn && schritte.length)) {   // M3-DF : clé AN, une étape de mon profil = pas l'état vide
-    return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling" data-leer="ja">{kopf(funktionen)}<section className="tb-ablauf tb-mz-leer" data-anker="mein-zwilling.leer" aria-label={tt("Heute nichts für dich")}>
-      <div className="tb-ablauf-kopf"><h3>{tt("Heute nichts für dich")}</h3></div><p className="tb-hinweis">{tt(MZ_LEER)}</p></section>{ms2}{mitTitel}</div>;
+    return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling" data-leer="ja">{kopf(funktionen)}<section className="tb-ablauf tb-mz-leer" data-anker="mein-zwilling.leer" aria-label={tt("Heute keine Funktion")}>
+      <div className="tb-ablauf-kopf"><h3>{tt("Heute keine Funktion")}</h3></div><p className="tb-hinweis">{tt(MZ_LEER)}</p></section>{ms2}{mitTitel}</div>;
   }
 
   return (

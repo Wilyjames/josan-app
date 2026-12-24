@@ -52,7 +52,7 @@ const kostenArt = (s) => ARTEN.find(([, re]) => re.test(s)) || null;
 const kurzAuto = (f) => txt(f.kennzeichen) || fahrzeugWort(f);
 export async function kostenLesen(o) {
   const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = autoIm(o.satz, q.fahrzeuge); if (a.halt) return a; const { f } = a, heute = berlinTag(o.jetzt), ka = kostenArt(o.satz), wert = kostenBetrag(o.satz); if (Number.isNaN(wert)) return { halt: EINE };
-  const betrag = wert == null ? "" : ` ${euro(wert).replace(/\s?€$/u, "")} Euro`, tagT = /\b(?:vom|am|von)\s+(\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})?|gestern|vorgestern|heute)/iu.exec(o.satz), am = tagT ? ` vom ${tagT[1]}` : "";
+  const betrag = wert == null ? "" : ` ${euro(wert)}`, tagT = /\b(?:vom|am|von)\s+(\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})?|gestern|vorgestern|heute)/iu.exec(o.satz), am = tagT ? ` vom ${tagT[1]}` : "";
   if (!ka) return nachfragen(fahrzeugWort(f), "Wofür sind die Kosten?", "", ARTEN.map(([, , name]) => ({ text: name, frage: `Trag für ${kurzAuto(f)} ${name === "Sonstiges" ? "sonstige Kosten" : name}${am}${betrag} ein` })));
   const datum = tagT ? tagMitJahr(tagT[1], heute) : heute; if (datum === "") return { halt: "Diesen Tag gibt es nicht. Nenn bitte das Datum noch einmal." }; if (datum > heute) return { halt: "Das Datum liegt in der Zukunft. Trag bezahlte Kosten mit dem Tag der Rechnung ein." };
   if (wert == null) return nachfragen(`${fahrzeugWort(f)}, ${ka[2]}${tagT ? ` vom ${anzeigeTag(datum)}` : ""}`, `Wie viel hat das gekostet? ${FRAGE_JE}`, `Trag für ${kurzAuto(f)} ${ka[0] === "sonstiges" ? "sonstige Kosten" : ka[2]}${am} ein, Betrag `);

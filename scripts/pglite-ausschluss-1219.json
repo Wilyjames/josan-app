@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1898,
+ "anzahl": 1900,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -153,6 +153,7 @@
   "src/__tests__/audit-serveur-1224/netz-spiegeln-ein-gang-pglite.test.js",
   "src/__tests__/audit-serveur-1224/realtime-politik-einmal-pglite.test.js",
   "src/__tests__/audit-serveur-1224/spiegeln-ohne-lesung-pglite.test.js",
+  "src/__tests__/audit-serveur-1224/wily-texte-pglite.test.js",
   "src/__tests__/audit2-serveur/edge2-notify-teilnehmer-pglite.test.js",
   "src/__tests__/audit2-serveur/sql1-g9-fait-nouveau-sonne-pglite.test.js",
   "src/__tests__/audit2-serveur/sql2-nachricht-info-ohne-ausgetretene-pglite.test.js",
@@ -1456,6 +1457,7 @@
   "src/__tests__/wortlaut-532-stammdaten-fiche-pglite.test.js",
   "src/__tests__/z0-nachpruefung-1224/genauer-pglite.test.js",
   "src/__tests__/z0-nachpruefung-1224/nachpruefung-pglite.test.js",
+  "src/__tests__/z2-auftrag-typ-1224/auftrag-typ-pglite.test.js",
   "src/__tests__/zeile-b/lies-zeile-pglite.test.js",
   "src/__tests__/zero-ad5-1111/ad5-stellvertretend-pglite.test.js",
   "src/__tests__/zero-e8-1111/e8-antraege-form-pglite.test.js",

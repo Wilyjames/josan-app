@@ -1,4 +1,4 @@
-# statistik:kosten_fehlen_1224 : « In diesen Kosten fehlt noch … »
+# statistik:kosten_fehlen_1224 : « In diesen Kosten fehlt: … »
 
 **Clé** : `read_from["statistik:kosten_fehlen_1224"] = "an"`. Absente ou « aus » : l'écran d'hier.
 
@@ -6,7 +6,7 @@
 
 **Même calcul que Wily** (« Welche Kosten fehlen? », « Welche Artikel haben keinen Preis? », sous `josan:zwilling_eins_1223`) : `src/modules/statistik/kostenFehlen1224.js`. Aucun droit changé : chaque profil ne lit que ce que le serveur lui donne, et ne peut cliquer que vers un écran de son menu.
 
-**Rückweg** : « aus ».
+**Rückweg** : « aus » ; la ligne de base (fehltInKosten1224.js) reste, sans la liste à ouvrir.
 
 **Empfehlung: an**
 
