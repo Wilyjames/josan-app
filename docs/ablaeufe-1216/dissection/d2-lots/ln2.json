@@ -387,12 +387,12 @@
    ]
   },
   "src/modules/ln/lnStruktur.js": {
-   "lignes": 272,
+   "lignes": 279,
    "tranches": [
     [
      1,
-     272,
-     "Nouvelle structure LN sous ln:struktur_1203 (AUS) : cinq zones (Zu prüfen, Fehlend, Abrechnung, Woche, Archiv), correspondance des onglets d'hier (segAn, SEG_ZONE), kopfZahlen (pruefen, fehlend, abrechnung, woche), zuPruefenFile dédoublonnée par fichier/box/id (cartes eingereicht ou « Entscheidung fehlt », envois de MA de la semaine, Eingang du Postfach), nachBaustelle, ausDateien/ohneDateien, kopfSchritt (prochain pas : pruefen puis fehlend), erledigtWerWann, tankbelegeTeilen (offen / vorschlaege machine non libérés / erledigt). Pur : c'est la FILE que le jumeau pourrait lire comme événement « à décider ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     279,
+     "Nouvelle structure LN sous ln:struktur_1203 (AUS) : cinq zones (Zu prüfen, Fehlend, Abrechnung, Woche, Archiv), correspondance des onglets d'hier (segAn, SEG_ZONE), kopfZahlen (pruefen, fehlend, abrechnung, woche), zuPruefenFile dédoublonnée par fichier/box/id (cartes eingereicht ou « Entscheidung fehlt », envois de MA de la semaine, Eingang du Postfach), nachBaustelle, ausDateien/ohneDateien, kopfSchritt (prochain pas : pruefen puis fehlend), erledigtWerWann, tankbelegeTeilen (offen / vorschlaege machine non libérés / erledigt). Pur : c'est la FILE que le jumeau pourrait lire comme événement « à décider ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : istEntschieden et entscheidungsRec : un jour accepté par la carte entière (durchBox) est tranché ; ses pièces ne reviennent plus par l'Eingang du Postfach. Pur."
     ]
    ]
   },
@@ -457,7 +457,7 @@
    ]
   },
   "src/modules/ln/management.js": {
-   "lignes": 1149,
+   "lignes": 1147,
    "tranches": [
     [
      1,
@@ -486,8 +486,8 @@
     ],
     [
      906,
-     1149,
-     "tankbelegDateien (Belege avec fichier hors corbeille, Zuordnung, vorschlagOffen = proposition machine non libérée via istZuordnungFreigegeben du Kraftstoff, startAbweichung), tankbelegeProKasten, VERLAUF_LABEL/verlaufMeta (libellés allemands de chaque aktion ln), boxenGleicherBaustelle (même nom ET même A-Nummer, toutes semaines, période ISO), boxenNachWoche, verantwortlicheDerBox (destinataires de la réclamation, traegtLn), neuesteZuerst, hakenTageAkzeptanz. Pur, aucun signal."
+     1147,
+     "tankbelegDateien (Belege avec fichier hors corbeille, Zuordnung, vorschlagOffen = proposition machine non libérée via istZuordnungFreigegeben du Kraftstoff, startAbweichung), tankbelegeProKasten, VERLAUF_LABEL/verlaufMeta (libellés allemands de chaque aktion ln), boxenGleicherBaustelle (même nom ET même A-Nummer, toutes semaines, période ISO), boxenNachWoche, verantwortlicheDerBox (destinataires de la réclamation, traegtLn), neuesteZuerst, hakenTageAkzeptanz. Pur, aucun signal. 24.12 (Z5) : durchBox porte la décision de la carte entière sur chaque jour ; entscheidungGesperrt retirée, ungeleseneDateien n'est plus qu'une information."
     ]
    ]
   },
@@ -749,7 +749,7 @@
      "cible": "lnAbrechenbarMelden → lnb « abrechenbar » (hooks.js:350, clé ln:abrechenbar_glocke_1130)"
     }
    ],
-   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:98 (LnManagementView.jsx:423)",
+   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:95 (LnManagementView.jsx:423)",
    "bouton": "« ✓ Akzeptieren »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -834,7 +834,7 @@
      "cible": "ma:<id> ln_akzeptanz_zurueck (managementRepository.js:408)"
     }
    ],
-   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:171",
+   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:168",
    "bouton": "« ↩ Entscheidung zurücknehmen » + Grund",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; rôle exigé par la porte lnRolleFehler (managementRepository.js:193)",
    "ereignis": {
@@ -917,7 +917,7 @@
      "cible": "ma:<id> ln_entkoppelt (managementRepository.js:474)"
     }
    ],
-   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:190",
+   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:187",
    "bouton": "« Baustelle entfallen » + Grund",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; lnRolleFehler (managementRepository.js:193)",
    "ereignis": {
@@ -1102,7 +1102,7 @@
      "cible": "week.blocks[bi].days[d].ln/re via updateWeek (hooks.js:432)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:476",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:473",
    "bouton": "« Neu zuordnen » (choix de la cible)",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -1264,7 +1264,7 @@
      "cible": "week.blocks[bi].days[d].ln/re via updateWeek (hooks.js:506)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:498",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:495",
    "bouton": "« Manuell zuordnen » (von/bis)",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; sous ln.box_manuell_nur_ln torWache('ln') (managementRepository.js:699)",
    "ereignis": {
@@ -1337,7 +1337,7 @@
      "cible": "week.blocks[bi].days[d].ln/re via updateWeek (hooks.js:565-571)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:507 et :522 (A-Nummer)",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:504 et :522 (A-Nummer)",
    "bouton": "« Auf alle Baustellen anwenden » / « per A-Nummer »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -1488,7 +1488,7 @@
      "cible": "week.blocks[bi].days[d].ln/re via updateWeek (hooks.js:629-633)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:534",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:531",
    "bouton": "« Neu zuordnen » (Box)",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -1553,7 +1553,7 @@
      "cible": "state:ln rec fileId raccroché depuis dateiPapierkorb"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:916",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:913",
    "bouton": "« Wiederherstellen »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -1781,7 +1781,7 @@
      "cible": "lnanfrage erledigt aus_datencenter (hooks.js:786, porte ln1)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1014",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1011",
    "bouton": "Datencenter-Auswahl « Zuordnen »",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
    "ereignis": {
@@ -1874,7 +1874,7 @@
      "cible": "state:ln rec whatsapp si papier (alsErhalten, hooks.js:815, clé HOTFIX LN-PAPIER)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:545 (onFilePicked)",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:542 (onFilePicked)",
    "bouton": "« 🗂 LN selbst hochladen »",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; vorabUrteil('dateien','lnHochladen') au clic (hooks.js:798)",
    "ereignis": {
@@ -1956,7 +1956,7 @@
      "cible": "ma:<id> ln_akzeptiert (hooks.js:852 → :267)"
     }
    ],
-   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:115",
+   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:112",
    "bouton": "« per WhatsApp erhalten »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -2026,7 +2026,7 @@
      "cible": "lnAbrechenbarErledigt (retire « abrechenbar », hooks.js:868)"
     }
    ],
-   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:147",
+   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:144",
    "bouton": "« RE setzen ✓ »",
    "droit": "src/modules/ln/hooks.js:866 darfSchreiben('ln') → src/lib/roles.js:1159 ; verrou du mois (hooks.js:866)",
    "ereignis": {
@@ -2158,7 +2158,7 @@
      "cible": "Mitteilungen groupées (setMsgs)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:657",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:654",
    "bouton": "« Fehlende LN anmahnen »",
    "droit": "LnManagementView.jsx:657 lnSchreibTor (écran) ; aucune garde dans le hook (hooks.js:897)",
    "ereignis": {
@@ -2222,7 +2222,7 @@
      "cible": "state:ln <tag>|<bi>|lnart"
     }
    ],
-   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:159",
+   "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:156",
    "bouton": "Auswahl « LN: Vorbereitet / LN: Papier »",
    "droit": "src/modules/ln/managementRepository.js:1694 lnPapierDarf(rolle) (lnb, master, chefin) sous ln:vorbereitet_nur_auf_wunsch",
    "ereignis": {
@@ -2301,7 +2301,7 @@
      "cible": "state:fuelreq beleg dateiId=null + dateiPapierkorb (file de state:fuelreq)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:934 et :1193",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:931 et :1193",
    "bouton": "🗑 + Grund (frage)",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
@@ -2366,7 +2366,7 @@
      "cible": "state:fuelreq beleg dateiId raccroché (zurueckHaengen)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:936 (tankbelegeImKorb)",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:933 (tankbelegeImKorb)",
    "bouton": "« Wiederherstellen »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) (pas de je : domaine ln)",
    "ereignis": {
@@ -2438,7 +2438,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1079",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1076",
    "bouton": "« Zuordnen » (Kasten + Notiz)",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « tankbeleg_zuordnung » → src/lib/roles.js:1304 (master, chefin, lnb, kraftstoff)",
    "ereignis": {
@@ -2510,7 +2510,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1082 (Zeitraum) et :1086 (A-Nummer)",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1079 (Zeitraum) et :1086 (A-Nummer)",
    "bouton": "« Per Zeitraum zuordnen » / « Per A-Nummer »",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
@@ -2583,7 +2583,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1191 et :1245",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1188 et :1245",
    "bouton": "« Zuordnung aufheben » + Grund",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
@@ -2659,7 +2659,7 @@
      "cible": "dispo:kraftstoff tankbeleg-frei:<belegId> (l.1142, sauf ohneGlocke)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1242",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1239",
    "bouton": "« Freigeben »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -2731,7 +2731,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1244",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1241",
    "bouton": "« Vorschlag verwerfen » + Grund",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -3820,7 +3820,7 @@
    "ereignis": {
     "art": "db",
     "was": "state:ln rec st=hochgeladen (eingereicht) sur une clé de Schicht",
-    "erkannt": "src/modules/ln/management.js:321 (pruefliste) et cloche src/modules/ln/repository.js:401",
+    "erkannt": "src/modules/ln/management.js:319 (pruefliste) et cloche src/modules/ln/repository.js:401",
     "brancher": "lecteur serveur/Wächter sur le changement de state:ln"
    },
    "endSignal": {
@@ -3876,12 +3876,12 @@
     "erbt": "chaîne entière sous un seul curseur de domaine, jamais appliqué : aucun autopilotDarf('ln') côté client, aucun autopilot_darf/tx('ln') côté serveur (git grep 16.12)"
    },
    "trous": [
-    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:549) mais rien ne l'accepte seul quand le LN est déjà geprüft."
+    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:547) mais rien ne l'accepte seul quand le LN est déjà geprüft."
    ],
    "ereignis": {
     "art": "db",
     "was": "box avec LN eingereicht et Vorschlag de période",
-    "erkannt": "src/modules/ln/management.js:453 (lnBaustellenboxen)",
+    "erkannt": "src/modules/ln/management.js:451 (lnBaustellenboxen)",
     "brancher": "—"
    },
    "endSignal": {
@@ -3994,7 +3994,7 @@
    "ereignis": {
     "art": "frist",
     "was": "box needsLn après la Schicht",
-    "erkannt": "src/modules/ln/management.js:317 (arbeitsliste)",
+    "erkannt": "src/modules/ln/management.js:315 (arbeitsliste)",
     "brancher": "Frist par box"
    },
    "endSignal": {

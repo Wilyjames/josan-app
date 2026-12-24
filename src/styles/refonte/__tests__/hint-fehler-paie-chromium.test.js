@@ -92,6 +92,7 @@ const BL_ROT = "src/modules/lohn/betragLive.jsx:21";   // A6 24.12 : le montant 
 const MA = "src/modules/abschluss/components/MonatsAbschluss.jsx";
 const MA_ROT = `${MA}:${nr(MA, 'data-testid="lohn-abschluss-abzug-sperre"')}`;   // n°11 : la retenue du mois pas lue → le Monatsabschluss attend
 const FPA_ROT = `src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:${nr("src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx", 'data-testid="lohn-abzuege-fuhrpark-lesefehler"')}`;
+const ZVA_ROT = `src/modules/lohn/components/ZuVielAbgezogenTeil.jsx:${nr("src/modules/lohn/components/ZuVielAbgezogenTeil.jsx", '{q.isError && <div className="hint rot" role="alert">')}`;   // A6 24.12 (7ab161baf08 ; lohn:abzug_erstattung_1224, éteinte) : « Zu viel abgezogen » pas lu
 const LAT_KR_ROT = `src/modules/lohn/components/LohnabzuegeTab.jsx:${nr("src/modules/lohn/components/LohnabzuegeTab.jsx", 'data-testid="lohn-abzuege-kraftstoff-lesefehler"')}`;
 
 // ---------------------------------------------------------------- la scène (balisage exact des lignes, garde ④)
@@ -423,7 +424,7 @@ const RECENSEMENT = [   // controlling.js:28-34 : chaque racine, ses points de d
 // Le Lohn (refonte/lohn.js:4-8) : ses quatre racines, et ce qu'on y trouve.
 const LOHN = [
   { name: ".rf-lohn-auto (LohnBereich.jsx, racine lohnauto)", starts: [`${LB}#default`], marken: ["data-rf-form"],
-    rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, LSB_ROT, BL_ROT, MA_ROT, FPA_ROT, LAT_KR_ROT, `${VBU}:38`, ZF, ...[197, 268].map((z) => `src/modules/lohn/components/BueroPersonal.jsx:${z}`), "src/modules/lohn/components/NachweisTab.jsx:331", "src/modules/lohn/components/NachweisTab.jsx:511",
+    rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, LSB_ROT, BL_ROT, MA_ROT, FPA_ROT, LAT_KR_ROT, ZVA_ROT, `${VBU}:38`, ZF, ...[198, 269].map((z) => `src/modules/lohn/components/BueroPersonal.jsx:${z}`), "src/modules/lohn/components/NachweisTab.jsx:331", "src/modules/lohn/components/NachweisTab.jsx:511",
       "src/modules/lohn/components/NachweisTab.jsx:554", "src/modules/lohn/components/NachweisTab.jsx:561", "src/modules/lohn/components/KlaerungTab.jsx:244", "src/modules/lohn/components/KlaerungTab.jsx:315",
       ...[90, 144].map((z) => `src/modules/lohn/einstellungen/LohnEinstellungen.jsx:${z}`), ...[97, 153].map((z) => `src/modules/lohn/components/AzkEinstellungen.jsx:${z}`) /* P7-LOHN 23.12 : + 90 et 97, le refus d'enregistrer se dit sur place */, `${ZS}:96`, "src/modules/lohn/components/LohnabzuegeTab.jsx:473"] },
   { name: ".rf-lohn-monat (LohnBereich.jsx#MonatTab, App.jsx#LohnMonatView)", starts: [`${LB}#MonatTab`, `${APP}#LohnMonatView`], marken: [], rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, LSB_ROT, BL_ROT, MA_ROT, ZF, "src/modules/lohn/components/ZuschlagRegelZusatz.jsx:85"] },
