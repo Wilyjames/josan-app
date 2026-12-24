@@ -13,7 +13,7 @@ import { vollBefehl } from "../../lib/assistent/wissen/vollHandeln.js";
 import { ansichtenVon, DROLE_LABEL } from "../../lib/roles.js";
 import { satzAufDeutsch, maSatzAufDeutsch } from "../../lib/assistent/handelnSprachen.js"; import { FAHRZEUG_GEBEN, fahrzeugGeben, werIstNeu } from "./handelnRessourcen.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../lib/assistent/fahrzeugImSatz.js";
 import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze } from "../../lib/woche.js"; import { planSatz } from "../../lib/planung/planSatz.js";
 import { maByName } from "../../lib/lohn.js";
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
 import { weitergeben } from "./voll1224/werMacht.js"; import { txt, datumZahlen, klein, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten } from "./handelnBueroHilfe.js";
@@ -186,6 +186,8 @@ async function besatzungLesen(o) {
 
 const PLAN_WAS = [[/^(?:bitte\s+)?(?:kopier|übernimm)\S*\b.*\b(?:woche|kw)\b/iu, "Woche kopieren"], [/^(?:bitte\s+)?(?:kopier|duplizier)/iu, "Tag kopieren"], [/^(?:bitte\s+)?(?:füll|besetz)\S*\b.*\b(?:posten|offene|woche|kw|lücken)\b/iu, "Offene Posten füllen"], [/^(?:bitte\s+)?(?:such|find)\S*\b.*\bersatz\b/iu, "Ersatz suchen"]];
 const planWas = (s) => (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null;
+/** « Plane Hanau vom 28.12. bis 30.12. … mit einer SA und zwei SI » : une Besetzung comptée, sans nom de personne : le Planungsassistent pose la Baustelle. */
+const bedarfSatz = (s, welt) => { if (!/^(?:bitte\s+)?plan/iu.test(s)) return false; const r = planSatz(s); return !!(r.erkannt && r.werte && r.werte.posten.some((x) => !x.anzahlAngenommen) && !personenImSatz(s, maVon(welt)).personen.length); };
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([
@@ -214,7 +216,7 @@ const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   if (!kontoHandelnAn() || !kontext) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh); return maBefehl(datumZahlen(m || roh), { welt }, { STUFE, VERLAUF }); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
-  const satz = datumZahlen(d ? d.satz : roh); if (ICH.test(satz)) return null; const was = planWas(satz); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
+  const satz = datumZahlen(d ? d.satz : roh); if (ICH.test(satz)) return null; const was = planWas(satz) || (bedarfSatz(satz, welt) ? "Baustelle planen" : null); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
   if (was) {
     if (!menue.includes("plan") || !darf(["plan"], kontext)) return null;                 // le chemin d'hier dit le refus de la navigation
     const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? wocheDesTags(satz, welt, jetzt) : wocheFinden(welt, { kw: Number(kw) }, jetzt);
