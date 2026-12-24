@@ -336,17 +336,17 @@
    ]
   },
   "src/modules/lohn/lohnGruppeZeile.js": {
-   "lignes": 92,
+   "lignes": 93,
    "tranches": [
     [
      1,
-     92,
-     "Unter lohn:gruppe_maid_1122: lohnZeileAustritt (Austrittsdatum der Fiche), lohnZeileVorab (Vor-Sperre der Freigabe: Monat zu oder 'Kein Stammdatensatz — Lohn nicht freigebbar', sonst freigabeVorabSperre), lohnVerlaufOptionen, lohnVerlaufFreigabeId, lohnVerlaufSicht (Verlauf auf eine Fiche eingeengt), lohnVerlaufTrifft (Kürzung gehört zur Fiche nur per maId). Lesehilfen ohne Schreibstelle; die Freigabe selbst geschieht im Repository. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     93,
+     "Unter lohn:gruppe_maid_1122: lohnZeileAustritt (Austrittsdatum der Fiche), lohnZeileVorab (Vor-Sperre der Freigabe: Monat zu oder 'Kein Stammdatensatz — Lohn nicht freigebbar', sonst freigabeVorabSperre), lohnVerlaufOptionen, lohnVerlaufFreigabeId, lohnVerlaufSicht (Verlauf auf eine Fiche eingeengt), lohnVerlaufTrifft (Kürzung gehört zur Fiche nur per maId). Lesehilfen ohne Schreibstelle; die Freigabe selbst geschieht im Repository. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1541c5caa7d) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/lohn/lohnGruppeMaId.js": {
-   "lignes": 258,
+   "lignes": 265,
    "tranches": [
     [
      1,
@@ -355,8 +355,8 @@
     ],
     [
      123,
-     258,
-     "Schlüsselhelfer für Legacy-Karte und Exporte: lohnKarteSchluessel, lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge, lohnFicheSchluessel, lohnZeileSchluessel, lohnZeileFreigabeId ('?name' ohne Freigabe), lohnZeileAnzeigeKey, lohnSonderfallName; lohnSonderfallNameSchreiben verweigert das Schreiben eines Sonderfalls bei unlesbaren Stammdaten oder Homonym ohne maId (Fehlertexte SONDERFALL_STAMM_FEHLT/FICHE_FEHLT). Nur Schutz gegen Fehlzuordnung, keine eigene Schreibstelle. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     265,
+     "Schlüsselhelfer für Legacy-Karte und Exporte: lohnKarteSchluessel, lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge, lohnFicheSchluessel, lohnZeileSchluessel, lohnZeileFreigabeId ('?name' ohne Freigabe), lohnZeileAnzeigeKey, lohnSonderfallName; lohnSonderfallNameSchreiben verweigert das Schreiben eines Sonderfalls bei unlesbaren Stammdaten oder Homonym ohne maId (Fehlertexte SONDERFALL_STAMM_FEHLT/FICHE_FEHLT). Nur Schutz gegen Fehlzuordnung, keine eigene Schreibstelle. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1541c5caa7d) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
