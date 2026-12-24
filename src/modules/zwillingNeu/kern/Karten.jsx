@@ -91,9 +91,9 @@ export function ZnListe({ eintraege, oeffnen, vorn = 5, gesamt = null, onAlle = 
 export function ZnGruppe({ gruppe: g, oeffnen, eintraege = [] }) {
   const [auf, setAuf] = useState(false), id = useId(), ids = new Set(g.ids || []), faelle = g.ziel && g.ziel.view === "lage" ? eintraege.filter((e) => (e.ids || []).some((x) => ids.has(x))) : [], liste = faelle.length > 1;
   return (
-    <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl ?? "–"}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span>
+    <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl ?? "–"}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}{g.staende ? `: ${tt(g.staende)}` : ""}</small></span>
       {liste ? <ZnKnopf aria-expanded={auf} aria-controls={auf ? id : undefined} onClick={() => setAuf((x) => !x)}>{tt(auf ? "Weniger zeigen" : "Alle zeigen")}</ZnKnopf> : g.entscheidet ? <ZnEntscheidet wer={g.entscheidet} /> : <ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf>}
-      {liste && auf ? <ul className="zn-faelle" id={id}>{faelle.map((e) => <li key={e.id}><button type="button" data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}><span><b>{e.wo || e.person || tt(e.was)}</b><small>{[e.wo && e.person !== e.wo ? e.person : null, e.wann, e.bis ? `${tt("bis")} ${e.bis}` : null, tt(e.geste)].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">›</i></button></li>)}</ul> : null}
+      {liste && auf ? <ul className="zn-faelle" id={id}>{faelle.map((e) => <li key={e.id}><button type="button" data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}><span><b>{e.wo || e.person || tt(e.was)}</b><small>{[e.wo && e.person !== e.wo ? e.person : null, e.wann, e.bis ? `${tt(e.vorbei ? "seit" : "bis")} ${e.bis}` : null, tt(e.geste)].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">›</i></button></li>)}</ul> : null}
     </li>
   );
 }

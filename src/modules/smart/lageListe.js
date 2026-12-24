@@ -11,7 +11,7 @@
 // ============================================================
 import { wasLiegtBei } from "../zwillingNeu/kern/liste.js"; import { zahlenVon } from "../zwillingNeu/kern/bestand.js";
 import { teileAusApp } from "../zwillingNeu/kern/teile.js";
-import { gruppeVon } from "../zwillingNeu/kern/info.js";
+import { gruppeVon } from "../zwillingNeu/kern/info.js"; import { woText } from "../zwillingNeu/kern/gruppe.js";
 import { berlinJetzt } from "../zwillingNeu/kern/zeit.js";
 import { GRUPPEN } from "../gemeinsam/info/info.js";
 import { zustandStand } from "../zwillingZustand/zustand.js";
@@ -60,7 +60,7 @@ export const START_MIN = 3, START_MAX = 5;
 export function lageStart(liste, jetzt) {
   const heute = berlinJetzt(jetzt).tag, alle = L(liste.eintraege), gewaehlt = new Set(L(liste.vorn).flatMap((e) => (L(e.ids).length ? e.ids : [e.id]))), m = new Map();
   for (const e of [...alle.filter((x) => x.meins !== false), ...alle.filter((x) => x.meins === false)]) {
-    const k = gruppeVon(e, heute), id = [k, e.regel, e.was, e.warum, e.warumDu].map(s).join("|"), u = m.get(id);
+    const k = gruppeVon(e, heute), id = [k, e.regel, e.zustand, e.was, e.warum, e.warumDu].map(s).join("|"), u = m.get(id);
     if (u) u.eintraege.push(e); else m.set(id, { id, k, eintraege: [e], vorn: false });
   }
   const gruppen = GRUPPEN.map(([k, titel]) => { const ursachen = [...m.values()].filter((u) => u.k === k); return { k, titel, anzahl: ursachen.reduce((n, u) => n + u.eintraege.length, 0), ursachen }; }).filter((g) => g.anzahl);
@@ -68,10 +68,9 @@ export function lageStart(liste, jetzt) {
   an(reihe.filter((u) => u.eintraege.some((e) => L(e.ids).concat(e.id).some((x) => gewaehlt.has(x)))), START_MAX); an(reihe, START_MIN);
   return gruppen;
 }
-/** Les lieux (ou personnes) d'une cause, chacun une fois : « A, B und 3 weitere ». */
+/** Les lieux (ou personnes) d'une cause, chacun une fois : « A, B und 3 weitere Baustellen ». */
 export function orteText(eintraege, max = 2) {
-  const o = [...new Set(eintraege.map((e) => s(e.wo)).filter(Boolean))], mehr = o.length - max;
-  return mehr > 0 ? `${o.slice(0, max).join(", ")} und ${mehr} ${mehr === 1 ? "weitere Stelle" : "weitere Stellen"}` : o.join(", ");
+  return woText(eintraege, { max, sicht: max }) || "";
 }
 /** Quarante lignes « Musterstadt Gbf, Mi 23.12. » ne se distinguent pas : même lieu, même personne, même jour, même geste = une ligne avec son nombre. Rend [{ e, n }] ; la somme des n = le nombre de la cause. */
 export function stellenVon(eintraege) {
