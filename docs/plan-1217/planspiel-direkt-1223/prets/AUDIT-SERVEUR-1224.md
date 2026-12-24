@@ -94,3 +94,12 @@ Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une 
 
 En plus, hors tableau : `app_state_eigen_lesen` pour les messages d'un Mitarbeiter, 69 → 27 ms (`004600`) ; `zwilling_fakten_lesen`, 98 568 appels, 77 → 55 ms avec 30 pas, 228 → 60 avec 160 (`004900`).
 Limite honnête : monde inventé, une seule personne à la fois ; la production se relit avec la lecture ci-dessus après la pose.
+
+## Contrôles officiels de la base (lus le 24.12. à 15:05, production)
+Sécurité : 649/649 tables fermées par RLS. Restent :
+- **S4 (K7)** : 38 fonctions sans `search_path` fixe (`function_search_path_mutable`) → une migration qui le fixe sans changer les corps. 3 vues qui lisent avec les droits du propriétaire (filtrées par `authorize`) → prouver ou passer en `security_invoker`.
+- Réglages du compte Supabase (pas dans une migration) : code de connexion valable plus d'une heure ; contrôle des mots de passe volés éteint. K7 écrit le geste exact.
+Vitesse :
+- **V5 (Z1)** : les lectures lentes mesurées sur 24 h, dans l'ordre du temps total : `verlauf_seite_brut` (6 430 × 322 ms), `app_state` (17 910 × 97), `kv_zeilen_lesen` (10 108 × 141), `plan_wochen_lesen` (2 276 × 376), `planspiel_buendel_lesen_1223` (989 × 669, 95 % à 2,6 s), `oeffnung_buendel_lesen` (203 × 1,8 s), `planspiel_lese_sicht_1223` (312 × 1,1 s), `netz_zwilling_verlauf` (159 × 1,5 s, 95 % à 4,8 s).
+- **V6 (SRV2)** : 305 clés étrangères sans index (n'indexer que celles qui servent à une lecture ou à un effacement), 418 index jamais utilisés (5 Mo : sans urgence), 144 tables avec plusieurs politiques pour la même action, 15 tables sans clé primaire, 3 politiques de `realtime.messages` qui recalculent le compte à chaque ligne.
+Détail : R/Z3-LECTURE-F1.txt, partie 3.
