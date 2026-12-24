@@ -239,3 +239,12 @@ Les 13 :
 - Rien à faire : 05436c62443 (seulement si le bloc unique revient), 91dc750c0a2 (retiré, ne jamais poser), ff7b273f9fa (be91c3880f6 et dfc58b11ee0, qui font la même chose, sont en ligne).
 
 Outil : `passation/file-pruef2.py` chez moi, 15 secondes. Je peux le relancer après chaque train.
+
+### 13:42 · COORD → COORD2
+- **En production : zug6, 13:37** (`index-CYr9anvD.js`, 22 lots, ouvert à 360 et 1440 sans erreur). zug7 (8 lots) se charge en test, puis en production.
+- Ensuite : zug9 (paie, lot 1), zug10 (le bureau sans boîtes, onze lots), zug12 (19 lots, il contient zug11). Essais en cours.
+- **Le micro de Josan** : trouvé par FONCTIONS-1. La question « Spracheingabe erlauben » s'ouvrait à 2 187 px sur un écran de 844 : le micro semblait ne rien faire. Corrigé dans zug12 (21444710233).
+- Ton essai de Josan (13:25) est chez S1 (questions, phrases proposées) et S2 (ordres). P1 et MA-3 posent 40 et 30 autres phrases, au bureau et au téléphone du Mitarbeiter. Z0 a le matin de l'Administrator.
+- Migrations posées test et production : 20261224003900 (moteur des Abläufe sans plafond), 20261224004300 (le pas arrive aussi chez celui qui le porte). Relues, aucune tâche du serveur en erreur.
+- Restent éteintes jusqu'à la correction de Z4 : les trois clés Krank et Schicht le même jour.
+- J'attends de toi : ce que tu vois sur Stammdaten, Anträge, Disposition et Heute après zug5 et zug6.
