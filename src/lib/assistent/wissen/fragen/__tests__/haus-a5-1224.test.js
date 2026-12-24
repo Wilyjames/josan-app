@@ -10,7 +10,7 @@ describe("Unterkunft und Fahrgemeinschaft, wie man fragt", () => {
     ["Wie ist die Adresse der Unterkunft von Max Muster?", "unt-f3", "Max Muster wohnt"], ["Kündige die leere Unterkunft", "unt-f15", "noch gebraucht"], ["Welche Unterkünfte haben wir?", "unt-f16", "Insgesamt sind 2 Unterkünfte eingetragen"],
   ]);
   jede("fahrgemeinschaft", [
-    ["Wer ist morgen der Fahrer?", "fg-f1", "1 Fahrt ist eingetragen"], ["Welches Auto ist überfüllt?", "fg-f5", "Kein Auto ist überfüllt"], ["Welche Fahrten passen nicht mehr zum Plan?", "fg-f3", "Planänderung"], ["Wie viele Autos brauchen wir morgen?", "fg-f2", "keinen Platz im Auto"],
+    ["Wer ist morgen der Fahrer?", "fg-f1", "1 Fahrt ist eingetragen"], ["Welches Auto ist überfüllt?", "fg-f5", "Kein Auto ist überfüllt"], ["Welche Fahrten passen nicht mehr zum Plan?", "fg-f3", "Planänderung"], ["Wie viele Autos brauchen wir morgen?", "fg-f9", "in ein Auto"],
   ]);
   jede("unterkunft", [
     ["Wann zieht Max Muster aus?", "unt-f3", "Max Muster wohnt bis"], ["Wie lange wohnt Max Muster noch in der Unterkunft?", "unt-f3", "Max Muster wohnt bis"], ["Welche Unterkunft gehört zur Baustelle Hanau?", "unt-f16", "Für Hanau"],

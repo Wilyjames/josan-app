@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 65 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 66 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["bueroBefehl, bueroLesen, mitBueroTueren, planFrage } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -15,7 +15,7 @@ export const ASSISTENT_FRAGE = Object.freeze([
     ""]),
   Object.freeze([" import JosanHoert from \"./JosanHoert.jsx\";",
     ""]),
-  Object.freeze(["teileOrdre, teileOrdnen } from \"../korrektur1224.js\"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from \"../../../lib/assistent/lesart.js\"; import AntwortPremium from \"../antwortPremium/AntwortPremium.jsx\"; import { mitwachsen, unterwegs, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from \"../unterwegs.js\"; import { weltMitPlan, zwillingFragt, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from \"../../planspielFassung/josan/kopf.js\"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */",
+  Object.freeze(["teileOrdre, teileOrdnen } from \"../korrektur1224.js\"; import { mitTelefon } from \"../telefonLink.jsx\"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from \"../../../lib/assistent/lesart.js\"; import AntwortPremium from \"../antwortPremium/AntwortPremium.jsx\"; import { mitwachsen, unterwegs, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from \"../unterwegs.js\"; import { weltMitPlan, zwillingFragt, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from \"../../planspielFassung/josan/kopf.js\"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */",
     "gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from \"../../../lib/assistent/lesart.js\"; import AntwortPremium from \"../antwortPremium/AntwortPremium.jsx\";"]),
   Object.freeze(["Erlaubt, dikatErlaub",
     "Verfuegbar, dikatErlaubt, dikatErlauben, diktier"]),
@@ -23,6 +23,8 @@ export const ASSISTENT_FRAGE = Object.freeze([
     ""]),
   Object.freeze(["  stimme_frau: \"Auf diesem Gerät gibt es keine Männerstimme. Wily liest mit der Stimme des Geräts.\",   // 24.12. : nie eine Frauenstimme im Stillen (josan:wily_stimme_1224)\n",
     ""]),
+  Object.freeze(["mitTelefon(s.text)",
+    "s.text"]),
   Object.freeze([" fahrzeug: \"Fahrzeug\", artikel: \"Material\", haus: \"Unterkunft\", auftrag: \"Auftrag\", kostenart: \"Kostenart\",",
     ""]),
   Object.freeze(["W\")}</span>\n        <span className=\"ja-wer\">Wily",

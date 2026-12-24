@@ -3,6 +3,8 @@ import { GLOSSAR_MA } from "./wissen/fragen/leser/mitarbeiter.js";
 // Jede Regel trifft den ganzen Satz. Ziel : ein Leser von leser/smart.js, oder ein Satz, den Josan schon kennt. Die Sätze der Lage selbst stehen in planspielFassung/josan/frage.js (LIEGT).
 const ganz = (F) => (quelle, ...rest) => F(`(?:${quelle})`, ...rest);
 const klein = (t) => String(t || "").toLowerCase().replace(/[()]/g, "").trim();
+/** Der gefangene Name ist eine Person der Liste : sonst antwortet, wer bisher geantwortet hat. */
+const istMensch = (wort, { leute = [] } = {}) => { const w = klein(wort); return !!w && leute.some((o) => { const n = klein(o); return n === w || n.split(/\s+/).includes(w); }); };
 /** Fachwörter der Bahn, die im Wochenplan stehen und im Glossar des Handbuchs fehlen (Z0 : « Was bedeutet Betra? »). */
 export const FACH_WORTE = Object.freeze({
   Betra: "die Betriebs- und Bauanweisung der Bahn. Sie regelt, wann und wie am Gleis gearbeitet wird. Im Wochenplan steht sie am Tag der Baustelle.",
@@ -71,6 +73,10 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   B(`wer hat(?: noch| bisher)? (?:keine|keinen|kein)(?: neue[ns]?)? (warnweste|warnjacke|warnhose|regenjacke|jacke|hose|helm|schutzhelm|sicherheitsschuhe|schuhe|handschuhe|gehörschutz|schutzbrille|brille)(?: bekommen| erhalten| gekriegt)?`, Z("pers-f17", "ohne $1")),
   B(`welche schulungen?(?: sind| ist| gibt es| stehen| laufen| finden| haben wir| kommen)?((?: im \\S+| in \\S+| nächsten monat| diesen monat| nächste woche| diese woche| \\S+ \\d{4}))(?: statt| an| geplant| eingetragen)*`, Z("pers-f8", "$1")),
   B(`welche personalakten? (?:ist|sind)(?: noch)? (?:unvollständig|nicht vollständig|lückenhaft|nicht komplett)|bei wem (?:fehlen|fehlt)(?: noch)? (?:dokumente|unterlagen|papiere|etwas in der (?:akte|personalakte))|wem fehlen(?: noch)? (?:dokumente|unterlagen|papiere)`, Z("pers-f2")),
+  // Sätze, die bei einem Leser landeten, den das Profil nicht hat : die Frage gehört zum eigenen Bildschirm
+  [...B(`welche (?:dokumente|unterlagen|papiere) (?:fehlen|fehlt)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f3", "〔$1〕"), ["verwaltung", "chefin", "master"]), istMensch],
+  B(`wer braucht(?: bald| wieder| noch)? eine(?: neue)? (?:unterweisung|schulung|auffrischung)|bei wem (?:läuft|ist) (?:die|eine) (?:unterweisung|schulung) (?:ab|abgelaufen)`, Z("pers-f8"), ["verwaltung"]),
+  B(`wie viel (?:haben wir|wurde)((?: \\S+){0,3}?) (?:ausgegeben|bezahlt)`, "Wie viel hat der Kraftstoff$1 gekostet", ["kraftstoff"]),
   // Ziele, Aufschub, Plan, Hilfe
   B(`welche ziele (?:sind|liegen|stehen)(?: gerade| diese woche| noch)* (?:unter soll|offen|nicht erreicht|in gefahr|verfehlt|rot)|wo (?:liegen|sind|stehen) wir unter soll|welche ziele haben wir(?: diese woche)?(?: noch)?(?: nicht)?(?: erreicht)?`, Z("koo-f6", "")),
   B(`(?:verschieb|verschiebe|leg|lege)(?: bitte)? (?:die|das|den) (?:erste|oberste|dringendste|nächste|letzte)[nrs]? (?:sache|punkt|fall|eintrag|hinweis)(?: in der lage)? auf (?:morgen|später|übermorgen|nächste woche)`, Z("sm-f7", "spaeter")),
