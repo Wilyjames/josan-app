@@ -170,11 +170,30 @@ export function erneuerungVorschlaege(welt, opt = {}) {
           vorschau: kettenVorschau(ERSATZ_SCHICHTEN_KETTE) });
       }
       out.push({ id: `${q.quelle}:${objektId}`, quelle: q.quelle, name, frist: frist || null,
-        betroffen, vorschlaege, gestartet: false });
+        betroffen, vorschlaege, gestartet: false, person: txt(x.person), ...(x.medizinisch ? { medizinisch: true } : null) });
     }
   }
   out.sort((a, b) => (a.frist || "9999") < (b.frist || "9999") ? -1 : (a.frist || "9999") > (b.frist || "9999") ? 1 : a.id.localeCompare(b.id));
   return out;
+}
+
+/**
+ *  24.12.2026 (COORD4 : 59 Fristen, 19 180 px au téléphone, la même pièce écrite dix fois SANS dire à qui) — UNE LIGNE PAR OBJET : la personne
+ *  pour ses pièces et son permis, le véhicule, le matériel. Chaque Frist reste là, avec ses propres chaînes ; rien n'est réuni ni perdu.
+ *  @returns `[{ id, name, frist, schichten, fristen:[proposition] }]`, l'échéance la plus proche d'abord, sans date à la fin.
+ */
+export function fristGruppen(vorschlaege) {
+  const g = new Map(), nah = (a, b) => (a.frist || "9999").localeCompare(b.frist || "9999");
+  for (const v of Array.isArray(vorschlaege) ? vorschlaege : []) {
+    const mensch = v.quelle === "nachweisLaeuftAb" || v.quelle === "fuehrerscheinLaeuftAb" ? txt(v.person) : "";
+    const k = mensch ? `person:${mensch.toLowerCase()}` : v.id;
+    if (!g.has(k)) g.set(k, { id: k, name: mensch || v.name, person: !!mensch, fristen: [] });
+    g.get(k).fristen.push(v);
+  }
+  return [...g.values()].map((x) => {
+    const fristen = [...x.fristen].sort(nah), schichten = new Set(fristen.flatMap((v) => v.betroffen.map((s, i) => txt(s.id) || txt(s.sid) || `${v.id}|${i}`)));
+    return { ...x, fristen, frist: fristen[0].frist, schichten: schichten.size };
+  }).sort((a, b) => nah(a, b) || b.schichten - a.schichten || a.name.localeCompare(b.name, "de"));
 }
 
 /** Les propositions qu'UN profil lit.

@@ -16,6 +16,8 @@
 import { tt } from "../../../i18n.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { SCHRITT_WORT } from "../wortlaut.js";
+import { fristGruppen } from "../../../lib/ketten/erneuerung.js";
+import { darfMedizin, geheim } from "../../zwillingNeu/kern/nachweisName.js";
 import AufgabenKetteBlock from "./AufgabenKetteBlock.jsx";
 
 /**
@@ -27,11 +29,14 @@ import AufgabenKetteBlock from "./AufgabenKetteBlock.jsx";
  */
 export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von = null, toast = null }) {
   if (vorschlaege === undefined) return null;
+  // 24.12 : une ligne par objet (fristGruppen). La personne est nommée : sans le droit, le nom d'une pièce médicale ne s'écrit pas à côté d'elle
+  const gruppen = fristGruppen(vorschlaege), sieht = darfMedizin(drole);
+  const wort = (v) => (v.quelle === "fuehrerscheinLaeuftAb" ? tt("Führerschein") : v.quelle === "nachweisLaeuftAb" && !sieht && (v.medizinisch || geheim(v.name, false)) ? tt("Pflichtnachweis") : v.name);
   return (
     <section className="lage-fristketten sx-karte" data-anker="lage.fristketten" aria-labelledby="lage-fristketten-t">
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="lage-fristketten-t">{tt("Fristen, die eine Kette brauchen")}</h3>
-        {Array.isArray(vorschlaege) ? <span className="sx-zaehler" data-anker="lage.fristketten.zahl">{vorschlaege.length}</span> : null}
+        {Array.isArray(vorschlaege) ? <span className="sx-zaehler" data-anker="lage.fristketten.zahl">{gruppen.length === vorschlaege.length ? vorschlaege.length : `${gruppen.length} ${tt(gruppen.length === 1 ? "Zeile" : "Zeilen")} · ${vorschlaege.length} ${tt("Fristen")}`}</span> : null}
       </div>
       {!Array.isArray(vorschlaege)
         ? <p className="sx-leer" data-anker="lage.fristketten.nicht-gemessen">{tt("nicht gemessen")}</p>
@@ -39,26 +44,40 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
           ? <p className="sx-leer" data-anker="lage.fristketten.leer">{tt("Keine Frist verlangt eine Kette.")}</p>
           : (
             <ul className="sx-tun" data-anker="lage.fristketten.liste">
-              {vorschlaege.map((v) => (
-                <li key={v.id} className="sx-tun-li" data-anker="lage.fristkette" data-quelle={v.quelle}>
-                  <div className="sx-tun-text">
-                    <b className="sx-tun-verb">{v.name}</b>
-                    <span className="sx-tun-sub">
-                      {v.frist ? <span data-anker="lage.fristkette.frist">{tt("Frist")} {anzeigeTag(v.frist)}</span> : <span>{tt("Keine Frist bekannt")}</span>}
-                      {v.betroffen.length ? <span data-anker="lage.fristkette.schichten"> · {v.betroffen.length} {tt(v.betroffen.length === 1 ? "Schicht betroffen" : "Schichten betroffen")}</span> : null}
-                    </span>
-                  </div>
-                  {v.vorschlaege.map((k) => (
-                    <div key={k.kette} className="kf-item" data-anker="lage.fristkette.vorschlag" data-kette={k.kette}>
-                      <div className="kf-item-g" data-anker="lage.fristkette.schritte">
-                        {(k.vorschau && Array.isArray(k.vorschau.schritte) ? k.vorschau.schritte : [])
-                          .map((s) => tt(SCHRITT_WORT[s.label] || s.code)).join(" → ")}
+              {gruppen.map((g) => (
+                <li key={g.id} className="sx-tun-li" data-anker="lage.fristkette.objekt">
+                  <details>
+                    <summary className="sx-tun-text" style={{ cursor: "pointer" }}>
+                      <b className="sx-tun-verb">{g.name}</b>
+                      <span className="sx-tun-sub">
+                        {g.frist ? <span>{tt(g.fristen.length > 1 ? "Nächste Frist" : "Frist")} {anzeigeTag(g.frist)}</span> : <span>{tt("Keine Frist bekannt")}</span>}
+                        {g.fristen.length > 1 ? <span> · {g.fristen.length} {tt("Fristen")}</span> : g.person ? <span> · {wort(g.fristen[0])}</span> : null}
+                        {g.schichten ? <span> · {g.schichten} {tt(g.schichten === 1 ? "Schicht betroffen" : "Schichten betroffen")}</span> : null}
+                      </span>
+                    </summary>
+                    {g.fristen.map((v) => (
+                      <div key={v.id} data-anker="lage.fristkette" data-quelle={v.quelle} style={{ display: "grid", gap: "var(--sp-2)", paddingTop: "var(--sp-3)" }}>
+                        <div className="sx-tun-text">
+                          <b className="sx-tun-verb">{wort(v)}</b>
+                          <span className="sx-tun-sub">
+                            {v.frist ? <span data-anker="lage.fristkette.frist">{tt("Frist")} {anzeigeTag(v.frist)}</span> : <span>{tt("Keine Frist bekannt")}</span>}
+                            {v.betroffen.length ? <span data-anker="lage.fristkette.schichten"> · {v.betroffen.length} {tt(v.betroffen.length === 1 ? "Schicht betroffen" : "Schichten betroffen")}</span> : null}
+                          </span>
+                        </div>
+                        {v.vorschlaege.map((k) => (
+                          <div key={k.kette} className="kf-item" data-anker="lage.fristkette.vorschlag" data-kette={k.kette}>
+                            <div className="kf-item-g" data-anker="lage.fristkette.schritte">
+                              {(k.vorschau && Array.isArray(k.vorschau.schritte) ? k.vorschau.schritte : [])
+                                .map((s) => tt(SCHRITT_WORT[s.label] || s.code)).join(" → ")}
+                            </div>
+                            {k.oeffnen
+                              ? <AufgabenKetteBlock code={k.kette} kontext={k.kontext} drole={drole} von={von} toast={toast} />
+                              : <div className="kf-item-g" data-anker="lage.fristkette.nur-lesen">{tt("Die Kette öffnet die Einsatzleitung, der Teamleiter oder die Geschäftsführung.")}</div>}
+                          </div>
+                        ))}
                       </div>
-                      {k.oeffnen
-                        ? <AufgabenKetteBlock code={k.kette} kontext={k.kontext} drole={drole} von={von} toast={toast} />
-                        : <div className="kf-item-g" data-anker="lage.fristkette.nur-lesen">{tt("Die Kette öffnet die Einsatzleitung, der Teamleiter oder die Geschäftsführung.")}</div>}
-                    </div>
-                  ))}
+                    ))}
+                  </details>
                 </li>
               ))}
             </ul>
