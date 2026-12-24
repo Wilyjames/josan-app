@@ -58,7 +58,7 @@ export default function UnterkunftBuchhaltung({ unterkuenfte = [], vertraege = [
       <div className="hint">{tt("Soll")} {euro(sollSumme)} · {tt("Ist bezahlt")} {euro(istSumme)} · {tt("auf Nächte verteilt")} {euro(summe)} · {tt("Häuser ohne eine einzige Nacht im Monat")} {euro(leer)}</div>
       <table className="tbl"><thead><tr><th>{tt(BUCHHALTUNG_ACHSEN[achse].titel)}</th><th>{tt("Nächte")}</th><th>{tt("Personen")}</th><th>{tt("Betten")}</th><th>{tt("Kosten")}</th><th>{tt("€ pro Nacht")}</th><th>{tt("€ pro Person")}</th></tr></thead>
         <tbody>{zeilen.length === 0 ? <tr><td colSpan={7}>{tt("Keine Nächte in diesem Monat.")}</td></tr> : zeilen.map((z) => (
-          <tr key={z.schluessel}><td>{z.schluessel}</td><td>{z.naechte}</td><td>{z.personen}</td><td>{z.betten}</td><td>{euro(z.kosten)}</td><td>{euro(z.kostenProNacht)}</td><td>{euro(z.kostenProPerson)}</td></tr>))}</tbody></table>
+          <tr key={z.schluessel}><td>{achse === "woche" || achse === "monat" ? String(z.schluessel).replace(/^(\d{4})-W(\d{2})$/, (m, j, w) => `KW ${Number(w)}/${j}`).replace(/^(\d{4})-(\d{2})$/, "$2.$1") : z.schluessel}</td><td>{z.naechte}</td><td>{z.personen}</td><td>{z.betten}</td><td>{euro(z.kosten)}</td><td>{euro(z.kostenProNacht)}</td><td>{euro(z.kostenProPerson)}</td></tr>))}</tbody></table>
       {r.leerstand.length > 0 && <div className="hint" data-anker="unterkunft.buchhaltung.leerstand">{tt("Ohne eine einzige Nacht im Monat")}: {r.leerstand.map((l) => `${l.haus} ${euro(l.kosten)}`).join(" · ")}</div>}
       <h4>{tt("Prognose (Wochenplan) gegen Ist")}</h4>
       <div className="hint">{tt("Preis pro Nacht")}: {euro(prog.preisProNacht)} ({tt(prog.preisQuelle)})
