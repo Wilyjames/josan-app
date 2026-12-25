@@ -66,6 +66,7 @@ const ZEILEN = [
   ["qm-f14", ["beina?h\\w*unfall\\w*|beinahe unfall\\w*", "gemeldet|gab|gibt|hatten|war"], "ich|mir", { nur: ["qm", "chefin", "master"], statt: [/^.*?(?=(?:dies|heute|letzte|diese|im |die woche)|$)/iu, "neue Abweichungen "], vor: true, frage: true }],
   ["ln-f1", ["^ wer", "ln|lns|leistungsnachweise?", "nicht|keine?n?", "abgegeben|eingereicht|geschickt|hochgeladen"], "kunde|unterschrieben", { vor: true }],
   ["sys-f20", ["konten|konto|zugang|zugange", "nicht\\w* mehr|nich mehr|ausgeschieden|ausgetreten|weg sind|gegangen"], "", { nur: ["master", "chefin"], statt: [/^.*$/u, "ausgeschieden mit Konto"], vor: true }],
+  ["sys-f20", [PERSON, "konto|benutzerkonto", "rolle|rechte|profil"], "gib|nimm", { nur: ["master", "chefin"], vor: true }],
   ["koo-f4", ["was|welche", "muss|soll", "ich", "entscheiden"], "antrag|antrage|tank\\w*", { nur: ["chefin"], vor: true }],
   ["pers-f20", ["unbezahlte?[rnms]?", "abwesenheit\\w*|frei|abwesend"], "rechnung\\w*", { vor: true }],
   ["frei-f7", ["wie ?viele?|wieviele?", "leute|mitarbeiter", "haben wir|gibt es bei uns", "gerade|grad|zur zeit|aktuell|zurzeit|$"], `${TAG}|${ORT}|frei|krank|urlaub|plan|einsatz|geplant|abwesend|konto`, { nur: ["lohn"], vor: true }],
