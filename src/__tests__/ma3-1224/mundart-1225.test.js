@@ -14,7 +14,7 @@ describe("Mundart und Akzent werden Hochdeutsch, alles andere bleibt", () => {
     ["wann fang ma morgn o", "wann fang mal morgen an"], ["wo muss i moin fria hi", "wo muss ich morgen früh hi"],
     ["granknschein", "Krankenschein"],
   ])("%s", (a, b) => expect(mundart(a, { namen: ["Arvid"] })).toBe(b));
-  it.each(["Wo arbeite ich morgen?", "Ich bin krank", "Wie viele Überstunden habe ich?", "Ile mam godzin w tym miesiącu?", "de ce nu am primit banii", "hoy no puedo ir a trabajar", "Bu ay kaç saat çalıştım?", "Schreib Eva: i ko ned", "Wann kommt mein Geld?", "Ich möchte Urlaub vom 3.3. bis 7.3."])("unverändert : %s", (q) => expect(mundart(q, { namen: ["Eva"] })).toBe(q));
+  it.each(["Wo arbeite ich morgen?", "Ich bin krank", "Wie viele Überstunden habe ich?", "Ile mam godzin w tym miesiącu?", "de ce nu am primit banii", "hoy no puedo ir a trabajar", "Bu ay kaç saat çalıştım?", "Schreib Eva: i ko ned", "Wann kommt mein Geld?", "ce duba mi-au dat", "who do i ring if there's a problem", "i'm running a bit late", "est-ce qu'on m'a donné mes chaussures de sécurité", "Ich möchte Urlaub vom 3.3. bis 7.3."])("unverändert : %s", (q) => expect(mundart(q, { namen: ["Eva"] })).toBe(q));
   it("ein Name bleibt ein Name", () => expect(mundart("sag dem Moin er soll warten", { namen: ["Moin"] })).toContain("Moin"));
 });
 describe("Eine kurze Meldung verschluckt nichts und erfindet nichts", () => {
@@ -27,6 +27,7 @@ describe("Wendungen der Baustelle : der ganze Weg", () => {
     ["urlaub im april wieder streichen", "Storniere meinen Urlaub im April"], ["wo bleibt mein tankgeld", "Wann bekomme ich mein Tankgeld?"], ["telefonnummer vom sakra", "Wie ist die Nummer vom Sakra?"],
     ["wie viele stunden hatte ich letzte woche", "Wie viele Stunden habe ich letzte Woche gearbeitet?"], ["wie viel hab ich verdient im november", "Wie viel habe ich im November verdient?"], ["ich will am 7. januar frei haben arzt termin", "Ich möchte Urlaub am 7.1."],
     ["gestern war ich bis 18 uhr da, trag das ein", "Melde meine Ist-Zeiten gestern bis 18 Uhr"], ["hab den zettel vom arzt hier, wohin damit", "Wo gebe ich den Krankenschein ab?"], ["tankbeleg hab ich verloren", "Ich habe den Tankbeleg verloren"],
+    ["ich find mei tankquittung nemme, sag em büro bscheid, 62 euro mitm kombi 4", "Schreib der Disposition: Ich finde mein tankquittung nicht mehr, sag dem büro Bescheid, 62 euro mit dem kombi 4"], ["stau auf der a5 komme 20 min später", "Ich komme 20 min später, stau auf der a5"],
     ["schick mir den plan für nächste woche", "Zeig mir meinen Plan nächste Woche"], ["wie heißt die baustelle am montag", "Wo arbeite ich am Montag?"], ["mir fehlen noch zwei warnlampen", "Melde fehlendes Material: zwei warnlampen"],
     ["hab ich gestern den ln abgegeben", "Welche Leistungsnachweise fehlen gestern?"], ["ich will mit sverre tauschen am samstag", "Ich möchte die Schicht am Samstag mit Sverre Morgental tauschen"], ["sverre schreiben dass ich später komme", "Schreib Sverre: Ich später komme"],
   ])("%s → %s", (a, b) => expect(satz(a)).toBe(b));

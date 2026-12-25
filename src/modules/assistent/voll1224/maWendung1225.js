@@ -22,7 +22,7 @@ export function maWendung(q, { tag = "", uhr = null, kollege = null, worte = "" 
   if (/\bwie ?viele? (?:stunden|std)\b/.test(s) && (m = /\b(letzte|vorige|vergangene|diese) woche\b/.exec(s)) && !kollege) return `Wie viele Stunden habe ich ${m[1] === "diese" ? "diese" : "letzte"} Woche gearbeitet?`;
   if (/^(?:was|wie ?viel)\b.*\b(?:verdient|verdiene|ausgezahlt|netto|brutto)\b/.test(s) && mon && hat("ich|mir|mein") && !kollege) return `Wie viel habe ich im ${monat(mon[1])} verdient?`;
   if (hat("tankgeld|spritgeld|benzingeld") && hat("wo|wann|bleibt|kommt|krieg\\w*|bekomm\\w*|noch nicht|warte") && !hat("vorschuss")) return "Wann bekomme ich mein Tankgeld?";
-  if (hat("tankbeleg|tankquittung|tankzettel") && hat("verloren|weg|verschwunden|finde\\w* nicht|nicht mehr") && !hat("was|wenn")) return "Ich habe den Tankbeleg verloren";
+  if (hat("tankbeleg|tankquittung|tankzettel") && hat("verloren|weg|verschwunden|finde\\w* nicht|\\w* ?nicht mehr") && !hat("was|wenn")) return /\d|\bbuero\b/.test(s) ? `Schreib der Disposition: ${worte}` : "Ich habe den Tankbeleg verloren";   // Betrag, Wagen und Bitte ans Büro gehen mit
   // gestern bis 18 Uhr : die eigene Ist-Zeit
   if (uhr && /^(?:gestern|vorgestern|heute|am \S+)$/iu.test(tag) && /\b(?:war|gearbeitet|geblieben|gemacht|da gewesen)\b/.test(s) && /\bbis (?:um )?(?:halb )?\w+(?::\d\d)? uhr\b/.test(s) && !hat("krank|nicht|kollege|urlaub|warum|wer|wo") && !/\bvon\b|\bab\b/.test(s) && !kollege) return `Melde meine Ist-Zeiten ${tag} bis ${uhr} Uhr`;
   // Krankenschein in der Hand
