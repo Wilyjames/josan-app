@@ -5,6 +5,7 @@
 // ============================================================
 import { darf, loesungMit, loesungenFuer } from "./register.js";
 import { dingeRein, felder, ids, nichts, uhr } from "./vertrag.js";
+import { jedeEinmal, meldungLesen, zurMeldung } from "./meldung.js";
 import { schreibRechteAktuell } from "../../roles.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
 
@@ -35,10 +36,10 @@ const LAEUFT = new Set();
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {
   const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);
   if (!wer.drole) return ergebnisRein(nichts(dinge, "Du bist nicht angemeldet. Es wurde nichts geändert."), dinge);
-  const q = loesungMit(loesung, ursache, dinge, wer); if (!q || !darf(q.loesung, wer)) return ergebnisRein(nichts(dinge, "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."), dinge);
+  await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date() }); const q = loesungMit(loesung, ursache, dinge, wer); if (!q || !darf(q.loesung, wer)) return ergebnisRein(nichts(dinge, "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."), dinge);
   const l = q.loesung, F = felder(l), leer = F.find((f, i) => !f.frei && !txt(Array.isArray(l.eingabe) ? (eingabe || {})[f.id || `f${i}`] : eingabe)); if (leer) return ergebnisRein(nichts(dinge, `Es fehlt: ${leer.wort}.`), dinge);
   const k = `${l.id}|${ids(q.dinge).sort().join("|")}`; if (LAEUFT.has(k)) return ergebnisRein(nichts(dinge, "Das läuft schon."), dinge);
-  LAEUFT.add(k); try { return await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, wer, dinge); } finally { LAEUFT.delete(k); }
+  LAEUFT.add(k); try { return await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, wer, q.dinge).then((r) => (q.dinge.some((d) => d.von) ? ergebnisRein(zurMeldung(r, q.dinge), dinge) : ergebnisRein(r, dinge))); } finally { LAEUFT.delete(k); }
 }
 /** Le retour d'un appui : `zurueck` tel que ausfuehren l'a rendu, `getan` ses choses. */
 export async function zuruecknehmen(zurueck, getan, wer = werJetzt()) {
@@ -54,8 +55,9 @@ export async function wahlLesen({ ursache, loesung, feld = 0, dinge: roh, wer = 
 }
 /** Was eine Lösung vorher rechnen lässt, damit ihr Knopf Namen nennt (LOESUNG.wissen = eine Tür, die nur liest ; SMART-2). Zuerst die Knöpfe zeigen, dann dies, dann die Knöpfe neu bauen. → true : es gibt Neues. */
 export async function wissenLesen({ ursache, dinge: roh, wer = werJetzt() }) {
-  const dinge = dingeRein(roh), namen = [...new Set(loesungenFuer(ursache, dinge, wer).map((x) => x.loesung.wissen).filter(Boolean))]; if (!namen.length || !wer.drole) return false;
-  const t = await tueren(); let neu = false; for (const n of namen) if (typeof t[n] === "function") try { await t[n]({ ursache, dinge }, wer); neu = true; } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); }
+  const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return false; let neu = await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date() });   // zuerst: welche Sache eine Meldung meint
+  const je = new Map(); for (const { loesung: l, dinge: d } of loesungenFuer(ursache, dinge, wer)) if (l.wissen) { const k = `${l.wissen}|${l.ursache}`; je.set(k, [l.wissen, l.ursache, jedeEinmal([...((je.get(k) || [])[2] || dinge), ...d])]); } if (!je.size) return neu;
+  const t = await tueren(); for (const [n, u, l] of je.values()) if (typeof t[n] === "function") try { await t[n]({ ursache: u, dinge: l }, wer); neu = true; } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); }
   return neu;
 }
 /** Welche Knöpfe hier nichts ausrichten könnten (LOESUNG.kann, oder eine leere Auswahl). Liest nur. → geht(loesung, ding, zeile) oder null: nichts fällt weg. Was nicht gelesen ist, bleibt stehen. */
