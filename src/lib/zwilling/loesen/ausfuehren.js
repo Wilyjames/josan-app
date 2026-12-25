@@ -29,9 +29,11 @@ function ergebnisRein(r, dinge) {
   return { ok: getan.length > 0, getan, nicht, text: ohneKlammer(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
 }
 const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
+/** Gelöst : die neue Messung geht in Sekunden an den gemeinsamen Zustand, sonst steht die gelöste Sache noch eine Minute im Band und in der Liste. */
+const sofortMessen = async () => { try { (await import("../../../modules/zwillingZustand/zustand.js")).zustandNachGeste(); } catch { /* ohne sie : nach einer Minute, wie bisher */ } };
 async function rufen(name, args, wer, dinge, merken = (r) => r) {
   const f = (await tueren())[name]; if (typeof f !== "function") return ergebnisRein(nichts(dinge, "Dieser Schritt ist gerade nicht erreichbar. Es wurde nichts geändert."), dinge);
-  try { return ergebnisRein(merken(await f(args, wer)), dinge); } catch (e) { console.warn("[zwilling-loesen]", name, e && e.message); return ergebnisRein(nichts(dinge, wort(e)), dinge); }
+  try { const roh = merken(await f(args, wer)); if (roh && Array.isArray(roh.getan) && roh.getan.length) await sofortMessen(); return ergebnisRein(roh, dinge); } catch (e) { console.warn("[zwilling-loesen]", name, e && e.message); return ergebnisRein(nichts(dinge, wort(e)), dinge); }
 }
 
 const LAEUFT = new Set();
