@@ -4,7 +4,7 @@ import * as A from "./a4-welt-1225.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const KARTE = { "josan:zwilling_eins_1223": "an", "josan:wissen_voll_1213": "an", "smart.staffelstab_lage": "ein" };
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
-const { unterwegs } = await import("../../modules/assistent/unterwegs.js"), { bueroBefehl } = await import("../../modules/assistent/handelnBuero.js");
+const { unterwegs } = await import("../../modules/assistent/unterwegs.js"), { bueroBefehl } = await import("../../modules/assistent/handelnBuero.js"), { gewacht } = await import("../../modules/assistent/voll1224/kartenWache.js");
 const F = "fahrgemeinschaft", U = "unterkunft", P = "projektmanager";
 /** [ Profil, gesagt, das muss im gelesenen Satz stehen, das darf nie darin stehen ] */
 const FAELLE = [
@@ -45,10 +45,21 @@ const FAELLE = [
   [U, "die Testdorf Leute in die Wohnung Modell, nur Alba nicht", /^Buche eine Unterkunft.*Wohnung Modell/u, /Alba/u],
   [U, "äh die Heizung, nein die Dusche geht wieder, abhaken", /Dusche/u, /Heizung/u],
   [U, "äh die Pension, nein die Wohnung Modell kündigen", /Wohnung Modell/u, /Pension/u],
+  [P, "neues projekt übung vier für fwd, beginn 1. februar, budget 20000", /Übung Vier, Kunde FWD, Beginn 01\.02\.2027, Budget 20000 Euro/u],
+  [F, "äh treffen morgen um sechs nein um halb sechs, bei der Ida", /Abfahrt von Ida Übungsfeld am 26\.12\.2026 auf 05:30/u],
 ];
 it.each(FAELLE)("%s : %s", (drole, satz, muss, nie) => {
   schalterLeserSetzen(() => KARTE);
   const u = A.satzVon(satz, drole, { bueroBefehl, unterwegs });
   expect(u).toMatch(muss); if (nie) expect(u).not.toMatch(nie);
 });
+const karte = (titel, ...zeilen) => ({ titel, auftrag: { id: "besatzung-aendern", schritte: [{ args: {} }] }, buero: { id: "fg_wagen", satz: titel }, entwurf: { zeilen } });
+/** Die Wache sucht auf der Karte nur, was gemeint ist : das Verworfene fehlt dort zu Recht. Den falschen Wert hält sie weiter an. */
+it.each([
+  [true, "nimm für die fahrt morgen nach übungstal statt kombi 3 den bus 6", karte("Auto tauschen", ["Tag", "26.12.2026"], ["Fahrt", "Übungstal Tunnel"], ["Neues Auto", "Bus 6"])],
+  [false, "nimm für die fahrt morgen nach übungstal statt bus 6 den kombi 3", karte("Auto tauschen", ["Tag", "26.12.2026"], ["Fahrt", "Übungstal Tunnel"], ["Neues Auto", "Bus 6"])],
+  [true, "Testdorf geht weiter, nicht Freitag Ende, erst der 16.", karte("Baustelle verlängern", ["Baustelle", "Testdorf BÜ"], ["Neues Ende", "16.01.2027"])],
+  [false, "Testdorf geht bis 16.12.", karte("Baustelle verlängern", ["Baustelle", "Testdorf BÜ"], ["Neues Ende", "16.01.2027"])],
+  [true, "Die in Probeheim sind erst Mittwoch fertig statt Montag", karte("Baustelle verlängern", ["Baustelle", "Probeheim Strecke"], ["Neues Ende", "30.12.2026"])],
+])("Wache %s : %s", (passt, satz, b) => { expect(gewacht([satz], b, { welt: A.welt, jetzt: A.JETZT, kontext: { drole: F } }) === b).toBe(passt); });
 it("« bis wann … kündigen » ist eine Frage, keine Kündigung", () => { schalterLeserSetzen(() => KARTE); expect(A.karteVon("bis wann müss mer wohnung modell kündigen", U, { bueroBefehl, unterwegs })).toBe("nichts"); });
