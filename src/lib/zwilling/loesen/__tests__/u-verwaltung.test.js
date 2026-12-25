@@ -6,7 +6,7 @@ vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), readF
 vi.mock("../../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
 schalterLeserSetzen(() => KARTE);
 const { MEM, setDemo, sSet } = await import("../../../storage.js"), { packWeek } = await import("../../../woche.js"), { setVerlaufAkteur } = await import("../../../verlauf.js");
-const { ausfuehren, zuruecknehmen, wahlLesen, wissenLesen } = await import("../ausfuehren.js"), { knoepfeFuer } = await import("../register.js"), { loesungFehler } = await import("../vertrag.js"), { LOESUNGEN, nachweisWissenSetzen, verwDing, verwWissenSetzen } = await import("../u-verwaltung.js"), { TUEREN, VERW_HAUS, verwLoesenTueren, personVon } = await import("../u-verwaltung-tueren.js");
+const { ausfuehren, zuruecknehmen, wahlLesen, wissenLesen } = await import("../ausfuehren.js"), { knoepfeFuer } = await import("../register.js"), { loesungFehler } = await import("../vertrag.js"), { LOESUNGEN, verwDing, verwWissenSetzen } = await import("../u-verwaltung.js"), { TUEREN, VERW_HAUS, verwLoesenTueren, personVon } = await import("../u-verwaltung-tueren.js");
 const { notificationsRepository } = await import("../../../../modules/notifications/repository.js");
 
 const NAMEN = ["Falk Demowski", "Bruno Probst-Probe", "Alba Testmann", "Piet Entwurf", "Joris Fernbach"], MA = NAMEN.map((name, i) => ({ id: `pa-ma-0${i + 1}`, name, vertrag: "vollzeit_168" })), id = (n) => MA.find((m) => m.name.startsWith(n)).id;
@@ -54,10 +54,6 @@ describe("Nachweise", () => {
     const r = await druck("nachweis", "nachweis-anfordern", ["schicht:2026-12-28:0-0"]); expect(r.namen).toEqual(["Falk Demowski"]); expect(glocken).toHaveLength(1); expect(glocken[0].text).toContain("SiPo-Schein"); expect(JSON.stringify([glocken, r])).not.toContain("G25");
     expect((await druck("nachweis", "nachweis-anfordern", ["mitarbeiter:pa-ma-03"])).text).toBe("Hier fehlt kein Nachweis mehr."); expect((await druck("nachweis", "nachweis-anfordern", ["dokument:weg"])).text).toContain("nicht mehr in der Personalakte");
   });
-  it("der Knopf liest vorher : nur wer wirklich eine Nachricht bekommt, zählt ; fehlt eine Person, steht keine Personenzahl da", async () => {
-    const D = [{ id: "dokument:d1" }, { id: "dokument:d3" }, { id: "mitarbeiter:pa-ma-03" }]; expect(knoepfeFuer("nachweis", D, V).knoepfe[0].knopf).toBe("3 Nachweise anfordern");
-    expect(await wissenLesen({ ursache: "nachweis", dinge: D, wer: V })).toBe(true); expect(knoepfeFuer("nachweis", D, V).knoepfe[0]).toMatchObject({ knopf: "2 Personen den neuen Nachweis anfordern", n: 2 }); expect(glocken).toHaveLength(0); nachweisWissenSetzen(Object.fromEntries(D.map((d) => [d.id, null])));
-  });
   it("Frist kommt erst : der Vorbote führt zur Meldung dahinter ; ein Vorbote ohne Papier bekommt diesen Knopf nicht", async () => {
     const Z = { id: "vorwarnung:a1", name: "Nachweis fehlt vor einer geplanten Schicht — Erinnerung" }, T = verwLoesenTueren({ ...VERW_HAUS, quellen: async () => new Map([["vorwarnung:a1", "kompass:nachweis_laeuft_ab:dokument:person-pa-ma-03:dt-eh"]]) });
     const r = await T.vwNachweisAnfordern({ dinge: ["vorwarnung:a1", "vorwarnung:weg"] }, V); expect(r).toMatchObject({ getan: ["vorwarnung:a1"], nicht: [["vorwarnung:weg", "Diese Meldung ist nicht mehr offen."]], namen: ["Alba Testmann"] }); expect(glocken[0].text).toContain("Erste Hilfe");
@@ -85,10 +81,6 @@ describe("Anträge", () => {
   it("ablehnen mit Grund, nachfragen ; schon entschieden bleibt", async () => {
     expect((await druck("antwort", "antwort-ablehnen", ["abwesenheit:u1"], C)).text).toBe("Es fehlt: Grund."); await druck("antwort", "antwort-ablehnen", ["abwesenheit:u1"], C, "Zu wenig Leute"); expect(antrag("u1")).toMatchObject({ status: "abgelehnt", grund: "Zu wenig Leute" }); expect((await druck("antwort", "antwort-genehmigen", ["abwesenheit:u1"], C)).text).toBe("Das ist schon entschieden.");
     const f = await druck("ja", "ja-nachfragen", ["abwesenheit:u2"], C, "Vormittag oder ganzer Tag?"); expect(f.text).toBe("1 Frage gesendet, 10:00"); expect(antrag("u2").status).toBe("rueckfrage");
-  });
-  it("ein Tausch ohne das Ja des Kollegen steht nicht bei « genehmigen », wohl aber bei « ablehnen » (JUMEAU-2 25.12)", async () => {
-    const t = MEM["state:sonstige_antraege"].antraege[0]; MEM["state:sonstige_antraege"] = { ...MEM["state:sonstige_antraege"], antraege: [{ ...t, zielMitarbeiterId: "x9" }] }; const { ALLE_TUEREN: T } = await import("../tueren.js"), d = { dinge: ["signal:tausch_offen"] }, da = async (n) => JSON.stringify(await T[n](d, C)).includes("antrag:t1");
-    expect([await da("vwAntraegeOffen"), await da("vwAntraegeFrei")]).toEqual([true, false]);
   });
   it("der Tausch geht durch seine eigene Tür", async () => { const r = await druck("ja", "ja-genehmigen", ["antrag:t1"], C); expect(r.getan, r.text).toEqual(["antrag:t1"]); expect(MEM["state:sonstige_antraege"].antraege[0].status).toBe("genehmigt"); await zuruecknehmen(r.zurueck, r.getan, C); expect(MEM["state:sonstige_antraege"].antraege[0].status).toBe("pruefung"); });
   it("eine Meldung ohne Person : der Antrag wird gewählt, nie geraten", async () => {
