@@ -46,3 +46,10 @@ g:lektion|Schreib eine Lektion für Testdorf BÜ: Baken früher bestellen
 g:team|Gib dem Team in Testdorf BÜ Bescheid: Bitte Helme bestellen
 g:ziel|Setz das Wochenziel: Baken bestellen
 nachricht-senden|Schick Linus eine Nachricht: Bitte 5 Helme bestellen
+nachricht-senden|treffpunkt morgen testdorf 6:30 am tor 2, allen sagen
+nachricht-senden|kran kommt donnerstag um 9 nach testdorf, bitte weitergeben
+g:aufgabe|brauchen dringend diesel für den bagger
+josan-wache|neue leute morgen in testdorf einweisen
+g:aufgabe|bitte 2 zimmer mehr in testdorf
+unterwegs|lärmbeschwerde anwohner testdorf
+g:team|danke ans team in testdorf für heute
