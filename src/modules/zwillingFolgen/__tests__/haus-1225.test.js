@@ -37,6 +37,11 @@ describe("Material", () => {
   });
   it("Artikel löschen, der noch eingeplant ist : es steht da, kein Knopf", () => { const s = materialFolge("mat_artikel_weg", { artikelId: "k" }, W(lager(), [block("Nord", [person(A, "a")], mat(4))])); expect(s.loesung).toEqual({ da: false, satz: "Ändere zuerst den Plan, oder lass den Artikel stehen." }); });
   it("Miete zurück, aber dort wird noch gearbeitet : länger mieten statt zurückgeben", () => { const s = materialFolge("mat_miete_zurueck", { id: "m1", name: "Bagger", baustelle: "Nord", datum: heute }, W(lager(), [block("Nord", [person(A, "a")])])); expect(s.statt).toBe(true); expect(s.schritte[0]).toMatchObject({ loesung: "rueckgabe-verlaengern", dinge: [{ id: "miete:m1" }] }); expect(s.schritte[0].eingabe > heute).toBe(true); });
+  it("Vorschlag ablehnen : was dadurch offen bleibt, und der andere Weg", () => {
+    const w = W(lager(), [block("Nord", [person(A, "a")], mat(4))]), s = materialFolge("mat_vorschlag_nein", { artikelId: "k", baustelle: "Nord" }, w);
+    expect(s.was).toContain("trotzdem"); expect(s.statt).toBe(true); expect(s.schritte[0].loesung).toBe("lager-ausgeben"); expect(s.knopf).toContain("Stattdessen");
+    expect(materialFolge("mat_vorschlag_nein", { artikelId: "k", baustelle: "Süd" }, w).art).toBe("ruhig");
+  });
   it("eine schon vorgemerkte Bestellung wird nicht zweimal angeboten", () => { const w = W(lager([{ typ: "ausgabe", menge: 4, baustelle: "Nord", empfaenger: A }], 4), [block("Nord", [person(A, "a")], mat(4))]), d = { artikelId: "k", baustelle: "Nord", menge: 4 }; expect(materialFolge("mat_verlust", d, w).schritte).toHaveLength(1); const s = materialFolge("mat_verlust", d, { ...w, todos: [{ besitzerRolle: "material", status: "offen", titel: "Bestellen: 4 × Keil für Nord, bis 06.01.2027" }] }); expect(s.schritte).toHaveLength(0); expect(s.loesung.satz).toContain("schon vorgemerkt"); });
 });
 
@@ -55,6 +60,11 @@ describe("Fuhrpark", () => {
     for (const [was, d, m] of [["fz_panne", {}, {}], ["fz_police_weg", { id: "v" }, { versicherungen: [{ id: "v", fahrzeugId: "x1", bis: "2027-12-31" }] }]]) { const s = await fuhrparkFolge(was, { fahrzeugId: "x1", ...d }, W([f("x1", "a"), f("x2")], m)); expect(s.schritte, was).toEqual([{ ursache: "fahrzeug", loesung: "fahrzeug-tauschen", dinge: [{ id: "fahrzeug:x1", grund: "Panne" }], eingabe: "x2" }]); }
     expect((await fuhrparkFolge("fz_police_weg", { fahrzeugId: "x1", id: "v" }, W([f("x1", "a")], { versicherungen: [{ id: "v", fahrzeugId: "x1" }, { id: "w", fahrzeugId: "x1", bis: "2027-12-31" }] }))).art).toBe("ruhig");
   });
+  it("Reparatur erledigt : der Fahrer behält das Auto ; ohne Fahrer bekommt es, wem eins fehlt", async () => {
+    const e = { ereignisse: [{ id: "e1", typ: "panne", fahrzeugId: "x1", panneStatus: "freigegeben" }] }, d = { id: "e1", fahrzeugId: "x1" };
+    expect((await fuhrparkFolge("fz_repariert", d, W([f("x1", "b")], e))).satz).toBe(`${B} fährt danach wieder mit X1. Die Panne ist damit abgeschlossen.`);
+    expect((await fuhrparkFolge("fz_repariert", d, W([f("x1")], e))).knopf).toBe(`X1 an ${A} geben`);
+  });
   it("Anfrage und Rückkehr : die Person ohne Auto bekommt das freie", async () => {
     expect((await fuhrparkFolge("fz_anfrage", { maId: "a" }, W([f("x2")]))).knopf).toBe(`X2 an ${A} geben`); expect((await fuhrparkFolge("fz_anfrage", { maId: "b" }, W([f("x2")]))).art).toBe("ruhig");
     expect((await fuhrparkFolge("fz_wieder_da", { fahrzeugId: "x1" }, W([f("x1")]))).knopf).toBe(`X1 an ${A} geben`);
@@ -66,6 +76,7 @@ describe("Kraftstoff", () => {
   it("ablehnen, obwohl die Fahrt steht : stattdessen freigeben ; fällt sie aus, passt das Nein", () => { const s = tankFolge("kf_nein", { a }, W()); expect(s.statt).toBe(true); expect(s.was).toContain("eine Person ist dort mit eingeteilt"); expect(s.schritte[0].loesung).toBe("ja-tankgeld-freigeben"); expect(tankFolge("kf_nein", { a }, W("Storniert")).satz).toContain("Ablehnen passt"); });
   it("das Auto ist der Person nicht zugeordnet : die Tür will eine Begründung, also kein Knopf", () => { const g = { ...a, fahrzeugId: "f1" }, s = tankFolge("kf_nein", { a: g }, { ...W(), fuhr: { fahrzeuge: [{ id: "f1", kennzeichen: "XX-UE 1" }], zuordnungen: [] }, jetzt: new Date(`${heute}T08:00:00Z`) }); expect(s.statt).toBeUndefined(); expect(s.schritte).toEqual([]); expect(s.loesung.satz).toContain("Freigeben geht nur mit Begründung"); });
   it("freigeben für eine Fahrt, die nicht stattfindet : stattdessen ablehnen", () => { expect(tankFolge("kf_frei", { a, betrag: "40" }, W()).art).toBe("ruhig"); const s = tankFolge("kf_frei", { a, betrag: "40" }, W("Storniert")); expect(s.schritte[0]).toMatchObject({ loesung: "ja-tankgeld-ablehnen" }); expect(s.schritte[0].eingabe).toContain("findet nicht statt"); });
+  it("kommende Fahrt, aus dem Plan genommen : niemand ist « nicht erschienen »", () => { const b = block("Nord", [person(B, "b")]), s = tankFolge("kf_frei", { a, betrag: "40" }, { ...W(), weeks: woche([b]) }); expect(s.schritte[0].eingabe).toContain("nicht mehr im Plan eingeteilt"); expect(s.loesung.satz).not.toContain("erschienen"); });
   it("Beleg zu niedrig : erst fragen, und das Konto steht da", () => { const g = { ...a, beleg: { id: "z", betragGesendet: 40, betragAusgezahlt: 40, belegBetrag: 30, status: "eingereicht", verbuchtDifferenz: 0 } }; const s = tankFolge("kf_beleg_ja", { a: g, betrag: 30 }, W()); expect(s.statt).toBe(true); expect(s.schritte[0].loesung).toBe("pruefen-beleg-fragen"); expect(s.teile[0].text).toMatch(/danach 10,00/u); expect(tankFolge("kf_beleg_ja", { a: g, betrag: 40 }, W()).art).toBe("ruhig"); });
 });
 

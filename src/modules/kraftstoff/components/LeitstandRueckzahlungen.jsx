@@ -161,7 +161,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                 </div>
                 <div className="kf-item-z"><span>🚧 {f.anfrage.zielAdresse || f.anfrage.baustelle || "—"}</span>
                   <span>📅 {anfrageZeitpunkt(f.anfrage) ? dateLabel(new Date(anfrageZeitpunkt(f.anfrage))) : "—"}</span></div>
-                <div className="kf-lt-akt no-print">
+                {darfRevidieren && <FolgenTor geste="haus" folge={folgeFuer("kf_zurueck", { a: { id: f.anfrage.id, maId: f.anfrage.maId, name: f.anfrage.name }, betrag: f.betrag })} />}<div className="kf-lt-akt no-print">
                   {darfRevidieren && <button className="btn-prim fp-einst-btn" data-anker="kraftstoff-rueckzahlung-anfordern" data-id={f.anfrage.id} disabled={!!busy}
                     onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}{!(f.teil && f.teil.weitere) && <AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} fahrten={f.teil ? f.teil.fahrten : null} />}
                 </div>

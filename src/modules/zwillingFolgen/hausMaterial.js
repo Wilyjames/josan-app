@@ -26,6 +26,7 @@ const SPIELEN = {
   mat_rueckgabe: (q, d) => abgang(q, d, "rueckgabe", { zustand: d.zustand || "einsatzbereit" }),
   mat_rueckgabe_weg: (q, d) => ({ ...q, bewegungen: L(q.bewegungen).filter((b) => b.rueckgabeId !== d.rueckgabeId && b.id !== d.bewegungId) }),
   mat_rueckgabe_nein: (q) => q,
+  mat_vorschlag_nein: (q) => q,   // es bleibt, wie es ist : gesagt wird, was dadurch offen bleibt
   mat_verlust: (q, d) => artikelAendern(abgang(q, d, "verlust"), d.artikelId, (a) => ({ bestand: zahl(a.bestand) - zahl(d.menge) })),
   mat_verlust_lager: (q, d) => artikelAendern(q, d.artikelId, (a) => ({ bestand: zahl(a.bestand) - zahl(d.menge) })),
   mat_verlust_storno: (q, d) => artikelAendern({ ...q, bewegungen: L(q.bewegungen).filter((b) => b.id !== d.bewegungId) }, d.artikelId, (a) => ({ bestand: zahl(a.bestand) + zahl(d.menge) })),
@@ -73,7 +74,7 @@ export function materialFolge(was, d, W) {
   if (was === "mat_sammel") return sammel(d, W); if (was === "mat_miete_zurueck") return miete(d, W);
   const spiel = SPIELEN[was], a = L(W.lager && W.lager.inventar).find((x) => x.id === d.artikelId); if (!spiel || !a || !Array.isArray(W.weeks)) return null; if ("menge" in d && !(zahl(d.menge) > 0) && was !== "mat_menge") return null;
   const B = bedarfe(W.weeks, W.lager, a, W.heute), nachQ = spiel(W.lager, d), vor = lage(B, W.lager, a.id), nach = lage(B, nachQ, a.id), name = `„${txt(a.name)}“`, wer = personen(vor, nach);
-  const alle = [...nach.je].map(([k, n]) => ({ ...n, v: vor.je.get(k) || { offen: 0, fehlt: 0 } })), schlechter = alle.filter((x) => x.fehlt > x.v.fehlt), holen = alle.filter((x) => x.fehlt <= x.v.fehlt && x.offen > x.v.offen), besser = alle.filter((x) => x.v.fehlt > 0 && x.fehlt === 0 && x.offen > 0), schon = bestelltAus(W.todos);
+  const alle = [...nach.je].map(([k, n]) => ({ ...n, v: (was !== "mat_vorschlag_nein" && vor.je.get(k)) || { offen: 0, fehlt: 0 } })).filter((x) => was !== "mat_vorschlag_nein" || !txt(d.baustelle) || klein(x.ort) === klein(d.baustelle)), schlechter = alle.filter((x) => x.fehlt > x.v.fehlt), holen = alle.filter((x) => x.fehlt <= x.v.fehlt && x.offen > x.v.offen), besser = alle.filter((x) => x.v.fehlt > 0 && x.fehlt === 0 && x.offen > 0), schon = bestelltAus(W.todos);
   const lagerSatz = nach.a && vor.imLager !== nach.imLager ? `Im Lager liegen danach ${de(nach.imLager)} statt ${de(vor.imLager)} Stück.` : "";
   const ding = (x) => ({ id: `bedarf:${klein(x.ort)}|${a.id}`, name: `${txt(a.name)} für ${x.ort}` }), schritte = [], woerter = [], teile = [], weg = new Set();
   const frei = nach.uebrig.filter((u) => klein(u.ort) !== klein(d.nach)).map((u) => ({ ...u }));
@@ -91,10 +92,10 @@ export function materialFolge(was, d, W) {
   }
   if (lagerSatz) teile.push({ key: "lager", label: "Lager", text: lagerSatz }); teile.push(...wer);
   const ruhig = (satz) => ({ art: "ruhig", satz: [satz, ...wer.slice(0, 2).map((p) => `${p.label} ${p.text}`), lagerSatz].filter(Boolean).join(" "), schritte: [] });
-  if (!schlechter.length && !holen.length && !besser.length) return ruhig(B.length ? `Alle geplanten Schichten haben weiter genug ${name}.` : `Keine geplante Schicht braucht ${name}.`);
-  const l = schlechter.length ? schlechter : holen.length ? holen : besser, wort = !nach.a ? `${n1(l.length, "hat", "haben")} ${name} noch eingeplant` : schlechter.length ? `${n1(l.length, "bekommt", "bekommen")} danach nicht mehr genug ${name}` : holen.length ? `${n1(l.length, "braucht", "brauchen")} danach neues Material: ${name}` : `${n1(l.length, "wartet", "warten")} auf ${name}, danach reicht es`;
+  if (!schlechter.length && !holen.length && !besser.length) return ruhig(was === "mat_vorschlag_nein" ? `${name} reicht${txt(d.baustelle) ? ` auf ${txt(d.baustelle)}` : ""} für die geplanten Schichten.` : B.length ? `Alle geplanten Schichten haben weiter genug ${name}.` : `Keine geplante Schicht braucht ${name}.`);
+  const nein = was === "mat_vorschlag_nein", l = schlechter.length ? schlechter : holen.length ? holen : besser, wort = nein ? `${n1(l.length, "braucht", "brauchen")} ${name} trotzdem` : !nach.a ? `${n1(l.length, "hat", "haben")} ${name} noch eingeplant` : schlechter.length ? `${n1(l.length, "bekommt", "bekommen")} danach nicht mehr genug ${name}` : holen.length ? `${n1(l.length, "braucht", "brauchen")} danach neues Material: ${name}` : `${n1(l.length, "wartet", "warten")} auf ${name}, danach reicht es`;
   const loesung = schritte.length ? { da: true, satz: woerter.length > 1 ? `Gleich mit erledigen: ${woerter.join(", ")}.` : schritte[0].loesung === "lager-ausgeben" ? "Im Lager liegt genug." : schritte[0].loesung === "material-umbuchen" ? `${schritte[0].eingabe} hat genug übrig.` : "Es liegt auch nirgends sonst genug." } : { da: false, satz: !nach.a ? "Ändere zuerst den Plan, oder lass den Artikel stehen." : schlechter.length ? "Die Bestellung ist schon vorgemerkt." : "Sobald jemand eingeteilt ist, kann es ausgegeben werden." };
-  return { art: "folgen", zahl: orte(l), was: wort, loesung, satz: "", teile, dazu: [], wer: [], kosten: "", nichtGelesen: [], schritte, knopf: schritte.length ? (woerter.length === 1 && woerter[0].length < 40 ? woerter[0] : "alles lösen") : "" };
+  return { art: "folgen", zahl: orte(l), was: wort, loesung, satz: "", teile, dazu: [], wer: [], kosten: "", nichtGelesen: [], schritte, knopf: schritte.length ? (nein ? "Stattdessen " : "") + (woerter.length === 1 && woerter[0].length < 40 ? woerter[0] : "alles lösen") : "", ...(nein && schritte.length ? { statt: true } : {}) };
 }
 /** Mehrere Rückgaben in einem Druck : jede wird für sich gespielt, gesagt wird es zusammen. */
 function sammel(d, W) {
