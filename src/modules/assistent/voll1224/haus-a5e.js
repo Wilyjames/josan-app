@@ -1,7 +1,7 @@
 // WILY HANDELN 19 (A5, 25.12.2026, nach den Sätzen von Z0) — Unterkunft und Fahrgemeinschaft, fünfte Reihe : zwei Personen tauschen das Bett, alle erinnern, die ihre Fahrt noch nicht bestätigt haben,
 // und unterwegs jemanden abholen. Keine neue Tür : das Bett geht über die Tür « Bett wechseln », die Nachrichten über den normalen Versand ; nichts ohne « Ja ».
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
-import { txt, klein, nein, nachrichten, orteImSatz } from "../handelnBueroHilfe.js"; import { ohneRecht, schreiben, GEAENDERT } from "./rsLesen.js"; import { kurz, profil, leuteIm, tagAuchVorbei } from "./haus-hilfe.js"; import { A5_INNEN, A5_TUER } from "./haus-a5.js"; import { uhrIm } from "./haus-a5b.js";
+import { txt, klein, nein, nachrichten, orteImSatz } from "../handelnBueroHilfe.js"; import { ohneRecht, schreiben, GEAENDERT } from "./rsLesen.js"; import { kurz, profil, leuteIm, tagAuchVorbei } from "./haus-hilfe.js"; import { A5_INNEN, A5_TUER } from "./haus-a5.js"; import { A5B_TUER, uhrIm } from "./haus-a5b.js";
 
 const { lebend, gleich, leute, autoWort, autos, bildFg, fahrtText, UK_NICHT, FG_NICHT, UK, FG, KEINE_FRAGE } = A5_INNEN, tagVon = (f) => txt(f && f.datum).slice(0, 10), fahrer = (f) => txt((f.fahrer || {}).name) || "Fahrer offen", und = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} und ${l.at(-1)}`);
 const bettWort = (b) => (!txt(b) ? "ohne Bett" : /^(?:bett|zimmer)/iu.test(txt(b)) ? txt(b) : `Bett ${txt(b)}`);
