@@ -1,6 +1,6 @@
 // JUMEAU-2 (ZEITFILM-1225) : ce que l'app a convenu ou constaté, pour les pistes du film. Tout est inventé.
 import { describe, it, expect } from 'vitest'
-import { filmFakten, filmGesten, filmMeldungen, filmVorgaenge } from '../kern/film.js'
+import { filmAntraege, filmFakten, filmGesten, filmMeldungen, filmVorgaenge } from '../kern/film.js'
 import { NACH } from '../teile/verlauf.js'
 import { berlinMinuten, plusTage } from '../../../v2/kern/zeit.js'
 const O = { person: (id, n) => ['a', 'b', 'c'].indexOf(id ?? n), ort: (n) => ['Nord', 'Süd'].indexOf(n), fahrzeug: (id) => (id === 'F1' ? 205 : -1), minuten: berlinMinuten, minutenVon: (t) => (t ? Date.parse(t) / 60000 : null), plusTage, tage: ['2026-12-20', '2027-01-03'], einsaetze: (w) => w, gehoert: (z, e) => !z.maId || z.maId === e.maId }
@@ -56,6 +56,15 @@ describe('Z_kern.film.gesten : ce que le journal ne garde pas', () => {
       gruppe: { mitglieder: [{ id: 'u1', drole: 'einsatzleiter' }], nachrichten: [{ id: 'g1', von: 'u1', ts: '2026-12-28T10:00:00Z', inhalt: { text: 'GEHEIM' } }] }, team: { nachrichten: [{ id: 't1', ts: '2026-12-28T12:00:00Z', seite: 'baustelle', wer: 'Xaver', text: 'GEHEIM', dringend: true }] } }, o)
     expect(r.gesten.map((g) => [g.art, g.von, g.nach, new Date(g.zeit * 60000).toISOString().slice(5, 16), g.quelle.id])).toEqual([['psa_ausgabe', 'material', 'ma.0', '12-28T09:12', 'p1'], ['gruppe_geschrieben', 'prof.einsatzleiter', 'kommunikation', '12-28T10:00', 'g1'], ['team_geschrieben', 'mitarbeiter', 'kommunikation', '12-28T12:00', 't1'], ['psa_ausgabe_unterschrieben', 'ma.0', 'material', '12-29T07:00', 'p1']])
     expect(JSON.stringify(r)).not.toMatch(/GEHEIM|Xaver/); expect(filmGesten({ psa: null, gruppe: null, team: null }, o)).toEqual({ gesten: [], nichtGelesen: ['Schutzkleidung', 'Gruppe der Disposition', 'Nachrichten an alle'] })
+  })
+})
+describe('Anträge → Film', () => {
+  const o = { ...O, von: Date.parse('2026-12-20') / 60000, bis: Date.parse('2027-01-03') / 60000, jetzt: Date.parse('2026-12-29T12:00:00Z') / 60000 }
+  it('Krankmeldung et Urlaub à leur heure gardée ; le motif, le Lohn, ce qui est effacé et ce qui est sans heure restent dehors', () => {
+    const l = [{ id: 'k1', typ: 'krank', maId: 'a', erstellt: '2026-12-28T05:10:00Z', status: 'genehmigt', entschieden: '2026-12-28T07:00:00Z', grund: 'GEHEIM' }, { id: 'u1', typ: 'urlaub', name: 'b', erstellt: '2026-12-28T08:00:00Z', status: 'eingereicht' },
+      { id: 'v', typ: 'vorschuss', maId: 'a', erstellt: '2026-12-28T08:00:00Z' }, { id: 'weg', typ: 'krank', maId: 'a', erstellt: '2026-12-28T08:00:00Z', deletedAt: 'x' }, { id: 'ohne', typ: 'krank', maId: 'a', status: 'genehmigt', entschieden: true }, { id: 'morgen', typ: 'krank', maId: 'a', erstellt: '2026-12-30T08:00:00Z' }]
+    const r = filmAntraege(l, o); expect(r.gesten.map((g) => [g.art, g.von, g.nach, g.text, g.quelle.id])).toEqual([['krankmeldung_eingereicht', 'ma.0', 'antraege', 'Krankmeldung eingereicht', 'k1'], ['krankmeldung_genehmigt', 'antraege', 'ma.0', 'Krankmeldung bestätigt', 'k1'], ['antrag_eingereicht', 'ma.1', 'antraege', 'Urlaubsantrag eingereicht', 'u1']])
+    expect(JSON.stringify(r)).not.toMatch(/GEHEIM/); expect(filmAntraege(null, o)).toEqual({ gesten: [], nichtGelesen: ['Anträge'] })
   })
 })
 describe('Verlauf → Film', () => {

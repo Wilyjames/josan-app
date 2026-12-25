@@ -43,12 +43,16 @@ const FRAGE_VORN = /^[^?]{12,}\?\s*(?:\p{L}+\s*){1,3}[.!]*$/u;
 /** Die Mundart der häufigsten Befehlswörter, für die Regeln hier (der Satz der Person bleibt, wie er ist). */
 const mund = (t) => MUND.reduce((x, [re, s]) => x.replace(re, s), t);
 
+/** S5 25.12 : « der Kunde ruft gleich an, sag mir schnell, wen wir morgen da haben », « gib mir bitte durch, wie viele … », « nimmt der Enno morgen jemand mit » : Fragen, auch ohne Zeichen. */
+const SAG_FRAGE = /(?:^|[,.;!-]\s*|\s(?:und|dann|also|bitte|mal)\s+)(?:(?:bitte|mal|doch|dann|also) )*(?:sage?|erzaehle?|verrate?|gib|nenne?|zeige?|schaue?|guck|erklaere?)(?: (?:mir|uns|ma|mal|doch|bitte|kurz|schnell|vorher|einfach|noch|eben|gleich|durch|jetzt|nach|bescheid|genau))*,? (?:wer|wen|wem|wessen|was|welche[rsnm]?|wieviele?|wie|wo|wohin|woher|wann|warum|wieso|weshalb|womit|worauf|woran|ob|in welche[rnm]|auf welche[rnm]|bei wem|mit wem|fuer wen|von wem|bis wann|seit wann|ab wann|an welche[rnm])(?![\p{L}])(.*)$/u;
+const DRITTE = /^(?:nimmt|kriegt|bekommt|steht|gilt|liegt|haengt|sitzt|wartet|schuldet|stimmt|zahlt|verdient|haelt|steckt|gehoert|bringt|holt|geht|macht|hett|hot|hod|isch) (?:der|die|das|dr|dor|da|de|dem|denn|unser\p{L}*|jemand|einer|er|sie|es|wir|man|irgend\p{L}+|noch jemand) /u;
 /** Ein Befehl mit seinem Verb (das Maß von gestern) : dafür reicht kein « soll » und kein Betrag. */
 export const istKlarerBefehl = (satz) => istAenderungsauftrag(satz, true);
 /** Ist das ein Auftrag, etwas zu ändern oder zu verschicken ? */
 export function istAenderungsauftrag(satz, streng = false) {
   if (/^\s*⇢/u.test(String(satz || ""))) return false;   // A5 25.12 : ein Satz mit seiner Frage davor (« ⇢fuel-f7 … ») ist als Frage gelesen
   const t0 = flach(satz).replace(/\s*\([^()]*\)[.\s]*$/, "").replace(VOR, "").replace(/\bach was\b/g, " "); if (!t0 || t0.length > 400) return false;
+  { const f = SAG_FRAGE.exec(t0); if (f && !HINTEN.test(f[1])) return false; if (DRITTE.test(t0) && !HINTEN.test(t0)) return false; }
   if (KANNST.test(t0)) return true;
   if (FRAGT.test(t0)) { if (!/\?\s*$/.test(t0) && HINTEN.test(t0)) return true; if (!/^bei (?!wem|was|welch)|^kommt zurueck |^soll bei /.test(t0)) return false; }   // « Alba kommt nicht, such mir wen und setz den gleich rein »
   else { if (LIEST.test(t0)) return HINTEN.test(t0); if (TUT.test(t0) || HINTEN.test(t0) || NEU.test(t0) || (ENDE.test(t0) && !MODAL.test(t0)) || (GRUND.test(t0) && !MODAL.test(t0))) return true; }
