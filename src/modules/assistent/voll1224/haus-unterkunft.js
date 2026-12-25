@@ -18,11 +18,13 @@ export function hausIm(satz, haeuser) {
   const teil = l.filter((u) => w(u).split(" ").some((x) => x.length >= 4 && !ALLGEMEIN.test(x) && s.includes(` ${x} `)));
   return teil.length > 1 ? { viele: teil } : teil.length ? { haus: teil[0], wort: w(teil[0]).split(" ").find((x) => x.length >= 4 && !ALLGEMEIN.test(x) && s.includes(` ${x} `)) } : fastHaus(s, l, w);
 }
+/** A5 25.12 : « in Pension », und nur ein Haus ist eine Pension. */
+function einzige(s, l, w) { const m = / (?:in|im|aus|von|der|dem|die|das) (pension|hotel|gasthof|ferienhaus) /u.exec(s), t = m ? l.filter((u) => w(u).split(" ").includes(m[1])) : []; return t.length === 1 ? { haus: t[0], wort: m[1] } : null; }
 /** S5 25.12 : « wohnung model », « übungs blick » : ein Buchstabe daneben oder getrennt gesprochen, und nur ein Haus passt. */
 function fastHaus(s, l, w) {
   const teile = s.trim().split(" "), worte = [...teile.map((x) => [x, x]), ...teile.slice(1).map((x, i) => [teile[i] + x, `${teile[i]} ${x}`])];
   const treffer = l.flatMap((u) => { const eigen = w(u).split(" ").filter((x) => x.length >= 5 && !ALLGEMEIN.test(x)), t = worte.find(([x]) => eigen.some((y) => einDaneben(x, y))); return t ? [{ haus: u, wort: t[1] }] : []; });
-  return treffer.length === 1 ? treffer[0] : {};
+  return treffer.length === 1 ? treffer[0] : einzige(s, l, w) || {};
 }
 function einDaneben(a, b) { if (a === b) return true; if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false; let i = 0; while (i < a.length && a[i] === b[i]) i += 1; return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i); }
 const mehrere = (l) => ({ halt: "Mehrere Unterkünfte passen. Nenn bitte den ganzen Namen.", zeilen: [["Passen", kurz(l.map((u) => txt(u.name)))]] });

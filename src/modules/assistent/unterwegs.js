@@ -275,7 +275,7 @@ export function unterwegs(roh, o = {}, folge = false) {   // MA-3 25.12 : « Pro
 }
 /** Der Satz der Tafel, durch die übrigen Leser geführt, damit er in der Form seiner Karte ankommt ; « ⇢… » und zwei Aufträge (« … Dann … ») gehen unverändert weiter. */
 function ausMundAmt(q, z, o) {
-  const am = mundAmt(q, z); if (!am) return null; if (typeof am === "object") return { klar: true, f: F(am.kopf, { mehr: am.mehr, frage: am.frage, chips: am.chips }) };
+  const am = mundAmt(q, z); if (!am) return null; if (typeof am === "object") return { klar: true, f: { ...F(am.kopf, { mehr: am.mehr, frage: am.frage, chips: am.chips }), passt: true } };
   if (am.startsWith("⇢") || /\.\s+Dann\s/u.test(am)) return { satz: am, zeigt: q, klar: true }; const w = unterwegs(am, { ...o, schonKurz: true, schonKlar: true }); return w ? { ...w, zeigt: q, klar: true } : { satz: am, zeigt: q, klar: true };
 }
 /** Der Satz im Hochdeutschen : erst übersetzen, dann verbessern (« vo Montag uff Dienschdag, ne, doch Mittwoch » ersetzte sonst den Montag). */
