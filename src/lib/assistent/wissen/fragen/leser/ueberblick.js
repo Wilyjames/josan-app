@@ -33,16 +33,20 @@ function tagesLage(x) {
   const S = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), offen = offenAm(x, z).filter((p) => istOrt(x, p.baustelle)), n = offen.reduce((s, p) => s + Math.max(1, liste(p.offen).reduce((k, o) => k + o.anzahl, 0)), 0), tage = z.von !== z.bis;
   const orte = new Map(); for (const e of S) { const k = `${tage ? `${tagWort(e.iso)}, ` : ""}${txt(e.baustelle) || "ohne Baustelle"}`, o = orte.get(k) || { leute: new Set(), zeit: new Set() }; o.leute.add(txt(e.maId) || txt(e.name)); if (txt(e.uhrzeit)) o.zeit.add(txt(e.uhrzeit)); orte.set(k, o); }
   const gelesen = Array.isArray(x.q.antraege), weg = gelesen ? weggeher(x, z) : [], namen = einmal(weg.map((a) => txt(a.name)).filter(Boolean)), imPlan = (name) => S.some((e) => gleicherName(e.name, name) && istWeg(weg, { id: e.maId, name: e.name }, e.iso));
+  const geb = []; if (!x.f.baustelle) for (const m of aktive(x)) if (/^\d{4}-\d{2}-\d{2}/.test(txt(m.geburtstag))) for (const j of einmal([z.von.slice(0, 4), z.bis.slice(0, 4)])) { const iso = `${j}-${txt(m.geburtstag).slice(5, 10)}`; if (iso >= z.von && iso <= z.bis) geb.push({ iso, n: txt(m.name) }); }
+  const wagen = x.f.baustelle || !x.q.fuhrpark ? [] : liste(x.q.fuhrpark.fahrzeuge).filter((v) => v && v.status !== "stillgelegt" && /^\d{4}-/.test(txt(v.tuevBis)) && inZeit(txt(v.tuevBis).slice(0, 10), z));   // COORD 25.12 : « was kommt auf uns zu » : auch, was an dem Tag fällig ist
   const kopf = `${z.wort}${ortWort(x)}: ${S.length ? `${zahlWort(S.length, "Schicht", "Schichten")} auf ${zahlWort(new Set(S.map((e) => txt(e.baustelle))).size, "Baustelle", "Baustellen")}` : "Keine Schicht ist geplant"}. ${n ? zahlWort(n, "Posten ist", "Posten sind") : "Kein Posten ist"} ohne Person.${gelesen ? ` ${namen.length ? zahlWort(namen.length, "Person ist", "Personen sind") : "Niemand ist"} abwesend.` : ""}`;
   const zeilen = [...[...orte].map(([k, o]) => ({ text: `${k}: ${zahlWort(o.leute.size, "Person", "Personen")}${o.zeit.size ? `, ${[...o.zeit].sort().join(" und ")}` : ""}`, ziel: PLAN })),
     ...offen.map((p) => ({ text: `Offen: ${tage ? `${tagWort(p.iso)}, ` : ""}${p.baustelle || "ohne Baustelle"}, ${offenWort(p)}`, ziel: PLAN })),
-    ...namen.map((name) => ({ text: `Abwesend: ${name}${imPlan(name) ? ", steht trotzdem im Plan" : ""}`, ziel: { view: "abwesenheiten" } }))];
+    ...namen.map((name) => ({ text: `Abwesend: ${name}${imPlan(name) ? ", steht trotzdem im Plan" : ""}`, ziel: { view: "abwesenheiten" } })),
+    ...geb.map((g) => ({ text: `Geburtstag: ${g.n}${tage ? `, ${tagWort(g.iso)}` : ""}`, ziel: { view: "stammdaten" } })),
+    ...wagen.map((v) => ({ text: `TÜV läuft ab: ${txt(v.name) || txt(v.kennzeichen)}${tage ? `, ${datum(txt(v.tuevBis).slice(0, 10))}` : ""}`, ziel: { view: "fzwartung" } }))];
   return satz(kopf, zeilen, { ziel: PLAN, max: 30, grenze: `${gelesen ? "" : "Nicht gelesen: Abwesenheiten. "}Frag „Ist ${z.von === z.bis ? "an dem Tag" : "dann"} alles bereit?“ für Zusagen, Ruhezeit und Material.` });
 }
 
 export const UEBERBLICK = {
   "plan-f28": {   // dieselben Leser wie plan-f6, plan-f7, plan-f4, plan-f5 und mat-f3 : hier nur zusammengezählt
-    titel: "Alles bereit", quelle: "Wochenplan, Zusagen, Abwesenheiten und Lager", ansicht: "plan", braucht: ["plan"], gern: ["bestStand", "antraege", "maVerfuegbar", "material"],
+    titel: "Alles bereit", quelle: "Wochenplan, Zusagen, Abwesenheiten und Lager", ansicht: "plan", braucht: ["plan"], gern: ["bestStand", "antraege", "maVerfuegbar", "material", "fuhrpark"],
     leser(x) {
       if (/^tageslage\b/.test(txt(x.f.text))) return tagesLage(x);
       const z = kommend(x, zeitraum(x.f)); if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN });
