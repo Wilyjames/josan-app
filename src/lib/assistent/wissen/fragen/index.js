@@ -17,7 +17,7 @@ import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, istAuftrag, naechste, nameFinden, teile, flach, FIRMA } from "./erkennen.js";
 import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { auftragAmEnde, rechtSetzen, themaWaehlen, themenNah, lose, sicher } from "../../themaWahl1224.js"; import { themaSatz } from "../../themenSatz1224.js"; import { freiFinden } from "./leser/frei.js";
 import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
-import { bueroZiel } from "../../bueroVerstehen1224.js"; import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { ausweg } from "./ausweg1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; import { nurOffene } from "./leser/zahl1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
+import { bueroZiel } from "../../bueroVerstehen1224.js"; import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { statFrage, statFolge, statSchluessel, brauchtGeld, brauchtStunden } from "./statFrage1224.js"; import { ausweg } from "./ausweg1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; import { nurOffene } from "./leser/zahl1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 import { zwillingDazu } from "../../gesprochenZwilling1224.js"; import { zwillingZeile, ZWILLING_QUELLE } from "./leser/zwilling.js";
 
@@ -42,6 +42,7 @@ export function quellenSchluessel(name, f) {
   if (name === "verlauf") return `${name}|${!z.genannt && f.verlaufSeit ? f.verlaufSeit : seit}`;
   if (name === "zahlDetail") return f.zahlOffen ? `${name}|offen` : name;   // FONCTIONS-1 24.12 : die offene Zahl hat der Schirm schon gerechnet
   if (name === "lohnGeld" || name === "lohnAzk") return `${name}|${lohnGeldMonate(f).mk}`;
+  if (name === "statistikZahlen") return `${name}|${statSchluessel(f)}`;
   if (name === "lohnJahr") return `${name}|${txt(f.person)}|${(/\b(20\d\d)\b/.exec(f.text || "") || [])[1] || z.heute.slice(0, 4)}`;
   if (name === "statistikZeit") return `${name}|${geldSchluessel(f)}`;
   if (name === "checkin") return `${name}|${z.genannt === "tag" ? z.tag : z.heute}`;
@@ -87,7 +88,7 @@ function quelleLesen(name, f, welt, ms) {
   return e.wert === undefined ? null : e.wert;
 }
 
-const standVon = ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart = null, text = "", suite = false, vorText = "" }) => ({ text: suite ? vorText : text, id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart });
+const standVon = ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart = null, stat = null, text = "", suite = false, vorText = "" }) => ({ text: suite ? vorText : text, id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart, ...(stat ? { stat } : {}) });
 
 /** « Ich bin krank » est un ordre dès que josan.antrag_arten est allumé (il ouvre le formulaire) : la question lui laisse la place, sauf « Wie … ? » et « Wo … ? ». */
 const krankAuftrag = (t) => readFromKarte()["josan.antrag_arten"] === "ein" && !/\?|^\s*(wie|wo|comment|how|nasıl|jak|cum)\b/i.test(String(t));
@@ -106,14 +107,26 @@ const HAUSWORT = /^(haus|pension|hotel|wohnung|ferienwohnung|apartment|apparteme
 const hausAntwort = (name, haeuser, roh) => ({ kopf: `„${name}“: Diese Unterkunft finde ich nicht.${haeuser.length ? " Meinst du eine davon?" : ""}`, zeilen: haeuser.slice(0, 8).map((h) => ({ text: h, ersetzen: mitName(roh, teile(name), h) })) });
 const personAntwort = (kopf, zeilen = []) => ({ erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_person", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_person", titel: "Person", quelle: "Stammdaten", gemessen: true, rueckfrage: true, kopf, zeilen } });
 
+/** Was die Statistik besser weiß als der Leser, den ein einzelnes Wort gefunden hat ; ohne Recht oder ohne Leser : immer sie, wenn das Profil ihren Schirm hat. */
+const STAT_STATT = /^(?:wi-f(?:1|2|3|5|6|7|8|9|12|13|15|18|31|32|33|35)|plan-f(?:1|3|9|11|12|13|18|21|23|25|26|40)|frei-f\d+|pro-f(?:3|7|11)|lohn-f(?:4|8|9|14)|fuel-f(?:4|6)|fz-f5|unt-f(?:4|10)|mat-f15|sm-f\d+|dok-f\d+|koo-f7)$/;
+/** Die Themen von S1 über dieselben Zahlen : sie lesen Rechnungen und Plan, nicht den Schirm der Statistik ; ist jedes Wort verstanden, gilt der Schirm. */
+const THEMA_ZAHL = /^wi-f3[123]$/;   // plan-f40 (Stunden und Schichten) bleibt bei S1, außer die Frage braucht den Schirm (stark)
+function statistikStatt(f, text, roh, { namen, woerter, jetzt, alt = null }, kontext) {
+  const weiter = !!(alt && alt.stat); if (!weiter && f && darfFrage(f.id, kontext) && SAETZE.some(([id, t]) => id === f.id && flach(t) === flach(text))) return null;   // der Satz des Katalogs selbst
+  if (f && !STAT_STATT.test(f.id) && darfFrage(f.id, kontext)) return null; if (!darfFrage("wi-f35", kontext)) return null;
+  const nackt = String(text).replace(/^⇢\S+\s*/, "").replace(/[〔〕]/g, " "), g = erkennen(`⇢wi-f35 ${nackt}`, { namen, woerter, jetzt, saetze: SAETZE }); if (!g) return null; g.roh = roh; g.personen = woerter.personen;
+  const folge = alt && alt.stat ? statFolge(alt.stat, g, woerter) : null, s = folge || statFrage(g, woerter); if (!s || (f && darfFrage(f.id, kontext) && !s.stark && (!THEMA_ZAHL.test(f.id) || geldUmleiten(f)))) return null; if (!f && !s.stark) { const id = freiFinden(nackt, g.verstanden.filter((v) => v.feld !== "zeit").flatMap((v) => teile(v.text))); if (id && darfFrage(id, kontext)) return null; } const menu = menuVon(kontext.drole); if ((brauchtGeld(s) && !(menu.includes("rentab") && (!f || /^wi-f3[13]$/.test(f.id) || menu.includes("statkosten")))) || (brauchtStunden(s) && !menu.includes("monat"))) return null; const zeitwort = s.zeiten.map((p) => p.wort).join(" und "); return Object.assign(g, { stat: s, unbekannt: null, offen: null, fahrzeug: null, artikel: null, haus: null, verstanden: [...s.namen.map((n) => ({ feld: n.art === "baustelle" ? "ort" : n.art, wert: n.n, text: n.n })), ...(s.warZeit ? [{ feld: "zeit", wert: zeitwort, text: zeitwort }] : [])], person: (s.namen.find((n) => n.art === "person") || {}).n || null });
+}
+
 export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null, roh = text, anders = false } = {}) {
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
   const woerter = woerterVon(welt), klammer = (/〔([^〕]*)〕/.exec(text) || [])[1], namen = [...(klammer ? namenImSatz(`hat ${klammer}`, woerter.personen).flatMap((n) => n.worte) : []), ...namenImSatz(text, woerter.personen).flatMap((n) => n.worte)];
   let f = erkennen(text, { namen, woerter, jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
-  const alt = vorher || welt.fragenVorher; if (f && !ma && alt && f.id === alt.id && !/^\s*(?:und|oder|auch)\b/iu.test(text) && !erkennen(text, { namen, woerter, jetzt, ma, saetze: SAETZE }) && bueroZiel(text, woerter, kontext.drole)) f = null;   // « nummer von joris » nach einer Urlaubsfrage : eine neue Frage, nicht die Fortsetzung
+  const stat = !ma && !(f && f.offen) ? statistikStatt(f, text, roh, { namen, woerter, jetzt, alt: vorher || welt.fragenVorher || null }, kontext) : null; if (stat) f = stat; else if (f && f.suite && f.id === "wi-f35") f = erkennen(text, { namen, woerter, jetzt, ma, saetze: SAETZE });   // Z2 24.12 : ein Satz über die Zahlen der Statistik, jedes Wort verstanden
+  const alt = vorher || welt.fragenVorher; if (f && !stat && !ma && alt && f.id === alt.id && !/^\s*(?:und|oder|auch)\b/iu.test(text) && !erkennen(text, { namen, woerter, jetzt, ma, saetze: SAETZE }) && bueroZiel(text, woerter, kontext.drole)) f = null;   // « nummer von joris » nach einer Urlaubsfrage : eine neue Frage, nicht die Fortsetzung
   if (!f && !ma && !freiFinden(text, namen)) { const z = bueroZiel(text, woerter, kontext.drole); if (z) { text = z; f = erkennen(z, { namen, woerter, jetzt, ma, saetze: SAETZE }); } }   // MA-1 24.12 : niemand kennt den Satz ; dann nach Ideen (woerterbuch1224.js#BUERO_WORTE)
   const Lx = f && LESER[f.id]; if (Lx && Lx.ohnePerson) { f.person = null; f.unbekannt = null; if (f.offen && f.offen.feld === "person") f.offen = null; } if (Lx && Lx.mehrere && f.offen && f.offen.feld === "person") { f.mehrere = f.offen.namen; f.offen = null; }   // S1 24.12 : diese Leser filtern mehrere Personen selbst, oder gar keine
-  const statt = Lx && Lx.ohnePerson ? null : ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))));
+  const statt = stat || (Lx && Lx.ohnePerson) ? null : ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))));
   const hausName = !ma && statt && !(Lx && Lx.nenntSelbst) ? unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))) : ""; if (hausName && HAUSWORT.test(hausName)) { const h = hausAntwort(hausName, liste(woerter.haeuser).filter(Boolean), roh); return personAntwort(h.kopf, h.zeilen); }
   if (statt && !(Lx && Lx.eigenePerson)) return personAntwort(statt, ma ? [] : vorschlagNamen(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))), woerter.personen, roh));
   if (!ma && !f && woerter.kunden.length && /^(?:wie|welche[rsnm]?|wer|was|wann|wo|gibt|haben|hat|ist|sind|zeig|zeige)\b/i.test(txt(text))) { const firma = (FIRMA.exec(text) || [])[1]; if (firma && !woerter.kunden.some((k) => flach(k).includes(flach(firma)))) return personAntwort(`„${firma}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`); }   // S1 24.12 : eine Firma, die niemand kennt

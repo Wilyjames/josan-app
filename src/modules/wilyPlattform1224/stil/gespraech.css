@@ -9,7 +9,7 @@
 [data-theme="dark"] .wpl[data-wpl="gespraech"]{--wpl-g-gold:#7f6d42;--wpl-g-form:color-mix(in srgb,var(--tinte) 8%,transparent)}
 
 /* ---------- la colonne : 792 px, au milieu ---------- */
-.wpl[data-wpl="gespraech"]:not(#_) .ja>:is(.ja-faden,.ja-beispiele){width:min(49.5rem,100%);margin-inline:auto}
+.wpl[data-wpl="gespraech"]:not(#_) .ja>:is(.ja-faden,.ja-beispiele){width:min(var(--wpl-spalte,49.5rem),100%);margin-inline:auto}
 .wpl[data-wpl="gespraech"]:not(#_) .ja>.ja-faden{flex:1 0 auto;display:flex;flex-direction:column;gap:0;max-height:none;border:0;background:none;box-shadow:none;overflow:visible}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-faden>.ja-wechsel{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;margin:0 0 2.5rem;padding:0;border:0;background:none;box-shadow:none}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-start{display:block;margin:0 0 1.75rem;padding:0;border:0;background:none;box-shadow:none;text-align:start}

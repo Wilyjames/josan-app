@@ -7,7 +7,7 @@ export const PLAN_LOESEN = Object.freeze({ ERINNERN: "planZusageErinnern", BESTA
   ZEIT: "planUhrzeit", SAKRA: "planSakra", SAKRA_LISTE: "planSakraListe", ZURUECK: "planLoesenZurueck", BESTAETIGT_ZURUECK: "planZusageZurueck", ERINNERT_ZURUECK: "planErinnertZurueck", WISSEN: "planZusageWissen" });
 /** Was die Tür WISSEN je Ding gelesen hat : { erinnern, eintragen, senden, ersatz } (wahr : der Weg führt zu etwas). Unbekannt : der Knopf bleibt da. */
 const WISSEN = new Map();
-export function zusageWissenSetzen(je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) WISSEN.set(id, { ...(WISSEN.get(id) || {}), ...w }); }
+export function zusageWissenSetzen(je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) if (w) WISSEN.set(id, { ...(WISSEN.get(id) || {}), ...w }); else WISSEN.delete(id); }
 const geht = (weg) => (d) => { const w = WISSEN.get(kennung(d)), x = zusageDing(d); return !!x && !(x.alle && weg !== "erinnern") && !(x.ort && weg === "ersatz") && (!w || w[weg] !== false); };
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), kennung = (d) => txt(d && typeof d === "object" ? d.id : d);

@@ -19,6 +19,7 @@ export const SCHRITT_HAUS = Object.freeze({
   async monatTuer() { const m = await import("../../../modules/assistent/voll1224/geldMonat.js"); return { lesen: m.monatLesen, tueren: m.monatTueren() }; },
   async lohn5() { const m = await import("../../../modules/assistent/voll1224/geldLohnA5.js"); return { datev: m.LOHN5_GESTEN.find((g) => g.id === "datev-datei").lesen, tueren: m.lohn5Tueren() }; },
   async monatText(m) { return (await import("../../../modules/assistent/voll1224/geldHilfe.js")).monatText(m); },
+  async pnr() { const [{ datevPnrPruefliste }, { datevPrueflingeZeilen }, { datevPnrSetzen }] = await Promise.all([import("../../datevPersonalnr.js"), import("../../../modules/lohn/lohnBereichFiche.js"), import("../../../modules/assistent/voll1224/personalAkte.js")]); return { fehlt: (D) => datevPnrPruefliste(datevPrueflingeZeilen(D.sd, L(D.res && D.res.rows)), D.sd).filter((x) => x.maId), setzen: datevPnrSetzen }; },
   async personId(sd, A) { return A.maId || (await import("../../../modules/lohn/lohnGruppeMaId.js")).lohnZeileFreigabeId(sd, A.name, A); },
   async kraftstoff() { return (await import("../../../modules/kraftstoff/repository.js")).kraftstoffRepository; },
   async fuhrpark() { return (await import("../../../modules/lohn/fuhrparkAbzug.js")).fuhrparkAbzugRepository; },
@@ -55,6 +56,12 @@ async function satzEintragen({ dinge, person, satz }, wer, H) {
 async function satzZurueck({ dinge, l }, wer, H) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const { tueren } = await H.satz(), r = await einzeln(L(l), () => "Stundensatz", async ({ ergebnis: e, ...x }) => { const y = await tueren.stundensatzZurueck({ ...x, ergebnis: e, ...wer3(wer) }); if (!y || !y.ok) throw new Error(nein(y)); });
   return r.schlecht.length ? nichts(dinge, kurz(r.schlecht, 3)) : { getan: L(dinge), nicht: [], text: `${viele(r.gut.length, "Stundensatz", "Stundensätze")} wieder entfernt, ${uhr()}`, zurueck: null };
+}
+
+/** Hier entscheidet nur ein Mensch : was auffällt, je Person mit Grund, und die Tür zum Prüfassistenten. */
+async function auffaellig({ dinge }, wer, H) {
+  const g = await lage(H, wer, "pruefung"); if (g.halt) return nichts(dinge, g.halt); const l = L(g.D.anomalien).filter((x) => x.schwere === "hoch"); if (!l.length) return nichts(dinge, "Es gibt keine schwere Auffälligkeit mehr.");
+  return { ...nichts(dinge, kurz(l.map((x) => `${txt(x.name) || "Ohne Namen"}${txt(x.text) ? `: ${txt(x.text)}` : ""}`), 4)), oeffnen: g.s.geste || null };
 }
 
 // ---------- Abzüge aus Kraftstoff, Fuhrpark und Material ----------
@@ -96,8 +103,17 @@ async function schliessen({ dinge }, wer, H) {
 async function wiederAuf({ dinge, monat, ergebnis: r0 }, wer, H) { if (!darf(wer, "abschluss")) return nichts(dinge, KEIN_RECHT); const r = await (await H.monatTuer()).tueren.monatWiederOeffnen({ monat, ergebnis: r0, ...wer3(wer) }); return r && r.ok ? { getan: L(dinge), nicht: [], text: `Der Monat ist wieder offen, ${uhr()}`, zurueck: null } : nichts(dinge, nein(r)); }
 async function datev({ dinge }, wer, H) {
   const g = await lage(H, wer, "datev"); if (g.halt) return nichts(dinge, g.halt); if (!g.D.jePerson) return nichts(dinge, BETRAG); const A = await H.lohn5(), k = await karte(A.datev, { wer, D: g.D, satz: `Erstelle die DATEV-Datei für ${await H.monatText(g.D.monat)}` });
-  if (!k.schritt) return nichts(dinge, grundVon(k)); const r = await A.tueren[k.schritt.porte]({ ...k.schritt.args, ...wer3(wer) }); return r && r.ok ? { getan: L(dinge), nicht: [], text: `DATEV-Datei erstellt, ${uhr()}`, hinweis: txt(r.hinweis), zurueck: null } : nichts(dinge, nein(r));
+  if (!k.schritt) { const warum = grundVon(k); return { ...nichts(dinge, warum), ...(/Personalnummer/u.test(warum) ? { oeffnen: LISTE_EINFUEGEN } : {}) }; } const r = await A.tueren[k.schritt.porte]({ ...k.schritt.args, ...wer3(wer) }); return r && r.ok ? { getan: L(dinge), nicht: [], text: `DATEV-Datei erstellt, ${uhr()}`, hinweis: txt(r.hinweis), zurueck: null } : nichts(dinge, nein(r));
 }
+/** Eine Nummer je Person hier ; die ganze Liste aus DATEV auf einmal bei den Stundenlöhnen (DatevPnrUebernahme). */
+const LISTE_EINFUEGEN = Object.freeze({ text: "Alle Nummern auf einmal einfügen", view: "loehne" });
+async function pnrWahl(_a, wer, H) { const g = await lage(H, wer, "datev"); return g.halt ? [] : (await H.pnr()).fehlt(g.D).map((x) => [txt(x.maId), txt(x.name), x.grund === "fehlt" ? "fehlt" : `${x.grund === "doppelt" ? "doppelt" : "ungültig"}: ${x.wert}`]); }
+async function pnrEintragen({ dinge, person, nummer }, wer, H) {
+  const g = await lage(H, wer, "datev"); if (g.halt) return nichts(dinge, g.halt); const P = await H.pnr(), l = P.fehlt(g.D), x = l.find((y) => txt(y.maId) === txt(person)); if (!x) return nichts(dinge, "Diese Person hat inzwischen eine gültige Nummer.");
+  const a = { maId: x.maId, name: x.name, vorher: x.wert, neu: txt(nummer), profil: wer.drole }; if (!a.neu) return nichts(dinge, "Bitte die Nummer eingeben."); const r = await P.setzen(a); if (!r || !r.ok) return nichts(dinge, nein(r));
+  return { getan: L(dinge), nicht: [], text: `Personalnummer eingetragen, ${uhr()}`, namen: [x.name], hinweis: l.length > 1 ? `Noch ${viele(l.length - 1, "Person", "Personen")} ohne gültige Nummer.` : "Jetzt kann die DATEV-Datei erstellt werden.", zurueck: { porte: "lohnPnrZurueck", args: { dinge: L(dinge), a } } };
+}
+async function pnrZurueck({ dinge, a }, wer, H) { if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const r = await (await H.pnr()).setzen({ ...a, vorher: a.neu, neu: a.vorher, profil: wer.drole, grund: RUECK }); return r && r.ok ? { getan: L(dinge), nicht: [], text: `Personalnummer wieder entfernt, ${uhr()}`, zurueck: null } : nichts(dinge, nein(r)); }
 async function bezahlt({ dinge }, wer, H) {
   const A = await H.auszahlung(); if (!A.darfAuszahlung(wer && wer.drole)) return nichts(dinge, "Die Auszahlung bestätigt nur die Administration."); const M = await lohnLesen(H, wer), s = M && L(M.kette.schritte).find((x) => x.id === "auszahlung"); if (!s || s.stand === "nicht_gelesen") return nichts(dinge, UNGELESEN);
   const l = L(s.bereite); if (!l.length) return nichts(dinge, s.stand === "fertig" ? "Alle Löhne stehen schon als bezahlt da." : "Kein freigegebener Lohn wartet auf die Auszahlung."); const am = berlinTag(new Date(H.jetzt())), personen = l.map((x) => x.id), r = await A.auszahlungBestaetigen({ monat: M.D.monat, personen, am }); if (!r || r.fehler) return nichts(dinge, txt(r && r.fehler) || "Nicht gespeichert.");
@@ -105,6 +121,6 @@ async function bezahlt({ dinge }, wer, H) {
 }
 async function bezahltZurueck({ dinge, monat, personen }, wer, H) { const A = await H.auszahlung(); if (!A.darfAuszahlung(wer && wer.drole)) return nichts(dinge, "Die Auszahlung bestätigt nur die Administration."); const r = await A.auszahlungZuruecknehmen({ monat, personen, grund: RUECK }); return r && !r.fehler ? { getan: L(dinge), nicht: [], text: `Nicht mehr als bezahlt eingetragen, ${uhr()}`, zurueck: null } : nichts(dinge, txt(r && r.fehler) || "Nicht gespeichert."); }
 
-const ALLE = { [T.SATZ]: satzEintragen, [T.SATZ_WAHL]: satzWahl, lohnSatzZurueck: satzZurueck, [T.ABZUG]: abzuege, lohnAbzuegeStornieren: abzuegeZurueck, [T.VOR]: vorschuss, [T.VOR_AB]: vorschussAb, lohnVorschussZurueck: vorschussZurueck, [T.ABSCHLUSS]: schliessen, lohnMonatWiederAuf: wiederAuf, [T.DATEV]: datev, [T.BEZAHLT]: bezahlt, lohnBezahltZurueck: bezahltZurueck };
+const ALLE = { [T.SATZ]: satzEintragen, [T.SATZ_WAHL]: satzWahl, lohnSatzZurueck: satzZurueck, [T.AUFFAELLIG]: auffaellig, [T.ABZUG]: abzuege, lohnAbzuegeStornieren: abzuegeZurueck, [T.VOR]: vorschuss, [T.VOR_AB]: vorschussAb, lohnVorschussZurueck: vorschussZurueck, [T.ABSCHLUSS]: schliessen, lohnMonatWiederAuf: wiederAuf, [T.DATEV]: datev, [T.PNR]: pnrEintragen, [T.PNR_WAHL]: pnrWahl, lohnPnrZurueck: pnrZurueck, [T.BEZAHLT]: bezahlt, lohnBezahltZurueck: bezahltZurueck };
 export const lohnSchrittTueren = (H = SCHRITT_HAUS) => Object.fromEntries(Object.entries(ALLE).map(([k, f]) => [k, (args, wer) => f(args || {}, wer || {}, H)]));
 export const TUEREN = Object.freeze(lohnSchrittTueren());
