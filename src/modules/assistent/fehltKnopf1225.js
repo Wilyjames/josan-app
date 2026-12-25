@@ -6,7 +6,7 @@
 // ============================================================
 import { euroGesagt } from "../../lib/format.js";
 import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek } from "../../lib/dates.js";
-import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { BEGINN, EIGEN, FRAGT, korrigiert } from "./korrektur1224.js"; import { notfallStufe } from "./notfall1225.js"; import { fehltWort } from "../../lib/assistent/auftragAusSatz.js";
+import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { BEGINN, EIGEN, FRAGT, korrigiert } from "./korrektur1224.js"; import { notfallStufe } from "./notfall1225.js"; import { ganzerGeldSatz } from "./voll1224/mundGeld1225.js"; import { fehltWort } from "../../lib/assistent/auftragAusSatz.js";
 
 const txt = (x) => String(x ?? "").trim(), klein = (x) => txt(x).toLowerCase();
 const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
@@ -115,6 +115,7 @@ export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
   if (/(?:^|\s)ich\s+bestätige(?!\p{L})|^(?:ja|jo|ok|okay|passt)[\s,]+(?!(?:weil|wegen|denn|am|um|ab|bis|für|in|mit)(?!\p{L}))\S+(?:\s+\S+){2,}/iu.test(txt(q))) return false;   // MA-1 25.12 (S5) : « ja, den Montag nehme ich » wurde der Grund einer Absage
   const s = txt(q); if (!wartetAufAngabe(x) || !s || s.length > 400 || KLEINES.test(s) || FRAGT.test(s) || EIGEN.test(s) || (BEGINN.exec(s) || [""])[0] || notfallStufe(s) || /^schreib\S*\s/iu.test(s)) return false;
   if (keineAdresse(x.befehl, s) || korrigiert(s, x, { welt })) return false;   // diesen Weg kennt korrektur1224.js schon
+  if (x.befehl && x.befehl.buero && ganzerGeldSatz(s, { welt })) return false;   // Z2 25.12 : « der LN … braucht eine Korrektur » hing an der Frage davor
   return !(ordre && ordre(s));
 }
 const worteVon = (s) => klein(s).split(/[^\p{L}\d]+/u).map((w) => w.replace(/^0+(?=\d)/u, "")).filter((w) => /^\d+$/u.test(w) || w.length > 3);
