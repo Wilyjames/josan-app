@@ -5,7 +5,7 @@ import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/log
 import { abzugStand, vorschussBetragSichtbar } from "../../../../../modules/antraege/logic.js";
 import { darfZeitMeldungEntscheiden, REKLAMATION } from "../../../../../modules/zeitMeldung/logic.js";
 import { hatRecht } from "../../../../rechte.js";
-import { istOrt, nichtGelesen, rueckfrage, satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal, aktive } from "../werkzeug.js";
+import { istOrt, nichtGelesen, rueckfrage, satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal, aktive, zeitraum, inZeit, tagWort, zahl } from "../werkzeug.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { gleicherName } from "../../../../format.js";
 
@@ -211,6 +211,21 @@ export const MEIN_VORSCHUSS = {
       const neu = l[0], wort = ["genehmigt", "abgelehnt"].includes(neu.status) && /genehmigt|bewilligt|abgelehnt|angenommen/.test(x.f.text) ? `Dein Vorschuss über ${euro(+neu.betrag || 0)} ist ${WORT[neu.status]}. ` : "";   // « Ist mein Vorschuss genehmigt? » : zuerst die Antwort
       return satz(wort && !rest && !wartet ? wort.trim() : wort + (rest ? `Von deinem Vorschuss werden noch ${euro(rest)} abgezogen.${wartet ? ` ${zahlWort(wartet, "Antrag wartet", "Anträge warten")} auf Antwort.` : ""}` : wartet ? `Von dir ${wartet === 1 ? "wartet 1 Vorschuss-Antrag" : `warten ${wartet} Vorschuss-Anträge`} auf Antwort.` : "Dir wird gerade kein Vorschuss abgezogen."),
         z.map(({ a, s }) => ({ text: `${euro(+a.betrag || 0)}${datum(tagVon(a.createdAt || a.erstellt)) ? `, beantragt am ${datum(tagVon(a.createdAt || a.erstellt))}` : ""}: ${WORT[a.status] || txt(a.status)}${s && s.teilweise ? `, noch ${euro(s.rest)} offen` : ""}${s && s.stufe !== "abgezogen" && datum(s.faellig) ? `, Abzug am ${datum(s.faellig)}` : ""}`, ziel })), { ziel });
+    },
+  },
+  // MA-3, 25.12.2026 (COORD) : sein Feiertagszuschlag in Euro, nur für ihn ; gerechnet mit der Funktion der Lohnabrechnung. Der Stundensatz wird nie gesagt.
+  "ma-f43": {
+    titel: "Mein Feiertagszuschlag", quelle: "Meine Schichten an Feiertagen", braucht: ["plan", "maZeiten", "maFeiertag"],
+    leser(x) {
+      const ziel = { tab: "stunden" }, r = x.q.maFeiertag.rechner({ weeks: x.weeks, karte: x.q.maZeiten.karte, jetzt: x.jetzt }), FRAG = "Fragen dazu beantwortet die Lohnbuchhaltung.";
+      if (r.fehlt) return satz("Deinen Feiertagszuschlag kann ich nicht ausrechnen: Für dich ist noch kein Stundenlohn eingetragen.", [], { ziel, grenze: FRAG });
+      const gesagt = x.f.zeit.genannt, z = zeitraum(x.f, "monat"), drin = r.zeilen.filter((e) => inZeit(e.iso, z)), ohne = !gesagt && !drin.length, vor = ohne ? r.zeilen.filter((e) => e.iso < z.von).at(-1) : null, nach = ohne ? r.zeilen.find((e) => e.iso > z.bis) : null, l = ohne ? [nach || vor].filter(Boolean) : drin;
+      if (!l.length) return satz(gesagt ? `${z.wort}: Du hast keine Schicht an einem Feiertag.` : "In deinem Plan steht keine Schicht an einem Feiertag.", [], { ziel, grenze: "Den Feiertagszuschlag gibt es nur, wenn du an einem Feiertag arbeitest." });
+      const zahlt = l.filter((e) => e.eur > 0 && !e.alt), fest = zahlt.filter((e) => !e.geplant), plan = zahlt.filter((e) => e.geplant), summe = (y) => euro(rund(y.reduce((n, e) => n + e.eur, 0))), wartet = l.some((e) => e.wartet), alt = l.some((e) => e.alt), wort = ohne ? tagWort(l[0].iso) : z.wort;
+      const zeilen = l.map((e) => ({ text: `${tagWort(e.iso)}: ${e.wartet ? "das Büro prüft die Schicht noch" : e.alt ? "steht in deiner Lohnabrechnung" : e.ohne ? "kein Zuschlag" : `${stunden(Math.round(e.stunden * 60))}, ${euro(e.eur)}${e.proz ? ` (${zahl(e.proz)} % mehr)` : ""}${e.geplant ? ", geplant" : ""}`}`, ziel }));
+      const kopf = fest.length && plan.length ? `Du bekommst bisher ${summe(fest)} Feiertagszuschlag. Mit den geplanten Schichten sind es ${summe(zahlt)}.` : fest.length ? `Du bekommst ${summe(fest)} Feiertagszuschlag.` : plan.length ? `Du bekommst ${summe(plan)} Feiertagszuschlag, wenn du wie geplant arbeitest.`
+        : wartet ? "Dein Feiertagszuschlag steht noch nicht fest." : alt ? "Den Feiertagszuschlag findest du in deiner Lohnabrechnung, im Profil." : "Für diese Schicht bekommst du keinen Feiertagszuschlag.";
+      return satz(`${wort}: ${kopf}`, zeilen, { ziel, grenze: `${zahlt.length ? "Das ist brutto und kommt zu deinem Lohn dazu. Es gilt, was in deiner Lohnabrechnung steht. " : ""}${FRAG}` });
     },
   },
 };
