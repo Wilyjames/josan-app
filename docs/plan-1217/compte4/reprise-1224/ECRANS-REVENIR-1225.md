@@ -133,6 +133,9 @@ Regardé aussi : Lage de la Einsatzleitung, du Teamleiter et de la Geschäftsfü
 | Leistungsnachweise | Ausgabe · Rückgabe | caché en 3e sous-onglet de « Woche » | clé ln:struktur_1203 (03.12.), LN_ZONEN dans lnStruktur.js | 8c436519071 : sa propre entrée, avec son nombre | images-ln-1225/ausgabe-rueckgabe-1712-heute.jpg |
 | Leistungsnachweise | Nach Tag, Ohne LN (Zeitraum) | plus d'onglet du tout | même clé, NACH_AN dans lnStruktur.js | 8c436519071 : deux onglets de nouveau | images-ln-1225/nach-tag-1712-heute.jpg, ohne-ln-und-zu-pruefen-heute.jpg |
 | Leistungsnachweise | tous | bandeau des autres semaines et carte du Zwilling plus en haut | même clé, `!strukturAn` dans LnManagementView.jsx | 8c436519071 : en haut de chaque onglet | images-ln-1225/telefon-1712-heute.jpg |
+| Leistungsnachweise | tous les onglets, chefin, lnb, teamleiter, 1440 et 390 | mon retour du matin poussait chaque liste 800 px plus bas ; le 17.12., un onglet commençait par son contenu | bandeau et carte remis en haut partout (8c436519071) | en haut dans « Zu prüfen » et « Fehlend », sous le contenu ailleurs (LnHinweise.jsx, train 51) | images-ln-1225/ohne-ln-hier-heute.jpg |
+| Leistungsnachweise | LNW-Vorbereitung, Nach Tag, Ohne LN, Dateien | boîte de 540 px : 2 LN préparés sur 4, 1 Kasten sur 6 et le haut de 22 jours visibles | la boîte commune des cartes (déjà le 17.12. pour LNW et Dateien) | entières au bureau ; au téléphone jusqu'à 30 lignes (ln-listen-ganz.css, train 51) | images-ln-1225/vorbereitung-1712-hier-heute.jpg |
+| Leistungsnachweise | Postfach et ses vues, Rechnungen, Archiv ; quatre profils | rien ne manque. Verwaltung et Einsatzleitung n'ouvrent pas ce module, ni le 17.12. ni aujourd'hui | — | — | — |
 | Rentabilität (Z2) | je Baustelle, je Kunde | Gewinn und Marge hors du cadre, il fallait pousser le tableau de côté | `smart/schirm1225.css` l. 97, première colonne à 22rem, et `statistik/geldRuhig1224.css`, 240 px ; 24. et 25.12., sans ordre du Chef | c4/z2-ecrans-1225 f68681a2646 : toute la ligne tient à 1440, mieux que le 17.12. | z2-bilder-1225/rentabilitaet.jpg |
 | Cockpit (Z2) | Tagesübersicht | « Ist-Zeiten bestätigen » : la liste et ses boutons étaient repliés, le nombre parti du titre | `smart/IstWiePlan.jsx`, 24.12., sans ordre du Chef | c4/z2-ecrans-1225 f68681a2646 : liste ouverte, « (13) » dans le titre | z2-bilder-1225/tagesuebersicht.jpg |
 | Cockpit (Z2) | Zahlen-Cockpit | le Leitstand et son changement de semaine étaient derrière cinq blocs plus neufs | `lib/neuUnten1221.jsx` : l'ordre à l'intérieur de `zwilling.gfcockpit-kette` n'était pas réglé, 21.12. | c4/z2-ecrans-1225 f68681a2646 : Leitstand d'abord, blocs neufs après ; Woche d'avant jouée | z2-bilder-1225/zahlen-cockpit.jpg |
@@ -224,3 +227,57 @@ Semaine en cours : rien n'est filtré. Autre semaine : l'onglet montre cette sem
 - Unterkunft : Entscheidung, Baustellen, Verträge & Zahlungen (la Buchhaltung prend le mois de la semaine). Woche et Bedarf gardent leur propre semaine.
 - Fahrgemeinschaft : « Tag » et semaine vont ensemble, dans les cinq onglets.
 Joué au banc : 1440 px en clair ; 390 px, quatre écrans, deux clairs et deux sombres. Pas joué : les autres profils.
+
+
+## Z3, 25.12. : TOUTES les règles qui cachent quelque chose, et l'essai avant / après
+**Comment c'est mesuré** : l'app montée du 02.11. (b75e55d61fa), du 17.12. (de7348af1b2d) et d'aujourd'hui (train 51), mêmes données inventées, clés du 19.12. pour les deux premières et de la production du 24.12., 18:00 pour la nôtre. Administrator à 1440 et 390 (676 écrans et onglets, page déroulée jusqu'en bas), Mitarbeiter à 390. Pour chaque titre, bouton, onglet, champ et colonne : il se voit, il est replié, coupé, de hauteur 0, ou caché, et par quelle règle. Les autres profils tournent encore.
+**Résultat** : sur environ 725 règles entrées depuis le 02.11., 14 règles neuves depuis le 17.12. cachent un titre, un bouton ou un champ sur un écran ouvert.
+
+| Règle (fichier) | Écran | Ce qui est caché | Depuis, ordre | Verdict |
+|---|---|---|---|---|
+| `.ln-mgmt … .plan-toolbar>.btn-dark` (styles/lnModul.js) | Leistungsnachweise, Nach Tag, 1440 et 390 | « Fehlende anmahnen » | 03.11., sans ordre | **RETIRÉE**, 93a6ab328c7, vu à 1440 et 390 |
+| `.ze-akt>[data-woanders]:disabled`, `ze-ruecknahme:disabled` (styles/langeTexte1223.js) | Zeiterfassung, 390 | « An den Nachweis », « An die LNW-Vorbereitung », « Monat abschließen », « Letzten Schritt zurücknehmen » | 24.12., sans ordre | **RETIRÉE**, 93a6ab328c7, mesuré |
+| `.sec[data-sf=zu]` (StammFalten.jsx) | Stammdaten, 390 | le corps de chaque section | 24.12., ordre du Chef (huit écrans au plus) | gardée, « Alle öffnen » ouvre tout |
+| `.v2e.v2t-nurtel`, `.wp-analyse [data-block=heute]` | Lage, Zahlen-Cockpit, Wochenplan, 1440 | la carte « Heute auf den Baustellen » | 18. et 24.12. ; faite pour le téléphone seul, n'existait pas le 17.12. au bureau | gardée |
+| `.zn[data-ruhe] … ~ .zn-zeile>.zn-knopf` (mein/ruhe1224.css) | Mein digitaler Zwilling, 390 | le bouton des lignes 2 et suivantes | 24.12., version calme ; un appui sur la ligne ouvre le même geste | gardée |
+| `.zp:has(planspiel.modul-link)` (kommRahmen.css) | Team, chat | « Im Digitalen Zwilling zeigen » | 24.12. ; le bouton faisait glisser la page et cachait l'en-tête du chat | gardée |
+| `.maapp … ma-heute` (styles/ma-app.js) | Mitarbeiter, Heute | l'ancienne carte « Frage an Wily », la citation, l'ancienne porte Abweichung | 13.11., la page neuve les remplace | gardée, à regarder par MA-TELEFON |
+| `.tel-filter-knopf` | Berichte, Alle Aufgaben, 1440 | le bouton « Filter » | 24.12. ; les filtres sont ouverts à côté | gardée |
+| `.v2e-vgl-tabelle` / `-karten`, `pilot- thead`, `.ez-thema-wahl`, `.pl-zeichen` | Zwilling-Steuerung | un tableau au bureau devient des cartes au téléphone, et l'inverse | deux formes de la même chose | gardées |
+| `data-pj-gruppe="…"` (styles/modulPremium.js:140 à 142) | Projekte | Register et Katalog quand l'onglet Projekte est ouvert | 03.11. ; ce sont les trois onglets, chacun s'ouvre en un clic | gardée |
+
+**Déjà là le 17.12.**, vérifiées aussi : tableaux en cartes au téléphone (`.tbl-karten thead`), Tag / Woche du Wochenplan, listes du chat au téléphone, champs de fichier : ce sont les deux formes d'un même écran, rien de perdu.
+**Page de la ville** (65 feuilles `seite/stil-*.css`, lues dans le code, pas montées) : 146 règles, presque toutes une icône ou un mot court. À regarder par LOTS-VILLE, car elles touchent un bouton : `stil-zz4-telefon.css` 94, 183 (zoom + et −), 184 (« Zurück »), 196 (« Geführte Tour » quand la bande est fermée) ; `stil-voll.css` 78, 87 et `stil-zz4-telefon.css` 15 (boutons du haut en Vollbild) ; `stil-voll.css` 105 (la légende hors Vollbild) ; `stil-zz3-modi.css` 339 (les sept gares dans l'Autopilot).
+
+**Onglets 02.11. → 17.12. → aujourd'hui** (listes : `z3-inventar-1225/reiter-1440.txt`, `reiter-390.txt`) : Fuel, Material, Material-QR, Unterkunft, Fahrgemeinschaft, Finanzen, Lohn : tous là en un clic. Leistungsnachweise : 14 onglets le 02.11. ; aujourd'hui six entrées en haut et leurs sous-onglets, donc deux clics pour Präsenz, Rechnungen, Tankbelege, LNW-Vorbereitung, Postfach, Sakra-Kanal, Sakra-Qualität, Dateien, Verlauf, LN-Dossier, Klassisch (LOTS-RESTES). Team : « Team-Feed » et « Privat » n'existent plus depuis le 17.12. (JUMEAU-2).
+**Liste brute** (`z3-inventar-1225/verwaltung-und-mitarbeiter-1712-heute.txt`) : par écran, ce qui se voyait le 17.12. et ne se voit plus. « weg » veut dire : ce mot n'est plus nulle part ; souvent le titre a changé, à vérifier par la fenêtre du module. À voir d'abord : Mitarbeiter › Team, les dix « … Direkt an die Abteilung » et « Ich bin da » ; Mitarbeiter › Heute, « Ich bin vor Ort » et « PSA & Kleidung bestätigen » (MA-TELEFON) ; Dokumente « LÄUFT DEMNÄCHST AB » (FONCTIONS-2) ; Koordination « ESKALATIONEN & RADAR » (FONCTIONS-1) ; Zahlen-Cockpit « MORGEN-DIGEST » (Z2) ; Leistungsnachweise « Postfach · Eingang » (LOTS-RESTES).
+
+**L'essai avant chaque pose** (6 minutes pour l'Administrator aux deux largeurs) :
+1. `node scripts/vor-der-pose/alle-schirme.mjs <clés.tsv> --inventar <dossier A> --dist <build de l'état d'avant>`
+2. la même ligne sur la tête, `<dossier B>` ; 3. `node scripts/vor-der-pose/vergleich.mjs A B --voll` : rouge dès qu'une chose d'avant ne se voit plus.
+
+## CSS-BUERO, 25.12., après-midi : les 15 modules du bureau, 17.12. contre le train 51
+Comment : 63 écrans, chacun de leurs onglets ouvert par un appui, direction, 1440, mêmes données inventées, page déroulée en entier. Comparé : onglets, boutons, filtres, dates, colonnes, recherches, titres, et la hauteur visible de chaque liste. Outils : `css-buero-outils/crawl.mjs`, `cmp.py`. Image, 17.12. à gauche, aujourd'hui à droite : `bilder-revenir-1225/buero-15-module-1712-heute.jpg`. Branche c4/buero-dossier-1225, tête e774445b636, sur 9fb5515ccc9 (train 51).
+
+| Module | Manque | Remis |
+|---|---|---|
+| Koordination | Entscheidungen : le filtre « nicht gemessen » n'était plus là quand il valait 0 (24.12.) | c9cd5533c8f : là, même à 0 |
+| Koordination | Überwachung : 4 Abteilungen visibles sur 9 (déjà le 17.12.) | c9cd5533c8f : les neuf |
+| Dokumente | Datencenter : gestes sur trois rangées, donc moins de documents à la fois ; champ de recherche plus étroit, phrase coupée | 71af7805e8a : deux rangées et « Prüfen » entier (coupé le 17.12.) ; recherche de 510 px, phrase entière |
+| Statistik | Monat : 9 personnes visibles sur 15 (13 le 17.12.) | 4e49a5ae3af : les quinze |
+| QM | Übersicht : le deuxième nombre de l'en-tête n'était plus là à 0 | e774445b636 : là, avec son mot d'aujourd'hui « Quellen nicht gelesen » |
+| Planung, Lohn, Zeiterfassung, Urlaub, Personal, Verwaltung, Fuhrpark, Unterkunft, Kunden, Chat | rien : chaque onglet, bouton, filtre, date, colonne et recherche retrouvé | — |
+| Einstellungen | rien dans les écrans (Mein Konto, Stammdaten, Speicher) ; « Einstellungen » du Zwilling n'existait pas le 17.12. | — |
+
+**Mots changés depuis le 17.12. : d'où ils viennent, ce qui est fait**
+| 17.12. | Changé en | D'où | Fait |
+|---|---|---|---|
+| Neue Anfragen von Mitarbeitern | Eingeplant, noch ohne Unterkunft | 14fb2c037bd, 23.12. ; décidé par COORD4, pas un mot du Chef | ancien nom remis, 25175be92a8 ; la deuxième ligne dit que la liste vient du plan |
+| Führerschein-Datenbank | Führerscheine | ea6a605e3e5, 23.12., table des mots d'informatique ; aucun mot du Chef trouvé | ancien nom remis, 25175be92a8 |
+| Parameter bearbeiten · Parameter speichern | Werte ändern · Werte speichern | la même table | anciens noms remis, 25175be92a8 |
+| Reset | Passwort zurücksetzen | 67484970c31, 23.12., boutons anglais en allemand | gardé : mot étranger traduit (COORD) |
+| App-Cache leeren & neu laden | App neu laden | ea6a605e3e5, 23.12. | gardé : mot étranger traduit |
+| Netto h · Ist h · Σ h | Netto Std. · Ist Std. · Σ Std. | feuille des ordres 01-ORDRES-CHEF.md : « Std. », jamais « h » | gardé |
+| Alle empfangenen Uploads löschen | Empfangene Uploads löschen | 2cff4978d21, 23.12. : le bouton n'efface plus les LN d'office | gardé, sinon il promettrait trop ; avec la case cochée il s'appelle de nouveau « Alle empfangenen … » |
+| Josan-Assistent | Wily | le Chef | gardé |
+**Pas regardé ici** : les autres profils au bureau (Z3 a joué l'Administrator), le téléphone (MA-TELEFON), Lage (Z1), et si les boutons font encore leur travail.
