@@ -77,7 +77,9 @@ const DOSSIER = (() => {
   function lageT(d, l) {
     const b = beweis(l), r = re(l), f = d.frist && Date.parse(d.frist.am) > Date.now() && wannT(d.frist.am), g = r && /^Nur bis [^:]*\d\d:\d\d: /.test(r.frist) ? r.frist.match(/^(Nur bis .*?\d\d:\d\d:) (.*)$/) : null, z = d.liegtBei && DIENST[d.liegtBei.dienst], a = [b && b.ok ? `<p class="do-gut">${ico('check')}<span><b>Gelöst, ${wannT(b.am)}</b> · geprüft</span></p>` : b && b.blind ? '<p>Geschrieben. Das Nachlesen ist nicht gelungen, der Stand ist offen.</p>' : b ? `<p>${b.n} von ${b.von} nachgelesen und gelöst</p>` : '', z && !(b && b.ok) ? `<p>Liegt bei ${z} seit ${wannT(d.liegtBei.seit)}</p>` : '', b && b.ok ? '' : g ? `<p><b>${rein(g[1])}</b> ${rein(g[2])}</p>` : f ? `<p><b>Nur bis ${f}:</b> ${rein(d.frist.warum)}</p>` : ''].filter(Boolean).join(''); return a ? `<div class="do-lage">${a}</div>` : '';
   }
-  const wily = d => { const w = d.ort || d.titel; return `<div class="do-wily"><button data-do="dosWily">${ico('chat')}<span><b>Wily</b> · Was fehlt für ${rein(w)}?</span></button></div>`; };
+  /* Wily fragt nach einem Ort, nie nach dem Titel: „Was fehlt für Person fehlt?“ ist kein Satz */
+  const wilyT = () => { const o = D().ort || (posten().find(x => x.nr >= 0 && /^schicht:/.test(x.id)) ? klarT(orte(posten())) : ''); return o ? `Was fehlt für ${o}?` : 'Was fehlt hier noch?'; }, klarT = h => { const e = document.createElement('i'); e.innerHTML = h; return e.textContent; };
+  const wily = () => { return `<div class="do-wily"><button data-do="dosWily">${ico('chat')}<span><b>Wily</b> · ${rein(wilyT())}</span></button></div>`; };
   function tafel() { const d = D(), l = posten(); fragen(l); return `<section id="dossier" data-modus="${MODI[S.modus]}" aria-label="${rein(d.titel)}">${kopf(d, l)}${probe()}${frise()}<div data-re="lage">${lageT(d, l)}</div>${liste(l)}<div data-re="mach">${mach(d, l)}</div>${loes(l)}${wily(d)}</section>`; }
   /* Wo das Dossier steht: Ausgangslage, Prüfen (eine Probe, ein Schritt läuft), Ergebnis (gedrückt und beantwortet) */
   function nachziehen() {
@@ -100,7 +102,7 @@ const DOSSIER = (() => {
     dosNeu: () => { fragen(posten(), true); malen(); },
     dosZu: zu, dosFinden: () => { D().spaet = false; hin(); malen({ alles: true, oben: true }); },
     dosWahl: n => { const x = D().dinge[n]; if (x) { x.gewaehlt = x.gewaehlt === false; malen(); const b = document.querySelector(`[data-do="dosWahl:${n}"]`); if (b) b.focus(); } }, dosDing: n => { act('dingX:' + n); D().auf = S.haus; malen({ alles: true }); },
-    dosWily: () => { const d = D(); if (typeof JOSAN !== 'undefined') JOSAN.schicken(`Was fehlt für ${d.ort || d.titel}?`); },
+    dosWily: () => { const d = D(); if (typeof JOSAN !== 'undefined') JOSAN.schicken(d.ort || wilyT() !== 'Was fehlt hier noch?' ? wilyT() : `Was fehlt noch: ${d.titel}?`); },
     dosZurueck: () => { const d = jetzt(); if (window.parent !== window) parent.postMessage({ kanal: 'josan-planspiel', v: 1, art: 'dossier-zurueck', dossier: d }, location.origin); },
   });
   const da = () => { const d = D(); return !!d && !d.spaet && d.auf === S.haus && !S.einst && !S.auto && !S.live && !S.tour && !S.bezug; };
