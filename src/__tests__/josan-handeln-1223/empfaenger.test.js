@@ -18,7 +18,7 @@ const JETZT = new Date("2026-12-23T09:00:00Z");
 const TUEREN = { sende: async () => ({}), gehZu: () => {}, empfaengerFuer: async () => null };
 const EL = { drole: "einsatzleiter", person: { name: "Eva Einsatz" } };
 const erst = (satz) => empfaengerBefehl(auftragAusSatz(satz, { tueren: TUEREN, woerter: woerterDerWelt(WELT), jetzt: JETZT.toISOString() }), satz);
-const ganz = (satz, opt = {}) => empfaengerLesen(erst(satz), { welt: WELT, kontext: EL, tueren: TUEREN, jetzt: JETZT, ...opt });
+const ganz = (satz, opt = {}) => empfaengerLesen(erst(satz), { welt: WELT, kontext: EL, tueren: TUEREN, jetzt: JETZT, konto: async () => [], ...opt });
 const sendet = (b) => b.auftrag.schritte.filter((s) => s.porte === "sende").map((s) => [s.args.an, s.args.text]);
 beforeEach(() => { schalterLeserSetzen(() => KARTE); for (const k of Object.keys(KARTE)) delete KARTE[k]; KARTE["josan:zwilling_eins_1223"] = "an"; });
 

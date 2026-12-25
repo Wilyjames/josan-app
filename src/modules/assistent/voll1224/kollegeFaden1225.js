@@ -8,3 +8,8 @@ import { gleicherName } from "../../../lib/format.js";
 export function gemeinsameBaustelle(data, ich, kollege) {
   return maBaustellen(data, ich).find((b) => !b.archiviert && b.teamOhneMich.some((m) => gleicherName(m.name, kollege))) || null;
 }
+
+/** Der Team-Chat dieser Schicht, so wie ihn die Liste « Team » zeigt : ein Faden je Baustelle und Woche (`b_…`). Wily schrieb in den alten Faden je Tag (`s_…`), den kein Schirm mehr öffnet. */
+export function teamFaden(data, ich, weekTag, block) {
+  return maBaustellen(data, ich).find((b) => b.weekTag === weekTag && b.blocks.includes(block)) || null;
+}
