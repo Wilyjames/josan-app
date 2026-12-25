@@ -28,7 +28,7 @@ export function beweisVon(k, l) { beweisWeg(k); if (l) LAUF.set(k, { l }); }
 export const ausDerStadt = (dossierId) => [...DA.values()].filter((x) => x && x.stadt && x.stadt.dossier === dossierId).map((x) => ({ ursache: x.stadt.ursache, dinge: x.stadt.dinge, stand: x }));
 export const beweisStand = (k, b) => { const da = DA.get(k); if (da) erledigtLegen(k, { ...da, beweis: b }); };
 /** `zurueck` : die Person hat den Druck zurückgenommen. */
-export function beweisWeg(k, zurueck = false) { const x = LAUF.get(k); LAUF.delete(k); if (x && x.l) { if (zurueck) x.l.zurueck(); else x.l.aus(); } }
+export function beweisWeg(k, zurueck = false) { const x = LAUF.get(k); LAUF.delete(k); if (x && x.l) { (zurueck && x.l.zurueck ? x.l.zurueck : x.l.aus)(); } }
 export const beweisNeu = (k) => { const x = LAUF.get(k); return x && x.l ? x.l.neu() : undefined; };
 /** « person », « absage » und « niemand » sind dasselbe Problem (geprueft.js) ; sonst gilt eine Rückkehr nur für ihre eigene Ursache : dieselbe Schicht ohne Zusage ist eine andere Sache. */
 export const wiederId = (ursache, id) => merkId(ursache, id);
