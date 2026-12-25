@@ -19,7 +19,7 @@ export function useWechsel(wert, tun) { const [alt, setAlt] = useState(wert); if
 const inWoche = (datum, key) => !!datum && periodenKey(datum, "woche") === key;
 /** Le filtre d'un onglet : `an` quand une autre semaine est choisie et que la personne n'a pas demandé toutes les semaines. */
 export function useWochenFilter(kopf) {
-  const [alle, setAlle] = useState(false); const key = kopf ? kopf.key : ""; useWechsel(key, () => setAlle(false));
+  const [alle, setAlle] = useState(false); const key = kopf ? kopf.key : null; useWechsel(key, () => setAlle(false));
   const an = !!(kopf && kopf.andere && !alle);
   return { an, kopf, setAlle, alle, nur: (liste, datum = anfrageZeitpunkt) => (an ? (liste || []).filter((x) => inWoche(datum(x), key)) : liste || []) };
 }

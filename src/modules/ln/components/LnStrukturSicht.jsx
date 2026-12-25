@@ -22,7 +22,7 @@ import { mgmtBilanz } from "../management.js";
 import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge, entscheidungFehlt, istEntschieden, entscheidungsRec } from "../lnStruktur.js";
 import { lnRecAkzeptiert } from "../logic.js"; import { lnOffenSatz } from "../lnZahlen1223.js";
 import { ErledigtHuelle } from "./LnErledigt.jsx"; import LnLage from "./LnLage.jsx"; import { lnLageAn } from "../lnLage1223.js";
-import { DAYS_S, dateLabel } from "../../../lib/dates.js"; import LnIkon from "./LnIkon.jsx"; import ZwillingHier from "../../../components/loesen/ZwillingHier.jsx"; import { lnSachen } from "../zwillingLn1225.js";   // M13 (04.12) format LN
+import { DAYS_S, dateLabel } from "../../../lib/dates.js"; import LnIkon from "./LnIkon.jsx"; import ZwillingHier from "../../../components/loesen/ZwillingHier.jsx"; import { lnSachen } from "../zwillingLn1225.js"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js";   // M13 (04.12) format LN
 
 /** Le jour d'une entrée, comme la carte le dit (« Mo 09.11.26 »). */
 const tagWort = (e) => `${e && e.d != null && DAYS_S[e.d] ? tt(DAYS_S[e.d]) : ""} ${e && e.dd instanceof Date ? dateLabel(e.dd) : ""}`.trim();
@@ -53,7 +53,7 @@ function TagZeile({ e, karte, start = false, zusatz = null, baustelle = false })
         {zusatz ? <span className="fns ln-struktur-erledigt-was"> · {zusatz}</span> : null}
         <span className="ln-struktur-mehr-ic" aria-hidden="true"> …</span>
       </summary>
-      {auf ? karte(e) : null}
+      {auf ? karte(e) : null}{auf && e.lnStatus === "eingereicht" && folgenVorGesteAn() && lnSachen([e]).length ? <p className="no-print"><ImZwilling loesen={{ ursache: "ln", dinge: lnSachen([e]).map((d) => ({ ...d, grund: "eingereicht, noch nicht geprüft" })) }} titel="Leistungsnachweis prüfen" ort={e.title || ""} klasse="linkbtn" /></p> : null}
     </details>);
 }
 

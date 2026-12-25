@@ -49,7 +49,7 @@ function ganz(rechts, links, { welt, jetzt, kontext, vorher }) {
 }
 /** S1 25.12 : « … gibts da Reklamationen und wie viele », « wann war die letzte Kontrolle und wie ist sie ausgegangen » : eine Frage mit ihrem Nachsatz. Allein versteht den niemand ; der Leser beantwortet beides zusammen. */
 const NACHSATZ = /(?:^|\s)(?:sie|er|es|ihn|ihm|ihr|davon|dafür|dazu|darin|dabei|daran)(?!\p{L})|(?:^|\s)(?:der|die|das)\s+(?:am|im|je|pro|noch|schon|denn|da)(?!\p{L})|^(?:is|ist|sind|war|waren|hat|haben|passt|stimmt)\s+(?:der|die|das|dat|des|se)(?!\p{L})(?!\s+(?!all|im|am|schon)\p{L}{4,})/iu, FRAGT_LINKS = /(?:^|[\s,])(?:gibts|gabs|gibt|hat|wurden?|wat|was|wer|wo|wann|wie|warum|welche[rsnm]?)(?!\p{L})/iu;
-const REST_SATZ = /^was\s+(?:\p{L}+\s+){0,2}(?:übrig\s*bleibt|rauskommt|herauskommt|hängen\s*bleibt|kostet)[.!]*$/iu;
+const REST_SATZ = /^was\s+(?:\p{L}+\s+){0,2}(?:übrig\s*bleibt|rauskommt|herauskommt|hängen\s*bleibt|kostet)[.!]*$|^wer\s+(?:hat\s+(?:es\s+|sie\s+)?)?(?:noch\s+|davon\s+)?(?:nicht|nich|net|ned|nit)[.!?]*$/iu;
 const nachsatz = (links, rechts) => REST_SATZ.test(rechts) || FRAGT_LINKS.test(links) && !KOPF_TUN.test(links) && (rechts.split(" ").length < 4 || NACHSATZ.test(rechts));
 /** « sollstunden … auf 1200 und schreib dazu … » : die Bemerkung gehört zum Auftrag davor. « pack Enno und Cleo … » : zwei Namen, ein Auftrag. */
 const NOTIZ = /^(?:bitte\s+)?(?:schreib|notier|vermerk)\p{L}*\s+(?:es\s+|das\s+)?(?:dazu|dabei|drunter|daneben)(?!\p{L})/iu;
