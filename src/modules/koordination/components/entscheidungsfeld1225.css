@@ -42,12 +42,13 @@
 .shell .content .ef:not(#_) .ef-e[data-auf] > .ef-akt > .ef-btn { display: inline-flex; align-items: center; }
 .shell .content .ef:not(#_) .ef-e[data-auf] > .ef-akt > .ef-btn.ef-btn-stark { position: absolute; inset: var(--jo-2) var(--jo-3) auto auto; width: 9rem; justify-content: center; }
 .ef:not(#_) .ef-btn:disabled { opacity: .5; cursor: default; }
-.ef:not(#_) .ef-kopf { border: 0; }
+.shell .content .ef:not(#_) .ef-kopf { position: static; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .ef:not(#_) .ef-h3 { font-size: var(--jo-28); font-weight: var(--jo-fest); letter-spacing: var(--jo-eng); line-height: var(--jo-zeile-titel); }
 .ef:not(#_) .ef-fuss { border: 0; color: var(--jo-leise); font-size: var(--jo-12); }
 @media (max-width: 40rem) {
-  .shell .content .ef:not(#_) .ef-e { grid-template-columns: minmax(0, 1fr); padding: var(--jo-2); }
-  .shell .content .ef:not(#_) .ef-akt > .ef-btn.ef-btn-stark, .shell .content .ef:not(#_) .ef-e[data-auf] > .ef-akt > .ef-btn.ef-btn-stark { grid-area: auto; position: relative; inset: auto; width: 100%; margin-top: .75rem; }
+  .shell .content .ef:not(#_) .ef-e { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 0 var(--jo-2); padding: var(--jo-2); }
+  .shell .content .ef:not(#_) .ef-akt > .ef-btn.ef-btn-stark { padding-inline: .5rem; }
+  .shell .content .ef:not(#_) .ef-e[data-auf] > .ef-akt > .ef-btn.ef-btn-stark { inset: var(--jo-2) var(--jo-2) auto auto; width: 6.5rem; }
 }
 /* die Frage unter der Zeile : kein Kasten im Kasten */
 .shell .content .ef:not(#_) .ef-e > .ef-box { z-index: 1; margin: var(--jo-2) 0 0; padding: var(--jo-2) 0 0; border: 0; border-top: 1px solid var(--jo-linie); border-radius: 0; background: none; }

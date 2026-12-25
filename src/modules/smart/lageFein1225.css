@@ -1,0 +1,66 @@
+/* 25.12.2026 · CSS-BUERO (ordre du Chef, 06:58 : « ultra premium et plus raffiné ») : « Lage », eine Handschrift für alle Karten.
+   Vorher standen auf dieser Seite fünf Rundungen, acht Knopfarten und zehn Titelgrößen. Inhalt, Reihenfolge und Gesten bleiben ; nichts wird versteckt. Der Gruß bleibt groß.
+   Maße und Farben : public/fonts/josan-1.css (--jo-). `:not(#_)` : Vorrang ohne !important. */
+.shell .content .lgn { gap: var(--jo-3); }
+
+/* die Karte : weiß, ohne Rahmen, eine Rundung, ein sehr leiser Schatten */
+.shell .content .lgn:not(#_):not(#_) :is(.sch-ende, .zpl-karte, .zpl-held, .v2e-karte.v2e-neu, .v2l-raster > .v2e-karte, .v2l > .v2e-karte, .v2l-volet, .zp-karte, .sx-karte, .sx-mehr, .zep, .zab, .zq1b, .zq1s, .zq7, .zcp-seite, .tb-wbl-ruhe, .tb-mzf-block, .gu, .q3o, .lgn-falte, .lgn-reihen, .lgn-dims, .hf-karte) { border: 0; border-radius: var(--jo-r-karte); background: var(--jo-flaeche); box-shadow: var(--jo-schatten); }
+/* eine Karte in der Karte ist keine Karte */
+.shell .content .lgn:not(#_):not(#_) :is(.v2e-karte, .zp-karte, .zpl-karte, .zq7, .zcp-seite, .sx-karte, .tb-mzf-block) :is(.v2e-karte, .zp-liste, .zkr4-block, .zcp-trend, .zq7-teil, .zp-erst, .n3ep-vertr) { border: 0; border-radius: var(--jo-r); box-shadow: none; }
+.shell .content .lgn:not(#_):not(#_) :is(.zq7-teil, .zkr4-block, .zcp-trend, .n3ep-vertr, .zp-erst) { background: var(--jo-hauch); }
+.shell .content .lgn:not(#_):not(#_) .v2e-karte .v2e-karte { padding-inline: 0; background: none; }
+.shell .content .lgn:not(#_):not(#_) .kf-item.kf-item { border: 0; border-radius: var(--jo-r); background: var(--jo-hauch); }
+.shell .content .lgn:not(#_):not(#_) .zls-aus-karte li { border: 0; border-top: 1px solid var(--jo-linie); border-radius: 0; background: none; padding: var(--jo-2) 0; }
+.shell .content .lgn:not(#_):not(#_) .zls-aus-karte li:first-child { border-top: 0; }
+
+/* die Titel : ein Maß für die Karte, eines für den Abschnitt darin, eines für das Etikett */
+.shell .content .lgn:not(#_):not(#_) :is(h2, h3, h4, h5):not(.lgn-gruss *) { color: var(--jo-tinte); font-size: var(--jo-17); font-weight: var(--jo-fest); line-height: 1.35; letter-spacing: 0; text-transform: none; }
+.shell .content .lgn:not(#_):not(#_) .zpl-held h2 { font-size: var(--jo-28); line-height: var(--jo-zeile-titel); letter-spacing: var(--jo-eng); }
+.shell .content .lgn:not(#_):not(#_) :is(.zp-abschnitt > h3, .v2l-gruppe > h4, .q3o-teil > h4, .zbo > h4, .zq7-teil > h3, .v2e-karte > h3:not(:first-child)) { color: var(--jo-leise); font-size: var(--jo-14); }
+.shell .content .lgn .lgn-gruss h2 { font-weight: var(--jo-fest); }
+
+/* die Knöpfe : eine Höhe, eine Rundung, ein Rand. Voll ist nur der erste der Seite */
+.shell .content .lgn:not(#_):not(#_):not(#_) button:is(.btn-prim, .btn-ghost, .zpl-knopf, .zp-aktion, .v2e-knopf, .zq1b-knopf, .zq1s-knopf, .sx-alle-knopf, .jd-g, .zn-knopf) { min-height: var(--jo-knopf); padding: 0 var(--jo-2); border: 1px solid var(--jo-kontur); border-radius: var(--jo-r); background: none; box-shadow: none; color: var(--jo-tinte); font-family: inherit; font-size: var(--jo-14); font-weight: var(--jo-fest); line-height: 1.3; letter-spacing: 0; text-transform: none; transition: background-color var(--jo-takt), border-color var(--jo-takt); }
+.shell .content .lgn:not(#_):not(#_):not(#_) button:is(.btn-prim, .btn-ghost, .zpl-knopf, .zp-aktion, .v2e-knopf, .zq1b-knopf, .zq1s-knopf, .sx-alle-knopf, .jd-g, .zn-knopf):hover:not(:disabled) { background: var(--jo-hauch); filter: none; transform: none; }
+.shell .content .lgn:not(#_):not(#_):not(#_) .sch-ende .btn-prim { border-color: var(--jo-tat); background: var(--jo-tat); color: var(--jo-auf-tat); }
+.shell .content .lgn:not(#_):not(#_):not(#_) .sch-ende .btn-prim:hover:not(:disabled) { background: var(--jo-tat-hover); }
+.shell .content .lgn:not(#_):not(#_) button:disabled { opacity: .5; }
+
+/* die Kacheln : kein rosa Feld ; das Rot steht in der Zahl */
+.shell .content .lgn:not(#_):not(#_) :is(.zpl-zahl, .zp-zahl, .zkr4-feu, .q3o-kachel) { border: 0; border-radius: var(--jo-r-karte); background: var(--jo-flaeche); box-shadow: none; }
+.shell .content .lgn:not(#_):not(#_) .zls-kacheln > .zpl-zahl { box-shadow: var(--jo-schatten); }
+.shell .content .lgn:not(#_):not(#_) :is(.zp-karte, .zpl-karte, .q3o) :is(.zp-zahl, .zkr4-feu, .q3o-kachel) { border-radius: var(--jo-r); background: var(--jo-hauch); }
+
+/* « Bei dir liegen … » : dieselbe Liste wie in Wily */
+.shell .content .lgn:not(#_):not(#_) .lgn-block-kopf { height: 3.5rem; padding: 0 var(--jo-3); border: 0; border-radius: var(--jo-r-karte); background: var(--jo-flaeche); box-shadow: var(--jo-schatten); color: var(--jo-tinte); font-size: var(--jo-17); font-weight: var(--jo-fest); }
+.shell .content .lgn:not(#_):not(#_) .lgn-block-kopf :is(b, [data-anker="lage.satz"]) { font-weight: var(--jo-fest); }
+.shell .content .lgn:not(#_):not(#_) .lgn-block-inhalt > .zn-liste { gap: 0; padding: 0 var(--jo-3); border: 0; border-radius: var(--jo-r-karte); background: var(--jo-flaeche); box-shadow: var(--jo-schatten); }
+.shell .content .lgn:not(#_):not(#_) .lgn-block-inhalt > .zn-liste > .zn-zeile { min-height: 4.5rem; padding-inline: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.shell .content .lgn:not(#_):not(#_) .lgn-block-inhalt > .zn-liste > .zn-zeile + .zn-zeile { border-top: 1px solid var(--jo-linie); }
+.shell .content .lgn:not(#_):not(#_) .zn-zeile::before { content: none; }
+.shell .content .lgn:not(#_):not(#_) .zn-zeile-text > strong { font-size: var(--jo-17); font-weight: var(--jo-fest); line-height: 1.35; }
+.shell .content .lgn:not(#_):not(#_) .zn-zeile-text > small { font-size: var(--jo-14); font-weight: var(--jo-ruhig); line-height: var(--jo-zeile); }
+.shell .content .lgn:not(#_):not(#_) .zn-zeile-text > small > b { font-weight: var(--jo-ruhig); }
+.shell .content .lgn:not(#_):not(#_):not(#_) .zn-zeile :is(.zn-knopf, .loes-haupt) { min-width: 9.5rem; justify-content: center; }
+.shell .content .lgn:not(#_):not(#_) .lgn-reihe b, .shell .content .lgn:not(#_):not(#_) .lgn-auftrag b { font-size: var(--jo-14); font-weight: var(--jo-fest); }
+.shell .content .lgn:not(#_):not(#_) :is(.lgn-reihen, .lgn-dims) > li + li { border-top: 1px solid var(--jo-linie); }
+.shell .content .lgn:not(#_):not(#_) .lgn-dims summary :is(b, span) { font-weight: var(--jo-fest); }
+/* eine Fettung */
+.shell .content .lgn:not(#_):not(#_) :is(b, strong, th, dt, summary, button, .sx-stat-n, .v2e-satz, .v2e-klein) { font-weight: var(--jo-fest); }
+.shell .content .lgn:not(#_):not(#_) :is(.sx-tun-verb, .sx-ort > b, .zls-aus-text > b, .zls-fp-teil > b, .jd-text) { font-size: var(--jo-17); line-height: 1.35; letter-spacing: 0; }
+.shell .content .lgn:not(#_):not(#_) :is(.v2l-glied > b, .kvl-kopf > b, .gu-kopf > b, .sx-link, .zwn-zeile > button) { font-size: var(--jo-14); }
+.shell .content .lgn:not(#_):not(#_) .sx-stat-n { font-size: var(--jo-28); }
+.shell .content .lgn:not(#_):not(#_) .zpl-zahl > b { font-size: var(--jo-28); line-height: var(--jo-zeile-titel); }
+/* ein Satz ist kein Plakat */
+.shell .content .lgn:not(#_):not(#_) .v2e-karte :is(.v2e-satz, .v2e-klein) { font-size: var(--jo-17); line-height: 1.35; letter-spacing: 0; }
+.shell .content .lgn:not(#_):not(#_) .v2e-karte .v2e-klein { font-size: var(--jo-14); }
+/* kein farbiger Streifen am Rand : Zahl und Wort sagen den Stand */
+.shell .content .lgn:not(#_):not(#_) :is(.zp-karte, .zpl-karte, .zep, .v2t-vk, .zq1b-zeile, .v2l-zeile, .sx-karte)::before { content: none; }
+.shell .content .lgn:not(#_):not(#_) :is(.v2t-vk, .v2l-zeile) { border: 0; border-radius: var(--jo-r); background: var(--jo-hauch); }
+.shell .content .lgn:not(#_):not(#_) .zq1b-zeile { border-inline: 0; border-bottom: 0; border-top: 1px solid var(--jo-linie); border-radius: 0; background: none; padding: var(--jo-2) 0; }
+.shell .content .lgn:not(#_):not(#_) .zwn-zeile > button { min-height: var(--jo-knopf); padding: 0 var(--jo-2); border: 1px solid var(--jo-kontur); border-radius: var(--jo-r); background: none; color: var(--jo-tinte); }
+@media (max-width: 40rem) {
+  .shell .content .lgn:not(#_):not(#_) .lgn-block-kopf { height: auto; min-height: 3.5rem; padding: var(--jo-1) var(--jo-2); }
+  .shell .content .lgn:not(#_):not(#_) .lgn-block-inhalt > .zn-liste { padding: 0 var(--jo-2); }
+  .shell .content .lgn:not(#_):not(#_):not(#_) .zn-zeile :is(.zn-knopf, .loes-haupt) { min-width: 7rem; }
+}
