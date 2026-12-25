@@ -60,6 +60,7 @@ async function ablehnenLesen(o) {
   // Refuser, c'est dire à qui l'a donnée qu'on ne la fait pas : seulement une tâche reçue d'un autre service, encore en cours.
   const meine = todos.filter((t) => t && !istEndzustand(t) && t.besitzerRolle === ich && t.zugewiesenVon && t.zugewiesenVon !== ich && !["blockiert", "erledigt"].includes(t.status));
   const l = wort ? meine.filter((t) => klein(t.titel).includes(wort)) : []; const genau = l.filter((t) => klein(t.titel) === wort); const eins = genau.length === 1 ? genau : l;
+  if (!wort || wort === "eine") { const { aufgabeWahl } = await import("./voll1224/aufgabeWahl1225.js"), wahl = aufgabeWahl(meine.map((t) => t.titel), "ablehnen"); if (wahl) return { halt: bsp, zeilen: [], weiter: wahl }; }
   if (!wort) return { halt: bsp, zeilen: meine.length ? [["Deine offenen Aufgaben", kurz(meine.map((t) => txt(t.titel)))]] : [] };
   if (eins.length !== 1) return { halt: eins.length ? `Mehrere Aufgaben passen: ${kurz(eins.map((t) => txt(t.titel)))}. Bitte den ganzen Titel nennen.` : "Diese Aufgabe hat dir niemand gegeben, oder sie ist schon abgeschlossen." };
   const t = eins[0]; const von = DROLE_LABEL[t.zugewiesenVon] || t.zugewiesenVon; const zeilen = [["Aufgabe", txt(t.titel)], ["Gegeben von", von], ["Bis", t.deadline ? anzeigeTag(berlinTag(new Date(t.deadline))) : "ohne Frist"]];
