@@ -10,7 +10,21 @@
   - rien ne bouge sans événement ; mouvement réduit = état final.
 - **AN, dans « Smart »** (`src/modules/wilyPlattform1224/`) :
   - « Im Zwilling ansehen » et « Probe starten » emportent le dossier (`daten/smartDossier.js`, `dossierWeg.js`) ; au retour, la liste ouverte, les cases décochées et la hauteur de la page sont là ; le plan a changé entre-temps : une phrase le dit, rien n'est repris en silence ;
-  - « Noch 3, dann ist die Woche fertig » (`WegZurNull.jsx`) : trois étapes au plus, une ouverte avec les boutons du registre ; réglée, la suivante s'ouvre seule, le résultat reste avec « Rückgängig ». La liste n'est pas entièrement lue : pas de nombre, et ce qui manque est nommé.
+  - « Noch 3, dann ist deine Woche fertig » (`WegZurNull.jsx`) : trois étapes au plus, une ouverte avec les boutons du registre ; réglée, la suivante s'ouvre seule, le résultat reste avec « Rückgängig ». La liste n'est pas entièrement lue : pas de nombre, et ce qui manque est nommé.
 - D'autres fenêtres lisent la même clé pour leur part (voir le concept).
 
 **Retour** : `aus`. **Bancs** : `src/modules/planspielFassung/direkt/__tests__/dossier-schalter-1225.test.js`, `src/modules/planspielFassung/host/__tests__/host.test.js`.
+
+**AN, « Ein Ziel, drei Pläne »** (`src/modules/zielPlan1224/nachJa.js`) : « Was passiert nach dem Ja? » en cinq lignes (Wochenplan, Material, Unterkunft, Fahrten, Team informieren) ; « Einsetzen und alles mitregeln » fait les cinq en un appui, message au Team compris ; un seul « Rückgängig ». Plan changé entre-temps : rien n'est écrit, la semaine se relit et les trois plans se refont. Essai : `src/modules/zielPlan1224/__tests__/nach-ja-1225.test.js`.
+
+**Ne change pas** : les droits, le calcul, les portes d'écriture, l'envoi (celui de « Plan senden »).
+
+## La preuve après l'appui (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/beweis*.js`)
+
+1. Après l'appui, l'app relit la source toute seule, avec la même règle que celle qui a montré le problème : le plan et les absences, les Zusagen, les Tankanfragen et Tankbelege, les Anträge.
+2. Le problème est parti : « Gelöst um 14:05 · geprüft ».
+3. Quelqu'un doit encore répondre : « Die Zusage von … fehlt noch. » ; « Eingetragen », « Gesendet », « Zusage fehlt », « Geprüft » sont dits chacun pour soi.
+4. Le problème est encore là, ou revient dans la demi-heure : « Wieder offen: … », et les boutons de solution reviennent.
+5. La lecture tombe : « Noch nicht nachgelesen » avec « Neu lesen ». Jamais un succès.
+
+Pour une cause sans lecteur (véhicule, Leistungsnachweis, Rechnung, Lohn, Unterkunft …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.

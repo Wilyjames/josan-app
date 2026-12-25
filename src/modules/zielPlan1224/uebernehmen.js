@@ -95,6 +95,7 @@ export function auftragAus(plan, ergebnis, stand, { adresse = "" } = {}) {
       ...(plan.nachweisOffen ? [`${plan.nachweisOffen} ${plan.nachweisOffen === 1 ? "Nachweis ist" : "Nachweise sind"} noch zu bestätigen.`] : []),
       ...(wohin.hinweis ? [wohin.hinweis] : []), ...(mat && !neuerKasten ? ["Zum bestehenden Eintrag kommt kein Material dazu."] : []),
       "Die Personen erfahren es erst mit „Plan senden“. Unterkunft, Fahrzeug und Fahrt trägst du danach ein."],
+    nachJa: { plan: { stand: "macht", text: wohin.zeile }, material: !mat ? { stand: "offen", text: "Für diese Baustelle ist noch kein Material bekannt" } : !neuerKasten ? { stand: "nichts", text: "Bleibt, wie es im bestehenden Eintrag steht" } : { stand: "macht", text: `${material.map((m) => `${m.menge}${m.einheit ? " " + m.einheit : " ×"} ${m.name}`).join(", ")} je Tag, wie in KW ${mat.kw}${platz.fuellen.length ? ", nur im neuen Eintrag" : ""}` } },
     text: `${k.baustelle} in KW ${k.woche.kw} mit dem Team von Plan ${plan.buchstabe} in den Wochenplan eintragen` };
 }
 

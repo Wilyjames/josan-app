@@ -48,7 +48,7 @@ const dieseWoche = (e, bis) => e && e.meins !== false && !e.entscheidet && (tonV
  * @param liste    la liste commune (daten/liste.js) ; null : pas là
  * @param loesen   (eintraege) => { ursache, dinge, eigen, erste } | null   (kern/loesen1225.js#loesenVon)
  * @param entscheidungen  la carte « Entscheidungen » de Smart (daten/smartKarten.js) ou null : celles qui sont à cette personne font une étape
- * @returns null (pas lue) | { ganz, sachen, fehlt, laedt, schritte: [{ id, titel, ort, eintrag, eintraege, dossier, loesen, karte? }] } ; `ganz` : tout est lu, le nombre est vrai
+ * @returns null (pas lue) | { ganz, sachen, fehlt, laedt, schritte: [{ id, titel, ort, eintrag, eintraege, loesen, karte? }] } ; `ganz` : tout est lu, le nombre est vrai
  */
 export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen = null } = {}) {
   if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), je = new Map(), art = new Map();
@@ -59,10 +59,17 @@ export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen 
   const schritte = [...je].sort((a, b) => rang.get(a[1][0]) - rang.get(b[1][0])).map(([k, l]) => {
     const e = l[0], q = loesen(l), n = l.length, wer = [...new Set(l.map((x) => s(x.wer || x.wo)).filter(Boolean))], titel = n > 1 ? `${themen.get(e.regel) || s(e.was)}: ${n}` : s(e.was);
     const ort = n > 1 ? `${wer.slice(0, 3).join(", ")}${wer.length > 3 ? ` +${wer.length - 3}` : ""}` : [e.wer, e.wo !== e.wer ? e.wo : "", e.wann].map(s).filter(Boolean).join(" · ");
-    return { id: k, titel, ort, eintrag: e, eintraege: l, loesen: q, dossier: q ? dossierOeffnen({ art: q.ursache, titel, ort, dinge: q.dinge, zurueck: { ...HIER, filter: { schritt: k }, scroll: 0 } }) : null };
+    return { id: k, titel, ort, eintrag: e, eintraege: l, loesen: q };
   });
   const E = entscheidungen, eLaedt = !!E && E.stand === "laedt", eFehlt = !!E && E.stand === "ungelesen", pressiert = schritte.filter((x) => tonVon(x.eintrag) === "rot").length;
-  if (E && E.meine > 0) schritte.splice(pressiert, 0, { id: "entscheidungen", titel: E.meine === 1 ? "Eine Entscheidung wartet auf dich" : `${E.meine} Entscheidungen warten auf dich`, ort: "", eintrag: null, eintraege: [], loesen: null, dossier: null, karte: E.id });
+  if (E && E.meine > 0) schritte.splice(pressiert, 0, { id: "entscheidungen", titel: E.meine === 1 ? "Eine Entscheidung wartet auf dich" : `${E.meine} Entscheidungen warten auf dich`, ort: "", eintrag: null, eintraege: [], loesen: null, karte: E.id });
   const laedt = L(liste.laedt).length > 0 || eLaedt, fehlt = [...L(liste.nichtGelesen).filter((x) => !L(liste.laedt).includes(x)), ...(eFehlt ? ["Entscheidungen"] : [])];
   return { ganz: !laedt && !fehlt.length && !liste.vorlaeufig, fehlt, laedt, sachen: [...je.values()].flat().length, schritte };
+}
+/** Une étape avec exactement ces choses-là. */
+export const schrittKey = (x) => `${x.id}|${x.loesen ? x.loesen.dinge.map((d) => d.id).sort().join("|") : ""}`;
+/** Les étapes réglées ici, après un appui. Tout est fait : elle en est ; « Rückgängig », ou la source relue dit « wieder offen » : elle n'en est plus ; fait à moitié : elle reste à faire. */
+export function nachDruck(fertig, x, r) {
+  const ohne = fertig.filter((y) => schrittKey(y) !== schrittKey(x)); if (r.zurueckgenommen || r.wiederOffen) return ohne;
+  return L(r.getan).length === x.loesen.dinge.length ? [...ohne, x] : fertig;
 }

@@ -4,7 +4,7 @@
 //  Ergebnis : derselbe Wunsch in einem Satz, den die App schon kann ({ satz }), oder eine ehrliche Antwort ({ f }), wenn die App es nicht weiß.
 //  PUR : hier wird nichts gelesen und nichts geschrieben. `null` : der bisherige Weg.
 // ============================================================
-import { txt, tagLesen } from "../handelnBueroHilfe.js"; import { berlinTag, anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { arbzgArbeitsMinuten } from "../../../lib/pauseRegel.js";
+import { txt, tagLesen } from "../handelnBueroHilfe.js"; import { berlinTag, anzeigeTag, berlinTagPlus, isoDay } from "../../../lib/dates.js"; import { meineSchichten } from "../maHeute.js"; import { arbzgArbeitsMinuten } from "../../../lib/pauseRegel.js";
 
 const EINER = { ein: 1, eins: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90, hundert: 100, zweihundert: 200, dreihundert: 300, vierhundert: 400, fünfhundert: 500, sechshundert: 600, tausend: 1000 };
 for (const [z, n] of Object.entries({ zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90 })) for (const [e, m] of Object.entries({ ein: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9 })) EINER[`${e}und${z}`] = n + m;
@@ -45,7 +45,7 @@ const re = (q) => new RegExp(q, "iu"), SCHEIN = re(`(?:^|\\s)(?:${ARZT})(?![\\p{
 
 /** @returns null · { satz } · { f: { kopf, mehr, frage, chips } } */
 export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
-  const q = txt(roh); if (q.length < 6 || /^Melde meine Ist-Zeiten\b/u.test(q) || /^(?:schreib|sag|frag)\S*\s+(?:der|dem|den|meinem|unserem)\s|^[^:]{3,40}:\s/iu.test(q)) return null;   // eine fertige Bitte (« Schreib der Disposition: … ») bleibt, wie sie ist
+  const q = txt(roh).replace(/\bu(?:h)?r\s+laub(\S*)/giu, "Urlaub$1").replace(/(^|\s)über\s+stunden(?![\p{L}])/giu, "$1Überstunden").replace(/\bnisch?t\b/giu, "nicht"); if (q.length < 6 || /^Melde meine Ist-Zeiten\b/u.test(q) || /^(?:schreib|sag|frag)\S*\s+(?:der|dem|den|meinem|unserem)\s|^[^:]{3,40}:\s/iu.test(q)) return null;   // eine fertige Bitte (« Schreib der Disposition: … ») bleibt, wie sie ist
   const M = welt && welt.ma, s = tageWorte(q.replace(/\b(?:äh+m?|ähm|hm+)\b/giu, " ").replace(/\s+/gu, " ")), t = tagGesagt(s), hat = (x) => re(x).test(s), frag = hat("\\?|\\b(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\\S*|wie\\s*viel\\S*)\\b");
 
   // --- zwei Sachen in einem Satz : « ich fahr mit eigene auto, sag Sverre muss nicht warten » ; keine geht verloren, die Person wählt die erste
@@ -64,6 +64,11 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   if (hat("\\b(?:firma|kunde|kunden|rechnung|rechnungen|umsatz|gewinn)\\b") && hat("\\b(?:verdient|umsatz|gewinn|bezahlt|gezahlt)\\b") && !hat("\\b(?:mich|ich\\s+habe|selbst|tank\\S*)\\b") && (frag || hat("\\b(?:schon|oder)\\b"))) return { f: { kopf: "Rechnungen und Geld der Firma stehen nicht in deiner App.", mehr: ["Das weiß die Geschäftsführung im Büro."], ...BUERO(q) } };
   if (/^(?:sag\s+ja|genehmig\S*|gib\s+ja)\b/iu.test(s) && hat("\\b(?:urlaub|antrag)\\b")) return { f: { kopf: "Über den Urlaub von anderen entscheidet das Büro (Verwaltung).", mehr: ["Du kannst nur deine eigenen Anträge stellen."], ...BUERO(q, "Ja, dem Büro sagen") } };
   if (hat("\\bwarum\\b") && hat("\\b(?:weniger|mehr)\\b") && hat("\\b(?:geld|lohn|gehalt)\\b")) return { f: { kopf: "Warum sich dein Lohn ändert, steht nicht in der App.", mehr: ["Der Betrag steht in deiner Lohnabrechnung, im Profil. Erklären kann ihn die Lohnbuchhaltung."], ...BUERO(q) } };
+  // --- Feiertag und mehr Geld : der eigene Zuschlag, für den gesagten Tag oder Monat ; « fehlt » und « falsch » bleiben ein Anliegen
+  if (hat("\\bfeiertag\\S*|\\b(?:weihnachten|neujahr|silvester)\\b") && hat("\\S*zuschl[aä]g\\S*|\\bzulage\\b|\\bfeiertagsgeld\\b|\\b(?:mehr|extra)\\s+(?:geld|lohn)\\b|\\b(?:geld|lohn)\\s+(?:mehr|extra)\\b") && !hat("\\b(?:fehlt|fehlen|falsch|vergessen|warum|wer|kollege\\S*|nicht\\s+(?:da|drin|bekommen|bezahlt|gekommen))\\b") && !hat("\\b(?:nacht|sonntag)\\S*zuschl\\S*")) {
+    const m = re(`\\b(${MON})\\b`).exec(s), lm = hat("\\b(?:letzte\\S*|vorige\\S*)\\s+monat\\b") ? "letzten Monat" : /weihnachten/iu.test(s) ? "im Dezember" : /neujahr/iu.test(s) ? "am 1.1." : "", mw = t.startsWith("am ") ? t : lm || (m && !/\d/u.test(t) ? `im ${gross(m[1])}` : t);
+    return { satz: `Wie viel Feiertagszuschlag bekomme ich${mw ? ` ${mw}` : ""}?` };
+  }
   if (hat("\\b(?:gib|geben|brauche?|bekommen|kriegen|haben)\\b") && hat("\\b(?:vorher|voraus|vorab)\\b") && geld(s)) return { satz: `Ich brauche einen Vorschuss von ${geld(s)} Euro` };
   if (hat("\\b(?:iban|bank\\S*|konto)\\b") && hat("\\b(?:neue?s?|andere?s?|geändert|gewechselt)\\b") && !hat("\\b(?:stunden?|plus|minus)\\b") && !/^(?:wo|wie)\b/iu.test(s)) return { satz: "Mein Anliegen: Meine Bankverbindung hat sich geändert" };
 
@@ -74,6 +79,9 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
     if (!frag && hat("\\b(?:neue?s?|bestanden|verlängert|akte|hochladen)\\b")) return { satz: "Ich möchte einen Nachweis hochladen" };
     if (hat("\\b(?:wann|bis|ende?|gut|gültig|läuft|ablauf\\S*|kaputt|arzt|noch)\\b")) return { satz: `Läuft mein Nachweis ${papier.length < 4 || nw ? papier.toUpperCase() : gross(papier)} ab?` };
   }
+
+  if (hat("\\bausweis\\b") && hat("\\b(?:bis\\s+wann|wie\\s+lange?|wann|noch\\s+gültig|läuft)\\b") && !hat("\\b(?:abgeben|bringe?n?|schicke?n?|neue?n?|verloren|weg)\\b")) return { satz: "Läuft mein Nachweis SIPO ab?" };   // auf der Baustelle ist « der Ausweis » der SiPo-Ausweis
+  if (hat("\\b(?:telefon\\S*|nummer|handy\\S*|anrufen)\\b") && hat("\\bfahrer\\S*\\b") && !hat("\\b(?:kaputt|verloren|neue)\\b") && !hat("^(?:schreib|sag)")) return { f: { kopf: "Die Nummer von deinem Fahrer steht nicht in deiner App.", mehr: ["Das Büro kann ihn anrufen."], frage: "Was möchtest du tun?", chips: [{ text: "Büro fragen", frage: `Schreib der Disposition: Ich brauche die Nummer von meinem Fahrer${t ? ` (${t})` : ""}` }, { text: "Wer holt mich ab?", frage: `Wer holt mich ${t ? `${t} ` : ""}ab?` }] } };
 
   // --- meine Schicht, mein Team, mein Weg : das Thema und der gesagte Tag
   if (hat("\\bmit\\s+wem\\b|\\bwer\\s+(?:arbeitet|kommt|ist|sind)\\s+(?:alles\\s+|noch\\s+)?mit\\s+mir\\b") && !hat("\\b(?:fahr\\S*|mitfahr\\S*|sprech\\S*|rede)\\b")) return { satz: `Mit wem arbeite ich ${t || "heute"}?` };
@@ -88,8 +96,10 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   if (fremd) return { f: { kopf: `${fremd} steht nicht in deinem Plan. Adresse und Kontakt sehe ich nur für deine eigenen Baustellen.`, mehr: [], frage: "Was brauchst du?", chips: [{ text: "Büro fragen", frage: `Schreib der Disposition: ${gross(q)}` }, { text: "Meine Baustelle", frage: "Wie ist die Adresse der Baustelle?" }] } };
 
   // --- Urlaub, freie Tage, Stundenkonto
+  if (hat("\\burlaub\\b") && hat("\\bwann\\b") && hat("\\b(?:anfang|anfängt|fängt|beginnt?|start\\S*|los)\\b")) return { satz: "Wann ist mein nächster Urlaub?" };
+  if (/^(?:ist\s+)?mein\S*\s+urlaub\b.*\b(?:ok|okay|gut|klar)\b/iu.test(s) && hat("\\boder\\b|\\?|^ist\\b")) return { satz: "Ist mein Urlaub genehmigt?" };
   if (hat("\\burlaub\\S*") && hat("\\b(?:schon\\s+ja|ja\\s+gesagt|genehmigt|oder\\s+(?:noch\\s+)?nicht|zugesagt)\\b")) { const m = re(`(${MON})`).exec(s); return { satz: `Ist mein Urlaub${m ? ` im ${gross(m[1])}` : ""} genehmigt?` }; }
-  if (hat("\\bstunden?\\b") && hat("\\b(?:plus|minus|konto|über\\s?stunden)\\b") && !hat("\\bbank\\b")) return hat("\\b(?:frei|nehmen|abbummeln|abbauen)\\b") ? { satz: `Mein Anliegen: ${gross(s)}` } : hat("\\b(?:auszahl\\S*|falsch|fehl\\S*)\\b") ? null : { satz: "Wie viele Überstunden habe ich?" };
+  if (hat("stunden?\\b") && hat("\\b(?:plus|minus|konto)\\b|(?:^|\\s)überstunden\\b") && !hat("\\bbank\\b")) return hat("\\b(?:frei|nehmen|abbummeln|abbauen)\\b") ? { satz: `Mein Anliegen: ${gross(s)}` } : hat("\\b(?:auszahl\\S*|falsch|fehl\\S*|gemacht)\\b") ? null : { satz: "Wie viele Überstunden habe ich?" };
   const zwei = [...s.matchAll(/\b\d{1,2}\.\d{1,2}\./gu)].map((m) => m[0]), krank = hat("\\bkrank(?:geschrieben|gemeldet)?\\b") && !frag && !hat("\\b(?:kind|frau|mann|kollege\\S*|sohn|tochter)\\b");
   if (krank && s !== q && zwei.length === 2 && hat("\\bbis\\b")) return { satz: `Ich bin krank vom ${zwei[0]} bis ${zwei[1]}` };
   const wt2 = /\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\s+bis\s+(?:zum\s+)?(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?![\p{L}])/iu.exec(s); if (wt2 && hat("\\b(?:urlaub|frei)\\b") && !frag && !hat("\\b(?:zurück|weg|nicht|storn\\S*)\\b")) { const a = tagLesen(wt2[1], jetzt); let b = a && tagLesen(wt2[2], jetzt); if (a && b) { while (b < a) b = berlinTagPlus(b, 7); return { satz: `Ich möchte Urlaub vom ${anzeigeTag(a)} bis ${anzeigeTag(b)}` }; } }
@@ -100,6 +110,15 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   // --- meine Zeiten
   const falsch = hat("\\b(?:falsch|stimmt?\\s+nicht|stimmen\\s+nicht)\\b") && hat("\\b(?:stunden?|zeit(?:en)?)\\b"), wt = /^am\s(?!\d)/u.test(t) ? t.slice(3) : null, alt = wt ? vergangen(wt, jetzt) : t.startsWith("am ") ? t.slice(3) : t === "heute" ? "heute" : /\bgestern\b/iu.test(s) ? "gestern" : null;
   const bis = re(`\\b(?:war|gearbeitet|da)\\b.*\\bbis\\s+(${ZW}(?::\\d\\d)?)(?:\\s*uhr)?(?:\\s+(dreißig|fünfzehn|fünfundvierzig))?`).exec(s), vonBis = re(`(?:^|\\s)(${ZW}(?::\\d\\d)?)\\s*(?:uhr\\s*)?bis\\s+(${ZW}(?::\\d\\d)?)`).exec(uhrPaar(s)), zeit = (w, m = "") => { const [h, mm] = String(w).split(":"); return `${zahlWert(h)}${mm ? `:${mm}` : m ? `:${zahlWert(m)}` : ""}`; }, tagWort = alt && /^\d/u.test(alt) ? `am ${alt}` : alt;
+  const wovon = /^(?:(?:und|sag|zeig|gib)\s+(?:mir\s+)?)?(?:mein\S*\s+)?(?:arbeits)?stunden\s+(?:von\s+|in\s+|für\s+)?(?:der\s+|dem\s+|den\s+)?(letzte[nr]?\s+woche|diese[nr]?\s+woche|vorige[nr]?\s+woche|letzte[nr]?\s+monat|diese[nr]?\s+monat|gestern|heute)$/iu.exec(s.replace(/[\s,.?!]+$/u, ""));
+  if (wovon) { const w = wovon[1].toLowerCase(); return { satz: `Wie viele Stunden habe ich ${/woche/u.test(w) ? (/^diese/u.test(w) ? "diese Woche" : "letzte Woche") : /monat/u.test(w) ? (/^diese/u.test(w) ? "diesen Monat" : "letzten Monat") : w}?` }; }
+  // « heute acht Stunden gearbeitet, schreib » : ohne Beginn und Ende ; mit dem Beginn aus dem Plan zum Antippen, nichts wird geraten und gesendet
+  const nurStd = re(`(?:^|\\s)(${ZW})\\s*(?:stunden?|std)\\b`).exec(s), welcher = hat("\\bgestern\\b") ? -1 : 0;
+  if (nurStd && hat("\\bgearbeitet\\b") && !vonBis && !frag && !hat("\\b(?:bis|falsch|nicht|pause|zu\\s+viel|zu\\s+wenig|statt)\\b") && /^(?:|heute)$/u.test(t) && M) {
+    const h = zahlWert(nurStd[1]), iso = berlinTagPlus(berlinTag(jetzt), welcher), l = (meineSchichten(M.weeks, { name: M.name, maId: M.maId }) || []).filter((x) => isoDay(x.datum) === iso), b = l.length === 1 ? /^(\d{1,2}):(\d{2})/u.exec(l[0].uhrzeit) : null;
+    if (b && h >= 1 && h <= 10) { let brutto = h * 60; while (arbzgArbeitsMinuten(brutto) < h * 60 && brutto < h * 60 + 90) brutto += 15; const e = (+b[1] * 60 + +b[2] + brutto) % 1440, bisU = `${String(Math.floor(e / 60)).padStart(2, "0")}:${String(e % 60).padStart(2, "0")}`, von = `${b[1].padStart(2, "0")}:${b[2]}`, w = welcher ? "gestern" : "heute", p = brutto - h * 60;
+      return { f: { kopf: `${h} ${h === 1 ? "Stunde" : "Stunden"}, ich brauche Beginn und Ende.`, mehr: [`Laut Plan hast du um ${von} Uhr angefangen.${p ? ` Mit ${p} Minuten Pause warst du bis ${bisU} Uhr da.` : ""}`], frage: "Stimmt das so?", chips: [{ text: `Ja, ${von} bis ${bisU} Uhr`, frage: `Melde meine Ist-Zeiten ${w} ${von} bis ${bisU} Uhr` }, { text: "Andere Zeit", frage: `Melde meine Ist-Zeiten ${w}` }] } }; }
+  }
   if (falsch && alt && hat("\\bwas\\s+(?:steht|hast|habt|ist)\\b")) return { satz: `Wie viele Stunden habe ich ${tagWort}?` };
   if (falsch && alt && bis) return { satz: `Melde meine Ist-Zeiten ${tagWort} bis ${zeit(bis[1], bis[2])} Uhr` };
   if (vonBis && hat("^(?:schreib|trag|meld|notier)\\S*\\b") && hat("\\b(?:stunden?|zeit(?:en)?|gearbeitet)\\b") && !hat("\\burlaub\\b")) return { satz: `Melde meine Ist-Zeiten ${tagWort || "heute"} ${zeit(vonBis[1])} bis ${zeit(vonBis[2])} Uhr` };

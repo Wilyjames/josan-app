@@ -100,3 +100,8 @@
   /* Le nom porte la ligne : il se lit aussi en sombre. */
   .shell .content :is(.wb-bilanz, .rf-lohn-monat) .drow > .b.w150 { color: var(--tinte); }
 }
+@media screen and (min-width: 1021px) {
+  /* Rentabilität : la Baustelle reste en place, le reste défile dans sa boîte. */
+  .shell .content .st-rent :is(th, td):first-child:not(#_):not([colspan]) { position: sticky; left: 0; z-index: 1; width: 22rem; min-width: 22rem; max-width: 22rem; background: var(--flaeche); box-shadow: 1px 0 0 var(--linie-weich); }
+  .shell .content .st-rent thead th:first-child:not(#_) { z-index: 3; background: var(--tbl-kopf, var(--flaeche)); }
+}
