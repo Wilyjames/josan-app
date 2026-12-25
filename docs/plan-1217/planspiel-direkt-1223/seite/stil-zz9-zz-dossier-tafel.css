@@ -39,3 +39,5 @@ button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
 #dossier:not(:has(.loes.fertig,.loes-e)) .do-grp:not(.do-grp~*) .loes-mehr{justify-content:center;margin:-12px 0}
 #seite #dossier .loes-w[hidden],.do-loes .do-leer{display:none}.do-loes:has([data-leer="1"]) .do-leer,.do-loes>.do-leer:first-child{display:block}
 .do-drei{align-self:start}
+/* „Dein Fall wartet hier“: der Text hat die ganze Breite, der Knopf seine eigene Zeile */
+@media(min-width:741px){.do-band{flex-wrap:wrap;padding:10px 8px 12px 14px}.do-band .rund{order:1}.do-band button:not(.rund){order:2;flex:1 1 calc(100% - 6px);margin-right:6px}.do-band small{white-space:normal}}

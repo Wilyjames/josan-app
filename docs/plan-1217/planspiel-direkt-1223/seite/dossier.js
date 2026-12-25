@@ -21,11 +21,13 @@ const DOSSIER = (() => {
   const orte = l => { const o = [...new Set(l.filter(x => x.nr >= 0 && /^schicht:/.test(x.id)).map(x => OBJ[x.nr].n))]; return !o.length ? '' : o.length < 3 ? o.join(' und ') : `${o[0]} und ${o.length - 1} weitere`; };
   /* Eine Sache aus einer Gruppe heißt wie sie selbst, nie wie die Gruppe („5 Aufgaben sind überfällig“ über einer einzigen, JUMEAU-2) */
   const einName = (d, l) => (l.length === 1 && /^(?:[2-9]|\d\d+) \S/.test(d.titel) ? (l[0].nr >= 0 ? OBJ[l[0].nr].n : l[0].name ? rein(l[0].name) : '') : '');
+  /* „Falk Demowski · Probeheim Strecke · Mo 28.12.2026, 06:00 Uhr“: der Tag steht daneben schon ; gefragt wird nach dem ersten, was kein Datum ist */
+  const TAG = /^(?:seit |bis )?(?:(?:Mo|Di|Mi|Do|Fr|Sa|So)\.? )?\d\d\.\d\d\./, ortTeile = o => String(o || '').split(' · ').filter(t => t && !TAG.test(t)), ortK = o => ortTeile(o).join(' · ');
   /* ---------- Die Tafel ---------- */
   function kopf(d, l) {
     const z = d.zurueck, w = d.hier ? 'smart' : z && (WOHER[z.reiter] ? z.reiter : z.view), t = tage(an(l).length ? an(l) : l);
     return `<div class="do-kopf"><div class="split">${w ? `<button class="mini" data-do="dosZurueck">${ico('back')}Zurück zu ${WOHER[w] || 'deinem Bildschirm'}</button>` : '<span></span>'}<button class="rund" data-do="dosZu" aria-label="Fall schließen">${ico('close')}</button></div>
-      <h2>${einName(d, l) || rein(d.titel)}</h2><p class="do-wo">${d.ort || orte(l) ? `<span class="do-ort">${d.ort ? rein(d.ort) : orte(l)}</span>` : ''}${t ? `<span class="do-tag">${t}</span>` : ''}<span class="do-modus">${WORT[MODI[S.modus]]}</span></p></div>`;
+      <h2>${einName(d, l) || rein(d.titel)}</h2><p class="do-wo">${ortK(d.ort) || orte(l) ? `<span class="do-ort">${ortK(d.ort) ? rein(ortK(d.ort)) : orte(l)}</span>` : ''}${t ? `<span class="do-tag">${t}</span>` : ''}<span class="do-modus">${WORT[MODI[S.modus]]}</span></p></div>`;
   }
   const FRISE = ['Ausgangslage', 'Prüfen', 'Ergebnis'], frise = () => `<ol class="do-frise">${FRISE.map(t => `<li><i></i>${t}</li>`).join('')}</ol>`;
   const probe = () => (S.modus === 2 ? `<p class="do-probe">${ico('route')}<span><b>Probe</b> · Keine Änderung am Plan</span></p>` : '');
@@ -86,7 +88,7 @@ const DOSSIER = (() => {
     const b = beweis(l), r = re(l), f = d.frist && Date.parse(d.frist.am) > Date.now() && wannT(d.frist.am), g = r && /^Nur bis [^:]*\d\d:\d\d: /.test(r.frist) ? r.frist.match(/^(Nur bis .*?\d\d:\d\d:) (.*)$/) : null, z = d.liegtBei && DIENST[d.liegtBei.dienst], a = [b && b.ok ? `<p class="do-gut">${ico('check')}<span><b>Gelöst, ${wannT(b.am)}</b> · geprüft</span></p>` : b && b.blind ? '<p>Geschrieben. Das Nachlesen ist nicht gelungen, der Stand ist offen.</p>' : b ? `<p>${b.n} von ${b.von} nachgelesen und gelöst</p>` : '', z && !(b && b.ok) ? `<p>Liegt bei ${z} seit ${wannT(d.liegtBei.seit)}</p>` : '', b && b.ok ? '' : g ? `<p><b>${rein(g[1])}</b> ${rein(g[2])}</p>` : f ? `<p><b>Nur bis ${f}:</b> ${rein(d.frist.warum)}</p>` : ''].filter(Boolean).join(''); return a ? `<div class="do-lage">${a}</div>` : '';
   }
   /* Wily fragt nach einem Ort, nie nach dem Titel: „Was fehlt für Person fehlt?“ ist kein Satz */
-  const wilyT = () => { const o = D().ort || (posten().find(x => x.nr >= 0 && /^schicht:/.test(x.id)) ? klarT(orte(posten())) : ''); return o ? `Was fehlt für ${o}?` : 'Was fehlt hier noch?'; }, klarT = h => { const e = document.createElement('i'); e.innerHTML = h; return e.textContent; };
+  const wilyT = () => { const o = ortTeile(D().ort)[0] || (posten().find(x => x.nr >= 0 && /^schicht:/.test(x.id)) ? klarT(orte(posten())) : ''); return o ? `Was fehlt für ${o}?` : 'Was fehlt hier noch?'; }, klarT = h => { const e = document.createElement('i'); e.innerHTML = h; return e.textContent; };
   const wily = () => { return `<div class="do-wily"><button data-do="dosWily">${ico('chat')}<span><b>Wily</b> · ${rein(wilyT())}</span></button></div>`; };
   function tafel() { const d = D(), l = posten(); fragen(l); return `<section id="dossier" data-modus="${MODI[S.modus]}" aria-label="${rein(d.titel)}">${kopf(d, l)}${probe()}${frise()}<div data-re="lage">${lageT(d, l)}</div>${liste(l)}<div data-re="mach">${mach(d, l)}</div>${loes(l)}${wily(d)}</section>`; }
   /* Wo das Dossier steht: Ausgangslage, Prüfen (eine Probe, ein Schritt läuft), Ergebnis (gedrückt und beantwortet) */
