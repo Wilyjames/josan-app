@@ -21,6 +21,9 @@ import { LN_DOSSIER_KEY } from "./dossierRepository.js";
 import { ERLOES_SCHICHT_KEY, ERLOES_SCHICHT_QK, schichtNummern } from "./erloesSchicht.js";
 import { LN_KEY, spiegleLnRec } from "./repository.js";
 import { abgelehnteTage } from "./abgelehnteTage.js";
+import { lnGlockenNachAkzeptanz } from "./glockenNachEntscheidung.js";
+import { lnAbgelehntEintragSchliessen } from "./abgelehntSchliesst.js";
+import { ttFor } from "../../i18n.js";
 
 export { INZWISCHEN };
 const neuLesen = (k) => { try { queryClient.invalidateQueries({ queryKey: k }); } catch { /* hors React */ } };
@@ -116,6 +119,20 @@ export const dossierRueckweg = seriellesRepository(LN_DOSSIER_KEY, {
     await sSet(LN_DOSSIER_KEY, { ...alles, [key]: neu });
     if (dualSchreiben()) await spiegleLnRec(key, neu);
     await logEreignis({ domaene: "ln", aktion: "ln_phase_wiederhergestellt", akteur, rolle, vorher: "—", nachher: vorher.phase, grund: g, ref: { key } });
+    neuLesen(["ln"]);
+    return { key };
+  },
+  /** Le refus repart : le Nachweis attend de nouveau la Prüfung, avec ce qu'il portait avant. `am` = l'instant de NOTRE refus ; un nouveau dépôt ou un autre jugement entre-temps l'arrête. Les cloches du refus tombent, et celui qui l'avait reçu l'apprend (JUMEAU-3, 25.12.2026). */
+  async ablehnungZuruecknehmen({ key, am, vorher = null, akteur = null, grund = "", baustelle = "", maId = null, sprache = "de" }) {
+    const g = mitGrund(grund), alles = (await sGet(LN_KEY, {})) || {}, rec = alles[key];
+    if (!rec || rec.st !== "abgelehnt" || !am || rec.pruefTs !== am || !vorher || !clean(vorher.st) || vorher.st === "abgelehnt") nein();
+    const neu = { ...rec }; for (const f of ["st", "motiv", "grundId", "note", "anzahlAblehnungen", "pruefTs", "verdachtFalschZugeordnet"]) if (vorher[f] === undefined) delete neu[f]; else neu[f] = vorher[f];
+    if (vorher.pruefTs) neu.pruefer = akteur; else delete neu.pruefer;
+    await sSet(LN_KEY, { ...alles, [key]: neu });
+    if (dualSchreiben()) await spiegleLnRec(key, neu);
+    await logEreignis({ domaene: "ln", aktion: "ln_ablehnung_zurueckgenommen", akteur, ref: key, vorher: "abgelehnt", nachher: vorher.st === "geprueft" ? "akzeptiert" : "eingereicht", grund: g, details: { baustelle } });
+    await glockenWeg(lnGlockenNachAkzeptanz(key).filter((id) => !id.startsWith("ln-eingereicht:"))); lnAbgelehntEintragSchliessen(key, akteur);
+    if (maId) await notificationsRepository.sende({ an: "ma:" + maId, typ: "ln_akzeptanz_zurueck", prioritaet: "wichtig", id: `ln-ablehnung-zurueck:${key}:${am}`, titel: ttFor(sprache || "de", "Entscheidung zurückgenommen"), text: baustelle || "", ziel: { tab: "antr", bereich: "ln" } }).catch((x) => console.warn("[ln-rueckweg] Glocke", x));
     neuLesen(["ln"]);
     return { key };
   },
