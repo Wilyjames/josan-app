@@ -8,7 +8,7 @@
 //  Une clé absente, illisible ou ≠ « an » : AUS — l'app d'hier, à l'octet, aucune lecture.
 //  Même règle côté serveur : public.autopilot_planung_an() = autopilot_darf('plan', 2) (migration 20261214130000).
 // ============================================================
-import { schalterAn } from "../../lib/schalterKarte.js";
+import { PLANUNG_NUR } from "../../lib/planungNurEl1225.js"; import { schalterAn } from "../../lib/schalterKarte.js";
 import { autopilotAn, autopilotStufe, autopilotDarf, autopilotGewollt, autopilotStufenLaden, AUTOPILOT_REGEL, AUTOPILOT_SCHALTER, autopilotDomaeneSchalter } from "../../lib/autopilot/autopilot.js";
 
 export const AUTOPILOT_DOMAENE = "plan";
@@ -28,7 +28,7 @@ export function autopilotPlanungSchalterAn() {
 }
 
 /** 25.12.2026 (ordre du Chef, 13:18 et 13:30) : clé AN, la planification n'est jamais écrite sans un Ja ; proposer (2, 3) est le standard ; « agir seul » (4) seulement si quelqu'un l'a réglé exprès. */
-export const NUR_VORSCHLAG_SCHALTER = "planung:nur_einsatzleitung_1225";
+export const NUR_VORSCHLAG_SCHALTER = PLANUNG_NUR;
 export const planungNurVorschlag = (lies = schalterAn) => { try { return lies(NUR_VORSCHLAG_SCHALTER) === true; } catch { return false; } };
 
 /**

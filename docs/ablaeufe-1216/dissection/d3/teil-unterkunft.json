@@ -1291,7 +1291,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:117",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:119",
         "komponente": "UnterkunftVertraege (uebernehmen)",
         "knopf_de": "Als Vertrag übernehmen"
       },
@@ -1461,7 +1461,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:91",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:93",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "⏹ Vertrag beenden"
       },
@@ -1537,7 +1537,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:107",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:109",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "✖ Vertrag stornieren"
       },
@@ -1606,7 +1606,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:250",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:252",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "↺ Vertrag wieder öffnen"
       },
@@ -1669,7 +1669,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:123",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:125",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "📅 Zahlungsplan bis heute"
       },
@@ -1728,7 +1728,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:123",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:125",
         "komponente": "UnterkunftVertraege (via planErzeugen)",
         "knopf_de": "📅 Zahlungsplan bis heute"
       },
@@ -1768,7 +1768,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:91",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:93",
         "komponente": "UnterkunftVertraege (via Vertrag beenden / stornieren / Zahlungsplan)",
         "knopf_de": "⏹ Vertrag beenden"
       },
@@ -1808,13 +1808,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:166",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:168",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "💶 erfassen"
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:172",
+          "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:174",
           "komponente": "UnterkunftVertraege (Überzahlung bestätigt)",
           "knopf_de": "Trotzdem erfassen"
         },
@@ -1871,7 +1871,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:186",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:188",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "❓ klären / ✓ geklärt"
       },
@@ -1936,7 +1936,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:227",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:229",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "✎ Betrag korrigieren"
       },
@@ -1976,7 +1976,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:239",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:241",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "🗑 löschen"
       },
@@ -2823,7 +2823,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:257",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:259",
         "komponente": "UnterkunftVertraege (regelnSpeichern)",
         "knopf_de": "Speichern"
       },

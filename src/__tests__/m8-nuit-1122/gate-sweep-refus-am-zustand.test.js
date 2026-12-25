@@ -45,7 +45,7 @@ describe("n°607 · gate-sweep:refus_am_zustand_1122 — AN : le refus compté p
   it("témoin : psaBestellungSpeichern est vert sur sa garde de rejeu, plus sur une validation d'argument", () => {
     const c = zelle(AN, "verwaltungRepository.psaBestellungSpeichern");
     expect(c.stand).toBe("gruen");
-    expect(c.beleg).toMatch(/gleicherRuf/);
+    expect(c.beleg, "la garde parle de l'état relu : la commande déjà posée, ou la date de celle qu'on change").toMatch(/gleicherRuf|monatsWache\(alt\.datum\)/);
   });
   it("témoin : fahrzeugAnfrageStellen reste vert, sur sa garde de rejeu et non sur « Mitarbeiter fehlt »", () => {
     const c = zelle(AN, "fuhrparkRepository.fahrzeugAnfrageStellen");

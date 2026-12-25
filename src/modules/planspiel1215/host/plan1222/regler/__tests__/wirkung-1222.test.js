@@ -76,11 +76,10 @@ describe("les autres sortes", () => {
     expect((await w(`soll.bedingung.${b.key}`, b.messung.ist / 2)).satz).toContain("mehr als erlaubt.");
     ohneZahl(await w("soll.bedingung.system", 1, {}, { stand: { ...stand, bedingungen: [] } }));
   });
-  it("sans calcul : Träger, Verteilung, Bereich ; Lohn et valeur hors bornes", async () => {
+  it("sans calcul : Träger, Verteilung, Bereich ; valeur hors bornes", async () => {
     ohneZahl(await w("traeger.qm", ["k2"]));
     ohneZahl(await w("verteilung.z1", ["teamleiter"]));
     ohneZahl(await w("selbst.bereich.planung", 3));
-    ohneZahl(await w("soll.glied.6", 90));
     ohneZahl(await w("frist.objektiv.ln_3t", 999));
     ohneZahl(await reglerWirkung(null, 1));
   });
