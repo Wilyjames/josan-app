@@ -1,0 +1,27 @@
+// BEWEIS DES MOTORS „WIRKUNG“, viele zufällige Wochen mit je einem Ereignis (Ausfall, TÜV, Panne), ohne Bildschirm: der Rechenkern der Seite (kern.js, wenn-welt.js, rechner.js) gegen die Gegenrechnung (beweis-orakel.mjs).
+//   PS_APP_DATEN=<daten.json> node abnahme/beweis-wirkung.mjs [Anzahl] [erste Nummer]
+import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import * as O from './beweis-orakel.mjs';
+const H = path.join(import.meta.dirname, '..'), C = vm.createContext({ console, Intl, URL, TextEncoder, TextDecoder, structuredClone, performance }); vm.runInContext(['kern/kern.js', 'wenn-welt.js', 'rechner.js'].map(f => fs.readFileSync(path.join(H, f), 'utf8')).join('\n;\n') + '\n;this.RECHNER=RECHNER;', C);
+const { kernVon, BAUN } = await import('./beweis-welt.mjs');
+const zufall = n => () => { n |= 0; n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const ZEIT = [['06:00', '14:00'], ['14:00', '22:00'], ['22:00', '06:00'], ['07:00', '17:00'], ['20:00', '05:30'], ['08:00', '14:00'], ['18:00', '06:00'], ['00:00', '08:00'], ['06:00', '10:00'], ['11:00', '15:00'], ['16:00', '20:00']], MO = [['2026-12-21', '21.12-27.12.26'], ['2026-12-28', '28.12-03.01.27'], ['2027-01-04', '04.01-10.01.27'], ['2027-03-22', '22.03-28.03.27'], ['2026-10-19', '19.10-25.10.26']];
+function welt(nr) {
+  const z = zufall(nr), w = n => Math.floor(z() * n), ja = p => z() < p, [mo, wk] = MO[w(5)], nP = 2 + w(4), nS = 2 + w(4), mitA = ja(.5), ID = 'ABCDEFGH'.split(''), leute = {}, autos = {}, schichten = [];
+  for (let i = 0; i < nP; i++) leute[ID[i]] = { fn: ja(.3) ? ['100', '150'] : ja(.7) ? ['100'] : ['150'], ...(ja(.15) ? { bis: O.plus(mo, 2 + w(4)) } : {}), ...(ja(.25) ? { weg: [O.plus(mo, w(7))] } : {}), ...(ja(.15) ? { nein: [O.plus(mo, w(7))] } : {}), ...(ja(.2) ? { schein: 'ungueltig' } : {}) };
+  if (mitA) for (let i = 0; i < 1 + w(3); i++) autos['V' + i] = { ...(ja(.5) ? { fahrer: ID[w(nP)] } : {}), ...(ja(.15) ? { werkstatt: 1 } : {}), ...(ja(.2) ? { tuevBis: O.plus(mo, w(6)) } : {}), sitze: 1 + w(4) };
+  const frei = new Map(); for (let i = 0; i < nS; i++) { const [von, bis] = ZEIT[w(ZEIT.length)], tag = O.plus(mo, w(7)), posten = ja(.2) ? { 100: 1, 150: 1 } : ja(.15) ? { 100: 2 } : { [ja(.7) ? 100 : 150]: 1 }, s = { id: 's' + i, tag, von, bis, posten, team: [], bau: w(3), ...(mitA && ja(.6) ? { auto: 1 } : {}) }, q = O.zeit(s);
+    if (ja(.45)) for (const [fn, n] of Object.entries(posten)) for (let k = 0; k < n; k++) { const wer = ID.slice(0, nP).find(p => leute[p].fn.includes(fn) && !s.team.some(t => t[0] === p) && !(frei.get(p) || []).some(x => x.von < q.bis + 660 && q.von < x.bis + 660)); if (wer) { s.team.push([wer, fn]); frei.set(wer, [...(frei.get(wer) || []), q]); } } schichten.push(s); }
+  return { n: 'Zufall ' + nr, wk, jetzt: [O.plus(mo, w(4)), ['05:00', '08:00', '11:30', '23:15'][w(4)]], leute, autos, schichten };
+}
+const N = +process.argv[2] || 300, ab = +process.argv[3] || 1, sum = {}; let gut = 0, mit = 0;
+for (let nr = ab; nr < ab + N; nr++) {
+  const f = welt(nr), z = zufall(nr + 7e6), w = n => Math.floor(z() * n), { kern, eid, pid, fid, K0 } = kernVon(f), mo = O.plus(f.jetzt[0], -((new Date(f.jetzt[0] + 'T12:00:00Z').getUTCDay() + 6) % 7)), A = Object.keys(fid), P = Object.keys(pid), art = A.length ? ['ausfall', 'tuev_ab', 'panne'][w(3)] : 'ausfall', von = [f.jetzt[0], O.plus(mo, w(7))].sort()[1], bis = [von, O.plus(mo, w(7))].sort()[1];
+  const wer = P[w(P.length)], a = A[w(A.length || 1)], ev = art === 'ausfall' ? { art, p: wer, von, bis } : art === 'tuev_ab' ? { art, a, ab: von } : { art, a, von, bis }, e = O.wirkung(f, ev), back = Object.fromEntries(Object.entries(eid).map(([x, c]) => [c, x]));
+  kern.faelle = { x: { ev: [art === 'ausfall' ? { art, personId: pid[wer], von, bis } : art === 'tuev_ab' ? { art, fahrzeugId: fid[a], ab: von } : { art, fahrzeugId: fid[a], von, bis }] } }; C.D = JSON.stringify({ kern, ma: Array(200).fill('Person'), bs: BAUN });
+  const r = JSON.parse(vm.runInContext("RECHNER.los(JSON.parse(D)); JSON.stringify(RECHNER.frage({art:'fall',id:'x'},RECHNER.AN0))", C)), x = []; if (e.n) { mit++; sum[art] = (sum[art] || 0) + 1; }
+  if (!r.gelesen) x.push('nicht gelesen: ' + r.grund); else { const k = Array(8).fill(0); r.kette.forEach(g => { k[g.nr] = g.min; }); if (!e.auch.includes(k.join())) x.push(`Bahnhöfe: erwartet ${e.glied.slice(1)} gerechnet ${k.slice(1)}`); }
+  if (r.gelesen && art === 'ausfall') { const J = O.minute(...f.jetzt), tage = []; for (let t = von; t <= bis; t = O.plus(t, 1)) tage.push(t); const f2 = { ...f, leute: { ...f.leute, [wer]: { ...f.leute[wer], weg: [...(f.leute[wer].weg || []), ...tage] } } }, N = Object.fromEntries(P.map((q, i) => [K0.p[i], q]));   /* kein Vorschlag darf die ausgefallene Person woanders einsetzen oder eine Regel verletzen */
+    for (const o of r.opt || []) O.pruefe(f2, Object.fromEntries((o.wahl || []).map(q => [back[q.id], { neu: q.bes.map(b => N[b.p]) }]))).filter(y => !x.includes(y)).forEach(y => x.push(y)); void J; }
+  if (x.length) { console.log('FALSCH Nr.', nr, x.join(' · ')); if (process.env.ZEIG) console.log(JSON.stringify(f), JSON.stringify(ev), JSON.stringify(e)); } else gut++;
+}
+console.log(`${gut} von ${N} zufälligen Ereignissen gleich · davon ${mit} mit verlorenen Stunden`, sum); process.exit(gut === N ? 0 : 1);

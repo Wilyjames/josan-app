@@ -139,6 +139,7 @@ motoren-wissen.js
 ruhe.js
 motoren-vorn.js
 ziel-plan.js
+motoren-klar.js
 dossier-stadt.js
 smart-stadt.js
 empfohlen.js

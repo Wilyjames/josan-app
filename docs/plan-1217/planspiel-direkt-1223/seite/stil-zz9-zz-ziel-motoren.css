@@ -1,0 +1,7 @@
+/* ==== Die acht anderen Motoren (motoren-klar.js): dieselbe Form wie „Vom Ziel zum Plan“ (stil-zz9-zz-ziel.css). Nur, was dazukommt. ==== */
+#tafelR .zp.mk .mk-a{margin:10px 0 0;color:var(--txt);font-size:16.5px;line-height:24px;font-weight:500;overflow-wrap:anywhere}
+.mk .mvfall{margin:12px 0 0}
+.mk-s{margin-top:18px;padding:14px 16px 16px;border-radius:16px;background:var(--p2)}
+#tafelR .zp.mk .mk-n{margin:0 0 14px;display:grid;gap:3px;font-size:15.5px;line-height:21px;color:var(--txt)}.mk-n b{font-weight:600}.mk-n small{font-size:13px;line-height:18px;color:var(--txt3)}
+#tafelR .zp.mk .mk-s .loes{margin:0;padding:0;background:none;border:0}.mk-k{display:grid}
+@media(max-width:950px){#tafelR .zp.mk .mk-a{font-size:16px;line-height:23px}.mk-s{margin-top:14px;padding:12px 14px 14px}}
