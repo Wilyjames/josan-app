@@ -63,6 +63,11 @@ describe("Der Zwilling löst · Lohn", () => {
     expect(H.tat[0][1]).toEqual([["a", 660]]); expect(r.getan).toEqual([id]); await T[r.zurueck.porte](r.zurueck.args, LO); expect(H.tat.at(-1)).toEqual(["abrechnungWeg", "a", "ab-a"]);
     const x = await T.lohnStundenEntscheiden({ dinge: ["kompass:lohn_ist_abweichung:alle"], wahl: "ist" }, LO); expect(x.getan).toEqual([]); expect(x.nicht).toHaveLength(2); expect(x.text).toContain("Bei 1 Schicht die Ist-Stunden übernommen"); expect(x.text).toContain("2 Schichten bleiben offen");
   });
+  it("Nachfragen steht nur da, wo jemand antworten kann ; nicht gelesen : der Knopf bleibt", async () => {
+    const stunden = [fall("a"), fall("b")], je = ["a", "b"].map((x) => `kompass:lohn_ist_abweichung:sid-${x}`), kann = (m, dinge) => lohnLoesenTueren({ ...haus({ stunden }), ...m }).lohnNachfragenKann({ dinge }, LO);
+    expect(await kann({ ohneKonto: async () => ["ma-a"] }, je)).toEqual([je[1]]); expect(await kann({ ohneKonto: async () => ["ma-a"] }, ["kompass:lohn_ist_abweichung:alle"])).toEqual(["kompass:lohn_ist_abweichung:alle"]); expect(await kann({ ohneKonto: async () => ["ma-a", "ma-b"] }, je)).toEqual([]);
+    expect(await kann({ ohneKonto: async () => null }, je)).toBe(null); expect(await kann({ ohneKonto: async () => { throw new Error("weg"); } }, je)).toBe(null); expect(Array.isArray(await kann({ monat: async () => null }, je))).toBe(false);
+  });
   it("Plan übernehmen schreibt die Minuten des Plans ; Nachfragen geht an die Person dieser Schicht", async () => {
     const H = haus({ stunden: [fall("a"), fall("b", { monat: "2026-11" })] }), T = lohnLoesenTueren(H); await T.lohnStundenEntscheiden({ dinge: ["gruppe:lohn_ist_abweichung|2026-12"], wahl: "plan" }, LO); expect(H.tat[0][1]).toEqual([["a", 600]]);
     const r = await T.lohnStundenNachfragen({ dinge: ["kompass:lohn_ist_abweichung:sid-b"] }, LO); expect(anfragen(H).map((a) => a.an[0])).toEqual(["ma:ma-b"]); expect(r.text).toContain("1 Person nach ihren Zeiten gefragt"); expect((await T.lohnStundenNachfragen({ dinge: ["kompass:lohn_ist_abweichung:weg"] }, LO)).text).toContain("schon entschieden");

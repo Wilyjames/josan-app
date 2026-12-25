@@ -679,8 +679,8 @@
   },
   {
    "autres_lieux": [
-    "src/modules/tagesbericht/components/TagEditor.jsx:414",
-    "src/modules/tagesbericht/components/TagEditor.jsx:501"
+    "src/modules/tagesbericht/components/TagEditor.jsx:444",
+    "src/modules/tagesbericht/components/TagEditor.jsx:531"
    ],
    "suivants": [
     "tagesbericht.vorschlagHerkunftSetzen",
@@ -709,7 +709,7 @@
      "cible": "tagesbericht_tag_schreiben → tagesbericht_tage / tagesbericht_eintraege (version + 1)"
     }
    ],
-   "ecran": "TagEditor src/modules/tagesbericht/components/TagEditor.jsx:414",
+   "ecran": "TagEditor src/modules/tagesbericht/components/TagEditor.jsx:444",
    "bouton": "« Speichern » / « Tag fertig » / sauvegarde après pause (TagEditor.jsx:583)",
    "declencheur": "clic | événement:pause de saisie (minuterie TagEditor.jsx:583)",
    "profil": "mitarbeiter",
@@ -3577,15 +3577,15 @@
   },
   {
    "was": "Échelle du Netz : élément de paie plafonné à 0, élément protégé (person, signatur, kunde, geld, irreversibel, extra, plan, neu) à 1, sinon 3",
-   "beleg": "src/modules/tagesbericht/netzSteuerung.js:64"
+   "beleg": "src/modules/tagesbericht/netzSteuerung.js:63"
   },
   {
    "was": "Zurücksetzen : une ligne de niveau née après la version visée redescend à 1 (paie 0)",
-   "beleg": "src/modules/tagesbericht/netzSteuerung.js:298"
+   "beleg": "src/modules/tagesbericht/netzSteuerung.js:297"
   },
   {
    "was": "Standardstufe globale ≤ 1 ; 2/3 seulement par élément (et 3 par défaut seulement pour les éléments classés « frei » sous la décision du 02.12)",
-   "beleg": "src/modules/tagesbericht/netzSteuerung.js:228"
+   "beleg": "src/modules/tagesbericht/netzSteuerung.js:227"
   }
  ],
  "stufen_befunde": [

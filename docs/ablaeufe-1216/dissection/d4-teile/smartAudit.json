@@ -1604,7 +1604,7 @@
     "src/modules/audit/components/QmUebersicht.jsx:143",
     "src/modules/audit/components/QmUebersicht.jsx:147",
     "src/modules/audit/components/QmUebersicht.jsx:268",
-    "src/modules/audit/components/QmUebersicht.jsx:270",
+    "src/modules/audit/components/QmUebersicht.jsx:268",
     "src/modules/audit/nachfassenRepository.js:119",
     "src/modules/audit/nachfassenRepository.js:159",
     "src/modules/audit/nachfassenRepository.js:166"
@@ -2030,7 +2030,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:797)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:834)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -2097,7 +2097,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:706) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:741) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -2614,7 +2614,7 @@
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1678)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1681)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -2673,7 +2673,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:1678 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
+    "heute": "src/lib/entscheidungen.js:1681 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
     "brancher": "allumer qm:nk_bewertung_offen par défaut et faire lire la règle par un moteur qui lance l'évaluation proposée"
    },
    "signal_aus": [
@@ -2706,7 +2706,7 @@
    "domaene": "terrain",
    "regler": {
     "wo": [
-     "src/lib/entscheidungen.js:1650 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
+     "src/lib/entscheidungen.js:1653 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
      "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)"
     ],
     "granularite": "aucun"
@@ -2766,7 +2766,7 @@
       "akteur": "autopilot",
       "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
-      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1678) + Verlauf",
+      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1681) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
      },
      "stufen": {
@@ -2777,7 +2777,7 @@
       "5": "apprendre la gravité à partir des évaluations passées"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:1678 (règle nk_bewertung_offen, sous clé)",
+      "1": "src/lib/entscheidungen.js:1681 (règle nk_bewertung_offen, sous clé)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -3586,7 +3586,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "« Dossier öffnen » sur une phrase de Wily (bande ou Lage)",
-    "ou": "src/modules/smart/components/JosanBand.jsx:98"
+    "ou": "src/modules/smart/components/JosanBand.jsx:103"
    },
    "erkennung": {
     "heute": "src/legacy/App.jsx:4902 (anlegen au clic, sur une entscheidung déjà dans la file)",
@@ -3990,10 +3990,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:706"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:741"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:706 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:741 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -4029,7 +4029,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:706",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:741",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -4038,7 +4038,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:706 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:741 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -4433,336 +4433,336 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMeldungMitarbeiter",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMeldungMitarbeiter",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMeldungMitarbeiter",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 3,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkBewertungQm",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 3,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkMassnahmeEinsatz",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkWirksamkeitQm",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkWirksamkeitQm",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkWirksamkeitQm",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkWirksamkeitQm",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkAbschlussTl",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkAbschlussTl",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkAbschlussTl",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkAbschlussTl",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkAbschlussTl",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkAbschlussTl",
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkAbschlussTl",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkAbschlussTl",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkAbschlussTl",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkAbschlussTl",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkErklaerungMa",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkErklaerungMa",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkErklaerungMa",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.nkErklaerungMa",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:63) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.audit.qmNachfassen",
@@ -5014,385 +5014,385 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 3,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 3,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 4,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 4,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 4,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 5,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 5,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 5,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 5,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierFall",
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierAbgleich",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierAbgleich",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierAbgleich",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.dossierAbgleich",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.bilanzWochenbild",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.bilanzWochenbild",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.bilanzWochenbild",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.bilanzWochenbild",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.kiSchalter",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.kiSchalter",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.kiSchalter",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.kiSchalter",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.kiSchalter",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.relaisFrage",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.relaisFrage",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.relaisFrage",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.relaisFrage",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.relaisAntwort",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.relaisAntwort",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.relaisAntwort",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.relaisAntwort",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.relaisAntwort",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.radarAblage",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.radarAblage",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.radarAblage",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.radarAblage",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.woerterbuch",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.woerterbuch",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.woerterbuch",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.woerterbuch",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   },
   {
    "ablauf": "D4.smart.woerterbuch",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:63) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   }
  ],
  "schutz": [

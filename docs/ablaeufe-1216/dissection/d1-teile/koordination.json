@@ -520,13 +520,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:927",
+          "ou": "src/modules/koordination/repository.js:930",
           "quoi": "aufgabeGeloeschtNotif an zugewiesenVon",
           "devrait": false
         },
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:933",
+          "ou": "src/modules/koordination/repository.js:936",
           "quoi": "Rückmeldungs-/Status-/Erinnerungs-Glocken zurückgezogen",
           "devrait": false
         },
@@ -701,7 +701,7 @@
       "titre_de": "Bericht der Abteilung hochmelden",
       "appels": [
         "src/modules/koordination/hooks.js:112",
-        "src/modules/koordination/repository.js:1388"
+        "src/modules/koordination/repository.js:1391"
       ],
       "ecrit": [
         {
@@ -741,13 +741,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1424",
+          "ou": "src/modules/koordination/repository.js:1427",
           "quoi": "berichtGemeldetNotifs an die Leser (chefin, master, teamleiter)",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1405",
+          "ou": "src/modules/koordination/repository.js:1408",
           "quoi": "bericht_erstellt / bericht_geaendert",
           "devrait": false
         }
@@ -762,7 +762,7 @@
         "src/modules/koordination/components/GfCockpit.jsx:816",
         "src/modules/koordination/hooks.js:125",
         "src/modules/koordination/hooks.js:120",
-        "src/modules/koordination/repository.js:1604"
+        "src/modules/koordination/repository.js:1607"
       ],
       "ecrit": [
         {
@@ -785,7 +785,7 @@
         "koordination.berichtAnlageNachreichen"
       ],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1475 (berichte_lesen) (torWache je src/modules/koordination/repository.js:2062) + src/modules/koordination/logic.js:830 (darfBerichteLesen)",
+      "droit": "src/lib/roles.js:1475 (berichte_lesen) (torWache je src/modules/koordination/repository.js:2065) + src/modules/koordination/logic.js:830 (darfBerichteLesen)",
       "peutAussi": [
         "master",
         "chefin",
@@ -794,13 +794,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1613",
+          "ou": "src/modules/koordination/repository.js:1616",
           "quoi": "berichtGelesenNotif (Empfangsbestätigung) an den Autor, nur beim ersten Öffnen",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1605",
+          "ou": "src/modules/koordination/repository.js:1608",
           "quoi": "bericht_gelesen_markiert",
           "devrait": false
         }
@@ -815,7 +815,7 @@
         "src/modules/koordination/components/GfCockpit.jsx:823",
         "src/modules/koordination/components/BerichtLeser.jsx:316",
         "src/modules/koordination/hooks.js:119",
-        "src/modules/koordination/repository.js:1546"
+        "src/modules/koordination/repository.js:1549"
       ],
       "ecrit": [
         {
@@ -843,13 +843,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1555",
+          "ou": "src/modules/koordination/repository.js:1558",
           "quoi": "berichtGelesenNotif an den Autor beim ersten Kontakt",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1547",
+          "ou": "src/modules/koordination/repository.js:1550",
           "quoi": "bericht_status",
           "devrait": false
         }
@@ -863,7 +863,7 @@
         "src/modules/koordination/components/TeamleiterBereich.jsx:246",
         "src/modules/koordination/components/GfCockpit.jsx:873",
         "src/modules/koordination/hooks.js:115",
-        "src/modules/koordination/repository.js:1446"
+        "src/modules/koordination/repository.js:1449"
       ],
       "ecrit": [
         {
@@ -890,7 +890,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1449",
+          "ou": "src/modules/koordination/repository.js:1452",
           "quoi": "bericht_archiviert",
           "devrait": false
         }
@@ -903,7 +903,7 @@
         "src/modules/koordination/components/TeamleiterBereich.jsx:260",
         "src/modules/koordination/components/GfCockpit.jsx:888",
         "src/modules/koordination/hooks.js:116",
-        "src/modules/koordination/repository.js:1474"
+        "src/modules/koordination/repository.js:1477"
       ],
       "ecrit": [
         {
@@ -930,7 +930,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1475",
+          "ou": "src/modules/koordination/repository.js:1478",
           "quoi": "bericht_wiederhergestellt mit Grund",
           "devrait": false
         }
@@ -942,7 +942,7 @@
       "appels": [
         "src/modules/koordination/components/GfCockpit.jsx:859",
         "src/modules/koordination/hooks.js:128",
-        "src/modules/koordination/repository.js:1732"
+        "src/modules/koordination/repository.js:1735"
       ],
       "ecrit": [
         {
@@ -967,7 +967,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1733",
+          "ou": "src/modules/koordination/repository.js:1736",
           "quoi": "bericht_geloescht mit Grund",
           "devrait": false
         },
@@ -989,7 +989,7 @@
         "src/modules/koordination/components/TeamleiterBereich.jsx:277",
         "src/modules/koordination/components/GfCockpit.jsx:913",
         "src/modules/koordination/hooks.js:126",
-        "src/modules/koordination/repository.js:1667"
+        "src/modules/koordination/repository.js:1670"
       ],
       "ecrit": [
         {
@@ -1010,7 +1010,7 @@
       "declencheur": "clic",
       "suivants": [],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1475 (berichte_lesen) (torWache je src/modules/koordination/repository.js:2062) + src/modules/koordination/logic.js:1348 (darfAnlageNachreichen)",
+      "droit": "src/lib/roles.js:1475 (berichte_lesen) (torWache je src/modules/koordination/repository.js:2065) + src/modules/koordination/logic.js:1348 (darfAnlageNachreichen)",
       "peutAussi": [
         "master",
         "chefin",
@@ -1019,13 +1019,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1674",
+          "ou": "src/modules/koordination/repository.js:1677",
           "quoi": "berichtAnlageNachgereichtNotifs an Leser/Autor",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1668",
+          "ou": "src/modules/koordination/repository.js:1671",
           "quoi": "bericht_anlage_nachgereicht",
           "devrait": false
         }
@@ -1040,7 +1040,7 @@
         "src/modules/koordination/components/TeamleiterBereich.jsx:280",
         "src/modules/koordination/components/GfCockpit.jsx:916",
         "src/modules/koordination/hooks.js:127",
-        "src/modules/koordination/repository.js:1703"
+        "src/modules/koordination/repository.js:1706"
       ],
       "ecrit": [
         {
@@ -1079,7 +1079,7 @@
       "signaux": [
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1704",
+          "ou": "src/modules/koordination/repository.js:1707",
           "quoi": "bericht_anlage_archiviert",
           "devrait": false
         }
@@ -1181,9 +1181,9 @@
       "appels": [
         "src/modules/koordination/components/TeamleiterBereich.jsx:1327",
         "src/modules/koordination/hooks.js:106",
-        "src/modules/koordination/repository.js:1017",
-        "src/modules/koordination/repository.js:2189",
-        "src/modules/koordination/repository.js:2200"
+        "src/modules/koordination/repository.js:1020",
+        "src/modules/koordination/repository.js:2192",
+        "src/modules/koordination/repository.js:2203"
       ],
       "ecrit": [
         {
@@ -1204,7 +1204,7 @@
         "koordination.zielLoeschen"
       ],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1569 (ziele) (torWache je src/modules/koordination/repository.js:2061) ; serveur supabase/migrations/20261031160200_c15_e18_schreibmatrix_luecken.sql:138",
+      "droit": "src/lib/roles.js:1569 (ziele) (torWache je src/modules/koordination/repository.js:2064) ; serveur supabase/migrations/20261031160200_c15_e18_schreibmatrix_luecken.sql:138",
       "peutAussi": [
         "master",
         "chefin"
@@ -1212,31 +1212,31 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1048",
+          "ou": "src/modules/koordination/repository.js:1051",
           "quoi": "zielZugewiesenNotif an die Abteilung",
           "devrait": false
         },
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1055",
+          "ou": "src/modules/koordination/repository.js:1058",
           "quoi": "alte Abteilung: Glocke zurückgezogen",
           "devrait": false
         },
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:2200",
+          "ou": "src/modules/koordination/repository.js:2203",
           "quoi": "mehrere Empfänger: sendeAlle (Abteilungen, MA, Dispo-Personal)",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1030",
+          "ou": "src/modules/koordination/repository.js:1033",
           "quoi": "ziel_angelegt / ziel_geaendert",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:2190",
+          "ou": "src/modules/koordination/repository.js:2193",
           "quoi": "ziel_angelegt (mehrere Empfänger)",
           "devrait": false
         }
@@ -1249,7 +1249,7 @@
       "appels": [
         "src/modules/koordination/components/MeineZiele.jsx:252",
         "src/modules/koordination/hooks.js:109",
-        "src/modules/koordination/repository.js:1097"
+        "src/modules/koordination/repository.js:1100"
       ],
       "ecrit": [
         {
@@ -1289,13 +1289,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1107",
+          "ou": "src/modules/koordination/repository.js:1110",
           "quoi": "zielRueckmeldungNotif an den Poseur (bitte prüfen)",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1100",
+          "ou": "src/modules/koordination/repository.js:1103",
           "quoi": "ziel_gemeldet",
           "devrait": false
         }
@@ -1309,7 +1309,7 @@
         "src/modules/koordination/components/TeamleiterBereich.jsx:1359",
         "src/modules/koordination/components/TeamleiterBereich.jsx:1351",
         "src/modules/koordination/hooks.js:110",
-        "src/modules/koordination/repository.js:1197"
+        "src/modules/koordination/repository.js:1200"
       ],
       "ecrit": [
         {
@@ -1334,19 +1334,19 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1230",
+          "ou": "src/modules/koordination/repository.js:1233",
           "quoi": "zielZugewiesenNotif (Urteil) an die Abteilung",
           "devrait": false
         },
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1240",
+          "ou": "src/modules/koordination/repository.js:1243",
           "quoi": "Rückmeldungs-Glocke zurückgezogen",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1211",
+          "ou": "src/modules/koordination/repository.js:1214",
           "quoi": "ziel_status_geaendert → erreicht",
           "devrait": false
         }
@@ -1360,7 +1360,7 @@
         "src/modules/koordination/components/TeamleiterBereich.jsx:1365",
         "src/modules/koordination/components/TeamleiterBereich.jsx:1351",
         "src/modules/koordination/hooks.js:110",
-        "src/modules/koordination/repository.js:1197"
+        "src/modules/koordination/repository.js:1200"
       ],
       "ecrit": [
         {
@@ -1387,13 +1387,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1230",
+          "ou": "src/modules/koordination/repository.js:1233",
           "quoi": "zielZugewiesenNotif (Urteil, Nachbesserung) an die Abteilung",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1211",
+          "ou": "src/modules/koordination/repository.js:1214",
           "quoi": "ziel_unzureichend mit Grund",
           "devrait": false
         }
@@ -1406,7 +1406,7 @@
         "src/modules/koordination/components/TeamleiterBereich.jsx:1280",
         "src/modules/koordination/components/TeamleiterBereich.jsx:1351",
         "src/modules/koordination/hooks.js:110",
-        "src/modules/koordination/repository.js:1197"
+        "src/modules/koordination/repository.js:1200"
       ],
       "ecrit": [
         {
@@ -1431,13 +1431,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1230",
+          "ou": "src/modules/koordination/repository.js:1233",
           "quoi": "zielZugewiesenNotif (Urteil) an die Abteilung ; sonst zielGesendetNotif an die Adresse",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1211",
+          "ou": "src/modules/koordination/repository.js:1214",
           "quoi": "ziel_status_geaendert",
           "devrait": false
         }
@@ -1452,7 +1452,7 @@
         "src/modules/koordination/components/TeamleiterBereich.jsx:1216",
         "src/modules/koordination/components/TeamleiterBereich.jsx:1204",
         "src/modules/koordination/hooks.js:111",
-        "src/modules/koordination/repository.js:1262"
+        "src/modules/koordination/repository.js:1265"
       ],
       "ecrit": [
         {
@@ -1469,7 +1469,7 @@
       "declencheur": "clic",
       "suivants": [],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1569 (ziele) (torWache je src/modules/koordination/repository.js:2061)",
+      "droit": "src/lib/roles.js:1569 (ziele) (torWache je src/modules/koordination/repository.js:2064)",
       "peutAussi": [
         "master",
         "chefin"
@@ -1477,13 +1477,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1279",
+          "ou": "src/modules/koordination/repository.js:1282",
           "quoi": "Ziel-Glocken der Abteilung zurückgezogen",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1269",
+          "ou": "src/modules/koordination/repository.js:1272",
           "quoi": "ziel_geloescht mit Grund",
           "devrait": false
         },
@@ -1607,7 +1607,7 @@
         "src/modules/koordination/components/Entscheidungsfeld.jsx:658",
         "src/modules/koordination/components/GfCockpit.jsx:1240",
         "src/modules/koordination/hooks.js:131",
-        "src/modules/koordination/repository.js:1786"
+        "src/modules/koordination/repository.js:1789"
       ],
       "ecrit": [
         {
@@ -1634,13 +1634,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1796",
+          "ou": "src/modules/koordination/repository.js:1799",
           "quoi": "entscheidungGeschlossenNotif an den Besitzer des Fakts",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1787",
+          "ou": "src/modules/koordination/repository.js:1790",
           "quoi": "entscheidung_geschlossen",
           "devrait": false
         }
@@ -1652,7 +1652,7 @@
       "titre_de": "Geschlossene Entscheidung mit Grund zurücknehmen",
       "appels": [
         "src/modules/koordination/hooks.js:132",
-        "src/modules/koordination/repository.js:1961"
+        "src/modules/koordination/repository.js:1964"
       ],
       "ecrit": [
         {
@@ -1677,13 +1677,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1985",
+          "ou": "src/modules/koordination/repository.js:1988",
           "quoi": "entscheidungGeoeffnetNotif an den Besitzer",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1976",
+          "ou": "src/modules/koordination/repository.js:1979",
           "quoi": "entscheidung_wieder_geoeffnet",
           "devrait": false
         }
@@ -1695,7 +1695,7 @@
       "titre_de": "Fakt bis zu einem Datum vertagen",
       "appels": [
         "src/modules/koordination/hooks.js:135",
-        "src/modules/koordination/repository.js:1852"
+        "src/modules/koordination/repository.js:1855"
       ],
       "ecrit": [
         {
@@ -1722,13 +1722,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1858",
+          "ou": "src/modules/koordination/repository.js:1861",
           "quoi": "entscheidungVertagtNotif an den Besitzer",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1853",
+          "ou": "src/modules/koordination/repository.js:1856",
           "quoi": "entscheidung_vertagt",
           "devrait": false
         }
@@ -1740,7 +1740,7 @@
       "titre_de": "Fakt mit Grund ablehnen (bleibt offen)",
       "appels": [
         "src/modules/koordination/hooks.js:136",
-        "src/modules/koordination/repository.js:1904"
+        "src/modules/koordination/repository.js:1907"
       ],
       "ecrit": [
         {
@@ -1766,13 +1766,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1913",
+          "ou": "src/modules/koordination/repository.js:1916",
           "quoi": "entscheidungAbgelehntNotif an den Besitzer",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1905",
+          "ou": "src/modules/koordination/repository.js:1908",
           "quoi": "entscheidung_abgelehnt",
           "devrait": false
         }
@@ -1784,7 +1784,7 @@
       "titre_de": "Vertagung/Ablehnung mit Grund zurücknehmen",
       "appels": [
         "src/modules/koordination/hooks.js:137",
-        "src/modules/koordination/repository.js:1935"
+        "src/modules/koordination/repository.js:1938"
       ],
       "ecrit": [
         {
@@ -1809,13 +1809,13 @@
       "signaux": [
         {
           "type": "cloche",
-          "ou": "src/modules/koordination/repository.js:1944",
+          "ou": "src/modules/koordination/repository.js:1947",
           "quoi": "entscheidungAufschubZurueckNotif an den Besitzer",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/koordination/repository.js:1937",
+          "ou": "src/modules/koordination/repository.js:1940",
           "quoi": "entscheidung_aufschub_zurueckgenommen",
           "devrait": false
         }
@@ -1826,9 +1826,9 @@
       "titre_de": "Gesehene Fakten des Morgen-Digest vermerken (Wiederkehr → Aufgabe)",
       "appels": [
         "src/modules/koordination/hooks.js:99",
-        "src/modules/koordination/repository.js:2221",
-        "src/modules/koordination/repository.js:2231",
-        "src/modules/koordination/repository.js:2253"
+        "src/modules/koordination/repository.js:2224",
+        "src/modules/koordination/repository.js:2234",
+        "src/modules/koordination/repository.js:2256"
       ],
       "ecrit": [
         {
@@ -2316,7 +2316,7 @@
     {
       "id": "koordination.demoSeed",
       "appels": [
-        "src/modules/koordination/repository.js:2163"
+        "src/modules/koordination/repository.js:2166"
       ],
       "raison": "démo : seedeDemoKoordination écrit les todos/ziele/berichte de démonstration (App.jsx:1473/3009)"
     }
@@ -2343,8 +2343,8 @@
     },
     {
       "appels": [
-        "src/modules/koordination/repository.js:2166",
-        "src/modules/koordination/repository.js:2236",
+        "src/modules/koordination/repository.js:2169",
+        "src/modules/koordination/repository.js:2239",
         "src/modules/koordination/hooks.js:59"
       ],
       "raison": "invalidateQueries : rafraîchissement du cache react-query, pas une écriture"
@@ -2363,7 +2363,7 @@
     },
     {
       "appels": [
-        "src/modules/koordination/wiederkehrMelden1223.js:75"
+        "src/modules/koordination/wiederkehrMelden1223.js:76"
       ],
       "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)"
     }
