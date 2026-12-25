@@ -14,14 +14,15 @@ import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { tauschPlaetze } from "../../lib/assistent/planTausch.js";
+import { anHaus } from "../../lib/assistent/kolonneSatz1224.js";
 import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const klein = (v) => txt(v).toLowerCase();
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const worte = (s) => klein(s).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
-export const GRUPPE = Object.freeze({ PERSONEN: "personen", UNBESTAETIGT: "unbestaetigt", NACHWEIS: "nachweis", TEAM: "team", TAUSCH: "tausch" });
-const ANSICHT = Object.freeze({ unbestaetigt: "unbest", nachweis: "dokumente", team: "plan" });
+export const GRUPPE = Object.freeze({ PERSONEN: "personen", UNBESTAETIGT: "unbestaetigt", NACHWEIS: "nachweis", TEAM: "team", ALLE: "alle", TAUSCH: "tausch" });
+const ANSICHT = Object.freeze({ unbestaetigt: "unbest", nachweis: "dokumente", team: "plan", alle: "plan" });
 export const ERINNERT_TUER = "bestaetigungErinnert";
 const ZU_VIELE = 200;
 
@@ -133,6 +134,7 @@ export function gruppeAusSatz(satz, lesart) {
   const k = kopf(satz);
   if (ALLE.test(k) && UNBEST.test(satz)) return GRUPPE.UNBESTAETIGT;
   if (ALLE.test(k) && /\b(nachweis\S*|schein\S*|dokument\S*)\b/iu.test(satz)) return GRUPPE.NACHWEIS;
+  if (anHaus(satz)) return GRUPPE.ALLE;   // S5 24.12.2026 : « Schick allen eine Nachricht: … », sans équipe : toutes les personnes actives, leurs noms sur la carte avant le « Ja »
   if (lesart && txt(lesart.ort) && (ALLE.test(k) || /\bteam\b/iu.test(k))) return GRUPPE.TEAM;
   return null;
 }
@@ -222,6 +224,9 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
     leute = a.filter(Array.isArray).flat().filter((x) => x && txt(x.person)).map((x) => ({ name: txt(x.person), maId: txt(x.maId) }));
     if (!leute.length) return halt("Kein Nachweis mit einer Person steht gerade an.");
     text = text || "Bitte bring deine Nachweise auf den neuen Stand.";
+  } else if (g.art === GRUPPE.ALLE) {
+    leute = leuteVon(welt).filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten && !m.deletedAt).map((m) => ({ name: txt(m.name), maId: txt(m.id) }));
+    if (!leute.length) return halt("Die Mitarbeiter sind nicht gelesen. Es wird nichts gesendet.");
   } else if (g.art === GRUPPE.TEAM) {
     const iso = tagIso(l.zeit, welt, jetzt) || berlinTag(jetzt);
     zeilen.push(["Baustelle", txt(l.ort)], ["Einsatztag", anzeigeTag(iso)]);

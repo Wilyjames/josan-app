@@ -62,7 +62,7 @@ describe("AUD-BACK-G6-028 · le bloc g6:drossel des fonctions", async () => {
     expect(block(KI)).toBe(block(KL));
     expect(KI).not.toMatch(/zaehler\.get\(u\.user\.id\)/);
     expect(KL).not.toMatch(/zaehler\.get\(u\.user\.id\)/);
-    expect(lies("assistent-ki")).not.toMatch(/drossel/i);   // 24.12.2026, ordre du Chef : plus de plafond pour Wily
+    expect(lies("assistent-ki")).not.toMatch(/drosselErlaubt|edge_drossel_zaehlen/);   // 24.12.2026, ordre du Chef : plus de plafond par personne pour Wily ; 25.12. : seulement une borne du jour sur la base de TEST
     expect(KL).toContain('drosselErlaubt(admin, u.user.id, "kartenlink", PLAFOND, zaehler, jetzt, FENSTER_MS)');
   });
   it("② deux instances (deux Map) partagent la limite par la base", async () => {
