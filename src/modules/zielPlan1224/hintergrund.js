@@ -30,7 +30,7 @@ export function wegeAus(anfahrt, stand) {
  * @param ausfall () une seule fois, si le Worker n'a pas rendu le résultat entier
  * @returns () => void   arrête tout
  */
-export function schritteImHintergrund(stand, { heute, ziel = {}, rolle = null, anfahrt = null, lehren = null } = {}, je, ausfall) {
+export function schritteImHintergrund(stand, { heute, ziel = {}, rolle = null, anfahrt = null, lehren = null, erfahrung = null } = {}, je, ausfall) {
   let w = null, uhr = null, aus = false;
   const zu = () => { aus = true; clearTimeout(uhr); if (w) try { w.terminate(); } catch { /* déjà parti */ } w = null; };
   const weg = () => { if (aus) return; zu(); ausfall(); };
@@ -40,7 +40,7 @@ export function schritteImHintergrund(stand, { heute, ziel = {}, rolle = null, a
     w = fabrik(); wach();
     w.onmessage = (e) => { if (aus) return; const d = e.data || {}; if (d.fehler || !d.wert) { weg(); return; } if (d.wert.fertig) zu(); else wach(); je(d.wert); };
     w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); weg(); }; w.onmessageerror = weg;
-    w.postMessage({ stand, o: { heute, uhrJetzt: uhrVon(heute), ziel, rolle, lehren: Array.isArray(lehren) ? lehren.map((l) => (lehreMeine(l) ? { ...l, meine: true } : l)) : null }, betraege: betraegeDarf(rolle) === true, wege: wegeAus(anfahrt, stand), karte: { ...readFromKarte() }, werkzeuge: Object.keys(v2Werkzeuge()) });
+    w.postMessage({ stand, o: { heute, uhrJetzt: uhrVon(heute), ziel, rolle, erfahrung, lehren: Array.isArray(lehren) ? lehren.map((l) => (lehreMeine(l) ? { ...l, meine: true } : l)) : null }, betraege: betraegeDarf(rolle) === true, wege: wegeAus(anfahrt, stand), karte: { ...readFromKarte() }, werkzeuge: Object.keys(v2Werkzeuge()) });
   } catch (e) { console.warn("[ziel] ohne Worker gerechnet", e); clearTimeout(uhr); uhr = setTimeout(weg, 0); }
   return zu;
 }

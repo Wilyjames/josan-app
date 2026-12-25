@@ -22,7 +22,7 @@ describe("Antworten im Büro", () => {
     expect(kopf("welche fahrt ist nicht in ordnung", "fahrgemeinschaft")).toBe("In den nächsten 7 Tagen: 1 von 1 Fahrt hat ein Problem."); expect(kopf("haben alle die fahrten bestätigt", "fahrgemeinschaft")).toContain("Ja, die Fahrt ist bestätigt");
   });
   it("Jahr, Monat und Sprit : die Zeit der Frage zählt", () => {
-    expect(kopf("was kosten alle häuser im jahr", "unterkunft")).toBe("Im Jahr kostet die Unterkunft 12.000,00 €, bei der Miete von heute."); expect(kopf("wie teuer war der sprit im dezember", "kraftstoff")).toBe("Dezember 2026: Getankt für 75,00 €, 3 Mal."); expect(kopf("was fehlt für dezember", "lohn")).toContain("halten den Abschluss auf");
+    expect(kopf("was kosten alle häuser im jahr", "unterkunft")).toBe("Im Jahr kostet die Unterkunft 12.000,00 €, bei der Miete von heute."); expect(kopf("wie teuer war der sprit im dezember", "kraftstoff")).toBe("Dezember 2026, bis heute: Getankt für 75,00 €, 3 Mal."); expect(kopf("was fehlt für dezember", "lohn")).toContain("halten den Abschluss auf");
   });
   it("wer eine Fahrt absagt, sagt sie nur für die genannte Person ab", () => {
     const o = (q) => hausFahrtOrdre(q, { welt: welt(), kontext: { drole: "fahrgemeinschaft" } }); expect(o("fahrt max muster morgen absagen")).toBe("Lösch die Fahrt von Max Muster morgen"); expect(o("die fahrt fällt morgen aus")).toBe("Lösch die Fahrt morgen");

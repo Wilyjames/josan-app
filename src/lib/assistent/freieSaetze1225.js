@@ -59,6 +59,30 @@ const ZEILEN = [
   ["pers-f15", [PERSON, "angefangen|eingetreten|eingestellt|dazugekommen|eintritt|eintrittsdatum", "wann|seit|datum|eintritt|eintrittsdatum"], "schicht|heute|gestern"],
   ["pers-f9", ["wie ?viele?", "angestellt|beschaftigt|festangestellt"], "kunde|teilzeit|minijob"],
   ["pers-f38", [KLEID, "xs|s|m|l|xl|xxl|xxxl|3xl|4xl|3[6-9]|4\\d|5\\d|grosse", "da|dahaben|haben|gibt|lager|vorratig|noch"], `bekommt|gib|${PERSON}|ausgeben|brauche`, { frage: true }],
+  // S1 25.12, in der App gemessen : eine Frage ging an den falschen Leser oder klang wie ein Auftrag
+  ["unt-f10", ["welche\\w*", "haus|unterkunft|pension|wohnung", "teuer\\w*|gunstigste\\w*|billigste\\w*"], "nacht|person|personen|mann|baustelle|leute", { vor: true }],
+  ["fg-f1", ["^ wer", "fahrt|fahren", "nach", ORT], "bus|kombi|kastenwagen|kleinwagen|antrag", { vor: true }],
+  ["ln-f7", ["ln|lns|leistungsnachweise?", "ungepruft\\w*|nicht gepruft|noch prufen|zu prufen"], ORT, { vor: true }],
+  ["qm-f14", ["beina?h\\w*unfall\\w*|beinahe unfall\\w*", "gemeldet|gab|gibt|hatten|war"], "ich|mir", { nur: ["qm", "chefin", "master"], statt: [/^.*?(?=(?:dies|heute|letzte|diese|im |die woche)|$)/iu, "neue Abweichungen "], vor: true, frage: true }],
+  ["ln-f1", ["^ wer", "ln|lns|leistungsnachweise?", "nicht|keine?n?", "abgegeben|eingereicht|geschickt|hochgeladen"], "kunde|unterschrieben", { vor: true }],
+  ["sys-f20", ["konten|konto|zugang|zugange", "nicht\\w* mehr|nich mehr|ausgeschieden|ausgetreten|weg sind|gegangen"], "", { nur: ["master", "chefin"], statt: [/^.*$/u, "ausgeschieden mit Konto"], vor: true }],
+  ["sys-f20", [PERSON, "konto|benutzerkonto", "rolle|rechte|profil"], "gib|nimm", { nur: ["master", "chefin"], vor: true }],
+  ["koo-f4", ["was|welche", "muss|soll", "ich", "entscheiden"], "antrag|antrage|tank\\w*", { nur: ["chefin"], vor: true }],
+  ["pers-f20", ["unbezahlte?[rnms]?", "abwesenheit\\w*|frei|abwesend"], "rechnung\\w*", { vor: true }],
+  ["frei-f7", ["wie ?viele?|wieviele?", "leute|mitarbeiter", "haben wir|gibt es bei uns", "gerade|grad|zur zeit|aktuell|zurzeit|$"], `${TAG}|${ORT}|frei|krank|urlaub|plan|einsatz|geplant|abwesend|konto`, { nur: ["lohn"], vor: true }],
+  ["pers-f9", ["wie ?viele?|wieviele?", "leute|mitarbeiter", "haben wir|gibt es bei uns", "gerade|grad|zur zeit|aktuell|zurzeit|$"], `${TAG}|${ORT}|frei|krank|urlaub|plan|einsatz|geplant|abwesend|konto|dezember|november|januar|unter vertrag`, { nur: ["chefin", "master", "verwaltung", "teamleiter", "einsatzleiter"], vor: true }],
+  ["pers-f7", ["psa|schutzausrustung|schutzkleidung|kleidung", "bestellung|bestellungen|bestellt", "offen|offene|offenen|laufen"], "", { nur: ["verwaltung", "chefin", "master"], vor: true }],
+  ["mat-f3", ["reicht|reichen|genug", "das material|unser material"], "", { vor: true }],
+  ["wi-f35", ["wie ?viele?|wieviele?", "ist stunden"], `${PERSON}|nachweis`, { nur: ["statistiker", "chefin", "master"], vor: true }],
+  ["plan-f13", ["wie ?viele?|wieviele?", "einsatze|schichten", "haben wir|gibt es", `${TAG}`], "auto|autos|wagen|offen|frei|bestatigt", { vor: true }],
+  ["nb-f6", ["wie ?viel|was|wieviel", PERSON, "freigegeben|genehmigt"], "", { nur: ["kraftstoff"], vor: true }],
+  ["plan-f22", ["eingecheckt|eingestempelt", "nicht|wer|schon"], "", { vor: true }],
+  ["plan-f31", ["welche\\w*|wo", "baustelle\\w*|muss ich", "nachfassen|nachhaken"], "", { vor: true, frage: true }],
+  ["fz-f20", [AUTO, "schaden|steinschlag|kratzer|beule|delle|panne", "gemeldet|eingetragen", "ja oder nein|oder nicht|schon|\\?"], "ich|mir", { dazu: "schaden", vor: true, frage: true }],
+  ["wi-f30", ["nummer|rechnungsnummer", "letzten?|neuesten?", "rechnung|rechnungen"], "beleg|tank\\w*", { vor: true, frage: true }],
+  ["wi-f30", ["mahnung|mahnungen", "wann", "letzte mal|zuletzt|letztes mal"], "", { vor: true, frage: true }],
+  ["pro-f3", ["stunden", "sind wir|liegen wir", "im soll|uber dem soll|unter dem soll|soll"], "setz\\w*|ander\\w*", { vor: true, frage: true }],
+  ["koo-f7", ["stunden", "ln|leistungsnachweise?|nachweis|nachweise", "uberein\\w*|passen|stimmen|stimmt|gleich"], PERSON, { satz: "⇢koo-f7 lnstunden", nur: ["lnb", "chefin", "master"], vor: true }],
   // Aufgaben, Meldungen
   ["zw-f1", ["wartet|warten|liegt", "auf mich|bei mir|mein ja|meine freigabe", "alles|was|heute|noch"], "antrag|antrage|nachricht|freigaben|entscheidungen", { nur: ["chefin"] }],
   ["kom-f1", ["neues|neuigkeiten", "buro|chat|zentrale"], "auto|mitarbeiter"],
@@ -133,7 +157,7 @@ const DEUTSCH = /(?:^|\s)(?:der|die|das|den|dem|ist|sind|hat|haben|wer|was|wann|
 const denglisch = (t) => (DEUTSCH.test(t) && !ENGLISCH.test(t) ? DENGLISCH.reduce((x, [r, d]) => x.replace(r, d), t) : t);
 /** « Es tut mir leid, dass ich so spät noch frage, aber … », « Morgen Wily, … » : Höflichkeit und Gruß sind keine Zeit und kein Auftrag. */
 const HOEFLICH = [/^\s*(?:guten\s+)?(?:morgen|moin|morjen|abend|tag|servus|hallo|hey)[,!]?\s+(?:wily|josan)\b[,!:.]*\s+(?=\S+\s+\S)/iu, /^\s*(?:es tut mir leid|tut mir leid|entschuldig\p{L}*|verzeih\p{L}*|sorry|pardon)(?=[\s,])[^?]*?,\s*(?:aber\s+)?(?=(?:wer|was|wann|wo|wie|welche\p{L}*|ist|sind|hat|haben|gibt|kann|können|darf|muss|bis|ab|warum)\s)/iu, /^\s*(?:mir ist (?:gerade )?entfallen|ich (?:bin|bin mir) (?:gerade )?nicht sicher|der kunde möchte es genau wissen|ich weiß es nicht mehr)\s*,\s*(?=\S+\s+\S)/iu];
-const TAUSCH = [[/\b(?:dieses|das) jahr mehr als (?:fünf ?und ?zwanzig|25)\b/giu, "dieses Jahr mehr Umsatz als 2025"], [/\bzwischen (?:de[nr]?|die|da) jahr(?:e[nr]?)?(?![\p{L}])/giu, "zwischen den Jahren"], [/\b(?:seinen|ihren|den)\s+letzten\s+freien\s+tag\b/giu, "zuletzt frei"], [/\b(quartal)\b(.*)\b((?:zum|dem|mit dem|gegen das)\s+(?:ersten|zweiten|dritten|vierten))(?!\s+quartal)(?=$|[\s?.!,])/giu, "$1$2$3 Quartal"], [/\bzwischen den tagen\b/giu, "zwischen den Jahren"], [/\btop (zwei|drei|vier|fünf|zehn)\b/giu, (_, z) => `top ${{ zwei: 2, drei: 3, vier: 4, "fünf": 5, zehn: 10 }[z.toLowerCase()]}`], [/\btop (\d+) kunde\b/giu, "top $1 Kunden"]];
+const TAUSCH = [[/\b(?:seinen|ihren|den)\s+letzten\s+freien\s+tag\b/giu, "zuletzt frei"], [/\b(quartal)\b(.*)\b((?:zum|dem|mit dem|gegen das)\s+(?:ersten|zweiten|dritten|vierten))(?!\s+quartal)(?=$|[\s?.!,])/giu, "$1$2$3 Quartal"], [/\b(?:dieses|das) jahr mehr als (?:fünf ?und ?zwanzig|25)\b/giu, "dieses Jahr mehr Umsatz als 2025"], [/\bzwischen (?:de[nr]?|die|da) jahr(?:e[nr]?)?(?![\p{L}])/giu, "zwischen den Jahren"], [/\bzwischen den tagen\b/giu, "zwischen den Jahren"], [/\btop (zwei|drei|vier|fünf|zehn)\b/giu, (_, z) => `top ${{ zwei: 2, drei: 3, vier: 4, "fünf": 5, zehn: 10 }[z.toLowerCase()]}`], [/\btop (\d+) kunde\b/giu, "top $1 Kunden"]];
 /** « die Modellinger », « im Tunnel » : die Baustelle, wenn es nur eine so gibt. */
 function ortKlar(t, woerter) {
   const l = ((woerter || {}).baustellen || []).map(String).filter(Boolean), wort = (n) => n.split(/\s+/u)[0]; if (!l.length) return t;
