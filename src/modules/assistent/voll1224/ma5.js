@@ -4,14 +4,11 @@
 //  Mêmes juges et mêmes chiffres que les feuilles Tank (KraftstoffAnfrage, TankNachtraeglich) et Material (MaterialBlattUebergabe, VerlustMaMelden).
 //  `lesen` n'écrit rien ; portes : ma5Tueren.js. Une photo se choisit après le « Ja ».
 // ============================================================
-import { euro } from "../../../lib/format.js"; import { txt, klein, periodeLesen, rufNeu } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, dayDate, dateLabel, DAYS } from "../../../lib/dates.js"; import { kahl, nenn, grundAus } from "./ma4.js"; import { vergangenerTag } from "./ma6.js";
+import { euro } from "../../../lib/format.js"; import { txt, klein, periodeLesen, rufNeu } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, dayDate, dateLabel, DAYS } from "../../../lib/dates.js"; import { kahl, nenn, grundAus } from "./ma4.js"; import { alsNachricht } from "./maNachricht1225.js"; import { vergangenerTag } from "./ma6.js";
 
 export const MA5_TUER = Object.freeze({ TANKGELD: "maTankAnfrage", TANK_ZURUECK: "maTankAnfrageZurueckziehen", BELEG_WEG: "maBelegVerloren", NOTFALL: "maNotfallTankung", ANNAHME: "maUebergabeAntwort", RUECKGABE: "maMaterialZurueck", VERLUST: "maMaterialVerlust" });
 const PROFIL_FEHLT = { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." };
 const zahlDe = (s) => Number(String(s).replace(/\.(?=\d{3}\b)/gu, "").replace(",", ".")); const tagVon = (a) => { const i = (a && a.schichtInfo) || {}; return [i.datum, i.baustelle].filter(Boolean).join(", ") || (a && a.createdAt ? anzeigeTag(berlinTag(new Date(a.createdAt))) : ""); };
-
-/** Une lecture manque (pas de réseau) : la phrase part telle quelle à la Disposition, qui la traite. Ce message-là sait attendre sur le téléphone. */
-export async function alsNachricht(o, was) { const r = await (await import("./ma2.js")).nachrichtLesen(o); return { ...r, offen: [`${was} gerade nicht gelesen. Darum geht es als Nachricht an die Disposition.`, ...(r.offen || [])] }; }
 
 // ---- 1. l'argent du carburant ----------------------------------------------------------------
 async function tankgeldLesen(o) {

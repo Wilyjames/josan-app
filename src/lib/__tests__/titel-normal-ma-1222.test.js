@@ -81,6 +81,9 @@ describe("③ les hôtes contre h90", () => {
   //  · ma:profil_ohne_akte_1223 (23.12., registre) dans ProfilMaquette.jsx : l'import et la garde devant « Profil nicht gefunden. ».
   const FREMD = {
     "src/modules/ma-profil/ProfilMaquette.jsx": [
+      // 5799bb5b081 (25.12., Chef) : « Meine Angaben » steht wieder oben im Profil
+      ['import MeineAngaben from "./MeineAngaben.jsx"; ', "", 1], [", antraege = null}) {", "}) {", 1],
+      ['<MeineAngaben me={me} stammdaten={data && data.stammdaten} qualis={qualis} antraege={antraege} verf={verf} />', "", 1],
       // A4 (263dfa23bef, 23.12) : « Fahrzeug gesperrt » et sa raison sur la carte du trajet, même règle que le bureau
       [" import { wagenDerFahrt } from \"../fahrgemeinschaft/wagenDerFahrt1223.js\";", "", 1],
       [", wagen = lebt && fp && fp.geladen && !fp.lesefehler ? wagenDerFahrt({ bestand: fp, fg: f, fahrer: f.fahrer ? { id: f.fahrer.maId, name: f.fahrer.name } : null, datum: f.datum }) : null, zuFz = wagen && wagen.grund ? wagen : null;   // A4 23.12 : TÜV, atelier — la règle du bureau", ";", 1],

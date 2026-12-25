@@ -346,6 +346,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "ln:design_1211",
   "ln:drehen",
   "ln:entfernen_reihenfolge_1121",
+  "ln:fehlt",
   "ln:gesten_ehrlich_1121",
   "ln:in_korrektur_glocke_1130",
   "ln:kopf_alle_baustellen_1223",
@@ -405,6 +406,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "plan:fahrt_nach_planaenderung",
   "plan:fahrzeug_bedarf",
   "plan:geaendert",
+  "plan:konfliktWeg",
   "plan:krank_offen_hinweis_1130",
   "plan:material_nicht_bereit",
   "plan:nicht_gesendet_hinweis",
@@ -431,5 +433,6 @@ export const ECHTZEIT_OHNE_LESER_PRAEFIX = [
   "foto:verlust:",
   "ln:sakra:",
   "plan:schreiben:",
-  "state:nachtraege:"
+  "state:nachtraege:",
+  "state:unterkunft:"
 ];

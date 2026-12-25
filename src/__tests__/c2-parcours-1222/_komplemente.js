@@ -48,9 +48,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     Object.freeze(["const kannDiktieren = dikatVerfuegbarWahl() === true;", "const kannDiktieren = dikatVerfuegbar() === true;"]),
     Object.freeze([" import { beispielSatz } from \"../platzhalter.js\";", ""]),
     Object.freeze(["tt(beispielSatz(liste[0], props.welt))", "tt(FRAGEN[liste[0]].beispiel)"]),
-    // Zug 47 (fa36e90dc31) : der Fußsatz kurz, der ganze Satz bleibt im title
-    Object.freeze(['<p className="ja-fuss" title={tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}>', '<p className="ja-fuss">']),
-    Object.freeze(["{tt(\"Antworten aus den Daten der App. Unklare Sätze formuliert eine KI um.\")}", "{tt(\"Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.\")}"]),
+    // der Fußsatz (fa36e90dc31) steht einmal, in WILY_FUSS
   ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
@@ -1259,7 +1257,43 @@ export const START_BILD_APP = Object.freeze([
   Object.freeze(["  const bootBild=()=><><AppStil css={css}/><LadeWache><StartBild app/></LadeWache></>;/* 25.12.2026 (Ordre du Chef) : pendant le démarrage, seulement le logo et « wird geladen », la même image que dans AuthGate.\n     Partis d'ici : « Plan-Speicher wird geladen … », la liste des dernières Schichten, le texte et les boutons d'attente.\n     Réseau vraiment coupé : un seul bouton, « Erneut versuchen » (components/LadeWache.jsx). */\n\n\n\nif(!loaded)return bootBild();", "  const bootBild=()=><div className=\"boot\"><AppStil css={css}/>\n    <div className=\"boot-c\">\n      <LinienLogo farbe=\"gold\" breite={200} className=\"boot-logo\"/>\n      <div className=\"boot-mark\"><b>JOSAN</b><i>COCKPIT</i></div>\n      <div className=\"boot-bar\"><span/></div>\n      <div className=\"boot-sub\">{tt(\"wird geladen\")}</div><PlanSpeicherWartet/><BootWache/><StartLetzterPlan konto={account}/>\n    </div></div>;if(!loaded)return bootBild();"]),
   Object.freeze(["  if(account&&!session&&screen!==\"profilwahl\")return bootBild();   // S5 24.12, für alle seit 25.12. : das Startbild bleibt stehen, bis die App gezeichnet ist\n\n\n\n\n\n\n\n\n", "  if(account&&!session&&screen!==\"profilwahl\")if(account.role===\"disposition\"&&!demoGlobal&&lageNeuAn())return bootBild();else/* S5 24.12 : im Büro bleibt das Startbild stehen, bis die App gezeichnet ist */\n    return(<div className=\"app-bg\"><AppStil css={css}/>{demoBanner}\n      {/* 05.09.2026, coquille premium — L'ATTENTE N'AVAIT AUCUNE FORME : un mot\n          gris pose en style EN LIGNE au milieu de l'ivoire, en #8894A2, soit\n          2,9:1 sur C.paper — le seul texte de cet ecran, et il etait sous le\n          plancher. Le MOT ne change pas ; il prend la surface de la maison\n          (.laedt) et le filet de l'ecran de demarrage, pour que la coquille se\n          reconnaisse d'un ecran a l'autre. */}\n      <div className=\"laedt\">{tt(\"Lädt …\")}\n        <span className=\"laedt-balken\" aria-hidden=\"true\"><span/></span></div></div>);"]),
 ]);
+/** ZWILLING-SMART-1 (25.12, train 48) : tout ce qu'App.jsx a changé depuis 7ae8ad207b9, le dernier état entièrement inscrit, lu ligne par ligne. Paires [aujourd'hui, avant] ; les plus récentes, donc retirées d'abord. */
+const ZUG48_APP = Object.freeze([
+  Object.freeze([".js\"; import { wilyStadtAn } from \"../modules/planspielFassung/josanStadt/wilyBruecke", ""]),   // derselbe Wily in seiner Schublade und hinter der Stadt (zwilling:wily_antwortet_1225, AUS)
+  Object.freeze([".jsx\")),WilyStadt=faul(()=>import(\"../modules/planspielFassung/josanStadt/WilyStadt", ""]),   // derselbe Wily in seiner Schublade und hinter der Stadt (zwilling:wily_antwortet_1225, AUS)
+  Object.freeze(["const tor=(wily)=>(", "return "]),   // derselbe Wily in seiner Schublade und hinter der Stadt (zwilling:wily_antwortet_1225, AUS)
+  Object.freeze(["{wily()}</JosanTiroir>{view===\"mein_zwilling\"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}</div>);\n      const wily=(mehr=null)=>(<AssistentFrage {...mehr}", "\n          <AssistentFrage"]),   // derselbe Wily in seiner Schublade und hinter der Stadt (zwilling:wily_antwortet_1225, AUS)
+  Object.freeze([");   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */\n      return tor(wily);\n    ", "\n        </JosanTiroir>\n      </div>;"]),   // derselbe Wily in seiner Schublade und hinter der Stadt (zwilling:wily_antwortet_1225, AUS)
+  Object.freeze([").map(q=>q.name?q:{...q,name:tt(\"ohne Bezeichnung\")}", ""]),   // Z3 : ein Feld ohne Bezeichnung heißt « ohne Bezeichnung », nie « undefined »
+  Object.freeze(["||tt(\"eine Person ohne Namen\")", ""]),   // Z3 : eine Person ohne Namen im Geburtstag
+  Object.freeze(["` (${istOffen.length})`", "istTeil.abweichend.length?` (${istTeil.abweichend.length})`:\"\""]),   // IstWiePlan : die Zahl im Reiter ist die der offenen Zeilen
+  Object.freeze([" kopfWoche={props.week}", ""]),   // Kraftstoff (Chef, 25.12.) : die Woche im Kopf gilt in jedem Reiter
+  Object.freeze(["<button type=\"button\" className={seg===\"ar\"?\"on\":\"\"} data-gruppe=\"planung\" data-anker=\"mat-volet-ausgabe-rueckgabe\" title={tt(\"Rückgaben zu prüfen\")} onClick={()=>setSeg(\"ar\")}>{tt(\"Ausgabe · Rückgabe\")}{(n=>n?` (${n})`:\"\")((mat.rueckgaben||[]).filter(r=>r&&r.status===\"pruefung\").length)}</button>", ""]),   // Material (Chef, 25.12.) : « Ausgabe · Rückgabe » wieder ein sichtbarer Reiter, mit seiner Zahl
+  Object.freeze(["{invNach.length?` (${invNach.length})`:\"\"}", ""]),   // Material : die Zahl der offenen Inventur-Zeilen im Reiter
+  Object.freeze(["}</div>}{/* K1-", "}</div>}<button type=\"button\" className={\"chip-pick\"+(seg===\"ar\"?\" on\":\"\")} data-gruppe=\"planung\" aria-pressed={seg===\"ar\"} data-anker=\"mat-volet-ausgabe-rueckgabe\" onClick={()=>setSeg(seg===\"ar\"?\"woche\":\"ar\")}>⇄ {tt(\"Ausgabe · Rückgabe\")}</button>{/* K1-"]),   // Material : der Knopf « Ausgabe · Rückgabe » steht nicht mehr bei den Filtern, er ist der Reiter darüber
+  Object.freeze(["()=>{const i=weekIndexForDate(data,new Date());return (data.weeks[i]&&data.weeks[i].tag)||weekTags[0]||\"\";}", "weekTags[0]||\"\""]),   // die Woche von heute zuerst gewählt, nicht die erste der Liste
+  Object.freeze(["||tt(\"ohne Art\")", ""]),   // Z3 : ein Abzug ohne Art heißt « ohne Art »
+  Object.freeze(["<span style={{display:\"inline-block\",maxWidth:\"9em\",whiteSpace:\"normal\"}}>{tt(\"nicht berechenbar — Lohn fehlt\")}</span>", "tt(\"nicht berechenbar — Lohn fehlt\")"]),   // der Satz « nicht berechenbar » bricht um, die Spalte bleibt schmal
+]);
+/** Kraftstoff (d118abb4281, ordre du Chef du 25.12.) : la semaine choisie en haut vaut dans chaque onglet ; KraftstoffLeitstand.jsx la passe à ses parties, rien d'autre. */
+export const KOPFWOCHE_KF = Object.freeze([
+  Object.freeze(["import { kopfWocheVon, useWochenFilter, useWechsel } from \"../kopfWoche1225.js\"; ", ""]),
+  Object.freeze([" kopfWoche = null,", ""]),
+  Object.freeze(["const kopf = kopfWocheVon(kopfWoche), wochenFilter = useWochenFilter(kopf); useWechsel(kopf ? kopf.key : \"\", () => { if (kopf) modulNav.setKw(kopf.key); });   // 25.12.2026 (Chef) : die Woche im Kopf gilt in jedem Reiter\n  ", ""]),
+  Object.freeze(["KraftstoffPostfach wochenFilter={wochenFilter} anfragen=", "KraftstoffPostfach anfragen="]),
+  Object.freeze(["LeitstandAnfragen wochenFilter={wochenFilter} lt=", "LeitstandAnfragen lt="]),
+  Object.freeze(["} wochenFilter={wochenFilter} onLexoffice=", "} onLexoffice="]),
+  Object.freeze(["{drole} wochenFilter={wochenFilter} ", "{drole} "]),
+  Object.freeze(["<LeitstandZuordnung wochenFilter={wochenFilter} lt", "<LeitstandZuordnung lt"]),
+  Object.freeze(["<Wochenprognose kopf={kopf} lt", "<Wochenprognose lt"]),
+  Object.freeze(["VerbrauchWoche kopf={kopf} lt=", "VerbrauchWoche lt="]),
+  Object.freeze(["} kopf={kopf", ""]),
+  Object.freeze(["} wochenFilter={wochenFilter} drole=", "} drole="]),
+  Object.freeze(["<LeitstandBericht kopf={kopf} lt", "<LeitstandBericht lt"]),
+]);
+const ZUG48 = Object.freeze({ "src/legacy/App.jsx": ZUG48_APP, "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": KOPFWOCHE_KF });
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  for (const [neu, alt] of ZUG48[pfad] || []) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // le train 48 d'abord
   if (/components\/AssistentFrageSpaet\.jsx$/.test(pfad)) for (const [neu, alt] of WILY_FUSS) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of START_BILD_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12 : le plus récent d'abord
   if (/src\/legacy\/App\.jsx$/.test(pfad)) quelle = ohneDatumApp(quelle); else if (/etape5\/ZwillingModulBand\.jsx$/.test(pfad)) quelle = ohneDatumBand(quelle);
