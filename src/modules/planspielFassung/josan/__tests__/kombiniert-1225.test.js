@@ -3,6 +3,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { antwortAus, engIm, wennOhneStadt } from '../antwort.js'
 import { frageLesen, zeitIm } from '../frage.js'
 import { stadtAntwort } from '../../josanStadt/antworten.js'
+import { schriftlich } from '../../../../lib/assistent/gesprochen.js'
 import { stadt } from './_stadt.js'
 import { werkNeu } from './_werk.js'
 
@@ -30,6 +31,10 @@ describe('eine Zahl der Stadt', () => {
   })
   it('was diese Zahl nicht unterscheiden kann, beantwortet Wily, der es kombiniert', () => {
     for (const t of ['Wer ist am Freitag ohne Schicht?', 'Wer ist heute ohne Schicht?', 'Wer ist über Silvester ohne Schicht?', 'Wie viele Sicherungsposten sind ohne Schicht?', 'Wer wartet auf eine Schicht im Januar?', 'Welche Nachtschichten haben noch keine Fahrt?', 'Welche Schichten von Ada Eins haben keine Fahrt?', 'Welche Projekte laufen im Januar?', 'Welche Baustellen haben im November noch keine Rechnung?', 'Welche Schichten haben am Freitag nachts keine Fahrt?', 'Welche Scheine laufen ab und sind noch nicht geprüft?']) expect([t, frageLesen(t)]).toEqual([t, null])
+  })
+  it('auch im Fenster von Wily : « noch keine Fahrt » wird nicht zu « Wer hat keine Schicht »', () => {
+    for (const t of ['Welche Schichten haben noch keine Fahrt?', 'Welche Schichten haben am Samstag noch keine Fahrt?']) expect(schriftlich(t, null, 'einsatzleiter')).toBe(`⇢fg-f2 ${t}`)
+    expect(schriftlich('Wer hat am Freitag noch keine Schicht?', null, 'einsatzleiter')).toContain('plan-f2')
   })
   it('ohne Einschränkung bleibt alles, wie es war', () => {
     for (const [t, id] of [['Wer ist diese Woche ohne Schicht?', 'ohne_schicht'], ['Welche Schichten haben denn noch keine Fahrt?', 'ohne_fahrt'], ['Welche Baustellen haben noch keine Rechnung?', 'rechnung_fehlt'], ['Welche Projekte laufen gerade?', 'projekte'], ['Wo fehlt noch ein Sakra?', 'ohne_sakra'], ['Zeige alle Schichten ohne Sakra', 'ohne_sakra']]) expect([t, frageLesen(t)]).toEqual([t, { art: 'zahl', id }])
