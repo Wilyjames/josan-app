@@ -25,6 +25,7 @@ import { STUFE } from "../auftraege.js";
 import { zuAuftrag, TUER, bueroAuftraegeAn, BUERO_ZUSATZ } from "../auftragKatalog.js";
 import { tuerNamen } from "../auftragAusSatz.js"; import { fragenAn } from "./fragen/schalter.js";
 import { lesen as lesenGrammatik } from "../grammatik.js";
+import { klarerKopf } from "../klarerKopf1225.js";
 import { isoWeek } from "../../dates.js";
 import { belegFehlt } from "../../../modules/kraftstoff/logic.js";
 
@@ -297,7 +298,7 @@ export function auftragVorWissen(e, text, { zusatz = ["antrag", BUERO_ZUSATZ] } 
   return !!(r && r.lesart && r.lesart.verb && !FRAGE_VERBEN.has(r.lesart.verb) && (r.auftrag || r.titel));
 }
 function auftragAusSatzLesen(text, zusatz) {
-  const l = lesenGrammatik(String(text || ""), { zusatz });
+  const l = klarerKopf(text, lesenGrammatik(String(text || ""), { zusatz }));
   if (!l || !l.verb) return null;
   const r = zuAuftrag(l, { tueren: Object.values(TUER), zusatz });
   return r.auftrag || r.titel ? { ...r, lesart: l } : null;
