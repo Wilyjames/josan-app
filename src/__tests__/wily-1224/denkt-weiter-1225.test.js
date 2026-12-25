@@ -35,6 +35,12 @@ it("nur noch eine Wahl offen : der Knopf öffnet die Karte mit ihrer Auswahl, ni
   const raus = karte("pl_raus", [["Person", n], ["Wann", "28.12.2026"]]), r = await folgenLesen(raus, { welt: w, jetzt, kontext: { drole: "master" }, lies: async (s) => (/Prüfe die Fahrten/u.test(s) ? geht(s, { entwurf: { zeilen: [["Geprüft", "0 Fahrten"]] } }) : geht(s, /Ersatz/u.test(s) ? { titel: "Im Plan ausführen" } : {})) });
   expect(r.some((x) => /Fahrten anpassen/u.test(x.text))).toBe(false); const e = r.find((x) => /^Ersatz/u.test(x.text)); expect([e.alle, /und plan ihn ein$/u.test(e.satz)]).toEqual([false, true]);
 });
+it("nur weitergegeben : nichts folgt ; was ein anderer macht, wird eine Aufgabe, beim Qualitätsmanagement eine Frage ; die eigene Sache kommt in die eigenen Aufgaben", async () => {
+  const krank = karte("krank_eintragen", [["Person", n], ["Zeitraum", "28.12.2026 bis 28.12.2026"], ["Schichten in dieser Zeit", "1: 28.12.2026, Testdorf BÜ"]]), nurWeiter = async (s) => (/^(?:Weise|Frag|Leg)/u.test(s) ? geht(s) : null), f = (b, drole) => folgenLesen(b, { welt: w, jetzt, kontext: { drole }, lies: nurWeiter });
+  expect(await f(karte("krank_eintragen", [["An", "Einsatzleitung"], ["Text", `Bitte prüfen: Trag eine Krankmeldung für ${n} ein, von 28.12.2026 bis 29.12.2026`]]), "fuhrpark")).toEqual([]);
+  expect((await f(krank, "verwaltung"))[0].satz).toMatch(/^Weise der Einsatzleitung eine Aufgabe zu: Such einen Ersatz/u); expect((await f(krank, "qm"))[0].satz).toMatch(/^Frag die Einsatzleitung: Könnt ihr/u); expect(await f(krank, "master")).toEqual([]);
+  expect((await f(karte("abweichung", [["Baustelle", "Bahnhof Muster"]]), "qm")).map((x) => x.satz)[0]).toMatch(/^Leg mir eine Aufgabe an: Maßnahme/u);
+});
 // Beim Öffnen : was die Person gleich gefragt hätte.
 const auf = (drole, extra = {}) => oeffnung({ kontext: { drole, person: { name: "Eva Probe" } }, welt: () => w, vorrat: { welt: w.fragen, nachgelesen: { has: () => true }, holen: async () => {} }, ...extra });
 it("jede Morgenfrage gehört dem Beruf : verstanden und nicht verweigert", () => { for (const d of Object.keys(OEFFNUNG_FRAGEN)) for (const [, q] of fragenFuerBeruf(d)) { const e = frageStellen(q, { drole: d, person: { name: "Eva Probe" } }, w); expect(e.erkannt && !e.refus, `${d}: ${q}`).toBe(true); } });

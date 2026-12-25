@@ -5,7 +5,7 @@
 //  Ein Schritt erscheint nur, wenn seine Karte jetzt wirklich geht (gelesen, nichts fehlt). Nichts läuft ohne Druck. PUR bis auf das Lesen der Karten (`lies`).
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../lib/dates.js";
-import { txt, maVon, orteIm } from "./handelnBueroHilfe.js"; import { schichtenDer, planWochen } from "./voll1224/planOrdres.js"; import { EIGEN } from "./kurzAuftrag1225.js";
+import { txt, maVon, orteIm } from "./handelnBueroHilfe.js"; import { schichtenDer, planWochen } from "./voll1224/planOrdres.js"; import { EIGEN } from "./kurzAuftrag1225.js"; import { NUR_FRAGEN } from "./voll1224/werMacht.js";
 
 export const DENKT_SCHALTER = "josan:wily_denkt_weiter_1225";
 export const denktAn = () => { try { return schalterAn(DENKT_SCHALTER) === true; } catch { return false; } };
@@ -78,6 +78,9 @@ export function naechste(befehl, { welt = null, jetzt = new Date() } = {}) {
   const schon = new Set(); return l.filter((s) => s && s.satz && !schon.has(s.satz) && schon.add(s.satz));
 }
 
+/** « Text: Bitte prüfen: Trag … ein » : der Auftrag ging nur als Frage an eine andere Abteilung ; geschehen ist noch nichts, also folgt auch nichts. */
+const NUR_GEFRAGT = (b) => L((b.entwurf || {}).zeilen).some((z) => Array.isArray(z) && z[0] === "Text" && /^Bitte prüfen: /u.test(txt(z[1])));
+const ALLES_SELBST = /^(?:master|chefin)$/u, NICHT_DEINS = /dein(?:em)? (?:profil|bereich)/iu;
 /** Geld nach draußen, Endgültiges : nie mit « Alles machen », nur mit dem eigenen Knopf. */
 /** Eine Karte, die nur einen Schirm öffnet, und « Geprüft: 0 Fahrten » sind kein nächster Schritt ; der Plan trennt das Gespräch, darum nie mit « Alles machen ». */
 const OEFFNET = (b) => /:vorbereitet$/u.test(txt((b.auftrag || {}).id)), PLAN = (b) => txt(b.titel) === "Im Plan ausführen", LEER = /^Geprüft: 0 /u;
@@ -87,12 +90,12 @@ const EINZELN = /nicht zurücknehmen|endgültig|lexoffice|überweis/iu;
  * → [{ text, satz, befehl, wirkung, alle }] ; wer eine Sache nicht selbst darf, bekommt sie als Aufgabe für den, der es darf.
  */
 export async function folgenLesen(befehl, { welt = null, kontext = null, jetzt = new Date(), lies, waehlen = null, max = MAX } = {}) {
-  const l = naechste(befehl, { welt, jetzt }), aus = [], drole = kontext && kontext.drole, k = { heute: berlinTag(jetzt) }; if (!l.length || !drole) return [];
+  if (NUR_GEFRAGT(befehl)) return []; const l = naechste(befehl, { welt, jetzt }), aus = [], drole = kontext && kontext.drole, k = { heute: berlinTag(jetzt) }; if (!l.length || !drole) return [];
   const geht = (b) => !!b && !!b.auftrag && !b.blockiert && !b.antwort && L(b.auftrag.schritte).length > 0;
   for (const s of l) {
-    if (aus.length >= max) break; let satz = s.satz, text = s.text, b = null; try { b = await lies(satz); } catch { b = null; }
+    if (aus.length >= max) break; const selbst = s.an === drole && /^Weise .+? eine Aufgabe zu: (.+)$/u.exec(s.satz); if (selbst) s.satz = `Leg mir eine Aufgabe an: ${selbst[1]}`; let satz = s.satz, text = s.text, b = null; try { b = await lies(satz); } catch { b = null; }
     if (!geht(b) && s.sonst && !(b && b.fremd)) { try { b = await lies(s.sonst); satz = s.sonst; } catch { b = null; } }
-    if (!geht(b) && b && b.fremd && s.an && s.an !== drole && EIGEN[s.an]) { satz = AUFGABE(k, s.satz.replace(/:\s/gu, ", "), s.an); text = `${s.text}: Aufgabe an ${EIGEN[s.an].replace(/^(?:der|dem|den|die) /u, "")}`; try { b = await lies(satz); } catch { b = null; } }
+    if (((!geht(b) && (!b || b.fremd || b.antwort || NICHT_DEINS.test(JSON.stringify(b.pruefungen || "")))) || NUR_GEFRAGT(b || {})) && s.an && s.an !== drole && EIGEN[s.an] && !ALLES_SELBST.test(drole) && !/^Weise /u.test(s.satz)) { const was = s.satz.replace(/:\s/gu, ", "); satz = NUR_FRAGEN.includes(drole) ? `Frag ${EIGEN[s.an].replace(/^der /u, "die ").replace(/^dem (?=Fuhr)/u, "den ").replace(/^dem /u, "das ")}: Könnt ihr das bitte übernehmen? ${was}` : AUFGABE(k, was, s.an); text = `${s.text}: Aufgabe an ${EIGEN[s.an].replace(/^(?:der|dem|den|die) /u, "")}`; try { b = await lies(satz); } catch { b = null; } }
     if (!geht(b) && waehlen && b && b.blockiert && !b.fremd && !b.antwort) {   // nur noch eine Wahl offen (« Welches Fahrzeug? ») : der Knopf öffnet die Karte mit ihrer Auswahl
       let wahl = []; try { wahl = L(await waehlen(b, satz)); } catch { wahl = []; } if (wahl.length) aus.push({ text, satz, befehl: { ...b, wahl }, wirkung: `Du wählst: ${wahl.map((w) => txt(w.text)).join(", ")}`, alle: false }); continue;
     }
