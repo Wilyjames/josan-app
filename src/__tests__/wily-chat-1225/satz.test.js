@@ -1,8 +1,8 @@
 // « Wily damit beauftragen » (team:wily_aus_chat_1225) : aus der Nachricht eines Kollegen der Satz, den man selbst sagen würde ; was in den Chat zurückgeht. Erfundene Welt.
 import { describe, it, expect } from "vitest";
-import { satzAusNachricht, andereSicht, mitTag } from "../../modules/wilyChat1225/satz.js";
+import { satzAusNachricht, andereSicht, mitTag, ichStattDu, satzFuerMich } from "../../modules/wilyChat1225/satz.js";
 import { weitereZeilen } from "../../modules/assistent/wirt1224.js";
-import { ergebnisText } from "../../modules/wilyChat1225/post.js";
+import { ergebnisText, nurBuero } from "../../modules/wilyChat1225/post.js";
 const W = { personen: ["Linus Tannreich", "Bruno Probst-Probe", "Dario Beispiel"], baustellen: ["Testdorf BÜ", "Musterstadt Gbf"], kunden: [] }, JETZT = new Date("2026-12-25T10:00:00Z"), HEUTE = "2026-12-25T08:00:00Z";
 const s = (text, mehr = {}) => (satzAusNachricht({ text, von: "Linus Tannreich", am: HEUTE, woerter: W, jetzt: JETZT, ...mehr }) || {}).satz;
 describe("der Satz", () => {
@@ -41,5 +41,19 @@ describe("was in den Chat zurückgeht", () => {
     expect(ergebnisText(m, a("2 Fahrten.", ["Fahrer Linus Tannreich, Treffpunkt Lager", "Fahrer Bruno Probst-Probe, Treffpunkt Bahnhof"]))).toEqual({ text: "2 Fahrten.\nFahrer Linus Tannreich, Treffpunkt Lager" });
     expect(ergebnisText(m, a("Bruno fährt."))).toEqual({ fremd: true }); expect(ergebnisText(m, a("2 Fahrten.", ["Fahrer Dario Beispiel"]))).toEqual({ fremd: true }); expect(ergebnisText({ ...m, personen: [] }, a("Lager Musterstadt."))).toEqual({ fremd: true });
     expect(ergebnisText({ ...m, mitarbeiter: "" }, a("Linus fährt."))).toEqual({ fremd: true }); expect(ergebnisText({ ...m, mitarbeiter: undefined }, a("Bruno fährt."))).toEqual({ text: "Bruno fährt." }); expect(ergebnisText({ ...m, text: "Bruno braucht ein Auto" }, { befehl: true, stand: "getan", titel: "Fahrzeug" })).toEqual({ text: "Erledigt: „Bruno braucht ein Auto“" });
+  });
+});
+describe("App der Mitarbeiter : « du » bin ich", () => {
+  it.each([["Wann bist du morgen da?", "Wann bin ich morgen da?"], ["Hast du deinen Führerschein dabei?", "Habe ich meinen Führerschein dabei?"], ["Du fährst morgen nach Testdorf, mit dir Ben.", "Ich fahre morgen nach Testdorf, mit mir Ben."], ["Wo arbeitest du heute", "Wo arbeite ich heute"], ["Wer fährt am Montag?", "Wer fährt am Montag?"], ["Wann machst du Feierabend", "Wann mache ich Feierabend"]])("%s → %s", (a, b) => expect(ichStattDu(a)).toBe(b));
+  it("nicht zu beugen, oder ein zweites Verb : null statt eines falschen Satzes", () => { for (const t of ["Du hast frei und arbeitest morgen", "Kommst mit, du", "Selbst du"]) expect(ichStattDu(t)).toBe(null); });
+  it("die Nachricht : Gruß weg, « morgen » vom Tag der Nachricht aus, nichts aus dem Verlauf geraten", () => { expect(satzFuerMich({ text: "Hallo, wann bist du morgen da?", von: "Disposition", am: "2026-12-23T16:00:00Z", jetzt: JETZT })).toEqual({ satz: "wann bin ich am 24.12.2026 da?", dazu: [] }); expect(satzFuerMich({ text: "ok" })).toBe(null); });
+  it("Wilys Antwort geht als « ich » hinaus ; wo das nicht sicher ist, gar nicht", () => { const m = { text: "Wo arbeitest du?", ich: true }; expect(ergebnisText(m, { art: "antwort", text: "Du arbeitest morgen in Testdorf." })).toEqual({ text: "Ich arbeite morgen in Testdorf." }); expect(ergebnisText(m, { art: "antwort", text: "Du hast frei und arbeitest erst Montag." })).toBe(null); });
+});
+
+describe("eine von Hand angelegte Gruppe : liest ein Mitarbeiter mit?", () => {
+  const buero = [{ id: "B1", email: "a@probe.test" }, { kontoId: "b2" }];
+  it("nur Leute des Büros : ja, alles darf hinein", () => { expect(nurBuero([{ id: "ich", ich: true }, { id: "b1" }, { id: "B2" }], buero)).toBe(true); });
+  it("eine Person mehr, die nicht im Büro steht : nein ; ohne Liste der Mitglieder oder des Büros : nein", () => {
+    expect(nurBuero([{ id: "ich", ich: true }, { id: "b1" }, { id: "m9" }], buero)).toBe(false); expect(nurBuero(null, buero)).toBe(false); expect(nurBuero([], buero)).toBe(false); expect(nurBuero([{ id: "ich", ich: true }, { id: "b1" }], null)).toBe(false); expect(nurBuero([{ ich: true }, {}], buero)).toBe(false);
   });
 });

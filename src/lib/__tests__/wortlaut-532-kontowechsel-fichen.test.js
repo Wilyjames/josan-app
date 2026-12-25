@@ -280,7 +280,7 @@ describe("Kontowechsel · KETTE — AuthGate annonce le compte là où la sessio
   });
 
   it("⓽ les DEUX entrées de session sont servies : le démarrage et l'événement", () => {
-    expect(GATE).toMatch(/getSession\(\)\.then\([\s\S]{0,200}kontoMelden\(kontoVonSitzung\(data\.session\)\)/);
+    expect(GATE).toMatch(/(?:getSession\(\)|sitzungLesen\(supabase\.auth\))\.then\([\s\S]{0,200}kontoMelden\(kontoVonSitzung\(data\.session\)\)/);
     const bloc = (GATE.match(/onAuthStateChange\([\s\S]*?\n\s{2,}\}\);/) || [""])[0];
     expect(bloc, "la branche onAuthStateChange est introuvable").not.toBe("");
     expect(bloc).toMatch(/kontoMelden\(kontoVonSitzung\(s\)\)/);

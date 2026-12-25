@@ -39,3 +39,16 @@ export function satzAusNachricht({ text, von = "", am = null, mein = false, vorh
   if (/(^|[^\p{L}])(?:dort|dorthin|dahin)(?=$|[^\p{L}])/iu.test(s) && !genannt(s, W.baustellen).length) { const n = zuletzt(davor, W.baustellen); if (n) { s = s.replace(/(^|[^\p{L}])(dort|dorthin|dahin)(?=$|[^\p{L}])/iu, (_, v, d) => `${v}${/hin$/iu.test(d) ? "nach" : "in"} ${n}`); dazu.push(n); } }
   return { satz: s.length > 400 ? s.slice(0, 400).replace(/\s+\S*$/u, "") : s, dazu };
 }
+
+/** App der Mitarbeiter : wer « du » liest, ist selbst gemeint. « Wann bist du morgen da » → « Wann bin ich morgen da » ; dasselbe für Wilys Antwort, bevor sie unter dem eigenen Namen in den Chat geht. Ein Verb, das wir nicht beugen können : null. */
+const ERSTE = { bist: "bin", hast: "habe", kannst: "kann", musst: "muss", willst: "will", darfst: "darf", sollst: "soll", magst: "mag", weißt: "weiß", wirst: "werde", warst: "war", hattest: "hatte", könntest: "könnte", würdest: "würde", möchtest: "möchte", solltest: "sollte", müsstest: "müsste", wärst: "wäre", hättest: "hätte", fährst: "fahre", schläfst: "schlafe", nimmst: "nehme", gibst: "gebe", siehst: "sehe", liest: "lese", hältst: "halte", trägst: "trage", triffst: "treffe", bekommst: "bekomme", isst: "esse", vergisst: "vergesse", hilfst: "helfe", sprichst: "spreche" };
+const erstes = (v) => { const k = v.toLowerCase(), n = ERSTE[k] || (/^(?:selbst|sonst|meist|erst|fast|dienst|angst|kunst|herbst|zuerst|höchst|längst)$/u.test(k) ? null : (/[dt]est$/u.test(k) ? k.slice(0, -2) : /[^aeiouäöü]st$/u.test(k) || /(?:au|eu|äu|ei|ie|eh|oh|ah|uh)st$/u.test(k) ? `${k.slice(0, -2)}e` : null)); return n && /^\p{Lu}/u.test(v) ? n[0].toUpperCase() + n.slice(1) : n; };
+export function ichStattDu(satz) {
+  let s = String(satz || ""), offen = false; const tun = (d, verb, dreh) => { const e = erstes(verb); if (!e) { offen = true; return null; } return dreh ? `${e} ich` : `${/^D/u.test(d) ? "Ich" : "ich"} ${e}`; };
+  s = s.replace(new RegExp(`${VOR}(\\p{L}+st)\\s+du${RAND}`, "giu"), (g, v, verb) => { const x = tun("du", verb, true); return x ? `${v}${x}` : g; });
+  s = s.replace(new RegExp(`${VOR}(du)\\s+(\\p{L}+st)${RAND}`, "giu"), (g, v, d, verb) => { const x = tun(d, verb, false); return x ? `${v}${x}` : g; });
+  if (offen || new RegExp(`${VOR}du${RAND}`, "iu").test(s) || (s !== String(satz || "") && (s.match(/\p{L}+/gu) || []).some((w) => w in ERSTE || /^\p{Ll}{3,}[dt]est$/u.test(w)))) return null;   // « du hast frei und arbeitest nicht » : das zweite Verb bliebe stehen
+  return s.replace(new RegExp(`${VOR}(d)(ir|ich)${RAND}`, "giu"), (g, v, d, r) => `${v}${d === "D" ? "M" : "m"}${r}`).replace(new RegExp(`${VOR}(d)(ein(?:e[nmrs]?)?)${RAND}`, "giu"), (g, v, d, r) => `${v}${d === "D" ? "M" : "m"}${r}`);
+}
+/** Dieselbe Nachricht, in der App der Mitarbeiter gelesen. « dazu » bleibt leer : hier wird niemand aus dem Verlauf geraten. */
+export function satzFuerMich(q) { const a = satzAusNachricht({ ...q, von: "", woerter: null, vorher: [] }); return a && { satz: ichStattDu(a.satz) || a.satz, dazu: [] }; }
