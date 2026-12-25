@@ -44,6 +44,13 @@ describe("après l'app", () => {
     _nachAppVergessen(); expect(await nachApp(() => "ohne", 10)).toBe("ohne"); _nachAppVergessen();
     const f = nachApp(() => Promise.reject(new Error("weg")), 5); await expect(f).rejects.toThrow("weg");
   });
+  it("K7 25.12 : au bureau aussi l'écran d'abord : son texte écrit, plus de ligne grise, plus d'image de démarrage ; jamais plus que le délai", async () => {
+    const { schirmDa, stehtBuero } = await import("../../legacy/nachApp.js"), W = { text: "x".repeat(200), skel: false, boot: false, main: true };
+    const d = { querySelector: (q) => (q === "main.main" ? (W.main ? { textContent: W.text, querySelector: (s) => (s === ".skel" && W.skel ? {} : null) } : null) : /boot/.test(q) && W.boot ? {} : null) };
+    expect(stehtBuero(d)).toBe(true); for (const x of [{ main: false }, { text: "kurz" }, { skel: true }, { boot: true }]) { const vor = { ...W }; Object.assign(W, x); expect(stehtBuero(d)).toBe(false); Object.assign(W, vor); }
+    W.skel = true; let da = false; const p = schirmDa(d, 5000, 5, stehtBuero).then(() => { da = true; }); await new Promise((r) => setTimeout(r, 40)); expect(da).toBe(false); W.skel = false; await p; expect(da).toBe(true);
+    W.skel = true; await schirmDa(d, 20, 5, stehtBuero); expect(lies("/src/legacy/bueroTor.jsx")).toContain("schirmDa(undefined, undefined, undefined, ma ? undefined : stehtBuero).then(appDa)");
+  });
 });
 
 describe("② la garde", () => {
