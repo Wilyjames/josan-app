@@ -2,6 +2,11 @@
 
 Ses mots : « bcp decran ont ete mssquer ou casser par le css ds plusieursmodule..mm ds material..trop d ecran ont ete casser et masquer..mm ds le module ln kraftoß..c est le cas ds tte les modules..ces ecran la doivent urgemment revenir...javais demander un audit de fonction sans ecran ainsi que leur correction »
 
+09:16–09:20, encore ses mots : « On pouvait par exemple changer les dates pour voir les changements dans chaque module. … Tout doit être remis comme c'était avant. … Dans tous les modules, il doit y avoir un inventaire des écrans qui ont été cassés et masqués. … Il doit y avoir une comparaison d'avant les CSS et après les CSS pour en déduire ce qui a été masqué. Il doit y avoir un audit profond des fonctions sans écran » · Leistungsnachweise : « On pouvait quitter de Kalenderwoche à Kalenderwoche … pour voir les Antrag et les Rückgabe. Pareil dans le module matériel » · « Ce n'est pas seulement dans les deux modules … j'ai demandé d'améliorer le CSS, mais pas de me bouleverser les écrans ».
+
+**Référence : `de7348af1b2d` (en production le 17.12., avant tous les habillages).** À regarder d'abord dans chaque module : le changement de semaine et de date (WeekPicker de l'entête de page, KwSchalter, Ordnungsleiste), « Ausgabe und Rückgabe », les demandes, les listes et leurs filtres. Il ne suffit pas que le composant soit dans le code : il doit se VOIR et MARCHER à l'ouverture, sans clic de plus qu'avant.
+**À chercher en premier comme coupables** : les enveloppes ajoutées dans le JSX (`<Kurz>`, `Platz1223`, `SecFalte`, `GanzUnten`, `EinBlock`, `ImBlock`, `LageZuerst`, `ReicheTafel`), qui replient ou déplacent ce qui était ouvert, puis les `css:…_1219` à `_1223` et les feuilles `*Ruhig1224.css`, `*Ruhig1225.css`.
+
 ## Pourquoi les relevés d'avant n'ont rien vu
 Ils comparent avec le 22.12. Or les habillages `css:v2_…_1219` à `_1222`, `css:neu_unten_1221`, `css:v2_quellen_unten_1221`, `css:v2_lage_…_1221` étaient DÉJÀ allumés ce jour-là. La référence était donc peut-être déjà abîmée. Et les relevés comptent des textes et des boutons, pas ce que l'œil voit.
 
