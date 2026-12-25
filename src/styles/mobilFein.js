@@ -84,6 +84,10 @@ export const MOBIL_FEIN_CSS = `
  .shell .main>.mainbar .mainbar-tools>.tut-anstoss,.shell .main>.mainbar .mainbar-tools>[data-anker="schale-abmelden"]{display:none}
  .shell .main>.mainbar>.mainbar-t{/* défensif, voir ⑨ */hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
  .shell .main>.mainbar .nbell-badge,.shell .main>.mainbar .mainbar-tools .tut-anstoss-stand:not(.tut-anstoss-fortsetzen){top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:var(--fs-sm);line-height:16px;max-width:calc(100% - 4px);box-sizing:border-box}
+ /* 25.12.2026 (MA-TELEFON, image du Chef : « 99+ » coupait la cloche et le « W ») : le badge se pose sur l angle, l icône reste entière */
+ .shell .main>.mainbar .nbell .nbell-badge.nbell-badge{top:calc(var(--sp-1)*-1.25);right:calc(var(--sp-1)*-1);max-width:none;font-weight:600;letter-spacing:-.02em}
+ html .shell .jd-knopf.jd-knopf .jd-zahl.jd-zahl{top:calc(var(--sp-1)*-1.75);right:calc(var(--sp-1)*-1.5);min-width:16px;height:16px;padding:0 4px;font-size:var(--fs-sm);font-weight:600;line-height:16px;letter-spacing:-.02em}
+ nav.mobbar.mobbar>button .mobbar-n{top:1px;left:calc(50% + var(--sp-2));font-weight:600}
  html:has(.shell .main>.mainbar){scroll-padding-top:calc(68px + var(--sp-2))}
  html:has(.shell .main>.mainbar>.wp){scroll-padding-top:calc(124px + var(--sp-2))}
  .mz-schlange .mz-liste{max-height:none;overflow-y:visible;padding-right:0;scrollbar-gutter:auto}
