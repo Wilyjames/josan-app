@@ -5,3 +5,5 @@
 @keyframes whoert{50%{opacity:.62}}@media (prefers-reduced-motion:reduce){.wmik.hoert,.rmik.hoert{animation:none!important}}
 #fenster .sprich .wlaut,#smartAntwort .sprich .wlaut{flex:none;margin-left:auto;align-self:flex-start;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}
 .wwahl{margin:8px 0}
+/* Wilys Menü hängt rechts oben an seinem Knopf: Es bleibt schmal, auch wenn der lösende Knopf darin steht. Mit 760 lief es rechts aus dem Bild (FONCTIONS-2, 25.12.2026) */
+@media(min-width:951px){#fenster.menue:has(.loes[data-loes]:not([hidden])){width:440px}}

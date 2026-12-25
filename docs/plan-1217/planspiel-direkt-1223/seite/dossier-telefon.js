@@ -75,7 +75,7 @@ const DOST = (() => {
       html: `<div class="jol">${l.map(b => `<p><b>${b[0]}</b><small>${b[1]}</small></p>`).join('')}${mw ? `<p><b>Machbarkeit: ${rein(mw.textContent)}</b>${mt ? `<small>${rein(mt.textContent)}</small>` : ''}</p>` : ''}</div>` + (fort ? `<p class="kleinp">${fort === 1 ? 'Eine Sache steht' : `${fort} Sachen stehen`} nicht bei den offenen Sachen der Stadt.</p>` : ''), quelle: 'das offene Dossier dieser Stadt' };
   }
   function fehltHier(n) {
-    const da = offen() && imDossier(); if (!offen() || (!da && !FALLE(S.fall))) return null; const w = was(), f = FALLE(S.fall), rest = n.replace(/^was fehlt( mir| uns| noch| hier)*/, '').trim(), o = JOSANHIER.flach(w.ort);
+    const da = imDossier(); if (!da && (!offen() || !FALLE(S.fall))) return null; const w = was(), f = FALLE(S.fall), rest = n.replace(/^was fehlt( mir| uns| noch| hier)*/, '').trim(), o = JOSANHIER.flach(w.ort);
     if (rest && !/^(fur |bei |in |an )?(diesen|diesem|den|dem|dieses|das)? ?(fall|dossier|ort|baustelle)?$/.test(rest) && !rest.includes(o)) return null;
     if (da) return fehltImDossier({ ...w, wo: w.wo || `Für ${w.ort}` }, da);
     const ti = String(KLAR.titel(f)).replace(/^[^:]{2,60}:\s*/, ''), eins = [[ti.charAt(0).toUpperCase() + ti.slice(1), KLAR.satz(f)]];   /* zuerst der Fall selbst, dann, was daran noch nicht steht */

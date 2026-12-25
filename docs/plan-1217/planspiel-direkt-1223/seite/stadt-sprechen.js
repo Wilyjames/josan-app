@@ -38,7 +38,7 @@ const SPRICH = (() => {
      Dieselben Worte wie in der App (assistent/unterwegs.js#JA). „Nein“ schließt das Fenster. Ohne Vorschlag: wie bisher. */
   const JA = /^(?:ja|jawohl|jep|ja bitte|ja gerne?|gerne?|ok|okay|(?:(?:ja|ok|okay) )?mach(?: das| es)?(?: bitte)?|genau|passt|ja ausführen|einverstanden)$/iu, NEIN = /^(?:nein|nein danke|nee|nö|lass(?: es)?|nicht nötig|abbrechen|stopp)$/iu;
   if (typeof JOSANHIER !== 'undefined') { const nimm0 = JOSANHIER.nimm; JOSANHIER.nimm = (text, ...x) => {
-    const st = JOSANHIER.stand, v = $('fenster').open && st && st.stand === 'da' && st.a && (st.a.fragen || [])[0], o = v && /^Ja\b/.test(v.text) ? v.frage : '', k = String(text || '').replace(/\s*,\s*/g, ' ').replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '');
+    const st = JOSANHIER.stand, v = $('fenster').open && st && st.stand === 'da' && st.a && (st.a.fragen || [])[0], o = v && /^Ja\b/.test(v.text) && !st.a.fragen.some(q => q.haupt) /* Wily führt es hier selbst aus (S2): Ja und Nein gehen an ihn, die Stadt bleibt */ ? v.frage : '', k = String(text || '').replace(/\s*,\s*/g, ' ').replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '');
     if (o && (JA.test(k) || k === o)) { JOSAN.app(o); return true; } if (o && NEIN.test(k)) { zuF(); return true; }
     return nimm0(text, ...x);
   }; }

@@ -94,6 +94,7 @@
 .loes.fertig.nochoffen>i{background:var(--gelb,#ffce73)}
 .loes .loes-link{display:inline;min-height:0;padding:6px 2px;border:0;background:none;box-shadow:none;color:var(--mint,#61ebc5);font:inherit;cursor:pointer}.loes .loes-link:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px;border-radius:4px}
 .loes-p:has(.loes-s+.loes-z){display:grid;justify-items:end;gap:4px}
+.loes-r[hidden]{display:none}.loes.fertig{scroll-margin:12px 0 96px}
 /* Die Liste eines Raums mit Knöpfen: eine Sache je Zeile, links die Sache, rechts ihr Knopf (JUMEAU-3, 25.12.) */
 .stuecke.stuecke:has(>.loes-r){grid-template-columns:minmax(0,1fr)}
 .stuecke .loes-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--a2,8px);padding-right:8px}

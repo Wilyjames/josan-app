@@ -77,7 +77,9 @@ const LOHNHAUS = (() => {
     lohnP: (n, v) => { S.lohnP = v === 'alle' ? [] : probe().includes(v) ? probe().filter(x => x !== v) : [...probe(), v]; zuF(); kopf(); malen({ alles: true }); },
     lohnE: n => { const q = FAKT[n]; return q && fenster('Zuletzt passiert', `<dl class="qmd"><div><dt>Was</dt><dd>${VORAUSK.fkt(q.l)}</dd></div><div><dt>Wann</dt><dd>${q.tag} ${q.z} Uhr</dd></div>${q.wer ? `<div><dt>Wer</dt><dd>${q.wer}</dd></div>` : ''}</dl><div class="paar">${kn('zu', 'Schließen', 'check')}</div>`); },
   });
-  return { da, tafel, satz, stand, ereig, wegDa, wegSzene, wegTafel, ortN };
+  /** Was Wily der Lohnbuchhaltung zuerst sagt: genau der Schritt, der auf ihrer Tafel dran ist, mit seinem Knopf (FONCTIONS-2, 25.12.2026) */
+  const zuerst = () => { const q = Q(); if (S.profil !== 'lo' || !q || q.ng) return null; const l = stand(), v = jetzt(l), f = l.filter(x => x.s === 'fertig').length; return v ? { titel: `${v.x.n}: ${L(v.x.g).join(', ') || wort(v)}. ${v.x.me ? 'Du bist dran.' : `Dran: ${dran(v)}.`} ${f} von ${l.length} Schritten sind fertig.`, zone: loest(v, 0), tun: 'lohnS:' + v.i, wort: 'Schritt ansehen', quelle: q.m } : { titel: nichtG(l).length ? `Nicht gelesen: ${und1(nichtG(l).map(x => x.x.n))}.` : 'Im Lohn wartet gerade nichts auf jemanden.', zone: '', quelle: q.m }; };
+  return { zuerst, da, tafel, satz, stand, ereig, wegDa, wegSzene, wegTafel, ortN };
 })();
 window.LOHNHAUS = LOHNHAUS;
 TAFEL.unshift([() => LOHNHAUS.da(), () => LOHNHAUS.tafel()]); SIGX.push(() => (Array.isArray(S.lohnP) && S.lohnP.length ? 'LP' + S.lohnP.join('.') : ''));

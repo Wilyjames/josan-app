@@ -83,7 +83,9 @@ const QMLEIT = (() => {
     qmD: n => { const o = OBJ[n]; return o && nk({ titel: 'Abweichung: ' + o.n /* ohne Titel nimmt die App nichts an */, wo: (/^bs\.(\d+)$/.exec((WOLIEGT.get(n) || [''])[0]) || [])[1] != null ? BS[+(WOLIEGT.get(n)[0].slice(3))].n : o.a === 'schicht' ? o.n : '', tag: null, objekt: [o.n, o.u].filter(Boolean).join(', '), quelle: 'Planspiel' }); },
   });
   document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('qmmehr')) S.qmMehr = e.target.open ? 1 : 0; }, true);
-  return { da, titel, lz, tafel, fall, liste, alle, karte, kann, teil: n => teilV(n) };
+  /** Was Wily dem Qualitätsmanagement zuerst sagt: die Antwort seiner Tafel und die dringendste Sache darauf (FONCTIONS-2, 25.12.2026) */
+  const zuerst = () => { const q = Q(); if (S.profil !== 'qm' || !q || q.ng) return null; const EINS = alle().filter(x => !ort(x)), e = EINS.length ? (teilV(1)[0] || { i: Math.max(0, alle().findIndex(x => !ort(x) && x.ue)) }) : null, x = e && alle()[e.i], punkt = t => (/[.!?]$/.test(t) ? t : t + '.'); return { titel: `${punkt(String(q.satz))}${x ? ` Zuerst: ${punkt(titel(x) + (x.wo ? ', ' + x.wo : '') + ', ' + (x.ue ? fristT(x) : fristT(x)))}` : ''}`, zone: '', tun: e ? 'qmF:' + e.i : '', wort: 'Mit dem Dringendsten anfangen', quelle: 'dein Leitwerk' }; };
+  return { zuerst, da, titel, lz, tafel, fall, liste, alle, karte, kann, teil: n => teilV(n) };
 })();
 window.QMLEIT = QMLEIT;
 { const alt = UEBER.tafel; UEBER.tafel = () => (QMLEIT.da() ? QMLEIT.tafel() : alt()); }

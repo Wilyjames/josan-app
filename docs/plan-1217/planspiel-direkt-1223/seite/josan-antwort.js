@@ -17,12 +17,17 @@ const JOSANHIER = (() => {
   /* „Was brennt?“ ist die Liste der Tafel: dieselbe Reihenfolge, dieselben Worte, dieselben Stunden */
   /* Beim Öffnen ist der zweite Teil noch unterwegs (BALD): Das Fenster sagt es, und die Antwort kommt von selbst, sobald er da ist (teile/e1-direkt.js: frei, sicht, zeig). */
   const wartet = was => ({ wartet: true, titel: `${was} werden gerade gelesen.`, html: '<p>Die Antwort kommt gleich von selbst. Du musst nichts tun.</p>', quelle: 'diese Stadt, wird gelesen' });
+  /* Steht Smart offen, sagt Wily dessen ersten Fall ; Lohn und QM haben sonst ihre eigene Tafel: Wily sagt, was dort zuerst steht, nie den Fall eines anderen (FONCTIONS-2, 25.12.2026) */
+  const eigenZ = () => { const p = S.profil, h = p === 'lo' && typeof LOHNHAUS !== 'undefined' ? LOHNHAUS : p === 'qm' && typeof QMLEIT !== 'undefined' ? QMLEIT : null; try { return (p === 'lo' && h && h.zuerst()) || (typeof SMARTTAFEL !== 'undefined' && SMARTTAFEL.erste && SMARTTAFEL.erste()) || (h && h.zuerst()) || null; } catch (e) { return null; } };
+  /* Der erste Fall trägt seinen Knopf gleich hier (loesen.js): dieselbe Lösung wie am offenen Fall */
+  const zoneF = f => { try { return typeof ZAHLEN !== 'undefined' && ZAHLEN.loesFall ? ZAHLEN.loesFall(f) || '' : ''; } catch (e) { return ''; } };
   const brennt = () => {
+    const e = eigenZ(); if (e) return { titel: e.titel, html: e.zone || '', knoepfe: e.tun ? [{ text: e.wort, tun: e.tun }] : [], quelle: e.quelle };
     if (BALD && UNGELESEN.has('faelle')) return wartet('Die Fälle');
     if (UNGELESEN.has('faelle')) return { titel: `Die Fälle ${NGSIND}. Was heute brennt, ist deshalb nicht bekannt.`, quelle: 'die Fälle dieser Stadt' };
-    const o = UEBER.ordne(faelle()); if (!o.length) return { titel: 'Bei dir ist gerade kein Fall offen.', quelle: 'die Fälle dieser Stadt' };
-    const n = o.filter(q => q.st < 2).length, z = o.slice(0, 5), hs = v => (v ? komma(v) + ' Std.' : ''), wann = n === 1 ? '1 davon jetzt oder bis morgen' : n ? `${n} davon jetzt oder bis morgen` : 'keiner davon bis morgen';
-    return { titel: `${zahl(o.length, 'Fall ist', 'Fälle sind')} offen, ${wann}. Zuerst: ${String(KLAR.titel(o[0].f)).replace(/\.$/, '')}.`, html: `<div class="liste">${z.map(({ f }) => `<button class="zeile folge" data-do="josanZu:${f.id}"><i class="pkt" style="color:${f.z === 'x' ? C.rot : C.gelb}"></i><strong>${KLAR.titel(f)}<small>${gross(UEBER.zeit(f))}</small><small>${gross(UEBER.folge(f))} · dran: ${(f.f.lage || {}).wer || f.wer}</small></strong><span class="st">${hs(UEBER.stunden(f))}${ico('next')}</span></button>`).join('')}</div>${o.length > z.length ? `<p class="kleinp">Dazu ${o.length - z.length === 1 ? 'ein weiterer Fall' : o.length - z.length + ' weitere Fälle'} auf der Tafel.</p>` : ''}`, quelle: 'die offenen Fälle auf der Tafel dieser Stadt' };
+    const lf = faelle(), mein = KLAR.leitung(S.profil) ? [] : lf.filter(f => f.werc === S.profil), o = [...UEBER.ordne(mein), ...UEBER.ordne(lf.filter(f => !mein.includes(f)))];   /* wie auf der Tafel: zuerst, was bei dieser Person liegt */ if (!o.length) return { titel: 'Bei dir ist gerade kein Fall offen.', quelle: 'die Fälle dieser Stadt' };
+    const n = o.filter(q => q.st < 2).length, z = o.slice(0, 5), hs = v => (v ? komma(v) + ' Std.' : ''), wann = n === 1 ? '1 davon jetzt oder bis morgen' : n ? `${n} davon jetzt oder bis morgen` : 'keiner davon bis morgen', dir = mein.length ? `, bei ${mein.length === o.length ? (o.length === 1 ? 'ihm' : 'allen') : mein.length} bist du dran` : '';
+    return { titel: `${zahl(o.length, 'Fall ist', 'Fälle sind')} offen, ${wann}${dir}. Zuerst: ${String(KLAR.titel(o[0].f)).replace(/\.$/, '')}.`, html: `${zoneF(o[0].f)}<div class="liste">${z.map(({ f }) => `<button class="zeile folge" data-do="josanZu:${f.id}"><i class="pkt" style="color:${f.z === 'x' ? C.rot : C.gelb}"></i><strong>${KLAR.titel(f)}<small>${gross(UEBER.zeit(f))}</small><small>${gross(UEBER.folge(f))} · dran: ${(f.f.lage || {}).wer || f.wer}</small></strong><span class="st">${hs(UEBER.stunden(f))}${ico('next')}</span></button>`).join('')}</div>${o.length > z.length ? `<p class="kleinp">Dazu ${o.length - z.length === 1 ? 'ein weiterer Fall' : o.length - z.length + ' weitere Fälle'} auf der Tafel.</p>` : ''}`, quelle: 'die offenen Fälle auf der Tafel dieser Stadt' };
   };
   /* Eine Kachel des Überblicks: ihr Name, ihre Zahl, ihre ersten Einträge; der Knopf öffnet ihre ganze Liste */
   const kachel = (k, rx, name) => () => {
@@ -71,7 +76,7 @@ const JOSANHIER = (() => {
   const quelleT = q => (typeof q === 'string' ? q : !q ? 'diese Stadt' : q.art === 'zahl' ? (q.haus ? `Haus „${HAUSN(q.haus, q.raum)}“` : 'die Woche dieser Stadt') : { brennt: 'die offenen Fälle dieser Stadt', einspringen: 'Wochenplan dieser Stadt, gerechnet und nicht ausgeführt', wenn: 'Wochenplan dieser Stadt, gerechnet und nicht ausgeführt', entschieden: 'das Gedächtnis des Zwillings' }[q.art] || 'diese Stadt');
   const wort = t => rein(KLAR.fkt(t)), p1 = z => `<p>${wort(z)}</p>`;
   /* Eine Karte zeigt zuerst, wer und womit, und was vorher zu prüfen ist; der Rest klappt auf */
-  const karte = k => { const vorn = k.zeilen.length > 4 ? k.zeilen.filter((z, i) => !i || /^(Wer|Vor dem|Nachweis fehlt)/.test(z) || (/^Fahrzeug/.test(z) && !/kein Wechsel/.test(z))) : k.zeilen, rest = k.zeilen.filter(z => !vorn.includes(z)); return `<article class="joka"><div class="split"><b>${wort(k.name)}</b>${k.zahl ? `<span class="pill">${rein(k.zahl)}</span>` : ''}</div>${vorn.map(p1).join('')}${rest.length ? `<details><summary>${[...new Set(rest.map(z => z.split(':')[0]).filter(t => t.length < 14))].join(', ') || 'Mehr dazu'}</summary>${rest.map(p1).join('')}</details>` : ''}</article>`; };
+  const karte = k => { const vorn = k.zeilen.length > 4 && k.offen !== true /* ein Auftrag: vor dem Ja steht alles da (S2) */ ? k.zeilen.filter((z, i) => !i || /^(Wer|Vor dem|Nachweis fehlt)/.test(z) || (/^Fahrzeug/.test(z) && !/kein Wechsel/.test(z))) : k.zeilen, rest = k.zeilen.filter(z => !vorn.includes(z)); return `<article class="joka"><div class="split"><b>${wort(k.name)}</b>${k.zahl ? `<span class="pill">${rein(k.zahl)}</span>` : ''}</div>${vorn.map(p1).join('')}${rest.length ? `<details><summary>${[...new Set(rest.map(z => z.split(':')[0]).filter(t => t.length < 14))].join(', ') || 'Mehr dazu'}</summary>${rest.map(p1).join('')}</details>` : ''}</article>`; };
   /* Ein Fall und ein Haus heißen hier wie auf der Tafel */
   const FALLZ = id => FALL.find(f => f.id === id), knopfT = k => { const z = k.ziel || {}, f = z.fall && FALLZ(z.fall); return f ? 'Fall ansehen: ' + KLAR.titel(f) : z.haus && HAUS[z.haus] ? `„${HAUS[z.haus].n}“ ansehen` : wort(k.text); };
   const titelT = a => { const k = (a.knoepfe || []).find(x => x.ziel && x.ziel.fall), f = k && FALLZ(k.ziel.fall), ti = f && String(f.f.ti || ''); return ti && a.titel.startsWith(ti) ? KLAR.titel(f) + rein(a.titel.slice(ti.length).replace(/^: /, '. ')) : wort(a.titel); };
@@ -81,7 +86,7 @@ const JOSANHIER = (() => {
   function malenF() {
     const a = Z.a, frage = `<p class="jofr">${rein(Z.frage)}</p>`;
     if (Z.stand === 'liest') return zeigF(`<div data-jo="liest">${frage}<div class="sprich" role="status">${ico('chat')}<span>Ich schaue in die Stadt …</span></div></div>`);
-    const kn2 = (a.knoepfe || []).map((k, i) => `<button data-do="josanHin:${i}">${ico('next')}<span>${k.tun ? rein(k.text) : knopfT(k)}</span></button>`).join('') + (a.fragen || []).map((k, i) => `<button data-do="josanDu:${i}">${ico('chat')}<span>${rein(k.text)}</span></button>`).join('');
+    const kn2 = (a.knoepfe || []).map((k, i) => `<button data-do="josanHin:${i}">${ico('next')}<span>${k.tun ? rein(k.text) : knopfT(k)}</span></button>`).join('') + (a.fragen || []).map((k, i) => `<button${k.haupt && i === (a.fragen || []).findIndex(q => q.haupt) ? ' class="joh"' : ''} data-do="josanDu:${i}">${k.haupt ? '' : ico('chat')}<span>${rein(k.text)}</span></button>`).join('');
     zeigF(`<div data-jo="da">${frage}<div class="sprich">${ico('chat')}<span aria-live="polite">${titelT(a)}</span></div>${a.html || ''}${(a.saetze || []).map(p1).join('')}${(a.karten || []).map(karte).join('')}${(a.grenzen || []).map(t => `<p class="hinw">${ico('info')}<span>${wort(t)}</span></p>`).join('')}${kn2 ? `<div class="pl jokn">${kn2}</div>` : ''}<p class="kleinp joq">Quelle: ${rein(quelleT(a.quelle))}. ${a.gelesen ? `${a.alt ? 'Alter Stand' : 'Gelesen'} ${zeit(a.gelesen)}.` : `Stand ${UM} Uhr.`}${a.alt ? ' Die App liest gerade neu.' : ''}</p>${platzDa() ? '' : feld()}<div class="pl"><button data-do="josanApp">${sym('chat', C.mint)}<span>In der App mit Wily weiterfragen</span>${ico('next')}</button></div></div>`);
     if (!platzDa()) $('fenster').scrollTop = 0;
   }
@@ -90,22 +95,36 @@ const JOSANHIER = (() => {
   function nimm(text, dazu, weiter) {
     PLATZ = NAECHST; NAECHST = null; if (!da()) return false; const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return false; clearTimeout(uhr); const nr = ++NR; GAB = () => weiter(t); Z = { frage: t, stand: 'liest', a: null };
     const e = eigene(t); if (e) { zeig(e); return true; }
-    malenF(); uhr = setTimeout(() => ab(nr), GEDULD); parent.postMessage({ art: FRAGE, nr, text: t, ...dazu }, location.origin); return true;
+    malenF(); uhr = setTimeout(() => ab(nr), GEDULD); const h = ort(); parent.postMessage({ art: FRAGE, nr, text: t, ...dazu, ...(h ? { hier: h } : {}) }, location.origin); return true;
   }
+  /* Wo die Frage gestellt wurde (S2, josanStadt/vertrag.js): Haus und Raum, der offene Fall, oder die Fälle der Tafel. So weiß Wily, worum es geht, ohne dass es jemand dazuschreibt */
+  function ort() {
+    const o = {}, h = S.haus && HAUS[S.haus], r = h && S.raum != null && h.r[S.raum]; if (h) { o.haus = S.haus; o.name = String(h.n); if (r && r[0]) o.raum = String(r[0]); }
+    const D = typeof DOSSIER !== 'undefined' && DOSSIER.jetzt(); if (D) { o.dossier = D; const t = [...new Set((D.dinge || []).filter(x => x.gewaehlt !== false && x.tag).map(x => x.tag))]; if (t.length === 1) o.tag = t[0]; }
+    else if (typeof SMARTTAFEL !== 'undefined' && SMARTTAFEL.da()) { const f = ((S.smart || {}).faelle || []).slice(0, S.smartM ? 40 : 3).map(x => x.dossier || { id: x.id, titel: x.titel, ort: x.ort, dinge: [] }); if (f.length) o.faelle = f;   /* ganze Dossiers, in der Folge der Tafel: „Nimm die zweite“ */ }
+    return Object.keys(o).length ? o : null;
+  }
+  /* Drei Fragen, die hier gerade passen: die App schlägt sie vor (josan-hier-fragen). Antwortet sie nicht, gelten die der Seite */
+  let FRA = { k: '', l: [] }, FRAK = '', fuhr = 0; const wo = () => JSON.stringify(ort());
+  const vorschlaege = () => (FRA.l.length && FRA.k === wo() ? FRA.l : null);
+  const fragLesen = () => { if (fuhr) return; fuhr = setTimeout(() => { fuhr = 0; if (!da() || !window.FERTIG) return; const k = wo(); if (k === FRAK) return; FRAK = k; const h = ort(); parent.postMessage({ art: 'josan-hier-fragen-lesen', ...(h ? { hier: h } : {}) }, location.origin); }, 400); };
+  addEventListener('message', e => { const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== 'josan-hier-fragen' || !Array.isArray(d.fragen)) return; FRA = { k: FRAK, l: d.fragen.map(q => (typeof q === 'string' ? { text: q, frage: q } : q && q.text ? { text: String(q.text), frage: String(q.frage || q.text) } : null)).filter(Boolean).slice(0, 3) }; dispatchEvent(new Event('josan-fragen')); });
   const ab = nr => { if (nr !== NR) return; clearTimeout(uhr); NR++; const w = GAB; Z = null; w(); };
   addEventListener('message', e => {
     const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== STAND || d.nr !== NR || !Z) return;
     if (!auf()) { clearTimeout(uhr); NR++; Z = null; return; }   /* das Fenster ist zu: Die Antwort drängt sich nicht auf */
-    clearTimeout(uhr); if (d.stand === 'liest') { uhr = setTimeout(() => ab(d.nr), RECHNET); return; }
+    clearTimeout(uhr); const steht = Z.stand === 'da' && !(Z.a && Z.a.wartet); if (steht && !(d.stand === 'antwort' && d.antwort && d.antwort.titel)) return;   /* Eine Antwort darf in mehreren Schritten kommen (S2: vorgeschlagen, eingetragen, zurückgenommen) ; was schon dasteht, nimmt keine leere Meldung weg */
+    if (d.stand === 'liest') { uhr = setTimeout(() => ab(d.nr), RECHNET); return; }
     if (d.stand === 'antwort' && d.antwort && d.antwort.titel) zeig(d.antwort); else ab(d.nr);
   });
   /* Die Frage, auf deren Antwort jemand gerade wartet (nur solange das Fenster offen ist), und dieselbe Frage nach dem Tausch */
   const wart = () => (Z && Z.a && Z.a.wartet && $('fenster').open ? Z.frage : '');
   const wieder = t => { if (!t) return; NR++; GAB = () => JOSAN.app(t); Z = { frage: t, stand: 'liest', a: null }; zeig(eigene(t) || { titel: 'Das ist gerade nicht gelesen.', quelle: 'diese Stadt' }); };
   ACT.josanHin = n => { const k = Z && Z.a && (Z.a.knoepfe || [])[n]; if (!k) return; if (k.tun) { zuF(); act(k.tun); } else JOSAN.ziel(k.ziel); };
+  ACT.josanEig = () => { const e = eigenZ(); zuF(); if (e && e.tun) act(e.tun); };
   ACT.josanZu = (n, v) => { zuF(); act('fallId:' + v); };
   ACT.josanDu = n => { if (platzDa()) NAECHST = PLATZ; const k = Z && Z.a && (Z.a.fragen || [])[n]; if (k) JOSAN.schicken(k.frage); };
   ACT.josanApp = () => { if (GAB) GAB(); };
   /* dazu: Eine andere Datei der Seite kann eine eigene Antwort anmelden (dossier-telefon.js: „Was fehlt für …?“). Sie bekommt den Satz ohne Umlaute und Zeichen ; null = nicht ihre Frage */
-  return { hierher: f => { NAECHST = f; }, stelle: (z, f) => { if (!Z) { Z = z; PLATZ = f; GAB = () => JOSAN.app(z.frage); } }, dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, get stand() { return Z; } };
+  return { zuerst: eigenZ, zoneF, hierher: f => { NAECHST = f; }, stelle: (z, f) => { if (!Z) { Z = z; PLATZ = f; GAB = () => JOSAN.app(z.frage); } }, dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, fragLesen, vorschlaege, get stand() { return Z; } };
 })();
