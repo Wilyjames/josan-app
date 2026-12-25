@@ -94,6 +94,7 @@ export const REGELN8 = [
   (s) => { const m = /^(?:ins\s+)?bautagebuch[\s,]+(?!zeig|öffn|wo|von\s+gestern|heute$|gestern$)(.{6,})$/iu.exec(s); return m && !/\b(?:zeigen|öffnen|lesen|schreiben|fehlt|wo|wer|wann)\b/iu.test(m[1]) ? `Schreib ins Bautagebuch: ${gross(m[1])}` : null; },
   (s) => (/^(?:(?:ein|das|hier)\s+)*(?:foto|bild)\s+vo[nm]\s+(?:leistungsnachweis|ln)$/iu.test(s) ? "Leistungsnachweis hochladen" : /^(?:der\s+)?kunde\s+hat\s+(?:nicht\s+)?unterschrieben$/iu.test(s) ? dispo(s) : null),
   // --- troisième série (25.12.)
+  (s) => { const m = re(`^${TAG}\\s+(?:brauche?|möchte|will|hätte)\\s+ich\\s+(?:gern\\S*\\s+)?(?:frei|urlaub)(?:\\s+(?:für|wegen|weil)\\s+.+|\\s+haben)?$`).exec(s); return m ? `Ich möchte Urlaub ${am(m[1])}` : null; },
   (s) => (/^(?:ich\s+)?(?:übernehme?|mache?)\s+gern\S*\s+(?:noch\s+)?(?:eine|mehr|zusätzlich\S*)\s+(?:\p{L}+\s+)?schicht\S*(?![\p{L}])/iu.test(s) || /^\p{L}{3,}\s+(?:will|möchte)\s+mit\s+mir\s+tauschen\b/iu.test(s) || /^(?:die\s+)?bahn\s+hat\b.*\bgesperrt\b/iu.test(s) ? dispo(s) : null),
   (s) => (/\b(?:sipo|sakra|posten|sicherungsposten)\b.*\b(?:schläft|eingeschlafen|betrunken|weggegangen)\b/iu.test(s) || /\b(?:bagger|baggerfahrer|wir|kollege)\b.*\b(?:kabel|leitung|rohr)\b.*\b(?:erwischt|getroffen|gekappt|abgerissen|durchtrennt)\b/iu.test(s) || /^(?:der\s+)?funk\s+(?:ist\s+)?(?:tot|weg|ausgefallen)$/iu.test(s) ? baustelle(s) : null),
   (s) => (/^mir\s+(?:ist|war|wurde|wird)\b.*\b(?:schwindlig|schwindelig|übel|schlecht|schwarz\s+vor\s+augen)\b/iu.test(s) ? "Ich bin krank" : null),

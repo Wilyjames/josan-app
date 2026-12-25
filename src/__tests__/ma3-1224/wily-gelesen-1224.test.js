@@ -27,7 +27,7 @@ it("zwei Aushänge : Wily fragt welchen ; ein Wort daraus oder « alle » reicht
 });
 it("schon bestätigt, nicht für mich, oder nicht gelesen : nichts wird geschrieben, und es wird gesagt", async () => {
   S.items[0].zielgruppe = "dispo"; expect(halt(await karte("Ich habe den Aushang gelesen"))).toContain("Kein Aushang wartet"); S.items = [{ id: "a1", titel: "X", text: "Y", zielgruppe: "alle", ts: "2026-12-20T08:00:00Z" }]; await ja(await karte("Ich habe den Aushang gelesen")); expect(halt(await karte("Ich habe den Aushang gelesen"))).toContain("Kein Aushang wartet");
-  S.fehler = ["x"]; expect(halt(await karte("Ich habe den Aushang gelesen"))).toContain("nicht gelesen");
+  S.fehler = ["x"]; expect(halt(await karte("Ich habe den Aushang gelesen"))).toContain("lädt gerade nicht");
 });
 it("Checkliste : jeder Punkt steht da, das « Ja » meldet alle", async () => {
   S.fd.offen = [{ id: "c1", typ: "checkliste", faelligkeit: frist, details: { punkte: ["Helm", "Weste"] } }]; const b = await karte("die checkliste ist fertig"); expect(JSON.stringify(b.entwurf)).toContain("Weste"); await ja(b); expect(S.ruf).toEqual([["antwort", "c1", { punkte: [0, 1] }]]);

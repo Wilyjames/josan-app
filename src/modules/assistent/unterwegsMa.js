@@ -33,12 +33,12 @@ const schichtTaste = (s) => (s ? { id: "schicht", art: "navigation", ziel: s.zie
 
 /** Le Leistungsnachweis de SA journée, tel que sa Mappe le tient ; la mappe pas lue se dit. */
 function lnHeute(welt) {
-  const m = welt && welt.mappe; if (!m || m.gemessen === false || !Array.isArray(m.schichten)) return F("Der Leistungsnachweis von heute ist gerade nicht gelesen.", { mehr: ["Das heißt nicht, dass er fehlt."] });
+  const m = welt && welt.mappe; if (!m || m.gemessen === false || !Array.isArray(m.schichten)) return F("Der Leistungsnachweis von heute lädt gerade nicht.", { mehr: ["Das heißt nicht, dass er fehlt."] });
   if (!m.schichten.length) return F("Heute hast du keine Schicht, also auch keinen Leistungsnachweis.", { gesten: [zu("plan", "Plan öffnen")] });
   if (!m.istSakra) return F("Den Leistungsnachweis macht der Sakra.", { mehr: ["Du musst nichts abgeben."] });
   const teile = m.schichten.map((x) => { const e = x.einsatz || {}, n = x.nachweis || {}, d = ((x.dokumente && x.dokumente.liste) || []).find((y) => y && y.wort === "Leistungsnachweis"), ort = txt(e.baustelle) || "deine Schicht";
     const da = n.zustand && LN_AKZEPTIERT_ST.includes(n.zustand), offen = n.gemessen && n.pflichtig && !da;
-    return { text: !n.gemessen ? `${ort}: gerade nicht gelesen.` : da ? `${ort}: angenommen.` : offen ? `${ort}: noch abzugeben.` : `${ort}: keiner nötig.`, offen,
+    return { text: !n.gemessen ? `${ort}: lädt gerade nicht.` : da ? `${ort}: angenommen.` : offen ? `${ort}: noch abzugeben.` : `${ort}: keiner nötig.`, offen,
       geste: d ? { id: `ln-${d.id}`, art: "navigation", ziel: { dokument: d.id }, text: "Leistungsnachweis öffnen" } : offen ? { id: "ln", art: "navigation", ziel: { tab: "antr", bereich: "ln" }, text: "Zum Leistungsnachweis" } : null }; });
   return F(teile.some((t) => t.offen) ? "Der Leistungsnachweis von heute ist noch offen." : "Beim Leistungsnachweis ist heute nichts offen.", { mehr: teile.map((t) => t.text), gesten: teile.map((t) => t.geste) });
 }

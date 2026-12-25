@@ -30,7 +30,7 @@ export function maTueren(K) {
   // ---- les heures réelles : ce que `saveIst` (MaPlan) écrit, après les mêmes contrôles ----
   const istSchreiben = async (x, wert) => {
     const { rueckmeldung } = await import("../../../lib/ehrlicheRueckmeldung.js"); const r = await rueckmeldung(K.setIst((p) => { const n = { ...(p || {}) }; if (wert) n[x.e.id] = wert; else delete n[x.e.id]; return n; }), "state:ist");
-    return r && !r.ok ? nein("nicht_gespeichert", "Die Ist-Zeit ist nicht gespeichert. Bitte versuch es gleich noch einmal.") : null;
+    return r && !r.ok ? nein("nicht_gespeichert", "Deine Arbeitszeit (Ist-Zeit) ist nicht gespeichert. Bitte versuch es gleich noch einmal.") : null;
   };
   const ist = async (a) => {
     const x = finde(a); if (!x) return WEG; const [{ istMeldung }, { logEreignis }, { notificationsRepository }, D, { netMinutes }] = await Promise.all([import("../../durchfuehrung/differenz.js"), import("../../../lib/verlauf.js"), import("../../notifications/repository.js"), import("../../../lib/dates.js"), import("../../../lib/lohn.js")]);
@@ -45,7 +45,7 @@ export function maTueren(K) {
     const x = finde(a); if (!x) return WEG; const alt = (a.ergebnis && a.ergebnis.vorher) || a.alt || null; const { logEreignis } = await import("../../../lib/verlauf.js");
     let geprueft = false; const { rueckmeldung } = await import("../../../lib/ehrlicheRueckmeldung.js");
     const r = await rueckmeldung(K.setIst((p) => { const da = (p || {})[x.e.id]; if (!da || da.von !== a.ab || da.bis !== a.bis || (da.st && da.st !== "offen")) { geprueft = true; return p || {}; } const n = { ...p }; if (alt) n[x.e.id] = alt; else delete n[x.e.id]; return n; }), "state:ist");
-    if (geprueft) return nein("schon_geprueft", "Die Einsatzleitung hat diese Zeit schon geprüft oder geändert. Sprich bitte mit ihr."); if (r && !r.ok) return nein("nicht_gespeichert", "Die Ist-Zeit steht noch wie gemeldet. Bitte versuch es gleich noch einmal.");
+    if (geprueft) return nein("schon_geprueft", "Die Einsatzleitung hat diese Zeit schon geprüft oder geändert. Sprich bitte mit ihr."); if (r && !r.ok) return nein("nicht_gespeichert", "Deine Arbeitszeit (Ist-Zeit) steht noch so da, wie du sie gemeldet hast. Bitte versuch es gleich noch einmal.");
     melden(() => logEreignis({ domaene: "durchfuehrung", aktion: "ist_gemeldet", akteur: K.name, vorher: `${a.ab}–${a.bis}`, nachher: alt && alt.von ? `${alt.von}–${alt.bis}` : "offen", grund: RUECKNAHME, ref: { tag: x.week.tag, bi: x.e.block, d: x.e.tag, schichtDatum: x.tag, baustelle: x.e.baustelle || null, name: K.name }, details: { was: "ist_zeit" } })); return { ok: true };
   };
 
@@ -57,7 +57,7 @@ export function maTueren(K) {
   const antragZurueck = async (a) => {
     const [{ abwesenheitTor, zeilenSchreiber }, { rueckzugMelden }, { notificationsRepository }] = await Promise.all([import("../../abwesenheit/repository.js"), import("../../abwesenheit/rueckzugGlocke.js"), import("../../notifications/repository.js")]); const id = (a.ergebnis && a.ergebnis.id) || `a${a.ruf}`;
     const r = await abwesenheitTor.zurueckziehen({ id, wer: K.name, grund: RUECKNAHME, schreibe: zeilenSchreiber(id), maId: (K.me && K.me.id) || null });
-    if (!r.ok) return nein("nicht_zurueck", r.entschieden ? "Über diesen Antrag ist schon entschieden. Bitte sprich mit der Verwaltung." : r.monatZu || (r.aus ? "Das Zurückziehen ist nicht freigeschaltet." : "Der Antrag ist nicht zurückgezogen. Bitte öffne ihn unter Anträge.")); if (!r.unveraendert) melden(() => rueckzugMelden(r.antrag, { repo: notificationsRepository })); return { ok: true };
+    if (!r.ok) return nein("nicht_zurueck", r.entschieden ? "Über diesen Antrag ist schon entschieden. Bitte sprich mit der Verwaltung." : r.monatZu || (r.aus ? "Zurückziehen geht in der App noch nicht. Bitte ruf das Büro an." : "Der Antrag ist nicht zurückgezogen. Bitte öffne ihn unter Anträge.")); if (!r.unveraendert) melden(() => rueckzugMelden(r.antrag, { repo: notificationsRepository })); return { ok: true };
   };
 
   // ---- l'écart : le registre de la qualité ; son retour est un second mot dans le même dossier ----
