@@ -18,7 +18,7 @@ import { ZEITBEFUND_QK } from "../../zeitbefund/logic.js";
 import { statusLesenFuer } from "../../antraege/checkinStatus.js";
 import { BerichtKachelKontext } from "../../todo/components/BerichtKennzahlenBand.jsx";
 import { modulVerhaltenAn } from "./schalter.js";
-import { tagesberichtBefund } from "./aufgabenZwilling.js";
+import { tagesberichtBefund } from "./aufgabenZwilling.js"; import { useLnDokumente, liestLnDokumente } from "../../ln/useLnDokumente1225.js";
 import ZwillingBefund from "./ZwillingBefund.jsx";
 
 const ein = (an) => (an === undefined ? modulVerhaltenAn() : !!an);
@@ -30,7 +30,7 @@ function TagesberichtInnen({ f, patch, week, lnState, drole, ist, checkin }) {
   const kontext = useContext(BerichtKachelKontext) || {};
   const w = week !== undefined ? week : kontext.week;
   const ln = lnState !== undefined ? lnState : kontext.lnState;
-  const tag = String(f.datum || "").slice(0, 10);
+  const tag = String(f.datum || "").slice(0, 10), dokumente = useLnDokumente(liestLnDokumente(drole));
   // Ist : la requête de la Zeiterfassung (même clé, même forme) ; un objet rendu EST une lecture.
   const magazineQ = useQuery({ queryKey: [...ZEITBEFUND_QK, "magazine"],
     queryFn: istMagazineLesen, enabled: ist === undefined }, queryClient);
@@ -38,7 +38,7 @@ function TagesberichtInnen({ f, patch, week, lnState, drole, ist, checkin }) {
   const checkinQ = useQuery({ queryKey: ["sonstige_antraege", "checkin_status", drole || "", tag], queryFn: () => statusLesenFuer(drole, tag || null), enabled: checkin === undefined && !!drole && !!tag, retry: false }, queryClient);
   const istL = ist !== undefined ? ist : (magazineQ.data && typeof magazineQ.data === "object" ? magazineQ.data : undefined);
   const checkinL = checkin !== undefined ? checkin : (Array.isArray(checkinQ.data) ? checkinQ.data : undefined);
-  const daten = useMemo(() => ({ week: w || null, lnState: ln, datum: f.datum, periode: f.periode, text: f.text || "", ist: istL, checkin: checkinL, uebernehmen: typeof patch === "function" ? (neu) => patch({ text: neu }) : null }), [w, ln, f.datum, f.periode, f.text, istL, checkinL, patch]);
+  const daten = useMemo(() => ({ week: w || null, lnState: ln, dokumente, datum: f.datum, periode: f.periode, text: f.text || "", ist: istL, checkin: checkinL, uebernehmen: typeof patch === "function" ? (neu) => patch({ text: neu }) : null }), [w, ln, dokumente, f.datum, f.periode, f.text, istL, checkinL, patch]);
   return <ZwillingBefund an rechne={tagesberichtBefund} daten={daten} ueber="Zwilling · Tagesbericht aus dem Tag" anker="zwilling.tagesbericht" />;
 }
 /** BerichtBox (TodoEcke) : `f` = le formulaire ouvert, `patch` = son geste ; semaine et LN par le contexte du coin todo ;
