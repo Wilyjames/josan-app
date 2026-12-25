@@ -46,7 +46,7 @@ function Ursache({ u, erste, oeffnen, jetzt }) {
       {n > 1 ? <ul className="lgn-reihen">{sicht.map(({ e: x, n: k }) => <li key={x.id}><button type="button" className="lgn-reihe" data-ton={tonVon(x)} data-eintrag={x.id} data-anzahl={k} onClick={() => hin(oeffnen, x, sucheVon(x))}>
         <span><b>{x.person || x.wo || tt(x.was)}</b><small>{[k > 1 ? `${k} ${tt("Fälle")}` : null, x.person && x.wo !== x.person ? x.wo : null, x.wann || (x.bis ? `${tt(ueberfaellig(x) ? "seit" : "bis")} ${x.bis}` : null), tt(x.geste)].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">›</i></button></li>)}</ul> : null}
       <div className="lgn-tun">
-        {loesen ? <Loesungen klein={!loesen.eigen} ursache={loesen.ursache} dinge={loesen.dinge} /> : null}
+        {loesen ? <Loesungen klein={!loesen.eigen} kleid="zn-knopf" ursache={loesen.ursache} dinge={loesen.dinge} /> : null}
         {n === 1 ? <ZnKnopf haupt={erste && !(loesen && loesen.eigen)} onClick={() => (ohneDossier(e) ? setMehr(true) : hin(oeffnen, e, sucheVon(e)))}>{tt(e.geste)}</ZnKnopf>
           : stellen.length > GLEICH ? <ZnKnopf aria-expanded={alle} onClick={() => setAlle((x) => !x)}>{alle ? tt("Weniger zeigen") : [tt("Alle"), stellen.length, tt(reihenWort(stellen.map((x) => x.e))), tt("zeigen")].filter(Boolean).join(" ")}</ZnKnopf> : null}
         <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger dazu" : "Mehr dazu")}: ${titel}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger dazu" : "Mehr dazu")}</button>

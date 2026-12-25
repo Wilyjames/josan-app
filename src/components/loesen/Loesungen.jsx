@@ -71,6 +71,8 @@ function Offen({ nicht, dinge }) {
  * @param {object[]} p.dinge       die Dinge dieser Stelle, mit den Nummern des Motors ; der Druck wirkt auf genau diese
  * @param {function} [p.onErledigt] ({ getan, nicht, text, zurueckgenommen? }) nach jedem Druck, auch wenn nichts ging
  * @param {boolean}  [p.klein]     für eine Zeile einer Liste : nur der wichtigste Knopf, klein, ohne Satz
+ * @param {string}   [p.kleid]     mit `klein` : die Klasse des Knopfs der Liste, in der er steht (« zn-knopf »), damit er wie seine Nachbarn aussieht
+ * @param {boolean}  [p.ganz]      mit `klein` : das ganze Wort mit der Zahl, wo der Knopf für viele Sachen gilt
  * @param {*}        [p.sonst]     was steht, wenn der Vertrag hier keine Lösung hat (der Knopf von gestern)
  * @param {*}        [p.neben]     ein Knopf der Seite, der hinter den Lösungen in derselben Reihe steht (« Öffnen »)
  * @param {string}   [p.druecken]  Nummer einer Lösung (`KNOPF.id`) : dieser Knopf wird ohne Klick gedrückt, einmal je Nummer und Sachen (« Ja » zu Wily) ; mit Rückfrage oder Feld geht nur die Frage auf ; eine Lösung, die das Profil nicht hat : nichts
@@ -80,7 +82,7 @@ export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...res
   const wer = tueren.werJetzt(), dinge = dingeRein(roh);
   return <Stelle key={`${ursache}|${JSON.stringify(dinge)}`} wer={wer} ursache={ursache} alle={dinge} tueren={tueren} {...rest} />;   // andere Sachen, andere Stelle : kein offenes Feld wandert mit
 }
-function Stelle({ wer, ursache, alle, onErledigt, klein = false, sonst = null, neben = null, druecken = "", tueren }) {
+function Stelle({ wer, ursache, alle, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", tueren }) {
   const [dinge] = useState(alle), ort = schluessel(ursache, dinge, wer);
   const [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true);
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
@@ -115,10 +117,10 @@ function Stelle({ wer, ursache, alle, onErledigt, klein = false, sonst = null, n
   }
   if (!knoepfe.length) return sonst;
   const haupt = knoepfe.find((k) => k.haupt) || knoepfe[0], andere = klein ? [] : knoepfe.filter((k) => k !== haupt), taste = (k, klasse) => (
-    <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt ? undefined : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); druck(k); }}>{klein ? k.kurz || k.knopf : k.knopf}</button>);
+    <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt ? undefined : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); druck(k); }}>{klein && !ganz ? k.kurz || k.knopf : k.knopf}</button>);
   return (
     <div className="loes" data-anker="loesen" data-ursache={ursache}>
-      <div className="loes-haupt">{taste(haupt, klein ? "loes-z" : "loes-ja")}{andere.map((k) => taste(k, "loes-weg"))}{neben}</div>
+      <div className="loes-haupt">{taste(haupt, klein ? kleid : "loes-ja")}{andere.map((k) => taste(k, "loes-weg"))}{neben}</div>
       {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || satz ? null : <p className="loes-w">{haupt.wirkung}</p>}
       {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
       {satz && satz.nicht.length ? <Offen nicht={satz.nicht} dinge={dinge} /> : null}
