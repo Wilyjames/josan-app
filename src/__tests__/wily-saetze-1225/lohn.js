@@ -456,4 +456,5 @@ export default [
   ["lohn", "den lohn von max nochmal aufmachen, dann raus damit", "g:lohn-freigabe-weg"],
   ["lohn", "Oktoberlohn auf, muss was korrigieren", "g:lohn-monat-auf"],
   ["lohn", "bürostunden max gestern nur bis 15 uhr, war früher weg", "g:bs_anders"],
+  ["lohn", "Max hat gestern erst um halb neun losgelegt und bis fünf geschuftet, so muss es im Tag stehen", "g:ist-aendern"],
 ];
