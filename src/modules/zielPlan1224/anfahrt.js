@@ -5,7 +5,7 @@
 //  Jamais devinée : une route pas calculée, une adresse absente se disent ; zéro n'est jamais une absence.
 //  `entf(personId)` → { km, grund } ; absente : la matrice n'est pas lue (« nicht gelesen »).
 // ============================================================
-import { betragVorschlag } from "../kraftstoff/logic.js"; import { fahrMinuten } from "../fahrgemeinschaft/fahrzeit.js";
+import { betragVorschlag } from "../kraftstoff/betragVorschlag.js"; import { fahrMinuten } from "../fahrgemeinschaft/fahrzeit.js";
 const L = (x) => (Array.isArray(x) ? x : []);
 const zahl = (n) => Math.round(n).toLocaleString("de-DE");
 
