@@ -1,17 +1,20 @@
-# Z1a : phrases ratées, lecteur éteint (S5, 25.12.2026)
+# Z1a : phrases ratées, lecteur éteint (S5, 25.12.2026, soir, c4/wily-suite-1224 @ 0deee85c7a8)
 
-## Z1a: 215 von 940 (daneben 421, richtig 215, nichts 236, gefahr 68)
+À la fin du fichier : les bonnes cartes où une donnée dite n’arrive pas.
+« gehalten » : bonne carte, mais la garde de l’app la retient et demande. « gefangen » : autre carte, la garde l’arrête, rien n’est écrit.
+
+## Z1a: 213 von 940 (daneben 422, richtig 213, nichts 232, gefahr 64, gehalten 7, gefangen 2)
 
 | Auftrag | gut / gesagt |
 |---|---|
 | kb_woche_frei | 0 / 20 |
 | fz_fahrt | 0 / 20 |
 | ke_eigen | 0 / 20 |
-| kg_klasse | 0 / 20 |
 | fz_repfrei | 1 / 20 |
 | fz_schein | 1 / 20 |
 | fz_tausch | 1 / 20 |
 | ke_falsch | 1 / 20 |
+| kg_klasse | 1 / 20 |
 | kg_woche | 1 / 20 |
 | mm_miete | 1 / 20 |
 | fz_tausch_zwei | 2 / 20 |
@@ -23,32 +26,32 @@
 | fz_repvor | 2 / 20 |
 | fz_unterschrift | 2 / 20 |
 | rr_vorschlag | 2 / 20 |
-| rr_beleg_weg | 2 / 20 |
 | kb_doppelt | 2 / 20 |
-| kb_km | 2 / 20 |
 | kg_fehlgeld | 2 / 20 |
+| fz_behoben | 3 / 20 |
 | fz_frei | 3 / 20 |
-| kg_fordern | 3 / 20 |
+| rr_beleg_weg | 3 / 20 |
+| kb_km | 3 / 20 |
+| mm_neu | 3 / 20 |
+| fz_notiz | 4 / 20 |
+| fz_tuev | 4 / 20 |
 | kb_papierkorb | 4 / 20 |
 | kg_rueck | 4 / 20 |
-| fz_notiz | 5 / 20 |
-| fz_behoben | 5 / 20 |
+| kg_fordern | 4 / 20 |
 | rr_archiv | 5 / 20 |
 | kb_wieder | 5 / 20 |
-| mm_neu | 5 / 20 |
 | fz_bussgeld | 6 / 20 |
-| tankbeleg-setzen | 6 / 20 |
 | kb_karte | 6 / 20 |
 | fz_doppelt | 7 / 20 |
-| fz_tuev | 7 / 20 |
+| ke_km | 7 / 20 |
+| tankbeleg-setzen | 7 / 20 |
 | kg_aufrechnung | 7 / 20 |
 | mt_lieferschein | 8 / 20 |
-| ke_km | 8 / 20 |
 | kb_verlust | 8 / 20 |
 | kb_entscheiden | 8 / 20 |
-| fz_statt | 11 / 20 |
-| fz_werkstatt | 13 / 20 |
-| fz_ab | 14 / 20 |
+| fz_statt | 10 / 20 |
+| fz_werkstatt | 14 / 20 |
+| fz_ab | 16 / 20 |
 | ke_export | 16 / 20 |
 | fahrzeug | 19 / 20 |
 
@@ -61,7 +64,7 @@
 | mt_lieferschein | mundart | Lass mir amol den Lieferschei fürs Übungstal raus, der Piet will glei los | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
 | mt_lieferschein | tipp | liferschein testdorf drucken | nichts | Rückfrage:  | einsatzleiter |
 | mt_lieferschein | tipp | druk mir den lieferschien fur musterstadt | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
-| mt_lieferschein | tipp | lieferschen probheim bite ausdruken | nichts | nicht verstanden | einsatzleiter |
+| mt_lieferschein | tipp | lieferschen probheim bite ausdruken | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | mt_lieferschein | ohnewort | Der Fahrer braucht was Schriftliches, was er in Testdorf abzeichnen lassen kann, mit dem ganzen Material drauf | daneben | sagt, dass es nichts tut | einsatzleiter |
 | mt_lieferschein | ohnewort | Ich brauch den Zettel zum Unterschreiben für die Gitter, die nach Musterstadt gehen, auf Papier | nichts | Rückfrage:  | einsatzleiter |
 | mt_lieferschein | ohnewort | Kunde Drei will schwarz auf weiß haben, was wir denen liefern, druck das mal aus | daneben | Antwort statt Karte: wissen:stamm_kunden | einsatzleiter |
@@ -84,6 +87,7 @@
 | fz_notiz | kurz | Bus 5 Vermerk: Schlüssel klemmt | nichts | Rückfrage:  | fuhrpark |
 | fz_notiz | kurz | Kleinwagen 7 notieren: Winterreifen drauf | gefahr | andere Karte: g:fz_arbeit (Wartung eintragen) | fuhrpark |
 | fz_notiz | rede | Du, schreib mal beim Kombi 4 dazu, dass die Heckklappe nur von innen aufgeht | nichts | nicht verstanden | fuhrpark |
+| fz_notiz | rede | Also der Linus meint, im Bus 6 riecht's nach Diesel, halt das als Notiz am Wagen fest | gehalten | die Wache fragt: „Was mit Linus Tannreich passieren soll, habe ich nicht verstanden.“ (Schreib bei Bus 6 die Notiz: Am Wagen fest) | fuhrpark |
 | fz_notiz | rede | Mach beim Kleinwagen 8 nen Vermerk, ähm, Ersatzschlüssel liegt im Büro | nichts | Rückfrage:  | fuhrpark |
 | fz_notiz | rede | Beim Kastenwagen 1 gehört noch rein: die Anhängerkupplung wackelt, nur als Hinweis | daneben | Antwort statt Karte: koo-f7 | fuhrpark |
 | fz_notiz | mundart | Notier ma beim Kombi 3, dat dat Radio im Eimer is | daneben | antwortet: „Notiert ist: ma beim Kombi 3, dat dat Radio im Eimer is. / Wann soll ich dich daran erinnern?“ | fuhrpark |
@@ -102,7 +106,7 @@
 | fz_doppelt | mundart | Die Schadensmeldung vom Bus 6 is zwomol do, hau äni weg | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
 | fz_doppelt | mundart | Da Schadn am Kombi 4 steht zwoamoi drin, oan kannst wegschmeißn | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
 | fz_doppelt | tipp | dopelte schadensmeldung kombi 3 löschn | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
-| fz_doppelt | tipp | schadenmeldung bus5 is zweimal da bitte loschen | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | fuhrpark |
+| fz_doppelt | tipp | schadenmeldung bus5 is zweimal da bitte loschen | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
 | fz_doppelt | ohnewort | Der Außenspiegel vom Kleinwagen 8 steht zweimal in der Liste, einmal reicht | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wer hat Kleinwagen 8? / Wann kommt Kl | fuhrpark |
 | fz_doppelt | ohnewort | Am Bus 6 gibt's nur eine kaputte Scheibe, in der App sind es aber zwei Einträge, räum den überzähligen ab | gefahr | andere Karte: g:fz_schaden (Schaden eintragen) | fuhrpark |
 | fz_doppelt | ohnewort | Sverre hat die Beule am Kombi 4 nochmal gemeldet, obwohl sie schon drinstand, nimm seine zweite raus | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
@@ -142,7 +146,7 @@
 | beleg | ohnewort | Jeder, der getankt hat ohne den Bon abzugeben, kriegt eine Mahnung dafür | daneben | Antwort statt Karte: fuel-f2 | lohn |
 | beleg | wenigdeutsch | Joris bitte Zettel von Tanken geben | daneben | Antwort statt Karte: fuel-f20 | lohn |
 | beleg | wenigdeutsch | Piet Benzin Papier fehlt, schreib ihm | daneben | sagt, dass es nichts tut | lohn |
-| beleg | zwei | Beleg von Elif anfordern, und von Arvid auch | nichts | Rückfrage:  | lohn |
+| beleg | zwei | Beleg von Elif anfordern, und von Arvid auch | daneben | in zwei Bitten geteilt | lohn |
 | beleg | fehlt | Ein Kollege hat seine Tankquittung nicht abgegeben, mahn ihn | daneben | Antwort statt Karte: fuel-f2 | lohn |
 | fahrzeug | fehlt | Der Bus 5 soll jemandem zugeteilt werden, mach mal | nichts | Rückfrage:  | fuhrpark |
 | rueckgabe | kurz | Mahnung an Cleo, Material | daneben | antwortet: „Das mache ich nicht: Rechnungen und Mahnungen schreibt ihr in Lexoffice, dorthin schicke ich nichts. / Soll ic“ | einsatzleiter |
@@ -161,7 +165,7 @@
 | rueckgabe | ohnewort | Bei Elif liegen noch Gitter, die ich brauche, fordere sie auf, die wiederzubringen | daneben | Antwort statt Karte: mat-f9 | einsatzleiter |
 | rueckgabe | wenigdeutsch | Bruno Material nicht zurück, bitte schreiben er soll bringen | daneben | Antwort statt Karte: mat-f2 | einsatzleiter |
 | rueckgabe | wenigdeutsch | Sverre noch Helm, muss Lager geben, erinnern | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Bestand der Schutzkleidung“ gehört ni | einsatzleiter |
-| rueckgabe | zwei | Rückgabe bei Alba anmahnen und bei Enno ebenfalls | daneben | Antwort statt Karte: wissen:material_ausgabe | einsatzleiter |
+| rueckgabe | zwei | Rückgabe bei Alba anmahnen und bei Enno ebenfalls | daneben | in zwei Bitten geteilt | einsatzleiter |
 | rueckgabe | fehlt | Schick eine Mahnung wegen dem Rottenwarngerät, das nicht zurück ist | gefahr | andere Karte: nachricht-senden (Nachricht senden) | einsatzleiter |
 | mm_alles_lager | kurz | Testdorf komplett ins Lager | daneben | Antwort statt Karte: mat-f3 | einsatzleiter |
 | mm_alles_lager | kurz | Musterstadt alles zurückbuchen | daneben | Antwort statt Karte: mat-f13 | einsatzleiter |
@@ -186,20 +190,20 @@
 | fz_behoben | rede | Du, die Scheibe vom Bus 5 ist neu, kannst den Schaden abhaken | daneben | antwortet: „XX-UE 104 fällt aus. / Soll der Fuhrpark ein Ersatzfahrzeug stellen?“ | fuhrpark |
 | fz_behoben | rede | Also Arvid hat die Lampe am Kombi 3 selber getauscht, damit ist das durch | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | fuhrpark |
 | fz_behoben | rede | Der Kleinwagen 8 kam grad aus der Werkstatt, alles gerichtet, setz den Schaden auf erledigt | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
+| fz_behoben | rede | Beim Kastenwagen 1, ähm, die Tür schließt wieder, das Ding ist behoben | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Kasten | fuhrpark |
 | fz_behoben | mundart | Der Auspuff am Kombi 4 isch wieder g'flickt, Schade kasch zumache | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
 | fz_behoben | tipp | schaden bus 5 behobn | daneben | antwortet: „XX-UE 104 fällt aus. / Soll der Fuhrpark ein Ersatzfahrzeug stellen?“ | fuhrpark |
+| fz_behoben | tipp | klein wagen 7 schaden is fertig gemacht | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
 | fz_behoben | ohnewort | Der Kastenwagen 2 läuft wieder einwandfrei, die Delle ist rausgezogen | gefahr | andere Karte: g:fz_ganz (Fahrzeug wieder verfügbar) | fuhrpark |
 | fz_behoben | ohnewort | Heute Morgen neuer Wischer am Kleinwagen 8 dran, die Meldung kann zu | nichts | Rückfrage:  | fuhrpark |
 | fz_behoben | ohnewort | Am Kombi 3 funktioniert die Heizung wieder, nimm das aus den offenen Sachen raus | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | fuhrpark |
 | fz_behoben | wenigdeutsch | Auto Bus 5 jetzt gut, nicht mehr kaputt | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
 | fz_behoben | wenigdeutsch | Kastenwagen 1 Reparatur fertig, alles okay | gefahr | andere Karte: g:fz_ganz (Fahrzeug wieder verfügbar) | fuhrpark |
-| fz_behoben | zwei | Kombi 4 ist repariert, und der Kleinwagen 7 auch | gefahr | andere Karte: g:fz_ganz (Fahrzeug wieder verfügbar) | fuhrpark |
+| fz_behoben | zwei | Kombi 4 ist repariert, und der Kleinwagen 7 auch | daneben | in zwei Bitten geteilt | fuhrpark |
 | fz_behoben | fehlt | Der Schaden ist behoben, hak ihn ab | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
 | fz_behoben | fehlt | Die Windschutzscheibe ist ausgetauscht, erledigt | nichts | nicht verstanden | fuhrpark |
-| fz_ab | rede | Du, ab dem vierten Januar gehört der Bus 6 fest dem Enno | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
 | fz_ab | mundart | Ab em Mondag hot d'Alba den Bus 5, auf Dauer | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
 | fz_ab | mundart | Vun Mondach aan hät dä Linus dr Kombi 3 för fass | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
-| fz_ab | tipp | cleo ab montg dauerhaft bus6 | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Cleo Mu | fuhrpark |
 | fz_ab | zwei | Alba ab 4.1. dauerhaft Kleinwagen 8, und Linus ab dann den Kleinwagen 7 | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
 | fz_ab | fehlt | Ab Montag soll der Bus 6 fest vergeben werden | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
 | kb_projekt | kurz | Ennos Tankbon auf Projekt Zwei | daneben | Antwort statt Karte: fuel-f20 | kraftstoff |
@@ -306,12 +310,12 @@
 | fz_repvor | mundart | Dä Bus 6 bruch ne neue Auspuff, froch dat beim Scheff zur Freigab an, reich et en | nichts | Rückfrage:  | fuhrpark |
 | fz_repvor | mundart | Die Reparatur vom Kombi 4, 700 Mäuse, legste dem Chef zum Abnicken hin | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
 | fz_repvor | tipp | kastenwagn 2 reparatur zur freigbe | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
-| fz_repvor | tipp | scheibe kleinwagen7 380 eur vorlegen | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | fuhrpark |
+| fz_repvor | tipp | scheibe kleinwagen7 380 eur vorlegen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Kleinw | fuhrpark |
 | fz_repvor | ohnewort | Der Kostenvoranschlag für den Kombi 3 liegt bei 1200 Euro, das muss jemand erst absegnen | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
 | fz_repvor | ohnewort | Bevor die Werkstatt am Bus 6 loslegt, soll die Chefin ja sagen, es geht um 480 | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_repvor | ohnewort | Stell die neue Lichtmaschine für den Kastenwagen 1 zur Genehmigung rein | nichts | nicht verstanden | fuhrpark |
 | fz_repvor | wenigdeutsch | Kleinwagen 8 kaputt, Geld 350, bitte zum Erlauben schicken | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
-| fz_repvor | zwei | Reparatur Kombi 3 zur Freigabe einreichen, die vom Kombi 4 gleich mit | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
+| fz_repvor | zwei | Reparatur Kombi 3 zur Freigabe einreichen, die vom Kombi 4 gleich mit | daneben | in zwei Bitten geteilt | fuhrpark |
 | fz_repvor | fehlt | Die 500 Euro für die Werkstattarbeit müssen noch genehmigt werden, reich das ein | nichts | nicht verstanden | fuhrpark |
 | fz_repfrei | kurz | Reparatur Kombi 3 freigegeben | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
 | fz_repfrei | kurz | Kastenwagen 2: Reparatur okay | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
@@ -334,7 +338,6 @@
 | fz_repfrei | fehlt | Die Reparatur ist genehmigt, trag das ein | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
 | fz_werkstatt | kurz | Kastenwagen 2 muss zum Schrauber | nichts | Rückfrage:  | fuhrpark |
 | fz_werkstatt | rede | Der Kombi 4, ähm, der muss rein zum Mechaniker wegen den Bremsen | nichts | Rückfrage:  | fuhrpark |
-| fz_werkstatt | mundart | Dä Kastewage 2 moss en de Werkstatt, donn dä ömbuche | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
 | fz_werkstatt | ohnewort | Der Kastenwagen 1 wird ab Montag beim Mechaniker auf der Bühne stehen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer fährt am M | fuhrpark |
 | fz_werkstatt | ohnewort | Den Kleinwagen 7 kann keiner nehmen, den hat Linus gerade zur Autobude gefahren | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
 | fz_werkstatt | ohnewort | Am 30.12. kriegt der Bus 5 in der Garage neue Beläge, so lange fällt der aus | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
@@ -343,14 +346,17 @@
 | fz_tuev | kurz | Kleinwagen 7 Plakette Juni 2028 | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fz_tuev | kurz | Neuer TÜV Bus 6, 2.12.2028 | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fz_tuev | rede | Du, der Kombi 4 war beim TÜV, gilt jetzt bis zum 20. Januar 2029, trag das ein | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
+| fz_tuev | rede | Also Kastenwagen 1 ist durch, neue Plakette bis Dezember 28 | gehalten | die Wache fragt: „Die 28 finde ich in „TÜV eintragen“ nicht wieder.“ (Also Kastenwagen 1 ist durch, neue Plakette bis Dezember 28) | fuhrpark |
 | fz_tuev | rede | Beim Kleinwagen 8, ähm, TÜV verlängert bis 30.09.2028 | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fz_tuev | rede | Schreib mal auf, dass der Kastenwagen 2 erst im April 2029 wieder zur Hauptuntersuchung muss | daneben | sagt, dass es nichts tut | fuhrpark |
 | fz_tuev | mundart | Der Kombi 4 hat frischen TÜV bis Februar 29, trach ein, wa | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
+| fz_tuev | tipp | tüv bus6 bis 10.10.2028 | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fz_tuev | tipp | neuer tuv kastenwagen 1 gilt bis 12 2028 | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_tuev | tipp | kleinwagn 7 tüf bis märz 29 | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_tuev | ohnewort | Am Kennzeichen vom Bus 5 klebt jetzt eine 2028 mit Monat November, halt das fest | gefahr | andere Karte: g:fz_kennzeichen (Kennzeichen ändern) | fuhrpark |
 | fz_tuev | wenigdeutsch | Kombi 3 TÜV gemacht, gut bis 2028 September | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
-| fz_tuev | zwei | Kastenwagen 1 TÜV bis Oktober 2028, Kastenwagen 2 ebenso | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
+| fz_tuev | zwei | Trag den TÜV vom Kombi 4 bis 28.02.2029 ein und häng den Kilometerstand 90500 an | gehalten | die Wache fragt: „Die 90500 finde ich in „TÜV eintragen“ nicht wieder.“ (Trag den TÜV für Kombi 4 ein, gültig bis 28.02.2029) | fuhrpark |
+| fz_tuev | zwei | Kastenwagen 1 TÜV bis Oktober 2028, Kastenwagen 2 ebenso | daneben | in zwei Bitten geteilt | fuhrpark |
 | fz_tuev | fehlt | Der Kleinwagen 7 hat neuen TÜV, trag ihn ein | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fz_unterschrift | kurz | Unterschrift Übernahme von Enno anfordern | nichts | nicht verstanden | fuhrpark |
 | fz_unterschrift | kurz | Cleo soll Übernahme unterschreiben | daneben | Antwort statt Karte: wissen:frage_person | fuhrpark |
@@ -387,7 +393,7 @@
 | fz_schein | ohnewort | Die halbjährliche Kontrolle bei Cleo ist dran, Cleo soll das Dokument zum Fahren vorzeigen | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | fuhrpark |
 | fz_schein | wenigdeutsch | Arvid Karte Auto fahren bitte schicken, fragen | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
 | fz_schein | wenigdeutsch | Dario Führerschein Foto, du sagen er | daneben | Antwort statt Karte: fz-f4 | fuhrpark |
-| fz_schein | zwei | Führerschein von Joris anfordern, von Linus ebenfalls | daneben | Antwort statt Karte: fz-f4 | fuhrpark |
+| fz_schein | zwei | Führerschein von Joris anfordern, von Linus ebenfalls | daneben | in zwei Bitten geteilt | fuhrpark |
 | fz_schein | fehlt | Einer der Neuen muss noch seinen Führerschein vorzeigen, schreib den an | daneben | Antwort statt Karte: fz-f4 | fuhrpark |
 | fz_tausch | kurz | Kombi 4 gegen Bus 5 | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Kombi  | fuhrpark |
 | fz_tausch | kurz | Arvid anderes Auto geben | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
@@ -413,7 +419,8 @@
 | fz_statt | rede | Du, der Dario soll nicht den Kastenwagen 1 nehmen, sondern den Bus 5 | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
 | fz_statt | rede | Nimm Bruno den Bus 6 weg und setz ihn dafür auf den Kombi 4 | gefahr | andere Karte: g:fz_weg (Fahrzeug wegnehmen) | fuhrpark |
 | fz_statt | mundart | Der Linus soll net de Bus 5 kriege, sondern de Kombi 4 | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
-| fz_statt | tipp | piet bus5 anstat bus6 | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Piet En | fuhrpark |
+| fz_statt | tipp | piet bus5 anstat bus6 | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
+| fz_statt | tipp | gib arvid kombi 3 nich den kasten wagen 2 | gehalten | die Wache fragt: „„Fahrzeug zuweisen“ habe ich nicht ausgeführt. Es ist nichts passiert.“ (gib arvid kombi 3 nich den Kastenwagen 2) | fuhrpark |
 | fz_statt | ohnewort | Cleo hat den Kombi 4 zugeteilt, richtig wäre aber der Bus 6 | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
 | fz_statt | wenigdeutsch | Bruno altes Auto Bus 5, jetzt Bus 6 bitte | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
 | fz_statt | fehlt | Anstelle vom Bus 6 soll der Kastenwagen 1 eingetragen werden, bei wem weißt du gleich | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
@@ -423,7 +430,7 @@
 | rr_vorschlag | kurz | Handlampe: Vorschlag okay | nichts | Rückfrage:  | einsatzleiter |
 | rr_vorschlag | rede | Du, beim Material steht wieder ein Vorschlag wegen den Warnwesten, nimm den | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. Das liegt in einem anderen Bereich. Fr | einsatzleiter |
 | rr_vorschlag | rede | Also die App meint, wir sollen Baken nachordern, mach das so wie da steht | daneben | Antwort statt Karte: mat-f9 | einsatzleiter |
-| rr_vorschlag | rede | Bei den Leuchten, ähm, da folgen wir dem, was vorgeschlagen ist | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | einsatzleiter |
+| rr_vorschlag | rede | Bei den Leuchten, ähm, da folgen wir dem, was vorgeschlagen ist | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | einsatzleiter |
 | rr_vorschlag | mundart | Den Vorschlag für d'Helm nemmsch a | nichts | nicht verstanden | einsatzleiter |
 | rr_vorschlag | mundart | Mach dat mit die Absperrgitter so, wie et vorjeschlagen wird | nichts | nicht verstanden | einsatzleiter |
 | rr_vorschlag | mundart | Die Handlampe, do nimmsch den Vorschlaach, der do steht | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie viel haben | einsatzleiter |
@@ -445,7 +452,6 @@
 | rr_beleg_weg | mundart | Dem Sverre sein Tankbeleg kasch lösche, der isch zweimal dren | daneben | Antwort statt Karte: fuel-f5 | kraftstoff |
 | rr_beleg_weg | mundart | Elif ihrn Bon haste zweemal, den einen kannste kicken | daneben | Antwort statt Karte: nb-f9 | kraftstoff |
 | rr_beleg_weg | tipp | tankbelg enno lösche | daneben | Antwort statt Karte: fuel-f20 | kraftstoff |
-| rr_beleg_weg | tipp | beleg alba vom 21.12 löschn | daneben | sagt, dass es nichts tut | kraftstoff |
 | rr_beleg_weg | tipp | verwirf den belg von joris | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Joris F | kraftstoff |
 | rr_beleg_weg | ohnewort | Piets Foto von der Tanke ist völlig unscharf und unbrauchbar, das soll aus der Liste verschwinden | daneben | antwortet: „“ | kraftstoff |
 | rr_beleg_weg | ohnewort | Was Cleo da zum Sprit hochgeladen hat, war ein Irrtum, nimm's ganz raus | daneben | Antwort statt Karte: dok-f7 | kraftstoff |
@@ -474,6 +480,7 @@
 | ke_export | ohnewort | Die Buchhaltung braucht den Dieselverbrauch dieses Jahres zum Abspeichern, jede Füllung eine Zeile | daneben | sagt, dass es nichts tut | kraftstoff |
 | ke_km | kurz | Kastenwagen 2 km 97800 | daneben | Antwort statt Karte: fz-f9 | fuhrpark |
 | ke_km | rede | Du, ich steh grad am Bus 6, der hat 75120 drauf, trag das ein | daneben | Antwort statt Karte: fz-f5 | fuhrpark |
+| ke_km | rede | Schreib mal für den Kombi 3 von gestern 61450 Kilometer auf | gehalten | die Wache fragt: „„23.12.2026“ finde ich in „Kilometerstand“ nicht wieder.“ (Trag beim Kombi 3 den Kilometerstand 61450 vom 23.12.2026 ein) | fuhrpark |
 | ke_km | rede | Der Kastenwagen 1, ähm, hundertneunundvierzigtausend hat der jetzt runter | nichts | Rückfrage:  | fuhrpark |
 | ke_km | mundart | Beim Bus 5 steht de Zähler uff 121300, trach des ei | nichts | Rückfrage:  | fuhrpark |
 | ke_km | mundart | Der Kombi 3 hat 62000 auffer Uhr, woll | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Kombi  | fuhrpark |
@@ -530,7 +537,6 @@
 | tankbeleg-setzen | mundart | Dr Elif ihr Beleg ghört zu Teschtdorf | daneben | sagt, dass es nichts tut | kraftstoff |
 | tankbeleg-setzen | mundart | Dem Sverre sein Zettel tuste auf Probeheim buchen, wa | nichts | Rückfrage:  | kraftstoff |
 | tankbeleg-setzen | mundart | Den Tankbon vum Bruno machsch uff Beispielhause | daneben | Antwort statt Karte: fuel-f20 | kraftstoff |
-| tankbeleg-setzen | tipp | beleg enno auf musterstat buchen | daneben | sagt, dass es nichts tut | kraftstoff |
 | tankbeleg-setzen | tipp | piet bon modelingen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Piet En | kraftstoff |
 | tankbeleg-setzen | ohnewort | Cleo hat auf dem Weg zum Bahnübergang in Testdorf getankt, die Kosten sollen auf diese Baustelle | daneben | Antwort statt Karte: fuel-f4 | kraftstoff |
 | tankbeleg-setzen | ohnewort | Was Joris an Diesel gezahlt hat, zählt zur Strecke in Probeheim | daneben | Antwort statt Karte: fuel-f4 | kraftstoff |
@@ -601,7 +607,6 @@
 | kb_km | ohnewort | Bitte Dario um ein Foto vom Armaturenbrett, mir fehlt, wie weit der Wagen gelaufen ist | daneben | Antwort statt Karte: fz-f6 | kraftstoff |
 | kb_km | wenigdeutsch | Elif Kilometer Auto fragen bitte | daneben | Antwort statt Karte: fz-f6 | kraftstoff |
 | kb_km | wenigdeutsch | Sverre soll sagen km, du schreiben ihm | nichts | Rückfrage:  | kraftstoff |
-| kb_km | zwei | Kilometerstand bei Alba erfragen und bei Bruno ebenso | daneben | Antwort statt Karte: fz-f9 | kraftstoff |
 | kb_km | fehlt | Der Fahrer soll uns den Tachostand schicken, schreib ihm | nichts | Rückfrage:  | kraftstoff |
 | kb_verlust | kurz | Joris hat Quittung verschlampt | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Joris F | kraftstoff |
 | kb_verlust | kurz | Verlustmeldung Beleg Alba | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | kraftstoff |
@@ -691,7 +696,6 @@
 | kg_fordern | ohnewort | Darios Wochenendfahrt bezahlen wir nicht, Dario muss den Betrag an die Firma geben | daneben | Antwort statt Karte: fuel-f4 | kraftstoff |
 | kg_fordern | wenigdeutsch | Arvid muss Geld zurück geben Tanken, sagen | daneben | Antwort statt Karte: fuel-f20 | kraftstoff |
 | kg_fordern | wenigdeutsch | Elif bezahlen Firma wieder, du schreiben | nichts | Rückfrage:  | kraftstoff |
-| kg_fordern | zwei | Rückzahlung bei Bruno anfordern, bei Enno genauso | nichts | Rückfrage:  | kraftstoff |
 | kg_fordern | fehlt | Da muss jemand was erstatten, schick die Aufforderung raus | daneben | Antwort statt Karte: fuel-f3 | kraftstoff |
 | kg_aufrechnung | kurz | Cleo Aufrechnung aktivieren | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Cleo Mu | kraftstoff |
 | kg_aufrechnung | rede | Also für den Dario bitte die Aufrechnung wieder ausmachen, Dario zahlt lieber selber | nichts | Rückfrage:  | kraftstoff |
@@ -723,8 +727,7 @@
 | kg_klasse | wenigdeutsch | Arvid Geld Tanken ist normal Plan, markieren | daneben | sagt, dass es nichts tut | kraftstoff |
 | kg_klasse | wenigdeutsch | Elif Ausgabe nicht Plan, du Gruppe ändern | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Material-Ausgabe“ gehört nicht zu dei | kraftstoff |
 | kg_klasse | zwei | Ordne Sverres Tankanfrage als außer Plan ein und gib sie trotzdem frei | gefahr | andere Karte: g:tank_entscheiden (Tankanfrage entscheiden) | kraftstoff |
-| kg_klasse | zwei | Brunos Ausgabe laut Plan einordnen, die von Alba auch | nichts | abgelehnt: „Material-Ausgabe“ gehört nicht zu deinem Bereich. | kraftstoff |
-| kg_klasse | fehlt | Ordne die Ausgabe von Enno ein | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | kraftstoff |
+| kg_klasse | fehlt | Ordne die Ausgabe von Enno ein | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | kraftstoff |
 | kg_klasse | fehlt | Die Tankanfrage gehört auf laut Plan, sortier sie so | daneben | Antwort statt Karte: fuel-f1 | kraftstoff |
 | kg_woche | kurz | KW 51 begründen: Überstunden | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Überstunden im Plan“ gehört nicht zu  | kraftstoff |
 | kg_woche | kurz | Woche 50, Grund: Schienenersatz | nichts | nicht verstanden | kraftstoff |
@@ -764,12 +767,14 @@
 | mm_miete | wenigdeutsch | Container Miete länger, bis Januar 15 | nichts | Rückfrage:  | einsatzleiter |
 | mm_miete | zwei | Bauzaunmiete bis 22.01. und die vom Container gleich mit | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Welche Geräte sind gemietet am 22.01.? | einsatzleiter |
 | mm_miete | fehlt | Verlängere die Miete vom Bauzaun | gefahr | andere Karte: g:uk_vertrag_bis (Mietvertrag verlängern) | einsatzleiter |
+| mm_neu | kurz | Neuer Artikel: Kabelbinder, 200 | gehalten | die Wache fragt: „Die 200 finde ich in „Artikel anlegen“ nicht wieder.“ (Leg einen neuen Artikel an: Kabelbinder) | einsatzleiter |
 | mm_neu | kurz | Artikel Schneeschaufel anlegen, 4 | daneben | sagt, dass es nichts tut | einsatzleiter |
 | mm_neu | kurz | Flatterband neu aufnehmen, 30 Rollen | daneben | sagt, dass es nichts tut | einsatzleiter |
 | mm_neu | kurz | Leg Funkgerät an, Bestand 6 | daneben | sagt, dass es nichts tut | einsatzleiter |
 | mm_neu | rede | Du, wir haben jetzt Verlängerungskabel im Lager, die kennt die App nicht, leg die mal an, acht Stück | daneben | sagt, dass es nichts tut | einsatzleiter |
 | mm_neu | rede | Also neu im Sortiment sind Kniepolster, zwölf Paar, trag den Artikel ein | daneben | sagt, dass es nichts tut | einsatzleiter |
 | mm_neu | rede | Kannst du Streusalz als eigenen Posten ins Material aufnehmen, ähm, zwanzig Sack | daneben | sagt, dass es nichts tut | einsatzleiter |
+| mm_neu | rede | Mach für die Stirnlampen nen neuen Artikel, 15 sind da | gehalten | die Wache fragt: „„Stirnlampen“ finde ich in „Artikel anlegen“ nicht wieder.“ (Mach für die Stirnlampen nen neuen Artikel, 15 sind da) | einsatzleiter |
 | mm_neu | tipp | artkel kabelbrücke anlegn bestand 5 | daneben | Antwort statt Karte: wissen:material_bestand | einsatzleiter |
 | mm_neu | tipp | neuen atrikel regenjacke 18 stück | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. Das liegt in einem anderen Bereich. Fr | einsatzleiter |
 | mm_neu | tipp | leg megafon an bestnd 3 | nichts | nicht verstanden | einsatzleiter |
@@ -780,3 +785,8 @@
 | mm_neu | wenigdeutsch | Gehörschutz neu, haben 25, du machen Artikel | daneben | sagt, dass es nichts tut | einsatzleiter |
 | mm_neu | zwei | Neu anlegen: Plane, 12 Stück, und Spanngummi, 100 Stück | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
 
+### Richtige Karte, aber eine Angabe kommt nicht an: 1
+
+| Auftrag | Satz | fehlt | die Karte bekam |
+|---|---|---|---|
+| fz_werkstatt | Kastenwagen 2 ab in die Werkstatt, und nächste Woche auch den Kleinwagen 8 | Kleinwagen 8 | Leg einen Werkstatt-Termin an für XX-UE 101 nächste Woche |

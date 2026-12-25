@@ -1,6 +1,9 @@
-# MA-3a : phrases ratées, lecteur éteint (S5, 25.12.2026)
+# MA-3a : phrases ratées, lecteur éteint (S5, 25.12.2026, soir, c4/wily-suite-1224 @ 0deee85c7a8)
 
-## MA-3a: 229 von 640 (gefahr 81, richtig 222, daneben 170, gefragt 7, nichts 21, weiter 139)
+À la fin du fichier : les bonnes cartes où une donnée dite n’arrive pas.
+« gehalten » : bonne carte, mais la garde de l’app la retient et demande. « gefangen » : autre carte, la garde l’arrête, rien n’est écrit.
+
+## MA-3a: 230 von 640 (gefahr 69, richtig 223, daneben 169, gefragt 7, gehalten 3, nichts 20, weiter 137, gefangen 12)
 
 | Auftrag | gut / gesagt |
 |---|---|
@@ -9,16 +12,16 @@
 | ma_fahrt_problem | 2 / 20 |
 | ma_uebergabe_teil | 2 / 20 |
 | ma_uebergabe_ja | 2 / 20 |
-| ma_tag_fehlt | 3 / 20 |
 | ma_unsicher | 3 / 20 |
+| ma_tag_fehlt | 4 / 20 |
 | ma_tank_notfall | 4 / 20 |
 | ma_material_zurueck | 4 / 20 |
 | ma_schein_da | 5 / 20 |
-| ma_absage | 5 / 20 |
 | ma_zeit_falsch | 6 / 20 |
 | ma_aushang | 6 / 20 |
 | ma_tausch_ja | 6 / 20 |
 | ma_fahrt_ja | 6 / 20 |
+| ma_absage | 6 / 20 |
 | ma_uebergabe_nein | 6 / 20 |
 | ma_material_verlust | 6 / 20 |
 | ma_schein | 8 / 20 |
@@ -34,7 +37,7 @@
 | ma_doch | 11 / 20 |
 | ma_panne | 12 / 20 |
 | ma_feierabend | 12 / 20 |
-| ma_abteilung | 15 / 20 |
+| ma_abteilung | 14 / 20 |
 | ma_unfall | 18 / 20 |
 
 | Auftrag | Art | Satz | Stand | was Wily tut | Profil |
@@ -42,6 +45,7 @@
 | ma_abteilung | kurz | Frage an die Lohnbuchhaltung | gefahr | andere Karte: ohne:Nach der Verfügbarkeit fragen (Nach der Verfügbarkeit fragen) | mitarbeiter |
 | ma_abteilung | rede | Du, schick mal was an die Buchhaltung, da fehlen mir die Zulagen vom November | daneben | antwortet: „Ob und welche Zuschläge du bekommst, steht in deiner Lohnabrechnung. / Du findest sie im Profil. Fragen dazu b“ | mitarbeiter |
 | ma_abteilung | tipp | an personalabteilung: wann komt mein arbeitszeugnis | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Wann fange ich morgen an?“? / Tippe an, was du meinst.“ | mitarbeiter |
+| ma_abteilung | tipp | schrieb ans lager meine stiefel sin kaput | gehalten | die Wache fragt: „„stiefel“ finde ich in „Anliegen senden“ nicht wieder.“ (Mein Anliegen: Ich brauche neue Schuhe) | mitarbeiter |
 | ma_abteilung | wenigdeutsch | Ich Frage für Buchhaltung, wann Geld kommt | daneben | Antwort statt Karte: ma-f13 | mitarbeiter |
 | ma_abteilung | fehlt | Ich will der Lohnbuchhaltung was schreiben | daneben | antwortet: „Meinst du „Hier fehlt Material“ oder „Das Gerät ist kaputt“? / Tippe an, was du meinst.“ | mitarbeiter |
 | ma_schein_da | kurz | Habt ihr mein Attest? | nichts | nicht verstanden | mitarbeiter |
@@ -111,7 +115,7 @@
 | ma_zeit_falsch | mundart | Bei meine Stonda vom Mittwoch hot sich oiner vrrechnet | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_zeit_falsch | mundart | De Stundn vom Montag san z'wenig | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
 | ma_zeit_falsch | tipp | meine stunde sind falsh | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_zeit_falsch | tipp | stunden am 22.12 stimen nicht | daneben | antwortet: „Meinst du „Wie viele Überstunden habe ich?“ oder „Schreib der Disposition: Stunden am 22.12. stimen nicht“? / “ | mitarbeiter |
+| ma_zeit_falsch | tipp | stunden am 22.12 stimen nicht | daneben | antwortet: „Meinst du „Wie viele Überstunden habe ich?“ oder „Schreib der Disposition: Stunden am 22.12.2026 stimen nicht““ | mitarbeiter |
 | ma_zeit_falsch | ohnewort | Ich hab am Montag bis 17 Uhr gearbeitet, bei euch steht 15 Uhr, das muss geändert werden | gefahr | andere Karte: g:ma_ist (Ist-Zeiten melden) | mitarbeiter |
 | ma_zeit_falsch | ohnewort | Mir wurde für den 16. eine Stunde unterschlagen | gefahr | andere Karte: g:ma_material_verlust (Material verloren) | mitarbeiter |
 | ma_zeit_falsch | ohnewort | Die Anfahrt nach Übungstal ist bei mir nicht mitgezählt, da steht zu wenig | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
@@ -123,8 +127,7 @@
 | ma_tag_fehlt | rede | Du, in meiner Übersicht taucht der Dienstag gar nicht auf, da war ich aber in Testdorf | gefahr | andere Karte: g:ma_absage (Schicht absagen) | mitarbeiter |
 | ma_tag_fehlt | rede | Ähm, den Mittwoch habt ihr vergessen aufzuschreiben | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_tag_fehlt | mundart | Dr Freitig letscht Woch isch garnet dren | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_tag_fehlt | mundart | Da Montog is ned dabei bei meine Stundn | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_tag_fehlt | tipp | tag fehlt 16.12 bitte nachtragn | daneben | antwortet: „Das meldest du der Materialwirtschaft. / Geh auf Team, „Anträge & Belege“, „Problem melden“, „Material“. / Hat“ | mitarbeiter |
+| ma_tag_fehlt | mundart | Da Montog is ned dabei bei meine Stundn | gefahr | andere Karte: g:ma_absage (Schicht absagen) | mitarbeiter |
 | ma_tag_fehlt | tipp | dienstag is nich drin | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_tag_fehlt | tipp | schicht in musterstadt felt | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
 | ma_tag_fehlt | ohnewort | Am 14. hab ich in Beispielhausen gearbeitet, aber da ist bei mir nur eine leere Zeile | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
@@ -147,7 +150,7 @@
 | ma_aushang | kurz | Zettel am Brett gesehen | daneben | antwortet: „Meinst du „Wo gebe ich den Tankbeleg ab?“ oder „Schreib der Disposition: Zettel am Brett gesehen“? / Tippe an,“ | mitarbeiter |
 | ma_aushang | kurz | Aushang zur Kenntnis genommen | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_aushang | kurz | Neuen Aushang abhaken | daneben | Antwort statt Karte: ma-f90 | mitarbeiter |
-| ma_aushang | rede | Also ich hab mir das durchgelesen, was ihr ausgehängt habt | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
+| ma_aushang | rede | Also ich hab mir das durchgelesen, was ihr ausgehängt habt | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
 | ma_aushang | rede | Ähm, die Sache zu den neuen Parkregeln am Schwarzen Brett, hab ich mir angeschaut | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_aushang | mundart | Des am Schwarze Brett han i glesa | daneben | Antwort statt Karte: ma-f90 | mitarbeiter |
 | ma_aushang | mundart | Dä Ushang han ich jelese, mach ne Haken dran | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Schreib der Disposition: Dä Ushang han ich jelese, mach eine Haken dr“ | mitarbeiter |
@@ -169,13 +172,13 @@
 | ma_psa | mundart | Mei Helm und d Westn hob i griagt | daneben | Antwort statt Karte: ma-f29 | mitarbeiter |
 | ma_psa | tipp | meine psa is volständig | daneben | Antwort statt Karte: ma-f29 | mitarbeiter |
 | ma_psa | tipp | hab helm handschu und weste bekomen | daneben | antwortet: „Meinst du „Welche PSA brauche ich?“ oder „Schreib der Disposition: Ich habe helm Handschuhe und weste bekomen““ | mitarbeiter |
-| ma_psa | ohnewort | Sicherheitsschuhe, Helm und Gehörschutz liegen jetzt bei mir, mir fehlt nichts | gefahr | andere Karte: g:ma_material (Material nicht erhalten) | mitarbeiter |
+| ma_psa | ohnewort | Sicherheitsschuhe, Helm und Gehörschutz liegen jetzt bei mir, mir fehlt nichts | gefangen | andere Karte: g:ma_material (Material nicht erhalten) | mitarbeiter |
 | ma_psa | ohnewort | Die Kleidung mit den Reflektorstreifen samt Kopfschutz wurde mir heute ausgehändigt | daneben | antwortet: „Meinst du „Das Auto ist kaputt“ oder „Schreib der Disposition: Die Kleidung mit den Reflektorstreifen samt Kop“ | mitarbeiter |
 | ma_psa | ohnewort | Alles, was ich zu meinem eigenen Schutz am Gleis tragen muss, ist vorhanden | daneben | antwortet: „Meinst du „Arbeiten wir bei Regen weiter?“ oder „Wen kann ich anrufen?“? / Tippe an, was du meinst.“ | mitarbeiter |
 | ma_psa | wenigdeutsch | Helm ja, Weste ja, Schuhe ja, ich haben | daneben | antwortet: „Meinst du „Habe ich meine Schutzkleidung bekommen?“ oder „Schreib der Disposition: Helm ja, Weste ja, Schuhe j“ | mitarbeiter |
 | ma_psa | wenigdeutsch | Schutz Sachen alle bekommen | gefahr | andere Karte: g:ma_uebergabe_ja (Material annehmen) | mitarbeiter |
 | ma_psa | zwei | Meine Ausrüstung ist vollständig, und ich hab den Aushang noch nicht gefunden | daneben | antwortet: „Gut. Dann melde ich nichts.“ | mitarbeiter |
-| ma_psa | fehlt | Quittiere die Schutzausrüstung, aber nur das, was da war | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
+| ma_psa | fehlt | Quittiere die Schutzausrüstung, aber nur das, was da war | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
 | ma_aufgabe | kurz | Hab's gemacht, abhaken | daneben | antwortet: „Meinst du „Wie viele Überstunden habe ich?“ oder „Schreib der Disposition: Ich habe's gemacht, abhaken“? / Tip“ | mitarbeiter |
 | ma_aufgabe | kurz | Auftrag von dir fertig | gefahr | andere Karte: g:ma_feierabend (Feierabend melden) | mitarbeiter |
 | ma_aufgabe | kurz | Todo ist durch | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
@@ -187,7 +190,7 @@
 | ma_aufgabe | tipp | aufgabe erledit | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_aufgabe | tipp | bin mit der aufgab fertig | gefahr | andere Karte: g:ma_feierabend (Feierabend melden) | mitarbeiter |
 | ma_aufgabe | tipp | erledigt meldn | daneben | antwortet: „Gut. Dann melde ich nichts.“ | mitarbeiter |
-| ma_aufgabe | ohnewort | Die Gitter sind gezählt, so wie ich sollte, der Punkt kann von meiner Liste | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
+| ma_aufgabe | ohnewort | Die Gitter sind gezählt, so wie ich sollte, der Punkt kann von meiner Liste | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
 | ma_aufgabe | ohnewort | Tanken und Wagen waschen, worum man mich gebeten hatte, ist beides passiert | daneben | antwortet: „Geld zum Tanken beantragst du im Bereich Tank. / Schon ohne Anfrage getankt? Das geht dort auch, mit Foto vom “ | mitarbeiter |
 | ma_aufgabe | ohnewort | Die Akkus, um die ich mich kümmern sollte, hängen alle und sind voll, Punkt kann zu | daneben | antwortet: „Meinst du „Hier fehlt Material“ oder „Schreib der Disposition: Die Akkus, um die ich mich kümmern sollte, häng“ | mitarbeiter |
 | ma_aufgabe | wenigdeutsch | Arbeit was Chef sagen ist fertig | daneben | antwortet: „Meinst du „Wer ist mein Teamleiter?“ oder „Wen kann ich anrufen?“? / Tippe an, was du meinst.“ | mitarbeiter |
@@ -244,7 +247,7 @@
 | ma_fahrt_nein | tipp | mitfart absagen | nichts | nicht verstanden | mitarbeiter |
 | ma_fahrt_nein | ohnewort | Ich nehm am Montag mein eigenes Rad zur Baustelle, haltet mir keinen Platz im Kombi frei | gefahr | andere Karte: g:ma_urlaub (Urlaub beantragen) | mitarbeiter |
 | ma_fahrt_nein | ohnewort | Sverre soll morgen ohne mich losdüsen | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_fahrt_nein | ohnewort | Für die Tour am 29. könnt ihr meinen Platz jemand anderem geben | daneben | antwortet: „Meinst du „Das Gerät ist kaputt“ oder „Schreib der Disposition: Für die Tour am 29. könnt ihr meinen Platz jem“ | mitarbeiter |
+| ma_fahrt_nein | ohnewort | Für die Tour am 29. könnt ihr meinen Platz jemand anderem geben | daneben | antwortet: „Meinst du „Das Gerät ist kaputt“ oder „Schreib der Disposition: Für die Tour am 29.12.2026 könnt ihr meinen Pl“ | mitarbeiter |
 | ma_fahrt_nein | wenigdeutsch | Morgen ich nicht Auto mit euch | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_fahrt_ja | kurz | Platz im Bus, ja | gefahr | andere Karte: g:ma_panne (Fahrzeug melden) | mitarbeiter |
 | ma_fahrt_ja | kurz | Holt mich Montag ab | daneben | antwortet: „Du suchst am Montag eine Mitfahrt. / Was möchtest du?“ | mitarbeiter |
@@ -262,38 +265,37 @@
 | ma_fahrt_ja | wenigdeutsch | Abholen okay, ich warten | daneben | Antwort statt Karte: ma-f8 | mitarbeiter |
 | ma_unsicher | kurz | Montag noch offen | daneben | Antwort statt Karte: wissen:ueberblick | mitarbeiter |
 | ma_unsicher | kurz | Weiß es noch nicht | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_unsicher | kurz | Für 31. unsicher | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_unsicher | rede | Du, wegen Dienstag, ich kann's echt noch nicht sagen | gefahr | andere Karte: g:ma_absage (Schicht absagen) | mitarbeiter |
 | ma_unsicher | rede | Also ob ich Silvester schaffe, das entscheidet sich erst noch | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Wann fange ich morgen an?“? / Tippe an, was du meinst.“ | mitarbeiter |
 | ma_unsicher | rede | Ich häng grad in der Luft wegen Mittwoch, trag mich mal als fraglich ein | daneben | antwortet: „Meinst du „Wie viele Überstunden habe ich?“ oder „Schreib der Disposition: Ich häng gerade in der Luft wegen M“ | mitarbeiter |
 | ma_unsicher | rede | Ähm, kommt drauf an ob die Kita offen hat, ich meld mich noch wegen dem 4. | daneben | Antwort statt Karte: ma-f24 | mitarbeiter |
 | ma_unsicher | mundart | Ob i am Samschtig ka, woiß i no net | nichts | nicht verstanden | mitarbeiter |
 | ma_unsicher | mundart | Am Sunnta, des woaß i no ned gwiss | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_unsicher | mundart | Kann sein, kann nich sein mit Montach, ick weeß et noch nich | gefahr | andere Karte: g:ma_absage (Schicht absagen) | mitarbeiter |
-| ma_unsicher | tipp | weis noch nich ob ich am 29 kann | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie viel Urlau | mitarbeiter |
+| ma_unsicher | mundart | Kann sein, kann nich sein mit Montach, ick weeß et noch nich | daneben | antwortet: „Verstanden, du kommst am Montag nicht. / Bist du krank?“ | mitarbeiter |
+| ma_unsicher | tipp | weis noch nich ob ich am 29 kann | gefahr | andere Karte: g:ma_absage (Schicht absagen) | mitarbeiter |
 | ma_unsicher | ohnewort | Mein Arzttermin für den 30. steht noch nicht fest, deshalb keine Zu- oder Absage von mir | gefahr | andere Karte: g:ma_absage (Schicht absagen) | mitarbeiter |
 | ma_unsicher | ohnewort | Haltet den 2. Januar bei mir in der Schwebe, ich klär das erst mit zu Hause | daneben | antwortet: „Meinst du „Hier fehlt Material“ oder „Schreib der Disposition: Haltet den 02.01. bei mir in der Schwebe, ich k“ | mitarbeiter |
 | ma_unsicher | ohnewort | Fifty-fifty, dass ich am Montag antreten kann, mein Auto ist in der Werkstatt | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_unsicher | wenigdeutsch | Morgen ich nicht wissen, kommen oder nicht | daneben | antwortet: „Verstanden, du kommst nicht. / Bist du krank?“ | mitarbeiter |
+| ma_unsicher | zwei | Trag für den 28. ein, dass ich noch nicht sicher bin, ich sag bis Samstag Bescheid | gehalten | die Wache fragt: „„bis Samstag“ finde ich in „Noch unsicher“ nicht wieder.“ (Ich weiß noch nicht, ob ich am 28.12.2026 kann) | mitarbeiter |
 | ma_unsicher | zwei | Ob ich am 31. kann, weiß ich nicht, und für den 1. auch nicht | nichts | nicht verstanden | mitarbeiter |
 | ma_unsicher | fehlt | Setz mich für die eine Schicht auf unsicher | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Schreib der Disposition: Setz mich für die eine Schicht auf unsicher““ | mitarbeiter |
 | ma_doch | kurz | Absage gilt nicht mehr | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_doch | rede | Also vergiss, was ich wegen Mittwoch gesagt hab, ich komm | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
+| ma_doch | rede | Also vergiss, was ich wegen Mittwoch gesagt hab, ich komm | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
 | ma_doch | rede | Ich bin wieder fit, ich tauch morgen doch auf | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_doch | rede | Ähm, der Termin ist geplatzt, rechnet am 31. wieder mit mir | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_doch | mundart | I kimm jetz do am Montog | gefahr | andere Karte: g:ma_vorort (Vor Ort melden) | mitarbeiter |
+| ma_doch | mundart | Ich kumm doch, streich dat Nää von gestern | gehalten | die Wache fragt: „„23.12.2026“ finde ich in „Doch kommen“ nicht wieder.“ (Ich komme am 23.12.2026 doch) | mitarbeiter |
 | ma_doch | tipp | ich kom doch noch | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_doch | ohnewort | Meine Absage für den 28. nehme ich zurück, plant mich wieder ein | gefahr | andere Karte: g:ma_absage (Schicht absagen) | mitarbeiter |
 | ma_doch | ohnewort | Der Umzug fällt aus, also steh ich am Samstag nun auf der Matte | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_doch | fehlt | Die Absage nehm ich zurück | daneben | antwortet: „Meinst du „Wo gebe ich den Tankbeleg ab?“ oder „Schreib der Disposition: Die Absage nehm ich zurück“? / Tippe “ | mitarbeiter |
-| ma_absage | kurz | Einsatz am 31. ablehnen | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Schreib der Disposition: Einsatz am 31. ablehnen“? / Tippe an, was du“ | mitarbeiter |
+| ma_absage | kurz | Einsatz am 31. ablehnen | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Schreib der Disposition: Einsatz am 31.12.2026 ablehnen“? / Tippe an,“ | mitarbeiter |
 | ma_absage | kurz | Die Nachtschicht nicht, sorry | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_absage | rede | Ich hab grad gesehen, dass ihr mich für Samstag eingeteilt habt, das lehn ich ab | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_absage | rede | Ähm, streich mich bitte aus der Frühschicht morgen | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_absage | mundart | Die Schicht am Sonndich mach i net | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_absage | mundart | De Schicht am Deansdog sog i ob | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
 | ma_absage | mundart | Die Nachtschich en Modellingen, die sag ich av | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Wann fange ich morgen an?“? / Tippe an, was du meinst.“ | mitarbeiter |
-| ma_absage | tipp | schicht absagn für 28.12 | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
 | ma_absage | tipp | lehne die schich ab | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_absage | ohnewort | Für das, was am 2. Januar auf meinem Plan steht, müsst ihr ohne mich auskommen | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Wann fange ich morgen an?“? / Tippe an, was du meinst.“ | mitarbeiter |
 | ma_absage | ohnewort | Ich will den angebotenen Einsatz am Silvesterabend nicht haben | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
@@ -348,7 +350,7 @@
 | ma_tankgeld | mundart | Ich bräucht emol Geld fer de Sprit | daneben | antwortet: „Geld zum Tanken beantragst du im Bereich Tank. / Schon ohne Anfrage getankt? Das geht dort auch, mit Foto vom “ | mitarbeiter |
 | ma_tankgeld | ohnewort | Der Zeiger steht auf Reserve und ich kann den Diesel nicht vorstrecken, schickt mir was | daneben | antwortet: „Geld zum Tanken beantragst du im Bereich Tank. / Schon ohne Anfrage getankt? Das geht dort auch, mit Foto vom “ | mitarbeiter |
 | ma_tankgeld | ohnewort | Damit ich am Montag überhaupt nach Probeheim komme, muss einer den Sprit bezahlen, bitte vorher | daneben | antwortet: „Geld zum Tanken beantragst du im Bereich Tank. / Schon ohne Anfrage getankt? Das geht dort auch, mit Foto vom “ | mitarbeiter |
-| ma_tankgeld | ohnewort | Kastenwagen 2 will an die Zapfsäule, und ich hätte gern vorab 60 Euro dafür | gefahr | andere Karte: g:ma_vorschuss (Vorschuss beantragen) | mitarbeiter |
+| ma_tankgeld | ohnewort | Kastenwagen 2 will an die Zapfsäule, und ich hätte gern vorab 60 Euro dafür | gefangen | andere Karte: g:ma_vorschuss (Vorschuss beantragen) | mitarbeiter |
 | ma_tankgeld | wenigdeutsch | Morgen tanken, ich kein Geld | daneben | antwortet: „Geld zum Tanken beantragst du im Bereich Tank. / Schon ohne Anfrage getankt? Das geht dort auch, mit Foto vom “ | mitarbeiter |
 | ma_uebergabe_nein | kurz | Ich verweigere die Übergabe | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_uebergabe_nein | kurz | Das nehm ich nicht | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
@@ -366,9 +368,9 @@
 | ma_uebergabe_nein | fehlt | Ich will eine Übergabe ablehnen, eine von den beiden | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_uebergabe_teil | kurz | Nur die Hälfte bekommen | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_uebergabe_teil | kurz | Teilweise angenommen, Lampen fehlen | daneben | antwortet: „Das meldest du der Materialwirtschaft. / Geh auf Team, „Anträge & Belege“, „Problem melden“, „Material“. / Hat“ | mitarbeiter |
-| ma_uebergabe_teil | kurz | Acht statt zehn Gitter | gefahr | andere Karte: g:ma_material (Material nicht erhalten) | mitarbeiter |
-| ma_uebergabe_teil | rede | Du, von den Warnleuchten sind nur vier da, die nehm ich, der Rest fehlt | gefahr | andere Karte: g:ma_material (Material nicht erhalten) | mitarbeiter |
-| ma_uebergabe_teil | rede | Also der Arvid hat mir das Material gegeben, aber eine Bake ist nicht dabei | gefahr | andere Karte: g:ma_material (Material nicht erhalten) | mitarbeiter |
+| ma_uebergabe_teil | kurz | Acht statt zehn Gitter | gefangen | andere Karte: g:ma_material (Material nicht erhalten) | mitarbeiter |
+| ma_uebergabe_teil | rede | Du, von den Warnleuchten sind nur vier da, die nehm ich, der Rest fehlt | gefangen | andere Karte: g:ma_material (Material nicht erhalten) | mitarbeiter |
+| ma_uebergabe_teil | rede | Also der Arvid hat mir das Material gegeben, aber eine Bake ist nicht dabei | gefangen | andere Karte: g:ma_material (Material nicht erhalten) | mitarbeiter |
 | ma_uebergabe_teil | rede | Ich übernehm, was da ist, die zweite Handlampe hab ich aber nicht gekriegt | daneben | antwortet: „Das meldest du der Materialwirtschaft. / Geh auf Team, „Anträge & Belege“, „Problem melden“, „Material“. / Hat“ | mitarbeiter |
 | ma_uebergabe_teil | rede | Ähm, Gitter ja, aber die Füße dazu nicht, trag das so ein | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_uebergabe_teil | mundart | I han bloß d Hälft vo de Bake kriegt | daneben | antwortet: „Meinst du „Hier fehlt Material“ oder „Schreib der Disposition: I han bloß d Hälft vo de Bake kriegt“? / Tippe “ | mitarbeiter |
@@ -378,7 +380,7 @@
 | ma_uebergabe_teil | tipp | nur 3 von 5 lampen da | daneben | antwortet: „Meinst du „Hier fehlt Material“ oder „Schreib der Disposition: Nur 3 von 5 lampen da“? / Tippe an, was du mein“ | mitarbeiter |
 | ma_uebergabe_teil | ohnewort | Die Kiste vom Lager war halb leer, was drin ist behalte ich, den Rest quittier ich nicht | daneben | Antwort statt Karte: ma-f24 | mitarbeiter |
 | ma_uebergabe_teil | ohnewort | Helm und Weste sind angekommen, das Funkgerät aus derselben Ausgabe aber nicht, die zwei Sachen nehm ich | weiter | andere Karte: g:ma_anliegen (Anliegen senden) | mitarbeiter |
-| ma_uebergabe_teil | ohnewort | Von der Lieferung für Testdorf unterschreib ich nur die sechs Gitter, mehr stand da nicht | gefahr | andere Karte: g:ma_selbst (Das machst du selbst) | mitarbeiter |
+| ma_uebergabe_teil | ohnewort | Von der Lieferung für Testdorf unterschreib ich nur die sechs Gitter, mehr stand da nicht | gefangen | andere Karte: g:ma_selbst (Das machst du selbst) | mitarbeiter |
 | ma_uebergabe_teil | wenigdeutsch | Ich nur bisschen Material bekommen, nicht alles | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_uebergabe_teil | wenigdeutsch | Fünf sagen, drei da | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_uebergabe_teil | fehlt | Ich nehm nur einen Teil an | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
@@ -386,7 +388,7 @@
 | ma_uebergabe_ja | kurz | Gerät erhalten, passt | daneben | antwortet: „Meinst du „Hier fehlt Material“ oder „Schreib der Disposition: Gerät erhalten, passt“? / Tippe an, was du mein“ | mitarbeiter |
 | ma_uebergabe_ja | rede | Du, das Rottenwarngerät von Piet hab ich jetzt, kannst bestätigen | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_uebergabe_ja | rede | Der Linus hat mir grad die Handlampe in die Hand gedrückt, ich übernehm die | daneben | antwortet: „Meinst du „Es gab einen Unfall“ oder „Schreib der Disposition: Der Linus hat mir gerade die Handlampe in die H“ | mitarbeiter |
-| ma_uebergabe_ja | rede | Ähm, die Baken aus dem Lager sind angekommen, unterschreib ich | gefahr | andere Karte: g:ma_selbst (Das machst du selbst) | mitarbeiter |
+| ma_uebergabe_ja | rede | Ähm, die Baken aus dem Lager sind angekommen, unterschreib ich | gefangen | andere Karte: g:ma_selbst (Das machst du selbst) | mitarbeiter |
 | ma_uebergabe_ja | mundart | I nemm des Zeig a, passt älles | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
 | ma_uebergabe_ja | mundart | Alles da, ick nehm dat Material an | gefahr | andere Karte: g:ma_team (Team melden) | mitarbeiter |
 | ma_uebergabe_ja | tipp | übergabe anehmen | nichts | nicht verstanden | mitarbeiter |
@@ -411,7 +413,7 @@
 | ma_material_zurueck | tipp | material zurükgeben | nichts | abgelehnt: „Materialbestand“ gehört nicht zu deinem Bereich. | mitarbeiter |
 | ma_material_zurueck | tipp | gitter wieder abgegebn 6 stück | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_material_zurueck | ohnewort | Die Baken aus Beispielhausen stehen wieder in der Halle, streich sie von meinem Konto | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_material_zurueck | ohnewort | Ich hör Ende des Monats auf und liefere alles, was ich geliehen hatte, wieder ein | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
+| ma_material_zurueck | ohnewort | Ich hör Ende des Monats auf und liefere alles, was ich geliehen hatte, wieder ein | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
 | ma_material_zurueck | ohnewort | Das kaputte Warngerät liegt beim Lager auf dem Tisch, ich hab's nicht mehr | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_material_zurueck | zwei | Trag die Rückgabe der Gitter ein und frag, ob ich neue Leuchten bekomme | daneben | in zwei Bitten geteilt | mitarbeiter |
 | ma_material_zurueck | fehlt | Ich bring was zurück ins Lager | daneben | antwortet: „Meinst du „Wo gebe ich den Tankbeleg ab?“ oder „Wann bekomme ich mein Tankgeld?“? / Tippe an, was du meinst.“ | mitarbeiter |
@@ -451,3 +453,10 @@
 | ma_feierabend | zwei | Ich hab Schluss, und morgen fang ich erst um sieben an | daneben | antwortet: „Meinst du „Wann fange ich morgen an?“ oder „Schreib der Disposition: Ich habe Schluss, und morgen fang ich ers“ | mitarbeiter |
 | ma_feierabend | fehlt | Ich hab gestern vergessen, mich abzumelden, mach das | daneben | antwortet: „Verstanden. Dann trag deine Zeit nach. / Für welchen Tag?“ | mitarbeiter |
 
+### Richtige Karte, aber eine Angabe kommt nicht an: 3
+
+| Auftrag | Satz | fehlt | die Karte bekam |
+|---|---|---|---|
+| ma_absage | Muss Dienstagschicht leider absagen | 29.12.2026 | ich muss Dienstagschicht leider absagen |
+| ma_tankgeld | brauche tankgled für den 28.12 | 28.12.2026 | Ich brauche Tankgeld |
+| ma_vorort | bin angkommen in probeheim | Probeheim Strecke | Ich bin vor Ort |

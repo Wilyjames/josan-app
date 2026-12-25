@@ -1,37 +1,40 @@
-# A1a : phrases ratées, lecteur éteint (S5, 25.12.2026)
+# A1a : phrases ratées, lecteur éteint (S5, 25.12.2026, soir, c4/wily-suite-1224 @ 0deee85c7a8)
 
-## A1a: 125 von 560 (gefahr 46, daneben 225, nichts 164, richtig 120, gefragt 5)
+À la fin du fichier : les bonnes cartes où une donnée dite n’arrive pas.
+« gehalten » : bonne carte, mais la garde de l’app la retient et demande. « gefangen » : autre carte, la garde l’arrête, rien n’est écrit.
+
+## A1a: 149 von 560 (gefahr 45, daneben 209, nichts 154, richtig 142, gefragt 7, gehalten 1, gefangen 2)
 
 | Auftrag | gut / gesagt |
 |---|---|
-| po_laufzeit | 0 / 20 |
 | urlaub_aenderung | 0 / 20 |
 | urlaub_verfall | 0 / 20 |
 | einsatz_freigeben | 1 / 20 |
-| po_tag | 1 / 20 |
 | po_posten_weg | 1 / 20 |
-| po_dazu | 2 / 20 |
+| po_laufzeit | 1 / 20 |
 | po_person_zeit | 2 / 20 |
 | au_erinnern | 2 / 20 |
 | po_funktion | 3 / 20 |
 | po_zeit | 3 / 20 |
 | po_runde | 3 / 20 |
 | po_person_tag | 4 / 20 |
-| po_reicht | 4 / 20 |
+| po_dazu | 4 / 20 |
 | po_zurueck | 4 / 20 |
-| po_versatz | 4 / 20 |
 | po_zusage | 4 / 20 |
-| po_wieder | 4 / 20 |
 | antrag_nachfragen | 4 / 20 |
 | po_ersatz | 5 / 20 |
-| po_posten | 5 / 20 |
-| po_storno | 8 / 20 |
+| po_tag | 5 / 20 |
+| po_wieder | 5 / 20 |
+| po_reicht | 6 / 20 |
+| po_versatz | 6 / 20 |
 | krank_ende | 8 / 20 |
 | po_kann_nicht | 9 / 20 |
+| po_posten | 9 / 20 |
+| po_storno | 10 / 20 |
 | po_wer_frei | 11 / 20 |
 | po_frei | 11 / 20 |
-| po_ein | 11 / 20 |
-| krank_lang | 11 / 20 |
+| krank_lang | 12 / 20 |
+| po_ein | 16 / 20 |
 
 | Auftrag | Art | Satz | Stand | was Wily tut | Profil |
 |---|---|---|---|---|---|
@@ -69,7 +72,7 @@
 | po_person_tag | rede | Die Cleo, also ihr Einsatz von morgen, der soll rüber auf Samstag. | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
 | po_person_tag | rede | Piet, weißte, der kommt nicht am Mittwoch sondern erst Donnerstag, häng seine Schicht um. | daneben | antwortet: „Piet Entwurf ist am Mittwoch, 30.12.2026 noch nicht als abwesend eingetragen. / Im Wochenplan steht Piet Entwu“ | einsatzleiter |
 | po_person_tag | mundart | Dem Dario sei Schicht vom Mentig duesch bitte uf Zeischtig nom. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| po_person_tag | tipp | verschieb enno vom 29.12 auf 2.1 | nichts | nicht verstanden | einsatzleiter |
+| po_person_tag | mundart | Schieb dr Elif ihr Schicht vum Mittwoch uff de Samschdaach, 2. Januar. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_person_tag | tipp | linus schicht von montg auf mittwoch legn | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_person_tag | ohnewort | Arvid macht seinen Dienst vom Dienstag lieber am Freitag, den ersten. | daneben | Antwort statt Karte: frei-f1 | einsatzleiter |
 | po_person_tag | ohnewort | Was Cleo am 30. machen sollte, macht Cleo jetzt am 4. Januar. | daneben | in zwei Bitten geteilt | einsatzleiter |
@@ -79,7 +82,6 @@
 | po_person_tag | zwei | Elif soll statt Mittwoch am Donnerstag ran, und gib ihr den Kombi 3. | daneben | in zwei Bitten geteilt | einsatzleiter |
 | po_person_tag | fehlt | Brunos Schicht muss auf einen anderen Tag. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_person_tag | fehlt | Verleg die Schicht vom Montag auf Dienstag, nur für den einen Kollegen. | daneben | Antwort statt Karte: plan-f10 | einsatzleiter |
-| po_dazu | kurz | Neue Schicht Gbf Montag | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_dazu | kurz | Schicht anlegen, Testdorf, Dienstag | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_dazu | kurz | Enno braucht zweiten SI | nichts | Rückfrage:  | einsatzleiter |
 | po_dazu | kurz | Tunnel Mittwoch Schicht aufmachen | daneben | Antwort statt Karte: wissen:wochenplan | einsatzleiter |
@@ -95,12 +97,11 @@
 | po_dazu | ohnewort | Cleo soll am Dienstag nicht allein an der Strecke stehen, da gehört ein zweiter Mann hin. | gefahr | andere Karte: g:pl_raus (Person aus dem Plan nehmen) | einsatzleiter |
 | po_dazu | wenigdeutsch | Modellingen Mittwoch neu Arbeit, du schreiben Plan. | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
 | po_dazu | wenigdeutsch | Joris allein nicht gut, noch ein Posten Montag. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| po_dazu | zwei | Mach am Gbf Donnerstag eine neue Schicht auf, und frag Piet, ob er die nimmt. | daneben | in zwei Bitten geteilt | einsatzleiter |
 | po_dazu | fehlt | Am Mittwoch brauchen wir zusätzlich eine Schicht im Plan. | daneben | Antwort statt Karte: wissen:wochenplan | einsatzleiter |
 | po_kann_nicht | rede | Du, der Sverre hat grad angerufen, Mittwoch wird nix, wir brauchen wen anderes. | daneben | Antwort statt Karte: plan-f2 | einsatzleiter |
 | po_kann_nicht | rede | Cleo, ne, die Schicht am Samstag packt Cleo nicht, schau, wer einspringen kann. | daneben | Antwort statt Karte: plan-f32 | einsatzleiter |
 | po_kann_nicht | mundart | D'Elif ko morgn ned, schaug, dass wer anderscht kimmt. | daneben | Antwort statt Karte: fg-f2 | einsatzleiter |
-| po_kann_nicht | mundart | Dä Bruno kann am Mittwoch nit, do muss ene andere her. | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
+| po_kann_nicht | mundart | Dä Bruno kann am Mittwoch nit, do muss ene andere her. | nichts | Rückfrage:  | einsatzleiter |
 | po_kann_nicht | tipp | enno kan am 2.1 nich, ersatz suchn | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Enno Sa | einsatzleiter |
 | po_kann_nicht | tipp | alba fallt donerstag aus wer springt ein | daneben | Antwort statt Karte: plan-f32 | einsatzleiter |
 | po_kann_nicht | ohnewort | Arvid hängt am Montag in der Werkstatt fest, die Schicht muss jemand anders machen. | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
@@ -113,9 +114,7 @@
 | po_reicht | kurz | Arvid wird nicht gebraucht | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Arvid B | einsatzleiter |
 | po_reicht | rede | Der Kunde will nur noch drei Mann in Modellingen am 4., streich einen. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_reicht | rede | Joris brauchen wir morgen eigentlich nicht, die anderen reichen völlig, nimm Joris runter. | nichts | Rückfrage:  | einsatzleiter |
-| po_reicht | mundart | Am Samschdaach sin mer zu viel, de Piet kann haam bleiwe, mach en raus. | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
 | po_reicht | mundart | Den Dario brauch ma am Dienstag ned, mia san eh gnua, streich eam. | nichts | Rückfrage:  | einsatzleiter |
-| po_reicht | tipp | gbf am 30.12 reichen 2, elif raus | nichts | Rückfrage:  | einsatzleiter |
 | po_reicht | tipp | testdrof 5.1 langen drei leute | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Haben wir näch | einsatzleiter |
 | po_reicht | ohnewort | Am Dienstag stehen in Probeheim vier Mann, der Auftrag gibt nur drei her – Enno kann daheim bleiben. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wo ist Enno Sandmark am Dienstag? / W | einsatzleiter |
 | po_reicht | ohnewort | Die Sperrpause wird kleiner, Alba ist am 2.1. in Modellingen überflüssig. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Alba Te | einsatzleiter |
@@ -160,8 +159,8 @@
 | po_funktion | kurz | Arvid Dienstag nur SA | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Arvid B | einsatzleiter |
 | po_funktion | rede | Du, der Sverre geht am Mittwoch nicht als SA sondern als SI, änder das mal. | nichts | Rückfrage:  | einsatzleiter |
 | po_funktion | rede | Beim Joris am Samstag, da steht SI, das muss SAS heißen. | nichts | Rückfrage:  | einsatzleiter |
-| po_funktion | mundart | Dr Dario isch am Zeischtig net SI, sondern BÜP, schreib's om. | daneben | Antwort statt Karte: pers-f14 | einsatzleiter |
 | po_funktion | mundart | Mach ausm Elif seim SA am Mittwoch en SI, alla hopp. | nichts | Rückfrage:  | einsatzleiter |
+| po_funktion | mundart | Der Bruno is morjen SA, nich BÜP, ändere ditte. | nichts | Rückfrage:  | einsatzleiter |
 | po_funktion | tipp | enno funktion am 4.1 auf sas andern | daneben | Antwort statt Karte: wissen:stamm_funktionen | einsatzleiter |
 | po_funktion | tipp | linus is montg büp nich si | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wo ist Linus Tannreich am Montag? / W | einsatzleiter |
 | po_funktion | ohnewort | Arvid steht am 2.1. am Bahnübergang als Posten, also BÜP statt SA. | daneben | sagt, dass es nichts tut | einsatzleiter |
@@ -169,7 +168,7 @@
 | po_funktion | ohnewort | Aus Cleo wird für den 5.1. eine SAS. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wo ist Cleo Musterfeld am 5.1.? / Wie | einsatzleiter |
 | po_funktion | wenigdeutsch | Piet Arbeit Dienstag neu: BÜP. | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
 | po_funktion | zwei | Stell Dario am Montag auf SI um und gib Dario das Rottenwarngerät mit. | daneben | in zwei Bitten geteilt | einsatzleiter |
-| po_funktion | zwei | Elif am Samstag als SAS führen, und am Montag auch. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wo ist Elif Übungsberg am Samstag? /  | einsatzleiter |
+| po_funktion | zwei | Elif am Samstag als SAS führen, und am Montag auch. | daneben | in zwei Bitten geteilt | einsatzleiter |
 | po_funktion | fehlt | Ändere bei Bruno die Funktion für Mittwoch. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_funktion | fehlt | Enno soll als BÜP laufen. | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
 | po_frei | kurz | Arvid aus Plan, morgen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Was hat sich s | einsatzleiter |
@@ -181,39 +180,32 @@
 | po_frei | tipp | arvid samstag raussnehmen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Arvid B | einsatzleiter |
 | po_frei | zwei | Enno und Linus am Samstag aus dem Plan, und Alba am Sonntag dazu. | nichts | Rückfrage:  | einsatzleiter |
 | po_frei | fehlt | Am Mittwoch muss einer raus aus der Einteilung, streich den. | nichts | Rückfrage:  | einsatzleiter |
-| po_ein | kurz | Enno Montag zum Gbf | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Enno Sa | einsatzleiter |
-| po_ein | rede | Am 4. brauch ich den Piet am Gbf, mach das fest im Plan. | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
-| po_ein | mundart | Setz d'Elif am Mittwoch nach Modellinge, des bassd. | nichts | nicht verstanden | einsatzleiter |
 | po_ein | mundart | Schick den Bruno morjen nach'n Tunnel, trag ihn ein. | daneben | in zwei Bitten geteilt | einsatzleiter |
-| po_ein | tipp | plan enno am 5.1 in beispilhausen ein | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Ist Enno Sandm | einsatzleiter |
-| po_ein | tipp | linus montg gbf enteilen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Linus T | einsatzleiter |
+| po_ein | tipp | linus montg gbf enteilen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | po_ein | tipp | alba 2.1 testdorf eintargen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Alba Te | einsatzleiter |
 | po_ein | ohnewort | Am Donnerstag übernimmt Sverre Dienst an der Strecke in Probeheim, hält bitte der Kalender fest. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| po_ein | zwei | Elif am Dienstag an den Gbf, und am Mittwoch gleich wieder. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Elif Üb | einsatzleiter |
-| po_versatz | kurz | Gbf eine Stunde später | daneben | Antwort statt Karte: plan-f46 | einsatzleiter |
 | po_versatz | kurz | Tunnel zwei Stunden verschieben | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_versatz | kurz | Morgen alles später, Probeheim | nichts | Rückfrage:  | einsatzleiter |
 | po_versatz | rede | Die Sperrung kommt Mittwoch erst eine Stunde später, also alles in Beispielhausen nach hinten. | nichts | Rückfrage:  | einsatzleiter |
-| po_versatz | rede | Kannst du die Donnerstagsschicht am Gbf um 45 Minuten vorziehen? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welche Posten  | einsatzleiter |
+| po_versatz | rede | Kannst du die Donnerstagsschicht am Gbf um 45 Minuten vorziehen? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | po_versatz | rede | Also Testdorf Samstag, alles zwei Stunden nach hinten, Anfang und Ende. | daneben | Antwort statt Karte: wi-f6 | einsatzleiter |
 | po_versatz | mundart | Im Tunnel fang ma am Deanstog a hoibe Stund friara o, verschiab de Schicht. | daneben | Antwort statt Karte: wissen:wochenplan | einsatzleiter |
 | po_versatz | mundart | Schieb die Schicht in Modellingen am Mittwoch ne Stunde nach hinten, woll. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| po_versatz | tipp | beispielhausn 4.1 30 min spater | daneben | Antwort statt Karte: plan-f46 | einsatzleiter |
+| po_versatz | tipp | beispielhausn 4.1 30 min spater | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Wer ist am 04.01.2027 zu spät gekommen? | einsatzleiter |
 | po_versatz | tipp | gbf schicht montg 1 std früer | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_versatz | ohnewort | Der Bagger in Probeheim kommt erst 60 Minuten nach Plan, am Dienstag muss die Kolonne entsprechend später ran. | gefahr | andere Karte: nachricht-senden (Nachricht senden) | einsatzleiter |
 | po_versatz | ohnewort | Modellingen am Donnerstag: Beginn und Schluss jeweils um eine Viertelstunde nach hinten. | nichts | Rückfrage:  | einsatzleiter |
 | po_versatz | wenigdeutsch | Beispielhausen Montag eine Stunde mehr spät anfangen und fertig. | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. Das liegt in einem anderen Bereich. Fr | einsatzleiter |
-| po_versatz | wenigdeutsch | Gbf Mittwoch halbe Stunde früher, alle. | nichts | Rückfrage:  | einsatzleiter |
 | po_versatz | fehlt | Verschieb die Schicht im Übungstal nach hinten, die Sperrpause hat sich geändert. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_versatz | fehlt | Am Montag alles eine Stunde später. | daneben | Antwort statt Karte: plan-f46 | einsatzleiter |
-| po_person_zeit | kurz | Alba Montag bis 12 | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer ist in der | einsatzleiter |
+| po_person_zeit | kurz | Alba Montag bis 12 | daneben | Antwort statt Karte: pers-f15 | einsatzleiter |
 | po_person_zeit | kurz | Enno morgen ab 9 | daneben | Antwort statt Karte: plan-f17 | einsatzleiter |
 | po_person_zeit | kurz | Linus Dienstag früher Schluss, 14 | nichts | Rückfrage:  | einsatzleiter |
 | po_person_zeit | rede | Du, der Sverre muss Donnerstag um eins weg, trag das bei ihm ein, nur bei ihm. | nichts | Rückfrage:  | einsatzleiter |
 | po_person_zeit | rede | Die Cleo kommt am Montag erst um zehn, die anderen wie gehabt. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Cleo Mu | einsatzleiter |
 | po_person_zeit | rede | Beim Joris am Samstag reicht's bis Mittag, Joris hat danach nen Termin. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Joris F | einsatzleiter |
 | po_person_zeit | rede | Also Piet, Mittwoch, der fängt ausnahmsweise um acht an statt um sechs. | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
-| po_person_zeit | mundart | Dr Dario schafft am Zeischtig bloß bis om zwelfe. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Ist Dario Beis | einsatzleiter |
+| po_person_zeit | mundart | Dr Dario schafft am Zeischtig bloß bis om zwelfe. | daneben | Antwort statt Karte: frei-f1 | einsatzleiter |
 | po_person_zeit | mundart | D'Elif kimmt am Mittwoch erst um neine, schreib des nur bei ihra nei. | nichts | Rückfrage:  | einsatzleiter |
 | po_person_zeit | mundart | Dä Bruno jeht am Donnerstaach ald öm drei. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Bruno P | einsatzleiter |
 | po_person_zeit | tipp | linus montg erst ab halb 9 | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Linus T | einsatzleiter |
@@ -229,17 +221,13 @@
 | po_tag | kurz | Montagsschicht Probeheim auf Mittwoch | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | po_tag | rede | Du, Modellingen wird nicht Dienstag sondern Donnerstag, häng die ganze Schicht um. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_tag | rede | Also die komplette Mannschaft vom Gbf am Mittwoch, das Ganze bitte auf den 5. Januar. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| po_tag | mundart | Die Schicht in Probeheim schiebsch vom Zeischtig uf de Mittwoch. | daneben | Antwort statt Karte: wissen:wochenplan | einsatzleiter |
 | po_tag | mundart | Verleg die Tunnelschicht vum Mondaach op Dinsdaach, sull mer su maache. | daneben | Antwort statt Karte: plan-f10 | einsatzleiter |
-| po_tag | mundart | Pack die Modellinger Schicht vom Mittwoch uffn Freitach, den achten. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| po_tag | tipp | gbf 29.12 statt 28.12 | nichts | nicht verstanden | einsatzleiter |
 | po_tag | tipp | beispielhausen schicht vrlegen von montag auf freitg | daneben | Antwort statt Karte: wissen:wochenplan | einsatzleiter |
 | po_tag | tipp | testdorf von morgn auf montg schiebn | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | po_tag | ohnewort | Die Gleisarbeiten in Probeheim finden erst am 7.1. statt, geplant war der 31.12. – zieh unsere Leute mit um. | gefahr | andere Karte: ohne:Ersatz suchen (Ersatz suchen) | einsatzleiter |
 | po_tag | ohnewort | Übungstal: alles, was für Dienstag dasteht, gehört in Wahrheit auf Mittwoch. | nichts | Rückfrage:  | einsatzleiter |
 | po_tag | ohnewort | Modellingen machen wir Samstag genauso noch mal wie heute, bitte dieselbe Besetzung übernehmen. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Welche Posten sind in einer Kalenderw | einsatzleiter |
 | po_tag | wenigdeutsch | Beispielhausen nicht Mittwoch, jetzt Donnerstag, ganze Gruppe. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
-| po_tag | zwei | Leg die Testdorf-Schicht von Dienstag auf den 6.1. und bestell die Autos um. | daneben | in zwei Bitten geteilt | einsatzleiter |
 | po_tag | zwei | Probeheim von Samstag auf Sonntag verlegen, und melde das Kunde Eins. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_tag | fehlt | Die Tunnelschicht vom Montag muss verlegt werden. | daneben | Antwort statt Karte: plan-f10 | einsatzleiter |
 | po_tag | fehlt | Leg die Schicht in Modellingen auf Donnerstag. | daneben | sagt, dass es nichts tut | einsatzleiter |
@@ -275,10 +263,10 @@
 | po_posten_weg | ohnewort | Für Testdorf am 5.1. suchen wir doch niemanden mehr auf der unbesetzten Stelle, nimm sie aus dem Plan. | daneben | in zwei Bitten geteilt | einsatzleiter |
 | po_posten_weg | ohnewort | Das rote Loch in Probeheim am 2.1. muss nicht gefüllt werden, mach es zu. | nichts | Rückfrage:  | einsatzleiter |
 | po_posten_weg | wenigdeutsch | Gbf Dienstag leer Posten, löschen bitte. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| po_posten_weg | zwei | Den leeren SAS-Posten in Testdorf morgen streichen, und am Montag auch. | daneben | sagt, dass es nichts tut | einsatzleiter |
+| po_posten_weg | zwei | Den leeren SAS-Posten in Testdorf morgen streichen, und am Montag auch. | daneben | in zwei Bitten geteilt | einsatzleiter |
 | po_posten_weg | fehlt | Der unbesetzte Posten in Modellingen kann raus. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_posten_weg | fehlt | Streich am Donnerstag den Platz, den keiner hat. | nichts | Rückfrage:  | einsatzleiter |
-| po_wieder | kurz | Absage Gbf zurücknehmen | daneben | Antwort statt Karte: unt-f20 | einsatzleiter |
+| po_wieder | kurz | Absage Gbf zurücknehmen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Was ist überfällig zurück? | einsatzleiter |
 | po_wieder | kurz | Tunnel Dienstag doch wieder | nichts | nicht verstanden | einsatzleiter |
 | po_wieder | kurz | Probeheim Mittwoch reaktivieren | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | po_wieder | rede | Also die abgesagte Schicht am Gbf von morgen, die muss wieder aktiv. | daneben | Antwort statt Karte: plan-f4 | einsatzleiter |
@@ -287,21 +275,18 @@
 | po_wieder | mundart | Da Tunnel am Mittwoch findt do statt, mach des Absogn rückgängig. | nichts | nicht verstanden | einsatzleiter |
 | po_wieder | mundart | Die Schicht in Modellingen am Dienstaach fällt doch nit us, hol se widder. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_wieder | tipp | beispielhausen montag dch nich abgesagt | daneben | Antwort statt Karte: plan-f4 | einsatzleiter |
-| po_wieder | tipp | gbf 31.12 absage zurücknemen | daneben | Antwort statt Karte: unt-f20 | einsatzleiter |
 | po_wieder | tipp | testdorf schicht 2.1 wider aktivieren | daneben | Antwort statt Karte: wissen:wochenplan | einsatzleiter |
 | po_wieder | ohnewort | Wir arbeiten am 5.1. im Übungstal, obwohl ich das gestern abgeblasen hatte. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer arbeitet g | einsatzleiter |
 | po_wieder | ohnewort | Modellingen Montag: Kommando zurück, alle sollen antreten. | nichts | Rückfrage:  | einsatzleiter |
-| po_wieder | wenigdeutsch | Gbf Samstag Absage falsch, wir gehen. | daneben | Antwort statt Karte: unt-f20 | einsatzleiter |
+| po_wieder | wenigdeutsch | Gbf Samstag Absage falsch, wir gehen. | gefahr | andere Karte: g:po_storno (Schicht absagen) | einsatzleiter |
 | po_wieder | zwei | Probeheim morgen ist doch nicht ausgefallen, und buch den Bus 6 wieder. | nichts | Rückfrage:  | einsatzleiter |
 | po_wieder | fehlt | Am Mittwoch die Absage wieder rausnehmen. | daneben | Antwort statt Karte: unt-f20 | einsatzleiter |
-| po_storno | kurz | Gbf Donnerstag absagen | daneben | Antwort statt Karte: unt-f20 | einsatzleiter |
 | po_storno | kurz | Storno Tunnel Montag | daneben | Antwort statt Karte: unt-f20 | einsatzleiter |
-| po_storno | rede | Am Gbf, die Schicht am 4., die blasen wir ab. | daneben | Antwort statt Karte: frei-f1 | einsatzleiter |
+| po_storno | rede | Am Gbf, die Schicht am 4., die blasen wir ab. | daneben | Antwort statt Karte: plan-f47 | einsatzleiter |
 | po_storno | rede | Wegen Frost machen die in Testdorf am Montag nicht weiter, nimm den ganzen Einsatz raus als Absage. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_storno | mundart | Probeheim am Mittwoch foid aus, sog des ob. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
-| po_storno | tipp | beispielhausn 5.1 absgen | daneben | Antwort statt Karte: unt-f20 | einsatzleiter |
-| po_storno | tipp | gbf montg fällt flach, stornirn | nichts | nicht verstanden | einsatzleiter |
-| po_storno | tipp | testdorf 30.12 ausfaln lassen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Wie viele Sitze hat ein Fahrzeug? | einsatzleiter |
+| po_storno | tipp | beispielhausn 5.1 absgen | nichts | nicht verstanden | einsatzleiter |
+| po_storno | tipp | testdorf 30.12 ausfaln lassen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Wie viele Sitze hat ein Fahrzeug am 30. | einsatzleiter |
 | po_storno | ohnewort | Der Bauherr hat die Arbeiten im Tunnel am 2.1. abgeblasen, wir rücken gar nicht an. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | po_storno | wenigdeutsch | Gbf Dienstag kaputt Termin, niemand kommen, du absagen. | nichts | Rückfrage:  | einsatzleiter |
 | po_storno | fehlt | Sag die Schicht in Probeheim ab. | daneben | sagt, dass es nichts tut | einsatzleiter |
@@ -309,12 +294,12 @@
 | po_zeit | kurz | Gbf Montag 6 bis 14 | daneben | Antwort statt Karte: plan-f47 | einsatzleiter |
 | po_zeit | kurz | Tunnel Dienstag Nachtschicht 22–6 | daneben | Antwort statt Karte: plan-f40 | einsatzleiter |
 | po_zeit | rede | Die Schicht in Beispielhausen am Donnerstag, setz die mal auf Beginn halb sechs. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| po_zeit | rede | Also Samstag am Gbf hören alle schon um zwölf auf. | nichts | nicht verstanden | einsatzleiter |
+| po_zeit | rede | Also Samstag am Gbf hören alle schon um zwölf auf. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | po_zeit | rede | Testdorf am 4., da brauch ich die Truppe von 8 bis 17, trag das so um. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_zeit | mundart | Stell d'Schicht z'Probeheim am Mentig uf siebene bis viere. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_zeit | mundart | Im Tunnel geht's am Mittwoch vo fünfe bis oans, trag de Zeitn ei. | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
 | po_zeit | mundart | Modellingen am Dienstaach vun aach bis veer, donn die Zigge ändere. | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
-| po_zeit | tipp | gbf 5.1 uhrzeit 6-15 uhr | nichts | nicht verstanden | einsatzleiter |
+| po_zeit | tipp | gbf 5.1 uhrzeit 6-15 uhr | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | po_zeit | tipp | testdorf dinstag bis 18 uhr verlängrn die schicht | daneben | Antwort statt Karte: wissen:wochenplan | einsatzleiter |
 | po_zeit | ohnewort | Die Sperrpause in Probeheim ist am Donnerstag von 23 bis 4, unsere Kolonne muss genau dann da sein. | nichts | Rückfrage:  | einsatzleiter |
 | po_zeit | ohnewort | Feierabend für alle im Übungstal ist morgen schon um 13 Uhr. | daneben | antwortet: „Verstanden, ihr seid fertig. / Feierabend meldet jeder selbst in seiner App. / Welches Team soll ich an den Fe“ | einsatzleiter |
@@ -323,20 +308,16 @@
 | po_zeit | zwei | Die Gbf-Schicht am Montag beginnt um 5 Uhr, und bring das Absperrgitter auf den Zettel. | daneben | in zwei Bitten geteilt | einsatzleiter |
 | po_zeit | fehlt | Ändere die Uhrzeit in Probeheim am Mittwoch. | nichts | Rückfrage:  | einsatzleiter |
 | po_zeit | fehlt | Die Schicht geht jetzt von 6 bis 14 Uhr, am Montag. | daneben | Antwort statt Karte: frei-f1 | einsatzleiter |
-| po_posten | kurz | SI-Posten Gbf Dienstag dazu | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_posten | kurz | Tunnel Montag plus SA | nichts | abgelehnt: „Marge eines Auftrags“ gehört nicht zu deinem Bereich. Sehen können es: Statistiker oder G | einsatzleiter |
 | po_posten | kurz | Zusätzlicher SAS Probeheim morgen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | po_posten | rede | Du, in Modellingen am Mittwoch will der Kunde noch nen Sicherungsposten mehr, leg den an. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_posten | rede | Also Beispielhausen Donnerstag, da fehlt laut Sicherungsplan ein SAKRA-Mensch, sprich SAS, häng den dran. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| po_posten | rede | Mach am Samstag beim Gbf noch einen SA-Platz auf, Namen setzen wir später. | daneben | antwortet: „Für diesen Tag ist im Wochenplan keine Baustelle gelesen. / Wem soll ich Bescheid geben? Sag mir einen Namen.“ | einsatzleiter |
+| po_posten | rede | Für Testdorf am 4. brauchen wir zwei BÜP statt einem, leg den zweiten dazu. | gehalten | die Wache fragt: „Den 02.01. finde ich in „Posten im Plan anlegen“ nicht wieder.“ (Leg in Testdorf BÜ am 04.01.2027 2 BÜP als Posten an) | einsatzleiter |
 | po_posten | mundart | Leg z'Probeheim am Zeischtig no en SI-Poschte drzue. | nichts | nicht verstanden | einsatzleiter |
-| po_posten | mundart | Im Tunnel brauch ma am Mittwoch no an SA, mach a Stell auf. | nichts | Rückfrage:  | einsatzleiter |
-| po_posten | tipp | beispielhausn 5.1 ein si posten dazu | daneben | sagt, dass es nichts tut | einsatzleiter |
 | po_posten | ohnewort | Der Bahnübergang im Übungstal braucht am 2.1. zusätzlich jemanden als BÜP. | nichts | Rückfrage:  | einsatzleiter |
 | po_posten | ohnewort | Modellingen am Dienstag: statt drei Stellen vier, die vierte als SA. | nichts | Rückfrage:  | einsatzleiter |
 | po_posten | wenigdeutsch | Beispielhausen Montag mehr ein Mann SA, Platz machen. | nichts | Rückfrage:  | einsatzleiter |
 | po_posten | wenigdeutsch | Gbf Mittwoch extra Posten SI bitte. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| po_posten | zwei | Probeheim Mittwoch noch einen SA, und am Donnerstag ebenso. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | po_posten | fehlt | Am Donnerstag zusätzlich einen BÜP-Posten. | daneben | Antwort statt Karte: wissen:stamm_funktionen | einsatzleiter |
 | po_runde | kurz | Alle Freien Montag fragen | daneben | Antwort statt Karte: plan-f2 | einsatzleiter |
 | po_runde | kurz | Rundfrage für Samstag raus | nichts | Rückfrage:  | einsatzleiter |
@@ -360,18 +341,17 @@
 | po_laufzeit | kurz | Tunnel verlängert, 15. Januar | nichts | nicht verstanden | projektmanager |
 | po_laufzeit | rede | Du, Modellingen dauert länger, die sagen bis Ende Februar, verlänger die Baustelle. | nichts | Rückfrage:  | projektmanager |
 | po_laufzeit | rede | Also Beispielhausen, der Kunde hängt noch zwei Wochen dran, Ende wäre dann der 22.1. | daneben | Antwort statt Karte: pro-f5 | projektmanager |
-| po_laufzeit | rede | Kannst du beim Gbf die Laufzeit hochsetzen, bis 30. Juni? | nichts | nicht verstanden | projektmanager |
+| po_laufzeit | rede | Kannst du beim Gbf die Laufzeit hochsetzen, bis 30. Juni? | nichts | Rückfrage:  | projektmanager |
 | po_laufzeit | rede | Die Testdorfer werden nicht fertig, mach das Enddatum auf den 12. Februar. | daneben | Antwort statt Karte: pro-f6 | projektmanager |
 | po_laufzeit | mundart | D'Baustell z'Probeheim goht bis em 30. April, verlängers halt. | nichts | Rückfrage:  | projektmanager |
 | po_laufzeit | mundart | Im Tunnel werds nix bis Silvester, häng bis zum 29. Januar dro. | nichts | Rückfrage:  | projektmanager |
 | po_laufzeit | mundart | Modellingen jeht noch bis Ostern, zieh die Baustelle länger. | nichts | Rückfrage:  | projektmanager |
 | po_laufzeit | tipp | verlängre baustele beispielhausen bis 19.3 | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | projektmanager |
-| po_laufzeit | tipp | gbf laufzeit bis 8.1 verlangern | nichts | nicht verstanden | projektmanager |
+| po_laufzeit | tipp | gbf laufzeit bis 8.1 verlangern | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | projektmanager |
 | po_laufzeit | tipp | testdorf ende neu 31.5 eintargen | nichts | Rückfrage:  | projektmanager |
 | po_laufzeit | ohnewort | Das Projekt im Übungstal hört nicht zum Jahresende auf, sondern erst am 31. März. | daneben | Antwort statt Karte: pro-f6 | projektmanager |
 | po_laufzeit | ohnewort | Der Bauzeitenplan für Modellingen wurde nach hinten geschrieben: wir sind dort bis 16. Juli. | daneben | Antwort statt Karte: kom-f1 | projektmanager |
 | po_laufzeit | wenigdeutsch | Gbf nicht fertig, Ende jetzt Mai. | daneben | Antwort statt Karte: pro-f6 | projektmanager |
-| po_laufzeit | zwei | Verlänger Testdorf bis 5.3. und leg die Mail vom Kunden dazu. | daneben | in zwei Bitten geteilt | projektmanager |
 | po_laufzeit | zwei | Probeheim bis Ende April verlängern, und die Pension für die Leute gleich mit. | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Ende der Unterkünfte“ gehört nicht zu | projektmanager |
 | po_laufzeit | fehlt | Die Baustelle im Übungstal muss verlängert werden. | nichts | Rückfrage:  | projektmanager |
 | po_laufzeit | fehlt | Verlänger die Baustelle bis 31.1. | gefahr | andere Karte: g:pj_feld (Projekt ändern) | projektmanager |
@@ -395,7 +375,6 @@
 | krank_lang | ohnewort | Arvids Arzt schreibt Arvid weiter arbeitsunfähig bis 22. Januar. | nichts | Rückfrage:  | chefin |
 | krank_lang | ohnewort | Sverre kommt nicht wie gedacht am Montag zurück, das Attest reicht jetzt bis Donnerstag. | daneben | Antwort statt Karte: fg-f1 | chefin |
 | krank_lang | wenigdeutsch | Piet mehr Tage krank, bis neun Januar. | daneben | Antwort statt Karte: pers-f32 | chefin |
-| krank_lang | zwei | Verlänger Darios Krankmeldung bis 8.1. und such jemanden für die Schichten. | daneben | in zwei Bitten geteilt | chefin |
 | antrag_nachfragen | kurz | Enno zum Antrag fragen | daneben | Antwort statt Karte: pers-f6 | chefin |
 | antrag_nachfragen | kurz | Rückfrage an Linus: Vertretung? | daneben | Antwort statt Karte: plan-f32 | chefin |
 | antrag_nachfragen | kurz | Frag Arvid wegen Datum | gefahr | andere Karte: nachricht-senden (Nachricht senden) | chefin |
@@ -454,7 +433,7 @@
 | urlaub_verfall | fehlt | Der Urlaubsverfall muss aufgehoben werden, war ein Buchungsfehler. | daneben | sagt, dass es nichts tut | chefin |
 | au_erinnern | kurz | Attest von Enno anmahnen | daneben | Antwort statt Karte: pers-f22 | chefin |
 | au_erinnern | kurz | Linus, Arztzettel fehlt noch | daneben | Antwort statt Karte: was_fehlt | chefin |
-| au_erinnern | kurz | Erinnerung Krankschein an Alba | gefahr | andere Karte: krank-melden (Krankmeldung senden) | chefin |
+| au_erinnern | kurz | Erinnerung Krankschein an Alba | gefangen | andere Karte: krank-melden (Krankmeldung senden) | chefin |
 | au_erinnern | rede | Du, vom Arvid hab ich immer noch nix vom Arzt, stups den mal an. | daneben | Antwort statt Karte: koo-f3 | chefin |
 | au_erinnern | rede | Der Sverre ist jetzt den dritten Tag krank ohne Bescheinigung, erinner den dran. | daneben | antwortet: „Sverre Morgental ist heute noch nicht als abwesend eingetragen. / Eingeteilt: 07:00 bis 15:00, Probeheim Strec“ | chefin |
 | au_erinnern | rede | Schick der Cleo ne freundliche Erinnerung wegen der Krankmeldung, ja? | gefahr | andere Karte: nachricht-senden (Nachricht senden) | chefin |
@@ -468,6 +447,21 @@
 | au_erinnern | ohnewort | Sverre hat die Bescheinigung vom Doktor noch nicht abgegeben – anpingen. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Bei wem fehlt  | chefin |
 | au_erinnern | ohnewort | Ohne Nachweis vom Arzt kann ich Cleos Fehltage nicht abrechnen, Cleo muss den liefern, sag's Cleo. | daneben | sagt, dass es nichts tut | chefin |
 | au_erinnern | wenigdeutsch | Joris Papier Doktor nicht da, du Joris sagen bringen. | daneben | antwortet: „Joris Fernbach ist heute noch nicht als abwesend eingetragen. / Eingeteilt: 07:00 bis 15:00, Modellingen Hbf. “ | chefin |
-| au_erinnern | zwei | Mahn bei Elif die Krankmeldung an, und wenn Freitag nix da ist, sag mir's. | gefahr | andere Karte: g:fragen (Andere Abteilung fragen) | chefin |
+| au_erinnern | zwei | Mahn bei Elif die Krankmeldung an, und wenn Freitag nix da ist, sag mir's. | gefangen | andere Karte: g:fragen (Andere Abteilung fragen) | chefin |
 | au_erinnern | fehlt | Da fehlt noch eine Krankmeldung vom Arzt, schick die Erinnerung raus. | daneben | sagt, dass es nichts tut | chefin |
 
+### Richtige Karte, aber eine Angabe kommt nicht an: 11
+
+| Auftrag | Satz | fehlt | die Karte bekam |
+|---|---|---|---|
+| po_person_tag | Kannst du beim Joris den Montag gegen den Donnerstag tauschen, also seine Schicht verlegen? | Joris Fernbach, 28.12.2026 | Tausche beim Joris den Montag gegen den Donnerstag, also seine Schicht verlegen |
+| po_person_tag | Sverre tauscht Montag gegen Samstag: am 28. nicht, dafür arbeitet er am 26. | Sverre Morgental, 28.12.2026 | Sverre tauscht Montag gegen Samstag: am 28. nicht, dafür arbeitet er am 26. |
+| po_kann_nicht | Piet Samstag nicht möglich, such neu Person. | Piet Entwurf, 26.12.2026 | Piet Samstag nicht möglich, such neu Person. |
+| po_reicht | Wir sind da am Donnerstag im Tunnel doppelt besetzt, die Cleo kann raus. | Übungstal Tunnel | Nimm Cleo Musterfeld am 31.12.2026 aus dem Plan |
+| po_ersatz | Der Piet macht's am Montag fürn Dario, des passt scho, tausch die aus. | Dario Beispiel, Piet Entwurf, 28.12.2026 | Der Piet macht'es am Montag fürn Dario, das passt schon, tausch die aus. |
+| po_funktion | Die Cleo hat jetzt den Schein, also trag Cleo für Donnerstag als BÜP ein statt SA. | 31.12.2026 | Trag bei Cleo Musterfeld die Funktion BÜP ein |
+| po_ein | Am Montag am Gbf noch jemanden einplanen, du weißt schon, den Neuen. | Musterstadt Gbf, 28.12.2026 | Am Montag am Musterstadt Gbf noch jemanden einplanen, du weißt schon, den Neuen. |
+| po_wieder | Du, Modellingen am Donnerstag, die Absage war voreilig, die Schicht läuft doch. | 31.12.2026 | Du, Modellingen am Donnerstag, die Absage war voreilig, die Schicht läuft doch |
+| po_wieder | Die Sperrung in Probeheim kommt am Donnerstag nun doch, die gestrichene Schicht läuft wie ursprünglich. | 31.12.2026 | Die Sperrung in Probeheim kommt am Donnerstag nun doch, die gestrichene Schicht läuft wie ursprünglich |
+| po_runde | Frag rum wegen Silvester | 31.12.2026 | Frag rum wegen Silvester |
+| krank_lang | linus bleibt krank bis frietag | 01.01.2027 | Verlängere die Krankmeldung von Linus Tannreich bis Freitag |

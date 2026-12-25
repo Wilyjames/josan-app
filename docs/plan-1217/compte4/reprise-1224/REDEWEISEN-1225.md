@@ -23,9 +23,32 @@ Ratés par fichier, avec ce que Wily fait aujourd'hui : dossier `redeweisen-1225
 | Z2 | Z2.tsv | 40 | 85 / 800 | 47 | 161 / 800 | 48 |
 | **Tout** | | 503 | **1971 / 10060** (19 %) | 775 | **3216 / 10060** (31 %) | 781 |
 
-- « Juste » : la bonne carte, ou une question dont un bouton mène à la bonne carte. **Les valeurs de la carte (qui, quand, combien) ne sont pas encore contrôlées** : la colonne « soll » les donne.
+- « Juste » : la bonne carte, ou une question dont un bouton mène à la bonne carte. Les valeurs sont contrôlées depuis le soir du 25.12., voir plus bas.
 - « Autre carte » : une carte qui écrirait autre chose. C'est à réparer en premier. Chez les Mitarbeiter, une phrase partie en message au bureau est comptée à part (« weiter »).
 - Jugé dans l'essai, pas dans l'app montée.
+
+## Contrôle des valeurs, 25.12. au soir (c4/wily-suite-1224 @ 0deee85c7a8, lecteur éteint)
+L'essai lit maintenant la carte finie, avec la garde de l'app, et regarde si la personne, la Baustelle, la voiture et le jour seul y sont. **Pas contrôlé : heures, montants, quantités, périodes.**
+
+| Fichier | Justes / dites | Autre carte, écrirait | Autre carte, arrêtée par la garde | Bonne carte, retenue par la garde | Bonne carte, une donnée manque |
+|---|---|---|---|---|---|
+| A1a | 149 / 560 | 45 | 2 | 1 | 11 |
+| A1b | 120 / 580 | 66 | 4 | 1 | 6 |
+| A4a | 74 / 720 | 43 | 5 | 0 | 2 |
+| A4b | 121 / 720 | 34 | 9 | 1 | 7 |
+| A6 | 225 / 960 | 87 | 10 | 5 | 6 |
+| K7a | 118 / 840 | 50 | 7 | 2 | 1 |
+| K7b | 101 / 840 | 23 | 5 | 0 | 0 |
+| MA-3a | 230 / 640 | 69 | 12 | 3 | 3 |
+| MA-3b | 202 / 560 | 45 | 8 | 7 | 5 |
+| SMART-1 | 102 / 980 | 60 | 19 | 2 | 4 |
+| Z1a | 213 / 940 | 64 | 2 | 7 | 1 |
+| Z1b | 242 / 920 | 58 | 7 | 3 | 4 |
+| Z2 | 86 / 800 | 36 | 10 | 2 | 4 |
+| **Tout** | **1983 / 10060** | 680 | 100 | 34 | 54 |
+
+- Au premier contrôle, 121 bonnes cartes perdaient une donnée. Les 54 qui restent sont à la fin de chaque fichier ; ce contrôle est plus sévère que le premier (il lit aussi ce que la carte demande).
+- La garde demande au lieu d'écrire : ce qu'elle retient n'est pas compté juste.
 
 ## Rejouer
 `WILY_REDEWEISEN=an NUR=Z1a BERICHT=/tmp/z1a.md npx vitest run src/__tests__/wily-1224/redeweisen-1225.test.js` (2 à 4 minutes par fichier ; `LESER=an` : avec le lecteur). Sans `WILY_REDEWEISEN=an`, il n'arrête aucun train.

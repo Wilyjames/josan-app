@@ -1,6 +1,9 @@
-# K7a : phrases ratées, lecteur éteint (S5, 25.12.2026)
+# K7a : phrases ratées, lecteur éteint (S5, 25.12.2026, soir, c4/wily-suite-1224 @ 0deee85c7a8)
 
-## K7a: 115 von 840 (daneben 414, nichts 254, richtig 115, gefahr 57)
+À la fin du fichier : les bonnes cartes où une donnée dite n’arrive pas.
+« gehalten » : bonne carte, mais la garde de l’app la retient et demande. « gefangen » : autre carte, la garde l’arrête, rien n’est écrit.
+
+## K7a: 118 von 840 (daneben 414, nichts 249, richtig 118, gefahr 50, gefangen 7, gehalten 2)
 
 | Auftrag | gut / gesagt |
 |---|---|
@@ -15,37 +18,37 @@
 | nk-ergebnis | 1 / 20 |
 | nk-f-zurueck | 1 / 20 |
 | sch-gilt | 1 / 20 |
-| psa_ausgabe | 2 / 20 |
 | person_entfernen | 2 / 20 |
 | nk-bewerten | 2 / 20 |
 | nk-ursache | 2 / 20 |
 | nk-m-zurueck | 2 / 20 |
 | nk-fragen | 2 / 20 |
 | nk-erledigt | 2 / 20 |
-| sch-weg | 2 / 20 |
 | sch-pflicht | 2 / 20 |
 | funktion_aendern | 3 / 20 |
 | person_pnr | 3 / 20 |
 | gr_nachweis | 3 / 20 |
 | psa_bestand | 3 / 20 |
 | psa_geliefert | 3 / 20 |
+| nachweis_pruefen | 3 / 20 |
 | dokument_pflicht | 3 / 20 |
-| nk-mangel | 3 / 20 |
+| psa_ausgabe | 3 / 20 |
 | nk-sofort | 3 / 20 |
 | nk-wirksam | 3 / 20 |
 | nk-oeffnen | 3 / 20 |
 | sch-hol | 3 / 20 |
+| sch-weg | 3 / 20 |
 | gr_fahrer | 4 / 20 |
 | verwaltung_zurueckholen | 4 / 20 |
 | dokumenttyp_neu | 4 / 20 |
-| nachweis_pruefen | 4 / 20 |
 | psa_bestellen | 4 / 20 |
 | vertragsart | 4 / 20 |
 | psa_rueckgabe | 5 / 20 |
 | nk-schliessen | 5 / 20 |
 | psa_artikel_neu | 6 / 20 |
+| nk-mangel | 6 / 20 |
 | nachweis_eintragen | 8 / 20 |
-| person_feld | 9 / 20 |
+| person_feld | 8 / 20 |
 
 | Auftrag | Art | Satz | Stand | was Wily tut | Profil |
 |---|---|---|---|---|---|
@@ -82,7 +85,7 @@
 | person_pnr | ohnewort | Beim Dario die PNR auf 4299 setzen | nichts | Rückfrage:  | lohn |
 | person_pnr | wenigdeutsch | Elif Nummer von Lohn 5150, bitte speichern | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wie hoch ist die Abrechnung von Elif  | lohn |
 | person_pnr | wenigdeutsch | Piet kein Personalnummer, du geben neu | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Angaben zu einer Person“ gehört nicht | lohn |
-| person_pnr | zwei | Enno bekommt die Personalnummer 4390, und Alba die 4391 | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Angaben zu einer Person“ gehört nicht | lohn |
+| person_pnr | zwei | Enno bekommt die Personalnummer 4390, und Alba die 4391 | daneben | in zwei Bitten geteilt | lohn |
 | person_name | kurz | Name von Joris korrigieren: Jorris | nichts | Rückfrage:  | verwaltung |
 | person_name | kurz | Cleo Nachname jetzt Beispiel | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist cleo be | verwaltung |
 | person_name | kurz | Sverre mit nur einem R | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Sverre  | verwaltung |
@@ -146,7 +149,7 @@
 | datei_neu | kurz | Linus SiPo-Schein bitte erneut | daneben | Antwort statt Karte: pers-f31 | chefin |
 | datei_neu | rede | du, das Erste-Hilfe-Ding vom Sverre kann man nicht lesen, der soll das nochmal schicken | daneben | sagt, dass es nichts tut | chefin |
 | datei_neu | rede | ähm, Elif hat die G25 schief fotografiert, wir brauchen das noch einmal | daneben | Antwort statt Karte: pers-f1 | chefin |
-| datei_neu | rede | sag dem Bruno, sein BÜP-Schein ist als Datei kaputt, er soll ihn neu hochladen | gefahr | andere Karte: nachricht-senden (Nachricht senden) | chefin |
+| datei_neu | rede | sag dem Bruno, sein BÜP-Schein ist als Datei kaputt, er soll ihn neu hochladen | gefangen | andere Karte: nachricht-senden (Nachricht senden) | chefin |
 | datei_neu | mundart | Der Piet soll sei Führerschei nomol fotografiere, ma sieht nix | daneben | sagt, dass es nichts tut | chefin |
 | datei_neu | mundart | Hol ma vom Enno den Ausweis neu rein, die Rückseite fehlt, wa | daneben | Antwort statt Karte: pers-f31 | chefin |
 | datei_neu | mundart | Alba ihrn Sehtest is total verschwomme, loss dir den neu schicke | daneben | Antwort statt Karte: wissen:frage_person | chefin |
@@ -168,7 +171,7 @@
 | gr_nachweis | rede | also im Januar verfallen wieder Sachen, sag allen Bescheid, die es in den nächsten 30 Tagen trifft | gefahr | andere Karte: ohne:Wache notieren (Wache notieren) | verwaltung |
 | gr_nachweis | rede | hör zu, ich will nicht wieder, dass wem was abläuft, erinner die, bei denen es in 60 Tagen soweit ist | daneben | Antwort statt Karte: pers-f1 | verwaltung |
 | gr_nachweis | mundart | Schreib denne, wo ihr Erschte-Hilfe-Schei ausläuft, se solle sich drum kümmre | daneben | sagt, dass es nichts tut | verwaltung |
-| gr_nachweis | mundart | Die mit dem olden Sehtest kriegen ne Erinnerung, aber zackig | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | verwaltung |
+| gr_nachweis | mundart | Die mit dem olden Sehtest kriegen ne Erinnerung, aber zackig | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | verwaltung |
 | gr_nachweis | mundart | Sag alle Bescheid, bei denne der Nachweis bal aflööf | gefahr | andere Karte: ohne:Wache notieren (Wache notieren) | verwaltung |
 | gr_nachweis | tipp | erinerung an alle wegen sas schein | daneben | Antwort statt Karte: pers-f31 | verwaltung |
 | gr_nachweis | tipp | alle mit ablafenden scheinen anschreiben bitte erinern | daneben | sagt, dass es nichts tut | verwaltung |
@@ -228,7 +231,7 @@
 | verwaltung_zurueckholen | ohnewort | Alba ihr Führungszeugnis war gar nicht doppelt, stell es wieder her | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Doppelte und widersprüchliche Daten“  | chefin |
 | verwaltung_zurueckholen | wenigdeutsch | Papier von Dario weg, Müll, bitte wieder holen, Führerschein | daneben | Antwort statt Karte: fz-f4 | chefin |
 | verwaltung_zurueckholen | zwei | Hol den G25 von Sverre zurück und markier ihn als geprüft | daneben | Antwort statt Karte: pers-f1 | chefin |
-| verwaltung_zurueckholen | zwei | Stell das Attest von Bruno wieder her, und das von Piet auch | nichts | nicht verstanden | chefin |
+| verwaltung_zurueckholen | zwei | Stell das Attest von Bruno wieder her, und das von Piet auch | daneben | in zwei Bitten geteilt | chefin |
 | verwaltung_loeschen | kurz | Attest Arvid in Papierkorb | daneben | Antwort statt Karte: pers-f22 | chefin |
 | verwaltung_loeschen | kurz | G26 von Sverre weg | daneben | Antwort statt Karte: pers-f1 | chefin |
 | verwaltung_loeschen | kurz | Entwurf Angebot Zwei wegwerfen | daneben | Antwort statt Karte: pro-f8 | chefin |
@@ -246,7 +249,7 @@
 | verwaltung_loeschen | ohnewort | Sverre hat die G25 aus Versehen doppelt hochgeladen, eine davon muss fort | daneben | Antwort statt Karte: pers-f1 | chefin |
 | verwaltung_loeschen | wenigdeutsch | Cleo Papier falsch, Sehtest, bitte Müll | daneben | Antwort statt Karte: pers-f31 | chefin |
 | verwaltung_loeschen | wenigdeutsch | Alte Schein von Joris SiPo nicht gut, du weg machen | gefahr | andere Karte: g:funktion_aendern (Funktion ändern) | chefin |
-| verwaltung_loeschen | zwei | Wirf bei Dario das doppelte Attest raus, und bei Bruno auch | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Doppelte und widersprüchliche Daten“  | chefin |
+| verwaltung_loeschen | zwei | Wirf bei Dario das doppelte Attest raus, und bei Bruno auch | daneben | in zwei Bitten geteilt | chefin |
 | verwaltung_loeschen | fehlt | Bei Enno muss ein Dokument raus | daneben | Antwort statt Karte: dok-f1 | chefin |
 | psa_artikel_neu | kurz | Winterjacke als Artikel anlegen | daneben | sagt, dass es nichts tut | chefin |
 | psa_artikel_neu | kurz | Artikel Sicherheitsschuhe neu | daneben | sagt, dass es nichts tut | chefin |
@@ -319,6 +322,7 @@
 | nachweis_pruefen | rede | ähm, der Führerschein von Elif ist angeschaut und okay, hak die Kontrolle ab | daneben | Antwort statt Karte: fz-f24 | chefin |
 | nachweis_pruefen | rede | den SAS-Schein von Bruno kann ich so nicht annehmen, falscher Name drauf, vermerk das | daneben | Antwort statt Karte: pro-f1 | chefin |
 | nachweis_pruefen | mundart | Em Piet sei G26 hab i kontrolliert, passt, mach en Hake na | daneben | Antwort statt Karte: pers-f1 | chefin |
+| nachweis_pruefen | mundart | Dem Enno sei Schein is ned gscheit lesbar, des SiPo-Dings, setz auf unklar | gehalten | die Wache fragt: „„Nachweis prüfen“ habe ich nicht ausgeführt. Es ist nichts passiert.“ (Markier den Nachweis Sei Schein ned gscheit lesbar von Enno Sandmark als unklar: Des SiPo-Dings, setz auf unklar) | chefin |
 | nachweis_pruefen | tipp | arvid büp schein gepruft ok | daneben | Antwort statt Karte: pers-f31 | chefin |
 | nachweis_pruefen | tipp | cleo ertse hilfe als geprft makieren | daneben | Antwort statt Karte: wissen:hilfe | chefin |
 | nachweis_pruefen | ohnewort | Joris' Sehtest hab ich angeschaut, da stimmt alles, das soll man sehen | nichts | Rückfrage:  | chefin |
@@ -327,7 +331,7 @@
 | nachweis_pruefen | wenigdeutsch | Schein Elif SAS ich gucken, gut, du Haken | daneben | Antwort statt Karte: pers-f31 | chefin |
 | nachweis_pruefen | wenigdeutsch | Bruno Attest nicht klar lesen, bitte so markieren | nichts | Rückfrage:  | chefin |
 | nachweis_pruefen | zwei | Ennos G25 ist geprüft, und sein Sehtest auch | daneben | Antwort statt Karte: pers-f1 | chefin |
-| nachweis_pruefen | fehlt | Den Nachweis von Alba hab ich kontrolliert, trag das Ergebnis ein | gefahr | andere Karte: ln-vorbereiten (Leistungsnachweise vorbereiten) | chefin |
+| nachweis_pruefen | fehlt | Den Nachweis von Alba hab ich kontrolliert, trag das Ergebnis ein | gefangen | andere Karte: ln-vorbereiten (Leistungsnachweise vorbereiten) | chefin |
 | dokument_pflicht | kurz | G25 verpflichtend für alle | daneben | Antwort statt Karte: pers-f1 | chefin |
 | dokument_pflicht | kurz | SiPo-Schein zum Pflichtdokument | daneben | Antwort statt Karte: pers-f12 | chefin |
 | dokument_pflicht | rede | du, ab sofort muss jeder den Ausweis bei uns hinterlegt haben, stell das so ein | daneben | Antwort statt Karte: pers-f1 | chefin |
@@ -350,12 +354,12 @@
 | nachweis_eintragen | kurz | Joris BÜP seit gestern | daneben | Antwort statt Karte: pers-f3 | chefin |
 | nachweis_eintragen | rede | ähm, Elif hat jetzt den SAS-Schein, den gibt's noch nicht in der Akte, leg den an | daneben | Antwort statt Karte: pers-f31 | chefin |
 | nachweis_eintragen | tipp | linus sehtset gultig bis 2029 reinschreiben | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Linus T | chefin |
-| nachweis_eintragen | tipp | trag cleo atest ein vom 22.12 | nichts | nicht verstanden | chefin |
+| nachweis_eintragen | tipp | trag cleo atest ein vom 22.12 | daneben | antwortet: „Das habe ich. / Auf welche Baustelle soll Cleo Musterfeld?“ | chefin |
 | nachweis_eintragen | ohnewort | Joris hat am Montag den Lehrgang Ersthelfer gemacht, das muss in seine Akte | daneben | Antwort statt Karte: pers-f12 | chefin |
 | nachweis_eintragen | ohnewort | Sverre darf jetzt offiziell Stapler fahren, Schein vom 18.12., vermerk ihn | daneben | Antwort statt Karte: fz-f4 | chefin |
 | nachweis_eintragen | wenigdeutsch | Elif neue Schein SiPo, Datum bis 2028 Mai, schreiben | daneben | Antwort statt Karte: pers-f3 | chefin |
-| nachweis_eintragen | zwei | Enno bekommt G26 eingetragen, gültig bis 2028, und Alba auch | daneben | Antwort statt Karte: pers-f1 | chefin |
-| nachweis_eintragen | fehlt | Trag den neuen Erste-Hilfe-Schein ein, gültig bis 04.04.2029 | gefahr | andere Karte: g:aufnahme (Neue Person aufnehmen) | chefin |
+| nachweis_eintragen | zwei | Enno bekommt G26 eingetragen, gültig bis 2028, und Alba auch | daneben | in zwei Bitten geteilt | chefin |
+| nachweis_eintragen | fehlt | Trag den neuen Erste-Hilfe-Schein ein, gültig bis 04.04.2029 | gefangen | andere Karte: g:aufnahme (Neue Person aufnehmen) | chefin |
 | nachweis_eintragen | fehlt | Für Arvid muss ein Nachweis rein | daneben | Antwort statt Karte: pers-f31 | chefin |
 | psa_ausgabe | kurz | Joris neuen Helm gegeben | nichts | Rückfrage:  | chefin |
 | psa_ausgabe | kurz | Ausgabe Cleo: zwei Westen | daneben | sagt, dass es nichts tut | chefin |
@@ -372,7 +376,6 @@
 | psa_ausgabe | ohnewort | Sverre läuft seit heute mit einer neuen Winterjacke von uns rum, halt das fest | daneben | Antwort statt Karte: mat-f1 | chefin |
 | psa_ausgabe | ohnewort | An Elif ging gestern eine Stirnlampe raus | nichts | Rückfrage:  | chefin |
 | psa_ausgabe | wenigdeutsch | Ich geben Piet Jacke, bitte aufschreiben | nichts | Rückfrage:  | chefin |
-| psa_ausgabe | zwei | Alba hat einen Helm gekriegt, und Arvid auch | daneben | Antwort statt Karte: pers-f17 | chefin |
 | psa_ausgabe | fehlt | Ich hab eine Warnweste ausgegeben, trag das ein | daneben | Antwort statt Karte: pers-f17 | chefin |
 | psa_ausgabe | fehlt | Joris hat sich was aus dem Lager geholt, buch das | daneben | Antwort statt Karte: mat-f4 | chefin |
 | psa_rueckgabe | kurz | Rückgabe Sverre: Handlampe | daneben | Antwort statt Karte: mat-f4 | chefin |
@@ -457,13 +460,14 @@
 | person_entfernen | ohnewort | Dario ist zur Konkurrenz gewechselt, streich ihn aus unserem Team | nichts | Rückfrage:  | chefin |
 | person_entfernen | wenigdeutsch | Elif fertig mit Firma, du weg aus Liste | nichts | Rückfrage:  | chefin |
 | person_entfernen | wenigdeutsch | Bruno nicht mehr hier Arbeit, Name löschen | nichts | nicht verstanden | chefin |
-| person_entfernen | zwei | Nimm Enno raus, der geht in Rente, und Alba auch | nichts | nicht verstanden | chefin |
+| person_entfernen | zwei | Nimm Enno raus, der geht in Rente, und Alba auch | daneben | in zwei Bitten geteilt | chefin |
 | person_entfernen | fehlt | Entferne den Mitarbeiter, der gekündigt hat | daneben | Antwort statt Karte: pers-f21 | chefin |
 | person_entfernen | fehlt | Einer ist nicht mehr bei uns, nimm ihn raus | nichts | Rückfrage:  | chefin |
 | person_feld | kurz | Cleo Mail cleo@beispiel.example | daneben | Antwort statt Karte: pers-f11 | chefin |
 | person_feld | kurz | Joris Schuhgröße 45 eintragen | daneben | Antwort statt Karte: koo-f7 | chefin |
+| person_feld | rede | ähm, bei Elif stimmt das Geburtsdatum nicht, richtig ist der 04.07.1994 | gehalten | die Wache fragt: „Das klingt wie eine Frage. Die Karte hätte aber etwas eingetragen.“ (Ändere das Geburtsdatum von Elif Übungsberg auf 04.07.1994) | chefin |
 | person_feld | rede | der Bruno trägt jetzt Kleidergröße L, korrigier das bei ihm | daneben | Antwort statt Karte: koo-f7 | chefin |
-| person_feld | mundart | Em Piet sei Notfallnummer isch jetz 0171 0000044, schreib se nei | daneben | Antwort statt Karte: pers-f15 | chefin |
+| person_feld | mundart | Em Piet sei Notfallnummer isch jetz 0171 0000044, schreib se nei | daneben | antwortet: „Das habe ich nicht eingetragen: Den Notfallkontakt trägt jede Person selbst ein, in ihrem Profil. / Es ist nic“ | chefin |
 | person_feld | mundart | Die Alba hat ne neue Mail, alba@beispiel.example, pack die bei die rein | nichts | Rückfrage:  | chefin |
 | person_feld | tipp | telefonnumer arvid andern 0152 0000055 | daneben | Antwort statt Karte: pers-f30 | chefin |
 | person_feld | tipp | linus iban neu DE00 0000 0000 0000 0000 01 | nichts | Rückfrage:  | chefin |
@@ -473,21 +477,18 @@
 | person_feld | wenigdeutsch | Bruno neu Haus, Straße Testring 5, ändern | daneben | Antwort statt Karte: unt-f3 | chefin |
 | nk-mangel | kurz | Probeheim: Gitter fehlen, erfassen | daneben | sagt, dass es nichts tut | chefin |
 | nk-mangel | kurz | Abweichung Modellingen, Leuchte defekt | daneben | Antwort statt Karte: qm-f3 | chefin |
-| nk-mangel | rede | du, in Beispielhausen steht die Absperrung offen, da kann jeder durchlaufen, nimm das als Mangel auf | daneben | sagt, dass es nichts tut | chefin |
 | nk-mangel | rede | also am BÜ Testdorf hat einer ohne Warnweste gearbeitet, halt das als Abweichung fest | daneben | Antwort statt Karte: qm-f3 | chefin |
 | nk-mangel | rede | ähm, Meldung aus dem Tunnel, das Rottenwarngerät hat nicht ausgelöst, leg da was an | nichts | Rückfrage:  | chefin |
 | nk-mangel | rede | in Musterstadt liegen Baken im Gleisbereich, das muss dokumentiert werden | daneben | Antwort statt Karte: dok-f1 | chefin |
 | nk-mangel | mundart | En Probeheim isch dr Zaun umkippt, schreib des als Mangel uff | daneben | antwortet: „Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. / Die verletzte Person meldet den Unfall in i“ | chefin |
 | nk-mangel | mundart | In Testdorf is die Warnleuchte am Arsch, mach ma ne Meldung | nichts | Rückfrage:  | chefin |
-| nk-mangel | tipp | mangel musterstatd absperrbake fehlt | daneben | antwortet: „Verstanden: Absperrbake fehlt. / Soll ich der Materialwirtschaft Bescheid geben?“ | chefin |
-| nk-mangel | tipp | abweichnug beispilhausen kabel ungeschützt | daneben | Antwort statt Karte: abweichungen | chefin |
+| nk-mangel | tipp | abweichnug beispilhausen kabel ungeschützt | daneben | Antwort statt Karte: qm-f3 | chefin |
 | nk-mangel | tipp | trag mngel ubungstal ein handlampe kaputt | gefahr | andere Karte: g:mt_defekt (Schaden oder Verlust) | chefin |
 | nk-mangel | ohnewort | Am Bahnhof Modellingen ist der Fluchtweg mit Material zugestellt, das muss ins System | daneben | Antwort statt Karte: mat-f24 | chefin |
 | nk-mangel | ohnewort | In Probeheim stand heute kein Posten, obwohl einer hingehört, halt das fest | daneben | Antwort statt Karte: plan-f47 | chefin |
 | nk-mangel | ohnewort | Der Bauzaun in Musterstadt hat ein Loch, dokumentier das als Beanstandung | daneben | Antwort statt Karte: qm-f3 | chefin |
 | nk-mangel | wenigdeutsch | Testdorf Schranke kaputt Zaun, bitte Problem schreiben | daneben | sagt, dass es nichts tut | chefin |
 | nk-mangel | wenigdeutsch | Beispielhausen Licht nicht geht, Fehler melden | daneben | sagt, dass es nichts tut | chefin |
-| nk-mangel | zwei | Leg in Modellingen eine Abweichung an, Schild fehlt, und sag Sverre Bescheid | daneben | in zwei Bitten geteilt | chefin |
 | nk-bewerten | kurz | Testdorf Abweichung: gering | daneben | sagt, dass es nichts tut | qm |
 | nk-bewerten | kurz | Probeheim als kritisch einstufen | daneben | Antwort statt Karte: wissen:ueberblick | qm |
 | nk-bewerten | kurz | Mangel Modellingen: mittel | gefahr | andere Karte: g:nk-mangel (Abweichung erfassen) | qm |
@@ -499,7 +500,7 @@
 | nk-bewerten | mundart | Des in Modellingen is fei schlimm, bewerts als hoch | daneben | Antwort statt Karte: wissen:frage_person | qm |
 | nk-bewerten | mundart | Die Jeschicht in Testdorf is halb so wild, mach ma »gering« draus | daneben | Antwort statt Karte: wissen:frage_person | qm |
 | nk-bewerten | tipp | beispielhausen einstufng kritisch | daneben | Antwort statt Karte: wissen:ueberblick | qm |
-| nk-bewerten | tipp | mangel ubungstal nicht wesentlcih | daneben | sagt, dass es nichts tut | qm |
+| nk-bewerten | tipp | mangel ubungstal nicht wesentlcih | gefahr | andere Karte: g:nk-mangel (Abweichung erfassen) | qm |
 | nk-bewerten | ohnewort | Das in Probeheim war richtig gefährlich, ordne es ganz oben ein | daneben | sagt, dass es nichts tut | qm |
 | nk-bewerten | ohnewort | Modellingen ist nur eine Formsache, gib dem die kleinste Stufe | nichts | Rückfrage:  | qm |
 | nk-bewerten | ohnewort | Wie schwer wiegt Testdorf: meiner Meinung nach erheblich, hinterleg das | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | qm |
@@ -595,7 +596,7 @@
 | nk-f-zurueck | ohnewort | Was ich Cleo zu dem Vorfall in Übungstal wissen lassen wollte, will ich doch nicht mehr beantwortet haben | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Cleo Mu | qm |
 | nk-f-zurueck | ohnewort | Die offene Nachfrage an Sverre zu Musterstadt soll verschwinden | daneben | Antwort statt Karte: pro-f4 | qm |
 | nk-f-zurueck | wenigdeutsch | Dario nicht mehr antworten, Frage weg bitte | gefahr | andere Karte: ohne:Nach der Verfügbarkeit fragen (Nach der Verfügbarkeit fragen) | qm |
-| nk-f-zurueck | zwei | Nimm die Frage an Enno raus, und die an Alba auch | gefahr | andere Karte: ohne:Nach der Verfügbarkeit fragen (Nach der Verfügbarkeit fragen) | qm |
+| nk-f-zurueck | zwei | Nimm die Frage an Enno raus, und die an Alba auch | daneben | in zwei Bitten geteilt | qm |
 | nk-f-zurueck | fehlt | Die eine Rückfrage soll weg, die ist überflüssig | nichts | Rückfrage:  | qm |
 | nk-frist | kurz | Probeheim bis Montag verlängern | nichts | Rückfrage:  | einsatzleiter |
 | nk-frist | kurz | Modellingen Termin: 08.01. | nichts | Rückfrage:  | einsatzleiter |
@@ -606,7 +607,7 @@
 | nk-frist | mundart | Verlänger d'Frischt z'Probeheim bis Endi Januar | daneben | andere Karte: g:po_laufzeit (Baustelle verlängern) | einsatzleiter |
 | nk-frist | mundart | Die Frist in Modellingen schiab ma auf'n 4. Jänner | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | nk-frist | mundart | Testdorf schaffen wa nich, leg den Termin uff nächsten Donnerstag | nichts | Rückfrage:  | einsatzleiter |
-| nk-frist | tipp | frist musterstatd auf 11.1 andern | nichts | nicht verstanden | einsatzleiter |
+| nk-frist | tipp | frist musterstatd auf 11.1 andern | nichts | Rückfrage:  | einsatzleiter |
 | nk-frist | tipp | beispielhausen massnahme verlangern bis 30.12 | daneben | Antwort statt Karte: abweichungen | einsatzleiter |
 | nk-frist | tipp | ubungstal fris 7.1. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | nk-frist | ohnewort | Der Arvid hat in Probeheim bis zum 12. Januar Zeit statt wie bisher | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Arvid B | einsatzleiter |
@@ -617,7 +618,7 @@
 | nk-frist | zwei | Verschieb die Frist in Übungstal auf den 14.01. und sag Linus Bescheid | daneben | in zwei Bitten geteilt | einsatzleiter |
 | nk-frist | zwei | Frist Probeheim auf den 8.1., und Testdorf auch | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | nk-frist | fehlt | Setz die Frist auf den 20. Januar | nichts | nicht verstanden | einsatzleiter |
-| nk-fragen | kurz | Erklärung von Arvid anfordern | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | qm |
+| nk-fragen | kurz | Erklärung von Arvid anfordern | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | qm |
 | nk-fragen | kurz | Stellungnahme Cleo, Probeheim | daneben | Antwort statt Karte: wissen:kf_notation | qm |
 | nk-fragen | kurz | Rückfrage an Joris: Warum? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie hoch ist d | qm |
 | nk-fragen | rede | du, ich will von Sverre wissen, was in Modellingen los war, schick dem eine Anfrage zur Abweichung | daneben | sagt, dass es nichts tut | qm |
@@ -650,7 +651,7 @@
 | nk-wirksam | ohnewort | In Modellingen ist trotz Unterweisung wieder einer ohne Helm erwischt worden, die Aktion hat also versagt | daneben | Antwort statt Karte: wissen:frage_person | qm |
 | nk-wirksam | ohnewort | Testdorf hat den Test bestanden, das Schild steht auch nach dem Sturm | daneben | sagt, dass es nichts tut | qm |
 | nk-wirksam | wenigdeutsch | Beispielhausen Lösung nicht gut, Problem noch da, so eintragen | daneben | sagt, dass es nichts tut | qm |
-| nk-wirksam | zwei | Trag in Übungstal wirksam ein und häng das Foto als Nachweis dran | gefahr | andere Karte: ln-vorbereiten (Leistungsnachweise vorbereiten) | qm |
+| nk-wirksam | zwei | Trag in Übungstal wirksam ein und häng das Foto als Nachweis dran | gefangen | andere Karte: ln-vorbereiten (Leistungsnachweise vorbereiten) | qm |
 | nk-wirksam | zwei | Probeheim ist wirksam, Testdorf leider nicht | daneben | Antwort statt Karte: qm-f4 | qm |
 | nk-erledigt | kurz | Testdorf Maßnahme erledigt | daneben | sagt, dass es nichts tut | einsatzleiter |
 | nk-erledigt | kurz | Probeheim fertig gemeldet | daneben | Antwort statt Karte: plan-f47 | einsatzleiter |
@@ -658,7 +659,7 @@
 | nk-erledigt | rede | du, ich hab das Schild in Beispielhausen jetzt geprüft, meld die Maßnahme als erledigt | daneben | Antwort statt Karte: koo-f1 | einsatzleiter |
 | nk-erledigt | rede | also Musterstadt ist gemacht, der Arvid hat den Zaun gestellt, setz das auf fertig | nichts | Rückfrage:  | einsatzleiter |
 | nk-erledigt | rede | ähm, die Sache, die ich in Testdorf tun sollte, ist seit gestern abgearbeitet | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
-| nk-erledigt | rede | beim Tunnel kannst du Vollzug melden, die Lampen hängen | nichts | nicht verstanden | einsatzleiter |
+| nk-erledigt | rede | beim Tunnel kannst du Vollzug melden, die Lampen hängen | nichts | Rückfrage:  | einsatzleiter |
 | nk-erledigt | mundart | Z'Probeheim bin i fertig mit dera Maßnahm, meld's | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
 | nk-erledigt | mundart | Modellingen hamma erledigt, gib des durch | nichts | Rückfrage:  | einsatzleiter |
 | nk-erledigt | mundart | Die Maßnahme Testdorf is jebongt, melde fertich | daneben | sagt, dass es nichts tut | einsatzleiter |
@@ -680,7 +681,7 @@
 | nk-oeffnen | mundart | Modellingen muasst wieda aufmacha, des passt no ned | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | chefin |
 | nk-oeffnen | tipp | abweichung musterstadt wieder ofnen | daneben | Antwort statt Karte: qm-f3 | chefin |
 | nk-oeffnen | tipp | beispielhausen mangel weider aufmachen | daneben | sagt, dass es nichts tut | chefin |
-| nk-oeffnen | tipp | offne ubungstal nochmal | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
+| nk-oeffnen | tipp | offne ubungstal nochmal | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
 | nk-oeffnen | ohnewort | Der geschlossene Fall in Probeheim ist doch nicht vom Tisch, da fehlt wieder ein Gitter | daneben | Antwort statt Karte: was_fehlt | chefin |
 | nk-oeffnen | ohnewort | Ich hab Testdorf irrtümlich als beendet markiert, mach das rückgängig, der Mangel läuft weiter | gefahr | andere Karte: g:nk-schliessen (Abweichung schließen) | chefin |
 | nk-oeffnen | wenigdeutsch | Musterstadt Problem wieder da, alte Sache wieder offen machen | daneben | sagt, dass es nichts tut | chefin |
@@ -735,7 +736,6 @@
 | sch-weg | ohnewort | Die Fortbildung Gleisbau bei Dario war ein Testeintrag, weg damit | daneben | Antwort statt Karte: pers-f8 | verwaltung |
 | sch-weg | ohnewort | Unter Elifs Lehrgängen taucht Motorsäge auf, das gehört einem anderen, streich es bei Elif | daneben | Antwort statt Karte: pers-f8 | verwaltung |
 | sch-weg | wenigdeutsch | Piet Schulung Stapler nicht richtig, löschen bitte | daneben | Antwort statt Karte: pers-f8 | verwaltung |
-| sch-weg | zwei | Lösch bei Alba den Lehrgang Bahnstrom, und bei Arvid auch | daneben | andere Karte: g:po_frei (Aus dem Plan nehmen) | verwaltung |
 | sch-weg | fehlt | Bei Linus muss ein Kurs raus | daneben | Antwort statt Karte: pers-f8 | verwaltung |
 | sch-pflicht | kurz | Brandschutzschulung Arvid wird Pflicht | daneben | Antwort statt Karte: pers-f8 | verwaltung |
 | sch-pflicht | kurz | Linus Staplerkurs verpflichtend | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Linus T | verwaltung |
@@ -753,7 +753,7 @@
 | sch-pflicht | ohnewort | Sverre darf den Kurs Ladungssicherung nicht auslassen, markier ihn entsprechend | daneben | Antwort statt Karte: pers-f8 | verwaltung |
 | sch-pflicht | ohnewort | Für Dario ist die Funkschulung ab jetzt nicht mehr freiwillig | daneben | Antwort statt Karte: pers-f8 | verwaltung |
 | sch-pflicht | wenigdeutsch | Elif muss machen Kurs Brandschutz, schreib muss | daneben | Antwort statt Karte: pers-f8 | verwaltung |
-| sch-pflicht | zwei | Ennos Brandschutzkurs soll Pflicht sein, und der von Alba auch | daneben | Antwort statt Karte: wissen:frage_person | verwaltung |
+| sch-pflicht | zwei | Ennos Brandschutzkurs soll Pflicht sein, und der von Alba auch | daneben | in zwei Bitten geteilt | verwaltung |
 | sch-pflicht | fehlt | Bei Arvid soll ein Lehrgang verpflichtend werden | daneben | Antwort statt Karte: pers-f8 | verwaltung |
 | sch-gilt | kurz | Arvid Brandschutz bis 30.06.2028 | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Arvid B | verwaltung |
 | sch-gilt | kurz | Linus Staplerkurs gilt 2029 | nichts | Rückfrage:  | verwaltung |
@@ -775,3 +775,8 @@
 | sch-gilt | zwei | Setz bei Piet die Schulung Erste Hilfe auf gültig bis 24.12.2028 und sag ihm das | daneben | in zwei Bitten geteilt | verwaltung |
 | sch-gilt | fehlt | Die Schulung Gleissperrung von Arvid ist länger gültig, trag das ein | daneben | Antwort statt Karte: pers-f8 | verwaltung |
 
+### Richtige Karte, aber eine Angabe kommt nicht an: 1
+
+| Auftrag | Satz | fehlt | die Karte bekam |
+|---|---|---|---|
+| psa_rueckgabe | Trag die Weste von Alba als zurück ein und auch ihre Lampe | Alba Testmann | Trag die Weste von Alba als zurück ein und auch ihre Lampe |

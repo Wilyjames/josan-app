@@ -1,16 +1,19 @@
-# A1b : phrases ratées, lecteur éteint (S5, 25.12.2026)
+# A1b : phrases ratées, lecteur éteint (S5, 25.12.2026, soir, c4/wily-suite-1224 @ 0deee85c7a8)
 
-## A1b: 122 von 580 (richtig 113, daneben 220, gefahr 66, nichts 172, gefragt 9)
+À la fin du fichier : les bonnes cartes où une donnée dite n’arrive pas.
+« gehalten » : bonne carte, mais la garde de l’app la retient et demande. « gefangen » : autre carte, la garde l’arrête, rien n’est écrit.
+
+## A1b: 120 von 580 (richtig 111, daneben 220, gefahr 66, nichts 169, gefragt 9, gehalten 1, gefangen 4)
 
 | Auftrag | gut / gesagt |
 |---|---|
 | team | 0 / 20 |
 | pl_versetze | 0 / 20 |
+| pl_schicht | 0 / 20 |
 | pl_letztes | 0 / 20 |
 | leute-anfragen | 0 / 20 |
 | team-melden | 0 / 20 |
 | antrag_wieder_pruefen | 1 / 20 |
-| pl_schicht | 1 / 20 |
 | planungsfall | 1 / 20 |
 | ohne:Nach der Verfügbarkeit fragen | 1 / 20 |
 | wetter | 1 / 20 |
@@ -28,10 +31,10 @@
 | urlaub_entscheiden | 7 / 20 |
 | plan-a4 | 7 / 20 |
 | urlaub_vorbereiten | 8 / 20 |
+| urlaub_eintragen | 8 / 20 |
 | urlaub_stornieren | 9 / 20 |
 | krank_eintragen | 9 / 20 |
 | krank_gesagt | 9 / 20 |
-| urlaub_eintragen | 9 / 20 |
 | plan-a2 | 9 / 20 |
 
 | Auftrag | Art | Satz | Stand | was Wily tut | Profil |
@@ -152,6 +155,7 @@
 | urlaub_eintragen | ohnewort | Arvids Ferien vom 9. bis 20. August müssen noch in den Kalender. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Arvid B | chefin |
 | urlaub_eintragen | ohnewort | Halte fest, dass Sverre vom 25. bis 27. Januar in den Ferien ist. | daneben | Antwort statt Karte: plan-f8 | chefin |
 | urlaub_eintragen | ohnewort | Cleo hat den 2.1. frei von Cleos Jahresanspruch, das gehört noch vermerkt. | daneben | Antwort statt Karte: wissen:frage_person | chefin |
+| urlaub_eintragen | zwei | Elifs Urlaub am 29.12. eintragen, und den 30. als Überstundenfrei. | gehalten | die Wache fragt: „Den 29.12. finde ich in „Urlaub eintragen“ nicht wieder.“ (Trag für Elif Übungsberg Urlaub ein am 30.12.2026) | chefin |
 | urlaub_eintragen | fehlt | Bruno hat Urlaub, schreib's in den Kalender. | daneben | Antwort statt Karte: plan-f8 | chefin |
 | antrag_entscheiden | kurz | Linus' Vorschuss ablehnen | gefahr | andere Karte: g:vorschuss-nein (Vorschuss ablehnen) | chefin |
 | antrag_entscheiden | kurz | Arvid Schichttausch nein | daneben | Antwort statt Karte: wissen:antraege_sonstige | chefin |
@@ -244,18 +248,18 @@
 | pl_versetze | kurz | Linus jetzt Testdorf statt Gbf | nichts | Rückfrage:  | einsatzleiter |
 | pl_versetze | kurz | Versetz Alba, Tunnel, Dienstag | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Alba Te | einsatzleiter |
 | pl_versetze | rede | Du, den Sverre brauch ich Mittwoch in Beispielhausen, setz den um. | gefahr | andere Karte: g:po_ein (Im Plan einplanen) | einsatzleiter |
-| pl_versetze | rede | Also die Cleo soll am Donnerstag nicht zum Gbf, sondern rüber nach Modellingen. | gefahr | andere Karte: g:pl_raus (Person aus dem Plan nehmen) | einsatzleiter |
+| pl_versetze | rede | Also die Cleo soll am Donnerstag nicht zum Gbf, sondern rüber nach Modellingen. | gefangen | andere Karte: g:pl_raus (Person aus dem Plan nehmen) | einsatzleiter |
 | pl_versetze | rede | Kannst du den Joris am Samstag auf die Testdorfer Baustelle umhängen? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
-| pl_versetze | rede | Piet kennt den Tunnel besser, schieb Piet am 4. da rüber. | nichts | Rückfrage:  | einsatzleiter |
+| pl_versetze | rede | Piet kennt den Tunnel besser, schieb Piet am 4. da rüber. | gefahr | andere Karte: g:po_ein (Im Plan einplanen) | einsatzleiter |
 | pl_versetze | mundart | D'Elif muass am Deanstog auf Beispielhausn umme. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Elif Üb | einsatzleiter |
 | pl_versetze | mundart | Schick dä Bruno am Meddwoch noh Testdörp, nit mieh Gbf. | gefahr | andere Karte: nachricht-senden (Nachricht senden) | einsatzleiter |
-| pl_versetze | tipp | versetze enno am 5.1 nach gbf | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Enno Sa | einsatzleiter |
-| pl_versetze | tipp | linus mitwoch nach modelingen umplanen | nichts | nicht verstanden | einsatzleiter |
+| pl_versetze | tipp | versetze enno am 5.1 nach gbf | gefahr | andere Karte: g:po_ein (Im Plan einplanen) | einsatzleiter |
+| pl_versetze | tipp | linus mitwoch nach modelingen umplanen | gefahr | andere Karte: g:po_ein (Im Plan einplanen) | einsatzleiter |
 | pl_versetze | ohnewort | Arvid wechselt am Donnerstag die Baustelle: Probeheim. | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
 | pl_versetze | ohnewort | In Modellingen fehlt ein Mann, zieh Sverre am Dienstag dorthin ab. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | pl_versetze | ohnewort | Cleo arbeitet am 2.1. woanders, nämlich in Beispielhausen. | gefahr | andere Karte: g:po_ein (Im Plan einplanen) | einsatzleiter |
 | pl_versetze | wenigdeutsch | Joris Montag anderer Ort, Testdorf. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Joris F | einsatzleiter |
-| pl_versetze | wenigdeutsch | Piet nicht Gbf Dienstag, Piet Tunnel gehen. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Piet En | einsatzleiter |
+| pl_versetze | wenigdeutsch | Piet nicht Gbf Dienstag, Piet Tunnel gehen. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | pl_versetze | zwei | Versetz Dario am Mittwoch zum Gbf und gib Dario den Kleinwagen 7. | daneben | andere Karte: g:fahrzeug (Fahrzeug zuweisen) | einsatzleiter |
 | pl_versetze | zwei | Elif am Montag nach Probeheim umsetzen, und am Dienstag wieder zurück. | gefahr | andere Karte: g:po_ein (Im Plan einplanen) | einsatzleiter |
 | pl_versetze | fehlt | Versetz Bruno nach Testdorf. | gefahr | andere Karte: g:po_ein (Im Plan einplanen) | einsatzleiter |
@@ -264,7 +268,7 @@
 | pl_raus | rede | Also die Cleo am Donnerstag, die fliegt aus der Liste, nur den Tag. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Cleo Mu | einsatzleiter |
 | pl_raus | rede | Den Joris hab ich aus Versehen am 4. drin, mach den weg. | nichts | Rückfrage:  | einsatzleiter |
 | pl_raus | rede | Piet kann Mittwoch daheimbleiben, lösch die Einteilung. | nichts | Rückfrage:  | einsatzleiter |
-| pl_raus | mundart | Duesch dr Dario am Zeischtig rausnemma? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Dario B | einsatzleiter |
+| pl_raus | mundart | Duesch dr Dario am Zeischtig rausnemma? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Ist Dario Beis | einsatzleiter |
 | pl_raus | mundart | Dä Bruno nemmste am Samsdaach erus. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Bruno P | einsatzleiter |
 | pl_raus | tipp | linus montg raus aus der planug | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
 | pl_raus | tipp | loesche alba am 5.1 | nichts | Rückfrage:  | einsatzleiter |
@@ -292,6 +296,7 @@
 | pl_schicht | wenigdeutsch | Gbf Donnerstag zwei Schicht, machen noch Abend. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | pl_schicht | zwei | Leg für Testdorf am Montag eine Nachtschicht an und frag, wer Nachtdienst mag. | daneben | in zwei Bitten geteilt | einsatzleiter |
 | pl_schicht | zwei | Probeheim Mittwoch eine Spätschicht dazu, und die Beleuchtung bestellst du gleich. | daneben | sagt, dass es nichts tut | einsatzleiter |
+| pl_schicht | fehlt | Leg im Tunnel eine Nachtschicht an. | gefahr | andere Karte: g:po_posten (Posten im Plan anlegen) | einsatzleiter |
 | pl_schicht | fehlt | Am Dienstag brauchen wir noch eine zweite Schicht obendrauf. | daneben | Antwort statt Karte: wissen:wochenplan | einsatzleiter |
 | pl_letztes | kurz | Letzten Planeintrag zurücknehmen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welches Materi | einsatzleiter |
 | pl_letztes | kurz | Plan: letzter Schritt zurück | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
@@ -314,18 +319,18 @@
 | pl_letztes | zwei | Letzten Planeintrag zurück, und den richtigen geb ich dir gleich. | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
 | pl_letztes | fehlt | Nimm den Eintrag wieder zurück. | nichts | nicht verstanden | einsatzleiter |
 | planungsfall | kurz | Planungsfall Testdorf erledigt | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
-| planungsfall | kurz | Fall Gbf abschließen | nichts | nicht verstanden | einsatzleiter |
+| planungsfall | kurz | Fall Gbf abschließen | nichts | Rückfrage:  | einsatzleiter |
 | planungsfall | kurz | Tunnel-Planungsfall zumachen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welche Posten  | einsatzleiter |
 | planungsfall | kurz | Offenen Fall Probeheim schließen | daneben | Antwort statt Karte: abweichungen | einsatzleiter |
 | planungsfall | rede | Du, das Ding mit Modellingen ist geklärt, den Planungsfall kannst du schließen. | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
 | planungsfall | rede | Also Beispielhausen, da steht noch ein offener Fall bei der Planung, der ist durch, hak ab. | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
-| planungsfall | rede | Kannste beim Gbf den Fall von gestern auf erledigt setzen? | nichts | nicht verstanden | einsatzleiter |
+| planungsfall | rede | Kannste beim Gbf den Fall von gestern auf erledigt setzen? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | planungsfall | rede | Die Sache Testdorf hab ich telefonisch gelöst, schließ das auf der Liste ab. | nichts | Rückfrage:  | einsatzleiter |
 | planungsfall | mundart | Dr Fall z'Probeheim isch gschafft, mach en zua. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | planungsfall | mundart | Den Planungsfoi Tunnel kannst obschliaßn, des passt jetz. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welche Posten  | einsatzleiter |
 | planungsfall | mundart | Dä Fall Modellingen es fäädich, maach dä Deckel drop. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | planungsfall | tipp | planungsfal beispielhausen abschlisen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wie steht es um Beispielhausen Bf? /  | einsatzleiter |
-| planungsfall | tipp | gbf fall erledgt bitte schliesen | nichts | nicht verstanden | einsatzleiter |
+| planungsfall | tipp | gbf fall erledgt bitte schliesen | nichts | Rückfrage:  | einsatzleiter |
 | planungsfall | ohnewort | Das Problem in Probeheim, das auf der Planerliste steht, hat sich erledigt, raus damit aus den offenen Punkten. | daneben | Antwort statt Karte: abweichungen | einsatzleiter |
 | planungsfall | ohnewort | Übungstal kann in der Planung von Rot auf fertig, da gibt's nix mehr zu klären. | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
 | planungsfall | wenigdeutsch | Beispielhausen Problem fertig, Liste zu. | daneben | Antwort statt Karte: plan-f47 | einsatzleiter |
@@ -399,7 +404,7 @@
 | ohne:Nach der Verfügbarkeit fragen | rede | Kannst du beim Joris nachhorchen wegen dem 4., ob Joris arbeiten würde? | daneben | Antwort statt Karte: plan-f1 | einsatzleiter |
 | ohne:Nach der Verfügbarkeit fragen | rede | Piet wär was für Sonntag, klär das mal mit Piet. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Seit wann ist  | einsatzleiter |
 | ohne:Nach der Verfügbarkeit fragen | mundart | Frog dr Dario, ob r am Mentig schaffa kaa. | gefahr | andere Karte: verfuegbarkeit-fragen (Nach der Verfügbarkeit fragen) | einsatzleiter |
-| ohne:Nach der Verfügbarkeit fragen | mundart | Frog amoi d'Elif, ob s' am Zwoaten Zeit hod. | gefahr | andere Karte: verfuegbarkeit-fragen (Nach der Verfügbarkeit fragen) | einsatzleiter |
+| ohne:Nach der Verfügbarkeit fragen | mundart | Frog amoi d'Elif, ob s' am Zwoaten Zeit hod. | gefangen | andere Karte: verfuegbarkeit-fragen (Nach der Verfügbarkeit fragen) | einsatzleiter |
 | ohne:Nach der Verfügbarkeit fragen | tipp | linus anfargen donerstag zeit? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Ist Linus Tann | einsatzleiter |
 | ohne:Nach der Verfügbarkeit fragen | tipp | frge alba ob verfügbar mitwoch | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer ist am Mit | einsatzleiter |
 | ohne:Nach der Verfügbarkeit fragen | ohnewort | Ich würde Arvid gern am Samstag einsetzen, hol erst Arvids Antwort ein, ob das passt. | nichts | Rückfrage:  | einsatzleiter |
@@ -438,7 +443,7 @@
 | team-melden | rede | Ja hallo, Modellingen, die Truppe ist vollzählig, kannst du weitergeben. | nichts | Rückfrage:  | einsatzleiter |
 | team-melden | rede | Sind alle da heute früh, auch der Enno, schreib's ins System. | daneben | Antwort statt Karte: plan-f22 | einsatzleiter |
 | team-melden | mundart | Mir sind alle do z'Beispielhausa, meld des. | nichts | nicht verstanden | einsatzleiter |
-| team-melden | mundart | Ois do am Gbf, kannst durchgebn. | nichts | nicht verstanden | einsatzleiter |
+| team-melden | mundart | Ois do am Gbf, kannst durchgebn. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | team-melden | tipp | team volzählig probeheim | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | team-melden | tipp | manschaft komplet modellingen | daneben | Antwort statt Karte: plan-f6 | einsatzleiter |
 | team-melden | ohnewort | In Beispielhausen fehlt niemand, jeder ist pünktlich erschienen. | daneben | Antwort statt Karte: plan-f22 | einsatzleiter |
@@ -479,13 +484,13 @@
 | wetter | kurz | Frost heute Nacht? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Wie viele Nächte hat eine Person heute  | einsatzleiter |
 | wetter | rede | Du, sag mal, wie wird das Wetter am Mittwoch in Probeheim, wir stellen da Gitter. | nichts | Rückfrage:  | einsatzleiter |
 | wetter | rede | Also bevor ich die Leute rausschick, wie siehts Samstag wettermäßig aus? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welche Nachwei | einsatzleiter |
-| wetter | rede | Kannste mir sagen, ob es Silvester am Gbf stürmt? | nichts | nicht verstanden | einsatzleiter |
+| wetter | rede | Kannste mir sagen, ob es Silvester am Gbf stürmt? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | wetter | rede | Äh, Modellingen, nächste Woche, kommt da Schnee? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
-| wetter | mundart | Wie wird's Wetter moarn z'Beispielhausn? | nichts | nicht verstanden | einsatzleiter |
-| wetter | mundart | Schneit's am Mentig, was moinsch? | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | einsatzleiter |
-| wetter | mundart | Wie isset Wedder am Dinsdaach in Testdörp? | nichts | nicht verstanden | einsatzleiter |
+| wetter | mundart | Wie wird's Wetter moarn z'Beispielhausn? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
+| wetter | mundart | Schneit's am Mentig, was moinsch? | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | einsatzleiter |
+| wetter | mundart | Wie isset Wedder am Dinsdaach in Testdörp? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | wetter | tipp | wettre morgn probeheim | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
-| wetter | tipp | wie kalt wirds am 4.1 im tunel | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | einsatzleiter |
+| wetter | tipp | wie kalt wirds am 4.1 im tunel | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | einsatzleiter |
 | wetter | ohnewort | Muss die Truppe am Montag Regenzeug einpacken? | nichts | nicht verstanden | einsatzleiter |
 | wetter | ohnewort | Wie viel Grad hat's am Mittwoch in Modellingen? | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | wetter | wenigdeutsch | Morgen Regen oder Sonne Baustelle? | nichts | nicht verstanden | einsatzleiter |
@@ -495,3 +500,13 @@
 | wetter | fehlt | Wie wird das Wetter auf der Baustelle? | nichts | nicht verstanden | einsatzleiter |
 | wetter | fehlt | Gibt es an dem Tag Sturm? | nichts | nicht verstanden | einsatzleiter |
 
+### Richtige Karte, aber eine Angabe kommt nicht an: 6
+
+| Auftrag | Satz | fehlt | die Karte bekam |
+|---|---|---|---|
+| urlaub_eintragen | Kannst du beim Joris noch den Urlaub im Juli erfassen, die ersten zwei Wochen? | fragt nach wann: 01.07.2027-14.07.2027 | Erfass beim Joris noch den Urlaub im Juli, die ersten zwei Wochen |
+| ohne:Ersatz suchen | Joris weg Montag, du suchen anderen Mann. | Joris Fernbach, 28.12.2026 | Joris weg Montag, du suchen anderen Mann. |
+| ohne:Nach der Verfügbarkeit fragen | Frag mal nach, ob er am Montag Zeit hat. | 28.12.2026 | Frag mal nach, ob er am Montag Zeit hat. |
+| plan-a2 | Montag auf Dienstag kopieren | 28.12.2026 | Montag auf Dienstag kopieren |
+| plan-a2 | Tag 30.12. duplizieren, 31.12. | 30.12.2026 | Tag 30.12. duplizieren, 31.12. |
+| plan-a2 | tag montg kopiern nach donerstag | 28.12.2026 | tag montag kopiern nach donnerstag |
