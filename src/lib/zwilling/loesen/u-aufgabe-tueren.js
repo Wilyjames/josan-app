@@ -9,9 +9,16 @@ const glocke = async () => (await import("../../../modules/notifications/reposit
 /** « Leistungsnachweis anfordern: Hanau, Fulda und 3 weitere » */
 export function titelVon(ursache, namen, n) { const l = [...new Set(L(namen))], k = l.slice(0, 3).join(", "); return `${wortFuer(ursache)}${k ? `: ${k}${l.length > 3 ? ` und ${l.length - 3} weitere` : ""}` : n > 1 ? ` (${n})` : ""}`; }
 
+/** Eine Aufgabe über eine Zuteilung nennt, was frei ist : die erste Wahl der Tür, die auch der Knopf der Einsatzleitung fragt. Nur gelesen ; nichts frei oder ungelesen : ohne Vorschlag. */
+async function vorschlaege(wahl, namen, wer) {
+  const l = L(wahl).slice(0, 12); if (!l.length) return ""; const T = (await import("./tueren.js")).ALLE_TUEREN, zeilen = [];
+  for (const [id, q] of l) { try { const r = await T[q]({ dinge: [id], namen: namen[id] ? { [id]: namen[id] } : {} }, wer), w = L(Array.isArray(r) ? r : r && r.wahl)[0]; if (w && w[1]) zeilen.push(`Vorschlag${l.length > 1 && namen[id] ? ` für ${namen[id]}` : ""}: ${w[1]}.`); } catch (e) { console.warn("[zwilling-loesen]", q, e && e.message); } }
+  return zeilen.join("\n");
+}
+
 export const TUEREN = {
-  async aufgabeGeben({ dinge, an, ursache, namen, notiz = "", heute = !!notiz }, wer) {
-    if (!DIENST[an]) return nichts(dinge, "Dafür gibt es keinen Dienst."); const selbst = an === wer.drole, l = [...new Set(L(namen))];
+  async aufgabeGeben({ dinge, an, ursache, namen, notiz: satz = "", heute = !!satz, wahl = null, je = {} }, wer) {
+    if (!DIENST[an]) return nichts(dinge, "Dafür gibt es keinen Dienst."); const notiz = [wahl ? await vorschlaege(wahl, je, wer) : "", satz].filter(Boolean).join("\n"), selbst = an === wer.drole, l = [...new Set(L(namen))];
     const t = await (await koordination()).todoSpeichern({ titel: titelVon(ursache, namen, dinge.length), beschreibung: [notiz, l.length > 3 ? l.slice(0, 60).join("\n") : ""].filter(Boolean).join("\n"), besitzerRolle: an, deadline: berlinTagPlus(berlinTag(wer.jetzt), heute ? 0 : 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) });
     return { getan: dinge, nicht: [], text: selbst ? `In deinen Aufgaben, ${uhr(wer.jetzt)}` : `Aufgabe an ${DIENST[an]}, ${uhr(wer.jetzt)}${t && t.glockeFehler ? ". Der Dienst ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "aufgabeZurueck", args: { id: t.id, dinge } } : null };
   },

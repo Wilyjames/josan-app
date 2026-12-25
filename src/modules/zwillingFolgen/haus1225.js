@@ -39,7 +39,7 @@ export async function duerfen(schritte) {
   const [{ alleLoesungen, darf, loesungMit }, { werJetzt }, { darfPlanen, nurPlaner }] = await Promise.all([import("../../lib/zwilling/loesen/register.js"), import("../../lib/zwilling/loesen/ausfuehren.js"), import("../../lib/zwilling/planungNur1225.js")]), wer = werJetzt(), alle = alleLoesungen();
   const geht = (s) => { const l = alle.find((x) => x.id === s.loesung) || (loesungMit(s.loesung, s.ursache, s.dinge, wer) || {}).loesung; return !!l && darf(l, wer); }; const l = L(schritte);
   // wer wohin geht, entscheidet die Einsatzleitung (planungNur1225.js) : aus der Lösung wird ihre Aufgabe
-  const zu = (s) => { const x = alle.find((y) => y.id === s.loesung); return !darfPlanen(wer.drole) && !!x && nurPlaner(x.porte, wer.schreibRechte || undefined); }; if (l.some((s) => !s.extra && zu(s))) { const g = l.filter((s) => !s.extra && zu(s)).map((s) => ({ ursache: s.ursache, loesung: `aufgabe-${s.ursache}`, dinge: s.dinge, einsatzleitung: true })); return g.every((s) => loesungMit(s.loesung, s.ursache, s.dinge, wer)) ? g : []; }
+  const zu = (s) => { const x = alle.find((y) => y.id === s.loesung); return !darfPlanen(wer.drole) && !!x && nurPlaner(x.porte); }; if (l.some((s) => !s.extra && zu(s))) { const g = l.filter((s) => !s.extra && zu(s)).map((s) => ({ ursache: s.ursache, loesung: `aufgabe-${s.ursache}`, dinge: s.dinge, einsatzleitung: true })); return g.every((s) => loesungMit(s.loesung, s.ursache, s.dinge, wer)) ? g : []; }
   return l.every((s) => s.extra || geht(s)) ? l.filter(geht) : [];
 }
 const satzVon = (l) => l.map((t) => txt(t).replace(/\.$/u, "")).filter(Boolean).join(". ") + ".";
