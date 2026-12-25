@@ -30,7 +30,8 @@ export const HEBUNGEN = Object.freeze({
 });
 /** 25.12. (Concept 1 n° 6) : ein Schritt mit eigenem Schlüssel, der schon ein Rückgängig hat. Nichts wird angehoben, nur der Fund wird vor dem Schreiben neu gelesen wie bei den sieben. Schlüssel AUS : wie gestern. */
 export const FUND_NEU_LESEN = Object.freeze({ "ln.ln.anfordern.lnAnfordern": { schalter: "vernetzung:ln_anfordern_1225", bereich: "ln_anforderung", gleich: ["key"] },
-  "pl.bestaetigung.abwesenheitKonflikt.planungsfallErledigen": { schalter: "vernetzung:konflikt_weg_1225", bereich: "bestaetigung", gleich: ["id"] } });
+  "pl.bestaetigung.abwesenheitKonflikt.planungsfallErledigen": { schalter: "vernetzung:konflikt_weg_1225", bereich: "bestaetigung", gleich: ["id"] },
+  "pl.app.abwesenheitAbgleich.abwesenheitAbgleichen": { schalter: "planung:nur_einsatzleitung_1225", bereich: "bestaetigung", gleich: ["wocheId", "schichtId", "personId"] } });
 const fundVon = (id, lies) => { const h = Object.hasOwn(FUND_NEU_LESEN, id) ? FUND_NEU_LESEN[id] : null; try { return h && lies(h.schalter) === true ? h : null; } catch { return null; } };
 const hebungVon = (id) => (Object.hasOwn(HEBUNGEN, id) ? HEBUNGEN[id] : null);
 
