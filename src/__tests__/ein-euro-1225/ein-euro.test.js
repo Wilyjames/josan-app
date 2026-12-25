@@ -66,6 +66,10 @@ describe("die anderen Schirme gegen die Statistik", () => {
     for (const m of MONATE) { const periode = kostenPeriode("monat", `${m}-15`), t = kostenJeAbteilung({ periode, lesbar: () => true, quellen: quellen2, material: true, geldSichtbar: true });
       for (const z of t.zeilen) { expect(ct(z.betrag), `${m} ${z.rolle}`).toBe(st.alleKosten.filter((k) => von[z.rolle](k) && String(k.datum).slice(0, 7) === m).reduce((a, k) => a + ct(k.betrag), 0)); const auf = abteilungTeile({ k: z.rolle, s: "kosten" }, () => true, { t, quellen: quellen2, periode }); expect(auf.teile.filter((x) => x.wort === "Nicht einzeln belegt"), `${m} ${z.rolle}`).toEqual([]); } }
   });
+  it("Profil ohne Lohnsätze bei Wily : Quartal und Jahr aus den Monaten des Servers, wie der Schirm mit Sätzen", async () => {
+    const { ZEIT_TUEREN } = await import("../../modules/statistik/zeitraumLesen1224.js"), ohne = Object.fromEntries(Object.entries(ablage).filter(([k]) => /^\d{4}-\d{2}$/.test(k))), T = { ...ZEIT_TUEREN, kv: async (k, leer) => (k === "app:stammdaten" ? W.sd : k === "state:lohnsaetze" ? {} : ZEIT_TUEREN.kv(k, leer)), saetze: async () => ({}), arbeit: async () => ({}), arbeitMonate: async () => ohne };
+    const zeiten = ZEITEN.map(([art, anker]) => ({ key: art + anker, art, anker })), z = await zeitraeumeLesen({ zeiten, tueren: T }); zeiten.forEach((x, i) => { expect(z[x.key].ohneLohn, x.key).toBe(false); expect(Math.abs(ct(z[x.key].kosten) - ct(E[i].res.summe.kosten)), x.key).toBeLessThanOrEqual(4); });
+  });
   it("Dokumentation", async () => {
     for (const [i, sp] of [[1, { art: "monat", von: "2026-10-01", bis: "2026-10-31" }], [3, { art: "monat", von: "2026-12-01", bis: "2026-12-31" }], [4, { art: "quartal", von: "2026-10-01", bis: "2026-12-31" }], [5, { art: "jahr", von: "2026-01-01", bis: "2026-12-31" }]]) { const { rent } = await LESER_FUER_TEST.statistik(sp, {}); expect(nur(rent.summe), sp.von).toEqual(nur(E[i].res.summe)); }
   });
