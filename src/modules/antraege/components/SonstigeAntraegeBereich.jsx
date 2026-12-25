@@ -9,7 +9,7 @@ import { tt } from "../../../i18n.js"; import { namenUngelesen } from "../../ver
 import { dateLabel, berlinZeit } from "../../../lib/dates.js"; import { useTauschAutoUmsetzen } from "../../autopilotPlanung/tauschAuto.js";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)
 import { euro, clean } from "../../../lib/format.js";
 import { getFile } from "../../../lib/files.js";
-import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx"; import { TauschGetanTor } from "../../zwillingFolgen/FolgenTor.jsx";   // 25.12 : ce que « … einsetzen » a fait, et son Rückgängig (zwilling:loest_alles_1224 ; AUS : rien)
 import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — décision de la session (audit § F) : Genehmigen / Ablehnen d'un
 // Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
@@ -527,7 +527,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
             <div className="hint antrag-einzeln-hint">{tt(typ === "tausch"
               ? "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung."
               : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung und Lohnbuchhaltung.")}</div>
-            {!offen.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{saGefallen ? tt("Anträge nicht gelesen.") : tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
+            {typ === "tausch" && <TauschGetanTor />}{!offen.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{saGefallen ? tt("Anträge nicht gelesen.") : tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
             <div className="kf-liste" style={{ marginTop: "var(--sp-3)" }}>
               {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} tauschAnwenden={tauschAnwenden} />)}
             </div>

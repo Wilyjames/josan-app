@@ -25,7 +25,7 @@ describe("Der Zwilling löst · Unterkunft, Fahrt, Adresse", () => {
   });
   it("jede Ursache hat einen echten Knopf, nicht nur die Aufgabe ; jede Tür gibt es", () => {
     const k = (u, d) => knoepfeFuer(u, [d], wer).knoepfe.map((x) => x.id); expect(k("bett", { id: ZEILE })[0]).toBe("bett-buchen"); expect(k("aufenthalt", { id: "bett:h1:Bett 1" })[0]).toBe("aufenthalt-ja"); expect(k("fahrt", { id: `ohnefahrt:${di}:Testort Gleis` })[0]).toBe("fahrt-planen");
-    expect(k("adresse", { id: "bedarf:a1:Testort Gleis", grund: "Es fehlt: Startadresse." })[0]).toBe("adresse-person"); expect(k("adresse", { id: "bedarf:a1:Testort Gleis", grund: "Es fehlt: PLZ/Ort der Baustelle." })[0]).toBe("adresse-baustelle");
+    expect(k("adresse", { id: "bedarf:a1:Testort Gleis", grund: "Es fehlt: Startadresse." })[0]).toBe("adresse-person"); expect(k("adresse", { id: "bedarf:a1:Testort Gleis", grund: "Es fehlt: PLZ/Ort der Baustelle." })[0]).toBe("adresse-eintragen"); expect(k("adresse", { id: ZEILE, grund: "Es fehlt: PLZ/Ort der Baustelle." })[0]).toBe("adresse-baustelle");
     for (const l of LOESUNGEN) for (const t of [l.porte, l.kann, l.eingabe && l.eingabe.quelle]) if (t) expect(typeof TUEREN[t], t).toBe("function");
   });
   it("buchen : nur Häuser mit genug Platz ; alle ohne Bett, an ihren Schichttagen ; und zurück", async () => {
