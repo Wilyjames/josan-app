@@ -99,7 +99,7 @@ describe("Q5 · ligne 349 (+137) — une seule échelle, quatre exécutants", ()
     expect(netz.hand && netz.hand.darf).toBe(false);
     expect(await als("chefin", "select public.zwilling_autonomie_lesen() r")).toBe("55000");   // Josan ne lit rien : il dit « Startwert »
     _readFromFuerBank({ [VOLL_HANDELN_SCHALTER]: "an" });
-    expect(autonomieVon("erinnern", { wissen: {} })).toMatchObject({ stufe: 2, gelesen: false });
+    expect(autonomieVon("erinnern", { wissen: {} })).toMatchObject({ stufe: 3, gelesen: false });   // 25.12. (vollHandeln.js, startStufe) : ungelesen heißt « nach deinem Ja », nie « Auto » (4)
     await q("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value", [J(SERVER_AN)]);
   });
 });
