@@ -13,13 +13,13 @@ environ 4 Mo, dont un seul fichier de 2,0 Mo.
 ## Ce qui se passe maintenant
 | Où | Quoi |
 |---|---|
-| Publication, `scripts/deploy-alte-assets.mjs` | reprend les gros fichiers des 12 dernières versions (les petits : 2, comme avant) et écrit pour chacun `<neuf>.von-<empreinte>.br`, la différence (`scripts/lib/asset-delta.mjs`). Environ 5 s par version reprise. |
-| La porte, `workers/assets-tor.js` | `?von=<empreintes>` : rend la différence (`x-josan-delta`), sinon le fichier entier, dans la même réponse. |
-| Le téléphone, `public/sw.js` (`assetHolen`) | dit quelle version il a, refait le fichier neuf, contrôle son empreinte SHA-256, le range. Au moindre écart : le fichier entier, comme avant. |
+| Publication, `scripts/deploy-alte-assets.mjs` | reprend les gros fichiers des 12 dernières versions (les petits : 2, comme avant) et écrit pour chacun `/delta/<neuf>.von-<empreinte>.gz`, la différence (`scripts/lib/asset-delta.mjs`), puis `/delta/liste.json` : ce qui existe. Environ 5 s par version reprise. |
+| Cloudflare | sert la liste et les différences comme de simples fichiers. **Le Worker ne tourne pas** : 0 appel par appareil et par publication (25.12.2026 ; avant, chaque fichier l’appelait : 162 000 appels le 24.12. pour 100 000 permis, puis 429 pour tous). |
+| Le téléphone, `public/sw.js` (`assetHolen`) | lit la liste une fois, demande la différence depuis SA version si elle existe, refait le fichier neuf, contrôle son empreinte SHA-256, le range. Au moindre écart, sur 404, 429, une panne ou une liste qui tarde plus de 3 s : le fichier entier, comme avant. |
 | `src/lib/hartNeuLaden.js` | n'efface plus que les pages ; les fichiers à empreinte ne vieillissent pas. |
 | `scripts/lib/worker-ohne-netz.mjs` | 8 morceaux `motor-teil-0…7`, choisis par le chemin du module : chacun a son nom. |
 
-Le fichier refait est le même à l'octet près : rien ne change dans l'app elle-même. Sans service worker, sans brotli, ou trop en retard : le
+Le fichier refait est le même à l'octet près : rien ne change dans l'app elle-même. Sans service worker, sur un téléphone qui n’ouvre pas gzip lui-même (iPhone avant iOS 16.4), ou trop en retard : le
 fichier entier.
 
 **À partir de quand** : la version qui apporte ce lot se charge encore en entier (l'ancien service worker ne sait pas demander la différence).
@@ -111,8 +111,11 @@ cents octets, et le téléphone du Mitarbeiter tirait 1,7 Mo pour une seule peti
 `geteilt` : 1,10 → 0,69 Mo. Avant le premier écran : 3,2 → 2,6 Mo (Chefin), 2,6 → 2,1 Mo (Mitarbeiter). Hors ligne, l'app s'ouvre ; en tout, le téléphone charge autant qu'avant (5,9 Mo).
 
 Éteindre ce seul découpage : `VITE_PERF_START_KERN_1224=aus` au build. Banc : `src/__tests__/start-kern-1224/`.
+## Le poids, gzip au lieu de brotli 11 (25.12.2026)
+Le téléphone ouvre gzip lui-même ; brotli demandait le Worker. Entre deux constructions du 25.12., 80 gros fichiers changés : 18,95 Mo entiers
+(brotli 4, ce que Cloudflare envoie), 5,73 Mo en différences gzip, 5,01 Mo si c'était brotli 11.
 
 ## Éteindre
-`"ASSETS_DELTA_1224": "aus"` dans les deux `wrangler` : la porte rend toujours le fichier entier. Aucune migration, aucune donnée, aucun droit.
+`"ASSETS_DELTA_1224": "aus"` dans les deux `wrangler` : la publication ne prépare rien, la liste est vide, chaque appareil prend le fichier entier. Aucune migration, aucune donnée, aucun droit.
 
 Bancs : `src/__tests__/start-differenz-1224/`.
