@@ -302,7 +302,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
           ) : null}
         </div>
       ) : null}
-      {!g.rueckfrage && f.loesen && loestAn() ? <div className="ja-rueck" data-anker="assistent.loesen"><Loesungen ursache={f.loesen.ursache} dinge={f.loesen.dinge} druecken={eintrag.loesenJa || undefined} /></div> : !g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
+      {!g.rueckfrage && f.loesen && loestAn() ? <div className="ja-rueck" data-anker="assistent.loesen"><Loesungen ursache={f.loesen.ursache} dinge={f.loesen.dinge} zuerst={(f.loesen.haupt && f.loesen.haupt.id) || undefined} druecken={eintrag.loesenJa || undefined} /></div> : !g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
         <div className="ja-rueck" data-anker="assistent.verfeinern">
           {f.nachfrage || f.ohneWort ? null : <p className="ja-quelle">{tt(f.vorschlagTitel || "Verfeinern")}</p>}
           <div className="ja-chips">
