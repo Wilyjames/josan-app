@@ -12,6 +12,7 @@ import { berlinTag } from "../../lib/dates.js";
 import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { knoepfeFuer, loesungenFuer, loesungMit } from "../../lib/zwilling/loesen/register.js";
 import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
+import { bilanz } from "../../lib/zwilling/bilanz1225.js";
 import DatumFeld from "../DatumFeld.jsx";
 import { einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel } from "./erledigt.js";
 import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
@@ -120,7 +121,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
         <div className="loes fertig" role="status" data-loesen="fertig"><i aria-hidden="true" /><p><b>{fertig.text}</b>{namen.length ? <small>{namen.slice(0, 6).join(", ")}{namen.length > 6 ? ` +${namen.length - 6}` : ""}</small> : null}</p>
           {fertig.zurueck ? <button type="button" className="loes-weg" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button> : null}</div>
         {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
-        {rest.length ? <div className="loes" data-loesen="rest"><Offen nicht={fertig.nicht} dinge={dinge} /></div> : null}
+        {rest.length ? <div className="loes" data-loesen="rest"><p className="loes-w loes-bilanz">{bilanz(fertig).satz}</p><Offen nicht={fertig.nicht} dinge={dinge} /></div> : null}
         {rest.length && rest.length < dinge.length && !klein ? <Loesungen ursache={ursache} dinge={rest} onErledigt={onErledigt} tueren={tueren} /> : null}
       </div>
     );
