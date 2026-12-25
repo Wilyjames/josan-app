@@ -40,6 +40,7 @@ const frage = (kopf, satz, chips = []) => ({ kopf, frage: chips.length ? "Tippe 
 const TUT = (w) => X("trag\\p{L}*|eintragen|leg\\p{L}*|anlegen|setz\\p{L}*|änder\\p{L}*|erfass\\p{L}*|neue[nr]?|korrigier\\p{L}*|gib|nimm|lösch\\p{L}*|notier\\p{L}*|speicher\\p{L}*|falsch|entscheid\\p{L}*").test(w.t) || w.t.split(" ").length < 4;
 const vorne = (f) => ({ ...f, vor: true }), wenW = (satz, wort = "Um wen geht es?") => frage(wort, satz);
 
+export const AMT_HILFE = { X, G25, papier, teile, rolleIm, rest, ohneEnde, fest, KURSE, TEIL, WEG, HER, DOCH };
 /** Diese Karten sind allgemein. Und diese gehören einem anderen Ding (Plan, Lager, Bett, Lohn) : nennt der Satz das Ding hier beim Namen, ist die Karte rechts gemeint. Jede andere Karte bleibt, wie der Satz sie trifft. */
 const ALLGEMEIN = new Set(["aufgabe", "fragen", "nachricht", "wissen", "abwesenheit"]);
 const TAUSCH = Object.freeze({
@@ -239,11 +240,16 @@ const ZEHNER = "zwanzig|dreißig|vierzig", JAHR = new RegExp(`(?:zwanzig|zweitau
 function jahrWort(s) { const m = JAHR.exec(s); if (!m) return s; const n = zahlwort(klein(m[1])); if (!n) return s; const vorn = s.slice(0, m.index).trim(), z = /(\p{L}+te)[nr]?\s+(\p{L}+te)[nr]?$/iu.exec(vorn), mon = z && ORD[klein(z[2])], tag = z && (ORD[klein(z[1])] || zahlwort(klein(z[1]).replace(/s?te$/u, ""))); return mon && tag ? `${vorn.slice(0, z.index)}${String(tag).padStart(2, "0")}.${String(mon).padStart(2, "0")}.${2000 + n}` : `${vorn} ${2000 + n}`; }
 
 /** Der gesagte Satz → der Satz der Karte (Text), eine Frage nach dem Fehlenden ({ kopf, frage, weiter, chips }), oder `null` : nicht von hier. */
+/** Der Satz in Schriftdeutsch und seine Werte. */
+export function amtWerte(q, { welt = null, jetzt = new Date(), drole = null } = {}) {
+  const namen = new Set(maVon(welt).flatMap((m) => klein(txt(m && m.name)).split(/[\s-]+/u))), hoch = (x) => getippt(MUND.reduce((y, [r, z]) => y.replace(r, z), x).replace(/\s+/gu, " ").trim(), namen), dp = /^(\S+\s+\S.*?):\s+(.+)$/u.exec(q), t0 = jahrWort(dp ? `${hoch(dp[1])}: ${dp[2]}` : hoch(q));
+  const w0 = werteImSatz(t0, { welt, jetzt, zurueck: /vorf(?:all|älle)|bewertung/iu.test(t0) }), s = ohneEnde(w0.s), w = { ...w0, t: s, roh: q, drole, text: nach(s) || (w0.grund && !/^(?:hat|war|kam|ist|der|die|das)\b/iu.test(w0.grund) ? w0.grund : "") };
+  return w;
+}
 export function amtSatz(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   const drole = kontext && kontext.drole, q0 = txt(roh).replace(LAUT, "$1"); if (!drole || drole === "mitarbeiter" || !q0 || q0.length > 260 || q0.startsWith("⇢")) return null; const q = gross(q0.replace(BITTE, "").replace(/^(?:bitte(?!\s+\p{Lu}\p{L}+(?:\s+\p{Lu}\p{L}+)?\s+um\s)|also|du|wily)[,\s]+/iu, "").replace(/^(erledigt|fertig|bezahlt|zurückziehen|zurückgezogen):\s+(.+)$/iu, "$2 $1")).replace(BITTE.test(q0) ? /\?\s*$/u : /$^/u, ""); if (FRAGT.test(q) && !/^(?:was\s+sagt|warum\s+es)\s.*(?:frag|trag)|^(?:sind|ist|hat|wer|wessen|welche[srnm]?)\s.*,\s*(?:mach|leg|trag|erinner|den\s+erinner)\p{L}*|^(?:wer|wessen)\s.*erinnerung\s+(?:bekommen|kriegen)|^zeig\s.*\serst\s.*\swieder/iu.test(q) || GESUND.test(q)) return null;
   if (!/vorarbeiter/iu.test(q) && /^(?:leg mir eine aufgabe an|frag (?:die|den|das) \p{L}+|(?:schick|schreib) .{2,60} (?:eine )?nachricht|erinnere mich .{2,40}|weise? .{2,60} (?:eine )?aufgabe zu)\s*:?\s/iu.test(q)) return null;
-  const namen = new Set(maVon(welt).flatMap((m) => klein(txt(m && m.name)).split(/[\s-]+/u))), hoch = (x) => getippt(MUND.reduce((y, [r, z]) => y.replace(r, z), x).replace(/\s+/gu, " ").trim(), namen), dp = /^(\S+\s+\S.*?):\s+(.+)$/u.exec(q), t0 = jahrWort(dp ? `${hoch(dp[1])}: ${dp[2]}` : hoch(q));
-  const w0 = werteImSatz(t0, { welt, jetzt, zurueck: /vorf(?:all|älle)|bewertung/iu.test(t0) }), s = ohneEnde(w0.s), w = { ...w0, t: s, roh: q, drole, text: nach(s) || (w0.grund && !/^(?:hat|war|kam|ist|der|die|das)\b/iu.test(w0.grund) ? w0.grund : "") };
+  const w = amtWerte(q, { welt, jetzt, drole }), s = w.t;
   if (G25.test(s) && !X("trag\\p{L}*|eintragen|setz\\p{L}*|gilt|gültig\\p{L}*|verlänger\\p{L}*|erinner\\p{L}*|schreib\\p{L}*|schick\\p{L}*|forder\\p{L}*|anfordern|mach\\p{L}*|lösch\\p{L}*").test(s)) return null; if (G25.test(s)) return drole === "verwaltung" || C.includes(drole) ? { kopf: "Die G25 und die Tauglichkeit trägt Wily nicht ein und nennt sie in keiner Nachricht.", mehr: ["Das machst du selbst unter „Dokumente“."], frage: "", chips: [] } : null;
   for (const [profile, wenn, satz] of REIHE) { if (!profile.includes(drole) || !wenn(s, w)) continue; const r = satz(w); if (!r) continue; if (typeof r !== "string") return r; if ((satz !== D.massnahme[2] && w.personen.some((n) => !r.includes(n))) || (satz !== D.angabe[2] && w.ort && !r.includes(w.ort))) return null; return r.replace(/\s+/gu, " ").trim(); }
   return null;

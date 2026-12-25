@@ -274,12 +274,13 @@ export function unterwegs(roh, o = {}, folge = false) {   // MA-3 25.12 : « Pro
   const r = unterwegsGanz(roh, o, folge); if (amt && r && r.f && (r.f.saetze || []).some((x) => /^Soll ich\b.*\?$/u.test(txt(x && x.text))) && sagtNicht(roh)) return { klar: true, f: F("Gut, das mache ich nicht", NEIN) }; if (!r || !r.satz) return r; const satz = r.satz.replace(/^([^:]{8,45}:\s+)(?:\1)+/u, "$1"); return satz === r.satz ? r : satz === txt(roh) ? null : { ...r, satz };
 }
 /** Der Satz der Tafel, durch die übrigen Leser geführt, damit er in der Form seiner Karte ankommt ; « ⇢… » und zwei Aufträge (« … Dann … ») gehen unverändert weiter. */
-const kartenId = (b) => (b ? (b.buero && b.buero.id) || b.titel || "" : "");
+/** Welche Karte der Satz bekäme. Der Schirm gibt `ordre` als Ja/Nein und `karte` als Name ; ein Auftrag ohne Bürokarte (Katalog, Nachricht) zählt als allgemein. */
+const kartenId = (z, s) => { const b = z.ordre(s); return b && b !== true ? (b.buero && b.buero.id) || b.titel || "" : (z.karte && z.karte(s)) || (b ? "wissen" : ""); };
 /** K7 25.12 : die Wendungen aus Personal, Dokumenten, Schulung, QM und Audit (voll1224/auftragAmt1225.js) ; nur wenn der Satz wirklich eine Karte ist, und nie, wenn er seine richtige schon hat. */
 /** Der Leser der Büro-Module : eine Frage nur, wo sonst nichts käme ; eine Karte nie an die Stelle einer genauen Karte. */
 function amtNeu(q, z) {
-  const s = amtSatz(q, z); if (!s) return null; const m = mundAmt(q, z), war = kartenId(z.ordre((m && (m.satz || (typeof m === "string" ? m : ""))) || q)); if (typeof s !== "string") return !s.vor && (m || war) ? null : s;
-  const neu = kartenId(z.ordre(s)); if (!neu || (war !== neu && !amtStatt(war, neu))) return null; return war === neu ? (m && (m.satz || typeof m === "string") ? null : imDialekt(q, z.welt) === txt(q) ? { satz: q } : { satz: s }) : { satz: s };
+  const s = amtSatz(q, z); if (!s) return null; const m = mundAmt(q, z), war = kartenId(z, (m && (m.satz || (typeof m === "string" ? m : ""))) || q); if (typeof s !== "string") return !s.vor && (m || war) ? null : s;
+  const neu = kartenId(z, s); if (!neu || neu === "wissen" || (war !== neu && !amtStatt(war, neu))) return null; return war === neu ? (m && (m.satz || typeof m === "string") ? null : imDialekt(q, z.welt) === txt(q) ? { satz: q } : { satz: s }) : { satz: s };
 }
 function ausMundAmt(q, z, o) {
   const am = amtNeu(q, z) || mundAmt(q, z); if (!am) return null; if (am.satz) return { satz: am.satz, zeigt: q, klar: true }; if (typeof am === "object") return { klar: true, f: F(am.kopf, { mehr: am.mehr, frage: am.frage, chips: am.chips, ...(am.weiter ? { weiter: am.weiter } : {}) }) };
