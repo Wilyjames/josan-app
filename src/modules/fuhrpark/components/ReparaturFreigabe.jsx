@@ -7,7 +7,7 @@
 //  La règle vit au magasin (`reparaturFreigabe.js`) ; l'écran ne fait que la montrer.
 // ============================================================
 import { tt } from "../../../i18n.js"; import { fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { darfReparaturFreigeben } from "../reparaturFreigabe.js";
 
@@ -22,10 +22,10 @@ export default function ReparaturFreigabe({ e, drole = "", akteur = "", panneAkt
   const f = e.freigabe;
   const darf = darfReparaturFreigeben(drole);
   const ablehnen = async () => {
-    const a = await frage({ titel: tt("Reparatur ablehnen?"), text: e.kennzeichen || "",
+    const fo = folgeFuer("fz_panne", { fahrzeugId: e.fahrzeugId }, "Ablehnen"), a = await frage({ folgen: fo, titel: tt("Reparatur ablehnen?"), text: e.kennzeichen || "",
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Ablehnen") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
-    return panneAktion(e.id, { panneStatus: "abgelehnt", grund: a.text, akteur });
+    const r = await panneAktion(e.id, { panneStatus: "abgelehnt", grund: a.text, akteur }); if (r !== false) folgeTun(fo); return r;
   };
   const wer = f ? [f.von, wann(f.am)].filter(Boolean).join(" · ") : "";
   if (e.panneStatus === "an_leitung") {
