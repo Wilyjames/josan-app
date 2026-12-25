@@ -1,7 +1,7 @@
 # argv: ziel.tsv N  : viele neue Fassungen je Satz mit Nachbarwörtern, vom Lehrer gelesen
 import sys,os,re,random,collections,time
-ZIEL,N=sys.argv[1],int(sys.argv[2]); S='/tmp/claude-0/s/181550115543/scratchpad/'; ROH=S+'ml/l-7.tsv'; ns={}; sys.argv=['x',ROH,'x','0']; exec(open('lehrer.py').read().split("if __name__")[0],ns)
-t=ns['torch']; F=ns['F']; o=t.load(S+'ml/lehrerW.pt',weights_only=True); m=ns['M'](); m.load_state_dict(o['m'],strict=False); m.eval(); KL=ns['KL']; HM,HB=ns['HM'],ns['HB']; D=ns['D']; ma=ns['ma']; st=ns['st']; bt=ns['bt']; random.seed(23)
+ZIEL,N=sys.argv[1],int(sys.argv[2]); S=os.environ['WERK'].rstrip('/')+'/'; ROH=os.environ['ROH']; ns={}; sys.argv=['x',ROH,'x','0']; exec(open('lehrer.py').read().split("if __name__")[0],ns)
+t=ns['torch']; F=ns['F']; o=t.load(os.environ.get('LEHRER',S+'ml/lehrerW.pt'),weights_only=True); m=ns['M'](); m.load_state_dict(o['m'],strict=False); m.eval(); KL=ns['KL']; HM,HB=ns['HM'],ns['HB']; D=ns['D']; ma=ns['ma']; st=ns['st']; bt=ns['bt']; random.seed(23)
 from wordfreq import top_n_list
 c=collections.Counter(w for _,s in D for w in re.findall(r'[a-zäöüß]{4,}',s.lower())); wl=[w for w in top_n_list('de',45000) if re.fullmatch(r'[a-zäöüß]{4,}',w)]; V=list(dict.fromkeys([w for w,_ in c.most_common()]+wl)); print(len(c),len(V),flush=True)
 def enc(L,pre='query: '):
