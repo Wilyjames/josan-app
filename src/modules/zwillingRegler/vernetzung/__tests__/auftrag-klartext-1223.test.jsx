@@ -8,7 +8,7 @@ import { createElement } from "react";
 import { zeichnen, abbauen, ruhe } from "../../../einsatzsteuerung/__tests__/mod-1111-mini.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import ZwillingAuftraege from "../ZwillingAuftraege.jsx";
-import { klartext, klartextLaden, KLARTEXT_SCHALTER } from "../auftragKlartext.js";
+import { getanKlartext, klartext, klartextLaden, KLARTEXT_SCHALTER } from "../auftragKlartext.js";
 
 const VW = { dokumentTypen: [{ id: "t1", name: "Erste-Hilfe-Schein", kategorie: "qualifikation" }, { id: "t2", name: "Eignung G25", kategorie: "medizinisch" }], dokumentTypenPapierkorb: [{ id: "t3", name: "Alter Typ" }],
   maDokumente: [{ id: "d1", mitarbeiterId: "41", typId: "t1", ablaufAm: "2027-01-05" }, { id: "d2", mitarbeiterId: "41", typId: "t1", ablaufAm: "2029-01-05" }, { id: "d3", mitarbeiterId: "41", typId: "t2" }] };
@@ -36,6 +36,25 @@ describe("klartext", () => {
   it("ne lit que ce que les ordres citent", async () => {
     const p = porten(); await klartextLaden([{ entwurf: { ma: "41" } }], p); expect(p.stamm).toHaveBeenCalledTimes(1); expect(p.verwaltung).not.toHaveBeenCalled();
     const q = porten(); await klartextLaden([{ entwurf: { refId: "1" } }], q); expect(q.stamm).not.toHaveBeenCalled(); expect(q.verwaltung).not.toHaveBeenCalled();
+  });
+});
+
+describe("JUMEAU-2 24.12 : un ordre qui ne porte qu'un id dit sur quoi porte le Ja", () => {
+  const P = () => ({ ...porten(), koordination: vi.fn(async () => ({ todos: [{ id: "t1", titel: "Unterlagen prüfen" }], ziele: [{ id: "z1", titel: "Pünktlich melden" }] })), alle: vi.fn(async () => ({ nachrichten: [{ id: "n1", text: "Treffen um 7 Uhr\nam Tor " + "x".repeat(200) }] })),
+    gruppen: vi.fn(async () => ({ gruppen: [{ id: "g1", name: "Halle 3" }] })), anforderungen: vi.fn(async () => { throw new Error("zu"); }) });
+  const sag = async (geste, entwurf, p = P()) => klartext(entwurf, await klartextLaden([{ geste, entwurf }], p));
+  it("Aufgabe, Ziel, Nachricht, Gruppe : le titre ; rien d'autre n'est lu", async () => {
+    const p = P(); expect(await sag("pl.koordination.aufgabePflegen.aufgabeStatusSetzen", { id: "t1", status: "in_arbeit" }, p)).toBe("Aufgabe: Unterlagen prüfen · Neuer Stand: in Arbeit"); expect(p.alle).not.toHaveBeenCalled(); expect(p.stamm).not.toHaveBeenCalled();
+    expect(await sag("pl.koordination.zielSetzenUndPruefen.zielLoeschen", { id: "z1" })).toBe("Ziel: Pünktlich melden");
+    const n = await sag("km.dispoteam.alleMitarbeiter.alleNachrichtLoeschen", { id: "n1" }); expect(n).toMatch(/^Nachricht: Treffen um 7 Uhr am Tor x+…$/); expect(n.length).toBeLessThan(110);
+    expect(await sag("km.dispoteam.teamGruppe.teamGruppeVerlassen", { gruppe: "g1" })).toBe("Gruppe: Halle 3");
+  });
+  it("« Heute getan » : une Aufgabe effacée garde son nom dans ce que le retour a gardé ; rien à dire = rien", async () => {
+    const a = { geste: "pl.koordination.aufgabePflegen.aufgabeLoeschen", entwurf: { id: "weg-9" }, ergebnis: { wieder: JSON.stringify({ weg: { id: "weg-9", titel: "Alte Liste" } }) } }, k = await klartextLaden([a], P());
+    expect(getanKlartext(a, k)).toBe("Alte Liste"); expect(getanKlartext({ ...a, ergebnis: { wieder: "0b7c" } }, k)).toBe(""); expect(getanKlartext({ ...a, entwurf: { id: "t1" } }, k)).toBe("Aufgabe: Unterlagen prüfen");
+  });
+  it("introuvable ou illisible : la phrase, jamais l'id", async () => {
+    for (const [g, e] of [["pl.koordination.aufgabePflegen.aufgabeLoeschen", { id: "weg-9" }], ["pl.anforderungen.anforderungStellen.anforderungZurueckziehen", { id: "a1" }], ["km.dispoteam.teamGruppe.teamGruppeVerlassen", { gruppe: "g9" }]]) expect(await sag(g, e)).toBe("Welcher Eintrag gemeint ist, steht nicht im Auftrag");
   });
 });
 

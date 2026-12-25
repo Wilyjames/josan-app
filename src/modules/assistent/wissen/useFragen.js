@@ -48,12 +48,13 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
     an,
     welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, nachgelesen: vorrat.nachgelesen, ...(!Array.isArray((w || {}).abweichungen) && vorrat.welt.abweichungen && Array.isArray(vorrat.welt.abweichungen.wert) ? { abweichungen: vorrat.welt.abweichungen.wert } : {}), fragenVorher: (G() || {}).stand || null, ungelesen: fragenUngelesen(w) } : w),
     /** La suite d'une conversation → { satz } | { f } | { geste } | null (une phrase entière, ou la clé éteinte). */
-    folge: (q, o) => (an() && fragenTuer() ? fragenTuer().folgeLesen(q, G(), o) : null),
+    folge: (q, o) => { if (!an() || !fragenTuer()) return null; const uk = vorrat.welt && vorrat.welt.unterkunft && vorrat.welt.unterkunft.wert, haeuser = uk && Array.isArray(uk.liste) ? uk.liste.map((u) => String((u && u.name) || "").trim()).filter(Boolean) : [];   // A5 24.12 : « Und in Haus Rose? » : les maisons lues comptent aussi dans une suite
+      return fragenTuer().folgeLesen(q, G(), haeuser.length && o ? { ...o, woerter: { ...(o.woerter || {}), haeuser } } : o); },
     /** Une phrase part : la question d'avant ne vaut plus, sa réponse à elle arrive. `vergessen` la rend si la phrase n'était pas une question (un ordre) ou n'a pas été comprise. */
     beginnt(q, statt = null) { if (rueck.satz() !== q) rueck.ab(); if (!an() || !fragenTuer() || (statt && G() && G().satz !== statt)) return; if (!wartet || G() !== wartet) davor = G(); stand = null; wartet = fragenTuer().gemerkt(q, null, null); setzen(wartet); },
     vergessen() { if (an() && wartet && G() === wartet) setzen(davor); wartet = null; },
     /** Après un ordre exécuté par Josan : la question suivante lit l'état d'après, pas la lecture d'il y a une minute. */
-    nachAuftrag() { if (vorrat.nachAuftrag) vorrat.nachAuftrag(); },
+    nachAuftrag() { if (vorrat.nachAuftrag) vorrat.nachAuftrag(); void import("../../../data/queryClient.js").then(({ queryClient: q }) => q.invalidateQueries({ queryKey: ["nichtkonformitaeten"] })).catch(() => {}); },   // Z3 24.12 : le registre aussi ; un Mangel eben erfasst manquait dans la réponse suivante (« keine Abweichung offen »)
     antwort(q, f, woerter) { if (!an() || !fragenTuer() || !f || f.folge || (G() && G().satz && G().satz !== q)) return;   // une réponse en retard ne remplace pas la question qui a suivi
       if (!stand && (f.art === "refus" || (f.art === "praezisierung" && !f.kurz))) { this.vergessen(); return; } wartet = null; setzen(fragenTuer().gemerkt(q, stand, f, woerter)); },
     /** La réponse du jumeau arrive par étapes : la question en haut à l'envoi, puis une seule fois avec la première réponse ; après, l'écran ne bouge plus sous le doigt. */

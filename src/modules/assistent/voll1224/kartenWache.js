@@ -3,7 +3,7 @@
 //  Une carte se montre seulement si elle porte ce que la phrase nomme : la personne, l'argent, le jour, et le verbe (löschen, ablehnen, freigeben …).
 //  Sinon pas de carte : une phrase calme dit ce qui a été compris et ce qui manque, et que rien n'est fait. Rien ne s'écrit ici.
 // ============================================================
-import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js";
+import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js";
 
 const worte = (s) => txt(s).split(/[^\p{L}\d'-]+/u).filter(Boolean);
 /** Les personnes dites : nom entier, prénom (aussi au génitif), « Herr/Frau X ». Un prénom porté par plusieurs : l'une d'elles suffit. → [[noms possibles], …] */
@@ -60,8 +60,8 @@ export function kartenLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}
     const selbst = (saetze || []).map(txt).filter(Boolean).at(-1), offen = !/:\s*\S/u.test(selbst), was = txt((((b.entwurf || {}).zeilen || []).find((z) => Array.isArray(z) && z[0] === "Text") || [])[1]);
     if (/\b(?:schick|send|gib|mach)\S*\s+(?:mir|uns)\b|\ban\s+mich\b/iu.test(s)) return { art: "empfaenger", text: `Du willst es selbst bekommen, die Nachricht ginge an ${txt((((b.entwurf || {}).zeilen || []).find((z) => Array.isArray(z) && /^An/u.test(z[0])) || [])[1]) || "jemand anderen"}.` };
     if (SCHICKT.test(selbst) && offen && !/\bdass\b/iu.test(selbst) && SACHE.test(was)) return { art: "sache", text: `Verschicken würde ich nur die Worte „${was.replace(/[.!]+$/u, "")}“, nicht die Sache selbst.` };
-  } else for (const [name, re, ok] of VERB) if (re.test(s) && !ok.test(k) && !(name === "löschen" && /auflös/iu.test(k) && /fahrgemeinschaft|besatzung/iu.test(s))) return { art: "verb", text: `Du sagst „${name}“, gelesen habe ich „${txt(b.titel) || "etwas anderes"}“.` };
-  for (const n of genannte(s, maVon(welt))) if (!n.some((x) => kk.includes(klein(x)) || kk.includes(klein(x).split(/\s+/)[0]))) return { art: "person", text: `Du sprichst von ${n[0].split(/\s+/).length && n.length === 1 ? n[0] : n[0].split(/\s+/)[0]}, davon steht in „${txt(b.titel)}“ nichts.` };
+  } else for (const [name, re, ok] of VERB) if (re.test(s) && !ok.test(k) && !(name === "löschen" && /auflös/iu.test(k) && /fahrgemeinschaft|besatzung|\bfahrt\b/iu.test(s))) return { art: "verb", text: `Du sagst „${name}“, gelesen habe ich „${txt(b.titel) || "etwas anderes"}“.` };
+  for (const n of genannte(s, maVon(welt))) if (!n.some((x) => kk.includes(klein(x)) || kk.includes(klein(x).split(/\s+/)[0]))) return { art: "person", text: `Was mit ${n[0].split(/\s+/).length && n.length === 1 ? n[0] : n[0].split(/\s+/)[0]} passieren soll, habe ich nicht verstanden.` };
   if (/^Wache/u.test(txt(b.titel)) && !/\b(?:wenn|sobald|falls|solange|wache|achte|pass\S*\s+auf|when|if)\b/iu.test(s)) return { art: "verb", text: "Ich hätte mir nur etwas vorgemerkt, gemeldet wäre damit nichts." };
   const Z = zahlen(k); for (const g of betraege(s)) if (!Z.has(g.n)) return { art: "betrag", text: `Den Betrag ${g.wort} finde ich in „${txt(b.titel)}“ nicht wieder.` };
   const T = tmIn(k), D = tage(s, jetzt), heute = berlinTag(jetzt);
@@ -70,6 +70,10 @@ export function kartenLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}
     if (t.vor === "bis" && !D.some((x) => x.tm === t.tm && x.vor === "ab") && new RegExp(`\\bab\\s+(?:dem\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k) && !new RegExp(`\\bbis\\s+(?:zum\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k)) return { art: "tag", text: `Du sagst „bis ${anzeigeTag(t.wort)}“, gelesen habe ich „ab“.` };
   }
   if (/^plan-schreiben/u.test(txt(b.auftrag.id)) && !VERGANGEN.test(s) && !D.some((t) => t.zahl)) { const a = ((b.auftrag.schritte || [])[0] || {}).args || {}, iso = txt(a.iso || (a.zeit && a.zeit.iso)); if (/^\d{4}-\d{2}-\d{2}$/u.test(iso) && iso < heute) return { art: "vorbei", text: `Der ${anzeigeTag(iso)} ist vorbei.` }; }
+  if (/^plan-schreiben/u.test(txt(b.auftrag.id))) for (const x of b.auftrag.schritte || []) {   // « von 22 bis 6 » auf einer Schicht, die von 6 bis 14 läuft : die Karte hätte es verschwiegen
+    const a = (x && x.args) || {}, d = a.zeit && a.zeit.datum, iso = d ? `${d.jahr || heute.slice(0, 4)}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : txt(a.iso); if (a.was !== "plane" || !iso) continue; const u = uhrzeitIm(s), l = u ? uhrzeitDort(welt, iso, a.ort) : [];
+    if (l.length && !l.some((y) => y.von === u.von && y.bis === u.bis)) return { art: "zeit", text: `Die Schicht in ${txt(a.ort)} läuft am ${anzeigeTag(iso)} von ${l[0].von} bis ${l[0].bis} Uhr, nicht von ${u.von} bis ${u.bis} Uhr.` };
+  }
   if (/\b(?:sag|gib|geb)\S*\s+(?!mir\b|uns\b)[^.]*\bbescheid\b/iu.test(s) && !NACHRICHT(b) && !b.zusammen && !/nachricht|bescheid|senden an|weitergeben|aufgabe|anfrage|benachrichtig|informier|gemeldet|melden|erfährt|frage/iu.test(k)) return { art: "bescheid", text: `„${txt(b.titel)}“ würde ich eintragen, aber Bescheid bekäme dabei niemand.` };
   return null;
 }

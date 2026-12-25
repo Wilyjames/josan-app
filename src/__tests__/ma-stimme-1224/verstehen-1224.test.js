@@ -9,7 +9,7 @@ it("was Wily daraus macht, versteht die App auch", () => { const s = [...new Set
 it("« nicht » gilt nur dem Wort daneben", () => {
   const J = { "mir ist übel, ich pack das heute nicht": "Ich bin krank", "ich bin nicht mehr krank": NICHTS, "auto ist nicht kaputt": NICHTS, "flex kaputt, kann nicht arbeiten": "Das Gerät ist kaputt", "ich hab keinen helm": "Ich brauche einen neuen Helm", "ich brauche keinen neuen helm": NICHTS, "kein unfall, nur probealarm": NICHTS, "m-am lovit, nu pot lucra": "Es gab einen Unfall" };
   expect(Object.keys(J).map((q) => [q, maStimme(q)])).toEqual(Object.entries(J));
-  expect(lauf("kein unfall, nur probe alarm gewesen").text).toBe("Gut. Dann melde ich nichts."); expect(lauf("Es gab einen Unfall").text).toMatch(/^Zuerst helfen/u);
+  expect(lauf("kein unfall, nur probe alarm gewesen").text).toBe("Gut. Dann melde ich nichts."); expect(lauf("Es gab einen Unfall").text).toMatch(/^Zuerst helfen/u); expect(lauf("Arbeitsunfall melden").ziel).toBe("g:ma_unfall");   /* Z0 : la touche « Unfall melden » sous le 112 ouvre la carte, elle ne tourne pas en rond */ expect(lauf("adam düştü kafası kanıyor").text).toMatch(/^Zuerst helfen/u);
 });
 it("eine Frage über jemand anderen wird nie zu einer Frage über mich", () => { for (const q of ["wo arbeitet ali morgen", "gdzie jutro robi ali", "ist ali krank", "wann hat ali urlaub"]) { expect([q, verstehen(q)]).toEqual([q, null]); expect([q, meinst(q)]).toEqual([q, null]); } });
 it("nicht sicher : Wily fragt mit zwei Knöpfen, und beide Sätze versteht die App", () => {
@@ -19,7 +19,7 @@ it("nicht sicher : Wily fragt mit zwei Knöpfen, und beide Sätze versteht die A
 });
 it("Krankenschein : das Ende steht im Satz, der Anfang ist heute", () => {
   const l = [["Krankenschein gilt bis 30.12.", "bis 30.12."], ["krankschein foto hier bis 30 dezember", "bis 30.12."], ["bin bis 30.12. krankgeschrieben", "bis 30.12."], ["bin von montag bis mittwoch krank", "von Montag bis Mittwoch"], ["jestem chory do piątku", "bis Freitag"], ["hastayım cumaya kadar", "bis Freitag"], ["je suis malade jusqu'à vendredi", "bis Freitag"], ["sunt bolnav pana vineri", "bis Freitag"], ["i'm sick until friday", "bis Freitag"]];
-  expect(l.map(([q]) => verstehen(q))).toEqual(l.map(([, b]) => `Ich bin krank ${b}`)); for (const q of ["wie lange gilt mein krankenschein", "wo gebe ich den krankenschein ab"]) expect(verstehen(q)).toBe(null);
+  expect(l.map(([q]) => verstehen(q))).toEqual(l.map(([, b]) => `Ich bin krank ${b}`)); for (const [q, b] of [["noch krank, doktor sagt bis dreißig dezember", "30.12."], ["bin krank bis einschließlich zweiten januar", "2.1."], ["krank geschrieben bis 30ten dezember", "30.12."]]) expect(verstehen(q)).toBe(`Ich bin krank bis ${b}`); expect(verstehen("krank bis zum achtundzwanzigsten")).toMatch(/^Ich bin krank bis 28\.\d+\.$/u); expect(verstehen("krank bis zum dreißigsten")).toMatch(/^Ich bin krank bis 30\./u); expect(verstehen("krank bis 14 uhr")).toBe("Ich bin krank"); for (const q of ["wie lange gilt mein krankenschein", "wo gebe ich den krankenschein ab"]) expect(verstehen(q)).toBe(null);
 });
 it("eine Tabelle für Tastatur, Mikrofon und KI", () => {
   for (const l of SPRACHEN6) { expect(wortliste(l).length).toBeGreaterThan(300); expect(Object.keys(BREIT[l]).filter((k) => !Object.hasOwn(BREIT.de, k))).toEqual([]); }

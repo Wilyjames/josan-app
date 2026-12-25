@@ -3,7 +3,7 @@
 import { abschlussPruefung, monatLaeuftNoch, abschliessbarAb } from "../../../../../modules/abschluss/logic.js";
 import { lohnEinsaetzeAus, lohnMonatKonfig, lohnZaehltMarkiert } from "../../../../../modules/lohn/lohnMonatQuelle.js";
 import { statusMapAlle, konstatOffenImMonat } from "../../../../../modules/lohn/logic.js";
-import { statusMapMitIst, statusMapMitAbrechnung, abrechnungGiltAn } from "../../../../../modules/lohn/istGilt.js";
+import { statusMapMitIst, statusMapMitAbrechnung, abrechnungGiltAn } from "../../../../../modules/lohn/istGilt.js"; import { statusMapOhneAbwesende } from "../../../../../modules/lohn/abwesendSofort1224.js";
 import { punktText, schichtBeendet } from "../../../../../modules/abschluss/offen.js";
 import { offeneFaelleImMonat, LOHN_KLAERUNG_STATUS } from "../../../../../modules/lohn/klaerung.js";
 import { lohnSperrenBaustelle } from "../../../../../modules/lohn/lohnSperrenBaustelle.js";
@@ -18,6 +18,7 @@ import { blockDays, niemandVorOrt } from "../../../../woche.js";
 import { UEZ_REFERENZ_STANDARD } from "../../../../lohn.js";
 import { dayDate, isoDay } from "../../../../dates.js";
 import { gleicherName } from "../../../../format.js"; import { datevPnrPruefliste } from "../../../../datevPersonalnr.js"; import { istBuero } from "../../../../einsatzbereich.js";
+import { darfLohnGeld } from "./lohnGeld.js"; import { LOHN_PRUEF_REGELN_STANDARD } from "../../../../../modules/lohn/pruefassistent.js";
 import { satz, zahlWort, zeitraum, wochenIn, wochenUm, plusTage, schichtenIn, inZeit, istOrt, istPerson, datum, tagWort, monatWort, txt, liste, einmal, aktive, stunden, rueckfrage, zeitpunkt } from "../werkzeug.js";
 
 const MONAT = { view: "lohnmonat" }, LOHNZ = { view: "lohn" }, AUTO = { view: "lohnauto" };
@@ -38,7 +39,7 @@ function monatVon(x, alle) {
 const NICHT_HIER = ["belege", "kosten", "lohnpruefung"];
 function lage(x) {
   const P = x.q.lohnPruefung, roh = einsaetzeRoh(x), mk = monatVon(x, roh), weeks = wochenDes(x, mk), data = { weeks, stammdaten: x.sd }, konfig = lohnMonatKonfig(P.konfig, x.heute, x.jetzt.getTime());
-  const statusMap = konfig.nurBestaetigt ? statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, P.conf, P.conf2), P.ist), abrechnungGiltAn() ? P.zeitbefunde : null, data) : null;
+  const statusMap = konfig.nurBestaetigt ? statusMapMitAbrechnung(statusMapMitIst(statusMapOhneAbwesende(statusMapAlle(data, P.conf, P.conf2), data, { antraege: x.q.antraege, freigaben: P.freigaben, abschluesse: P.abschluss, durchfuehrung: P.durchfuehrung, ist: P.ist }), P.ist), abrechnungGiltAn() ? P.zeitbefunde : null, data) : null;
   const einsaetze = lohnZaehltMarkiert(roh, konfig, statusMap), im = einsaetze.filter((e) => imMonat(isoDay(e.date), mk)), je = new Map(im.map((e) => [e.id, e]));
   const istOffen = Object.entries(P.ist).filter(([id, r]) => r && je.has(id) && istUnentschieden({ ist: r, plan: { von: je.get(id).von, bis: je.get(id).bis } })).map(([id]) => je.get(id));
   const nachweisTage = weeks.flatMap((w) => blockDays(w).filter((t) => txt(t.status) !== "Storniert").map((t) => ({ key: `${w.tag}|${t.block}|${t.tag}`, date: dayDate(w.monday, t.tag) })).filter((t) => t.date));
@@ -149,9 +150,21 @@ export const LOHN = {
     },
   },
   "lohn-f8": {
-    titel: "Überstunden im Plan", quelle: "Wochenplan (geplante Stunden ohne Pause)", braucht: ["plan"],
+    titel: "Überstunden im Plan", quelle: "Wochenplan (geplante Stunden ohne Pause), Lohn-Monat (Arbeitszeitkonto)", braucht: ["plan"], gern: ["lohnAzk"],
     leser(x) {
-      if (/azk abweichung/i.test(x.f.text)) return { quelle: "Lohn-Monat (Nachweis, Stundenkonto)", ...satz("Das Stundenkonto jeder Person steht im Lohn-Monat, im Nachweis: Vormonat, Aufbau, Abbau, neuer Stand. Einen Abstand von mehr als 20 Stunden prüft die App heute nicht, weil kein erwarteter Stand eingetragen ist.", [], { ziel: MONAT, grenze: "Ich nenne deshalb keine Zahl. Mit dem Register der Abweichungen hat das Stundenkonto nichts zu tun." }) };   // Z0 24.12 : nie eine falsche Null
+      const K = (x.menu || []).includes("lohnmonat") && darfLohnGeld(x.drole) ? x.q.lohnAzk : null, hh = (v) => `${(Math.round((+v || 0) * 100) / 100).toLocaleString("de-DE")} Std.`;   // A5 24.12 : das Arbeitszeitkonto, wie es der Lohn-Monat rechnet ; nur wer den Lohn-Monat hat, bekommt diese Quelle
+      if (/schichten nach heute/i.test(x.f.text)) { if (!K) return null; const Q = { quelle: "Lohn-Monat (Prüfassistent)" }, l = K.zukunft;   // A5 24.12 : « Nimm die Zukunft aus dem Monat » : der Lohn-Monat rechnet bis heute (lohnMonatKonfig#bisTag)
+        if (!Array.isArray(l)) return { ...Q, ...satz(`${monatWort(K.mk)}: Der Lohn-Monat rechnet nur bis heute, Schichten nach heute zählen noch nicht. Ob trotzdem eine drinsteht, konnte ich gerade nicht prüfen.`, [], { ziel: MONAT }) };
+        return { ...Q, ...satz(l.length ? `${monatWort(K.mk)}: Bei ${zahlWort(l.length, "Person", "Personen")} zählt schon eine Schicht nach heute.` : `${monatWort(K.mk)}: Die Zukunft ist schon draußen. Der Lohn-Monat rechnet nur bis heute, keine Schicht nach heute zählt mit.`, l.map((e) => ({ text: `${e.name}: ${e.text}`, ziel: MONAT })), { ziel: MONAT, max: 20, ...(l.length ? { grenze: "Die Schichten zählen erst, wenn sie vorbei sind. Prüf sie im Wochenplan." } : {}) }) }; }
+      if (/azk abweichung/i.test(x.f.text)) { const S = K && K.stand, Q = { quelle: "Lohn-Monat (Nachweis, Stundenkonto)" }, G = LOHN_PRUEF_REGELN_STANDARD.azkAbweichung;   // Z0 : nie eine falsche Null ; A5 24.12 : der eingetragene Stand gegen den gerechneten (azkStandVergleich1224.js)
+        if (!S || !S.je.length) return { ...Q, ...satz(`Das Stundenkonto jeder Person steht im Lohn-Monat, im Nachweis: Vormonat, Aufbau, Abbau, neuer Stand. ${!S ? "Den Vergleich mit dem eingetragenen Stand konnte ich gerade nicht lesen." : S.eingetragen ? "Der eingetragene Stand ist der erste in der App, es gibt noch keinen gerechneten Stand zum Vergleichen." : `Einen Abstand von mehr als ${G} Stunden kann die App nicht prüfen, weil für ${monatWort(K.mk)} niemand einen Stand von Hand eingetragen hat.`}`, [], { ziel: MONAT, grenze: "Ich nenne deshalb keine Zahl. Mit dem Register der Abweichungen hat das Stundenkonto nichts zu tun." }) };
+        const l = S.je.map((e) => ({ ...e, d: Math.abs(e.eingetragen - e.gerechnet) })).filter((e) => e.d > G).sort((a, b) => b.d - a.d || a.name.localeCompare(b.name));
+        return { ...Q, ...satz(l.length ? `${monatWort(K.mk)}: Bei ${zahlWort(l.length, "Person", "Personen")} weicht das Arbeitszeitkonto mehr als ${G} Stunden ab.` : `${monatWort(K.mk)}: Kein Arbeitszeitkonto weicht mehr als ${G} Stunden ab.`, l.map((e) => ({ text: `${e.name}: eingetragen ${hh(e.eingetragen)}, gerechnet ${hh(e.gerechnet)}`, ziel: MONAT })), { ziel: MONAT, max: 20, grenze: `Verglichen ist der von Hand eingetragene Stand mit dem gerechneten, bei ${zahlWort(S.je.length, "Person", "Personen")}.` }) }; }
+      if (K && Array.isArray(K.zeilen) && (x.f.person || /minus|konto/i.test(x.f.text))) { const wort = monatWort(K.mk), opt = { ziel: MONAT, grenze: "Stunden aus dem Monatsentscheid des Lohn-Monats. Der Monat kann sich noch ändern, solange er nicht abgeschlossen ist." };
+        if (x.f.person) { const z = K.zeilen.find((e) => istPerson(x, e.name, e.maId)); if (!z) return satz(`${wort}: ${x.f.person} hat keine Bewegung auf dem Arbeitszeitkonto.`, [], opt);
+          return satz(`${wort}: Auf dem Arbeitszeitkonto von ${z.name} stehen ${hh(z.nach)}${z.vor !== z.nach ? `, vorher ${hh(z.vor)}` : ""}.`, [{ text: `Soll ${hh(z.soll)}, gearbeitet ${hh(z.ist)}${z.defizit > 0 ? `, das sind ${hh(z.defizit)} unter dem Soll` : ""}`, ziel: MONAT }, ...(z.aufbau > 0 ? [{ text: `Aufbau in diesem Monat: ${hh(z.aufbau)}`, ziel: MONAT }] : []), ...(z.abbau > 0 ? [{ text: `Aus dem Konto bezahlt: ${hh(z.abbau)}`, ziel: MONAT }] : []), ...(z.ausgezahlt > 0 ? [{ text: `Ausgezahlt aus dem Vormonat: ${hh(z.ausgezahlt)}`, ziel: MONAT }] : [])], opt); }
+        if (/minus/i.test(x.f.text)) { const l = K.zeilen.filter((e) => e.defizit > 0).sort((a, b) => b.defizit - a.defizit || a.name.localeCompare(b.name)); return satz(l.length ? `${wort}: ${zahlWort(l.length, "Person liegt", "Personen liegen")} unter dem Soll.` : `${wort}: Niemand liegt unter dem Soll.`, l.map((e) => ({ text: `${e.name}: ${hh(e.defizit)} unter dem Soll, Konto ${hh(e.nach)}`, ziel: MONAT })), { ...opt, max: 20 }); }
+        const l = K.zeilen.filter((e) => e.nach !== 0 || e.vor !== 0).sort((a, b) => b.nach - a.nach || a.name.localeCompare(b.name)); return satz(l.length ? `${wort}: ${zahlWort(l.length, "Person hat", "Personen haben")} Stunden auf dem Arbeitszeitkonto.` : `${wort}: Auf keinem Arbeitszeitkonto stehen Stunden.`, l.map((e) => ({ text: `${e.name}: ${hh(e.nach)}`, ziel: MONAT })), { ...opt, max: 20 }); }
       if (/minus/i.test(x.f.text)) return satz("Minusstunden stehen auf dem Stundenkonto jeder Person, im Lohn-Monat. Ich rechne sie hier nicht zusammen.", [], { ziel: MONAT });
       const z = zeitraum(x.f, "monat"), grenze = `Gerechnet aus dem Plan: Stunden über ${UEZ_REFERENZ_STANDARD} je Schicht, ohne Pause. Die abgerechneten Überstunden stehen im Lohn-Monat.`;
       if (x.f.person) return satz(`Überstunden und Stundenkonto einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });

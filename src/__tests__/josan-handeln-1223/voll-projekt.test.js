@@ -1,5 +1,5 @@
 // JOSAN HANDELN 12 (24.12.2026) — Projekte und Leistungsnachweise : anlegen, abschließen, Nachtrag, Kundentermin, LN einer Woche. Vraies portes, monde inventé.
-import { it, expect, vi, beforeEach } from "vitest";
+import { it, expect, vi, beforeEach } from "vitest"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const KARTE = {};
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
@@ -17,7 +17,7 @@ const { SMART_KATALOG } = await import("../../lib/smart/katalog.js");
 const { alsBefehl } = await import("../../lib/assistent/hoeflich1224.js");
 const { isoWeek } = await import("../../lib/dates.js");
 
-const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10); const de = (iso) => iso.split("-").reverse().join(".");
+const JETZT = new Date(); const T = (n) => berlinTagPlus(berlinTag(JETZT), n); const de = (iso) => iso.split("-").reverse().join(".");
 const MA = [{ id: "m1", name: "Max Muster" }, { id: "m2", name: "Erika Beispiel" }];
 const mo = (() => { let d = T(14); while (new Date(`${d}T12:00:00Z`).getUTCDay() !== 1) d = new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(0, 10); return d; })();
 const KW = isoWeek(new Date(`${mo}T12:00:00Z`)); const sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d));
@@ -35,7 +35,8 @@ beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(fals
 it("les phrases du catalogue ont leur geste et demandent ce qui manque ; AUS : rien ; une question n'est pas un ordre", async () => {
   const satz = (id) => SMART_KATALOG.find((e) => e.id === id).satz;
   for (const [id, g] of [["pro-a2", "projektneu"], ["pro-a3", "projektab"], ["pro-a4", "kundentermin"], ["pro-a5", "nachtrag"], ["ln-a1", "lnbereit"]]) { const b = await karte(satz(id)); expect(b && b.buero && b.buero.id, id).toBe(g); expect(b.blockiert, id).toBe(true); expect(grund(b), id).toContain("Zum Beispiel"); }
-  for (const s of ["Wer schließt die Baustelle Hanau ab?", "Wie viele Nachträge gibt es für Hanau?", "Schließ die Abweichung auf der Baustelle Hanau ab", "Lege die Baustelle Hanau im Wochenplan an", "Welche Leistungsnachweise fehlen?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M }), s).toBeNull();
+  for (const s of ["Wer schließt die Baustelle Hanau ab?", "Wie viele Nachträge gibt es für Hanau?", "Lege die Baustelle Hanau im Wochenplan an", "Welche Leistungsnachweise fehlen?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M }), s).toBeNull();
+  expect(bueroBefehl("Schließ die Abweichung auf der Baustelle Hanau ab", { welt: WELT, kontext: M }).buero.id).toBe("nk-schliessen");   // Z3 24.12 : die Abweichung, nicht das Projekt
   expect(alsBefehl("Kannst du bitte die Baustelle Hanau abschließen?")).toMatch(/^Schließ die Baustelle Hanau ab/u);
   delete KARTE["josan:zwilling_eins_1223"]; expect(bueroBefehl(satz("pro-a3"), { welt: WELT, kontext: M })).toBeNull();
 });

@@ -165,20 +165,29 @@ export async function materialRechnen(ausgabe, { standVon = null, werkzeugeVon =
 async function nachherRechnen(roh, { woche, alt, neu, ohne = [] }, offeneIds, jetzt) {   // `ohne` : des absences pour la recherche seule (qui veut rendre sa Schicht ne la reprend pas)
   const [EI, SK, TL, KG, MO] = await Promise.all([import("../planspiel1215/host/plan1222/simkern/eingang.js"), import("../planspiel1215/host/plan1222/simkern/index.js"),
     import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../planspielFassung/direkt/teile/motoren.js")]);
-  const mit = async (w1, opt = null, ev = []) => {
+  // sans événement daté, le moteur s'arrête au dimanche de CETTE semaine : la semaine du geste doit être dans sa fenêtre, sinon « rien ne manque » (vu au banc le 25.12.)
+  const { isoDay, dayDate } = await import("../../lib/dates.js"), bis = isoDay(dayDate((neu || alt || {}).monday, 6)), mit = async (w1, umfang = null, ev = []) => { const opt = { ...(ISO.test(bis) ? { bis } : {}), ...umfang };
     const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke({ ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? w1 : w)) }, jetzt), katalog: KG.default || KG, jetzt });
     const r = await imHintergrund(EIN, ev, { opt }); if (r) return r;
-    await new Promise((ok) => setTimeout(ok, 0)); return SK.rechnen(EIN, ev, opt || {});
+    await new Promise((ok) => setTimeout(ok, 0)); return SK.rechnen(EIN, ev, opt);
   };
   const vor = await mit(alt), nach = await mit(neu), ids = offeneIds(vor, nach);
   return { vor, nach, r: ids.length ? await mit(neu, { umfang: ids }, ohne) : null, stand: { ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === woche ? neu : w)) }, titelVon: MO.optionsTitel };
 }
 /** L'état que l'app a lu, avec ses véhicules, lits et trajets. Pas lu : null. */
-async function standLesen(standVon) {
+export async function standLesen(standVon) {
   const [AS, ZF] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../../lib/v2Zufuhr.js")]);
   if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
   const roh = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden);
   return roh && Array.isArray(roh.weeks) ? roh : null;
+}
+/** « Der Zwilling löst » (ersatzLoesen.js) : la meilleure solution pour CES Schichten (`ids`), telles que le plan est, avec les absences connues (`ereignisse`). Un seul calcul : `r.woche` dit ce qui manque, `r.optionen` les chemins. */
+export async function sucheFuer(roh, { ids, ereignisse = [], anzahl = 3, bis = "" }, jetzt) {
+  const [EI, SK, TL, KG, MO] = await Promise.all([import("../planspiel1215/host/plan1222/simkern/eingang.js"), import("../planspiel1215/host/plan1222/simkern/index.js"),
+    import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../planspielFassung/direkt/teile/motoren.js")]);
+  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(roh, jetzt), katalog: KG.default || KG, jetzt }), ev = mitPersonId(ereignisse, roh), opt = { umfang: ids, anzahl, ...(bis ? { bis } : {}) };   // `bis` : le dernier jour cherché, sinon la fenêtre s'arrête à cette semaine
+  let r = await imHintergrund(EIN, ev, { opt }); if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev, opt); }
+  return { r, stand: roh, titelVon: MO.optionsTitel };
 }
 /** « Jour copié » : ce que la copie laisse ouvert, et ce qui le comblerait (sicht.js#kopieSicht).
  *  @param k { woche, alt, neu, zellen } : la semaine avant et après le geste, les cases copiées
@@ -210,6 +219,25 @@ export async function tauschRechnen(antrag, { standVon = null, sperre = null, fe
   const e = await nachherRechnen(roh, { woche: txt(alt.tag), alt, neu, ohne }, (vor, nach) => SI.nachherOffen(vor, nach).map((x) => x.schichtId), jetzt);
   const sicht = SI.tauschSicht(e.vor, e.nach, `${txt(alt.tag)}|${ref.block}|${ref.tag}`, { wer: ma.name, gesperrt: !!zu, r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
   return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon, datum: ohne.length ? ohne[0].von : "", ziel: { name: ma.name, id: txt(ma.id) }, ...(zu ? { gesperrt: true } : {}) } : null;
+}
+/** « Zur selben Zeit auf zwei Baustellen » (lib/planung/zweiOrte1224.js) : deux essais, chacun sur une COPIE : la personne reste sur l'une, sa place sur l'autre se libère ces jours-là, et le moteur cherche
+ *  qui peut la prendre (jamais elle-même). Gardé : l'essai qui laisse le moins d'heures ouvertes ; à égalité, la première Schicht de la journée reste. Rien n'est écrit.
+ *  @param g une groupe de zweiOrteGruppen()  @returns {{ sicht, r, stand, titelVon, bleibt, frei, tage }} | null */
+export async function zweiOrteRechnen(g, { standVon = null, jetzt = Date.now(), geld = false } = {}) {
+  const [SI, SK, { tagDerSchicht }] = await Promise.all([import("./sicht.js"), import("../../lib/schichtKern.js"), import("./kette.js")]), roh = await standLesen(standVon); if (!roh || !g || !g.liste.length) return null;
+  const versuch = async (frei, bleibt) => {
+    const alt = roh.weeks.find((w) => w && txt(w.tag) === g[frei].weekTag); if (!alt) return null;
+    const neu = structuredClone(alt), ids = [];
+    for (const k of g.liste) {
+      const s = k[frei], c = ((((neu.blocks || [])[s.block] || {}).pers || [])[s.pi] || { perDay: [] }).perDay[s.tag]; if (!c || SK.effektiveZelle(c).name !== k.name) return null;   // la semaine a changé entre-temps
+      Object.assign(c, { gemeldet: "", maId: "", abgerechnet: "", abMaId: "" }); ids.push(s.id);
+    }
+    // pas d'absence à dire : elle est occupée sur l'autre à la même heure, le moteur ne la propose donc pas ; une absence rouvrirait aussi la place qu'elle garde
+    const e = await nachherRechnen(roh, { woche: g[frei].weekTag, alt, neu }, () => ids, jetzt), sicht = SI.zweiOrteSicht(e.nach, ids, { r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
+    return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon, bleibt: g[bleibt], frei: g[frei], tage: ids.map((id) => tagDerSchicht(id, roh.weeks)) } : null;
+  };
+  const a = await versuch("b", "a"), b = a && a.sicht.rest === 0 ? null : await versuch("a", "b");
+  return !a ? b : !b || a.sicht.rest <= b.sicht.rest ? a : b;
 }
 /** Le prix d'une nuit de la maison (standardwerte), ou null : pas lu, pas réglé, clé éteinte. Jamais 0. */
 export async function bettJeNacht() {

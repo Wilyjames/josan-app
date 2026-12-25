@@ -78,7 +78,8 @@ export const AKTION_LABEL = {
   // après le oui de l'Einsatzleitung (`lib/assistent/geste.js`).
   assistent_anfrage_gesendet: "Assistent: Verfügbarkeit angefragt", assistent_auftrag_zurueckgenommen: "Assistent: Auftrag zurückgenommen",   // S2-HANDELN (23.12)
   aufgabe_organisation_zurueckgezogen: "Organisation der Aufgabe zurückgezogen",
-  aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben",
+  aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben", aufgabe_zurueckgestellt: "Aufgabe zurückgestellt (Rückgängig)", ziel_zurueckgestellt: "Ziel zurückgestellt (Rückgängig)", bericht_zurueckgestellt: "Bericht zurückgestellt (Rückgängig)", entscheidung_zurueckgestellt: "Entscheidung zurückgestellt (Rückgängig)",   // JUMEAU-2 24.12 : koordination/rueckweg1224.js
+  bestaetigung_zurueckgestellt: "Bestätigung der Woche zurückgestellt (Rückgängig)", whatsapp_rueckmeldung_zurueckgestellt: "Rückmeldung gilt wieder (Rückgängig)", planungs_fall_wieder_offen: "Planungsfall wieder offen", fall_antwort_wiederhergestellt: "Antwort im Steuerfall gilt wieder", nachtrag_zurueckgestellt: "Nachtrag einen Schritt zurück (Rückgängig)", plan_konflikt_wieder_offen: "Gleichzeitige Planänderung wieder offen",
   backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
   // 16.09.2026 — le catalogue des fonctions se règle dans les Stammdaten ;
   // une fonction qui entre ou sort du catalogue est un acte d'exploitation.
@@ -313,6 +314,7 @@ export const AKTION_LABEL = {
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
+  mitgeteilt: "Mitgeteilt",
   belegverlust: "Beleg verloren gemeldet",
   belegverlust_gemeldet: "Belegverlust vom Mitarbeiter gemeldet", // 13.11.2026 · T04, maNachtraeglich.belegVerlustMelden
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LES SIX CODES DU
@@ -858,7 +860,7 @@ export const AKTION_LABEL = {
   // quelle ligne du formulaire cette personne occupe, et elle se lit sur un
   // document facturé. La trace porte la lettre, pas le nom (n°... le Verlauf
   // se lit par des profils qui n'ont pas à voir qui était là).
-  schicht_lnw_buchstabe_geaendert: "LNW-Buchstabe einer Person geändert", ausfall_vor_ort: "Ausfallschicht: war vor Ort", lohnpfaendung_angelegt: "Pfändung angelegt", lohnpfaendung_geaendert: "Pfändung geändert", lohnpfaendung_beendet: "Pfändung beendet",
+  schicht_lnw_buchstabe_geaendert: "LNW-Buchstabe einer Person geändert", ausfall_vor_ort: "Ausfallschicht: war vor Ort", lohnpfaendung_angelegt: "Pfändung angelegt", lohnpfaendung_geaendert: "Pfändung geändert",
   // La copie d'une consigne sur d'autres jours est un acte À PART : elle
   // touche d'autres cellules que celle qu'on avait sous les yeux.
   schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",

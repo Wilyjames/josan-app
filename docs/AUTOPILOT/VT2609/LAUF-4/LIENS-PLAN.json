@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T21:19:14.924Z",
+ "erzeugtAm": "2026-12-24T23:32:24.528Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -194461,7 +194461,7 @@
    ],
    "gestesCompte": 2,
    "definiEn": [
-    "src/lib/backup.js:875"
+    "src/lib/backup.js:876"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -202267,7 +202267,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2085"
+    "src/modules/lohn/components/LohnBereich.jsx:2086"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -202300,7 +202300,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2015"
+    "src/modules/lohn/components/LohnBereich.jsx:2016"
    ],
    "parCeQuElleAppelle": [
     "PAUSE_DEF",
@@ -202338,7 +202338,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2000"
+    "src/modules/lohn/components/LohnBereich.jsx:2001"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",
@@ -202431,7 +202431,7 @@
    "definiEn": [
     "src/modules/notifications/repository.js:319",
     "src/modules/notifications/repository.js:1657",
-    "src/modules/notifications/repository.js:2114"
+    "src/modules/notifications/repository.js:2162"
    ],
    "appelleRpc": [
     "push_geraet_austragen"
@@ -209489,7 +209489,7 @@
    "definiEn": [
     "src/modules/notifications/repository.js:323",
     "src/modules/notifications/repository.js:1639",
-    "src/modules/notifications/repository.js:2116"
+    "src/modules/notifications/repository.js:2164"
    ],
    "appelleRpc": [
     "push_geraet_eintragen"
@@ -216509,7 +216509,7 @@
    "definiEn": [
     "src/modules/notifications/repository.js:330",
     "src/modules/notifications/repository.js:1685",
-    "src/modules/notifications/repository.js:2118"
+    "src/modules/notifications/repository.js:2166"
    ],
    "appelleRpc": [
     "push_probe_anfordern"
@@ -217056,7 +217056,7 @@
    ],
    "gestesCompte": 5,
    "definiEn": [
-    "src/modules/notifications/repository.js:2071"
+    "src/modules/notifications/repository.js:2119"
    ],
    "parCeQuElleAppelle": [
     "hinfaelligeMeldungIds"
@@ -217078,7 +217078,7 @@
    "definiEn": [
     "src/modules/notifications/repository.js:316",
     "src/modules/notifications/repository.js:1649",
-    "src/modules/notifications/repository.js:2113"
+    "src/modules/notifications/repository.js:2161"
    ],
    "appelleRpc": [
     "glocke_lesestand"

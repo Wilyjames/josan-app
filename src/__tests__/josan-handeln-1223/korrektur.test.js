@@ -25,6 +25,10 @@ describe("la correction d'un ordre qui attend son « Ja »", () => {
     expect(k("Ich möchte die Schicht am Montag mit Timo Beispiel tauschen", "ich habe einen Arzttermin", "Warum möchtest du tauschen? …")).toBe("Ich möchte die Schicht am Montag mit Timo Beispiel tauschen, weil ich habe einen Arzttermin"); expect(k("Melde eine Abweichung in Hanau", "Die Absperrung fehlt", "Was ist passiert? …")).toBe("Melde eine Abweichung in Hanau: Die Absperrung fehlt");
     expect(k("Melde meine Ist-Zeiten für heute", "7 bis 15:30", "Von wann bis wann hast du gearbeitet? …")).toBe("Melde meine Ist-Zeiten für heute: 7 bis 15:30"); expect(k("Beantrage Urlaub", "vom 11.01. bis 15.01.", "Von wann bis wann? …")).toBe("Beantrage Urlaub vom 11.01. bis 15.01.");
   });
+  it("« Und Dario Beispiel auch » : le même ordre, avec cette personne en plus (A5, 24.12.)", () => {
+    expect(k("Setz Timo Beispiel morgen in das Auto von Max Muster", "Und Dario Beispiel auch")).toBe("Setz Timo Beispiel und Dario Beispiel morgen in das Auto von Max Muster"); expect(k("Setz Timo Beispiel morgen in das Auto von Max Muster", "Dario Beispiel auch")).toBe("Setz Timo Beispiel und Dario Beispiel morgen in das Auto von Max Muster");
+    expect(k("Setz Timo Beispiel morgen in das Auto von Max Muster", "Und Timo Beispiel auch")).toBe(null); expect(k("Setz Timo Beispiel morgen in das Auto von Max Muster", "Und was ist mit Hanau")).toBe(null);
+  });
   it("« nein, lass das » referme ; une autre phrase, une question, un ordre déjà fait : rien", () => {
     expect(k("Melde mich krank", "nein, lass das")).toBe("NEIN"); for (const q of ["am Freitag", "nein, das ist alles ganz anders gemeint", "Wer arbeitet am Freitag?", "Nein, wer ist am Freitag da?", "Zeig mir den Plan"]) expect(k("Bestätige meine Schicht am Montag", q)).toBe(null);
     expect(korrigiert("nein, am Freitag", { ...auf("Bestätige meine Schicht am Montag"), stand: "lauf" }, { welt })).toBe(null); expect(k("Bestätige meine Schicht am Freitag", "nein, am Freitag")).toBe(null);

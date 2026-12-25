@@ -3,7 +3,7 @@
 // Lecture de la clôture : Un cas de Klärung n'apporte que son numéro, sa personne et son mois, jamais son texte.
 import { leseFehlerFuer } from "../../../../lib/leseFehler.js";
 import { frischGelesen } from "../../../../lib/storage.js";
-import { kv } from "./grund.js";
+import { kv } from "./grund.js"; import { abwesendSofortAn } from "../../../lohn/abwesendSofort1224.js";
 
 import { ansichtenVon } from "../../../../lib/roles.js";
 import { darfLohnGeld } from "../../../../lib/assistent/wissen/fragen/leser/lohnGeld.js";
@@ -30,7 +30,7 @@ export const QUELLEN = {
       ...["state:conf", "state:conf2", "state:ist", "state:anwesen", "state:durchfuehrung", "state:zeitbefunde", "state:lohnkonfig", "state:ln"].map((k) => kv(k, {})), lohnKlaerungRepository.liste(), abschlussRepository.list()]);
     if (![conf, conf2, ist, anwesen, durchfuehrung, zeitbefunde, konfig, lnState].every(O) || !Array.isArray(faelle) || !O(monate) || ["state:lohnklaerung", "state:monatsabschluss"].some((k) => leseFehlerFuer(k) || !frischGelesen(k))) return null;
     return {
-      conf, conf2, ist, anwesen, durchfuehrung, zeitbefunde, konfig, lnState,
+      conf, conf2, ist, anwesen, durchfuehrung, zeitbefunde, konfig, lnState, ...(abwesendSofortAn() ? { freigaben: ((await kv("state:verwaltung", {})) || {}).urlaubFreigaben || null } : {}),
       klaerungen: faelle.filter(Boolean).map((f) => ({ id: f.id, nummer: f.nummer || "", name: f.name || "", monat: f.monat || "", status: f.status || "", verworfen: !!f.verworfen })),
       abschluss: Object.fromEntries(Object.entries(monate).map(([m, a]) => [m, { status: (a && a.status) || "", geschlossenAm: (a && a.geschlossenAm) || "", erzwungen: !!(a && a.erzwungen) }])),
       konstatPflicht: schalterAn(KONSTAT_PFLICHT_SCHALTER) === true, lnNachBox: lnVorbereitetNurAufWunsch() === true,
@@ -65,5 +65,12 @@ export const QUELLEN = {
       return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), abzugJe: je(A), uezStd: uezStd(A), zuschlaege: Object.values(A.zuschlaege || {}).filter((z) => z && (+z.h || +z.eur)).map((z) => ({ name: String(z.name || ""), h: +z.h || 0, eur: Math.round((+z.eur || 0) * 100) / 100 })), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), jeOrt: jeOrt(r.rows || []), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
     const saetze = await stundensaetze(drole, B.sd);
     return { mk, vor, saetze, jetzt: monat(mk), davor: monat(vor), frueherFehlt: planWochenFehlen([]) };
+  },
+  /** A5 24.12 · das Arbeitszeitkonto des Monats, die Zeilen des Monatsentscheids (Lohn-Monat) : Stunden, kein Betrag. Nur für ein Profil mit dem Lohn-Monat. */
+  async lohnAzk(ctx, f) {
+    const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;
+    const { mk } = lohnGeldMonate(f), { lohnKetteLesen } = await import("../../../lohn/kette1223/lesen.js"), D = await lohnKetteLesen({ monat: mk, profil: drole });
+    if (!D || D.darf === false || D.planFehlt || D.planFrueher || !Array.isArray(D.azk)) return null; const n = (v) => Math.round((+v || 0) * 100) / 100;
+    const st = D.azkStand; return { mk, zukunft: Array.isArray(D.anomalien) ? D.anomalien.filter((a) => a && a.typ === "zukunft_gezaehlt").map((a) => ({ name: String(a.name || ""), text: String(a.text || "") })) : null, stand: st ? { eingetragen: st.eingetragen, ohneGeschichte: st.ohneGeschichte, je: [...st.je].map(([maId, z]) => ({ maId, name: z.name, eingetragen: n(z.eingetragen), gerechnet: n(z.gerechnet) })) } : null, zeilen: D.azk.filter(Boolean).map((z) => ({ maId: String(z.maId || ""), name: String(z.name || ""), soll: n(z.soll), ist: n(z.ist), defizit: n(z.defizit), vor: n(z.saldoVor), nach: n(z.neu), aufbau: n(z.aufbau), abbau: n(z.abbau), ausgezahlt: n(z.ausgezahlt), einbehalten: n(z.einbehalten) })) };
   },
 };

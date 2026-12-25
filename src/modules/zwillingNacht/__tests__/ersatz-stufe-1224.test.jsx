@@ -298,14 +298,55 @@ describe("⑥ le délai suit le début de la Schicht (COORD, 24.12. 20:15)", () 
   it("la Lage : devant « Bei dir », la plus proche d'abord, seulement au niveau 4 et sans ordre en cours", async () => {
     const schon = { gelesen: true, plaene: [plan], stand: { weeks: [WOCHE], ...STANDW } };
     expect(eiltAus(schon, { jetzt: spaet.jetzt }).map((x) => x.eilt.length)).toEqual([1]); expect(eiltAus(schon, { jetzt: B - 40 * h })).toEqual([]); expect(eiltAus(null)).toEqual([]);
-    const l = await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T() }); expect(l.length).toBe(1); expect(l[0].wer).toBe("Person eins"); expect(l[0].satz).toMatch(/heute um 14:00 Uhr/);
+    const l = await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T() }); expect(l.length).toBe(1); expect(l[0].wer).toBe("Person eins"); expect(l[0].satz).toMatch(/heute um 14:00 Uhr/); expect(l[0].ersatz).toHaveLength(1); expect(l[0].ersatz[0]).toMatch(/^Person \S+ springt ein · .*14–/);
     expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([], 3) })).toEqual([]);
     expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([{ schluessel: `ersatz:${E.weekTag}:0:1:2:p2` }]) })).toEqual([]);
-    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
+    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(html).toContain("springt ein"); expect(html).toContain(">Ansehen<"); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
   });
   it("aucun poste ouvert à temps : jamais écrit après le début de la Schicht", async () => {
     const H = hand(), f = await ersatzTun(E, { hand: H, stand: STANDW, woche: WOCHE, jetzt: B + 1 }).catch((x) => x);
     expect(f.message).toBe(NICHT_GESCHRIEBEN.begonnen); expect(H.handPlan).not.toHaveBeenCalled();
     expect(await ersatzTun(E, { hand: H, stand: STANDW, woche: WOCHE, jetzt: B - h })).toEqual({ ketteId: "k-77" });
+  });
+});
+
+// Lot 6f (MA-TELEFON, ordre du Chef de 23:08) : le bouton doré nomme la personne et agit ; « Ansehen » passe en second.
+describe("la carte « Ersatz jetzt entscheiden » agit elle-même", () => {
+  const x = { key: "person:p1", wer: "Person eins", satz: "Die Schicht beginnt heute.", ersatz: ["Person zwei springt ein · Ort, 07–15 Uhr"], ersatzName: "Person zwei", panne: {}, eilt: [{ ctx: { n: 1 } }, { ctx: { n: 2 } }] }, los = () => {};
+  const bild = (o) => renderToStaticMarkup(<ErsatzEiltBild liste={[x]} onPlan={los} onTun={los} onZurueck={los} onSenden={los} {...o} />);
+  it("le bouton doré nomme la personne ; plusieurs remplaçants : « Ersatz einsetzen » ; aucun nom connu : seulement « Ansehen »", () => {
+    expect(bild()).toMatch(/btn-prim"[^>]*ersatz-eilt-einsetzen"[^>]*>Person zwei einsetzen</); expect(bild()).toMatch(/btn-ghost"[^>]*ersatz-eilt-uebernehmen/); expect(bild({ liste: [{ ...x, ersatzName: "" }] })).toContain("Ersatz einsetzen"); expect(bild({ liste: [{ ...x, ersatz: [] }] })).not.toContain("ersatz-eilt-einsetzen");
+  });
+  it("fait : la carte le dit, avec « Rückgängig », même si la liste ne l'a plus ; repris : la carte à décider revient", () => {
+    const g = bild({ liste: [], lauf: { [x.key]: { stand: "getan", x } } }); expect(g).toContain("Ersatz eingesetzt"); expect(g).toContain("Rückgängig"); expect(g).toContain("Noch weiß es niemand"); expect(g).not.toContain("Person zwei einsetzen");
+    const z = bild({ liste: [], lauf: { [x.key]: { stand: "zurueck", x } } }); expect(z).toContain("Zurückgenommen."); expect(z).toContain("Person zwei einsetzen"); expect(bild({ lauf: { [x.key]: { stand: "laeuft", x } } })).toMatch(/disabled=""[^>]*>Wird eingesetzt/);
+  });
+  it("chaque Schicht une fois ; au premier refus on s'arrête, on dit combien ; le retour défait tout, le dernier d'abord", async () => {
+    const { eiltEinsetzen, eiltZuruecknehmen } = await import("../eiltTun.js"), rufe = [], tun = async (c, o) => { rufe.push([c.n, o.jetzt]); return { ketteId: `k${c.n}` }; };
+    const r = await eiltEinsetzen(x, { tun }); expect(rufe).toEqual([[1, 0], [2, 0]]); expect(r.erg.map((e) => e.ergebnis.ketteId)).toEqual(["k1", "k2"]); expect(r.fehler).toBe("");
+    const nein = async (c) => { if (c.n === 2) throw Object.assign(new Error("Nichts geschrieben: Grund."), { sagbar: true }); return { ketteId: "k1" }; }; expect((await eiltEinsetzen(x, { tun: nein })).fehler).toBe("Nur 1 von 2 Schichten sind besetzt. Nichts geschrieben: Grund.");
+    const zu = []; expect(await eiltZuruecknehmen(r.erg, { zurueck: async (c) => { zu.push(c.n); } })).toEqual({ rest: [], fehler: "" }); expect(zu).toEqual([2, 1]);
+    const h = await eiltZuruecknehmen(r.erg, { zurueck: async (c) => { if (c.n === 1) throw new Error("x"); } }); expect(h.rest).toHaveLength(1); expect(h.fehler).toBeTruthy();
+  });
+  // ordre du Chef de 23:08 : « des alternatives proposées, un bouton et ça va »
+  it("deux autres noms au plus, aussi bien couverts, jamais deux fois le même ; un clic sur un nom inscrit cette personne", async () => {
+    const { andereWege } = await import("../probe.js"), o = (id, offen = 0) => ({ titel: id, lage: { minutenOffen: offen }, aktionen: id ? [{ art: "plan.ersatz", werte: { ersatzMaId: id } }] : [] });
+    expect(andereWege("person", [o("a"), o("a"), o("b", 60), o("c"), o("c"), o(""), o("d"), o("e")]).map((x) => [x.nr, x.titel])).toEqual([[3, "c"], [6, "d"]]); expect(andereWege("person", [o(""), o("b")])).toEqual([]); expect(andereWege("haus", [o("a"), o("b")])).toEqual([]);
+    const y = { ...x, andere: [{ ersatzName: "Person drei", ersatz: ["Person drei springt ein"], eilt: [] }] }, h = bild({ liste: [y] }); expect(h).toMatch(/ersatz-eilt-andere"[^>]*>Person drei einsetzen</); expect(h).toContain("Oder jemand anderes"); expect(bild()).not.toContain("Oder jemand anderes");
+    const g = bild({ liste: [], lauf: { [x.key]: { stand: "getan", x: y, statt: y.andere[0] } } }); expect(g).toContain("Person drei springt ein"); expect(g).not.toContain("Person zwei");
+  });
+  it("repris, puis réglé ailleurs (la feuille) : la vieille carte ne reste pas", () => {
+    const lauf = { [x.key]: { stand: "zurueck", x, runde: 2 } }; expect(bild({ liste: [], lauf, runde: 2 })).toContain("Person zwei einsetzen"); expect(bild({ liste: [], lauf, runde: 3 })).toBe("");
+  });
+  it("les mêmes Schichten seulement : un autre chemin qui ne couvre pas la Schicht pressée n'est pas proposé", async () => {
+    const plan = { art: "person", id: "p1", key: "person:p1", tag: "2026-12-22", bis: "2026-12-22", option: { aktionen: [{ art: "plan.ersatz", werte: { weekTag: E.weekTag, block: 0, tag: 1, pi: 2, ersatzMaId: "p2" } }] } };
+    const schon = (andere) => ({ gelesen: true, plaene: [{ ...plan, andere }], stand: { weeks: [WOCHE], ...STANDW } }), jetzt = berlinMs("2026-12-22", "11:30"), wie = (o) => ({ nr: 1, aktionen: plan.option.aktionen.map((a) => (a.art === "plan.ersatz" ? { ...a, werte: { ...a.werte, ...o } } : a)) });
+    const l0 = eiltAus(schon([]), { jetzt }); expect(l0[0].andere).toBe(undefined);
+    expect(eiltAus(schon([wie({ ersatzMaId: "p9" })]), { jetzt })[0].andere[0].eilt[0].ctx.ersatzMaId).toBe("p9"); expect(eiltAus(schon([wie({ ersatzMaId: "p9", pi: 7 })]), { jetzt })[0].andere).toBe(undefined);
+  });
+  it("la feuille : les autres noms ; fait : la phrase et « Rückgängig », sans « Übernehmen » ; annoncé : on peut encore choisir quelqu'un d'autre", async () => {
+    const { SofortBild } = await import("../Sofort.jsx"), { andereNamen } = await import("../sofort.js"), sicht = { zustand: "bereit", titel: "Ersatzplan", satz: "Alter Plan.", karte: null, kannNehmen: true, andere: [{ nr: 3, art: "person", name: "Person drei" }] }, f = (o) => renderToStaticMarkup(<SofortBild sicht={sicht} onAndere={los} onGetanZurueck={los} {...o} />);
+    expect(f()).toMatch(/ersatzplan-andere"[^>]*>Person drei einsetzen</); expect(f({ ankuendigung: "Angekündigt", onAbsagen: los })).toContain("Person drei einsetzen"); const g = f({ getan: { name: "Person drei", erg: [1] } }); expect(g).toContain("ist eingesetzt"); expect(g).not.toContain("Alter Plan."); expect(g).toContain("Rückgängig"); expect(g).not.toContain("Übernehmen"); expect(g).not.toContain("Person drei einsetzen");
+    const a = (id) => ({ nr: 1, aktionen: [{ art: "fahrzeug.zuordnen", werte: { fahrzeugId: id } }] }); expect(andereNamen({ art: "fahrzeug", andere: [a("f1"), a("f2")] }, { fahrzeug: (id) => (id === "f1" ? "M-XX 1" : "") })).toEqual([{ nr: 1, art: "fahrzeug", name: "M-XX 1" }]);
   });
 });

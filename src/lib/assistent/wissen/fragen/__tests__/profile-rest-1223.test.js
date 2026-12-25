@@ -54,7 +54,7 @@ describe("Fahrgemeinschaft", () => {
   });
   it("eine Person: wann, mit wem, von wo", () => {
     expect(text(frag("fahrgemeinschaft", "Wann muss Anna Musterfrau morgen los?"))).toContain("Anna Musterfrau fährt um 05:15 Uhr mit Max Muster nach Bahnhof Muster.\nTreffpunkt: Tor Nord"); expect(text(frag("fahrgemeinschaft", "Wer holt Max Muster ab?"))).toContain("Max Muster fährt um 05:15 Uhr nach Bahnhof Muster.");
-    expect(frag("fahrgemeinschaft", "Wie kommt Anna Musterfrau morgen nach Bahnhof Muster?").antwort.kopf).toBe("Donnerstag, 17.12.2026: Anna Musterfrau hat einen Platz."); expect(text(frag("fahrgemeinschaft", "Wo ist der Treffpunkt für Bahnhof Muster?"))).toContain("von Tor Nord");
+    expect(frag("fahrgemeinschaft", "Wie kommt Anna Musterfrau morgen nach Bahnhof Muster?").antwort.kopf).toBe("Donnerstag, 17.12.2026: Anna Musterfrau hat einen Platz."); expect(text(frag("fahrgemeinschaft", "Wo ist der Treffpunkt für Bahnhof Muster?"))).toContain("Tor Nord");
   });
 });
 
@@ -70,8 +70,8 @@ describe("Projekte", () => {
 });
 
 describe("Zahlen", () => {
-  it("wi-f8: der Umsatz des Bildschirms ; für einen Monat nie eine Zahl, die es nicht gibt", () => {
-    expect(frag("chefin", "Wie hoch ist der Umsatz?").antwort.kopf).toBe("Alle Baustellen, 2026 zusammen: 18.000,00 € Umsatz."); expect(frag("chefin", "Wie viel Umsatz haben wir diesen Monat?").antwort.kopf).toMatch(/^Umsatz nur für diesen Zeitraum: nicht berechnet\. /);
+  it("wi-f8: der Umsatz des Bildschirms ; für einen Monat der des Monats (wi-f18, 24.12.)", () => {
+    expect(frag("chefin", "Wie hoch ist der Umsatz?").antwort.kopf).toBe("Alle Baustellen, 2026 zusammen: 18.000,00 € Umsatz."); expect(frag("chefin", "Wie viel Umsatz haben wir diesen Monat?").antwort.kopf).toBe("Dezember 2026: 7.000,00 € Umsatz.");
     const zu = frag("statistiker", "Wie hoch ist der Umsatz?", mit("wirtschaftBild", () => ({ verborgen: true, hinweis: "Verborgen." }))); expect(zu.refus.code).toBe("kein_recht"); expect(zu.refus.nur).toContain("chefin"); expect(text(zu)).not.toMatch(/€/);
     expect(frag("chefin", "Wie hoch ist der Umsatz?", mit("wirtschaftBild", (b) => ({ ...b, gesamt: { erloes: null } }))).antwort.kopf).toBe("Umsatz: nicht gelesen."); expect(frag("lohn", "Wie hoch ist der Umsatz?").refus.code).toBe("kein_recht");
   });

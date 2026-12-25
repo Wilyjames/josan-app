@@ -92,8 +92,20 @@ export const ASSISTENT_MODUL_CSS = `
 .shell .ja.ja.ja.ja.ja :is(.ja-antwort,section.jab) .ja-gesten{gap:8px;margin:4px 0 0;padding:0;border:0}
 .shell .ja.ja.ja.ja.ja :is(.ja-antwort,section.jab,.ja-faden) .ja-btn.ja-btn{min-height:40px;padding:0 16px;border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);box-shadow:none;font-size:14px;line-height:21px;font-weight:600;color:var(--tinte)}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-gesten>.ja-btn.ja-btn:first-child:not(:disabled),.shell .ja.ja.ja.ja.ja section.jab.jab .ja-btn.ja-btn-stark:not(:disabled){border-color:var(--rfa-nacht,var(--tinte));background:var(--rfa-nacht,var(--tinte));color:var(--rfa-nacht-tx,var(--flaeche))}
-.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort:has([data-block=loesung]) .ja-rueck :is(.ja-btn.ja-btn-stark,.ja-chip):first-child:not(:disabled){border-color:var(--rfa-nacht,var(--tinte));background:var(--rfa-nacht,var(--tinte));color:var(--rfa-nacht-tx,var(--flaeche))}
-.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort:has([data-block=loesung]) .ja-gesten>.ja-btn.ja-btn:first-child:not(:disabled){border-color:var(--linie);background:var(--flaeche);color:var(--tinte)}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .ja-rueck :is(.ja-btn.ja-btn-stark,.ja-chip):first-child:not(:disabled){border-color:var(--rfa-nacht,var(--tinte));background:var(--rfa-nacht,var(--tinte));color:var(--rfa-nacht-tx,var(--flaeche))}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .ja-gesten>.ja-btn.ja-btn:first-child:not(:disabled){border-color:var(--linie);background:var(--flaeche);color:var(--tinte)}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-ers{display:flex;flex-direction:column;padding:4px 0}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-ers>b{font-weight:600;color:var(--tinte)}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-ers-k{display:block;font-size:12.5px;line-height:18px;color:var(--tx-muted)}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-ers+.ja-ers-k{padding-top:4px}
+@media (min-width:761px){
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung:not(.jab),.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .jab-seite{display:flex;flex-flow:row wrap}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung:not(.jab)>*,.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .jab-seite>*{flex:0 0 100%;min-width:0}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung:not(.jab)>:is(.ja-rueck,.ja-gesten),.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .jab-seite>:is(.ja-rueck,.ja-gesten){flex:0 0 auto;width:auto;margin:0}}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .ja-rueck>:is(.loes,.loes-ganz){margin:0}
+@media (min-width:761px){.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung :is(.ja-rueck,.ja-gesten){align-self:flex-start}}
+@media (max-width:760px){.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .loes-haupt>button{flex:1 1 100%}}
+@media (max-width:760px){.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung :is(.ja-rueck,.ja-gesten) :is(.ja-btn.ja-btn,.ja-chip){min-height:44px}}
 .shell .ja.ja.ja.ja.ja section.jab.jab{display:flex;flex-direction:column;gap:12px}
 .shell .ja.ja.ja.ja.ja section.jab.jab .jab-t{margin:0;font-size:18px;line-height:26px;font-weight:650;letter-spacing:-.01em;color:var(--tinte)}
 .shell .ja.ja.ja.ja.ja section.jab.jab .jab-sub{margin:0;padding:0;font-size:12.5px;line-height:18px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx-muted)}

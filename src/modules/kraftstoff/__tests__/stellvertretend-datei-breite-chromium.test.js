@@ -67,7 +67,7 @@ async function buendeln(quelle) {
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
       plugins: [...zusatz, { name: "leer", resolveId(id, _von, extra) { return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
-        load(id) { return /\.(?:css|webp)$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
+        load(id) { return /\.(?:css|webp|svg)$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
     }));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
@@ -176,7 +176,8 @@ describe("⑤ garde statique", () => {
     // bornée à sa section (sorti du JSX, banc agenten-responsive-planung (b) ; kraftstoff-rouges-1203.test.js).
     const K = '[data-anker="kraftstoff.beleg-stellvertretend-kontrolle"]';
     expect(regeln.map((x) => x[0])).toEqual([".modal input[type=file].kf-datei-wahl",   // 0,3,1, bornée à la .modal et au champ
-      [`${K} .sec-b>div>label.lbl`, `${K} .kf-item[data-zeile]`, `${K} .kf-item-z`, `${K} .hint[data-teil="datei"]`, `${K} details[data-teil="pruefdetails"]`].join(",\n")]);
+      [`${K} .sec-b>div>label.lbl`, `${K} .kf-item[data-zeile]`, `${K} .kf-item-z`, `${K} .hint[data-teil="datei"]`, `${K} details[data-teil="pruefdetails"]`].join(",\n"),
+      ".modal input[type=file].kf-datei-wahl::file-selector-button"]);   // 25.12. (A4) : le bouton du champ, à la mesure de la maison ; même portée
     expect(regeln[1][1]).toBe("min-width:0");
     expect(regeln[0][1]).toMatch(/(^|;)max-width:100%(;|$)/);
     expect(feuille).not.toMatch(/!important/);

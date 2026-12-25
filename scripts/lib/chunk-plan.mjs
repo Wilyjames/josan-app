@@ -114,6 +114,9 @@ export const FAUL_KLEIN = [
   "/src/modules/audit/components/MaNkErklaerungen.jsx", "/src/modules/einsatzsteuerung/components/WochePruefen.jsx",
   "/src/modules/assistent/components/AssistentFrageSpaet.jsx",   // 24.12.2026 : KennzahlenSchirm sorti, il lit geteilt-spaet depuis 1221 et le faisait descendre (1,9 Mo gz) avec chacun des 13 autres, au téléphone aussi
   "/src/modules/phasec/PlanVeraltetLeiste.jsx", "/src/modules/einsatzsteuerung/components/SaatPanel.jsx", "/src/modules/einsatzsteuerung/components/ImportVorschau.jsx"];
+/** 24.12.2026 — ce que « Frag Wily » du téléphone (wilyTeam1224/WilyFaden.jsx) et la fenêtre « Wily » du bureau (wilyPlattform1224/Lade.jsx) partagent : deux fichiers qui n'importent que react,
+ *  et six feuilles. Sans ce groupe ils tombent dans geteilt-spaet, et le téléphone le tirerait avec son chat. Rien ici n'importe un autre morceau : il passe avant tous les grands. */
+export const WILY_FADEN = ["useFadenMarken.js", "zeichen.js", ...["gemeinsam", "zeichen", "feld", "antwort", "ja", "hoert"].map((n) => `stil/${n}.css`)].map((n) => "/src/modules/wilyTeam1224/" + n);
 /** 23.12.2026 — neuf petits écrans de l'ancienne ville (moins de 1,5 Ko chacun), ouverts seulement depuis elle, en un fichier : la réserve hors ligne a une limite de 400 fichiers
  *  (public/sw.js) et la version réunie en faisait 401. Ils ne tirent que des morceaux de la ville, déjà ouverte à ce moment. */
 export const VILLE_KLEIN = [
@@ -265,6 +268,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     ...(leichtAn ? [{ name: "geteilt-heute", test: (id) => plan.heute.has(id), priority: 15.5 }] : []),   // Z4 (perf:ma_leicht_1223), AN seulement : AVANT geteilt, qui l'importe
     { name: "geteilt", test: (id) => SRC.test(norm(id)) && plan.huelle.has(id) && !plan.josan.has(id), priority: 15, minShareCount: 2 },
     { name: "geteilt-josan", test: (id) => plan.josan.has(id), priority: 14, minShareCount: 2 },   // S1-FRAGEN : APRÈS geteilt, qui a déjà pris leurs dépendances communes
+    { name: "geteilt-faden", test: (id) => WILY_FADEN.some((k) => norm(id).split("?")[0].endsWith(k)), priority: 13 },   // 24.12.2026 : feuilles et marques communes de Wily (WILY_FADEN), AVANT geteilt-spaet
     // PR-ma-l-04 : même raison d'ordre — la Hülle des écrans MA est fermée (ses dépendances y sont toutes) ; elle
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
     ...(leichtAn ? [{ name: "geteilt-gemein-ma", test: (id) => plan.gemeinMa.has(id), priority: 12.7 }, { name: "geteilt-app-ma", test: (id) => plan.maApp.has(id), priority: 12.6 }, { name: "geteilt-gemein", test: (id) => plan.gemein.has(id), priority: 12.5 }] : []),   // START-ERSTES-LADEN : AVANT ceux qui les importent
@@ -276,6 +280,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     { name: "faul-ville", test: (id) => VILLE_KLEIN.some((k) => norm(id).endsWith(k)), priority: 10.5 },
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },
     { name: "stadt-teile", test: (id) => !!plan.stadt && plan.stadt.has(id), priority: 6 },   // h97b : après geteilt-spaet, il ne prend que les restes
+    { name: "faul-loesen", test: (id) => /\/src\/lib\/zwilling\/loesen\/u-[a-z-]+-tueren\.js$/.test(norm(id).split("?")[0]), priority: 5.5 },   // 25.12.2026 : les portes des boutons du Zwilling ; ausfuehren.js les charge toujours toutes ensemble, au premier appui : un fichier au lieu d'un par domaine
     { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
     { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 13 petits morceaux à la demande en un fichier (13 → 1), APRÈS demodata : il ne prend que les restes
     ...(exportAn ? [{ name: "vendor-export", test: (id) => VENDOR_EXPORT_MIT.some((k) => norm(id).endsWith(k)), priority: 3 }] : []),   // C3 (17.12) : AN, les modules à la demande des seules bibliothèques d'export, EN DERNIER (ils ne prennent que les restes) : leur morceau propre disparaît

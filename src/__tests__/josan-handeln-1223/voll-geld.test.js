@@ -1,5 +1,5 @@
 // JOSAN HANDELN 12 (24.12.2026) — groupe « geld » : chaque ordre se fait après le « Ja », par la vraie porte. Monde inventé, personne de réel.
-import { it, expect, vi, beforeEach } from "vitest";
+import { it, expect, vi, beforeEach } from "vitest"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const KARTE = {};
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
@@ -12,7 +12,7 @@ const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/
 const { auftragAusfuehren, rueckgaengigAusfuehren, rueckgaengigPlan } = await import("../../lib/assistent/auftragLauf.js");
 
 const { kwVon } = await import("../../modules/assistent/handelnBueroHilfe.js");
-const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10);
+const JETZT = new Date(); const T = (n) => berlinTagPlus(berlinTag(JETZT), n);
 const MA = [{ id: "m1", name: "Max Muster", email: "max@beispiel.test" }, { id: "m2", name: "Erika Beispiel" }, { id: "m3", name: "Stefan Muster" }, { id: "m4", name: "Stefan Probe" }];
 const mo = (() => { let d = T(7); while (new Date(`${d}T12:00:00Z`).getUTCDay() !== 1) d = new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(0, 10); return d; })();
 const sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d));
@@ -162,7 +162,7 @@ it("sys-a2 : avant et après sur la carte, le droit posé par la porte serveur a
     expect(rpcs.filter(([n]) => n === "rechte_setzen")).toEqual([]); const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); expect(hatR("fuhrpark", "schreiben.material")).toBe(true); await ja(b); expect(rpcs.filter(([n]) => n === "rechte_setzen")).toHaveLength(1);
     const r = await zurueck(lauf); expect(r.ok, JSON.stringify(r)).toBe(true); expect(hatR("fuhrpark", "schreiben.material")).toBe(false); expect((await zurueck(lauf)).ok).toBe(false);
     for (const [s, w] of [["Setz das Schreibrecht für Kosten-Zuordnung für die Rolle Verwaltung", "darf schreiben"], ["Nimm der Rolle Materialwirtschaft das Schreibrecht für Material", "darf nur lesen"], ["Entzieh der Rolle Materialwirtschaft das Recht Material zu schreiben", "darf nur lesen"]]) { const c = await ist(s, "recht-setzen"); expect(c.blockiert, `${s}: ${grund(c)}`).toBe(false); expect(c.entwurf.zeilen[3][1]).toBe(w); }
-    expect(grund(await karte("Nimm der Rolle Administrator das Schreibrecht für Material"))).toMatch(/eigenen Rechte|behält alle/u); expect(grund(await karte("Gib der Rolle Fuhrpark das Schreibrecht für Material", { kontext: als("chefin") }))).toContain("nur der Administrator"); expect(grund(await karte("Gib der Rolle Zauberer das Schreibrecht für Material"))).toContain("braucht die Rolle");
+    expect(grund(await karte("Nimm der Rolle Administrator das Schreibrecht für Material"))).toMatch(/eigenen Rechte|behält alle/u); const fremd = await karte("Gib der Rolle Fuhrpark das Schreibrecht für Material", { kontext: als("chefin") }); expect(grund(fremd)).toContain("nicht zu deinem Bereich"); expect(JSON.stringify(fremd.antwort)).toContain("Das macht der Administrator"); expect(grund(await karte("Gib der Rolle Zauberer das Schreibrecht für Material"))).toContain("braucht die Rolle");
     const d = await karte("Gib der Rolle Fuhrpark das Schreibrecht für Material"); zeilenR.push({ rolle: serverRolle("lohn"), permission: "schreiben.material" }); setRechteZeilen(zeilenR); expect((await ja(d)).ok).toBe(false); expect(hatR("fuhrpark", "schreiben.material")).toBe(false);
     setRechteZeilen(null); expect(grund(await karte("Gib der Rolle Fuhrpark das Schreibrecht für Material"))).toContain("nicht vom Server gelesen"); ruhig(["Wer hat das Schreibrecht für Material?", "Welche Rechte hat die Verwaltung?"]);
   } finally { setRechteZeilen(null); }

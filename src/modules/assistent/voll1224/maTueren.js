@@ -4,7 +4,7 @@
 //  Tout se charge au « Ja » ; clé éteinte, rien n'est appelé. Chaque aller a son retour (widerruf1224/ma.js), sauf l'envoi d'un Tankbeleg.
 // ============================================================
 import { nein, RUECKNAHME, txt } from "../handelnBueroHilfe.js";
-import { meine } from "./ma.js"; import { ma2Tueren } from "./ma2Tueren.js"; import { ma3Tueren } from "./ma3Tueren.js"; import { ma4Tueren, wortAnsBuero } from "./ma4Tueren.js"; import { ma5Tueren } from "./ma5Tueren.js"; import { ma6Tueren } from "./ma6Tueren.js";
+import { meine } from "./ma.js"; import { ma2Tueren } from "./ma2Tueren.js"; import { ma3Tueren } from "./ma3Tueren.js"; import { ma4Tueren, wortAnsBuero } from "./ma4Tueren.js"; import { ma9Tueren } from "./ma9.js"; import { ma5Tueren } from "./ma5Tueren.js"; import { ma6Tueren } from "./ma6Tueren.js";
 
 const ZU = nein("nur_lesen", "Du siehst hier die App einer anderen Person. Wily schreibt in dieser Ansicht nichts.");
 const WEG = nein("schicht_weg", "Diese Schicht steht nicht mehr so in deinem Plan. Es ist nichts gesendet.");
@@ -70,16 +70,17 @@ export function maTueren(K) {
   // ---- le ticket : le choix de la photo est un second geste de la personne, puis la porte de la feuille Kraftstoff ----
   const beleg = async (a) => {
     const [{ frage }, { dateienVorbereiten }, { saveFile }, { uid }, { kraftstoffRepository }, { erkenneDateien }, { queryClient }] = await Promise.all([import("../../../lib/frage.js"), import("../../kraftstoff/belegAuswahl.js"), import("../../../lib/files.js"), import("../../../lib/format.js"), import("../../kraftstoff/repository.js"), import("../../kraftstoff/ocr.js"), import("../../../data/queryClient.js")]);
+    let neue, ids; if (a.fotos) { const { getFile } = await import("../../../lib/files.js"); ids = a.fotos.ids; neue = (await Promise.all(ids.map((x) => getFile(x).catch(() => null)))).filter(Boolean); if (!neue.length) return nein("foto_weg", "Das Foto ist nicht mehr auf dem Telefon. Bitte wähle es noch einmal aus."); } else {
     const j = await frage({ titel: "Tankbeleg", text: "Wähle jetzt das Foto oder die PDF aus.", okLabel: "Foto auswählen", gefahr: false }); if (!j || j.ok === false) return nein("abgebrochen", "Kein Beleg ausgewählt. Es ist nichts gesendet.");
-    const dateien = await (K.dateiWaehlen || dateiWaehlen)(); if (!dateien.length) return nein("abgebrochen", "Kein Beleg ausgewählt. Es ist nichts gesendet."); const { neue, abgelehnt } = await dateienVorbereiten(dateien);
-    if (abgelehnt.length || !neue.length) return nein("datei", "Diese Datei lässt sich nicht lesen. Es ist nichts gesendet."); const ids = neue.map(() => uid()); for (let i = 0; i < ids.length; i += 1) await saveFile(ids[i], neue[i]);
+    const dateien = await (K.dateiWaehlen || dateiWaehlen)(); if (!dateien.length) return nein("abgebrochen", "Kein Beleg ausgewählt. Es ist nichts gesendet."); const v = await dateienVorbereiten(dateien); neue = v.neue;
+    if (v.abgelehnt.length || !neue.length) return nein("datei", "Diese Datei lässt sich nicht lesen. Es ist nichts gesendet."); ids = neue.map(() => uid()); for (let i = 0; i < ids.length; i += 1) await saveFile(ids[i], neue[i]); }
     const o = await erkenneDateien(neue).catch(() => ({ summe: null, tickets: [], nichtGelesen: [] }));
     await kraftstoffRepository.belegEinreichen({ maId: K.me && K.me.id, transaktionId: a.transaktionId, dateiId: ids[0], dateiIds: ids.slice(1), belegBetrag: a.betrag, ocrBetrag: o.summe, ocrTickets: o.tickets, ocrNichtGelesen: o.nichtGelesen || [], baustellen: a.baustellen || [], trajektReal: "", kmStand: "", clientRequestId: `beleg-${ids[0]}` });
     await queryClient.invalidateQueries({ queryKey: ["kraftstoff"] }); return { ok: true };
   };
 
   return {
-    ...ma3Tueren(K, tuer, finde, WEG), ...ma4Tueren(K, tuer, finde, WEG, antwort), ...ma5Tueren(K, tuer, dateiWaehlen), ...ma6Tueren(K, tuer, finde, WEG, dateiWaehlen, { antragZurueck, wort: wortAnsBuero(K) }), maSchichtBestaetigen: tuer((a) => antwort(a, "bestaetigt")), maSchichtUnsicher: tuer((a) => antwort(a, "pendeln", RUECKNAHME)),
+    ...ma3Tueren(K, tuer, finde, WEG), ...ma4Tueren(K, tuer, finde, WEG, antwort), ...ma5Tueren(K, tuer, dateiWaehlen), ...ma6Tueren(K, tuer, finde, WEG, dateiWaehlen, { antragZurueck, wort: wortAnsBuero(K) }), ...ma9Tueren(K, tuer, nein), maSchichtBestaetigen: tuer((a) => antwort(a, "bestaetigt")), maSchichtUnsicher: tuer((a) => antwort(a, "pendeln", RUECKNAHME)),
     maIstZeit: tuer(ist), maIstZeitZurueck: tuer(istZurueck), maAntragSenden: tuer(antrag), maAntragZurueck: tuer(antragZurueck),
     maMaterialFehlt: tuer(async (a) => { const r = await K.material.nichtErhaltenMelden({ sid: a.sid, weekTag: a.weekTag, block: a.block, tag: a.tag, datum: a.datum, beginn: a.beginn, baustelle: a.baustelle, artikel: a.artikel, artikelId: a.artikelId, menge: a.menge, person: K.name, wer: K.name, rolle: "mitarbeiter" }); return { ok: true, id: r && r.id, schon: !!(r && r.wiederholt) }; }),
     maMaterialFehltZurueck: tuer(async (a) => { const e = a.ergebnis || {}; if (!e.id) return nein("unbekannt", "Diese Meldung findet Wily nicht mehr."); if (e.schon) return nein("schon_da", "Diese Meldung stand schon vorher da. Wily nimmt sie nicht zurück."); try { await K.material.nichtErhaltenZuruecknehmen(e.id, RUECKNAHME, K.name, { rolle: "mitarbeiter", nurOffen: true }); } catch (x) { if (/inzwischen ausgegeben/.test(txt(x && x.message))) return nein("schon_bearbeitet", `${txt(x.message)}.`); throw x; } return { ok: true }; }),

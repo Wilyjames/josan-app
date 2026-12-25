@@ -165,3 +165,12 @@ it("Genehmigung : ohne das Recht wird nichts genehmigt, nur weitergegeben, und k
     expect(MEM["state:antraege"].filter((a) => a.typ === "urlaub" && a.status === "genehmigt").map((a) => a.id)).toEqual(["u4"]);
   }
 });
+
+it("Z0, Prüfung 24.12. : wer nur einspringt, wird nicht krank gemeldet", async () => {
+  const E = P("einsatzleiter", "Emil Leitung");
+  for (const s of ["Max Muster raus morgen, er ist krank, nimm Erika Beispiel dafür", "Max Muster ist morgen krank, Erika Beispiel springt ein", "Max Muster ist morgen krank, dafür Erika Beispiel", "Melde Max Muster morgen krank und setz Erika Beispiel ein"]) {
+    const b = await sag(s, E); if (!b || !b.buero || !b.auftrag) continue; expect(b.auftrag.schritte[0].args.faelle.map((f) => f.name), s).toEqual(["Max Muster"]); expect(texte(b), s).toContain("Erika Beispiel ist damit noch nicht als Ersatz geplant.");
+  }
+  const erste = await sag("Max Muster raus morgen, er ist krank, nimm Erika Beispiel dafür", E); expect(erste.auftrag.schritte[0].args).toMatchObject({ typ: "krank", ab: "2026-12-25" });
+  const zwei = await sag("Melde Max Muster und Erika Beispiel morgen krank", E); expect(zwei.auftrag.schritte[0].args.faelle.map((f) => f.name).sort()).toEqual(["Erika Beispiel", "Max Muster"]);
+});

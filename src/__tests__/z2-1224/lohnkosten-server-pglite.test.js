@@ -12,6 +12,7 @@ import { LOHN_SERVER_QUELLEN } from "../../modules/statistik/lohnServer1224.js";
 
 const SQL = fs.readFileSync("supabase/migrations/20261224009200_lohnkosten_server_rechnen_1224.sql", "utf8");
 const SQL3 = fs.readFileSync("supabase/migrations/20261224009300_statistik_kosten_ergaenzt_1224.sql", "utf8");
+const SQL4 = fs.readFileSync("supabase/migrations/20261224015400_lohnkosten_server_abschluss_1224.sql", "utf8");
 let db, D, wochen;
 const q = async (s, p = []) => (await db.query(s, p)).rows;
 const setze = async (key, wert) => { await db.exec("set session_replication_role = replica");
@@ -128,6 +129,6 @@ describe("die Summe der Lohnkosten auf dem Server", () => {
     for (const p of [{ "2026-10": { A: 1.5 } }, { "2026-10": { A: "x" } }, { "2026-10": {}, frei: {} }, { "2026-09": {} }]) await expect(rpc("lohnkosten_server_ablegen", { p_monat: "2026-10", p_perioden: p, p_stand_plan: "", p_stand_quellen: "" })).rejects.toThrow(/Summe|Summen/);
     await db.exec(SQL3); await db.exec(SQL3); await db.exec(fs.readFileSync("supabase/rollback/20261224009300_statistik_kosten_ergaenzt_1224_inverse.sql", "utf8")); expect((await q("select count(*)::int n from pg_proc where proname in ('lohnkosten_server_fremd', 'fuhrpark_abzuege_bestaetigt')"))[0].n).toBe(0);
     await db.exec(SQL); await db.exec(fs.readFileSync("supabase/rollback/20261224009200_lohnkosten_server_rechnen_1224_inverse.sql", "utf8"));
-    expect((await q("select count(*)::int n from pg_proc where proname like 'lohnkosten_server_%'"))[0].n).toBe(0); await db.exec(SQL); await db.exec(SQL3);
+    expect((await q("select count(*)::int n from pg_proc where proname like 'lohnkosten_server_%'"))[0].n).toBe(0); await db.exec(SQL); await db.exec(SQL3); await db.exec(SQL4);
   });
 });

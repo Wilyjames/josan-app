@@ -21,8 +21,23 @@ export function zielRein(z) {
   const f = fallAus({ fall: { id: z.fall } }); if (f) return { fall: f.id, ...(z.zeig === true ? { zeig: true } : {}) }   // zeig (stadtSprechen, T1) : la ville montre aussi la chaîne de ce qui en dépend
   if (z.ausfall && ['person', 'fahrzeug'].includes(z.ausfall.wie) && T(z.ausfall.name, 200)) return { ausfall: { wie: z.ausfall.wie, name: T(z.ausfall.name, 200) } }
   if (z.modus === 'simulation') return { modus: 'simulation' }
+  if (Number.isInteger(z.motor) && z.motor >= 0 && z.motor <= 8) return { motor: z.motor }   // un des neuf moteurs (motorNamen1225.js)
   return typeof z.haus === 'string' && /^[a-z0-9._]{1,40}$/i.test(z.haus) ? { haus: z.haus, ...(T(z.raum, 80) ? { raum: T(z.raum, 80) } : {}) } : null
 }
 export function zielLegen(z, jetzt = Date.now()) { const r = zielRein(z); ziel = r ? { z: r, seit: jetzt } : null; return !!r }
 export function zielSehen(jetzt = Date.now()) { if (ziel && jetzt - ziel.seit > ZIEL_FRIST_MS) ziel = null; return ziel ? ziel.z : null }
 export function zielErledigt() { ziel = null }
+
+// « MACH DAS » DANS LA VILLE (T1, 24.12.2026, clé josan:loesung_knopf_1224) : Wily y a proposé un ordre (« Ja, … ») ; le oui tapé dans sa fenêtre pose tout de suite la carte
+// de CET ordre dans l'assistant. La carte attend encore son propre « Ja » : rien n'est écrit d'ici. Une autre phrase remplit le champ, comme avant.
+const VORSCHLAG_MS = 10 * 60000, OUI = /^(?:ja|jawohl|jep|ja bitte|ja gerne?|gerne?|ok|okay|(?:(?:ja|ok|okay) )?mach(?: das| es)?(?: bitte)?|genau|passt|einverstanden)$/iu;
+const rein = (t) => String(t || "").replace(/\s*,\s*/g, " ").replace(/\s+/g, " ").trim().replace(/[.!]+$/, "");
+export const istOui = (t) => OUI.test(rein(t));
+let vorschlag = null;
+/** La réponse que la ville vient de recevoir : son premier « Ja, … », ou plus rien. */
+export function vorschlagMerken(antwort, jetzt = Date.now()) { const v = ((antwort && antwort.fragen) || []).find((f) => f && /^Ja\b/u.test(f.text) && f.frage); vorschlag = v ? { satz: v.frage, seit: jetzt } : null; }
+/** L'ordre que cette phrase accepte, ou "" ; il ne sert qu'une fois. */
+export function vorschlagNehmen(text, jetzt = Date.now()) {
+  const v = vorschlag, k = rein(text); if (!v || jetzt - v.seit > VORSCHLAG_MS || !(k === v.satz || OUI.test(k))) return "";
+  vorschlag = null; return v.satz;
+}

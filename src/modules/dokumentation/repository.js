@@ -20,7 +20,7 @@
 //  ③ CE MODULE NE MODIFIE RIEN DU MÉTIER. Il lit, il assemble, il dépose un
 //     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
 // ============================================================
-import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js"; import { leseFehlerListe } from "../../lib/leseFehler.js"; import { a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen)
+import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js"; import { leseFehlerFuer, leseFehlerListe } from "../../lib/leseFehler.js"; import { a22LesenAn } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen)
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -710,6 +710,13 @@ async function stammdatenNorm() {
 
 /** Rend la main à l'écran entre deux calculs (S1-FRAGEN 23.12) : le même résultat, sans figer la page. */
 const luft = () => new Promise((r) => { setTimeout(r, 0); });
+let LOHN_LETZTE = null;   // le dernier calcul, en mémoire de cette page seulement
+/** L'empreinte de tout ce qui entre dans le calcul ; "" : pas d'empreinte, on calcule. */
+export function lohnMarke(teile) {
+  let s; try { s = JSON.stringify(teile); } catch { return ""; } let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  return `${s.length}:${a >>> 0}:${b >>> 0}`;
+}
 /** Le Lohn-Monat de chaque mois de la période, calculé EXACTEMENT comme
  *  l'écran Lohn-Monat (berechneLohnMonat + mitAbzuegen), jamais autrement. */
 async function lohnMonateLesen(spanne, weeks, sd) {
@@ -717,12 +724,17 @@ async function lohnMonateLesen(spanne, weeks, sd) {
     import("../lohn/logic.js"), import("../lohn/lohnMonatRezept.js"), import("../kraftstoff/repository.js"), import("../verwaltung/repository.js"), import("../lohn/buero.js"), import("../antraege/repository.js"), import("../lohn/lohnMonatQuelle.js"), import("../lohn/sonderfall.js")]);
   const [konfigRoh, ist, antraege, u, buero, sonstigeU, conf, conf2, anwesen, durchfuehrung, zeitbefunde, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle] = await Promise.all([
     sGet("state:lohnkonfig", {}), sGet("state:ist", {}), sGet("state:antraege", []), verwaltungRepository.uebersicht(), bueroRepository.liste(), sonstigeAntraegeRepository.uebersicht(), sGet("state:conf", {}), sGet("state:conf2", {}), sGet(LOHN_MONAT_LAGER.anwesen, {}), sGet(LOHN_MONAT_LAGER.durchfuehrung, {}), sGet(LOHN_MONAT_LAGER.zeitbefunde, null), sGet(LOHN_MONAT_LAGER.azkEinstellungen, []), sGet(LOHN_MONAT_LAGER.merk, {}), sGet(LOHN_MONAT_LAGER.azkKorrekturen, []), sGet(LOHN_MONAT_LAGER.abschluesse, {}), sonderfallRepository.alle()]);
-  const konfig = lohnMonatKonfig(konfigRoh || {}); const statusMap = konfig.nurBestaetigt ? (({ statusMapMitIst, statusMapMitAbrechnung }) => statusMapMitAbrechnung(statusMapMitIst(statusMapAlle({ weeks }, conf || {}, conf2 || {}), ist || {}), zeitbefunde || {}, { weeks }))(await import("../lohn/istGilt.js")) : null; const einsaetze = lohnZaehltMarkiert(allEinsaetze({ weeks, stammdaten: sd }).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date), konfig, statusMap);   // audit 10.11 (lot « reste », suite de Lohn M1) : la porte du Lohn-Monat — « nur bestätigt », bisTag/bisJetzt — et la marque lohnZaehltNicht, comme l'écran
+  const konfig = lohnMonatKonfig(konfigRoh || {});
+  // A5 24.12 (COORD, S1) : « Welche Löhne sind noch offen? » refaisait tout le calcul à chaque question. Les magasins sont relus à chaque fois ; si RIEN n'y a changé (et dans les mêmes cinq minutes, une Schicht finit), le résultat d'avant est le bon.
+  const kraft = {}; for (let k = spanne.von.slice(0, 7), n = 0; k <= spanne.bis.slice(0, 7) && n < 400; n++) { let ks, ksFehlt = false; try { ks = (await kraftstoffRepository.lohnabzuege(k)) || []; } catch { ks = []; ksFehlt = true; } kraft[k] = { l: ks, fehlt: ksFehlt }; const [a, b] = k.split("-").map(Number); k = b === 12 ? `${a + 1}-01` : `${a}-${String(b + 1).padStart(2, "0")}`; }
+  let fpa, fpaFehlt = false; try { const fpm = await import("../lohn/fuhrparkAbzug.js"); fpa = (await fpm.fuhrparkAbzugRepository.bestaetigte()) || []; } catch { fpa = []; fpaFehlt = true; }   // M3 08.12 (audit Lohn n°12) : lecture tombée ≠ « aucune retenue » — marquée plus bas
+  let pfaend = null, pfFehlt = false; const { pfaendungNeutral } = await import("../lohn/pfaendungRegel.js"); try { pfaend = await (await import("../lohn/pfaendung.js")).pfaendungRepository.stand(); } catch { pfFehlt = true; }
+  const marke = lohnMarke([spanne.von, spanne.bis, Math.floor(Date.now() / 300000), { ...konfig, bisJetzt: null }, weeks, sd, ist, antraege, u, buero, sonstigeU, conf, conf2, anwesen, durchfuehrung, zeitbefunde, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle, kraft, fpa, fpaFehlt, pfaend, pfFehlt]); if (marke && LOHN_LETZTE && LOHN_LETZTE.marke === marke) return LOHN_LETZTE.L;
+  const statusMap = konfig.nurBestaetigt ? (({ statusMapMitIst, statusMapMitAbrechnung }, { statusMapOhneAbwesende }) => statusMapMitAbrechnung(statusMapMitIst(statusMapOhneAbwesende(statusMapAlle({ weeks }, conf || {}, conf2 || {}), { weeks }, { antraege, freigaben: u && u.urlaubFreigaben, abschluesse: leseFehlerFuer("state:monatsabschluss") ? null : abschluesse || {}, durchfuehrung, ist }), ist || {}), zeitbefunde || {}, { weeks }))(await import("../lohn/istGilt.js"), await import("../lohn/abwesendSofort1224.js")) : null; const einsaetze = lohnZaehltMarkiert(allEinsaetze({ weeks, stammdaten: sd }).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date), konfig, statusMap);   // audit 10.11 (lot « reste », suite de Lohn M1) : la porte du Lohn-Monat — « nur bestätigt », bisTag/bisJetzt — et la marque lohnZaehltNicht, comme l'écran
   const sonstige = (sonstigeU && sonstigeU.antraege) || [];
   await luft(); const monate = {}; const rechne = lohnMonatRechner({ einsaetze, sd, konfig, statusMap, lager: { ist: ist || {}, anwesen, durchfuehrung, antraege: antraege || [], conf2: conf2 || {}, zeitbefunde, verwaltung: u, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle } });
   // T07 : retenues Fuhrpark CONFIRMÉES par le Lohn (toutes, filtrées par mois plus bas) ; bestaetigte() rend [] sans lecture quand fuhrpark:bussgeld_abzug est AUS
-  let fpa, fpaFehlt = false; try { const fpm = await import("../lohn/fuhrparkAbzug.js"); fpa = (await fpm.fuhrparkAbzugRepository.bestaetigte()) || []; } catch { fpa = []; fpaFehlt = true; }   // M3 08.12 (audit Lohn n°12) : lecture tombée ≠ « aucune retenue » — marquée plus bas
-  let pfaend = null, pfFehlt = false; const { pfaendungNeutral } = await import("../lohn/pfaendungRegel.js"); try { pfaend = await (await import("../lohn/pfaendung.js")).pfaendungRepository.stand(); } catch { pfFehlt = true; } let m = spanne.von.slice(0, 7); let schutz = 0;
+  let m = spanne.von.slice(0, 7); let schutz = 0;
   while (m <= spanne.bis.slice(0, 7) && schutz++ < 400) {
     // paie A1 (10.11.2026) : LA RECETTE DE L'ÉCRAN, entière (lohn/lohnMonatRezept.js). Hier ce livre refaisait la carte des
     // catégories à sa façon (avec les jours Büro, que l'écran ne paie pas ici — n°143) et appelait berechneLohnMonat sans
@@ -732,15 +744,15 @@ async function lohnMonateLesen(spanne, weeks, sd) {
     await luft(); let res = null;
     try {
       res = rechne(m);
-      let ks = [];
-      let ksFehlt = false; try { ks = await kraftstoffRepository.lohnabzuege(m); } catch { ks = []; ksFehlt = true; }
+      const { l: ks, fehlt: ksFehlt } = kraft[m] || { l: [], fehlt: true };
       res = pfaendungNeutral(mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m, fuhrpark: fpa, sd, pfaendungen: pfaend })), false); const nichtGelesen = [...(ksFehlt ? ["Kraftstoff"] : []), ...(fpaFehlt ? ["Fuhrpark"] : []), ...(pfFehlt ? ["Lohn"] : [])]; if (res && nichtGelesen.length) res = { ...res, abzuegeNichtGelesen: nichtGelesen };   // lohn:gruppe_maid_1122 (M3.w12b) : AUS sans effet · M3 08.12 (audit Lohn n°12) : le livre DIT ce qu'il n'a pas pu lire
     } catch (e) { console.warn("[dokumentation] Lohn-Monat", m, e); }
     if (res) monate[m] = res;
     const j = Number(m.slice(0, 4)), mo = Number(m.slice(5, 7));
     m = mo === 12 ? `${j + 1}-01` : `${j}-${String(mo + 1).padStart(2, "0")}`;
   }
-  return { monate, einsaetze, buero: buero || [], antraege: antraege || [], sonstige, uebersicht: u };
+  const L = { monate, einsaetze, buero: buero || [], antraege: antraege || [], sonstige, uebersicht: u }; LOHN_LETZTE = marke ? { marke, L } : null;
+  return L;
 }
 
 LESER.lohn = async (spanne) => {

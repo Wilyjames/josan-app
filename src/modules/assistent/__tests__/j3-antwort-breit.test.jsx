@@ -94,7 +94,7 @@ describe("④ fichier et feuille", () => {
     for (const c of ["ja-antwort-kopf", "ja-kopf", "ja-bloecke", "ja-hinweise", "ja-rueck", "ja-relais", "ja-gesten"]) expect(SRC).toContain(`className="${c}"`);
     const a = SRC.indexOf("\nfunction Antwort(");
     const koerper = SRC.slice(a, SRC.indexOf("\n}\n", a));
-    expect(koerper).toContain('<article className={"ja-antwort ja-art-" + f.art}');
+    expect(koerper).toContain('<article className={"ja-antwort ja-art-" + f.art + (');   // + « ja-hat-loesung » : le style sans :has() (css-has-eben)
     expect(koerper).not.toMatch(/\buse[A-Z]\w*\(/);   // la carte n'a aucun hook : elle s'appelle comme une fonction
   });
   it("aucune clé interdite ; jetons existants seulement", () => {

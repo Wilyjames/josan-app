@@ -37,7 +37,7 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 import { dikatVerfuegbar, dikatErlaubt, diktieren } from "./stimme.js";
 import * as GERAET from "../../lib/stimme/geraet.js";
 import * as ZWEIT from "../../lib/stimme/zweit.js";
-import { hausListe, mitKomma, sichereStuecke, zusammen } from "../../lib/stimme/hausSprache.js";
+import { befehl, hausListe, mitKomma, sichereStuecke, zusammen } from "../../lib/stimme/hausSprache.js";
 
 export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
 /** Sprachen, für die ein Modell auf dem Gerät liegt (lib/stimme/geraet-liste.js). */
@@ -134,7 +134,7 @@ export function textAufbereiten(roh) {
 /** Ein gesagter Befehl : « Plane … ein » wird oft als « Plan … ein » gehört (das e geht unter). Nur am Satzanfang und nur,
  *  wenn der Satz mit « ein » endet : dann war es der Befehl. Gilt für beide Hörer. */
 export function ordreRichten(text) {
-  const t = String(text || "").replace(/\b(einen|den|mein|meinen) vorschlag (von|über) (\d+) euro\b/i, "$1 Vorschuss $2 $3 Euro");   // « Vorschuss » klingt wie « Vorschlag » ; einen Vorschlag « von 200 Euro » verlangt niemand
+  const t = String(text || "").replace(/\b(einen|den|mein|meinen) vorschlag (von|über) (\d+) euro\b/i, "$1 Vorschuss $2 $3 Euro").replace(/\b(bin|ist|sind|war) kann(?=$|[.!?]| und\b)/i, "$1 krank");   // « Vorschuss » klingt wie « Vorschlag » ; einen Vorschlag « von 200 Euro » verlangt niemand
   return /^plan\s+\S.*\sein[.!]?$/i.test(t) ? "Plane" + t.slice(4) : t;
 }
 
@@ -186,7 +186,7 @@ export async function hausHoeren({ geraet, liste, ton, woerter }) {
   const h = geraet.hoerer({ saetze: [...liste.saetze, ...sichereStuecke(woerter, liste)], onText: (_t, m) => { zwei.push(...((m && m.woerter) || [])); } });
   try { for (let i = 0; i < ton.length; i += 16000) h.ton(ton.subarray(i, i + 16000), ZWEIT_TAKT); await h.fertig(); } finally { h.zu(); }
   if (!zwei.length) return null; const { worte, vertraut } = zusammen(woerter, zwei, liste), roh = worte.join(" ");
-  return roh ? { text: mitKomma(textAufbereiten(liste.zurueck(roh))), vertraut, gleich: liste.gleich(roh) } : null;
+  return roh ? { text: mitKomma(textAufbereiten(befehl(liste.zurueck(roh)))), vertraut, gleich: liste.gleich(roh) } : null;
 }
 
 const mikroGrund = (e) => {

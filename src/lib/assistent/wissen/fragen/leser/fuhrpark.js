@@ -13,7 +13,7 @@ export const wagen = (x) => x.q.fuhrpark.fahrzeuge.filter((v) => lebt(v) && istF
 const mittag = (iso) => new Date(`${iso}T12:00:00`);
 const tageWort = (t) => (t < 0 ? `seit ${zahlWort(-t, "Tag", "Tagen")} abgelaufen` : t === 0 ? "läuft heute ab" : `noch ${zahlWort(t, "Tag", "Tage")}`);
 /** « in den nächsten 30 Tagen » ou la période dite ; null = la règle d'alerte du module (60 jours). */
-const frist = (x) => (x.f.zeit.tage ? { von: x.heute, bis: plusTage(x.heute, x.f.zeit.tage), wort: `in den nächsten ${x.f.zeit.tage} Tagen` } : x.f.zeit.genannt ? { ...zeitraum(x.f), wort: `im Zeitraum ${zeitraum(x.f).wort}` } : null);
+const frist = (x) => (x.f.zeit.tage ? { von: x.heute, bis: plusTage(x.heute, x.f.zeit.tage), wort: `in den nächsten ${x.f.zeit.tage} Tagen` } : x.f.zeit.genannt ? { ...zeitraum(x.f), wort: `im Zeitraum ${zeitraum(x.f).wort}`, ...(/\bbis (?!jetzt|heute)|\bvor (?:ende|dem)\b/i.test(txt(x.f.roh || x.f.text)) && zeitraum(x.f).bis >= x.heute ? { von: x.heute, wort: `bis ${datum(zeitraum(x.f).bis)}` } : {}) } : null);   // Z0 24.12 : « bis Ende Februar » ist alles ab heute, nicht nur der Februar
 /** Le conducteur attribué ce jour-là : la Zuordnung datée, sinon la fiche (la règle de fahrzeugFrei). */
 const fahrerAm = (x, v, iso) => { const z = mitarbeiterFuerFahrzeugAm(x.q.fuhrpark.zuordnungen, v.id, iso); return txt(z ? z.mitarbeiterId : v.mitarbeiterId); };
 function fahrerSpannen(x, v, z) {
@@ -28,7 +28,7 @@ export const FUHRPARK = {
     leser(x) {
       const z = zeitraum(x.f, "tag"), ziel = { view: "fzzuord" }, alle = wagen(x), frei = [], nicht = [];
       for (const v of alle) {
-        const sperre = ["werkstatt", "stillgelegt"].includes(v.status) ? statusInfo(v.status).label : fahrzeugNutzungssperre(v, mittag(z.bis)) ? "TÜV abgelaufen" : "";
+        const sperre = ["werkstatt", "stillgelegt"].includes(v.status) ? statusInfo(v.status).label : fahrzeugNutzungssperre(v, mittag(z.bis)) ? "TÜV abgelaufen" : !txt(v.tuevBis) ? "ohne TÜV-Termin" : "";
         if (sperre) nicht.push({ v, warum: sperre });
         else if (fahrzeugFrei({ fahrzeug: v, zuordnungen: x.q.fuhrpark.zuordnungen, von: z.von, bis: z.bis })) frei.push(v);
         else { const s = fahrerSpannen(x, v, z); nicht.push({ v, warum: `bei ${[...new Set(s.map((a) => nameVon(x, a.id)))].join(", ")}` }); }

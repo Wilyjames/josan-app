@@ -1,0 +1,47 @@
+// josan:motor_namen_1225 — les neuf moteurs par leur nom : compris, expliqués, ouverts ; une question d'argent reste une question d'argent.
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { MOTOREN, MOTOR_NAMEN_SCHALTER, motorFrage, motorAntwort } from "../motorNamen1225.js";
+import { motorSagt } from "../kopf.js";
+import { zielRein } from "../post.js";
+import { stadtAntwort } from "../../josanStadt/antworten.js";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+
+const schalterKarteSetzen = (k) => schalterLeserSetzen(() => k);
+const AN = { "josan:zwilling_eins_1223": "an", "planspiel:fassung_1223": "an", [MOTOR_NAMEN_SCHALTER]: "an" };
+beforeEach(() => schalterKarteSetzen(AN)); afterEach(() => schalterLeserSetzen(null));
+
+describe("la phrase", () => {
+  it("chaque nouveau nom s'ouvre et s'explique", () => {
+    expect(MOTOREN.map((m) => m.name)).toEqual(["Wochenziel", "Machbarkeit", "Auswirkungen", "Planempfehlung", "Ausfallsicherheit", "Fristenvorschau", "Mehrkosten", "Erfahrungswerte", "Autopilot-Freigaben"]);
+    for (const m of MOTOREN) {
+      for (const s of [`Öffne ${m.der.toLowerCase()} ${m.name}`, `öffne ${m.name}`, `Kannst du mir ${m.der.toLowerCase()} ${m.name} öffnen?`, `Zeig mir ${m.der.toLowerCase()} ${m.name} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr: m.nr, art: "auf" });
+      for (const s of [`Was heißt ${m.name}?`, `Was bedeutet ${m.name}`, `Was ist mit ${m.name} gemeint?`, `Was zeigt der Motor ${m.name}?`]) expect(motorFrage(s), s).toEqual({ nr: m.nr, art: "was" });
+    }
+  });
+  it("les anciens noms : ceux de tous les jours seulement quand le Zwilling est nommé", () => {
+    for (const [s, nr] of [["Öffne die Ansicht Ziel", 0], ["Öffne Machbar im Zwilling", 1], ["Öffne den Motor Folgen", 2], ["Zeig mir den besten Plan im Zwilling", 3], ["Öffne Belastung in der Stadt", 4], ["Öffne die Ansicht Was kommt", 5], ["Öffne Kosten im Zwilling", 6], ["Öffne Gelernt im Zwilling", 7], ["Öffne den Autopiloten", 8]]) expect(motorFrage(s), s).toMatchObject({ nr, art: "auf" });
+    for (const s of ["Öffne die Kosten", "Zeig mir den besten Plan", "Was kommt?", "Was ist das Ziel?", "Was sind die Folgen?", "Öffne das Ziel", "Was brennt?"]) expect(motorFrage(s), s).toBeNull();
+  });
+  it("Mehrkosten d'un projet : une question d'argent, jamais la vue", () => {
+    for (const s of ["Wie hoch sind die Mehrkosten von Projekt Übung?", "Zeig mir die Mehrkosten von Projekt Übung", "Öffne die Mehrkosten von Baustelle Übung", "Mehrkosten Projekt Übung", "Was sind die Mehrkosten?", "Zeig mir die Mehrkosten", "Mehrkosten", "Mehrkosten eintragen"]) expect(motorFrage(s), s).toBeNull();
+  });
+});
+
+describe("la réponse", () => {
+  const wer = { drole: "chefin" };
+  it("« öffne » ouvre la vue ; « was heißt » laisse le bouton à la personne", () => {
+    const auf = []; const f = motorSagt("Öffne die Fristenvorschau", wer, (z) => auf.push(z)); expect(auf).toEqual([{ motor: 5 }]); expect(f.saetze[0].text).toMatch(/^Fristenvorschau: /);
+    const g = motorSagt("Was heißt Ausfallsicherheit?", wer, (z) => auf.push(z)); expect(auf).toHaveLength(1); expect(g.gesten).toEqual([expect.objectContaining({ ziel: { motor: 4 }, text: "Ausfallsicherheit öffnen" })]);
+    expect(zielRein(g.gesten[0].ziel)).toEqual({ motor: 4 }); expect(zielRein({ motor: 9 })).toBeNull(); expect(zielRein({ motor: "1" })).toBeNull();
+  });
+  it("sans la ville : la phrase, pas de bouton, rien ne s'ouvre ; clé éteinte ou Mitarbeiter : rien", () => {
+    expect(motorAntwort({ nr: 4 }, { stadt: false })).toMatchObject({ gesten: [], saetze: [{ kopf: true }, { grenze: true }] });
+    schalterKarteSetzen({ ...AN, "planspiel:fassung_1223": "aus" }); const auf = []; expect(motorSagt("Öffne die Fristenvorschau", wer, (z) => auf.push(z)).gesten).toEqual([]); expect(auf).toEqual([]);
+    schalterKarteSetzen({ ...AN, [MOTOR_NAMEN_SCHALTER]: "aus" }); expect(motorSagt("Öffne die Fristenvorschau", wer)).toBeNull();
+    schalterKarteSetzen(AN); expect(motorSagt("Öffne die Fristenvorschau", { person: "m1" })).toBeNull();
+  });
+  it("dans la ville : elle y va d'elle-même", async () => {
+    expect(await stadtAntwort({ text: "Öffne die Planempfehlung" }, null, null)).toMatchObject({ zeig: { motor: 3 }, knoepfe: [{ text: "Planempfehlung öffnen", ziel: { motor: 3 } }] });
+    expect((await stadtAntwort({ text: "Was heißt Planempfehlung?" }, null, null)).zeig).toBeUndefined();
+  });
+});

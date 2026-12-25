@@ -36,6 +36,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B(`(?:wie viele|welche) (baustellen|kunden) (?:hatten wir|haben wir|gab es)((?: dieses jahr| letztes jahr| im jahr \\d{4}| bisher))${ZEIT}(?: gehabt| betreut)?`, Z("frei-f1", "wie viele $1 schichten$2$3")),
   B(`welche (?:funktion|qualifikation|tätigkeit) (?:wird|brauchen wir|ist)${ZEIT}(?: am)?(?: meisten| häufigsten)(?: gebraucht| eingesetzt| gefragt)?${ZEIT}`, Z("frei-f1", "welche funktion hat die meisten schichten$1$2")),
   B(`wie (?:gut )?(?:ist|sind|war|waren)(?: die| unsere| wir)? ?(?:auslastung|ausgelastet)${ZEIT}|wie (?:ist|sind|war) (?:die|unsere|wir)${ZEIT} (?:auslastung|ausgelastet)${ZEIT}`, Z("frei-f1", "auslastung$1$2$3")),
+  B(`(?:was|wie viel) (?:kosten|kosteten|haben)(?: uns)?(?: die| unsere| alle)* baustellen${ZEIT}(?: gekostet)?|(?:(?:zeig(?:e|t)?|nenn(?:e)?)(?: mir| uns)? )?(?:die )?(?:kosten|ausgaben) (?:je|pro|nach|der|aller|für alle) baustellen?${ZEIT}`, Z("wi-f15", "teuerste$1$2")),   // A5 24.12 : « Was kosten die Baustellen im November? »
   B(`welche baustelle (?:ist|war|kostet|kostete)${ZEIT}(?: die| am)? (?:teuerste|teuersten|meisten|meiste geld|am teuersten)${ZEIT}|(?:welche baustelle|was) kostet(?: uns)?${ZEIT} am meisten(?: geld)?${ZEIT}`, Z("wi-f15", "teuerste$1$2$3$4")),
   B("wie viele (?:kilometer|km) (?:sind|haben|fahren) (?:wir|alle|unsere autos)(?: .*)?(?: gefahren| zurückgelegt)?", Z("koo-f7", "kilometer")),
   // Unterkunft

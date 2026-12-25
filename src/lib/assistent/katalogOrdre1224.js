@@ -41,7 +41,7 @@ export function katalogOrdre(text) {
 
 /** Les noms du menu (NAVG, legacy/App.jsx) : une carte dit QUEL écran s'ouvre. */
 export const SCHIRM_NAME = Object.freeze({
-  todos: "Meine Aufgaben", todosall: "Alle Aufgaben", koord: "Koordination", ziele: "Ziele", plan: "Wochenplan", unbest: "Offene Bestätigungen", abwesenheiten: "Abwesenheiten", antr: "Anträge", durchfuehrung: "Durchführung", msgs: "Mitteilungen", wa: "WhatsApp", ln: "Leistungsnachweise", postfach: "Baustellen-Postfach", datencenter: "Datencenter",
+  todos: "Meine Aufgaben", entscheidungen: "Entscheidungen", todosall: "Alle Aufgaben", koord: "Koordination", ziele: "Ziele", plan: "Wochenplan", unbest: "Offene Bestätigungen", abwesenheiten: "Abwesenheiten", antr: "Anträge", durchfuehrung: "Durchführung", msgs: "Mitteilungen", wa: "WhatsApp", ln: "Leistungsnachweise", postfach: "Baustellen-Postfach", datencenter: "Datencenter",
   dokumentation: "Dokumentation", dokumente: "Dokumente & Befähigungen", schulungen: "Schulungen", urlaubverw: "Urlaub", bestaetigungen: "Bestätigungen", kosten: "Kosten", psakleidung: "PSA & Kleidung", medizinisch: "Medizin. Unterlagen", stamm: "Stammdaten", speicher: "Speicher", lohnauto: "Lohn (automatisch)", lohn: "Lohnabrechnungen", lohnmonat: "Lohn-Monat", loehne: "Stundenlöhne",
   material: "Material", matverfolgung: "Material-QR", fuel: "Kraftstoff", unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", fzliste: "Fahrzeugliste", fzzuord: "Auto ↔ Mitarbeiter", fzprotokoll: "Übergabe-Protokolle", fzpostfach: "Fahrzeugpostfach", fzfuehrerschein: "Führerscheine", fzadac: "ADAC", fzwartung: "TÜV & Wartung", fzereignis: "Ereignisse", fzfahrten: "Fahrten je Fahrzeug", fzversicherung: "Versicherung", fzkosten: "Kfz-Kosten",
   berichte: "Berichte", rentab: "Rentabilität je Baustelle", statzuord: "Kosten-Zuordnung", finanzen: "Kosten & Erlöse", projekte: "Projekte & Nachträge", qmcockpit: "QM-Übersicht", abweichungen: "Abweichungen & Maßnahmen", notation: "Notation",
@@ -57,6 +57,7 @@ function schirmWort(t) {
   const m = OEFFNE.exec(t); if (!m || (/^mach/iu.test(t) && !/\sauf[.!]*$/iu.test(t))) return null;
   if (!_schirme) { _schirme = new Map(); for (const [v, l] of Object.entries(AUCH)) for (const w of l) _schirme.set(eng(w), v); for (const [v, n] of Object.entries(SCHIRM_NAME)) _schirme.set(eng(n), v); }
   const v = _schirme.get(eng(m[1])) || _schirme.get(eng(m[1].replace(MIT_MONAT, "")));   // « Zeig mir den Lohn-Monat November » : le mois dit ne change pas l'écran
+  if (v === "kosten" && /^(?:bitte\s+)?zeig/iu.test(t) && MIT_MONAT.test(m[1])) return null;   // A5 24.12 : « Zeig mir die Kosten im November » veut les chiffres (wi-f9), pas l'écran
   return v ? { id: null, satz: t, ansicht: v, regel: null, genau: true, schirm: true } : null;
 }
 

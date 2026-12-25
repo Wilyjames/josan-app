@@ -15,7 +15,7 @@
 import { ttFor } from "../../i18n.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js"; import { wortNormal } from "../../lib/assistent/worte.js"; import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
-import { kiBereit } from "./ki.js";
+import { kiBereit } from "./ki.js"; import { pseudonymisieren } from "../../lib/ki/pseudonym.js";
 import { berlinTag } from "../../lib/dates.js";   // SM-11 / T-04
 import { handbuecher } from "../../lib/assistent/handbuch.js"; import { HANDBUECHER as HANDBUECHER_PROD } from "../../lib/assistent/handbuchIndex.js";   // n°112 T-12 (nuit 21.11) : l'index servi (prod, ou titres allemands sous assistent:handbuch_deutsch_titel_1121)
 import { spracheRaten } from "../../lib/assistent/grammatik.js";
@@ -41,7 +41,7 @@ export function passtZurFrage(x, q, kontext) {
 }
 
 export function handbuchAntwort(q, e, sprache, kontext = null) {
-  if (e && e.erkannt) return null;
+  if (e && (e.erkannt || e.auftragOffen)) return null;   // COORD 21:59 : ein Auftrag endet nie als Zitat aus dem Handbuch
   if (deutschZuerstAn() && deutschGefragt(q, sprache)) return handbuchAntwortDeutsch(q, sprache, kontext);   // SMART-JA02 (josan.deutsch_zuerst, AUS = la suite, inchangée)
   // La recherche des manuels compte aussi les petits mots (« einen »,
   // « morgen ») : on ne cite une section que si un mot PORTEUR de la question
@@ -109,7 +109,33 @@ export function befehlEintrag(eintrag, antwort) {
   return antwort ? { ...eintrag, f: antwort } : eintrag;
 }
 
-export async function kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, handbuchStatt, dauerId = null }) {
+/** « Pas compris » se dit de deux façons : rien trouvé, ou « Meintest du … ? » (frage_nah). Dans les deux cas l'IA est demandée d'abord (S5, 24.12.2026). */
+export const kiOffen = (e) => !!e && (!e.erkannt || e.frage === "wissen:frage_nah");
+/** Deux lectures possibles : Wily demande, deux boutons, rien n'est deviné. */
+export function auswahlAntwort(saetze, sprache) {
+  const t = (x) => ttFor(sprache, x), l = saetze.slice(0, 3);
+  return { sprache, art: "praezisierung", gesten: [], saetze: [{ schluessel: "ki_auswahl", werte: null, art: "frage", text: `${t("Meinst du")} ${l.map((s) => `„${String(s).replace(/[.\s]+$/, "")}“`).join(` ${t("oder")} `)}?`, quelle: "ki", quelleText: t("KI — nur umformuliert"), kopf: true }],
+    vorschlaege: l.map((s) => ({ art: "frage", text: s, ersetzen: s })) };
+}
+/** Personne n'a compris, ni Wily ni l'IA : les deux questions du profil les plus proches, au lieu d'un refus seul. Rien de proche : « nicht verstanden » et trois questions à toucher ; le Mitarbeiter garde la sienne (leicht1224.js). */
+export async function nachbarnZeigen({ q, w0, kontext, sprache }) {
+  const { naechsteFragen, AUSWEG } = await import("../../lib/ki/beispiele1224.js"), l = naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext), t = (x) => ttFor(sprache, x);
+  if (!l.length) return kontext && kontext.drole ? { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "ki_unklar", werte: null, text: t("Das habe ich nicht verstanden."), kopf: true }, { schluessel: "ki_unklar2", werte: null, text: t("Sag es bitte mit anderen Worten, oder tippe auf eine Frage."), quelleText: "" }], vorschlaege: AUSWEG.map((x) => ({ art: "frage", text: x, ersetzen: x })) } : null;
+  return { ...auswahlAntwort(l, sprache), ausNaehe: true };
+}
+
+/** Compris, mais Wily ne sait pas encore le faire : il le dit, sans répondre à côté ; les questions voisines restent à toucher. */
+export function fehltAntwort(sinn, sprache, nah = []) {
+  const t = (x) => ttFor(sprache, x), s = String(sinn).replace(/[.\s]+$/, "");
+  return { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "ki_fehlt", werte: null, text: t("Das kann ich noch nicht."), kopf: true }, { schluessel: "ki_fehlt_sinn", werte: null, text: `${t("Verstanden habe ich")}: ${s}${/\?$/.test(s) ? "" : "."}`, quelleText: "" }], ...(nah.length ? { vorschlaege: nah.map((x) => ({ art: "frage", text: x, ersetzen: x })) } : {}) };
+}
+/** L'IA D'ABORD (S5, 24.12.2026) : quand la phrase n'est pas une phrase connue. `wissen` = beispiele1224.js déjà chargé ; sinon, le chemin d'hier (l'IA après l'échec). */
+export function kiZuerst(wissen, q, { w0, kontext, sicherHier = false }) {
+  if (!wissen || String(q).trim().split(/\s+/).length < 2) return false; const text = pseudonymisieren(q, woerterDerWelt(w0)).text;
+  if (wissen.istBekannt(text, kontext)) return false; return !sicherHier || wissen.fremdeWorte(text, kontext).length > 0;
+}
+
+export async function kiNachdenken({ ki, q, w0, kontext = null, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, handbuchStatt, dauerId = null, hier = null }) {
   zaehler.current += 1;
   const id = `a${zaehler.current}`;
   const t = (x) => ttFor(sprache, x);
@@ -119,10 +145,18 @@ export async function kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, 
   setFaden((alt) => (gross ? [...alt, warten] : [warten]));
   setText(""); setReiter("gespraech");
   const r = await Promise.resolve()
-    .then(() => ki(q, { woerter: woerterDerWelt(w0), sprache, heute: berlinTag(jetzt || new Date()) }))   // SM-11 / T-04 (audit transverse 11.11) : le jour de Berlin, pas le jour UTC — entre minuit et 1 h (hiver) ou 2 h (ete), l'IA recevait la veille.
+    .then(() => ki(q, { woerter: woerterDerWelt(w0), kontext, sprache, heute: berlinTag(jetzt || new Date()) }))   // SM-11 / T-04 (audit transverse 11.11) : le jour de Berlin, pas le jour UTC — entre minuit et 1 h (hiver) ou 2 h (ete), l'IA recevait la veille.
     .catch(() => null);
   const dau = dauerId ? { dauerId } : {};   // audit 11.11 : le Dauerauftrag suit sa phrase jusqu'au oui
-  if (r && r.satz) { stellen(r.satz, { ohneKi: true, kiSatz: { satz: r.satz, frage: q }, ersetzt: id, ...dau }); return; }
+  if (r && r.satz) { try { stellen(r.satz, { ohneKi: true, kiSatz: { satz: r.satz, frage: q }, ersetzt: id, ...dau }); } catch (err) { console.error("kiNachdenken", err); stellen(q, { ohneKi: true, ersetzt: id, ...dau }); } return; }   // une panne de lecture ne laisse jamais « Wily denkt nach … » à l'écran
+  //  L'IA hésite. La lecture de Wily est l'une des deux, ou la phrase n'a aucun mot inconnu : Wily répond, sans question inutile.
+  if (r && r.auswahl && hier && hier.lese) { const id0 = hier.lese(q), ids = r.auswahl.map(hier.lese); if (id0 && (ids.includes(id0) || !hier.fremdAlle)) { setFaden((alt) => alt.filter((x) => x.id !== id)); hier.los(); return; } if (ids[0] && r.auswahl.length > 1 && ids.every((x) => x === ids[0])) r.satz = r.auswahl[0]; }
+  if (r && r.satz && r.auswahl) { stellen(r.satz, { ohneKi: true, kiSatz: { satz: r.satz, frage: q }, ersetzt: id, ...dau }); return; }
+  if (r && r.auswahl && r.auswahl.length > 1) { const f = auswahlAntwort(r.auswahl, sprache); setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:auswahl", verstanden: [] }, f } : x))); return; }
+  if (r && r.auswahl && r.auswahl.length === 1) { const f = { ...auswahlAntwort(r.auswahl, sprache) }; setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:auswahl", verstanden: [] }, f } : x))); return; }
+  if (r && r.fehlt && !(hier && hier.karte)) { const { naechsteFragen } = await import("../../lib/ki/beispiele1224.js"), f = fehltAntwort(r.fehlt, sprache, naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext, 3)); setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:fehlt", verstanden: [] }, f } : x))); return; }
+  if (r && r.unklar && hier && hier.fremd) { const f = await nachbarnZeigen({ q, w0, kontext, sprache }).catch(() => null); if (f) { setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:unklar", verstanden: [] }, f } : x))); return; } }
+  if (hier) { setFaden((alt) => alt.filter((x) => x.id !== id)); hier.los(); return; }   // l'IA n'a rien d'autre, ou elle ne répond pas : la lecture de Wily, comme sans réseau
   const fH = handbuchStatt();
   if (fH) { setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, f: fH } : x))); return; }
   stellen(q, { ohneKi: true, ersetzt: id, ...dau });

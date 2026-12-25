@@ -6,7 +6,7 @@
 //   · « Ansehen » : une ligne par panne qui ouvre des heures : qui tombe, ce que cela ouvre, ce que le plan fait, son état.
 //  Rien n'est écrit, aucun message ne part. Clé éteinte, ou profil sans le Wochenplan : ce composant ne rend rien et ne lit rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
@@ -17,6 +17,7 @@ import { nachtProbeAn, nachtWocheAn, schonAn, nachtTeilenAn } from "./schalter.j
 import { merkAus, merkLesen, merkSchreiben, umWort, morgenVon } from "./merken.js";
 import { probeSicht, wocheSicht, schonSicht, haeuserAus } from "./sicht.js";
 import { schonSatz } from "./schon.js";
+import { eiltGetan, eiltGetanAbonnieren } from "./eilt.js";
 
 // Habillage : la carte de la maison (celle de « Plan senden », besterPlan), une ligne de haut tant qu'on n'ouvre pas. Aucune couleur en dur.
 const CSS = `.zep{margin:12px 0 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0}
@@ -90,6 +91,8 @@ export function ErsatzplaeneBild({ sicht, merk = null, um = null, jetzt = 0, auf
   </>);
 }
 
+/** Les semaines de la coque (hand/leihe.js), une demi-seconde après le geste : elle s'est redessinée. null : pas de coque ici. */
+async function frischePlan() { await new Promise((ok) => setTimeout(ok, 500)); const f = (await import("../planspiel1215/host/plan1222/hand/leihe.js")).handLeihe(); return f && Array.isArray(f.weeks) ? f.weeks : null; }
 /**
  * @param holen   porte de banc : () => Promise<{ probe, stand } | null> (défaut : rechnen.js, chargé à la demande)
  * @param holenWoche  porte de banc du lot 3 : () => Promise<{ woche, stand } | null>
@@ -142,13 +145,18 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
     const halt = imLeerlauf(los, 4000);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
   }, [mitWoche, da, holenWoche, jetzt]);
-  // lot 2c : ce qui est déjà tombé, dès que demain est à l'écran
+  // lot 2c : ce qui est déjà tombé, dès que demain est à l'écran ; relu quand la carte « Ersatz jetzt entscheiden » vient de changer le plan (lot 6f)
+  const getan = useSyncExternalStore(eiltGetanAbonnieren, eiltGetan, eiltGetan);
   useEffect(() => {
     if (!mitSchon || !da) return undefined;
     let lebt = true;
-    (async () => { try { const f = holenSchon || (await import("./rechnen.js")).schonHolen, r = await f(jetzt == null ? {} : { jetzt }); if (lebt && r && r.gelesen) setSc(r); } catch (e) { console.warn("[nacht-probe] Schon ausgefallen nicht gerechnet", e); } })();
+    (async () => { try {
+      // après un geste : le plan que la coque tient à cet instant ; l'état commun de la Lage n'est relu que toutes les cinq minutes
+      const weeks = getan ? await frischePlan() : null; if (!lebt) return;
+      const f = holenSchon || (await import("./rechnen.js")).schonHolen, r = await f({ ...(jetzt == null ? {} : { jetzt }), ...(weeks ? { weeks } : {}) }); if (lebt && r && r.gelesen) setSc(r);
+    } catch (e) { console.warn("[nacht-probe] Schon ausgefallen nicht gerechnet", e); } })();
     return () => { lebt = false; };
-  }, [mitSchon, da, holenSchon, jetzt]);
+  }, [mitSchon, da, holenSchon, jetzt, getan]);
   // lot 6c : au niveau 4, ce que Wily ne peut plus annoncer à temps monte devant « Bei dir » ; relu chaque minute, l'heure avance
   useEffect(() => {
     if (!sc) return undefined;

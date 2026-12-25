@@ -105,7 +105,7 @@ describe("startWache · l'aide quand la session est confirmée", () => {
     const weg = hilfeZeigen(document, { onAbmelden: ab });
     hilfeZeigen(document, { onAbmelden: ab });
     expect(document.body.kinder.length).toBe(1);
-    document.querySelector("[data-anker='start.wache']").kinder[1].click();
+    document.querySelector("[data-anker='start.wache']").kinder[0].click();
     expect(ab).toHaveBeenCalledTimes(1);
     document.boot = false;
     vi.advanceTimersByTime(1500);

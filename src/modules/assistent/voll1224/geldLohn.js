@@ -42,7 +42,7 @@ const lage = async (q, maId, ab) => {
 async function satzLesen(o) {
   const { darfLohnsaetzePflegen } = await import("../../../lib/lohnsaetze.js"); if (!darfLohnsaetzePflegen(o.kontext.drole)) return { halt: "Stundensätze trägt nur ein, wer die Löhne pflegt. Dein Profil darf das nicht." };
   const q = await (o.lesen.saetze ? o.lesen.saetze() : saetze()); if (!q) return { halt: NICHT }; const heute = berlinTag(o.jetzt);
-  const p = eine(o.satz, o); if (p.halt) return p; const wert = betragIm(o.satz); const ab = abTag(o.satz, o.jetzt);
+  const p = o.fest ? { person: { maId: o.fest.maId, name: o.fest.name } } : eine(o.satz, o); if (p.halt) return p; const wert = o.fest ? o.fest.wert : betragIm(o.satz); const ab = o.fest ? o.fest.ab : abTag(o.satz, o.jetzt);   // fest : Person, Betrag und Beginn sind gewählt, nicht gesagt (Zwilling, u-lohn-schritte-tueren.js)
   if (!p.person) {
     const { stundensatzAm } = await import("../../lohn/stundensatz.js"); const da = maVon(o.welt).filter((m) => m && txt(m.name) && !m.deletedAt); const ohne = da.filter((m) => stundensatzAm(q.sd, m.id, "std", heute, q.k).satz == null); const fix = ohne.filter((m) => (q.buero[m.id] || {}).modus === "fix"); const l = ohne.filter((m) => !fix.includes(m)).map((m) => txt(m.name));
     const zeilen = [["Ohne Stundensatz", l.length ? kurz(l, 12) : "niemand"], ...(fix.length ? [["Mit festem Gehalt", kurz(fix.map((m) => txt(m.name)))]] : [])];

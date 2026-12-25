@@ -1,5 +1,5 @@
 // JOSAN HANDELN 12 (24.12.2026) — PROJEKTE : anlegen, abschließen (archivieren), Nachtrag, Kundentermin. Les portes sont celles de l'écran « Projekte » (projekte/repository.js) et des Aufgaben.
-import { txt, klein, orteImSatz, rufNeu, nein, RUECKNAHME, darf, sdVon, tagLesen, TAGWORT } from "../handelnBueroHilfe.js";
+import { txt, klein, orteImSatz, rufNeu, nein, RUECKNAHME, darf, sdVon, tagLesen, TAGWORT, datumZahlen } from "../handelnBueroHilfe.js";
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
 import { euro, zahlAusDe } from "../../../lib/format.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -10,7 +10,7 @@ const NUR_MIT_NACHTRAG = "projekte:loeschen-nur-mit-nachtrag";
 const kopfZeilen = (p) => [["Projekt", projektName(p)], ...(nummern(p) ? [["Nummer", nummern(p)]] : []), ...(txt(p.kunde) ? [["Kunde", txt(p.kunde)]] : [])];
 
 // ---- 1. un projet depuis l'Auftrag du plan -------------------------------------------------------
-const FELD = [["kunde", /^kunde:?\s+(.+)$/iu], ["pnr", /^(?:projekt-?\s?)?(?:nummer|nr\.?):?\s+(.+)$/iu], ["anr", /^a-?(?:nummer|nr\.?):?\s+(.+)$/iu], ["budget", /^budget:?\s+([\d.,]+)\s*(?:€|euro)?$/iu]];
+const FELD = [["kunde", /^kunde:?\s+(.+)$/iu], ["pnr", /^(?:projekt-?\s?)?(?:nummer|nr\.?):?\s+(.+)$/iu], ["anr", /^a-?(?:nummer|nr\.?):?\s+(.+)$/iu], ["budget", /^budget:?\s+([\d.,]+)\s*(?:€|euro)?$/iu], ["von", /^(?:beginn|start)\S*:?\s+(?:am\s+)?(.+)$/iu], ["bis", /^ende:?\s+(?:am\s+)?(.+)$/iu]];
 /** « Hanau Nord, Kunde Muster Bau, Nummer P-77, Budget 5.000 Euro ». */
 function felderAus(text) {
   const f = { titel: "" }; for (const roh of text.split(/,\s+/u).map(ohneEnde).filter(Boolean)) { const t = FELD.find(([, re]) => re.test(roh)); if (t) f[t[0]] = ohneEnde(t[1].exec(roh)[1]); else if (!f.titel) f.titel = roh; else return { fremd: roh }; }
@@ -30,6 +30,7 @@ async function anlegenLesen(o) {
     f = { titel: txt(v.baustelle), kunde: txt(v.kunde), pnr: txt(v.pnr), anr: txt(v.anr) };
   }
   const felder = { titel: f.titel || "", kunde: f.kunde || "", pnr: f.pnr || "", anrs: f.anr ? [f.anr] : [], ...(f.budget != null ? { budget: zahlAusDe(f.budget) } : {}) }; const zeilen = [["Name", felder.titel || "ohne Namen"], ["Kunde", felder.kunde || "nicht genannt"], ["Projekt-Nr.", felder.pnr || "nicht genannt"], ...(felder.anrs.length ? [["A-Nummer", felder.anrs[0]]] : []), ["Budget", felder.budget ? euro(felder.budget) : "noch keins"]];
+  for (const [k, w] of [["von", "Beginn"], ["bis", "Ende"]]) if (f[k]) { const tag = tagLesen(datumZahlen(f[k]), o.jetzt); if (!tag) return { halt: `${w}: Dieser Tag ist nicht lesbar oder schon vorbei. ${bsp}`, zeilen }; felder.zeitraum = { ...(felder.zeitraum || {}), [k]: tag }; zeilen.push([w, anzeigeTag(tag)]); }
   const da = gibtEs(projekte, felder); if (da) return { halt: da.archiviert ? "Dieses Projekt gibt es schon, es liegt im Archiv." : "Dieses Projekt gibt es schon.", zeilen: kopfZeilen(da) };
   return { zeilen, offen: ["Am Wochenplan ändert sich nichts. Budget und Soll trägst du im Projekt ein.", ...(schalterAn(NUR_MIT_NACHTRAG) && !darf(["nachtrag"], o.kontext) ? ["Zurücknehmen kann das nur, wer auch Nachträge bearbeiten darf."] : [])],
     schritt: { porte: AKTE_TUER.ANLEGEN, args: { felder, profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: "Das Projekt anlegen" } };
@@ -92,7 +93,7 @@ async function terminLesen(o) {
 const DING = "(?:baustellen?|projekte?s?)";
 const IM_PLAN = /\b(?:wochen)?plan\b|\bkw\b|\bwoche\b|\bschicht/iu;
 export const AKTE_GESTEN = Object.freeze([
-  { id: "projektab", titel: "Projekt abschließen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"], re: new RegExp(`^(?:bitte\\s+)?(?:schlie(?:ß|ss)\\S*\\s.*\\bab\\b|(?:beende|archivier)\\S*\\s+(?:.*\\s)?${DING}\\b)`, "iu"),
+  { id: "projektab", titel: "Projekt abschließen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"], re: new RegExp(`^(?:bitte\\s+)?(?:schlie(?:ß|ss)\\S*\\s.*\\bab\\b|(?:beende|archivier)\\S*\\s+(?:.*\\s)?${DING}\\b|(?:setz|stell|markier|mach)\\S*\\s+(?:.*\\s)?${DING}\\b.*\\b(?:abgeschlossen|fertig|beendet)\\b)`, "iu"),
     passt: (s, welt) => !/^\S+\s+(?:\S+\s+){0,2}?(?:monat\S*|tag\S*|woche|kw|aufgabe\S*|abweichung\S*|unterweisung\S*|bericht\S*|ma(?:ß|ss)nahme\S*|lohn\S*|inventur|schicht\S*|vertrag\S*)(?=\s)/iu.test(s.replace(/^bitte\s+/iu, "")) && (new RegExp(`\\b${DING}\\b`, "iu").test(s) || projektNamen(welt).some((x) => enthaelt(s, x)) || orteImSatz(s, welt).length > 0), lesen: abschliessenLesen },
   { id: "projektneu", titel: "Projekt anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"], re: new RegExp(`^(?:bitte\\s+)?(?:(?:leg|erstell|eröffne|mach)\\S*\\s+(?:mir\\s+)?(?:(?:die|das|ein|eine|einen|aus)\\s+)?(?:neue[sn]?\\s+)?${DING}\\b|(?:leg|erstell|mach|übernimm)\\S*\\s+.*\\bauftrag\\b.*\\bals\\s+(?:neues\\s+)?projekt\\b)`, "iu"), passt: (s) => !IM_PLAN.test(s.replace(/:\s.*$/u, "")) && !/\bab\s*[.!]*$/iu.test(s), lesen: anlegenLesen },
   { id: "nachtrag", titel: "Nachtrag erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["nachtrag"], re: /^(?:bitte\s+)?(?:erstell|erfass|leg|schreib|mach|trag)\S*\s+(?:mir\s+)?(?:(?:ein|eine|einen|den|neuen)\s+)*nachtrag\b/iu, lesen: nachtragLesen },
@@ -107,7 +108,7 @@ export function akteTueren() {
   return {
     [AKTE_TUER.ANLEGEN]: async ({ felder, von: wer } = {}) => {
       const r = await repo(); const da = gibtEs((await r.liste()) || [], felder); if (da) return nein("schon_da", "Dieses Projekt hat inzwischen jemand angelegt. Es wird kein zweites angelegt.");
-      const p = await r.anlegen(felder, wer); return { ok: true, id: p.id, neu: !p.schonVorhanden };
+      const p = await r.anlegen(felder, wer); if (felder.zeitraum && !p.schonVorhanden) await r.aendern(p.id, { zeitraum: felder.zeitraum }, wer); return { ok: true, id: p.id, neu: !p.schonVorhanden };
     },
     projektAnlegenWeg: async ({ ergebnis, profil, schreibRechte, von: wer } = {}) => {
       const id = (ergebnis || {}).id; if (!id || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das Projekt gab es schon vorher."); if (schalterAn(NUR_MIT_NACHTRAG) && !darf(["nachtrag"], { drole: profil, schreibRechte })) return nein("keine_berechtigung", "Löschen darf hier nur, wer auch Nachträge bearbeiten darf.");

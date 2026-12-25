@@ -113,7 +113,7 @@ export const appTorTeil = (name) => {
   },
 };
 /** Une image importée par un module (ex. wilyTeam1224/imTeam.js) : une adresse vide ; hors de Vite, rolldown ne sait pas la charger. */
-const bilderLeer = { name: "bilder-leer", load(id) { return /\.(?:webp|png|jpe?g|avif)$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } };
+const bilderLeer = { name: "bilder-leer", load(id) { return /\.(?:webp|png|jpe?g|avif|svg)$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } };
 export async function einSkript(bauen) {
   // Z5 24.12 : d'abord l'iife seule. Rien laissé à part (le cas courant) : c'est le script d'hier, à l'octet, en un assemblage au lieu de deux.
   // Refusée (morceaux à part) : l'essai esm les nomme, puis le repli, comme avant ; toute autre erreur y ressort aussi.
@@ -137,7 +137,7 @@ async function zusammensetzen(quelle, horsScene = []) {
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
       plugins: [...(horsScene.length ? [{ name: "hors-scene", load(id) { const z = horsScene.find((x) => id.split("\\").join("/").endsWith("/" + x.split("#")[0]));
         if (z && z.includes("#")) return { code: `export const ${z.split("#")[1]} = () => null;`, moduleType: "js" };   // « fichier#Composant » : importé statiquement, rendu null comme sous sa clé AUS (la scène ne pose pas la clé)
-        return z ? { code: `throw new Error(${JSON.stringify(`banc : ${z} hors scène`)});`, moduleType: "js" } : null; } }] : []), { name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+        return z ? { code: `throw new Error(${JSON.stringify(`banc : ${z} hors scène`)});`, moduleType: "js" } : null; } }] : []), { name: "css-leer", load(id) { return /\.(?:css|webp|png|jpe?g|gif|avif|svg)$/.test(id) || id.startsWith("\0leer:")   /* A5 24.12 : une image importée (wily-rund.webp) se charge dans Vite, pas ici : une adresse vide */ ? { code: "export default ''", moduleType: "js" } : null; },
         // Les imports d'actifs Vite (`?url`, `?raw`, `?worker`, ex. le worker de pdf.js, src/lib/pdfjsLaden.js) ne se
         // chargent pas hors de Vite (UNLOADABLE_DEPENDENCY) : ils rendent un module vide, comme dans le harnais a2-ma-0607.
         // Un tel import faisait déjà échouer l'assemblage : aucune scène qui s'assemblait ne change.

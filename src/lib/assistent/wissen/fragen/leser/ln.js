@@ -8,14 +8,18 @@ import { isX } from "../../../../format.js";
 import { tagGeplant } from "../../../../tagMarken.js";
 import { lnKey } from "../../../../../modules/ln/logic.js";
 import { istStorniert } from "../../../../istStorniert.js";
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, datum, plusTage, tagVon, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
+import { ding, tagDing, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, datum, plusTage, tagVon, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
 
 const LNZ = { view: "ln" };
+/** La porte de l'app ouvre ce Leistungsnachweis-là (App.jsx, `lnKey` : « semaine|Kasten|jour »). */
+const genau = (e) => (e.gedecktVon || e.key ? { view: "ln", lnKey: e.gedecktVon || e.key, weekTag: String(e.gedecktVon || e.key).split("|")[0] } : LNZ);
 const STATUS = { angefordert: "fehlt noch", eingereicht: "ist eingereicht, aber noch nicht geprüft", akzeptiert: "ist angenommen", abgelehnt: "ist abgelehnt", abgeleitet: "liegt zur Unterschrift bereit", unterschrieben: "ist unterschrieben, aber noch nicht geprüft" };
 const statusWort = (s) => STATUS[s] || `hat den Stand „${txt(s).replaceAll("_", " ") || "unbekannt"}“`;
 const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
 const passt = (x, e) => istOrt(x, e.title) && (!x.f.kunde || txt(e.kunde).toLowerCase() === x.f.kunde.toLowerCase()) && (!x.f.auftrag || txt(e.anr).toUpperCase() === x.f.auftrag.toUpperCase());
 /** Chaque jour de chantier avec le statut de son LN : la liste de l'écran, sur les semaines données. */
+/** « <Woche>|<Kasten>|<Tag> » (lnKey) + le jour : la chose du registre des solutions. */
+const lnDing = (e) => { const bi = txt(e.key).split("|").at(-2); return /^\d+$/.test(bi || "") ? ding(tagDing("ln", e.iso, Number(bi)), `${e.title}, ${tagWort(e.iso)}`) : {}; };
 export const tage = (x, weeks) => weeks.flatMap((w) => lnManagementListe(w, x.q.lnMagazin.lnState, x.sd, x.q.lnMagazin.dokumente, x.jetzt)).map((e) => ({ ...e, iso: isoDay(e.dd) }))
   .filter((e) => e.nachweisPflichtig && passt(x, e)).sort((a, b) => a.iso.localeCompare(b.iso));
 /** Les points de la Prüfliste du dossier (fehlerCheckliste), en mots courts. Le modèle du client n'est pas lu ici : ce point ne se dit pas. */
@@ -34,7 +38,7 @@ export const LN = {
       if (/(?:^|\s)(?:alte|älte)|rückst|ruckst/i.test(x.f.text || "")) {   // « älter als eine Woche » : ce qui manque depuis plus de sept jours, dans tout le plan chargé
         const bis = plusTage(x.heute, -7), l = tage(x, x.weeks).filter((e) => e.needsLn && e.lnStand === "fehlt" && e.iso < bis), seit = x.weeks.map((w) => isoDay(dayDate(w.monday, 0))).filter(Boolean).sort()[0];
         return satz(l.length ? `${zahlWort(l.length, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")} seit mehr als einer Woche${ORT(x)}.` : `Kein Leistungsnachweis${ORT(x)} fehlt seit mehr als einer Woche.`,
-          l.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", abgelehnt" : ""}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ })), { ziel: LNZ, ...(seit ? { grenze: `Gesehen ist der geladene Plan, ab ${datum(seit)}.` } : {}) });
+          l.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", abgelehnt" : ""}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ, ...lnDing(e) })), { ziel: LNZ, ...(seit ? { grenze: `Gesehen ist der geladene Plan, ab ${datum(seit)}.` } : {}) });
       }
       const z = zeitraum(x.f), alle = tage(x, wochenIn(x, z)).filter((e) => inZeit(e.iso, z));
       if (!alle.length) return satz(`${z.wort}${ORT(x)}: Es ist kein Tag geplant, der einen Leistungsnachweis braucht.`, [], { ziel: LNZ });
@@ -46,7 +50,7 @@ export const LN = {
       const grenze = [pruefen ? `Dazu ${pruefen === 1 ? "ist" : "sind"} ${zahlWort(pruefen, "Leistungsnachweis", "Leistungsnachweise")} da, aber noch nicht geprüft.` : "", leer ? `${zahlWort(leer, "geplanter Tag hat", "geplante Tage haben")} noch keine Person und ${leer === 1 ? "zählt" : "zählen"} hier nicht mit.` : ""].filter(Boolean).join(" ") || null;
       // „Fehlend“ de l'écran compte des Baustellen : sa fonction, sur la semaine entière seulement.
       const kaesten = !ganz ? 0 : wochenIn(x, z).reduce((n, w) => n + boxenBilanz(lnBaustellenboxen(w, x.q.lnMagazin.lnState || {}, x.sd, x.q.lnMagazin.dokumente)).ohneLn, 0);
-      const zeile = (e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", abgelehnt" : ""}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ });
+      const zeile = (e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", abgelehnt" : ""}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ, ...lnDing(e) });
       if (!offen.length) return satz(`${z.wort}${ORT(x)}: Kein Leistungsnachweis ist offen.`, [], { ziel: LNZ, grenze });
       const teile = lnZahlenSatz({ fehlen: fehlt.length, pruefen: im("pruefen").length, kommen: im("kommt").length, abgelehnt: ab.length }).replaceAll(" · ", ", ");   // la même phrase que l'écran, à voix haute : « 18 … sind offen, 6 davon fehlen (1 abgelehnt), 2 zu prüfen, 10 kommen noch »
       return satz(`${z.wort}${ORT(x)}${fehlt.length ? ", Leistungsnachweise" : ""}: ${fehlt.length ? `${offen.length} ${offen.length === 1 ? "ist" : "sind"} offen, ${teile.replace(/^(\S+) /, "$1 davon ")}` : teile.replace(/^0 [a-z]+/, "Kein Leistungsnachweis fehlt")}.${kaesten ? ` Zusammen betrifft das ${zahlWort(kaesten, "Baustelle", "Baustellen")}.` : ""}`, [...fehlt.filter((e) => !ab.includes(e)), ...ab].map(zeile), { ziel: LNZ, grenze });
@@ -57,7 +61,7 @@ export const LN = {
     leser(x) {
       const z = wannDann(x), l = imZeitraum(x, z).filter((e) => e.lnStatus === "abgelehnt"), wo = `${z ? `${z.wort}` : "Im geladenen Plan"}${ORT(x)}`;
       return satz(l.length ? `${wo}: ${zahlWort(l.length, "Leistungsnachweis ist", "Leistungsnachweise sind")} abgelehnt und noch nicht ersetzt.` : `${wo}: Kein Leistungsnachweis ist abgelehnt.`,
-        l.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}: ${warum(e)}${e.anzahlAblehnungen > 1 ? ` (${e.anzahlAblehnungen}-mal abgelehnt)` : ""}`, ziel: LNZ })), { ziel: LNZ });
+        l.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}: ${warum(e)}${e.anzahlAblehnungen > 1 ? ` (${e.anzahlAblehnungen}-mal abgelehnt)` : ""}`, ziel: genau(e) })), { ziel: LNZ });
     },
   },
   "ln-f3": {
@@ -115,7 +119,7 @@ export const LN = {
     titel: "Leistungsnachweise prüfen", quelle: "LN-Management (Eingang und Prüfung)", braucht: ["plan", "lnMagazin"],
     leser(x) {
       const t = x.f.text || "", l0 = tage(x, x.weeks), je = new Map(); for (const e of l0) { const k = e.gedecktVon || e.key; if (e.rec && !je.has(k)) je.set(k, e); }   // un Nachweis qui couvre plusieurs jours compte une fois
-      const l = [...je.values()], zeile = (e, wann) => ({ text: `${e.title}, ${tagWort(e.iso)}${wann ? `, ${wann}` : ""}`, ziel: LNZ }), z = zeitraum(x.f, "tag"), grenze = "Gezählt sind die Leistungsnachweise im geladenen Plan.";
+      const l = [...je.values()], zeile = (e, wann) => ({ text: `${e.title}, ${tagWort(e.iso)}${wann ? `, ${wann}` : ""}`, ziel: genau(e) }), z = zeitraum(x.f, "tag"), grenze = "Gezählt sind die Leistungsnachweise im geladenen Plan.";
       if (/eingegangen|eingang/i.test(t)) {
         const da = l.filter((e) => inZeit(tagVon(e.rec.ts), z)), ohne = l.filter((e) => !tagVon(e.rec.ts)).length;
         return satz(`${z.wort}: ${da.length ? zahlWort(da.length, "Leistungsnachweis ist", "Leistungsnachweise sind") : "Kein Leistungsnachweis ist"} eingegangen.`, da.map((e) => zeile(e, `eingegangen ${zeitpunkt(e.rec.ts)}`)), { ziel: LNZ, grenze: `${grenze}${ohne ? ` Bei ${ohne} fehlt der Tag des Eingangs.` : ""}` });
