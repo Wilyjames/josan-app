@@ -1,4 +1,4 @@
-// CONCEPT 1 N° 6 (25.12.2026, FONCTIONS-1) — die elf Türen, die im Register fehlten : der Fund, der Schritt durch die ECHTE Tür auf einem Magazin im Speicher, das Zurück.
+// CONCEPT 1 N° 6 (25.12.2026, FONCTIONS-1) — die zwölf Türen, die im Register fehlten, und die zwei Hinweise, die jetzt einen Knopf haben : der Fund, der Schritt durch die ECHTE Tür auf einem Magazin im Speicher, das Zurück.
 //  Dazu : Schlüssel aus = nichts ; eine Folge ohne Angaben löst nichts aus ; kein Name im Auftrag ; der Fund ist weg = nichts geschrieben. Erfundene Daten.
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const { M } = vi.hoisted(() => ({ M: { kv: {}, wochen: [], T: {}, gefallen: "" } }));
@@ -6,7 +6,7 @@ vi.mock("../../storage.js", async (orig) => { const o = await orig(), klon = (x)
   return { ...o, dualSchreiben: () => false, frischGelesen: () => true, sGet, sGetStand: async (k, d) => (M.gefallen === k ? { wert: d, gefallen: "netz" } : { wert: await sGet(k, d), gefallen: "" }), sSet: async (k, v) => { M.kv[k] = klon(v); return true; }, sSeriell: async (_k, f) => f() }; });
 vi.mock("../../verlauf.js", async (orig) => ({ ...(await orig()), logEreignis: async () => {} }));
 vi.mock("../../../modules/notifications/repository.js", async (orig) => ({ ...(await orig()), notificationsRepository: { sende: async () => {}, sendeAlle: async () => {}, meldungenVomTyp: async () => [], zurueckziehen: async () => {}, zurueckziehenAlle: async () => ({ entfernt: 0 }), raeumeAuf: async () => {} } }));
-vi.mock("../../../data/repositories/planung.js", async (orig) => ({ ...(await orig()), planungRepository: { listWeeks: async () => ["KW 2"] }, wochenLesen: async () => structuredClone(M.wochen) }));
+vi.mock("../../../data/repositories/planung.js", async (orig) => ({ ...(await orig()), planungRepository: { listWeeks: async () => ["KW 2"], readWeek: async (t) => structuredClone(M.wochen.find((w) => w.tag === t) || null) }, wochenLesen: async () => structuredClone(M.wochen) }));
 vi.mock("../../../supabase.js", async (orig) => ({ ...(await orig()), supabase: { from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [], error: null }) }) }) }), rpc: async () => ({ data: null, error: { code: "42501" } }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
 vi.mock("../../zwilling/loesen/tueren.js", async (orig) => { const o = await orig(); return { ...o, ALLE_TUEREN: new Proxy(o.ALLE_TUEREN, { get: (t, k) => M.T[k] || t[k] }) }; });
 vi.mock("../../../modules/verwaltung/repository.js", async (orig) => ({ ...(await orig()), verwaltungRepository: { uebersicht: async () => ({ maDokumente: [{ id: "d1", mitarbeiterId: "ma-1", typId: "ty", ablaufAm: "2027-01-02" }], dokumentTypen: [{ id: "ty", name: "Schein A", kategorie: "qualifikation" }] }) } }));
@@ -15,6 +15,7 @@ vi.mock("../../../modules/abschluss/repository.js", async (orig) => ({ ...(await
 import { setVerlaufAkteur } from "../../verlauf.js";
 import { gesteVon, gesteDeckel, gestenAlle, _bancGestenLeeren } from "../gesten.js";
 import { ausloeserAlle, wirkungKarteSetzen, _bancLaufLeeren } from "../lauf.js";
+import { notificationsRepository } from "../../../modules/notifications/repository.js";
 import { DOMAENE } from "../wirkung/index.js";
 import { ALLE_TUEREN_GESTEN, ALLE_TUEREN_SCHALTER, _alleTuerenVergessen } from "../wirkung/alleTueren1225.js";
 import { kurzHash } from "../../../modules/zwillingZustand/kurzHash.js";
@@ -37,13 +38,13 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); wirkungKarteSetzen(null); });
 
 describe("die Türen, die im Register fehlten", () => {
-  it("147 Abläufe : elf mit Tür, 136 mit einem Satz ; jeder einmal, jeder in seinem Bereich ; Schlüssel aus : keiner", () => {
-    const ids = [...ALLE_TUEREN_GESTEN.map((g) => g.ablauf), ...ALLE_TUEREN_WARUM.map((z) => z[0])]; expect(ALLE_TUEREN_GESTEN).toHaveLength(11); expect(ids).toHaveLength(147); expect(new Set(ids).size).toBe(147);
+  it("147 Abläufe : zwölf mit Tür, 135 mit einem Satz ; jeder einmal, jeder in seinem Bereich ; Schlüssel aus : keiner", () => {
+    const ids = [...ALLE_TUEREN_GESTEN.map((g) => g.ablauf), ...ALLE_TUEREN_WARUM.map((z) => z[0])]; expect(ALLE_TUEREN_GESTEN).toHaveLength(12); expect(ids).toHaveLength(147); expect(new Set(ids).size).toBe(147);
     for (const a of ids) { expect(ABLAUF_DOMAENE[a], a).toBeTruthy(); expect(gestenAlle().filter((g) => g.ablauf === a), a).toHaveLength(1); } for (const z of ALLE_TUEREN_WARUM) expect(z[3].length, z[0]).toBeGreaterThan(15);
     const an = gestenAlle().length; _bancGestenLeeren(); _bancLaufLeeren(); wirkungKarteSetzen((k) => k !== ALLE_TUEREN_SCHALTER); for (const d of Object.values(DOMAENE)) d.registrieren(); expect(an - gestenAlle().length).toBe(147); expect(gestenAlle().some((g) => ids.includes(g.ablauf))).toBe(false);
   });
   it("wer allein gehen kann, hat ein Zurück ; das Ende eines anderen Ablaufs bringt nur einen Hinweis", () => {
-    const vier = ALLE_TUEREN_GESTEN.filter((g) => gesteDeckel(gesteVon(g.id)) === 4); expect(vier).toHaveLength(9); for (const g of vier) expect(typeof g.rueckgaengig, g.id).toBe("function");
+    const vier = ALLE_TUEREN_GESTEN.filter((g) => gesteDeckel(gesteVon(g.id)) === 4); expect(vier).toHaveLength(10); for (const g of vier) expect(typeof g.rueckgaengig, g.id).toBe("function");
     for (const g of ALLE_TUEREN_GESTEN) expect(gesteDeckel(gesteVon(g.id), { id: "x", ref: "x", ereignis: {} }), g.id).toBe(1);
   });
   it("übereinstimmende Schichten : eingetragen und zurück ; ein Widerspruch bleibt stehen", async () => {
@@ -84,6 +85,22 @@ describe("die Türen, die im Register fehlten", () => {
     const id = "rs.fuhrpark.fahrzeugVorschlagUebernehmen", ding = "kompass:fahrzeug_bedarf:fz-bedarf:2027-01-11:ma-1:2027-01-14_2027-01-15"; messungLeihen({ gemessen: ["fahrzeug_bedarf"], fakten: [{ regel: "fahrzeug_bedarf", id: ding.slice(8) }, { regel: "fahrzeug_bedarf", id: "fahrzeug_bedarf:fz-bedarf:2027-01-11:anna probe:2027-01-14_2027-01-15" }] });
     const zu = vi.fn(async () => ({ getan: ["x"], nicht: [] })); M.T = { rsBedarfKann: async ({ dinge }) => dinge.filter((x) => !/anna/u.test(x)), rsBedarfGeben: vi.fn(async ({ dinge }) => ({ getan: dinge, nicht: [], zurueck: { porte: "rsZurueck", args: { schritte: [{ ding: dinge[0], porte: "rsPeriodeWeg", args: { ruf: "ruf-1", maId: "ma-1", name: NAME } }] } } })), rsZurueck: zu };
     const { f, g, e, r } = await tun(id); expect(f.map((x) => x.ctx.ding)).toEqual([kurzHash(ding)]); expect(JSON.stringify(f)).not.toMatch(/anna/iu); expect(M.T.rsBedarfGeben.mock.calls[0][0]).toEqual({ dinge: [ding] }); await g.rueckgaengig(e, ctx, r); expect(JSON.stringify(r)).not.toMatch(/ma-1|Anna/u); expect(zu).toHaveBeenCalledWith({ schritte: [{ ding: e.ding, porte: "rsPeriodeWeg", args: { ruf: "ruf-1" } }] }, expect.objectContaining({ drole: "master" })); M.T.rsBedarfGeben = async ({ dinge }) => ({ getan: [], nicht: [[dinge[0], `Für ${NAME} ist nichts frei.`]] }); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/^Das hat sich inzwischen geändert/u);
+  });
+  it("ein Nachtrag ohne Nachweis wird eine Aufgabe des LN-Managements, einmal, und geht zurück ; ist der Nachweis da : nichts", async () => {
+    const id = gestenAlle().find((g) => g.id.endsWith("nachweisFehlt")).id, L = (l) => l || []; M.kv["state:nachtraege"] = [{ id: "n1", nr: "NT-1", status: "eingereicht", betrag: 900 }];
+    const { g, e, r } = await tun(id), todos = () => L(M.kv["state:koordination"].todos); expect(todos().map((t) => [t.besitzerRolle, t.titel])).toEqual([["lnb", "Nachweis zum Nachtrag NT-1 beifügen"]]); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/steht schon/u); await g.rueckgaengig(e, ctx, r); expect(todos()).toHaveLength(0);
+    M.kv["state:nachtraege"][0].lnIds = ["l1"]; await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/Nachweis ist da/u); expect(todos()).toHaveLength(0);
+  });
+  it("ein Aushang ohne Bestätigung : höchstens nach Ja, erinnert nur, wer fehlt ; haben alle bestätigt, geht nichts hinaus", async () => {
+    const g = gestenAlle().find((x) => x.id.endsWith("aushangOffen")); expect(gesteDeckel(g)).toBe(3); M.kv["state:anschlaege"] = { items: [{ id: "a1", titel: "Regel", text: "x", zielgruppe: ["mitarbeiter"], ts: "2027-01-08T08:00:00.000Z", status: "aktiv" }] }; const raus = vi.spyOn(notificationsRepository, "sendeAlle");
+    const e = { aushangId: "a1" }, r = await g.ausfuehren(e, ctx); expect(r.anzahl).toBeGreaterThan(0); expect(raus.mock.calls[0][0].every((n) => n.id.startsWith("anschlag_erinnerung:a1:"))).toBe(true); await expect(g.ausfuehren({ aushangId: "weg" }, ctx)).rejects.toThrow(/niemand erinnert/u); raus.mockRestore();
+  });
+  it("eine Fahrgemeinschaft passt nicht mehr zum Plan : wer nicht mehr eingeplant ist, fährt nicht mehr mit ; danach zurück, und nur solange sie niemand geändert hat", async () => {
+    const id = "rs.fahrgemeinschaft.neuZusammensetzen", w = woche(), b = structuredClone(w.blocks[0].pers[0]); for (const d of [0, 4]) b.perDay[d].gemeldet = "Bert Probe"; w.blocks[0].pers.push(b); M.wochen = [w]; M.kv["app:stammdaten"].mitarbeiter.push({ id: "ma-2", name: "Bert Probe", status: "aktiv" }, { id: "ma-3", name: "Cora Probe", status: "aktiv" });
+    M.kv["state:fuhrpark"] = { fahrzeuge: [{ id: "fz-1", kennzeichen: "X-1", status: "aktiv", sitze: 5 }], fuehrerscheine: { "ma-1": { maId: "ma-1", gueltigBis: "2030-01-01", klassen: ["B"], status: "gueltig" } } };
+    M.kv["state:fahrgemeinschaften"] = { fahrgemeinschaften: [{ id: "fg-1", status: "Bestätigt", datum: "2027-01-15", baustelle: "Bahnhof Muster", fahrer: { name: NAME }, mitfahrer: [{ maId: "ma-2", name: "Bert Probe" }, { maId: "ma-3", name: "Cora Probe" }], fahrzeugId: "privat", plaetze: 5 }] };
+    const mit = () => M.kv["state:fahrgemeinschaften"].fahrgemeinschaften[0].mitfahrer.map((m) => m.name), { f, g, e, r } = await tun(id); expect(f).toHaveLength(1); expect(e.tag).toBe("2027-01-15"); expect(mit()).toEqual(["Bert Probe"]); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/inzwischen geändert/u);
+    await g.rueckgaengig(e, ctx, r); expect(mit()).toEqual(["Bert Probe", "Cora Probe"]); await expect(g.rueckgaengig(e, ctx, r)).rejects.toThrow();
   });
   // Aufgaben darf jedes Profil des Büros schreiben
   it("wer das Recht nicht hat, findet nichts", async () => { setVerlaufAkteur({ name: "Tank Test", drole: "kraftstoff", droles: ["kraftstoff"] }); for (const g of ALLE_TUEREN_GESTEN) { expect(await fund(g.id), g.id).toEqual([]); if (!/anfrageAlsAufgabe/u.test(g.id)) expect(g.darf(), g.id).toBe(false); } });

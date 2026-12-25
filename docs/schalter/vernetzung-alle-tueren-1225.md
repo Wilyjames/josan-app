@@ -5,11 +5,12 @@
 **Retour / Rückweg** : clé absente ou ≠ "an" → aucun de ces gestes n'est inscrit, comme hier. SQL : `update public.app_config set value = value - 'vernetzung:alle_tueren_1225' where key = 'read_from';`
 
 ## Ce qu'elle change
-Onze Abläufe reçoivent leur vraie porte, avec le déclencheur, les informations et le retour (`alleTueren1225.js`) :
+Douze Abläufe reçoivent leur vraie porte, avec le déclencheur, les informations et le retour (`alleTueren1225.js`) :
 
 | Ablauf | Ce qui le déclenche | Ce qu'il fait | Au plus |
 |---|---|---|---|
 | D5.fuhrpark.fahrzeugVorschlagUebernehmen | le Zwilling a mesuré « Fahrzeug fehlt » et un véhicule est vraiment libre | le véhicule le plus adapté est donné | seul, avec retour |
+| D5.fahrgemeinschaft.neuZusammensetzen | une Fahrt confirmée ne colle plus au plan, et la correction est sans question | nouveau chauffeur, autres passagers, ou Fahrt terminée | seul, avec retour |
 | D5.koordination.anfrageAlsAufgabe | un message d'une personne sans réponse, avec une Schicht à venir | une tâche pour l'Einsatzleitung (jamais un sujet « Lohn ») | seul, avec retour |
 | D5.ketten.erneuerungNachweis, …Tuev, …Fuehrerschein, …Material, …ersatzSchichten | une échéance datée dans les 30 jours (la carte de la Lage) ; une chaîne à la fois par personne, la plus proche d'abord ; « Ersatz » seulement si une Schicht tombe après l'échéance | la chaîne s'ouvre ; chaque étape attend encore son oui | seul, avec retour |
 | D5.notation.faktVorschlag | un fait enregistré que le barème connaît | une proposition ; la note reste à décider par une personne | seul, avec retour |
@@ -17,12 +18,14 @@ Onze Abläufe reçoivent leur vraie porte, avec le déclencheur, les information
 | projekte.ablauf.projektAufsetzen | une Baustelle de cette semaine ou de la suivante, avec numéro, sans projet | projet créé depuis le plan | après un oui |
 | D5.durchfuehrung.gesammeltFeststellen | plan, présence et heures réelles concordent | la Schicht est notée faite (elle compte pour la paie) | après un oui |
 
-Les 136 autres n'ont pas de porte à eux : chacun a sa phrase (`alleTuerenWarum1225.js`), visible dans la liste `docs/ablaeufe-1217/ALLEIN-1225.md`.
+Deux propositions déjà en ligne reçoivent leur bouton, même déclencheur et même ligne : « Aushang noch nicht von allen bestätigt » (le rappel part, après un oui) et « Nachtrag ohne Nachweis » (une tâche pour le LN-Management, seul, avec retour).
+
+Les 135 autres n'ont pas de porte à eux : chacun a sa phrase (`alleTuerenWarum1225.js`), visible dans la liste `docs/ablaeufe-1217/ALLEIN-1225.md`.
 
 ## À savoir avant de l'allumer
 - Aucun niveau n'est écrit. Ces Abläufe n'ont pas de niveau à eux : ils suivent celui de leur Bereich. Un Bereich déjà à 4 (Ressourcen, Planung, Netz) les fera donc partir seuls, après 24 heures d'Einspruch. Projekte et Notation n'ont pas de niveau de Bereich : rien n'y part tant que le Chef n'en règle pas un.
-- Les ordres ne portent aucun nom de personne, ni un identifiant qui le contient (une empreinte). Avant d'écrire, la porte relit ; si le fait a disparu, rien n'est écrit et l'ordre dit pourquoi.
-- Aucune migration.
+- Les ordres ne portent aucun nom de personne, ni un identifiant qui le contient (une empreinte). Seul le retour d'une Fahrgemeinschaft garde les passagers d'avant : sans eux, rien à remettre. Avant d'écrire, la porte relit ; si le fait a disparu, rien n'est écrit et l'ordre dit pourquoi.
+- Migration : `20261224019000_hinweis_tueren_deckel_1225.sql` (plafond du serveur de « Aushang » 2 → 3 et « Nachtrag ohne Nachweis » 2 → 4 ; le niveau réglé ne bouge pas). Sans elle, ces deux lignes restent des propositions, comme hier.
 
 **Empfehlung: an**.
 

@@ -69,6 +69,14 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
     const w = welt('2026-03-11', { ohne: { unterkunft: { m: { objekte: [] } } } }); w.E.entscheidungen = [{ id: 'e1', baustelle: 'Musterstadt', mitarbeiter_ref: 'pa-1', von: w.d(0), bis: w.d(1), wahl: 'bedarf', zurueckgenommen: false, daten: { ts: w.d(0) + 'T08:00:00.000Z' } }, { id: 'e2', baustelle: 'Alt', von: w.d(-9), bis: w.d(-8), daten: {} }]
     const r = await bau(w); expect(r.nichtGelesen).toEqual([]); expect(von(r, 'Unterkunft')).toMatchObject({ baustelle: 'Musterstadt', fristIso: w.d(0) }); w.E.entscheidungen = null; expect((await bau(w)).nichtGelesen[0]).toEqual({ sorte: 'Unterkunft', grund: 'unterkunft_entscheidungen: nicht gelesen' })
   })
+  it('kein falscher Alarm: wer sein Bett für alle Tage hat, wer fährt und wer noch nicht entschieden ist, fehlt im Fall', async () => {
+    const w = welt('2026-03-11', { ohne: { unterkunft: { m: { objekte: [] } } } }), e = (id, wahl) => ({ id, baustelle: 'Musterstadt', mitarbeiter_id: 'pa-1', von: w.d(0), bis: w.d(1), wahl, zurueckgenommen: false, daten: {} }), bett = (bis, status) => [{ id: 'u1', belegungen: [{ maId: 'pa-1', von: w.d(-3), bis, status }] }]
+    const ist = async (wahl, haeuser) => { w.E.entscheidungen = [e('e1', wahl)]; w.E.haeuser = haeuser; return bau(w) }
+    expect(von(await ist('unterkunft', bett(w.d(3))), 'Unterkunft')).toBeUndefined(); expect(von(await ist('unterkunft', bett('')), 'Unterkunft')).toBeUndefined()
+    expect(von(await ist('unterkunft', bett(w.d(0))), 'Unterkunft'), 'das Bett endet vorher').toBeTruthy(); expect(von(await ist('unterkunft', bett(w.d(3), 'storniert')), 'Unterkunft')).toBeTruthy()
+    expect(von(await ist('fahrt', []), 'Unterkunft')).toBeUndefined(); expect(von(await ist('offen', []), 'Unterkunft')).toBeUndefined()
+    expect((await ist('unterkunft', null)).nichtGelesen[0]).toEqual({ sorte: 'Unterkunft', grund: 'state:unterkunft: nicht gelesen' })
+  })
   it('ein Fahrzeug-Bedarf von gestern ist kein Fall mehr; ohne Rechnung in dieser Woche steht das in Worten', async () => {
     const w = welt('2026-03-11'), F = (id, regel, daten, frist) => ({ id, regel, titel: regel, daten, frist, erste_am: '2026-03-01T08:00:00.000Z', letzte_am: '2026-03-11T08:00:00.000Z' })
     const r = await bau(welt('2026-03-11', { fakten: [F(`kompass:fahrzeug_bedarf:bedarf:auto:pa-1:${w.d(0)}_${w.d(1)}`, 'fahrzeug_bedarf', {}, w.d(0)), F('kompass:rechnung_fehlt:alt:y', 'rechnung_fehlt', { objekte: ['Altdorf'] }, w.d(-8))] }))

@@ -20,6 +20,7 @@ import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { ich } from "../ich.js";
 import { wer } from "../wer.js";
 import { projekteDeckeln } from "./projekte.js";
+import { HINWEIS_GESTEN, AUSHANG_GESTE, NACHWEIS_GESTE, aushangLeser } from "./projekteHinweise1223.js";
 import { kurzHash } from "../../../modules/zwillingZustand/kurzHash.js";
 import { ALLE_TUEREN_WARUM } from "./alleTuerenWarum1225.js";
 
@@ -65,6 +66,8 @@ async function stimmige(P, w, H) {
 const HAUS = async () => (await import("../../zwilling/loesen/u-nachweise-tueren.js")).NACHWEIS_HAUS;
 
 // ---------- eine Anfrage als Aufgabe ----------
+/** Die angelegte Aufgabe geht zurück, solange niemand daran arbeitet. */
+const aufgabeWeg = async (e, ctx, erg = {}) => { const t = L((await stand("state:koordination", {})).todos).find((x) => abdruck(x.id) === erg.aufgabe); if (!t || !["offen", "zugewiesen"].includes(t.status)) throw sagbar(t ? "Diese Aufgabe wird schon bearbeitet. Nichts zurückgenommen." : RUECK_TEXT.weg); await (await import("../../../modules/koordination/repository.js")).koordinationRepository.todoLoeschen(t.id, RUECK); };
 const EL = "einsatzleiter", sichtbar = (m) => L(ROLE_TOPICS[EL]).includes(msgTopic(m));   // die Aufgabe geht an die Einsatzleitung : nur Themen, die sie liest (nie der Lohn)
 async function anfragen() {
   const [{ anfrageAufgabenBefund }, msgs, P, K] = await Promise.all([import("../../../modules/zwillingRegler/verhalten/aufgabenZwilling.js"), stand("state:msgs", []), plan(), stand("state:koordination", {})]);
@@ -111,6 +114,12 @@ const ketteGeste = ([kette, [ablauf, schritt, text]]) => ({ id: `ne.${ablauf.sli
 /** Die gemessenen « Fahrzeug fehlt » dieser Sitzung ; null : noch nicht gemessen, der Auftrag wartet. */
 const bedarfe = async () => { const { messungJetzt } = await import("../../../modules/zwillingZustand/zustand.js"), M = messungJetzt(); return M ? L(M.fakten).filter((f) => f.regel === "fahrzeug_bedarf").map((f) => `kompass:${txt(f.id).replace(/^kompass:/u, "")}`).filter((id) => /fz-bedarf:/u.test(id)) : null; };
 
+// ---------- die Fahrgemeinschaft, die nicht mehr zum Plan passt ----------
+const fahrten = async () => import("../../../modules/assistent/voll1224/haus-fahrten.js");
+const unpassend = async () => { const { anpassenFuer } = await fahrten(), P = await plan(), l = await anpassenFuer({ weeks: P.weeks, stamm: P.sd, heute: berlinTag(new Date()) }); if (!l) throw new Error(UNGELESEN); return l; };
+const fahrtStand = (t) => abdruck([t.id, t.vorher, t.nachher].join("|"));   // ändert sich der Plan noch einmal, ist es ein anderer Fund
+const fahrtTun = async (name, args, ctx) => { const { fgTueren } = await fahrten(), i = ich() || {}; return fgTueren()[name]({ ...args, profil: i.drole, schreibRechte: schreibRechteAktuell(), von: wer(ctx) }); };
+
 // ---------- die Türen ----------
 export const ALLE_TUEREN_GESTEN = Object.freeze([
   { id: "rs.fuhrpark.fahrzeugVorschlagUebernehmen", ablauf: "D5.fuhrpark.fahrzeugVorschlagUebernehmen", schritt: "fuhrpark.zuordnenPeriode", text: "Freies Fahrzeug für die geplanten Tage zuteilen", darf: () => recht("fuhrpark"), braucht: ["ding"], ...perTuer("rsBedarfGeben"),
@@ -125,10 +134,15 @@ export const ALLE_TUEREN_GESTEN = Object.freeze([
     }, rueckGeht: mitBild,
     rueckgaengig: async (e, ctx, erg = {}) => { const P = await plan(), w = P.weeks.find((x) => x.tag === e.tag), l = auspacken(erg.wieder); if (!w || !l) throw sagbar(RUECK_TEXT.weg); const S = await stimmige(P, w, await HAUS()); let fehlt = 0; for (const [maId, schichtKey] of l) { const z = S.zeilen.find((x) => x.schichtKey === schichtKey && S.maId(x.name) === maId); if (!z || z.status !== "durchgefuehrt") { fehlt += 1; continue; } await S.D.setzen({ tag: w.tag, name: z.name, maId, schichtKey, schichtDatum: isoDay(z.datum), baustelle: z.baustelle, planRef: S.planRefVon(z), status: "offen", notiz: RUECK, akteur: wer(ctx), rolle: (ich() || {}).drole }); } if (fehlt) throw sagbar(RUECK_TEXT.geaendert); },
     finden: async () => (recht("durchfuehrung") ? jeStunde("gesammelt", async () => { const P = await plan(), heute = berlinTag(new Date()), ab = berlinTagPlus(heute, -13), H = await HAUS(), aus = []; for (const w of P.weeks) { const d = dayDate(w.monday, 0), mo = d ? isoDay(d) : ""; if (!mo || mo > heute || mo < ab) continue; const { stimmt } = await stimmige(P, w, H); if (stimmt.length) aus.push({ schluessel: `pl.gesammelt:${w.tag}:${heute}`, ctx: { tag: w.tag, anzahl: stimmt.length } }); } return aus; }) : []) },
+  { id: "rs.fahrgemeinschaft.neuZusammensetzen", ablauf: "D5.fahrgemeinschaft.neuZusammensetzen", schritt: "fahrgemeinschaft.befund", text: "Fahrgemeinschaft dem Plan anpassen: Fahrer, Mitfahrer oder beenden", darf: () => recht("fahrgemeinschaft"), braucht: ["fahrt"],
+    entwurf: (c) => ({ fahrt: txt(c.fahrt), tag: txt(c.tag) }),
+    ausfuehren: async (e, ctx) => { const t = (await unpassend()).find((x) => fahrtStand(x) === e.fahrt); if (!t) throw sagbar(WEG); const r = await fahrtTun("fahrtenAnpassen", { teile: [t] }, ctx), neu = L(r && r.neu); if (!neu.length) throw sagbar(WEG); return { tag: t.tag, wieder: packen({ neu }) }; }, rueckGeht: mitBild,
+    rueckgaengig: async (e, ctx, erg = {}) => { const z = auspacken(erg.wieder); if (!z) throw sagbar(RUECK_TEXT.ohne); const r = await fahrtTun("fahrtenAnpassenZurueck", { ergebnis: z }, ctx); if (!r || !r.ok) throw sagbar(RUECK_TEXT.geaendert); },
+    finden: async () => (recht("fahrgemeinschaft") ? (await jeStunde("fahrten", unpassend)).map((t) => ({ schluessel: `rs.fahrt:${fahrtStand(t)}`, ctx: { fahrt: fahrtStand(t), tag: t.tag } })) : []) },
   { id: "pl.koordination.anfrageAlsAufgabe", ablauf: "D5.koordination.anfrageAlsAufgabe", schritt: "koordination.todoSpeichern", text: "Offene Anfrage einer Person als Aufgabe an ihrer Schicht anlegen", darf: () => recht("koordination"), braucht: ["anfrage"],
     entwurf: (c) => ({ anfrage: txt(c.anfrage) }),
     ausfuehren: async (e, ctx) => { const a = (await anfragen()).find((x) => abdruck(x.clientRequestId) === e.anfrage); if (!a) throw sagbar("Die Anfrage ist beantwortet oder hat schon eine Aufgabe. Es wurde nichts geschrieben."); const { koordinationRepository } = await import("../../../modules/koordination/repository.js"), t = await koordinationRepository.todoSpeichern({ ...a, quelle: "zugewiesen", zugewiesenVon: wer(ctx) }); return { aufgabe: abdruck(t && t.id), wieder: "ja" }; }, rueckGeht: mitBild,
-    rueckgaengig: async (e, ctx, erg = {}) => { const t = L((await stand("state:koordination", {})).todos).find((x) => abdruck(x.id) === erg.aufgabe); if (!t || !["offen", "zugewiesen"].includes(t.status)) throw sagbar(t ? "Diese Aufgabe wird schon bearbeitet. Nichts zurückgenommen." : RUECK_TEXT.weg); await (await import("../../../modules/koordination/repository.js")).koordinationRepository.todoLoeschen(t.id, RUECK); },
+    rueckgaengig: aufgabeWeg,
     finden: async () => (recht("koordination") ? (await jeStunde("anfragen", anfragen)).map((a) => ({ schluessel: `pl.anfrage:${abdruck(a.clientRequestId)}`, ctx: { anfrage: abdruck(a.clientRequestId) } })) : []) },
   { id: "nt.notation.faktVorschlag", ablauf: "D5.notation.faktVorschlag", schritt: "notation.faktVorschlagen", text: "Erfassten Fakt als Notenpunkt vorschlagen, zur Entscheidung", darf: () => recht("notation"), braucht: ["fakt"],
     entwurf: (c) => ({ fakt: txt(c.fakt) }),
@@ -145,11 +159,23 @@ export const ALLE_TUEREN_GESTEN = Object.freeze([
   ...Object.entries(KETTE).map(ketteGeste),
 ].map(({ finden, braucht, ...g }) => Object.freeze({ ...g, finden, braucht, deckelFuer: (c = {}) => (!c.ereignis && braucht.every((k) => txt(c[k])) ? 4 : 1) })));   // das Ende eines anderen Ablaufs bringt diese Angaben nicht mit : dann nur ein Hinweis
 
+// ---------- zwei Hinweise des Hauses (projekteHinweise1223.js) bekommen ihre Tür : gleicher Fund, gleiche Zeile, jetzt mit Knopf ----------
+const NACHTRAEGE = "state:nachtraege", ohneNachweis = async (id) => { const [{ hatNachweis }, l] = await Promise.all([import("../../../modules/projekte/nachtrag.js"), stand(NACHTRAEGE, [])]), n = L(l).find((x) => txt(x.id) === id); return n && ["pruefung", "eingereicht"].includes(n.status) && !hatNachweis(n) ? n : null; };
+const HINWEIS_TUER = Object.freeze({
+  [AUSHANG_GESTE]: { deckel: 3, deckelGrund: "Eine Erinnerung ist hinaus und lässt sich nicht zurückholen: nur nach Ja",
+    ausfuehren: async (e) => { const x = (await aushangLeser()).find(({ a }) => txt(a.id) === e.aushangId); if (!x || !x.offen.length) throw sagbar("Alle haben den Aushang bestätigt, oder er gilt nicht mehr. Es wurde niemand erinnert."); const [{ erinnerungNotifs }, { notificationsRepository }] = await Promise.all([import("../../../modules/anschlaege/hooks.js"), import("../../../modules/notifications/repository.js")]), l = erinnerungNotifs(x.a, x.offen); if (!l.length) throw sagbar(WEG); await notificationsRepository.sendeAlle(l); return { anzahl: l.length }; } },
+  [NACHWEIS_GESTE]: { deckel: 4, deckelGrund: null, text: "Nachtrag ohne Nachweis: als Aufgabe an das LN-Management geben",
+    ausfuehren: async (e, ctx) => { const n = await ohneNachweis(e.id); if (!n) throw sagbar("Der Nachweis ist da, oder der Nachtrag ist entschieden. Es wurde nichts geschrieben."); const { koordinationRepository } = await import("../../../modules/koordination/repository.js"), ruf = `nachtrag-nachweis:${e.id}`; if (L((await stand("state:koordination", {})).todos).some((t) => txt(t.clientRequestId).startsWith(ruf) && !["erledigt", "geprueft", "storniert", "verworfen"].includes(t.status))) throw sagbar("Die Aufgabe steht schon beim LN-Management. Es wurde nichts geschrieben.");
+      const t = await koordinationRepository.todoSpeichern({ titel: `Nachweis zum Nachtrag ${txt(n.nr)} beifügen`.replace(/\s+/gu, " "), besitzerRolle: "lnb", quelle: "zugewiesen", zugewiesenVon: wer(ctx), prioritaet: "wichtig", clientRequestId: `${ruf}:${berlinTag(new Date())}` }); return { aufgabe: abdruck(t && t.id), wieder: "ja" }; }, rueckGeht: mitBild, rueckgaengig: aufgabeWeg },
+});
+const mitTuer = (g) => Object.freeze({ ...g, ...HINWEIS_TUER[g.id] });
+
 /** Eine Zeile ohne Tür : der Bildschirm zeigt den Grund statt nichts. */
 const PRAEFIX = Object.freeze({ verw: "vw", plan: "pl", terrain: "te", res: "rs", komm: "km", netz: "ne", geld: "gd", ln: "ln", projekte: "pj", notation: "nt" });
 const zeile = ([ablauf, schritt, text, grund]) => ({ id: `${PRAEFIX[ABLAUF_DOMAENE[ablauf]] || "x"}.${ablauf.replace(/^D\d\./u, "")}.${schritt.slice(schritt.indexOf(".") + 1)}`, ablauf, schritt, text, entwurf: () => ({}), deckel: 1, deckelGrund: grund });
 export function alleTuerenRegistrieren(domaene) {
   const eigen = domaene === "projekte" ? projekteDeckeln : (g) => g;   // dieselbe Grenze wie die übrigen Schritte der Projekte
+  if (domaene === "projekte") for (const g of HINWEIS_GESTEN) if (HINWEIS_TUER[g.id]) gesteRegistrieren(eigen(mitTuer(g)));   // gleiche Kennung : ersetzt den Hinweis, sein Auslöser bleibt
   for (const z of ALLE_TUEREN_WARUM) if (ABLAUF_DOMAENE[z[0]] === domaene) gesteRegistrieren(eigen(zeile(z)));
   for (const { finden, ...g } of ALLE_TUEREN_GESTEN) { if (ABLAUF_DOMAENE[g.ablauf] !== domaene) continue; gesteRegistrieren(eigen(g)); ausloeserRegistrieren({ id: g.id, geste: g.id, domaene, ablauf: g.ablauf, schritt: g.schritt, finden }); }
 }

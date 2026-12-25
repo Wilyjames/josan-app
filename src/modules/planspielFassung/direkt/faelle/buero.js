@@ -2,6 +2,7 @@
 // Unterkunft, Dokumente, Stunden ohne LV, Aufgabe, Rolle ohne Recht, Feierabend, Planänderung, Lohn. PUR : les lectures arrivent dans `E`
 // { entscheidungen, kandidaten, todos, vertretung } ; une lecture en échec est `null`, et le cas le dit ou n'existe pas.
 import { eintrag, hausVon, linkHaus, klein, L, mz, slug } from './hilfe.js'
+import { bettDeckt } from './bettDeckt.js'
 import { berlin } from '../kontext.js'
 import { istUeberfaellig, massgeblicheFrist } from '../../../koordination/logic.js'
 import { ereignisDef } from '../../../v2/propagation/ereignisse.js'   // qui réagit à une Schicht déplacée : la règle de l'app, pas une copie
@@ -11,7 +12,9 @@ const kein = (...gruende) => ({ text: 'Kein Vorschlag', gruende })
 // 18 · un besoin de lit confirmé dans la semaine, sans maison : le chantier avec le plus de personnes
 export function unterkunft({ K, FW, H, E }) {
   if (!E.entscheidungen) throw new Error('unterkunft_entscheidungen: nicht gelesen')
-  const l = E.entscheidungen.filter((x) => x.bis >= K.montag && x.von <= H.sonntag && !x.zurueckgenommen), je = new Map(); for (const x of l) je.set(x.baustelle, [...(je.get(x.baustelle) || []), x])
+  // « Fahrt statt Bett » et « offen » ne sont pas un besoin confirmé ; une personne dont le lit couvre déjà ses jours n'en manque pas ; maisons illisibles : on ne dit pas « kein Haus »
+  if (E.haeuser === null) throw new Error('state:unterkunft: nicht gelesen')
+  const l = E.entscheidungen.filter((x) => x.bis >= K.montag && x.von <= H.sonntag && !x.zurueckgenommen && !/^(fahrt|offen)$/.test(String(x.wahl || '')) && !bettDeckt(E.haeuser, { ma: String(x.mitarbeiter_id || (x.daten && x.daten.mitarbeiterId) || ''), name: x.daten && x.daten.mitarbeiterName, von: String(x.von), bis: String(x.bis) })), je = new Map(); for (const x of l) je.set(x.baustelle, [...(je.get(x.baustelle) || []), x])
   const [bs, w] = [...je].sort((a, b) => b[1].length - a[1].length || String(a[0]).localeCompare(String(b[0])))[0] || []; if (!w) return null
   // deux décisions pour la même personne ne font pas deux personnes ; le cas parle d'UN chantier et dit le total de la semaine à côté, jamais deux nombres sans leur mesure
   const wer = (x) => String(x.mitarbeiter_id || x.mitarbeiter_ref || (x.daten && x.daten.mitarbeiterName) || x.id), n = new Set(w.map(wer)).size, alle = new Set(l.map(wer)).size

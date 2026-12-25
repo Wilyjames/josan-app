@@ -45,7 +45,7 @@ export function abbild(wurzel, jetzt = new Date()) {
   const karte = w.querySelector("[data-anker='assistent.befehl']"), K = knoepfeIn(w); let titel = "", karten = [];
   if (karte) {
     const kopf = karte.querySelector(".jab-t"), wort0 = satz(kopf && kopf.textContent), alle = zeilenVon(karte).filter((t) => t !== wort0), subs = [...karte.querySelectorAll(".jab-sub")].map((x) => satz(x.textContent)), sub = subs[0] || "", ende = subs.filter((t) => ENDE.some(([r]) => r.test(t))).at(-1);
-    titel = ende ? ENDE.find(([r]) => r.test(ende))[1] : sub && sub !== "Dein Auftrag" ? `${wort0}. ${sub}` : wort0; karten = [{ name: wort0, zahl: "", zeilen: alle.filter((t) => t !== sub && !ENDE.some(([r]) => r.test(t)) && !FUELL.test(t)).slice(0, 40), offen: true }];
+    titel = karte.querySelector("[data-anker='assistent.befehl.verworfen']") ? "Nicht ausgeführt: du hast Nein gesagt." : ende ? ENDE.find(([r]) => r.test(ende))[1] : sub && sub !== "Dein Auftrag" ? `${wort0}. ${sub}` : wort0; karten = [{ name: wort0, zahl: "", zeilen: alle.filter((t) => t !== sub && !ENDE.some(([r]) => r.test(t)) && !FUELL.test(t)).slice(0, 40), offen: true }];
   }
   // Die Karten einer Antwort (eine Schicht, eine Person) bleiben Karten ; der Rest sind Sätze.
   const kk = [...w.querySelectorAll("li.ja-karte")].filter((x) => !weg(x, w)); if (kk.length) karten = [...karten, ...kk.slice(0, 12).map((x) => ({ name: satz(tief(x.querySelector(".ja-name"))) || "Dazu", zahl: satz(tief(x.querySelector(".ja-pille"))), zeilen: [...x.children].filter((z) => !z.matches(".ja-karte-kopf")).flatMap((z) => zeilenVon(z, w)).filter(Boolean) }))];

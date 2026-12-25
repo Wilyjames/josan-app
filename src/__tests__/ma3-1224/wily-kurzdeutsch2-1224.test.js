@@ -82,7 +82,7 @@ const SAETZE = [
   ["vorschuss 250", "ma_vorschuss"], ["vorschuss von 100 euro für reparatur", "ma_vorschuss"], ["stunden auf dem lohnzettel stimmen nicht", "ma_zeit_falsch"],
   ["der bus hat ne delle", "ma_panne"], ["motor macht komische geräusche", "ma_panne"], ["bremsen quietschen", "ma_panne"],
   ["autobahn panne stehe auf dem standstreifen", "ma_panne"], ["heizung im bus geht nicht", "ma_panne"], ["wlan im zimmer geht nicht", "ma_unterkunft"],
-  ["mitbewohner ist zu laut", "ma_nachricht"], ["baum liegt auf dem gleis", "ma_problem"], ["weiche klemmt", "ma_problem"],
+  ["mitbewohner ist zu laut", "ma_unterkunft"], ["baum liegt auf dem gleis", "ma_problem"], ["weiche klemmt", "ma_problem"],
   ["absperrung ist kaputt gegangen", "ma_problem"], ["kunde ist nicht da", "ma_problem"], ["kunde will was unterschrieben haben", "ma_problem"],
   ["bauleiter sagt wir sollen nochmal kommen", "ma_problem"], ["wir haben kein wasser", "ma_nachricht"], ["klo ist voll", "ma_problem"],
   ["meine handynummer hat sich geändert auf 0151 0000003", "ma_daten"], ["bin umgezogen nach beispielstadt", "ma_daten"], ["notfallnummer ist jetzt von meinem bruder 0151 0000004", "ma_daten"],

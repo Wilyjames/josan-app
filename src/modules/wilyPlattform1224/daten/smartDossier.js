@@ -48,21 +48,46 @@ const dieseWoche = (e, bis) => { if (!e || e.meins === false || e.entscheidet) r
  * @param liste    la liste commune (daten/liste.js) ; null : pas là
  * @param loesen   (eintraege) => { ursache, dinge, eigen, erste } | null   (kern/loesen1225.js#loesenVon)
  * @param entscheidungen  la carte « Entscheidungen » de Smart (daten/smartKarten.js) ou null : celles qui sont à cette personne font une étape
+ * @param lohn     le mois de paie de CE profil (daten/smartLohn.js) ou null : pas son affaire
+ * @param haus     ce qui est ouvert dans la maison de CE service (daten/smartHaus.js) ou null
  * @returns null (pas lue) | { zaehlt, ganz, sachen, fehlt, laedt, spaeter, ohneTag, andere, schritte: [{ id, titel, ort, eintrag, eintraege, loesen, karte? }], danach: [comme schritte : à cette personne, sans jour ou plus tard, réglable ici ; pas dans le nombre], helfen: [à un autre, réglable ici] } ; `ganz` : tout est lu, le nombre est vrai
  */
-export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen = null, profil = "" } = {}) {
-  if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), { schritte, sachen } = schritteAus(liste, (x) => dieseWoche(x, bis), loesen);
+export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen = null, profil = "", lohn = null, haus = null } = {}) {
+  if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), monat = lohnSchritte(lohn, loesen), { schritte, sachen } = schritteAus(liste, (x) => dieseWoche(x, bis), loesen);
   // à moi, sans jour ou plus tard, avec un vrai bouton : « rien à faire » serait faux. La paie n'a pas de ligne dans la liste, seulement son nombre : ses heures font une étape
-  const danach = [...stundenSchritt(liste, profil, loesen), ...schritteAus(liste, (x) => x && x.meins !== false && !x.entscheidet && !dieseWoche(x, bis), loesen).schritte.filter((x) => x.loesen && x.loesen.eigen)];
+  const danach = [...monat.filter((x) => !x.haengt), ...(monat.some((x) => x.id === "lohnschritt:stunden") ? [] : stundenSchritt(liste, profil, loesen)), ...schritteAus(liste, (x) => x && x.meins !== false && !x.entscheidet && !dieseWoche(x, bis), loesen).schritte.filter((x) => x.loesen && x.loesen.eigen)];
   // à un autre, et ce profil a pourtant un vrai bouton pour ça (le Lohn rappelle les Tankbelege) : jamais une simple tâche
   const helfen = schritteAus(liste, (x) => x && x.meins === false && !x.entscheidet, loesen).schritte.filter((x) => x.loesen && x.loesen.eigen);
+  // sa maison : ce que la liste ne nomme pas déjà. Un jour de cette semaine compte dans la semaine, sans jour : ensuite
+  const genannt = new Set([...schritte, ...danach, ...helfen].flatMap((x) => (x.loesen ? x.loesen.dinge.map((d) => d.id) : []))), eigen = hausSchritte(haus, loesen, profil).filter((x) => !genannt.has(x.loesen.dinge[0].id));
+  schritte.push(...eigen.filter((x) => x.eintrag.tag && x.eintrag.tag <= bis)); danach.push(...eigen.filter((x) => !x.eintrag.tag || x.eintrag.tag > bis));
+  schritte.unshift(...monat.filter((x) => x.haengt));   // der Zahltag ist vorbei : das zählt in dieser Woche
   const E = entscheidungen, eLaedt = !!E && E.stand === "laedt", eFehlt = !!E && E.stand === "ungelesen", pressiert = schritte.filter((x) => tonVon(x.eintrag) === "rot").length;
   if (E && E.meine > 0) schritte.splice(pressiert, 0, { id: "entscheidungen", titel: E.meine === 1 ? "Eine Entscheidung wartet auf dich" : `${E.meine} Entscheidungen warten auf dich`, ort: "", eintrag: null, eintraege: [], loesen: null, karte: E.id });
-  const laedt = L(liste.laedt).length > 0 || eLaedt, fehlt = [...L(liste.nichtGelesen).filter((x) => !L(liste.laedt).includes(x)), ...(eFehlt ? ["Entscheidungen"] : [])];
+  const laedt = L(liste.laedt).length > 0 || eLaedt || !!(lohn && lohn.laedt) || !!(haus && haus.laedt), fehlt = [...L(liste.nichtGelesen).filter((x) => !L(liste.laedt).includes(x)), ...(eFehlt ? ["Entscheidungen"] : []), ...(lohn && !lohn.laedt && lohn.fehlt ? ["Lohn-Monat"] : []), ...(haus && !haus.laedt && haus.fehlt ? [haus.name] : [])];
   const zaehlt = !laedt && !liste.vorlaeufig && liste.ganz !== false;   // la règle de la maison (kern/bestand.js) : plus rien ne charge, le nombre s'écrit, et ce qui manque est nommé ; « fertig » demande en plus que rien ne manque
   // ce que « fertig » ne compte pas, et que l'écran dit quand même : plus tard, sans jour fixé, chez d'autres
   const rest = liste.eintraege.filter((e) => e && !dieseWoche(e, bis)), mein = rest.filter((e) => e.meins !== false && !e.entscheidet), spaeter = mein.filter((e) => s(e.tag) > bis).sort((a, b) => s(a.tag).localeCompare(s(b.tag)));
   return { spaeter: spaeter[0] ? { was: s(spaeter[0].was), tag: s(spaeter[0].tag), zahl: spaeter.length } : null, ohneTag: mein.length - spaeter.length, andere: rest.filter((e) => !mein.includes(e) && tonVon(e) === "rot").length, zaehlt, ganz: zaehlt && !fehlt.length, fehlt, laedt, sachen, schritte, danach, helfen };
+}
+/** Les choses ouvertes de sa maison (« Testdorf BÜ: 1 Person ohne eingetragene Fahrt »), chacune avec sa raison et un vrai bouton ; le jour est celui que la chose porte dans son numéro. */
+function hausSchritte(haus, loesen, profil) {
+  return L(haus && haus.zeilen).filter((z) => z && z.dinge && z.dinge[0]).map((z) => {
+    const d = z.dinge[0], id = `haus:${d.id}`, tag = (/^[a-z-]+:(\d{4}-\d\d-\d\d)(?::|$)/.exec(d.id) || [])[1] || "", grund = s(d.grund).replace(/\.$/, "");
+    const e = { id, regel: `haus_${z.ursache}`, ids: [id], was: s(d.name), wo: grund, folge: "", anzahl: 1, meins: true, schwere: "orange", tag, sache: { ursache: z.ursache, dinge: z.dinge }, ziel: { view: profil === "fuhrpark" ? "fzliste" : profil, anker: null, reiter: null }, geste: "Öffnen" };
+    return { id, titel: e.was, ort: grund, eintrag: e, eintraege: [e], loesen: loesen([e]) };
+  }).filter((x) => x.loesen && x.loesen.eigen);
+}
+/**
+ * Le mois de paie, étape par étape, avec les mots du tableau (« Prüfung: 165 Schichten haben keinen Stundensatz ») : seulement ce qui est à cette personne et qu'un vrai bouton règle ici.
+ * Ni nom ni montant : la chaîne (lohn/kette1223) ne les donne pas dans `grund`. `haengt` : le jour de paie est passé.
+ */
+function lohnSchritte(lohn, loesen) {
+  return L(lohn && lohn.kette && lohn.kette.schritte).filter((x) => x.beiMir).map((x) => {
+    const id = `lohnschritt:${x.id}`, grund = L(x.grund).map(s).filter(Boolean), was = grund[0] ? `${s(x.name)}: ${grund[0]}` : s(x.name);
+    const e = { id, regel: "lohnschritt", ids: [id], was, folge: "Der Lohn-Monat bleibt offen.", anzahl: 1, meins: true, schwere: x.stand === "haengt" ? "rot" : "orange", sache: { ursache: "lohn", dinge: [{ id, name: s(x.name), grund: grund.join(" · ") }] }, ziel: { view: "lohn", anker: null, reiter: null, pfad: "/lohn", text: "Lohn öffnen" }, geste: "Lohn öffnen" };
+    return { id, titel: was, ort: s(lohn.kette.name), eintrag: e, eintraege: [e], loesen: loesen([e]), haengt: x.stand === "haengt" };
+  }).filter((x) => x.loesen && x.loesen.eigen);
 }
 /** Les heures de la paie qui ne suivent pas le plan : le nombre de la liste (`zahlen.lohnStunden`), sans nom ni montant ; seulement chez la Lohnbuchhaltung. */
 function stundenSchritt(liste, profil, loesen) {
@@ -92,6 +117,6 @@ function schritteAus(liste, nur, loesen) {
 export const schrittKey = (x) => `${x.id}|${x.loesen ? x.loesen.dinge.map((d) => d.id).sort().join("|") : ""}`;
 /** Les étapes réglées ici, après un appui. Tout est fait : elle en est ; « Rückgängig », ou la source relue dit « wieder offen » : elle n'en est plus ; fait à moitié : elle reste à faire. */
 export function nachDruck(fertig, x, r) {
-  const ohne = fertig.filter((y) => schrittKey(y) !== schrittKey(x)); if (r.zurueckgenommen || r.wiederOffen) return ohne;
+  const ohne = fertig.filter((y) => schrittKey(y) !== schrittKey(x)); if (r.zurueckgenommen || r.wiederOffen || r.rest) return ohne;   // `rest` : ein Teil ist getan (ein Stundensatz von acht), der Schritt bleibt offen
   return L(r.getan).length === x.loesen.dinge.length ? [...ohne, x] : fertig;
 }
