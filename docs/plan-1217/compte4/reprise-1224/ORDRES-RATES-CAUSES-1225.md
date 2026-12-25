@@ -1,6 +1,6 @@
 # ORDRES : ratés par cause, sur le cinquième gardé (S5, 25.12.2026)
 
-4031 façons libres de donner un ordre, jamais apprises, `c4/wily-suite-1224` a362adc3238fb36d47a11a9b1c28fd9c93930ba7, lecteur entraîné allumé, IA éteinte. Mesuré dans les essais, pas dans l’app montée. Tout est inventé.
+4031 façons libres de donner un ordre, jamais apprises, `c4/wily-suite-1224` d502ff61b921a3bab0931e5bcc013a1275ab7397, lecteur entraîné allumé, IA éteinte. Mesuré dans les essais, pas dans l’app montée. Tout est inventé.
 
 ## La façon de faire
 

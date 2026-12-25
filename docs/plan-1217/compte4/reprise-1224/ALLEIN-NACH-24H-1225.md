@@ -21,7 +21,7 @@
 
 **Si tu règles un Ablauf sur automatique (4)**, il est annoncé, attend 24 heures, puis s'exécute ; « Einspruch » l'arrête et « Rückgängig » le défait. Cela vaut aussi pour la planification.
 
-**Salaire** : trois Abläufe peuvent maintenant partir seuls si tu les règles à 4, parce qu'ils ont un Rückgängig : geklärten Fall für den Lohn freigeben, Lohnabzug des Kraftstoffs bestätigen, genehmigten Vorschuss abziehen. Un geste sans Rückgängig reste à 3 au plus (Sammel-Freigabe, Monatsabschluss, Konditionen). « Büro-Stunden prüfen » reste à deux personnes. **Lexoffice n'est jamais automatique.**
+**Salaire** : par standard, tout attend ton Ja. Six Abläufe peuvent partir seuls si tu les règles à 4 : Klärungsfall freigeben, Kraftstoff-Abzug, Fuhrpark-Abzug, Vorschuss-Abzug, Lohn für alle freigeben, Monat abschließen. Ils sont annoncés 24 heures avant dans le Lohn-Monat et se défont d'un appui. Les autres gestes de paie qui ont un Rückgängig se règlent aussi à 4, mais rien ne les déclenche seul aujourd'hui. Un geste sans retour reste à 3. « Büro-Stunden prüfen » demande toujours une deuxième personne. **Lexoffice n'est jamais automatique**, et le fichier DATEV reste une proposition.
 
 **Combien le premier jour ?** Zéro vieux cas. L'app note d'abord ce qui est déjà ouvert et n'y touche pas. Dans la maison inventée : 125 cas étaient déjà ouverts, 0 pris.
 
