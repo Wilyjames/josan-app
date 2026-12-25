@@ -30,3 +30,15 @@ it("Sätze ohne ihren Auftrag, und die eigenen Sachen einer Person im Büro", ()
     ["Schulung eintragen erste Hilfe, Joris und Linus, war am 15.", "Lege eine Schulung für Joris Fernbach und Linus Tannreich an: Erste Hilfe, am 15.12.2026", "master"], ["die reparatur vom bus 5 für 1800 geht klar", "Gib die Reparatur von Bus 5 frei", "fuhrpark"], ["nachtzulage hoch uff 30 prozent, für alle", "Weise der Lohnabteilung eine Aufgabe zu: Nachtzulage für alle auf 30 Prozent ändern, bis 31.12.2026"]]) expect(klar(s, d), s).toBe(z);
   for (const s of ["Wann ist mein Urlaub?", "Mein Urlaub ist schön", "Die Reparatur von Bus 5 geht nicht klar", "Wie hoch ist die Nachtzulage?", "Meine Stunden stimmen"]) expect(klar(s, "teamleiter"), s).toBe(null);
 });
+it("« den Wagen von Bruno » : Wily liest selbst nach, welches Auto es ist ; hat die Person keins, sagt er es", async () => {
+  MEM["state:fuhrpark"] = FUHR(); const F = (i) => MEM["state:fuhrpark"].fahrzeuge[i].status; const l = await gut("Sperr das Fahrzeug von Bruno Probst, verliert Öl", "fuhrpark"); expect([F(0), F(1)]).toEqual(["werkstatt", "verfuegbar"]); await weg(l); expect(F(0)).toBe("verfuegbar");
+  expect(grund(await karte("Sperr das Fahrzeug von Alba Testmann, verliert Öl", "fuhrpark"))).toMatch(/Alba Testmann hat heute kein Fahrzeug/u);
+});
+it("eine Schulung für zwei Personen : zwei Einträge, eine Karte, ein Rückweg", async () => {
+  MEM["state:verwaltung"] = { schulungen: [] }; const n = () => (MEM["state:verwaltung"].schulungen || []).filter((s) => !s.deletedAt).map((s) => [s.mitarbeiterId, s.von]);
+  const l = await gut("Lege eine Schulung für Joris Fernbach und Linus Tannreich an: Erste Hilfe, am 15.12.2026", "verwaltung"); expect(n().sort()).toEqual([["m2", "2026-12-15"], ["m3", "2026-12-15"]]); await weg(l); expect(n()).toEqual([]);
+});
+it("ein Name mit « Morgen » oder « Montag » darin ist kein Tag", async () => {
+  const { periodeLesen, EIN_TAG } = await import("../../modules/assistent/handelnBueroHilfe.js"); for (const s of ["Lege eine Schulung für Sverre Morgental an", "Schick Ida Freitagsen eine Nachricht", "Montagearbeiten in Hanau"]) expect(EIN_TAG.test(s), s).toBe(false);
+  expect(periodeLesen("am Montagfrüh", JETZT)).toEqual({ von: "2026-12-28", bis: "2026-12-28" }); expect(periodeLesen("Sverre Morgental kommt morgen", JETZT)).toEqual({ von: "2026-12-25", bis: "2026-12-25" });
+});

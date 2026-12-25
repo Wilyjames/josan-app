@@ -32,7 +32,8 @@ export function abteilungIm(kopf) {
   const l = ABTEILUNG.filter(([, re]) => re.test(kopf)).map(([p]) => p);
   return l.length === 1 ? l[0] : null;
 }
-export const TAGWORT = "(?:heute|morgen|übermorgen|(?:nächsten?\\s+|kommenden?\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)";
+/** Das Wort endet dort, wo es endet : « Morgental » ist ein Name, nicht « morgen » (S2 25.12 : eine Schulung bekam so ein falsches Datum) ; « Montagfrüh » bleibt ein Tag. */
+export const TAGWORT = "(?:(?:heute|morgen|übermorgen|(?:nächsten?\\s+|kommenden?\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))(?=$|[^\\p{L}]|früh|abend|mittag|vormittag|nachmittag|nacht)|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)";
 const MONATE = ["jan(?:uar)?", "feb(?:ruar)?", "märz|maerz", "apr(?:il)?", "mai", "juni", "juli", "aug(?:ust)?", "sept?(?:ember)?", "okt(?:ober)?", "nov(?:ember)?", "dez(?:ember)?"];
 const MIT_MONAT = new RegExp(`\\b(\\d{1,2})\\.\\s*(${MONATE.join("|")})(?![\\p{L}])\\.?(?:\\s+(20\\d{2}))?`, "giu");
 /** « vom 11. bis 15. Januar » → « vom 11.01. bis 15.01. » : les lecteurs ne connaissent que des chiffres. Le texte après « : » reste tel qu'il est dit. */

@@ -1,7 +1,7 @@
 // S2, 25.12.2026 (Prüfung von Z0) — FUHRPARK, WAS NOCH FEHLTE : ein neues Fahrzeug, ein anderes Kennzeichen, der neue TÜV, ein Schaden ohne Stillstand, « Winterreifen drauf », ein Termin, der nicht stattfindet.
 // Dieselben Türen und dasselbe Recht wie die Bildschirme (Fahrzeugliste, TÜV & Wartung, Ereignisse). Jeder Schritt lässt sich zurücknehmen.
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { txt, klein, nein, maVon, tagLesen, rufNeu, RUECKNAHME } from "../handelnBueroHilfe.js"; import { holen, frisch, schreiben, recht, GEAENDERT } from "./rsLesen.js";
-import { autoIm } from "./rsFuhrpark.js"; import { fahrzeugWort, fahrzeugeImSatz, fahrzeugRufname } from "../../../lib/assistent/fahrzeugImSatz.js"; import { schriftdeutsch, ordnung, zahlwort } from "./klartextWorte.js"; import { genannte } from "./kartenWache.js";
+import { autoIm, autoVon } from "./rsFuhrpark.js"; import { fahrzeugWort, fahrzeugeImSatz, fahrzeugRufname } from "../../../lib/assistent/fahrzeugImSatz.js"; import { schriftdeutsch, ordnung, zahlwort } from "./klartextWorte.js"; import { genannte } from "./kartenWache.js";
 const repo = async () => (await import("../../fuhrpark/repository.js")).fuhrparkRepository, R = (p) => ({ rolle: p.profil, schreibRechte: p.schreibRechte }), da = (l) => (l || []).filter((x) => x && !x.deletedAt), eng = (s) => klein(s).replace(/[^a-z0-9äöü]+/gu, "");
 const DATUM = /(\d{2})\.(\d{2})\.(\d{4})/gu, tage = (s) => [...s.matchAll(DATUM)].map((m) => `${m[3]}-${m[2]}-${m[1]}`), FRAGE = /\?\s*$|^(?:bitte\s+)?(?:(?:bei|an|mit|für|von)\s+(?:wem|welche\p{L}*)|wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|sag|frag|informier\p{L}*|erinner\p{L}*|weise|schick\p{L}*)(?!\p{L})/iu, LISTE = /\b(?:liste|übersicht|pdf|excel|csv|bericht|auswertung|foto|bild)\b/iu;
 const KZ = /\b([A-ZÄÖÜ]{1,3}[-\s][A-Z]{1,2}\s?\d{1,4}[EH]?)\b/u;
@@ -12,7 +12,7 @@ export function wagenIm(o, alle) {
   return { s, ...autoIm(s, l) };
 }
 const uhr = (o) => berlinTag(o.jetzt);
-async function start(o) { const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const a = wagenIm(o, r.q.fahrzeuge); return a.halt ? { halt: a.halt } : { q: r.q, f: a.f, s: a.s }; }
+async function start(o) { const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; let a = wagenIm(o, r.q.fahrzeuge); if (a.halt) { const b = await autoVon(o, r.q); if (b.f) a = { ...a, halt: null, f: b.f }; } return a.halt ? { halt: a.halt } : { q: r.q, f: a.f, s: a.s }; }
 
 export async function neuLesen(o) {
   const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const roh = txt(o.satz), kz = (KZ.exec(roh) || [])[1], bsp = "Zum Beispiel: Leg ein neues Fahrzeug an: Kombi 9, Kennzeichen XX-AB 123"; if (!kz) return { halt: `Das Kennzeichen fehlt noch. ${bsp}` };
