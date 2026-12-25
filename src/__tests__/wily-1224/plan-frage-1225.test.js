@@ -3,13 +3,13 @@ import { it, describe, expect } from "vitest";
 import { planFrage } from "../../lib/assistent/planFrage1225.js"; import { fragenStellen } from "../../lib/assistent/wissen/fragen/index.js";
 const NAMEN = ["Enno Sandmark", "Arvid Brachfeld", "Elif Übungsberg", "Cleo Musterfeld", "Falk Demowski"], MA = NAMEN.map((name, i) => ({ id: `m${i}`, name })), jetzt = new Date("2026-12-24T21:30:00Z");
 // Woche → [Baustelle, Uhrzeit, Funktion, { Tag : [Personen] }]
-const kasten = (ort, u, fn, je) => ({ titles: Array(7).fill(ort), days: Array.from({ length: 7 }, () => ({ uhrzeit: u })), pers: Array.from({ length: 3 }, (_, i) => ({ perDay: Array.from({ length: 7 }, (_, d) => { const n = (je[d] || [])[i]; return n ? { gemeldet: n, maId: `m${NAMEN.indexOf(n)}`, funktion: fn } : {}; }) })) });
+const kasten = (ort, u, fn, je) => ({ titles: Array.from({ length: 7 }, (_, d) => (je[d] ? ort : "")), days: Array.from({ length: 7 }, (_, d) => (je[d] ? { uhrzeit: u } : {})), pers: Array.from({ length: 3 }, (_, i) => ({ perDay: Array.from({ length: 7 }, (_, d) => { const n = (je[d] || [])[i]; return n === "?" ? { funktion: fn } : n ? { gemeldet: n, maId: `m${NAMEN.indexOf(n)}`, funktion: fn } : {}; }) })) });
 const woche = (mo, blocks) => ({ tag: mo, monday: new Date(`${mo}T00:00:00`), blocks });
 const A = NAMEN[0], B = NAMEN[1], E = NAMEN[2], C = NAMEN[3], F = NAMEN[4];
 const WEEKS = [
   woche("2026-12-14", [kasten("Musterstadt Gbf", "07:00-15:00", "100 SI", { 0: [A, C], 1: [A, C], 2: [A], 3: [A], 4: [A], 6: [C] }), kasten("Probeheim Strecke", "22:00-06:00", "100 SI", { 0: [B, E], 1: [B, E], 2: [B, E], 3: [B, E] })]),
   woche("2026-12-21", [kasten("Musterstadt Gbf", "07:00-15:00", "100 SI", { 0: [A, C], 1: [A], 2: [A, C], 3: [A] }), kasten("Probeheim Strecke", "22:00-06:00", "100 SI", { 1: [B, E], 2: [B, E, F], 3: [B] })]),
-  woche("2026-12-28", [kasten("Musterstadt Gbf", "07:00-15:00", "150 SA", { 0: [A], 1: [A], 4: [A, C] }), kasten("Beispielhausen Bf", "06:00-14:00", "100 SI", { 0: [C], 3: [C] })]),
+  woche("2026-12-28", [kasten("Musterstadt Gbf", "07:00-15:00", "150 SA", { 0: [A], 1: [A], 4: [A, C, "?"] }), kasten("Beispielhausen Bf", "06:00-14:00", "100 SI", { 0: [C], 3: [C, "?", "?"] })]),
 ];
 const WELT = { jetzt, data: { weeks: WEEKS, stammdaten: { mitarbeiter: MA, kunden: [] } }, fragen: {} }, ORTE = ["Musterstadt Gbf", "Probeheim Strecke", "Beispielhausen Bf"];
 const lies = (q) => planFrage(q, { orte: ORTE, personen: NAMEN, jetzt }), sag = (q) => { const r = fragenStellen(`⇢plan-f50 ${q}`, { drole: "chefin" }, WELT, { roh: q }); return r && r.antwort ? r.antwort.kopf : JSON.stringify(r); };
@@ -49,3 +49,14 @@ describe("jede Frage : was sie will, und die gerechnete Antwort", () => {
 it("ein Wort, das nicht zum Plan gehört : nicht diese Frage", () => { for (const q of ["wie viel Umsatz hatten wir letzte Woche", "wer hat nächste Woche Urlaub", "hat Enno heute eingestempelt", "wer war gestern nicht da", "Setz Enno am Montag in Musterstadt ein", "wann läuft der Vertrag von Elif aus", "wer hat im Dezember die meisten Überstunden", "wo ist der Schlüssel von Bus 6", "Fällt am Montag die Schulung aus?", "wer fährt am Montag mit Enno", "Wer arbeitet morgen?"]) expect(lies(q), q).toBeNull(); });
 it("zerteilte und nach Gehör geschriebene Namen", () => { expect(lies("wann muss der arwied brach felt wieder raus")).toMatchObject({ was: "naechst", person: "Arvid Brachfeld" }); expect(lies("bis wie viel uhr müssen die leute am 30.12. in bei spiel hausen bleiben")).toMatchObject({ was: "uhr", ort: "Beispielhausen Bf", schluss: true }); expect(lies("wann ist das nächste mal nachtschicht in muster stadt")).toMatchObject({ ort: "Musterstadt Gbf", nacht: true }); });
 it("wer sich verbessert, meint das Zweite", () => { expect(lies("wie viele leute haben wir am montag nein warte am dienstag draußen").zeiten.map((z) => z.von)).toEqual(["2026-12-29"]); expect(lies("wie viele stunden haben wir am montag gemacht und wie viele am dienstag nee am mittwoch mein ich").zeiten.map((z) => z.von)).toEqual(["2026-12-21", "2026-12-23"]); });
+it("was COORD dazu will : wer fehlt wo, um diese Uhrzeit, die nächsten drei Tage, die Fahrzeuge", () => { const W2 = { ...WELT, fragen: { fuhrpark: { wert: { fahrzeuge: [{ id: "f1", name: "Bus 6", kennzeichen: "XX-UE 105", mitarbeiterId: "m0" }], zuordnungen: [] }, stand: jetzt.toISOString() } } }, sag2 = (q) => fragenStellen(`⇢plan-f50 ${q}`, { drole: "chefin" }, W2, { roh: q }).antwort.kopf;
+  const S = ["an welchem tag nächste woche fehlen die meisten leute", "wo fehlen nächste woche noch leute", "wie viele leute fehlen am freitag in musterstadt", "wer arbeitet heute nacht um drei uhr", "wer ist morgen um 8 uhr auf der baustelle", "an welchen tagen arbeiten wir in den nächsten sieben tagen", "welche autos sind am montag in musterstadt", "wie viele leute sind in den nächsten zwei wochen eingeteilt"]; for (const q of S) expect(lies(q), q).not.toBeNull(); expect(S.map(sag2)).toEqual([
+    "KW 53 (28.12.2026 bis 03.01.2027): Am meisten Leute fehlen am Donnerstag, 31.12.2026: 2 Personen.",
+    "KW 53 (28.12.2026 bis 03.01.2027): Es fehlen 3 Personen, Musterstadt Gbf (1) und Beispielhausen Bf (2).",
+    "Freitag, 25.12.2026 auf Musterstadt Gbf: Es fehlt niemand. Alle geplanten Plätze sind besetzt.",
+    "Freitag, 25.12.2026, 03:00 Uhr: 1 Person arbeitet, Arvid Brachfeld.",
+    "Freitag, 25.12.2026, 08:00 Uhr: Um diese Zeit arbeitet niemand.",
+    "Die nächsten 7 Tage, 25.12.2026 bis 31.12.2026: Gearbeitet wird an 3 Tagen: Montag, 28.12.2026, Dienstag, 29.12.2026 und Donnerstag, 31.12.2026.",
+    "Montag, 28.12.2026 auf Musterstadt Gbf: 1 Fahrzeug, Bus 6 (XX-UE 105).",
+    "Die nächsten 2 Wochen, 25.12.2026 bis 07.01.2027: 2 Personen, Cleo Musterfeld und Enno Sandmark.",
+  ]); });
