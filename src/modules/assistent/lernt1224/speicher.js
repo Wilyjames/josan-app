@@ -19,8 +19,11 @@ export const lerntSatz = (satz, woerter, { an = lerntAn } = {}) => (an() ? geler
 /** Une phrase pas comprise : { ok } | { ok: false, grund } | null (éteint, rien à garder, panne). */
 export async function lerntMelden(satz, woerter, { rpc = echtesRpc, an = lerntAn } = {}) {
   if (!an()) return null; const { muster } = musterVon(satz, woerter); if (!merkbar(satz, muster)) return null;
-  try { return await rpc("wily_lernt_melden", { p_satz: muster, p_heisst: null }); } catch { return null; }
+  try { const r = await rpc("wily_lernt_melden", { p_satz: muster, p_heisst: null }); nachreichen(rpc); return r; } catch (e) { behalten(muster, e); return null; }
 }
+/** Kein Netz, eine Panne : der Satz (ohne Namen) wartet und geht mit dem nächsten mit ; ein Nein des Servers (Recht, Schlüssel) wartet nicht (25.12.). */
+const WARTET = []; const behalten = (m, e) => { if (["42501", "55000", "22023"].includes(String((e && e.code) || ""))) { console.warn("wily_lernt: nicht angenommen", e.code); return; } if (WARTET.length < 20) WARTET.push(m); };
+async function nachreichen(rpc) { while (WARTET.length) { const m = WARTET[0]; try { await rpc("wily_lernt_melden", { p_satz: m, p_heisst: null }); } catch { return; } WARTET.shift(); } }
 /** « Ja, das ist dasselbe » : proposé à l'Administration ; qui a le droit de régler l'apprend tout de suite à toute la firme. */
 export async function lerntPaar({ muster, ziel }, { regelt = false, rpc = echtesRpc, an = lerntAn } = {}) {
   if (!an()) return null; eigen.set(lernKern(muster), ziel);
@@ -30,4 +33,4 @@ export async function lerntPaar({ muster, ziel }, { regelt = false, rpc = echtes
 export const lerntListe = ({ rpc = echtesRpc } = {}) => rpc("wily_lernt_liste", {});
 export async function lerntSetzen(kern, ziel, stand, { rpc = echtesRpc } = {}) { const r = await rpc("wily_lernt_setzen", { p_kern: kern, p_heisst: ziel || null, p_stand: stand }); if (r && r.ok) { am = 0; eigen.delete(kern); } return r; }
 /** Pour les bancs, et quand un autre compte se connecte. */
-export function lerntVergessen() { G = new Map(); am = 0; lauf = null; eigen.clear(); }
+export function lerntVergessen() { G = new Map(); am = 0; lauf = null; eigen.clear(); WARTET.length = 0; }

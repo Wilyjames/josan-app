@@ -92,8 +92,15 @@ async function autos(o, personen) {
 const plaetzeFrei = async (f, dazu = 0) => { if (f.plaetze == null || f.plaetze === "") return null; const { freiePlaetze } = await import("../../fahrgemeinschaft/logic.js"); return freiePlaetze(f) - dazu; };
 
 const BSP_DAZU = "Zum Beispiel: Setz Max Muster morgen in das Auto von Erika Beispiel";
+/** « in das Auto Bus 6 » : das Fahrzeug nennt den Fahrer, wenn an dem Tag genau eine Fahrt damit eingetragen ist (A5 25.12, A-COTE-176B). `null` : kein Fahrzeug gesagt. */
+async function fahrerVomWagen(o, p) {
+  const W = await o.lesen.fahrtWelt(); if (!W) return { halt: FG_NICHT }; const { wagenIm } = await import("./haus-a5c.js"), v = wagenIm(o.satz, (W.fuhr || {}).fahrzeuge)[0]; if (!v) return null; const tag = tagIm(o.satz, o.jetzt) || berlinTag(o.jetzt), name = txt(v.name).replace(/\s*\([^)]*\)/gu, "") || txt(v.kennzeichen);
+  const l = [...W.fgs.filter((f) => f && !f.deletedAt && LEBT.includes(f.status || "Bestätigt") && tagVon(f) === tag && (f.fahrzeugId === v.id || (txt(f.kennzeichen) && txt(f.kennzeichen) === txt(v.kennzeichen)))).map((f) => f.fahrer), ...(W.hand || []).filter((f) => f && !f.deletedAt && tagVon(f) === tag && f.fahrzeugId === v.id).map((f) => ({ maId: f.fahrerId, name: f.fahrerName }))].filter((f) => f && txt(f.name));
+  if (l.length === 1) return { fahrer: { maId: l[0].maId || null, name: txt(l[0].name) } }; const zeilen = [["Tag", anzeigeTag(tag)], ["Person", p.name], ["Auto", name]];
+  return { zeilen, halt: l.length ? `Mit ${name} sind an diesem Tag mehrere Fahrten eingetragen. Nenn bitte den Fahrer.` : `Für ${name} ist am ${anzeigeTag(tag)} noch keine Fahrt eingetragen. Leg sie zuerst an, dann kommt ${p.name} dazu. Zum Beispiel: Lege am ${anzeigeTag(tag)} eine Fahrt nach Hanau an, Fahrer Max Muster` };
+}
 async function dazuLesen(o) {
-  const { personen, halt } = leuteIm(o.satz, o); if (halt) return { halt }; if (personen.length < 2) return { halt: `Wily braucht die Person und den Fahrer. ${BSP_DAZU}` };
+  const { personen: genannt, halt } = leuteIm(o.satz, o); if (halt) return { halt }; let personen = genannt; const vom = personen.length === 1 ? await fahrerVomWagen(o, personen[0]) : null; if (vom && vom.halt) return vom; if (vom) personen = [personen[0], vom.fahrer]; if (personen.length < 2) return { halt: `Wily braucht die Person und den Fahrer. ${BSP_DAZU}` };
   const A = await autos(o, personen); if (!A) return { halt: FG_NICHT }; const { tag, l } = A; const zeilen = [["Tag", anzeigeTag(tag)]];
   const mitFahrer = l.filter((f) => personen.some((p) => gleich(f.fahrer, p))); const vonHand = mitFahrer.length ? null : await (await import("./haus-a5d.js")).handFahrt(o, A, personen, true); if (vonHand) return vonHand; if (!mitFahrer.length) return { zeilen, halt: `Am ${anzeigeTag(tag)} fährt ${personen.length === 2 ? `weder ${personen[0].name} noch ${personen[1].name}` : `keine dieser Personen: ${personen.map((p) => p.name).join(", ")}`}${personen.length === 2 ? " ein Auto" : ""}. ${l.length ? `Es fahren: ${kurz(l.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}.` : "An diesem Tag steht keine bestätigte Fahrgemeinschaft. Sag: Stell die Autos zusammen"} ` .trim() };
   if (mitFahrer.length > 1) return { zeilen, halt: `Mehrere der Genannten fahren ein Auto: ${kurz(mitFahrer.map((f) => txt(f.fahrer.name)))}. Nenn bitte nur einen Fahrer.` };
