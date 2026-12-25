@@ -10,6 +10,8 @@ export const FUHR_ZUERST = [
     if (!m || !d.auto) return null; const was = m[2] === "adblue" ? "AdBlue" : m[2].replace(/^\p{L}/u, (c) => c.toUpperCase()); return `Leg mir eine Aufgabe an: ${m[1] ? m[1].replace(/^n/u, "N") : ""}${was} für ${d.auto} besorgen${d.tag ? `, bis ${d.tag.de}` : ""}`; },
   // « Kennzeichen Kombi 3 », « Nummernschild vom Bus 5 » : nur gefragt ; ohne neues Kennzeichen gibt es nichts zu ändern
   (d) => (d.auto && !d.p && /^(?:(?:das|sag|zeig|mir|bitte|mal|wie|ist|lautet|was|hat|für)\s+)*(?:kennzeichen|nummernschild|kfz-kennzeichen)\s+(?:(?:von|vom|der|des|dem|beim|für|hat)\s+)*(?:§|\p{L}+\s+\d{1,3})[\s?.!]*$/u.test(d.t) ? `Welches Kennzeichen hat ${d.auto}?` : null),
+  // Z0 25.12 : « der kombi drei ist der jetzt wieder ganz oder steht der immer noch in der werkstatt » : gefragt, nicht beauftragt
+  (d) => (d.auto && !d.p && !d.tag && (/(?:^|\s)(?:is|ist|steht)\s+(?:der|die|das|er|sie|es|§)\s.*(?:wieder\s+(?:ganz|da|fertig|heil|zurück|fit)|(?:immer\s+)?noch\s+in\s+der\s+werkstatt|schon\s+(?:fertig|repariert|zurück))/u.test(d.t)) && !/(?:setz|trag|meld|stell|hol|bring)\p{L}*/u.test(d.t) ? `Wann kommt ${d.auto} aus der Werkstatt?` : null),
   // « seit wann steht der Bus 5 in der Werkstatt » : eine Frage, keine Karte « In die Werkstatt geben »
   (d) => (d.auto && !d.p && /^(?:seit\s+wann|wie\s+lange(?:\s+schon)?)\s+(?:ist|steht|war|stand)\s.*werkstatt[\s?.!]*$/u.test(d.t) ? `Seit wann ist ${d.auto} kaputt?` : null),
   // « Kombi 4 am 5.1. in die Werkstatt und den Ölservice auf Februar » : der zweite Auftrag nennt nur den Monat ; einen Termin ohne Tag gibt es nicht, also eine Aufgabe bis zum Ersten

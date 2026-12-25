@@ -39,4 +39,6 @@ export const ZEILEN = [
   ["mat-f23", ["wer|was", "zuletzt|letzte[nrs]?", "lager"], "bestell\\w*|inventur|fehlt|unterwiesen|preis", { nur: MAT, vor: true, zuerst: true, frage: true }],
   ["mat-f20", ["miete|mieten|mietgerate?|mietvertrag|mietvertrage", "lauft|laufen|enden|endet|aus|ab|bald"], `haus|wohnung|wohnungen|unterkunft|zimmer|kaution|${WAGEN}`, { nur: ["material"], vor: true, zuerst: true, frage: true }],
   ["fuel-f20", ["\\w*tank\\w*|sprit\\w*|diesel|kraftstoff\\w*", "mehr|weniger|teurer|billiger|hoher|niedriger", "als (?:im |der |den )?(?:letzte[nsm]?|vorige[nsm]?|vergangene[nsm]?)", "monat"], "jahr|woche|bescheid|wenn", { nur: TANKEN, vor: true, zuerst: true, frage: true, rest: "vergleich" }],
+  // Z0 25.12 : « welches auto is mo no frei » : der kurze Tag ging verloren, die Antwort galt für heute
+  ...[["mo", "Montag"], ["di", "Dienstag"], ["mi", "Mittwoch"], ["fr", "Freitag"], ["sa", "Samstag"]].map(([k, tag]) => ["fz-f1", [WAGEN, `${k} (?:no |noch |nu |alles )?(?:frei|verfugbar|da)|(?:frei|verfugbar) (?:am )?${k}|am ${k}`, "frei|verfugbar"], "bett\\w*|leute|schicht\\w*|leg|gib|nimm", { nur: AUTOS, vor: true, zuerst: true, frage: true, statt: [new RegExp(`(^|\\s)(?:am\\s+)?${k}(?=\\s|[?.!,]|$)`, "iu"), `$1am ${tag}`] }]),
 ];
