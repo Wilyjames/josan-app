@@ -3,7 +3,7 @@
 import fs from "node:fs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }; process.env.TZ = "Europe/Berlin";
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), { stadtFinden } = await import("../planspiel-direkt-abnahme-1223/stadt.mjs"), { weltFaelle } = await import("../planspiel-abnahme-1222/welt-faelle.mjs");
-const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), bauen: false, welt: weltFaelle({}), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224", ...arg("an", "zwilling:zeitfilm_1225").split(",").filter(Boolean)] }), warte = (ms) => new Promise((r) => setTimeout(r, ms));
+const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), bauen: false, ...([0, 6].includes(new Date().getDay()) ? {} : { welt: weltFaelle({}) }) /* le week-end : la semaine ordinaire */, an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224", ...arg("an", "zwilling:zeitfilm_1225").split(",").filter(Boolean)] }), warte = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const breite of arg("breite", "390").split(",").map(Number)) {
   const s = await bank.sitzung({ drole: "chefin", breite, planspiel: false }), p = s.page; await p.setViewportSize({ width: breite, height: breite < 700 ? 844 : 900 });
   await s.geh("/mein_zwilling"); const K = ':is([data-anker="zentrale.zwilling.mein_zwilling.stadt"], [data-geste="planspiel-reiter-planspiel"]):visible'; await p.waitForSelector(K, { timeout: 90000 }); await s.ruhig(8000); await p.click(K);

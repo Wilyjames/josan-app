@@ -5,7 +5,7 @@
 import fs from "node:fs"; import path from "node:path";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }; process.env.TZ = "Europe/Berlin";
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), { stadtFinden } = await import("../planspiel-direkt-abnahme-1223/stadt.mjs"), { weltFaelle } = await import("../planspiel-abnahme-1222/welt-faelle.mjs");
-const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), bauen: false, welt: weltFaelle({}), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224", ...(arg("an") ? arg("an").split(",") : [])] });
+const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), bauen: false, ...([0, 6].includes(new Date().getDay()) ? {} : { welt: weltFaelle({}) }) /* le week-end : la semaine ordinaire */, an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224", ...(arg("an") ? arg("an").split(",") : [])] });
 const warte = (ms) => new Promise((r) => setTimeout(r, ms)), DAUER = +arg("min", 5) * 60000; let rot = 0;
 /** Depuis l'app : s'accroche à chaque cadre de la ville (aussi celui qui arrive avec de nouvelles données), et relève, tant qu'il est devant, l'heure de chaque image et dix fois par seconde la place des figures. */
 const MESSER = () => { const F = window.__film = { an: 0, b: [], g: [], e: [] }, da = new WeakSet();
