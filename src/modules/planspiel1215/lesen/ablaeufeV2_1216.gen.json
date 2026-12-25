@@ -3232,7 +3232,7 @@
       "master"
      ],
      "gesteId": "app.josanTuerHandeln",
-     "geste": "src/legacy/App.jsx:6171",
+     "geste": "src/legacy/App.jsx:6161",
      "schirm": "src/legacy/App.jsx:6156",
      "rechtZeile": "src/legacy/App.jsx:4505",
      "ausloeser": {
@@ -3243,13 +3243,13 @@
        "art": "notification",
        "typ": "cloche au Mitarbeiter via la porte « sende » (mitArbzgTor)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:6171"
+       "beleg": "src/legacy/App.jsx:6161"
       },
       {
        "art": "notification",
        "typ": "Glocke, nachdem Wily den Plan geschrieben hat",
        "an": [],
-       "beleg": "src/legacy/App.jsx:6174"
+       "beleg": "src/legacy/App.jsx:6164"
       }
      ],
      "quelle": "D1"
@@ -32382,7 +32382,7 @@
       "verwaltung"
      ],
      "gesteId": "unterkunft.aufenthaltEntfernen",
-     "geste": "src/modules/unterkunft/aufenthaltEntfernen.js:28",
+     "geste": "src/modules/unterkunft/aufenthaltEntfernen.js:31",
      "schirm": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:604",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
@@ -32393,13 +32393,13 @@
        "art": "verlauf",
        "typ": "logEreignis",
        "an": [],
-       "beleg": "src/modules/unterkunft/aufenthaltEntfernen.js:39"
+       "beleg": "src/modules/unterkunft/aufenthaltEntfernen.js:43"
       },
       {
        "art": "glocke",
        "typ": "unterkunft_zugewiesen « Aufenthalt entfernt » (uk-belegt:<maId>)",
        "an": [],
-       "beleg": "src/modules/unterkunft/aufenthaltEntfernen.js:44"
+       "beleg": "src/modules/unterkunft/aufenthaltEntfernen.js:48"
       },
       {
        "art": "zurueckziehen",
@@ -32409,7 +32409,7 @@
         "verwaltung",
         "einsatzleiter"
        ],
-       "beleg": "src/modules/unterkunft/aufenthaltEntfernen.js:50"
+       "beleg": "src/modules/unterkunft/aufenthaltEntfernen.js:54"
       },
       {
        "art": "zurueckziehen",
