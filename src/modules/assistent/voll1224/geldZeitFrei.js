@@ -31,7 +31,7 @@ async function freiLesen(o) {
     schritt: { porte: ZEITFREI_TUER, args: { ab: v.von, bis: v.bis, weekTag: S.weekTag, ids: offen.map((z) => [z.id, stempel(z)]), grund: grundIm(o.satz), ...wer(o) }, text: offen.length === 1 ? `Die Ist-Zeit von ${offen[0].person.name} am ${anzeigeTag(offen[0].tag)} freigeben` : `${offen.length} Ist-Zeiten freigeben` } };
 }
 export const ZEITFREI_GESTEN = Object.freeze([{ id: "zeiten-freigeben", titel: "Ist-Zeiten freigeben", auftrag: "aufgabe-zuweisen", ansichten: ["zeit", "cockpit", "lohnauto", "durchfuehrung", "ln"], recht: null, alle: false,
-  re: /^(?:bitte\s+)?(?:(?:gib|gebe?)\b.*\bfrei(?=[\s,.!]|$)|(?:genehmig|bestätig)\S*\s.*\b(?:stunden|ist-?zeit(?:en)?|zeiten)\b)|\b(?:stunden|ist-?zeiten?|zeiten)\b.*\bfreigeben\b/iu, passt: (s) => (/\b(?:kw|woche)\b|\baußer\b|\bohne\b/iu.test(s) || !/\d{1,2}\.\d{1,2}\./u.test(s)) && ZEITWORT.test(s) && !/\?\s*$/u.test(s) && !/\b(?:urlaub|überstunden|lohn|konto|antrag|anfrage|tank\p{L}*|karte)\b/iu.test(s), lesen: freiLesen }]);
+  re: /^(?:bitte\s+)?(?:(?:gib|gebe?)\b.*\bfrei(?=[\s,.!]|$)|(?:genehmig|bestätig)\S*\s.*\b(?:stunden|ist-?zeit(?:en)?|zeiten)\b)|\b(?:stunden|ist-?zeiten?|zeiten)\b.*\bfreigeben\b/iu, passt: (s) => (/\b(?:kw|woche)\b|\baußer\b|\bohne\b/iu.test(s) || !/\d{1,2}\.\d{1,2}\./u.test(s)) && ZEITWORT.test(s) && !/\?\s*$/u.test(s) && !/(?:\b|\B(?=[äöüÄÖÜ]))(?:urlaub|überstunden|lohn|konto|antrag|anfrage|tank\p{L}*|karte)\b/iu.test(s), lesen: freiLesen }]);
 
 const repo = async () => (await import("../../zeitbefund/repository.js")).zeitbefundRepository, kanalVon = (p) => (["lohn", "lnb"].includes(p) ? p : "einsatzleiter");
 /** Schreibt die Marke Schicht für Schicht ; was nicht ging, wird mit Namen gesagt. */

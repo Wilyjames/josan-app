@@ -10,7 +10,7 @@
 import { euro } from "../../../lib/format.js"; import { weekEinsaetze } from "../../../lib/woche.js"; import { netMinutes } from "../../../lib/lohn.js";
 import { dayDate, isoDay, anzeigeTag, berlinTag, monthKey, berlinTagPlus } from "../../../lib/dates.js";
 import { gleicherName, fmtH } from "../../../lib/format.js";
-import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { MA2_GESTEN, MA2_LESEN } from "./ma2.js"; import { MA3_GESTEN } from "./ma3.js"; import { MA4_GESTEN, MA4_LESEN } from "./ma4.js"; import { MA5_GESTEN, MA5_LESEN } from "./ma5.js"; import { MA6_VORNE, MA6_HINTEN, MA6_LESEN, KOLLEGE_GESTE, anKollege, vergangenerTag, krankSeit, krankBis } from "./ma6.js"; import { kurzdeutsch, tageGerade, gesprochenGerade, laengerMinuten, alsMeldung, maAussage, maUnbekannt } from "./ma7.js"; import { anUnbekannt } from "./ma8.js"; import { MA9_GESTEN, MA9_LESEN } from "./ma9.js"; import { vorrangSetzen } from "./vorrang.js"; import { uhrWorte, nahAmPlan } from "../../../lib/assistent/uhrWorte1224.js";
+import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { ABT_GESTE } from "./maAbteilung1225.js"; import { MA2_GESTEN, MA2_LESEN } from "./ma2.js"; import { MA3_GESTEN } from "./ma3.js"; import { MA4_GESTEN, MA4_LESEN } from "./ma4.js"; import { MA5_GESTEN, MA5_LESEN } from "./ma5.js"; import { MA6_VORNE, MA6_HINTEN, MA6_LESEN, KOLLEGE_GESTE, anKollege, vergangenerTag, krankSeit, krankBis } from "./ma6.js"; import { kurzdeutsch, tageGerade, gesprochenGerade, laengerMinuten, alsMeldung, maAussage, maUnbekannt } from "./ma7.js"; import { anUnbekannt } from "./ma8.js"; import { MA9_GESTEN, MA9_LESEN } from "./ma9.js"; import { vorrangSetzen } from "./vorrang.js"; import { uhrWorte, nahAmPlan } from "../../../lib/assistent/uhrWorte1224.js";
 
 export const MA_TUER = Object.freeze({ JA: "maSchichtBestaetigen", IST: "maIstZeit", BELEG: "maTankbeleg", ANTRAG: "maAntragSenden", MATERIAL: "maMaterialFehlt", ABWEICHUNG: "maAbweichung" });
 const NUR_LESEN = "Du siehst hier die App einer anderen Person. Wily schreibt in dieser Ansicht nichts.";
@@ -126,7 +126,7 @@ const JA_WORT = new RegExp(`${V}(?:bestätig|bestaetig)\\S*\\b.*\\b(?:schicht(?:
 const GEARBEITET = { test: (s) => /^(?:(?:josan|w[iy]l+(?:[iy]e?|ey))[,:]?\s+)?(?:(?:ich|heute|gestern|vorgestern)\b.*\bhab\S*\b|hab\S*\b).*\b(?:gearbeitet|geschafft|gemacht)\b/iu.test(txt(s)) && !/\?|\b(?:nicht|wie\s*viel\S*|wir)\b/iu.test(s) && ZEITEN.test(uhrWorte(s)) };
 /** Dans l'ordre : la première qui reconnaît la phrase. */
 export const MA_GESTEN = Object.freeze([
-  ...MA6_VORNE, ...MA9_GESTEN, ...MA4_GESTEN, ...MA5_GESTEN, ...MA3_GESTEN, { id: "ma_ist", titel: "Ist-Zeiten melden", auftrag: "ist-melden", re: GEARBEITET, lesen: istLesen },
+  ABT_GESTE, ...MA6_VORNE, ...MA9_GESTEN, ...MA4_GESTEN, ...MA5_GESTEN, ...MA3_GESTEN, { id: "ma_ist", titel: "Ist-Zeiten melden", auftrag: "ist-melden", re: GEARBEITET, lesen: istLesen },
   { id: "ma_krank", titel: "Krank melden", auftrag: "krank", re: new RegExp(`${V}(?:meld\\S*\\s+(?:mich|dass\\s+ich)\\b.*\\bkrank|sag\\S*\\b.*\\bdass\\s+ich\\b.*\\bkrank\\b|ich\\s+(?:bin|bleibe)\\b.*\\bkrank\\b|(?:(?:über)?morgen\\s+|heute\\s+)?(?:ich\\s+(?:kann|komme?)|(?:kann|komme?)\\s+ich)\\b.*\\bnicht\\b.*(?:\\bbin\\s+(?:leider\\s+|sehr\\s+|heute\\s+)?krank\\b|\\bich\\s+krank\\s+bin\\b)|.*\\bkrankmeldung\\b.*(?:senden|schicken|einreichen))`, "iu"), lesen: antragLesen("krank") },
   ...MA2_GESTEN,
   { id: "ma_urlaub", titel: "Urlaub beantragen", auftrag: "urlaub-beantragen", re: new RegExp(`${V}(?:beantrag\\S*\\b.*\\burlaub\\b|(?:ich\\s+(?:möchte|will|brauche|hätte)\\b.*\\burlaub\\b)|urlaub\\b.*\\bbeantragen\\b)`, "iu"), lesen: antragLesen("urlaub") },
@@ -145,7 +145,10 @@ const EIGEN = new Set([...MA4_GESTEN, ...MA5_GESTEN, ...MA6_VORNE, ...MA6_HINTEN
 const FRAGT_ICH = /^(?:arbeite?|muss|soll|darf|schlafe?|fahre?|verdiene?|kriege?|bekomme?) ich\b|^(?:habe?|bin) ich\b.*\b(?:frei|eingeplant|eingeteilt|urlaub|schicht|dienst|dran)\b/iu;
 export function maVorrang(satz, M = null) { if (FRAGT_ICH.test(txt(satz))) return false; const g0 = gesprochenGerade(satz), s = tageGerade(g0); if (kurzdeutsch(s)) return true; const g = geste(s, M); return !!g && (g0 !== txt(satz).replace(/\s+/gu, " ") || g === KOLLEGE_GESTE || EIGEN.has(g.id)); }
 /** `M` (welt.ma) : seulement pour reconnaître le nom d'un collègue. */
-const geste = (satz, M = null) => (M && anKollege(satz, M) ? KOLLEGE_GESTE : MA_GESTEN.find((g) => g.re.test(satz) && (!g.passt || g.passt(satz))) || null);
+/** « Schreib der Disposition: Wer hat den Schlüssel? » : die Frage steht im Brief, der Satz bleibt ein Auftrag (MA-3, 25.12 : die Knöpfe « Ja, fragen » blieben stumm). */
+const BRIEF_FRAGE = /^(?:schreib\s+der\s+disposition|mein\s+anliegen):\s+\S.*\?\s*$/iu;
+const geste = (roh, M = null) => gesteVon(BRIEF_FRAGE.test(txt(roh)) ? txt(roh).replace(/[\s?]+$/u, "") : roh, M);
+const gesteVon = (satz, M = null) => (M && anKollege(satz, M) ? KOLLEGE_GESTE : MA_GESTEN.find((g) => g.re.test(satz) && (!g.passt || g.passt(satz))) || null);
 export const maGeste = (satz, M = null) => geste(lesbar(satz), M);
 /** Une phrase courte ou en dialecte → la phrase entière, montrée comme elle a été dite (unterwegs.js) ; sinon null. */
 export const maKurz = (satz, M = null) => { const s0 = tageGerade(gesprochenGerade(satz)), s = kurzdeutsch(s0) || (geste(s0, M) ? null : anUnbekannt(s0)); return s && klein(s) !== klein(satz) ? s : null; };

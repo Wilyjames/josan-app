@@ -3252,6 +3252,7 @@ html.ruhe #rahmen:not([data-modus="1"]):not([data-modus="live"]) #meldung{displa
 html.ruhe #werkzeug{left:auto;right:var(--a4);top:var(--a4);flex-direction:column;align-items:stretch;gap:2px;padding:var(--a1);width:auto}
 html.ruhe #werkzeug .wt{width:36px;padding:0;justify-content:center;font-size:0;gap:0}
 html.ruhe #werkzeug>*{margin:0}
+html.ruhe #werkzeug>.wt{order:-1}   /* „Vollbild“ steht zuoberst (Chef, 25.12.) */
 html.ruhe #werkzeug>[data-do="suche"],html.ruhe #werkzeug>[data-do="glocke"]{display:none}
 html.ruhe #werkzeug>i{display:none}
 /* Die Einladung « Neu hier? » steht links neben der stehenden Gruppe, nicht darauf */
@@ -3336,6 +3337,10 @@ html.ruhe #ebenen #ebAn{display:none}
 html.ruhe .ruhe-farbe{position:relative;cursor:pointer}html.ruhe .ruhe-farbe::before{content:"";position:absolute;inset:-16px -10px -16px -22px}html.ruhe .ruhe-farbe:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 /* « Stand 14:03 Uhr » steht schon im Kopf der Seite ; ein Grund, den niemand eingetragen hat, ist auf der ersten Seite kein Satz wert (im Fall steht er) */
 html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!important}
+/* Vollbild am Schreibtisch (25.12.) : die neun Fragen in einer Zeile wie sonst, das Suchfeld daneben und nicht darauf */
+@media(min-width:951px){html.ruhe #rahmen.voll{--mvh:41px}
+html.ruhe #rahmen.voll>#motoren{display:flex;overflow:auto hidden;scrollbar-width:none;padding-right:calc(clamp(220px,21vw,320px) + var(--a4)*2)}}
+@media(min-width:951px) and (max-width:1560px){html.ruhe #rahmen.voll>#motoren{padding-right:calc(36px + var(--a4)*2)}}
 /* Rundgang (rundgang.js): dunkel ringsum, eine Karte mit einem Satz, eine Einladung */
 #rgLicht{position:fixed;inset:0;z-index:60;pointer-events:none}
 #rgLicht svg{display:block}#rgLicht path{fill:#040a119e}#rgLicht.mild path{fill:#040a1166}
@@ -3748,6 +3753,19 @@ html.dos #fenster .lz{border:0;box-shadow:none}
 .stuecke .loes-r:has(>.loes-p>.loes-s)>.loes-p.loes-p{margin:0 0 8px 52px}
 /* Am Telefon liegt die Suche fest oben: Springt die Tafel zur Rückfrage, bleibt ihr erstes Feld darunter zu sehen */
 @media(max-width:760px){#tafelR .loes[data-loes],#tafelR .loes-e :is(input,select,button){scroll-margin-top:96px}}
+/* CSS-BUERO und MA-TELEFON, 25.12.2026 (JUMEAU-3): Knöpfe einer Liste gleich breit, Felder über die ganze Breite, ein voller Knopf je Tafel */
+.stuecke .loes-r .loes-z{min-width:128px}
+#seite .loes-e:not(:has([name=strasse]))>label{flex:1 1 100%;min-width:0}
+#seite .loes-e:not(:has([name=strasse])) :is(input,select,.wknopf){width:100%;min-width:0;min-height:44px}
+#seite .dk .loes:has(.loes-e)~.dkeins{display:none}
+/* Steht an der Karte ein Knopf, der löst, sagt „Warum und Folge“ darunter, seit wann, bis wann und wer dran ist */
+#seite .dk:has(.loes:not([hidden]) .loes-ja) .dkwas>small:first-of-type:not(:only-child){display:none}
+#seite #tafelR#tafelR:has(:is(.dk,.loesk) .loes:not([hidden]) :is(.loes-ja,.fertig)) .tun :is(.haupt,.neben){border:0;background:none;box-shadow:none;color:var(--txt2);font-weight:500}
+#seite #tafelR#tafelR:has(:is(.dk,.loesk) .loes:not([hidden]) :is(.loes-ja,.fertig)) .tun :is(.haupt,.neben):hover{color:var(--txt)}
+@media(max-width:760px){#tafelR .loes[data-loes],.loes.fertig{scroll-margin-top:88px}}
+/* CSS-BUERO, 25.12.2026: „Ganze Stadt“ steht schon über dem Raum ; das Ergebnis hält denselben Abstand wie der volle Knopf davor */
+#seite #tafelR:has(.dk .loes:not([hidden]) :is(.loes-ja,.fertig)) .mini[data-do=raus]{display:none}
+#seite .dk .loes[data-loes]:has(>.fertig){margin-top:8px}
 /* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
    --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
    Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
@@ -4034,6 +4052,7 @@ input[type=date][hidden]{display:none!important}
 .dliste .vkg button.an{color:#fff}.dliste .vkg button:focus-visible{outline:2px solid var(--blau);outline-offset:-3px}
 .dknopf>span{white-space:nowrap}.wwz:has(.dknopf){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 @media(max-width:400px){#rahmen button.dknopf{gap:6px;padding-inline:11px 9px}}
+:is(.wknopf,.wliste [role=option])>span>small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb)}
 /* ---- RUHE am Telefon (24.12.2026, Schalter zwilling:ruhe_1224): Stadt oben, ein Blatt mit drei Höhen, eine Suche ----
    Gilt nur mit html.ruhe (ruhe.js). Gegenstück: ruhe-telefon.js, blatt.js. Maße und Farben aus stil-zz0-grund.css. */
 #ruheSuche{display:none}
@@ -4049,7 +4068,10 @@ html.ruhe #rahmen>#motoren .mvn b{font-size:13px}
 html.ruhe #rahmen #meldung,html.ruhe #rahmen.voll.tafel #meldung,html.ruhe #rahmen #folgK,html.ruhe #rgEin{display:none!important}
 html.ruhe #rahmen[data-modus="0"] #werte{display:none}
 html.ruhe #rahmen[data-modus="0"]:not(.rzeit) #zeit{display:none}
-html.ruhe #rahmen #werkzeug :is([data-do=suche],[data-do=ebenen],[data-do=voll]){display:none}
+html.ruhe #rahmen #werkzeug :is([data-do=suche],[data-do=ebenen]){display:none}   /* Suche: das Feld im Blatt ; Ebenen: „Mehr“ */
+/* „Vollbild“ steht immer oben rechts auf der Karte (Chef, 25.12.) */
+html.ruhe #rahmen #werkzeug .wt{order:-1;color:var(--txt)}
+html.ruhe #rahmen.voll:not(.tafel) #werkzeug [data-do=suche]{display:inline-flex;margin-top:var(--a2)}   /* das Blatt mit dem Suchfeld ist zu */
 html.ruhe #rahmen #werkzeug,html.ruhe #rahmen.voll #werkzeug{flex-direction:column;right:var(--a2)}
 html.ruhe #rahmen[data-modus="0"] #werkzeug,html.ruhe #rahmen.voll[data-modus="0"] #werkzeug{top:calc(var(--ob,0px) + var(--a2))}
 html.ruhe #rahmen #werkzeug button{background:#0b1724cc;border:1px solid var(--haar)}
@@ -4126,11 +4148,11 @@ html.ruhe #rahmen:not([data-modus="0"]) #zband.direkt .dwas{display:none}
 /* « erinnert, 23:12 » auf zwei Zeilen: der Text links behält seinen Platz */
 .loes-r .loes-s{white-space:normal;max-width:8ch;text-align:right}
 /* die Karte eines Falls: löst schon ein voller Knopf oben, ist der zweite Weg ein ruhiger Knopf am Ende der Karte und schwebt nicht über dem Text */
-#rahmen #tafelR:has(.loes-ja) .tun:not(.vgtun)>.haupt,#rahmen.voll #tafelR:has(.loes-ja) .tun:not(.vgtun)>.haupt{position:static;margin:var(--a3) var(--rand) var(--a4);background:var(--p1);color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
+#rahmen #tafelR:has(.loes-ja,.dk .loes>.fertig) .tun:not(.vgtun)>.haupt,#rahmen.voll #tafelR:has(.loes-ja,.dk .loes>.fertig) .tun:not(.vgtun)>.haupt{position:static;margin:var(--a3) var(--rand) var(--a4);background:var(--p1);color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
 /* ein Fenster, ein voller Knopf */
 #fenster:has(.loes-ja) .paar>button:not(.neben){background:none;color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
 /* ein Haus mit Knopf: der Weg zum nächsten Raum schwebt nicht über den Knöpfen, er steht am Ende der Karte */
-#rahmen #tafelR:has(.loes-ja) .tun:not(.vgtun){position:static}
+#rahmen #tafelR:has(.loes-ja,.dk .loes>.fertig) .tun:not(.vgtun){position:static}
 /* drei und mehr Wege: zwei nebeneinander, gleich breit und gleich hoch; bleibt einer allein, füllt er seine Reihe */
 .loes-haupt:has(>.loes-weg~.loes-weg~.loes-weg)>.loes-weg{flex:1 1 calc(50% - 4px);max-width:none;padding:6px 10px;font-size:13px;line-height:18px}
 #seite .loes-haus .loes:not(.fertig) .loes-haupt:has(>.loes-weg~.loes-weg~.loes-weg)>.loes-weg{flex:1 1 calc(50% - 4px)}

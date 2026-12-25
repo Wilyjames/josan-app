@@ -8,6 +8,7 @@ import { rueckfrage, satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, p
 import { zeitDer, leuteDer, wortlaut, jeName, tage, tagAus } from "./abfrage1224.js";
 import { register, ungelesen } from "./qualitaet.js";
 import { istAenderung, verlaufZeile } from "./planung.js";
+import { DOKUMENTE } from "./dokumente.js";
 import { fzName } from "./fuhrpark.js";
 import { flachWorte } from "../../../themaWahl1224.js";
 
@@ -22,6 +23,7 @@ function konten(x) {
     if (/sehen|recht|rolle|profil|zugriff/.test(t)) { const A = k.drole && k.drole !== "mitarbeiter" ? ansichtenVon(k.drole) || [] : []; return satz(`${txt(m.name)} hat das Profil ${rolle(k)}.`, [{ text: A.length ? `Sieht ${zahlWort(A.length, "Bereich", "Bereiche")} im Büro. Frag mich: „Welche Rechte hat ${rolle(k)}?“` : "Sieht nur die eigenen Schichten, Stunden, Anträge und Dokumente.", ziel: STAMM }], { ziel: STAMM }); }
     return satz(`${txt(m.name)}: Das Konto ist ${k.aktiv === false ? "abgeschaltet" : "aktiv"}, ${k.last_sign_in_at ? `zuletzt angemeldet am ${zeitpunkt(k.last_sign_in_at)}` : "aber noch nie angemeldet"}.`, [{ text: `Profil: ${rolle(k)}`, ziel: STAMM }], { ziel: STAMM, ...(/rein|gesperrt|reinkommen/.test(t) ? { grenze: "Fehlversuche führt die App nicht. Hilft oft: in den Stammdaten ein neues Passwort setzen." } : {}) });
   }
+  if (/\bakte|personalakte|(?:zu )?keiner person|ohne (?:person|mitarbeiter)/.test(t) && !/kein konto/.test(t)) { const l = K.filter((k) => !person(k) && !x.leute.some((m) => gleicherName(txt(k.name), m.name))); return satz(l.length ? `${zahlWort(l.length, "Konto gehört", "Konten gehören")} zu keiner Person in den Stammdaten.` : "Jedes Konto gehört zu einer Person in den Stammdaten.", l.map((k) => ({ text: `${name(k)}, ${rolle(k)}`, ziel: STAMM })), { ziel: STAMM, max: 30 }); }
   if (/gesperrt|abgeschaltet|deaktiviert|inaktiv/.test(t)) { const l = K.filter((k) => k.aktiv === false); return satz(l.length ? `${zahlWort(l.length, "Konto ist", "Konten sind")} abgeschaltet.` : "Kein Konto ist abgeschaltet.", l.map((k) => ({ text: `${name(k)}, ${rolle(k)}`, ziel: STAMM })), { ziel: STAMM, max: 30 }); }
   if (/ (?:benutzt|genutzt|angemeldet|anmeldung|eingeloggt|login)/.test(t) && / (?:seit|monat\w*|wochen|lange|nie) /.test(t)) {   // Z0 25.12 : Konten, die lange niemand benutzt hat
     const m = / (\d+|ein|einem|zwei|drei|vier|funf|sechs|zwolf) (monat|woche|tag)/.exec(t), n = m ? +m[1] || { ein: 1, einem: 1, zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6, zwolf: 12 }[m[1]] : 3, ab = m ? plusTage(x.heute, -n * (m[2] === "monat" ? 30 : m[2] === "woche" ? 7 : 1)) : x.f.zeit.genannt && x.f.zeit.spanne && x.f.zeit.spanne.von < x.heute ? x.f.zeit.spanne.von : plusTage(x.heute, -90), l = K.filter((k) => k.aktiv !== false && !(k.last_sign_in_at && tagAus(k.last_sign_in_at) >= ab)).sort((a, b) => txt(a.last_sign_in_at).localeCompare(txt(b.last_sign_in_at)));
@@ -116,7 +118,7 @@ const N = { mehrere: true, nenntSelbst: true };
 export const BETRIEB = {
   "sys-f20": { ...N, titel: "Konten und Anmeldung", quelle: "Konten (Administration) und Stammdaten", ansicht: "diagnose", braucht: ["sysKonten", "stammdaten"], leser: konten },
   "sys-f21": { ...N, ohnePerson: true, titel: "Doppelte Personen", quelle: "Stammdaten", ansicht: "stamm", braucht: ["stammdaten"], leser: doppelt },
-  "dok-f20": { ...N, titel: "Wer was geändert hat", quelle: "Verlauf", ansicht: "verlauf", ansichtFrei: ["verwaltung"], braucht: ["verlauf", "stammdaten"], leser: verlauf },
+  "dok-f20": { ...N, titel: "Wer was geändert hat", quelle: "Verlauf", ansicht: "verlauf", ansichtFrei: ["verwaltung"], braucht: ["verlauf", "stammdaten"], leser: (x) => (x.drole === "verwaltung" ? DOKUMENTE["dok-f3"].leser(x) : verlauf(x)) /* Recht 6 : die Verwaltung bekommt immer die Antwort ihres Bereichs */ },
   "koo-f20": { ...N, titel: "Aufgaben", quelle: "Koordination (Aufgaben)", ansicht: ["todosall", "todos"], braucht: ["kooListe", "stammdaten"], leser: aufgaben },
   "koo-f21": { ...N, ohnePerson: true, titel: "Was passiert ist", quelle: "Plan, Anträge, Fuhrpark, Abweichungen, Aufgaben, Verlauf", ansicht: "plan", braucht: ["plan"], gern: ["antraege", "fuhrpark", "kooListe", "verlauf"], gernNur: { antraege: ["chefin", "master", "teamleiter", "einsatzleiter", "verwaltung", "lohn"], fuhrpark: ["chefin", "master", "einsatzleiter", "fuhrpark", "kraftstoff"], kooListe: ["chefin", "master", "teamleiter", "einsatzleiter"], verlauf: ["chefin", "master", "teamleiter"] }, leser: heute },
   "qm-f20": { ...N, ohnePerson: true, titel: "Abweichungen gezählt", quelle: "Register der Abweichungen", ansicht: "abweichungen", braucht: [], leser: abweichungen },

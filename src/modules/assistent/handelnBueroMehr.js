@@ -25,7 +25,7 @@ const kurz = (l, n = 5) => (l.length > n ? `${l.slice(0, n).join(" · ")} · und
 // ---- 1. un document qui manque --------------------------------------------------
 /** Le type nommé : le nom entier, sinon un mot qu'un seul type porte. */
 function typIm(satz, typen) {
-  const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `; const n = (t) => ` ${klein(t.name).replace(/[^\p{L}\d]+/gu, " ").trim()} `; const da = typen.filter((t) => t && txt(t.name));
+  const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `; const n = (t) => ` ${klein(t.name).replace(/\s*\([^)]*\)/gu, " ").replace(/[^\p{L}\d]+/gu, " ").trim()} `; const da = typen.filter((t) => t && txt(t.name));
   const ganz = da.filter((t) => s.includes(n(t))).sort((a, b) => b.name.length - a.name.length)[0]; if (ganz) return ganz;
   const l = da.filter((t) => n(t).trim().split(" ").some((w) => w.length >= 5 && s.includes(` ${w} `) && da.filter((x) => n(x).includes(` ${w} `)).length === 1)); if (l.length === 1) return l[0];
   // Z0 24.12 : « Cleos Ausweis » : le mot court qui finit le nom d'UN seul type (« Ausweis » → « Personalausweis ») ; deux types possibles : rien n'est deviné.
@@ -76,7 +76,7 @@ function fahrzeugIm(o, fahrzeuge) { const l = fahrzeugeImSatz(o.satz.replace(/:\
 async function terminLesen(o) {
   const q = wissen(o, "r_fuhrpark"); if (!q || !Array.isArray(q.fahrzeuge)) return { halt: "Die Fahrzeuge sind nicht gelesen. Es wird nichts geändert." };
   const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const f = fahrzeugIm(o, q.fahrzeuge); const wann = periodeLesen(kopf, o.jetzt); const u = UHR.exec(kopf);
-  if (!f || !wann || wann.von !== wann.bis) return { halt: `Wily braucht ${f ? "einen Tag" : wann && wann.von === wann.bis ? "ein Kennzeichen" : "ein Kennzeichen und einen Tag"}. Zum Beispiel: Lege einen Werkstatt-Termin für ${f ? f.kennzeichen : "B-AB 123"} am 12.01.2027 um 8 Uhr an: Inspektion`, zeilen: [...(f ? [["Fahrzeug", f.kennzeichen]] : []), ...(wann ? [["Tag", spanne(wann)]] : [])] };
+  if (!f || !wann || wann.von !== wann.bis) return { halt: `Wily braucht ${f ? "einen Tag" : wann && wann.von === wann.bis ? "ein Kennzeichen" : "ein Kennzeichen und einen Tag"}. Zum Beispiel: Lege einen Werkstatt-Termin für ${f ? f.kennzeichen : "B-AB 123"} am 12.01.2027 um 8 Uhr an: Inspektion`, zeilen: [...(f ? [["Fahrzeug", f.kennzeichen]] : [["Fahrzeuge", kurz(q.fahrzeuge.filter((x) => x && !x.deletedAt && txt(x.kennzeichen)).map((x) => txt(x.kennzeichen)), 8)]].filter((z) => z[1])), ...(wann ? [["Tag", spanne(wann)]] : [])] };
   const was = [i > 0 ? txt(o.satz.slice(i + 1)) : /\btüv\b/iu.test(kopf) ? "TÜV-Termin" : "Werkstatt-Termin", u ? `${u[1].padStart(2, "0")}:${u[2] || "00"} Uhr` : ""].filter(Boolean).join(", ");
   const { ereignisFehler } = await import("../fuhrpark/logic.js"); const zeilen = [["Fahrzeug", f.kennzeichen], ["Tag", anzeigeTag(wann.von)], ["Was", was]]; const e = { fahrzeugId: f.id, typ: "wartung", datum: wann.von, beschreibung: was };
   const fehler = ereignisFehler(e); if (fehler) return { halt: fehler, zeilen };
@@ -127,7 +127,7 @@ export const GESTEN_MEHR = Object.freeze([
     passt: (s, welt) => { const v = welt && welt.wissen && welt.wissen.r_verwaltung; return !/\balle[nrs]?\b|\bleistungsnachweis|\blns?\b|\bunterschrift/iu.test(s) && (/\b(?:dokumente?s?|unterlagen?|nachweise?|\p{L}*ausweis(?:e|es)?|\p{L}*bescheinigung(?:en)?|\p{L}*zeugnis(?:se|ses)?)\b/iu.test(s) || !!(v && Array.isArray(v.dokumentTypen) && (typIm(s, v.dokumentTypen) || typenMitEnde(s, v.dokumentTypen).length))); }, lesen: mitQuelle("r_verwaltung", dokumentLesen) },   // Z0 24.12 : « Cleos Ausweis » ; ordre du Chef 16:19 : la source pas encore chargée se lit ici
   { id: "ablehnen", titel: "Aufgabe ablehnen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?lehn\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: ablehnenLesen },
   { id: "termin", titel: "Werkstatt-Termin anlegen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzwartung"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:leg|trag|mach|plan|bring)\S*\b.*(?:werkstatt|wartung|inspektion|\btüv)/iu, passt: (s) => !/€|\beuro\b|kosten/iu.test(s), lesen: terminLesen },
-  { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:erfass|meld|trag|leg)\S*\b.*\babweichung/iu, lesen: abweichungLesen },
+  { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:erfass|meld|trag|leg)\S*\b.*\babweichung/iu, passt: (s) => !/ma(?:ß|ss)nahme/iu.test(s.split(":")[0]), lesen: abweichungLesen },
   { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\b(?:tank)?anfrage/iu, passt: (s, welt, k) => /tankanfrage/iu.test(s) || (!!k && k.drole === "kraftstoff" && /\bentscheidung\b/iu.test(s)), lesen: mitQuelle("r_kraftstoff", tankLesen) },
   { id: "nichterhalten", titel: "Meldung zum Material erledigen", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?bearbeite\b.*\bmeldung\b.*\bmaterial/iu, lesen: nichtErhalten },
 ]);

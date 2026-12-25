@@ -58,7 +58,7 @@
  "regeln_zahl": 1699,
  "behalten": 1958,
  "css_zeichen": 241693,
- "voll_zeichen": 3448002,
+ "voll_zeichen": 3457526,
  "dateien": [
   "src/modules/tagesbericht/konstanten.js",
   "src/modules/tagesbericht/schrift.js",
@@ -131,6 +131,7 @@
   "src/styles/team-sombre.js",
   "src/styles/team-tokens.js",
   "src/styles/team.js",
+  "src/styles/telefonBuero1225.js",
   "src/styles/todoModul.js",
   "src/styles/tokens.js",
   "src/styles/tutorialSeite.js",
@@ -138,7 +139,7 @@
   "src/styles/wochenplan.js",
   "src/styles/zentraleV2.js"
  ],
- "hash": "29cdcc9eb0adcf03e122a1642c31222e",
+ "hash": "e6f918e2ae7e90c053ce16defaf53648",
  "jetons": [
   "C",
   "FONT_MONO",

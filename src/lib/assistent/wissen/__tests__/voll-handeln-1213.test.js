@@ -100,11 +100,13 @@ describe("① les 18 Aufträge sont les actions du catalogue", () => {
 describe("② l'échelle d'autonomie de la ligne", () => {
   const befehl = (id, stufe, schritte) => ({ titel: id, auftrag: { id, titel: id, stufe, schritte, vorschau: schritte.map((s) => s.text) }, fehlt: [] });
   const erinnern = () => befehl("erinnern", "ausfuehren", [{ porte: "sende", args: { an: "Max Muster" }, text: "Die Erinnerung senden" }]);
-  it("niveau non lu : le départ (aktion → 2) — « Erinnern » (3) est seulement préparé, et Wily dit pourquoi", () => {
-    const b = autonomieAnwenden(erinnern(), { welt: welt() });
+  it("niveau non lu (25.12.) : « nach deinem Ja », jamais « ich bereite das nur vor » ; réglé à 2 : seulement préparé, et Wily dit pourquoi", () => {
+    const u = autonomieAnwenden(erinnern(), { welt: welt() });
+    expect(u.auftrag.schritte.map((s) => s.porte)).toEqual(["sende"]); expect(u.autonomie).toMatchObject({ stufe: 3, erlaubt: true, gelesen: false }); expect(u.wartetAufJa).toBe(true);
+    const b = autonomieAnwenden(erinnern(), { welt: welt({ zwillingAutonomie: { zeilen: [{ id: "8636d4653c", stufe: 2, grenze: 4 }] } }) });
     expect(b.auftrag.id).toBe("erinnern:vorbereitet");
     expect(b.auftrag.schritte.map((s) => s.porte)).toEqual(["gehZu"]);
-    expect(b.autonomie).toMatchObject({ zeile: "8636d4653c", stufe: 2, noetig: 3, erlaubt: false, gelesen: false });
+    expect(b.autonomie).toMatchObject({ zeile: "8636d4653c", stufe: 2, noetig: 3, erlaubt: false, gelesen: true });
     expect(b.pruefungen[0].text).toMatch(/Stufe 2 · Vorschlagen.*braucht Stufe 3.*Wily bereitet nur vor/);
   });
   it("niveau 3 réglé : l'Auftrag part tel quel après « Ja »", () => {
@@ -114,7 +116,7 @@ describe("② l'échelle d'autonomie de la ligne", () => {
     expect(b.autonomie).toMatchObject({ stufe: 3, erlaubt: true, gelesen: true });
   });
   it("préparer (2) et ouvrir (1) passent au niveau de départ ; une ligne de paie est plafonnée à 1", () => {
-    expect(autonomieVon("ln-vorbereiten", welt()).stufe).toBe(2);
+    expect(autonomieVon("ln-vorbereiten", welt()).stufe).toBe(3);
     expect(autonomieVon("monat-pruefen", welt()).stufe).toBe(1);
     const b = autonomieAnwenden(befehl("ersatz-suchen", "vorbereiten", [{ porte: "ketteStarten", args: {}, text: "x" }]), { welt: welt() });
     expect(b.auftrag.id).toBe("ersatz-suchen");

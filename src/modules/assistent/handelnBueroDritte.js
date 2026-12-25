@@ -5,7 +5,7 @@
 //  porte que l'écran du module utilise ; elle juge le droit. La carte dit d'avance ce que le geste ne fait PAS (coûts, plan) et, pour
 //  l'Einladung, qu'un e-mail parti ne se rappelle pas.
 // ============================================================
-import { mehrereAusgeben } from "./voll1224/rsMaterialMehr.js";
+import { mehrereAusgeben } from "./voll1224/rsMaterialMehr.js"; import { nennt } from "./voll1224/projektHilfe.js";
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
 import { mitQuelle } from "./voll1224/rsLesen.js"; import { MATERIAL_GEBEN, materialGeben, mitZiffern, artikelFehlt, werIstNeu } from "./handelnRessourcen.js";
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { mitGrenze } from "../../lib/wortGrenze.js";
@@ -52,7 +52,8 @@ async function fahrtLesen(o) {
 
 // ---- 2. l'objectif de la semaine -----------------------------------------------------
 async function zielLesen(o) {
-  const { kopf, text } = teilen(o.satz); const mo = wocheVon(kopf, o.jetzt); const an = abteilungIm(kopf); const zeilen = [["Woche", mo ? `KW ${kwVon(mo)}, ab ${anzeigeTag(mo)}` : "nicht verstanden"], ["Für", an ? DROLE_LABEL[an] || an : "alle, ohne eigene Nachricht"]];
+  const { kopf, text: t0 } = teilen(o.satz); const fr = /\bwochenziel/iu.test(kopf) ? null : FRIST.exec(datumZahlen(t0)), bis = fr ? tagLesen(fr[1], o.jetzt) : null, text = fr && bis ? txt(datumZahlen(t0).replace(fr[0], "")).replace(/[,;.]+$/u, "") : t0;   // « Leg ein Ziel an: … bis 15.01. » : das Ziel der Woche, in der es fertig sein soll
+  const mo = bis ? montag(bis) : wocheVon(kopf, o.jetzt); const an = abteilungIm(kopf); const zeilen = [["Woche", mo ? `KW ${kwVon(mo)}, ab ${anzeigeTag(mo)}` : "nicht verstanden"], ["Für", an ? DROLE_LABEL[an] || an : "alle, ohne eigene Nachricht"]];
   if (!mo || !text) return { halt: "Was ist das Ziel? Zum Beispiel: Setz das Wochenziel für die Verwaltung: Alle Dokumente sind am Freitag gültig", zeilen };
   const l = await o.lesen.koordination(o.kontext.drole); if (!l) return { halt: "Die Ziele sind nicht gelesen. Es wird nichts geändert.", zeilen };
   const da = (l.ziele || []).filter((z) => z && z.periode === "woche" && z.datum && montag(txt(z.datum).slice(0, 10)) === mo && (z.rolle || null) === an);
@@ -66,7 +67,7 @@ async function massnahmeLesen(o) {
   const offen = alle.filter((n) => n && !n.abschluss && !n.deletedAt); if (!offen.length) return { halt: "Es gibt keine offene Abweichung." };
   const bsp = "Zum Beispiel: Lege eine Maßnahme zu Hanau an: Absperrung erneuern, Max Muster, bis 15.01.2027"; const k = klein(kopf.replace(/["„“”»«]/gu, "")); const ort = (n) => txt((n.ziel || {}).bezeichnung || (n.ziel || {}).id); const nenn = (n) => [ort(n), txt(n.titel)].filter(Boolean).join(": ");
   const gesagt = klein(((/["„“»«]([^"„“”»«]{4,})["“”»«]/u.exec(kopf)) || [])[1] || "");   // « zu „Absperrung unvollständig“ » : le début du titre suffit, s'il n'en désigne qu'un
-  const mitTitel = offen.filter((n) => klein(n.titel).length > 3 && (k.includes(klein(n.titel)) || (gesagt && klein(n.titel).includes(gesagt)))); const l = mitTitel.length ? mitTitel : offen.filter((n) => ort(n) && k.includes(klein(ort(n)))); const n = l.length === 1 ? l[0] : offen.length === 1 && text && /ma(?:ß|ss)nahme\s+an$/iu.test(kopf) ? offen[0] : null;
+  const mitTitel = offen.filter((n) => klein(n.titel).length > 3 && (k.includes(klein(n.titel)) || (gesagt && klein(n.titel).includes(gesagt)))); const l = mitTitel.length ? mitTitel : offen.filter((n) => ort(n) && nennt(kopf, ort(n))); const n = l.length === 1 ? l[0] : offen.length === 1 && text && /ma(?:ß|ss)nahme\s+an$/iu.test(kopf) ? offen[0] : null;
   if (!n) return { halt: `${l.length ? "Mehrere Abweichungen passen. Nenn bitte ihren Titel." : "Zu welcher Abweichung?"} ${bsp}`, zeilen: [["Offene Abweichungen", kurz((l.length ? l : offen).map(nenn), 4)]] };
   const p = eine(text, o); if (p.halt) return { ...p, zeilen: [["Abweichung", nenn(n)]] }; const m = FRIST.exec(text); const frist = m ? tagLesen(m[1], o.jetzt) : null;
   const was = text.replace(FRIST, "").split(/[,;]\s*/u).map(txt).filter((x) => x && !(p.person && klein(x.replace(/^(?:verantwortlich(?:\s+ist)?:?|durch|von|für)\s+/iu, "")) === klein(p.person.name))).join(", ").replace(/[.\s]+$/u, "");
@@ -116,7 +117,7 @@ async function unterweisungLesen(o) {
 // ---- 6. sortir du matériel pour une Schicht ----------------------------------------------------
 const wortRe = (w) => mitGrenze(`${w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+")}\\p{L}{0,2}(?![\\p{L}\\d])`);
 async function ausgabeLesen(roh) {
-  const o = { ...roh, satz: mitZiffern(roh.satz) };   // « eine Warnleuchte » : une
+  const gm = /(?:,|\s)\s*(?:weil|denn|grund:?)\s+(\S.{2,})$/iu.exec(roh.satz), grund = gm ? txt(gm[1]).replace(/[.!]+$/u, "") : "", o = { ...roh, satz: mitZiffern(gm ? roh.satz.slice(0, gm.index) : roh.satz) };   // « eine Warnleuchte » : une ; « …, weil er sie mitnimmt » : der Grund, wie im Material (S2 25.12)
   const q = wissen(o, "r_material"); if (!q || !Array.isArray(q.inventar) || !Array.isArray(q.bewegungen)) return { halt: "Das Material ist nicht gelesen. Es wird nichts gebucht." }; const p = eine(o.satz.replace(/:\s/u, " "), o); if (p.halt) return p;
   const wann = periodeLesen(o.satz, o.jetzt); const heute = berlinTag(o.jetzt); const tag = wann ? wann.von : heute; const bsp = "Zum Beispiel: Bereite die Ausgabe vor: 2 Helme für Max Muster in Hanau am 12.01.2027";
   const kurzName = (a) => txt(txt(a.name).replace(/\s*\([^)]*\)\s*$/u, "")) || txt(a.name);   // « Absperrgitter (neu) » se dit « Absperrgitter » ; deux articles du même mot : on demande
@@ -131,8 +132,8 @@ async function ausgabeLesen(roh) {
   if (wann && wann.von !== wann.bis) return { halt: `Bitte nur einen Tag nennen. ${bsp}`, zeilen };
   if (l.length > 1) return { halt: "Mehrere Artikel heißen so. Bitte im Material selbst auswählen.", zeilen }; if (!a || !menge || !p.person || !ort) return { halt: (!p.person && werIstNeu(o.satz)) || (a && menge && ort && !p.person ? (dort.length ? `Wer nimmt es mit? Dort eingeplant: ${dort.slice(0, 6).map((m) => m.name).join(", ")}. Sag zum Beispiel: Bereite die Ausgabe vor: ${String(menge).replace(".", ",")} ${txt(a.name)} für ${dort[0].name} in ${ort} am ${anzeigeTag(tag)}` : `Am ${anzeigeTag(tag)} ist in ${ort} noch niemand eingeplant. Nenn mir, wer das Material mitnimmt.`) : null) || (a && p.person && menge && !ort ? `Für welche Baustelle? ${p.person.name} ist an diesem Tag nicht eingeplant. ${bsp}` : `Wily braucht Menge, Material, Person und Baustelle. ${bsp}`), zeilen };
   const { artikelStand } = await import("../material/logic.js"); const lager = artikelStand(a, q.bewegungen, { verbrauch: q.verbrauch }).imLager; zeilen.push(["Im Lager", String(lager).replace(".", ",")]);
-  if (menge > lager) return { halt: "So viel ist nicht im Lager.", zeilen }; if (!eigene.some((x) => klein(x) === klein(ort))) return { halt: `${p.person.name} ist an diesem Tag dort nicht eingeplant. Mit einem Grund buchst du das im Material selbst.`, zeilen };
-  return { zeilen, schritt: { porte: DRITTE_TUER.AUSGABE, args: { artikelId: a.id, menge, baustelle: ort, empfaenger: p.person.name, empfaengerId: p.person.maId, geplantFuer: tag > heute ? tag : null, orte: orteIm(o.welt), ruf: rufNeu(), ...profil(o) }, text: tag > heute ? `Die Ausgabe für den ${anzeigeTag(tag)} buchen` : "Die Ausgabe jetzt buchen" } };
+  if (menge > lager) return { halt: "So viel ist nicht im Lager.", zeilen }; const fremd = !eigene.some((x) => klein(x) === klein(ort)); if (fremd && !grund) return { halt: `${p.person.name} ist an diesem Tag dort nicht eingeplant. Mit einem Grund buche ich es trotzdem. Zum Beispiel: Gib ${p.person.name} ${String(menge).replace(".", ",")} ${txt(a.name)} für ${ort} aus, weil sie dort fehlen`, zeilen }; if (fremd) zeilen.push(["Grund", grund]);
+  return { zeilen, schritt: { porte: DRITTE_TUER.AUSGABE, args: { artikelId: a.id, menge, baustelle: ort, empfaenger: p.person.name, empfaengerId: p.person.maId, ...(fremd ? { grund } : {}), geplantFuer: tag > heute ? tag : null, orte: orteIm(o.welt), ruf: rufNeu(), ...profil(o) }, text: tag > heute ? `Die Ausgabe für den ${anzeigeTag(tag)} buchen` : "Die Ausgabe jetzt buchen" } };
 }
 
 // ---- 7. un besoin de matériel : une tâche pour le Material (le plan ne change pas) ----------------
@@ -167,7 +168,7 @@ async function einladungLesen(o) {
 /** `auftrag` : la ligne de l'échelle d'autonomie. L'Einladung prend la ligne stricte (une décision), pas celle des nouvelles : elle ne se rappelle pas. */
 export const GESTEN_DRITTE = Object.freeze([
   { id: "fahrt", titel: "Fahrt bestätigen", auftrag: "fahrgemeinschaft-zusammenstellen", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], alle: true, re: /^(?:bitte\s+)?bestätig\S*\b.*\b(?:fahrt|fahrgemeinschaft)\b/iu, lesen: fahrtLesen },
-  { id: "ziel", titel: "Wochenziel setzen", auftrag: "aufgabe-zuweisen", ansichten: ["ziele"], recht: ["ziele"], re: /^(?:bitte\s+)?(?:setz|leg)\S*\b.*\bwochenziel/iu, lesen: zielLesen },
+  { id: "ziel", titel: "Wochenziel setzen", auftrag: "aufgabe-zuweisen", ansichten: ["ziele"], recht: ["ziele"], re: /^(?:bitte\s+)?(?:(?:setz|leg)\S*\b.*\bwochenziel|(?:setz|leg|erstell|mach)\S*\s+(?:für\s+.+?\s+)?(?:ein|das|als)\s+(?:neues\s+)?ziel\b[^:]*:)/iu, lesen: zielLesen },
   { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b(?:.*[^\p{L}\n\r])?ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
   { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*\bschulung/iu, lesen: async (o) => { const x = await mitQuelle("r_verwaltung", schulungLesen)(o); return x.ausfall ? schulungLesen(o) : x; } },
   { id: "unterweisung", titel: "Unterweisung zuweisen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /^(?:bitte\s+)?weis\S*\b.*unterweisung/iu, lesen: unterweisungLesen },
@@ -210,7 +211,7 @@ export function dritteTueren() {
     schulungWeg: async ({ von: wer, ergebnis } = {}) => { const r = await (await verw()).schulungLoeschen((ergebnis || {}).id, { grund: RUECKNAHME, akteur: wer }); return r && r.schon ? nein("weg", "Diese Schulung ist nicht mehr da.") : { ok: true }; },
     [DRITTE_TUER.UNTERWEISUNG]: async ({ gruppen = [] } = {}) => { const g = await chat(); const neu = []; const weg = []; const unklar = []; let grund = null; for (const x of gruppen) { const ab = spurJetzt(); try { await g.mitgliederSetzen(x.gruppe, [x.profilId], []); neu.push(x); } catch (e) { if (urteil(e, ab).art !== "nein") { unklar.push(x.name); continue; } weg.push(x.name); grund = txt(e && e.message); } } if (unklar.length) return { ...nein(ANTWORT_FEHLT.code, `Nicht bestätigt: ${unklar.join(", ")}. ${ANTWORT_FEHLT.text}`), neu, teil: neu.length > 0 }; return neu.length ? { ok: true, neu, hinweis: weg.length ? `Nicht aufgenommen: ${weg.join(", ")}` : null } : nein("nicht_aufgenommen", grund || "Es wurde nichts geändert."); },
     unterweisungWeg: async ({ ergebnis } = {}) => { const g = await chat(); let offen = 0; const l = (ergebnis && ergebnis.neu) || []; for (const x of l) { try { await g.mitgliederSetzen(x.gruppe, [], [x.profilId]); } catch { offen += 1; } } return offen || !l.length ? nein("teilweise", `${offen} von ${l.length} Unterweisungen ließen sich nicht zurücknehmen.`) : { ok: true }; },
-    [DRITTE_TUER.AUSGABE]: async ({ artikelId, menge, baustelle, empfaenger, empfaengerId, geplantFuer, orte, ruf, von: wer } = {}) => { const b = await (await mat()).bewegungBuchen({ artikelId, typ: "ausgabe", baustelle, menge, wer, empfaenger, empfaengerId, empfaengerGeplant: true, geplantFuer, gueltigeBaustellen: orte, clientRequestId: ruf }); return { ok: true, id: b.id }; },
+    [DRITTE_TUER.AUSGABE]: async ({ artikelId, menge, baustelle, empfaenger, empfaengerId, geplantFuer, orte, ruf, grund = "", von: wer } = {}) => { const b = await (await mat()).bewegungBuchen({ artikelId, typ: "ausgabe", baustelle, menge, wer, empfaenger, empfaengerId, empfaengerGeplant: !grund, ...(grund ? { abweichungGrund: grund } : {}), geplantFuer, gueltigeBaustellen: orte, clientRequestId: ruf }); return { ok: true, id: b.id }; },
     materialAusgabeStorno: async ({ profil: rolle, schreibRechte, ergebnis, von: wer } = {}) => { await (await mat()).ausgabeStornieren((ergebnis || {}).id, wer, RUECKNAHME, { rolle, schreibRechte }); return { ok: true }; },
     [DRITTE_TUER.BERICHT]: async ({ abteilung, titel, text, datum, ruf, von: wer } = {}) => { const b = await (await koord()).berichtSpeichern({ abteilung, titel, text, periode: "woche", datum, autor: wer, clientRequestId: ruf }); return { ok: true, id: b.id }; },
     wochenberichtWeg: async ({ abteilung, ergebnis } = {}) => {

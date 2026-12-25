@@ -98,8 +98,9 @@ export const AUFTRAG_ANZAHL = Object.keys(AUFTRAG_ZEILEN).length;
 /** La ligne du catalogue d'un Auftrag (identifiant brut, ou forme « …:vorbereitet »). */
 export const auftragZeile = (id) => AUFTRAG_ZEILEN[txt(id).replace(/:vorbereitet$/, "")] || null;
 
-/** Le niveau de départ d'une ligne quand le serveur n'est pas lu (même règle que `zwilling_autonomie_stufe`). */
-const startStufe = (z) => (z.m === "lohn" ? 1 : z.art === "aktion" ? 2 : 1);
+/** Le niveau d'une ligne quand le serveur n'est pas lu. 25.12. : 3 = « nach deinem Ja ». Avant, une lecture tombée valait 1 ou 2 : Wily disait « ich bereite das nur vor »
+ *  pour « Fahrt anlegen », alors que la Geschäftsführung l'a réglée à 4. Le Ja reste une personne, et le serveur juge son droit. Paie : 1. */
+const startStufe = (z) => (z.m === "lohn" ? 1 : 3);
 
 /**
  *  Le niveau d'autonomie de la ligne d'un Auftrag. Lu dans `welt.wissen.zwillingAutonomie.zeilen` (stufe déjà bornée
