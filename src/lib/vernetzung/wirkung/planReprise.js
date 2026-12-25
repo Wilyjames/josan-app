@@ -23,7 +23,7 @@ import { planungRepository } from "../../../data/repositories/planung.js";
 import { nachtragEinreichen as befehlNachtrag } from "../../befehle.metier.js";
 import { rechteGeladen, schreibListeSetzen } from "../../rechte.js";
 import { schreibRollen, schreibRechteFehler } from "../../roles.js";
-import { berlinTag } from "../../dates.js";
+import { berlinTag, berlinTagPlus } from "../../dates.js";
 import { grundVon, wer, rolleVon } from "../wer.js";
 import { aufgabePruefbar } from "./aufgabePruefbar1223.js"; import { koordGeste } from "./koordRueck1224.js"; import { packen, auspacken, mitBild, sagbar } from "../../rueckBild1224.js";
 import { kommRueckweg } from "../../../modules/chat/rueckweg1224.js";
@@ -96,7 +96,7 @@ export const PLAN_REPRISE = Object.freeze({
     liste: "todos", tuer: "todoLoeschen", args: (e, ctx) => [e.id, grundVon(ctx)] }),
   "pl.koordination.aufgabeZuweisenUndPruefen.aufgabeZuweisen": {
     entwurf: (c) => ({ besitzerRolle: txt(c.besitzerRolle), titel: txt(c.titel), beschreibung: txt(c.beschreibung), prioritaet: txt(c.prioritaet) || "wichtig", deadline: txt(c.deadline) || null }),
-    ausfuehren: async (e, ctx) => { const t = await koordinationRepository.todoSpeichern({ ...e, quelle: "zugewiesen", zugewiesenVon: wer(ctx) }); return { id: t && t.id }; },
+    ausfuehren: async (e, ctx) => { const t = await koordinationRepository.todoSpeichern({ ...e, deadline: e.deadline || berlinTagPlus(berlinTag(new Date()), 7), quelle: "zugewiesen", zugewiesenVon: wer(ctx) }); return { id: t && t.id }; },
     rueckgaengig: async (e, ctx, ergebnis = {}) => { if (ergebnis.id) await koordinationRepository.todoLoeschen(ergebnis.id, RUECK); } },
   "pl.koordination.aufgabeZuweisenUndPruefen.aufgabeKommentieren": {
     entwurf: (c) => ({ id: txt(c.id), text: txt(c.text) }), deckel: 3, deckelGrund: GELESEN_SCHON,
@@ -143,7 +143,7 @@ export const PLAN_REPRISE = Object.freeze({
   // ---------- Koordination : Entscheidungen ----------
   "pl.koordination.entscheidungsfeld.entscheidungUebernehmen": {
     entwurf: (c) => ({ besitzerRolle: txt(c.besitzerRolle), titel: txt(c.titel), beschreibung: txt(c.beschreibung), prioritaet: txt(c.prioritaet) || "wichtig" }),
-    ausfuehren: async (e, ctx) => { const t = await koordinationRepository.todoSpeichern({ ...e, quelle: "zugewiesen", zugewiesenVon: wer(ctx) }); return { id: t && t.id }; },
+    ausfuehren: async (e, ctx) => { const t = await koordinationRepository.todoSpeichern({ ...e, deadline: e.deadline || berlinTagPlus(berlinTag(new Date()), 7), quelle: "zugewiesen", zugewiesenVon: wer(ctx) }); return { id: t && t.id }; },
     rueckgaengig: async (e, ctx, ergebnis = {}) => { if (ergebnis.id) await koordinationRepository.todoLoeschen(ergebnis.id, RUECK); } },
   "pl.koordination.entscheidungKorrigieren.entscheidungVertagen": {
     entwurf: (c) => ({ id: txt(c.id), bis: txt(c.bis), grund: txt(c.grund) || GRUND }),
