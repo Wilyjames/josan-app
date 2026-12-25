@@ -20,7 +20,7 @@ describe("Zeiterfassung des Sakra", () => {
     const t = schirm("sakra", 3);
     expect(t).toContain("Testperson 2 (erfunden)");
     expect(t).not.toContain('data-anker="ze-wo"'); for (const x of ["baustelle", "person", "kanal"]) expect(t).toContain(`data-anker="ze-filter-${x}"`);
-    expect(t).toContain("Nach der Schicht zu erfassen"); expect(t).not.toContain("Vor dem Abschluss zu erfassen");
+    expect(t).toContain("Vor dem Abschluss zu erfassen");   // 25.12 : les noms d'avant reviennent (Chef)
     expect(t).not.toContain("Uhrzeit wählen"); expect(t).toMatch(/class="zeit-anzeige"[^>]*>von</);
   });
   it("sechs Personen : die Auswahllisten sind da", () => { expect(schirm("sakra", 6)).toContain('data-anker="ze-filter-person"'); });
@@ -28,9 +28,8 @@ describe("Zeiterfassung des Sakra", () => {
     const t = schirm("lohn", 3);
     for (const x of ['data-anker="ze-wo"', 'data-anker="ze-filter-person"', "Vor dem Abschluss zu erfassen", "Uhrzeit wählen", "Abwesend ohne Befund", "Abweichung Ist zum Plan", "Abrechnung (Lohn-Manager)"]) expect(t).toContain(x);
   });
-  it("der Sakra und die Teamleitung am Telefon lesen Wörter der Baustelle, dieselben Spalten", () => {
-    const t = schirm("sakra", 3).replace(/ title="[^"]*"/g, ""); for (const x of ["Abwesend, Grund fehlt", "Anders als geplant", "Stunden für den Lohn"]) expect(t).toContain(x);
-    for (const x of ["Abwesend ohne Befund", "Abweichung Ist zum Plan", "Abrechnung (Lohn-Manager)", "wird im Lohn-Monat", "liegt im LN-Management"]) expect(t).not.toContain(x);
-    expect(t).toContain('data-anker="ze-kopf-abrechnung"');
+  it("dieselben Namen wie im Büro und wie vorher (Chef, 25.12.)", () => {
+    const t = schirm("sakra", 3); for (const x of ["Abwesend ohne Befund", "Abweichung Ist zum Plan", "Abrechnung (Lohn-Manager)"]) expect(t).toContain(x);
+    for (const x of ["Abwesend, Grund fehlt", "Anders als geplant", "Stunden für den Lohn"]) expect(t).not.toContain(x);
   });
 });
