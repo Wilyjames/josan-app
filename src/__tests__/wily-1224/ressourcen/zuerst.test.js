@@ -8,7 +8,7 @@ it.each([
   ["fuhrpark", "erinner alle fahrer, sie sollen den Führerschein nochmal zeigen, Halbjahreskontrolle", /^An alle Fahrer/u],
   ["fuhrpark", "kleinwagn 7 tüf bis märz 29", /^TÜV eintragen/u], ["fuhrpark", "Dä Kastewage eins es widder ganz, maach dä widder frei.", /^Fahrzeug wieder verfügbar/u],
   ["kraftstoff", "beim beleg von gestern vom kasten 1 stimmt die literzahl nich, mach die richtig", /^Tankbeleg.*ändert die App nicht/u],
-  ["kraftstoff", "Arvid hat bar gezahlt, 45 Euro, das muss er wiederkriegen", /^Geld für eine Tankung/u], ["kraftstoff", "trag 40 liter diesel ein von vorhin", /^Getankt Welches Fahrzeug/u],
+  ["kraftstoff", "Arvid hat bar gezahlt, 45 Euro, das muss er wiederkriegen", /^Ausgelegtes Geld erstattet die App/u], ["kraftstoff", "trag 40 liter diesel ein von vorhin", /^Getankt Welches Fahrzeug/u],
   ["einsatzleiter", "gib das gerät mal an Joris raus", /^Material ausgeben Was bekommt Joris/u], ["einsatzleiter", "scan: handlampe 12 geht an Cleo", /Nummer 12 oder 12 Stück/u],
   ["einsatzleiter", "Handlampe 5 hat Bruno verloren, Code sperren", /Nummer 5 oder 5 Stück/u], ["einsatzleiter", "die ausgabe grad war an den falschen, nich Dario, der Arvid wars", /^Ausgabe an die falsche Person Zuerst die Ausgabe an Dario/u],
   ["einsatzleiter", "der aufkleber von Warnleuchte 7 is ab, mach nen neuen, selber code", /^QR-Etiketten/u], ["einsatzleiter", "Äh, für Modellingen brauch ich ne Ausgabe an den Joris, zehn Gitter.", /^Material ausgeben/u],

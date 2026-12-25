@@ -8,6 +8,7 @@ const FREITEXT = /schick|schreib|nachricht|aufgabe|notiz|sag\p{L}*\s|bescheid|er
 const nennt = (s, o) => { const d = sachen(s, o); return d.autos.length > 0 || d.personen.length > 0; };
 /** Der Satz nennt eine Person oder ein Fahrzeug, das es hier nicht gibt : dann weder raten noch danach fragen ; die Karte sagt selbst, wen sie nicht kennt. */
 function unbekannt(q, r, o) {
+  if (/ein (?:anderes|freies) Fahrzeug/u.test(r.satz || "") && /(?:^|\s)(?:kombi|bus|kasten\p{L}*|klein\p{L}*|transporter|sprinter)\s+(?:\d|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)/iu.test(q) && !sachen(q, o).autos.length) return true;   // das genannte Fahrzeug nie still verlieren
   const m = /(?:^|\s)(?:von|bei|für|[Gg]ib|dem|den|an|und)\s+(\p{Lu}\p{Ll}+)\s+(\p{Lu}[\p{L}-]+)(?!\p{L})/u.exec(q), t = `${r.satz || ""} ${r.frage || ""} ${r.weiter || ""}`.toLowerCase();
   if (m && !/^(?:kombi|bus|kastenwagen|kleinwagen|transporter|sprinter|fahrzeug|auto)$/iu.test(m[2]) && !t.includes(m[1].toLowerCase()) && !t.includes(m[2].toLowerCase()) && !sachen(q, o).personen.length) return true; { const f = /\s(?:für|in|bei)\s+(\p{Lu}[\p{L}-]+)/u.exec(q); if (!r.satz && r.weiter && ((f && !t.includes(f[1].toLowerCase())) || (!f && /:\s*\d/u.test(q))) && !sachen(q, o).personen.length) return true; } return !r.satz && r.kopf !== "Neues Fahrzeug" && /(?:^|\s)(?:kombi|bus|kastenwagen|kleinwagen|transporter|sprinter)\s+\d{1,3}(?!\d)/iu.test(q) && !sachen(q, o).autos.length;
 }
