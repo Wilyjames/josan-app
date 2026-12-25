@@ -47,7 +47,7 @@ export async function hausLesen(ort, Q) {
 
 /** Wer braucht hier noch ein Bett ? → Map(id → LAGE) */
 async function wohnen(l, Q) {
-  const je = await (Q.wohnbedarf || (async (ids, namen) => (await import("./u-wohnen-fahrt-tueren.js")).wohnBedarf(ids, namen)))(l.map(({ d }) => d.id), Object.fromEntries(l.filter(({ d }) => d.name).map(({ d }) => [d.id, d.name]))); if (!je) throw FEHLT("Bedarf");
+  const je = await (Q.wohnbedarf || (async (ids, namen) => (await import("./tueren.js")).ALLE_TUEREN.wfWohnBedarf({ dinge: ids, namen })))(l.map(({ d }) => d.id), Object.fromEntries(l.filter(({ d }) => d.name).map(({ d }) => [d.id, d.name]))); if (!je) throw FEHLT("Bedarf");
   return new Map(l.map(({ d }) => { const p = L(je.get(d.id)), fehlt = [...new Set(p.flatMap((x) => L(x.fehlt)))]; return [d.id, p.length ? { offen: true, grund: fehlt.length ? `Es fehlt noch: ${fehlt.join(", ")}.` : "Hier ist noch kein Bett eingetragen." } : { offen: false, eingetragen: true }]; }));
 }
 

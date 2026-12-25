@@ -15,7 +15,7 @@ export const SCHRITTE = Object.freeze(["eingetragen", "gesendet", "zugesagt", "g
 const JA = { eingetragen: "Eingetragen", gesendet: "Gesendet", zugesagt: "Zugesagt", geprueft: "Geprüft" }, NEIN = { eingetragen: "Noch nicht eingetragen", gesendet: "Noch nicht gesendet", zugesagt: "Zusage fehlt", geprueft: "Noch nicht gelöst" };
 export const schrittWort = (s) => (s.da ? JA : NEIN)[s.id];
 /** Diese Türen lösen das Problem nicht selbst, sie bitten jemanden darum (oder das Auto steht jetzt in der Werkstatt, das Material ist neu ausgegeben, die Bestellung läuft) : danach ist « noch offen » kein Fehler, sondern Warten. */
-const BITTET = /Erinnern$|Anfordern$|Fragen$|Frage$|Nachfragen$|Nochmal$|Aufgabe$|Uebergeben$|Zustaendig$|Senden$|Einladen$|^aufgabeGeben$|^hinweisGeben$|Zurueckfordern$|Werkstatt$|ProblemNehmen$|^rsUebergabeNeu$|^rsPsaBestellt$/;
+const BITTET = /Erinnern$|Anfordern$|Fragen$|Frage$|Nachfragen$|Nochmal$|Aufgabe$|Uebergeben$|Zustaendig$|Senden$|Einladen$|^aufgabeGeben$|^hinweisGeben$|Zurueckfordern$|Werkstatt$|ProblemNehmen$|^rsUebergabe(?:Neu|Doch)$|^rsPsaBestellt$/;
 export const bittetNur = (porte) => BITTET.test(String(porte || ""));
 
 const alle = (l, k) => { const da = l.map((x) => x[k]).filter((x) => x === true || x === false); return da.length ? da.every(Boolean) : null; };
