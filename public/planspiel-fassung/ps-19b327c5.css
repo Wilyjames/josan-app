@@ -449,6 +449,11 @@ html.film #leute use[href^="#p"],html.film #leute use[href^="#fz"]{display:none}
 .fz-jetzt{position:absolute;top:3px;width:2px;height:14px;margin-left:-1px;border-radius:1px;background:var(--gelb,#f2c14e)}
 .fz-marken{position:relative;height:13px;font-size:11px;line-height:13px;color:var(--txt3)}.fz-marken span{position:absolute;transform:translateX(-50%)}.fz-marken span:first-child{transform:none}.fz-marken span:last-child{transform:translateX(-100%)}
 @media(max-width:950px){#zeit.film{display:flex!important;height:auto!important;min-height:64px;padding:8px!important}#zeit.film #filmz{gap:8px}#zeit.film #filmz{flex-wrap:wrap;row-gap:2px}.fz-mitte{display:contents}.fz-satz{order:-1;flex:0 0 100%}.fz-gleis{flex:1 1 60px;min-width:0}.fz-marken{display:none}.fz-uhr{width:auto;min-width:62px}.fz-uhr b{font-size:16px;line-height:20px}.fz-uhr small{max-width:62px;overflow:hidden;text-overflow:clip}#filmz .fz-tag{display:none}#filmz .fz-tempo{min-width:0;padding:0 8px;font-size:12px}#filmz .fz-live{padding:0 9px;font-size:12px}}
+/* « Letzte 5 Stunden »: neben « Jetzt » ; ist gerade nichts los, tritt der Knopf hervor */
+#filmz .fz-fuenf.an{border-color:transparent;background:color-mix(in srgb,var(--gelb,#ffcf80) 22%,transparent);color:var(--gelb,#ffcf80)}
+#filmz .fz-fuenf.ruft{border-color:var(--gelb,#ffcf80)}
+.fz-marken .fz-m{transform:translateX(-50%)!important;font-variant-numeric:tabular-nums}
+@media(max-width:950px){#zeit.film #filmz{display:grid;grid-template-columns:auto auto minmax(40px,1fr) auto auto;gap:4px 8px;align-items:center}#filmz .fz-satz{grid-area:1/1/2/4;min-width:0}#filmz .fz-geste{grid-area:2/1/3/4;width:auto;align-self:start}#filmz .fz-fuenf{grid-area:1/4/3/6;min-height:40px;padding:0 10px;font-size:12.5px}#filmz .fz-los{grid-area:3/1}#filmz .fz-uhr{grid-area:3/2}#filmz .fz-gleis{grid-area:3/3}#filmz .fz-tempo{grid-area:3/4;min-height:40px}#filmz .fz-live{grid-area:3/5;min-height:40px}}
 /* Die Namen der Stadt liegen über den Figuren: Keine Figur deckt einen Namen zu */
 html.film #welt2.filmt{z-index:1}html.film #schilder{z-index:2}html.film #filmb{z-index:3}
 html.film #welt2.filmt~#kraene,html.film.filmt #kraene{display:none}html.film.filmt #leute{opacity:.35}
@@ -474,7 +479,12 @@ html.film #welt2.filmt~#kraene,html.film.filmt #kraene{display:none}html.film.fi
 #filmk dl{margin:10px 0 0;display:grid;gap:3px;font-size:13px;line-height:18px}#filmk dl div{display:grid;grid-template-columns:64px 1fr;gap:8px}#filmk dt{color:var(--txt3)}#filmk dd{margin:0}
 #filmk .fk-zu{position:absolute;right:6px;top:6px;width:36px;height:36px;padding:0;border:0;background:none;color:var(--txt2);cursor:pointer}#filmk .fk-zu .ico{width:18px;height:18px}
 #filmk .fk-auf{margin-top:12px;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--mint,#61ebc5);color:#06231b;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-@media(max-width:950px){.fgr{min-height:24px;padding:1px 7px 1px 3px;gap:3px}.fgr svg{width:16px;height:20px}.fgr b{font-size:13px}.fgr span{display:none}.fg-schild p{max-width:230px;font-size:12.5px}#filmz .fz-geste{order:-1;flex:0 0 100%}#filmk{left:8px;right:8px;width:auto;bottom:96px}}
+@media(max-width:950px){.fgr{min-height:24px;padding:1px 7px 1px 3px;gap:3px}.fgr svg{width:16px;height:20px}.fgr b{font-size:13px}.fgr span{display:none}.fg-schild p{max-width:230px;font-size:12.5px}#filmz .fz-geste{order:-1;flex:1 1 0;min-width:0}#filmk{left:8px;right:8px;width:auto;bottom:96px}}
+/* Ohne den Film: derselbe Knopf neben der alten Zeitleiste (fuenf-alt.js) */
+#fuenfAlt{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--haar);border-radius:var(--r1,10px);background:var(--p2);color:var(--txt);font:inherit;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}#fuenfAlt[hidden]{display:none}#fuenfAlt.an{color:var(--gelb,#ffcf80)}#fuenfAlt i{display:none;font-style:normal}
+/* Am Telefon ist die alte Leiste im Jetzt zu: Dann steht nur der Knopf da, rechts unten auf der Karte */
+@media(max-width:950px){#fuenfAlt{min-height:40px;padding:0 9px;font-size:12.5px}#fuenfAlt span{display:none}#fuenfAlt i{display:inline}#rahmen[data-modus="live"] #fuenfAlt{display:none}
+html.ruhe:not(.film) #rahmen#rahmen[data-modus="0"]:not(.rzeit) #zeit:not([hidden]){display:flex;left:auto;width:auto;height:auto;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none}html.ruhe:not(.film) #rahmen[data-modus="0"]:not(.rzeit) #zeit>:not(#fuenfAlt){display:none}html.ruhe:not(.film) #rahmen[data-modus="0"]:not(.rzeit) #fuenfAlt{padding:0 14px;background:var(--p1)}html.ruhe:not(.film) #rahmen[data-modus="0"]:not(.rzeit) #fuenfAlt span{display:inline}html.ruhe:not(.film) #rahmen[data-modus="0"]:not(.rzeit) #fuenfAlt i{display:none}}
 /* ---------- Gedächtnis und Autopilot (F-GED) ---------- */
 .ged-nav{margin-top:10px;display:grid;grid-template-columns:1fr 1fr}
 .ged-nav button{flex:1 1 auto;text-align:center;justify-content:center;min-height:36px}
@@ -3730,6 +3740,9 @@ html.dos #fenster .lz{border:0;box-shadow:none}
 #seite #tafelR:has(.loes:not([hidden])) .tun>.haupt{background:var(--p2,#122231);color:var(--txt);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
 /* Über dem festen Fuß der Tafel läuft der Text weich aus, statt mitten in der Zeile zu enden ; ganz unten bleibt Luft, damit nichts darunter liegt (CSS-BUERO, 25.12.2026) */
 @media(min-width:951px){html.ruhe #seite #tafelR .tun{margin-top:32px;border-top-color:transparent}html.ruhe #seite #tafelR .tun::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:32px;background:linear-gradient(transparent,var(--p1));pointer-events:none}}
+/* Der gelöste Fall über dem nächsten: „Überblick“ steht schon am Fall darunter */
+#rahmen #tafelR .uebzur:has(+.loes-war){display:none}#rahmen #tafelR .loes-war>.kleinp{margin:0 0 var(--a2,8px)}
+#rahmen #tafelR .loes-war{scroll-margin-top:72px}@media(max-width:760px){#rahmen #tafelR .loes-war{scroll-margin-top:78px}}#rahmen #tafelR .loes-war.eng{padding-top:var(--a3,12px)}
 /* CSS-BUERO · 24.12.2026 · Die Zone « Jetzt lösen » (Auftrag des Chefs, 23:08 ; ZWILLING-LOEST-1224.md).
    Ein Bild für jedes Fenster, das ein Problem zeigt: unter « Dran: … » ein voller Knopf, daneben ruhige Wege, je Zeile ein kleiner Knopf.
    Danach steht am selben Platz, was getan ist, mit « Rückgängig ». Das Verhalten schreibt LOTS-VILLE, 390 px gehört MA-TELEFON.
