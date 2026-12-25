@@ -18,6 +18,8 @@ const G = (t) => new RegExp(`(?:^|[^a-z0-9])(?:${t})(?![a-z0-9])`, "u");
 const LT = Object.fromEntries(Object.entries(TAGE).map(([k, x]) => [k, [...["uebermorgen", "gestern", "morgen", "heute"].map((n) => [G(x[n]), n === "uebermorgen" ? "übermorgen" : n]), ...x.t.map((t, i) => [G(t), `am ${WT[i]}`])]]));
 const tagVon = (f, l) => { const x = LT[l].find(([re]) => re.test(f)); return x ? x[1] : ""; };
 
+/** Eine neue Frage in einer der fünf Sprachen (« qui est libre demain »), keine Antwort auf die offene Frage. */
+export const fremdeFrage = (roh) => { const f = flach(String(roh || "")); return f.split(" ").length > 2 && SPR.some((l) => FR[l].test(f)); };
 /** Woran die Sprache zu sehen ist, wenn ein Muster in zweien passt : die Reihenfolge der Sprachen genügt hier, die Muster sind eigen. */
 const SPR = ["fr", "en", "tr", "pl", "ro"];
 const FRAGE = {
