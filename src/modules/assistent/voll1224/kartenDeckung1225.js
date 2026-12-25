@@ -139,7 +139,7 @@ export function deckung(saetze, b, { welt = null, jetzt = new Date(), kontext = 
       return nein("text", `Der Text spricht über ${name || "die Person"}, nicht mit ihr.`, du !== text && name ? [{ text: `„${du.length > 60 ? `${du.slice(0, 57)}…` : du}“`, frage: `${ma ? `Schreib ${name}:` : `Schick ${an} eine Nachricht:`} ${du.replace(/^erinnerung an\s+/iu, "Bitte denk an ")}` }] : []);
     }
   }
-  if (!WENDE.test(selbst)) { const dort = `${K} ${klar(K, jetzt)}`; for (const m of g.matchAll(/(\d{2})\.(\d{2})\.\d{4}/gu)) if (!new RegExp(`(?:^|\\D)0?${Number(m[1])}\\.\\s?0?${Number(m[2])}(?!\\d)|\\d{4}-${m[2]}-${m[1]}`, "u").test(dort)) return nein("tag", `Den ${m[1]}.${m[2]}. finde ich in „${titel}“ nicht wieder.`, besser(g, welt, jetzt, kontext && kontext.drole)); }
+  if (!WENDE.test(selbst)) { const dort = `${K} ${klar(K, jetzt)} ${(a.schritte || []).map((x) => x && x.args && x.args.zeit && x.args.zeit.datum).filter(Boolean).map((d) => `${d.tag}.${d.monat}.`).join(" ")}`; for (const m of g.matchAll(/(\d{2})\.(\d{2})\.\d{4}/gu)) if (!new RegExp(`(?:^|\\D)0?${Number(m[1])}\\.\\s?0?${Number(m[2])}(?!\\d)|\\d{4}-${m[2]}-${m[1]}`, "u").test(dort)) return nein("tag", `Den ${m[1]}.${m[2]}. finde ich in „${titel}“ nicht wieder.`, besser(g, welt, jetzt, kontext && kontext.drole)); }
   if (/anlegen|aufnehmen/iu.test(titel)) { const name = wert(b, /^(?:name|kunde|artikel|baustelle|bezeichnung)$/iu); if (name && NAME_FALSCH.test(name)) return nein("name", `Den Namen habe ich falsch gelesen („${name}“).`, besser(s, welt, jetzt, kontext && kontext.drole)); }
   return null;
 }
