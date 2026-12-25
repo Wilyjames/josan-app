@@ -132,7 +132,7 @@ export const FUEHRT_NICHT = Object.freeze({
   stammdaten: ["Adresse, Telefonnummer oder Namen von Baustellen, Kunden und Vermietern ändere ich hier nicht.", "Geändert ist nichts."],
   folgeauftrag: ["Ob ein Auftrag einen Folgeauftrag hat, führt die App nicht.", "Welches Projekt als Nächstes endet, sage ich dir."],
   quote: ["Solche Anteile und Durchschnitte rechne ich hier nicht.", "Einzelne Zahlen sage ich dir, zum Beispiel Umsatz, Stunden oder offene Nachträge."],
-  leistungsverzeichnis: ["Positionen eines Leistungsverzeichnisses lese und ändere ich hier nicht.", "Geändert ist nichts."],
+  leistungsverzeichnis: ["Positionen eines Leistungsverzeichnisses lese und ändere ich hier nicht.", "Geändert ist nichts. Welche Position knapp wird, sage ich dir."],
   letzteaenderung: ["Die letzte Änderung nehme ich hier nicht allgemein zurück.", "Sag mir, was zurück soll. Den letzten Eintrag im Plan kann ich vorbereiten."],
   papierunterschrift: ["Eine Unterschrift auf Papier vermerke ich hier nicht.", "Welche Leistungsnachweise noch auf die Unterschrift warten, sage ich dir."],
 });

@@ -77,3 +77,17 @@ it("« Zeig mir die Woche » ist der Plan der Woche, « Wo finde ich die Akkus �
   for (const s of ["Zeig mir die Woche", "Was sagt die Woche?", "Wo finde ich die Woche?", "Wie sieht die nächste Woche aus?", "Zeig mir die Woche 52", "Überblick nächste Woche"]) expect(id(s, "chefin"), s).toBe("plan-f11");
   for (const s of ["Zeig mir die Woche von Max Muster", "Wo finde ich die Akkus?", "Wie sieht es nächste Woche mit Urlaub aus?"]) expect(id(s, "chefin"), s).not.toBe("plan-f11");
 });
+import { kartenLuecke } from "../../modules/assistent/voll1224/kartenWache.js";
+describe("abgerechnet, abrechnen, Kontrollen und das Schwarze Brett (S1, 25.12.)", () => {
+  it.each([["Ist die KW 49 für Testdorf schon abgerechnet?", "lnb", "ln-f12"], ["Welche Gutschriften gab es im Oktober, und wie viele?", "lnb", "koo-f7"], ["Gibt es einen Aushang?", "teamleiter", "koo-f7"], ["Sind die Zahlen von heute schon da?", "statistiker", "koo-f7"],
+    ["Wie hoch ist die Zahlungsdauer im Durchschnitt?", "statistiker", "wi-f36"], ["Wer ist mehr als sechs Wochen krank?", "lohn", "koo-f7"], ["Welchen Stundensatz hat Max Muster?", "material", "lohn-f17"]])("%s (%s)", (s, p, soll) => { expect(id(s, p)).toBe(soll); });
+  it("Ort, Tag und das Gegenteil bleiben bei ihrem Leser", () => {
+    expect(id("Was wurde noch nicht abgerechnet?", "lnb")).not.toBe("ln-f12"); expect(freieFrage("Kann ich Musterstadt Gbf abrechnen?", W, "lnb") || "").not.toMatch(/^⇢ln-f12 Welche/u);
+    expect(id("Auf welcher Baustelle war seit drei Wochen keine Kontrolle?", "qm")).not.toBe("koo-f7"); expect(id("Mir ist schwarz vor Augen, ein Brett ist gefallen", "teamleiter")).not.toBe("koo-f7");
+  });
+  it("wer umkippt oder getroffen wird, bekommt 112", () => { for (const q of ["Mir wird schwarz vor Augen", "Das Brett hat mich am Kopf getroffen"]) expect(!!notfallStufe(q), q).toBe(true); });
+  it("der Zusatz in Klammern ist kein Teil des Auftrags", () => {
+    const b = { titel: "Krankmeldung eintragen", auftrag: { id: "krank_eintragen", schritte: [] }, entwurf: { zeilen: [["Person", "Max Muster"], ["Zeitraum", "24.12.2026 bis 25.12.2026"]] } };
+    expect(kartenLuecke(["Max Muster vom 24.12.2026 bis 25.12.2026 krankmelden (Bereich Urlaub und Krankheit)"], b, { jetzt: new Date("2026-12-24T09:00:00Z") })).toBeNull();
+  });
+});
