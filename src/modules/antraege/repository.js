@@ -1741,6 +1741,27 @@ const kv = {
         ziel: { tab: "antr" } });
     return neu;
   },
+
+  /** 25.12.2026 — LE RETOUR D'UN ÉCHANGE DÉJÀ INSCRIT (« Rückgängig » du Zwilling, après « Genehmigen und Ersatz übernehmen »). Même ordre qu'à l'aller : le plan d'abord (`zuruecktragen`, de l'appelant ;
+   *  il ne fait rien si la place est déjà revenue), le statut ensuite. Refusé : l'Antrag reste « umgesetzt ». La demande retourne « in Prüfung », comme chaque décision reprise ; les deux l'apprennent. */
+  async tauschUmsetzungZuruecknehmen({ id, grund, akteur, rolle, zuruecktragen }) {
+    const S = norm(await sGet(SONSTIGE_KEY, null)), a = S.antraege.find((x) => x.id === id);
+    if (!a) throw new Error("Antrag nicht gefunden");
+    if (!kannBearbeiten(rolle, a.typ)) throw new Error("nur die zuständige Stelle entscheidet über diesen Antrag");
+    if (!clean(grund)) throw new Error("Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen");
+    if (a.typ !== "tausch" || a.status !== "umgesetzt") throw new Error("nur ein eingetragener Tausch wird zurückgenommen");
+    if (typeof zuruecktragen !== "function") throw new Error("Der Plan ist von hier aus nicht erreichbar");
+    await zuruecktragen(a);
+    const Sn = norm(await sGet(SONSTIGE_KEY, null)), aktuell = Sn.antraege.find((x) => x.id === id) || a, am = jetzt();
+    const neu = { ...aktuell, status: "pruefung", planGeschrieben: false, planGeschriebenAm: null, umgesetztVon: null, umgesetztAm: null, bearbeitungNotiz: clean(grund), bearbeitetVon: akteur || null,
+      ruecknahmeGrund: clean(grund), ruecknahmeVon: akteur || null, ruecknahmeAm: am, updatedAt: am };
+    await sSet(SONSTIGE_KEY, { ...Sn, antraege: Sn.antraege.map((x) => (x.id === id ? neu : x)) });
+    await spure({ aktion: "tausch_zurueckgenommen", akteur: akteur || null, rolle: rolle || null, vorher: "umgesetzt", nachher: "pruefung", grund: clean(grund), ref: { antragId: id, typ: "tausch", name: a.name } });
+    const wer = [a.mitarbeiterId, a.zielMitarbeiterId].filter(Boolean);
+    await zieheGlockenZurueck(wer.map((maId) => `tausch-fertig:${id}:${maId}`));
+    for (const maId of wer) await melde({ an: "ma:" + maId, typ: "tausch_umgesetzt", prioritaet: "wichtig", id: `tausch-zurueck:${id}:${maId}`, titel: "Schichttausch zurückgenommen: dein Plan ist wieder wie vorher", text: (a.schichtRef && a.schichtRef.label) || "", ziel: { tab: "plan" } });
+    return neu;
+  },
 };
 
 const _sonstigeAntraegeRepositoryRoh = {
@@ -1804,6 +1825,7 @@ const _sonstigeAntraegeRepositoryRoh = {
   // annulations que personne n'a annoncées (le plan est écrit ailleurs).
   async schichtenAbgleichen(a) { return kv.schichtenAbgleichen(a); },
   async mitarbeiterEntfernt(maId, akteur) { return kv.mitarbeiterEntfernt(maId, akteur); },
+  async tauschUmsetzungZuruecknehmen(a) { return kv.tauschUmsetzungZuruecknehmen(a); },
   // `tauschUmsetzen` reste la DERNIÈRE ligne de cette façade : le détecteur
   // de la clause ⑦ (n158-kein-akt-ohne-spur) coupe chaque corps à la méthode
   // suivante, la dernière avale la queue du fichier, et la dette connue du
