@@ -22,7 +22,7 @@ import { funktionsCode } from "../../lib/funktionen.js";
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim(), klein = (x) => txt(x).toLowerCase().replace(/\s+/g, " ");
 const montag = (iso) => berlinTagPlus(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
 const montagVon = (w) => (w && w.monday ? isoDay(dayDate(w.monday, 0)) : "");
-export const SCHON = "Hier fehlt niemand mehr.", NICHT_DOPPELT = "Hier ist niemand mehr doppelt eingeteilt.", KEINE_SCHICHT = "Dieser Eintrag ist keine kommende Schicht im Plan.", KEIN_ERSATZ = "Dafür ist gerade niemand frei.", UNGERECHNET = "Diese Schicht ist gerade nicht gerechnet.";
+export const SCHON = "Hier fehlt niemand mehr.", NICHT_DOPPELT = "Hier ist niemand mehr doppelt eingeteilt.", KEINE_SCHICHT = "Dieser Eintrag ist keine kommende Schicht im Plan.", KEIN_ERSATZ = "Dafür ist gerade niemand frei.", NUR_MITTEL = "Hier fehlt niemand mehr. Fahrzeug oder Unterkunft ist noch zu klären.", UNGERECHNET = "Diese Schicht ist gerade nicht gerechnet.";
 
 /** Toutes les Schichten du plan lu qui n'ont pas encore commencé. → [{ id, weekTag, block, tag, iso, bau, leute: [{ name, maId, pi }] }] */
 /** `laufende` : auch die Schichten von heute, die schon begonnen haben, mit `seit` und `aus` (Minuten) ; der Motor rechnet sie nicht, der Satz nennt sie. */
@@ -134,7 +134,7 @@ const restRechnen = async (d, s, o) => {
 async function wegeJetzt(dinge, o) {
   const r = await wegeRechnen(dinge, o); if (!r) return r; const rest = r.laufend; delete r.laufend;
   for (const [d, s] of rest || []) { const x = await restRechnen(d, s, o).catch((e) => { console.warn("[ersatz] Rest der Schicht nicht gerechnet", e && e.message); return null; }), y = x && Object.values(x.je)[0]; if (!y) continue;
-    if (y.wege.length || y.grund === KEIN_ERSATZ) r.je[d.id] = { wege: [], grund: restSatz(s, y.wege), rest: true }; else if (y.grund === SCHON) r.je[d.id] = { wege: [], grund: SCHON }; }
+    if (y.wege.length || y.grund === KEIN_ERSATZ) r.je[d.id] = { wege: [], grund: restSatz(s, y.wege), rest: true }; else if ([SCHON, NUR_MITTEL].includes(y.grund)) r.je[d.id] = { wege: [], grund: y.grund }; }
   return r;
 }
 async function wegeRechnen(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrten, mehrere, rest = null }) {
@@ -164,7 +164,7 @@ async function wegeRechnen(dinge, { standVon, jetzt, absagen, anzahl, darf, fahr
       const eigen = von.get(d.id).l.map((s) => s.id), fehlt = eigen.filter((id) => offen.get(id) > 0), gesehen = new Map(), aus = [];
       if (!eigen.length) { je[d.id] = { wege: [], grund: von.get(d.id).person && ohne(d) === KEINE_SCHICHT ? SCHON : ohne(d) }; continue; }
       if (eigen.some((id) => !offen.has(id)) && !fehlt.length) { je[d.id] = { wege: [], grund: UNGERECHNET }; continue; }
-      if (!fehlt.length) { if (!mehr.length) je[d.id] = { wege: [], grund: SCHON }; continue; }
+      if (!fehlt.length) { je[d.id] = { wege: [], grund: mehr.length ? NUR_MITTEL : SCHON }; continue; }   // zweiter Durchgang : ohne Fahrzeug und Bett fehlt nichts, also ist jede Person da
       // `nr` : dans quelles solutions du moteur ce chemin se trouve ; prises ensemble, les chemins d'un même numéro ne promettent personne deux fois
       for (const [i, w] of wege.entries()) { const g = teilVon(w.g, fehlt), namen = namenVon(g), n = [...namen].sort().join("|"); if (!namen.length) continue; if (gesehen.has(n)) { if (!mehr.length) gesehen.get(n).nr.push(i); continue; } const begleit = [...begleitungVon(w.o, { g: w.g, teil: g, faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: g, faelltAus, tagVon, darf: kann })]; const tage = Object.fromEntries(g.schichten.map((s) => [s.id, tagVon(s.id)])), x = { kennung: kennungVon(g), namen, begleit, folgen: [...folgenWort(g, begleit, kann("fuhrpark")), ...mehr], fzDarf: kann("fuhrpark"), rest: fehlt.filter((id) => w.danach.get(id) > 0).length, schichten: g.schichten.map((s) => s.id), g, nr: mehr.length && i ? [] : [i], tage, fahrzeug: !!kann("fuhrpark") && mitFahrzeug(g).length > 0, frist: fristVon(g, begleit, jetzt) }; gesehen.set(n, x); aus.push(x); }
       je[d.id] = aus.length ? { wege: aus, ids: fehlt } : { wege: [], grund: KEIN_ERSATZ, ids: fehlt };
