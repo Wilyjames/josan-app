@@ -1153,7 +1153,7 @@ export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, 
     typ: "aufgabe_zugewiesen",
     prioritaet: prioritaet === "kritisch" ? "kritisch" : "wichtig",
     titel: "Neue Aufgabe zugewiesen",
-    text: `${titel || "Aufgabe"}${von ? " · von " + von : ""} — bitte eine Organisation vorschlagen und die Frist einhalten.${fristTxt}`,
+    text: `${titel || "Aufgabe"}${von ? " · von " + (DROLE_LABEL[von] || von) : ""} — bitte eine Organisation vorschlagen und die Frist einhalten.${fristTxt}`,
     ziel: { view: "todos" },
   };
 }

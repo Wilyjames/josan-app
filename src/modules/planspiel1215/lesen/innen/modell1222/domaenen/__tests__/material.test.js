@@ -20,7 +20,7 @@ const b = (artikel, n, x = {}) => ({ baustelle: "bs1", datum: "2026-12-23", kast
 describe("Material — l'endroit où il est, l'endroit où il manque", () => {
   it("un retour : une ancienne sortie sans numéro se reconnaît au nom, comme à la porte du Material ; celle d'une autre personne ne compte pas", () => {
     const r = { id: "r1", artikelId: "a1", baustelle: "BS Nord", menge: 2, maId: "m1", maName: "Anna Muster", status: "pruefung", createdAt: "2026-12-21T08:00:00Z" }, g = (x) => finde(m({ rueckgaben: [r], bewegungen: [bw("b1", "a1", "ausgabe", 4, x)] }), "rueckgabe:r1").grund;
-    expect(g({ empfaengerId: undefined })).toMatch(/^Wartet auf die Prüfung/u); expect(g({})).toMatch(/^Wartet auf die Prüfung/u); expect(g({ empfaengerId: "m2" })).toMatch(/bitte ablehnen/u); expect(g({ empfaengerId: undefined, empfaenger: "Bert Beispiel" })).toMatch(/bitte ablehnen/u);
+    expect(g({ empfaengerId: undefined })).toMatch(/^Noch nicht geprüft/u); expect(g({})).toMatch(/^Noch nicht geprüft/u); expect(g({ empfaengerId: "m2" })).toMatch(/bitte ablehnen/u); expect(g({ empfaengerId: undefined, empfaenger: "Bert Beispiel" })).toMatch(/bitte ablehnen/u);
   });
   it("le besoin de la semaine contre le Lager et la Baustelle", () => {
     reineQuelle("material.js");
