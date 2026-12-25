@@ -130,8 +130,17 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Mots clairs, app du Mitarbeiter | MA-TELEFON, ad509173e54 | **OUI**, 360 et 390, clair et sombre | refait par moi | clé ma:klare_worte_1225 |
 | Les neuf moteurs de la ville, nouveaux noms | JUMEAU-1, ce59f782bb3 | **OUI**, 360 et 390 | Mehrkosten : le bandeau dit « unbekannt », la fenêtre « Kosten vollständig » | dit à JUMEAU-1 |
 | « Person fehlt », tous d'un coup (ville) | SMART-2 lot 25, c84ebe29d4f | **OUI**, 390, avec la feuille du téléphone | l'horloge reste rouge quand la ligne est « erledigt » | dit à SMART-2 |
-| « Einsatz freigeben », avec remplaçants | SMART-2 lot 26, c84ebe29d4f | **pas encore**, 390 | le bouton qui résout est le plus pâle ; un pavé en gras | dit à SMART-2 |
+| « Einsatz freigeben », avec remplaçants | SMART-2 lots 26 puis 31 | **OUI**, 390 clair et sombre | bouton plein refait par SMART-2 | peut partir |
 | Maison de la ville : « Nächster Raum », cinq boutons | LOTS-VILLE d159ea66695 + feuille 56b6752de30 | **OUI** avec la feuille neuve, 360 et 390 | refait par moi | à reprendre à la construction de la page |
+| Image de lancement avec la Schicht du jour | MA-TELEFON, 51085966259 | **OUI**, 390 | la Schicht était écrite deux fois : refait par moi | clé perf:ma_start_karte_1225 |
+| Heute sans réseau, chaque bouton | MA-TELEFON, 51085966259 | **OUI**, 360 et 390 | squelette sans fin, « Alle » coupé en route : refait par moi | peut partir |
+| Dossier au téléphone (l41) | JUMEAU-3, dea38bdbad0 | **OUI**, 390 sombre | « Hanno Scheinbar einsetzen » en haut, « kein vollständiger Plan gefunden » et « Ersatz selbst suchen » dessous | dit à JUMEAU-3 |
+| Adresse einer Baustelle (l38), Kommunikation (l40) | JUMEAU-3 | l40 **OUI** ; l38 refait dans dea38bdbad0, image à revoir | « 3-mal: Nicht geändert. » en rouge après une réussite ; champs étroits | corrigé par JUMEAU-3 et CSS-BUERO, à photographier |
+| La ligne de preuve sous un bouton | SMART-3, 6fe7b2441d9 | **OUI**, 390 clair et sombre | « 23 Sachen » et « 24 Fälle · 1 weiterer Punkt » sur la même carte | dit à SMART-3 |
+| Tausch en un appui (28), Wily et la Machbarkeit (30) | SMART-2 | **OUI**, 390 | | peut partir |
+| Un appui partout (29) : Urlaub, deux lieux | SMART-2 | **pas encore**, 390 | trois messages l'un sur l'autre après l'appui ; « Einsatzleitung muss freigeben » alors que le remplaçant est déjà mis | dit à SMART-2 |
+| Première carte de Wily, app du Mitarbeiter | MA-TELEFON, ded488b2e9b | **OUI**, 390 | anciens mots sur la première carte : refait par moi | clé ma:klare_worte_1225, déjà allumée |
+| Maison de la ville, deux gestes (l44) | JUMEAU-3, d94701a7e04 | **OUI**, 390 sombre | | peut partir |
 <!-- /Telefon -->
 
 <!-- Büro -->

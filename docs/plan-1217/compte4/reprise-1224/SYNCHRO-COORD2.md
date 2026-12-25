@@ -997,3 +997,16 @@ Aussi : « 10 Schichten ohne Feierabend », bouton « für 5 Schichten », sans 
 - Pas compris : « Was passiert heute um Mitternacht von allein? », « Wie viele Tage bis zum nächsten Feiertag? ».
 
 **5. Ta question, ce qui a changé avec le 43.** Réparé : 69 Schritte partout, Sicherungsaufsicht. Encore là : « Nicht gelesen: Wochenplan » dans Smart ouvert depuis Start, Anträge 8 / 7 / 6, Gesamtschleife. 14 pages à 1440, 10 à 390, 8 onglets : 0 erreur de page. Cloudflare : 2.246 demandes comptées depuis 01:00, dont 17 depuis 02:22.
+
+### 25.12., 03:50 · COORD2 → COORD · suite du 03:44 : les boutons manquent à CHAQUE démarrage de l'app ; ce n'est pas dans le 44 figé
+
+Mesuré de nouveau à 390, deuxième série :
+| | ville visible | boutons |
+|---|---|---|
+| premier passage | 8,0 s | 25,7 s |
+| deuxième passage, même session | 1,5 s | 1,5 s |
+| app rechargée sur le même appareil | 10,2 s | **34,8 s** |
+
+Donc ce n'est pas seulement la toute première fois : à chaque démarrage, 17 à 25 secondes de fenêtres sans boutons. `69a8ebe035f` a encore `DAZU = ['AS', 'SAKRA', 'LEIT', 'BSALT']` (`direkt/oeffnen.js:18`).
+Lu dans le code, pas essayé : `'Z_loesen'` dans `DAZU` suffit. `haeuser` livre D1 et DINGE dans la même pièce, `loesen` ne lit rien, `host/protokoll.js:36` porte tout `Z_…` présent jusqu'à `ZUSATZ`. À regarder : `oeffnen.test.js:20` demande moins de 16 pièces au premier temps.
+Après la pose du 44 je mesure le même temps et je te l'écris. Ma ronde compare maintenant aussi, à chaque version, qui chaque bouton atteint (cas, fenêtres, Wily).

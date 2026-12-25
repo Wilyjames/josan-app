@@ -141,3 +141,6 @@ select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnames
 select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and position('20261224016500' in p.prosrc) > 0) as faecher,
   (select position('20261224016600' in p.prosrc) > 0 from pg_proc p where p.oid = 'public.signale_v2_vor_einfuegen()'::regprocedure) as berlin,
   (select n.name from public.signal_namen_1223() n where n.typ = 'ersatz_eilt') as name;
+
+-- Z1 · 20261224017400 : attendu « false » (droits de l'appelant), « s » ou « v », anon « false », authenticated « true »
+select p.prosecdef, p.provolatile, has_function_privilege('anon', p.oid, 'execute') as anon, has_function_privilege('authenticated', p.oid, 'execute') as angemeldet from pg_proc p where p.proname = 'nur_neues_lesen_1225' and p.pronamespace = 'public'::regnamespace;

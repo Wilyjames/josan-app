@@ -112,6 +112,7 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | J1-79 | « Rückgabe ins Lager buchen » était proposé alors que l'app refuse (retour déjà en contrôle) | vrai appui | Le bouton ne s'affiche que là où il marche (26298d69949) | CORRIGÉ, pas encore en ligne |
 | J1-80 | Quand le premier bouton tombe, « Material als verloren buchen » pouvait devenir le grand bouton vert | vu en corrigeant J1-79 | Une perte ou un refus ne passe jamais devant ; c'est « Aufgabe an … » (26298d69949) | CORRIGÉ, pas encore en ligne |
 | J1-81 | « Anderes Auto nehmen » et « Wohnt noch dort » sans « Rückgängig », sans le dire | vrai appui | La raison est écrite à côté (26298d69949) | CORRIGÉ, pas encore en ligne |
+| J1-82 | « Rückgängig » restait affiché après l'arrivée du reçu ; l'aide du bouton disait encore « 0 € » | ordre de COORD, vrai essai | Le bouton part tout seul avec la raison, l'aide est juste (app 651b6c627b7, page 0b4ba097413) | CORRIGÉ, pas encore en ligne |
 
 ## À faire encore
 - Rien d'ouvert dans ce que j'ai pu voir sur le banc. Reste à poser par COORD : c4/jumeau1-1224 @ d248bd57fc7 (J1-10, J1-11, J1-15 à J1-19, J1-21, J1-27, J1-32, J1-35, J1-38, J1-39).
