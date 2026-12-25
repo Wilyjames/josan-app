@@ -18,9 +18,9 @@
 // ☰) chaque cible garde ses 44 px : les hauteurs de la maquette (32, 34, 40 px)
 // ne valent qu'au bureau (≥ 1021 px).
 export const REFONTE_SIDE_CSS = `
-.side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:color-mix(in srgb,var(--rf-nacht-text) 35%,var(--rf-nacht-leise));--rf-nacht-zahl:#DCE3EC;--rf-nacht-verlauf:linear-gradient(160deg,#787C85 0%,#162035 34%,#1C2842 70%,#2D374E 100%);
+.side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:color-mix(in srgb,var(--rf-nacht-text) 35%,var(--rf-nacht-leise));--rf-nacht-zahl:#DCE3EC;--rf-nacht-verlauf:linear-gradient(180deg,#787C85 0%,#162035 34%,#1C2842 70%,#2D374E 100%);
  background:var(--rf-nacht-verlauf);color:var(--rf-nacht-text);padding:18px 16px 16px;gap:18px}
-/* 24.12.2026, 22:48 · Hotfix, Bild des Proprietaire : genau dieser Verlauf (160°, aus dem Bild gemessen : Silbergrau oben links,
+/* 24.12.2026, 22:48 · Hotfix, Bild des Proprietaire : genau diese Farben (aus dem Bild gemessen ; seit 25.12. gerade von oben nach unten, nicht mehr schräg : « l'app est penchée » : Silbergrau oben links,
    Nachtblau ab 34 %, nach unten heller), am Schreibtisch, in der Schublade und in beiden Themen derselbe. */
 [data-theme=dark] .side.no-print{background:var(--rf-nacht-verlauf)}
 .side.no-print,.side.no-print.open{border-radius:0}.side.no-print .side-brand{border-radius:0}   /* 06.11.2026, Proprietaire : la nav sans courbure en haut */
