@@ -8,11 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
-<<<<<<< HEAD
-import { wertTreu } from "./voll1224/wertTreu1225.js"; import { maSinn, bueroSinn } from "./voll1224/sinnTreu1225.js"; import { maSatzAn, bueroAnAbteilung } from "./voll1224/maAbteilung1225.js"; import { grundNach, grundBleibt } from "./voll1224/grundNach1225.js"; import { klarSchon, klarSatz } from "./voll1224/klarSatz1225.js"; import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js"; import { geldSatz } from "./voll1224/mundGeld1225.js"; import { mundAmt } from "./voll1224/mundAmt1225.js"; import { knopfWartet } from "./voll1224/nurVorschlag1225.js";
-=======
-import { wertTreu } from "./voll1224/wertTreu1225.js"; import { maSinn, bueroSinn } from "./voll1224/sinnTreu1225.js"; import { maSatzAn, bueroAnAbteilung } from "./voll1224/maAbteilung1225.js"; import { grundNach, grundBleibt } from "./voll1224/grundNach1225.js"; import { klarSchon, klarSatz } from "./voll1224/klarSatz1225.js"; import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js"; import { mundAmt } from "./voll1224/mundAmt1225.js";
->>>>>>> 7acbdf6509d3b313939830952dbe6d6c411ec066
+import { wertTreu } from "./voll1224/wertTreu1225.js"; import { maSinn, bueroSinn } from "./voll1224/sinnTreu1225.js"; import { maSatzAn, bueroAnAbteilung } from "./voll1224/maAbteilung1225.js"; import { grundNach, grundBleibt } from "./voll1224/grundNach1225.js"; import { klarSchon, klarSatz } from "./voll1224/klarSatz1225.js"; import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js"; import { geldSatz } from "./voll1224/mundGeld1225.js"; import { mundAmt } from "./voll1224/mundAmt1225.js";
 import { dossierAn, dossierSagt } from "./dossierGespraech1225.js"; import { dossierAuftrag } from "./dossierAuftrag1225.js"; import { heuteNichtMehr } from "./wilyBeginnt1225.js"; import { DIENST } from "../../lib/zwilling/loesen/vertrag.js"; import { loestAn } from "../../components/loesen/schalter.js";   // zwilling:loest_alles_1224
 import { katalogFrage } from "../../lib/assistent/katalogWort1225.js"; import { qmKlar } from "./voll1224/qmWorte.js";
 import { kraftFrage } from "./kraftFragen1224.js";
