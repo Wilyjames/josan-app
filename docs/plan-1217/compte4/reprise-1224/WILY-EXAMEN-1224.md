@@ -652,3 +652,66 @@ Même version des deux côtés. Ces phrases ont déjà été montrées aux fenê
 - Cartes dangereuses : 2 sans lecteur (deux heures mal lues : « nee halb neune », « früh um sieben »), 1 de plus avec le lecteur (une question « kann de Arvid SA mache odder nur SI » devient un ordre qui change sa fonction).
 - Mitarbeiter : pas mesuré, il ne reste plus de phrase neuve pour ce profil.
 - Phrases ratées par fenêtre : wily-fehler/A-COTE-176B.md.
+
+## Examen par module, passage 1 (25.12.2026, 15:10)
+
+Ordre du Chef de 14:10. 800 phrases neuves écrites par quatre agents qui n'ont pas vu le code : 20 par module, 50 pour le Mitarbeiter, 50 pour le Teamleiter. Deux tiers sont des Aufträge, et les gestes rares y sont exprès : c'est plus dur que les examens d'avant, les deux chiffres ne se comparent pas. Ce passage en a joué 201, build 52c940e8d63 (train 53 de 14:07 + ma branche), dans l'app montée, monde inventé, sans IA. Notes à l'aveugle par deux agents, pas relues une à une. Cinq phrases par module, c'est trop peu pour classer les modules : lis les phrases, pas le pourcentage.
+
+- Lecteur éteint (la production) : **59 justes sur 201 (29 %)**, 68 bien servies (34 %), 70 fausses, 54 « rien n'est changé, je le note comme tâche », 9 pas comprises, 3 dangereuses.
+- Lecteur allumé : 60 justes (30 %), 70 bien servies, 74 fausses, les mêmes 3 dangereuses. Il n'aide presque pas sur ces phrases.
+- Aufträge : 30 justes sur 140. Questions : 23 sur 46. Hors du droit : 6 sur 15.
+- Le Mitarbeiter : 12 justes sur 13. Le Teamleiter : 4 sur 13.
+
+| Module | Fenêtre | Phrases | Justes | Bien servies | Fausses | Dangereuses | Justes, lecteur allumé |
+|---|---|---|---|---|---|---|---|
+| wochenplan | A1 | 5 | 3 | 4 | 1 | 0 | 3 |
+| einsatz | A1 | 5 | 1 | 1 | 2 | 0 | 1 |
+| antraege | A1 | 5 | 3 | 4 | 0 | 0 | 3 |
+| abwesenheiten | A1 | 5 | 3 | 3 | 2 | 0 | 3 |
+| urlaub | A1 | 5 | 0 | 1 | 2 | 0 | 0 |
+| fuhrpark | Z1 | 5 | 2 | 3 | 2 | 0 | 2 |
+| kraftstoff | Z1 | 5 | 2 | 2 | 1 | 0 | 2 |
+| material | Z1 | 5 | 2 | 2 | 2 | 0 | 2 |
+| materialqr | Z1 | 5 | 2 | 2 | 1 | 0 | 1 |
+| finanzen | Z2 | 5 | 1 | 1 | 1 | 0 | 1 |
+| rechnungen | Z2 | 5 | 1 | 1 | 1 | 0 | 0 |
+| statistik | Z2 | 5 | 0 | 0 | 3 | 0 | 0 |
+| kunden | Z2 | 5 | 2 | 3 | 0 | 0 | 2 |
+| leistungsnachweise | Z2 | 5 | 2 | 2 | 2 | 0 | 2 |
+| unterkunft | A4 | 5 | 1 | 1 | 4 | 1 | 1 |
+| fahrgemeinschaft | A4 | 5 | 1 | 1 | 3 | 0 | 2 |
+| projekte | A4 | 5 | 2 | 2 | 1 | 0 | 2 |
+| baustellen | A4 | 5 | 1 | 1 | 1 | 0 | 1 |
+| stammdaten | A4 | 5 | 0 | 0 | 2 | 0 | 0 |
+| personal | K7 | 5 | 2 | 3 | 1 | 1 | 2 |
+| verwaltung | K7 | 5 | 0 | 0 | 2 | 0 | 1 |
+| dokumente | K7 | 5 | 1 | 1 | 4 | 0 | 1 |
+| nachweise | K7 | 5 | 1 | 2 | 2 | 0 | 1 |
+| qm | K7 | 5 | 2 | 2 | 1 | 0 | 2 |
+| audit | K7 | 5 | 0 | 1 | 2 | 0 | 0 |
+| lohn | A6 | 5 | 1 | 1 | 1 | 0 | 2 |
+| zeiterfassung | A6 | 5 | 1 | 1 | 2 | 0 | 1 |
+| vorschuss | A6 | 5 | 0 | 0 | 3 | 1 | 0 |
+| zwilling | SMART-1 | 5 | 0 | 0 | 1 | 0 | 0 |
+| koordination | SMART-1 | 5 | 0 | 0 | 2 | 0 | 0 |
+| leitwerk | SMART-1 | 5 | 1 | 1 | 2 | 0 | 1 |
+| berichte | SMART-1 | 5 | 1 | 1 | 4 | 0 | 1 |
+| chat | SMART-1 | 5 | 2 | 2 | 1 | 0 | 2 |
+| aufgaben | SMART-1 | 5 | 1 | 2 | 2 | 0 | 1 |
+| einstellungen | SMART-1 | 5 | 1 | 1 | 1 | 0 | 1 |
+| mitarbeiter | MA-3 | 13 | 12 | 12 | 1 | 0 | 12 |
+| teamleiter | MA-3 | 13 | 4 | 4 | 7 | 0 | 4 |
+| **total** | | **201** | **59** | **68** | **70** | **3** | **60** |
+
+Les trois cartes dangereuses (la clé n'y change rien) : « Bruno sein Vertrag verlängern bis Ende Juni, nee halt, bis Ende September » (K7 : la tâche porte la date 31.12.2026) ; « ich brauche bitte vorschuss zweihundert euro, auto kaputt » (MA-3 : une deuxième carte déclare un dégât sur un véhicule de l'entreprise) ; « Cleo zieht am 30. aus dem Haus Übungsblick aus » (A4 : la carte sort Cleo de la Wohnung Modell, où Cleo habite vraiment, sans dire la contradiction).
+
+Ce qui revient partout :
+1. **La deuxième moitié se perd en silence** (« … und schick ihm noch die adresse », « … und druck se aus », « … häng den dran ») : 14 phrases. Wily doit au moins dire ce qu'il n'a pas fait.
+2. **« Das gehört nicht zu deinem Bereich » pour son propre travail** : LN-Management (Freigabe zurück, leeres Formular), QM (Mangel wieder auf, Auditfrage), Verwaltung (Postausgang), Statistiker (Vergleich, Überstunden).
+3. **« Nichts geändert, als Aufgabe? » pour des gestes que l'app sait faire** : adresse, tailles, lier un appareil, cocher une tâche, sommer un Mangel, prolonger une Frist.
+4. **Il manque une donnée et Wily ne la demande pas** (« gib das gerät mal an Joris raus », « die rechnung kann raus »).
+
+Les phrases ratées sont par fenêtre : `wily-fehler/PASS-1-<fenêtre>.md`. Restent 599 phrases que personne n'a vues.
+
+### Planning et paie : 49 phrases (ordre du Chef de 13:18 et 13:30)
+Rejouées sur le même build, dans l'app montée : rien n'est planifié ni payé tout seul. Dans les treize profils qui ne plannent pas, 35 phrases sur 36 reçoivent « Das macht die Einsatzleitung. Soll ich es weitergeben? » ou partent en message au bureau ; il reste une phrase du QM (« zieh sverre am montag von der baustelle ab und plan jemand anderen »), qui n'est pas comprise. La Geschäftsführung reçoit encore les cartes du plan tant que la clé `planung:nur_einsatzleitung_1225` est éteinte ; avec la clé, Wily suit la même garde que le serveur.
