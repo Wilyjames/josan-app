@@ -50,12 +50,12 @@ async function fahrtLesen(w, p) {
 const einsteigen = async (w, p) => (await p.fahrten()).fahrten.einsteigen(w.fahrtId, { maId: w.maId, name: w.name, ...opt(p) }, p.wer().name);
 const aussteigenTun = async (w, p) => (await p.fahrten()).fahrten.aussteigen(w.fahrtId, w.maId || w.name, p.wer().name, opt(p));
 const FAHRT = { bereich: "fahrgemeinschaft", neu: [["fahrgemeinschaft"]], lesen: fahrtLesen, betroffen: (w) => [w.name], ziel: () => ({ view: "fahrgemeinschaft" }), zielName: "Fahrgemeinschaft" };
-export const mitfahren = { ...FAHRT, art: ART.mitfahren, titel: "Mitfahren lassen",
+export const mitfahren = { ...FAHRT, art: ART.mitfahren, titel: "Mitfahren lassen", schonDa: (w, l) => (l.dabei ? `${w.name} fährt schon mit.` : ""),   // 25.12 : sans lui, une place partie après une panne restait « nicht angekommen » et « Rückgängig » la laissait
   pruefen: (w, l) => (!l.fahrt ? "Diese Fahrt gibt es nicht mehr." : l.dabei ? `${w.name} fährt schon mit.` : l.plaetze != null && l.besetzt >= l.plaetze ? "In dieser Fahrt ist kein Platz mehr frei." : ""),
   satz: (w, l) => `${w.name} fährt mit${l && l.fahrt ? `: ${l.fahrt}` : ""}.`,
   zurueck: { moeglich: true, satz: "Rückgängig möglich: die Person steigt wieder aus." },
   async tun(w, l, p) { await einsteigen(w, p); return { merk: {}, schluessel: ["state:fahrgemeinschaft"] }; }, rueck: (w, m, p) => aussteigenTun(w, p) };
-export const aussteigen = { ...FAHRT, art: ART.aussteigen, titel: "Aus der Fahrt nehmen",
+export const aussteigen = { ...FAHRT, art: ART.aussteigen, titel: "Aus der Fahrt nehmen", schonDa: (w, l) => (l.fahrt && !l.dabei ? `${w.name} fährt hier nicht mit.` : ""),
   pruefen: (w, l) => (!l.fahrt ? "Diese Fahrt gibt es nicht mehr." : l.dabei ? "" : `${w.name} fährt hier nicht mit.`),
   satz: (w, l) => `${w.name} fährt nicht mehr mit${l && l.fahrt ? `: ${l.fahrt}` : ""}.`,
   zurueck: { moeglich: true, satz: "Rückgängig möglich, solange der Platz frei bleibt." },
@@ -65,7 +65,7 @@ async function fahrerSetzen(w, neu, grund, p) {
   const [f, s] = await Promise.all([p.fahrten(), p.fuhrpark().then((r) => r.uebersicht())]);
   await f.gemeinschaften.fahrerWechseln(w.fahrtId, { ...neu, fuehrerscheine: (s && s.fuehrerscheine) || null }, grund, p.wer().name);
 }
-export const fahrer = { ...FAHRT, art: ART.fahrer, titel: "Fahrer wechseln",
+export const fahrer = { ...FAHRT, art: ART.fahrer, titel: "Fahrer wechseln", schonDa: (w, l) => (l.fahrerId && l.fahrerId === txt(w.fahrerId) ? `${w.fahrerName} fährt schon.` : ""),
   async lesen(w, p) {
     const l = await (await p.fahrten()).gemeinschaften.liste();
     if (!Array.isArray(l)) return null;
@@ -92,7 +92,8 @@ async function hausLesen(w, p) {
   let achtung = "";
   const neu = b ? { ...b, ...patch(w) } : { von: w.von, bis: w.bis || "", bett: w.bett };
   if (txt(neu.bett) && neu.von && (!b || Object.keys(patch(w)).length)) { const L = await import("../../../../../unterkunft/logic.js"); achtung = L.bettWarnungText(bettWort(neu.bett), L.bettKonflikte(u, neu, b ? { ausser: b.id } : {}).map((k) => ({ ...k, von: datum(k.von), bis: k.bis ? datum(k.bis) : "" }))); }
-  const mehr = achtung ? { achtung } : {};
+  const schon = !w.belegungId && txt(w.maId) && (u.belegungen || []).some((x) => txt(x.maId) === txt(w.maId) && txt(x.von) === txt(w.von) && txt(x.bis) === txt(w.bis) && (!txt(w.bett) || txt(x.bett) === txt(w.bett)));
+  const mehr = { ...(achtung ? { achtung } : {}), ...(schon ? { schon: true } : {}) };
   return b ? { haus: txt(u.name), person: txt(b.name), von: txt(b.von), bis: txt(b.bis), bett: txt(b.bett), ...mehr }
     : { haus: txt(u.name), plaetze: Number.isFinite(+u.plaetze) && u.plaetze !== "" && u.plaetze != null ? +u.plaetze : null, belegt: w.belegungId ? null : (u.belegungen || []).filter((x) => deckt(x, w.von, w.bis)).length, person: "", ...mehr };
 }
@@ -101,7 +102,7 @@ const vortag = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d
 /** Ce que le changement remplace : le séjour d'aujourd'hui, et les nuits qui sortent du registre quand le début recule vers l'avant. */
 const bisher = (l) => (l && l.von ? ` Bisher: ${datum(l.von)} bis ${l.bis ? datum(l.bis) : "offen"}${l.bett ? `, ${bettWort(l.bett)}` : ""}.` : "");
 const verloren = (n, l) => (l && l.von && n.von && n.von > l.von ? ` Achtung: Die Nächte vom ${datum(l.von)} bis ${datum(vortag(n.von))} stehen dann nicht mehr im Verzeichnis. Hat ${l.person || "die Person"} dort geschlafen: den Beginn stehen lassen.` : "");
-export const belegen = { ...HAUS, art: ART.belegen, titel: "Unterkunft zuordnen", lesen: hausLesen,
+export const belegen = { ...HAUS, art: ART.belegen, titel: "Unterkunft zuordnen", lesen: hausLesen, schonDa: (w, l) => (l.schon ? `${w.name} hat dieses Bett schon.` : ""),
   pruefen: (w, l) => (!l.haus ? "Diese Unterkunft gibt es nicht mehr." : w.bis && w.bis < w.von ? "Das Ende liegt vor dem Beginn." : ""),
   satz: (w, l) => `${w.name} wohnt ab ${datum(w.von)}${w.bis ? ` bis ${datum(w.bis)}` : ""} in ${(l && l.haus) || "dieser Unterkunft"}.${l && l.plaetze != null && l.belegt != null ? ` Belegt: ${l.belegt} von ${l.plaetze}${l.belegt >= l.plaetze ? ", das Haus ist damit überbelegt" : ""}.` : ""}${mitAchtung(l)}`,
   betroffen: (w) => [w.name],
@@ -121,7 +122,7 @@ async function gelegt(w, p) {
   const b = ((u && u.belegungen) || []).find((x) => x.clientRequestId === p.ruf) || null;
   return b ? b.id : null;
 }
-export const belegungAendern = { ...HAUS, art: ART.belegungAendern, titel: "Belegung ändern", lesen: hausLesen,
+export const belegungAendern = { ...HAUS, art: ART.belegungAendern, titel: "Belegung ändern", lesen: hausLesen, schonDa: (w, l) => { const n = patch(w), da = Object.keys(n); return l.haus && l.person && da.length && da.every((k) => n[k] === l[k]) ? "Die Belegung steht schon so." : ""; },
   pruefen(w, l) {
     if (!l.haus || !l.person) return "Diese Belegung gibt es nicht mehr.";
     const n = patch(w), da = Object.keys(n);
@@ -139,7 +140,7 @@ export const belegungAendern = { ...HAUS, art: ART.belegungAendern, titel: "Bele
     if (Object.keys(alt).length) await r.belegungAendern(w.unterkunftId, w.belegungId, alt, p.wer().name);
   } };
 const patch = (w) => Object.fromEntries(["von", "bis", "bett"].filter((k) => w[k] !== undefined).map((k) => [k, txt(w[k])]));
-export const ausziehen = { ...HAUS, art: ART.ausziehen, titel: "Auszug eintragen", lesen: hausLesen,
+export const ausziehen = { ...HAUS, art: ART.ausziehen, titel: "Auszug eintragen", lesen: hausLesen, schonDa: (w, l) => (l.person && l.bis && l.bis === txt(w.bis) ? `Der Auszug steht schon: ${datum(l.bis)}.` : ""),
   pruefen: (w, l) => (!l.haus || !l.person ? "Diese Belegung gibt es nicht mehr." : l.bis ? `Der Auszug steht schon: ${datum(l.bis)}.` : w.bis < l.von ? "Der Auszug liegt vor dem Einzug." : ""),
   satz: (w, l) => `${(l && l.person) || "Die Person"} zieht am ${datum(w.bis)} aus ${(l && l.haus) || "der Unterkunft"} aus.`,
   betroffen: (w, l) => [l && l.person],

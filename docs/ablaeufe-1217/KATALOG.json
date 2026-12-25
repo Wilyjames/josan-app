@@ -1080,7 +1080,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic — JosanTiroir › AssistentFrage — src/legacy/App.jsx:6156",
-    "beleg": "src/legacy/App.jsx:6161",
+    "beleg": "src/legacy/App.jsx:6171",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -1088,12 +1088,12 @@
      "geste": "app.josanTuerHandeln",
      "profil": "einsatzleiter",
      "ecran": "JosanTiroir",
-     "beleg": "src/legacy/App.jsx:6161"
+     "beleg": "src/legacy/App.jsx:6171"
     }
    ],
    "endSignal": {
     "was": "notification cloche au Mitarbeiter via la porte « sende » (mitArbzgTor)",
-    "beleg": "src/legacy/App.jsx:6161",
+    "beleg": "src/legacy/App.jsx:6171",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],

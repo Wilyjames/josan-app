@@ -59,10 +59,10 @@ it("A5 24.12. : « Zeig mir den Lohn-Monat November » öffnet den Lohn-Monat ; 
 });
 it("un bouton par son mot clair ou par celui d'avant (klareWorte1225.js) : son écran s'ouvre et la réponse dit le mot qu'on y lit ; un mot de plusieurs écrans, ou « Zeig mir » : comme hier", () => {
   const k = (s) => { const x = katalogOrdre(s); return x && [x.ansicht, x.knopf || null]; };
-  for (const s of ["Öffne den Bettenbedarf", "öffne bettenbedarf bitte", "Geh zum Bettenbedarf"]) expect(k(s)).toEqual(["unterkunft", "Bettenbedarf"]);
-  expect(k("Öffne die Vorgeschlagenen Fahrgemeinschaften")).toBe(null); expect(k("Öffne Vorgeschlagene Fahrgemeinschaften")).toEqual(["fahrgemeinschaft", "Vorgeschlagene Fahrgemeinschaften"]); expect(k("Öffne Konditionen")).toEqual(["lohnauto", "Lohnkonditionen"]); expect(k("Öffne die Lohnkonditionen")).toEqual(["lohnauto", "Lohnkonditionen"]);
-  expect(k("Öffne das Postfach")).toEqual(["postfach", null]); expect(k("Öffne das Archiv")).toBe(null); expect(k("Öffne das Lohn-Postfach")).toEqual(["lohnauto", "Lohn-Postfach"]); expect(k("Zeig mir die Tankanfragen")).toBe(null); expect(k("Öffne den Wochenplan")).toEqual(["plan", null]);
-  const kat = katalogOrdre("Öffne Konditionen"), a = schirmAuf(katalogSchirm(kat), { kontext: { drole: "chefin" }, kat }); expect(a.ziel.view).toBe("lohnauto"); expect(a.f.saetze.map((x) => x.text)).toEqual(["Ich öffne „Lohn (automatisch)“.", "Dort findest du „Lohnkonditionen“."]);
+  for (const s of ["Öffne den Bettenbedarf", "öffne bettenbedarf bitte", "Geh zum Bettenbedarf"]) expect(k(s)).toEqual(["unterkunft", "Bedarf"]);
+  expect(k("Öffne die Vorgeschlagenen Fahrgemeinschaften")).toBe(null); expect(k("Öffne Vorgeschlagene Fahrgemeinschaften")).toEqual(["fahrgemeinschaft", "Vorschläge"]); expect(k("Öffne Konditionen")).toEqual(["lohnauto", "Konditionen"]); expect(k("Öffne die Lohnkonditionen")).toEqual(["lohnauto", "Konditionen"]);
+  expect(k("Öffne das Postfach")).toEqual(["postfach", null]); expect(k("Öffne das Archiv")).toBe(null); expect(k("Öffne das Lohn-Postfach")).toEqual(["lohnauto", "Postfach"]); expect(k("Zeig mir die Tankanfragen")).toBe(null); expect(k("Öffne den Wochenplan")).toEqual(["plan", null]);
+  const kat = katalogOrdre("Öffne Konditionen"), a = schirmAuf(katalogSchirm(kat), { kontext: { drole: "chefin" }, kat }); expect(a.ziel.view).toBe("lohnauto"); expect(a.f.saetze.map((x) => x.text)).toEqual(["Ich öffne „Lohn (automatisch)“.", "Dort findest du „Konditionen“."]);
   const b = schirmAuf(katalogSchirm(kat), { kontext: { drole: "fuhrpark" }, kat }); expect(b.ziel).toBe(null); expect(b.f.saetze).toHaveLength(1);
 });
 it("l'écran nommé gagne sur l'écran deviné, dans la chaîne de la vraie app ; le même écran garde ce que la phrase dit de plus", () => {
