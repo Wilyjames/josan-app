@@ -12,6 +12,12 @@ const FREMD = (name, { leute, ist }) => !ist(name, leute);
 /** « Rechnungen von diesem Monat », « von einem Kunden » : das ist kein Name. */
 const NAME = "(?!(?:dies|letzt|nächst|vorig|vergangen|welch|jede|heute|gestern|morgen|kw ?\\d|einem |einer |eines |ein |ich |wir |ihr |uns |mir |jemand|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|mitarbeiter|kunden$))";
 export const geldFragen = ({ B: B0, Z, ZEIT }) => { const B = (quelle, neu, nur, wer) => (wer ? [...B0(quelle, neu, nur), wer] : B0(quelle, neu, nur)); return [
+  // Arbeitskosten der Firma, und jede Kurve übers Jahr (A5, 25.12.2026) : die Zahlen der Rentabilität, wer sie sehen darf, sagt der Leser
+  B("((?:wie|was|wie viel|zeig|zeige|kurve|diagramm|verlauf|entwicklung)(?!.*(?:baustell|projekt|person|mitarbeiter)).*(?:lohnkosten|arbeitskosten|personalkosten).*(?:entwick\\S*|kurve|diagramm|je monat|pro monat|jeden monat|monatlich).*|(?:lohnkosten|arbeitskosten|personalkosten) (?:je|pro|jeden) monat.*)", Z("wi-f34", "$1")),
+  B(`(wie hoch (?:sind|waren|ist|war)(?: die| unsere)? (?:arbeitskosten|lohnkosten|personalkosten)${ZEIT}(?: \\d{4})?)`, Z("wi-f34", "$1"), ["statistiker", "projektmanager", "teamleiter"]),
+  B(`(wie hoch (?:sind|waren|ist|war)(?: die| unsere)? arbeitskosten${ZEIT}(?: \\d{4})?)`, Z("wi-f34", "$1")),
+  B("(wie (?:hat|haben|entwickelt|entwickeln) sich(?: der| die| unser| unsere)? (?:umsatz|gewinn|erlöse?)(?: dieses jahr| über das (?:ganze )?jahr| je monat| pro monat)*(?: entwickelt)?|(?:umsatz|gewinn|erlöse?) (?:je|pro|jeden) monat.*)", Z("wi-f34", "entwicklung $1"), ["chefin", "master"]),
+  B("(?:umsatz und kosten|kosten und umsatz|umsatz, kosten und ergebnis)(?: je| pro| aller| von allen| nach) (?:baustellen?|projekte?n?)(?: nebeneinander)?", Z("wi-f1", "nebeneinander")),
   // Rechnungen : alle offenen (wi-f10, wie bisher), dann ein Kunde oder eine Baustelle
   B("(?:welche|wie viele|gibt es|haben wir|zeig(?: mir)?)(?: noch| die| alle)* (?:rechnungen (?:sind|haben wir)(?: denn| jetzt| gerade)?(?: noch)? (?:offen|unbezahlt)|(?:offenen?|unbezahlten?) rechnungen(?: gibt es| haben wir| sind da)?(?: noch)?)", Z("wi-f10", "offen"), GELD),
   B(`(?:welche|wie viele|gibt es|haben wir|sind)(?: noch)?(?: offene| unbezahlte)? rechnungen (?:von|vom|für|an|bei) ${DEN}${NAME}(.+?)(?: (?:sind|haben wir|gibt es))?(?: noch)? (?:nicht bezahlt|unbezahlt|offen|noch offen)`, Z("wi-f14", "offen 〔$1〕"), GELD),

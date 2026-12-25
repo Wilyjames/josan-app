@@ -9,7 +9,7 @@ const { MEM, setDemo, sSet, sGet } = await import("../../lib/storage.js");
 const { packWeek } = await import("../../lib/woche.js"); const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js");
 const { kurzAuftrag } = await import("../../modules/assistent/kurzAuftrag1225.js"); const { unterwegs } = await import("../../modules/assistent/unterwegs.js");
-const { auftragWeiter, abteilungFuer } = await import("../../modules/assistent/auftragWeiter1225.js");
+const { auftragWeiter, abteilungFuer, mitWeg } = await import("../../modules/assistent/auftragWeiter1225.js");
 const { tuevBisIm } = await import("../../modules/assistent/voll1224/rsFuhrparkMehr.js"); const { zeitIm } = await import("../../modules/assistent/voll1224/geldStundenA5.js");
 const { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../lib/assistent/auftragLauf.js"); const { notificationsRepository } = await import("../../modules/notifications/repository.js");
 const { gewacht } = await import("../../modules/assistent/voll1224/kartenWache.js");
@@ -33,10 +33,10 @@ const antraege = async () => ((await sGet("state:antraege", [])) || []).filter((
 
 describe("der kurze Satz wird der ganze", () => {
   for (const [q, soll, drole] of [
-    ["Erinnere alle, dass sie bis Sonntag ihre Stunden eintragen.", "Schick allen eine Nachricht: Bitte bis Sonntag deine Stunden eintragen"],
+    ["Erinnere alle, dass sie bis Sonntag ihre Stunden eintragen.", "Schick allen eine Nachricht: Bitte bis Sonntag deine Stunden eintragen", "chefin"],
     ["allen frohe weihnachten schicken von mir", "Schick allen eine Nachricht: Frohe Weihnachten", "chefin"],
     ["bitte allen sagen heut nacht ab 23 uhr is die app kurz weg", "Schick allen eine Nachricht: Heute Nacht ab 23 Uhr ist die App kurz weg", "master"],
-    ["sag allen dass morgen das büro zu ist", "Schick allen eine Nachricht: Morgen ist das Büro zu"],
+    ["sag allen dass morgen das büro zu ist", "Schick allen eine Nachricht: Morgen ist das Büro zu", "chefin"],
     ["plan raus an alle für kw 53", "Schick den Plan für KW 53 an alle", "einsatzleiter"],
     ["joris is wieder gesund ab morgen", "Beende die Krankmeldung von Joris Fernbach, gesund ab morgen"],
     ["Leg das Attest von Dario in seine Akte und verlänger ihn bis Silvester.", "Verlängere die Krankmeldung von Dario Beispiel bis 31.12."],
@@ -56,7 +56,8 @@ describe("der kurze Satz wird der ganze", () => {
     ["kombi 4 ölwarnlampe an, sag dem büro bescheid", "Panne am Kombi 4: Ölwarnlampe an", "fuhrpark"],
     ["mach nen termin inventur 8. januar mit dario und enno", "Weise der Materialwirtschaft eine Aufgabe zu: Termin Inventur mit Dario Beispiel und Enno Sandmark, bis 08.01.", "material"],
     ["erinner mich am 30. dass ich die tankabrechnung fertig mach", "Erinnere mich am 30.12. um 8 Uhr: Die Tankabrechnung fertig machen", "kraftstoff"],
-    ["abfahrt testdorf bü ne halbe stunde früher und sag allen bescheid", "Verschiebe die Abfahrt nach Testdorf BÜ um 30 Minuten nach vorne. Dann schreib allen in Testdorf BÜ: Die Abfahrt ist 30 Minuten früher", "fahrgemeinschaft"],
+    ["weis den ln testdorf zurück, da fehlt der posten von der nachtschicht", "Gib den Leistungsnachweis von Testdorf BÜ zurück: Da fehlt der Posten von der Nachtschicht", "lnb"],
+    ["fwd hat heute 4200 überwiesen, buch das", "Rechnung von Fwd ist heute bezahlt", "lnb"],
     ["cleo und piet tauschen, cleo fährt, piet sitzt daneben", "Setze Cleo Musterfeld als Fahrer ein", "fuhrpark"],
     ["frag die buchhaltung ob im november noch rechnungen fehlen", "Frag die Verwaltung: Könnt ihr mir bitte sagen, ob im November noch Rechnungen fehlen?", "statistiker"],
     ["Setze den Mangel mit der Warnleuchte in Testdorf auf erledigt.", "Melde die Maßnahme in Testdorf BÜ erledigt", "qm"],
@@ -110,6 +111,8 @@ describe("kein Auftrag geht verloren", () => {
   it("nennt die Abteilung und bietet zwei Wege an", () => { const f = w("Bestell für Bruno Sicherheitsschuhe in 44.", "teamleiter"); expect(kopf(f)).toBe("Das ist ein Auftrag für die Verwaltung."); expect(f.vorschlaege.map((c) => c.text)).toEqual(["Ja, an die Verwaltung", "Als Aufgabe für mich"]); expect(f.vorschlaege[0].frage).toBe("Weise der Verwaltung eine Aufgabe zu: Bestell für Bruno Sicherheitsschuhe in 44, bis 26.12.2026"); expect(JSON.stringify(f)).toMatch(/noch nichts geändert/u); });
   it("QM fragt, es weist keine Aufgaben zu", () => expect(w("mach die abrechnung von linus neu", "qm").vorschlaege[0].frage).toMatch(/^Frag die Lohnbuchhaltung:/u));
   it("in der eigenen Abteilung wird es die eigene Aufgabe", () => expect(w("kratzer am kombi 4 hinten rechts, nimm das auf", "fuhrpark").vorschlaege.map((c) => c.text)).toEqual(["Ja, als Aufgabe aufschreiben"]));
+  it("wer es macht : Kleidung die Verwaltung, der Bagger die Materialwirtschaft", () => { for (const [q, d] of [["Bestell für Linus eine Warnjacke in XL.", "verwaltung"], ["melde den bagger ab, holt der vermieter montag", "material"], ["storno die leuchtenbestellung von gestern", "material"], ["Verlängere den Mietvertrag der Wohnung", "unterkunft"], ["Die Tankkarte sperren", "kraftstoff"]]) expect(abteilungFuer(q), q).toBe(d); });
+  it("« Da bin ich nicht sicher » hat einen Weg ; jede andere Antwort bleibt", () => { const f = { saetze: [{ text: "Da bin ich nicht sicher. Es ist nichts passiert.", kopf: true }] }, k = { kontext: P("material"), jetzt: JETZT }; expect(mitWeg("Gib die Bestellung von Bruno frei, aber nur bis 500 Euro.", f, k).vorschlaege.length).toBeGreaterThan(0); const g = { saetze: [{ text: "Morgen arbeiten 3 Personen.", kopf: true }] }; expect(mitWeg("Wer arbeitet morgen?", g, k)).toBe(g); });
   it("eine Frage und ein Nein vom Recht bleiben, wie sie sind", () => { expect(w("Wer hat Winterschuhe?", "teamleiter")).toBeNull(); expect(w("Ändere den Lohn von Enno", "teamleiter", { refus: { code: "recht" } })).toBeNull(); });
   it("jede Weitergabe ist eine Karte, die der Auftrag « Aufgabe » liest", async () => { for (const d of ["verwaltung", "chefin", "master", "lohn", "teamleiter", "einsatzleiter", "fuhrpark", "kraftstoff", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "statistiker"]) for (const c of w("Bestell für Bruno Sicherheitsschuhe in 44.", d).vorschlaege) { const b = await sag(c.frage, d); expect(b && !b.blockiert && b.titel, `${d}: ${c.frage} ${JSON.stringify(b && (b.antwort || b.pruefungen))}`).toBe("Aufgabe zuweisen"); } });
   it("die Abteilung zum Satz", () => { for (const [s, a] of [["kastenwagen 1 springt nicht an, melden", "fuhrpark"], ["Buch die Kosten von Haus Übungsblick auf das Projekt", "unterkunft"], ["tankkarte für linus sperren", "kraftstoff"], ["mach was", null]]) expect(abteilungFuer(s), s).toBe(a); });

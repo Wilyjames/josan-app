@@ -40,4 +40,6 @@ DANS L'APP, au micro de la page, 15 questions du premier jeu : la bonne réponse
 
 DANS L'APP, les 15 questions neuves : 13 textes exacts. Avec bruit, 8 questions : 1 avant, 6 AN. La couche de Z0 (`gehoertRichten`) passe ensuite : sur 13 jeux, aucune phrase juste abîmée.
 
+**Troisième lot, 25.12., même clé : « Ich bin nicht sicher. Meinst du …? »** Quand la question n'est que probable (deux phrases qui sonnent presque pareil, ou un mot long entendu tout autrement), Wily ne choisit plus : deux boutons, la phrase la plus proche et la suivante, ou « Nein, wie gehört: … ». Un appui pose la question. Un ordre n'est pas concerné : il montre déjà sa carte. Sur les phrases justes, Wily demande 5 fois sur 337 sans accent, 12 fois sur 103 avec accent, 15 fois sur 69 dans le bruit. Les 5 pièges pris à tort (sur 60 écoutes, dont 30 avec bruit) reçoivent tous la question.
+
 **Pas prouvé** : la vraie voix du Chef, un vrai micro, un vrai chantier. Un accent fabriqué n'est pas un vrai accent. Encore mal entendu : « Wer kann heute einspringen? ».

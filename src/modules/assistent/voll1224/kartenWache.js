@@ -78,7 +78,7 @@ function alteLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
     const a = (x && x.args) || {}, d = a.zeit && a.zeit.datum, iso = d ? `${d.jahr || heute.slice(0, 4)}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : txt(a.iso); if (a.was !== "plane" || !iso) continue; const u = uhrzeitIm(s), l = u ? uhrzeitDort(welt, iso, a.ort) : [];
     if (l.length && !l.some((y) => y.von === u.von && y.bis === u.bis)) return { art: "zeit", text: `Die Schicht in ${txt(a.ort)} läuft am ${anzeigeTag(iso)} von ${l[0].von} bis ${l[0].bis} Uhr, nicht von ${u.von} bis ${u.bis} Uhr.` };
   }
-  if (/\b(?:sag|gib|geb)\S*\s+(?!mir\b|uns\b)[^.]*\bbescheid\b/iu.test(s) && !NACHRICHT(b) && !b.zusammen && !/nachricht|bescheid|senden an|weitergeben|aufgabe|anfrage|benachrichtig|informier|gemeldet|melden|erfährt|frage/iu.test(k)) return { art: "bescheid", text: `„${txt(b.titel)}“ würde ich eintragen, aber Bescheid bekäme dabei niemand.` };
+  if (/\b(?:sag|gib|geb)\S*\s+(?!mir\b|uns\b)[^.]*\bbescheid\b/iu.test(s) && !NACHRICHT(b) && !b.zusammen && !/nachricht|bescheid|senden an|weitergeben|aufgabe|anfrage|benachrichtig|informier|gemeldet|melden|erfährt|frage|bekommt die neue|bekommen die neue/iu.test(k)) return { art: "bescheid", text: `„${txt(b.titel)}“ würde ich eintragen, aber Bescheid bekäme dabei niemand.` };
   return null;
 }
 /** Die Karte, oder an ihrer Stelle die Rückfrage. Dieselbe Karte (dasselbe Objekt), wenn alles passt. */

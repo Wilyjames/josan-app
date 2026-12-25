@@ -23,19 +23,23 @@ for (const k of ["id", "media", "href", "rel"]) Object.defineProperty(Knoten.pro
 const seite = () => { const head = new Knoten("head"); return { head, createElement: (x) => new Knoten(x), getElementById: (id) => head.kinder.find((x) => x.id === id) || null }; };
 
 const AN = { VITE_PERF_CSS_DATEI_1223: "an" };
+import { LESER, leserSpaeter } from "../../../scripts/lib/app-teile.mjs";
 describe("l'interrupteur de build", () => {
   it("AUS, « AN », 1 ou rien : aucun plugin ; avec la feuille en deux temps : celle-ci garde la main", () => {
     for (const e of [{}, { VITE_PERF_CSS_DATEI_1223: "AN" }, { VITE_PERF_CSS_DATEI_1223: "1" }, { ...AN, VITE_PERF_CSS_KRITISCH_1221: "an" }]) { expect(cssDateiAn(e)).toBe(false); expect(cssDateiPlugin({ env: e })).toEqual([]); }
     expect(cssDateiPlugin({ env: AN })).toHaveLength(1);
   });
   it("chaque chargement de l'app attend la feuille ; un chargeur sans App.jsx arrête le build", () => {
-    for (const f of LADER) { const roh = fs.readFileSync(PFADE.racine + f, "utf8"), neu = laderUmschreiben(roh, f); const n = roh.split(/import\(\s*"\.{1,2}\/legacy\/App\.jsx"/).length - 1; expect(n).toBeGreaterThan(0); expect(neu.split("__mitAppStil(import(").length - 1).toBe(n); }
+    for (const f of LADER) { const roh = fs.readFileSync(PFADE.racine + f, "utf8"), neu = laderUmschreiben(roh, f); const n = roh.split(/import\(\s*"(?:\.{1,2}\/)+legacy\/App\.jsx"/).length - 1; expect(n).toBeGreaterThan(0); expect(neu.split("__mitAppStil(import(").length - 1).toBe(n); }
     expect(() => laderUmschreiben("const a = 1;", "/src/x.js")).toThrow(/introuvable/);
   });
   it("aucun autre fichier ne charge App.jsx à la demande", () => {
     const alle = fs.readdirSync(PFADE.racine + "/src", { recursive: true }).map(String).filter((f) => /\.jsx?$/.test(f) && !f.includes("__tests__"));
     const da = alle.filter((f) => /(?<!\/\/.*)import\(\s*"[./]*legacy\/App\.jsx"\s*\)/.test(fs.readFileSync(PFADE.racine + "/src/" + f, "utf8"))).map((f) => "/src/" + f.split("\\").join("/")).sort();
-    expect(da).toEqual([...LADER].sort());
+    // 25.12 : « Plan als PDF » de Wily prend un NOM d'App.jsx au clic, quand l'app est déjà là avec sa feuille ; ce n'est pas un chargement de l'app. Chaque lecteur de ce genre est nommé dans LESER.
+    const amKlick = da.filter((f) => LESER[f] && leserSpaeter(fs.readFileSync(PFADE.racine + f, "utf8")).length);
+    expect(amKlick).toEqual(["/src/modules/assistent/alltag1224.js"]);
+    expect(da.filter((f) => !amKlick.includes(f))).toEqual([...LADER].sort());
   });
   it("les jetons restent, la chaîne est vide ; le texte construit est celui d'aujourd'hui", async () => {
     const { css, namen } = await appStilText(); expect(css).toBe(HEUTE); const c = virtuellCode(namen); expect(c).toContain('export const css = "";'); expect(c).toMatch(/\bC\b.*FONT_STACK/); expect(() => virtuellCode(["a-b"])).toThrow(/illisible/);
