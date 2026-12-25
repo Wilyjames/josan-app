@@ -84,6 +84,6 @@ const STIMME = (() => {
   });
   addEventListener('pagehide', () => { still(); schweig(); });
   return { an, hoert, hoere, still, mikro, worte, sag: lies, schweig, antwortet,
-    /** Eine gesprochene Frage geht jetzt in die App: Dort wird auch die Antwort gesprochen, hier nicht mehr */ dran: () => { const g = !!GEFRAGT; GEFRAGT = 0; return g; }, get liest() { return SP; }, get gelesen() { return GELESEN; } };
+    /** Eine gesprochene Frage geht jetzt in die App: Dort wird auch die Antwort gesprochen, hier nicht mehr */ dran: () => { const g = !!GEFRAGT; GEFRAGT = 0; return g; }, get laeuft() { return !!L; }, get liest() { return SP; }, get gelesen() { return GELESEN; } };
 })();
 window.STIMME = STIMME;   /* für die Prüfung von außen */
