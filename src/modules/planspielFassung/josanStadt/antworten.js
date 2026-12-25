@@ -9,7 +9,7 @@ import { FRAGEN } from "../josan/zahlen.js";
 import { formen } from "./vertrag.js";
 import { stadtSprechenAn } from "../stadtSprechen/schalter.js";
 import { lesenMit } from "../stadtSprechen/frage.js";
-import { motorNamenAn, motorFrage, motorAntwort } from "../josan/motorNamen1225.js";
+import { schirmVonSelbst } from "../../../lib/assistent/antwortZuerst1225.js"; import { motorNamenAn, motorFrage, motorAntwort } from "../josan/motorNamen1225.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), berlin = (ms) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 const auf = async (t, entpacken) => { if (typeof t !== "string") return t || null; try { return JSON.parse(/^\s*\{/.test(t) ? t : await entpacken(t)); } catch { return null; } };
@@ -48,5 +48,6 @@ export async function stadtAntwort({ text, fall = null }, b, rechne, { jetzt = D
   if (z && f.zeig && (typeof f.zeig.fall === "string" || typeof f.zeig.haus === "string")) z.zeig = f.zeig.fall ? { fall: f.zeig.fall } : { haus: f.zeig.haus };
   // « Was wäre, wenn … fehlt? » EST la demande de jouer : la ville pose la panne elle-même dans « Was wäre wenn? » (une simulation, rien n'est écrit). Clé éteinte : le bouton d'hier, rien de plus.
   const aus = q.art === "wenn" && stadtSprechenAn() ? L(z && z.knoepfe).map((k) => k.ziel && k.ziel.ausfall).find(Boolean) : null; if (aus) z.zeig = { ausfall: { wie: aus.wie, name: aus.name } };
+  if (z && z.zeig && !/(?:^|\s)zeig/iu.test(text) && !schirmVonSelbst(text)) delete z.zeig;   // Chef 25.12 : auf eine Frage geht die Stadt nirgends von selbst hin ; der Knopf steht unter der Antwort
   return z;
 }

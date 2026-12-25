@@ -43,7 +43,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; garde nurLesen SchichtFahrgemeinschaft.jsx:26) ; la porte exige d'être passager (fahrgemeinschaft/repository.js:1252 fgIstDabei)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1271", "quoi": "fg-empfang → ma:<Fahrer> (Zusage du passager)", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1262", "quoi": "empfang_bestaetigt", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1277", "quoi": "fg-empfang → ma:<Fahrer> (Zusage du passager)", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1268", "quoi": "empfang_bestaetigt", "devrait": false}],
       "doutes": "Monté par MaPlan (repli MQ2.plan aus, slot fahrgemeinschaft) ; le Plan palette a sa propre copie (maDesign2.fgIchKomme)."
     },
     {
@@ -58,7 +58,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; garde nurLesen SchichtFahrgemeinschaft.jsx:31)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "Fahrgemeinschaft-Problem (passagier_offen) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1610", "quoi": "Fahrgemeinschaft-Problem (passagier_offen) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
       "doutes": "Motif obligatoire (frage pflicht). La Schicht n'est pas touchée, seulement la voiture."
     },
     {
@@ -73,7 +73,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; garde nurLesen SchichtFahrgemeinschaft.jsx:40)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "Fahrgemeinschaft-Problem (sonstiges) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1598", "quoi": "problem_gemeldet", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1610", "quoi": "Fahrgemeinschaft-Problem (sonstiges) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "problem_gemeldet", "devrait": false}],
       "doutes": ""
     },
     {
@@ -508,7 +508,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + Plan.jsx:492 (nurLesen)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1271", "quoi": "fg-empfang → ma:<Fahrer>", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1277", "quoi": "fg-empfang → ma:<Fahrer>", "devrait": false}],
       "doutes": "Copie de maHeute.fgIchKomme (même porte)."
     },
     {
@@ -523,7 +523,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + Plan.jsx:492",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "passagier_offen → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1610", "quoi": "passagier_offen → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
       "doutes": ""
     },
     {
@@ -538,7 +538,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + Plan.jsx:492",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "sonstiges → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1610", "quoi": "sonstiges → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
       "doutes": ""
     },
     {

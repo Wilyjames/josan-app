@@ -33,7 +33,7 @@ import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbs
 import { hakenStand, reaktionenListe, zitatBauen, tagUndZeit } from "../modern.js";
 import { teamZitatVon, zitateEinmischen } from "../../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message d'Alle ou d'un groupe
 import { useSichtbar, useMinute, feldHoehe } from "../hooks.js";
-import { dispoGruppeRepository, gruppeInfo, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
+import { dispoGruppeRepository, gruppeInhalt, gruppeInfo, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
 import { useDispoGruppe, gruppeAnkuendigen, gruppeLaden } from "../gruppeSpeicher.js"; import { josanVomKopf } from "./josanKopf.js"; import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { teamServer } from "../../chat/teamRechte.js";
 import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../../chat/alleKanal.js"; import { alleTestkontoAn, alleTestkontoSperre, alleSendeFehler } from "../../chat/alleTestkonto.js";   /* 18.11 HOTFIX Alle/Testkonto (team:alle_testkonto_hinweis, AUS) */ import GeburtstagKarte from "../../chat/components/GeburtstagKarte.jsx"; import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag as berlinTagKurz, schonGratuliert, feierTexte } from "../../chat/geburtstagFeier.js"; import { glueckwunschSelbstAn, vorschlag as gebVorschlag, andereVorschlaege, fokusAmEnde, vorschlaegeZeigen } from "../../chat/geburtstagSelbst.js";   /* 19.11 HOTFIX (Proprietaire) : le vœu s'écrit soi-même (chat:glueckwunsch_selbst_1119, AUS) */
@@ -55,9 +55,10 @@ import { useAnschlaege } from "../../anschlaege/hooks.js";
 import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, AufgabenPanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx"; import MarkierenEintrag from "./MarkierenEintrag.jsx"; import BlasenMenue from "./BlasenMenue.jsx"; import { langDruck } from "./langDruck.js";
 import { antragZuEntscheiden, mitteilungenDesFadens, antragFuerMich, antragFokus, antraegeSichtbar, ANTR_SCHALTER, antraegeNurEigene, antraegeEigene } from "./kommRubriken.js"; import { ALLE_SEHEN_SCHALTER, antraegeHeuteSichtbar, antraegeFuerAlle, postAbteilungEigene, postNurAnsichtGrund } from "./alleSehen.js"; import { schalterAn as karteAn } from "../../../lib/schalterKarte.js";   /* 17.11 komm:alle_sehen (AUS) — lue par le lecteur pur : la même carte que backendFlag y pose */
 import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
+import { ortVon, anhangSenden, anhangFehlerText, useTeamAnhaenge, ohneDateiname, textFuerDatei } from "../../chat/teamAnhang1225.js"; import TeamAnhang from "../../chat/components/TeamAnhang.jsx";   // 25.12 HOTFIX : photo et document dans un groupe
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js"; import { dmTerminFaden } from "../../tagesbericht/zielgespraechTermin.js";   // Termin du Zielgespräch (k97p R5, clé tagesbericht:zielgespraech_termin ; AUS : rien lu)
 import { teamPushHinweisSichtbar } from "../modern.js"; import { tagesberichtDialogAn } from "../../tagesbericht/schalter.js"; import { b4DmFaden, b4TermineLesen } from "./b4Termine.js";   /* couture jeton R1 : la clé du patch B4-3 */
-import { teamNamen, nameFuer, volleNamenFuerInfo, gruppeMitNamen, nameJeAdresse, volleMitProfilen, besserName, nameGuete } from "./teamNamen.js"; import { nachrichtBearbeiten, bearbeitbar, bearbeitenFehler, textVon, MAX_ZEICHEN } from "./nachrichtBearbeiten.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
+import { teamNamen, nameFuer, volleNamenFuerInfo, gruppeMitNamen, nameJeAdresse, volleMitProfilen, besserName, nameGuete } from "./teamNamen.js"; import { chatFrageStellen, kannWily } from "../../wilyChat1225/post.js"; import { nachrichtBearbeiten, bearbeitbar, bearbeitenFehler, textVon, MAX_ZEICHEN } from "./nachrichtBearbeiten.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
 import { frage } from "../../../lib/frage.js"; import { fixGros3An, postMaFinden, kontoSchluessel, blasenName } from "../../../lib/fixGros31208.js";   /* M3 08.12 : projekte:fix_gros3_1208 (AUS = comme avant), même ligne */
 import { maFaedenListe, maIdAus, maSuche, maZeilenId, msgsZielInChats, maGelesen } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import { maNachrichtWeg } from "../../notifications/maNachrichtGlocke.js"; import OhneAntwort from "./OhneAntwort.jsx"; import { useOhneAntwort } from "./ohneAntwortHook.js"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
@@ -70,7 +71,7 @@ const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypt
 const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));
 
 /** La conversation : en-tête (chead), épinglé, messages, saisie (comp) — le gabarit de renderChat. */
-const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur im Speicher ; geleert, wenn Team sich schließt */ function Gespraech({ vorlage = null, oben = null, onProfil = null, fotoVon = null, onBearbeiten = null, bearbeitenMax = 4000, zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null, onVerwalten = null, onAudio = null, bestOk = false, zitatOk = false, zitatVon = zitatBauen, onRuecknahme = null, onAlsAufgabe = null, fuerMichOk = false, kopfMehr = [], onLoeschen = null, onEntfernen = null, onKopieren = null, onWeiterleiten = null, onInfo = null }) {
+const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur im Speicher ; geleert, wenn Team sich schließt */ function Gespraech({ vorlage = null, oben = null, onProfil = null, fotoVon = null, onBearbeiten = null, bearbeitenMax = 4000, zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null, onVerwalten = null, onAudio = null, bestOk = false, zitatOk = false, zitatVon = zitatBauen, onRuecknahme = null, onAlsAufgabe = null, fuerMichOk = false, kopfMehr = [], onLoeschen = null, onEntfernen = null, onKopieren = null, onWeiterleiten = null, onInfo = null, onWily = null }) {
   const [kopfMenue, setKopfMenue] = useState(null);
   const [attMenue, setAttMenue] = useState(null);   // E8 : le ＋ de la saisie (attachMenu de la palette) — Dokument · Anforderung an Mitarbeiter   // B7 : l'ancre du ⋮ de l'en-tête (headMenu de la palette)
   const [typ, setTyp] = useState("msg");
@@ -202,7 +203,7 @@ const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur 
         {eintraege.map((e, i) => e.tag
           ? <div key={"t" + i} className="daypill">{tt(e.tag)}</div>
           : [i === erstNeu && <div key={"u" + i} className="unreadbar" data-anker="team.ungelesen"><span>{nNeu + " " + tt(nNeu === 1 ? "ungelesene Nachricht" : "ungelesene Nachrichten")}</span></div>, <Blase key={e.m.id || i} e={e} nurLesen={!kannSchreiben} toast={toast} istGruppe={istGruppe} busy={busy} onReagieren={onReagieren} onAntwort={onAntwort} onErledigt={onErledigt} onAnheften={onAnheften} onZusagen={onZusagen} angeheftet={!!pin && pin.id === e.m.id} onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde}
-              reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} onZitieren={zitatOk && kannSchreiben ? (roh) => { const z = zitatVon(roh); if (!z) return; setZitat(z); if (taRef.current) taRef.current.focus(); } : null} zitatVon={zitatVon} onRuecknahme={onRuecknahme} onLoeschen={kannSchreiben ? onLoeschen : null} onEntfernen={onEntfernen} onKopieren={onKopieren} onWeiterleiten={onWeiterleiten} onInfo={onInfo} onProfil={onProfil} fotoVon={fotoVon} onBearbeiten={onBearbeiten && kannSchreiben ? (roh) => { setBearb({ roh, alt: textVon(roh), entwurf: bearb ? bearb.entwurf : text }); setZitat(null); setTyp("msg"); setText(textVon(roh)); setTimeout(() => { const t = taRef.current; if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); grow(); } }, 0); } : null} onAlsAufgabe={onAlsAufgabe} quellen={quellen} />])}
+              reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} onZitieren={zitatOk && kannSchreiben ? (roh) => { const z = zitatVon(roh); if (!z) return; setZitat(z); if (taRef.current) taRef.current.focus(); } : null} zitatVon={zitatVon} onRuecknahme={onRuecknahme} onLoeschen={kannSchreiben ? onLoeschen : null} onEntfernen={onEntfernen} onKopieren={onKopieren} onWeiterleiten={onWeiterleiten} onInfo={onInfo} onProfil={onProfil} fotoVon={fotoVon} onBearbeiten={onBearbeiten && kannSchreiben ? (roh) => { setBearb({ roh, alt: textVon(roh), entwurf: bearb ? bearb.entwurf : text }); setZitat(null); setTyp("msg"); setText(textVon(roh)); setTimeout(() => { const t = taRef.current; if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); grow(); } }, 0); } : null} onAlsAufgabe={onAlsAufgabe} onWily={onWily ? (m) => onWily(m, eintraege, kannSchreiben && !sperre) : null} quellen={quellen} />])}
         {oben}   {/* 10.11 KOMM-12 : la carte d'anniversaire, sous les derniers messages (le fil s'ouvre en bas) */}
       </div>
       <button className="down" id="down" ref={downRef} aria-label={tt("Nach unten")} hidden={unten} onClick={() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }}><Ic n="down" /></button>
@@ -260,7 +261,7 @@ function Reich({ text }) {
 }
 
 /** Une bulle : le gabarit de msgHtml (sender, label, txt, subl, meta, qr, reacts). */
-function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOffen, onReaktMenu, onAnheften = null, onZusagen = null, angeheftet = false, onAbstimmen = null, onUmfrageEnde = null, nurLesen = true, toast = null, onZitieren = null, zitatVon = zitatBauen, onRuecknahme = null, onAlsAufgabe = null, quellen = null, onLoeschen = null, onEntfernen = null, onKopieren = null, onWeiterleiten = null, onInfo = null, onBearbeiten = null, onProfil = null, fotoVon = null }) {
+function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOffen, onReaktMenu, onAnheften = null, onZusagen = null, angeheftet = false, onAbstimmen = null, onUmfrageEnde = null, nurLesen = true, toast = null, onZitieren = null, zitatVon = zitatBauen, onRuecknahme = null, onAlsAufgabe = null, quellen = null, onLoeschen = null, onEntfernen = null, onKopieren = null, onWeiterleiten = null, onInfo = null, onBearbeiten = null, onProfil = null, fotoVon = null, onWily = null }) {
   const { m, mein, first } = e;
   const profilZu = !mein && istGruppe && onProfil ? onProfil(m) : null;
   const senderFoto = !mein && istGruppe && fotoVon ? fotoVon(m) : null;   // HOTFIX 10.11 : la photo du profil de l'app   // HOTFIX 10.11 (Proprietaire) : le nom dans un groupe mène à son profil
@@ -281,7 +282,7 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
           ? <button type="button" className="sender km-sender-link" style={{ "--nc": m.nc }} onClick={profilZu} title={tt("Profil öffnen")} data-anker="team.sender.profil">{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</button>
           : <div className="sender" style={{ "--nc": m.nc }}>{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</div>)}
         {(ty !== "msg" || m.dringend) && <div className="label">{ty !== "msg" && <><Ic n={TY[ty].i} />{tt(TY[ty].l)}</>}{m.dringend && <span className="urg">{ty !== "msg" ? "· " : ""}{tt("Dringend")}</span>}</div>}
-        {m.roh && m.roh.zitat && <div className="km-zitat" data-anker="team.zitat" data-weg={m.roh.zitat.weg ? "ja" : undefined}><b>{m.roh.zitat.name}</b><span>{m.roh.zitat.weg ? tt(m.roh.zitat.text) : m.roh.zitat.text}</span></div>}{m.datei && <KommAnhang dateiId={m.roh && m.roh.dateiId} name={m.datei.name} ext={m.datei.ext} toast={toast}><Ic n="dl" /></KommAnhang>}{m.roh && m.roh.art === "audio" && m.roh.audio && <KommAudioBlase audio={m.roh.audio} />}
+        {m.roh && m.roh.zitat && <div className="km-zitat" data-anker="team.zitat" data-weg={m.roh.zitat.weg ? "ja" : undefined}><b>{m.roh.zitat.name}</b><span>{m.roh.zitat.weg ? tt(m.roh.zitat.text) : m.roh.zitat.text}</span></div>}{m.datei && <KommAnhang dateiId={m.roh && m.roh.dateiId} name={m.datei.name} ext={m.datei.ext} toast={toast}><Ic n="dl" /></KommAnhang>}{m.anhang && !m.zurueckgezogen && <TeamAnhang ort={m.anhang.ort} id={m.id} a={m.anhang} toast={toast} />}{m.roh && m.roh.art === "audio" && m.roh.audio && <KommAudioBlase audio={m.roh.audio} />}
         {m.event && <div className="event"><span className="cal"><b>{m.event.monat}</b><span>{m.event.tag}</span></span><span className="t"><b>{m.event.titel}</b><small>{m.event.zeile}</small><br /><small>{m.event.zusagen}</small></span></div>}
         {m.verweis && !m.text && <VerweisKnopf v={m.verweis} quellen={quellen} />}
         {ty === "task" && !mein
@@ -304,9 +305,9 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
         {reacts.length > 0 && <div className="reacts">{reacts.map((r) => <button key={r.emoji} type="button" title={r.namen && r.namen.length ? r.namen.join(", ") : undefined} onClick={() => onReagieren && onReagieren(m.roh, r.emoji)}>{r.emoji}</button>)}{summe > 1 && <b>{summe}</b>}</div>}
       </div>
       {onReagieren && <button type="button" className="react-btn" aria-label={tt("Reagieren")} onClick={onReaktMenu}><Ic n="smile" /></button>}
-      {reaktOffen && (onReagieren || onZitieren || (onAnheften && !m.event)) && <BlasenMenue onZu={onReaktMenu}>
+      {reaktOffen && (onReagieren || onZitieren || (onAnheften && !m.event) || onWily) && <BlasenMenue onZu={onReaktMenu}>
         {onReagieren && <div className="rx">{QUICK.map((x) => <button key={x} type="button" onClick={() => { onReagieren(m.roh, x); onReaktMenu(); }}>{x}</button>)}</div>}
-        {onAnheften && !m.event && !m.poll && <button type="button" className="mi" onClick={() => { onAnheften(m.roh, !angeheftet); onReaktMenu(); }} data-anker="team.anheften"><Ic n="pin" />{tt(angeheftet ? "Lösen" : "Anheften")}</button>}{onZitieren && m.roh && !m.zurueckgezogen && zitatVon(m.roh) && <button type="button" className="mi" onClick={() => { onZitieren(m.roh); onReaktMenu(); }} data-anker="team.antworten"><Ic n="reply" />{tt("Antworten")}</button>}{onBearbeiten && mein && m.bearbeitbar && m.roh && <button type="button" className="mi" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => { onBearbeiten(m.roh); onReaktMenu(); }} data-anker="team.bearbeiten"><Ic n="edit" />{tt("Bearbeiten")}</button>}{onAlsAufgabe && !mein && m.roh && (q2An() ? alsAufgabeMoeglich(m.roh, { mein }) : m.roh.art === "empfehlung" && !(m.roh.aufgabe && m.roh.aufgabe.id)) && <button type="button" className="mi" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => { onAlsAufgabe(m.roh); onReaktMenu(); }} data-anker="team.als-aufgabe"><Ic n="plus" />{tt("Als Aufgabe übernehmen")}</button>}{onRuecknahme && mein && m.roh && !m.poll && !m.event && !m.zurueckgezogen && <Ruecknahme busy={busy} onOk={(grund) => onRuecknahme(m.roh, grund).then((ok) => { if (ok) onReaktMenu(); })} />}{onLoeschen && mein && m.roh && !m.poll && !m.event && !m.zurueckgezogen && <button type="button" className="mi" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={async () => { onReaktMenu(); if (await bestaetigt("Diese Nachricht für alle löschen?")) onLoeschen(m.roh); }} data-anker="team.loeschen"><Ic n="trash" />{tt("Für alle löschen")}</button>}{onEntfernen && !mein && m.roh && !m.poll && !m.event && !m.zurueckgezogen && <LeitungEntfernen busy={busy} onOk={(grund) => onEntfernen(m.roh, grund).then((ok) => { if (ok) onReaktMenu(); })} />}{m.roh && !m.zurueckgezogen && weiterQuelle(m.roh) && onKopieren && <button type="button" className="mi" onClick={() => { onKopieren(m.roh); onReaktMenu(); }} data-anker="team.kopieren"><Ic n="copy" />{tt("Kopieren")}</button>}{m.roh && !m.zurueckgezogen && weiterQuelle(m.roh) && onWeiterleiten && <button type="button" className="mi" onClick={() => { onWeiterleiten(m.roh); onReaktMenu(); }} data-anker="team.weiterleiten"><Ic n="fwd" />{tt("Weiterleiten")}</button>}{onInfo && mein && m.roh && !m.poll && !m.event && !m.zurueckgezogen && <button type="button" className="mi" onClick={() => { onInfo(m.roh); onReaktMenu(); }} data-anker="team.info"><Ic n="info" />{tt("Info")}</button>}<MarkierenEintrag roh={m.roh} nurLesen={nurLesen} onFertig={onReaktMenu} toast={toast} /></BlasenMenue>}
+        {onWily && kannWily(m, mein) && <button type="button" className="mi" onClick={() => { onWily(m); onReaktMenu(); }} data-anker="team.wily-beauftragen"><JosanMarke />{tt("Wily damit beauftragen")}</button>}{onAnheften && !m.event && !m.poll && <button type="button" className="mi" onClick={() => { onAnheften(m.roh, !angeheftet); onReaktMenu(); }} data-anker="team.anheften"><Ic n="pin" />{tt(angeheftet ? "Lösen" : "Anheften")}</button>}{onZitieren && m.roh && !m.zurueckgezogen && zitatVon(m.roh) && <button type="button" className="mi" onClick={() => { onZitieren(m.roh); onReaktMenu(); }} data-anker="team.antworten"><Ic n="reply" />{tt("Antworten")}</button>}{onBearbeiten && mein && m.bearbeitbar && m.roh && <button type="button" className="mi" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => { onBearbeiten(m.roh); onReaktMenu(); }} data-anker="team.bearbeiten"><Ic n="edit" />{tt("Bearbeiten")}</button>}{onAlsAufgabe && !mein && m.roh && (q2An() ? alsAufgabeMoeglich(m.roh, { mein }) : m.roh.art === "empfehlung" && !(m.roh.aufgabe && m.roh.aufgabe.id)) && <button type="button" className="mi" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => { onAlsAufgabe(m.roh); onReaktMenu(); }} data-anker="team.als-aufgabe"><Ic n="plus" />{tt("Als Aufgabe übernehmen")}</button>}{onRuecknahme && mein && m.roh && !m.poll && !m.event && !m.zurueckgezogen && <Ruecknahme busy={busy} onOk={(grund) => onRuecknahme(m.roh, grund).then((ok) => { if (ok) onReaktMenu(); })} />}{onLoeschen && mein && m.roh && !m.poll && !m.event && !m.zurueckgezogen && <button type="button" className="mi" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={async () => { onReaktMenu(); if (await bestaetigt("Diese Nachricht für alle löschen?")) onLoeschen(m.roh); }} data-anker="team.loeschen"><Ic n="trash" />{tt("Für alle löschen")}</button>}{onEntfernen && !mein && m.roh && !m.poll && !m.event && !m.zurueckgezogen && <LeitungEntfernen busy={busy} onOk={(grund) => onEntfernen(m.roh, grund).then((ok) => { if (ok) onReaktMenu(); })} />}{m.roh && !m.zurueckgezogen && weiterQuelle(m.roh) && onKopieren && <button type="button" className="mi" onClick={() => { onKopieren(m.roh); onReaktMenu(); }} data-anker="team.kopieren"><Ic n="copy" />{tt("Kopieren")}</button>}{m.roh && !m.zurueckgezogen && weiterQuelle(m.roh) && onWeiterleiten && <button type="button" className="mi" onClick={() => { onWeiterleiten(m.roh); onReaktMenu(); }} data-anker="team.weiterleiten"><Ic n="fwd" />{tt("Weiterleiten")}</button>}{onInfo && mein && m.roh && !m.poll && !m.event && !m.zurueckgezogen && <button type="button" className="mi" onClick={() => { onInfo(m.roh); onReaktMenu(); }} data-anker="team.info"><Ic n="info" />{tt("Info")}</button>}<MarkierenEintrag roh={m.roh} nurLesen={nurLesen} onFertig={onReaktMenu} toast={toast} /></BlasenMenue>}
     </div>);
 }
 
@@ -754,9 +755,11 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     return () => { weg = true; };
   }, [bearbSchluessel, bearbZahl, bearbNeu]);   // eslint-disable-line react-hooks/exhaustive-deps -- bearbQuelle et gId sont dans la clé
   const bK = bearbKarte.quelle === bearbSchluessel ? bearbKarte.karte : {};
+  const anhOrt = ortVon({ team: cur === FIX.team, alle: cur === FIX.alle, gruppe: gId || "" });
+  const anhKarte = useTeamAnhaenge(anhOrt, bearbZahl);
   const ansichtE = eintraege.map((e) => {
     if (e.tag) return e;
-    const m0 = e.m._d || e.m, lt = bearbQuelle ? nachrichtBearbeiten.lokalerText(bearbQuelle, m0.id) : null;
+    const mA = e.m._d || e.m, anh = anhOrt && mA.id ? anhKarte[mA.id] : null, m0 = anh ? { ...mA, anhang: { ...anh, ort: anhOrt }, text: ohneDateiname(mA.text, anh) } : mA, lt = bearbQuelle ? nachrichtBearbeiten.lokalerText(bearbQuelle, m0.id) : null;
     const m = { ...m0, ...(lt != null ? { text: lt } : {}), bearbeitet: !!(m0.id && bK[m0.id]),
       bearbeitbar: !!bearbQuelle && bearbeitbar(lt != null && m0.roh ? { ...m0.roh, text: lt } : m0.roh, { mein: !!e.mein, jetzt }) };
     return { ...e, m: lt != null && m.roh ? { ...m, roh: { ...m.roh, text: lt } } : m };
@@ -828,6 +831,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
 
   const gruppeId = useRef({ id: null, schluessel: null });
   const alleId = useRef({ id: null, schluessel: null }); const gSendeId = useRef({ id: null, schluessel: null }); const dmSendeId = useRef({ id: null, schluessel: null });   // audit2 F1 : un envoi rejoué après une réponse perdue garde SON id (groupe team, fil 1:1), comme Ganzes Team et Alle
+  const dateiZeichen = (f) => [f.name, f.size, f.lastModified];
+  const anhangMit = (ort, id, inhalt, f, alsText) => anhangSenden(ort, id, inhalt, f, alsText).catch((e) => { const w = anhangFehlerText(e); if (w) throw new Error(w); throw e; });
   const onSenden = async ({ typ, text, dringend, due, verweis, datei, antworten = null, best = false, zitat = null, zeit = "", fuerMich = false }) => {
     const art = TY[typ].art;
     if (art === "verweis" && !verweis) { if (toast) toast(tt("Verweis wählen"), "warn"); return false; }
@@ -837,21 +842,29 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (cur === FIX.team) {
       const eingabe = { text: art === "empfehlung" ? rest.join("\n").trim() : text, art, titel: art === "empfehlung" ? titel : "", verweis: art === "verweis" ? verweis : null, zitat: zitat || null, dringend: !!dringend };
       return mit(async () => {
-        await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);
+        if (datei) { const mitText = { ...eingabe, text: eingabe.text || (art === "empfehlung" ? "" : textFuerDatei(datei)) }, id = stabileId(gruppeId.current, [eingabe, dateiZeichen(datei)], neueId); await anhangMit("dispo", id, gruppeInhalt(mitText), datei, () => dispoGruppeRepository.senden(meinIch, id, mitText)); }
+        else await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);
         gruppeId.current.id = null; gruppeAnkuendigen(); await gruppeLaden();
       }, "Nicht gesendet");
     }
     if (cur === FIX.alle) {
-      const t = alleKanalText(text);
+      const t = alleKanalText(text || (datei ? textFuerDatei(datei) : ""));
       if (!t) { if (toast) toast(tt("Nachricht zu lang"), "warn"); return false; }
-      const geb = gebAktiv(), aId = geb ? geb.id : stabileId(alleId.current, [t, art, due, !!dringend, zitat && zitat.id], neueAlleId);   /* 19.11 HOTFIX : le vœu écrit depuis la carte porte l'id geb-… */   // 11.11 (Audit K9) : die Id hängt am Inhalt — ein GEÄNDERTER Text nach einem Fehlversuch ist eine neue Nachricht
+      const geb = gebAktiv(), aId = geb ? geb.id : stabileId(alleId.current, [t, art, due, !!dringend, zitat && zitat.id, ...(datei ? [dateiZeichen(datei)] : [])], neueAlleId);   /* 19.11 HOTFIX : le vœu écrit depuis la carte porte l'id geb-… */   // 11.11 (Audit K9) : die Id hängt am Inhalt — ein GEÄNDERTER Text nach einem Fehlversuch ist eine neue Nachricht
       const wie = alleTyp ? { art: art === "erinnerung" ? "erinnerung" : "nachricht", frist: art === "erinnerung" ? faelligAus(due, jetzt) : "", dringend: !!dringend } : {};
       const server = { alleSenden: (id, tx) => kommServer.alleSenden(id, { ...alleInhalt(tx, wie), ...(zitat && zitat.id ? { zitat: zitat.id } : {}) }, { nurLesen }).catch((e) => { throw alleSendeFehler(e, { an: alleTkAn, email: ich.email }); }) };
+      if (datei) return mit(async () => { await anhangMit("alle", aId, { ...alleInhalt(t, wie), ...(zitat && zitat.id ? { zitat: zitat.id } : {}) }, datei, () => alleSendenSchritt({ server, zustand: alleZ, text: t, id: aId })); if (geb) setGebEntw(null); else alleId.current.id = null; await alleLaden(); }, "Die Nachricht konnte nicht gesendet werden.");
       return mit(async () => { const r = await alleSendenSchritt({ server, zustand: alleZ, text: t, id: aId }); if (r.gesendet) { if (geb) setGebEntw(null); else alleId.current.id = null; await alleLaden(); } }, "Die Nachricht konnte nicht gesendet werden.");
     }
     if (gId) {
-      const t = gruppenText(text);
+      const t = gruppenText(text || (datei ? textFuerDatei(datei) : ""));
       if (!t) { if (toast) toast(tt("Nachricht zu lang"), "warn"); return false; }
+      if (datei) return mit(async () => {
+        const g0 = gOffen && gOffen.id === gId ? gOffen : null, id = stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend, dateiZeichen(datei)], neueGruppenNachrichtId);
+        const b = !!best && darfBestaetigungVerlangen(g0), z = zitat && zitat.id ? zitat.id : null, d = gruppeDringendOk(g0) && !!dringend;
+        await anhangMit("gruppe:" + gId, id, { text: t, ...(z ? { zitat: z } : {}), ...(b ? { bestaetigung: true } : {}), ...(d ? { dringend: true } : {}) }, datei, () => gruppenServer.senden(gId, id, t, b, z, d));
+        gSendeId.current.id = null; await gOeffnen(gId); await gLaden();
+      }, "Nicht gesendet");
       return mit(async () => { await gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null), zitat && zitat.id ? zitat.id : null, gruppeDringendOk(gOffen && gOffen.id === gId ? gOffen : null) && !!dringend); gSendeId.current.id = null; await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
     }
     if (!kollege) return false;
@@ -929,18 +942,26 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       } catch (e) { if (toast) toast((e && e.code === "22023") ? tt("Diese Nachricht wurde zurückgezogen") : tt("Info gerade nicht verfügbar"), "err"); }
     } : null;
   const onKopieren = (roh) => { const t = weiterQuelle(roh); if (!t) return; try { navigator.clipboard.writeText(t).then(() => { if (toast) toast(tt("Kopiert")); }, () => { if (toast) toast(tt("Kopieren nicht möglich"), "err"); }); } catch { if (toast) toast(tt("Kopieren nicht möglich"), "err"); } };
+  // ein Text an EINEN Chat, auf seinem gewöhnlichen Weg ; auch « Wily damit beauftragen » schreibt sein Ergebnis so (team:wily_aus_chat_1225)
+  const anZiel = async (zid, t) => {
+    if (zid === FIX.team) { await dispoGruppeRepository.senden(meinIch, neueId(), { text: t, art: "nachricht", titel: "", verweis: null, zitat: null }); gruppeAnkuendigen(); }
+    else if (zid === FIX.alle) await kommServer.alleSenden(neueAlleId(), alleInhalt(alleKanalText(t), {}), { nurLesen });
+    else if (zid.startsWith("g:")) await gruppenServer.senden(zid.slice(2), neueGruppenNachrichtId(), gruppenText(t), false, null);
+    else if (zid.startsWith("dm:")) {
+      const k = personen.find((p) => p.email === zid.slice(3)); if (!k) throw new Error("Kontakt unbekannt");
+      const r = await dispoNachrichtenRepository.senden({ id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name, an: [{ email: k.email, id: k.id }], text: t, art: "nachricht", titel: "", bezug: null, antworten: null, faellig: "", verweis: null, sichtbarAb: "", dringend: false, kontext: "" });
+      if (r && r.liste) onListe(r.liste);
+    } else throw new Error("In diesen Chat wird hier nicht geschrieben");
+  };
+  const wilyBeauftragen = (m, l, darf) => {
+    const chat = cur, i = l.findIndex((x) => x.m && x.m.id === m.id), vorher = l.slice(Math.max(0, i - 12), i).filter((x) => x.m && !x.m.zurueckgezogen && x.m.text).map((x) => ({ text: weiterQuelle(x.m.roh) || x.m.text, von: x.m.name || "", am: x.m.ts || null }));
+    if (!chatFrageStellen({ text: weiterQuelle(m.roh) || m.text, von: m.name || (kollege && kollege.name) || "", am: m.ts || null, vorher, chat: (zeile && zeile.titel) || "", ...(chat === FIX.alle ? { mitarbeiter: "" } : {}), senden: darf ? async (t) => { await anZiel(chat, t); await Promise.all([gruppeLaden(), alleLaden(), gLaden()].map((x) => Promise.resolve(x).catch(() => null))); if (chat.startsWith("g:")) await gOeffnen(chat.slice(2)).catch(() => null); return true; } : null }) && toast) toast(tt("Wily ist gerade nicht geladen. Versuch es gleich noch einmal."), "warn");
+  };
   const weiterSenden = async (ziele) => {
     const t = weiterText(weiter); let ok = 0;
     for (const zid of ziele) {
       try {
-        if (zid === FIX.team) { await dispoGruppeRepository.senden(meinIch, neueId(), { text: t, art: "nachricht", titel: "", verweis: null, zitat: null }); gruppeAnkuendigen(); }
-        else if (zid === FIX.alle) await kommServer.alleSenden(neueAlleId(), alleInhalt(alleKanalText(t), {}), { nurLesen });
-        else if (zid.startsWith("g:")) await gruppenServer.senden(zid.slice(2), neueGruppenNachrichtId(), gruppenText(t), false, null);
-        else if (zid.startsWith("dm:")) {
-          const k = personen.find((p) => p.email === zid.slice(3)); if (!k) throw new Error("Kontakt unbekannt");
-          const r = await dispoNachrichtenRepository.senden({ id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name, an: [{ email: k.email, id: k.id }], text: t, art: "nachricht", titel: "", bezug: null, antworten: null, faellig: "", verweis: null, sichtbarAb: "", dringend: false, kontext: "" });
-          if (r && r.liste) onListe(r.liste);
-        }
+        await anZiel(zid, t);
         ok++;
       } catch (e) { console.warn("[komm] Weiterleiten", zid, e); }
     }
@@ -1238,7 +1259,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
                 pin={pin} onAnheften={onAnheften} onZusagen={onZusagen} toast={toast}
                 dringendOk={cur === FIX.alle ? alleTyp : gId ? gruppeDringendOk(gOffen && gOffen.id === gId ? gOffen : null) : true} zitatOk={!nurLesen && (cur === FIX.team || !!kollege || (cur === FIX.alle && alleZ.darfSchreiben) || !!gId)} zitatVon={cur === FIX.alle || gId ? teamZitatVon : zitatBauen} fuerMichOk={!!kollege} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} bestOk={!!gId && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null)} onReagieren={gId || cur === FIX.archiv ? null : cur === FIX.alle && (nurLesen || alleReakt === null) ? null : onReagieren}
                 onRechts={setRechts} onSchliessen={() => { setRechts(""); setCur(""); setAnsicht("list"); }} mobil={mobil}
-                onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} kopfKnopf={kopfKnopf("faden")} onAnforderung={onAnforderung} onVerwalten={gruppeVerwalten} kopfMehr={[...kopfMehr, archivPunkt(zeile)].filter(Boolean)} onLoeschen={onLoeschen} onEntfernen={onEntfernen} onKopieren={onKopieren} onWeiterleiten={nurLesen ? null : (roh) => setWeiter(weiterQuelle(roh))} onInfo={nachrichtInfo} />
+                onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} kopfKnopf={kopfKnopf("faden")} onAnforderung={onAnforderung} onVerwalten={gruppeVerwalten} kopfMehr={[...kopfMehr, archivPunkt(zeile)].filter(Boolean)} onLoeschen={onLoeschen} onEntfernen={onEntfernen} onKopieren={onKopieren} onWeiterleiten={nurLesen ? null : (roh) => setWeiter(weiterQuelle(roh))} onInfo={nachrichtInfo} onWily={nurLesen ? null : wilyBeauftragen} />
               : <div className="welcome"><Ic n="chats" /><b>{tt("Team")}</b><span>{tt("Wähle einen Chat aus.")}</span></div>}
           </main>{/* UN SEUL portail (banc n301 ④) pour les DEUX fenêtres de gestion d'un groupe : celle d'un groupe de Team
               (membres compris) et, KOMM-12, celle de « Ganzes Team » — le groupe Dispo, qui n'a pas de liste de

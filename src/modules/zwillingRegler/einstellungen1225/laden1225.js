@@ -16,7 +16,7 @@ import { STANDARDWERTE } from "../../standardwerte/katalog.js";
 import { wertText as standardWort } from "../../standardwerte/wasFehltRein.js";
 import { BETRIEBSWERTE, betriebswerteMerken } from "../../../lib/betriebswerte1225.js";
 import { FRIST_WORT, FRIST_PORTEN, FRIST_NEIN } from "./fristen1225.js";
-import { themaVomHaus } from "./themen1225.js";
+import { themaVomHaus } from "./themen1225.js"; import { GEMESSEN_PORTEN, messungKarte, mitMessung, spurKarte } from "./gemessen1225.js"; import { einstellungSofortAn } from "../leitstand/einstellungSofort1225.js";
 
 export const EINGESTELLT = "josan:einstellung-gespeichert";
 const melden = (id) => { try { window.dispatchEvent(new CustomEvent(EINGESTELLT, { detail: { id } })); } catch { /* sans fenêtre */ } };
@@ -73,11 +73,13 @@ export const BETRIEB_PORTEN = Object.freeze({
   },
 });
 
+/** Les lectures courtes qui portent les nombres : Fristen et Vertretung, Ziele, Ziele der Profile, Selbstständigkeit. */
+const ZUERST = Object.freeze(["regler", "soll", "profilziel", "selbst"]);
 /**
  * La source de l'écran. `R`, `recht`, `standard`, `betrieb` : les portes des bancs.
  * → { fehler } | { lage, app, betrieb(): lignes | null, neu(): relire, ab() }
  */
-export async function quelleBauen({ profil, jetzt = Date.now(), R = REGLER, recht, standard = null, fristen = FRIST_PORTEN, betrieb = BETRIEB_PORTEN, darf = (was) => darfPlanspiel(was, profil), geaendert = () => {} }) {
+export async function quelleBauen({ profil, jetzt = Date.now(), R = REGLER, recht, standard = null, fristen = FRIST_PORTEN, betrieb = BETRIEB_PORTEN, gemessen = GEMESSEN_PORTEN, darf = (was) => darfPlanspiel(was, profil), geaendert = () => {} }) {
   const heute = berlin(jetzt).tag, q = await R.reglerLesen({ profil, heute });
   if (!q || !q.regler) return { fehler: true };
   const app = { _q: q, _heute: heute, _profil: profil }; let lebt = true, betr = null, betrFehlt = false, fr = await fristen.lesen().catch(() => null);
@@ -88,12 +90,15 @@ export async function quelleBauen({ profil, jetzt = Date.now(), R = REGLER, rech
     try { await fristen.setzen(key, wert, erwartet); } catch (e) { if (e && e.code === "PT409") fr = await fristen.lesen().catch(() => fr); return { ok: false, text: FRIST_NEIN(e) }; }
     fr = { ...fr, werte: fr.werte.map((x) => (x.schluessel === key ? { ...x, wert } : x)) }; betriebswerteMerken([{ key, value: wert }]); melden(`betriebswert.${key}`); return { ok: true };
   };
-  let kat = null, katVon = null;
+  let kat = null, katVon = null, mess = null, spurRoh = null, spur = null;
+  // was gemessen ist und wer zuletzt geändert hat : nach dem ersten Bild, ohne darauf zu warten
+  const gemessenLesen = (o) => Promise.resolve().then(() => gemessen.lesen(o)).then((x) => { if (!lebt || !x) return; if (x.messung) { mess = messungKarte(x.messung) || mess; katVon = null; } if (x.spuren) spurRoh = x.spuren; spur = null; geaendert(); }, () => { /* rien lu : rien dit */ });
   const porten = { ...kern,
-    katalog: () => { const k = kern.katalog(); if (k !== katVon) { katVon = k; kat = { ...k, regler: k.regler.map(verschlossen) }; } return kat; },
-    nach: (id) => wertVon(id) || verschlossen(kern.nach(id)),
-    wirkung: async (r, w) => (r.id.startsWith("betriebswert.") ? { berechenbar: true, satz: `Gilt ab dem Speichern: ${w} ${r.grenzen.einheitText} statt ${r.heute.text}.`, saetze: ["Andere geöffnete Geräte übernehmen es in höchstens fünf Minuten."], andere: [], stunden: null } : r.art === "wert" ? { berechenbar: true, satz: `Ab dann rechnet die App hier mit ${standardWort(STANDARDWERTE.find((d) => `wert.${d.key}` === r.id), w)}.`, saetze: [], andere: [], stunden: null } : kern.wirkung(r, w)),
-    async uebernehmen(r, w, o) {
+    katalog: () => { const k = kern.katalog(); if (k !== katVon) { katVon = k; kat = { ...k, regler: k.regler.map((r) => mitMessung(verschlossen(r), mess)) }; } return kat; },
+    nach: (id) => { const w = wertVon(id); if (w) return w; const r = verschlossen(kern.nach(id)); return r ? mitMessung(r, mess) : r; },
+    wirkung: async (r, w) => (r.id.startsWith("betriebswert.") ? { berechenbar: true, satz: `Gilt ab dem Speichern: ${w} ${r.grenzen.einheitText} statt ${r.heute.text}.`, saetze: [einstellungSofortAn() ? "Andere geöffnete Geräte übernehmen es sofort." : "Andere geöffnete Geräte übernehmen es in höchstens fünf Minuten."], andere: [], stunden: null } : r.art === "wert" ? { berechenbar: true, satz: `Ab dann rechnet die App hier mit ${standardWort(STANDARDWERTE.find((d) => `wert.${d.key}` === r.id), w)}.`, saetze: [], andere: [], stunden: null } : kern.wirkung(r, w)),
+    async uebernehmen(r, w, o) { const e = await porten._uebernehmen(r, w, o); if (e && e.ok) gemessenLesen({ nurSpuren: true }); return e; },
+    async _uebernehmen(r, w, o) {
       if (r.id.startsWith("betriebswert.")) { const e = await fristSetzen(r.id.slice(13), w, r.heute.wert); return e.ok ? { ok: true, beleg: { id: r.id, art: "betriebswert", vorher: r.heute.wert, nachher: w } } : e; }
       if (r.art === "wert") {
         const alt = r.heute.herkunft.key === "leitung" ? r.heute.wert : null;
@@ -102,7 +107,8 @@ export async function quelleBauen({ profil, jetzt = Date.now(), R = REGLER, rech
       }
       const e = await kern.uebernehmen(r, w, o); if (e && e.ok) melden(r.id); return e;
     },
-    async zurueck(b) {
+    async zurueck(b) { const e = await porten._zurueck(b); if (e && e.ok) gemessenLesen({ nurSpuren: true }); return e; },
+    async _zurueck(b) {
       if (b && b.art === "betriebswert") return fristSetzen(b.id.slice(13), b.vorher, b.nachher);
       if (b && b.art === "wert") { try { await standard.speichern(b.id.slice(5), b.vorher); } catch { return { ok: false, text: "Nicht gespeichert. Bitte noch einmal versuchen." }; } melden(b.id); return { ok: true }; }
       const e = await kern.zurueck(b); if (e && e.ok) melden(b.id); return e;
@@ -111,7 +117,13 @@ export async function quelleBauen({ profil, jetzt = Date.now(), R = REGLER, rech
   const lage = lageBauen(porten);
   const betriebLesen = () => Promise.resolve().then(() => betrieb.lesen({ profil })).then((b) => { betr = betriebZeilen(b); betrFehlt = false; }, () => { betrFehlt = !betr; }).then(() => { if (lebt) geaendert(); });
   betriebLesen();
-  return { lage, app, fristen: fristVon, betrieb: () => betr, betriebFehlt: () => betrFehlt,
-    async neu() { const n = await R.reglerLesen({ profil, heute: berlin(Date.now()).tag }).catch(() => null); if (!lebt || !n || !n.regler || lage.stand().laeuft) return false; app._q = n; fr = (await fristen.lesen().catch(() => null)) || fr; lage.gelesen(); betriebLesen(); return true; },
+  gemessenLesen();
+  return { lage, app, messung: () => mess, spuren: () => (spurRoh ? (spur ||= spurKarte(spurRoh, porten.katalog(), porten.nach)) : null), fristen: fristVon, betrieb: () => betr, betriebFehlt: () => betrFehlt,
+    async neu() {
+      // ein anderes Gerät hat etwas geändert : zuerst die kurzen Lesungen mit den Werten, sofort sichtbar ; dann alles, wie bisher
+      const vorab = async () => { const [n, f] = await Promise.all([R.reglerLesen({ profil, heute: berlin(Date.now()).tag, quellen: app._q, nur: ZUERST }).catch(() => null), fristen.lesen().catch(() => null)]);
+        if (!lebt || lage.stand().laeuft || Object.keys(lage.stand().entwurf).length) return; if (f) fr = f; if (n) app._q = { ...app._q, ...Object.fromEntries(ZUERST.filter((x) => n[x] != null).map((x) => [x, n[x]])) }; lage.gelesen(); geaendert(); };
+      await vorab(); if (!lebt) return false;
+      const n = await R.reglerLesen({ profil, heute: berlin(Date.now()).tag }).catch(() => null); if (!lebt || !n || !n.regler || lage.stand().laeuft) return false; app._q = n; lage.gelesen(); betriebLesen(); gemessenLesen(); return true; },
     ab() { lebt = false; try { stundeAbbauen(app); } catch { /* rien */ } } };
 }

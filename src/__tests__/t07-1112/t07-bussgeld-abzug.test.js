@@ -115,6 +115,13 @@ describe("T07 ② aucune retenue sans décision du Lohn", () => {
     expect(nachher.get(A.name)).toBe(115);
     expect((await fuhrparkAbzugRepository.uebersicht()).offen).toHaveLength(0);
   });
+  it("confirmée puis reprise (25.12.) : elle sort de la paie et redevient une proposition ; sans motif, sans droit ou jamais confirmée : non", async () => {
+    an(); const e = await bussgeldMitFahrer(); await fuhrparkAbzugTuer.abzugVorschlagen({ ereignisId: e.id, betrag: 115, monat: "2026-11" });
+    const [v] = (await fuhrparkAbzugRepository.uebersicht()).offen, weg = (mehr) => fuhrparkAbzugRepository.zuruecknehmen({ id: v.id, grund: "Rückgängig", rolle: "lohn", ...mehr });
+    await expect(weg()).rejects.toThrow(/nicht bestätigt/); await fuhrparkAbzugRepository.bestaetigen({ id: v.id, monat: "2026-11", rolle: "lohn" });
+    await expect(weg({ grund: "" })).rejects.toThrow(/Grund/); await expect(weg({ rolle: "fuhrpark" })).rejects.toThrow(/Lohnbuchhaltung/);
+    await weg(); expect(await fuhrparkAbzugRepository.bestaetigte()).toHaveLength(0); expect((await fuhrparkAbzugRepository.uebersicht()).offen.map((x) => x.id)).toEqual([v.id]);
+  });
   it("refusée par le Lohn : rien n'est retenu, le motif est exigé", async () => {
     an();
     const e = await bussgeldMitFahrer();

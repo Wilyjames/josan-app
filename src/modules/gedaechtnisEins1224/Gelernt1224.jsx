@@ -66,7 +66,7 @@ export function Gelernt({ profil, drole, leser = null, an = einGedaechtnisAn }) 
           <div><h3>{tt("Das habe ich gelernt")}</h3><p data-satz="">{g === undefined ? tt("Ich lese …") : g ? tt(g.satz) : tt("Das Gedächtnis ist gerade nicht gelesen.")}</p></div>
           {g !== undefined ? <button type="button" className="v2e-knopf" data-nochmal="" disabled={laeuft} onClick={nochmal}>{tt("Noch einmal lesen")}</button> : null}
         </div>
-        {ok ? <p className="gl-ok" role="status" data-ok="">{tt(ok)}{zurueck ? <> <button type="button" className="v2e-knopf" data-zurueck="" data-anker="gedaechtnis-lehre-zurueck" disabled={laeuft} onClick={() => stimmt(zurueck.eintrag, zurueck.zu)}>{tt("Rückgängig")}</button></> : null}</p> : null}
+        {ok ? <p className="gl-ok" role="status" data-ok="">{tt(ok)}{zurueck ? <> <button type="button" className="v2e-knopf" style={{ marginLeft: 12 }} data-zurueck="" data-anker="gedaechtnis-lehre-zurueck" disabled={laeuft} onClick={() => stimmt(zurueck.eintrag, zurueck.zu)}>{tt("Rückgängig")}</button></> : null}</p> : null}
         {g ? gruppenAus(g, QUELLEN).map((gr) => (
           <div key={gr.quelle} className="gl-gruppe" data-gruppe={gr.quelle}>
             <h4>{tt(gr.titel)}<span>{gr.zahl}</span></h4>

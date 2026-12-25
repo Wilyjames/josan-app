@@ -6,7 +6,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { SMART_KATALOG } from "../../../lib/smart/katalog.js";
 import { lesbar, ausLesbar, zielPasst, beispielSatz, lernKern } from "../../../lib/assistent/wilyLernt1224.js";
-import { lerntAn, lerntListe, lerntSetzen } from "./speicher.js";
+import { lerntAn, lerntListe, lerntSetzen, trainierenAn } from "./speicher.js"; import { faul } from "../../../components/FaulerBildschirm.jsx";
 import "./lernt.css";
 
 const GRUND = { name: "Bitte ohne Namen: schreib [Person].", gesundheit: "Etwas über die Gesundheit merkt sich Wily nicht.", zahl: "Bitte ohne Zahl: schreib [Zahl] oder [Zeit].", platz: "Das nennt etwas, das im Satz nicht vorkommt.", gleich: "Das ist derselbe Satz.", form: "Bitte einen ganzen Satz.", weg: "Der Satz steht nicht mehr in der Liste." };
@@ -18,7 +18,10 @@ async function echtVersteht(satz, { drole, welt }) {
   const k = { drole, person: { name: "" } }, e = frageStellen(satz, k, welt || {}); return !!(e && e.erkannt) || !!katalogOrdre(satz) || !!bueroBefehl(satz, { welt: welt || {}, kontext: k, jetzt: new Date() });
 }
 
-export default function WilyLerntSchirm({ drole, welt = null, lesen = lerntListe, setzen = lerntSetzen, versteht = echtVersteht, an = lerntAn }) {
+const Trainieren = faul(() => import("./WilyTrainieren1225.jsx"));
+/** ZWILLING-SMART-4 25.12 : Schlüssel josan:wily_trainieren_1225 an, dann steht hier « Wily trainieren » ; aus : die Liste von gestern. */
+export default function WilyLerntWahl(p) { return trainierenAn() ? <Trainieren {...p} /> : <WilyLerntSchirm {...p} />; }
+export function WilyLerntSchirm({ drole, welt = null, lesen = lerntListe, setzen = lerntSetzen, versteht = echtVersteht, an = lerntAn }) {
   const [liste, setListe] = useState(undefined), [feld, setFeld] = useState({}), [offen, setOffen] = useState(null), [meldung, setMeldung] = useState({}), [alle, setAlle] = useState(false), aktiv = an();
   const laden = useCallback(() => { lesen().then((l) => setListe(Array.isArray(l) ? l : null), () => setListe(null)); }, [lesen]);
   useEffect(() => { if (aktiv) laden(); }, [aktiv, laden]);

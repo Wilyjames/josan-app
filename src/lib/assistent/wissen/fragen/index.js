@@ -36,6 +36,8 @@ export function lohnGeldMonate(f) {
   const mk = f.zeit.genannt ? f.zeit.monat : davor(f.zeit.heute.slice(0, 7)); return { mk, vor: davor(mk) };
 }
 
+/** Ab wann die Meldungen « Vor Ort » gelesen werden : der gesagte Tag, der Anfang der gesagten Zeit, sonst der Montag dieser Woche (Z0 25.12 : « diese Woche zu spät » sah nur heute). */
+export const checkinSeit = (z) => (!z ? "" : z.genannt === "tag" ? z.tag : z.genannt === "spanne" && z.spanne ? z.spanne.von : z.genannt === "monat" && z.monat ? `${z.monat}-01` : (z.woche && z.woche.montag && (z.genannt === "woche" || z.woche.montag < z.heute) ? z.woche.montag : z.heute));
 /** Une source peut dépendre d'une case de la question (le jour, le mois, la Baustelle) : sa clé la porte. */
 export function quellenSchluessel(name, f) {
   const z = f && f.zeit;
@@ -49,7 +51,7 @@ export function quellenSchluessel(name, f) {
   if (name === "statistikZahlen") return `${name}|${statSchluessel(f)}`;
   if (name === "lohnJahr") return `${name}|${txt(f.person)}|${(/\b(20\d\d)\b/.exec(f.text || "") || [])[1] || z.heute.slice(0, 4)}`;
   if (name === "statistikZeit") return `${name}|${geldSchluessel(f)}`;
-  if (name === "checkin") return `${name}|${z.genannt === "tag" ? z.tag : z.heute}`;
+  if (name === "checkin") return `${name}|${checkinSeit(z)}`;
   if (name === "bauChat") return `${name}|${txt(f.baustelle)}|${seit}`;
   return name;
 }
@@ -232,6 +234,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
   const zwDazu = kontext && kontext.drole && !f.id.startsWith("zw-") && EIGENE_LISTE.has(f.id) ? zwillingDazu(f.roh || f.text) : null;   // die eigene Liste zuerst, dann eine Zeile vom Zwilling
   for (const [namen, muss] of [[liste(L.braucht), true], [[...liste(L.gern), ...(zwDazu ? [ZWILLING_QUELLE[zwDazu]] : [])], false]]) for (const n of namen) {
+    if (!muss && L.gernNicht && L.gernNicht(n, f)) { q[n] = null; continue; }   // COORD 25.12 : was diese Fassung der Frage nicht braucht, hält die Antwort nicht auf
     if (L.gernWenn && L.gernWenn[n] && !darfFrage(L.gernWenn[n], kontext)) { q[n] = null; continue; }   // eine Quelle nur für den, der ihren eigenen Leser fragen darf
     if (L.gernNur && L.gernNur[n] && !L.gernNur[n].includes(kontext && kontext.drole)) { q[n] = null; continue; }   // eine Quelle nur für die genannten Profile : die anderen warten nicht auf sie
     const w = U && !(welt.fragen && welt.fragen[n]) && U.fehlt(n, f.zeit ? zeitraum(f) : null) ? null : quelleLesen(n, f, welt, ms);

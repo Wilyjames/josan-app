@@ -27,12 +27,12 @@ export function worte(text, woerter = null) {
   }
   return aus.slice(0, 48);
 }
-const streu = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 15; return (h >>> 0) % EIMER; };
+const streuIn = (s, eimer) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 15; return (h >>> 0) % eimer; };
 /** Dieselben Laute : « isch/ist », « tsch/dsch », « wat/was » fallen nah zusammen. */
 const laut = (w) => w.replace(/sch/g, "s").replace(/ck|gg/g, "k").replace(/[pb]f/g, "f").replace(/dt|th/g, "t").replace(/d/g, "t").replace(/b/g, "p").replace(/g/g, "k").replace(/v/g, "f").replace(/z/g, "s").replace(/ie|ih/g, "i").replace(/ei|ey|ai/g, "e").replace(/oa|ao/g, "a").replace(/([a-z])\1+/g, "$1").replace(/(?:en|er|e|a|n)$/, "");
-/** @returns Int32Array der Eimer (ohne Doppelte). */
-export function merkmale(ws) {
-  const s = new Set(), W = ws.length;
+/** @returns Int32Array der Eimer (ohne Doppelte). `eimer` : so viele, wie die Gewichte haben. */
+export function merkmale(ws, eimer = EIMER) {
+  const s = new Set(), W = ws.length, streu = (x) => streuIn(x, eimer);
   for (let i = 0; i < W; i++) {
     const w = ws[i]; s.add(streu(`w ${w}`)); if (i + 1 < W) s.add(streu(`b ${w} ${ws[i + 1]}`)); if (i + 2 < W) s.add(streu(`s ${w} ${ws[i + 2]}`));
     if (i === 0) s.add(streu(`a ${w}`)); if (w[0] === "q" && w.length <= 3) continue;

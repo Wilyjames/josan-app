@@ -31,18 +31,22 @@ const istWeg = (weg, m, t) => weg.some((a) => beruehrt(a.von, a.bis, { von: t, b
 function tagesLage(x) {
   const z = zeitraum(x.f); if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN });
   const S = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), offen = offenAm(x, z).filter((p) => istOrt(x, p.baustelle)), n = offen.reduce((s, p) => s + Math.max(1, liste(p.offen).reduce((k, o) => k + o.anzahl, 0)), 0), tage = z.von !== z.bis;
-  const orte = new Map(); for (const e of S) { const k = `${tage ? `${tagWort(e.iso)}, ` : ""}${txt(e.baustelle) || "ohne Baustelle"}`, o = orte.get(k) || { leute: new Set(), zeit: new Set() }; o.leute.add(txt(e.maId) || txt(e.name)); if (txt(e.uhrzeit)) o.zeit.add(txt(e.uhrzeit)); orte.set(k, o); }
+  const orte = new Map(); for (const e of S) { const k = `${tage ? `${tagWort(e.iso)}, ` : ""}${txt(e.baustelle) || "ohne Baustelle"}`, o = orte.get(k) || { ort: txt(e.baustelle) || "ohne Baustelle", leute: new Set(), wer: new Set(), zeit: new Set() }; o.leute.add(txt(e.maId) || txt(e.name)); if (txt(e.name)) o.wer.add(txt(e.name)); if (txt(e.uhrzeit)) o.zeit.add(txt(e.uhrzeit)); orte.set(k, o); }
   const gelesen = Array.isArray(x.q.antraege), weg = gelesen ? weggeher(x, z) : [], namen = einmal(weg.map((a) => txt(a.name)).filter(Boolean)), imPlan = (name) => S.some((e) => gleicherName(e.name, name) && istWeg(weg, { id: e.maId, name: e.name }, e.iso));
-  const kopf = `${z.wort}${ortWort(x)}: ${S.length ? `${zahlWort(S.length, "Schicht", "Schichten")} auf ${zahlWort(new Set(S.map((e) => txt(e.baustelle))).size, "Baustelle", "Baustellen")}` : "Keine Schicht ist geplant"}. ${n ? zahlWort(n, "Posten ist", "Posten sind") : "Kein Posten ist"} ohne Person.${gelesen ? ` ${namen.length ? zahlWort(namen.length, "Person ist", "Personen sind") : "Niemand ist"} abwesend.` : ""}`;
-  const zeilen = [...[...orte].map(([k, o]) => ({ text: `${k}: ${zahlWort(o.leute.size, "Person", "Personen")}${o.zeit.size ? `, ${[...o.zeit].sort().join(" und ")}` : ""}`, ziel: PLAN })),
+  const geb = []; if (!x.f.baustelle) for (const m of aktive(x)) if (/^\d{4}-\d{2}-\d{2}/.test(txt(m.geburtstag))) for (const j of einmal([z.von.slice(0, 4), z.bis.slice(0, 4)])) { const iso = `${j}-${txt(m.geburtstag).slice(5, 10)}`; if (iso >= z.von && iso <= z.bis) geb.push({ iso, n: txt(m.name) }); }
+  const wagen = x.f.baustelle || !x.q.fuhrpark ? [] : liste(x.q.fuhrpark.fahrzeuge).filter((v) => v && v.status !== "stillgelegt" && /^\d{4}-/.test(txt(v.tuevBis)) && inZeit(txt(v.tuevBis).slice(0, 10), z));   // COORD 25.12 : « was kommt auf uns zu » : auch, was an dem Tag fällig ist
+  const kopf = `${z.wort}${ortWort(x)}: ${S.length ? `${zahlWort(S.length, "Schicht", "Schichten")} auf ${zahlWort(new Set(S.map((e) => txt(e.baustelle))).size, "Baustelle", "Baustellen")}` : "Keine Schicht ist geplant"}. ${n ? zahlWort(n, "Posten ist", "Posten sind") : "Kein Posten ist"} ohne Person.${gelesen ? ` ${namen.length ? zahlWort(namen.length, "Person ist", "Personen sind") : "Niemand ist"} abwesend.` : ""}${!tage && orte.size && S.length <= 4 ? ` ${[...orte.values()].map((o) => `${[...o.wer].join(" und ")} in ${o.ort}${o.zeit.size ? `, ${[...o.zeit].sort().join(" und ")} Uhr` : ""}`).join("; ")}.` : ""}`;   // Z0 25.12 : wer, wo, wann schon im ersten Satz
+  const zeilen = [...[...orte].map(([k, o]) => ({ text: `${k}: ${zahlWort(o.leute.size, "Person", "Personen")}${o.zeit.size ? `, ${[...o.zeit].sort().join(" und ")}` : ""}${!tage && o.wer.size ? `: ${[...o.wer].join(", ")}` : ""}`, ziel: PLAN })),
     ...offen.map((p) => ({ text: `Offen: ${tage ? `${tagWort(p.iso)}, ` : ""}${p.baustelle || "ohne Baustelle"}, ${offenWort(p)}`, ziel: PLAN })),
-    ...namen.map((name) => ({ text: `Abwesend: ${name}${imPlan(name) ? ", steht trotzdem im Plan" : ""}`, ziel: { view: "abwesenheiten" } }))];
+    ...namen.map((name) => ({ text: `Abwesend: ${name}${imPlan(name) ? ", steht trotzdem im Plan" : ""}`, ziel: { view: "abwesenheiten" } })),
+    ...geb.map((g) => ({ text: `Geburtstag: ${g.n}${tage ? `, ${tagWort(g.iso)}` : ""}`, ziel: { view: "stammdaten" } })),
+    ...wagen.map((v) => ({ text: `TÜV läuft ab: ${txt(v.name) || txt(v.kennzeichen)}${tage ? `, ${datum(txt(v.tuevBis).slice(0, 10))}` : ""}`, ziel: { view: "fzwartung" } }))];
   return satz(kopf, zeilen, { ziel: PLAN, max: 30, grenze: `${gelesen ? "" : "Nicht gelesen: Abwesenheiten. "}Frag „Ist ${z.von === z.bis ? "an dem Tag" : "dann"} alles bereit?“ für Zusagen, Ruhezeit und Material.` });
 }
 
 export const UEBERBLICK = {
   "plan-f28": {   // dieselben Leser wie plan-f6, plan-f7, plan-f4, plan-f5 und mat-f3 : hier nur zusammengezählt
-    titel: "Alles bereit", quelle: "Wochenplan, Zusagen, Abwesenheiten und Lager", ansicht: "plan", braucht: ["plan"], gern: ["bestStand", "antraege", "maVerfuegbar", "material"],
+    titel: "Alles bereit", quelle: "Wochenplan, Zusagen, Abwesenheiten und Lager", ansicht: "plan", braucht: ["plan"], gern: ["bestStand", "antraege", "maVerfuegbar", "material", "fuhrpark"], gernNicht: (n, f) => /^tageslage\b/.test(txt(f && f.text)) && ["bestStand", "material"].includes(n),
     leser(x) {
       if (/^tageslage\b/.test(txt(x.f.text))) return tagesLage(x);
       const z = kommend(x, zeitraum(x.f)); if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN });
@@ -61,7 +65,7 @@ export const UEBERBLICK = {
       const grenze = `${nicht.length ? `Nicht gelesen: ${nicht.join(", ")}. Das zähle ich nicht als bereit. ` : ""}Fahrzeuge und Unterkunft prüfe ich hier nicht.`, orte = einmal([...S.map((e) => e.baustelle), ...offen.map((p) => p.baustelle)]).length;
       const wie = `${zahlWort(S.length, "Schicht", "Schichten")} auf ${zahlWort(orte, "Baustelle", "Baustellen")}`;
       if (!T.length) return satz(`${z.wort}${ortWort(x)}: ${nicht.length ? "Bis jetzt sehe ich nichts, was fehlt" : "Ja, alles ist bereit"}, ${wie}.`, [], { ziel: PLAN, grenze });
-      return satz(`${z.wort}${ortWort(x)}: Nein, noch nicht alles. ${T.map(([k]) => k).join(", ")}.`, T.flatMap(([, l]) => l), { ziel: PLAN, max: 30, grenze: `Geprüft: ${wie}. ${grenze}` });
+      return satz(`${z.wort}${ortWort(x)}: Nein, noch nicht alles. ${T.map(([k]) => k).join(", ")}.`, T.flatMap(([k, l]) => (l.length > 4 && T.length > 1 ? [...l.slice(0, 3), { text: `… und ${l.length - 3} weitere: ${k}`, ziel: PLAN }] : l)), { ziel: PLAN, max: 30, grenze: `Geprüft: ${wie}. ${grenze}` });
     },
   },
   "plan-f29": {

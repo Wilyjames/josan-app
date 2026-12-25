@@ -25,7 +25,7 @@ const WORT = Object.freeze({ laeuft: "läuft", bereit: "bereit", aus: "ausgescha
 export function motorenModell({ karte = null, stoerungen, autonomie, autopilot, folgen = null, ansichten = null, werte = null } = {}, { profil = "" } = {}) {
   const K = obj(karte) ? karte : null, s = stoerungen && stoerungen.gelesen ? stoerungen : null;
   const eins = (n, ja, nein) => (n > 0 ? { an: true, text: ja } : { an: false, text: nein });
-  const nF = folgen && Array.isArray(folgen.dossiers) && folgen.gelesen !== false && !folgen.simuliert ? folgen.dossiers.length : null, nL = s && s.laeuft && !s.nichtGelesen.some((x) => x.id === "dossiers") ? s.laeuft.length : null, nT = autopilot && autopilot.gelesen ? autopilot.taten.length : null, nG = autonomie && autonomie.summe ? autonomie.summe.ausgefuehrt : null;
+  const nF = folgen && Array.isArray(folgen.dossiers) && folgen.gelesen !== false && !folgen.simuliert ? folgen.dossiers.length : null, nL = s && s.laeuft && !s.nichtGelesen.some((x) => x.id === "dossiers") ? s.laeuft.length : null, nT = autopilot && autopilot.gelesen ? autopilot.taten.filter((t) => !t.nachJa).length : null, nG = autonomie && autonomie.summe ? autonomie.summe.ausgefuehrt : null;
   /** Ce que le moteur dit en ce moment ; null = rien de lu à dire. */
   const jetzt = {
     folgen: nF != null ? eins(nF, `${mehrzahl(nF, "Ereignis hat", "Ereignisse haben")} gerade Folgen.`, "Gerade hat kein Ereignis Folgen.") : nL != null ? eins(nL, `${mehrzahl(nL, "Ablauf ist", "Abläufe sind")} gerade in Bearbeitung.`, "Gerade ist kein Ablauf offen.") : null,

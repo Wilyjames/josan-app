@@ -1,7 +1,9 @@
 // ============================================================
 //  ZWILLING-LOHN 1223 (Z4, Auftrag des Chefs vom 23.12.) — DER LOHN-MONAT BEREITET SICH SELBST VOR (Schalter vernetzung:wirkung_lohn_1217).
 //  Bis heute hatte der Bereich Lohn keinen einzigen Auslöser : er war verbunden, aber nichts startete ihn. Jetzt liest der gemeinsame Lauf die Kette
-//  des Monats (modules/lohn/kette1223) und legt je offenem Schritt einen Auftrag hin. Geld bewegt sich nur nach Ja.
+//  des Monats (modules/lohn/kette1223) und legt je offenem Schritt einen Auftrag hin. Standard : Geld bewegt sich nur nach Ja.
+//   · 25.12. (Auftrag des Chefs : « tout se règle, automatique compris ») : steht ein Lohn-Ablauf AUSDRÜCKLICH auf 4, kündigt der Zwilling ihn an und macht ihn
+//     nach 24 Stunden ohne Einspruch selbst, mit « Rückgängig ». Vorher liest er frisch : steht es nicht mehr genau so an, schreibt er nichts.
 //   · Recht : nur wer den Lohn-Bereich im Menü hat, liest, sieht den Inhalt und kann Ja sagen (`darf`). Im Auftrag selbst steht kein Name und kein Betrag.
 //   · Ein Ja ohne zu wissen, wen es betrifft, gibt es nicht : `vorJa` lässt es nur durch, wenn dieses Gerät Name und Betrag gezeigt hat (`worauf`).
 //   · Der Monat wird höchstens alle LESE_MS neu gerechnet ; vor dem Ja und vor dem Ausführen immer frisch.
@@ -9,7 +11,7 @@
 // ============================================================
 import { ich } from "../ich.js";
 import { darfLohnKette } from "../../lohnRecht1223.js";
-import { siehtLohnJePerson } from "../../roles.js";
+import { darfSchreiben, schreibRechteAktuell, siehtLohnJePerson } from "../../roles.js";
 import { berlinTag } from "../../dates.js";
 
 export const LESE_MS = 15 * 60 * 1000;
@@ -19,7 +21,9 @@ const profil = () => { const i = ich(); return i ? i.drole : null; };
 export const darfLohn = () => darfLohnKette(profil()) && siehtLohnJePerson(profil());
 /** Die Rolle der Sitzung, die gerade schreibt ; sonst die im Auftrag genannte. `ctx.person` (24.12) : das Ja kam aus einer anderen, geschlossenen Sitzung ;
  *  geschrieben wird mit DIESER Sitzung und ihrem Recht, die Spur nennt weiter die Person des Ja (wer.js). Ohne das : « Rolle fehlt », und das Ja war verloren. */
-export const rolleJetzt = (e, ctx) => (ctx && (ctx.mensch === true || ctx.person) && profil()) || (e && (e.rolle || e.drole)) || null;
+export const rolleJetzt = (e, ctx) => (ctx && (ctx.mensch === true || ctx.person || ctx.allein === true) && profil()) || (e && (e.rolle || e.drole)) || null;
+/** Den Monat schließt nur, wer dazu das Recht « abschluss » hat (dieselbe Frage wie am Knopf). */
+export const darfAbschluss = () => { try { return darfLohn() && darfSchreiben("abschluss", profil(), schreibRechteAktuell()); } catch { return false; } };
 
 const LADEN = async () => {
   const [l, k, v] = await Promise.all([import("../../../modules/lohn/kette1223/lesen.js"), import("../../../modules/lohn/kette1223/kette.js"), import("../../../modules/lohn/kette1223/vorbereiten.js")]);
@@ -72,6 +76,7 @@ export const LOHN_TEXT = Object.freeze({
   weg: "Der Lohn-Monat hat sich geändert. Dieser Auftrag gilt nicht mehr; der Zwilling legt einen neuen vor.",
   zeigen: "Hier steht nicht, wen es betrifft. Bitte im Lohn-Bereich entscheiden.",
   neu: "Betrag oder Person hat sich geändert. Bitte noch einmal ansehen.",
+  allein: "Vorher angekündigt, und zurückzunehmen",
 });
 /** Vor dem Ja : frisch gelesen, noch dasselbe, und die Person hat es gesehen. */
 const vorJa = (was) => async (e) => {
@@ -88,7 +93,14 @@ let fehlerText = "";
 export const lohnFehlerNehmen = () => { const t = fehlerText; fehlerText = ""; return t; };
 const mitGrund = (f) => async (...a) => { fehlerText = ""; try { return await f(...a); } catch (e) { fehlerText = String((e && e.message) || "").slice(0, 300); console.warn("[lohn-auftrag]", fehlerText); throw e; } };
 /** Was jeder dieser Schritte zusätzlich bekommt. `darf` : ohne Lohn-Recht (oder bevor die Sitzung ihr Profil hat) wird nicht reserviert, das Ja wartet. */
-export const mitMonat = (was, geste) => ({ ...geste, darf: darfLohn, ausfuehren: mitGrund(geste.ausfuehren), worauf: zeigen(was), vorJa: vorJa(was) });
+export const mitMonat = (was, geste, darf = darfLohn) => ({ ...geste, ...(geste.rueckgaengig ? { deckel: 4, deckelGrund: LOHN_TEXT.allein } : {}), darf, ausfuehren: mitGrund(allein(was, geste.ausfuehren)), worauf: zeigen(was), vorJa: vorJa(was) });
+/** Ohne Person (Stufe 4, die Frist ist vorbei) : erst frisch lesen. Steht es nicht mehr an, oder fehlt der Monat, wird nichts geschrieben. */
+const allein = (was, tun) => async (e, ctx, ...rest) => {
+  if (ctx && (ctx.mensch === true || ctx.person)) return tun(e, ctx, ...rest);
+  const { D, K, M } = e && e.monat ? await lohnMonatLesen(e.monat) : {};
+  if (!M || !M.worauf(was, e, D, K)) throw Object.assign(new Error(LOHN_TEXT.weg), { sagbar: true });
+  return tun(e, { ...ctx, allein: true }, ...rest);
+};
 
 /** Alle, die jetzt bereit sind, in einem Zug : dieselbe Tür wie der Knopf « Alle prüfbaren freigeben », mit denselben Sperren. */
 export async function sammelFreigeben(e, ctx, akteur) {
@@ -99,7 +111,29 @@ export async function sammelFreigeben(e, ctx, akteur) {
     akteur, drole: rolleJetzt(e, ctx), stammdaten: D.sd, lohnRes: D.res });
   lohnMonatVergessen();
   if (!r.freigegeben.length) throw new Error(LOHN_TEXT.weg);
-  return { monat: e.monat, freigegeben: r.freigegeben.length, nicht: r.draussen.length };
+  return { monat: e.monat, freigegeben: r.freigegeben.length, nicht: r.draussen.length, ...(r.freigegeben[0].freigabeTs ? { am: r.freigegeben[0].freigabeTs } : {}) };
+}
+/** Genau diese Freigaben wieder zurück : die der Zeit `am`. Wer seither neu freigegeben wurde, bleibt. */
+export async function sammelZurueck(e, ctx, akteur, erg, grund) {
+  const { lohnRepository } = await import("../../../modules/lohn/repository.js"), alle = Object.values(await lohnRepository.freigaben());
+  const liste = erg && erg.am ? alle.filter((x) => x && x.monat === e.monat && x.freigabeTs === erg.am).map((x) => ({ mitarbeiterId: x.mitarbeiterId, ts: x.freigabeTs })) : [];
+  const r = liste.length ? await lohnRepository.freigabenZuruecknehmen({ monat: e.monat, liste, grund, akteur, drole: rolleJetzt(e, ctx) }) : { recs: [] };
+  lohnMonatVergessen();
+  if (!r.recs.length) throw Object.assign(new Error("Diese Freigaben gelten nicht mehr so. Es wurde nichts zurückgenommen."), { sagbar: true });
+}
+const monatTueren = async () => (await import("../../../modules/assistent/voll1224/geldMonat.js")).monatTueren();
+/** Den Monat abschließen : dieselbe Tür wie « Lohn-Monat abschließen » (loesen/u-lohn-schritte-tueren.js) ; ist noch etwas offen, sagt sie es und schließt nicht. */
+export async function monatSchliessen(e, ctx, akteur) {
+  const { lohnSchrittTueren } = await import("../../zwilling/loesen/u-lohn-schritte-tueren.js"), { D } = await lohnMonatLesen(null);
+  if (!D || D.monat !== e.monat) throw new Error(LOHN_TEXT.weg);
+  const r = await lohnSchrittTueren().lohnMonatSchliessen({ dinge: ["lohnschritt:abschluss"] }, { drole: rolleJetzt(e, ctx), name: akteur, schreibRechte: schreibRechteAktuell() });
+  lohnMonatVergessen(); const z = r && r.zurueck && r.zurueck.args && r.zurueck.args.ergebnis;
+  if (!r || !(r.getan || []).length) throw new Error((r && (r.text || ((r.nicht || [])[0] || {}).grund)) || LOHN_TEXT.weg);
+  return { monat: e.monat, ...(z && z.am ? { am: z.am } : {}) };
+}
+export async function monatWiederAuf(e, ctx, akteur, erg) {
+  const r = await (await monatTueren()).monatWiederOeffnen({ monat: e.monat, ergebnis: { neu: !!(erg && erg.am), am: erg && erg.am }, profil: rolleJetzt(e, ctx), schreibRechte: schreibRechteAktuell(), von: akteur });
+  lohnMonatVergessen(); if (!r || !r.ok) throw Object.assign(new Error((r && r.refus && r.refus.text) || "Der Monat wurde nicht wieder geöffnet."), { sagbar: true });
 }
 /** Für die Freigabe einer Person : der gerechnete Monat, damit die Tür alle fünf Sperren prüfen kann (ohne ihn schweigt die Sperre « ohne Stundensatz »). */
 export async function monatFuerFreigabe(monat) {

@@ -1,0 +1,58 @@
+ma_team|bei uns sind heute alle erschienen
+ma_team|vollzählig hier in testdorf
+ma_buch|ins bautagebuch: um 9 kam der kunde vorbei
+ma_ist|gestern gearbeitet von sieben bis halb vier
+ma_ist|meine stunden heute 6 bis 14 uhr
+ma_krank|mir ist kotzübel, ich bleib heute daheim
+ma_krank|hab grippe, fall ab heute aus
+ma_abend_aus|hör auf mir jeden abend zu schreiben
+ma_abend_aus|abendnachricht abbestellen
+ma_abend|erinner mich jeden abend an die baustelle vom nächsten tag
+ma_abend|ich hätte gern jeden abend eine nachricht wo ich morgen hin muss
+ma_frage|frag mal beim büro nach ob mein vertrag verlängert wird
+ma_frage|büro soll mir sagen wann die schulung ist
+ma_vorschuss|könnt ihr mir 300 euro vom lohn vorher geben
+ma_vorschuss|brauch dringend vorschuss
+ma_nachricht|gib der dispo weiter dass ich morgen von zuhause komme
+ma_nachricht|die einsatzleitung soll wissen: baustelle ist abgeschlossen
+ma_spaeter|bahn hat verspätung, bin 20 min später da
+ma_spaeter|ich schaffs erst um neun
+ma_leute|brauchen dringend noch einen sicherungsposten
+ma_tausch|wer kann am freitag mit mir tauschen
+ma_tausch|kann ich meine spätschicht mit bruno tauschen
+ma_anliegen|ich brauche eine arbeitsbescheinigung fürs jobcenter
+ma_anliegen|ich hätte gern neue arbeitshandschuhe
+ma_urlaub|hätte gern urlaub vom 2.2. bis 6.2.
+ma_urlaub|ich möcht vom 22.12. bis 24.12. freihaben
+ma_material|die bestellten akkus sind nie gekommen
+ma_material|hab meine handlampe nicht bekommen
+ma_abweichung|heute war alles anders als geplant, wir waren nur zu zweit
+ma_abweichung|abweichung melden: später angefangen
+ma_beleg|hier der tankbeleg von heute
+ma_beleg|tankquittung abgeben
+ma_ja|schicht am freitag geht klar
+ma_ja|ich nehme die schicht am montag
+ma_verf_nein|am samstag kann ich nicht
+ma_verf_nein|freitag bitte nicht einplanen
+ma_verf_ja|am wochenende hätte ich zeit, samstag
+ma_verf_ja|ich kann sonntag arbeiten wenn ihr wen braucht
+ma_auto|brauche morgen einen transporter
+ma_auto|gibts für dienstag ein auto für mich
+ma_team_schreiben|schreib ans team: morgen 5 uhr abfahrt
+ma_team_schreiben|sag allen im team dass der strom weg ist
+ma_ruhe_aus|benachrichtigungen wieder einschalten
+ma_ruhe_aus|ruhe beenden
+ma_ruhe|bis morgen bitte keine nachrichten
+ma_ruhe|handy stumm bis freitag
+ma_gelesen|alle benachrichtigungen als gelesen markieren
+ma_gelesen|mach die glocke leer
+ma_problem|der bauzaun ist umgefallen
+ma_problem|wir haben kein licht auf der baustelle
+ma_kollege_fehlt|bruno ist heute nicht aufgetaucht
+ma_kollege_fehlt|einer von uns fehlt
+ma_kollege|schreib linus dass ich die schlüssel hab
+ma_kollege|frag elif ob sie mich mitnimmt
+ma_verf_nein|Ich kann am 4. Januar nicht, aber am 5. geht wieder
+ma_ist|Gearbeitet 22 bis 6
+ma_ist|von achte bis um sechse gearbeitet
+ma_kollege|sag linus dass der strom weg ist

@@ -167,7 +167,7 @@ describe('« Was wäre, wenn … fehlt? » dans la ville : elle joue la panne el
   it('allumée : la réponse porte le but de la panne ; éteinte : le bouton d’hier seulement', async () => {
     let p = null; for (const i of B.kern.p) { if (i < 0) continue; const n = B.D1.ma[i].n; if (B.D1.ma.filter((m) => m.n === n).length === 1) { p = n; break } }
     const b = { ...B, gelesen: B.gelesen, quelle: 'direkt', nichtGelesen: [] }, frage = { text: `Was wäre, wenn ${p} fehlt?` }
-    const an = await stadtAntwort(frage, b, rechne); expect(an.knoepfe[0].ziel).toEqual({ ausfall: { wie: 'person', name: p } }); expect(an.zeig).toEqual({ ausfall: { wie: 'person', name: p } })
+    const an = await stadtAntwort(frage, b, rechne); expect(an.knoepfe[0].ziel).toEqual({ ausfall: { wie: 'person', name: p } }); expect('zeig' in an).toBe(false)   /* Chef 25.12 : auf eine Frage geht die Stadt nirgends von selbst hin */
     AN.sprechen = false; const aus = await stadtAntwort(frage, b, rechne); expect(aus.titel).toBe(an.titel); expect('zeig' in aus).toBe(false); AN.sprechen = true
   }, 120000)
 })
