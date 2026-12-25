@@ -8,7 +8,7 @@ import { vonDerSeite } from "../geste/vertrag.js";
 import { darfPlanspiel } from "../rechte/planspielRechte.js";
 import { KANAL, LOEST_SCHALTER, VERSION, URSACHEN, dingeRein, ids } from "../../../lib/zwilling/loesen/vertrag.js";
 import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js";
-import { ausfuehren, kannZurueck, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../../lib/zwilling/loesen/ausfuehren.js";
+import { ausfuehren, kannZurueck, machbarLesen, vorab as vorabLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { beweisStarten, dossierAn } from "../../../lib/zwilling/loesen/beweis-lauf.js";
 import { schrittWort } from "../../../lib/zwilling/loesen/beweis.js";
 import { erinnertLesen } from "../../../lib/zwilling/loesen/erinnern.js";
@@ -28,7 +28,7 @@ const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" ||
 const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? { oeffnen: { text: txt(o.text), pfad, schirm: schirmName(o.view), seg: txt(o.lohnSeg) || null, anker: txt(o.anker) || null, monat: txt(o.monat, 7) || null } } : {}; };
 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
-export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, relais = relaisLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner, warten = wartenStatt, wartet = wartetFuer, weg = wartenWeg, ohneNetz = netzFehlt } = {}) {
+export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, relais = relaisLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner, warten = wartenStatt, wartet = wartetFuer, weg = wartenWeg, ohneNetz = netzFehlt, vorab = tun === ausfuehren ? vorabLesen : null } = {}) {
   const BLICK = new Map();   // nr de l'appui → la relecture en cours (beweis-lauf.js, clé zwilling:dossier_1225)
   const GEZEIGT = new Map();   // ursache → les choses dont la page montre les boutons
   const LAUF = new Map();   // nr de l'appui → { zurueck, getan } : le retour reste ici, la page n'en connaît que l'existence
@@ -67,6 +67,7 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (d.art === "loesung-wahl" && ohneNetz()) return m("loesung-wahl-da", { wahl: [], ungelesen: true });
     if (d.art === "loesung-wahl") return m("loesung-wahl-da", { wahl: await wahl({ ursache, loesung: txt(d.loesung), feld: txt(d.feld), dinge, wer: w }) });
     const eingabe = d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500);
+    if (vorab && !ohneNetz()) vorab({ ursache, loesung: txt(d.loesung), dinge, wer: w });   // liest schon, während das Netz gefragt wird ; geschrieben wird erst nach seinem Ja
     const spaeter = await warten({ nr, ursache, loesung: txt(d.loesung), dinge, eingabe }); if (spaeter) return spaeter.nein ? nein(spaeter.nein) : m("loesung-wartet", spaeter);   // ohne Netz fängt nichts an
     const takt = setInterval(() => m("loesung-laeuft", {}), TAKT);   // eine Tür kann eine Karte öffnen (Foto, Grund) : die Seite wartet, so lange jemand ausfüllt
     const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe, wer: w }).finally(() => clearInterval(takt));

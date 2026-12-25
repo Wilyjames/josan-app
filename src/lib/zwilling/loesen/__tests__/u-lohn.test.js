@@ -14,7 +14,7 @@ function haus({ offen = {}, aktuell = "stunden", schritte = {}, stunden = [], fa
     monat: async () => ({ D: { darf: true, monat: "2026-12", offen: { istFehlt: [], istOffen: [], bestaetigung: [], ...offen }, stunden: async () => stunden }, kette: { aktuell: alle.find((x) => x.id === aktuell) || null, schritte: alle } }),
     anforderungen: async () => ({ stellen: async (a) => { tat.push(["anfrage", a]); return { neu: true }; }, zurueckziehen: async (id) => tat.push(["zurueckgezogen", id]) }),
     klaerung: async () => ({ liste: async () => liste, fragen: async (id, f) => { tat.push(["frage", id, f]); setz(id, { status: "Frage gesendet" }); }, geklaert: async (id, e) => { tat.push(["geklaert", id, e]); setz(id, { status: "geklärt" }); }, freigeben: async (id) => { tat.push(["frei", id]); setz(id, { status: "für Lohn freigegeben" }); }, freigabeZuruecknehmen: async (id) => tat.push(["wieder", id]) }),
-    freigaben: async () => ({ loehneFreigeben: async (p) => { tat.push(["loehne", p]); return { ok: true, neu: p.ids.map((id) => [id, "ts"]) }; }, loehneFreigebenZurueck: async (p) => { tat.push(["loehneZurueck", p]); return { ok: true }; } }),
+    freigaben: async () => ({ loehneFreigeben: async ({ wahl, ...p }) => { const w = await wahl(); if (w.abbruch) return w.abbruch; tat.push(["loehne", { ...p, monat: w.D.monat, ids: w.ids, bruttos: w.bruttos }]); return { ok: true, neu: w.ids.map((id) => [id, "ts"]) }; }, loehneFreigebenZurueck: async (p) => { tat.push(["loehneZurueck", p]); return { ok: true }; } }),
     abrechnen: async ({ faelle: l, kategorie, text, geschrieben }) => { tat.push(["abrechnen", l.map((f) => [f.id, f.minuten]), kategorie, text]); for (const f of l) geschrieben(f, { id: `ab-${f.id}` }); return { fertig: l.map((f) => f.id), nicht: [] }; },
     zeitbefund: async () => ({ abrechnungZuruecknehmen: async (p) => tat.push(["abrechnungWeg", p.id, p.abrechnungId]) }),
     koordination: async () => ({ todoSpeichern: async (t) => { tat.push(["aufgabe", t]); return { id: "t1" }; }, uebersicht: async () => ({ todos: [{ id: "t1", status: "offen" }] }), todoLoeschen: async (id) => tat.push(["aufgabeWeg", id]) }) };
@@ -32,6 +32,14 @@ describe("Der Zwilling löst · Lohn", () => {
     const k = LOESUNGEN.find((l) => l.id === "stunden-ist").knopf; expect(k(1, ["kompass:lohn_ist_abweichung:x"])).toBe("Ist-Stunden übernehmen"); expect(k(3, ["a", "b", "c"].map((x) => `kompass:lohn_ist_abweichung:${x}`))).toBe("Bei 3 Schichten die Ist-Stunden übernehmen");
     expect(k(1, [{ id: "kompass:lohn_ist_abweichung:alle", daten: { anzahl: 17 } }])).toBe("Bei 17 Schichten die Ist-Stunden übernehmen"); expect(k(1, ["kompass:lohn_ist_abweichung:alle"])).toBe("Überall die Ist-Stunden übernehmen");
     expect(lohnDing("gruppe:lohn_ist_abweichung|2026-12")).toEqual({ art: "stunden", schluessel: "monat:2026-12" }); expect(lohnDing("haus:lohn").art).toBe("monat");
+  });
+  it("freigeben : der Monat, beim Druck schon gelesen, gilt für diesen einen Druck ; ungelesen oder ohne Recht zählt er nicht", async () => {
+    const bereit = { stand: "offen", bereite: [{ mitarbeiterId: "ma-1", name: "Test A", brutto: 10 }] }, H = haus({ schritte: { freigabe: bereit } }), lies = H.monat; let n = 0, tot = false;
+    H.monat = async () => { n += 1; const M = await lies(); return tot ? { ...M, kette: { ...M.kette, schritte: M.kette.schritte.map((x) => ({ ...x, stand: "nicht_gelesen" })) } } : M; };
+    const T = lohnLoesenTueren(H), F = LOHN_LOESEN_TUER.FREI, d = { dinge: ["lohnschritt:freigabe"] };
+    await T[`${F}Vorab`](d, EL); expect(n).toBe(0); await T[`${F}Vorab`](d, LO); expect([n, H.tat.length]).toEqual([1, 0]);
+    expect((await T[F](d, LO)).getan).toEqual(["lohnschritt:freigabe"]); expect(n).toBe(1); await T[F](d, LO); expect(n).toBe(2);
+    tot = true; await T[`${F}Vorab`](d, LO); tot = false; expect((await T[F](d, LO)).getan).toEqual(["lohnschritt:freigabe"]); expect(n).toBe(4);
   });
   it("nächster Schritt « Stunden » : je Person eine Anfrage mit ihren eigenen Schichten, und zurück", async () => {
     const H = haus({ offen: { istFehlt: [s("ma-1", "Test A", "2026-12-08"), s("ma-1", "Test A", "2026-12-09"), s("ma-2", "Test B", "2026-12-09"), s("ma-3", "Test C", "2026-12-09")] }, ohne: ["ma-3"] }), T = lohnLoesenTueren(H), r = await T.lohnNaechsterSchritt({ dinge: ["haus:lohn"] }, LO);

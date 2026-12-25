@@ -476,8 +476,8 @@ function laufendZuFehler(monat) {
 //  connu fait foi (lib/sperrLesung.js) ; `streng` le refuse aussi.
 //  Sous AUS `lohn:sperre_failclosed` (défaut) : `istGeschlossen` d'avant.
 // ============================================================
-async function sperrStandVon(monat, { streng = false } = {}) {
-  const { wert, sicher } = await sperrLesen(ABSCHLUSS_KEY, {}, { streng });
+async function sperrStandVon(monat, { streng = false, gelesen = null } = {}) {
+  const { wert, sicher } = await (gelesen || sperrLesen(ABSCHLUSS_KEY, {}, { streng }));
   const a = (wert || {})[monat] || null;
   if (a && a.status === "geschlossen") { monatStandMerken(monat, "zu"); return "zu"; }
   if (sicher) { monatStandMerken(monat, "offen"); return "offen"; }
@@ -485,7 +485,7 @@ async function sperrStandVon(monat, { streng = false } = {}) {
   return "unbekannt";
 }
 /** Le stand du verrou, pour qui veut DIRE le doute (écran) au lieu de le taire. */
-abschlussRepository.sperrStand = sperrStandVon;
+abschlussRepository.sperrStand = sperrStandVon; /* Z4 25.12 : la lecture part MAINTENANT, le mois se dit après ; le même jugement que istGeschlossen */ abschlussRepository.geschlossenLeser = () => { const streng = sperreFailClosedAn(), p = streng ? sperrLesen(ABSCHLUSS_KEY, {}) : kv.list(); p.catch(() => {}); return async (monat) => { if (streng) return (await sperrStandVon(monat, { gelesen: p })) !== "offen"; const a = ((await p) || {})[monat]; return !!(a && a.status === "geschlossen"); }; };
 /** 28.11.2026 (lohn:urlaub_mois_clos_fige_1128, AUS : le registre n'est pas posé) — chaque lecture de la carte du verrou
  *  pose aussi les mois clos du congé (verwaltung/urlaubMonatZu.js). La lecture rendue ne change pas. */
 const _abschlussListeLesen = abschlussRepository.list;
