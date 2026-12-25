@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import ImZwilling from "../../../components/loesen/ImZwilling.jsx";
-import Loesungen from "../../../components/loesen/Loesungen.jsx";
+import Loesungen from "../../../components/loesen/Loesungen.jsx"; import LnStand from "../../zwillingNeu/mein/LnStand1225.jsx";
 import { dossierLoesen, dossierWahl } from "../../../lib/zwilling/dossier1225.js";
 import { dossierAbonnieren, dossierLesen, dossierMerken } from "../../../lib/zwilling/dossierSpeicher1225.js";
 import { werJetzt } from "../../../lib/zwilling/loesen/ausfuehren.js";
@@ -61,6 +61,7 @@ export default function DossierKarte({ onDa = null, onZu = null, haus = HAUS }) 
       {MODUS_WORT[d.modus] ? <p className="wpl-dos-still">{tt(MODUS_WORT[d.modus])}</p> : null}
       <Dinge d={d} onWahl={wahl} fertig={schon} />
       {liegt ? <p className="wpl-dos-still">{liegt}</p> : null}{frist ? <p className="wpl-dos-still">{frist}</p> : null}
+      {schon ? null : <LnStand loesen={loesen} klasse="wpl-dos-still" />}
       {beweis && !schon && !(hier && beweis.ton !== "ok") ? <p className="wpl-dos-beweis" role="status" data-ton={beweis.ton}><i aria-hidden="true" />{beweis.satz}</p> : null}
       {schon ? <p className="wpl-dos-beweis" role="status" data-ton={jetzt.ton}><i aria-hidden="true" />{jetzt.satz}</p> : null}
       {knopfDa && !(beweis && beweis.ton === "ok") ? <Loesungen ursache={loesen.ursache} dinge={loesen.dinge} einzeln wirkungen={wirkungenVon(d)} onErledigt={nach} sonst={<p className="wpl-dos-still">{tt("Hier kann dein Profil nichts ändern.")}</p>} /> : !loesen && d.modus === "jetzt" ? <p className="wpl-dos-still">{tt("Wähl mindestens eine Sache aus.")}</p> : null}

@@ -235,7 +235,7 @@ describe("S6-K ③ close, elle disparaît ; rouverte avec motif, elle revient", 
   });
   it("une leçon ne se supprime pas : la porte n'a aucun geste qui efface", () => {
     const gestes = Object.keys(L).filter((k) => typeof L[k] === "function");
-    expect(gestes.sort()).toEqual(["holen", "lehreSchliessen", "lehreSchreiben", "lehreWiederoeffnen", "liste"]);
+    expect(gestes.sort()).toEqual(["holen", "lehreBestaetigen", "lehreBestaetigungZurueck", "lehreSchliessen", "lehreSchreiben", "lehreWiederoeffnen", "liste"]);
   });
 });
 

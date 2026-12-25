@@ -36,7 +36,7 @@ export { MAT_STATUS };
 
 // Statuts où le matériel est « draußen » (pas rentré) → listes de retour.
 export const DRAUSSEN_STATUS = ["auf Baustelle", "bei Mitarbeiter"];
-export const RADAR_TAGE = 7;
+import { RADAR_TAGE } from "../../lib/warnFristen1225.js"; export { RADAR_TAGE };
 
 // ============================================================
 //  R11 · A12 (03.09.2026) — LE TEMPS DU MAGASIN EST CELUI DE BERLIN,

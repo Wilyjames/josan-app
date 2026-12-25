@@ -61,7 +61,7 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
   // Wily hat eine Zeile dieser Seite geöffnet (« Zuletzt umgestellt », ein Bereich) : aufklappen und hinbringen, nichts einstellen
   const gelesen = d !== null && !d.fehler; useEffect(stelleAnmelden, []); useEffect(() => (gelesen ? stelleHolen() : undefined), [gelesen]);
   // « N Punkte gehen nicht weiter » : la cloche renvoie ici ; les raisons sont dans l'écran du haut → une ligne y mène
-  const [stauN, setStauN] = useState(null), zumStau = useRef(vonGlocke), stauDa = da && stauAn();
+  const [stauN, setStauN] = useState(null), zumStau = useRef(vonGlocke), stauDa = da && stauAn() && [null, "chefin", "master"].includes(profil());   // le serveur ne répond qu'à la direction (42501) : les autres ne demandent pas
   useEffect(() => { if (!stauDa) return undefined; let lebt = true; stauZahl(stauPorten).then((n) => { if (lebt) setStauN(n); }); return () => { lebt = false; }; }, [stauDa, stauPorten]);
   const zuDenGruenden = () => { const e = unten.current && unten.current.querySelector(STAU_ZIEL); (e || unten.current)?.scrollIntoView({ block: "start", behavior: "smooth" }); };
   // l'écran du haut se charge : on attend la carte des raisons (8 s au plus), puis on y va une fois

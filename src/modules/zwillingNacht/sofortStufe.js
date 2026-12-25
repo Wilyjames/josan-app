@@ -10,6 +10,7 @@
 // ============================================================
 import { ERSATZ_GESTE_ID, ERSATZ_STUFE_SCHALTER } from "../../lib/vernetzung/wirkung/planErsatz1224.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { nurVorschlagAn } from "../../lib/vernetzung/nurVorschlag1225.js";   // 25.12. (ordre du Chef) : niveau 3 au plus, l'app n'installe personne ; ce qui presse se dit quand même
 import { einspruchStundenFuer, schichtBeginn, schichtWoUndWann, wannWort } from "./frist.js"; import { schonAn } from "./schalter.js";
 
 const L = (v) => (Array.isArray(v) ? v : []), txt = (v) => (v == null ? "" : String(v).trim());
@@ -44,8 +45,9 @@ export async function ersatzAnkuendigen(plan, { an = ersatzStufeAn, teile = teil
     const g = T.gesteVon(ERSATZ_GESTE_ID);
     if (!g || !g.ausfuehren || !g.rueckgaengig) return nichts("ohne_ausfuehrer");
     const r = T.stufeFuer({ ablauf: g.ablauf, schritt: g.schritt }, T.quellen()), stufe = Math.max(0, Math.min(Number(r && r.wirksam) || 0, T.gesteDeckel(g), 4));
-    if (stufe < 4) return nichts("stufe", stufe);
+    const nur = stufe === 3 && nurVorschlagAn(); if (stufe < 4 && !nur) return nichts("stufe", stufe);
     const angekuendigt = [], knapp = l.filter((x) => einspruchStundenFuer(x.ctx.beginn, jetzt) == null);
+    if (nur) return knapp.length ? { ...nichts("eilt", stufe), eilt: knapp } : nichts("stufe", stufe);
     // trop tard pour un nouvel ordre ; un ordre déjà annoncé (à temps) court toujours
     const schonDa = new Map(knapp.length ? L(await T.offene()).filter((a) => a && a.schluessel).map((a) => [a.schluessel, a]) : []);
     const eilt = knapp.filter((x) => !schonDa.has(x.schluessel));
@@ -63,7 +65,7 @@ export async function ersatzAnkuendigen(plan, { an = ersatzStufeAn, teile = teil
 export async function eiltLesen(schon, { jetzt = Date.now(), teile = teileEcht } = {}) {
   const E = await import("./eilt.js"), roh = E.eiltAus(schon, { jetzt }); if (!roh.length) return [];
   const T = await teile(); await T.laden(); const g = T.gesteVon(ERSATZ_GESTE_ID); if (!g || !g.ausfuehren) return [];
-  const r = T.stufeFuer({ ablauf: g.ablauf, schritt: g.schritt }, T.quellen()); if (Math.min(Number(r && r.wirksam) || 0, T.gesteDeckel(g)) < 4) return [];
+  const r = T.stufeFuer({ ablauf: g.ablauf, schritt: g.schritt }, T.quellen()); if (Math.min(Number(r && r.wirksam) || 0, T.gesteDeckel(g)) < (nurVorschlagAn() ? 3 : 4)) return [];
   const o = await T.offene(), { namenAus } = await import("../einsatzsteuerung/besterPlan/sicht.js"), name = namenAus(schon.stand);
   return E.eiltAus(schon, { jetzt, offen: L(o).map((a) => a && a.schluessel) }).map((x) => ({ ...x, wer: name(x.panne.id) || "Eine Person", satz: eiltSatz(x.eilt, jetzt), ersatz: ersatzZeilen(x.eilt, schon.stand && schon.stand.weeks, name), ersatzName: einName(x.eilt, name), andere: L(x.andere).map((o) => ({ eilt: o.eilt, ersatzName: einName(o.eilt, name), ersatz: ersatzZeilen(o.eilt, schon.stand && schon.stand.weeks, name) })).filter((o) => o.ersatzName) }));
 }
@@ -95,6 +97,7 @@ export function eiltSatz(eilt, jetzt = Date.now()) {
   const l = L(eilt); if (!l.length) return "";
   const b = l.map((x) => x.ctx).filter((c) => Number.isFinite(c.beginn)).sort((x, y) => x.beginn - y.beginn)[0];
   const wann = !b ? "" : b.beginn <= jetzt && b.mitUhr ? `Die Schicht hat ${wannWort(b.beginn, jetzt)} begonnen. ` : `Die Schicht beginnt ${wannWort(b.beginn, jetzt, { mitUhr: b.mitUhr })}. `;
+  if (nurVorschlagAn()) return `${wann}Wily setzt niemanden allein ein. Bitte jetzt entscheiden.`;
   return `${wann}Für eine Einspruchsfrist ist es zu spät: Wily setzt hier niemanden allein ein. Bitte jetzt entscheiden.`;
 }
 /** Une cloche par Schicht à l'Einsatzleitung, sans nom. Même id : la même Schicht ne sonne pas deux fois. → les cloches envoyées. */

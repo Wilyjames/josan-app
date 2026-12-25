@@ -13,6 +13,7 @@
 //  Le niveau suit LE lecteur unique (src/lib/vernetzung/stufe.js, stufeFuer) ; rien n'est inventé : null = « nicht gemessen ».
 // ============================================================
 import { eingestelltAn, STUFE_STANDARD, stufeHerkunft } from "./einstellung1221.js";   // C2-PS-EING (planspiel:eingestellt_1221)
+import { istNurVorschlag, NUR_EINSATZLEITUNG_SCHALTER } from "../../../lib/vernetzung/nurVorschlag1225.js";
 import { stufeFuer, QUELLE_TEXT } from "../../../lib/vernetzung/stufe.js";
 /** fix:autonomie_ohne_deckel_1221 (C2-GARDES-RETRAIT-4, point 8, 22.12) : AN → un Ablauf de paie n'est plus « Lohn: manuell » ;
  *  il a sa Stufe lue, son plafond, et « … auf Maximum » le monte comme les autres (le serveur décide, migration 20261221090000).
@@ -122,6 +123,7 @@ export function pupitreLesen({ gen = null, karte = null, ablaufStufen = null, au
     // C2-PS-EING (planspiel:eingestellt_1221 AN) : un Ablauf que personne n'a réglé tourne au Standard 4 (ordre du Chef 21.12),
     // et un domaine sans niveau lu (« {} ») prend aussi le Standard 4. AUS : le défaut d'hier (1), à l'octet.
     ...(eingestelltAn(karte) ? { standard: STUFE_STANDARD } : {}),
+    ...(istObj(karte) && karte[NUR_EINSATZLEITUNG_SCHALTER] === "an" ? { nurVorschlag: istNurVorschlag } : {}),   // 25.12. : planification et paie, 3 au plus, comme le serveur
   };
   const profilName = (p) => (namen && namen[p]) || p;
   const gruppen = Object.fromEntries([...DOMAENEN, "lohn"].map((d) => [d, []]));
