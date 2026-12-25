@@ -9,13 +9,13 @@
 import { useState } from "react";
 import { folgenVorGesteAn } from "../../modules/zwillingFolgen/schalter.js";
 import { faul } from "../FaulerBildschirm.jsx";
-import { hierBleibt, hierNach } from "./hierBleibt.js";
+import { hierBleibt, hierNach, hierWar } from "./hierBleibt.js";
 import { loestAn } from "./schalter.js";
 
 const Teil = faul(() => import("./ZwillingHierTeil.jsx"), { still: true });
 /** Nach dem Druck nimmt der Schirm die Sache oft aus seiner Liste : Ergebnis und « Rückgängig » bleiben trotzdem stehen, bis es zurückgenommen ist oder der Schirm zugeht. */
 export default function ZwillingHier({ onErledigt = null, dinge, ...p }) {
-  const [war, setWar] = useState(null), { alle, weg } = hierBleibt(war, dinge);
+  const [roh, setWar] = useState(null), war = hierWar(roh, dinge), { alle, weg } = hierBleibt(war, dinge);
   if (!folgenVorGesteAn() || !loestAn() || !p.ursache || !alle.length) return null;
   return <Teil {...p} dinge={alle} satz={weg ? "" : p.satz} onErledigt={(e) => { setWar(hierNach(war, alle, e)); if (onErledigt) onErledigt(e); }} />;
 }

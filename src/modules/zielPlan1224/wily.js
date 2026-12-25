@@ -94,7 +94,7 @@ export function planKarte(p, anders = "") {
   const zeile = [anders || p.bevorzugt, `${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team`,
     `${p.personen} eigene ${p.personen === 1 ? "Person" : "Personen"}${p.externPosten ? `, ${p.externPosten} Posten extern` : ""}`,
     p.nachweisOffen ? `${p.nachweisOffen} ${p.nachweisOffen === 1 ? "Nachweis" : "Nachweise"} zu bestätigen` : "", ...luecken,
-    p.anfahrt && p.anfahrt.gelesen ? `Anfahrt: ${p.anfahrt.text}` : "", !p.betraegeVerborgen && p.kosten ? `Kosten: ${p.kosten}` : ""].filter(Boolean);
+    p.anfahrt && p.anfahrt.gelesen ? `Anfahrt: ${p.anfahrt.text}${!p.betraegeVerborgen && p.anfahrt.sprit ? `, ${p.anfahrt.sprit.text}` : ""}` : "", !p.betraegeVerborgen && p.kosten ? `Kosten: ${p.kosten}` : ""].filter(Boolean);
   return { text: punkt(planSatz(p)), block: "zwilling_drei_plaene", karte: { name: `Plan ${p.buchstabe} · ${p.titel}`, pastille: `${p.stunden} besetzt`, zeile: zeile.join("\n"), sprich: `Plan ${p.buchstabe}, ${p.titel}: ${p.stunden} besetzt, ${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team` } };
 }
 
@@ -110,18 +110,21 @@ async function zielLesen(o, mit = null) {
   const z = zielAusSatz(o.satz, { orte });
   if (!z) return { halt: "Das habe ich nicht als Ziel gelesen. Zum Beispiel: Baustelle Nord, 12 Leute, KW 2" };
   if (z.fehlt.length) return { halt: `Es fehlt noch: ${z.fehlt.join(", ")}. Zum Beispiel: Baustelle Nord, 12 Leute, KW 2` };
-  const stand = await standVon(o, mit);
+  let stand = await standVon(o, mit);
   if (!stand) return { halt: "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };
   const { dreiPlaene, betragRolleFuer: betragRolle } = await import("./dreiPlaene.js");
   const jetzt = o.jetzt || new Date(), drole = o.kontext && o.kontext.drole;
   const lehren = await (await import("../erfahrung/lehrenVorschlag1224.js")).lehrenHolen(), heute = heuteVon(jetzt), { montagAb } = await import("./montag.js");
   const frage = { heute, lehren, erfahrung: await (await import("./planErfahrung1225.js")).planErfahrungHolen(z.baustelle, heute), ziel: { baustelle: z.baustelle, anzahl: z.anzahl, ...(z.kw ? { kw: z.kw } : z.woche ? { montag: montagAb(heute, z.woche === "diese" ? 0 : 1) } : {}), ...(z.zusaetzlich ? { zusaetzlich: true } : {}), ...(z.tage ? { tage: z.tage } : {}), ...(z.von ? { von: z.von, bis: z.bis } : {}) }, rolle: betragRolle(drole ? { drole } : undefined) };
   //  dans un Worker, pour que la fenêtre de Wily reste vivante ; un banc qui pose ses propres options calcule ici
-  const r = mit && mit.opt ? dreiPlaene(stand, { ...frage, ...mit.opt }) : await (await import("./hintergrund.js")).dreiPlaeneHinten(stand, frage);
+  const wege = mit && mit.opt ? null : await (await import("./anfahrtLaden.js")).anfahrtLaden(drole);
+  const rechne = async () => (mit && mit.opt ? dreiPlaene(stand, { ...frage, ...mit.opt }) : (await import("./hintergrund.js")).dreiPlaeneHinten(stand, { ...frage, anfahrt: wege ? wege(stand)(frage.ziel) : null })); let r = await rechne();
+  //  la semaine du but n'est pas encore en mémoire : Wily la lit lui-même, comme la page (wocheLaden.js), au lieu de demander de l'ouvrir
+  if (!r.gelesen && (r.fehlt || []).length) { const laden = (mit && mit.laden) || (await import("./wocheLaden.js")).wocheLadenFuer, neu = await Promise.all(r.fehlt.map((m) => laden(m))), nein = neu.find((x) => !x || !x.ok); if (nein) return { halt: nein.text.replace("Diese Woche ist", `Die ${r.woche.text} ist`) }; stand = { ...stand, weeks: [...stand.weeks, ...neu.map((x) => x.woche)] }; r = await rechne(); }
   if (!r.gelesen) return { halt: r.woche ? `Der Wochenplan der ${r.woche.text} ist noch nicht geladen. Öffne diese Woche im Wochenplan, dann rechne ich die drei Pläne.` : "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };
   merken(o.kontext && o.kontext.person && o.kontext.person.name, { r, stand }, jetzt);
-  const k = r.ziel, zeilen = [["Baustelle", k.baustelle], ["Woche", k.woche.text], ["Tage", k.tage.map((t) => t.name).join(", ")], ["Schicht", k.schicht.text], ["Team", k.team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")], ...(k.schonDa ? [["Schon da", k.schonDa.satz]] : [])];
-  const annahmen = [...(z.kw || z.woche ? [] : [`Annahme: ${k.woche.text}, du hast keine Woche gesagt`]), ...k.annahmen.map((a) => a.text)];
+  const k = r.ziel, zeilen = [["Baustelle", k.baustelle], ["Woche", k.woche.text], ...(k.tage.length ? [["Tage", k.tage.map((t) => t.name).join(", ")]] : []), ["Schicht", k.schicht.text], ["Team", k.team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")], ...(k.schonDa ? [["Schon da", k.schonDa.satz]] : [])];
+  const annahmen = [...(z.kw || z.woche || k.annahmen.some((a) => a.feld === "woche") ? [] : [`Annahme: ${k.woche.text}, du hast keine Woche gesagt`]), ...k.annahmen.map((a) => a.text)];
   if (!r.plaene.length) return { zeilen, antwort: antwortBauen(r.satz, { mehr: annahmen }) };
   const { unterschiedZeilen, namenAus } = await import("./dreiPlaeneSicht.js"), anders = unterschiedZeilen(r.plaene, namenAus(stand.sd));
   return { zeilen, antwort: antwortBauen(r.satz, { karten: planKarten(r.plaene, anders), mehr: [...annahmen, "Der Wochenplan ändert sich erst, wenn du einen Plan nimmst und Ja sagst"], chips: r.plaene.map((p) => `Nimm Plan ${p.buchstabe}`) }) };

@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { leitstandAn } from "./schalter.js";
-import { leitstandPorten } from "./laden.js";
+import { leitstandPorten } from "./laden.js"; import { einstellungNachlesen } from "./einstellungSofort1225.js";
 
 export const NETZ_TEXT = Object.freeze({ 0: "Aus", 1: "Vorschlagen", 2: "Auto mit Einspruch", 3: "Auto" });
 export const QUELLE_TEXT = Object.freeze({ leitung: "von der Leitung", netz: "aus dem Netz", start: "Start" });
@@ -19,11 +19,10 @@ export function useNetzStufen(porten = null) {
   useEffect(() => {
     if (!an) return undefined;
     let lebt = true;
-    (async () => {
-      const r = await (porten || leitstandPorten()).autonomieEinheitlich();
-      if (lebt && r && !r.fehler && Array.isArray(r.zeilen)) setM(Object.fromEntries(r.zeilen.map((z) => [z.id, z])));
-    })();
-    return () => { lebt = false; };
+    const lesen = () => (porten || leitstandPorten()).autonomieEinheitlich(), setzen = (r) => { if (lebt && r && !r.fehler && Array.isArray(r.zeilen)) setM(Object.fromEntries(r.zeilen.map((z) => [z.id, z]))); };
+    (async () => { setzen(await lesen()); })();
+    const ab = einstellungNachlesen(lesen, setzen);   // REGLER-100 (25.12.) : réglé ailleurs → relu ici
+    return () => { lebt = false; ab(); };
   }, [an, porten]);
   return an ? m : null;
 }

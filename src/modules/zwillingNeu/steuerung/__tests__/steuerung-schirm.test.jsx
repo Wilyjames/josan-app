@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Steuerung from "../Steuerung.jsx";
+import Host from "../Host.jsx";
 import { daten, JETZT } from "./beispiel.js";
 import { startWort, stoppWas, stoppWeiter } from "../../../planspiel1215/host/pupitre/stopp.js";
 const html = (d, mehr = {}) => renderToStaticMarkup(<Steuerung d={d} jetzt={JETZT} kannZurueck={() => true} {...mehr} />);
@@ -20,9 +21,10 @@ describe("Zwilling-Steuerung : l'écran", () => {
     const h = html(daten()), unten = h.indexOf('<details class="zst-unten"'), vorn = h.slice(0, unten); expect(unten).toBeGreaterThan(h.lastIndexOf("data-bereich="));
     expect(vorn).not.toMatch(/Diese Woche|Gezählt sind|Schritte erledigt|Zuletzt umgestellt/); for (const t of ["Heute passiert", "Zuletzt umgestellt", "Gezählt sind"]) expect(h.slice(unten)).toContain(t); expect(h).not.toMatch(/<details[^>]* open/);
   });
-  it("Ordre du Chef, 24.12. : les pages d'hier (Ziele, Glieder, Fristen …) sont sur la page, sans clic", () => {
-    const host = readFileSync(new URL("../Host.jsx", import.meta.url), "utf8"); expect(host).toContain('{da && (!ruhe || auf) ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}'); expect(host).toContain("da = d !== null && !!bisher");
-    // 24.12., 14:32 (tranché par COORD) : seulement sous zwilling:ruhe_1224, elles sont derrière un clic ; clé éteinte, `ruhe` est faux : sans clic, comme ce matin
-    expect(host).toContain("const ruhe = ruheAn() && !!bisher"); expect(host).toContain("mehr = ruhe ? { onMehr:"); expect(host).toContain("useState(() => !!ziel)");
+  it("Ordre du Chef, 25.12. : l'écran d'origine et ses onglets en haut, sans clic, quelle que soit la clé ; la page neuve dessous", () => {
+    const seite = renderToStaticMarkup(<Host lesen={() => new Promise(() => {})} hoeren={() => () => {}} porten={{}} auftraege={{ kann: () => null }} bisher={<p data-alt="">Ziele Glieder Fristen Szenarien</p>} />);
+    expect(seite.startsWith('<div data-zst-seiten=""><p data-alt="">Ziele Glieder Fristen Szenarien</p></div>')).toBe(true); expect(seite.length).toBeGreaterThan(120);
+    const ohne = renderToStaticMarkup(<Host lesen={() => new Promise(() => {})} hoeren={() => () => {}} porten={{}} auftraege={{ kann: () => null }} />); expect(ohne).not.toContain("data-zst-seiten");
+    const host = readFileSync(new URL("../Host.jsx", import.meta.url), "utf8"); expect(host).not.toContain("ruheAn"); expect(host).not.toContain("onMehr");
   });
 });

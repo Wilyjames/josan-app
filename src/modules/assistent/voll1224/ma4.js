@@ -4,6 +4,8 @@
 //  Toujours pour SOI. `lesen` n'écrit rien ; portes : ma4Tueren.js, celles des boutons (planGesten.js, MaSonstigeAntraege).
 // ============================================================
 import { txt, klein, periodeLesen, EIN_TAG, rufNeu } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, dayDate, dateLabel, DAYS } from "../../../lib/dates.js";
+/** Was sich gerade nicht lesen lässt, geht als Nachricht an die Disposition (hier, weil ma5 und ma6 es beide brauchen ; so rufen sie sich nicht im Kreis). */
+export async function alsNachricht(o, was) { const r = await (await import("./ma2.js")).nachrichtLesen(o); return { ...r, offen: [`${was} gerade nicht gelesen. Darum geht es als Nachricht an die Disposition.`, ...(r.offen || [])] }; }
 
 export const MA4_TUER = Object.freeze({ ABLEHNEN: "maSchichtAblehnen", UNSICHER: "maSchichtNochUnsicher", ABSAGE: "maAbsage", DOCH: "maDochKommen", FAHRT_JA: "maMitfahrtJa", FAHRT_NEIN: "maMitfahrtNein", FAHRT_PROBLEM: "maMitfahrtProblem", TAUSCH_ANTWORT: "maTauschAntwort" });
 const PLAN_FEHLT = { halt: "Dein Plan lädt gerade nicht. Es wird nichts gesendet." };
@@ -63,7 +65,7 @@ const fahrtLesen = (art) => async (o) => {
 const tauschAntwortLesen = (ja) => async (o) => {
   const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." }; const l = await o.lesen.maTauschAnMich(M.maId); if (!Array.isArray(l)) return { halt: "Die Tauschanfragen an dich laden gerade nicht. Es wird nichts gesendet." };
   if (!l.length) return { halt: "Kein Kollege wartet auf deine Antwort zu einem Tausch." }; const s = klein(o.satz), nach = l.filter((t) => klein(t.von).split(/\s+/u).some((w) => w.length > 2 && s.includes(w))), t = (nach.length ? nach : l).length === 1 ? (nach.length ? nach : l)[0] : null;
-  if (!t) return { halt: "Mehrere Kollegen warten auf dich. Nenn bitte den Namen dazu.", zeilen: l.slice(0, 5).map((x) => [x.von, x.schicht]) }; const zeilen = [["Tausch mit", t.von], ["Schicht", t.schicht || "ohne Angabe"], ...(t.grund ? [["Sein Grund", t.grund]] : []), ["Deine Antwort", ja ? "Ja, ich tausche" : "Nein"]]; const grund = ja ? null : grundAus(o.satz);
+  if (!t) return { halt: "Welcher Tausch? Mehrere Kollegen warten auf dich. Nenn bitte den Namen dazu.", zeilen: l.slice(0, 5).map((x) => ["Anfrage von", [x.von, x.schicht].filter(Boolean).join(" · ")]) }; const zeilen = [["Tausch mit", t.von], ["Schicht", t.schicht || "ohne Angabe"], ...(t.grund ? [["Sein Grund", t.grund]] : []), ["Deine Antwort", ja ? "Ja, ich tausche" : "Nein"]]; const grund = ja ? null : grundAus(o.satz);
   if (!ja && !grund) return { halt: "Warum geht es nicht? Zum Beispiel: Ich lehne den Tausch ab, weil ich an dem Tag selbst arbeite", zeilen: [...zeilen, ["Grund", "fehlt"]] };
   return { zeilen: [...zeilen, ...(grund ? [["Grund", grund]] : [])], offen: [ja ? "Danach entscheidet die Einsatzleitung. Diese Antwort lässt sich hier nicht zurückholen." : "Diese Antwort lässt sich hier nicht zurückholen."], schritt: { porte: MA4_TUER.TAUSCH_ANTWORT, args: { id: t.id, ja, grund }, text: ja ? "Dem Tausch zustimmen" : "Den Tausch ablehnen" } };
 };

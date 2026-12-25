@@ -24,7 +24,7 @@ export default function BetriebZahlen({ plan, liste, istVon = null, zeitraum, dr
       {themen.length ? <dl>{themen.map((t) => { const w = b && b[t] ? wertVon(t, b[t]) : null; return (
         <div key={t}><dt>{tt(WORT[t])}</dt><dd>{w ? <Zahl za={za} k={t} s={t} z="oben" leer={w.leer}>{w.wert}</Zahl> : "—"}<small>{w ? w.klein : tt(q.isLoading ? "Wird gelesen …" : "Nicht gelesen")}</small></dd></div>); })}</dl> : null}
       {b ? <ZahlTeile key={za.auf ? `${za.auf.k}|${za.auf.s}` : "zu"} za={za} k="oben" z="oben" fest drole={drole} goto={goto} rechne={(a, darf) => betriebTeile(a, b, darf)} nachher={() => qc.invalidateQueries({ queryKey: ["statistik", "betrieb"] })} /> : null}
-      {R.schichten && liste && liste.length ? <p><button type="button" className="btn sm" disabled={stand === "laeuft"} onClick={speichern}>{tt(stand === "laeuft" ? "Wird erstellt …" : "Schichtliste als Excel")}</button><span role="status">{stand === "panne" ? tt("Das hat nicht geklappt. Bitte noch einmal tippen.") : `${liste.length} ${tt(liste.length === 1 ? "Schicht" : "Schichten")}, ${tt("ohne Löhne")}`}</span></p> : null}
+      {R.schichten && liste && liste.length ? <p><button type="button" className="btn sm" disabled={stand === "laeuft"} title={stand === "laeuft" ? tt("Wird erstellt …") : ""} onClick={speichern}>{tt(stand === "laeuft" ? "Wird erstellt …" : "Schichtliste als Excel")}</button><span role="status">{stand === "panne" ? tt("Das hat nicht geklappt. Bitte noch einmal tippen.") : `${liste.length} ${tt(liste.length === 1 ? "Schicht" : "Schichten")}, ${tt("ohne Löhne")}`}</span></p> : null}
     </section>
   );
 }

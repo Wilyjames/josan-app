@@ -43,10 +43,12 @@ export function maTueren(K) {
   };
   const istZurueck = async (a) => {
     const x = finde(a); if (!x) return WEG; const alt = (a.ergebnis && a.ergebnis.vorher) || a.alt || null; const { logEreignis } = await import("../../../lib/verlauf.js");
+    //  War die alte Zeit schon geprüft, setzt die Datenbank dieses Wort nur für die Einsatzleitung : dann steht die alte ZEIT wieder da und wartet auf ihre Prüfung.
+    const warGeprueft = !!(alt && alt.von && alt.st && alt.st !== "offen"), wieder = warGeprueft ? { von: alt.von, bis: alt.bis, st: "offen", ts: new Date().toISOString(), ...(alt.plan === undefined ? {} : { plan: alt.plan }), ...(K.me && K.me.id ? { maId: K.me.id } : {}), name: K.name } : alt;
     let geprueft = false; const { rueckmeldung } = await import("../../../lib/ehrlicheRueckmeldung.js");
-    const r = await rueckmeldung(K.setIst((p) => { const da = (p || {})[x.e.id]; if (!da || da.von !== a.ab || da.bis !== a.bis || (da.st && da.st !== "offen")) { geprueft = true; return p || {}; } const n = { ...p }; if (alt) n[x.e.id] = alt; else delete n[x.e.id]; return n; }), "state:ist");
+    const r = await rueckmeldung(K.setIst((p) => { const da = (p || {})[x.e.id]; if (!da || da.von !== a.ab || da.bis !== a.bis || (da.st && da.st !== "offen")) { geprueft = true; return p || {}; } const n = { ...p }; if (alt) n[x.e.id] = wieder; else delete n[x.e.id]; return n; }), "state:ist");
     if (geprueft) return nein("schon_geprueft", "Die Einsatzleitung hat diese Zeit schon geprüft oder geändert. Sprich bitte mit ihr."); if (r && !r.ok) return nein("nicht_gespeichert", "Deine Arbeitszeit (Ist-Zeit) steht noch so da, wie du sie gemeldet hast. Bitte versuch es gleich noch einmal.");
-    melden(() => logEreignis({ domaene: "durchfuehrung", aktion: "ist_gemeldet", akteur: K.name, vorher: `${a.ab}–${a.bis}`, nachher: alt && alt.von ? `${alt.von}–${alt.bis}` : "offen", grund: RUECKNAHME, ref: { tag: x.week.tag, bi: x.e.block, d: x.e.tag, schichtDatum: x.tag, baustelle: x.e.baustelle || null, name: K.name }, details: { was: "ist_zeit" } })); return { ok: true };
+    melden(() => logEreignis({ domaene: "durchfuehrung", aktion: "ist_gemeldet", akteur: K.name, vorher: `${a.ab}–${a.bis}`, nachher: alt && alt.von ? `${alt.von}–${alt.bis}` : "offen", grund: RUECKNAHME, ref: { tag: x.week.tag, bi: x.e.block, d: x.e.tag, schichtDatum: x.tag, baustelle: x.e.baustelle || null, name: K.name }, details: { was: "ist_zeit" } })); return { ok: true, ...(warGeprueft ? { hinweis: `Deine alte Zeit (${alt.von} bis ${alt.bis}) steht wieder da. Die Einsatzleitung prüft sie noch einmal.` } : {}) };
   };
 
   // ---- congé, maladie : `submit` de l'app (garde, chevauchement, journal, cloches) ----

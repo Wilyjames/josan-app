@@ -1,13 +1,10 @@
 /* CSS-BUERO · 25.12.2026 (ordre du Chef) — LES GRANDS ÉCRANS DU BUREAU, SANS RIEN DE COUPÉ.
    ① Le menu de gauche ne glisse jamais de côté (il débordait d'un pixel : le navigateur montrait une barre).
-   ② Une liste courte (30 lignes, un tableau de 40) prend sa hauteur : la page défile, pas une boîte dans la page ;
-      aucune dernière ligne n'est tranchée. Les longues listes gardent leur cadre.
+   ② (retirée le 25.12., Chef : « Tout doit être remis comme c'était avant ») Chaque liste garde son cadre d'avant.
    ③ Lohn-Freigabe : des colonnes fixes ; date, Baustelle, client, semaine et geste tombent les uns sous les autres. */
 @media screen and (min-width: 1021px) {
   .side .side-nav.side-nav { overflow-x: hidden; }
 
-  .shell .content :is(.table-scroll, .tbl-wrap, .table-scroll > .tbl):not(#_):not(.stamm-schirm *, .rf-komm-antr *, .dz-tabelle > *):not(:has(tbody > tr:nth-child(41))) { max-height: none; }
-  .shell .content .sec-b:not(#_):not(.stamm-schirm *, .rf-komm-antr *):not(:has(> :nth-child(31))) { max-height: none; }
 
   .rf-lohn-monat .sec.no-print > .sec-b:has(> .drow > .linkbtn) { padding-block: 4px 8px; }
   .rf-lohn-monat .sec.no-print > .sec-b:has(> .drow:nth-child(31)) { max-height: 572px; scroll-snap-type: y mandatory; }
@@ -17,8 +14,6 @@
 }
 
 @media screen and (min-width: 1021px) {
-  /* Bestätigungen · Stand der ganzen Woche : la liste entière, pas une boîte. */
-  .shell .content :is(.feed-scroll, .uke-liste):not(#_):not(:has(> :nth-child(31))) { max-height: none; }
   /* Lohn-Monat : la barre d'outils tient sur une ligne. */
   .rf-lohn-monat .plan-toolbar > .inp.search { flex: 1 1 130px; width: auto; min-width: 130px; max-width: 280px; }
   /* Stundenlöhne : les treize fonctions tiennent dans la carte, le nom sur deux lignes au plus. */
@@ -37,9 +32,6 @@
 }
 
 @media screen and (min-width: 1021px) {
-  /* Aufgaben, Überwachung, Wochen-Übersicht : la page défile, pas la liste (Eskalationen et Entscheidungen, très longues, gardent leur cadre). */
-  .shell .content .kf-liste:not(#_):not(.esk-liste, .ef-liste, .rf-komm-antr *):not(:has(> :nth-child(31))) { max-height: none; }
-  .shell .content .matrix-scroll:not(#_):not(.wochenplan *):not(:has(tbody > tr:nth-child(41))) { max-height: none; }
   /* Vertragliche Wochenstunden : tout sur une ligne, aussi à 1280. */
   .shell .content [data-testid="vws-zeile"] > .kf-lt-akt:not(#_) { display: flex; flex-flow: row nowrap; align-items: center; justify-content: flex-start; gap: 12px; margin: 0; padding: 0; }
   .shell .content [data-testid="vws-zeile"] label:not(#_) { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; white-space: nowrap; }
@@ -101,8 +93,8 @@
   .shell .content :is(.wb-bilanz, .rf-lohn-monat) .drow > .b.w150 { color: var(--tinte); }
 }
 @media screen and (min-width: 1021px) {
-  /* Rentabilität : la Baustelle reste en place, le reste défile dans sa boîte. */
-  .shell .content .st-rent :is(th, td):first-child:not(#_):not([colspan]) { position: sticky; left: 0; z-index: 1; width: 22rem; min-width: 22rem; max-width: 22rem; background: var(--flaeche); box-shadow: 1px 0 0 var(--linie-weich); }
+  /* Rentabilität : la Baustelle reste en place. 22rem poussaient Kosten, Gewinn et Marge hors du cadre (Chef, 25.12. : « remis comme avant ») ; un nom long passe à la ligne. */
+  .shell .content .st-rent :is(th, td):first-child:not(#_):not([colspan]) { position: sticky; left: 0; z-index: 1; width: 10rem; min-width: 10rem; max-width: 10rem; background: var(--flaeche); box-shadow: 1px 0 0 var(--linie-weich); }
   .shell .content .st-rent thead th:first-child:not(#_) { z-index: 3; background: var(--tbl-kopf, var(--flaeche)); }
 }
 @media screen and (min-width: 1021px) {

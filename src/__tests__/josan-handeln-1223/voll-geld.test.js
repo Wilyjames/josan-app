@@ -42,6 +42,10 @@ it("pers-a2 : la fiche est créée après le Ja, une seule fois ; le retour l'en
   expect(leute().find((m) => m.name === "Bernd Neuling")).toMatchObject({ tel: "0170 1234567", email: "bernd@beispiel.test", geburtstag: "1990-03-12", eintritt: "2027-02-01", start: "Hauptstr. 1, 34117 Kassel" });
   const r = await zurueck(lauf); expect(r.ok, JSON.stringify(r)).toBe(true); expect(leute().map((m) => m.name)).not.toContain("Bernd Neuling"); expect(leute()).toHaveLength(4);
 });
+it("pers-a2 : le Teamleiter n'écrit pas la Funktion ; la carte ne la promet pas (S5 25.12)", async () => {
+  const b = await ist("Nimm Bernd Neuling neu auf", "aufnahme", { kontext: als("teamleiter") }); expect(b.blockiert, grund(b)).toBe(false); expect(b.entwurf.zeilen.map(([k]) => k)).toEqual(["Name"]); expect(wort(b)).toContain("Die Funktion trägt die Verwaltung ein");
+  expect(grund(await karte("Bereite die Aufnahme von Bernd Neuling vor: Funktion SIPO", { kontext: als("teamleiter") }))).toContain("darf dein Profil nicht eintragen");
+});
 it("pers-a2 : variantes ; le nom manque, existe déjà, donnée fausse, autre profil, fiche changée entre-temps", async () => {
   for (const s of ["Nimm Bernd Neuling neu auf", "Leg Bernd Neuling als neuen Mitarbeiter an", "Leg eine neue Person an: Bernd Neuling, Telefon 0170 1234567", "Bitte bereite die Aufnahme von Frau Berta Neuling vor"]) { const b = await ist(s, "aufnahme"); expect(b.blockiert, `${s}: ${grund(b)}`).toBe(false); expect(b.entwurf.zeilen[0][1]).toMatch(/^Ber(nd|ta) Neuling$/u); }
   const leer = await ist("Bereite die Aufnahme einer neuen Person vor.", "aufnahme"); expect(leer.blockiert).toBe(true); expect(grund(leer)).toContain("Zum Beispiel");

@@ -8,7 +8,6 @@
 //  par l'écran « Vergleich » (garde c2-vergleich-ng-1219 « aucune paie chargée »). Tant qu'il n'est pas là : pas de bouton.
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { adresseVon } from "./anfahrt.js";
 import { wocheLadenFuer } from "./wocheLaden.js";
 import { useAppStand } from "../v2/anschluss/QuellenBand.jsx";
 import { betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
@@ -22,7 +21,7 @@ const akteur = () => { try { return verlaufAkteur() || {}; } catch { return {}; 
 /** Le profil courant peut-il écrire le plan ? Règle pas encore chargée, lecteur qui lève, profil absent : non. */
 const darfPlanSchreiben = (darfSchreiben, a) => { try { return !!darfSchreiben && !!a.drole && darfSchreiben("plan", a.drole) === true; } catch { return false; } };
 
-function Innen({ mitDossier, offene, stand: standVon, heute: heuteVon }) {
+function Innen({ mitDossier, offene, ziel, stand: standVon, heute: heuteVon }) {
   const live = useAppStand(), a = akteur(), [regel, setRegel] = useState(null);
   useEffect(() => { let lebt = true; import("../../lib/roles.js").then((m) => { if (lebt) setRegel(() => m.darfSchreiben); }, () => {}); return () => { lebt = false; }; }, []);
   const schreibt = darfPlanSchreiben(regel, a);
@@ -38,18 +37,18 @@ function Innen({ mitDossier, offene, stand: standVon, heute: heuteVon }) {
   const laden = useCallback(async (montag) => { const r = await wocheLadenFuer(montag); if (r.ok) setDazu((l) => [...l.filter((w) => w.tag !== r.woche.tag), r.woche]); return r; }, []);
   //  l'Anfahrt : la matrice des distances et LA lecture du Wochenplan, chargées une fois ; pas lues : la ligne dit « nicht gelesen »
   const [mx, setMx] = useState(null);
-  useEffect(() => { let lebt = true; Promise.all([import("../einsatzsteuerung/repository.js").then((m) => m.distanzRepository.lesen()), import("../planenSmart/planung/saetze.js")]).then(([matrix, S]) => { if (lebt) setMx({ matrix, entfernung: S.entfernung }); }, () => {}); return () => { lebt = false; }; }, []);
-  const anfahrtVon = useMemo(() => (mx && stand ? (ziel) => { const addr = adresseVon(stand.weeks, ziel && ziel.baustelle, ziel && ziel.adresse); return (id) => mx.entfernung(mx.matrix, { id }, { addr }, stand.sd); } : null), [mx, stand]);
+  useEffect(() => { let lebt = true; import("./anfahrtLaden.js").then((m) => m.anfahrtLaden(a.drole)).then((f) => { if (lebt && f) setMx(() => f); }, () => {}); return () => { lebt = false; }; }, [a.drole]);
+  const anfahrtVon = useMemo(() => (mx && stand ? mx(stand) : null), [mx, stand]);
   const bettenVon = useCallback(async (auftrag, s) => (await import("./betten.js")).vorbereiten(auftrag, s, { drole: akteur().drole, schreibRechte: (s && s.sd && s.sd.schreibrechte) || null }), []);
   //  le dossier en main (dossierZiel.js) : lu avant le premier calcul ; clé éteinte : null, rien n'est chargé
   const [hand, setHand] = useState(() => (mitDossier && dossierAn() ? { laedt: true } : null));
   useEffect(() => { if (!hand || !hand.laedt) return undefined; let lebt = true; import("./dossierHand.js").then((m) => { if (lebt) setHand(m.dossierHand); }, () => { if (lebt) setHand(null); }); return () => { lebt = false; }; }, [hand]);
   if (hand && hand.laedt && typeof window !== "undefined") return null;
-  return <DreiPlaene offene={offene} dossierHand={hand && !hand.laedt ? hand : null} stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} onNeuLesen={neuLesen} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
+  return <DreiPlaene offene={offene} ziel={ziel} dossierHand={hand && !hand.laedt ? hand : null} stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} onNeuLesen={neuLesen} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
 }
 
-/** `offene` : la page propose d'abord ce qui manque dans les 7 jours (« Ziel suchen »). `mitDossier` faux : une nouvelle Baustelle, le dossier en main ne donne pas le but. */
-export function ZielPlanHost({ mitDossier = true, offene = false, stand = undefined, heute = undefined, an = dreiPlaeneAn }) {
+/** `offene` : la page propose d'abord ce qui manque dans les 7 jours (« Ziel suchen »). `mitDossier` faux : une nouvelle Baustelle, le dossier en main ne donne pas le but. `ziel` : le but déjà dit (dans la ville). */
+export function ZielPlanHost({ mitDossier = true, offene = false, ziel = null, stand = undefined, heute = undefined, an = dreiPlaeneAn }) {
   if (!an()) return null;
-  return <Innen mitDossier={mitDossier} offene={offene} stand={stand} heute={heute} />;
+  return <Innen ziel={ziel} mitDossier={mitDossier} offene={offene} stand={stand} heute={heute} />;
 }

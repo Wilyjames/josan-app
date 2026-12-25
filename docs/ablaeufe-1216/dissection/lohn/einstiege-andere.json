@@ -67,7 +67,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.kastenAlleAnwesend",
-  "text": "doutes=Boucle de qualifizieren ; lignes futures et déjà qualifiées sautées et nommées (zeiterfassung.js:416). | id=zeitbefund.kastenAlleAnwesend | titre_de=Kasten: Alle anwesend | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › K"
+  "text": "doutes=Boucle de qualifizieren ; lignes futures et déjà qualifiées sautées et nommées (zeiterfassung.js:416). | id=zeitbefund.kastenAlleAnwesend | titre_de=Kasten: Alle anwesend | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) › K"
  },
  {
   "quelle": "D4",
@@ -87,12 +87,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.kastenNachPlan",
-  "text": "doutes=Les heures reprises partent SANS marque « ok » (pas de st) : elles restent à libérer. | id=zeitbefund.kastenNachPlan | titre_de=Kasten: Planzeiten übernehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/mo"
+  "text": "doutes=Les heures reprises partent SANS marque « ok » (pas de st) : elles restent à libérer. | id=zeitbefund.kastenNachPlan | titre_de=Kasten: Planzeiten übernehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) › Kasten (src/mo"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.ruecknahmeNachPlan",
-  "text": "id=zeitbefund.ruecknahmeNachPlan | titre_de=Planzeiten-Übernahme zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067) | bouton=Letzten Schritt zurücknehmen | decl"
+  "text": "id=zeitbefund.ruecknahmeNachPlan | titre_de=Planzeiten-Übernahme zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067) | bouton=Letzten Schritt zurücknehmen | decl"
  },
  {
   "quelle": "D4",
@@ -102,7 +102,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.kastenDurchgefuehrt",
-  "text": "id=zeitbefund.kastenDurchgefuehrt | titre_de=Kasten durchgeführt | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:999) | bouton=Kasten durchgeführt | declencheur=clic |"
+  "text": "id=zeitbefund.kastenDurchgefuehrt | titre_de=Kasten durchgeführt | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:999) | bouton=Kasten durchgeführt | declencheur=clic |"
  },
  {
   "quelle": "D4",
@@ -112,12 +112,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.ruecknahmeAbwesenheit",
-  "text": "id=zeitbefund.ruecknahmeAbwesenheit | titre_de=Abwesenheit zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067) | bouton=Letzten Schritt zurücknehmen | declencheu"
+  "text": "id=zeitbefund.ruecknahmeAbwesenheit | titre_de=Abwesenheit zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067) | bouton=Letzten Schritt zurücknehmen | declencheu"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.korrigieren",
-  "text": "id=zeitbefund.korrigieren | titre_de=Korrektur eintragen (Kategorie + Text) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302) | bouton=Korrektur | declencheur=clic | profil"
+  "text": "id=zeitbefund.korrigieren | titre_de=Korrektur eintragen (Kategorie + Text) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302) | bouton=Korrektur | declencheur=clic | profil"
  },
  {
   "quelle": "D4",
@@ -262,7 +262,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "arbeitsunfall.verbandbuchBearbeiten",
-  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2842) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
+  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2863) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
  },
  {
   "quelle": "D4",
@@ -812,7 +812,7 @@
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.lnAusDatencenterZuordnen",
-  "text": "profil=lnb | declencheur=clic | id=ln.lnAusDatencenterZuordnen | titre_de=LN aus dem Datencenter einer Box zuordnen | fichier_ligne=src/modules/ln/hooks.js:774 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:1011 | bouton=Datencenter-Auswahl « Zuordnen » | droit=src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, ch"
+  "text": "profil=lnb | declencheur=clic | id=ln.lnAusDatencenterZuordnen | titre_de=LN aus dem Datencenter einer Box zuordnen | fichier_ligne=src/modules/ln/hooks.js:774 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:1009 | bouton=Datencenter-Auswahl « Zuordnen » | droit=src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, ch"
  },
  {
   "quelle": "D2/ln2.json",

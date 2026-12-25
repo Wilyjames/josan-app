@@ -11,6 +11,7 @@
 //  (Konditionen › Stundenlöhne, grundlohnAm) und die Tagesreferenz (die
 //  ÜZ-Regel, tagesreferenzAm — EINE Referenz, K3 #43 6524555703).
 // ============================================================
+import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx";
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { ZAHL_UNLESBAR, zahlUnlesbar } from "./zahlLesbar.js";   // 11.11 · revue lohn2 Z-4
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
@@ -153,6 +154,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
               disabled={!!pruef.fehler} title={pruef.fehler ? pruef.fehler.map((f) => tt(f)).join(" · ") : ""} onClick={speichern} {...(unlesbar ? { disabled: true, title: tt(ZAHL_UNLESBAR) } : {})}>
               {tt("Ab Monat speichern")}</button>
           </div>
+          {darf && !unlesbar && !pruef.fehler && Object.keys(eingabe).length > 0 && <FolgenLohnTor geste="satz" drole={drole} daten={{ ab: `${ab}-01`, azk: { id: "probe", ziel, name: ma ? ma.name : "", ab, werte: pruef.werte, ts: "9999-12-31T00:00:00.000Z", zurueckgenommen: null } }} />}
           {pruef.fehler && Object.keys(eingabe).length > 0 && <div className="hint rot" data-testid="azk-einstellung-fehler">{pruef.fehler.map((f) => tt(f)).join(" · ")}</div>}
           </fieldset>
         </div>

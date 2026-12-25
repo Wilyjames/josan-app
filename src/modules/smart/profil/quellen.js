@@ -14,6 +14,7 @@ import { useTodos } from "./lesen/todos.js";
 import { useBefunde } from "./lesen/befunde.js";
 import { useVerlauf } from "./lesen/verlauf.js";
 import { useUkRoh } from "./lesen/ukRoh.js";
+import { useHandfahrten } from "./lesen/handfahrten.js";
 
 /** Les caches lus au passage : nom → clé. */
 export const CACHES = Object.freeze({
@@ -22,7 +23,7 @@ export const CACHES = Object.freeze({
 });
 /** D'où vient chaque donnée : `sGet` rend un repli vide quand la lecture tombe. Clé tombée = « nicht gelesen », jamais 0. */
 export const MAGAZIN = Object.freeze({
-  fuhrpark: ["state:fuhrpark"], material: ["state:material"], unterkuenfte: ["state:unterkunft"], fahrgemeinschaften: ["state:fahrgemeinschaften"],
+  fuhrpark: ["state:fuhrpark"], material: ["state:material"], unterkuenfte: ["state:unterkunft"], fahrgemeinschaften: ["state:fahrgemeinschaften"], handfahrten: ["state:fahrgemeinschaft"],
   kraftstoff: ["state:fuelreq"], projekte: ["state:projekte", "state:nachtraege"], durchfuehrung: ["state:durchfuehrung"], todos: ["state:koordination"],
   befunde: ["state:statistik_befunde"], ukRoh: ["state:unterkunft_entscheidungen"],
   statistik: ["state:fuhrpark", "state:material", "state:fuelreq", "state:unterkunft", "state:verwaltung", "state:statistik"],
@@ -37,7 +38,7 @@ export function ohneTote(roh, tot = leseFehlerFuer) {
 /** Les registres demandés par métier, en plus : aucun profil n'en lit plus de deux. */
 export const EIGENE = Object.freeze({
   lv: ["projektmanager", "chefin"], statistik: ["statistiker"], durch: ["teamleiter", "lohn"], todos: ["teamleiter"],
-  befunde: ["statistiker"], ukRoh: ["unterkunft"], verlauf: ["master"],
+  befunde: ["statistiker"], ukRoh: ["unterkunft"], verlauf: ["master"], handfahrten: ["fahrgemeinschaft"],
 });
 const liest = (was, profil) => EIGENE[was].includes(profil);
 const daten = (q) => (q && q.isSuccess ? q.data : undefined);
@@ -62,12 +63,13 @@ export function useProfilQuellen({ profil, an }) {
   const befunde = daten(useBefunde(an && liest("befunde", profil)));
   const verlauf = daten(useVerlauf(an && liest("verlauf", profil)));
   const ukRoh = daten(useUkRoh(an && liest("ukRoh", profil)));
+  const handfahrten = daten(useHandfahrten(an && liest("handfahrten", profil)));
   return useMemo(() => {
     const t = cache.todos;
     let fehler = null;
     if (an && profil === "master") { try { ladeDiagnose(); fehler = getFehler(); } catch { fehler = null; } }
     return ohneTote({ fuhrpark: cache.fuhrpark, material: cache.material, unterkuenfte: cache.unterkuenfte, fahrgemeinschaften: cache.fahrgemeinschaften,
       kraftstoff: cache.kraftstoff, todos: t && !t.leseFehler && Array.isArray(t.todos) ? t.todos : null,
-      projekte: lv, lvStand: lv === undefined ? undefined : lvCockpitStand(lv), statistik: st, durchfuehrung: durch, fehler, befunde, ukRoh, verlauf, ukLauf: cache.ukLauf });
-  }, [cache, lv, st, durch, befunde, ukRoh, verlauf, profil, an, tot]);   // eslint-disable-line react-hooks/exhaustive-deps
+      projekte: lv, lvStand: lv === undefined ? undefined : lvCockpitStand(lv), statistik: st, durchfuehrung: durch, fehler, befunde, ukRoh, handfahrten, verlauf, ukLauf: cache.ukLauf });
+  }, [cache, lv, st, durch, befunde, ukRoh, handfahrten, verlauf, profil, an, tot]);   // eslint-disable-line react-hooks/exhaustive-deps
 }

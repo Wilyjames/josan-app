@@ -14,6 +14,7 @@
 // motif ecrit dans l Antrag, passe au journal (`grund`), envoye au demandeur
 // dans sa langue. Reference : la decision du 09.08, jamais l implementation.
 
+import { ohneGrundOk } from "../ohneGrund.js";
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -50,7 +51,8 @@ describe("n214 — UNIT : le refus d Antrag passe par un motif obligatoire", () 
     const corps = corpsDe(SRC, "antragAblehnen");
     expect(corps, "antragAblehnen introuvable").toBeTruthy();
     expect(corps).toMatch(/frage\(\{/);
-    expect(corps).toMatch(/pflicht:\s*true/);
+    expect(corps).toMatch(/pflicht:!ohneGrundOk\(a\.typ\)/);   // A1 25.12 (COORD) : facultatif pour Urlaub, Krank et Vorschuss, exigé pour les autres
+    expect(["urlaub", "krank", "vorschuss"].every(ohneGrundOk)).toBe(true); expect(["tausch", "gespraech", "sonstige", "", undefined].some(ohneGrundOk)).toBe(false);
     expect(corps).toMatch(/mehrzeilig:\s*true/);
     // faute n°27 : jamais de motif pre-rempli — un placeholder n est pas une valeur.
     expect(corps).not.toMatch(/eingabe:\s*\{[^}]*wert\s*:/);

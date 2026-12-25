@@ -46,7 +46,7 @@ export const VERW_DOKUMENTE_GESTEN = Object.freeze([
     ausfuehren: async (e) => { const r = pruefen(await dokumentAblage.versionAnlegen(e.id, { grund: "Abgelehnt: neue Fassung (Vorschlag des Zwillings)" })); return { id: e.id, neu: r.dokument ? r.dokument.id : null, am: (r.dokument && r.dokument.erstelltAm) || null }; },
     rueckgaengig: async (e, ctx, erg) => { await dokumentRueckweg.neueFassungZuruecknehmen({ id: geschrieben(erg, "neu"), am: geschrieben(erg, "am"), akteur: wer(ctx), grund: "Rückgängig: vom Zwilling angelegte Fassung zurückgenommen" }); } },
   { id: "dok.archivieren", ablauf: A.archiv, schritt: "dateien.dokArchivieren", text: "Ersetzte Fassung archivieren",
-    entwurf: (c) => ({ id: c.id, nachfolger: c.nachfolger }),
+    entwurf: (c) => ({ id: c.id, nachfolger: c.nachfolger || c.neu }),   // c.neu : le numéro de la version neuve, quand la suite de « Neue Fassung » arrive ici
     //  nurDiese : une version REMPLACÉE quitte seule la circulation ; sans lui, « Archivieren » d'un LN prend toute la chaîne, donc aussi la version qui vaut (ln:folge_ln).
     ausfuehren: async (e) => { const r = pruefen(await dokumentAblage.archivieren(e.id, { grund: `Ersetzt durch ${e.nachfolger} (Vorschlag des Zwillings)`, nurDiese: true })); return { id: e.id, am: schrittAm(r) }; },
     rueckgaengig: async (e, ctx, erg) => { await dokumentRueckweg.archivierungZuruecknehmen({ id: e.id, am: geschrieben(erg, "am"), akteur: wer(ctx), grund: "Rückgängig: vom Zwilling archivierte Fassung zurückgeholt" }); } },

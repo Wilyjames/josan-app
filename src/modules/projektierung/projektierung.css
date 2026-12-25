@@ -860,5 +860,5 @@
 }
 /* 24.12.2026 (ordre du Chef) : toutes les Schichten ohne Sicherungsplan sont là, sans clic ; au bureau entières dans la page, au téléphone dans leur boîte */
 @media screen and (max-width: 620px) {
-  .pj [data-anker="projektierung-tafel-ohne-sipla-liste"]:has(tbody > tr:nth-child(5)) { max-height: 62vh; overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; }
+  .pj [data-anker="projektierung-tafel-ohne-sipla-liste"]:has(tbody > tr:nth-child(31)) { max-height: 62vh; overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; }
 }

@@ -19,6 +19,8 @@ import { useGemeinsameListe } from "./daten/liste.js";
 import { dossierMerken } from "../../lib/zwilling/dossierSpeicher1225.js";
 import { hoeheVon, mitgebracht, getanMerken, schonGetan, wiederOffen } from "./dossierWeg.js";
 import { profilVon, zeitVon } from "./daten/quellen.js";
+import { useHausSchritte } from "./daten/smartHaus.js";
+import { useLohnSchritte } from "./daten/smartLohn.js";
 import { HIER, nachDruck, schrittKey as key, wocheFertig } from "./daten/smartDossier.js";
 import { dingeVon, wegSicht } from "./daten/stadtListe1225.js";
 import "./stil/weg.css";
@@ -27,7 +29,7 @@ export const WEG_VORN = 3;
 const liest = ({ tt }) => <Abschnitt titel={tt("Deine nächsten Schritte")}><p className="wpl-ruhig" role="status" data-anker="wily.smart.liest">{tt("Deine Liste wird gelesen …")}</p></Abschnitt>;
 /** Un problème réglé reste à l'écran avec son résultat, même quand la liste ne le porte plus ; « Rückgängig » le remet à sa place. « Noch nicht bestätigt » : fait ici, mais la liste relue le porte encore. */
 export default function WegZurNull({ ctx, start = null, entscheidungen = null, oeffne = null, sonst = null }) {
-  const liste = useGemeinsameListe(ctx), profil = profilVon(ctx), minute = Math.floor(zeitVon(ctx).getTime() / 6e4), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil }), [liste, minute, entscheidungen, profil]);
+  const liste = useGemeinsameListe(ctx), profil = profilVon(ctx), minute = Math.floor(zeitVon(ctx).getTime() / 6e4), lohn = useLohnSchritte(profil, !!liste), haus = useHausSchritte(profil, liste), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil, lohn, haus }), [liste, minute, entscheidungen, profil, lohn, haus]);
   const vorbei = !!start && !!woche && woche.zaehlt && !woche.schritte.some((x) => x.id === start); useEffect(() => { if (vorbei && mitgebracht()) dossierMerken(null, werJetzt()); }, [vorbei]);   // der Fall, mit dem man in die Stadt ging, steht nicht mehr in der Liste : sein Dossier geht zu
   return woche ? <Weg ctx={ctx} woche={woche} start={start} vorbei={vorbei} oeffne={oeffne} sonst={liste ? sonst && liest(ctx) : sonst} /> : liste && sonst ? liest(ctx) : sonst;
 }
@@ -42,6 +44,7 @@ export function Weg({ ctx, woche, start = null, oeffne = null, vorbei = false, s
   if (!zeig.length && !fertig.length && !woche.ganz && (woche.laedt || !woche.fehlt.length)) return sonst;
   const danach = (x) => (r) => { setFertig((l) => nachDruck(l, x, r)); if (r.zurueckgenommen || r.wiederOffen) setAuf(x.id); else if (nachDruck([], x, r).length) setAuf(null); };
   const geh = (e) => hin((z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false), e, sucheVon(e)), oeffnen = (x) => <button type="button" className={x.loesen ? "loes-weg" : "loes-ja"} onClick={() => (x.karte ? oeffne && oeffne(x.karte) : geh(x.eintrag))}>{tt(x.karte ? "Ansehen" : x.eintrag.geste || "Öffnen")}</button>;
+  const folge = (x) => (x.eintrag && x.eintrag.folge ? `${tt("Sonst")}: ${tt(x.eintrag.folge)}` : "");   // ce qui arrive sinon : derrière « Einzelheiten », une seule phrase reste devant le bouton
   return (
     <Abschnitt titel={titel} neben={neben}>
       {vorbei && !fertig.some((x) => x.id === start) ? <p className="wpl-weg-satz" role="status">{tt("Der Fall von vorhin ist nicht mehr offen.")}</p> : null}
@@ -50,8 +53,8 @@ export function Weg({ ctx, woche, start = null, oeffne = null, vorbei = false, s
         {vorn.map((x, i) => { const da = x.id === offenId; return (
           <li key={x.id} className="wpl-weg-schritt" data-stand={da ? "auf" : "zu"} data-schritt={x.id}>
             <i aria-hidden="true">{i + 1}</i>
-            {da ? <div><strong>{tt(x.titel)}</strong>{x.ort ? <small>{x.ort}</small> : null}{x.teil ? <p>{x.teil[0]} {tt("von")} {x.teil[1]} {tt("schon getan")}</p> : null}{fremd && x.eintrag && x.eintrag.warumDu ? <p>{tt(x.eintrag.warumDu)}</p> : null}{x.eintrag && x.eintrag.folge ? <p>{tt("Sonst")}: {tt(x.eintrag.folge)}</p> : null}
-              {x.loesen ? <Loesungen einzeln ursache={x.loesen.ursache} dinge={x.loesen.dinge} {...bank} onErledigt={danach(x)} sonst={oeffnen(x)} neben={<>{x.loesen.eigen ? null : oeffnen(x)}<ImZwilling loesen={x.loesen} titel={x.titel} ort={x.ort} zurueck={{ ...HIER, filter: { schritt: x.id }, get scroll() { return hoeheVon(); } }} klasse="loes-weg" {...(tuer ? { tuer } : {})} /></>} /> : <div className="loes"><div className="loes-haupt">{oeffnen(x)}</div></div>}</div>
+            {da ? <div><strong>{tt(x.titel)}</strong>{x.ort ? <small>{x.ort}</small> : null}{x.teil ? <p>{x.teil[0]} {tt("von")} {x.teil[1]} {tt("schon getan")}</p> : null}{fremd && x.eintrag && x.eintrag.warumDu ? <p>{tt(x.eintrag.warumDu)}</p> : null}{x.loesen || !folge(x) ? null : <p>{folge(x)}</p>}
+              {x.loesen ? <Loesungen einzeln ursache={x.loesen.ursache} dinge={x.loesen.dinge} {...bank} onErledigt={danach(x)} einzelheiten={[folge(x)]} sonst={<>{folge(x) ? <p>{folge(x)}</p> : null}{oeffnen(x)}</>} neben={<>{x.loesen.eigen ? null : oeffnen(x)}<ImZwilling loesen={x.loesen} titel={x.titel} ort={x.ort} zurueck={{ ...HIER, filter: { schritt: x.id }, get scroll() { return hoeheVon(); } }} klasse="loes-weg" knapp {...(tuer ? { tuer } : {})} /></>} /> : <div className="loes"><div className="loes-haupt">{oeffnen(x)}</div></div>}</div>
               : <button type="button" className="wpl-weg-zeile" aria-expanded="false" onClick={() => setAuf(x.id)}><span><strong>{tt(x.titel)}</strong>{x.ort ? <small>{x.ort}</small> : null}</span><Zeichen name="chevron" /></button>}
           </li>); })}
       </ol> : null}

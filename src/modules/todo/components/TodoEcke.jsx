@@ -45,7 +45,7 @@ import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js"; import { ablaufSperrtFrage } from "../../verwaltung/ablaufSperrt1223.js";
-import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
+import { lnManagementListe, arbeitsliste } from "../../ln/management.js"; import { useLnDokumente, liestLnDokumente } from "../../ln/useLnDokumente1225.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   TODO_PRIO, statusInfo, quelleInfo, prioInfo, istUeberfaellig,
@@ -309,11 +309,11 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast, period
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
 // ---------- Auto-Vorschläge live (mêmes anomalies que le cockpit Teamleiter) ----------
-function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const rechnungFehlt = useRechnungFehlt(), lt = useLeitstand({ enabled: true }), vw = useVerwaltung(), ub = useUnbestaetigt(week, {});   // C2-UEBUNG M4 : la liste de la file ; null = clé éteinte
-  return useMemo(() => vorschlaegeAus({ lt, vw, ub, week, lnState, mitarbeiter, rechnungFehlt, drole, todos }), [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.zeilen, drole, todos, rechnungFehlt]);   // eslint-disable-line react-hooks/exhaustive-deps -- les mêmes sources qu'hier : `lt`, `vw` et `ub` changent d'objet à chaque rendu
+function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const rechnungFehlt = useRechnungFehlt(), lt = useLeitstand({ enabled: true }), vw = useVerwaltung(), ub = useUnbestaetigt(week, {}), dokumente = useLnDokumente(liestLnDokumente(drole));   // C2-UEBUNG M4 : la liste de la file ; null = clé éteinte
+  return useMemo(() => vorschlaegeAus({ lt, vw, ub, week, lnState, dokumente, mitarbeiter, rechnungFehlt, drole, todos }), [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, dokumente, mitarbeiter, ub.zeilen, drole, todos, rechnungFehlt]);   // eslint-disable-line react-hooks/exhaustive-deps -- les mêmes sources qu'hier : `lt`, `vw` et `ub` changent d'objet à chaque rendu
 }
 // 25.12.2026 (ZWILLING-SMART-4) : le calcul seul, pur ; écran et Wily (todo/vorschlaege.js) lisent la même liste.
-export function vorschlaegeAus({ lt, vw, ub, week, lnState, mitarbeiter, rechnungFehlt, drole, todos, jetzt = new Date() }) {
+export function vorschlaegeAus({ lt, vw, ub, week, lnState, dokumente = null, mitarbeiter, rechnungFehlt, drole, todos, jetzt = new Date() }) {
     const anfragen = lt.anfragen || [];
     // n154 : chaque anomalie transporte la DATE DE SON EVENEMENT. Sans elle,
     // `autoTodos` ne pouvait ancrer ses echeances que sur `now` — donc elles
@@ -328,7 +328,7 @@ export function vorschlaegeAus({ lt, vw, ub, week, lnState, mitarbeiter, rechnun
         // l echeance se recalculait a chaque rendu au lieu d etre fixe.
         ablauf: d.ablaufAm || null,
         abgelaufen: d.status === "abgelaufen", ...(d.status === "abgelaufen" ? { sperrt: sperrt(d) } : {}) }));
-    const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
+    const lnListe = week ? lnManagementListe(week, lnState || {}, null, dokumente, jetzt) : [];
     const lnOffen = arbeitsliste(lnListe).filter((e) => e.needsLn && e.lnStand !== "kommt")   // S5 23.12 : pas d'Aufgabe pour une Schicht qui n'est pas finie
       // n154 : `dd` est le JOUR DE LA SCHICHT, deja calcule par
       // `lnManagementListe`. Il suffisait de le passer.

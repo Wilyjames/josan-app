@@ -37,17 +37,18 @@ export function stelleVon(id, jetzt = new Date()) {
 const dokumente = async () => { try { const { dokumenteListeAbfrage } = await import("../../dokument/listenLeser.js"), l = await dokumenteListeAbfrage().queryFn(); return Array.isArray(l) ? l : null; } catch (e) { console.warn("[zwilling-loesen] Dokumente", e && e.message); return null; } };
 /** Zurückgegeben : was daran nicht stimmt, so wie es im LN-Management steht. */
 const mangel = (rec) => txt(rec && (rec.grundId === "sonstiges" ? rec.note || rec.motiv : [rec.motiv, rec.note].map(txt).filter(Boolean).join(", ")));
-/** Frisch gelesen : wo der Nachweis fehlt, zurückgegeben wurde oder auf die Unterschrift wartet, und wer ihn schuldet ; null : nicht gelesen. */
-async function lnFehlt(dinge, wer) {
+/** Frisch gelesen : wo der Nachweis fehlt, zurückgegeben wurde oder auf die Unterschrift wartet, und wer ihn schuldet ; null : nicht gelesen. `montage` : dazu jede Baustelle dieser Wochen (Vernetzung, lnFehlt1225.js). */
+export async function lnFehlt(dinge, wer, montage = []) {
   const [{ planungRepository, wochenLesen }, M, { lnRepository }, { stammdatenLesen }, { lnVorhanden }, { schichtBeendet }, { lnEinreicherName }, { maByName }] = await Promise.all([import("../../../data/repositories/planung.js"), import("../../../modules/ln/management.js"), import("../../../modules/ln/repository.js"), import("../../lohnsaetze.js"), import("../../../modules/ln/logic.js"), import("../../../modules/abschluss/offen.js"), import("../../../modules/ln/einreicher.js"), import("../../lohn.js")]);
   const montag = (t) => { const m = montagVonWeekTag(t); return m ? isoDay(new Date(m)) : ""; }, alt = dinge.some((id) => ANFRAGE.test(id)) ? L(await (await import("../../../modules/ln/anfrageRepository.js")).lnAnfrageRepository.list()) : [];
   // eine Anforderung, die schon läuft (« lnanfrage:<id> ») : ihre Baustelle, ihre Woche
   const stelle = (id) => { const m = ANFRAGE.exec(id); if (!m) return stelleVon(id, wer.jetzt); const a = alt.find((x) => txt(x.id) === m[1]); return a && a.status === "offen" && montag(a.tag) ? { montag: montag(a.tag), bi: +a.bi, d: null } : { zu: a ? "Diese Anforderung ist schon erledigt." : "Diese Anforderung gibt es nicht mehr." }; };
-  const ort = new Map(dinge.map((id) => [id, stelle(id)])), monate = new Set([...ort.values()].filter((s) => s && s.montag).map((s) => s.montag)), tags = await planungRepository.listWeeks();
+  const ort = new Map(dinge.map((id) => [id, stelle(id)])), monate = new Set([...[...ort.values()].filter((s) => s && s.montag).map((s) => s.montag), ...montage]), tags = await planungRepository.listWeeks();
   const brauch = L(tags).filter((t) => monate.has(montag(t))), [wochen, ln, sd, dok] = await Promise.all([wochenLesen(brauch, { basis: false }), lnRepository.list(), stammdatenLesen(), dokumente()]);
   if (!wochen || !ln || !sd) return null;
   const je = new Map(L(wochen).map((w) => [isoDay(montagLokal(w.monday)), w])), boxen = new Map(), tagVon = new Map(), nicht = [], los = [];
-  for (const id of dinge) {
+  for (const m of montage) L((je.get(m) || {}).blocks).forEach((_, bi) => { const id = `ln-woche:${m}:${bi}:`; ort.set(id, stelleVon(id, wer.jetzt)); });
+  for (const id of ort.keys()) {
     const s = ort.get(id), w = s && je.get(s.montag); if (s && s.zu) { nicht.push([id, s.zu]); continue; } if (!w) { nicht.push([id, s ? "Diese Woche ist gerade nicht gelesen." : "Zu dieser Sache ist keine Schicht genannt."]); continue; }
     if (!boxen.has(w)) { boxen.set(w, new Map(M.lnBaustellenboxen(w, ln, sd, dok).map((b) => [b.bi, b]))); tagVon.set(w, new Map(M.lnManagementListe(w, ln, sd, dok, wer.jetzt).map(({ bi, d, lnStatus, rec, dokument: blatt, sakra, team }) => [`${bi}|${d}`, { lnStatus, rec, dokument: blatt, sakra, team }]))); } const b = boxen.get(w).get(s.bi), tage = !b ? [] : b.tage.map((x) => ({ ...x, ...tagVon.get(w).get(`${s.bi}|${x.d}`) })).filter((x) => b.zaehlendTage.includes(x.d) && (s.d === null || x.d === s.d)), isoT = (x) => isoDay(dayDate(w.monday, x.d));
     if (!tage.length) { nicht.push([id, "Diese Schicht braucht keinen Nachweis mehr."]); continue; } const vorbei = tage.filter((x) => { const [von, bis] = txt(x.uhrzeit).split(/\s*[-–]\s*/); return schichtBeendet(isoT(x), von, bis, wer.jetzt.getTime()); });   // heute zählt, sobald das Ende der Schicht vorbei ist, wie in der Stadt
@@ -60,9 +61,9 @@ async function lnFehlt(dinge, wer) {
     const leer = unten === "unterschrift" ? fehlt.map((x) => x.dokument).find((x) => x && x.offen) : null; if (leer) { nicht.push([id, `Im ausgefüllten Nachweis ${leer.offen === 1 ? "fehlt noch eine Angabe" : `fehlen noch ${leer.offen} Angaben`}. Erst danach kann er unterschrieben werden.`]); continue; }
     if (!wen.length) { nicht.push([id, `Keine eindeutige Person für ${b.title} gefunden.`]); continue; }
     const warum = [...new Set(fehlt.map((x) => (x.lnStatus === "abgelehnt" ? mangel(x.rec) : "")).filter(Boolean))].join(", ");
-    los.push({ id, b, w, stand: unten, blatt: (fehlt.find((x) => x.dokument) || {}).dokument || null, tag: `${fehlt.map((x) => anzeigeTag(isoT(x))).join(", ")}${fehlt.some((x) => x.lnStatus === "abgelehnt") ? ` (zurückgegeben${warum ? `: ${warum}` : ""})` : ""}`, wen, team: v.ganzesTeam });
+    los.push({ id, b, w, stand: unten, blatt: (fehlt.find((x) => x.dokument) || {}).dokument || null, tag: `${fehlt.map((x) => anzeigeTag(isoT(x))).join(", ")}${fehlt.some((x) => x.lnStatus === "abgelehnt") ? ` (zurückgegeben${warum ? `: ${warum}` : ""})` : ""}`, wen, team: v.ganzesTeam, ende: isoT(tage[tage.length - 1]), vorbei: vorbei.length === tage.length });
   }
-  return { los, nicht };
+  return { los, nicht, dokumente: !!dok };
 }
 async function lnWissen({ dinge }, wer) { const r = await lnFehlt(ids(dinge), wer); if (r) lnWissenSetzen({ ...Object.fromEntries(r.nicht.map(([id, grund]) => [id, /nicht gelesen/.test(grund) ? null : { grund }])), ...Object.fromEntries(r.los.map((x) => [x.id, { an: x.wen.map((p) => [p.id, p.name]) }])) }); }
 const HOCHLADEN = { tab: "antr", bereich: "ln" }, MELDUNG = Object.freeze({

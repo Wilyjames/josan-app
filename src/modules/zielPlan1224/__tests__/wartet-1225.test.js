@@ -27,6 +27,7 @@ describe("ce qui attend", () => {
 describe("la file se vide : le serveur seul décide", () => {
   const e = { ...BETT, ...FAHRT, wartet: { unterkunft: "wartet", fahrten: "wartet" } }, lesen = (b, v) => ({ frisch: async () => true, betten: async () => b && new Set(b), vorschlaege: async () => v && new Set(v) });
   it("encore dans la file, ou pas lisible : rien ne change", async () => { expect(await nachsehen(e, { schlange: async () => true, lesen: lesen(["b1"], ["v1"]) })).toBe(null); expect(await nachsehen(e, { schlange: async () => false, lesen: lesen(null, null) })).toBe(null); });
+  it("le serveur a refusé, l'écriture reste sur l'appareil : dit tout de suite, jamais « geht von selbst raus »", async () => { const x = await nachsehen(e, { schlange: async () => true, abgelehnt: nur("unterkunft"), lesen: lesen(["b1"], ["v1"]) }); expect(x.wartet).toEqual({ unterkunft: "fehlt", fahrten: "wartet" }); expect(schritteNach(vor, x)[0].text).toMatch(/^Nicht auf dem Server angekommen: /); });
   it("arrivé, ou pas arrivé (refusé)", async () => { expect((await nachsehen(e, { schlange: async () => false, lesen: lesen(["b1"], []) })).wartet).toEqual({ unterkunft: "da", fahrten: "fehlt" }); expect((await nachsehen(e, { schlange: nur("vorschlaege"), lesen: lesen(["b1"], []) })).wartet).toEqual({ unterkunft: "da", fahrten: "wartet" }); });
 });
 describe("monter dans une voiture sans réseau", () => {
@@ -37,6 +38,11 @@ describe("monter dans une voiture sans réseau", () => {
     expect(schritteNach([vor[1]], { mitfahrt: r, wartet: { fahrten: "wartet" } })[0]).toMatchObject({ stand: "teil", text: expect.stringMatching(/^Noch nicht gesendet: /) });
     expect(await zusteigenZurueck(r.ergebnis, { hand: hand(null) })).toEqual({ ok: false, text: "Die Fahrt ist noch nicht gesendet. Versuch es noch einmal, sobald wieder Netz da ist." });
     expect(await zusteigenZurueck(r.ergebnis, { hand: hand({ schritte: [{ ...schritt, stand: "erledigt" }] }) })).toEqual({ ok: true });
+  });
+  it("refusé : « Rückgängig » reprend la place sur l'appareil au lieu d'attendre un réseau qui n'y peut rien ; « nicht angekommen » se relit d'abord", async () => {
+    const lief = [], h = (st, frisch) => async () => ({ porten: {}, H: { STAND: { ...STAND, unklar: "unklar" }, kannZurueck: (s) => s.stand === "erledigt", handNachziehen: async () => frisch, handZurueck: async (x) => { lief.push(x.schritte.map((s) => s.stand).join()); return { schritte: x.schritte.map((s) => ({ ...s, stand: "zurueck" })) }; } } }), erg = (stand) => ({ schritte: [{ ...schritt, stand }] });
+    expect(await zusteigenZurueck(erg("wartet"), { hand: h(), abgelehnt: async () => true })).toEqual({ ok: true }); expect(await zusteigenZurueck(erg("unklar"), { hand: h("", erg("erledigt")), abgelehnt: async () => false })).toEqual({ ok: true }); expect(lief).toEqual(["erledigt", "erledigt"]);
+    expect((await zusteigenZurueck(erg("unklar"), { hand: h("", null), abgelehnt: async () => false })).ok).toBe(false);
   });
 });
 it("la porte : le « Ja » rend ce qui attend et le dit ; « Rückgängig » aussi", async () => {

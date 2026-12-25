@@ -7,6 +7,7 @@ import { LESER, rechteAus } from "../../quellen.js";
 import { traegerLesen, nurHauptprofilAn } from "../../../../zwillingRegler/traeger.js";
 import { sollZielePorten } from "../../../../zwillingRegler/eineSeite/sollZiele.js";
 import { stufe5Porten, stufe5An } from "../../../../zwillingRegler/stufe5/stand.js";
+import { zahlenPorten, schwellenAdminAn } from "../../../../zwillingRegler/selbst/schwellenZahlen.js";   // « Ab wie vielen Fällen? » (zwilling:schwellen_admin_1224)
 import { fristenKatalog, BEDINGUNG_FRISTEN } from "../../../../zwillingRegler/leitstand/fristenWirken.js";
 import { bedingungSollAn } from "../../../gesten/soll.js";
 import { dossierLesen } from "../../../../zwillingRegler/conceptReste/reglerReste.js";
@@ -36,6 +37,7 @@ export const REGLER_LESER = Object.freeze({
   traeger: werEinstellt(() => (nurHauptprofilAn() ? traegerLesen() : null)),
   profilziel: () => sollZielePorten().profilLesen(),
   stufe5: nurLeitung(() => (stufe5An() ? stufe5Porten().lesen() : null)),
+  schwellen: nurLeitung(() => (schwellenAdminAn() ? zahlenPorten().lesen() : null)),
   pult: nurLeitung(({ profil }) => pultLesen({ profil })),
   dossier: nurLeitung(() => dossierLesen()),   // les 120 dernières décisions (Ziele, Fristen, Selbstständigkeit)
 });
@@ -55,6 +57,7 @@ export async function reglerLesen({ profil = null, heute = "", quellen = {}, les
   zuLesen.forEach((n, i) => { aus[n] = werte[i]; });
   aus.bekannt = bekannteFristen();
   aus.stufe5An = stufe5An();
+  aus.schwellenAn = schwellenAdminAn();
   aus.bedingungSollAn = bedingungSollAn();
   return aus;
 }
@@ -63,5 +66,5 @@ export async function reglerLesen({ profil = null, heute = "", quellen = {}, les
 export function reglerRechte(q = {}, profil = null) {
   const wahr = (x, k) => !!(x && x[k] === true);
   return { ...rechteAus(q, profil), profilzielRegeln: wahr(q.profilziel, "darf_regeln"), traegerRegeln: wahr(q.traeger, "darf_regeln"),
-    verteilungRegeln: wahr(q.katalog, "darf_regeln"), stufe5Darf: wahr(q.stufe5, "darf_setzen"), ablaufDarf: wahr(q.pult, "darf") };
+    verteilungRegeln: wahr(q.katalog, "darf_regeln"), stufe5Darf: wahr(q.stufe5, "darf_setzen"), schwellenDarf: wahr(q.schwellen, "darf"), ablaufDarf: wahr(q.pult, "darf") };
 }

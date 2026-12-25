@@ -4,7 +4,7 @@
 //  doit être REMBOURSÉ. Détection automatique depuis le plan + cycle
 //  anfordern (notif kritisch au MA) → zurückgezahlt / aufgerechnet.
 // ============================================================
-import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
+import KopfWocheZeile from "./KopfWocheZeile.jsx"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { useMemo, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { queryClient } from "../../../data/queryClient.js"; import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -21,7 +21,7 @@ import { frage } from "../../../lib/frage.js";
 // 04.09.2026 (ronde 7) — la forme commune des portes de retour du module.
 import RevisionKnopf from "./RevisionKnopf.jsx"; import AusnahmeRegister, { AusnahmeKnopf } from "./RueckzahlungAusnahmen.jsx";   // KS-04 : l'exception du Tankmanager (AUS kraftstoff:rueckzahlung_ausnahme)
 
-export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
+export default function LeitstandRueckzahlungen({ wochenFilter = null, lt, weeks = [], toast, drole,
   durchfuehrungNicht, nichtGelesen = false, wer = "", schreibRechte = null }) {
   // BUGS-947 S147-8 : la porte du depot refuse bien une seconde Rueckzahlung
   // ouverte pour la meme Anfrage, mais sa lecture et son ecriture ne sont pas
@@ -142,8 +142,15 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     finally { gib(r.id); } if (stattdessen) await alsFehlend(r);   // der andere Weg, mit seiner eigenen Frage (Grund Pflicht)
   };
 
+  // 25.12.2026 (Chef) : die Woche im Kopf ordnet die vier Listen ; die Zahlen in den Titeln zählen weiter alles.
+  const nurWoche = (liste, datum) => (wochenFilter ? wochenFilter.nur(liste, datum) : liste);
+  const zeigen = { faelle: nurWoche(faelle, (f) => anfrageZeitpunkt(f.anfrage)), differenzen: nurWoche(differenzen, (d) => anfrageZeitpunkt(d.anfrage)),
+    offene: nurWoche(offene, (r) => r.createdAt), erledigt: nurWoche(erledigt, (r) => r.erledigtAm || r.createdAt) };
+  const summe = (o) => o.faelle.length + o.differenzen.length + o.offene.length + o.erledigt.length;
+
   return (
     <div className="kf-lt">
+      <KopfWocheZeile filter={wochenFilter} n={summe(zeigen)} von={summe({ faelle, differenzen, offene, erledigt })} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
           <span className="sec-t">{tt("ERKANNTE FÄLLE — GELD MUSS ZURÜCK")} ({faelle.length})</span></div>
@@ -151,7 +158,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
           <div className="hint">{tt("Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant.")}</div>
           {durchUngelesen && !faelle.length && <div className="hint" data-anker="kraftstoff.rueck-nicht-gelesen" style={{ marginTop: 8 }}>{tt("Durchführung nicht gelesen — offene Fälle nicht geprüft.")}</div>}{!durchUngelesen && !faelle.length && <div className={nichtAllesGeladen(QUELLE.kraftstoff) ? "hint" : "okrow"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.kraftstoff) ? null : "✓ "}<span>{tt(leerSatz("Kein offener Fall — alles sauber.", QUELLE.kraftstoff))}</span></div>}
           <div className="kf-liste" style={{ marginTop: 8 }}>
-            {faelle.map((f) => (
+            {zeigen.faelle.map((f) => (
               <div key={f.anfrage.id} className="kf-item rot">
                 <div className="kf-item-h">
                   <b className="kf-item-t">⛽ {f.anfrage.name || f.anfrage.maId}</b>
@@ -198,7 +205,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
           <div className="hint">{tt("Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als Schuld auf dem Kraftstoff-Konto des Mitarbeiters. Sie wird hier nur ANGEZEIGT — abgerechnet wird sie über den Lohnabzug, damit derselbe Betrag nie zweimal einbehalten wird.")}</div>
           {!differenzen.length && <div className={nichtAllesGeladen(QUELLE.kraftstoff) ? "hint" : "okrow"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.kraftstoff) ? null : "✓ "}<span>{tt(leerSatz("Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.", QUELLE.kraftstoff))}</span></div>}
           <div className="kf-liste" style={{ marginTop: 8 }}>
-            {differenzen.map((d) => (
+            {zeigen.differenzen.map((d) => (
               <div key={d.beleg.id} className={"kf-item " + (d.status === "offen" ? "orange" : "")}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">🧾 {d.maName || d.maId}</b>
@@ -230,7 +237,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
         <div className="sec-b">
           {!offene.length && <div className="hint">{tt(leerSatz("Keine offene Rückzahlung.", QUELLE.kraftstoff))}</div>}
           <div className="kf-liste">
-            {offene.map((r) => (
+            {zeigen.offene.map((r) => (
               <div key={r.id} className="kf-item orange">
                 <div className="kf-item-h">
                   <b className="kf-item-t">👤 {r.maName || r.maId}</b>
@@ -263,7 +270,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
         <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
           <span className="sec-t">{tt("ERLEDIGTE RÜCKZAHLUNGEN")} ({erledigt.length})</span></div>
         <div className="sec-b"><div className="kf-liste">
-          {erledigt.map((r) => (
+          {zeigen.erledigt.map((r) => (
             <div key={r.id} className="kf-item">
               <div className="kf-item-h"><b className="kf-item-t">👤 {r.maName || r.maId}</b>
                 <span className="grow" />

@@ -32,4 +32,17 @@ describe('lesen, bevor jemand öffnet', () => {
   it('die Stadt ist schon offen, oder kein Konto: nichts', async () => {
     const W = welt(); W.porten.halten({ schluessel: 'konto|chefin', antrieb: W.porten.antrieb, horcher: W.porten.horcher }).antrieb({}); expect(await W.los(null)).toBe(false); expect(W.motoren).toHaveLength(1); const L = welt(); L.porten.wer = () => null; expect(await L.los(null)).toBe(false)
   })
+  it('K7: jemand öffnet, während der Motor noch startet: derselbe Motor, ein einziger Durchgang, und die Stadt hört zu', async () => {
+    const W = welt(); let da; const T = new Promise((ok) => { da = ok }), alt = W.porten.antrieb; W.porten.antrieb = (o) => ({ ...alt(o), tabellen: () => T })
+    const los = W.los(null), m = W.motoren[0]; await Promise.resolve(); expect(W.horcher).toHaveLength(0)
+    const erst = { erst: true }, frage = { was: 1 }; m.o.gib(erst); m.o.gibDran(frage)
+    const N = W.porten.halten({ schluessel: 'konto|chefin', antrieb: W.porten.antrieb, horcher: W.porten.horcher }), gib = vi.fn(), gibDran = vi.fn(), wecken = vi.fn(), A = N.antrieb({ gib, gibDran })
+    expect(A.weiter()).toBe(true); expect(gib).toHaveBeenCalledWith(erst); expect(gibDran).toHaveBeenCalledWith(frage); await A.wecken(); expect(W.motoren).toHaveLength(1); expect(m.wecken).toHaveBeenCalledTimes(1); expect(m.stop).not.toHaveBeenCalled()
+    const H = A.tabellen().then((t) => N.horcher({ tabellen: t, wecken, zustand: () => {} })); da(['app_state#x']); await H; expect(await los).toBe(true)
+    expect(W.horcher).toHaveLength(1); W.horcher[0].o.wecken(new Set(['app_state#x'])); expect(wecken).toHaveBeenCalledTimes(1); expect(W.H.laeuft()).toBe(true); expect(m.stop).not.toHaveBeenCalled()
+  })
+  it('K7: ein anderes Konto übernimmt nichts, auch nicht im Anlauf', async () => {
+    const W = welt(), alt = W.porten.antrieb; W.porten.antrieb = (o) => ({ ...alt(o), tabellen: () => new Promise(() => {}) }); W.los(null); await Promise.resolve()
+    const A = W.porten.halten({ schluessel: 'anderes|chefin', antrieb: W.porten.antrieb, horcher: W.porten.horcher }).antrieb({}); expect(W.motoren).toHaveLength(2); expect(W.motoren[0].stop).toHaveBeenCalledTimes(1); expect(A.weiter()).toBe(false)
+  })
 })

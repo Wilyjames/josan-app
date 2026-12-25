@@ -153,7 +153,7 @@ const MITTEL = { fahrzeug: ["Fahrzeug zuteilen", "fuhrpark", "Ein freies Fahrzeu
 function mitMitteln(x, m) {
   const setzen = (antwort, satz) => Object.assign(x, { antwort, wort: ANTWORT_WORT[antwort], satz }), rot = L(m.gruende).filter((g) => !g.loesbar), gelb = L(m.gruende).filter((g) => g.loesbar && MITTEL[g.grund]), satz = (t) => `${txt(t).replace(/\.$/, "")}.`;
   if (rot.length) { x.gruende = [...x.gruende, ...rot.map((g) => ({ grund: g.grund, anzahl: 1, text: g.text }))]; if (!x.hilfe && MITTEL[rot[0].grund]) { const [, dienst, text] = MITTEL[rot[0].grund]; x.hilfe = { art: rot[0].grund, text, name: "", maId: "", dienst, wer: DIENST[dienst] }; } return setzen(ANTWORT.GESPERRT, x.antwort === ANTWORT.GESPERRT ? `${x.satz} ${rot.map((g) => satz(g.text)).join(" ")}` : rot.map((g) => satz(g.text)).join(" ")); }
-  if (x.antwort === ANTWORT.GESPERRT) { if (gelb.length) x.satz = `${x.satz} ${gelb.map((g) => satz(g.text)).join(" ")}`; return x; }
+  if (x.antwort === ANTWORT.GESPERRT) { if (gelb.length) { x.gruende = [...x.gruende, ...gelb.map((g) => ({ grund: g.grund, anzahl: 1, text: g.text }))]; x.satz = `${x.satz} ${gelb.map((g) => satz(g.text)).join(" ")}`; } return x; }
   const fehlen = einmal([...x.quellen, ...L(m.quellen)]); if (L(m.quellen).length) { x.quellen = fehlen; return setzen(ANTWORT.UNGEPRUEFT, `Nicht gelesen: ${und(fehlen)}.`); }
   if (gelb.length && x.antwort !== ANTWORT.UNGEPRUEFT) { x.bedingungen = [...x.bedingungen, ...gelb.map((g) => ({ text: MITTEL[g.grund][0], dienst: MITTEL[g.grund][1], wer: DIENST[MITTEL[g.grund][1]], name: "", maId: "" }))]; return setzen(ANTWORT.BEDINGUNG, `${und(x.bedingungen.map((b) => b.text))}.`); }
   return x;

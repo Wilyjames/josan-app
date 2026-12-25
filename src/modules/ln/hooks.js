@@ -13,7 +13,7 @@ import { uid, clean, euro } from "../../lib/format.js"; import { sakraMaIdAktiv 
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : les deux portes partagées de ce fichier
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
 // une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
-import { frage } from "../../lib/frage.js"; import { anmahnenFreigegeben } from "./anmahnenBestaetigen.js";   // E2 22.11 : ln:anmahnen_bestaetigen_1122 (AUS) — ligne REMPLACÉE, le compte de lignes ne bouge pas
+import { frage } from "../../lib/frage.js"; import { folgeFuer, folgeTun } from "../zwillingFolgen/folge.js"; import { anmahnenFreigegeben } from "./anmahnenBestaetigen.js";   // E2 22.11 : ln:anmahnen_bestaetigen_1122 (AUS) — ligne REMPLACÉE, le compte de lignes ne bouge pas
 import { sGet } from "../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";
 import { maByName } from "../../lib/lohn.js"; import { lnEinreicherName } from "./einreicher.js"; import { lnAbrechenbarMelden, lnAbrechenbarErledigt } from "./abrechenbarGlocke.js";   /* L3 v2 (3) : ln:abrechenbar_glocke_1130 (AUS) */   // NUIT 30.11 · L3 (C10) : la décision revient à l'émetteur du dépôt
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
@@ -202,8 +202,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // P4-Korr : file par Baustellenbox (1 LN sur un Leistungszeitraum von→bis).
   const boxen = useMemo(() => lnBaustellenboxen(week, lnState, sd, dokumente),
     [week, lnState, sd, dokumente]); /* K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe aller Wochen, je */ /* Baustelle — dieselbe Box-Regel, eine Woche nach der anderen. */ const ausgabeRueckgabe = useMemo(() => lnAusgabeRueckgabe((data && data.weeks) || [], lnState, sd, dokumente), [data, lnState, sd, dokumente]);
-  const qualitaet = useMemo(() => sakraQualitaet(data, lnState),
-    [data, lnState]);
+  const qualitaet = useMemo(() => sakraQualitaet(data, lnState, dokumente),
+    [data, lnState, dokumente]);
   const tankbelege = useMemo(() => tankbelegDateien(fuelreqQ.data, sd, tbZuordnungQ.data || {}),
     [fuelreqQ.data, sd, tbZuordnungQ.data]);
   // n°274 : `data` en 4ᵉ argument — la double affectation d'une facture se voit
@@ -1163,7 +1163,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // et la porte le réclame depuis le 17.09 : ce refus partait d'un clic nu.
     // La proposition refusée reste visible ; celui qui la reprendra lit POURQUOI.
     const rechnungVorschlagAblehnen = async (e) => {
-      const vorab = vorabUrteil("ln", "ablehnen"); if (vorab) { toast && toast(vorab, "err"); return; } const a = await frage({   // REV-LN 1111 · P072-D2 (TRANCHÉ) : sans droit, le refus vient au clic — pas après la saisie du Grund
+      const vorab = vorabUrteil("ln", "ablehnen"); if (vorab) { toast && toast(vorab, "err"); return; } const fo = folgeFuer("re_nein", { e }, "Ablehnen"); const a = await frage({ folgen: fo,   // REV-LN 1111 · P072-D2 (TRANCHÉ) : sans droit, le refus vient au clic — pas après la saisie du Grund
         titel: tt("Vorschlag ablehnen?"),
         text: [e.title || "—", e.vorschlag && e.vorschlag.nr ? tt("Rechnung") + " " + e.vorschlag.nr : ""]
           .filter(Boolean).join(" · "),
@@ -1180,7 +1180,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       } catch (err) { toast && toast(String((err && err.message) || err), "err"); return; }
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(tt("Vorschlag abgelehnt — nichts zugeordnet"));
+      toast && toast(tt("Vorschlag abgelehnt — nichts zugeordnet")); folgeTun(fo);
     };
     // Re-proposer un Vorschlag refusé (retire la trace → redevient Vorschlag auto).
     const rechnungVorschlagWiederherstellen = async (e) => {
@@ -1218,7 +1218,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // à une Baustelle est nommée par la doctrine — et le geste efface aussi
     // les coches RE des jours (`setRechnung(e,"",false)`, juste en dessous).
     const rechnungAufheben = async (e) => {
-      const vorab = vorabUrteil("dateien", "aufheben"); if (vorab) { toast && toast(vorab, "err"); return; } const ja = await frage({   // REV-LN 1111 · P072-D2 (TRANCHÉ) : même porte que rechnungRepository.aufheben (domaine « dateien »)
+      const vorab = vorabUrteil("dateien", "aufheben"); if (vorab) { toast && toast(vorab, "err"); return; } const fo = folgeFuer("re_auf", { e }, "Aufheben"); const ja = await frage({ folgen: fo,   // REV-LN 1111 · P072-D2 (TRANCHÉ) : même porte que rechnungRepository.aufheben (domaine « dateien »)
         titel: tt("Rechnungs-Zuordnung aufheben?"),
         text: [e.title || "—", e.rechnr ? tt("Rechnung") + " " + e.rechnr : ""]
           .filter(Boolean).join(" · "),
@@ -1241,7 +1241,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       try { wocheUebernehmen(e, await rechnungImPlanSetzen(e, "", false)); } catch (err) { zuordnungQ.refetch(); verlaufQ.refetch(); toast && toast(`${tt("Zuordnung aufgehoben, aber der Plan wurde nicht gespeichert:")} ${String((err && err.message) || err)}`, "err"); return; }   // M3 AUDIT C11 (08.12) : le plan s'écrit ATTENDU par la porte de l'attribution (rechnungImPlanSetzen) — `setRechnung` partait sans attente ni contrôle, et un plan refusé gardait les coches RE pendant que l'écran disait « aufgehoben »
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(bezahltWeg ? `${tt("Rechnungs-Zuordnung aufgehoben")} · ${tt("Zahlungseingang entfernt")}: ${bezahltWeg}` : tt("Rechnungs-Zuordnung aufgehoben"));
+      toast && toast(bezahltWeg ? `${tt("Rechnungs-Zuordnung aufgehoben")} · ${tt("Zahlungseingang entfernt")}: ${bezahltWeg}` : tt("Rechnungs-Zuordnung aufgehoben")); folgeTun(fo);
     };
     // Rechnung sur un LEISTUNGSZEITRAUM (Wortlaut §88) : la Nr (reprise de
     // l'Ausgangstabelle) est posée sur TOUTES les Baustellen dont un jour tombe

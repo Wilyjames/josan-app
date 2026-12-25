@@ -1,0 +1,20 @@
+// MA-1 25.12.2026 : die Wache vor dem trainierten Leser (Befunde von Z0). Namen erfunden.
+import { describe, it, expect } from "vitest"; import { passt, istFrage } from "../../modules/assistent/trainiertWache1225.js"; import { marken } from "../../lib/assistent/trainiert/marken1225.js";
+const A = (id, satz, roh, mehr = {}) => passt({ id, satz, art: "auftrag", ...mehr }, roh);
+describe("die Wache", () => {
+  it("was eine Frage ist", () => {
+    for (const s of ["mitfahrn bei wem heid", "app sprache umstellen wie", "Wie viele sind im Team", "hot de Kunde die Zeite schun bestätigt", "bis wann vertrag von elif", "ist noch was zum gegenprüfen da", "stimmt das?"]) expect(istFrage(s), s).toBe(true);
+    for (const s of ["kannst du dem Piet absagen?", "schreib dem team wann es losgeht am montag früh", "stell Dario uff Rumänisch um", "will urlaub von elf januar bis fünfzehn", "piet raus dario rein"]) expect(istFrage(s), s).toBe(false);
+  });
+  it("eine Frage öffnet nie eine Karte ; eine Frage bleibt eine Frage", () => { expect(A("ma_fahrt_ja", "Ich fahre mit", "mitfahrn bei wem heid")).toBe("nein"); expect(passt({ id: "ma-f8", satz: "Wer fährt mit mir?", art: "frage" }, "mitfahrn bei wem heid")).toBe("ja"); });
+  it("ohne ihr Wort ist eine Karte nur ein Knopf", () => {
+    expect(A("g:uebersetzen", "Übersetze für Dario Beispiel: …", "stell Dario uff Rumänisch um")).toBe("nein"); expect(A("g:po_kann_nicht", "Such einen Ersatz für Romy am Freitag", "romy steht freitag nicht zur verfügung")).toBe("knopf");
+    expect(A("g:aufgabe", "Weise eine Aufgabe zu", "Bitte richte eine neue Rolle „Praktikant“ ein")).toBe("knopf"); expect(A("g:po_kann_nicht", "Such einen Ersatz für Romy am Freitag", "romy fällt freitag aus, such wen")).toBe("ja"); expect(A("nachricht-senden", "Schreib Piet: …", "sag dem piet er soll kommen")).toBe("ja");
+  });
+  it("zwei Bitten : die Karte für eine gilt nie allein", () => { expect(A("g:uk_adresse", "Schick Alba die Adresse", "alba kommt erst neun uhr abends, sag pension bescheid und ihr schick die adresse")).toBe("knopf"); expect(A("g:uk_adresse", "Schick Alba die Adresse", "schick der alba die adresse")).toBe("ja"); });
+  it("das Gegenteil ist nicht einmal ein Knopf", () => {
+    for (const [satz, roh] of [["Genehmige die Fahrzeuganfrage von Piet Entwurf", "piet wollte einen wagen gibts nicht ablehnen"], ["Fordere das Tankgeld von Arvid Brachfeld zurück", "das spritgeld von arvid ist zurück bar in der kasse"], ["Storniere den Urlaub von Ida Fantasius", "nimm ida den kasten 1 weg sie hat urlaub"], ["Leg am Montag in Testdorf BÜ eine neue Schicht an", "der kunde zahlt in testdorf am montag nur noch einen si"], ["Gib die Ist-Zeiten Silvester frei", "hot de Kunde die Zeite fer Silvester schun bestätigt"]]) expect(A("g:x", satz, roh), roh).toBe("nein");
+    expect(A("g:urlaub_weg", "Storniere den Urlaub von Ida Fantasius", "streich der ida den urlaub")).toBe("ja"); expect(A("g:fm_anfrage", "Genehmige die Fahrzeuganfrage von Piet Entwurf", "piet kann den wagen haben")).toBe("ja");
+  });
+  it("gesprochene Tage ohne Punkte gehen nicht verloren", () => { expect(marken("urlaub von elf januar bis fünfzehn", {}, "urlaub von 11 januar bis 15").z).toBe("vom 11. Januar bis 15. Januar"); expect(marken("x", {}, "urlaub 11 bis 15 januar").z).toMatch(/11\. Januar bis 15\. Januar/); expect(marken("x", {}, "am 5 januar um 7 uhr").z).toBe("am 5. Januar"); });
+});

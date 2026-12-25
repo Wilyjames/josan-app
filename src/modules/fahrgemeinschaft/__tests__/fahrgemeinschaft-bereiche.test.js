@@ -29,7 +29,7 @@ describe("Ressort Fahrgemeinschaften · Bereiche", () => {
     expect(src).toContain('ueber={tt("Ressort")} titel="Fahrgemeinschaften"');
     expect(src).not.toMatch(/titel="[^"]*Zentrale/);
   });
-  it("la feuille cache par Bereich", () => {
-    for (const b of FG_BEREICHE) expect(sheet.includes(`.fg-bereich[data-fg-gruppe="${b.id}"]`), b.id).toBe(true);
+  it("Chef, 25.12. : jeder Schirm ist wieder ein sichtbarer Reiter unter der Leiste, keine Regel versteckt einen (die Regel vom 03.11. ist weg)", () => {
+    expect(sheet).not.toMatch(/data-fg-gruppe="[^{]*\{[^}]*display:none/);
   });
 });

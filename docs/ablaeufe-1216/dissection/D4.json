@@ -6,7 +6,7 @@
   "perimetre": "src/modules/{verwaltung, statistik, notifications, chat, datencenter, dateien, antraege, smart, audit, todo, verlauf, stammdaten, arbeitsunfall, anforderungen, pflichten, papierkorb, postfachDomaenen, zeitbefund, zeitMeldung, rechte, konto, mitteilungen, assistent, rueckgaengig, suche, navigation, pwa, tutorial, tutorial-integriert, demo, schale, phasec, abschluss, gemeinsam, kennzahlenSchirm, cockpitMetier} — sans tests, paie exclue et jamais ouverte",
   "regle_profil": "profil = le profil métier le plus spécifique de la liste standard du droit ; master et chefin en peutAussi sauf s'ils sont seuls (→ chefin).",
   "regle_ablauf": "un Ablauf = un profil ; la suite d'un autre profil va dans weiter / weiter_extern.",
-  "regle_auto": "pas : automatisch (cité) | automatisierbar (règle : acteur, données, seuil, visible, retour) | Entscheidung (Paie) | Lohn — à disséquer après décision de la Chefin. Niveaux 1–5 = STUFEN src/modules/zwillingRegler/etape7/stand.js:104 ; chemin d'exécution réel par niveau, sinon « Regler ohne Wirkung ».",
+  "regle_auto": "pas : automatisch (cité) | automatisierbar (règle : acteur, données, seuil, visible, retour) | Entscheidung (Paie) | Lohn — à disséquer après décision de la Chefin. Niveaux 1–5 = STUFEN src/modules/zwillingRegler/etape7/stand.js:112 ; chemin d'exécution réel par niveau, sinon « Regler ohne Wirkung ».",
   "consignes": [
    "docs/ablaeufe-1216/dissection/PROMPT-D4.md",
    "docs/ablaeufe-1216/dissection/d4-consigne-lecteur.md",
@@ -394,8 +394,8 @@
    "id": "verwaltung.plansperreZelleSetzen",
    "titre_de": "Plansperre je Funktion und Dokumenttyp einstellen",
    "appels": [
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:141"
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:87",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:144"
    ],
    "ecrit": [
     {
@@ -408,7 +408,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:45 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
+   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:46 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
    "peutAussi": [
     "chefin",
     "master"
@@ -416,7 +416,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:87",
      "quoi": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
      "devrait": true
     }
@@ -915,7 +915,7 @@
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
     "src/modules/verwaltung/hooks.js:81",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:838",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:87",
     "src/modules/verwaltung/repository.js:563",
     "src/modules/verwaltung/repository.js:622",
     "src/modules/verwaltung/repository.js:3439",
@@ -3161,9 +3161,9 @@
    "id": "statistik.kostenZuordnen",
    "titre_de": "Kostenvorschlag annehmen, manuell zuordnen, ablehnen oder zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:455",
-    "src/modules/statistik/components/StatistikBereich.jsx:710",
-    "src/modules/statistik/components/StatistikBereich.jsx:729",
+    "src/modules/statistik/components/StatistikBereich.jsx:446",
+    "src/modules/statistik/components/StatistikBereich.jsx:701",
+    "src/modules/statistik/components/StatistikBereich.jsx:720",
     "src/lib/befehle.metier.js:273",
     "src/modules/statistik/repository.js:264",
     "src/modules/statistik/repository.js:871",
@@ -3209,7 +3209,7 @@
      "cible": "kosten_zuordnung_bestaetigen / _manuell / _ablehnen / _zuruecksetzen (seulement sous dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statzuord › ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:662)",
+   "ecran": "StatistikBereich › statzuord › ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:653)",
    "bouton": "Vorschlag annehmen / Zuordnen / Ablehnen → pauschal / Zurücksetzen",
    "declencheur": "clic",
    "suivants": [
@@ -3237,9 +3237,9 @@
    "id": "statistik.alleVorschlaegeAnnehmen",
    "titre_de": "Alle offenen Kostenvorschläge übernehmen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:469",
-    "src/modules/statistik/components/StatistikBereich.jsx:499",
-    "src/modules/statistik/components/StatistikBereich.jsx:602"
+    "src/modules/statistik/components/StatistikBereich.jsx:460",
+    "src/modules/statistik/components/StatistikBereich.jsx:490",
+    "src/modules/statistik/components/StatistikBereich.jsx:593"
    ],
    "ecrit": [
     {
@@ -3286,11 +3286,11 @@
    "id": "statistik.zuordnungenEntscheiden",
    "titre_de": "Ausgewählte Kosten übernehmen oder ablehnen (Masse)",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:579",
-    "src/modules/statistik/components/StatistikBereich.jsx:605",
-    "src/modules/statistik/components/StatistikBereich.jsx:609",
+    "src/modules/statistik/components/StatistikBereich.jsx:570",
+    "src/modules/statistik/components/StatistikBereich.jsx:596",
+    "src/modules/statistik/components/StatistikBereich.jsx:600",
     "src/modules/statistik/repository.js:397",
-    "src/modules/statistik/components/StatistikBereich.jsx:612",
+    "src/modules/statistik/components/StatistikBereich.jsx:603",
     "src/modules/statistik/repository.js:419",
     "src/modules/statistik/repository.js:421",
     "src/modules/statistik/repository.js:425",
@@ -3321,7 +3321,7 @@
      "cible": "kosten_zuordnung_bestaetigen / kosten_zuordnung_ablehnen par position (dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statzuord (src/modules/statistik/components/StatistikBereich.jsx:605)",
+   "ecran": "StatistikBereich › statzuord (src/modules/statistik/components/StatistikBereich.jsx:596)",
    "bouton": "Alle ablehnen → pauschal / Auswahl übernehmen / Auswahl ablehnen → pauschal",
    "declencheur": "clic",
    "suivants": [
@@ -3360,8 +3360,8 @@
    "id": "statistik.zuordnungenZuruecksetzen",
    "titre_de": "Alle Zuordnungen zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:543",
-    "src/modules/statistik/components/StatistikBereich.jsx:645",
+    "src/modules/statistik/components/StatistikBereich.jsx:534",
+    "src/modules/statistik/components/StatistikBereich.jsx:636",
     "src/modules/statistik/repository.js:314",
     "src/modules/statistik/repository.js:339",
     "src/modules/statistik/repository.js:341",
@@ -3392,14 +3392,14 @@
      "cible": "kosten_zuordnung_zuruecksetzen par position (dualSchreiben, échec → serverOffen)"
     }
    ],
-   "ecran": "StatistikBereich › statzuord › Bereits zugeordnet (src/modules/statistik/components/StatistikBereich.jsx:644)",
+   "ecran": "StatistikBereich › statzuord › Bereits zugeordnet (src/modules/statistik/components/StatistikBereich.jsx:635)",
    "bouton": "↩ Alle Zuordnungen zurücksetzen",
    "declencheur": "clic",
    "suivants": [
     "statistik.kostenZuordnen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; affichage darf src/modules/statistik/components/StatistikBereich.jsx:644",
+   "droit": "src/lib/roles.js:1374 (kosten) ; affichage darf src/modules/statistik/components/StatistikBereich.jsx:635",
    "peutAussi": [
     "chefin",
     "master"
@@ -3431,9 +3431,9 @@
    "id": "statistik.rechnungZeitraumUebernehmen",
    "titre_de": "Leistungszeitraum einer Rechnung übernehmen oder ändern",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:799",
-    "src/modules/statistik/components/StatistikBereich.jsx:821",
-    "src/modules/statistik/components/StatistikBereich.jsx:782",
+    "src/modules/statistik/components/StatistikBereich.jsx:790",
+    "src/modules/statistik/components/StatistikBereich.jsx:812",
+    "src/modules/statistik/components/StatistikBereich.jsx:773",
     "src/modules/statistik/components/StatistikBereich.jsx:196",
     "src/modules/statistik/repository.js:461",
     "src/legacy/App.jsx:1970"
@@ -3448,12 +3448,12 @@
      "cible": "statistikRepository.rechnungZeitraumSetzen (garde + Verlauf rechnung_zeitraum_gesetzt)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:750)",
+   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:741)",
    "bouton": "✓ Übernehmen / ✓ Änderung übernehmen",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:779 ; rollenWacheGeregelt src/modules/statistik/repository.js:462",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:770 ; rollenWacheGeregelt src/modules/statistik/repository.js:462",
    "peutAussi": [
     "chefin",
     "master"
@@ -3473,9 +3473,9 @@
    "id": "statistik.rechnungZeitraumZuruecksetzen",
    "titre_de": "Leistungszeitraum zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:843",
-    "src/modules/statistik/components/StatistikBereich.jsx:845",
-    "src/modules/statistik/components/StatistikBereich.jsx:907",
+    "src/modules/statistik/components/StatistikBereich.jsx:834",
+    "src/modules/statistik/components/StatistikBereich.jsx:836",
+    "src/modules/statistik/components/StatistikBereich.jsx:898",
     "src/modules/statistik/repository.js:518",
     "src/modules/statistik/repository.js:561",
     "src/modules/statistik/repository.js:972"
@@ -3498,7 +3498,7 @@
      "cible": "state:finanzen.regZeit[nr] supprimé par l'écran (regZeitSchreiben patch null)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:907)",
+   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:898)",
    "bouton": "↩ zurücksetzen",
    "declencheur": "clic",
    "suivants": [
@@ -3538,8 +3538,8 @@
    "id": "statistik.eigeneKostenSpeichern",
    "titre_de": "Eigene Kosten erfassen oder korrigieren",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1540",
-    "src/modules/statistik/components/StatistikBereich.jsx:1732",
+    "src/modules/statistik/components/StatistikBereich.jsx:1531",
+    "src/modules/statistik/components/StatistikBereich.jsx:1723",
     "src/modules/statistik/repository.js:584",
     "src/modules/statistik/repository.js:926",
     "src/modules/statistik/hooks.js:266",
@@ -3568,7 +3568,7 @@
      "cible": "kosten_positionen upsert (source_key, dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1499)",
+   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1490)",
    "bouton": "Speichern / ✏ Korrektur speichern",
    "declencheur": "clic",
    "suivants": [
@@ -3576,7 +3576,7 @@
     "statistik.eigeneKostenLoeschen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1506",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1497",
    "peutAussi": [
     "chefin",
     "master"
@@ -3596,8 +3596,8 @@
    "id": "statistik.eigeneKostenLoeschen",
    "titre_de": "Eigene Kostenposition löschen (Papierkorb)",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1576",
-    "src/modules/statistik/components/StatistikBereich.jsx:1793",
+    "src/modules/statistik/components/StatistikBereich.jsx:1567",
+    "src/modules/statistik/components/StatistikBereich.jsx:1784",
     "src/modules/statistik/repository.js:683",
     "src/modules/statistik/hooks.js:272",
     "src/modules/statistik/hooks.js:273",
@@ -3619,14 +3619,14 @@
      "cible": "logEreignis statistik/eigene_kosten_geloescht"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1793)",
+   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1784)",
    "bouton": "Löschen",
    "declencheur": "clic",
    "suivants": [
     "statistik.eigeneKostenWiederherstellen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1506",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1497",
    "peutAussi": [
     "chefin",
     "master"
@@ -3646,8 +3646,8 @@
    "id": "statistik.eigeneKostenWiederherstellen",
    "titre_de": "Gelöschte Kostenposition wiederherstellen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1589",
-    "src/modules/statistik/components/StatistikBereich.jsx:1830",
+    "src/modules/statistik/components/StatistikBereich.jsx:1580",
+    "src/modules/statistik/components/StatistikBereich.jsx:1821",
     "src/modules/statistik/repository.js:738",
     "src/modules/statistik/hooks.js:274",
     "src/modules/statistik/repository.js:754",
@@ -3668,14 +3668,14 @@
      "cible": "logEreignis statistik/eigene_kosten_wiederhergestellt"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1808)",
+   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1799)",
    "bouton": "↩ Wiederherstellen",
    "declencheur": "clic",
    "suivants": [
     "statistik.kostenZuordnen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1829",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1820",
    "peutAussi": [
     "chefin",
     "master"
@@ -3819,7 +3819,7 @@
     "src/modules/statistik/components/DatevEinstellungen.jsx:40",
     "src/modules/statistik/components/DatevEinstellungen.jsx:72",
     "src/modules/statistik/repository.js:996",
-    "src/modules/statistik/components/StatistikBereich.jsx:1274",
+    "src/modules/statistik/components/StatistikBereich.jsx:1265",
     "src/modules/statistik/repository.js:978",
     "src/modules/statistik/repository.js:1008",
     "src/modules/statistik/repository.js:1009"
@@ -3834,12 +3834,12 @@
      "cible": "logEreignis statistik/datev_einstellungen_gesetzt"
     }
    ],
-   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1274)",
+   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1265)",
    "bouton": "Speichern",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1274 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
+   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1265 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
    "peutAussi": [
     "chefin",
     "master"
@@ -4436,9 +4436,9 @@
    "id": "statistik.rechnungZeitraumSetzen",
    "titre_de": "Leistungszeitraum einer Rechnung übernehmen oder ändern",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:799",
-    "src/modules/statistik/components/StatistikBereich.jsx:821",
-    "src/modules/statistik/components/StatistikBereich.jsx:803",
+    "src/modules/statistik/components/StatistikBereich.jsx:790",
+    "src/modules/statistik/components/StatistikBereich.jsx:812",
+    "src/modules/statistik/components/StatistikBereich.jsx:794",
     "src/modules/statistik/repository.js:461",
     "src/modules/statistik/repository.js:489",
     "src/modules/statistik/repository.js:971"
@@ -4453,9 +4453,9 @@
      "cible": "state:finanzen.regZeit[nr] (écrit par l'écran via regZeitSchreiben/setFin, StatistikBereich.jsx:196)"
     }
    ],
-   "ecran": "StatistikBereich › Rentabilität › Rechnungen — Leistungszeitraum (RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:750)",
+   "ecran": "StatistikBereich › Rentabilität › Rechnungen — Leistungszeitraum (RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:741)",
    "bouton": "Übernehmen",
-   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darfSchreiben('kosten') src/modules/statistik/components/StatistikBereich.jsx:779",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darfSchreiben('kosten') src/modules/statistik/components/StatistikBereich.jsx:770",
    "doutes": "La donnée (state:finanzen, magasin de la coquille) est écrite par l'écran APRÈS le oui de la porte : le Verlauf peut dire « übernommen » alors que setFin n'a pas encore persisté (persistance de finanzen hors de ce lot).",
    "lot": "statistikB"
   },
@@ -6872,7 +6872,7 @@
      "cible": "state:zeitbefunde (provenance praesenz)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770)",
    "bouton": "Präsenz (Auswahl) + Grund (Pflicht)",
    "declencheur": "clic | événement: cloche zeitbefund_gemeldet",
    "profil": "einsatzleiter",
@@ -6917,7 +6917,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:990)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:990)",
    "bouton": "Alle anwesend",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -6960,7 +6960,7 @@
      "cible": "state:zeitbefunde (quellen.praesenz retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7038,7 +7038,7 @@
      "cible": "state:zeitbefunde (provenance ist)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770)",
    "bouton": "Speichern",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7083,7 +7083,7 @@
      "cible": "state:zeitbefunde (quellen.ist kanal nach_plan + bornes)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:995)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:995)",
    "bouton": "Planzeiten übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7126,7 +7126,7 @@
      "cible": "state:zeitbefunde (quellen.ist retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7170,7 +7170,7 @@
      "cible": "state:zeitbefunde (provenance durchfuehrung)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770)",
    "bouton": "Durchführung (Auswahl) / Grund wählen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7212,7 +7212,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:1000)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:1000)",
    "bouton": "Kasten durchgeführt",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7259,7 +7259,7 @@
      "cible": "state:zeitbefunde (un Befund de jour par jour, provenance abwesenheit)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1063)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1063)",
    "bouton": "Abwesenheit über einen Zeitraum",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7304,7 +7304,7 @@
      "cible": "state:zeitbefunde (quellen.abwesenheit retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7351,7 +7351,7 @@
      "cible": "state:zeitbefunde (korrekturen, append-only)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1303)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1303)",
    "bouton": "Korrektur",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7401,7 +7401,7 @@
      "cible": "state:zeitbefunde (provenance ist)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1209 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1209 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
    "bouton": "Freigeben",
    "declencheur": "clic",
    "profil": "lohn",
@@ -10736,7 +10736,7 @@
      "cible": "verbandbuch_bearbeiten (arbeitsunfaelle.bearbeitet_am, bg_anzeige, bg_anzeige_am)"
     }
    ],
-   "ecran": "Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2842)",
+   "ecran": "Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2863)",
    "bouton": "Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig",
    "declencheur": "clic",
    "suivants": [
@@ -12022,7 +12022,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:855)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:859)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -12091,7 +12091,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:762) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:766) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -12626,9 +12626,9 @@
    "id": "assistent.entwurfVorbereiten",
    "titre_de": "Auftrag als Entwurf vorbereiten (wartet auf Ja)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:558",
-    "src/modules/assistent/components/AssistentFrage.jsx:558",
-    "src/modules/assistent/components/AssistentFrage.jsx:558",
+    "src/modules/assistent/components/AssistentFrage.jsx:562",
+    "src/modules/assistent/components/AssistentFrage.jsx:562",
+    "src/modules/assistent/components/AssistentFrage.jsx:562",
     "src/modules/assistent/handeln.js:95",
     "src/modules/assistent/handeln.js:197"
    ],
@@ -12668,7 +12668,7 @@
    "id": "assistent.befehlAblehnen",
    "titre_de": "Auftrag ablehnen (Nein)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:626",
+    "src/modules/assistent/components/AssistentFrage.jsx:630",
     "src/modules/assistent/handeln.js:203"
    ],
    "ecrit": [
@@ -12717,8 +12717,8 @@
    "id": "assistent.auftragAusfuehren",
    "titre_de": "Auftrag nach Ja ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:619",
-    "src/modules/assistent/components/AssistentFrage.jsx:621",
+    "src/modules/assistent/components/AssistentFrage.jsx:623",
+    "src/modules/assistent/components/AssistentFrage.jsx:625",
     "src/modules/assistent/handeln.js:281",
     "src/lib/assistent/auftragLauf.js:224"
    ],
@@ -12809,7 +12809,7 @@
    "id": "assistent.auftragZuruecknehmen",
    "titre_de": "Ausgeführten Auftrag rückgängig machen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:631",
+    "src/modules/assistent/components/AssistentFrage.jsx:635",
     "src/modules/assistent/vollHandelnTueren.js:85",
     "src/lib/assistent/auftragLauf.js:328"
    ],
@@ -12838,7 +12838,7 @@
    "appels": [
     "src/modules/assistent/vollHandelnTueren.js:77",
     "src/modules/assistent/vollHandelnTueren.js:94",
-    "src/modules/assistent/components/AssistentFrage.jsx:775"
+    "src/modules/assistent/components/AssistentFrage.jsx:779"
    ],
    "ecrit": [
     {
@@ -12873,7 +12873,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:758",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:762",
      "quoi": "meldung du relais (porte sende)",
      "devrait": false
     },
@@ -12889,8 +12889,8 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:758",
-    "src/modules/assistent/components/AssistentFrage.jsx:762",
+    "src/modules/assistent/components/AssistentFrage.jsx:766",
+    "src/modules/assistent/components/AssistentFrage.jsx:766",
     "src/modules/smart/relaisRepository.js:42"
    ],
    "ecrit": [
@@ -12946,7 +12946,7 @@
    "id": "assistent.gesteAusfuehren",
    "titre_de": "Vorgeschlagene Geste ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:779",
+    "src/modules/assistent/components/AssistentFrage.jsx:783",
     "src/lib/assistent/geste.js:74",
     "src/lib/assistent/geste.js:84"
    ],
@@ -12985,8 +12985,8 @@
    "id": "assistent.auftragAnnehmen",
    "titre_de": "Auftrag aus der Liste annehmen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:794",
-    "src/modules/assistent/components/AssistentFrage.jsx:799"
+    "src/modules/assistent/components/AssistentFrage.jsx:798",
+    "src/modules/assistent/components/AssistentFrage.jsx:803"
    ],
    "ecrit": [
     {
@@ -13027,7 +13027,7 @@
    "id": "assistent.auftragVerwerfen",
    "titre_de": "Auftrag aus der Liste verwerfen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:808"
+    "src/modules/assistent/components/AssistentFrage.jsx:812"
    ],
    "ecrit": [
     {
@@ -13066,8 +13066,8 @@
    "id": "assistent.dauerauftragAnlegen",
    "titre_de": "Dauerauftrag anlegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:663",
-    "src/modules/assistent/components/AssistentFrage.jsx:665"
+    "src/modules/assistent/components/AssistentFrage.jsx:667",
+    "src/modules/assistent/components/AssistentFrage.jsx:669"
    ],
    "ecrit": [
     {
@@ -13103,7 +13103,7 @@
    "id": "assistent.dauerauftragStand",
    "titre_de": "Dauerauftrag pausieren, fortsetzen oder beenden",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:673"
+    "src/modules/assistent/components/AssistentFrage.jsx:677"
    ],
    "ecrit": [
     {
@@ -13139,9 +13139,9 @@
    "id": "assistent.dauerauftragGetan",
    "titre_de": "Dauerauftrag-Termin als erledigt buchen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:611",
-    "src/modules/assistent/components/AssistentFrage.jsx:562",
-    "src/modules/assistent/components/AssistentFrage.jsx:623"
+    "src/modules/assistent/components/AssistentFrage.jsx:615",
+    "src/modules/assistent/components/AssistentFrage.jsx:566",
+    "src/modules/assistent/components/AssistentFrage.jsx:627"
    ],
    "ecrit": [
     {
@@ -13266,8 +13266,8 @@
    "id": "assistent.rueckmeldungGeben",
    "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:822",
-    "src/modules/assistent/components/AssistentFrage.jsx:822",
+    "src/modules/assistent/components/AssistentFrage.jsx:826",
+    "src/modules/assistent/components/AssistentFrage.jsx:826",
     "src/modules/assistent/lernenRepository.js:29",
     "src/modules/assistent/lernenRepository.js:68"
    ],
@@ -13310,7 +13310,7 @@
    "id": "assistent.lernenZuruecksetzen",
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:825",
+    "src/modules/assistent/components/AssistentFrage.jsx:829",
     "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
@@ -16891,7 +16891,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:414",
       "3": "Regler ohne Wirkung — nicht gelesen : le Ja n'existe pas pour une cloche ; brancher la préparation de dokumentAnfordern au palier J-30",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      },
      "frist": "paliers warnungTage (défaut J-30, J-7, abgelaufen) — src/modules/verwaltung/logic.js:125"
     },
@@ -16919,7 +16919,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
       "3": "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
       "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:70",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      },
      "teile": [
       [
@@ -16951,7 +16951,7 @@
       "2": "src/modules/verwaltung/BefaehigungFelder.jsx:50",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -16978,7 +16978,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1397",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -17051,7 +17051,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : idem",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17072,7 +17072,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : la fusion tourne sans proposition quel que soit le niveau",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17099,7 +17099,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17126,17 +17126,17 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
      "geste": "verwaltung.plansperreZelleSetzen",
      "profil": "verwaltung",
-     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:95)",
+     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:98)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:70)",
+      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:71)",
       "schwelle": "neuGesperrt.length > 0 → question obligatoire",
       "sichtbar": "« Sperre verschärfen? » + toast",
       "zurueck": "remettre la case (même écran)"
@@ -17149,11 +17149,11 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:126",
+      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:129",
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17180,7 +17180,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17207,7 +17207,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17234,7 +17234,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -17299,7 +17299,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : idem",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17326,7 +17326,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1306",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17353,7 +17353,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17380,7 +17380,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17407,7 +17407,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -17493,7 +17493,7 @@
       "2": "src/modules/verwaltung/components/FunktionsListe.jsx:368",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17520,7 +17520,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17547,7 +17547,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -17631,7 +17631,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17658,7 +17658,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1683",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17685,7 +17685,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17712,7 +17712,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -17791,7 +17791,7 @@
       "2": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:50",
       "3": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:62",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      },
      "frist": "01.01 (Konto auf einem früheren Jahr geblieben)"
     },
@@ -17819,7 +17819,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17846,7 +17846,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -17873,7 +17873,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18017,7 +18017,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : le Verfall se booke sans proposition quel que soit le niveau",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
       "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      },
      "frist": "01.04 (uebertragVerfaelltAm, src/modules/verwaltung/logic.js:1332)"
     },
@@ -18045,7 +18045,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -18115,7 +18115,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18142,7 +18142,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18169,7 +18169,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18196,7 +18196,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -18273,7 +18273,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18300,7 +18300,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18327,7 +18327,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -18404,7 +18404,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18431,7 +18431,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18458,7 +18458,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18485,7 +18485,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18512,7 +18512,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18539,7 +18539,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18566,7 +18566,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18593,7 +18593,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -18668,7 +18668,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18695,7 +18695,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -18722,7 +18722,7 @@
       "2": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -18801,7 +18801,7 @@
       "2": "src/modules/verwaltung/austrittDokumente.js:78",
       "3": "src/modules/verwaltung/austrittDokumente.js:79",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -18882,7 +18882,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : aucune détection propose la Störung : brancher un fait (incident) qui la propose",
       "3": "src/modules/verwaltung/autopilot/sicherheit.js:28",
       "4": "src/modules/verwaltung/autopilot/sicherheit.js:28",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -18955,7 +18955,7 @@
       "2": "src/modules/verwaltung/components/KundenStammdaten.jsx:229",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('ln', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('ln', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -19163,7 +19163,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -19254,7 +19254,7 @@
     {
      "geste": "verwaltung.dokumentTypSpeichern",
      "profil": "verwaltung",
-     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
+     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:87)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -19428,7 +19428,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -19772,7 +19772,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -19862,7 +19862,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -19924,7 +19924,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -19981,7 +19981,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -20027,7 +20027,7 @@
     {
      "art": "glocke",
      "typ": "statistik_vorschlag_offen (aucune cloche quand un Vorschlag arrive)",
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:422",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:413",
      "soll": true
     }
    ],
@@ -20120,7 +20120,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -20137,7 +20137,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Vorschlag de kostenZuordnungListe (src/modules/statistik/components/StatistikBereich.jsx:417) et monatsWache (src/modules/statistik/components/StatistikBereich.jsx:447)",
+      "daten": "Vorschlag de kostenZuordnungListe (src/modules/statistik/components/StatistikBereich.jsx:417) et monatsWache (src/modules/statistik/components/StatistikBereich.jsx:438)",
       "schwelle": "Vorschlag avec une seule Baustelle candidate, mois ouvert, montant sous un seuil réglable ; sinon proposer",
       "sichtbar": "Verlauf kosten_zuordnung + cloche statistik_zuordnungen_entschieden (repository.js:436)",
       "zurueck": "zuordnungenZuruecksetzen src/modules/statistik/repository.js:314"
@@ -20154,7 +20154,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -20181,7 +20181,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -20193,7 +20193,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1522"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1513"
    },
    "erkennung": {
     "heute": null,
@@ -20226,7 +20226,7 @@
    "kette": "hérite : une position avec Baustelle entre dans la Rentabilität ; une position sans Baustelle entre dans la file de Zuordnung (D4.statistik.kostenZuordnung), relue à l'ouverture",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1531",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1522",
      "plafond": "correction = motif obligatoire",
      "quoi": "frage() avant eigeneKostenSpeichern sur une position existante"
     },
@@ -20267,7 +20267,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1722)",
+      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1713)",
       "schwelle": "seulement reconduire une position récurrente identique (même catégorie, montant, Verteilung) ; toute nouvelle position reste humaine",
       "sichtbar": "Verlauf eigene_kosten_erfasst",
       "zurueck": "eigeneKostenLoeschen src/modules/statistik/repository.js:683"
@@ -20284,7 +20284,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -20317,7 +20317,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -20329,7 +20329,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "une facture sortante apparaît au registre (rechnreg) avec un Leistungszeitraum lu automatiquement (Vorschlag)",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:773"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:764"
    },
    "erkennung": {
     "heute": null,
@@ -20410,7 +20410,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Vorschlag von/bis de ausgangNummern(rechnreg) (src/modules/statistik/components/StatistikBereich.jsx:773)",
+      "daten": "Vorschlag von/bis de ausgangNummern(rechnreg) (src/modules/statistik/components/StatistikBereich.jsx:764)",
       "schwelle": "Vorschlag complet (von ≤ bis), mois ouverts, aucune saisie manuelle ; sinon proposer",
       "sichtbar": "Verlauf rechnung_zeitraum_gesetzt",
       "zurueck": "rechnungZeitraumZuruecksetzen src/modules/statistik/repository.js:518"
@@ -20427,7 +20427,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -20437,7 +20437,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "regZeit de state:finanzen (src/modules/statistik/components/StatistikBereich.jsx:781)",
+      "daten": "regZeit de state:finanzen (src/modules/statistik/components/StatistikBereich.jsx:772)",
       "schwelle": "seulement le retour d'une période posée par le jumeau et contestée",
       "sichtbar": "cloche statistik_zeitraum_zurueck (repository.js:568)",
       "zurueck": "rechnungZeitraumSetzen src/modules/statistik/repository.js:461"
@@ -20454,13 +20454,13 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
      "geste": "statistik.rechnungZeitraumSetzen",
      "profil": "statistiker",
-     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:750",
+     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:741",
      "auto": "automatisierbar",
      "teile": [
       [
@@ -20469,7 +20469,7 @@
      ],
      "regel": {
       "akteur": "autopilot",
-      "daten": "période proposée par la facture (r.von/r.bis, src/modules/statistik/components/StatistikBereich.jsx:800) et regZeit existant (src/modules/statistik/components/StatistikBereich.jsx:781)",
+      "daten": "période proposée par la facture (r.von/r.bis, src/modules/statistik/components/StatistikBereich.jsx:791) et regZeit existant (src/modules/statistik/components/StatistikBereich.jsx:772)",
       "schwelle": "Rechnung sans regZeit, von ≤ bis (zeitraumVerkehrt), aucun mois clos dans [von, bis] (zeitraumWache repository.js:137)",
       "sichtbar": "Verlauf rechnung_zeitraum_gesetzt src/modules/statistik/repository.js:489 ; cloche src/modules/statistik/repository.js:504 pour une correction",
       "zurueck": "rechnungZeitraumZuruecksetzen src/modules/statistik/repository.js:518"
@@ -20482,9 +20482,9 @@
       "5": "apprendre l'écart habituel entre date de facture et Leistungszeitraum par client"
      },
      "ausfuehrung": {
-      "1": "src/modules/statistik/components/StatistikBereich.jsx:855 (pastille « offen », indépendante du réglage)",
-      "2": "src/modules/statistik/components/StatistikBereich.jsx:800 (période proposée pré-remplie)",
-      "3": "src/modules/statistik/components/StatistikBereich.jsx:794 (uebernehmen : clic humain, indépendant du réglage)",
+      "1": "src/modules/statistik/components/StatistikBereich.jsx:846 (pastille « offen », indépendante du réglage)",
+      "2": "src/modules/statistik/components/StatistikBereich.jsx:791 (période proposée pré-remplie)",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:785 (uebernehmen : clic humain, indépendant du réglage)",
       "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:62) n'agit pas ici",
       "5": "Regler ohne Wirkung — non lu"
      }
@@ -20498,7 +20498,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1235"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1226"
    },
    "erkennung": {
     "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt, « unvollständig » au rendu seulement)",
@@ -20525,7 +20525,7 @@
    "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1235",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1226",
      "plafond": "export refusé si l'en-tête manque",
      "quoi": "buchungsstapelExtf rend ok=false"
     },
@@ -20582,7 +20582,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -20688,7 +20688,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -20716,7 +20716,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -20801,7 +20801,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -20828,7 +20828,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -20933,7 +20933,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -20960,7 +20960,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -20987,7 +20987,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -21021,7 +21021,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -21117,7 +21117,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -21144,7 +21144,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ],
@@ -21167,7 +21167,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Statistiker constate des imputations fausses (modèle changé, Baustelle mal choisie) — écran Kosten-Zuordnung",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:645"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:636"
    },
    "erkennung": {
     "heute": null,
@@ -21196,7 +21196,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — aucune détection de décision orpheline",
       "2": "Regler ohne Wirkung — aucune proposition",
-      "3": "src/modules/statistik/components/StatistikBereich.jsx:520 (alleZuruecksetzen : clic humain avec motif, indépendant du réglage)",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:511 (alleZuruecksetzen : clic humain avec motif, indépendant du réglage)",
       "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:62) n'agit pas ici",
       "5": "Regler ohne Wirkung — non lu"
      }
@@ -30402,10 +30402,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:762"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:766"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:762 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:766 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -30441,7 +30441,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:762",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:766",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -30450,7 +30450,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:762 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:766 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -30685,7 +30685,7 @@
       ]
      ],
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:558 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:562 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
      "stufen": {
       "1": "Ligne « wartet auf Ja » dans la Lage/Kompass (wartendeEntwuerfe)",
       "2": "Brouillon préparé, l'écran du geste ouvert seulement (niveau de la ligne < requis)",
@@ -30728,7 +30728,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:79",
       "2": "src/lib/assistent/wissen/vollHandeln.js:160",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:619",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:623",
       "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:153)",
       "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
      }
@@ -30755,7 +30755,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftragKarte.jsx:126",
       "2": "src/modules/assistent/components/AuftragKarte.jsx:128",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:631",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:635",
       "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
       "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
      }
@@ -30771,10 +30771,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:530"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:534"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:530 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:534 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
     "brancher": "Faire produire l'ordre par le jumeau sur un fait (file zwilling_fakten / Lage) : zustandLesen → auftragAusSatz → entwurfMerken, sans phrase"
    },
    "signal_aus": [
@@ -30932,7 +30932,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/zustaendig.js:95",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:334",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:758",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:762",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucune lecture des réponses pour régler le relais"
      }
@@ -30945,17 +30945,17 @@
    "ereignis": {
     "art": "signal",
     "quoi": "refus de droit dans une réponse de Wily",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:741"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:745"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:739 (relaisFuer au rendu de la réponse)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:743 (relaisFuer au rendu de la réponse)",
     "brancher": null
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "meldung relais (porte sende)",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:758",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:762",
      "soll": false
     },
     {
@@ -31011,7 +31011,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AssistentFrage.jsx:343",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:346",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:779",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:783",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucun apprentissage des gestes"
      }
@@ -31089,7 +31089,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:65",
       "2": "src/modules/assistent/components/AuftraegeListe.jsx:98",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:794",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:798",
       "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31154,7 +31154,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:112",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:132",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:665",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:669",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
      }
@@ -31164,7 +31164,7 @@
      "profil": "einsatzleiter",
      "ecran": "Wily › Heute → fil",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:611 (dauerGetan appelé après le oui l.532 ou le non l.535)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:615 (dauerGetan appelé après le oui l.532 ou le non l.535)",
      "stufen": {
       "1": "« fällig seit » dans Heute",
       "2": "« Jetzt vorbereiten »",
@@ -31175,7 +31175,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:102",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:105",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:878",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:882",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31341,7 +31341,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/RueckmeldungLeiste.jsx:52",
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:813",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:817",
       "4": "Regler ohne Wirkung — aucun avis implicite",
       "5": "src/modules/assistent/lernenRepository.js:89"
      }
@@ -31366,9 +31366,9 @@
       "5": "Oublier les refus anciens"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:1042",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:1047",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:825",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:1049",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:1054",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:829",
       "4": "Regler ohne Wirkung — aucune remise automatique",
       "5": "Regler ohne Wirkung — aucun oubli dans le temps"
      }
@@ -31379,10 +31379,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "réponse affichée sous une question",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:983"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:990"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:983 (zeigtRueckmeldung)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:990 (zeigtRueckmeldung)",
     "brancher": null
    },
    "signal_aus": [
@@ -35311,7 +35311,7 @@
   {
    "id": "statistik.defizitSelMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1239"
+    "src/modules/statistik/components/StatistikBereich.jsx:1230"
    ],
    "raison": "sessionStorage DEFIZIT_SEL : la Baustelle choisie voyage vers l'écran Wirtschaft (navigation)",
    "lot": "statistikA"
@@ -35319,7 +35319,7 @@
   {
    "id": "statistik.periodeMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:2070",
+    "src/modules/statistik/components/StatistikBereich.jsx:2061",
     "src/modules/statistik/logic.js:89"
    ],
    "raison": "periodeSchreiben en sessionStorage : préférence d'affichage de la période",
@@ -35753,7 +35753,7 @@
   {
    "id": "assistent.verlaufMerken",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:599"
+    "src/modules/assistent/components/AssistentFrage.jsx:603"
    ],
    "raison": "Historique des questions sur l'appareil (gedaechtnis.js ; sur le compte sous josan.gedaechtnis) : mémoire d'affichage, pas un geste métier.",
    "lot": "assistent"
@@ -35761,7 +35761,7 @@
   {
    "id": "assistent.favoritUmschalten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:829"
+    "src/modules/assistent/components/AssistentFrage.jsx:833"
    ],
    "raison": "Favori d'une question (étoile), préférence de l'appareil.",
    "lot": "assistent"
@@ -35769,7 +35769,7 @@
   {
    "id": "assistent.verlaufLeeren",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:910"
+    "src/modules/assistent/components/AssistentFrage.jsx:914"
    ],
    "raison": "Effacer l'historique de l'appareil : préférence locale.",
    "lot": "assistent"
@@ -35777,7 +35777,7 @@
   {
    "id": "assistent.diktatErlauben",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:731",
+    "src/modules/assistent/components/AssistentFrage.jsx:735",
     "src/modules/assistent/stimme.js:47"
    ],
    "raison": "Accord du micro stocké en localStorage (josan:assistent:stimme) : préférence de l'appareil.",
@@ -36044,7 +36044,7 @@
   },
   {
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:434"
+    "src/modules/statistik/components/StatistikBereich.jsx:425"
    ],
    "raison": "Set.delete en mémoire (sélection des cases à cocher)",
    "lot": "statistikA"
@@ -36058,7 +36058,7 @@
   },
   {
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1194"
+    "src/modules/statistik/components/StatistikBereich.jsx:1185"
    ],
    "raison": "paie — hors dissection (DATEV Lohn : navigation vers Lohn › Monat, aucune écriture)",
    "lot": "statistikA"
@@ -36812,7 +36812,7 @@
    "lot": "statistikA"
   },
   {
-   "ou": "src/modules/statistik/components/StatistikBereich.jsx:843",
+   "ou": "src/modules/statistik/components/StatistikBereich.jsx:834",
    "quoi": "rechnungZeitraumZuruecksetzen appelé sans clientRequestId : l'anti-rejeu de la porte (repository.js:546) ne joue jamais depuis l'écran.",
    "lot": "statistikA"
   },
@@ -36832,12 +36832,12 @@
    "lot": "statistikB"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:499",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:490",
    "text": "« Alle Vorschläge annehmen » boucle sur la commande unitaire : ni Verlauf récapitulatif ni cloche, contrairement au même geste via zuordnungenEntscheiden (repository.js:425/436).",
    "lot": "statistikB"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:843",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:834",
    "text": "rechnungZeitraumZuruecksetzen appelé sans clientRequestId : le dédoublonnage par Verlauf de la porte (repository.js:546) est mort pour cet appelant.",
    "lot": "statistikB"
   },
@@ -37114,27 +37114,27 @@
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:455",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:446",
    "raison": "commande befehle.metier kostenZuordnen (écriture state:statistik.zuordnungen) non vue par le grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:499",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:490",
    "raison": "kostenZuordnen en boucle (Alle Vorschläge annehmen) non vue par le grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:803",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:794",
    "raison": "setZ → setFin écrit state:finanzen (spiegelSchreiben App.jsx:1970), écriture par prop invisible au grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1576",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1567",
    "raison": "st.eigeneKostenLoeschen (écriture state:statistik) non vue par le grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1589",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1580",
    "raison": "st.eigeneKostenWiederherstellen (écriture state:statistik) non vue par le grep",
    "lot": "statistikA"
   },
@@ -37159,7 +37159,7 @@
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:803",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:794",
    "raison": "écriture state:finanzen.regZeit via setFin/regZeitSchreiben (StatistikBereich.jsx:196) non vue par le grep (setFin)",
    "lot": "statistikB"
   },
@@ -37703,7 +37703,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -37711,7 +37711,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -37735,7 +37735,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -37759,7 +37759,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -37791,7 +37791,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -37815,7 +37815,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -37855,7 +37855,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -37895,7 +37895,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -37927,7 +37927,7 @@
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -37967,7 +37967,7 @@
    "schritt": 6,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38007,7 +38007,7 @@
    "schritt": 7,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38047,7 +38047,7 @@
    "schritt": 8,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38079,7 +38079,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38103,7 +38103,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38143,7 +38143,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38183,7 +38183,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38223,7 +38223,7 @@
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38247,7 +38247,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38287,7 +38287,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38327,7 +38327,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38367,7 +38367,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38391,7 +38391,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38431,7 +38431,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38471,7 +38471,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38479,7 +38479,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38511,7 +38511,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38543,7 +38543,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38583,7 +38583,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38607,7 +38607,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38647,7 +38647,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38687,7 +38687,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38727,7 +38727,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38767,7 +38767,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38807,7 +38807,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38847,7 +38847,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38887,7 +38887,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38927,7 +38927,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38959,7 +38959,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -38991,7 +38991,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39023,7 +39023,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39063,7 +39063,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39103,7 +39103,7 @@
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39143,7 +39143,7 @@
    "schritt": 6,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39183,7 +39183,7 @@
    "schritt": 7,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39223,7 +39223,7 @@
    "schritt": 8,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39263,7 +39263,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39303,7 +39303,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39327,7 +39327,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39343,7 +39343,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39359,7 +39359,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {
@@ -39383,7 +39383,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "lot": "verwaltungA"
   },
   {

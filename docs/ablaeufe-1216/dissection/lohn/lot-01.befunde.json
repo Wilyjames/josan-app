@@ -441,7 +441,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnmanager setzt im Schirm AZK-Einstellungen einen Wert ab einem Monat (je MA oder Standard).",
-    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60"
+    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:61"
    },
    "erkennung": {
     "heute": "azkEinstellungenRepository.setzen src/modules/lohn/azkEinstellungen.js:74",
@@ -464,7 +464,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/azkEinstellungen.js:185",
-     "schirm": "src/modules/lohn/components/AzkEinstellungen.jsx:60",
+     "schirm": "src/modules/lohn/components/AzkEinstellungen.jsx:61",
      "stufen": {
       "1": "Regler ohne Wirkung: -",
       "2": "Regler ohne Wirkung: -",
@@ -1413,7 +1413,7 @@
    "id": "stufen.lohn_lot01",
    "art": "nie_gelesen",
    "regler": "STUFEN / autopilot_stufen_lesen / netzSteuerung / zwilling_autonomie_setzen",
-   "beleg": "src/modules/zwillingRegler/etape7/stand.js:73",
+   "beleg": "src/modules/zwillingRegler/etape7/stand.js:81",
    "anschluss_de": "Keine Datei dieses Loses liest eine Autonomie-Stufe; jede Stufe 1–5 der Lohn-Abläufe ist heute fest verdrahtet. Anschluss: je Ablauf ein Leser der Stufe vor dem Schreibschritt (z. B. azkEinstellungen.js:141, azk.js:82, lohnexport.js:407)."
   }
  ],

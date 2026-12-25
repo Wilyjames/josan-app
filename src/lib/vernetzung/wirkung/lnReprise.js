@@ -99,9 +99,9 @@ export const LN_REPRISE = Object.freeze({
     async (e, ctx) => { const r = pruefen(await lnPostfachRepository.kwOeffnen({ kw: e.kw, von: wer(ctx), grund: grundVon(ctx) })); return { kw: e.kw, am: r.abschluss.wiedereroeffnetAm }; },
     async (e, ctx, erg) => { await postfachRueckweg.kwOeffnungZuruecknehmen({ kw: e.kw, am: geschrieben(erg, "am"), von: wer(ctx), grund: RUECK }); }),
   // ---------- Anfordern, Mahnen, Unterschrift ----------
-  "ln.ln.anfordern.lnAnfordern": paar((c) => ({ key: txt(c.key), tag: txt(c.tag), bi: txt(c.bi), titel: txt(c.titel), anr: txt(c.anr), von: txt(c.von), bis: txt(c.bis), empfaenger: txt(c.empfaenger) }),
+  "ln.ln.anfordern.lnAnfordern": paar((c) => ({ key: txt(c.key), tag: txt(c.tag), bi: txt(c.bi), titel: txt(c.titel), anr: txt(c.anr), von: txt(c.von), bis: txt(c.bis), empfaenger: txt(c.empfaenger), ...(c.ganzesTeam === true ? { ganzesTeam: true } : {}) }),
     async (e, ctx) => { const alt = ((await lnAnfrageRepository.list()) || []).find((a) => a && a.key === e.key && a.status === "offen") || null;   // les ids en objets : la porte ne sonne que chez un destinataire { id }
-      const r = await lnAnfrageRepository.anfordern({ key: e.key, tag: e.tag, bi: Number(e.bi), titel: e.titel, anr: e.anr, von: e.von, bis: e.bis, empfaenger: liste(e.empfaenger).map((id) => ({ id })), wer: wer(ctx) });
+      const r = await lnAnfrageRepository.anfordern({ key: e.key, tag: e.tag, bi: Number(e.bi), titel: e.titel, anr: e.anr, von: e.von, bis: e.bis, empfaenger: liste(e.empfaenger).map((id) => ({ id })), ...(e.ganzesTeam === true ? { ganzesTeam: true } : {}), wer: wer(ctx) });
       const neu = !alt || (r && Number(r.mahnungen || 0) !== Number(alt.mahnungen || 0));   // la relance dans la minute n'écrit rien
       return { key: e.key, ...(neu ? { id: r.id, mahnungen: r.mahnungen || 0, vorher: packen(alt ? { mahnungen: alt.mahnungen, letzteMahnung: alt.letzteMahnung, ganzesTeam: alt.ganzesTeam, letzterRuf: alt.letzterRuf, empfaenger: (alt.empfaenger || []).map((x) => x && x.id).filter(Boolean) } : null) } : {}) }; },
     async (e, ctx, erg) => { await anfrageRueckweg.anforderungZuruecknehmen({ id: geschrieben(erg, "id"), mahnungen: erg.mahnungen, vorher: auspacken(erg.vorher), akteur: wer(ctx), grund: RUECK }); }),

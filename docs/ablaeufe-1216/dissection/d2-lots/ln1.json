@@ -312,7 +312,7 @@
    ]
   },
   "src/modules/ln/components/LnManagementView.jsx": {
-   "lignes": 1279,
+   "lignes": 1277,
    "tranches": [
     [
      1,
@@ -336,8 +336,8 @@
     ],
     [
      1101,
-     1279,
-     "PickPanel des trois modes avec Baustellen couvertes et note ; carte du Tankbeleg (zuordnen, aufheben, öffnen, Datei löschen, grisés sans droit ln) ; Vorschläge machine non libérés (freigeben/verwerfen sous darfEntscheidungZurueck) ; regroupement par Kasten dans ErledigtHuelle ; LnPapierZeitraumDialog (von/bis obligatoires avant le choix du fichier). Aucune écriture directe : tout passe par mgmt (hooks.js) ; aucun niveau d'autonomie lu, aucune Frist automatique — anmahnen reste un clic. 24.12 (Z5) : les deux gardes « Bitte zuerst den Nachweis öffnen » retirées ; la question de confirmation reste avant l'écriture."
+     1277,
+     "PickPanel des trois modes avec Baustellen couvertes et note ; carte du Tankbeleg (zuordnen, aufheben, öffnen, Datei löschen, grisés sans droit ln) ; Vorschläge machine non libérés (freigeben/verwerfen sous darfEntscheidungZurueck) ; regroupement par Kasten dans ErledigtHuelle ; LnPapierZeitraumDialog (von/bis obligatoires avant le choix du fichier). Aucune écriture directe : tout passe par mgmt (hooks.js) ; aucun niveau d'autonomie lu, aucune Frist automatique — anmahnen reste un clic. 24.12 (Z5) : les deux gardes « Bitte zuerst den Nachweis öffnen » retirées ; la question de confirmation reste avant l'écriture. · Raccourci, relu le 2026-12-25 (diff entier) : Bandeau des autres semaines et LnPruefPanel de nouveau en haut de chaque onglet ; zumSeg : un lien mène à la file neuve (zielSeg) ; compteur Ausgabe · Rückgabe ; mêmes gestes, mêmes droits, aucune écriture neuve."
     ]
    ]
   },
@@ -442,27 +442,27 @@
    ]
   },
   "src/modules/ln/components/LnStrukturKopf.jsx": {
-   "lignes": 63,
+   "lignes": 64,
    "tranches": [
     [
      1,
      63,
      "En-tête et sous-onglets de la structure ln:struktur_1203 : ModulKopf (phrase « zu prüfen · fehlend · in der Abrechnung offen ») et ModulBereiche (zones avec compteurs), LnStrukturReiter avec badges et ancres ; rien si la bande du Ressort (ui:entete_alle) porte les zones. Navigation, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     64,
+     64,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : Le nombre de « Ausgabe · Rückgabe » sur son entrée ; `aktion` : « Fehlende anmahnen » et le compteur komplett à droite des onglets « Nach Tag » / « Ohne LN ». Aucune écriture."
     ]
    ]
   },
   "src/modules/ln/components/LnStrukturSicht.jsx": {
-   "lignes": 234,
+   "lignes": 232,
    "tranches": [
     [
      1,
-     233,
-     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     234,
-     234,
-     "Changement depuis le registre, relu le 25.12 (diff entier) : les boutons du Zwilling (ZwillingHier) sous les jours sans Leistungsnachweis ; affichage."
+     232,
+     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Raccourci, relu le 2026-12-25 (diff entier) : « Womit anfangen » et le bandeau des autres semaines ne sont plus repliés ici : la vue les montre en haut. Le reste est inchangé, aucune écriture."
     ]
    ]
   },
@@ -572,7 +572,7 @@
    ]
   },
   "src/modules/ln/components/RechnungAbgleich.jsx": {
-   "lignes": 538,
+   "lignes": 544,
    "tranches": [
     [
      1,
@@ -588,6 +588,11 @@
      394,
      538,
      "Vorschläge 1:1 : « Bestätigen & RE setzen », autre facture, ablehnen ; Vorschläge d'autres semaines nommés avec lien (S66) ; abgelehnt (wiederherstellen) ; file manuelle (Storno, Sammel, Gutschrift, mehrdeutig) ; Zugeordnet dans ErledigtHuelle avec montant, encaissé/offen, doublon pro-rata, Erlös du Kasten, « RE setzen » si manquant, ZahlungseingangFeld, aufheben ; « Ohne Rechnung im Register » ; renderPick (candidats puis tout le registre). Aucune confirmation automatique des Vorschläge haute confiance. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     539,
+     544,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : les boutons du Zwilling à côté des factures en retard et des factures manquantes ; ce qui vient d'être réglé garde sa place avec « Rückgängig » même quand la liste se vide ; aucune écriture propre."
     ]
    ]
   },
@@ -772,12 +777,17 @@
    ]
   },
   "src/modules/ln/ketteLnSchirm1223.js": {
-   "lignes": 29,
+   "lignes": 30,
    "tranches": [
     [
      1,
      29,
      "Neu, lu 23.12 : fix:kette_ln_schirm_1223 (AUS) : wochenMitLnSchirm pose ou retire la croix LN de chaque jour d'après lnManagementListe, sur une COPIE des semaines ; une semaine illisible reste telle quelle. PUR, rien n'est écrit."
+    ],
+    [
+     30,
+     30,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : un Nachweis seulement rempli depuis le plan ou seulement signé porte lnSchirm à côté de la croix : la ville ne dit plus « angenommen » ; l'heure de la chaîne ne change pas ; pur."
     ]
    ]
   },
@@ -953,6 +963,16 @@
      1,
      8,
      "Neuf, lu en entier le 25.12 : les jours sans LN comme choses du Zwilling (ln:<Montag>:<Kasten>-<Tag>) ; pur."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnBlattZeigen.jsx": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "Neuf, lu en entier le 2026-12-25 : « Nachweis ansehen » dans la ville : l'aperçu du LN-Management (DateiVorschau), une feuille après l'autre ; rien d'ouvrable : la phrase le dit ; aucune écriture."
     ]
    ]
   }
@@ -1977,7 +1997,7 @@
      "cible": "state:rechnungzuordnung (bezahltAm) via rechnungRepository.bezahltSetzen"
     }
    ],
-   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:503 (onglet Rechnungen)",
+   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:507 (onglet Rechnungen)",
    "bouton": "« 💶 Zahlungseingang » (ou ↩ pour retirer)",
    "declencheur": "clic",
    "suivants": [],
@@ -2014,7 +2034,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/components/RechnungAbgleich.jsx:503 (e.reg.offen)",
+      "src/modules/ln/components/RechnungAbgleich.jsx:507 (e.reg.offen)",
       "src/modules/ln/components/ErloesMehrfach.jsx:74 (statut du registre)"
      ],
      "schwelle": "Rechnung confirmée et registre offen ≤ 0,005 € avec date d'encaissement connue",
@@ -2248,7 +2268,7 @@
    ],
    "autres_lieux": [
     "src/modules/ln/hooks.js:749 (lnAnfordern)",
-    "src/modules/ln/components/LnManagementView.jsx:730"
+    "src/modules/ln/components/LnManagementView.jsx:728"
    ],
    "ecrit": [
     {
@@ -2421,28 +2441,28 @@
   {
    "id": "ln.tech.rueckweg1224",
    "appels": [
-    "src/modules/ln/rueckweg1224.js:27",
-    "src/modules/ln/rueckweg1224.js:36",
-    "src/modules/ln/rueckweg1224.js:37",
-    "src/modules/ln/rueckweg1224.js:46",
-    "src/modules/ln/rueckweg1224.js:47",
-    "src/modules/ln/rueckweg1224.js:61",
-    "src/modules/ln/rueckweg1224.js:62",
-    "src/modules/ln/rueckweg1224.js:71",
-    "src/modules/ln/rueckweg1224.js:72",
-    "src/modules/ln/rueckweg1224.js:89",
-    "src/modules/ln/rueckweg1224.js:90",
-    "src/modules/ln/rueckweg1224.js:100",
-    "src/modules/ln/rueckweg1224.js:101",
-    "src/modules/ln/rueckweg1224.js:102",
-    "src/modules/ln/rueckweg1224.js:116",
-    "src/modules/ln/rueckweg1224.js:117",
-    "src/modules/ln/rueckweg1224.js:118",
-    "src/modules/ln/rueckweg1224.js:129",
-    "src/modules/ln/rueckweg1224.js:130",
-    "src/modules/ln/rueckweg1224.js:131",
-    "src/modules/ln/rueckweg1224.js:144",
-    "src/modules/ln/rueckweg1224.js:145"
+    "src/modules/ln/rueckweg1224.js:30",
+    "src/modules/ln/rueckweg1224.js:39",
+    "src/modules/ln/rueckweg1224.js:40",
+    "src/modules/ln/rueckweg1224.js:49",
+    "src/modules/ln/rueckweg1224.js:50",
+    "src/modules/ln/rueckweg1224.js:64",
+    "src/modules/ln/rueckweg1224.js:65",
+    "src/modules/ln/rueckweg1224.js:74",
+    "src/modules/ln/rueckweg1224.js:75",
+    "src/modules/ln/rueckweg1224.js:92",
+    "src/modules/ln/rueckweg1224.js:93",
+    "src/modules/ln/rueckweg1224.js:103",
+    "src/modules/ln/rueckweg1224.js:104",
+    "src/modules/ln/rueckweg1224.js:105",
+    "src/modules/ln/rueckweg1224.js:119",
+    "src/modules/ln/rueckweg1224.js:120",
+    "src/modules/ln/rueckweg1224.js:121",
+    "src/modules/ln/rueckweg1224.js:146",
+    "src/modules/ln/rueckweg1224.js:147",
+    "src/modules/ln/rueckweg1224.js:148",
+    "src/modules/ln/rueckweg1224.js:161",
+    "src/modules/ln/rueckweg1224.js:162"
    ],
    "raison": "Rückgängig d'un ordre déjà joué dans le domaine ln (Klärung posée ou close, priorité et semaine du Postfach, LN demandé ou « erledigt », phase du dossier, Zeitraum de la Box, Erlös d'une Schicht) : chaque porte ne défait que ce que l'ordre a écrit, refuse si quelqu'un a répondu ou réécrit entre-temps, exige un motif et garde le Verlauf. Lu en entier le 24.12.2026 ; ce sont les retours de gestes déjà inscrits, pas des gestes neufs."
   }

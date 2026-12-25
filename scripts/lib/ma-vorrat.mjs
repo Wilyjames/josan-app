@@ -71,7 +71,7 @@ export const MA_WERKZEUG = [
   // juste avant une coupure n'avait pas encore été ouverte : tout le reste attendait dans la réserve, et l'app elle-même manquait.
   "src/ma/MaSchlank.jsx", "src/legacy/App.jsx", "src/lib/vernetzung/pont.js", "src/lib/liesZeile.js", "src/lib/faulVorladen.js", "src/lib/dokument/maKatalog.js", "src/modules/v2/anschluss/vertretungSicht1219.js",
   // 25.12.2026 : le geste des boutons de « Heute », chargé à l'appui (4 Ko). Sans lui, sans réseau, chaque bouton disait « Das hat gerade nicht geklappt » au lieu de garder la réponse.
-  "src/modules/maHeute/knopfTun1224.js", "src/ma/startKarte1225.js",
+  "src/modules/maHeute/knopfTun1224.js",
 ];
 
 export const MARKE = "[] /*__MA_VORRAT__*/"; export const MARKE_BUERO = "[] /*__BUERO_VORRAT__*/";   /* 25.12.2026 : ce qu'un appareil de bureau garde en plus */ export const MARKE_BUILD = "[] /*__BUILD_ASSETS__*/"; export const MARKE_DELTA = "[] /*__DELTA_STAEMME__*/";   /* START-DIFFERENZ 24.12.2026 : les gros fichiers, sans leur empreinte */   // audit2 perf P3 (10.11.2026) : la liste des fichiers /assets/ de ce build, pour le ménage du cache (public/sw.js, zuVielAssets)

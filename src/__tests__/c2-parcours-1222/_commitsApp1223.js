@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "dfa6a6f99c0ede748bffd781f57341d259e5630a",   // Z2 (25.12.2026) : eine im Plan anders geschriebene Person steht im Lohn unter ihrem Namen, drei Stellen, liste fermée EIN_EURO_APP
   "c17b73550bdfbc94e626b17399de787a8f0ca64d",   // Z2 (25.12.2026) : Kosten & Erlöse montre le Lohn entier par Schicht, comme la Statistik, quatre endroits, liste fermée ZUG25_APP
   "f548b62a3be19cbd4be432d76229c661fc1b11b0",   // lu le 25.12 (Z2) : JaWarten se charge sans bruit (still), une ligne, liste fermée ZUG25_APP
   "032fd9d16e65114830c5e93bb82421d7eeff3189",   // Z2 (25.12.2026) : la même ligne, en instruction séparée (les listes fermées de MA-TELEFON restent entières)
@@ -383,4 +384,8 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "f6ba96074dc534b899c3e18fbefc1d6b91b3c4de",   // ZWILLING-SMART-2 (24.12, lot 21b) : le même import, posé à un endroit où les couches d'avant se relisent
   "750f2430e64edf7ab6f9cf20e54300aac3181fb6",   // ZWILLING-SMART-2 (24.12, lot 22b) : la fenêtre prêtée porte wocheFertig
   "7b8a4c73bbf8ff50e0c53c18099666482872dc6e",   // ZWILLING-SMART-2 (25.12) : die Meldung im Planungsassistenten ohne Rot, « Schichten »
+  "0e0831c9cc495d8fc7b52002191090aa114c8a25",   // Z2 (25.12) : Schirme wie vorher (Ist-Zeiten, Woche, ein Satz)
+  "87be83d79d54d952b23e8c17441f0eaa1293c4a0",   // Z2 (25.12) : derselbe Satz, mit fester Breite
+  "46fa8b0f3d2e23f473d93dd9551e15a5e2910d69",   // Z2 (25.12) : der Vorschlag unter den Feldern « Verbrauch », 8,5 mit Komma
+  "b349d31dd1304848345cea97b90fb1d4fc222706",   // ZWILLING-SMART-2 (25.12, lot 45) : « Ablehnen » und « Zurücknehmen » sagen, wer im Plan bleibt
 ]);
