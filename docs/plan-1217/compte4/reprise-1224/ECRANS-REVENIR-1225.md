@@ -361,3 +361,21 @@ Regardé et laissé, avec la raison :
 - **Bande et cartes « Zwilling · … »** en bas de page : ordre écrit du Chef, 21.12. **Stammdaten** repliées : ordre du 24.12. **Verwaltung, Mein Tagesbericht** : les deux vieux Ablauf-Schritte ne se montrent plus, ordre de la Chefin, 17.12.
 - **Seulement le mot a changé** : Finanzen (« Eingegangen je Woche », « Selbst €/Std. → Ziel »), Führerscheine, Dokumente, Postfach (« 9 Leistungsnachweise … fehlen »), Monat, Wochenbilanz.
 - **Fausses alertes de l'outil** : onglets et boutons « coupés » de Kraftstoff, Lohn, Rentabilität et Team. La bande glisse jusqu'à l'onglet choisi, les tableaux sont des fiches au téléphone. Tous s'atteignent. « Mitarbeiter suchen … » (Lohnabrechnungen) est là aussi.
+
+## CSS-BUERO, 25.12., 15 h : les 15 modules au TÉLÉPHONE (390, puis 360), 17.12. contre les trains 52 et 53
+Comment : direction, mêmes données inventées, chaque onglet ouvert. Comparé : onglets, boutons, filtres, dates, colonnes, recherches, titres, puis les images côte à côte. À 360, un essai cherche dans 39 écrans les mots qui sortent de leur bouton. Tout est dans a2739870afb (c4/buero-dossier-1225, posé sur le train 53).
+
+| Module | Manque ou défaut | Remis |
+|---|---|---|
+| Lohn | Lohn-Monat : « Einsätze » était la deuxième colonne, elle était passée derrière « Brutto » | ordre du 17.12. ; le nom reste en place. Comme le 17.12., « Brutto » se lit en glissant |
+| QM (Verlauf) | les quatre comptes étaient 2 × 2, ils étaient empilés | 2 × 2 |
+| Dokumente | Datencenter : les mots de deux rangées de filtres se touchaient | espacés (MA-TELEFON l'a aussi fait dans 732701b66ec ; les deux vont ensemble) |
+| Dokumente | Baustellen-Postfach : « Leistungsnachweis » passait sur « Rechnung » | un mot par bouton, la rangée glisse |
+| Fuhrpark | Kraftstoff : « Ausgabe · Rückgabe » et « Belege & Konten » passaient sur le voisin | pareil |
+| Zeiterfassung | « An den Nachweis », « An die LNW-Vorbereitung », « Monat abschließen », « Letzten Schritt zurücknehmen » cachés | Z3, 93a6ab328c7, dans le train 53 |
+| Planung, Koordination, Urlaub, Personal, Verwaltung, Unterkunft, Kunden, Statistik, Chat, Einstellungen | rien ne manque | — |
+
+**Laissé** : le tableau « Zuständigkeit » de l'Audit-Probe est plus large qu'avant (chaque colonne garde la place d'un mot) et glisse, comme le 17.12. ; Koordination, Eskalationen (43 lignes) dans sa boîte, règle des plus de 30.
+**Ouvert** : Stammdaten au téléphone fait 27 218 px, car les 24 fiches Mitarbeiter sont ouvertes ; l'ordre du 24.12. disait huit écrans au plus. À K7 ou MA-TELEFON.
+**Essais** : styles, Verlauf, Datencenter, Lohn, parcours : 8 rouges, les mêmes 8 sans mon travail ; un neuvième (S18) rouge une fois sur trois, vert seul. La suite entière n'a pas tourné.
+**Pas regardé** : les autres profils (Z3) et si chaque bouton fait encore son travail.
