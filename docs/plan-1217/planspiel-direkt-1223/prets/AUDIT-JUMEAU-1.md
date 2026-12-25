@@ -136,3 +136,13 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | Ouvrir, laisser, retrouver, appuyer, preuve, retour (banc, Chefin/Administrator, 1440) | BON après deux corrections (preuve et « Rückgängig » perdus ; ville restée sur l'ancien état) |
 | Train 44, page en production direkt-d1cff906.js | Code lu, sans compte : noms des moteurs (J1-69), trois groupes (J1-73), « Jetzt / Danach » (J1-74), dossier lu par les moteurs (J1-75), panneau du dossier et retour refusé (J1-78) y sont. « Rückgängig » qui part tout seul (J1-82) n'y est pas : il vient avec le 45 |
 | Revoir chaque « CORRIGÉ » à l'écran, en production | **PAS FAIT** : cette fenêtre n'a pas de compte en production. Il faut COORD2, qui en a un |
+
+## 25.12., priorité 1 : Smart et Wily visibles dans la ville
+
+| Quoi | État |
+|---|---|
+| ① Neuf moteurs au bout du panneau Smart, ouverts sur le cas choisi | FAIT de mon côté (3c47dc4ef4b), branché sur les noms de LOTS-VILLE. À revoir avec le vrai panneau |
+| ② Titres « Verstehen » / « Entscheiden » qui se chevauchent | CORRIGÉ (90e0590e81d), mesuré de 1000 à 1920 |
+| ③ Nombre sur le bâtiment, le cas touché s'allume | FAIT de mon côté (3c47dc4ef4b). À revoir avec le vrai panneau |
+| Trouvé en route : le chiffre d'une Schicht n'est pas le numéro du chantier dans la ville | CORRIGÉ avant livraison : le lieu vient de la Schicht de la semaine lue |
+| Ce que chaque moteur dit sur le cas choisi | Wochenziel, Machbarkeit, Planempfehlung, Fristenvorschau, Mehrkosten, Erfahrungswerte ont une phrase sur le cas quand il y a une proposition. Auswirkungen et Autopilot-Freigaben restent sur toute la semaine. Ausfallsicherheit : pas de phrase dans le cas essayé |
