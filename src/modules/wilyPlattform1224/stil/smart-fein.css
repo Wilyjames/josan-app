@@ -40,6 +40,16 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li[data-gut] b{padding-inline-end:1.75rem;color:#b9c6d5;font-size:var(--jo-14);font-weight:var(--jo-ruhig)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen{padding:var(--jo-3) var(--jo-4) var(--jo-4);border-color:var(--jo-linie);border-radius:0 0 var(--jo-r-karte) var(--jo-r-karte);box-shadow:none}
 
+/* la liste ouverte : la réponse est au bout de la liste, une seule fois ; « Ja, übernehmen » du haut revient quand elle se ferme */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag[data-offen]>.wpl-nacht{border-end-start-radius:0;border-end-end-radius:0;box-shadow:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag:has(.wpl-vorschlag-innen [data-geste="bester-plan-uebernehmen"])>.wpl-nacht .wpl-nacht-ja{display:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs :is(label,p,li,.bpvs-ohne-liste){font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs :is(b,strong){font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs :is(.bpvs-liste,.bpvs-liste li){border-color:var(--jo-linie)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs button{min-height:var(--jo-knopf);padding:0 1.125rem;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;box-shadow:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs-tun{margin-top:var(--jo-2)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen [data-geste="bester-plan-uebernehmen"]{border-color:transparent;background:var(--jo-tat);color:var(--jo-auf-tat)}
+
 /* ---------- les titres de partie ---------- */
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-abschnitt{margin-top:var(--jo-6)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-abschnitt-kopf{margin:0 0 var(--jo-2)}
