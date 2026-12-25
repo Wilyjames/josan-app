@@ -1,7 +1,7 @@
 // Z0, 25.12.2026 — Chef 13:18/13:30 : der Plan gehört der Einsatzleitung und dem Administrator. Alle anderen bekommen « weitergeben », nie eine Plan-Karte. Erfundene Namen.
 import { afterAll, beforeAll, describe, expect, it } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 beforeAll(() => schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" }))); afterAll(() => schalterLeserSetzen(null));
-import { bueroBefehl } from "../../modules/assistent/handelnBuero.js"; import { unterwegs } from "../../modules/assistent/unterwegs.js";
+import { bueroBefehl } from "../../modules/assistent/handelnBuero.js"; import { zweiBitten } from "../../modules/assistent/voll1224/zweiAuftraege1225.js"; import { unterwegs } from "../../modules/assistent/unterwegs.js";
 import { planTagZahl, planGesprochen, planFremdWort } from "../../modules/assistent/voll1224/planRecht1225.js";
 const MA = ["Bruno Probst-Probe", "Linus Tannreich", "Enno Sandmark", "Sverre Morgental", "Alba Testmann"].map((name, i) => ({ id: `m${i}`, name })), t7 = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 const WELT = { data: { stammdaten: { mitarbeiter: MA, kunden: [] }, weeks: [{ monday: "2026-12-28", blocks: ["Testdorf BÜ", "Musterstadt Gbf", "Probeheim Strecke"].map((o) => ({ titles: t7((d) => (o === "Testdorf BÜ" && d === 0 ? "" : o)), days: t7(() => ({ uhrzeit: "06:00-14:00" })), pers: [] })) }] } }, JETZT = new Date("2026-12-25T09:00:00Z");
@@ -11,6 +11,7 @@ const FREMDE = ["verwaltung", "lohn", "fuhrpark", "kraftstoff", "material", "lnb
 const SAETZE = ["setz enno montag auf testdorf", "leg am 31. zwei leute nach musterstadt", "tausch montag enno gegen linus in musterstadt", "plan für dienstag noch einen mehr in probeheim", "zieh sverre am montag von der baustelle ab und plan jemand anderen", "nimm linus am 29. raus", "verschieb die nachtschicht von alba auf sonntag", "mach am 29. zwei leute weniger in probeheim", "stell den plan für nächste woche fertig und gib ihn frei"];
 describe("der Plan bei allen, die ihn nicht schreiben", () => {
   for (const d of FREMDE) it(`${d} : jeder Auftrag geht an die Einsatzleitung`, () => { for (const s of SAETZE) { const q = s === "nimm linus am 29. raus" && /^(?:unterkunft|fahrgemeinschaft)$/u.test(d) ? "nimm linus am 29. aus dem plan" : s; if (d === "fahrgemeinschaft" && s.startsWith("tausch")) continue;   /* « raus » allein ist dort das Bett oder die Fahrt */ expect([q, (karte(d, q) || {}).fremd]).toEqual([q, true]); } });
+  it("zwei Hälften, ein Wunsch : nicht in zwei Karten geschnitten", () => { const q = "zieh sverre am montag von der baustelle ab und plan jemand anderen"; expect(zweiBitten(q, z("qm"))).toBe(null); expect(zweiBitten("trag alba heute krank ein und schick bruno eine nachricht: komm bitte", z("verwaltung"))).not.toBe(undefined); });
   it("wer plant, wird nicht weggeschickt", () => { for (const d of ["einsatzleiter", "master"]) for (const q of SAETZE) expect([d, q, !!(karte(d, q) || {}).fremd]).toEqual([d, q, false]); });
   it("« tausch … gegen … » sind Leute, kein Fahrzeug", () => { const k = unterwegs("tausch montag enno gegen linus in musterstadt", { ...z("einsatzleiter"), faden: [] }); expect(k.satz).toBe("Ersetze Enno Sandmark am 28.12.2026 durch Linus Tannreich"); });
 });
