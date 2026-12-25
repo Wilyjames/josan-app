@@ -16,6 +16,6 @@ export const ohneFunktionen = (satz) => { const kz = FUNKTIONS_KATALOG.flatMap((
 export function alsFunktion(satz) {
   const s = mitKuerzel(String(satz || "").replace(/\b(?:statt|anstatt|nicht)\b.*$/iu, "")).replace(/(^|\s)posten(?=$|[\s,.!])/iu, "$1SI").replace(/(^|\s)aufsicht(?=$|[\s,.!])/iu, "$1SA"), a = /\bals\s+(?:eine[rnms]?\s+)?(.+)$/iu.exec(s); if (!a) return null;
   const f = FUNKTIONS_KATALOG.flatMap((x) => [x.kuerzel, ...(FRUEHERE_KUERZEL[x.code] || [])].map((k) => ({ k: x.kuerzel, i: a[1].search(new RegExp(`(?:^|[^\\p{L}\\p{N}])${muster(k)}(?=$|[^\\p{L}\\p{N}])`, "iu")), n: k.length }))).filter((x) => x.i >= 0).sort((x, y) => x.i - y.i || y.n - x.n)[0];
-  if (f) return { funktion: f.k }; const w = /^(\p{Lu}[\p{L}-]{3,})/u.exec(a[1]); return w ? { fremd: w[1] } : null;
+  if (f) return { funktion: f.k }; const w = /^(\p{Lu}[\p{L}-]{3,})/u.exec(a[1]); return w && !/^(?:ist|soll|plan)(?:-|zeit|$)/iu.test(w[1]) ? { fremd: w[1] } : null;   // « als Ist-Zeit » : eine Zeit, keine Funktion
 }
 export const FUNKTIONS_LISTE = () => FUNKTIONS_KATALOG.map((f) => `${f.name} (${f.kuerzel})`);

@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import { voll, KARTE, materialWerkzeuge, TAG, SUED, MI } from "../../../../modules/planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../../../modules/v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../../../modules/fuhrpark/logic.js";
-import { _workerFabrik } from "../../../../modules/zwillingFolgen/rechnen.js"; import { dingeRein } from "../vertrag.js"; import { ersatzWege, wegeTun, wegeZurueck, kommendeSchichten, schichtenVon, doppeltWege, keineSchichtSatz, laufendeSchicht, restVonGestern, wochenMitRest, auchAbgelehnt } from "../../../../modules/zwillingFolgen/ersatzLoesen.js";
+import { _workerFabrik } from "../../../../modules/zwillingFolgen/rechnen.js"; import { dingeRein } from "../vertrag.js"; import { ersatzWege, wegeTun, wegeZurueck, kommendeSchichten, schichtenVon, doppeltWege, keineSchichtSatz, laufendeSchicht, restVonGestern, wochenMitRest, auchAbgelehnt, NUR_MITTEL } from "../../../../modules/zwillingFolgen/ersatzLoesen.js";
 import { LOESUNGEN, ersatzGrund, ersatzRest, ENDE_ERFASSEN, ersatzWissenSetzen } from "../u-ersatz.js"; import { knoepfeFuer } from "../register.js"; import { loesungFehler } from "../vertrag.js";
 const JETZT = Date.parse("2026-12-21T08:00:00Z"), EL = { drole: "einsatzleiter", name: "Test", jetzt: new Date(JETZT) }, ohne = async () => ({}), nein = (...n) => async (S) => Object.fromEntries(S.map((s) => [s.id, s.leute.filter((p) => n.includes(p.name))]));
 let z; beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); z = _workerFabrik(null); }); afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); z(); }); beforeEach(() => ersatzWissenSetzen("", null));
@@ -85,6 +85,10 @@ describe("die Wege", () => {
     const st = voll(), w = structuredClone(st.weeks[0]); w.tag = "KW53-2026"; w.monday = "2026-12-28T11:00:00.000Z"; st.weeks.push(w); for (const v of Object.values(st.verf)) for (const t of ["2026-12-29", "2026-12-30", "2026-12-31"]) v[t] = "ja"; for (const p of w.blocks[1].pers) for (const c of p.perDay) if (c.gemeldet === "Person p3") { c.gemeldet = ""; c.maId = ""; }
     const x = (await ersatzWege([{ id: "schicht:2026-12-28:1-2" }], { standVon: () => st, jetzt: JETZT, absagen: ohne })).je["schicht:2026-12-28:1-2"]; expect(x.grund).toBeUndefined(); expect(x.wege[0].g.schichten.map((s) => s.id)).toEqual(["KW53-2026|1|2"]);
   });
+  it("alle da, nur das Fahrzeug fehlt : « niemand frei » wäre falsch, es steht, was wirklich zu klären ist", async () => {
+    const st = voll(); for (const f of st.fuhrpark.fahrzeuge) f.status = "werkstatt"; const r = await ersatzWege([{ id: "schicht:1-2" }], { standVon: () => st, jetzt: JETZT, absagen: ohne }); expect(r.je["schicht:1-2"]).toMatchObject({ wege: [], grund: NUR_MITTEL });
+    const gut = await ersatzWege([{ id: "schicht:1-2" }], { standVon: () => ({ ...voll(), material: null, fuhrpark: null, unterkuenfte: null }), jetzt: JETZT, absagen: ohne }); expect(gut.je["schicht:1-2"].grund).toBe("Hier fehlt niemand mehr.");
+  });
   it("vor dem Rechnen und für mehrere : derselbe Knopf, mit der Zahl", () => {
     expect(knoepfeFuer("absage", [D], EL).knoepfe[0].knopf).toBe("Beste Lösung übernehmen"); expect(knoepfeFuer("absage", [D, { id: "schicht:2-3" }], EL).knoepfe[0].knopf).toBe("Beste Lösungen übernehmen");
     const w = (name, id, rest = 0) => ({ wege: [{ kennung: id, namen: [name], folgen: [], rest, schichten: [id] }] }), D2 = { id: "schicht:2-3" }, kn = (je) => { ersatzWissenSetzen("", null); ersatzWissenSetzen("absage", je); return knoepfeFuer("absage", [D, D2], EL).knoepfe[0]; };
@@ -106,6 +110,17 @@ describe("tun und zurücknehmen", () => {
     const h = hand(["Bea"]), an = [], r = await wegeTun([{ ding: "d1", weg: weg(SUED, "Ada") }, { ding: "d2", weg: weg(`${TAG}|2|3`, "Bea") }], { hand: h.f, senden: async (p) => { an.push(p.name); return ""; } });
     expect(r.getan).toEqual(["d1"]); expect(r.nicht).toEqual([["d2", "Nachweis fehlt."]]); expect(an).toEqual(["Ada"]); expect(h.ruf).toEqual(["b", "b", "a"]); expect(r.eingesetzt[0]).toMatchObject({ name: "Ada", gesendet: true });
     const ge = []; expect(await wegeZurueck(r, { hand: h.f, sagen: async (p) => ge.push([p.name, p.zugesagt]) })).toEqual([]); expect(ge).toEqual([["Ada", true]]); expect(h.ruf.filter((x) => x === "zurück")).toHaveLength(2);
+  });
+  it("das Fahrzeug ohne Recht im Fuhrpark : eine einzige Aufgabe für alle Fahrzeuge, keine Absage je Schritt ; mit dem Recht wird übergeben (Z4, V2)", async () => {
+    const fz = (n, wer) => ({ art: "fz", objekt: { typ: "fahrzeug", id: n, name: n }, werte: { fahrzeugId: n, mitarbeiterId: wer ? "x" : "", mitarbeiterName: wer } }), spiel = async (darf) => { const h = hand(), taten = [], f = async () => { const x = await h.f(), H = { ...x.H, ART: { ...ART, fahrzeug: "fz" }, handAusfuehren: async (p) => { taten.push(...p.l.filter((a) => a.art !== "b")); return x.H.handAusfuehren(p); } };
+      return { ...x, H, porten: { ...x.porten, wer: () => ({ drole: "einsatzleiter" }), darf: (b) => b !== "fuhrpark" || darf }, U: { uebersetzen: async (w) => { const T = await x.U.uebersetzen(w); return { ...T, aktionen: [...T.aktionen.filter((a) => a.art !== "a"), fz("XX-UE 1", ""), fz("XX-UE 2", "Ada")] }; } } }; }; return { r: await wegeTun([{ ding: "d1", weg: weg(SUED, "Ada") }], { hand: f, senden: async () => "" }), taten }; };
+    const nein = await spiel(false); expect(nein.taten.map((a) => a.art === "fz" ? "fz" : a.objekt.id)).toEqual(["fuhrpark"]); expect(nein.taten[0].werte.beschreibung).toContain("XX-UE 1 zurücknehmen\n- XX-UE 2 an Ada geben"); expect(nein.r.hinweise).toEqual([]); expect(nein.r.dazu).toEqual([]);
+    const ja = await spiel(true); expect(ja.taten.map((a) => a.art)).toEqual(["fz", "fz"]); expect(ja.r.dazu).toEqual(["Fahrzeug"]);
+  });
+  it("zwei Wochen in einem Druck : die Aufgabe ohne genannte Schicht geht einmal hinaus, nicht je Woche", async () => {
+    const gesehen = [], h = hand(), f = async (tag) => { const x = await h.f(); return { ...x, porten: { fenster: () => ({ weeks: [{ tag }] }) }, U: { uebersetzen: async (w) => { gesehen.push(w.offen.map((o) => o.text)); const T = await x.U.uebersetzen(w); return { ...T, aktionen: [...T.aktionen.filter((a) => a.art === "b"), ...w.offen.map((o) => ({ art: "a", objekt: { id: o.profil }, werte: {} }))] }; } } }; };
+    const o = [{ profil: "unterkunft", text: "Unterkunft suchen" }], mit = (id, name) => { const w = weg(id, name); return { ...w, g: { ...w.g, offen: o } }; };
+    await wegeTun([{ ding: "d1", weg: mit(SUED, "Ada") }, { ding: "d2", weg: mit("KW53-2026|1|0", "Bea") }], { hand: f, senden: async () => "" }); expect(gesehen).toEqual([["Unterkunft suchen"], []]);
   });
   it("der Plan ging nicht hinaus : eingesetzt, und es steht da", async () => { const h = hand(), r = await wegeTun([{ ding: "d1", weg: weg(SUED, "Ada") }], { hand: h.f, senden: async () => "kein Konto in der App" }); expect(r.getan).toEqual(["d1"]); expect(r.hinweise).toEqual(["Ada hat den Plan noch nicht: kein Konto in der App"]); });
 });

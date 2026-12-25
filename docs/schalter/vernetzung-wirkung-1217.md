@@ -151,3 +151,11 @@ Ordre de la Chefin : « tous les Abläufe reliés, paie comprise… quand on par
 Sept départs lus dans la chaîne du mois (`wirkung/paieMonat1223.js`) : Abzug Kraftstoff, Abzug Fuhrpark, Vorschuss, Klärung, Freigabe de tous ceux qui sont prêts (3, « nach Ja ») ; Abschluss et DATEV (2, proposition). Un niveau réglé sur l'Ablauf décide s'ils partent ; sans réglage le serveur compte 1 et refuse, et le Lohn-Monat le dit (la Geschäftsführung l'y règle).
 L'ordre porte le mois, un nombre et un numéro interne, ni nom ni montant. La personne qui a l'écran Lohn voit qui et combien à l'étape du Lohn-Monat (`zwilling:lohn_kette_1223`, exigée pour répondre) ; sans l'avoir vu, pas de Ja.
 Rückweg : clé absente → aucun départ, la paie garde son plafond 0.
+
+## Lohn, Nachtrag 25.12.2026 (Z4) : la paie se règle à tous les niveaux
+Ordre du Chef (25.12., 14:55 et 15:20) : par standard rien ne part seul, mais tout se règle, automatique compris. Il remplace pour la paie le « bleiben AUS » du 19.12. ci-dessus.
+- **Standard** : 3, « nach Ja » (« Vorbereiten lassen »). Un 4 hérité reste une question (`nurVorschlag1225.js`, 20261224020700).
+- **4 posé exprès** sur l'Ablauf : Abzug Kraftstoff, Abzug Fuhrpark, Vorschuss, geklärter Fall, Lohn freigeben, Monat abschließen. Annoncé 24 heures dans le Lohn-Monat et sous « Angekündigt » chez qui a la paie, avec « Nicht machen » ; ensuite fait dans la première session qui a le droit, au nom « Zwilling » ; « Rückgängig » en un appui. Juste avant d'écrire, le mois est relu : si ce n'est plus exactement cela, rien n'est écrit.
+- **Où régler** : Lohn-Monat (Leitwerk, « Entscheidungen & Abläufe »), « Was der Zwilling im Lohn darf » : « Nur zeigen », « Nach meinem Ja », « Selbst » ; aussi par Ablauf dans « Ketten ». Qui règle : inchangé.
+- **Jamais seul** : Lexoffice ; la validation des heures d'un autre (Vier Augen) ; la Datei für DATEV, qui se pose sur l'appareil de la personne qui la crée.
+- **Banc monté** : `scripts/dossier-1225/lohnselbst.mjs`.
