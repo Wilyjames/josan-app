@@ -1,7 +1,7 @@
 // ============================================================
 //  WILY GIBT EINE AUFGABE WEITER, UND DIE SACHE GEHT MIT (V7, FONCTIONS-1, 25.12.2026 ; Schlüssel `zwilling:dossier_1225`, AUS : die Aufgabe von gestern).
 //  « Aufgabe an den Fuhrpark: TÜV für XX-UE 102 machen » : steht genau diese Sache offen in der Lage, trägt die Aufgabe sie (lib/zwilling/loesen/relais.js). Der Fuhrpark findet dort ihre Knöpfe, und wer sie gegeben hat, liest « Zurück vom Fuhrpark ».
-//  Woher : was Wily gerade gezeigt hat (`sacheMerken`), sonst die Liste, die die App schon hält. Keine eigene Lesung. Passt nichts eindeutig, bleibt es eine Aufgabe ohne Sache : geraten wird nichts.
+//  Woher : was Wily gerade gezeigt hat (`sacheMerken`), sonst die Lage, die die App schon hält, sonst das Haus dieses Dienstes (diensteSachen1225.js). Passt nichts eindeutig, bleibt es eine Aufgabe ohne Sache : geraten wird nichts.
 // ============================================================
 import { antwortBauen } from "./voll1224/rechnen.js";
 import { dossierAn } from "../../lib/zwilling/loesen/beweis-lauf.js";
@@ -25,8 +25,9 @@ const namenVon = (d) => [d.name, ...L(d.namen)].flatMap((n) => txt(n).split(/\s�
 export function sacheAus(titel, an, zeilen) {
   const t = flach(titel), w = worte(titel), je = L(zeilen).map((z) => ({ u: z.ursache, text: worte(z.text), dinge: L(z.dinge).filter((d) => dienstVon(z.ursache, [d]) === an) })).filter((z) => z.dinge.length).map((z) => ({ ...z, genannt: z.dinge.filter((d) => namenVon(d).some((n) => t.includes(n))), n: treffer(w, z.text) }));
   const raus = (z, l) => l.slice(0, MAX).map((d) => ({ u: z.u, id: d.id, name: txt(d.name), grund: txt(d.grund) }));
-  const genannt = je.filter((z) => z.genannt.length).sort((a, b) => b.n - a.n); if (genannt.length) return raus(genannt[0], genannt[0].genannt);   // eine Sache in zwei Zeilen : die Zeile, die mehr vom Satz sagt
-  const thema = je.filter((z) => z.n).sort((a, b) => b.n - a.n); return thema.length && (thema.length === 1 || thema[0].n > thema[1].n) ? raus(thema[0], thema[0].dinge) : [];
+  const alle = (l, feld) => { const u = l[0].u, da = new Map(l.filter((z) => z.u === u).flatMap((z) => z[feld]).map((d) => [d.id, d])); return raus(l[0], [...da.values()]); };   // vier fehlende Nachweise einer Person sind vier Zeilen und eine Aufgabe
+  const genannt = je.filter((z) => z.genannt.length).sort((a, b) => b.n - a.n); if (genannt.length) return alle(genannt, "genannt");   // eine Sache in zwei Zeilen : die Zeile, die mehr vom Satz sagt
+  const thema = je.filter((z) => z.n).sort((a, b) => b.n - a.n), beste = thema.filter((z) => z.n === thema[0].n); return beste.length && beste.every((z) => z.u === beste[0].u) ? alle(beste, "dinge") : [];
 }
 
 /** Die Zeilen der Lage dieses Profils, so wie Smart sie zeigt. */
@@ -35,9 +36,10 @@ export async function lageZeilen(drole, jetzt = new Date()) {
   return L(l.eintraege).flatMap((e) => { let d = null; try { d = dingVon(e, mem); } catch { /* diese Zeile nennt ihre Sachen nicht */ } const dinge = d ? dingeRein(d.dinge) : []; return dinge.length ? [{ ursache: d.ursache, dinge: dinge.map((x) => ({ ...x, name: x.name || txt(e.wo) || txt(e.was), grund: x.grund || txt(e.was) })), text: [e.was, e.wo, e.warum].map(txt).join(" ") }] : []; });
 }
 /** → [{ u, id, name, grund }] ; Schalter aus, nichts gelesen oder nichts eindeutig : []. */
-export async function sacheFinden({ titel, an, drole, jetzt = new Date(), zeilen = lageZeilen }) {
+export async function sacheFinden({ titel, an, drole, jetzt = new Date(), zeilen = lageZeilen, dienst = async (d, j) => (await import("./diensteSachen1225.js")).diensteZeilen(d, j) }) {
   if (!dossierAn() || !txt(titel) || !an) return []; if (GEZEIGT && GEZEIGT.titel === txt(titel) && +jetzt - GEZEIGT.ms < FRISCH_MS) return GEZEIGT.sachen;
-  try { return sacheAus(titel, an, await zeilen(drole, jetzt)); } catch (e) { console.warn("[wily] Sache", e && e.message); return []; }
+  for (const lies of [() => zeilen(drole, jetzt), () => dienst(an, jetzt)]) try { const l = sacheAus(titel, an, await lies()); if (l.length) return l; } catch (e) { console.warn("[wily] Sache", e && e.message); }   // zuerst die Lage, die schon da ist ; sonst das Haus des Dienstes
+  return [];
 }
 /** Was die Karte zeigt. */
 export const sacheWort = (sachen) => { const n = [...new Set(L(sachen).map((s) => s.name).filter(Boolean))]; return n.length > 3 ? `${n.slice(0, 3).join(", ")} und ${n.length - 3} weitere` : n.join(", "); };
