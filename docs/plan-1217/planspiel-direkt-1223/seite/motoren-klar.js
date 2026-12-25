@@ -15,8 +15,8 @@ const MKLAR = (() => {
   const wannT = x => (x.von <= JZ() ? 'läuft schon' : `${ZIELP.wann(x.von)}, ${KERN.berlinTeile(x.von).uhr} Uhr`), rotT = x => (x ? sache(x.d, x.gr, gross(wannT(x))) : '');
   /* Zuerst, was sich noch lösen lässt: die nächste Schicht, die nicht begonnen hat. Läuft eine schon mit einer Lücke, steht sie daneben */
   const zuerst = r => r.find(x => x.von > JZ()) || r[0], nebenT = (r, x) => { const y = r.find(q => q.von <= JZ() && q !== x); return y ? `${rein(y.bn)} läuft gerade schon: ${rein(y.gr)}.` : ''; };
-  /* „Zuerst“ heißt: der früheste Tag. Eine Schicht, die ausfällt, geht vor einem Papier; danach zählt das Datum, nicht die Menge */
-  const zuerstFaellig = l => { const z = r => (L(r.l).length ? Math.min(...r.l.map(s => s.von)) : r.ab ? KERN.berlinMinuten(r.ab, '00:00') : Infinity), k = r => Math.max(1, r.rang); return l.slice().sort((a, b) => k(a) - k(b) || (z(a) === z(b) ? 0 : z(a) - z(b)))[0]; };
+  /* „Zuerst“ heißt: der früheste Tag. Eine Schicht, die ausfällt, geht vor einem Papier; danach zählt das Datum, nicht die Menge. Was schon läuft, ist gleich eilig: Dann stehen die meisten Stunden vorn */
+  const zuerstFaellig = l => { const z = r => (L(r.l).length ? Math.max(JZ(), Math.min(...r.l.map(s => s.von))) : r.ab ? KERN.berlinMinuten(r.ab, '00:00') : Infinity), k = r => Math.max(1, r.rang); return l.slice().sort((a, b) => k(a) - k(b) || (z(a) === z(b) ? 0 : z(a) - z(b)))[0]; };
   /* Die Sache hinter einer Zeile der Vorschau: dieselbe Schicht, sonst die Sache, die die Zeile selbst nennt. Was schon vorbei ist, wird nicht mehr „zuerst“ fertig */
   const hinter = r => rot().find(x => x.f && x.f === r.fall) || rot().find(x => x.bn === r.bn && x.von === r.von), nochDa = r => !L(r.l).length || L(r.l).some(x => !x.bis || x.bis > JZ());
   const LESEN = { a: 'Das wird gerade gerechnet …', wartet: 1 }, OHNE = r => ({ a: `Das lässt sich gerade nicht sagen: ${rein((r && r.grund) || 'Der Wochenplan ist nicht gelesen')}.`.replace(/\.\.$/, '.') });

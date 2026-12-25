@@ -37,9 +37,10 @@ const VORAUSK = (() => {
   const RXS = /^(?:\d+ Schicht(?:en, zuerst)?: )?(.+?), (?:Mo|Di|Mi|Do|Fr|Sa|So) (\d\d)\.(\d\d)\.(\d{4}), (\d\d:\d\d)–(\d\d:\d\d) Uhr/, FA = { 'absage-gemeldet': 'Absage, Ersatz fehlt', abgesagt: 'Absage, Ersatz fehlt', pflicht: 'Prüfungsschein fehlt', abwesend: 'Person ist abwesend' };
   function schichten() {
     const m = new Map(), jz = J(), w = typeof R !== 'undefined' && R && typeof R.woche === 'function' ? R.woche() : undefined, da = !!(w && w.gelesen), best = new Map(da && w.opt.length ? w.opt[0].wahl.map(x => [x.o >= 0 ? x.o : x.id, x]) : []);
+    const rest = s => (s.von < jz ? s.off * RECHNER.arbeitAb(s.von, s.bis, jz) / RECHNER.arbeitAb(s.von, s.bis, s.von) : s.off);   /* läuft sie schon, geht nur noch der Rest verloren */
     const neu = (k, q) => { const a = m.get(k); if (!a) m.set(k, q); else for (const e in q) if (a[e] == null) a[e] = q[e]; };
     if (da) {
-      for (const s of w.woche) if (s.off > 0 && s.bis > jz) neu(s.o >= 0 ? s.o : s.id /* eine neue Baustelle aus „Was wäre wenn?“ hat noch keinen Platz in der Stadt */, { o: s.o, b: s.b, bn: s.bn, von: s.von, bis: s.bis, std: s.off / 60, ...grund(s.gr, s.o) });
+      for (const s of w.woche) if (s.off > 0 && s.bis > jz) neu(s.o >= 0 ? s.o : s.id /* eine neue Baustelle aus „Was wäre wenn?“ hat noch keinen Platz in der Stadt */, { o: s.o, b: s.b, bn: s.bn, von: s.von, bis: s.bis, std: rest(s) / 60, ...grund(s.gr, s.o) });
       for (const x of best.values()) if (x.bis > jz && !x.bes.length && x.fz && x.fz.art === 'neu') neu(x.o >= 0 ? x.o : x.id, { o: x.o, b: x.b, bn: x.bn, von: x.von, bis: x.bis, std: x.min / 60, art: 'fz', was: 'Fahrzeug fehlt' });
     }
     /* was die App selbst für heute rot sieht: Hier zählen nur die Stunden, die ab jetzt noch zu retten sind */
