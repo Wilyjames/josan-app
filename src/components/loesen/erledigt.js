@@ -20,6 +20,11 @@ export async function beweisLegen(k, r, melden = () => {}) {
   beweisWeg(k); if (!r || !r.nachlesen) return; const zeichen = {}; LAUF.set(k, zeichen);
   try { const B = await import("../../lib/zwilling/loesen/beweis-lauf.js"), l = await B.beweisStarten(r.nachlesen, (b) => { const da = DA.get(k); if (!da || LAUF.get(k) !== zeichen) return; erledigtLegen(k, { ...da, beweis: b }); if (b.stand !== "liest") melden(b); }); if (LAUF.get(k) !== zeichen) { if (l) l.aus(); return; } if (l) zeichen.l = l; else LAUF.delete(k); } catch (e) { LAUF.delete(k); console.warn("[beweis]", e && e.message); }
 }
+/** Derselbe Druck kam aus der Stadt (planspielFassung/loesen/empfang.js) : ihr Blick liest schon nach, hier hängt nur sein Stand an derselben Stelle. Es wird nicht zweimal gelesen. */
+export function beweisVon(k, l) { beweisWeg(k); if (l) LAUF.set(k, { l }); }
+/** Was in der Stadt für dieses Dossier gedrückt wurde, ein Eintrag je Druck : [{ ursache, dinge, stand }]. */
+export const ausDerStadt = (dossierId) => [...DA.values()].filter((x) => x && x.stadt && x.stadt.dossier === dossierId).map((x) => ({ ursache: x.stadt.ursache, dinge: x.stadt.dinge, stand: x }));
+export const beweisStand = (k, b) => { const da = DA.get(k); if (da) erledigtLegen(k, { ...da, beweis: b }); };
 export function beweisWeg(k) { const x = LAUF.get(k); LAUF.delete(k); if (x && x.l) x.l.aus(); }
 export const beweisNeu = (k) => { const x = LAUF.get(k); return x && x.l ? x.l.neu() : undefined; };
 /** Was gerade wieder offen ist : { [ding.id]: Satz } — die Liste stellt es nach oben. */

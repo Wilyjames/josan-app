@@ -145,8 +145,8 @@
   .zp.zp.zp .zp-drei:not(:has(> .zp-plan > :nth-child(7))):not(:has(> .zp-plan > :last-child:nth-child(-n + 5))) > .zp-plan { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
 }
 @media screen and (max-width: 640px) {
-  /* Au téléphone, les autres chemins ont la largeur du bouton principal, pas trois largeurs. */
-  .loes .loes-haupt > button.loes-weg:not(#_) { flex: 1 1 100%; justify-content: center; text-align: center; }
+  /* Au téléphone, les autres chemins ont la largeur du bouton principal, pas trois largeurs. Dans le volet de Wily ce sont de simples mots : ils restent à gauche. */
+  .loes:not(.wpl-dos *) .loes-haupt > button.loes-weg:not(#_) { flex: 1 1 100%; justify-content: center; text-align: center; }
 }
 @media screen and (max-width: 640px) {
   /* « Wily denkt mit » : un filet égal, pas de barre de couleur à gauche. */
