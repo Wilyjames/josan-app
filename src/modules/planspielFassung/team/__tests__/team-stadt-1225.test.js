@@ -19,6 +19,10 @@ describe("ein Ziel, ein Faden", () => {
     for (const z of [{ art: "person", name: "Fremd" }, { art: "dienst", id: "material" }, { art: "baustelle", name: "Süd" }, { art: "faden", id: "https://x" }, { art: "problem", id: "x:1", name: "X" }, null, { art: "x", id: "1" }]) { const r = f(z); expect(r.satz).toBeTruthy(); expect(r.faden).toBeUndefined(); }
   });
   it("ein Kollege heißt wie in seinem Profil ; ein abgeschaltetes Konto bekommt nichts", () => { const k = kollegen([{ email: "A@bank.test", drole: "qm", aktiv: true }, { email: "b@bank.test", drole: "qm", aktiv: false }], { "a@bank.test": { name: "Ali" } }); expect(k).toEqual([{ email: "a@bank.test", drole: "qm", name: "Ali" }]); expect(zielZuFaden({ art: "dienst", id: "qm" }, { profile: k }).faden).toBe("dm:a@bank.test"); });
+  it("mein eigener Dienst : das ganze Team ; ein Dienst ohne Konto : ein Satz und das ganze Team ; ein Problem ohne Dienste : wer es führt, und ich", () => {
+    expect(zielZuFaden({ art: "dienst", id: "qm" }, { drole: "qm" }).faden).toBe("team"); expect(zielZuFaden({ art: "dienst", id: "qm" }, { drole: "lnb" }).statt.faden).toBe("team");
+    expect(zielZuFaden({ art: "problem", id: "beleg:tank:7", name: "Beleg" }, { drole: "lnb" }).problem).toEqual({ schluessel: "beleg:tank:7", name: "Beleg", dienste: ["kraftstoff", "lnb"] }); expect(zielZuFaden({ art: "problem", id: "fremd:1", name: "X" }, {}).problem).toBeUndefined();
+  });
   it("ein Problem öffnet sein Gespräch mit seinen Diensten", () => expect(f({ art: "problem", id: "niemand:7", name: "Nord braucht zwei", dienste: ["einsatzleiter", "einsatzleiter", "<b>"] }).problem).toEqual({ schluessel: "niemand:7", name: "Nord braucht zwei", dienste: ["einsatzleiter"] }));
 });
 it("die Regeln eines Schirms gelten für die Spalte ; eine andere Frage bleibt, wie sie ist", () => {
@@ -28,7 +32,7 @@ it("die Regeln eines Schirms gelten für die Spalte ; eine andere Frage bleibt, 
 });
 describe("die Türen", () => {
   it("abgelehnt heißt ein Satz ; der Schalter aus : keine Frage ; ein Fehler hält nichts auf", async () => {
-    expect(await gespraechOeffnen({ schluessel: "a:1", name: "N", dienste: ["lohn"] }, async () => ({ error: { code: "42501" } }))).toEqual({ satz: "Dieses Gespräch führen andere Dienste." });
+    expect(await gespraechOeffnen({ schluessel: "a:1", name: "N", dienste: ["lohn"] }, async () => ({ error: { code: "42501" } }))).toEqual({ satz: "Dieses Gespräch führen andere Dienste.", fremd: true });
     const ruf = vi.fn(async () => ({ data: 1 })), x = { ursache: "niemand", dinge: ["7", "7"], text: "Ada eingesetzt.", nr: "n1" };
     expect(await loesungSchreiben(x, { an: () => false, ruf })).toBe(0); expect(ruf).not.toHaveBeenCalled(); expect(await loesungSchreiben(x, { an: () => true, ruf })).toBe(1); expect(ruf).toHaveBeenCalledWith("zwilling_gespraech_loesung", { p_schluessel: ["niemand:7"], p_text: "Ada eingesetzt.", p_nr: "n1" });
     const w = vi.spyOn(console, "warn").mockImplementation(() => {}); expect(await loesungSchreiben(x, { an: () => true, ruf: async () => ({ error: { message: "weg" } }) })).toBe(0); w.mockRestore();

@@ -12,7 +12,7 @@ import { vonDerSeite } from "../geste/vertrag.js";
 import { darfPlanspiel } from "../rechte/planspielRechte.js";
 import { gespraechOeffnen } from "./gespraech.js";
 import { schmalStellen } from "./schmal.js";
-import { kollegen, zielZuFaden } from "./ziel.js";
+import { GANZ, kollegen, zielZuFaden } from "./ziel.js";
 import "./team.css";
 const TeamChat = faul(() => import("../../dispoteam/components/TeamChat.jsx"), { still: true });
 export const OEFFNEN = "team-oeffnen", STAND = "team-stand", NEBEN = 720;   // ab dieser Breite steht er daneben
@@ -27,14 +27,15 @@ function AnWily({ worum, onWeg }) {
 
 export function TeamNeben({ ziel, team, onZu, oeffnen = gespraechOeffnen, kontenLesen = dispoKontenLesen }) {
   const huelle = useRef(null), [stand, setStand] = useState(null), [wily, setWily] = useState(false), breit = typeof window !== "undefined" && window.innerWidth > NEBEN, account = team.account || {}, wilyDa = useSyncExternalStore(stadtFrageAbo, stadtFensterDa, () => false);
-  const [{ fest, wer }] = useState(() => ({ fest: ziel, wer: { mitarbeiter: (team.data && team.data.stammdaten && team.data.stammdaten.mitarbeiter) || [], faeden: team.week ? wochenFaeden(team.week) : [], ich: account.email || "" } }));   // der Faden steht fest, sobald er offen ist : eine neue Lesung wechselt ihn nicht ; ein anderes Ziel ist eine neue Spalte (key)
+  const [{ fest, wer }] = useState(() => ({ fest: ziel, wer: { mitarbeiter: (team.data && team.data.stammdaten && team.data.stammdaten.mitarbeiter) || [], faeden: team.week ? wochenFaeden(team.week) : [], ich: account.email || "", drole: team.drole || "" } }));   // der Faden steht fest, sobald er offen ist : eine neue Lesung wechselt ihn nicht ; ein anderes Ziel ist eine neue Spalte (key)
   const profile = useRef(team.dispoProfiles);
   useEffect(() => {
     let da = true; const setze = (r) => { if (da) setStand(r); };
     (async () => {
       let z = zielZuFaden(fest, wer);
       if (z.satz && fest && (fest.art === "person" || fest.art === "dienst")) { const { konten, grund } = await kontenLesen(); z = konten ? zielZuFaden(fest, { ...wer, profile: kollegen(konten, profile.current) }) : { satz: grund === "lokal" ? z.satz : "Die Konten sind gerade nicht gelesen. Bitte noch einmal.", titel: z.titel }; }
-      setze(z.problem ? { ...(await oeffnen(z.problem)), titel: z.titel } : z);
+      if (z.problem) { const r = await oeffnen(z.problem); z = { ...r, ...(r.fremd ? { statt: GANZ } : {}), titel: z.titel }; }
+      setze(z);
     })();
     return () => { da = false; };
   }, [fest, wer, oeffnen, kontenLesen]);
@@ -45,7 +46,7 @@ export function TeamNeben({ ziel, team, onZu, oeffnen = gespraechOeffnen, konten
     <header className="ts-kopf"><button type="button" className="ts-zu" onClick={onZu} data-geste="team-stadt-zu">{breit ? tt("Schließen") : tt("Zur Stadt")}</button><b title={titel}>{titel}</b>{wilyDa ? <button type="button" className="ts-an-wily" aria-expanded={wily} onClick={() => setWily((x) => !x)} data-geste="team-stadt-wily">{tt("Auftrag an Wily")}</button> : null}</header>
     {wily && wilyDa ? <AnWily worum={worum} onWeg={() => setWily(false)} /> : null}
     {s.wahl ? <ul className="ts-wahl" aria-label={tt("Mit wem?")}>{s.wahl.map((w) => <li key={w.faden}><button type="button" onClick={() => setStand({ faden: w.faden, titel: w.name })} data-geste="team-stadt-wahl">{w.name}</button></li>)}</ul>
-      : s.satz ? <p className="ts-satz" role="status">{tt(s.satz)}</p>
+      : s.satz ? <div className="ts-satz"><p role="status">{tt(s.satz)}</p>{s.statt ? <button type="button" onClick={() => setStand({ faden: s.statt.faden, titel: s.titel })} data-geste="team-stadt-statt">{tt(s.statt.name)}</button> : null}</div>
       : s.faden ? <div className="ts-team"><Suspense fallback={<p className="ts-satz">{tt("Der Chat wird geladen …")}</p>}><TeamChat {...team} faden={s.faden} /></Suspense></div>
       : <p className="ts-satz" role="status">{tt("Der Chat wird geladen …")}</p>}
   </section>, document.body);
