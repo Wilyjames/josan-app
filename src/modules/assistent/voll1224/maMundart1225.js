@@ -76,6 +76,7 @@ export function spaeterSatz(q) {
 export function maTreu(m, q) {
   const s = String(q || "").trim(), viel = s.split(/\s+/u).length > 4, gross = `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`.replace(/[\s.!]+$/u, "");
   if (m === "Das Auto ist kaputt" && viel) return `Am Auto ist ein Schaden: ${gross}`;
+  if (m === "Es gab einen Unfall" && /\b(?:rücken|kreuz|knie|schulter|zahn|bauch|hals|kopf)\s+(?:ist\s+|is\s+)?(?:kaputt|hin|weh|tut\s+weh)\b/iu.test(s) && !/\b(?:gefallen|gestürzt|ausgerutscht|unfall|blut\S*|drauf|getroffen|baustelle|arbeit\S*)\b/iu.test(s)) return "Ich bin krank";   // S5 25.12 : ein kranker Rücken ist kein Unfall
   if (m === "Es gab einen Unfall" && /\bblut\s*(?:spend|abnahme|abnehm|test|probe)/iu.test(s)) return `Schreib der Disposition: ${gross}`;
   if (m === "Es gab einen Unfall" && /\b(?:app|handy|tele(?:f|ph)on\w*|phone|portable|tablet|programm)\b/iu.test(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) && !/\b(?:verletzt|blutet|kopf|kollege)\b/iu.test(s)) return `Schreib der Disposition: ${gross}`;
   if (m === "Ich mache Feierabend" && (!FEIERABEND.test(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) || ANDERES.test(s))) return null;

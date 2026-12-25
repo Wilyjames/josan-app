@@ -37,7 +37,7 @@ const SCHICKT = /\bschick/iu, SCHICKT_SACHE = /\bschick\S*\s.*\bzurück\b/iu;
 const VERB = Object.freeze([
   ["löschen", /\b(?:lösch\S*|gelöscht)/iu, /lösch|entfern|zurück|storn|wegnehm|austrag|absag|aufheb|streich|heraus/iu],
   ["stornieren", /\b(?:stornier\S*|storno)/iu, /storn|absag|aufheb|lösch|zurück|entfern/iu],
-  ["ablehnen", /\b(?:ablehnen|abgelehnt|ablehnt)\b|\blehne?\b.*\bab\b/iu, /ablehn|abgelehnt|\blehn|nicht genehmig|zurückweis|zurückgewiesen|entscheid/iu],
+  ["ablehnen", /\b(?:ablehnen|abgelehnt|ablehnt)\b|\blehne?\b.*\bab\b/iu, /ablehn|abgelehnt|\blehn|nicht genehmig|zurückweis|zurückgewiesen|entscheid|schicht absagen/iu],
   ["freigeben", /\bfreigeben\b|\bfreigegeben\b|\bgib\b.*\bfrei\b|\bgenehmig/iu, /freigeb|freigeg|freigabe|\bfrei\b|genehmig|annehm|bestätig|entscheid|akzeptier/iu],
   ["kündigen", /\bkündig/iu, /kündig|beend|\bende/iu]]);
 const VERGANGEN = /\b(?:gestern|vorgestern|letzte[nrsm]?|vergangene[nrsm]?|vorige[nrsm]?|war|waren|hatte|nachträglich|nachtrag\S*|rückwirkend|seit)\b/iu;
@@ -55,7 +55,7 @@ const hatWochentag = (t, k) => [...k.matchAll(/\b(\d{2})\.(\d{2})\.(\d{4})\b/gu)
  *  @param saetze  was die Person gesagt hat (der Satz, und davor ihre eigenen Worte, wenn Wily ihn umgeschrieben hat)
  *  @returns `null` : die Karte passt · sonst was fehlt, als Satz
  */
-export function kartenLuecke(saetze, b, o = {}) { if (!b || !b.auftrag || b.blockiert || b.antwort || b.schirm) return null; saetze = (saetze || []).map((x) => (x ? txt(x).replace(TACH, "$1tag") : x)); const roh = saetze.filter(Boolean).at(-1); saetze = saetze.map((x) => (x ? selbstKorrektur(x, o.welt || null) || x : x)); const neu = () => deckung(saetze, b, { ...o, roh, leute: leuteDort(o.welt), genannte }); const url = /^urlaub-beantragen/u.test(txt(b.auftrag.id)); if (url && !besser(saetze.filter(Boolean).at(-1), o.welt, o.jetzt).some((x) => /vom \d/u.test(x.frage))) return neu(); return (url && neu()) || alteLuecke(saetze, b, o) || neu(); }   // Z0 25.12 : dazu alles andere, was der Satz nennt (kartenDeckung1225.js)
+export function kartenLuecke(saetze, b, o = {}) { if (!b || !b.auftrag || b.blockiert || (b.buero && b.buero.fremd) || b.antwort || b.schirm) return null; saetze = (saetze || []).map((x) => (x ? txt(x).replace(TACH, "$1tag") : x)); const roh = saetze.filter(Boolean).at(-1); saetze = saetze.map((x) => (x ? selbstKorrektur(x, o.welt || null) || x : x)); const neu = () => deckung(saetze, b, { ...o, roh, leute: leuteDort(o.welt), genannte }); const url = /^urlaub-beantragen/u.test(txt(b.auftrag.id)); if (url && !besser(saetze.filter(Boolean).at(-1), o.welt, o.jetzt).some((x) => /vom \d/u.test(x.frage))) return neu(); return (url && neu()) || alteLuecke(saetze, b, o) || neu(); }   // Z0 25.12 : dazu alles andere, was der Satz nennt (kartenDeckung1225.js)
 const leuteDort = (welt) => (welt && welt.ma && Array.isArray(welt.ma.stamm) ? welt.ma.stamm : maVon(welt));
 function alteLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
   if (/^(?:oeffnen|zeigen)|:vorbereitet$/u.test(txt(b.auftrag.id))) return null; const s = (saetze || []).map(txt).filter(Boolean).join(" . "), k = kartenText(b), kk = klein(k); if (!s) return null;   // une carte encore fermée dit elle-même ce qui lui manque : elle ne fait rien

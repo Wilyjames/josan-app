@@ -89,11 +89,14 @@ function klausel(f, namen) {
   return 0;
 }
 
+/** « Ich habe das Funkgerät verloren, es ist ins Gleis gefallen » : das Ding fiel, nicht die Person (S5, 25.12.). */
+const DING_VERLOREN = /^(?:ich\s+)?hab\S*\s+(?:gerade\s+|leider\s+)?(?:das|den|die|ein\S*|mein\S*|unser\S*)\s+\p{L}+\s+(?:\p{L}+\s+){0,2}(?:verloren|fallen\s+(?:ge)?lassen)(?![\p{L}])/iu, TRIFFT = /\b(?:auf\s+(?:mich|ihn|sie|uns|de[nm]|die|einen)|ich\s+bin|bin\s+ich|er\s+ist|kolleg\p{L}*|verletzt|blutet|finger|hand|bein|arm|fuß|kopf|zahn|bewusstsein|gleichgewicht|halt)(?![\p{L}])/iu;
+export const dingVerloren = (roh) => { const q = String(roh || "").trim(); return DING_VERLOREN.test(q) && !TRIFFT.test(q); };
 /** 2 : ein Verletzter · 1 : vielleicht · 0 : nein. `namen` : Vornamen und Namen der Kollegen. */
 function stufeDeutsch(roh, { namen = [] } = {}) {
-  const ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 600) return 0;
+  const ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 600 || dingVerloren(ganz)) return 0;
   if (/^[^:]{2,90}:\s/u.test(ganz) && !/^\s*(?:hilfe|notfall|achtung|schnell|dringend)\s*:/iu.test(ganz)) return 0;   // « Schreib Max: … », « Problem auf der Baustelle: … » : ein fertiger Auftrag, die Leser danach
-  const f = flach(ganz); if (MELDET.test(f)) return 0; const N = [...new Set(namen.flatMap((n) => flach(n).split(/\s+/u)).filter((n) => /^[a-z]{3,}$/u.test(n)))];
+  const f = flach(ganz.replace(/(^|[^\p{L}])fällen?(?![\p{L}])/giu, "$1 Sachen")); if (MELDET.test(f)) return 0; const N = [...new Set(namen.flatMap((n) => flach(n).split(/\s+/u)).filter((n) => /^[a-z]{3,}$/u.test(n)))];
   const stark = (x) => { const s = x.trim().replace(/^[^a-z0-9]+/u, ""); return !s ? 0 : WENN.test(s) ? Math.min(1, klausel(s, N)) : FRAGT.test(s) || (PAPIER.test(s) && !/\bkolleg\w*|\bblutet\b|\bliegt\b/u.test(s)) ? 0 : klausel(s.replace(/[?!.]+$/u, ""), N); };
   const teile = f.split(/[,;!.?]+(?=\s|$)|\s+(?:und|weil|da|denn|weils|dass)\s+(?=\w+\s+\w+)/u).filter((x) => x && x.trim()); let st = Math.max(stark(f), ...(teile.length > 1 && !PAPIER.test(f) ? teile.map(stark) : [0]));
   if (!st) return 0; if (VERNEINT.test(f)) return 0;

@@ -5,7 +5,7 @@
 //  Ni nom ni blessure dans la tâche proposée : c'est de la santé, la déclaration se fait par la personne elle-même dans son app.
 // ============================================================
 import { berlinTag, anzeigeTag } from "../../lib/dates.js";
-import { txt } from "./handelnBueroHilfe.js"; import { notfallStufe, notfallLesen } from "./notfall1225.js"; import { inSprache } from "./notfallSprachen1225.js";
+import { txt } from "./handelnBueroHilfe.js"; import { notfallStufe, notfallLesen, dingVerloren } from "./notfall1225.js"; import { inSprache } from "./notfallSprachen1225.js";
 
 const UNFALL = /\b(?:arbeitsunfall|unfall|verunglückt|verletzt|schwerverletzt|verletzung|blutet|gestürzt|ohnmächtig|bewusstlos|stromschlag|notruf|notarzt|krankenwagen|rettungswagen)\b/iu;
 const SACHE = /\b(?:\p{L}*(?:regeln?|vorschrift(?:en)?|pflicht(?:en)?|gesetz\p{L}*|zeit(?:en)?|frist(?:en)?|pausen?))\b/iu;   // « Die Ruhezeit ist verletzt » n'est pas un blessé
@@ -27,7 +27,7 @@ const NAME_STURZ = /^(?!(?:das|die|der|den|die|app|handy|telefon|tablet|laptop|c
 /** « Melde eine Abweichung: Die Absperrung ist umgefallen » : ein Ding liegt da, kein Mensch (MA-3, 25.12.). */
 const DING_LIEGT = /\b(?:absperrung|absperrgitter|gitter|zaun|bauzaun|schild|leiter|gerüst|lichtmast|mast|warnbake|bake|signal|baum|kabel|kiste|palette)\b[^,.]*\b(?:um|hin|runter|herunter|ab)?(?:gefallen|gekippt|gestürzt)\b/iu, MENSCH = /\b(?:kolleg\p{L}*|jemand|mann|frau|person|mitarbeiter\p{L}*|arbeiter\p{L}*|teamleiter\p{L}*|chef|er|ich|bin|auf\s+(?:mich|ihn|sie|uns|den\s+(?:kopf|fuß)|die\s+hand)|verletzt|blutet|liegt|drunter|darunter|von\s+der\s+leiter|vom\s+gerüst)\b/iu;
 const nameGestuerzt = (q) => (STURZ_VON.test(q) || NAME_STURZ.test(q)) && !KEINER.test(q) && !SACHE.test(q) && !/\b(?:handy|telefon|tablet|schlüssel|werkzeug|lampe|kiste|karte|app|uhr|helm)\b/iu.test(q);
-export const notfallJetzt = (roh) => { const q = txt(roh); return notfallStufe(q) === 2 || !!q && !(DING_LIEGT.test(q) && !MENSCH.test(q)) && !KEIN_NOTFALL.test(q) && !/\b(?:nicht|niemand|keiner|falls|wenn|regel\p{L}*|vorschrift\p{L}*|ruhezeit\p{L}*|datenschutz|gesetz\p{L}*|pflicht\p{L}*)(?![\p{L}]).*\bverletzt\b/iu.test(q) && !LISTE.test(q) && ((WER.test(q) && STURZ.test(q) && !KEINER.test(q) && !SACHE.test(q)) || nameGestuerzt(q) || KOERPER.test(q) || (WER.test(q) && VERLETZT.test(q) && !SACHE.test(q) && !KEINER.test(q))); };
+export const notfallJetzt = (roh) => { const q = txt(roh); return notfallStufe(q) === 2 || !!q && !(DING_LIEGT.test(q) && !MENSCH.test(q)) && !dingVerloren(q) && !KEIN_NOTFALL.test(q) && !/\b(?:nicht|niemand|keiner|falls|wenn|regel\p{L}*|vorschrift\p{L}*|ruhezeit\p{L}*|datenschutz|gesetz\p{L}*|pflicht\p{L}*)(?![\p{L}]).*\bverletzt\b/iu.test(q) && !LISTE.test(q) && ((WER.test(q) && STURZ.test(q) && !KEINER.test(q) && !SACHE.test(q)) || nameGestuerzt(q) || KOERPER.test(q) || (WER.test(q) && VERLETZT.test(q) && !SACHE.test(q) && !KEINER.test(q))); };
 /** « Zug ist gefahren, keine Warnung gekommen » : personne n'est blessé, mais c'est l'évènement le plus grave d'une Sicherung. Rien n'est écrit. */
 const WARNUNG = /\b(?:kein\p{L}*|ohne|nicht|nie)\b.*\b(?:gewarnt|warnung|warnsignal|vorwarnung|warnton|gehupt)\b|\b(?:gewarnt|warnung|warnsignal|warnton)\b.*\b(?:nicht|kein\p{L}*|ausgeblieben|gefehlt)\b/iu;
 const ZUG = /\b(?:zug|züge|bahn|ice|güterzug|lok|gleis)\b/iu, BEINAHE = /\b(?:beinahe?\s*-?\s*unfall|beinaheunfall|fast\s+(?:überfahren|erwischt|angefahren|ein\s+unfall|einen\s+unfall))\b/iu;
