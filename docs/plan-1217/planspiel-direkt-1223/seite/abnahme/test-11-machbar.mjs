@@ -265,7 +265,7 @@ await probe('test-11', process.argv[2], async (T) => {
   }
   await T.js(() => { S.ke = 1; S.kette = 0; }); await T.tu('anleer', 500); await T.rechnet(LANG); T.pruefe('D10 Zurücksetzen am Ende: keine Annahme, keine Übernahme', await T.js(() => AN.zahl() === 0 && AN.geldZahl() === 0 && AN.genommen.length === 0));
   await rechne('modus:2'); await rechne('sim:1', 600); const ZM = await T.js(() => { const q = zielSchritte(), e = document.querySelector('#tafelR [data-mb]'); return { n: q ? q.n.length : 0, mb: e ? e.dataset.mb : '' }; });
-  T.pruefe('D11 „Wochenziel“: Auch die gewählten Schritte nennen ihre Machbarkeit, bevor man sie übernimmt', ZM.n === 0 || ['nein', 'vorbehalt', 'geht'].includes(ZM.mb), ZM.n + ' Schritte, ' + ZM.mb);
+  T.pruefe('D11 „Vom Ziel zum Plan“: Auch die gewählten Schritte nennen ihre Machbarkeit, bevor man sie übernimmt', ZM.n === 0 || ['nein', 'vorbehalt', 'geht'].includes(ZM.mb), ZM.n + ' Schritte, ' + ZM.mb);
   // ============ F · Motor 2, erweitert: Was sich NACH der Zusage ändert, sperrt die Abfahrt wieder (Bettregel der Betriebswerte, Tempo, Entfernung, Fahrzeug) ============
   const E4 = await feld(500); await rechne('sim:0'); await T.tu('opt:0'); await T.tu('nehmen', 500); await T.tu('ja', 700); await T.rechnet(LANG); await T.tu('nehmenZeig:0'); await T.klick('#fenster [data-do="antwort:0:0:1"]', 600); await T.rechnet(LANG);
   const ukKey = 'uk:' + V0.p + '|' + V0.b, wegKey = 'weg:' + V0.p + '|' + V0.b, kmKey = V0.p + '|' + V0.b;

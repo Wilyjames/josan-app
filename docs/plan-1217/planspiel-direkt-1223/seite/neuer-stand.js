@@ -64,7 +64,7 @@ const NEUERSTAND = (() => {
     const dazu = (titel, f, x) => { if (!x || x.statisch || !L(x.wahl).length) return; const t = { titel, f: frageN(f), alt: vorschlag(x, f) }, k = abdruck(t.alt); if (da.has(k)) return; da.add(k); T.push(t); };
     AN.genommen.forEach(g => { if (g.e && g.o && !g.verfallen) dazu('Übernommen: ' + g.titel, g.e.f, g.o.x); });
     const fall = () => { if (!hatFall() || !GERECHNET(S.fall)) return; const l = opts(); if (!RF()) wartet = 1; const i = l[S.opt] ? S.opt : 0; if (l[i]) dazu(VORS(i) + ': ' + l[i].n, { art: 'fall', id: S.fall }, l[i].x); };
-    if (S.modus === 2 && S.sim === 1) { const q = zielSchritte(); if (!q) wartet = 1; else dazu('Wochenziel: ' + MZ().t.replace(/[„“]/g, ''), { art: 'ziel', zid: q.z.zid, zh: S.zh, zd: S.zd, zk: S.zk }, { wahl: [...q.n, ...q.weg], ger: q.ziel }); }
+    if (S.modus === 2 && S.sim === 1) { const q = zielSchritte(); if (!q) wartet = 1; else dazu('Vom Ziel zum Plan: ' + MZ().t.replace(/[„“]/g, ''), { art: 'ziel', zid: q.z.zid, zh: S.zh, zd: S.zd, zk: S.zk }, { wahl: [...q.n, ...q.weg], ger: q.ziel }); }
     else if (S.modus === 2 && (S.sim === 2 || S.sim === 3)) { const k = KOMB(); if (!R.woche()) wartet = 1; const o = k[S.sim === 3 ? S.wert : 0] || k[0]; if (o) dazu('Die Planempfehlung der Woche: ' + o.n, { art: 'woche' }, o.x); }
     else if (S.modus === 2 && S.sim === 4) { const h = R.halt(), p = h && h.gelesen && !S.art4 ? h.p[S.schock] || h.p[0] : null; if (!h) wartet = 1; if (p && p.i >= 0) { const f = { art: 'punkt', wie: p.art, i: p.i }, r = R.hole(f); if (!r) wartet = 1; else if (r.gelesen && r.opt[0]) dazu(`Ausfallsicherheit: ${p.art === 'fahrzeug' ? FZN(p.i) : NM(p.i)} fällt aus`, f, r.opt[0]); } }
     else if (S.modus === 2 || AN.zahl()) fall();

@@ -3,7 +3,7 @@
 /* ---------- Die neun Motoren: Name und was er sagt (Chef, 25.12.2026, 0:34) ----------
    DIE EINE Liste. Band, Fenster, Tour, Verlauf und jeder Verweis lesen sie ; die Namen der App (REST.m) gelten hier nicht. Reihenfolge wie motor:0 bis motor:8. */
 const MOTN = [
-  ['Wochenziel', 'Wie viele offene Stunden diese Woche noch besetzt werden können und bis wann du entscheiden musst.', 'Woche'],
+  ['Vom Ziel zum Plan', 'Du sagst, was besetzt sein soll. Der Zwilling sagt, wer dafür einspringt und bis wann du entscheidest.', 'Ziel'],
   ['Machbarkeit', 'Prüft Person, Qualifikation, Ruhezeit, Fahrzeug, Unterkunft und Material für jede Schicht.', 'Machbarkeit'],
   ['Auswirkungen', 'Welche Vorgänge im Betrieb an einem Ereignis hängen und wer als Nächstes dran ist.', 'Wirkung'],
   ['Planempfehlung', 'Der beste Plan für alle offenen Schichten zusammen, mit Personen und Fahrzeugen.', 'Empfehlung'],

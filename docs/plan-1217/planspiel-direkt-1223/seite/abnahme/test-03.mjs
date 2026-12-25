@@ -1,4 +1,4 @@
-// Abnahme 03 · Ziel von 1 Stunde: „Wochenziel“, erst das größte Ziel, dann 1 Std.
+// Abnahme 03 · Ziel von 1 Stunde: „Vom Ziel zum Plan“, erst das größte Ziel, dann 1 Std.
 // Erwartet: Gezählt werden nur die Personen und Fahrzeuge der gewählten Schritte. Ziel, Mögliches und Sicheres stehen getrennt.
 // Jede Überschreitung ist erklärt. Gibt es eine Kombination mit weniger Mitteln, wird sie gezeigt. Fällt ein Fahrzeug weg: Was fehlt, steht da.
 import { probe } from './lib.mjs';

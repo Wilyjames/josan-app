@@ -34,17 +34,19 @@ const INAPP = (() => {
       schichten: w.map(s => ({ id: s.id, bau: s.bn, von: s.beginn, personen: s.bes.filter(q => q.p >= 0).map(q => ({ name: NM(q.p), funktion: q.fn })), fahrzeug: s.fz && s.fz.art !== 'bleibt' && s.fz.f >= 0 && s.fz.fahrer >= 0 ? { name: FZN(s.fz.f), fahrer: NM(s.fz.fahrer) } : null })).filter(s => s.personen.length || s.fahrzeug),
       faelltAus: aus.filter(a => a.i >= 0 && MA[a.i]).map(a => ({ name: NM(a.i), von: a.von, bis: a.bis })), offen: offen.filter(q => q.profil && q.text && !ZU.includes(q.profil)) };
   }
-  function senden(m, fp) {
-    if (!m.schichten.length && !m.offen.length) return toast('Dieser Vorschlag hat keinen Schritt, den die App machen kann.');
+  function senden(m, fp, hoert = null) {   /* hoert(d): eine Ansicht nimmt die Antwort selbst (ziel-plan.js) ; ohne sie wie bisher */
+    if (!m.schichten.length && !m.offen.length && !m.nurSenden) return toast('Dieser Vorschlag hat keinen Schritt, den die App machen kann.');
     if (!imRahmen()) { try { sessionStorage.setItem(ABLAGE, JSON.stringify({ am: Date.now(), geste: m })); } catch (e) { return toast('Der Vorschlag konnte nicht an die App gegeben werden.'); } location.href = '/?ort=%2Fmein_zwilling'; return; }
-    L = { ruf: m.ruf, fp, stand: 'fragt', satz: 'Die App wird gefragt …' }; clearTimeout(uhr); uhr = setTimeout(() => { if (L && L.ruf === m.ruf && L.stand === 'fragt') { L.stand = 'still'; L.satz = 'Die App antwortet nicht. Es ist nichts passiert.'; zeigen(); } }, 5000);
-    parent.postMessage(m, location.origin); zeigen(true);
+    L = { ruf: m.ruf, fp, stand: 'fragt', satz: 'Die App wird gefragt …', hoert }; clearTimeout(uhr); uhr = setTimeout(() => { if (L && L.ruf === m.ruf && L.stand === 'fragt') { L.stand = 'still'; L.satz = 'Die App antwortet nicht. Es ist nichts passiert.'; if (L.hoert) return L.hoert({ stand: 'still', satz: L.satz, schritte: [] }); zeigen(); } }, 5000);
+    parent.postMessage(m, location.origin); if (!hoert) zeigen(true);
   }
   function zeigen(leise) { const e = document.querySelector('[data-inapp]'); if (e) e.innerHTML = satz(); if (!leise && L) toast(rein(L.satz)); }
   const satz = () => (L ? ico('info') + rein(L.satz) : '');
   window.addEventListener('message', e => {
     const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || d.art !== 'stand' || !L || d.ruf !== L.ruf) return;
-    L.stand = String(d.stand); L.satz = String(d.satz || ''); clearTimeout(uhr); zeigen();
+    L.stand = String(d.stand); L.satz = String(d.satz || ''); clearTimeout(uhr);
+    if (L.hoert) { if (['ganz', 'teilweise', 'zurueck'].includes(L.stand)) PROT.neu({ art: L.stand === 'zurueck' ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(L.satz), wer: 'du' }); return L.hoert({ stand: L.stand, satz: L.satz, ruf: L.ruf, schritte: Array.isArray(d.schritte) ? d.schritte : [] }); }
+    zeigen();
     if (L.stand === 'entschieden') return heim();   /* jemand anderes war schneller: nichts mehr zu übernehmen, die Stadt zeigt den Stand von jetzt */
     if (['ganz', 'teilweise', 'zurueck'].includes(L.stand)) { PROT.neu({ art: L.stand === 'zurueck' ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(L.satz), wer: 'du' }); heim(); }
   });
@@ -58,5 +60,7 @@ const INAPP = (() => {
   const knopf = (ruf, fp) => (geht() ? `<div class="paar" style="margin-top:14px">${kn(ruf, 'In der App übernehmen', 'next')}</div><p class="kleinp" data-inapp role="status">${L && L.fp === fp ? satz() : 'Die App öffnet ihre Liste mit diesem Vorschlag. Erst dein Ja dort ändert etwas.'}</p>` : '');
   ACT.inapp = () => { const V = NEHMEN.vorschlag; if (V) senden(botschaft(V.o, V.kurz, V.fall, V.rolle), V.fp); };
   ACT.inappG = n => { const g = AN.genommen[n]; if (g) senden(botschaft(g.o, g.kurz, g.fall, (g.per[0] || {}).rolle, g.weg, g), g.fp); };
-  return { geht, knopf, botschaft, get letzte() { return L; } };
+  /* Zurück in der App, Schritt für Schritt: derselbe Rückweg wie „Rückgängig“ in ihrer Liste (geste/GesteEmpfang.jsx) */
+  const zurueck = (ruf, nur, hoert) => { if (!imRahmen()) return false; L = { ruf, fp: '', stand: 'zurueckfragt', satz: '', hoert }; parent.postMessage({ kanal: KANAL, v: 1, art: 'uebernehmen-zurueck', ruf, ...(nur ? { nur: [nur] } : {}) }, location.origin); return true; };
+  return { geht, knopf, botschaft, senden, zurueck, imRahmen, rein, get letzte() { return L; } };
 })();

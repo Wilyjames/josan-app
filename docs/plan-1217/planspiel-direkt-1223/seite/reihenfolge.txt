@@ -125,6 +125,7 @@ haus-takt.js
 motoren-wissen.js
 ruhe.js
 motoren-vorn.js
+ziel-plan.js
 dossier-stadt.js
 smart-stadt.js
 empfohlen.js

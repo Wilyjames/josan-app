@@ -1,6 +1,6 @@
 // Abnahme 09 · Die fünf Motoren, jeder mit seiner entscheidenden Probe (Pflichtenheft, Abschnitt 6 ; Audit V2).
 // Jede Zahl wird in der Seite aus R, RECHNER, KOSTEN und den gelesenen Plandaten nachgerechnet und mit dem Text der Tafel verglichen: nie ein fester Satz.
-//   Motor 1 · Wochenziel     Motor 2 · Machbarkeit     Motor 3 · Auswirkungen     Motor 4 · Die Planempfehlung     Motor 5 · Ausfallsicherheit
+//   Motor 1 · Vom Ziel zum Plan     Motor 2 · Machbarkeit     Motor 3 · Auswirkungen     Motor 4 · Die Planempfehlung     Motor 5 · Ausfallsicherheit
 // Zu jedem Motor: mindestens ein Bild je Größe und eine Gegenprobe. Aufruf: node abnahme/test-09-motoren.mjs [datei.html]
 // In den Ergebnissen stehen keine Namen und keine Beträge: Was Namen oder Geld vergleicht, läuft in der Seite und kommt als wahr/falsch zurück.
 import { probe, direktDa } from './lib.mjs';
@@ -250,7 +250,7 @@ await probe('test-09', process.argv[2], async (T) => {
     T.pruefe('M3 · Gegenprobe: Nach dem Zurücknehmen ist derselbe Weg wieder nur gerechnet, nichts ist geregelt', R0.fv === 0 && !R0.uebern && R0.nichts && R0.gleich && R0.ist.Posten === 'gerechnet' && R0.ist.Rechnung === 'offen', R0.zeile.join(' / ') + ' (geregelt / alle / offen)');
   });
 
-  // ===================== Motor 1 · Wochenziel =====================
+  // ===================== Motor 1 · Vom Ziel zum Plan =====================
   await teil('M1', async () => {
     await T.tu('profil:gf'); await T.tu('modus:2'); await rechne(T, 'sim:1');
     const zi = await T.js(() => (ZIELE() || []).findIndex(z => z.id === 'naechte3'));

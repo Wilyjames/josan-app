@@ -13,7 +13,7 @@ await probe('test-46', process.argv[2], async (T) => {
   T.pruefe('B3 „Die Planempfehlung“: gleicher Rest wie auf dem Schild', (() => { const m = /fehlen ([\d.,]+ Std\.)/.exec(S[3].t); return !m || V[3].v[0].includes(m[1]); })(), S[3].t + ' ↔ ' + V[3].v[0]);
   /* F: Der Vorschlag ist eine Handlung: was, wer, bis wann (nicht nur eine Beschreibung) */
   for (let i = 0; i < 9; i++) { const t = V[i].v[2]; T.pruefe(`F${i + 1} „${S[i].n}“: Der Vorschlag sagt, was zu tun ist, wer dran ist und bis wann`, /^Nichts/.test(t) || /^(Frag|Ordne|Kläre?|Prüf|Heute noch|Entscheide|Such|Halte|Ruf|Sag|Baustelle|heute)/.test(t) && (/Dran: \S/.test(t) || /dein Ja|Einspruch|Ja oder Nein/.test(t)) && /jetzt gleich|bis \S+ \d|vor \S+ \d|[Hh]eute|seit \d/.test(t), t); }
-  T.pruefe('F Die Frist von „Wochenziel“ ist die des Schildes', /entscheide jetzt/.test(S[0].t) ? /jetzt gleich/.test(V[0].v[2]) : (m => !m || V[0].v[2].includes(m[1]))(/entscheide bis (.+)$/.exec(S[0].t)), S[0].t + ' ↔ ' + V[0].v[2]);
+  T.pruefe('F Die Frist von „Vom Ziel zum Plan“ ist die des Schildes', /entscheide jetzt/.test(S[0].t) ? /jetzt gleich/.test(V[0].v[2]) : (m => !m || V[0].v[2].includes(m[1]))(/entscheide bis (.+)$/.exec(S[0].t)), S[0].t + ' ↔ ' + V[0].v[2]);
   /* C: Autopilot. Ja, Nein, Einspruch und der echte Stopp gibt es nur, wenn die App verbunden ist */
   const F = () => T.js(() => { act('zu'); act('modus:0'); act('motor:8'); return [...document.querySelectorAll('#tafelR .mvf button span')].map(e => e.textContent.trim()); });
   const ohne = await F(); await T.js(() => { ANTWAPP.da0 = ANTWAPP.da; ANTWAPP.da = () => true; STOPPAPP.hin0 = STOPPAPP.hinweis; STOPPAPP.hinweis = () => ' '; }); const mit = await F();

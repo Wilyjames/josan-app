@@ -1,0 +1,37 @@
+/* ==== Vom Ziel zum Plan (ziel-plan.js): drei Bilder, eins nach dem anderen. Nur Maße und Farben des Hauses. ==== */
+.zp{padding:20px var(--rand) var(--a4);display:block}
+.zp-kopf{min-height:28px;display:flex;align-items:center;color:var(--txt3);font-size:12.5px;line-height:18px}
+.zp-zur{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:-4px 0 -4px -8px;padding:0 10px 0 6px;border:0;border-radius:var(--r1);background:none;color:var(--txt2);font-size:13px;font-weight:500;max-width:100%}
+.zp-zur span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zp-zur .ico{width:16px;height:16px;flex:none}
+.zp h2{margin:6px 0 0;font-size:24px;line-height:30px;letter-spacing:-.4px}
+.zp-p{margin:6px 0 0}
+.zp-karten{display:grid;gap:10px;margin-top:18px}
+.zp-karte{display:flex;align-items:center;gap:var(--a3);width:100%;min-height:72px;padding:12px 14px 12px 16px;border:1px solid var(--haar);border-radius:16px;background:var(--p2);color:var(--txt);text-align:left;cursor:pointer}
+.zp-karte:hover{background:var(--p3)}.zp-karte:active{transform:scale(.99)}
+.zp-karte:disabled{cursor:default;background:none;opacity:1}.zp-karte:disabled b{color:var(--txt2)}
+.zp-karte .ico{width:18px;height:18px;margin-left:auto;flex:none;color:var(--txt3)}
+.zp-t{display:grid;gap:3px;min-width:0}.zp-t b{font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.15px;overflow-wrap:anywhere}
+.zp-st{display:inline-flex;align-items:center;gap:7px;font-size:13px;line-height:18px;color:var(--txt3)}
+.zp-st i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.zp-st.offen{color:var(--gelb,#f2c14e)}.zp-st.gut{color:var(--mint,#6fe0b0)}
+.zp-l{list-style:none;margin:16px 0 0;padding:0;display:grid}
+.zp-l li{display:flex;align-items:flex-start;gap:var(--a3);padding:12px 0;border-top:1px solid var(--haar);min-width:0}
+.zp-l li:first-child{border-top:0;padding-top:4px}
+.zp-l li>i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--p3);color:var(--txt);font-style:normal;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.zp-l li>i.gut{background:color-mix(in srgb,var(--mint,#6fe0b0) 22%,transparent);color:var(--mint,#6fe0b0)}.zp-l li>i .ico{width:15px;height:15px}
+.zp-l li>span{flex:1 1 auto;min-width:0;font-size:15.5px;line-height:22px;color:var(--txt);padding-top:2px;overflow-wrap:anywhere}
+.zp-l small{display:block;font-size:13px;line-height:18px;color:var(--txt3)}.zp-l small.gut{color:var(--mint,#6fe0b0)}.zp-l small.offen{color:var(--gelb,#f2c14e)}
+.zp-l .mini{flex:none}.zp-w{padding-left:38px!important}
+.zp-danach{display:flex;align-items:flex-start;gap:10px;margin:8px 0 0;padding:12px 14px;border-radius:var(--r2);background:var(--p2);color:var(--txt);font-size:14.5px;line-height:21px;font-weight:500}
+.zp-danach .ico{width:18px;height:18px;flex:none;margin-top:1px}.zp-danach.gut .ico{color:var(--mint,#6fe0b0)}.zp-danach.offen .ico{color:var(--gelb,#f2c14e)}
+.zp-fehlt{margin:14px 0 0;color:var(--txt2);font-size:14px;line-height:21px}.zp-fehlt b{color:var(--txt);font-weight:600}.zp-fehlt p{margin:0}
+.zp-fehlt ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.zp-fehlt small{display:block}
+.zp-auf{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--haar);border-radius:var(--r2);background:none;color:var(--txt);font-size:14px;font-weight:500}
+.zp-auf .ico{width:16px;height:16px;color:var(--txt3)}
+.zp-neben,.zp-sagt{margin:10px 0 0;font-size:13px;line-height:19px;color:var(--txt3)}.zp-sagt{color:var(--txt2)}
+#tafelR>.zp-sagt{padding:0 var(--rand) var(--a4);margin:0;background:var(--p1)}
+.zp-mehr{margin:18px calc(var(--rand)*-1) 0;border-top:1px solid var(--haar)}
+.zp-mehr>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 var(--rand);list-style:none;cursor:pointer;color:var(--txt3);font-size:13.5px;font-weight:500}
+.zp-mehr>summary::-webkit-details-marker{display:none}.zp-mehr>summary .ico{width:16px;height:16px;transition:transform var(--ruhig)}.zp-mehr[open]>summary .ico{transform:rotate(90deg)}
+.zp-alt{display:grid;gap:var(--a2);padding:var(--a4) var(--rand)}
+@media(max-width:950px){.zp{padding-top:4px;padding-bottom:0}.zp-mehr{margin-top:12px}.zp-l{margin-top:10px}.zp-l li{padding:9px 0}.zp h2{font-size:23px;line-height:28px;margin-top:2px}.zp-karten{margin-top:14px}.zp-karte{min-height:68px}}
