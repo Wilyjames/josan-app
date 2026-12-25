@@ -77,6 +77,7 @@ export const MZ_WURZELN = ["/src/modules/tagesbericht/index.js"];
 export const MA_SPAET = ["/src/modules/maTeamB1/TeamMaB1.jsx", "/src/modules/antraege/components/MaSonstigeAntraege.jsx",
   "/src/modules/chat/components/MaChatSchichten.jsx", "/src/modules/chat/components/AlleMitarbeiterKanal.jsx", "/src/modules/chat/components/TeamGruppen.jsx",
   "/src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx", "/src/modules/ma/MeineUnterschriften.jsx",
+  "/src/modules/wilyTeam1224/WilyFaden.jsx",   // 25.12.2026 : « Frag Wily » im Team ; seit das Büro ihn auch zeigt (WilyBuero.jsx), lag er in geteilt-spaet (5,4 Mo) und das Telefon lud ihn mitsamt dem Büro
   "/src/modules/zeitbefund/components/Zeiterfassung.jsx"];   // 23.12 : « Zeiterfassung — mein Team » du Sakra (réserve hors ligne) ; partagé avec le LN du bureau, il tirait geteilt-spaet (5,8 Mo) sur le téléphone
 /** PR-ma-l-04 : écran MA à la demande (onglet « antr ») fondu DANS geteilt-ma, pour rester sous MAX_ASSETS
  *  (public/sw.js) — le morceau de plus est payé par le morceau de moins. */
