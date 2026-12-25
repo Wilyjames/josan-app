@@ -35,7 +35,7 @@ const ZIELP = (() => {
       if (s.fz && s.fz.art !== 'bleibt' && s.fz.f >= 0) { const f = s.fz.f + '|' + s.b, e = F.get(f) || { fz: s.fz, s: [], mit: p.length }; e.s.push(s); F.set(f, e); } }
     const bn = s => rein(s.bn || 'der Baustelle'), z = e => { const u = [...new Set(e.s.map(s => uhr(s.beginn) + ' bis ' + uhr(s.bis) + ' Uhr'))]; return u.length === 1 ? u[0] : ''; };
     return [...[...P.values()].map(e => ({ ico: 'user', ids: e.s.map(s => s.id), t: `<b>${und([...new Set(e.p.map(x => rein(NM(x.p))))])}</b> ${e.p.length > 1 ? 'springen' : 'springt'} ${tage(e.s.map(s => s.von))} in ${bn(e.s[0])} ein`, x: [[...new Set(e.p.map(x => klarF(x.fn)))].map(f => f.replace(/^\d{3} /, '')).filter(Boolean).join(', '), z(e)].filter(Boolean).join(' · ') })),
-      ...[...F.values()].map(e => ({ ico: 'car', ids: e.s.map(s => s.id), t: `<b>Fahrzeug ${rein(FZN(e.fz.f))}</b> ${e.mit ? 'fährt mit' : `fährt ${tage(e.s.map(s => s.von))} nach ${bn(e.s[0])}`}`, x: e.fz.fahrer >= 0 ? 'Am Steuer: ' + rein(NM(e.fz.fahrer)) : '' }))];
+      ...[...F.values()].map(e => ({ ico: 'car', ids: e.s.map(s => s.id), t: `<b>Fahrzeug ${rein(FZN(e.fz.f))}</b> ${e.mit ? 'fährt mit' : `fährt ${tage(e.s.map(s => s.von))} nach ${bn(e.s[0])}`}`, x: e.fz.fahrer >= 0 ? 'Am Steuer: ' + rein(NM(e.fz.fahrer)) : 'Wer fährt, bestimmt der Fuhrpark. Er bekommt dafür eine Aufgabe.' }))];
   }
   const frist = wahl => { const t = Math.min(...wahl.map(ANFAHRT.bis)); return !Number.isFinite(t) ? '' : t <= JZ() ? 'Entscheide jetzt' : `Entscheide bis ${wann(t).replace(/^am /, '')} ${uhr(t)} Uhr`; };
   /* ---- Bauteile ---- */
