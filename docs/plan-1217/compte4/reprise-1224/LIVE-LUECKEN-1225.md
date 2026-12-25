@@ -4,9 +4,9 @@ Ordre du Chef de 16:17 : l'animation doit correspondre à ce qui se passe vraime
 
 **En bref**
 - Deux relevés, parce que le premier seul se trompait. Vu des écrans, il ne restait presque rien (14 gestes). Vu du serveur, plus de cent portes étaient muettes : le premier relevé ne voit pas les portes écrites sur une seule ligne (groupes, sondages, échanges de Schicht, statut du Mitarbeiter, réglages du Zwilling).
-- Le lot 62 donne une ligne à 151 portes, sous la clé `zwilling:live_1225` (éteinte : rien ne change). La ligne n'est écrite qu'après un oui du serveur ; un « non » sans erreur, ou un geste déjà fait, n'en écrit pas.
+- Le lot 62 donne une ligne à 151 portes (155 avec le lot 66), sous la clé `zwilling:live_1225` (éteinte : rien ne change). La ligne n'est écrite qu'après un oui du serveur ; un « non » sans erreur, ou un geste déjà fait, n'en écrit pas.
 - Dans la ligne : qui, quel geste, le numéro de la chose, et parfois un état pris dans une liste (« genehmigt », « Stufe 2 »). Jamais un texte, un motif, un nom, un montant ni la santé. Pour ces portes, il n'y a donc pas de vrai « avant → après ».
-- Les sortes de gestes, pour la ville et la maquette : `LIVE-SORTEN-1225.json` (1030 sortes : code, mot affiché, module, maison ; `haus: null` = pas de maison connue).
+- Les sortes de gestes, pour la ville et la maquette : `LIVE-SORTEN-1225.json` (1038 sortes : code, mot affiché, module, maison ; `haus: null` = pas de maison connue).
 
 **Limites, à lire avant de citer un chiffre**
 - C'est une lecture du code, pas une mesure dans la vraie base. Les fichiers de paie ne sont jamais ouverts.
@@ -285,9 +285,12 @@ Trois écritures directes dans une table ont aussi leur ligne : envoi d'un LN, d
 - **Gespräch-Termine** (fixer, déplacer, annuler, confirmer) : une ligne pourrait laisser deviner un sujet de santé.
 - **Techniques** : écriture des tables, numéros, copies de sûreté, mesures, étapes internes d'un ordre du Zwilling. Le geste au-dessus porte la ligne.
 
-## 4. Encore ouvert
+## 4. Ajouté ensuite (lot 66)
 
-- Réactions emoji dans les chats, pièces jointes du Tagesbericht, « Erinnern » repris (`zwilling_erinnern_zurueck_1224`).
-- Dans `App.jsx` : photo de profil posée ou enlevée, mot de passe changé.
-- Pas vérifié un par un : `material_verlust_nachtraeglich`, `kosten_zuordnung_zuruecksetzen`, `netz_qe_saisie_1202`, `befaehigung_fuehrerschein_setzen` (ce dernier écrit au journal du serveur, que le Verlauf ne montre pas).
+Photo de profil posée ou enlevée, mot de passe changé (dit seulement qu'il l'est), pièce jointe du Tagesbericht, « Erinnern » repris, réaction à un message : une ligne après la réussite. `material_verlust_nachtraeglich` écrivait déjà la sienne.
+
+## 5. Encore ouvert
+
+- `befaehigung_fuehrerschein_setzen` écrit au journal du serveur sous une autre clé, que le Verlauf ne montre pas (signalé à Z1).
+- Pas vérifié : `kosten_zuordnung_zuruecksetzen`, `netz_qe_saisie_1202`.
 - Domaine `dispoteam` : ses lignes ne sont visibles que des profils qui voient tout, et de leur auteur.
