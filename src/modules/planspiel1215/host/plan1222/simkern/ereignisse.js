@@ -153,7 +153,8 @@ export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = nu
         }
         // hors de ses Schichten aussi : elle n'est candidate pour rien
         const frei = { von: Math.max(tagSegment(e.von).von, ...mein.map((x) => x.segment.bis), ...[...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && (tagVon(x.segment.von) < e.von || (laeuft(x) && x.engagementId !== e.schichtId))).map((x) => x.segment.bis)), bis: tagSegment(bis).bis };
-        if (frei.von < frei.bis) stoerung.ohnePersonen.push({ id: pid, ...frei });
+        // `gelesen` : cette absence est déjà dans le monde (sperren, jugée au DÉBUT de la Schicht) ; la poser une 2e fois sur les heures lui interdirait la nuit de la veille
+        if (!e.gelesen && frei.von < frei.bis) stoerung.ohnePersonen.push({ id: pid, ...frei });
         sag(e, e.art === EREIGNIS.unfall ? `Eine Person fällt nach einem Arbeitsunfall aus, ${spanne(e.von, bis)}${e.bis ? "" : " (Ende offen, gerechnet bis Sonntag)"}.`
           : `${e.art === EREIGNIS.krank ? "Eine Person ist krank" : "Eine Person ist nicht einsetzbar"}, ${spanne(e.von, bis)}${e.bis ? "" : " (Ende offen, gerechnet bis Sonntag)"}.`, e.art === EREIGNIS.unfall || mein.length > 0, mein.length ? null : "Sie ist in dieser Zeit nicht eingeteilt.");
         break;

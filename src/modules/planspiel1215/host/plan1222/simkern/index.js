@@ -83,8 +83,9 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   // sinon deux écrans donnent deux plans pour la même semaine (l'un avec les véhicules qui ne servent plus, l'autre sans).
   const ganz = opt.umfang === "alle" || A.auchOffene;
   if (ganz) {
-    const kaputt = new Set([...S1.values()].filter((s) => s.gruende.some((g) => g.code === "FAHRZEUG_WEG")).flatMap((s) => wagenVon(weltDanach, s, new Set(s.personen))));
-    if (kaputt.size) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
+    // seulement pour les heures où il manque : un TÜV qui finit jeudi ne retire pas le véhicule lundi (25.12.2026, beweis-zufall.mjs)
+    const kaputt = [...S1.values()].filter((s) => s.gruende.some((g) => g.code === "FAHRZEUG_WEG")).flatMap((s) => wagenVon(weltDanach, s, new Set(s.personen)).map((id) => ({ id, von: s.segment.von, bis: s.segment.bis })));
+    if (kaputt.length) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
   }
   for (const x of fahrerTausch) verloren.push(...liste(alt.welt.personal.zuteilungen).filter((z) => z.engagementId === x.engagementId && z.ressourceId === x.personId));
   // un nom que deux personnes portent travaille à ce moment-là : aucune des deux n'est proposée, repos compris

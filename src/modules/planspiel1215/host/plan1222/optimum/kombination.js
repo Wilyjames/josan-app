@@ -425,7 +425,14 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   // ---- ⑨ réduire les candidats sans perdre une solution ----------------------------------------------
   const offeneEinheiten = einheiten.filter((u) => !u.gesperrt);
   const m = offeneEinheiten.reduce((n, u) => n + u.offen.length, 0);
-  const eigenesFz = new Set(belegtNach.map((z) => z && z.personId).filter(Boolean));
+  // deux candidats ne sont pareils que si LEUR véhicule rend le même service pour cette Schicht : un véhicule à l'atelier, trop petit ou au TÜV passé ne vaut pas un véhicule qui roule (25.12.2026, beweis-zufall.mjs)
+  const eigeneFz = new Map(), halterZahl = new Map(), fzJe = new Map(liste(nach.fahrzeug && nach.fahrzeug.fahrzeuge).filter(Boolean).map((f) => [f.id, f]));
+  for (const z of belegtNach) if (z && z.personId && istSegment(z.segment)) { eigeneFz.set(z.personId, [...(eigeneFz.get(z.personId) || []), z]); halterZahl.set(z.ressourceId, (halterZahl.get(z.ressourceId) || new Set()).add(z.personId)); }
+  const eigenKlasse = (u, id) => {
+    const l = (eigeneFz.get(id) || []).filter((z) => ueberlappt(z.segment, u.segment)); if (!l.length) return "";
+    const bedarf = { engagementId: u.id, baustelle: u.e.baustelle, segment: u.segment, personen: u.plaetze, personIds: teamGanz(u, [id]) };
+    return [...new Set(l.map((z) => { const f = fzJe.get(z.ressourceId), x = f && fahrzeugEignung(f, bedarf, { belegt: belegtNach }); return `${x && x.ok ? (x.sicher ? "ja" : "offen") : "nein"}${f && f.eigenschaften && f.eigenschaften.ohneTuevDatum === true ? "~" : ""}${halterZahl.get(z.ressourceId).size > 1 ? z.ressourceId : ""}`; }))].sort().join();
+  };
   const kosten = (c, e) => { const v = [...NULL_V]; v[V.VERLOREN] = c.spaet; v[V.UMPLAN] = c.umplan; v[V.BEDINGT] = c.sicher ? 0 : 1; v[V.BETT_FREI] = c.bett === "braucht" ? 1 : 0; v[V.WEG_UNGELESEN] = c.wegUngelesen ? 1 : 0; v[V.WEG] = c.weg; v[V.VORLIEBE] = vorlieben.length ? lieb("buero", c.id, e) : 0; return v; };
   for (const u of offeneEinheiten) {
     u.posten = u.offen.map((slot, i) => {
@@ -435,7 +442,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
       const klassen = new Map();
       for (const c of [...u.listen[i]].sort((a, b) => vergleich(kosten(a, u.e), kosten(b, u.e)) || cmp(a.id, b.id))) {
         // chaque autre place n'occupe qu'une personne : au-delà de m − 1 + anzahl candidats équivalents, aucun ne peut plus servir
-        const k = [u.fzBedarf ? schein(c.id, u.segment) : "", u.fzBedarf && eigenesFz.has(c.id), c.bett, c.sicher, c.spaet, c.umplan, andere && andere.has(c.id), zweitIds && zweitIds.has(c.id)].join("|");
+        const k = [u.fzBedarf ? schein(c.id, u.segment) : "", u.fzBedarf && fzGelesen && eigenKlasse(u, c.id), c.bett, c.sicher, c.spaet, c.umplan, andere && andere.has(c.id), zweitIds && zweitIds.has(c.id)].join("|");
         const l = klassen.get(k) || []; if (l.length < m - 1 + anzahl) l.push(c); klassen.set(k, l);
       }
       const rein = [...klassen.values()].flat().sort((a, b) => vergleich(kosten(a, u.e), kosten(b, u.e)) || cmp(a.id, b.id)).map((c, rang) => ({ ...c, rang, ...(vorlieben.length ? { vorliebe: lieb("buero", c.id, u.e) } : {}), auchPartner: !!(andere && andere.has(c.id)) }));
