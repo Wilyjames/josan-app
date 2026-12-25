@@ -184,7 +184,7 @@ describe("⑧ le montage", () => {
 
 describe("⑨ le style", () => {
   const D = "src/modules/wilyTeam1224/stil/", blatt = fs.readdirSync(D).filter((f) => f.endsWith(".css")).map((f) => [f, fs.readFileSync(D + f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")]);
-  const ORT = /^(?:html\[data-tastatur\] )?(?:#wily-faden|:is\(#wily-faden,\.wpl-lade\))|^(?:\[data-theme="dark"\] )?\.maapp \.wtm$|^\.maapp \.macontent:has\(>#wily-faden\)$|^\.maapp:has\(#wily-faden\) \.jd-knopf$/;
+  const ORT = /^(?:html\[data-tastatur\] )?(?:#wily-faden|:is\(#wily-faden,\.wpl-lade\))|^(?:\[data-theme="dark"\] )?:is\(\.maapp,\.teamapp\) \.wtm$|^\.maapp \.macontent:has\(>#wily-faden\)$|^\.maapp:has\(#wily-faden\) \.jd-knopf$/;
   const teile = (s) => { const l = [""]; let t = 0; for (const c of s) { if (c === "(" || c === "[") t += 1; if (c === ")" || c === "]") t -= 1; if (c === "," && !t) l.push(""); else l[l.length - 1] += c; } return l.map((x) => x.trim()); };
   it("chaque règle vit sous le chat : ni « Heute », ni le bureau, ni les autres fils ne changent ; aucun `:has()` cher, aucun !important", () => {
     for (const [f, t] of blatt) {

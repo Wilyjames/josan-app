@@ -7,7 +7,7 @@
 .maapp .macontent:has(>#wily-faden){max-width:none;padding:0}
 @media (max-width:63.99em){.maapp .macontent:has(>#wily-faden){margin-bottom:-.375rem}}   /* la barre d'onglets est un peu moins haute que la place gardée pour elle : pas de filet clair sous la nuit */
 
-.maapp .wtm{
+:is(.maapp,.teamapp) .wtm{
 --wtm-12:calc(var(--fs-md)*.893);--wtm-13:calc(var(--fs-md)*.929);--wtm-14:var(--fs-md);--wtm-15:calc(var(--fs-md)*1.107);--wtm-16:calc(var(--fs-md)*1.179);--wtm-17:max(1rem,calc(var(--fs-md)*1.2143));
 --wtm-18:calc(var(--fs-md)*1.314);--wtm-20:calc(var(--fs-md)*1.4286);--wtm-21:calc(var(--fs-md)*1.5);--wtm-25:calc(var(--fs-md)*1.786);
 --wtm-nacht:#071120;--wtm-nacht-karte:#0a1628;--wtm-nacht-text:#f7f3e8;--wtm-nacht-leise:#c6d0de;--wtm-nacht-gold:#ebd9a6;
@@ -20,7 +20,7 @@
 --wtm-voll:linear-gradient(180deg,#24374f 0%,#14243b 100%);--wtm-voll-text:#f8f4ea;
 --wtm-schatten:0 1px 2px #1a27380d,0 1.25rem 2.5rem -1.6rem #1a27384d;
 position:relative;isolation:isolate;overflow:hidden;background:var(--wtm-blatt);color:var(--wtm-tinte);font-family:var(--jf,Inter,sans-serif);-webkit-tap-highlight-color:transparent}
-[data-theme="dark"] .maapp .wtm{
+[data-theme="dark"] :is(.maapp,.teamapp) .wtm{
 --wtm-blatt:#121923;--wtm-karte:#1a232f;--wtm-tinte:#eaf0f6;--wtm-neben:#b0bac7;--wtm-blass:#98a3b2;--wtm-haar:#293444;--wtm-gold:#dcc38a;
 --wtm-rand:linear-gradient(135deg,#9b8448 0%,#3e485a 30%,#364153 55%,#5e5944 80%,#a88d4e 100%);
 --wtm-ich:linear-gradient(160deg,#33475f 0%,#26384f 100%);--wtm-ich-text:#f4f7fa;
