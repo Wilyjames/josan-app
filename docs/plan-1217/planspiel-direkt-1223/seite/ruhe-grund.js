@@ -4,10 +4,10 @@
    DIE EINE Liste. Band, Fenster, Tour, Verlauf und jeder Verweis lesen sie ; die Namen der App (REST.m) gelten hier nicht. Reihenfolge wie motor:0 bis motor:8. */
 const MOTN = [
   ['Wochenziel', 'Wie viele offene Stunden diese Woche noch besetzt werden können und bis wann du entscheiden musst.', 'Woche'],
-  ['Machbarkeit', 'Prüft Person, Qualifikation, Ruhezeit, Fahrzeug, Unterkunft und Material für jede Schicht.', 'Prüfung'],
+  ['Machbarkeit', 'Prüft Person, Qualifikation, Ruhezeit, Fahrzeug, Unterkunft und Material für jede Schicht.', 'Machbarkeit'],
   ['Auswirkungen', 'Welche Vorgänge im Betrieb an einem Ereignis hängen und wer als Nächstes dran ist.', 'Wirkung'],
-  ['Planempfehlung', 'Der beste Plan für alle offenen Schichten zusammen, mit Personen und Fahrzeugen.', 'Bestplan'],
-  ['Ausfallsicherheit', 'Was passiert, wenn eine Person, ein Fahrzeug oder eine Unterkunft ausfällt, und wo der Ersatz fehlt.', 'Reserve'],
+  ['Planempfehlung', 'Der beste Plan für alle offenen Schichten zusammen, mit Personen und Fahrzeugen.', 'Empfehlung'],
+  ['Ausfallsicherheit', 'Was passiert, wenn eine Person, ein Fahrzeug oder eine Unterkunft ausfällt, und wo der Ersatz fehlt.', 'Absicherung'],
   ['Fristenvorschau', 'Was in der nächsten Stunde, heute und in den nächsten 7, 30 und 90 Tagen fällig wird.', 'Fristen'],
   ['Mehrkosten', 'Was die Planempfehlung zusätzlich kostet: Fahrten, Unterkunft und Fahrzeugwechsel.', 'Mehrkosten'],
   ['Erfahrungswerte', 'Was aus früheren Zusagen, Absagen und Entscheidungen in die Vorschläge einfließt.', 'Erfahrung'],
