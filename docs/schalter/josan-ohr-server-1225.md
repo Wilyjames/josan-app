@@ -4,7 +4,7 @@
 
 **Pourquoi** : le Chef, 25.12. : « il entend pas bien les questions ». « Wer arbeitet morgen? » est arrivé « Am morgen arbeite ». Le petit modèle de l'appareil ne suffit pas pour un accent.
 
-**À confirmer par le Chef avant d'allumer** : la voix sort alors de la maison (Cloudflare), avec les noms prononcés, et des noms de Baustellen et de personnes en aide. L'ordre du 24.12. et la décision 56 disent « rien ne sort ».
+**Confirmé par le Chef, 25.12. 18:41** : « La voix peut sortir de la maison je n ai rien interdit ». Seule la voix sort (avec ce qui y est prononcé) ; la liste des noms de l'écran n'est pas transmise. Allumée test et production le 25.12.
 
 | Avant | AN |
 |---|---|
@@ -27,4 +27,4 @@ Fichiers : `supabase/functions/wily-hoeren/index.ts`, `src/modules/assistent/ohr
 ## Valeurs par défaut
 Aucune valeur à régler.
 
-**Empfehlung: erst nach dem Wort des Chefs**
+**Empfehlung: an (Wort des Chefs, 25.12. 18:41)**

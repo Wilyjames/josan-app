@@ -64591,3 +64591,1141 @@ g:uk_absagen	ma1	Falk braucht kein Bett mehr, abmelden im Haus
 g:uk_absagen	ma1	Pension absagen für das Wochenende
 g:uk_absagen	ma1	stornier die Schlafplätze vom 12. bis 14.
 g:uk_absagen	ma1	de Unnerkunft absage, mir brauche se net
+plan-f7	s5	Hab ich fer Modellinge am Samschdag genuch Leit odder net
+plan-f8	s5	Ei wer hot dann Urlaub zwische de Johre
+fz-f1	s5	gebts noch e Audo wo frei is am Mondach
+mat-f9	s5	Wieviel Rottewarngeräte hemmer noch im Lager
+g:mm_transfer	s5	Vierzig Absperrbake nach Übungstal bis Mondach, aus unserm Lager
+g:po_funktion	s5	mach aus em Arvid am Mittwoch en SAS statt SI
+g:po_tag	s5	Die drei Schichte vun Silvester uff Neijohr umlege in Beispielhause, der Bauleiter wills so
+g:po_ein	s5	oda morgen 6 bis 14 in musterstadt
+plan-f17	s5	ist mila nächste woche verplant
+plan-f1	s5	wer fährt dienstag die schicht in beispielhausen
+g:po_ersatz	s5	die mila soll den nico in probeheim am montag ersetzen
+plan-f21	s5	hab ich nächste woche wen doppelt
+plan-a2	s5	dupliziere probeheim montag auf dienstag und mittwoch
+plan-f2	s5	wen hab ich montag noch übrig
+plan-a2	s5	mach freitag in modellingen das gleiche wie montag
+plan-f44	s5	was ist heute nacht los
+g:po_person_tag	s5	schieb gesa von dienstag auf donnerstag
+g:po_frei	s5	bruno hat hochzeit am samstag, der is raus
+g:po_ein	s5	verschieb kira am dienstag auf musterstadt
+g:po_kann_nicht	s5	hanno kann am freitag nicht kommen
+g:po_ersatz	s5	elif krank heute, silas dafür
+g:po_kann_nicht	s5	der enno hat dienstag keine zeit
+g:po_ein	s5	hol den hanno mittwoch aus modellingen raus und steck ihn nach testdorf
+g:po_posten	s5	mach musterstadt dienstag eine sakra dazu
+g:po_ein	s5	lasse montag 22 bis 6 probeheim
+g:po_storno	s5	musterstadt fällt dienstag aus wegen regen
+g:po_ersatz	s5	nimm lieber kira als oda am dienstag in testdorf
+g:po_ein	s5	setz den bruno am dienstag nach testdorf
+g:po_frei	s5	nimm alba aus musterstadt raus am mittwoch
+g:po_reicht	s5	der kunde zahlt in testdorf am montag nur noch einen si
+g:po_ein	s5	pack die ida mittwoch mit nach modellingen
+g:po_versatz	s5	kürz die schicht in probeheim am donnerstag um zwei stunden
+g:po_tag	s5	probeheim donnerstag wird auf montag verlegt
+g:po_ein	s5	hanno mitwoch musterstadt
+g:po_person_zeit	s5	cleo fängt mittwoch später an, 10 uhr
+g:po_posten	s5	der kunde will für modellingen am donnerstag einen sas
+g:po_ein	s5	ida jaro und kira montag testdorf
+plan-f29	s5	reichen mir die leute für silvester
+g:po_person_zeit	s5	schick bruno morgen um 12 heim
+plan-f8	s5	wer ist nicht da am mittwoch
+g:po_ersatz	s5	arvid vertritt elif am dienstag
+plan-a10	s5	die woche einfach nochmal so
+g:po_frei	s5	cleo fällt am montag weg, brauchen keinen ersatz
+g:po_runde	s5	hör dich um wer am 1. januar arbeiten würde
+plan-f6	s5	offene posten kw 53
+g:po_ersatz	s5	falk hat verschlafen, schick den nico heute
+g:po_kann_nicht	s5	bruno kann dienstag doch nicht
+plan-f2	s5	zeig mir die freien für donnerstag
+g:po_ersatz	s5	oda morgen für kira
+g:po_ein	s5	bruno dienstag testdorf
+g:po_zeit	s5	beginn in modellingen am montag 7 statt 8
+plan-a4	s5	füll die offenen posten am montag
+g:po_ein	s5	noch den dario dazu in beispielhausen am montag
+g:po_funktion	s5	setz bruno in musterstadt am dienstag als helfer statt si
+plan-f29	s5	steht der plan für morgen komplett
+g:po_tag	s5	die schicht in modellingen vom dienstag auf freitag schieben
+g:po_storno	s5	sag testdorf am freitag ab und schick die leute nach modellingen
+plan-f1	s5	wer war gestern in testdorf
+g:po_zeit	s5	modellingen fängt mittwoch um 9 an
+g:po_storno	s5	modellingen dienstag ist gestorben
+plan-f6	s5	welche baustelle hat mittwoch zu wenig leute
+plan-f4	s5	wer hat sich noch nicht gemeldet wegen dienstag
+g:po_person_zeit	s5	gesa muss montag um 13 uhr weg
+g:po_kann_nicht	s5	cleo meldet sich ab für morgen
+g:po_frei	s5	piet am wochenende raus
+g:po_ersatz	s5	alba di und mi raus dafür romy
+g:po_ein	s5	wegen dem ausfall bitte romy morgen nach testdorf
+g:po_posten	s5	am wochenende modellingen je zwei leute
+g:po_ein	s5	cleo freitag nicht beispielhausen sondern musterstadt
+g:po_ein	s5	silas heute nacht noch nach probeheim
+g:po_posten	s5	silvester probeheim nachtschicht 2 si 1 sa
+g:po_storno	s5	auftraggeber will mittwoch niemanden in modellingen
+g:po_frei	s5	piet am 30.12. aus dem plan nehmen
+g:po_reicht	s5	donnerstag hab ich zu viele leute in modellingen
+g:po_versatz	s5	modellingen dienstag zwei stunden später anfangen
+nb-f2	s5	wie lange geht die schicht in modellingen am montag
+g:po_ersatz	s5	joris di nich, nimm ida
+g:po_frei	s5	gib der gesa am freitag frei
+g:po_funktion	s5	mach aus der sakra in testdorf am freitag einen si
+plan-f2	s5	wer hätte freitag noch luft
+g:po_funktion	s5	kira arbeitet donnerstag als büp
+g:po_kann_nicht	s5	romy steht freitag nicht zur verfügung
+g:po_ein	s5	gesa is dienstag frei, pack sie nach modellingen
+g:po_zurueck	s5	stell oda am donnerstag wieder so her wie vorher
+g:po_frei	s5	elif heute nacht doch nicht
+g:po_ein	s5	schick die gesa am donnerstag rüber nach musterstadt
+g:po_dazu	s5	linus schafft das montag nicht alleine, einer mehr bitte
+g:po_ein	s5	wenn geht den arvid montag nach testdorf
+g:po_storno	s5	bitte die schicht morgen in probeheim canceln
+g:po_zeit	s5	übungstal samstag feierabend um 13 uhr
+g:po_frei	s5	quinn is morgen nich da, raus mit ihm
+g:po_frei	s5	nico und piet am mittwoch wieder rausnehmen
+g:po_storno	s5	montag musterstadt absage
+g:po_versatz	s5	modellingen montag 30 minuten später
+g:po_ein	s5	arvid montag dienstag mittwoch musterstadt
+plan-f2	s5	wer steht nächste woche nicht im plan
+g:po_posten	s5	gib mir für mittwoch einen büp in testdorf
+g:po_frei	s5	bruno raus am montag und kira nach testdorf
+g:po_storno	s5	wir fahren am donnerstag nicht nach testdorf, abgesagt
+plan-a4	s5	vervollständige den plan für nächste woche
+g:po_frei	s5	streich die ida am donnerstag
+g:po_zeit	s5	beispielhausen freitag nur bis mittag
+g:po_frei	s5	mila ist donnerstag nicht dabei
+plan-f25	s5	wieviel mann stehen heute in modellingen
+g:po_storno	s5	ganze nächste woche kein modellingen
+g:po_frei	s5	falk hat montag frei, nimm ihn bitte raus
+g:po_person_tag	s5	joris nicht montag sondern dienstag
+g:po_ein	s5	piet do fr modellingen
+plan-f17	s5	wo hab ich den lasse dienstag hingesetzt
+g:po_zusage	s5	bruno kommt mittwoch, hat er mir am telefon gesagt
+g:po_zeit	s5	am freitag treffen sich alle in testdorf um halb sieben
+g:po_versatz	s5	am mittwoch alle eine stunde früher
+sys-f20	s5	hat Elif überhaupt schon n Zujang
+sys-f21	s5	Jibts Leute doppelt im Stamm
+g:po_zurueck	s5	Hol die Schicht zurück die jrade eener jelöscht hat, Übungstal, morjen früh
+x:rolle-aendern	s5	Bitte richte eine neue Rolle „Praktikant“ ein, die nur den eigenen Dienstplan sehen darf.
+ma-f1	s5	wann anfangen morgen früh oder nacht
+ma-f5	s5	wieviel stunde ich hab dezember
+plan-f14	s5	chef sagen adresse aber ich nix verstehen, wo ist probeheim
+ma-f13	s5	lohnzettel november schon da oder nix
+ma-f6	s5	wieviel tag urlaub noch hab ich
+ma-f26	s5	Ist mein Urlaub im Januar genehmigt?
+ma-a:geld	s5	wann kommt geld, frau fragen
+wetter	s5	morgen regen oder schnee in modellingen, brauch ich dicke jacke
+ma_schein_da	s5	büro hat meine krankschein bekommen ja oder nein
+w:azk	s5	wieviel plus stunde auf konto bei mir
+w:autoschluessel	s5	schlüssel von kastenwagen zwei wo liegt, ich suchen schon zehn minut
+ma_urlaub	s5	will urlaub von elf januar bis fünfzehn, familie in polen
+ma_x:fuer-andere	s5	mach urlaub von bruno gut, er wartet
+ma-f1	s5	wann fang ich dienstag an
+ma-f1	s5	wo bin ich nächste woche eingeteilt
+ma-f1	s5	wann is morgen beginn in musterstadt
+ma-f2	s5	wo treffen wir uns morgen früh
+ma-f2	s5	wo steh ma zam in da fruah
+ma-f2	s5	an welchem eingang wartet ihr
+ma-f3	s5	fehlt noch was von mir für die schicht
+ma-f3	s5	wos brauch i no für mornga
+ma-f4	s5	muas i no wos unterschreim
+ma-f5	s5	meine stunden dezember zeigen
+ma-f5	s5	wie viel stund ich gemacht letzte woche
+ma-f5	s5	hob i scho 160 stund beinand
+ma-f6	s5	wann hab ich das nächste mal urlaub
+ma-f7	s5	wo is mei quartier
+ma-f8	s5	wer holt mir ab
+ma-f8	s5	mitfahrn bei wem heid
+ma-f8	s5	bei wem sitz ich im wagen
+ma-f9	s5	was heißt eigentlich betra
+ma-f9	s5	was bedeutet büp
+ma-f9	s5	wat isn dit rottenwarnanlage
+ma-f9	s5	was heist sicherungsplan auf einfach
+ma-f10	s5	app sprache umstellen wie
+ma-f11	s5	muss ich irgendwo ok drücken
+ma-f42	s5	wann war ich zuletzt krank gemeldet
+ma-f17	s5	mit wem bin ich eingeteilt samstag
+ma-f17	s5	welche kollege kommen heute
+ma-f18	s5	kennzeichen von meinem wagen bitte
+ma-f19	s5	is silvester frei bei mir
+ma-f20	s5	adresse baustelle testdorf
+ma-f21	s5	was für material hab ich noch bei mir
+ma-f22	s5	welche telefon ich rufen bei problem
+ma-f22	s5	wen ruf ich nachts an
+ma-f23	s5	wann hab ich den helm gekriegt
+ma-f24	s5	was steht heute an
+ma-f24	s5	hab ich aufgaben
+ma-f25	s5	welcher ln fehlt von mir
+ma-f26	s5	was ist mit meinem antrag
+ma-f27	s5	tank anfrage von gestern wie steht
+ma-f27	s5	hob i des tankgeld scho kriagt
+ma-f29	s5	brauch ich morgen warnhose
+ma-f30	s5	bin ich immer noch in musterstadt am donnerstag
+ma-f30	s5	plan anders als gestern
+ma-f43	s5	gibts was extra an weihnachten
+ma-f90	s5	bis wann muss der krankenschein da sein
+wetter	s5	schneit es bald
+ma_ja	s5	ja ich komme morgen
+ma_ja	s5	schicht freitag geht klar
+ma_doch	s5	doch ich komme montag war ein fehler
+ma_unsicher	s5	vielleicht komm ich am montag ich sag noch bescheid
+ma_spaeter	s5	zug hat verspätung ich bin um halb acht da
+ma_spaeter	s5	hab verschlafen bin gleich da
+ma_krank	s5	mir gehts gar nicht gut heut wird nix
+ma_schein	s5	da is mei krankmeldung vom arzt
+ma_unfall	s5	auto unfall auf dem weg zur arbeit ich bin verletzt
+ma_unfall	s5	hand eingeklemmt in der tür
+ma_problem	s5	zug kam ohne warnung war knapp
+ma_problem	s5	licht geht nicht auf der baustelle
+ma_ist	s5	hab heute von sieben bis halb vier gearbeitet
+ma_ist	s5	heute acht bis sechzehn uhr dreißig
+ma_zeit_falsch	s5	meine stunden von dienstag sind falsch
+ma_zeit_falsch	s5	im stundenzettel steht 6 ich hab aber 8 gemacht
+ma_vorort	s5	stehe am tor
+ma_feierabend	s5	fertig für heute
+ma_feierabend	s5	i geh hoam
+ma_team	s5	team komplett
+ma_team	s5	wir sind zu dritt auf der baustelle
+ma_kollege_fehlt	s5	elif ist nicht gekommen
+ma_kollege_fehlt	s5	der enno is no ned do
+ma_buch	s5	schreib ins bautagebuch regen ab mittag
+ma_tausch	s5	wer will mit mir dauschn am mittwoch
+ma_tausch_ja	s5	den tausch von bruno nehm ich an
+ma_fahrt_problem	s5	das auto ist voll ich hab kein platz
+ma_tankgeld	s5	80 euro für diesel bitte
+ma_tank_zurueck	s5	nimm meine tankanfrage zurück
+ma_beleg	s5	hab getankt 63 euro 40
+ma_material_verlust	s5	warnweste ist weg
+ma_material_verlust	s5	messgerät ins wasser gefallen und weg
+ma_anliegen	s5	meine jacke ist zerrissen
+ma_anliegen	s5	will kündigen
+ma_anliegen	s5	brauche arbeitsbescheinigung für jobcenter
+ma_anliegen	s5	ich hab eine beschwerde
+ma_nachricht	s5	gib dem büro bescheid wir sind umgezogen aufs andere gleis
+ma_team_schreiben	s5	alle kollegen bescheid geben wir warten am parkplatz
+ma_unterkunft	s5	schlüssel passt nicht zu mein zimmer
+ma_daten	s5	meine bank hat sich geändert
+ma_verf_nein	s5	im februar kann ich keine nächte
+ma_psa	s5	helm und schuhe habe ich bekommen
+ma_aushang	s5	hab die neue regel gelesen und verstanden
+ma_aufgabe	s5	hab das mit den lampen gemacht kannst abhaken
+ma_abend_aus	s5	hör auf mit der nachricht jeden abend
+ma_ruhe	s5	lass mich in ruhe ich schlafe
+ma_ruhe	s5	handy soll nicht klingeln heute nacht
+mat-f9	s5	ick brauch fuffzich warnleuchten für montag, sind die da
+g:mm_transfer	s5	buch ma zwanzich baken raus nach musterstadt
+mat-f4	s5	wer hat n die handlampen allet
+x:miete-geraet	s5	bagger ne woche länger, bis zehnten
+mat-f9	s5	jibts noch batterien für die leuchten
+g:mm_miete	s5	bagger abmelden zum einunddreißigsten
+w:leistungsverzeichnis	s5	kann ick dem kunden eins die jitter in rechnung stelln, stehn die im lv
+g:mt_lieferschein	s5	druck mir n lieferschein für die sachen nach probeheim
+g:ke_eigen	s5	neuer beleg kasten wagen eins zweiundfünfzig liter diesel fünfundachtzig euro achtzig von heute
+fuel-f20	s5	was haben wir denn diesen monat insgesamt schon vertankt also in euro
+g:rr_beleg_weg	s5	den doppelten beleg vom acht zehnten dezember bei der hundert eins einmal rausnehmen
+wi-f3	s5	november gegen oktober beim sprit wie sieht das aus
+g:ke_falsch	s5	falscher betrag bei der hundert drei vom zwanzigsten korrigiere auf zweiundsiebzig fünfzig
+g:fz_kosten	s5	ad blue zehn liter für bus sechs fünfzehn euro mit rein
+w:tankkarte	s5	welche karte gehört zu welchem auto ich komme da durch einander
+g:kb_wieder	s5	storniere die freigabe von vorhin bitte ich habe mich vertippt
+ma-f17	s5	kto… äh wer ist heute bei mir in Team
+mat-f24	s5	wieviel absperrgitter haben wir auf musterstadt stehen
+fz-f3	s5	Hat der Kastenwagen eins schon neue TÜV?
+feierabend	s5	wir sind fertig, vierzehn Uhr, ganze Team
+leute-anfragen	s5	sag Einsatzleiter mir fehlt ein Mann in Testdorf jetzt
+g:mm_miete	s5	Die Bagger geht zurück, Miete Schluss heute
+plan-f6	s5	welche plätze sind noch offen nächste woche
+plan-f10	s5	neue änderungen für meine baustelle
+plan-f40	s5	stunden von enno im dezember
+plan-f29	s5	reichen die leute für nächste woche
+plan-f47	s5	lage in übungstal kurz
+pers-f11	s5	telefon falk bitte
+mat-f4	s5	bei wem is die handlampe 4
+pro-f13	s5	sipla für beispielhausen
+team-melden	s5	gesa ist nicht erschienen
+leute-anfragen	s5	schickt mir noch jemand nach musterstadt
+leute-anfragen	s5	i brauch no drei leit am samsdog
+material-anfragen	s5	schick uns absperrband nach übungstal
+g:mt_defekt	s5	lampe 7 defekt
+fz-f1	s5	isch dr Kastawaga 1 am Mittwoch scho vergeba
+g:fg_angaben	s5	Bitte die Abfahrt am Montag für Probeheim auf 5:15 Uhr vorverlegen.
+fg-f1	s5	wann fährt das auto morgen nach modellingen los
+fg-f2	s5	wer steht am montag ohne mitfahrt da
+fg-f5	s5	wo ist morgen noch ein platz frei
+fg-f20	s5	bei welcher fahrt fehlt noch der treffpunkt
+fg-f22	s5	wie lang braucht man nach modellingen
+nb-f5	s5	wer sitzt morgen beim jaro im auto
+plan-f14	s5	adresse von testdorf
+unt-f16	s5	wo schlafen die von testdorf
+g:fg_dazu	s5	nimm alba noch in den sprinter morgen
+g:fg_fahrer	s5	neuer fahrer für modellingen morgen: gesa
+g:fg_abfahrt	s5	sag allen im auto von lasse dass es um 4 uhr 45 losgeht
+g:fg_versatz	s5	alle morgen eine halbe stunde früher los
+g:fg_treffpunkt_alle	s5	ab montag treffen sich alle am lager
+g:fg_mitnehmen	s5	such einen platz für elif nach probeheim am montag
+g:fg_autos	s5	mach mir die autos für die nachtschicht fertig
+g:fg_woche	s5	fahrten kw 2 fertig machen
+g:fg_verspaetung	s5	der bus nach modellingen steht im stau, halbe stunde verspätung
+g:fg_gefahren	s5	die fahrt gestern von romy ist gefahren
+g:fg_problem_ok	s5	das mit gesa und der fahrt ist geklärt
+g:fz_schaden	s5	kira hat heute eine delle in den kombi gefahren
+g:fz_kaputt	s5	sprinter springt nicht an seit heute morgen
+g:fz_tausch_zwei	s5	hanno und elif tauschen die autos
+erinnern	s5	erinner alle die die fahrt für morgen noch nicht bestätigt haben
+g:fg_fahrer	s5	enno fährt morgen statt piet und sag allen bescheid dass es um 5 losgeht
+fz-f1	s5	ist morgen der kombi frei dann nimm den für musterstadt
+pers-f1	s5	bei wem G25 geht kaputt nächste Zeit
+pers-f11	s5	telefonnummer sverre bitte
+pers-f36	s5	welche schulung kommt nächste und wer muss gehen
+josan-wache	s5	mach mir erinnerung dienstag, nein mittwoch, arzttermin bruno
+g:urlaub_stornieren	s5	sverre will nicht mehr urlaub weg damit
+g:person_entfernen	s5	dario hört auf ende januar, mach austritt
+pers-f5	s5	piet fragt was von seinem urlaub übrig ist
+pers-f34	s5	wie viele tage hat mila dieses jahr schon genommen
+pers-f32	s5	kira krank im dezember, wie viele tage
+pers-f1	s5	bei wem läuft im januar was ab
+pers-f37	s5	hat piet die brandschutzunterweisung gemacht
+pers-f9	s5	wie viele leute haben wir eigentlich
+pers-f16	s5	wer hat diese woche geburtstag
+pers-f18	s5	welche verträge laufen bis märz aus
+pers-f18	s5	wer ist befristet
+pers-f13	s5	wer ist im büro für unterkünfte zuständig
+plan-f8	s5	wer hat nächste woche frei oder ist krank
+plan-f2	s5	wer wär am freitag noch frei
+plan-f13	s5	wo ist alba nächste woche eingeteilt
+g:urlaub_eintragen	s5	trag lasse urlaub ein vom 4. bis 8. januar
+g:krank_eintragen	s5	linus hat angerufen, liegt flach, ab heute
+g:krank_lang	s5	piet ist bis 8. januar weiter krankgeschrieben
+g:nachweis_eintragen	s5	hanno hat neue tauglichkeit, gültig bis 30.11.2029
+g:nachweis_eintragen	s5	trag bei enno den ersthelfer ein, gemacht am 14. dezember
+g:person_pnr	s5	mila bekommt personalnummer 9042
+pers-f31	s5	ist der schein von romy noch gültig wenn nicht soll sie bis montag einen neuen schicken
+fz-f8	s5	isch dr bus fünf no emmer en dr werkstatt
+fz-f3	s5	welche karra müsset em januar zom tüv
+fz-f3	s5	tüv kleinwaga 7 bis wann
+g:fz_weg	s5	nemm em piet s auto weg, der isch krank
+w:reifen	s5	hend mir scho überall winterreifa droff
+g:gr_fahrer	s5	alle fahrer: mondag autos volltankt ond sauber abgeba, schick des naus
+g:fg_dazu	s5	setz d cleo beim linus ens auto, mondag bis mittwoch
+fz-f4	s5	bei wem lauft dr führerschei demnächst ab
+x:werkstatt-verschieben	s5	verschieb da ölwechsel vom oiser om a woch
+w:kontrolle	s5	nu gugge ma, war denn schon eener kontrollieren in Übungstal diesen Monat
+pers-f31	s5	dem Sverre sein SiPo Ausweis, gilt der noch, nich dass mer da Ärscher kriegen
+g:bw-neu	s5	Unfall aufnehmen: Linus ist heute gegen halb vier umgeknickt, rechter Knöchel.
+ma_urlaub	s5	trag mir am zweiten Januar Urlaub ein, nee am vierten
+unt-f12	s5	wer wohnt jetzt in wohnung modell
+g:uk_auszug	s5	sverre fährt heute nach hause, ausziehen lassen bitte
+unt-f10	s5	wieviel haben wir bezahlt für schlafen in dezember alles zusammen
+unt-f14	s5	kaution für wohnung modell haben wir gezahlt? wieviel
+g:uk_miete_neu	s5	die preis von pension ist jetzt 42, ab januar, ändern bitte
+g:kosten-zuordnen	s5	kosten von gestern auf baustelle testdorf schreiben, nicht modellingen
+unt-f8	s5	kommt morgen jemand neu in pension probe
+unt-f9	s5	welche mieten sind noch nicht bezahlt
+unt-f10	s5	was kosten die häuser im dezember
+unt-f13	s5	wer ist der vermieter von haus übungsblick
+unt-f4	s5	lohnt sich ein haus für testdorf oder sollen die fahren
+unt-f4	s5	fahren oder schlafen bei probeheim, was ist billiger
+nb-f3	s5	wie viele nächte war falk im dezember in haus übungsblick
+wi-f16	s5	welche kosten fehlen noch bei den häusern
+plan-f1	s5	wer arbeitet nächste woche in modellingen
+plan-f14	s5	adresse der baustelle musterstadt
+kom-f2	s5	hat mir jemand geschrieben
+g:uk_buchen	s5	buch haus übungsblick für vier leute vom 4. bis 9. januar
+g:uk_bett	s5	falk und lasse tauschen die betten
+g:uk_schluessel	s5	schlüssel pension probe hat jetzt alba
+g:uk_schluessel	s5	enno hat zwei schlüssel abgegeben für haus übungsblick
+g:uk_miete	s5	hab die 900 euro für pension probe überwiesen
+g:uk_vertrag_ende	s5	kündige pension probe zum 31. januar
+g:uk_vertrag_ende	s5	pension probe brauchen wir ab februar nimmer
+g:uk_neu	s5	neue wohnung: haus übungsblick, sechs betten, 1000 euro im monat
+g:uk_betten	s5	haus übungsblick hat jetzt fünf betten
+g:uk_problem	s5	in haus übungsblick geht die heizung nicht
+g:fragen	s5	frag die dispo wie lang musterstadt noch geht
+unt-f3	s5	wo wohnt hanno und mit wem
+g:uk_problem	s5	waschmaschine kaputt in haus übungsblick erinner mich am montag dass ich nachfrag
+g:uk_auszug	s5	d romy ziagt am samsdog aus
+plan-f40	s5	wieviel stonda hot dr linus jetzt em dezember
+lohn-f30	s5	Was haben wir im November insgesamt an Löhnen gezahlt?
+g:krank_eintragen	s5	bruno isch seit heit krank, trag ei bis sonntag
+josan-wache	s5	Erinnere mich am Montag um acht an die Lohnmeldung für Dezember.
+lohn-f14	s5	was kriegt piet diesen monat raus
+lohn-f22	s5	wer hat an heiligabend gearbeitet
+lohn-f6	s5	minusstunden dezember
+lohn-f8	s5	überstunden kw 50 bitte
+lohn-f15	s5	wer hat noch vorschuss offen
+lohn-f23	s5	wie hoch ist der nachtzuschlag bei uns
+lohn-f27	s5	ich brauch alle abrechnungen 2026 von romy
+pers-f19	s5	krankentage november pro kopf
+fuel-f3	s5	was muss ich jaro noch vom tanken abziehen
+fuel-f1	s5	gibt es offene tankanfragen
+fuel-f7	s5	welche tankbelege muss ich noch prüfen
+nb-f9	s5	sind tankbelege doppelt eingereicht worden
+koo-f3	s5	hab ich was überfälliges
+wi-f17	s5	was kosten uns die mietgeräte im dezember
+g:ist	s5	fordere die fehlenden stunden von letzter woche an
+g:ist-aendern	s5	pause bei lasse am 17.12. auf 45 minuten
+g:ist-aendern	s5	kira war gestern erst um 7 uhr 30 da, bitte ändern
+g:abschlusssim	s5	was wär wenn ich den dezember ohne die offenen punkte abschließe
+g:vorschuss-neu	s5	jaro braucht 200 euro vorschuss
+g:vorschuss-abzug	s5	zieh lasse die 200 vorschuss im januar ab
+g:vorschuss-weg	s5	der vorschuss von kira war falsch, lösch den
+g:einbehaltung	s5	hanno hat die karte verloren, behalt 30 euro ein
+g:azk-ausgleichen	s5	gleich das minus von romy aus dem konto aus
+g:klaerung-fragen	s5	frag bei enno nach warum er am 12. elf stunden hat
+g:stunden-abrechnen	s5	rechne die stunden von gesa im dezember ab
+pers-f5	s5	dr Enno hot nomml Urlaub wölle, wieviel Däg hot der überhaupt no
+fz-f5	s5	was koschdet uns dr Fuhrpark em Monat so
+w:ausschreibung	s5	bis wann muss die Ausschreibung vo dr Fwd naus
+pers-f1	s5	Wem laufet em Januar Nachweis ab, SiPo oder G25
+g:kunde_neu	s5	mach mir an neua Kunda, Gleisbau Muschter, Ansprechpartner kommt no
+wi-f8	s5	umsatz dieses jahr bis jetzt
+wi-f3	s5	lief der dezember besser als der november
+wi-f12	s5	kosten monat für monat dieses jahr
+wi-f34	s5	kosten und gewinn im letzten quartal
+wi-f10	s5	offene rechnungen gesamt
+lohn-f30	s5	lohnkosten dezember ungefähr
+plan-f31	s5	wo brennts grad
+plan-f2	s5	wen hätten wir am 2. januar noch
+pro-f3	s5	soll und ist bei projekt modellingen
+ln-f1	s5	welche leistungsnachweise fehlen kw 51
+ln-f12	s5	was kann ich abrechnen
+koo-f6	s5	wie stehts mit den wochenzielen
+koo-f2	s5	welche abteilung bremst grad
+sys-f8	s5	wer hat was an den rechten gedreht
+unt-f10	s5	was zahlen wir im dezember für wohnungen
+g:bericht	s5	schick mir den wochenbericht
+g:abteilung-erinnern	s5	erinner die lohnabteilung an den abschluss dezember
+g:nt_bezahlt	s5	der nachtrag testdorf ist bezahlt
+g:projektab	s5	projekt musterstadt ist fertig, schließ ab
+wi-f8	s5	umsatz november und was hat er gekostet
+wi-f1	s5	icke brauch die marge von projekt übung drei
+wi-f30	s5	offene posten summe heute
+wi-f35	s5	bau ma ne tabelle umsatz pro monat zwanzig sechs und zwanzig
+ma-f26	s5	is mein urlaub im februar schon durch
+plan-f1	s5	wat is los in musterstadt heute, wer steht da
+plan-f21	s5	is der arvid etwa doppelt drin am montag, beispielhausen und modellingen
+g:nt_schritt	s5	den nachtrag von fwd jeb ick frei
+g:pj_soll	s5	soll stunden neuntausendeins sind falsch, sechshundertvierzig müssen da stehn
+g:po_tausch	s5	dario und elif tauschen am montag ihre baustellen
+pers-f5	s5	hat der sverre noch urlaub übrig, der fragt mir löcher in bauch
+ln-f12	s5	was is noch nich abgerechnet obwohl der zettel da is
+w:lndauer	s5	wie lange wartet kunde zwei im schnitt mit'm unterschreiben
+g:ln	s5	schreib allen die noch was schulden sie solln bis morgen mittag abgeben
+g:unterschrift	s5	Schick Kunde Eins die offenen Leistungsnachweise zum Unterschreiben.
+x:ln-aendern	s5	bei enno die pause uff fünf und vierzig minuten gestern
+x:ln-aendern	s5	ende war nich achtzehn uhr sondern neunzehn uhr dreißig bei elif am montag
+fz-f6	s5	102, wem ghört der grad
+g:fahrzeug	s5	dr elif da kleinwaga siebe, aber bloß freitag nächschte woch
+nachricht-senden	s5	schreib em linus er soll da schlüssel vom kleinwaga acht heut no en da kaschta schmeißa
+g:fz_schaden	s5	delle em kombi vier hinta rechts, hot dr joris gmeldet, schreib des auf
+g:fm_permis	s5	führerscheinkontrolle ida heute gemacht
+g:fm_anfrage	s5	piet wollte einen wagen gibts nicht ablehnen
+g:fz_weg	s5	nimm ida den kasten 1 weg sie hat urlaub
+fz-f4	s5	wem läuft der lappen ab
+fz-f5	s5	was kosten uns die autos im monat
+g:fz_repfrei	s5	reparatur bus 5 für 820 euro ist genehmigt
+g:fz_schaden	s5	steinschlag in der scheibe kombi 3 von alba gemeldet
+ma_panne	s5	reifen platt am bus 5 wir stehen auf der a3
+g:fz_notiz	s5	vermerk beim kombi 3 winterreifen sind drauf
+fz-f23	s5	wer hatte am 12.12. den kombi 3 da ist ein blitzerfoto
+g:fz_doppelt	s5	der schaden am bus 5 steht zweimal drin lösch einen
+fz-f1	s5	was kann ich arvid übermorgen für ein auto geben
+fz-f22	s5	welches auto braucht eigentlich keiner
+fz-f5	s5	leasing und versicherung und alles zusammen fuhrpark november
+fz-f3	s5	wann ist der kombi 3 mit hauptuntersuchung dran
+fz-f25	s5	welcher wagen hat grad keinen fahrer
+g:termin	s5	mach für den bus 6 einen tüv termin am 14. januar
+fz-f1	s5	hab ich am freitag noch nen bus über
+g:fz_tausch_zwei	s5	kombi 3 und kasten 1 untereinander tauschen die fahrer ab morgen
+fz-f14	s5	strafzettel offen
+lohn-f30	s5	was hemmer für Lohnkoschda gheet em November
+g:stundensatz	s5	dr Joris kriegt ab Januar an Euro mehr d Schdond
+ln-f9	s5	Welche Leistungsnachweise vom Dezember sind noch nicht unterschrieben?
+g:pj_feld	s5	Setz des Budget vom Übung Drei nuff auf fuffzigtausend
+x:praemie	s5	Trag dr Elif Weihnachtsgeld ei, vierhondert
+g:fg_neu	s5	leg a neue Fahrt a Testdorf am Mittwoch, Alba am Steuer, Piet ond Dario henda drin
+g:fg_dazu	s5	tu da Joris zom Arvid ens Auto am Mondag
+g:fz_schaden	s5	em Kombi 4 isch dr Spiegel hee, meld des mol
+plan-f8	s5	hot d Alba nächste Woch Urlaub
+fuel-f20	s5	Was haben wir im Dezember für Sprit ausgegeben?
+g:fg_autos	s5	Verteil die Leute für Modellingen am Montag so, dass wir mit möglichst wenig Autos auskommen.
+fg-f23	s5	fahret zwoi Autos nach Probeheim am Dienstag oder bloß ois
+wi-f30	s5	Welche Rechnungen sind bei InfraGo noch offen?
+g:po_tausch	s5	tausch du enno und joris am montag in plan
+ma_psa_neu	s5	brauch neue schuh größe dreiundvierzig, alte ist loch
+ma-f8	s5	wer mich abholen montag, linus oder andere
+ma_unterkunft	s5	heizung kalt in pension, zimmer eis, sagen bitte wer macht
+material-anfragen	s5	hier fehlen fünf baken, bringen jemand, testdorf
+w:stammdaten	s5	Ich habe eine neue Handynummer, bitte ändern.
+ma_unfall	s5	finger kaputt von gitter, blut, muss schreiben unfall
+g:uk_problem_ok	s5	heizung ist wieder gut in zimmer zwei, monteur war da, kannst schließen
+unt-f2	s5	habe ich platz für sechs mann ab vierte januar egal wo
+ma-f15	s5	ich bin krank ab morgen, bitte eintragen, papier von arzt kommt montag
+g:psa_bestellen	s5	sverre braucht neue schuhe größe 44, bestellen bitte
+unt-f7	s5	welche verträge laufen aus bis ende januar, ich will nicht wieder zu spät sein
+fg-f1	s5	wer fährt morgen von übungsblick zu baustelle, mit welche auto
+plan-f2	s5	wer hat n morjen frei
+x:termin-anlegen	s5	inventur machen wa am dreißigsten, trag n termin ein für mich und cleo
+g:psa_bestand	s5	mindestbestand bei warnleuchten uff vierzich hoch
+mat-f20	s5	bagger, wie lange ham wa den noch
+mat-f23	s5	na, wer hat dit rausjenommen heute früh, da fehlen fünf leuchten
+g:rueckgabe	s5	mahn linus er soll das warngerät endlich zurückbringen
+g:mt_zurueck	s5	joris hat alles abgegeben buch das zurück
+g:psa_rueckgabe	s5	piet hat seine schuhe zurückgegeben
+mat-f12	s5	wo find ich die absperrgitter
+mat-f12	s5	handlampen wo sind die
+g:mm_korr	s5	bei arvid stehen fünf westen es waren aber nur zwei
+mat-f23	s5	letzte buchungen lager
+mat-f25	s5	was ist bestellt aber noch nicht da
+mat-f3	s5	fehlt für die nachtschicht probeheim noch material
+ma_material_zurueck	s5	ich bring morgen das funkgerät zurück
+g:mm_miete	s5	bagger noch eine woche länger mieten
+g:mt_zurueck	s5	oda hat zwei lampen zurückgebracht eine fehlt noch
+mat-f20	s5	was haben wir alles gemietet
+g:psa_bestellen	s5	elif braucht neue handschuhe bestell welche
+mat-f10	s5	wie viele verschiedene sachen liegen bei uns im lager
+g:psa_geliefert	s5	lieferung handschuhe angekommen einbuchen
+g:psa_ausgabe	s5	arvid hat einen helm bekommen trag das ein
+mat-f1	s5	was nehmen die jungs morgen früh mit
+mat-f21	s5	in welchem regal liegen die handschuhe
+g:mt_defekt	s5	der lichtmast ist umgekippt und kaputt
+g:rr_vorschlag	s5	der vorschlag batterien nachzukaufen ist gut mach das
+g:fg_neu	s5	Fahrgemeinschaft, de Enno nemmt ab Mondach de Linus un die Cleo mit
+g:po_tausch	s5	tausch emol de Linus mit de Alba am Mondach
+plan-f40	s5	Wieviel Stunne hot die Cleo die Woch schun uffm Buckel
+ohne:Nach der Verfügbarkeit fragen	s5	Frog die Cleo ob se am Sunndach kann
+g:po_dazu	s5	Ich brauch zwee SI un en SA in Modellinge am neinezwanzigschte, Nachtschicht
+g:ist-aendern	s5	de Dario hot gschdern zwee Stunn mehr gemacht, trag des nach
+g:fahrzeug	s5	setz de Joris als Fahrer uff Kombi 4 fer Dienschdach, ach nee, Mittwoch
+plan-f2	s5	alla hopp, wer is morje noch frei
+lohn-f4	s5	bei wem fehlet no stonda von dere woch
+g:au_erinnern	s5	frog mol den sverre wo sei krankaschein bleibt
+g:azk-auszahlen	s5	Bitte zehn Stunden vom Zeitkonto von Enno Sandmark auszahlen.
+lohn-f22	s5	wer hot am sonntag gschafft wega de zuschläg
+g:konto_sperren	s5	Entsperr ma Joris wieder
+ma-f15	s5	Trag mich morjen krank ein, mir hats zerlegt
+pers-f16	s5	wer hat heute Geburtstag oder diese Woche, ich muss Karte machen
+g:urlaub_entscheiden	s5	urlaub linus ok kannst ja machen
+g:krank_eintragen	s5	elif krank ab heute drei tage mach rein
+fz-f20	s5	bus fünf ist fertig werkstatt oder wie lange noch
+g:fz_schein	s5	piet soll foto schicken von führerschein sag ihm
+g:urlaub_entscheiden	s5	joris will urlaub januar geht nicht zu viele weg, sag nein
+ma-f26	s5	ist mein urlaubs antrag vom januar schon genehmigt
+fuel-f10	s5	wie viele belege kamen heute schon rein
+fuel-f4	s5	entschuldigung wieviel hat uns baustelle übungs tal tunnel an diesel gekostet bis jetzt
+g:ke_km	s5	kilometer stand beim tanken vergessen kombi vier trag nach einund neunzig tausend zweihundert
+g:tank_entscheiden	s5	lehn das tankgeld von piet ab der hat frei
+g:ke_falsch	s5	auf meinem bon stehen 64 euro nicht 46
+nb-f9	s5	haben wir einen bon doppelt drin
+ma-f12	s5	fehlt von mir noch ein beleg
+ma_beleg	s5	hier mein bon von heute 61,30
+g:kf_lohn	s5	enno hat für sich getankt zieh das ab
+g:beleg	s5	schick allen eine erinnerung die ihren tankzettel noch nicht hochgeladen haben
+nb-f9	s5	ist irgendeine quittung zweimal hochgeladen worden
+fuel-f1	s5	muss ich beim tanken noch was freigeben
+fuel-f1	s5	liegt noch irgendwo ne tankanfrage rum die keiner angeguckt hat
+fuel-f4	s5	was hat uns der diesel für probeheim gekostet
+nb-f7	s5	tankungen an freien tagen gibts die
+fuel-f3	s5	schuldet oda uns noch was vom tanken
+g:kb_entscheiden	s5	ennos bon geht nicht da ist kaffee mit drauf
+g:kb_verlust	s5	der beleg von sverre kommt nicht mehr der ist weg
+nb-f7	s5	hat einer getankt obwohl er gar nicht im plan stand
+g:kg_rueck	s5	das spritgeld von arvid ist zurück bar in der kasse
+g:ke_eigen	s5	hab grad 52 liter in den bus 5 getankt
+g:tank_entscheiden	s5	alba kann tanken fahren hab ich ihr schon gesagt trag ein
+g:kb_entscheiden	s5	quittung von joris zurückweisen kann man nicht lesen
+pro-f3	s5	stunden soll ist probeheim, wo steh ick
+g:po_storno	s5	sonnabend testdorf fällt flach, sag ab
+g:po_zeit	s5	die schicht heut nacht modellingen jeht erst um elfe los nich um zehne
+x:mahnung-schreiben	s5	mahn kunde drei ma an, die zahlen nie
+plan-f23	s5	wer hat 'n sa schein und is sonnabend nich verplant
+mat-f20	s5	läuft der übungsbagger noch und bis wann is der jemietet
+pro-f16	s5	hat infrago nu den nachtrag unterschrieben
+g:pj_feld	s5	budget projekt drei hoch uff fuffzichtausend
+g:pj_feld	s5	trag mir als projektleiter bei projekt zwei aus, dit macht jetze die alba
+plan-a10	s5	Kopier mir den Plan von dieser Woche für Beispielhausen auf die nächste.
+g:auftrag_projekt	s5	häng den auftrag A-9004 unter südstrecke
+g:auftrag_projekt	s5	musterstadt gehört zu nordstrecke zuordnen
+g:dokument_pflicht	s5	für probeheim brauchen wir die betra als pflichtdokument
+pro-f2	s5	sind wir bereit für den auftrag übungstal
+plan-f19	s5	welcher kunde steckt hinter modellingen
+g:projektab	s5	testdorf ist fertig abschließen
+g:nt_angabe	s5	N-004 sind 950 euro nicht 590
+pro-f1	s5	passt der neue auftrag von kunde drei bei uns rein
+plan-f15	s5	wer ist unser mann vor ort in testdorf
+pro-f8	s5	auf welches angebot warten wir noch
+g:nachtrag	s5	leg einen nachtrag an zwei sakra mehr am 18.
+g:nt_bezahlt	s5	N-002 ist bezahlt
+pro-f4	s5	offene nachforderungen
+g:monatsbericht	s5	monatsbericht november abschicken
+pro-f3	s5	haben wir in modellingen mehr stunden gemacht als geplant
+g:variante	s5	speicher die aufstellung für testdorf als variante
+pro-f7	s5	wer gibt uns die meisten aufträge
+pro-f1	s5	schaffen wir das wenn wir den auftrag beispielhausen annehmen
+g:kundentermin	s5	stell mir was zusammen für das treffen mit kunde eins nächsten dienstag
+qm-f12	s5	wer is n verantwortlich für die Maßnahme mit den Rottenwarngeräten
+g:nk-frist	s5	setz de Frist bei der Maßnahme Handlampen uff den fuffzehnten Januar
+g:abweichung	s5	mach ma nen Mangel uff, in Musterstadt fehlt de halbe Absperrung am Gleis drei
+x:kontrolle-eintragen	s5	ich bräuchte da ma ne Kontrolle in Modellingen, Dienstag, nee Mittwoch so gegen neune
+pers-f1	s5	bei wem looft die G25 ab, sagen wir ma bis Ende Februar
+ln-f9	s5	welche l n sind noch nicht unter schrieben
+x:ln-aendern	s5	das is de falsche baustelle uff dem vom dario komma nich testdorf komma musterstadt
+ma_urlaub	s5	ich brauch ma urlaub vom vierten bis achten januar
+x:ln-aendern	s5	arvid war da aufsicht komma nich posten komma änder ma die funktion
+g:lnbereit	s5	leg für testdorf montag bis mittwoch die lns an
+nb-f10	s5	welche baustelle hängt mit den nachweisen am meisten hinterher
+g:ln-zeit	s5	den zeitraum für probeheim auf montag bis freitag festlegen
+g:ln_frei_weg	s5	testdorf hab ich aus versehen genehmigt mach das okay weg
+ln-f10	s5	hat arvid seinen nachweis geschickt
+ln-f7	s5	ist noch was zum gegenprüfen da
+g:nachweise-monat	s5	mach die nachweise vom monat dezember fertig für alle
+ln-f9	s5	bei welchen zetteln fehlt der stempel oder die unterschrift
+ln-f4	s5	wie weit ist der ln von probeheim
+g:ln-um	s5	LN-217 gehört nach modellingen
+ma-f25	s5	wo seh ich meine lns
+g:ln	s5	fordere die nachweise für testdorf kw 51 an
+ln-f2	s5	warum wurde LN-217 nicht anerkannt
+g:lnbereit	s5	bereite die nachweise für nächste woche vor
+ln-f7	s5	wie viele lns liegen bei mir zur kontrolle
+g:ln_ausnahme	s5	für probeheim am 24.12. brauchts keinen ln fiel aus
+g:ln-datei	s5	lösch die datei am LN-217 falsches foto
+g:ln-zeit-um	s5	der zeitraum von modellingen gehört zu musterstadt
+g:ln	s5	alle die ihren leistungsnachweis noch schulden erinnern
+g:dk_korrektur	s5	linus soll den nachweis nochmal machen die pause fehlt
+fz-f3	s5	Wann muss der Kleinwagen 7 zum TÜV?
+pro-f3	s5	soll ist stunden projekt übung eins sag an
+g:re_bezahlt	s5	kunde zwei hat 2400 euro überwiesen für RE-23
+lohn-f6	s5	wer hat weniger gearbeitet als geplant und keiner weiß warum
+plan-f12	s5	wie viele stunden ist linus diese woche geplant
+wi-f10	s5	bei wem haben wir noch geld offen
+wi-f34	s5	gewinn november
+wi-f12	s5	werden unsere kosten mehr oder weniger
+koo-f6	s5	wie weit sind wir mit den zielen
+wi-f32	s5	welche einsätze lohnen sich nicht
+pro-f7	s5	kunde mit den meisten aufträgen
+dauerauftrag-anlegen	s5	schick mir jeden montag die ausfälle von letzter woche
+fz-f9	s5	welches auto fährt am meisten
+plan-f11	s5	anzahl baustellen diese woche
+wi-f5	s5	ist irgendwas teurer geworden als sonst
+plan-f40	s5	ist stunden ida november
+pro-f3	s5	soll ist testdorf
+plan-f31	s5	welcher kunde nervt am meisten
+wi-f1	s5	was bleibt bei probeheim unterm strich
+qm-f20	s5	wo gibts die meisten mängel
+mat-f10	s5	wie viele artikel führen wir
+wi-f35	s5	umsatzkurve dieses jahr
+ma_w:fremderlohn	s5	Was verdient Linus, er sagt mehr wie ich
+g:psa_bestellen	s5	Neue Schuhe für Elif, Größe neununddreißig, die alte sind Loch
+g:stundensatz	s5	gib Alba ein Euro mehr Lohn, sie macht gut
+team-melden	s5	Alle da, kannst du machen Anwesenheit
+w:sicherung	s5	Wann war die letzte Sicherung der Daten und ist sie ohne Fehler durchgelaufen?
+w:speicherplatz	s5	Speicher, wie voll
+sys-f4	s5	Wie ville Leute sind heute einjeloggt jewesen
+koo-f1	s5	wat steht'n bei mir heute noch offen, Uffjaben mein ick
+g:mt_bestellen	s5	bestell ma zwanzich Handlampen nach
+g:aufnahme	s5	Neuer Mann: Timo Probelauf, fängt am vierten Januar an, Sicherungsposten.
+g:fg_wagen	s5	älle vom Bus 5 uf da Kombi 4 omhocka am Mondag
+x:mitfahrer-woche	s5	Übernimm die Fahrgemeinschaften dieser Woche genauso für die nächste.
+fg-f5	s5	wieviel Plätz sind im Bus 6 no frei am Mondag
+fg-f1	s5	Zeig mir bitte alle Fahrten vom Samstag.
+fg-f6	s5	hen älle für Mondag früh bestätigt dass se wisset wo se eisteiget
+g:fg_mitnehmen	s5	em Linus sei Fahrer isch ausgfalla, find oin andera für morga
+g:po_laufzeit	s5	Verlängere die Baustelle Übungstal Tunnel bis zum 22. Januar.
+g:plan-senden	s5	veröffentlich ma den plan für kw 53, steht allet
+plan-f10	s5	wer hat jestern an mein plan rumjefummelt
+wi-f1	s5	Wie hoch ist die Marge bei Projekt Übung Drei bisher?
+g:krank_lang	s5	cleo hat brief geschickt arzt, krank bis zweite januar länger
+nachricht-senden	s5	nachricht an bruno er soll mich anrufen dringend aber nicht heute, morgen früh
+w:groessen	s5	schuhgröße von piet du wissen
+g:nachweis_eintragen	s5	g25 von arvid ist neu, gilt bis märz neunundzwanzig
+g:person_notfall	s5	notfall kontakt linus seine schwester, eintragen bitte, nummer kommt später
+g:schreiben	s5	Schreib mir eine Arbeitsbescheinigung für Joris fürs Amt.
+g:vorschuss-nein	s5	em linus sein vorschuss goht net, lehn den ab
+g:zeiten-freigeben	s5	stonda kw 51 kannsch für alle freigeba, hab i durchguckt
+pers-f22	s5	fehlt mir no irgendwo a krankaschein, also des vom doktor
+g:stundensatz	s5	dr joris kriagt ab januar 18 fuffzig, trag des ei
+g:vorschuss-neu	s5	gib dr Cleo zwoihondert Euro Vorschuss, noi mach dreihondert
+g:aufgabe-mir	s5	Leg mir für Montag eine Aufgabe an: Steuerberater anrufen wegen Jahresabschluss.
+g:re_bezahlt	s5	Rechnung vom Kunde Eins isch zahlt, hak se ab
+mat-f24	s5	wo liecht dit janze zeug von testdorf jetz
+w:inventur	s5	wann war n die letzte inventur
+g:gr_vorarbeiter	s5	alle vorarbeiter anhauen, sollen bis freitach melden wat se an material uff stelle haben
+g:mt_zurueck	s5	der arvid hat sein rottenwarnjerät zurückjebracht, trag ein
+mat-f7	s5	hör ma, wat is unter mindestbestand
+g:fz_ganz	s5	bus 5 isch wieder da ond läuft, mach en frei
+fz-f1	s5	was han i morga frei an autos
+ma-f6	s5	han i no urlaub übrig des johr
+fz-f13	s5	was hot ons d werkstatt em dezember koscht
+wi-f30	s5	hend d infrago ihr rechnung scho zahlt
+g:fz_sperren	s5	stell da kleinwaga achte ab heut auf außer betrieb, die batterie isch hee
+plan-f1	s5	wer hot heilig obend bereitschaft, also wer schafft heut nacht
+fg-f9	s5	langt ons dr platz en de autos für modellinga am mondag
+ln-f1	s5	musterstadt letzte woche komma sind die alle da
+ln-f10	s5	von wem fehlt mir noch der nachweis für ein und zwanzigsten zwölften
+w:papierunterschrift	s5	trag nach komma unterschrieben hat herr muster am drei und zwanzigsten komma probeheim
+ln-f7	s5	was liegt denn bei mir noch zum prüfen rum nor
+g:ln_ja	s5	der von sverre passt komma kannste durchwinken
+plan-f15	s5	Wie ist die Handynummer vom Ansprechpartner auf der Baustelle Probeheim?
+g:po_storno	s5	Übungstal fallt morje aus, Tunnel gsperrt
+wi-f30	s5	Hot de Kunde Eins die Novemberrechnung bezahlt
+g:uk_buchen	s5	Quartier fer de Sverre un de Arvid ab Mondach, Wohnung Modell, drei Nächt
+plan-f10	s5	was hot sich seit heit middach am Plan geännert
+g:vorschuss-neu	s5	geb em Sverre hunnert Euro Vorschuss, der steht do un hot nix mehr
+unt-f12	s5	Wer schloft heit all im Haus Übungsblick
+g:uk_storno	s5	bin ich mit montag durcheinander, lösch reservierung für cleo, sie schläft zuhause
+g:uk_vertrag_ende	s5	kündigen haus übungsblick bitte, zum einunddreißig märz
+unt-f3	s5	piet krank, bleibt er im zimmer oder ist heim gefahren
+unt-f18	s5	in pension gibt es waschmaschine?
+unt-f3	s5	linus hat bett oder nicht? er ruft mich schon dritte mal an
+g:uk_vertrag_bis	s5	verlänger mir wohnung modell bis ende februar
+g:uk_bett	s5	elif braucht zimmer allein, nicht mit männer zusammen, bitte umlegen
+wi-f8	s5	umsatz dezember bis jetze
+plan-f1	s5	wer hat heute nacht dienst
+g:dauer-beenden	s5	dit mit dem automatischen monats bericht kannste abschalten, liest eh keener
+g:ke_eigen	s5	kasten wagen zwei achtundvierzig liter null eins null zwei nein quatsch gestern neunundsiebzig euro
+fuel-f5	s5	hundert liter in einen klein wagen das geht doch nicht gibt es noch mehr so komische sachen
+fuel-f8	s5	wieviel liter gingen in den bus sechs rein letzte woche
+plan-f1	s5	sage mir bitte wer nächste woche in beispiel hausen eingeteilt ist
+ma_team_schreiben	s5	Schreib meine Leute, morgen warme Sachen mitnehmen, wird kalt
+ma-f26	s5	ich hab Urlaub gefragt für Januar, Chef hat schon gesagt ja?
+g:abweichung	s5	Loch in Zaun Gleis drei Beispielhausen, bitte als Mangel aufschreiben
+mat-f9	s5	ist noch Warnweste da in XL, Bruno hat kaputt
+ma_urlaub	s5	Urlaub bitte elfte Januar bis fünfzehnte, nein warte, bis achtzehnte
+ma_absage	s5	Ich kann nicht Sonntag, Kirche, bitte anderen nehmen
+ma-f18	s5	Welche Auto ich nehmen soll für Montag
+g:mt_bestellen	s5	bestell ma zehn neue Handlampen, die alten taugen nüscht
+dok-f2	s5	zeich ma den Prüfbericht vom November fürs Projekt Übung Zwei
+g:nk-bewerten	s5	Den Mangel mit der Beleuchtung in Übungstal bitte auf dringend hochstufen.
+josan-wache	s5	erinner mich am Montag früh an den Erste-Hilfe-Kurs, sonst verbummel ich das
+qm-f8	s5	hat der Kunde Zwei sich widder beschwert oder is jetz Ruhe
+ma-f1	s5	wo ich arbeiten montag
+ma_fahrt_nein	s5	nix fahren montag mit linus, ich fahr selber
+ma_beleg	s5	getankt kleinwagen sieben, sechzig euro, zettel hab ich hier
+ma_w:fremderlohn	s5	wieviel verdienen der dario
+ma-f18	s5	Welches Auto nehme ich am Montag?
+ma_schein	s5	krankschein foto machen und schicken büro
+ma-f6	s5	sach ma wie ville Urlaub hab ick selber noch
+frei-f7	s5	wily wie viele mitarbeiter haben noch keine telefon nummer hinterlegt
+sys-f3	s5	Kann ein Teamleiter bei uns eigentlich Stundensätze sehen?
+kom-f20	s5	Mitteilung von heut früh, ham die alle jelesen, und wer nich
+g:gruppe_schreiben	s5	Schick ma ne Rundmail an alle, App is Sonntach ab zweeundzwanzich Uhr ne Stunde aus
+g:fahrzeug	s5	dr Kloiwaga 8 für da Bruno am Donnerschdag nächschde Woch, der fährt alloi
+g:fg_tausch	s5	dausch da Bruno mit em Sverre, dia wohnet doch net weit ausanander
+g:fz_ab	s5	mach da Enno zom Fahrer vom Bus 6 ab Mondag, ne halt, ab Dienstag
+g:uk_buchen	s5	en dr Wohnung Modell brauchet mr no a Bett für da Piet ab Mondag
+fz-f20	s5	wann kommt dr Bus 5 endlich aus dr Werkstatt
+g:po_ein	s5	cleo macht die aufsicht dienstach, ne quatsch, mittwoch, in testdorf
+g:aufgabe	s5	alba soll sich um die sperrpause kümmern, bis dreißigsten, schreib dit als aufjabe
+w:leistungsverzeichnis	s5	Was steht im LV von Auftrag A-9001 bei Bahnübergangsposten?
+g:po_ersatz	s5	enno raus sverre rin, morjen musterstadt
+pro-f20	s5	wie viel budget is noch bei projekt übung zwei
+g:aufnahme	s5	Leg bitte einen neuen Mitarbeiter an: Max Neuprobe, Beginn vierter Januar.
+pers-f30	s5	Adresse von Cleo hat sich geändert, welche steht drin bei uns?
+pers-f35	s5	Welche Unterlagen fehlen noch in der Akte von Joris Fernbach?
+g:aufgabe	s5	gib diese aufgabe mit personalakten an elif ich schaffe nicht
+g:urlaub_eintragen	s5	halber tag urlaub für elif silvester
+g:schulung	s5	Trag für Enno am elften Januar die Erste-Hilfe-Schulung ein.
+pers-f33	s5	welche urlaub ich noch nicht geantwortet
+g:urlaub_entscheiden	s5	urlaub vom joris zwischen de johr passt, kannsch genehmiga
+g:gruppe_schreiben	s5	sag alle se sollet ihre stonda bis mittwoch obend eitraga sonst gibts koi geld
+g:vorschuss-neu	s5	vorschuss für dr piet dreihundert euro, mach des klar
+x:lohn-anlegen	s5	mach d abrechnung dezember für d cleo fertig
+g:ist-aendern	s5	beim dario am 15ten isch d pause vergessa worra, halbe stond abzieha
+koo-f3	s5	welche von meine Aufgabe send überfällig
+pro-f20	s5	Projekt Übung Zwei, hemmer do no Luft im Budget oder isch des scho rom
+wi-f30	s5	Dr Kunde Zwei, hot der jetzt endlich zahlt oder net
+wi-f1	s5	Verdienet mr an Musterstadt überhaupt ebbes
+g:kunde_sperre	s5	sperr mir da Kunde Zwei für neie Aufträg bis der zahlt
+g:einladung	s5	Mach dem Neua en dr Buchhaltung an Zugang, Rosa Beispielhuber hoißt se
+josan-wache	s5	erinner mir am achtundzwanzigsten um sieben an die jasflaschen
+w:geraetepruefung	s5	hat jemand die rottenwarner jeprüft dit jahr
+g:bw-neu	s5	unfall in testdorf, cleo is umjeknickt, schreib dit uff
+mat-f23	s5	kleene frage noch, wer hat jestern die jitter umjebucht und wohin
+mat-f9	s5	wat ham wa noch an absperrgitter
+g:mm_alles_lager	s5	musterstadt is fertig, hol allet zurück ins lager
+g:krank_eintragen	s5	meld da dario krank bis sonndag, der hot grad agrufa
+x:datei-anhaengen	s5	häng den kfz schein an da kaschta oins na, i schick dr s foto glei
+fz-f1	s5	i brauch für samstag en neunsitzer, isch oiner von de busle frei
+g:fz_termin_weg	s5	lösch da werkstatttermin vom siebner, der hot sich erledigt
+g:termin	s5	dr bus sechs muss am zwoiazwanzigschta, ne halt, am neunazwanzigschta en d werkstatt
+g:aufgabe	s5	mach em enno a aufgab: winterreifa beim kombi 3 prüfa, bis mittwoch
+josan-wache	s5	erinner mi am 4. januar an d versicherung vom kleinwaga acht
+g:fz_tausch	s5	tausch em dario sein kleinwaga gega da kombi vier, ab mondag
+w:lnstunden	s5	stimmen de stunden vom enno mit'm plan überein die woche
+g:ke_eigen	s5	tank beleg eintragen kleinwagen sieben zwei und vierzig liter ein und siebzig euro
+ln-f2	s5	warum is der von arvid zurück gegangen
+x:ln-aendern	s5	bemerkung rein bei modellingen gestern komma zwei stunden warten wegen verspätung
+lohn-f31	s5	Was kriet de Piet eigentlich die Stunn
+g:plan-senden	s5	Wochenplan naus an all
+plan-a10	s5	kopier mer die Woch riwwer uff die nägschd
+plan-f21	s5	is do ener doppelt drin nägschd Woch
+plan-f22	s5	sin die Nachtschichtler schun all do, ich seh nur drei
+g:krank_eintragen	s5	de Bruno is krank, nemm en raus bis Sundach
+g:uk_buchen	s5	mach für dario pension ab dienstag, nein, ab mittwoch, drei nächte
+nachricht-senden	s5	schreib an linus: schlüssel ist bei nachbarin, klingel ganz unten
+g:uk_bett_tausch	s5	joris und bruno tauschen zimmer, die schnarchen
+unt-f17	s5	was kostet eine nacht in pension probe pro person
+g:uk_buchen	s5	reservieren sechs betten für tunnel, haus übungsblick, ab 4.1. zwei wochen
+g:uk_absagen	s5	absagen drei betten in pension, freitag, kommt doch keiner
+unt-f2	s5	ist noch bett frei in haus übungsblick diese nacht
+g:kosten_neu	s5	Trag für November 1.840 Euro Kosten bei Übungstal nach, die Bagger-Miete fehlt.
+fuel-f8	s5	Wie viele Liter Diesel haben wir im November getankt?
+x:umsatzziel	s5	setz dit umsatz ziel januar auf hundert zwanzig tausend, quatsch, hundert dreißig
+w:hochrechnung	s5	rechne ma hoch wat wa bis jahres ende schaffen
+g:kb_projekt	s5	buche den tank beleg von montag auf projekt übung zwei
+g:kb_woche_frei	s5	alles von dieser woche was in ordnung ist kannst du frei geben
+g:ke_falsch	s5	es war super und nicht diesel beim siebener gestern
+g:kb_nachsehen	s5	markiere mir das mal als auffällig den beleg mit den hundert vierzig litern
+fuel-f2	s5	guten morgen wily sag mir doch bitte mal welche tank belege von gestern noch fehlen
+plan-f14	s5	Adresse von Probeheim bitte, Navi findet nicht
+ma_unfall	s5	Unfall! Enno Finger gequetscht, wir fahren Krankenhaus
+material-anfragen	s5	Ich brauche zehn Lampen von diese blinkende, Musterstadt
+g:fz_schaden	s5	Mach Schaden bei Kombi 4, Spiegel links ab
+ma-f20	s5	Wily, ich heute wo muss fahren
+g:ke_eigen	s5	Tankzettel: zweiundfünfzig Liter Diesel, neunundachtzig Euro, Bus 6
+w:stammdaten	s5	Meine neue Adresse ist Probeweg vier in Musterstadt
+ma-f1	s5	Um wieviel Uhr anfangen morgen
+ma-f5	s5	wieviel stunden ich habe diese monat schon
+w:papierunterschrift	s5	Kunde hat Papier unterschrieben, ich mach Foto, du tust zu Musterstadt
+ma-f6	s5	Wieviel Tage Urlaub mir bleibt
+ma-f14	s5	mein G25 bis wann gut
+qm-f1	s5	sachma wieviel Mängel ham mer denn noch offen
+qm-f3	s5	Welche Mängel hat Probeheim, und bis wann müssen die weg sein?
+plan-f1	s5	wer arbeitet n morgen in Musterstadt
+ma-f43	s5	zahlen extra für feiertag morgen, wieviel prozent
+ma-f7	s5	wo ich schlafen nächste woche
+ma_vorschuss	s5	kann ich dreihundert euro vorschuss, bitte fragen chef
+ma_vorort	s5	Ich bin angekommen, bitte einstempeln.
+ma_zeit_falsch	s5	stunde von gestern falsch, war nicht acht, war zehn
+ma_spaeter	s5	sag büro ich komme spät, zug kaputt, vielleicht dreißig minut
+ma_panne	s5	auto kaputt, lampe rot brennt, kombi drei, was machen, melden bitte
+ma-f17	s5	mit wem ich bin zusammen heute nacht schicht
+ma-f15	s5	ich krank morgen nix kommen
+ma-f16	s5	vorschuss was ich fragen, ist gut oder nicht gut
+ma-f14	s5	Bis wann gilt mein SiPo-Ausweis?
+ma_antrag_weg	s5	urlaub doch nicht im märz, bitte weg machen
+wi-f8	s5	Umsatz Dezember bis jetzt gschwind
+x:rechnung-schreiben	s5	Dezemberrechnung für d FSG fertigmacha, abr no net nausschicka
+x:mahnung-schreiben	s5	schick äm Kunde Drei a Mahnung aber freundlich
+sys-f7	s5	wer hot eigentlich älles Zugang zo de Löhn en dera App
+g:po_ein	s5	Schmeiß da Piet auf morga früh en Beispielhausa nei, als SI
+plan-f7	s5	Hen mir über d Feiertag gnug Leut, vor allem am zwoite
+g:gruppe_schreiben	s5	Schreib älle, i wünsch schöne Weihnachta ond danke fürs Johr
+g:ke_falsch	s5	ändere bitte den beleg vom kombi drei von gestern das waren achtunddreißig liter und nicht dreiundachtzig
+josan-wache	s5	mach mir für montag früh acht uhr eine erinnerung belege abheften
+g:psa_bestellen	s5	bestelle für mich eine warn jacke größe l
+g:kb_entscheiden	s5	lehne den beleg vom piet ab da steht zigaretten drauf und kein diesel
+fuel-f7	s5	sind da belege dabei die noch keiner geprüft hat
+nachricht-senden	s5	also schreiben sie bitte dem linus tann reich dass er mir das foto vom tank beleg nach reicht punkt
+g:aufgabe	s5	leg dem enno eine aufgabe hin tank karten zählen bis zum dreißigsten
+g:mt_bestellen	s5	bestell dreißig handlampen nach, die billjen
+w:azk	s5	sach ma, wie ville überstunden hab ick
+nachricht-senden	s5	sach ma dem enno er soll morjen die lampen laden
+g:mt_bestellen	s5	ruf ma wat ab für januar: hundert meter flatterband und zwee kartons batterien
+mat-f25	s5	steht n die bestellung vom piet noch offen oder haste die schon wegjeschickt
+g:mm_verlust	s5	jeklaut worden sind zehn leuchten in testdorf, nimm dit uff
+w:lieferung	s5	kommt die lieferung heut noch oder wat
+g:mm_transfer	s5	zehn jitter von testdorf rüber nach modellingen, ach nee, zwölfe
+pers-f11	s5	Telefon von Joris, schnell, der steht falsche Tor
+x:datei-anhaengen	s5	foto von ausweis ist neu, mach in meine akte
+ma_x:fuer-andere	s5	Mach Urlaub von Sverre ok, ist guter Mann
+ma_ja	s5	Bestätige Schicht Montag, ich komme
+ma_zeit_falsch	s5	Pause war nur dreißig Minuten gestern, nicht Stunde, bitte ändern
+plan-f32	s5	sag emol, wer springt am ehschte ei wann de Piet morje ausfallt
+fz-f6	s5	Wer fahrt morje de Bus 6
+plan-f43	s5	hot de Linus elf Stunn Ruh wann ich en morje frieh nemm
+g:po_zeit	s5	Mach die Schicht in Testdorf e Stunn länger, bis finfe
+ln-f7	s5	Welche LN hänge noch bei mir rum
+plan-f6	s5	Welche Schichten in KW 53 sind noch nicht besetzt?
+g:unterschrift	s5	kunde drei hat immer noch nich gezeichnet komma hak da ma höflich nach
+g:ln_nein	s5	linus soll seinen nochma neu machen komma is unleserlich
+ma-a:geld	s5	wann krieg ich denn mein geld für dezember
+x:ln-aendern	s5	mach aus den acht stunden bei alba zehn komma am zwei und zwanzigsten
+x:datei-anhaengen	s5	häng das foto vom regiebericht an den elenn von cleo
+x:ln-aendern	s5	nimm piet runter vom zettel heute komma der war gar nich da
+g:abweichung	s5	schreib 'n mangel uff, musterstadt, absperrung steht schief am gleis drei
+g:nachtrag	s5	mach 'n nachtrag für a neuntausendzwo, zwee posten mehr, vier nächte
+g:bedarf	s5	dreißig baken nach modellingen, bis montach früh
+plan-f19	s5	a neuntausenddrei, welcher kunde war dit nochma
+g:team	s5	funk ma die truppe in probeheim an, zug verspätet sich, solln warten
+g:uk_bewohner	s5	bitte sagen allen in übungsblick: morgen kommt putzfrau um neun, küche leer machen
+unt-f16	s5	wie weit ist von pension zu modellingen bahnhof
+ma-f13	s5	mein lohnzettel von november, wo finde ich
+g:uk_buchen	s5	bitte arvid ein bett geben in pension probe von montag bis freitag
+g:aufgabe-mir	s5	mach aufgabe für mich 28. dezember übergabe wohnung modell mit protokoll
+g:uk_neu	s5	neue unterkunft eintragen, heißt gasthof muster, acht betten, 35 euro die nacht
+fg-f1	s5	dr Joris hot agrufa er stoht am Treffpunkt ond koiner kommt, wer hätt den hola solla heit
+fg-f1	s5	wer nemmt am montag da Linus mit
+fg-f2	s5	sag mol wer stoht nächste Woch no ohne Mitfahrglegenheit do
+g:fg_aufloesen	s5	Fahrt nach Übungstal am Samschtich streicha, do wird nix gschafft
+wi-f30	s5	hot kunde zwei eigentlich zahlt
+pers-f5	s5	Wie viele Urlaubstage hat Alba Testmann für 2026 noch übrig?
+g:azk-korrektur	s5	em bruno fünf stond gutschreiba uffs konto, war im oktober vergessa
+w:azk	s5	azk vom joris, wo stoht des grad
+qm-f20	s5	wo hakts denn grade am meisten, ich mein welche Baustelle hat de meisten Beanstandungen
+w:kontrolle	s5	also ich wollt nur ma wissen wer in Testdorf die letzte Begehung gemacht hat und so
+qm-f9	s5	wann isn das nächste Audit, ich gloob im Januar
+wi-f30	s5	hat der Kunde Zwei seine Rechnung eischentlich bezahlt, wo er so meckert
+g:nk-schliessen	s5	den Mangel in Testdorf kannste zumachen, das ham se hingekriecht
+g:aufgabe	s5	gib das dem Arvid, der soll sich um die Bake kümmern
+g:nk-wirksam	s5	Die Maßnahme zur PSA-Kontrolle ist wirksam, bitte abschließen.
+g:mt_bestellen	s5	warnleuchte brauchen wir zwanzig neu, bestellen
+pers-f32	s5	wie oft arvid war krank dieses jahr
+dok-f2	s5	dario sein sipo ausweis wo ist, ich finde nicht in akte
+w:stammdaten	s5	alba umgezogen, jetzt probeweg 7 in musterstadt
+kom-f20	s5	hat alba gelesen meine nachricht von gestern
+pers-f37	s5	Hat Enno seine Unterweisung für dieses Jahr schon gemacht?
+g:gruppe_schreiben	s5	schreib alle leute büro ist zu bis montag, frohe weihnachten auch
+koo-f1	s5	was muss ich noch machen heute, meine liste
+pers-f15	s5	seit wann linus bei uns, chef fragt
+fz-f6	s5	zeig mr da fuhrpark plan für nächschte woch
+w:kilometer	s5	wieviel kilometer hend mr em november gmacht, älle zamma
+g:fahrzeug	s5	gib em arvid da kombi drei für mondag
+x:fahrzeug-reservieren	s5	reservier mr da bus sechs samstag für probeheim
+ma_urlaub	s5	trag mi vom 4. bis 8. januar en urlaub ei
+fg-f1	s5	wer fährt am mondag nach testdorf ond mit welchem auto
+g:ke_km	s5	trag beim hunderter 148300 kilometer ei
+dok-f2	s5	Wo find ick die Vorlage für'n Leistungsnachweis
+g:konto_rolle	s5	Nimm dem Bruno den Admin wieder wech
+x:push	s5	schalt dem Piet die Pushs aus nachts, der beschwert sich
+w:letzteaenderung	s5	Nimm die Änderung von mir von eben zurück, war die falsche Person
+josan-wache	s5	erinner mich Montach um acht an det Update, nee halb neune
+wi-f8	s5	Wat ham wa im November Umsatz jemacht
+g:konto_passwort	s5	Mach ma Linus n neuet Passwort, der hats wieder verjessen
+dauerauftrag-anlegen	s5	schick mir jeden montag früh um sieben die wochenzahlen
+x:mahnung-schreiben	s5	schick kunde eins ne mahnung, die pennen da
+pro-f20	s5	Wie viel Prozent vom Budget von Projekt Übung Zwei sind verbraucht?
+wi-f13	s5	Welcher Kunde hat uns 2026 am meisten eingebracht?
+g:vorschuss-neu	s5	stell für den Piet nen Antrag, der will nen Vorschuss 300 euro, er kommt mit der App nich klar
+x:datei-anhaengen	s5	pack den zettel hier zu Brunos antrag dazu, is die bestätigung vom amt
+g:au_erinnern	s5	schreib dem Dario er soll endlich den krankenschein schicken
+g:urlaub_eintragen	s5	Urlaub für Arvid eintragen, 11. bis 15. Januar
+g:kosten_neu	s5	hab hier 89,90 bar bezahlt für druckerpapier und toner, heute, kasse
+pro-f22	s5	Welche Telefonnummer hat der Ansprechpartner bei InfraGo?
+w:stammdaten	s5	arvid is umgezogen: probegasse 9, 99998 testdorf
+g:person_entfernen	s5	Piet Entwurf hört zum 31. Januar auf, bitte Austritt eintragen
+pers-f15	s5	wie lang isn der Sverre schon bei uns
+g:person_feld	s5	neue bankverbindung von Alba, DE00 1234 5678 0000 1111 22
+g:psa_bestellen	s5	Der Linus braucht neue Sicherheitsschuhe größe 44... quatsch 45
+g:person_feld	s5	Größen vom Joris: Jacke L, Hose 52, Schuh 43
+dok-f3	s5	wer hat gestern die Datei Übergabeprotokoll Haus Übungsblick geändert?
+dok-f2	s5	wo isn der Vertrag von InfraGo abjelegt
+pers-f37	s5	Hat Alba die Unterweisung Tunnel schon gemacht?
+g:gr_nachweis	s5	erinner alle deren g25 im Januar abläuft
+fz-f4	s5	Wessen Führerschein läuft im ersten Quartal ab?
+nachricht-senden	s5	schreib dem arvid er soll sich morgen bei mir melden
+g:azk-auszahlen	s5	von Elifs Zeitkonto zwölf Stunden auszahlen im Januar
+lohn-f15	s5	Wie viel ist bei Sverre noch offen?
+g:ke_falsch	s5	beim beleg von gestern vom kasten 1 stimmt die literzahl nich, mach die richtig
+g:aufgabe_weg	s5	aufgabe belege november kann weg, hat sich erledicht, war doppelt
+g:fg_versatz	s5	die abfahrt nach probeheim am 29. a halbe stund früher
+ma_tausch	s5	ich will tauschen freitag mit Alba, mach du in plan bitte
+ma_ja	s5	ja ich komme montag, alles gut
+x:fahrzeug-reservieren	s5	gib mir kombi 3 für wochenende, ich umzug machen
+g:fg_mitnehmen	s5	kann mich einer mitnehmen dienstag nach modellingen? steh am bahnhof
+plan-f14	s5	wie komm ich zum tunnel, schick mal die karte
+ma-f14	s5	mein sipo ausweis wann kaputt? datum
+ma-f5	s5	ich wie viel stunden dezember bis jetzt
+ma_vorschuss	s5	ich brauche bitte vorschuss zweihundert euro, auto kaputt
+ma_urlaub	s5	will urlaub haben im märz
+ma-f1	s5	wann fang ick morgen an
+w:azk	s5	is mein zeitkonto plus oder minus
+ma_fahrt_nein	s5	brauch morgen keine abholung, meine frau fährt mich
+ma_vorort	s5	bin da, musterstadt
+ma-f15	s5	bin krank, fieber, komm morgen nicht
+ma-f8	s5	wer nimmt mich mit montag früh
+g:nk-frist	s5	frist für die maßnahme Absturzsicherung eine woche verlängern
+g:nk-oeffnen	s5	mach den Mangel vom Bahnsteig wieder auf, ist ja doch nicht gerichtet worden
+g:abweichung	s5	Mangel aufnehmen: in Testdorf fehlt an der Absperrung eine Warnleuchte
+g:abweichung	s5	Abweichung zu Kapitel 7: Unterweisungen nicht unterschrieben, Nebenabweichung
+x:ln-aendern	s5	da muss noch ne sicherungsaufsicht mit drauf
+g:ln_frei_weg	s5	Freigabe zurücknehmen bei Übungstal vom 17., ich hab nen Fehler gefunden
+dok-f1	s5	Welche Dokumente fehlen noch beim Auftrag A-9002?
+g:uk_storno	s5	die reservierung für sverre brauchmer nimmer, der fährt heim
+g:uk_buchen	s5	reservier zwei betten vom 4. bis 8. januar
+g:uk_auszug	s5	Cleo zieht am 30. aus dem Haus Übungsblick aus.
+plan-f21	s5	Hamma nächste Woch irgendwen doppelt drin?
+g:po_tausch	s5	tausch ma Arvid und Sverre am dienstag, der eine geht dahin wo der andre war
+w:letzteaenderung	s5	mach die letzte änderung im plan wieder rückgängig, hab mich vertippt
+plan-f43	s5	hat der Bruno zwischen Sonntagnacht und Montagfrüh seine elf Stunden Ruhe?
+erinnern	s5	Erinner alle die für Montag noch nicht zugesagt haben
+plan-f4	s5	Hod da Bruno scho zuagsagt fürn Mittwoch?
+g:plan-senden	s5	schick den plan für nächste woche an alle raus
+pers-f6	s5	was liegt bei mir noch offen an anträgen
+g:antrag_entscheiden	s5	genehmig dem Joris seinen Antrag auf Schichttausch
+pers-f32	s5	wie oft war Dario dieses Jahr krank, an wieviel Tagen
+plan-f8	s5	wer fehlt morgen alles
+g:krank_eintragen	s5	Alba hat grad angerufen, krank ab morgen, erstmal bis Montag
+plan-f8	s5	Wat steht im Januar allet an Ausfällen drin, ooch Schulungen?
+g:stundensatz	s5	Setz den Joris mal auf 19 Euro hoch, der hat sich das verdient
+koo-f20	s5	hat der bruno seine aufgaben von gestern fertig?
+g:regler_setzen	s5	stell den regler für die tankbelege auf nur vorschlagen, nich mehr selber buchen
+dauerauftrag-anlegen	s5	den fuhrparkbericht ab januar jeden ersten automatisch verschicken, an mich
+sys-f3	s5	kann der fuhrpark eigentlich die personalakten sehn?
+x:rolle-aendern	s5	leg ne rolle praktikant an, darf nur lesen, keine löhne
+g:konto_rolle	s5	bruno is jetzt teamleiter, nich mehr mitarbeiter, rolle umstellen
+g:psa_bestand	s5	Setz den Mindestbestand Handlampen auf fuffzehn
+x:miete-geraet	s5	der übungs-bagger bleibt länger, miete bis 15. januar verlängern
+g:mt_bestellen	s5	bestell warnleuchten nach, sind bald alle
+g:mm_miete	s5	Übungsbagger am 4. januar abholen lassen, sag dem vermieter bescheid
+g:ausgabe_geben	s5	gib das gerät mal an Joris raus
+g:ausgabe_geben	s5	scan: handlampe 12 geht an Cleo
+g:aufgabe_stand	s5	warnleuchten zählen is erledigt, abhaken
+g:ke_km	s5	km stand kasten 1 is 148320, ne halt 148230
+kom-f20	s5	hat der joris meine nachricht gelesen wegen dem kombi 4
+ma_buch	s5	bautagebuch heut probeheim: regen, zwee grad, um zehne ne stunde unterbrochen
+wi-f8	s5	ick will ma den umsatzbericht sehn von musterstadt, wat kommt da rum
+dok-f2	s5	wo is der sicherungsplan für modellingen, find den nich
+leute-anfragen	s5	meld der einsatzleitung ich brauch morgen noch nen büp, 325
+x:ln-aendern	s5	im LN steht nacht, war aber tag, dienstag, korrigieren
+ma_problem	s5	schranke in testdorf geht nich zu, meld das sofort
+ma_x:fuer-andere	s5	genehmig dem bruno den urlaub, von mir aus passt des
+g:ist-aendern	s5	stunden sind falsch, mach mal neun draus
+g:abweichung	s5	mach da mal nen mangel auf
+g:kosten-zuordnen	s5	die 340 euro vom baumarkt gehören auf testdorf nicht auf musterstadt, buch das um
+g:kunde_sperre	s5	kunde drei erstmal sperren, keine neuen aufträge bis der zahlt
+g:regler_setzen	s5	Regler Mahnungen eine Stufe höher bitte
+w:datei	s5	Den Jahresbericht 2026 bitte als PDF exportieren.
+g:pj_feld	s5	setz sverre als projektleiter ein bei übung zwei
+pro-f21	s5	wo laufen uns gerade die stunden davon
+g:nachtrag	s5	nachtrag für projekt drei, zwei bahnübergangsposten extra für fünf tage
+g:gruppe_schreiben	s5	schreib mal was in die gruppe wegen dem termin
+g:po_frei	s5	nimm mal Linus am Mittwoch aus Probeheim raus, der hat Arzttermin
+g:antrag_nachfragen	s5	Frag Elif bei ihrem Antrag nach, ab wann sie die Adressänderung braucht
+w:datei	s5	Alle Anträge vom Dezember als Excel bitte
+g:krank_lang	s5	verlänger die Krankmeldung von Bruno bis zum achten Januar
+lohn-f25	s5	is Bruno scho über sechs wochen krank, wegen der krankenkasse
+pers-f5	s5	wieviel tage hat Piet noch
+g:person_feld	s5	bankverbindung ändern bei der elif, neue iban hab i da
+g:person_notfall	s5	bei cleo notfallkontakt rein: ihr bruder Mats, 0170 000 8812
+g:wochenstunden	s5	trag beim Dario ein dass er ab erstem Februar nur noch 30 Stunden die Woche macht
+w:stammdaten	s5	Der Joris hat ne neue Handynummer, 0151 000 4477
+sm-f11	s5	Welche Fristen laufen nächste Woche ab?
+g:frist	s5	schieb die Frist mal um zwei Wochen nach hinten
+g:psa_ausgabe	s5	ick hab dem Dario heute zwee Warnwesten in XL jejeben, schreib dit uff
+g:sch-weg	s5	Nimm den Piet wieder raus aus der Schulung am 15., der ist krank
+g:nachweis_eintragen	s5	Sipo ausweis verlängern für cleo, bis ende 2028
+g:fm_kontrolle	s5	Führerscheinkontrolle für Enno und Elif abhaken, hab ich heut morgen gesehen
+x:termin-anlegen	s5	Mach dem Dario einen Termin beim Betriebsarzt, zwölfter Januar acht Uhr früh
+g:bw-neu	s5	Beinaheunfall Übungstal, heute nachmittag, Bagger zu nah am Gleis. keiner verletzt
+g:nk-bewerten	s5	setz den Mangel auf schwer, nee, kritisch, das geht so nicht
+koo-f3	s5	was is bei mir überfällig
+lohn-f4	s5	Bei wem kann ich noch nicht abrechnen, weil Stunden fehlen?
+g:pfaendung	s5	Lohnpfändung bei Dario eintragen, 180 im Monat ab Januar
+g:vorschuss-ja	s5	Vorschuss Alba genehmigt, kannst freigeben
+g:vorschuss-neu	s5	der Piet will dreihundert Vorschuss, trag das mal ein für Januar
+dauerauftrag-anlegen	s5	schick der chefin jeden montag um sieben die wochenzahlen automatisch
+wi-f36	s5	Wie hoch war die Krankenquote im dritten Quartal?
+lohn-f8	s5	wieviele überstunden ham die leute zusammen in kw 51 gemacht
+w:datei	s5	den krankenstand nach excel, ganzes jahr
+g:verwaltung_loeschen	s5	die doppelte buchung von der pension probe im dezember raus damit
+x:mahnung-schreiben	s5	jetzt reichts, fwd kriegt die zweite mahnung mit vierzig euro gebühr
+x:rechnung-schreiben	s5	rechnung schreiben an kunde eins für a-9001 november
+lohn-f30	s5	Was kosten uns die Löhne im Dezember insgesamt?
+x:termin-anlegen	s5	Montag um neun eine kurze Abstimmung mit Fuhrpark, Lager und Einsatzleitung ansetzen
+dauerauftrag-anlegen	s5	schick mir den überblick ab jetzt jeden morgen um halb sieben
+g:konto_passwort	s5	Bitte das Passwort von Piet zurücksetzen.
+g:konto_sperren	s5	sperr den zugang vom piet sofort
+g:lnbereit	s5	mach einen ln für testdorf heute, sechs bis vierzehn uhr, 30 min pause, elif und piet
+g:ln	s5	erinner alle die noch nix abgegeben ham, bis montag mittag
+x:ln-aendern	s5	bei dem von gestern in probeheim sinds neun stund gwesa net acht
+g:rr_beleg_weg	s5	der bon von Sverre is doppelt drin, der vom 18., einen weg
+g:ke_eigen	s5	trag 40 liter diesel ein von vorhin
+g:fz_kosten	s5	AdBlue 10 Liter Kastenwagen 2, 14,90, extra buchen nich als Diesel
+g:ke_eigen	s5	Tankbeleg Kombi 3, 52 Liter, 87 Euro 40, heute
+ma-f26	s5	is mein antrag schon durch oder wat
+ma_x:ln	s5	ich mache foto von zettel unterschrift, wo schicken, bitte rein für heute tunnel
+ma_w:fremderlohn	s5	wieviel verdient der enno die stunde? mehr wie ich?
+ma_vorort	s5	bin da, stempel mich ein
+ma_vorschuss	s5	brauch vorschuss dreihundert euro geht das
+ma_unfall	s5	kollege is umgeknickt, fuß dick, testdorf, grad eben
+ma_daten	s5	konto neu, iban will ich ändern
+ma-f26	s5	chef hat ja gesagt für mein urlaub oder noch nix
+w:stammdaten	s5	bin umgezogen, lindenweg 4 in musterstadt
+ma_beleg	s5	hab getankt kombi 3, 72 euro 40, foto kommt
+ma_psa_neu	s5	schuhe kaputt brauch neue
+ma_zeit_falsch	s5	stunden falsch bei mir, bitte ändern
+w:geraetepruefung	s5	was muss zur prüfung, die elektrischen sachen
+g:mm_transfer	s5	Zehn Absperrgitter nach Musterstadt für Montag
+g:ausgabe_geben	s5	Gib Elif gleich fünf Sachen auf einmal: Warnleuchte 1 bis 5
+g:projektneu	s5	neues projekt für fwd, nenn es projekt übung vier, start 1. februar
+g:auftrag_projekt	s5	häng den auftrag an das andere projekt
+pro-f16	s5	hat kunde zwei den nachtrag nu jenehmigt oder nich
+fz-f3	s5	Bei welchen Autos ist im ersten Quartal TÜV fällig?
+g:fz_schaden	s5	Kastenwagen 2 hat ne Delle hinten links, war Piet beim Rangieren, Schaden anlegen
+g:fz_schein	s5	erinner alle fahrer, sie sollen den Führerschein nochmal zeigen, Halbjahreskontrolle
+g:azk-korrektur	s5	Zieh mal dem Dario vier Stunden vom Zeitkonto ab, der war gestern gar nicht da
+g:aufgabe	s5	gib dem joris die aufgabe winterreifen checken am kastenwagen 2
+g:po_ein	s5	den Enno brauch ich noch in Übungstal, trag ihn ein
+g:po_ein	s5	Setz den Linus am Montag auf Probeheim, Nachtschicht zwanzig bis vier
+g:po_dazu	s5	In Testdorf brauch mr am Mittwoch no zwoi BÜP, mach die Plätz scho mol auf
+g:po_dazu	s5	Leg nen neuen Einsatz an: Übungstal Tunnel, 5. Januar, 22 bis 6 Uhr, drei SI und een SA
+g:fg_angaben	s5	Treffpunkt für Musterstadt am Montag hat sich geändert, trag das um
+g:po_runde	s5	frag mal an ob jemand die Schicht übernimmt
+g:pj_notiz	s5	häng an die baustelle nen hinweis dass man da ne stirnlampe braucht
+g:klaerung-neu	s5	neuer klemmer: lohn braucht die stunden vom arvid kw 51, teamleiter meldet nix
+ma_x:fuer-andere	s5	Alba ihrn Urlaub vom 4. bis 8. Januar kannste genehmigen, passt fürs Team
+ma_w:fremderlohn	s5	vergleich mal die löhne von allen postens als liste
+g:ist-aendern	s5	Pause bei Linus am Dienstag war ne dreiviertel Stunde ned a halbe
+ma-f17	s5	wer is heut alles bei mir
+g:unterweisung	s5	schick dem team die unterweisung winter, jeder soll bestätigen
+wetter	s5	was steht für morgen im wetter, brauchen wir streusalz
+g:ist-aendern	s5	bei joris gestern ne halbe stunde mehr, der hat noch aufgeräumt
+ma_kollege_fehlt	s5	piet is nicht gekommen, geht auch nich ans telefon
+g:abweichung	s5	mangel: zwo leute ohne helm an der bü, hab se nachhause geschickt
+unt-f2	s5	wo is nächste woche noch n bett frei
+g:uk_schluessel	s5	schlüssel nummer 3 hat jetz der enno
+unt-f12	s5	wer pennt heut nacht alles im übungsblick
+nachricht-senden	s5	sag ihm der schlüssel liegt im kasten
+g:fg_neu	s5	die runde enno linus arvid jeden tag die ganze kw 1, enno am steuer
+fg-f5	s5	wer fährt am montag nach testdorf und hat noch platz
+josan-wache	s5	erinner mich morgn früh um siebne an die fahrerliste
+g:zeiten-freigeben	gesehen	Zeite vun geschdern sin all ok, gib se frei
+g:po_wer_frei	gesehen	welche si sind dienstag frei
+ohne:Ersatz suchen	gesehen	such wen für arvid dienstag und plan ihn gleich ein
+g:krank_eintragen	gesehen	gesa ist ab montag krank
+g:po_wer_frei	gesehen	welcher sakra hat morgen zeit
+ohne:Ersatz suchen	gesehen	romy fehlt freitag in testdorf wer kann
+g:po_tausch	gesehen	dreh nico und piet am mittwoch um
+ohne:Ersatz suchen	gesehen	wer passt als ersatz für silas am samstag
+g:po_wer_frei	gesehen	brauch nen helfer für donnerstag, wer ist frei
+g:po_tausch	gesehen	am montag bitte elif und cleo andersrum
+g:po_tausch	gesehen	bruno und cleo tauschen mittwoch
+ohne:Ersatz suchen	gesehen	falk is krank, montag brauch ich ersatz in probeheim
+g:po_tausch	gesehen	können hanno und cleo am 30.12. tauschen
+ohne:Ersatz suchen	gesehen	hab keinen für oda am dienstag, hilf mir
+g:fz_neu	gesehen	leg neuen wagen an kasten wagen neun kennzeichen x x strich u e eins null acht
+g:po_tausch	gesehen	tausch bruno gegen mila am donnerstag
+ohne:Ersatz suchen	gesehen	dario is raus ich brauch nen neuen
+g:krank_eintragen	gesehen	joris hat sich krank gemeldet
+g:krank_eintragen	gesehen	mila liegt mit fieber im bett kommt nicht
+g:krank_eintragen	gesehen	da enno is grank gschriem bis freidog
+fg-f22	gesehen	Wie viele Kilometer sind es von Pension Probe bis Testdorf BÜ?
+fz-f6	gesehen	jetz isch dr Bus 5 en dr Werkstatt, wer war do am Mondag drin eiteilt
+g:aufgabe_stand	gesehen	ich hab gemacht das mit die weihnachtspost, fertig
+g:urlaub_entscheiden	gesehen	dem Linus sei Urlaub isch ok, mach nei
+g:urlaub_entscheiden	gesehen	Noi, dr Arvid kriegt da net frei zwischa de Johr, do brauch i den
+g:fz_neu	gesehen	leg a neus auto o, kombi neun, kennzeicha xx ue 108
+g:nk-mangel	gesehen	dr Bauleiter isch narret, leg a Beschwerde a für Testdorf, Poschta z spät komma
+g:fg_stopp	gesehen	dr Arvid soll d Alba onderwegs no auflesa om dreiviertl sechse
+g:mm_neu	gesehen	leg n neuen artikel an, kabeltrommel fünfzich meter, drei stück
+wi-f32	gesehen	mach ne liste alle baustellen wo wa drauf zahlen
+plan-f44	gesehen	wo schaffet dia Leut am Montag überall
+wi-f10	gesehen	wieviel Geld schtoht no drauße
+g:bs_rein	gesehen	trag mir für heute bitte acht stunden ein
+sm-f17	gesehen	was muss i heut no freigebe
+g:tankbeleg-zuordnen	gesehen	bei der tankung vom arvid am montag fehlt die baustelle das war probe heim
+ma_ist	gesehen	heute arbeiten von sechs bis halb drei, pause halbe stunde, schreiben bitte
+g:urlaub_entscheiden	gesehen	Nemm de Urlaub vum Piet an, awwer nur bis zum Dreißigschte
+sm-f17	gesehen	liecht noch wat zur freijabe bei mir
+fg-f2	gesehen	hot dr Arvid morga scho en Fahrer oder net
+pers-f37	gesehen	Wer hat die Unterweisung für 2026 noch nicht unterschrieben?
+g:fz_tuev	gesehen	tüv für da kombi drei isch durch, neu bis dezember 28
+nachricht-senden	gesehen	Schreib Joris dass sein Beleg vom Dienstag fehlt
+g:fg_stopp	gesehen	zwischenstopp in testdorf rein, da steigt elif zu
+g:fz_schaden	gesehen	der wagen hat nen platten, meld das
+g:team	gesehen	sperrpause verschoben, geht erst um 23 uhr los statt zehn, sag allen bescheid
+g:korb_holen	gesehen	hol die gelöschte Datei Versicherungsschein Bus 6 ausm Papierkorb zurück
+zw-f1	gesehen	Wer wartet im Moment auf mich?
+g:urlaub_entscheiden	gesehen	Urlaub von Joris ablehnen, in der Woche drei hab ich keinen SA sonst
+g:fg_wagen	gesehen	nimm statt kombi 3 den bus 6 für die fahrt am mittwoch nach modellingen

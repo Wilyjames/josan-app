@@ -1,0 +1,720 @@
+baustelle_adresse	mundart	Du, bei Beispielhausen Bf isch d'Adress Gleisweg 4, 54321 Beispielhausen, schreib des nei	ort=Beispielhausen Bf; text=Gleisweg 4, 54321 Beispielhausen
+baustelle_adresse	mundart	Geh, tua bei Testdorf BÜ de Anschrift Feldstraß 9 eini	ort=Testdorf BÜ; text=Feldstraße 9
+baustelle_adresse	mundart	Hör ma, Modellingen Hbf dat is Ringstraße 12, trag dat ma bei die Baustelle ein	ort=Modellingen Hbf; text=Ringstraße 12
+baustelle_adresse	mundart	Schreib ma bei Übungstal Tunnel rin: Anschrift is Talweg 3, wa	ort=Übungstal Tunnel; text=Talweg 3
+baustelle_adresse	mundart	Nu mach ma bei Probeheim Strecke de Adresse Am Damm 7 dran	ort=Probeheim Strecke; text=Am Damm 7
+baustelle_adresse	diktat	ähm die adresse von muster stadt geh be eff ist jetzt bahnhofs platz zwei	ort=Musterstadt Gbf; text=Bahnhofsplatz 2
+baustelle_adresse	diktat	bau stelle test dorf anschrift neu kirchgasse fünf speichern	ort=Testdorf BÜ; text=Kirchgasse 5
+baustelle_adresse	diktat	bei beispiel hausen bahnhof die hausnummer ist nicht vier sondern vierzehn gleis weg	ort=Beispielhausen Bf; text=Gleisweg 14
+baustelle_adresse	diktat	modell lingen haupt bahnhof postleit zahl ähm eins zwo drei vier sieben bitte ändern	ort=Modellingen Hbf; text=12347
+baustelle_adresse	ohnewort	Die Zufahrt zum Übungstal Tunnel läuft jetzt offiziell über Steinbruchweg 1, das soll bei der Baustelle stehen	ort=Übungstal Tunnel; text=Steinbruchweg 1
+baustelle_adresse	ohnewort	Der Lieferant findet Testdorf nicht, bei uns steht keine Straße drin, richtig wäre Mühlenweg 8	ort=Testdorf BÜ; text=Mühlenweg 8
+baustelle_adresse	ohnewort	Probeheim Strecke liegt nicht an der Hauptstraße sondern Schotterweg 2, bei uns ist das falsch	ort=Probeheim Strecke; text=Schotterweg 2
+baustelle_adresse	ohnewort	Musterstadt Gbf hat ne neue Anschrift, Güterstraße 20, die alte kann weg	ort=Musterstadt Gbf; text=Güterstraße 20
+baustelle_adresse	wenigdeutsch	Baustelle Testdorf Adresse falsch, neu ist Lindenstraße 6, du schreiben	ort=Testdorf BÜ; text=Lindenstraße 6
+baustelle_adresse	wenigdeutsch	Modellingen Bahnhof, Straße Parkweg 11, bitte bei Baustelle rein machen	ort=Modellingen Hbf; text=Parkweg 11
+baustelle_adresse	rede	Hallo, ich hab grad mit dem Bauleiter telefoniert, für Beispielhausen Bf sollen wir Ladestraße 5 als Anschrift führen, machst du das bitte	ort=Beispielhausen Bf; text=Ladestraße 5
+baustelle_adresse	rede	Du Wily, weil gestern wieder zwei falsch gefahren sind: hinterleg beim Übungstal Tunnel endlich Portalweg 15, sonst passiert das nochmal, danke dir	ort=Übungstal Tunnel; text=Portalweg 15
+baustelle_adresse	kurz	Testdorf: Dorfplatz 1	ort=Testdorf BÜ; text=Dorfplatz 1
+baustelle_adresse	zwei	Pfleg bei Probeheim Strecke die Adresse Heideweg 30 ein und sag mir dann, wer dort am Montag ist	ort=Probeheim Strecke; text=Heideweg 30
+baustelle_adresse	fehlt	Die Anschrift von Modellingen Hbf muss geändert werden	fragt=text
+auftrag_projekt	mundart	Du, der A-9001 ghört zum Projekt Übung Zwoi, häng den dort na	text=A-9001, Projekt Übung Zwei
+auftrag_projekt	mundart	Tua den A-9002 aufs Projekt Übung oans buacha	text=A-9002, Projekt Übung Eins
+auftrag_projekt	mundart	Pack mer mal den A-9003 bei des Projekt Übung Drei debei	text=A-9003, Projekt Übung Drei
+auftrag_projekt	mundart	Schmeiß den A-9004 ma bei dat Projekt Übung Eins drunter	text=A-9004, Projekt Übung Eins
+auftrag_projekt	mundart	Dä A-9005 jehürt bei Übung Zwei, donn dä do dren	text=A-9005, Projekt Übung Zwei
+auftrag_projekt	diktat	auf trag a neun tausend sechs gehört zu projekt übung drei	text=A-9006, Projekt Übung Drei
+auftrag_projekt	diktat	ordne ahn neuntausend eins dem pro jekt übung eins zu	text=A-9001, Projekt Übung Eins
+auftrag_projekt	diktat	ähm der auftrag neun null null zwei nee zwei soll unter projekt übung zwo laufen	text=A-9002, Projekt Übung Zwei
+auftrag_projekt	diktat	a strich neunzig null drei an projekt übungdrei hängen	text=A-9003, Projekt Übung Drei
+auftrag_projekt	ohnewort	A-9004 läuft doch über Projekt Übung Zwei, im System steht er ganz ohne	text=A-9004, Projekt Übung Zwei
+auftrag_projekt	ohnewort	Die Stunden von A-9005 sollen mit bei Übung Eins auftauchen	text=A-9005, Projekt Übung Eins
+auftrag_projekt	ohnewort	Beim Projekt Übung Drei fehlt in der Liste noch der A-9002	text=A-9002, Projekt Übung Drei
+auftrag_projekt	ohnewort	Kunde Zwei rechnet A-9006 zusammen mit Projekt Übung Zwei ab, so soll das auch bei uns aussehen	text=A-9006, Projekt Übung Zwei
+auftrag_projekt	wenigdeutsch	Auftrag A-9001, Projekt Übung Drei, zusammen machen bitte	text=A-9001, Projekt Übung Drei
+auftrag_projekt	wenigdeutsch	Dieser A-9003 nicht allein, muss in Projekt Eins	text=A-9003, Projekt Übung Eins
+auftrag_projekt	rede	Servus, ich sortier gerade die Abrechnung fürs Jahresende, sei so gut und verknüpf den A-9004 mit dem Projekt Übung Drei	text=A-9004, Projekt Übung Drei
+auftrag_projekt	rede	Wily, die Projektleiterin hat eben angerufen, sie will den A-9005 ab sofort beim Projekt Übung Drei sehen, regel das bitte für mich	text=A-9005, Projekt Übung Drei
+auftrag_projekt	kurz	A-9006 zu Übung Eins	text=A-9006, Projekt Übung Eins
+auftrag_projekt	zwei	Häng A-9002 ans Projekt Übung Eins und zeig mir danach die offenen Stunden	text=A-9002, Projekt Übung Eins
+auftrag_projekt	fehlt	Der A-9001 muss noch in ein Projekt rein	fragt=text
+unterschrift	mundart	Hol mer bittschee vom Kunde d'Unterschrift für Testdorf	ort=Testdorf BÜ
+unterschrift	mundart	Du, der Kunde soll in Modellingen no unterschreim, schick eahm des	ort=Modellingen Hbf
+unterschrift	mundart	Dä Kunde muss für Probeheim noch singe Willem drunger setze, fröch dä ens	ort=Probeheim Strecke
+unterschrift	mundart	Lass den Kunden in Übungstal ma sein Kringel druntersetzen, schick dem dat	ort=Übungstal Tunnel
+unterschrift	mundart	Nu schick dem Kunden ma den Wisch für Beispielhausen zum Unterschreim	ort=Beispielhausen Bf
+unterschrift	diktat	unter schrift vom kunden an fordern musterstadt güterbahnhof	ort=Musterstadt Gbf
+unterschrift	diktat	ähm der kunde soll test dorf noch gegen zeichnen schick raus	ort=Testdorf BÜ
+unterschrift	diktat	kunde eins muss modellingen haupt bahnhof unter schreiben bitte an stoßen	ort=Modellingen Hbf; kunde=Kunde Eins
+unterschrift	diktat	fordere die unter schritt für den tunnel übungs tal an	ort=Übungstal Tunnel
+unterschrift	ohnewort	In Probeheim sind wir durch, aber vom Kunden ist noch nichts gezeichnet, ohne das keine Rechnung	ort=Probeheim Strecke
+unterschrift	ohnewort	Kunde Zwei hat für Beispielhausen noch nicht abgezeichnet, der soll das Formular kriegen	ort=Beispielhausen Bf; kunde=Kunde Zwei
+unterschrift	ohnewort	Der Leistungsnachweis Musterstadt braucht noch den Namen vom Kunden unten drauf	ort=Musterstadt Gbf
+unterschrift	ohnewort	Die Schicht in Testdorf ist vorbei, der Kunde steht noch da und soll gleich quittieren	ort=Testdorf BÜ
+unterschrift	wenigdeutsch	Kunde Unterschrift Modellingen fehlt, du fragen Kunde	ort=Modellingen Hbf
+unterschrift	wenigdeutsch	Chef von Kunde muss schreiben Name, Baustelle Tunnel, bitte schicken	ort=Übungstal Tunnel
+unterschrift	rede	Grüß dich, ich steh hier in Beispielhausen, die Arbeit ist fertig und der Mann vom Kunden will heim, lass ihn vorher noch unterschreiben	ort=Beispielhausen Bf
+unterschrift	rede	Wily, die Buchhaltung drängelt wegen Jahresabschluss, bitte hol für Probeheim Strecke die Bestätigung mit Unterschrift beim Kunden ein, danke	ort=Probeheim Strecke
+unterschrift	kurz	Unterschrift Kunde Tunnel	ort=Übungstal Tunnel
+unterschrift	zwei	Lass den Kunden für Musterstadt unterschreiben und schreib mir die Stunden von heute zusammen	ort=Musterstadt Gbf
+unterschrift	fehlt	Der Kunde muss noch unterschreiben	fragt=ort
+besatzung	mundart	Sag de Leit in Testdorf, mir treffet uns am Container	ort=Testdorf BÜ; text=Treffpunkt am Container
+besatzung	mundart	Gib de Mannschaft in Modellingen Bescheid, dass heit Helmpflicht am Bahnsteig is	ort=Modellingen Hbf; text=Helmpflicht am Bahnsteig
+besatzung	mundart	Sach den Jungs vom Tunnel ma, se solln dicke Sachen anziehen	ort=Übungstal Tunnel; text=dicke Sachen anziehen
+besatzung	mundart	Sag ma de Truppe in Probeheim, Frühstück bringt heute keener, sollen selber wat mitbringen	ort=Probeheim Strecke; wann=24.12.2026; text=Frühstück selber mitbringen
+besatzung	mundart	Schriew de Lüüd in Beispielhausen, de Schlötel liggt bi den Fahrdienstleiter	ort=Beispielhausen Bf; text=Schlüssel liegt beim Fahrdienstleiter
+besatzung	diktat	sag der be satzung muster stadt heute ende schon um vier zehn uhr	ort=Musterstadt Gbf; wann=24.12.2026; text=Ende um 14 Uhr
+besatzung	diktat	in formiere die crew test dorf am acht und zwanzigsten zwölften parken hinterm lager haus	ort=Testdorf BÜ; wann=28.12.2026; text=Parken hinterm Lagerhaus
+besatzung	diktat	ähm schreib den leuten von enno sand mark seinem einsatz morgen ausweis nicht vergessen	wer=Enno Sandmark; wann=25.12.2026; text=Ausweis nicht vergessen
+besatzung	diktat	nachricht an alle auf modell lingen heute sperr pause ver schiebt sich auf elf	ort=Modellingen Hbf; wann=24.12.2026; text=Sperrpause verschiebt sich auf 11 Uhr
+besatzung	ohnewort	Die im Übungstal wissen noch nicht, dass das Tor heute zu ist und sie hinten rum müssen	ort=Übungstal Tunnel; wann=24.12.2026; text=Tor zu, hinten rum
+besatzung	ohnewort	Probeheim am Montag: alle brauchen ihre Unterweisungsnachweise dabei, das muss bei denen ankommen	ort=Probeheim Strecke; wann=28.12.2026; text=Unterweisungsnachweise mitbringen
+besatzung	ohnewort	Keiner von der Schicht Beispielhausen weiß, dass der Bauleiter gewechselt hat	ort=Beispielhausen Bf; text=Bauleiter hat gewechselt
+besatzung	ohnewort	Die Kollegen mit Linus zusammen morgen sollen die Funkgeräte geladen haben	wer=Linus Tannreich; wann=25.12.2026; text=Funkgeräte geladen mitbringen
+besatzung	wenigdeutsch	Alle Leute Testdorf, du sagen: morgen sechs Uhr Treffen, nicht sieben	ort=Testdorf BÜ; wann=25.12.2026; text=Treffen 6 Uhr statt 7
+besatzung	wenigdeutsch	Kollegen Musterstadt bitte Nachricht: Toilette kaputt, andere im Bahnhof	ort=Musterstadt Gbf; text=Toilette kaputt, andere im Bahnhof
+besatzung	rede	Hallo Wily, der Kunde hat gerade angerufen, gib bitte allen, die heute in Modellingen stehen, weiter, dass sie das Gleis drei nicht betreten dürfen	ort=Modellingen Hbf; wann=24.12.2026; text=Gleis 3 nicht betreten
+besatzung	rede	Du, ich komm selber nicht zum Tippen, schick der Mannschaft in Probeheim, dass ich erst gegen neun vorbeischaue, mach das bitte für mich	ort=Probeheim Strecke; text=komme erst gegen neun
+besatzung	kurz	Tunneltrupp: Lampen mitbringen	ort=Übungstal Tunnel; text=Lampen mitbringen
+besatzung	zwei	Richte der Besatzung Testdorf aus, dass Pause im Bauwagen ist, und bestell zwei Warnleuchten nach	ort=Testdorf BÜ; text=Pause im Bauwagen
+besatzung	fehlt	Schick der Besatzung mal, dass der Treffpunkt am Haupteingang ist	fragt=ort
+fahrt	mundart	Dem Arvid sei Fahrt nach Testdorf am Montag kasch bestätige, der fährt mit	wer=Arvid Brachfeld; ort=Testdorf BÜ; wann=28.12.2026
+fahrt	mundart	Da Sverre hod zuagsagt, hak sei Fahrt nach Modellingen ab	wer=Sverre Morgental; ort=Modellingen Hbf
+fahrt	mundart	Dat Alba mitfährt morjen is klar, mach der ihre Fahrt fest	wer=Alba Testmann; wann=25.12.2026
+fahrt	mundart	Dem Joris singe Fahrt noh Probeheim es jebongt, donn die bestätije	wer=Joris Fernbach; ort=Probeheim Strecke
+fahrt	mundart	Dem Piet seine Fahrt am Dienstag machste als bestätigt, der hat ja gesagt, wa	wer=Piet Entwurf; wann=29.12.2026
+fahrt	diktat	be stätige die fahrt von cleo muster feld nach übungs tal	wer=Cleo Musterfeld; ort=Übungstal Tunnel
+fahrt	diktat	fahrt dario beispiel beispiel hausen acht und zwanzigster zwölfter be stätigen	wer=Dario Beispiel; ort=Beispielhausen Bf; wann=28.12.2026
+fahrt	diktat	ähm elif übungs berg fährt mit also fahrt ab nicken	wer=Elif Übungsberg
+fahrt	diktat	linus seine mit fahrt morgen ist bestetigt	wer=Linus Tannreich; wann=25.12.2026
+fahrt	ohnewort	Bruno hat mir eben am Telefon gesagt, er steigt morgen um sechs mit ein	wer=Bruno Probst-Probe; wann=25.12.2026
+fahrt	ohnewort	Von Enno kam ein Daumen hoch zur Mitfahrt nach Musterstadt, in der App steht er aber noch offen	wer=Enno Sandmark; ort=Musterstadt Gbf
+fahrt	ohnewort	Arvid ist dabei auf der Tour am Mittwoch, das kann grün werden	wer=Arvid Brachfeld; wann=30.12.2026
+fahrt	ohnewort	Alba hat zugesagt, dass sie mit nach Testdorf kommt, nur selber klicken kriegt sie nicht hin	wer=Alba Testmann; ort=Testdorf BÜ
+fahrt	wenigdeutsch	Joris sagt ja, er fährt Auto Montag, du bestätigen	wer=Joris Fernbach; wann=28.12.2026
+fahrt	wenigdeutsch	Elif Fahrt Modellingen okay, bitte Haken machen	wer=Elif Übungsberg; ort=Modellingen Hbf
+fahrt	rede	Moin, der Sverre hat kein Netz draußen und mich angerufen, die Fahrt nach Übungstal passt für ihn, bestätig sie bitte in seinem Namen	wer=Sverre Morgental; ort=Übungstal Tunnel
+fahrt	rede	Wily, ich hab Cleo gerade im Flur getroffen, Cleo kommt am Dienstag mit nach Probeheim, setz die Fahrt bitte auf bestätigt	wer=Cleo Musterfeld; ort=Probeheim Strecke; wann=29.12.2026
+fahrt	kurz	Dario Fahrt bestätigt	wer=Dario Beispiel
+fahrt	zwei	Bestätige Piets Fahrt nach Beispielhausen und gib mir die Treffpunktzeit	wer=Piet Entwurf; ort=Beispielhausen Bf
+fahrt	fehlt	Bestätig mal die Fahrt nach Musterstadt für den Kollegen	fragt=wer
+unterweisung	mundart	Gib am Arvid seine Pflichtunterweisunga, der braucht die	wer=Arvid Brachfeld
+unterweisung	mundart	Dem Alba muasst de Unterweisungen aufbrumma, de is neu	wer=Alba Testmann
+unterweisung	mundart	Hau dem Joris ma die Unterweisungen drauf, der hat noch nix	wer=Joris Fernbach
+unterweisung	mundart	Dem Piet missmer de Belehrung zuschustern, mach ma	wer=Piet Entwurf
+unterweisung	mundart	Dä Cleo kritt de Pflichtunterweisunge, scheck dem Cleo die	wer=Cleo Musterfeld
+unterweisung	diktat	weise dario bei spiel die pflicht unter weisungen zu	wer=Dario Beispiel
+unterweisung	diktat	elif braucht die unter weisung bitte zu teilen übungs berg	wer=Elif Übungsberg
+unterweisung	diktat	ähm sverre morgen tal unterweisungen an legen für den	wer=Sverre Morgental
+unterweisung	diktat	bruno probst probe be kommt die jahres unter weisung	wer=Bruno Probst-Probe
+unterweisung	ohnewort	Linus fängt am Montag an und hat noch nichts gelesen von Arbeitsschutz, das muss er bei sich in der App haben	wer=Linus Tannreich
+unterweisung	ohnewort	Beim Enno ist die Sicherheitsbelehrung abgelaufen, er soll sie neu durchmachen	wer=Enno Sandmark
+unterweisung	ohnewort	Ohne die Pflichtschulung darf Arvid nicht ans Gleis, bei dem steht nichts offen	wer=Arvid Brachfeld
+unterweisung	ohnewort	Joris muss noch den ganzen Unterweisungskram durchklicken, liegt aber gar nicht bei ihm	wer=Joris Fernbach
+unterweisung	wenigdeutsch	Neue Kollege Piet, Unterweisung noch nicht, bitte geben	wer=Piet Entwurf
+unterweisung	wenigdeutsch	Elif muss lernen Sicherheit Sachen, du schicken Unterweisung	wer=Elif Übungsberg
+unterweisung	rede	Hallo, wir haben gerade die Unterlagen geprüft, bei Alba fehlt alles für das neue Jahr, teil Alba bitte die Pflichtunterweisungen zu, danke	wer=Alba Testmann
+unterweisung	rede	Du Wily, der Dario kommt frisch aus der Elternzeit zurück, sorg dafür, dass er seine Unterweisungen wieder auf dem Plan hat	wer=Dario Beispiel
+unterweisung	kurz	Unterweisung für Cleo	wer=Cleo Musterfeld
+unterweisung	zwei	Setz Sverre auf die Pflichtunterweisungen und leg ihm auch einen Helm zurück	wer=Sverre Morgental
+unterweisung	fehlt	Die Pflichtunterweisungen müssen noch zugewiesen werden, mach das	fragt=wer
+uk_foto	mundart	Des Bild do ghört zum Haus Übungsblick, häng's na	haus=Haus Übungsblick
+uk_foto	mundart	Tua des Foto von der Kuchl bei da Pension Probe dazua	haus=Pension Probe; text=Küche
+uk_foto	mundart	Pack dat Bildken vom Bad bei die Wohnung Modell	haus=Wohnung Modell; text=Bad
+uk_foto	mundart	Hier haste 'n Foto von de Dusche, hefte det an Haus Übungsblick	haus=Haus Übungsblick; text=Dusche
+uk_foto	mundart	Dat Foto vun de Schlopstuv kümmt to de Pension Probe	haus=Pension Probe; text=Schlafzimmer
+uk_foto	diktat	foto zur unter kunft wohnung modell speichern	haus=Wohnung Modell
+uk_foto	diktat	das bild vom flur zu haus übungs blick hoch laden	haus=Haus Übungsblick; text=Flur
+uk_foto	diktat	ähm dieses foto gehört in die pension probe mappe äh zur unterkunft	haus=Pension Probe
+uk_foto	diktat	häng das photo vom zimmer drei an die wohnung mo dell	haus=Wohnung Modell; text=Zimmer 3
+uk_foto	ohnewort	So sah die Küche in der Pension Probe beim Einzug aus, das soll bei der Unterkunft liegen, hab grad geknipst	haus=Pension Probe; text=Küche beim Einzug
+uk_foto	ohnewort	Ich hab den kaputten Schrank in der Wohnung Modell fotografiert, das Bild soll bei dem Haus bleiben	haus=Wohnung Modell; text=kaputter Schrank
+uk_foto	ohnewort	Neue Aufnahme vom Eingang Haus Übungsblick, damit die Neuen die Tür finden	haus=Haus Übungsblick; text=Eingang
+uk_foto	ohnewort	Das Bild hier zeigt den Parkplatz von der Pension Probe, gehört in deren Galerie	haus=Pension Probe; text=Parkplatz
+uk_foto	wenigdeutsch	Ich Foto Zimmer machen, für Haus Übungsblick, du speichern	haus=Haus Übungsblick; text=Zimmer
+uk_foto	wenigdeutsch	Bild Küche Wohnung Modell, bitte rein	haus=Wohnung Modell; text=Küche
+uk_foto	rede	Hallo Wily, ich war gerade zur Übergabe dort und hab den Waschraum aufgenommen, leg das Foto bitte bei Haus Übungsblick ab	haus=Haus Übungsblick; text=Waschraum
+uk_foto	rede	Du, damit es später keinen Streit mit dem Vermieter gibt, hänge ich dir ein Bild vom Teppich an, das soll zur Pension Probe	haus=Pension Probe; text=Teppich
+uk_foto	kurz	Foto zu Modell-Wohnung	haus=Wohnung Modell
+uk_foto	zwei	Speicher das Zimmerfoto bei der Pension Probe und schreib dazu, dass ein Stuhl fehlt	haus=Pension Probe; text=Stuhl fehlt
+uk_foto	fehlt	Leg das Foto bitte zur Unterkunft	fragt=haus
+uk_umzug	mundart	Der Linus soll vom Übungsblick in d'Pension Probe nüberzieha	wer=Linus Tannreich; haus=Pension Probe
+uk_umzug	mundart	Tua den Arvid in de Wohnung Modell umquartiern	wer=Arvid Brachfeld; haus=Wohnung Modell
+uk_umzug	mundart	Dä Joris trick öm en et Huus Übungsblick, donn dat endrage	wer=Joris Fernbach; haus=Haus Übungsblick
+uk_umzug	mundart	Verfrachte den Piet ma rüber inne Pension Probe	wer=Piet Entwurf; haus=Pension Probe
+uk_umzug	mundart	De Sverre soll ab Montag in de Wohnung Modell pennen statt wo er jetzt is, nu buch den um	wer=Sverre Morgental; haus=Wohnung Modell; wann=28.12.2026
+uk_umzug	diktat	zieh dario bei spiel in haus übungs blick um	wer=Dario Beispiel; haus=Haus Übungsblick
+uk_umzug	diktat	cleo wechselt ab acht und zwanzigsten in die pen sion probe	wer=Cleo Musterfeld; haus=Pension Probe; wann=28.12.2026
+uk_umzug	diktat	ähm alba um quartieren wohnung mo dell ab morgen	wer=Alba Testmann; haus=Wohnung Modell; wann=25.12.2026
+uk_umzug	diktat	enno sandmark neues haus ist jetzt übungs blick bitte um ziehen	wer=Enno Sandmark; haus=Haus Übungsblick
+uk_umzug	ohnewort	Elif hält den Schnarcher nicht mehr aus, ab heute soll Elif in der Pension Probe schlafen	wer=Elif Übungsberg; haus=Pension Probe; wann=24.12.2026
+uk_umzug	ohnewort	Bruno ist in der Wohnung Modell näher an seiner Baustelle, ab Dienstag wohnt er dort	wer=Bruno Probst-Probe; haus=Wohnung Modell; wann=29.12.2026
+uk_umzug	ohnewort	Für Arvid ist im Haus Übungsblick was frei geworden, raus aus der Pension mit ihm und dorthin	wer=Arvid Brachfeld; haus=Haus Übungsblick
+uk_umzug	ohnewort	Joris hat seine Tasche schon rüber in die Pension Probe geschleppt, im Plan wohnt er noch im alten Haus	wer=Joris Fernbach; haus=Pension Probe
+uk_umzug	wenigdeutsch	Linus anderes Haus, jetzt Wohnung Modell, du machen	wer=Linus Tannreich; haus=Wohnung Modell
+uk_umzug	wenigdeutsch	Piet nicht mehr Pension, Piet Haus Übungsblick ab Montag	wer=Piet Entwurf; haus=Haus Übungsblick; wann=28.12.2026
+uk_umzug	rede	Moin Wily, in der Wohnung Modell wird ab Januar gestrichen, deshalb verlege bitte Sverre ab dem ersten Ersten in die Pension Probe	wer=Sverre Morgental; haus=Pension Probe; wann=01.01.2027
+uk_umzug	rede	Du, Dario hat mich eben angerufen und will lieber bei den anderen wohnen, setz Dario doch ins Haus Übungsblick rüber	wer=Dario Beispiel; haus=Haus Übungsblick
+uk_umzug	kurz	Cleo nach Modell umziehen	wer=Cleo Musterfeld; haus=Wohnung Modell
+uk_umzug	zwei	Quartiere Enno in die Pension Probe um und sag ihm Bescheid, wo der Schlüssel liegt	wer=Enno Sandmark; haus=Pension Probe
+uk_umzug	fehlt	Alba muss in ein anderes Haus, kümmer dich	fragt=haus
+uk_bett_tausch	mundart	D'Alba und s'Elif wellet d'Better tauscha	wer=Alba Testmann; wer2=Elif Übungsberg
+uk_bett_tausch	mundart	Da Arvid und da Joris soin ihre Bettn wechseln, trag des ei	wer=Arvid Brachfeld; wer2=Joris Fernbach
+uk_bett_tausch	mundart	Dä Piet un dä Sverre maache Bettetuusch, donn dat ändere	wer=Piet Entwurf; wer2=Sverre Morgental
+uk_bett_tausch	mundart	Der Dario nimmt dat Bett vom Bruno und andersrum, mach dat ma	wer=Dario Beispiel; wer2=Bruno Probst-Probe
+uk_bett_tausch	mundart	Nu tausch ma dem Cleo und dem Linus de Betten, die ham sich geeinigt	wer=Cleo Musterfeld; wer2=Linus Tannreich
+uk_bett_tausch	diktat	tausche die bet ten von enno und arvid	wer=Enno Sandmark; wer2=Arvid Brachfeld
+uk_bett_tausch	diktat	joris und piet betten tausch bitte ähm heute noch	wer=Joris Fernbach; wer2=Piet Entwurf; wann=24.12.2026
+uk_bett_tausch	diktat	sverre kriegt linus sein bett und linus das von sverre punkt	wer=Sverre Morgental; wer2=Linus Tannreich
+uk_bett_tausch	diktat	alba und cleo schlaf plätze tau schen	wer=Alba Testmann; wer2=Cleo Musterfeld
+uk_bett_tausch	ohnewort	Enno hat Rücken und braucht die harte Matratze, die Bruno hat, Bruno nimmt dafür Ennos	wer=Enno Sandmark; wer2=Bruno Probst-Probe
+uk_bett_tausch	ohnewort	Elif und Dario haben gestern einfach gewechselt, jeder liegt jetzt, wo der andere eingetragen ist	wer=Elif Übungsberg; wer2=Dario Beispiel
+uk_bett_tausch	ohnewort	Arvid will ans Fenster, da liegt Sverre, dem ist es egal, also andersrum	wer=Arvid Brachfeld; wer2=Sverre Morgental
+uk_bett_tausch	ohnewort	Der Linus pennt ab jetzt oben und der Joris unten, vorher war es genau verkehrt	wer=Linus Tannreich; wer2=Joris Fernbach
+uk_bett_tausch	wenigdeutsch	Piet und Cleo Bett wechseln, ich sein Bett, er mein Bett, du schreiben	wer=Piet Entwurf; wer2=Cleo Musterfeld
+uk_bett_tausch	wenigdeutsch	Bett von Alba jetzt Dario, Bett Dario jetzt Alba	wer=Alba Testmann; wer2=Dario Beispiel
+uk_bett_tausch	rede	Hallo Wily, die zwei haben das unter sich ausgemacht, Bruno und Elif möchten gern die Schlafplätze gegeneinander tauschen, änderst du das bitte	wer=Bruno Probst-Probe; wer2=Elif Übungsberg
+uk_bett_tausch	rede	Du, wegen der Frühschicht will Enno näher an die Tür, Joris ist einverstanden, also gib jedem das Bett vom anderen	wer=Enno Sandmark; wer2=Joris Fernbach
+uk_bett_tausch	kurz	Bettentausch Arvid, Piet	wer=Arvid Brachfeld; wer2=Piet Entwurf
+uk_bett_tausch	zwei	Lass Sverre und Cleo die Betten tauschen und notier, dass die Heizung klackert	wer=Sverre Morgental; wer2=Cleo Musterfeld
+uk_bett_tausch	fehlt	Linus will mit jemandem das Bett tauschen, trag das ein	fragt=wer
+fg_erinnern	mundart	Stups amol alle a, wo ihr Fahrt no net bestätigt hen	-
+fg_erinnern	mundart	De wo no ned zuagsagt ham wegn da Fahrt, de erinnerst nomoi	-
+fg_erinnern	mundart	Tritt denen ma auf die Füße, die ihre Fahrt nich abgehakt ham	-
+fg_erinnern	mundart	Schick dene Schlofmütze e Erinnerung, die die Fahrt noch net bestätigt hawwe	-
+fg_erinnern	mundart	Nu pieks ma alle an, die bei de Fahrt noch nüscht gedrückt ham	-
+fg_erinnern	diktat	er innere alle mit offener fahrt be stätigung	-
+fg_erinnern	diktat	ähm schick ne er innerung an die leute die die fahrt noch nicht bestätigt haben	-
+fg_erinnern	diktat	alle un bestätigten fahrten nach haken bitte	-
+fg_erinnern	diktat	erinner die für montag die noch nicht zu ge sagt haben mit zu fahren	wann=28.12.2026
+fg_erinnern	ohnewort	Bei den Fahrten sind noch lauter offene Häkchen, die Leute sollen einen Schubs kriegen	-
+fg_erinnern	ohnewort	Die Hälfte hat auf die Mitfahrt für morgen gar nicht reagiert, so kann der Fahrer nicht planen	wann=25.12.2026
+fg_erinnern	ohnewort	Ich weiß immer noch nicht, wer Montag wirklich im Auto sitzt, die Säumigen sollen sich rühren	wann=28.12.2026
+fg_erinnern	ohnewort	Wieder haben einige vergessen auf Ja zu tippen bei ihrer Fahrt	-
+fg_erinnern	wenigdeutsch	Leute nicht sagen ja für Auto, du nochmal fragen alle	-
+fg_erinnern	wenigdeutsch	Fahrt nicht bestätigt, bitte Erinnerung schicken an diese Kollegen	-
+fg_erinnern	rede	Hallo, ich sitz hier am Plan und sehe graue Einträge ohne Ende, sei so lieb und erinnere jeden, der seine Fahrt noch bestätigen muss	-
+fg_erinnern	rede	Wily, bevor ich in den Feierabend gehe, klopf bitte noch bei allen an, die zu ihrer Fahrt am Dienstag nichts gesagt haben	wann=29.12.2026
+fg_erinnern	kurz	Offene Fahrtbestätigungen anmahnen	-
+fg_erinnern	zwei	Erinnere die Unbestätigten an ihre Fahrt und zeig mir, welches Auto noch Platz hat	-
+fg_erinnern	fehlt	Schick eine Fahrt-Erinnerung an die Leute von dem einen Tag, die noch nicht bestätigt haben	fragt=wann
+fg_abholen	mundart	Dr Arvid gabelt unterwegs de Joris in Testdorf auf	wer=Arvid Brachfeld; wer2=Joris Fernbach; ort=Testdorf BÜ
+fg_abholen	mundart	Da Sverre klaubt d'Alba in Modellingen auf, am Montag	wer=Sverre Morgental; wer2=Alba Testmann; ort=Modellingen Hbf; wann=28.12.2026
+fg_abholen	mundart	Dä Piet deit dat Cleo en Probeheim enlade	wer=Piet Entwurf; wer2=Cleo Musterfeld; ort=Probeheim Strecke
+fg_abholen	mundart	Der Dario sammelt morgen den Bruno am Bahnhof Beispielhausen ein, wa	wer=Dario Beispiel; wer2=Bruno Probst-Probe; ort=Beispielhausen Bf; wann=25.12.2026
+fg_abholen	mundart	De Elif nimmt den Linus untawegs in Übungstal mit hoch, schreib dit uff	wer=Elif Übungsberg; wer2=Linus Tannreich; ort=Übungstal Tunnel
+fg_abholen	diktat	joris holt enno am dienstag in muster stadt ab	wer=Joris Fernbach; wer2=Enno Sandmark; ort=Musterstadt Gbf; wann=29.12.2026
+fg_abholen	diktat	ähm alba wird von arvid ein gesammelt in test dorf	wer=Arvid Brachfeld; wer2=Alba Testmann; ort=Testdorf BÜ
+fg_abholen	diktat	piet holt sver re auf dem weg in modellingen ab morgen früh	wer=Piet Entwurf; wer2=Sverre Morgental; ort=Modellingen Hbf; wann=25.12.2026
+fg_abholen	diktat	cleo steigt bei dario zu in probe heim dario hält da	wer=Dario Beispiel; wer2=Cleo Musterfeld; ort=Probeheim Strecke
+fg_abholen	ohnewort	Bruno steht Montag in Testdorf an der Tanke, Elif kommt da eh vorbei und lädt ihn auf	wer=Elif Übungsberg; wer2=Bruno Probst-Probe; ort=Testdorf BÜ; wann=28.12.2026
+fg_abholen	ohnewort	Linus hat keinen eigenen Weg zum Lager, Enno fährt durch Beispielhausen und packt ihn ein	wer=Enno Sandmark; wer2=Linus Tannreich; ort=Beispielhausen Bf
+fg_abholen	ohnewort	Der Joris wartet in Modellingen am Kiosk, Sverre hält kurz an und lässt ihn rein	wer=Sverre Morgental; wer2=Joris Fernbach; ort=Modellingen Hbf
+fg_abholen	ohnewort	Arvid sitzt ohne Auto in Probeheim, liegt für Alba auf der Strecke, abgemacht ist es	wer=Alba Testmann; wer2=Arvid Brachfeld; ort=Probeheim Strecke
+fg_abholen	wenigdeutsch	Piet holen Elif in Musterstadt, morgen, du eintragen	wer=Piet Entwurf; wer2=Elif Übungsberg; ort=Musterstadt Gbf; wann=25.12.2026
+fg_abholen	wenigdeutsch	Ich nix Auto Cleo, aber Bruno kommt Testdorf und nimmt Cleo	wer=Bruno Probst-Probe; wer2=Cleo Musterfeld; ort=Testdorf BÜ
+fg_abholen	rede	Moin, kurze Sache vom Telefon gerade, Dario macht am Mittwoch den kleinen Umweg über Beispielhausen und holt dort Enno ab, trag das bitte ein	wer=Dario Beispiel; wer2=Enno Sandmark; ort=Beispielhausen Bf; wann=30.12.2026
+fg_abholen	rede	Du Wily, weil beim Linus der Zug ausfällt, sammelt ihn der Joris am Bahnhof Musterstadt ein, vermerk das doch eben	wer=Joris Fernbach; wer2=Linus Tannreich; ort=Musterstadt Gbf
+fg_abholen	kurz	Sverre holt Elif	wer=Sverre Morgental; wer2=Elif Übungsberg
+fg_abholen	zwei	Arvid lädt Piet in Modellingen auf, trag das ein und sag mir die Abfahrtszeit	wer=Arvid Brachfeld; wer2=Piet Entwurf; ort=Modellingen Hbf
+fg_abholen	fehlt	Alba wird am Montag unterwegs in Testdorf abgeholt, trag das ein	fragt=wer
+uk_miete_neu	mundart	S'Haus Übungsblick koscht ab Januar 950 Euro Miet, schreib des um	haus=Haus Übungsblick; betrag=950; wann=01.01.2027
+uk_miete_neu	mundart	Bei da Pension Probe zoin mir jetz 1100, ändert's de Miete	haus=Pension Probe; betrag=1100
+uk_miete_neu	mundart	De Wohnung Modell hätt opjeschlage, maach da Miet op 720	haus=Wohnung Modell; betrag=720
+uk_miete_neu	mundart	Die wollen für Haus Übungsblick jetz 980 Öcken im Monat, pass dat an	haus=Haus Übungsblick; betrag=980
+uk_miete_neu	mundart	Nu, de Pension Probe nimmt ab Februar bloß noch 800, korrigier de Miete	haus=Pension Probe; betrag=800; wann=01.02.2027
+uk_miete_neu	diktat	miete wohnung mo dell auf sechs hundert fünfzig euro ändern	haus=Wohnung Modell; betrag=650
+uk_miete_neu	diktat	haus übungs blick neue miete tausend fünfzig ab erstem ersten	haus=Haus Übungsblick; betrag=1050; wann=01.01.2027
+uk_miete_neu	diktat	ähm die pen sion probe kostet monatlich jetzt neun hundert	haus=Pension Probe; betrag=900
+uk_miete_neu	diktat	setz die mite für die modell wohnung auf sieben hundert achtzig	haus=Wohnung Modell; betrag=780
+uk_miete_neu	ohnewort	Der Vermieter vom Haus Übungsblick erhöht um Neujahr, künftig 1020 Euro	haus=Haus Übungsblick; betrag=1020; wann=01.01.2027
+uk_miete_neu	ohnewort	In der Pension Probe steht noch der alte Preis, laut neuem Vertrag sind es 870 im Monat	haus=Pension Probe; betrag=870
+uk_miete_neu	ohnewort	Wohnung Modell wird billiger, der Eigentümer geht auf 600 runter	haus=Wohnung Modell; betrag=600
+uk_miete_neu	ohnewort	Nebenkosten sind jetzt drin, das Haus Übungsblick schlägt damit monatlich mit 1200 zu Buche	haus=Haus Übungsblick; betrag=1200
+uk_miete_neu	wenigdeutsch	Pension Probe Miete neu, jetzt 940 Euro, du ändern	haus=Pension Probe; betrag=940
+uk_miete_neu	wenigdeutsch	Wohnung Modell mehr teuer, ab März 830 jeden Monat	haus=Wohnung Modell; betrag=830; wann=01.03.2027
+uk_miete_neu	rede	Hallo Wily, eben kam der Brief vom Vermieter, das Haus Übungsblick kostet uns ab April 990 Euro monatlich, hinterleg das bitte	haus=Haus Übungsblick; betrag=990; wann=01.04.2027
+uk_miete_neu	rede	Du, ich habe nachverhandelt und die Chefin der Pension Probe ist einverstanden, wir zahlen dort nur noch 850, stell das um	haus=Pension Probe; betrag=850
+uk_miete_neu	kurz	Modell-Miete jetzt 700	haus=Wohnung Modell; betrag=700
+uk_miete_neu	zwei	Änder die Miete vom Haus Übungsblick auf 960 und erinnere mich an den Vertrag	haus=Haus Übungsblick; betrag=960
+uk_miete_neu	fehlt	Die Pension Probe hat die Miete erhöht, trag den neuen Preis ein	fragt=betrag
+uk_betten	mundart	Im Haus Übungsblick standet jetz sechs Better, änder des	haus=Haus Übungsblick; menge=6
+uk_betten	mundart	In da Wohnung Modell san bloß no drei Betten, schreib des um	haus=Wohnung Modell; menge=3
+uk_betten	mundart	De Pension Probe hät jetz aach Bedder, mach do e acht draus, acht Stück	haus=Pension Probe; menge=8
+uk_betten	mundart	Übungsblick hat nur noch vier Kojen, stell dat ma um	haus=Haus Übungsblick; menge=4
+uk_betten	mundart	In de Wohnung Modell ham wa 'n Bett dazujestellt, sind jetz fünfe	haus=Wohnung Modell; menge=5
+uk_betten	diktat	betten zahl pension probe auf sieben setzen	haus=Pension Probe; menge=7
+uk_betten	diktat	haus übungs blick hat ab jetzt nur drei schlaf plätze	haus=Haus Übungsblick; menge=3
+uk_betten	diktat	ähm wohnung mo dell betten anzahl zwo nee vier vier stück	haus=Wohnung Modell; menge=4
+uk_betten	diktat	pen sion probe ab morgen neun better	haus=Pension Probe; menge=9; wann=25.12.2026
+uk_betten	ohnewort	Im Haus Übungsblick haben wir zwei Stockbetten aufgebaut, damit können da sieben Leute schlafen	haus=Haus Übungsblick; menge=7
+uk_betten	ohnewort	Bei Wohnung Modell ist ein Lattenrost durch und rausgeflogen, da passen nur noch zwei rein	haus=Wohnung Modell; menge=2
+uk_betten	ohnewort	Die Pension Probe gibt uns das Eckzimmer ab, insgesamt kommen wir dort jetzt auf zehn Schlafplätze	haus=Pension Probe; menge=10
+uk_betten	ohnewort	Im System steht fürs Haus Übungsblick fünf, gezählt habe ich aber acht Matratzen mit Gestell	haus=Haus Übungsblick; menge=8
+uk_betten	wenigdeutsch	Wohnung Modell jetzt sechs Bett, nicht vier	haus=Wohnung Modell; menge=6
+uk_betten	wenigdeutsch	Haus Übungsblick ein Bett kaputt, nur noch fünf da, du Zahl ändern	haus=Haus Übungsblick; menge=5
+uk_betten	rede	Moin, ich komme gerade aus der Pension Probe, da sind es inzwischen nur noch fünf Betten, bitte stell die Kapazität entsprechend ein	haus=Pension Probe; menge=5
+uk_betten	rede	Wily, damit die Belegung nicht wieder überbucht wird: in der Wohnung Modell haben höchstens drei Leute ein Bett, korrigier das	haus=Wohnung Modell; menge=3
+uk_betten	kurz	Übungsblick: neun Betten	haus=Haus Übungsblick; menge=9
+uk_betten	zwei	Setz die Pension Probe auf sechs Betten und sag mir, ob dann noch eins frei ist	haus=Pension Probe; menge=6
+uk_betten	fehlt	Im Haus Übungsblick stimmt die Bettenzahl nicht mehr, änder die	fragt=menge
+uk_notiz	mundart	Schreib beim Haus Übungsblick nei: Mülltonna kommt mittwochs	haus=Haus Übungsblick; text=Mülltonne kommt mittwochs
+uk_notiz	mundart	Merk dir bei da Pension Probe, dass d'Wirtin ab zehne nimmer ans Telefon geht	haus=Pension Probe; text=Wirtin ab 22 Uhr nicht erreichbar
+uk_notiz	mundart	Kritzel bei de Wohnung Modell hin: Parke nur em Hoff	haus=Wohnung Modell; text=Parken nur im Hof
+uk_notiz	mundart	Halt ma bei Haus Übungsblick fest, der Vermieter is bis Dreikönig wech	haus=Haus Übungsblick; text=Vermieter bis 06.01. weg
+uk_notiz	mundart	Pack bei de Pension Probe 'ne Notiz dran: WLAN-Passwort klebt am Router	haus=Pension Probe; text=WLAN-Passwort klebt am Router
+uk_notiz	diktat	notiz wohnung mo dell zähler stand wird am dreißigsten ab gelesen	haus=Wohnung Modell; wann=30.12.2026; text=Zählerstand wird abgelesen
+uk_notiz	diktat	not ier bei haus übungs blick kaution ist fünf hundert	haus=Haus Übungsblick; text=Kaution 500
+uk_notiz	diktat	ähm zur pension probe ver merken früh stück nur bis acht	haus=Pension Probe; text=Frühstück nur bis acht
+uk_notiz	diktat	bei der modell wohnung dazu schreiben nach bar heißt fern bach nicht vergessen dass der den ersatz schlüssel hat	haus=Wohnung Modell; text=Nachbar hat Ersatzschlüssel
+uk_notiz	ohnewort	Damit es beim Haus Übungsblick keiner vergisst: Sperrmüll wird am 7. Januar geholt	haus=Haus Übungsblick; wann=07.01.2027; text=Sperrmüll wird geholt
+uk_notiz	ohnewort	Fürs nächste Mal sollte bei der Wohnung Modell stehen, dass die Haustür klemmt, wenn man nicht anhebt	haus=Wohnung Modell; text=Haustür klemmt, anheben
+uk_notiz	ohnewort	Die Pension Probe will Anreisen vorher per Mail, das sollte man beim Haus nachlesen können	haus=Pension Probe; text=Anreise vorher per Mail
+uk_notiz	ohnewort	Der Hausmeister vom Haus Übungsblick ist nur dienstags da, gut zu wissen für alle im Büro	haus=Haus Übungsblick; text=Hausmeister nur dienstags
+uk_notiz	wenigdeutsch	Bei Wohnung Modell aufschreiben: kein Rauchen, auch nicht Balkon	haus=Wohnung Modell; text=kein Rauchen, auch nicht auf dem Balkon
+uk_notiz	wenigdeutsch	Pension Probe, du merken: Waschmaschine zwei Euro	haus=Pension Probe; text=Waschmaschine 2 Euro
+uk_notiz	rede	Hallo Wily, ich hatte gerade den Vermieter dran, halt beim Haus Übungsblick bitte fest, dass er im Februar die Fenster tauschen will	haus=Haus Übungsblick; text=Fenstertausch im Februar
+uk_notiz	rede	Du, nur damit wir das später noch wissen, vermerk zur Wohnung Modell, dass der Vertrag Ende Juni gekündigt werden müsste	haus=Wohnung Modell; text=Kündigung bis Ende Juni
+uk_notiz	kurz	Pension-Notiz: Hund verboten	haus=Pension Probe; text=Hund verboten
+uk_notiz	zwei	Vermerk beim Haus Übungsblick, dass Bettwäsche im Keller liegt, und zeig mir die Belegung	haus=Haus Übungsblick; text=Bettwäsche liegt im Keller
+uk_notiz	fehlt	Mach eine Notiz zur Unterkunft, dass der Schornsteinfeger kommt	fragt=haus
+pj_soll	mundart	Beim Projekt Übung Zwoi setzsch d'Sollstunda für Sicherungsposten auf 1800	text=Projekt Übung Zwei, Sicherungsposten; menge=1800
+pj_soll	mundart	Geh, de Soll-Stundn vom A-9002 soin 640 sei	text=A-9002; menge=640
+pj_soll	mundart	Maach beim Übung Drei die Sollstunde för SAS op 300	text=Projekt Übung Drei, SAS; menge=300
+pj_soll	mundart	Kloppt ma beim Projekt Übung Eins für BÜP 420 Stunden Soll rein	text=Projekt Übung Eins, BÜP; menge=420
+pj_soll	mundart	Nu stell ma beim A-9003 des Soll uff 2200 Stunden	text=A-9003; menge=2200
+pj_soll	diktat	soll stunden pro jekt übung zwo auf drei tausend	text=Projekt Übung Zwei; menge=3000
+pj_soll	diktat	auf trag a neun tausend vier soll stunden zwölf hundert	text=A-9004; menge=1200
+pj_soll	diktat	ähm bei übung drei die si stunden auf fünf hundert ändern also das soll	text=Projekt Übung Drei, SI; menge=500
+pj_soll	diktat	projekt übung eins sah soll acht hundert fünfzig	text=Projekt Übung Eins, SA; menge=850
+pj_soll	ohnewort	Kunde Eins hat nachbestellt, Übung Eins läuft jetzt auf 3100 geplante Stunden Sicherungsposten	text=Projekt Übung Eins, Sicherungsposten; menge=3100
+pj_soll	ohnewort	Das Budget beim A-9005 wurde gekürzt, mehr als 900 Stunden sind nicht vorgesehen	text=A-9005; menge=900
+pj_soll	ohnewort	Laut Nachtrag stehen uns bei Projekt Übung Zwei für BÜP 260 Stunden zu, hinterlegt ist was anderes	text=Projekt Übung Zwei, BÜP; menge=260
+pj_soll	ohnewort	Die Planzahl beim A-9006 war ein Tippfehler, richtig sind 1450 Stunden	text=A-9006; menge=1450
+pj_soll	wenigdeutsch	Projekt Übung Drei Stunden Plan neu: 2000, du ändern	text=Projekt Übung Drei; menge=2000
+pj_soll	wenigdeutsch	A-9001 Soll nicht 100, Soll 180 Stunde	text=A-9001; menge=180
+pj_soll	rede	Grüß dich, die Projektleitung hat gerade durchgerufen, bei Übung Zwei sollen wir für SAS künftig mit 750 Sollstunden rechnen, trag das ein	text=Projekt Übung Zwei, SAS; menge=750
+pj_soll	rede	Wily, fürs Controlling vor dem Jahreswechsel, heb bitte das Stundensoll vom A-9002 auf 1600 an, das war vereinbart	text=A-9002; menge=1600
+pj_soll	kurz	Übung Drei: Soll 4000	text=Projekt Übung Drei; menge=4000
+pj_soll	zwei	Setz das Soll bei Übung Eins für Sicherungsposten auf 2750 und zeig mir den Ist-Stand	text=Projekt Übung Eins, Sicherungsposten; menge=2750
+pj_soll	fehlt	Beim Projekt Übung Zwei müssen die Soll-Stunden hochgesetzt werden	fragt=menge
+pj_baustelle	mundart	Zum Projekt Übung Eins ghört au d'Baustell Testdorf, trag die ei	text=Projekt Übung Eins; ort=Testdorf BÜ
+pj_baustelle	mundart	Häng bei Übung Zwoa de Baustoj Modellingen mit dro	text=Projekt Übung Zwei; ort=Modellingen Hbf
+pj_baustelle	mundart	Donn bei dat Projekt Übung Drei die Baustell Probeheim dobei	text=Projekt Übung Drei; ort=Probeheim Strecke
+pj_baustelle	mundart	Klatsch Beispielhausen ma als Baustelle bei Übung Zwei rein	text=Projekt Übung Zwei; ort=Beispielhausen Bf
+pj_baustelle	mundart	Nu nimm ma den Übungstal Tunnel als Baustelle beim Projekt Übung Eins uff	text=Projekt Übung Eins; ort=Übungstal Tunnel
+pj_baustelle	diktat	trag bei pro jekt übung drei die bau stelle muster stadt ein	text=Projekt Übung Drei; ort=Musterstadt Gbf
+pj_baustelle	diktat	projekt übung zwo kriegt noch test dorf als bau stelle dazu	text=Projekt Übung Zwei; ort=Testdorf BÜ
+pj_baustelle	diktat	ähm modellingen haupt bahnhof unter projekt übung eins mit auf führen	text=Projekt Übung Eins; ort=Modellingen Hbf
+pj_baustelle	diktat	bau stelle probe heim strecke dem projekt übung zwei an hängen	text=Projekt Übung Zwei; ort=Probeheim Strecke
+pj_baustelle	ohnewort	Der Übungstal Tunnel läuft mit unter Projekt Übung Drei, bei den Baustellen dort taucht er nicht auf	text=Projekt Übung Drei; ort=Übungstal Tunnel
+pj_baustelle	ohnewort	Kunde Zwei hat das Projekt Übung Eins erweitert, jetzt sichern wir dafür auch in Beispielhausen	text=Projekt Übung Eins; ort=Beispielhausen Bf
+pj_baustelle	ohnewort	Ab Januar wird für Übung Drei zusätzlich am Testdorfer Bahnübergang gearbeitet	text=Projekt Übung Drei; ort=Testdorf BÜ
+pj_baustelle	ohnewort	In der Baustellenliste von Übung Zwei fehlt Musterstadt Gbf	text=Projekt Übung Zwei; ort=Musterstadt Gbf
+pj_baustelle	wenigdeutsch	Projekt Übung Eins neue Baustelle: Probeheim, bitte schreiben	text=Projekt Übung Eins; ort=Probeheim Strecke
+pj_baustelle	wenigdeutsch	Modellingen auch Projekt Drei, du dazu tun	text=Projekt Übung Drei; ort=Modellingen Hbf
+pj_baustelle	rede	Hallo, ich habe eben den Nachtrag unterschrieben bekommen, nimm bitte den Tunnel in Übungstal als weitere Baustelle ins Projekt Übung Zwei auf	text=Projekt Übung Zwei; ort=Übungstal Tunnel
+pj_baustelle	rede	Du Wily, für die Abrechnung brauchen wir das sauber, leg beim Projekt Übung Drei noch Beispielhausen Bf als Einsatzort mit an	text=Projekt Übung Drei; ort=Beispielhausen Bf
+pj_baustelle	kurz	Testdorf zu Übung Eins	text=Projekt Übung Eins; ort=Testdorf BÜ
+pj_baustelle	zwei	Ergänz beim Projekt Übung Eins die Baustelle Musterstadt und setz mich als Ansprechpartner drauf	text=Projekt Übung Eins; ort=Musterstadt Gbf
+pj_baustelle	fehlt	Beim Projekt Übung Drei muss noch eine Baustelle rein	fragt=ort
+pj_notiz	mundart	Schreib zum Projekt Übung Zwoi: Abrechnung erst im Februar	text=Projekt Übung Zwei: Abrechnung erst im Februar
+pj_notiz	mundart	Merk beim Übung Oans o, dass da Bauleiter im Urlaub is	text=Projekt Übung Eins: Bauleiter im Urlaub
+pj_notiz	mundart	Donn bei Übung Drei opschrieve: Nachtrag es noch net durch	text=Projekt Übung Drei: Nachtrag noch nicht durch
+pj_notiz	mundart	Halt ma beim Projekt Übung Eins fest, die wollen nur noch Mails, kein Fax mehr	text=Projekt Übung Eins: nur noch Mail, kein Fax
+pj_notiz	mundart	Nu vermerk ma bei Übung Zwei, dass de Sperrpausen noch wackeln	text=Projekt Übung Zwei: Sperrpausen noch unsicher
+pj_notiz	diktat	notiz projekt übung drei kunde drei will wöchent lich bericht	text=Projekt Übung Drei: wöchentlicher Bericht gewünscht; kunde=Kunde Drei
+pj_notiz	diktat	not ier beim pro jekt übung zwo angebot nach trag folgt	text=Projekt Übung Zwei: Angebot Nachtrag folgt
+pj_notiz	diktat	ähm zum projekt übung eins auf schreiben ansprech partner hat gewechselt	text=Projekt Übung Eins: Ansprechpartner gewechselt
+pj_notiz	diktat	pro jekt notiz übung drei bau beginn wackelt wegen frost	text=Projekt Übung Drei: Baubeginn wackelt wegen Frost
+pj_notiz	ohnewort	Damit bei Übung Eins später jeder Bescheid weiß: der Kunde zahlt Nachtzuschläge nur mit Voranmeldung	text=Projekt Übung Eins: Nachtzuschläge nur mit Voranmeldung
+pj_notiz	ohnewort	Kunde Zwei hat angedeutet, Projekt Übung Zwei bis Herbst zu verlängern, das sollte dort stehen	text=Projekt Übung Zwei: evtl. Verlängerung bis Herbst; kunde=Kunde Zwei
+pj_notiz	ohnewort	Fürs Projekt Übung Drei ist wichtig: Rechnungen gehen ab jetzt an die Zentrale	text=Projekt Übung Drei: Rechnungen an die Zentrale
+pj_notiz	ohnewort	Bei Übung Eins hat der Auftraggeber sich über zu späte Meldungen beschwert, das darf nicht untergehen	text=Projekt Übung Eins: Beschwerde über späte Meldungen
+pj_notiz	wenigdeutsch	Projekt Übung Zwei, schreiben: Chef von Kunde neu	text=Projekt Übung Zwei: Chef vom Kunden neu
+pj_notiz	wenigdeutsch	Übung Drei merken, Kunde anrufen Montag nicht möglich	text=Projekt Übung Drei: Kunde Montag nicht erreichbar; wann=28.12.2026
+pj_notiz	rede	Servus Wily, ich komme gerade aus der Besprechung, halt beim Projekt Übung Eins fest, dass im März eine zweite Bauphase geplant ist	text=Projekt Übung Eins: zweite Bauphase im März
+pj_notiz	rede	Du, bevor es mir wieder durchrutscht, häng ans Projekt Übung Zwei den Hinweis, dass die Bürgschaft noch beim Kunden liegt	text=Projekt Übung Zwei: Bürgschaft liegt beim Kunden
+pj_notiz	kurz	Projektnotiz Drei: Preisgleitklausel	text=Projekt Übung Drei: Preisgleitklausel
+pj_notiz	zwei	Notier bei Übung Zwei, dass die Abnahme verschoben ist, und zeig mir die Baustellen dazu	text=Projekt Übung Zwei: Abnahme verschoben
+pj_notiz	fehlt	Schreib als Projektnotiz, dass die Abrechnung monatlich läuft	fragt=text
+fg_gefahren	mundart	D'Fahrt nach Testdorf von heit isch gfahra, hak se ab	ort=Testdorf BÜ; wann=24.12.2026
+fg_gefahren	mundart	De Tour nach Modellingen is heit glaffa, trag des ei	ort=Modellingen Hbf; wann=24.12.2026
+fg_gefahren	mundart	Die Fahrt noh Probeheim es jefahre, maach en Hake dran	ort=Probeheim Strecke
+fg_gefahren	mundart	Übungstal is durch, die Karre is gefahren, kannste buchen	ort=Übungstal Tunnel
+fg_gefahren	mundart	Nu, de Fahrt von gestern nach Beispielhausen is jeloofen, setz die uff gefahren	ort=Beispielhausen Bf; wann=23.12.2026
+fg_gefahren	diktat	fahrt muster stadt heute als ge fahren ein tragen	ort=Musterstadt Gbf; wann=24.12.2026
+fg_gefahren	diktat	die fahrt nach test dorf gestern hat statt gefunden	ort=Testdorf BÜ; wann=23.12.2026
+fg_gefahren	diktat	ähm modellingen tour ist er ledigt also gefahren	ort=Modellingen Hbf
+fg_gefahren	diktat	kast den wagen eins ist die tour nach probe heim ge fahren heute	ort=Probeheim Strecke; wagen=Kastenwagen 1; wann=24.12.2026
+fg_gefahren	ohnewort	Die Jungs sind heute früh nach Übungstal und auch wirklich angekommen, die Tour kann aus der offenen Liste	ort=Übungstal Tunnel; wann=24.12.2026
+fg_gefahren	ohnewort	Sverre ist mit allen nach Beispielhausen gerollt und wieder zurück, für die Kilometer muss das drinstehen	wer=Sverre Morgental; ort=Beispielhausen Bf
+fg_gefahren	ohnewort	Der Bus 5 war vorhin in Musterstadt, die Strecke ist abgefahren	wagen=Bus 5; ort=Musterstadt Gbf; wann=24.12.2026
+fg_gefahren	ohnewort	Hinweg und alles nach Testdorf hat heute stattgefunden wie geplant, im Plan steht noch geplant	ort=Testdorf BÜ; wann=24.12.2026
+fg_gefahren	wenigdeutsch	Wir gefahren Modellingen heute, fertig, du eintragen	ort=Modellingen Hbf; wann=24.12.2026
+fg_gefahren	wenigdeutsch	Auto Probeheim gestern fahren ja, bitte Haken	ort=Probeheim Strecke; wann=23.12.2026
+fg_gefahren	rede	Hallo Wily, Arvid hat gerade durchgeklingelt, sie sind alle gut mit dem Kombi 3 in Übungstal gewesen, trag die Fahrt als durchgeführt ein	wagen=Kombi 3; ort=Übungstal Tunnel
+fg_gefahren	rede	Du, für die Abrechnung am Monatsende, die gestrige Tour nach Musterstadt ist tatsächlich gefahren worden, markier sie bitte entsprechend	ort=Musterstadt Gbf; wann=23.12.2026
+fg_gefahren	kurz	Beispielhausen-Fahrt: gefahren	ort=Beispielhausen Bf
+fg_gefahren	zwei	Trag die heutige Testdorf-Fahrt als gefahren ein und zeig mir die Kilometer	ort=Testdorf BÜ; wann=24.12.2026
+fg_gefahren	fehlt	Die eine Fahrt ist gefahren, hak sie ab	fragt=ort
+fg_problem_ok	mundart	S'Problem mit dr Testdorf-Fahrt isch gschwätzt ond glöst, mir nemmet de Bus	ort=Testdorf BÜ; text=Bus genommen
+fg_problem_ok	mundart	Des mit da Fahrt nach Modellingen passt wieda, da Arvid springt ois Fahrer ei	ort=Modellingen Hbf; text=Arvid fährt
+fg_problem_ok	mundart	Dä Ärjer met dä Probeheim-Fahrt es vom Desch, mer han jetz e anger Auto	ort=Probeheim Strecke; text=anderes Auto
+fg_problem_ok	mundart	Dat Theater um die Fahrt nach Übungstal is geklärt, Reifen is gewechselt	ort=Übungstal Tunnel; text=Reifen gewechselt
+fg_problem_ok	mundart	Die Sache mit de Beispielhausen-Fuhre is nu jeklärt, fahrn halt zwanzig Minuten eher	ort=Beispielhausen Bf; text=20 Minuten früher
+fg_problem_ok	diktat	problem fahrt muster stadt ist ge klärt	ort=Musterstadt Gbf
+fg_problem_ok	diktat	das pro blem mit der test dorf fahrt ist er ledigt ersatz fahrer joris	ort=Testdorf BÜ; wer=Joris Fernbach; text=Ersatzfahrer
+fg_problem_ok	diktat	ähm die störung bei der modellingen tour hat sich er ledigt	ort=Modellingen Hbf
+fg_problem_ok	diktat	fahr problem probe heim ab haken schlüssel ist wieder da	ort=Probeheim Strecke; text=Schlüssel wieder da
+fg_problem_ok	ohnewort	Der Autoschlüssel für die Übungstal-Tour lag doch nur in der Jacke, alles gut jetzt	ort=Übungstal Tunnel; text=Schlüssel gefunden
+fg_problem_ok	ohnewort	Wegen Beispielhausen braucht ihr euch nicht mehr kümmern, Elif hat eine Mitfahrt gefunden und die Meldung kann zu	ort=Beispielhausen Bf; text=Elif hat Mitfahrt
+fg_problem_ok	ohnewort	Die Batterie von der Musterstadt-Fahrt ist überbrückt, die rote Meldung kann weg	ort=Musterstadt Gbf; text=Batterie überbrückt
+fg_problem_ok	ohnewort	Zur Testdorf-Fahrt war was gemeldet, inzwischen läuft wieder alles	ort=Testdorf BÜ
+fg_problem_ok	wenigdeutsch	Problem Auto Modellingen fertig, jetzt gut	ort=Modellingen Hbf
+fg_problem_ok	wenigdeutsch	Fahrt Probeheim nix mehr Problem, Kollege anderer fährt	ort=Probeheim Strecke; text=anderer Fahrer
+fg_problem_ok	rede	Moin Wily, ich habe mit Dario gesprochen, die Schwierigkeit bei der Fahrt nach Übungstal ist ausgeräumt, wir nehmen den Kombi 4	ort=Übungstal Tunnel; wagen=Kombi 4; text=Kombi 4 genommen
+fg_problem_ok	rede	Du, das mit der gemeldeten Panne auf der Beispielhausen-Strecke hat die Werkstatt fix gerichtet, setz die Meldung zur Fahrt bitte auf erledigt	ort=Beispielhausen Bf; text=Werkstatt hat repariert
+fg_problem_ok	kurz	Musterstadt-Fahrtproblem gelöst	ort=Musterstadt Gbf
+fg_problem_ok	zwei	Mach den Haken ans Problem der Testdorf-Fahrt und gib den Mitfahrern die neue Zeit durch	ort=Testdorf BÜ
+fg_problem_ok	fehlt	Das Fahrtproblem ist geklärt, kannst schließen	fragt=ort
+uk_klaerung	mundart	D'Miet vom Haus Übungsblick isch no strittig, setz die uf Klärung	haus=Haus Übungsblick
+uk_klaerung	mundart	Bei da Pension Probe stimmt wos ned mit da Zahlung, stell's auf in Klärung	haus=Pension Probe
+uk_klaerung	mundart	Die Miet för de Wohnung Modell es noch nit kloor, donn die op Klärung	haus=Wohnung Modell
+uk_klaerung	mundart	Mit die Kohle für Haus Übungsblick is noch wat faul, parkt die Miete ma als ungeklärt	haus=Haus Übungsblick
+uk_klaerung	mundart	Bi de Pension Probe mutt de Mietsaak eerst noch klärt warrn, sett dat so	haus=Pension Probe
+uk_klaerung	diktat	miete wohnung mo dell in klärung setzen	haus=Wohnung Modell
+uk_klaerung	diktat	haus übungs blick zahlung januar muss noch ge klärt werden	haus=Haus Übungsblick; wann=01.01.2027-31.01.2027
+uk_klaerung	diktat	ähm pension probe miete dezember nicht bezahlt markieren sondern in klärung	haus=Pension Probe; wann=01.12.2026-31.12.2026
+uk_klaerung	diktat	die über weisung für die modell wohnung ist un klar bitte auf klärung	haus=Wohnung Modell
+uk_klaerung	ohnewort	Die Bank hat die Miete vom Haus Übungsblick zurückgebucht, wir wissen noch nicht warum	haus=Haus Übungsblick
+uk_klaerung	ohnewort	Der Vermieter der Pension Probe behauptet, es sei nichts angekommen, unser Konto sagt was anderes	haus=Pension Probe
+uk_klaerung	ohnewort	Bei Wohnung Modell liegen zwei Rechnungen über verschiedene Beträge, bevor einer das als bezahlt abhakt, muss das geprüft werden	haus=Wohnung Modell
+uk_klaerung	ohnewort	Ob wir für Haus Übungsblick den November doppelt überwiesen haben, ist offen	haus=Haus Übungsblick; wann=01.11.2026-30.11.2026
+uk_klaerung	wenigdeutsch	Miete Pension Probe Problem mit Geld, erst klären, du markieren	haus=Pension Probe
+uk_klaerung	wenigdeutsch	Wohnung Modell Zahlung nicht sicher, bitte Klärung machen	haus=Wohnung Modell
+uk_klaerung	rede	Hallo Wily, die Buchhaltung hat mich gerade angesprochen, beim Haus Übungsblick passt die Summe nicht zum Vertrag, führ die Miete vorerst als in Klärung	haus=Haus Übungsblick
+uk_klaerung	rede	Du, ich telefoniere am Montag erst mit der Wirtin, bis dahin lass die Mietzahlung der Pension Probe bitte als strittig stehen	haus=Pension Probe
+uk_klaerung	kurz	Modell-Miete: in Klärung	haus=Wohnung Modell
+uk_klaerung	zwei	Setz die Miete vom Haus Übungsblick auf Klärung und notier mir die Nummer vom Vermieter	haus=Haus Übungsblick
+uk_klaerung	fehlt	Da ist eine Miete, die noch geklärt werden muss, markier die mal	fragt=haus
+uk_noch_da	mundart	Dr Joris wohnt fei no in dr Unterkunft, bestätig des	wer=Joris Fernbach
+uk_noch_da	mundart	Da Piet is oiwei no drin in seim Quartier, hak des ab	wer=Piet Entwurf
+uk_noch_da	mundart	Dä Sverre es immer noch do en dä Ungerkunff, donn dat bestätije	wer=Sverre Morgental
+uk_noch_da	mundart	Die Cleo-Frage kannste beantworten: Cleo haust immer noch da, wa	wer=Cleo Musterfeld
+uk_noch_da	mundart	De Dario is nich utgetogen, de slöppt noch in de Unnerkunft	wer=Dario Beispiel
+uk_noch_da	diktat	elif übungs berg ist noch in der unter kunft	wer=Elif Übungsberg
+uk_noch_da	diktat	bruno wohnt wei ter hin da bitte be stätigen	wer=Bruno Probst-Probe
+uk_noch_da	diktat	ähm linus ist noch nicht aus gezogen der ist noch da im quartier	wer=Linus Tannreich
+uk_noch_da	diktat	aufenthalt von al ba test mann bestätigen	wer=Alba Testmann
+uk_noch_da	ohnewort	Arvid ist entgegen dem Plan nicht abgereist, sein Zeug und er sind noch im Quartier	wer=Arvid Brachfeld
+uk_noch_da	ohnewort	Bei Enno fragt die App, ob er das Zimmer noch nutzt, ja tut er	wer=Enno Sandmark
+uk_noch_da	ohnewort	Joris bleibt über die Feiertage in seiner Bude, nicht dass jemand das Bett neu vergibt, er ist ja da	wer=Joris Fernbach
+uk_noch_da	ohnewort	Ich habe Piet gestern Abend im Quartier sitzen sehen, der ist also keineswegs weg	wer=Piet Entwurf
+uk_noch_da	wenigdeutsch	Sverre immer noch Zimmer, nicht nach Hause	wer=Sverre Morgental
+uk_noch_da	wenigdeutsch	Ich Frage Cleo: ja, Cleo noch in Wohnung schlafen	wer=Cleo Musterfeld
+uk_noch_da	rede	Hallo Wily, wegen der Kontrolle der Belegung, ich habe eben mit Dario telefoniert, er ist weiterhin in der Unterkunft, bestätig das bitte	wer=Dario Beispiel
+uk_noch_da	rede	Du, falls die Liste wieder nachfragt, die Kollegin Elif hat verlängert und steckt nach wie vor in ihrem Zimmer, vermerk den Aufenthalt	wer=Elif Übungsberg
+uk_noch_da	kurz	Bruno noch da	wer=Bruno Probst-Probe
+uk_noch_da	zwei	Bestätige, dass Linus noch in der Unterkunft ist, und schick mir die Belegungsliste	wer=Linus Tannreich
+uk_noch_da	fehlt	Der ist noch in der Unterkunft, bestätig das mal	fragt=wer
+uk_problem_ok	mundart	Im Haus Übungsblick goht d'Heizung wieder, kasch abhake	haus=Haus Übungsblick; text=Heizung geht wieder
+uk_problem_ok	mundart	Des Fenster in da Pension Probe is gricht, mach des Problem zua	haus=Pension Probe; text=Fenster repariert
+uk_problem_ok	mundart	Et Klo en dä Wohnung Modell löp widder, dat Problem kann fott	haus=Wohnung Modell; text=Toilette läuft wieder
+uk_problem_ok	mundart	Den verstopften Abfluss im Übungsblick ham se freigemacht, Haken dran	haus=Haus Übungsblick; text=Abfluss frei
+uk_problem_ok	mundart	In de Pension Probe brennt det Licht im Flur wieda, kannste streichen	haus=Pension Probe; text=Flurlicht geht wieder
+uk_problem_ok	diktat	herd in wohnung mo dell geht wieder problem er ledigt	haus=Wohnung Modell; text=Herd geht wieder
+uk_problem_ok	diktat	haus übungs blick wasch maschine repariert ab haken	haus=Haus Übungsblick; text=Waschmaschine repariert
+uk_problem_ok	diktat	ähm die defekte tür bei der pension probe ist ge richtet	haus=Pension Probe; text=Tür repariert
+uk_problem_ok	diktat	internet modell wohnung läuft wie der kann zu	haus=Wohnung Modell; text=Internet läuft wieder
+uk_problem_ok	ohnewort	Der Klempner war da, im Bad vom Haus Übungsblick kommt endlich warmes Wasser	haus=Haus Übungsblick; text=Warmwasser geht wieder
+uk_problem_ok	ohnewort	Die Schimmelstelle in der Pension Probe ist weg und frisch gestrichen	haus=Pension Probe; text=Schimmel beseitigt
+uk_problem_ok	ohnewort	Seit heute Mittag schließt das Türschloss der Wohnung Modell wieder sauber	haus=Wohnung Modell; text=Türschloss repariert
+uk_problem_ok	ohnewort	Der Kühlschrank im Übungsblick wurde ausgetauscht, der neue kühlt, die Meldung ist damit hinfällig	haus=Haus Übungsblick; text=Kühlschrank ausgetauscht
+uk_problem_ok	wenigdeutsch	Dusche Pension Probe jetzt gut, nicht mehr kaputt	haus=Pension Probe; text=Dusche repariert
+uk_problem_ok	wenigdeutsch	Wohnung Modell Heizung wieder warm, Problem fertig	haus=Wohnung Modell; text=Heizung repariert
+uk_problem_ok	rede	Hallo Wily, Bruno hat mir gerade geschrieben, das Rollo im Haus Übungsblick hängt wieder ordentlich, du kannst die Störung also schließen	haus=Haus Übungsblick; text=Rollo repariert
+uk_problem_ok	rede	Du, weil das noch offen in der Liste steht, die Sache mit dem kaputten Bett in der Pension Probe ist seit gestern behoben	haus=Pension Probe; text=Bett repariert
+uk_problem_ok	kurz	Modell: Rauchmelder wieder heil	haus=Wohnung Modell; text=Rauchmelder repariert
+uk_problem_ok	zwei	Hak das Problem mit dem Briefkasten im Haus Übungsblick ab und schreib den Bewohnern Dankeschön	haus=Haus Übungsblick; text=Briefkasten repariert
+uk_problem_ok	fehlt	Das Problem mit der Heizung ist behoben, mach das zu	fragt=haus
+uk_schluessel	mundart	Dr Arvid hot jetzt de Schlüssel fürs Haus Übungsblick	wer=Arvid Brachfeld; haus=Haus Übungsblick
+uk_schluessel	mundart	Da Joris hod den Schlissl vo da Pension Probe kriagt	wer=Joris Fernbach; haus=Pension Probe
+uk_schluessel	mundart	Dem Piet han ich dä Schlössel för de Wohnung Modell jejovve	wer=Piet Entwurf; haus=Wohnung Modell
+uk_schluessel	mundart	Ick hab dem Sverre den Schlüssel vom Übungsblick in die Pfote jedrückt	wer=Sverre Morgental; haus=Haus Übungsblick
+uk_schluessel	mundart	Cleo hett den Slötel för de Pension Probe nu	wer=Cleo Musterfeld; haus=Pension Probe
+uk_schluessel	diktat	schlüssel wohnung mo dell an dario bei spiel aus gegeben	wer=Dario Beispiel; haus=Wohnung Modell
+uk_schluessel	diktat	elif hat den schlüs sel für haus übungs blick bekommen	wer=Elif Übungsberg; haus=Haus Übungsblick
+uk_schluessel	diktat	ähm bruno hat jetzt nen schlüssel pension probe ein tragen	wer=Bruno Probst-Probe; haus=Pension Probe
+uk_schluessel	diktat	linus schlüßel modell wohnung heute über geben	wer=Linus Tannreich; haus=Wohnung Modell; wann=24.12.2026
+uk_schluessel	ohnewort	Alba kommt jetzt selber ins Haus Übungsblick rein, ich habe ihr vorhin den Bund gegeben	wer=Alba Testmann; haus=Haus Übungsblick
+uk_schluessel	ohnewort	Der zweite Haustürschlüssel der Pension Probe steckt seit heute in Ennos Tasche, damit wir wissen, wo er ist	wer=Enno Sandmark; haus=Pension Probe; wann=24.12.2026
+uk_schluessel	ohnewort	Arvid hat sich den Schlüssel zur Wohnung Modell bei mir abgeholt	wer=Arvid Brachfeld; haus=Wohnung Modell
+uk_schluessel	ohnewort	Falls einer sucht, wer den Übungsblick aufschließen kann: seit eben Joris	wer=Joris Fernbach; haus=Haus Übungsblick
+uk_schluessel	wenigdeutsch	Piet Schlüssel bekommen, Haus Übungsblick	wer=Piet Entwurf; haus=Haus Übungsblick
+uk_schluessel	wenigdeutsch	Ich geben Sverre Schlüssel Pension, du schreiben	wer=Sverre Morgental; haus=Pension Probe
+uk_schluessel	rede	Hallo Wily, gerade stand Cleo bei mir im Büro und hat den Schlüssel für die Wohnung Modell mitgenommen, trag das bitte ein	wer=Cleo Musterfeld; haus=Wohnung Modell
+uk_schluessel	rede	Du, bevor wieder keiner weiß, wo das Ding ist, Dario hat vom Vermieter den Schlüssel zum Haus Übungsblick ausgehändigt bekommen	wer=Dario Beispiel; haus=Haus Übungsblick
+uk_schluessel	kurz	Elif: Schlüssel Pension	wer=Elif Übungsberg; haus=Pension Probe
+uk_schluessel	zwei	Vermerk, dass Bruno den Schlüssel vom Übungsblick hat, und sag ihm, dass mittwochs Müll ist	wer=Bruno Probst-Probe; haus=Haus Übungsblick
+uk_schluessel	fehlt	Der Schlüssel fürs Haus Übungsblick ist ausgegeben, trag das ein	fragt=wer
+uk_miete	mundart	D'Miet für d'Pension Probe isch zahlt, hak se ab	haus=Pension Probe
+uk_miete	mundart	I hob d'Miete vo da Wohnung Modell für Dezember überwiesn, trag's ei	haus=Wohnung Modell; wann=01.12.2026-31.12.2026
+uk_miete	mundart	De Miet för dat Huus Övungsblick es berapp, donn dat als bezahlt	haus=Haus Übungsblick
+uk_miete	mundart	Die Kohle für Januar Übungsblick is raus, kannste als bezahlt buchen	haus=Haus Übungsblick; wann=01.01.2027-31.01.2027
+uk_miete	mundart	Nu, de Pension is bezahlt fürn November, mach ma 'n Haken	haus=Pension Probe; wann=01.11.2026-30.11.2026
+uk_miete	diktat	miete wohnung mo dell als be zahlt ein tragen	haus=Wohnung Modell
+uk_miete	diktat	haus übungs blick dezember miete ist be glichen	haus=Haus Übungsblick; wann=01.12.2026-31.12.2026
+uk_miete	diktat	ähm pension probe zahlung januar ist durch bezahlt setzen	haus=Pension Probe; wann=01.01.2027-31.01.2027
+uk_miete	diktat	die miete für die modell wohnung ist raus gegangen ab haken	haus=Wohnung Modell
+uk_miete	ohnewort	Die 900 fürs Haus Übungsblick sind gestern vom Konto abgegangen	haus=Haus Übungsblick; betrag=900; wann=23.12.2026
+uk_miete	ohnewort	Die Wirtin der Pension Probe hat den Eingang quittiert, da ist nichts mehr offen für Dezember	haus=Pension Probe; wann=01.12.2026-31.12.2026
+uk_miete	ohnewort	Der Dauerauftrag für Wohnung Modell hat diesmal funktioniert, Geld ist beim Vermieter	haus=Wohnung Modell
+uk_miete	ohnewort	Ich habe eben am Onlinebanking die Januarmiete Übungsblick angewiesen und freigegeben	haus=Haus Übungsblick; wann=01.01.2027-31.01.2027
+uk_miete	wenigdeutsch	Pension Probe Geld bezahlt, Miete fertig	haus=Pension Probe
+uk_miete	wenigdeutsch	Ich Miete Wohnung Modell schon zahlen, du Haken machen	haus=Wohnung Modell
+uk_miete	rede	Hallo Wily, kurz für die Unterlagen, unsere Buchhaltung hat heute Vormittag die Miete für das Haus Übungsblick überwiesen, setz sie auf bezahlt	haus=Haus Übungsblick; wann=24.12.2026
+uk_miete	rede	Du, die Mahnung kannst du vergessen, ich habe der Pension Probe das Geld bar in die Hand gedrückt, trag die Miete als erledigt ein	haus=Pension Probe
+uk_miete	kurz	Miete Modell bezahlt	haus=Wohnung Modell
+uk_miete	zwei	Buch die Übungsblick-Miete als bezahlt und zeig mir, welche Häuser noch offen sind	haus=Haus Übungsblick
+uk_miete	fehlt	Die Miete ist überwiesen, trag sie als bezahlt ein	fragt=haus
+uk_problem	mundart	Em Haus Übungsblick goht d'Heizung nemme, meld des	haus=Haus Übungsblick; text=Heizung geht nicht
+uk_problem	mundart	In da Pension Probe rinnt da Wasserhahn, schreib des ois Schadn auf	haus=Pension Probe; text=Wasserhahn tropft
+uk_problem	mundart	En dä Wohnung Modell es dat Finster kapott, donn dat melde	haus=Wohnung Modell; text=Fenster kaputt
+uk_problem	mundart	Im Übungsblick is dat Klo verstopft, mach da ma 'ne Störung auf	haus=Haus Übungsblick; text=Toilette verstopft
+uk_problem	mundart	Nu, in de Pension Probe ham se Schimmel im Bad, det musste melden	haus=Pension Probe; text=Schimmel im Bad
+uk_problem	diktat	problem melden wohnung mo dell herd platte defekt	haus=Wohnung Modell; text=Herdplatte defekt
+uk_problem	diktat	haus übungs blick wasch maschine pumpt nicht ab bitte als mangel ein tragen	haus=Haus Übungsblick; text=Waschmaschine pumpt nicht ab
+uk_problem	diktat	ähm pension probe zimmer zwo das bett ist durch ge brochen	haus=Pension Probe; text=Bett in Zimmer 2 durchgebrochen
+uk_problem	diktat	modell wohnung kein warm wasser seit heute früh	haus=Wohnung Modell; wann=24.12.2026; text=kein Warmwasser
+uk_problem	ohnewort	Die Jungs im Haus Übungsblick sitzen seit gestern ohne Strom in der Küche	haus=Haus Übungsblick; wann=23.12.2026; text=kein Strom in der Küche
+uk_problem	ohnewort	Aus der Decke in der Wohnung Modell tropft es, Eimer steht drunter	haus=Wohnung Modell; text=Wasser tropft aus der Decke
+uk_problem	ohnewort	Arvid sagt, in der Pension Probe lässt sich die Zimmertür nicht mehr abschließen	haus=Pension Probe; text=Zimmertür nicht abschließbar
+uk_problem	ohnewort	Im Haus Übungsblick haben wir Mäuse in der Speisekammer	haus=Haus Übungsblick; text=Mäuse in der Speisekammer
+uk_problem	wenigdeutsch	Wohnung Modell Kühlschrank nix kalt, kaputt	haus=Wohnung Modell; text=Kühlschrank kühlt nicht
+uk_problem	wenigdeutsch	Haus Übungsblick Internet nicht gehen, bitte Problem schreiben	haus=Haus Übungsblick; text=Internet geht nicht
+uk_problem	rede	Hallo Wily, Elif hat mich gerade aus der Pension Probe angerufen, der Rauchmelder piept dauernd ohne Grund, leg dafür bitte eine Meldung an	haus=Pension Probe; text=Rauchmelder piept dauernd
+uk_problem	rede	Du, ich war zur Kontrolle in der Wohnung Modell und der Rollladen ist aus der Führung gerissen, erfass das als Schaden	haus=Wohnung Modell; text=Rollladen aus der Führung
+uk_problem	kurz	Übungsblick: Haustür klemmt	haus=Haus Übungsblick; text=Haustür klemmt
+uk_problem	zwei	Melde für die Pension Probe eine kaputte Lampe und bestell mir zwei Handlampen dazu	haus=Pension Probe; text=Lampe kaputt
+uk_problem	fehlt	Bei uns ist die Heizung ausgefallen, mach eine Meldung	fragt=haus
+uk_bewohner	mundart	Schreib de Leit im Haus Übungsblick, dass se s'Licht ausmache solle	haus=Haus Übungsblick; text=Licht ausmachen
+uk_bewohner	mundart	Sog de Bewohner vo da Pension Probe, dass morgn da Kaminkehrer kimmt	haus=Pension Probe; wann=25.12.2026; text=Schornsteinfeger kommt
+uk_bewohner	mundart	Scheck dä Lück en dä Wohnung Modell: Müll räusstelle nit verjesse	haus=Wohnung Modell; text=Müll rausstellen nicht vergessen
+uk_bewohner	mundart	Sach den Leuten im Übungsblick, die solln die Schuhe nich im Flur liegen lassen	haus=Haus Übungsblick; text=Schuhe nicht im Flur
+uk_bewohner	mundart	Nu schreib den Pensionsleuten in Probe, det Wasser is Montag früh abjestellt	haus=Pension Probe; wann=28.12.2026; text=Wasser Montag früh abgestellt
+uk_bewohner	diktat	nachricht an alle be wohner wohnung mo dell heizung wird dienstag ge wartet	haus=Wohnung Modell; wann=29.12.2026; text=Heizungswartung
+uk_bewohner	diktat	schreib den leuten in haus übungs blick ab zwei und zwanzig uhr ruhe	haus=Haus Übungsblick; text=ab 22 Uhr Ruhe
+uk_bewohner	diktat	ähm an die pension probe bewohner nach richt bitte zimmer räumen bis zehn	haus=Pension Probe; text=Zimmer bis 10 Uhr räumen
+uk_bewohner	diktat	sag denen in der modell wohnung die park karten liegen im büro	haus=Wohnung Modell; text=Parkkarten liegen im Büro
+uk_bewohner	ohnewort	Wer im Haus Übungsblick wohnt, muss wissen, dass über Neujahr keine Reinigung kommt	haus=Haus Übungsblick; wann=01.01.2027; text=über Neujahr keine Reinigung
+uk_bewohner	ohnewort	Die Nachbarn haben sich beschwert, alle in der Wohnung Modell sollen abends leiser sein	haus=Wohnung Modell; text=abends leiser sein
+uk_bewohner	ohnewort	Keiner in der Pension Probe weiß bisher, dass sich der Türcode geändert hat	haus=Pension Probe; text=Türcode geändert
+uk_bewohner	ohnewort	Im Übungsblick sollten alle erfahren, dass am Mittwoch jemand die Zähler abliest und reinmuss	haus=Haus Übungsblick; wann=30.12.2026; text=Zählerablesung
+uk_bewohner	wenigdeutsch	Alle Leute Pension Probe, du sagen: Küche sauber machen	haus=Pension Probe; text=Küche sauber machen
+uk_bewohner	wenigdeutsch	Nachricht Wohnung Modell Kollegen: Handwerker heute nicht kommt	haus=Wohnung Modell; wann=24.12.2026; text=Handwerker kommt heute nicht
+uk_bewohner	rede	Hallo Wily, der Vermieter hat eben angerufen, gib bitte allen Bewohnern vom Haus Übungsblick weiter, dass sie die Fenster nachts schließen sollen	haus=Haus Übungsblick; text=Fenster nachts schließen
+uk_bewohner	rede	Du, wünsch doch bitte den Kolleginnen und Kollegen, die gerade in der Pension Probe wohnen, per Nachricht schöne Feiertage von uns	haus=Pension Probe; text=schöne Feiertage
+uk_bewohner	kurz	Modell-Bewohner: bitte lüften	haus=Wohnung Modell; text=bitte lüften
+uk_bewohner	zwei	Schreib den Übungsblick-Bewohnern, dass neue Bettwäsche da ist, und notier die Lieferung beim Haus	haus=Haus Übungsblick; text=neue Bettwäsche ist da
+uk_bewohner	fehlt	Schick den Bewohnern eine Nachricht, dass morgen der Strom kurz weg ist	fragt=haus
+uk_einzug	mundart	Dr Arvid kommt erscht am Mittwoch ins Haus Übungsblick, net am Montag, schieb da Eizug	wer=Arvid Brachfeld; haus=Haus Übungsblick; wann=30.12.2026
+uk_einzug	mundart	Da Joris ziagt erst am 4. Januar ei, vaschiab des	wer=Joris Fernbach; wann=04.01.2027
+uk_einzug	mundart	Dä Piet trick eets Diensdaach en de Wohnung Modell en, donn dat verschiebe	wer=Piet Entwurf; haus=Wohnung Modell; wann=29.12.2026
+uk_einzug	mundart	Der Sverre reist später an, sein Einzug muss auf den Zweiten, hau dat um	wer=Sverre Morgental; wann=02.01.2027
+uk_einzug	mundart	Nu, de Cleo kommt 'ne Woche später, Einzug nich am 28. sondern am 4.	wer=Cleo Musterfeld; wann=04.01.2027
+uk_einzug	diktat	ver schieb den einzug von dario bei spiel auf den drei sigsten	wer=Dario Beispiel; wann=30.12.2026
+uk_einzug	diktat	einzug elif übungs berg pension probe erst ab fünften ersten	wer=Elif Übungsberg; haus=Pension Probe; wann=05.01.2027
+uk_einzug	diktat	ähm bruno sein einzugs termin nach hinten auf über morgen	wer=Bruno Probst-Probe; wann=26.12.2026
+uk_einzug	diktat	linus kommt später ein zug neu am ein und dreißigsten zwölften	wer=Linus Tannreich; wann=31.12.2026
+uk_einzug	ohnewort	Alba sitzt noch bei der Familie fest und steht frühestens am 3. Januar mit dem Koffer vor dem Übungsblick	wer=Alba Testmann; haus=Haus Übungsblick; wann=03.01.2027
+uk_einzug	ohnewort	Ennos Zug fällt aus, statt heute wird er erst morgen sein Zimmer beziehen	wer=Enno Sandmark; wann=25.12.2026
+uk_einzug	ohnewort	Arvid hat Grippe und bezieht das Quartier nicht wie gebucht, sondern eine Woche nach dem 28.	wer=Arvid Brachfeld; wann=04.01.2027
+uk_einzug	ohnewort	Die Pension braucht für Joris ein neues Anreisedatum, er fängt erst am 11. Januar an zu wohnen	wer=Joris Fernbach; wann=11.01.2027
+uk_einzug	wenigdeutsch	Piet kommen später Haus, nicht Montag, Freitag erst	wer=Piet Entwurf; wann=01.01.2027
+uk_einzug	wenigdeutsch	Sverre Einzug andere Tag, jetzt 29.	wer=Sverre Morgental; wann=29.12.2026
+uk_einzug	rede	Hallo Wily, Cleo hat angerufen, die Prüfung wurde verlegt, deshalb bitte Cleos Einzug in die Pension Probe auf den 7. Januar schieben	wer=Cleo Musterfeld; haus=Pension Probe; wann=07.01.2027
+uk_einzug	rede	Du, der Dario schafft es wegen des Umzugs daheim nicht rechtzeitig, setz seinen Einzugstag in der Wohnung Modell auf Donnerstag nächste Woche	wer=Dario Beispiel; haus=Wohnung Modell; wann=31.12.2026
+uk_einzug	kurz	Elifs Einzug: 6.1.	wer=Elif Übungsberg; wann=06.01.2027
+uk_einzug	zwei	Schieb Brunos Einzug auf den 30.12. und sag der Pension Bescheid	wer=Bruno Probst-Probe; wann=30.12.2026
+uk_einzug	fehlt	Linus zieht später ein, ändere das bitte	fragt=wann
+fg_neu	mundart	Mach a Fahrt nach Modellingen am Montag, dr Arvid fährt	ort=Modellingen Hbf; wann=28.12.2026; wer=Arvid Brachfeld
+fg_neu	mundart	Leg ma oa Fuhr nach Beispielhausen o, am Dienstag, mim Joris am Steier	ort=Beispielhausen Bf; wann=29.12.2026; wer=Joris Fernbach
+fg_neu	mundart	Maach en neu Fahrt noh Probeheim för Meddwoch, dä Piet fährt	ort=Probeheim Strecke; wann=30.12.2026; wer=Piet Entwurf
+fg_neu	mundart	Setz ma 'ne Tour nach Übungstal für morgen auf, Cleo kutschiert	ort=Übungstal Tunnel; wann=25.12.2026; wer=Cleo Musterfeld
+fg_neu	mundart	Nu plan ma 'ne Fuhre nach Testdorf am Vierten, mit'm Kleinwagen 7	ort=Testdorf BÜ; wann=04.01.2027; wagen=Kleinwagen 7
+fg_neu	diktat	neue fahrt nach muster stadt am neun und zwanzigsten fahrer dario	ort=Musterstadt Gbf; wann=29.12.2026; wer=Dario Beispiel
+fg_neu	diktat	fahrt an legen test dorf donners tag ein und dreißigster bus sechs	ort=Testdorf BÜ; wann=31.12.2026; wagen=Bus 6
+fg_neu	diktat	ähm wir brauchen ne fahrt modellingen montag früh um fünf sverre fährt die	ort=Modellingen Hbf; wann=28.12.2026; wer=Sverre Morgental
+fg_neu	diktat	kombi drei fährt morgen nach probe heim bitte als fahrt ein stellen	wagen=Kombi 3; ort=Probeheim Strecke; wann=25.12.2026
+fg_neu	ohnewort	Am Mittwoch müssen Leute nach Beispielhausen, Elif setzt sich ans Steuer, es steht noch nichts im Plan	ort=Beispielhausen Bf; wann=30.12.2026; wer=Elif Übungsberg
+fg_neu	ohnewort	Für die Nachtschicht am 2. Januar in Übungstal gibt es noch keine Mitfahrgelegenheit, Bruno übernimmt den Bus 5	ort=Übungstal Tunnel; wann=02.01.2027; wer=Bruno Probst-Probe; wagen=Bus 5
+fg_neu	ohnewort	Linus nimmt am Montag den Kombi 4 Richtung Musterstadt, andere können sich dranhängen, sobald das drinsteht	wer=Linus Tannreich; wann=28.12.2026; wagen=Kombi 4; ort=Musterstadt Gbf
+fg_neu	ohnewort	Alba fährt Dienstag sowieso raus nach Testdorf, das sollte als Fahrt sichtbar sein	wer=Alba Testmann; wann=29.12.2026; ort=Testdorf BÜ
+fg_neu	wenigdeutsch	Morgen Auto nach Modellingen, Fahrer Enno, du neu machen	ort=Modellingen Hbf; wann=25.12.2026; wer=Enno Sandmark
+fg_neu	wenigdeutsch	Montag Probeheim fahren, ich brauchen Fahrt in App, Arvid Fahrer	ort=Probeheim Strecke; wann=28.12.2026; wer=Arvid Brachfeld
+fg_neu	rede	Hallo Wily, der Kunde hat kurzfristig eine Zusatzschicht bestellt, leg bitte für Samstag eine Fahrt nach Beispielhausen an, Joris fährt	ort=Beispielhausen Bf; wann=26.12.2026; wer=Joris Fernbach
+fg_neu	rede	Du, damit die drei Neuen nicht wieder mit dem Zug müssen, richte am Dienstag eine Fahrt zum Übungstal ein, mit Kastenwagen 2	ort=Übungstal Tunnel; wann=29.12.2026; wagen=Kastenwagen 2
+fg_neu	kurz	Neue Fahrt Testdorf, Montag	ort=Testdorf BÜ; wann=28.12.2026
+fg_neu	zwei	Erstell für den 30. eine Fahrt nach Musterstadt mit Piet am Steuer und erinnere ihn ans Tanken	ort=Musterstadt Gbf; wann=30.12.2026; wer=Piet Entwurf
+fg_neu	fehlt	Leg mal eine Fahrt nach Modellingen an, Sverre fährt	fragt=wann
+fg_verspaetung	mundart	Mir kommet mit dr Fahrt nach Testdorf a Viertelstond später, gib des durch	ort=Testdorf BÜ; menge=15
+fg_verspaetung	mundart	De Fuhr nach Modellingen hod heit a hoibe Stund Verspätung, mir steckn im Stau	ort=Modellingen Hbf; wann=24.12.2026; menge=30
+fg_verspaetung	mundart	Mer hänge op dä Autobahn, noh Probeheim wede mer zehn Minutte späder	ort=Probeheim Strecke; menge=10
+fg_verspaetung	mundart	Die Tour nach Übungstal kommt zwanzig Minuten zu spät, meld dat ma	ort=Übungstal Tunnel; menge=20
+fg_verspaetung	mundart	Nu, de Beispielhausen-Fahrt braucht heute 45 Minuten länger, sach det weiter	ort=Beispielhausen Bf; wann=24.12.2026; menge=45
+fg_verspaetung	diktat	verspätung fahrt muster stadt fünf und zwanzig minuten	ort=Musterstadt Gbf; menge=25
+fg_verspaetung	diktat	wir sind zu spät nach test dorf un gefähr vierzig minuten stau	ort=Testdorf BÜ; menge=40
+fg_verspaetung	diktat	ähm fahrt modellingen verspätet sich um ne stunde unfall vor uns	ort=Modellingen Hbf; menge=60
+fg_verspaetung	diktat	kombi vier nach probe heim kommt fünfzehn minuten später an	wagen=Kombi 4; ort=Probeheim Strecke; menge=15
+fg_verspaetung	ohnewort	Glatteis, wir schleichen, vor halb acht statt sieben sind wir nicht in Beispielhausen	ort=Beispielhausen Bf; menge=30
+fg_verspaetung	ohnewort	Die Schranke unterwegs ist ewig zu, nach Übungstal wird das gut zehn Minuten später	ort=Übungstal Tunnel; menge=10
+fg_verspaetung	ohnewort	Sverre musste noch tanken, der Wagen Richtung Musterstadt trudelt erst 20 Minuten nach Plan ein	wer=Sverre Morgental; ort=Musterstadt Gbf; menge=20
+fg_verspaetung	ohnewort	Vollsperrung auf der Umgehung, die Leute nach Testdorf werden heute eine halbe Stunde hinterherhinken	ort=Testdorf BÜ; wann=24.12.2026; menge=30
+fg_verspaetung	wenigdeutsch	Stau groß, Auto Modellingen spät, 35 Minuten	ort=Modellingen Hbf; menge=35
+fg_verspaetung	wenigdeutsch	Wir Probeheim nicht pünktlich, Reifen Problem, halbe Stunde später	ort=Probeheim Strecke; menge=30
+fg_verspaetung	rede	Hallo Wily, ich sitz gerade im Bus 6 Richtung Übungstal und wir stehen seit Ewigkeiten, melde bitte fünfzig Minuten Verzug für unsere Fahrt	wagen=Bus 6; ort=Übungstal Tunnel; menge=50
+fg_verspaetung	rede	Du, der Dario hat mich angerufen, wegen Schneefall kommen die nach Beispielhausen erst etwa eine Viertelstunde nach Plan an, gib das weiter	wer=Dario Beispiel; ort=Beispielhausen Bf; menge=15
+fg_verspaetung	kurz	Musterstadt-Fahrt 10 Minuten später	ort=Musterstadt Gbf; menge=10
+fg_verspaetung	zwei	Meld zwanzig Minuten Verspätung für die Testdorf-Fahrt und ruf mir die Nummer vom Bauleiter auf	ort=Testdorf BÜ; menge=20
+fg_verspaetung	fehlt	Unsere Fahrt nach Modellingen verspätet sich, sag Bescheid	fragt=menge
+fg_versatz	mundart	Mir fahret am Montag nach Testdorf erscht a halbe Stond später los, verschieb des	ort=Testdorf BÜ; wann=28.12.2026; menge=+30
+fg_versatz	mundart	D'Abfahrt nach Modellingen am Dienstag ziag ma um a Viertelstund vor	ort=Modellingen Hbf; wann=29.12.2026; menge=-15
+fg_versatz	mundart	Scheev de Afahrt noh Probeheim am Meddwoch en Stund noh hinge	ort=Probeheim Strecke; wann=30.12.2026; menge=+60
+fg_versatz	mundart	Morgen nach Übungstal fahrn wa zwanzig Minuten früher ab, stell dat um	ort=Übungstal Tunnel; wann=25.12.2026; menge=-20
+fg_versatz	mundart	Nu, de Abfahrt Richtung Beispielhausen am 4. soll 45 Minuten später sein	ort=Beispielhausen Bf; wann=04.01.2027; menge=+45
+fg_versatz	diktat	ab fahrt muster stadt am acht und zwanzigsten dreißig minuten später	ort=Musterstadt Gbf; wann=28.12.2026; menge=+30
+fg_versatz	diktat	verschieb die ab fahrt test dorf morgen um eine viertel stunde nach vorn	ort=Testdorf BÜ; wann=25.12.2026; menge=-15
+fg_versatz	diktat	ähm montag modellingen los fahren zehn minuten später also abfahrt ändern	ort=Modellingen Hbf; wann=28.12.2026; menge=+10
+fg_versatz	diktat	probe heim dienstag ab fahrt eine halbe stunde früher	ort=Probeheim Strecke; wann=29.12.2026; menge=-30
+fg_versatz	ohnewort	Die Sperrpause in Übungstal beginnt am Montag eine Stunde später, dann brauchen wir auch erst eine Stunde später loszufahren	ort=Übungstal Tunnel; wann=28.12.2026; menge=+60
+fg_versatz	ohnewort	Schichtbeginn Beispielhausen wurde am 30. vorgezogen, die Truppe muss 30 Minuten eher vom Hof	ort=Beispielhausen Bf; wann=30.12.2026; menge=-30
+fg_versatz	ohnewort	Um sechs am Dienstag Richtung Musterstadt ist den Leuten zu früh, halb sieben reicht	ort=Musterstadt Gbf; wann=29.12.2026; menge=+30
+fg_versatz	ohnewort	Wegen Frühbesprechung sollen die nach Testdorf am 31. erst 20 Minuten nach der geplanten Zeit starten	ort=Testdorf BÜ; wann=31.12.2026; menge=+20
+fg_versatz	wenigdeutsch	Montag Modellingen Auto fahren später, halbe Stunde, bitte Plan ändern	ort=Modellingen Hbf; wann=28.12.2026; menge=+30
+fg_versatz	wenigdeutsch	Abfahrt Probeheim Mittwoch früher 15 Minuten, du machen	ort=Probeheim Strecke; wann=30.12.2026; menge=-15
+fg_versatz	rede	Hallo Wily, der Bauleiter hat angerufen, die Arbeiten fangen später an, leg bitte die Abfahrt nach Übungstal am Dienstag 45 Minuten nach hinten	ort=Übungstal Tunnel; wann=29.12.2026; menge=+45
+fg_versatz	rede	Du, weil auf der Strecke jetzt eine Baustelle ist, sollen die am Montag nach Beispielhausen schon eine Viertelstunde eher aufbrechen	ort=Beispielhausen Bf; wann=28.12.2026; menge=-15
+fg_versatz	kurz	Musterstadt Montag später, 20min	ort=Musterstadt Gbf; wann=28.12.2026; menge=+20
+fg_versatz	zwei	Rück die Abfahrt nach Testdorf am 29. um eine halbe Stunde nach hinten und sag den Mitfahrern Bescheid	ort=Testdorf BÜ; wann=29.12.2026; menge=+30
+fg_versatz	fehlt	Die Abfahrt nach Modellingen am Montag soll später sein, verschieb die	fragt=menge
+fg_treffpunkt_alle	mundart	Ab Montag treffet mir uns alle am Lager, änder da Treffpunkt	wann=28.12.2026; text=Lager
+fg_treffpunkt_alle	mundart	Fir olle Fahrtn ab Jänner is da Treffpunkt da Parkplatz beim Baumarkt	wann=01.01.2027; text=Parkplatz beim Baumarkt
+fg_treffpunkt_alle	mundart	Vun morje aan es dä Treffpunk för all am Büro, donn dat ändere	wann=25.12.2026; text=Büro
+fg_treffpunkt_alle	mundart	Ab'm 4. sammeln wa uns alle anne Tanke am Ring, stell den Treffpunkt um	wann=04.01.2027; text=Tankstelle am Ring
+fg_treffpunkt_alle	mundart	Nu, ab Dienstag is Treff für alle hintern Bahnhof Modellingen	wann=29.12.2026; text=hinter dem Bahnhof Modellingen
+fg_treffpunkt_alle	diktat	treff punkt für alle ab acht und zwanzigsten auf hof haupt tor	wann=28.12.2026; text=Hoftor
+fg_treffpunkt_alle	diktat	alle fahrten ab neuem jahr neuer treff punkt p und r platz nord	wann=01.01.2027; text=P+R Platz Nord
+fg_treffpunkt_alle	diktat	ähm setz den treffpunkt bei sämtlichen fahrten ab montag auf bus halte stelle lager straße	wann=28.12.2026; text=Bushaltestelle Lagerstraße
+fg_treffpunkt_alle	diktat	ab über morgen treffen sich alle am container platz	wann=26.12.2026; text=Containerplatz
+fg_treffpunkt_alle	ohnewort	Der alte Sammelplatz ist ab dem 28. gesperrt, jeder Mitfahrer muss dann zum Rathausparkplatz	wann=28.12.2026; text=Rathausparkplatz
+fg_treffpunkt_alle	ohnewort	Vor dem Büro darf ab Januar keiner mehr parken, gesammelt wird für sämtliche Touren an der Halle Zwei	wann=01.01.2027; text=Halle Zwei
+fg_treffpunkt_alle	ohnewort	Wir ziehen um, ab dem 11. Januar startet jede Fahrgemeinschaft am neuen Lager Industriestraße	wann=11.01.2027; text=neues Lager Industriestraße
+fg_treffpunkt_alle	ohnewort	Damit nicht jeder woanders wartet: ab morgen gilt für alle der Kiosk am Güterbahnhof	wann=25.12.2026; text=Kiosk am Güterbahnhof
+fg_treffpunkt_alle	wenigdeutsch	Alle Fahrten neuer Treffen Platz: Supermarkt, ab Montag	wann=28.12.2026; text=Supermarkt
+fg_treffpunkt_alle	wenigdeutsch	Ab 1. Januar alle Leute warten bei Werkstatt, du Treffpunkt ändern	wann=01.01.2027; text=Werkstatt
+fg_treffpunkt_alle	rede	Hallo Wily, die Stadt reißt bei uns die Straße auf, deshalb leg den Treffpunkt aller Fahrten ab Mittwoch bitte auf den Sportplatz	wann=30.12.2026; text=Sportplatz
+fg_treffpunkt_alle	rede	Du, ich habe mit den Teamleitern gesprochen, einheitlich für jede Mitfahrt gilt ab dem 4. Januar der Hintereingang vom Lager, trag das ein	wann=04.01.2027; text=Hintereingang Lager
+fg_treffpunkt_alle	kurz	Treffpunkt alle: Lagerhof, Montag	wann=28.12.2026; text=Lagerhof
+fg_treffpunkt_alle	zwei	Stell für alle ab dem 29. den Treffpunkt auf Parkdeck Ost und schick ihnen eine Nachricht	wann=29.12.2026; text=Parkdeck Ost
+fg_treffpunkt_alle	fehlt	Der Treffpunkt für alle soll ab Montag woanders sein, änder das	fragt=text
+fg_wagen	mundart	Nach Testdorf am Montag nemmet se de Bus 6 statt dem andre	ort=Testdorf BÜ; wann=28.12.2026; wagen=Bus 6
+fg_wagen	mundart	De Fuhr nach Modellingen am Dienstag kriagt den Kombi 3	ort=Modellingen Hbf; wann=29.12.2026; wagen=Kombi 3
+fg_wagen	mundart	För de Fahrt noh Probeheim morje nemm dä Kastewage 2	ort=Probeheim Strecke; wann=25.12.2026; wagen=Kastenwagen 2
+fg_wagen	mundart	Tausch ma die Karre für Übungstal, da muss der Bus 5 hin	ort=Übungstal Tunnel; wagen=Bus 5
+fg_wagen	mundart	Nu, die nach Beispielhausen am Mittwoch solln mit'm Kleinwagen 7 fahrn statt wie jeplant	ort=Beispielhausen Bf; wann=30.12.2026; wagen=Kleinwagen 7
+fg_wagen	diktat	fahrt muster stadt montag auf kombi vier um buchen	ort=Musterstadt Gbf; wann=28.12.2026; wagen=Kombi 4
+fg_wagen	diktat	bei der test dorf tour kast den wagen eins statt bus fünf	ort=Testdorf BÜ; wagen=Kastenwagen 1
+fg_wagen	diktat	ähm anderes auto für modellingen am dreißigsten nimm klein wagen acht	ort=Modellingen Hbf; wann=30.12.2026; wagen=Kleinwagen 8
+fg_wagen	diktat	probe heim dienstag fahr zeug wechseln auf kombi drei	ort=Probeheim Strecke; wann=29.12.2026; wagen=Kombi 3
+fg_wagen	ohnewort	Der Kastenwagen 1 steht in der Werkstatt, die Übungstal-Fahrt am Montag läuft darum mit dem Kastenwagen 2	ort=Übungstal Tunnel; wann=28.12.2026; wagen=Kastenwagen 2
+fg_wagen	ohnewort	Für Beispielhausen am Dienstag sind es neun Leute, der Kombi reicht nicht, es wird der Bus 6	ort=Beispielhausen Bf; wann=29.12.2026; wagen=Bus 6
+fg_wagen	ohnewort	Am 31. nach Musterstadt genügt der Kleinwagen 7, es fahren eh nur zwei	ort=Musterstadt Gbf; wann=31.12.2026; wagen=Kleinwagen 7
+fg_wagen	ohnewort	XX-UE 103 hat Winterreifen, XX-UE 102 nicht, also soll Testdorf morgen den mit den Reifen bekommen	ort=Testdorf BÜ; wann=25.12.2026; wagen=Kombi 4
+fg_wagen	wenigdeutsch	Modellingen Montag anderes Auto, Bus 5 bitte	ort=Modellingen Hbf; wann=28.12.2026; wagen=Bus 5
+fg_wagen	wenigdeutsch	Kombi kaputt, Probeheim Fahrt jetzt Kastenwagen 1	ort=Probeheim Strecke; wagen=Kastenwagen 1
+fg_wagen	rede	Hallo Wily, die Werkstatt hat eben angerufen, der Bus wird nicht fertig, gib der Fahrt nach Übungstal am Mittwoch bitte den Kombi 4	ort=Übungstal Tunnel; wann=30.12.2026; wagen=Kombi 4
+fg_wagen	rede	Du, der Joris braucht hinten Platz für die Absperrgitter, stell die Beispielhausen-Fahrt am Montag deshalb auf den Kastenwagen 2 um	ort=Beispielhausen Bf; wann=28.12.2026; wagen=Kastenwagen 2
+fg_wagen	kurz	Musterstadt: Bus 6 nehmen	ort=Musterstadt Gbf; wagen=Bus 6
+fg_wagen	zwei	Buch die Testdorf-Fahrt am 29. auf den Bus 5 um und informier den Fahrer	ort=Testdorf BÜ; wann=29.12.2026; wagen=Bus 5
+fg_wagen	fehlt	Die Fahrt nach Modellingen am Montag braucht ein anderes Auto, tausch das	fragt=wagen
+fg_voll	mundart	S'Auto nach Testdorf am Montag isch voll, do passt koiner mehr nei	ort=Testdorf BÜ; wann=28.12.2026
+fg_voll	mundart	Da Wogn nach Modellingen am Dienstag is gstopft voi, sperr den	ort=Modellingen Hbf; wann=29.12.2026
+fg_voll	mundart	En dä Waare noh Probeheim morje jeiht kein Muus mieh eren	ort=Probeheim Strecke; wann=25.12.2026
+fg_voll	mundart	Die Kiste nach Übungstal is proppenvoll, keinen mehr draufbuchen	ort=Übungstal Tunnel
+fg_voll	mundart	Nu, im Auto nach Beispielhausen is keen Platz mehr, Mittwoch jedenfalls	ort=Beispielhausen Bf; wann=30.12.2026
+fg_voll	diktat	das auto nach muster stadt ist aus gebucht montag	ort=Musterstadt Gbf; wann=28.12.2026
+fg_voll	diktat	fahrt test dorf morgen voll markieren	ort=Testdorf BÜ; wann=25.12.2026
+fg_voll	diktat	ähm bei der modellingen fahrt am dreißigsten sind alle sitze be legt	ort=Modellingen Hbf; wann=30.12.2026
+fg_voll	diktat	kombi drei nach probe heim kein platz mehr frei	wagen=Kombi 3; ort=Probeheim Strecke
+fg_voll	ohnewort	Mit den Rottenwarngeräten auf der Rückbank kann beim Auto nach Übungstal am Montag niemand mehr zusteigen	ort=Übungstal Tunnel; wann=28.12.2026
+fg_voll	ohnewort	Im Bus 5 Richtung Beispielhausen sitzen schon alle neun, bitte keine weiteren Anfragen annehmen	wagen=Bus 5; ort=Beispielhausen Bf
+fg_voll	ohnewort	Sverre hat nach Musterstadt am 29. den letzten Sitz vergeben	wer=Sverre Morgental; ort=Musterstadt Gbf; wann=29.12.2026
+fg_voll	ohnewort	Für Testdorf am 31. braucht keiner mehr fragen, die Bude ist randvoll mit Leuten und Gepäck	ort=Testdorf BÜ; wann=31.12.2026
+fg_voll	wenigdeutsch	Auto Modellingen voll, keine Platz Montag	ort=Modellingen Hbf; wann=28.12.2026
+fg_voll	wenigdeutsch	Probeheim Fahrt fünf Leute schon, fertig, mehr nicht gehen	ort=Probeheim Strecke
+fg_voll	rede	Hallo Wily, ich habe gerade nachgezählt, im Wagen nach Übungstal am Dienstag ist wirklich jeder Platz weg, setz ihn bitte auf voll	ort=Übungstal Tunnel; wann=29.12.2026
+fg_voll	rede	Du, sag nicht noch jemandem, er könne mit, das Fahrzeug nach Beispielhausen morgen ist komplett besetzt, kennzeichne das	ort=Beispielhausen Bf; wann=25.12.2026
+fg_voll	kurz	Musterstadt-Auto dicht	ort=Musterstadt Gbf
+fg_voll	zwei	Markier den Wagen nach Testdorf am Montag als voll und such für Elif was anderes	ort=Testdorf BÜ; wann=28.12.2026
+fg_voll	fehlt	Unser Auto ist voll, trag das ein	fragt=ort
+fg_mitnehmen	mundart	Dr Arvid braucht am Montag a Mitfahrglegaheit nach Testdorf, guck wer'n mitnimmt	wer=Arvid Brachfeld; ort=Testdorf BÜ; wann=28.12.2026
+fg_mitnehmen	mundart	Wer konn denn d'Alba am Dienstag nach Modellingen mitnehma, schau amoi und frog ume	wer=Alba Testmann; ort=Modellingen Hbf; wann=29.12.2026
+fg_mitnehmen	mundart	Find ma eenen, der den Piet morgen nach Probeheim mitschleppt	wer=Piet Entwurf; ort=Probeheim Strecke; wann=25.12.2026
+fg_mitnehmen	mundart	Dä Cleo steiht ohne Waare do, söök ene, dä et noh Übungstal metnimmp	wer=Cleo Musterfeld; ort=Übungstal Tunnel
+fg_mitnehmen	mundart	Nu, de Dario muss Mittwoch nach Beispielhausen und hat nüscht zum Mitfahrn, treib ma wen uff	wer=Dario Beispiel; ort=Beispielhausen Bf; wann=30.12.2026
+fg_mitnehmen	diktat	such eine mit fahrt für joris nach muster stadt montag	wer=Joris Fernbach; ort=Musterstadt Gbf; wann=28.12.2026
+fg_mitnehmen	diktat	elif braucht platz nach test dorf morgen wer nimmt sie mit	wer=Elif Übungsberg; ort=Testdorf BÜ; wann=25.12.2026
+fg_mitnehmen	diktat	ähm sver re muss mit genommen werden modellingen am dreißigsten	wer=Sverre Morgental; ort=Modellingen Hbf; wann=30.12.2026
+fg_mitnehmen	diktat	organisier für bruno ne mit fahr gelegenheit probe heim dienstag	wer=Bruno Probst-Probe; ort=Probeheim Strecke; wann=29.12.2026
+fg_mitnehmen	ohnewort	Linus hat seinen Führerschein gerade nicht und muss trotzdem am Montag in Übungstal stehen	wer=Linus Tannreich; ort=Übungstal Tunnel; wann=28.12.2026
+fg_mitnehmen	ohnewort	Bei Enno springt die Karre nicht an, für Beispielhausen morgen fehlt ihm ein Sitzplatz bei jemandem	wer=Enno Sandmark; ort=Beispielhausen Bf; wann=25.12.2026
+fg_mitnehmen	ohnewort	Arvid weiß nicht, wie er am 31. nach Musterstadt kommen soll, irgendwer wird doch Platz haben	wer=Arvid Brachfeld; ort=Musterstadt Gbf; wann=31.12.2026
+fg_mitnehmen	ohnewort	Alba kommt ohne Auto vom Wohnort nicht zum Testdorfer Übergang am Dienstag	wer=Alba Testmann; ort=Testdorf BÜ; wann=29.12.2026
+fg_mitnehmen	wenigdeutsch	Piet kein Auto, Montag Modellingen, wer mitnehmen, du suchen	wer=Piet Entwurf; ort=Modellingen Hbf; wann=28.12.2026
+fg_mitnehmen	wenigdeutsch	Ich brauchen Fahrer für Cleo nach Probeheim morgen	wer=Cleo Musterfeld; ort=Probeheim Strecke; wann=25.12.2026
+fg_mitnehmen	rede	Hallo Wily, der Dario hat mich eben ganz verzweifelt angerufen, kein Zug am Montag, schau bitte, bei wem er nach Übungstal mitfahren kann	wer=Dario Beispiel; ort=Übungstal Tunnel; wann=28.12.2026
+fg_mitnehmen	rede	Du, wir haben die Neue spontan eingeteilt, kümmere dich darum, dass jemand Elif am Mittwoch nach Beispielhausen im Auto mitnimmt	wer=Elif Übungsberg; ort=Beispielhausen Bf; wann=30.12.2026
+fg_mitnehmen	kurz	Mitfahrt für Joris gesucht	wer=Joris Fernbach
+fg_mitnehmen	zwei	Such Sverre einen Platz nach Musterstadt am 29. und gib ihm dann die Abfahrtszeit durch	wer=Sverre Morgental; ort=Musterstadt Gbf; wann=29.12.2026
+fg_mitnehmen	fehlt	Bruno muss irgendwo mitfahren, such ihm wen	fragt=ort
+fg_stopp	mundart	Sag de Mitfahrer nach Testdorf am Montag, mir haltet kurz beim Bäcker	ort=Testdorf BÜ; wann=28.12.2026; text=kurzer Halt beim Bäcker
+fg_stopp	mundart	De wo nach Modellingen mitfahrn, soin wissen, dass ma an da Tankstell stehnbleibn	ort=Modellingen Hbf; text=Halt an der Tankstelle
+fg_stopp	mundart	Gib dä Lück em Waare noh Probeheim Bescheid, mer halde noch am Lager	ort=Probeheim Strecke; text=Halt am Lager
+fg_stopp	mundart	Sach den Mitfahrern Richtung Übungstal, wir machen 'n Abstecher zum Baumarkt	ort=Übungstal Tunnel; text=Zwischenstopp Baumarkt
+fg_stopp	mundart	Nu, die nach Beispielhausen solln wissen, det wir morgen noch beim Metzger ranfahrn	ort=Beispielhausen Bf; wann=25.12.2026; text=Halt beim Metzger
+fg_stopp	diktat	zwischen stopp an die mit fahrer muster stadt montag wir holen material am depot	ort=Musterstadt Gbf; wann=28.12.2026; text=Halt am Depot für Material
+fg_stopp	diktat	sag den leuten im auto test dorf es gibt einen halt an der rast stätte	ort=Testdorf BÜ; text=Halt an der Raststätte
+fg_stopp	diktat	ähm modellingen dienstag mit fahrern mit teilen kurzer stop bei der post	ort=Modellingen Hbf; wann=29.12.2026; text=kurzer Halt bei der Post
+fg_stopp	diktat	info an probe heim mit fahrer wir halten unter wegs zum tanken	ort=Probeheim Strecke; text=Tankstopp
+fg_stopp	ohnewort	Auf dem Weg nach Übungstal am 30. müssen noch Warnleuchten aus dem Lager mit, die Mitfahrenden sollen sich auf den Umweg einstellen	ort=Übungstal Tunnel; wann=30.12.2026; text=Umweg übers Lager wegen Warnleuchten
+fg_stopp	ohnewort	Wer mit nach Beispielhausen fährt, sollte wissen, dass Elif zwischendurch zehn Minuten an der Apotheke steht	ort=Beispielhausen Bf; text=10 Minuten Halt an der Apotheke
+fg_stopp	ohnewort	Die im Auto Richtung Musterstadt werden sich wundern, wenn wir in Testdorf abbiegen um die Baken abzuladen, kündige das an	ort=Musterstadt Gbf; text=Halt in Testdorf zum Abladen der Baken
+fg_stopp	ohnewort	Frühstückspause unterwegs nach Testdorf am 31., damit keiner vorher daheim essen muss	ort=Testdorf BÜ; wann=31.12.2026; text=Frühstückspause unterwegs
+fg_stopp	wenigdeutsch	Sagen alle im Auto Modellingen: wir Stopp bei Werkstatt	ort=Modellingen Hbf; text=Stopp bei Werkstatt
+fg_stopp	wenigdeutsch	Probeheim Mitfahrer Nachricht, unterwegs Pause Geld Automat	ort=Probeheim Strecke; text=Halt am Geldautomaten
+fg_stopp	rede	Hallo Wily, ich muss auf der Fahrt nach Übungstal morgen früh noch die Schlüssel abholen, sag den Mitfahrern, dass wir deshalb kurz anhalten	ort=Übungstal Tunnel; wann=25.12.2026; text=kurzer Halt zum Schlüsselabholen
+fg_stopp	rede	Du, damit keiner meckert, schreib den Leuten, die am Dienstag mit nach Beispielhausen fahren, dass ein Halt an der Waschanlage eingeplant ist	ort=Beispielhausen Bf; wann=29.12.2026; text=Halt an der Waschanlage
+fg_stopp	kurz	Musterstadt-Mitfahrer: Tankstopp	ort=Musterstadt Gbf; text=Tankstopp
+fg_stopp	zwei	Gib den Mitfahrern nach Testdorf den Halt am Bauhof durch und schreib mir, wer alles drinsitzt	ort=Testdorf BÜ; text=Halt am Bauhof
+fg_stopp	fehlt	Sag den Mitfahrern nach Modellingen, dass wir unterwegs kurz anhalten	fragt=text
+fg_adresse	mundart	Schick de Fahrer d'Adress von Testdorf, dass se net wieder romirret	ort=Testdorf BÜ
+fg_adresse	mundart	Gib am Fahrer vo da Modellingen-Tour de Anschrift durch	ort=Modellingen Hbf
+fg_adresse	mundart	Scheck däm Fahrer, wo dat en Probeheim jenau es, die Adress	ort=Probeheim Strecke
+fg_adresse	mundart	Die Fahrer brauchen die Anschrift vom Tunnel Übungstal, hau die raus	ort=Übungstal Tunnel
+fg_adresse	mundart	Nu schick'n Fahrern ma de Adresse von Beispielhausen uffs Handy	ort=Beispielhausen Bf
+fg_adresse	diktat	schick den fahrern die a dresse von muster stadt güter bahnhof	ort=Musterstadt Gbf
+fg_adresse	diktat	an schrift test dorf an fahrer von bus sechs senden	ort=Testdorf BÜ; wagen=Bus 6
+fg_adresse	diktat	ähm arvid fährt morgen schick ihm die adresse modellingen	wer=Arvid Brachfeld; wann=25.12.2026; ort=Modellingen Hbf
+fg_adresse	diktat	fahrer kombi drei braucht an schrift probe heim	wagen=Kombi 3; ort=Probeheim Strecke
+fg_adresse	ohnewort	Joris sitzt am Steuer und hat keine Ahnung, in welche Straße er in Beispielhausen muss	wer=Joris Fernbach; ort=Beispielhausen Bf
+fg_adresse	ohnewort	Die am Montag nach Übungstal chauffieren, sollen wissen, was sie ins Navi tippen müssen	ort=Übungstal Tunnel; wann=28.12.2026
+fg_adresse	ohnewort	Piet kennt Musterstadt nicht und fährt morgen, ohne Straße und Hausnummer landet er sonst wo	wer=Piet Entwurf; ort=Musterstadt Gbf; wann=25.12.2026
+fg_adresse	ohnewort	Der Fahrer vom Kleinwagen 7 steht im falschen Testdorf, er braucht die richtige Anschrift der Baustelle	wagen=Kleinwagen 7; ort=Testdorf BÜ
+fg_adresse	wenigdeutsch	Fahrer nicht wissen wo Modellingen Baustelle, du Adresse schicken	ort=Modellingen Hbf
+fg_adresse	wenigdeutsch	Sverre Auto fahren Probeheim, bitte Straße senden ihm	wer=Sverre Morgental; ort=Probeheim Strecke
+fg_adresse	rede	Hallo Wily, gerade hat sich Dario gemeldet, er fährt die Truppe und findet die Einfahrt nicht, schick ihm die Adresse vom Übungstal Tunnel	wer=Dario Beispiel; ort=Übungstal Tunnel
+fg_adresse	rede	Du, für nächste Woche, damit am Montag keiner suchen muss, sende bitte allen Fahrern nach Beispielhausen vorab die genaue Anschrift	ort=Beispielhausen Bf; wann=28.12.2026
+fg_adresse	kurz	Fahrern Musterstadt-Adresse senden	ort=Musterstadt Gbf
+fg_adresse	zwei	Leite Elif als Fahrer die Testdorfer Adresse weiter und sag ihr, sie soll vorher tanken	wer=Elif Übungsberg; ort=Testdorf BÜ
+fg_adresse	fehlt	Schick den Fahrern die Adresse der Baustelle	fragt=ort

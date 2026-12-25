@@ -8,8 +8,8 @@ const SAETZE = [
   ["2 kabel zu wenig", "ma_material"], ["2 tage frei am 4 und 5 januar", "ma_urlaub"], ["3 lampen zurück ins lager", "ma_material_zurueck"],
   ["80 liter diesel getankt 120 euro", "ma_beleg"], ["Ich bin ab Montag krank", "ma_krank"],
   ["Ich bin ab morgen krank", "ma_krank"], ["Ich bin nicht krank und komme am Montag nicht", "ma_absage"], ["Ich bin nicht krank und komme morgen nicht", "ma_absage"],
-  ["Ich kann am 29.12. nicht kommen", "ma_absage"], ["adresse stimmt nicht", "ma_nachricht"], ["alles bestätigen", "ma_ja"],
-  ["am 28. geht bei mir nix", "ma_nachricht"], ["arbeit fertig, alles sauber", "ma_feierabend"], ["arbeitszeit gestern 6 30 bis 15 15 pause 30", "ma_ist"],
+  ["Ich kann am 29.12. nicht kommen", "ma_verf_nein"], ["adresse stimmt nicht", "ma_nachricht"], ["alles bestätigen", "ma_ja"],
+  ["am 28. geht bei mir nix", "ma_verf_nein"], ["arbeit fertig, alles sauber", "ma_feierabend"], ["arbeitszeit gestern 6 30 bis 15 15 pause 30", "ma_ist"],
   ["arvid kommt heute nicht", "ma_kollege_fehlt"], ["arzt sagt noch eine woche krank", "ma_nachricht"], ["attest foto anbei", "ma_schein"],
   ["auto ist dreckig", "ma_anliegen"], ["auto springt nicht an", "ma_panne"], ["bagger fährt zu nah am gleis", "ma_problem"],
   ["bankverbindung hat sich geändert", "ma_anliegen"], ["bautagebuch gleis 2 fertig", "ma_buch"], ["bautagebuch: 8 uhr beginn, 12 uhr fertig", "ma_buch"],
@@ -55,13 +55,13 @@ const SAETZE = [
   ["sonntag hab ich zeit falls ihr wen braucht", "ma_verf_ja"], ["spesen für dezember nicht drauf", "ma_anliegen"], ["stau auf der a5, dauert noch 20 minuten", "ma_spaeter"],
   ["strafzettel bekommen", "ma_anliegen"], ["streit mit dem kollegen", "ma_nachricht"], ["strom noch drauf auf der oberleitung", "ma_problem"],
   ["stunden vom 22. falsch, waren 9", "ma_zeit_falsch"], ["stunden von letzter woche fehlen auf der abrechnung", "ma_anliegen"], ["tank ist fast leer", "ma_tankgeld"],
-  ["tankantrag brauch ich nicht mehr", "ma_tank_zurueck"], ["tankkarte geht nicht", "ma_nachricht"], ["tausch dienstag gegen mittwoch", "ma_nachricht"],
+  ["tankantrag brauch ich nicht mehr", "ma_tank_zurueck"], ["tankkarte geht nicht", "ma_nachricht"], ["tausch dienstag gegen mittwoch", "ma_tausch"],
   ["tausche freitag gegen samstag mit bertil", "ma_tausch"], ["trag für den 23. 7 bis 15 ein", "ma_ist"], ["treffpunkt falsch, stehe am falschen ort", "ma_nachricht"],
   ["urlaub 3. bis 7. märz, ne warte, 4. bis 8.", "ma_urlaub"], ["urlaub ab montag zwei wochen", "ma_urlaub"], ["urlaub gestrichen bitte", "ma_antrag_weg"],
   ["urlaub im märz 2 wochen", "ma_urlaub"], ["urlaub letzte februarwoche", "ma_anliegen"], ["urlaub vom 2.3 bis 6.3", "ma_urlaub"],
   ["verlängere meinen urlaub um 2 tage", "ma_anliegen"], ["vorschuss 300 euro bitte bis freitag", "ma_vorschuss"], ["vorschuss doch nicht", "ma_nachricht"],
   ["warnhose zerrissen", "ma_anliegen"], ["warnweste vergessen", "ma_nachricht"], ["wasser in der unterkunft ist kalt", "ma_unterkunft"],
-  ["wer fährt mich morgen, mein auto ist in der werkstatt", "ma_nachricht"], ["wer will meine schicht am samstag", "ma_nachricht"], ["wir sind da alle drei", "ma_vorort"],
+  ["wer fährt mich morgen, mein auto ist in der werkstatt", "ma_nachricht"], ["wer will meine schicht am samstag", "ma_nachricht"], ["wir sind da alle drei", "ma_team"],
   ["zimmer nicht geputzt", "ma_unterkunft"], ["zug fällt aus, schaffe es nicht bis 7", "ma_spaeter"], ["zwei warnleuchten sind nicht mitgekommen", "ma_material"],
   ["öl lampe leuchtet", "ma_panne"], ["übermorgen erst ab 10 möglich", "ma_nachricht"], ["übernehme die schicht von eva am freitag", "ma_nachricht"],
   // 25.12. : drei Listen, erst gemessen, dann repariert
@@ -71,7 +71,7 @@ const SAETZE = [
   ["ich bin nächste woche nicht verfügbar", "ma_nachricht"], ["am 3. januar frei bitte", "ma_urlaub"], ["brauch urlaub vom 1. april bis 10. april", "ma_urlaub"],
   ["nimm meinen urlaub im april zurück", "ma_antrag_weg"], ["war beim arzt bin bis mittwoch krank geschrieben", "ma_krank"],
   ["krankmeldung schick ich morgen", "ma_schein"], ["bin wieder fit ab morgen", "ma_nachricht"], ["bestätige montag und dienstag", "ma_ja"],
-  ["schicht passt", "ma_ja"], ["geht klar für morgen", "ma_ja"], ["tauscht jemand mit mir am sonntag", "ma_nachricht"],
+  ["schicht passt", "ma_ja"], ["geht klar für morgen", "ma_ja"], ["tauscht jemand mit mir am sonntag", "ma_tausch"],
   ["joris tauscht mit mir am 28.", "ma_tausch"], ["nein den tausch will ich nicht", "ma_nachricht"], ["ich nehm eva mit morgen", "ma_nachricht"],
   ["kann keinen mitnehmen, auto voll", "ma_nachricht"], ["bin beim treffpunkt keiner da", "ma_nachricht"], ["wir stehen im stau alle zusammen", "ma_spaeter"],
   ["team komplett", "ma_team"], ["max ist heute krank", "ma_nachricht"], ["udo kommt später", "ma_nachricht"],
@@ -84,12 +84,12 @@ const SAETZE = [
   ["autobahn panne stehe auf dem standstreifen", "ma_panne"], ["heizung im bus geht nicht", "ma_panne"], ["wlan im zimmer geht nicht", "ma_unterkunft"],
   ["mitbewohner ist zu laut", "ma_unterkunft"], ["baum liegt auf dem gleis", "ma_problem"], ["weiche klemmt", "ma_problem"],
   ["absperrung ist kaputt gegangen", "ma_problem"], ["kunde ist nicht da", "ma_problem"], ["kunde will was unterschrieben haben", "ma_problem"],
-  ["bauleiter sagt wir sollen nochmal kommen", "ma_problem"], ["wir haben kein wasser", "ma_nachricht"], ["klo ist voll", "ma_problem"],
+  ["bauleiter sagt wir sollen nochmal kommen", "ma_problem"], ["wir haben kein wasser", "ma_problem"], ["klo ist voll", "ma_problem"],
   ["meine handynummer hat sich geändert auf 0151 0000003", "ma_daten"], ["bin umgezogen nach beispielstadt", "ma_daten"], ["notfallnummer ist jetzt von meinem bruder 0151 0000004", "ma_daten"],
   ["frag das büro wann ich geld kriege", "ma_frage"], ["sag bescheid dass ich fertig bin", "ma_nachricht"], ["schreib dem büro ich brauche eine bescheinigung", "ma_nachricht"],
   ["ruf bitte den disponenten an", "ma_nachricht"], ["heute war um 13 uhr schluss", "ma_ist"], ["bin gestern erst um 22 uhr heimgekommen", "ma_nachricht"],
-  ["stunden für gestern bitte eintragen 7 bis 16", "ma_ist"], ["mir fehlt der mittwoch in der abrechnung", "ma_anliegen"], 
-  ["kind muss zum arzt komme erst um 10", "ma_nachricht"], ["mein bus ist weg komme später", "ma_nachricht"], ["muss morgen absagen", "ma_absage"],
+  ["stunden für gestern bitte eintragen 7 bis 16", "ma_ist"], ["mir fehlt der mittwoch in der abrechnung", "ma_nachricht"], 
+  ["kind muss zum arzt komme erst um 10", "ma_spaeter"], ["mein bus ist weg komme später", "ma_spaeter"], ["muss morgen absagen", "ma_absage"],
   ["fühle mich krank", "ma_krank"], ["bin krank geschrieben", "ma_krank"], ["ab morgen wieder da", "ma_nachricht"],
   ["urlaub für den 24. dezember nächstes jahr", "ma_urlaub"], ["hätte gern mal zwei wochen frei", "ma_urlaub"], ["ich brauche morgen frei", "ma_urlaub"],
   ["hab den tausch mit eva ausgemacht für mittwoch", "ma_nachricht"], ["eva kann meine schicht nehmen", "ma_nachricht"], ["will keine nachtschicht mehr", "ma_nachricht"],
@@ -133,7 +133,7 @@ const SAETZE = [
   ["freitag brauch ich frei für umzug", "ma_urlaub"], ["urlaub ende januar eine woche", "ma_anliegen"], ["mach meinen urlaubsantrag rückgängig", "ma_antrag_weg"],
   ["bin positiv getestet corona", "ma_krank"], ["migräne heute geht nix", "ma_krank"], ["kind im krankenhaus komme nicht", "ma_nachricht"],
   ["hab mich beim heben verletzt", "112"], ["schein vom arzt hab ich fotografiert", "ma_schein"], ["montag früh kann ich erst um neun", "ma_nachricht"],
-  ["übernehm gern noch eine schicht diese woche", "ma_nachricht"], ["sonntag lieber nicht arbeiten", "ma_nachricht"], ["bestätigt für dienstag", "ma_ja"],
+  ["übernehm gern noch eine schicht diese woche", "ma_nachricht"], ["sonntag lieber nicht arbeiten", "ma_verf_nein"], ["bestätigt für dienstag", "ma_ja"],
   ["dienstag abgelehnt bitte", "ma_nachricht"], ["eva will mit mir tauschen ich sag ja", "ma_nachricht"], ["kann jemand für mich einspringen am 30.", "ma_nachricht"],
   ["finde keinen parkplatz komm gleich", "ma_nachricht"], ["zug steht auf der strecke halbe stunde", "ma_nachricht"], ["bin schon auf der baustelle", "ma_vorort"],
   ["bus fährt ohne mich los", "ma_fahrt_problem"], ["tor geht nicht auf code falsch", "ma_problem"], ["bahn hat gesperrt wir warten", "ma_nachricht"],
@@ -163,7 +163,7 @@ const SAETZE = [
   ["ruf mich mal zurück", "ma_nachricht"], ["schreib auf gleis 3 fertig geschottert", "ma_buch"], ["kunde nimmt die arbeit nicht ab", "ma_nachricht"],
   ["leistungsnachweis ist unterschrieben", "ma_nachricht"], ["gestern länger gemacht bis halb sechs", "ma_nachricht"], ["hab vergessen mich anzumelden heute morgen", "ma_ist"],
   ["meine stunden vom 23. bitte ändern auf 6 bis 14", "ma_ist"], ["möchte silvester frei haben", "ma_urlaub"], ["kann den urlaub im juni nicht nehmen", "ma_nachricht"],
-  ["bin wieder zuhause vom krankenhaus", "ma_nachricht"], ["komm am donnerstag nur bis mittag", "ma_nachricht"], ["mich nicht einplanen am 6. januar", "ma_nachricht"],
+  ["bin wieder zuhause vom krankenhaus", "ma_nachricht"], ["komm am donnerstag nur bis mittag", "ma_nachricht"], ["mich nicht einplanen am 6. januar", "ma_verf_nein"],
   ["eva fährt mich", "ma_nachricht"], ["hab kein auto ab montag", "ma_nachricht"], ["fahrgemeinschaft ohne mich diese woche", "ma_fahrt_problem"],
   ["sitze im zug bin in 15 minuten da", "ma_nachricht"], ["hier brennt eine böschung", "112"], ["jemand läuft auf den schienen", "ma_problem"],
   ["mir wurde schwindlig", "ma_krank"], ["helm passt nicht", "ma_anliegen"], ["brauche gehörschutz", "ma_anliegen"],
@@ -174,7 +174,7 @@ const SAETZE = [
   ["kunde wünscht andere arbeitszeit", "ma_nachricht"],
 ];
 it("jeder Satz findet seine Karte", () => { expect(SAETZE.map(([s]) => [s, lauf(s, w).ziel]).filter((x, i) => x[1] !== (SAETZE[i][1] === "112" ? "unterwegs" : `g:${SAETZE[i][1]}`)   /* 112 zuerst, dann der Knopf « Unfall melden » (notfall1225.js) */)).toEqual([]); }, 60000);
-it("der gesagte Tag bleibt, auch in den zwei Knöpfen", () => { const r = JSON.stringify(lauf("Ich kann am Montag nicht kommen", w)); expect(r).toContain("du kommst am Montag nicht"); expect(r).not.toContain("heute nicht"); });
+it("der gesagte Tag bleibt, auch in den zwei Knöpfen", () => { const r = JSON.stringify(lauf("Ich kann am Montag nicht kommen", w)); expect(r).toMatch(/am Montag nicht/u);   /* MA-1 25.12 : ohne Schicht an diesem Tag heißt es « nicht verfügbar », mit Schicht die Absage (voll1224/maReich1225.js) */ expect(r).not.toContain("heute nicht"); });
 it("ein anderer kommt später : nie « ich komme später » ; wer etwas erzählt, hört nie « Dann melde ich nichts »", () => { for (const s of ["sakra kommt eine stunde später", "udo kommt später", "der bagger kommt zu spät"]) expect(lauf(s, w).ziel, s).toBe("g:ma_nachricht"); for (const s of ["mein kind ist krank ich muss zuhause bleiben", "kollege hat keinen helm auf", "haben heute 200 meter kabel gezogen", "stunden von letzter woche fehlen auf der abrechnung"]) expect(JSON.stringify(lauf(s, w)), s).not.toContain("Dann melde ich nichts"); });
 it("früher gehen, später anfangen : das Büro entscheidet, und Wily fragt es auf Wunsch", () => { expect(lauf("kann ich morgen später anfangen", w).text).toContain("Das entscheidet das Büro"); });
 it("eine Frage bleibt eine Frage", () => { for (const s of ["wo ist der treffpunkt", "wann fange ich morgen an", "wie viel urlaub habe ich noch", "wer fährt morgen mit mir", "habe ich morgen frei", "is my shift tomorrow", "ist mein vorschuss genehmigt", "wer ist mein teamleiter"]) expect(lauf(s, w).ziel, s).not.toMatch(/^g:/u); });

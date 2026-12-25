@@ -18,7 +18,7 @@
 //
 //  Bis die Stimme auf dem Gerät liegt, spricht die Stimme des Geräts.
 // ============================================================
-import { sprecherBauen, LAUTE, TAKT, REGLAGES } from "../../lib/stimme/sprecher.js";
+import { flussAn } from "../../lib/stimme/gespraech1225.js"; import { sprecherBauen, LAUTE, TAKT, REGLAGES } from "../../lib/stimme/sprecher.js";
 import { beenden as hoerenBeenden } from "../../lib/stimme/geraet.js";
 import { stueckeVon, satzLaute, lautNummern } from "../../lib/stimme/laute.js";
 import { lauteLagerBauen } from "../../lib/stimme/lauteLager.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { bereitAn } from "../../lib/stimme/bereit1225.js";
@@ -97,7 +97,7 @@ export function wilyBauen(w = fenster(), teile = {}) {
    *  `onStart(ms)` : der erste Ton, mit der Zeit seit dem Ruf ; `onEnde()` : von selbst zu Ende ; `onFehler(grund)` : nichts mehr zu hören. */
   function sprich(text, { onStart, onEnde, onFehler } = {}) {
     if (da() !== true) return false;
-    const saetze = stueckeVon(text); if (!saetze.length) return false;   // Stücke : kurze Sätze ganz, lange an den Kommas geschnitten
+    const saetze = flussAn() ? stueckeVon(text, 45, 26) : stueckeVon(text); if (!saetze.length) return false;   // Stücke : kurze Sätze ganz, lange an den Kommas geschnitten
     stoppen();
     const AC = w.AudioContext || w.webkitAudioContext; let ctx;
     try { ctx = new AC(); if (ctx.state === "suspended" && ctx.resume) ctx.resume(); } catch { return false; }
