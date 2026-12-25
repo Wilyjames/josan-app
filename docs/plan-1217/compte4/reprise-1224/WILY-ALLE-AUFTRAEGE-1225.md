@@ -1,0 +1,37 @@
+# WILY FAIT TOUS LES AUFTRÄGE · ordre du Chef, 25.12.2026, 14:10
+
+Mot du Chef : « C'est important pour moi que Willy arrive à faire les Aufträge. Toutes sortes de Aufträge. […] toutes les phrases qui sont dans son répertoire, il doit pouvoir au moins le faire. Et plus, il doit en faire même plus que ça. »
+
+## Le compte de départ (mesuré, pas estimé)
+- Bureau : 413 Aufträge, 400 faits ; 354 joués à l'écran jusqu'à la base relue, 46 prouvés seulement par essais, 13 restants (ORDRES-TABLE-S2-1225.md).
+- Phrases connues, sans IA : 542 justes sur 855 avec le lecteur, 520 sans. Donc l'ordre existe, mais Wily ne le reconnaît pas toujours : c'est là que le travail est.
+
+## Ce que « fait » veut dire
+1. Chaque Auftrag du répertoire part avec **au moins 20 façons de le dire** : phrase courte, parlée, dialecte, faute de frappe, sans le nom de l'objet, en deux temps (« und morgen auch »), avec une donnée qui manque (Wily demande cette donnée, avec des boutons).
+2. Toute phrase que l'app montre elle-même (aide, exemples, suggestions, boutons) marche : **100 %**, essai automatique qui les lit dans le code et rougit dès qu'une seule ne part plus.
+3. Joué dans l'app montée : carte juste, « Ja », base relue, « Rückgängig ». À 390 et 1440, avec le profil qui a le droit et un qui ne l'a pas (« Aufgabe an … »).
+4. **Bien plus** : chaque bouton du module qui n'a pas encore d'Auftrag en reçoit un.
+5. Jamais une carte fausse ou dangereuse pour gagner un point : dans le doute, une question avec deux ou trois boutons.
+6. Planning et paie : proposition, jamais seul ; le Ja du planning à l'Einsatzleitung (clé planung:nur_einsatzleitung_1225). « Lexoffice » jamais automatique. G25 : interdit à Wily.
+
+## Qui fait quoi (aucun module en double)
+| Fenêtre | Modules |
+|---|---|
+| S2 | les 13 restants et les 46 pas encore vus à l'écran ; tient la table |
+| S1 | la porte unique de la langue ; la garde planning et paie ; réunit |
+| A1 | Wochenplan, Einsatz, Bestätigung, Anträge, Abwesenheiten, Urlaub |
+| Z1 | Fuhrpark, Kraftstoff, Material, Material-QR |
+| Z2 | Finanzen, Rechnungen, Statistik, Kunden, Leistungsnachweise |
+| A4 | Unterkunft, Fahrgemeinschaft, Projekte, Baustellen, Stammdaten |
+| K7 | Personal, Verwaltung, Dokumente, Nachweise, QM, Audit |
+| A6 | Lohn, Zeiterfassung, Vorschuss (proposition seulement) |
+| SMART-1 | Zwilling, Koordination, Leitwerk, Berichte, Chat, Aufgaben, Einstellungen |
+| MA-3 puis MA-1 | app Mitarbeiter et Teamleiter |
+| S5 | écrit les 20 façons par Auftrag et l'essai automatique « tout le répertoire » |
+| Z0 | examen à l'aveugle ; phrases secrètes ; compte par module toutes les deux heures |
+
+Chaque fenêtre écrit dans son propre fichier de règles, n'élargit jamais une règle d'une autre, rend un sha par module sur c4/zug53-stand-1407, et une ligne ici : Aufträge du module, façons justes sur dites, joués à l'écran, nouveaux.
+
+## Compte par module
+| Module | Aufträge | Façons justes / dites | Joués à l'écran | Nouveaux | sha |
+|---|---|---|---|---|---|
