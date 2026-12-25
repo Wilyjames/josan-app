@@ -71,7 +71,7 @@
   /* z.farbe: Jacke. helm = Warnweste mit Helm, sonst Alltag */
   L.mensch = (c, z, Li, helm) => {
     Li = Object.assign({}, Li, { nacht: Li.nacht * .74 });   /* nachts bleibt ein Mensch zu erkennen */
-    const m = L.MASS[z.art] * z.sz, R = L.rahmen(z.x, z.y, z.blick, m), J = L.gelenke(z), k = z.keim, haut = HAUT[Math.floor(zufall(k, 5) * 5)], haar = HAAR[Math.floor(zufall(k, 6) * 5)], hose = helm ? '#2b3746' : ['#34404f', '#3d3a44', '#2c3a4d'][Math.floor(zufall(k, 7) * 3)], jacke = z.farbe || (helm ? '#f2803a' : ['#8fa3b5', '#b9a688', '#7f8fa8', '#a9b2b8'][Math.floor(zufall(k, 8) * 4)]), P = q => R.p(q[0], q[1], q[2]);
+    const m = L.MASS[z.art] * z.sz, R = L.rahmen(z.x, z.y, z.blick, m), J = L.gelenke(z), k = z.keim % 12, haut = HAUT[Math.floor(zufall(k, 5) * 5)], haar = HAAR[Math.floor(zufall(k, 6) * 5)], hose = helm ? '#2b3746' : ['#34404f', '#3d3a44', '#2c3a4d'][Math.floor(zufall(k, 7) * 3)], jacke = z.farbe || (helm ? '#f2803a' : ['#8fa3b5', '#b9a688', '#7f8fa8', '#a9b2b8'][Math.floor(zufall(k, 8) * 4)]), P = q => R.p(q[0], q[1], q[2]);
     c.lineCap = c.lineJoin = 'round';
     /* Schatten: derselbe Körper, auf den Boden gelegt ; dazu ein weicher Fleck unter den Füßen */
     const o = P([J.hu[0], J.hu[1], 0]); c.fillStyle = `rgba(3,12,20,${misch(.3, .42, Li.nacht)})`; c.beginPath(); c.ellipse(o[0], o[1], .34 * m, .17 * m, 0, 0, PI2); c.fill();

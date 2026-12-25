@@ -13,6 +13,7 @@ leben-grund.js
 leben-bahn.js
 leben-mensch.js
 leben-fahrzeug.js
+leben-fern.js
 leben-bild.js
 titel-klar.js
 umlaute.js

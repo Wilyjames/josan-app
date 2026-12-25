@@ -9,7 +9,8 @@ Dessin sur UN canvas transparent au-dessus de la carte (une forme SVG par membre
 | `leben-bahn.js` | `LEBEN.bahn(points, art)` et `LEBEN.bei(bahn, q)` → `{ x, y, blick, tempo, schub, bremst, lenk, strecke }` |
 | `leben-mensch.js` | corps articulé, postures `geht · steht · sitzt · arbeitet`, outils `schaufel · schrauber · fahne · tablet` |
 | `leben-fahrzeug.js` | `wagen`, `bus`, `bagger`, `gleis`, `mast` |
-| `leben-bild.js` | `LEBEN.bild(ctx, { x, y, k }, licht, liste, largeur, hauteur, LEBEN.haeuser(O))`, `LEBEN.treffer(liste, x, y)`, `LEBEN.groesse(k, art)` |
+| `leben-fern.js` | de loin : silhouettes gardées, posées au lieu d'être redessinées |
+| `leben-bild.js` | `LEBEN.bild(ctx, { x, y, k, dichte }, licht, liste, largeur, hauteur, LEBEN.haeuser(O))`, `LEBEN.treffer(liste, x, y)`, `LEBEN.groesse(k, art)` |
 | `leben-probe.js` | la minute inventée des vidéos, hors de la page |
 
 ## Une chose de la liste
@@ -23,8 +24,22 @@ Dessin sur UN canvas transparent au-dessus de la carte (une forme SVG par membre
 - `mast` éclaire le sol et ceux qui sont dessous.
 - Le canvas appartient aux figures seules : devant une tour, la fonction efface sa silhouette pour que la carte réapparaisse.
 
+- `x, y, k` en pixels du canvas ; `dichte` = pixels du canvas par pixel d'écran, **2 au plus** (à 3, le canvas coûte deux fois plus).
+
 ## Preuve
 `node abnahme/test-90-leben.mjs`
+
+Mesuré le 25.12.2026, 76 choses en route et la Baustelle, Chromium sans carte graphique, nuit :
+
+| Vue | dessinées | images/s | plus longue |
+|---|---|---|---|
+| 1440, large, densité 1 et 2 | 78 | 60 | 17 ms |
+| 390, large, densité 2 | 62 | 60 | 17 ms |
+| 390, large, densité 2, CPU ×4 | 62 | 53 | 33 ms |
+| 390, de près, densité 2, CPU ×4 | 21 | 29 | 50 ms |
+| 390, de près, densité 1, CPU ×4 | 21 | 58 | 33 ms |
+
+De près au téléphone ralenti, le calcul prend 7 ms ; le reste est la peinture, faite ici par le processeur. Sur un vrai téléphone : pas mesuré. Si les images ralentissent, baisser `dichte` à 1,5 puis 1.
 
 ## Limites
 - Les petites maisons sont peintes dans l'image de fond : un véhicule passe devant leur toit. Seules les tours cachent.
