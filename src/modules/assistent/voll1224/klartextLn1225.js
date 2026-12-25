@@ -22,7 +22,7 @@ export const LN_KLAR = [
   // der eigene Urlaub mit beiden Tagen, in jedem Profil : « ich brauch mal urlaub vom vierten bis achten januar »
   [/^(?!.*\b(?:genehmig|ablehn|zurück|stornier|trag|eintrag)\p{L}*)(?=.*\burlaub\b)(?=.*\b(?:ich|mir)\b)/iu, (x) => (x.d.length === 2 && !x.P.length && !/\b(?:wer|wann|hab\p{L}*\s+ich|falsch|nicht)\b/iu.test(x.s) ? `Ich möchte Urlaub vom ${x.d[0]} bis ${x.d[1]}` : null), true],
   // Zeitraum
-  [/\bzeitraum\b.*\b(?:festlegen|setzen|übernehmen|eintragen)\b/iu, (x) => { if (x.drole !== "lnb" || x.O.length !== 1 || /\b(?:gehört|häng)\b/iu.test(x.s)) return null; const T = tage(x); return T ? `Übernimm den Leistungszeitraum für ${x.O[0]} vom ${T[0]} bis ${T[1]}` : null; }, true],
+  [/\bzeitraum\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:festlegen|setzen|übernehmen|eintragen)\b/iu, (x) => { if (x.drole !== "lnb" || x.O.length !== 1 || /\b(?:gehört|häng)\b/iu.test(x.s)) return null; const T = tage(x); return T ? `Übernimm den Leistungszeitraum für ${x.O[0]} vom ${T[0]} bis ${T[1]}` : null; }, true],
   [/\bzeitraum\b.*\bgehört\s+(?:zu|nach|auf)\b/iu, (x) => (x.drole === "lnb" && x.reihe.length === 2 ? `Häng den Leistungszeitraum von ${x.reihe[0]} auf ${x.reihe[1]} um` : null), true],
 ];
 const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"];
@@ -38,6 +38,6 @@ export const LN_FRAGEN = [
   [/\bwo\b.*\bmeine?\s+(?:lns?|leistungsnachweise?|nachweise?)(?!\p{L})/iu, (x) => (x.drole === "lnb" ? "Welche Leistungsnachweise muss ich prüfen?" : null)],
   [/\b(?:gegenprüfen|gegenchecken|zur\s+(?:kontrolle|prüfung)|zum\s+(?:prüfen|kontrollieren))\b/iu, (x) => (x.drole === "lnb" && !x.P.length && !/\b(?:rechnung|kunde\p{L}*|auto|wagen)\b/iu.test(x.s) ? "Welche Leistungsnachweise muss ich prüfen?" : null)],
   [/\bbaustelle\p{L}*\b.*\bnachweis\p{L}*\b.*\b(?:hinterher|zurück|rückstand|offen\p{L}*|fehlen)\b/iu, (x) => (/\b(?:meisten?|schlimmsten|stärksten)\b/iu.test(x.s) ? "Welche Baustelle hat die meisten offenen LN?" : null)],
-  [LN, (x) => (x.drole === "lnb" && x.P.length === 1 && !FREMD.test(x.s.replace(/unterschr\p{L}*/giu, "")) && /\b(?:hochgeladen|eingereicht|geschickt|abgeschickt|abgegeben|da|zeig\p{L}*|schon)\b/iu.test(x.s) && !/\b(?:geändert|funktion|pause|falsch\p{L}*|änder\p{L}*)\b/iu.test(x.s) ? (x.vorbei ? `Welche Leistungsnachweise sind von ${x.P[0]} vom ${x.vorbei}?` : `Hat ${x.P[0]} seinen Leistungsnachweis abgegeben?`) : null)],
+  [LN, (x) => (x.drole === "lnb" && x.P.length === 1 && !FREMD.test(x.s.replace(/unterschr\p{L}*/giu, "")) && /\b(?:hochgeladen|eingereicht|geschickt|abgeschickt|abgegeben|da|zeig\p{L}*|schon)\b/iu.test(x.s) && !/(?:\b|\B(?=[äöüÄÖÜ]))(?:geändert|funktion|pause|falsch\p{L}*|änder\p{L}*)\b/iu.test(x.s) ? (x.vorbei ? `Welche Leistungsnachweise sind von ${x.P[0]} vom ${x.vorbei}?` : `Hat ${x.P[0]} seinen Leistungsnachweis abgegeben?`) : null)],
   [/\b(?:warum|wieso|weshalb)\b.*\bln\S*\s.*\b(?:nicht\s+(?:anerkannt|angenommen|akzeptiert)|abgelehnt|zurück)\b/iu, () => "Welche Leistungsnachweise sind abgelehnt und warum?"],
 ];

@@ -68,7 +68,7 @@ describe("Leitstand Kraftstoff — aujourd'hui d'abord", () => {
 
   it("l'écran passe l'aujourd'hui de Berlin, et garde « · entschieden » par sous-titre", () => {
     const src = readFileSync(new URL("../../modules/kraftstoff/components/LeitstandAnfragen.jsx", import.meta.url), "utf8");
-    expect(src).toContain("anfragenNachZeit(sortiert, ordnung, anfrageZeitpunkt, { heute: berlinHeute || null })");
+    expect(src).toContain("anfragenNachZeit(gezeigt, ordnung, anfrageZeitpunkt, { heute: berlinHeute || null })");
     expect(src).toContain('{g.label}{ab.abschnitt === "offen" ? "" : ` · ${tt("entschieden")}`}');
     expect(readFileSync(new URL("../../../docs/schalter/kraftstoff-chronologisch-heute-zuerst.md", import.meta.url), "utf8")).toContain("kraftstoff:chronologisch_heute_zuerst");
   });

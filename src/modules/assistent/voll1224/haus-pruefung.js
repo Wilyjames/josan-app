@@ -24,7 +24,7 @@ const FRIST = new RegExp(`\\bbis\\s+(?:zum\\s+)?(${TAGWORT})`, "iu");
 async function pruefenLesen(o) {
   const weeks = ((o.welt || {}).data || {}).weeks; const sd = sdVon(o.welt); if (!Array.isArray(weeks) || !sd) return { halt: nichtGelesen(["Wochenplan"]) }; const heute = berlinTag(o.jetzt);
   const orte = orteImSatz(o.satz, o.welt); const { personen, halt, rest } = leuteIm(o.satz, o, orte); if (halt) return { halt };
-  const fremd = fremdesWort(rest.replace(/\b(?:Fälle?n?|Dossiers?|Angaben|Daten|Prüfung\p{L}*|Aufgaben?)(?=[\s,.!]|$)/gu, ""), personen, { bekannt: orte }); if (fremd) return { halt: `Wily findet „${fremd}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.` };
+  const fremd = fremdesWort(rest.replace(/\b(?:Pension|Haus|Hotel|Unterkunft|Wohnung)\s+\p{Lu}[\p{L}-]*/gu, " ").replace(/\b(?:Fälle?n?|Dossiers?|Angaben|Daten|Prüfung\p{L}*|Aufgaben?)(?=[\s,.!]|$)/gu, ""), personen, { bekannt: orte }); if (fremd) return { halt: `Wily findet „${fremd}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.` };
   const m = FRIST.exec(o.satz); const bis = m ? tagLesen(m[1], o.jetzt) : berlinTagPlus(heute, 3); if (!bis) return { halt: "Dieser Tag ist schon vorbei." };
   const q = await o.lesen.pruefungQuellen(); if (!q) return { halt: nichtGelesen(["Unterkünfte", "Prüfung"]) };
   const [{ pruefungLauf, faelleAusPlan }, { regelMitKraftstoff }, { darfAufgabeZuweisen }] = await Promise.all([import("../../unterkunft/pruefung.js"), import("../../unterkunft/entscheidung.js"), import("../../koordination/logic.js")]); const { haus, pruefung: P } = q;

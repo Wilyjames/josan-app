@@ -71,7 +71,7 @@ export const DOK1225_GESTEN = Object.freeze([
   g("dk_fassung", "Neue Fassung anlegen", ["dateien"], /\bneue?\s+(?:fassung|version)\b/iu, fassungLesen),
   g("dk_abgelehnt", "Vom Kunden abgelehnt", ["dateien"], /\bkunde\p{L}*\b.*\b(?:abgelehnt|lehnt\b.*\bab|nicht\s+(?:angenommen|unterschrieben))\b/iu, (o) => zustandLesen(o, false)),
   g("dk_archiv", "Leistungsnachweis ins Archiv", ["dokument_archivieren"], /\barchiv/iu, (o) => zustandLesen(o, true), (s) => NR.test(s) || /\bins\s+archiv\b|\barchivier/iu.test(s)),
-  g("dk_feld", "Angabe im Leistungsnachweis ändern", ["dateien"], /^(?:bitte\s+)?(?:änder|korrigier|berichtig|setz|trag|schreib)\p{L}*\s/iu, feldLesen, (s) => /\bauf\s+\S/iu.test(s) && !/\bauf\s+(?:in\s+korrektur|entwurf|archiviert|rückgabe|„|bearbeitet|offen|geprüft|akzeptiert)/iu.test(s) && /\b(?:im|in|beim|vom|am)\b/iu.test(s)),
+  g("dk_feld", "Angabe im Leistungsnachweis ändern", ["dateien"], /^(?:bitte\s+)?(?:änder|korrigier|berichtig|setz|trag|schreib)\p{L}*\s/iu, feldLesen, (s) => !/\bprio/iu.test(s) && /\bauf\s+\S/iu.test(s) && !/\bauf\s+(?:in\s+korrektur|entwurf|archiviert|rückgabe|„|bearbeitet|offen|geprüft|akzeptiert)/iu.test(s) && /\b(?:im|in|beim|vom|am)\b/iu.test(s)),
   g("dk_korrektur", "Korrektur verlangen", ["dateien"], /^(?:bitte\s+)?(?:verlang|forder|fordere|bitte\s+um|bestell)\p{L}*\s.*\bkorrektur\b|\bkorrektur\b.*\b(?:anfordern|verlangen)\b/iu, dokNeinLesen),
   g("ln_phase", "Stand des Leistungsnachweises", ["ln"], /^(?:bitte\s+)?(?:setz|stell|markier)\p{L}*\s/iu, phaseLesen, (s) => PHASE.some(([, , re]) => re.test(kopf(s)))),
 ]);

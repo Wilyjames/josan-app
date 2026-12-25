@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { reglerPruefen, GRUPPEN, reglerKatalog, reglerNach, reglerFuer, reglerNurFuer, reglerSuchen, wertPruefen } from "../index.js";
 import { FRIST } from "../namen.js";
 import { probeQuellen, RECHTE_ALLE } from "../_probe.js";
-import { FRISTEN_KATALOG, F2B_FRISTEN, Q1_FRISTEN, BEDINGUNG_FRISTEN } from "../../../../../zwillingRegler/leitstand/fristenWirken.js";
+import { FRISTEN_KATALOG, F2B_FRISTEN, Q1_FRISTEN, BEDINGUNG_FRISTEN, LN_FRISTEN } from "../../../../../zwillingRegler/leitstand/fristenWirken.js";
 import { SIGNAL_FRISTEN } from "../../../../../signale1216/signalStandard.js";
 import { GLIED_PARAMETER } from "../../../../../zwillingRegler/leitstand/ReglerVoll.jsx";
 import { BEDINGUNG_PARAMETER } from "../../../../../zwillingRegler/leitstand/bedingungParameter.js";
@@ -37,7 +37,7 @@ describe("le contrat", () => {
 
 describe("les mots couvrent toutes les Fristen de l'app", () => {
   it("mêmes (sorte, élément) que les listes de l'app", () => {
-    const app = [...FRISTEN_KATALOG, ...F2B_FRISTEN, ...Q1_FRISTEN, ...BEDINGUNG_FRISTEN, ...SIGNAL_FRISTEN].filter((f) => !f.element.includes("<")).map((f) => `${f.art}:${f.element}`);
+    const app = [...FRISTEN_KATALOG, ...F2B_FRISTEN, ...Q1_FRISTEN, ...BEDINGUNG_FRISTEN, ...SIGNAL_FRISTEN, ...LN_FRISTEN].filter((f) => !f.element.includes("<")).map((f) => `${f.art}:${f.element}`);
     expect(Object.keys(FRIST).sort()).toEqual(app.sort());
   });
   it("chaque Stellschraube du Leitstand est rangée au même maillon ou à la même condition, avec ses effets", () => {

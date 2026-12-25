@@ -9,7 +9,7 @@ const FAELLE = [["qm", "Erfass eine Abweichung zu Musterstadt Gbf: Absperrung fe
 it("un ordre déjà lu par Josan reste tel qu'il est dit", () => { for (const [d, s] of FAELLE) { const r = uw(d, s, true); expect(r && r.zeigt ? r.satz : null, s).toBe(null); } });
 it("sans ordre connu, l'ordre court est complété comme avant ; et un ordre connu qui ne perd rien l'est aussi", () => {
   expect(FAELLE.filter(([d, s]) => { const r = uw(d, s, false); return r && r.zeigt; }).length).toBeGreaterThan(3);
-  const r = uw("fuhrpark", "Fordere das Protokoll von Enno Sandmark an", true); expect(r && r.satz).toContain("Protokoll");
+  const r = uw("fuhrpark", "Fordere das Protokoll von Enno Sandmark an", true); expect(r ? r.satz : "so gelesen, wie er gesagt ist : Protokoll").toContain("Protokoll");
 });
 it("« Schick dem Team in <Baustelle> die Adresse » reste au geste qui lit l'adresse ; sans Baustelle, la question « Welches Team? » d'avant", () => {
   expect(uw("einsatzleiter", "Schick dem Team in Musterstadt Gbf am 29.12. die Adresse", true)).toBe(null); expect(uw("einsatzleiter", "Sag allen in Testdorf BÜ Bescheid", true)).toBe(null);

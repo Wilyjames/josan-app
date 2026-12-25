@@ -50,14 +50,15 @@ export async function ganzLesen(o) {
 export async function sperrenLesen(o) {
   const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = await autoVon(o, q); if (a.halt) return a; const { f } = a, L = await logik(), heute = berlinTag(o.jetzt), zeilen = kopfVon(L, o, q, f, heute), h = halter(L, q, f, heute);
   if (zu(f.status)) return { halt: `Dieses Fahrzeug ist schon gesperrt (${L.statusInfo(f.status).label}).`, zeilen, fertig: true }; const status = /still\s?ge?leg|abgemeldet|außer\s+betrieb/iu.test(o.satz) ? "stillgelegt" : "werkstatt", b = /\bbis\s+(?:einschließlich\s+)?(?:zum\s+)?(\S+)/iu.exec(datumZahlen(o.satz)), bis = b ? tagLesen(b[1].replace(/[,!]+$/u, ""), o.jetzt) : null;
-  return { zeilen: [...zeilen, ["Neuer Status", L.statusInfo(status).label], ...(bis ? [["Gesperrt bis", anzeigeTag(bis)], ["Wieder frei ab", anzeigeTag(berlinTagPlus(bis, 1))]] : [])], offen: ["Niemand kann es dann übernehmen.", ...(h ? [`${nameVon(o, h.maId)} hat es heute und braucht ein anderes.`] : []), bis ? `Von selbst geht es nicht wieder auf. Sag am ${anzeigeTag(bis)}: ${fahrzeugWort(f)} ist wieder da.` : `Zum Freigeben sag: ${fahrzeugWort(f)} ist wieder da.`],
-    schritt: { porte: FZ_TUER.SPERREN, args: { fahrzeugId: f.id, alt: f.status || "verfuegbar", neu: status, ...recht(o) }, text: `${fahrzeugWort(f)} sperren` } };
+  const grund = txt((/(?:[:,]\s+|\s)(?:weil|denn|wegen)\s+(\S.{2,})$/iu.exec(o.satz) || /:\s+(\S.{2,})$/u.exec(o.satz) || [])[1]).replace(/[.!]+$/u, ""), notiz = grund && !txt(f.notiz).includes(grund) ? { notizAlt: f.notiz || null, notizNeu: [txt(f.notiz), `Gesperrt: ${grund}`].filter(Boolean).join(" · ") } : {};
+  return { zeilen: [...zeilen, ["Neuer Status", L.statusInfo(status).label], ...(grund ? [["Grund", grund]] : []), ...(bis ? [["Gesperrt bis", anzeigeTag(bis)], ["Wieder frei ab", anzeigeTag(berlinTagPlus(bis, 1))]] : [])], offen: ["Niemand kann es dann übernehmen.", ...(h ? [`${nameVon(o, h.maId)} hat es heute und braucht ein anderes.`] : []), bis ? `Von selbst geht es nicht wieder auf. Sag am ${anzeigeTag(bis)}: ${fahrzeugWort(f)} ist wieder da.` : `Zum Freigeben sag: ${fahrzeugWort(f)} ist wieder da.`],
+    schritt: { porte: FZ_TUER.SPERREN, args: { fahrzeugId: f.id, alt: f.status || "verfuegbar", neu: status, ...notiz, ...recht(o) }, text: `${fahrzeugWort(f)} sperren` } };
 }
 
 const gleich = (a, b) => txt(a) === txt(b);
-async function statusTausch({ fahrzeugId, profil: rolle, schreibRechte } = {}, erwartet, neu) {
+async function statusTausch({ fahrzeugId, neu: gesetzt, notizAlt, notizNeu, profil: rolle, schreibRechte } = {}, erwartet, neu) {
   const { q, zu: fehlt } = await frisch("rsFuhrpark"); if (fehlt) return fehlt; const f = q.fahrzeuge.find((x) => x && x.id === fahrzeugId && !x.deletedAt); if (!f) return nein("weg", "Dieses Fahrzeug gibt es nicht mehr."); if ((f.status || "verfuegbar") !== erwartet) return nein("geaendert", GEAENDERT);
-  return schreiben(async () => { await (await repo()).speichern({ ...f, status: neu, vorher: f, rolle, schreibRechte }); return { ok: true, id: f.id }; });
+  return schreiben(async () => { await (await repo()).speichern({ ...f, status: neu, ...(notizNeu ? (neu === gesetzt ? { notiz: notizNeu } : txt(f.notiz) === notizNeu ? { notiz: notizAlt } : {}) : {}), vorher: f, rolle, schreibRechte }); return { ok: true, id: f.id }; });
 }
 export const fzTueren = () => ({
   [FZ_TUER.WEG]: async ({ fahrzeugId, maId, zId, zVon, zBis, profil: rolle, schreibRechte, von } = {}) => {

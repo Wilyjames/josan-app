@@ -11,7 +11,7 @@ const DA = /\b(da|eintrifft|eingetroffen|kommt|gekommen|angekommen|vorliegt|eing
 const UHR = /(?:\bum\s+|\bab\s+)?\b(\d{1,2})(?:[:.](\d{2}))?\s*uhr\b|\bum\s+(\d{1,2})(?:[:.](\d{2}))?\b|\b(\d{1,2}):(\d{2})\b/iu;
 const IN = /\bin\s+(\d{1,3}|einer|einem|zwei|drei)\s+(minuten?|stunden?|tag(?:en)?|wochen?)\b/iu;
 const WORT = { einer: 1, einem: 1, zwei: 2, drei: 3 };
-const ZEITWORTE = /\b(?:heute|morgen|übermorgen|uebermorgen|früh|abend|(?:am\s+|nächsten\s+|kommenden\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))\b|\b(?:am\s+)?\d{1,2}\.\d{1,2}\.(?:\d{2,4})?/giu;
+const ZEITWORTE = /(?:\b|\B(?=[äöüÄÖÜ]))(?:heute|morgen|übermorgen|uebermorgen|früh|abend|(?:am\s+|nächsten\s+|kommenden\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))\b|\b(?:am\s+)?\d{1,2}\.\d{1,2}\.(?:\d{2,4})?/giu;
 
 /** Le moment dit, en ISO, ou ce qui manque : `{ am }` ou `{ fehlt }`. Sans heure : 8 Uhr. */
 export function zeitpunkt(satz, jetzt = new Date()) {
