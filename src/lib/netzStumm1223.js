@@ -14,8 +14,9 @@ export const NETZ_STUMM_SCHALTER = "ma:netz_stumm_1223";
 export const STUMM_AB_MS = 5000;
 export function netzStummAn() { try { return schalterAn(NETZ_STUMM_SCHALTER) === true; } catch { return false; } }
 /** Pur : une saisie que seul le RÉSEAU retient (pas une décision, pas un refus) attend-elle depuis plus de 5 s ? */
-export function stummWartet(eintraege, jetzt = Date.now()) {
-  return (eintraege || []).some((x) => x && x.grund === "netz" && !x.wartetAufBestaetigung && Number(x.ts) > 0 && jetzt - Number(x.ts) > STUMM_AB_MS);
+/** `seit` : l'app est ouverte depuis cet instant. 25.12.2026 : une saisie gardée depuis hier n'accuse pas le réseau à l'ouverture (le bandeau passait une demi-seconde, juste après le logo). */
+export function stummWartet(eintraege, jetzt = Date.now(), seit = 0) {
+  return (eintraege || []).some((x) => x && x.grund === "netz" && !x.wartetAufBestaetigung && Number(x.ts) > 0 && jetzt - Math.max(Number(x.ts), seit) > STUMM_AB_MS);
 }
 /** Z3 24.12 (F2, « un message clair et court ») : im Büro dasselbe. Gemessen (Lohnmonat, « abgerechnet », Server antwortet 503) : 45 s ohne
  *  ein Wort. Was von allein läuft (Glocken, Spur, Anwesenheit) ist dort keine Eingabe und zählt nicht. */
@@ -24,7 +25,8 @@ const imMaSchirm = () => typeof document !== "undefined" && !!document.querySele
 export function useNetzStumm() {
   const [stumm, setStumm] = useState(false);
   useEffect(() => {
-    const pruefen = () => { try { setStumm(netzStummAn() && stummWartet([...eingabenVon(ausstehendeSchreibungen(), imMaSchirm()), ...statusHierWartend().map((x) => ({ grund: "netz", ts: new Date(x.am).getTime() }))])); } catch { setStumm(false); } };
+    const seit = Date.now();
+    const pruefen = () => { try { setStumm(netzStummAn() && stummWartet([...eingabenVon(ausstehendeSchreibungen(), imMaSchirm()), ...statusHierWartend().map((x) => ({ grund: "netz", ts: new Date(x.am).getTime() }))], Date.now(), seit)); } catch { setStumm(false); } };
     const uhr = setInterval(pruefen, 1000); const ab = aufSchreiben(pruefen);
     return () => { clearInterval(uhr); ab(); };
   }, []);

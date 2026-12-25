@@ -19,6 +19,11 @@ la porte de toujours, une cloche par personne ; seul « wer und wann » manque.
 
 5. Avant un geste (Urlaub, Krankmeldung, refus, Tausch, personne sur deux Baustellen, jour copié, Fuhrpark, Kasten, Präsenz) : « Übernehmen » n'ouvre plus la feuille, l'appui inscrit la solution ; la réponse et « Rückgängig » restent à l'écran. Qui l'app ne sait pas placer est nommé avant l'appui. Une semaine pas chargée : la feuille, comme sans la clé.
 
+6. Un « Ja » pour toute la chaîne, un seul « Rückgängig » (25.12., sonde `scripts/planspiel-direkt-1223/kette-ja-1225.mjs`, base relue avant, après, et après le retour) :
+   - une voiture ne doit pas rouler et quelqu'un l'a : le premier bouton est « Freies Fahrzeug als Ersatz geben ». La personne reçoit la voiture libre qui convient, ses trajets inscrits partent avec, le message à l'équipage nomme la nouvelle voiture. Le retour rend la nouvelle voiture libre ; la voiture bloquée ne revient jamais à la personne, l'écran le dit.
+   - une personne change de maison : lit neuf, départ de l'ancienne maison, message ; si le départ est refusé, le lit neuf est rendu et l'écran le dit. Le retour remet les deux. Ses trajets sont nommés, avec le bouton pour vérifier le lieu de départ.
+   - un trajet qui ne peut pas suivre est nommé avec son motif, et le bouton ouvre la Fahrgemeinschaft.
+
 Contrat pour ajouter une solution : l'entête de `src/lib/zwilling/loesen/vertrag.js`.
 
 ## Empfehlung

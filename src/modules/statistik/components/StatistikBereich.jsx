@@ -2133,7 +2133,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
           Un seul écran, une seule autorité. */}
       <KostenInventar st={st} toast={toast} drole={drole} akteur={akteurName(drole)}
         schreibRechte={schreibRechte}
-        periode={periode} ankerIso={anker} satzBasis={rentab.res.basis} goto={goto} />
+        periode={periode} ankerIso={anker} satzBasis={rentab.res.basis} summe={rentab.res.summe} goto={goto} />
       <ZuordnungTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />
     </div>
   );

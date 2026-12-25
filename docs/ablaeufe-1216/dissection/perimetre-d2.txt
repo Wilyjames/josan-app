@@ -71,6 +71,7 @@ src/modules/ln/components/IstNachAblageHinweis.jsx
 src/modules/ln/components/KlaerungFristChip.jsx
 src/modules/ln/components/KorrekturGrundFeld.jsx
 src/modules/ln/components/LnBereiche.jsx
+src/modules/ln/components/LnBlattZeigen.jsx
 src/modules/ln/components/LnDossier.jsx
 src/modules/ln/components/LnDrehAnsicht.jsx
 src/modules/ln/components/LnEingangTafel.jsx
@@ -206,6 +207,7 @@ src/modules/ln/zeitbefundLnRegel1214.js
 src/modules/ln/zeitbefundZumLn1222.js
 src/modules/ln/zielZeigen.js
 src/modules/ln/zurUnterschrift.js
+src/modules/ln/zwillingLn1225.js
 src/modules/notation/antwortIdentitaet.js
 src/modules/notation/components/MaStellungnahme.jsx
 src/modules/notation/components/StellungnahmeBanner.jsx
@@ -225,6 +227,7 @@ src/modules/projekte/behinderungKandidaten.js
 src/modules/projekte/components/AbrufRechnungVorschlag.jsx
 src/modules/projekte/components/AbrufVorschlaege.jsx
 src/modules/projekte/components/AkteAnsicht.jsx
+src/modules/projekte/components/BogenBitte.jsx
 src/modules/projekte/components/Checkliste.jsx
 src/modules/projekte/components/EinsatzProjektChip.jsx
 src/modules/projekte/components/HerkunftKopie.jsx
@@ -505,11 +508,13 @@ src/modules/projektierung/lfAusPlan.js
 src/modules/projektierung/lfSchema.js
 src/modules/projektierung/lfSignalisierung.js
 src/modules/projektierung/logic.js
+src/modules/projektierung/materialAufgabe1225.js
 src/modules/projektierung/meldungen.js
 src/modules/projektierung/neueFassung.js
 src/modules/projektierung/parameterUebersicht.js
 src/modules/projektierung/pdfStriche.js
 src/modules/projektierung/pdfWorker.js
+src/modules/projektierung/planBedarf1225.js
 src/modules/projektierung/planBezug.js
 src/modules/projektierung/planKontrolle.js
 src/modules/projektierung/protokolle.js
@@ -576,6 +581,7 @@ src/modules/tagesbericht/components/DialogGesten.jsx
 src/modules/tagesbericht/components/DialogTagRahmen.jsx
 src/modules/tagesbericht/components/DigZwLage.jsx
 src/modules/tagesbericht/components/DiktatKnopf.jsx
+src/modules/tagesbericht/components/DiktatPruefen.jsx
 src/modules/tagesbericht/components/EntlastungKarte.jsx
 src/modules/tagesbericht/components/ErfassungsStand.jsx
 src/modules/tagesbericht/components/EskalationKetteTeil.jsx
@@ -668,7 +674,9 @@ src/modules/tagesbericht/digzwBefund.js
 src/modules/tagesbericht/digzwLage.js
 src/modules/tagesbericht/digzwStil.js
 src/modules/tagesbericht/diktat.js
+src/modules/tagesbericht/diktatGeraet.js
 src/modules/tagesbericht/diktatOnline.js
+src/modules/tagesbericht/diktatPruefen.js
 src/modules/tagesbericht/dossierProfil.js
 src/modules/tagesbericht/entlastung.js
 src/modules/tagesbericht/entwurfAblage.js

@@ -22,7 +22,7 @@ const akteur = () => { try { return verlaufAkteur() || {}; } catch { return {}; 
 /** Le profil courant peut-il écrire le plan ? Règle pas encore chargée, lecteur qui lève, profil absent : non. */
 const darfPlanSchreiben = (darfSchreiben, a) => { try { return !!darfSchreiben && !!a.drole && darfSchreiben("plan", a.drole) === true; } catch { return false; } };
 
-function Innen({ mitDossier, offene, stand: standVon, heute: heuteVon }) {
+function Innen({ mitDossier, offene, ziel, stand: standVon, heute: heuteVon }) {
   const live = useAppStand(), a = akteur(), [regel, setRegel] = useState(null);
   useEffect(() => { let lebt = true; import("../../lib/roles.js").then((m) => { if (lebt) setRegel(() => m.darfSchreiben); }, () => {}); return () => { lebt = false; }; }, []);
   const schreibt = darfPlanSchreiben(regel, a);
@@ -45,11 +45,11 @@ function Innen({ mitDossier, offene, stand: standVon, heute: heuteVon }) {
   const [hand, setHand] = useState(() => (mitDossier && dossierAn() ? { laedt: true } : null));
   useEffect(() => { if (!hand || !hand.laedt) return undefined; let lebt = true; import("./dossierHand.js").then((m) => { if (lebt) setHand(m.dossierHand); }, () => { if (lebt) setHand(null); }); return () => { lebt = false; }; }, [hand]);
   if (hand && hand.laedt && typeof window !== "undefined") return null;
-  return <DreiPlaene offene={offene} dossierHand={hand && !hand.laedt ? hand : null} stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} onNeuLesen={neuLesen} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
+  return <DreiPlaene offene={offene} ziel={ziel} dossierHand={hand && !hand.laedt ? hand : null} stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} onNeuLesen={neuLesen} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
 }
 
-/** `offene` : la page propose d'abord ce qui manque dans les 7 jours (« Ziel suchen »). `mitDossier` faux : une nouvelle Baustelle, le dossier en main ne donne pas le but. */
-export function ZielPlanHost({ mitDossier = true, offene = false, stand = undefined, heute = undefined, an = dreiPlaeneAn }) {
+/** `offene` : la page propose d'abord ce qui manque dans les 7 jours (« Ziel suchen »). `mitDossier` faux : une nouvelle Baustelle, le dossier en main ne donne pas le but. `ziel` : le but déjà dit (dans la ville). */
+export function ZielPlanHost({ mitDossier = true, offene = false, ziel = null, stand = undefined, heute = undefined, an = dreiPlaeneAn }) {
   if (!an()) return null;
-  return <Innen mitDossier={mitDossier} offene={offene} stand={stand} heute={heute} />;
+  return <Innen ziel={ziel} mitDossier={mitDossier} offene={offene} stand={stand} heute={heute} />;
 }
