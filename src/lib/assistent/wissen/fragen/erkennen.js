@@ -10,6 +10,8 @@
 import { normalisieren, datumAus, kwAus, monatVon, relativesDatum } from "../../lesehilfe.js";
 import { zeitAus, fastGleich, VERBEN } from "../../grammatik.js";
 import { berlinTag, berlinTagPlus, isoWeek, isoJahr } from "../../../dates.js";
+import { deutscheFeiertage } from "../../../lohn.js";
+import { spanneLesen } from "./zeitSpanne1224.js";
 import { BEGRIFFE, MUSTER } from "./begriffe.js";
 
 export const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
@@ -139,11 +141,13 @@ const FEST = [
   [/\b(tag der arbeit|erste[nr]? mai)\b/, 5, 1, 1],
   [/\btag der (deutschen )?einheit\b/, 10, 3, 1],
 ];
+/** Der nächste gesetzliche Feiertag ab heute, mit den Feiertagen, die direkt daneben liegen (auch gestern, wenn heute der zweite ist). */
+const feiertagNah = (heute) => { const j = +heute.slice(0, 4), F = new Set([...deutscheFeiertage(j), ...deutscheFeiertage(j + 1)]); let von = [...F].filter((t) => t >= heute).sort()[0]; if (!von) return null; while (F.has(berlinTagPlus(von, -1))) von = berlinTagPlus(von, -1); let tage = 1; while (F.has(berlinTagPlus(von, tage))) tage++; return { von, tage }; };
 /** Aussi des prénoms : « Arbeitet Noel morgen? ». */
 const FESTNAME = /^(noel|silvester|sylvester|craciun)$/;
 const WOCHENENDE = /\b(wochenende|week[- ]?end|hafta sonu|weekend\w*)\b/;
 /** Une phrase au passé (allemand) : son jour de la semaine est derrière nous. */
-export const VORBEI = /\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|angekommen|eingereicht|reingekommen|gearbeitet)\b|\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (gearbeitet|gefahren|angekommen)\b|\bvon (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (angekommen|da|drin)\b/;
+export const VORBEI = /\b(hat|hast|haben|gibt|gab|sind|ist)\b.*\bschon (?:n?en |eine?n? |der |den |die |alle )?(?:ln|lns|leistungsnachweise?)\b|\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|angekommen|eingereicht|reingekommen|gearbeitet)\b|\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (gearbeitet|gefahren|angekommen)\b|\bvon (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (angekommen|da|drin)\b/;
 const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
 const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 /** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */
@@ -177,12 +181,20 @@ export function zeitLesen(text, jetzt) {
   const jahr = (/\b(20\d{2})\b/.exec(n) || [])[1];
   z.monate = [...new Set(z.monate)].map((m) => (jahr ? `${jahr}-${String(m).padStart(2, "0")}` : naheJahr(m, 15, heute).slice(0, 7)));
   const setzeTag = (iso) => { z.tag = iso; z.woche = wocheAus(montagVon(iso)); z.monat = iso.slice(0, 7); z.genannt = "tag"; };
+  const sp = spanneLesen(n, heute, VORBEI.test(n));   // von wann bis wann : zuerst, sonst blieb von zwei Tagen einer
+  if (sp && sp.tag) { setzeTag(sp.tag); return z; }
+  if (sp && sp.montag) { z.woche = wocheAus(sp.montag); z.monat = sp.montag.slice(0, 7); z.genannt = "woche"; return z; }
+  if (sp && sp.jahr) { z.jahrSpanne = sp; return z; }   // ein Jahr : viele Leser lesen es selbst ; die anderen bekommen es aus zeitraum()
+  if (sp) { setzeTag(sp.von); if (!sp.ab && !sp.seit) z.tag = null; z.genannt = "spanne"; z.spanne = sp; return z; }
   if (RE.naechste.test(n)) { z.woche = wocheAus(berlinTagPlus(z.woche.montag, 7)); z.genannt = "woche"; }
   else if (RE.letzte.test(n)) { z.woche = wocheAus(berlinTagPlus(z.woche.montag, -7)); z.genannt = "woche"; }
   else if (kw != null) { z.woche = wocheAus(kwMontag(kw, jahr ? +jahr : null, heute)); z.genannt = "woche"; }
   else if (RE.diese.test(n)) z.genannt = "woche";
   const fest = d ? null : FEST.find(([re]) => re.test(n.replace(/['’]/g, " "))), setzeSpanne = (von, tage, wort) => { const bis = berlinTagPlus(von, tage - 1); setzeTag(von); z.tag = null; z.genannt = "spanne"; z.spanne = { von, bis, wort: `${wort} (${dmj(von)} ${tage === 2 ? "und" : "bis"} ${dmj(bis)})` }; };
-  if (fest) { const von = naheJahr(fest[1], fest[2], heute); if (fest[3] === 1) setzeTag(von); else setzeSpanne(von, fest[3], fest[3] === 2 ? "Weihnachten" : "Zwischen den Jahren"); }
+  // « am Feiertag », « an den Feiertagen » : der nächste gesetzliche Feiertag und die gleich daneben (25. und 26.12.), nicht die ganze Woche. Ein genannter Monat bleibt der Monat.
+  const ft = !d && !fest && !z.monate.length && !z.genannt && /\b(am|an|der|den|die|dem|uber) (nachsten? |kommenden? )?feiertage?n?\b/.test(n) && !/\b(viele|viel|oft|nach|jeder|jeden|alle)\b/.test(n) ? feiertagNah(heute) : null;
+  if (ft) { if (ft.tage === 1) setzeTag(ft.von); else setzeSpanne(ft.von, ft.tage, "Feiertage"); }
+  else if (fest) { const von = naheJahr(fest[1], fest[2], heute); if (fest[3] === 1) setzeTag(von); else setzeSpanne(von, fest[3], fest[3] === 2 ? "Weihnachten" : "Zwischen den Jahren"); }
   else if (!d && WOCHENENDE.test(n) && !(z.monate.length && !/\b(am|dieses|letztes|nachstes|nachsten|vom) wochenende\b/.test(n)) && !Number.isInteger(g.wochentag)) {
     let sa = berlinTagPlus(z.woche.montag, 5); if (z.genannt !== "woche") { if (/\b(nachste[ns]?|kommende[ns]?|prochain|next)\b/.test(n)) sa = berlinTagPlus(sa, 7); else if (/\b(letzte[ns]?|vergangene[ns]?|dernier|last)\b/.test(n) || (VORBEI.test(n) && sa > heute)) sa = berlinTagPlus(sa, -7); }
     setzeSpanne(sa, 2, "Wochenende");
