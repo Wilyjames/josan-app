@@ -97,7 +97,7 @@ const REGELN = Object.freeze({
     r("unt-f1", "\\bnichts zum (?:schlafen|pennen|ubernachten)\\b|\\bohne (?:schlafplatz|bett|unterkunft)\\b"),
     r("unt-f4", "\\bheimfahren\\b|\\b(?:fahren|fahrt|pendeln|sprit|heimfahren)\\b.*\\b(?:oder|statt|als|gegen)\\b|\\b(?:oder|statt|als|gegen)\\b.*\\b(?:fahren|fahrt|pendeln|sprit|heimfahren)\\b|\\blohnt sich\\b", { vor: true }),
     r("unt-f11", "\\b(?:adresse|anschrift)\\b"),
-    r("unt-f11", `^wo (?:ist|liegt|steht|finde ich)\\b`, { nurWenn: (t, da) => !da.person && /\b(?:haus|pension|hotel|wohnung|unterkunft)\b/.test(t) }),
+    r("unt-f11", `^wo (?:ist|liegt|steht|finde ich)\\b`, { nurWenn: (t, da) => !da.person && /\b(?:haus|pension|hotel|wohnung|unterkunft)\b/.test(t) && !/vertrag|schlussel|rechnung/.test(t) }),
     r("unt-f10", "\\b(?:miet|unterkunft|unterkunfts|hotel|wohnungs)kosten\\b|\\b(?:kostet|kosten|zahlen|bezahlen|ausgeben|geben)\\b.*\\b(?:haus|wohnung\\w*|unterkunft\\w*|hotels?|zimmer|pension)\\b|\\bwas kosten .*\\bbetten\\b", { nicht: /\bnacht\b/ }),
     r("unt-f5", "\\bentscheid\\w*"),
     r("unt-f6", "\\bletzte[rs]? (?:unterkunft|aufenthalt|hotel|zimmer|haus)\\b|\\b(?:letztes mal|letzte mal|beim letzten mal|zuletzt|fruher)\\b"),

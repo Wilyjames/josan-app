@@ -2,6 +2,8 @@
 export const PERSONAL_WIDERRUF = Object.freeze({
   abwesenheitEntscheiden: { porte: "abwesenheitEntscheidenZurueck", text: "Die Entscheidung zurücknehmen" },
   abwesenheitEintragen: { porte: "abwesenheitEintragenZurueck", text: "Den Eintrag wieder stornieren" },
+  krankBeenden: { porte: "krankBeendenZurueck", text: "Die alte Krankmeldung wieder eintragen" },
+  krankVerlaengern: { porte: "krankVerlaengernZurueck", text: "Die Verlängerung wieder stornieren" },
   sonstigenAntragEntscheiden: { porte: "sonstigenAntragZurueck", text: "Den Antrag wieder in Prüfung nehmen" },
   nachweisEintragen: { porte: "nachweisZurueck", text: "Den Nachweis wieder in den Papierkorb legen" },
   psaAusgabeEintragen: { porte: "psaAusgabeZurueck", text: "Die Ausgabe stornieren" },
@@ -10,4 +12,14 @@ export const PERSONAL_WIDERRUF = Object.freeze({
   vertragsartSetzen: { porte: "vertragsartZurueck", text: "Den bisherigen Vertrag wieder eintragen" },
   wochenstundenSetzen: { porte: "wochenstundenZurueck", text: "Die bisherigen Wochenstunden wieder eintragen" },
   urlaubskontoSetzen: { porte: "urlaubskontoZurueck", text: "Das Urlaubskonto wieder zurückstellen" },
+  verwaltungAnlegen: { porte: "verwaltungAnlegenZurueck", text: "Den neuen Eintrag in den Papierkorb legen" },
+  verwaltungLoeschen: { porte: "verwaltungLoeschenZurueck", text: "Aus dem Papierkorb zurückholen" },
+  verwaltungZurueckholen: { porte: "verwaltungZurueckholenZurueck", text: "Wieder in den Papierkorb legen" },
+  psaArtikelZahlSetzen: { porte: "psaArtikelZahlZurueck", text: "Die bisherige Zahl wieder eintragen" },
+  psaBestellungGeliefert: { porte: "psaBestellungGeliefertZurueck", text: "Den bisherigen Stand der Bestellung wieder eintragen" },
+  nachweisPruefen: { porte: "nachweisPruefenZurueck", text: "Die Prüfung wieder öffnen" },
+  dokumentPflichtSetzen: { porte: "dokumentPflichtZurueck", text: "Die Pflicht wieder zurückstellen" },
+  einsatzFreigeben: { porte: "einsatzFreigebenZurueck", text: "Die Freigabe wieder öffnen" },
+  funktionenAendern: { porte: "funktionenZurueck", text: "Die bisherigen Funktionen wieder eintragen" },
+  checkinZeitSetzen: { porte: "checkinZeitZurueck", text: "Die bisherige Uhrzeit wieder eintragen" },
 });

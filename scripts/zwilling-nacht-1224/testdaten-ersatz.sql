@@ -31,9 +31,17 @@ begin
       'maFunktionen', coalesce(v -> 'maFunktionen', '{}'::jsonb) || (select jsonb_object_agg(id, jsonb_build_array(v_fn)) from smart3_p),
       'maDokumente', coalesce(v -> 'maDokumente', '[]'::jsonb) || (select jsonb_agg(jsonb_build_object('id', 'smart3-dok-' || id, 'mitarbeiterId', id, 'typId', 'smart3-typ', 'ausgestelltAm', v_montag - 400,
           'ablaufAm', case when id = 'smart3-e5' then v_montag - 10 else v_montag + 400 end, 'notiz', null, 'deletedAt', null, 'createdAt', now(), 'pruefung', jsonb_build_object('status', case when id = 'smart3-e6' then 'offen' else 'geprueft' end, 'wer', 'Smartprobe', 'am', now(), 'notiz', null)))
-        from smart3_p)))::text
+        from smart3_p) || coalesce((select jsonb_agg(jsonb_build_object('id', 'smart3-dok-' || p.id || '-' || (y ->> 'id'), 'mitarbeiterId', p.id, 'typId', y ->> 'id', 'ausgestelltAm', v_montag - 400, 'ablaufAm', v_montag + 400, 'notiz', null, 'deletedAt', null,
+          'createdAt', now(), 'pruefung', jsonb_build_object('status', 'geprueft', 'wer', 'Smartprobe', 'am', now(), 'notiz', null)))
+        from smart3_p p, jsonb_array_elements(coalesce(v -> 'dokumentTypen', '[]'::jsonb)) y where y ->> 'pflicht' = 'true'), '[]'::jsonb)))::text
     from (select value::jsonb v from public.app_state where key = 'state:verwaltung') x where s.key = 'state:verwaltung';
   if not found then raise exception 'state:verwaltung fehlt.'; end if;
+  -- La Plansperre du serveur juge sur les TABLES. Là où le miroir y porte les personnes, un Nachweis Pflicht que le miroir n'a pas porté est posé aussi (même clé) :
+  -- sans lui, la semaine est refusée « nicht_planbar » (vu au TEST le 25.12.).
+  insert into public.ma_dokumente (mitarbeiter_id, typ_id, ausgestellt_am, ablauf_am, pruefung_status, pruefung_wer, pruefung_am, source_key)
+  select m.id, t.id, v_montag - 400, v_montag + 400, 'geprueft', 'Smartprobe', now(), 'smart3-dok-' || p.id || '-' || coalesce(t.source_key, t.id::text)
+    from smart3_p p join public.mitarbeiter m on m.source_key in (p.id, 'ma:' || p.id) and m.deleted_at is null cross join public.dokument_typen t where t.aktiv and t.pflicht
+  on conflict (source_key) do nothing;
   update public.app_state set version = version + 1, value = (value::jsonb ||
     (select jsonb_agg(jsonb_build_object('id', 'smart3-antrag-' || id, 'typ', case when fehlt then 'krank' else 'urlaub' end, 'maId', id, 'name', name, 'status', 'genehmigt', 'erstellt', now(), 'von', v_montag, 'bis', v_montag + 6, 'detail', 'Smartprobe'))
        from smart3_p where (fehlt and i not in (7, 13)) or id = 'smart3-e4'))::text where key = 'state:antraege';
@@ -54,7 +62,12 @@ begin
               from (select distinct pi from smart3_z where b = k.b) r)) order by k.b)
     into v_neu from (values (0, 'Smartprobe Nord'), (1, 'Smartprobe Süd')) k (b, name);
   v_r := public.plan_woche_schreiben(v_tag, jsonb_set(v_woche, '{blocks}', (v_woche -> 'blocks') || v_neu), v_lese -> 'gelesen');
-  if coalesce((v_r ->> 'ok')::boolean, false) is not true then raise exception 'Plan nicht geschrieben : %', coalesce(v_r ->> 'code', v_r::text); end if;
+  if coalesce((v_r ->> 'ok')::boolean, false) is not true then
+    -- la raison, sans nom de personne : le régime, et les types de Nachweis qui ferment une personne d'essai
+    raise exception 'Plan nicht geschrieben : % · Regel % · % · Zeilen %', coalesce(v_r ->> 'code', v_r::text), public.dokument_sperrregel(),
+      coalesce((select string_agg(distinct t.name || case when t.pflicht then ' (Pflicht)' else '' end, ', ') from public.mitarbeiter m join smart3_p p on m.source_key in (p.id, 'ma:' || p.id) cross join public.dokument_typen t
+                 where p.id not in ('smart3-e5', 'smart3-e6') and t.aktiv and not public.dokument_typ_gedeckt(m.id, t.id)), 'kein Nachweis offen'), left(v_r ->> 'zeilen', 300);
+  end if;
   perform set_config('request.jwt.claims', '', true);
 
   -- ③ treize ordres, cinq à la fois : le serveur juge deux minutes avant la fin du délai, l'app exécute après

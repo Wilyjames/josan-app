@@ -62,7 +62,7 @@ async function arbzeit(o, weeks, wi, week, zellen, name) {
 const SCHIEB = /^(?:bitte\s+)?(?:pack|setz|steck|tu|stell|schick|hol|nimm|bring|verschieb|versetz|verleg|schieb|zieh)\S*\s/iu, TRAG = /^(?:bitte\s+)?(?:plan|teil|trag|schreib)\S*\s/iu, RAUSWORT = /\b(?:raus|heraus|runter|herunter|weg|frei|ab|aus\s+(?:dem|der))\s*[.!]*$|\b(?:frei|runter)\b/iu;
 const vorOrt = (s, O) => new RegExp(`\\b(?:auf|in|nach|zu|zur|bei)\\s+(?:die\\s+|der\\s+|das\\s+)?(?:baustelle\\s+)?${teile(O)[0].replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu").test(s);
 function istEin(s, welt) {
-  if (!nurPlan(s) || /(?:^|[^\p{L}])(?:mangel|mängel|abweichung|unfall|schaden|tankbeleg|vorschuss|notiz)(?![\p{L}])/iu.test(s) || RAUSWORT.test(s) || funktionen(s).some((f) => f.statt)) return false; const k = ohneGrund(s).satz, P = leute(k, welt), O = orte(k, welt); if (O.length !== 1 || !(P.personen.length || P.mehrdeutig.length)) return false; const T = tage(k, new Date()), n = T ? T.iso.length : 0;
+  if (!nurPlan(s) || /(?:^|[^\p{L}])(?:mangel|mängel|abweichung|unfall|schaden|tankbeleg|vorschuss|notiz|antwort|stellungnahme|vorfall|bewertung)(?![\p{L}])/iu.test(s) || RAUSWORT.test(s) || funktionen(s).some((f) => f.statt)) return false; const k = ohneGrund(s).satz, P = leute(k, welt), O = orte(k, welt); if (O.length !== 1 || !(P.personen.length || P.mehrdeutig.length)) return false; const T = tage(k, new Date()), n = T ? T.iso.length : 0;
   if (SCHIEB.test(k)) return vorOrt(k, O[0]) || (n > 0 && nurFuell(k.replace(SCHIEB, ""), P.personen, O)); if (TRAG.test(k)) return (n > 1 || P.personen.length > 1 || !/^(?:bitte\s+)?plan/iu.test(k) || !!uhr(k).von) && (vorOrt(k, O[0]) || /\bein\b/iu.test(k)); return P.personen.length > 0 && (n > 0 || !T) && nurFuell(k.replace(/\b(?:kann|könnte|mit)\b(?!.*\bnicht\b)/iu, "").replace(/\b(?:ist|is)\b(?=.*\bdabei\b)/iu, "").replace(/\bwie\s+(?:immer|sonst|üblich)\b/iu, ""), P.personen, O);
 }
 async function einLesen(o) {
@@ -74,11 +74,13 @@ async function einLesen(o) {
   for (const p of P.personen) for (const l of jeWoche(stand, iso)) {
     const amt = ((kontextAm(o, l[0]) || {}).maFunktionen || {})[p.maId] || [], args = { was: "ordre", art: ART.EINPLANEN, person: p.name, iso: l, ort, funktion: F ? F.funktion : null, funktionen: amt, schicht: sch, beginn: U.von && U.bis ? U.von : "", ende: U.von && U.bis ? U.bis : "", versetzen };
     const satzMit = (verb, i) => `${verb} ${p.name} ${wann(i)} nach ${ort}${F ? ` als ${F.funktion}` : ""}${U.von && U.bis ? `, ${U.von} bis ${U.bis} Uhr` : ""}`, r = ordreVorbereiten({ weeks: stand, args, stammdaten: sd, darf });
+    if (!r.ok && r.refus.code === "doppelt" && !r.wo && P.personen.length > 1) { zeilen.push([p.name, "steht dort schon im Plan"]); continue; }   // A5 25.12 : « pack enno und cleo nach … », Cleo ist schon da : Enno kommt dazu
     if (!r.ok) { if (r.refus.code === "keine_schicht" && r.iso && l.length > 1) { const da = iso.filter((i) => { const t = wochenTag(stand, i); return t && schichtenAmTag(t.week, ort, t.d, { schicht: sch }).length; }); if (da.length) return frage(`${ort} läuft nicht an allen diesen Tagen: ${und(iso.filter((i) => !da.includes(i)).map(kurzT))} ${iso.length - da.length === 1 ? "fehlt" : "fehlen"} im Plan`, [`Dort läuft es am ${und(da.map(kurzT))}. Nur diese Tage?`], [{ text: da.length === 1 ? "Nur diesen Tag" : `Nur diese ${da.length} Tage`, frage: satzMit("Setz", da) }]); } if (r.refus.code === "keine_schicht" && r.iso) return nichtDa(o, ort, r.iso, l.length === 1 ? (t) => satzMit("Setz", [t]) : null); if (r.refus.code === "doppelt" && r.wo && !versetzen) return frage(r.refus.text, [`Soll ${p.name} von dort weg und nach ${ort}?`], [{ text: `Ja, nach ${ort} versetzen`, frage: satzMit("Versetze", iso) }]); return halt(/[.!?]$/u.test(r.refus.text) ? r.refus.text : `Nicht möglich, wegen: ${r.refus.text}`, zeilen); }
     const neu = wocheMit(stand[r.wi], r.l), a = await arbzeit(o, stand, r.wi, neu, r.info, p.name); if (a) return halt(`${p.name}: ${a}`, zeilen);
     for (const i of r.info) { zeilen.push([kurzT(i.iso), [P.personen.length > 1 ? p.name : "", i.uhr, i.funktion, i.alt && i.alt.length ? `kommt von ${i.alt[0].titel}` : ""].filter(Boolean).join(", ")]); if (i.dazu) offen.add("Dort war kein Platz frei: es kommt ein Posten dazu."); if (i.neu) offen.add(`Dort steht zu dieser Zeit noch keine Schicht: Wily legt sie an.`); if (i.alt && i.alt.length) offen.add("Der alte Platz ist danach frei und braucht Ersatz. Hatte die Person dort zugesagt, bekommt sie sofort Bescheid."); }
     schritte.push(plan({ ...args, stand: r.stand }, `${p.name} ${wann(l)} nach ${ort} einplanen`)); stand = stand.map((w, i) => (i === r.wi ? neu : w));
   }
+  if (!schritte.length) return halt(`${und(P.personen.map((p) => p.name))} stehen dort schon im Plan. Es ist nichts zu tun`, zeilen);
   return { zeilen, offen: [...offen, "Die neue Schicht geht mit „Plan senden“ raus."], schritte };
 }
 
@@ -344,7 +346,7 @@ const nochEiner = (s, welt) => { const g = ohneGrund(glatt(s)).grund; return !!g
 /** Ist der Satz einer dieser Aufträge ? Dann liest ihn kein anderer Teil von Wily davor. */
 export const planOrdre = (s, welt) => !nochEiner(s, welt) && PO_GESTEN.some((g) => g.passt(s, welt));
 /** In der App des Mitarbeiters : jemand anderem frei geben ist ein Auftrag für das Büro. */
-export const freiFuerAndere = (s) => { const q = glatt(s); return FREI.test(q) && nurPlan(q) && !/\b(?:mich|mir|ich|uns|wir)\b/iu.test(q); };
+export const freiFuerAndere = (s) => { const q = glatt(s); return FREI.test(q) && !/^(?:hätt|bräucht|brauch|möcht|will|wollt|würd|wär|hab|nehm|kann|darf|bin|bitte|gern|urlaub)\p{L}*\s/iu.test(q.replace(/^bitte\s+/iu, "")) && nurPlan(q) && !/\b(?:mich|mir|ich|uns|wir)\b/iu.test(q); };
 
 // ---- andere Worte für Sätze, die der Planungsassistent schon kann -----------------------------------
 const LUECKE = /^(?:bitte\s+)?(?:(?:mach|stopf|schließ|füll|besetz)\S*\s+(?:mir\s+|ma\s+|mal\s+)*(?:die\s+|alle\s+)?(?:lücken?|löcher|loch|offenen?\s+(?:plätze|stellen|schichten)|freien?\s+(?:plätze|stellen|schichten))\b(.*?)(?:\s+(?:zu|auf|voll|dicht))?)$/iu;

@@ -18,3 +18,20 @@
 .zp.zp.zp .zp-mitte { display: grid; gap: inherit; align-content: start; min-width: 0; }
 .zp.zp.zp .zp-mitte > * { min-width: 0; }
 .zp.zp.zp .zp-getan > .v2e-satz { font-weight: 600; }
+/* ZWILLING-SMART-4 · 25.12.2026 · « Was passiert nach dem Ja? » (zwilling:dossier_1225) : cinq lignes calmes, un point de couleur, le mot, la phrase */
+.zp.zp.zp .zp-nachja { display: grid; gap: 4px; max-width: 46rem; margin-top: 4px; }
+.zp.zp.zp .zp-nachja-titel { margin: 0; font-size: 14px; line-height: 21px; font-weight: 600; }
+.zp.zp.zp .zp-nachja ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.zp.zp.zp .zp-nachja li { display: grid; grid-template-columns: 8px 9.5rem minmax(0, 1fr); gap: 2px 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--linie-weich); font-size: 14px; line-height: 20px; }
+.zp.zp.zp .zp-nachja li > span { width: 8px; height: 8px; border-radius: 50%; background: var(--tx-muted); align-self: center; }
+.zp.zp.zp .zp-nachja li:is([data-stand=macht], [data-stand=fertig]) > span { background: var(--st-ok); }
+.zp.zp.zp .zp-nachja li:is([data-stand=teil], [data-stand=offen]) > span { background: var(--st-warn); }
+.zp.zp.zp .zp-nachja li > b { font-weight: 600; }
+.zp.zp.zp .zp-nachja li > small { justify-self: end; grid-row: 1; grid-column: 3; font-size: 12.5px; color: var(--tx-muted); }
+.zp.zp.zp .zp-nachja li:is([data-stand=teil], [data-stand=offen]) > small { color: var(--st-warn); }
+.zp.zp.zp .zp-nachja li > p { grid-column: 2 / -1; margin: 0; color: var(--tx-muted); font-size: 12.5px; line-height: 18px; overflow-wrap: anywhere; }
+.zp.zp.zp .zp-neu { margin: 0; font-size: 14px; line-height: 21px; font-weight: 600; }
+@media (max-width: 640px) { .zp.zp.zp .zp-nachja li { grid-template-columns: 8px minmax(0, 1fr) auto; } }
+.zp.zp.zp .zp-da { margin: 0; font-size: 14px; line-height: 21px; }
+.zp.zp.zp .zp-da button { appearance: none; border: 0; background: none; padding: 8px 4px; margin: -8px 0; min-height: 36px; font: inherit; font-size: 12.5px; color: var(--akzent-tx); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 640px) { .zp.zp.zp .zp-da button { min-height: 44px; display: block; padding: 8px 0; margin: 0; text-align: left; } }

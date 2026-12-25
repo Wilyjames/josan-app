@@ -12,6 +12,7 @@
 //   ③ sinon, le refus d'avant, mot pour mot.
 //  L'IA ne répond jamais elle-même et n'écrit rien.
 // ============================================================
+import { auftragWeiter } from "./auftragWeiter1225.js";
 import { ttFor } from "../../i18n.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js"; import { wortNormal } from "../../lib/assistent/worte.js"; import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
@@ -156,7 +157,7 @@ export async function kiNachdenken({ ki, q, w0, kontext = null, sprache, jetzt, 
   if (r && r.auswahl && r.auswahl.length === 1) { const f = { ...auswahlAntwort(r.auswahl, sprache) }; setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:auswahl", verstanden: [] }, f } : x))); return; }
   //  « Welche Bankverbindung hat Max? » : l'app sait dire pourquoi elle ne l'a pas (fuehrtNicht.js) ; cette phrase est meilleure que « noch nicht ».
   if (r && r.fehlt && hier && hier.lese) { const f7 = (s) => /(?:^|\|)(?:koo-f7|ma-f90)$/.test(hier.lese(s) || ""); if (f7(q)) { setFaden((alt) => alt.filter((x) => x.id !== id)); hier.los(); return; } if (f7(r.fehlt)) { stellen(r.fehlt, { ohneKi: true, kiSatz: { satz: r.fehlt, frage: q }, ersetzt: id, ...dau }); return; } }
-  if (r && r.fehlt && !(hier && hier.karte)) { const { naechsteFragen } = await import("../../lib/ki/beispiele1224.js"), f = fehltAntwort(r.fehlt, sprache, naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext, 3)); setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:fehlt", verstanden: [] }, f } : x))); return; }
+  if (r && r.fehlt && !(hier && hier.karte)) { const { naechsteFragen } = await import("../../lib/ki/beispiele1224.js"), f = (sprache === "de" && auftragWeiter(q, { auftragOffen: true }, null, { kontext, jetzt: jetzt || new Date() })) || fehltAntwort(r.fehlt, sprache, naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext, 3)); setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:fehlt", verstanden: [] }, f } : x))); return; }
   if (r && r.unklar && hier && hier.fremd) { const f = await nachbarnZeigen({ q, w0, kontext, sprache }).catch(() => null); if (f) { setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:unklar", verstanden: [] }, f } : x))); return; } }
   if (hier) { setFaden((alt) => alt.filter((x) => x.id !== id)); hier.los(); return; }   // l'IA n'a rien d'autre, ou elle ne répond pas : la lecture de Wily, comme sans réseau
   const fH = handbuchStatt();

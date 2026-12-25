@@ -22,6 +22,9 @@ describe("la ville ouvre les trois plans", () => {
     const w = fensterNeu(); let n = 0, recht = false; dreiPlaeneAnschliessen(() => { n++; }, { fenster: w, darf: () => recht, an: ja }); expect(w.speicher.has(MARKE)).toBe(false); w.sag(BITTE); expect(n).toBe(0);
     recht = true; w.sag(BITTE); expect(n).toBe(1); recht = false; w.sag(BITTE); expect(n).toBe(1);
   });
+  it("« Neue Baustelle » n'ouvre pas le dossier en main ; seulement si la ville le demande", () => {
+    const w = fensterNeu(), l = []; dreiPlaeneAnschliessen((d) => l.push(d), { fenster: w, darf: ja, an: ja }); w.sag(BITTE); w.sag({ ...BITTE, dossier: true }); w.sag({ ...BITTE, dossier: "ja" }); expect(l).toEqual([false, true, false]);
+  });
   it("deux clés : la ville sans la page des trois plans ne montre rien", () => {
     const an = (...k) => (d) => k.includes(d); expect(dreiStadtAn(an("zwilling:drei_plaene_stadt_1225"))).toBe(false); expect(dreiStadtAn(an("zwilling:ziel_drei_plaene_1224"))).toBe(false);
     expect(dreiStadtAn(an("zwilling:drei_plaene_stadt_1225", "zwilling:ziel_drei_plaene_1224"))).toBe(true); expect(dreiStadtAn(() => { throw new Error("x"); })).toBe(false);

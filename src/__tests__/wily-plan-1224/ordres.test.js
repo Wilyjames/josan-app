@@ -211,3 +211,8 @@ it("« do it » bleibt englisch, « mi » zählt nur mit Namen, Baustelle oder F
   for (const s of ["Yes, do it.", "do you know who works in testdorf", "bruno do testdorf w poniedziałek", "mi piace"]) expect(JSON.stringify(U(s)), s).not.toMatch(/donnerstag|mittwoch/iu);
   expect(unterwegs("mittwoch brauch ich in testdorf keine zwei leute", { welt: welt(), kontext: kontext(), faden: [], jetzt: JETZT }, true)).toBe(null); expect(U("testdorf mi 7-15 uhr")).toEqual({ satz: "testdorf mittwoch 7-15 uhr", zeigt: "testdorf mi 7-15 uhr" });
 });
+it("der eigene Wunsch eines Mitarbeiters ist kein Auftrag für das Büro ; für einen Kollegen schon", async () => {
+  const { freiFuerAndere } = await import("../../modules/assistent/voll1224/planOrdres.js");
+  for (const s of ["brauch den 9. januar frei", "hätte gern mal zwei wochen frei"]) expect(freiFuerAndere(s), s).toBe(false);
+  for (const s of ["bruno dienstag frei", "gib bruno am dienstag frei"]) expect(freiFuerAndere(s), s).toBe(true);
+});
