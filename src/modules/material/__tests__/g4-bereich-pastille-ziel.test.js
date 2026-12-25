@@ -48,7 +48,7 @@ describe("G4 · AUS — les comptes des pastilles de Material ne bougent pas", (
 
   it("MaterialVerfolgung (QR-Zentrale) : pruefen = Prüfungen + Vorschläge, ueberblick = überfällig", () => {
     const z = zahlenObjekt(VERF);
-    expect(z).toContain("pruefen: offenePruefungen.length + vorschlaege.length");
+    expect(z).toContain("pruefen: alleP.length + vorschlaege.length");
     expect(z).toContain("ueberblick: kz.ueberfaellig || 0");
   });
 });
