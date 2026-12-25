@@ -24,3 +24,14 @@ describe("Dossier", () => {
     const wer = { drole: "chefin", id: "p1" }; dossierHeim({ ...D, dinge: D.dinge.map((x) => ({ ...x, gewaehlt: false })) }, F, wer); expect(dossierLesen(wer).dinge.every((x) => x.gewaehlt === false)).toBe(true); dossierMerken(null, wer);
   });
 });
+
+describe("eine ältere Stadt", () => {
+  it("nimmt das Ziel an, ohne den Fall zu kennen : die App erfährt es ; die neue Seite sagt « dossier », dann schweigt die App", async () => {
+    const { josanAnschliessen } = await import("../anschluss.js"), P = await import("../post.js"); an();
+    for (const [antwort, erwartet] of [[{ art: "josan-ziel-da" }, 1], [{ art: "josan-ziel-da", dossier: true }, 0]]) {
+      const h = new Set(), seite = { postMessage: vi.fn() }, fenster = { location: { origin: "https://app" }, addEventListener: (_a, f) => h.add(f), removeEventListener: (_a, f) => h.delete(f) }, aelter = vi.fn(), ab = josanAnschliessen({ rahmen: () => seite, fenster, einsAn: () => true, aelter });
+      expect(P.zielLegen({ dossier: D })).toBe(true); for (const data of [{ von: "josan-planspiel", art: "gezeigt" }, antwort]) for (const f of h) f({ origin: "https://app", source: seite, data });
+      expect(seite.postMessage).toHaveBeenCalledTimes(1); expect(aelter).toHaveBeenCalledTimes(erwartet); expect(P.zielSehen()).toBe(null); ab();
+    }
+  });
+});

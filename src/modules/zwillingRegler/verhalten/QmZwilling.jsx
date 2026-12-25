@@ -3,7 +3,7 @@
 //  rien calculé, RIEN LU). Règles : qmZwilling.js. Chaque panneau lit ce que son écran a déjà lu ; seul le panneau du
 //  QM-Cockpit lit le registre des écarts lui-même (la même requête NK_QK que le registre), et seulement allumé.
 // ============================================================
-import { useMemo, useState, useSyncExternalStore } from "react"; import { darfKontrolle, kontrolleOeffnen } from "../../audit/kontrollSchicht1225.js";
+import { useMemo, useState, useSyncExternalStore } from "react"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { darfKontrolle, kontrolleOeffnen } from "../../audit/kontrollSchicht1225.js";
 import { useQuery } from "@tanstack/react-query";
 import { NK_QK, nichtkonformitaetenRepository } from "../../../lib/audit/nichtkonformitaeten.js";
 import { entscheidungenFuer, entscheidungAbgleich } from "../../../lib/entscheidungen.js";
@@ -21,11 +21,11 @@ function useKontrolle(profil, da = true) {
 const ein = (an) => (an === undefined ? modulVerhaltenAn() : !!an);
 
 /** abweichungen (NkRegister) : `nks` = la liste visible de l'écran, null tant qu'elle n'est pas lue. */
-export function NkWirksamkeitPanel({ nks, an = undefined }) {
-  const da = ein(an);
-  const daten = useMemo(() => (da ? { nks: Array.isArray(nks) ? nks : null } : null), [da, nks]);
+export function NkWirksamkeitPanel({ nks, an = undefined, massnahme = null }) {
+  const da = ein(an), offene = da && zwillingEinsAn();
+  const daten = useMemo(() => (da ? { nks: Array.isArray(nks) ? nks : null, offene, massnahme } : null), [da, nks, offene, massnahme]);
   if (!daten) return null;
-  return <ZwillingBefund an rechne={wirksamkeitBefund} daten={daten} ueber="Zwilling · Wirksamkeit" anker="zwilling.nk-wirksamkeit" />;
+  return <ZwillingBefund an rechne={wirksamkeitBefund} daten={daten} ueber={offene ? "Zwilling · Maßnahmen und Wirksamkeit" : "Zwilling · Wirksamkeit"} anker="zwilling.nk-wirksamkeit" />;
 }
 
 /** auditmappe : les chaînes de la Mappe et le registre que ses sources ont lu (`quellen.nks`). */

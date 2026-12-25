@@ -30,11 +30,11 @@ async function imHintergrund(auftrag, { maxMs = WORKER_MAX_MS } = {}) {
 
 /** L'entrée de cette minute, comme la ville : → { EIN, stand } | null (l'état de l'app n'est pas là). */
 export async function eingangHolen({ jetzt = Date.now(), ohne = null, weeks = null } = {}) {
-  const [AS, EI, TL, KG, ZF, SO] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
+  const [AS, WS, EI, TL, KG, ZF, SO] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../v2/anschluss/wocheSelbst1221.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
     import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("./sofort.js")]);
   if (!AS.appStand() && !Array.isArray(weeks)) { try { await (await import("../v2/anschluss/wocheSelbst1221.js")).wocheSelbstAnstossen({ sofort: true }); } catch (e) { console.warn("[nacht-probe] Wochenplan nicht gelesen", e); } }   // 25.12 : « Start » s'ouvre avant le Wochenplan
   try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[nacht-probe] Zusatz nicht gelesen", e); }
-  const da = AS.appStand(), roh = da && Array.isArray(weeks) ? { ...da, weeks } : da;   // `weeks` : le plan de la coque, plus frais que l'état commun juste après un geste (lot 6f)
+  const da = (await WS.standMitWoche()) || AS.appStand(), roh = da && Array.isArray(weeks) ? { ...da, weeks } : da;   // `weeks` : le plan de la coque, plus frais que l'état commun juste après un geste (lot 6f)
   if (!roh || !Array.isArray(roh.weeks)) return null;
   // `ohne` : une panne de personne dont l'absence est déjà dans l'état → l'entrée d'avant cette absence (sofort.js, standOhne) ; sans relire le serveur
   const aus = (panne) => { const stand = panne ? SO.standOhne(roh, panne) : roh; return { EIN: EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), stand }; };

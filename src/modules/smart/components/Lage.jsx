@@ -37,11 +37,11 @@
 //  stehen unverändert unter « Mehr » (nichts entfernt). Nicht gelesen ⇒ kein
 //  Block, keine Zahl. Icons am Strich (StartIcon), keine Emojis.
 // ============================================================
-import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetzen } from "../zieleStil.js";   // 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien)
+import { useContext, useInsertionEffect, useState } from "react"; import { zieleStilEinsetzen } from "../zieleStil.js";   // 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien)
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
-import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { useGleicherBestand } from "../lageBestand1224.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
+import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { aufgabenTitel, LageFremd, useGleicherBestand } from "../lageBestand1224.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
@@ -373,7 +373,7 @@ const SCHWERE_TON = { rot: "rot", hoch: "rot", kritisch: "rot", orange: "gelb", 
  * @param {object}   [p.heute]      design/lage-real : `dispoHeute` (null = Plan nicht gelesen)
  * @param {Array}    [p.erledigen]  design/lage-real : `dispoErledigen` (null = nichts gelesen)
  */
-export default function Lage(p) { const k = p.lage && p.lage.kompass, wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} />; } function LageSchirm({ wieOben = null,
+export default function Lage(p) { const k = p.lage && p.lage.kompass, fremd = useContext(LageFremd), wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} fremd={fremd} />; } function LageSchirm({ wieOben = null, fremd = false,
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
@@ -445,7 +445,7 @@ export default function Lage(p) { const k = p.lage && p.lage.kompass, wieOben = 
 
       <section className="start-aufgaben sx-karte sx-aufgaben" data-anker="start.aufgaben" aria-labelledby="sx-auf-t">
         <div className="sx-karte-kopf">
-          <h3 className="sx-h start-aufgaben-kopf" id="sx-auf-t"><StartIcon name="liste" />{tt("Deine Aufgaben")}</h3>
+          <h3 className="sx-h start-aufgaben-kopf" id="sx-auf-t"><StartIcon name="liste" />{tt(aufgabenTitel(fremd))}</h3>
           {offen !== null ? <span className="sx-zaehler" data-anker="start.aufgaben.zahl"><Gezaehlt>{offen ? zeilenFaelle(wieOben ? wieOben.zeilen : kompassZahl(k), offen) : zahlOderStrich(offen)}{spaeterFaelle(k && k.vertagt)}</Gezaehlt></span> : null}
         </div>
         {offen === null ? <p className="sx-leer" data-anker="lage.nicht-gelesen">{tt(k && k.laedt ? MORGEN_ABEND_TEXT.LAEDT : "Die Warteschlange wurde nicht gelesen.")}</p>

@@ -34,7 +34,7 @@
    ],
    "signale": [
     "zwilling_katalog_verlauf (serveur)",
-    "src/modules/zwillingRegler/laden.js:110 Verlauf « zwilling_katalog_zeile »",
+    "src/modules/zwillingRegler/laden.js:119 Verlauf « zwilling_katalog_zeile »",
     "les étapes de la ligne arrivent dans « Mein Zwilling » des profils choisis (zwilling_meine_ablaeufe)"
    ],
    "fuer": null,
@@ -43,9 +43,9 @@
    "wo": [
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:275",
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:330",
-    "src/modules/zwillingRegler/laden.js:110",
-    "src/modules/zwillingRegler/laden.js:115",
-    "src/modules/zwillingRegler/laden.js:116"
+    "src/modules/zwillingRegler/laden.js:119",
+    "src/modules/zwillingRegler/laden.js:124",
+    "src/modules/zwillingRegler/laden.js:125"
    ]
   },
   {
@@ -72,8 +72,8 @@
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:370",
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:381",
     "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:87",
-    "src/modules/zwillingRegler/laden.js:124",
-    "src/modules/zwillingRegler/laden.js:125",
+    "src/modules/zwillingRegler/laden.js:133",
+    "src/modules/zwillingRegler/laden.js:134",
     "src/modules/zwillingRegler/q6/Einstellen.jsx:55"
    ]
   },

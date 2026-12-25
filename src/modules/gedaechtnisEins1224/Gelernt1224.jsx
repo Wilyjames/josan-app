@@ -14,7 +14,7 @@ import { GL_CSS, gruppenAus, KORR_WORT, KORR_JA, KORR_SATZ } from "./gelerntSich
 
 function Zeile({ e, offen, onOffen, onJa, laeuft, fehler }) {
   const [grund, setGrund] = useState("");
-  const k = e.korrektur, brauchtGrund = !!k && k.art !== "wily_zuruecksetzen", unter = [eintragZeile(e), e.beleg].filter(Boolean).join(" — ");
+  const k = e.korrektur, brauchtGrund = !!k && k.art.startsWith("lehre_"), unter = [eintragZeile(e), e.beleg].filter(Boolean).join(" — ");
   return (
     <div className="gl-zeile" data-eintrag={e.id} data-quelle={e.quelle} data-zaehlt={e.zaehlt ? "ja" : "nein"}>
       <span className="gl-text"><b>{tt(e.text)}</b>{unter ? <small>{tt(unter)}</small> : null}</span>

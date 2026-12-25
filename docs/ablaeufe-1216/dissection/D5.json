@@ -75,7 +75,7 @@
    ],
    "signale": [
     "zwilling_katalog_verlauf (serveur)",
-    "src/modules/zwillingRegler/laden.js:110 Verlauf « zwilling_katalog_zeile »",
+    "src/modules/zwillingRegler/laden.js:119 Verlauf « zwilling_katalog_zeile »",
     "les étapes de la ligne arrivent dans « Mein Zwilling » des profils choisis (zwilling_meine_ablaeufe)"
    ],
    "fuer": null,
@@ -84,9 +84,9 @@
    "wo": [
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:275",
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:330",
-    "src/modules/zwillingRegler/laden.js:110",
-    "src/modules/zwillingRegler/laden.js:115",
-    "src/modules/zwillingRegler/laden.js:116"
+    "src/modules/zwillingRegler/laden.js:119",
+    "src/modules/zwillingRegler/laden.js:124",
+    "src/modules/zwillingRegler/laden.js:125"
    ]
   },
   {
@@ -113,8 +113,8 @@
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:370",
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:381",
     "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:87",
-    "src/modules/zwillingRegler/laden.js:124",
-    "src/modules/zwillingRegler/laden.js:125",
+    "src/modules/zwillingRegler/laden.js:133",
+    "src/modules/zwillingRegler/laden.js:134",
     "src/modules/zwillingRegler/q6/Einstellen.jsx:55"
    ]
   },
@@ -8940,7 +8940,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "src/modules/zwillingRegler/laden.js:29",
+   "recht": "src/modules/zwillingRegler/laden.js:30",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -8948,7 +8948,7 @@
    "notiz": "D5bis, D5.zwillingRegler.katalogVerteilungSofort",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/laden.js:60"
+    "src/modules/zwillingRegler/laden.js:69"
    ]
   },
   {
@@ -14556,7 +14556,7 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.",
-    "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33"
+    "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31"
    },
    "erkennung": {
     "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:67",
@@ -14577,7 +14577,7 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Glocken je Woche einmal schreiben",
-     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:109",
+     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94",
      "schreibt": "RPC ks_schaetz_glocken_fuehren",
      "auch": [
       "kraftstoff"
@@ -14591,7 +14591,7 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "supabase/functions/ks-schaetz-waechter/index.ts:109",
+      "1": "supabase/functions/ks-schaetz-waechter/index.ts:94",
       "2": null,
       "3": null,
       "4": null,
@@ -14600,7 +14600,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "global",
-      "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33"
+      "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31"
      },
      "schutz": null
     }
@@ -15624,7 +15624,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/kern.js:260"
+      "beleg": "supabase/functions/ln-mail/kern.js:241"
      },
      "schutz": "ln_verpasst_nur_glocke"
     },
@@ -21586,19 +21586,19 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Leitung ändert Profile einer Katalogzeile oder die Vertretung eines Profils",
-    "beleg": "src/modules/zwillingRegler/laden.js:115"
+    "beleg": "src/modules/zwillingRegler/laden.js:124"
    },
    "erkennung": {
-    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-74",
+    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:83-83",
     "fehlt_de": null
    },
    "signal": {
     "name": "zwilling_verteilung_stempel / zwillingEchtzeit",
-    "beleg": "src/modules/zwillingRegler/laden.js:56"
+    "beleg": "src/modules/zwillingRegler/laden.js:65"
    },
    "endSignal": {
     "name": "verteilungVersion (Repaint)",
-    "beleg": "src/modules/zwillingRegler/laden.js:80"
+    "beleg": "src/modules/zwillingRegler/laden.js:89"
    },
    "schritte": [
     {
@@ -21607,48 +21607,15 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Profile einer Katalogzeile setzen",
-     "beleg": "src/modules/zwillingRegler/laden.js:115",
+     "beleg": "src/modules/zwillingRegler/laden.js:124",
      "schreibt": "RPC zwilling_katalog_setzen + App-Verlauf",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/laden.js:89",
+     "rechtZeile": "src/modules/zwillingRegler/laden.js:98",
      "stufen": {
       "1": "Menschliche Einstellung, keine Stufe",
       "2": "Regler ohne Wirkung: keine Stufe für diesen Schritt",
-      "3": "Regler ohne Wirkung",
-      "4": "Regler ohne Wirkung",
-      "5": "Regler ohne Wirkung"
-     },
-     "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/laden.js:116",
-      "2": null,
-      "3": null,
-      "4": null,
-      "5": null
-     },
-     "regler": {
-      "wo": "keiner",
-      "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/laden.js:115"
-     },
-     "schutz": null
-    },
-    {
-     "geste": "zwillingRegler.vertretungSetzen",
-     "profil": "chefin",
-     "ecran": null,
-     "nr": 2,
-     "titel_de": "Vertretung eines Profils setzen",
-     "beleg": "src/modules/zwillingRegler/laden.js:124",
-     "schreibt": "RPC zwilling_vertretung_setzen + App-Verlauf",
-     "auch": [
-      "master"
-     ],
-     "rechtZeile": "src/modules/zwillingRegler/laden.js:89",
-     "stufen": {
-      "1": "Menschliche Einstellung",
-      "2": "Regler ohne Wirkung: Zwilling schlägt keine Vertretung vor (nur Szenario-Simulation)",
       "3": "Regler ohne Wirkung",
       "4": "Regler ohne Wirkung",
       "5": "Regler ohne Wirkung"
@@ -21668,15 +21635,48 @@
      "schutz": null
     },
     {
+     "geste": "zwillingRegler.vertretungSetzen",
+     "profil": "chefin",
+     "ecran": null,
+     "nr": 2,
+     "titel_de": "Vertretung eines Profils setzen",
+     "beleg": "src/modules/zwillingRegler/laden.js:133",
+     "schreibt": "RPC zwilling_vertretung_setzen + App-Verlauf",
+     "auch": [
+      "master"
+     ],
+     "rechtZeile": "src/modules/zwillingRegler/laden.js:98",
+     "stufen": {
+      "1": "Menschliche Einstellung",
+      "2": "Regler ohne Wirkung: Zwilling schlägt keine Vertretung vor (nur Szenario-Simulation)",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/laden.js:134",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/laden.js:133"
+     },
+     "schutz": null
+    },
+    {
      "geste": "zwillingRegler.verteilungNeuLesen",
      "profil": "system",
      "ecran": null,
      "nr": 3,
      "titel_de": "Verteilung auf allen Arbeitsplätzen neu lesen",
-     "beleg": "src/modules/zwillingRegler/laden.js:60",
+     "beleg": "src/modules/zwillingRegler/laden.js:69",
      "schreibt": "verteilungStandSetzen (Browser-Zustand)",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/laden.js:29",
+     "rechtZeile": "src/modules/zwillingRegler/laden.js:30",
      "stufen": {
       "1": "Liest automatisch neu",
       "2": "Liest automatisch neu",
@@ -21685,16 +21685,16 @@
       "5": "Liest automatisch neu"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/laden.js:61",
-      "2": "src/modules/zwillingRegler/laden.js:61",
-      "3": "src/modules/zwillingRegler/laden.js:61",
-      "4": "src/modules/zwillingRegler/laden.js:61",
-      "5": "src/modules/zwillingRegler/laden.js:61"
+      "1": "src/modules/zwillingRegler/laden.js:70",
+      "2": "src/modules/zwillingRegler/laden.js:70",
+      "3": "src/modules/zwillingRegler/laden.js:70",
+      "4": "src/modules/zwillingRegler/laden.js:70",
+      "5": "src/modules/zwillingRegler/laden.js:70"
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/laden.js:47"
+      "beleg": "src/modules/zwillingRegler/laden.js:48"
      },
      "schutz": null
     }
@@ -22612,10 +22612,10 @@
   "erkennung_fehlt": 69,
   "stufen_speicher_de": [
    "Katalogzeile (zwilling_autonomie, 1–5): gesetzt über RPC zwilling_autonomie_setzen supabase/migrations/20261213090000_zwilling_regler.sql:459 (Regler); gelesen nur vom gemeinsamen Ja der Ketten src/lib/ketten/eineHand.js:66 (ab Stufe 3) und dauerauftragHand src/lib/ketten/eineHand.js:82 (ab Stufe 4); Kern- und zugewiesene Schritte ignorieren die Stufe src/lib/ketten/eineHand.js:67.",
-   "Autopilot-Domäne (1–5): gelesen einmal beim Start über autopilot_stufen_lesen src/lib/autopilot/autopilot.js:49, ausgewertet in autopilotStufe/autopilotDarf src/lib/autopilot/autopilot.js:55; nach einer Änderung am Regler bis zum Neuladen veraltet.",
+   "Autopilot-Domäne (1–5): gelesen einmal beim Start über autopilot_stufen_lesen src/lib/autopilot/autopilot.js:45, ausgewertet in autopilotStufe/autopilotDarf src/lib/autopilot/autopilot.js:51; nach einer Änderung am Regler bis zum Neuladen veraltet.",
    "Netz-Steuerung (0–3, je Funktion oder global): Auswahl nur 0–3 src/modules/tagesbericht/components/NetzSteuerung.jsx:257, angewandt über src/modules/planspiel1215/gesten/netzSteuerung.js:72; Lohn auf 0, Schutz auf 1 gedeckelt src/modules/tagesbericht/components/NetzSteuerung.jsx:261; Stufen 4 und 5 gibt es dort nicht.",
-   "Katalog-Standard: NIVEAU_MAX = 3 src/lib/zwilling/katalog.js:77, ein Schutz deckelt auf 1 src/lib/zwilling/katalog.js:362 — als Konstante, nicht als Regler.",
-   "Stufe 5 „Lernt selbst“ ist in STUFEN als „Noch nicht verfügbar“ beschrieben src/modules/zwillingRegler/etape7/stand.js:109."
+   "Katalog-Standard: NIVEAU_MAX = 3 src/lib/zwilling/katalog.js:76, ein Schutz deckelt auf 1 src/lib/zwilling/katalog.js:360 — als Konstante, nicht als Regler.",
+   "Stufe 5 „Lernt selbst“ ist in STUFEN als „Noch nicht verfügbar“ beschrieben src/modules/zwillingRegler/etape7/stand.js:100."
   ],
   "anschluss_de": [
    "EIN Lesepunkt für die Stufe: eine RPC zwilling_stufe_fuer(ablauf, schritt), die Schritt > Ablauf > Bereich > Standard auflöst und die heutigen vier Speicher (Katalogzeile, Autopilot-Domäne, Netz-Steuerung, katalog.js) zusammenführt; JEDER Ausführer (Ketten-Repository, Netz-Motor, Autopilot-Crons, verhalten/*, Edge-Funktionen) fragt sie vor jedem Schritt — heute lesen 213 von 245 Schritten keine Stufe.",
@@ -23260,7 +23260,7 @@
    "ablauf": "D5.kraftstoff.schaetzWaechter",
    "art": "frist_cron",
    "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.",
-   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33",
+   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31",
    "erkennung": {
     "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:67",
     "fehlt_de": "pg_cron + HMAC (Etappe 6, nicht begonnen); planung=tables-Quelle nicht angeschlossen."
@@ -24296,14 +24296,14 @@
    "ablauf": "D5.zwillingRegler.katalogVerteilungSofort",
    "art": "app_eingabe",
    "text_de": "Leitung ändert Profile einer Katalogzeile oder die Vertretung eines Profils",
-   "beleg": "src/modules/zwillingRegler/laden.js:115",
+   "beleg": "src/modules/zwillingRegler/laden.js:124",
    "erkennung": {
-    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-74",
+    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:83-83",
     "fehlt_de": null
    },
    "signal": {
     "name": "zwilling_verteilung_stempel / zwillingEchtzeit",
-    "beleg": "src/modules/zwillingRegler/laden.js:56"
+    "beleg": "src/modules/zwillingRegler/laden.js:65"
    }
   },
   {
@@ -25154,7 +25154,7 @@
    "id": "row.lot09.ksWaechter",
    "art": "server_ignoriert",
    "regler": "Stufe für die Kraftstoff-Glocke des Servers",
-   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33",
+   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31",
    "anschluss_de": "Nur Schalter kraftstoff:alarm_server; Stufe aus autopilot_stufen_lesen lesen.",
    "lot": 9
   },
@@ -26237,7 +26237,7 @@
    "id": "ln_goldregel_freigabe",
    "art": "garde_freigabe",
    "deckel": 4,
-   "beleg": "supabase/functions/ln-mail/kern.js:128",
+   "beleg": "supabase/functions/ln-mail/kern.js:109",
    "text_de": "Nur freigegebene LN werden gesendet; ln_mail_freigabe_pruefen unmittelbar vor sendMail, sonst Abbruch.",
    "als_regler_de": "Fest als Grenze jeder Stufe belassen (nicht abschaltbar).",
    "lot": 10
@@ -26246,7 +26246,7 @@
    "id": "ln_verpasst_nur_glocke",
    "art": "garde_2",
    "deckel": 2,
-   "beleg": "supabase/functions/ln-mail/kern.js:260",
+   "beleg": "supabase/functions/ln-mail/kern.js:241",
    "text_de": "Termin länger als eine Periode verpasst: nichts geht selbst raus, nur Glocke « Versand nachholen? ».",
    "als_regler_de": "Regler « Verpasste Termine nachholen » Standard 2 (heute), 4 = selbst nachsenden.",
    "lot": 10

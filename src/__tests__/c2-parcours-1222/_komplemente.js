@@ -780,6 +780,16 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["{b.baustelle}{b.tag ? ` · ${b.tag}` : \"\"}</b>", "{b.baustelle}</b>"]),
   ]),
   "src/legacy/App.jsx": Object.freeze([
+    // A1 (25.12, « Anderes Datum vorschlagen » : modules/abwesenheit/datumVorschlag.js) : le bureau lit la réponse et les jours acceptés, la personne répond sous sa demande
+    Object.freeze([" import { listeMitVorschlag, vorschlagBueroWort } from \"../modules/abwesenheit/datumVorschlag.js\";", ""]),
+    Object.freeze(["function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){const antraege=useMemo(()=>listeMitVorschlag(antraegeRoh),[antraegeRoh]);/* A1 25.12 : nach dem Ja der Person zu anderen Tagen zählt der neue Zeitraum */", "function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){"]),
+    Object.freeze(["{vorschlagBueroWort(a)&&<div className=\"hint\" data-anker=\"antr.datum-vorschlag\">{vorschlagBueroWort(a)}</div>}", ""]),
+    Object.freeze(["zumChat={zumChat} name={name} maId={me&&me.id}/><AbwesenheitWaechter.Zurueckziehen", "zumChat={zumChat}/><AbwesenheitWaechter.Zurueckziehen"]),
+    // Z1 (25.12, une seule règle pour « Anträge warten » : lib/antraegeWarten1225.js) : Lage et Cockpit disent le même nombre que Wily et la ville
+    Object.freeze(["const sonstigeC=useSonstigeAntraege().antraege,openA=[...wartendeAntraegeVon(antraegeSicht||antraege),...wartendeSonstigeVon(antraegeFuer(sonstigeC||[],drole))];   // Z1 25.12 : dieselbe Zahl wie Lage und Wily (lib/antraegeWarten1225.js), nicht nur « eingereicht »", "const openA=(antraegeSicht||antraege||[]).filter(a=>a.status===\"eingereicht\");"]),
+    Object.freeze(["import { kannBearbeiten, antragOffen, antraegeFuer } from \"../modules/antraege/logic.js\"; import { wartendeAntraegeVon, wartendeSonstigeVon } from \"../lib/antraegeWarten1225.js\";", "import { kannBearbeiten, antragOffen } from \"../modules/antraege/logic.js\";"]),
+    Object.freeze(["  const openS=wartendeSonstigeVon(antraegeFuer(useSonstigeAntraege().antraege||[],drole)),openSEnt=openS.filter(a=>kannBearbeiten(drole,a.typ)).length;   /* Z1 25.12 : + les Tausch qui attendent, comme Wily et la ville */ const postUngelesen=usePostfachUngelesen(drole,", "  const postUngelesen=usePostfachUngelesen(drole,"]),
+    Object.freeze(["antraegeOffen:openA+openS.length,antraegeEntscheidbar:openAEnt+openSEnt,", "antraegeOffen:openA,antraegeEntscheidbar:openAEnt,"]),
     // C4-ABNAHME-2 (24.12, ma:start_ohne_akte_1224, AUS : le texte d'avant) : sans fiche dès la connexion, quoi faire et son mot de passe
     Object.freeze(["const StartOhneAkte=faul(()=>import(\"../modules/ma-profil/StartOhneAkte.jsx\"),{still:true});", ""]),
     Object.freeze([".ziel===\"verweigert\";const maStartHilfe=maOhneAkte&&account.role===\"mitarbeiter\"&&!demoOn&&authSchalterAn(\"ma:start_ohne_akte_1224\");   // 24.12.2026 : quoi faire, et son mot de passe ; AUS : le texte d'avant", ".ziel===\"verweigert\";"]),
@@ -1047,7 +1057,7 @@ const ZUG25_APP = Object.freeze([
   ["if(unsub)unsub();abKond();", "if(unsub)unsub();"],
   // Zug 42/43 : Wily lernt, Druckplan
   Object.freeze(["WilyLerntSchirm=faul(()=>import(\"../modules/assistent/lernt1224/WilyLerntSchirm.jsx\")); const ", ""]),
-  Object.freeze(["{view===\"assistent\"&&(istAdmin(drole)||drole===\"chefin\")&&schalterAn(\"josan:wily_lernt_1224\")===true&&<div data-anker=\"wily-lernt.tor\"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}", ""]),
+  Object.freeze(["{view===\"assistent\"&&(istAdmin(drole)||drole===\"chefin\")&&(()=>{try{return schalterAn(\"josan:wily_lernt_1224\")===true;}catch{return false;}})()&&<div data-anker=\"wily-lernt.tor\"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}", ""]),
   Object.freeze(["printEinsatzplan }; export { ", ""]),
   // Zug 41b : zielImFeld, Ausfall vor Ort
   Object.freeze(["zielImFeld(z);", ""]),

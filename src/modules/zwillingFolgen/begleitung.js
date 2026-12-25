@@ -57,6 +57,14 @@ export const begleitWorte = (l) => [...new Set(l.filter((x) => !x.nurAufgabe && 
 export const begleitDienste = (l) => l.filter((x) => x.nurAufgabe).map((x) => DIENST[x.profil]);
 /** « Schon da » n'est pas un échec : la personne est déjà dans la voiture, ou n'y est plus. */
 export const schonSo = (grund) => /fährt schon|fährt hier nicht mit/.test(txt(grund));
+/**
+ * Ce que le bouton avait promis (« fährt bei … mit », « Bett in … ») et que le calcul refait à l'appui ne trouve plus : on le tente quand même, la porte répond et donne la vraie raison
+ * (voiture pleine, « fährt schon mit »). Sans cela, la promesse disparaissait sans un mot. Une autre voiture ou un autre lit pour la même personne la remplace.
+ */
+export function mitVersprochen(neu, alt) {
+  const wer = (x) => txt(x.aktion && x.aktion.werte && x.aktion.werte.maId), traegt = (x) => [ART.belegen, ART.mitfahren].includes(x.aktion && x.aktion.art), da = (x) => L(neu).some((y) => traegt(y) && y.profil === x.profil && wer(y) === wer(x) && x.ids.every((i) => y.ids.includes(i)));
+  const fehlt = L(alt).filter((x) => traegt(x) && !x.nurAufgabe && x.wort && wer(x) && !da(x)); return fehlt.length ? [...L(neu), ...fehlt] : L(neu);
+}
 /** Une Aufgabe par service, pour ce que l'appui n'a pas pu réserver. */
 export function begleitAufgaben(l, wo) {
   return [...new Set(l.map((x) => x.profil))].map((profil) => { const t = [...new Set(l.filter((x) => x.profil === profil).map((x) => (x.grund ? `${x.auftrag} (${x.grund.replace(/\.$/, "")})` : x.auftrag)))];

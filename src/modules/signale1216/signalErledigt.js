@@ -79,3 +79,5 @@ export function vonSelbstSatz(m) {
   const um = uhr(m.zurueckgezogen_am), weil = txt(d.zurueck_weil) || WEIL[txt(m.typ)] || (g === "vorbei" ? "der Tag vorbei ist" : "der Fall gelöst ist");
   return `Erledigt, von selbst${um ? `, um ${um} Uhr` : ""}, weil ${weil}`;
 }
+/** Die Kennung des Antrags, von dem eine Glocke spricht (« antrag:<id> », « antrag:<id>:p:<profil> ») ; eine andere Glocke : "". */
+export const antragDerGlocke = (id) => (/^antrag:([^:]+)/.exec(String(id ?? "")) || [])[1] || "";

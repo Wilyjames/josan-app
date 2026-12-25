@@ -7,6 +7,9 @@
 //  commencé ne repart plus : si la réponse s'est perdue, la page le dit, et la relecture montre ce qui est écrit.
 //  Même clé que les boutons : zwilling:loest_alles_1224.
 // ============================================================
+import { beweisLegen } from "../../../components/loesen/erledigt.js";
+import { stadtMerken } from "./stadtMerken.js";
+import { dossierAn } from "../../../lib/zwilling/loesen/beweis-lauf.js";
 import { warteliste } from "../../../lib/warteliste.js";
 import { ausfuehren, werJetzt } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { uhr } from "../../../lib/zwilling/loesen/vertrag.js";
@@ -38,7 +41,7 @@ const keinNetz = () => Object.assign(new Error("Failed to fetch"), { frist: true
 const keinJa = (text) => Object.assign(new Error(text), { status: 400 });
 const allein = (id, f) => (typeof navigator !== "undefined" && navigator.locks ? navigator.locks.request(`josan-loesen-${id}`, f) : f());
 let bench = {}; /** Pour les bancs : { tun, netz, wer } */ export const wartenBench = (b) => { bench = b || {}; };
-const melden = (id, r) => { try { window.dispatchEvent(new CustomEvent(LOESEN_DA, { detail: { id, r } })); } catch { /* sans fenêtre */ } };
+const melden = (id, r, ort = "") => { try { window.dispatchEvent(new CustomEvent(LOESEN_DA, { detail: { id, r, ort } })); } catch { /* sans fenêtre */ } };
 
 async function senden(e) {
   if (Date.now() - zuletztTot < 1000 || !await (bench.netz || netzTraegt)()) throw keinNetz(); const wer = (bench.wer || werJetzt)(); if (!wer.drole) throw keinNetz();   // le compte n'est pas encore lu : rien n'est jugé
@@ -46,7 +49,8 @@ async function senden(e) {
     const m = marke(e.id); if (m) { if (m.nein) throw keinJa(m.nein); if (!m.fertig) { setzen(e.id, { ...m, fertig: 1, nein: UNKLAR }); melden(e.id, { ok: false, getan: [], nicht: [], text: UNKLAR, namen: [], zurueck: null }); throw keinJa(UNKLAR); } return { r: null }; }
     if (!setzen(e.id, { am: Date.now() })) throw keinNetz();   // sans marque, un second envoi serait possible : l'appui reste dans la liste
     const r = await (bench.tun || ausfuehren)({ ursache: e.ursache, loesung: e.loesung, dinge: e.dinge, eingabe: e.eingabe === undefined ? "" : e.eingabe, wer });
-    setzen(e.id, { am: Date.now(), fertig: 1, ...(r.ok ? {} : { nein: r.text }) }); melden(e.id, r); if (!r.ok) setTimeout(() => { loesenWarten.verwerfen(e.id).catch(() => {}); }, 1500); if (!r.ok) throw keinJa(r.text); return { r };
+    setzen(e.id, { am: Date.now(), fertig: 1, ...(r.ok ? {} : { nein: r.text }) }); const ort = stadtMerken(e.ursache, e.dinge, wer, r, { an: dossierAn }); if (ort) beweisLegen(ort, r); melden(e.id, r, ort);   // la ville est peut-être fermée : Smart relit lui-même, la ville ouverte reprend la relecture
+    if (!r.ok) setTimeout(() => { loesenWarten.verwerfen(e.id).catch(() => {}); }, 1500); if (!r.ok) throw keinJa(r.text); return { r };
   });
 }
 export const loesenWarten = warteliste({ vor: LOESEN_WARTET, verzug: 3000, karte: true, senden });

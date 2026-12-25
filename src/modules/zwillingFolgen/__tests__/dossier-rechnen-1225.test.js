@@ -57,6 +57,7 @@ describe("V5 : ce que coûte l'attente", () => {
 });
 describe("la Machbarkeit sur le plan de l'app", () => {
   const o = (st, m = {}) => ({ standVon: () => st, jetzt: JETZT, absagen: ohne, ...m }), d = (...dinge) => dossierOeffnen({ art: "person", dinge });
+  it("un contrat de logement, une maison vide : pas de réponse sur les Schichten de ce jour", async () => { for (const id of ["vertrag:h1", "haus-leer:ab12", "problem:p1"]) expect(await dossierMachbar(dossierOeffnen({ art: "bett", dinge: [{ id, tag: "2026-12-23" }] }), o(voll()))).toBe(null); });
   it("Bereit et la place vide ; la réponse va à chaque chose", async () => { const r = await dossierMachbar(d(D, E), o(leer(voll(), 1, "Person p3"))); expect(r.dinge[D.id]).toMatchObject({ antwort: "bereit", wort: "Bereit", schichten: [SUED] }); expect(r.je[SUED].offen).toBe(1); expect(r.je[WEST].satz).toBe("Alle Plätze sind besetzt."); });
   it("une seule porte : les boutons, la solution, puis SA Machbarkeit ; elle nomme la personne du bouton plein", async () => {
     const st = leer(voll(), 1, "Person p3"), g = [], r = await dossierRechnen(d(D), { ...uhr, wissen: wissenAus(st), zeigen: (x) => g.push(x), ...o(st), jetzt: () => new Date(JETZT) }); expect(g).toHaveLength(3); expect(g.map((x) => !!x.machbar)).toEqual([false, false, true]); expect(r.dossier.gelesenAm).toBe(new Date(JETZT).toISOString()); expect(r.dossier.loesungen[0].knopf).toBe(`${r.machbar.je[SUED].namen[0]} einsetzen`);
@@ -69,6 +70,12 @@ describe("la Machbarkeit sur le plan de l'app", () => {
   });
   it("le véhicule de l'équipe est en panne, un autre est libre : « Mit Bedingung », et c'est le Fuhrpark qui la lève", async () => {
     const F = voll().fuhrpark, r = await dossierMachbar(d(D), o(voll({ fuhrpark: { ...F, fahrzeuge: F.fahrzeuge.map((f) => (f.id === "F1" ? { ...f, status: "werkstatt" } : f)) } }))); expect(r.je[SUED]).toMatchObject({ antwort: "bedingung", bedingungen: [{ text: "Fahrzeug zuteilen", dienst: "fuhrpark" }] });
+  });
+  it("un lit, un véhicule, du matériel : seulement ce qui parle de cette cause ; rien à en dire, l'écran se tait", async () => {
+    const F = voll().fuhrpark, kaputt = { ...F, fahrzeuge: F.fahrzeuge.map((f) => ({ ...f, status: "werkstatt" })) }, st = leer(voll({ fuhrpark: kaputt }), 1, "Person p4"), art = (a, q = st) => dossierMachbar(dossierOeffnen({ art: a, dinge: [D] }), o(q));
+    const f = await art("fahrzeug"); expect(f.je[SUED]).toMatchObject({ antwort: "gesperrt", satz: "Fahrzeug oder Fahrer fehlt." }); expect(f.je[SUED].gruende.map((g) => g.grund)).toEqual(["fahrzeug"]); expect(f.dinge[D.id].schichten).toEqual([SUED]);
+    expect(await art("bett")).toBe(null); expect(await art("material")).toBe(null);   // le véhicule et la place vide ont leur propre cas
+    expect((await art("fahrzeug", voll({ fuhrpark: null }))).je[SUED].satz).toBe("Nicht gelesen: Fuhrpark."); expect(await art("bett", voll({ fuhrpark: null }))).toBe(null);
   });
   it("le Fuhrpark pas lu : « Nicht geprüft », la source nommée ; jamais « Bereit »", async () => { const r = await dossierMachbar(d(D, E), o(voll({ fuhrpark: null }))); expect(r.zahlen).toMatchObject({ bereit: 0, ungeprueft: 2 }); expect(r.je[SUED].satz).toBe("Nicht gelesen: Fuhrpark."); expect(r.neuLesen).toBe(true); });
   it("les Zusagen pas lues, ou le plan : « Nicht geprüft », jamais « Bereit » ; un Beleg n'a pas de Machbarkeit", async () => {

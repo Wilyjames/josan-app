@@ -350,65 +350,32 @@
       "ereignis": {
         "art": "app_eingabe",
         "text_de": "Leitung ändert Profile einer Katalogzeile oder die Vertretung eines Profils",
-        "beleg": "src/modules/zwillingRegler/laden.js:115"
+        "beleg": "src/modules/zwillingRegler/laden.js:124"
       },
       "erkennung": {
-        "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-74",
+        "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:83-83",
         "fehlt_de": null
       },
       "signal": {
         "name": "zwilling_verteilung_stempel / zwillingEchtzeit",
-        "beleg": "src/modules/zwillingRegler/laden.js:56"
+        "beleg": "src/modules/zwillingRegler/laden.js:65"
       },
       "schritte": [
         {
           "nr": 1,
           "geste": "zwillingRegler.zeileSetzen",
           "titel_de": "Profile einer Katalogzeile setzen",
-          "beleg": "src/modules/zwillingRegler/laden.js:115",
+          "beleg": "src/modules/zwillingRegler/laden.js:124",
           "schreibt": "RPC zwilling_katalog_setzen + App-Verlauf",
           "profil": "chefin",
           "auch": [
             "master"
           ],
-          "rechtZeile": "src/modules/zwillingRegler/laden.js:89",
+          "rechtZeile": "src/modules/zwillingRegler/laden.js:98",
           "schirm": null,
           "stufen": {
             "1": "Menschliche Einstellung, keine Stufe",
             "2": "Regler ohne Wirkung: keine Stufe für diesen Schritt",
-            "3": "Regler ohne Wirkung",
-            "4": "Regler ohne Wirkung",
-            "5": "Regler ohne Wirkung"
-          },
-          "ausfuehrung": {
-            "1": "src/modules/zwillingRegler/laden.js:116",
-            "2": null,
-            "3": null,
-            "4": null,
-            "5": null
-          },
-          "regler": {
-            "wo": "keiner",
-            "ebene": "keine",
-            "beleg": "src/modules/zwillingRegler/laden.js:115"
-          },
-          "schutz": null
-        },
-        {
-          "nr": 2,
-          "geste": "zwillingRegler.vertretungSetzen",
-          "titel_de": "Vertretung eines Profils setzen",
-          "beleg": "src/modules/zwillingRegler/laden.js:124",
-          "schreibt": "RPC zwilling_vertretung_setzen + App-Verlauf",
-          "profil": "chefin",
-          "auch": [
-            "master"
-          ],
-          "rechtZeile": "src/modules/zwillingRegler/laden.js:89",
-          "schirm": null,
-          "stufen": {
-            "1": "Menschliche Einstellung",
-            "2": "Regler ohne Wirkung: Zwilling schlägt keine Vertretung vor (nur Szenario-Simulation)",
             "3": "Regler ohne Wirkung",
             "4": "Regler ohne Wirkung",
             "5": "Regler ohne Wirkung"
@@ -428,14 +395,47 @@
           "schutz": null
         },
         {
+          "nr": 2,
+          "geste": "zwillingRegler.vertretungSetzen",
+          "titel_de": "Vertretung eines Profils setzen",
+          "beleg": "src/modules/zwillingRegler/laden.js:133",
+          "schreibt": "RPC zwilling_vertretung_setzen + App-Verlauf",
+          "profil": "chefin",
+          "auch": [
+            "master"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/laden.js:98",
+          "schirm": null,
+          "stufen": {
+            "1": "Menschliche Einstellung",
+            "2": "Regler ohne Wirkung: Zwilling schlägt keine Vertretung vor (nur Szenario-Simulation)",
+            "3": "Regler ohne Wirkung",
+            "4": "Regler ohne Wirkung",
+            "5": "Regler ohne Wirkung"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/laden.js:134",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/laden.js:133"
+          },
+          "schutz": null
+        },
+        {
           "nr": 3,
           "geste": "zwillingRegler.verteilungNeuLesen",
           "titel_de": "Verteilung auf allen Arbeitsplätzen neu lesen",
-          "beleg": "src/modules/zwillingRegler/laden.js:60",
+          "beleg": "src/modules/zwillingRegler/laden.js:69",
           "schreibt": "verteilungStandSetzen (Browser-Zustand)",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "src/modules/zwillingRegler/laden.js:29",
+          "rechtZeile": "src/modules/zwillingRegler/laden.js:30",
           "schirm": null,
           "stufen": {
             "1": "Liest automatisch neu",
@@ -445,23 +445,23 @@
             "5": "Liest automatisch neu"
           },
           "ausfuehrung": {
-            "1": "src/modules/zwillingRegler/laden.js:61",
-            "2": "src/modules/zwillingRegler/laden.js:61",
-            "3": "src/modules/zwillingRegler/laden.js:61",
-            "4": "src/modules/zwillingRegler/laden.js:61",
-            "5": "src/modules/zwillingRegler/laden.js:61"
+            "1": "src/modules/zwillingRegler/laden.js:70",
+            "2": "src/modules/zwillingRegler/laden.js:70",
+            "3": "src/modules/zwillingRegler/laden.js:70",
+            "4": "src/modules/zwillingRegler/laden.js:70",
+            "5": "src/modules/zwillingRegler/laden.js:70"
           },
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "src/modules/zwillingRegler/laden.js:47"
+            "beleg": "src/modules/zwillingRegler/laden.js:48"
           },
           "schutz": null
         }
       ],
       "endSignal": {
         "name": "verteilungVersion (Repaint)",
-        "beleg": "src/modules/zwillingRegler/laden.js:80"
+        "beleg": "src/modules/zwillingRegler/laden.js:89"
       },
       "weiter": [],
       "weiter_soll": [],
@@ -813,17 +813,17 @@
     },
     {
       "id": "zwillingRegler.zeileSetzen",
-      "beleg": "src/modules/zwillingRegler/laden.js:115",
+      "beleg": "src/modules/zwillingRegler/laden.js:124",
       "schreibt": "RPC zwilling_katalog_setzen + Verlauf",
       "profil": "chefin",
-      "rechtZeile": "src/modules/zwillingRegler/laden.js:89"
+      "rechtZeile": "src/modules/zwillingRegler/laden.js:98"
     },
     {
       "id": "zwillingRegler.vertretungSetzen",
-      "beleg": "src/modules/zwillingRegler/laden.js:124",
+      "beleg": "src/modules/zwillingRegler/laden.js:133",
       "schreibt": "RPC zwilling_vertretung_setzen + Verlauf",
       "profil": "chefin",
-      "rechtZeile": "src/modules/zwillingRegler/laden.js:89"
+      "rechtZeile": "src/modules/zwillingRegler/laden.js:98"
     },
     {
       "id": "band.simAbsicht",

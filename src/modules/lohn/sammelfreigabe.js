@@ -24,7 +24,7 @@
 //  frischer Lesung (storage.js#mitWiederholung). Verlauf und Glocke kommen erst
 //  NACH dem geglückten `sSet`.
 // ============================================================
-import { sGet, sSet, seriellesRepository, istKollision } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository, istKollision } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -43,7 +43,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon } from "../verwaltung/logic.js";
 import { medizinVerdeckt, medizinAbwarten } from "../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2
-import { freigabeWartetMerken } from "./freigabeWartet.js";
+import { freigabeWartetMerken, glockenDanach } from "./freigabeWartet.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 
 /** Dieselbe Frische wie der Schirm (Q_VERWALTUNG, 30 s) — nur für die Vorschau. */
@@ -83,21 +83,11 @@ function ohneSatzGrund({ lohnRes, mitarbeiterId, name }) {
   return lohnOhneSatzSperrText(namen, b.ohneSatz);
 }
 
-/** DIE PRÜFUNG — eine Autorität für Vorschau und Schreiben.
- *  `kandidaten` : [{ name, mitarbeiterId, auszahlung? }].
- *  Rend { monat, monatZu, frei, draussen, schon, alle } :
- *  - frei : die freigegeben würden ; draussen : [{ …, grund }] ; schon : bereits freigegeben ;
- *  - alle : die gelesene Freigabe-Karte (für das Schreiben im selben Lauf). */
-async function pruefen({ monat, kandidaten = [], stammdaten = null, lohnRes = null, frisch = false, jetzt = null }) {
-  const m = clean(monat);
-  const leer = { monat: m, monatZu: null, frei: [], draussen: [], schon: [], alle: {} };
-  if (!m) return { ...leer, monatZu: tt("Monat ist Pflicht") };
-  if (await abschlussRepository.istGeschlossen(m)) return { ...leer, monatZu: monatZuText(m) };
-  let sd = stammdaten;
-  try { if (!sd) sd = await sGet(STAMMDATEN_KEY, null); } catch { sd = null; }
-  const [alleRoh, faelleRoh, vw] = await Promise.all([
-    sGet(LOHN_FREIGABE_KEY, {}),
-    klaerung.klaerungFaelleGelesen()   /* 23.12 : non lues → refus, comme à l'unité */,
+/** Was jede Prüfung frisch liest, in EINEM Gang (Z4, 25.12.2026) : die Freigaben, der Monatsabschluss, die Klärungen, die Personalakte. Beginnt sofort ; der Monat und die Personen dürfen danach kommen.
+ *  Die Freigabe-Karte ZUERST : im Geste-Lauf (unten) gehört ihre Version der ersten Lesung, also genau der Karte, die geschrieben wird. */
+function lesungenVon(frisch) {
+  const karte = sGet(LOHN_FREIGABE_KEY, {}), zu = abschlussRepository.geschlossenLeser();
+  const stand = Promise.all([karte, klaerung.klaerungFaelleGelesen()   /* 23.12 : non lues → refus, comme à l'unité */,
     (async () => {
       try {
         const { verwaltungRepository } = await import("../verwaltung/repository.js");
@@ -105,8 +95,24 @@ async function pruefen({ monat, kandidaten = [], stammdaten = null, lohnRes = nu
           : await queryClient.fetchQuery({ queryKey: VERWALTUNG_QK,
             queryFn: () => verwaltungRepository.uebersicht(), staleTime: VERWALTUNG_FRISCH_MS });
       } catch (e) { console.warn("[lohn-sammelfreigabe] Dokumente unlesbar", e); return null; }
-    })(),
-  ]);
+    })()]);
+  stand.catch(() => { /* gesagt wird es dort, wo gewartet wird */ }); return { zu, stand };
+}
+
+/** DIE PRÜFUNG — eine Autorität für Vorschau und Schreiben.
+ *  `kandidaten` : [{ name, mitarbeiterId, auszahlung? }].
+ *  Rend { monat, monatZu, frei, draussen, schon, alle } :
+ *  - frei : die freigegeben würden ; draussen : [{ …, grund }] ; schon : bereits freigegeben ;
+ *  - alle : die gelesene Freigabe-Karte (für das Schreiben im selben Lauf). */
+async function pruefen({ monat, kandidaten = [], stammdaten = null, lohnRes = null, frisch = false, jetzt = null, lesungen = null }) {
+  const m = clean(monat);
+  const leer = { monat: m, monatZu: null, frei: [], draussen: [], schon: [], alle: {} };
+  if (!m) return { ...leer, monatZu: tt("Monat ist Pflicht") };
+  const { zu, stand } = lesungen || lesungenVon(frisch);
+  if (await zu(m)) return { ...leer, monatZu: monatZuText(m) };
+  let sd = stammdaten;
+  try { if (!sd) sd = await sGet(STAMMDATEN_KEY, null); } catch { sd = null; }
+  const [alleRoh, faelleRoh, vw] = await stand;
   const alle = alleRoh && typeof alleRoh === "object" && !Array.isArray(alleRoh) ? alleRoh : {};
   const faelle = klaerung.nummeriert(Array.isArray(faelleRoh) ? faelleRoh : []);
   const mitarbeiter = (sd && sd.mitarbeiter) || [];
@@ -157,13 +163,20 @@ const _roh = {
 
   /** DIE SAMMEL-FREIGABE — `nur` : die ids, die die Rückfrage gezeigt hat. Wer
    *  inzwischen gesperrt ist, bleibt draußen und wird genannt ; wer inzwischen
-   *  frei wäre, aber nicht gezeigt wurde, geht NICHT mit. */
-  async sammelFreigeben({ monat, kandidaten = [], nur = null, akteur, drole = null, schreibRechte = null,
-    stammdaten = null, lohnRes = null }) {
+   *  frei wäre, aber nicht gezeigt wurde, geht NICHT mit.
+   *  `laden` (Z4, 25.12.2026) : der Monat wird WÄHREND der Prüf-Lesungen gelesen, nicht davor. Rend { monat, kandidaten, nur, stammdaten, lohnRes } oder { abbruch }.
+   *  Er läuft IN der Schlange von `lohnRepository` : wer hier dessen Türen ruft, wartet auf sich selbst (lohnKetteLesen tut es nicht).
+   *  Der ganze Lauf ist auch der Geste der Freigabe-Karte (storage.js, PR-dispo-c-08) : eine Lesung des Schirms dazwischen hebt ihre Version nicht an. */
+  async sammelFreigeben({ laden = null, akteur, drole = null, schreibRechte = null, ...fest }) {
     const rf = lohnRolleFehler("lohn", drole, schreibRechte);
     if (rf) throw new Error(rf);
+    if (!laden && !clean(fest.monat)) throw new Error(tt("Monat ist Pflicht"));
+    return sSeriell(LOHN_FREIGABE_KEY, async () => {   // 1 (unten) : eine Kollision spielt die äußere Schlange neu, wie bisher
+    const lesungen = lesungenVon(true), gelesen = laden ? await laden() : fest;
+    if (gelesen.abbruch) return { abbruch: gelesen.abbruch };
+    const { monat, kandidaten = [], nur = null, stammdaten = null, lohnRes = null } = gelesen;
     if (!clean(monat)) throw new Error(tt("Monat ist Pflicht"));
-    const plan = await pruefen({ monat, kandidaten, stammdaten, lohnRes, frisch: true });
+    const plan = await pruefen({ monat, kandidaten, stammdaten, lohnRes, lesungen });
     if (plan.monatZu) throw new Error(plan.monatZu);
     const bestaetigt = Array.isArray(nur) ? new Set(nur.map(clean)) : null;
     const gehen = []; const draussen = [...plan.draussen];
@@ -198,19 +211,23 @@ const _roh = {
       titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}`
         + (vorher === ZURUECKGENOMMEN ? ` (${tt("erneut freigegeben nach Rücknahme")})` : ""), ziel: { tab: "stunden" } } }));
     const wartet = freigabeWartetMerken(recs.map((x) => x.k), glocken);   // 24.12 : in der Schlange ≠ freigegeben · PR-lohn-c-02 : refus de la garde serveur dit en clair
-    await Promise.all(recs.map(({ k, rec, vorher }) => Promise.resolve().then(() => logEreignis({ domaene: "lohn", aktion: "lohn_freigegeben",
+    const spur = Promise.all(recs.map(({ k, rec, vorher }) => Promise.resolve().then(() => logEreignis({ domaene: "lohn", aktion: "lohn_freigegeben",
       akteur: von, ref: k, vorher, nachher: rec.status,
       details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null, ...(wartet ? { wartetAufServer: true } : {}) } })).catch(() => { /* c-lohn1 11.11 : la trace ne défait pas une écriture déjà vraie (comme à l'unité) */ })));
-    if (!wartet) try {   // 24.12 : wartet die Karte, warten die Glocken mit (freigabeWartet.js)
-      // S4 (c-lohn1, 11.11.2026) : comme à l'unité (repository.js:623, 05.11.2026) — une Freigabe APRÈS une
-      // reprise est un fait neuf : les deux cloches d'avant se retirent et le texte le dit.
-      // In EINEM Ruf (Z4, 25.12.2026) : je Person zwei einzelne Rufe hielten die Antwort auf (5 Personen, langsames Netz : 17 s nach dem Schreiben).
+    // 24.12 : wartet die Karte, warten die Glocken mit (freigabeWartet.js)
+    // S4 (c-lohn1, 11.11.2026) : comme à l'unité (repository.js:623, 05.11.2026) — une Freigabe APRÈS une
+    // reprise est un fait neuf : les deux cloches d'avant se retirent et le texte le dit.
+    // In EINEM Ruf (Z4, 25.12.2026) : je Person zwei einzelne Rufe hielten die Antwort auf (5 Personen, langsames Netz : 17 s nach dem Schreiben).
+    const laeuten = wartet ? null : glockenDanach(async () => {
       const alte = recs.filter((x) => x.vorher === ZURUECKGENOMMEN).flatMap(({ k }) => [`lohn-freigabe-zurueck:${k}`, `lohn-freigabe:${k}`]);
       if (alte.length) await notificationsRepository.zurueckziehenAlle(alte).catch(() => { /* retirer une cloche ne défait pas la Freigabe */ });
       await notificationsRepository.sendeAlle(glocken.map((g) => g.n));
-    } catch (e) { console.warn("[lohn-sammelfreigabe]", e); }
+    });
+    // Verlauf und Glocken gehen zusammen hinaus, beide erst nach dem Schreiben (Z4, 25.12.2026) ; brauchen die Glocken auf langsamem Netz länger als der Verlauf, kommt die Antwort trotzdem : geschrieben ist es
+    await spur; if (laeuten) await Promise.race([laeuten, new Promise((r) => setTimeout(r, 300))]);
     try { queryClient.invalidateQueries({ queryKey: LOHN_FREIGABE_QK }); } catch { /* hors React */ }
     return { freigegeben: recs.map((x) => x.rec), draussen, schon: plan.schon, ...(wartet ? { wartet: true } : {}) };
+    }, 1);
   },
 
   /**

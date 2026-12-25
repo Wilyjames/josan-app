@@ -2,7 +2,7 @@
 // SANTÉ : aucune pièce médicale n'est nommée ; un blocage médical ne porte son nom que pour qui a dokumente.medizinisch.select ; pour les autres « Pflichtnachweis ».
 import { laeuftAbListe, schulungenAngereichert, psaBestellungenSumme, istMedizinisch, dokumentPruefung } from "../../../../../modules/verwaltung/logic.js"; import { nachweiseOffenText } from "../../../../../modules/verwaltung/medizinUrteil.js";
 import { resturlaubJeName } from "../../../../../modules/abwesenheit/resturlaub.js";
-import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/logic.js";
+import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/logic.js"; import { nachStichtag } from "../../../../antraegeWarten1225.js";   // Z1 25.12 : dieselbe Zahl wie Lage, Cockpit und Stadt
 import { antraegeFuer, antragWartetAufEntscheidung, typInfo, sichtbarTyp, ANTRAG_TYP } from "../../../../../modules/antraege/logic.js";
 import { einweisungFehltListe } from "../../../../smart/qmQuellen.js";
 import { unterweisungStand } from "../../../../unterweisung-stand.js";
@@ -165,10 +165,10 @@ export const PERSONEN = {
         const l = x.q.antraege.filter((a) => lebt(a) && a.typ === "urlaub" && a.status === "abgelehnt" && (!x.f.zeit.genannt || inZeit(a.von, zeitraum(x.f))) && istPerson(x, a.name, a.maId || a.mitarbeiterId)).sort((a, b) => txt(b.von).localeCompare(txt(a.von))), wer = x.f.person ? `Von ${x.f.person} ` : "";
         return satz(l.length ? `${wer}${wer ? (l.length === 1 ? "ist" : "sind") : ""} ${zahlWort(l.length, "Urlaubsantrag", "Urlaubsanträge")}${wer ? "" : l.length === 1 ? " ist" : " sind"} abgelehnt.`.trim().replace(/\s+/g, " ") : `${wer}${wer ? "ist kein" : "Kein"} Urlaubsantrag${wer ? "" : " ist"} abgelehnt.`, l.map((a) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: { view: "antr" } })), { ziel: { view: "antr" }, grenze: "Den Grund nenne ich hier nicht, er steht im Antrag." });
       }
-      const nurUrlaub = /nur Urlaub/i.test(x.f.text), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
+      const nurUrlaub = /nur Urlaub/i.test(x.f.text), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && nachStichtag(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
       // Une avance est de la paie : comptée à part, sans nom (la règle du Planspiel : direkt/profile/zaehlen.js, « Lohn » à part).
       const vorn = alle.filter((a) => a.typ !== "vorschuss"), lohn = alle.length - vorn.length;
-      const abw = x.q.antraege.filter((a) => lebt(a) && (!nurUrlaub || a.typ === "urlaub") && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));
+      const abw = x.q.antraege.filter((a) => lebt(a) && nachStichtag(a) && (!nurUrlaub || a.typ === "urlaub") && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));
       const verdeckt = (p) => ANTRAG_TYP.some((t) => !sichtbarTyp(p, t)), zu = !nurUrlaub && verdeckt(x.drole) ? `Andere Anträge, zum Beispiel Schicht-Tausch, siehst du nicht. ${sehenKann(BUERO_PROFILE.filter((p) => !verdeckt(p)), x.drole, "pers-f6")}` : "";
       const andere = vorn, grenze = ["Beträge und Gründe nenne ich hier nicht.", zu, lohn ? `Dazu ${zahlWort(lohn, "Antrag", "Anträge")} aus dem Lohn, hier nicht gezählt.` : ""].filter(Boolean).join(" ");
       const wort = (a) => (["urlaub", "krank", "abwesend"].includes(a.typ) ? "Abwesenheit" : a.typ === "zeit" || a.typ === "zeitmeldung" ? "Zeitmeldung" : "Antrag");

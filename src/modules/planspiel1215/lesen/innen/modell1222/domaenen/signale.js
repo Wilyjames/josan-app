@@ -7,7 +7,7 @@ import { WEITERE, VIEW_GESTE, familienName, einordnung, PLAN_KLASSE } from "../.
 import { EINFACH as NAME } from "../../../../../signale1216/signalName.js";
 import { ablaufStand, ablaufSache, meldungName, fahrzeugId } from "../../../../../signale1216/signalAblauf.js";
 import { istPaie } from "../../signale.js";
-import { nurNochAuskunft, unbestaetigtVon, absageVon, notfallVon, erledigt, nurInfo, einsatzTag, vonSelbstSatz } from "../../../../../signale1216/signalErledigt.js"; export { erledigt, einsatzTag };
+import { nurNochAuskunft, unbestaetigtVon, absageVon, notfallVon, erledigt, nurInfo, einsatzTag, vonSelbstSatz, antragDerGlocke } from "../../../../../signale1216/signalErledigt.js"; export { erledigt, einsatzTag };
 import { txt, liste, istObj, isoTag, deDatum, tageBis, tagPlus, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
@@ -54,7 +54,7 @@ const NOT = /^ma_(absage|kann_nicht|notfall)$/, absageWort = (m) => { const a = 
 const ANTRAG_ART = [[/urlaub/i, "Urlaub"], [/krank/i, "Krankmeldung"], [/tausch/i, "Schichttausch"], [/gespräch/i, "Mitarbeitergespräch"], [/nachmeldung/i, "Tag nachmelden"], [/sonstig/i, "Sonstiges"]];
 const antragWort = (m) => (txt(m.typ) !== "antrag_neu" ? "" : (ANTRAG_ART.find(([re]) => re.test(txt(m.titel))) || [])[1] || "");
 /** Le nom du signal ; « abgelaufen » a le sien (signalAblauf.js). */
-const nameVon = (m, s, tag) => { const a = ablaufStand(m, tag); return a && a.vorbei ? meldungName(m, tag) : NAME[s.typ] || txt(s.name); };
+const nameVon = (m, s, tag) => { if (/^urlaub-aenderung:/.test(txt(m.id))) return "Urlaub soll geändert werden"; const a = ablaufStand(m, tag); return a && a.vorbei ? meldungName(m, tag) : NAME[s.typ] || txt(s.name); };
 const wochentag = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay();
 /** Le jour dû : n jours ouvrés (la règle du moteur : lundi à vendredi, sans les jours fériés passés par l'hôte) après l'arrivée, ou les
  *  heures du délai ; null sans délai. */
@@ -90,13 +90,14 @@ export function modell(ein = {}) {
     if (!txt(m.id) || erledigt(m, { tag: k.tag })) continue;   // une seule règle, signalErledigt.js : lire n'est pas régler
     const s = planTyp(m.typ) || freieMeldung(m);
     if (!s) continue;
+    const antrag = txt(m.typ) === "antrag_neu" ? antragDerGlocke(m.id) : ""; if (antrag && k.q.antraegeWarten instanceof Set && !k.q.antraegeWarten.has(antrag)) continue;   // entschieden, gelöscht oder zurückgenommen : wartet nicht mehr
     const E = einordnung(txt(m.typ), /^frei:/.test(s.typ) ? null : s, k.q.signalFristen), auskunft = E.auskunft || nurNochAuskunft(m, k.tag), info = nurInfo(m), mass = info || auskunft ? null : E.mass;
     if (ABWESEND.test(s.typ) || ABWESEND.test(txt(m.typ))) { const a = abw[auskunft ? "auskunft" : "offen"], d = isoTag(m.created_at), f = faelligNach(m, mass, k.q.feiertage); a.ids.push(`signal:${txt(m.id)}`); if (d && (!a.erste || d < a.erste)) a.erste = d; if (f && (!a.faellig || f < a.faellig)) a.faellig = f; continue; }
     const z = istObj(m.ziel) ? m.ziel : {}, o = istObj(z.objekt) ? z.objekt : z, bauName = txt(z.baustelleKey) || (txt(o.art) === "baustelle" ? txt(o.id) : "");
     const name = notfallVon(m), treffer = name ? liste(k.q.mitarbeiter).filter((p) => txt(p && p.name) === name) : [];   // deux personnes du même nom : aucune n'est devinée
     const maId = txt(z.maId) || (txt(o.art) === "person" ? txt(o.id) : "") || (treffer.length === 1 ? txt(treffer[0].id) : "") || (/^ma:(.+)$/.exec(txt(m.an)) || [])[1] || "";
     // la même alarme sur la même chose ne fait qu'un objet : c'est la plus ancienne qui fixe l'échéance
-    const A = ablaufStand(m, k.tag), key = A ? `${A.vorbei}|${s.typ}|${ablaufSache(m)}` : `${s.typ}|${bauName}|${maId}|${txt(z.wi)}|${(bauName || maId) && !NOT.test(txt(m.typ)) ? "" : txt(m.id)}`, faellig = faelligNach(m, mass, k.q.feiertage);
+    const A = ablaufStand(m, k.tag), key = antrag ? `antrag|${antrag}` : A ? `${A.vorbei}|${s.typ}|${ablaufSache(m)}` : `${s.typ}|${bauName}|${maId}|${txt(z.wi)}|${(bauName || maId) && !NOT.test(txt(m.typ)) ? "" : txt(m.id)}`, faellig = faelligNach(m, mass, k.q.feiertage);
     const g = gruppen.get(key);
     if (!g) gruppen.set(key, { m, s, E, A, info, auskunft, bauName, maId, faellig, ids: [txt(m.id)], n: 1, neu: m.gelesen_am ? 0 : 1, view: txt(z.view) || txt(s.view) });
     else { g.ids.push(txt(m.id)); g.n += 1; if (!m.gelesen_am) g.neu += 1; g.info = g.info && info; if (txt(m.created_at) < txt(g.m.created_at)) { g.m = m; g.s = s; g.E = E; } if (faellig && (!g.faellig || faellig < g.faellig)) g.faellig = faellig; }

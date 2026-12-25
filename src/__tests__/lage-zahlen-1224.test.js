@@ -1,6 +1,6 @@
 // 24.12.2026, points 10 et 11 (vus à l'écran) : un même nombre, un même mot, une même fenêtre sur toute la Lage.
 import { describe, it, expect } from "vitest";
-import { gleicherBestand } from "../modules/smart/lageBestand1224.js";
+import { aufgabenTitel, gleicherBestand } from "../modules/smart/lageBestand1224.js";
 import { sollKaskade } from "../modules/zwillingRegler/q5t7/tempo.js";
 import { rahmenText } from "../lib/lesbarZahlen1215.js";
 import { lageFuer, HORIZONTE } from "../lib/smart/lage.js";
@@ -31,5 +31,8 @@ describe("point 10 : « beauftragt » n'avait pas trois valeurs, mais trois sens
   it("la base dit ce qu'elle compte : jusqu'à aujourd'hui, les Schichten finies ; la semaine entière, ce qui est beauftragt", () => {
     expect(rahmenText({ von: "2026-12-21", bis: "2026-12-24", basis: 503.5 })).toBe("Zeitraum 21.12.–24.12.2026 · Basis 503,5 Std. aus beendeten Schichten");
     expect(rahmenText({ von: "2026-12-21", basis: 1155.6 })).toBe("Zeitraum 21.12.–27.12.2026 · Basis 1.155,6 Std. beauftragt");
+  });
+  it("gehört keine Zeile der Person, heißt die Liste nicht « Deine Aufgaben » (oben : « zuständig sind andere »)", () => {
+    expect(aufgabenTitel(true)).toBe("Das siehst du mit"); expect(aufgabenTitel(false)).toBe("Deine Aufgaben");
   });
 });

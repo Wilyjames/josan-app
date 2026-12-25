@@ -62,15 +62,28 @@ export function wiederkehr(nks = []) {
   return aus;
 }
 
+/** Bewertet, aber niemand ist zuständig und kein Tag steht fest : keine geltende Maßnahme. Auch nach einer Maßnahme, die nicht gewirkt hat, solange keine neue da ist (Z3 25.12.). Das Schwerste zuerst, dann das Älteste. */
+const STUFE = { hoch: 0, mittel: 1, gering: 2, niedrig: 2 };
+export function ohneMassnahme(nks = []) {
+  const schwere = (n) => txt(n.bewertung && n.bewertung.schwere), da = (n) => (nkStatus(n) === "bewertet" ? "keine" : nkStatus(n) === "wirksamkeit_fehlgeschlagen" && !nkSichtbareMassnahmen(n).some((m) => !txt(m.gemeldetAm)) ? "neue" : "");
+  return liste(nks).filter((n) => n && txt(n.id) && da(n)).map((n) => ({ n, art: da(n), schwere: schwere(n) }))
+    .sort((p, q) => ((STUFE[p.schwere] ?? 1) - (STUFE[q.schwere] ?? 1)) || txt(p.n.erfasstAm).localeCompare(txt(q.n.erfasstAm)));
+}
+
 /** abweichungen — la Wirksamkeit mesurée par le retour de l'écart. `nks` : null = registre non lu. */
-export function wirksamkeitBefund({ nks = null } = {}) {
+export function wirksamkeitBefund({ nks = null, offene = false, massnahme = null } = {}) {   // offene (Z3 25.12, josan:zwilling_eins_1223) : auch die Fälle ohne Maßnahme ; massnahme(id) : nur mit dem Recht
   if (!Array.isArray(nks)) return { titel: "Register nicht gelesen", ruhig: true, ruhigText: "Wirksamkeit nicht gemessen — das Register hat noch nicht geantwortet" };
   const w = wiederkehr(nks);
   const wieder = w.filter((x) => x.art === "wieder");
   const erneut = w.filter((x) => x.art === "erneut");
   const ruhig = w.filter((x) => x.art === "ruhig");
   const ungemessen = w.filter((x) => x.art === "ungemessen");
+  const ohne = offene ? ohneMassnahme(nks) : [];
   const zeilen = [
+    ...ohne.map(({ n, art, schwere }) => ({ key: `${n.id}|o`, tag: kurz(n.erfasstAm), klein: n.id, wer: nkName(n), was: n.titel || "",
+      grund: art === "neue" ? "Die Maßnahme hat nicht gewirkt, eine neue fehlt" : `Bewertet${schwere ? ` (${NK_SCHWERE_WORT[schwere] || schwere})` : ""}, aber noch keine Maßnahme`,
+      warum: ["Ohne Maßnahme ist niemand zuständig und kein Tag steht fest.", `Erfasst am ${kurz(n.erfasstAm)}.`], ton: schwere === "hoch" ? "rot" : "orange", rang: -1,
+      ...(massnahme ? { knoepfe: { zeile: true, liste: [{ text: "Maßnahme festlegen", title: "Was, wer und bis wann eintragen", anker: "zwilling.massnahme-festlegen", los: () => massnahme(n.id) }] } } : {}) })),
     ...wieder.map(({ n, am, spaeter }) => {
       const neu = spaeter[spaeter.length - 1];
       const bestaetigt = !!(n.wirksamkeit && n.wirksamkeit.wirksam === true);
@@ -83,13 +96,14 @@ export function wirksamkeitBefund({ nks = null } = {}) {
       warum: [`Maßnahme gemeldet am ${kurz(am)} (${n.id}).`, ...spaeter.map((x) => `${kurz(x.erfasstAm)}: ${x.titel || x.id}`)], ton: "orange", rang: 2 })),
     ...ungemessen.map(({ n }) => ({ key: `${n.id}|u`, tag: kurz(massnahmeGemeldetAm(n)), klein: n.id, wer: "Ohne Objekt", was: n.titel || "", grund: "Nicht gemessen — die Abweichung nennt kein Objekt", ton: "info", rang: 3 })),
   ].sort((a, b) => a.rang - b.rang);
-  const titel = wieder.length ? `${wieder.length} ${plural(wieder.length, "Abweichung ist", "Abweichungen sind")} nach der Maßnahme wiedergekommen`
+  const titel = ohne.length ? `${ohne.length} ${plural(ohne.length, "Abweichung", "Abweichungen")} ohne Maßnahme` : wieder.length ? `${wieder.length} ${plural(wieder.length, "Abweichung ist", "Abweichungen sind")} nach der Maßnahme wiedergekommen`
     : erneut.length ? `${erneut.length} ${plural(erneut.length, "Objekt hat", "Objekte haben")} nach der Maßnahme eine neue Abweichung`
       : "Keine Abweichung ist nach ihrer Maßnahme wiedergekommen";
   return {
     titel,
-    sub: "Gemessen am Register: nach jeder gemeldeten Maßnahme wird geprüft, ob am selben Objekt dieselbe Abweichung wieder erfasst wurde.",
+    sub: ohne.length ? "Ohne Maßnahme ist niemand zuständig und kein Tag steht fest." : "Gemessen am Register: nach jeder gemeldeten Maßnahme wird geprüft, ob am selben Objekt dieselbe Abweichung wieder erfasst wurde.",
     zahlen: [
+      ...(offene ? [{ n: ohne.length, text: "ohne Maßnahme", ton: ohne.some((x) => x.schwere === "hoch") ? "rot" : ohne.length ? "orange" : "ok" }] : []),
       { n: wieder.length, text: "wieder da", ton: wieder.length ? "rot" : "ok" },
       { n: erneut.length, text: "neu am Objekt", ton: erneut.length ? "orange" : "ok" },
       { n: ruhig.length, text: "ohne Wiederkehr", ton: "ok" },

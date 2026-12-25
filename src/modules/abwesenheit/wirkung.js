@@ -20,6 +20,7 @@
 //  `antragId` (urlaubVerbuchen / urlaubStornieren), les avis par leur `id`,
 //  le message par une clef dérivée de l'Antrag et du statut.
 // ============================================================
+import { leiseMerken } from "../zwillingFolgen/ketteLeise.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { einsaetzeImZeitraum } from "../../lib/woche.js";
@@ -96,10 +97,11 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
     sage("Urlaubstage konnten NICHT vom Konto abgezogen werden", "err");
     return { ok: false, fehler: e };
   }
-  if (r.tage > 0) sage(r.kontoNeu ? `🏖 ${r.tage} ${tt("Urlaubstag(e) gezählt — Urlaubskonto neu angelegt, Anspruch fehlt")}` : `🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}${vorausZusatz(r.konto, a.id)}`, r.kontoNeu && !wartetInSchlange("state:verwaltung") ? "warn" : undefined);   // BA06-B5 (M1.ba-03b) : sans compte, le compte est CRÉÉ (verwaltung rend kontoNeu) — l'écran dit la vérité
+  const zwischen = (text, art) => { if (!leiseMerken(a.id, text, art)) sage(text, art); };   // mitten in « Genehmigen und Ersatz übernehmen » : ein Druck, eine Meldung
+  if (r.tage > 0) (r.kontoNeu ? sage : zwischen)(r.kontoNeu ? `🏖 ${r.tage} ${tt("Urlaubstag(e) gezählt — Urlaubskonto neu angelegt, Anspruch fehlt")}` : `🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}${vorausZusatz(r.konto, a.id)}`, r.kontoNeu && !wartetInSchlange("state:verwaltung") ? "warn" : undefined);   // BA06-B5 (M1.ba-03b) : sans compte, le compte est CRÉÉ (verwaltung rend kontoNeu) — l'écran dit la vérité
   // n°217 : deux Anträge chevauchants — les jours déjà comptés ne se
   // recomptent pas, et l'écran le DIT au lieu de se taire.
-  else if (r.schonGedeckt) sage(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`, "warn");
+  else if (r.schonGedeckt) zwischen(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`, "warn");
   const betroffen = data ? einsaetzeImZeitraum(data, a.name, a.von, bis) : [];
   if (betroffen.length) {
     verwaltungRepository.einsatzFreigabeAnfordern({ antragId: a.id, maId: m.id, maName: a.name,
@@ -114,7 +116,7 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
       titel: tt("Urlaub genehmigt — Einsatz freigeben?"),
       text: `${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${tagDe(a.von)} – ${tagDe(bis)}).`,
       ziel: { view: "abwesenheiten" } }).then(...glockeGesendet(sage, "die Einsatzleitung", "einsatz-freigabe:" + a.id));
-    sage(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`, "warn");
+    zwischen(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`, "warn");
   }
   const ungelesen = urlaubFeiertageEinstellungenAn() && urlaubFeiertageStand(sd) === "ungelesen" && ersatz === null && !r.schonGebucht && !r.nichtAngerechnet;   // 28.11 (AUS = rien) : la lecture des réglages a ÉCHOUÉ, le décompte a pris le calendrier codé — on le dit
   if (ungelesen) sage(`⚠ ${tt(URLAUB_FEIERTAGE_UNGELESEN_TEXT)}`, "warn");

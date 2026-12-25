@@ -181,7 +181,7 @@
 .wpl[data-wpl] .wpl-nacht :is(.wpl-nacht-links,.wpl-nacht-weg){flex:none;max-width:100%}
 .wpl[data-wpl] .wpl-nacht-ueber{gap:.25rem .625rem;font-size:calc(var(--fs-xs)*.875);letter-spacing:.11em}
 .wpl[data-wpl] .wpl-nacht-ueber>span{flex:1 1 0}
-.wpl[data-wpl] .wpl-nacht .wpl-nacht-zahl{gap:0 .8125rem;margin-top:.875rem;font-size:calc(var(--fs-5xl)*.6)}
+.wpl[data-wpl] .wpl-nacht .wpl-nacht-zahl{gap:.625rem .8125rem;margin-top:.875rem;font-size:calc(var(--fs-5xl)*.6)}
 .wpl[data-wpl] .wpl-nacht-zahl>b{font-size:calc(var(--fs-5xl)*2.6)}
 .wpl[data-wpl] .wpl-nacht .wpl-nacht-wort{margin-top:.875rem;font-size:calc(var(--fs-5xl)*.7667)}
 .wpl[data-wpl] .wpl-nacht-satz{margin-top:1rem;font-size:calc(var(--fs-5xl)*.5)}

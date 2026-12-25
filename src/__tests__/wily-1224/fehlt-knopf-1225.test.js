@@ -1,0 +1,34 @@
+// S5 25.12.2026 — was auf einer Karte fehlt, steht als Knopf da : der ganze Satz mit dem Wert, vorher gelesen.
+import { describe, it, expect } from "vitest";
+import { fehlArt, fehltKnoepfe, einmalLesen, kandidaten } from "../../modules/assistent/fehltKnopf1225.js";
+const jetzt = new Date("2026-12-25T10:00:00Z");
+const karte = (text, zeilen = [], titel = "T") => ({ titel, blockiert: true, auftrag: { schritte: [] }, entwurf: { zeilen }, pruefungen: [{ art: "halt", stand: "verweigert", text }] });
+const gut = (titel = "T") => ({ titel, blockiert: false, auftrag: { schritte: [{}] }, entwurf: { zeilen: [] }, pruefungen: [] });
+describe("fehltKnopf1225", () => {
+  it("liest, was fehlt", () => {
+    for (const [t, a] of [["An welchem Tag? Zum Beispiel: x", "tag"], ["Von wann bis wann? Zum Beispiel: Beantrage Urlaub", "zeitraum"], ["Von wann bis wann hast du gearbeitet? Zum Beispiel: Melde", "uhrzeit"], ["Welche Rechnung? Sie muss", "liste"], ["Für wen? Zum Beispiel: Genehmige", "person"], ["Wie viel brauchst du?", "betrag"], ["Mit wem möchtest du tauschen?", "mitWem"], ["Welcher Tag ist falsch?", "tagVorbei"], ["Wily braucht den Zeitraum.", "zeitraum"], ["Auf welche Baustelle? Es fehlt der Name des Kastens.", "ort"], ["Dieser Tag kommt erst noch.", null]]) expect([t, fehlArt(t)]).toEqual([t, a]);
+  });
+  it("Tag : nur Tage, mit denen die Karte bereit ist, höchstens vier", async () => {
+    const lies = async (s) => (/28\.12\.2026|30\.12\.2026/u.test(s) ? gut() : karte("An diesem Tag gibt es dort keine Schicht."));
+    const w = await fehltKnoepfe(karte("An welchem Tag? Zum Beispiel: x"), "Verschiebe Enno auf Testdorf.", { lies, jetzt });
+    expect(w).toEqual([{ text: "Montag, 28.12.", frage: "Verschiebe Enno auf Testdorf am 28.12.2026" }, { text: "Mittwoch, 30.12.", frage: "Verschiebe Enno auf Testdorf am 30.12.2026" }]);
+  });
+  it("Rechnung : die Nummern der Karte ; ein anderer Auftrag oder eine Antwort zählt nie", async () => {
+    const b = karte("Welche Rechnung? Zum Beispiel: x", [["Noch offen", "UE-1 · UE-2 · und 3 weitere"]]);
+    expect((await fehltKnoepfe(b, "rechnung ist bezahlt", { jetzt, lies: async (s) => (/^rechnung UE-\d ist bezahlt$/u.test(s) ? gut() : gut("Anderer")) })).map((x) => x.frage)).toEqual(["rechnung UE-1 ist bezahlt", "rechnung UE-2 ist bezahlt"]);
+    expect(await fehltKnoepfe(b, "rechnung ist bezahlt", { jetzt, lies: async () => ({ ...gut(), antwort: {} }) })).toEqual([]);
+  });
+  it("Arbeitszeit aus dem Plan, Urlaub im genannten Monat, Wert vor dem Grund", () => {
+    const b = karte("Von wann bis wann hast du gearbeitet?", [["Schicht", "25.12.2026 · 07:00–15:00 · Musterstadt Gbf"]]);
+    expect(kandidaten("uhrzeit", "heute acht stunden gearbeitet", b, { jetzt })[0][1][0]).toBe("Melde meine Ist-Zeiten für 25.12.2026: 07:00 bis 15:00");
+    expect(kandidaten("zeitraum", "Ich möchte Urlaub im Januar", karte("x"), { jetzt })[0]).toEqual(["04.01. bis 08.01.", ["Ich möchte Urlaub im Januar vom 04.01.2027 bis 08.01.2027", "Ich möchte Urlaub vom 04.01.2027 bis 08.01.2027"]]);
+    expect(kandidaten("tag", "Nimm Enno aus dem Plan: krank", karte("x"), { jetzt })[1][1][0]).toBe("Nimm Enno aus dem Plan morgen: krank");
+  });
+  it("steht der Wert, fehlt aber noch etwas anderes, zählt er auch ; erledigt oder fremd : nichts", async () => {
+    const b = karte("An welchem Tag?"), lies = async (s) => (/morgen/u.test(s) ? karte("Auf welche Baustelle?") : karte("Dieser Tag ist vorbei."));
+    expect((await fehltKnoepfe(b, "Plane Enno ein", { lies, jetzt })).map((x) => x.text)).toEqual(["Morgen"]);
+    expect(await fehltKnoepfe({ ...b, buero: { fremd: true } }, "x", { lies, jetzt })).toEqual([]);
+    expect(await fehltKnoepfe({ ...b, pruefungen: [{ ...b.pruefungen[0], fertig: true }] }, "x", { lies, jetzt })).toEqual([]);
+  });
+  it("jede Quelle einmal", async () => { let n = 0; const q = einmalLesen({ a: async (x) => { n += 1; return x; } }); await q.a(1); await q.a(1); await q.a(2); expect(n).toBe(2); });
+});

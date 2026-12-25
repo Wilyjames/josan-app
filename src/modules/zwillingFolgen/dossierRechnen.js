@@ -10,7 +10,7 @@ import { knoepfeFuer } from "../../lib/zwilling/loesen/register.js";
 import { offenGesamt, wegeHinter } from "../../lib/zwilling/loesen/u-ersatz.js";
 import { dossierGewaehlt, dossierLoesen, dossierRein } from "../../lib/zwilling/dossier1225.js";
 import { effektVon, fristAus, loesungenAus } from "../../lib/zwilling/dossierLoesungen1225.js";
-import { ANTWORT, ANTWORT_WORT, dossierMachbarkeit, schlimmste } from "../../lib/zwilling/dossierMachbarkeit1225.js";
+import { ANTWORT, ANTWORT_WORT, BEREICH_VON, dossierMachbarkeit, nurBereich, schlimmste } from "../../lib/zwilling/dossierMachbarkeit1225.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { absagenLesen, ersatzVergessen, kommendeSchichten, schichtenVon } from "./ersatzLoesen.js";
 import { dokumenteVon, nachweiseLesen } from "./nachweise1225.js";
@@ -18,6 +18,8 @@ import { standLesen, mitFernenWochen, nachweiseVergessen, sucheFuer } from "./re
 
 /** Les causes qui parlent d'une Schicht du plan. Une annonce (« termin », « offen »…) n'en parle que si la recherche y a trouvé une place vide ; un Leistungsnachweis porte aussi le nom d'une Baustelle, sans être une Schicht à remplir. */
 const IM_PLAN = new Set(["person", "niemand", "absage", "abwesend", "doppelt", "sakra", "fahrzeug", "bett", "material"]);
+/** Un contrat de logement ou une maison vide n'est pas une Schicht, même avec un jour écrit dessus. */
+const OHNE_SCHICHT = /^(?:vertrag|haus-leer|problem):/u;
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim();
 
 /** Les boutons du moment → le dossier avec `loesungen` et `frist`. Rien n'est lu ici. */
@@ -42,22 +44,24 @@ export async function dossierLoesungen(dossier, { wer = werJetzt(), jetzt = () =
  * @returns {{ …dossierMachbarkeit, dinge: { [ding.id]: { antwort, wort, schichten: [id] } } } | null}
  */
 export async function dossierMachbar(dossier, { standVon = null, jetzt = Date.now(), absagen = null, mitHilfe = true, nachweise = standVon ? async (st) => ({ dokumente: dokumenteVon(st), urteilen: async (f) => f(), offen: () => false }) : nachweiseLesen } = {}) {
-  const d = dossierRein(dossier), l = d ? dossierGewaehlt(d) : []; if (!l.length || !(IM_PLAN.has(d.art) || offenGesamt(d.art, l))) return null; let stand = null; try { stand = await standLesen(standVon); } catch { stand = null; }
+  const d = dossierRein(dossier), l = d ? dossierGewaehlt(d).filter((x) => !OHNE_SCHICHT.test(x.id)) : []; if (!l.length || !(IM_PLAN.has(d.art) || offenGesamt(d.art, l))) return null; let stand = null; try { stand = await standLesen(standVon); } catch { stand = null; }
   const heute = berlinTag(new Date(jetzt)), ungelesen = () => ({ ...dossierMachbarkeit({ schichten: l.map((x) => ({ id: x.id })), jetzt: new Date(jetzt) }), dinge: Object.fromEntries(l.map((x) => [x.id, { antwort: ANTWORT.UNGEPRUEFT, wort: ANTWORT_WORT.ungeprueft, schichten: [] }])) });
   if (!stand) return ungelesen();
   const fern = l.flatMap((x) => { const m = /:(\d{4}-\d\d-\d\d):\d+-([0-6])(?:-\d+)?$/.exec(x.id); return m ? [berlinTagPlus(m[1], Number(m[2]))] : x.tag ? [x.tag] : []; }).filter((t) => t >= heute).map((datum) => ({ datum }));
   if (!standVon && fern.length) { stand = await mitFernenWochen(stand, fern, { heute: new Date(jetzt) }); if (!stand) return ungelesen(); }
-  const alle = kommendeSchichten(stand.weeks, jetzt), leute = L(stand.sd && stand.sd.mitarbeiter), je = new Map(l.map((x) => { const m = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(x.id), person = m && txt((leute.find((y) => txt(y.id) === m[1]) || {}).name); return [x.id, schichtenVon(x, alle, stand.weeks, { heute, person })]; }));
+  const alle = kommendeSchichten(stand.weeks, jetzt), leute = L(stand.sd && stand.sd.mitarbeiter), je = new Map(l.map((x) => { const m = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(x.id), person = m && txt((leute.find((y) => txt(y.id) === m[1]) || {}).name); return [x.id, schichtenVon(x, alle, stand.weeks, { heute, person, antraege: stand.antraege })]; }));
   const S = [...new Map([...je.values()].flat().map((s) => [s.id, s])).values()]; if (!S.length) return null;
   const [weg, N] = await Promise.all([(async () => (absagen || absagenLesen)(S, stand.weeks))().catch(() => null), nachweise(stand).catch(() => ({ dokumente: dokumenteVon(stand), urteilen: async (f) => f(), offen: () => false }))]);   // sans les Zusagen, « besetzt » serait une promesse
   const mittel = await mittelLesen(stand, S, jetzt).catch((e) => { console.warn("[dossier] Fahrzeug, Bett, Material nicht gerechnet", e && e.message); return Object.fromEntries(S.map((s) => [s.id, { gruende: [], quellen: ["Fahrzeug und Unterkunft"] }])); });
   // les personnes du bouton plein, s'il est déjà calculé (dossierLoesungen avant)
   const wahl = new Map(); for (const w of wegeHinter(d.art, `${d.art}-beste-loesung`, l)) for (const s of w.g ? w.g.schichten : []) wahl.set(s.id, L(s.personen).map((p) => ({ name: p.name, maId: txt(p.id) })));
   const rechnen = (dokumente) => dossierMachbarkeit({ schichten: S.map((s) => ({ id: s.id, weekTag: s.weekTag, block: s.block, tag: s.tag, weg: L(weg && weg[s.id]), wahl: wahl.get(s.id) || [] })), weeks: stand.weeks, sd: stand.sd, verf: stand.verf || null, antraege: stand.antraege || null, dokumente, jetzt: new Date(jetzt), mittel, mitHilfe });
+  const jeDing = (q) => Object.fromEntries([...je].map(([id, s]) => [id, s.filter((x) => q.je[x.id])]).filter(([, s]) => s.length).map(([id, s]) => { const a = schlimmste(s.map((x) => q.je[x.id].antwort)); return [id, { antwort: a, wort: ANTWORT_WORT[a], schichten: s.map((x) => x.id) }]; }));
+  if (BEREICH_VON[d.art]) { const q = nurBereich(rechnen(N.dokumente), d.art, mittel); return q && { ...q, dinge: jeDing(q) }; }   // un lit, un véhicule, du matériel : ni les personnes, ni ce qui manque d'autre à cette Schicht
   let r = await N.urteilen(() => rechnen(N.dokumente)); if (N.offen()) r = rechnen({ ...N.dokumente, maDokumente: null });   // le serveur n'a pas répondu sur les Nachweise : « Nicht geprüft », jamais « gesperrt » par défaut
   if (!weg) for (const x of Object.values(r.je)) if (x.antwort === ANTWORT.BEREIT || x.antwort === ANTWORT.BEDINGUNG) Object.assign(x, { antwort: ANTWORT.UNGEPRUEFT, wort: ANTWORT_WORT.ungeprueft, satz: "Nicht gelesen: Zusagen.", quellen: ["Zusagen"] });
   const fertig = weg ? r : { ...r, ...neuZaehlen(r.je) };
-  return { ...fertig, dinge: Object.fromEntries([...je].filter(([, s]) => s.length).map(([id, s]) => { const a = schlimmste(s.map((x) => r.je[x.id].antwort)); return [id, { antwort: a, wort: ANTWORT_WORT[a], schichten: s.map((x) => x.id) }]; })) };
+  return { ...fertig, dinge: jeDing(fertig) };
 }
 /**
  * Tout d'un coup, dans le bon ordre : les boutons, puis la solution calculée, puis la Machbarkeit de CETTE solution. Pour un écran : une seule porte.

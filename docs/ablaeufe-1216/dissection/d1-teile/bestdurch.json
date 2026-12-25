@@ -602,7 +602,7 @@
       "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
       "appels": [
         "src/modules/bestaetigung/repository.js:1066",
-        "src/modules/bestaetigung/repository.js:1068",
+        "src/modules/bestaetigung/repository.js:1076",
         "src/modules/bestaetigung/repository.js:1076",
         "src/modules/bestaetigung/repository.js:1084"
       ],

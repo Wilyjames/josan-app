@@ -11,7 +11,7 @@ import { dossierLoesen, dossierWahl } from "../../../lib/zwilling/dossier1225.js
 import { dossierAbonnieren, dossierLesen, dossierMerken } from "../../../lib/zwilling/dossierSpeicher1225.js";
 import { werJetzt } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { dossierNachDruck, fristSatz } from "../../../lib/zwilling/problemDossier1225.js";
-import { MODUS_WORT, alleLesbar, beweisZeile, dingZeile, liegtSatz, schonGedrueckt, uhr, wirkungenVon } from "./sicht.js";
+import { MODUS_WORT, alleLesbar, geloestIst, beweisZeile, dingZeile, liegtSatz, schonGedrueckt, tagNeu, uhr, wirkungenVon } from "./sicht.js";
 
 const ZEIGT = 5, HAUS = { lesen: dossierLesen, merken: dossierMerken, hoeren: dossierAbonnieren, wer: werJetzt, lage: async (art, dinge) => { const L = await import("../../../lib/zwilling/loesen/beweis-leser.js"); return L.leserFuer(art, dinge) ? L.lageLesen(art, dinge) : null; } };
 
@@ -27,21 +27,21 @@ function useSchonGeloest(haus, d) {
   const l = d && d.modus === "jetzt" ? d.dinge.filter((x) => x.gewaehlt) : [], fuer = l.length ? JSON.stringify([d.art, l.map((x) => x.id)]) : "", [r, setR] = useState({ fuer: "", um: "" });
   useEffect(() => {
     if (!fuer || !haus.lage) return undefined; let da = true;
-    haus.lage(d.art, l).then((m) => { if (da && m && l.every((x) => m.get(x.id) && m.get(x.id).offen === false)) setR({ fuer, um: uhr(new Date().toISOString()) }); }).catch((e) => { console.warn("[dossier]", e && e.message); });
+    haus.lage(d.art, l).then((m) => { if (da && m && l.every((x) => geloestIst(d.art, m.get(x.id)))) setR({ fuer, um: uhr(new Date().toISOString()) }); }).catch((e) => { console.warn("[dossier]", e && e.message); });
     return () => { da = false; };
   }, [fuer, haus]);   // eslint-disable-line react-hooks/exhaustive-deps -- `fuer` trägt die Sachen
   return r.fuer === fuer ? r.um : "";
 }
 
 /** Mehrere Sachen : jede lässt sich ab- und wieder anwählen. Eine : nur ihre Angaben. */
-function Dinge({ d, onWahl }) {
+function Dinge({ d, onWahl, fertig = false }) {
   const [alle, setAlle] = useState(false), l = d.dinge.map(dingZeile), zeigt = alle || l.length <= ZEIGT + 1 ? l : l.slice(0, ZEIGT);
-  if (l.length === 1) { const [z] = l, links = [z.name !== d.titel && z.name !== d.ort ? z.name : "", z.tag].filter(Boolean).join(" · "); return links || z.rest ? <ul className="wpl-lade-fakten"><li>{links ? <b>{links}</b> : null}{z.rest ? <span>{z.rest}</span> : null}</li></ul> : null; }
+  if (l.length === 1) { const [z] = l, links = [z.name !== d.titel && z.name !== d.ort ? z.name : "", z.wo !== d.ort && z.wo !== d.titel ? z.wo : "", tagNeu(z, d.titel)].filter(Boolean).join(" · "); return links || z.rest ? <ul className="wpl-lade-fakten"><li>{links ? <b>{links}</b> : null}{z.rest ? <span>{z.rest}</span> : null}</li></ul> : null; }
   if (!alleLesbar(l)) return <ul className="wpl-lade-fakten"><li><b>{l.length} {tt("Sachen")}</b></li></ul>;
   return (
     <>
       <ul className="wpl-dos-dinge">
-        {zeigt.map((z) => <li key={z.id}><label><input type="checkbox" checked={z.an} disabled={d.modus !== "jetzt"} onChange={(e) => onWahl({ ding: { [z.id]: e.target.checked } })} /><b>{z.name || z.tag}</b><span>{[z.name ? z.tag : "", z.rest].filter(Boolean).join(" · ")}</span></label></li>)}
+        {zeigt.map((z) => fertig ? <li key={z.id} className="wpl-dos-still"><b>{z.name || z.tag}</b><span>{[z.wo, z.name ? z.tag : "", z.rest].filter(Boolean).join(" · ")}</span></li> : <li key={z.id}><label data-wo={z.wo ? "" : undefined}><input type="checkbox" checked={z.an} disabled={d.modus !== "jetzt"} onChange={(e) => onWahl({ ding: { [z.id]: e.target.checked } })} /><b>{z.name || z.tag}</b><span>{[z.wo, z.name ? z.tag : "", z.rest].filter(Boolean).join(" · ")}</span></label></li>)}
       </ul>
       {l.length > zeigt.length ? <button type="button" className="wpl-lade-text" onClick={() => setAlle(true)}>{tt("Alle zeigen")} (+{l.length - zeigt.length})</button> : null}
     </>
@@ -59,7 +59,7 @@ export default function DossierKarte({ onDa = null, onZu = null, haus = HAUS }) 
     <section className="wpl-lade-karte wpl-dos" aria-label={d.titel} data-anker="wily.lade.dossier" data-modus={d.modus}>
       <p className="wpl-lade-ueber">{tt("Offener Fall")}{d.ort && d.ort !== d.titel ? ` · ${d.ort}` : ""}</p><h3>{d.titel || d.ort}</h3>
       {MODUS_WORT[d.modus] ? <p className="wpl-dos-still">{tt(MODUS_WORT[d.modus])}</p> : null}
-      <Dinge d={d} onWahl={wahl} />
+      <Dinge d={d} onWahl={wahl} fertig={schon} />
       {liegt ? <p className="wpl-dos-still">{liegt}</p> : null}{frist ? <p className="wpl-dos-still">{frist}</p> : null}
       {beweis && !(hier && beweis.ton !== "ok") ? <p className="wpl-dos-beweis" role="status" data-ton={beweis.ton}><i aria-hidden="true" />{beweis.satz}</p> : null}
       {schon ? <p className="wpl-dos-beweis" role="status" data-ton="ok"><i aria-hidden="true" />{tt("Schon gelöst")}, {geloest} {tt("geprüft")}</p> : null}

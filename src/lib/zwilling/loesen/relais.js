@@ -27,10 +27,15 @@ export const sachenVon = (t) => (t && t.refTabelle === RELAIS_REF ? String(t.ref
 
 export const OFFEN = Object.freeze(["offen", "zugewiesen", "in_arbeit", "blockiert", "unzureichend"]);
 /** Nach diesen Türen ist die Sache selbst zu Ende. Bitten, weitergeben, erinnern, eine neue Frist, ein Zwischenschritt stehen nicht hier : dann bleibt die Aufgabe offen. */
-const LOEST = new Set(`planZusageBestaetigen planZusageErsatz ersatzEinsetzen rsBelegFreigeben rsBelegAblehnen rsBelegSelbst rsBelegVerloren rsTankgeldFrei rsTankgeldNein rsRueckgabeAnnehmen rsRueckgabeBuchen rsTuev rsSchein rsVersicherung rsFahrzeugBereit
+export const LOEST = new Set(`planZusageBestaetigen planZusageErsatz ersatzEinsetzen rsBelegFreigeben rsBelegAblehnen rsBelegSelbst rsBelegVerloren rsTankgeldFrei rsTankgeldNein rsRueckgabeAnnehmen rsRueckgabeBuchen rsTuev rsSchein rsVersicherung rsFahrzeugBereit
   rsBedarfGeben rsWunschGeben rsWunschNein rsLieferung rsRepariert vwNachweisDatum vwNachweisGeprueft vwAntragGenehmigen vwAntragAblehnen lohnSatzEintragen lohnPnrEintragen lohnVorschussEntscheiden lohnAbzuegeEntscheiden lohnKlaerungGeklaert lohnBezahltBestaetigen
-  geldRechnungBezahlt geldKostenEntscheiden geldKostenBaustelle nwLnAnnehmen nwNichtStattgefunden nwProjektAnlegen nwProjektZuordnen nwProjektErgaenzen nwNachtrag pbVormerken ukMietende wfBettBuchen wfKeinBett wfAuszug fahrtenPlanen stammAdresse stammAdressePlan`.split(/\s+/u));
-export const loestWirklich = (porte) => LOEST.has(String(porte || ""));
+  geldRechnungBezahlt geldKostenEntscheiden geldKostenBaustelle nwLnAnnehmen nwNichtStattgefunden nwProjektAnlegen nwProjektZuordnen nwProjektErgaenzen nwNachtrag pbVormerken ukMietende wfBettBuchen wfKeinBett wfAuszug stammAdresse stammAdressePlan
+  btFreiesBett btGilt btProblemFertig btUmzug btVertragAuszug btVertragBis btVertragEnde wfWohntNoch wfZeileAdresse wfZeileStart stammStartadresse bueroAkteVerbinden bueroDoppeltSchliessen bueroZugangSperren faAuto faFahrzeugGeben faProblemKlar faVorschlagWeg faZusageEintragen
+  geldRechnungNummer lohnMonatSchliessen nwDurchgefuehrt nwProjektWert planSakra planUhrzeit rsAusbuchen rsMeldungAusgeben rsMeldungWeg rsMieteBis rsMieteZurueck rsReparaturFrei rsRueckgabeAblehnen rsStueckStorno rsUebergabeNicht rsUmbuchen rsVerloren rsVerlustAblehnen rsVerlustUebernehmen
+  rsFahrtWagen rsFahrzeugWeg meldungBestaetigen meldungGelesen nachrichtAntworten nachrichtLesen schrittErledigen vorgangErsatz vorgangGeklaert`.split(/\s+/u));
+/** Türen mit mehreren Schritten : hier zählt der Knopf. */
+export const LOEST_KNOPF = new Set("nk-massnahme nk-massnahme-eigene nk-schliessen unfall-fertig schulung-termin massnahme-fertig massnahme-ablehnen recht-geben".split(" "));
+export const loestWirklich = (porte, knopf = "") => LOEST.has(String(porte || "")) || LOEST_KNOPF.has(String(knopf || ""));
 const WEG = ["storniert", "verworfen"], dienst = (p) => txt(DIENST[p]).replace(/^(?:die|den|das) /u, "");
 /** « beim Fuhrpark », « bei der Verwaltung », « bei Kraftstoff » ; « vom … », « von der … », « von … ». */
 const bei = (p, name) => (/^die /u.test(DIENST[p] || "") ? `bei der ${name}` : /^(?:den|das) /u.test(DIENST[p] || "") ? `beim ${name}` : `bei ${name}`), von = (p, name) => bei(p, name).replace(/^beim/u, "vom").replace(/^bei/u, "von");

@@ -13,7 +13,7 @@ const darf = (bereich, wer) => { try { return darfSchreiben(bereich, wer && wer.
 const KEIN_RECHT = "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter.", UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.";
 const nrVon = (id) => { const { art, schluessel } = dingTeile(id); return art === "kompass" ? schluessel.replace(/^[a-z_]+:/u, "") : schluessel; };
 const KEINE_MEHR = "Hier fehlt keine Rechnung mehr.", NUR_ZAHLUNG = "Diese Rechnung ist geschrieben, es fehlt die Zahlung.", OHNE_LN = "Noch nicht abrechenbar", FERTIG = { has: (g) => g === KEINE_MEHR || g === NUR_ZAHLUNG || g.startsWith(OHNE_LN) };
-const RUECK = "Im Zwilling zurückgenommen";
+const RUECK = "Im Zwilling zurückgenommen", NICHT_MEHR_OFFEN = "Diese Meldung ist nicht mehr offen.";
 /** Jedes Ding einzeln : ein Fehler hält die anderen nicht auf. */
 async function einzeln(dinge, tun) { const getan = [], nicht = []; for (const id of L(dinge)) { try { const g = await tun(id); if (g) nicht.push([id, g]); else getan.push(id); } catch (e) { nicht.push([id, wort(e)]); } } return { getan, nicht }; }
 
@@ -59,7 +59,7 @@ async function orteVon(dinge, H) {
   const [B, P, F] = await Promise.all([art("ergebnis", "bau", "baustelle") ? H.baustellen() : [], art("projekt", "rechnungfehlt") ? H.projekte() : [], fakt.length ? H.fakten(fakt) : []]);
   for (const [id, { art: a, schluessel: k }] of l) {
     if (a === "projekt" || a === "rechnungfehlt") { const p = L(P).find((x) => txt(x.id) === k); aus.set(id, p ? { name: txt(p.titel), orte: L(p.baustellen).map((b) => klein(typeof b === "object" ? b.name || b.baustelle : b)) } : { grund: "Dieses Projekt gibt es nicht mehr." }); continue; }
-    if (a === "kompass") { const f = L(F).find((x) => x.id === ohneHaus(id)), d = (f && f.daten) || {}, kasten = k.replace(/^[a-z_]+:/u, ""); aus.set(id, /^rechnung_ueberfaellig:/u.test(k) ? { grund: NUR_ZAHLUNG } : !f || !txt(d.baustelle) ? { grund: "Diese Meldung ist nicht mehr offen." } : { orte: [klein(d.baustelle)], ...(/\|\d+$/u.test(kasten) ? { key: klein(kasten) } : { kw: kws(d.ursache) }) }); continue; }
+    if (a === "kompass") { const f = L(F).find((x) => x.id === ohneHaus(id)), d = (f && f.daten) || {}, kasten = k.replace(/^[a-z_]+:/u, ""); aus.set(id, /^rechnung_ueberfaellig:/u.test(k) ? { grund: NUR_ZAHLUNG } : !f || !txt(d.baustelle) ? { grund: NICHT_MEHR_OFFEN } : { orte: [klein(d.baustelle)], ...(/\|\d+$/u.test(kasten) ? { key: klein(kasten) } : { kw: kws(d.ursache) }) }); continue; }
     const b = L(B).find((x) => txt(x.id) === k); aus.set(id, { orte: [klein(b ? b.name : k)] });
   }
   return aus;
@@ -115,6 +115,13 @@ async function rechnungZurueck({ posten }, wer, H) {
 }
 
 /** « Fehlende Leistungsnachweise anfordern » : dieselbe Erinnerung wie bei « Leistungsnachweis fehlt », für alle Wochen dieser Zeilen. */
+/** Der Knopf « Fehlende Leistungsnachweise anfordern » bleibt nur, wo ein Druck jemanden fragt : ist alles eingereicht und wartet auf die Prüfung, fällt er weg. Nicht gelesen : er bleibt. */
+async function nachweiseKann({ dinge }, wer, H) {
+  const R = await H.rechnungen(); if (!R) return null; const wo = await orteVon(dinge, H), je = new Map();
+  for (const id of L(dinge)) { const z = wo.get(id); if (!z || z.grund) continue; const l = (await ohneNachweis(z, R, H.heute())).map((x) => `ln-woche:${x.mo}:${x.bi}`); if (l.length) je.set(id, l); }
+  const alle = [...new Set([...je.values()].flat())]; if (!alle.length) return [];
+  const T = await H.nachweisTueren(); if (typeof T.lnErinnernKann !== "function") return null; const ja = await T.lnErinnernKann({ dinge: alle }, { ...wer, jetzt: wer.jetzt || new Date() }); return ja ? [...je].filter(([, l]) => l.some((x) => ja.includes(x))).map(([id]) => id) : null;
+}
 async function nachweise({ dinge }, wer, H) {
   if (!darf("ln", wer) && !darf("ln_anforderung", wer)) return nichts(dinge, KEIN_RECHT); const R = await H.rechnungen(); if (!R) return nichts(dinge, UNGELESEN); const wo = await orteVon(dinge, H), je = new Map(), nicht = [];
   for (const id of L(dinge)) { const z = wo.get(id); if (z.grund) { nicht.push([id, z.grund]); continue; } const l = (await ohneNachweis(z, R, H.heute())).map((x) => `ln-woche:${x.mo}:${x.bi}`); if (l.length) je.set(id, l); else nicht.push([id, "Hier fehlt kein Leistungsnachweis."]); }
@@ -210,7 +217,26 @@ async function loesenZurueck({ posten, aufgabe: t, dinge }, wer, H) {
   const l = []; if (L(posten).length) l.push(await rechnungZurueck({ posten }, wer, H)); if (t) l.push(await aufgabeZurueck(t, wer, H)); const nicht = l.flatMap((x) => x.nicht), zu = new Set(nicht.map(([id]) => id));
   return { getan: L(dinge).filter((id) => !zu.has(id)), nicht, text: zu.size ? nicht[0][1] : `Zurückgenommen, ${uhr()}`, zurueck: null };
 }
-const alle = { geldRechnungPassend: rechnungPassend, [GELD_TUER.LOESEN]: rechnungLoesen, geldLoesenZurueck: loesenZurueck, [GELD_TUER.ORTE]: baustellenWahl, [GELD_TUER.WOCHEN]: wochenWahl, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck, [GELD_TUER.NACHWEISE]: nachweise, geldNachweiseZurueck: nachweiseZurueck };
+const alle = { geldRechnungPassend: rechnungPassend, [GELD_TUER.LOESEN]: rechnungLoesen, geldLoesenZurueck: loesenZurueck, [GELD_TUER.ORTE]: baustellenWahl, [GELD_TUER.WOCHEN]: wochenWahl, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck, [GELD_TUER.NACHWEISE]: nachweise, geldNachweiseKann: nachweiseKann, geldNachweiseZurueck: nachweiseZurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const geldTueren = (H = GELD_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e) === UNGELESEN ? UNGELESEN : `${UNGELESEN} (${wort(e)})`); } }]));
 export const TUEREN = geldTueren();
+
+// ---------- der Beweis (beweis-geld.js) : liest nur ----------
+/** Ist es weg ? Dieselbe Rechnung wie die Türen. → Map(id → LAGE | null) ; null : nicht gelesen. */
+export async function geldLage(ursache, dinge, H = GELD_HAUS) {
+  const R = await H.rechnungen(), ids = L(dinge), aus = new Map(), heute = H.heute(); if (!R || !R.dokumente) return null;   // ohne die Dokumente gilt ein Nachweis als nicht angenommen, und eine fehlende Rechnung verschwände
+  if (ursache === "zahlung") {
+    const [{ rechnungUeberfaelligListe, bezahltVon }, { bezahltNachNr, nrSchluessel }] = await Promise.all([import("../../../modules/ln/rechnungKreis1213.js"), import("../../../modules/ln/rechnungBezahlt.js")]), idx = bezahltNachNr(R.zuordnung), spaet = new Set(rechnungUeberfaelligListe(R.rechnreg, R.zuordnung, heute).map((x) => nrSchluessel(x.id)));
+    for (const id of ids) { const k = nrSchluessel(nrVon(id)), x = L(R.rechnreg.rows).find((y) => nrSchluessel(y.nr) === k), f = txt(x && x.faellig).slice(0, 10);
+      aus.set(id, idx.has(k) || (x && bezahltVon(x, idx)) ? { offen: false, eingetragen: true } : !x ? null : spaet.has(k) ? { offen: true, grund: `Rechnung ${txt(x.nr)} ist noch überfällig.` } : /^\d{4}-\d{2}-\d{2}$/u.test(f) && f < heute ? { offen: false } : { offen: true, grund: `Die Zahlung zu Rechnung ${txt(x.nr)} fehlt noch.` }); }
+    return aus;
+  }
+  const [je, wo] = await Promise.all([offeneWochen(R, heute), orteVon(ids, H)]);
+  for (const id of ids) {
+    const z = wo.get(id); if (z.grund || !L(z.orte).some(Boolean)) { aus.set(id, z.grund === NICHT_MEHR_OFFEN ? { offen: false } : null); continue; }
+    const l = wochenVon(z, je), kw = [...new Set(l.map((e) => isoWeek(new Date(`${e.von}T12:00:00`))))], n = l.length ? 0 : (await ohneNachweis(z, R, heute)).length;
+    aus.set(id, l.length ? { offen: true, grund: kw.length === 1 ? `Für KW ${kw[0]} fehlt die Rechnung noch.` : `Für ${kw.length} Wochen fehlt die Rechnung noch.` } : n ? { offen: true, grund: `Bei ${viele(n, "Woche", "Wochen")} fehlt noch der Leistungsnachweis.` } : { offen: false, eingetragen: true });
+  }
+  return aus;
+}

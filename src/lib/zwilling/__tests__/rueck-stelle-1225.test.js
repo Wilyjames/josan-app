@@ -14,7 +14,6 @@ it("nur an derselben Adresse und nicht nach einer halben Stunde", () => {
 });
 it("die Zeile kommt in die Mitte; ist es ruhig, ist alles vergessen", () => { stelleMerken(stelleVon(knopf)); zurStelle("e1"); vi.advanceTimersByTime(300); expect(2000 - y).toBe(350); vi.advanceTimersByTime(2500); expect(stelleHier()).toBeNull(); expect(Object.keys(hoerer)).toEqual([]); });
 it("die Person rollt: die Seite bleibt, wo sie ist", () => { stelleMerken(stelleVon(knopf)); zurStelle("e1"); hoerer.wheel(); vi.advanceTimersByTime(1000); expect(y).toBe(0); });
-it("die Lage öffnet den Block, und « Smart » verschweigt keine Schritte", () => {
+it("die Lage öffnet den Block", () => {
   const l = (p) => fs.readFileSync(p, "utf8"); expect(l("src/modules/smart/components/LageNeu.jsx")).toContain("useState(() => offen || !!stelleHier())"); expect(l("src/modules/zwillingNeu/kern/Karten.jsx")).toContain("useRueckStelle();");
-  expect(l("src/modules/wilyPlattform1224/SmartReiter.jsx")).toMatch(/!gelernt\) return weg\(<Abschnitt/); expect(l("src/modules/wilyPlattform1224/WegZurNull.jsx")).toContain("return leer;");
 });

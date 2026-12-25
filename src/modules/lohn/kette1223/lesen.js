@@ -21,11 +21,25 @@ const atem = () => new Promise((r) => setTimeout(r, 0));   // entre deux calculs
 // les semaines du plan : planUngelesen.js (une semaine, nommée), jamais l'échec d'une de ses copies
 const RECHNEN = ["app:stammdaten", "state:lohnsaetze", "state:lohnkonfig", "state:ist", "state:antraege", "state:conf", "state:conf2", "state:anwesen", "state:durchfuehrung", "state:zeitbefunde", "state:azkeinstellungen", "state:nachweis", "state:azkkorrektur", "state:monatsabschluss", "state:lohnsonderfall", "state:verwaltung", "plan:index"];
 
+/** Comme lohnRepository.konditionen, sans sa file (Z4, 25.12.2026) : là, une simple lecture du mois faisait attendre la Freigabe qu'on vient de toucher ; et lue DANS cette file (sammelfreigabe.js, `laden`), elle s'attendrait elle-même. */
+async function konditionenLesen() { const [l, { konditionenAnwenden }] = await Promise.all([sGet("state:lohnkonditionen", null), import("../konditionen.js")]), liste = Array.isArray(l) ? l : []; try { konditionenAnwenden(liste); } catch { /* hors app */ } return liste; }
+
+let TAGS_ZULETZT = [];   // nur die Namen der Wochen vom letzten Lauf : sie sagen, was schon mit dem Index zusammen gelesen werden kann, nie, was gilt
+/** Alle Wochen des Plans, frisch gelesen. Kennt die Kette ihre Namen vom letzten Lauf, gehen Index und Wochen zusammen hinaus ; es gilt der Index von jetzt : was fehlt, wird nachgelesen, was er nicht mehr nennt, fällt weg. */
+export async function wochenFrisch(quelle = null) {
+  const { planungRepository, wochenLesen } = quelle || (await import("../../../data/repositories/planung.js")), jeWoche = new Map();
+  const lies = async (tags) => { for (let i = 0; i < tags.length; i += 60) { const teil = tags.slice(i, i + 60), w = (await wochenLesen(teil)) || []; teil.forEach((t, j) => jeWoche.set(t, w[j])); } };
+  const vorab = TAGS_ZULETZT.length ? lies(TAGS_ZULETZT).catch(() => jeWoche.clear()) : null;
+  const tags = (await planungRepository.listWeeks()) || []; await vorab;
+  await lies(tags.filter((t) => !jeWoche.has(t)));
+  TAGS_ZULETZT = [...tags]; return tags.map((t) => jeWoche.get(t)).filter(Boolean);
+}
+
 /** Les semaines et les Stammdaten avec les Sätze — ou celles que l'app tient déjà (`welt`). */
 async function planUndStamm(welt) {
-  const [{ normSd }, sd, saetze] = await Promise.all([import("../../../lib/lohn.js"), welt && welt.stammdaten ? welt.stammdaten : sGet("app:stammdaten", null), sGet("state:lohnsaetze", null)]);
-  let weeks = welt && Array.isArray(welt.weeks) ? welt.weeks : null;
-  if (!weeks) { const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js"); const tags = (await planungRepository.listWeeks()) || []; weeks = []; for (let i = 0; i < tags.length; i += 60) weeks.push(...((await wochenLesen(tags.slice(i, i + 60))) || []).filter(Boolean)); }
+  // die Wochen warten nicht auf die Stammdaten (Z4, 25.12.2026) : langsames Netz, ein Gang weniger
+  const wochen = welt && Array.isArray(welt.weeks) ? welt.weeks : wochenFrisch();
+  const [weeks, { normSd }, sd, saetze] = await Promise.all([wochen, import("../../../lib/lohn.js"), welt && welt.stammdaten ? welt.stammdaten : sGet("app:stammdaten", null), sGet("state:lohnsaetze", null)]);
   return { weeks, sd: normSd({ ...(sd || {}), ...(saetze || {}) }) };
 }
 
@@ -39,14 +53,14 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
   if (!darfLohnKette(profil)) return { darf: false };
   const [L, rezept, quelle, istGilt, woche, dates, pruef, abLogik, offenM, klaer, LN, sperren, medizin] = await Promise.all([import("../logic.js"), import("../lohnMonatRezept.js"), import("../lohnMonatQuelle.js"), import("../istGilt.js"), import("../../../lib/woche.js"), import("../../../lib/dates.js"),
     import("../pruefassistent.js"), import("../../abschluss/logic.js"), import("../../abschluss/offen.js"), import("../klaerung.js"), import("../../ln/repository.js"), import("../lohnSperren1223.js"), import("../../verwaltung/medizinUrteil.js")]);
-  const [{ verwaltungRepository }, { sonstigeAntraegeRepository }, { sonderfallRepository }, { kraftstoffRepository }, { fuhrparkAbzugRepository }, { lohnExportRepository }, { lohnRepository }, azkM, schritte, { monatPlatz }, { inSchritten }, { befundKarte }, { schluesselKarteNormalisieren }] = await Promise.all([import("../../verwaltung/repository.js"), import("../../antraege/repository.js"), import("../sonderfall.js"),
-    import("../../kraftstoff/repository.js"), import("../fuhrparkAbzug.js"), import("../../dateien/lohnexport.js"), import("../repository.js"), import("../azkAuszahlungMonat.js"), import("../monatSchritte1223.js"), import("../lohnGeteilt1223.js"), import("../../../lib/inSchritten1223.js"), import("../../zeitbefund/leser.js"), import("../../../lib/format.js")]);
+  const [{ verwaltungRepository }, { sonstigeAntraegeRepository }, { sonderfallRepository }, { kraftstoffRepository }, { fuhrparkAbzugRepository }, { lohnExportRepository }, azkM, schritte, { monatPlatz }, { inSchritten }, { befundKarte }, { schluesselKarteNormalisieren }] = await Promise.all([import("../../verwaltung/repository.js"), import("../../antraege/repository.js"), import("../sonderfall.js"),
+    import("../../kraftstoff/repository.js"), import("../fuhrparkAbzug.js"), import("../../dateien/lohnexport.js"), import("../azkAuszahlungMonat.js"), import("../monatSchritte1223.js"), import("../lohnGeteilt1223.js"), import("../../../lib/inSchritten1223.js"), import("../../zeitbefund/leser.js"), import("../../../lib/format.js")]);
   const oder = (p) => Promise.resolve().then(p).catch((e) => { console.warn("[lohn-kette]", String((e && e.message) || e).slice(0, 160)); return null; });
-  const M = rezept.LOHN_MONAT_LAGER;
+  const M = rezept.LOHN_MONAT_LAGER, pfaendLauf = oder(() => import("../pfaendung.js").then((p) => p.pfaendungRepository.stand().then((x) => x || { aus: true })));
   const [{ weeks, sd }, konfigRoh, ist, antraege, conf, conf2, anwesen, durchfuehrung, zeitbefunde, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle, verwaltung, sonstigeU, kraftstoffAlle, fuhrpark, exporte, freigaben, klaerRoh, lnState, abrechnungen, konditionen, auszahlungen] = await Promise.all([
     planUndStamm(welt), sGet("state:lohnkonfig", {}), sGet(M.ist, {}), sGet(M.antraege, []), sGet("state:conf", {}), sGet(M.conf2, {}), sGet(M.anwesen, {}), sGet(M.durchfuehrung, {}), sGet(M.zeitbefunde, null), sGet(M.azkEinstellungen, []), sGet(M.merk, {}), sGet(M.azkKorrekturen, []), sGet(M.abschluesse, {}),
-    oder(() => sonderfallRepository.alle()), oder(() => verwaltungRepository.uebersicht()), oder(() => sonstigeAntraegeRepository.uebersicht()), oder(() => kraftstoffRepository.lohnabzuege(null)), oder(() => fuhrparkAbzugRepository.uebersicht()), oder(() => lohnExportRepository.liste()), oder(() => lohnRepository.freigaben()),
-    oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(() => lohnRepository.konditionen()), import("../auszahlung1224.js").then((x) => (x.darfAuszahlungLesen(profil) ? x.auszahlungenLesen() : undefined))]);
+    oder(() => sonderfallRepository.alle()), oder(() => verwaltungRepository.uebersicht()), oder(() => sonstigeAntraegeRepository.uebersicht()), oder(() => kraftstoffRepository.lohnabzuege(null)), oder(() => fuhrparkAbzugRepository.uebersicht()), oder(() => lohnExportRepository.liste()), oder(() => sGet("state:lohnfreigabe", {}).then((x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {}))),
+    oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(konditionenLesen), import("../auszahlung1224.js").then((x) => (x.darfAuszahlungLesen(profil) ? x.auszahlungenLesen() : undefined))]);
   const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute, { exporte: leseFehlerFuer("state:lohnexporte") ? null : exporte, abrechnungen: sicher("state:lohn", abrechnungen || []), auszahlungen, freigaben: leseFehlerFuer("state:lohnfreigabe") ? null : freigaben, wiederOffen: schalterAn("lohn:wieder_offen_zeigen_1224") === true });
   const antr = sicher("state:antraege", antraege || []), sonst = sonstigeU && !leseFehlerFuer("state:sonstige_antraege") ? sonstigeU.antraege || [] : null;
   const kraft = kraftstoffAlle && !leseFehlerFuer("state:fuelreq") ? kraftstoffAlle.filter(Boolean) : null;   // un Abzug d'un mois passé, jamais décidé, attend encore (l'écran Abzüge le montre) ; mitAbzuegen ne retient que ceux du mois
@@ -84,7 +98,7 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
     () => L.berechneLohnMonat(quelle.lohnMonatArgumente({ einsaetze, sd, konfig, ist: q.ist, monat, statusMap, kategorienJeMaFuer, befund, sonderfaelle: q.sonderfaelle, azkAuszahlungFuer, ausgleichFuer })));
   const roh = rechne(m);
   await atem();
-  const pfaend = await oder(() => import("../pfaendung.js").then((p) => p.pfaendungRepository.stand().then((x) => x || { aus: true }))), pfOk = !!pfaend && !leseFehlerFuer("state:lohnpfaendung"); D.res = sonst && kraft && fuhr && pfOk ? (await import("../pfaendungRegel.js")).pfaendungNeutral(L.mitAbzuegen(roh, L.abzuegeJeMitarbeiter({ antraege: sonst, kraftstoff: kraft.filter((l) => l.monat === m), monat: m, fuhrpark: (fuhr.entscheidungen || []).filter((d) => d && d.status === "bestaetigt"), sd, pfaendungen: pfaend.aus ? null : pfaend })), kontoProfile(profil).includes("lohn")) : null;
+  const pfaend = await pfaendLauf, pfOk = !!pfaend && !leseFehlerFuer("state:lohnpfaendung"); D.res = sonst && kraft && fuhr && pfOk ? (await import("../pfaendungRegel.js")).pfaendungNeutral(L.mitAbzuegen(roh, L.abzuegeJeMitarbeiter({ antraege: sonst, kraftstoff: kraft.filter((l) => l.monat === m), monat: m, fuhrpark: (fuhr.entscheidungen || []).filter((d) => d && d.status === "bestaetigt"), sd, pfaendungen: pfaend.aus ? null : pfaend })), kontoProfile(profil).includes("lohn")) : null;
   // qui est gesperrt : le jugement même de l'écran Lohn-Monat. Un profil sans le droit médical a sa réponse du serveur : on pose les questions, on l'attend, puis on juge (comme la porte).
   const urteil = () => sperren.lohnSperrenImMonat({ verwaltung, sd, res: roh, jetzt: new Date(jetztMs) });
   D.sperren = urteil();

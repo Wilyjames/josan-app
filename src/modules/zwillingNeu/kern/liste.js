@@ -34,7 +34,7 @@ import { entscheidungRang, kritischZuerst, zielFuer, ENTSCHEIDUNG_ANKER, reiterF
 import { aufschubFuer } from "../../../lib/kompass.js"; import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js";
 import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
-import { istNachweis, nachweisFall, nachweisZeile, ohneNamen } from "./nachweisZeile.js"; import { fragenAusFakt, fragenAusFall } from "./fragen1224.js";   // S5, 24.12 : wen Josan fragen kann
+import { istNachweis, nachweisFall, papierVorn, nachweisZeile, ohneNamen } from "./nachweisZeile.js"; import { fragenAusFakt, fragenAusFall } from "./fragen1224.js";   // S5, 24.12 : wen Josan fragen kann
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
@@ -166,6 +166,7 @@ function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
     dran: fuer || !traeger ? profil : traeger, seit: frist && frist < heute ? frist : null, seitUm: s(f.beleg && f.beleg.zeit) || null,   // pour les sept réponses (./info.js)
     spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
     fragen: fragenAusFakt(f, sache),
+    ...(nw && nw.objekte[0] ? { papier: nw.objekte[0] } : {}),
     ...(nw ? nw.mehr : {}),   // 65 lignes « Vor dem Einsatz fehlt ein Pflicht-Nachweis » : la personne et le nom du Nachweis les distinguent
     ...(schritt || {}),
     ...(sichern ? { was: "Betroffene Schichten bis zur Erneuerung absichern", warumDu: warumDu(profil, { fuer: profil === el ? null : el, traeger: el }), geste: "Schicht prüfen", meins: true, dran: profil === el ? profil : el } : {}),
@@ -313,7 +314,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     const e = ausFall(x, p, q, heute, zeit), [regel, ganz] = SORTE[x.sorte] || [null, false];
     if (istLohn(regel) || x.zustaendig === "lohn") continue;   // le nombre de la paie est dans `zahlen.lohn`, jamais une ligne
     const leer = ausfaelleVon(x);
-    const passt = (l) => { const von = regel ? l.filter((f) => f.regel === regel && !weg.has(f)) : []; return [...(ganz ? von : von.filter((f) => gleich(f, x)).slice(0, 1)), ...(leer.size ? l.filter((f) => f.regel === "ausfall" && !weg.has(f) && leer.has(f.ids[0].toLowerCase())) : [])]; }, deckt = passt(jede);
+    const passt = (l) => { const von = regel ? l.filter((f) => f.regel === regel && !weg.has(f)) : []; return [...(ganz ? von : (istNachweis(regel) ? papierVorn(von, x) : von).filter((f) => gleich(f, x)).slice(0, 1)), ...(leer.size ? l.filter((f) => f.regel === "ausfall" && !weg.has(f) && leer.has(f.ids[0].toLowerCase())) : [])]; }, deckt = passt(jede);
     // remis lui-même, ou tous ses faits remis ailleurs : le cas attend avec eux ; un fait neuf garde sa ligne
     const eigen = vertagtBis(e.spaeter[0]), dort = passt(vertagt);
     if (eigen) { vertagt.push({ ...e, spaeterBis: eigen }); continue; }
@@ -358,7 +359,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege, heute));
   return {
     eintraege, karten, zeilen, faelleOffen, faelleSpaeter, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), abgleichTot: !!(file && file.abgleichTot), verdeckt: zu.size ? `Du vertrittst heute ${[...zu].map(nameVon).join(" und ")}. Einiges davon ist für dein Profil nicht sichtbar.` : null, danach, vertagt: vertagt.sort(nachRang),
-    zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
+    zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, lohnStunden: alle ? lohnF.filter((f) => f.regel === "lohn_ist_abweichung").length : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
     nichtGelesen: [...new Set(nicht.filter(Boolean))], themenOffen, laedt,
   };
 }

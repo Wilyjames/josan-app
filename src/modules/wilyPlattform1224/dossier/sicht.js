@@ -8,7 +8,10 @@ const gross = (t) => (t ? t[0].toUpperCase() + t.slice(1) : "");
 /** « p-rolle-teamleiter » : ein Schlüssel der Datenbank ist kein Name. */
 const nameRein = (t) => (/^[a-z0-9]+(?:[-_:][a-z0-9]+)+$/u.test(t || "") ? "" : t || "");
 /** « Fr 26.12. · 06:00–14:00 · Sipo » : nur, was da ist. */
-export const dingZeile = (d) => ({ id: d.id, an: d.gewaehlt, name: nameRein(d.name), tag: d.tag ? anzeigeTag(d.tag) : "", rest: [d.von && d.bis ? `${d.von}–${d.bis}` : d.von || "", d.funktion || ""].filter(Boolean).join(" · ") });
+export const dingZeile = (d) => { const ort = nameRein(d.name), leute = [...new Set((d.namen || []).map(nameRein).filter(Boolean))], wer = leute.length && !leute.includes(ort) ? `${leute.slice(0, 2).join(", ")}${leute.length > 2 ? ` +${leute.length - 2}` : ""}` : "";   // zuerst, um wen es geht ; dann der Ort
+  return { id: d.id, an: d.gewaehlt, name: wer || ort, wo: wer ? ort : "", tag: d.tag ? anzeigeTag(d.tag) : "", rest: [d.von && d.bis ? `${d.von}–${d.bis}` : d.von || "", d.funktion || ""].filter(Boolean).join(" · ") }; };
+/** Steht der Tag schon im Titel, steht er nicht noch einmal darunter. */
+export const tagNeu = (z, titel) => (z.tag && String(titel || "").includes(z.tag) ? "" : z.tag);
 /** Zum Ab- und Anwählen muss jede Zeile sagen, was sie ist. */
 export const alleLesbar = (zeilen) => zeilen.every((z) => z.name || z.tag || z.rest);
 export const MODUS_WORT = Object.freeze({ simulation: "Probe. Am Plan ändert sich nichts.", vorschau: "Vorschau. Am Plan ändert sich nichts.", verlauf: "So war es. Hier lässt sich nichts mehr ändern." });
@@ -30,3 +33,6 @@ export function beweisZeile(d) {
 /** Ist für alles Gewählte schon etwas getan ? Dann kein zweiter Druck. */
 export const schonGedrueckt = (d) => { const da = new Set(d.beweis.map((b) => b.ding)), l = dossierGewaehlt(d); return l.length > 0 && l.every((x) => da.has(x.id)); };
 export const wirkungenVon = (d) => Object.fromEntries(d.loesungen.filter((x) => x.wirkung).map((x) => [x.id, x.wirkung]));
+
+/** Eine Schicht ohne Leute hat keine offene Zusage, aber auch keine : das heißt nicht « gelöst ». */
+export const geloestIst = (art, m) => !!m && m.offen === false && (art !== "zusage" || m.zugesagt === true);

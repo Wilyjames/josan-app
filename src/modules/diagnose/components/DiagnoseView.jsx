@@ -43,7 +43,7 @@ import { istGlobalDemo } from "../../../lib/storage.js"; import DivergenzAufhebe
 import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js"; import { nichtGelesenHinweis } from "../nichtGelesenMagazine.js"; import { werksResetNichtGelesenText } from "../../demo/werksResetSicher.js";   // H3 · tour 6
 import { useVerwaltung } from "../../verwaltung/hooks.js"; import DiagnoseZwillingPanel from "../../zwillingRegler/verhalten/DiagnoseZwilling.jsx";   /* Z1 F5b (13.12) : Frische der Messungen, Fehler, Vorhersage gegen Ist — clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
-import { belegFehlt } from "../../kraftstoff/logic.js";
+import { belegFehlt } from "../../kraftstoff/logic.js"; import { wartendeAntraegeVon } from "../../../lib/antraegeWarten1225.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
 import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js"
@@ -465,7 +465,7 @@ export default function DiagnoseView(props) {
     const dokAbgelaufen = dokListe.filter((d) => d.status === "abgelaufen").length;
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
     const lnOffen = arbeitsliste(lnListe).filter((e) => e.lnStand === "fehlt").length;
-    const antraegeOffen = (antraege || []).filter((a) => a.status === "eingereicht").length;
+    const antraegeOffen = wartendeAntraegeVon(antraege).length;
     return anomalienKarten({
       belegeFehlen, dokAblauf, dokAbgelaufen, lnOffen,
       schichtUnbestaetigt: ub.badge || 0, antraegeOffen,
