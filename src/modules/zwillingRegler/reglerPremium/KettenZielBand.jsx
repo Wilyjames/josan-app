@@ -39,7 +39,7 @@ function GliedDetail({ z, basis, darf, setzen, neu }) {
       </div>
       <p className="zpl-text">
         {z.status === "gemessen"
-          ? <>{tt("Ist")} <b>{std(z.istH)}</b> {tt("von")} {std(basis)}{z.offenH > 0 ? <> · <b>{std(z.offenH)}</b> {tt("noch nicht erfasst")}</> : null}{z.verlustH > 0 ? <> · {tt("an diesem Glied verloren")}: <b>{std(z.verlustH)}</b></> : null}.</>
+          ? <>{tt("Ist")} <b>{std(z.istH)}</b> {tt("von")} {std(basis)}{z.offenH > 0 ? <> · <b>{std(z.offenH)}</b> {tt("noch nicht erfasst")}</> : null}{z.verlustH > 0 ? <> · {tt("an diesem Glied verloren")}: <b>{std(z.verlustH)}</b></> : null}{z.offenH > 0 && !(z.verlustH > 0) ? "." : null}</>
           : z.status === "nicht_erfasst"
             ? <>{tt("Für diesen Zeitraum ist hier noch nichts erfasst")} ({std(z.offenH)} {tt("offen")}). {tt("Das zählt weder als Verlust noch als erfüllt.")}</>
             : <>{tt("Dieses Glied hat noch keine Messquelle. Es zählt weder als Verlust noch als erfüllt.")}</>}
