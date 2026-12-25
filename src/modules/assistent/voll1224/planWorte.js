@@ -67,3 +67,6 @@ export function funktionen(satz) {
   }
   return out;
 }
+
+/** « Such einen Ersatz für Enno am Montag und frag die anderen » : EIN Auftrag (in die Runde fragen), nicht zwei. */
+export const ersatzFragen = (s) => /\bsuch\S*\s+(?:\S+\s+){0,3}(?:ersatz|wen|jemand\p{L}*)/iu.test(s) && /\bfrag\S*\s+(?:.*\b)?(?:rum|herum|alle|anderen?|leute|runde|team|jungs|kollegen)\b/iu.test(s);

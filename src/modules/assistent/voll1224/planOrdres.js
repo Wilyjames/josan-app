@@ -5,8 +5,8 @@
 //  Hier wird nur gelesen und die Karte gebaut ; geschrieben wird nach dem Ja durch die eine Tür des Plans (lib/assistent/planTuer.js → planOrdre1224.js,
 //  planRaus1224.js). Fehlt etwas oder passt es nicht zum Plan, sagt Wily, was dort steht, und bietet den nächsten passenden Satz an. Nichts wird geraten.
 // ============================================================
-import { txt, klein, maVon, orteImSatz, homonym, kwVon, rufNeu, nein as absage } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fremdesWort } from "./haus-hilfe.js"; import { antwortBauen } from "./rechnen.js";
-import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { glatt, tage, schicht, uhr, funktionen } from "./planWorte.js";
+import { txt, klein, maVon, orteImSatz, homonym, kwVon, rufNeu, nein as absage } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fremdesWort } from "./haus-hilfe.js"; import { alsFunktion } from "./funktionsWorte.js"; import { antwortBauen } from "./rechnen.js";
+import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { glatt, tage, schicht, uhr, funktionen, ersatzFragen } from "./planWorte.js";
 import { ordreVorbereiten, wocheMit, wochenTag, schichtenAmTag, spurDer, ART } from "../../../lib/assistent/planOrdre1224.js"; import { rausVorbereiten } from "../../../lib/assistent/planRaus1224.js";
 
 const NICHT = "Der Plan ist nicht gelesen. Es wird nichts geändert.", UNTERLAGEN = "Die Unterlagen für die Prüfung sind noch nicht gelesen. Es wird nichts geändert. Frag gleich noch einmal.";
@@ -66,6 +66,7 @@ function istEin(s, welt) {
 }
 async function einLesen(o) {
   const weeks = wochen(o); if (!weeks) return { halt: NICHT }; const { satz } = ohneGrund(o.satz), P = leute(satz, o.welt); if (P.mehrdeutig.length) return { halt: homonym(P.mehrdeutig) }; const [ort] = orte(satz, o.welt), bsp = `${P.personen[0].name} am Montag nach ${ort}`;
+  const als = alsFunktion(satz); if (als && als.fremd && !leute(als.fremd, o.welt).personen.length) return frage(`„${als.fremd}“ gibt es in der App nicht als Funktion`, [`Als was soll ${und(P.personen.map((p) => p.name))} arbeiten?`], ["SI", "SA", "SAS", "BAE"].map((k) => ({ text: k, frage: satz.replace(new RegExp(`\\bals\\s+(?:eine[rnms]?\\s+)?${als.fremd}`, "iu"), `als ${k}`) })));
   const fremd = fremdesWort(glatt(satz).replace(/\b(?:silvester|baustelle|schicht\p{L}*|posten|\p{L}*schicht|einsatz|sipos?|sakra\p{L}*|helfer)\b/giu, " "), P.personen, { bekannt: [ort, ...funktionen(satz).map((f) => f.funktion), "SI", "SA", "SAS", "BÜP", "HIB", "BAE", "ARB"] }); if (fremd) return halt(`Wily findet „${fremd}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App`);
   const T = tage(satz, o.jetzt); if (!T) return halt("Diese Zeitspanne passt nicht. Nenn bitte den ersten und den letzten Tag"); if (!T.iso.length) return BRAUCHT_TAG(`Setz ${bsp}`); if (T.offen) return frage(`Ab ${lang(T.iso[0])}: bis wann?`, [`Sag zum Beispiel: Setz ${P.personen[0].name} vom ${anzeigeTag(T.iso[0])} bis ${anzeigeTag(berlinTagPlus(T.iso[0], 4))} nach ${ort}`], [1, 5].map((n) => { const e = berlinTagPlus(T.iso[0], n - 1); return { text: n === 1 ? "Nur dieser Tag" : `Bis ${lang(e)}`, frage: `Setz ${und(P.personen.map((p) => p.name))} ${n === 1 ? `am ${anzeigeTag(e)}` : `vom ${anzeigeTag(T.iso[0])} bis ${anzeigeTag(e)}`} nach ${ort}` }; }));
   if (T.zahl) return halt(`Du sagst ${T.zahl}, genannt sind aber ${T.iso.length} Tage. Nenn bitte die Tage genau`); const U = uhr(satz), sch = schicht(satz); let iso = T.iso; if (T.woche) { iso = iso.filter((i) => { const t = wochenTag(weeks, i); return t && schichtenAmTag(t.week, ort, t.d, { schicht: sch }).length; }); if (!iso.length) return nichtDa(o, ort, T.iso[0]); }
@@ -176,9 +177,7 @@ async function ersatzLesenKarte(o) {
 
 // ---- 8. in die Runde fragen --------------------------------------------------------------------
 const RUNDE = /^(?:bitte\s+)?(?:frag|hör|horch)\S*\s+(?:.*\b)?(?:rum|herum|alle|leute|jeden|runde|mitarbeiter|jungs|kollegen)\b.*\b(?:wer|ob)\b.*\b(?:arbeit\p{L}*|kann|könn\p{L}*|will|möchte|lust|zeit|einspring\p{L}*|übernehm\p{L}*|schicht)\b/iu;
-/** « Such einen Ersatz für Enno am Montag und frag die anderen » : dieselbe Runde, für seine Schicht und ohne ihn. */
-const FRAG_ALLE = /\bfrag\S*\s+(?:.*\b)?(?:rum|herum|alle|anderen?|leute|runde|team|jungs|kollegen)\b/iu;
-const istRunde = (s) => (RUNDE.test(txt(s)) || (SUCHT.test(txt(s)) && FRAG_ALLE.test(txt(s)))) && !/\bder\s+(?:abteilung|verwaltung)\b/iu.test(s);
+const istRunde = (s) => (RUNDE.test(txt(s)) || ersatzFragen(txt(s))) && !/\bder\s+(?:abteilung|verwaltung)\b/iu.test(s);
 async function rundeLesen(o) {
   const weeks = wochen(o); if (!weeks) return { halt: NICHT }; const T = tage(o.satz, o.jetzt), fuer = leute(o.satz, o.welt).personen[0] || null, [ortS] = orte(o.satz, o.welt); if (!T || T.iso.length !== 1) return BRAUCHT_TAG(fuer ? `Frag alle, wer am Montag für ${fuer.name} einspringen kann` : "Frag alle, wer an Silvester nachts arbeiten will"); const [iso] = T.iso, t = wochenTag(weeks, iso);
   const { abwesendHeute, schichtenAm } = await import("../unterwegs.js"), E = fuer ? (schichtenAm(o.welt, { maId: fuer.maId, name: fuer.name }, iso) || [])[0] : null, ort = ortS || (E && E.ort) || null, sch = schicht(o.satz) || (E ? spurDer(E.zeit.replace(" bis ", "-")) : null); if (fuer && !E && !ortS) return frage(`${fuer.name} steht am ${lang(iso)}, nicht im Plan`, ["Es wird kein Ersatz gebraucht"]); const { bittenBauen, fristVorschlag } = await import("../../planenSmart/gemeinsam/bitte.js"); const alle = maVon(o.welt).filter((m) => m && txt(m.id) && txt(m.name) && !m.deletedAt && !/^(?:inaktiv|ausgeschieden|gekündigt)$/iu.test(txt(m.status)) && m.aktiv !== false); let weg = 0, da = 0, unklar = false;

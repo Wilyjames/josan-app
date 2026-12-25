@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { ausNebensatz } from "./unterwegs.js";
+import { ausNebensatz } from "./unterwegs.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
@@ -216,7 +216,7 @@ function planHand(s, welt) {
 }
 const planFremd = (titel, satz) => ({ titel, fehlt: [], lesart: { roh: satz }, buero: { id: "plan-fremd", satz, unklar: null, fremd: true }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
   auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: "", args: {}, text: titel }], vorschau: [titel, VERLAUF] } });
-const planWas = (s) => (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null;
+const planWas = (s) => (ersatzFragen(s) ? null : (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null);
 /** « Plane Hanau vom 28.12. bis 30.12. … mit einer SA und zwei SI » : une Besetzung comptée, sans nom de personne : le Planungsassistent pose la Baustelle. */
 const bedarfSatz = (s, welt) => { if (!/^(?:bitte\s+)?plan/iu.test(s)) return false; const r = planSatz(s); return !!(r.erkannt && r.werte && r.werte.posten.some((x) => !x.anzahlAngenommen) && !personenImSatz(s, maVon(welt)).personen.length); };
 /** Z0 24.12 : « Wer wohnt am nächsten …? », « Warum A und nicht B? » sont des questions, mais c'est le Planungsassistent qui les lit : pour qui écrit le plan, elles ne restent pas chez le catalogue. */
@@ -275,7 +275,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
   if (hand) return planFremd(hand, satz);
   if (was) {
     if (!menue.includes("plan") || !darf(["plan"], kontext)) {   // un ordre du plan chez qui ne l'écrit pas : Wily dit qui le fait et propose de le lui donner (S2 24.12 ; avant, un écran s'ouvrait sans un mot)
-      if (!PLAN_MIT_JA.has(was) || (was === "Ersatz suchen" && menue.includes("abwesenheiten"))) return null;   // une question du plan, ou la chaîne d'Ersatz qui s'ouvre chez les Abwesenheiten : le chemin d'hier
+      if (!PLAN_MIT_JA.has(was)) return null;   // une question du plan : le chemin d'hier
       return planFremd(was, satz);
     }
     const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? wocheDesTags(satz, welt, jetzt) : wocheFinden(welt, { kw: Number(kw) }, jetzt);

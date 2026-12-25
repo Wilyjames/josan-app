@@ -2,6 +2,7 @@
 export const RESSOURCEN_WIDERRUF = Object.freeze({
   fahrzeugWegnehmen: { porte: "fahrzeugWegnehmenZurueck", text: "Das Fahrzeug der Person wieder zuordnen" },
   panneEintragen: { porte: "panneEintragenZurueck", text: "Die Panne wieder entfernen" },
+  terminVerschieben1224: { porte: "terminVerschieben1224Zurueck", text: "Den Termin wieder auf den alten Tag setzen" },
   fahrzeugSperren: { porte: "fahrzeugSperrenZurueck", text: "Das Fahrzeug wieder wie vorher setzen" },
   fahrzeugWiederDa: { porte: "fahrzeugWiederDaZurueck", text: "Panne und Status wieder wie vorher setzen" },
   tankanfrageFreigeben: { porte: "tankanfrageFreigebenZurueck", text: "Die Freigabe auf 0 € setzen" },

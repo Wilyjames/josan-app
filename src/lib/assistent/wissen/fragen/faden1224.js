@@ -143,7 +143,7 @@ export function folgeLesen(roh, G, o = {}) {
     if (eine && G.stand && /^fg-/.test(G.stand.id || "")) { const tagDa = /(\d{2}\.\d{2}\.\d{4})/.exec(txt(G.kopf)), fs = fahrtImAuftrag(k, eine, zeitText(G.stand.zeit, heute, G.zeitWort) || (tagDa ? `am ${tagDa[1]}` : ""), z.woerter.personen); if (fs) return { satz: fs }; }
     if (G.stand && G.stand.haus && AUFTRAG_VERB.test(k) && !/:/.test(k) && /(^|\s)dort(?=\s|$)/iu.test(k)) return { satz: k.replace(/(^|\s)dort(?=\s|$)/iu, (_, v) => `${v}in ${G.stand.haus}`) };   // « Buche Enno Sandmark dort ein Bett »
     if (eine && G.stand && G.stand.id === "unt-f3" && BIS_WANN.test(k)) return { satz: `Wann zieht ${eine} aus?` }; }
-  const an = SCHICK.exec(k) || SCHICKEN.exec(k); if (an) return schicken(an[1], G || {}, z, !G ? nichts : leer ? nochNicht() : fehlt);
+  const an = /\bdass\s|:\s\S/iu.test(k) ? null : SCHICK.exec(k) || SCHICKEN.exec(k); /* S2 25.12 : « Sag der Einsatzleitung Bescheid, dass Enno krank ist » trägt seinen Text selbst */ if (an) return schicken(an[1], G || {}, z, !G ? nichts : leer ? nochNicht() : fehlt);
   if (!G) return null;
 
   // « nein, ich meinte Freitag » : la même question, la case corrigée. Un ordre qui attend son « Ja » se corrige chez lui.

@@ -55,7 +55,7 @@ const ZAHL = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, s
 export const mitZiffern = (satz) => txt(satz).replace(/(^|\s)(eine[n]?|ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|zwanzig)(?=\s+\p{L})/giu, (_, v, w) => `${v}${ZAHL[klein(w)]}`);
 /** L'article dit n'est pas dans l'inventaire : la phrase le dit, avec son nom. */
 export function artikelFehlt(satz, welt) { const inv = inventar(welt); if (!inv || artikelIm(satz, welt).length) return null; const w = dingWort(satz); return w ? `„${w}“ steht nicht im Material.${/^(?:bitte\s+)?(?:gib|händig|bestell|kauf|order|bereite)/iu.test(satz) ? " Leg den Artikel dort zuerst an." : ""}` : null; }
-const HILFE = Object.freeze({ person: werIm, artikel: artikelIm, fehlt: artikelFehlt, wort: dingWort, ziffern: (s) => mitZiffern(s) });
+const HILFE = Object.freeze({ person: werIm, artikel: artikelIm, fehlt: artikelFehlt, wort: dingWort, ziffern: (s) => mitZiffern(s), hatWagen: (s, w) => hatWagen(s, w) });
 export { KORB_GESTEN };
 /** Les gestes de handelnBueroMehr.js qui appartiennent à ces trois domaines. */
 export const tankEntscheidenLesen = (o) => tankLesen(o, HILFE), nichtErhalten = (o) => nichtErhaltenLesen(o);
