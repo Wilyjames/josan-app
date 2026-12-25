@@ -134,8 +134,8 @@ async function ersatzListe(a, wer, H) {
 }
 /** Vor den Knöpfen gelesen : welcher Weg bei welcher Zeile etwas tun kann. So steht kein Knopf da, der danach nichts tut. Ersatz wird nur für wenige Zeilen gerechnet, sonst beim Öffnen. */
 async function zusageWissen({ dinge: roh }, wer, H) {
-  const alle = L(roh), dinge = alle.map((d) => txt(d && typeof d === "object" ? d.id : d)), namen = Object.fromEntries(alle.filter((d) => typeof d === "object" && txt(d.name || d.n)).map((d) => [txt(d.id), txt(d.name || d.n)])); zusageWissenSetzen(null);
-  const r = await ohneZusage({ dinge, namen }, wer, H); if (!r) return null; const da = (id) => r.je.has(id), offen = (id) => da(id) || r.vorbei.has(id) || r.ungesendet.has(id);
+  const alle = L(roh), dinge = alle.map((d) => txt(d && typeof d === "object" ? d.id : d)), namen = Object.fromEntries(alle.filter((d) => typeof d === "object" && txt(d.name || d.n)).map((d) => [txt(d.id), txt(d.name || d.n)]));
+  const r = await ohneZusage({ dinge, namen }, wer, H); /* nur diese Zeilen vergessen, und erst jetzt : wer während einer anderen Lesung drückt, bekam sonst « Dein Profil darf das nicht » */ if (!r) zusageWissenSetzen(Object.fromEntries(dinge.map((id) => [id, null]))); if (!r) return null; const da = (id) => r.je.has(id), offen = (id) => da(id) || r.vorbei.has(id) || r.ungesendet.has(id);
   zusageWissenSetzen(Object.fromEntries(dinge.map((id) => [id, { leute: [...new Set((r.je.get(id) || []).map((x) => personKey(x.e)))], erinnern: da(id), eintragen: offen(id), senden: !da(id) && r.ungesendet.has(id), ersatz: da(id) || r.ungesendet.has(id) }])));
   const l = dinge.filter((id) => da(id) || r.ungesendet.has(id)); if (l.length <= 6 && darf("plan", wer)) await Promise.all(l.map((id) => ersatzListe({ dinge: [id], namen }, wer, H).catch(() => null))); return null;
 }
