@@ -61,7 +61,7 @@ async function arbzeit(o, weeks, wi, week, zellen, name) {
 const SCHIEB = /^(?:bitte\s+)?(?:pack|setz|steck|tu|stell|schick|hol|nimm|bring|verschieb|versetz|verleg|schieb|zieh)\S*\s/iu, TRAG = /^(?:bitte\s+)?(?:plan|teil|trag|schreib)\S*\s/iu, RAUSWORT = /\b(?:raus|heraus|runter|herunter|weg|frei|ab|aus\s+(?:dem|der))\s*[.!]*$|\b(?:frei|runter)\b/iu;
 const vorOrt = (s, O) => new RegExp(`\\b(?:auf|in|nach|zu|zur|bei)\\s+(?:die\\s+|der\\s+|das\\s+)?(?:baustelle\\s+)?${teile(O)[0].replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu").test(s);
 function istEin(s, welt) {
-  if (!nurPlan(s) || /(?:^|[^\p{L}])(?:mangel|mängel|abweichung|unfall|schaden|tankbeleg|vorschuss|notiz)(?![\p{L}])/iu.test(s) || RAUSWORT.test(s) || funktionen(s).some((f) => f.statt)) return false; const k = ohneGrund(s).satz, P = leute(k, welt), O = orte(k, welt); if (O.length !== 1 || !(P.personen.length || P.mehrdeutig.length)) return false; const T = tage(k, new Date()), n = T ? T.iso.length : 0;
+  if (!nurPlan(s) || /(?:^|[^\p{L}])(?:mangel|mängel|abweichung|unfall|schaden|tankbeleg|vorschuss|notiz|antwort|stellungnahme|vorfall|bewertung)(?![\p{L}])/iu.test(s) || RAUSWORT.test(s) || funktionen(s).some((f) => f.statt)) return false; const k = ohneGrund(s).satz, P = leute(k, welt), O = orte(k, welt); if (O.length !== 1 || !(P.personen.length || P.mehrdeutig.length)) return false; const T = tage(k, new Date()), n = T ? T.iso.length : 0;
   if (SCHIEB.test(k)) return vorOrt(k, O[0]); if (TRAG.test(k)) return (n > 1 || P.personen.length > 1 || !/^(?:bitte\s+)?plan/iu.test(k) || !!uhr(k).von) && (vorOrt(k, O[0]) || /\bein\b/iu.test(k)); return P.personen.length > 0 && (n > 0 || !T) && nurFuell(k, P.personen, O);
 }
 async function einLesen(o) {
