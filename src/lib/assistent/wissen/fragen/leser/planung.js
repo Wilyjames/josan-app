@@ -3,9 +3,9 @@
 import { ruheVerstoesse } from "../../../../woche.js";
 import { sollLueckenDerWoche } from "../../../../../modules/einsatzsteuerung/sollZuTun.js";
 import { wocheLuecken, lueckeKurz } from "../../../../schichtVollstaendig.js";
-import { nachtMinutenImDienst, ARBZG_NACHT_MINUTEN } from "../../../../arbzg.js";
+import { istNachtEinsatz } from "../../../../planung/planLeser1225.js";
 import { dayDate, isoDay, isoWeek } from "../../../../dates.js";
-import { parseHM, namensSchluessel, gleicherName } from "../../../../format.js";
+import { namensSchluessel, gleicherName } from "../../../../format.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { funktionsLabel } from "../../../../funktionen.js";
 import { wochenStatus } from "../../../../../modules/bestaetigung/logic.js"; import { geltendeAntworten } from "../../../../planung/absageImPlan1223.js"; import { nichtAntretenPruefer, personenLage } from "../../../../../modules/abwesenheit/trittAn1224.js";
@@ -28,7 +28,7 @@ const erstKommend = (x, l) => [...l.filter((e) => e.iso >= x.heute), ...l.filter
 const abHeute = (x, z) => (x.f.zeit.genannt || z.von >= x.heute ? z : { ...z, von: x.heute, wort: `${z.wort}, ab heute` });
 
 const weit = (f) => ["woche", "monat", "spanne"].includes(f.zeit.genannt);
-/** Eine Nacht : mehr als zwei Stunden zwischen 23 und 6 Uhr (ArbZG § 2). Dieselbe Regel für das Büro und den Mitarbeiter. */
+// Eine Nacht (ArbZG § 2) : die Regel steht im gemeinsamen Leser des Plans (planLeser1225.js).
 /** Qui manque au jour `heute` depuis longtemps : les absences qui se touchent comptent ensemble. Les noms et la durée, jamais pourquoi. */
 function langeWeg(x, [, zahl, einheit], ziel) {
   const n = ({ ein: 1, eine: 1, einer: 1, einen: 1, zwei: 2, drei: 3, vier: 4, sechs: 6 })[zahl.toLowerCase()] || Number(zahl) || 1, mehrAls = n * (/^w/i.test(einheit) ? 7 : /^m/i.test(einheit) ? 30 : 1), wort = `${mehrAls} ${mehrAls === 1 ? "Tag" : "Tage"}`;
@@ -52,10 +52,7 @@ function beideWeg(x, ziel) {
   return satz(kopf, [zeile(a, sa), zeile(b, sb), ...(zusammen.length ? [{ text: `Zusammen: ${zusammen.slice(0, 4).map((e) => `${tagWort(e.iso)}, ${txt(e.baustelle)}`).join(" · ")}`, ziel: PLAN }] : []), { text: andere.length ? `Sonst schon weg: ${andere.slice(0, 6).join(", ")}` : "Sonst fehlt niemand.", ziel }], { ziel, grenze: x.f.zeit.genannt ? "Entscheiden tut, wer Urlaub genehmigt." : "Nenn die Tage, dann ist die Antwort genauer. Entscheiden tut, wer Urlaub genehmigt." });
 }
 
-export const istNachtEinsatz = (e) => {
-  const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); if (a == null || b == null) return false;
-  const s = e.tag * 1440 + a, en = e.tag * 1440 + b + (b <= a ? 1440 : 0); return nachtMinutenImDienst((e.week && e.week.monday) || e.monday, e.tag, s, en) > ARBZG_NACHT_MINUTEN.nachtarbeit;
-};
+export { istNachtEinsatz };
 const nachtPosten = (p) => { const u = /(\d{1,2}[:.]\d{2})\D+(\d{1,2}[:.]\d{2})/.exec(txt(p.uhrzeit)); return !!u && istNachtEinsatz({ von: u[1].replace(".", ":"), bis: u[2].replace(".", ":"), monday: montagDer(p.iso), tag: (new Date(`${p.iso}T12:00:00Z`).getUTCDay() + 6) % 7 }); };
 const montagDer = (iso) => plusTage(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
 export const PLANUNG = {
