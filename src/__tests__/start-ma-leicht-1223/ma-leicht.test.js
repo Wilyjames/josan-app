@@ -95,10 +95,13 @@ describe("③ un vrai build, AN", () => {
   it("les onglets du Mitarbeiter non plus ; la réserve hors ligne tient le bureau", () => {
     for (const q of ["src/modules/maTeamB1/TeamMaB1.jsx", "src/modules/maB3/KraftstoffEinstieg.jsx", "src/modules/maB3/MaterialMaEinstieg.jsx", "src/modules/smart/components/LageMitarbeiter.jsx"]) if (M[q]) expect(dateien(q).filter((f) => SPAET.test(f)), q).toEqual([]);
     const reserve = (n) => JSON.parse(fs.readFileSync(path.join(dist, "sw.js"), "utf8").match(new RegExp(n + " ?= ?(\\[[^;]*?\\])"))[1]), liste = reserve("MA_VORRAT"), bureau = reserve("BUERO_VORRAT"), hat = (l, n) => l.some((f) => f.includes(`/geteilt-${n}-`));
-    for (const n of ["buero", "frage", "lauf"]) expect(hat(liste, n), n).toBe(true);
+    for (const n of ["frage", "lauf"]) expect(hat(liste, n), n).toBe(true);
     // 25.12.2026 : les écrans tardifs du bureau (4,5 Mo) ne sont gardés que sur un appareil de bureau (sw.js, vorratListe)
-    for (const n of ["app-spaet", "beginn"]) expect([hat(liste, n), hat(bureau, n)], n).toEqual([false, true]);
+    for (const n of ["buero", "app-spaet", "beginn"]) expect([hat(liste, n), hat(bureau, n)], n).toEqual([false, true]);
     expect(bureau.filter((f) => liste.includes(f))).toEqual([]);
+    // sw.js reconnaît l'appareil de bureau à ce fichier : il existe seul, et aucun téléphone ne le reçoit
+    expect(fs.readdirSync(path.join(dist, "assets")).some((f) => /^DispoTeamLeiste-[\w-]+\.js$/.test(f))).toBe(true); expect(liste.some((f) => f.includes("DispoTeamLeiste"))).toBe(false);
+    expect(fs.readFileSync(path.join(RACINE, "public/sw.js"), "utf8")).toContain("DispoTeamLeiste-[^/]+"); expect(fs.readFileSync(path.join(RACINE, "src/modules/smart/lageErste.js"), "utf8")).toMatch(/letzteRolleLesen\(\) !== "mitarbeiter"\) import\("\.\.\/zwillingRegler\/leitstand\/vorab1224\.js"\)/);
   });
   it("25.12.2026 : ce que l'accueil du Mitarbeiter demande après coup ne tire aucun écran tardif du bureau", () => {
     const A = path.join(dist, "assets"), alle = fs.readdirSync(A);
