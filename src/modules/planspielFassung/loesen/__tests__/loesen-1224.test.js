@@ -39,8 +39,10 @@ describe("Die Stadt löst · die Post", () => {
     const ab = loesenAnschliessen({ fenster: F, annehmen: async (d) => { rief.push(d.nr); } }); expect(M.get(AN_MARKE)).toBe("1"); const e = (x) => H[0]({ data: { kanal: KANAL, art: "loesung-tun", nr: 1 }, origin: "https://a", source: seite, ...x });
     e({ source: {} }); e({ origin: "https://b" }); expect(rief).toEqual([]); e({}); expect(rief).toEqual([1]); ab(); expect(H).toHaveLength(0); expect(M.has(AN_MARKE)).toBe(false);
   });
-  it("rechnet die App erst, kommen die Knöpfe zweimal, „schon erinnert“ immer zuletzt", async () => {
-    const E = empfangNeu({ wer: () => W, darf: () => true, wissen: async () => { await null; return true; }, erinnert: async (u, l) => ({ [l[0]]: { wort: "x" } }) }); expect((await ruf(E, { art: "loesung-lesen", nr: 1, ursache: "beleg", dinge: D })).map((m) => m.art)).toEqual(["loesung-knoepfe", "loesung-knoepfe", "loesung-schon"]);
+  it("die Knöpfe kommen einmal, wenn gelesen ist, was hier geht ; dauert das Lesen, erst alle, dann neu gebaut ; „schon erinnert“ immer zuletzt", async () => {
+    const dauert = (ms) => async () => { await new Promise((r) => { setTimeout(r, ms); }); return true; }, arten = async (o) => (await ruf(empfangNeu({ wer: () => W, darf: () => true, erinnert: async (u, l) => ({ [l[0]]: { wort: "x" } }), ...o }), { art: "loesung-lesen", nr: 1, ursache: "beleg", dinge: D })).map((m) => m.art);
+    expect(await arten({ wissen: dauert(20) })).toEqual(["loesung-knoepfe", "loesung-schon"]); expect(await arten({ wissen: dauert(60), geduld: 5 })).toEqual(["loesung-knoepfe", "loesung-knoepfe", "loesung-schon"]);
+    expect(await arten({ wissen: async () => { throw new Error("x"); } })).toEqual(["loesung-knoepfe", "loesung-schon"]);
   });
   it("die Zeile der Stadt nennt ihre Meldungen und den Tag der Schicht ; eine Frist ist kein Tag", () => {
     const f = loesenForm({ o: [{ z: "x" }, { z: "w" }, { z: "w" }] }, [[{ o: { id: "signal:1", auch: ["signal:1", "signal:2"], links: ["schicht:2026-12-28:3-1"] } }], [{ o: { id: "signal:3", frist: "2026-12-30", links: ["schicht:2026-12-28:3-1", "schicht:2026-12-28:3-2"] } }], [{ o: { id: "schicht:2026-12-28:0-6" } }]]);

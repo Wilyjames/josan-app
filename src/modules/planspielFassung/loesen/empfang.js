@@ -29,13 +29,15 @@ const rechner = () => import("../../zwillingFolgen/dossierRechnen.js");
 export const loestAn = (an = schalterAn) => { try { return an(LOEST_SCHALTER) === true; } catch { return false; } };
 /** Die Rückwege der Drucke aus der Stadt : sie bleiben, auch wenn die Stadt zu- und wieder aufgeht. */
 const RUECKWEGE = new Map();
+/** So lange wartet die Stadt auf das, was hier wirklich geht, bevor sie Knöpfe zeigt (JUMEAU-2, 25.12.) : sonst stand « Genehmigen » einen Augenblick auch bei dem, der es nicht darf, und wechselte unter dem Finger. Dauert das Lesen länger, kommen die Knöpfe zuerst und werden danach neu gebaut, wie bisher. */
+export const GEDULD = 600;
 const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, n) : "");
 
 /** Die Stelle, an der nur ein Mensch entscheidet : als Adresse, die die Gesten der Stadt schon öffnen (direkt/gesten/anschluss.js). */
 const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? { oeffnen: { text: txt(o.text), pfad, schirm: schirmName(o.view), seg: txt(o.lohnSeg) || null, anker: txt(o.anker) || null, monat: txt(o.monat, 7) || null } } : {}; };
 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
-export function empfangNeu({ lauf = new Map(), wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, relais = relaisLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner, warten = wartenStatt, wartet = wartetFuer, weg = wartenWeg, ohneNetz = netzFehlt, mappe = dossierLesen, vorab = tun === ausfuehren ? vorabLesen : null, vorabOffen = tun === ausfuehren ? vorabZeigen : null, geaendert = planGelesen } = {}) {
+export function empfangNeu({ lauf = new Map(), wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, relais = relaisLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner, warten = wartenStatt, wartet = wartetFuer, weg = wartenWeg, ohneNetz = netzFehlt, mappe = dossierLesen, vorab = tun === ausfuehren ? vorabLesen : null, vorabOffen = tun === ausfuehren ? vorabZeigen : null, geaendert = planGelesen, geduld = GEDULD } = {}) {
   /** `druckNr` geht mit : die Stadt lädt sich nach einem Druck neu und findet ihr « Rückgängig » über die Liste wieder (wilyPlattform1224/daten/stadtListe1225.js, fertig[].zurueck). */
   const merken = (ursache, dinge, w, r) => stadtMerken(ursache, dinge, w, r, { an: dossier, mappe });
   const BLICK = new Map();   // nr de l'appui → la relecture en cours (beweis-lauf.js, clé zwilling:dossier_1225)
@@ -71,8 +73,9 @@ export function empfangNeu({ lauf = new Map(), wer = werJetzt, tun = ausfuehren,
     if (!Object.hasOwn(URSACHEN, ursache) || !dinge.length) return d.art === "loesung-lesen" ? m("loesung-knoepfe", { ursache, knoepfe: [], zeilen: {} }) : nein("Diese Sache ist nicht bekannt. Es wurde nichts geändert.");
     if (d.art === "loesung-lesen") {
       GEZEIGT.set(ursache, dinge);
-      const lernt = d.lernt === true; let geht = null; const zeigen = () => { GEHT.set(ursache, { geht, lernt }); return m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht, gelernt: lernt ? merkzettel(w) : null }) }); }; zeigen(); for (const x of await wartet(ursache, dinge)) m("loesung-wartet", x); if (ohneNetz()) return m("loesung-schon", { ursache, schon: {} }); if (vorabOffen) vorabOffen({ ursache, dinge, wer: w });   // ohne Netz wird nichts nachgelesen : kein Knopf fällt weg, weil eine Liste leer blieb
-      const [mal, liegt] = await Promise.all([erinnert(ursache, ids(dinge)), wissen({ ursache, dinge, wer: w }).then((neu) => { if (neu) zeigen(); }, () => {}).then(() => relais(ursache, mitGemeint(ursache, dinge), w)), machbar({ ursache, dinge, wer: w }).then((g) => { if (g) { geht = g; zeigen(); } }, () => {})]);   // la page ferme la question à « loesung-schon » : il part en dernier
+      const lernt = d.lernt === true; let geht = null, steht = false; const zeigen = () => { steht = true; GEHT.set(ursache, { geht, lernt }); return m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht, gelernt: lernt ? merkzettel(w) : null }) }); }; const lesen = ohneNetz() ? null : Promise.all([wissen({ ursache, dinge, wer: w }).then((neu) => { if (neu && steht) zeigen(); }, () => {}), machbar({ ursache, dinge, wer: w }).then((g) => { if (g) { geht = g; if (steht) zeigen(); } }, () => {})]);
+      if (lesen) await Promise.race([lesen, new Promise((weiter) => { setTimeout(weiter, geduld); })]); zeigen(); for (const x of await wartet(ursache, dinge)) m("loesung-wartet", x); if (!lesen || ohneNetz()) return m("loesung-schon", { ursache, schon: {} }); if (vorabOffen) vorabOffen({ ursache, dinge, wer: w });   // ohne Netz wird nichts nachgelesen : kein Knopf fällt weg, weil eine Liste leer blieb
+      const [mal, liegt] = await Promise.all([erinnert(ursache, ids(dinge)), lesen.then(() => relais(ursache, mitGemeint(ursache, dinge), w))]);   // la page ferme la question à « loesung-schon » : il part en dernier
       const schon = schonMit(mal, liegt), satz = relaisSatz(liegt, dinge.length); return Object.keys(schon).length ? m("loesung-schon", { ursache, schon, ...(satz ? { satz } : {}) }) : undefined;   // V7 : wo das Dossier gerade liegt
     }
     const blick = GEHT.get(ursache) || {}, zeile = d.zeile === true;

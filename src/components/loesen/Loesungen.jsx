@@ -107,7 +107,7 @@ const KNOPF_LANG = 26;
 const schritteDa = (b) => !!b && b.stand !== "liest" && Array.isArray(b.schritte) && b.schritte.length > 1;
 function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", zuerst = "", einzeln = false, einzelheiten = null, wirkungen = null, geht: vorab = null, tueren }) {
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
-  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(() => weiterLesen(ort)), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: vorab }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState(""), [mehrAuf, setMehrAuf] = useState(false);
+  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(() => weiterLesen(ort)), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: vorab }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState(""), [mehrAuf, setMehrAuf] = useState(false), [liest, setLiest] = useState(!klein && !!tueren.machbarLesen);
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), lesenWieder = () => wiederSatz(ursache, dinge), fremd = useSyncExternalStore(erledigtAbonnieren, lesenWieder, lesenWieder), [merk, setMerk] = useState(() => merkzettel(wer)) /* der Zettel dieser Zeichnung : kein Knopf springt */, vonHand = useRef(false), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht, gelernt: merk }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage, merk]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
 
@@ -116,8 +116,9 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     if (klein || !dinge.length || !wer.drole) return undefined; let da = true; const w = tueren.werJetzt(), neu = (x) => { if (da && !amWerk.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht, ...x })); };
     const vor = tueren.wissenLesen ? tueren.wissenLesen({ ursache, dinge, wer: w }).then((ja) => { if (ja) neu({}); }, () => {}).finally(() => { if (da) setGerechnet((n) => n + 1); }) : Promise.resolve();
     if (tueren.relaisLesen && !dinge.every((d) => d.fuer)) vor.then(() => tueren.relaisLesen(ursache, mitGemeint(ursache, dinge), w)).then((je) => { if (da) setWo(relaisSatz(je, dinge.length)); }, () => {});   // V7 : wo das Dossier gerade liegt
-    if (tueren.machbarLesen) tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {});
-    return () => { da = false; };
+    const kann = tueren.machbarLesen ? tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {}) : null, fertigGelesen = () => { if (da) setLiest(false); }, uhr = setTimeout(fertigGelesen, 600);   // 25.12. (JUMEAU-2) : bis gelesen ist, was hier geht, höchstens 0,6 Sekunden, sind die Knöpfe noch nicht zu sehen : keiner wechselt unter dem Finger
+    Promise.all([vor, kann]).then(fertigGelesen, fertigGelesen);
+    return () => { da = false; clearTimeout(uhr); };
   }, [klein, ursache, dinge, wer.drole, tueren, runde]);
 
   // Das Gedächtnis des Kontos kommt vielleicht erst nach der Zeichnung an (erste Öffnung auf diesem Gerät) : dann gilt es noch, solange hier niemand gedrückt hat.
@@ -163,7 +164,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     mehr = sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt(einzeln ? "Andere Lösung" : "Mehr")}</button> : null;
   const wirkung = (wirkungen && wirkungen[haupt.id]) || haupt.wirkung, zeilen = knapp ? einzelheiten.filter(Boolean) : [], [vor, danach] = vorn || nochmal ? [zeilen[0] || "", ""] : ersterSatz(wirkung), satz1 = knapp ? vor : "", dazu = knapp ? [danach, ...zeilen].filter((x) => x && x !== vor) : [];
   return (
-    <div className="loes" data-anker="loesen" data-ursache={ursache} data-einzeln={einzeln ? "" : undefined} data-beweis={wieder ? "offen" : undefined}>
+    <div className="loes" data-anker="loesen" data-ursache={ursache} data-einzeln={einzeln ? "" : undefined} data-beweis={wieder ? "offen" : undefined} data-liest={liest && !laeuft ? "" : undefined}>
       {wieder ? <p className="loes-w nein" role="status"><b>{satzWieder}</b></p> : null}
       {wieder && fertig ? <p className="loes-w" data-loesen="getan">{fertig.text}{fertig.zurueck ? <> <button type="button" className="loes-link" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button></> : null}</p> : null}
       {wo && !wieder ? <p className="loes-w loes-wo" role="status" data-loesen="wo">{wo}</p> : null}
