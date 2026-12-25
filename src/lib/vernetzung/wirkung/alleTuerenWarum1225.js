@@ -17,6 +17,7 @@ export const ALLE_TUEREN_WARUM = Object.freeze([
   ["D2.tagesbericht.datenschutzSelbst", "tagesbericht.verlaufSchwaerzen", "Eigene Einträge schwärzen (Verlauf, Stufen)", "Das eigene Wort schwärzt nur die Person selbst; es lässt sich nicht zurückholen"],
   ["D2.tagesbericht.dialogAntworten", "tagesbericht.rueckmeldungAntworten", "Auf eine Rückmeldung antworten oder Stellung nehmen", SELBST_MA],
   ["D2.tagesbericht.dialogGF", "tagesbericht.rueckmeldungSchreiben", "Rückmeldung der Geschäftsführung und Punkte schließen", "Die Rückmeldung schreibt die Geschäftsführung selbst"],
+  ["D2.tagesbericht.erinnerungNachziehen", "tagesbericht.erinnerungSenden", "Fehlenden Tagesbericht von Hand anmahnen", "Läuft schon von selbst: der Server erinnert jeden Tag; ein Auftrag dazu wäre dieselbe Erinnerung zweimal"],
   ["D2.tagesbericht.fristErledigen", "tagesbericht.fristErledigen", "Frist erledigen", "Ob die Frist erledigt ist, sagt nur, wer sie erledigt hat"],
   ["D2.tagesbericht.fristenPflegen", "tagesbericht.fristSchreiben", "Fristen pflegen (auch aus Lernen-Vorschlägen)", HAUS],
   ["D2.tagesbericht.hinweisBestaetigen", "tagesbericht.hinweisBestaetigen", "Hinweis bestätigen", "Gelesen hat es nur, wer es gelesen hat"],

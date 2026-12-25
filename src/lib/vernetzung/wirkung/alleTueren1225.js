@@ -20,6 +20,7 @@ import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { ich } from "../ich.js";
 import { wer } from "../wer.js";
 import { projekteDeckeln } from "./projekte.js";
+import { kurzHash } from "../../../modules/zwillingZustand/kurzHash.js";
 import { ALLE_TUEREN_WARUM } from "./alleTuerenWarum1225.js";
 
 export const ALLE_TUEREN_SCHALTER = "vernetzung:alle_tueren_1225";
@@ -39,6 +40,9 @@ async function jeStunde(was, lesen) {
 export const _alleTuerenVergessen = () => GEMERKT.clear();
 const plan = async () => { const { NACHWEIS_HAUS } = await import("../../zwilling/loesen/u-nachweise-tueren.js"), P = await NACHWEIS_HAUS.plan(); if (!P) throw new Error(UNGELESEN); return P; };
 const stand = async (k, leer) => { const { wert, gefallen } = await sGetStand(k, leer); if (gefallen) throw new Error(`${k} nicht gelesen`); return wert == null ? leer : wert; };
+
+/** Ein Kennzeichen trägt oft den Namen der Person oder die Art des Nachweises (person-…, …:dt-…) : in den Auftrag geht nur sein Abdruck, gesucht wird er beim Schreiben. */
+const abdruck = (id) => kurzHash(txt(id));
 
 // ---------- eine Tür des Zwillings (loesen) ----------
 const loesen = async () => { const [{ ALLE_TUEREN }, { werJetzt }] = await Promise.all([import("../../zwilling/loesen/tueren.js"), import("../../zwilling/loesen/ausfuehren.js")]); return { T: ALLE_TUEREN, wer: werJetzt() }; };
@@ -89,22 +93,27 @@ async function ohneProjekt() {
 
 // ---------- die Kette einer Frist ----------
 const KETTE = Object.freeze({ erneuerung_nachweis: ["D5.ketten.erneuerungNachweis", "ketten.nachweis_erneuern", "Kette für einen ablaufenden Nachweis öffnen"], erneuerung_tuev: ["D5.ketten.erneuerungTuev", "ketten.tuev_erneuern", "Kette für den TÜV öffnen"], erneuerung_fuehrerschein: ["D5.ketten.erneuerungFuehrerschein", "ketten.fuehrerschein_erneuern", "Kette für einen Führerschein öffnen"], erneuerung_material: ["D5.ketten.erneuerungMaterial", "ketten.materialrueckgabe_erneuern", "Kette für überfälliges Material öffnen"], ersatz_schichten: ["D5.ketten.ersatzSchichten", "ketten.ersatz_schichten_suchen", "Kette « Ersatz für die Schichten » öffnen"] });
-const vorschlaege = (kette) => L(fristKettenJetzt()).flatMap((v) => L(v.vorschlaege).filter((k) => k.kette === kette).map((k) => k.kontext));
+const vorschlaege = (kette) => L(fristKettenJetzt()).flatMap((v) => L(v.vorschlaege).filter((k) => k.kette === kette).map((k) => ({ ...k.kontext, _frist: txt(v.frist), _tage: L(v.betroffen).map((b) => txt(b.tag).slice(0, 10)) })));
+/** Was der Zwilling allein öffnen darf : eine Frist OHNE Datum bleibt beim Menschen (niemand weiß, ob der Nachweis noch trägt), und Ersatz wird nur gesucht, wenn eine Schicht NACH der Frist liegt, einmal je Person (die nächste Frist). Das Datum einer medizinischen Frist steht nur hier (_frist), nie im Dossier. */
+const zuOeffnen = (kette) => { const l = vorschlaege(kette).filter((k) => k._frist); if (kette !== "ersatz_schichten") return l; const da = new Set(); return l.filter((k) => k._tage.some((t) => t > k._frist)).sort((a, b) => a._frist.localeCompare(b._frist)).filter((k) => { const p = klein(k.person) || txt(k.objektId); return !da.has(p) && !!da.add(p); }); };
 const kettenRepo = async () => import("../../ketten/repository.js");
-const ketteGeste = ([kette, [ablauf, schritt, text]]) => ({ id: `ne.${ablauf.slice(3)}`, ablauf, schritt, text, darf: () => recht("kette"), braucht: ["objektId"],
-  entwurf: (c) => ({ objektId: txt(c.objektId) }), bereit: async () => fristKettenJetzt() !== null,
+const ketteGeste = ([kette, [ablauf, schritt, text]]) => ({ id: `ne.${ablauf.slice(3)}`, ablauf, schritt, text, darf: () => recht("kette"), braucht: ["objekt"],
+  entwurf: (c) => ({ objekt: txt(c.objekt) }), bereit: async () => fristKettenJetzt() !== null,
   ausfuehren: async (e, ctx) => {
-    const kontext = vorschlaege(kette).find((k) => txt(k.objektId) === e.objektId); if (!kontext) throw sagbar(WEG); const { kettenRepository } = await kettenRepo(), r = await kettenRepository.vorbereiten({ kette, kontext, von: wer(ctx), drole: (ich() || {}).drole });
-    if (!r || r.refus || !r.neu) throw sagbar(WEG); return { ketteId: r.kette.id, wieder: "ja" };   // schon offen : von jemand anderem, also nicht unsere
+    const { _tage, _frist, ...kontext } = zuOeffnen(kette).find((k) => abdruck(k.objektId) === e.objekt) || {}; if (!_tage || !_frist) throw sagbar(WEG); const { kettenRepository } = await kettenRepo(), r = await kettenRepository.vorbereiten({ kette, kontext, von: wer(ctx), drole: (ich() || {}).drole });
+    if (!r || r.refus || !r.neu) throw sagbar(WEG); return { kette: abdruck(r.kette.id), wieder: "ja" };   // schon offen : von jemand anderem, also nicht unsere
   }, rueckGeht: mitBild,
-  rueckgaengig: async (e, ctx, erg = {}) => { const { kettenRepository } = await kettenRepo(), k = await kettenRepository.holen(erg.ketteId); if (!k || L(k.schritte).some((s) => s.freigabe || !["offen", "zu_genehmigen"].includes(s.stand))) throw sagbar(RUECK_TEXT.geaendert); const r = await kettenRepository.abbrechen({ ketteId: erg.ketteId, grund: RUECK, von: wer(ctx), drole: (ich() || {}).drole }); if (r && r.refus) throw sagbar(RUECK_TEXT.geaendert); },
-  finden: async () => { if (!recht("kette") || !wirkungKarteLesen(VORSCHAU_KETTE_SCHALTER)) return []; const l = vorschlaege(kette); if (!l.length) return []; const { kettenRepository, ketteId } = await kettenRepo(), da = new Set(L(await kettenRepository.liste()).map((k) => k.id)); return l.filter((k) => !da.has(ketteId(kette, k))).map((k) => ({ schluessel: `ne.kette:${ketteId(kette, k)}`, ctx: { objektId: txt(k.objektId) } })); } });
+  rueckgaengig: async (e, ctx, erg = {}) => { const { kettenRepository } = await kettenRepo(), k = L(await kettenRepository.liste()).find((x) => abdruck(x.id) === erg.kette); if (!k || L(k.schritte).some((s) => s.freigabe || !["offen", "zu_genehmigen"].includes(s.stand))) throw sagbar(RUECK_TEXT.geaendert); const r = await kettenRepository.abbrechen({ ketteId: k.id, grund: RUECK, von: wer(ctx), drole: (ich() || {}).drole }); if (r && r.refus) throw sagbar(RUECK_TEXT.geaendert); },
+  finden: async () => { if (!recht("kette") || !wirkungKarteLesen(VORSCHAU_KETTE_SCHALTER)) return []; const l = zuOeffnen(kette); if (!l.length) return []; const { kettenRepository, ketteId } = await kettenRepo(), da = new Set(L(await kettenRepository.liste()).map((k) => k.id)); return l.filter((k) => !da.has(ketteId(kette, k))).map((k) => ({ schluessel: `ne.kette:${kette}:${abdruck(k.objektId)}`, ctx: { objekt: abdruck(k.objektId) } })); } });
+
+/** Die gemessenen « Fahrzeug fehlt » dieser Sitzung ; null : noch nicht gemessen, der Auftrag wartet. */
+const bedarfe = async () => { const { messungJetzt } = await import("../../../modules/zwillingZustand/zustand.js"), M = messungJetzt(); return M ? L(M.fakten).filter((f) => f.regel === "fahrzeug_bedarf").map((f) => `kompass:${txt(f.id).replace(/^kompass:/u, "")}`).filter((id) => /fz-bedarf:/u.test(id)) : null; };
 
 // ---------- die Türen ----------
 export const ALLE_TUEREN_GESTEN = Object.freeze([
   { id: "rs.fuhrpark.fahrzeugVorschlagUebernehmen", ablauf: "D5.fuhrpark.fahrzeugVorschlagUebernehmen", schritt: "fuhrpark.zuordnenPeriode", text: "Freies Fahrzeug für die geplanten Tage zuteilen", darf: () => recht("fuhrpark"), braucht: ["ding"], ...perTuer("rsBedarfGeben"),
-    finden: async () => { const { messungJetzt } = await import("../../../modules/zwillingZustand/zustand.js"), M = messungJetzt(); if (!recht("fuhrpark") || !M) return []; const l = L(M.fakten).filter((f) => f.regel === "fahrzeug_bedarf").map((f) => `kompass:${txt(f.id).replace(/^kompass:/u, "")}`).filter((id) => /fz-bedarf:\d{4}-\d\d-\d\d:[^:]*\d[^:]*:/u.test(id));   // ohne Akte stünde hier der Name : das macht ein Mensch
-      if (!l.length) return []; return (await jeStunde(`fahrzeug:${l.join("|")}`, async () => { const { T, wer: w } = await loesen(); return T.rsBedarfKann({ dinge: l }, w); })).map((ding) => ({ schluessel: `rs.fahrzeugBedarf:${ding}`, ctx: { ding } })); } },
+    bereit: async () => (await bedarfe()) !== null, ausfuehren: async (e, ctx) => { const id = L(await bedarfe()).find((x) => abdruck(x) === e.ding); if (!id) throw sagbar(WEG); return { ...(await druecken("rsBedarfGeben", id, ctx)), ding: e.ding }; },
+    finden: async () => { const l = recht("fuhrpark") ? L(await bedarfe()) : []; if (!l.length) return []; return (await jeStunde(`fahrzeug:${l.join("|")}`, async () => { const { T, wer: w } = await loesen(); return T.rsBedarfKann({ dinge: l }, w); })).map((id) => ({ schluessel: `rs.fahrzeugBedarf:${abdruck(id)}`, ctx: { ding: abdruck(id) } })); } },
   { id: "pl.durchfuehrung.gesammeltFeststellen", ablauf: "D5.durchfuehrung.gesammeltFeststellen", schritt: "durchfuehrung.alleDurchgefuehrt", text: "Schichten eintragen, bei denen Plan, Präsenz und Ist-Zeit übereinstimmen", darf: () => recht("durchfuehrung"), braucht: ["tag"], deckel: 3, deckelGrund: "Diese Feststellung zählt für den Lohn: nur nach Ja",
     entwurf: (c) => ({ tag: txt(c.tag), anzahl: Number(c.anzahl) || 0 }),
     ausfuehren: async (e, ctx) => {
@@ -118,11 +127,11 @@ export const ALLE_TUEREN_GESTEN = Object.freeze([
     ausfuehren: async (e, ctx) => { const a = (await anfragen()).find((x) => x.clientRequestId === e.anfrage); if (!a) throw sagbar("Die Anfrage ist beantwortet oder hat schon eine Aufgabe. Es wurde nichts geschrieben."); const { koordinationRepository } = await import("../../../modules/koordination/repository.js"), t = await koordinationRepository.todoSpeichern({ ...a, quelle: "zugewiesen", zugewiesenVon: wer(ctx) }); return { id: txt(t && t.id), wieder: "ja" }; }, rueckGeht: mitBild,
     rueckgaengig: async (e, ctx, erg = {}) => { const t = L((await stand("state:koordination", {})).todos).find((x) => x.id === erg.id); if (!t || !["offen", "zugewiesen"].includes(t.status)) throw sagbar(t ? "Diese Aufgabe wird schon bearbeitet. Nichts zurückgenommen." : RUECK_TEXT.weg); await (await import("../../../modules/koordination/repository.js")).koordinationRepository.todoLoeschen(erg.id, RUECK); },
     finden: async () => (recht("koordination") ? (await jeStunde("anfragen", anfragen)).map((a) => ({ schluessel: `pl.${a.clientRequestId}`, ctx: { anfrage: a.clientRequestId } })) : []) },
-  { id: "nt.notation.faktVorschlag", ablauf: "D5.notation.faktVorschlag", schritt: "notation.faktVorschlagen", text: "Erfassten Fakt als Notenpunkt vorschlagen, zur Entscheidung", darf: () => recht("notation"), braucht: ["mitarbeiterId", "refId"],
-    entwurf: (c) => ({ mitarbeiterId: txt(c.mitarbeiterId), quelle: txt(c.quelle), refId: txt(c.refId) }),
-    ausfuehren: async (e) => { const { notationRepository, liste } = await fakten(), x = liste.find((y) => txt(y.mitarbeiterId) === e.mitarbeiterId && y.quelle === e.quelle && txt(y.refId) === e.refId); if (!x) throw sagbar(WEG); const v = await notationRepository.faktVorschlagen(x); if (!v) throw sagbar(WEG); return { id: txt(v.id), wieder: "ja" }; }, rueckGeht: mitBild,
+  { id: "nt.notation.faktVorschlag", ablauf: "D5.notation.faktVorschlag", schritt: "notation.faktVorschlagen", text: "Erfassten Fakt als Notenpunkt vorschlagen, zur Entscheidung", darf: () => recht("notation"), braucht: ["fakt"],
+    entwurf: (c) => ({ fakt: txt(c.fakt) }),
+    ausfuehren: async (e) => { const { notationRepository, liste } = await fakten(), x = liste.find((y) => abdruck(y.key) === e.fakt); if (!x) throw sagbar(WEG); const v = await notationRepository.faktVorschlagen(x); if (!v) throw sagbar(WEG); return { id: txt(v.id), wieder: "ja" }; }, rueckGeht: mitBild,
     rueckgaengig: async (e, ctx, erg = {}) => { const v = L((await stand("state:notation", {})).notenVorschlaege).find((x) => x.id === erg.id); if (!v || v.status !== "vorgeschlagen") throw sagbar(v ? "Darüber hat schon jemand entschieden. Nichts zurückgenommen." : RUECK_TEXT.weg); await (await import("../../../modules/notation/repository.js")).notationRepository.ereignisEntscheiden({ id: erg.id, entscheidung: "abgelehnt", begruendung: RUECK, wer: wer(ctx) }); },
-    finden: async () => (recht("notation") ? (await jeStunde("notenfakten", async () => (await fakten()).liste)).map((x) => ({ schluessel: `nt.fakt:${x.key}`, ctx: { mitarbeiterId: txt(x.mitarbeiterId), quelle: x.quelle, refId: txt(x.refId) } })) : []) },
+    finden: async () => (recht("notation") ? (await jeStunde("notenfakten", async () => (await fakten()).liste)).map((x) => ({ schluessel: `nt.fakt:${abdruck(x.key)}`, ctx: { fakt: abdruck(x.key) } })) : []) },
   { id: "pj.projekte.ablauf.projektAbschluss.projektArchivieren", ablauf: "projekte.ablauf.projektAbschluss", schritt: "projekte.projektArchivieren", text: "Fertiges Projekt archivieren, wenn nichts mehr offen ist", darf: () => recht("projekte"), braucht: ["id"],
     entwurf: (c) => ({ id: txt(c.id) }),
     ausfuehren: async (e, ctx) => { const { projekteRepository, liste } = await fertige(); if (!liste.some((p) => p.id === e.id)) throw sagbar("Hier ist inzwischen wieder etwas offen. Es wurde nichts archiviert."); const am = new Date().toISOString(); await projekteRepository.aendern(e.id, { archiviert: true, archiviertAm: am, archiviertVon: wer(ctx) }, wer(ctx)); return { id: e.id, wieder: am }; }, rueckGeht: mitBild,
@@ -130,8 +139,6 @@ export const ALLE_TUEREN_GESTEN = Object.freeze([
     finden: async () => (recht("projekte") ? (await jeStunde("fertigeProjekte", async () => (await fertige()).liste)).map((p) => ({ schluessel: `pj.archiv:${p.id}:${txt(p.zeitraum && p.zeitraum.bis)}`, ctx: { id: p.id } })) : []) },
   { id: "pj.projekte.ablauf.projektAufsetzen.projektAnlegen", ablauf: "projekte.ablauf.projektAufsetzen", schritt: "projekte.projektAnlegen", text: "Projekt aus dem Wochenplan anlegen", darf: () => recht("projekte"), braucht: ["ding"], deckel: 3, deckelGrund: "Ob eine Baustelle ein eigenes Projekt ist, weiß nur ein Mensch: nur nach Ja", ...perTuer("nwProjektAnlegen"),
     finden: async () => (recht("projekte") ? (await jeStunde("ohneProjekt", ohneProjekt)).map((ding) => ({ schluessel: `pj.${ding}`, ctx: { ding } })) : []) },
-  { id: "ne.tagesbericht.erinnerungNachziehen.erinnerungSenden", ablauf: "D2.tagesbericht.erinnerungNachziehen", schritt: "tagesbericht.erinnerungSenden", text: "An fehlende Tagesberichte erinnern", braucht: ["ding"], entwurf: (c) => ({ ding: txt(c.ding), tage: Number(c.tage) || 0 }), ausfuehren: (e, ctx) => druecken("nwBerichtErinnern", e.ding, ctx),   // eine Nachricht geht hinaus : kein Rückgängig, also höchstens nach Ja
-    finden: async () => { const i = ich(), H = await HAUS(); if (!i || !(await H.darfStand(i.drole))) return []; const heute = berlinTag(new Date()); return jeStunde("berichte", async () => { const [repo, konto, { standListe }] = await Promise.all([H.tagesbericht(), H.konto(), import("../../../modules/tagesbericht/erinnerung.js")]), s = await repo.standLesen({ von: berlinTagPlus(heute, -30), bis: heute }); if (!s || s.fehler) return null; return L(standListe(s).verzug).filter((z) => !z.heute_erinnert && L(z.offen).length && !(konto && z.profil_id === konto.id)).map((z) => ({ schluessel: `ne.bericht:${z.profil_id}:${heute}`, ctx: { ding: `tagesbericht:${z.profil_id}`, tage: L(z.offen).length } })); }); } },
   ...Object.entries(KETTE).map(ketteGeste),
 ].map(({ finden, braucht, ...g }) => Object.freeze({ ...g, finden, braucht, deckelFuer: (c = {}) => (!c.ereignis && braucht.every((k) => txt(c[k])) ? 4 : 1) })));   // das Ende eines anderen Ablaufs bringt diese Angaben nicht mit : dann nur ein Hinweis
 

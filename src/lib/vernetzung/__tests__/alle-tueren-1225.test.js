@@ -1,4 +1,4 @@
-// CONCEPT 1 N° 6 (25.12.2026, FONCTIONS-1) — die zwölf Türen, die im Register fehlten : der Fund, der Schritt durch die ECHTE Tür auf einem Magazin im Speicher, das Zurück.
+// CONCEPT 1 N° 6 (25.12.2026, FONCTIONS-1) — die elf Türen, die im Register fehlten : der Fund, der Schritt durch die ECHTE Tür auf einem Magazin im Speicher, das Zurück.
 //  Dazu : Schlüssel aus = nichts ; eine Folge ohne Angaben löst nichts aus ; kein Name im Auftrag ; der Fund ist weg = nichts geschrieben. Erfundene Daten.
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const { M } = vi.hoisted(() => ({ M: { kv: {}, wochen: [], T: {}, gefallen: "" } }));
@@ -17,6 +17,7 @@ import { gesteVon, gesteDeckel, gestenAlle, _bancGestenLeeren } from "../gesten.
 import { ausloeserAlle, wirkungKarteSetzen, _bancLaufLeeren } from "../lauf.js";
 import { DOMAENE } from "../wirkung/index.js";
 import { ALLE_TUEREN_GESTEN, ALLE_TUEREN_SCHALTER, _alleTuerenVergessen } from "../wirkung/alleTueren1225.js";
+import { kurzHash } from "../../../modules/zwillingZustand/kurzHash.js";
 import { ALLE_TUEREN_WARUM } from "../wirkung/alleTuerenWarum1225.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { fristKettenMerken } from "../../ketten/fristKettenJetzt.js";
@@ -36,8 +37,8 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); wirkungKarteSetzen(null); });
 
 describe("die Türen, die im Register fehlten", () => {
-  it("147 Abläufe : zwölf mit Tür, 135 mit einem Satz ; jeder einmal, jeder in seinem Bereich ; Schlüssel aus : keiner", () => {
-    const ids = [...ALLE_TUEREN_GESTEN.map((g) => g.ablauf), ...ALLE_TUEREN_WARUM.map((z) => z[0])]; expect(ALLE_TUEREN_GESTEN).toHaveLength(12); expect(ids).toHaveLength(147); expect(new Set(ids).size).toBe(147);
+  it("147 Abläufe : elf mit Tür, 136 mit einem Satz ; jeder einmal, jeder in seinem Bereich ; Schlüssel aus : keiner", () => {
+    const ids = [...ALLE_TUEREN_GESTEN.map((g) => g.ablauf), ...ALLE_TUEREN_WARUM.map((z) => z[0])]; expect(ALLE_TUEREN_GESTEN).toHaveLength(11); expect(ids).toHaveLength(147); expect(new Set(ids).size).toBe(147);
     for (const a of ids) { expect(ABLAUF_DOMAENE[a], a).toBeTruthy(); expect(gestenAlle().filter((g) => g.ablauf === a), a).toHaveLength(1); } for (const z of ALLE_TUEREN_WARUM) expect(z[3].length, z[0]).toBeGreaterThan(15);
     const an = gestenAlle().length; _bancGestenLeeren(); _bancLaufLeeren(); wirkungKarteSetzen((k) => k !== ALLE_TUEREN_SCHALTER); for (const d of Object.values(DOMAENE)) d.registrieren(); expect(an - gestenAlle().length).toBe(147); expect(gestenAlle().some((g) => ids.includes(g.ablauf))).toBe(false);
   });
@@ -70,13 +71,17 @@ describe("die Türen, die im Register fehlten", () => {
   it("die Kette einer Frist öffnet sich und schließt sich wieder ; das Medizinische bleibt ungenannt ; ohne Rechnung der Lage wartet der Auftrag", async () => {
     const id = "ne.ketten.erneuerungNachweis"; expect(await gesteVon(id).bereit({})).toBe(false);
     fristKettenMerken(erneuerungVorschlaege({ jetzt: "2027-01-13", nachweisLaeuftAb: [{ id: "ma-1:dt-g25", name: "G25", medizinisch: true, person: NAME, frist: "2027-01-20", betroffen: [{ sid: "s1" }] }] }, { jetzt: "2027-01-13" }));
-    const { g, e, r } = await tun(id), k = () => M.kv["state:ketten"][0]; expect(JSON.stringify(e)).not.toMatch(/g25/iu); expect(await g.bereit(e)).toBe(true); expect(k()).toMatchObject({ kette: "erneuerung_nachweis", abgebrochen: null }); expect(await fund(id)).toEqual([]); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(); await g.rueckgaengig(e, ctx, r); expect(k().abgebrochen).toBeTruthy(); expect(await fund("ne.ketten.ersatzSchichten")).toHaveLength(1);
+    const { g, e, r } = await tun(id), k = () => M.kv["state:ketten"][0]; expect(JSON.stringify(e)).not.toMatch(/g25/iu); expect(await g.bereit(e)).toBe(true); expect(k()).toMatchObject({ kette: "erneuerung_nachweis", abgebrochen: null }); expect(await fund(id)).toEqual([]); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(); await g.rueckgaengig(e, ctx, r); expect(k().abgebrochen).toBeTruthy(); expect(JSON.stringify([e, r])).not.toMatch(/ma-1/u);
+  });
+  it("Ersatz : nur für eine Schicht nach der Frist, einmal je Person ; eine Frist ohne Datum bleibt beim Menschen", async () => {
+    const n = (id, person, frist, tag) => ({ id, name: "Schein", person, frist, betroffen: [{ sid: id, tag }] }), welt = { jetzt: "2027-01-13", nachweisLaeuftAb: [n("a1", NAME, "2027-01-20", "2027-01-22"), n("a2", NAME, "2027-01-15", "2027-01-22"), n("b1", "Bert Probe", "2027-01-20", "2027-01-18"), n("c1", "Cora Probe", "", "2027-01-18")] };
+    fristKettenMerken(erneuerungVorschlaege(welt, { jetzt: "2027-01-13" })); expect((await fund("ne.ketten.ersatzSchichten")).map((x) => x.ctx.objekt)).toEqual([kurzHash("nachweisLaeuftAb:a2")]); expect(await fund("ne.ketten.erneuerungNachweis")).toHaveLength(3);
   });
   it("ein freies Fahrzeug : nur wo wirklich eines frei ist, durch die Tür des Zwillings, mit Zurück ; eine Zeile ohne Akte macht ein Mensch", async () => {
     const id = "rs.fuhrpark.fahrzeugVorschlagUebernehmen", ding = "kompass:fahrzeug_bedarf:fz-bedarf:2027-01-11:ma-1:2027-01-14_2027-01-15"; messungLeihen({ gemessen: ["fahrzeug_bedarf"], fakten: [{ regel: "fahrzeug_bedarf", id: ding.slice(8) }, { regel: "fahrzeug_bedarf", id: "fahrzeug_bedarf:fz-bedarf:2027-01-11:anna probe:2027-01-14_2027-01-15" }] });
-    const zu = vi.fn(async () => ({ getan: ["x"], nicht: [] })); M.T = { rsBedarfKann: async ({ dinge }) => dinge, rsBedarfGeben: vi.fn(async ({ dinge }) => ({ getan: dinge, nicht: [], zurueck: { porte: "rsZurueck", args: { schritte: [1] } } })), rsZurueck: zu };
-    const { f, g, e, r } = await tun(id); expect(f.map((x) => x.ctx.ding)).toEqual([ding]); expect(M.T.rsBedarfGeben.mock.calls[0][0]).toEqual({ dinge: [ding] }); await g.rueckgaengig(e, ctx, r); expect(zu).toHaveBeenCalledWith({ schritte: [1] }, expect.objectContaining({ drole: "master" })); M.T.rsBedarfGeben = async ({ dinge }) => ({ getan: [], nicht: [[dinge[0], `Für ${NAME} ist nichts frei.`]] }); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/^Das hat sich inzwischen geändert/u);
+    const zu = vi.fn(async () => ({ getan: ["x"], nicht: [] })); M.T = { rsBedarfKann: async ({ dinge }) => dinge.filter((x) => !/anna/u.test(x)), rsBedarfGeben: vi.fn(async ({ dinge }) => ({ getan: dinge, nicht: [], zurueck: { porte: "rsZurueck", args: { schritte: [1] } } })), rsZurueck: zu };
+    const { f, g, e, r } = await tun(id); expect(f.map((x) => x.ctx.ding)).toEqual([kurzHash(ding)]); expect(JSON.stringify(f)).not.toMatch(/anna/iu); expect(M.T.rsBedarfGeben.mock.calls[0][0]).toEqual({ dinge: [ding] }); await g.rueckgaengig(e, ctx, r); expect(zu).toHaveBeenCalledWith({ schritte: [1] }, expect.objectContaining({ drole: "master" })); M.T.rsBedarfGeben = async ({ dinge }) => ({ getan: [], nicht: [[dinge[0], `Für ${NAME} ist nichts frei.`]] }); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/^Das hat sich inzwischen geändert/u);
   });
   // Aufgaben darf jedes Profil des Büros schreiben
-  it("wer das Recht nicht hat, findet nichts", async () => { setVerlaufAkteur({ name: "Tank Test", drole: "kraftstoff", droles: ["kraftstoff"] }); for (const g of ALLE_TUEREN_GESTEN) { if (g.id.startsWith("ne.tagesbericht")) continue; expect(await fund(g.id), g.id).toEqual([]); if (!/anfrageAlsAufgabe/u.test(g.id)) expect(g.darf(), g.id).toBe(false); } });
+  it("wer das Recht nicht hat, findet nichts", async () => { setVerlaufAkteur({ name: "Tank Test", drole: "kraftstoff", droles: ["kraftstoff"] }); for (const g of ALLE_TUEREN_GESTEN) { expect(await fund(g.id), g.id).toEqual([]); if (!/anfrageAlsAufgabe/u.test(g.id)) expect(g.darf(), g.id).toBe(false); } });
 });

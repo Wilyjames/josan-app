@@ -6,14 +6,14 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | Gruppe | Abläufe |
 |---|---|
 | Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 32 |
-| Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 46 |
+| Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 45 |
 | Folgt auf einen anderen Ablauf, braucht aber eine Angabe, die nur ein Mensch hat : ohne sie entsteht kein Auftrag (vernetzung:angaben_1225) | 17 |
 | Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 14 |
 | Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte | 69 |
 | Läuft schon von selbst (Server oder App), ohne Tür im Register | 48 |
 | Keine Tür : warum | 389 |
 | Der Zwilling könnte es, es fehlt noch etwas | 12 |
-| Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register | 36 |
+| Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register | 37 |
 | Nur ein Mensch kann es, ohne Tür im Register | 42 |
 | Noch nicht angesehen | 0 |
 | Zusammen | 705 |
@@ -55,7 +55,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | projekte.ablauf.projektAbschluss | Fertiges Projekt archivieren, wenn nichts mehr offen ist | ein Fund |
 | unterkunft.ablauf.problemBuero | Problem übernehmen | das Ende eines anderen Ablaufs |
 
-## Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag (46)
+## Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag (45)
 
 | Ablauf | Was | Warum |
 |---|---|---|
@@ -65,7 +65,6 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | D2.ln.nachtragAbrechnen | Nachtrag abrechnen | Nachtrag = Projekt, nur von Hand (Wunsch des Chefs): der Zwilling legt höchstens einen Entwurf vor: höchstens Stufe 2 |
 | D2.notation.vorschlagEntscheiden | Fakt zur Bewertung vorschlagen | Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3 |
 | D2.projektierung.pruefung | Dossier der Projektierung speichern | Vier Augen |
-| D2.tagesbericht.erinnerungNachziehen | An fehlende Tagesberichte erinnern | Kein Rückgängig: höchstens Stufe 3 (nach Ja) |
 | D4.dateien.fotoDossier | Doppeltes Foto in den Papierkorb legen (gleiche Datei im selben Kasten) | Ein Foto ist ein Nachweis: höchstens Stufe 3 |
 | D4.datencenter.registerNachfuehrung | Neue Dokumente ins Register eintragen | Das Register spiegelt vorhandene Dokumente: beim nächsten Speichern stünden sie wieder darin, ein Rückgängig hätte keine Wirkung: höchstens Stufe 3 |
 | D4.mitteilungen.fadenArchivieren | Faden archivieren | Der Server archiviert beantwortete Fäden selbst, 30 Tage nach der letzten Antwort: höchstens Stufe 1 |
@@ -452,8 +451,9 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Der fehlende Nachweis zum Nachtrag wird noch nicht allein angefordert** (1) : projekte.ablauf.nachtragNachweisTerrain (LN / Nachweis zum Nachtrag beifügen (LN-Management))
 - **Am Ende der Woche könnte die Dokumentation allein entstehen : es fehlen Takt und Tür** (1) : projekte.ablauf.projektDoku (Projekt-Dokumentation erzeugen)
 
-## Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register (36)
+## Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register (37)
 
+- **Der Server erinnert schon täglich ; der Knopf ist nur zusätzlich** (1) : D2.tagesbericht.erinnerungNachziehen
 - **Folgt der Löschung der Baustelle** (1) : D4.dateien.baustelleArchiv
 - **Der Server und die offene App erinnern den Träger** (1) : D4.todo.fristErinnerung
 - **Wird beim Öffnen des Antrags gerechnet** (1) : D5.antraege.tauschPruefen

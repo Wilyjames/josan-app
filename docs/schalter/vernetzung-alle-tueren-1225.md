@@ -5,24 +5,23 @@
 **Retour / Rückweg** : clé absente ou ≠ "an" → aucun de ces gestes n'est inscrit, comme hier. SQL : `update public.app_config set value = value - 'vernetzung:alle_tueren_1225' where key = 'read_from';`
 
 ## Ce qu'elle change
-Douze Abläufe reçoivent leur vraie porte, avec le déclencheur, les informations et le retour (`alleTueren1225.js`) :
+Onze Abläufe reçoivent leur vraie porte, avec le déclencheur, les informations et le retour (`alleTueren1225.js`) :
 
 | Ablauf | Ce qui le déclenche | Ce qu'il fait | Au plus |
 |---|---|---|---|
 | D5.fuhrpark.fahrzeugVorschlagUebernehmen | le Zwilling a mesuré « Fahrzeug fehlt » et un véhicule est vraiment libre | le véhicule le plus adapté est donné | seul, avec retour |
 | D5.koordination.anfrageAlsAufgabe | un message d'une personne sans réponse, avec une Schicht à venir | une tâche pour l'Einsatzleitung (jamais un sujet « Lohn ») | seul, avec retour |
-| D5.ketten.erneuerungNachweis, …Tuev, …Fuehrerschein, …Material, …ersatzSchichten | une échéance dans les 30 jours (la carte de la Lage) | la chaîne s'ouvre ; chaque étape attend encore son oui | seul, avec retour |
+| D5.ketten.erneuerungNachweis, …Tuev, …Fuehrerschein, …Material, …ersatzSchichten | une échéance datée dans les 30 jours (la carte de la Lage) ; pour « Ersatz », seulement si une Schicht tombe après l'échéance, une fois par personne | la chaîne s'ouvre ; chaque étape attend encore son oui | seul, avec retour |
 | D5.notation.faktVorschlag | un fait enregistré que le barème connaît | une proposition ; la note reste à décider par une personne | seul, avec retour |
 | projekte.ablauf.projektAbschluss | projet fini, et plus rien d'ouvert (Schichten, LN, factures, Nachträge) | archivé | seul, avec retour |
 | projekte.ablauf.projektAufsetzen | une Baustelle de cette semaine ou de la suivante, avec numéro, sans projet | projet créé depuis le plan | après un oui |
 | D5.durchfuehrung.gesammeltFeststellen | plan, présence et heures réelles concordent | la Schicht est notée faite (elle compte pour la paie) | après un oui |
-| D2.tagesbericht.erinnerungNachziehen | un jour ouvré sans rapport, pas encore rappelé aujourd'hui | le rappel part | après un oui |
 
-Les 135 autres n'ont pas de porte à eux : chacun a sa phrase (`alleTuerenWarum1225.js`), visible dans la liste `docs/ablaeufe-1217/ALLEIN-1225.md`.
+Les 136 autres n'ont pas de porte à eux : chacun a sa phrase (`alleTuerenWarum1225.js`), visible dans la liste `docs/ablaeufe-1217/ALLEIN-1225.md`.
 
 ## À savoir avant de l'allumer
 - Aucun niveau n'est écrit. Ces Abläufe n'ont pas de niveau à eux : ils suivent celui de leur Bereich. Un Bereich déjà à 4 (Ressourcen, Planung, Netz) les fera donc partir seuls, après 24 heures d'Einspruch. Projekte et Notation n'ont pas de niveau de Bereich : rien n'y part tant que le Chef n'en règle pas un.
-- Les ordres ne portent aucun nom de personne. Avant d'écrire, la porte relit ; si le fait a disparu, rien n'est écrit et l'ordre dit pourquoi.
+- Les ordres ne portent aucun nom de personne, ni un identifiant qui le contient (une empreinte). Avant d'écrire, la porte relit ; si le fait a disparu, rien n'est écrit et l'ordre dit pourquoi.
 - Aucune migration.
 
 **Empfehlung: an**.
