@@ -399,7 +399,8 @@ export const MITARBEITER = {
       const dazu = (f) => [txt(f.baustelle), txt(f.abfahrtZeit || f.uhrzeit) && `Abfahrt ${txt(f.abfahrtZeit || f.uhrzeit)}`, treffpunktTeile(f.treffpunkt).text && `Einstieg ${treffpunktTeile(f.treffpunkt).text}`, txt(f.kennzeichen)].filter(Boolean).join(", ");
       const neu = (f) => f.art === "fg" && x.weeks.length && fgPlanGeaendert(f, { eintraege: planEintraegeAm(x.weeks, f.datum), nur: { maId: maId(x), name: name(x) } }).length > 0;
       const zeile = (f) => ({ text: `${tagWort(f.datum)}: ${mit(f)}${dazu(f) ? `. ${dazu(f)}` : ""}${f.status === "Problem" ? " (Problem gemeldet)" : neu(f) ? " (Plan geändert, Fahrt wird geprüft)" : ""}${weg(f).length ? `. Abgesagt hat: ${weg(f).join(", ")}` : ""}`, ziel: PROFIL });
-      return satz(`${wann(x, F[0].datum)}: ${mit(F[0]).replace(/^du/, "Du")}.`, F.map(zeile), { ziel: PROFIL, grenze: F.some((f) => f.art === "hand") ? "Wer sonst im Auto sitzt, steht bei einer von Hand eingetragenen Fahrt nicht hier. Frag die Einsatzleitung." : "" });
+      const eins = F.filter((f, i) => !F.slice(0, i).some((g) => g.datum === f.datum && mit(g) === mit(f) && txt(g.abfahrtZeit || g.uhrzeit) === txt(f.abfahrtZeit || f.uhrzeit) && !weg(f).length));   // S2 25.12 : dieselbe Fahrt stand zweimal da
+      return satz(`${wann(x, F[0].datum)}: ${mit(F[0]).replace(/^du/, "Du")}.`, eins.map(zeile), { ziel: PROFIL, grenze: F.some((f) => f.art === "hand") ? "Wer sonst im Auto sitzt, steht bei einer von Hand eingetragenen Fahrt nicht hier. Frag die Einsatzleitung." : "" });
     },
   },
   "ma-f9": {

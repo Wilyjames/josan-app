@@ -60,6 +60,10 @@ export const FAHRT = {
         return satz(`${tagWort(f.datum)}: ${x.f.person} fährt ${um}${selbst ? "" : ` mit ${txt(f.fahrerName) || "einem offenen Fahrer"}`} nach ${txt(f.baustelle) || txt(f.zielOrt)}.`,
           [{ text: `Treffpunkt: ${txt(f.abfahrtOrt) || "nicht eingetragen"}`, ziel: FG }, ...(selbst ? [{ text: `Im Auto${autoVon(x, f)}`.replace("Auto, dabei", "Auto dabei").replace("Auto, allein", "Auto: niemand sonst"), ziel: FG }] : []), ...probleme(x, f).map((p) => ({ text: `Problem: ${p}`, ziel: FG }))], { ziel: FG });
       }
+      if (/treffpunkt|treffen wir|einstieg/iu.test(txt(x.f.roh)) && !x.f.person) {   // S2 25.12 : « Wo ist der Treffpunkt am Montag? » : der Ort zuerst
+        const O = new Map(); for (const f of l) { const k = txt(f.abfahrtOrt) || ""; O.set(k, [...(O.get(k) || []), f]); } const um = (f) => (txt(f.abfahrtZeit) ? `${txt(f.abfahrtZeit)} Uhr` : "ohne Uhrzeit"), eins = O.size === 1 && !O.has(""), zeiten = einmal(l.map(um));
+        return satz(eins ? `${wort(x)}: Treffpunkt ist ${[...O.keys()][0]}, ${zeiten.length === 1 ? `Abfahrt ${zeiten[0]}` : `Abfahrt ${zeiten.sort().join(" und ")}`}${l.length > 1 ? `, für alle ${l.length} Fahrten` : ""}.` : `${wort(x)}: Es gibt ${O.size} Treffpunkte.`, l.map((f) => ({ text: `${txt(f.fahrerName) || "Fahrer offen"} nach ${txt(f.baustelle) || txt(f.zielOrt)}: ${eins ? um(f) : `${txt(f.abfahrtOrt) || "kein Treffpunkt eingetragen"}, ${um(f)}`}${autoVon(x, f)}`, ziel: FG })), { ziel: FG });
+      }
       const mitProblem = l.filter((f) => probleme(x, f).length).length;
       return satz(`${wort(x)}: ${zahlWort(l.length, "Fahrt ist", "Fahrten sind")} eingetragen${mitProblem ? `, ${l.length === 1 ? "sie hat" : mitProblem === 1 ? "eine hat" : `${mitProblem} haben`} ein Problem` : ""}.`,
         l.map((f) => ({ text: `${mehr ? `${tagWort(f.datum)}: ` : ""}${txt(f.fahrerName) || "Fahrer offen"} fährt nach ${txt(f.baustelle) || txt(f.zielOrt)}, Abfahrt ${txt(f.abfahrtZeit) ? `${txt(f.abfahrtZeit)} Uhr` : "ohne Uhrzeit"}, ${txt(f.abfahrtOrt) ? `von ${txt(f.abfahrtOrt)}` : "Einstieg nicht eingetragen"}${autoVon(x, f)}${problemText(x, f)}`, ziel: FG })), { ziel: FG });

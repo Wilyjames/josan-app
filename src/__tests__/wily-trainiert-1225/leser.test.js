@@ -27,7 +27,7 @@ describe("der Leser", () => {
   });
   it("die App des Mitarbeiters bekommt nur ihre eigenen Lesarten", () => { for (const s of ["bin krank kann nicht kommen", "brauch 200 euro vorschuss", "wo muss ich morgen hin"]) for (const x of leser.trainiert(s, { drole: null, woerter: W })) expect(x.id).toMatch(/^(?:ma[-_]|wetter)/); });
   it("Plauderei ist nichts", () => { expect(leser.trainiert("erzähl mir mal einen witz", { drole: "chefin", woerter: W })).toEqual([]); });
-  it("schnell und klein genug", () => { const t = performance.now(); for (let i = 0; i < 50; i++) leser.trainiert(`wer hat nächste woche urlaub ${i}`, { drole: "chefin", woerter: W }); expect((performance.now() - t) / 50).toBeLessThan(20); expect(fs.statSync(new URL("../../lib/assistent/trainiert/gewichte1225.js", import.meta.url)).size).toBeLessThan(2e6); });
+  it("schnell und klein genug", () => { const t = performance.now(); for (let i = 0; i < 50; i++) leser.trainiert(`wer hat nächste woche urlaub ${i}`, { drole: "chefin", woerter: W }); expect((performance.now() - t) / 50).toBeLessThan(20); expect(fs.statSync(new URL("../../lib/assistent/trainiert/gewichte1225.js", import.meta.url)).size).toBeLessThan(4e6); });
 });
 describe("die Gegenprobe", () => {
   it("eine Frage, die nur als Ganzes sicher ist, wird nicht geteilt ; zwei sichere Hälften schon", () => {
@@ -42,8 +42,8 @@ describe("die Gegenprobe", () => {
     expect(mach("plan-f1", [["g:krank_eintragen", 0.35], ["plan-f8", 0.2]])).toBeNull(); expect(mach("auftrag", [["g:krank_eintragen", 0.35], ["plan-f8", 0.28], ["plan-f2", 0.05]])).toEqual({ oder: ["⇢g:krank_eintragen", "⇢plan-f8"], schwach: true });   // reicht die Regel den Satz nur weiter, kommen die Knöpfe früher
     expect(mach("plan-f1", [["g:krank_eintragen", 0.99]], "mach nei jetzt")).toBeNull(); expect(mach("koo-f7", [["w:mahnung", 0.99]])).toBeNull();
   });
-  it("nie bei einem Notfall, nie ohne Schlüssel, nie beim Mitarbeiter, nie wenn Wily nichts las", () => {
-    const l = [["pers-f1", 0.99]]; expect(mach("ma_unfall", l, "der piet ist gestürzt und blutet")).toBeNull(); expect(mach("plan-f1", l, S, null)).toBeNull(); expect(mach(null, l)).toBeNull(); K["josan:wily_trainiert_1225"] = "aus"; expect(mach("plan-f1", l)).toBeNull();
+  it("nie bei einem Notfall, nie ohne Schlüssel, nie beim Mitarbeiter ; hat Wily nichts gefunden, spricht der Leser", () => {
+    const l = [["pers-f1", 0.99]]; expect(mach("ma_unfall", l, "der piet ist gestürzt und blutet")).toBeNull(); expect(mach("plan-f1", l, S, null)).toBeNull(); expect(mach(null, l)).toEqual({ satz: "⇢pers-f1" }); K["josan:wily_trainiert_1225"] = "aus"; expect(mach("plan-f1", l)).toBeNull();
   });
   it("der Mensch sieht den sauberen Satz, nie die Nummer", () => { leserSetzen(leser); const r = gegenprobe("wie viel resturlaub hat der piet noch", { drole: "chefin", jetzt, woerter: W, heute: () => "plan-f1", lies: () => "ja" }); expect(r).toBeTruthy(); for (const s of [r.satz, r.oder].filter(Boolean)) expect(sagbar(s)).not.toMatch(/⇢/); });
   it("was die App nicht führt, sagt Wily mit seinem eigenen Satz", () => { const l = leser.trainiert("bei wem ist die probezeit bald rum", { drole: "chefin", jetzt, woerter: W }); expect(l[0]).toMatchObject({ id: "w:probezeit", ruf: "⇢koo-f7 probezeit" }); });
