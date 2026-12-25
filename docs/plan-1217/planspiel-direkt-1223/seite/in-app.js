@@ -69,7 +69,7 @@ const INAPP = (() => {
   ACT.inapp = () => { const V = NEHMEN.vorschlag; if (V) senden(fuerMich(V.o, botschaft(V.o, V.kurz, V.fall, V.rolle)), V.fp); };
   const fuerMich = (o, m) => (anEL(o) ? auftrag(m, o.x.wahl) : m);
   ACT.inappG = n => { const g = AN.genommen[n]; if (g) senden(fuerMich(g.o, botschaft(g.o, g.kurz, g.fall, (g.per[0] || {}).rolle, g.weg, g)), g.fp); };
-  ACT.planAuf = () => NEHMEN.mit(V => senden(auftrag(botschaft(V.o, V.kurz, V.fall, V.rolle), V.o.x.wahl), V.fp));
+  ACT.planAuf = () => NEHMEN.mit(V => INAPP.senden(auftrag(botschaft(V.o, V.kurz, V.fall, V.rolle), V.o.x.wahl), V.fp));
   /* In jedem Motor: Der volle Knopf, der den Plan ändern würde, wird für die anderen zur Aufgabe ; ausprobieren bleibt daneben möglich */
   { const alt = pSim; pSim = (...a) => { const h = alt(...a); if (!NURLESEN.planen() || !INAPP.geht() || S.modus !== 2) return h; const o = S.sim === 0 ? opts()[S.opt] || opts()[0] : S.sim === 3 ? KOMB()[S.wert] || KOMB()[0] : S.sim === 1 ? (q => (q && q.n.length ? { x: { wahl: q.n } } : null))(zielSchritte()) : null;
     return !planG(o) ? h : h.replace(/<button class="[^"]*" data-do="nehmen" ([^>]*)>[\s\S]*?<\/button>/, (m, r) => kn('planAuf', 'Aufgabe an Einsatzleitung', 'next', 'haupt', r) + kn('nehmen', 'In der Probe ausprobieren', '', 'neben', r)).replace('Danach fragt dich die App. Erst dein Ja dort gilt.', DASEL); }; }
