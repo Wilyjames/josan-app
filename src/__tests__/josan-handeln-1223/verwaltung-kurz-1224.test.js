@@ -116,4 +116,8 @@ describe("Papiere und Schutzausrüstung", () => {
     const b = await sag("mach ne arbeitsbescheinigung für bruno fertig"), t = JSON.stringify(b.antwort); expect(t).toContain("Hiermit bestätigen wir, dass Bruno Probst-Probe seit dem 02.05.2020 bei uns beschäftigt ist"); expect(t).toContain("nichts verschickt");
     const e = await sag("liste resturlaub alle als excel zieh ma"); expect(e.auftrag.schritte[0].args.zeilen).toHaveLength(MA.length); expect(e.auftrag.schritte[0].porte).toBe("excelLaden");
   });
+  it("ein Name, den niemand hat, bleibt im Auftrag stehen und die Karte bleibt zu (Z0, 25.12. : « Urlaub von elfe » nahm den Antrag eines anderen)", async () => {
+    for (const q of ["Urlaub von elfe genehmigen", "urlaub von Elfe passt", "tausch von elfe ablehnen, zu wenig leute"]) expect(kurz(q), q).toMatch(/von elfe/i);
+    expect(kurz("urlaub von nächster woche genehmigen")).not.toMatch(/von nächster/i); expect(halt(await sag("Urlaub von elfe genehmigen"))).toContain("elfe");
+  });
 });

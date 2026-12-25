@@ -88,9 +88,41 @@ Le jour de la mise en ligne, tous les paquets changent de forme : l'app rouvre u
 arrête le build et se nomme. La liste des feuilles (`BLAETTER`, `ma-leicht.mjs`) est souple : une feuille changée reste où elle est, le build le dit et continue.
 Bancs : `src/__tests__/start-app-teile-1224/`.
 
+## Le noyau du démarrage — START-KERN, même jour
+Le premier écran prenait des modules ENTIERS pour une fonction ou deux (tout le moteur de la répartition pour deux libellés, la paie pour une clé). Au build,
+`scripts/lib/start-kern.mjs` suit, déclaration par déclaration, ce que le démarrage lit, et range : `h` l'app elle-même, `g` bureau et téléphone, `m` le
+téléphone, `b` le bureau, `r` le reste. Un module partagé entre plusieurs devient une façade du même nom et un fichier par part (`<nom>.teil-h.gebaut.jsx`…) ;
+le démarrage va droit à sa part, tout autre lecteur a le module entier, comme avant. **La source ne change pas**, il n'y a pas de liste à tenir.
+
+**Ce qui garde le sens du programme** : une déclaration n'existe qu'une fois ; celle qui écrit une variable reste avec elle ; ce qui agit au chargement (une
+instruction, un appel inconnu, une lecture de la page) s'exécute au même moment et dans le même ordre. Une erreur de rangement ne peut coûter que de la taille.
+Si une entrée de l'app tire quand même un écran tardif, le build le dit (« start-kern : …, chargé avec l'app, tire … »).
+
+**Les miettes** : si tout ce qui reste d'un module coûte moins de 2 500 signes, dépendances neuves comprises, il reste entier (`KRUMEN`). Sans cela, seize fichiers de deux
+cents octets, et le téléphone du Mitarbeiter tirait 1,7 Mo pour une seule petite fonction. Ce que des fiches ouvertes d'un toucher partagent avec les grands
+écrans part avec `geteilt-beginn` (`NAH`, `chunk-plan.mjs`).
+
+| 4G lente, appareil vide, connexion immédiate | avant (train 40) | START-KERN |
+|---|---|---|
+| Chefin 360 | 18,0 s | **14,7 s** |
+| Chefin 1440 | 17,8 s | **14,6 s** |
+| Mitarbeiter 360 | 15,5 s | **12,8 s** |
+
+`geteilt` : 1,10 → 0,69 Mo. Avant le premier écran : 3,2 → 2,6 Mo (Chefin), 2,6 → 2,1 Mo (Mitarbeiter). Hors ligne, l'app s'ouvre ; en tout, le téléphone charge autant qu'avant (5,9 Mo).
+
+Éteindre ce seul découpage : `VITE_PERF_START_KERN_1224=aus` au build. Banc : `src/__tests__/start-kern-1224/`.
 ## Le poids, gzip au lieu de brotli 11 (25.12.2026)
 Le téléphone ouvre gzip lui-même ; brotli demandait le Worker. Entre deux constructions du 25.12., 80 gros fichiers changés : 18,95 Mo entiers
 (brotli 4, ce que Cloudflare envoie), 5,73 Mo en différences gzip, 5,01 Mo si c'était brotli 11.
+
+Vrai Chromium, 4G lente (1,5 Mbit/s, 150 ms, processeur ×4), Chefin 360, une version en ligne puis la suivante (fichiers servis comme Cloudflare, brotli 4) :
+
+| | sans différence | avec | /delta/ répond 429 |
+|---|---|---|---|
+| l'app est là | 15,9 s | **3,6 s** | 15,7 s |
+| reçu avant l'app | 2,77 Mo | 0,38 Mo | 2,72 Mo |
+| reçu en tout | 16,66 Mo | 5,46 Mo | 16,66 Mo |
+| appels du Worker | 0 | 0 | 0 |
 
 ## Éteindre
 `"ASSETS_DELTA_1224": "aus"` dans les deux `wrangler` : la publication ne prépare rien, la liste est vide, chaque appareil prend le fichier entier. Aucune migration, aucune donnée, aucun droit.

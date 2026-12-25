@@ -135,34 +135,45 @@
 .shell .kosten-eintragen header .btn{flex:1 1 auto;justify-content:center}
 }
 /* 24.12. FONCTIONS-1 : eine Zahl öffnet, woraus sie besteht (ZahlAuf.jsx) */
-.shell .zahl-auf{display:inline;min-height:0;margin:0;padding:var(--sp-2) 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;text-align:inherit;cursor:pointer;text-decoration:underline dotted currentColor 1px;text-underline-offset:.3em}
+.shell .zahl-auf{scroll-margin-block:10rem;display:inline;min-height:0;margin:calc(var(--sp-2) * -1) 0;padding:var(--sp-2) 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;text-align:inherit;cursor:pointer;text-decoration:underline dotted currentColor 1px;text-underline-offset:.3em}
 .shell .zahl-auf:hover,.shell .zahl-auf[aria-expanded=true]{text-decoration-style:solid}
 .shell .stk table.st-rent tr.zt-zeile>td,.shell table tr.zt-zeile>td{padding:0 0 var(--sp-3);background:transparent;text-align:left;white-space:normal}
 .shell table tr.zt-zeile,.shell table tr.zt-zeile:hover{background:transparent}
 .shell .zvh-teile{grid-column:1/-1;min-width:0}.shell .zvh-teile:empty{display:none}
 .shell .zvh-teile>.zt{margin-top:var(--sp-2)}
 .shell .ki-teile{padding:0 14px var(--sp-3)}
-.shell .zvh .zahl-auf{padding-block:0}
+.shell .zvh .zahl-auf{padding-block:0;margin-block:0}
 .shell .zvh>.zt{align-self:start}
-.shell .zt{scroll-margin-block:5rem;position:sticky;left:0;box-sizing:border-box;width:min(100%,46rem);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card));color:var(--tinte);font-weight:400;font-size:.875rem}
+.shell .zt{scroll-margin-block:8rem 5rem;position:sticky;left:0;box-sizing:border-box;width:min(100%,46rem);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card));color:var(--tinte);font-weight:400;font-size:.875rem}
 .shell .zt header{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
 .shell .zt header b{min-width:0;overflow-wrap:anywhere}
 .shell .zt p{margin:var(--sp-1) 0 var(--sp-2);color:var(--tx-muted);line-height:1.45}
-.shell .zt ul{list-style:none;margin:var(--sp-1) 0 0;padding:0}
-.shell .zt li+li{border-top:1px solid var(--linie-weich)}
-.shell .zt li>button,.shell .zt li>div{display:grid;grid-template-columns:minmax(0,1fr) auto 1ch;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap);box-sizing:border-box;padding:var(--sp-2) 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;text-align:left}
-.shell .zt li>button{cursor:pointer}
-.shell .zt li>button:hover .zt-wort>span{text-decoration:underline;text-underline-offset:.25em}
+.shell .zt>ul{list-style:none;margin:var(--sp-1) 0 0;padding:0}
+.shell .zt>ul>li+li{border-top:1px solid var(--linie-weich)}
+.shell .zt>ul>li>button,.shell .zt>ul>li>div{display:grid;grid-template-columns:minmax(0,1fr) auto 1ch;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap);box-sizing:border-box;padding:var(--sp-2) 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;text-align:left}
+.shell .zt>ul>li>button{cursor:pointer}
+.shell .zt>ul>li>button:hover .zt-wort>span{text-decoration:underline;text-underline-offset:.25em}
 .shell .zt-wort{min-width:0;overflow-wrap:anywhere;line-height:1.35}
 .shell .zt-wort small{display:block;font-size:var(--fs-xs);color:var(--tx-muted)}
 .shell .zt-geld{font-variant-numeric:tabular-nums;white-space:nowrap}
 .shell .zt-pfeil{color:var(--tx-muted)}
+.shell .zt-loch{margin:var(--sp-3) 0;padding:var(--sp-3) 0 0;border-top:1px solid var(--linie-weich)}
+.shell .zt-loch h4{margin:0;font-size:inherit;font-weight:600;line-height:1.35;color:var(--tinte);font-variant-numeric:tabular-nums}
+.shell .zt-loch>p{margin:0}
+.shell .zt-loch>ul{list-style:none;margin:0;padding:0}
+.shell .zt-loch-z{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--sp-1) var(--sp-3);min-height:var(--tap);padding:var(--sp-1) 0;border-top:1px solid var(--linie-weich)}
+.shell .zt-loch-z:has(>.zt-geld){grid-template-columns:minmax(0,1fr) auto auto}
+.shell .zt-loch-z .loes.loes{margin:0}
+.shell .zt-loch-z .loes:has(.loes-feld,.loes-offen),.shell .zt-loch-z .loes-ganz{grid-column:1/-1}
+.shell .zt-loch>.btn{margin-top:var(--sp-2)}
 @media (max-width:620px){
 .shell .stk table.st-rent tr.zt-zeile,.shell table.tbl-karten tr.zt-zeile{padding:0;border:0;background:none;box-shadow:none}
 .shell .stk table.st-rent tr.zt-zeile>td,.shell table.tbl-karten tr.zt-zeile>td{display:block}
 .shell .zt{position:static;width:100%;padding:var(--sp-3)}
+.shell .zt-loch-z:has(>.zt-geld){grid-template-columns:minmax(0,1fr) auto}
+.shell .zt-loch-z>.zt-geld+.loes{grid-column:1/-1}
 .shell .zt .btn{min-height:var(--tap);padding-inline:var(--sp-3);flex:0 0 auto}
-.shell .zahl-auf{min-height:var(--tap)}
-.shell .stk table.st-rent .zahl-auf,.shell .wis table.wis-tabelle .zahl-auf,.shell .zvh-z .zahl-auf{margin:calc(var(--sp-2) * -1) 0}
+/* der Finger trifft die volle Höhe, die Zeile bleibt so hoch wie ohne Knopf */
+.shell .zahl-auf,.shell .zvh .zahl-auf{padding-block:calc((var(--tap) - 1.4em) / 2);margin-block:calc((1.4em - var(--tap)) / 2)}
 .shell .table-scroll:not(.ts-karten) tr.zt-zeile .zt{position:sticky;left:0;width:min(100%,calc(100vw - 4.5rem))}
 }

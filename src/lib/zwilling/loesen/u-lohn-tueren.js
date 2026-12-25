@@ -68,7 +68,7 @@ async function istAnfordern({ dinge }, wer, H, M0 = null) {
 /** Für genau diese Schichten : wer keine Ist-Zeit hat, wird gefragt. */
 async function schichtIst({ dinge }, wer, H) {
   if (!["lohn", "plan"].some((b) => { try { return darfSchreiben(b, wer.drole, wer.schreibRechte || undefined); } catch { return false; } })) return nichts(dinge, KEIN_RECHT);
-  const p = L(dinge).map((id) => [id, schichtDing(id)]), heute = berlinTag(new Date(H.jetzt())), diese = montagVon(heute), trifft = (x, w, e) => x && x.block === Number(e.block) && x.tag === Number(e.tag) && (x.montag ? [w.montag, w.tag].includes(x.montag) : w.montag === diese);
+  const p = L(dinge).map((id) => [id, schichtDing(id)]), heute = berlinTag(new Date(H.jetzt())), diese = montagVon(heute), trifft = (x, w, e) => x && x.block === Number(e.block) && x.tag === Number(e.tag) && (x.montag ? [w.montag, w.tag].some((t) => txt(t).toLowerCase() === x.montag.toLowerCase()) : w.montag === diese);
   const l = await H.istLuecken((w, e) => p.some(([, x]) => trifft(x, w, e))); if (!Array.isArray(l)) return nichts(dinge, "Die Ist-Zeiten sind gerade nicht gelesen. Es wurde nichts geändert.");
   return l.length ? gefragt(dinge, await anfragen(H, "ist", l.flatMap((x) => x.schichten.map((s) => ({ maId: x.maId, name: x.name, ...s })))), "der Ist-Zeit") : { getan: L(dinge), nicht: [], text: "Hier fehlt keine Ist-Zeit einer beendeten Schicht.", zurueck: null };
 }
@@ -151,15 +151,15 @@ async function stundenVon(dinge, wer, H) {
   const da = new Set([...aus.values()].map(([id]) => id)); return { l: [...aus.values()], weg: L(dinge).filter((id) => !da.has(id)).map((id) => [id, "Diese Abweichung ist schon entschieden."]) };
 }
 const TEXT = { ist: "Gemeldete Ist-Zeit übernommen (im Zwilling entschieden)", plan: "Geplante Stunden übernommen (im Zwilling entschieden)" };
-async function stundenEntscheiden({ dinge, wahl }, wer, H) {
+async function stundenEntscheiden({ dinge, wahl, grund = "" }, wer, H) {
   if (!darf(wer) || !darf(wer, "zeitbefund")) return nichts(dinge, KEIN_RECHT); const { l, weg } = await stundenVon(dinge, wer, H), nicht = [...weg], gut = [], plan = wahl === "plan";
   for (const [id, f] of l) {
     if (f.zu === null) nicht.push([id, "Ob der Monat abgeschlossen ist, ist nicht gelesen."]); else if (f.zu) nicht.push([id, "Der Monat ist abgeschlossen. Das geht nur als Nachtrag der Geschäftsführung."]);
     else if (plan) { const m = f.vorschlag == null ? null : f.vorschlag - f.diff; if (m > 0) gut.push([id, { ...f, minuten: m }]); else nicht.push([id, "Die geplanten Stunden sind nicht gelesen."]); }
-    else if (f.einzeln && !(l.length === 1 && f.minuten > 0)) nicht.push([id, f.einzeln]); else gut.push([id, f]);   // genau eine gezeigte Schicht : das ist die Einzelentscheidung ; unter 8 Stunden verlangt die Tür selbst den Grund
+    else if (f.einzeln && !(f.minuten > 0 && (l.length === 1 || txt(grund)))) nicht.push([id, f.einzeln]); else gut.push([id, f]);   // genau eine gezeigte Schicht : das ist die Einzelentscheidung ; unter 8 Stunden verlangt die Tür selbst den Grund
   }
   if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || "Hier ist nichts mehr zu entscheiden.", zurueck: null };
-  const posten = [], r = await H.abrechnen({ faelle: gut.map(([, f]) => f), kategorie: plan ? "sonstiges" : "schicht_vor_ort_geaendert", text: TEXT[plan ? "plan" : "ist"], geschrieben: (f, e) => { if (e && e.id) posten.push([f.id, e.id]); } }); if (r.fehler) return nichts(dinge, r.fehler);
+  const posten = [], r = await H.abrechnen({ faelle: gut.map(([, f]) => f), kategorie: plan ? "sonstiges" : "schicht_vor_ort_geaendert", text: TEXT[plan ? "plan" : "ist"], mindestGrund: txt(grund), geschrieben: (f, e) => { if (e && e.id) posten.push([f.id, e.id]); } }); if (r.fehler) return nichts(dinge, r.fehler);
   const von = new Map(gut.map(([id, f]) => [f.id, id])); for (const x of r.nicht) nicht.push([von.get(x.id), x.text]);
   const offen = new Set(nicht.map(([id]) => id)), n = r.fertig.length;   // eine Zeile, die für viele steht, ist erst getan, wenn alle ihre Schichten entschieden sind
   return { getan: [...new Set(r.fertig.map((x) => von.get(x)))].filter((id) => !offen.has(id)), nicht, text: n ? `Bei ${viele(n, "Schicht", "Schichten")} die ${plan ? "geplanten " : "Ist-"}Stunden übernommen, ${uhr()}${nicht.length ? `. ${viele(nicht.length, "Schicht bleibt", "Schichten bleiben")} offen: ${kurz([...new Set(nicht.map(([, g]) => g))], 2)}` : ""}` : (nicht[0] || [])[1] || "Nichts übernommen.", zurueck: posten.length ? { porte: "lohnStundenZurueck", args: { posten, dinge: L(dinge) } } : null };

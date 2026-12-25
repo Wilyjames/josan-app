@@ -25,7 +25,7 @@ describe("Der Zwilling löst · Unterkunft, Fahrt, Adresse", () => {
   });
   it("jede Ursache hat einen echten Knopf, nicht nur die Aufgabe ; jede Tür gibt es", () => {
     const k = (u, d) => knoepfeFuer(u, [d], wer).knoepfe.map((x) => x.id); expect(k("bett", { id: ZEILE })[0]).toBe("bett-buchen"); expect(k("aufenthalt", { id: "bett:h1:Bett 1" })[0]).toBe("aufenthalt-ja"); expect(k("fahrt", { id: `ohnefahrt:${di}:Testort Gleis` })[0]).toBe("fahrt-planen");
-    expect(k("adresse", { id: "bedarf:a1:Testort Gleis", grund: "Es fehlt: Startadresse." })[0]).toBe("adresse-person"); expect(k("adresse", { id: "bedarf:a1:Testort Gleis", grund: "Es fehlt: PLZ/Ort der Baustelle." })[0]).toBe("adresse-eintragen"); expect(k("adresse", { id: ZEILE, grund: "Es fehlt: PLZ/Ort der Baustelle." })[0]).toBe("adresse-baustelle");
+    expect(k("adresse", { id: "bedarf:a1:Testort Gleis", grund: "Es fehlt: Startadresse." })[0]).toBe("adresse-person"); expect(k("adresse", { id: "bedarf:a1:Testort Gleis", grund: "Es fehlt: PLZ/Ort der Baustelle." })[0]).toBe("adresse-eintragen"); expect(k("adresse", { id: ZEILE, grund: "Es fehlt: PLZ/Ort der Baustelle." })[0]).toBe("adresse-zeile");
     for (const l of LOESUNGEN) for (const t of [l.porte, l.kann, l.eingabe && l.eingabe.quelle]) if (t) expect(typeof TUEREN[t], t).toBe("function");
   });
   it("buchen : nur Häuser mit genug Platz ; alle ohne Bett, an ihren Schichttagen ; und zurück", async () => {
@@ -43,10 +43,10 @@ describe("Der Zwilling löst · Unterkunft, Fahrt, Adresse", () => {
     const id = `ohnefahrt:${di}:testort-gleis`; Object.assign(WF_HAUS, { fahrtWelt: async () => ({ fgs: [], hand: [], fuhr: { fahrzeuge: [], zuordnungen: [], fuehrerscheine: { a1: { nummer: "T1" }, b1: { nummer: "T2", gueltigBis: "2020-01-01" } } } }) });
     expect((await TUEREN.wfFahrerWahl({ dinge: [id] }, wer)).map((x) => x[0])).toEqual(["a1"]); const r = await TUEREN.wfFahrer({ dinge: [id], eingabe: "a1" }, wer); expect(r.text).toMatch(/^Ada Muster fährt, 1 Person fährt mit, /); expect(rufe.at(-1)).toMatchObject(["fahrtAnlegen", { datum: di, baustelle: "Testort Gleis", fahrerId: "a1", mit: [{ maId: "b1" }] }]); expect(r.zurueck).not.toBeNull();
   });
-  it("Adresse : ganz oder gar nicht ; die richtige der beiden", async () => {
-    const id = "bedarf:a1:Testort Gleis"; expect((await TUEREN.wfAdresseBaustelle({ dinge: [id], eingabe: "Testort" }, wer)).getan).toEqual([]); expect(rufe).toEqual([]);
-    await TUEREN.wfAdresseBaustelle({ dinge: [id], eingabe: "Bahnhof 1, 79100  Freiburg" }, wer); expect(rufe[0]).toMatchObject(["wfOrtSetzen", { ort: "Testort Gleis", vorher: "Testort", neu: "Bahnhof 1, 79100 Freiburg" }]);
-    const r = await TUEREN.wfAdressePerson({ dinge: [id], eingabe: "Weg 1, 50667 Köln" }, wer); expect(rufe[1]).toMatchObject(["personFeldSetzen", { maId: "a1", feld: "start", vorher: "" }]); expect(r.namen).toEqual(["Ada Muster"]);
+  it("Adresse : steht sie schon da, geht der Knopf weg", async () => {
+    const Z = { id: "zeile:Ada Muster", grund: "Es fehlt: PLZ/Ort der Baustelle." }; expect(knoepfeFuer("adresse", [Z], wer).knoepfe[0].id).toBe("adresse-zeile"); WF_HAUS.adresse = async (_t, x) => { rufe.push(["adresse", x]); return { getan: x.dinge, nicht: [], text: "ok" }; };
+    expect(await TUEREN.wfZeileAdresse({ dinge: [Z.id], strasse: "Weg 1", plz: "79100", ort: "Freiburg" }, wer)).toMatchObject({ getan: [Z.id], nicht: [] }); expect(rufe[0][1]).toMatchObject({ baustelle: "Testort Gleis", plz: "79100" });
+    expect(await TUEREN.wfAdressePersonKann({ dinge: ["bedarf:a1:Testort Gleis"] }, wer)).toEqual(["bedarf:a1:Testort Gleis"]);
     expect(await TUEREN.wfAdressePersonKann({ dinge: ["bedarf:b1:Testort Gleis"] }, wer)).toEqual([]);
   });
 });
