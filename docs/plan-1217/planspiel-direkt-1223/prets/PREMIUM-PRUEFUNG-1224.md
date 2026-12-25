@@ -122,8 +122,12 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Mitarbeiter : un bouton par chose qui attend | MA-TELEFON, 64e7514243d | **OUI**, 360 et 390, clair et sombre | refait par moi | clé zwilling:loest_alles_1224 |
 | Wily : « Ja, … » pleine largeur, sans « Verlauf » | SMART-1, e1e9db455f1 | **OUI**, 390 clair et sombre | la même phrase écrite deux fois, dite à SMART-1 | peut partir |
 | Ablauf qui hängt : proposition, Rückgängig, réponse | JUMEAU-3, l31 | **OUI**, 390 sombre | | peut partir |
-| « Wer fehlt im Büro? », « Zeit dafür » | JUMEAU-3, l32 et l33 | **OUI après une retouche** | la pastille « Ohne Namen » collée au bord | dit à JUMEAU-3 |
-| Boutons du Zwilling dans la ville | stil-zzc-zz-loesen-telefon.css | **OUI sur maquette**, 360 et 390 | | à revoir dans la vraie page de LOTS-VILLE |
+| « Wer fehlt im Büro? », « Zeit dafür » | JUMEAU-3, l32 et l33 | **OUI** | | retouche faite |
+| Donner un point à une personne | JUMEAU-3, l34, e92368f23fa | **OUI** | | peut partir |
+| « Recht fehlt », « Zugang fehlt » dans la ville | JUMEAU-3, l36 | **OUI** avec la feuille du téléphone | « (ohne Namen) » répété quatre fois | dit à JUMEAU-3 |
+| « Ersatz jetzt entscheiden », trois choix | SMART-3, lot 6g, f27fbd6aec3 | **OUI**, 390 clair et sombre | | peut partir |
+| Boutons du Zwilling dans la vraie ville | page ffdc4ef0dd6 + feuille 2f75686bc4a | **OUI**, 360 et 390 : 417 boutons, tous au pouce | refait par moi | à prendre à la construction de la page |
+| Mots clairs, app du Mitarbeiter | MA-TELEFON, e4af9928f43 | **OUI**, 360 et 390, clair et sombre | refait par moi | clé ma:klare_worte_1225 |
 <!-- /Telefon -->
 
 <!-- Büro -->
