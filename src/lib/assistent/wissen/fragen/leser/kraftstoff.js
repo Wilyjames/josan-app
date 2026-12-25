@@ -2,7 +2,7 @@
 // Le compte d'une personne n'est jamais dit : ni solde, ni montant dû, ni retenue. La source ne les rend même pas.
 import { belegFehlt, belegFehltSeitTagen, betragDerAnfrage, anfrageZeitpunkt, kraftstoffProBaustelle, baustellenkaesten, istGenehmigt } from "../../../../../modules/kraftstoff/logic.js"; import { faelleHeute } from "../../../../../modules/kraftstoff/teilRueckforderung1224.js"; import { nichtDurchgefuehrtAn, nichtDurchgefuehrtLeser } from "../../../../../modules/kraftstoff/nichtDurchgefuehrt1224.js";
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT } from "../../../../../modules/kraftstoff/plausibilitaet.js";
-import { ding, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, zaehlen, wartetSeit } from "../werkzeug.js";
+import { rechtOderStandard } from "../../../../rechteSpeicher.js"; import { istFz } from "./fuhrpark.js"; import { ding, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, zaehlen, wartetSeit } from "../werkzeug.js";
 
 const FUEL = { view: "fuel" };
 /** Der Grund an der Zeile : ohne ihn hält das Register eine Tankanfrage für einen Beleg und zeigt « Beleg ansehen » (u-ressourcen.js#TANK). */
@@ -10,6 +10,8 @@ const WARTET = "Tankanfrage wartet auf eine Entscheidung";
 const tag = (a) => { const t = anfrageZeitpunkt(a); return t ? (/T12:00:00$/.test(t) ? t.slice(0, 10) : tagVon(t)) : ""; };
 const wer = (x, a) => txt(a.name) || txt(a.maName) || nameVon(x, a.maId);
 const ort = (a) => txt(a.schichtInfo && a.schichtInfo.baustelle);
+/** Dieselbe Tür wie der Schirm Kraftstoff : wer dort Beträge sieht, hört sie hier. */
+const darfGeld = (drole) => rechtOderStandard("kraftstoff.bearbeiten", drole, ["master", "chefin", "kraftstoff"]), geldVon = (a) => { const b = a.beleg && (a.beleg.belegBetrag ?? a.beleg.ocrBetrag); return b != null && a.beleg.status !== "fehlt" ? +b || 0 : +betragDerAnfrage(a) || 0; };
 const wofuer = (a) => [ort(a) || (a.besonderheit ? "besondere Fahrt" : ""), datum(tag(a))].filter(Boolean).join(", ");
 /** Les demandes de la question : la personne, la Baustelle, la période dite. */
 const auswahl = (x) => { const z = x.f.zeit.genannt ? zeitraum(x.f) : null; return { z, wo: `${z ? `${z.wort}: ` : ""}`, l: x.q.kraftstoff.anfragen.filter((a) => lebt(a) && istPerson(x, a.name, a.maId) && istOrt(x, ort(a)) && (!z || inZeit(tag(a), z))) }; };
@@ -114,17 +116,26 @@ export const KRAFTSTOFF = {
       }
       if (!pruef.length) return satz(`${wo}Es gibt keine Tankanfrage zu prüfen.`, [], { ziel: FUEL });
       return satz(f.length ? `${wo}${f.length} von ${zahlWort(pruef.length, "Tankanfrage", "Tankanfragen")} ${f.length === 1 ? "ist" : "sind"} auffällig.` : `${wo}Bei ${zahlWort(pruef.length, "Tankanfrage", "Tankanfragen")} fällt nichts auf.`,
-        f.map(({ a, u }) => ({ text: `${wer(x, a)}${wofuer(a) ? `, ${wofuer(a)}` : ""}: ${PLAUSI_WORT[u.stufe] || u.stufe}, ${ohneGeld(u)}`, ziel: FUEL })), { ziel: FUEL, ...(f.length ? { grenze: "Die Beträge dazu stehen im Modul Kraftstoff." } : {}) });
+        f.map(({ a, u }) => ({ text: `${wer(x, a)}${wofuer(a) ? `, ${wofuer(a)}` : ""}${darfGeld(x.drole) ? `, ${euro(geldVon(a))}` : ""}: ${PLAUSI_WORT[u.stufe] || u.stufe}, ${ohneGeld(u)}`, ziel: FUEL })), { ziel: FUEL, ...(f.length && !darfGeld(x.drole) ? { grenze: "Beträge siehst du mit deinem Profil nicht." } : {}) });
     },
   },
   "fuel-f6": {   // des pleins, jamais des montants : le compte d'une personne n'est pas dit
-    titel: "Wer hat getankt", quelle: "Kraftstoff (genehmigte Anfragen)", ansicht: "fuel", braucht: ["kraftstoff"],
+    titel: "Wer hat getankt", quelle: "Kraftstoff (genehmigte Anfragen)", ansicht: "fuel", braucht: ["kraftstoff"], gern: ["fuhrpark"],
     leser(x) {
-      const { l, wo } = auswahl(x), da = l.filter((a) => istGenehmigt(a.status)), grenze = "Gezählt sind genehmigte Tankanfragen. Beträge einer Person nenne ich nicht.";
+      const { l: L0, wo } = auswahl(x), W = x.f.fahrzeug && x.q.fuhrpark && Array.isArray(x.q.fuhrpark.fahrzeuge) ? x.q.fuhrpark.fahrzeuge.filter((v) => lebt(v) && istFz(x, v)) : [], ids = new Set(W.map((v) => txt(v.id))), l = ids.size ? L0.filter((a) => ids.has(txt(a.fahrzeugId))) : L0;
+      if (W.length === 1 && x.f.zuletzt) {   // S2 25.12 : « wann wurde Bus 5 zuletzt betankt und wie viel »
+        const n = txt(W[0].name) || txt(W[0].kennzeichen), e = l.filter((a) => istGenehmigt(a.status) && tag(a)).sort((a, b) => tag(b).localeCompare(tag(a))), li = (a) => (+a.liter > 0 ? `, ${String(+a.liter).replace(".", ",")} Liter` : ", die Liter stehen nicht im Beleg");
+        return satz(e.length ? `${n} wurde zuletzt am ${datum(tag(e[0]))} betankt, von ${wer(x, e[0])}${li(e[0])}.` : `Für ${n} ist keine Tankung in der App.`, e.slice(1, 6).map((a) => ({ text: `${datum(tag(a))}: ${wer(x, a)}${li(a)}`, ziel: FUEL })), { ziel: FUEL, grenze: "Gezählt sind genehmigte Tankanfragen mit diesem Fahrzeug." });
+      }
+      const da = l.filter((a) => istGenehmigt(a.status)), mitGeld = darfGeld(x.drole), grenze = `Gezählt sind genehmigte Tankanfragen.${mitGeld ? " Liegt ein Beleg vor, zählt der Betrag vom Beleg." : " Beträge siehst du mit deinem Profil nicht."}`;
       const mal = (n) => zahlWort(n, "genehmigte Tankanfrage", "genehmigte Tankanfragen");
       if (x.f.person) return satz(da.length ? `${wo}${x.f.person} hat ${mal(da.length)}.` : `${wo}${x.f.person} hat keine genehmigte Tankanfrage.`, da.sort((a, b) => tag(b).localeCompare(tag(a))).map((a) => ({ text: wofuer(a), ziel: FUEL })), { ziel: FUEL, grenze });
       if (!da.length) return satz(`${wo}Es gibt keine genehmigte Tankanfrage.`, [], { ziel: FUEL, grenze });
       if (x.f.zuletzt || x.f.zuerst) { const l1 = [...da].filter((a) => tag(a)).sort((a, b) => tag(a).localeCompare(tag(b))); if (x.f.zuletzt) l1.reverse(); if (l1.length) { const am = tag(l1[0]), n = einmal(l1.filter((a) => tag(a) === am).map((a) => wer(x, a))); return satz(`${wo}${x.f.zuletzt ? "Zuletzt" : "Zuerst"} getankt: ${n.join(", ")}, am ${datum(am)}.`, l1.slice(0, 8).map((a) => ({ text: `${datum(tag(a))}: ${wer(x, a)}`, ziel: FUEL })), { ziel: FUEL, grenze }); } }
+      if (mitGeld && !/\b(?:oft|häufig\w*|haeufig\w*|mal|liter)\b/i.test(txt(x.f.roh))) {   // S2 25.12 : « am meisten getankt » meint das Geld ; wie oft, steht dahinter
+        const G = [...da.reduce((m, a) => { const n = wer(x, a), e = m.get(n) || { n, g: 0, z: 0 }; e.g = Math.round((e.g + geldVon(a)) * 100) / 100; e.z += 1; return m.set(n, e); }, new Map()).values()].sort((a, b) => (x.f.wenig ? a.g - b.g : b.g - a.g) || a.n.localeCompare(b.n));
+        return satz(`${wo}${G[0].n} hat am ${x.f.wenig ? "wenigsten" : "meisten"} getankt: ${euro(G[0].g)} in ${zahlWort(G[0].z, "Tankung", "Tankungen")}.`, G.slice(1).map((e) => ({ text: `${e.n}: ${euro(e.g)}, ${zahlWort(e.z, "Tankung", "Tankungen")}`, ziel: FUEL })), { ziel: FUEL, max: 12, grenze });
+      }
       const je = x.f.wenig ? zaehlen(da, (a) => wer(x, a)).reverse() : zaehlen(da, (a) => wer(x, a)), oft = x.f.wenig ? "seltensten" : "häufigsten", oben = je.filter(([, n]) => n === je[0][1]).map(([n]) => n);
       return satz(`${wo}${mal(da.length)} von ${zahlWort(je.length, "Person", "Personen")}. ${oben.length === 1 ? `Am ${oft}: ${oben[0]}.` : je.length === oben.length ? "Alle gleich oft." : `Am ${oft}: ${oben.slice(0, 3).join(", ")}${oben.length > 3 ? ` und ${oben.length - 3} weitere` : ""}.`}`,
         je.map(([n, z]) => ({ text: `${n}: ${zahlWort(z, "Anfrage", "Anfragen")}`, ziel: FUEL })), { ziel: FUEL, grenze });

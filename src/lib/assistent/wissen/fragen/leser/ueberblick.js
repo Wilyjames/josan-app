@@ -46,7 +46,7 @@ function tagesLage(x) {
 
 export const UEBERBLICK = {
   "plan-f28": {   // dieselben Leser wie plan-f6, plan-f7, plan-f4, plan-f5 und mat-f3 : hier nur zusammengezählt
-    titel: "Alles bereit", quelle: "Wochenplan, Zusagen, Abwesenheiten und Lager", ansicht: "plan", braucht: ["plan"], gern: ["bestStand", "antraege", "maVerfuegbar", "material", "fuhrpark"],
+    titel: "Alles bereit", quelle: "Wochenplan, Zusagen, Abwesenheiten und Lager", ansicht: "plan", braucht: ["plan"], gern: ["bestStand", "antraege", "maVerfuegbar", "material", "fuhrpark"], gernNicht: (n, f) => /^tageslage\b/.test(txt(f && f.text)) && ["bestStand", "material"].includes(n),
     leser(x) {
       if (/^tageslage\b/.test(txt(x.f.text))) return tagesLage(x);
       const z = kommend(x, zeitraum(x.f)); if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN });
@@ -65,7 +65,7 @@ export const UEBERBLICK = {
       const grenze = `${nicht.length ? `Nicht gelesen: ${nicht.join(", ")}. Das zähle ich nicht als bereit. ` : ""}Fahrzeuge und Unterkunft prüfe ich hier nicht.`, orte = einmal([...S.map((e) => e.baustelle), ...offen.map((p) => p.baustelle)]).length;
       const wie = `${zahlWort(S.length, "Schicht", "Schichten")} auf ${zahlWort(orte, "Baustelle", "Baustellen")}`;
       if (!T.length) return satz(`${z.wort}${ortWort(x)}: ${nicht.length ? "Bis jetzt sehe ich nichts, was fehlt" : "Ja, alles ist bereit"}, ${wie}.`, [], { ziel: PLAN, grenze });
-      return satz(`${z.wort}${ortWort(x)}: Nein, noch nicht alles. ${T.map(([k]) => k).join(", ")}.`, T.flatMap(([, l]) => l), { ziel: PLAN, max: 30, grenze: `Geprüft: ${wie}. ${grenze}` });
+      return satz(`${z.wort}${ortWort(x)}: Nein, noch nicht alles. ${T.map(([k]) => k).join(", ")}.`, T.flatMap(([k, l]) => (l.length > 4 && T.length > 1 ? [...l.slice(0, 3), { text: `… und ${l.length - 3} weitere: ${k}`, ziel: PLAN }] : l)), { ziel: PLAN, max: 30, grenze: `Geprüft: ${wie}. ${grenze}` });
     },
   },
   "plan-f29": {

@@ -1,7 +1,7 @@
 // WILY · DIE ANTWORT SAGT, WAS DER SATZ WOLLTE (A5, 25.12.2026, nach A-COTE-161 und A-COTE-282 von Z0) — Zusätze zu Lesern, die es schon gibt. Die Zeilen in freieSaetzeHaus1225.js setzen dafür eine Marke (« #bewohner », « #jeprojekt » …).
 // Ohne Marke antwortet der Leser wie bisher. Gerechnet wird mit denselben Funktionen wie auf dem Bildschirm ; was nicht gelesen oder nicht erlaubt ist, wird gesagt.
 import { aufteilungJeBaustelle, unterkunftStatus } from "../../../../../modules/unterkunft/logic.js"; import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js"; import { gleicherName } from "../../../../format.js"; import { funktionsCode, funktionsLabel } from "../../../../funktionen.js";
-import { vorsorge } from "./verwaltung1224.js"; import { satz, zahlWort, zeitraum, datum, txt, liste, lebt, euro, einmal, monatWort, schichtenIn, plusTage, beruehrt} from "../werkzeug.js";
+import { vorsorge } from "./verwaltung1224.js"; import { satz, zahlWort, zeitraum, datum, txt, liste, lebt, euro, einmal, monatWort, schichtenIn, plusTage, beruehrt } from "../werkzeug.js"; import { istNachtEinsatz } from "./planung.js";
 
 const UK = { view: "unterkunft" }, FG = { view: "fahrgemeinschaft" }, klein = (s) => txt(s).toLowerCase(), marke = (x, m) => txt(x.f.text).includes(m) || txt(x.f.roh).includes(m);
 const ZAHL = { zwei: 2, drei: 3, vier: 4, fünf: 5, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, zwolf: 12 };
@@ -66,12 +66,54 @@ function lvWort(x, a) {
   const m = /\blv\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:bei|zu|für|über|unter)\s+(?:den\s+|der\s+|dem\s+|die\s+)?(\p{L}[\p{L}-]{5,})\s*[?.!]*$/iu.exec(roh(x)), w = m && klein(m[1]).replace(/(?:en|n|s|er)$/u, ""); if (!w || !a || !a.kopf || a.gemessen === false || /^(?:projekt|auftrag|baustelle)/u.test(w)) return a; const l = liste(a.zeilen).filter((z) => klein(z.text || z).includes(w)), wort = m[1][0].toUpperCase() + m[1].slice(1);
   return l.length ? { ...a, kopf: `Zu „${wort}“ ${l.length === 1 ? "steht 1 Position" : `stehen ${l.length} Positionen`} im LV.`, zeilen: l } : davor(a, `Im LV steht keine Position „${wort}“.`);
 }
+// ---- A-COTE-176B (A5, 25.12.2026) ----
+/** « fahren A und B diese Woche zusammen » : Tag für Tag, ob beide in derselben Fahrt sitzen ; ohne Fahrt sagt sie, wo jeder arbeitet. */
+function zusammen(x) {
+  const s = klein(roh(x)), P = einmal(liste(x.leute).map((m) => txt(m && m.name)).filter((n) => n && s.includes(klein(n)))), F = x.q.fahrtListe, z = zeitraum(x.f, "woche"); if (P.length !== 2 || !F) return null; const [a, b] = P;
+  const l = [...liste(F.gemeinschaften).filter((f) => f && !f.deletedAt && !/^(?:Abgelehnt|Beendet)$/u.test(txt(f.status))).map((f) => ({ f, n: [txt((f.fahrer || {}).name), ...liste(f.mitfahrer).map((m) => txt(m.name))] })), ...liste(F.hand).filter((f) => f && !f.deletedAt).map((f) => ({ f, n: [txt(f.fahrerName), ...liste(f.mitfahrer).map((m) => txt(m.name))] }))].filter((e) => txt(e.f.datum).slice(0, 10) >= z.von && txt(e.f.datum).slice(0, 10) <= z.bis).sort((p, q) => txt(p.f.datum).localeCompare(txt(q.f.datum)));
+  const mit = (e, n) => e.n.some((k) => gleicherName(k, n)), gem = l.filter((e) => mit(e, a) && mit(e, b)), tage = einmal(gem.map((e) => txt(e.f.datum).slice(0, 10))), eine = l.filter((e) => mit(e, a) !== mit(e, b));
+  return satz(gem.length ? `${z.wort}: Ja, ${a} und ${b} fahren an ${zahlWort(tage.length, "Tag", "Tagen")} zusammen.` : `${z.wort}: Nein, ${a} und ${b} sitzen in keiner gemeinsamen Fahrt.`, [...gem.map((e) => ({ text: `${datum(e.f.datum)}: nach ${txt(e.f.baustelle) || txt(e.f.zielOrt) || "ohne Ziel"}, Fahrer ${e.n[0] || "offen"}`, ziel: FG })), ...(gem.length ? [] : eine.map((e) => ({ text: `${datum(e.f.datum)}: ${mit(e, a) ? a : b} fährt nach ${txt(e.f.baustelle) || txt(e.f.zielOrt) || "ohne Ziel"}, Fahrer ${e.n[0] || "offen"}`, ziel: FG })))], { ziel: FG });
+}
+/** « welche Handynummer hat der Fahrer vom Kombi 3 » : der Fahrer, und die Nummer nur für den, der sie auch sonst sieht. */
+function mitTelefon(x, a) {
+  if (!a || !a.kopf || a.gemessen === false) return a; const wer = (/fährt mit (\p{Lu}[^.]+?)\.?$/u.exec(txt(a.kopf)) || [])[1]; if (!wer) return a; if (!liste(x.menu).includes("stamm")) return davor({ ...a, grenze: "Eine Telefonnummer sieht dein Profil nicht. Frag die Verwaltung oder die Einsatzleitung danach." }, "Die Telefonnummer sehe ich mit deinem Profil nicht.");
+  const m = liste(x.leute).find((k) => gleicherName(k && k.name, wer)); return dazu(a, [{ text: m && txt(m.tel) ? `Telefon ${wer}: ${txt(m.tel)}` : `Bei ${wer} ist keine Telefonnummer eingetragen.`, ziel: { view: "stamm" } }]);
+}
+/** « fünf Leute und das Absperrzeug im Kombi 4 » : ja oder nein zuerst ; die Ladefläche steht nicht in der App. */
+function passenRein(x, a) {
+  const n = +((/passen (\d+) personen/iu.exec(roh(x)) || [])[1] || 0), g = /(\d+) Pl(?:atz|ätze[n]?) für Mitfahrer/u.exec(txt(a && a.kopf)); if (!n || !g) return a; const p = +g[1] + 1, r = davor(a, n <= p ? `Ja, ${n} Personen passen hinein, der Fahrer mitgezählt.` : `Nein, für ${n} Personen ${n - p === 1 ? "fehlt 1 Platz" : `fehlen ${n - p} Plätze`}.`);
+  return marke(x, "#ladung") ? dazu(r, [{ text: "Ob das Material dazu passt, sagt die App nicht: Eine Ladefläche ist bei keinem Fahrzeug eingetragen.", ziel: { view: "fzliste" } }]) : r;
+}
+/** « wie viele Nachtschichten noch, bis Projekt Eins durch ist » : ab heute bis zum letzten Tag im Plan, nur dieses Projekt. */
+function projektNaechte(x) {
+  const s = klein(roh(x)), L = x.q.projekteListe && liste(x.q.projekteListe.projekte).filter((p) => p && !p.geloescht && !p.archiviert); if (!L || !x.weeks) return null; const P = L.find((p) => [txt(p.titel), txt(p.pnr), ...liste(p.anrs).map(txt)].some((t) => t.length > 3 && (s.includes(klein(t)) || s.includes(klein(t).replace(/^projekt\s+/u, "")))));
+  const ziel = { view: "projekte" }; if (!P) return satz("Welches Projekt meinst du?", L.map((p) => ({ text: txt(p.titel) || txt(p.pnr), ziel })), { ziel }); const ende = txt((P.zeitraum || {}).bis).slice(0, 10) || plusTage(x.heute, 365), E = schichtenIn(x, { von: x.heute, bis: ende }).filter((e) => gehoertZuProjekt(P, e));
+  const N = E.filter(istNachtEinsatz), n = einmal(N.map((e) => `${e.iso}|${txt(e.baustelle)}`)).length, alle = einmal(E.map((e) => `${e.iso}|${txt(e.baustelle)}`)).length, name = txt(P.titel) || txt(P.pnr), letzte = E.length ? E.map((e) => e.iso).sort().at(-1) : "";
+  return satz(n ? `${name}: noch ${zahlWort(n, "Nachtschicht", "Nachtschichten")} im Plan.` : `${name}: Keine Nachtschicht mehr im Plan${alle ? `, nur ${zahlWort(alle, "Tagschicht", "Tagschichten")}` : ""}.`, [{ text: letzte ? `Geplant ist bis ${datum(letzte)}` : "Für dieses Projekt ist nichts mehr geplant", ziel: { view: "plan" } }, { text: txt((P.zeitraum || {}).bis) ? `Ende des Projekts: ${datum(P.zeitraum.bis)}` : "Ein Ende des Projekts ist nicht eingetragen", ziel }], { ziel, grenze: "Gezählt ist, was heute im Wochenplan steht. Später geplante Schichten kommen dazu." });
+}
+/** « wie viele Verstöße hat Bruno » : Abweichungen, die seinen Namen nennen, dieses Jahr. Eine Person ist dort kein eigenes Feld ; die Antwort sagt es. */
+function mitName(x) {
+  const wer = txt((x.f.person || {}).name || x.f.person); if (!wer) return null; const R = liste(x.welt.abweichungen), J = x.heute.slice(0, 4), ziel = { view: "abweichungen" }; if (!Array.isArray(x.welt.abweichungen)) return null;
+  const l = R.filter((n) => n && !n.deletedAt && txt(n.erfasstAm).slice(0, 4) === J && klein(JSON.stringify([n.titel, n.beschreibung, n.text, liste(n.massnahmen).map((m) => m && m.verantwortlich), liste(n.erklaerungen).map((e) => e && e.name)])).includes(klein(wer)));
+  return satz(l.length ? `${J}: ${zahlWort(l.length, "Abweichung nennt", "Abweichungen nennen")} ${wer}.` : `${J}: Keine Abweichung nennt ${wer}.`, l.map((n) => ({ text: `${txt(n.baustelle) || txt((n.ziel || {}).bezeichnung)}: ${txt(n.titel)}, ${datum(n.erfasstAm)}`, ziel })), { ziel, grenze: "Eine Abweichung gehört zu einer Baustelle, nicht zu einer Person. Gezählt ist, wo der Name im Text oder bei einer Maßnahme steht." });
+}
+/** « wer war zuletzt in Zimmer 4 » : der letzte beendete Aufenthalt mit diesem Bett oder Zimmer ; ist keiner eingetragen, sagt sie, wer jetzt dort steht. */
+function zimmerZuletzt(x) {
+  const nr = (/#zimmer (\d+)/u.exec(roh(x)) || /#zimmer (\d+)/u.exec(txt(x.f.text)) || [])[1], U = x.q.unterkunft; if (!nr || !U) return null; const passt = (b) => new RegExp(`(?:^|\\D)0*${nr}(?!\\d)`, "u").test(txt(b.bett)) || new RegExp(`zimmer\\s*0*${nr}(?!\\d)`, "iu").test(txt(b.notiz));
+  const B = liste(U.liste).filter((u) => lebt(u)).flatMap((u) => liste(u.belegungen).filter((b) => lebt(b) && txt(b.name) && passt(b)).map((b) => ({ u, b }))), alt = B.filter((e) => txt(e.b.bis) && txt(e.b.bis).slice(0, 10) < x.heute).sort((p, q) => txt(q.b.bis).localeCompare(txt(p.b.bis))), jetzt = B.filter((e) => txt(e.b.von).slice(0, 10) <= x.heute && (!txt(e.b.bis) || txt(e.b.bis).slice(0, 10) >= x.heute)), z = (e) => ({ text: `${txt(e.b.name)}: ${txt(e.u.name)}, ${txt(e.b.bett)}, ${datum(e.b.von)} bis ${txt(e.b.bis) ? datum(e.b.bis) : "offen"}`, ziel: UK });
+  const g = "In der App stehen Betten, keine Zimmernummern. Gesucht ist die Nummer im Feld „Bett“."; return alt.length ? satz(`Zuletzt war ${txt(alt[0].b.name)} dort, bis ${datum(alt[0].b.bis)}.`, [...jetzt.map((e) => ({ ...z(e), text: `Jetzt: ${z(e).text}` })), ...alt.slice(0, 4).map(z)], { ziel: UK, grenze: g }) : satz(jetzt.length ? `Bei „${nr}“ ist kein früherer Aufenthalt eingetragen. Jetzt wohnt dort ${jetzt.map((e) => txt(e.b.name)).join(" und ")}.` : `Zimmer ${nr} steht bei keinem Aufenthalt. Wer dort war, kann ich nicht sagen.`, jetzt.map(z), { ziel: UK, grenze: g });
+}
 const TYP = /(?:^|[^\p{L}])(kombi|bus|kastenwagen|kleinwagen|transporter|sprinter)s?(?!\s*\d)(?![\p{L}])/iu;
 /** « ist morgen der kombi frei » : nur die Fahrzeuge dieser Art. */
 function nurArt(x, lies) { const m = !x.f.fahrzeug && TYP.exec(roh(x)), F = m && liste((x.q.fuhrpark || {}).fahrzeuge), da = F && F.filter((v) => v && [v.name, v.typ, v.art, v.bezeichnung, v.modell].some((t) => klein(t).includes(klein(m[1])))); if (!da || !da.length || da.length === F.length) return lies(x); const a = lies({ ...x, q: { ...x.q, fuhrpark: { ...x.q.fuhrpark, fahrzeuge: da } } }), w = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(); return a && a.kopf ? { ...a, kopf: `${w}: ${a.kopf}` } : a; }
 /** Vor den Leser gesetzt ; `lies` ist der Leser selbst. */
 const ZUSATZ = {
-  "unt-f2": (x, lies) => { const a = lies(x); return marke(x, "#fuerleute") ? fuerLeute(x, a) : a; },
+  "unt-f2": (x, lies) => { const a = lies(x), b = marke(x, "#fuerleute") ? fuerLeute(x, a) : a; if (!marke(x, "#preis") || !b || !b.kopf || !alleLeser) return b; const p = alleLeser["unt-f17"].leser({ ...x, f: { ...x.f, text: "preis je nacht", roh: "Preis je Nacht", zeit: { ...x.f.zeit, genannt: null } } }), z = p && p.gemessen !== false ? [...(liste(p.zeilen).length ? liste(p.zeilen) : [{ text: p.kopf, ziel: UK }])].map((e) => ({ ...e, text: `Preis ${e.text}` })) : [{ text: "Der Preis je Nacht ist nicht eingetragen.", ziel: UK }]; return { ...b, zeilen: [...liste(b.zeilen), ...z] }; },
+  "unt-f6": (x, lies) => (marke(x, "#zimmer") && zimmerZuletzt(x)) || lies(x),
+  "fz-f6": (x, lies) => { const a = lies(x); return marke(x, "#telefon") ? mitTelefon(x, a) : a; },
+  "fz-f15": (x, lies) => { const a = lies(x); return marke(x, "#personen") ? passenRein(x, a) : a; },
+  "plan-f9": (x, lies) => (marke(x, "#projektbis") && projektNaechte(x)) || lies(x),
+  "qm-f20": (x, lies) => (marke(x, "#person") && mitName(x)) || lies(x),
   "unt-f8": (x, lies) => ((marke(x, "#nachfolge") && nachfolge(x)) || (/\bEinzug\b/u.test(roh(x)) && !/ausz(u|ü)g|zieht\s+.*\baus\b/iu.test(roh(x)) ? lies({ ...x, f: { ...x.f, text: `einzug ${txt(x.f.text).replace(/auszug/giu, " ")}` } }) : lies(x))),
   "pro-f21": (x, lies) => { const a = lies(x); if (!marke(x, "#imroten") || !a || !a.kopf) return a; const B = "welche projekte sind über dem budget", b = lies({ ...x, f: { ...x.f, text: ` ${B} `, roh: B } }); return b && b.kopf && b.kopf !== a.kopf ? { ...a, zeilen: [{ text: b.kopf, ziel: { view: "projekte" } }, ...liste(a.zeilen)] } : a; },
   "plan-f15": (x, lies) => { const a = lies(x); return /aufsicht|sakra/iu.test(roh(x)) ? aufsicht(x, a) : a; },
@@ -86,9 +128,10 @@ const ZUSATZ = {
   "fz-f1": (x, lies) => nurArt(x, lies),
   "unt-f9": (x0, lies) => { const x = marke(x0, "#rechnungda") ? mitHaus(x0) : x0, a = lies(x); return marke(x, "#rechnungda") ? davor(a, "Ob eine Rechnung vom Vermieter da ist, steht nicht in der App. Eingetragen ist nur die Zahlung.") : a; },
   "unt-f10": (x, lies) => (marke(x, "#jeprojekt") && jeProjekt(x)) || lies(x),
-  "fg-f1": (x, lies) => { const a = lies(x); if (marke(x, "#bewohner")) return bewohner(mitHaus(x), lies, a); if (marke(x, "#abholen")) return abholen(mitHaus(x), a); return marke(x, "#rueckfahrt") ? dazu(a, [{ text: "Eine Rückfahrt mit eigener Uhrzeit wird in der App nicht eingetragen.", ziel: FG }]) : a; },
+  "fg-f1": (x, lies) => { if (marke(x, "#zusammen")) { const r = zusammen(x); if (r) return r; } const a = lies(x); if (marke(x, "#bewohner")) return bewohner(mitHaus(x), lies, a); if (marke(x, "#abholen")) return abholen(mitHaus(x), a); return marke(x, "#rueckfahrt") ? dazu(a, [{ text: "Eine Rückfahrt mit eigener Uhrzeit wird in der App nicht eingetragen.", ziel: FG }]) : a; },
   "lohn-f16": (x, lies) => { const a = lies(x); if (!marke(x, "#verschickt") || !a || a.gemessen === false || a.recht) return a; return davor(a, /noch nicht freigegeben/u.test(txt(a.kopf)) ? "Nein, noch nicht alle." : "Ja."); },
   "qm-f3": (x, lies) => { const a = lies(x); return marke(x, "#behoben") && a && a.gemessen !== false ? davor(a, /keine Abweichung offen/u.test(txt(a.kopf)) ? "Dazu ist nichts mehr offen." : "Noch nicht als erledigt eingetragen.") : a; },
 };
-const GERN = { "unt-f22": [], "unt-f10": ["projekteListe", "plan"], "fg-f1": ["unterkunft", "plan"] };
-export const mitDaneben = (alle) => Object.fromEntries(Object.entries(ZUSATZ).filter(([id]) => alle[id]).map(([id, z]) => { const L = alle[id]; return [id, { ...L, ...(GERN[id] ? { gern: [...new Set([...(L.gern || []), ...GERN[id]])] } : {}), leser(x) { return z(x, (y) => L.leser.call(L, y)); } }]; }));
+let alleLeser = null;
+const GERN = { "unt-f6": ["unterkunft"], "plan-f9": ["projekteListe"], "unt-f22": [], "unt-f10": ["projekteListe", "plan"], "fg-f1": ["unterkunft", "plan"] };
+export const mitDaneben = (alle) => (alleLeser = alle, Object.fromEntries(Object.entries(ZUSATZ).filter(([id]) => alle[id]).map(([id, z]) => { const L = alle[id]; return [id, { ...L, ...(GERN[id] ? { gern: [...new Set([...(L.gern || []), ...GERN[id]])] } : {}), leser(x) { return z(x, (y) => L.leser.call(L, y)); } }]; })));

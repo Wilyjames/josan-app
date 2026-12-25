@@ -21,7 +21,7 @@ describe("M.4 : la meilleure combinaison, cherchée seule", () => {
   });
   it("une personne inscrite est déjà absente : trouvée sans question, avec un geste que la main sait faire", () => {
     const e = E(krank), avant = JSON.stringify(e), w = wocheHolen(e);
-    expect(schonAusgefallen(w.welt, w.jetzt)).toEqual([{ id: "da1", art: "ausfall", personId: "p3", von: MI, bis: MI, schichtId: SUED }]);
+    expect(schonAusgefallen(w.welt, w.jetzt)).toEqual([{ id: "da1", art: "ausfall", personId: "p3", von: MI, bis: MI, schichtId: SUED, gelesen: true }]);
     const r = vorschlagen(e);
     expect(r.lage.danach.minutenOffen).toBe(900);
     expect(r.optionen[0]).toMatchObject({ minutenGerettet: 900, minutenOffen: 0 });

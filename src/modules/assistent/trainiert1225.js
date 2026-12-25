@@ -25,7 +25,8 @@ export function trainiertLaden() {
 }
 /** MA-1 25.12 : eine Frage liest Wily als « ⇢Nummer gesagter Satz » (nichts geht verloren) ; der Mensch sieht den sauberen Satz. */
 const SAGBAR = new Map(); const merke = (x) => { if (x && x.ruf && x.ruf !== x.satz) { if (SAGBAR.size > 300) SAGBAR.clear(); SAGBAR.set(x.ruf, x.satz); } return x; };
-export const sagbar = (satz) => SAGBAR.get(satz) || satz;
+/** Was der Mensch sieht : nie die Nummer « ⇢g:… », auch wenn der saubere Satz nicht mehr bekannt ist. */
+export const sagbar = (satz) => SAGBAR.get(satz) || String(satz == null ? "" : satz).replace(/^⇢\S+\s+/u, "");
 /** Nur für Prüfungen. */
 /** Durch welche Tür : zuerst Nummer und gesagter Satz ; findet Wily darin einen falschen Namen, der saubere Satz. */
 const durch = (x, lies) => { const t = lies(x.ruf || x.satz); if (t || !x.ruf) return { ...x, tuer: t }; const u = lies(x.satz); return u ? { ...x, ruf: undefined, tuer: u } : { ...x, tuer: null }; };
@@ -96,8 +97,10 @@ export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = nu
     if (!hatInhalt(t) && !(!drole && k[0].sicher >= 0.9)) return null; const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, passt: passt(x, t) })).filter((x) => x.passt !== "nein" && !(x.id === "ma_urlaub" && !FREI.test(t))).map((x) => durch(x, lies)).filter((x) => x.tuer), a = gut[0]; if (!a || a.tuer !== "ja" || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null;
     const R = (x) => x.ruf || x.satz, regel = h ? gut.find((x) => x !== a && leser.gleich(x.id, h)) : null; merke(a); merke(regel);
     const nurBrief = !!zeichen && /^g:Nachricht an (?:das Büro|die Disposition)$/u.test(h) && !/schreib|sag|nachricht|büro|dispo|bescheid|richt|leitung/iu.test(t);   // App des Mitarbeiters : aus einem Satz, den keine Regel kannte, wurde nur ein Brief ans Büro
-    const vor = a.sicher - (k[1] ? k[1].sicher : 0); if ((ohneRecht && a.art === "frage" ? a.sicher >= 0.6 && vor >= 0.4 : a.sicher >= (nurBrief ? 0.55 : SICHER(a)) && vor >= 0.2) && !a.verliert && a.passt === "ja" && a.id !== "ma-f10" && !verliertFilter(a.satz, t) && !(a.art === "frage" && zweiFragen(t)) && !(EHRLICH.test(a.id) && a.sicher < 0.95)) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
-    const karteDa = /^(?:g:|auftrag$|ohne:)/u.test(h || "") || (h && !/^(?:offen$|unterwegs$|wissen:|\p{L}+-f\d+$|recht:)/u.test(h)), [ab, abst] = karteDa ? LATTE.stattKarte : LATTE.stattAntwort;
+    const karteDa = /^(?:g:|auftrag$|ohne:)/u.test(h || "") || (h && !/^(?:offen$|unterwegs$|wissen:|\p{L}+-f\d+$|recht:)/u.test(h));
+    const nurAuskunft = a.art === "frage" && karteDa && h !== "auftrag" && !nurBrief && bittet;   // Z0 25.12 : eine Auskunft nimmt der Karte einer Regel nie den Platz ; wer etwas zu tun gibt, behält sie
+    const vor = a.sicher - (k[1] ? k[1].sicher : 0); if ((ohneRecht && a.art === "frage" ? a.sicher >= 0.6 && vor >= 0.4 : a.sicher >= (nurBrief ? 0.55 : SICHER(a)) && vor >= 0.2) && !nurAuskunft && !a.verliert && a.passt === "ja" && a.id !== "ma-f10" && !verliertFilter(a.satz, t) && !(a.art === "frage" && zweiFragen(t)) && !(EHRLICH.test(a.id) && a.sicher < 0.95)) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
+    const [ab, abst] = karteDa ? LATTE.stattKarte : LATTE.stattAntwort;
     if (a.art === "auftrag" && a.ruf && bittet && a.passt === "ja" && a.sicher >= ab && vor >= abst) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
     if (a.art === "frage" && a.ruf && !bittet && a.passt === "ja" && !a.verliert && !zweiFragen(t)) { const [f, fa] = karteDa ? FRAGEN.stattKarte : /^wissen:/u.test(h || "") && h !== "wissen:frage_nah" ? FRAGEN.stattWissen : !h || /^(?:offen|unterwegs|wissen:frage_nah)$/u.test(h) ? FRAGEN.stattNichts : [2, 0]; if (a.sicher >= f && vor >= fa) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) }; }
     if (a.art === "auftrag" && a.ruf && bittet) { const mehr = gut.filter((x) => x !== a && x !== regel && x.tuer === "ja" && x.sicher >= 0.08); mehr.forEach(merke); return { oder: [a, ...mehr].slice(0, 3).map(R), ...(a.sicher < 0.5 ? { schwach: true } : {}) }; }

@@ -23,7 +23,7 @@ const eine = (satz, o) => { const { personen, mehrdeutig } = personenImSatz(satz
 const spanne = (v) => (v.von === v.bis ? anzeigeTag(v.von) : `${anzeigeTag(v.von)} bis ${anzeigeTag(v.bis)}`);
 const wissen = (o, q) => (o.welt && o.welt.wissen ? o.welt.wissen[q] : null) || null;
 const profil = (o) => ({ profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null });
-const montag = (iso) => { let mo = iso; while (new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1); return mo; };
+const montag = (iso) => { let mo = iso; while (mo && new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1); return mo; };
 const kwVon = (iso) => isoWeek(new Date(`${iso}T12:00:00Z`));
 /** Le lundi de la semaine dite ; sans semaine : celle d'aujourd'hui. Une KW déjà passée est la dernière qui portait ce numéro si `zurueck`. */
 function wocheVon(kopf, jetzt, zurueck = false) {

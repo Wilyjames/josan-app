@@ -27,3 +27,7 @@ describe("die Wache hält keine Karte auf, die stimmt", () => {
   it("eine andere Zahl bleibt aufgehalten", () => expect(halt("melde 7 Helme als fehlend", karte("Material melden", [["Menge", "5 Helme"]]))).toBeTruthy());
   it("« 1 man » steht als « einen Mann » da", () => expect(halt("brauch noch 1 man für morgen", karte("Person anfordern", [["Bedarf", "einen Mann, morgen"]]))).toBeFalsy());
 });
+describe("was die App für den Mitarbeiter nicht führt, sagt sie zur gefragten Sache", () => {
+  const sagt = (s) => lies(`⇢ma-f90 ${s}`, "mitarbeiter").voll;
+  it.each([["mit welcher Frist kann ich eigentlich kündigen", /Kündigungsfrist/u], ["was zahlt die Firma an Verpflegungspauschale", /Verpflegung/u], ["wie lange muss ich zwischen zwei schichten ruhen", /11 Stunden/u], ["bis wann muss das Attest bei euch sein", /Krankheitstag|Bescheinigung/u], ["brettma", /Schwarze Brett/u]])("%s", (s, re) => expect(sagt(s)).toMatch(re));
+});

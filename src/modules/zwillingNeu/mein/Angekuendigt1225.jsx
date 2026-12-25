@@ -13,7 +13,7 @@ import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";
 import { AUFTRAG_PORTEN, neinSagen } from "../../../lib/vernetzung/ausfuehren.js";
 import { ABLAUF_DOMAENE } from "../../../lib/vernetzung/domaenen.gen.js";
 import { gesteVon } from "../../../lib/vernetzung/gesten.js";
-import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
+import { wirkungLaden } from "../../../lib/vernetzung/lauf.js"; import { darfLohn } from "../../../lib/vernetzung/wirkung/paieMonat1223.js";
 import { WORTE } from "../../../lib/vernetzung/wirkung/tuerenWorte1225.js";
 import { PLANSPIEL_LEITUNG } from "../../planspiel1215/host/schalter.js";
 import { zustandAbonnieren } from "../../zwillingZustand/zustand.js";
@@ -65,7 +65,7 @@ function Live({ profil, huelle, onStand = null, onEinspruch = null, vorn = VORN,
   const lesen = useCallback(() => (lauf.current = lauf.current.then(async () => { let l; try { l = await porten.lesen(); } catch { l = null; } await nehmen(l); }, () => {})), [porten, nehmen]);
   useEffect(() => { da.current = true; const halt = imLeerlauf(() => { if (da.current) lesen(); }); return () => { da.current = false; if (typeof halt === "function") halt(); }; }, [lesen]);
   useEffect(() => { let t = null; const ab = porten.abonnieren(() => { clearTimeout(t); t = setTimeout(() => { if (da.current) lesen(); }, DANACH_MS); }); return () => { clearTimeout(t); ab(); }; }, [porten, lesen]);
-  const leitung = leitungVon(profil), offen = useMemo(() => (roh == null ? roh : angekuendigtVon(roh, { profil, leitung, jetzt: nun, gesteVon, domaeneVon, ...neben })), [roh, neben, nun, profil, leitung]);
+  const leitung = leitungVon(profil), offen = useMemo(() => (roh == null ? roh : angekuendigtVon(roh, { profil, leitung, jetzt: nun, gesteVon, domaeneVon, lohn: darfLohn(), ...neben })), [roh, neben, nun, profil, leitung]);
   const fertig = useMemo(() => Object.values(antworten).filter((x) => x.stand !== "nein").map((x) => x.z), [antworten]), staende = useMemo(() => Object.fromEntries(Object.entries(antworten).map(([id, x]) => [id, x.stand])), [antworten]);
   const zeilen = useMemo(() => (offen == null && !fertig.length ? offen : [...(offen || []).filter((z) => !fertig.some((f) => f.id === z.id)), ...fertig].sort((a, b) => a.bis - b.bis || String(a.id).localeCompare(String(b.id)))), [offen, fertig]);
   const ende = naechstesEnde(offen);

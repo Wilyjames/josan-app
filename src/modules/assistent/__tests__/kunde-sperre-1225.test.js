@@ -6,7 +6,7 @@ vi.mock("../../../data/backendFlag.js", async (o) => ({ ...(await o()), readFrom
 vi.mock("../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) }, from: () => ({ select: () => ({ data: [], error: null }) }) } }));
 schalterLeserSetzen(() => KARTE);
 const { MEM, setDemo } = await import("../../../lib/storage.js"); const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../handelnBuero.js"); const { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../../lib/assistent/auftragLauf.js");
-const { kundeFuer, kundeSperreText, PERIODIZITAETEN } = await import("../../../lib/kunden.js"); const { projekteRepository } = await import("../../projekte/repository.js"); const { normSd } = await import("../../../lib/lohn.js"); const { mundAmt } = await import("../voll1224/mundAmt1225.js");
+const { kundeFuer, kundeSperreText, PERIODIZITAETEN } = await import("../../../lib/kunden.js"); const { projekteRepository } = await import("../../projekte/repository.js"); const { mundFrueh } = await import("../unterwegs.js"); const { normSd } = await import("../../../lib/lohn.js"); const { mundAmt } = await import("../voll1224/mundAmt1225.js");
 const JETZT = new Date(), MA = [{ id: "m1", name: "Alba Testmann" }, { id: "m2", name: "Joris Fernbach", notfallName: "Bruder", notfallTel: "+491700000000" }], SD = () => ({ mitarbeiter: MA.map((m) => ({ ...m })), kunden: ["Kunde Eins", "Kunde Zwei"], kundenStammdaten: [{ name: "Kunde Zwei", periodizitaet: PERIODIZITAETEN[1] }] });
 const welt = () => ({ file: {}, wissen: {}, data: { stammdaten: MEM["app:stammdaten"], weeks: [] } }), K = (drole) => ({ drole, person: { name: "Vera Beispiel" } });
 const karte = (satz, drole) => { const w = welt(), b = bueroBefehl(satz, { welt: w, kontext: K(drole), jetzt: JETZT }); return b && b.buero ? bueroLesen(b, { welt: w, kontext: K(drole), jetzt: JETZT, lesen: {} }) : b; };
@@ -36,11 +36,16 @@ it("Notfallkontakt : ein Profil ohne dieses Recht bekommt keinen Auftrag und sie
 });
 const satz = (roh, drole) => { const r = mundAmt(roh, { welt: welt(), kontext: K(drole), jetzt: JETZT }); return typeof r === "string" ? r : r && (r.satz || r.kopf); };
 it("Alltagssätze werden der richtige Auftrag", () => {
-  expect(satz("sperr mir da Kunde Zwei für neie Aufträg bis der zahlt", "chefin")).toBe("Sperr Kunde Zwei für neue Aufträge: bis die offenen Rechnungen bezahlt sind");
+  expect(satz("sperr mir da Kunde Zwei für neie Aufträg bis der zahlt", "chefin")).toBe("Sperr den Kunden Zwei für neue Aufträge: bis die offenen Rechnungen bezahlt sind");
   expect(satz("Sperr Kunde Zwei für neue Aufträge: Rechnungen offen", "chefin")).toBeFalsy();
   expect(satz("Trag bei Alba Testmann den Notfallkontakt ein: Mia Muster, 0170 0000001", "verwaltung")).toBeFalsy();
 });
 it("die Regeln eines Kunden überleben jedes Speichern der Stammdaten", () => {
   const k = { name: "Kunde Zwei", lnwMitIstzeiten: true, lnwUezAb: 9, sperreSeit: "2026-12-25", sperreGrund: "offen" }, n = normSd({ ...SD(), kundenStammdaten: [k, { name: "Kunde Eins" }] }).kundenStammdaten;
   expect(n[0]).toMatchObject(k); expect(Object.keys(n[1])).not.toContain("sperreSeit"); expect(normSd(normSd({ ...SD(), kundenStammdaten: [k] })).kundenStammdaten[0]).toMatchObject(k);
+});
+it("ein Satz mit « und » wird ganz gelesen, bevor ihn jemand teilt ; ein Notfall geht vor", () => {
+  const o = { welt: welt(), kontext: K("lohn"), jetzt: JETZT, faden: [] };
+  expect((mundFrueh(["zeig mr wer no koine stonda hot ond schick dene glei a erinnerung"], o) || {}).satz).toMatch(/^Fordere die Ist-Zeiten/u);
+  expect(mundFrueh(["Joris ist vom Zug erfasst und blutet"], o)).toBeNull(); expect(mundFrueh(["zeig mir wer keine stunden hat und schick denen eine erinnerung"], { ...o, kontext: K("mitarbeiter") })).toBeNull();
 });
