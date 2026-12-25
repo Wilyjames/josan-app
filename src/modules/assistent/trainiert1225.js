@@ -62,10 +62,10 @@ const NOTFALL = /unfall|verletz|blut|112|notarzt|krankenwagen|rettung|bewusstlos
 /** `heute()` → die Klasse, die Wily ohne das Modell läse (« g:po_ein », « plan-f1 », …), oder null, wenn er nichts versteht. */
 export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = null, heute, lies, zeichen = null }) {
   const t = String(roh || "").trim(); if (!(drole || zeichen) || !trainiertAn() || t.startsWith("⇢") || t.split(/\s+/u).length < 3 || NOTFALL.test(t)) return null; if (!leser || typeof leser.klassen !== "function") { trainiertLaden(); return null; }
-  let l, k; try { k = leser.klassen(t, { drole, woerter }); if (!k.length || k[0].id === "nix" || k[0].sicher < 0.3) return null; const h = zeichen ? zeichen(t) : heute(); if (!h || leser.gleich(h, k[0].id)) return null; l = leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), dazu: zeichen ? null : h });
+  let l, k; try { k = leser.klassen(t, { drole, woerter }); if (!k.length || k[0].id === "nix" || k[0].sicher < 0.2) return null; const h = zeichen ? zeichen(t) : heute(); if (!h || leser.gleich(h, k[0].id)) return null; l = leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), dazu: zeichen ? null : h });
     const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, tuer: lies(x.ruf || x.satz) })).filter((x) => x.tuer), a = gut[0]; if (!a || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null; gut.forEach(merke); const R = (x) => x.ruf || x.satz;
     if (a.sicher >= 0.8 && a.sicher - (k[1] ? k[1].sicher : 0) >= 0.2) return a.tuer === "ja" ? { satz: R(a) } : null; if (zeichen) return null;
-    if (!gut.some((x) => leser.gleich(x.id, h))) return null;   // die Lesart der Regeln hat keinen Knopf : dann bleibt sie
-    const w = gut.filter((x) => x.tuer === "ja" && (x.sicher >= 0.08 || leser.gleich(x.id, h))).map(R); return w.length > 1 ? { auswahl: w } : null;
+    if (!gut.some((x) => leser.gleich(x.id, h)) && (h === "unterwegs" || a.sicher < 0.3)) return null;   // die Lesart der Regeln hat keinen Knopf : sie bleibt nur, wenn das Modell sehr unsicher ist oder Wily schon nachfragt
+    const w = gut.filter((x) => x.tuer === "ja" && (x.sicher >= 0.08 || leser.gleich(x.id, h))).map(R); return w.length ? { auswahl: w } : null;
   } catch { return null; }
 }

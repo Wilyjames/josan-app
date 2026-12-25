@@ -19,7 +19,7 @@ const FALL = `(?:(?:hin|runter|herunter|herab|hinab|rein|ab|um|nieder|raus|aus|n
 const SCHNITT = `(?:auf|rein|ein|ab|ver|va|vo)?${G}(?:schnitten|schnittn|schnitta|schniddn|schnidde|schnidden|schnitt|saegt|sagt|hackt|bohrt|stochen|stocha|ritzt|schlitzt|spiesst)`;
 const KLEMMT = `(?:ein|fest|ab)?${G}(?:klemmt|quetscht|zwickt)|zerquetscht|zerdruckt|erdruckt|begraben|verschuttet|uberfahren|uberrollt|angefahren|z[ua]m+(?:en)?g(?:e)?fahr(?:en|n)|umgefahren`;
 const BRAND = "(?:ver|va)(?:brannt|brennt|bruht|briaht|atzt|giftet)";
-const BRUCH = `(?:${G}(?:brochen|brocha|brocken|broche)|ver(?:staucht|dreht|renkt)|ausgekugelt|ausgerenkt|um${G}knickt|um${G}knackst|angeknackst|aufgeplatzt|aufgerissen|aufgeschurft|zertrummert|abgetrennt|abgerissen|amputiert|abg?(?:e)?sagt|ab)`;
+const BRUCH = `(?:${G}(?:brochen|brocha|brocken|broche)|ver(?:staucht|dreht|renkt)|ausgekugelt|ausgerenkt|um${G}knickt|um${G}knackst|angeknackst|aufgeplatzt|aufgerissen|aufgeschurft|zertrummert|abgetrennt|abgerissen|amputiert|abg?(?:e)?sagt|ab(?!\\s+(?:\\d|heute|morgen|ubermorgen|sofort|jetzt|wann|dem|der|nachste\\w*|mitte|anfang|ende|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember)))`;
 
 /** Allein genug : das sagt niemand von einem Ding. */
 const SICHER = R("\\b(?:bewusst?los|bewussts?los|ohnmacht\\w*|leblos|reglos|regungslos|verblutet?|blutet|blute|bluten|blutend|bluadt?|bluat|bluatet|blut|blud|blutige?[rns]?|platzwunde|schnittwunde|wunde|reanimier\\w*|wiederbeleb\\w*|herzmassage|herzinfarkt|herzstillstand|schlaganfall|krampfanfall|krampft|epilep\\w*|hitzschlag|sonnenstich|kreislaufkollaps|schwer\\s*verletzt\\w*|schwerverletzt\\w*|verungluckt|stromschlag|strom\\s+schlag|elektrisiert|",
@@ -68,7 +68,7 @@ function klausel(f, namen) {
   if (SICHER.test(f)) return ding1 && /\bluft\b|\bkrampft\b/u.test(f) ? 0 : 2;
   if (STROM.test(f) && !KEIN_STROMSCHLAG.test(f) && !ding1 && /\b(?:strom|spannung|volt|leitung|oberleitung|fahrleitung|stromkabel|gewischt|gwischt|gwischd|schlag)\b/u.test(f)) return 2;
   // ein Mensch : gefallen, geklemmt, getroffen, geschnitten, verbrannt
-  const gefallen = !/\bfall\w*\b.*\baus\b/u.test(f) && W(FALL).test(f) && !GEFAELLT.test(f) && !/\b(?:ausgefallen|aufgefallen|eingefallen|entfallen|(?:plan|liste|system)\s+(?:raus\s*)?gefallen|weggefallen)\b/u.test(f);
+  const gefallen = !/\bfall\w*\b.*\baus\b/u.test(f) && W(FALL).test(f.replace(/\b(?:aus|auf|ein)fall\w*/gu, " ")) && !GEFAELLT.test(f) && !/\b(?:ausgefallen|aufgefallen|eingefallen|entfallen|(?:plan|liste|system)\s+(?:raus\s*)?gefallen|weggefallen)\b/u.test(f);
   if (gefallen) { if (/\b(?:urlaub|heimat|nachhause|flugzeug)\b/u.test(f)) return 0; if (mensch && !ding1) return 2; if (ding1 && !/\b(?:drunter|darunter|drin)\b/u.test(f)) return 0; if (unbekannt && /\b(?:von|vom|runter|ins|in|treppe|leiter)\b/u.test(f)) return 2; return ding && !/\b(?:von|vom)\b/u.test(f) ? 0 : /\b(?:vom|von)\s+(?:der\s+|einer\s+|dem\s+)?(?:leiter|gerust|dach|bagger|treppe|mast|kran|lkw|wagen|bus|boschung)\b|\bausgerutscht\b/u.test(f) ? 2 : 1; }
   if (R("\\b", LIEGT, "\\b").test(f) && R("\\b", BODEN, "\\b").test(f)) return mensch && !ding1 ? 2 : ding1 || ding ? (/\b(?:drunter|darunter)\b/u.test(f) && mensch ? 2 : 0) : 1;
   if (mensch && !ding1 && R("\\b", LIEGT, "\\s+(?:nur\\s+|einfach\\s+)?(?:da|hier)\\b|\\bsagt\\s+(?:nix|nichts)\\s+mehr\\b").test(f)) return 1;

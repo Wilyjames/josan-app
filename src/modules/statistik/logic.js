@@ -1131,13 +1131,13 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     // part — un montant écarté doit rester visible, jamais s'évaporer.
     const basisKp = kp && kp.satzAb ? satzBasisImFenster(einsaetze, kp.satzAb, kp.satzBis, lohnBy) : satzBasis;   // ST-06
     if (kp && kp.satzAb && kp.id != null) satzJe[kp.id] = basisKp;   // ST-06 : l'Inventar relit la même base (res.basis.jeSatz)
-    if (eff.nichtUmlegen) { const g = positionBetragCt(kp, basisKp); nichtUmgelegtCt += g; if (g) gemein.push({ id: kp.id, betrag: eur2(g), label: kostenPositionLabel(kp) }); continue; }
+    if (eff.nichtUmlegen) { const g = positionBetragCt(kp, basisKp); nichtUmgelegtCt += g; if (g) gemein.push({ id: kp.id, betrag: eur2(g), label: kostenPositionLabel(kp), posten: defizitPosten(kp.kategorie, kp.kategorieFrei) }); continue; }
     const betragCt = positionBetragCt(kp, basisKp);
     // §C.4 / Regel 8 : une affectation directe SANS cible fiable ne se
     // répartit pas en douce — elle attend, visible, dans la file de contrôle.
     if (eff.offen && !eff.baustelle) {
       offenCt += betragCt;
-      pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: "nicht_zugeordnet" });
+      pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), posten: defizitPosten(kp.kategorie, kp.kategorieFrei), schluessel: "nicht_zugeordnet" });
       continue;
     }
     // Répartition d'un coût sur PLUSIEURS Baustellen (Wortlaut 19.07, sehr wichtig) :
@@ -1202,7 +1202,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
             if (!bs.has(k)) bs.set(k, leereZeile(k));
             bucheKostenPosition(bs.get(k), kp.kategorie, teile[i], kp);
           });
-          pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: schl });
+          pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), posten: defizitPosten(kp.kategorie, kp.kategorieFrei), schluessel: schl });
           continue;
         }
       }
@@ -1229,7 +1229,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
       // que l'humain a choisi — sinon il relit une clé que personne n'a posée et
       // croit son réglage appliqué. Le pool réellement servi reste lisible dans
       // `pauschal.proKopfTag`.
-      pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp),
+      pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), posten: defizitPosten(kp.kategorie, kp.kategorieFrei),
         schluessel: w === "pauschal_umsatz" ? "umsatzanteil"
           : w === "pauschal_schichten" ? "schichtenanteil"
             : w === "pauschal_gleich" ? "gleichverteilung"
