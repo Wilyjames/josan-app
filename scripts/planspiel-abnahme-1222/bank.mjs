@@ -30,18 +30,20 @@ const TMP = path.resolve(process.env.BANK_TMP || "/tmp/planspiel-abnahme");
 const log = (s) => console.error(`[bank] ${s}`);
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".wasm": "application/wasm", ".pdf": "application/pdf" };
 
+const SPUR = `, plugins: [...(c.plugins || []), { name: "bank-spur", enforce: "pre", transform: (code, id) => (/\\/src\\/.*\\.jsx?$/.test(id) && code.includes("componentDidCatch(") ? { code: code.replace(/componentDidCatch\\(\\s*(\\w*)[^)]*\\)\\s*\\{/g, (_, a) => "componentDidCatch(" + (a || "__f") + ", __i) { (window.__grenzen ||= []).push({ ort: location.pathname, text: String((" + (a || "__f") + " && " + (a || "__f") + ".message) || " + (a || "__f") + "), stapel: String((" + (a || "__f") + " && " + (a || "__f") + ".stack) || \\"\\"), teile: String((__i && __i.componentStack) || \\"\\") });"), map: null } : null) }]`;
 /** Le build de l'arbre, sur le faux hôte de staging. Refait si le commit ou les fichiers de src ont changé. */
 /** zusatz : du code ajouté à la fin de src/main.jsx dans CE build seulement (rien n'est écrit dans l'arbre) ; sert aux mesures. */
-export function appBauen({ dist = path.join(TMP, "dist"), neu = false, zusatz = "" } = {}) {
+export function appBauen({ dist = path.join(TMP, "dist"), neu = false, zusatz = "", spur = false, karten = false } = {}) {   // spur : chaque filet de React dit aussi l'erreur et l'endroit (window.__grenzen) ; karten : avec les cartes des sources (40 s de plus) ; sert à scripts/vor-der-pose
   const git = (...a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
-  const stand = crypto.createHash("sha1").update(git("rev-parse", "HEAD:src") + git("rev-parse", "HEAD:docs/planspiel-1215") + git("diff", "HEAD", "--", "src", "docs/planspiel-1215", "index.html", "public") + git("status", "--porcelain", "--", "src", "docs/planspiel-1215") + zusatz).digest("hex");
+  const stand = crypto.createHash("sha1").update(git("rev-parse", "HEAD:src") + git("rev-parse", "HEAD:docs/planspiel-1215") + git("diff", "HEAD", "--", "src", "docs/planspiel-1215", "index.html", "public") + git("status", "--porcelain", "--", "src", "docs/planspiel-1215") + zusatz + (spur ? "spur3" : "") + (karten ? "karten" : "")).digest("hex");
   const marke = path.join(path.dirname(dist), path.basename(dist) + ".stand");
   if (!neu && fs.existsSync(path.join(dist, "index.html")) && fs.existsSync(marke) && fs.readFileSync(marke, "utf8") === stand) return dist;
   log("vite build → " + dist);
   fs.mkdirSync(path.dirname(dist), { recursive: true });
   const cfg = path.join(path.dirname(dist), path.basename(dist) + ".vite.mjs");
-  fs.writeFileSync(cfg, `import basis from ${JSON.stringify(path.join(WURZEL, "vite.config.js"))};\nexport default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; const zusatz = ${JSON.stringify(zusatz)}; return { ...c, cacheDir: ${JSON.stringify(dist + ".cache")}, ...(zusatz ? { plugins: [...(c.plugins || []), { name: "bank-zusatz", enforce: "pre", transform: (code, id) => (/\\/src\\/main\\.jsx$/.test(id) ? { code: code + "\\n" + zusatz, map: null } : null) }] } : {}) }; };\n`);
-  execFileSync("npx", ["vite", "build", "--config", cfg, "--outDir", dist, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
+  fs.writeFileSync(cfg, `import basis from ${JSON.stringify(path.join(WURZEL, "vite.config.js"))};\nexport default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; const zusatz = ${JSON.stringify(zusatz)}; return { ...c, cacheDir: ${JSON.stringify(dist + ".cache")}, ...(zusatz ? { plugins: [...(c.plugins || []), { name: "bank-zusatz", enforce: "pre", transform: (code, id) => (/\\/src\\/main\\.jsx$/.test(id) ? { code: code + "\\n" + zusatz, map: null } : null) }] } : {})${karten ? ', build: { ...c.build, sourcemap: "hidden" }' : ""}${spur ? SPUR : ""} }; };\n`);
+  execFileSync("npx", ["vite", "build", "--config", cfg, "--outDir", dist, "--emptyOutDir"], { cwd: WURZEL, maxBuffer: 1 << 28, stdio: ["ignore", "ignore", spur ? "pipe" : "inherit"],   // spur : les avis du build se taisent, une panne les garde dans son message
+   
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^MODE$|^VITE_/.test(k))), NODE_ENV: "production",
       VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
       VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_ANON_KEY: "bidon" } });

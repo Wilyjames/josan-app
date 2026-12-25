@@ -7,7 +7,9 @@
 ## Ce que la clé AN change
 
 - Quatorze lectures répétées (faits, « Mein Zwilling », plan des semaines, listes de réglages) passent par la porte `nur_neues_lesen_1225` avec l'empreinte de la dernière réponse. Le serveur refait la même lecture, avec les droits de l'appelant ; si le contenu est le même, il répond seulement « pareil ».
-- Rien pendant les 45 premières secondes : l'ouverture garde son chemin.
+- Pendant les 45 premières secondes, l'ouverture garde son chemin, sauf quatre lectures (25.12., lot « ouverture ») :
+  - la file (`zwilling_fakten_lesen`) et « Mein Zwilling », relues plusieurs fois mot pour mot ;
+  - la carte des clés (`app_config`) et la table des droits (`role_permissions`). Leur dernière réponse reste sur l'appareil (IndexedDB, par compte, effacée à la sortie). Elle ne sert que si le serveur vient de nommer la même empreinte : une clé ou un droit changé arrive donc aussi vite qu'avant. La valeur de cette clé-ci, lue la dernière fois, est retenue sur l'appareil (`GEMERKTE_SCHALTER`) : elle agit dès la deuxième ouverture.
 
 ## Ce que la clé ne change pas
 

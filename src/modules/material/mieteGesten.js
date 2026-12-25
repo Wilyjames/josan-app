@@ -106,8 +106,8 @@ export async function rueckgabeBestaetigenGeste({ m, datum, notiz = "", mat, wer
 }
 
 /** Une question avec motif obligatoire, puis la porte. Exporté pour le banc. */
-export async function mitGrundGeste({ titel, text, okLabel, gefahr = false, tun, fragen = frage, toast = null, erfolg }) {
-  const r = await fragen({ titel, text, okLabel, gefahr, eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true } });
+export async function mitGrundGeste({ titel, text, okLabel, gefahr = false, tun, fragen = frage, toast = null, erfolg, folgen = null }) {
+  const r = await fragen({ titel, text, okLabel, gefahr, ...(folgen ? { folgen } : {}), eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true } });
   if (!r || !r.ok || !clean(r.text)) return false;
   try { await tun(clean(r.text)); toast && toast(erfolg, "ok"); return true; }
   catch (e) { toast && toast(tt(e.message), "err"); return false; }
