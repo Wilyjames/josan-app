@@ -28,6 +28,24 @@ const RUECK = (u) => [
   { ...MT, id: `${u}-rueckgabe-ablehnen`, kurz: "Ablehnen", ursache: u, passt: art("rueckgabe"), haupt: false, einzeln: true, porte: "rsRueckgabeAblehnen", eingabe: text("Grund", "Die Menge stimmt nicht"), knopf: (n) => n1(n, "Rückgabe ablehnen", (z) => `${z} Rückgaben ablehnen`), wirkung: satz("Das Material zählt weiter bei der Person. Sie bekommt den Grund als Nachricht.") },
 ];
 
+/** Defekt oder als verloren gemeldet ; die Seite legt beides auch unter « Entscheiden ». */
+const DEFEKT = (u) => { const v = u === "defekt" ? "defekt-" : `${u}-defekt-`; return [
+  { ...MT, id: `${v}repariert`, ursache: u, passt: art("defekt"), haupt: true, einzeln: true, porte: "rsRepariert", kurz: "Repariert", knopf: (n) => n1(n, "Als repariert eintragen", (z) => `${z} Artikel als repariert eintragen`), wirkung: satz("Die defekte Menge ist wieder verfügbar.") },
+  { ...MT, id: `${v}weg`, ursache: u, passt: art("defekt"), haupt: false, einzeln: true, porte: "rsAusbuchen", kurz: "Ausbuchen", knopf: (n) => n1(n, "Defekte Menge ausbuchen", (z) => `Defekte Menge von ${z} Artikeln ausbuchen`), wirkung: satz("Lohnt keine Reparatur: Die defekte Menge kommt aus dem Bestand.") },
+  { ...MT, id: `${v}ersetzen`, aufgabe: true, kurz: "Ersatz vormerken", ursache: u, passt: art("defekt"), haupt: false, einzeln: true, porte: "rsBestellAufgabe", knopf: (n) => n1(n, "Ersatz vormerken", (z) => `Ersatz für ${z} Artikel vormerken`), wirkung: satz("Legt eine Aufgabe für das Material an, mit der defekten Menge. Beim Händler bestellt die App nicht selbst.") },
+  { ...MT, id: `${v}verlust-buchen`, ursache: u, passt: art("verlust"), haupt: true, einzeln: true, porte: "rsVerlustUebernehmen", knopf: (n) => n1(n, "Verlust buchen", (z) => `${z} Verluste buchen`), wirkung: satz("Der Bestand wird um die gemeldete Menge kleiner. Die Meldung ist damit entschieden.") },
+  { ...MT, id: `${v}verlust-nein`, ursache: u, passt: art("verlust"), haupt: false, einzeln: true, porte: "rsVerlustAblehnen", eingabe: text("Grund", "Das Material ist wieder da"), kurz: "Ablehnen", knopf: (n) => n1(n, "Verlustmeldung ablehnen", (z) => `${z} Verlustmeldungen ablehnen`), wirkung: satz("Am Bestand ändert sich nichts. Die Person bekommt den Grund.") },
+]; };
+/** Eine Übergabe : noch ohne Antwort, oder nicht angekommen. Und ein Stück mit Nummer, das zweimal ausgegeben ist. */
+const WARTET = mit(["uebergabe"], /noch nicht bestätigt/u), NICHT_DA = mit(["uebergabe"], /nicht angekommen/u), REST = mit(["uebergabe"], /nicht angekommen|abgelehnt|Nur ein Teil/u);
+const UEBERGABE = (u) => { const K = { ...MT, ursache: u, einzeln: true }; return [
+  { ...K, id: `${u}-uebergabe-erinnern`, passt: WARTET, haupt: true, porte: "rsUebergabeErinnern", kurz: "Erinnern", knopf: (n) => n1(n, "Jetzt erinnern", (z) => `An ${z} Übergaben erinnern`), wirkung: satz("Wer das Material bekommen hat, bekommt eine Nachricht: Übergabe bitte bestätigen.") },
+  { ...K, id: `${u}-uebergabe-nicht`, passt: WARTET, haupt: false, nurEinzeln: true, porte: "rsUebergabeNicht", eingabe: text("Grund", "Die Übergabe hat nicht stattgefunden"), kurz: "Nicht erhalten", knopf: satz("Nicht angekommen"), wirkung: satz("Die Menge liegt danach wieder im Lager.") },
+  { ...K, id: `${u}-uebergabe-doch`, passt: NICHT_DA, haupt: true, porte: "rsUebergabeDoch", kurz: "Doch angekommen", knopf: (n) => n1(n, "Ist doch angekommen", (z) => `${z} sind doch angekommen`), wirkung: satz("Die Menge zählt wieder bei der Person. Sie bestätigt die Übergabe danach selbst.") },
+  { ...K, id: `${u}-uebergabe-neu`, passt: REST, kann: "rsUebergabeNeuKann", haupt: true, porte: "rsUebergabeNeu", kurz: "Neu ausgeben", knopf: (n) => n1(n, "Fehlende Menge neu ausgeben", (z) => `Bei ${z} Übergaben die fehlende Menge neu ausgeben`), wirkung: satz("Bucht noch einmal aus dem Lager aus, was die Person nicht bekommen hat.") },
+  { ...K, id: `${u}-stueck-storno`, passt: art("stueckdoppelt"), kann: "rsStueckKann", haupt: true, porte: "rsStueckStorno", kurz: "Stornieren", knopf: (n) => n1(n, "Letzte Ausgabe stornieren", (z) => `Bei ${z} Stücken die letzte Ausgabe stornieren`), wirkung: satz("Die letzte Ausgabe dieses Stücks gilt nicht mehr. Es steht danach nur noch dort, wo es vorher war.") },
+]; };
+
 /** « Alba Testmann braucht ein Fahrzeug » : dieselbe Kennung `anfrage:<id>` wie eine Tankanfrage, aber eine Anfrage an den Fuhrpark. Der Name der Zeile unterscheidet sie. */
 const WUNSCH = (d) => art("anfrage")(d) && /\sbraucht\s/u.test(txt(d.name));
 const WAGEN = (u) => { const K = { ...FP, ursache: u, passt: WUNSCH, einzeln: true }; return [
@@ -70,6 +88,7 @@ export const LOESUNGEN = Object.freeze([
 
   // --- Fahrzeug : TÜV, Versicherung, Werkstatt, Führerschein des Fahrers
   { ...FP, id: "fahrzeug-tuev", ursache: "fahrzeug", passt: mit(FZ, TUEV), haupt: true, einzeln: true, nurEinzeln: true, porte: "rsTuev", eingabe: tag("TÜV gültig bis"), kurz: "TÜV eintragen", knopf: satz("Neuen TÜV eintragen"), wirkung: satz("Mit dem neuen Datum ist das Fahrzeug wieder frei zum Fahren.") },
+  { ...FP, id: "fahrzeug-tuev-aufgabe", aufgabe: true, ursache: "fahrzeug", passt: mit(FZ, TUEV), haupt: true, einzeln: true, porte: "rsTuevAufgabe", kurz: "Termin vormerken", knopf: (n) => n1(n, "TÜV-Termin vormerken", (z) => `${z} TÜV-Termine vormerken`), wirkung: satz("Der Fuhrpark bekommt eine Aufgabe mit jedem Kennzeichen und dem Tag, an dem der TÜV endet.") },
   { ...FP, id: "fahrzeug-versicherung", kurz: "Vertrag eintragen", ursache: "fahrzeug", passt: mit(FZ, POLICE), kann: "rsPoliceKann", haupt: true, einzeln: true, nurEinzeln: true, porte: "rsVersicherung", eingabe: [{ id: "bis", ...tag("Versichert bis") }, { id: "nummer", frei: true, ...text("Nummer, nur bei neuem Vertrag") }], knopf: satz("Versicherung eintragen"), wirkung: satz("Verlängert den Vertrag bis zu diesem Tag. Mit einer Nummer wird es ein neuer Vertrag.") },
   ...[["geben", ["Reparatur zur Freigabe vorlegen"], "Die Leitung sieht die Kosten und gibt die Reparatur frei. Zurücknehmen geht danach nur im Fuhrpark.", "rsReparaturGeben", { eingabe: { art: "zahl", wort: "Kosten der Reparatur in Euro" }, nurEinzeln: true, kurz: "Kosten vorlegen" }], ["bitten", ["Freigabe der Reparatur anfordern", "Reparaturen zur Freigabe anmahnen"], "Die Reparatur liegt schon bei der Leitung. Sie bekommt eine Aufgabe dazu.", "rsReparaturBitten", { kurz: "Freigabe anfordern" }], ["freigeben", ["Reparatur freigeben", "Reparaturen freigeben"], "Die Kosten sind damit genehmigt. Danach kann das Fahrzeug wieder bereit gemeldet werden.", "rsReparaturFrei", { kurz: "Freigeben" }]]
     .map(([w, wort, was, porte, mehr]) => ({ ...FP, id: `fahrzeug-reparatur-${w}`, ursache: "fahrzeug", wissen: "rsWissen", passt: (d) => weiss(d).reparatur === w, haupt: true, einzeln: true, porte, knopf: (n) => n1(n, wort[0], (z) => `${z} ${wort[1]}`), wirkung: satz(was), ...mehr })),
@@ -112,11 +131,10 @@ export const LOESUNGEN = Object.freeze([
   ...RUECK("rueckgabe"),
 
   // --- Defekt oder verloren
-  { ...MT, id: "defekt-repariert", ursache: "defekt", passt: art("defekt"), haupt: true, einzeln: true, porte: "rsRepariert", kurz: "Repariert", knopf: (n) => n1(n, "Als repariert eintragen", (z) => `${z} Artikel als repariert eintragen`), wirkung: satz("Die defekte Menge ist wieder verfügbar.") },
-  { ...MT, id: "defekt-weg", ursache: "defekt", passt: art("defekt"), haupt: false, einzeln: true, porte: "rsAusbuchen", kurz: "Ausbuchen", knopf: (n) => n1(n, "Defekte Menge ausbuchen", (z) => `Defekte Menge von ${z} Artikeln ausbuchen`), wirkung: satz("Lohnt keine Reparatur: Die defekte Menge kommt aus dem Bestand.") },
-  { ...MT, id: "defekt-ersetzen", aufgabe: true, kurz: "Ersatz vormerken", ursache: "defekt", passt: art("defekt"), haupt: false, einzeln: true, porte: "rsBestellAufgabe", knopf: (n) => n1(n, "Ersatz vormerken", (z) => `Ersatz für ${z} Artikel vormerken`), wirkung: satz("Legt eine Aufgabe für das Material an, mit der defekten Menge. Beim Händler bestellt die App nicht selbst.") },
-  { ...MT, id: "defekt-verlust-buchen", ursache: "defekt", passt: art("verlust"), haupt: true, einzeln: true, porte: "rsVerlustUebernehmen", knopf: (n) => n1(n, "Verlust buchen", (z) => `${z} Verluste buchen`), wirkung: satz("Der Bestand wird um die gemeldete Menge kleiner. Die Meldung ist damit entschieden.") },
-  { ...MT, id: "defekt-verlust-nein", ursache: "defekt", passt: art("verlust"), haupt: false, einzeln: true, porte: "rsVerlustAblehnen", eingabe: text("Grund", "Das Material ist wieder da"), kurz: "Ablehnen", knopf: (n) => n1(n, "Verlustmeldung ablehnen", (z) => `${z} Verlustmeldungen ablehnen`), wirkung: satz("Am Bestand ändert sich nichts. Die Person bekommt den Grund.") },
+  ...DEFEKT("defekt"), ...DEFEKT("ja"),
+
+  // --- Übergabe ohne Antwort, Rückgabe unter « Anderer Grund »
+  ...["uebergabe", "zusage", "anders", "lager"].flatMap(UEBERGABE), ...RUECK("anders"),
 
   // --- Frist kommt erst : TÜV und Führerschein
   { ...FP, id: "termin-tuev", ursache: "termin", passt: mit(FZ, TUEV), haupt: true, einzeln: true, nurEinzeln: true, porte: "rsTuev", eingabe: tag("TÜV gültig bis"), kurz: "TÜV eintragen", knopf: satz("Neuen TÜV eintragen"), wirkung: satz("Trägt das neue Datum am Fahrzeug ein.") },
