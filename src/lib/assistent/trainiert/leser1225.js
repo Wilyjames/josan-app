@@ -4,7 +4,7 @@
 //  Rechte, Karten und « Ja » bleiben hinter ihm (src/modules/assistent/trainiert1225.js). Neu üben : node scripts/wily-trainiert-1225/ueben.mjs
 // ============================================================
 import { worte, merkmale } from "./merkmale1225.js"; import { marken, auftragSatz, frageZeigen, tafel, EHRLICH } from "./marken1225.js"; import { GLEICH } from "./gleich1225.js";
-export const SCHWELLEN = Object.freeze({ gilt: 0.7, abstand: 0.3, knopf: 0.12, frag: 0.25 });
+export const SCHWELLEN = Object.freeze({ gilt: 0.7, abstand: 0.3, knopf: 0.08, frag: 0.25 });
 let M = null;
 const ausBase64 = (t) => { const b = atob(t), a = new Int8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i) << 24 >> 24; return a; };
 export async function laden() { if (M) return M; const g = await import("./gewichte1225.js"); return (M = auspacken(g.default)); }
@@ -35,7 +35,11 @@ export function trainiert(satz, { drole = null, woerter = null, klar = null, daz
     if (x.id === "nix" || x.sicher < 0.04) continue;
     if (/^[a-z]+-f\d+$/u.test(x.id)) aus.push({ id: x.id, art: "frage", sicher: x.sicher, ...frage(x, m, roh, drole) });
     else if (EHRLICH.test(x.id)) { if (M.satz[x.c]) aus.push({ id: x.id, art: "frage", sicher: x.sicher, satz: frageZeigen(M.satz[x.c], m), ...(drole && x.id.startsWith("w:") ? { ruf: `⇢koo-f7 ${x.id.slice(2)}` } : {}) }); }
-    else { const s = auftragSatz(x.id, m); if (s) aus.push({ id: x.id, art: /\?$/u.test(s) ? "frage" : "auftrag", sicher: x.sicher, satz: s, titel: tafel().get(x.id).titel }); }
+    else {
+      // COORD 25.12 : die Karte liest den gesagten Satz selbst (« ⇢g:<Karte> … », handelnBuero.js) ; der saubere Satz oder der Titel ist nur, was der Mensch sieht
+      const s = auftragSatz(x.id, m), titel = (tafel().get(x.id) || {}).titel || M.satz[x.c], art = s && /\?$/u.test(s) ? "frage" : "auftrag", direkt = art === "auftrag" && /^(?:g:|ma_)/u.test(x.id);
+      if (s || (direkt && titel)) aus.push({ id: x.id, art, sicher: x.sicher, satz: s || titel, titel, ...(direkt ? { ruf: `⇢g:${x.id.replace(/^g:/u, "")} ${roh}` } : {}) });
+    }
     if (aus.length === 3) break;
   }
   // Ein gesagter Tag oder Name, der in der Lesart fehlt : sie gilt nie allein (« Silvester frei? » ist nicht « mein nächster freier Tag »)
