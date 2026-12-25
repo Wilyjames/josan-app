@@ -213,3 +213,5 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 195. 25.12. Bande « Live » au téléphone : rayons de la maison, « Öffnen » en haut de sa ligne, détail en deux colonnes ; 390, 360, clair, sombre. bbbeef0b5bd
 196. 25.12. Wily au téléphone : la carte tient à l'écran avec « Ja » et « Nein » côte à côte, « Oder meinst du » reste au-dessus du champ, champ de correction sur une ligne. bbbeef0b5bd
 197. 25.12. « Falsch verstanden? » et sa carte au téléphone : deux onglets sur une ligne, bouton d'or, même carte que « Ja » (jugé sur 2fa16974fea). c448bf5bb90
+198. HOTFIX réseau faible, clé netz:letzter_stand_1225 (AUS) : e5eb61b3129 sur le Zug 53, 0131bbc72b2 fusionné avec le Zug 55. Mesuré à 412 px : très lent, ouverte en 10 s (avant : pas en 75 s) ; coupé, derniers messages, écriture, arrivée au retour en 2 s. Image captures/premium-1224/telefon-ohne-netz-1225.jpg.
+199. Reste vu, pas corrigé : bandeau du haut affiché et saisie ouverte, la tête du chat est poussée d'environ 40 px sous le bandeau.
