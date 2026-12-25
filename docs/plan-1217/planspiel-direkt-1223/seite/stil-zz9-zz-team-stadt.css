@@ -2,3 +2,5 @@
 #seite .teamk,#fenster .teamk{display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;width:auto;min-height:40px;margin:4px 16px 4px 0;padding:0}
 #seite .teamr{display:flex;flex-wrap:wrap;margin:0}
 @media (pointer:coarse){#seite .teamk,#fenster .teamk{min-height:44px}}
+/* Am Telefon steht die Karte des Films oben auf der Stadt: Unten läge sie unter dem Blatt, und ihre Knöpfe wären nicht zu treffen (LOTS-VILLE, 25.12.2026) */
+@media(max-width:950px){#filmk{top:calc(var(--ob,0px) + 12px);bottom:auto;left:12px;width:calc(100% - 24px);max-height:min(330px,46%)}}

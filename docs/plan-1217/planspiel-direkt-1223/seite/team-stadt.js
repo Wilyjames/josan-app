@@ -23,8 +23,10 @@ const TEAMS = (() => {
   const PROFILE = new Map(Object.entries(PKEY).map(([k, v]) => [PN[v], k]));
   const haus = () => { const h = S.haus; if (!h) return ''; if (/^(ma|bs)\.\d+$/.test(h)) { const k = wen(h); return k && `<div class="teamr">${k}</div>`; } const l = L(RAUML.traeger(h)).filter(n => PROFILE.has(n)).slice(0, 3); return l.length ? `<div class="teamr">${l.map(n => knopf({ art: 'dienst', id: PROFILE.get(n), name: klar(n) }, l.length > 1 ? n : 'Schreiben')).join('')}</div>` : ''; };
   { const alt = pHaus; pHaus = () => { const t = alt(); if (!da()) return t; const k = haus(), q = k ? t.indexOf('</h2>') : -1; return q < 0 ? t : t.slice(0, q + 5) + k + t.slice(q + 5); }; }
-  /* Ein Problem hat seine eigenes Gespräch: Schlüssel sind die Ursache und das erste Ding, genau wie beim Lösen ; darum schreibt die App die gewählte Lösung dort hinein */
-  { const alt = LOESEN.zone; LOESEN.zone = (u, l, fall, roh) => { const h = alt(u, l, fall, roh); if (!h || !da()) return h; const D = L(l).flatMap(d => LOESEN.dinge(d)).concat(L(roh)), x = D.find(q => q && q.id && !/^zeile:/.test(q.id)); if (!x) return h; const n = klar(x.name) || klar(STAU.titel(u)); return h + knopf({ art: 'problem', id: `${u}:${x.id}`, name: [...new Set([klar(STAU.titel(u)), D.length > 1 ? `${n} und ${D.length - 1} weitere` : n])].join(': ').slice(0, 80) }, 'Im Team besprechen', ' teamp'); }; }
+  /* Wer beim Problem dabei ist: die Dienste, in deren Gebäude es liegt */
+  const rolle = H => (/^prof\.([a-z_]+)$/.exec(H.o || '') || [])[1] || '', dienste = l => [...new Set(Object.values(HAUS).filter(H => !H.modul && PKEY[rolle(H)] && !/^(mitarbeiter|sakra)$/.test(rolle(H)) && H.r.some(r => r[3].some(d => l.includes(d)))).map(rolle))];
+  /* Ein Problem hat sein eigenes Gespräch: Schlüssel sind die Ursache und das erste Ding, genau wie beim Lösen ; darum schreibt die App die gewählte Lösung dort hinein */
+  { const alt = LOESEN.zone; LOESEN.zone = (u, l, fall, roh) => { const h = alt(u, l, fall, roh); if (!h || !da()) return h; const D = L(l).flatMap(d => LOESEN.dinge(d)).concat(L(roh)), x = D.find(q => q && q.id && !/^zeile:/.test(q.id)); if (!x) return h; const n = klar(x.name) || klar(STAU.titel(u)); return h + knopf({ art: 'problem', id: `${u}:${x.id}`, name: [...new Set([klar(STAU.titel(u)), D.length > 1 ? `${n} und ${D.length - 1} weitere` : n])].join(': ').slice(0, 80), dienste: dienste(L(l)) }, 'Im Team besprechen', ' teamp'); }; }
   return { da, senden, faden: id => senden({ art: 'faden', id: String(id || '') }) };
 })();
 window.TEAMS = TEAMS;
