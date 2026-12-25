@@ -8,7 +8,7 @@
 
 **Ordre à suivre**, au TEST puis en production. Personne ne sort la clé service du coffre : la base appelle la fonction de bord avec un billet à usage unique.
 1. `scripts/w4-storage/vergleich-ohne-schluessel.sql` (lecture seule) : tout doit être « bereit » ou « klein_bleibt ».
-2. Poser 20261224016800, puis la migration `dateien_lauf_1225` ; déployer `dateien-auslagern` avec `--no-verify-jwt`.
+2. Poser 20261224016800, puis 20261224017100 ; déployer `dateien-auslagern` avec `--no-verify-jwt`.
 3. `select public.kv_dateien_lauf_starten('pruefen', 'https://<projet>.supabase.co/functions/v1/dateien-auslagern', 50);` — relit chaque fichier dans le stockage, ne change rien, marche clé éteinte. À répéter jusqu'à `dateien = 0`. Résultat : `select erstellt_am, aktion, ergebnis from public.kv_dateien_lauf order by erstellt_am desc limit 10;`
 4. Mettre l'app en ligne et attendre que tous les appareils aient la nouvelle version : une version plus ancienne montrerait une erreur à la place de la pièce.
 5. Clé sur `an`, puis `kv_dateien_lauf_starten('auslagern', …, 5)`, ouvrir ces pièces dans l'app, puis le reste par 50.
