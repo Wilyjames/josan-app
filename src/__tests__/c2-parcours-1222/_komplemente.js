@@ -1046,6 +1046,10 @@ export const STD_APP = Object.freeze([
 ]);
 // Vor ZAHL_OEFFNET : jene Paare zitieren dieselbe Zeile.
 const EIN_EURO_APP = Object.freeze([
+  // Z2 (25.12.2026) : eine im Plan anders geschriebene Person steht im Lohn unter ihrem Namen aus dem Personal (lib/namenAusPlan1225.js)
+  [' import { mitNamenAusStamm } from "../lib/namenAusPlan1225.js";', ""],
+  ["const all=useMemo(()=>mitNamenAusStamm(allEinsaetze(data),data.stammdaten).map(", "const all=useMemo(()=>allEinsaetze(data).map("],
+  ["const monatsQuelle=useMemo(()=>mitNamenAusStamm(allEinsaetze(data),data.stammdaten).map(", "const monatsQuelle=useMemo(()=>allEinsaetze(data).map("],
   // Z2 (25.12.2026) : Kosten & Erlöse zeigt je Schicht den vollen Lohn, wie die Statistik (vollerLohn1225.js)
   [' import { mitVollemLohn } from "../modules/statistik/vollerLohn1225.js";', ""],
   ["const G0=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ", "const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ"],

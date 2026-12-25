@@ -104,6 +104,23 @@ export async function datevPnrSetzen({ maId, name, vorher = "", neu, profil, gru
   const r = await stammAendern(profil, lohnDarf(profil), (sd) => { const m = sd.mitarbeiter.find((x) => x && x.id === maId); if (!m) return nein("weg", "Diese Person ist nicht mehr da."); if (String(m.datevPersonalnr ?? "").trim() !== String(vorher ?? "").trim()) return GEAENDERT; const y = datevPnrSpeichern(sd, maId, neu); return y.ok ? { ...sd, mitarbeiter: sd.mitarbeiter.map((x) => (x === m ? { ...m, datevPersonalnr: y.wert || undefined } : x)) } : nein("ungueltig", y.hinweis); });
   if (r.ok) await spur({ domaene: "lohn", aktion: "datev_personalnr_geaendert", ref: { mitarbeiter: name }, vorher: vorher || null, nachher: neu || null, ...(grund ? { grund } : {}), details: { mitarbeiter: name } }); return r;
 }
+/** Wer ein Name aus dem Plan sein kann : die fast gleich geschriebenen zuerst, dann das ganze Personal, dann die Ausgetretenen (Z2, 25.12.2026). */
+export async function planNameLeute(planName) {
+  const [{ normSd }, { namenNah }, { namensTeile }] = await Promise.all([import("../../../lib/lohn.js"), import("../../statistik/namenGrund1225.js"), import("../../../lib/namenAusPlan1225.js")]), sd = normSd(await stammdatenLesen()), t = namensTeile(planName), da = new Set(sd.mitarbeiter.map((m) => m && m.id));
+  const l = [...sd.mitarbeiter.filter((m) => m && m.id && m.name).map((m) => ({ id: String(m.id), name: String(m.name).trim(), weg: false })), ...Object.entries(sd.austritte || {}).filter(([id, e]) => e && e.name && !da.has(id)).map(([id, e]) => ({ id, name: String(e.name).trim(), weg: true }))];
+  return l.map((p) => ({ ...p, nah: namenNah(t, namensTeile(p.name)) })).sort((a, b) => b.nah - a.nah || a.weg - b.weg || a.name.localeCompare(b.name, "de"));
+}
+/** « Dieser Name im Plan ist diese Person » : an der Person gemerkt, der Plan bleibt. Ein Name gehört höchstens einer Person. `an: false` nimmt es zurück. */
+export async function planNameSetzen({ maId, name, planName, an, profil, grund = "" }) {
+  const { namensSchluessel } = await import("../../../lib/format.js"), k = namensSchluessel(planName), ohne = (x) => (Array.isArray(x.planNamen) ? x.planNamen : []).filter((n) => namensSchluessel(n) !== k); if (!k) return nein("leer", "Es ist kein Name angegeben.");
+  const neu = (x, ihre) => { const l = [...ohne(x), ...(ihre && an ? [k] : [])], { planNamen: _alt, ...rest } = x; return l.length ? { ...rest, planNamen: l } : rest; }, trifft = (x, ihre) => ihre || (Array.isArray(x.planNamen) && ohne(x).length !== x.planNamen.length);
+  const r = await stammAendern(profil, lohnDarf(profil), (sd) => {
+    const weg = sd.austritte || {}, da = sd.mitarbeiter.some((m) => m && m.id === maId); if (!da && !weg[maId]) return nein("weg", "Diese Person ist nicht mehr da.");
+    if (an && sd.mitarbeiter.some((m) => m && namensSchluessel(m.name) === k)) return nein("name", "Diesen Namen trägt inzwischen jemand im Personal.");
+    return { ...sd, mitarbeiter: sd.mitarbeiter.map((m) => (m && trifft(m, m.id === maId) ? neu(m, m.id === maId) : m)), ...(sd.austritte ? { austritte: Object.fromEntries(Object.entries(weg).map(([id, e]) => [id, e && trifft(e, !da && id === maId) ? neu(e, !da && id === maId) : e])) } : {}) };
+  });
+  if (r.ok) await spur({ domaene: "lohn", aktion: "plan_name_zugeordnet", ref: { mitarbeiter: name }, vorher: an ? null : planName, nachher: an ? planName : null, ...(grund ? { grund } : {}), details: { mitarbeiter: name } }); return r;
+}
 async function vertragSetzen({ faelle, neu, ab, profil }) {
   const { vertragMonatZu } = await import("../../lohn/vertragAbFrage.js"), zu = await vertragMonatZu(ab.slice(0, 7)); if (zu) return nein("monat_zu", zu); let getan = [];
   const r = await stammAendern(profil, lohnDarf(profil), (sd) => { getan = []; const je = new Map(faelle.map((f) => [f.maId, f])); if (faelle.some((f) => { const m = sd.mitarbeiter.find((x) => x && x.id === f.maId); return !m || !gleich(m.vertrag, f.vorher.vertrag) || !gleich(m.vertragVerlauf, f.vorher.vertragVerlauf); })) return GEAENDERT; return { ...sd, mitarbeiter: sd.mitarbeiter.map((m) => { if (!m || !je.has(m.id)) return m; const p = { ...m, ...vertragWechsel(m, neu, ab) }; getan.push({ maId: m.id, nachher: { vertrag: p.vertrag || "", vertragVerlauf: p.vertragVerlauf || null } }); return p; }) }; });

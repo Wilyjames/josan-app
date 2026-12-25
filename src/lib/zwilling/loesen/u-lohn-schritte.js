@@ -5,12 +5,14 @@
 // ============================================================
 import { ids } from "./vertrag.js"; import { lohnDing, sagt } from "./u-lohn.js";
 
-export const LOHN_SCHRITT_TUER = Object.freeze({ SATZ: "lohnSatzEintragen", SATZ_JE: "lohnSatzJePerson", SATZ_WAHL: "lohnOhneSatzWahl", ABZUG: "lohnAbzuegeEntscheiden", VOR: "lohnVorschussEntscheiden", VOR_AB: "lohnVorschussAbziehen", ABSCHLUSS: "lohnMonatSchliessen", DATEV: "lohnDatevErstellen", PNR: "lohnPnrEintragen", AUFFAELLIG: "lohnAuffaelligAnsehen", PNR_WAHL: "lohnOhnePnrWahl", BEZAHLT: "lohnBezahltBestaetigen" });
+export const LOHN_SCHRITT_TUER = Object.freeze({ SATZ: "lohnSatzEintragen", SATZ_JE: "lohnSatzJePerson", SATZ_WAHL: "lohnOhneSatzWahl", ABZUG: "lohnAbzuegeEntscheiden", VOR: "lohnVorschussEntscheiden", VOR_AB: "lohnVorschussAbziehen", ABSCHLUSS: "lohnMonatSchliessen", DATEV: "lohnDatevErstellen", PNR: "lohnPnrEintragen", AUFFAELLIG: "lohnAuffaelligAnsehen", PNR_WAHL: "lohnOhnePnrWahl", BEZAHLT: "lohnBezahltBestaetigen", NAME: "lohnNameZuordnen", NAME_WAHL: "lohnNameWahl", NAME_MONAT: "lohnNameImMonat", NAMEN: "lohnNamenOhnePerson" });
 const T = LOHN_SCHRITT_TUER, bei = (schritt, re = null) => (d) => { const x = lohnDing(d); return x.art === "schritt" && x.schluessel === schritt && (!re || sagt(d, re)); };
 const LOHN = { ursache: "lohn", recht: ["lohn"], haupt: false, einzeln: true }, args = (mehr = {}) => (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), ...mehr, ...(typeof eingabe === "string" ? { grund: eingabe } : eingabe) });
 
 /** « lohnschritt:satz:<Person>:2026-10-01 » → { maId, ab } : dieser Person fehlt der Stundensatz seit diesem Monat ; sonst null. */
 export function satzDing(d) { const m = /^lohnschritt:satz:(.+):(\d{4}-\d{2}-01)$/u.exec(String((d && typeof d === "object" ? d.id : d) || "")); return m ? { maId: m[1], ab: m[2] } : null; }
+/** « lohnschritt:satzperson:<Name im Plan> » → der Name, den das Personal nicht kennt ; sonst "". */
+export const nameDing = (d) => (/^lohnschritt:satzperson:(.+)$/u.exec(String((d && typeof d === "object" ? d.id : d) || "")) || [])[1] || "";
 
 export const LOESUNGEN = Object.freeze([
   { ...LOHN, id: "lohn-satz", porte: T.SATZ, passt: bei("pruefung", /Stundensatz/u), kurz: "Stundensatz",
@@ -20,10 +22,19 @@ export const LOESUNGEN = Object.freeze([
   { ...LOHN, id: "lohn-satz-person", haupt: true, porte: T.SATZ_JE, passt: (d) => !!satzDing(d), kurz: "Stundensatz",
     knopf: (n) => (n === 1 ? "Stundensatz eintragen" : `Allen ${n} denselben Stundensatz geben`), wirkung: (n) => `${n === 1 ? "Er gilt" : "Er gilt bei jeder Person"} ab dem Ersten des Monats, in dem er zum ersten Mal fehlt. Ein abgeschlossener Monat ändert sich nicht.`,
     eingabe: { art: "zahl", wort: "Euro je Stunde" }, args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), satz: eingabe, namen: Object.fromEntries(dinge.map((d) => [d.id, d.name || ""])) }) },
+  // Z2 25.12 : im Plan steht ein Name, den das Personal nicht kennt. Ist er einer Person fast gleich, reicht ein Druck ; sonst wählt man sie. Danach rechnen Lohn und Statistik jede Schicht mit diesem Namen bei ihr (lib/namenAusPlan1225.js).
+  { ...LOHN, id: "lohn-name-ja", haupt: true, porte: T.NAME, passt: (d) => !!nameDing(d) && d.grund === "Name anders geschrieben", kurz: "Das stimmt",
+    knopf: () => "Ja, das ist dieselbe Person", wirkung: () => "Alle Schichten mit diesem Namen zählen dann bei ihr, im Lohn und in der Statistik. Der Plan ändert sich nicht.", args: args() },
+  { ...LOHN, id: "lohn-name-wahl", haupt: true, porte: T.NAME, passt: (d) => !!nameDing(d) && d.grund !== "Firma", kurz: "Person wählen",
+    knopf: () => "Person zuordnen", wirkung: () => "Alle Schichten mit diesem Namen zählen dann bei ihr, im Lohn und in der Statistik. Der Plan ändert sich nicht.",
+    eingabe: [{ id: "person", art: "wahl", wort: "Person", quelle: T.NAME_WAHL }], args: args() },
   // JUMEAU-2 25.12 : vom ganzen Monat aus. « Nächsten Schritt erledigen » sagte nur « 165 Schichten haben keinen Stundensatz » und blieb stehen ; hier trägt derselbe Druck ihn ein. Fehlt keiner, ist die Auswahl leer und der Knopf fällt weg.
   { ...LOHN, id: "lohn-satz-monat", haupt: true, porte: T.SATZ, passt: (d) => lohnDing(d).art === "monat", kurz: "Stundensatz",
     knopf: () => "Fehlenden Stundensatz eintragen", wirkung: () => "Der Stundensatz gilt ab dem Ersten dieses Lohn-Monats. Die Schichten sind danach gerechnet.",
     eingabe: [{ id: "person", art: "wahl", wort: "Person ohne Stundensatz", quelle: T.SATZ_WAHL }, { id: "satz", art: "zahl", wort: "Euro je Stunde" }], args: args() },
+  { ...LOHN, id: "lohn-name-monat", porte: T.NAME_MONAT, passt: bei("pruefung", /nicht im Personal/u), kurz: "Zuordnen",
+    knopf: () => "Name aus dem Plan zuordnen", wirkung: () => "Alle Schichten mit diesem Namen zählen dann bei der Person, im Lohn und in der Statistik. Der Plan ändert sich nicht.",
+    eingabe: [{ id: "name", art: "wahl", wort: "Name im Plan", quelle: T.NAMEN }, { id: "person", art: "wahl", wort: "Person", quelle: T.NAME_WAHL }], args: args() },
   { ...LOHN, id: "lohn-auffaellig", porte: T.AUFFAELLIG, passt: bei("pruefung", /Auffälligkeit/u), kurz: "Ansehen",
     knopf: () => "Schwere Auffälligkeiten ansehen", wirkung: () => "Nennt jede mit ihrem Grund und führt zu der Stelle, an der du sie klärst.", args: args() },
   { ...LOHN, id: "lohn-abzug-ja", porte: T.ABZUG, passt: bei("abzuege"), kurz: "Bestätigen", bestaetigen: "Alle offenen Abzüge für diesen Lohn-Monat bestätigen? Sie gehen vom Lohn ab.",

@@ -1072,7 +1072,7 @@ export const AKTION_LABEL = {
   pausenregel_standard: "Pausenregel zurückgesetzt",
   pausenregel_stufe_entfernt: "Pausenstufe entfernt",
   pausenregel_stufe_hinzugefuegt: "Pausenstufe hinzugefügt",
-  steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert",
+  steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert", plan_name_zugeordnet: "Name im Plan zugeordnet",
   vertragsart_geaendert: "Vertragsart geändert", vertragsverlauf_nachgetragen: "Vertragsverlauf nachgetragen", urlaubkuerzung_entschieden: "Kürzung des Urlaubsanspruchs entschieden", urlaubkuerzung_zurueckgenommen: "Entscheidung zur Urlaubskürzung zurückgenommen",   // D1 (13.11) : lohn/vertragVerlaufNachtrag.js, sous lohn:vertrag_verlauf_nachtrag · B5 (13.11, demandé par M3.paiea39, posé au 41 par VERLAUF) : lohn/urlaubKuerzungRepository.js, sous lohn:urlaub_kuerzung_entscheidung
   verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
   zuschlag_regel_geaendert: "Zuschlagsregel geändert", liste_eingelesen: "Liste „Fehlende Daten“ übernommen", liste_wert_geaendert: "Wert aus der Liste „Fehlende Daten“ übernommen", liste_zurueckgenommen: "Liste „Fehlende Daten“ zurückgenommen", baustelle_liste_eingetragen: "Adresse der Baustelle aus der Liste übernommen",

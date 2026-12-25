@@ -29,7 +29,7 @@ describe("lohnKette", () => {
   });
   it("la Freigabe se juge par personne, comme la porte de l'écran : qui n'a rien d'ouvert peut être libéré", () => {
     const { s } = je(welt({ freigaben: {}, res: { rows: [zeile(1, { ohneSatz: 3 }), zeile(2)] }, blocker: { gesamt: 3, ohneSatz: 3, anomalienHoch: 0, namen: ["Muster 1"] }, pruefung: { punkte: [punkt("lohnpruefung", 3)] } }));
-    expect(s.pruefung).toMatchObject({ stand: "offen", grund: ["3 Schichten haben keinen Stundensatz"] });
+    expect(s.pruefung).toMatchObject({ stand: "offen", grund: ["1 Person ohne Stundensatz (3 Schichten)"] });
     expect(s.freigabe).toMatchObject({ stand: "offen", grund: ["2 von 2 Personen sind nicht freigegeben", "1 Person kann jetzt freigegeben werden"], geste: { anker: "lohn-freigeben" } });
     expect(s.freigabe.personen.map((p) => p.text)).toEqual(["ohne Stundensatz", "bereit"]); expect(s.abschluss.stand).toBe("wartet");
     expect(je(welt({ freigaben: {}, res: { rows: [zeile(1, { ohneSatz: 1 })] }, pruefung: { punkte: [punkt("lohnpruefung", 1)] } })).s.freigabe).toMatchObject({ stand: "wartet", geste: null, blockiert: ["Prüfung"] });
