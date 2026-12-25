@@ -153,3 +153,9 @@ Zwilling-Steuerung : mesurée par Z2, pas par moi (7 217 → 8 565 à 360, 3 902
 - Un seul bouton « Erneut versuchen » : appareil hors ligne depuis 4 s, serveur qui ne répond pas, ou 60 s sans fin.
 - Les clés ma_schlank, ma:heute_block_1219, perf:ma_heute_sofort_1223, perf:ma_start_karte_1225 restent allumées mais ne montrent plus rien au démarrage.
 - Suite entière non jouée ; trois rouges déjà présents sur c1aa60c1260 : c2-sicht-ma ⑤, praefixliste (warten1225.js), ma-telefon-ln-ohne-netz.
+
+## 25.12.2026 — ② Wily « vorbereitet » et ③ « Bei dir » (c4/buero-dossier-1225)
+- Réuni : stand 46 (86a36f87ab25) et MAQUETTE 1ed3ed361c83. Images AVANT/APRÈS : `bilder-premium-1225/`.
+- ② une ligne par chose, son bouton à droite, un seul bouton plein ; les autres chemins derrière la ligne. Fini : la question répétée, « Die zweite », « Die dritte », la note longue.
+- ③ titre sur une ligne, boutons de même largeur, nombres alignés, le champ ne cache plus la liste, « Bericht des Abends » seulement dès 14 h ou s'il s'est passé quelque chose, plus de bandeau « Wily denkt mit » sous la page de Wily, carte vide « Das hat Wily nicht verstanden » retirée. « TEST » n'est plus un lieu ; « … · Funktion … » coupé.
+- La construction s'arrêtait après la réunion avec le 46 (css-start-1225 citait ma/heuteSofort.js) : corrigé.
