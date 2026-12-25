@@ -54,7 +54,7 @@ export const KOMM_BLOECKE_1225 = Object.freeze([
     "  };",
     "  const wilyBeauftragen = (m, l, darf) => {",
     "    const chat = cur, i = l.findIndex((x) => x.m && x.m.id === m.id), vorher = l.slice(Math.max(0, i - 12), i).filter((x) => x.m && !x.m.zurueckgezogen && x.m.text).map((x) => ({ text: weiterQuelle(x.m.roh) || x.m.text, von: x.m.name || \"\", am: x.m.ts || null }));",
-    "    if (!chatFrageStellen({ text: weiterQuelle(m.roh) || m.text, von: m.name || (kollege && kollege.name) || \"\", am: m.ts || null, vorher, chat: (zeile && zeile.titel) || \"\", ...(chat === FIX.alle ? { mitarbeiter: \"\" } : {}), senden: darf ? async (t) => { await anZiel(chat, t); await Promise.all([gruppeLaden(), alleLaden(), gLaden()].map((x) => Promise.resolve(x).catch(() => null))); if (chat.startsWith(\"g:\")) await gOeffnen(chat.slice(2)).catch(() => null); return true; } : null }) && toast) toast(tt(\"Wily ist gerade nicht geladen. Versuch es gleich noch einmal.\"), \"warn\");",
+    "    if (!chatFrageStellen({ text: weiterQuelle(m.roh) || m.text, von: m.name || (kollege && kollege.name) || \"\", am: m.ts || null, vorher, chat: (zeile && zeile.titel) || \"\", ...(chat === FIX.alle || (chat.startsWith(\"g:\") && !nurBuero(gOffen && gOffen.id === chat.slice(2) ? gOffen.mitglieder : null, gruppe0.mitglieder)) ? { mitarbeiter: \"\" } : {}), senden: darf ? async (t) => { await anZiel(chat, t); await Promise.all([gruppeLaden(), alleLaden(), gLaden()].map((x) => Promise.resolve(x).catch(() => null))); if (chat.startsWith(\"g:\")) await gOeffnen(chat.slice(2)).catch(() => null); return true; } : null }) && toast) toast(tt(\"Wily ist gerade nicht geladen. Versuch es gleich noch einmal.\"), \"warn\");",
     "  };"),
     ""]),
   // « Weiterleiten » passe par ce même envoi : hier il l'écrivait sur place
@@ -80,7 +80,7 @@ export const KOMM_1225 = Object.freeze([
   Object.freeze(["zitat && zitat.id, ...(datei ? [dateiZeichen(datei)] : [])], neueAlleId)", "zitat && zitat.id], neueAlleId)"]),
   Object.freeze(["gruppenText(text || (datei ? textFuerDatei(datei) : \"\"))", "gruppenText(text)"]),
   // « Wily damit beauftragen » (team:wily_aus_chat_1225, éteinte : rien)
-  Object.freeze([" import { chatFrageStellen, kannWily } from \"../../wilyChat1225/post.js\";", ""]),
+  Object.freeze([" import { chatFrageStellen, kannWily, nurBuero } from \"../../wilyChat1225/post.js\";", ""]),
   Object.freeze(["onInfo = null, onWily = null }) {", "onInfo = null }) {"]),
   Object.freeze(["fotoVon = null, onWily = null }) {", "fotoVon = null }) {"]),
   Object.freeze([" onWily={onWily ? (m) => onWily(m, eintraege, kannSchreiben && !sperre) : null}", ""]),
