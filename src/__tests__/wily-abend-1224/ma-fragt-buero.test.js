@@ -58,7 +58,7 @@ describe("« Sag mir jeden Abend, wo ich morgen arbeite »", () => {
 describe("« Warum steht das da? »", () => {
   const F = (kopf, o = {}) => ({ kopf, ...o }), o = { maId: "m1", F, heute: { id: "heute" } }; beforeEach(() => offenMerken("m1", [], false));
   it("eine Sache : ihr Grund ; mehrere : welche ; keine und nicht gelesen sind zwei Antworten", () => {
-    expect(warumDa("Warum steht das da?", o).kopf).toContain("nicht gelesen"); offenMerken("m1", [], true); expect(warumDa("Warum steht das da?", o).kopf).toBe("Auf Heute ist gerade nichts offen.");
+    expect(warumDa("Warum steht das da?", o).kopf).toContain("lädt gerade nicht"); offenMerken("m1", [], true); expect(warumDa("Warum steht das da?", o).kopf).toBe("Auf Heute ist gerade nichts offen.");
     offenMerken("m1", [{ id: "psa-1", verb: "PSA & Kleidung bestätigen", sub: "8 Punkte" }], true); expect(warumDa("Warum steht das da?", o)).toMatchObject({ kopf: "PSA & Kleidung bestätigen: 8 Punkte." }); expect(warumDa("Warum steht das da?", o).mehr[0]).toContain("Nach deiner Bestätigung geht die Zeile weg");
     offenMerken("m1", [{ id: "psa-1", verb: "PSA & Kleidung bestätigen" }, { id: "ln", verb: "Leistungsnachweise offen", sub: "4" }], true); const w = warumDa("Warum steht das da?", o); expect(w.frage).toBe("Welche meinst du?"); expect(warumDa(w.chips[1].frage, o).mehr[0]).toContain("Leistungsnachweis"); expect(WARUM_DA.test("Warum ist die Ampel rot?")).toBe(false);
   });
