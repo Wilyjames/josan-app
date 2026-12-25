@@ -12,6 +12,7 @@
 //   ③ sinon, le refus d'avant, mot pour mot.
 //  L'IA ne répond jamais elle-même et n'écrit rien.
 // ============================================================
+import { verdachtZeigen } from "./unterwegsUnfall.js";
 import { auftragWeiter } from "./auftragWeiter1225.js";
 import { ttFor } from "../../i18n.js"; import { istAenderungsauftrag, NICHTS_GETAN } from "../../lib/assistent/auftragOffen1224.js"; import { alsAufgabe } from "../../lib/assistent/auftragWeiter1225.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
@@ -125,6 +126,7 @@ export function auswahlAntwort(saetze, sprache) {
 }
 /** Personne n'a compris, ni Wily ni l'IA : les deux questions du profil les plus proches, au lieu d'un refus seul. Rien de proche : « nicht verstanden » et trois questions à toucher ; le Mitarbeiter garde la sienne (leicht1224.js). */
 export async function nachbarnZeigen({ q, w0, kontext, sprache }) {
+  const nf = verdachtZeigen(q, { drole: (kontext && kontext.drole) || null }); if (nf) return { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "notfall_verdacht", werte: null, text: nf.kopf, kopf: true }, ...nf.mehr.map((x, i) => ({ schluessel: `notfall_verdacht_${i}`, werte: null, text: x, quelleText: "" })), { schluessel: "notfall_verdacht_frage", werte: null, art: "frage", text: nf.frage, quelleText: "" }], vorschlaege: nf.chips };
   const auf = auftragLiegt(q, kontext, sprache); if (auf) return auf;
   const { naechsteFragen, AUSWEG } = await import("../../lib/ki/beispiele1224.js"), l = naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext), t = (x) => ttFor(sprache, x);
   if (!l.length) return kontext && kontext.drole ? { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "ki_unklar", werte: null, text: t("Das habe ich nicht verstanden."), kopf: true }, { schluessel: "ki_unklar2", werte: null, text: t("Sag es bitte mit anderen Worten, oder tippe auf eine Frage."), quelleText: "" }], vorschlaege: AUSWEG.map((x) => ({ art: "frage", text: x, ersetzen: x })) } : null;
