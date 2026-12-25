@@ -3,6 +3,9 @@
 import { createContext, useContext } from "react";
 
 export const LageBestand = createContext(null);
+/** JUMEAU-2 (25.12.2026) : oben « zuständig sind andere », darunter « Deine Aufgaben » für dieselben Zeilen. Gehört keine Zeile der Person, heißt die Liste, was sie ist. */
+export const LageFremd = createContext(false);
+export const aufgabenTitel = (fremd) => (fremd ? "Das siehst du mit" : "Deine Aufgaben");
 /** `eigen` { zeilen, faelle } ; rend le nombre du haut de la page quand il est lu en entier, sinon le sien. */
 export function gleicherBestand(oben, eigen) {
   return eigen && oben && oben.offen > 0 && Number.isFinite(oben.faelle) ? { zeilen: oben.offen, faelle: oben.faelle } : eigen;

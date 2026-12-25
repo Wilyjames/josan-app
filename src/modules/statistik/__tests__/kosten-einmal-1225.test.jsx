@@ -61,7 +61,7 @@ describe("Personen ohne Stundensatz", () => {
   const sd = normSd({ mitarbeiter: [{ id: "a", name: "Probe Eins" }, { id: "b", name: "Probe Zwei" }] }), e = (id, name, date) => ({ id, name, date });
   const geld = { all: [e(1, "Probe Eins", "2026-11-04"), e(2, "Probe Eins", "2026-10-09"), e(3, "Probe Fremd", "2026-10-09"), e(4, "Probe Zwei", "2026-10-09")], netBy: { 1: 60, 2: 60, 3: 60, 4: 60 }, rateBy: { 4: 15 } }, q = { geld, sd, periode: "jahr", anker: "2026-12-01" };
   it("jede Person mit dem Monat, seit dem er fehlt ; Namen nur für wen die Löhne pflegt oder sieht", () => {
-    expect(ohneSatzDinge({ ...q, drole: "lohn" }).map((d) => [d.id, d.hinweis])).toEqual([["lohnschritt:satz:a:2026-10-01", "seit Oktober 2026"], [expect.stringMatching(/^lohnschritt:satzperson:/), "steht nicht im Personal"]]);
+    expect(ohneSatzDinge({ ...q, drole: "lohn" }).map((d) => [d.id, d.hinweis])).toEqual([["lohnschritt:satz:a:2026-10-01", "seit Oktober 2026"], [expect.stringMatching(/^lohnschritt:satzperson:/), "nie im Personal angelegt"]]);
     expect(ohneSatzDinge({ ...q, drole: "statistiker" })).toBe(null); expect(ohneSatzDinge({ ...q, geld: { all: [] }, drole: "lohn" })).toBe(null);
   });
   it("der Satz, ohne Namen für andere Profile", () => {
@@ -107,5 +107,17 @@ describe("Arbeitgeberanteil : nur auf dem, was ihn trägt, und für jedes Profil
     expect(a.zeilen[0].lohn).toBe(228); expect(b.zeilen[0].lohn).toBe(228); expect(b.zeilen[0].kosten).toBe(a.zeilen[0].kosten);
     expect(b.summe.lohn).toBe(a.summe.lohn + seauMitArbeitgeber(1000, 20) + seauMitArbeitgeber(50, 20)); expect(b.summe.kosten).toBe(1488); expect(b.summe.gewinn).toBe(-988);
     expect(b.summe.seaueSumme).toBe(1260); expect(b.summe.kostenJeBaustelle).toBe(228);
+  });
+});
+
+describe("ein Name im Plan, den das Personal nicht kennt : der wahre Grund", () => {
+  const sd = { mitarbeiter: [{ id: "a", name: "Max Mustermann" }, { id: "b", name: "Ida Fantasius" }, { id: "c", name: "Jan Beispiel" }, { id: "d", name: "Tom Beispiel" }], austritte: { z: { name: "Oda Skizze", datum: "2026-09-30" } } };
+  it.each([["Mustermann, Max", null, "schreibweise", "Max Mustermann"], ["Max Musterman", null, "schreibweise", "Max Mustermann"], ["Fantasius", null, "schreibweise", "Ida Fantasius"], ["Oda Skize", null, "schreibweise", "Oda Skizze"],
+    ["Beispiel", null, "unbekannt", null], ["Bruno Fremder", "x9", "geloescht", null], ["Bruno Fremder", null, "unbekannt", null], ["Gleisbau Probe GmbH", null, "firma", null], ["Sub 2", null, "firma", null], ["Bruno Fremd", null, "unbekannt", null], ["Eva Leihmann", null, "unbekannt", null], ["N.N.", null, "platzhalter", null], ["?", null, "platzhalter", null], ["Jon Beispiel", null, "unbekannt", null]])("%s (%s) → %s", async (name, id, grund, wie) => {
+    const { namenGrund } = await import("../namenGrund1225.js"); expect(namenGrund(sd, name, id)).toEqual({ grund, wie });
+  });
+  it("die Stadt : im Haus Lohn « Stundensatz eintragen » mit dem Recht, sonst die Aufgabe", async () => {
+    const { knoepfeFuer } = await import("../../../lib/zwilling/loesen/register.js"), k = (drole) => knoepfeFuer("lohn", [{ id: "lohnschritt:pruefung", name: "Dezember", grund: "1 Person ohne Stundensatz" }], { drole, name: "x" }).knoepfe.map((b) => b.id);
+    expect(k("lohn")).toContain("lohn-satz"); expect(k("chefin")).toContain("lohn-satz"); expect(k("statistiker")).toEqual(["aufgabe-lohn"]);
   });
 });

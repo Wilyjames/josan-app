@@ -29,7 +29,7 @@ describe("LOT C · P015-F3 — la Lage compte ce que le profil peut décider", (
   it("la Lage reçoit ce compte : 0 décidable ⇒ la ligne constate, elle n'invite plus à décider", async () => {
     const z = zeile("erledigen={dispoErledigen({");
     const arg = klammerAb(z, z.indexOf("dispoErledigen({") + "dispoErledigen".length).slice(1, -1);
-    const o = await jsxAusfuehren(`(${arg})`, { week: null, ub: {}, lnOffen: 0, openA: 2, openAEnt: 0, unread: 0, allow: ["antr"], drole: "teamleiter", data: null, darfSchreiben: () => true, dispoBestaetigung: () => null });
+    const o = await jsxAusfuehren(`(${arg})`, { week: null, ub: {}, lnOffen: 0, openA: 2, openAEnt: 0, openS: [], openSEnt: 0, unread: 0, allow: ["antr"], drole: "teamleiter", data: null, darfSchreiben: () => true, dispoBestaetigung: () => null });
     expect(o).toMatchObject({ antraegeOffen: 2, antraegeEntscheidbar: 0 });
     const mit = JSON.stringify(dispoErledigen({ antraegeOffen: 2, antraegeEntscheidbar: 0, erlaubt: ["antr"] }));
     const ohne = JSON.stringify(dispoErledigen({ antraegeOffen: 2, erlaubt: ["antr"] }));
