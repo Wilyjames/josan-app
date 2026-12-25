@@ -3,7 +3,7 @@
 Mot du Chef : « C'est important pour moi que Willy arrive à faire les Aufträge. Toutes sortes de Aufträge. […] toutes les phrases qui sont dans son répertoire, il doit pouvoir au moins le faire. Et plus, il doit en faire même plus que ça. »
 
 ## Le compte de départ (mesuré, pas estimé)
-- Bureau : 413 Aufträge, 400 faits ; 354 joués à l'écran jusqu'à la base relue, 46 prouvés seulement par essais, 13 restants (ORDRES-TABLE-S2-1225.md).
+- Bureau : 434 Aufträge (20 neufs de plus, et « Minus nicht ausgleichen »), 431 faits ; 423 vus à l'écran jusqu'à la base relue, 8 prouvés seulement par essais, 3 restants (ORDRES-TABLE-S2-1225.md, 16:45).
 - Phrases connues, sans IA : 542 justes sur 855 avec le lecteur, 520 sans. Donc l'ordre existe, mais Wily ne le reconnaît pas toujours : c'est là que le travail est.
 
 ## Ce que « fait » veut dire
