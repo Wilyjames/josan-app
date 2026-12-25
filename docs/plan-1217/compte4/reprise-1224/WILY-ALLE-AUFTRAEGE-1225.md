@@ -43,6 +43,7 @@ Chaque fenêtre écrit dans son propre fichier de règles, n'élargit jamais une
 | K7 (départ) | 84 | 220 / 1680 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | MA-3 (départ) | 60 | 435 / 1200 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | MA-3 (25.12., 18:10) | 28 (MA-3b) + Teamleiter | MA-3b 503 / 560 ; Teamleiter 390 / 390 écrites, 33 / 43 à l'aveugle | Prüfstand de Z0 : 88 phrases, environ 65 bonnes au premier passage, le reste réparé et à rejouer | questions avec boutons quand la Baustelle manque | 7e858f096918 (c4/ma3-teamleiter-1225) |
+| MA-3 (25.12., 20:30) | MA-3b + Teamleiter | MA-3b 511 / 560 ; Teamleiter : 137 phrases de plus fixées en essais ; à l'aveugle avant réparation environ 50 bonnes sur 75 (Teamleiter) et 63 sur 72 (salariés) | 32 phrases jouées en 390 et 1440 avec « Ja » et « Rückgängig », 1 encore fausse dans l'app (« kannst du den jungs … stecken ») | quand quelque chose manque : boutons | 7794e5be884f (c4/ma3-teamleiter-1225) |
 | SMART-1 (départ) | 49 | 102 / 980 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | Z1 (départ) | 93 | 457 / 1860 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | Fuhrpark, Kraftstoff, Material, Material-QR (Z1, 25.12., 18:40) | 108 | à moi 2 124 / 2 160 dans l'app ; à l'aveugle (S5) 782 / 1 860, en cours | tous les neufs, 27 Material, 14 QR, 20 Kraftstoff jusqu'au Ja ; 6 à 390 ; 6 sans droit | 14. Sans Auftrag, exprès : vider les mouvements ; protocole avec signature et photos | 415d11bd6d5 (c4/z1-auftraege-1225) |
