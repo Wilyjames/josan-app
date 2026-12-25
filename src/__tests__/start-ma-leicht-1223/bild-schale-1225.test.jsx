@@ -51,8 +51,10 @@ describe("gezeichnet", () => {
   const html = async (an, extra = {}) => { globalThis.localStorage = lager({ "v2:schalter_gemerkt": JSON.stringify(an), "josan:ma:heute": karte(), "josan:ma:letzter_plan": JSON.stringify({ v: 1, konto: "ma1", wer: "Enno Sommer" }), ...extra });
     const { default: M } = await import("../../ma/MaSchlank.jsx"); return renderToStaticMarkup(React.createElement(M, { account: { id: "k1", role: "mitarbeiter", mitarbeiter_id: "ma1" } })); };
   it("AN : Kopf, die Schicht von heute, die nächste, die sechs Reiter", async () => {
-    const h = await html(AN); for (const w of ["Enno", "ES", "07:00 – 15:00", "Musterstadt Gbf", "Nächste Schicht", "Probeheim", "Wird geladen …"]) expect(h).toContain(w);
-    expect(h.match(/ma-tab-/g)).toHaveLength(6); expect(h).toContain('aria-current="page"'); expect(h).not.toContain("nicht gelesen");
+    const h = await html(AN); for (const w of ["Enno", "ES", "07:00 – 15:00", "Musterstadt Gbf", "Nächste Schicht", "Probeheim"]) expect(h).toContain(w); expect(h.toLowerCase()).not.toContain("wird geladen");
+    expect(h.match(/<button/g)).toHaveLength(6); expect(h).not.toContain("ma-tabbar"); expect(h).toContain('aria-current="page"'); expect(h).not.toContain("nicht gelesen");
   });
-  it("AUS : die Schale von gestern", async () => { const h = await html({ "ma:heute_block_1219": "an" }); expect(h).not.toContain("masb"); expect(h).toContain("ma-schlank-heute-zeile"); });
+  it("AUS, oder ohne Schicht für heute : nur das Startbild", async () => {
+    for (const h of [await html({ "ma:heute_block_1219": "an" }), await html(AN, { "josan:ma:heute": karte({ heute: null }) }), await html(AN, { "josan:ma:heute": karte({ konto: "k2" }) })]) { expect(h).not.toContain("masb"); expect(h).toContain("wird geladen"); }
+  });
 });

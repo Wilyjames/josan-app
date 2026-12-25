@@ -81,7 +81,7 @@ describe("T44 · H5 — SchichtDetail passe par faul()", () => {
 
   it("⑥ le point d'usage n'a PAS été enveloppé : faul() porte déjà sa barrière et son Suspense", () => {
     const faulSrc = ohneKommentare(readFileSync("src/components/FaulerBildschirm.jsx", "utf8"));
-    expect(faulSrc).toContain("<Grenze>");
+    expect(faulSrc).toContain("<Grenze warte={warte}>");
     expect(faulSrc).toContain("<React.Suspense");
     //  L'usage reste une balise nue : aucun <Suspense> ajouté autour d'elle.
     const usage = CODE.split("\n").find((l) => l.includes("<SchichtDetail "));
