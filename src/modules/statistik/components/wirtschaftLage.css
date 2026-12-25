@@ -161,7 +161,8 @@
 .shell .zt-loch h4{margin:0;font-size:inherit;font-weight:600;line-height:1.35;color:var(--tinte);font-variant-numeric:tabular-nums}
 .shell .zt-loch>p{margin:0}
 .shell .zt-loch>ul{list-style:none;margin:0;padding:0}
-.shell .zt-loch-z{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--sp-1) var(--sp-3);min-height:var(--tap);padding:var(--sp-1) 0;border-top:1px solid var(--linie-weich)}
+.shell .zt-loch-z{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--sp-1) var(--sp-3);min-height:var(--tap);padding:var(--sp-1) 0;border-top:1px solid var(--linie-weich)}
+.shell .zt-loch-z:has(>.zt-geld){grid-template-columns:minmax(0,1fr) auto auto}
 .shell .zt-loch-z .loes.loes{margin:0}
 .shell .zt-loch-z .loes:has(.loes-feld,.loes-offen),.shell .zt-loch-z .loes-ganz{grid-column:1/-1}
 .shell .zt-loch>.btn{margin-top:var(--sp-2)}
@@ -169,8 +170,8 @@
 .shell .stk table.st-rent tr.zt-zeile,.shell table.tbl-karten tr.zt-zeile{padding:0;border:0;background:none;box-shadow:none}
 .shell .stk table.st-rent tr.zt-zeile>td,.shell table.tbl-karten tr.zt-zeile>td{display:block}
 .shell .zt{position:static;width:100%;padding:var(--sp-3)}
-.shell .zt-loch-z{grid-template-columns:minmax(0,1fr) auto}
-.shell .zt-loch-z>.loes{grid-column:1/-1}
+.shell .zt-loch-z:has(>.zt-geld){grid-template-columns:minmax(0,1fr) auto}
+.shell .zt-loch-z>.zt-geld+.loes{grid-column:1/-1}
 .shell .zt .btn{min-height:var(--tap);padding-inline:var(--sp-3);flex:0 0 auto}
 .shell .zahl-auf{min-height:var(--tap)}
 .shell .stk table.st-rent .zahl-auf,.shell .wis table.wis-tabelle .zahl-auf,.shell .zvh-z .zahl-auf{margin:calc(var(--sp-2) * -1) 0}

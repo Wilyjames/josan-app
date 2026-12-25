@@ -11,7 +11,7 @@ function Loch({ loch, onErledigt }) {
       <h4>{tt(loch.wort)}: {n}{betrag ? ` · ${geld2(betrag)}` : ""}</h4>
       {!viele && dinge[0].name && ursache !== "lohn" ? <p>{dinge[0].name}{dinge[0].tag ? ` · ${anzeigeTag(dinge[0].tag)}` : ""}</p> : null}
       <Loesungen ursache={ursache} dinge={dinge} onErledigt={onErledigt} />
-      {viele ? <ul>{zeigt.map((d) => <li key={d.id} className="zt-loch-z"><span className="zt-wort"><span>{d.name}</span>{d.tag ? <small>{ursache === "zahlung" ? `${tt("fällig")} ` : ""}{anzeigeTag(d.tag)}</small> : null}</span><span className="zt-geld">{d.betrag ? geld2(d.betrag) : ""}</span><Loesungen klein ursache={ursache} dinge={[d]} onErledigt={onErledigt} /></li>)}</ul> : null}
+      {viele ? <ul>{zeigt.map((d) => <li key={d.id} className="zt-loch-z"><span className="zt-wort"><span>{d.name}</span>{d.tag ? <small>{ursache === "zahlung" ? `${tt("fällig")} ` : ""}{anzeigeTag(d.tag)}</small> : null}</span>{d.betrag ? <span className="zt-geld">{geld2(d.betrag)}</span> : null}<Loesungen klein ursache={ursache} dinge={[d]} onErledigt={onErledigt} /></li>)}</ul> : null}
       {dinge.length > ZUERST ? <button type="button" className="btn ghost sm" aria-expanded={alle} onClick={() => setAlle(!alle)}>{alle ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (${dinge.length})`}</button> : null}
     </section>
   );

@@ -112,7 +112,7 @@ function Stelle({ wer, ursache, alle, onErledigt, klein = false, sonst = null, n
   }
   if (!knoepfe.length) return sonst;
   const haupt = knoepfe.find((k) => k.haupt) || knoepfe[0], andere = klein ? [] : knoepfe.filter((k) => k !== haupt), taste = (k, klasse) => (
-    <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt ? undefined : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); druck(k); }}>{k.knopf}</button>);
+    <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt && !klein ? undefined : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); druck(k); }}>{klein ? k.kurz || k.knopf : k.knopf}</button>);
   return (
     <div className="loes" data-anker="loesen" data-ursache={ursache}>
       <div className="loes-haupt">{taste(haupt, klein ? "loes-z" : "loes-ja")}{andere.map((k) => taste(k, "loes-weg"))}{neben}</div>

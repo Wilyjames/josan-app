@@ -63,7 +63,7 @@ import { useDokumentAuffaelligkeiten } from "../../datencenter/veilleQuelle.js";
 // dans son sillage. Les TROIS portes (ce cockpit, StatistikBereich,
 // WirtschaftCockpit) l'importent, la copie jumelle d'ici est supprimée.
 import { kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../../statistik/logic.js";
-import { useMaterial } from "../../material/hooks.js"; import ZahlTeile, { Zahl } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { siehtLohnJePerson } from "../../statistik/lohnSichtbarkeit.js";
+import { useMaterial } from "../../material/hooks.js"; import ZahlTeile, { Zahl } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { siehtLohnJePerson } from "../../../lib/roles.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   darfAufgabeZuweisen,   // GF-03 (07.11.2026)
@@ -453,7 +453,7 @@ const POSTEN_SPALTE = Object.freeze({ pauschal: "pauschalUmlage", verwaltung: "s
   // GF-02 (07.11.2026) — R3.3, la règle de « Kosten & Erlöse » (`ohneLohnKeinGewinn`) : sans le Lohn
   // (ni calculé ni déposé), Kosten gesamt, Gewinn et Marge seraient chiffrés sans la main-d'œuvre,
   // trop hauts en silence. Ils disent « nicht gemessen », comme le poste Lohn.
-  const ohneLohn = !!zahlen.lohnFehlt; const zk = useZahlAuf(), za = zahlen.quelle && !geldStumm ? zk : null, zahl = (s, inhalt, z = "geld", leer = false) => <Zahl za={za} k={SUMME} z={z} s={s} leer={leer}>{inhalt}</Zahl>, zahlTeile = (z) => (za ? <ZahlTeile key={za.auf ? `${za.auf.k}|${za.auf.s}` : z} za={za} k={SUMME} z={z} fest drole={akteur} goto={oeffne} name={za.auf && za.auf.k !== SUMME ? "" : tt("Alle Baustellen")} q={{ ...zahlen.quelle, jePerson: siehtLohnJePerson(akteur) }} /> : null);   // Z2 25.12. : jede Zahl öffnet sich (statistik:zahl_oeffnet_1224)
+  const ohneLohn = !!zahlen.lohnFehlt; const zk = useZahlAuf(), za = zahlen.quelle && !geldStumm ? zk : null, zahl = (s, inhalt, z = "geld", leer = false) => <Zahl za={za} k={SUMME} z={z} s={s} leer={leer}>{inhalt}</Zahl>, zahlTeile = (z) => (za ? <ZahlTeile key={`${z}|${za.auf ? `${za.auf.k}|${za.auf.s}` : ""}`} za={za} k={SUMME} z={z} fest drole={akteur} goto={oeffne} name={za.auf && za.auf.k !== SUMME ? "" : tt("Alle Baustellen")} q={{ ...zahlen.quelle, jePerson: siehtLohnJePerson(akteur) }} /> : null);   // Z2 25.12. : jede Zahl öffnet sich (statistik:zahl_oeffnet_1224)
   // Audit 23.07 : la Note vit dans stammdaten.noten (id → note) — le champ
   // m.note n'existe pas sur les Mitarbeiter, la colonne restait toujours vide.
   const dash = useMemo(() => mitarbeiterDashboard({

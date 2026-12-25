@@ -101,7 +101,7 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
                   ? <button type="button" className="btn-ghost sm" data-anker={`kostenblick-abteilung.oeffnen.${z.rolle}`}
                     onClick={() => goto(z.view)}>{z.ic} {tt(z.titel)} ›</button>
                   : <span>{z.ic} {tt(z.titel)}</span>}</td>
-                <td data-betrag={z.gemessen ? z.betrag.toFixed(2) : ""}>{z.gemessen ? <Zahl za={za} k={z.rolle} s="kosten" leer={!z.betrag}>{zahlOderStrich(euro(z.betrag))}</Zahl> : <span className="hint">{tt(z.grund === "kein_recht" || z.grund === "geld_verborgen" ? KEIN_RECHT : laedt ? "wird gelesen" : "nicht gelesen")}</span>}</td>
+                <td data-betrag={z.gemessen ? z.betrag.toFixed(2) : ""}>{z.gemessen ? <Zahl za={za} k={z.rolle} s="kosten" leer={!z.betrag}>{zahlOderStrich(euro(z.betrag))}</Zahl> : <span className="muted">{tt(z.grund === "kein_recht" || z.grund === "geld_verborgen" ? KEIN_RECHT : laedt ? "wird gelesen" : "nicht gelesen")}</span>}</td>
               </tr><ZahlTeileZeile {...auf} k={z.rolle} /></Fragment>
             ))}
           </tbody>
