@@ -1,0 +1,1244 @@
+
+### abweichungen
+weg	master-1440	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	master-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+
+### abwesenheiten
+weg	master-1440	abwesenheiten	Knopf: Abwesenheit ungeklärt + # ›	
+weg	master-390	abwesenheiten	Knopf: Abwesenheit ungeklärt + # ›	
+
+### antr
+weg	master-1440	antr	Knopf: Schichttausch wartet auf Entscheidung # + # ›	
+weg	master-390	antr	Knopf: Schichttausch wartet auf Entscheidung # + # ›	
+
+### assistent
+weg	master-1440	assistent	Knopf: Wer kann am #. Oktober von # bis # Uhr in Musterstadt die SA	
+weg	master-1440	assistent	Knopf: Bereite den LN der KW # für Musterbahn vor	
+weg	master-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	master-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	master-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	master-1440	assistent	Feld: Frage an Josan	
+weg	master-390	assistent	Knopf: Wer kann am #. Oktober von # bis # Uhr in Musterstadt die SA	
+weg	master-390	assistent	Knopf: Bereite den LN der KW # für Musterbahn vor	
+weg	master-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	master-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	master-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	master-390	assistent	Feld: Frage an Josan	
+
+### auditmappe
+
+### berichte
+weg	master-1440	berichte	Knopf: Zu „Digitaler Zwilling“	
+weg	master-390	berichte	Knopf: Zu „Digitaler Zwilling“	
+
+### bestaetigungen
+
+### bilanz
+anderer Schirm	master-1440	bilanz	Spalte: Netto h	lohnauto
+anderer Schirm	master-1440	bilanz	Knopf: Berechne …	finanzen
+anderer Schirm	master-390	bilanz	Knopf: Berechne …	finanzen
+
+### chat
+weg	mitarbeiter-390	chat	Knopf: Ich bin da	
+weg	mitarbeiter-390	chat	Knopf: Keine offenen Punkte ›	
+weg	mitarbeiter-390	chat	Knopf: Schwarzes Brett # Geschäftsführung: Aushang: Wichtig	
+weg	mitarbeiter-390	chat	Knopf: LN-Management Direkt an die Abteilung	
+weg	mitarbeiter-390	chat	Knopf: Kraftstoff Direkt an die Abteilung	
+weg	mitarbeiter-390	chat	Knopf: Einsatzleitung Direkt an die Abteilung	
+weg	mitarbeiter-390	chat	Knopf: Materialwirtschaft Direkt an die Abteilung	
+weg	mitarbeiter-390	chat	Knopf: Verwaltung Direkt an die Abteilung	
+weg	mitarbeiter-390	chat	Knopf: Lohnbuchhaltung Direkt an die Abteilung	
+weg	mitarbeiter-390	chat	Knopf: Fuhrpark Direkt an die Abteilung	
+weg	mitarbeiter-390	chat	Knopf: Unterkunft Direkt an die Abteilung	
+weg	mitarbeiter-390	chat	Knopf: Fahrgemeinschaft Direkt an die Abteilung	
+weg	mitarbeiter-390	chat	Knopf: Geschäftsführung Direkt an die Abteilung	
+
+### chat-badge
+weg	mitarbeiter-390	chat-badge	Knopf: Ich bin da	
+weg	mitarbeiter-390	chat-badge	Knopf: Keine offenen Punkte ›	
+weg	mitarbeiter-390	chat-badge	Knopf: Schwarzes Brett # Geschäftsführung: Aushang: Wichtig	
+weg	mitarbeiter-390	chat-badge	Knopf: LN-Management Direkt an die Abteilung	
+weg	mitarbeiter-390	chat-badge	Knopf: Kraftstoff Direkt an die Abteilung	
+weg	mitarbeiter-390	chat-badge	Knopf: Einsatzleitung Direkt an die Abteilung	
+weg	mitarbeiter-390	chat-badge	Knopf: Materialwirtschaft Direkt an die Abteilung	
+weg	mitarbeiter-390	chat-badge	Knopf: Verwaltung Direkt an die Abteilung	
+weg	mitarbeiter-390	chat-badge	Knopf: Lohnbuchhaltung Direkt an die Abteilung	
+weg	mitarbeiter-390	chat-badge	Knopf: Fuhrpark Direkt an die Abteilung	
+weg	mitarbeiter-390	chat-badge	Knopf: Unterkunft Direkt an die Abteilung	
+weg	mitarbeiter-390	chat-badge	Knopf: Fahrgemeinschaft Direkt an die Abteilung	
+weg	mitarbeiter-390	chat-badge	Knopf: Geschäftsführung Direkt an die Abteilung	
+
+### cockpit
+weg	master-1440	cockpit	Titel: # Std. fehlen in der Kette dieser Woche — Engpass: Nachgewie	
+weg	master-1440	cockpit	Knopf: # Schichten Woche (zählend)	
+weg	master-1440	cockpit	Knopf: # Netto-h Woche (zählend)	
+weg	master-1440	cockpit	Knopf: Dario Beispiel ist am Donnerstag krankgemeldet — aber eingep	
+weg	master-1440	cockpit	Knopf: Dario Beispiel ist am Freitag krankgemeldet — aber eingeplan	
+weg	master-390	cockpit	Titel: # Std. fehlen in der Kette dieser Woche — Engpass: Nachgewie	
+weg	master-390	cockpit	Knopf: # Schichten Woche (zählend)	
+weg	master-390	cockpit	Knopf: # Netto-h Woche (zählend)	
+weg	master-390	cockpit	Knopf: Dario Beispiel ist am Donnerstag krankgemeldet — aber eingep	
+weg	master-390	cockpit	Knopf: Dario Beispiel ist am Freitag krankgemeldet — aber eingeplan	
+
+### datencenter
+
+### defizit
+
+### diagnose
+
+### dokumentation
+
+### dokumente
+weg	master-1440	dokumente	Titel: LÄUFT DEMNÄCHST AB ( # )	
+weg	master-1440	dokumente	Knopf: Erste Hilfe (Übung) abgelaufen · # Tage überfällig Cleo Must	
+weg	master-1440	dokumente	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke + # 	
+schnitt	master-390	dokumente	Titel: Personal	
+weg	master-390	dokumente	Titel: LÄUFT DEMNÄCHST AB ( # )	
+weg	master-390	dokumente	Knopf: Erste Hilfe (Übung) abgelaufen · # Tage überfällig Cleo Must	
+weg	master-390	dokumente	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke + # 	
+
+### durchfuehrung
+weg	master-1440	durchfuehrung	Knopf: # Beendet	
+weg	master-390	durchfuehrung	Knopf: # Beendet	
+
+### fahrgemeinschaft
+anderer Schirm	master-390	fahrgemeinschaft › Fahrten	Knopf: Alba Testmann	abwesenheiten › Zeiterfassung
+anderer Schirm	master-390	fahrgemeinschaft › Fahrten	Knopf: Bruno Probst-Probe	abwesenheiten › Zeiterfassung
+anderer Schirm	master-390	fahrgemeinschaft › Fahrten	Knopf: Cleo Musterfeld	durchfuehrung › Zeiterfassung
+anderer Schirm	master-390	fahrgemeinschaft › Fahrten	Knopf: Dario Beispiel	durchfuehrung › Zeiterfassung
+schnitt	master-390	fahrgemeinschaft › Nicht optimiert	Titel: Fahrgemeinschaften	
+
+### finanzen
+weg	master-1440	finanzen	Titel: ERLÖS JE BAUSTELLE · DEZEMBER #	
+weg	master-1440	finanzen	Knopf: Jetzt berechnen	
+weg	master-1440	finanzen	Spalte: Einnahmen	
+weg	master-1440	finanzen	Knopf: Rechnung überfällig — Zahlung nachfassen Musterstadt Gbf + #	
+weg	master-1440	finanzen › Überblick	Knopf: -# € GEWINN Dezember #	
+weg	master-1440	finanzen › Überblick	Titel: Einnahmen je Woche	
+weg	master-1440	finanzen › Rentabilität	Spalte: Selbst €/h Ziel	
+weg	master-390	finanzen	Titel: ERLÖS JE BAUSTELLE · DEZEMBER #	
+weg	master-390	finanzen	Knopf: Jetzt berechnen	
+weg	master-390	finanzen	Spalte: Einnahmen	
+weg	master-390	finanzen	Knopf: Rechnung überfällig — Zahlung nachfassen Musterstadt Gbf + #	
+weg	master-390	finanzen › Überblick	Knopf: -# € GEWINN Dezember #	
+weg	master-390	finanzen › Überblick	Titel: Einnahmen je Woche	
+weg	master-390	finanzen › Rentabilität	Spalte: Selbst €/h Ziel	
+
+### fuel
+anderer Reiter	master-1440	fuel	Feld: Betrag €	fuel › Σ Bericht
+anderer Schirm	master-1440	fuel	Knopf: Tankbeleg fehlt + # ›	notation
+schnitt	master-390	fuel	Titel: Kraftstoff	
+anderer Reiter	master-390	fuel	Feld: Betrag €	fuel › Σ Bericht
+anderer Schirm	master-390	fuel	Knopf: Tankbeleg fehlt + # ›	notation
+schnitt	master-390	fuel › Belege & Konten #	Reiter: Postfach	
+schnitt	master-390	fuel › Belege & Konten #	Reiter: Ausgabe · Rückgabe	
+schnitt	master-390	fuel › Rückzahlungen	Reiter: Anfragen #	
+weg	master-390	fuel › Lexoffice	Titel: LEXOFFICE — API-SCHLÜSSEL	
+weg	master-390	fuel › Lexoffice	Feld: Neuer API-Schlüssel	
+
+### fzadac
+
+### fzereignis
+
+### fzfahrten
+weg	master-1440	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	master-390	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+anderer Reiter	master-390	fzfahrten	Titel: STEUERUNG — Fuhrpark · beobachten	fzfahrten › Tag
+anderer Reiter	master-390	fzfahrten	Knopf: Aufgaben ansehen	fzfahrten › Tag
+anderer Reiter	master-390	fzfahrten	Knopf: Ziele ansehen	fzfahrten › Tag
+anderer Reiter	master-390	fzfahrten	Knopf: Berichte lesen	fzfahrten › Tag
+anderer Reiter	master-390	fzfahrten	Knopf: Entscheidungen	fzfahrten › Tag
+
+### fzfuehrerschein
+weg	master-1440	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	master-1440	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+weg	master-390	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	master-390	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+
+### fzkosten
+weg	master-1440	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+weg	master-390	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+
+### fzliste
+schnitt	master-390	fzliste	Titel: Fuhrpark	
+
+### fzpostfach
+
+### fzprotokoll
+
+### fzteam
+
+### fzversicherung
+
+### fzwartung
+weg	master-1440	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	master-390	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+
+### fzzuord
+weg	master-1440	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	master-1440	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+schnitt	master-390	fzzuord	Titel: Fuhrpark	
+weg	master-390	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	master-390	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+
+### gfcockpit
+weg	master-1440	gfcockpit	Knopf: # Nachgewiesen nicht gemessen	
+weg	master-1440	gfcockpit	Knopf: # Bilanz nicht gemessen	
+weg	master-1440	gfcockpit	Knopf: Sonderfälle mit Handlungsbedarf # Fälle # mit Handlungsbedar	
+weg	master-1440	gfcockpit	Knopf: Ersatz einplanen	
+weg	master-1440	gfcockpit	Knopf: Nichts zu öffnen	
+weg	master-1440	gfcockpit	Titel: Planspiel · Ausnahmen	
+weg	master-1440	gfcockpit	Titel: MORGEN-DIGEST ( # )	
+weg	master-1440	gfcockpit	Knopf: LN-Management # offen • Baustellen gesamt : # abgelehnt :	
+weg	master-390	gfcockpit	Knopf: # Nachgewiesen nicht gemessen	
+weg	master-390	gfcockpit	Knopf: # Bilanz nicht gemessen	
+weg	master-390	gfcockpit	Knopf: Sonderfälle mit Handlungsbedarf # Fälle # mit Handlungsbedar	
+weg	master-390	gfcockpit	Knopf: Ersatz einplanen	
+weg	master-390	gfcockpit	Knopf: Nichts zu öffnen	
+weg	master-390	gfcockpit	Titel: Planspiel · Ausnahmen	
+weg	master-390	gfcockpit	Titel: MORGEN-DIGEST ( # )	
+weg	master-390	gfcockpit	Knopf: LN-Management # offen • Baustellen gesamt : # abgelehnt :	
+anderer Schirm	master-390	gfcockpit	Titel: STEUERUNG — Koordination · beobachten	berichte
+anderer Schirm	master-390	gfcockpit	Knopf: Aufgaben ansehen	berichte
+anderer Schirm	master-390	gfcockpit	Knopf: Ziele ansehen	berichte
+anderer Schirm	master-390	gfcockpit	Knopf: Berichte lesen	berichte
+anderer Schirm	master-390	gfcockpit	Knopf: Entscheidungen	entscheidungen
+
+### heute
+weg	mitarbeiter-390	heute	Knopf: Ich bin vor Ort	
+weg	mitarbeiter-390	heute	Knopf: PSA & Kleidung bestätigen # Punkte · # SA offen	
+weg	mitarbeiter-390	heute	Knopf: Frag Josan	
+
+### konto
+weg	master-1440	konto	Knopf: Reset	
+
+### koord
+weg	master-1440	koord	Titel: ESKALATIONEN & RADAR ( # )	
+schnitt	master-390	koord	Titel: Koordination	
+weg	master-390	koord	Titel: ESKALATIONEN & RADAR ( # )	
+
+### kosten
+weg	master-1440	kosten	Titel: Kosten je Baustelle: # € gemessen, # € vorhergesagt	
+weg	master-390	kosten	Titel: Kosten je Baustelle: # € gemessen, # € vorhergesagt	
+
+### lage
+anderer Reiter	master-1440	lage	Titel: # Std. zu prüfen.	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: ‹ Frühere Woche	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Spätere Woche ›	lage › Cockpit
+weg	master-1440	lage	Knopf: # Nachgewiesen nicht gemessen	
+weg	master-1440	lage	Knopf: # Bilanz nicht gemessen	
+weg	master-1440	lage	Knopf: Was die Arbeit blockiert # Stunden # offen · # Blockaden auf	
+anderer Reiter	master-1440	lage	Titel: Bilanz schließt den Kreis	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Regelkreis schließt die Lücke	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Hebel starten	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Jetzt lösen	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Ersatz vorschlagen	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Im Wochenplan einsetzen	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Was Stunden kostet — und eine Handlung hat	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: In die Aufgabenliste	lage › Cockpit
+weg	master-1440	lage	Knopf: Person tauschen	
+anderer Reiter	master-1440	lage	Titel: Wer trägt wie viel der Lücke	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: # offen	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Wo die Stunden stehen: vom Auftrag bis zum Nachweis	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Jeder Schritt im Vergleich zum Ziel	lage › Cockpit
+weg	master-1440	lage	Knopf: Nichts zu öffnen	
+anderer Reiter	master-1440	lage	Titel: Beauftragte Stunden je Projekt und Funktion	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Zu den Projekten ›	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Leistungsnachweise: wo sie stehen	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Zu den Leistungsnachweisen ›	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Noch ohne Leistungsnachweis — laut Prüfung	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Woher die Zahlen kommen	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Wie schnell es vorangeht	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Zur Durchführung ›	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Geschätzter Stand, solange Zahlen fehlen · fällige Schichten	lage › Cockpit
+weg	master-1440	lage	Titel: Planspiel · Ausnahmen	
+anderer Reiter	master-1440	lage	Titel: Übung mit der Vorwoche	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Beauftragt	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Geplant	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Bestätigt	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Monat · Soll-Kaskade · Monatsschleife	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Tempo des Unternehmens	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Das Soll geht herunter	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Was der Monat gelehrt hat	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Hält das System: Rechte, Konten, Daten, Einstellungen.	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Jetzt öffnen	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Meine Ziele # Abweichung	lage › Cockpit
+weg	master-1440	lage	Titel: Danach nach freigegebenen Stunden	
+anderer Reiter	master-1440	lage	Titel: Deine Hebel	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Rechte und Rollen setzen	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Aufgabe löschen (mit Grund)	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Wiederherstellen aus dem Papierkorb	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Planungs-Strategie wählen	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Dein Gewicht in der Gesamtschleife	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Was bei dir liegt	lage › Cockpit
+weg	master-1440	lage	Titel: Deine Schritte nach Profil	
+weg	master-1440	lage	Knopf: Abläufe zeigen	
+anderer Reiter	master-1440	lage	Titel: Heute keine eigenen Schritte oder Aufträge offen	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Signale #	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Heute zuerst	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: LN fehlt Was im ganzen Haus offen ist Beispielhausen Bf · # 	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Heute im Einsatz	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Tagesplan öffnen	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: # –# Testdorf BÜ Kunde Zwei # # unbestätigt	lage › Cockpit
+weg	master-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	master-1440	lage	Knopf: # –# Musterstadt Gbf Kunde Eins # bestätigt	
+anderer Reiter	master-1440	lage	Titel: Jetzt erledigen	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Bestätigungen nachfassen # Leute # abgelehnt KW # # / # Schi	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Leistungsnachweise einholen #	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Anträge entscheiden #	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Mitarbeiter-Nachrichten beantworten #	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Deine Aufgaben	lage › Cockpit
+weg	master-1440	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke · # 	
+weg	master-1440	lage	Knopf: Frist morgen: Pflicht nicht gedeckt vor dem Einsatz #	
+weg	master-1440	lage	Knopf: LN fehlt Beispielhausen Bf · # · +# #	
+weg	master-1440	lage	Knopf: Nachbestellen · Rottenwarngerät (Übung) #	
+weg	master-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+anderer Reiter	master-1440	lage	Titel: Alle Aufgaben #	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Ablauf-Kontrolle	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Warum?	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Engpass je Träger	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Vertretung vorschlagen	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Vom Ereignis gestartet	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Zu den Vorschlägen	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Vorausblick	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Deckung je KW	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Abwesenheiten je KW	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: LV-Budget bis Projektende	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Ungewöhnlich im Wochenplan	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Machbarkeit und Kraftstoff	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Machbarkeit je KW	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Kraftstoff-Prognose je KW	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Prognose gegen Ist	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Ketten	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Ketten öffnen	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Fristen, die eine Kette brauchen	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Erneuerung als Kette vorbereiten	lage › Cockpit
+anderer Reiter	master-1440	lage	Knopf: Ersatz als Kette vorbereiten	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Wartet auf dich	lage › Cockpit
+anderer Reiter	master-1440	lage	Titel: Compliance-Radar	lage › Cockpit
+weg	master-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+anderer Reiter	master-390	lage	Titel: # Std. zu prüfen.	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: ‹ Frühere Woche	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Spätere Woche ›	lage › ‹ Cockpit
+weg	master-390	lage	Knopf: # Nachgewiesen nicht gemessen	
+weg	master-390	lage	Knopf: # Bilanz nicht gemessen	
+weg	master-390	lage	Knopf: Was die Arbeit blockiert # Stunden # offen · # Blockaden auf	
+anderer Reiter	master-390	lage	Titel: Bilanz schließt den Kreis	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Regelkreis schließt die Lücke	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Hebel starten	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Jetzt lösen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Ersatz vorschlagen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Im Wochenplan einsetzen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Was Stunden kostet — und eine Handlung hat	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: In die Aufgabenliste	lage › ‹ Cockpit
+weg	master-390	lage	Knopf: Person tauschen	
+anderer Reiter	master-390	lage	Titel: Wer trägt wie viel der Lücke	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: # offen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Wo die Stunden stehen: vom Auftrag bis zum Nachweis	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Jeder Schritt im Vergleich zum Ziel	lage › ‹ Cockpit
+weg	master-390	lage	Knopf: Nichts zu öffnen	
+anderer Reiter	master-390	lage	Titel: Beauftragte Stunden je Projekt und Funktion	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Zu den Projekten ›	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Leistungsnachweise: wo sie stehen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Zu den Leistungsnachweisen ›	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Noch ohne Leistungsnachweis — laut Prüfung	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Woher die Zahlen kommen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Wie schnell es vorangeht	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Zur Durchführung ›	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Geschätzter Stand, solange Zahlen fehlen · fällige Schichten	lage › ‹ Cockpit
+weg	master-390	lage	Titel: Planspiel · Ausnahmen	
+anderer Reiter	master-390	lage	Titel: Übung mit der Vorwoche	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Beauftragt	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Geplant	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Bestätigt	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Monat · Soll-Kaskade · Monatsschleife	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Tempo des Unternehmens	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Das Soll geht herunter	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Was der Monat gelehrt hat	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Hält das System: Rechte, Konten, Daten, Einstellungen.	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Jetzt öffnen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Meine Ziele # Abweichung	lage › ‹ Cockpit
+weg	master-390	lage	Titel: Danach nach freigegebenen Stunden	
+anderer Reiter	master-390	lage	Titel: Deine Hebel	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Rechte und Rollen setzen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Aufgabe löschen (mit Grund)	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Wiederherstellen aus dem Papierkorb	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Planungs-Strategie wählen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Dein Gewicht in der Gesamtschleife	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Was bei dir liegt	lage › ‹ Cockpit
+weg	master-390	lage	Titel: Deine Schritte nach Profil	
+weg	master-390	lage	Knopf: Abläufe zeigen	
+anderer Reiter	master-390	lage	Titel: Heute keine eigenen Schritte oder Aufträge offen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Signale #	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Heute zuerst	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: LN fehlt Was im ganzen Haus offen ist Beispielhausen Bf · # 	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Heute im Einsatz	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Tagesplan öffnen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: # –# Testdorf BÜ Kunde Zwei # # unbestätigt	lage › ‹ Cockpit
+weg	master-390	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	master-390	lage	Knopf: # –# Musterstadt Gbf Kunde Eins # bestätigt	
+anderer Reiter	master-390	lage	Titel: Jetzt erledigen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Bestätigungen nachfassen # Leute # abgelehnt KW # # / # Schi	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Leistungsnachweise einholen #	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Anträge entscheiden #	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Mitarbeiter-Nachrichten beantworten #	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Deine Aufgaben	lage › ‹ Cockpit
+weg	master-390	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke · # 	
+weg	master-390	lage	Knopf: Frist heute: Pflicht nicht gedeckt vor dem Einsatz #	
+weg	master-390	lage	Knopf: LN fehlt Beispielhausen Bf · # · +# #	
+weg	master-390	lage	Knopf: Nachbestellen · Rottenwarngerät (Übung) #	
+weg	master-390	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+anderer Reiter	master-390	lage	Titel: Alle Aufgaben #	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Ablauf-Kontrolle	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Warum?	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Engpass je Träger	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Vertretung vorschlagen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Vom Ereignis gestartet	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Zu den Vorschlägen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Vorausblick	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Deckung je KW	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Abwesenheiten je KW	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: LV-Budget bis Projektende	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Ungewöhnlich im Wochenplan	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Machbarkeit und Kraftstoff	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Machbarkeit je KW	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Kraftstoff-Prognose je KW	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Prognose gegen Ist	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Ketten	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Ketten öffnen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Fristen, die eine Kette brauchen	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Erneuerung als Kette vorbereiten	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Knopf: Ersatz als Kette vorbereiten	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Wartet auf dich	lage › ‹ Cockpit
+anderer Reiter	master-390	lage	Titel: Compliance-Radar	lage › ‹ Cockpit
+weg	master-390	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+
+### ln
+weg	master-1440	ln	Titel: Postfach · Eingang (noch nicht in der Liste oben) (#)	
+weg	master-1440	ln	Titel: Womit anfangen? Hinweise zur Prüfung	
+weg	master-1440	ln	Knopf: LN fehlt Beispielhausen Bf + # ›	
+weg	master-390	ln	Titel: Postfach · Eingang (noch nicht in der Liste oben) (#)	
+weg	master-390	ln	Titel: Womit anfangen? Hinweise zur Prüfung	
+weg	master-390	ln	Knopf: LN fehlt Beispielhausen Bf + # ›	
+
+### loehne
+
+### lohn
+anderer Schirm	master-1440	lohn	Feld: Mitarbeiter suchen …	quartal
+anderer Schirm	master-390	lohn	Feld: Mitarbeiter suchen …	quartal
+
+### lohnauto
+weg	master-1440	lohnauto	Titel: PRÜFASSISTENT · #-#	
+weg	master-1440	lohnauto	Knopf: Alba Testmann # × ohne Satz # # # € – # € –	
+weg	master-1440	lohnauto	Knopf: Bruno Probst-Probe # × ohne Satz # # # € – # € –	
+weg	master-1440	lohnauto	Knopf: Cleo Musterfeld # × ohne Satz # # # € – # € –	
+weg	master-1440	lohnauto	Knopf: Elif Übungsberg # × ohne Satz # # # € – # € –	
+weg	master-1440	lohnauto	Knopf: Falk Demowski # × ohne Satz # # # € – # € –	
+weg	master-1440	lohnauto › AZK-Einstellungen	Titel: Gilt im Monat #-#	
+schnitt	master-390	lohnauto	Titel: Lohn & Gehalt	
+weg	master-390	lohnauto	Titel: PRÜFASSISTENT · #-#	
+weg	master-390	lohnauto	Knopf: Alba Testmann # × ohne Satz # # # € – # € –	
+weg	master-390	lohnauto	Knopf: Bruno Probst-Probe # × ohne Satz # # # € – # € –	
+weg	master-390	lohnauto	Knopf: Cleo Musterfeld # × ohne Satz # # # € – # € –	
+weg	master-390	lohnauto	Knopf: Elif Übungsberg # × ohne Satz # # # € – # € –	
+weg	master-390	lohnauto	Knopf: Falk Demowski # × ohne Satz # # # € – # € –	
+weg	master-390	lohnauto	Knopf: Hanno Scheinbar # × ohne Satz # # # € – # € –	
+weg	master-390	lohnauto	Knopf: Ida Fantasius # × ohne Satz # # # € – # € –	
+weg	master-390	lohnauto	Knopf: Jaro Erfunden # × ohne Satz # # # € – # € –	
+weg	master-390	lohnauto › AZK-Einstellungen	Titel: Gilt im Monat #-#	
+
+### lohnmonat
+weg	master-1440	lohnmonat	Knopf: Monat lässt sich so nicht abschließen #-# + # ›	
+anderer Reiter	master-1440	lohnmonat › Mitarbeiter-Verlauf	Feld: Mitarbeiter suchen …	lohnmonat
+anderer Reiter	master-390	lohnmonat › Mitarbeiter-Verlauf	Feld: Mitarbeiter suchen …	lohnmonat
+
+### material
+anderer Schirm	master-1440	material	Knopf: Ausgabe · Rückgabe	fuel
+anderer Reiter	master-1440	material	Titel: Absperrbake (Übung) fehlt # Stück	material › Lager-Abgleich
+anderer Reiter	master-1440	material	Titel: Handlampe (Übung) fehlt # Stück	material › Lager-Abgleich
+weg	master-1440	material	Knopf: Nachbestellen · Rottenwarngerät (Übung) + # ›	
+anderer Schirm	master-390	material	Knopf: Ausgabe · Rückgabe	fuel
+anderer Reiter	master-390	material	Titel: Absperrbake (Übung) fehlt # Stück	material › Lager-Abgleich
+anderer Reiter	master-390	material	Titel: Handlampe (Übung) fehlt # Stück	material › Lager-Abgleich
+weg	master-390	material	Knopf: Nachbestellen · Rottenwarngerät (Übung) + # ›	
+weg	mitarbeiter-390	material	Titel: Alles im Blick. Alles sauber zurück.	
+
+### matverfolgung
+schnitt	master-390	matverfolgung	Titel: Material	
+weg	master-390	matverfolgung	Titel: Josan denkt mit # ›	
+
+### medizinisch
+
+### mein_zwilling
+weg	master-1440	mein_zwilling	Reiter: Mein Zwilling	
+weg	master-1440	mein_zwilling	Reiter: Planspiel	
+weg	master-1440	mein_zwilling	Titel: Deine Schritte nach Profil	
+weg	master-1440	mein_zwilling	Knopf: Abläufe zeigen	
+anderer Schirm	master-1440	mein_zwilling	Titel: Heute keine eigenen Schritte oder Aufträge offen	lage › Cockpit
+anderer Schirm	master-1440	mein_zwilling	Titel: Signale #	lage › Cockpit
+weg	master-1440	mein_zwilling	Titel: Verteilung nach Katalog	
+weg	master-1440	mein_zwilling	Knopf: Verteilung öffnen	
+anderer Schirm	master-1440	mein_zwilling	Titel: Zwilling-Steuerung	zwilling_regler
+weg	master-1440	mein_zwilling	Knopf: Regler öffnen	
+weg	master-1440	mein_zwilling	Titel: Auch in deiner Liste	
+anderer Schirm	master-1440	mein_zwilling	Knopf: Lage öffnen	assistent
+anderer Reiter	master-1440	mein_zwilling › Mein Zwilling	Titel: Mein digitaler Zwilling	mein_zwilling
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Alles finden	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Ganze Stadt	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Vollbild	zwilling_regler › Digitaler Zwilling
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Rundgang	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Der Kreislauf	
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Titel: Zeichen	zwilling_regler › Digitaler Zwilling
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Gedächtnis: merkt sich alles	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Vorschläge: macht Vorschläge	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Geschäftsführung: gibt das Ziel vor	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Vorausschau: sieht, was kommt	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Probe: probiert vorher aus	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Regler: vergleicht mit dem Ziel	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Sinne: misst, was ist	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Hände: handelt	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Stimme: spricht mit dir	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Projektmanager: holt den Auftrag, zieht Bilanz	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Statistiker: wertet aus	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: QM: weist ein und prüft	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Materialwirtschaft: stellt das Material	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Verwaltung: hält die Papiere in Ordnung	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Unterkunft: bucht das Bett	
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Beauftragt	gfcockpit
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Bilanz	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Fahrgemeinschaft: organisiert die Fahrt	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Administrator: hält das System am Laufen	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Person in Regel	
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Unterkunft	assistent
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Fuhrpark: stellt Fahrzeug und Fahrer	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Kraftstoff: sorgt für Kraftstoff	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Kommunikation: Glocke · Chat · Josan · Entscheidungen	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Person eingewiesen	
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Material	assistent
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Geplant	gfcockpit
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Freigegeben	fuel
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Fahrzeug und Fahrer	
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Kraftstoff	assistent
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Lohnbuchhaltung: rechnet ab · bleibt außen	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Fahrt	
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: System	assistent
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Der Mitarbeiter: macht die Stunde	zwilling_regler › Digitaler Zwilling
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Teamleiter: organisiert das Team	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Sakra vor Ort: meldet das Team, reicht den Nachweis ein	
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Bestätigt	gfcockpit
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Nachgewiesen	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Einsatzleitung: plant und besetzt	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: LN-Management: sichert den Nachweis	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Projekt der Woche: Projekt Übung Eins	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Projekt der Woche: Projekt Übung Drei	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Projekt der Woche: Projekt Übung Zwei	
+anderer Schirm	master-1440	mein_zwilling › Planspiel	Knopf: Durchgeführt	durchfuehrung
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Störungen: kommen von außen	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Netz der Abläufe: # Abläufe · # Funktionen	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Katalog: # Zeilen: wer bekommt was	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Fenster der App: alle Module und ihr Verhalten	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Zeit: heute · Rückblick · # Tage voraus	
+weg	master-1440	mein_zwilling › Planspiel	Knopf: Werkstatt: was noch gebaut wird	
+weg	master-390	mein_zwilling	Reiter: Mein Zwilling	
+weg	master-390	mein_zwilling	Reiter: Planspiel	
+weg	master-390	mein_zwilling	Titel: Deine Schritte nach Profil	
+weg	master-390	mein_zwilling	Knopf: Abläufe zeigen	
+anderer Schirm	master-390	mein_zwilling	Titel: Heute keine eigenen Schritte oder Aufträge offen	lage › ‹ Cockpit
+anderer Schirm	master-390	mein_zwilling	Titel: Signale #	lage › ‹ Cockpit
+weg	master-390	mein_zwilling	Titel: Verteilung nach Katalog	
+weg	master-390	mein_zwilling	Knopf: Verteilung öffnen	
+anderer Schirm	master-390	mein_zwilling	Titel: Zwilling-Steuerung	zwilling_regler
+weg	master-390	mein_zwilling	Knopf: Regler öffnen	
+weg	master-390	mein_zwilling	Titel: Auch in deiner Liste	
+anderer Schirm	master-390	mein_zwilling	Knopf: Lage öffnen	assistent
+anderer Reiter	master-390	mein_zwilling › Mein Zwilling	Titel: Mein digitaler Zwilling	mein_zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Alles finden	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Vollbild	zwilling_regler › Digitaler Zwilling
+weg	master-390	mein_zwilling › Planspiel	Knopf: Rundgang	
+weg	master-390	mein_zwilling › Planspiel	Knopf: Der Kreislauf	
+weg	master-390	mein_zwilling › Planspiel	Titel: Zeichen	
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Gedächtnis: merkt sich alles	zwilling_regler › Digitaler Zwilling
+weg	master-390	mein_zwilling › Planspiel	Knopf: Vorschläge: macht Vorschläge	
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Vorausschau: sieht, was kommt	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Probe: probiert vorher aus	zwilling_regler › Digitaler Zwilling
+weg	master-390	mein_zwilling › Planspiel	Knopf: Regler: vergleicht mit dem Ziel	
+weg	master-390	mein_zwilling › Planspiel	Knopf: Sinne: misst, was ist	
+weg	master-390	mein_zwilling › Planspiel	Knopf: Hände: handelt	
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Stimme: spricht mit dir	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Verwaltung: hält die Papiere in Ordnung	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Unterkunft: bucht das Bett	zwilling_regler › Digitaler Zwilling
+weg	master-390	mein_zwilling › Planspiel	Knopf: Person in Regel	
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Unterkunft	assistent
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Fuhrpark: stellt Fahrzeug und Fahrer	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Kraftstoff: sorgt für Kraftstoff	zwilling_regler › Digitaler Zwilling
+weg	master-390	mein_zwilling › Planspiel	Knopf: Kommunikation: Glocke · Chat · Josan · Entscheidungen	
+weg	master-390	mein_zwilling › Planspiel	Knopf: Person eingewiesen	
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Material	assistent
+weg	master-390	mein_zwilling › Planspiel	Knopf: Fahrzeug und Fahrer	
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Kraftstoff	assistent
+weg	master-390	mein_zwilling › Planspiel	Knopf: Fahrt	
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: System	assistent
+weg	master-390	mein_zwilling › Planspiel	Knopf: Der Mitarbeiter: macht die Stunde	
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Teamleiter: organisiert das Team	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Sakra vor Ort: meldet das Team, reicht den Nachweis ein	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Bestätigt	gfcockpit
+weg	master-390	mein_zwilling › Planspiel	Knopf: Nachgewiesen	
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Einsatzleitung: plant und besetzt	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: LN-Management: sichert den Nachweis	zwilling_regler › Digitaler Zwilling
+weg	master-390	mein_zwilling › Planspiel	Knopf: Projekt der Woche: Projekt Übung Eins	
+weg	master-390	mein_zwilling › Planspiel	Knopf: Projekt der Woche: Projekt Übung Drei	
+weg	master-390	mein_zwilling › Planspiel	Knopf: Projekt der Woche: Projekt Übung Zwei	
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Durchgeführt	durchfuehrung
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Katalog: # Zeilen: wer bekommt was	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Fenster der App: alle Module und ihr Verhalten	zwilling_regler › Digitaler Zwilling
+anderer Schirm	master-390	mein_zwilling › Planspiel	Knopf: Zeit: heute · Rückblick · # Tage voraus	zwilling_regler › Digitaler Zwilling
+
+### monat
+anderer Schirm	master-1440	monat	Spalte: Netto h	lohnauto
+weg	master-1440	monat	Spalte: Ist h	
+anderer Schirm	master-390	monat	Spalte: Netto h	lohnmonat
+weg	master-390	monat	Spalte: Ist h	
+
+### notation
+
+### plan
+weg	master-1440	plan	Feld: Frage an Josan	
+weg	master-1440	plan	Knopf: # Schichten unvollständig	
+weg	master-1440	plan	Knopf: #-# # fehlt × SA Enno Sandmark SI	
+weg	master-1440	plan	Knopf: #-# # fehlt × SA Linus Tannreich	
+weg	master-1440	plan	Knopf: #-# # fehlt × bis Di # SAS	
+weg	master-1440	plan	Knopf: #-# # fehlt × bis Do # SAS	
+weg	master-1440	plan	Knopf: #-# # fehlt × BÜP Joris Fernbach SI	
+weg	master-1440	plan	Knopf: #-# # fehlt × SA Sverre Morgental HELFER	
+weg	master-1440	plan	Knopf: #-# # fehlt × SA Ida Fantasius SI	
+weg	master-1440	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+schnitt	master-390	plan	Titel: Disposition	
+weg	master-390	plan	Titel: Frage an Josan ›	
+weg	master-390	plan	Knopf: # Schichten unvollständig	
+weg	master-390	plan	Knopf: #-# # fehlt × SA Enno Sandmark SI	
+weg	master-390	plan	Knopf: #-# # fehlt × SA Linus Tannreich	
+weg	master-390	plan	Knopf: #-# # fehlt × BÜP Joris Fernbach SI	
+weg	master-390	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+
+### postfach
+weg	master-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+anderer Schirm	master-1440	postfach	Knopf: Alle zeigen (#)	assistent
+weg	master-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+anderer Schirm	master-390	postfach	Knopf: Alle zeigen (#)	assistent
+
+### projekte
+weg	master-1440	projekte	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung 	
+schnitt	master-390	projekte	Titel: Projekte	
+weg	master-390	projekte	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung 	
+
+### projektierung
+
+### psakleidung
+
+### qmcockpit
+weg	master-1440	qmcockpit	Titel: Zuerst kontrollieren: Probeheim Strecke	
+weg	master-1440	qmcockpit	Knopf: Ein Prüfer würde hier etwas finden + # ›	
+weg	master-390	qmcockpit	Titel: Zuerst kontrollieren: Probeheim Strecke	
+weg	master-390	qmcockpit	Knopf: Ein Prüfer würde hier etwas finden + # ›	
+
+### quartal
+schnitt	master-390	quartal	Titel: Disposition	
+
+### rentab
+weg	master-1440	rentab	Titel: WIRTSCHAFTS-ALARME ( # )	
+weg	master-1440	rentab	Knopf: Musterstadt Gbf Musterstadt Gbf ist rot — und ohne offene En	
+weg	master-1440	rentab	Knopf: Probeheim Strecke Probeheim Strecke ist rot — und ohne offen	
+weg	master-1440	rentab	Knopf: Modellingen Hbf Modellingen Hbf ist rot — und ohne offene En	
+anderer Schirm	master-1440	rentab	Spalte: Ergebnis	defizit
+anderer Schirm	master-1440	rentab	Spalte: Prognose	gfcockpit
+schnitt	master-390	rentab	Titel: Controlling	
+weg	master-390	rentab	Titel: WIRTSCHAFTS-ALARME ( # )	
+weg	master-390	rentab	Knopf: Musterstadt Gbf Musterstadt Gbf ist rot — und ohne offene En	
+weg	master-390	rentab	Knopf: Probeheim Strecke Probeheim Strecke ist rot — und ohne offen	
+weg	master-390	rentab	Knopf: Modellingen Hbf Modellingen Hbf ist rot — und ohne offene En	
+schnitt	master-390	rentab	Spalte: Kunde	
+schnitt	master-390	rentab	Spalte: Erlös	
+schnitt	master-390	rentab	Spalte: Lohn	
+schnitt	master-390	rentab	Spalte: Baustellen	
+
+### schulungen
+schnitt	master-390	schulungen	Titel: Personal	
+
+### showroom
+weg	master-1440	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	master-1440	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	master-1440	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+weg	master-390	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	master-390	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	master-390	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+schnitt	master-390	showroom	Knopf: Musterstadt Gbf #. – #.	
+schnitt	master-390	showroom	Knopf: Beispielhausen Bf #. – #.	
+
+### speicher
+weg	master-1440	speicher	Knopf: Alle empfangenen Uploads löschen	
+weg	master-1440	speicher	Knopf: App-Cache leeren & neu laden	
+weg	master-390	speicher	Knopf: Alle empfangenen Uploads löschen	
+weg	master-390	speicher	Knopf: App-Cache leeren & neu laden	
+
+### stamm
+weg	master-1440	stamm	Feld: SAS/BAE	
+weg	master-1440	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+weg	master-1440	stamm	Knopf: Vertretung ohne Recht für den Ablauf-Schritt p-rolle-teamlei	
+css	master-390	stamm	Knopf: Aus	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Toleranz über Vertrag (%)	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+falte	master-390	stamm	Knopf: Speichern	
+css	master-390	stamm	Knopf: Vertrag	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Woche	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Monat	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Woche und Monat	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Woche anzeigen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Demo-Modus starten	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Excel exportieren	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Excel importieren	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: SharePoint importieren	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Einsatzplanung entfernen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Verbrauch l/# km	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Verbrauch Bus l/# km	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Kraftstoffpreis €/l	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Kraftstoff	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Ziel-Stunden/Woche (Auslastung)	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: https://facebook.com/…	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: https://instagram.com/…	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: https://tiktok.com/@…	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Zu den Konditionen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: ＋ Stufe hinzufügen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Standard	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: ＋ Funktion hinzufügen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: # SA	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: # BAE	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: # SAS	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: # SI	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: # HIB	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: # ATWS BED	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: # HELFER	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: ＋ Paar hinzufügen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+weg	master-390	stamm	Feld: SAS/BAE	
+css	master-390	stamm	Knopf: ＋ Kombination hinzufügen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Titel: Info	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: DB Bahnbau	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Leonhard Weiss	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Sonstige	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Spitzke	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: DB Bahnbau zu ergänzen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: FSG FSG — Tagesnachweis/-Protokoll Personal (FSG GmbH)	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Fwd FWD — Tagesnachweis/-Protokoll Personal	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: InfraGo InfraGO — Leistungsnachweis	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Leonhard Weiss zu ergänzen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Sonstige zu ergänzen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Spitzke zu ergänzen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Name des Auftraggebers	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Anlegen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Beispielhausen Bf · Straße Nr.	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Beispielhausen Bf · PLZ	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Beispielhausen Bf · Ort	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Beispielhausen Bf · Land	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: prüfen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Archivieren	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Modellingen Hbf · Straße Nr.	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Modellingen Hbf · PLZ	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Modellingen Hbf · Ort	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Modellingen Hbf · Land	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Musterstadt Gbf · Straße Nr.	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Musterstadt Gbf · PLZ	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Musterstadt Gbf · Ort	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Musterstadt Gbf · Land	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Probeheim Strecke · Straße Nr.	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Probeheim Strecke · PLZ	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Probeheim Strecke · Ort	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Probeheim Strecke · Land	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Testdorf BÜ · Straße Nr.	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Testdorf BÜ · PLZ	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Testdorf BÜ · Ort	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Testdorf BÜ · Land	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Übungstal Tunnel · Straße Nr.	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Übungstal Tunnel · PLZ	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Übungstal Tunnel · Ort	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Übungstal Tunnel · Land	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Nur abgelaufene Nachweise sperren Standard: eine unvollständ	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Fehlende UND abgelaufene Nachweise sperren Streng: ohne hint	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vorschau: Horizont in Tagen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Rechte anzeigen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Ausgetretene zeigen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Gelöschte anzeigen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Baustellen-Mitarbeiter wählen …	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Bearbeiten	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Alba Testmann	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Spalte: # SA W	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Spalte: Geringfügig # h (SAKRA)	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Spalte: Geringfügig # h	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Spalte: Teilzeit # h	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: — Mitarbeiter wählen —	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab Fr., #	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: Übernehmen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Alba Testmann	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Alba Testmann	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Arvid Brachfeld	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Arvid Brachfeld	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Bruno Probst-Probe	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Bruno Probst-Probe	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Cleo Musterfeld	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Cleo Musterfeld	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Dario Beispiel	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Dario Beispiel	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Elif Übungsberg	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Elif Übungsberg	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Enno Sandmark	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Enno Sandmark	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Falk Demowski	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Falk Demowski	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Gesa Platzhalter	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Gesa Platzhalter	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Hanno Scheinbar	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Hanno Scheinbar	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Ida Fantasius	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Ida Fantasius	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Jaro Erfunden	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Jaro Erfunden	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Joris Fernbach	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Joris Fernbach	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Kira Vorlage	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Kira Vorlage	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Lasse Attrappe	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Lasse Attrappe	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Linus Tannreich	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Linus Tannreich	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Mila Modellmann	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Mila Modellmann	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Nico Versuch	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Nico Versuch	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Oda Skizze	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Oda Skizze	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Piet Entwurf	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Piet Entwurf	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Quinn Schablone	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Quinn Schablone	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Romy Kulisse	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Romy Kulisse	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Silas Szenario	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Silas Szenario	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Vertragliche Wochenstunden · Sverre Morgental	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: gültig ab · Sverre Morgental	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Knopf: DATEV-PNr. übernehmen	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+weg	master-390	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+css	master-390	stamm	Feld: Gleisbereich nur mit Freigabe betreten Ständiger Sichtkontak	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+css	master-390	stamm	Feld: Sicherungsplan vor Schichtbeginn prüfen Einweisung aller Krä	.sec[data-sf="zu"] > :not(.sec-h) ¦ display:none ¦ @media screen and (max-width: 620px)
+weg	master-390	stamm	Knopf: Vertretung ohne Recht für den Ablauf-Schritt p-rolle-teamlei	
+
+### statkosten
+
+### statzuord
+
+### tagesbericht
+
+### tagesberichte_team
+anderer Schirm	master-1440	tagesberichte_team	Titel: Digitaler Zwilling	zwilling_regler
+anderer Schirm	master-1440	tagesberichte_team	Spalte: Urlaub	tagesbericht
+anderer Schirm	master-1440	tagesberichte_team	Spalte: Krank	lohnauto › Büro › Monatskalender
+anderer Schirm	master-390	tagesberichte_team	Titel: Digitaler Zwilling	zwilling_regler
+
+### todos
+weg	master-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	master-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+
+### todosall
+anderer Schirm	master-1440	todosall	Knopf: Lage öffnen	assistent
+schnitt	master-390	todosall	Titel: Koordination	
+anderer Schirm	master-390	todosall	Knopf: Lage öffnen	assistent
+
+### ueberwachung
+weg	master-1440	ueberwachung	Titel: Zuerst kontrollieren: Probeheim Strecke	
+weg	master-390	ueberwachung	Titel: Zuerst kontrollieren: Probeheim Strecke	
+
+### unbest
+weg	master-1440	unbest	Titel: # Schicht hält voraussichtlich nicht	
+weg	master-1440	unbest	Titel: PLANUNGS-FÄLLE ( # )	
+weg	master-1440	unbest	Knopf: Schicht nicht bestätigt + # ›	
+weg	master-390	unbest	Titel: # Schicht hält voraussichtlich nicht	
+weg	master-390	unbest	Titel: PLANUNGS-FÄLLE ( # )	
+weg	master-390	unbest	Knopf: Schicht nicht bestätigt + # ›	
+
+### unterkunft
+weg	master-1440	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+schnitt	master-390	unterkunft	Titel: Unterkunft	
+weg	master-390	unterkunft › Übersicht	Knopf: zusammenlegen? Pension Probe #/# · Haus Übungsblick: #/# — #	
+weg	master-390	unterkunft › Unterkünfte	Knopf: auszieht heute	
+weg	master-390	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+
+### urlaubverw
+
+### verlauf
+
+### wa
+schnitt	master-390	wa	Titel: Kommunikation	
+
+### ziele
+schnitt	master-390	ziele	Titel: Koordination	
+
+### zwilling_regler
+weg	master-1440	zwilling_regler	Reiter: Planspiel	
+weg	master-1440	zwilling_regler	Knopf: # Nachgewiesen LN-Management noch nicht erfasst Soll # % — k	
+weg	master-1440	zwilling_regler › Übersicht	Feld: Soll · Kraftstoff · Kraftstoff	
+weg	master-1440	zwilling_regler › Übersicht	Feld: Soll · System · Administrator	
+weg	master-1440	zwilling_regler › Schwellen	Titel: Keine neue Schwelle nötig.	
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Titel: Zwilling-Steuerung	zwilling_regler
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Reiter: Ziele	zwilling_regler
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Reiter: Glieder	zwilling_regler
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Reiter: Fristen	zwilling_regler
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Reiter: Szenarien	zwilling_regler
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Reiter: Vergleich	zwilling_regler
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Reiter: Selbstständigkeit	zwilling_regler
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Reiter: Übersicht	zwilling_regler
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Reiter: Dossier	zwilling_regler
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Reiter: Einstellen	zwilling_regler
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Reiter: Schwellen	zwilling_regler
+weg	master-1440	zwilling_regler › Planspiel	Titel: Planspiel · Einstellen	
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Knopf: Alles finden	zwilling_regler › Digitaler Zwilling
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Knopf: Ganze Stadt	zwilling_regler › Digitaler Zwilling
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Knopf: Vollbild	zwilling_regler › Digitaler Zwilling
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Titel: Zeichen	zwilling_regler › Digitaler Zwilling
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Knopf: Das Ziel je Bahnhof die Bahn entlang	zwilling_regler › Digitaler Zwilling
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Gedächtnis: merkt sich alles	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Vorschläge: macht Vorschläge	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Geschäftsführung: gibt das Ziel vor	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Vorausschau: sieht, was kommt	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Probe: probiert vorher aus	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Regler: vergleicht mit dem Ziel	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Sinne: misst, was ist	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Hände: handelt	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Stimme: spricht mit dir	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Statistiker: wertet aus	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: QM: weist ein und prüft	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Materialwirtschaft: stellt das Material	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Verwaltung: hält die Papiere in Ordnung	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Unterkunft: bucht das Bett	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Bilanz	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Fahrgemeinschaft: organisiert die Fahrt	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Administrator: hält das System am Laufen	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Person in Regel	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Fuhrpark: stellt Fahrzeug und Fahrer	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Kraftstoff: sorgt für Kraftstoff	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Kommunikation: Glocke · Chat · Josan · Entscheidungen	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Person eingewiesen	
+anderer Schirm	master-1440	zwilling_regler › Planspiel	Knopf: Material	assistent
+anderer Schirm	master-1440	zwilling_regler › Planspiel	Knopf: Geplant	gfcockpit
+anderer Schirm	master-1440	zwilling_regler › Planspiel	Knopf: Freigegeben	fuel
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Fahrzeug und Fahrer	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Lohnbuchhaltung: rechnet ab · bleibt außen	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Fahrt	
+anderer Schirm	master-1440	zwilling_regler › Planspiel	Knopf: System	assistent
+anderer Reiter	master-1440	zwilling_regler › Planspiel	Knopf: Der Mitarbeiter: macht die Stunde	zwilling_regler › Digitaler Zwilling
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Teamleiter: organisiert das Team	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Sakra vor Ort: meldet das Team, reicht den Nachweis ein	
+anderer Schirm	master-1440	zwilling_regler › Planspiel	Knopf: Bestätigt	gfcockpit
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Nachgewiesen	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Einsatzleitung: plant und besetzt	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: LN-Management: sichert den Nachweis	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Projekt der Woche: Projekt Übung Eins	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Projekt der Woche: Projekt Übung Drei	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Projekt der Woche: Projekt Übung Zwei	
+anderer Schirm	master-1440	zwilling_regler › Planspiel	Knopf: Durchgeführt	durchfuehrung
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Störungen: kommen von außen	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Netz der Abläufe: # Abläufe · # Funktionen	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Katalog: # Zeilen: wer bekommt was	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Fenster der App: alle Module und ihr Verhalten	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Zeit: heute · Rückblick · # Tage voraus	
+weg	master-1440	zwilling_regler › Planspiel	Knopf: Werkstatt: was noch gebaut wird	
+weg	master-390	zwilling_regler	Reiter: Planspiel	
+weg	master-390	zwilling_regler	Knopf: # Nachgewiesen LN-Management noch nicht erfasst Soll # % — k	
+weg	master-390	zwilling_regler › Übersicht	Feld: Soll · Kraftstoff · Kraftstoff	
+weg	master-390	zwilling_regler › Übersicht	Feld: Soll · System · Administrator	
+weg	master-390	zwilling_regler › Schwellen	Titel: Keine neue Schwelle nötig.	
+anderer Reiter	master-390	zwilling_regler › Planspiel	Titel: Zwilling-Steuerung	zwilling_regler
+anderer Reiter	master-390	zwilling_regler › Planspiel	Reiter: Ziele	zwilling_regler
+anderer Reiter	master-390	zwilling_regler › Planspiel	Reiter: Glieder	zwilling_regler
+anderer Reiter	master-390	zwilling_regler › Planspiel	Reiter: Fristen	zwilling_regler
+anderer Reiter	master-390	zwilling_regler › Planspiel	Reiter: Szenarien	zwilling_regler
+anderer Reiter	master-390	zwilling_regler › Planspiel	Reiter: Vergleich	zwilling_regler
+anderer Reiter	master-390	zwilling_regler › Planspiel	Knopf: Lage öffnen	zwilling_regler
+
+### poussé vers le bas (était dans les 1 000 premiers pixels, plus de 1 500 plus bas)
+master-1440	gfcockpit	Knopf: Was wäre wenn?	257 → 12964
+master-1440	gfcockpit	Titel: # Std. zu prüfen.	386 → 3220
+master-1440	gfcockpit	Knopf: ‹ Frühere Woche	616 → 3450
+master-1440	gfcockpit	Knopf: Spätere Woche ›	616 → 3450
+master-1440	gfcockpit	Titel: Jede beauftragte Stunde bis in die Bilanz	722 → 3556
+master-1440	gfcockpit	Knopf: # Beauftragt # Std.	775 → 3639
+master-1440	gfcockpit	Knopf: # Geplant # Std.	775 → 3639
+master-1440	gfcockpit	Knopf: # Bestätigt # Std.	775 → 3639
+master-1440	gfcockpit	Knopf: # Durchgeführt # Std.	775 → 3639
+master-1440	gfcockpit	Knopf: # Freigegeben # Std.	775 → 3639
+master-1440	gfcockpit	Knopf: Stunden zu prüfen # Stunden # von # Std. freigegeben · KW # 	917 → 3850
+master-1440	gfcockpit	Knopf: Hier hängt es gerade Bestätigung # Std. unter dem Soll von „	917 → 3850
+master-1440	gfcockpit	Knopf: Was die Arbeit blockiert # Fälle # offen · ohne Stundenangab	917 → 3850
+master-1440	todosall	Knopf: Was wäre wenn?	257 → 6691
+master-1440	todosall	Titel: # offene Aufgaben, keine aus einer Abweichung	363 → 6797
+master-1440	todosall	Knopf: Alle zeigen (#)	905 → 7301
+master-1440	ueberwachung	Knopf: Was wäre wenn?	257 → 2213
+master-1440	ueberwachung	Knopf: Abweichungen öffnen	345 → 2297
+master-1440	ueberwachung	Titel: Warum?	535 → 2545
+master-1440	todos	Knopf: Was wäre wenn?	257 → 3434
+master-1440	zwilling_regler › Szenarien	Titel: Wer fehlt — und wer übernimmt?	341 → 17308
+master-1440	zwilling_regler › Szenarien	Titel: Wer fehlt?	527 → 17514
+master-1440	zwilling_regler › Szenarien	Knopf: Administrator	567 → 17554
+master-1440	zwilling_regler › Szenarien	Knopf: Geschäftsführung	567 → 17554
+master-1440	zwilling_regler › Szenarien	Knopf: Teamleiter	567 → 17554
+master-1440	zwilling_regler › Szenarien	Knopf: Einsatzleitung	567 → 17554
+master-1440	zwilling_regler › Szenarien	Knopf: Statistiker	567 → 17554
+master-1440	zwilling_regler › Szenarien	Knopf: Kraftstoff	567 → 17554
+master-1440	zwilling_regler › Szenarien	Knopf: Fuhrpark	567 → 17554
+master-1440	zwilling_regler › Szenarien	Knopf: Verwaltung	567 → 17604
+master-1440	zwilling_regler › Szenarien	Knopf: Lohnbuchhaltung	617 → 17604
+master-1440	zwilling_regler › Szenarien	Knopf: Materialwirtschaft	617 → 17604
+master-1440	zwilling_regler › Szenarien	Knopf: LN-Management	617 → 17604
+master-1440	zwilling_regler › Szenarien	Knopf: Projektmanager	617 → 17604
+master-1440	zwilling_regler › Szenarien	Knopf: Unterkunft	617 → 17604
+master-1440	zwilling_regler › Szenarien	Knopf: Fahrgemeinschaft	617 → 17654
+master-1440	zwilling_regler › Szenarien	Knopf: Qualitätsmanagement	667 → 17654
+master-1440	zwilling_regler › Szenarien	Knopf: Durchspielen	761 → 17748
+master-1440	zwilling_regler › Szenarien	Titel: Zwei Szenarien nebeneinander	902 → 17889
+master-1440	zwilling_regler › Vergleich	Titel: Zwei Szenarien nebeneinander — welches kostet weniger Stunde	341 → 3394
+master-1440	zwilling_regler › Vergleich	Titel: A und B wählen	560 → 3613
+master-1440	zwilling_regler › Vergleich	Titel: Szenario A	616 → 3669
+master-1440	zwilling_regler › Vergleich	Knopf: Personal fällt aus	642 → 3695
+master-1440	zwilling_regler › Vergleich	Knopf: Baustelle fällt aus	642 → 3695
+master-1440	zwilling_regler › Vergleich	Knopf: Büro fehlt	642 → 3695
+master-1440	zwilling_regler › Vergleich	Knopf: Neue Baustelle	692 → 3745
+master-1440	zwilling_regler › Vergleich	Knopf: Einstellung testen	692 → 3745
+master-1440	zwilling_regler › Vergleich	Knopf: Gemischt	692 → 3745
+master-1440	zwilling_regler › Vergleich	Knopf: Ereignis	742 → 3795
+master-1440	zwilling_regler › Vergleich	Knopf: # SI	848 → 3900
+master-1440	zwilling_regler › Vergleich	Knopf: # SA	848 → 3900
+master-1440	zwilling_regler › Vergleich	Knopf: # HELFER	848 → 3900
+master-1440	zwilling_regler › Vergleich	Knopf: # SAS	848 → 3900
+master-1440	zwilling_regler › Vergleich	Knopf: # BÜP	898 → 3950
+master-1440	zwilling_regler › Vergleich	Titel: Szenario B	616 → 3669
+master-1440	zwilling_regler › Selbstständigkeit	Titel: Für Fachleute: jede Zeile einzeln	777 → 4383
+master-1440	zwilling_regler › Selbstständigkeit	Knopf: Lage öffnen	897 → 5204
+master-1440	zwilling_regler › Schwellen	Knopf: # Schwellen ohne Vorschlag Mindestens # Schritte je Frist, #	867 → 2667
+master-1440	cockpit	Knopf: Was wäre wenn?	257 → 2973
+master-1440	cockpit	Knopf: Zu den Entscheidungen	345 → 3057
+master-1440	cockpit	Titel: Warum?	555 → 3250
+master-1440	cockpit	Knopf: Alle zeigen (#)	925 → 3607
+master-1440	plan	Knopf: Was hier ansteht (#)	340 → 5446
+master-1440	plan	Knopf: Was wäre wenn?	344 → 5446
+master-1440	plan	Knopf: KW # im Plan öffnen	430 → 5041
+master-1440	plan	Knopf: Details	430 → 5041
+master-1440	plan	Knopf: Diese Woche prüfen	696 → 4729
+master-1440	bilanz	Knopf: Was wäre wenn?	305 → 5616
+master-1440	postfach	Knopf: Was wäre wenn?	257 → 5250
+master-1440	datencenter	Knopf: Was wäre wenn?	257 → 2251
+master-1440	fuel	Knopf: Was hier ansteht (#)	269 → 2513
+master-1440	fuel	Knopf: Was wäre wenn?	273 → 2513
+master-1440	unbest	Knopf: Was hier ansteht (#)	340 → 3255
+master-1440	unbest	Knopf: Was wäre wenn?	344 → 3255
+master-1440	durchfuehrung	Knopf: Was wäre wenn?	316 → 3439
+master-1440	antr	Knopf: Was hier ansteht (#)	257 → 4746
+master-1440	antr	Knopf: Was wäre wenn?	261 → 4746
+master-1440	abwesenheiten	Knopf: Was hier ansteht (#)	257 → 1810
+master-1440	abwesenheiten	Knopf: Was wäre wenn?	261 → 1810
+master-1440	abwesenheiten › Zeiterfassung	Titel: # offener Antrag: # Schichten im Plan betroffen	557 → 17261
+master-1440	abwesenheiten › Zeiterfassung	Titel: Warum?	729 → 17414
+master-1440	lohnmonat	Knopf: Was hier ansteht (#)	257 → 2067
+master-1440	ln	Knopf: Was hier ansteht (#)	269 → 1911
+master-1440	ln	Knopf: Was wäre wenn?	273 → 1911
+master-1440	finanzen	Knopf: Was hier ansteht (#)	257 → 11271
+master-1440	finanzen	Knopf: Was wäre wenn?	261 → 11271
+master-1440	finanzen	Titel: # Baustellen laut Prognose im Minus	371 → 10648
+master-1440	finanzen	Titel: Warum?	543 → 10855
+master-1440	rentab	Knopf: Was wäre wenn?	257 → 3457
+master-1440	rentab	Titel: # Baustellen laut Prognose im Minus	431 → 3563
+master-1440	rentab	Titel: Warum?	603 → 3770
+master-1440	statzuord	Knopf: Was wäre wenn?	257 → 3249
+master-1440	statzuord	Titel: # Kosten-Zuordnungen vorgeschlagen — zur Bestätigung	443 → 2500
+master-1440	statzuord	Titel: Warum?	615 → 2653
+master-1440	statzuord	Knopf: Alle zeigen (#)	985 → 3010
+master-1440	defizit	Knopf: Was wäre wenn?	257 → 5659
+master-1440	defizit	Titel: # Baustellen im Minus — mit Ursache in der Kette	431 → 4926
+master-1440	defizit	Titel: Warum?	623 → 5115
+master-1440	auditmappe	Knopf: Was wäre wenn?	257 → 2100
+master-1440	qmcockpit	Knopf: Was wäre wenn?	257 → 4303
+master-1440	dokumente	Knopf: Was hier ansteht (#)	257 → 4834
+master-1440	dokumente	Knopf: Was wäre wenn?	261 → 4834
+master-1440	dokumente	Titel: # Schichten hängen an Nachweisen, die bis dahin nicht gelten	439 → 4940
+master-1440	dokumente	Knopf: Falk Demowski öffnen	421 → 4918
+master-1440	dokumente	Titel: Warum?	611 → 5093
+master-1440	material	Knopf: Was hier ansteht (#)	269 → 3662
+master-1440	material	Knopf: Was wäre wenn?	273 → 3662
+master-1440	material	Titel: # Artikel liegen unter dem Mindestbestand	448 → 3093
+master-1440	material	Knopf: Zu Bestand & Radar	430 → 3071
+master-1440	material	Titel: Warum?	640 → 3246
+master-1440	matverfolgung	Knopf: Was wäre wenn?	257 → 2959
+master-1440	fzzuord	Knopf: Was hier ansteht (#)	293 → 3739
+master-1440	fzzuord	Knopf: Was wäre wenn?	297 → 3739
+master-1440	fzzuord	Titel: # Fahrer brauchen eine Entscheidung vor der Schicht (# Fahrt	475 → 3845
+master-1440	fzzuord	Knopf: Vorschlag übernehmen: XX-UE # Linus Tannreich	457 → 3823
+master-1440	fzzuord	Titel: Warum?	667 → 4016
+master-1440	fzprotokoll	Knopf: Was wäre wenn?	293 → 1983
+master-1440	fzfahrten	Knopf: Was wäre wenn?	293 → 5066
+master-1440	fzfahrten	Titel: # Fahrten weichen vom Plan ab	467 → 5172
+master-1440	fzfahrten	Titel: Warum?	639 → 5325
+master-1440	unterkunft	Knopf: Was wäre wenn?	292 → 2803
+master-1440	unterkunft	Titel: # bezahlte Nächte ohne Schicht in den nächsten # Tagen	398 → 2000
+master-1440	unterkunft	Knopf: Haus Übungsblick öffnen	380 → 1978
+master-1440	unterkunft	Titel: Warum?	589 → 2153
+master-1440	unterkunft	Knopf: Alle zeigen (#)	960 → 2510
+master-1440	fahrgemeinschaft	Knopf: Was wäre wenn?	292 → 1824
+master-1440	verlauf	Knopf: Was wäre wenn?	257 → 2322
+master-1440	speicher	Knopf: Was wäre wenn?	257 → 1916
+master-1440	stamm	Knopf: Was hier ansteht (#)	257 → 13702
+master-1440	stamm	Knopf: Was wäre wenn?	261 → 13702
+master-1440	diagnose	Knopf: Was wäre wenn?	257 → 7604
+master-390	gfcockpit	Knopf: Was wäre wenn?	353 → 25801
+master-390	gfcockpit	Titel: # Std. zu prüfen.	477 → 8491
+master-390	gfcockpit	Knopf: ‹ Frühere Woche	837 → 8850
+master-390	gfcockpit	Knopf: Spätere Woche ›	837 → 8850
+master-390	gfcockpit	Titel: Jede beauftragte Stunde bis in die Bilanz	944 → 8956
+master-390	gfcockpit	Knopf: # Beauftragt # Std.	977 → 9056
+master-390	gfcockpit	Knopf: # Geplant # Std.	977 → 9056
+master-390	gfcockpit	Knopf: # Bestätigt # Std.	977 → 9056
+master-390	gfcockpit	Knopf: # Durchgeführt # Std.	977 → 9056
+master-390	gfcockpit	Knopf: # Freigegeben # Std.	977 → 9056
+master-390	koord	Knopf: Was wäre wenn?	395 → 2216
+master-390	koord	Titel: # Abweichungen ohne Aufgabe	504 → 2325
+master-390	koord	Titel: Warum?	773 → 2600
+master-390	todosall	Knopf: Was wäre wenn?	395 → 12876
+master-390	todosall	Titel: # offene Aufgaben, keine aus einer Abweichung	504 → 12985
+master-390	ueberwachung	Knopf: Was wäre wenn?	353 → 8104
+master-390	ueberwachung	Knopf: Abweichungen öffnen	552 → 8303
+master-390	ueberwachung	Titel: Warum?	750 → 8583
+master-390	todos	Knopf: Was wäre wenn?	395 → 4421
+master-390	zwilling_regler	Titel: Jede beauftragte Stunde bis zur Bilanz bringen.	398 → 2654
+master-390	zwilling_regler	Titel: Ist gegen Soll, Glied für Glied	894 → 3128
+master-390	zwilling_regler › Szenarien	Titel: Wer fehlt — und wer übernimmt?	398 → 34802
+master-390	zwilling_regler › Szenarien	Titel: Wer fehlt?	624 → 35027
+master-390	zwilling_regler › Szenarien	Knopf: Administrator	662 → 35064
+master-390	zwilling_regler › Szenarien	Knopf: Geschäftsführung	662 → 35064
+master-390	zwilling_regler › Szenarien	Knopf: Teamleiter	712 → 35114
+master-390	zwilling_regler › Szenarien	Knopf: Einsatzleitung	712 → 35114
+master-390	zwilling_regler › Szenarien	Knopf: Statistiker	762 → 35164
+master-390	zwilling_regler › Szenarien	Knopf: Kraftstoff	762 → 35164
+master-390	zwilling_regler › Szenarien	Knopf: Fuhrpark	762 → 35214
+master-390	zwilling_regler › Szenarien	Knopf: Verwaltung	812 → 35214
+master-390	zwilling_regler › Szenarien	Knopf: Lohnbuchhaltung	812 → 35264
+master-390	zwilling_regler › Szenarien	Knopf: Materialwirtschaft	862 → 35314
+master-390	zwilling_regler › Szenarien	Knopf: LN-Management	912 → 35364
+master-390	zwilling_regler › Szenarien	Knopf: Projektmanager	912 → 35414
+master-390	zwilling_regler › Szenarien	Knopf: Unterkunft	962 → 35414
+master-390	zwilling_regler › Szenarien	Knopf: Fahrgemeinschaft	962 → 35464
+master-390	zwilling_regler › Vergleich	Titel: Zwei Szenarien nebeneinander — welches kostet weniger Stunde	398 → 5519
+master-390	zwilling_regler › Vergleich	Titel: A und B wählen	629 → 5749
+master-390	zwilling_regler › Vergleich	Titel: Szenario A	723 → 5843
+master-390	zwilling_regler › Vergleich	Knopf: Personal fällt aus	750 → 5869
+master-390	zwilling_regler › Vergleich	Knopf: Baustelle fällt aus	800 → 5919
+master-390	zwilling_regler › Vergleich	Knopf: Büro fehlt	800 → 5919
+master-390	zwilling_regler › Vergleich	Knopf: Neue Baustelle	850 → 5969
+master-390	zwilling_regler › Vergleich	Knopf: Einstellung testen	900 → 6019
+master-390	zwilling_regler › Vergleich	Knopf: Gemischt	900 → 6019
+master-390	zwilling_regler › Vergleich	Knopf: Ereignis	950 → 6069
+master-390	zwilling_regler › Schwellen	Knopf: # Schwellen ohne Vorschlag Mindestens # Schritte je Frist, #	989 → 4619
+master-390	cockpit	Knopf: Was wäre wenn?	353 → 5789
+master-390	cockpit	Knopf: Zu den Entscheidungen	590 → 6044
+master-390	cockpit	Titel: Warum?	814 → 6268
+master-390	plan	Knopf: Was hier ansteht (#)	610 → 5419
+master-390	plan	Knopf: Was wäre wenn?	662 → 5471
+master-390	plan	Knopf: KW # im Plan öffnen	815 → 4718
+master-390	plan	Knopf: Details	815 → 4718
+master-390	bilanz	Knopf: Was wäre wenn?	413 → 9134
+master-390	postfach	Knopf: Was wäre wenn?	374 → 10022
+master-390	datencenter	Knopf: Was wäre wenn?	374 → 3376
+master-390	datencenter	Titel: # neue Dokumente: # an ihrem Objekt	483 → 2044
+master-390	datencenter	Titel: Warum?	735 → 2322
+master-390	notation	Knopf: Was wäre wenn?	374 → 2143
+master-390	fuel	Knopf: Was hier ansteht (#)	507 → 3490
+master-390	fuel	Knopf: Was wäre wenn?	559 → 3542
+master-390	fuel › Belege & Konten #	Knopf: Belege & Konten	775 → 3091
+master-390	fuel › Belege & Konten #	Knopf: Neu von Mitarbeitern: # Anfragen (#)	860 → 3174
+master-390	fuel › Belege & Konten #	Knopf: Tag	912 → 3226
+master-390	fuel › Belege & Konten #	Knopf: Monat	912 → 3226
+master-390	wa	Knopf: Was wäre wenn?	434 → 3060
+master-390	unbest	Knopf: Was hier ansteht (#)	574 → 4538
+master-390	unbest	Knopf: Was wäre wenn?	626 → 4590
+master-390	durchfuehrung	Knopf: Was wäre wenn?	497 → 5493
+master-390	antr	Knopf: Was hier ansteht (#)	504 → 6390
+master-390	antr	Knopf: Was wäre wenn?	556 → 6442
+master-390	abwesenheiten	Knopf: Was hier ansteht (#)	472 → 2960
+master-390	abwesenheiten	Knopf: Was wäre wenn?	524 → 3012
+master-390	abwesenheiten	Titel: # offener Antrag: # Schichten im Plan betroffen	831 → 3121
+master-390	projekte	Knopf: Was hier ansteht (#)	504 → 3183
+master-390	projekte	Knopf: Was wäre wenn?	556 → 3235
+master-390	ln	Knopf: Was hier ansteht (#)	486 → 2592
+master-390	ln	Knopf: Was wäre wenn?	538 → 2644
+master-390	monat	Knopf: Was wäre wenn?	353 → 3462
+master-390	monat	Titel: Dezember #: # Std. vorhergesagt (+# % zum Vormonat)	462 → 3571
+master-390	finanzen	Knopf: Was hier ansteht (#)	483 → 17109
+master-390	finanzen	Knopf: Was wäre wenn?	535 → 17161
+master-390	finanzen	Titel: # Baustellen laut Prognose im Minus	644 → 15789
+master-390	finanzen	Titel: Warum?	916 → 16233
+master-390	rentab	Knopf: Was wäre wenn?	420 → 12684
+master-390	rentab	Titel: # Baustellen laut Prognose im Minus	589 → 12793
+master-390	rentab	Titel: Warum?	861 → 13237
+master-390	statzuord	Knopf: Was wäre wenn?	353 → 14918
+master-390	statzuord	Titel: # Kosten-Zuordnungen vorgeschlagen — zur Bestätigung	534 → 13529
+master-390	statzuord	Titel: Warum?	805 → 13865
+master-390	statkosten	Knopf: Was wäre wenn?	399 → 2197
+master-390	statkosten	Titel: # Baustellen mit auffälligen Kosten	568 → 2306
+master-390	statkosten	Titel: Warum?	858 → 2714
+master-390	defizit	Knopf: Was wäre wenn?	399 → 15850
+master-390	defizit	Titel: # Baustellen im Minus — mit Ursache in der Kette	568 → 14436
+master-390	defizit	Titel: Warum?	898 → 14808
+master-390	auditmappe	Knopf: Was wäre wenn?	374 → 2934
+master-390	qmcockpit	Knopf: Was wäre wenn?	353 → 7316
+master-390	dokumente	Knopf: Was hier ansteht (#)	501 → 15811
+master-390	dokumente	Knopf: Was wäre wenn?	553 → 15863
+master-390	dokumente	Titel: # Schichten hängen an Nachweisen, die bis dahin nicht gelten	722 → 15972
+master-390	dokumente	Knopf: Falk Demowski öffnen	832 → 16064
+master-390	urlaubverw	Knopf: Was wäre wenn?	420 → 7680
+master-390	urlaubverw	Titel: # offener Antrag: # Schichten im Plan betroffen	589 → 7789
+master-390	urlaubverw	Titel: Warum?	841 → 8067
+master-390	material	Knopf: Was hier ansteht (#)	518 → 5058
+master-390	material	Knopf: Was wäre wenn?	570 → 5110
+master-390	material	Titel: # Artikel liegen unter dem Mindestbestand	859 → 4005
+master-390	material	Knopf: Zu Bestand & Radar	949 → 4095
+master-390	matverfolgung	Knopf: Was wäre wenn?	374 → 4465
+master-390	fzliste	Knopf: Was wäre wenn?	374 → 4386
+master-390	fzliste	Titel: # Fahrer brauchen eine Entscheidung vor der Schicht (# Fahrt	543 → 4495
+master-390	fzliste	Knopf: Vorschlag übernehmen: XX-UE # Linus Tannreich	671 → 4604
+master-390	fzliste	Titel: Warum?	976 → 4860
+master-390	fzzuord	Knopf: Was hier ansteht (#)	468 → 19170
+master-390	fzzuord	Knopf: Was wäre wenn?	520 → 19222
+master-390	fzzuord	Titel: # Fahrer brauchen eine Entscheidung vor der Schicht (# Fahrt	689 → 19331
+master-390	fzzuord	Knopf: Vorschlag übernehmen: XX-UE # Linus Tannreich	817 → 19440
+master-390	fzprotokoll	Knopf: Was wäre wenn?	374 → 5126
+master-390	fzfuehrerschein	Knopf: Was hier ansteht (#)	483 → 9743
+master-390	fzfuehrerschein	Knopf: Was wäre wenn?	535 → 9795
+master-390	fzfuehrerschein	Titel: # Fahrer braucht eine Entscheidung vor der Schicht (# Fahrta	704 → 9904
+master-390	fzadac	Knopf: Was wäre wenn?	353 → 2146
+master-390	fzwartung	Knopf: Was hier ansteht (#)	426 → 2665
+master-390	fzwartung	Knopf: Was wäre wenn?	478 → 2717
+master-390	fzwartung	Titel: # Fahrer brauchen eine Entscheidung vor der Schicht (# Fahrt	647 → 2826
+master-390	fzwartung	Knopf: Vorschlag übernehmen: XX-UE # Linus Tannreich	775 → 2935
+master-390	fzfahrten	Knopf: Was wäre wenn?	353 → 26199
+master-390	fzfahrten	Titel: # Fahrten weichen vom Plan ab	522 → 26308
+master-390	fzfahrten	Titel: Warum?	774 → 26586
+master-390	unterkunft	Knopf: Was wäre wenn?	462 → 4706
+master-390	unterkunft	Titel: # bezahlte Nächte ohne Schicht in den nächsten # Tagen	571 → 3353
+master-390	unterkunft	Knopf: Haus Übungsblick öffnen	681 → 3463
+master-390	unterkunft	Titel: Warum?	898 → 3687
+master-390	fahrgemeinschaft	Knopf: Was wäre wenn?	462 → 3434
+master-390	dokumentation	Knopf: Was wäre wenn?	381 → 2510
+master-390	verlauf	Knopf: Was wäre wenn?	374 → 4541
+master-390	speicher	Knopf: Was wäre wenn?	374 → 2672
+master-390	stamm	Knopf: Was hier ansteht (#)	504 → 27458
+master-390	stamm	Knopf: Was wäre wenn?	556 → 27510
+master-390	diagnose	Knopf: Was wäre wenn?	374 → 12298
+
+925 choses changées : weg 479 · anderer Reiter 197 · css 141 · anderer Schirm 81 · schnitt 26 · falte 1 ; 279 poussées vers le bas
+ROUGE : 647 choses de la référence ne se voient plus
