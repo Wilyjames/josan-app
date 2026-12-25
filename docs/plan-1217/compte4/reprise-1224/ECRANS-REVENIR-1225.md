@@ -348,3 +348,16 @@ App construite, données inventées, 1440 et 390. Dans chaque onglet : semaine o
 - **Corrigé, 1fc5cafefb9** : Kraftstoff › Einstellungen n'a pas de date et ne le disait pas ; une autre semaine choisie en haut, il dit « Die Einstellungen gelten für alle Wochen. »
 - Kraftstoff › Rückzahlungen et Lexoffice : le filtre est branché, mais leurs listes sont vides dans le monde inventé.
 - Lohn-Monat : le bloc « Lohnkosten für die Statistik » a sa propre période, à côté du mois de la table, comme avant.
+
+## MA-3, 25.12., 15:00 : Teamleiter, Lohn, Verwaltung, Kraftstoff, chaque onglet, 390, 17.12. contre le train 53
+Comment : `alle-schirme.mjs --inventar` et `vergleich.mjs`, 481 écrans le 17.12., 510 aujourd'hui, 0 faute ; 832 différences lues, les écrans douteux ouverts côte à côte. Droits de production relevés le 22.11., données inventées. Pas vu sur un vrai téléphone.
+| Module | Onglet | Ce qui manquait | Cause, depuis quand, sur quel ordre | Corrigé par | Images |
+|---|---|---|---|---|---|
+| Kraftstoff | Belege & Geld, Verbrauch & Bericht, Einstellungen, 390 (Kraftstoff, Lohn, Teamleiter) | L'alerte « Tankbelege FEHLEN » (avec les noms) et « Neu von Mitarbeitern » étaient tout en bas, environ 2 000 px plus loin | `src/styles/langeTexte1223.js:117`, `order:9`, adfaededc08, 24.12., décision de fenêtre, sans ordre du Chef | 8e290cab925 : de nouveau au-dessus des onglets, comme le 17.12. | bilder-revenir-1225/kraftstoff-alarm-1712-train53-remis-390.jpg |
+
+Regardé et laissé, avec la raison :
+- **Teamleiter, Lohn** : Hochladen, Erfassen, Speichern, Tag für Tag, Monatskalender, DATEV, CSV et « Lohn freigeben » ne sont plus offerts. C'est la décision du propriétaire du 14.11. (« Teamleiter et paie : lecture seule ») : le serveur refusait déjà ces gestes, l'app ne les montre plus (75d1e1b860a, 23.12.). Les tableaux à lire (Lohn-Monat, Nachweis, Mitarbeiter-Verlauf) sont tous là. Si le Chef veut que le Teamleiter exporte ou voie le calendrier du mois, c'est un droit à donner, pas un écran à réparer.
+- **Teamleiter, Lohnabrechnungen « (–) »** : la liste n'est pas lisible pour lui ; avant, l'app écrivait « 0 », ce qui était faux.
+- **Bande et cartes « Zwilling · … »** en bas de page : ordre écrit du Chef, 21.12. **Stammdaten** repliées : ordre du 24.12. **Verwaltung, Mein Tagesbericht** : les deux vieux Ablauf-Schritte ne se montrent plus, ordre de la Chefin, 17.12.
+- **Seulement le mot a changé** : Finanzen (« Eingegangen je Woche », « Selbst €/Std. → Ziel »), Führerscheine, Dokumente, Postfach (« 9 Leistungsnachweise … fehlen »), Monat, Wochenbilanz.
+- **Fausses alertes de l'outil** : onglets et boutons « coupés » de Kraftstoff, Lohn, Rentabilität et Team. La bande glisse jusqu'à l'onglet choisi, les tableaux sont des fiches au téléphone. Tous s'atteignent. « Mitarbeiter suchen … » (Lohnabrechnungen) est là aussi.
