@@ -1,7 +1,7 @@
 // A5, 25.12.2026 : was fehlt, steht als Knopf da ; und die Antwort des Mitarbeiters gehört zur offenen Karte. Erfundene Titel.
 import { expect, it, vi } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const K = { "josan:zwilling_eins_1223": "an" }; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" })); schalterLeserSetzen(() => K);
-const { aufgabeWahl, aufgabeTag, maAngabe, eigeneMeldung } = await import("../../modules/assistent/voll1224/aufgabeWahl1225.js"), { bueroBefehl, bueroLesen } = await import("../../modules/assistent/handelnBuero.js"), JETZT = new Date("2026-12-25T09:00:00Z");
+const { aufgabeWahl, aufgabeTag, maAngabe, eigeneMeldung } = await import("../../modules/assistent/voll1224/aufgabeWahl1225.js"), { istWert } = await import("../../modules/assistent/fehltKnopf1225.js"), { bueroBefehl, bueroLesen } = await import("../../modules/assistent/handelnBuero.js"), JETZT = new Date("2026-12-25T09:00:00Z");
 const TODOS = [{ id: "t1", titel: "Vertrag prüfen", besitzerRolle: "einsatzleiter", status: "offen", deadline: "2026-12-28T11:00:00Z" }, { id: "t2", titel: "Posten finden", besitzerRolle: "einsatzleiter", zugewiesenVon: "chefin", status: "offen" }], welt = { data: { stammdaten: { mitarbeiter: [] }, weeks: [] } };
 const lies = async (s, T = TODOS) => { schalterLeserSetzen(() => K); const o = { welt, kontext: { drole: "einsatzleiter" }, jetzt: JETZT }, b = bueroBefehl(s, o); return bueroLesen(b, { ...o, lesen: { todos: async () => T } }); };
 it("welche Aufgabe, dann welcher Tag", async () => {
@@ -15,6 +15,6 @@ it("ohne Aufgabe kein leerer Knopf", () => { expect(aufgabeWahl([], "ablehnen"))
 it("der Mitarbeiter : tauschen, und was genau fehlt", () => {
   expect(maAngabe("ich möchte tauschen", null).satz).toBe("Ich möchte meine Schicht tauschen"); expect(maAngabe("ich will tauschen mit bruno", null).satz).toBe("Ich möchte meine Schicht tauschen mit bruno"); expect(maAngabe("ich möchte das Zimmer tauschen", null)).toBe(null);
   const x = { stand: "offen", befehl: { titel: "Problem melden", entwurf: { zeilen: [["Problem", "Material fehlt"]] } } }; expect(maAngabe("zwei lampen", x)).toEqual({ satz: "Problem auf der Baustelle: Material fehlt, zwei lampen", statt: x });
-  expect([eigeneMeldung("material fehlt", { befehl: { titel: "Schicht tauschen" } }), eigeneMeldung("material fehlt", x), eigeneMeldung("bruno", null)]).toEqual([true, false, false]);
+  expect([eigeneMeldung("material fehlt", { befehl: { titel: "Schicht tauschen" } }), eigeneMeldung("material fehlt", x), eigeneMeldung("bruno", null)]).toEqual([true, false, false]); expect([istWert("material fehlt"), istWert("Bruno Probst")]).toEqual([false, true]);
   for (const q of ["ja", "nein", "wann komme ich heim", "das auto ist kaputt", "ich bin krank"]) expect(maAngabe(q, x), q).toBe(null); expect(maAngabe("zwei lampen", { ...x, stand: "nein" })).toBe(null);
 });
