@@ -44,6 +44,13 @@ const ok = await probe('test-71-dossier-stadt', null, async T => {
       const an = await js(async k => { const i = S.dos.dinge.findIndex(d => k === d.id); act('dosWahl:' + i); await new Promise(r => setTimeout(r, 1200)); const o = DANACH.weg(), n = o ? o.x.wahl.map(q => q.id) : []; act('dosWahl:' + i); return n; }, mit.id); pruefe('was abgewählt ist, fällt aus „Danach“ heraus', !an.includes(mit.k), an.join(' '));
       const alt = await js(() => { const d = S.dos; d.dinge = d.dinge.map(q => ({ ...q, id: q.id.replace('schicht:', 'schicht:2001-01-01:') })); const o = DANACH.weg(); return !!o; }); pruefe('eine Schicht aus einer anderen Woche wird nicht mit dieser verwechselt', !alt);
     }
+    /* Nach dem Druck heißt die Sache anders: Ergebnis, Beweis und „Rückgängig“ bleiben im Dossier (JUMEAU-1) */
+    const B = await js(() => { const m = 'josan-planspiel-loesen-an', war = sessionStorage.getItem(m), q0 = ZUSATZ.loesen; sessionStorage.setItem(m, '1'); act('modus:0'); if (!ZUSATZ.loesen) ZUSATZ.loesen = { i: {}, p: {}, a: {}, t: {}, s: {} };
+      const f = { nr: 'probe1', ok: true, getan: ['schicht:1-4'], nicht: [], namen: [], text: 'Eingesetzt, 06:28', um: Date.now(), zurueck: true, beweis: { stand: 'geloest', satz: 'Gelöst um 06:28 · geprüft', schritte: [], offen: [] } }, r = { da: LOESEN.da() };
+      LOESEN.nimm([{ u: 'absage', ids: ['schicht:1-4'], fertig: f }]); r.neu = LOESEN.bleibt(['schicht:1-4'], ['zusage']); r.selbe = LOESEN.bleibt(['schicht:1-4'], ['absage']); r.andere = LOESEN.bleibt(['schicht:9-9'], []); r.raus = LOESEN.raus().some(x => x.fertig.nr === 'probe1'); f.um -= 130000; r.alt = LOESEN.bleibt(['schicht:1-4'], ['zusage']);
+      for (const [k, z] of LOESEN.zonen) if (z.fertig === f) LOESEN.zonen.delete(k); LOESEN.nimm([]); if (war == null) sessionStorage.removeItem(m); if (!q0) delete ZUSATZ.loesen; return r; });
+    if (B.da) pruefe('nach dem Druck bleiben Ergebnis, Beweis und „Rückgängig“ stehen, auch wenn die Sache jetzt anders heißt', /Eingesetzt/.test(B.neu) && /geprüft/.test(B.neu) && /loesungZurueck:probe1/.test(B.neu) && !B.selbe && !B.andere && B.raus && !B.alt, JSON.stringify(B).slice(0, 500));
+    else console.log('  (Knöpfe der App hier nicht da: der Teil „nach dem Druck“ ist nicht gelaufen)');
     await js(() => act('dosZu')); await w(500); await js(id => act('fallId:' + id), id); await w(700);
   }
   await js(() => act('motor:8')); await w(1200); { const m = await js(() => { const e = document.querySelector('.mvfall'); return e ? e.innerText : ''; }); pruefe('Autopilot sagt, was er mit diesem Fall macht', /:|darf der Autopilot/.test(m.split('\n').pop()) && m.length > 0, m.split('\n').pop()); } await js(() => act('modus:0')); await w(500);
