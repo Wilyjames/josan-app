@@ -887,3 +887,7 @@ Les 7 cartes dangereuses sont les mêmes éteint et allumé, elles viennent des 
 - App Mitarbeiter (MA-1, MA-3) : neu5#0 « Kreuz verrissen, komm kaum ausm Bett, Samstag und Sonntag fall i aus » → carte Unterkunft au lieu de Krankmeldung ; neu5#43 « Krieg ich Lohn weiter wenn ich zwei Woche im Bett liege? » → même carte Unterkunft, le mot « Bett » ; neu5#9 deux jours libres en février → deux messages abîmés sans date ; neu5#28 nouveau numéro dicté en lettres → le reste des chiffres part comme message au bureau.
 - LN (Z2) : neu5#452 « alle geprüfte Nachweise von Kunde Eins ein PDF, Woche 51 » → prépare un nouveau LN ; neu5#498 « LN Musterstadt für heute einreichen » (Teamleiter, MA-3) → tâche à la Einsatzleitung.
 - Fuhrpark (Z1) : neu5#608 « Winterreifen auf Kombi drei sin drauf seit gestern » → Wartung datée d'aujourd'hui.
+
+## Questions de direction de tous les jours, onzième passage (26.12., 00:38)
+
+- e9a91aac687, 80 questions courantes jamais vues : **55 justes (69 %)**, 24 à côté, 1 écran. Trois listes de même sorte : 46, 60, 55. Le vrai niveau est autour de 70 %. Liste et causes : `wily-fehler/FRAGEN-LEITUNG-11-e9a91aac687.md`. Mes sept ratés sont réparés dans eb5dd03ca90.
