@@ -1,10 +1,10 @@
 # TABLE ORDRE × PROFIL × EFFET RELU (S2, bureau)
 
-Faits **400** / 413 ordres · restants **13**.
-- **354** dits à Wily dans l'app montée (carte, Ja, effet relu ; 278 rendus ensuite par « Rückgängig »).
-- **46** prouvés seulement par nos essais automatiques, avec les vraies portes de l'app : carte, Ja, effet relu. Dans l'app montée la carte s'arrête, le plus souvent parce que le monde inventé n'a pas la chose (aucun Vorfall, aucun Leistungsnachweis préparé). Pas encore vus à l'écran jusqu'au bout.
+Faits **431** / 434 ordres · restants **3**.
+- **423** dits à Wily dans l'app montée (carte, Ja, effet relu ; 327 rendus ensuite par « Rückgängig »).
+- **8** prouvés seulement par nos essais automatiques, avec les vraies portes de l'app : carte, Ja, effet relu. Dans l'app montée la carte s'arrête, le plus souvent parce que le monde inventé n'a pas la chose (aucun Vorfall, aucun Leistungsnachweis préparé). Pas encore vus à l'écran jusqu'au bout.
 - Cinq de ces ordres finissent par une réponse ou un écran, c'est voulu : pfaendung (décision de COORD : Wily montre seulement l'écran), gibt_nicht et kb_karte (l'app ne le fait pas, Wily le dit), machbar et fahrtunterkunft (Wily répond).
-- 2228 paires ordre × profil autorisées, 530 jouées. La même porte sert à tous les profils : seul le droit change, et le serveur le juge.
+- 2321 paires ordre × profil autorisées, 574 jouées. La même porte sert à tous les profils : seul le droit change, et le serveur le juge.
 
 Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py puis tafel.py).
 
@@ -12,69 +12,21 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 
 | Ordre | Titre | Ce que l'app a répondu |
 |---|---|---|
-| po_person_zeit | Uhrzeit der Schicht ändern | Wily répond, l'ordre ne part pas : W Wily 12:48 Falls du damit etwas melden oder ändern wolltest: Es ist noch nichts geändert. Fakten Piet Entwurf ist am Montag, 28.12.2026, nicht eingeplant. Es gibt dort  |
-| po_runde | Alle fragen, die frei sind | Wily répond, l'ordre ne part pas : W Wily 11:39 Verstanden Gemeint : konnen Zeit : 30.12.2026 Baustelle : Musterstadt Gbf Person : Dario Beispiel Das habe ich als Auftrag verstanden. Fakten Es ist noch nic |
-| ln_sammel | Leistungsnachweise in einer Datei | carte arrêtée : ausgeführt. Was geschehen ist: Alle in eine PDF-Datei legen nicht durchgeführt Die Dateien lassen sich gerade nicht lesen. Es wurde nichts erstellt. |
-| lnmail_senden | Leistungsnachweise an den Kunden senden | carte arrêtée : Leistungsnachweise an den Kunden senden Entwurf — so nicht möglich Projekt Projekt Übung Drei Kunde Kunde Drei In diesem Zeitraum gibt es keinen Leistungsnachweis. Nein |
-| dk_senden | Leistungsnachweis an die Sakra senden | carte arrêtée : Leistungsnachweis an die Sakra senden Entwurf — so nicht möglich Leistungsnachweis ohne Nummer, Musterstadt Gbf / Beispielhausen Bf, 13.07.2026 bis 08.01.2027 Stand zu er |
-| lage-spaeter | Später | Wily répond, l'ordre ne part pas : W Wily 12:48 Da bin ich nicht sicher. Es ist nichts passiert. Fakten Die 1 finde ich in „Später“ nicht wieder. Was soll ich tun? Verfeinern Als Aufgabe an Verwaltung War  |
 | zwilling-nacht-stoppen | Zwilling heute Nacht stoppen | carte arrêtée : Zwilling heute Nacht stoppen Entwurf — so nicht möglich Heute Nacht macht der Zwilling nichts allein. Es gibt nichts zu stoppen. Nein |
-| qa-dossier-loesung | Lösung im Dossier bestätigen | carte arrêtée : Lösung im Dossier bestätigen Entwurf — so nicht möglich In keinem offenen Dossier wartet eine Lösung auf die Bestätigung. Nein |
-| kg_fordern | Rückzahlung anfordern | carte arrêtée : Rückzahlung anfordern Entwurf — so nicht möglich Bei Cleo Musterfeld gibt es nichts zurückzufordern. Zurück muss Geld nur, wenn die Schicht ausgefallen ist. Nein |
-| tb-auftrag | Auftrag übernehmen | carte arrêtée : Auftrag übernehmen Entwurf — so nicht möglich Kein Auftrag wartet darauf, dass du ihn übernimmst. Nein |
-| entscheidung_fall | Entscheidung treffen | carte arrêtée : Entscheidung treffen Es fehlt noch etwas Entscheidung Rechnung zur Woche fehlt, Modellingen Hbf, Nummer 1 Mit welcher Begründung? Zum Beispiel: Vertag die Entscheidung „L |
+| ln_foto | Unterschriebenen Leistungsnachweis ablegen | carte arrêtée : Unterschriebenen Leistungsnachweis ablegen Entwurf — wartet auf dein Ja Baustelle Musterstadt Gbf Woche trägst du im LN-Postfach ein Foto nimmst du gleich auf oder wählst |
 | uebersetzen | Nachricht übersetzen | carte arrêtée : Nachricht übersetzen Entwurf — so nicht möglich Text Treffpunkt ist Tor 3 Die Übersetzung ist gerade ausgeschaltet. Nein |
-| azk-ausgleichen | Minus aus dem Konto ausgleichen | carte arrêtée : Minus aus dem Konto ausgleichen Entwurf — so nicht möglich Monat Dezember 2026 Person Cleo Musterfeld Konto vorher 0 Std. Cleo Musterfeld hat im Dezember 2026 keine Beweg |
 
 ## Prouvés par essai, à voir encore dans l'app
 
 | Ordre | Titre | Essai | Ce que l'app montée a répondu |
 |---|---|---|---|
-| bericht_anhang | Anhang entfernen | Ja | carte arrêtée : Anhang entfernen Entwurf — so nicht möglich An keinem Bericht hängt eine Datei. Nein |
-| datei_stand_weg | Bearbeitungsstand entfernen | Ja puis Rückgängig | carte arrêtée : Bearbeitungsstand entfernen Entwurf — so nicht möglich Bei keinem Dokument ist ein Stand eingetragen. Nein |
-| chat_aufgabe | Aufgabe aus den Nachrichten abhaken | Ja | carte arrêtée : Aufgabe aus den Nachrichten abhaken Entwurf — so nicht möglich In deinen Nachrichten ist keine Aufgabe offen. Nein |
-| wirkung | Wirkung einer Maßnahme eintragen | Ja | carte arrêtée : Wirkung einer Maßnahme eintragen Entwurf — so nicht möglich Es ist noch keine Maßnahme in Umsetzung. Vorher lässt sich nichts messen. Nein |
-| vorschlag_neu | Vorschlag berichtigen | Ja puis Rückgängig | carte arrêtée : Vorschlag berichtigen Entwurf — so nicht möglich Es gibt keinen Vorschlag, der noch offen ist. Geprüfte Vorschläge bleiben, wie sie sind. Nein |
-| dk_abgelehnt | Vom Kunden abgelehnt | Ja | carte arrêtée : Vom Kunden abgelehnt Entwurf — so nicht möglich Leistungsnachweis ohne Nummer, Musterstadt Gbf / Beispielhausen Bf, 13.07.2026 bis 08.01.2027 Stand zu ergänzen Ablehnen k |
-| dk_feld | Angabe im Leistungsnachweis ändern | Ja puis Rückgängig | carte arrêtée : Angabe im Leistungsnachweis ändern Entwurf — so nicht möglich Leistungsnachweis ohne Nummer, Musterstadt Gbf / Beispielhausen Bf, 13.07.2026 bis 08.01.2027 Stand zu ergän |
-| ln_phase | Stand des Leistungsnachweises | Ja puis Rückgängig | carte arrêtée : Angabe im Leistungsnachweis ändern Es fehlt noch etwas Leistungsnachweise ohne Nummer, Modellingen Hbf / Übungstal Tunnel, 13.07.2026 bis 10.01.2027 Welcher Leistungsnach |
-| fragen | Andere Abteilung fragen | Ja puis Rückgängig | Wily répond, l'ordre ne part pas : W Wily 12:51 Verstanden Zeit : 26.12.2026 „Freie Fahrzeuge“ gehört nicht zu deinem Bereich. Sehen können es: Fuhrpark oder Einsatzleitung. Das darf ich für dich nicht. So |
-| nk-schliessen | Abweichung schließen | Ja puis Rückgängig | carte arrêtée : Abweichung schließen Entwurf — so nicht möglich Abweichung Probeheim Strecke: Absperrung unvollständig (Übung) Maßnahmen keine Das fehlt noch: Bewertung fehlt, Sofortmaßn |
 | qa-freigabe-weg | QM-Freigabe zurückziehen | Ja puis Rückgängig | carte arrêtée : QM-Freigabe zurückziehen Entwurf — so nicht möglich Diese Vorlage ist nicht freigegeben. Nein |
-| qa-dossier-weiter | Dossier weitergeben | Ja | carte arrêtée : Dossier weitergeben Entwurf — so nicht möglich Du hast kein offenes Dossier. Nein |
-| qa-dossier-spaeter | Dossier verschieben | Ja puis Rückgängig | carte arrêtée : Dossier verschieben Entwurf — so nicht möglich Du hast kein offenes Dossier. Nein |
-| lehre-auf | Lektion wieder öffnen | Ja puis Rückgängig | carte arrêtée : Lektion wieder öffnen Entwurf — so nicht möglich Es gibt keine geschlossene Lektion. Nein |
-| lehre-zu | Lektion schließen | Ja puis Rückgängig | carte arrêtée : Lektion schließen Entwurf — so nicht möglich Es gibt keine offene Lektion. Nein |
-| fz_frei | Freies Fahrzeug zuteilen | Ja puis Rückgängig | carte arrêtée : Freies Fahrzeug zuteilen Entwurf — so nicht möglich Person Nico Versuch Fahrzeug XX-UE 107, Kleinwagen 8 Zeitraum ab 25.12.2026, bis auf Weiteres Nico Versuch · Kein Führ |
-| fahrt | Fahrt bestätigen | Ja puis Rückgängig | Wily répond, l'ordre ne part pas : W Wily 09:01 Da bin ich nicht sicher. Es ist nichts passiert. Fakten Musterstadt Gbf finde ich in „Fahrt bestätigen (vorbereitet)“ nicht wieder. Was soll ich tun? Verfein |
-| unterweisung | Unterweisung zuweisen | Ja puis Rückgängig | carte arrêtée : Unterweisung zuweisen Entwurf — so nicht möglich Du verwaltest keine Unterweisung. Zuweisen kann, wer die Gruppe verwaltet. Nein |
-| einladung | Zur App einladen | Ja | carte arrêtée : ausgeführt. Was geschehen ist: Die Einladung an person-pa-ma-01@bank.test senden nicht durchgeführt Dieser Bereich konnte nicht geladen werden. (HTTP 404) |
-| uk_klaerung | Mietzahlung klären | Ja puis Rückgängig | carte arrêtée : Mietzahlung klären Entwurf — so nicht möglich Unterkunft Pension Probe Monat 12/2026 Für diesen Monat ist keine Fälligkeit eingetragen. Nein |
-| uk_schluessel | Schlüssel eintragen | Ja puis Rückgängig | carte arrêtée : Schlüssel eintragen Entwurf — so nicht möglich Unterkunft Pension Probe Der Schlüssel steht beim Vertrag, und Pension Probe hat keinen laufenden Vertrag. Leg zuerst den V |
-| fg_fahrer | Fahrer wechseln | Ja puis Rückgängig | carte arrêtée : ausgeführt. Was geschehen ist: Alba Testmann als Fahrer eintragen nicht durchgeführt Alba Testmann fährt am 30.12.2026 schon: Musterstadt Gbf (als Mitfahrer) — erst dort  |
-| fg_autos | Autos zusammenstellen | Ja puis Rückgängig | carte arrêtée : Autos zusammenstellen Entwurf — so nicht möglich Tag 29.12.2026 Auto 1, Probeheim Strecke Fahrer Arvid Brachfeld, XX-UE 102, mit Elif Übungsberg, Abfahrt offen Ohne Auto  |
-| vs_meldung | Meldung an die Versicherung vorbereiten | Ja puis Rückgängig | carte arrêtée : Meldung an die Versicherung vorbereiten Entwurf — so nicht möglich Fahrzeug XX-UE 104 Eingetragen XX-UE 104, Panne am 24.12.2026 · XX-UE 104, Panne am 24.12.2026 Mehrere  |
-| konto_loeschen | Konto löschen | Ja | carte arrêtée : Konto löschen Entwurf — so nicht möglich Person Piet Entwurf Piet Entwurf hat noch kein Konto. Sag zum Beispiel: Lade Piet Entwurf zur App ein Nein |
-| konto_sperren | Zugang sperren oder öffnen | Ja puis Rückgängig | carte arrêtée : Zugang sperren oder öffnen Entwurf — so nicht möglich Person Sverre Morgental Sverre Morgental hat noch kein Konto. Sag zum Beispiel: Lade Sverre Morgental zur App ein Ne |
-| konto_rolle | Rolle ändern | Ja puis Rückgängig | carte arrêtée : Rolle ändern Entwurf — so nicht möglich Person Sverre Morgental Sverre Morgental hat noch kein Konto. Sag zum Beispiel: Lade Sverre Morgental zur App ein Nein |
-| verlauf-richtig | Verlauf richtigstellen | Ja | carte arrêtée : Verlauf richtigstellen Entwurf — so nicht möglich An diesem Tag steht nichts im Verlauf. Nein |
+| fg_autos | Autos zusammenstellen | Ja puis Rückgängig | carte arrêtée : Autos zusammenstellen Entwurf — so nicht möglich Tag 31.12.2026 Ohne Auto Joris Fernbach (niemand aus derselben Gegend zur selben Zeit) · Gesa Platzhalter (niemand aus de |
+| verlauf-richtig | Verlauf richtigstellen | Ja | carte arrêtée : Verlauf richtigstellen Entwurf — so nicht möglich Dazu steht an diesem Tag nichts im Verlauf. Nein |
 | ablehnung-grund | Grund der Ablehnung ändern | Ja puis Rückgängig | carte arrêtée : Grund der Ablehnung ändern Entwurf — so nicht möglich Du hast keine Mitteilung abgelehnt. Nein |
-| vorschlag-aufgabe | Vorschlag als Aufgabe übernehmen | Ja | Wily répond, l'ordre ne part pas : W Wily 12:50 Da bin ich nicht sicher. Es ist nichts passiert. Fakten Die 1 finde ich in „Vorschlag als Aufgabe übernehmen“ nicht wieder. Was soll ich tun? Verfeinern Als  |
-| tb-hinweis | Datenschutzhinweis bestätigen | Ja | carte arrêtée : Datenschutzhinweis bestätigen Entwurf — so nicht möglich Datenschutz-Funktionen sind ausgeschaltet Nein |
-| tb-schwarz | Tagesbericht schwärzen | Ja | carte arrêtée : Tagesbericht schwärzen Entwurf — so nicht möglich Wily braucht einen Tag. Zum Beispiel: Schwärze den Verlauf in meinem Tagesbericht vom 15.12. Nein |
-| ln-zeit-um | Leistungszeitraum umhängen | Ja puis Rückgängig | carte arrêtée : Leistungszeitraum umhängen Entwurf — so nicht möglich Dafür ist noch kein Leistungszeitraum bestätigt. Zum Beispiel: Häng den Leistungszeitraum von Hanau in KW 51 auf Kas |
-| bericht_stand | Bericht bearbeiten | Ja puis Rückgängig | carte arrêtée : Bericht bearbeiten Entwurf — so nicht möglich Hier ist gerade nichts offen. Nein |
-| scanzu | Scan zuordnen | Ja | carte arrêtée : Scan zuordnen Entwurf — so nicht möglich Es liegt kein Scan ohne Baustelle da. Neue Scans lädst du bei den Leistungsnachweisen hoch. Nein |
+| scanzu | Scan zuordnen | Ja | carte arrêtée : Scan zuordnen Es fehlt noch etwas Scan Scan ohne Namen, vom 24.12.2026 Baustelle Musterstadt Gbf Kunde Kunde Eins Nummer 1 Beispielhausen Bf, 14.12.2026 bis 18.12.2026, A |
 | lektion | Lektion festhalten | Ja puis Rückgängig | carte arrêtée : Lektion festhalten Entwurf — so nicht möglich Baustelle Modellingen Hbf Gilt für den Kunden Kunde Drei Lektion Funkgeräte laden, weil sie leer waren Eine Lektion braucht  |
-| ist-nach-plan | Planzeit als Ist-Zeit übernehmen | Ja puis Rückgängig | carte arrêtée : Planzeit als Ist-Zeit übernehmen Entwurf — so nicht möglich Person Bruno Probst-Probe Tag 24.12.2026 Hier ist schon eine Ist-Zeit eingetragen, oder die Planzeit fehlt. Ne |
-| durchfuehrung | Durchführung eintragen | Ja puis Rückgängig | carte arrêtée : Durchführung eintragen Schon erledigt, nichts mehr zu tun Person Cleo Musterfeld Tag 24.12.2026 Baustelle Beispielhausen Bf Bisher durchgeführt Neu durchgeführt Das ist s |
-| planungsfall | Planungsfall abschließen | Ja | carte arrêtée : Planungsfall abschließen Schon erledigt, nichts mehr zu tun Es ist kein Planungsfall offen. |
-| azk-auszahlen | Überstunden auszahlen | Ja puis Rückgängig | carte arrêtée : Überstunden auszahlen Entwurf — so nicht möglich Monat Dezember 2026 Person Alba Testmann Konto vorher 0 Std. Alba Testmann hat im Dezember 2026 keine Bewegung auf dem Ar |
-| azk-vortragen | Überstunden vortragen | Ja | carte arrêtée : Überstunden vortragen Entwurf — so nicht möglich Monat Dezember 2026 Person Joris Fernbach Konto vorher 5 Std. Joris Fernbach hat im Dezember 2026 keine Überstunden, über |
-| lohn-monat-auf | Monat wieder öffnen | Ja | carte arrêtée : Monat wieder öffnen Entwurf — so nicht möglich Monat November 2026 November 2026 ist nicht abgeschlossen. Es gibt nichts zu öffnen. Nein |
-| datev-datei | DATEV-Datei erstellen | Ja | carte arrêtée : DATEV-Datei erstellen Entwurf — so nicht möglich Monat November 2026 Für November 2026 ist noch kein Lohn freigegeben. Erst danach gibt es eine Datei. Sag zum Beispiel: G |
 | monat-abschluss | Monat abschließen | Ja puis Rückgängig | carte arrêtée : Monat abschließen Entwurf — so nicht möglich Monat November 2026 Fehlt noch Lohn ohne schwere Auffälligkeit: 165 offen Der Monat ist noch nicht fertig. Wily kann das anfo |
-| import-namen | Unbekannte Namen zuordnen | Ja puis Rückgängig | carte arrêtée : Unbekannte Namen zuordnen Entwurf — so nicht möglich Ab heute steht kein unbekannter Name im Plan. Nein |
 | sicherung | Sicherung einspielen | Ja | Wily répond, l'ordre ne part pas : W Wily 09:48 Das gehört nicht zu deinem Bereich. Fakten Das macht der Administrator. Soll ich es weitergeben? Verfeinern An den Administrator War das hilfreich? Ja Nein N |
 
 ## Faits dans l'app montée
@@ -94,16 +46,21 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | po_frei | Aus dem Plan nehmen | Nimm Alba Testmann und Bruno Probst-Probe am 30.12.2026 aus dem Plan | einsatzleiter | fait, relu, rendu | 2 |
 | po_ein | Im Plan einplanen | Plane Ida Fantasius am 29.12.2026 in Musterstadt Gbf ein | einsatzleiter | fait, relu, rendu | 2 |
 | po_versatz | Uhrzeit der Schicht ändern | Mach die Schicht in Musterstadt Gbf am 28.12.2026 eine Stunde später | einsatzleiter | fait, relu, rendu | 2 |
+| po_person_zeit | Uhrzeit der Schicht ändern | Dario Beispiel fängt am 30.12.2026 erst um 9 Uhr an | einsatzleiter | fait, relu, rendu | 2 |
 | po_tag | Schicht auf einen anderen Tag legen | Verleg die Schicht in Modellingen Hbf vom 28.12.2026 auf den 31.12.2026 / 1. Auf Donnerstag kopieren | einsatzleiter | fait, relu | 2 |
 | po_zusage | Zusage eintragen | Trag ein, dass Joris Fernbach für den 30.12.2026 zugesagt hat | einsatzleiter | fait, relu, rendu | 2 |
+| po_posten_weg | Offenen Posten wegnehmen | Nimm den offenen Posten in Probeheim am 30.12.2026 raus | einsatzleiter | fait, relu, rendu | 2 |
+| po_wieder | Absage zurücknehmen | Mach die Absage für Testdorf am 30.12.2026 rückgängig | einsatzleiter | fait, relu, rendu | 2 |
 | po_storno | Schicht absagen | Sag die Schicht in Musterstadt am 31.12.2026 ab: Sperrung fällt aus | einsatzleiter | fait, relu, rendu | 2 |
 | po_zeit | Uhrzeit der Schicht ändern | Stell die Schicht in Musterstadt Gbf am 28.12.2026 auf 6 bis 14 Uhr | einsatzleiter | fait, relu, rendu | 2 |
 | po_posten | Posten im Plan anlegen | Leg in Musterstadt am 29.12.2026 einen Posten SI dazu | einsatzleiter | fait, relu, rendu | 2 |
+| po_runde | Alle fragen, die frei sind | Frag alle, die am 28.12.2026 frei sind, für Musterstadt | einsatzleiter | fait, relu | 2 |
 | po_laufzeit | Baustelle verlängern | Verlängere die Baustelle Testdorf bis 31.01.2027 | projektmanager | fait, relu, rendu | 3 |
 | regler_frage | Einstellung zeigen | Was passiert, wenn ich die Frist für Tankbelege auf 24 Stunden stelle? | chefin, einsatzleiter, kraftstoff, lohn, teamleiter | question répondue | 14 |
 | regler_setzen | Einstellung ändern | Stell die Frist für Leistungsnachweise auf 2 Tage | chefin, master | fait, relu, rendu | 14 |
 | regler_stufe | Einstellung zeigen | Stell den Zwilling auf Stufe 3 | chefin | question répondue | 14 |
 | mt_lieferschein | Lieferschein drucken | Druck einen Lieferschein für Musterstadt | material | fait, relu | 3 |
+| ln_sammel | Leistungsnachweise in einer Datei | Leg alle Leistungsnachweise der KW 51 in eine PDF-Datei | lnb | fait, relu | 4 |
 | fz_bussgeld | Bußgeld eintragen | Trag ein Bußgeld für Kombi 3 ein: 30 Euro am 20.12.2026, zu schnell gefahren / 14:20 | fuhrpark | fait, relu, rendu | 2 |
 | ln_frei_weg | Freigabe zurücknehmen | Nimm den Leistungsnachweis Musterstadt Gbf vom 22.12.2026 an / ja / Nimm die Freigabe vom Leistungsnachweis Mu | lnb | fait, relu | 2 |
 | baustelle_adresse | Adresse der Baustelle | Die Adresse der Baustelle Musterstadt Gbf ist Bahnhofstraße 1, 12345 Musterstadt | master | fait, relu, rendu | 14 |
@@ -114,18 +71,31 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | person_pnr | Personalnummer eintragen | Trag bei Alba Testmann die Personalnummer 4711 ein | lohn | fait, relu, rendu | 2 |
 | gibt_nicht | So geht es hier | Leg die Rechnung in Lexoffice an |  | carte arrêtée | 14 |
 | person_name | Name ändern | Korrigier den Namen von Piet Entwurf auf Peter Entwurf | verwaltung | fait, relu, rendu | 2 |
-| datei_stand | Stand eines Dokuments | Setz das Dokument ln_uebung_A_2026-12-21.pdf auf in Bearbeitung | lnb | fait, relu, rendu | 8 |
+| bericht_anhang | Anhang entfernen | Entferne den Anhang foto_uebung.pdf aus dem Bericht „Wochenbericht Leitung“ | chefin | fait, relu | 2 |
+| datei_stand_weg | Bearbeitungsstand entfernen | Entferne den Bearbeitungsstand vom Dokument ln_uebung_A_2026-12-21.pdf: falsch angeklickt | lnb | fait, relu, rendu | 8 |
+| datei_stand | Stand eines Dokuments | Setz das Dokument ln_uebung_A_2026-12-21.pdf auf in Bearbeitung | lnb, verwaltung | fait, relu, rendu | 8 |
 | datei_neu | Neues Dokument anfordern | Fordere das Dokument Erste Hilfe von Hanno Scheinbar neu an: der Scan ist unscharf | verwaltung | fait, relu, rendu | 8 |
 | buero_kondition_weg | Büro-Kondition wegnehmen | Setz die Büro-Kondition von Alba Testmann auf 120 Stunden im Monat / ja / Nimm die Büro-Kondition von Alba Tes | lohn | fait, relu, rendu | 2 |
+| buero_kondition | Büro-Kondition eintragen | Setz die Büro-Kondition von Cleo Musterfeld auf 120 Stunden im Monat | lohn | fait, relu, rendu | 2 |
 | erinnerung_absagen | Geplante Erinnerung absagen | Erinner mich morgen um 9 Uhr: Kran anrufen / ja / Sag die geplante Erinnerung ab | chefin | fait, relu, rendu | 14 |
+| chat_aufgabe | Aufgabe aus den Nachrichten abhaken | Die Aufgabe „Plan prüfen“ aus den Nachrichten ist erledigt | einsatzleiter | fait, relu | 14 |
+| wirkung | Wirkung einer Maßnahme eintragen | Die Maßnahme „Absperrung sammeln“ hat 20 Euro gebracht | chefin | fait, relu | 2 |
+| vorschlag_neu | Vorschlag berichtigen | Korrigier den Vorschlag „Bus tauschen“: Verantwortlich ist Alba Testmann, weil Enno im Urlaub ist | chefin, projektmanager | fait, relu, rendu | 3 |
 | lnmail_adresse | E-Mail-Adresse des Kunden | Trag beim Projekt Übung Drei die E-Mail kunde@example.com für die Leistungsnachweise ein | chefin | fait, relu | 6 |
+| lnmail_senden | Leistungsnachweise an den Kunden senden | Schick die Leistungsnachweise von Projekt Übung Drei der KW 51 an den Kunden | lnb | fait, relu | 6 |
 | ln_erhalten | Leistungsnachweis per WhatsApp erhalten | Der Leistungsnachweis Musterstadt Gbf kam per WhatsApp | lnb | fait, relu, rendu | 2 |
+| dk_senden | Leistungsnachweis an die Sakra senden | Schick den Leistungsnachweis Musterstadt Gbf an die Sakra | lnb | fait, relu | 13 |
 | dk_fassung | Neue Fassung anlegen | Mach eine neue Fassung vom Leistungsnachweis Musterstadt Gbf: neue Zeiten | lnb, lohn | fait, relu, rendu | 8 |
+| dk_abgelehnt | Vom Kunden abgelehnt | Der Kunde hat den Leistungsnachweis Musterstadt Gbf abgelehnt: Unterschrift fehlt | lnb | fait, relu | 8 |
 | dk_archiv | Leistungsnachweis ins Archiv | Leg den Leistungsnachweis Musterstadt Gbf ins Archiv: erledigt | chefin, lnb | fait, relu | 1 |
+| dk_feld | Angabe im Leistungsnachweis ändern | Ändere im Leistungsnachweis bei Enno Sandmark am 15.12.2026 die Pause auf 45 | lnb | fait, relu, rendu | 8 |
 | dk_korrektur | Korrektur verlangen | Verlang eine Korrektur am Leistungsnachweis Musterstadt Gbf: Stunden falsch | lnb | fait, relu | 8 |
+| ln_phase | Stand des Leistungsnachweises | Setz den Leistungsnachweis von Probeheim vom 22.12.2026 auf in Korrektur: Pause fehlt | lnb | fait, relu, rendu | 2 |
 | gr_nachweis | An einen Nachweis erinnern | Erinnere alle, deren SiPo-Schein in den nächsten 365 Tagen abläuft | verwaltung | fait, relu, rendu | 3 |
 | gr_fahrer | An alle Fahrer schreiben | Schreib allen Fahrern: Morgen bitte Eis kratzen | fahrgemeinschaft | fait, relu, rendu | 8 |
+| gr_vorarbeiter | An alle Vorarbeiter schreiben | Schreib allen Vorarbeitern: Bitte heute das Material zählen | einsatzleiter | fait, relu, rendu | 14 |
 | gr_massnahme | An Maßnahmen erinnern | Erinnere alle mit überfälligen Maßnahmen | qm | fait, relu, rendu | 14 |
+| gr_tag | An alle von einem Tag schreiben | Sag allen, die am Montag arbeiten: Treffpunkt ist das Lager | einsatzleiter | fait, relu, rendu | 14 |
 | krank_ende | Wieder gesund | Beende die Krankmeldung von Dario Beispiel, gesund ab 26.12.2026 | verwaltung | fait, relu, rendu | 14 |
 | krank_lang | Krankmeldung verlängern | Verlängere die Krankmeldung von Dario Beispiel bis 31.12.2026 | verwaltung | fait, relu, rendu | 14 |
 | antrag_nachfragen | Zum Antrag nachfragen | Frag Oda Skizze zum Urlaubsantrag nach: Wer vertritt dich? | verwaltung | fait, relu, rendu | 14 |
@@ -173,6 +143,7 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | aufgabe | Aufgabe zuweisen | Weise dem Fuhrpark eine Aufgabe zu: TÜV für Bus 5 klären, bis 29.12.2026 | chefin, einsatzleiter | fait, relu, rendu | 14 |
 | frist | Aufgabe verschieben | Verschieb die Aufgabe Nachweise auf den 30.12.2026 | einsatzleiter | fait, relu, rendu | 14 |
 | frist-das | Aufgabe verschieben | Verschieb das auf den 30.12.2026 | einsatzleiter | fait, relu, rendu | 14 |
+| fragen | Andere Abteilung fragen | Frag den Fuhrpark: Ist Kombi 3 am 29.12.2026 frei? | teamleiter | fait, relu, rendu | 14 |
 | fahrzeug | Fahrzeug zuweisen | Gib Sverre Morgental ab 28.12.2026 den Kleinwagen 7, weil Ida ihn nicht mehr braucht | fuhrpark | fait, relu, rendu | 2 |
 | rueckgabe | Rückgabe anmahnen | Mahne die Rückgabe von Linus Tannreich an | material | fait, relu, rendu | 3 |
 | besatzung | Besatzung informieren | Sag der Besatzung in Beispielhausen Bf heute: Treffpunkt ist Tor 3 | einsatzleiter | fait, relu, rendu | 4 |
@@ -182,18 +153,20 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | dauer-beenden | Dauerauftrag beenden | Schick mir jeden Montag um 7 Uhr den Wochenbericht / ja / Beende den Dauerauftrag | chefin | fait, relu, rendu | 14 |
 | ki-schalten | KI schalten | Schalt die KI aus | chefin | fait, relu, rendu | 14 |
 | wort-merken | Wort ins Wörterbuch | Merk dir das Wort Musti für Musterstadt Gbf | master | fait, relu | 14 |
+| lage-spaeter | Später | Leg die Sache Nummer 1 auf morgen | einsatzleiter | fait, relu | 14 |
 | nk-mangel | Abweichung erfassen | Trag einen Mangel ein: Kabel liegt offen in Musterstadt | qm | fait, relu | 14 |
-| nk-bewerten | Abweichung bewerten | Bewerte die Abweichung in Probeheim als hoch und wesentlich | qm | fait, relu | 3 |
-| nk-sofort | Sofortmaßnahme festhalten | Halte zur Abweichung in Probeheim als Sofortmaßnahme fest: Absperrung ergänzt | qm | fait, relu | 4 |
-| nk-ursache | Ursachen festhalten | Halte zur Abweichung in Probeheim die Ursache fest: zu wenig Absperrgitter | qm | fait, relu | 3 |
+| nk-bewerten | Abweichung bewerten | Bewerte die Abweichung in Probeheim als mittel und nicht wesentlich | chefin, qm | fait, relu | 3 |
+| nk-sofort | Sofortmaßnahme festhalten | Halte die Sofortmaßnahme zu Probeheim fest: Absperrung sofort ergänzt | chefin, qm | fait, relu | 4 |
+| nk-ursache | Ursachen festhalten | Halte die Ursache zu Probeheim fest: Gitter kamen zu spät; Auto war voll; Liste fehlte; Lager war zu; Plan kam | chefin, qm | fait, relu | 3 |
 | nk-ergebnis | Ergebnis der Maßnahme | Lege eine Maßnahme zur Abweichung in Probeheim an: Schild prüfen, Arvid Brachfeld, bis 30.12.2026 / ja / Melde | qm | fait, relu | 4 |
 | nk-m-zurueck | Maßnahme zurückziehen | Lege eine Maßnahme zur Abweichung in Probeheim an: Zaun prüfen, Arvid Brachfeld, bis 30.12.2026 / ja / Zieh di | qm | fait, relu | 4 |
 | nk-f-zurueck | Frage zurückziehen | Frag Arvid Brachfeld zur Abweichung in Probeheim: Wer hat abgesperrt? / ja / Zieh die Frage an Arvid Brachfeld | qm | fait, relu | 3 |
 | nk-frist | Frist der Maßnahme ändern | Lege eine Maßnahme zur Abweichung in Probeheim an: Absperrung ergänzen, Arvid Brachfeld, bis 30.12.2026 / ja / | qm | fait, relu, rendu | 4 |
 | nk-fragen | Erklärung anfordern | Fordere zur Abweichung in Probeheim eine Erklärung von Arvid Brachfeld an | qm | fait, relu, rendu | 3 |
-| nk-wirksam | Wirksamkeit prüfen | Prüf die Wirksamkeit der Maßnahme in Probeheim: wirksam, Nachweis: Foto | qm | fait, relu | 3 |
-| nk-erledigt | Maßnahme erledigt melden | Lege eine Maßnahme zur Abweichung in Probeheim an: Schild prüfen, Arvid Brachfeld, bis 30.12.2026 / ja / Melde | qm | fait, relu | 4 |
+| nk-wirksam | Wirksamkeit prüfen | Prüfe die Wirksamkeit in Probeheim: wirksam, Kontrolle vor Ort / ja | chefin, qm | fait, relu | 3 |
+| nk-erledigt | Maßnahme erledigt melden | Melde die Maßnahme in Probeheim erledigt / ja | chefin, qm | fait, relu | 4 |
 | nk-oeffnen | Abweichung wieder öffnen | Öffne die Abweichung in Musterstadt wieder: Schild ist wieder verdreht | teamleiter | fait, relu | 2 |
+| nk-schliessen | Abweichung schließen | Schließ die Abweichung in Probeheim | chefin, qm | fait, relu, rendu | 2 |
 | sch-hol | Schulung zurückholen | Trag für Falk Demowski die Schulung Ladungssicherung am 11.12.2026 ein / ja / Lösch die Schulung Ladungssicher | verwaltung | fait, relu, rendu | 2 |
 | sch-weg | Schulung entfernen | Trag für Falk Demowski die Schulung Brandschutz am 10.12.2026 ein / ja / Lösch die Schulung Brandschutz von Fa | verwaltung | fait, relu, rendu | 2 |
 | sch-pflicht | Pflicht einer Schulung | Mach die Schulung Erste Hilfe von Falk Demowski zur Pflicht | verwaltung | fait, relu, rendu | 2 |
@@ -207,24 +180,36 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | bw-neu | Vorfall erfassen | Erfasse einen Vorfall in Musterstadt Gbf am 22.12.2026: Material vergessen, Bruno Probst-Probe | einsatzleiter | fait, relu, rendu | 2 |
 | bw-punkt-weg | Eintrag der Bewertung zurücknehmen | Trag in die Bewertung von Cleo Musterfeld ein: Tankbeleg fehlt / ja / Nimm den Abzug in der Bewertung von Cleo | einsatzleiter | fait, relu | 2 |
 | bw-punkt | Eintrag in die Bewertung | Trag bei Alba Testmann in die Bewertung ein: Tankbeleg fehlt | einsatzleiter | fait, relu, rendu | 2 |
-| qa-freigabe | QM-Freigabe erteilen | Erteile die QM-Freigabe für die Vorlage Baustellen-Check | qm | fait, relu, rendu | 3 |
+| qa-freigabe | QM-Freigabe erteilen | Erteile die QM-Freigabe / ja / Zieh die QM-Freigabe zurück: neue Fassung kommt | qm | fait, relu, rendu | 3 |
 | qa-befund-aufgabe | Aufgabe zum Befund | Leg einen Befund für Testdorf an: Weg nicht gestreut, Einsatzleitung, bis 15.01.2027, Nachweis: Foto / ja / Le | chefin | fait, relu, rendu | 2 |
 | qa-befund-zu | Befund abschließen | Leg einen Befund für Probeheim an: Weg nicht markiert, Einsatzleitung, bis 15.01.2027, Nachweis: Foto / ja / S | chefin | fait, relu, rendu | 2 |
+| qa-dossier-loesung | Lösung im Dossier bestätigen | Bestätige die Lösung im Dossier Beispielhausen | einsatzleiter | fait, relu, rendu | 13 |
+| qa-dossier-weiter | Dossier weitergeben | Gib das Dossier Musterstadt an die Verwaltung weiter: bitte Beleg nachreichen | einsatzleiter | fait, relu | 13 |
+| qa-dossier-spaeter | Dossier verschieben | Verschieb das Dossier Musterstadt auf den 30.12.2026: Kunde meldet sich | einsatzleiter | fait, relu, rendu | 13 |
 | kt-zurueck | Schritt einer Kette zurückziehen | Zieh den letzten Schritt der Kette Probeheim zurück: war zu früh | einsatzleiter | fait, relu, rendu | 14 |
 | kt-abbrechen | Kette abbrechen | Brich die Kette Probeheim ab: Auftrag läuft weiter | einsatzleiter | fait, relu | 3 |
 | kt-schritt | Nächster Schritt einer Kette | Bereite den Abschluss der Baustelle Probeheim Strecke vor / ja / Mach den nächsten Schritt der Kette Probeheim | einsatzleiter | fait, relu, rendu | 14 |
 | kt-start | Kette vorbereiten | Bereite den Abschluss der Baustelle Musterstadt Gbf vor | einsatzleiter | fait, relu, rendu | 14 |
 | aufgabe-mir | Aufgabe für dich | Leg mir eine Aufgabe an: Angebot prüfen, bis 30.12.2026 | chefin | fait, relu, rendu | 14 |
 | befund-neu | Befund anlegen | Leg einen Befund für Musterstadt an: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto | chefin | fait, relu, rendu | 2 |
+| lehre-auf | Lektion wieder öffnen | Öffne die Lektion Gerüst wieder: kommt noch einmal vor | chefin | fait, relu, rendu | 3 |
+| lehre-zu | Lektion schließen | Schließ die Lektion Funkgeräte: ist behoben | chefin | fait, relu, rendu | 3 |
 | regel-standard | Notenregeln auf Standard | Setz bei der Notenregel Tankbeleg fehlt auf -4 Punkte / ja / Setz die Notenregeln auf Standard zurück: neue Ab | einsatzleiter | fait, relu, rendu | 2 |
 | regel-note | Notenregel ändern | Setz bei der Notenregel LN verspätet auf -4 Punkte | einsatzleiter | fait, relu, rendu | 2 |
 | korb_zeigen | Papierkorb zeigen | Zeig mir den Papierkorb der Unterkunft | unterkunft | question répondue | 10 |
 | korb_holen | Aus dem Papierkorb holen | Lösch den Artikel Handlampe: wird nicht mehr gebraucht / ja / Hol den Artikel Handlampe aus dem Papierkorb zur | material | fait, relu, rendu | 7 |
+| mm_alles_lager | Alles Material zurück ins Lager | Hol alles Material von Musterstadt zurück ins Lager | material | fait, relu, rendu | 3 |
+| fz_behoben | Schaden behoben | Trag einen Schaden an Kombi 4 ein: Kratzer an der Tür / ja / Leg die Reparatur von Kombi 4 für 100 Euro zur Fr | chefin, fuhrpark | fait, relu, rendu | 2 |
+| fz_ab | Fahrzeug ab einem Tag | Arvid Brachfeld fährt ab Montag den Bus 6 | fuhrpark | fait, relu, rendu | 2 |
+| kb_projekt | Tankbeleg zuordnen | Ordne den Tankbeleg von Alba Testmann dem Projekt Übung Eins zu / Musterstadt Gbf | kraftstoff | fait, relu, rendu | 2 |
+| kb_woche_frei | Unauffällige Belege freigeben | Gib alle unauffälligen Belege frei | kraftstoff | fait, relu, rendu | 2 |
+| kb_nachsehen | Beleg zum Nachsehen merken | Markier den Beleg von Alba Testmann als auffällig: Betrag zu hoch | kraftstoff | fait, relu, rendu | 2 |
 | fz_fahrt | Anderes Fahrzeug für die Fahrt | Gib der Fahrt nach Probeheim ein anderes Fahrzeug | fuhrpark | fait, relu, rendu | 4 |
+| fz_frei | Freies Fahrzeug zuteilen | Gib Nico Versuch ein freies Fahrzeug | fuhrpark | fait, relu, rendu | 2 |
 | fz_repvor | Reparatur vorlegen | Leg die Reparatur von Bus 5 für 800 Euro zur Freigabe vor | fuhrpark | fait, relu | 2 |
 | fz_repfrei | Reparatur freigeben | Leg die Reparatur von Bus 5 für 400 Euro zur Freigabe vor: Kupplung / ja / Gib die Reparatur von Bus 5 frei | chefin | fait, relu, rendu | 2 |
 | fz_werkstatt | In die Werkstatt geben | Bring den Kombi 4 in die Werkstatt | fuhrpark | fait, relu, rendu | 2 |
-| fz_tuev | TÜV eintragen | Der neue TÜV von Kastenwagen 2 gilt bis 18.12.2028 | fuhrpark | fait, relu, rendu | 2 |
+| fz_tuev | TÜV eintragen | tüv für da kombi drei isch durch, neu bis dezember 28 | fuhrpark | fait, relu, rendu | 2 |
 | fz_unterschrift | Unterschrift anfordern | Fordere die Unterschrift von Joris Fernbach für die Übernahme an | fuhrpark | fait, relu, rendu | 2 |
 | fz_schein | Führerschein anfordern | Fordere den Führerschein von Joris Fernbach an | fuhrpark | fait, relu, rendu | 2 |
 | fz_tausch | Fahrzeug tauschen | Tausch Kombi 3 gegen Kastenwagen 1 | fuhrpark | fait, relu, rendu | 2 |
@@ -246,6 +231,7 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | kb_entscheiden | Tankbeleg entscheiden | Gib den Beleg von Alba Testmann frei | kraftstoff | fait, relu, rendu | 2 |
 | kg_fehlgeld | Fehlendes Geld zurücknehmen | Nimm das fehlende Geld bei Falk Demowski zurück: war doch da | kraftstoff | fait, relu | 2 |
 | kg_rueck | Rückzahlung erledigen | Dario Beispiel hat das Tankgeld zurückgezahlt | kraftstoff | fait, relu, rendu | 2 |
+| kg_fordern | Rückzahlung anfordern | Fordere das Tankgeld von Cleo Musterfeld zurück | kraftstoff | fait, relu | 2 |
 | kg_aufrechnung | Aufrechnung schalten | Schalt die Aufrechnung für Sverre Morgental ein | kraftstoff | fait, relu, rendu | 2 |
 | kg_klasse | Ausgabe einordnen | Ordne die Tankanfrage von Alba Testmann als laut Plan ein | kraftstoff | fait, relu, rendu | 2 |
 | kg_woche | Woche begründen | Begründe die Woche KW 51: viele Fahrten | kraftstoff | fait, relu, rendu | 2 |
@@ -265,13 +251,14 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | fz_neu | Neues Fahrzeug | Leg ein neues Fahrzeug an: Kastenwagen, XX-UE 108 | fuhrpark | fait, relu, rendu | 2 |
 | fz_kennzeichen | Kennzeichen ändern | Änder das Kennzeichen von Kleinwagen 8 auf XX-UE 208 | fuhrpark | fait, relu, rendu | 2 |
 | fz_tuev_neu | Neuer TÜV | Kombi 3 hat neuen TÜV bis 12.2028 | fuhrpark | fait, relu, rendu | 2 |
-| fz_schaden | Schaden eintragen | Trag einen Schaden an Kombi 4 ein: Kratzer an der Tür | fuhrpark | fait, relu, rendu | 2 |
+| fz_schaden | Schaden eintragen | Der Verbandskasten fehlt in Kombi 4 | fuhrpark | fait, relu, rendu | 2 |
 | fz_arbeit | Wartung eintragen | Trag bei Kombi 3 einen Ölwechsel am 22.12.2026 ein | fuhrpark | fait, relu, rendu | 2 |
 | fz_termin_weg | Werkstatt-Termin absagen | Sag den Werkstatt-Termin für Bus 5 ab | fuhrpark | fait, relu, rendu | 2 |
 | fm_termin | Werkstatt-Termin verschieben | Verschieb den Werkstatt-Termin von Kombi 4 auf den 14.01.2027 | fuhrpark | fait, relu, rendu | 2 |
 | fm_anfrage | Fahrzeug-Anfrage | Lehn die Fahrzeug-Anfrage von Piet Entwurf ab: gerade ist keins frei | fuhrpark | fait, relu | 2 |
 | fm_neu | Fahrzeug anlegen | Leg ein neues Fahrzeug an: Bus 9, XX-UE 109 | fuhrpark | fait, relu, rendu | 2 |
 | fm_tuev | TÜV eintragen | TÜV für Kombi 3 neu, gültig bis 20.12.2028 | fuhrpark | fait, relu, rendu | 2 |
+| fm_kontrolle | Führerschein geprüft | Die Führerscheinkontrolle von Enno Sandmark ist heute gemacht | fuhrpark | fait, relu | 2 |
 | fm_permis | Führerschein eintragen | Trag den Führerschein von Falk Demowski ein, Nummer B072RRE2I55, Klasse B, gültig bis 01.06.2030 | fuhrpark | fait, relu, rendu | 2 |
 | mt_preis | Preis eintragen | Setz den Preis von Warnleuchte auf 9 Euro | material | fait, relu, rendu | 3 |
 | fz_versicherung | Versicherung eintragen | Trag die Versicherung für Kombi 3 ein: Musterversicherung, Nummer V-100, bis 31.12.2027 / 840 | fuhrpark | fait, relu, rendu | 2 |
@@ -293,14 +280,23 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | abweichung | Abweichung erfassen | Erfasse eine Abweichung in Musterstadt: Fluchtweg zugestellt | qm | fait, relu | 14 |
 | tank | Tankanfrage vorbereiten | Bereite die Entscheidung über eine Tankanfrage vor | kraftstoff | fait, relu | 2 |
 | nichterhalten | Meldung zum Material erledigen | Erledige die Meldung: Material nicht erhalten | material | fait, relu, rendu | 3 |
+| fahrt | Fahrt bestätigen | Bestätige die Fahrt nach Testdorf am 29.12.2026 | fahrgemeinschaft | fait, relu, rendu | 4 |
 | ziel | Wochenziel setzen | Setz das Wochenziel für den Fuhrpark: alle Schäden gemeldet | chefin | fait, relu, rendu | 2 |
 | massnahme | Maßnahme anlegen | Leg zur Abweichung in Probeheim eine Maßnahme an: Absperrung prüfen, Enno Sandmark, bis 30.12.2026 | qm | fait, relu, rendu | 4 |
 | schulung | Schulung anlegen | Lege eine Schulung für Cleo Musterfeld an: Erste Hilfe am 14.01.2027 | verwaltung | fait, relu, rendu | 2 |
+| unterweisung | Unterweisung zuweisen | Weise Dario Beispiel die Unterweisung Sicherheit am Gleis zu | chefin | fait, relu, rendu | 14 |
 | ausgabe | Material ausgeben | Bereite die Ausgabe für Musterstadt vor: 3 Warnleuchten für Enno Sandmark | material | fait, relu, rendu | 3 |
 | ausgabe_geben | Material ausgeben | Gib Sverre Morgental 2 Warnleuchten für Testdorf aus, weil sie dort fehlen | material | fait, relu, rendu | 3 |
 | bedarf | Bedarf anlegen | Lege den Bedarf für Musterstadt an: 10 Warnleuchten, bis 12.01.2027 | einsatzleiter | fait, relu, rendu | 14 |
 | bericht | Wochenbericht senden | Schreib den Wochenbericht: Alles lief gut | einsatzleiter | fait, relu, rendu | 14 |
+| einladung | Zur App einladen | Lade Alba Testmann zur App ein | chefin | fait, relu | 2 |
+| uk_foto | Foto zur Unterkunft | Leg das Foto vom Zimmer 1 in der Pension Probe ab | unterkunft | fait, relu, rendu | 4 |
 | uk_umzug | Umzug in ein anderes Haus | Zieh Enno Sandmark in die Pension Probe um | unterkunft | fait, relu, rendu | 4 |
+| uk_bett_tausch | Betten tauschen | Tausch die Betten von Arvid Brachfeld und Elif Übungsberg | chefin, unterkunft | fait, relu, rendu | 4 |
+| fg_tausch | Plätze in den Autos tauschen | Tausche Bruno Probst-Probe und Dario Beispiel am 30.12.2026 in der Fahrgemeinschaft | fahrgemeinschaft | fait, relu, rendu | 4 |
+| uk_absagen | Betten absagen | Sag in der Pension Probe ab 04.01.2027 1 Bett ab | unterkunft | fait, relu, rendu | 4 |
+| fg_erinnern | An die Fahrt erinnern | Erinnere alle Fahrer an ihre Fahrt am 30.12.2026 | fahrgemeinschaft | fait, relu, rendu | 4 |
+| fg_abholen | Unterwegs abholen | Linus Tannreich holt Dario Beispiel am 30.12.2026 um 5:45 Uhr unterwegs ab | fahrgemeinschaft | fait, relu, rendu | 4 |
 | uk_miete_neu | Miete ändern | Die Miete vom Haus Übungsblick ist ab 01.01.2027 900 Euro | unterkunft | fait, relu, rendu | 4 |
 | uk_betten | Bettenzahl ändern | Haus Übungsblick hat jetzt 5 Betten | unterkunft | fait, relu, rendu | 4 |
 | uk_notiz | Notiz zur Unterkunft | Notier beim Haus Übungsblick: Heizung am 4.1. warten | unterkunft | fait, relu, rendu | 4 |
@@ -309,8 +305,10 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | pj_notiz | Notiz zum Projekt | Notier beim Projekt Übung Eins: Kunde ruft im Januar an | projektmanager | fait, relu, rendu | 3 |
 | fg_gefahren | Fahrt als gefahren eintragen | Die Fahrt nach Musterstadt von heute ist gefahren | fahrgemeinschaft | fait, relu, rendu | 4 |
 | fg_problem_ok | Fahrt-Problem geklärt | Das Problem mit der Fahrt nach Probeheim ist geklärt: anderes Auto | fahrgemeinschaft | fait, relu, rendu | 4 |
+| uk_klaerung | Mietzahlung klären | Die Miete für die Pension Probe im Dezember ist in Klärung: Betrag stimmt nicht | unterkunft | fait, relu, rendu | 4 |
 | uk_noch_da | Aufenthalt bestätigen | Enno Sandmark ist noch in der Unterkunft | unterkunft | fait, relu, rendu | 4 |
 | uk_problem_ok | Problem abhaken | Die Dusche im Haus Übungsblick ist wieder repariert | unterkunft | fait, relu | 4 |
+| uk_schluessel | Schlüssel eintragen | Trag bei der Pension Probe ein: Schlüssel 2 an Elif Übungsberg übergeben | unterkunft | fait, relu, rendu | 4 |
 | uk_miete | Miete als bezahlt eintragen | Trag die Miete von Haus Übungsblick für Dezember als bezahlt ein | unterkunft | fait, relu, rendu | 4 |
 | uk_problem | Problem in der Unterkunft melden | Melde ein Problem im Haus Übungsblick: Dusche tropft | unterkunft | fait, relu, rendu | 4 |
 | uk_bewohner | Bewohnern schreiben | Schreib den Bewohnern vom Haus Übungsblick: Morgen kommt der Handwerker | unterkunft | fait, relu, rendu | 4 |
@@ -329,12 +327,14 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | uk_vertrag_bis | Mietvertrag verlängern | Verlängere den Mietvertrag von Haus Übungsblick bis 31.12.2027 | unterkunft | fait, relu, rendu | 4 |
 | uk_vertrag_ende | Mietvertrag beenden | Beende den Mietvertrag der Pension Probe zum 31.03.2027: Projekt endet | unterkunft | fait, relu, rendu | 4 |
 | uk_bett | Bett wechseln | Leg Enno Sandmark in Bett 4 | unterkunft | fait, relu, rendu | 4 |
+| uk_storno_haus | Betten absagen | Trag Cleo Musterfeld ab 04.01.2027 bis 08.01.2027 in die Pension Probe ein / ja / Storniere 1 Betten in Pensio | unterkunft | fait, relu, rendu | 4 |
 | uk_storno | Aufenthalt stornieren | Storniere den Aufenthalt von Enno Sandmark: fährt nach Hause | unterkunft | fait, relu, rendu | 4 |
 | uk_verlaengern | Aufenthalt verlängern | Buche Hanno Scheinbar vom 28.12.2026 bis 02.01.2027 in die Pension Probe / ja / Verlängere die Unterkunft von  | unterkunft | fait, relu, rendu | 4 |
 | uk_neu | Unterkunft anlegen | Leg eine neue Unterkunft an: Ferienhaus Muster, Erfundene Straße 9, Musterstadt, 4 Betten | unterkunft | fait, relu, rendu | 4 |
 | uk_adresse | Adresse der Unterkunft schicken | Schick Enno Sandmark die Adresse der Unterkunft | unterkunft | fait, relu, rendu | 4 |
 | fg_dazu | Mitfahrer eintragen | Setz Hanno Scheinbar am 28.12.2026 ins Auto von Enno Sandmark | fahrgemeinschaft | fait, relu, rendu | 4 |
 | fg_weg | Mitfahrer herausnehmen | Nimm Alba Testmann am 28.12.2026 aus der Fahrgemeinschaft | fahrgemeinschaft | fait, relu, rendu | 4 |
+| fg_fahrer | Fahrer wechseln | Mach Elif Übungsberg am 30.12.2026 zum Fahrer | fahrgemeinschaft | fait, relu, rendu | 4 |
 | fg_abfahrt | Abfahrt mitteilen | Teil den Mitfahrern nach Musterstadt am 28.12.2026 die Abfahrt mit | fahrgemeinschaft | fait, relu, rendu | 4 |
 | uk_pruefen | Fehlende Angaben anfordern | Fordere die fehlenden Angaben zur Pension Probe an | unterkunft | fait, relu, rendu | 4 |
 | uk_buchen | Unterkunft buchen | Buche eine Unterkunft für Nico Versuch vom 28.12.2026 bis 30.12.2026 | unterkunft | fait, relu, rendu | 4 |
@@ -346,16 +346,27 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | pl_raus | Person aus dem Plan nehmen | Nimm Alba Testmann am 29.12.2026 aus dem Plan | einsatzleiter | fait, relu, rendu | 2 |
 | pl_schicht | Schicht auf derselben Zeile anlegen | Lege für Musterstadt am 28.12.2026 eine Nachtschicht an mit einem SI von 22 bis 6 Uhr | einsatzleiter | fait, relu, rendu | 2 |
 | pl_letztes | Letzten Eintrag im Plan zurücknehmen | Nimm den letzten Eintrag aus dem Plan zurück | einsatzleiter | fait, relu | 2 |
+| vs_meldung | Meldung an die Versicherung vorbereiten | Bereite die Meldung an die Versicherung für XX-UE 102 vor: Unfall am 22.12.2026 | fuhrpark | fait, relu, rendu | 2 |
 | zp_ziel | Ein Ziel, drei Pläne | Mach mir einen Plan für 3 Leute in Musterstadt Gbf, KW 53, von 8 bis 16 Uhr | einsatzleiter | question répondue | 2 |
 | zp_nimm | Plan übernehmen | Setz Falk Demowski am 28.12.2026 in Musterstadt ein als SI / ja / Mach mir einen Plan für 3 Leute in Mustersta | einsatzleiter | fait, relu, rendu | 2 |
+| person_notfall | Notfallkontakt eintragen | Trag bei Joris Fernbach den Notfallkontakt ein: Schwester, 0170 1234567 | verwaltung | fait, relu, rendu | 5 |
+| konto_loeschen | Konto löschen | Lösch das Konto von Piet Entwurf | chefin | fait, relu | 1 |
 | konto_passwort | Neues Passwort | Schick Sverre Morgental ein neues Passwort | master | fait, relu, rendu | 1 |
+| konto_sperren | Zugang sperren oder öffnen | Sperr den Zugang von Sverre Morgental | chefin | fait, relu, rendu | 1 |
+| konto_rolle | Rolle ändern | Mach Sverre Morgental zum Teamleiter | chefin | fait, relu, rendu | 1 |
+| kunde_sperre | Kunde sperren | Sperr Kunde Zwei für neue Aufträge: zahlt nicht | chefin | fait, relu, rendu | 5 |
 | kunde_regel | Regel für einen Kunden | Setz den Kunden Spitzke auf monatlich | chefin | fait, relu, rendu | 5 |
 | kunde_neu | Kunde anlegen | Leg den Kunden Probe Bau GmbH an | chefin | fait, relu, rendu | 5 |
+| vorschlag-aufgabe | Vorschlag als Aufgabe übernehmen | Übernimm den Vorschlag Nummer 1 als Aufgabe | chefin | fait, relu, rendu | 14 |
 | re-zeitraum | Leistungszeitraum der Rechnung | Setz den Leistungszeitraum der Rechnung UE-1 auf 01.12.2026 bis 15.12.2026 | chefin | fait, relu, rendu | 2 |
+| tb-auftrag | Auftrag übernehmen | Übernimm den Auftrag „Belege sortieren“ | einsatzleiter | fait, relu | 14 |
+| tb-hinweis | Datenschutzhinweis bestätigen | Bestätige den Datenschutzhinweis | einsatzleiter | fait, relu | 14 |
 | tb-vorschlag | Vorschlag im Tagesbericht | Schalt den Vorschlag im Tagesbericht aus | einsatzleiter | fait, relu, rendu | 14 |
+| tb-schwarz | Tagesbericht schwärzen | Schwärze den Verlauf in meinem Tagesbericht vom 23.12.2026 | einsatzleiter | fait, relu | 14 |
 | ln-erwartung | Leistung bestätigen | Bestätig, dass die Leistung in Testdorf BÜ in KW 51 erbracht wurde, weil der Kunde sie bestätigt hat | lnb | fait, relu, rendu | 8 |
 | ln-prio | Priorität setzen | Setz den Leistungsnachweis von Testdorf BÜ vom 23.12.2026 auf niedrig, weil der Kunde Zeit hat | lnb | fait, relu, rendu | 8 |
 | qm-nachfassen | Nachfassen | Fass beim Urlaubsantrag von Oda Skizze nach | qm | fait, relu, rendu | 2 |
+| ln-zeit-um | Leistungszeitraum umhängen | Übernimm den Leistungszeitraum für Beispielhausen in KW 52 / ja / Häng den Leistungszeitraum von Beispielhause | lnb | fait, relu, rendu | 2 |
 | ln-zeit | Leistungszeitraum übernehmen | Übernimm den Leistungszeitraum für Beispielhausen Bf in KW 51 | lnb | fait, relu, rendu | 3 |
 | ln-los | Leistungsnachweis entkoppeln | Löse den Leistungsnachweis Beispielhausen Bf vom 13.07.2026 vom Projekt: falsch zugeordnet | lnb | fait, relu, rendu | 2 |
 | ln-datei | Datei löschen | Lösch die Datei vom Leistungsnachweis Beispielhausen Bf vom 13.07.2026: falscher Scan | lnb | fait, relu, rendu | 3 |
@@ -371,6 +382,8 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | aufgabe_termin | Termin zur Aufgabe | Leg eine Aufgabe für mich an: Kran prüfen / ja / Setz für die Aufgabe Kran prüfen einen Termin am 29.12.2026 u | einsatzleiter | fait, relu | 14 |
 | aufgabe_stand | Aufgabe weiterführen | Die Aufgabe Schlüssel nachzählen ist in Arbeit | chefin | fait, relu, rendu | 14 |
 | ziel_stand | Ziel melden oder beurteilen | Leg ein Ziel an: Alle Schlüssel gezählt bis 24.12.2026 / ja / Das Ziel Alle Schlüssel gezählt ist erreicht | chefin | fait, relu, rendu | 14 |
+| bericht_stand | Bericht bearbeiten | Setz den Bericht „Rundgang Musterstadt“ auf in Bearbeitung | chefin | fait, relu, rendu | 14 |
+| entscheidung_fall | Entscheidung treffen | Vertag die Entscheidung Nummer 1 auf den 04.01.2027, weil der Kunde noch antwortet | chefin | fait, relu, rendu | 14 |
 | nt_bezahlt | Zahlung zum Nachtrag eintragen | Der Nachtrag N-003 ist bezahlt | projektmanager | fait, relu | 2 |
 | nt_angabe | Nachtrag ändern | Setz den Nachtrag N-004 auf 700 Euro | chefin | fait, relu, rendu | 2 |
 | nt_schritt | Nachtrag weiterführen | Der Nachtrag N-002 ist genehmigt | chefin | fait, relu, rendu | 3 |
@@ -405,33 +418,41 @@ Monde inventé, aucun vrai nom. Refaire : `scripts/wily-tafel-1225/` (sammeln.py
 | klaerung-holen | Klärung zurückholen | Eröffne eine Klärung für Bruno Probst-Probe am 23.12.2026: Stunden unklar / ja / Verwirf die Klärung von Bruno | lohn | fait, relu, rendu | 2 |
 | klaerung-verwerfen | Klärung verwerfen | Eröffne eine Klärung für Alba Testmann am 23.12.2026: Stunden unklar / ja / Verwirf die Klärung von Alba Testm | lohn | fait, relu, rendu | 2 |
 | klaerung-geklaert | Klärung entscheiden | Die Klärung von Enno Sandmark ist geklärt: Plan gilt | lohn | fait, relu, rendu | 2 |
+| sonderfall-neu | Sonderfall eintragen | Trag für Arvid Brachfeld am 22.12.2026 einen Sonderfall ein: Sturm | lohn | fait, relu, rendu | 2 |
+| klaerung-neu | Klärung eröffnen | Eröffne eine Klärung für Cleo Musterfeld am 23.12.2026: Stunden unklar | lohn | fait, relu, rendu | 2 |
 | sonderfall-weg | Sonderfall aufheben | Trag für Enno Sandmark am 22.12.2026 einen Sonderfall ein: Sturm / ja / Heb den Sonderfall von Enno Sandmark a | lohn | fait, relu, rendu | 2 |
 | lohn-regel | Regel im Lohn ändern | Zähl im Lohn alle geplanten Schichten | lohn | fait, relu, rendu | 2 |
 | vma-regel | Verpflegung einstellen | Stell die Verpflegung auf 14 Euro | lohn | fait, relu, rendu | 2 |
+| ist-nach-plan | Planzeit als Ist-Zeit übernehmen | Übernimm die Planzeit von Gesa Platzhalter am 23.12.2026 als Ist-Zeit | lohn | fait, relu, rendu | 5 |
 | stunden-abrechnen | Stunden abrechnen | Rechne für Enno Sandmark am 23.12.2026 6 Stunden ab: früher gegangen | lohn | fait, relu, rendu | 4 |
 | abrechnung-weg | Abgerechnete Stunden zurücknehmen | Rechne für Enno Sandmark am 22.12.2026 6 Stunden ab: früher gegangen / ja / Nimm die abgerechneten Stunden von | lohn | fait, relu, rendu | 4 |
 | praesenz | Anwesenheit eintragen | Trag die Anwesenheit ein: Linus Tannreich war am 25.12.2026 da | teamleiter | fait, relu, rendu | 5 |
+| durchfuehrung | Durchführung eintragen | Die Schicht von Cleo Musterfeld am 24.12.2026 wurde nicht durchgeführt: Zug fiel aus | teamleiter | fait, relu, rendu | 5 |
 | zeit-notiz | Korrektur zur Arbeitszeit notieren | Notier zur Arbeitszeit von Enno Sandmark am 23.12.2026: 30 Minuten länger | lohn | fait, relu | 5 |
 | abrechnung-gesehen | Abgerechnete Stunden als gesehen markieren | Rechne für Enno Sandmark am 23.12.2026 6 Stunden ab: früher gegangen / ja / Markier die abgerechneten Stunden  | chefin | fait, relu | 5 |
+| planungsfall | Planungsfall abschließen | Schließ den Planungsfall von Elif Übungsberg ab | einsatzleiter | fait, relu | 2 |
 | ist-aendern | Arbeitszeit korrigieren | Setz Enno Sandmark am 23.12.2026 von 7 bis 16 Uhr | lohn | fait, relu, rendu | 2 |
 | ist-frei | Arbeitszeiten freigeben | Gib die Stunden von Alba Testmann am 23.12.2026 frei | lohn | fait, relu, rendu | 2 |
 | vorschuss-neu | Vorschuss eintragen | Trag einen Vorschuss für Alba Testmann ein: 100 Euro | lohn | fait, relu, rendu | 2 |
 | vorschuss-weg | Vorschuss löschen | Trag einen Vorschuss für Arvid Brachfeld ein: 50 Euro / ja / Lösch den Vorschuss von Arvid Brachfeld: doppelt | lohn | fait, relu, rendu | 2 |
 | stundensatz | Stundensatz eintragen | Trag für Nico Versuch den Stundensatz 15 Euro ab 01.01.2027 ein | lohn | fait, relu, rendu | 2 |
+| azk-auszahlen | Überstunden auszahlen | Zahl Alba Testmann im Dezember 2 Überstunden aus | lohn | fait, relu, rendu | 2 |
+| azk-vortragen | Überstunden vortragen | Trag die Überstunden von Dario Beispiel im Dezember vor | lohn | fait, relu, rendu | 2 |
+| azk-minus-lassen | Minus nicht ausgleichen | Gleich das Minus von Cleo Musterfeld im Dezember nicht aus | lohn | fait, relu | 2 |
+| azk-ausgleichen | Minus aus dem Konto ausgleichen | Gleich die Minusstunden von Cleo Musterfeld im Dezember aus | lohn | fait, relu, rendu | 2 |
 | lohn-freigeben | Lohn freigeben | Setz den Stundensatz von Alba Testmann ab 01.11.2026 auf 20 Euro / ja / Gib den Lohn von Alba Testmann für Nov | lohn | fait, relu, rendu | 2 |
 | lohn-freigabe-weg | Freigabe zurücknehmen | Gib den Lohn von Alba Testmann für November frei / ja / Nimm die Lohnfreigabe von Alba Testmann für November z | lohn | fait, relu, rendu | 2 |
+| lohn-monat-auf | Monat wieder öffnen | Öffne den Oktober 2026 wieder: Nachzahlung fehlt | chefin | fait, relu | 2 |
 | vorschuss-abzug | Vorschuss vom Lohn abziehen | Zieh den Vorschuss von Alba Testmann vom Lohn ab | lohn | fait, relu | 2 |
 | abzug-weg | Abzug zurücknehmen | Trag einen Vorschuss für Alba Testmann ein: 100 Euro / ja / Genehmige den Vorschuss von Alba Testmann / ja / Z | lohn | fait, relu | 2 |
 | vorschuss-ja | Vorschuss genehmigen | Genehmige den Vorschuss von Joris Fernbach | lohn | fait, relu, rendu | 2 |
 | vorschuss-nein | Vorschuss ablehnen | Lehn den Vorschuss von Joris Fernbach ab: schon einer offen | lohn | fait, relu, rendu | 2 |
 | lohnabrechnung-da | Lohnabrechnung mitteilen | Sag Sverre Morgental, dass die Lohnabrechnung da ist | lohn | fait, relu, rendu | 2 |
+| datev-datei | DATEV-Datei erstellen | Setz die Personalnummer von Alba Testmann auf 1042 / ja / Setz den Stundensatz von Alba Testmann ab 01.11.2026 | lohn | fait, relu | 2 |
 | plan-senden | Plan senden | Schick den Plan für nächste Woche raus | einsatzleiter | fait, relu | 2 |
 | tankbeleg-zuordnen | Tankbeleg zuordnen | Ordne den Beleg von Sverre Morgental vom 20.12.2026 seiner Fahrt zu | kraftstoff | fait, relu, rendu | 2 |
 | einbehaltung | Einbehaltung vorschlagen | Schlag eine Einbehaltung für Bruno Probst-Probe vor | kraftstoff | fait, relu, rendu | 2 |
 | kosten-zuordnen | Kosten zuordnen | Ordne die offenen Kosten zu | chefin | fait, relu, rendu | 2 |
 | recht-setzen | Recht einer Rolle ändern | Gib der Rolle Fuhrpark das Schreibrecht für Material | master | fait, relu, rendu | 0 |
+| import-namen | Unbekannte Namen zuordnen | Ordne den unbekannten Namen „Tarek Unbekannt“ Piet Entwurf zu | einsatzleiter | fait, relu, rendu | 2 |
 | nachweise-monat | Nachweise des Monats | Gib den Lohn von Alba Testmann für November frei / ja / Erstell die Nachweise für November | lohn | fait, relu | 2 |
-| buero_kondition | Büro-Kondition eintragen | Setz die Büro-Kondition von Cleo Musterfeld auf 120 Stunden im Monat | lohn | fait, relu, rendu | 2 |
-| fm_kontrolle | Führerschein geprüft | Die Führerscheinkontrolle von Enno Sandmark ist heute gemacht | fuhrpark | fait, relu | 2 |
-| sonderfall-neu | Sonderfall eintragen | Trag für Arvid Brachfeld am 22.12.2026 einen Sonderfall ein: Sturm | lohn | fait, relu, rendu | 2 |
-| klaerung-neu | Klärung eröffnen | Eröffne eine Klärung für Cleo Musterfeld am 23.12.2026: Stunden unklar | lohn | fait, relu, rendu | 2 |
