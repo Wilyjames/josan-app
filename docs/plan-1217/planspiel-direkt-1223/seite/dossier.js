@@ -14,20 +14,25 @@ const DOSSIER = (() => {
   const tagT = t => { const d = new Date(`${t}T12:00:00Z`); return isNaN(d) ? '' : d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' }).replace('.,', '').replace(',', ''); };
   const tage = l => { const t = [...new Set(l.map(x => x.tag).filter(Boolean))].sort(); return !t.length ? '' : t.length < 3 ? t.map(tagT).join(' und ') : `${tagT(t[0])} bis ${tagT(t[t.length - 1])}`; };
   const zeit = x => (x.von && x.bis ? `${x.von}–${x.bis} Uhr` : ''), stand = () => (typeof UM !== 'undefined' ? UM : '');
+  /* Die Lesung der Stadt endet mit dieser Woche. Was danach liegt, ist nicht verschwunden: Es bleibt wählbar, die App prüft es mit, und es geht mit zurück */
+  const sonntag = () => { const h = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }), d = new Date(h + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + (7 - d.getUTCDay()) % 7); return d.toISOString().slice(0, 10); };
+  const spaeter = x => x.nr < 0 && !!x.tag && x.tag > sonntag();
+  /* Mehrere Orte: Das Dossier nennt dann keinen, die Stadt nennt die ihrer Schichten */
+  const orte = l => { const o = [...new Set(l.filter(x => x.nr >= 0 && /^schicht:/.test(x.id)).map(x => OBJ[x.nr].n))]; return !o.length ? '' : o.length < 3 ? o.join(' und ') : `${o[0]} und ${o.length - 1} weitere`; };
   /* ---------- Die Tafel ---------- */
   function kopf(d, l) {
     const z = d.zurueck, w = z && (WOHER[z.reiter] ? z.reiter : z.view), t = tage(an(l).length ? an(l) : l);
     return `<div class="do-kopf"><div class="split">${w ? `<button class="mini" data-do="dosZurueck">${ico('back')}Zurück zu ${WOHER[w] || 'deinem Bildschirm'}</button>` : '<span></span>'}<button class="rund" data-do="dosZu" aria-label="Fall schließen">${ico('close')}</button></div>
-      <h2>${rein(d.titel)}</h2><p class="do-wo">${d.ort ? `<span class="do-ort">${rein(d.ort)}</span>` : ''}${t ? `<span class="do-tag">${t}</span>` : ''}<span class="do-modus">${WORT[MODI[S.modus]]}</span></p></div>`;
+      <h2>${rein(d.titel)}</h2><p class="do-wo">${d.ort || orte(l) ? `<span class="do-ort">${d.ort ? rein(d.ort) : orte(l)}</span>` : ''}${t ? `<span class="do-tag">${t}</span>` : ''}<span class="do-modus">${WORT[MODI[S.modus]]}</span></p></div>`;
   }
   const FRISE = ['Ausgangslage', 'Prüfen', 'Ergebnis'], frise = () => `<ol class="do-frise">${FRISE.map(t => `<li><i></i>${t}</li>`).join('')}</ol>`;
   const probe = () => (S.modus === 2 ? `<p class="do-probe">${ico('route')}<span><b>Probe</b> · Keine Änderung am Plan</span></p>` : '');
   /* Was die Person vorher weggelassen hat, bleibt weg, und es steht da */
   const ausT = () => { const n = L(D().schritteAus).length; return n ? `<p class="kleinp do-aus">${n === 1 ? 'Ein Schritt ist' : `${n} Schritte sind`} nicht dabei: von dir weggelassen.</p>` : ''; };
   function liste(l) {
-    const eins = l.length === 1, zl = x => { const o = x.nr >= 0 ? OBJ[x.nr] : null, t = [x.funktion && rein(x.funktion), x.tag && tagT(x.tag), zeit(x)].filter(Boolean).join(' · '), n = o ? o.n : t || 'Diese Sache', u = o ? [t, o.g].filter(Boolean).join(' · ') : `Steht nicht bei den offenen Sachen, Stand ${stand()} Uhr`;
-      const inn = `<span><strong>${n}</strong><small>${u}</small></span>`; return `<li class="${o ? '' : 'weg'}">${eins ? '' : `<button class="do-wahl" role="checkbox" aria-checked="${x.gewaehlt !== false}" data-do="dosWahl:${x.i}" aria-label="${rein(String(n).replace(/<[^>]*>/g, ''))}"${o ? '' : ' disabled'}>${ico('check')}</button>`}${o ? `<button class="do-ding" data-do="dosDing:${x.nr}">${inn}</button>` : `<div class="do-ding">${inn}</div>`}</li>`; };
-    return `<div class="do-posten">${eins ? '' : `<h3>Worum es geht <small>${an(l).length} von ${l.length} gewählt</small></h3>`}<ul>${l.map(zl).join('')}</ul>${ausT()}</div>`;
+    const eins = l.length === 1, zl = x => { const o = x.nr >= 0 ? OBJ[x.nr] : null, t = [x.funktion && rein(x.funktion), x.tag && tagT(x.tag), zeit(x)].filter(Boolean).join(' · '), n = o ? o.n : t || 'Diese Sache', u = o ? [t, o.g].filter(Boolean).join(' · ') : spaeter(x) ? 'Kommende Woche. Die Stadt zeigt die laufende Woche.' : `Steht nicht bei den offenen Sachen, Stand ${stand()} Uhr`;
+      const da = !!o || spaeter(x), inn = `<span><strong>${n}</strong><small>${u}</small></span>`; return `<li class="${da ? '' : 'weg'}">${eins ? '' : `<button class="do-wahl" role="checkbox" aria-checked="${x.gewaehlt !== false}" data-do="dosWahl:${x.i}" aria-label="${rein(String(n).replace(/<[^>]*>/g, ''))}"${da ? '' : ' disabled'}>${ico('check')}</button>`}${o ? `<button class="do-ding" data-do="dosDing:${x.nr}">${inn}</button>` : `<div class="do-ding">${inn}</div>`}</li>`; };
+    return `<div class="do-posten">${eins ? '' : `<h3>Worum es geht <small>${an(l).filter(x => x.nr >= 0 || spaeter(x)).length} von ${l.length} gewählt</small></h3>`}<ul>${l.map(zl).join('')}</ul>${ausT()}</div>`;
   }
   /* Was die App dazu rechnet, dieselbe Antwort wie in Smart und bei Wily (SMART-2: dossier-lesen → dossier-stand): die beste Lösung mit ihrer Wirkung, bis wann sie geht, die Machbarkeit.
      Die Antwort liegt in S.dos.re und reist mit jeder neuen Lesung mit: Bis neu gerechnet ist, steht die letzte da, mit ihrer Uhrzeit. Eine andere Auswahl ist eine andere Frage. */
@@ -40,7 +45,7 @@ const DOSSIER = (() => {
   function fragen(l, neu) {
     const q = frage(l); if (!q || !ohr() || (GEFRAGT === q.key && !neu)) return; GEFRAGT = q.key; const nr = 'd' + Date.now().toString(36); RUF = { nr, q };
     if (neu) D().re = null; setTimeout(() => { if (RUF && RUF.nr === nr) antwort({ nr, fertig: true, fehler: FEHLT }); }, GEDULD);
-    parent.postMessage({ kanal: KANAL, v: 1, art: 'dossier-lesen', nr, ursache: q.u, dinge: q.l.flatMap(LOESEN.dinge), ...(neu ? { neu: true } : {}) }, location.origin);
+    parent.postMessage({ kanal: KANAL, v: 1, art: 'dossier-lesen', nr, ursache: q.u, dinge: [...q.l.flatMap(n => LOESEN.dinge(n)), ...an(l).filter(spaeter).map(({ i, nr, gewaehlt, ...x }) => x)], ...(neu ? { neu: true } : {}) }, location.origin);
   }
   function antwort(m) {
     if (!RUF || RUF.nr !== m.nr || !D()) return; const { q } = RUF, alt = D().re && D().re.key === q.key ? D().re : null, r = m.machbar, best = L(m.loesungen).find(x => x && x.beste); if (m.fertig) RUF = null;
