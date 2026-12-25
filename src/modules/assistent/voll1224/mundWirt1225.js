@@ -21,11 +21,11 @@ function regel(q) {
 export function wirtSatz(roh, { drole, orte = [] } = {}) {
   if (!ROLLE.includes(drole)) return null; let q = putz(roh); for (let i = 0; i < 4 && FLOSKEL.test(q); i += 1) q = q.replace(FLOSKEL, ""); q = q.replace(/\?$/u, "");
   if (/^(?:wie|was|warum|wieso|wann|wer|wo|welche[rsnm]?)\s/iu.test(q)) return null;
-  const r = regel(q); if (r) return r; if (!(M.test(q) || SPAR.test(q)) || FREMD.test(q)) return null;
+  const r = regel(q); if (r) return r; if (/(?:^|\s)(?:seine?|ihre?|erinner\p{L}*)(?!\p{L})/iu.test(q) || !(M.test(q) || SPAR.test(q)) || FREMD.test(q)) return null;
   const g = GRUND.exec(q), kopf = g ? q.slice(0, g.index) : q, grund = g ? g[1] : "", weg = /ablehnung|abgelehnte?n?\s.*(?:zurück|zrück|wieder|doch)|doch\s+nicht\s+ab(?:ge)?lehn/iu.test(kopf), n = nameVon(kopf), wen = n ? ` „${n}“` : "";
   if (weg && /zurück|zr[üu]c?k|aufheb|(?:^|\s)heb\p{L}*|wieder|weg|rückgängig|doch/iu.test(kopf)) return { id: "wirt_stand", satz: mitGrund(`Heb die Ablehnung der Wirtschafts-Maßnahme${wen} auf`, grund) };
   if (/(?:^|\s)lehn\p{L}*\s|ablehn|abgeleh?nt|(?:machen|wollen)\s+wir\s+nicht/iu.test(kopf)) return { id: "wirt_stand", satz: mitGrund(`Lehn die Wirtschafts-Maßnahme${wen} ab`, grund) };
-  const auf = /vorschlagen|vorzuschlagen|(?:^|\s)schlag\p{L}*\s.*\svor(?=[\s:,]|$)|(?:neue[rn]?|einen?)\s+(?:spar|wirtschafts|maßnahme|massnahme|vorschlag|idee)|^(?:spar|maßnahme|massnahme|vorschlag)\p{L}*[^:]*:/iu.test(q);
+  const auf = /vorschlagen|vorzuschlagen|(?:^|\s)schlag\p{L}*\s.*\svor(?=[\s:,]|$)|(?:^|\s)(?:neue[rn]?|einen?)\s+(?:spar|wirtschafts|maßnahme|massnahme|vorschlag|idee)|^(?:spar|maßnahme|massnahme|vorschlag)\p{L}*[^:]*:/iu.test(q);
   if (auf && !/(?:auf|in)\s+(?:in\s+)?(?:prüfung|umsetzung)|umgesetzt|entschieden/iu.test(kopf)) {
     const ort = orte[0] || "", i = q.search(/:\s/u); let rest = i > 0 ? q.slice(i + 1) : q.replace(/(?:^|\s)(?:schlag\p{L}*|vor(?=[\s,]|$)|vorschlagen|vorzuschlagen|als|eine|einen|neue[nr]?|mir|(?:spar-?|wirtschafts-?)?ma(?:ß|ss|s)nah?me|spar-?\s?(?:vorschlag|idee)|vorschlag|idee)(?=[\s,]|$)/giu, " ").replace(/(?:^|\s)leg\p{L}*\s|\san(?=\s*$)/iu, " ");
     if (ort) rest = rest.replace(new RegExp(`(?:(?:für|in|bei|an|auf)\\s+)?${ort.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu"), " ");
