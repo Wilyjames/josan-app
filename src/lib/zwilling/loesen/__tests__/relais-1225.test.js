@@ -78,7 +78,7 @@ describe("V7 · ein Rest bleibt, und wer nicht weiterkommt, sagt es", () => {
 describe("V7 · Meine Aufgaben", () => {
   it("die Frist und wer sie gegeben hat stehen in Worten da, nie die Adresse des Fadens", async () => {
     const { createElement } = await import("react"), { renderToStaticMarkup } = await import("react-dom/server"), { default: Panel } = await import("../../../../modules/todo/components/AufgabePanel.jsx");
-    const h = renderToStaticMarkup(createElement(Panel, { todos: [todo({ titel: "TÜV-Termin machen", deadline: "2026-12-26", gesetztVon: "chefin" })], profil: "kraftstoff", gewaehltId: "t1", now: JETZT })); expect(h).toMatch(/26\.12\./u); expect(h).toContain("Geschäftsführ"); expect(h).not.toContain("anfrage:a1"); expect(h).not.toContain("<dd>chefin");
+    const h = renderToStaticMarkup(createElement(Panel, { todos: [todo({ titel: "TÜV-Termin machen", deadline: "2026-12-26", gesetztVon: "chefin" })], profil: "kraftstoff", gewaehltId: "t1", now: JETZT })); expect(h).toMatch(/26\.12\./u); expect(h).toContain("Geschäftsführ"); expect(h).not.toContain("anfrage:a1"); expect(h).not.toContain("<dd>chefin"); expect(h).not.toContain("zu ergänzen");
   });
   it("beim Dienst steht nicht noch einmal « Aufgabe geben »", async () => {
     const d = { id: "aufgabe:t1", name: "TÜV" }, t = todo({ besitzerRolle: "fuhrpark", ...feld([{ u: "termin", id: "fahrzeug:f1", name: "XX", grund: "TÜV läuft ab" }]) }); await meldungLesen("termin", [d], { H: { aufgaben: async () => [t] }, wer: { ...KRAFT, drole: "fuhrpark" } });
