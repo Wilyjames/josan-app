@@ -1,0 +1,43 @@
+# Knöpfe, die keinen Satz hatten (25.12.) : gelöschte Datei zurück, ein Leistungsnachweis als PDF.
+== ln_datei_wieder | chefin | gelöschte Datei
+Hol die gelöschte Datei vom LN Testdorf BÜ zurück || Testdorf BÜ
+Stell den gelöschten LN wieder her || -
+Stell den gelöschten Leistungsnachweis Musterstadt Gbf wieder her || Musterstadt Gbf
+hol den gelöschten ln testdorf bü vom 22.12. zurück || Testdorf BÜ;22.12.2026
+LN Testdorf BÜ aus dem Papierkorb zurückholen || Testdorf BÜ
+ich hab den LN Musterstadt Gbf aus Versehen gelöscht, hol ihn wieder || Musterstadt Gbf
+Mir ist der LN Testdorf BÜ gelöscht worden, bitte wieder herstellen || Testdorf BÜ
+gelöschten ln wiederherstellen || -
+gelöschter LN Musterstadt Gbf 22.12. bitte wieder rein || Musterstadt Gbf;22.12.2026
+das Foto vom LN Testdorf BÜ war doch richtig, hol es aus dem Papierkorb zurück || Testdorf BÜ
+Die gelöschte Datei am LN Musterstadt Gbf brauche ich wieder || Musterstadt Gbf
+hol mir den LN Testdorf BÜ wieder aus dem Papierkorb || Testdorf BÜ
+wiederherstellen: gelöschter LN Testdorf BÜ || Testdorf BÜ
+Ähm, den LN vom 22.12. hab ich gelöscht, kannst du den zurückholen || 22.12.2026
+Der Leistungsnachweis Musterstadt Gbf liegt im Papierkorb, hol ihn da wieder raus || Musterstadt Gbf
+leistungsnachweis testdorf bü gelöscht aus versehen, zurück bitte || Testdorf BÜ
+hol de gelöschte ln musterstadt gbf wieder z'rück || Musterstadt Gbf
+LN Papierkorb: Testdorf BÜ zurück || Testdorf BÜ
+mach das Löschen vom LN Testdorf BÜ rückgängig, der liegt im Papierkorb || Testdorf BÜ
+die gelöschte pdf vom ln musterstadt gbf wieder anhängen || Musterstadt Gbf
+== ln_sammel | chefin | PDF
+Öffne den Leistungsnachweis Musterstadt Gbf vom 22.12. als PDF || Musterstadt Gbf;22.12.2026
+Lade die Leistungsnachweise von KW 51 herunter || KW 51
+lad mir den ln testdorf bü runter || Testdorf BÜ
+LN Musterstadt Gbf vom 22.12. herunterladen bitte, ich brauch ihn || Musterstadt Gbf;22.12.2026
+ich brauch den LN Testdorf BÜ als pdf || Testdorf BÜ
+gib mir die LN von KW 51 als PDF || KW 51
+speicher den ln musterstadt gbf als pdf || Musterstadt Gbf
+druck mir den LN Testdorf BÜ vom 22.12. aus, als pdf || Testdorf BÜ;22.12.2026
+hol mir die leistungsnachweise für kunde eins als pdf || Kunde Eins
+Lade alle LN für Kunde Zwei herunter || Kunde Zwei
+brauch die ln vom 22.12. als pdf || 22.12.2026
+öffne pdf ln musterstadt gbf || Musterstadt Gbf
+mach mir ein pdf vom LN Testdorf BÜ || Testdorf BÜ
+Ähm, kannst du mir die LN von KW 51 runterladen || KW 51
+lad die ln der kw 51 mal runter || KW 51
+download ln musterstadt gbf 22.12. || Musterstadt Gbf;22.12.2026
+i brauch den ln musterstadt gbf als pdf || Musterstadt Gbf
+Leistungsnachweise KW 51 als PDF herunterladen || KW 51
+hol den LN Testdorf BÜ vom 22.12. als PDF || Testdorf BÜ;22.12.2026
+bitte die leistungsnachweise der kw 51 runterladen || KW 51

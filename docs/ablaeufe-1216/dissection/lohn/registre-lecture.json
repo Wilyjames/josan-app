@@ -1978,7 +1978,7 @@
    ]
   },
   "src/modules/lohn/fuhrparkAbzug.js": {
-   "lignes": 131,
+   "lignes": 151,
    "tranches": [
     [
      1,
@@ -1994,6 +1994,11 @@
      107,
      131,
      "ablehnen: Grund Pflicht, Entscheidung abgelehnt (sSet Z.114), Glocken MA und Fuhrpark, Verlauf fuhrpark_lohnabzug_abgelehnt (Z.120). seriellesRepository mit torWache(lohn). Kein Zwillings-Regler, kein Auto-Bestätigen (Kommentar: rien n'est automatique). · Lignes réancrées le 23.12 (diff depuis 60856a9234f) ; le contenu du changement n'est pas relu ici. · Am 24.12.2026 nachgelesen: dieselbe Tür entscheidet auch über « Verlorenes Material » (quelle material, id mla-…): offene Vorschläge kommen aus material/verlustLohnabzug1224.js, eine nicht gelesene Liste meldet materialUngelesen; Glocken gehen dann an Material statt Fuhrpark."
+    ],
+    [
+     132,
+     151,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : zuruecknehmen — ein bestätigter Abzug wird wieder zum offenen Vorschlag ; Recht und Grund Pflicht, nur solange der Lohn des Monats offen ist ; die Glocken des Abzugs werden zurückgezogen, Mitarbeiter und Fuhrpark bekommen die neue, der Verlauf behält die Spur."
     ]
    ]
   },
@@ -5588,12 +5593,17 @@
    ]
   },
   "src/modules/lohn/kette1223/vorbereiten.js": {
-   "lignes": 56,
+   "lignes": 57,
    "tranches": [
     [
      1,
      56,
      "Aufträge des Zwillings aus der Kette: Monat, Anzahl, interne Nummer; nie Name oder Betrag im Auftrag; Fingerabdruck macht ein altes Ja ungültig. Rein."
+    ],
+    [
+     57,
+     57,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : worauf(« abschluss ») nennt vor dem Ja den Monat, die Personen, das Brutto (nur wer es sehen darf) und dass danach gesperrt ist ; nur Text, schreibt nichts."
     ]
    ]
   },

@@ -1,10 +1,10 @@
 // WILY UND DIE KARTEN DES LN-MANAGEMENTS (ZWILLING-SMART-4, 25.12.2026 ; ordre du Chef : tout bouton de l'app peut être dit). Clé `josan:zwilling_eins_1223`, appelé par projekt.js.
 // Six boutons sans phrase : Leistungszeitraum akzeptieren, manuell zuordnen, anderer Baustelle zuordnen ; Leistungsnachweis neu zuordnen, entkoppeln, Datei löschen.
 // Les listes et les conditions sont celles de l'écran (ln/management.js, BoxKarte.jsx, EintragKarte.jsx) ; la croix du plan suit la porte, comme dans hooks.js. Rien ne part au Kunde.
-import { txt, klein, nein, RUECKNAHME, sdVon, maVon } from "../handelnBueroHilfe.js"; import { anzeigeTag, dayDate, isoDay } from "../../../lib/dates.js";
+import { txt, klein, nein, RUECKNAHME, sdVon, maVon, orteIm } from "../handelnBueroHilfe.js"; import { anzeigeTag, dayDate, isoDay } from "../../../lib/dates.js";
 import { enthaelt, nennt, kurz, planWochen, PLAN_FEHLT, zeitDit } from "./projektHilfe.js"; import { eintraege, haken, recJetzt, spanne } from "./lnPruefen.js"; import { grundIm, eins } from "./lnEingang.js";
 
-export const KASTEN_TUER = Object.freeze({ ZEIT: "lnZeitraumUebernehmen", ZEIT_UM: "lnZeitraumUmhaengen", UM: "lnUmhaengen", LOS: "lnEntkoppeln", DATEI: "lnDateiLoeschen" });
+export const KASTEN_TUER = Object.freeze({ ZEIT: "lnZeitraumUebernehmen", ZEIT_UM: "lnZeitraumUmhaengen", UM: "lnUmhaengen", LOS: "lnEntkoppeln", DATEI: "lnDateiLoeschen", WIEDER: "lnDateiWieder" });
 const NICHT = "Die Leistungsnachweise sind nicht gelesen. Es wird nichts geändert.", iso = (d) => (d instanceof Date ? isoDay(d) : txt(d).slice(0, 10) || null), tagIso = (w, d) => iso(dayDate(w.monday, d));
 const zeitraum = (a, b) => (a === b ? anzeigeTag(a) : `${anzeigeTag(a)} bis ${anzeigeTag(b)}`), da = (s, x) => nennt(s, x.title) || (txt(x.anr) && enthaelt(s, x.anr));
 /** « … von Hanau auf Kassel um » : d'où, et vers où. */
@@ -68,6 +68,14 @@ async function dateiLesen(o) {
   return { zeilen: [["Leistungsnachweis", nwZeile(e)], ["Grund", grund]], offen: ["Die Datei kommt in den Papierkorb und lässt sich zurückholen. Der Leistungsnachweis selbst bleibt."], schritt: { porte: KASTEN_TUER.DATEI, args: { p: posten(e), grund }, text: "Die Datei in den Papierkorb legen" } };
 }
 
+/** Der Papierkorb des LN-Managements : dieselbe Liste, derselbe Knopf « Wiederherstellen ». */
+async function wiederLesen(o) {
+  const E = await eintraege(o, ["eingereicht", "akzeptiert", "abgelehnt", "angefordert", "abgeleitet", "unterschrieben", "offen", "fehlt"]); if (E.halt) return E; const l = E.l.filter((e) => e.rec && e.rec.dateiPapierkorb && e.rec.dateiPapierkorb.fileId).sort((a, b) => b.iso.localeCompare(a.iso)); if (!l.length) return { halt: "Im Papierkorb der Leistungsnachweise liegt keine Datei." };
+  const s = grundIm(o.satz).kopf, wann = zeitDit(s, o.jetzt), orte = l.filter((e) => da(s, e)), gesagt = orteIm(o.welt).some((x) => nennt(s, x)), r = (orte.length || gesagt ? orte : l).filter((e) => { const [a, b] = spanne(e); return !wann || wann.falsch || (a <= wann.bis && b >= wann.ab); });
+  const wahl = (x) => [["Zur Auswahl", x.slice(0, 6).map((e) => `${e.title} am ${anzeigeTag(e.iso)}`).join(" · ")]]; if (r.length !== 1) return { halt: r.length ? "Mehrere passen. Welcher ist gemeint?" : "Dazu liegt keine Datei im Papierkorb. Welcher ist gemeint?", zeilen: wahl(r.length ? r : l) }; const e = r[0], k = e.rec.dateiPapierkorb;
+  return { zeilen: [["Leistungsnachweis", nwZeile(e)], ["Datei", txt(k.fname) || "ohne Namen"], ...(txt(k.grund) ? [["Gelöscht, weil", txt(k.grund)]] : [])], offen: [e.rec.fileId ? "Dort hängt inzwischen eine andere Datei. Sie kommt dafür in den Papierkorb, und der Leistungsnachweis wird neu geprüft." : "Danach hängt die Datei wieder am Leistungsnachweis."], schritt: { porte: KASTEN_TUER.WIEDER, args: { p: posten(e), ts: k.ts, datei: k.fileId }, text: "Die Datei aus dem Papierkorb zurückholen" } };
+}
+
 const LN = "(?:leistungsnachweis\\S*|lnw?s?|stundennachweis\\S*)", LNRE = new RegExp(`(?:^|\\s)${LN}(?=[\\s,.:]|$)`, "iu"), ZR = /\bleistungszeitr[aä]um/iu, UM = /^(?:bitte\s+)?(?:häng\S*\s.*\bum\b|ordne\S*\s.*\bzu\b|umhängen\b)/iu;
 const g = (id, titel, recht, re, passt, lesen) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: ["ln"], recht, re, passt: (s) => !/\?\s*$/u.test(s) && passt(s), lesen });
 export const KASTEN_GESTEN = Object.freeze([
@@ -75,6 +83,7 @@ export const KASTEN_GESTEN = Object.freeze([
   g("ln-zeit", "Leistungszeitraum übernehmen", ["ln", "dateien"], /^(?:bitte\s+)?(?:übernimm|akzeptier|bestätig|setz|leg|nimm)\S*\s/iu, (s) => ZR.test(s) && !/\brechnung/iu.test(s), zeitLesen),
   g("ln-los", "Leistungsnachweis entkoppeln", ["ln"], /^(?:bitte\s+)?(?:entkoppel\S*|entkopple\S*|lös\S*)\s/iu, (s) => LNRE.test(s) && !/\blösch/iu.test(s), losLesen),
   g("ln-datei", "Datei löschen", ["dateien"], /^(?:bitte\s+)?(?:lösch|entfern)\S*\s.*\b(?:datei|foto|bild|pdf|scan)\b/iu, (s) => LNRE.test(s), dateiLesen),
+  g("ln_datei_wieder", "Gelöschte Datei zurückholen", ["dateien"], /^(?:bitte\s+)?(?:hol|stell)\S*\s.*\b(?:gelöscht\S*|papierkorb)\s.*\b(?:zurück|her)\b/iu, (s) => LNRE.test(s), wiederLesen),
   g("ln-um", "Leistungsnachweis neu zuordnen", ["ln"], UM, (s) => LNRE.test(s) && !/\b(?:scan|rechnung)\b/iu.test(s), umLesen),
 ]);
 
@@ -121,5 +130,8 @@ export const kastenTueren = () => ({
     try { await (await import("../../notifications/repository.js")).notificationsRepository.zurueckziehenAlle([`ln-entkoppelt:${p.key}`]); } catch { /* der Nachweis steht wieder */ } return { ok: true, hinweis: a.fehlt ? OHNE : null };
   }),
   [KASTEN_TUER.DATEI]: async ({ p, grund, von: wer } = {}) => versuch(async () => { const R = await mgmt(), rec = await recJetzt(R, p); if (!rec) return nein("geaendert", GEAENDERT); const r = await R.dateiLoeschen({ key: p.key, rec, akteur: wer, baustelle: p.titel, grund }); return { ok: true, ts: r.rec.dateiPapierkorb.ts }; }),
+  // Hängt inzwischen eine andere Datei dort, tauscht der Speicher beide : « Rückgängig » tauscht sie wieder.
+  [KASTEN_TUER.WIEDER]: async ({ p, ts, datei, von: wer } = {}) => versuch(async () => { const R = await mgmt(), rec = (await R.list())[p.key]; if (!rec || !rec.dateiPapierkorb || rec.dateiPapierkorb.ts !== ts || rec.dateiPapierkorb.fileId !== datei) return nein("geaendert", GEAENDERT); const r = await R.dateiWiederherstellen({ key: p.key, akteur: wer, baustelle: p.titel }); return { ok: true, getauscht: !!r.rec.dateiPapierkorb }; }),
+  lnDateiWiederZurueck: async ({ p, datei, ergebnis, von: wer } = {}) => versuch(async () => { const R = await mgmt(), rec = (await R.list())[p.key]; if (!rec || rec.fileId !== datei) return nein("geaendert", GEAENDERT); if ((ergebnis || {}).getauscht) await R.dateiWiederherstellen({ key: p.key, akteur: wer, baustelle: p.titel }); else await R.dateiLoeschen({ key: p.key, rec, akteur: wer, baustelle: p.titel, grund: RUECKNAHME }); return { ok: true }; }),
   lnDateiZurueck: async ({ p, ergebnis, von: wer } = {}) => versuch(async () => { const R = await mgmt(), rec = (await R.list())[p.key]; if (!rec || rec.fileId || !rec.dateiPapierkorb || rec.dateiPapierkorb.ts !== (ergebnis || {}).ts) return nein("geaendert", GEAENDERT); await R.dateiWiederherstellen({ key: p.key, akteur: wer, baustelle: p.titel }); return { ok: true }; }),
 });

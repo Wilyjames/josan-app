@@ -10,7 +10,7 @@ function welt() {
   const sendProblem = ausfuehren(`${code}\nreturn sendProblem;`, { nurLesen: false, sperrHinweis: () => {}, clean: (s) => String(s || "").trim(),
     ptxt: "Absperrung fehlt", me: { id: "m1" }, prob: { baustelle: "Teststelle", tag: 0, date: null }, name: "Testperson Eins",
     dateLabel: () => "", uid: () => "id" + (++n), tt: (x) => x, DAYS: ["Montag"], setMsgs: msgs.setzen, setProb: () => {}, setPtxt: () => {},
-    bstLaufend: { current: new Set() }, notificationsRepository: {}, toast: () => {},
+    bstLaufend: { current: new Set() }, notificationsRepository: {}, toast: () => {}, wartetInSchlange: () => false, WARTET_TEXT: "",
     maMeldungSenden: (_r, _t, x) => new Promise((ok) => { gesendet.push(x.msgId); frei.push(() => ok(true)); }) });
   return { msgs, gesendet, frei, sendProblem };
 }
