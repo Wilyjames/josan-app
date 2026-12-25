@@ -35,3 +35,13 @@
 .wpl[data-wpl] .wpl-weg-dann{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding-block:1.125rem}
 .wpl[data-wpl] .wpl-weg-dann>ul{display:grid;gap:.25rem;flex:1 1 16rem;min-width:0;margin:0;padding:0;list-style:none;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.5}
 .wpl[data-wpl] .wpl-weg+.wpl-weg-dann{margin-top:.75rem}
+/* « Sonst … » steht hinter « Einzelheiten », leise neben dem Ort */
+.wpl[data-wpl] .wpl-weg-schritt .wpl-weg-mehr{display:inline;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--jo-leise);font:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:.25em;cursor:pointer}
+.wpl[data-wpl] .wpl-weg-schritt .wpl-weg-mehr:not(:first-child),.wpl[data-wpl] .wpl-weg-schritt small:not(:empty)>.wpl-weg-mehr{margin-inline-start:.5rem}
+.wpl[data-wpl] .wpl-weg-schritt .wpl-weg-mehr:hover{color:var(--jo-tinte)}
+@media (max-width:40rem){
+/* le numéro sur la ligne du titre, le reste sur toute la largeur de la carte */
+.wpl[data-wpl]:not(#_):not(#_):not(#_) .wpl-weg-schritt>div{display:contents}
+.wpl[data-wpl]:not(#_):not(#_):not(#_) .wpl-weg-schritt{grid-template-columns:auto minmax(0,1fr);column-gap:.625rem}
+.wpl[data-wpl]:not(#_):not(#_):not(#_) .wpl-weg-schritt>div>:not(strong){grid-column:1/-1}
+}

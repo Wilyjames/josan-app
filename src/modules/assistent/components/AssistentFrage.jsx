@@ -1092,8 +1092,8 @@ export default function AssistentFrage({
             : <span>{tt("Wilys Stimme wird geladen")} … {Math.round(stimmeLaden.anteil * 100)} %</span>}
         </p>
       ) : null}
-      <p className="ja-fuss">
-        {tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}
+      <p className="ja-fuss" title={tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}>
+        {tt("Antworten aus den Daten der App. Unklare Sätze formuliert eine KI um.")}
       </p>
     </section>
   );

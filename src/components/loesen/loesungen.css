@@ -95,3 +95,9 @@
 .loes-geloest li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 6px 0; font-size: var(--fs-md); }
 .loes-geloest li b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
 .loes-geloest li span { color: var(--zn-leise, var(--muted)); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+/* ein offener Fall (`einzeln`) : ein voller Knopf, dann in einer leisen Reihe « Andere Lösung » und « Im Zwilling ansehen » (ordre du Chef, 25.12.2026) */
+.loes .loes-leise { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--jo-2, 16px); min-width: 0; margin-inline-start: 8px; }
+.loes[data-einzeln] .loes-leise button.loes-weg:not(#_):not(#_):not(#_):not(#_):not(#_) { width: auto; min-height: var(--jo-knopf, 40px); margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; box-shadow: none; color: var(--jo-text, var(--tx-body)); font-size: var(--jo-14, 14px); font-weight: var(--jo-fest, 500); }
+.loes[data-einzeln] .loes-leise button.loes-weg:not(#_):not(#_):not(#_):not(#_):not(#_):hover { background: none; color: var(--jo-tinte, var(--tinte)); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.loes[data-einzeln] .loes-stand[data-stand="bereit"] { display: none; }   /* der volle Knopf sagt es */
+@media (max-width: 40rem) { .loes .loes-haupt > .loes-leise { flex: 1 0 100%; justify-content: space-between; margin: 0; } }
