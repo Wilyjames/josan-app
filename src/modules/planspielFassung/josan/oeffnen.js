@@ -3,6 +3,7 @@
 import { adresseBauen } from '../../../lib/navigation/adresse.js'
 import { rechtOderListe1219 } from '../../../lib/rollenRecht1219.js'
 import { fassungAn, PLANSPIEL_LEITUNG } from '../../planspiel1215/host/schalter.js'
+import { zwillingModulAn, STADT, teilSetzen } from '../../../lib/zwillingModul1224.js'
 import { MARKE } from '../einstieg/telefon.js'
 import { zielLegen, zielErledigt } from './post.js'
 
@@ -13,6 +14,7 @@ export function stadtOeffnen(ziel, fenster = window) {
   try {
     fenster.history.pushState({ ...(fenster.history.state || {}), [MARKE]: true }, '', adresseBauen({ view: 'mein_zwilling' }))
     fenster.dispatchEvent(new fenster.PopStateEvent('popstate', { state: fenster.history.state }))
+    if (zwillingModulAn()) teilSetzen(STADT)   // schon auf « Mein Überblick » : der Schirm steht, nur die Seite wechselt (JUMEAU-2, 25.12.)
     return true
   } catch { zielErledigt(); return false }
 }

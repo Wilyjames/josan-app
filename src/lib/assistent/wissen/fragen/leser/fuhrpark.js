@@ -4,12 +4,14 @@ import { fahrzeugFrei } from "../../../../../modules/fuhrpark/planBedarf.js";
 import { halterAbweichung } from "../../../../../modules/fuhrpark/fahrzeugAkte.js";
 import { ohneUebergabeGlocken, planEinsaetze, OHNE_UEBERGABE_PRAEFIX } from "../../../../../modules/fuhrpark/akteLot2.js";
 import { effizienzDatenJeFahrzeug } from "../../../../../modules/fuhrpark/effizienz.js";
-import { satz, zahlWort, zeitraum, inZeit, istPerson, datum, spanne, tagVon, monatWort, txt, lebt, aktive, nameVon, plusTage, euro, naechsteSchicht } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, inZeit, istPerson, datum, spanne, tagVon, monatWort, txt, lebt, aktive, nameVon, plusTage, euro, naechsteSchicht, ding } from "../werkzeug.js";
 
 const gleich = (a, b) => !!txt(a) && txt(a).toLowerCase() === txt(b).toLowerCase();
 export const fzName = (v) => { const n = txt(v && (v.name || [v.marke, v.modell].filter(Boolean).join(" "))); return txt(v && v.kennzeichen) ? `${txt(v.kennzeichen)}${n ? ` (${n})` : ""}` : n || "Fahrzeug ohne Kennzeichen"; };
 const istFz = (x, v) => !x.f.fahrzeug || [v.kennzeichen, v.name, [v.marke, v.modell].filter(Boolean).join(" ")].some((n) => gleich(n, x.f.fahrzeug));
 export const wagen = (x) => x.q.fuhrpark.fahrzeuge.filter((v) => lebt(v) && istFz(x, v));
+/** Die Sachen des Zwillings hinter den Zeilen (werkzeug.js#ding). */
+const tuevDing = (v) => (v.status === "stillgelegt" ? {} : ding(txt(v.id) && `fahrzeug:${txt(v.id)}`, fzName(v), null, "TÜV")), scheinDing = (m) => ding(txt(m.id) && `schein:${txt(m.id)}`, m.name, m);
 const mittag = (iso) => new Date(`${iso}T12:00:00`);
 const tageWort = (t) => (t < 0 ? `seit ${zahlWort(-t, "Tag", "Tagen")} abgelaufen` : t === 0 ? "läuft heute ab" : `noch ${zahlWort(t, "Tag", "Tage")}`);
 /** « in den nächsten 30 Tagen » ou la période dite ; null = la règle d'alerte du module (60 jours). */
@@ -43,10 +45,10 @@ export const FUHRPARK = {
     leser(x) {
       const q = x.q.fuhrpark, ziel = { view: "fzprotokoll" }, da = wagen(x);
       const ids = new Set(ohneUebergabeGlocken({ fahrzeuge: da, protokolle: q.protokolle, zuordnungen: q.zuordnungen, einsaetze: planEinsaetze({ weeks: x.weeks, stammdaten: x.sd }), mitarbeiter: x.leute, tag: x.heute, jetzt: x.jetzt.getTime() }).soll.map((s) => s.slice(OHNE_UEBERGABE_PRAEFIX.length)));
-      const fehlt = da.filter((v) => ids.has(`${v.id}:${x.heute}`));
+      const fehlt = da.filter((v) => ids.has(`${v.id}:${x.heute}`)), uebergabe = (v) => { const id = fahrerAm(x, v, x.heute); return id ? ding(`fahrzeug:${v.id}`, fzName(v), { id, name: nameVon(x, id) }) : {}; };   // ohne Fahrer gibt es niemanden zu erinnern
       const anders = da.filter((v) => v.status !== "stillgelegt" && !fehlt.includes(v)).map((v) => ({ v, a: halterAbweichung(v, q.protokolle, (id) => nameVon(x, id)) })).filter((e) => e.a);
       return satz(`${fehlt.length ? `Bei ${zahlWort(fehlt.length, "Fahrzeug", "Fahrzeugen")} fehlt das Übergabe-Protokoll` : "Es fehlt kein Übergabe-Protokoll"}${anders.length ? `, bei ${anders.length} ${anders.length === 1 ? "passt" : "passen"} Protokoll und Zuordnung nicht zusammen` : ""}.`,
-        [...fehlt.map((v) => ({ text: `${fzName(v)}: ${txt(v.mitarbeiterId) ? `bei ${nameVon(x, v.mitarbeiterId)}, ohne Protokoll` : "fährt heute laut Plan, ohne Protokoll"}`, ziel })), ...anders.map((e) => ({ text: `${fzName(e.v)}: ${e.a.text}`, ziel }))], { ziel });
+        [...fehlt.map((v) => ({ text: `${fzName(v)}: ${txt(v.mitarbeiterId) ? `bei ${nameVon(x, v.mitarbeiterId)}, ohne Protokoll` : "fährt heute laut Plan, ohne Protokoll"}`, ziel, ...uebergabe(v) })), ...anders.map((e) => ({ text: `${fzName(e.v)}: ${e.a.text}`, ziel }))], { ziel });
     },
   },
   "fz-f3": {
@@ -56,9 +58,9 @@ export const FUHRPARK = {
       if (x.f.fahrzeug && alle.length === 1) { const v = alle[0], t = tuevWartungInfo(v.tuevBis, x.jetzt); return satz(t ? `${fzName(v)}: Der TÜV ${t.tage < 0 ? `ist am ${datum(v.tuevBis)} abgelaufen` : `gilt bis ${datum(v.tuevBis)} (${tageWort(t.tage)})`}.` : `${fzName(v)}: Es ist kein TÜV-Termin eingetragen.`, [], { ziel }); }
       const faellig = z ? alle.map((v) => ({ fahrzeug: v, tuev: tuevWartungInfo(v.tuevBis, x.jetzt) })).filter((e) => e.tuev && (e.tuev.tage < 0 || inZeit(e.fahrzeug.tuevBis, z))).sort((a, b) => a.tuev.tage - b.tuev.tage) : wartungFaellig(alle, x.jetzt);
       const weg = faellig.filter((e) => e.tuev.tage < 0), bald = faellig.filter((e) => e.tuev.tage >= 0), ohne = alle.filter((v) => v.status !== "stillgelegt" && !tuevWartungInfo(v.tuevBis, x.jetzt)).length;
-      if (/abgelaufen/i.test(x.f.text || "") && !z) return satz(weg.length ? `Bei ${zahlWort(weg.length, "Fahrzeug", "Fahrzeugen")} ist der TÜV abgelaufen.` : "Bei keinem Fahrzeug ist der TÜV abgelaufen.", weg.map((e) => ({ text: `${fzName(e.fahrzeug)}: bis ${datum(e.fahrzeug.tuevBis)} (${tageWort(e.tuev.tage)})${e.fahrzeug.status === "stillgelegt" ? ", stillgelegt" : ""}`, ziel })), { ziel, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} ist kein TÜV-Termin eingetragen.` } : {}) });
+      if (/abgelaufen/i.test(x.f.text || "") && !z) return satz(weg.length ? `Bei ${zahlWort(weg.length, "Fahrzeug", "Fahrzeugen")} ist der TÜV abgelaufen.` : "Bei keinem Fahrzeug ist der TÜV abgelaufen.", weg.map((e) => ({ text: `${fzName(e.fahrzeug)}: bis ${datum(e.fahrzeug.tuevBis)} (${tageWort(e.tuev.tage)})${e.fahrzeug.status === "stillgelegt" ? ", stillgelegt" : ""}`, ziel, ...tuevDing(e.fahrzeug) })), { ziel, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} ist kein TÜV-Termin eingetragen.` } : {}) });
       return satz(`${bald.length ? `Bei ${zahlWort(bald.length, "Fahrzeug", "Fahrzeugen")} läuft` : "Bei keinem Fahrzeug läuft"} der TÜV ${z ? z.wort : "in den nächsten 60 Tagen"} ab${weg.length ? `, bei ${weg.length} ist er schon abgelaufen` : ""}.`,
-        [...weg, ...bald].map((e) => ({ text: `${fzName(e.fahrzeug)}: bis ${datum(e.fahrzeug.tuevBis)} (${tageWort(e.tuev.tage)})${e.fahrzeug.status === "stillgelegt" ? ", stillgelegt" : ""}`, ziel })), { ziel, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} ist kein TÜV-Termin eingetragen.` } : {}) });
+        [...weg, ...bald].map((e) => ({ text: `${fzName(e.fahrzeug)}: bis ${datum(e.fahrzeug.tuevBis)} (${tageWort(e.tuev.tage)})${e.fahrzeug.status === "stillgelegt" ? ", stillgelegt" : ""}`, ziel, ...tuevDing(e.fahrzeug) })), { ziel, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} ist kein TÜV-Termin eingetragen.` } : {}) });
     },
   },
   "fz-f4": {
@@ -75,12 +77,12 @@ export const FUHRPARK = {
       }
       if (/^ohne\b/.test(x.f.text)) {   // « Wer hat keinen Führerschein? »
         const f = alle.filter((e) => e.s.status === "fehlt" || e.s.status === "abgelaufen").sort((a, b) => a.m.name.localeCompare(b.m.name));
-        return satz(`${f.length ? zahlWort(f.length, "Person hat", "Personen haben") : "Niemand hat"} keinen gültigen Führerschein eingetragen.`, f.map((e) => ({ text: `${e.m.name}: ${e.s.status === "fehlt" ? "nicht eingetragen" : `abgelaufen am ${datum(e.bis)}`}${naechste(e)}`, ziel })), { ziel, max: 30, grenze: "Nicht eingetragen heißt nicht, dass die Person keinen hat." });
+        return satz(`${f.length ? zahlWort(f.length, "Person hat", "Personen haben") : "Niemand hat"} keinen gültigen Führerschein eingetragen.`, f.map((e) => ({ text: `${e.m.name}: ${e.s.status === "fehlt" ? "nicht eingetragen" : `abgelaufen am ${datum(e.bis)}`}${naechste(e)}`, ziel, ...(e.s.status === "fehlt" ? {} : scheinDing(e.m)) })), { ziel, max: 30, grenze: "Nicht eingetragen heißt nicht, dass die Person keinen hat." });
       }
       const ohne = alle.filter((e) => e.s.status === "fehlt").length, offen = alle.filter((e) => e.s.status !== "fehlt" && !e.bis).length, nach = (a, b) => txt(a.bis).localeCompare(txt(b.bis));
-      if (/abgelaufen/i.test(x.f.text || "") && !z) return satz(weg.length ? `${zahlWort(weg.length, "Person hat", "Personen haben")} einen abgelaufenen Führerschein.` : "Kein eingetragener Führerschein ist abgelaufen.", [...weg].sort((a, b) => txt(a.bis).localeCompare(txt(b.bis))).map((e) => ({ text: `${e.m.name}: abgelaufen am ${datum(e.bis)}${naechste(e)}`, ziel })), { ziel, ...(bald.length ? { grenze: `${zahlWort(bald.length, "Führerschein läuft", "Führerscheine laufen")} in den nächsten 60 Tagen ab.` } : {}) });
+      if (/abgelaufen/i.test(x.f.text || "") && !z) return satz(weg.length ? `${zahlWort(weg.length, "Person hat", "Personen haben")} einen abgelaufenen Führerschein.` : "Kein eingetragener Führerschein ist abgelaufen.", [...weg].sort((a, b) => txt(a.bis).localeCompare(txt(b.bis))).map((e) => ({ text: `${e.m.name}: abgelaufen am ${datum(e.bis)}${naechste(e)}`, ziel, ...scheinDing(e.m) })), { ziel, ...(bald.length ? { grenze: `${zahlWort(bald.length, "Führerschein läuft", "Führerscheine laufen")} in den nächsten 60 Tagen ab.` } : {}) });
       return satz(`${bald.length ? zahlWort(bald.length, "Führerschein läuft", "Führerscheine laufen") : "Kein Führerschein läuft"} ${z ? z.wort : "in den nächsten 60 Tagen"} ab${weg.length ? `, ${weg.length} ${weg.length === 1 ? "ist" : "sind"} schon abgelaufen` : ""}.`,
-        [...weg.sort(nach).map((e) => ({ text: `${e.m.name}: abgelaufen am ${datum(e.bis)}${naechste(e)}`, ziel })), ...bald.sort(nach).map((e) => ({ text: `${e.m.name}: bis ${datum(e.bis)}${naechste(e)}`, ziel }))],
+        [...weg.sort(nach).map((e) => ({ text: `${e.m.name}: abgelaufen am ${datum(e.bis)}${naechste(e)}`, ziel, ...scheinDing(e.m) })), ...bald.sort(nach).map((e) => ({ text: `${e.m.name}: bis ${datum(e.bis)}${naechste(e)}`, ziel, ...scheinDing(e.m) }))],
         { ziel, ...(ohne || offen ? { grenze: [ohne && `Bei ${zahlWort(ohne, "Person", "Personen")} ist kein Führerschein eingetragen.`, offen && `Bei ${zahlWort(offen, "Person", "Personen")} fehlt das Ablaufdatum.`].filter(Boolean).join(" ") } : {}) });
     },
   },
@@ -125,7 +127,7 @@ export const FUHRPARK = {
       const pannen = q.ereignisse.filter((e) => lebt(e) && e.typ === "panne" && e.panneStatus !== "erledigt" && e.status !== "erledigt" && passt(e.fahrzeugId)).sort((a, b) => txt(a.datum).localeCompare(txt(b.datum)));
       const anfragen = q.fahrzeugAnfragen.filter((a) => lebt(a) && a.status !== "erledigt" && passt(a.fahrzeugId) && istPerson(x, a.maName, a.maId));
       const kopf = pannen.length || anfragen.length ? `${[pannen.length && zahlWort(pannen.length, "Panne", "Pannen"), anfragen.length && zahlWort(anfragen.length, "Fahrzeug-Anfrage", "Fahrzeug-Anfragen")].filter(Boolean).join(" und ")} ${pannen.length + anfragen.length === 1 ? "ist" : "sind"} offen.` : "Es ist keine Panne und keine Fahrzeug-Anfrage offen.";
-      return satz(kopf, [...pannen.map((e) => ({ text: `Panne ${je.has(e.fahrzeugId) ? fzName(je.get(e.fahrzeugId)) : "an einem gelöschten Fahrzeug"}, ${datum(e.datum) || "ohne Datum"}: ${panneStatusInfo(e.panneStatus, e).label}`, ziel })),
+      return satz(kopf, [...pannen.map((e) => ({ text: `Panne ${je.has(e.fahrzeugId) ? fzName(je.get(e.fahrzeugId)) : "an einem gelöschten Fahrzeug"}, ${datum(e.datum) || "ohne Datum"}: ${panneStatusInfo(e.panneStatus, e).label}`, ziel, ...(je.has(e.fahrzeugId) ? ding(txt(e.id) && `panne:${txt(e.id)}`, fzName(je.get(e.fahrzeugId)), null, "Panne") : {}) })),
         ...anfragen.map((a) => ({ text: `Anfrage von ${txt(a.maName) || nameVon(x, a.maId)}${txt(a.kennzeichen) ? ` zu ${txt(a.kennzeichen)}` : ""}${datum(tagVon(a.createdAt)) ? `, ${datum(tagVon(a.createdAt))}` : ""}`, ziel }))], { ziel, grenze: "Unfälle, Wartungen und TÜV-Einträge haben keinen Stand „offen“ oder „erledigt“." });
     },
   },  "fz-f8": {   // « Wo ist der Bus 5? » : l'app ne localise rien ; elle sait l'état et qui l'a

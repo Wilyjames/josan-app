@@ -5,7 +5,7 @@ import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/log
 import { abzugStand, vorschussBetragSichtbar } from "../../../../../modules/antraege/logic.js";
 import { darfZeitMeldungEntscheiden, REKLAMATION } from "../../../../../modules/zeitMeldung/logic.js";
 import { hatRecht } from "../../../../rechte.js";
-import { istOrt, nichtGelesen, rueckfrage, satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal, aktive } from "../werkzeug.js";
+import { istOrt, nichtGelesen, rueckfrage, satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal, aktive, zeitraum, inZeit, tagWort, zahl } from "../werkzeug.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { gleicherName } from "../../../../format.js";
 
@@ -178,7 +178,7 @@ export const LOHN_GELD = {
         if (x.f.person) {
           const m = S0.filter((s) => istPerson(x, s.name, s.maId)); if (m.length > 1) return doppelt(x);
           const s = m[0]; if (!s || (!s.std && !s.fn.length)) return satz(`Für ${x.f.person} ist kein Stundensatz eingetragen.`, n ? [{ text: `${wort}: ${zahlWort(n, "Schicht zählt", "Schichten zählen")} mit 0 €`, ziel: MONAT }] : [], { ziel: LOHNZ });
-          if (/erhoehung/.test(x.f.text)) return satz(!s.std ? `Für ${x.f.person} ist kein Grundlohn eingetragen, nur Sätze je Funktion.` : !datum(s.std.ab) ? `Seit wann der Stundensatz von ${x.f.person} gilt, ist nicht eingetragen.` : s.std.davor == null ? `${x.f.person} bekommt seit ${datum(s.std.ab)} ${eur(s.std)}. Ein früherer Stundensatz ist nicht eingetragen.` : `${x.f.person} bekommt seit ${datum(s.std.ab)} ${eur(s.std)}, davor waren es ${euro(s.std.davor)}.`, s.std && !datum(s.std.ab) ? [{ text: `Heute gilt: ${eur(s.std)}`, ziel: LOHNZ }] : [], { ziel: LOHNZ, grenze: "Gelesen aus den Stundensätzen mit ihrem Datum „gültig ab“." });   // S1 25.12 : die letzte Änderung, mit dem Satz davor
+          if (/erhoehung/.test(x.f.text)) return satz(!s.std ? `Für ${x.f.person} ist kein Grundlohn eingetragen, nur Sätze je Funktion.` : !datum(s.std.ab) ? `Seit wann der Stundensatz von ${x.f.person} gilt, ist nicht eingetragen.` : s.std.davor == null ? `${x.f.person} bekommt seit ${datum(s.std.ab)} ${eur(s.std)}. Ein früherer Stundensatz ist nicht eingetragen.` : `${x.f.person} bekommt seit ${datum(s.std.ab)} ${s.std.satz > s.std.davor ? "mehr" : "weniger"}: ${euro(s.std.satz)} statt ${euro(s.std.davor)} je Stunde.`, s.std && !datum(s.std.ab) ? [{ text: `Heute gilt: ${eur(s.std)}`, ziel: LOHNZ }] : [], { ziel: LOHNZ, grenze: "Gelesen aus den Stundensätzen mit ihrem Datum „gültig ab“." });   // S1 25.12 : die letzte Änderung, mit dem Satz davor
           return satz(s.std ? `${x.f.person} bekommt ${eur(s.std)}.` : `Für ${x.f.person} ist kein Grundlohn eingetragen, nur Sätze je Funktion.`, [...(s.std && datum(s.std.ab) ? [{ text: `Gilt ab ${datum(s.std.ab)}`, ziel: LOHNZ }] : []), ...s.fn.filter((f) => !s.std || f.satz !== s.std.satz).map((f) => ({ text: `${f.f}: ${eur(f)}`, ziel: LOHNZ }))], { ziel: LOHNZ, max: 20, grenze: "Ohne Zuschläge. Es ist der Lohn, nicht der Preis für den Kunden." });
         }
         const mit = S0.filter((s) => s.std).sort((a, b) => b.std.satz - a.std.satz || a.name.localeCompare(b.name));
@@ -211,6 +211,22 @@ export const MEIN_VORSCHUSS = {
       const neu = l[0], wort = ["genehmigt", "abgelehnt"].includes(neu.status) && /genehmigt|bewilligt|abgelehnt|angenommen/.test(x.f.text) ? `Dein Vorschuss über ${euro(+neu.betrag || 0)} ist ${WORT[neu.status]}. ` : "";   // « Ist mein Vorschuss genehmigt? » : zuerst die Antwort
       return satz(wort && !rest && !wartet ? wort.trim() : wort + (rest ? `Von deinem Vorschuss werden noch ${euro(rest)} abgezogen.${wartet ? ` ${zahlWort(wartet, "Antrag wartet", "Anträge warten")} auf Antwort.` : ""}` : wartet ? `Von dir ${wartet === 1 ? "wartet 1 Vorschuss-Antrag" : `warten ${wartet} Vorschuss-Anträge`} auf Antwort.` : "Dir wird gerade kein Vorschuss abgezogen."),
         z.map(({ a, s }) => ({ text: `${euro(+a.betrag || 0)}${datum(tagVon(a.createdAt || a.erstellt)) ? `, beantragt am ${datum(tagVon(a.createdAt || a.erstellt))}` : ""}: ${WORT[a.status] || txt(a.status)}${s && s.teilweise ? `, noch ${euro(s.rest)} offen` : ""}${s && s.stufe !== "abgezogen" && datum(s.faellig) ? `, Abzug am ${datum(s.faellig)}` : ""}`, ziel })), { ziel });
+    },
+  },
+  // MA-3, 25.12.2026 (COORD) : sein Feiertagszuschlag in Euro, nur für ihn ; gerechnet mit der Funktion der Lohnabrechnung. Der Stundensatz wird nie gesagt.
+  "ma-f43": {
+    titel: "Mein Feiertagszuschlag", quelle: "Meine Schichten an Feiertagen", braucht: ["plan", "maZeiten", "maFeiertag"],
+    leser(x) {
+      const ziel = { tab: "stunden" }, r = x.q.maFeiertag.rechner({ weeks: x.weeks, karte: x.q.maZeiten.karte, jetzt: x.jetzt }), FRAG = "Fragen dazu beantwortet die Lohnbuchhaltung.";
+      if (r.fehlt) return satz("Deinen Feiertagszuschlag kann ich nicht ausrechnen: Für dich ist noch kein Stundenlohn eingetragen.", [], { ziel, grenze: FRAG });
+      const gesagt = x.f.zeit.genannt, z = zeitraum(x.f, "monat"), drin = r.zeilen.filter((e) => inZeit(e.iso, z)), ohne = !gesagt && !drin.length, vor = ohne ? r.zeilen.filter((e) => e.iso < z.von).at(-1) : null, nach = ohne ? r.zeilen.find((e) => e.iso > z.bis) : null, l = ohne ? [nach || vor].filter(Boolean) : drin;
+      if (!l.length) return satz(gesagt ? `${z.wort}: Du hast keine Schicht an einem Feiertag.` : "In deinem Plan steht keine Schicht an einem Feiertag.", [], { ziel, grenze: "Den Feiertagszuschlag gibt es nur, wenn du an einem Feiertag arbeitest." });
+      const zahlt = l.filter((e) => e.eur > 0 && !e.alt), fest = zahlt.filter((e) => !e.geplant), plan = zahlt.filter((e) => e.geplant), summe = (y) => euro(rund(y.reduce((n, e) => n + e.eur, 0))), wartet = l.some((e) => e.wartet), alt = l.some((e) => e.alt), wort = ohne ? tagWort(l[0].iso) : z.wort;
+      const zeilen = l.map((e) => ({ text: `${tagWort(e.iso)}: ${e.wartet ? "das Büro prüft die Schicht noch" : e.alt ? "steht in deiner Lohnabrechnung" : e.ohne ? "kein Zuschlag" : `${stunden(Math.round(e.stunden * 60))}, ${euro(e.eur)}${e.proz ? ` (${zahl(e.proz)} % mehr)` : ""}${e.geplant ? ", geplant" : ""}`}`, ziel }));
+      const kopf = fest.length && plan.length ? `Du bekommst bisher ${summe(fest)} Feiertagszuschlag. Mit den geplanten Schichten sind es ${summe(zahlt)}.` : fest.length ? `Du bekommst ${summe(fest)} Feiertagszuschlag.` : plan.length ? `Du bekommst ${summe(plan)} Feiertagszuschlag, wenn du wie geplant arbeitest.`
+        : wartet ? "Dein Feiertagszuschlag steht noch nicht fest." : alt ? "Den Feiertagszuschlag findest du in deiner Lohnabrechnung, im Profil." : "Für diese Schicht bekommst du keinen Feiertagszuschlag.";
+      if (zahlt.length) zeilen.push({ text: "Das ist brutto und kommt zu deinem Lohn dazu. Es gilt, was in deiner Lohnabrechnung steht.", ziel });
+      return satz(`${wort}: ${kopf}`, zeilen, { ziel, grenze: FRAG });
     },
   },
 };

@@ -15,6 +15,9 @@ function imFenster(k, p) {
   if (k.monatsposten && k.von && k.bis) { const a = zahl(tag(k.von)), b = zahl(tag(k.bis)), n = Math.min(b, zahl(p.bis)) - Math.max(a, zahl(p.von)) + 1; return n > 0 ? ct * n / (b - a + 1) : 0; }
   const d = tag(k.datum); return d && d >= p.von && d <= p.bis ? ct : 0;
 }
+/** Dieselben Positionen, jede mit ihrem Teil in dieser Zeit (abteilungTeile1225.js). */
+export const imZeitraum = (l, p) => l.map((k) => ({ k, betrag: imFenster(k, p) / 100 })).filter((x) => Math.round(x.betrag * 100));
+export const fuhrparkPositionen = (fp) => [...kostenAusFuhrpark(fp), ...kostenAusEreignissen(fp)], materialPositionen = (m) => kostenAusMaterial(m);
 const summe = (l, p) => Math.round(l.reduce((s, k) => s + imFenster(k, p), 0)) / 100;
-export const fuhrparkVoll = (fp, p) => summe([...kostenAusFuhrpark(fp), ...kostenAusEreignissen(fp)], p);
-export const materialVerbrauchVoll = (material, p) => summe(kostenAusMaterial(material), p);
+export const fuhrparkVoll = (fp, p) => summe(fuhrparkPositionen(fp), p);
+export const materialVerbrauchVoll = (material, p) => summe(materialPositionen(material), p);
