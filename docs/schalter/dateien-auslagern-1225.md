@@ -7,6 +7,7 @@
 **Ce que ça fait** : pour une pièce relue dans le stockage et prouvée identique (sha256), la base garde le nom, le type, la taille et l'empreinte. Le contenu se lit dans le stockage. L'écran ne change pas.
 
 **Ordre à suivre**, au TEST puis en production :
+0. Sans aucune clé, en SQL et en lecture seule : `scripts/w4-storage/vergleich-ohne-schluessel.sql` (taille et md5 notées par le Storage).
 1. Trockenlauf : `node scripts/w4-storage/auslagern.mjs --ref <ref>`. Il n'écrit rien, marche avant la migration et clé éteinte. `objekt_fehlt` et `objekt_anders` doivent valoir 0 ; sinon passer d'abord `scripts/w2-kv/dateien-uebernahme.mjs`.
 2. Poser 20261224016800.
 3. Mettre l'app en ligne et attendre que tous les appareils aient la nouvelle version : une version plus ancienne montrerait une erreur à la place de la pièce.

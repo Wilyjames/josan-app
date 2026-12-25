@@ -6,7 +6,7 @@
 //  Les écrans du Zwilling ne sont pas ici : leur liste est dans la fiche de C2-NICHT-GELESEN (compte 4). « Fassung » d'un document et « Share-ID » restent : le bureau les dit.
 //  PUR. Fiche : docs/schalter/fix-klartext-1223.md
 // ============================================================
-import { schalterAn } from "./schalterKarte.js";
+import { schalterAn } from "./schalterKarte.js"; import { MA_WORTE, maWorteAn } from "./maWorte1225.js";
 
 export const KLARTEXT_1223 = "fix:klartext_1223";
 export const KLARTEXT = new Map(Object.entries({
@@ -143,4 +143,4 @@ let bis = 0, wert = false;
 export function klartextAn(jetzt = Date.now()) { if (jetzt >= bis) { bis = jetzt + 1000; try { wert = schalterAn(KLARTEXT_1223) === true; } catch { wert = false; } } return wert; }
 export function _klartextZuruecksetzen() { bis = 0; }
 /** La phrase simple si elle est dans la table et que la clé est « an » ; sinon le texte tel quel. */
-export function klartext(s) { return typeof s === "string" && KLARTEXT.has(s) && klartextAn() ? KLARTEXT.get(s) : s; }
+export function klartext(s) { if (typeof s === "string" && MA_WORTE.has(s) && maWorteAn()) return MA_WORTE.get(s); return typeof s === "string" && KLARTEXT.has(s) && klartextAn() ? KLARTEXT.get(s) : s; }

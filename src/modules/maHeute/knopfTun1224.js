@@ -1,6 +1,6 @@
 // MA-TELEFON · 24.12.2026 — L'APPUI SUR LE BOUTON D'UNE LIGNE (knoepfe1224.js). Les lecteurs et les portes de Wily pour le Mitarbeiter (assistent/voll1224) : ils lisent l'état
 // du moment, jugent, écrivent, relisent. Aucune écriture neuve. Chargé à l'appui. Rend { ok, text } ; sans réseau, l'ordre attend sur le téléphone (jaWarten1224.js).
-import { MA_GESTEN, MA_LESEN } from "../assistent/voll1224/ma.js";
+import { MA_GESTEN, MA_LESEN, meine } from "../assistent/voll1224/ma.js";
 import { maTueren } from "../assistent/voll1224/maTueren.js";
 import { auftragAusfuehren, SCHRITT_STAND } from "../../lib/assistent/auftragLauf.js";
 import { grundVon, jaBehalten } from "../assistent/jaWarten1224.js";
@@ -30,9 +30,21 @@ async function lauf(h, titel, schritte, satz) {
   return stand(r);
 }
 
-/** @param k  le bouton (knopfFuer) → { ok, text } */
-export async function knopfTun(k, { jetzt = new Date(), lesen = null } = {}) {
-  const h = knopfHost(); if (!h || !h.tueren || !h.tueren.maKern) return { ok: false, text: NEIN }; if (h.tueren.maKern.nurLesen) return { ok: false, text: "Du siehst hier die App einer anderen Person." };
+/** Une semaine d'un seul appel : la commande de « Wochenplan bestätigen » (bestaetigung/befehle.js), pour les Schichten jamais répondues. Une Schicht modifiée après coup garde sa porte à elle.
+ *  → le nombre relu « bestätigt » ; 0 : la voie Schicht par Schicht prend le relais. */
+async function ganzeWoche(h, schritte) {
+  const M = h.welt().ma, ids = new Set(schritte.map((s) => s.args && s.args.sid)), tag = schritte[0].args && schritte[0].args.weekTag; const xs = (meine(M) || []).filter((x) => x.week.tag === tag && ids.has(x.e.id)); if (xs.length < 2) return 0;
+  const [{ wocheNachZellenBestaetigen }, { sKey, schnappschuss, wKey }, { queryClient }] = await Promise.all([import("../bestaetigung/befehle.js"), import("../bestaetigung/logic.js"), import("../../data/queryClient.js")]);
+  const week = xs[0].week, stand0 = await MA_LESEN.maBestaetigung([week]); if (!stand0) return 0; const st = (m, x) => ((m.get(tag) || new Map()).get(x.e.id) || { st: "offen" }).st;
+  const offen = xs.filter((x) => ["offen", "pendeln"].includes(st(stand0, x))); if (offen.length < 2) return 0; const { setConf } = h.tueren.maKern;
+  await wocheNachZellenBestaetigen({ week, maId: M.maId || null, eigene: offen.map(({ e }) => ({ name: e.name, schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null })),
+    beiProjektion: (gruen, zelle) => { if (!setConf) return; const s = wKey(tag, zelle); setConf((alt) => { const c = alt || {}; if (gruen) return c[s] ? c : { ...c, [s]: new Date().toISOString() }; if (!c[s]) return c; const n = { ...c }; delete n[s]; return n; }); } });
+  await queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag] }); const da = await MA_LESEN.maBestaetigung([week]); return da ? offen.filter((x) => st(da, x) === "bestaetigt").length : 0;
+}
+
+/** @param k  le bouton (knopfFuer) → { ok, text } ; `zeige(n)` : combien sont faites, pendant l'attente. */
+export async function knopfTun(k, { jetzt = new Date(), lesen = null, zeige = () => {}, dateien = null } = {}) {
+  const h0 = knopfHost(), h = h0 && dateien && h0.tueren && h0.tueren.maKern ? { ...h0, tueren: { ...h0.tueren, maKern: { ...h0.tueren.maKern, dateiDa: true, dateiWaehlen: async () => dateien } } } : h0; if (!h || !h.tueren || !h.tueren.maKern) return { ok: false, text: NEIN }; if (h.tueren.maKern.nurLesen) return { ok: false, text: "Du siehst hier die App einer anderen Person." };
   const da = (text) => ({ ok: true, text: `${text}, ${uhr(jetzt)}` });
   if (k.tun === "psa") {   // ce que coche « PSA vollständig — hiermit bestätigt » (Plan.jsx)
     if (!k.schicht || !h.setPsaq || !h.psaq) return { ok: false, text: NEIN };
@@ -44,13 +56,15 @@ export async function knopfTun(k, { jetzt = new Date(), lesen = null } = {}) {
     if (!k.bezug || !k.bezug.fgId) return { ok: false, text: NEIN }; const r = await lauf(h, "Mitfahrt bestätigen", [{ porte: "maMitfahrtJa", args: k.bezug, text: "Die Mitfahrt bestätigen" }], "Ich komme mit"); return r.ok && !r.wartet ? da("Zugesagt") : r;
   }
   const G = GESTE[k.tun], g = G && MA_GESTEN.filter((x) => x.id === G.id).pop(); if (!g) return { ok: false, text: NEIN };
-  let getan = 0;
-  for (let runde = 0; runde < 12; runde += 1) {   // Wily confirme semaine par semaine ; la ligne compte toutes les semaines
+  let getan = 0; const versucht = new Set();
+  for (let runde = 0; runde < 24; runde += 1) {   // Wily confirme semaine par semaine ; la ligne compte toutes les semaines
     const r = await g.lesen({ satz: G.satz, welt: h.welt(), kontext: { drole: null }, jetzt, lesen: { ...MA_LESEN, ...(lesen || {}) } });
     if (r.halt) return getan || r.fertig ? da(G.fertig) : { ok: false, text: r.halt };
     const schritte = r.schritte || (r.schritt ? [r.schritt] : []); if (!schritte.length) return { ok: false, text: NEIN };
     if (k.schicht && schritte.some((s) => s.args && s.args.sid && s.args.sid !== k.schicht)) return { ok: false, oeffnen: true, text: "Heute hast du mehrere Schichten. Bitte öffne diese hier." };   // jamais une autre Schicht que celle de la ligne
-    const x = await lauf(h, g.titel, schritte, G.satz); if (!x.ok || x.wartet) return x; getan += schritte.length; if (!G.mehrmals) return da(G.fertig);
+    const woche = G.mehrmals && schritte.length > 1 && schritte[0].args && schritte[0].args.weekTag;
+    if (woche && !versucht.has(woche) && !(typeof navigator !== "undefined" && navigator.onLine === false)) { versucht.add(woche); const n = await ganzeWoche(h, schritte).catch((e) => { console.warn("[ma] Woche", e); return 0; }); if (n) { getan += n; zeige(getan); continue; } }
+    const x = await lauf(h, g.titel, schritte, G.satz); if (!x.ok || x.wartet) return x; getan += schritte.length; zeige(getan); if (!G.mehrmals) return da(G.fertig);
   }
   return da(G.fertig);
 }
