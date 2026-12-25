@@ -52,12 +52,15 @@ const pfadKey = (p) => p.join("\u0001");
 /** Même valeur ? Comparée par son CONTENU : dans le brouillon de wocheAendern un objet se lit par un proxy, et la semaine
  *  relue du magasin après l'écriture omet les champs vides (`maId: ""`). Vide = "", null ou absent. */
 const leer = (v) => v === "" || v == null;
+// 25.12 (ZWILLING-SMART-4) : la porte pose sur chaque jour touché « qui, quand » (`stand`). Ce cachet n'est pas une saisie : compté comme une différence,
+// « ↶ Rückgängig » d'une Baustelle qu'on vient de créer ne retirait rien, sans le dire. Toute autre différence garde la ligne, comme avant.
+const cachet = (v) => leer(v) || (istObjekt(v) && typeof v.am === "string" && Object.keys(v).every((k) => k === "am" || k === "von"));
 function gleich(a, b, tiefe = 0) {
   if (a === b || (leer(a) && leer(b))) return true;
   if (!istObjekt(a) || !istObjekt(b) || tiefe > 8) return false;
   const k = new Set([...Object.keys(a), ...Object.keys(b)]);
   k.delete("length");
-  for (const x of k) if (!gleich(a[x], b[x], tiefe + 1)) return false;
+  for (const x of k) if (!(x === "stand" && cachet(a[x]) && cachet(b[x])) && !gleich(a[x], b[x], tiefe + 1)) return false;
   return true;
 }
 

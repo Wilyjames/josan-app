@@ -37,7 +37,7 @@ const UNGELESEN = /: noch nicht gelesen\.|noch nicht geladen|nicht gemessen|auf 
  */
 export function ergebnisText(q, letzte) {
   if (!q || !letzte) return null; const kurz = String(q.text).replace(/\s+/gu, " ").trim(), zitat = kurz.length > 90 ? `${kurz.slice(0, 88).replace(/\s+\S*$/u, "")} …` : kurz;
-  if (letzte.befehl) { if (letzte.stand !== "getan") return null; return GEHEIM.test(`${letzte.titel || ""} ${kurz}`) ? { geheim: true } : { text: `Erledigt: „${zitat}“` }; }
+  if (letzte.befehl) { if (letzte.stand !== "getan" || letzte.nurAuf) return null; return GEHEIM.test(`${letzte.titel || ""} ${kurz}`) ? { geheim: true } : { text: `Erledigt: „${zitat}“` }; }
   if (letzte.art !== "antwort" || !letzte.text || /\?$/u.test(letzte.text)) return null; 
   const alle = Array.isArray(letzte.weitere) ? letzte.weitere : []; if ([letzte.text, ...alle].some((x) => UNGELESEN.test(x))) return null; if (GEHEIM.test([letzte.text, ...alle, kurz].join(" "))) return { geheim: true };
   const fremd = fremde(q), kopf = q.mitarbeiter ? ohneFahrer(letzte.text, q.mitarbeiter, q.personen) : letzte.text; if (fremd(kopf)) return { fremd: true };
