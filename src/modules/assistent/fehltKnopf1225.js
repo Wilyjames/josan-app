@@ -6,7 +6,7 @@
 // ============================================================
 import { euroGesagt } from "../../lib/format.js";
 import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek } from "../../lib/dates.js";
-import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { BEGINN, EIGEN, FRAGT, korrigiert } from "./korrektur1224.js"; import { notfallStufe } from "./notfall1225.js"; import { ganzerGeldSatz } from "./voll1224/mundGeld1225.js"; import { fehltWort } from "../../lib/assistent/auftragAusSatz.js";
+import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { BEGINN, EIGEN, FRAGT, korrigiert } from "./korrektur1224.js"; import { notfallStufe } from "./notfall1225.js"; import { ganzerGeldSatz } from "./voll1224/mundGeld1225.js"; import { ganzerLohnSatz } from "./voll1224/lohnSaetze1225.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { maVon } from "./handelnBueroHilfe.js"; import { fehltWort } from "../../lib/assistent/auftragAusSatz.js";
 
 const txt = (x) => String(x ?? "").trim(), klein = (x) => txt(x).toLowerCase();
 const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
@@ -116,7 +116,14 @@ export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
   const s = txt(q); if (!wartetAufAngabe(x) || !s || s.length > 400 || KLEINES.test(s) || FRAGT.test(s) || NEUE_FRAGE.test(s) || EIGEN.test(s) || (BEGINN.exec(s) || [""])[0] || notfallStufe(s) || /^schreib\S*\s/iu.test(s)) return false;
   if (keineAdresse(x.befehl, s) || korrigiert(s, x, { welt })) return false;   // diesen Weg kennt korrektur1224.js schon
   if (x.befehl && x.befehl.buero && ganzerGeldSatz(s, { welt })) return false;   // Z2 25.12 : « der LN … braucht eine Korrektur » hing an der Frage davor
+  if (x.befehl && x.befehl.buero && neuerAuftrag(s, x.befehl, welt)) return false;   // A6 25.12 : die Pfändung des einen stand als Grund auf der Karte der anderen
   return !(ordre && ordre(s));
+}
+export const neuerAuftrag = (s, befehl, welt) => ganzerLohnSatz(s, { welt }) || fremderAuftrag(s, befehl, welt);
+/** Ein Satz mit einer anderen Person und einem Befehl darin gehört nicht auf diese Karte ; außer sie fragt gerade nach einer Person. */
+function fremderAuftrag(s, befehl, welt) {
+  if (s.split(/\s+/u).length < 6 || !/(?:^|[\s,])(?:trag|buch|gib|nimm|mach|schreib|zieh|lösch|änder|stell|setz|hol|schick|heb|lehn|korrigier|notier|genehmig|meld|bestell|such|frag|sag)e?(?!\p{L})/iu.test(s) || /\bwe[rnm]\b|person|mitarbeiter|fahrer/iu.test(haltText(befehl))) return false;
+  const auf = klein(zeilenVon(befehl).map((z) => z.join(" ")).join(" ")), l = personenImSatz(s, maVon(welt)).personen.map((p) => klein(p.name)); return l.length > 0 && l.every((n) => !auf.includes(n)) && /./u.test(auf);
 }
 const worteVon = (s) => klein(s).split(/[^\p{L}\d]+/u).map((w) => w.replace(/^0+(?=\d)/u, "")).filter((w) => /^\d+$/u.test(w) || w.length > 3);
 /** Der ganze Auftrag mit der Angabe darin, vorher gelesen wie getippt ; `null` : die Karte kommt damit nicht weiter, der Satz geht seinen eigenen Weg. */
