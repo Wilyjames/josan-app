@@ -6,6 +6,7 @@
 //  QR quand le Manager n'est pas là (selbst=true → il est notifié).
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { createElement, useRef, useState } from "react"; import { josanFormularAn } from "../josanFormular.js"; import JosanProtokollSheet from "../josanSheet.jsx"; import FsEintragen1223 from "./FsEintragen1223.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { fz4Toast, fzI, fzT, lot3An } from "../fzIkon.jsx"; import { gemI } from "../../gemeinsam/emojiGemeinsam.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de datetime-local natif
@@ -92,7 +93,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   // pile JS créaient DEUX protokolle — `busy` est un état React, posé APRÈS
   // le rendu, donc invisible au second clic. La garde doit être synchrone.
   const laeuft = useRef(false); const geste = useRef(null);   // FAUTE-FAHRZEUGE-01 (12.11.2026) : UNE clef par geste (feuille ouverte) — le renvoi après « nicht gesendet » ne crée pas une 2e pièce
-  const speichern = async () => {
+  const speichern = async (fo = null) => {
     if (laeuft.current) return;
     laeuft.current = true;
     setBusy(true);
@@ -118,7 +119,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       if (wartet) toast && toast(fz4Toast("⚠", tt(NICHT_GESENDET_PROTOKOLL)), "warn");
       else toast && toast(fz4Toast("✓", (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben"))
         + (zText ? " · " + zText : "") + fotoWartetZusatz(fzFotos, tt)), fzFotos.wartend || (zm && zm.art === "warn") ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit (le PV en file, lui, dit déjà « nachgesendet »)
-      onClose && onClose();
+      folgeTun(fo); onClose && onClose();
     } catch (e) {
       // Le sheet NE SE FERME PAS (il ne se fermait déjà pas) — mais désormais
       // il PARLE : le motif de la porte s'écrit sous le formulaire. Le toast
@@ -227,6 +228,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             </div>
             {/* S11 : le motif du refus, écrit ici, et il y reste jusqu'à la correction. */}
             {fehler && <div className="hint rot fp-form-fehler" style={{ gridColumn: "1 / -1" }}>{fzI("✕")}{fehler}</div>}
+            {!selbst && (art !== "uebernahme" || ma) ? <FolgenTor geste="haus" folge={folgeFuer("fz_fahrer", { fahrzeugId: fahrzeug.id, maId: art === "uebernahme" ? ma.id : null, name: art === "uebernahme" ? ma.name : "" }, "Unterschreiben")} onTun={(fo) => { if (busy || !unterschrift) return false; speichern(fo); return true; }} /> : null}
             <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
               {/* S38 (11.09.2026) — cette signature ENGAGE : l'homme prend sur
                   lui les dégâts et les amendes. Les deux serrures de
@@ -252,7 +254,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                     if (!sp) return tt(fs.label);
                     return `${tt(g ? g.wort : sp.grund)}${g && g.datum ? " " + g.datum : ""} — ${tt("Übernahme nicht möglich")} · ${tt(fuehrerscheinSperreHinweis(sp, selbst))}`;
                   })() : "")}
-                onClick={speichern}>
+                onClick={() => speichern()}>
                 {fzI("✓")}{art === "uebernahme" ? tt("Übernahme verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
               <button className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
             </div>

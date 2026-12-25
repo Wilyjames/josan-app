@@ -5,7 +5,7 @@
 //  Ni nom ni blessure dans la tâche proposée : c'est de la santé, la déclaration se fait par la personne elle-même dans son app.
 // ============================================================
 import { berlinTag, anzeigeTag } from "../../lib/dates.js";
-import { txt } from "./handelnBueroHilfe.js"; import { notfallStufe } from "./notfall1225.js";
+import { txt } from "./handelnBueroHilfe.js"; import { notfallStufe, notfallLesen, notfallVerdacht } from "./notfall1225.js"; import { inSprache } from "./notfallSprachen1225.js";
 
 const UNFALL = /\b(?:arbeitsunfall|unfall|verunglückt|verletzt|schwerverletzt|verletzung|blutet|gestürzt|ohnmächtig|bewusstlos|stromschlag|notruf|notarzt|krankenwagen|rettungswagen)\b/iu;
 const SACHE = /\b(?:\p{L}*(?:regeln?|vorschrift(?:en)?|pflicht(?:en)?|gesetz\p{L}*|zeit(?:en)?|frist(?:en)?|pausen?))\b/iu;   // « Die Ruhezeit ist verletzt » n'est pas un blessé
@@ -38,8 +38,11 @@ export const BEINAHE_KOPF = "Geht sofort aus dem Gleis und sagt es dem Teamleite
  *  Vor jedem anderen Leser, in beiden Apps und jedem Profil (MA-3, 25.12.2026, Ordre von COORD) : Verletzter → 112 und melden ; Zweifel → 112 und die Frage.
  *  @returns null · { kopf, mehr, frage, chips }
  */
-export function notfallZuerst(roh, { drole = null, namen = [], jetzt = new Date() } = {}) {
-  const q = txt(roh), st = notfallStufe(q, { namen }); if (!st) return null; const heute = anzeigeTag(berlinTag(jetzt)), satz = q.replace(/[\s.!?]+$/u, "").replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+export function notfallZuerst(roh, o = {}) { const n = notfallLesen(txt(roh), o); return !n.stufe ? null : n.sprache === "de" ? hilfe(roh, n.stufe, o) : { ...inSprache(hilfe(roh, n.stufe, o), n.sprache, n.stufe, o.drole), sprache: n.sprache }; }
+/** Niemand verstand den Satz, aber er nennt einen Körperteil oder Schmerzen : 112 und die Frage, statt « nicht verstanden » (25.12.2026). */
+export function verdachtZeigen(roh, o = {}) { const s = notfallVerdacht(txt(roh)); return !s ? null : s === "de" ? hilfe(roh, 1, o) : inSprache(hilfe(roh, 1, o), s, 1, o.drole); }
+function hilfe(roh, st, { drole = null, jetzt = new Date() } = {}) {
+  const q = txt(roh); const heute = anzeigeTag(berlinTag(jetzt)), satz = q.replace(/[\s.!?]+$/u, "").replace(/^\p{Ll}/u, (c) => c.toUpperCase());
   if (st === 2) return drole ? unfallGemeldet(WAGEN.test(q) ? "Es gab einen Unfall mit dem Auto" : "Es gab einen Unfall", { jetzt }) : { kopf: "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: /\b(?:mich|mir|mi|ich|i|ick|mein\p{L}*)\b|^(?:bin|hab\p{L}*)\b/iu.test(q) && !/\b(?:kolleg\p{L}*|jemand|einer|mann|frau)\b/iu.test(q) ? `Unfall: ${satz}` : "Arbeitsunfall melden" }], team: true };
   return { kopf: "Ist jemand verletzt oder in Gefahr? Dann zuerst helfen und 112 anrufen.", mehr: ["Eingetragen ist noch nichts."], frage: "Ist jemand verletzt?",
     chips: [{ text: "Ja, verletzt", frage: "Es gab einen Unfall" }, drole ? { text: "Nein, an die Einsatzleitung", frage: `Weise der Einsatzleitung eine Aufgabe zu: ${satz}, bis ${heute}` } : { text: "Nein, nur ein Problem", frage: `Problem auf der Baustelle: ${satz}` }] };

@@ -29,3 +29,13 @@ Contrat pour ajouter une solution : l'entête de `src/lib/zwilling/loesen/vertra
 ## Empfehlung
 
 **Empfehlung: an** — l'ordre du Chef ; elle s'allume à la pose.
+
+## Material bereitstellen (A4, 25.12.2026)
+
+Quand quelqu'un enregistre un Sicherungsplan, la Materialwirtschaft reçoit une tâche « Material bereitstellen » : quoi, combien, quel jour, quel lieu (`src/modules/projektierung/materialAufgabe1225.js`). Aucun droit ne change : Material ne lit toujours pas la liste des plans.
+
+- Une seule tâche ouverte par numéro de Sicherungsplan. Les quantités ou les jours changent : la même tâche change. Elle est faite et rien n'est nouveau : pas de deuxième. Le plan est supprimé : elle est stornée.
+- Échéance : la veille du premier jour. Aucun jour dans le Wochenplan : dans une semaine, et la tâche le dit.
+- Les jours suivent le Wochenplan à chaque enregistrement du plan, et tant que le plan est ouvert à l'écran.
+- Les plans déjà enregistrés avant ce lot ont leur tâche au prochain enregistrement.
+- Clé éteinte : rien n'est créé.

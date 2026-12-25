@@ -72,7 +72,7 @@
 //
 //  Banc : src/modules/projektierung/__tests__/repository.test.js
 // ============================================================
-import { bedarfKurz, bedarfOffen, planBedarfAn } from "./planBedarf1225.js";
+import { bedarfKurz, bedarfOffen, planBedarfAn } from "./planBedarf1225.js"; import { materialAufgabeAbgleichen } from "./materialAufgabe1225.js";
 import { sGet, sSet, sGetPraefix, frischGelesen, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -317,7 +317,7 @@ const roh = {
   //
   //  @rueckweg loeschen
   // ──────────────────────────────────────────────────────────
-  async speichern({ dossier, stand = null, akteur, rolle = null, zeit = null } = {}) {
+  async speichern({ dossier, stand = null, akteur, rolle = null, zeit = null, weeks = null } = {}) {
     const von = wer(akteur);
     if (!von) return { fehler: F.AKTEUR_FEHLT };
     const mangel = dossierMangel(dossier);
@@ -363,8 +363,8 @@ const roh = {
         revision: huelle.revision, neu: alt == null, wiederholt: gleicherInhalt,
         // Les gestes du dossier depuis l'état rangé, tels que sa propre trace les nomme.
         schritte: gleicherInhalt ? [] : dossier.spur.slice(alt ? alt.dossier.spur.length : 0).map((s) => s && s.aktion) } });
-    invalidiere();
-    return { dossier: kopie(huelle.dossier), stand: standVon(huelle), eintrag };
+    const material = planBedarfAn() ? await materialAufgabeAbgleichen({ eintrag, weeks, rolle }) : null; invalidiere();   // « Material bereitstellen » bei der Materialwirtschaft (materialAufgabe1225.js)
+    return { dossier: kopie(huelle.dossier), stand: standVon(huelle), eintrag, ...(material && material.fehler ? { materialFehlt: true } : {}) };
   },
 
   // ──────────────────────────────────────────────────────────
@@ -399,7 +399,7 @@ const roh = {
       vorher: zustandKurz(geloescht), nachher: null,
       details: { nummer: geloescht.nummer, zustand: geloescht.zustand, version: geloescht.version,
         revision: geloescht.revision, datei: alt && alt.dossier.datei ? alt.dossier.datei : null } });
-    invalidiere();
+    if (planBedarfAn() && !eintraege.some((e) => e.id !== id && e.nummer === geloescht.nummer)) await materialAufgabeAbgleichen({ eintrag: geloescht, rolle, weg: true }); invalidiere();
     return { geloescht };
   },
 

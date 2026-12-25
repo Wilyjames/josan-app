@@ -17,7 +17,8 @@ export function uhrIm(satz) {
 }
 /** Der neue Treffpunkt, so geschrieben wie gesagt. */
 export function treffpunktIm(satz) {
-  const s = txt(satz).replace(/[.!]+$/u, ""); const m = /\b[Tt]reffpunkt\b[^:]*?(?::\s*|\s(?:auf|nach|zu|zum|zur|an|am|ist|wird)\s+(?:den\s+|die\s+|das\s+|dem\s+|der\s+)?)(\p{Lu}.+)$/u.exec(s) || /\b(?:[Tt]reffen|[Tt]reffpunkt)\b.*\b(?:am|an|bei|vor)\s+(?:dem\s+|der\s+)?(\p{Lu}.+)$/u.exec(s);
+  const s = txt(satz).replace(/[.!]+$/u, ""), punkt = /\btreffpunkt\b[^:]*:\s+(\S.*)$/iu.exec(s); if (punkt) return punkt[1].charAt(0).toUpperCase() + punkt[1].slice(1);   // « Treffpunkt der Fahrt nach … morgen: Parkplatz » : nach dem Doppelpunkt, nie die Baustelle
+  const m = /\b[Tt]reffpunkt\b[^:]*?(?::\s*|\s(?:auf|nach|zu|zum|zur|an|am|ist|wird)\s+(?:den\s+|die\s+|das\s+|dem\s+|der\s+)?)(\p{Lu}.+)$/u.exec(s) || /\b(?:[Tt]reffen|[Tt]reffpunkt)\b.*\b(?:am|an|bei|vor)\s+(?:dem\s+|der\s+)?(\p{Lu}.+)$/u.exec(s);
   return m ? txt(m[1]).replace(new RegExp(`\\s+(?:${TAGWORT})$`, "iu"), "") : "";
 }
 async function einAuto(o, ohne = []) {

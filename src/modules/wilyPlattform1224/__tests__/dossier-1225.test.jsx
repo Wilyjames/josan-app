@@ -40,3 +40,8 @@ it("« Schon gelöst » bei einer Zusage nur, wenn wirklich zugesagt ist : eine 
   expect(geloestIst("zusage", { offen: false, gesendet: false })).toBe(false); expect(geloestIst("zusage", { offen: false, zugesagt: true })).toBe(true);
   expect(geloestIst("beleg", { offen: false })).toBe(true); expect(geloestIst("beleg", { offen: true })).toBe(false); expect(geloestIst("beleg", null)).toBe(false);
 });
+it("jede Zeile sagt zuerst, um wen es geht, dann den Ort ; der Tag aus dem Titel steht nicht noch einmal da", () => {
+  const z = dingZeile({ id: "schicht:1", name: "Testdorf BÜ", namen: ["Alba Testmann", "Gesa Platzhalter", "Enno Sandmark"], tag: "2026-12-26" }); expect([z.name, z.wo, z.tag]).toEqual(["Alba Testmann, Gesa Platzhalter +1", "Testdorf BÜ", "26.12.2026"]);
+  expect(dingZeile({ id: "a", name: "Alba Testmann", namen: ["Alba Testmann"] })).toMatchObject({ name: "Alba Testmann", wo: "" });
+  const h = bild(D({ titel: "Der Vertrag endet am 31.12.2026", ort: "Pension Probe", dinge: [{ id: "vertrag:1", name: "Pension Probe", tag: "2026-12-31" }] })); expect(h.split("31.12.2026")).toHaveLength(bild(D({ titel: "Der Vertrag endet am 31.12.2026", ort: "Pension Probe", dinge: [{ id: "vertrag:1", name: "Pension Probe" }] })).split("31.12.2026").length);
+});

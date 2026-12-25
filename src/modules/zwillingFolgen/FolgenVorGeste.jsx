@@ -21,9 +21,9 @@ import { aktuellerLeser } from "../v2/anschluss/sicht.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
-import { leiseAn, leiseAus } from "./ketteLeise.js";
+import { leiseAn, leiseAus } from "./ketteLeise.js"; import { freigabeMitErsatz } from "./freigabeMit.js";
 import { mitAusfall, nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
-import { merken } from "./getan.js"; import { useWeg, useGetan, direktTun, direktZurueck, namenWort } from "./direkt.js";
+import { laeuftSatz, laeuftSchon } from "./laeuftSchon.js"; import { merken } from "./getan.js"; import { useWeg, useGetan, direktTun, direktZurueck, namenWort } from "./direkt.js";
 
 const CSS = `.zfg{flex:1 1 100%;grid-column:1 / -1;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
@@ -181,7 +181,10 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   // la note (« Grund angeben ») s'en va dès que la personne écrit
   useEffect(() => { if (!hinweis) return undefined; const weg = () => setHinweis(""); document.addEventListener("input", weg, { once: true }); return () => document.removeEventListener("input", weg); }, [hinweis]);
   const e = erg.k === schluessel ? erg.e : undefined;
-  const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel), wer: e.wer || "" }) : null), [e]);
+  const sicht = useMemo(() => {
+    const x = e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel), wer: e.wer || "" }) : null; if (!x || x.art !== "ruhig" || !/^Keine geplante/.test(x.satz)) return x;
+    const laeuft = laeuftSatz(laeuftSchon(q && q.ereignisse, e.stand && e.stand.weeks, e.stand && e.stand.sd && e.stand.sd.mitarbeiter, jetzt == null ? undefined : jetzt)); return laeuft ? { ...x, satz: laeuft, laeuft: true } : x;
+  }, [e]);   // eslint-disable-line react-hooks/exhaustive-deps -- die Geste gehört zur Rechnung (`schluessel`)
   const planRoh = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
   const zeileWeg = geste === "person_weg" && !!daten && daten.platz === false, ohnePlatz = zeileWeg && !(daten.plaetze && daten.tage.every((d) => daten.plaetze[d]));   // la ligne est supprimée : la feuille la rend avec sa fonction ; fonction inconnue : à la main
   // retirée du Kasten, pas absente : « Zuerst die Abwesenheit eintragen » ne se dit pas
@@ -203,7 +206,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   if (getan) return <Getan id={schluessel} x={getan} geste={geste} mehr={mehr} />;
   if (e === undefined) return still ? mehr : <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
   if (!sicht && sonst && !still) return <FolgenZeile sicht={{ art: "ruhig", satz: sonst }} geste={geste} mehr={mehr} />;   // demandé par un clic : une réponse, même « pas lu »
-  if (!sicht || (still && sicht.art === "ruhig")) return mehr;                                         // pas lu, ou refusé par le moteur : l'écran d'hier, rien d'inventé
+  if (!sicht || (still && sicht.art === "ruhig" && !sicht.laeuft)) return mehr;                                         // pas lu, ou refusé par le moteur : l'écran d'hier, rien d'inventé
   const nehmen = async (ev) => {
     const stelle = mitKette ? gesteStelle(ev && ev.currentTarget, geste) : null, knopf = stelle ? stelle.knopf : null;
     if (stelle && stelle.gesperrt) { setAuf(false); setHinweis(stelle.gesperrt); return; }
@@ -216,7 +219,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
         const istDa = await gesteIstDa(geste, fest, (g.schichten || []).map((x) => x.id));
         const antragId = geste === "urlaub" && daten && daten.antrag ? daten.antrag.id : null; leiseAn(antragId); knopf.click();
         const k = await nachGeste({ takt: 1500, istDa, bleibt: () => !globalThis.location || globalThis.location.pathname === ort,
-          dann: () => weg ? direktTun({ id: schluessel, weg, vorab: geste === "bestaetigung" ? "Absage eingetragen" : geste === "krank" ? "Krankmeldung bestätigt" : "Urlaub genehmigt" }) : f({ ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }) });
+          dann: () => weg ? direktTun({ id: schluessel, weg, danach: antragId != null && !weg.rest ? () => freigabeMitErsatz({ antragId, schichten: weg.g.schichten, wer: verlaufAkteur() || {}, schreibRechte: schreibRechteAktuell() }) : null, vorab: geste === "bestaetigung" ? "Absage eingetragen" : geste === "krank" ? "Krankmeldung bestätigt" : "Urlaub genehmigt" }) : f({ ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }) });
         const gesagt = leiseAus(antragId); if (k.art !== "offen" || !k.wert || k.wert.ok === false || (weg && weg.rest)) for (const [t, art] of gesagt) toast(t, art);   // kein Ersatz : was die Kette verschwiegen hat, gilt
         if (k.art === "offen" && !k.wert) toast(tt(geste === "bestaetigung" ? "Eingetragen. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung." : "Genehmigt. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung."), "err");
         return;

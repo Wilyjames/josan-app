@@ -217,14 +217,14 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
       ],
     };
   });
-  const relevant = rows.filter((r) => r.ton !== "ok" || Number(r.tag) > 0);
+  const relevant = rows.filter((r) => r.ton !== "ok" || Number(r.tag) > 0), mitErloes = (Array.isArray(zeilen) ? zeilen : []).filter((z) => z && z.baustelle && z.baustelle !== "—" && zahl(z.erloes) > 0 && !z.lohnkostenFehlen).length;   // 25.12. : die Summe zählt nur diese, und sagt es
   return wirtschaftBefund1215({
     titel: minus ? `${minus} Baustelle${minus === 1 ? "" : "n"} laut Prognose im Minus` : !progGewinn && zahlenUngewiss() ? "Prognose der nächsten 8 Wochen: noch nicht vollständig gelesen" : `Prognose der nächsten 8 Wochen: ${mitOhne(`${eur0(progGewinn)} Gewinn`)}`,
     ruhig: !rows.length,
     ruhigText: "Keine Baustelle mit Aktivität im gewählten Zeitraum",
-    sub: `Gemessen im gewählten Zeitraum ${stand}, ohne die Schichten danach. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}${ohne ? ` Gerechnet ${ohne}: ${fehltWeil(ohneX)}.` : ""}`,
+    sub: `Gemessen im gewählten Zeitraum ${stand}, ohne die Schichten danach und ohne Kosten, die zu keiner Baustelle gehören. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}${ohne ? ` Gerechnet ${ohne}: ${fehltWeil(ohneX)}.` : ""}`,
     zahlen: [
-      { n: eur0(gemGewinn), text: mitOhne(`Gewinn ${stand}`), ton: gemGewinn < 0 ? "rot" : "info" },
+      { n: eur0(gemGewinn), text: mitOhne(`Gewinn ${stand}${mitErloes && mitErloes < rows.length ? `, nur ${mitErloes} von ${rows.length} Baustellen mit Erlös` : ""}`), ton: gemGewinn < 0 ? "rot" : "info" },
       { n: eur0(progGewinn), text: mitOhne("Prognose 8 Wochen"), ton: progGewinn < 0 ? "rot" : "info" },
       { n: minus, text: mitOhne("Prognose im Minus"), ton: minus ? "rot" : "ok" },
     ],

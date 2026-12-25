@@ -17,8 +17,8 @@ export const LOESUNGEN = Object.freeze([
     knopf: () => "Stundensatz eintragen", wirkung: () => "Der Stundensatz gilt ab dem Ersten dieses Lohn-Monats. Die Schichten sind danach gerechnet.",
     eingabe: [{ id: "person", art: "wahl", wort: "Person ohne Stundensatz", quelle: T.SATZ_WAHL }, { id: "satz", art: "zahl", wort: "Euro je Stunde" }], args: args() },
   // Z2 25.12 (Statistik) : die Person steht schon da, mit dem Ersten des Monats, in dem ihr der Satz zuerst fehlt ; « lohn-satz » oben kennt nur den Lohn-Monat, an dem der Lohn gerade arbeitet
-  { ...LOHN, id: "lohn-satz-person", haupt: true, porte: T.SATZ_JE, passt: (d) => !!satzDing(d), kurz: "Stundensatz",
-    knopf: (n) => (n === 1 ? "Stundensatz eintragen" : `Allen ${n} denselben Stundensatz geben`), wirkung: (n) => `${n === 1 ? "Er gilt" : "Er gilt bei jeder Person"} ab dem Ersten des Monats, in dem er zum ersten Mal fehlt. Ein abgeschlossener Monat ändert sich nicht.`,
+  { ...LOHN, id: "lohn-satz-person", haupt: true, porte: T.SATZ_JE, passt: (d) => !!satzDing(d), kurz: "Stundensatz eintragen",
+    knopf: (n) => (n === 1 ? "Stundensatz eintragen" : `Allen ${n} denselben Stundensatz geben`), wirkung: (n, dinge = []) => { const tage = [...new Set(dinge.map((d) => (satzDing(d) || {}).ab).filter(Boolean))]; return `${n === 1 ? "Er gilt" : "Er gilt bei jeder Person"} ab ${tage.length === 1 ? `dem ${tage[0].split("-").reverse().join(".")}` : "dem Ersten des Monats, in dem er zum ersten Mal fehlt"}. Ein abgeschlossener Monat ändert sich nicht.`; },
     eingabe: { art: "zahl", wort: "Euro je Stunde" }, args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), satz: eingabe, namen: Object.fromEntries(dinge.map((d) => [d.id, d.name || ""])) }) },
   // JUMEAU-2 25.12 : vom ganzen Monat aus. « Nächsten Schritt erledigen » sagte nur « 165 Schichten haben keinen Stundensatz » und blieb stehen ; hier trägt derselbe Druck ihn ein. Fehlt keiner, ist die Auswahl leer und der Knopf fällt weg.
   { ...LOHN, id: "lohn-satz-monat", haupt: true, porte: T.SATZ, passt: (d) => lohnDing(d).art === "monat", kurz: "Stundensatz",
@@ -34,8 +34,8 @@ export const LOESUNGEN = Object.freeze([
     knopf: () => "Genehmigte Vorschüsse abziehen", wirkung: () => "Jeder genehmigte Vorschuss geht mit seinem offenen Rest vom fälligen Lohn ab. Gibt ein Lohn das nicht her, bleibt er offen und sagt warum.", args: args() },
   { ...LOHN, id: "lohn-vorschuss-ja", porte: T.VOR, passt: bei("vorschuss", /nicht entschieden/u), kurz: "Genehmigen", bestaetigen: "Alle offenen Vorschüsse dieses Lohn-Monats genehmigen? Jede Person bekommt eine Nachricht.",
     knopf: () => "Offene Vorschüsse genehmigen", wirkung: () => "Genehmigt genau die beantragten Beträge. Die App überweist kein Geld.", args: args({ wahl: "ja" }) },
-  { ...LOHN, id: "lohn-vorschuss-nein", porte: T.VOR, passt: bei("vorschuss", /nicht entschieden/u), kurz: "Ablehnen", eingabe: { art: "text", wort: "Grund" },
-    knopf: () => "Offene Vorschüsse ablehnen", wirkung: () => "Jede Person bekommt eine Nachricht mit deinem Grund.", args: args({ wahl: "nein" }) },
+  { ...LOHN, id: "lohn-vorschuss-nein", porte: T.VOR, passt: bei("vorschuss", /nicht entschieden/u), kurz: "Ablehnen", eingabe: { art: "text", wort: "Grund, wenn du willst", frei: true },
+    knopf: () => "Offene Vorschüsse ablehnen", wirkung: () => "Jede Person bekommt Bescheid, mit deinem Grund, wenn du einen schreibst.", args: args({ wahl: "nein" }) },
   { ...LOHN, id: "lohn-abschluss", recht: ["abschluss"], porte: T.ABSCHLUSS, passt: bei("abschluss"), kurz: "Abschließen", bestaetigen: "Den Lohn-Monat abschließen? Danach sind Stunden, Sätze und Zuschläge gesperrt.",
     knopf: () => "Lohn-Monat abschließen", wirkung: () => "Schließt den Monat, wenn nichts mehr offen ist. Sonst steht hier, was noch fehlt.", args: args() },
   { ...LOHN, id: "lohn-datev", porte: T.DATEV, passt: bei("datev"), kurz: "Erstellen",
