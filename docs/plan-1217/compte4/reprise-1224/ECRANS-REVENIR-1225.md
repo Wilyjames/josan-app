@@ -104,4 +104,4 @@ Ils comparent avec le 22.12. Or les habillages `css:v2_…_1219` à `_1222`, `cs
 | Fahrgemeinschaft (A4) | Fahrten et Nicht optimiert, 390 | Fiches enfermées dans la petite boîte | `listenBox1224.js` | 0fa9291d5dd ; au bureau rien ne manquait | bilder-revenir-1225/fahrgemeinschaft-1440.jpg |
 | Fuhrpark · Unterkunft · Fahrgemeinschaft (A4) | Semaine, jour, période, 1440 et 390 | Rien : ◀ ▶ (Unterkunft · Woche), Tag · Woche · Monat · Alle (Fahrten) et le jour (Fahrgemeinschaft) essayés par des appuis, le contenu change | `scripts/josan-handeln-1223/zeit-wechsel.mjs` | — | — |
 
-Resté déplacé, non touché (A4) : le bloc Zwilling de ces quatre modules est sous le travail au lieu d'être en tête (clé `css:neu_unten_1221`). « Steuerung » (Fuhrpark) est là ; elle se remplit quand on descend jusqu'à elle, un relevé qui ne descend pas la croit absente.
+Gardé (A4) : le bloc Zwilling de ces quatre modules reste sous le travail, sur ordre écrit du Chef du 21.12. (« … doivent être en bas de page », clé `css:neu_unten_1221`). « Steuerung » (Fuhrpark) est là ; elle se remplit quand on descend jusqu'à elle, un relevé qui ne descend pas la croit absente.
