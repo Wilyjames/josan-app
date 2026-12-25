@@ -29,7 +29,7 @@ it("im Quelltext kein Rückblick (alte iPhones laden die App sonst nicht)", () =
 it("Examen von Z0, Mitarbeiter : was gefragt war, nicht was daneben liegt", () => {
   const l = [["feiertag morgen arbeit gibt mehr geld ja", "Wie viel Nachtzuschlag bekomme ich?"], ["nächste woche plan bitte ganze woche", "Was arbeite ich nächste Woche?"], ["neue jacke wann kommt, ich warte schon lang", "Wurde mein Antrag genehmigt?"], ["arzt g25 muss ich wieder? wann", "Läuft ein Nachweis von mir ab?"], ["habe ich schlüssel von lager noch bei mir oder abgegeben", "Welches Material habe ich noch?"], ["pause wird abgezogen auch wenn ich keine mache oder wie", "Wird die Pause abgezogen?"]];
   expect(l.map(([q]) => [q, verstehen(q)])).toEqual(l);
-  for (const [q, z] of [["Wie lange war ich dieses Jahr krank?", "ma-f90"], ["Bis wann muss ich die Krankmeldung vom Arzt abgeben?", "ma-f90"], ["Welche Arbeitskollegen sind am Montag mit mir auf der Baustelle?", "ma-f17"], ["Wird die Pause abgezogen?", "ma-f90"]]) expect([q, String(lauf(q).ziel)]).toEqual([q, expect.stringContaining(z)]);
+  for (const [q, z] of [["Wie lange war ich dieses Jahr krank?", "ma-f42"], ["Bis wann muss ich die Krankmeldung vom Arzt abgeben?", "ma-f90"], ["Welche Arbeitskollegen sind am Montag mit mir auf der Baustelle?", "ma-f17"], ["Wird die Pause abgezogen?", "ma-f90"]]) expect([q, String(lauf(q).ziel)]).toEqual([q, expect.stringContaining(z)]);
 });
 it("« je connais » d'une vieille couche ne bloque plus ma lecture : arbeiten oder frei, plus stunden ; une phrase correcte ne bouge pas", () => {
   const wie = { kennt: () => true, befehl: () => false };
