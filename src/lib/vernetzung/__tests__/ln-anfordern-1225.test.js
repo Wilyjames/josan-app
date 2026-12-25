@@ -18,12 +18,14 @@ import { ereignisMelden, folgenVon } from "../ereignis.js";
 import { ANGABEN_SCHALTER, BRAUCHT, HEBT_AUF, fehlendeAngaben } from "../angaben1225.js";
 import { LN_ANFORDERN_SCHALTER } from "../wirkung/lnFehlt1225.js";
 import { DOMAENE } from "../wirkung/index.js";
+import { klartext } from "../../../modules/zwillingRegler/vernetzung/auftragKlartext.js";
 import { server } from "./_server1225.js";
 
 const G = vi.hoisted(() => ({ gesendet: [], weg: [], woche: null, faellt: null }));
 vi.mock("../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: { code: "PGRST202", message: "weg" }, status: 404 }), auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
 vi.mock("../../../modules/notifications/repository.js", () => ({ notificationsRepository: { sende: async (n) => { G.gesendet.push(n); return n; }, zurueckziehen: async (id) => { G.weg.push(id); return { entfernt: 1 }; }, zurueckziehenAlle: async (l) => { G.weg.push(...l); return { entfernt: l.length }; } } }));
 vi.mock("../../../data/repositories/planung.js", async (o) => ({ ...(await o()), planungRepository: { listWeeks: async () => ["14.12-20.12.26", "21.12-27.12.26"] }, wochenLesen: async () => [G.woche] }));
+vi.mock("../../dokument/listenLeser.js", async (o) => ({ ...(await o()), dokumenteListeAbfrage: () => ({ queryFn: async () => G.dokumente }) }));
 vi.mock("../../lohnsaetze.js", async (o) => ({ ...(await o()), stammdatenLesen: async () => ({ mitarbeiter: [{ id: "m1", name: "Probe Eins" }, { id: "m2", name: "Probe Zwei" }] }) }));
 
 const M = new Map(), TAG = "14.12-20.12.26", GESTE = "ln.ln.anfordern.lnAnfordern";
@@ -36,7 +38,7 @@ const stufe = (n) => autopilotStufenSetzen({ ln: n, plan: 4 });
 const passage = async (S) => { await wirkungLaden(); return vernetzungLauf(S); };
 const nachweisDa = () => M.set("state:ln", { [lnKey(TAG, 0, 0)]: { st: "akzeptiert", fileId: "f1", fname: "ln.pdf" }, [lnKey(TAG, 0, 1)]: { st: "akzeptiert", fileId: "f1", fname: "ln.pdf" } });
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-17T09:00:00Z") }); G.gesendet = []; G.weg = []; G.woche = wocheMit([0, 1]); G.faellt = null; M.clear(); M.set("state:ln", {});
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-17T09:00:00Z") }); G.gesendet = []; G.weg = []; G.woche = wocheMit([0, 1]); G.faellt = null; G.dokumente = []; M.clear(); M.set("state:ln", {});
   vi.spyOn(store, "sGet").mockImplementation(async (k, fb) => { if (G.faellt === k) { lesungGefallenMerken(); return fb; } return M.has(k) ? structuredClone(M.get(k)) : fb; }); vi.spyOn(store, "sSet").mockImplementation(async (k, v) => { M.set(k, structuredClone(v)); return true; });
   setzen(LN_ANFORDERN_SCHALTER); schalterLeserSetzen(() => karte); const f = (k) => karte[k] === "an"; vernetzungLeserKarteSetzen(f); wirkungKarteSetzen(f);
   autopilotLeserSetzen((k) => ["zwilling:autopilot_1214", "autopilot:ln_1214", "autopilot:plan_1214"].includes(k)); stufe(4); setVerlaufAkteur({ name: "Probe Büro", drole: "lnb" }); _bancLaufLeeren(); _bancGestenLeeren(); _bancPlafondsLeeren();
@@ -56,6 +58,10 @@ describe("Der Fund « Nachweis fehlt »", () => {
     expect(await rueckgaengigMachen(S.alle()[0], {}, S)).toMatchObject({ lief: true }); expect(M.get("state:lnanfragen")).toEqual([]);
     await passage(S); expect(S.alle()).toHaveLength(1);   // zurückgenommen heißt : nicht noch einmal
   });
+  it("die Zeile nennt Baustelle, Zeitraum und Person, keine technischen Felder", () => {
+    const e = { key: "k", tag: TAG, bi: "1", titel: "Probe Nord", anr: "A-1", von: "2026-12-14", bis: "2026-12-18", empfaenger: "m1, m2" }, personen = new Map([["m1", { name: "Probe Eins" }], ["m2", { name: "Probe Zwei" }]]);
+    expect(klartext(e, { personen })).toBe("Probe Nord, 14.12.2026 bis 18.12.2026 · an Probe Eins, Probe Zwei"); expect(klartext({ ...e, bis: e.von, empfaenger: "m1" }, { personen: null })).toBe("Probe Nord, 14.12.2026 · an 1 Person, Namen nicht gelesen"); expect(klartext({ ...e, empfaenger: "a, b, c, d" }, { personen })).toContain("an 4 Personen");
+  });
   it("Stufe 3 : eine Frage ; Stufe 2 : ein Vorschlag ; Stufe 1 : nichts entsteht", async () => {
     for (const [n, s] of [[3, ["wartet_ja"]], [2, ["vorschlag"]], [1, []]]) { stufe(n); const S = server(); await passage(S); S.tick(); await faelligeAusfuehren({}, S); expect([n, S.alle().map((x) => x.status)]).toEqual([n, s]); } expect(G.gesendet).toEqual([]);
   });
@@ -65,6 +71,11 @@ describe("Der Fund « Nachweis fehlt »", () => {
     const S = server(); await passage(S); const { key } = S.alle()[0].entwurf; for (const status of ["offen", "erledigt"]) { M.set("state:lnanfragen", [{ id: "q", key, status }]); expect(await leer(), status).toBe(true); } M.delete("state:lnanfragen");
     G.woche = wocheMit([0, 3]); expect(await leer()).toBe(true);   // Donnerstag 07-15 Uhr, es ist 10 Uhr
     G.woche = wocheMit([0, 1]); vi.setSystemTime(new Date("2026-12-22T09:00:00Z")); expect(await leer()).toBe(false); vi.setSystemTime(new Date("2026-12-23T09:00:00Z")); expect(await leer()).toBe(true);
+  });
+  it("zurückgegeben (ganz oder an einem Tag), oder die Ablage nicht gelesen : niemand wird von selbst gefragt, eine Person entscheidet", async () => {
+    const leer = async () => { const S = server(); await passage(S); return S.alle().length === 0; }, weg = { st: "abgelehnt", motiv: "Unterschrift fehlt", fileId: "f1", fname: "ln.pdf" };
+    M.set("state:ln", { [lnKey(TAG, 0, 0)]: weg }); expect(await leer()).toBe(true); M.set("state:ln", { [lnKey(TAG, 0, 0)]: weg, [lnKey(TAG, 0, 1)]: weg }); expect(await leer()).toBe(true);
+    M.set("state:ln", {}); G.dokumente = null; expect(await leer()).toBe(true); G.dokumente = []; expect(await leer()).toBe(false);
   });
   it("in der Frist kam der Nachweis, oder jemand hat selbst gefragt : nichts geht hinaus, der Server wird gefragt, den Auftrag zu schließen", async () => {
     for (const tu of [nachweisDa, (S) => M.set("state:lnanfragen", [{ id: "q", key: S.alle()[0].entwurf.key, status: "offen", mahnungen: 0, empfaenger: [{ id: "m1" }] }])]) {
