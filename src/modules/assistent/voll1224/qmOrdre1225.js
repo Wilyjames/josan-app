@@ -5,7 +5,7 @@ import { txt, klein, maVon, orteIm, datumZahlen, tagLesen, TAGWORT } from "../ha
 const MN = "ma(?:ß|ss)nahme", M = "(?:mangel|abweichung)", gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s), weg = (s) => gross(txt(s).replace(/^[\s,:;.-]+|[\s,:;.!-]+$/gu, ""));
 const FRAGT = /\?\s*$|^(?:wer|wen|wem|was|wie|wo|wann|warum|wieso|weshalb|welche\p{L}*|gibt|ist|sind|hat|haben|zeig\p{L}*|kann|darf)(?!\p{L})/iu;
 /** Süddeutsch und österreichisch → das Wort, das die Leser kennen. Eine Zahl oder ein Name ändert sich nie. */
-const REDE = [[/j[äa]nner/giu, "Januar"], [/feber/giu, "Februar"], [/m(?:ia|a)\s+uns/giu, "wir uns"], [/(?:ned|net)/giu, "nicht"], [/gs(?:ehn|egn|ehen)/giu, "gesehen"], [/hab\s+i/giu, "habe ich"], [/hint\s+und\s+vorn/giu, "hinten und vorn"], [/san/giu, "sind"], [/is/giu, "ist"], [/heit|heut/giu, "heute"], [/drum/giu, "darum"], [/uhr\s+neun|neun\s+uhr/giu, "09:00 Uhr"], [/acht\s+uhr/giu, "08:00 Uhr"], [/zehn\s+uhr/giu, "10:00 Uhr"], [/im\s+tunnel/giu, "im Tunnel"]].map(([re, w]) => [new RegExp(`(?<!\\p{L})(?:${re.source})(?!\\p{L})`, "giu"), w]);
+const REDE = [[/j[äa]nner/giu, "Januar"], [/feber/giu, "Februar"], [/m(?:ia|a)\s+uns/giu, "wir uns"], [/(?:ned|net)/giu, "nicht"], [/gs(?:ehn|egn|ehen)/giu, "gesehen"], [/hab\s+i/giu, "habe ich"], [/hint\s+und\s+vorn/giu, "hinten und vorn"], [/z(?=\s+(?:früh|spät|viel|wenig|hoch|nah))/giu, "zu"], [/san/giu, "sind"], [/is/giu, "ist"], [/heit|heut/giu, "heute"], [/drum/giu, "darum"], [/uhr\s+neun|neun\s+uhr/giu, "09:00 Uhr"], [/acht\s+uhr/giu, "08:00 Uhr"], [/zehn\s+uhr/giu, "10:00 Uhr"], [/im\s+tunnel/giu, "im Tunnel"]].map(([re, w]) => [new RegExp(`(?<!\\p{L})(?:${re.source})(?!\\p{L})`, "giu"), w]);
 const TAGNAME = /(?<!\p{L})(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?!\p{L})/gu;
 /** Auch hinter dem Doppelpunkt werden Monate zu Zahlen ; Wochentage groß. */
 const zahlen = (s) => datumZahlen(s.replace(/:(?=\s)/gu, "\u2236")).replace(/\u2236/gu, ":").replace(TAGNAME, (x) => gross(x));
@@ -23,6 +23,10 @@ const TAGE = new RegExp(`(?<!\\p{L})(${TAGWORT})(?=$|[\\s,.!:])`, "giu"), tageIm
 
 /** Jeder Leser : (Satz, { ort, welt, jetzt }) → neuer Satz, { kopf, mehr, frage, chips } oder null. */
 const LESER = [
+  // Beinahe-Unfall : eine Abweichung, mit dem, was gesagt wurde
+  (s, d) => { const m = /(?<!\p{L})beinahe?\s*-?\s*unfall(?!\p{L})/iu.exec(s); if (!m || !d.ort) return null; const was = weg(ohneOrt(s.replace(m[0], " ").replace(/^\s*(?:rein|eintragen|erfassen|aufnehmen|melden)(?!\p{L})/iu, " ").replace(/[,\s]*(?:und\s+)?(?<!\p{L})(?:nimm|schreib|trag|halt)\p{L}*\s+(?:das|des|es)\s+(?:bitte\s+)?(?:auf|ein|rein|fest)(?!\p{L})/iu, " "), d.ort)).replace(/\s+([,.])/gu, "$1"); return was.length > 5 ? `Erfasse eine Abweichung zu ${d.ort.ort}: Beinahe-Unfall, ${was[0].toLowerCase()}${was.slice(1)}` : null; },
+  // Eine Planfreigabe lehnt die App nicht ab : die Einsatzleitung bekommt, was fehlt
+  (s, d) => { const m = /^lehn\p{L}*\s+(?:die\s+)?freigabe\s+(?:vom|von|für|des|der)\s+(?:(?:den|dem|die)\s+)?(\p{L}*plan)s?(?!\p{L})(.*)$/iu.exec(s); if (!m) return null; const g = /(?:dass|weil|:)\s+(.+)$/iu.exec(m[2]); return `Frag die Einsatzleitung: ${gross(m[1])}${d.ort ? ` ${d.ort.ort}` : ""} so nicht freigeben${g ? `, ${weg(g[1]).replace(/^./u, (x) => x.toLowerCase())}` : ""}. Reicht ihr ihn neu ein?`; },
   // Mangel anlegen, mit dem, der ihn beheben soll
   (s, d) => {
     const m = new RegExp(`^(?:leg|trag|erfass|nimm|schreib|mach)\\p{L}*\\s+(?:bitte\\s+)?(?:mal\\s+)?(?:(?:einen|ein|an|a|den|nen)\\s+)?(?:neuen\\s+)?${M}\\s*(?:an|ein|auf)?\\s*[,:]\\s*(.+)$`, "iu").exec(s); if (!m || !d.ort) return null;

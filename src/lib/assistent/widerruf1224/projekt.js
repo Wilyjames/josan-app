@@ -32,6 +32,7 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   qmFreigabeZurueck: { porte: "qmFreigabeWieder", text: "Die Vorlage wieder freigeben" },
   befundAufgabe: { porte: "befundAufgabeWeg", text: "Die Aufgabe wieder vom Befund lösen" },
   befundAbschliessen: { porte: "befundWiederAuf", text: "Den Befund wieder öffnen" },
+  befundAnlegen: { porte: "befundAnlegenWeg", text: "Den Befund wieder zurücknehmen" },
   aufgabeFuerMich: { porte: "aufgabeFuerMichWeg", text: "Die Aufgabe wieder aus deiner Liste nehmen" },
   ketteVorbereiten: { porte: "ketteVorbereitenWeg", text: "Den ersten Schritt wieder zurückziehen. Die Kette bleibt offen" },
   ketteSchrittMachen: { porte: "ketteSchrittWeg", text: "Den Schritt wieder zurückziehen" },

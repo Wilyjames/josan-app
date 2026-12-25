@@ -19,6 +19,8 @@ it.each([
   ["verschieb ma die kontrolle von kassel, montag geht ned, na mach donnerstag draus", "Bereite den Kontrollbogen für Kassel Strecke am Donnerstag vor"],
   ["tu ma a aufgabe rein für morgen in da früh, unterlagen fürs audit sortieren, dank dir", "Leg mir eine Aufgabe an: Unterlagen fürs audit sortieren, bis morgen"],
   ["antworte dem kunde zwei auf die beschwerde, dass ma uns drum kümmern", "Bereite die Meldung an den Auftraggeber für Hanau Gbf vor: Zu Ihrer Beschwerde teilen wir mit, dass wir uns darum kümmern"],
+  ["beinah unfall in hanau, zug war z früh da, niemand verletzt, nimm des bitte auf", "Erfasse eine Abweichung zu Hanau Gbf: Beinahe-Unfall, zug war zu früh da, niemand verletzt"],
+  ["Lehn die Freigabe vom Sicherungsplan Hanau ab, bitte mit Hinweis, dass die Skizze fehlt.", "Frag die Einsatzleitung: Sicherungsplan Hanau Gbf so nicht freigeben, die Skizze fehlt. Reicht ihr ihn neu ein?"],
   ["rottenwarngerät muss zur prüfung, trag 11. jänner ein und sperrs bis dahin", "Frag die Materialwirtschaft: Rottenwarngerät muss zur Prüfung am 11.01., bis dahin bitte sperren"],
   ["den linus setz bitte auf gsperrt bis sein g25 wieder gültig is und sag dem disponenten was", "Frag die Einsatzleitung: Bitte Linus Tannreich nicht einplanen, bis sein g25 wieder gültig ist"],
 ])("%s", (s, soll) => { expect(satz(s)).toBe(soll); expect(unterwegs(s, z)).toMatchObject({ satz: soll, zeigt: s }); });
