@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it } from "vitest"; import { MEM, setDemo
 const KARTE = { "josan:zwilling_eins_1223": "an" }; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" })); schalterLeserSetzen(() => KARTE);
 const { mundAmt } = await import("../../modules/assistent/voll1224/mundAmt1225.js"), { bueroBefehl } = await import("../../modules/assistent/handelnBuero.js"), { notfallZuerst } = await import("../../modules/assistent/unterwegsUnfall.js"), { a5dHausTueren } = await import("../../modules/assistent/voll1224/haus-a5d.js"), { HAUS_WIDERRUF } = await import("../../lib/assistent/widerruf1224/haus.js");
 const { hausIm } = await import("../../modules/assistent/voll1224/haus-unterkunft.js"), { einProjekt } = await import("../../modules/assistent/voll1224/projektHilfe.js"), { zweiBitten } = await import("../../modules/assistent/voll1224/zweiAuftraege1225.js");
+const { unterwegs } = await import("../../modules/assistent/unterwegs.js");
+schalterLeserSetzen(() => KARTE); beforeEach(() => schalterLeserSetzen(() => KARTE));
 const GANZ = (s) => { const b = bueroBefehl(s, { welt: WELT, jetzt: JETZT, kontext: { drole: "fahrgemeinschaft" } }); return b && b.buero && b.buero.id; };
 const NAMEN = ["Sverre Morgental", "Joris Fernbach", "Bruno Probst-Probe", "Dario Beispiel", "Alba Testmann", "Arvid Brachfeld", "Cleo Musterfeld", "Linus Tannreich", "Piet Entwurf", "Enno Sandmark"], MA = NAMEN.map((name, i) => ({ id: `m${i}`, name })), t7 = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 const ORTE = ["Testdorf BÜ", "Musterstadt Gbf", "Probeheim Strecke", "Modellingen Hbf", "Übungstal Tunnel"], U = ["Haus Übungsblick", "Pension Probe", "Wohnung Modell"].map((name, i) => ({ id: `u${i}`, name })), KUNDEN = [{ id: "k1", name: "Kunde Zwei" }];
@@ -45,6 +47,12 @@ describe("Haus und Auftrag", () => {
   it("« in Pension », wenn nur ein Haus eine Pension ist", () => { expect(hausIm("Buche Enno Sandmark ab morgen in Pension", U).haus.name).toBe("Pension Probe"); expect(hausIm("Buche Enno in Pension", [...U, { id: "u9", name: "Pension Zwei" }])).not.toHaveProperty("haus"); });
   it("eine Nummer, die es nicht gibt, wird genannt", () => expect(einProjekt("Schließ den Auftrag A-9005 ab", [{ id: "p", titel: "Übung Eins", anrs: ["A-9001"] }], "").halt).toContain("A-9005"));
   it("« was ist billiger und wo ist Platz » ist eine Frage", () => expect(zweiBitten("gasthof oder pension, was ist billiger und wo ist platz für zwei ab dienstag", { welt: WELT, jetzt: JETZT, kontext: { drole: "unterkunft" } })).toBe(null));
+});
+describe("auf dem ganzen Weg", () => {
+  const u = (d, q, faden = []) => unterwegs(q, { welt: WELT, jetzt: JETZT, kontext: { drole: d, person: { name: "Vera Büro" } }, faden });
+  it("die Nummer des Auftrags geht nicht verloren", () => expect(u("projektmanager", "auftrach neuntausendfünf kannste zumachen").satz).toBe("Schließ den Auftrag A-9005 ab"));
+  it("Piets Bett an Enno : zwei Karten, das Haus bleibt", () => { const q = "nimm piet raus aus pension und gib sein bett an enno, gleich ab morgen"; expect(zweiBitten(q, { welt: WELT, jetzt: JETZT, kontext: { drole: "unterkunft" } })).toBe(null); expect(u("unterkunft", q).satz).toMatch(/ Dann Buche Enno Sandmark .* in Pension$/u); });
+  it("ein neuer Auftrag ist keine Angabe zur offenen Karte", () => { const offen = { id: "a1", text: "Schließ das Projekt ab", stand: "offen", befehl: { titel: "Projekt abschließen", auftrag: { id: "p" }, blockiert: true, entwurf: { zeilen: [["Projekt", "fehlt"]] } } }; const r = u("projektmanager", "Leg für Kunde Zwei ein Angebot an, sechs Sicherungsposten für zwei Wochen im Februar.", [offen]); expect(JSON.stringify(r)).toContain("Ein Angebot schreibe ich nicht selbst"); });
 });
 describe("Unfall", () => {
   const o = { jetzt: JETZT, drole: "projektmanager", namen: NAMEN };
