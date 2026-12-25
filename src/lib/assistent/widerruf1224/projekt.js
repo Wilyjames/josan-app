@@ -63,6 +63,7 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   schulungEntfernen: { porte: "schulungEntfernenZurueck", text: "Die Schulung aus dem Papierkorb zurückholen" },
   schulungZurueckholen: { porte: "schulungZurueckholenZurueck", text: "Die Schulung wieder in den Papierkorb legen" },
   schulungAendern: { porte: "schulungAendernZurueck", text: "Den alten Stand der Schulung wieder eintragen" },
+  rechnungZuordnen: { porte: "rechnungZuordnenZurueck", text: "Die Rechnung wieder von der Baustelle nehmen" }, rechnungZuordnungLoesen: { porte: "rechnungLoesenZurueck", text: "Die Rechnung wieder zuordnen" }, rechnungVorschlagAblehnen: { porte: "rechnungVorschlagZurueck", text: "Den Vorschlag wieder zeigen" }, rechnungWiederOffen: { porte: "rechnungOffenZurueck", text: "Den Zahlungseingang wieder eintragen" }, kostenEineSetzen: { porte: "kostenEineZurueck", text: "Die alte Zuordnung wieder setzen" }, kostenBetragAendern: { porte: "kostenBetragZurueck", text: "Den alten Betrag wieder eintragen" }, lnKlaerungFragen: { porte: "lnFrageZurueck", text: "Die Frage zurücknehmen, solange niemand geantwortet hat" }, lnLeistungZuruecknehmen: { porte: "lnLeistungWieder", text: "Die Leistung wieder bestätigen" },
   lnErwartungBestaetigen: { porte: "lnErwartungZurueck", text: "Die Bestätigung der Leistung wieder zurücknehmen" },
   lnPrioritaetSetzen: { porte: "lnPrioritaetZurueck", text: "Die Priorität wieder wie vorher setzen" },
   lnZeitraumUebernehmen: { porte: "lnZeitraumZurueck", text: "Den Leistungszeitraum wieder lösen" },
