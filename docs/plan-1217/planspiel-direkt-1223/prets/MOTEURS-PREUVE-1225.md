@@ -73,7 +73,7 @@ Règle de la maison à connaître : la page ne connaît pas de demi-journée d�
 
 ## Fristen (JUMEAU-3)
 
-29 sur 29 justes au bureau, 29 sur 29 au téléphone. Les nombres disent combien de choses tombent dans l’heure, aujourd’hui, en 7, 30 et 90 jours.
+31 sur 31 justes au bureau, 31 sur 31 au téléphone. Les nombres disent combien de choses tombent dans l’heure, aujourd’hui, en 7, 30 et 90 jours.
 
 | Cas | Attendu : en premier, nombres | Fristen montre, nombres | 1440 | 390 |
 |---|---|---|---|---|
@@ -98,6 +98,8 @@ Règle de la maison à connaître : la page ne connaît pas de demi-journée d�
 | Zeitumstellung: 30 Tage bleiben 30 Tage | Fr 09.04.: Prüfungsschein Sicherungsposten läuft ab, 0/0/0/1/1, déjà passées 0 | Fr 09.04.: Prüfungsschein Sicherungsposten läuft ab.  0/0/0/1/1 | juste | juste |
 | Kurz vor Mitternacht zählt noch der alte Tag | Heute: Prüfungsschein Sicherungsposten läuft ab, 0/1/1/0/0, déjà passées 0 | Heute: Prüfungsschein Sicherungsposten läuft ab.  0/1/1/0/0 | juste | juste |
 | Kurz nach Mitternacht zählt der neue Tag | Heute: Prüfungsschein Sicherungsposten läuft ab, 0/1/0/0/0, déjà passées 1 | Heute: Prüfungsschein Sicherungsposten läuft ab. Dazu ist 1 Frist schon vorbei. 0/1/0/0/0 | juste | juste |
+| Lücke läuft schon: Nur der Rest zählt | Baustelle ID jetzt: niemand eingeteilt, 1/0/0/0/0, déjà passées 0 | Baustelle ID: Sicherungsposten fehlt.  1/0/0/0/0 | juste | juste |
+| Zwei laufen schon: die mit mehr Stunden zuerst | Baustelle IB jetzt: niemand eingeteilt, 2/0/0/0/0, déjà passées 0 | Baustelle IB: Sicherungsposten fehlt. Bis heute Abend sind es 2 Sachen. 2/0/0/0/0 | juste | juste |
 | Lücke in 50 Minuten | Baustelle ID um 08:50: niemand eingeteilt, 1/0/0/0/0, déjà passées 0 | Baustelle ID um 08:50: Sicherungsposten fehlt.  1/0/0/0/0 | juste | juste |
 | Lücke in genau 60 Minuten | Baustelle ID um 09:00: niemand eingeteilt, 1/0/0/0/0, déjà passées 0 | Baustelle ID um 09:00: Sicherungsposten fehlt.  1/0/0/0/0 | juste | juste |
 | Lücke in 61 Minuten: heute | Baustelle ID heute 09:01: niemand eingeteilt, 0/1/0/0/0, déjà passées 0 | Baustelle ID heute 09:01: Sicherungsposten fehlt.  0/1/0/0/0 | juste | juste |
@@ -112,6 +114,7 @@ Règle de la maison à connaître : la page ne connaît pas de demi-journée d�
 | Un Schein échu depuis des années, dont une Schicht a besoin aujourd’hui | « heute: Prüfungsschein läuft ab », « darf ab morgen nicht mehr » | « ist abgelaufen, gebraucht heute », « schon jetzt nicht mehr » | `b10-voraus.js` |
 | Assurance finie ou permis manquant | affiché seulement au jour du TÜV, parfois un an plus tard | affiché aujourd’hui | `domaenen/fuhrpark.js` |
 | Trois Scheine le 6e jour, un demain | les trois étaient annoncés en premier | demain vient en premier | `motoren-klar.js` |
+| Schicht déjà en cours sans équipe complète | toutes ses heures comptaient perdues | seulement le reste | `b10-voraus.js` |
 | Fristen déjà passées | rien n’en disait le nombre dans la réponse | « Dazu sind 70 Fristen schon vorbei. » | `motoren-klar.js` |
 
 ## Wirkung (JUMEAU-3)
