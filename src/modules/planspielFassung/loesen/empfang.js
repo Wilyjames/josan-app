@@ -14,6 +14,8 @@ import { schrittWort } from "../../../lib/zwilling/loesen/beweis.js";
 import { erinnertLesen } from "../../../lib/zwilling/loesen/erinnern.js";
 import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { beweisStand, beweisVon, beweisWeg, erledigtLegen, schluessel } from "../../../components/loesen/erledigt.js";
+import { dossierLesen } from "../../../lib/zwilling/dossierSpeicher1225.js";
 import { fristText } from "../../../lib/zwilling/dossierLoesungen1225.js";
 
 export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck", "loesung-nachlesen", "dossier-lesen", "loesung-zurueck-geht"]);
@@ -25,7 +27,9 @@ const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" ||
 const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? { oeffnen: { text: txt(o.text), pfad, schirm: schirmName(o.view), seg: txt(o.lohnSeg) || null, anker: txt(o.anker) || null, monat: txt(o.monat, 7) || null } } : {}; };
 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
-export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner } = {}) {
+export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner, mappe = dossierLesen } = {}) {
+  /** Was in der Stadt gedrückt wurde, steht auch bei Wily und in Smart an seiner Stelle, mit Beweis und « Rückgängig ». Die Stadt nennt dieselbe Sache manchmal anders (« absage » statt « person ») oder löst nur einen Teil : es zählt das Dossier in der Hand. → Stelle | "" */
+  const merken = (ursache, dinge, w, r) => { if (!dossier() || !r.getan.length) return ""; const d = mappe(w), da = new Set(d ? d.dinge.map((x) => x.id) : []), sein = dinge.every((x) => da.has(x.id)), art = sein ? d.art : ursache, ort = schluessel(art, dinge, w); beweisWeg(ort); erledigtLegen(ort, sein ? { ...r, stadt: { dossier: d.id, ursache: art, dinge } } : r); return ort; };
   const BLICK = new Map();   // nr de l'appui → la relecture en cours (beweis-lauf.js, clé zwilling:dossier_1225)
   const LAUF = new Map();   // nr de l'appui → { zurueck, getan } : le retour reste ici, la page n'en connaît que l'existence
   return async function annehmen(d, sag) {
@@ -36,7 +40,7 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (d.art === "loesung-nachlesen") { const b = BLICK.get(txt(d.von)); return b ? b.neu() : undefined; }
     if (d.art === "loesung-zurueck") {
       const x = LAUF.get(txt(d.von)); if (!x) return nein("Das lässt sich von hier nicht mehr zurücknehmen."); LAUF.delete(txt(d.von));
-      const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); else { const b = BLICK.get(txt(d.von)); BLICK.delete(txt(d.von)); if (b) b.aus(); } return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
+      const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); else { const b = BLICK.get(txt(d.von)); BLICK.delete(txt(d.von)); if (b) b.aus(); if (x.ort) { beweisWeg(x.ort); erledigtLegen(x.ort, null); } } return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
     }
     // 25.12. (zwilling:dossier_1225) : V1, V5 et la Machbarkeit, les mêmes que chez Wily. Clé éteinte, ou rien à juger : `da: false`, la page garde ce qu'elle a. Une lecture ratée se dit, jamais « Bereit ».
     if (d.art === "dossier-lesen") {
@@ -54,10 +58,11 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (d.art === "loesung-wahl") return m("loesung-wahl-da", { wahl: await wahl({ ursache, loesung: txt(d.loesung), feld: txt(d.feld), dinge, wer: w }) });
     const takt = setInterval(() => m("loesung-laeuft", {}), TAKT);   // eine Tür kann eine Karte öffnen (Foto, Grund) : die Seite wartet, so lange jemand ausfüllt
     const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w }).finally(() => clearInterval(takt));
-    if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
+    const ort = merken(ursache, dinge, w, r);
+    if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan, ort }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
     m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", worte: r.worte || {}, zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
     if (!r.nachlesen) return undefined;   // la preuve arrive toute seule, après : la page n'attend rien
-    const b = await beweis(r.nachlesen, (x) => m("loesung-beweis", { von: nr, stand: x.stand, satz: x.satz, schritte: x.schritte.map((s) => ({ id: s.id, da: s.da, wort: schrittWort(s) })), offen: x.offen })); if (b) { BLICK.set(nr, b); if (BLICK.size > MERKEN) BLICK.delete(BLICK.keys().next().value); } return undefined;
+    const b = await beweis(r.nachlesen, (x) => { if (ort) beweisStand(ort, x); m("loesung-beweis", { von: nr, stand: x.stand, satz: x.satz, schritte: x.schritte.map((s) => ({ id: s.id, da: s.da, wort: schrittWort(s) })), offen: x.offen }); }); if (b && ort) beweisVon(ort, b); if (b) { BLICK.set(nr, b); if (BLICK.size > MERKEN) BLICK.delete(BLICK.keys().next().value); } return undefined;
   };
 }
 /** Écoute la page ; rend la fonction qui arrête. */
