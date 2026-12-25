@@ -64,6 +64,11 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   if (hat("\\b(?:firma|kunde|kunden|rechnung|rechnungen|umsatz|gewinn)\\b") && hat("\\b(?:verdient|umsatz|gewinn|bezahlt|gezahlt)\\b") && !hat("\\b(?:mich|ich\\s+habe|selbst|tank\\S*)\\b") && (frag || hat("\\b(?:schon|oder)\\b"))) return { f: { kopf: "Rechnungen und Geld der Firma stehen nicht in deiner App.", mehr: ["Das weiß die Geschäftsführung im Büro."], ...BUERO(q) } };
   if (/^(?:sag\s+ja|genehmig\S*|gib\s+ja)\b/iu.test(s) && hat("\\b(?:urlaub|antrag)\\b")) return { f: { kopf: "Über den Urlaub von anderen entscheidet das Büro (Verwaltung).", mehr: ["Du kannst nur deine eigenen Anträge stellen."], ...BUERO(q, "Ja, dem Büro sagen") } };
   if (hat("\\bwarum\\b") && hat("\\b(?:weniger|mehr)\\b") && hat("\\b(?:geld|lohn|gehalt)\\b")) return { f: { kopf: "Warum sich dein Lohn ändert, steht nicht in der App.", mehr: ["Der Betrag steht in deiner Lohnabrechnung, im Profil. Erklären kann ihn die Lohnbuchhaltung."], ...BUERO(q) } };
+  // --- Feiertag und mehr Geld : der eigene Zuschlag, für den gesagten Tag oder Monat ; « fehlt » und « falsch » bleiben ein Anliegen
+  if (hat("\\bfeiertag\\S*|\\b(?:weihnachten|neujahr|silvester)\\b") && hat("\\S*zuschl[aä]g\\S*|\\bzulage\\b|\\bfeiertagsgeld\\b|\\b(?:mehr|extra)\\s+(?:geld|lohn)\\b|\\b(?:geld|lohn)\\s+(?:mehr|extra)\\b") && !hat("\\b(?:fehlt|fehlen|falsch|vergessen|warum|wer|kollege\\S*|nicht\\s+(?:da|drin|bekommen|bezahlt|gekommen))\\b") && !hat("\\b(?:nacht|sonntag)\\S*zuschl\\S*")) {
+    const m = re(`\\b(${MON})\\b`).exec(s), lm = hat("\\b(?:letzte\\S*|vorige\\S*)\\s+monat\\b") ? "letzten Monat" : /weihnachten/iu.test(s) ? "im Dezember" : /neujahr/iu.test(s) ? "am 1.1." : "", mw = t.startsWith("am ") ? t : lm || (m && !/\d/u.test(t) ? `im ${gross(m[1])}` : t);
+    return { satz: `Wie viel Feiertagszuschlag bekomme ich${mw ? ` ${mw}` : ""}?` };
+  }
   if (hat("\\b(?:gib|geben|brauche?|bekommen|kriegen|haben)\\b") && hat("\\b(?:vorher|voraus|vorab)\\b") && geld(s)) return { satz: `Ich brauche einen Vorschuss von ${geld(s)} Euro` };
   if (hat("\\b(?:iban|bank\\S*|konto)\\b") && hat("\\b(?:neue?s?|andere?s?|geändert|gewechselt)\\b") && !hat("\\b(?:stunden?|plus|minus)\\b") && !/^(?:wo|wie)\b/iu.test(s)) return { satz: "Mein Anliegen: Meine Bankverbindung hat sich geändert" };
 
