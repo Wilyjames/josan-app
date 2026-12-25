@@ -1,0 +1,420 @@
+unt-f12	kurz	wer schläft wo	wer=Enno Sandmark; ding=Haus Übungsblick
+unt-f12	rede	Ich will gleich die Handtücher rumbringen, wer ist denn im Moment in unseren Quartieren drin?	wer=Enno Sandmark; ding=Haus Übungsblick
+unt-f12	rede	Sag mal, weil der Vermieter fragt: Wer pennt gerade alles im Haus Übungsblick?	wer=Enno Sandmark
+unt-f12	anders	Welche Kollegen übernachten zur Zeit auf Firmenkosten?	wer=Enno Sandmark
+unt-f12	anders	Ist bei Pension Probe heute jemand eingecheckt?	leer=ja
+unt-f12	mundart	Wer hockt denn grad in de Unterkünft drin?	wer=Enno Sandmark
+unt-f12	mundart	Wer wohnt'n jetz in dat Haus Übungsblick, sach ma?	wer=Enno Sandmark
+unt-f12	diktat	wer wont gerade in den unterkünften	wer=Enno Sandmark
+unt-f12	diktat	ist der linus in der pension probe drin	ja=nein
+unt-f12	wenigdeutsch	Wer jetzt schlafen in Haus von Firma?	wer=Enno Sandmark
+unt-f1	kurz	Bettenbedarf nächste Woche?	wer=Alba Testmann
+unt-f1	rede	Ich bin gerade am Planen für nach dem Wochenende, für wen muss ich in KW 52 noch eine Übernachtung besorgen?	wer=Alba Testmann
+unt-f1	rede	Bevor ich Feierabend mache: Braucht diese Woche noch irgendwer einen Schlafplatz wegen der weiten Strecke?	wer=Linus Tannreich
+unt-f1	anders	Für wen steht ab dem 21.12. eine Übernachtung an?	wer=Alba Testmann
+unt-f1	anders	Muss Linus von Mittwoch bis Freitag irgendwo schlafen?	ja=ja; ort=Testdorf BÜ
+unt-f1	mundart	Wer braucht'n nächste Woch a Bett?	wer=Alba Testmann
+unt-f1	mundart	Für wen müssmer denn noch e Zimmer suche in Testdorf?	wer=Linus Tannreich
+unt-f1	diktat	wer braucht nächste woche ein bett	wer=Alba Testmann
+unt-f1	diktat	braucht die alba am montag ein zimmer	ja=ja; ort=Musterstadt Gbf
+unt-f1	wenigdeutsch	Wer braucht Bett neue Woche?	wer=Alba Testmann
+unt-f2	kurz	welche Häuser frei	ding=Pension Probe
+unt-f2	rede	Ich hätte da jemanden unterzubringen, haben wir gerade irgendwo ein Quartier, das komplett leer steht?	ding=Pension Probe
+unt-f2	rede	Wie viele Betten sind denn im Haus Übungsblick noch zu haben, ich frag wegen Alba?	zahl=3
+unt-f2	anders	Wo steht im Moment keiner drin, obwohl wir es haben?	ding=Pension Probe
+unt-f2	anders	Kann ich heute noch jemanden in Musterstadt unterbringen?	ja=ja; ding=Haus Übungsblick
+unt-f2	mundart	Hammer no irgendwo a freis Bett z'Musterstadt?	ja=ja; ding=Haus Übungsblick
+unt-f2	mundart	Is die Pension Probe noch leer oder wat?	ja=ja
+unt-f2	diktat	sind noch häuser frei	ding=Pension Probe
+unt-f2	diktat	kann man die wohnung modell noch belegen	ja=nein
+unt-f2	wenigdeutsch	Welche Haus leer jetzt?	ding=Pension Probe
+unt-f11	kurz	Adresse Haus Übungsblick?	ort=Musterweg 1
+unt-f11	rede	Der Paketdienst steht bei mir am Telefon, unter welcher Anschrift finden die die Pension Probe?	ort=Beispielweg 2
+unt-f11	rede	Enno hat sein Navi offen und will wissen, wohin er zum Schlafen fahren muss, was geb ich ihm?	ort=Musterweg 1; ding=Haus Übungsblick
+unt-f11	anders	In welcher Straße liegt unser Quartier für Testdorf?	ort=Beispielweg 2
+unt-f11	anders	Wohin schicke ich die Post für die Wohnung Modell?	fehlt=ja
+unt-f11	mundart	Wo isch denn des Haus Übungsblick genau, welche Stroß?	ort=Musterweg 1
+unt-f11	mundart	Sag ma, wat is die Anschrift von die Pension Probe?	ort=Beispielweg 2
+unt-f11	diktat	adresse von der pension probe	ort=Beispielweg 2
+unt-f11	diktat	wo genau ist das haus übungsblick in musterstadt	ort=Musterweg 1
+unt-f11	wenigdeutsch	Haus für Musterstadt, welche Straße?	ort=Musterweg 1
+unt-f9	kurz	offene Mieten?	betrag=1600; ding=Haus Übungsblick
+unt-f9	rede	Die Buchhaltung drängelt gerade, was haben wir beim Haus Übungsblick noch nicht überwiesen?	betrag=1600
+unt-f9	rede	Ich schau grad die Kontoauszüge durch, wie viel fehlt denn noch für November?	betrag=600
+unt-f9	anders	Stehen wir bei irgendeinem Quartier in der Kreide?	ja=ja; ding=Haus Übungsblick; betrag=1600
+unt-f9	anders	Ist der Oktober für Haus Übungsblick komplett beglichen?	ja=ja
+unt-f9	mundart	Hamma die Dezembermiete scho zahlt?	ja=nein; betrag=1000
+unt-f9	mundart	Wat is denn bei die Miete noch offen, Kollege?	betrag=1600
+unt-f9	diktat	welche miete ist noch offen	betrag=1600; ding=Haus Übungsblick
+unt-f9	diktat	wurde im november alles bezahlt	ja=nein; betrag=600
+unt-f9	wenigdeutsch	Miete bezahlt Dezember?	ja=nein
+unt-f3	kurz	wo wohnt Enno	ding=Haus Übungsblick
+unt-f3	rede	Ich müsste Enno nachher was vorbeibringen, in welchem Quartier steckt er diese Woche?	ding=Haus Übungsblick; ort=Musterweg 1
+unt-f3	rede	Weil die Frage gerade aufkam: Wo ist eigentlich Arvid untergebracht?	fehlt=ja
+unt-f3	anders	Unter welchem Dach schläft Sandmark momentan?	ding=Haus Übungsblick
+unt-f3	anders	Hat Joris irgendwo ein Zimmer von uns, und wenn ja wo?	fehlt=ja
+unt-f3	mundart	Wo tut der Enno grad hause?	ding=Haus Übungsblick
+unt-f3	mundart	Wo pennt'n der Sverre, weeßte dat?	fehlt=ja
+unt-f3	diktat	wo wohnt der enno gerade	ding=Haus Übungsblick
+unt-f3	diktat	wo ist die cleo untergebracht	fehlt=ja
+unt-f3	wenigdeutsch	Enno wo schlafen jetzt?	ding=Haus Übungsblick
+unt-f7	kurz	Welcher Vertrag endet?	ding=Haus Übungsblick; tag=22.12.2026
+unt-f7	rede	Nicht dass uns was durchrutscht vor Weihnachten, läuft bei den Unterkünften demnächst etwas aus?	ding=Haus Übungsblick; tag=22.12.2026
+unt-f7	rede	Ich mach gerade den Kalender voll, bis wann haben wir das Haus Übungsblick eigentlich?	tag=22.12.2026
+unt-f7	anders	Wann ist in Musterstadt Schluss mit unserem Quartier?	tag=22.12.2026; ding=Haus Übungsblick
+unt-f7	anders	Läuft bei der Pension Probe irgendwann ein Vertrag ab?	fehlt=ja
+unt-f7	mundart	Wann isch denn beim Haus Übungsblick Feierobend?	tag=22.12.2026
+unt-f7	mundart	Looft bei uns bald ne Bude aus?	ding=Haus Übungsblick; tag=22.12.2026
+unt-f7	diktat	welche unterkunft endet bald	ding=Haus Übungsblick; tag=22.12.2026
+unt-f7	diktat	ist die wohnung modell schon beendet	ja=ja
+unt-f7	wenigdeutsch	Haus Musterstadt wann fertig Vertrag?	tag=22.12.2026
+unt-f20	kurz	Betten Haus Übungsblick?	zahl=4
+unt-f20	rede	Ich hab den Kunden am Ohr und brauch schnell die Anschrift und Bettenzahl vom Haus Übungsblick.	ort=Musterweg 1; zahl=4
+unt-f20	rede	Sag mir doch mal kurz, was uns das Haus in Musterstadt so im Monat alles in allem kostet.	betrag=1000
+unt-f20	anders	Wie viele Leute kriegen wir in der Pension Probe maximal unter?	zahl=1
+unt-f20	anders	Gib mir die Eckdaten zur Wohnung Modell, nutzen wir die noch?	ja=nein; ding=Wohnung Modell
+unt-f20	mundart	Wie vill Bette hot denn die Pension Probe?	zahl=1
+unt-f20	mundart	Wat kost'n dat Haus Übungsblick so?	betrag=1000
+unt-f20	diktat	wie viele plätze hat die wohnung modell	zahl=6
+unt-f20	diktat	was kostet haus übungsblick	betrag=1000
+unt-f20	wenigdeutsch	Haus Übungsblick, wie viel Bett?	zahl=4
+unt-f8	kurz	Auszüge diese Woche?	wer=Enno Sandmark; tag=18.12.2026
+unt-f8	rede	Ich will die Endreinigung bestellen, wann räumt Enno denn sein Bett im Haus Übungsblick?	tag=18.12.2026
+unt-f8	rede	Bevor ich den Schlüssel weitergebe: Wer geht in den nächsten Tagen aus dem Quartier raus?	wer=Enno Sandmark; tag=18.12.2026
+unt-f8	anders	Wann packt Sandmark in Musterstadt die Koffer?	tag=18.12.2026
+unt-f8	anders	Zieht nächste Woche irgendwo jemand neu ein?	leer=ja
+unt-f8	mundart	Wer ziagt denn die Woch aus?	wer=Enno Sandmark
+unt-f8	mundart	Wann is der Enno denn da raus aus die Bude?	tag=18.12.2026
+unt-f8	diktat	welcher auszug steht diese woche an	wer=Enno Sandmark; tag=18.12.2026
+unt-f8	diktat	ist am montag jemand in die pension probe eingezogen	ja=nein
+unt-f8	wenigdeutsch	Wann Enno raus aus Haus?	tag=18.12.2026
+unt-f22	kurz	Jeder mit Bett?	ja=nein
+unt-f22	rede	Ich mach mir Sorgen wegen der Nachtschicht in Testdorf, hat Linus da überhaupt einen Schlafplatz bezogen?	ja=nein
+unt-f22	rede	Weil nächste Woche Alba in Musterstadt anfängt, ist für Alba dort schon ein Zimmer eingetragen?	ja=nein; wer=Alba Testmann
+unt-f22	anders	Wer steht diese Woche in Testdorf im Einsatz und hat nichts zum Übernachten?	wer=Linus Tannreich
+unt-f22	anders	Ist Enno heute in Musterstadt versorgt, was das Schlafen angeht?	ja=ja; ding=Haus Übungsblick
+unt-f22	mundart	Hot in Musterstadt heit jeder a Bett?	ja=ja
+unt-f22	mundart	Hat der Linus in Testdorf wat zum Pennen oder nich?	ja=nein
+unt-f22	diktat	hat jeder in testdorf ein bett	ja=nein; wer=Linus Tannreich
+unt-f22	diktat	fehlt für alba am 21 noch ein bett	ja=ja
+unt-f22	wenigdeutsch	Linus hat Bett in Testdorf?	ja=nein
+fg-f1	kurz	Wer fährt morgen?	wer=Enno Sandmark
+fg-f1	rede	Alba hat mich eben gefragt, wo morgen früh der Platz zum Einsteigen ist, was sag ich?	ort=Tor Nord; zeit=05:15; wer=Enno Sandmark
+fg-f1	rede	Ich will nur sichergehen für morgen: Wer sitzt am Steuer Richtung Musterstadt und wer steigt zu?	wer=Enno Sandmark, Alba Testmann
+fg-f1	anders	Von welchem Punkt aus geht es am Donnerstag nach Musterstadt los?	ort=Tor Nord
+fg-f1	anders	Bringt heute jemand einen Kollegen im Wagen mit zur Baustelle?	leer=ja
+fg-f1	mundart	Wer kutschiert morge wen und von wo aus?	wer=Enno Sandmark, Alba Testmann; ort=Tor Nord
+fg-f1	mundart	Mit wem kommt die Alba moin nach Musterstadt, woll?	wer=Enno Sandmark
+fg-f1	diktat	wer fährt morgen von wo	wer=Enno Sandmark; ort=Tor Nord
+fg-f1	diktat	nimmt der enno morgen jemand mit	ja=ja; wer=Alba Testmann
+fg-f1	wenigdeutsch	Morgen wer Auto, wo warten?	wer=Enno Sandmark; ort=Tor Nord
+fg-f2	kurz	Wer ohne Mitfahrt?	wer=Linus Tannreich, Arvid Brachfeld, Joris Fernbach; nicht=Enno Sandmark, Alba Testmann
+fg-f2	rede	Damit morgen keiner stehen bleibt, wer von den Modellingen-Leuten ist in keinem Auto eingetragen?	wer=Arvid Brachfeld, Sverre Morgental
+fg-f2	rede	Ich telefoniere gleich rum, hat Cleo für morgen schon einen Sitz bei jemandem?	ja=nein
+fg-f2	anders	Wer muss am Donnerstag selbst schauen, wie er nach Beispielhausen kommt?	wer=Cleo Musterfeld, Dario Beispiel
+fg-f2	anders	Ist Alba für morgen irgendwo als Mitfahrer untergekommen?	ja=ja; wer=Enno Sandmark
+fg-f2	mundart	Wer hot morge koi Mitfahrglegeheit nach Übungstal?	wer=Joris Fernbach, Bruno Probst-Probe
+fg-f2	mundart	Wer steht'n morjen ohne Karre da in Testdorf?	wer=Linus Tannreich
+fg-f2	diktat	wer hat keinen platz im auto	wer=Linus Tannreich, Arvid Brachfeld, Sverre Morgental; nicht=Enno Sandmark, Alba Testmann
+fg-f2	diktat	hat der dario morgen ne mitfahrt	ja=nein
+fg-f2	wenigdeutsch	Bruno morgen Platz in Auto?	ja=nein
+fg-f5	kurz	noch Sitze frei?	wer=Enno Sandmark
+fg-f5	rede	Dario würde gern irgendwo mit, bei wem ist denn morgen noch was zu haben?	wer=Enno Sandmark
+fg-f5	rede	Ich überlege gerade, ob bei Enno am Donnerstag neben Alba noch einer reinpasst.	ja=ja
+fg-f5	anders	Kann morgen noch jemand nach Musterstadt zusteigen?	ja=ja; wer=Enno Sandmark
+fg-f5	anders	Gibt es für Testdorf morgen eine Mitfahrgelegenheit mit Luft nach oben?	leer=ja
+fg-f5	mundart	Wo isch morge no a Plätzle frei?	wer=Enno Sandmark
+fg-f5	mundart	Hat der Enno noch wat frei in seine Kiste?	ja=ja
+fg-f5	diktat	in welchem auto ist noch ein platz frei	wer=Enno Sandmark
+fg-f5	diktat	kann ich morgen noch jemand nach modellingen dazu setzen in ein auto	leer=ja
+fg-f5	wenigdeutsch	Auto morgen noch Platz wo?	wer=Enno Sandmark
+unt-f10	kurz	Unterkunftskosten im Monat?	betrag=1000
+unt-f10	rede	Der Chef will eine Zahl für die Planung, was geht monatlich für unsere Quartiere raus?	betrag=1000
+unt-f10	rede	Ich versteh die Abbuchung nicht ganz, wie viel davon sind beim Haus Übungsblick eigentlich Nebenkosten?	betrag=100
+unt-f10	anders	Was überweisen wir jeden Monat fürs Schlafen der Leute in Musterstadt?	betrag=1000
+unt-f10	anders	Wie hoch ist die reine Kaltmiete ohne Nebenkosten beim Haus in Musterstadt?	betrag=900
+unt-f10	mundart	Was koschtet uns die Bude im Monet?	betrag=1000
+unt-f10	mundart	Wat blechen wa monatlich für die Pension Probe?	fehlt=ja
+unt-f10	diktat	was kosten die unterkünfte im monat	betrag=1000
+unt-f10	diktat	wie teuer ist das haus übungsblick pro monat mit allem	betrag=1000
+unt-f10	wenigdeutsch	Wie viel Geld Haus jeden Monat?	betrag=1000
+unt-f5	kurz	offene Unterkunftsvorschläge?	wer=Linus Tannreich, Alba Testmann
+unt-f5	rede	Ich komme gerade erst dazu, was liegt mir denn an Übernachtungsfällen zum Entscheiden vor?	wer=Linus Tannreich, Alba Testmann
+unt-f5	rede	Die automatische Prüfung hat doch was gefunden wegen der langen Anfahrt, um wen geht es da?	wer=Linus Tannreich; ort=Testdorf BÜ
+unt-f5	anders	Worüber soll ich beim Thema Übernachten noch ja oder nein sagen?	wer=Linus Tannreich, Alba Testmann
+unt-f5	anders	Warum wurde bei Linus ein Zimmer vorgeschlagen?	zahl=180
+unt-f5	mundart	Was hot die Prüfung denn alles vorbereitet?	wer=Linus Tannreich, Alba Testmann
+unt-f5	mundart	Is für die Alba schon wat zum Entscheiden da?	ja=ja; ort=Musterstadt Gbf
+unt-f5	diktat	welche entscheidungen hat die prüfung vorbereitet	wer=Linus Tannreich, Alba Testmann
+unt-f5	diktat	gibt es für den arvid einen vorschlag	leer=ja
+unt-f5	wenigdeutsch	Was ich muss entscheiden für Bett?	wer=Linus Tannreich, Alba Testmann
+unt-f6	kurz	Hinweise letzter Aufenthalt?	zeit=18:00
+unt-f6	rede	Linus soll bald wieder nach Testdorf, was hat er sich vom letzten Mal dort notiert?	zeit=18:00; ding=Pension Muster
+unt-f6	rede	Nur damit ich nichts falsch buche, würde Linus die Pension Muster noch einmal nehmen?	ja=ja
+unt-f6	anders	Wo hat Enno Anfang Oktober geschlafen?	ding=Hotel Beispiel
+unt-f6	anders	Bis wie viel Uhr muss man sich den Schlüssel holen, da wo Linus im November war?	zeit=18:00
+unt-f6	mundart	Gab's beim letschte Mol in Testdorf ebbes zum Beachte?	zeit=18:00
+unt-f6	mundart	Wat hat der Enno damals über dat Hotel Beispiel jesagt?	fehlt=ja
+unt-f6	diktat	was war beim letzten aufenthalt zu beachten in testdorf	zeit=18:00
+unt-f6	diktat	wo war linus das letzte mal untergebracht	ding=Pension Muster
+unt-f6	wenigdeutsch	Linus Schlüssel holen bis wann?	zeit=18:00
+fg-f10	kurz	Erste Abfahrt morgen?	zeit=05:15; wer=Enno Sandmark
+fg-f10	rede	Ich stell mir den Wecker für den Kontrollanruf, wer rollt denn morgen als Erstes vom Hof?	wer=Enno Sandmark; zeit=05:15
+fg-f10	rede	Beim Durchsehen ist mir was aufgefallen, bei welchen Touren wurde nie ein Treffpunkt eingetragen?	wer=Linus Tannreich, Enno Sandmark
+fg-f10	anders	Um wie viel Uhr startet Sandmark am Donnerstag?	zeit=05:15
+fg-f10	anders	Ist die Tour von Linus am Montag schon abgehakt?	ja=ja
+fg-f10	mundart	Wann geht's morge als erschtes los?	zeit=05:15
+fg-f10	mundart	Is die Fahrt vom Enno morjen schon durch?	ja=nein
+fg-f10	diktat	wer fährt morgen als erster los	wer=Enno Sandmark; zeit=05:15
+fg-f10	diktat	welche fahrt hat keinen treffpunkt	wer=Linus Tannreich, Enno Sandmark
+fg-f10	wenigdeutsch	Morgen erste Auto wann?	zeit=05:15
+fg-f4	kurz	gesparte Kilometer Woche?	zahl=72
+fg-f4	rede	Für den Monatsbericht brauch ich das: Wie viel Strecke sparen uns die Fahrgemeinschaften in KW 51?	zahl=72
+fg-f4	rede	Alba fährt ja morgen bei Enno mit, was bringt das an weniger Kilometern?	zahl=42
+fg-f4	anders	Was hat es gebracht, dass Enno am Montag bei Linus eingestiegen ist?	zahl=30
+fg-f4	anders	Wie viele km weniger sind wir nächste Woche durch gemeinsames Fahren unterwegs?	leer=ja
+fg-f4	mundart	Wie vill Kilometer spare mir die Woch?	zahl=72
+fg-f4	mundart	Wat sparn wa morjen an Kilometer?	zahl=42
+fg-f4	diktat	wie viele kilometer spart die woche	zahl=72
+fg-f4	diktat	ersparnis in km am 14 dezember	zahl=30
+fg-f4	wenigdeutsch	Diese Woche wie viel Kilometer weniger?	zahl=72
+fg-f8	kurz	Wer fährt meistens?	wer=Enno Sandmark
+fg-f8	rede	Wegen der Fairness beim Spritgeld, wer hat sich im Dezember am öftesten ans Lenkrad gesetzt?	wer=Enno Sandmark
+fg-f8	rede	Ich will mal Danke sagen, wie oft ist Enno diesen Monat eigentlich als Fahrer eingetragen?	zahl=2
+fg-f8	anders	Bei wem im Wagen lief im Dezember das meiste?	wer=Enno Sandmark
+fg-f8	anders	Wie viele Touren hatte Linus im Dezember als Fahrer?	zahl=1
+fg-f8	mundart	Wer macht bei uns am meischte de Chauffeur?	wer=Enno Sandmark
+fg-f8	mundart	Wer hat letzte Woche am dollsten jefahren, also am meisten?	wer=Enno Sandmark
+fg-f8	diktat	wer fährt am meisten	wer=Enno Sandmark
+fg-f8	diktat	ist der arvid schon mal gefahren diesen monat	ja=nein
+fg-f8	wenigdeutsch	Wer viel Auto fahren?	wer=Enno Sandmark
+fg-f23	kurz	Anzahl Fahrten morgen?	zahl=1
+fg-f23	rede	Ich plane die Parkplätze, wie viele Wagen kommen morgen als Fahrgemeinschaft nach Musterstadt?	zahl=1
+fg-f23	rede	Rein interessehalber für diese Woche, wie viele gemeinsame Touren stehen denn insgesamt drin?	zahl=2
+fg-f23	anders	Rollt morgen irgendein geteiltes Auto nach Testdorf?	leer=ja
+fg-f23	anders	Wie oft wurde letzte Woche zusammen oder allein eine Tour eingetragen?	zahl=1
+fg-f23	mundart	Wie vill Audos fahre morge nach Musterstadt?	zahl=1
+fg-f23	mundart	Wie viel Kisten düsen die Woche denn rum?	zahl=2
+fg-f23	diktat	wie viele autos fahren nach musterstadt morgen	zahl=1
+fg-f23	diktat	wie viele fahrten gab es am 14	zahl=1
+fg-f23	wenigdeutsch	Morgen wie viel Auto nach Modellingen?	zahl=0
+fg-f9	kurz	Reicht ein Auto?	ja=ja
+fg-f9	rede	Morgen wollen ja Enno und Alba zusammen los, geht das mit nur einem Wagen auf?	ja=ja
+fg-f9	rede	Falls sich spontan noch einer dranhängt, hätte Enno am Donnerstag für drei Personen insgesamt Platz?	ja=ja
+fg-f9	anders	Braucht es für die Tour nach Musterstadt morgen einen zweiten Wagen?	ja=nein
+fg-f9	anders	Könnten sechs Leute bei Enno einsteigen?	ja=nein
+fg-f9	mundart	Gehn die zwoi morge in oi Auto nei?	ja=ja
+fg-f9	mundart	Passen der Linus und der Enno am Montag in eene Karre?	ja=ja
+fg-f9	diktat	passen alle in ein auto morgen nach musterstadt	ja=ja
+fg-f9	diktat	kriegt man zehn leute in ennos auto	ja=nein
+fg-f9	wenigdeutsch	Enno und Alba ein Auto genug?	ja=ja
+fg-f20	kurz	Treffpunkt fehlt wo?	wer=Linus Tannreich, Enno Sandmark
+fg-f20	rede	Ich will die Lücken stopfen, welcher Fahrer hat in dieser Woche keinen Treffpunkt angegeben?	wer=Linus Tannreich; tag=14.12.2026
+fg-f20	rede	Damit Alba morgen nicht sucht, steht bei der Tour überhaupt drin, wo man sich trifft?	ja=ja; ort=Tor Nord
+fg-f20	anders	Bei welcher Tour weiß man nicht, wo eingestiegen wird?	wer=Linus Tannreich, Enno Sandmark
+fg-f20	anders	Fehlt bei der Fahrt am 08.12. eine Abfahrtszeit?	ja=ja
+fg-f20	mundart	Wo hot's koin Treffpunkt drin?	wer=Linus Tannreich, Enno Sandmark
+fg-f20	mundart	Bei welche Fahrt von letzte Woche fehlt denn dat Treffen?	tag=08.12.2026; wer=Enno Sandmark
+fg-f20	diktat	bei welcher fahrt fehlt der treffpunkt	wer=Linus Tannreich, Enno Sandmark
+fg-f20	diktat	hat die fahrt morgen eine abfahrtszeit	ja=ja; zeit=05:15
+fg-f20	wenigdeutsch	Welche Auto kein Ort zum Warten?	wer=Linus Tannreich
+fg-f21	kurz	Auto überfüllt?	ja=nein
+fg-f21	rede	Nicht dass es Ärger mit der Polizei gibt, sitzen morgen bei Enno mehr drin als erlaubt?	ja=nein
+fg-f21	rede	Ich hab so ein Gefühl, ist Alba morgen aus Versehen in zwei Fahrten gleichzeitig eingetragen?	ja=nein
+fg-f21	anders	Hat irgendein Wagen diese Woche mehr Mitfahrer als Sitze?	leer=ja
+fg-f21	anders	Taucht jemand am selben Tag bei zwei Fahrern auf?	leer=ja
+fg-f21	mundart	Hockat in oim Auto z'viele drin?	ja=nein
+fg-f21	mundart	Is der Enno doppelt verplant mit die Fahrerei morjen?	ja=nein
+fg-f21	diktat	sind in einem auto zu viele	ja=nein
+fg-f21	diktat	gibt es doppelte fahrten diese woche	leer=ja
+fg-f21	wenigdeutsch	Zu viel Leute in Auto morgen?	ja=nein
+fg-f3	kurz	Fahrt prüfen wegen Plan?	wer=Alba Testmann; tag=17.12.2026
+fg-f3	rede	Der Plan wurde ja umgestellt, passt die Tour morgen noch, obwohl Alba dort gar nicht eingeteilt ist?	wer=Alba Testmann
+fg-f3	rede	Ich gleiche gerade ab, bei welcher Mitfahrt sitzt jemand drin, der an dem Tag laut Wochenplan nicht auf der Baustelle ist?	wer=Alba Testmann; tag=17.12.2026
+fg-f3	anders	Welche Tour passt nicht mehr zur Einteilung?	wer=Alba Testmann; tag=17.12.2026
+fg-f3	anders	Steht Alba morgen überhaupt in Musterstadt im Dienst, so dass die Mitfahrt Sinn ergibt?	ja=nein
+fg-f3	mundart	Muss mer nach der Änderung im Plan a Fahrt nomol angucke?	wer=Alba Testmann
+fg-f3	mundart	Stimmt dat noch, dat Alba morjen beim Enno mitfährt?	wer=Alba Testmann
+fg-f3	diktat	welche fahrt ist nach einer planänderung zu prüfen	wer=Alba Testmann; tag=17.12.2026
+fg-f3	diktat	arbeitet alba morgen da wo sie mitfährt	ja=nein
+fg-f3	wenigdeutsch	Alba morgen Arbeit Musterstadt oder nur Auto?	wer=Alba Testmann
+fg-f6	kurz	Unbestätigte Fahrten?	leer=ja
+fg-f6	rede	Bevor ich den Leuten Bescheid gebe, hängt noch irgendeine Tour ohne Zusage in der Luft?	leer=ja
+fg-f6	rede	Alba will wissen, ob das morgen wirklich fest ist oder nur vorgemerkt.	ja=ja
+fg-f6	anders	Wartet irgendwo eine Mitfahrt noch auf ein Okay?	leer=ja
+fg-f6	anders	Hat Ennos Tour am Donnerstag schon den Haken dran?	ja=ja
+fg-f6	mundart	Isch die Fahrt morge scho fescht?	ja=ja
+fg-f6	mundart	Gibt's noch ne Fahrt, wo keener abjenickt hat?	leer=ja
+fg-f6	diktat	welche fahrt ist noch nicht bestätigt	leer=ja
+fg-f6	diktat	ist die fahrt von linus am 14 bestätigt worden	ja=ja
+fg-f6	wenigdeutsch	Fahrt morgen sicher ja?	ja=ja
+fg-f7	kurz	Ausfallende Fahrten?	leer=ja
+fg-f7	rede	Draußen ist es glatt und ich höre Gerüchte, wurde für morgen irgendeine Tour abgesagt?	leer=ja
+fg-f7	rede	Alba macht sich schon Sorgen, findet die Mitfahrt bei Enno am Donnerstag statt?	ja=ja
+fg-f7	anders	Ist diese Woche eine Mitfahrgelegenheit gestrichen worden?	leer=ja
+fg-f7	anders	Hat ein Fahrer eine Tour abgelehnt?	leer=ja
+fg-f7	mundart	Fallt morge a Fahrt aus?	leer=ja
+fg-f7	mundart	Is dem Enno seine Tour jecancelt?	ja=nein
+fg-f7	diktat	welche fahrt fällt aus	leer=ja
+fg-f7	diktat	fährt der enno morgen trotzdem	ja=ja
+fg-f7	wenigdeutsch	Auto morgen kaputt oder nicht fahren?	leer=ja
+fg-f22	kurz	Entfernung nach Testdorf?	zahl=180
+fg-f22	rede	Ich rechne gerade die Spesen nach, wie viele Kilometer hat Linus einfach bis zum Testdorfer Bahnübergang?	zahl=180
+fg-f22	rede	Weil Alba fragt, ob sie zu Fuß gehen kann: Wie weit liegt Haus Übungsblick von der Baustelle weg?	fehlt=ja
+fg-f22	anders	Wie lange ist die einfache Strecke, wegen der bei Linus ein Zimmer im Gespräch ist?	zahl=180
+fg-f22	anders	Wie viele Kilometer sind es von der Pension Probe zum Einsatzort?	fehlt=ja
+fg-f22	mundart	Wie weit isch's für de Linus nach Testdorf nüber?	zahl=180
+fg-f22	mundart	Wie weit muss der Arvid bis Modellingen juckeln?	fehlt=ja
+fg-f22	diktat	wie weit ist es vom haus übungsblick zum gbf	fehlt=ja
+fg-f22	diktat	wie viele km hat linus nach testdorf	zahl=180
+fg-f22	wenigdeutsch	Testdorf wie weit für Linus?	zahl=180
+frei-f6	kurz	Probleme mit Fahrten?	wer=Alba Testmann
+frei-f6	rede	Ich muss gleich weg, sag mir nur, ob die Tour nach Beispielhausen bestätigt ist.	leer=ja
+frei-f6	rede	Cleo und Dario fangen dort ja an, hat eigentlich jemand eine Fahrgemeinschaft für die angelegt?	leer=ja
+frei-f6	anders	Wie kommen die Leute morgen nach Musterstadt?	wer=Enno Sandmark, Alba Testmann; zeit=05:15
+frei-f6	anders	Welche gemeinsamen Touren standen am Montag an?	wer=Linus Tannreich, Enno Sandmark
+frei-f6	mundart	Wie schaut's aus mit de Fahrte die Woch?	wer=Enno Sandmark, Linus Tannreich
+frei-f6	mundart	Is nach Modellingen wat organisiert mit Fahren?	leer=ja
+frei-f6	diktat	gibt es probleme bei den fahrten	wer=Alba Testmann
+frei-f6	diktat	ist die fahrt nach beispielhausen bestätigt	leer=ja
+frei-f6	wenigdeutsch	Fahrt Übungstal gibt es?	leer=ja
+frei-f9	kurz	Nächste Übergabe wann?	tag=18.12.2026
+frei-f9	rede	Ich will mir den Termin freihalten, wann muss als Nächstes ein Zimmer zurückgegeben werden?	tag=18.12.2026; ding=Haus Übungsblick
+frei-f9	rede	Sag an, welche Buchung sollte ich im Blick haben, weil sie vielleicht verlängert werden muss?	ding=Haus Übungsblick; tag=22.12.2026
+frei-f9	anders	Bis wann läuft Ennos Bett in Musterstadt?	tag=18.12.2026
+frei-f9	anders	Reicht der Vertrag vom Haus Übungsblick für Albas Einsatz am 21. und 22.?	ja=ja
+frei-f9	mundart	Bis wenn isch die Pension Probe für Testdorf eiplant?	tag=20.12.2026
+frei-f9	mundart	Muss ick beim Haus Übungsblick bald verlängern?	tag=22.12.2026
+frei-f9	diktat	wann ist die nächste übergabe	tag=18.12.2026
+frei-f9	diktat	welche buchung muss ich verlängern	ding=Haus Übungsblick; tag=22.12.2026
+frei-f9	wenigdeutsch	Enno Zimmer bis wann?	tag=18.12.2026
+nb-f3	kurz	Ennos Nächte Dezember?	zahl=11
+nb-f3	rede	Für die Verpflegungspauschale brauch ich das, wie viele Nächte war Linus im November in der Pension Muster?	zahl=4
+nb-f3	rede	Cleo meinte was von Hotel, haben wir bei Cleo überhaupt Übernachtungen erfasst?	leer=ja
+nb-f3	anders	Wie oft hat Enno Anfang Oktober auswärts geschlafen?	zahl=4
+nb-f3	anders	Wie lange bleibt Enno laut Belegung im Haus Übungsblick, in Nächten gerechnet?	zahl=11
+nb-f3	mundart	Wie oft hot der Linus im November auswärts gschlofe?	zahl=4
+nb-f3	mundart	Wie viel Nächte war der Sverre im November wech?	leer=ja
+nb-f3	diktat	wie viele nächte war cleo musterfeld im hotel	leer=ja
+nb-f3	diktat	wie viele nächte hatte enno im hotel beispiel	zahl=4
+nb-f3	wenigdeutsch	Linus November wie viel Nacht Hotel?	zahl=4
+nb-f5	kurz	Personen bei Enno?	zahl=2
+nb-f5	rede	Ich bestell Frühstücksbrötchen für unterwegs, wie viele sitzen morgen bei Enno im Wagen?	zahl=2
+nb-f5	rede	Weil Cleo angeblich Leute mitnimmt, wie viele sind das denn bei Cleo im Auto?	leer=ja
+nb-f5	anders	Zu wievielt waren sie am Montag mit Linus unterwegs?	zahl=2
+nb-f5	anders	War Enno am 8. Dezember allein im Fahrzeug?	ja=ja
+nb-f5	mundart	Wie vill Leit hocke morge beim Enno drin?	zahl=2
+nb-f5	mundart	Wer is bei den Linus am Montag mitjefahren?	wer=Enno Sandmark
+nb-f5	diktat	wie viele leute sitzen im auto von enno	zahl=2
+nb-f5	diktat	wie viele fahren bei cleo musterfeld mit	leer=ja
+nb-f5	wenigdeutsch	Auto Enno morgen wie viel Mensch?	zahl=2
+unt-f4	kurz	Pendelkosten Linus täglich?	betrag=108
+unt-f4	rede	Ich muss das dem Chef vorrechnen, was kostet uns ein Tag hin und zurück, wenn Linus von Testdorf jeden Tag heimfährt?	betrag=108
+unt-f4	rede	Zum Vergleichen: Was haben wir bei Linus im November für die Pension statt der Fahrerei bezahlt?	betrag=200
+unt-f4	anders	Wie viel Geld pro Kilometer setzen wir an, wenn wir das Heimfahren gegen ein Bett rechnen?	betrag=0.3
+unt-f4	anders	Lohnt sich für Arvid in Modellingen eher ein Zimmer als die tägliche Strecke?	fehlt=ja
+unt-f4	mundart	Was tät des koschte, wenn dr Linus drei Däg lang pendelt statt schlooft?	betrag=324
+unt-f4	mundart	Wat is bei Testdorf billiger, pennen oder jeden Tach gurken?	fehlt=ja
+unt-f4	diktat	was kostet testdorf mit unterkunft gegen fahrt	fehlt=ja
+unt-f4	diktat	was kostet die fahrt für linus einfach nach testdorf	betrag=54
+unt-f4	wenigdeutsch	Linus fahren ein Tag wie viel Euro?	betrag=108
+unt-f13	kurz	Vermieter Haus Übungsblick?	fehlt=ja
+unt-f13	rede	Die Heizung spinnt angeblich, wen rufe ich beim Haus in Musterstadt als Eigentümer an?	fehlt=ja
+unt-f13	rede	Ich will die offene Miete klären, an wen geht das Geld bei Haus Übungsblick eigentlich?	fehlt=ja
+unt-f13	anders	Wem gehört die Pension Probe?	fehlt=ja
+unt-f13	anders	Von wem haben wir die Wohnung Modell gemietet gehabt?	fehlt=ja
+unt-f13	mundart	Wer isch denn dr Vermieter vom Haus Übungsblick?	fehlt=ja
+unt-f13	mundart	Wie heeßt der Wirt von die Pension Probe?	fehlt=ja
+unt-f13	diktat	wer ist der vermieter von haus übungsblick	fehlt=ja
+unt-f13	diktat	habt ihr eine telefonnummer vom vermieter der pension	fehlt=ja
+unt-f13	wenigdeutsch	Chef von Haus wer?	fehlt=ja
+unt-f14	kurz	bezahlte Kaution?	fehlt=ja
+unt-f14	rede	Beim Auszug am Freitag will ich nichts verschenken, was haben wir als Sicherheit beim Haus Übungsblick hinterlegt?	fehlt=ja
+unt-f14	rede	Enno sucht gerade in den Taschen, wie viele Schlüssel haben wir für das Haus bekommen?	fehlt=ja
+unt-f14	anders	Kriegen wir bei der Wohnung Modell noch Geld zurück, das wir vorab hinterlegt hatten?	fehlt=ja
+unt-f14	anders	Wann musste Linus in der Pension Muster den Zimmerschlüssel holen?	zeit=18:00
+unt-f14	mundart	Wo isch denn dr Schlüssel für d'Pension Probe?	fehlt=ja
+unt-f14	mundart	Wie viel Kaution ham wa für die Bude jelatzt?	fehlt=ja
+unt-f14	diktat	welche kaution haben wir bezahlt	fehlt=ja
+unt-f14	diktat	wer hat den schlüssel von haus übungsblick	fehlt=ja
+unt-f14	wenigdeutsch	Geld Pfand für Haus wie viel?	fehlt=ja
+unt-f15	kurz	Was kündbar?	ding=Haus Übungsblick
+unt-f15	rede	Wir müssen sparen, bei welchem Quartier zahlen wir für ein Bett, in dem gar keiner liegt?	ding=Pension Probe
+unt-f15	rede	Ich sitze gerade am Schreiben, welche Kündigungsfrist gilt beim Haus Übungsblick?	fehlt=ja
+unt-f15	anders	Kann ich den Mietvertrag in Musterstadt zum Jahresende einfach auslaufen lassen, wann endet er?	tag=22.12.2026
+unt-f15	anders	Muss ich die Wohnung Modell noch abmelden oder ist die schon durch?	ja=nein; ding=Wohnung Modell
+unt-f15	mundart	Bis wann müsst i die Pension Probe abbstelle?	fehlt=ja
+unt-f15	mundart	Kann ick dat Haus Übungsblick rausschmeißen, wann läuft der Vertrag aus?	tag=22.12.2026
+unt-f15	diktat	welche unterkunft kann ich kündigen	ding=Haus Übungsblick
+unt-f15	diktat	ist wohnung modell schon gekündigt	ja=ja
+unt-f15	wenigdeutsch	Haus stoppen wann geht?	fehlt=ja
+unt-f16	kurz	Entfernung Pension Probe?	fehlt=ja
+unt-f16	rede	Weil Enno ohne Auto dasteht, wie weit hat er denn vom Haus Übungsblick bis zum Güterbahnhof?	fehlt=ja
+unt-f16	rede	Ich will nur zuordnen, zu welcher Baustelle gehört eigentlich die Pension Probe?	ort=Testdorf BÜ
+unt-f16	anders	Wie lange läuft man vom Bett in Testdorf bis zum Bahnübergang?	fehlt=ja
+unt-f16	anders	Welches Quartier haben wir für den Einsatz in Musterstadt?	ding=Haus Übungsblick
+unt-f16	mundart	Wie weit isch's vom Haus Übungsblick zur Baustell?	fehlt=ja
+unt-f16	mundart	Haben wa für Modellingen überhaupt ne Bude?	leer=ja
+unt-f16	diktat	wie weit ist die unterkunft von der baustelle in testdorf	fehlt=ja
+unt-f16	diktat	welche unterkunft gehört zu testdorf	ding=Pension Probe
+unt-f16	wenigdeutsch	Pension Probe für welche Baustelle?	ort=Testdorf BÜ
+unt-f17	kurz	Preis pro Nacht?	fehlt=ja
+unt-f17	rede	Der Kunde fragt nach Einzelposten, was hat Linus im November je Übernachtung gekostet?	betrag=50
+unt-f17	rede	Ich will es runterrechnen können, gibt es für die Pension Probe einen Tagessatz?	fehlt=ja
+unt-f17	anders	Was zahlen wir pro Schlafen in der Pension Muster?	betrag=50
+unt-f17	anders	Wie teuer war jede einzelne Nacht von Enno im Hotel Beispiel?	fehlt=ja
+unt-f17	mundart	Was koschtet oi Nacht in dr Pension Probe?	fehlt=ja
+unt-f17	mundart	Wat hat die Pension Muster die Nacht jekostet?	betrag=50
+unt-f17	diktat	was kostet eine nacht in der unterkunft testdorf	fehlt=ja
+unt-f17	diktat	wie viel pro nacht hatte linus im november	betrag=50
+unt-f17	wenigdeutsch	Eine Nacht Pension Muster wie viel Euro?	betrag=50
+unt-f18	kurz	Waschmaschine im Haus?	fehlt=ja
+unt-f18	rede	Enno hat einen Berg Arbeitsklamotten, kann er die im Haus Übungsblick irgendwo waschen?	fehlt=ja
+unt-f18	rede	Falls jemand spät ankommt, ab welcher Uhrzeit darf man in die Pension Probe rein?	fehlt=ja
+unt-f18	anders	Wann ist im Haus Übungsblick das letzte Mal geputzt worden?	fehlt=ja
+unt-f18	anders	Welches Bett hat Enno dort zugeteilt bekommen?	ding=B1
+unt-f18	mundart	Gibt's in der Pension Probe au WLAN?	fehlt=ja
+unt-f18	mundart	Is bei dat Haus Übungsblick ne Küche bei?	fehlt=ja
+unt-f18	diktat	hat die wohnung eine waschmaschine	fehlt=ja
+unt-f18	diktat	wann war zuletzt reinigung im haus übungsblick	fehlt=ja
+unt-f18	wenigdeutsch	Haus Parkplatz für Auto gibt?	fehlt=ja
+unt-f19	kurz	Auslastung letztes Quartal?	fehlt=ja
+unt-f19	rede	Für die Jahresauswertung, wie viele Nächte war Linus im November eigentlich nicht zu Hause?	zahl=4
+unt-f19	rede	Ich prüfe, ob sich das Haus lohnt, hat im November überhaupt jemand im Haus Übungsblick übernachtet?	leer=ja
+unt-f19	anders	Wie viele Nächte bringt die aktuelle Belegung im Dezember in Musterstadt zusammen?	zahl=11
+unt-f19	anders	Wurde die Pension Probe diese Woche auch nur eine Nacht genutzt?	ja=nein
+unt-f19	mundart	Wie vill Nächt hot mr im November im Haus Übungsblick ghet?	leer=ja
+unt-f19	mundart	Wie oft war der Enno im Oktober über Nacht wech?	zahl=4
+unt-f19	diktat	wie viele nächte war linus im november auswärts	zahl=4
+unt-f19	diktat	wie war die auslastung der unterkünfte im letzten quartal	fehlt=ja
+unt-f19	wenigdeutsch	Enno Dezember wie viel Nacht in Haus?	zahl=11
+unt-f21	kurz	Belegung aktuell?	zahl=1; ding=Haus Übungsblick
+unt-f21	rede	Sag mir doch, wie voll unsere Quartiere gerade sind, ich überlege, ob wir zu viel gemietet haben.	zahl=1; ding=Haus Übungsblick, Pension Probe
+unt-f21	rede	Wenn ich das Haus Übungsblick anschaue, wie viele von den Plätzen sind heute belegt?	zahl=1
+unt-f21	anders	Wie viele Betten bleiben in Musterstadt ungenutzt?	zahl=3
+unt-f21	anders	Liegt in der Pension Probe tatsächlich jemand, so wie geplant?	ja=nein
+unt-f21	mundart	Wie voll isch's Haus Übungsblick grad?	zahl=1
+unt-f21	mundart	Sind unsre Buden jut jefüllt oder stehn die leer?	zahl=1; ding=Pension Probe
+unt-f21	diktat	wie ist die auslastung der unterkünfte	zahl=1; ding=Haus Übungsblick
+unt-f21	diktat	ist das haus übungsblick voll	ja=nein
+unt-f21	wenigdeutsch	Haus Übungsblick wie viel Leute jetzt?	zahl=1
+unt-f23	kurz	Zimmergenossen von Enno?	leer=ja
+unt-f23	rede	Weil Enno angeblich nachts nicht schlafen kann, mit wem teilt er sich denn das Haus?	leer=ja
+unt-f23	rede	Bevor ich Alba dort einquartiere, sind da schon andere mit im Haus außer Enno?	leer=ja
+unt-f23	anders	Hat Sandmark im Haus Übungsblick Gesellschaft?	ja=nein
+unt-f23	anders	Lebt Linus zusammen mit Enno unter einem Dach?	ja=nein
+unt-f23	mundart	Mit wem haust dr Enno zämme?	leer=ja
+unt-f23	mundart	Wer pennt'n mit den Enno in eene Bude?	leer=ja
+unt-f23	diktat	wer wohnt mit enno zusammen	leer=ja
+unt-f23	diktat	teilt sich linus das zimmer mit jemand	leer=ja
+unt-f23	wenigdeutsch	Enno allein in Haus?	ja=ja
+unt-f24	kurz	Welche Pension günstiger?	fehlt=ja
+unt-f24	rede	Ich will für Testdorf sparsam buchen, ist die Pension Probe billiger als die Pension Muster?	fehlt=ja
+unt-f24	rede	Rein aus Neugier beim Rechnen, was war je Nacht teurer, Hotel Beispiel oder Pension Muster?	fehlt=ja
+unt-f24	anders	Wo schlafen die Leute für weniger Geld, in Testdorf oder in Musterstadt?	fehlt=ja
+unt-f24	anders	Gib mir die Quartiere, zu denen wir überhaupt einen Preis hinterlegt haben, mit Monatsbetrag.	ding=Haus Übungsblick; betrag=1000
+unt-f24	mundart	Wat is günstjer, dat Hotel Beispiel oder die Pension Probe?	fehlt=ja
+unt-f24	mundart	Was war billiger, d'Pension Muster oder s'Hotel Beispiel?	fehlt=ja
+unt-f24	diktat	welche pension ist günstiger	fehlt=ja
+unt-f24	diktat	was hat die pension muster insgesamt gekostet im vergleich	betrag=200
+unt-f24	wenigdeutsch	Pension billig welche?	fehlt=ja
