@@ -21,7 +21,7 @@ const gemeint = (ursache, d) => !MELDUNG.includes(ursache) || POSTEN.test(d.name
 const schichtenZahl = (ursache, dinge) => { const da = dinge.map((d) => wegVon(ursache, d.id)); return da.every(Boolean) ? new Set(da.flatMap((w) => w.schichten || [])).size : 0; };
 const args = (ursache, i = 0) => (dinge) => ({ ursache, dinge: dinge.map((d) => ({ id: d.id, ...(d.name ? { name: d.name } : {}), ...(d.tag ? { tag: d.tag } : {}), ...(wegVon(ursache, d.id, i) ? { kennung: wegVon(ursache, d.id, i).kennung } : {}) })) });
 
-const beste = (ursache) => ({ id: `${ursache}-beste-loesung`, ursache, haupt: true, einzeln: true, recht: RECHT, wissen: ERSATZ_TUER.WISSEN, porte: ERSATZ_TUER.EINSETZEN, args: args(ursache),
+const beste = (ursache) => ({ id: `${ursache}-beste-loesung`, ursache, lernwort: "die beste Lösung", haupt: true, einzeln: true, recht: RECHT, wissen: ERSATZ_TUER.WISSEN, porte: ERSATZ_TUER.EINSETZEN, args: args(ursache),
   kurz: (n, dinge) => { const w = n === 1 && wegVon(ursache, dinge[0].id); return w ? (w.namen.length === 1 ? `${w.namen[0].split(" ")[0]} einsetzen` : `${w.namen.length} einsetzen`) : "Ersatz holen"; },
   // die Tür hat gerechnet und niemanden gefunden : kein Knopf, der nichts tun kann ; « Aufgabe an … » bleibt
   passt: (d) => gemeint(ursache, d) && !grundVon(ursache, d.id),
@@ -29,7 +29,7 @@ const beste = (ursache) => ({ id: `${ursache}-beste-loesung`, ursache, haupt: tr
     const w = wegVon(ursache, dinge[0].id); return w ? `${namen(w.namen)} einsetzen` : "Beste Lösung übernehmen"; },
   wirkung: (n, dinge) => { const da = dinge.map((d) => wegVon(ursache, d.id)).filter(Boolean); if (n === 1 && da.length) return satz(da[0]);
     const wer = [...new Set(da.flatMap((w) => w.namen))]; return da.length === n && wer.length ? `${namen(wer.length > 3 ? wer : [wer.slice(0, -1).join(", "), wer.at(-1)].filter(Boolean))} ${wer.length === 1 ? "kommt" : "kommen"} in den Wochenplan und ${wer.length === 1 ? "bekommt" : "bekommen"} den Plan.${[...new Set(da.flatMap((w) => w.folgen))].filter((f) => !/^Fahrzeug /.test(f)).map((f) => ` ${f.replace(/\.$/, "")}.`).join("")}${da.some((w) => w.rest) ? " Danach fehlt dort noch jemand." : ""}` : n === 1 ? "Die beste freie Person kommt in den Wochenplan und bekommt den Plan." : "Wo jemand frei ist, kommt die beste Person in den Wochenplan und bekommt den Plan. Was offen bleibt, steht danach hier."; } });
-const andere = (ursache, i) => ({ id: `${ursache}-loesung-${i + 1}`, ursache, haupt: false, einzeln: false, nurEinzeln: true, recht: RECHT, porte: ERSATZ_TUER.EINSETZEN, args: args(ursache, i),
+const andere = (ursache, i) => ({ id: `${ursache}-loesung-${i + 1}`, ursache, lernwort: `die ${i === 1 ? "zweite" : "dritte"} Lösung`, haupt: false, einzeln: false, nurEinzeln: true, recht: RECHT, porte: ERSATZ_TUER.EINSETZEN, args: args(ursache, i),
   passt: (d) => gemeint(ursache, d) && !!wegVon(ursache, d.id, i), knopf: (n, dinge) => `Lieber ${namen(wegVon(ursache, dinge[0].id, i).namen)}`, wirkung: (n, dinge) => satz(wegVon(ursache, dinge[0].id, i)) });
 
 export const LOESUNGEN = Object.freeze(["person", "absage", ...MELDUNG].flatMap((u) => [beste(u), andere(u, 1), andere(u, 2)]).concat([beste("doppelt")]).map(Object.freeze));

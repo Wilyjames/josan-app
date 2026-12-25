@@ -10,12 +10,13 @@ import { KANAL, LOEST_SCHALTER, VERSION, URSACHEN, dingeRein, ids } from "../../
 import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js";
 import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { beweisStarten } from "../../../lib/zwilling/loesen/beweis-lauf.js";
+import { druckMerken, druckVergessen, druckZurueck, merkzettel } from "../../../lib/zwilling/loesen/gelernt-speicher.js";
 import { schrittWort } from "../../../lib/zwilling/loesen/beweis.js";
 import { erinnertLesen } from "../../../lib/zwilling/loesen/erinnern.js";
 import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 
-export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck", "loesung-nachlesen"]);
+export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck", "loesung-nachlesen", "loesung-vergessen"]);
 export const loestAn = (an = schalterAn) => { try { return an(LOEST_SCHALTER) === true; } catch { return false; } };
 const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, n) : "");
 
@@ -25,6 +26,7 @@ const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
 export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen") } = {}) {
   const BLICK = new Map();   // nr de l'appui → la relecture en cours (beweis-lauf.js, clé zwilling:dossier_1225)
+  const GEHT = new Map();   // Ursache → was beim letzten Lesen gehen konnte, und ob die Seite « Vergessen » zeigen kann (gelernt.js)
   const LAUF = new Map();   // nr de l'appui → { zurueck, getan } : le retour reste ici, la page n'en connaît que l'existence
   return async function annehmen(d, sag) {
     const nr = txt(d.nr), m = (art, x) => sag({ kanal: KANAL, v: VERSION, art, nr, ...x }), nein = (text) => m("loesung-stand", { ok: false, getan: [], nicht: [], text, namen: [], zurueck: false });
@@ -33,18 +35,21 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (d.art === "loesung-nachlesen") { const b = BLICK.get(txt(d.von)); return b ? b.neu() : undefined; }
     if (d.art === "loesung-zurueck") {
       const x = LAUF.get(txt(d.von)); if (!x) return nein("Das lässt sich von hier nicht mehr zurücknehmen."); LAUF.delete(txt(d.von));
-      const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); else { const b = BLICK.get(txt(d.von)); BLICK.delete(txt(d.von)); if (b) b.aus(); } return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
+      const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); else { druckZurueck(x.gewaehlt, w); const b = BLICK.get(txt(d.von)); BLICK.delete(txt(d.von)); if (b) b.aus(); } return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
     }
     if (!Object.hasOwn(URSACHEN, ursache) || !dinge.length) return d.art === "loesung-lesen" ? m("loesung-knoepfe", { ursache, knoepfe: [], zeilen: {} }) : nein("Diese Sache ist nicht bekannt. Es wurde nichts geändert.");
     if (d.art === "loesung-lesen") {
-      let geht = null; const zeigen = () => m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht }) }); zeigen();
+      const lernt = d.lernt === true, gelernt = lernt ? merkzettel(w) : null; let geht = null; const zeigen = () => { GEHT.set(ursache, { geht, lernt }); return m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht, gelernt }) }); }; zeigen();
       const [schon] = await Promise.all([erinnert(ursache, ids(dinge)), wissen({ ursache, dinge, wer: w }).then((neu) => { if (neu) zeigen(); }, () => {}), machbar({ ursache, dinge, wer: w }).then((g) => { if (g) { geht = g; zeigen(); } }, () => {})]);   // la page ferme la question à « loesung-schon » : il part en dernier
       return Object.keys(schon).length ? m("loesung-schon", { ursache, schon }) : undefined;
     }
+    const blick = GEHT.get(ursache) || {}, zeile = d.zeile === true;
+    if (d.art === "loesung-vergessen") { druckVergessen({ ursache, dinge, wer: w, zeile, geht: blick.geht }); return m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht: blick.geht, gelernt: merkzettel(w) }) }); }
     if (d.art === "loesung-wahl") return m("loesung-wahl-da", { wahl: await wahl({ ursache, loesung: txt(d.loesung), feld: txt(d.feld), dinge, wer: w }) });
     const takt = setInterval(() => m("loesung-laeuft", {}), TAKT);   // eine Tür kann eine Karte öffnen (Foto, Grund) : die Seite wartet, so lange jemand ausfüllt
     const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w }).finally(() => clearInterval(takt));
-    if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
+    const gewaehlt = blick.lernt && r.getan.length ? druckMerken({ ursache, loesung: txt(d.loesung), dinge, wer: w, zeile, geht: blick.geht }) : null;
+    if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan, gewaehlt }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
     m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", worte: r.worte || {}, zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
     if (!r.nachlesen) return undefined;   // la preuve arrive toute seule, après : la page n'attend rien
     const b = await beweis(r.nachlesen, (x) => m("loesung-beweis", { von: nr, stand: x.stand, satz: x.satz, schritte: x.schritte.map((s) => ({ id: s.id, da: s.da, wort: schrittWort(s) })), offen: x.offen })); if (b) { BLICK.set(nr, b); if (BLICK.size > MERKEN) BLICK.delete(BLICK.keys().next().value); } return undefined;

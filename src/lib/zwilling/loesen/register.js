@@ -5,6 +5,7 @@
 // ============================================================
 import { darfSchreiben, schreibRechteAktuell } from "../../roles.js";
 import { aufgabeFuer } from "./u-aufgabe.js";
+import { folgeNach } from "./gelernt.js";
 import { gemeintVon, jedeEinmal, seitenIds } from "./meldung.js";
 import { dingeRein, felder, loesungFehler } from "./vertrag.js";
 
@@ -41,13 +42,14 @@ export function loesungenFuer(ursache, dinge, wer, { zeile = false, geht = null 
 /** Une solution par son nom, pour ce profil ; null : inconnue, ou pas à lui. */
 export const loesungMit = (id, ursache, dinge, wer) => loesungenFuer(ursache, dinge, wer, { zeile: true }).concat(loesungenFuer(ursache, dinge, wer)).find((x) => x.loesung.id === id) || null;
 
-/** Un bouton, en mots et sans fonction : ce que l'écran montre (KNOPF du contrat). */
-export function knopfVon({ loesung: l, dinge, haupt = !!l.haupt }) {
+/** Un bouton, en mots et sans fonction : ce que l'écran montre (KNOPF du contrat). `gelernt` : pourquoi il est monté (gelernt.js). */
+export function knopfVon({ loesung: l, dinge, haupt = !!l.haupt, gelernt = "" }) {
   const n = dinge.length, f = felder(l).map((e, i) => ({ id: e.id || `f${i}`, art: e.art, wort: e.wort, vor: typeof e.vor === "function" ? e.vor(dinge) ?? "" : e.vor || "", ...(e.wahl ? { wahl: e.wahl(dinge) } : {}), quelle: !!e.quelle, ...(e.frei ? { frei: true } : {}) }));
-  return { id: l.id, knopf: l.knopf(n, dinge), kurz: (typeof l.kurz === "function" ? l.kurz(n, dinge) : l.kurz) || l.knopf(n, dinge), wirkung: l.wirkung(n, dinge), haupt: !!haupt, n, dinge: seitenIds(dinge), ...(f.length ? { eingabe: f } : {}), ...(l.bestaetigen ? { bestaetigen: typeof l.bestaetigen === "function" ? l.bestaetigen(n, dinge) : l.bestaetigen } : {}) };
+  return { id: l.id, knopf: l.knopf(n, dinge), kurz: (typeof l.kurz === "function" ? l.kurz(n, dinge) : l.kurz) || l.knopf(n, dinge), wirkung: l.wirkung(n, dinge), haupt: !!haupt, n, dinge: seitenIds(dinge), ...(gelernt ? { gelernt } : {}), ...(f.length ? { eingabe: f } : {}), ...(l.bestaetigen ? { bestaetigen: typeof l.bestaetigen === "function" ? l.bestaetigen(n, dinge) : l.bestaetigen } : {}) };
 }
-/** Tout ce qu'une fenêtre montre : { knoepfe, zeilen: { [ding.id]: [KNOPF] } }. Une ligne ne porte que ses propres gestes ; la tâche seulement si elle n'a rien d'autre. */
-export function knoepfeFuer(ursache, dinge, wer, { zeilen = true, geht = null } = {}) {
-  const l = dingeRein(dinge), je = {}; if (zeilen) for (const d of l) { const z = loesungenFuer(ursache, [d], wer, { zeile: true, geht }); je[d.id] = z.map(knopfVon); }
-  return { knoepfe: loesungenFuer(ursache, l, wer, { geht }).map(knopfVon), zeilen: je };
+/** Tout ce qu'une fenêtre montre : { knoepfe, zeilen: { [ding.id]: [KNOPF] } }. Une ligne ne porte que ses propres gestes ; la tâche seulement si elle n'a rien d'autre. `gelernt` : les choix de cette personne (gelernt.js) ; null : l'ordre du registre. */
+export function knoepfeFuer(ursache, dinge, wer, { zeilen = true, geht = null, gelernt = null } = {}) {
+  const nach = (x) => folgeNach(x, gelernt, ursache, wer);
+  const l = dingeRein(dinge), je = {}; if (zeilen) for (const d of l) { const z = loesungenFuer(ursache, [d], wer, { zeile: true, geht }); je[d.id] = nach(z).map(knopfVon); }
+  return { knoepfe: nach(loesungenFuer(ursache, l, wer, { geht })).map(knopfVon), zeilen: je };
 }
