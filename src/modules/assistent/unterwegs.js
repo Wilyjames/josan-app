@@ -250,7 +250,7 @@ const mitTag = (r, q) => (r && r.satz ? tagBleibt(r, q) : r);
 export function unterwegs(roh, o = {}, folge = false) {
   if (!folge && o.kontext && !o.kontext.drole && kontoHandelnAn()) { const M = (o.welt && o.welt.ma) || {}, q = mundart(txt(roh), { namen: [...(M.stamm || []).map((m) => txt(m && m.name)), ...((((M.weeks || []).at(-1) || {}).blocks || []).flatMap((b) => (b && b.titles) || []))].filter(Boolean) }); if (q !== txt(roh)) { const r = mitTag(unterwegsLesen(q, o, false), q); return r ? (r.satz ? { ...r, zeigt: txt(roh) } : r) : { satz: q, zeigt: txt(roh) }; } }
   if (!folge && o.kontext && o.kontext.drole === "teamleiter" && kontoHandelnAn() && !txt((((o.faden || []).at(-1) || {}).f || {}).weiter) && !SACHE_FRAGE.test(txt(roh))) {   // MA-3 25.12 : der Teamleiter spricht wie seine Leute (voll1224/teamleiter1225.js)
-    const q = mundart(txt(roh), { namen: [...maVon(o.welt).map((m) => txt(m && m.name)), ...orteIm(o.welt)].filter(Boolean) }), t = notfallJetzt(q) || beinaheUnfall(q) || (o.ordre && o.ordre(q)) ? null : teamleiterSatz(q);
+    const q = mundart(txt(roh), { namen: [...maVon(o.welt).map((m) => txt(m && m.name)), ...orteIm(o.welt)].filter(Boolean) }), t = notfallJetzt(q) || beinaheUnfall(q) ? null : teamleiterSatz(q, o.jetzt || new Date());
     if (t) return typeof t === "string" ? { satz: t, zeigt: txt(roh) } : { f: F(t.kopf, { mehr: t.mehr }) };
     if (q !== txt(roh)) { const r = unterwegsLesen(q, o, false); return r ? (r.satz ? { ...r, zeigt: txt(roh) } : r) : { satz: q, zeigt: txt(roh) }; }
   }
