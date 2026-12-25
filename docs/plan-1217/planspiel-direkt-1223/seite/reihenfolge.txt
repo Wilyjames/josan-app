@@ -85,6 +85,7 @@ teile/c5-tour.js
 loesen.js
 listen-hin.js
 dossier.js
+smart-tafel.js
 drei-plaene.js
 teile/c7-zahlen.js
 teile/c8-lesung.js
@@ -124,6 +125,7 @@ motoren-wissen.js
 ruhe.js
 motoren-vorn.js
 dossier-stadt.js
+smart-stadt.js
 empfohlen.js
 eine-antwort.js
 empfang.js

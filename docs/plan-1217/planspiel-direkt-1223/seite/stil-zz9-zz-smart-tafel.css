@@ -1,0 +1,48 @@
+/* Smart und Wily in der Stadt (LOTS-VILLE, 25.12.2026). smart-tafel.js. Knöpfe zum Lösen: stil-zz9-zz-loesen.css */
+#tafelR>.smart{display:flex;flex-direction:column;flex:none;gap:0;padding:var(--a4,16px) var(--a5,24px) var(--a5,24px)}
+.smart button{font:inherit;letter-spacing:0;cursor:pointer}
+.smart button:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px}
+.sm-tafelkopf{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:0 -8px;padding:0 8px;border:0;border-radius:var(--r1);background:none;color:var(--txt2);text-align:left}
+.sm-tafelkopf:hover{background:#ffffff08}
+.sm-tafelkopf b{font-size:14px;font-weight:600;color:var(--mint)}.sm-tafelkopf small{margin-left:10px;font-size:13px;color:var(--txt2)}
+.sm-tafelkopf .ico{width:18px;height:18px;rotate:90deg;transition:rotate .18s}.sm-tafelkopf[aria-expanded=true] .ico{rotate:-90deg}
+#tafelR>.smart.zu{padding-block:var(--a2)}
+#seite .smart>h2{margin:2px 0 0;font-size:22px;line-height:28px;font-weight:600;text-wrap:balance}
+#seite .smart>.sm-neben{margin:6px 0 0;font-size:13px;line-height:18px;color:var(--gelb)}
+#seite .smart>.sm-dann{margin:var(--a3) 0 0;font-size:14px;line-height:20px;color:var(--txt2)}
+/* ein Fall */
+.sm-fall{padding:14px 0;border-top:1px solid var(--haar)}#seite .smart>h2+.sm-fall,#seite .smart>.sm-neben+.sm-fall{margin-top:var(--a4)}
+.sm-kopf{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:start;gap:0 var(--a3);width:100%;margin:0;padding:0;border:0;background:none;color:var(--txt);text-align:left}
+.sm-kopf>i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--p3);color:var(--txt);font-size:12.5px;font-weight:600;font-style:normal;font-variant-numeric:tabular-nums}
+.sm-kopf strong{display:block;font-size:15px;line-height:24px;font-weight:600;overflow-wrap:anywhere}
+.sm-kopf small{display:block;font-size:13px;line-height:18px;color:var(--txt2)}.sm-kopf em{font-style:normal;color:var(--gelb)}
+.sm-kopf>.ico{width:18px;height:18px;margin-top:3px;color:var(--txt2)}button.sm-kopf:hover strong{color:var(--mint)}
+.smart .sm-fall .loes{gap:6px;margin:10px 0 0}#seite .smart .sm-fall .loes-w{font-size:13px;line-height:18px}
+.smart .sm-fall .loes .loes-ja{flex:1 1 100%;min-height:44px}
+.smart .sm-fall~.sm-fall .loes:not(:has(.loes-e)) .loes-ja{background:var(--p3);color:var(--mint);box-shadow:inset 0 0 0 1px #61ebc538}.smart .sm-fall~.sm-fall .loes:not(:has(.loes-e)) .loes-ja:hover{background:#1d3449}
+.smart .sm-fall .loes .loes-weg{flex:1 1 auto}
+.smart .sm-fall:not(.auf) .loes:not(.fertig):not(:has([data-do=loesungNein],[data-do^=loesungOeffnen])) :is(.loes-weg,.loes-mehr){display:none}
+.sm-andere{display:block;min-height:32px;margin:0 0 -10px;padding:0;border:0;background:none;color:var(--txt2);font-size:13px;font-weight:560}.sm-andere:hover{color:var(--txt)}
+.sm-fall:not(:has(.loes:not([hidden]) :is(.loes-weg,.loes-mehr))) .sm-andere,.sm-fall:has(.loes.fertig,[data-do=loesungNein]) .sm-andere{display:none}
+.sm-mehr{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0;border:0;border-top:1px solid var(--haar);background:none;color:var(--txt2);font-size:14px;font-weight:560;text-align:left}.sm-mehr:hover{color:var(--txt)}
+.sm-mehr .ico{width:18px;height:18px}.sm-mehr[aria-expanded] .ico{rotate:90deg}.sm-mehr[aria-expanded=true] .ico{rotate:-90deg}
+/* Wily */
+.sm-wily{margin-top:var(--a2);padding:var(--a4) 0 var(--a2);border-top:1px solid var(--haar)}.sm-mehr+.sm-wily{margin-top:0}
+#seite .sm-wily h3{display:flex;align-items:center;gap:8px;margin:0 0 var(--a3);font-size:15px;line-height:20px;font-weight:600}.sm-wily h3 .ico{width:18px;height:18px;color:var(--mint)}
+.sm-feld{position:sticky;bottom:12px;z-index:4;display:flex;align-items:center;gap:4px;margin:var(--a2) 0 var(--a3);padding:4px;border-radius:var(--r2);background:var(--p2);box-shadow:inset 0 0 0 1px #ffffff24,0 0 0 12px var(--p1)}.sm-feld>span{flex:none;display:grid;place-items:center;width:32px;color:var(--mint)}.sm-feld:focus-within{box-shadow:inset 0 0 0 2px var(--mint),0 0 0 12px var(--p1)}
+#seite .sm-feld input{flex:1 1 0;min-width:0;min-height:0;height:40px;margin:0;padding:0 4px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--txt);font:inherit;font-size:15px}#seite .sm-feld input:focus{outline:0}.sm-feld input::placeholder{color:var(--txt2);opacity:1}
+.sm-feld button{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:6px;background:none;color:var(--txt2)}.sm-feld button:hover{color:var(--txt);background:#ffffff0d}.sm-feld .sm-los{color:var(--mint)}.sm-feld .ico{width:20px;height:20px}
+.sm-fragen{display:flex;flex-direction:column;margin-top:var(--a2)}.sm-fragen[hidden],#smartAntwort[hidden]{display:none}
+#seite .sm-fragen button{display:block;min-height:34px;margin:0;padding:6px 0;box-shadow:none;border:0;background:none;color:var(--txt2);font-size:13.5px;line-height:20px;text-align:left}.sm-fragen button:hover{color:var(--txt)}
+.sm-wily #josanSagt{margin:var(--a2) 0 0;font-size:13px}.sm-wily #josanSagt:empty{display:none}
+#smartAntwort{position:relative;margin-top:var(--a4);padding-top:var(--a4);border-top:1px solid var(--haar)}#smartAntwort>.rund{position:absolute;right:-8px;top:6px}
+#smartAntwort .jofr{margin:0 36px var(--a2) 0;font-size:13px;color:var(--txt2)}#smartAntwort .sprich{padding:0;background:none;box-shadow:none;border:0}
+#smartMotoren:empty{display:none}
+#tafelR>.smart.hier{padding-bottom:0}#seite .smart.hier>h3{margin:0 0 var(--a2);font-size:15px;color:var(--mint)}.smart.hier>h3 small{margin-left:8px;color:var(--txt2);font-weight:400}
+@media(max-width:760px){
+#tafelR>.smart{padding:0 var(--rand,16px) var(--a5)}
+.sm-andere,#seite .sm-fragen button{min-height:44px}.sm-feld button{width:44px;height:44px}#seite .sm-feld input{height:44px;font-size:16px}.sm-feld{position:static;box-shadow:inset 0 0 0 1px #ffffff24}.smart .sm-fall .loes .loes-ja{min-height:48px}
+#seite .smart>h2{font-size:20px;line-height:26px}
+}
+#smartAntwort .jol p{margin:0 0 var(--a2)}#smartAntwort .jol :is(b,small){display:block}
+.sm-wily{scroll-margin-top:72px}@media(min-width:761px){.sm-wily{scroll-margin-top:0}}

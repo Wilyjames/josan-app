@@ -7,7 +7,7 @@
 const DOSSIER = (() => {
   const MODI = ['jetzt', 'verlauf', 'simulation', 'vorschau'], WORT = { jetzt: 'Jetzt', verlauf: 'Verlauf', simulation: 'Simulation', vorschau: 'Vorschau' }, WOHER = { smart: 'Smart', assistent: 'Wily', wily: 'Wily', start: 'Start', wochenplan: 'Wochenplan' };
   const L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const D = () => S.dos || null, jetzt = () => { const d = D(); if (!d) return null; const { auf, spaet, re, machbar, ...r } = d; return { ...r, modus: MODI[S.modus] || 'jetzt' }; };
+  const D = () => S.dos || null, jetzt = () => { const d = D(); if (!d) return null; const { auf, spaet, re, machbar, hier, ...r } = d; return { ...r, modus: MODI[S.modus] || 'jetzt' }; };
   /* Die Kennung der App → die Nummer der Seite. Nur offene Dinge haben eine (Bauer „loesen“ der App) */
   const nrVon = id => { const q = ZUSATZ && ZUSATZ.loesen; if (!q || !id) return -1; const w = String(id); if (typeof LOHND !== 'undefined' && /^lohnschritt:/.test(w)) { const s = [...LOHND].find(x => 'lohnschritt:' + x[1] === w); if (s) return s[0]; } for (const k in q.i) if (q.i[k] === w || (Array.isArray(q.i[k]) && q.i[k].includes(w))) return +k; for (const k in q.a || {}) if (L(q.a[k]).includes(w)) return nrVon(k === w ? '' : k); return -1; };
   const posten = () => L(D().dinge).map((x, i) => ({ ...x, i, nr: nrVon(x.id) })), an = l => l.filter(x => x.gewaehlt !== false);
@@ -23,7 +23,7 @@ const DOSSIER = (() => {
   const einName = (d, l) => (l.length === 1 && /^(?:[2-9]|\d\d+) \S/.test(d.titel) ? (l[0].nr >= 0 ? OBJ[l[0].nr].n : l[0].name ? rein(l[0].name) : '') : '');
   /* ---------- Die Tafel ---------- */
   function kopf(d, l) {
-    const z = d.zurueck, w = z && (WOHER[z.reiter] ? z.reiter : z.view), t = tage(an(l).length ? an(l) : l);
+    const z = d.zurueck, w = d.hier ? 'smart' : z && (WOHER[z.reiter] ? z.reiter : z.view), t = tage(an(l).length ? an(l) : l);
     return `<div class="do-kopf"><div class="split">${w ? `<button class="mini" data-do="dosZurueck">${ico('back')}Zurück zu ${WOHER[w] || 'deinem Bildschirm'}</button>` : '<span></span>'}<button class="rund" data-do="dosZu" aria-label="Fall schließen">${ico('close')}</button></div>
       <h2>${einName(d, l) || rein(d.titel)}</h2><p class="do-wo">${d.ort || orte(l) ? `<span class="do-ort">${d.ort ? rein(d.ort) : orte(l)}</span>` : ''}${t ? `<span class="do-tag">${t}</span>` : ''}<span class="do-modus">${WORT[MODI[S.modus]]}</span></p></div>`;
   }
@@ -74,9 +74,9 @@ const DOSSIER = (() => {
   function loes(l) {
     if ((beweis(l) || {}).ok) return '';   /* nachgelesen und gelöst: kein Knopf ruft noch einmal */
     if (S.modus !== 0) return `<div class="do-loes">${kn('dosJetzt', 'Zurück zu Jetzt und lösen', 'live')}</div>`;
-    const w = an(l).filter(x => x.nr >= 0); const roh = rohVon(l), nichts = `<p class="do-leer">In der Lesung von ${stand()} Uhr steht dazu nichts Offenes. Ob es gelöst ist, zeigt der Bildschirm, aus dem der Fall kommt.</p>`; if (!l.some(x => x.nr >= 0 || x.name || spaeter(x))) return `<div class="do-loes">${nichts}</div>`;   /* nicht gefunden ist kein Beweis */ if (!w.length && !roh.length) return '<div class="do-loes"><p class="kleinp">Wähle oben, was gelöst werden soll.</p></div>';
+    const w = an(l).filter(x => x.nr >= 0); const roh = rohVon(l), nichts = `<p class="do-leer">In der Lesung von ${stand()} Uhr steht dazu nichts Offenes. Ob es gelöst ist, zeigt der Bildschirm, aus dem der Fall kommt.</p>`; const ist = u => LOESEN.bleibt(an(l).map(x => x.id), u); if (!l.some(x => x.nr >= 0 || x.name || spaeter(x))) return `<div class="do-loes">${ist([]) || nichts}</div>`;   /* nicht gefunden ist kein Beweis */ if (!w.length && !roh.length) return '<div class="do-loes"><p class="kleinp">Wähle oben, was gelöst werden soll.</p></div>';
     const G = gruppen(l), a = D().art; if (roh.length && !G.has(a)) G.set(a, []); const g = [...G].map(([u, n]) => [u, n, LOESEN.zone(u, n, null, u === a ? roh : [])]).filter(q => q[2]);
-    return `<div class="do-loes"><div data-re="best">${bestT(l)}</div>${g.map(([u, n, z]) => `<div class="do-grp">${g.length > 1 ? `<h3>${STAU.U[u][0]} <small>${n.length + (u === a ? roh.length : 0)}</small></h3>` : ''}${z}</div>`).join('') || '<p class="kleinp">Für diese Sache gibt es hier noch keinen Knopf.</p>'}${roh.length && !w.length ? nichts : ''}${DREIP.da() && plan() ? kn('dreiPlaene', 'Plan A, B und C vergleichen', 'next', 'neben do-drei') : ''}</div>`;
+    const war = ist(g.map(q => q[0])); return `<div class="do-loes">${war}<div data-re="best">${bestT(l)}</div>${g.map(([u, n, z]) => `<div class="do-grp">${g.length > 1 || war ? `<h3>${STAU.U[u][0]} <small>${n.length + (u === a ? roh.length : 0)}</small></h3>` : ''}${z}</div>`).join('') || '<p class="kleinp">Für diese Sache gibt es hier noch keinen Knopf.</p>'}${roh.length && !w.length && !war ? nichts : ''}${DREIP.da() && plan() ? kn('dreiPlaene', 'Plan A, B und C vergleichen', 'next', 'neben do-drei') : ''}</div>`;
   }
   /* Bis wann das noch geht, wer es gerade hat, und was nachgelesen ist (dossier1225.js: frist, liegtBei, beweis). Ohne Angabe steht nichts da. „Geprüft“ nur, wenn JEDE gewählte Sache nachgelesen ist */
   const DIENST = { chefin: 'der Geschäftsführung', projektmanager: 'Projektmanagement', einsatzleiter: 'der Einsatzleitung', teamleiter: 'der Teamleitung', lnb: 'LN-Management', lohn: 'der Lohnbuchhaltung', statistiker: 'Statistik', verwaltung: 'der Verwaltung', qm: 'QM', fuhrpark: 'Fuhrpark', fahrgemeinschaft: 'Fahrgemeinschaft', unterkunft: 'Unterkunft', material: 'Materialwirtschaft', kraftstoff: 'Kraftstoff', admin: 'dem Administrator' };
@@ -107,7 +107,7 @@ const DOSSIER = (() => {
     if (spaet) { S.haus = ''; if (S.modus !== 0) modus(0); malen({ alles: true, oben: true }); return true; }
     if ((m < 0 ? 0 : m) !== S.modus) { S.haus = ''; modus(m < 0 ? 0 : m); } hin(); malen({ alles: true, oben: true }); return true;
   }
-  const zu = () => { S.dos = null; malen({ alles: true, oben: true }); };
+  const zu = () => { if (D() && D().hier) { S.haus = ''; S.ueb = 1; } S.dos = null; dispatchEvent(new Event('smart-tafel')); malen({ alles: true, oben: true }); };
   Object.assign(ACT, {
     /* aus der Probe zurück: derselbe Fall, jetzt mit seinem Knopf */
     dosJetzt: () => { modus(0); D().spaet = false; hin(); malen({ alles: true, oben: true }); },
@@ -115,7 +115,7 @@ const DOSSIER = (() => {
     dosZu: zu, dosFinden: () => { D().spaet = false; hin(); malen({ alles: true, oben: true }); },
     dosWahl: n => { const x = D().dinge[n]; if (x) { x.gewaehlt = x.gewaehlt === false; fach(); malen(); const b = document.querySelector(`[data-do="dosWahl:${n}"]`); if (b) b.focus(); } }, dosDing: n => { act('dingX:' + n); D().auf = S.haus; malen({ alles: true }); },
     dosWily: () => { const d = D(); if (typeof JOSAN !== 'undefined') JOSAN.schicken(d.ort || wilyT() !== 'Was fehlt hier noch?' ? wilyT() : `Was fehlt noch: ${d.titel}?`); },
-    dosZurueck: () => { const d = jetzt(); if (window.parent !== window) parent.postMessage({ kanal: 'josan-planspiel', v: 1, art: 'dossier-zurueck', dossier: d }, location.origin); },
+    dosZurueck: () => { if (D().hier) return zu();   /* aus der Tafel Smart der Stadt: dorthin zurück */ const d = jetzt(); if (window.parent !== window) parent.postMessage({ kanal: 'josan-planspiel', v: 1, art: 'dossier-zurueck', dossier: d }, location.origin); },
   });
   /* Die Wahl geht ins gemeinsame Fach (dossierSpeicher1225.js): Die drei Pläne, Smart und Wily lesen sie dort */
   const fach = () => { try { const k = 'josan-dossier-1225', r = JSON.parse(sessionStorage.getItem(k) || 'null'); if (!r || !r.d || r.d.id !== D().id) return; const w = new Map(D().dinge.map(x => [x.id, x.gewaehlt !== false])); r.d.dinge.forEach(x => { if (w.has(x.id)) x.gewaehlt = w.get(x.id); }); sessionStorage.setItem(k, JSON.stringify(r)); } catch (e) { /* ohne Fach geht die Wahl mit „Zurück“ mit */ } };
