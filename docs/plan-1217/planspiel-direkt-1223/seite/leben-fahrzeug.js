@@ -17,6 +17,7 @@ LEBENTEIL(L => {
   const VER = new WeakMap(), verlauf = (c, n, bau) => { let m = VER.get(c); if (!m) VER.set(c, m = {}); return m[n] || (m[n] = bau(c)); };
   /* der Kegel als kleines Bild, Punkt für Punkt gerechnet: weiche Ränder ohne Filter (Safari kennt keinen) ; 9,6 m lang, 6 m breit */
   let KEGEL = null; const kegel = () => { if (KEGEL) return KEGEL; const w = 144, h = 90, q = L.blatt(w, h), g = q.getContext('2d'), d = g.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let e = 0; const v = (x + .5) / 15, r = (y + .5 - 45) / 15; for (const s of [-.6, .6]) { const b = .16 + v * .27; e += Math.exp(-Math.pow((r - s * (1 + v * .05)) / b, 2) * 1.5) * Math.exp(-v / 3.1) * sanft(v / .25) * sanft((9.6 - v) / 3.5); } const i = (y * w + x) * 4; d.data[i] = 255; d.data[i + 1] = 230; d.data[i + 2] = 182; d.data[i + 3] = klemm(e * .62) * 255; } g.putImageData(d, 0, 0); return (KEGEL = q); };
+  L.warm = c => { c.drawImage(kegel(), 0, 0, 1, 1); c.clearRect(0, 0, 1, 1); };   /* einmal am Anfang, damit später kein Bild darauf wartet */
   const imBoden = (c, R, f) => { c.save(); c.transform(R.vx, R.vy, R.rx, R.ry, R.x, R.y); f(); c.restore(); };
   L.scheinwerfer = (c, z, Li) => {
     const F = FORM[z.art]; if (!F || Li.nacht < .03 || z.licht === 0) return; const R = L.rahmen(z.x, z.y, z.blick, L.MASS[z.art] * z.sz), v = F.P[8][0]; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= Li.nacht * (z.licht == null ? 1 : z.licht);
