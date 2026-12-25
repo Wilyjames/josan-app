@@ -44,7 +44,20 @@ export function schonAusgefallen(welt, jetzt, bis = Infinity) {
 export function vorschlagen(eingang, { merk = null } = {}) {
   const w = wocheHolen(eingang, merk);
   if (!w.gelesen) return { gelesen: false, grund: w.grund, optionen: [] };
-  const r = rechnen(eingang, schonAusgefallen(w.welt, w.jetzt, w.bis), { umfang: "alle", merk });
+  return mitUeberblick(rechnen(eingang, schonAusgefallen(w.welt, w.jetzt, w.bis), { umfang: "alle", merk }));
+}
+/**
+ * M.4 bis (25.12.2026) : dasselbe für eine KOMMENDE Woche. Gerechnet wird, als wäre es ihr Montag, 0 Uhr ; der Sonntag davor und der Montag danach zählen für die Ruhezeit,
+ * ihre offenen Schichten sucht dieser Lauf nicht (`nurBild`) : « Plan senden » sendet nur diese Woche. `montag` : JJJJ-MM-TT ; nicht nach heute → die laufende Woche, wie immer.
+ */
+export function vorschlagenFuer(eingang, montag, { merk = null } = {}) {
+  const E = eingang || {};
+  if (!montag || !E.heute || montag <= E.heute) return vorschlagen(eingang, { merk });
+  const F = { ...E, heute: montag, jetzt: berlinMinuten(montag, "00:00") }, w = wocheHolen(F, merk);
+  if (!w.gelesen) return { gelesen: false, grund: w.grund, optionen: [] };
+  return mitUeberblick(rechnen(F, schonAusgefallen(w.welt, w.jetzt, w.bis).filter((e) => e.von >= montag), { umfang: "alle", nurBild: true, merk }));
+}
+function mitUeberblick(r) {
   if (!r.gelesen) return r;
   const o = r.optionen[0], offen = r.lage.danach.minutenOffen;
   // les heures sont dites une fois, par SIMKERN (le même compte que la semaine) : des raisons d’OPTIMUM on garde la comparaison
