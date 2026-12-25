@@ -54,7 +54,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
   const unreadTopic=(t)=>msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)===t).length;
   const lastOf=(id)=>msgs.filter(x=>x.maId===id&&visF(x)).reduce((a,b)=>(!a||String(b.ts)>String(a.ts))?b:a,undefined);
   const list=sortiereChatListe(mas
-    .filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase()))
+    .filter(m=>!q||String(m.name||"").toLowerCase().includes(q.toLowerCase()))
     .map(m=>({m,u:unreadOf(m.id),last:lastOf(m.id)}))
     .filter(x=>!fTopic||x.last)
     );   // Inhaber 04.11 : wer Nachrichten hat, steht oben (chatListe.js)

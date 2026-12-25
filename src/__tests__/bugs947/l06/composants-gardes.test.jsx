@@ -149,7 +149,7 @@ describe("S172-3 / S172-8 · MaterialVerfolgung — le droit, et un clic", () =>
 
   it("S173-1 / S173-2 · le toast ne promet que ce qui a eu lieu", () => {
     expect(VERFOLGUNG).toMatch(/if \(!ziele\.length \|\| rest > 0\)/);
-    expect(VERFOLGUNG, "et seulement sinon, le succes").toMatch(/else \{ toast && toast\("✓ "/);
+    expect(VERFOLGUNG, "et seulement sinon, le succes").toMatch(/else \{ toast && toast\("✓ " [^\n]*; folgeTun\(fo\); \}/);   // 25.12. : la suite (folgeTun) part avec le succès, jamais sans lui
   });
 
   it("S173-3 / S173-4 · les deux suppressions disent leur refus", () => {

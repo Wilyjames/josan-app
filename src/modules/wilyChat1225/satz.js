@@ -28,15 +28,25 @@ export function mitTag(satz, am, jetzt = new Date()) {
 }
 const genannt = (t, namen) => { const voll = L(namen).filter((n) => new RegExp(`${VOR}${wort(n)}${RAND}`, "iu").test(t)); if (voll.length) return voll; return L(namen).filter((n) => { const v = txt(n).split(" ")[0]; return v.length > 2 && new RegExp(`${VOR}${wort(v)}${RAND}`, "u").test(t) && L(namen).filter((x) => txt(x).split(" ")[0] === v).length === 1; }); };
 const zuletzt = (vorher, namen) => { for (const m of [...L(vorher)].reverse()) { const l = genannt(txt(m.text), namen); if (l.length === 1) return l[0]; if (l.length) return null; } return null; };   // zwei Namen in derselben Nachricht : niemand rät, wer gemeint ist
+/** Ein Mitarbeiter fragt ohne « ich » : « Wo ist der Treffpunkt? », « Wann ist morgen Beginn? ». Er meint seinen. Vier Arten, je eine Fassung, die Wily für genau diese Person beantwortet (in der App gehört, 25.12.2026) ; alles andere bleibt stehen. */
+const SEINS = [[/treffpunkt|abfahrt|einstieg|fahrer|mitfahr|(?:wer|wem)\s+fährt|(?:wer|wem)\s+fahren|(?:wer|holt)\s.*\babholt?/iu, "Mit wem fährt"], [/(?:welche[nrs]?|was für ein(?:en)?|wo ist (?:das|mein))\s+(?:firmen)?(?:auto|fahrzeug|wagen)(?!\p{L})/iu, "Welches Auto hat"], [/hotel|unterkunft|pension|zimmer|schlafen|übernacht/iu, "Wo schläft"], [/beginn|anfang|fangen|feierabend|schicht|baustelle|einsatz|arbeit|uhrzeit|(?:wie\s?viel|welche)\s+uhr|wann\s+(?:morgen|geht|müssen)/iu, "Wann arbeitet"]];
+const ZEIT = new RegExp(`${VOR}((?:am\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?)|heute|übermorgen|morgen|(?:diese|nächste|kommende)\\s+woche)${RAND}`, "giu");
+export function fuerWen(satz, name, W = {}) {
+  const t = txt(satz); if (!name || !/^(?:und\s+)?(?:w(?:o|ann|er|em|elche\p{L}*|as|ohin|ie)|um|mit|in|ab|auf)(?!\p{L})/iu.test(t) || /[.!?].*\p{L}/u.test(t.replace(/\d+\.(?:\d+\.?)*/gu, "")) || t.split(" ").length > 12) return satz;
+  if (/(^|[^\p{L}])(?:frei\p{L}*|alle\p{L}*|andere\p{L}*|ihr|euch|du|dir|dich|sie|er|ihm|ihn|viele|jede\p{L}*|kein\p{L}*|gibt)(?=$|[^\p{L}])/iu.test(t) || genannt(t, W.personen).length || genannt(t, W.baustellen).length) return satz;
+  const art = SEINS.find(([re]) => re.test(t)), z = [...t.matchAll(ZEIT)].map((m) => m[2]); if (!art || z.length > 1) return satz;
+  return `${art[1]} ${name}${z[0] ? ` ${/^(?:\d|\p{L}+tag$|mittwoch$)/iu.test(z[0]) ? `am ${z[0]}` : z[0]}` : ""}?`;
+}
 /**
  * @param q { text, von, am, mein, vorher: [{ text, von, am }], woerter, jetzt } — `vorher` : die Nachrichten davor, die älteste zuerst
  * @returns { satz, dazu: [Wort] } | null (nichts zu lesen) ; `dazu` : was aus dem Verlauf kam, damit man es sieht
  */
-export function satzAusNachricht({ text, von = "", am = null, mein = false, vorher = [], woerter = null, jetzt = new Date() } = {}) {
+export function satzAusNachricht({ text, von = "", am = null, mein = false, vorher = [], woerter = null, jetzt = new Date(), mitarbeiter = "" } = {}) {
   let s = txt(String(text || "").replace(/^↪\s*Weitergeleitet\s*/u, "").replace(/\*(\S[^*]*)\*/gu, "$1").replace(/([^\s.!?,:;])\s*\n+\s*/gu, "$1. ")), alt; do { alt = s; s = s.replace(GRUSS, ""); } while (s !== alt); if (s.length < 3) return null;
   s = mitTag(s, am, jetzt); if (!mein) s = andereSicht(s, txt(von)); const W = woerter || {}, dazu = [], davor = L(vorher).slice(-10);
   if (/(^|[^\p{L}])(?:er|ihn|ihm)(?=$|[^\p{L}])/iu.test(s) && !genannt(s, W.personen).length) { const n = zuletzt(davor, W.personen); if (n) { s = s.replace(/(^|[^\p{L}])(?:er|ihn|ihm)(?=$|[^\p{L}])/iu, `$1${n}`); dazu.push(n); } }
   if (/(^|[^\p{L}])(?:dort|dorthin|dahin)(?=$|[^\p{L}])/iu.test(s) && !genannt(s, W.baustellen).length) { const n = zuletzt(davor, W.baustellen); if (n) { s = s.replace(/(^|[^\p{L}])(dort|dorthin|dahin)(?=$|[^\p{L}])/iu, (_, v, d) => `${v}${/hin$/iu.test(d) ? "nach" : "in"} ${n}`); dazu.push(n); } }
+  s = fuerWen(s, mein ? "" : txt(mitarbeiter), W);
   return { satz: s.length > 400 ? s.slice(0, 400).replace(/\s+\S*$/u, "") : s, dazu };
 }
 

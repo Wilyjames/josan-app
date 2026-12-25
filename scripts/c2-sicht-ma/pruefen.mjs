@@ -64,6 +64,8 @@ export const HINTER_TUER = Object.freeze({
   "src/modules/planspiel1215/host/plan1222/hand/fenster.js": [['import("../../../../planspielFassung/geste/GesteEmpfang.jsx")', 1], ['import("../../../../planspielFassung/regeln/EinstellenEmpfang.jsx")', 1], ['import("../../../../planspielFassung/stopp/StoppEmpfang.jsx")', 1], ['import("../../../../planspielFassung/antwort/AntwortEmpfang.jsx")', 1], ['import("../../../../planspielFassung/projekt/ProjektEmpfang.jsx")', 1], ['import("../../../../planspielFassung/fahrt/FahrtEmpfang.jsx")', 1], ['import("../../../../planspielFassung/vorlieben/VorliebenEmpfang.jsx")', 1], ['import("../../../../planspielFassung/loesen/LoesenEmpfang.jsx")', 1], ['import("../../../../planspielFassung/team/TeamEmpfang.jsx")', 1], ['import("../../../../zielPlan1224/stadt/DreiPlaeneEmpfang.jsx")', 1]],
   // 24.12 (JUMEAU-2) : « Schon getan » lit les marques des signaux (droit « plan ») ; jamais pour le profil mitarbeiter
   "src/modules/signale1216/anbindung.js": [['import("../v2/anschluss/SignalMarken.jsx")', 1]],
+  // 25.12 (FONCTIONS-1, zwilling:angekuendigt_1225) : « Angekündigt » dans la cloche ; NotificationBell.jsx ne la monte que pour un compte du bureau (who.art === "dispo"), prouvé dans inventar.test.mjs
+  "src/modules/notifications/components/GlockeAngekuendigt.jsx": [['import("../../zwillingNeu/mein/Angekuendigt1225.jsx")', 1]],
 });
 
 // ── Motifs relevés ───────────────────────────────────────────────────────────────────────────────────────────────
