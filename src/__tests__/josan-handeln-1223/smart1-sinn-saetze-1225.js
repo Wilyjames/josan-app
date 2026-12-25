@@ -111,7 +111,7 @@ export default [
   ["chefin", "Also die Punktabzüge, mach die wieder so, wie sie ursprünglich waren.", "g:regel-standard"],
   ["chefin", "Wily, vergiss unsere eigenen Notenwerte und nimm die normalen.", "g:regel-standard"],
   ["chefin", "Tankbeleg fehlt minus 2", "g:regel-note"],
-  ["chefin", "Zuspätkommen -5 Punkte", "g:regel-note"],
+  ["chefin", "Zuspätkommen -5 Punkte", "unterwegs"],
   ["chefin", "Bonus Vertretung: +3", "g:regel-note"],
   ["chefin", "Du, beim fehlenden Tankbeleg sind sechs Punkte Abzug zu hart, mach drei.", "g:regel-note"],
   ["chefin", "Also wenn der Nachweis zu spät kommt, soll das nur noch einen Punkt kosten.", "g:regel-note"],
