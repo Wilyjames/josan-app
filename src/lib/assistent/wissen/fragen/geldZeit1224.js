@@ -12,10 +12,17 @@ const text = (f) => flach(f.suite ? `${f.vorText || ""} ${f.text || ""}` : f.roh
 const dieser = (f) => f.zeit.heute.slice(0, 7), davor = (mk) => { const [j, m] = mk.split("-").map(Number); return m === 1 ? `${j - 1}-12` : `${j}-${String(m - 1).padStart(2, "0")}`; };
 const monat = (mk) => ({ art: "monat", anker: `${mk}-15`, key: `monat:${mk}` }), woche = (montag) => ({ art: "woche", anker: montag, key: `woche:${montag}` });
 
+const ARBEIT = /\b(lohnkosten|arbeitskosten|personalkosten)\b/, KURVE = /\b(kurve\w*|diagramm\w*|entwickl\w*|entwickel\w*|(?:je|pro|jeden) monat|monatlich\w*|monat fur monat)\b/;
+/** « Lohnkosten je Monat » : der Januar bis heute, oder das genannte Jahr ; höchstens zwölf Monate. */
+function monate(z) { const j = Number(((/^(\d{4})/.exec(z.genannt === "jahr" && (z.jahr || z.von) ? String(z.jahr || z.von) : "") || [])[1]) || z.heute.slice(0, 4)), letzter = String(j) === z.heute.slice(0, 4) ? Number(z.heute.slice(5, 7)) : 12; return Array.from({ length: letzter }, (_, i) => monat(`${j}-${String(i + 1).padStart(2, "0")}`)); }
+/** Alle Zeiträume, die der Satz braucht : einer, zwei oder die Monate der Kurve. */
+export const zeitenVon = (g) => (g.kurve ? g.kurve : [g.neu, g.alt].filter(Boolean));
 /** → { was: « gewinn », « kosten » oder « umsatz », je: nach Baustellen gefragt, neu, alt } ; `alt` nur, wenn verglichen wird. */
 export function geldZeit(f) {
   const t = text(f), z = f.zeit, warum = WARUM.test(t), vergleich = (WENIGER.test(t) || MEHR.test(t)) && GEGEN.test(t) || /\bvergleich/.test(t);
   const was = /\b(gewinn\w*|marge|ergebnis|verlust\w*|verlier\w*|miese\w*|minus|plus|benefice|profit|bleibt|kar|zysk\w*|castig\w*)\b/.test(t) || (/\bverdien/.test(t) && warum) ? "gewinn" : /\b(umsatz\w*|erlos\w*|verdien\w*|eingenommen|einnahmen|chiffre|revenue|turnover|ciro|obrot\w*|cifra)\b|\bgeld\b.*\brein/.test(t) ? "umsatz" : /kost|ausgab|ausgegeben|teurer|cout|cost|maliyet|mal ol|koszt/.test(t) ? "kosten" : "gewinn";
+  if (KURVE.test(t) && !z.monate.length && !["woche", "monat", "tag"].includes(z.genannt)) { const l = monate(z); return { was: ARBEIT.test(t) ? "arbeit" : was, je: false, warum: false, verlust: false, kurve: l, neu: l[l.length - 1] }; }
+  if (ARBEIT.test(t)) { const mk = z.genannt === "monat" ? z.monat : dieser(f); return { was: "arbeit", je: false, warum: false, verlust: false, neu: z.genannt === "woche" ? woche(z.woche.montag) : monat(mk) }; }
   const verlust = /\b(verlust\w*|miese\w*)\b/.test(t) && !/\bgewinn/.test(t);
   const je = /\b(welche[rsnm]? baustellen?|wo|quels? chantiers?|which sites?|hangi santiye|ktora budowa|care santier)\b/.test(t) && !warum;
   const wochen = z.genannt === "woche" || (!z.genannt && WOCHE.test(t) && !z.monate.length), eins = wochen ? woche : monat, zurueck = wochen ? (x) => berlinTagPlus(x, -7) : davor;
@@ -27,7 +34,7 @@ export function geldZeit(f) {
   if (vergleich && genannt && genannt < aktuell && new RegExp(`\\b(als|gegenuber|gegen|qu en|que|than|gore|niz|decat|fata de)\\b(?!.*\\bals\\b.*\\bals\\b)`).test(t)) return { was, je, warum, verlust, neu: eins(aktuell), alt: eins(genannt) };
   const neu = genannt || aktuell; return { was, je, warum, verlust, neu: eins(neu), ...(vergleich || warum ? { alt: eins(zurueck(neu)) } : {}) };
 }
-export const geldSchluessel = (f) => { const g = geldZeit(f); return [g.neu, g.alt].filter(Boolean).map((p) => p.key).join(","); };
+export const geldSchluessel = (f) => { const g = geldZeit(f); return zeitenVon(g).map((p) => p.key).join(","); };
 
 const JAHR = new Set(["wi-f1", "wi-f2", "wi-f8"]);
 /** Marge, Umsatz und Kosten rechnen über Jahre oder ohne Löhne ; sagt der Satz eine Woche, einen Monat oder einen Vergleich, gilt der Zeitraum. */

@@ -49,7 +49,7 @@ import { auftragAusfuehren, rueckgaengigAusfuehren, gefallenerSchritt, laufOffen
 // ouvre le brouillon du Planungsassistent, une seule vérité, deux entrées.
 import { planSatz } from "../../../lib/planung/planSatz.js";
 import { satzAblegen } from "../../../lib/planung/satzPost.js";
-import { mitWoher } from "../woher.js"; import { auftragWeiter } from "../auftragWeiter1225.js"; import Herkunft from "../../smart/components/Herkunft.jsx";   // JA3 (12.11) : « Woher? » sur chaque chiffre, interrupteur josan.woher (AUS = comme avant)
+import { mitWoher } from "../woher.js"; import { auftragWeiter, mitWeg } from "../auftragWeiter1225.js"; import Herkunft from "../../smart/components/Herkunft.jsx";   // JA3 (12.11) : « Woher? » sur chaque chiffre, interrupteur josan.woher (AUS = comme avant)
 import { formulieren } from "../../../lib/assistent/formulierung.js"; import { namenDavor, namenDerWelt } from "../namenDavor.js"; import { ohneAnrede, rufNamen } from "../../../lib/assistent/anrede1224.js"; import { gehoertRichten } from "../../../lib/assistent/gehoert1225.js";
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
 // SMART-JA09 (12.11.2026, josan.ma_heute, AUS = prod) — l'onglet Heute du Mitarbeiter : Josan parle le premier, quatre exemples, le vers du jour.
@@ -527,7 +527,7 @@ export default function AssistentFrage({
       if (!ersetzt) { setText(""); setReiter("gespraech"); }
       // SMART JA5 : le brouillon, ses contrôles et sa ligne « wartet auf Ja » (AUS : aucun appel, le befehl reste tel quel).
       const nachLesen = (b2) => {
-        b2 = gewacht([q, kiSatz && kiSatz.frage, zeigt && !/^(?:nein|nee|nö|nicht|sondern|doch|lieber|besser|ja)\b/iu.test(zeigt) ? zeigt : null], b2 || befehl, { welt: w0, jetzt: jetzt || new Date() }); if (b2 === befehl) return; if (b2.antwort) { fadenSetzen(eintragB.id, { befehl: undefined, stand: undefined, e: { erkannt: true, frage: null, verstanden: [] }, f: b2.antwort }); merken(q, b2.antwort, eintragB.zeit); return; }   // un calcul (voll1224/rechnen.js) : la réponse prend la place de la carte
+        b2 = gewacht([q, kiSatz && kiSatz.frage, zeigt && !/^(?:nein|nee|nö|nicht|sondern|doch|lieber|besser|ja)\b/iu.test(zeigt) ? zeigt : null], b2 || befehl, { welt: w0, jetzt: jetzt || new Date() }); if (b2 === befehl) return; if (b2.antwort) { b2 = { ...b2, antwort: mitWeg(q, b2.antwort, { kontext, jetzt: jetzt || new Date() }) }; fadenSetzen(eintragB.id, { befehl: undefined, stand: undefined, e: { erkannt: true, frage: null, verstanden: [] }, f: b2.antwort }); merken(q, b2.antwort, eintragB.zeit); return; }   // un calcul (voll1224/rechnen.js) : la réponse prend la place de la carte
         const eid = entwurfId ? entwurfId : b2.auftrag && !b2.blockiert && !vorbereitung && !((b2.gruppe || b2.buero) && /:vorbereitet$/.test(b2.auftrag.id)) ? entwurfMerken(sp, b2, { akteur: akteurJetzt(), frage: q }) : null;
         if (sofort) b2 = aufGezeigte(sofort, b2, w0); fadenSetzen(eintragB.id, { befehl: b2, entwurfId: eid }); if (sofort && !b2.blockiert && nurGezeigt(sofort, b2, w0)) befehlJa({ ...eintragB, befehl: b2, entwurfId: eid });   // MA-1 : « Soll ich das Büro fragen? Ja » ist schon das Ja
         if (gross) setAuftraege(auftraegeLesen(sp));

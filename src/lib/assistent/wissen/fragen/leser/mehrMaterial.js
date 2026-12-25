@@ -18,6 +18,8 @@ export function artikelWie(inv, gesagt) {
   return inv.filter((a) => W.every((w) => passt(a, w)));
 }
 const gesagt = (x) => txt((/〔([^〕]*)〕/.exec(x.f.text) || [])[1]) || txt(x.f.artikel);
+/** « wo sind die ganzen gitter hin » : ohne genannten Artikel zählt das Wort im Satz, das im Lager vorkommt. */
+const imSatz = (x, inv) => { const orte = teile([x.f.baustelle, x.f.person].filter(Boolean).join(" ")); return teile(x.f.roh || x.f.text).flatMap((w) => [w, w.replace(/n$/, ""), w.replace(/en$/, "")]).find((w) => w.length >= 4 && !orte.includes(w) && !/^(?:hatte\w*|ganze\w*|unse\w*|hundert|lager|material|artikel|ubung\w*|stuck)$/.test(w) && inv.some((a) => teile(name(a)).some((t) => t === w || t.endsWith(w) || (w.length >= 5 && t.startsWith(w))))) || ""; };
 /** Was draußen ist, mit dem Tag der ältesten offenen Ausgabe und dem Ende der Baustelle im Plan. */
 const draussen = (x) => offeneRueckgaben(inventar(x), liste(x.q.material.bewegungen), x.weeks, x.jetzt, liste(x.q.material.rueckgaben)).filter((r) => r.menge > 0 && istOrt(x, r.baustelle === "—" ? "" : r.baustelle));
 const wo = (r) => (r.baustelle && r.baustelle !== "—" ? r.baustelle : "ohne Baustelle"), einheit = (x, r) => txt((inventar(x).find((a) => a.id === r.artikelId) || {}).einheit);
@@ -26,7 +28,7 @@ export const MEHR_MATERIAL = {
   "mat-f12": {
     titel: "Wo ein Artikel ist", quelle: "Lager (Bestand, Ausgaben und Rückgaben)", ansicht: ["material", "matverfolgung"], braucht: ["material"], nenntSelbst: true,
     leser(x) {
-      const inv = inventar(x), wort = gesagt(x), l = artikelWie(inv, wort), B = liste(x.q.material.bewegungen); if (!inv.length) return satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
+      const inv = inventar(x), genannt = gesagt(x), frei = genannt ? "" : imSatz(x, inv), wort = genannt || frei, l = frei ? inv.filter((a) => teile(name(a)).some((t) => t.endsWith(frei) || t.startsWith(frei))) : artikelWie(inv, wort), B = liste(x.q.material.bewegungen); if (!inv.length) return satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
       if (!wort) return rueckfrage("Welchen Artikel meinst du?", inv.map(name));
       if (!l.length) return rueckfrage(`Einen Artikel „${wort}“ gibt es im Lager nicht. Diese gibt es:`, inv.map(name));
       if (/^preis/.test(x.f.text)) {

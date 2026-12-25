@@ -19,8 +19,8 @@ export const QUELLEN = {
   /** Z2 24.12 : Umsatz, Kosten und Gewinn der Wochen oder Monate, die der Satz nennt (wi-f34), gerechnet wie der Schirm « Rentabilität je Baustelle ». */
   async statistikZeit(ctx, f) {
     const s = await geldSicht(ctx && ctx.drole); if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
-    const [{ geldZeit }, { zeitraeumeLesen }, { siehtLohnJePerson }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/geldZeit1224.js"), import("../../../statistik/zeitraumLesen1224.js"), import("../../../../lib/roles.js")]), g = geldZeit(f);
-    const zeiten = await zeitraeumeLesen({ zeiten: [g.neu, g.alt].filter(Boolean), jePerson: siehtLohnJePerson(ctx && ctx.drole) }); return zeiten ? { zeiten } : null;
+    const [{ geldZeit, zeitenVon }, { zeitraeumeLesen }, { siehtLohnJePerson }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/geldZeit1224.js"), import("../../../statistik/zeitraumLesen1224.js"), import("../../../../lib/roles.js")]), g = geldZeit(f);
+    const zeiten = await zeitraeumeLesen({ zeiten: zeitenVon(g), jePerson: siehtLohnJePerson(ctx && ctx.drole) }); return zeiten ? { zeiten } : null;
   },
   /** Z0 24.12 (Recht 9) : die Mieten mit den Preisen, die der Server DIESEM Konto gibt (mietpreise1224.js) ; ohne Kaution, ohne Vermieter, ohne Mietschein. */
   async mietmaterial() {

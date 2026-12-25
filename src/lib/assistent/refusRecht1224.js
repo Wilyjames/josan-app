@@ -8,7 +8,7 @@ const flach = (t) => String(t == null ? "" : t).toLowerCase().replace(/ä/g, "ae
 const SACHE = /^(?:kunden?|funktion|baustell|fahrzeug|projekt|mitarbeit|person|nachweis|dokument|material|stunden|zeiten|schein|auftrag|schicht|gegen|laufend|offene|wartet|geschaeft|daten|aender|bestand|kette|stand|stundenzettel|fehlend|ereignis)/;
 const stamm = (w) => w.replace(/(?:en|er|es|e|n|s)$/u, "");
 /** A5 25.12 : dasselbe Thema mit anderen Worten (« handy nummer » → Telefonnummer, « g25 läuft ab » → Nachweise, « wer hat den Kleinwagen » → Wer fährt was). */
-const GESAGT = [[/^telefonnummer/, /\b(?:handy\w*|telefon\w*|nummer|erreich\w*)\b/], [/^aenderungen/, /\bgeaendert\b|\baenderung\w*\b/], [/^nachweise/, /\b(?:g ?\d\d|sakra|schein\w*|\w+schein|ausweis|tauglich\w*|unterweisung\w*|laeuft\b.*\bab|abgelaufen)\b/],
+const GESAGT = [[/schutzausruest/, /\b(?:\w*(?:jacken?|helme?|schuhe?|handschuhe?|westen?|hosen?|stiefel|brillen?)|psa)\b/], [/^telefonnummer/, /\b(?:handy\w*|telefon\w*|nummer|erreich\w*)\b/], [/^aenderungen/, /\bgeaendert\b|\baenderung\w*\b/], [/^nachweise/, /\b(?:g ?\d\d|sakra|schein\w*|\w+schein|ausweis|tauglich\w*|unterweisung\w*|laeuft\b.*\bab|abgelaufen)\b/],
   [/lohn|loehne|verdien|gehalt|stundensaetz|^abrechnung/, /\b(?:verdien\w*|lohn\w*|loehne\w*|gehalt\w*|gehaelter\w*|brutto|netto|stundens\w+)\b/], [/unfa(?:e)?ll/, /\bunfa\w*\b|\bverletz\w*\b/], [/^wer faehrt was/, /\bwer (?:hat|faehrt)\b.*\b(?:kleinwagen|kombi|bus|sprinter|transporter|wagen|auto|den|das)\b|\b(?:kleinwagen|kombi|bus|sprinter|transporter|wagen|auto)\b.*\bwer (?:hat|faehrt)\b/]];
 /** Nennt der Satz das Thema selbst (« Resturlaub », « Arbeitsunfälle », « Führerscheine ») ? */
 export function themaGenannt(satz, titel) {
