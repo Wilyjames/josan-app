@@ -30,13 +30,13 @@ export function planDossier(karte, { aus = new Set(), um = null, auf = false, sc
 /** Ce que la proposition dit, sans ses heures de lecture : le même texte, la même version. */
 function fassung(sicht) { let h = 0x811c9dc5; const t = L(sicht.zeilen).map((z) => [z.id, z.zeit, ...L(z.tut)].join("|")).sort().join("\n"); for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0; return `plan:${h.toString(36)}`; }
 
-/** Le dossier revient. `dossier` : celui en main ; → null (pas à nous) | { auf, scroll, aus: Set, geaendert }. Une Schicht décochée dans la ville décoche toutes ses lignes ici. */
+/** Le dossier revient. `dossier` : celui en main ; → null (pas à nous) | { auf, scroll, aus: Set, neu (le plan n'est plus le même), geaendert (et un choix est perdu) }. Une Schicht décochée dans la ville décoche toutes ses lignes ici. */
 export function planZurueck(dossier, karte) {
-  const z = dossierZurueck(dossier); if (!z || z.view !== HIER.view || z.reiter !== HIER.reiter || dossier.art !== "person") return null; const jetzt = planDossier(karte), basis = { auf: z.filter.auf === true, scroll: z.scroll };
-  if (!jetzt || jetzt.id !== dossier.id || dossierPruefen(dossier, { planFassung: jetzt.planFassung }) !== "gleich") return { ...basis, aus: new Set(), geaendert: dossier.schritteAus.length > 0 || dossier.dinge.some((d) => !d.gewaehlt) };
+  const z = dossierZurueck(dossier); if (!z || z.view !== HIER.view || z.reiter !== HIER.reiter || dossier.art !== "person") return null; if (!karte || karte.art === "laedt" || karte.art === "nicht") return null; const jetzt = planDossier(karte), basis = { auf: z.filter.auf === true, scroll: z.scroll };
+  if (!jetzt || jetzt.id !== dossier.id || dossierPruefen(dossier, { planFassung: jetzt.planFassung }) !== "gleich") return { ...basis, aus: new Set(), neu: true, geaendert: dossier.schritteAus.length > 0 || dossier.dinge.some((d) => !d.gewaehlt) };
   const weg = new Set(dossier.dinge.filter((d) => !d.gewaehlt).map((d) => d.id)), nr = new Map(L(karte.sicht.schritte).map((x) => [x.nr, x])), aus = new Set();
   for (const l of L(karte.sicht.zeilen)) { const x = nr.get(L(l.nrs)[0]), w = x && wannWo(x.text); if (z.schritteAus.includes(l.id) || (w && weg.has(schichtNr(x.schichtId, w.tag)))) aus.add(l.id); }
-  return { ...basis, aus, geaendert: false };
+  return { ...basis, aus, neu: false, geaendert: false };
 }
 
 /** Le dimanche de cette semaine, à Berlin. */

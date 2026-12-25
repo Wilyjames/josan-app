@@ -4,7 +4,7 @@
 //  Le nombre est celui de la liste commune, groupé par problème (daten/smartDossier.js#wocheFertig) ; la liste n'est pas entière : pas de nombre.
 //  « Fertig » veut dire : plus rien à faire pour toi. Ce qui attend une réponse reste dit.
 // ============================================================
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import ImZwilling from "../../components/loesen/ImZwilling.jsx";
 import { erledigtAbonnieren, erledigtLesen, schluessel } from "../../components/loesen/erledigt.js";
 import Loesungen from "../../components/loesen/Loesungen.jsx";
@@ -15,7 +15,8 @@ import { sucheVon } from "../zwillingNeu/kern/zeigen.js";
 import Abschnitt from "./teile/Abschnitt.jsx";
 import Zeichen from "./teile/Zeichen.jsx";
 import { useGemeinsameListe } from "./daten/liste.js";
-import { hoeheVon } from "./dossierWeg.js";
+import { dossierMerken } from "../../lib/zwilling/dossierSpeicher1225.js";
+import { hoeheVon, mitgebracht } from "./dossierWeg.js";
 import { zeitVon } from "./daten/quellen.js";
 import { HIER, nachDruck, schrittKey as key, wocheFertig } from "./daten/smartDossier.js";
 import "./stil/weg.css";
@@ -26,10 +27,11 @@ const liest = ({ tt }) => <Abschnitt titel={tt("Deine nächsten Schritte")}><p c
 /** Un problème réglé reste à l'écran avec son résultat, même quand la liste ne le porte plus ; « Rückgängig » le remet à sa place. « Noch nicht bestätigt » : fait ici, mais la liste relue le porte encore. */
 export default function WegZurNull({ ctx, start = null, entscheidungen = null, oeffne = null, sonst = null }) {
   const liste = useGemeinsameListe(ctx), minute = Math.floor(zeitVon(ctx).getTime() / 6e4), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen }), [liste, minute, entscheidungen]);
-  return woche ? <Weg ctx={ctx} woche={woche} start={start} oeffne={oeffne} sonst={liste ? sonst && liest(ctx) : sonst} /> : liste && sonst ? liest(ctx) : sonst;
+  const vorbei = !!start && !!woche && woche.zaehlt && !woche.schritte.some((x) => x.id === start); useEffect(() => { if (vorbei && mitgebracht()) dossierMerken(null, werJetzt()); }, [vorbei]);   // der Fall, mit dem man in die Stadt ging, steht nicht mehr in der Liste : sein Dossier geht zu
+  return woche ? <Weg ctx={ctx} woche={woche} start={start} vorbei={vorbei} oeffne={oeffne} sonst={liste ? sonst && liest(ctx) : sonst} /> : liste && sonst ? liest(ctx) : sonst;
 }
 /** `bank` : des portes comptées, pour les essais seulement. */
-export function Weg({ ctx, woche, start = null, oeffne = null, sonst = null, bank = {}, tuer }) {
+export function Weg({ ctx, woche, start = null, oeffne = null, vorbei = false, sonst = null, bank = {}, tuer }) {
   const { tt, tueren } = ctx, [fertig, setFertig] = useState([]), [auf, setAuf] = useState(start);
   // la source relue a dit « geprüft » (components/loesen/erledigt.js#beweisLegen) : cette étape n'attend plus rien, même si la liste la porte encore un moment
   const wer = (bank.tueren && bank.tueren.werJetzt) || werJetzt, lesen = () => fertig.filter((x) => { const e = erledigtLesen(schluessel(x.loesen.ursache, x.loesen.dinge, wer())); return !!e && !!e.beweis && e.beweis.stand === "geprueft"; }).map((x) => x.id).join("\n"), geprueft = new Set(useSyncExternalStore(erledigtAbonnieren, lesen, lesen).split("\n"));
@@ -44,6 +46,7 @@ export function Weg({ ctx, woche, start = null, oeffne = null, sonst = null, ban
   const geh = (e) => hin((z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false), e, sucheVon(e)), oeffnen = (x) => <button type="button" className={x.loesen ? "loes-weg" : "loes-ja"} onClick={() => (x.karte ? oeffne && oeffne(x.karte) : geh(x.eintrag))}>{tt(x.karte ? "Ansehen" : x.eintrag.geste || "Öffnen")}</button>;
   return (
     <Abschnitt titel={titel} neben={neben}>
+      {vorbei ? <p className="wpl-weg-satz" role="status">{tt("Der Fall von vorhin ist nicht mehr offen.")}</p> : null}
       {n || fertig.length ? <ol className="wpl-weg" data-anker="wily.smart.weg" data-zahl={woche.zaehlt ? n : undefined}>
         {fertig.map((x) => <li key={`fertig ${key(x)}`} className="wpl-weg-schritt" data-stand="fertig"><i aria-hidden="true"><Zeichen name="check" /></i><div><strong>{tt(x.titel)}</strong><Loesungen ursache={x.loesen.ursache} dinge={x.loesen.dinge} {...bank} onErledigt={danach(x)} /></div></li>)}
         {vorn.map((x, i) => { const da = x.id === offenId; return (

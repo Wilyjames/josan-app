@@ -32,7 +32,7 @@ const txt = (v, n = 200) => (typeof v === "string" || typeof v === "number" ? St
 const zeit = (v) => { const t = txt(v, 5); return /^([01]\d|2[0-4]):[0-5]\d$/u.test(t) ? t : ""; }, moment = (v) => { const t = v instanceof Date ? (Number.isNaN(v.getTime()) ? "" : v.toISOString()) : txt(v, 40); return t && /^\d{4}-\d\d-\d\d/u.test(t) && !Number.isNaN(Date.parse(t)) ? t : ""; };
 const einmal = (l) => [...new Set(l)];
 /** Empreinte courte et stable (FNV-1a, 32 bit deux fois) : pas un secret, seulement un numéro sans nom. */
-function empreinte(s) { let a = 0x811c9dc5, b = 0x1000193; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193) >>> 0; b = Math.imul(b ^ (c + i), 0x85ebca6b) >>> 0; } return a.toString(36) + b.toString(36); }
+export function empreinte(s) { let a = 0x811c9dc5, b = 0x1000193; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193) >>> 0; b = Math.imul(b ^ (c + i), 0x85ebca6b) >>> 0; } return a.toString(36) + b.toString(36); }
 export const dossierId = (art, dinge) => `dossier:${art}:${empreinte(einmal(L(dinge).map((d) => txt(d && typeof d === "object" ? d.id : d, 300))).sort().join("\n"))}`;
 
 function dingVoll(d) { const r = dingRein(d); if (!r) return null; const von = zeit(d.von), bis = zeit(d.bis), funktion = txt(d.funktion, 80); return { ...r, ...(von ? { von } : {}), ...(bis ? { bis } : {}), ...(funktion ? { funktion } : {}), gewaehlt: d.gewaehlt !== false }; }

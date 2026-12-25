@@ -59,8 +59,8 @@ export async function schonHolen({ jetzt = Date.now(), weeks = null } = {}) {
 }
 
 /** Les pannes de `tag` (défaut : demain) → { probe, stand, ms, wo: "worker" | "seite" } | null. */
-export async function probeHolen({ jetzt = Date.now(), tag = null } = {}) {
-  const e = await eingangHolen({ jetzt });
+export async function probeHolen({ jetzt = Date.now(), tag = null, weeks = null } = {}) {
+  const e = await eingangHolen({ jetzt, weeks });
   if (!e) return null;
   const h = await imHintergrund({ EIN: e.EIN, tag });
   if (h) return { probe: h.wert, stand: e.stand, ms: h.ms, wo: "worker" };
