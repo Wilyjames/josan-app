@@ -101,7 +101,7 @@
 @container (max-width:32rem){
 .jr-tun{gap:.375rem}
 .jr-knopf{padding-inline:.75rem}
-.jr-liste,.jr-liste[data-spalten]{display:block}
+.jr-liste[data-spalten]:not(.namen){display:block}
 .jr-zeile{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .75rem}
 .jr-zeile>.jr-name{flex:1 1 60%}
 .jr-zeile>.jr-ende{order:1;flex:0 1 auto}
