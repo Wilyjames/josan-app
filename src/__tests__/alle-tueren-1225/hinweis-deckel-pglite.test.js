@@ -1,4 +1,4 @@
-// FONCTIONS-1 (25.12.2026) · 20261224018300 (PGlite, arbre entier, données inventées) : clé auto-max éteinte = rien ; allumée = deux plafonds montent (2 → 3, 2 → 4), eux seuls ;
+// FONCTIONS-1 (25.12.2026) · 20261224019000 (PGlite, arbre entier, données inventées) : clé auto-max éteinte = rien ; allumée = deux plafonds montent (2 → 3, 2 → 4), eux seuls ;
 //  le niveau réglé ne bouge pas ; rejouable ; l'inverse rend la ligne d'avant.
 import { anwendenOhneLesen } from "../../../scripts/paie-garde.mjs";
 import fs from "node:fs";
@@ -7,7 +7,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltBauen } from "../../../scripts/r33/boot-bank/welt.mjs";
 
 const lies = (f) => anwendenOhneLesen(() => fs.readFileSync(path.join(process.cwd(), "supabase", f), "utf8"));
-const NAME = "20261224018300_hinweis_tueren_deckel_1225", MIG = lies(`migrations/${NAME}.sql`), INV = lies(`rollback/${NAME}_inverse.sql`), A = "D2.anschlaege.erinnern", N = "projekte.ablauf.nachtragKreislauf";
+const NAME = "20261224019000_hinweis_tueren_deckel_1225", MIG = lies(`migrations/${NAME}.sql`), INV = lies(`rollback/${NAME}_inverse.sql`), A = "D2.anschlaege.erinnern", N = "projekte.ablauf.nachtragKreislauf";
 let db;
 const q = async (s, p) => (await db.query(s, p)).rows, karte = (o) => q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(o)]);
 const deckel = async () => Object.fromEntries((await q("select ablauf_id, deckel from public.zwilling_ablauf_deckel where ablauf_id = any($1)", [[A, N]])).map((r) => [r.ablauf_id, r.deckel]));
@@ -21,7 +21,7 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
 
-describe("20261224018300 · Aushang und Nachtrag ohne Nachweis", () => {
+describe("20261224019000 · Aushang und Nachtrag ohne Nachweis", () => {
   it("Schlüssel auto-max aus : nichts", async () => { await karte({ "vernetzung:auto_max_1217": "aus" }); await db.exec(MIG); expect(await deckel()).toEqual({ [A]: 2, [N]: 2 }); await karte({ "vernetzung:auto_max_1217": "an" }); });
   it("an : 2 → 3 und 2 → 4, nur diese zwei ; die eingestellte Stufe bleibt ; zweimal ist wie einmal", async () => {
     const r = await rest(), s = await stufen(); for (let i = 0; i < 2; i += 1) { await db.exec(MIG); expect(await deckel()).toEqual({ [A]: 3, [N]: 4 }); expect(await rest()).toBe(r); expect(await stufen()).toBe(s); }

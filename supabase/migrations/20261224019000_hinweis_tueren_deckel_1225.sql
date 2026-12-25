@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261224018300_hinweis_tueren_deckel_1225 · FONCTIONS-1 (25.12.2026, concept 1 n° 6)
+-- 20261224019000_hinweis_tueren_deckel_1225 · FONCTIONS-1 (25.12.2026, concept 1 n° 6)
 -- CONSTAT : deux propositions du 23.12. avaient le plafond 2 parce que leur geste n'avait pas d'exécuteur (20261223421000, 20261223423000). Le code lui en donne un
 --   (src/lib/vernetzung/wirkung/alleTueren1225.js, clé vernetzung:alle_tueren_1225) : « Aushang noch nicht von allen bestätigt » rappelle après un oui (3) ;
 --   « Nachtrag ohne Nachweis » devient une tâche du LN-Management, avec Rückgängig (4). Le plafond du serveur doit suivre.
@@ -7,7 +7,7 @@
 --   Un niveau déjà enregistré AU-DESSUS du plafond d'avant : cet Ablauf n'est pas changé et un avis le dit. Un plafond déjà assez haut : rien. Rejouable.
 --   Clé vernetzung:auto_max_1217 AUS : aucune donnée écrite. La ligne d'avant est gardée dans zwilling_plafonds_vorher (20261224011100).
 -- Clé du code éteinte : aucun effet, les deux gestes gardent leur plafond 2 dans le code.
--- INVERSE : supabase/rollback/20261224018300_hinweis_tueren_deckel_1225_inverse.sql · BANC : src/__tests__/alle-tueren-1225/hinweis-deckel-pglite.test.js
+-- INVERSE : supabase/rollback/20261224019000_hinweis_tueren_deckel_1225_inverse.sql · BANC : src/__tests__/alle-tueren-1225/hinweis-deckel-pglite.test.js
 -- =============================================================================
 do $hoch$
 declare

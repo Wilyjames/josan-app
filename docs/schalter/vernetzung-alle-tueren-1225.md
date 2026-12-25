@@ -25,7 +25,7 @@ Les 135 autres n'ont pas de porte à eux : chacun a sa phrase (`alleTuerenWarum1
 ## À savoir avant de l'allumer
 - Aucun niveau n'est écrit. Ces Abläufe n'ont pas de niveau à eux : ils suivent celui de leur Bereich. Un Bereich déjà à 4 (Ressourcen, Planung, Netz) les fera donc partir seuls, après 24 heures d'Einspruch. Projekte et Notation n'ont pas de niveau de Bereich : rien n'y part tant que le Chef n'en règle pas un.
 - Les ordres ne portent aucun nom de personne, ni un identifiant qui le contient (une empreinte). Seul le retour d'une Fahrgemeinschaft garde les passagers d'avant : sans eux, rien à remettre. Avant d'écrire, la porte relit ; si le fait a disparu, rien n'est écrit et l'ordre dit pourquoi.
-- Migration : `20261224018300_hinweis_tueren_deckel_1225.sql` (plafond du serveur de « Aushang » 2 → 3 et « Nachtrag ohne Nachweis » 2 → 4 ; le niveau réglé ne bouge pas). Sans elle, ces deux lignes restent des propositions, comme hier.
+- Migration : `20261224019000_hinweis_tueren_deckel_1225.sql` (plafond du serveur de « Aushang » 2 → 3 et « Nachtrag ohne Nachweis » 2 → 4 ; le niveau réglé ne bouge pas). Sans elle, ces deux lignes restent des propositions, comme hier.
 
 **Empfehlung: an**.
 

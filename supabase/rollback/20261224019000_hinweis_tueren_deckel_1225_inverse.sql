@@ -1,4 +1,4 @@
--- INVERSE de 20261224018300_hinweis_tueren_deckel_1225 : les deux plafonds reprennent leur ligne d'avant (gardée dans zwilling_plafonds_vorher), seulement si la migration les avait changés.
+-- INVERSE de 20261224019000_hinweis_tueren_deckel_1225 : les deux plafonds reprennent leur ligne d'avant (gardée dans zwilling_plafonds_vorher), seulement si la migration les avait changés.
 -- Un niveau monté entre-temps au-dessus du plafond rendu redescend à ce plafond : sans exécuteur, il ne pourrait rien faire de plus.
 do $zu$
 declare
