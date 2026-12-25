@@ -19,7 +19,7 @@ export default function ChatRueck({ q, letzte }) {
     <section className="wch-rueck" data-anker="wily-chat.rueck" aria-label={tt("In den Chat schreiben?")}>
       <label><b>{tt("In den Chat schreiben?")}</b><span>{q.chat}</span><textarea className="inp" rows={3} maxLength={900} value={z.text} disabled={z.stand === "laeuft"} data-anker="wily-chat.text" onChange={(x) => setZustand({ ...z, text: x.target.value, stand: "" })} /></label>
       {z.stand === "fehler" ? <p role="alert">{tt("Das ging nicht hinaus. Dein Text steht noch da, versuch es noch einmal.")}</p> : null}
-      <div className="wch-akt"><button type="button" className="btn-prim" data-anker="wily-chat.ja" disabled={!z.text.trim() || z.stand === "laeuft"} onClick={los}>{tt(z.stand === "laeuft" ? "Wird geschrieben …" : "Ja, in den Chat schreiben")}</button><button type="button" className="btn-ghost" data-anker="wily-chat.nein" onClick={() => setZustand({ ...z, stand: "nein" })}>{tt("Nein")}</button></div>
+      <div className="wch-akt"><button type="button" className="btn-prim" data-anker="wily-chat.ja" disabled={!z.text.trim() || z.stand === "laeuft"} title={z.stand === "laeuft" ? tt("Wird geschrieben …") : !z.text.trim() ? tt("Schreib erst einen Text") : ""} onClick={los}>{tt(z.stand === "laeuft" ? "Wird geschrieben …" : "Ja, in den Chat schreiben")}</button><button type="button" className="btn-ghost" data-anker="wily-chat.nein" onClick={() => setZustand({ ...z, stand: "nein" })}>{tt("Nein")}</button></div>
     </section>
   );
 }
