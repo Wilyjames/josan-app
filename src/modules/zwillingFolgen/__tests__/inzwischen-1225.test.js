@@ -1,8 +1,8 @@
 // ZWILLING-SMART-4 (25.12.2026) · quelqu'un a pris la place pendant que la fenêtre était ouverte. Monde inventé, vrai moteur, aucune base.
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { voll, KARTE, materialWerkzeuge, SUED, MI } from "../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
-import { _workerFabrik } from "../rechnen.js"; import { ersatzWege } from "../ersatzLoesen.js"; import { inzwischen, inzwischenSatz } from "../inzwischen.js";
+import { _workerFabrik } from "../rechnen.js"; import { ersatzWege } from "../ersatzLoesen.js"; import { inzwischen, inzwischenSatz, GELESEN } from "../inzwischen.js";
 import { ersatzWissenSetzen, wissenVon } from "../../../lib/zwilling/loesen/u-ersatz.js"; import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js";
 import { empfangNeu } from "../../planspielFassung/loesen/empfang.js";
 const JETZT = Date.parse("2026-12-21T08:00:00Z"), EL = { drole: "einsatzleiter", name: "Test", jetzt: new Date(JETZT) }, D = { id: "schicht:1-2", name: "Süd", tag: MI };
@@ -30,6 +30,11 @@ describe("inzwischen", () => {
     const vor = { [D.id]: { da: { [SUED]: ["Ada"] }, wege: [] } }, nicht = [[D.id, "Nachweis fehlt."]], lesen = async () => {};
     expect(await inzwischen({ nicht, vor, lesen, rechnen: async () => ({ je: vor }) })).toBe(null); expect(await inzwischen({ nicht, vor, lesen, rechnen: async () => null })).toBe(null); expect(await inzwischen({ nicht, vor, lesen: async () => { throw new Error("Netz"); }, rechnen: async () => ({ je: {} }) })).toBe(null);
     expect(await inzwischen({ nicht, vor: {}, lesen, rechnen: async () => ({ je: vor }) })).toBe(null);
+  });
+  it("le plan a changé : la maison l'apprend tout de suite, avec la semaine ; rien n'a changé : silence", async () => {
+    const f = new EventTarget(), l = []; f.addEventListener(GELESEN, (e) => l.push(e.detail.keys)); vi.stubGlobal("window", f); expect(GELESEN).toBe("josan:plan-gelesen");
+    try { const vor = { [D.id]: { da: { "KW 52|a": ["Ada"] }, wege: [] } }, o = { nicht: [[D.id, "x"]], vor, lesen: async () => {} };
+      await inzwischen({ ...o, rechnen: async () => ({ je: vor }) }); expect(l).toEqual([]); await inzwischen({ ...o, rechnen: async () => ({ je: { [D.id]: { da: { "KW 52|a": ["Ada", "Bea"] }, wege: [] } } }) }); expect(l).toEqual([["plan:week:KW 52"]]); } finally { vi.unstubAllGlobals(); }
   });
   it("la ville : les boutons refaits d'abord, pour toute la liste montrée, la phrase ensuite", async () => {
     const D2 = { id: "schicht:2-3", name: "Nord", tag: MI }, l = [], w = (n, id) => ({ wege: [{ kennung: id, namen: [n], folgen: [], rest: 0, schichten: [id] }] }); ersatzWissenSetzen("", null); ersatzWissenSetzen("person", { [D.id]: w("Ada Alt", "a"), [D2.id]: w("Bea Blau", "b") });

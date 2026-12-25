@@ -19,6 +19,9 @@ export function inzwischenSatz(vor, nach) {
   return `${wer} Es wurde nichts überschrieben. Neu gerechnet: ${jetzt}`;
 }
 
+/** L'app vient de relire ces semaines et le plan n'est plus le même : elle le dit dans la maison (la sonnette de la base a pu manquer). La ville l'entend (planspielFassung/host/horchen.js) et recalcule ses lignes tout de suite. */
+export const GELESEN = "josan:plan-gelesen";
+const sagen = (wochen) => { try { window.dispatchEvent(new CustomEvent(GELESEN, { detail: { keys: wochen.map((t) => `plan:week:${t}`) } })); } catch { /* sans fenêtre : personne n'écoute */ } };
 const WARTEN_MS = 4000;
 /** Le plan relu au serveur, puis dans l'écran ; l'état de l'app suit en quelques instants, jamais plus de 4 secondes d'attente. */
 async function hausLesen(wochen) {
@@ -36,6 +39,6 @@ export async function inzwischen({ nicht, vor, rechnen, lesen = hausLesen }) {
   try {
     const wochen = [...new Set(nicht.flatMap(([id]) => Object.keys((vor[id] && vor[id].da) || {})).map((s) => s.split("|")[0]))]; if (!wochen.length) return null;
     await lesen(wochen); const r0 = await rechnen(); if (!r0) return null; const r = { je: Object.fromEntries(Object.entries(r0.je).map(([id, x]) => [id, vor[id] && inzwischenSatz(vor[id], x) ? ohneZeile(x) : x])) }; let anders = false;
-    const neu = nicht.map(([id, grund]) => { const s = inzwischenSatz(vor[id], r.je[id]); if (s) anders = true; return [id, s || grund]; }); return anders ? { nicht: neu, je: r.je } : null;
+    const neu = nicht.map(([id, grund]) => { const s = inzwischenSatz(vor[id], r.je[id]); if (s) anders = true; return [id, s || grund]; }); if (anders) sagen(wochen); return anders ? { nicht: neu, je: r.je } : null;
   } catch (e) { console.warn("[ersatz] nicht neu gerechnet", e && e.message); return null; }
 }
