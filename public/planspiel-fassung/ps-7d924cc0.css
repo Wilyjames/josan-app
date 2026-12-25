@@ -3500,6 +3500,8 @@ html.dos .steht #boden.neu>g[transform]{animation:none}
 #seite .loes-haus .loes:not(.fertig) .loes-weg{flex:1 1 auto}
 /* Ein voller Knopf je Tafel: Was hier löst, ist voll. Der feste Knopf unten wird ruhig, bleibt aber deckend: Am Telefon läuft der Text unter ihm durch. Auch nach dem Druck: Was getan ist, ruft nicht noch einmal */
 #seite #tafelR:has(.loes:not([hidden])) .tun>.haupt{background:var(--p2,#122231);color:var(--txt);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
+/* Über dem festen Fuß der Tafel läuft der Text weich aus, statt mitten in der Zeile zu enden ; ganz unten bleibt Luft, damit nichts darunter liegt (CSS-BUERO, 25.12.2026) */
+@media(min-width:951px){html.ruhe #seite #tafelR .tun{margin-top:32px;border-top-color:transparent}html.ruhe #seite #tafelR .tun::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:32px;background:linear-gradient(transparent,var(--p1));pointer-events:none}}
 /* CSS-BUERO · 24.12.2026 · Die Zone « Jetzt lösen » (Auftrag des Chefs, 23:08 ; ZWILLING-LOEST-1224.md).
    Ein Bild für jedes Fenster, das ein Problem zeigt: unter « Dran: … » ein voller Knopf, daneben ruhige Wege, je Zeile ein kleiner Knopf.
    Danach steht am selben Platz, was getan ist, mit « Rückgängig ». Das Verhalten schreibt LOTS-VILLE, 390 px gehört MA-TELEFON.

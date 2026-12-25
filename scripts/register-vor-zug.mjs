@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+// LOTS-RESTES · 25.12.2026 — LES LISTES QUI CITENT LE CODE SE REFONT D'UN SEUL COUP, avant chaque train.
+//  Chaque étape est le générateur du dépôt, dans l'ordre où l'une lit l'autre. Rien n'est inventé : un script qui échoue arrête tout.
+//  Usage : node scripts/register-vor-zug.mjs        (docs/ablaeufe-1216/dissection et scripts/v10/lauf4/kontrollen.mjs déjà en commit ; environ 3 min)
+import { execFileSync } from "node:child_process";
+const SCHRITTE = [
+  ["scripts/ablaeufe-1216/zeilen-nachziehen.mjs", "--schreiben"],     // relevés des Abläufe : chaque ligne citée suit le code
+  ["scripts/ablaeufe-1216/rassembler.mjs"],                          // le catalogue
+  ["scripts/adapt-jumeau-1216/entsprechung.mjs"],                    // fonctions du jumeau ↔ pas
+  ["scripts/c2-maxalter/maxalter.mjs"],                              // âge maximal par source
+  ["scripts/planspiel-1218/katalog1217-bauen.mjs"],                  // catalogue 1217 de la ville
+  ["scripts/smart-assistent-1223/komplemente.mjs"],                  // ce qui a changé dans AssistentFrage.jsx, mot pour mot
+  ["scripts/plan-unterschied-seite.mjs"],                            // la même fonction dans la page de la ville
+  ["scripts/v10/lauf4/recalage-par-motif.mjs", "--ecrire"],          // LAUF 4 : un refus cité se retrouve par son texte
+  ["scripts/v10/lauf4/kontrollen.mjs"],                              // LAUF 4 : les jours des contrôles
+  ["scripts/v10/lauf4/liens.mjs"],
+  ["scripts/v10/lauf4/leser-anker-poser.mjs"],
+  ["scripts/c2-gate-sweep/inventar-outils.mjs", "--schreiben"],
+  ["scripts/v10/loi/wortlaut-abdeckung.mjs"],
+];
+for (const [skript, ...rest] of SCHRITTE) {
+  const zeilen = execFileSync("node", [skript, ...rest], { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "inherit"] }).trim().split("\n");
+  console.log(`${skript} : ${(skript.includes("zeilen-nachziehen") ? zeilen[0] : zeilen[zeilen.length - 1]).trim().slice(0, 160)}`);
+}
+console.log(execFileSync("git", ["status", "--short"], { encoding: "utf8" }).trim() || "Alle Listen waren schon aktuell.");
