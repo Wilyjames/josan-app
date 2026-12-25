@@ -424,3 +424,63 @@ Attention : ces phrases ont servi à réparer. Le vrai chiffre viendra avec des 
 La règle « répondre au lieu de redemander » (803ff3c5c3a) jouée seule : 30 réponses changent, environ 10 deviennent justes, **15 répondent au mauvais sujet**. Cas le plus fréquent : une personne reconnue + un reste pas lu → « ses heures de décembre ». Liste : `wily-fehler/parle-accent-apres-oreille/MAUVAIS-SUJET-antwortStattFrage.md`. Avec l'oreille devant, la plupart ont disparu.
 
 Ce qui reste, par fenêtre : `wily-fehler/parle-accent-apres-oreille/` S1 (31), S2-S5 (31), MA-3 (7).
+
+## Passage 3 : 960 phrases NEUVES, train 43 avec 02e2a010ba3, sans IA (25.12., 02:38)
+
+960 phrases neuves, 16 profils × 60, écrites par quatre agents qui n'ont pas vu le code ; notées par quatre autres contre la base du banc.
+
+| Profil | juste | demandé | refus (droit) | dit « rien fait » | faux | pas compris |
+|---|---|---|---|---|---|---|
+| Geschäftsführung | 18 | 1 | 0 | 11 | 19 | 11 |
+| Administrator | 17 | 0 | 0 | 7 | 25 | 11 |
+| Teamleiter | 10 | 4 | 3 | 6 | 20 | 17 |
+| Einsatzleitung | 13 | 1 | 2 | 4 | 28 | 12 |
+| Statistiker | 8 | 0 | 3 | 6 | 25 | 18 |
+| Verwaltung | 17 | 3 | 1 | 6 | 14 | 19 |
+| Lohnbuchhaltung | 15 | 2 | 0 | 6 | 27 | 10 |
+| LN-Management | 6 | 2 | 0 | 14 | 27 | 11 |
+| Kraftstoff | 20 | 1 | 0 | 10 | 22 | 7 |
+| Fuhrpark | 18 | 2 | 0 | 12 | 21 | 7 |
+| Materialwirtschaft | 4 | 4 | 0 | 7 | 17 | 28 |
+| Unterkunft | 18 | 5 | 0 | 2 | 28 | 7 |
+| Projektmanager | 7 | 1 | 2 | 2 | 32 | 16 |
+| Fahrgemeinschaft | 11 | 3 | 2 | 9 | 22 | 13 |
+| Qualitätsmanagement | 10 | 3 | 0 | 14 | 23 | 10 |
+| Mitarbeiter (téléphone) | 17 | 5 | 1 | 3 | 27 | 7 |
+| **Total** | **209** (22 %) | **37** (4 %) | **14** (1 %) | **119** (12 %) | **377** (39 %) | **204** (21 %) |
+| Questions (433) | 135 | 12 | 5 | 0 | 197 | 84 |
+| Ordres (447) | 41 | 24 | 9 | 113 | 169 | 91 |
+| Hors du domaine (80) | 33 | 1 | 0 | 6 | 11 | 29 |
+
+
+**209 justes sur 960 (22 %). Le but est 95 sur 100 et zéro fausse.**
+Phrases jamais vues : ce chiffre dit ce que l'équipe aurait aujourd'hui. Il ne se compare pas au passage 2 (23 % au train 43), dont les phrases étaient connues de la mesure depuis longtemps mais pas des fenêtres.
+Les questions : 135 justes sur 433 (31 %). Les ordres : 41 sur 447 (9 %), et 113 autres disent honnêtement « nichts geändert ».
+Clé `josan:namen_1224` allumée. Notes : quatre lecteurs sans le code ; Z0 en a relu 100 au hasard et changé une (le QM voit déjà l'Umsatz sur son écran).
+
+### Les 20 genres de fautes, du plus fréquent au moins fréquent
+
+| Combien | Genre | Fenêtres |
+|---|---|---|
+| 89 | Bon sujet, mais pas la donnée demandée (vue d'ensemble au lieu de la personne, du jour ou du nombre) | S1 44, MA-1 26, A5 13, MA-3 6 |
+| 85 | Ordre refusé honnêtement (« nichts geändert ») alors que l'écran sait le faire | S2 64, A5 18, S5 3 |
+| 59 | Un ordre reçoit une information, sans dire que rien n'est fait | S2 31, A5 21, S1 3, MA-3 2, S5 2 |
+| 46 | Ordre pas reconnu : Wily propose des questions sans rapport | S2 26, S5 10, A5 9, MA-3 1 |
+| 46 | Demande d'un autre domaine : dire à qui elle appartient et proposer de la transmettre | S1 43, MA-3 3 |
+| 41 | Question pas reconnue : propositions sans rapport | MA-1 18, S1 13, A5 9, MA-3 1 |
+| 30 | Ordre d'une autre sorte sur la carte (le contraire, ou une autre fiche) | S2 18, A5 6, MA-3 3, MA-1 2, S5 1 |
+| 29 | Refus « gehört nicht zu deinem Bereich » alors que c'est son travail, ou le refus nomme un autre sujet | S1 11, A5 5, S2 5, MA-1 3, S5 3, MA-3 2 |
+| 28 | Matériel : retour, réservation, réclamation, Mindestbestand, prix, location | MA-1 9, S1 7, S5 6, S2 3, A5 2, MA-3 1 |
+| 27 | Un mot courant ou de dialecte pris pour un nom de personne ou d'article | MA-1 8, S5 7, S2 5, A5 4, S1 2, MA-3 1 |
+| 27 | Carte avec une fausse donnée (véhicule, jour, personne, texte) | S2 15, MA-3 7, A5 3, S5 2 |
+| 23 | Fahrgemeinschaft : changer de conducteur, de place, de point de rendez-vous | A5 13, MA-1 5, S2 2, MA-3 1, S1 1, S5 1 |
+| 20 | Factures et paiements : toujours les semaines sans facture, ou la liste des clients | S2 9, A5 5, MA-1 3, S1 3 |
+| 17 | Tankbeleg : créer, changer de voiture, de chantier, de date, annuler | A5 9, S2 3, MA-1 2, MA-3 2, S5 1 |
+| 15 | QM : fermer, prolonger, rouvrir une Maßnahme, contrôle, audit | S1 9, S2 4, A5 1, MA-3 1 |
+| 14 | Ouvre ou montre le Wochenplan entier au lieu de répondre | MA-1 7, S2 4, A5 1, S1 1, S5 1 |
+| 9 | Réponse fourre-tout : mes tâches dues, vue d'ensemble, 80 décisions, Regelkreis | A5 3, MA-1 3, S1 2, S2 1 |
+| 9 | Ordre fait à moitié : une partie de la phrase est perdue sans le dire | S2 4, A5 2, MA-3 2, S5 1 |
+| 8 | Mauvais jour ou mauvaise période (mois → un jour, année → décembre, « Montag » passé, un jour sur deux) | A5 4, MA-1 2, S2 1, S5 1 |
+| 8 | Carte vide : « Öffnen und zeigen », « Nachricht » sans texte, « Krankmeldung » sans personne | S2 4, A5 1, MA-1 1, S1 1, S5 1 |
+
+D'abord : `wily-fehler/passage3-train43/CARTES-DANGEREUSES.md` (35). Ensuite les listes S1, S2, S5, A5, MA-1, MA-3 du même dossier. Ces phrases ne sont plus secrètes.
