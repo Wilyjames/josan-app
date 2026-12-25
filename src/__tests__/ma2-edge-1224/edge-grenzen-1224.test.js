@@ -13,8 +13,8 @@ import * as LN from "../../../supabase/functions/ln-mail/kern.js";
 import * as REGELN from "../../../supabase/functions/kartenlink/regeln.js";
 import { mitZeit, graphSendMail } from "../../../supabase/functions/_shared/graph.js";
 
-const ALLE = ["admin-accounts", "assistent-ki", "backfill", "kartenlink", "konfig", "ks-schaetz-waechter", "lexoffice-tankbeleg", "ln-mail",
-  "netz-vorschlaege", "notify", "push-dispatch", "tagesbericht-anhang-loeschen", "zwilling-ersatz", "zwilling-nacht"];
+const ALLE = ["admin-accounts", "assistent-ki", "backfill", "dateien-auslagern", "kartenlink", "konfig", "ks-schaetz-waechter", "lexoffice-tankbeleg", "ln-mail",
+  "netz-vorschlaege", "notify", "push-dispatch", "tagesbericht-anhang-loeschen", "wily-hoeren", "zwilling-ersatz", "zwilling-nacht"];
 const schnitt = (s, n) => s.slice(s.indexOf(`// ---- ${n}`), s.indexOf(`// ---- /${n}`));
 const js = async (ts) => (await transformWithOxc(ts, "x.ts", { lang: "ts" })).code.replace(/^import [^\n]*$/gm, "").replace(/export (const|function|async function|let|type) /g, "$1 ");
 const APP = "https://josan-cockpit.de", FREMD = "https://fremd.example";

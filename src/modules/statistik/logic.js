@@ -1124,14 +1124,14 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   const modell = kostenmodell(einstellungen);
   // Les Baustellen connues, pour résoudre une A-Nummer en nom de chantier.
   const bekannt = [...bs.values()].map((z) => ({ baustelle: z.baustelle, anr: z.anr }));
-  let nichtUmgelegtCt = 0; const satzJe = {};
+  let nichtUmgelegtCt = 0; const gemein = []; const satzJe = {};
   for (const kp of positionenDerPeriode(kostenPositionen, periode, ankerIso)) {   // 27.10.2026 R3.3 E2 (3) : la part de la période
     const eff = effektiveZuordnung(kp, decisions[kp.id], modell, bekannt);
     // Gemeinkosten : réglés pour ne peser sur AUCUN chantier. On les compte à
     // part — un montant écarté doit rester visible, jamais s'évaporer.
     const basisKp = kp && kp.satzAb ? satzBasisImFenster(einsaetze, kp.satzAb, kp.satzBis, lohnBy) : satzBasis;   // ST-06
     if (kp && kp.satzAb && kp.id != null) satzJe[kp.id] = basisKp;   // ST-06 : l'Inventar relit la même base (res.basis.jeSatz)
-    if (eff.nichtUmlegen) { nichtUmgelegtCt += positionBetragCt(kp, basisKp); continue; }
+    if (eff.nichtUmlegen) { const g = positionBetragCt(kp, basisKp); nichtUmgelegtCt += g; if (g) gemein.push({ id: kp.id, betrag: eur2(g), label: kostenPositionLabel(kp) }); continue; }
     const betragCt = positionBetragCt(kp, basisKp);
     // §C.4 / Regel 8 : une affectation directe SANS cible fiable ne se
     // répartit pas en douce — elle attend, visible, dans la file de contrôle.
@@ -1254,7 +1254,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   // pauschalCt : total (compat) ; détail par clé pour la répartition.
   return { pauschalCt: pauschalTageCt + pauschalUmsatzCt + pauschalSchichtenCt + pauschalGleichCt,
     pauschalTageCt, pauschalUmsatzCt, pauschalSchichtenCt, pauschalGleichCt,
-    pauschalItems, nichtUmgelegtCt, offenCt, satzJe };
+    pauschalItems, gemein, nichtUmgelegtCt, offenCt, satzJe };
 }
 
 /** A6 (23.12.2026) : die Quelle in Worten, nie der Schlüssel aus dem Code (« [material_ausgabe] »). */
@@ -1409,7 +1409,7 @@ export function rentabilitaetJeBaustelle({
 
   // Kosten-Positionen directes → sonstige ; pauschal → 2 pools (pro_kopf_tag / umsatzanteil).
   const { pauschalTageCt, pauschalUmsatzCt, pauschalSchichtenCt, pauschalGleichCt,
-    pauschalItems, nichtUmgelegtCt, offenCt, satzJe } =
+    pauschalItems, gemein = [], nichtUmgelegtCt, offenCt, satzJe } =
     verteileKostenPositionen({ bs, kostenPositionen, decisions, periode, ankerIso,
       satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz }, einsaetze, einstellungen, lohnBy });
 
@@ -1620,7 +1620,7 @@ export function rentabilitaetJeBaustelle({
       // résultat — écarté (Gemeinkosten) ou en attente (nicht zugeordnet).
       nichtUmgelegt: eur2(nichtUmgelegtCt),
       nichtZugeordnet: eur2(offenCt),
-      items: pauschalItems,
+      items: pauschalItems, ...(gemein.length ? { gemein } : {}),   // Z2 25.12. : jede Position der Gemeinkosten, für die offene Zahl
       // n°86 : « auf N Baustellen verteilt » compte celles qui reçoivent
       // VRAIMENT une part. Écrire « auf 1 verteilt » puis « nicht verteilt »
       // dans la même phrase, c'était se contredire en dix mots.

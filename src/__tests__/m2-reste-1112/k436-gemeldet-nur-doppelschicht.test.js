@@ -47,6 +47,7 @@ const ERLAUBT = {
   "src/lib/assistent/planTausch.js": [1, "tauschPlaetze : à qui est la case (gemeldet → maId, et la personne de la case entière) — identité, pas une indication"],
   "src/components/UnterwegsLeiste.jsx": [2, "compteur de notifications envoyées (number)"],
   "src/legacy/App.jsx": [7, "2 × Doppelschicht (dayCount, la seule exception admise) ; 3 × « vorher » du Verlauf d'une écriture de la colonne gemeldet ; 2 × le champ de saisie « gemeldet als » lui-même"],
+  "src/lib/assistent/planOrdre1224.js": [1, "l’empreinte de la carte confirmée (bild) : les lignes NEUVES que le geste écrirait, comparées à elles-mêmes juste avant d’écrire ; aucune indication (25.12)"],
   "src/lib/assistent/planTuer.js": [1, "« vorher » du Verlauf d'une écriture de la colonne"],
   "src/lib/assistent/veille.js": [1, AUTRE_SENS],
   "src/lib/demo/zwillingKette.demodata.js": [1, "données de démonstration"],

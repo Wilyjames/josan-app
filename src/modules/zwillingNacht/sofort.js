@@ -111,6 +111,11 @@ export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = (
   return { zustand: p.zustand, vergleich, titel: p.zustand === "ohne" ? `Ausfall${wer ? ` ${wer}` : ""}: noch keine Lösung` : `Ersatzplan${wer ? ` für ${wer}` : ""}`,
     pr, satz: planSatz(p, vergleich), weg: p.option ? p.option.titel : txt(p.ohneOption && p.ohneOption.text), karte: besser, kannNehmen: kann, ...(kann && p.andere && p.andere.length ? { andere: andereNamen(p, { name, fahrzeug }) } : {}) };
 }
+/** Le plan ne fait qu'inscrire UNE personne (un lit déjà libre et « Plan senden » ne s'inscrivent pas ici) → { nr: 0, art, name } : le bouton la nomme et l'inscrit. Un véhicule, deux personnes : null, la feuille « Übernehmen » de l'app garde la main. */
+export function direktWeg(p, { name = () => "" } = {}) {
+  if (!p || p.art !== "person" || !p.option || !L(p.option.aktionen).every((a) => a && ["plan.ersatz", "unterkunft.belegen", "plan.senden"].includes(a.art))) return null;
+  const n = [...new Set(L(p.option.aktionen).filter((a) => a.art === "plan.ersatz").map((a) => txt(name((a.werte || {}).ersatzMaId))))]; return n.length === 1 && n[0] ? { nr: 0, art: "person", name: n[0] } : null;
+}
 /** Les autres chemins (probe.js, andereWege), nommés : [{ nr, art, name }] ; plusieurs noms dans un même chemin : tous dits. Un nom inconnu : pas proposé. */
 export function andereNamen(p, { name = () => "", fahrzeug = () => "" } = {}) {
   const person = p.art === "person";

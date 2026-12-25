@@ -1,6 +1,7 @@
 // JUMEAU-1 (24.12.2026) · la ville ↔ l'app pour les boutons « lösen » : la forme des identifiants, l'aller, l'appui, le retour. Rien d'écrit.
 import { describe, it, expect, vi } from "vitest";
-import { loesenForm } from "../../direkt/bauer/loesen.js";
+import { loesenForm, teil } from "../../direkt/bauer/loesen.js";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { empfangNeu, loesenAnschliessen, AN_MARKE } from "../empfang.js";
 import { KANAL } from "../../../../lib/zwilling/loesen/vertrag.js";
 
@@ -10,6 +11,9 @@ const ruf = (E, d) => { const l = []; return E({ kanal: KANAL, v: 1, ...d }, (m)
 describe("Die Stadt löst · die Post", () => {
   it("nur offene Dinge bekommen ihre Kennung, mit den Personen dahinter", () => {
     expect(loesenForm({ o: [{ z: "x" }, { z: "ok" }, { z: "w" }, { z: "x" }] }, [[{ o: { id: "anfrage:1", links: ["mitarbeiter:m1", "baustelle:b"] } }], [{ o: { id: "a" } }], [{ o: { id: "ln:1", links: [{ id: "schicht:1" }] } }, { o: { id: "ln:2" } }], []])).toMatchObject({ i: { 0: "anfrage:1", 2: ["ln:1", "ln:2"] }, p: { 0: ["m1"] } });
+  });
+  it("Schalter aus : der Teil liefert leer, nicht nichts ; sonst sagt die Stadt « nicht gelesen » und legt ihre Lesung nicht mehr ab", async () => {
+    schalterLeserSetzen(() => ({})); const r = await teil.rechne({ D1: { o: [] }, DINGE: [] }); for (const w of teil.liefert) expect(r[w]).not.toBe(undefined); expect(r.Z_loesen).toBe(null); schalterLeserSetzen(null);
   });
   it("fragen : die Knöpfe sofort, danach wer schon erinnert hat", async () => {
     const E = empfangNeu({ wer: () => W, darf: () => true, erinnert: async (u, l) => ({ [l[0]]: { wort: "erinnert, 23:12" } }) }), l = await ruf(E, { art: "loesung-lesen", nr: 1, ursache: "beleg", dinge: D });

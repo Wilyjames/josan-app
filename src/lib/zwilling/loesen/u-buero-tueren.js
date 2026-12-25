@@ -66,7 +66,7 @@ async function uebergeben({ dinge, an }, wer, H) {
     const l = mitRecht({ ding: d, stamm: X.stamm, konten: X.konten, rollen: X.R.rollenMitRecht(d.recht), tag: X.tag }), neu = an ? l.find((k) => k.id === an) : l[0]; if (!neu) return an ? "Diese Person darf den Bildschirm nicht öffnen." : "Sonst darf niemand diesen Bildschirm öffnen. Gib das Recht.";
     const ops = d.art === "haupt" ? funktionUebergeben({ stamm: X.stamm, funktion_id: d.funktion, von_profil: d.konto, an_profil: neu.id, ab: X.tag }) : [...alt.flatMap((z) => zuordnungBeenden({ zuordnung: z, ab: X.tag })), zuordnungOp({ id: neueId(), profil_id: neu.id, funktion_id: d.funktion, rolle: "vertretung", gueltig_ab: X.tag, gueltig_bis: null })];
     await H.stammSchreiben(ops); const vorher = ops.map((o) => X.stamm.zuordnungen.find((z) => z.id === o.id)).filter(Boolean);
-    rueck.push({ ding: id, vorher, ops }); namen.push(neu.name); X.stamm = { ...X.stamm, zuordnungen: [...X.stamm.zuordnungen.filter((z) => !ops.some((o) => o.id === z.id)), ...ops.map((o) => ({ ...o, art: o.rolle }))] }; return "";
+    rueck.push({ ding: id, vorher, ops }); namen.push(neu.name.replace(/ \(ohne Namen\)$/u, "")); X.stamm = { ...X.stamm, zuordnungen: [...X.stamm.zuordnungen.filter((z) => !ops.some((o) => o.id === z.id)), ...ops.map((o) => ({ ...o, art: o.rolle }))] }; return "";
   });
   return fertig(r, r.getan.length === 1 ? `An ${namen[0]} gegeben` : `${r.getan.length} Aufgaben weitergegeben`, wer, { namen, zurueck: { porte: "bueroUebergabeZurueck", args: { schritte: rueck } } });
 }
@@ -84,7 +84,7 @@ async function rechtGeben({ dinge }, wer, H) {
   if (!darfRechteAendern(wer.drole)) {   // Rechte ändert nur der Administrator (Inhaber, 27.10.2026): die Geschäftsführung gibt es ihm als Aufgabe
     const warum = (id) => { const d = rechtDing(id); return !d || !rolle(d) ? "Das Konto ist nicht gelesen." : R.rollenMitRecht(d.recht).includes(rolle(d)) ? HAT : ""; }, nicht = L(dinge).map((id) => [id, warum(id)]).filter(([, g]) => g), gut = L(dinge).filter((id) => !warum(id)); if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || "Nichts geändert.", zurueck: null };
     const l = [...new Set(gut.map((id) => satz(rechtDing(id))))], a = await aufgabeGeben(H, { an: "master", titel: `Recht geben: ${kurzL(l, 2)}`, beschreibung: l.join("\n") }, wer);
-    return { ...fertig({ getan: gut, nicht }, "Aufgabe an den Administrator", wer, { namen: l, zurueck: a && a.id ? { porte: "bueroAufgabenZurueck", args: { aufgaben: [{ id: a.id, dinge: gut }] } } : null }) };
+    return { worte: Object.fromEntries(gut.map((id) => [id, "An den Administrator übergeben"])), ...fertig({ getan: gut, nicht }, "Aufgabe an den Administrator", wer, { namen: l, zurueck: a && a.id ? { porte: "bueroAufgabenZurueck", args: { aufgaben: [{ id: a.id, dinge: gut }] } } : null }) };
   }
   const neu = new Map(), namen = [];
   const r = await einzeln(dinge, async (id) => {

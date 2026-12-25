@@ -103,6 +103,7 @@ describe("les messages des Mitarbeiter et le Postfach, sur place", () => {
   });
   it("un thème que le profil ne lit pas, un message disparu, « weitere Nachrichten » : rien n'est touché, la raison est dite", async () => {
     await sSet("state:msgs", [msg("l1", "ma-1", "Übung Eins", { topic: "lohn" })]); const F = { ...WER, drole: "fuhrpark" }; expect((await tu("nachricht", "nachricht-lesen", [Z("l1", "Übung Eins"), Z("weg", "X")], "", F)).nicht).toEqual([["mitteilung:l1", "Dein Profil liest dieses Thema nicht."], ["mitteilung:weg", "Diese Nachricht gibt es nicht mehr."]]); expect((await lies())[0].rd).toBe(false);
+    await sSet("state:msgs", [msg("l:1", "ma-1", "Übung Eins", { topic: "lohn" }), msg("l2", "ma-2", "Übung Zwei")]); const alle = ["mitteilung:l_1", "mitteilung:l2", "mitteilung:weg", "dringend:x"]; expect(await TUEREN.nachrichtMeine({ dinge: alle }, F)).toEqual(alle.slice(1)); expect(await TUEREN.nachrichtMeine({ dinge: ["dringend:x"] }, F)).toBe(null);   // JUMEAU-3 25.12 : fremdes Thema, kein Knopf
     expect(worte("nachricht", [Z("rest", "")]).map((x) => x.id)).toEqual(["aufgabe-nachricht"]); expect(worte("nachricht", [{ id: "postfach:a_verwaltung_x", dran: "Verwaltung", grund: "Zuletzt hat der Mitarbeiter geschrieben, das Büro noch nicht" }])[0].id).toBe("nachricht-antworten");
   });
   it("Postfach : le fil de l'Abteilung est lu, puis on y répond ; Rückgängig retire la réponse", async () => {
@@ -114,6 +115,10 @@ describe("les messages des Mitarbeiter et le Postfach, sur place", () => {
 });
 
 describe("de la ville à la porte, par le canal", () => {
+  it("eine fremde Meldung hat keinen Knopf « Bestätigen » (JUMEAU-2 25.12)", async () => {
+    const { ALLE_TUEREN } = await import("../tueren.js"); welt(false); await laeute("a", "a2");
+    expect(await ALLE_TUEREN.meldungMeine({ dinge: ["signal:a", "signal:fremd", "zeile:x"], auch: { "signal:a": ["signal:a", "signal:a2"] } }, WER)).toEqual(["signal:a"]); expect(await ALLE_TUEREN.meldungMeine({ dinge: ["signal:a"], auch: { "signal:a": ["signal:fremd"] } }, WER)).toEqual([]);
+  });
   it("la ligne réunie nomme ses copies ; la page dit la chose, l'app confirme toutes ses cloches et garde le retour", async () => {
     const { loesenForm } = await import("../../../../modules/planspielFassung/direkt/bauer/loesen.js"), { empfangNeu } = await import("../../../../modules/planspielFassung/loesen/empfang.js"); welt(false); await laeute("a", "a2", "b");
     const F = loesenForm({ o: [{ z: "w" }, { z: "w" }] }, [[{ o: { id: "signal:a", auch: ["signal:a", "signal:a2"] } }], [{ o: { id: "signal:b", auch: ["signal:b"] } }]]); expect([F.i, F.a]).toEqual([{ 0: "signal:a", 1: "signal:b" }, { "signal:a": ["signal:a", "signal:a2"] }]);

@@ -134,9 +134,11 @@ async function antragZurueck({ rueck }, wer, H) {
   return fertig(getan, nicht, `${viele(getan.length, "Entscheidung", "Entscheidungen")} zurückgenommen, ${uhr(wer.jetzt)}`);
 }
 /** Die offenen Anträge, die dieses Profil entscheiden darf : zum Wählen ; die Meldung « Schichttausch offen » zeigt nur Tausch. */
-async function offene({ dinge }, wer, H) {
+/** `frei` : nur, was sich wirklich genehmigen lässt ; ein Tausch wartet zuerst auf das Ja des Kollegen (JUMEAU-2 25.12). */
+async function offene({ dinge }, wer, H, frei = false) {
+  const { tauschKollegeFehler } = await import("../../../modules/antraege/timeline.js");
   const S = await antraegeVon([], wer, H, { alle: true }), nurTausch = L(dinge).some((d) => /tausch/iu.test(txt(d))), nurAbw = L(dinge).some((d) => /abwesenheit/iu.test(txt(d))), aus = [];
-  const nimm = (l, vor, ok) => { for (const a of L(l)) if (!a.deletedAt && ok(a.typ) && S.darfArt(a.typ) && S.Q.antragWartetAufEntscheidung(a.status)) aus.push([`${vor}:${a.id}`, [txt(a.name) || "ohne Namen", ARTWORT[a.typ] || "Antrag", tage(a)].filter(Boolean).join(", "), a.fileId || a.dateiId ? "Mit Dokument, zuerst ansehen" : "", txt(a.von)]); };
+  const nimm = (l, vor, ok) => { for (const a of L(l)) if (!a.deletedAt && ok(a.typ) && S.darfArt(a.typ) && !(frei && tauschKollegeFehler(a, "genehmigt")) && S.Q.antragWartetAufEntscheidung(a.status)) aus.push([`${vor}:${a.id}`, [txt(a.name) || "ohne Namen", ARTWORT[a.typ] || "Antrag", tage(a)].filter(Boolean).join(", "), a.fileId || a.dateiId ? "Mit Dokument, zuerst ansehen" : "", txt(a.von)]); };
   if (!nurTausch) nimm(S.A, "abwesenheit", (t) => !nurAbw || t === "urlaub" || t === "krank"); if (!nurAbw) nimm(S.B, "antrag", (t) => !nurTausch || t === "tausch"); return aus.sort((a, b) => a[3].localeCompare(b[3])).map(([w, t, g]) => (g ? [w, t, g] : [w, t]));
 }
 async function ersatzAufgabe({ dinge }, wer, H) {
@@ -150,8 +152,8 @@ async function ersatzAufgabe({ dinge }, wer, H) {
 /** Liest nur, bevor gedrückt wird : Namen für den Knopf, und welche Schritte sicher nein sagen (u-verwaltung.js#verwWissenSetzen). Ungelesen : alles bleibt, wie es ist. */
 async function wissen({ dinge }, wer, H) {
   const alle = L(dinge).map((d) => (typeof d === "object" && d ? txt(d.id) : txt(d))), an = alle.filter((i) => /^(?:abwesenheit|antrag)$/u.test((verwDing(i) || {}).art)), nw = alle.filter((i) => !an.includes(i) && (verwDing(i) || /^vorwarnung:/u.test(i))), je = {};
-  if (an.length) { const S = await antraegeVon(an, wer, H); for (const i of an) { const x = S.finde(i); if (x.grund === UNGELESEN) continue; je[i] = { zu: x.grund === ANDERE ? ["genehmigen", "ablehnen", "fragen"] : x.a && x.a.status === "rueckfrage" ? ["fragen"] : [] }; } }
-  if (nw.length && darf("verwaltung", wer)) { const S = await stueckeVon(nw, wer, H); if (S) for (const i of nw) { const x = S.aus.get(i); if (!x || x.grund) continue; const m = x.d ? await H.medizin(S.typen.get(x.d.typId), wer.drole) : { darf: true }; je[i] = { namen: [...new Set(x.l.map((s) => txt(s.ma.name)))], zu: x.d ? [...(txt(x.d.pruefung && x.d.pruefung.status) === "geprueft" || !m.darf ? ["pruefen"] : []), ...(m.darf ? [] : ["datum"])] : [] }; } }
+  if (an.length) { const { tauschKollegeFehler } = await import("../../../modules/antraege/timeline.js"), S = await antraegeVon(an, wer, H); for (const i of an) { const x = S.finde(i); if (x.grund === UNGELESEN) continue; je[i] = { zu: x.grund === ANDERE ? ["genehmigen", "ablehnen", "fragen"] : [...(x.a && x.a.status === "rueckfrage" ? ["fragen"] : []), ...(x.a && tauschKollegeFehler(x.a, "genehmigt") ? ["genehmigen"] : [])] }; } }
+  if (nw.length && darf("verwaltung", wer)) { const S = await stueckeVon(nw, wer, H); if (S) for (const i of nw) { const x = S.aus.get(i); if (!x || x.grund === UNGELESEN) continue; if (x.grund) { je[i] = { zu: ["anfordern"] }; continue; } const m = x.d ? await H.medizin(S.typen.get(x.d.typId), wer.drole) : { darf: true }; je[i] = { namen: [...new Set(x.l.map((s) => txt(s.ma.name)))], zu: x.d ? [...(txt(x.d.pruefung && x.d.pruefung.status) === "geprueft" || !m.darf ? ["pruefen"] : []), ...(m.darf ? [] : ["datum"])] : [] }; } }
   verwWissenSetzen(je); return { gelesen: Object.keys(je).length };
 }
 
@@ -159,6 +161,6 @@ export const verwLoesenTueren = (H = VERW_HAUS) => ({
   [VERW_TUER.ANFORDERN]: (a, w) => anfordern(a, w, H), vwAnforderungZurueck: (a, w) => anfordernZurueck(a, w, H), [VERW_TUER.STUECKE]: (a, w) => stuecke(a, w, H), [VERW_TUER.DATUM]: (a, w) => datum(a, w, H), vwDatumZurueck: (a, w) => datumZurueck(a, w, H),
   [VERW_TUER.GEPRUEFT]: (a, w) => pruefen(a, w, H), vwGeprueftKann: async ({ dinge }, w) => { const S = await stueckeVon(dinge, w, H); return S && dinge.filter((id) => { const x = S.aus.get(id); return !x.grund && txt(x.d && x.d.pruefung && x.d.pruefung.status) !== "geprueft"; }); }, vwGeprueftZurueck: ({ dinge, vorher }, w) => pruefen({ dinge }, w, H, "", vorher),
   [VERW_TUER.GENEHMIGEN]: (a, w) => entscheiden(a, w, H, "genehmigt"), [VERW_TUER.ABLEHNEN]: (a, w) => entscheiden(a, w, H, "abgelehnt"), [VERW_TUER.FRAGEN]: (a, w) => entscheiden(a, w, H, "rueckfrage"), vwAntragZurueck: (a, w) => antragZurueck(a, w, H),
-  [VERW_TUER.ANTRAEGE]: (a, w) => offene(a, w, H), [VERW_TUER.ERSATZ]: (a, w) => ersatzAufgabe(a, w, H), [VERW_TUER.WISSEN]: (a, w) => wissen(a, w, H),
+  [VERW_TUER.ANTRAEGE]: (a, w) => offene(a, w, H), [VERW_TUER.FREI]: (a, w) => offene(a, w, H, true), [VERW_TUER.ERSATZ]: (a, w) => ersatzAufgabe(a, w, H), [VERW_TUER.WISSEN]: (a, w) => wissen(a, w, H),
 });
 export const TUEREN = verwLoesenTueren();

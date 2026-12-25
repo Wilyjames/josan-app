@@ -5,6 +5,7 @@
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
 import { ohneZahlOeffnet } from "../zahl-oeffnet-1224/_app.js";
+import { ohneDatumApp, ohneDatumBand } from "../datum-sichtbar-1225/_komplemente.js";   // kein rohes Datum auf dem Schirm (25.12) : sa propre liste fermée
 import { ohneAbsageApp } from "../alarm-wahr-personen-1224/_absageApp.js";
 import { ohneFadenApp } from "../../modules/wilyTeam1224/__tests__/_komplementeApp.js";   // « Frag Wily » dans Team (24.12, team:wily_faden_1224, AUS) : sa propre liste fermée
 import { ohnePlattformApp } from "../../modules/wilyPlattform1224/__tests__/_komplementeApp.js";   // la plateforme « Smart + Wily » (24.12, josan:wily_plattform_1224, AUS) : sa propre liste fermée
@@ -815,6 +816,12 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["  return(<div className=\"modal-bg fl-bg\"><style>{\".wtoast{display:none}\"}</style><div className=\"fl-card\">", "  return(<div className=\"modal-bg fl-bg\"><div className=\"fl-card\">"]),
   ]),
   "src/AuthGate.jsx": Object.freeze([
+    // Zug 40 (0de3d856fa1, 24.12) : un seul écran de démarrage, du logo jusqu'à l'app (StartBild)
+    Object.freeze(["import { faul } from \"./components/FaulerBildschirm.jsx\"; import StartBild from \"./components/StartBild.jsx\";", "import { faul } from \"./components/FaulerBildschirm.jsx\";"]),
+    Object.freeze(["const warte = () => <LadeWache><StartBild /></LadeWache>;   // 24.12 : l'écran de démarrage reste jusqu'à l'app ; le gabarit de faul() passait sans style, sur fond blanc\nconst App = faul(() => import(\"./legacy/App.jsx\"), { warte });", "const App = faul(() => import(\"./legacy/App.jsx\"));"]),
+    Object.freeze(["const MaSchlank = faul(() => import(\"./ma/MaSchlank.jsx\"), { warte });", "const MaSchlank = faul(() => import(\"./ma/MaSchlank.jsx\"));"]),
+    Object.freeze(["    <StartBild text={txt}>", "    <div style={{ minHeight: \"100svh\", background: \"radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)\", display: \"flex\", alignItems: \"center\", justifyContent: \"center\", padding: \"24px\", textAlign: \"center\", color: \"#8894A2\", fontFamily: \"var(--jf)\", fontSize: \"var(--fs-lg)\", fontWeight: 600 }}>"]),
+    Object.freeze(["    </StartBild></LadeWache>", "      <span>{txt}</span>\n    </div></LadeWache>"]),
     // CSS-TELEFON (23.12, ordre du Chef sur le téléphone) : la mention légale de la porte ne descend plus sous 12 px
     Object.freeze(["color:rgba(255,255,255,.62);font-size:max(12px,var(--fs-xs));font-weight:700", "color:rgba(255,255,255,.62);font-size:var(--fs-xs);font-weight:700"]),
     // MA-3 24.12 (F2, clé ma:zwei_geraete_1224, éteinte) : l'écran de connexion dit que des saisies attendent encore sur l'appareil
@@ -1034,6 +1041,10 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // Zug 42/43 : Wily lernt, Druckplan
+  Object.freeze(["WilyLerntSchirm=faul(()=>import(\"../modules/assistent/lernt1224/WilyLerntSchirm.jsx\")); const ", ""]),
+  Object.freeze(["{view===\"assistent\"&&(istAdmin(drole)||drole===\"chefin\")&&schalterAn(\"josan:wily_lernt_1224\")===true&&<div data-anker=\"wily-lernt.tor\"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}", ""]),
+  Object.freeze(["printEinsatzplan }; export { ", ""]),
   // Zug 41b : zielImFeld, Ausfall vor Ort
   Object.freeze(["zielImFeld(z);", ""]),
   Object.freeze(["/* 23.12.2026 : A-Nr. / Projekt-Nr. saisie, les champs vides viennent du projet (planFelder1223.js) */ /* 24.12 : « War vor Ort » d'un Ausfall payé (lohn:ausfall_vor_ort_1224), jamais dans un mois clos */ const ausfallOrtSetzen=async(bi,d,je)=>{if(monatSperrt(d)||nurLesen)return;const vorher=week.blocks[bi]&&week.blocks[bi].days[d];const {ortSchreiben,ortVerlauf}=await import(\"../modules/einsatzsteuerung/ausfallOrtSchreiben.js\");mut(w=>{const X=w.blocks[bi]&&w.blocks[bi].days[d];if(X)ortSchreiben(X,je);});logEreignis({...ortVerlauf({week,bi,d,vorher,je}),aktion:\"ausfall_vor_ort\"}).catch(err=>console.warn(\"[plan] Verlauf\",err));}; const setNummer=async(bi,d,f,v)=>{await setDay(bi,d,f,v);if(nurLesen||!clean(v))return;const tg=week.blocks[bi]&&week.blocks[bi].days[d];await planAusProjekt({tag:tg,feld:f,wert:v,tt,melden:(t)=>toast(t),schreiben:(neu)=>{mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(!D||clean(D[f])!==clean(v))return;for(const k of Object.keys(neu))if(!clean(D[k]))D[k]=neu[k];});Object.keys(neu).forEach(k=>uebMerken(bi,d,\"info:\"+k));}});}; ", ""]),
@@ -1145,6 +1156,7 @@ export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
 ]) });
 
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  if (/src\/legacy\/App\.jsx$/.test(pfad)) quelle = ohneDatumApp(quelle); else if (/etape5\/ZwillingModulBand\.jsx$/.test(pfad)) quelle = ohneDatumBand(quelle);
   if (pfad === "src/legacy/App.jsx") quelle = ohneZahlOeffnet(quelle);   // Z2 24.12 : das jüngste zuerst
   if (pfad === "src/legacy/App.jsx") quelle = ohneFadenApp(quelle);   // d'abord les plus récents : « Frag Wily » a déplacé des mots que d'autres paires citent
   if (pfad === "src/legacy/App.jsx") quelle = ohnePlattformApp(quelle);
@@ -1166,6 +1178,9 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
   if (voraus.length > 2) throw new Error(`NON PROUVÉ : ${pfad} : useVorausNachholen trouvé ${voraus.length - 1} fois`);
   let s = vorAutomatik(pfad, voraus.join(vorausAlt));
   if (pfad === "src/styles.js") {   // CSS-SOCLE (23.12) : lignes entières de CSS_STYLES, une fois chacune ou absentes (fichier d'avant)
+    const nC = s.split(CSS_COCKPIT_1225[0]).length - 1;
+    if (nC > 1) throw new Error(`NON PROUVÉ : styles.js : ligne « cockpit » trouvée ${nC} fois`);
+    if (nC === 1) s = s.replace(CSS_COCKPIT_1225[0], () => CSS_COCKPIT_1225[1]);
     const z = s.split("\n");
     for (const [neu, alt] of CSS_STYLES) { const n = z.filter((x) => x === neu).length; if (n > 1) throw new Error(`NON PROUVÉ : styles.js : ligne trouvée ${n} fois`); if (n) z[z.indexOf(neu)] = alt; }
     s = z.join("\n");
@@ -1195,9 +1210,37 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
   return s;
 }
 
+/** 25.12, Chef : « enleve l effet cockpit » (af13244c586). [la ligne d'aujourd'hui, le bloc d'avant ENTIER], mot pour mot ; une seule fois, ou absente (fichier d'avant). */
+export const CSS_COCKPIT_1225 = Object.freeze([
+  "/* 25.12.2026, Chef : « enleve l effet cockpit ». Le voile de bord, les coins de dalle et les montants du menu sont retires. */",
+  [
+    "@media screen and (min-width:1021px){",
+    " .app-bg::after{content:\"\";position:fixed;inset:0;pointer-events:none;z-index:40;",
+    "  border-radius:var(--kurve-rund);",
+    "  box-shadow:",
+    "   inset 0 1px 0 var(--kurve-licht),",
+    "   inset 0 0 var(--kurve-tiefe) calc(var(--kurve-tiefe) / -5) var(--kurve-rand),",
+    "   inset var(--kurve-seite) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand),",
+    "   inset calc(var(--kurve-seite) * -1) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand)}",
+    " .side::after{content:\"\";position:absolute;inset:0;pointer-events:none;",
+    "  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 70px 90px -80px rgba(255,255,255,.09),inset 0 -90px 120px -110px rgba(0,0,0,.6)}",
+    "}",
+    "@media screen and (min-width:1900px){:root{--kurve-tiefe:180px;--kurve-seite:120px}}",
+    "@media screen and (min-width:2400px){:root{--kurve-tiefe:220px;--kurve-seite:200px}}",
+  ].join("\n"),
+]);
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // Zug 43 (K7, 24.12) : le dégradé de l'image du Proprietaire vit dans la règle .side
+  Object.freeze(["import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA, SEITE_VERLAUF } from \"./styles/tokens.js\"; import { TABLET_CSS } from \"./styles/tablet.js\"; import { QUALITAET_CSS } from \"./styles/qualitaet.js\";", "import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from \"./styles/tokens.js\"; import { TABLET_CSS } from \"./styles/tablet.js\"; import { QUALITAET_CSS } from \"./styles/qualitaet.js\";"]),
+  Object.freeze([".side{background:${SEITE_VERLAUF};box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;height:100dvh;z-index:30}", ".side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;height:100dvh;z-index:30}"]),
+  Object.freeze(["/* .side en sombre : le dégradé de jour vaut aussi la nuit (refonte/side.js, ordre du Chef du 24.12.) */", "[data-theme=dark] .side.no-print{background:linear-gradient(180deg,#141b26,#10141b)}"]),
+  Object.freeze([".kf-entry.kf-entry.kf-entry.kf-entry.kf-entry{border-color:${C.primSoft};background:linear-gradient(180deg,#fff,${C.primPale})}", ".kf-entry{border-color:${C.primSoft}!important;background:linear-gradient(180deg,#fff,${C.primPale})!important}"]),
+  Object.freeze(["[data-theme=dark] .kf-entry.kf-entry.kf-entry.kf-entry.kf-entry{background:#26221A;border-color:#4A3A1E}", "[data-theme=dark] .kf-entry{background:#26221A!important;border-color:#4A3A1E!important}"]),
+  // Zug 41 (24.12) : l'image du Proprietaire, le dégradé de la barre quitte styles.js pour refonte/side.js
+  Object.freeze([" .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:21.5rem;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0}", " .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0;background:linear-gradient(184deg,#1A2740 0%,#152136 55%,#111B2E 100%)}"]),
+  Object.freeze(["/* 24.12 : le dégradé de la barre vit dans refonte/side.js (--rf-nacht-verlauf), le même dans les deux thèmes */", "[data-theme=dark] .side.no-print{background:linear-gradient(180deg,#141b26,#10141b)}"]),
   // Zug 39 (Z3, 24.12) : deux règles sans élément à l'écran perdent leur marque de force ; le plafond de 99 tient
   Object.freeze(["  .m-dup{display:none}", "  .m-dup{display:none!important}"]),
   Object.freeze([" .side-foot .role-chip,.side-foot .mode-pill{display:none}", " .side-foot .role-chip,.side-foot .mode-pill{display:none!important}"]),

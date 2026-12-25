@@ -26,7 +26,8 @@ export const HAUS_WIDERRUF = Object.freeze({
   fahrtenPlanen: { porte: "fahrtenPlanenZurueck", text: "Die neuen Fahrten und Vorschläge zurücknehmen" },
   fahrtenAnpassen: { porte: "fahrtenAnpassenZurueck", text: "Die Fahrten wieder so eintragen wie vorher" },
   planSchichtAnlegen: { porte: "planSchichtAnlegenZurueck", text: "Die neue Schicht wieder entfernen" },
-  zielPlanUebernehmen: { porte: "zielPlanUebernehmenZurueck", text: "Die neue Baustelle mit ihrem Team wieder aus dem Plan nehmen" },   // ZWILLING-SMART-4 24.12 (zielPlan1224/uebernehmen.js)
+  zielPlanUebernehmen: { porte: "zielPlanUebernehmenZurueck", text: "Das eingetragene Team wieder aus dem Plan nehmen" },   // ZWILLING-SMART-4 24.12 (zielPlan1224/uebernehmen.js)
+  planZusageEintragen: { porte: "planZusageEintragenZurueck", text: "Die eingetragene Zusage wieder entfernen" },
   baustelleLaufzeit: { porte: "baustelleLaufzeitZurueck", text: "Das frühere Ende wieder eintragen" },
   versicherungsmeldungVorbereiten: { porte: "versicherungsmeldungZurueck", text: "Die vorbereitete Meldung wieder entfernen" },
 });

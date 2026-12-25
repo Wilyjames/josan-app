@@ -39,7 +39,7 @@
 //  15.08 ; il aura duré dix-neuf jours. Banc :
 //  __tests__/agenten-koordination-stille-schreibungen.test.js.
 // ============================================================
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { DROLE_LABEL } from "../../lib/roles.js"; import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { unterGeste, dateienGeste } from "./schirmRegeln.js";   // PR-gf-c-05 (rev-koordination 1111) : un geste par élément
@@ -923,8 +923,11 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   mitRue
     // APRÈS l'écriture et la trace, et seulement s'il y a quelqu'un à
     // prévenir : une tâche prise pour soi-même (`quelle: "selbst"`) n'a pas
     // de délégant, et `melde` n'échoue jamais la suppression.
-    if (t.zugewiesenVon)
-      await melde(aufgabeGeloeschtNotif(t.zugewiesenVon,
+    // 25.12.2026 (vu au banc) : `zugewiesenVon` porte parfois le NOM de qui a donné la tâche (la main du Zwilling, KoordBereich) ; la cloche partait à « dispo:<Name> » et n'atteignait
+    // personne. L'adresse est un PROFIL : celui du poseur ; et qui reprend sa propre tâche n'apprend pas qu'il vient de la reprendre.
+    const profil = (x) => !!x && Object.prototype.hasOwnProperty.call(DROLE_LABEL, x), poseur = aufgabePoseur(t), an = profil(t.zugewiesenVon) ? t.zugewiesenVon : t.zugewiesenVon && profil(poseur) && poseur !== rolle ? poseur : "";
+    if (an)
+      await melde(aufgabeGeloeschtNotif(an,
         { titel: t.titel, besitzerRolle: t.besitzerRolle, wer, deadline: t.deadline || null }));
     // 04.09.2026 (20 h 00) — la tâche n'existe plus : les deux cloches du
     // cycle de suivi non plus. Un « bitte prüfen » qui ouvre une ligne

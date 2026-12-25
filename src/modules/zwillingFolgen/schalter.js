@@ -14,3 +14,5 @@ export function folgenVorGesteAn() {
 }
 /** Banc seulement : true / false force la clé, null rend la main à la carte. */
 export function folgenVorGesteSetzen(an) { forciert = an == null ? null : !!an; }
+/** « Der Zwilling löst » (zwilling:loest_alles_1224) : un appui agit. Même règle : seulement « an ». */
+export const loestAllesAn = () => { if (forciert !== null) return forciert; try { return schalterAn("zwilling:loest_alles_1224") === true; } catch { return false; } };

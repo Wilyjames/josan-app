@@ -4,7 +4,7 @@
 //  geste lit (personalAbwesenheit, personalAntrag, personalAkte, personalPapier). Le geste garde sa carte, son droit et son « Ja ».
 //  Rien n'est écrit ici ; un nom, un jour ou un nombre qui n'est pas dit n'est jamais ajouté. Une question n'est pas un ordre.
 // ============================================================
-import { personenImSatz } from "./handelnEmpfaenger.js"; import { txt, klein, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { berlinTag } from "../../lib/dates.js";
+import { REGELN_MEHR, REGELN_VOR } from "./personalOrdreMehr1225.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { txt, klein, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { berlinTag } from "../../lib/dates.js"; import { kleinUnbekannt } from "./voll1224/personalHilfe.js";
 
 const PROFILE = new Set(["verwaltung", "chefin", "master", "lohn", "teamleiter", "einsatzleiter"]);
 const FRAGT = /^(?:und\s+)?(?:wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|wann|warum|wieso|weshalb|gibt|gab|ist|sind|war|waren|hat|haben|hatte|kann|können|darf|dürfen|muss|müssen|soll|sollen|braucht|fehlt|läuft|bei\s+wem|von\s+wem|bis\s+wann|seit\s+wann|zeig|sag\s+mir|ob)(?![\p{L}])/iu;
@@ -17,6 +17,7 @@ export function tageMitMonat(s, jetzt) {
   return s.replace(/\b(ab|vom|von|am|den|seit|bis|zum)\s+(\d{1,2})\.?(\s*(?:bis(?:\s+zum)?|-|–)\s*)(\d{1,2})\.(?!\s?\d|\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez))/giu, (_, v, a, r, b) => { const x = mit(+a), y = mit(+b); return `${v} ${x} bis ${y}`; })
     .replace(/\b(ab|vom|am|den|seit|bis|zum)\s+(\d{1,2})\.(?!\s?\d|\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez))(?=[\s,;.!]|$)/giu, (_, v, a) => `${v} ${mit(+a)}`);
 }
+
 const TAG = "(?:(?:über)?morgen|heute|gestern|(?:nächsten?\\s+|kommenden?\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|\\d{1,2}\\.\\s?(?:\\d{1,2}\\.(?:\\d{2,4})?|(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?:\\s+\\d{4})?))";
 /** Le temps dit : « ab 28.12. bis 30.12. », « bis Freitag », « heute », « nächste Woche ». */
 function zeitIm(s) {
@@ -34,7 +35,7 @@ const NACH = /\b(?:nachfragen|nachhaken|rückfrage|rückfragen|zurückgeben|zur�
 
 /** Demandes : approuver, refuser, rendre, redemander, annuler — le verbe à la fin, ou un « passt ». */
 function antrag(s, wer) {
-  const was = sache(s); if (!was || (!wer && !mehrere(s) && !/\b(?:urlaub|tausch|vorschuss|antrag)\b/iu.test(s))) return null; const von = wer ? ` von ${wer}` : "", zeit = zeitIm(s.replace(/:\s.*$/u, "")), wann = zeit ? ` ${/^(?:von|ab|am|bis)/u.test(zeit) ? zeit.replace(/^(?:ab|am) /u, "vom ") : zeit}` : "", grund = grundVon(s), W = mehrere(s) ? `alle ${was === "den Urlaub" ? "Urlaubsanträge" : was === "die Krankmeldung" ? "Krankmeldungen" : "Anträge"}` : was;
+  const was = sache(s); if (!was || (!wer && !mehrere(s) && !/\b(?:urlaub|tausch|vorschuss|antrag)\b/iu.test(s))) return null; const fremd = wer ? null : kleinUnbekannt(s, true), von = wer || fremd ? ` von ${wer || fremd}` : "" /* Z0, 25.12. : ein Name, den niemand hat, bleibt stehen ; ohne ihn nahm die Karte den Antrag eines anderen */, zeit = zeitIm(s.replace(/:\s.*$/u, "")), wann = zeit ? ` ${/^(?:von|ab|am|bis)/u.test(zeit) ? zeit.replace(/^(?:ab|am) /u, "vom ") : zeit}` : "", grund = grundVon(s), W = mehrere(s) ? `alle ${was === "den Urlaub" ? "Urlaubsanträge" : was === "die Krankmeldung" ? "Krankmeldungen" : "Anträge"}` : was;
   if (NACH.test(s)) { const f = grund && !/^zurück/iu.test(grund) ? grund : ""; return wer ? `Frag ${wer} zu ${was.replace(/^den\b/u, "dem").replace(/^die\b/u, "der").replace(/^das\b/u, "dem")}${f ? `: ${f}` : ""}`.replace("zu dem", "zum").replace("zu der", "zur") : null; }
   if (STORNO.test(s)) return `Storniere ${W}${von}${wann}${grund ? `: ${grund}` : ""}`; if (NEIN.test(s)) return `Lehne ${W}${von}${wann} ab${grund ? `: ${grund.replace(NEIN, "").trim()}` : ""}`; if (JA.test(s)) return `Genehmige ${W}${von}${wann}`; return null;
 }
@@ -42,7 +43,7 @@ const NUMMER = /(\+?\d[\d\s/()-]{5,}\d)/u, MAIL = /(\S+@\S+\.[a-z]{2,})/iu, NEUE
 const REGELN = [
   (s) => (/\b(?:excel|xlsx|tabelle|csv)\b/iu.test(s) && /\b(?:resturlaub|urlaubskont\p{L}*|urlaubsliste|urlaubstage|resturlaube)\b/iu.test(s) && !/^(?:bitte\s+)?erstell\S*/iu.test(s) ? "Erstell eine Excel-Liste mit dem Resturlaub aller Mitarbeiter" : null),
   // maladie : « X krank ab 28. bis 30., zettel kommt noch »
-  (s, d) => { if (!d.wer || !/\bkrank(?:gemeldet|geschrieben)?\b/iu.test(s) || VERB.test(s) || /\b(?:krankmeldung|krankenschein|gesund)\b/iu.test(s)) return null; const z = zeitIm(s); if (!z || /\bist\b.*\bkrank[.!]?$/iu.test(s) || !/\b(?:ab|bis|von|vom|seit)\b|[-–]/iu.test(s.replace(d.wer, ""))) return null; const n = rest(s.replace(/^.*?\bkrank\S*(?:\s+(?:gemeldet|geschrieben))?/iu, ""), new RegExp(`(?:ab|vom|von|bis(?:\\s+zum)?|seit|am|-|–)?\\s*${TAG}`, "giu"), /\b(?:diese|nächste|kommende)\s+woche\b/giu); return `Melde ${d.wer} krank ${z}${n.length > 3 ? `: ${gross(n)}` : ""}`; },
+  (s, d) => { if (!d.wer || !/\bkrank(?:gemeldet|geschrieben)?\b/iu.test(s) || VERB.test(s) || /\b(?:krankmeldung|gesund)\b|\bkrankenschein\b(?!\s+(?:kommt|reicht|bringt|folgt|hat|gibt|schickt))/iu.test(s)) return null; const z = zeitIm(s); if (!z || /\bist\b.*\bkrank[.!]?$/iu.test(s) || !/\b(?:ab|bis|von|vom|seit)\b|[-–]/iu.test(s.replace(d.wer, ""))) return null; const n = rest(s.replace(/^.*?\bkrank\S*(?:\s+(?:gemeldet|geschrieben))?/iu, ""), new RegExp(`(?:ab|vom|von|bis(?:\\s+zum)?|seit|am|-|–)?\\s*${TAG}`, "giu"), /\b(?:diese|nächste|kommende)\s+woche\b/giu, /(?:^|[\s,])(?:(?:das|bitte|mal)\s+)*(?:eintragen|melden|aufnehmen|trag\S*\s+(?:das\s+)?ein|meld\S*\s+das|vermerken|notieren)(?=$|[\s,.!])/giu); return `Melde ${d.wer} krank ${z}${n.length > 3 ? `: ${gross(n)}` : ""}`; },
   (s, d) => (d.wer && /\b(?:urlaub|frei)\b/iu.test(s) && !VERB.test(s) && !JA.test(s) && !NEIN.test(s) && !NACH.test(s) && !STORNO.test(s) && /\b(?:eintragen|ein|braucht|möchte|will|hat|bekommt|kriegt)\b/iu.test(s) && zeitIm(s) && (/\b(?:bis|eintragen|ein)\b|\d\s*[-–]/iu.test(s)) ? `Trag Urlaub für ${d.wer} ein, ${zeitIm(s)}` : null),
   (s, d) => (VERB.test(s) && !/^(?:bitte\s+)?(?:schick|gib|weis|mach|sag)\S*\s.*(?:zurück|rückfrage)/iu.test(s) ? null : antrag(s, d.wer)),
   // un motif ou une question dits après une virgule : « lehn … ab, zu wenig Leute », « gib den Antrag … zurück, das Datum fehlt »
@@ -83,9 +84,9 @@ function sonntagNaechste(jetzt) { const h = new Date(`${berlinTag(jetzt)}T12:00:
 
 /** L'ordre court du bureau, écrit comme son geste le lit ; `null` : ce n'en est pas un, ou il est déjà écrit ainsi. */
 export function personalOrdre(q, { welt = null, kontext = null, jetzt = new Date() } = {}) {
-  const drole = kontext && kontext.drole, roh = txt(q); if (!PROFILE.has(String(drole || "")) || !roh || roh.length > 260 || /\?\s*$/u.test(roh)) return null;
+  const drole = kontext && kontext.drole, roh = txt(q); if (!PROFILE.has(String(drole || "")) || !roh || roh.length > 260 || /\?\s*$/u.test(roh) || /^(?:bitte\s+)?weis\S*\s[^:]*\baufgabe\s+zu:/iu.test(roh)) return null;   // eine fertige Weitergabe bleibt, wie sie ist
   const namen0 = new Set(maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u))), s = tageMitMonat(roh.replace(/[\p{L}']+/gu, (w) => (namen0.has(klein(w)) || !Object.hasOwn(WORT, klein(w)) ? w : WORT[klein(w)])).replace(/\s+/gu, " ").replace(/[.!\s]+$/u, (e) => (/\d\.$/u.test(roh.trim()) ? "." : e.includes("!") ? "" : "")), jetzt);
   if (FRAGT.test(s)) return null; const P = personenImSatz(s.replace(/:\s/u, " ").replace(/\ban\s+(?=(?:den|die|das|ihr\S*|sein\S*)\s)/giu, ""), maVon(welt)); if (P.mehrdeutig.length || P.personen.length > 1) return null; const wer = P.personen.length ? P.personen[0].name : "";
   const d = { wer, drole, ort: orteImSatz(s, welt)[0] || "", bisSonntag: sonntagNaechste(jetzt), namen: wer ? new RegExp(`(?:${wer.split(/\s+/u).map((w) => w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("|")})s?(?![\\p{L}])`, "giu") : /$^/u };
-  for (const r of REGELN) { const n = r(s, d); if (n) return klein(n) === klein(roh) ? null : n; } return null;
+  for (const r of [...REGELN_VOR, ...REGELN, ...REGELN_MEHR]) { const n = r(s, d); if (n) return klein(n) === klein(roh) ? null : n; } return null;
 }

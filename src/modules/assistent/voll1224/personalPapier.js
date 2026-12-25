@@ -10,8 +10,8 @@ import { txt, klein, nein, rufNeu, RUECKNAHME, sdVon, maVon, stand, nachrichten 
 import { kurz, namen, personenLesen, zeitraumLesen, ohneNamen } from "./personalHilfe.js"; import { antraegeLesen, UNGELESEN, weitergeben, kern } from "./personalAbwesenheit.js"; import { istBuero } from "../../../lib/einsatzbereich.js";
 
 export const PAPIER_TUER = Object.freeze({ NACHWEIS: "nachweisEintragen", AUSGABE: "psaAusgabeEintragen", BESTELLUNG: "psaBestellungAnlegen", EXCEL: "excelLaden" });
-const rechte = (o) => (sdVon(o.welt) || {}).schreibrechte || o.kontext.schreibRechte || schreibRechteAktuell(), darf = (o) => darfSchreiben("verwaltung", o.kontext.drole, rechte(o)), teilen = (s) => { const m = /^(.*?):\s+(\S.*)$/u.exec(txt(s)); return m ? { kopf: m[1], text: txt(m[2]).replace(/[\s.!]+$/u, "") } : { kopf: txt(s).replace(/[\s.!]+$/u, ""), text: "" }; };
-const verwaltungLesen = async (o) => (await selbstLesen(() => (o.lesen.verwaltung ? o.lesen.verwaltung() : stand("state:verwaltung")))).wert, PANNE = "Die Verwaltung ist nicht gelesen: Der Server hat zweimal nicht geantwortet. Es wird nichts geändert.", nichtMein = (was) => ({ halt: `${was} macht dein Profil nicht. Das macht die Verwaltung.` });
+export const rechte = (o) => (sdVon(o.welt) || {}).schreibrechte || o.kontext.schreibRechte || schreibRechteAktuell(), darf = (o) => darfSchreiben("verwaltung", o.kontext.drole, rechte(o)), teilen = (s) => { const m = /^(.*?):\s+(\S.*)$/u.exec(txt(s)); return m ? { kopf: m[1], text: txt(m[2]).replace(/[\s.!]+$/u, "") } : { kopf: txt(s).replace(/[\s.!]+$/u, ""), text: "" }; };
+export const verwaltungLesen = async (o) => (await selbstLesen(() => (o.lesen.verwaltung ? o.lesen.verwaltung() : stand("state:verwaltung")))).wert, PANNE = "Die Verwaltung ist nicht gelesen: Der Server hat zweimal nicht geantwortet. Es wird nichts geändert.", nichtMein = (was) => ({ halt: `${was} macht dein Profil nicht. Das macht die Verwaltung.` });
 const lebt = (x) => x && !x.deletedAt, flach = (s) => ` ${klein(s).replace(/ß/gu, "ss").replace(/[^\p{L}\d]+/gu, " ").trim()} `;
 /** Le type nommé dans la phrase : le nom entier, sinon tous ses mots longs, sinon un sigle (« G25 », « SiPo ») qu'un seul type porte. */
 export function typGenannt(satz, typen) {
@@ -35,10 +35,10 @@ async function nachweisSetzen({ id, maId, name, typId, bis, profil }) {
   const [{ verwaltungRepository }, { verlaufAkteur }] = await Promise.all([import("../../verwaltung/repository.js"), import("../../../lib/verlauf.js")]);
   try { const d = await verwaltungRepository.dokumentSpeichern({ id, mitarbeiterId: maId, typId, ausgestelltAm: null, ablaufAm: bis, akteur: (verlaufAkteur() || {}).name || DROLE_LABEL[profil] || null }); await nachlesen(); return { ok: true, id: (d && d.id) || id, hinweis: name || null }; } catch (e) { return fehler(e); }
 }
-const nachlesen = async () => { try { const { queryClient } = await import("../../../data/queryClient.js"); queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* l'écran se relit seul */ } };
-const wer = async (profil) => { const { verlaufAkteur } = await import("../../../lib/verlauf.js"); return (verlaufAkteur() || {}).name || DROLE_LABEL[profil] || null; };
+export const nachlesen = async () => { try { const { queryClient } = await import("../../../data/queryClient.js"); queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* l'écran se relit seul */ } };
+export const wer = async (profil) => { const { verlaufAkteur } = await import("../../../lib/verlauf.js"); return (verlaufAkteur() || {}).name || DROLE_LABEL[profil] || null; };
 /** Un refus de la porte se dit ; une panne du réseau se lève (l'appelant la juge). */
-const fehler = async (e) => { const [{ urteil, ANTWORT_FEHLT }, { spurJetzt }] = await Promise.all([import("../../../lib/assistent/antwortFehlt.js"), import("../../../lib/antwortSpur.js")]); return urteil(e, spurJetzt()).art === "nein" ? nein("abgelehnt", txt(e && e.message) || "Der Server hat die Änderung abgelehnt.") : nein(ANTWORT_FEHLT.code, ANTWORT_FEHLT.text); };
+export const fehler = async (e) => { const [{ urteil, ANTWORT_FEHLT }, { spurJetzt }] = await Promise.all([import("../../../lib/assistent/antwortFehlt.js"), import("../../../lib/antwortSpur.js")]); return urteil(e, spurJetzt()).art === "nein" ? nein("abgelehnt", txt(e && e.message) || "Der Server hat die Änderung abgelehnt.") : nein(ANTWORT_FEHLT.code, ANTWORT_FEHLT.text); };
 
 // ---- 2. ce qui est remis à une personne, ce qui est commandé ----------------------
 const ZAHL = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, zehn: 10 };

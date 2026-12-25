@@ -16,6 +16,8 @@ const OHNE = { ursache: "konto", recht: EINLADEN, passt: art(/^zugang:/) }, DOPP
 const WISSEN = new Map(); export const kontoWissenSetzen = (je) => { for (const [id, w] of Object.entries(je)) WISSEN.set(id, w); };
 const weg = (d) => !!(WISSEN.get(d.id) || {}).weg, ohneMail = (d) => !!(WISSEN.get(d.id) || {}).ohneMail, KW = "bueroKontoWissen";
 
+const MAIL = { ...OHNE, haupt: false, einzeln: true, wissen: KW, passt: (d) => OHNE.passt(d) && ohneMail(d), porte: "bueroMailNachtragen", args: (dinge) => ({ dinge: ids(dinge) }) };
+
 /** Zu welcher Abteilung gehört eine Sache, die niemandem gehört? Nach ihrem Namen ; ohne Treffer: die Teamleitung, sie verteilt. */
 const WORTE = [[/lohn|vorschuss/iu, "lohn"], [/fahrgemeinschaft|mitfahr/iu, "fahrgemeinschaft"], [/tank|beleg|kraftstoff/iu, "kraftstoff"], [/fahrzeug|tüv|führerschein|panne|werkstatt|adac/iu, "fuhrpark"], [/unterkunft|bett|hotel|monteurzimmer/iu, "unterkunft"], [/material|lager|bestand|psa/iu, "material"],
   [/leistungsnachweis|\bLN\b|rücklauf/iu, "lnb"], [/rechnung|kosten|zahlung/iu, "statistiker"], [/abweichung|unfall|qualität|audit|maßnahme/iu, "qm"], [/projekt|nachtrag|\bLV\b|auftrag|angebot/iu, "projektmanager"], [/schicht|einsatz|wochenplan|sakra|zusage|absage|besetzung|ersatz|bestätig/iu, "einsatzleiter"], [/dokument|vertrag|antrag|abwesen|nachweis|akte|schulung|krank|urlaub/iu, "verwaltung"]];
@@ -43,8 +45,10 @@ export const LOESUNGEN = [
     knopf: (n) => (n === 1 ? "Zur App einladen" : `${n} Personen zur App einladen`), wirkung: (n) => `${n === 1 ? "Die Person bekommt" : "Jede Person bekommt"} sofort eine E-Mail an die Adresse aus ihrer Akte. Die E-Mail lässt sich nicht zurückholen.`, args: (dinge) => ({ dinge: ids(dinge) }) },
   { ...OHNE, id: "konto-einladen-mail", haupt: false, einzeln: true, nurEinzeln: true, kurz: "E-Mail eingeben", wissen: KW, porte: "bueroEinladen", eingabe: { id: "mail", art: "text", wort: "E-Mail" },
     knopf: () => "An andere E-Mail einladen", wirkung: () => "Die Einladung geht an diese Adresse. Der Zugang gehört zur Akte der Person.", args: (dinge, { eingabe } = {}) => ({ dinge: ids(dinge).slice(0, 1), mail: wert(eingabe, "mail") }) },
-  { ...OHNE, id: "konto-mail-fehlt", haupt: false, einzeln: true, wissen: KW, passt: (d) => OHNE.passt(d) && ohneMail(d), porte: "bueroMailNachtragen",
-    knopf: (n) => (n === 1 ? "E-Mail eintragen lassen" : `${n} fehlende E-Mails eintragen lassen`), wirkung: (n) => `In ${n === 1 ? "der Akte" : `${n} Akten`} steht keine E-Mail. Die Verwaltung bekommt ${n === 1 ? "den Namen" : "die Namen"} als Aufgabe, mit Frist morgen. Danach geht die Einladung.`, args: (dinge) => ({ dinge: ids(dinge) }) },
+  { ...MAIL, id: "konto-mail-fehlt", darf: (wer) => wer.drole !== "verwaltung", knopf: (n) => (n === 1 ? "E-Mail eintragen lassen" : `${n} fehlende E-Mails eintragen lassen`),
+    wirkung: (n) => `In ${n === 1 ? "der Akte" : `${n} Akten`} steht keine E-Mail. Die Verwaltung bekommt ${n === 1 ? "den Namen" : "die Namen"} als Aufgabe, mit Frist morgen. Danach geht die Einladung.` },
+  { ...MAIL, id: "konto-mail-selbst", darf: (wer) => wer.drole === "verwaltung", knopf: (n) => (n === 1 ? "Fehlende E-Mail auf meine Liste" : `${n} fehlende E-Mails auf meine Liste`),
+    wirkung: (n) => `In ${n === 1 ? "der Akte" : `${n} Akten`} steht keine E-Mail. ${n === 1 ? "Der Name kommt" : "Die Namen kommen"} in deine Aufgaben, mit Frist morgen. Danach geht die Einladung.` },
   // --- Zwei Zugänge
   { ...DOPPELT, id: "konto-doppelt", haupt: true, einzeln: true, porte: "bueroDoppeltSchliessen",
     knopf: (n) => (n === 1 ? "Doppelten Zugang schließen" : `${n} doppelte Zugänge schließen`), wirkung: () => "Der benutzte Zugang bleibt, der andere wird gesperrt. Gelöscht wird nichts. Ohne Rückgängig: je Person gibt es nur einen Zugang.", args: (dinge) => ({ dinge: ids(dinge) }) },
@@ -59,10 +63,10 @@ export const LOESUNGEN = [
     knopf: (n) => (n === 1 ? "Zugang sperren" : `${n} Zugänge sperren`), wirkung: () => "Mit diesem Zugang kann sich niemand mehr anmelden. Gelöscht wird nichts.", args: (dinge) => ({ dinge: ids(dinge) }) },
 
   // --- Niemand zuständig
-  { id: "niemand-passend", ursache: "niemand", recht: null, haupt: true, einzeln: true, porte: "bueroZustaendig",
+  { id: "niemand-passend", kurz: "Teamleitung", ursache: "niemand", recht: null, haupt: true, einzeln: true, porte: "bueroZustaendig",
     knopf: (n, l) => { const p = eine(l, abteilungVon); return p ? `${kurz(p)} zuständig machen` : `${viele(n, "Sache", "Sachen")} den Abteilungen geben`; },
     wirkung: (n, l) => { const p = eine(l, abteilungVon); return p ? `${g1(DIENST[p])} bekommt ${n === 1 ? "die Sache" : `diese ${viele(n, "Sache", "Sachen")}`} als Aufgabe, mit Frist morgen.` : "Jede Sache geht als Aufgabe an die Abteilung, zu der sie gehört, mit Frist morgen."; }, args: (dinge) => nehmen(dinge, abteilungVon) },
-  { id: "niemand-zweite", ursache: "niemand", recht: null, haupt: false, einzeln: true, porte: "bueroZustaendig",
+  { id: "niemand-zweite", kurz: "Einsatzleitung", ursache: "niemand", recht: null, haupt: false, einzeln: true, porte: "bueroZustaendig",
     knopf: (n, l) => `${kurz(eine(l, zweite) || "teamleiter")} zuständig machen`, wirkung: (n, l) => `${g1(DIENST[eine(l, zweite) || "teamleiter"])} bekommt ${n === 1 ? "die Sache" : `diese ${viele(n, "Sache", "Sachen")}`} als Aufgabe, mit Frist morgen.`, args: (dinge) => { const p = eine(dinge, zweite) || "teamleiter"; return nehmen(dinge, () => p); } },
   { id: "niemand-wahl", ursache: "niemand", recht: null, haupt: false, einzeln: true, porte: "bueroZustaendig", eingabe: { id: "an", art: "wahl", wort: "Zuständig", quelle: "bueroAbteilungen" },
     knopf: () => "Andere wählen", wirkung: () => "Du wählst, wer es bekommt. Es kommt als Aufgabe, mit Frist morgen.", args: (dinge, { eingabe } = {}) => nehmen(dinge, () => wert(eingabe, "an")) },
