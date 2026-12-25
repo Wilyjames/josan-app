@@ -220,7 +220,17 @@ function zweiAuftraege(roh, o) {
   const ln = (/leistungsnachweis\s+(?:(?:von|für)\s+)?(.+?)(?=\s+(?:an|auf|ins|zurück|ab|um)(?!\p{L})|:|$)/iu.exec(a.satz) || [])[1], zwei = ln ? m[2].replace(/(?:^|\s)(?:ihn|den|das)(?=\s+(?:gleich\s+|dann\s+|sofort\s+)?(?:auf|ins|an|zurück|in)(?!\p{L}))/iu, ` den Leistungsnachweis ${ln}`).replace(/die\s+priorität(?=\s+auf)/iu, `die Priorität vom Leistungsnachweis ${ln}`) : m[2], b = einAuftrag(zwei, o);
   if (!b || !b.satz || b.id === a.id || !WORTE2[b.id]) return null; return { id: "zwei", f: { kopf: `Das sind zwei Aufträge${ln ? ` zum Leistungsnachweis ${ln}` : ""}. Womit soll ich anfangen?`, chips: [{ text: WORTE2[a.id], frage: a.satz }, { text: WORTE2[b.id], frage: b.satz }] } };
 }
-export const geldSatz = (roh, o = {}) => { const g = zweiAuftraege(roh, o) || einAuftrag(roh, o); return g && g.satz ? { ...g, satz: grundSchoen(g.id, g.satz, roh) } : g; };
+/** Was andere Fenster lesen (K7, Z1, 25.12.2026) : Versicherung, Steuer und Leasing eines Fahrzeugs, der Preis eines Artikels, ein Fahrzeug « eins » ist nicht der Kunde Eins, die Aufgabe an eine Abteilung, das Angebot, die Abweichung im Audit. */
+const WAGEN = /(?:^|\s)(?:kombi|bus|kleinbus|kastenwagen|transporter|sprinter|pkw|lkw|auto|anhänger|fahrzeug|wagen)(?:\s+(?:\d+|eins|zwei|drei|vier|fünf|sechs))?(?!\p{L})/iu;
+const ANDERE = [
+  [/^kosten_/u, (q) => WAGEN.test(q) && /versicherung|kfz-?steuer|(?:^|\s)steuer(?!\p{L})|leasing/iu.test(q)],
+  [/^kosten_/u, (q) => !/(?:^|\s)(?:trag|buch|erfass|notier)\p{L}*\s/iu.test(q) && (/(?:^|\s)kostet?\s+(?:jetzt|neuerdings|ab\s|nun)/iu.test(q) || /(?:pro|je|das|per)\s+(?:stück|meter|liter|paar|karton|packung)(?!\p{L})/iu.test(q) || /(?:^|\s)(?:preis|stückpreis)\s+(?:vom|von|für|der|des)\s/iu.test(q))],
+  [/^kunde_/u, (q) => !/kunde/iu.test(q) && WAGEN.test(q)], [/^kunde_neu$/u, (q) => /(?:^|\s)angebot(?!\p{L})/iu.test(q)],
+  [/^ln$/u, (q) => /^(?:bitte\s+)?erinner\p{L}*\s+(?:die|den|das)\s+(?:verwaltung|abteilung|buchhaltung|lohn\p{L}*|büro|qm|einsatzleitung|geschäftsführung)(?!\p{L})/iu.test(q)],
+  [/^tb-auftrag$/u, (q) => /^(?:bitte\s+)?übernimm/iu.test(q)], [/^abschlusssim$/u, (q) => /abweichung|befund|audit/iu.test(q)],
+];
+const fremdeSache = (g, roh) => !!(g && g.id) && ANDERE.some(([id, wenn]) => id.test(g.id) && wenn(txt(roh)));
+export const geldSatz = (roh, o = {}) => { const g0 = zweiAuftraege(roh, o) || einAuftrag(roh, o), g = fremdeSache(g0, roh) ? null : g0; return g && g.satz ? { ...g, satz: grundSchoen(g.id, g.satz, roh) } : g; };
 /** Der Satz, den die Karte versteht ; null, wenn keiner dieser Aufträge gemeint ist oder der Satz schon so dasteht. */
 function einAuftrag(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   const drole = kontext && kontext.drole, q = txt(roh).replace(/[,\s]+(?:ja|gell|okay|haste\s+de[st])(?:\s+sch\p{L}+)?\s*\?\s*$/iu, ""); if (drole && ["chefin", "master", "lnb", "statistiker", "verwaltung", "lohn"].includes(drole) && q.length < 200 && STEUERFRAGE(q)) return { id: "re_steuer", f: { kopf: "Der Grund steht in der App nicht: Die Steuer setzt Lexoffice auf die Rechnung.", frage: "Häufig ist es dieser: Bei Bauleistungen an eine andere Baufirma zahlt der Kunde die Umsatzsteuer selbst (§ 13b UStG). Dann steht sie nicht auf der Rechnung. Ob das hier gilt, weiß die Buchhaltung.", chips: [{ text: "Rechnungen zeigen", frage: "Welche Rechnungen sind offen?" }] } };
