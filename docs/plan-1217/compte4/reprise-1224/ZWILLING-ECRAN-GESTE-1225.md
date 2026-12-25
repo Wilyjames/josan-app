@@ -24,8 +24,8 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Bestätigungen | Ganze Woche abgelehnt | oui | Ablehnen und Ersatz übernehmen | oui | EXISTE |
 | Bestätigungen | eine Schicht abgelehnt | oui | la personne nommée « einsetzen », retour | oui | FINI (8e2d706dd38, einsatzleiter, 390 clair, 1440 sombre, base relue) |
 | Bestätigungen | Zusage fehlt, dans « Rückmeldung erfassen » | oui | Jetzt erinnern, retour ; Zusage eintragen et Ersatz derrière « Andere Lösung » | oui | FINI pour la relance (8e2d706dd38, 390 clair, 1440 sombre) ; les deux autres EXISTENT |
-| Bestätigungen | Alle erinnern | sa question d'avant | son bouton d'avant | non | laissé tel quel : un second bouton pareil à côté troublerait |
-| Bestätigungen | Fall entschieden | non | dans Smart et la ville seulement | non | MANQUE |
+| Bestätigungen | Alle erinnern | un appui, sans question | « n Personen erinnert, heure · geprüft », Rückgängig (messages, cloches, compteur) | non | FINI (68224b677a4, einsatzleiter, 390 clair, 1440 sombre, base relue ; cloches pas vérifiables au banc) |
+| Bestätigungen | Planungsfall d'une absence | oui | la personne nommée « einsetzen », le Fall est entschieden avec, retour des deux ; « Ist geklärt » derrière « Andere Lösung » | non | FINI (68224b677a4, einsatzleiter, 390 clair, 1440 sombre, base relue) ; MANQUE « Im Zwilling » et « geprüft » |
 | Präsenz | Person fehlt | oui | Ersatz einsetzen | oui | EXISTE |
 | Präsenz | Kontrolle abschließen, wieder öffnen | non | non | non | MANQUE |
 | LN | Tage ohne LN | oui | relancer la personne, retour | oui | FINI (1cd8f02b94c, 390 clair, 1440 sombre) |
