@@ -36,6 +36,8 @@ LEBENTEIL(L => {
   };
   /* Das erste Wort in einer Schrift fragt im Browser bei der Seite nach: darum alle Wörter einmal am Anfang */
   L.schriften = c => { c.save(); c.globalAlpha = .004; for (const f of ['600 12px', '500 10.5px', '700 10px']) { c.font = f + ' Inter,"Segoe UI",system-ui,sans-serif'; for (const t of [...Object.values(G).map(g => g.w), 'laut Plan', '· 0123456789']) c.fillText(t, 20, 20); } c.restore(); };
+  G.feierabend = { ...G.checkout, w: 'Feierabend' }; G.unterwegs = { ...G.fahrt_start, w: 'Unterwegs' };
+  G.schutz = { w: 'Schutzausrüstung bestätigt', f: MINT, m(c, q) { bei(c, 0, -5 * (1 - teil(q, .05, .4)), () => { zug(c, 'M5.4 14.2a6.6 6.6 0 0 1 13.2 0M10 7.9v3.4M14 7.9v3.4', 1); zug(c, 'M4 14.3h16v1.9H4z', 1); }); c.strokeStyle = MINT; zug(c, 'M9.4 19.4l1.9 1.6 3.6-3.4', teil(q, .45, .65), 9); } };
   L.GESTEN = Object.fromEntries(Object.entries(G).map(([k, g]) => [k, g.w]));
   /* z: x, y auf der Karte (Fuß der Geste) ; q ; k = Schirmpunkte je Karteneinheit (ohne Gerätedichte) ; plan ; zahl = wie viele zugleich ; reihe = die wievielte an diesem Ort ; wort = Wort daneben zeigen */
   L.geste = (c, art, z) => {
