@@ -1,0 +1,1031 @@
+# Z2, 25.12.2026 (Chef : « Wily muss alle Aufträge können, mit allen Sätzen ») — 20 Weisen je Auftrag. Erfundene Namen. Heute ist Freitag, der 25.12.2026.
+# == Karte | Profil | Werte, die im verstandenen Satz stehen müssen (mit ; getrennt). Danach je Zeile eine Weise ; « || » : andere Werte für diese Zeile, « || - » : hier fehlt etwas, die Karte fragt danach.
+== re_bezahlt | lnb | UE-1
+Rechnung UE-1 ist bezahlt
+UE-1 bezahlt
+die UE-1 ist bezahlt worden
+Rechnung UE-1 wurde gestern bezahlt || UE-1;24.12.2026
+Geld für Rechnung UE-1 ist da
+Zahlungseingang für UE-1 eintragen
+trag den Zahlungseingang für die Rechnung UE-1 ein
+buch mal die Zahlung von Rechnung UE-1
+Kunde hat die Rechnung UE-1 am 20.12. überwiesen || UE-1;20.12.2026
+setz Rechnung UE-1 auf bezahlt
+markier die UE-1 als bezahlt
+rechnug UE-1 is bezalt
+die rechnung UE-1 is scho zahlt
+d Rechnung UE-1 isch zahlt
+Rächnung UE-1 is beglichen
+UE-1 is eingegangen auf dem Konto
+Haken an Rechnung UE-1, Geld ist gekommen
+Hak die Rechnung UE-1 als bezahlt ab
+für UE-1 ist das Geld am Montag gekommen || UE-1;21.12.2026
+eine Rechnung ist bezahlt || -
+== re-zeitraum | chefin | UE-1;01.12.2026;15.12.2026
+Setz den Leistungszeitraum der Rechnung UE-1 auf 01.12.2026 bis 15.12.2026
+Leistungszeitraum Rechnung UE-1 vom 1.12. bis 15.12.
+die Rechnung UE-1 geht vom 1.12. bis 15.12.
+Rechnung UE-1 ist für 1.12. bis 15.12.
+Rechnung UE-1 gilt für die Zeit vom 1. bis 15. Dezember
+trag bei Rechnung UE-1 den Zeitraum 1.12. bis 15.12. ein
+änder den Zeitraum von UE-1 auf 1.12. bis 15.12.
+der Zeitraum der Rechnung UE-1 stimmt nicht, richtig ist 1.12. bis 15.12.
+UE-1 Zeitraum 1.12. bis 15.12.
+leistungszeitraum ue-1 1.12 bis 15.12
+Rechnug UE-1 leistungs zeitraum vom 1.12. bis 15.12.
+mach bei der UE-1 den Leistungszeitraum vom 1.12. bis zum 15.12.
+de Rechnung UE-1 is vom 1.12. bis 15.12. gwesn
+d Rechnung UE-1 goht vom 1.12. bis 15.12.
+stell den Leistungszeitraum für UE-1 auf 1.12. bis 15.12.
+Rechnung UE-1 betrifft den 1.12. bis 15.12.
+Die Leistung auf Rechnung UE-1 war vom 1.12. bis 15.12.
+korrigier den Leistungszeitraum bei Rechnung UE-1: 1.12. bis 15.12.
+UE-1 läuft vom 1.12. bis 15.12.
+Zeitraum der Rechnung UE-1 ändern || UE-1
+== kosten_neu | chefin | 45
+Trag Kosten ein: 45 Euro für Schilder in Musterstadt Gbf
+45 Euro für Schilder in Musterstadt Gbf eintragen
+Schilder gekauft, 45 Euro, Musterstadt Gbf
+buch 45 Euro Kosten auf Musterstadt Gbf
+Kosten 45 Euro Schilder Musterstadt Gbf
+erfasse 45 € Ausgaben für Schilder
+neue Kosten: 45 Euro Schilder für Musterstadt Gbf
+wir haben 45 Euro für Schilder in Musterstadt Gbf ausgegeben
+hab 45 euro für schilder ausgegeben, schreib das auf
+schreib 45 Euro Kosten für Musterstadt Gbf auf
+45 euro parkgebühr eintragen
+Ausgabe 45 Euro Parkgebühr heute
+trag ma 45 euro für werkzeug ein
+nochmal 45 Euro für Schilder dazu
+da san 45 Euro für Schilder zamkommen, trag des ei
+kosten eintragn 45 euro schilder
+leg Kosten an, 45 Euro, Schilder, Musterstadt Gbf
+Die Schilder in Musterstadt Gbf haben 45 Euro gekostet, bitte eintragen
+Kosten für Musterstadt Gbf: 45 Euro Schilder
+Trag neue Kosten ein || -
+== kosten-zuordnen | chefin | -
+Ordne die offenen Kosten zu
+Kosten zuordnen
+ordne alle Kosten zu
+die offenen Kosten bitte zuordnen
+nimm alle Kosten-Vorschläge an
+mach die Kostenzuordnung
+Kostenzuordnung machen
+verteil die offenen Kosten auf die Baustellen
+verteile die Kosten
+alle Vorschläge bei den Kosten annehmen
+ordne die Kosten den Baustellen zu
+kosten zu ordnen bitte
+ordn mal die offnen kosten zu
+tu die Koschte zuordna
+de Kosten ghörn no zuagordnet
+Kosten auf Baustellen verteilen
+übernimm die Vorschläge für die Kosten
+mach die offenen Kosten fertig
+die Kosten sind noch offen, ordne sie zu
+Räum die offenen Kosten auf
+== kunde_neu | chefin | Probe Bau
+Leg den Kunden Probe Bau GmbH an
+Kunde Probe Bau GmbH anlegen
+neuer Kunde: Probe Bau GmbH
+neuer Kunde Probe Bau GmbH
+wir haben einen neuen Kunden, Probe Bau GmbH
+leg mal Probe Bau GmbH als Kunden an
+nimm die Probe Bau GmbH als Kunde auf
+trag Probe Bau GmbH als neuen Kunden ein
+Probe Bau GmbH ist neuer Kunde
+Probe Bau GmbH ist ein neuer Kunde
+erstell einen Kunden namens Probe Bau GmbH
+Kunden Probe Bau GmbH neu anlegen
+neuen kundn probe bau gmbh anlegn
+neia Kunde Probe Bau GmbH
+mir ham an neia Kunden, Probe Bau GmbH
+mir hend en neue Kunde, Probe Bau GmbH
+kunde anlegen: Probe Bau GmbH
+ab heute ist Probe Bau GmbH unser Kunde
+mach einen neuen Kunden auf, der heißt Probe Bau GmbH
+Leg einen neuen Kunden an || -
+== kunde_regel | chefin | Kunde Eins
+Setz den Kunden Kunde Eins auf monatlich
+Kunde Eins rechnet ab jetzt monatlich ab
+Kunde Eins will monatliche Rechnungen
+Kunde Eins bekommt die Rechnung monatlich
+rechne Kunde Eins monatlich ab
+stell Kunde Eins auf monatliche Abrechnung um
+stell Kunde Eins auf wöchentlich
+Kunde Eins ab jetzt wöchentlich
+Kunde Eins wird wöchentlich abgerechnet
+änder die Abrechnung von Kunde Eins auf monatlich
+Kunde Eins möchte jede Woche eine Rechnung
+Kunde Eins möchte jeden Monat eine Rechnung
+kunde eins auf monatlich setzen
+mach bei Kunde Eins monatlich draus
+kunde eins monatlich
+der Kunde Eins wui monatlich zahln
+Abrechnung Kunde Eins: monatlich
+bei Kunde Eins wird jetzt monatlich abgerechnet
+trag bei Kunde Eins monatliche Abrechnung ein
+Setz bei Kunde Eins den Rhythmus auf monatlich
+== kunde_sperre | chefin | Kunde Eins
+Sperr den Kunden Kunde Eins: zahlt nicht
+Kunde Eins sperren
+Kunde Eins sperren, zahlt nicht
+Kunde Eins zahlt nicht, sperr den
+für Kunde Eins arbeiten wir nicht mehr
+nimm keine Aufträge mehr von Kunde Eins an
+keine neuen Aufträge für Kunde Eins
+Kunde Eins ist gesperrt
+setz Kunde Eins auf gesperrt
+mach Kunde Eins dicht
+Kunde Eins kommt auf die Sperrliste
+sperre kunde eins wegen offener rechnungen
+blockier den Kunden Kunde Eins
+sperr ma den Kunde Eins, der zahlt net
+dr Kunde Eins sperre bitte
+Kunde Eins sperrn
+stopp Kunde Eins, keine Aufträge mehr
+Kunde Eins darf nichts mehr bestellen, sperren
+Kunde Eins wieder freigeben
+heb die Sperre von Kunde Eins auf
+== lnmail_adresse | chefin | ln@probe.example;Kunde Eins
+Setz die E-Mail-Adresse von Kunde Eins auf ln@probe.example
+neue E-Mail für Kunde Eins: ln@probe.example
+Kunde Eins hat eine neue Mail, ln@probe.example
+die Mailadresse von Kunde Eins ist jetzt ln@probe.example
+trag bei Kunde Eins ln@probe.example ein
+Leistungsnachweise für Kunde Eins gehen jetzt an ln@probe.example
+schick die Leistungsnachweise von Kunde Eins in Zukunft an ln@probe.example
+Kunde Eins Mail ln@probe.example
+änder die Mail vom Kunden Kunde Eins zu ln@probe.example
+email kunde eins ln@probe.example
+Mailadresse Kunde Eins ändern auf ln@probe.example
+die LN von Kunde Eins sollen an ln@probe.example
+Kunde Eins ist jetzt unter ln@probe.example erreichbar
+dr Kunde Eins hot a neie Mail: ln@probe.example
+Kunde Eins hod a neie E-Mail, ln@probe.example
+korrigier die E-Mail von Kunde Eins, ln@probe.example
+speicher ln@probe.example als Adresse von Kunde Eins
+hinterleg für Kunde Eins ln@probe.example
+Mail von Kunde Eins stimmt nicht mehr, neu ist ln@probe.example
+Neue E-Mail-Adresse für Kunde Eins || Kunde Eins
+== lnmail_senden | lnb | Kunde Eins
+Schick die Leistungsnachweise per E-Mail an Kunde Eins
+schick Kunde Eins die Leistungsnachweise
+sende die LN an Kunde Eins
+Leistungsnachweise an Kunde Eins schicken
+mail die LNs an Kunde Eins
+Kunde Eins braucht die Leistungsnachweise per Mail
+Kunde Eins wartet auf die Leistungsnachweise, schick sie raus
+die Leistungsnachweise müssen heute zu Kunde Eins
+die LN raus an Kunde Eins
+schick Kunde Eins die Leistungsnachweise von KW 51 || Kunde Eins;51
+Versand der Leistungsnachweise an Kunde Eins starten
+kannst du die Leistungsnachweise an Kunde Eins schicken
+schik die leistungsnachweisse an kunde eins
+schick dem Kunde Eins de Leistungsnachweise
+schigg am Kunde Eins d Leistungsnachweis
+Leistungsnachweise Kunde Eins versenden
+E-Mail mit Leistungsnachweisen an Kunde Eins
+Kunde Eins die LN mailen
+leite die Leistungsnachweise an Kunde Eins weiter
+Verschick die Leistungsnachweise an den Kunden || -
+== ln_ja | lnb | Musterstadt Gbf;22.12.2026
+Nimm den Leistungsnachweis Musterstadt Gbf vom 22.12.2026 an
+LN Musterstadt Gbf vom 22.12. passt
+LN Musterstadt Gbf 22.12. annehmen
+der Leistungsnachweis Musterstadt Gbf vom 22.12. ist in Ordnung
+Leistungsnachweis Musterstadt Gbf 22.12. geprüft, passt
+genehmige den LN von Musterstadt Gbf am 22.12.
+gib den LN Musterstadt Gbf vom 22.12. frei
+hak den LN Musterstadt Gbf vom 22.12. ab
+akzeptier den Leistungsnachweis vom 22.12. aus Musterstadt Gbf
+LN vom Dienstag in Musterstadt Gbf ist ok
+der LN von Musterstadt Gbf am Dienstag stimmt
+der Zettel von Musterstadt Gbf vom 22.12. ist ok
+Stundenzettel Musterstadt Gbf 22.12. annehmen
+ln musterstat gbf 22.12. passt so
+leistungsnachweiß musterstadt gbf 22.12. annehmn
+da LN vo Musterstadt Gbf vom 22.12. basst
+dr LN vo Musterstadt Gbf vom 22.12. passt
+LN Musterstadt Gbf 22.12. ja
+bestätige den Leistungsnachweis Musterstadt Gbf vom 22.12.
+Nimm den Leistungsnachweis Musterstadt Gbf an || Musterstadt Gbf
+== ln_nein | lnb | Musterstadt Gbf;22.12.2026;Unterschrift
+Gib den Leistungsnachweis Musterstadt Gbf vom 22.12.2026 zurück: Unterschrift fehlt
+LN Musterstadt Gbf 22.12. zurück, Unterschrift fehlt
+lehn den LN Musterstadt Gbf vom 22.12. ab, Unterschrift fehlt
+LN Musterstadt Gbf vom 22.12. ablehnen: Unterschrift fehlt
+der Leistungsnachweis Musterstadt Gbf vom 22.12. geht zurück, Unterschrift fehlt
+beim LN Musterstadt Gbf vom 22.12. fehlt die Unterschrift, gib ihn zurück
+beim LN Musterstadt Gbf vom 22.12. fehlt die Unterschrift
+LN von Musterstadt Gbf am 22.12. ist falsch, Unterschrift fehlt
+schick den LN Musterstadt Gbf vom 22.12. zurück, Unterschrift fehlt
+LN Musterstadt Gbf 22.12. nicht ok, Unterschrift fehlt
+weis den LN Musterstadt Gbf vom 22.12. zurück weil die Unterschrift fehlt
+LN Musterstadt Gbf vom Dienstag zurück, keine Unterschrift
+nimm den LN Musterstadt Gbf vom 22.12. nicht an, Unterschrift fehlt
+ln musterstadt gbf 22.12. zurük unterschrift fehlt
+da LN vo Musterstadt Gbf vom 22.12. basst ned, Unterschrift fehlt
+dr LN vo Musterstadt Gbf vom 22.12. passt net, d Unterschrift fehlt
+der Stundenzettel Musterstadt Gbf vom 22.12. ist ohne Unterschrift, zurück damit
+LN Musterstadt Gbf vom 22.12. abgelehnt, Unterschrift fehlt
+LN Musterstadt Gbf 22.12. nein, Unterschrift fehlt
+Lehn den LN Musterstadt Gbf vom 22.12. ab || Musterstadt Gbf;22.12.2026
+== ln | lnb | -
+Mahne die fehlenden Leistungsnachweise an
+fehlende Leistungsnachweise anmahnen
+erinner alle an die fehlenden LN
+wo LN fehlen, bitte erinnern
+schreib allen, denen ein Leistungsnachweis fehlt
+fordere die fehlenden Leistungsnachweise an
+hol die fehlenden Leistungsnachweise rein
+fehlende LN einfordern
+schick eine Erinnerung für die offenen Leistungsnachweise
+mahn die offenen LN an
+frag nach den fehlenden Leistungsnachweisen
+Leistungsnachweise fehlen noch, mahn die an
+Mahnung für fehlende Leistungsnachweise raus
+LN Mahnung an alle
+erinnere die Leute an ihre fehlenden Leistungsnachweise
+fehlnde leistungsnachweise anmanen
+mahn die LN o, de no fehlen
+sag dene Bescheid, wo d Leistungsnachweis fehlt
+Erinner die Mitarbeiter, dass sie ihre LN abgeben
+die fehlenden Leistungsnachweise für KW 51 anmahnen || 51
+== lnbereit | lnb | Kunde Eins;51
+Bereite die Leistungsnachweise der KW 51 für Kunde Eins vor
+Leistungsnachweise KW 51 Kunde Eins vorbereiten
+mach die LN für Kunde Eins KW 51 fertig
+erstell die Leistungsnachweise für Kunde Eins in KW 51
+LN KW 51 für Kunde Eins erstellen
+bitte Leistungsnachweise für Kunde Eins letzte Woche vorbereiten || Kunde Eins
+schreib die LN für Kunde Eins, KW 51
+leg die Leistungsnachweise für Kunde Eins KW 51 an
+ich brauche die Leistungsnachweise für Kunde Eins von KW 51
+für Kunde Eins brauchen wir die LN der KW 51
+drucke die Leistungsnachweise KW 51 für Kunde Eins
+mach mal die leistungsnachweise kw 51 kunde eins
+leistungnachweise kw51 kunde eins vorbereitn
+moch de LN für Kunde Eins KW 51
+mach d Leistungsnachweis für Kunde Eins KW 51
+Vorbereitung Leistungsnachweise Kunde Eins KW 51
+füll die Leistungsnachweise für Kunde Eins aus, KW 51
+die LN KW 51 von Kunde Eins sind noch nicht gemacht, bereite sie vor
+Bereite für Kunde Eins alle Nachweise der KW 51 vor
+Bereite die Leistungsnachweise vor || -
+== unterschrift | lnb | Musterstadt Gbf
+Fordere die Unterschrift des Kunden für Musterstadt Gbf an
+Kunde soll für Musterstadt Gbf unterschreiben
+hol die Unterschrift vom Kunden für Musterstadt Gbf
+Unterschrift Kunde Musterstadt Gbf anfordern
+für Musterstadt Gbf fehlt die Unterschrift vom Kunden, forder sie an
+der Kunde muss Musterstadt Gbf noch unterschreiben
+lass den Kunden Musterstadt Gbf unterschreiben
+frag den Kunden nach der Unterschrift für Musterstadt Gbf
+Kundenunterschrift für Musterstadt Gbf einholen
+Kundenunterschrift Musterstadt Gbf
+besorg die Unterschrift vom Kunden in Musterstadt Gbf
+erinner den Kunden an die Unterschrift für Musterstadt Gbf
+unterschrifft vom kunden für musterstadt gbf anfordern
+hoi de Unterschrift vom Kunden für Musterstadt Gbf
+hol d Unterschrift vom Kunde für Musterstadt Gbf
+wir brauchen die Unterschrift des Kunden für Musterstadt Gbf
+Unterschrift vom Auftraggeber für Musterstadt Gbf holen
+Auftraggeber soll Musterstadt Gbf unterschreiben
+Unterschrift des Kunden in Musterstadt Gbf fehlt noch, bitte anfordern
+Fordere die Unterschrift des Kunden an || -
+== ln_ausnahme | lnb | Musterstadt Gbf;24.12.2026
+Für Musterstadt Gbf braucht es am 24.12.2026 keinen Leistungsnachweis: Feiertag
+kein LN für Musterstadt Gbf am 24.12., Feiertag
+für Musterstadt Gbf kommt am 24.12. kein Leistungsnachweis, Feiertag
+Musterstadt Gbf 24.12. ohne LN, Feiertag
+Musterstadt Gbf am 24.12. braucht keinen LN, war Feiertag
+der LN Musterstadt Gbf vom 24.12. ist nicht nötig, Feiertag
+LN Musterstadt Gbf 24.12. entfällt, Feiertag
+LN für Musterstadt Gbf am 24.12. fällt weg, Feiertag
+am 24.12. gibt es in Musterstadt Gbf keinen Leistungsnachweis, Feiertag
+trag eine Ausnahme ein: kein LN in Musterstadt Gbf am 24.12., Feiertag
+Musterstadt Gbf gestern kein LN nötig, Feiertag
+für gestern brauchen wir in Musterstadt Gbf keinen LN, Feiertag
+kei LN für Musterstadt Gbf am 24.12., Feiertag
+koa LN für Musterstadt Gbf am 24.12., Feiertag
+kein leistungsnachweiss nötig musterstadt gbf 24.12. feiertag
+Ausnahme für den LN Musterstadt Gbf am 24.12.: Feiertag
+Leistungsnachweis Musterstadt Gbf 24.12. brauchen wir nicht, Feiertag
+da kommt kein LN mehr, Musterstadt Gbf 24.12., Feiertag
+Musterstadt Gbf am 24.12.: LN nicht erforderlich, Feiertag
+Kein LN nötig am 24.12. || 24.12.2026
+== ln_woche_zu | lnb | 50
+Schließ die Woche KW 50 der Leistungsnachweise ab
+KW 50 Leistungsnachweise abschließen
+LN KW 50 abschließen
+mach die KW 50 bei den LN zu
+KW 50 bei den Leistungsnachweisen ist fertig, zumachen
+schließ die Leistungsnachweise der KW 50
+Leistungsnachweise KW 50 sind komplett, abschließen
+Woche 50 bei den Leistungsnachweisen abschließen
+die LN der Woche 50 sind fertig, mach zu
+LN Woche 50 zu
+schliess die leistungsnachweise kw50 ab
+beende die KW 50 bei den Leistungsnachweisen
+mach d KW 50 bei de Leistungsnachweis zu
+moch de KW 50 bei de LN zua
+kann die KW 50 bei den Leistungsnachweisen zugemacht werden || 50
+KW 50 zu bei den LN
+Abschluss der Leistungsnachweise KW 50
+für KW 50 sind alle LN da, schließ ab
+leistungsnachweise 50. Woche abschließen
+Schließ die letzte Woche bei den Leistungsnachweisen ab || -
+== ln_woche_auf | lnb | 49
+Öffne die KW 49 bei den Leistungsnachweisen wieder: Nachtrag kam
+KW 49 bei den Leistungsnachweisen wieder öffnen: Korrektur
+mach die KW 49 bei den LN wieder auf: Korrektur
+LN KW 49 wieder auf: Korrektur
+LN KW 49 wieder öffnen, Korrektur nötig
+die KW 49 der Leistungsnachweise nochmal aufmachen, Korrektur
+Leistungsnachweise KW 49 nochmal öffnen: Korrektur
+Woche 49 bei den Leistungsnachweisen wieder aufmachen, Korrektur
+nimm den Abschluss der LN KW 49 zurück, Korrektur
+Abschluss der Leistungsnachweise KW 49 aufheben, Korrektur
+öffne leistungsnachweise kw49 wieder korrektur
+KW 49 LN entsperren, Korrektur
+ich muss in KW 49 noch einen LN ändern, mach die Woche wieder auf
+mach d KW 49 bei de LN wieder uff, Korrektur
+moch de KW 49 bei de LN wieda auf, Korrektur
+KW 49 der Leistungsnachweise freischalten, Korrektur
+KW 49 war zu früh zu bei den Leistungsnachweisen, wieder auf
+wieder auf: LN KW 49, Korrektur
+Bitte die Leistungsnachweise der 49. Woche wieder öffnen, Korrektur
+Öffne KW 49 der Leistungsnachweise || 49
+== ln_erhalten | lnb | Musterstadt Gbf
+Der Leistungsnachweis Musterstadt Gbf kam per WhatsApp
+LN Musterstadt Gbf per WhatsApp bekommen
+ich habe den LN Musterstadt Gbf per WhatsApp erhalten
+LN von Musterstadt Gbf ist per WhatsApp da
+der LN Musterstadt Gbf vom 22.12. kam über WhatsApp || Musterstadt Gbf;22.12.2026
+hab den LN für Musterstadt Gbf auf WhatsApp gekriegt
+trag ein, dass der LN Musterstadt Gbf per WhatsApp kam
+Musterstadt Gbf hat den LN per WhatsApp geschickt
+WhatsApp mit dem LN Musterstadt Gbf ist angekommen
+LN Musterstadt Gbf WhatsApp erhalten
+Leistungsnachweis Musterstadt Gbf über WhatsApp eingegangen
+markier den LN Musterstadt Gbf als per WhatsApp erhalten
+ln musterstadt gbf whatsap bekommen
+i hob an LN vo Musterstadt Gbf auf WhatsApp kriagt
+i han den LN vo Musterstadt Gbf über WhatsApp kriegt
+den LN Musterstadt Gbf haben sie mir auf WhatsApp geschickt
+LN Musterstadt Gbf liegt bei WhatsApp
+LN aus Musterstadt Gbf kam aufs Handy per WhatsApp
+Setz den LN Musterstadt Gbf auf WhatsApp erhalten
+Ein LN kam per WhatsApp || -
+== ln-um | lnb | Testdorf BÜ;Musterstadt Gbf;22.12.2026
+Häng den Leistungsnachweis von Musterstadt Gbf vom 22.12.2026 auf Testdorf BÜ um
+der LN Musterstadt Gbf vom 22.12. gehört zu Testdorf BÜ
+LN Musterstadt Gbf 22.12. gehört nach Testdorf BÜ
+ordne den LN Musterstadt Gbf vom 22.12. Testdorf BÜ zu
+LN vom 22.12. Musterstadt Gbf umhängen auf Testdorf BÜ
+der LN vom 22.12. ist nicht für Musterstadt Gbf, sondern für Testdorf BÜ
+verschieb den LN Musterstadt Gbf vom 22.12. zu Testdorf BÜ
+LN Musterstadt Gbf 22.12. falsch zugeordnet, gehört zu Testdorf BÜ
+pack den LN Musterstadt Gbf vom 22.12. zu Testdorf BÜ
+leg den LN Musterstadt Gbf vom 22.12. zu Testdorf BÜ
+LN Musterstadt Gbf vom 22.12. nach Testdorf BÜ verschieben
+häng den ln musterstadt gbf 22.12. an testdorf bü
+da LN Musterstadt Gbf vom 22.12. ghört zu Testdorf BÜ
+dr LN Musterstadt Gbf vom 22.12. ghört zu Testdorf BÜ
+LN Musterstadt Gbf 22.12. neu zuordnen: Testdorf BÜ
+der Leistungsnachweis vom 22.12. in Musterstadt Gbf muss auf Testdorf BÜ
+ordne LN Musterstadt Gbf 22.12. neu zu, richtig ist Testdorf BÜ
+schieb den Leistungsnachweis Musterstadt Gbf vom Dienstag nach Testdorf BÜ
+Den LN vom 22.12. von Musterstadt Gbf nach Testdorf BÜ
+Häng den LN Musterstadt Gbf vom 22.12. um || Musterstadt Gbf;22.12.2026
+== ln-los | lnb | Musterstadt Gbf;22.12.2026
+Löse den Leistungsnachweis Musterstadt Gbf vom 22.12.2026 vom Projekt: falsch zugeordnet
+LN Musterstadt Gbf 22.12. vom Projekt lösen, falsch zugeordnet
+entkoppel den LN Musterstadt Gbf vom 22.12.: falsch zugeordnet
+nimm den LN Musterstadt Gbf vom 22.12. aus dem Projekt, falsch zugeordnet
+LN Musterstadt Gbf vom 22.12. vom Projekt trennen: falsch
+der LN Musterstadt Gbf vom 22.12. gehört nicht zum Projekt
+hol den LN Musterstadt Gbf vom 22.12. aus dem Projekt raus, falsch
+LN Musterstadt Gbf 22.12. entkoppeln, falsch
+Zuordnung vom LN Musterstadt Gbf 22.12. aufheben, falsch
+Zuordnung des LN Musterstadt Gbf vom 22.12. löschen, war falsch
+LN Musterstadt Gbf 22.12. raus aus dem Projekt, falsch zugeordnet
+mach den LN Musterstadt Gbf vom 22.12. vom Projekt los, falsch
+lös den ln musterstadt gbf 22.12. vom projekt falsch
+da LN Musterstadt Gbf vom 22.12. ghört ned zum Projekt
+dr LN Musterstadt Gbf vom 22.12. ghört net zum Projekt
+trenn den LN Musterstadt Gbf vom 22.12. vom Projekt, falsch
+LN vom 22.12. Musterstadt Gbf soll nicht mehr am Projekt hängen, falsch
+Verbindung vom LN Musterstadt Gbf 22.12. zum Projekt lösen, falsch
+Bitte LN Musterstadt Gbf 22.12. abkoppeln, falsch
+Entkoppel den LN Musterstadt Gbf || Musterstadt Gbf
+== ln-datei | lnb | Musterstadt Gbf;22.12.2026
+Lösch die Datei vom Leistungsnachweis Musterstadt Gbf vom 22.12.2026: falscher Scan
+lösch den Scan am LN Musterstadt Gbf vom 22.12., falsches Bild
+das Foto beim LN Musterstadt Gbf 22.12. ist falsch, lösch es
+Foto vom LN Musterstadt Gbf 22.12. löschen, unscharf
+Datei am LN Musterstadt Gbf vom 22.12. entfernen, falsch
+nimm die PDF vom LN Musterstadt Gbf 22.12. weg, falsch
+entfern das Bild beim LN Musterstadt Gbf vom 22.12.: verwackelt
+Scan LN Musterstadt Gbf 22.12. weg, falscher Tag
+die Datei am LN Musterstadt Gbf vom 22.12. muss weg, falsch
+wirf den Scan vom LN Musterstadt Gbf 22.12. raus, falsch
+LN Musterstadt Gbf 22.12.: Datei löschen, falsch
+LN Musterstadt Gbf 22.12. Foto löschen, unleserlich
+lösch foto ln musterstadt gbf 22.12. unscharf
+lösch des Buidl vom LN Musterstadt Gbf vom 22.12., unscharf
+lösch des Bild vom LN Musterstadt Gbf vom 22.12., unscharf
+der falsche Scan hängt am LN Musterstadt Gbf 22.12., lösch ihn
+Am LN Musterstadt Gbf vom 22.12. hängt die falsche Datei, bitte löschen
+Bild vom Leistungsnachweis Musterstadt Gbf 22.12. rausnehmen, doppelt
+Entferne den Anhang am LN Musterstadt Gbf vom 22.12., falsch
+Lösch die Datei vom LN Musterstadt Gbf || Musterstadt Gbf
+== ln-prio | lnb | Musterstadt Gbf;22.12.2026
+Setz den Leistungsnachweis Musterstadt Gbf vom 22.12.2026 auf niedrig, weil der Kunde Zeit hat
+LN Musterstadt Gbf 22.12. hat hohe Priorität, Kunde wartet
+LN Musterstadt Gbf vom 22.12. ist dringend, Kunde wartet
+Priorität vom LN Musterstadt Gbf 22.12. auf hoch, Kunde wartet
+stell den LN Musterstadt Gbf vom 22.12. auf dringend: Kunde wartet
+der LN Musterstadt Gbf vom 22.12. ist eilig, Kunde wartet
+der LN Musterstadt Gbf vom 22.12. eilt, Kunde wartet
+LN Musterstadt Gbf 22.12. zuerst machen, Kunde wartet
+LN Musterstadt Gbf 22.12. hat Zeit, Kunde drängt nicht
+LN Musterstadt Gbf 22.12. ist nicht so wichtig
+markier den LN Musterstadt Gbf vom 22.12. als dringend, Kunde wartet
+gib dem LN Musterstadt Gbf vom 22.12. Vorrang, Kunde wartet
+ln musterstadt gbf 22.12. prio hoch kunde wartet
+da LN Musterstadt Gbf vom 22.12. pressiert, Kunde wartet
+dr LN Musterstadt Gbf vom 22.12. pressiert, Kunde wartet
+setz die Prio vom LN Musterstadt Gbf 22.12. runter, Kunde hat Zeit
+Prio hoch für LN Musterstadt Gbf 22.12., Kunde wartet
+erhöh die Priorität vom LN Musterstadt Gbf 22.12., Kunde wartet
+LN Musterstadt Gbf 22.12. bitte vorziehen, Kunde wartet
+Setz die Priorität beim LN Musterstadt Gbf || Musterstadt Gbf
+== ln-erwartung | lnb | Testdorf BÜ;51
+Bestätig, dass die Leistung in Testdorf BÜ in KW 51 erbracht wurde, weil der Kunde sie bestätigt hat
+in Testdorf BÜ wurde in KW 51 gearbeitet, Kunde hat es bestätigt
+Leistung Testdorf BÜ KW 51 bestätigen: Kunde hat bestätigt
+bestätige die Leistung in Testdorf BÜ KW 51, laut Kunde
+die Leistung in Testdorf BÜ KW 51 ist erbracht, laut Kunde
+KW 51 Testdorf BÜ: Leistung erbracht, laut Kunde
+Testdorf BÜ KW 51 wurde gearbeitet, trag das ein
+wir haben in KW 51 in Testdorf BÜ gearbeitet, bestätigen
+Leistung in Testdorf BÜ KW 51 war da, laut Kunde
+die Arbeit in Testdorf BÜ in KW 51 ist gemacht, bestätige das
+bestätig dass in Testdorf BÜ KW 51 gearbeitet worden ist
+Leistung erbracht: Testdorf BÜ KW 51
+leistung testdorf bü kw 51 bestätign
+in Testdorf BÜ is in KW 51 garbat worn, bestätig des
+in Testdorf BÜ isch in KW 51 gschafft worda, bestätig des
+markier Testdorf BÜ KW 51 als geleistet
+Leistung bestätigt für Testdorf BÜ KW 51
+Testdorf BÜ in KW 51 geleistet, bitte bestätigen
+hak die Leistung Testdorf BÜ KW 51 ab
+Bestätige die Leistung in Testdorf BÜ || Testdorf BÜ
+== ln-zeit | lnb | Testdorf BÜ;51
+Übernimm den Leistungszeitraum für Testdorf BÜ in KW 51
+Leistungszeitraum Testdorf BÜ KW 51 übernehmen
+den Leistungszeitraum von Testdorf BÜ KW 51 bestätigen
+Leistungszeitraum Testdorf BÜ KW 51 passt
+Leistungszeitraum Testdorf BÜ KW 51 ist richtig
+nimm den Leistungszeitraum Testdorf BÜ KW 51
+nimm den vorgeschlagenen Leistungszeitraum für Testdorf BÜ KW 51
+akzeptier den Leistungszeitraum KW 51 Testdorf BÜ
+Leistungszeitraum KW 51 in Testdorf BÜ stimmt so
+Vorschlag Leistungszeitraum Testdorf BÜ KW 51 annehmen
+der Leistungszeitraum für Testdorf BÜ in KW 51 ist ok
+bestätig mal den Leistungszeitraum Testdorf BÜ KW 51
+leistungzeitraum testdorf bü kw 51 übernehmn
+da Leistungszeitraum Testdorf BÜ KW 51 basst
+dr Leistungszeitraum Testdorf BÜ KW 51 passt
+Zeitraum der Leistung Testdorf BÜ KW 51 übernehmen
+hak den Leistungszeitraum Testdorf BÜ KW 51 ab
+Leistungszeitraum für KW 51 in Testdorf BÜ freigeben
+Setz den Leistungszeitraum Testdorf BÜ KW 51 wie vorgeschlagen
+Übernimm den Leistungszeitraum || -
+== ln_frei_weg | lnb | Musterstadt Gbf;22.12.2026
+Nimm die Freigabe vom Leistungsnachweis Musterstadt Gbf vom 22.12.2026 zurück: Stunden falsch
+Freigabe LN Musterstadt Gbf 22.12. zurücknehmen, Stunden falsch
+zieh die Freigabe vom LN Musterstadt Gbf 22.12. zurück, Stunden falsch
+der LN Musterstadt Gbf vom 22.12. ist doch nicht frei, Stunden falsch
+LN Musterstadt Gbf 22.12. Freigabe weg, Stunden falsch
+Freigabe vom LN Musterstadt Gbf 22.12. aufheben: Stunden falsch
+heb die Freigabe für den LN Musterstadt Gbf vom 22.12. auf, Stunden falsch
+ich hab den LN Musterstadt Gbf vom 22.12. zu früh freigegeben
+LN Musterstadt Gbf 22.12. war falsch freigegeben, zurücknehmen
+LN Musterstadt Gbf 22.12. wieder sperren, Stunden falsch
+LN Musterstadt Gbf 22.12. nicht mehr freigegeben, Stunden falsch
+Freigabe rückgängig beim LN Musterstadt Gbf 22.12., Stunden falsch
+mach die Freigabe vom LN Musterstadt Gbf 22.12. rückgängig, Stunden falsch
+freigabe ln musterstadt gbf 22.12. zurück stunden falsch
+nimm d Freigab vom LN Musterstadt Gbf 22.12. zrück, Stunden falsch
+nimm de Freigabe vom LN Musterstadt Gbf 22.12. zruck, Stunden falsch
+Freigabe zurück: LN Musterstadt Gbf vom 22.12., Stunden falsch
+Lösch die Freigabe beim LN Musterstadt Gbf vom 22.12., Stunden falsch
+storniere die Freigabe des LN Musterstadt Gbf vom 22.12., Stunden falsch
+Nimm die Freigabe vom LN Musterstadt Gbf zurück || Musterstadt Gbf
+== ln_sammel | lnb | 51
+Alle Leistungsnachweise der KW 51 in eine PDF
+Mach aus den Leistungsnachweisen der KW 51 eine PDF
+Leistungsnachweise KW 51 als eine Datei
+pack alle LN der KW 51 in ein PDF
+LN KW 51 zusammen in eine Datei
+ich brauche alle Leistungsnachweise der KW 51 in einer Datei
+fass die LN der KW 51 in einer PDF zusammen
+Leistungsnachweise KW 51 gesammelt herunterladen
+Sammel-PDF der Leistungsnachweise KW 51
+lad alle Leistungsnachweise der KW 51 zusammen runter
+alle LN KW 51 als eine PDF
+eine Datei mit allen Leistungsnachweisen der KW 51
+leg alle Leistungsnachweise KW 51 in eine PDF-Datei
+alle ln kw 51 in ein pdf
+moch olle LN vo da KW 51 in a PDF
+mach älle LN vo dr KW 51 in ein PDF
+Leistungsnachweise KW 51 zu einer PDF zusammenfügen
+exportier alle Leistungsnachweise der KW 51 in eine Datei
+Gib mir die Leistungsnachweise KW 51 als Sammeldatei
+Alle Leistungsnachweise in eine PDF || -
+== nachtrag | projektmanager | Übung Eins;600
+Erfasse einen Nachtrag für Projekt Übung Eins: Nachtstunden, 12 Stunden, 600 Euro, weil der Kunde sie bestellt hat
+Nachtrag Projekt Übung Eins 600 Euro Nachtstunden
+neuer Nachtrag für Übung Eins: 600 Euro, Nachtstunden
+leg einen Nachtrag an für Übung Eins, Nachtstunden, 600 Euro
+Übung Eins braucht einen Nachtrag über 600 Euro für Nachtstunden
+schreib einen Nachtrag über 600 Euro für Projekt Übung Eins, Nachtstunden
+Kunde will mehr bei Übung Eins, mach einen Nachtrag über 600 Euro
+Mehrkosten 600 Euro bei Übung Eins, Nachtrag anlegen
+Zusatzleistung Projekt Übung Eins 600 Euro, Nachtrag erstellen
+Nachtrag anlegen: Übung Eins, 600 Euro, Nachtstunden
+trag für Übung Eins einen Nachtrag ein, 600 Euro, Nachtstunden
+mach mir en Nachtrag für Übung Eins, 600 Euro
+moch an Nachtrag für Übung Eins, 600 Euro
+nachtrag übung eins 600 euro nachtstunden
+nachtrak für übung eins über 600 euro
+Bitte Nachtrag aufnehmen, Projekt Übung Eins, 600 Euro
+Nachtrag für Übung Eins erfassen, 600 Euro, Nachtstunden
+ich brauche einen Nachtrag für Übung Eins, 600 Euro
+Nachtrag stellen Projekt Übung Eins 600 Euro
+Erfasse einen Nachtrag || -
+== nt_schritt | chefin | N-002
+Der Nachtrag N-002 ist genehmigt
+Nachtrag N-002 genehmigen
+genehmige den Nachtrag N-002
+N-002 ist genehmigt
+N-002 ist durch, Kunde hat genehmigt
+Kunde hat den Nachtrag N-002 angenommen
+Kunde hat N-002 abgelehnt
+Nachtrag N-002 abgelehnt
+lehn den Nachtrag N-002 ab: zu teuer
+reich den Nachtrag N-002 ein
+Nachtrag N-002 beim Kunden eingereicht
+schick den Nachtrag N-002 an den Kunden
+Nachtrag N-002 abrechnen
+Nachtrag N-002 stornieren
+storniere N-002
+nachtrag n-002 genemigt
+da Nachtrag N-002 is gnehmigt
+dr Nachtrag N-002 isch gnehmigt
+gib den Nachtrag N-002 frei
+Setz den Nachtrag N-002 auf genehmigt
+== nt_angabe | chefin | N-004;700
+Setz den Nachtrag N-004 auf 700 Euro
+Nachtrag N-004 auf 700 Euro
+N-004 auf 700 Euro ändern
+änder den Nachtrag N-004 auf 700 Euro
+Nachtrag N-004 kostet jetzt 700 Euro
+der Nachtrag N-004 ist jetzt 700 Euro
+N-004 sind 700 Euro
+Betrag von Nachtrag N-004 ist 700 Euro
+Betrag N-004 700 Euro
+erhöh N-004 auf 700 Euro
+senk den Nachtrag N-004 auf 700 Euro
+Nachtrag N-004 falsch, richtig sind 700 Euro
+mach beim Nachtrag N-004 700 Euro draus
+korrigier den Nachtrag N-004: 700 Euro
+nachtrag n-004 700 euro
+da Nachtrag N-004 is jetzt 700 Euro
+dr Nachtrag N-004 isch jetzt 700 Euro
+stell den Betrag beim Nachtrag N-004 auf 700 Euro
+beim Nachtrag N-004 müssen 700 Euro stehen
+Änder den Betrag vom Nachtrag N-004 || N-004
+== nt_bezahlt | projektmanager | N-003
+Der Nachtrag N-003 ist bezahlt
+Nachtrag N-003 bezahlt
+N-003 ist bezahlt
+N-003 bezahlt
+Geld für Nachtrag N-003 ist da
+Zahlung für Nachtrag N-003 eintragen
+Zahlung zu N-003 ist eingegangen
+Kunde hat den Nachtrag N-003 überwiesen
+Kunde hat N-003 bezahlt
+trag die Zahlung vom Nachtrag N-003 ein
+setz N-003 auf bezahlt
+markier Nachtrag N-003 als bezahlt
+nachtrag n-003 bezalt
+da Nachtrag N-003 is zahlt
+dr Nachtrag N-003 isch zahlt
+Nachtrag N-003 wurde gestern bezahlt || N-003;24.12.2026
+N-003 Geld ist gekommen
+Zahlungseingang Nachtrag N-003
+Nachtrag N-003 beglichen
+Der Nachtrag ist bezahlt || -
+== kundentermin | projektmanager | 12.01.2027;Übung Eins
+Bereite den Kundentermin für Projekt Übung Eins am 12.01.2027 um 10 Uhr vor
+Kundentermin Projekt Übung Eins 12.1. um 10 Uhr
+Termin mit dem Kunden von Übung Eins am 12.1. um 10
+wir treffen den Kunden von Übung Eins am 12.1. um 10 Uhr
+leg einen Kundentermin an, Übung Eins, 12.1., 10 Uhr
+trag den Termin mit dem Kunden für Übung Eins am 12.1. ein
+plan einen Kundentermin für Übung Eins am 12.1.
+Kundentermin am 12.1. für Übung Eins vorbereiten
+am 12.1. ist Kundentermin für Übung Eins, bereite das vor
+Besprechung mit dem Kunden Übung Eins am 12.1. um 10 Uhr
+Treffen mit dem Kunden von Übung Eins am 12.1.
+mach en Termin mit em Kunde von Übung Eins am 12.1.
+moch an Termin mitm Kunden von Übung Eins am 12.1.
+kundentermin übung eins 12.1. 10 uhr
+kunden termin für übung eins am 12.1.
+Kunde von Übung Eins kommt am 12.1., bereite den Termin vor
+bereite das Gespräch mit dem Kunden von Übung Eins am 12.1. vor
+Kundengespräch Übung Eins am 12.1. vorbereiten
+Ich brauche einen Kundentermin für Übung Eins am 12.1.
+Bereite einen Kundentermin vor || -
+== nachweispaket | chefin | Musterstadt Gbf
+Erstell das Nachweis-Paket für Musterstadt Gbf
+Nachweispaket Musterstadt Gbf
+mach das Nachweispaket für Musterstadt Gbf
+Nachweispaket für Musterstadt Gbf erstellen
+alle Nachweise für Musterstadt Gbf in ein Paket
+stell alle Nachweise für Musterstadt Gbf zusammen
+pack die Nachweise von Musterstadt Gbf zusammen
+ich brauche das Nachweis-Paket für Musterstadt Gbf
+Paket mit den Nachweisen für Musterstadt Gbf
+Nachweise Musterstadt Gbf bündeln
+der Kunde will alle Nachweise von Musterstadt Gbf, mach das Paket
+Unterlagen für Musterstadt Gbf als Paket
+nachweis paket musterstadt gbf
+nachweispacket musterstadt gbf machen
+moch des Nachweispaket für Musterstadt Gbf
+mach s Nachweispaket für Musterstadt Gbf
+Nachweis-Paket zu Musterstadt Gbf bitte
+Bereite das Nachweispaket Musterstadt Gbf vor
+Erzeuge das Nachweispaket für Musterstadt Gbf
+Erstell ein Nachweispaket || -
+== meldungag | qm | Musterstadt Gbf;Verzögerung
+Bereite eine Meldung an den Auftraggeber für Musterstadt Gbf vor: Verzögerung um zwei Stunden
+Meldung an den Auftraggeber: Musterstadt Gbf, Verzögerung um zwei Stunden
+meld dem Auftraggeber die Verzögerung in Musterstadt Gbf
+melde dem Kunden: in Musterstadt Gbf Verzögerung um zwei Stunden
+Meldung an den Kunden wegen Verzögerung in Musterstadt Gbf
+schreib eine Meldung an den Kunden: Musterstadt Gbf, Verzögerung
+der Auftraggeber muss wissen, dass es in Musterstadt Gbf eine Verzögerung gibt
+Auftraggeber informieren: Verzögerung in Musterstadt Gbf
+informier den Auftraggeber über die Verzögerung in Musterstadt Gbf
+informier den Kunden, Musterstadt Gbf, Verzögerung zwei Stunden
+sag dem Auftraggeber Bescheid: Verzögerung in Musterstadt Gbf
+setz eine Meldung an den Auftraggeber auf, Musterstadt Gbf, Verzögerung
+entwirf eine Meldung an den Auftraggeber für Musterstadt Gbf: Verzögerung
+meldung auftraggeber musterstadt gbf verzögerung 2 stunden
+sog am Auftraggeber Bescheid, Verzögerung in Musterstadt Gbf
+sag em Auftraggeber Bescheid, Verzögerung in Musterstadt Gbf
+Mach eine Meldung für den Auftraggeber: Verzögerung in Musterstadt Gbf
+Erstell eine Kundenmeldung für Musterstadt Gbf: Verzögerung
+Bitte Auftraggeber benachrichtigen, Musterstadt Gbf, Verzögerung
+Schreib eine Meldung an den Auftraggeber || -
+== monatsbericht | statistiker | Alles im Soll
+Schreib den Monatsbericht für Dezember: Alles im Soll
+Monatsbericht Dezember: Alles im Soll
+Monatsbericht senden: Alles im Soll
+schick den Monatsbericht ab: Alles im Soll
+mach den Monatsbericht für Dezember fertig: Alles im Soll
+Monatsbericht für Dezember schreiben: Alles im Soll
+erstell den Bericht für den Monat Dezember: Alles im Soll
+Bericht Dezember: Alles im Soll
+Monatsbericht an die Geschäftsführung: Alles im Soll
+gib den Monatsbericht ab: Alles im Soll
+reich den Monatsbericht für Dezember ein: Alles im Soll
+schreib in den Monatsbericht: Alles im Soll
+monatsbreicht dezember: Alles im Soll
+schreib an Monatsbericht: Alles im Soll
+schreib en Monatsbericht: Alles im Soll
+Monatsmeldung Dezember: Alles im Soll
+der Monatsbericht: Alles im Soll
+Bitte den Monatsbericht verschicken: Alles im Soll
+Verfass den Monatsbericht: Alles im Soll
+Schreib den Monatsbericht für Dezember || Dezember
+== abschlusssim | chefin | -
+Simuliere den Abschluss ohne offene Punkte
+Abschluss simulieren
+simulier den Monatsabschluss
+rechne den Abschluss mal durch
+was kommt beim Abschluss raus, rechne es durch
+Probeabschluss machen
+mach einen Probeabschluss
+Abschluss zur Probe
+Abschluss durchrechnen
+Monatsabschluss durchrechnen
+Monatsabschluss simulieren
+spiel den Abschluss mal durch
+teste den Abschluss
+probier den Monatsabschluss
+berechne den Abschluss zur Probe
+abschluss simmulieren
+rechn da Abschluss durch
+rechne dr Abschluss mol durch
+Simulation vom Abschluss
+Probeweise abschließen
+== dk_korrektur | lnb | Musterstadt Gbf;Stunden falsch
+Verlang eine Korrektur am Leistungsnachweis Musterstadt Gbf: Stunden falsch
+LN Musterstadt Gbf muss korrigiert werden: Stunden falsch
+Korrektur am LN Musterstadt Gbf: Stunden falsch
+beim LN Musterstadt Gbf sind die Stunden falsch, Korrektur verlangen || Musterstadt Gbf;Stunden falsch
+fordere eine Korrektur für den LN Musterstadt Gbf: Stunden falsch
+fordere eine Korrektur vom LN Musterstadt Gbf an: Stunden falsch
+der LN Musterstadt Gbf braucht eine Korrektur: Stunden falsch
+LN Musterstadt Gbf zur Korrektur: Stunden falsch
+schick den LN Musterstadt Gbf zur Korrektur: Stunden falsch
+gib den LN Musterstadt Gbf zur Korrektur zurück: Stunden falsch
+LN Musterstadt Gbf korrigieren lassen: Stunden falsch
+lass den LN Musterstadt Gbf korrigieren: Stunden falsch
+Leistungsnachweis Musterstadt Gbf Korrektur nötig: Stunden falsch
+bitte um Korrektur beim LN Musterstadt Gbf: Stunden falsch
+ln musterstadt gbf korektur: Stunden falsch
+da LN Musterstadt Gbf ghört korrigiert: Stunden falsch
+dr LN Musterstadt Gbf muss korrigiert werde: Stunden falsch
+Korrektur verlangen LN Musterstadt Gbf: Stunden falsch
+setz den LN Musterstadt Gbf auf Korrektur: Stunden falsch
+Verlang eine Korrektur am LN Musterstadt Gbf || Musterstadt Gbf
+== dk_fassung | lnb | Musterstadt Gbf;neue Zeiten
+Mach eine neue Fassung vom Leistungsnachweis Musterstadt Gbf: neue Zeiten
+neue Fassung LN Musterstadt Gbf: neue Zeiten
+neue Version vom LN Musterstadt Gbf: neue Zeiten
+LN Musterstadt Gbf neu ausstellen: neue Zeiten
+stell den LN Musterstadt Gbf neu aus: neue Zeiten
+erstell den LN Musterstadt Gbf nochmal neu: neue Zeiten
+der LN Musterstadt Gbf braucht eine neue Fassung: neue Zeiten
+leg eine neue Fassung für den LN Musterstadt Gbf an: neue Zeiten
+LN Musterstadt Gbf in neuer Fassung: neue Zeiten
+LN Musterstadt Gbf neue Version anlegen: neue Zeiten
+ich brauche eine neue Fassung vom LN Musterstadt Gbf: neue Zeiten
+wir brauchen den LN Musterstadt Gbf in neuer Version: neue Zeiten
+zweite Fassung vom LN Musterstadt Gbf: neue Zeiten
+neue fasung ln musterstadt gbf: neue Zeiten
+moch a neie Fassung vom LN Musterstadt Gbf: neue Zeiten
+mach a neie Fassung vom LN Musterstadt Gbf: neue Zeiten
+neue Ausgabe vom LN Musterstadt Gbf: neue Zeiten
+aktualisier den LN Musterstadt Gbf als neue Fassung: neue Zeiten
+Neufassung LN Musterstadt Gbf: neue Zeiten
+Mach eine neue Fassung vom LN Musterstadt Gbf || Musterstadt Gbf
+== dk_archiv | chefin | Musterstadt Gbf;erledigt
+Leg den Leistungsnachweis Musterstadt Gbf ins Archiv: erledigt
+LN Musterstadt Gbf ins Archiv: erledigt
+archivier den LN Musterstadt Gbf: erledigt
+LN Musterstadt Gbf archivieren: erledigt
+der LN Musterstadt Gbf kann ins Archiv: erledigt
+pack den LN Musterstadt Gbf ins Archiv: erledigt
+schieb den LN Musterstadt Gbf ins Archiv: erledigt
+LN Musterstadt Gbf ablegen im Archiv: erledigt
+LN Musterstadt Gbf wegräumen ins Archiv: erledigt
+räum den LN Musterstadt Gbf ins Archiv: erledigt
+Leistungsnachweis Musterstadt Gbf archivieren bitte: erledigt
+verschieb den LN Musterstadt Gbf ins Archiv: erledigt
+ln musterstadt gbf archivirn: erledigt
+leg an LN Musterstadt Gbf ins Archiv: erledigt
+leg dr LN Musterstadt Gbf ins Archiv: erledigt
+ab ins Archiv mit dem LN Musterstadt Gbf: erledigt
+Archiv: LN Musterstadt Gbf, erledigt
+nimm den LN Musterstadt Gbf ins Archiv: erledigt
+Der LN Musterstadt Gbf gehört ins Archiv: erledigt
+Archivier den LN Musterstadt Gbf || Musterstadt Gbf
+== dk_abgelehnt | lnb | Musterstadt Gbf;Pausen falsch
+Der Kunde hat den Leistungsnachweis Musterstadt Gbf abgelehnt: Pausen falsch
+Kunde hat LN Musterstadt Gbf abgelehnt: Pausen falsch
+LN Musterstadt Gbf vom Kunden abgelehnt: Pausen falsch
+der LN Musterstadt Gbf kam vom Kunden zurück: Pausen falsch
+Kunde lehnt den LN Musterstadt Gbf ab: Pausen falsch
+der Kunde nimmt den LN Musterstadt Gbf nicht an: Pausen falsch
+Auftraggeber hat den LN Musterstadt Gbf abgelehnt: Pausen falsch
+Kunde unterschreibt den LN Musterstadt Gbf nicht: Pausen falsch
+Kunde hat den LN Musterstadt Gbf zurückgeschickt: Pausen falsch
+Kunde sagt nein zum LN Musterstadt Gbf: Pausen falsch
+Ablehnung vom Kunden für LN Musterstadt Gbf: Pausen falsch
+trag ein, der Kunde hat den LN Musterstadt Gbf abgelehnt: Pausen falsch
+kunde hat ln musterstadt gbf abgelent: Pausen falsch
+da Kunde hod an LN Musterstadt Gbf abglehnt: Pausen falsch
+dr Kunde hot dr LN Musterstadt Gbf abglehnt: Pausen falsch
+LN Musterstadt Gbf: Kunde hat abgelehnt: Pausen falsch
+der Kunde will den LN Musterstadt Gbf so nicht: Pausen falsch
+Kunde akzeptiert den LN Musterstadt Gbf nicht: Pausen falsch
+markier den LN Musterstadt Gbf als vom Kunden abgelehnt: Pausen falsch
+Der Kunde hat den LN Musterstadt Gbf abgelehnt || Musterstadt Gbf
+== dk_senden | lnb | Musterstadt Gbf
+Schick den Leistungsnachweis Musterstadt Gbf an die Sakra
+LN Musterstadt Gbf an die Sakra schicken
+Sakra soll den LN Musterstadt Gbf bekommen
+sende der Sakra den LN Musterstadt Gbf
+gib den LN Musterstadt Gbf an die Sakra
+LN Musterstadt Gbf raus an die Sakra
+die Sakra braucht den LN Musterstadt Gbf
+LN Musterstadt Gbf zur Unterschrift an die Sakra
+schick den LN Musterstadt Gbf an die Sicherungsaufsicht
+leite den LN Musterstadt Gbf an die Sakra weiter
+übergib den LN Musterstadt Gbf der Sakra
+stell der Sakra den LN Musterstadt Gbf zu
+schick ln musterstadt gbf an sakra
+schick da Sakra an LN Musterstadt Gbf
+schick dr Sakra dr LN Musterstadt Gbf
+LN Musterstadt Gbf senden an Sakra
+der LN Musterstadt Gbf muss zur Sakra
+Sakra den LN Musterstadt Gbf geben
+lass der Sakra den LN Musterstadt Gbf zukommen
+Schick den LN an die Sakra || -
+== dk_feld | lnb | Musterstadt Gbf;30
+Setz im Leistungsnachweis Musterstadt Gbf die Pause auf 30 Minuten
+im LN Musterstadt Gbf die Pause auf 30 Minuten
+änder im LN Musterstadt Gbf die Pause auf 30 Minuten
+Pause im LN Musterstadt Gbf ist 30 Minuten
+im LN Musterstadt Gbf muss die Pause 30 Minuten sein
+im LN Musterstadt Gbf stimmt die Pause nicht, 30 Minuten
+korrigier im LN Musterstadt Gbf die Pause auf 30 Minuten
+trag im LN Musterstadt Gbf 30 Minuten Pause ein
+LN Musterstadt Gbf: Pause 30 Minuten
+beim LN Musterstadt Gbf die Pause ändern auf 30 Minuten
+schreib in den LN Musterstadt Gbf 30 Minuten Pause
+stell die Pause im LN Musterstadt Gbf auf 30 Minuten
+im ln musterstadt gbf pause 30 min
+setz im LN Musterstadt Gbf de Pause auf 30 Minuten
+setz im LN Musterstadt Gbf d Pause auf 30 Minuten
+mach im LN Musterstadt Gbf 30 Minuten Pause draus
+Die Pause beim LN Musterstadt Gbf auf 30 Minuten setzen
+Ändere die Pause vom Leistungsnachweis Musterstadt Gbf auf 30 Minuten
+Leistungsnachweis Musterstadt Gbf, Pause 30 Minuten eintragen
+Änder im LN Musterstadt Gbf die Pause || Musterstadt Gbf
+== re_zuordnen | lnb | UE-1;Musterstadt Gbf
+Ordne die Rechnung UE-1 der Baustelle Musterstadt Gbf in KW 51 zu || UE-1;Musterstadt Gbf;51
+Rechnung UE-1 gehört zu Musterstadt Gbf
+die Rechnung UE-1 ist für Musterstadt Gbf
+UE-1 gehört zu Musterstadt Gbf
+Rechnung UE-1 Musterstadt Gbf zuordnen
+häng die Rechnung UE-1 an Musterstadt Gbf
+setz die Rechnung UE-1 bei Musterstadt Gbf
+buch die Rechnung UE-1 auf Musterstadt Gbf
+trag bei Musterstadt Gbf die Rechnung UE-1 ein
+setz bei Musterstadt Gbf RE UE-1
+Musterstadt Gbf hat die Rechnung UE-1, ordne sie zu
+leg die Rechnung UE-1 zu Musterstadt Gbf
+rechnug UE-1 zu musterstadt gbf zuordnen
+d Rechnung UE-1 ghört zu Musterstadt Gbf
+de Rechnung UE-1 ghert zu Musterstadt Gbf
+bitte Rechnung UE-1 auf Musterstadt Gbf KW 51 setzen || UE-1;Musterstadt Gbf;51
+Ordne die Rechnung UE-1 dem Auftrag A-9001 zu || UE-1;A-9001
+Bestätige den Vorschlag für die Rechnung UE-1 || UE-1
+der Vorschlag für Rechnung UE-1 passt || UE-1
+nimm den Vorschlag für UE-1 an || UE-1
+== re_loesen | lnb | UE-1;Musterstadt Gbf
+Heb die Zuordnung der Rechnung UE-1 zu Musterstadt Gbf auf: falsche Baustelle
+Rechnung UE-1 gehört nicht zu Musterstadt Gbf
+Zuordnung der Rechnung UE-1 zu Musterstadt Gbf aufheben, falsche Baustelle
+nimm die Rechnung UE-1 von Musterstadt Gbf weg, falsch
+lös die Rechnung UE-1 von Musterstadt Gbf, falsche Baustelle
+Zuordnung UE-1 Musterstadt Gbf löschen? nein, aufheben: falsch
+die Rechnung UE-1 gehört gar nicht nach Musterstadt Gbf
+Zuordnung UE-1 zu Musterstadt Gbf weg, falsch
+trenn die Rechnung UE-1 von Musterstadt Gbf, falsch
+entfern die Zuordnung der Rechnung UE-1 bei Musterstadt Gbf, falsche Baustelle
+die Zuordnung der UE-1 zu Musterstadt Gbf ist falsch
+mach die Zuordnung von Rechnung UE-1 zu Musterstadt Gbf rückgängig, falsch
+zuordnung rechnug ue-1 musterstadt gbf aufheben falsche baustelle
+d Rechnung UE-1 ghört ned zu Musterstadt Gbf
+de Rechnung UE-1 ghört net zu Musterstadt Gbf
+Heb in KW 51 die Zuordnung der Rechnung UE-1 zu Musterstadt Gbf auf: falsch || UE-1;Musterstadt Gbf;51
+UE-1 gehört nicht zu Musterstadt Gbf, heb die Zuordnung auf
+Rechnung UE-1 bei Musterstadt Gbf lösen, Zuordnung falsch
+bitte die Zuordnung UE-1 von Musterstadt Gbf entfernen, falsch
+Heb die Zuordnung der Rechnung UE-1 auf || UE-1
+== re_vorschlag_nein | lnb | UE-1
+Lehn den Vorschlag der Rechnung UE-1 für Musterstadt Gbf ab: falsche Baustelle
+Vorschlag für Rechnung UE-1 ablehnen, falsche Baustelle
+der Vorschlag für UE-1 passt nicht
+der Vorschlag bei Rechnung UE-1 ist falsch
+Vorschlag UE-1 weg, falsch
+Vorschlag für die Rechnung UE-1 stimmt nicht
+nimm den Vorschlag für UE-1 nicht an, falsche Baustelle
+Vorschlag Rechnung UE-1 nein, falsche Baustelle
+lehn den Rechnungsvorschlag UE-1 ab
+den Vorschlag zur Rechnung UE-1 will ich nicht
+verwirf den Vorschlag für Rechnung UE-1
+Vorschlag für UE-1 verwerfen, falsch
+vorschlag rechnug ue-1 ablehnen
+der Vorschlag UE-1 basst ned
+dr Vorschlag für UE-1 passt net
+da Vorschlag für UE-1 is falsch
+bitte den Vorschlag für die UE-1 ablehnen, andere Baustelle
+UE-1: Vorschlag abgelehnt, falsche Baustelle
+Vorschlag für Musterstadt Gbf, Rechnung UE-1, ablehnen
+Lehn den Vorschlag der Rechnung UE-1 ab
+== re_offen | lnb | UE-1
+Nimm den Zahlungseingang der Rechnung UE-1 zurück
+Rechnung UE-1 ist doch nicht bezahlt
+die UE-1 ist doch nicht bezahlt
+Zahlungseingang UE-1 löschen
+Zahlungseingang für Rechnung UE-1 zurücknehmen
+UE-1 ist wieder offen
+setz die Rechnung UE-1 wieder auf offen
+Zahlung UE-1 rückgängig machen
+lösch den Zahlungseingang von UE-1
+der Zahlungseingang bei UE-1 war falsch eingetragen
+Rechnung UE-1 bezahlt war falsch
+UE-1 als bezahlt zurücknehmen
+nimm bezahlt bei der Rechnung UE-1 weg
+entfern den Zahlungseingang der UE-1
+storniere den Zahlungseingang der Rechnung UE-1
+rechnug UE-1 doch nicht bezalt
+d Rechnung UE-1 isch doch net zahlt
+de Rechnung UE-1 is doch ned zahlt
+Rechnung UE-1 ist nicht mehr bezahlt, das Geld ging zurück
+mach den Zahlungseingang der UE-1 rückgängig
+== kosten_eine | chefin | Schilder;Testdorf BÜ
+Leg die Kosten Schilder auf Testdorf BÜ
+die Kosten Schilder gehören zu Testdorf BÜ
+ordne die Kosten für Schilder Testdorf BÜ zu
+Kosten Schilder auf Testdorf BÜ buchen
+buch die Kosten für die Schilder auf Testdorf BÜ
+Kosten Schilder Testdorf BÜ zuordnen
+häng die Kosten Schilder an Testdorf BÜ
+schieb die Kosten für Schilder zu Testdorf BÜ
+setz die Kosten Schilder auf Testdorf BÜ
+kosten schilder gehören nach testdorf bü
+d Koschte für Schilder ghören zu Testdorf BÜ
+de Kosten für Schilder ghörn zu Testdorf BÜ
+verteil die Kosten Schilder auf alle Baustellen || Schilder;alle Baustellen
+Kosten Schilder pauschal verteilen || Schilder;alle Baustellen
+leg die Kosten Schilder pauschal um || Schilder;alle Baustellen
+setz die Zuordnung der Kosten Schilder zurück || Schilder;zurück
+Zuordnung Kosten Schilder zurücksetzen || Schilder;zurück
+nimm die Zuordnung der Kosten Schilder zurück || Schilder;zurück
+Leg die Kosten Schilder 45 Euro auf Testdorf BÜ || Schilder;Testdorf BÜ;45
+die Kosten für Schilder gehören auf alle Baustellen || Schilder;alle Baustellen
+== kosten_betrag | chefin | Schilder;50
+Änder die Kosten Schilder auf 50 Euro
+Kosten Schilder auf 50 Euro ändern
+korrigier die Kosten für Schilder auf 50 Euro
+die Kosten für Schilder sind falsch, richtig sind 50 Euro
+Kosten Schilder stimmen nicht, 50 Euro sind richtig
+setz die Kosten Schilder auf 50 Euro
+stell den Betrag der Kosten Schilder auf 50 Euro
+Betrag der Kosten Schilder auf 50 Euro korrigieren
+Kosten Schilder 50 Euro statt 45 Euro
+Kosten Schilder nicht 45, sondern 50 Euro
+erhöh die Kosten Schilder auf 50 Euro
+senk die Kosten für Schilder auf 50 Euro
+änder bei den Kosten Schilder den Betrag auf 50 Euro
+kosten schilder auf 50 € ändern
+änder d Koschte für Schilder auf 50 Euro
+änder de Kosten für Schilder auf 50 Euro
+die Kosten Schilder waren falsch, es sind 50 Euro
+Bei den Kosten Schilder ist der Betrag falsch, richtig 50 Euro
+Bitte die Kosten Schilder auf 50 Euro setzen
+Korrigiere die Kosten Schilder: auf 50 Euro
+== ln_frage | lnb | Musterstadt Gbf;22.12.2026
+Frag die Einsatzleitung zum Leistungsnachweis Musterstadt Gbf vom 22.12.2026: Wer war vor Ort?
+frag die Einsatzleitung zum LN Musterstadt Gbf vom 22.12.: Wer war da?
+Frage zum LN Musterstadt Gbf vom 22.12.: Wer war da?
+Rückfrage zum LN Musterstadt Gbf 22.12.: stimmen die Stunden?
+klär den LN Musterstadt Gbf vom 22.12.: Wer war da?
+klär mit der Einsatzleitung den LN Musterstadt Gbf vom 22.12.: Wer war da?
+ich habe eine Frage zum LN Musterstadt Gbf vom 22.12.: Wer war da?
+Klärung LN Musterstadt Gbf 22.12.: Wer war da?
+frag nach beim LN Musterstadt Gbf vom 22.12.: Wer war da?
+frag die Dispo wegen dem LN Musterstadt Gbf vom 22.12.: Wer war da?
+Einsatzleitung fragen, LN Musterstadt Gbf 22.12.: Wer war da?
+frag zum LN Musterstadt Gbf vom 22.12., wer da war
+Klärung anfragen zum LN Musterstadt Gbf vom 22.12.: Pause fehlt
+stell der Einsatzleitung eine Frage zum LN Musterstadt Gbf vom 22.12.: Wer war da?
+frog d Einsatzleitung zum LN Musterstadt Gbf vom 22.12.: Wer war da?
+frag de Einsatzleitung zum LN Musterstadt Gbf vom 22.12.: Wer war da?
+Bitte bei der Einsatzleitung nachfragen, LN Musterstadt Gbf vom 22.12.: Wer war da?
+frage einsatzleitung ln musterstadt gbf 22.12.: wer war da
+Schick der Einsatzleitung eine Frage zum LN Musterstadt Gbf vom 22.12.: Wer war da?
+Frag die Einsatzleitung zum LN Musterstadt Gbf vom 22.12.
+== ln_leistung_weg | lnb | Testdorf BÜ;51
+Nimm die Bestätigung der Leistung in Testdorf BÜ in KW 51 zurück: Baustelle fiel aus
+Bestätigung der Leistung Testdorf BÜ KW 51 zurücknehmen, fiel aus
+in Testdorf BÜ wurde in KW 51 doch nicht gearbeitet
+die Leistung in Testdorf BÜ KW 51 wurde nicht erbracht
+Leistung Testdorf BÜ KW 51 doch nicht erbracht, abgesagt
+Testdorf BÜ KW 51: Bestätigung zurück, abgesagt
+lösch die Bestätigung der Leistung Testdorf BÜ KW 51, abgesagt
+heb die Bestätigung für Testdorf BÜ KW 51 auf: abgesagt
+Bestätigung Testdorf BÜ KW 51 war falsch
+die Bestätigung der Leistung in Testdorf BÜ KW 51 war falsch, abgesagt
+in KW 51 haben wir in Testdorf BÜ gar nicht gearbeitet
+Testdorf BÜ KW 51 nicht gearbeitet, Leistung zurücknehmen
+mach die Bestätigung Testdorf BÜ KW 51 rückgängig, abgesagt
+bestätigung leistung testdorf bü kw 51 zurücknehmen abgesagt
+in Testdorf BÜ is in KW 51 doch ned garbat worn
+in Testdorf BÜ isch in KW 51 doch net gschafft worda
+Bitte Bestätigung weg: Leistung Testdorf BÜ KW 51, abgesagt
+Leistung in Testdorf BÜ KW 51 fiel aus
+wir waren in KW 51 doch nicht in Testdorf BÜ, die Leistung wurde nicht erbracht
+Nimm die Bestätigung der Leistung in Testdorf BÜ in KW 51 zurück

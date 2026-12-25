@@ -1,0 +1,166 @@
+# Z2, 25.12.2026 — zweite Runde Sätze, nach der zweiten Fassung der Regeln geschrieben und nicht vorher geübt.
+== re_bezahlt | lnb | UE-1
+Auf dem Konto ist die Zahlung für UE-1 angekommen
+Kunde Eins hat Rechnung UE-1 beglichen
+bitte UE-1 als bezahlt eintragen, Eingang 21.12. || UE-1;21.12.2026
+UE-1 haben die bezahlt
+== re-zeitraum | chefin | UE-1;01.12.2026;15.12.2026
+UE-1 gilt vom 1.12. bis 15.12.
+Rechnung UE-1, Leistung 1.12. bis 15.12.
+Rechnung UE-1: Zeitraum ist 1.12. bis 15.12.
+== kosten_neu | chefin | 45
+Ich hab 45 Euro für Batterien gezahlt, bitte als Kosten eintragen
+Kosten erfassen: Batterien 45 Euro
+45 Euro für Schilder gehen auf Musterstadt Gbf, trag ein
+Neuer Kostenpunkt Schilder 45 Euro
+== kosten-zuordnen | chefin | -
+Ordne die Kosten automatisch zu
+Alle offenen Kosten bitte verteilen
+Kostenvorschläge annehmen
+== kunde_neu | chefin | Probe Bau
+Kunde neu: Probe Bau GmbH
+leg bitte einen Kunden Probe Bau GmbH an
+Probe Bau GmbH soll als Kunde rein
+== kunde_regel | chefin | Kunde Eins
+Kunde Eins auf wöchentliche Rechnung umstellen
+Leistungen von Kunde Eins monatlich zusammenfassen
+Kunde Eins zahlt monatlich
+== kunde_sperre | chefin | Kunde Eins
+Kunde Eins bitte sperren, Rechnungen offen
+Keine Aufträge mehr von Kunde Eins annehmen
+Sperre für Kunde Eins aufheben
+== lnmail_adresse | chefin | ln@probe.example;Kunde Eins
+Kunde Eins hat jetzt die Adresse ln@probe.example
+Leg bei Kunde Eins die Mail ln@probe.example ab
+E-Mail von Kunde Eins auf ln@probe.example umstellen
+== lnmail_senden | lnb | Kunde Eins
+Mail Kunde Eins alle Leistungsnachweise
+Die Leistungsnachweise bitte an Kunde Eins rausschicken
+Kunde Eins soll die LN per Mail bekommen
+== ln_ja | lnb | Musterstadt Gbf;22.12.2026
+Musterstadt Gbf 22.12., LN ist geprüft und passt
+LN Musterstadt Gbf vom 22.12. freigeben
+Beim LN Musterstadt Gbf vom 22.12. ist alles in Ordnung
+== ln_nein | lnb | Musterstadt Gbf;22.12.2026
+LN Musterstadt Gbf vom 22.12. muss zurück, Unterschrift fehlt
+Der LN Musterstadt Gbf vom 22.12. stimmt nicht, Stunden sind zu hoch
+Musterstadt Gbf 22.12., LN ablehnen, Unterschrift fehlt
+== ln | lnb | -
+Erinnere bitte alle, die noch keinen Leistungsnachweis geschickt haben
+Fordere fehlende LN nach
+Die Leute sollen ihre Leistungsnachweise endlich abgeben, erinner sie
+== lnbereit | lnb | Kunde Eins;51
+Leistungsnachweise für Kunde Eins, KW 51, bitte erzeugen
+Mach für KW 51 die LN von Kunde Eins fertig
+Wir brauchen für Kunde Eins die Nachweise von KW 51
+== unterschrift | lnb | Musterstadt Gbf
+Bitte den Kunden um die Unterschrift für Musterstadt Gbf
+Musterstadt Gbf: Unterschrift des Kunden anfordern
+Kunde muss für Musterstadt Gbf unterschreiben
+== ln_ausnahme | lnb | Musterstadt Gbf;24.12.2026
+Musterstadt Gbf hatte am 24.12. frei, kein LN nötig
+Ein LN für Musterstadt Gbf am 24.12. ist nicht notwendig, Feiertag
+Den LN vom 24.12. aus Musterstadt Gbf brauchen wir nicht, Feiertag
+== ln_woche_zu | lnb | 50
+Mach die Leistungsnachweise von KW 50 dicht
+KW 50 abschließen, Leistungsnachweise
+== ln_woche_auf | lnb | 49
+Leistungsnachweise KW 49 bitte wieder öffnen, Kunde hat noch was geschickt
+Die KW 49 bei den LN muss wieder auf, Korrektur
+== ln_erhalten | lnb | Musterstadt Gbf
+Den LN von Musterstadt Gbf habe ich per WhatsApp bekommen
+LN Musterstadt Gbf ist schon per WhatsApp angekommen
+== ln-um | lnb | Testdorf BÜ;Musterstadt Gbf;22.12.2026
+LN Musterstadt Gbf vom 22.12. umbuchen auf Testdorf BÜ
+Der LN vom 22.12. steht bei Musterstadt Gbf, gehört aber zu Testdorf BÜ
+== ln-los | lnb | Musterstadt Gbf;22.12.2026
+LN Musterstadt Gbf vom 22.12. vom Projekt abhängen, falsch zugeordnet
+Der LN Musterstadt Gbf vom 22.12. ist im falschen Projekt, raus damit
+== ln-datei | lnb | Musterstadt Gbf;22.12.2026
+LN Musterstadt Gbf vom 22.12.: das Foto ist unscharf, bitte löschen
+Entferne den Scan beim LN Musterstadt Gbf vom 22.12., falscher Tag
+== ln-prio | lnb | Musterstadt Gbf;22.12.2026
+LN Musterstadt Gbf vom 22.12. hat Vorrang, Kunde wartet
+LN Musterstadt Gbf vom 22.12. ganz nach oben, Kunde wartet
+== ln-erwartung | lnb | Testdorf BÜ;51
+Testdorf BÜ, KW 51: Leistung bestätigt, laut Kunde
+Bestätige für Testdorf BÜ die Leistung in KW 51, Kunde hat angerufen
+== ln-zeit | lnb | Testdorf BÜ;51
+Leistungszeitraum bei Testdorf BÜ KW 51 annehmen
+Der Leistungszeitraum KW 51 für Testdorf BÜ ist korrekt
+== ln_frei_weg | lnb | Musterstadt Gbf;22.12.2026
+Freigabe LN Musterstadt Gbf vom 22.12. widerrufen, Stunden falsch
+Den LN Musterstadt Gbf vom 22.12. habe ich aus Versehen freigegeben
+== ln_sammel | lnb | 51
+Leistungsnachweise KW 51 bitte als Sammel-PDF
+Kannst du alle LN aus KW 51 in eine PDF packen
+== nachtrag | projektmanager | Übung Eins;600
+Für Übung Eins noch 600 Euro Nachtrag wegen Nachtstunden
+Bitte für Projekt Übung Eins einen Nachtrag über 600 Euro anlegen
+== nt_schritt | chefin | N-002
+N-002 hat der Kunde genehmigt
+Nachtrag N-002 bitte einreichen
+Nachtrag N-002 ist vom Kunden abgelehnt
+== nt_angabe | chefin | N-004;700
+Nachtrag N-004: Betrag 700 Euro
+Beim N-004 stimmt der Betrag nicht, 700 Euro
+== nt_bezahlt | projektmanager | N-003
+N-003 wurde bezahlt
+Das Geld vom Nachtrag N-003 ist da
+== kundentermin | projektmanager | 12.01.2027;Übung Eins
+Kundentermin für Übung Eins, 12.1., 10 Uhr
+Am 12.1. treffen wir den Kunden von Übung Eins, bereite das vor
+== nachweispaket | chefin | Musterstadt Gbf
+Alle Unterlagen und Nachweise von Musterstadt Gbf als Paket
+Kannst du das Nachweispaket für Musterstadt Gbf machen
+== meldungag | qm | Musterstadt Gbf;Verzögerung
+Kunden informieren, dass Musterstadt Gbf Verzögerung hat
+Meldung Auftraggeber Musterstadt Gbf: Verzögerung
+== monatsbericht | statistiker | Alles im Soll
+Im Monatsbericht soll stehen: Alles im Soll
+Monatsbericht erstellen: Alles im Soll
+== abschlusssim | chefin | -
+Mach mal eine Probe vom Abschluss
+Kannst du den Abschluss durchspielen
+== dk_korrektur | lnb | Musterstadt Gbf;Stunden falsch
+Bitte LN Musterstadt Gbf korrigieren lassen: Stunden falsch
+LN Musterstadt Gbf in Korrektur geben: Stunden falsch
+== dk_fassung | lnb | Musterstadt Gbf;neue Zeiten
+Ich brauche den LN Musterstadt Gbf neu: neue Zeiten
+LN Musterstadt Gbf nochmal neu erstellen: neue Zeiten
+== dk_archiv | chefin | Musterstadt Gbf
+LN Musterstadt Gbf kann weg, ins Archiv
+LN Musterstadt Gbf bitte ablegen, Archiv
+== dk_abgelehnt | lnb | Musterstadt Gbf;Pausen falsch
+Kunde lehnt LN Musterstadt Gbf ab: Pausen falsch
+Vom Kunden kam ein Nein zum LN Musterstadt Gbf: Pausen falsch
+== dk_senden | lnb | Musterstadt Gbf
+Bring den LN Musterstadt Gbf zur Sakra
+LN Musterstadt Gbf bitte der Sakra schicken
+== dk_feld | lnb | Musterstadt Gbf;30
+Im LN Musterstadt Gbf waren es 30 Minuten Pause
+LN Musterstadt Gbf, Pause bitte auf 30 Minuten
+== re_zuordnen | lnb | UE-1;Musterstadt Gbf
+Die UE-1 bitte bei Musterstadt Gbf eintragen
+Rechnung UE-1 kommt auf Musterstadt Gbf
+== re_loesen | lnb | UE-1;Musterstadt Gbf
+UE-1 ist falsch bei Musterstadt Gbf, Zuordnung aufheben
+Nimm UE-1 von Musterstadt Gbf runter, falsche Baustelle
+== re_vorschlag_nein | lnb | UE-1
+Den Vorschlag UE-1 bitte ablehnen, falsche Baustelle
+Vorschlag UE-1 ist nicht richtig
+== re_offen | lnb | UE-1
+Bei UE-1 kam doch kein Geld, Zahlungseingang weg
+UE-1 wieder auf offen setzen
+== kosten_eine | chefin | Schilder;Testdorf BÜ
+Die Schilder-Kosten gehören zu Testdorf BÜ
+Kosten für Schilder bitte bei Testdorf BÜ zuordnen
+== kosten_betrag | chefin | Schilder;50
+Die Kosten Schilder waren 50 Euro, nicht 45
+Kosten Schilder: Betrag auf 50 Euro ändern
+== ln_frage | lnb | Musterstadt Gbf;22.12.2026
+Kannst du die Einsatzleitung zum LN Musterstadt Gbf vom 22.12. fragen: Wer war da?
+Klär bitte den LN Musterstadt Gbf vom 22.12.: warum fehlt die Pause?
+== ln_leistung_weg | lnb | Testdorf BÜ;51
+Die Leistung Testdorf BÜ KW 51 war falsch bestätigt, zurücknehmen
+Testdorf BÜ KW 51 ist ausgefallen, Bestätigung zurücknehmen

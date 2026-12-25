@@ -49,7 +49,7 @@ const modellName = (quellen) => new Map((Array.isArray(quellen.modelle) ? quelle
 export function zeilenBauen({ regler = [], quellen = {}, werte = [], betrieb = [] } = {}) {
   const abl = ablaeufeVon(quellen), modelle = modellName(quellen), aus = [];
   for (const r of regler) {
-    const lohn = r.fest && /lohn/i.test(`${r.fest.satz} ${r.orte.join(" ")} ${r.id}`), m = (r.orte.find((o) => o.startsWith("abl.")) || "").slice(4);
+    const lohn = r.lohn === true, m = (r.orte.find((o) => o.startsWith("abl.")) || "").slice(4);
     const ablauf = modelle.get(m) || "", name = r.name.replace(/^Frist: /, "");
     aus.push({ art: r.art, id: r.id, thema: lohn ? LOHN : themaVomHaus(r.id === "soll.glied.7" ? "finanzen" : hausVon(r.orte, abl), `${r.name} ${ablauf}`), teil: teilVon(r.art), name, ablauf, such: `${r.name} ${r.satz} ${ablauf}`, regler: r });
   }

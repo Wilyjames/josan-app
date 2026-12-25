@@ -25,6 +25,7 @@ const REGELN = Object.freeze([
   [/^(bestaetigung-ep-erinnern|planungsfall-offen-erinnern|l1-abgelehnt-ohne-ersatz)$/, "Offene Schichten und Absagen werden nicht angemahnt."],
   [/^abwesenheit-abgleich-server$/, "Wer abwesend ist, bleibt länger im Plan."],
   [/^team-anforderung-auto-erinnern$/, "Team-Anforderungen werden nicht angemahnt."],
+  [/^tagesbericht-frist-erinnern$/, "An einen fehlenden Tagesbericht wird niemand erinnert."],
   [/^notify-auto-taeglich$/, "Mitarbeiter bekommen ihre tägliche Erinnerung nicht."],
   [/^(erinnerungen-verarbeiten|josan-wachen|smart-dauerauftraege)$/, "Erinnerungen und Daueraufträge an Wily bleiben liegen."],
   [/^waechter-uhr$/, "Fristen und Erinnerungen bleiben liegen."],
