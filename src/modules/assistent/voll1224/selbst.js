@@ -83,7 +83,7 @@ export const selbstTueren = () => ({
   [SELBST_TUER.KI]: async ({ an } = {}) => kiTun(an),
   selbstKiZurueck: async ({ an } = {}) => kiTun(!an),
   [SELBST_TUER.WORT]: async ({ wort, bedeutung, rolle, von } = {}) => {
-    const { woerterbuchRepository: R } = await import("../../smart/woerterbuchRepository.js"); const r = await R.vorschlagen({ wort, bedeutung, von, rolle }); if (!r || r.refus) return nein("wort", txt(r && r.refus && (r.refus.text || r.refus)) || "Das Wort ließ sich nicht eintragen.");
+    const { woerterbuchRepository: R } = await import("../../smart/woerterbuchRepository.js"); let r = null; try { r = await R.vorschlagen({ wort, bedeutung, von, rolle }); } catch (e) { const { fehlerKlartext } = await import("../../../lib/fehlerKlartext.js"); return nein("wort", txt(fehlerKlartext(e)) || "Das Wort ließ sich nicht eintragen."); }   // nie der englische Text der Datenbank auf der Karte if (!r || r.refus) return nein("wort", txt(r && r.refus && (r.refus.text || r.refus)) || "Das Wort ließ sich nicht eintragen.");
     const a = r.eintrag && r.eintrag.stand !== "angenommen" ? await R.annehmen({ id: r.eintrag.id, wer: von, rolle }) : null; if (a && a.refus) return { ok: true, id: r.eintrag.id, hinweis: "Das Wort ist vorgeschlagen. Angenommen wird es im Wörterbuch." };
     return { ok: true, id: r.eintrag && r.eintrag.id, ...(r.unveraendert ? { hinweis: "Dieses Wort stand schon im Wörterbuch." } : {}) };
   },
