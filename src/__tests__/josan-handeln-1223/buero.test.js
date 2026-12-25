@@ -169,8 +169,9 @@ describe("nouvelles et plan", () => {
     const lauf = await ja(b); expect(gesendet).toHaveLength(2); expect(rueckgaengigPlan(lauf).every((p) => p.art === "gegenmeldung")).toBe(true);
   });
   it("le plan : la phrase passe au Planungsassistent, une fois, sur la semaine nommée ; sans le droit du plan : qui le fait", async () => {
-    const b = await karte("Kopiere die Woche 52 auf die Woche 53", { kontext: EL }); expect(b.auftrag).toMatchObject({ id: "oeffnen", stufe: "zeigen" }); expect(b.entwurf.zeilen).toContainEqual(["Woche", "KW 52"]);
-    expect((await ja(b, EL)).ok).toBe(true); expect(geoeffnet).toEqual([{ view: "plan", weekTag: "KW52" }]); expect(b.auftrag.schritte[0].args.ja).toBe(true); expect(satzAbholen()).toBe("Kopiere die Woche 52 auf die Woche 53"); expect(satzAbholen()).toBe("");   // 24.12 : la phrase part avec le Ja ; sans retour du plan, « ouvert » comme hier
+    const da = await karte("Kopiere die Woche 52 auf die Woche 53", { kontext: EL }); expect(da.blockiert).toBe(true); expect(da.pruefungen.map((p) => p.text).join(" ")).toContain("KW 53 gibt es im Wochenplan schon");   // 25.12 : der Plan kopiert nie in eine Woche, die es schon gibt ; das steht jetzt vor dem Ja
+    const b = await karte("Kopiere die Woche 53 auf die Woche 1", { kontext: EL }); expect(b.auftrag).toMatchObject({ id: "oeffnen", stufe: "zeigen" }); expect(b.entwurf.zeilen).toContainEqual(["Woche", "KW 53"]);
+    expect((await ja(b, EL)).ok).toBe(true); expect(geoeffnet).toEqual([{ view: "plan", weekTag: "KW53" }]); expect(b.auftrag.schritte[0].args.ja).toBe(true); expect(satzAbholen()).toBe("Kopiere die Woche 53 auf die Woche 1"); expect(satzAbholen()).toBe("");   // 24.12 : la phrase part avec le Ja ; sans retour du plan, « ouvert » comme hier
     const fremd = bueroBefehl("Kopiere die Woche 52 auf die Woche 53", { welt: WELT, kontext: { drole: "unterkunft" }, jetzt: JETZT }); expect(fremd.buero.fremd).toBe(true); expect(fremd.blockiert).toBe(true); expect(fremd.auftrag.schritte.map((s) => s.porte)).toEqual([""]);   // S1 24.12 : plus le silence, Wily dit qui le fait ; rien ne part
     expect(JSON.stringify((await bueroLesen(fremd, { welt: WELT, kontext: { drole: "unterkunft" }, jetzt: JETZT })).antwort)).toContain("Einsatzleitung");
   });

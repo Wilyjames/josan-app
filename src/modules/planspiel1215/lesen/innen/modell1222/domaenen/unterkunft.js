@@ -13,7 +13,7 @@ import {
   txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, mehr, reihe, gleich, woche, leser, personen,
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
 } from "./_hilfeW2.js";
-import { mitBestand } from "./_bestandW2.js";
+import { NACHFASS_TAGE, VERTRAG_WARNUNG_TAGE } from "../../../../../../lib/warnFristen1225.js"; import { mitBestand } from "./_bestandW2.js";
 import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenUnterkunft } from "../../unterkunft.js";
 import { koepfeEinmal, nichtStorniert } from "../../../../../v2/ressourcen/bettAbzug1222.js";   // concept 7.8 : une tête une fois, un séjour annulé ne tient aucun lit
@@ -38,9 +38,9 @@ export const PLAN = Object.freeze({
 });
 const RAEUME = { sonst: ["bewohnt", "bett", "weiterer Eintrag", "weitere Einträge"], haus: ["bewohnt", "bett", "Haus", "Häuser"], belegung: ["bewohnt", "bett", "weiterer Aufenthalt", "weitere Aufenthalte"] };
 /** La relance « Noch aktuell » du module : 7 jours après l'entrée ou la dernière confirmation (logic.js#NACHFASS_TAGE). */
-export const NACHFASS_TAGE = 7;
+export { NACHFASS_TAGE };
 /** Un Vertrag se signale 60 jours avant sa fin (logic.js#VERTRAG_WARNUNG_TAGE). */
-export const VERTRAG_TAGE = 60;
+export const VERTRAG_TAGE = VERTRAG_WARNUNG_TAGE;
 
 const G = {
   belegen: ["unterkunft.belegen", "Einquartieren", "unterkunft"],

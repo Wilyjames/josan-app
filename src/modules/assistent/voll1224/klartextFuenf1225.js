@@ -2,6 +2,10 @@
 const autos = (s) => [...s.matchAll(/\b((?:bus|kombi|kleinwagen|kastenwagen|transporter|sprinter|pritsche)\s+\d{1,2})(?!\d)/giu)].map((m) => m[1][0].toUpperCase() + m[1].slice(1)), gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s), NEIN = /\b(?:nicht|kein\p{L}*|ob|wann|wer)\b/iu, STELLE = new Set(["kraftstoff", "chefin", "master"]);
 const putz = (s) => s.replace(/\s+/gu, " ").replace(/^[\s,.:;–-]+|[\s,.:;–-]+$/gu, "").trim();
 export const FUENF = [
+  // S1 25.12. : « der Enno braucht Tankgeld » (Kraftstoff) : die Anfrage steht bereit
+  [/\b(?:braucht?|will|möchte|benötigt)\b.*\b(?:tankgeld|spritgeld|geld\s+(?:zum|für(?:s|\s+das)?)\s+(?:tanken|sprit|diesel))\b/iu, (x) => (x.P.length === 1 && x.drole === "kraftstoff" && !NEIN.test(x.s) && !/\d/u.test(x.s) ? `Bereite eine Tankanfrage für ${x.P[0]} vor` : null)],
+  // « bin mit meinen leuten fertig in testdorf, wir fahren heim » : das soll die Einsatzleitung wissen
+  [/\bfertig\b.*\b(?:heim|nach\s+hause|zurück|feierabend|abfahrt)\b|\b(?:wir|bin|sind)\b.*\bfertig\s+(?:in|auf|bei|mit)\b/iu, (x) => (x.drole === "teamleiter" && x.O.length === 1 && !x.P.length && !NEIN.test(x.s) && !/\b(?:lager|material|ln|nachweis\p{L}*|wann)\b/iu.test(x.s) ? `Schick der Einsatzleitung eine Nachricht: Wir sind in ${x.O[0]} fertig${/\b(?:heim|hause|feierabend)\b/iu.test(x.s) ? " und fahren nach Hause" : ""}` : null)],
   // « musterstadt is fertig, hol allet zurück ins lager »
   [/\b(?:hol|bring|räum|schaff|pack)\p{L}*\s+(?:da\s+|dort\s+)?(?:bitte\s+|mal\s+)*(?:alles|das\s+ganze\s+(?:zeug|material)|das\s+material)\b.*\blager\b|\balles\b.*\bzurück\s+ins\s+lager\b/iu, (x) => (x.O.length === 1 && !x.P.length && !NEIN.test(x.s) ? `Hol das ganze Material von ${x.O[0]} zurück ins Lager` : null)],
   // « dr spiegel am bus sechs isch gmacht, hot 240 euro koscht »
