@@ -1496,7 +1496,7 @@ export function rentabilitaetJeBaustelle({
   const restCt = pauschalGesamtCt - verteiltCt;
   if (restCt !== 0 && rows.length) {
     let ziel = null;
-    for (const r of rows) if (r.pauschalCt > 0 && (!ziel || r.pauschalCt > ziel.pauschalCt)) ziel = r;
+    for (const r of rows) if (r.pauschalCt && (!ziel || Math.abs(r.pauschalCt) > Math.abs(ziel.pauschalCt))) ziel = r;   // 25.12.2026 : auch zurückgekommenes Geld (negativ) verliert keinen Cent
     // Personne ne porte de part : le pool ne se répartit sur personne. On ne
     // l'invente pas sur un chantier au hasard — `pauschal.gesamt` continue de
     // dire ce qui n'a pas trouvé preneur.

@@ -1296,7 +1296,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                   tombe plus sur le seul chantier présent. Ce qui n'a pas trouvé
                   preneur doit alors se LIRE — sinon on remplacerait un chiffre
                   faux par un silence, ce qui n'est pas mieux. */}
-              {Math.round((res.pauschal.gesamt - res.pauschal.verteilt) * 100) > 0 && <>
+              {Math.round((res.pauschal.gesamt - res.pauschal.verteilt) * 100) !== 0 && <>
                 {" — "}<b>{eur(res.pauschal.gesamt - res.pauschal.verteilt)}</b>{" "}
                 {tt("nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum")}
               </>}
