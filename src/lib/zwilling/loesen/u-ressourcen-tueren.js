@@ -21,6 +21,7 @@ const HAUS = {
   sende: async (n) => (await import("../../../modules/notifications/repository.js")).notificationsRepository.sende(n), zieh: async (id) => (await import("../../../modules/notifications/repository.js")).notificationsRepository.zurueckziehen(id),
   koord: async () => (await import("../../../modules/koordination/repository.js")).koordinationRepository, fuhr: async () => (await import("../../../modules/fuhrpark/repository.js")).fuhrparkRepository, mat: async () => (await import("../../../modules/material/repository.js")).materialRepository, verw: async () => (await import("../../../modules/verwaltung/repository.js")).verwaltungRepository,
 };
+export const RS_HAUS = HAUS;   // Wily liest mit denselben Quellen (voll1224/rsFuhrparkZwilling.js)
 const re = (a) => ({ rolle: a.profil, schreibRechte: a.schreibRechte });
 
 // ---------- der gemeinsame Lauf ----------

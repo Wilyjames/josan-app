@@ -42,4 +42,5 @@ export const RESSOURCEN_WIDERRUF = Object.freeze({
   mietkautionZurueck: { porte: "mietkautionZurueckZurueck", text: "Die Kaution wieder als offen setzen" },
   mieteAnlegen: { porte: "mieteAnlegenZurueck", text: "Das neue Mietmaterial stornieren" },
   fuehrerscheinSetzen1224: { porte: "fuehrerscheinSetzen1224Zurueck", text: "Den Führerschein wieder wie vorher setzen" },
+  zwillingDruck: { porte: "zwillingDruckZurueck", text: "Alles wieder wie vorher setzen" },
 });
