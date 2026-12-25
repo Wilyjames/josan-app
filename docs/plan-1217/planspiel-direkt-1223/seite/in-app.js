@@ -57,9 +57,11 @@ const INAPP = (() => {
     toast('In der App: ' + rein(L.satz) + (wartet ? ' Du hast noch eigene Annahmen. Mit „Jetzt zeigen“ siehst du den neuen Stand.' : ' Die Stadt zeigt es, sobald der neue Stand gelesen ist.'));
   }
   /* Der Knopf für die beiden Fenster; ruf = der Befehl dahinter */
-  const planG = o => !!(o && o.x && !o.x.statisch && (o.x.wahl || []).length), anEL = o => NURLESEN.planen() && planG(o), DASEL = 'Das entscheidet: Einsatzleitung.';
+  const HAUSP = ['einsatzleitung', 'wochenplan', 'fuhrpark', 'fahrgemeinschaft', 'unterkunft', 'material'], planS = (o, fall) => !!(o && o.x && o.x.statisch && HAUSP.includes((FALLE(fall || S.fall) || {}).haus)) /* ein Handgriff ohne gerechnete Schichten ist Planung, wenn es um Personen, Fahrzeuge, Betten oder Material geht (Chef, 25.12.2026, 13:18) ; Tankbeleg oder Nachweis bleiben bei ihrem Dienst */,
+    planG = o => !!(o && o.x && !o.x.statisch && (o.x.wahl || []).length) || planS(o), anEL = o => NURLESEN.planen() && planG(o), DASEL = 'Das entscheidet: Einsatzleitung.';
   /* Wer nicht plant, gibt den Vorschlag als EINE Aufgabe an die Einsatzleitung: wer, wo, wann. m = die Botschaft, die sonst den Plan geändert hätte */
-  function auftrag(m, wahl, titel = '') {
+  function auftrag(m, wahl, titel = '', o = null) {
+    if (!wahl.length && o) { const f = FALLE(m.fall || S.fall) || {}, t = String(o.n || '').replace(/<[^>]+>/g, ''); return { ...m, kurz: true, frist: ZUSATZ.kern.jetzt + 1440, titel: 'Aufgabe an Einsatzleitung', grund: DASEL, schichten: [], faelltAus: [], fall: undefined, weg: undefined, offen: [{ profil: 'einsatzleiter', name: 'Planung', z: 'f', titel: `Bitte planen: ${t}`, text: `Vorschlag des Zwillings${f.n ? ` zu „${String(f.n).replace(/<[^>]+>/g, '')}“` : ''}. ${t}.${o.t ? ' ' + String(o.t).replace(/<[^>]+>/g, '') : ''}`, ids: [] }] }; }
     const l = m.schichten.map(s => `${s.personen.map(p => p.name).join(' und ') || 'Fahrzeug ' + s.fahrzeug.name}: ${s.bau || 'Baustelle'}, ${uhrM(s.von)} Uhr${s.personen.length && s.fahrzeug ? ', mit Fahrzeug ' + s.fahrzeug.name : ''}`), t = []; let n = 0; for (const z of l) { if (n + z.length > 400) break; t.push(z); n += z.length + 3; }
     const wo = m.schichten[0], von = Math.min(...wahl.map(s => s.von)), jz = ZUSATZ.kern.jetzt;
     return { ...m, kurz: true, frist: von > jz ? von : Math.min(...wahl.map(s => s.bis)), titel: 'Aufgabe an Einsatzleitung', grund: DASEL, schichten: [], faelltAus: [], fall: undefined, weg: undefined, offen: [{ profil: 'einsatzleiter', name: 'Planung', z: 'f', titel: titel || `Bitte planen: ${wo ? wo.bau || 'Schicht' : 'Schicht'}${l.length > 1 ? ` und ${zahl(l.length - 1, 'weitere Schicht', 'weitere Schichten')}` : ''}`, text: 'Vorschlag des Zwillings. ' + t.join(' · ') + (l.length > t.length ? ` · und ${l.length - t.length} weitere` : ''), ids: m.schichten.map(s => s.id) }] };
@@ -67,9 +69,9 @@ const INAPP = (() => {
   const elKnopf = ruf => `<div class="paar" style="margin-top:14px">${kn(ruf, 'Aufgabe an Einsatzleitung', 'next')}</div><p class="kleinp" data-inapp role="status">${DASEL} Sie bekommt diesen Vorschlag als Aufgabe.</p>`;
   const knopf = (ruf, fp) => (geht() && anEL(ruf === 'inapp' ? (NEHMEN.vorschlag || {}).o : (AN.genommen[+ruf.split(':')[1]] || {}).o) ? elKnopf(ruf) : geht() ? `<div class="paar" style="margin-top:14px">${kn(ruf, 'In der App übernehmen', 'next')}</div><p class="kleinp" data-inapp role="status">${L && L.fp === fp ? satz() : 'Die App öffnet ihre Liste mit diesem Vorschlag. Erst dein Ja dort ändert etwas.'}</p>` : '');
   ACT.inapp = () => { const V = NEHMEN.vorschlag; if (V) senden(fuerMich(V.o, botschaft(V.o, V.kurz, V.fall, V.rolle)), V.fp); };
-  const fuerMich = (o, m) => (anEL(o) ? auftrag(m, o.x.wahl) : m);
+  const fuerMich = (o, m) => (anEL(o) ? auftrag(m, o.x.wahl, '', o) : m);
   ACT.inappG = n => { const g = AN.genommen[n]; if (g) senden(fuerMich(g.o, botschaft(g.o, g.kurz, g.fall, (g.per[0] || {}).rolle, g.weg, g)), g.fp); };
-  ACT.planAuf = () => NEHMEN.mit(V => INAPP.senden(auftrag(botschaft(V.o, V.kurz, V.fall, V.rolle), V.o.x.wahl), V.fp));
+  ACT.planAuf = () => NEHMEN.mit(V => INAPP.senden(auftrag(botschaft(V.o, V.kurz, V.fall, V.rolle), V.o.x.wahl, '', V.o), V.fp));
   /* In jedem Motor: Der volle Knopf, der den Plan ändern würde, wird für die anderen zur Aufgabe ; ausprobieren bleibt daneben möglich */
   { const alt = pSim; pSim = (...a) => { const h = alt(...a); if (!NURLESEN.planen() || !INAPP.geht() || S.modus !== 2) return h; const o = S.sim === 0 ? opts()[S.opt] || opts()[0] : S.sim === 3 ? KOMB()[S.wert] || KOMB()[0] : S.sim === 1 ? (q => (q && q.n.length ? { x: { wahl: q.n } } : null))(zielSchritte()) : null;
     return !planG(o) ? h : h.replace(/<button class="[^"]*" data-do="nehmen" ([^>]*)>[\s\S]*?<\/button>/, (m, r) => kn('planAuf', 'Aufgabe an Einsatzleitung', 'next', 'haupt', r) + kn('nehmen', 'In der Probe ausprobieren', '', 'neben', r)).replace('Danach fragt dich die App. Erst dein Ja dort gilt.', DASEL); }; }
