@@ -819,7 +819,7 @@ LESER.statistik = async (spanne, { jetzt = new Date(), ohnePaie = false, lohnSum
   if (ohnePaie) { const { lohnkostenRepository } = await import("../statistik/lohnkosten.js"), ag = ((lohnSumme ? await lohnkostenRepository.liste().catch(() => null) : null) || {})[rent && rent.ankerKey] || {};
     rent = { ...rent, zeilen: leer(rent && rent.zeilen).map((z) => ((+z.anzahl || 0) > 0 && !Number.isFinite(ag[String(z.baustelle).trim()]) ? { ...z, lohnkostenFehlen: true } : z)) }; }
   let kostenListe;
-  try { kostenListe = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(kostenPositionen, geld.all), decisions: (stat && stat.zuordnungen) || {}, einstellungen: stat && stat.einstellungen, baustellen: (rent.zeilen || []).map((z) => z.baustelle) }); } catch { kostenListe = []; }
+  try { kostenListe = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(kostenPositionen, geld.all), decisions: (stat && stat.zuordnungen) || {}, einstellungen: stat && stat.einstellungen, baustellen: (await import("../statistik/offeneKosten1225.js")).orteAus(geld.all) }); } catch { kostenListe = []; }
   let entscheidungen, regeln;
   try { const e = await entscheidungRepository.liste(); entscheidungen = leer(Array.isArray(e) ? e : (e && e.entscheidungen)); } catch { entscheidungen = []; }
   try { regeln = await wirtschaftRegelnRepository.lesen(); } catch { regeln = {}; }
