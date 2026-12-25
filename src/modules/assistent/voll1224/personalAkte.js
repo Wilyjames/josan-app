@@ -119,7 +119,7 @@ export async function planNameSetzen({ maId, name, planName, an, profil, grund =
     if (an && sd.mitarbeiter.some((m) => m && namensSchluessel(m.name) === k)) return nein("name", "Diesen Namen trägt inzwischen jemand im Personal.");
     return { ...sd, mitarbeiter: sd.mitarbeiter.map((m) => (m && trifft(m, m.id === maId) ? neu(m, m.id === maId) : m)), ...(sd.austritte ? { austritte: Object.fromEntries(Object.entries(weg).map(([id, e]) => [id, e && trifft(e, !da && id === maId) ? neu(e, !da && id === maId) : e])) } : {}) };
   });
-  if (r.ok) await spur({ domaene: "lohn", aktion: "plan_name_zugeordnet", ref: { mitarbeiter: name }, vorher: an ? null : planName, nachher: an ? planName : null, ...(grund ? { grund } : {}), details: { mitarbeiter: name } }); return r;
+  const { logEreignis } = await import("../../../lib/verlauf.js"); if (r.ok) await logEreignis({ domaene: "lohn", aktion: "plan_name_zugeordnet", ref: { mitarbeiter: name }, vorher: an ? null : planName, nachher: an ? planName : null, ...(grund ? { grund } : {}), details: { mitarbeiter: name } }).catch(() => {}); return r;
 }
 async function vertragSetzen({ faelle, neu, ab, profil }) {
   const { vertragMonatZu } = await import("../../lohn/vertragAbFrage.js"), zu = await vertragMonatZu(ab.slice(0, 7)); if (zu) return nein("monat_zu", zu); let getan = [];

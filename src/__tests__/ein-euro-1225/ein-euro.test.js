@@ -70,6 +70,19 @@ describe("die anderen Schirme gegen die Statistik", () => {
     const { ZEIT_TUEREN } = await import("../../modules/statistik/zeitraumLesen1224.js"), ohne = Object.fromEntries(Object.entries(ablage).filter(([k]) => /^\d{4}-\d{2}$/.test(k))), T = { ...ZEIT_TUEREN, kv: async (k, leer) => (k === "app:stammdaten" ? W.sd : k === "state:lohnsaetze" ? {} : ZEIT_TUEREN.kv(k, leer)), saetze: async () => ({}), arbeit: async () => ({}), arbeitMonate: async () => ohne };
     const zeiten = ZEITEN.map(([art, anker]) => ({ key: art + anker, art, anker })), z = await zeitraeumeLesen({ zeiten, tueren: T }); zeiten.forEach((x, i) => { expect(z[x.key].ohneLohn, x.key).toBe(false); expect(Math.abs(ct(z[x.key].kosten) - ct(E[i].res.summe.kosten)), x.key).toBeLessThanOrEqual(4); });
   });
+  it("Kosten-Inventar, Kunden, Unterkunft und Kraftstoff-Buchhaltung : dieselbe Summe, oder der Schirm sagt den Unterschied", async () => {
+    const [{ kostenInventar, rentabilitaetJeKunde }, { inventarDazu }, { unterkunftNaechte }, { kraftstoffNachBeleg }] = await Promise.all([import("../../modules/statistik/logic.js"), import("../../modules/statistik/zahlenLage.js"), import("../../modules/unterkunft/buchhaltung.js"), import("../../modules/kraftstoff/buchStatistik1225.js")]);
+    const f = leitstandAus({ anfragen: [], transaktionen: [], belege: [], bewegungen: [], rueckzahlungen: [], ...MEM["state:fuelreq"] }), im = (q, m) => st.alleKosten.filter((k) => q(k) && String(k.datum).slice(0, 7) === m).reduce((a, k) => a + ct(k.betrag), 0);
+    ZEITEN.forEach(([periode, anker], i) => { const s = E[i].res.summe, inv = kostenInventar({ kostenPositionen: st.alleKosten, einstellungen: st.einstellungen, periode, ankerIso: new Date(`${anker}T12:00:00`) }).reduce((a, z) => a + z.summe, 0), rest = ct(s.kosten) - ct(s.lohn) - ct(inv);
+      expect([0, 6420], anker).toContain(rest); expect(inventarDazu(s, inv, String), anker).toBe(rest ? "Der Lohn und der geschätzte Kraftstoff stehen in der Rentabilität (64.2 geschätzt)." : "Der Lohn steht in der Rentabilität.");
+      expect(rentabilitaetJeKunde(E[i].res.zeilen).gruppen.reduce((a, g) => a + ct(g.kosten), 0)).toBe(E[i].res.zeilen.reduce((a, z) => a + ct(z.kosten), 0)); });
+    for (const m of MONATE) { const [j, mo] = m.split("-").map(Number), zeit = { von: `${m}-01`, bis: `${m}-${new Date(Date.UTC(j, mo, 0)).getUTCDate()}` }, u = unterkunftNaechte({ ...zeit, unterkuenfte: MEM["state:unterkunft"].unterkuenfte });
+      expect(ct([...u.naechte, ...u.leerstand].reduce((a, n) => a + n.kosten, 0)), m).toBe(im((k) => k.kategorie === "unterkunft", m)); expect(ct(kraftstoffNachBeleg(f, zeit)), m).toBe(im((k) => k.kategorie === "kraftstoff", m)); }
+  });
+  it("Erlöse je Baustelle (Leistungsnachweise) : die Wochen eines Monats ergeben das eingegangene Geld der Statistik", async () => {
+    const { geldeingangJeBaustelle } = await import("../../modules/ln/erloesSchicht.js"), data = { weeks: W.wochen, stammdaten: sd }, l = W.wochen.flatMap((week) => geldeingangJeBaustelle({ data, fin: normFin(MEM["state:finanzen"]), rechnreg: reg, week }).zeilen);
+    const soll = geld.valid.reduce((a, e) => a + (+geld.erloes[e.id] || 0), 0); expect(ct(soll)).toBeGreaterThan(0); expect(Math.abs(l.reduce((a, z) => a + ct(z.geldeingang), 0) - ct(soll))).toBeLessThanOrEqual(l.length);
+  });
   it("Dokumentation", async () => {
     for (const [i, sp] of [[1, { art: "monat", von: "2026-10-01", bis: "2026-10-31" }], [3, { art: "monat", von: "2026-12-01", bis: "2026-12-31" }], [4, { art: "quartal", von: "2026-10-01", bis: "2026-12-31" }], [5, { art: "jahr", von: "2026-01-01", bis: "2026-12-31" }]]) { const { rent } = await LESER_FUER_TEST.statistik(sp, {}); expect(nur(rent.summe), sp.von).toEqual(nur(E[i].res.summe)); }
   });

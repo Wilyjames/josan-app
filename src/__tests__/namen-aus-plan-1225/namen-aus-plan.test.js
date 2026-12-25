@@ -6,6 +6,7 @@ import { normSd } from "../../lib/lohn.js";
 import { buildGeld, normFin } from "../../lib/geld.js";
 import { lohnEinsaetzeAus } from "../../modules/lohn/lohnMonatQuelle.js";
 import { berechneLohnMonat, normLohnKonfig } from "../../modules/lohn/logic.js";
+import { wochenLohnSchaetzung } from "../../lib/lohnWocheSchaetzung.js"; import { allEinsaetze } from "../../lib/woche.js";
 import { ohneSatzDinge } from "../../modules/statistik/ohneSatz1225.js";
 
 const P = (id, name, mehr = {}) => ({ id, name, vertrag: "vollzeit", ...mehr });
@@ -42,5 +43,12 @@ describe("Lohn und Statistik", () => {
   it("Lohn-Monat : EINE Zeile für die Person, beide Tage bezahlt", () => {
     const e = lohnEinsaetzeAus(data), r = berechneLohnMonat({ einsaetze: e, sd, konfig: normLohnKonfig({ nurBestaetigt: false }), monat: "2026-09" }), zeile = r.rows.filter((x) => x.maId === "a"); expect(zeile).toHaveLength(1); expect(zeile[0]).toMatchObject({ name: "Nora Erfunden", count: 2, ohneSatz: 0 }); expect(e[1].planName).toBe("Erfunden, Nora");
     expect(data.weeks[0].blocks[0].pers[1].perDay[1].gemeldet).toBe("Erfunden, Nora");
+  });
+});
+
+describe("der geschätzte Lohn der Woche im Wochenplan", () => {
+  it("zählt die anders geschriebene Person mit und fragt Tag und Ist am Einsatz des Plans", () => {
+    const sd = sdVon(), summe = (name) => { const l = allEinsaetze([woche([[name, 1]])]), gefragt = []; return { t: wochenLohnSchaetzung(sd, l, (x) => { gefragt.push(x.name); return new Date(2026, 8, 8); }, () => undefined), gefragt }; };
+    const recht = summe("Nora Erfunden"), anders = summe("Erfunden, Nora"); expect(recht.t).toBeGreaterThan(0); expect(anders.t).toBe(recht.t); expect(new Set(anders.gefragt)).toEqual(new Set(["Erfunden, Nora"])); expect(summe("Niemand Bekannt").t).toBe(0);
   });
 });

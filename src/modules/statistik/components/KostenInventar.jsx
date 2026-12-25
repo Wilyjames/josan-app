@@ -15,7 +15,7 @@
 //  Une ligne par catégorie, triée par ce qu'elle coûte : on règle d'abord là où
 //  il y a de l'argent.
 // ============================================================
-import { controllingInfoAn } from "../wirtschaftLage.js"; import { inventarSatz } from "../zahlenLage.js"; import { InfoSatz } from "./InfoLage.jsx"; import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useWurzelMarke } from "../../gemeinsam/wurzelMarke.js";
+import { controllingInfoAn } from "../wirtschaftLage.js"; import { inventarDazu, inventarSatz } from "../zahlenLage.js"; import { InfoSatz } from "./InfoLage.jsx"; import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useWurzelMarke } from "../../gemeinsam/wurzelMarke.js";
 import { Fragment, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -222,7 +222,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
   // troisième. Deux moitiés d'un même écran ne peuvent pas répondre deux
   // choses à la même question. Absente, la surcharge retombe sur le standard :
   // le comportement d'hier, mot pour mot.
-  schreibRechte = null, goto = null }) { const za = useZahlAuf(); const kinvMarke = useWurzelMarke("data-rf-kinv"); /* M3 11.11 PR-verw-l-06 : remplace .kf-lt.stk:has(.ki-tabelle) */
+  schreibRechte = null, goto = null, summe = null }) { const za = useZahlAuf(); const kinvMarke = useWurzelMarke("data-rf-kinv"); /* M3 11.11 PR-verw-l-06 : remplace .kf-lt.stk:has(.ki-tabelle) */
   const darf = darfSchreiben("kosten", drole, schreibRechte);
   // Le mois AFFICHÉ : quand la vue est posée sur un mois clos, le réglage se
   // refuse à la porte au lieu de rejouer une paie déjà versée.
@@ -237,7 +237,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
     periode, ankerIso: ankerIso || new Date(), satzBasis: satzBasis || {}, mitPosten: za.an,
   }), zt = { za, drole, goto, rechne: inventarTeile(inv, { wort: katLabel, jePerson: siehtLohnJePerson(drole) }) };
   const gesamt = inv.reduce((s, z) => s + z.summe, 0);
-  const geregelt = inv.filter((z) => !z.istStandard).length;
+  const geregelt = inv.filter((z) => !z.istStandard).length, dazu = inventarDazu(summe, gesamt, (x) => zahlOderStrich(euro(x)), tt);
 
   return (
     <section className="sec">
@@ -266,7 +266,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
             positions à règle propre ont leur pastille. Reste ce que le tableau
             NE dit pas — à quoi sert ce panneau. */}
         <div className="hint">
-          {tt("Wie wirken diese Kosten auf die Baustellen? Hier wird es eingestellt.")}
+          {tt("Wie wirken diese Kosten auf die Baustellen? Hier wird es eingestellt.")}{dazu ? ` ${dazu}` : ""}
         </div>
         {/* 04.09.2026 — UNE TABLE, PAS UN TAS DE CARTES. Chaque ligne portait
             sa bordure, son rayon et SON ombre : neuf cartes flottantes que
