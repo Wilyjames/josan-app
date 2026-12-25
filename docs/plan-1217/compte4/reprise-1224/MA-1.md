@@ -202,3 +202,12 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Encore imparfait : « 3 Tage im Februar » : la carte demande les dates, elle ne montre pas les 3 jours. « Wer ist nächste Woche Sakra? » donne le numéro à appeler, pas la semaine.
 - Restent des listes de Z0 : les ordres (S2), « Sonntage in Prozent », « frei morgen und übermorgen ».
 - Pas essayé : vrai téléphone, vraie voix, vraie base.
+
+## 25.12. 04:43 · les échecs par cause, et une règle générale
+- Fait : 926d070c7ef sur `c4/ma-woerter-1225`, dans « À poser ».
+- **Cause des échecs** (92 des 94 phrases de Z0, étiquetées à la main ; lues par la version d'avant toute réparation) : 21 justes ; **59 : aucune règle ne connaît la tournure** ; 12 : une règle répond à une autre question.
+- **La règle générale** : `aehnlich1225.js` compare la phrase à tout le livre `satzbuch1225.js` (347 questions). Idées, racines et morceaux de mots ; un mot rare compte plus, le jour ne compte presque pas, un mot inconnu rend Wily prudent.
+- **Pour ajouter une tournure** : l'écrire dans `satzbuch1225.js` à sa question. Un mot : `woerterbuch1224.js`. Un son ou un dialecte : `mundart1225.js`.
+- Sur ces 92 phrases, ces phrases n'étant pas dans le livre : la bonne question est première 61 fois, dans les deux premières 70 fois. Assez sûr pour répondre seul : 29 fois, dont 1 faux. **Attention** : j'avais lu ces phrases avant d'écrire le livre, donc ce chiffre est trop beau. La vraie mesure : les 40 phrases neuves de Z0.
+- Temps : 0,2 seconde une seule fois à la première phrase inconnue, puis moins d'une milliseconde (mesuré ici, pas sur un téléphone).
+- Pas couvert : l'app du Mitarbeiter, les ordres, une règle existante qui répond à côté (les 12).
