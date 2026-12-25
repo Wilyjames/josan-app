@@ -9,6 +9,7 @@ const meins = ({ B: b, Z, ZEIT }, B = (q, n) => b(`(?:${q})`, n)) => [
   B(`${IST} mein(?:e[rmn]?)? (?:tankgeld|tankanfragen?|spritgeld|kraftstoff-?anfragen?|geld (?:für|zum) (?:den |das )?(?:tanken|sprit|diesel))${DA}|(?:wann|wo) (?:kommt|bekomme ich|kriege ich|ist) (?:mein|das) (?:tankgeld|spritgeld)`, Z("ma-f27")),
   B(`${IST} mein(?:e[mn]?)? tankbelege?(?: schon| noch| jetzt)*(?: genehmigt| angenommen| angekommen| geprüft| da| durch)|wo (?:ist|sind) meine? tankbelege?`, Z("ma-f27")),
   B(`(?:wie ?viel|wie hoch|was)(?: ist| bekomme| kriege| bekomm| krieg| gibt| gibt es)?(?: ich)?(?: mein| der| den| an| als)?(?: geld)? (?:feiertagszuschlag|feiertagsgeld|feiertagszulage)(?: bekomme| kriege| habe)?(?: ich)?${ZEIT}|(?:habe|bekomme|kriege|hab|bekomm|krieg) ich${ZEIT}(?: einen| den)? feiertagszuschlag(?: bekommen)?${ZEIT}`, Z("ma-f43", "$1$2$3")),
+  B("wann (?:ist|beginnt|habe ich|startet)(?: denn)? mein(?:en)? nächste[rn]? urlaub", Z("ma-f6")),
   B("(?:wird|ist)(?: mir| uns)?(?: die| eine| meine)? pause(?: immer| automatisch| auch)* abgezogen", Z("ma-f90", "pausenabzug")),
   B(`(?:wie lange|wie oft|wie viele tage) (?:war|bin) ich(?: \\S+){0,3} krank(?: gewesen| geschrieben)?`, Z("ma-f90", "krankzahl")),
   B("(?:bis wann|wann|wie lange) (?:muss|soll|kann|habe) ich(?: noch)?(?: zeit)? (?:die |meine |den |das |für die |für das )?(?:krankmeldung|krankschreibung|krankenschein|attest|bescheinigung|au)(?: vom arzt)?(?: im büro| spätestens)?(?: abgeben| einreichen| schicken| zu schicken| abzugeben)?", Z("ma-f90", "attestfrist")),

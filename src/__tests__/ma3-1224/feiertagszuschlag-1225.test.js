@@ -41,3 +41,10 @@ describe("so fragt ein Mitarbeiter", () => {
   it.each([["feiertag morgen arbeit gibt mehr geld ja", "morgen"], ["wieviel zuschlag feiertag dezember", "im Dezember"], ["krieg ich extra geld für weihnachten", "im Dezember"], ["feiertagszuschlag letzten monat wie viel", "letzten Monat"], ["Feiertagszuschlag 25. dezember", "am 25.12."], ["was gibt feiertagszuschlag", ""]])("%s", (q, zeit) => expect(maFrage(q)).toEqual({ satz: `Wie viel Feiertagszuschlag bekomme ich${zeit ? ` ${zeit}` : ""}?` }));
   it.each(["mein feiertagszuschlag fehlt", "Feiertagszuschlag ist falsch", "ist morgen feiertag"])("%s : keine Frage nach dem Betrag", (q) => expect((maFrage(q) || {}).satz || "").not.toMatch(/^Wie viel Feiertagszuschlag/));
 });
+describe("Wann ist mein nächster Urlaub? (Z0, 25.12.)", () => {
+  const U = (antraege) => { const w = mit("maUrlaub", { ma: { id: "m1", name: "Max Muster" }, konto: {}, buero: [], schulungen: [], feiertage: [], antraege: antraege.map((a, i) => ({ id: `u${i}`, typ: "urlaub", maId: "m1", ...a })) }); return text(fragenStellen(schriftlich("Wann ist mein nächster Urlaub?", W, null), ich, { ...welt(), ...w, maWochen: (w.data || welt().data).weeks }, { roh: "Wann ist mein nächster Urlaub?" })); };
+  it("der nächste genehmigte, auch im neuen Jahr ; wartende stehen darunter ; keiner heißt keiner", () => {
+    expect(U([{ von: "2027-02-08", bis: "2027-02-19", status: "genehmigt" }, { von: "2026-08-03", bis: "2026-08-07", status: "genehmigt" }, { von: "2027-01-04", bis: "2027-01-08", status: "eingereicht" }])).toMatch(/Dein nächster Urlaub: 08\.02\.2027 bis 19\.02\.2027\.[\s\S]*Wartet auf Antwort: 04\.01\.2027 bis 08\.01\.2027/);
+    expect(U([])).toContain("Vor dir liegt kein genehmigter Urlaub.");
+  });
+});
