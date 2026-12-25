@@ -5,6 +5,7 @@
 //  Un ordre qui ouvre un écran, qui reste à préparer ou à qui il manque un mot ne se réunit pas : `null`, et chacun garde sa carte, comme avant.
 // ============================================================
 import { txt, nachrichten, VERLAUF } from "./handelnBueroHilfe.js";
+import { planNach } from "./voll1224/planOrdres.js";
 import { BESCHEID } from "./korrektur1224.js";
 import { bueroLesen } from "./handelnBuero.js";
 import { empfaengerLesen, personenImSatz, leuteVon } from "./handelnEmpfaenger.js";
@@ -40,11 +41,11 @@ const haltVon = (b) => txt(((b.pruefungen || []).filter((p) => p && p.stand === 
 
 /** Deuxième passe : chaque ordre se lit comme s'il était seul, puis les cartes n'en font qu'une. Rien n'est écrit. */
 export async function zusammenLesen(befehl, o = {}) {
-  const l = []; let vor = null;
+  const l = []; let vor = null, welt = o.welt;
   for (const t of (befehl && befehl.zusammen) || []) {
     let b;
     if (t.bescheid) { const text = bescheidText(vor), r = nachrichten(t.bescheid.map((p) => ({ ...p, text })), { kontext: o.kontext || {}, welt: o.welt, zeilen: [] }); b = { titel: "Bescheid sagen", entwurf: { zeilen: r.zeilen || [] }, blockiert: !r.schritte, pruefungen: [...(r.offen || []).map((x) => ({ art: "offen", stand: "offen", text: x })), ...(r.halt ? [{ art: "halt", stand: "verweigert", text: r.halt }] : [])], auftrag: { schritte: r.schritte || [] } }; }
-    else { const e = t.befehl; b = e.buero ? await bueroLesen(e, o) : e.gruppe ? await empfaengerLesen(e, o) : await handelnBefehl(e, { tueren: o.tueren }); b = b || e; if (!b.antwort) vor = b; }
+    else { const e = t.befehl; b = e.buero ? await bueroLesen(e, { ...o, welt }) : e.gruppe ? await empfaengerLesen(e, { ...o, welt }) : await handelnBefehl(e, { tueren: o.tueren }); b = b || e; if (!b.antwort) vor = b; if (!b.blockiert && !b.antwort && ((b.auftrag || {}).schritte || []).some((x) => x && x.porte === "planSchreiben")) welt = await planNach(b.auftrag.schritte, { ...o, welt }); }   // A1 25.12 : der nächste Auftrag liest den Plan, wie ihn dieser hinterlässt
     l.push({ ...t, gelesen: b });
   }
   const zu = l.findIndex((x) => x.gelesen.blockiert || x.gelesen.antwort || !(x.gelesen.auftrag && (x.gelesen.auftrag.schritte || []).length)), schritte = l.flatMap((x) => (x.gelesen.auftrag && x.gelesen.auftrag.schritte) || []);
