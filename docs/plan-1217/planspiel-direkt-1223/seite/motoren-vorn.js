@@ -72,7 +72,7 @@ const MOTV = (() => {
   const K = [...E.children];
   /* ---- das Feld eines Motors: beim Zeigen und beim Tastatur-Fokus (Chef, 25.12.2026) : wie es steht, was er sagt. EIN Feld für alle neun ; es liegt über der Seite, damit das Band rollen darf und an keinem Rand etwas fehlt. ---- */
   const blase = document.createElement('div'); blase.id = 'mvblase'; blase.setAttribute('role', 'tooltip'); blase.hidden = true; E.after(blase); let BI = -1;
-  const standT = i => { const q = stand[i], w = q.s === 'fehlt' && BALD ? 'liest …' : WORT[q.s]; return { w, e: [q.z && q.z !== '–' ? q.z : q.w && q.w !== w ? q.w + ':' : '', q.z && q.z !== '–' ? q.e : '', q.t].filter(Boolean).join(' ').replace(/([^\s,:]) (zuerst|dann)\b/, '$1, $2').replace(/^(Heute|Jetzt) /, '$1: ') }; };
+  const standT = i => { const q = stand[i], w = q.s === 'fehlt' && BALD ? 'liest …' : WORT[q.s]; return { w, e: [q.z && q.z !== '–' ? q.z : q.w && q.w !== w && q.s !== 'fehlt' ? q.w + ':' : '', q.z && q.z !== '–' ? q.e : '', q.t].filter(Boolean).join(' ').replace(/([^\s,:]) (zuerst|dann)\b/, '$1, $2').replace(/^(Heute|Jetzt) /, '$1: ') }; };
   const blaseT = i => { const x = standT(i); return `<p class="mvbw" style="--t:${FARBE[stand[i].s]}"><i class="pkt"></i><b>${x.w[0].toUpperCase() + x.w.slice(1)}</b></p>${x.e ? `<p class="mvbe">${x.e}</p>` : ''}<p id="mvbs">${MOTN[i][1]}</p>`; };
   const blaseZu = () => { if (BI < 0) return; K[BI].removeAttribute('aria-describedby'); BI = -1; blase.hidden = true; };
   const blaseAuf = i => { if (!RUHE.an || innerWidth <= 950 || K[i].hasAttribute('aria-current')) return blaseZu(); if (BI >= 0 && BI !== i) K[BI].removeAttribute('aria-describedby'); BI = i; blase.innerHTML = blaseT(i); blase.hidden = false; K[i].setAttribute('aria-describedby', 'mvbs');
