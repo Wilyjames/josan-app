@@ -83,12 +83,17 @@
    ]
   },
   "src/modules/bestaetigung/logic.js": {
-   "lignes": 585,
+   "lignes": 596,
    "tranches": [
     [
      582,
      585,
      "Changement depuis le registre, relu le 25.12 (diff entier) : wochenBilanz ne compte plus « bestätigt » une personne malade ou en congé accordé, lu dans les Anträge ; elle reste dans le total ; une Schicht faite n'est pas touchée ; pur."
+    ],
+    [
+     586,
+     596,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : nurErsetztSeit : une personne remplacée puis remise par « Rückgängig » garde son refus ; la copie du remplaçant, partie après le refus avec la même Schicht, le prouve ; heure ou lieu changé redemande comme avant. Pur, aucune écriture."
     ]
    ]
   },
@@ -384,6 +389,36 @@
      1,
      21,
      "Neuf, lu en entier le 2026-12-25 : La ligne calme après le geste : qui est rappelé, la preuve relue, « Wer? », « Rückgängig » occupé pendant l'écriture ; n'écrit rien elle-même, passe par erinnertZurueck."
+    ]
+   ]
+  },
+  "src/modules/ma-design/DeineLage.jsx": {
+   "lignes": 83,
+   "tranches": [
+    [
+     82,
+     83,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : « Deine Lage » est ouverte d'emblée (ordre du Chef) ; seule la fermeture à la main se retient sur l'appareil (« zu »), l'ouverture efface la marque. Une préférence d'affichage locale, aucun fait métier."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaKopfTor.jsx": {
+   "lignes": 162,
+   "tranches": [
+    [
+     162,
+     162,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : Le menu de l'entête du Mitarbeiter montre de nouveau « Anträge » : un bouton qui ferme le menu et ouvre l'onglet (zuAntraege). Navigation seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/MeineAngaben.jsx": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Neuf, lu en entier le 2026-12-25 : « Meine Angaben » revient dans « Meine Daten » : nom, ce qui manque, absences validées, jours déclarés, par le calcul d'avant (meineAngaben) ; ni note ni rang ; lecture seule."
     ]
    ]
   }
