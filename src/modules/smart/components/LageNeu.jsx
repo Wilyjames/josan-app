@@ -17,7 +17,7 @@ import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwill
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
-import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css";
+import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
 
 const THEMEN = 4, REIHEN = 5, GLEICH = 2;
 const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]];
@@ -169,7 +169,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
   const start = useMemo(() => (nochNicht || !mehr ? [] : lageStart(l, jetzt)), [l, nochNicht, mehr, jetzt]), satz = nochNicht || !mehr ? "" : lageSatz(start, tagVon(plan, zeit));
   // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
   const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null;
-  const stand = standSatz(l, { zeilen }), mit = mitlesenStand(karten, !(l && l.laedt && l.laedt.length)); const einfach = zwillingEinsAn() && da && !zeilen && !nochNicht && bestand && bestand.offen ? einfachSatz(bestand, mit) : "", fremd = mit.mitlesen || mit.offen;   // Z0 24.12 (COORD) : die einfache Phrase ersetzt die Zahlenzeile, nichts kommt oben dazu
+  const stand = standSatz(l, { zeilen }), mit = mitlesenStand(karten, !(l && l.laedt && l.laedt.length)); const einfach = zwillingEinsAn() && da && !nochNicht && bestand && bestand.offen ? einfachSatz(bestand, mit) : "", fremd = mit.mitlesen || mit.offen;   // Z0 24.12 (COORD) : die einfache Phrase ersetzt die Zahlenzeile, nichts kommt oben dazu
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },

@@ -8294,7 +8294,7 @@
      "cible": "fahrgemeinschaftenRepository.bestaetigen"
     }
    ],
-   "ecran": "Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176)",
+   "ecran": "Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:177)",
    "bouton": "Bestätigen",
    "declencheur": "clic",
    "profil": "fahrgemeinschaft",
@@ -8329,7 +8329,7 @@
      "cible": "fahrgemeinschaftenRepository.ablehnen"
     }
    ],
-   "ecran": "Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191)",
+   "ecran": "Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:192)",
    "bouton": "Ablehnen (mit Grund)",
    "declencheur": "clic",
    "profil": "fahrgemeinschaft",
@@ -8437,7 +8437,7 @@
      "cible": "unterkunftRepository.belegen"
     }
    ],
-   "ecran": "Unterkunft › Häuser (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282) ; Unterkunft › Bedarf (UnterkunftBedarf.jsx:220 sammelZuweisen) ; sucheUnterbringung.js:40",
+   "ecran": "Unterkunft › Häuser (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:283) ; Unterkunft › Bedarf (UnterkunftBedarf.jsx:220 sammelZuweisen) ; sucheUnterbringung.js:40",
    "bouton": "Einquartieren",
    "declencheur": "clic",
    "profil": "unterkunft",
@@ -24100,7 +24100,7 @@
   {
    "id": "bestaetigung.uhrzeitMarkeQuittieren",
    "appels": [
-    "src/modules/bestaetigung/logic.js:503",
+    "src/modules/bestaetigung/logic.js:514",
     "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
    ],
    "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage",
@@ -24212,7 +24212,7 @@
   {
    "id": "ma-design.lageAufGemerkt",
    "appels": [
-    "src/modules/ma-design/DeineLage.jsx:37"
+    "src/modules/ma-design/DeineLage.jsx:39"
    ],
    "raison": "localStorage: Karte « Deine Lage » auf/zu (Anzeige-Präferenz)",
    "teil": "abwma"
@@ -26773,7 +26773,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:465 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
+   "text": "src/modules/bestaetigung/logic.js:476 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
   },
   {
    "lot": "bestdurch1",
@@ -26781,7 +26781,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:201 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
+   "text": "src/modules/bestaetigung/logic.js:212 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
   },
   {
    "lot": "bestdurch3",

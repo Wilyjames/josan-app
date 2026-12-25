@@ -366,8 +366,10 @@ const FRUEH = new Map();   // jour|profil → { wert, ohren }
 const fruehFuer = (k) => { let f = FRUEH.get(k); if (!f) { f = { wert: null, ohren: new Set() }; FRUEH.set(k, f); } return f; };
 
 /** La lecture partagée et ses deux écritures d'historique : lancée par l'écran, ou un peu avant lui (leitstandVorab). */
+const GELAUFEN = new Set();   // FONCTIONS-1 25.12 : dieser Tag ist in dieser App schon gelesen und gesichert (tagesLauf1225.js fragt)
+export const leitstandGelaufen = (heute, profil) => GELAUFEN.has(`${heute}|${profil}`);
 async function leitstandLauf(heute, profil, P, fr) {
-  const r = await leitstandLesen(heute, { porten: P, profil, zuerst: zuerstFuer(heute, profil), ...(fr ? { kette: (x) => { fr.wert = x; for (const o of [...fr.ohren]) o(x); } } : {}), ...(appTempoAn() || zwillingEinsAn() ? { vorziehen: leitstandVorziehen } : {}) });   /* perf:app_tempo_1223 : Versandtermin et Messung partent avec la première vague, plus l'un après l'autre (AUS : l'ordre d'hier) */
+  const r = await leitstandLesen(heute, { porten: P, profil, zuerst: zuerstFuer(heute, profil), ...(fr ? { kette: (x) => { fr.wert = x; for (const o of [...fr.ohren]) o(x); } } : {}), ...(appTempoAn() || zwillingEinsAn() ? { vorziehen: leitstandVorziehen } : {}) }); if (r && !r.weltFehlt && !(r.gefallen && r.gefallen.length)) GELAUFEN.add(`${heute}|${profil}`);   /* perf:app_tempo_1223 : Versandtermin et Messung partent avec la première vague, plus l'un après l'autre (AUS : l'ordre d'hier) */
   if ((profil === "chefin" || profil === "master") && leitstandSchnellAn()) { Promise.resolve().then(() => vorwocheSichern(r, heute, { porten: P })).catch(() => {}).then(() => prognoseSichern(r, heute, { porten: P })).catch(() => {}); return r; } if (profil === "chefin" || profil === "master") { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
   if (profil === "chefin" || profil === "master") { try { await prognoseSichern(r, heute, { porten: P }); } catch { /* la prévision attend la prochaine ouverture */ } }   // lot F2B
   return r;

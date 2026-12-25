@@ -26,7 +26,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:256",
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:257",
         "komponente": "UnterkunftHaeuser",
         "knopf_de": "Anlegen"
       },
@@ -134,18 +134,18 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:358",
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:360",
         "komponente": "UnterkunftHaeuser",
         "knopf_de": "Speichern"
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:698",
+          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:701",
           "komponente": "UnterkunftHaeuser",
           "knopf_de": "🌍 km berechnen"
         },
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:713",
+          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:717",
           "komponente": "UnterkunftHaeuser",
           "knopf_de": "Status (Auswahl)"
         }
@@ -287,7 +287,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282",
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:283",
         "komponente": "UnterkunftHaeuser",
         "knopf_de": "Einquartieren"
       },
@@ -310,7 +310,7 @@
       "recht": "src/lib/befehle.metier.js:168 (rechte.fehler(\"unterkunft\", drole)) + src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
       "signale": [],
       "fundstellen": [
-        "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282",
+        "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:283",
         "src/modules/unterkunft/repository.js:432",
         "src/modules/unterkunft/repository.js:433",
         "src/modules/unterkunft/repository.js:437",
@@ -337,7 +337,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282",
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:283",
         "komponente": "UnterkunftHaeuser (via befehl unterkunftZuordnen)",
         "knopf_de": "Einquartieren"
       },
@@ -437,7 +437,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:335",
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:337",
         "komponente": "UnterkunftHaeuser (periodeSetzen, onBlur von/bis l.581/586)",
         "knopf_de": null
       },
@@ -606,7 +606,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:591",
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:594",
         "komponente": "UnterkunftHaeuser",
         "knopf_de": "↩ auszieht heute"
       },
@@ -675,7 +675,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:615",
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:618",
         "komponente": "UnterkunftHaeuser",
         "knopf_de": "↺ Auszug zurücknehmen"
       },
@@ -725,7 +725,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:604",
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:607",
         "komponente": "UnterkunftHaeuser",
         "knopf_de": "✕ Aufenthalt entfernen"
       },
@@ -916,7 +916,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:402",
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:404",
         "komponente": "UnterkunftHaeuser (zahlungSpeichern)",
         "knopf_de": "Erfassen"
       },
@@ -958,7 +958,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:658",
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:661",
         "komponente": "UnterkunftHaeuser",
         "knopf_de": "×"
       },
@@ -1291,13 +1291,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:116",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:117",
         "komponente": "UnterkunftVertraege (uebernehmen)",
         "knopf_de": "Als Vertrag übernehmen"
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:360",
+          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:362",
           "komponente": "UnterkunftHaeuser (après Ändern)",
           "knopf_de": "Speichern"
         },
@@ -1344,7 +1344,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:68",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:69",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "Anlegen"
       },
@@ -1461,7 +1461,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:90",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:91",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "⏹ Vertrag beenden"
       },
@@ -1537,7 +1537,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:106",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:107",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "✖ Vertrag stornieren"
       },
@@ -1606,7 +1606,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:249",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:250",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "↺ Vertrag wieder öffnen"
       },
@@ -1669,7 +1669,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:122",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:123",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "📅 Zahlungsplan bis heute"
       },
@@ -1728,7 +1728,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:122",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:123",
         "komponente": "UnterkunftVertraege (via planErzeugen)",
         "knopf_de": "📅 Zahlungsplan bis heute"
       },
@@ -1768,7 +1768,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:90",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:91",
         "komponente": "UnterkunftVertraege (via Vertrag beenden / stornieren / Zahlungsplan)",
         "knopf_de": "⏹ Vertrag beenden"
       },
@@ -1808,23 +1808,23 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:165",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:166",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "💶 erfassen"
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:171",
+          "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:172",
           "komponente": "UnterkunftVertraege (Überzahlung bestätigt)",
           "knopf_de": "Trotzdem erfassen"
         },
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:392",
+          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:394",
           "komponente": "UnterkunftHaeuser (zahlungSpeichern)",
           "knopf_de": "Erfassen"
         },
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:398",
+          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:400",
           "komponente": "UnterkunftHaeuser",
           "knopf_de": "Trotzdem erfassen"
         },
@@ -1871,7 +1871,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:185",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:186",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "❓ klären / ✓ geklärt"
       },
@@ -1936,7 +1936,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:226",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:227",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "✎ Betrag korrigieren"
       },
@@ -1976,7 +1976,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:238",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:239",
         "komponente": "UnterkunftVertraege",
         "knopf_de": "🗑 löschen"
       },
@@ -2823,7 +2823,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:256",
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:257",
         "komponente": "UnterkunftVertraege (regelnSpeichern)",
         "knopf_de": "Speichern"
       },

@@ -12966,7 +12966,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:606 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:607 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -13044,7 +13044,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:606 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:607 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -13145,7 +13145,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:606 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:607 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -14383,7 +14383,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -14460,7 +14460,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -14565,7 +14565,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -14733,7 +14733,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:172 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-anfordern"
@@ -14813,7 +14813,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:172 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-anfordern"
@@ -14921,7 +14921,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:172 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-anfordern"
@@ -15081,7 +15081,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-erledigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:244 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
@@ -15159,7 +15159,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-erledigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:244 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
@@ -15261,7 +15261,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-erledigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:244 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
@@ -15341,7 +15341,7 @@
     "anker": [
      "kraftstoff-nicht-zurueckgezahlt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:259 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt"
@@ -15475,7 +15475,7 @@
     "anker": [
      "kraftstoff-nicht-zurueckgezahlt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:259 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt"
@@ -15556,7 +15556,7 @@
     "anker": [
      "kraftstoff-nicht-zurueckgezahlt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:259 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt"
@@ -15658,7 +15658,7 @@
     "anker": [
      "kraftstoff-nicht-zurueckgezahlt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:259 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt"
@@ -47866,7 +47866,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:291 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
@@ -53486,7 +53486,7 @@
     "anker": [
      "unterkunft.haeuser.karte.aufenthalt-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:599 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
    },
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle"
@@ -53644,7 +53644,7 @@
     "anker": [
      "unterkunft.haeuser.karte.aufenthalt-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:599 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
    },
    "nach": [
     "2026-11-28|unterkunft|ohne-grund|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
@@ -53728,7 +53728,7 @@
     "anker": [
      "unterkunft.haeuser.karte.aufenthalt-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:599 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
    },
    "nach": [
     "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
@@ -53828,7 +53828,7 @@
     "anker": [
      "unterkunft.haeuser.karte.aufenthalt-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:599 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
    },
    "nach": [
     "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
@@ -58786,7 +58786,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:606 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:607 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -58956,7 +58956,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -59043,7 +59043,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:172 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-anfordern"
@@ -59123,7 +59123,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-erledigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:244 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
@@ -61353,7 +61353,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:291 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"

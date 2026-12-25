@@ -169,11 +169,11 @@ export const BILD_CSS = `.masb{${HELL};--m:1;min-height:100vh;min-height:100dvh;
 .masb-h small{display:block;font-size:calc(13px*var(--m));font-weight:600;line-height:1.3;color:var(--t2)}.masb-h small+small{margin-top:1.6px;line-height:1.4;color:var(--l)}.masb-h i{font-style:normal;color:var(--o)}
 .masb-h b{display:block;font-size:calc(20px*var(--m));font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--t2)}
 .masb-r{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--fl);box-shadow:inset 0 0 0 1px var(--li)}
-.masb-a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1B324E;color:#FFFFFF;font-size:var(--fs-lg);font-weight:600;box-shadow:0 0 0 2px var(--fl),0 0 0 3px #D4BC85}
+.masb-a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1B324E;color:#FFFFFF;font-size:calc(14px*var(--m));font-weight:600;box-shadow:0 0 0 2px var(--fl),0 0 0 3px #D4BC85}
 .masb-i{padding:14px 16px 96px;animation:masb .16s ease-out}
 .masb-z{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}
 .masb-d{display:flex;flex-direction:column;align-items:center;padding-top:10px;color:var(--l)}.masb-d small{font-size:calc(13px*var(--m));font-weight:600;letter-spacing:.05em;text-transform:uppercase}.masb-d b{font-size:calc(17px*var(--m));font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
-.masb-d.heute small{color:var(--og)}.masb-d.heute b{width:34px;height:34px;margin-top:2px;border-radius:50%;display:grid;place-items:center;background:#0C1826;color:#FFFFFF;font-size:var(--fs-lg);box-shadow:0 0 0 3px rgba(176,137,60,.55)}
+.masb-d.heute small{color:var(--og)}.masb-d.heute b{width:34px;height:34px;margin-top:2px;border-radius:50%;display:grid;place-items:center;background:#0C1826;color:#FFFFFF;font-size:calc(15px*var(--m));box-shadow:0 0 0 3px rgba(176,137,60,.55)}
 .masb-c{padding:12px 16px 14px;border-radius:20px;background:var(--fl);box-shadow:inset 0 0 0 1px var(--li)}.masb-c.heute{box-shadow:inset 0 0 0 2px var(--rh)}
 .masb-c b{display:block;font-size:calc(17px*var(--m));font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.masb-c span{display:block;margin-top:3px;font-weight:500;color:var(--s);overflow-wrap:anywhere}
 .masb-w{margin:24px 0 8px 54px;font-size:calc(13px*var(--m));font-weight:500;color:var(--l)}

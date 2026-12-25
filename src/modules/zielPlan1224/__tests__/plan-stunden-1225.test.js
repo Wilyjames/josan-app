@@ -102,6 +102,10 @@ describe("la lecture", () => {
     expect(await planErfahrungHolen("Baustelle X", HEUTE)).toMatchObject({ geplant: 2880, gelaufen: 2880, offen: 0 });
     await planErfahrungHolen("Baustelle X", HEUTE); expect(await planErfahrungHolen("Baustelle Y", HEUTE)).toBe(null); expect(n).toEqual({ v: 1, w: 1 });
   });
+  it("le matériel de cette semaine-là vient avec, même si l'écran ne l'a pas chargée", async () => {
+    schalterLeserSetzen(() => ({ "zwilling:ein_gedaechtnis_1224": "an" })); const m = JSON.parse(JSON.stringify(w)); m.blocks[0].mat = [{ tag: 0, name: "Leitbake", menge: "10", einheit: "Stk", empfaenger: "Testperson 001" }];
+    _erfahrungPorten({ wer: () => "u", verlauf: async () => [ja({})], woche: async () => m }); expect((await planErfahrungHolen("Baustelle X", HEUTE)).material).toEqual({ montag: "2027-01-11", kw: 2, artikel: [{ artikelId: "", name: "Leitbake", einheit: "Stk", menge: "10" }] });
+  });
   it("Verlauf refusé, semaine pas lue : null, jamais une erreur, et la prochaine demande relit", async () => {
     schalterLeserSetzen(() => ({ "zwilling:ein_gedaechtnis_1224": "an" }));
     let n = 0; _erfahrungPorten({ wer: () => "u", verlauf: async () => { n++; throw new Error("nein"); } });

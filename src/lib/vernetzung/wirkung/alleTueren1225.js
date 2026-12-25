@@ -26,7 +26,7 @@ import { ALLE_TUEREN_WARUM } from "./alleTuerenWarum1225.js";
 
 export const ALLE_TUEREN_SCHALTER = "vernetzung:alle_tueren_1225";
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v ?? "").trim(), klein = (v) => txt(v).toLowerCase();
-const RUECK = "Rückgängig (Zwilling)", WEG = "Das hat sich inzwischen geändert. Es wurde nichts geschrieben.", UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geschrieben.";
+const NACHTRAEGE = "state:nachtraege", RUECK = "Rückgängig (Zwilling)", WEG = "Das hat sich inzwischen geändert. Es wurde nichts geschrieben.", UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geschrieben.";
 const recht = (bereich) => { const i = ich(); try { return !!i && darfSchreiben(bereich, i.drole, schreibRechteAktuell()) === true; } catch { return false; } };
 
 // ---------- was die Auslöser lesen ----------
@@ -156,11 +156,17 @@ export const ALLE_TUEREN_GESTEN = Object.freeze([
     finden: async () => (recht("projekte") ? (await jeStunde("fertigeProjekte", async () => (await fertige()).liste)).map((p) => ({ schluessel: `pj.archiv:${p.id}:${txt(p.zeitraum && p.zeitraum.bis)}`, ctx: { id: p.id } })) : []) },
   { id: "pj.projekte.ablauf.projektAufsetzen.projektAnlegen", ablauf: "projekte.ablauf.projektAufsetzen", schritt: "projekte.projektAnlegen", text: "Projekt aus dem Wochenplan anlegen", darf: () => recht("projekte"), braucht: ["ding"], deckel: 3, deckelGrund: "Ob eine Baustelle ein eigenes Projekt ist, weiß nur ein Mensch: nur nach Ja", ...perTuer("nwProjektAnlegen"),
     finden: async () => (recht("projekte") ? (await jeStunde("ohneProjekt", ohneProjekt)).map((ding) => ({ schluessel: `pj.${ding}`, ctx: { ding } })) : []) },
+  { id: "pj.projekte.ablauf.projektDoku.projektDokuSpeichern", ablauf: "projekte.ablauf.projektDoku", schritt: "projekte.projektDokuSpeichern", text: "Wochen-Dokumentation des Projekts als Entwurf anlegen", darf: () => recht("projekte"), braucht: ["id", "kw"], deckel: 3, deckelGrund: "Ein angelegtes Blatt lässt sich nicht löschen, nur ersetzen: nur nach Ja",
+    entwurf: (c) => ({ id: txt(c.id), kw: txt(c.kw) }),
+    ausfuehren: async (e) => { const M = await import("./projektDoku1225.js"), i = ich() || {}; if (!(await M.dokuDarf(i.drole))) throw sagbar("Dafür fehlt das Recht, oder die Dokumentation ist ausgeschaltet. Es wurde nichts geschrieben.");
+      const [{ projekteRepository }, P, hinweise, ln, nachtraege] = await Promise.all([import("../../../modules/projekte/repository.js"), plan(), stand("state:hinweise", {}), stand("state:ln", {}), stand(NACHTRAEGE, [])]), projekt = L(await projekteRepository.liste()).find((p) => txt(p.id) === e.id);
+      const anzahl = await M.dokuAnlegen({ projekt, kw: e.kw, weeks: P.weeks, quellen: { hinweise, ln, nachtraege, bautagebuch: async (von, bis) => (await import("../../../modules/bautagebuch/repository.js")).eintraegeFuerDoku({ von, bis }) } }); if (!anzahl) throw sagbar(WEG); return { anzahl }; },
+    finden: async () => { if (!recht("projekte")) return []; const M = await import("./projektDoku1225.js"); if (!(await M.dokuDarf((ich() || {}).drole))) return []; const heute = berlinTag(new Date()); return (await jeStunde(`doku:${heute}`, async () => { const [{ projekteRepository }, P] = await Promise.all([import("../../../modules/projekte/repository.js"), plan()]); return M.dokuFehlt({ projekte: await projekteRepository.liste(), weeks: P.weeks, heute }); })).map((x) => ({ schluessel: `pj.doku:${x.id}:${x.kw}`, ctx: x })); } },
   ...Object.entries(KETTE).map(ketteGeste),
 ].map(({ finden, braucht, ...g }) => Object.freeze({ ...g, finden, braucht, deckelFuer: (c = {}) => (!c.ereignis && braucht.every((k) => txt(c[k])) ? 4 : 1) })));   // das Ende eines anderen Ablaufs bringt diese Angaben nicht mit : dann nur ein Hinweis
 
 // ---------- zwei Hinweise des Hauses (projekteHinweise1223.js) bekommen ihre Tür : gleicher Fund, gleiche Zeile, jetzt mit Knopf ----------
-const NACHTRAEGE = "state:nachtraege", ohneNachweis = async (id) => { const [{ hatNachweis }, l] = await Promise.all([import("../../../modules/projekte/nachtrag.js"), stand(NACHTRAEGE, [])]), n = L(l).find((x) => txt(x.id) === id); return n && ["pruefung", "eingereicht"].includes(n.status) && !hatNachweis(n) ? n : null; };
+const ohneNachweis = async (id) => { const [{ hatNachweis }, l] = await Promise.all([import("../../../modules/projekte/nachtrag.js"), stand(NACHTRAEGE, [])]), n = L(l).find((x) => txt(x.id) === id); return n && ["pruefung", "eingereicht"].includes(n.status) && !hatNachweis(n) ? n : null; };
 const HINWEIS_TUER = Object.freeze({
   [AUSHANG_GESTE]: { deckel: 3, deckelGrund: "Eine Erinnerung ist hinaus und lässt sich nicht zurückholen: nur nach Ja",
     ausfuehren: async (e) => { const x = (await aushangLeser()).find(({ a }) => txt(a.id) === e.aushangId); if (!x || !x.offen.length) throw sagbar("Alle haben den Aushang bestätigt, oder er gilt nicht mehr. Es wurde niemand erinnert."); const [{ erinnerungNotifs }, { notificationsRepository }] = await Promise.all([import("../../../modules/anschlaege/hooks.js"), import("../../../modules/notifications/repository.js")]), l = erinnerungNotifs(x.a, x.offen); if (!l.length) throw sagbar(WEG); await notificationsRepository.sendeAlle(l); return { anzahl: l.length }; } },
