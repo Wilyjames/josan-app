@@ -5,13 +5,14 @@
 //   · tagKommtMit : ein Leser hat den Satz neu geschrieben und den einen gesagten Tag vergessen oder « heute » daraus gemacht : der Tag kommt wieder hinein.
 //  Nie wird ein Tag erfunden : ohne Tag im Satz, mit zwei Tagen oder mit einem Zeitraum bleibt alles, wie es ist.
 // ============================================================
-import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { txt, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { txt, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { zahlwort } from "./klartextWorte.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js";
 
+const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
 const zwei = (n) => String(n).padStart(2, "0"), de = (iso) => iso.split("-").reverse().join("."), letzter = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
 const wort = (w) => new RegExp(`(^|[^\\p{L}\\d-])(?:${w})(?![\\p{L}\\d])`, "giu");
 /** Der Wochentag in Mundart oder schnell getippt. « Montoge » als Mehrzahl kommt in keinem Auftrag vor. */
 const TAGE = [["Montag", "me[nh]+[td][aeiou]gs?|mee?n[dt][aeiou]+gs?|mo[nh]+d[aeo]ch|mo[nh]+t[aeo]ch|m[oöä][nh]+t[eiou]g|m[oöä][nh]+d[aeiou]g|mee?ndaag|moondaach"], ["Dienstag", "zei?ns?ch?ti[gk]|zeischtig|zistig|dien?s?ch?d[aeo]g|dien?schd[aeo]ch|di[ae]nsd[ae]ch|deanstag|daensdaach|eri(?:ch)?tag"], ["Mittwoch", "mi[td]+w[oua]+ch[ae]?|midd?wochn?|mittwocha|middeweche|meddwoch|mikt?woch"], ["Donnerstag", "don+er[sš]?ch?t[aeio][gk]|dun+er[sš]?ch?[td][aeio]+(?:g|ch)|dun+ersdach|dun+erstag|don+erschd[aei](?:g|ch)|pfin[sz]tag|donarstag"], ["Freitag", "fre[iy]d[aeo](?:g|ch)|friedaach|friedag|frie[td][aei]+(?:g|ch)|frei?t[eio]g|fre[iy]ti[gk]|frietag|freit[ao]ch|frittag"], ["Samstag", "sam[sš]ch?[td][aeio]+(?:g|ch)|sam[sš]d[aeo](?:g|ch)|soms[td][aeo]g|sonn?ob[ae]?nd|sunn?abend|sonn?am[td]"], ["Sonntag", "sun+[td][aeio]+(?:g|ch)|son+d[aeo](?:g|ch)|son+t[eio]g"]].map(([z, w]) => [z, wort(w)]);
-const HEUTE = [["morgen", "morgn|morjen|morje|morng?|mo(?:rr|a)gn|moign|morche"], ["gestern", "geschtern?|jes?tern|gestan|gestrn|gesdern|gesch?tan"], ["übermorgen", "übermorg[ea]?n?|übermorjen?|iwwermorje?n?|übamorgn|ibermorgn?|uebermorgen"], ["heute", "heut|heit|heid|heide|hait|heutte"]].map(([z, w]) => [z, wort(w)]);
+const HEUTE = [["morgen", "morgn|morjen|morje|morng?|mo(?:rr|a)gn|moign|morche"], ["gestern", "geschtern?|jes?tern|gestan|gestrn|gesdern|gesch?tan"], ["übermorgen", "übermorg[ea]?n?|übermorjen?|iwwermorje?n?|übamorgn|ibermorgn?|uebermorgen"], ["fünf", "fenf|fimf|fempf"], ["heute", "heut|heit|heid|heide|hait|heutte"]].map(([z, w]) => [z, wort(w)]);
 /** « für morge », « em Dario morga frei » : « morge » und « morga » nur, wenn kein anderer Tag davor den Morgen meint. */
 const MORGE = /(^|[^\p{L}\d-])(?:morge|morga|moing)(?![\p{L}\d])/giu, AM_MORGE = /(?:tag|mittwoch|heute|gestern|am|jeden|früh)\s+$/iu;
 const wie = (z, m, v) => v + (/^\p{Lu}/u.test(m.slice(v.length)) || !/^[a-zäöü]/u.test(z) ? z : z);
@@ -34,6 +35,11 @@ const ART = [[/^kaste/iu, "Kastenwagen"], [/^kl(?:ei|ee|oi)n?wag/iu, "Kleinwagen
 const WT = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], LETZTER = new RegExp(`(^|\\s)(?:am\\s+)?(?:letzte[nr]|vergangene[nr]|vorige[nr])\\s+(${WT.join("|")})(?!\\p{L})`, "giu");
 /** Steht der Tag schon da, ist « di fahrt » « die Fahrt » und « , do passiert nix » « da passiert nichts » ; « mo di do » und « do 7 uhr » bleiben Tage. */
 const HAT_TAG = new RegExp(`(?:^|[^\\p{L}])(?:${WT.join("|")}|\\d{1,2}\\.\\d{1,2})(?!\\p{L})`, "iu"), DO_DA = new RegExp(`((?:${WT.join("|")})(?:\\s+\\p{L}+)?\\s*,?\\s+)do(?=\\s*,|\\s+(?!und|bis|fr|mi|frei|krank|früh|nacht|abend|uhr)\\p{L})`, "giu");
+/** « zwee Hunnis » sind 200 Euro, « neunzig Öcken » 90 Euro, « nen Fuffi » 50 Euro. */
+const GELD = /(^|[^\p{L}\d])(?:(\d{1,5}|\p{L}{3,20})\s+)?(hunnis?|hunnies|fuffis?|zwannis?|öcken|ocken|mücken|piepen|tacken|kröten|euronen|taler)(?!\p{L})/giu, GELD_WERT = { hunn: 100, fuff: 50, zwan: 20 };
+const geldKlar = (s) => s.replace(GELD, (m, v, n, w) => { const mal = GELD_WERT[klein(w).slice(0, 4)] || 1, art = /^(?:einen?|nen|ne|den|die|noch|um|von|mit)$/iu.test(n || ""), z = !n || art ? (mal > 1 ? 1 : null) : /^\d+$/u.test(n) ? Number(n) : zahlwort(n); return z == null ? m : `${v}${n && art && !/^(?:einen?|nen|ne)$/iu.test(n) ? `${n} ` : ""}${z * mal} Euro`; });
+/** « in der ersten Februarwoche », « die zweite Woche im März » : Montag bis Freitag, am Monatsanfang ab dem Ersten. */
+const WOCHE_NR = { erste: 1, ersten: 1, zweite: 2, zweiten: 2, dritte: 3, dritten: 3 }, ERSTE_WOCHE = /(^|\s)(?:(?:in\s+)?(?:der|die)\s+)?(?:(erste|zweite|dritte)n?\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)woche|(erste|zweite|dritte)n?\s+woche\s+(?:im|vom)\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember))(?!\p{L})/giu;
 /** Vor dem Text einer Nachricht oder Notiz ; ein Zitat bleibt. */
 const kopfRest = (s) => { const i = s.search(/:\s|["„“»«]/u); return i < 0 ? [s, ""] : [s.slice(0, i), s.slice(i)]; };
 
@@ -41,7 +47,7 @@ const FLACH = (x) => klein(x).replace(/ß/gu, "ss").normalize("NFD").replace(/[\
 /** Höchstens ein Buchstabe zu viel, zu wenig, falsch oder vertauscht. */
 function fast(a, b) { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i += 1; let x = a.length, y = b.length; while (x > i && y > i && a[x - 1] === b[y - 1]) { x -= 1; y -= 1; } return Math.max(x - i, y - i) <= 1 || (x - i === 2 && y - i === 2 && a[i] === b[i + 1] && a[i + 1] === b[i]); }
 /** « Gbf », « im Tunnel » : das Wort, das nur eine Baustelle trägt, wird ihr Name ; « ubungstal », « beispilhausen » : ihr erstes Wort, richtig geschrieben. Zwei mögliche Baustellen : nichts. */
-function ortKlar(s, welt) {
+export function ortKlar(s, welt) {
   const orte = orteIm(welt); if (!orte.length || orteImSatz(s, welt).length) return s; const w = orte.map((o) => [o, o.split(/[\s\-/]+/u).filter(Boolean)]);
   for (const m of s.matchAll(/\p{L}[\p{L}\d]{2,}/gu)) {
     const k = klein(m[0]), hat = w.filter(([, l]) => l.slice(1).some((x) => klein(x) === k)), davor = s.slice(0, m.index); if (/[\p{L}\d-]$/u.test(davor) || ALLERWELT.test(k) || /^-/u.test(s.slice(m.index + m[0].length))) continue;
@@ -52,7 +58,7 @@ function ortKlar(s, welt) {
 }
 const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|richte)\p{L}*(?!\p{L})/iu;
 /** Der Satz mit klarem Tag und klarem Wagen ; derselbe Satz, wenn nichts zu klären ist. */
-export function werteKlar(roh, { jetzt = new Date(), welt = null } = {}) {
+export function werteKlar(roh, { jetzt = new Date(), welt = null, datum = true } = {}) {   // datum: false in der App des Mitarbeiters : seine Leser kennen « am 30. », nicht « am 30.12.2026 » (Z0 25.12)
   const q = txt(roh); if (!q || q.length > 400 || q.startsWith("⇢") || /^(?:https?:|\+?\d[\d\s/]+$)/iu.test(q)) return q; const heute = berlinTag(jetzt); let [s, rest] = kopfRest(q);
   for (const [z, re] of TAGE) s = s.replace(re, (m, v) => (klein(m.slice(v.length)) === klein(z) ? m : wie(z, m, v)));
   for (const [z, re] of HEUTE) s = s.replace(re, (m, v) => (klein(m.slice(v.length)) === z ? m : v + z)); s = s.replace(MORGE, (m, v, i) => (AM_MORGE.test(s.slice(0, i) + v) ? m : `${v}morgen`));
@@ -62,7 +68,9 @@ export function werteKlar(roh, { jetzt = new Date(), welt = null } = {}) {
   s = s.replace(/(^|[^\p{L}])(?:heilige\s+)?drei\s?könige?(?:stag)?(?!\p{L})/giu, (_, v) => `${v}${de(naechst(6, 1, heute))}`);
   if (/(?:^|\s)(?:ln|\p{L}*nachweis\p{L}*|zettel)(?!\p{L})/iu.test(s) && /(?:^|\s)(?:war|waren|hatten|fiel)(?!\p{L})/iu.test(s) && !/\d{1,2}\.\d{1,2}\./u.test(s)) s = s.replace(new RegExp(`(^|\\s)(?:am\\s+)?(${WT.join("|")})(?!\\p{L})`, "iu"), (m, v, w) => { let iso = berlinTagPlus(heute, -1); const d = (WT.indexOf(klein(w)) + 1) % 7; while (new Date(`${iso}T12:00:00Z`).getUTCDay() !== d) iso = berlinTagPlus(iso, -1); return `${v}am ${de(iso)}`; });   // « am Montag brauchen wir keinen Nachweis, das war nur Begehung »
   if (welt) s = ortKlar(s, welt);
-  const zurueck = RUECK.test(s) && !(/(?:^|\s)(?:krank|urlaub|frei)(?!\p{L})/iu.test(s) && !/(?:^|\s)war(?:en)?\s.*krank|nachträglich|beleg|stunden/iu.test(s)); if (BRIEF.test(s)) return s + rest;   // der Tag in einer Nachricht bleibt, wie er gesagt ist
+  s = geldKlar(s).replace(/(^|[^\p{L}])(\p{L}{5,9})(?!\p{L})/giu, (m, v, w) => { const k = klein(w), z = MON.includes(k) || k.length < 5 ? null : MON.find((x) => x.length >= 6 && fast(k, x)); return z ? `${v}${z[0].toUpperCase()}${z.slice(1)}` : m; });   // « novemer », « janaur »
+  if (/(?:^|\s)(?:urlaub|frei|ferien|krank)(?!\p{L})/iu.test(s)) s = s.replace(ERSTE_WOCHE, (m, v, n1, m1, n2, m2) => { const i = MON.indexOf(klein(m1 || m2)), nr = WOCHE_NR[klein(n1 || n2)]; if (i < 0 || !nr) return m; const erst = naechst(1, i + 1, heute), t = (new Date(`${erst}T12:00:00Z`).getUTCDay() + 6) % 7, mo = berlinTagPlus(erst, (t < 4 ? -t : 7 - t) + 7 * (nr - 1)), von = mo < erst ? erst : mo; return `${v}vom ${de(von)} bis ${de(berlinTagPlus(mo, 4))}`; });
+  const zurueck = RUECK.test(s) && !(/(?:^|\s)(?:krank|urlaub|frei)(?!\p{L})/iu.test(s) && !/(?:^|\s)war(?:en)?\s.*krank|nachträglich|beleg|stunden/iu.test(s)); if (BRIEF.test(s) || !datum) return s + rest;   // der Tag in einer Nachricht bleibt, wie er gesagt ist
   s = s.replace(TM, (m, v, vor, t, mo, j) => { if (+t < 1 || +t > 31 || +mo < 1 || +mo > 12 || (vor && KEIN_TM.test(vor)) || (vor && /^auf\s/iu.test(vor) && !/\d{1,2}\.\d{1,2}.*\sauf\s/u.test(s)) || (/^\d\d$/u.test(j || "") && +j < 20)) return m; const iso = j ? `${j.length === 2 ? `20${j}` : j}-${zwei(mo)}-${zwei(t)}` : naechst(+t, +mo, heute); return Number(t) > letzter(+iso.slice(0, 4), +mo) ? m : `${v}${vor || ""}${de(iso)}`; });
   s = s.replace(/(^|[\s,(])(vom|von)\s+(\d{1,2})\.?\s*(bis|-|–)\s*(?:zum\s+)?(\d{1,2})\.(?=$|[\s,;!?)]|\.$)(?!\s+(?:uhr|\p{L}*(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|jan|feb|apr|jun|jul|aug|sep|sept|okt|nov|dez))(?!\p{L}))/giu, (m, v, _w, a, _b, b) => { if (+a < 1 || +a > 31 || +b < 1 || +b > 31) return m; let x = ohneMonat(+a, heute, zurueck), y = ohneMonat(+b, heute, zurueck); if (!x || !y) return m; if (y < x && !zurueck) y = ohneMonat(+b, x, false); if (y < x && zurueck) x = ohneMonat(+a, y, true); return `${v}vom ${de(x)} bis ${de(y)}`; });   // « vom 4. bis 6. »
   s = s.replace(NUR_TAG, (m, v, vor, t, punkt, i) => { const n = Number(t); if (!punkt && /^bis/iu.test(vor) && UHR_DAVOR.test(s.slice(0, i)) && !/(?:^|[^\p{L}])(?:urlaub|krank|frei(?!tag))/iu.test(s)) return m; if (n < 1 || n > 31 || (!punkt && /^(?:für|den|zum)/iu.test(vor) && !/^(?:für\s+den|den)/iu.test(vor)) || (!punkt && /^(?:ab|bis)\s+$/iu.test(vor) && n < 25 && !/tag|urlaub|krank|frei|vertrag|unterkunft|zimmer|wohnung|pension/iu.test(s)) || (!punkt && /(?:uhr|schicht|beginn|anfang|arbeit)/iu.test(s) && n <= 24 && !/^am/iu.test(vor))) return m; const iso = ohneMonat(n, heute, zurueck); return iso ? `${v}${vor}${de(iso)}` : m; });
@@ -76,7 +84,6 @@ function tageIn(s, jetzt) {
   const [kopf] = kopfRest(s), re = new RegExp(`(?:^|[\\s,(])((?:am|ab|bis|vor|nach|zum|seit|für|vom|von|den|dem)\\s+(?:zum\\s+|dem\\s+|den\\s+)?)?(${TAGWORT}|gestern|vorgestern)`, "giu"), out = [];
   for (const m of datumZahlen(kopf).matchAll(re)) { const z = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/u.exec(m[2]), iso = z ? `${z[3]}-${zwei(z[2])}-${zwei(z[1])}` : /gestern$/iu.test(m[2]) ? berlinTagPlus(berlinTag(jetzt), /^vor/iu.test(m[2]) ? -2 : -1) : /(?:tag|mittwoch)$/iu.test(m[2]) ? planTag(m[2], jetzt) : tagLesen(m[2], jetzt); if (iso && !(klein(m[2]) === "morgen" && AM_MORGE.test(kopf.slice(0, m.index + 1)))) out.push({ iso, vor: klein(m[1] || ""), wort: m[2] }); } return out;
 }
-const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
 const VIELE = /(?:^|[^\p{L}])(?:woche|kw|bis|täglich|jeden|monat\p{L}*|wochenende|weihnachten|zwischen|statt|anstatt|sondern|nicht\s+(?:am\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag))(?!\p{L})/iu;
 /**
  *  `neu` ist der Satz, den ein Leser aus `roh` gemacht hat. Nennt `roh` genau einen Tag und `neu` keinen oder den von heute, den niemand gesagt hat, kommt der gesagte hinein ;
@@ -111,8 +118,11 @@ const hinein = (n, wort) => { const [k, rest] = kopfRest(n), kk = k.replace(/[\s
 export function werteKommenMit(roh, neu, z = {}) {
   let n = txt(neu); const { karte = null, welt = null } = z; if (!karte || !n || n.startsWith("⇢") || /\?\s*$/u.test(n) || /\.\s+Dann\s/u.test(n)) return n; const id = karte(n);
   if (id) {
+    if (/(?:^|\s)der\s+woche(?!\p{L})/iu.test(n) && !/kw\s*\d/iu.test(n)) { const k = kopfRest(txt(roh))[0], kw = /(?:^|\s)(?:kw|woche)\s*(\d{1,2})(?!\d)/iu.exec(k), neuW = kw ? `der KW ${kw[1]}` : /(?:nächste|kommende)[nr]?\s+woche/iu.test(k) ? "der nächsten Woche" : null, p = neuW && n.replace(/der\s+woche(?!\p{L})/iu, neuW); if (p && karte(p) === id) n = p; }   // « Fahrten nächste Woche vorbereiten »
     const l = genannte(kopfRest(txt(roh))[0], maVon(welt)); if (l.length === 1 && l[0].length === 1 && UNBESTIMMT.test(n) && !genannte(n, maVon(welt)).length) n = [n.replace(/aller\s+mitarbeiter/iu, `von ${l[0][0]}`), ...hinein(n, `für ${l[0][0]}`), ...hinein(n, `von ${l[0][0]}`)].find((p) => p !== n && karte(p) === id) || n;
     if (MIT_ORT.test(id)) { const O = orteImSatz(kopfRest(txt(roh))[0], welt); if (O.length === 1 && !orteImSatz(n, welt).length) n = hinein(n, `${/^fg_/u.test(id) ? "nach" : "in"} ${O[0]}`).find((p) => karte(p) === id) || n; }
   }
   return tagKommtMit(roh, n, z);
 }
+/** Hat ein Leser den rohen Satz genommen und einen Tag gefunden, den der geklärte nicht kennt ? Dann gilt der geklärte (« am Montag … das war nur Begehung » ist der letzte Montag). */
+export const fremderTag = (klar, satz, jetzt = new Date()) => { const da = new Set(tageIn(klar, jetzt).map((t) => t.iso)); return da.size > 0 && [...txt(satz).split(/:\s/u)[0].matchAll(/(\d{2})\.(\d{2})\.(\d{4})/gu)].some((m) => !da.has(`${m[3]}-${m[2]}-${m[1]}`)); };

@@ -25,4 +25,4 @@ Aucun nom, rien de la santé (l'app et le serveur refusent tous les deux). Une p
 
 ## Essais
 
-`src/__tests__/wily-lernt-1224/trainieren-sql-1225.test.js`, `trainieren-1225.test.js` ; dans l'app construite : `scripts/wily-trainieren-1225/spielen.mjs`.
+`src/__tests__/wily-lernt-1224/trainieren-sql-1225.test.js`, `trainieren-1225.test.js` ; dans l’app construite : `scripts/wily-trainieren-1225/spielen.mjs` (bureau) et `telefon.mjs` (Mitarbeiter).

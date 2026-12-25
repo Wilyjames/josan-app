@@ -65,4 +65,8 @@ describe("aus der Bank gelernt (25.12.)", () => {
     expect(schirmHolen(ich, false, 2000)).toEqual([]); expect(schirmHolen({ drole: "fuhrpark", kontoId: "k2" }, true, 2000)).toEqual([]); expect(schirmHolen(ich, true, 700000)).toEqual([]); schirmMerken(null); expect(schirmHolen(ich, true, 2000)).toEqual([]);
     expect(fragbar({ ...x, briefing: true })).toBe(false);
   });
+  it("ausprobieren mit dem Konto und der Akte der Person selbst (am Telefon stand « keiner Akte verbunden »)", async () => {
+    const ich = { drole: "fuhrpark", kontoId: "k7", person: { name: "Max Muster", maId: "p1" } }, gesehen = [], vorrat = { welt: {}, nachgelesen: new Map(), holen: async (_l, ctx) => { gesehen.push([ctx.kontoId, ctx.person.maId]); } };
+    await Z.probe("⇢fz-f8 wat is nu mit den Kutschen", { drole: "fuhrpark", person: "Max Muster", kontext: ich, vorrat }); expect(gesehen.length).toBeGreaterThan(0); expect(gesehen[0]).toEqual(["k7", "p1"]);
+  });
 });
