@@ -4,3 +4,12 @@
 @media (pointer:coarse){#seite .teamk,#fenster .teamk{min-height:44px}}
 /* Am Telefon steht die Karte des Films oben auf der Stadt: Unten läge sie unter dem Blatt, und ihre Knöpfe wären nicht zu treffen (LOTS-VILLE, 25.12.2026) */
 @media(max-width:950px){#filmk{top:calc(var(--ob,0px) + 12px);bottom:auto;left:12px;width:calc(100% - 24px);max-height:min(330px,46%)}}
+/* Der Strich zwischen deinem Haus und dem Ort des Gesprächs, solange der Chat offen ist */
+#welt2>#teamw{z-index:1;pointer-events:none}
+#teamw path{fill:none;stroke-linecap:round}
+#teamw .teamw-s{stroke:#04101a;stroke-opacity:.7}
+#teamw .teamw-l{stroke:#ffc861}
+#teamw circle{fill:#ffc861}
+@media (prefers-reduced-motion:no-preference){#teamw .teamw-l{stroke-dasharray:100;animation:teamw .7s ease-out both}@keyframes teamw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}}
+/* Die Namen bleiben über dem Strich lesbar */
+#szene:has(#teamw) #welt2{z-index:1}#szene:has(#teamw) #schilder{z-index:2}
