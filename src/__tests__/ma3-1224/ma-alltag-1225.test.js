@@ -1,6 +1,6 @@
 // MA-3 · 25.12.2026 — neue Sätze der Mitarbeiter, gelesen wie auf dem Schirm (maAlltag1225.js).
 import { it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
-import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js"; import { maAlltag } from "../../modules/assistent/voll1224/maAlltag1225.js";
+import { pfaelzisch } from "../../lib/assistent/pfaelzisch1225.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js"; import { maAlltag } from "../../modules/assistent/voll1224/maAlltag1225.js";
 const K = { ...KARTE, "josan:wissen_voll_1213": "an" };
 beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000); afterAll(() => { _readFromFuerBank({}); });
 it.each([
@@ -13,6 +13,23 @@ it.each([
   ["habe parkticket bezahlt 12 euro", "g:ma_anliegen"],
   ["es fehlt ein sicherungsposten", "g:ma_problem"],
   ["hab den sipo kurs bestanden", "g:ma_anliegen"],
-])("%s", (satz, ziel) => { expect(lies(satz, "mitarbeiter").ziel).toBe(ziel); });
+  ["moin, komm heut net, bin krank", "g:ma_krank"],
+  ["servus, komm heute nicht, bin krank", "g:ma_krank"],
+  ["bin beim doc, meld mich später", "g:ma_nachricht"],
+  ["au schick ich morgen", "g:ma_nachricht"],
+  ["Schreib der Disposition: Die Krankmeldung vom Arzt schicke ich morgen", "g:ma_nachricht"],
+  ["ich will meinen urlaub verschieben auf den 11.1.", "g:ma_anliegen"],
+  ["sonderurlaub wegen hochzeit am 8.1.", "g:ma_anliegen"],
+  ["unbezahlt frei am 5.1.", "g:ma_anliegen"],
+  ["zu wenig geld bekommen", "g:ma_anliegen"],
+  ["kann ich mehr stunden kriegen", "g:ma_anliegen"],
+  ["muss ich morgen auschecken", "ma-f7"],
+  ["hab fieber", "g:ma_krank"],
+  ["steh im stau, 20 min", "g:ma_spaeter"],
+  ["samstag kann ich nicht", "g:ma_verf_nein"],
+  ["reifen platt auf der a5", "g:ma_panne"],
+  ["bettwäsche fehlt", "g:ma_unterkunft"],
+  ["krankschreibung verlängert bis 10.1.", "g:ma_schein"],
+])("%s", (satz, ziel) => { expect(lies(pfaelzisch(satz, []), "mitarbeiter").ziel).toBe(ziel); });
 it("der Grund steht auf dem Antrag, der Tag bleibt", () => { expect(maAlltag("brauch frei am montag wegen umzug")).toBe("Ich möchte Urlaub am montag: Umzug"); expect(maAlltag("ich schaffs morgen erst auf acht")).toBe("Ich komme morgen später, um 8 Uhr"); });
 it("getankt ist kein Anliegen", () => { expect(maAlltag("hab getankt 60 liter 98 euro")).toBe(null); });
