@@ -1,6 +1,6 @@
 // « Wily damit beauftragen » (team:wily_aus_chat_1225) : aus der Nachricht eines Kollegen der Satz, den man selbst sagen würde ; was in den Chat zurückgeht. Erfundene Welt.
 import { describe, it, expect } from "vitest";
-import { satzAusNachricht, andereSicht, mitTag, ichStattDu, satzFuerMich, fuerWen } from "../../modules/wilyChat1225/satz.js";
+import { satzAusNachricht, andereSicht, mitTag, ichStattDu, satzFuerMich, fuerWen, duStattName, ohneFahrer } from "../../modules/wilyChat1225/satz.js";
 import { weitereZeilen } from "../../modules/assistent/wirt1224.js";
 import { ergebnisText, nurBuero } from "../../modules/wilyChat1225/post.js";
 const W = { personen: ["Linus Tannreich", "Bruno Probst-Probe", "Dario Beispiel"], baustellen: ["Testdorf BÜ", "Musterstadt Gbf"], kunden: [] }, JETZT = new Date("2026-12-25T10:00:00Z"), HEUTE = "2026-12-25T08:00:00Z";
@@ -66,4 +66,16 @@ describe("ein Mitarbeiter fragt ohne « ich » : er meint seinen", () => {
   it("alles andere bleibt, wie es geschrieben wurde", () => { for (const t of ["Welche Fahrzeuge sind frei?", "Wo ist Bruno Probst-Probe morgen?", "Wo ist der Treffpunkt von Bruno?", "Wann ist die Weihnachtsfeier?", "Der Treffpunkt ist falsch", "Wer hat alles Schicht?", "Wie viele Zimmer gibt es?", "Wo ist der Treffpunkt? Ich warte.", "Wer kommt am Montag, wer am Dienstag zur Schicht?"]) expect(f(t), t).toBe(t); expect(fuerWen("Wo ist der Treffpunkt?", "", W)).toBe("Wo ist der Treffpunkt?"); });
   it("nur im Faden eines Mitarbeiters", () => { const q = { text: "Hallo, wo ist der Treffpunkt?", von: N, woerter: W }; expect(satzAusNachricht({ ...q, mitarbeiter: N }).satz).toBe(`Mit wem fährt ${N}?`); expect(satzAusNachricht({ ...q, mitarbeiter: "" }).satz).toBe("wo ist der Treffpunkt?"); expect(satzAusNachricht(q).satz).toBe("wo ist der Treffpunkt?"); });
   it("was Wily nicht lesen konnte, ist keine Antwort für den Chat", () => { const q = { text: "Wo ist der Treffpunkt?" }, a = (text, weitere = []) => ergebnisText(q, { art: "antwort", text, weitere }); expect(a("Fahrgemeinschaften: noch nicht gelesen.", ["Die Quelle ist auf diesem Gerät noch nicht geladen. Öffne das Modul oder frage gleich noch einmal."])).toBe(null); expect(a("Das habe ich nicht sicher verstanden.")).toBe(null); expect(a("Der Wochenplan ist auf diesem Gerät noch nicht gelesen.")).toBe(null); expect(a("3 Nachrichten sind noch nicht gelesen.")).toEqual({ text: "3 Nachrichten sind noch nicht gelesen." }); });
+});
+
+describe("die Antwort an den Mitarbeiter : « du », und wer fährt, bleibt ungenannt", () => {
+  const N = "Linus Tannreich", d = (t) => duStattName(t, N), a = (text, weitere = [], q = {}) => ergebnisText({ text: "Wo ist der Treffpunkt?", mitarbeiter: N, personen: W.personen, ...q }, { art: "antwort", text, weitere });
+  it("die Sätze, wie Wily sie sagt", () => { for (const [t, s] of [[`${N} ist am Montag, 28.12.2026 in Musterstadt Gbf, 07:00–15:00.`, "Du bist am Montag, 28.12.2026 in Musterstadt Gbf, 07:00–15:00."], [`Montag, 28.12.2026: ${N} hat kein Fahrzeug.`, "Montag, 28.12.2026: Du hast kein Fahrzeug."], [`Samstag, 26.12.2026: Es ist keine Fahrt eingetragen für ${N}.`, "Samstag, 26.12.2026: Es ist keine Fahrt eingetragen für dich."], [`${N} arbeitet in der Zeit KW 53.`, "Du arbeitest in der Zeit KW 53."], [`${N} wohnt am 25.12.2026 in Haus Probe, Bett 1.`, "Du wohnst am 25.12.2026 in Haus Probe, Bett 1."], [`Montag, 28.12.2026, ${N}: Keine Schichten.`, "Montag, 28.12.2026: Keine Schichten."]]) expect(d(t)).toBe(s); });
+  it("nicht sicher : der Name bleibt", () => { for (const t of [`${N}, KW 52, bis gestern 30 Stunden`, `${N} ist da und hat frei.`, `Heute arbeitet ${N} nicht.`, "Es ist keine Fahrt eingetragen."]) expect(d(t)).toBe(t); });
+  it("ein Kollege fährt : Zeit und Treffpunkt ja, sein Name nein", () => {
+    expect(a(`Samstag, 26.12.2026: ${N} fährt um 06:00 Uhr mit Bruno Probst-Probe nach Testdorf BÜ.`, ["Treffpunkt: Lager Musterstadt"])).toEqual({ text: "Samstag, 26.12.2026: Du fährst um 06:00 Uhr mit jemandem aus dem Team nach Testdorf BÜ.\nTreffpunkt: Lager Musterstadt" });
+    expect(a(`${N} fährt selbst nach Testdorf BÜ.`, ["Treffpunkt: Lager", "Dabei: Bruno Probst-Probe"])).toEqual({ text: "Du fährst selbst nach Testdorf BÜ.\nTreffpunkt: Lager" });
+    expect(a("Bruno Probst-Probe fährt mit Dario Beispiel nach Testdorf BÜ.", ["Treffpunkt: Lager"])).toEqual({ fremd: true }); expect(ohneFahrer("Bruno Probst-Probe fährt mit Dario Beispiel nach X.", N, W.personen)).toContain("Dario");
+  });
+  it("« Alle Mitarbeiter » und das Büro : kein « du », kein Fahrer", () => { const t = `${N} fährt um 06:00 Uhr mit Bruno Probst-Probe nach Testdorf BÜ.`; expect(a(t, [], { mitarbeiter: "" })).toEqual({ fremd: true }); expect(a(t, [], { mitarbeiter: undefined })).toEqual({ text: t }); });
 });

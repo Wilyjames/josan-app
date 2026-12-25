@@ -5,7 +5,7 @@
 //   · tagKommtMit : ein Leser hat den Satz neu geschrieben und den einen gesagten Tag vergessen oder « heute » daraus gemacht : der Tag kommt wieder hinein.
 //  Nie wird ein Tag erfunden : ohne Tag im Satz, mit zwei Tagen oder mit einem Zeitraum bleibt alles, wie es ist.
 // ============================================================
-import { euroGesagt } from "../../../lib/format.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { tagAusgesprochen } from "../../../lib/assistent/tagesFrage1225.js"; import { txt, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { zahlwort } from "./klartextWorte.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js";
+import { euroGesagt } from "../../../lib/format.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { tagAusgesprochen } from "../../../lib/assistent/tagesFrage1225.js"; import { txt, alsMuster, namensWorte, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { zahlwort } from "./klartextWorte.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js";
 
 const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
 const zwei = (n) => String(n).padStart(2, "0"), de = (iso) => iso.split("-").reverse().join("."), letzter = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
@@ -52,7 +52,7 @@ function fast(a, b) { if (Math.abs(a.length - b.length) > 1) return false; let i
 /** « probe heim strecke » : das Diktat trennt den Namen einer Baustelle ; ein Wort des Namens, das nur zerteilt im Satz steht, wird wieder eins (S2 25.12, Z0 b19 : « Probe » wurde zur Person Probst-Probe). */
 function ortZusammen(s, orte) {
   const da = new Set((s.toLowerCase().match(/\p{L}+/gu) || [])); let neu = s;
-  for (const o of new Set(orte.flatMap((x) => x.split(/[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) neu = neu.replace(new RegExp(`(^|[^\\p{L}])(${[...o].map((c) => c.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("\\s?")})(?!\\p{L})`, "iu"), (m, v, w) => { const t = w.split(/\s+/u); return t.length > 1 && t.length < 4 && t.every((x) => x.length > 2) ? `${v}${o}` : m; });   // auch in drei Teilen : « bei spiel hausen »
+  for (const o of new Set(orte.flatMap((x) => namensWorte(x, /[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) neu = neu.replace(new RegExp(`(^|[^\\p{L}])(${[...o].map((c) => c.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("\\s?")})(?!\\p{L})`, "iu"), (m, v, w) => { const t = w.split(/\s+/u); return t.length > 1 && t.length < 4 && t.every((x) => x.length > 2) ? `${v}${o}` : m; });   // auch in drei Teilen : « bei spiel hausen »
   return neu;
 }
 export function ortKlar(s0, welt) {

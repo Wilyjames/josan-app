@@ -1,5 +1,5 @@
 // « WILY DAMIT BEAUFTRAGEN » — DER WEG VOM CHAT ZUM FENSTER « WILY » (Lade.jsx). Nur im Speicher ; das Fenster meldet sich, solange es da ist (JosanTiroir.jsx) : ohne Fenster (Profil ohne Wily) gibt es den Eintrag im Chat nicht.
-import { ausChatAn } from "./schalter.js"; import { ichStattDu } from "./satz.js";
+import { ausChatAn } from "./schalter.js"; import { ichStattDu, duStattName, ohneFahrer } from "./satz.js";
 let frage = null, nr = 0, da = 0; const hoerer = new Set(), ruf = () => { for (const f of [...hoerer]) f(); };
 export const chatFrage = () => frage;
 export const chatFrageAbo = (f) => { hoerer.add(f); return () => { hoerer.delete(f); }; };
@@ -40,8 +40,8 @@ export function ergebnisText(q, letzte) {
   if (letzte.befehl) { if (letzte.stand !== "getan") return null; return GEHEIM.test(`${letzte.titel || ""} ${kurz}`) ? { geheim: true } : { text: `Erledigt: „${zitat}“` }; }
   if (letzte.art !== "antwort" || !letzte.text || /\?$/u.test(letzte.text)) return null; 
   const alle = Array.isArray(letzte.weitere) ? letzte.weitere : []; if ([letzte.text, ...alle].some((x) => UNGELESEN.test(x))) return null; if (GEHEIM.test([letzte.text, ...alle, kurz].join(" "))) return { geheim: true };
-  const fremd = fremde(q); if (fremd(letzte.text)) return { fremd: true };
+  const fremd = fremde(q), kopf = q.mitarbeiter ? ohneFahrer(letzte.text, q.mitarbeiter, q.personen) : letzte.text; if (fremd(kopf)) return { fremd: true };
   const w = alle.filter((x) => !fremd(x)); if (alle.length && !w.length) return { fremd: true };
   const zeigt = w.slice(0, w.length === ZEILEN + 1 ? w.length : ZEILEN), rest = w.length - zeigt.length;
-  const text = [letzte.text, ...zeigt, ...(rest ? [`… und ${rest} weitere Zeilen`] : [])].join("\n"), mein = q.ich ? ichStattDu(text) : text; return mein ? { text: mein } : null;   // `ich` : unter dem eigenen Namen, also « ich », nicht Wilys « du »
+  const text = [kopf, ...zeigt].map((x) => (q.mitarbeiter ? duStattName(x, q.mitarbeiter) : x)).concat( rest ? [`… und ${rest} weitere Zeilen`] : []).join("\n"), mein = q.ich ? ichStattDu(text) : text; return mein ? { text: mein } : null;   // `ich` : unter dem eigenen Namen, also « ich », nicht Wilys « du »
 }
