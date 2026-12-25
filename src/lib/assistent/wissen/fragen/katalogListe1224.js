@@ -16,6 +16,11 @@ const LIEST = [["person", /istPerson|leuteDer|f\.person/], ["baustelle", /istOrt
 const beispiel = (s) => themaSatz(s, { P: "Max Muster", F: "Bus 5", B: "Bahnhof Muster", K: "Kunde Muster", J: "Projekt Muster", H: "Haus Muster", M: "Handlampe" });
 /** Themen ohne Satz im Katalog : so fragt man sie. */
 const SO_FRAGT_MAN = {
+  "lohn-f23": ["Wie hoch ist der Nachtzuschlag in Prozent?", "Bei wem ist kein Stundensatz eingetragen?", "Wann hat Max Muster zuletzt mehr Geld bekommen?", "Hat noch jemand einen Stundensatz unter 16 Euro?", "Wie viele Tage Verpflegungspauschale je Mann?"],
+  "lohn-f24": ["Wer hat mehr als 48 Stunden in der letzten Woche gemacht?", "Passen bei Max Muster die gearbeiteten Stunden zu den geplanten?", "Wer hat an den Stunden von Max Muster etwas geändert?"],
+  "lohn-f25": ["Läuft bei Max Muster noch die Lohnfortzahlung oder zahlt schon die Krankenkasse?", "Wie viele Urlaubstage sind bei Max Muster im Dezember bezahlt?"],
+  "lohn-f26": ["Wie hoch ist der höchste Vorschuss dieses Jahr?"],
+  "lohn-f27": ["Zeig mir alle Abrechnungen von Max Muster dieses Jahr"],
   "frei-f1": ["Für welchen Kunden arbeiten wir morgen?", "Was hat Cleo Musterfeld diese Woche gemacht?"],
   "frei-f2": ["Welche Baustellen haben keinen Treffpunkt?", "Welche Schichten haben keine Uhrzeit?"],
   "frei-f3": ["Welche LN sind älter als zwei Wochen?", "Wer muss den LN von Musterstadt Gbf schicken?"],
@@ -44,9 +49,9 @@ const SO_FRAGT_MAN = {
   "nb-f14": ["Welche Daten fehlen?"],
   "nb-f16": ["Welche Lehren haben wir gezogen?"],
   "nb-f17": ["Welche Projekte sind fertig?"],
-  "unt-f18": ["Hat Haus Muster WLAN?", "Bis wann kann ich Haus Muster stornieren?", "Wie viele Zimmer hat Haus Muster?"],
-  "unt-f19": ["Wie viele Nächte hatten wir im November in Haus Muster?", "Wie gut ist Haus Muster ausgelastet?"],
-  "fg-f10": ["Welche Fahrt hat keinen Treffpunkt?", "Welche Fahrt geht morgen als erste los?", "Haben alle Fahrer bestätigt?"],
+  "unt-f18": ["Hat die Wohnung eine Waschmaschine?", "Ab wann kann man in das Haus rein?", "Wann war zuletzt Reinigung im Haus?", "Hat Haus Muster WLAN?", "Bis wann kann ich Haus Muster stornieren?", "Wie viele Zimmer hat Haus Muster?"],
+  "unt-f19": ["Wie war die Auslastung der Unterkünfte im letzten Quartal?", "Wie viele Nächte war Max Muster im November auswärts?", "Wie viele Nächte hatten wir im November in Haus Muster?", "Wie gut ist Haus Muster ausgelastet?"],
+  "fg-f10": ["Wer fährt morgen als Erster los?", "Welche Fahrt hat keinen Treffpunkt?", "Welche Fahrt geht morgen als erste los?", "Haben alle Fahrer bestätigt?"],
   "plan-f32": ["Wer kann morgen einspringen?"],
   "sm-f1": ["Welche Dossiers sind offen?"],
   "sm-f2": ["Welche Wörter kennst du?"],

@@ -14,7 +14,12 @@ beforeAll(async () => { Object.assign(K, KARTE); schalterLeserSetzen(() => K); a
 const DROLE = { qualitaet: "qm", projektmanagement: "projektmanager" };
 const EIGEN = { fuhrpark: /^fz-|^g:(fz_|fahrzeug|termin)/, material: /^mat-|^g:(mt_|ausgabe|rueckgabe)/, unterkunft: /^unt-|^unterkunft-buchen|^g:uk_/, fahrgemeinschaft: /^fg-|^fahrgem|^g:fg_|fg-a|besatzung/, kraftstoff: /^fuel-|^g:(kf_|tank|beleg)/, qualitaet: /^qm-|^g:(abweichung|massnahme)|qm-a/, projektmanagement: /^pro-|^nachtrag|^g:nachtrag|pro-a/ };
 /** MA-3 24.12 : plus rien ne reste. Trois « wer schuldet einen Beleg » nomment la personne (fuel-f2, la même liste) ; « kriegen wir den Auftrag gestemmt » sans nom d'Auftrag dit si des Leute sont frei (plan-f29, index.js) ; les trois autres sont réparées. */
-const AUCH = { "wer schuldet mir noch nen beleg": "fuel-f2", "wer hat seinen tankbon noch nicht abgegeben": "wissen:kraftstoff_belege", "von wem krieg ich noch quittungen": "fuel-f2", "die Probe GmbH will was im märz, kriegen wir den auftrag überhaupt gestemmt": "plan-f29" };
+const AUCH = { "wer schuldet mir noch nen beleg": "fuel-f2", "wer hat seinen tankbon noch nicht abgegeben": "wissen:kraftstoff_belege", "von wem krieg ich noch quittungen": "fuel-f2", "die Probe GmbH will was im märz, kriegen wir den auftrag überhaupt gestemmt": "plan-f29",
+  // A5 25.12 : S1 hat am 24.12. für diese Sätze eine genauere Antwort gebaut (themen1224.js), jede hier von Hand verglichen.
+  "was muss ich freigeben": "sm-f17", "wer is noch ohne auto": "fg-f2",   // S1 25.12 : die Tankanfragen und der Zwilling in einer Antwort
+  "steht noch irgendwo ein bus rum": "fz-f22", "welche fahrer haben noch kein auto": "fg-f2", "wer hat gestern getankt": "fuel-f20", "bester kunde nach aufträgen": "wi-f13", "größter kunde": "wi-f13", "sind wir über den stunden": "plan-f40", "was läuft demnächst aus an projekten": "pro-f21",
+  "braucht ben ne unterkunft": "unt-f3", "haben wir noch betten": "unt-f21", "is hotel billiger als sprit": "unt-f24", "entfernung haus beispiel gleis beispiel": "fg-f22", "wie weit is es vom haus muster zur baustelle": "fg-f22", "wie weit ises von Haus Beispiel zum Bahnhof Muster": "fg-f22", "wie weit isses vom Haus Muster bis zum Bahnhof Muster": "fg-f22",
+  "was kost die nacht im haus muster": "unt-f20", "was kostet die nacht im haus beispiel": "unt-f20", "was kostet uns das haus muster": "unt-f20", "was zahlen wir im monat für haus muster": "unt-f20", "wer wohnt alles im Haus Muster": "unt-f20", "wieviel plätze sind noch im haus muster": "unt-f20" };
 /** A4 (24.12.2026, 323363df47a) : diese sieben beantwortet kraftFragen1224.js aus der Quelle des Schirms, mit Betrag ; ihr eigener Test ist kraftstoff-fragen-1224. Nur sie. */
 const A4_KRAFT = new Set(["was haben wir diese woche vertankt", "wer verbraucht am meisten sprit", "was ham wir für diesel ausgegeben", "wer verbraucht den meisten sprit", "wie viel ham wir letzten monat für sprit ausgegeben", "Diesel wird ja immer teurer, was kostet uns das dieses Jahr bisher", "hat da einer zweimal am selben tag getankt oder sonst was verdächtiges"]);
 describe("chaque phrase trouve sa question ou son geste ; « x » reste à l'autre bureau", () => {
@@ -44,7 +49,7 @@ it("une question n'est jamais un ordre ; un ordre déjà écrit reste mot pour m
 });
 it("les autres profils ne changent pas ; un nom de la maison n'est jamais corrigé", () => {
   const w = { personen: ["Max Muster", "Nich Fahrzeuk"], baustellen: ["Gleis Beispiel"] };
-  for (const d of ["chefin", "master", "einsatzleiter", "lohn", "verwaltung", "teamleiter", "lnb", "statistiker", null]) for (const s of ["tüv caddy", "freie plätze", "was wird knapp"]) { expect(siebenFrage(s, w, d)).toBe(s); expect(schriftlich(s, w, d)).not.toMatch(/^⇢(?:fz-f3|fg-f5|unt-f2)/); }
+  for (const d of ["chefin", "master", "einsatzleiter", "lohn", "verwaltung", "teamleiter", "lnb", "statistiker", null]) for (const s of ["tüv caddy", "freie plätze", "was wird knapp"]) { expect(siebenFrage(s, w, d)).toBe(s); expect(schriftlich(s, w, d)).not.toMatch(s === "freie plätze" ? /^⇢(?:fz-f3|unt-f2)/ : /^⇢(?:fz-f3|fg-f5|unt-f2)/);   /* « freie plätze » : seit S1 (24.12.) die Plätze im Auto, für jeden */ }
   expect(O("chefin", "gib max den caddy")).toBe(null); expect(woerterKlar("is nich fahrzeuk da", w.personen)).toBe("ist nich fahrzeuk da");
   for (const s of ["wer hat morgen urlaub", "wie hoch ist mein lohn", "hat ben einen vorschuss bekommen"]) expect(siebenFrage(s, w, "material")).not.toMatch(/^⇢/);
 });

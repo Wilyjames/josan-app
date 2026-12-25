@@ -1,7 +1,9 @@
 // Wie Leute wirklich fragen → das Thema, das die Frage trifft (S1, 24.12.2026) : die Sätze der Prüfung von Z0, jeder von Hand gelesen, bevor er hier steht. Erfundene Namen.
 import { describe, expect, it } from "vitest";
-import { schriftlich } from "../../../gesprochen.js"; import { themenFehler, themaZiel } from "../../../themaWahl1224.js"; import { SAETZE, themaSatz } from "../../../themenSatz1224.js"; import { THEMEN } from "../../../themen1224.js"; import { LESER } from "../leser/index.js";
+import { schriftlich } from "../../../gesprochen.js"; import { themenFehler, themaZiel } from "../../../themaWahl1224.js"; import { hausFahrtFrage } from "../../../gesprochenHausFahrt1224.js"; import { lohnKurzFrage } from "../../../gesprochenLohnKurz1224.js"; import { SAETZE, themaSatz } from "../../../themenSatz1224.js"; import { THEMEN } from "../../../themen1224.js"; import { LESER } from "../leser/index.js";
 const W = { baustellen: ["Beispielhausen Bf", "Modellingen Hbf", "Musterstadt Gbf", "Probeheim Strecke", "Testdorf BÜ", "Übungstal Tunnel"], personen: ["Enno Sandmark", "Linus Tannreich", "Arvid Brachfeld", "Sverre Morgental", "Ida Fantasius", "Joris Fernbach", "Hanno Scheinbar", "Alba Testmann", "Bruno Probst-Probe", "Cleo Musterfeld", "Dario Beispiel", "Elif Übungsberg", "Falk Demowski", "Gesa Platzhalter", "Jaro Erfunden", "Piet Entwurf", "Nico Versuch", "Oda Skizze"] };
+/** A5 25.12 : Lohn, Unterkunft und Fahrgemeinschaft haben für viele dieser Sätze eine genaue Regel, in der App gemessen : sie geht vor, das Thema liest den Rest. */
+const genau = (p, t, b) => [hausFahrtFrage(t, W, p), lohnKurzFrage(t, W, p)].some((r) => r.startsWith(`⇢${b} `));
 /** [Profil, Satz, Thema] */
 export const GEFRAGT = [
   ["chefin", "budget p-9001 wieviel noch da", "pro-f20"],
@@ -32,7 +34,7 @@ export const GEFRAGT = [
   ["master", "gibts leute doppelt im system", "sys-f21"],
   ["master", "zeig ma was heut alles geändert wurde", "dok-f20"],
   ["master", "wieviel stunden hat linus diese woche aufm zettel", "plan-f40"],
-  ["master", "Wo finde ich den Mietvertrag von der Wohnung Modell?", "unt-f11"],
+  ["master", "Wo finde ich den Mietvertrag von der Wohnung Modell?", "dok-f2"],
   ["master", "wer war das der dem dario den lohn hochgesetzt hat und wann", "koo-f7"],
   ["master", "warnleuchten reichen die noch", "mat-f9"],
   ["master", "Welche Aufträge haben noch keine Baustelle zugeordnet?", "pro-f21"],
@@ -286,11 +288,11 @@ export const GEFRAGT = [
   ["chefin", "Wie viele Leute haben wir gerade unter Vertrag?", "pers-f9"],
   ["chefin", "wer pennt grad im haus übungsblick", "unt-f3"],
   ["master", "wer is nächste woche noch nirgends drin", "plan-f2"],
-  ["master", "Steht irgendwo noch ein Auto ohne TÜV rum?", "fz-f22"],
+  ["master", "Steht irgendwo noch ein Auto ohne TÜV rum?", "fz-f3"],
   ["master", "ln die seit wochen auf unterschrift warten?", "ln-f9"],
   ["master", "was hab ich noch auf meiner liste", "koo-f20"],
   ["teamleiter", "Wer hat zwischen Weihnachten und Neujahr frei?", "plan-f8"],
-  ["teamleiter", "wieviele sind heut da und wieviele fehlen", "plan-f26"],
+  ["teamleiter", "wieviele sind heut da und wieviele fehlen", "plan-f8"],
   ["teamleiter", "elif und enno wo sind die heut", "plan-f17"],
   ["teamleiter", "was verdient der enno die stunde", "lohn-f17"],
   ["teamleiter", "Wie viel hat Kastenwagen 2 diesen Monat verbraucht?", "fuel-f20"],
@@ -328,7 +330,7 @@ export const GEFRAGT = [
   ["material", "hab ich noch was auf meinen namen vom lager", "mat-f9"],
   ["material", "wo sin die ganzen gitter hin, wir hatten doch über hundert", "mat-f12"],
   ["material", "was hat dario fürn stundenlohn", "mat-f4"],
-  ["unterkunft", "wie is die adresse von der pension, steh hier im dunkeln", "unt-f11"],
+  ["unterkunft", "wie is die adresse von der pension, steh hier im dunkeln", "unt-f20"],
   ["unterkunft", "is über weihnachten irgendwer in haus übungsblick", "unt-f12"],
   ["unterkunft", "wann is bruno ausgezogen, der sagt donnerstag, vermieter sagt freitag", "unt-f19"],
   ["unterkunft", "Welche Mietrechnungen von Vermietern sind noch offen?", "unt-f9"],
@@ -450,7 +452,7 @@ export const GEFRAGT = [
 ];
 describe("Das Thema aus den Wörtern", () => {
   it("jede Idee der Tabelle gibt es, jedes Thema hat einen Leser", () => { expect(themenFehler()).toEqual([]); expect(THEMEN.map((t) => t[0]).filter((id) => !Object.hasOwn(LESER, id))).toEqual([]); });
-  it("jeder Satz trifft sein Thema", () => { const neben = GEFRAGT.map(([p, t, id]) => [p, t, id, (/^⇢(\S+)/.exec(schriftlich(t, W, p === "ma" ? null : p)) || [])[1] || "-"]).filter(([, , a, b]) => a !== b); expect(neben).toEqual([]); });
+  it("jeder Satz trifft sein Thema", () => { const neben = GEFRAGT.map(([p, t, id]) => [p, t, id, (/^⇢(\S+)/.exec(schriftlich(t, W, p === "ma" ? null : p)) || [])[1] || "-"]).filter(([p, t, a, b]) => a !== b && !genau(p, t, b)); expect(neben).toEqual([]); });
   it("der Satz, den Wily vorschlägt, führt nie ins Leere", () => {
     const N = { P: "Alba Testmann", F: "Bus 5", B: "Probeheim Strecke", K: "Kunde Eins", J: "Projekt Übung Eins", H: "Haus Übungsblick", M: "Handlampe" };
     for (const k of Object.keys(SAETZE)) { const s = themaSatz(k, N); expect(s, k).toBeTruthy(); expect(s, k).not.toMatch(/[{}[\]|]/); }

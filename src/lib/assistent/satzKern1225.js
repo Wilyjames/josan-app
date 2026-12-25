@@ -40,7 +40,7 @@ const NOMINAL = [
 const BEFEHLT = / (?:einplanen|eintragen|austragen|anlegen|erstellen|verschicken|schicken|senden|bestellen|zuweisen|krankmelden|stornieren|verschieben|freigeben|ablehnen|genehmigen|markieren|unterbringen|ausbuchen|tauschen|nehmen|geben|zurücksetzen|ersetzen|stellen|absagen|ändern|erhöhen|buchen|erfassen|löschen|kündigen)\s*[.!]?\s*$/iu;
 
 /** Ein Teil zwischen zwei Kommas, der nichts Sachliches sagt. */
-const leer = (teil, woerter) => { const p = phraseLesen(teil, woerter); return !p.dinge.size && !p.worte.some((w) => sachWort(w) || /\d/.test(w) || monatVon(w) || /^(?:heute|morgen|gestern|vorgestern|ubermorgen|woche|monat|jahr|quartal|sommer|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|nachts?|nachste\w*|letzte\w*|monaten|jahren|tagen|wochen)$/.test(w)); };
+const leer = (teil, woerter) => { if (/^\s*(?:obwohl|außer|ausser|sondern|trotz|ohne|falls)\b/iu.test(teil)) return false; const p = phraseLesen(teil, woerter); return !p.dinge.size && !p.worte.some((w) => sachWort(w) || /\d/.test(w) || monatVon(w) || /^(?:heute|morgen|gestern|vorgestern|ubermorgen|woche|monat|jahr|quartal|sommer|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|nachts?|nachste\w*|letzte\w*|monaten|jahren|tagen|wochen)$/.test(w)); };
 const FRAGEWORT = /\b(?:wer|was|wie|wieviele?|wo|wann|wem|wen|wessen|warum|wieso|welche\w*|ob)\b|^(?:hat|haben|ist|sind|kann|können|gibt|muss|darf|war|wurde|läuft|passt|reicht|stimmt) /iu;
 
 /** Die Frage ohne das Drumherum. */
