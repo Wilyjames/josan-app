@@ -6,7 +6,7 @@
 // ============================================================
 import { normSd } from "../../lib/lohn.js"; import { buildGeld, normFin } from "../../lib/geld.js"; import { isoDay } from "../../lib/dates.js"; import { clean } from "../../lib/format.js";
 import { ERLOES_SCHICHT_KEY, schichtRechnungKarte } from "../ln/erloesSchicht.js"; import { KOSTEN_TUEREN, oder } from "./baustellenKosten1222.js";
-import { firmenErgebnisse, kostenPostenAus } from "./firmenkosten.js"; import { periodenFenster, kostenInventar, kostenPositionLabel } from "./logic.js"; import { istSeau } from "./lohnkosten.js";
+import { firmenErgebnisse, kostenPostenAus } from "./firmenkosten.js"; import { periodenFenster, kostenInventar, kostenPositionLabel } from "./logic.js"; import { istSeau, freiOrt } from "./lohnkosten.js";
 
 export const KLEINE_GRUPPE = 3;
 const rund = (x) => Math.round((+x || 0) * 100) / 100, tag = (e) => (e && e.date ? isoDay(new Date(e.date)) : "");
@@ -26,7 +26,7 @@ export function wochenAnteil({ monate, einsaetze, netBy = {}, von, bis }) {
   for (const mk of M) {
     const a = monate && monate[mk]; if (!a) return null; const ganz = new Map(), teil = new Map(); let alles = 0, hier = 0;
     for (const e of einsaetze || []) { const t = tag(e), h = +netBy[e.id] || 0; if (t.slice(0, 7) !== mk || !(h > 0) || (e.wirk && e.wirk.zaehlt === false)) continue; const b = clean(e.baustelle), da = t >= von && t <= bis; ganz.set(b, (ganz.get(b) || 0) + h); alles += h; if (da) { teil.set(b, (teil.get(b) || 0) + h); hier += h; } }
-    for (const [b, cent] of Object.entries(a)) { if (!Number.isFinite(cent)) continue; const q = istSeau(b) ? (alles ? hier / alles : 0) : ganz.get(b) ? (teil.get(b) || 0) / ganz.get(b) : 0; if (q) out[b] = Math.round((out[b] || 0) + cent * q); }
+    for (const [b, cent] of Object.entries(a)) { if (!Number.isFinite(cent)) continue; const o = freiOrt(b) || b, q = istSeau(b) ? (alles ? hier / alles : 0) : ganz.get(o) ? (teil.get(o) || 0) / ganz.get(o) : 0; if (q) out[b] = Math.round((out[b] || 0) + cent * q); }
   }
   return out;
 }

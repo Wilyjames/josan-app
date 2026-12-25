@@ -102,6 +102,7 @@ describe('planspielFassung · direkt · Ordnung und Zahlen der Fälle', () => {
   it('ohne vollständigen Plan sagt die Lage es, und nicht „12 möglich“; mehr als der Fall rettet kein Schritt', () => {
     const b = lageBauer({ jetzt: Date.UTC(2026, 11, 23, 7), heute: '2026-12-23', sonntag: '2026-12-27' }), er = { geprueft: 24, moeglich: 12, personen: [{ person: 'Max', personId: 'm', stand: 'möglich', gruende: [] }] }
     const l = b({ sorte: 'Stelle unbesetzt', titel: 'T', ersatz: er, optionen: [] }); expect(l.versucht).toBe('24 Personen geprüft, kein vollständiger Plan gefunden.'); expect(l.tun).toBe('Ersatz selbst suchen: Der Rechner findet keinen vollständigen Plan. 12 Personen dürften einspringen, das Team wird damit aber nicht vollständig')
+    const e1 = b({ sorte: 'Stelle unbesetzt', titel: 'T', offeneStellen: 1, ersatz: er, optionen: [] }); expect(e1.versucht).toBe('24 Personen geprüft, 12 möglich.'); expect(e1.tun).toBe('Ersatz auswählen: Es fehlt 1 Person, 12 Personen dürften einspringen'); expect(b({ sorte: 'Stelle unbesetzt', titel: 'T', offeneStellen: 2, ersatz: er, optionen: [] }).tun).toBe('Ersatz auswählen: Es fehlen 2 Personen, 12 Personen dürften einspringen')
     expect(b({ sorte: 'Zusage abgelehnt', titel: 'T', stunden: 8, ersatz: er, optionen: [{ gerettet: 22.5, schritte: [{ personId: 'm' }] }] }).tun).toBe('Ersatz anfragen: Max, nichts steht dagegen')
   })
   it('der Antrag zählt nur die Schichten seiner Tage; außerhalb der Woche ist nichts betroffen', async () => {

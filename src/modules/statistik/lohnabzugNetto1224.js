@@ -49,7 +49,7 @@ export function lohnabzugPositionen(abzuege, positionen = [], kfzKosten = [], ma
     const b = a && ARTEN[a.art] && brutto.get(a.ereignisId); if (!b) return [];
     const ct = Math.min(cent(a.betrag), b.ct); if (!(ct > 0)) return []; b.ct -= ct;
     return [{ id: `lohnabzug:${a.ereignisId}:${a.art}`, kategorie: b.p.kategorie, kategorieFrei: b.p.kategorieFrei || null, bezeichnung: `Vom Lohn einbehalten: ${b.p.bezeichnung}`, betrag: -ct / 100, datum: a.tag || b.p.datum,
-      baustelle: b.p.baustelle || null, fahrzeugId: b.p.fahrzeugId || null, ...(b.p.verteilungsregel ? { verteilungsregel: b.p.verteilungsregel } : {}), quelle: a.art === "material_verlust" ? MATERIAL_LOHNABZUG_QUELLE : LOHNABZUG_QUELLE, quelleId: a.ereignisId, brutto: brutto0.get(a.ereignisId) / 100, erstelltRolle: a.art === "material_verlust" ? "material" : "fuhrpark", eigen: false, abgeleitet: true }];
+      baustelle: b.p.baustelle || null, fahrzeugId: b.p.fahrzeugId || null, ...(b.p.zuordnung ? { zuordnung: b.p.zuordnung } : {}), folgt: b.p.id, ...(/^\d{4}-\d{2}/.test(String(b.p.datum || "")) ? { anteilMonat: String(b.p.datum).slice(0, 7) } : {}), ...(b.p.verteilungsregel ? { verteilungsregel: b.p.verteilungsregel } : {}), quelle: a.art === "material_verlust" ? MATERIAL_LOHNABZUG_QUELLE : LOHNABZUG_QUELLE, quelleId: a.ereignisId, brutto: brutto0.get(a.ereignisId) / 100, erstelltRolle: a.art === "material_verlust" ? "material" : "fuhrpark", eigen: false, abgeleitet: true }];
   });
 }
 
