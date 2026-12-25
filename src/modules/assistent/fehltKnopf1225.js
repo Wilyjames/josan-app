@@ -4,7 +4,7 @@
 //  Ein Knopf trägt den GANZEN Satz mit dem Wert darin. Jeder Satz wird vorher wie ein getippter gelesen (`lies`) : steht nur da, wenn die Karte damit
 //  weiterkommt. Hier wird nichts geschrieben ; nach dem Knopf kommt dieselbe Karte mit ihrem einen « Ja ».
 // ============================================================
-import { euroGesagt } from "../../lib/format.js";
+import { eigeneMeldung } from "./voll1224/aufgabeWahl1225.js"; import { euroGesagt } from "../../lib/format.js";
 import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek } from "../../lib/dates.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { BEGINN, EIGEN, FRAGT, korrigiert } from "./korrektur1224.js"; import { notfallStufe } from "./notfall1225.js"; import { fehltWort } from "../../lib/assistent/auftragAusSatz.js";
 
@@ -113,7 +113,7 @@ export function wartetAufAngabe(x) { const b = x && x.befehl; return !!b && x.st
 const keineAdresse = (b, s) => /neue Adresse/u.test(haltText(b)) && !/\d|stra(?:ß|ss)e|str\.|weg\b|platz|allee|gasse|ufer|bahnhof|hof\b|ring\b|damm\b/iu.test(s);
 export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
   if (/(?:^|\s)ich\s+bestätige(?!\p{L})|^(?:ja|jo|ok|okay|passt)[\s,]+(?!(?:weil|wegen|denn|am|um|ab|bis|für|in|mit)(?!\p{L}))\S+(?:\s+\S+){2,}/iu.test(txt(q))) return false;   // MA-1 25.12 (S5) : « ja, den Montag nehme ich » wurde der Grund einer Absage
-  if (/^(?:hier\s+|uns\s+|mir\s+)?(?:fehlt\s+)?(?:das\s+)?material(?:\s+fehlt)?[\s.!]*$/iu.test(txt(q)) && !/material|problem/iu.test(txt(x && x.befehl && x.befehl.titel))) return false;   // A5 25.12 : « material fehlt » ist kein Grund für den Tausch
+  if (eigeneMeldung(q, x)) return false;   // A5 25.12 : « material fehlt » ist kein Grund für den Tausch
   const s = txt(q); if (!wartetAufAngabe(x) || !s || s.length > 400 || KLEINES.test(s) || FRAGT.test(s) || EIGEN.test(s) || (BEGINN.exec(s) || [""])[0] || notfallStufe(s) || /^schreib\S*\s/iu.test(s)) return false;
   if (keineAdresse(x.befehl, s) || korrigiert(s, x, { welt })) return false;   // diesen Weg kennt korrektur1224.js schon
   return !(ordre && ordre(s));

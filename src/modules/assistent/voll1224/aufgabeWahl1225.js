@@ -15,6 +15,8 @@ export function aufgabeTag(titel, bisher, jetzt) {
 }
 const TAUSCH = /^(?:hallo[,\s]+|bitte\s+)?(?:ich|wir)\s+(?:will|wollen|möchte\p{L}*|würde\p{L}*|muss|müssen)\s+(?:gern\p{L}*\s+|bitte\s+|mal\s+)*tauschen(?:\s+(mit\s+\p{L}[\p{L}\s-]{1,40}))?[\s.!]*$/iu;
 const KEIN_DING = /\?|^(?:ja|nein|nee|ok|okay|danke|stopp?|halt|abbrechen|zurück|hilfe|wer|was|wann|wo|wie|warum|ich|wir|er|sie|es|mein\p{L}*|morgen|heute|gestern|kein\p{L}*|nicht)(?!\p{L})/iu;
+/** « material fehlt » neben der Karte zum Tausch : ein Problem, kein Grund. */
+export const eigeneMeldung = (q, x) => /^(?:hier\s+|uns\s+|mir\s+)?(?:fehlt\s+)?(?:das\s+)?material(?:\s+fehlt)?[\s.!]*$/iu.test(txt(q)) && !/material|problem/iu.test(txt(x && x.befehl && x.befehl.titel));
 /** Der Satz, der gemeint ist, oder null. `x` : der letzte Eintrag im Gespräch. */
 export function maAngabe(roh, x) {
   const q = txt(roh), m = TAUSCH.exec(q); if (m) return { satz: `Ich möchte meine Schicht tauschen${m[1] ? ` ${txt(m[1])}` : ""}` };
