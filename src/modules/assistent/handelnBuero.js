@@ -12,7 +12,7 @@ import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { vollBefehl } from "../../lib/assistent/wissen/vollHandeln.js";
-import { ansichtenVon, DROLE_LABEL } from "../../lib/roles.js"; import { planDarf, planFremdWort } from "./voll1224/planRecht1225.js";
+import { ansichtenVon, DROLE_LABEL } from "../../lib/roles.js"; import { planDarf } from "./voll1224/planRecht1225.js";
 import { satzAufDeutsch, maSatzAufDeutsch } from "../../lib/assistent/handelnSprachen.js"; import { FAHRZEUG_GEBEN, fahrzeugGeben, werIstNeu } from "./handelnRessourcen.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../lib/assistent/fahrzeugImSatz.js";
 import { isoDay, dayDate, berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js"; import { planSatz } from "../../lib/planung/planSatz.js";
@@ -287,7 +287,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
   if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
   const satz = ohneSchlusspunkt(datumZahlen(d ? d.satz : roh)); if (ICH.test(satz)) return null; const was = planWas(satz) || (bedarfSatz(satz, welt) ? "Baustelle planen" : null); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
-  const hand = was || planDarf(kontext) ? null : planHand(satz, welt) || (GESTEN.some((g) => g.id !== "fz_tausch" && g.re.test(satz) && (!g.passt || g.passt(satz, welt, kontext))) ? null : planFremdWort(satz, { welt, jetzt }));   // S1 24.12 : « Plane Max … », « Tausche … » demandaient d'abord des détails à qui n'écrit pas le plan
+  const hand = was || planDarf(kontext) ? null : planHand(satz, welt);   // S1 24.12 : « Plane Max … », « Tausche … » demandaient d'abord des détails à qui n'écrit pas le plan
   if (hand) return planFremd(hand, satz);
   if (was) {
     if (!planDarf(kontext)) {   // un ordre du plan chez qui ne l'écrit pas : Wily dit qui le fait et propose de le lui donner (S2 24.12 ; avant, un écran s'ouvrait sans un mot)
