@@ -15,6 +15,8 @@ html.dos #fenster .paar .haupt{background:var(--jo-tat);color:var(--jo-auf-tat)}
 html.dos #fenster .paar .neben{border-color:transparent;background:var(--jo-hauch);color:var(--jo-text)}
 html.dos #fenster .paar .neben:hover{color:var(--jo-tinte)}
 @media(min-width:951px){html.dos #fenster{padding:32px 32px 24px}}
+/* LOTS-VILLE 25.12: Der Titel klebt am Rand, nicht 32px darunter: Sonst liefen Zeilen beim Rollen über ihm durch */
+@media(min-width:951px){html.dos #fenster>.fkopf{top:-32px}}
 @media(max-width:740px){html.dos #fenster.feuille{border-radius:var(--jo-r-karte) var(--jo-r-karte) 0 0}}
 html.dos #fenster .pl button{box-shadow:none}html.dos #fenster#fenster .pl button::before{display:none}
 html.dos #fenster .lz{border:0;box-shadow:none}
