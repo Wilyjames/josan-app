@@ -91,3 +91,9 @@ describe("abgerechnet, abrechnen, Kontrollen und das Schwarze Brett (S1, 25.12.)
     expect(kartenLuecke(["Max Muster vom 24.12.2026 bis 25.12.2026 krankmelden (Bereich Urlaub und Krankheit)"], b, { jetzt: new Date("2026-12-24T09:00:00Z") })).toBeNull();
   });
 });
+it("die Lohnkosten eines Monats kommen aus dem Lohn, wer schon woanders steht wird verschoben", () => {
+  expect(freieFrage("Personalkosten Oktober 2026", W, "chefin", true)).toBe("⇢lohn-f14 Was waren die Lohnkosten im Oktober 2026?"); expect(freieFrage("Lohnkosten letzten Monat", W, "chefin", true)).toContain("Lohnkosten letzten Monat"); expect(freieFrage("Lohnkosten Dezember im Vergleich zum Umsatz", W, "chefin", true) || "").not.toMatch(/Was waren die Lohnkosten/u);
+  const b = { titel: "Im Plan einplanen", auftrag: { id: "plan-schreiben", schritte: [] }, entwurf: { zeilen: [["Person", "Max Muster"], ["Baustelle", "Musterstadt Gbf"], ["Mo 28.12.2026", "07:00-15:00, kommt von Testdorf BÜ"]] } }, o = { jetzt: new Date("2026-12-24T09:00:00Z") };
+  expect(kartenLuecke(["Verschieb Max Muster am 28.12.2026 nach Musterstadt Gbf", "Max Muster am Montag, 28.12.2026, auf der Baustelle Musterstadt Gbf einplanen"], b, o)).toBeNull();
+  expect(kartenLuecke(["Verschieb Max Muster am 28.12.2026 nach Musterstadt Gbf"], { ...b, entwurf: { zeilen: [["Person", "Max Muster"], ["Baustelle", "Musterstadt Gbf"], ["Mo 28.12.2026", "150 SA"]] } }, o)).not.toBeNull();
+});
