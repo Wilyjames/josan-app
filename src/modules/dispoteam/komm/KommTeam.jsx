@@ -864,7 +864,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
         const b = !!best && darfBestaetigungVerlangen(g0), z = zitat && zitat.id ? zitat.id : null, d = gruppeDringendOk(g0) && !!dringend;
         await anhangMit("gruppe:" + gId, id, { text: t, ...(z ? { zitat: z } : {}), ...(b ? { bestaetigung: true } : {}), ...(d ? { dringend: true } : {}) }, datei, () => gruppenServer.senden(gId, id, t, b, z, d));
         gSendeId.current.id = null; await gOeffnen(gId); await gLaden();
-      }, "Nicht gesendet");
+      }, "Nicht gesendet");   // Datei in einer Gruppe
       return mit(async () => { if (wartenKann()) { const g0 = gOffen && gOffen.id === gId ? gOffen : null, w = await kanalWarten.sendenOderWarten({ id: stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend], neueGruppenNachrichtId), art: "gruppe", gruppe: gId, text: t, bestaetigung: (!!best && darfBestaetigungVerlangen(g0)) || null, zitat: zitat && zitat.id ? zitat.id : null, dringend: (gruppeDringendOk(g0) && !!dringend) || null, am: new Date().toISOString() }, { frist: wartenMs }); if (w && w.wartet) { gSendeId.current.id = null; return; } } else await gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null), zitat && zitat.id ? zitat.id : null, gruppeDringendOk(gOffen && gOffen.id === gId ? gOffen : null) && !!dringend); gSendeId.current.id = null; await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
     }
     if (!kollege) return false;

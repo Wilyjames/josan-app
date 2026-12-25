@@ -41,9 +41,9 @@ async function ueberdeckung(mitFussleiste) {
 
 describe("X3b · à 390×844, la barre collante de l'Aufgabe ne recouvre jamais son formulaire", () => {
   for (const fuss of [false, true]) {
-    it(`défilement complet${fuss ? " avec la barre mobile fixe" : ""} : 0 recouvrement, barre toujours collante`, async () => {
+    it(`défilement complet${fuss ? " avec la barre mobile fixe" : ""} : 0 recouvrement, la barre reste à sa place`, async () => {
       const m = await ueberdeckung(fuss);
-      expect(m.pos).toBe("sticky");
+      expect(m.pos).toBe("static");   // 25.12. (160fefecb72) : am Telefon klebt die Leiste nicht mehr, sie deckte die Aufgabe zu
       expect(m.treffer).toEqual([]);
     }, 30000);
   }

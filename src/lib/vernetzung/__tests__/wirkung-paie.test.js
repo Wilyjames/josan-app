@@ -83,11 +83,13 @@ describe("LOT 54 · ② plafonds", () => {
       const d = gesteDeckel(g); n[d] += 1;
       expect(g.deckelGrund, g.id).toBeTruthy();
       if (d === 4) expect([LOHN_GRUENDE.LESEN, LOHN_TEXT.allein], g.id).toContain(g.deckelGrund);
-      if (d === 3) expect(g.deckelGrund, g.id).toBe(LOHN_GRUENDE.GELD);
+      if (d === 3) expect(g.deckelGrund, g.id).toBe(g.vierAugen ? LOHN_GRUENDE.VIER : LOHN_GRUENDE.GELD);
+      if (d === 4) expect(!!g.ausfuehren && !!g.rueckgaengig, g.id).toBe(true);
+      if (/lexoffice|datev/i.test(g.id)) expect(d, g.id).toBeLessThan(4);
       if (g.ausfuehren && g.deckelGrund === LOHN_GRUENDE.GELD) expect(d, g.id).toBe(3);
     }
-    expect(n).toEqual({ 1: 56, 2: 84, 3: 29, 4: 8 });   // 25.12. : sept pas de six Abläufe (« Vorschuss abziehen » deux fois) vont à 4, si quelqu'un pose 4 exprès
-    expect(gesteDeckel(gesteVon("lo.DL.lohn.freigabe.freigeben") || LOHN_GESTEN.find((g) => g.id === "lo.DL.lohn.freigabe.freigeben"))).toBe(3);
+    expect(n).toEqual({ 1: 56, 2: 84, 3: 20, 4: 17 });   // 25.12. (ordre du Chef) : tout pas de paie qui se défait va à 4, si quelqu'un pose 4 exprès ; sans retour, et la seconde paire d'yeux : 3
+    expect(gesteDeckel(gesteVon("lo.DL.lohn.freigabe.freigeben") || LOHN_GESTEN.find((g) => g.id === "lo.DL.lohn.freigabe.freigeben"))).toBe(4);
   });
 });
 
@@ -113,7 +115,7 @@ describe("LOT 54 · ③ les portes existantes", () => {
       const g = gesteVon(id); const e = g.entwurf(ctx);
       const erg = await g.ausfuehren(e, NACH_JA); expect(letzter()[0], id).toBe(hin);
       await g.rueckgaengig(e, NACH_JA, erg); expect(letzter()[0], id).toBe(zurueck);
-      expect(gesteDeckel(g), id).toBe(g.worauf ? 4 : 3);   // ce que le Zwilling prépare lui-même et sait défaire : jusqu'à 4, posé exprès ; le reste de l'argent : « nach Ja »
+      expect(gesteDeckel(g), id).toBe(g.vierAugen ? 3 : 4);   // Rückgängig présent : jusqu'à 4, posé exprès ; la seconde paire d'yeux reste une personne
     }
     expect(R.rufe.find((r) => r[0] === "lohn.freigeben")[1]).toMatchObject({ monat: "2026-11", lohnRes: { monat: "2026-11" }, stammdaten: { mitarbeiter: [] } });   // sans le mois, la Sperre « ohne Stundensatz » se tait
     const azk = R.rufe.find((r) => r[0] === "azk.zuruecknehmen");

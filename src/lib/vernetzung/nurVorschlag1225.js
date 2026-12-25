@@ -1,6 +1,6 @@
 // ============================================================
-//  FONCTIONS-1 · 25.12.2026 — PLANUNG UND LOHN: IMMER EIN VORSCHLAG, NIE ALLEIN (ordre du Chef, 25.12., 13:18 et 13:30).
-//  Le jumeau de zwilling_nur_vorschlag (20261224019800, 20261224019900, 20261224020300 : matériel déjà prévu, location, fiche de maison et réglages → le métier), clé planung:nur_einsatzleitung_1225 : le serveur borne ces Abläufe à 3.
+//  FONCTIONS-1 · 25.12.2026 — PLANUNG UND LOHN: STANDARD IST EIN VORSCHLAG (ordre du Chef, 25.12., 13:18 ; précisé vers 14:55 : tout se règle, automatique compris).
+//  Le jumeau de zwilling_nur_vorschlag (20261224019800, 20261224019900, 20261224020300 : matériel déjà prévu, location, fiche de maison et réglages → le métier), clé planung:nur_einsatzleitung_1225 : le serveur arrête ces Abläufe à 3 tant que personne n'a réglé 4 exprès (20261224020700).
 //  Sans lui, l'app demandait encore le niveau 4 du Bereich, le serveur refusait, et la proposition ne se montrait nulle part.
 //  Les deux listes sont celles des migrations, mot pour mot (banc : __tests__/nur-vorschlag-1225.test.js). PUR.
 // ============================================================
@@ -8,7 +8,7 @@ import { schalterAn } from "../schalterKarte.js"; import { PLANUNG_NUR } from ".
 
 export const NUR_EINSATZLEITUNG_SCHALTER = PLANUNG_NUR;
 export const nurVorschlagAn = (lies = schalterAn) => { try { return lies(NUR_EINSATZLEITUNG_SCHALTER) === true; } catch { return false; } };
-/** Planification : le Ja vient de l'Einsatzleitung. */
+/** Planification : le Ja vient du métier ou de l'Einsatzleitung (20261224020800). */
 export const PLANUNG = Object.freeze([
   "D1.app.abwesenheitAbgleich", "D1.app.aenderungUebertragen", "D1.app.assistentPlan", "D1.app.baustelleLoeschen", "D1.app.einsatzplanungEntfernen", "D1.app.ersatzKette", "D1.app.excelImport",
   "D1.app.kastenAusstatten", "D1.app.kastenDuplizieren", "D1.app.kontingentFreigabe", "D1.app.laufendeWoche", "D1.app.materialPlanen", "D1.app.materialWoche", "D1.app.mitAutoPlanen",
