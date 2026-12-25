@@ -67,6 +67,8 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   const S0 = vor0.S0 || schichtenLesen(alt.welt, { geplant });
   const weltDanach = fahrerSetzen(stoerungAnwenden(A.welt, A.stoerung), stand1);
   const S1 = schichtenLesen(weltDanach, { geplant });
+  // la règle de la maison vaut aussi pour l'auto : une Schicht déjà partie finit avec lui, TÜV ou panne valent pour les suivantes (25.12.2026, beweis-wirkung.mjs)
+  if (Number.isInteger(E.jetzt)) for (const [id, s] of S1) if (s.segment.von < jetzt && !vorbei(s) && S0.has(id) && s.gruende.length && s.gruende.every((g) => g.bedingung === "fahrzeug") && !S0.get(id).gruende.length) S1.set(id, S0.get(id));
   // ce que la personne laisse : les places perdues par l'événement
   const nochDa = new Set(liste(weltDanach.personal.zuteilungen).map((z) => `${z.engagementId}|${z.ressourceId}|${z.rolle}`));
   const verloren = liste(alt.welt.personal.zuteilungen).filter((z) => !A.weg.has(z.engagementId) && (!nochDa.has(`${z.engagementId}|${z.ressourceId}|${z.rolle}`)

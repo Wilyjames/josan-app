@@ -187,13 +187,13 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const einsatzBis = wochen.filter((x) => x.zustand === "vergeben").map((x) => x.tag).pop() || null, jetztFs = jetzt && FS && istObj(FS[jetzt]) ? tagAus(FS[jetzt].gueltigBis) : null;
     const mitten = jetzt && tag && einsatzBis && fs === true && jetztFs && jetztFs >= tag && jetztFs < einsatzBis ? plusTage(jetztFs, 1) : null, tuevMitten = einsatzBis && tuev && !tuevWeg && tuev < einsatzBis;
 
-    let stufe, zustand, grund, frist = tuev, wer = "Fuhrpark";
+    let stufe, zustand, grund, frist = tuev, wer = "Fuhrpark";   // die Frist gehört zum Grund : fehlt der Führerschein oder die Versicherung, zählt heute, nicht das TÜV-Datum
     if (st === "stillgelegt") { stufe = "stillgelegt"; zustand = jetzt ? "offen" : "ohne"; grund = jetzt ? "Das Fahrzeug ist stillgelegt, hat aber noch einen Fahrer." : "Das Fahrzeug ist stillgelegt."; frist = null; }
     else if (tuevWeg) { stufe = "pruefen"; zustand = "blockiert"; grund = `Der TÜV ist seit ${datumDe(tuev)} abgelaufen, das Fahrzeug darf nicht fahren.`; }
     else if (st === "werkstatt") { stufe = "werkstatt"; zustand = "blockiert"; grund = `Das Fahrzeug ist in der Werkstatt${jetzt ? ` und fehlt ${nameVon(jetzt)}` : ""}.`; frist = null; }
-    else if (fs === "blockiert") { stufe = "pruefen"; zustand = "blockiert"; grund = `Der Führerschein von ${nameVon(jetzt)} ist abgelaufen.`; }
-    else if (fs === false) { stufe = "pruefen"; zustand = "blockiert"; grund = `Für ${nameVon(jetzt)} ist kein Führerschein eingetragen.`; }
-    else if (versichert === false) { stufe = "pruefen"; zustand = "blockiert"; grund = "Die eingetragene Versicherung läuft nicht mehr."; }
+    else if (fs === "blockiert") { stufe = "pruefen"; zustand = "blockiert"; frist = tag; grund = `Der Führerschein von ${nameVon(jetzt)} ist abgelaufen.`; }
+    else if (fs === false) { stufe = "pruefen"; zustand = "blockiert"; frist = tag; grund = `Für ${nameVon(jetzt)} ist kein Führerschein eingetragen.`; }
+    else if (versichert === false) { stufe = "pruefen"; zustand = "blockiert"; frist = jetzt ? tag : police.map((v) => tagAus(v.bis)).filter((t) => t && t < tag).sort().pop() || tag; grund = "Die eingetragene Versicherung läuft nicht mehr."; }
     else if (mitten) { stufe = "pruefen"; zustand = "blockiert"; frist = plusTage(mitten, -1); grund = `Der Führerschein von ${nameVon(jetzt)} läuft während des Einsatzes ab: ab ${datumDe(mitten)} darf nicht mehr gefahren werden, das Fahrzeug ist bis ${datumDe(einsatzBis)} vergeben.`; }
     else if (tuevMitten) { stufe = "pruefen"; zustand = "blockiert"; grund = `Der TÜV endet am ${datumDe(tuev)}, das Fahrzeug ist aber bis ${datumDe(einsatzBis)} vergeben.`; }
     else if (rest != null && rest <= baldTage()) { stufe = "pruefen"; zustand = "offen"; grund = rest === 0 ? "Der TÜV endet heute." : `Der TÜV endet in ${mehr(rest, "Tag", "Tagen")}, am ${datumDe(tuev)}.`; }
