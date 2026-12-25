@@ -878,7 +878,7 @@
     },
     "5": {
      "tut": "Schwellen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste"
@@ -976,7 +976,7 @@
     },
     "5": {
      "tut": "Schwellen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62) — granularité domaine ; NON LU"

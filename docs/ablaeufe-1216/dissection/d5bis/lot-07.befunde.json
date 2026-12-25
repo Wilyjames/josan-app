@@ -510,7 +510,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Öffnen des Regler-Reiters Schwellen (Lesen von zwilling_regler_ziel je Modell).",
-    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:75"
+    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:89"
    },
    "erkennung": {
     "heute": null,
@@ -525,14 +525,14 @@
      "nr": 1,
      "geste": "regler.schwelleUebernehmen",
      "titel_de": "Vorgeschlagene Frist bzw. Soll übernehmen",
-     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
+     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129",
      "schreibt": "RPC zwilling_frist_setzen bzw. zwilling_regler_soll_setzen + Verlauf",
      "profil": "chefin",
      "auch": [
       "master"
      ],
      "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361",
-     "schirm": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:58",
+     "schirm": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:70",
      "stufen": {
       "1": "Regler ohne Wirkung: Stufe 5 „Lernt selbst“ wird hier nie gelesen; nichts wird ohne Knopf übernommen.",
       "2": "Vorschlagen: nur Vorschlag; Übernehmen per Knopf der Leitung.",
@@ -542,7 +542,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:88",
+      "2": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:103",
       "3": null,
       "4": null,
       "5": null
@@ -557,7 +557,7 @@
    ],
    "endSignal": {
     "name": "Meldung „Übernommen — der neue Wert gilt ab jetzt“",
-    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:89"
+    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:104"
    },
    "weiter": [],
    "weiter_soll": [
@@ -710,7 +710,7 @@
    "id": "ROW.schwellenStufe5",
    "art": "nie_gelesen",
    "regler": "Autonomiestufe 5 „Lernt selbst“ (zwilling_autonomie_setzen)",
-   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129",
    "anschluss_de": "Für Zeilen auf Stufe 5 sichere Schwellen innerhalb der Stufe-5-Grenzen selbst setzen; sonst Vorschlag."
   },
   {
@@ -904,7 +904,7 @@
   },
   {
    "id": "regler.schwelleUebernehmen",
-   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:130",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:132",
    "schreibt": "zwilling_frist_setzen bzw. zwilling_regler_soll_setzen",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"
