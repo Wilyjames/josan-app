@@ -60,7 +60,7 @@ Rejouées dans l'app (banc, sans IA, profil Verwaltung, 1440) sur c4/a6-wily-122
 2. La même phrase dans la ville ouverte directement : pas faite pour Lohn et Verwaltung.
 3. Les gestes notés EXISTE : à appuyer. Stundensatz à 390.
 4. Autres profils : Geschäftsführung jouée à 1440 seulement, Administrator à 390 seulement. Pas atteints chez eux : clôture du Büro (cas ouverts), Schulungen. Les lignes vues sont les mêmes que pour Lohn et Verwaltung.
-5. La pièce `ZwillingHier` est posée dans Dokumente seulement. Pas encore : Lohn, Schulungen, PSA, Kosten.
+5. La pièce `ZwillingHier` est posée aussi dans Lohn (Stundensatz qui manque), PSA (stock sous le minimum) et Kosten (dépense sans chantier). Branche `c4/a6-hier-1225`, `bbd0056b39f`, sur le stand 56. Joué dans l'app à 390 et 1440, avec « Rückgängig », sur la branche `c4/a6-wily-1225` (même code des pièces) : Lohn en profil Lohn, PSA en profil Verwaltung, Kosten en Verwaltung (Aufgabe) et Geschäftsführung (Vorschlag annehmen). Pas rejoué dans l'app sur le stand 56 : essais et build seulement. Schulungen : rien posé, l'écran n'a pas d'avertissement sans solution.
 6. Après « Rückgängig », le papier est marqué « unklar » et non « pas encore contrôlé » : la porte ne sait pas remettre l'ancien état. La personne reste bloquée, comme avant.
 
 Images : `prets/a6-gesten-1225`.
