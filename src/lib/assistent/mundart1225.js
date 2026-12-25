@@ -26,7 +26,7 @@ const STARK = liste(`
  kriagt kriegts kriejt kriagn kriaga=bekommt ; kriag=bekommen ; hochglada=hochgeladen ; rom=herum ; nauf nuff=hinauf ; aussi naus=hinaus ; ond un unn=und ; odr oda=oder ; abr aba=aber ;
  fia fier=für ; vo vun vonna=von ; mitm mim=mit dem ; aufm uffm offm=auf dem ; uff=auf ; vonner=von der ; koscht kost=kostet ; koschtet=kostet ; lauft=läuft ; ablaufet ablaufa=ablaufen ; liegat liegn=liegen ; fehlat fehlet fehln=fehlen ;
  eijentlich ejentlich eigentli eigntlich oigentlich=eigentlich ; janz=ganz ; jut=gut ; jibt jibts gibts=gibt es ; jeld=Geld ; jenau=genau ; verdorri= ; gell gelle= ;
- krankn=kranken ; urlaubn=Urlaub ; antrach anträch=Antrag ; anträg=Anträge ; urlaubsanträg=Urlaubsanträge ; tach=Tag ; schlüssl=Schlüssel ; zettl=Zettel ; wagn wagerl=Wagen ; kastn=Kasten ; verbandskastn=Verbandskasten ; jackn=Jacke ; schuah=Schuhe
+ samstach=Samstag ; sonntach=Sonntag ; montach=Montag ; dienstach=Dienstag ; donnerstach=Donnerstag ; freitach=Freitag ; mondag=Montag ; dinschdag denschdag=Dienstag ; mittwuch=Mittwoch ; schloft schlofft=schläft ; em=im ; ka=kann ; freijebn freijeben=freigeben ; gekricht jekricht=bekommen ; zwanzich=zwanzig ; warnleuchtn=Warnleuchten ; baka=Baken ; mitfahra=mitfahren ; krankn=kranken ; urlaubn=Urlaub ; antrach anträch=Antrag ; anträg=Anträge ; urlaubsanträg=Urlaubsanträge ; tach=Tag ; schlüssl=Schlüssel ; zettl=Zettel ; wagn wagerl=Wagen ; kastn=Kasten ; verbandskastn=Verbandskasten ; jackn=Jacke ; schuah=Schuhe
 `);
 /** Auch in einer anderen Sprache oder an anderer Stelle ein Wort : nur im Satz, der schon Mundart ist. */
 const SCHWACH = liste(`
