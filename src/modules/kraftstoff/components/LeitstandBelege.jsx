@@ -6,6 +6,7 @@
 //  OCR côte à côte (écart surligné — le gestionnaire tranche),
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { Fragment, useEffect, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
 import { euro, tsLabel } from "../../../lib/format.js"; import { zeitraumText } from "../fehlendeBelege1223.js";
@@ -233,6 +234,7 @@ function BelegPruefung({ a, belegPruefen, belegAblehnen = null, belegTeilAnnehme
         <BelegAblehnenKnopf a={a} drole={drole} schreibRechte={schreibRechte || null} gesperrt={busy || !dateiGeprueft} belegAblehnen={belegAblehnen} toast={toast} />
         <BelegTeilannahmeKnopf a={a} drole={drole} schreibRechte={schreibRechte || null} gesperrt={busy || !dateiGeprueft} belegTeilAnnehmen={belegTeilAnnehmen} toast={toast} />{/* M3 28.11 : kraftstoff:beleg_teilannahme_1128 (AUS : rien) */}
       </div>
+      {darf && dateiGeprueft && !busy ? <FolgenTor geste="haus" folge={folgeFuer("kf_beleg_ja", { a, betrag: korrOffen && String(korrektur).trim() ? korrektur : b.belegBetrag })} onStatt={() => {}} /> : null}
       <div className="hint">{tt("Der OCR-Wert ist nur ein Vorschlag — er wird nie automatisch übernommen. Liegt der geprüfte Betrag unter dem gesendeten, wird die Differenz dem Mitarbeiter-Konto belastet (bereits Verbuchtes wird korrigiert).")}</div>
     </div>
   );
@@ -383,6 +385,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust, mitarbeit
           <label className="lbl grow">{tt("Grund des Verlusts")}
             <textarea className="inp ta" rows={3} value={verlustGrund}
               onChange={(e) => setVerlustGrund(e.target.value)} /></label>
+          <FolgenTor geste="haus" folge={folgeFuer("kf_verloren", { a })} />
           <button className="bst-ok" data-anker="kraftstoff-belegverlust" data-wert="erfassen" data-id={a.beleg && a.beleg.id} disabled={busy || !verlustGrund.trim()} onClick={verlustErfassen}>
             ✓ {tt("Verlust erfassen")}
           </button>

@@ -46,3 +46,8 @@ it("« Silvester » ist ein Tag, « Silvesterparty » und der Text nach dem Dopp
   expect(datumZahlen("Stell die Abfahrten in Testdorf auf 20:30 Uhr, Silvester")).toMatch(/31\.12\.$/u); expect(tagLesen("31.12.", new Date("2026-12-25T06:00:00Z"))).toBe("2026-12-31");
   for (const s of ["Räum nach der Silvesterparty auf", "Schick Max Muster eine Nachricht: Komm Silvester um 6"]) expect(datumZahlen(s)).toBe(s);
 });
+import { geglaettet } from "../../lib/assistent/freieSaetze1225.js";
+it("das Jahr am Ende einer Zeitspanne gilt für beide Tage", () => {
+  expect(geglaettet("Kosten vom 01.01. bis 24.12.2026")).toContain("01.01.2026 bis 24.12.2026"); expect(geglaettet("Kosten vom 20.12. bis 05.01.2027")).toContain("20.12.2026 bis 05.01.2027"); expect(geglaettet("vom 01.11. bis 30.11.")).toContain("01.11. bis 30.11.");
+  expect(id("Wie viele Stunden sind noch geplant?", "statistiker")).toBe("wi-f35"); expect(id("Wie viele Stunden sind morgen noch geplant?", "statistiker")).toBeNull();
+});

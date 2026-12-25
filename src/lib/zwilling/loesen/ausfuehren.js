@@ -54,6 +54,10 @@ async function mitAufgabe(r, l, ursache, dinge, wer) {
 export async function vorab({ ursache, loesung, dinge: roh, wer = werJetzt() }) {
   try { const dinge = dingeRein(roh), q = wer.drole && dinge.length ? loesungMit(loesung, ursache, dinge, wer) : null; if (!q || !darf(q.loesung, wer)) return; const f = (await tueren())[`${q.loesung.porte}Vorab`]; if (typeof f === "function") await f({ dinge: ids(q.dinge) }, wer); } catch (e) { console.warn("[zwilling-loesen] vorab", e && e.message); }
 }
+/** Die Knöpfe stehen da : was ihre Türen « <porte>Vorab » lesen können, wird schon geholt. Schreibt nichts, wirft nie. */
+export async function vorabZeigen({ ursache, dinge: roh, wer = werJetzt() }) {
+  try { const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return; const t = await tueren(); await Promise.all(loesungenFuer(ursache, dinge, wer).filter(({ loesung: l }) => typeof t[`${l.porte}Vorab`] === "function").map(({ loesung: l, dinge: d }) => t[`${l.porte}Vorab`]({ dinge: ids(d) }, wer))); } catch (e) { console.warn("[zwilling-loesen] vorab", e && e.message); }
+}
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {
   const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);
@@ -63,7 +67,7 @@ export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", w
   const k = `${l.id}|${ids(q.dinge).sort().join("|")}`; if (LAEUFT.has(k)) return ergebnisRein(nichts(dinge, "Das läuft schon."), dinge);
   LAEUFT.add(k); let worte = null; try { const r = await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, dossierAn() ? { ...wer, relais: relaisVon(ursache, q.dinge) } : wer, q.dinge, (x) => { worte = x && x.worte; return x; }).then((x) => mitAufgabe(x, l, ursache, q.dinge, wer));
     const f = mitWorten(ergebnisRein(q.dinge.some((d) => d.von) ? zurMeldung(r, q.dinge) : r, dinge), dinge, l, eingabe, wer, worte), da = new Set(r.getan);
-    return dossierAn() && da.size ? { ...f, nachlesen: { ursache: l.ursache, porte: l.porte, dinge: q.dinge.filter((d) => da.has(d.id)) } } : f; } finally { LAEUFT.delete(k); }
+    return dossierAn() && da.size ? { ...f, nachlesen: { ursache: l.ursache, porte: l.porte, dinge: q.dinge.filter((d) => da.has(d.id)).map((d) => (f.namen && f.namen.length && ["person", "absage", "niemand"].includes(l.ursache) ? { ...d, leute: f.namen } : d)) } } : f; } finally { LAEUFT.delete(k); }
 }
 /** Le retour d'un appui : `zurueck` tel que ausfuehren l'a rendu, `getan` ses choses. */
 export async function zuruecknehmen(zurueck, getan, wer = werJetzt()) {

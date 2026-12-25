@@ -14,7 +14,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import { dialogA11y } from "../../../lib/dialogFokus.js";
-/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung, stueckGanzFehler, normName, planMengeNachAusgabe } from "../logic.js"; import { artikelEinheit, einheitZusatz } from "../materialName.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { heuteIso as folgenHeute } from "../../../lib/dates.js";   /* T2 24.12 : la ligne du Zwilling avant la sortie ; clé éteinte : rien */
+/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung, stueckGanzFehler, normName, planMengeNachAusgabe } from "../logic.js"; import { artikelEinheit, einheitZusatz } from "../materialName.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx";   /* T2 24.12 : la ligne du Zwilling avant la sortie ; clé éteinte : rien */
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null, darfSchreiben = true }) {   // P074-F1 : en lecture seule la fiche se lit, sortie et retour sont inertes et le disent
@@ -191,7 +191,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   // (réseau lent, erreur après une écriture passée) garde la même clef, et la porte rend la
   // sortie déjà posée. Un geste CHANGÉ (autre quantité, autre chantier…) reçoit une clef neuve.
   const rufRef = useRef(null);
-  const buchen = async (typ) => {
+  const buchen = async (typ, fo = null) => {
     setBusy(true);
     const sig = JSON.stringify([artikel.id, typ, baustelle, menge, einheitNr, empfaenger, zustand, uebergabeArt, geplantFuer]);
     if (!rufRef.current || rufRef.current.sig !== sig)
@@ -214,7 +214,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
         uebergabeArt, fotoId, fotoName, zustand, notiz,
         // Seule une Ausgabe se planifie — la porte le redit et refuse le reste.
         geplantFuer: typ === "ausgabe" ? (geplantFuer || null) : null, clientRequestId: rufRef.current.id });
-      rufRef.current = null;   // K12 : posé — le geste suivant aura sa propre clef
+      folgeTun(fo); rufRef.current = null;   // K12 : posé — le geste suivant aura sa propre clef
       // wi/bi/mi n'existent que si la vorgabe vient du PLAN (geplanteAusgabe) —
       // celle d'un Vorschlag n'a pas de ligne de plan : ne rien réécrire (sinon
       // updateWeek(undefined) → JSON.parse(undefined) → écran blanc, audit 23.07).
@@ -382,7 +382,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                 <input className="inp" type="file" accept="image/*" capture="environment" onChange={(e)=>setFoto(e.target.files && e.target.files[0])}/></label>}
               {uebergabeArt === "depot" && <div className="hint" style={{gridColumn:"1 / -1"}}>{tt("Das Material verlässt das Lager sofort. Der ausgewählte Mitarbeiter bestätigt den Empfang am Einsatzort.")}</div>}
               {/* S41 : le motif de la serrure — les six causes, plus seulement une. */}
-              {ausgabeSperrgrund && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeSperrgrund}</b></div>}{baustelleGueltig && mengeNum > 0 && <FolgenTor geste="material_ausgabe" daten={{ artikelId: artikel.id, menge: mengeNum, baustelle, datum: geplantFuer || folgenHeute() }} />}
+              {ausgabeSperrgrund && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeSperrgrund}</b></div>}{baustelleGueltig && mengeNum > 0 && <FolgenTor geste="haus" folge={folgeFuer("mat_ausgabe", { artikelId: artikel.id, menge: mengeNum, baustelle, person: empfaenger }, "Ausgeben")} onTun={(fo) => (busy || !!stueckFehler || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt === "depot" && !foto) ? false : (buchen("ausgabe", fo), true))} />}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
                 <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!stueckFehler || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt==="depot"&&!foto)} title={ausgabeSperrgrund || ""} data-anker="material.ausgabe-buchen" onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
@@ -411,6 +411,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                   les boutons d'entrée (Vorschlag). Le refus doit donc vivre ici
                   aussi — sinon la porte contournée rouvre le défaut. */}
               {rueckgabeWarnung && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{rueckgabeWarnung}</b></div>}
+              {!rueckgabeWarnung && baustelle && mengeNum > 0 && <FolgenTor geste="haus" folge={folgeFuer("mat_rueckgabe", { artikelId: artikel.id, menge: mengeNum, baustelle, zustand }, "Zurücknehmen")} onTun={(fo) => { if (busy) return false; buchen("rueckgabe", fo); return true; }} />}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
                 {/* S38 — SOURCE UNIQUE pour l'état de l'unité (`rueckgabeWarnung`,
                     déjà visible juste au-dessus) ; la quantité a la sienne. */}
