@@ -828,3 +828,7 @@ Verdict : la clé reste éteinte. Il aide un peu les questions, il abîme les or
 Sur les trois séries jamais vues (240 phrases, trois versions) : 141 bien servies éteint, 139 allumé. Pour l'instant l'entraînement ne monte pas le chiffre des phrases neuves.
 Réglage calculé : il ne parle que si Wily n'a rien trouvé, sans carte, sans « als Auftrag verstanden », sans « ⇢ » : connues 618 → 629, justes 520 → 538, fausses 109 → 113 ; neuves 49, sans changement.
 Liste : wily-fehler/LESER-fde4cea96e0.md. Banc, base inventée, sans IA.
+
+## Questions de direction sur le train 54 (71050978a7c) · 18:55
+
+80 jamais vues : 46 (58 %) | 2 | 26 | 0 | 6 (juste, question utile, à côté, écran, rien). 80 déjà vues : 52, comme sur le 53. Jours : 6 justes sur 20. Causes et ratés : wily-fehler/FRAGEN-LEITUNG-2-71050978a7c.md.
