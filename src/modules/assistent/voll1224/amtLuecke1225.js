@@ -47,3 +47,9 @@ export function amtLuecke(w, roh = "") {
   for (const [profile, auch, wenn, tu] of LUECKEN) { if ((profile && !profile.includes(w.drole)) || (frage && !auch) || !wenn(s, w)) continue; const r = tu(w); if (r) return r; }
   return null;
 }
+/** « offne mängel tunnel », « Mängel Testdorf » : eine Frage nach dieser einen Baustelle (Z0, q24 : es kam der Mangel einer anderen). Jedes Wort des Namens zählt, wenn nur eine Baustelle es trägt. */
+const MAENGEL = /^(?:(?:noch|alle|die|offe?ne[rn]?|gibts?|es|zeig|mir)\s+)*(?:mängel|maengel|abweichungen)\s+(?:(?:offen|in|im|auf|am|beim|bei|vom|von|für|der|die|dem|den|baustelle)\s+)*(\p{L}[\p{L}-]*(?:\s+(?!offen)\p{L}[\p{L}-]*)?)(?:\s+offen)?\s*\??$/iu, flach = (x) => txt(x).toLowerCase().replace(/ä/gu, "a").replace(/ö/gu, "o").replace(/ü/gu, "u").replace(/ß/gu, "ss");
+export function maengelFrage(q, orte = []) {
+  const m = MAENGEL.exec(txt(q)); if (!m) return null; const w = flach(m[1]).split(/\s+/u), l = [...new Set(orte.map(txt).filter(Boolean))].filter((o) => { const da = flach(o).split(/\s+/u); return w.every((x) => da.includes(x)); });
+  return l.length === 1 ? `Welche Abweichungen sind offen in ${l[0]}?` : null;
+}

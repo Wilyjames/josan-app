@@ -1,6 +1,7 @@
 // K7, 25.12.2026 : was die App nicht führt, sagt Wily ; aus einem Arzttermin wird nie eine Aufgabe ; eine echte Karte bleibt eine Karte.
 import { describe, it, expect } from "vitest";
 import { sachenIm } from "../../modules/assistent/voll1224/personalPapier.js";
+import { maengelFrage } from "../../modules/assistent/voll1224/amtLuecke1225.js";
 import { amtSatz } from "../../modules/assistent/voll1224/auftragAmt1225.js";
 
 const NAMEN = ["Cleo Musterfeld", "Dario Beispiel", "Joris Fernbach", "Linus Tannreich", "Alba Testmann"], t7 = (x) => Array.from({ length: 7 }, () => x);
@@ -33,6 +34,7 @@ describe("was die App nicht führt", () => {
     ["qm", "Audit-Mappe anlegen: Audit Januar", "Leg eine Audit-Mappe an: Audit Januar"],
     ["qm", "Leg einen Mangel in Testdorf an: Kabel liegt offen, mit Foto", "Erfasse eine Abweichung in Testdorf BÜ: Kabel liegt offen, mit Foto"],
   ])("%s : %s → Karte", (d, q, satz) => { expect(lies(d, q)).toBe(satz); });
+  it("« offne mängel tunnel » fragt nach dieser Baustelle ; zwei mögliche, oder keine : nichts", () => { const O = ["Übungstal Tunnel", "Testdorf BÜ", "Probeheim Strecke", "Neudorf Strecke"]; expect(maengelFrage("offne mängel tunnel", O)).toBe("Welche Abweichungen sind offen in Übungstal Tunnel?"); expect(maengelFrage("Mängel Testdorf", O)).toBe("Welche Abweichungen sind offen in Testdorf BÜ?"); for (const q of ["mängel strecke", "Mängel anlegen", "Mangel Testdorf Zaun fehlt", "offene Mängel"]) expect(maengelFrage(q, O)).toBeNull(); });
   it("eine Größe ist kein eigener Artikel", () => { expect(sachenIm("2 Warnweste, Größe XL")).toEqual([{ menge: 2, was: "Warnweste Größe XL" }]); expect(sachenIm("1 Helm, 2 Paar Handschuhe")).toHaveLength(2); });
   it("Fragen und fremde Dinge bleiben, wo sie sind", () => { for (const [d, q] of [["verwaltung", "Wann endet die Probezeit von Joris?"], ["einsatzleiter", "Druck mir den Wochenplan aus"], ["verwaltung", "Welche Fristen laufen nächste Woche ab?"], ["mitarbeiter", "Neuen Ordner machen"]]) expect(lies(d, q)).toBeNull(); });
 });
