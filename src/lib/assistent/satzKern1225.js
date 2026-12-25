@@ -13,9 +13,9 @@ import { phraseLesen, sachWort } from "./themaWahl1224.js";
 
 const FORM = "(?:kurze |aktuelle[rs]? |genaue |voraussichtliche[rs]? |letzte[rs]? )*(?:liste|übersicht|auflistung|aufstellung|name[n]?|anzahl|summe|datum|uhrzeit|betrag|restbetrag|ja oder nein|vergleich|rangliste|tabelle|bestand|status|enddatum|stand|baustelle|ort|zahl|höhe|gesamtsumme|resturlaub|urlaubstag|unterkunft|fahrer|kennzeichen|die neueste|bis wann|mein kontakt|nach)\\b";
 const NACH_FRAGE = new RegExp(`\\?\\s*\\(?\\s*${FORM}[^?]*$`, "iu");
-const BEHALTEN = /\b[ap]-?\d{3,6}\b|\b[a-zäöü]{1,3}-[a-z]{1,2} ?\d{1,4}\b/iu;
+const BEHALTEN = /\b[ap]-?\d{3,6}\b|(?:\b|\B(?=[äöüÄÖÜ]))[a-zäöü]{1,3}-[a-z]{1,2} ?\d{1,4}\b/iu;
 const TAGE = "(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)", DATUM = "\\d{1,2}\\.\\s?(?:\\d{1,2}\\.(?:\\d{2,4})?|(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?: \\d{4})?)";
-const NEBEN_HEUTE = new RegExp(`\\b(heute|morgen|gestern|übermorgen|vorgestern)(?:,\\s*(?:(?:am|den|dem)\\s+)?${TAGE})?,?\\s*(?:den |dem |am )?${DATUM}(?:,(?=\\s))?`, "giu");
+const NEBEN_HEUTE = new RegExp(`(?:\\b|\\B(?=[äöüÄÖÜ]))(heute|morgen|gestern|übermorgen|vorgestern)(?:,\\s*(?:(?:am|den|dem)\\s+)?${TAGE})?,?\\s*(?:den |dem |am )?${DATUM}(?:,(?=\\s))?`, "giu");
 const TAG_DATUM = new RegExp(`\\b${TAGE},?\\s+(?:den |dem )?(${DATUM}),?(?=\\s|$|[?.!])`, "giu");
 /** « am Dienstag …, nicht Montag? » : der verneinte Tag ist nicht der gefragte. */
 const NICHT_TAG = new RegExp(`,\\s*(?:also )?nicht (?:am |den )?${TAGE}(?=[\\s,?!.]|$)`, "giu");

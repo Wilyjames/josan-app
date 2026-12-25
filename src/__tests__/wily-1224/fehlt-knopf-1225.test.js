@@ -80,3 +80,12 @@ describe("fehltKnopf1225", () => {
     expect(await wertAufKarte(lohn("November 2026"), "Gib den Lohn von Gesa Platzhalter frei", "blau", { lies })).toBe(null);
   });
 });
+describe("eine neue Frage füllt nie die offene Karte (S1 25.12)", () => {
+  it.each(["azk linus stand jetz", "morgen ich arbeit oder frei", "mein urlaub januar ist ja oder nein", "resturlaub cleo", "pause wird abgezogen auch wenn ich keine mache oder wie", "hat linus noch urlaub"])("%s", (q) => expect(istWert(q)).toBe(false));
+  it.each(["am Freitag", "KW 52", "Musterstadt", "300 Euro", "weil Linus krank war", "doppelt gezählt"])("%s bleibt ein Wert", (q) => expect(istWert(q)).toBe(true));
+  it("ein anderer Name gehört nicht auf die Karte von Bruno, ein Grund mit Namen schon", async () => {
+    const b = karte("Dafür braucht es einen Grund. Was stimmt nicht?", [["Person", "Bruno Probst-Probe"]]), welt = { data: { stammdaten: { mitarbeiter: [{ id: "1", name: "Bruno Probst-Probe" }, { id: "2", name: "Linus Tannreich" }] } } }, lies = async () => gut();
+    expect(await wertAufKarte(b, "azk bruno minus 16", "linus minus 4", { lies, welt })).toBe(null);
+    expect(await wertAufKarte(b, "azk bruno minus 16", "weil Linus krank war", { lies, welt })).toMatch(/weil Linus krank war/u);
+  });
+});

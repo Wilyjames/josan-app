@@ -15,7 +15,7 @@ import { monthKey, monthLabel, berlinZeit, berlinDatum } from "../../../lib/date
 import { rechteDienst } from "../../../lib/dienste.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js";
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : « für Lohn freigeben » débloque la
 // clôture du mois entier et partait au premier clic (audit A1-3, § E point 2).
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // 05.09.2026 · DÉCISION 26b + S12 bord 4 — le champ de date de la maison pour
 // l'échéance d'un cas, jamais un champ de date natif nu.
@@ -485,7 +485,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       const ja = await frage({
                         titel: tt("Diesen Fall für den Lohn freigeben?"),
                         text: `${f.name} · ${f.grund || "—"}`,
-                        details: tt("Der Fall zählt danach als geklärt und blockiert den Monatsabschluss nicht mehr. Die Stunden dieser Schicht gehen so in den Lohn."),
+                        details: <>{tt("Der Fall zählt danach als geklärt und blockiert den Monatsabschluss nicht mehr. Die Stunden dieser Schicht gehen so in den Lohn.")}<FolgenLohnTor geste="klaerung" daten={{ monat: f.monat || monat, offen: q.data ? offeneFaelleImMonat(q.data, f.monat || monat).length : null }} /></>,
                         gefahr: true,
                         okLabel: tt("für Lohn freigeben"),
                       });
@@ -548,6 +548,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                     const a = await frage({
                       titel: tt("Fall wieder öffnen"),
                       text: `${f.name} · ${f.verwerfGrund || "—"}`,
+                      details: <FolgenLohnTor geste="klaerung" daten={{ auf: true, monat: f.monat || monat, offen: q.data ? offeneFaelleImMonat(q.data, f.monat || monat).length : null }} />,
                       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
                       okLabel: tt("Fall wieder öffnen"),
                     });

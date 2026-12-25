@@ -40,8 +40,8 @@ export const TAFEL = Object.freeze([
   ["wochenstunden", T.ANDERS, W("wochenstunden|stunden\\s+(?:die|pro|in\\s+der)\\s+woche"), {}, "Setz die Wochenstunden von {wer} auf {zahl}[ {ab}]"],
   ["ist-aendern", T.ANDERS, W("pausen?"), { zurueck: true, vorbei: true, nie: W("raus|weg|streich\\p{L}*|bis|passt|reicht|ruhezeit"), wenn: (w) => w.min || /\b(?:auf|statt|falsch|sondern|nur|nicht)\b/u.test(w.k) }, "Ändere die Pause von {wer} am {tag}: {min} Minuten", "Ändere die Pause von {wer} am {tag}: {zahl} Minuten"],
   ["ist-aendern", T.ANDERS, W("(?:schicht)?ende|feierabend|schluss|bis"), { zurueck: true, vorbei: true, nie: W("aufgabe|vertrag|urlaub|krank|miete|unterkunft|abfahrt|treffpunkt|termin") }, "Korrigiere die Arbeitszeit von {wer} am {tag}: bis {uhrEnde} Uhr"],
-  ["ist-aendern", T.ANDERS, W(ABEND), { zurueck: true, vorbei: true, nie: W("soll-?\\p{L}*|bürostunden|wochenstunden|überstunden|konto|pausen?") }, "Korrigiere die Arbeitszeit von {wer} am {tag}: {std} Stunden", "Korrigiere die Arbeitszeit von {wer} am {tag}: {zahl} Stunden"],
-  ["lohn-monat-auf", T.AUF, W("lohn\\p{L}*|monat|abrechnung\\p{L}*"), { wenn: (w) => /\böffne|\baufmach|\bmach\b.*\bauf\b/u.test(w.k) }, "Öffne den {monat} wieder[: {grund}]"],
+  ["ist-aendern", T.ANDERS, W(ABEND), { zurueck: true, vorbei: true, nie: W("soll-?\\p{L}*|büro-?\\s?stunden|wochenstunden|überstunden|konto|pausen?") }, "Korrigiere die Arbeitszeit von {wer} am {tag}: {std} Stunden", "Korrigiere die Arbeitszeit von {wer} am {tag}: {zahl} Stunden"],
+  ["lohn-monat-auf", T.AUF, W("lohn\\p{L}*|monat|abrechnung\\p{L}*"), { wenn: (w) => /(?:\b|\B(?=[äöüÄÖÜ]))öffne|\baufmach|\bmach\b.*\bauf\b/u.test(w.k) }, "Öffne den {monat} wieder[: {grund}]"],
   ["lohn-freigeben", T.JA, W("lohn\\p{L}*|löhne|abrechnung\\p{L}*"), { nie: W("vorschuss|abschlie\\p{L}*|klärung\\p{L}*|bei\\s+denen|außer|wurden?|nicht") }, "Gib die Lohnabrechnung von {wer}[ im {monat}] frei", "Gib alle Löhne im {monat} frei"],
   ["monat-abschluss", T.FERTIG, W("lohn\\p{L}*|löhne|monat|abrechnung\\p{L}*"), { wenn: (w) => !w.wer }, "Schließ den {monat}"],
   ["lohnabrechnung-da", W("schick\\p{L}*|send\\p{L}*"), W("lohn(?:abrechnung|zettel|schein)\\p{L}*"), {}, "Schick {wer} die Lohnabrechnung[ für {monat}]"],
@@ -71,7 +71,7 @@ export const TAFEL = Object.freeze([
   // Unterkunft
   ["uk_vertrag_ende", W("kündig\\p{L}*|beend\\p{L}*"), W("(?:miet)?vertrag|haus|pension|hotel|wohnung|gasthof|ferienhaus"), { nie: W("aufenthalt|auszug") }, "Kündige den Vertrag von {haus} zum {tag}", "Kündige den Vertrag von {haus}"],
   ["uk_vertrag_bis", T.LANG, W("(?:miet)?vertrag"), { wenn: (w) => w.haus }, "Verlängere den Mietvertrag von {haus}[ bis {bisTag}]"],
-  ["uk_miete_neu", T.ANDERS, W("preis|miete|kostet|(?:pro|die)\\s+nacht"), { wenn: (w) => w.haus && !/\bbezahlt|\büberwiesen/u.test(w.k) }, "Ändere die Miete von {haus} auf {geld}[ {ab}]"],
+  ["uk_miete_neu", T.ANDERS, W("preis|miete|kostet|(?:pro|die)\\s+nacht"), { wenn: (w) => w.haus && !/\bbezahlt|(?:\b|\B(?=[äöüÄÖÜ]))überwiesen/u.test(w.k) }, "Ändere die Miete von {haus} auf {geld}[ {ab}]"],
   ["uk_auszug", W("auszieh\\p{L}*|ausziehn|auszug|aus(?:gezogen|checken)|zieht\\s+.*aus|abmeld\\p{L}*|(?:fährt|geht|zieht)\\s+.*(?:nach\\s+hause|heim)"), W("auszieh\\p{L}*|auszug|ausgezogen|auschecken|aus|unterkunft|zimmer|bett|pension|haus"), { wenn: (w, d) => d === "unterkunft" || /auszieh|auszug|ausgezogen|zieht\s.*\saus|zimmer|bett|unterkunft|pension/u.test(w.k) }, "{wer} zieht am {tag} aus", "Trag den Auszug von {wer} ein"],
   ["uk_verlaengern", T.LANG, W("unterkunft|zimmer|pension|bett|aufenthalt|hotel|wohnung|haus|bleib\\p{L}*"), { nie: W("vertrag|krank\\p{L}*|baustelle|schicht"), wenn: (w, d) => d === "unterkunft" || !/\bbleib/u.test(w.k) || w.haus }, "Verlängere die Unterkunft von {wer} bis {bisTag}"],
   ["uk_buchen", W("buch\\p{L}*|reservier\\p{L}*|brauch\\p{L}*|besorg\\p{L}*|such\\p{L}*"), W("unterkunft|zimmer|pension|bett|hotel|quartier|schlafplatz|übernachtung"), { nie: W("stornier\\p{L}*|kosten|umbuch\\p{L}*|bagger|dran|länger"), wenn: (w) => !/(?:^|\s)(?:Haus|Pension|Hotel)\s+\p{Lu}\p{L}{3,}/u.test(w.s) }, "Buche eine Unterkunft für {leute} {wann}", "Buche eine Unterkunft für {leute}"],
@@ -151,14 +151,17 @@ export function fuellen(muster, w) {
   let fehlt = false; const ein = (t, muss) => { let leer = false; const r = t.replace(/\{(\p{L}[\p{L}\d]*)\}/gu, (_, n) => { const v = txt(w[n]); if (!v) leer = true; return v; }); if (leer && muss) fehlt = true; return leer && !muss ? "" : r; };
   const s = ein(muster.replace(/\[([^\]]+)\]/gu, (_, t) => ein(t, false)), true); return fehlt ? null : s.replace(/\s+/gu, " ").trim();
 }
-const FRAGT = /\?\s*$|^(?:und\s+)?(?:wer|wen|wem|wessen|was|wie|wo|wohin|woher|wann|warum|wieso|weshalb|welche[rsnm]?|ob|ist|sind|war|hat|haben|gibt|zeig|nenn|liste|vergleich|rechne|wieviel)(?!\p{L})|,\s*(?:wer|was|wo|wann|wie|warum)\s|\bstimmt\s+(?:das|dat|des)|\büberhaupt\b|\boder\s+(?:kann|nicht|schon|doch)\b|\bmir\s+sagen\b/iu;
+const FRAGT = /\?\s*$|^(?:und\s+)?(?:wer|wen|wem|wessen|was|wie|wo|wohin|woher|wann|warum|wieso|weshalb|welche[rsnm]?|ob|ist|sind|war|hat|haben|gibt|zeig|nenn|liste|vergleich|rechne|wieviel)(?!\p{L})|,\s*(?:wer|was|wo|wann|wie|warum)\s|\bstimmt\s+(?:das|dat|des)|(?:\b|\B(?=[äöüÄÖÜ]))überhaupt\b|\boder\s+(?:kann|nicht|schon|doch)\b|\bmir\s+sagen\b/iu;
 /** Ein « nein, … », das noch niemand aufgelöst hat : lieber fragen als das Falsche füllen. */
 const OFFENES_NEIN = /,\s*(?:ah\s+na|na|nein|noi|nee|ne|nö|quatsch|das\s+heißt)(?!\p{L})/iu;
 const ERZAEHLT = /\b(?:schreib|schick|sag|teil|informier|frag|antworte)\p{L}*\s+(?:bitte\s+|mal\s+)*(?:an\s+)?(?:de[mnr]\s+|die\s+)?\p{L}+[^,:]*(?:[,:]|\bdass\b|\bob\b)/iu;
 /** « Kann ich … ? » in der App der Mitarbeiter ist oft ein Antrag. */
 const KANN_ICH = /^(?:kann|könnte|darf)\s+(?:ich|einer|jemand|das|mich)\b|^(?:haben|hat|habt|hast|ist|hams)\b|\bwie\s+schick/iu;
 /** Der Auftrag dieses Satzes, so gesagt, wie seine Karte ihn liest : { id, satz, w } ; `null` : keine Zeile passt ganz. */
+/** « … ist ja oder nein », « arbeit oder frei », « … oder wie », « auch wenn ich … » : gefragt, nicht aufgetragen (S1 25.12, Mitarbeiter). */
+const NUR_GEFRAGT = /(?:^|\s)(?:ja oder nein|oder frei|oder nicht|oder wie|oder was)\s*[?.!]*$|(?:^|\s)(?:wird|werden|zählt|zählen)\s.*\sauch wenn\s/iu;
 export function tafelSatz(roh, { welt = null, jetzt = new Date(), kontext = null, vorher = null } = {}) {
+  if (NUR_GEFRAGT.test(String(roh || ""))) return null;
   const drole = kontext && kontext.drole, M = !drole && kontext && welt && welt.ma; if (!drole && !M) return null;
   if (M) welt = { ...welt, data: { ...(welt.data || {}), weeks: (welt.data && welt.data.weeks) || M.weeks || [], stammdaten: { ...((welt.data && welt.data.stammdaten) || {}), mitarbeiter: Array.isArray(M.stamm) ? M.stamm : [] } } };
   const q = M ? mundart(txt(roh).replace(/^sind\s+(?=(?:jetzt|schon|gut|gerade|nun|heute|beide|vor\s+ort|angekommen)\s[^?]+$)/iu, "Wir sind ").replace(/^war\s+(?=(?:bis|von|doch)\s[^?]+$)/iu, "Ich war "), { namen: [...(M.stamm || []).map((m) => txt(m && m.name)), ...orteIm(welt)] }) : txt(roh).replace(/^sind\s+(?=fertig|komplett|vollzählig)/iu, "Wir sind "), fragt = FRAGT.test(q) || frageMitten(q); if (!q || q.length > 260 || q.startsWith("⇢") || (fragt && (!M || !KANN_ICH.test(q)))) return null;

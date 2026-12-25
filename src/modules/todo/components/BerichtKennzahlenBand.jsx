@@ -15,7 +15,7 @@ import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useMaterial } from "../../material/hooks.js";
 import { kennzahlWert } from "../../koordination/logic.js"; import { kennzahlWort } from "../../koordination/kennzahlWorte.js";
-import { kachelKennzahlen, berichtKachelWelt } from "../../koordination/kachelKennzahlen.js";
+import { kachelKennzahlen, berichtKachelWelt } from "../../koordination/kachelKennzahlen.js"; import { useLnDokumente, liestLnDokumente } from "../../ln/useLnDokumente1225.js";
 
 /** Ce que le coin todo sait de la semaine, passé au band sans changer la signature de BerichtBox
  *  ni son montage (bancs agenten-jede-abteilung-meldet). `null` hors du coin todo. */
@@ -35,11 +35,11 @@ export default function BerichtKennzahlenBand({ drole, onGemessen }) {
   const vw = useVerwaltung();
   const fp = useFuhrpark();
   const mat = useMaterial();
-  const ub = useUnbestaetigt(week, {});
+  const ub = useUnbestaetigt(week, {}), dokumente = useLnDokumente(liestLnDokumente(drole));
   const kz = useMemo(() => {
-    const welt = berichtKachelWelt({ week, lnState, mitarbeiter, data, lt, vw, fp, mat, ub });
+    const welt = berichtKachelWelt({ week, lnState, dokumente, mitarbeiter, data, lt, vw, fp, mat, ub });
     return kachelKennzahlen(drole, welt[drole] || {});
-  }, [drole, week, lnState, mitarbeiter, data, lt, vw, fp, mat, ub]);
+  }, [drole, week, lnState, dokumente, mitarbeiter, data, lt, vw, fp, mat, ub]);
   // La SIGNATURE des chiffres, pas l'objet : les hooks rendent des objets neufs, l'effet ne
   // repart que si un chiffre change.
   const sig = JSON.stringify(kz);

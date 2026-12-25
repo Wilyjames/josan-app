@@ -19,7 +19,7 @@
 import { leerSatz } from "../../../lib/planUngelesen.js"; import { klickZeile } from "../../gemeinsam/barrierefrei.js"; import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { dateiAusgeben } from "../../../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
-import { useCallback, useEffect, useMemo, useState } from "react"; import { useContext } from "react"; import { geltungFrisch } from "../lohnMonatQuelle.js"; import { nurNachtrag } from "../lohnAusgleich.js"; import { lohnMonatWunsch } from "../monatWunsch1223.js"; import MonatRuhig from "./MonatRuhig1223.jsx"; import { ausgleichPlatz, kategorienPlatz, monatPlatz } from "../lohnGeteilt1223.js"; import { MonatGeteiltKontext, monatGeteiltProps } from "./monatGeteilt.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // P28 (lohn:monat_geteilt) ; P32 (lohn:segment_merken)
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useContext } from "react"; import { geltungFrisch } from "../lohnMonatQuelle.js"; import { nurNachtrag } from "../lohnAusgleich.js"; import { lohnMonatWunsch } from "../monatWunsch1223.js"; import MonatRuhig from "./MonatRuhig1223.jsx"; import { ausgleichPlatz, kategorienPlatz, monatPlatz } from "../lohnGeteilt1223.js"; import { MonatGeteiltKontext, monatGeteiltProps } from "./monatGeteilt.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // P28 (lohn:monat_geteilt) ; P32 (lohn:segment_merken)
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; import { FIX_GROS1, ausgabeGelungen, monatNachbarn, einmal, imFilet } from "../../../lib/fixGros1.js";   /* gros-1 (08.12) : read_from["stamm:fix_gros1_1208"], AUS = comme avant */ // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
 import { clean, euroTausend as euro, fmtH, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
@@ -91,7 +91,7 @@ import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, freigabeSchluessel, l
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abschlussRechnerFuer } from "../../statistik/lohnkosten.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
-import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
+import { frage } from "../../../lib/frage.js"; import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js"; import { mitRegelFrage, regelFragen, RegelEntwurf } from "../../zwillingFolgen/regelFragen.jsx"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le mois (AUS smart.verbunden_alle)
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js"; import { exportGesagt } from "../exportGesagt.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import BetragLive, { standGemalt } from "../betragLive.jsx"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { abzugSperreVon, lohnSperreVon, planFrueherText, LOHN_QUELLEN } from "../abzugSperre.js"; import LohnSperreBand from "./LohnSperreBand.jsx"; import { darfPfaendung, pfaendungAn, pfaendungRepository, PFAENDUNG_QK } from "../pfaendung.js"; import { pfaendungNeutral, pfaendungProMonat } from "../pfaendungRegel.js"; import PfaendungLohnart from "./PfaendungLohnart.jsx"; import { motiveIn, motivStunden, tabelleMitMotiven } from "../ausfallMotiv1224.js"; import { useFreigabeWartet, FREIGABE_IN_SCHLANGE_TEXT, freigabeAbgelehntSatz, FREIGABE_KONFLIKT_TEXT, schonFreigegebenVon } from "../freigabeWartet.js"; import { betraegeGeaendert, freigabenGeaendert, geaendertText } from "../lohnStandGeaendert.js"; import { lohnStandMerken } from "../lohnStand.js"; import { leseFehlerListe } from "../../../lib/leseFehler.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planZeitraumUngelesen, planUngeleseneKw } from "../../../lib/planUngelesen.js"; import { satzUngelesen, SATZ_QUELLEN, SATZ_UNGELESEN, NICHT_GELESEN, satzWort } from "../satzUngelesen.js"; import { planFrueherTor } from "../planTor.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js"; import LohnEinstellungen from "../einstellungen/LohnEinstellungen.jsx"; import { lohnEinstellungenAn } from "../einstellungen/repository.js";   // LOHN-EINSTELLUNGEN T1 (14.11.2026) : Reiter nur unter read_from["lohn:einstellungen"] = "ein"
-import { mitarbeiterVerlaufDokument } from "../export.js"; import { nachtragSatz } from "../verlaufNachtrag1224.js"; import { useZuschlagMonatSchutz, regelSpurWartet } from "../zuschlagMonatSchutz.js"; import { useVerlaufTor } from "../verlaufTor.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import ArbeitgeberAnteilFeld from "./ArbeitgeberAnteilFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AusfallVma from "./AusfallVma.jsx"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { h3SicherGelesen } from "../../verwaltung/sichereLesung.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { nachtragSatz } from "../verlaufNachtrag1224.js"; import { useZuschlagMonatSchutz, regelSpurWartet } from "../zuschlagMonatSchutz.js"; import { useVerlaufTor } from "../verlaufTor.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { ABGELEHNT, geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import ArbeitgeberAnteilFeld from "./ArbeitgeberAnteilFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AusfallVma from "./AusfallVma.jsx"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { h3SicherGelesen } from "../../verwaltung/sichereLesung.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -784,7 +784,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const ja = await frage({
       titel: `${tt("Lohn für")} ${name} ${tt("freigeben?")}`,
       text: `${monthLabel(mk)}${auszahlung == null ? "" : " · " + eur(auszahlung)}`,
-      details: <>{A ? <BetragLive frisch={monatFrisch} satz={() => betragAnders([A])} /> : null}{tt("Die Freigabe gilt genau für diesen Betrag. Ändern sich danach Stunden oder Sätze, gilt sie nicht mehr, und du gibst neu frei. Nur Büro-Stunden sind gesperrt, bis du die Freigabe zurücknimmst. Mit der Freigabe geht das Geld in die Lohnbuchhaltung.")}</>,
+      details: <>{A ? <BetragLive frisch={monatFrisch} satz={() => betragAnders([A])} /> : null}{tt("Die Freigabe gilt genau für diesen Betrag. Ändern sich danach Stunden oder Sätze, gilt sie nicht mehr, und du gibst neu frei. Nur Büro-Stunden sind gesperrt, bis du die Freigabe zurücknimmst. Mit der Freigabe geht das Geld in die Lohnbuchhaltung.")}<FolgenLohnTor geste="freigabe" daten={{ monat: mk, ...freiZahl() }} /></>,
       gefahr: true,
       okLabel: tt("Lohn freigeben"),
     });
@@ -801,9 +801,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       setFreigabeWartet((w) => (w[wartKey(name, A)] ? { ...w, [wartKey(name, A)]: false } : w)); toast && (frei && frei.wartet ? toast(tt(FREIGABE_IN_SCHLANGE_TEXT), "warn") : toast(tt("Lohn freigegeben")));
     } catch (e) { setFreigabeWartet((w) => (w[wartKey(name, A)] ? { ...w, [wartKey(name, A)]: false } : w)); freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
   };
+  const nichtFrei = () => resA.rows.filter((A) => !istFreiFuerExport(A.name, A)).map((A) => ({ name: A.name, maId: maIdVon(A.name, A) }));
+  const freiZahl = () => ({ frei: resA.rows.filter((A) => istFreiFuerExport(A.name, A)).length, alle: resA.rows.length });   // 25.12 (A6) : was die Rückfrage über den Monat sagt
   const freigabeZurueck = async (name, A = null) => {
     const a = await frage({ titel: tt("Lohn-Freigabe zurücknehmen"), text: name,
-      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt."),
+      details: <>{tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt.")}<FolgenLohnTor geste="ruecknahme" daten={{ monat: mk, namen: [name], ...freiZahl() }} /></>,
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Zurücknehmen") });
     if (!a || !a.ok) return;
@@ -898,7 +900,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       const ja = await frage({
         titel: tt("DATEV-Export"),
         text: tt("Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl."),
-        details: `${auswahl.ohneFreigabe.length} / ${resA.rows.length} — ${auswahl.ohneFreigabe.join(", ")}`,
+        details: folgenVorGesteAn() ? <FolgenLohnTor geste="datev" daten={{ monat: mk, alle: resA.rows.length, ohne: nichtFrei() }} /> : `${auswahl.ohneFreigabe.length} / ${resA.rows.length} — ${auswahl.ohneFreigabe.join(", ")}`,
         okLabel: tt("Datei jetzt erstellen"), gefahr: false,
       });
       if (!ja) return;
@@ -1326,7 +1328,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           remplace le bloc : le refus se LIT, il ne se devine pas. */}
       <LohnUngeklaertSignal sd={sd} monat={mk} antraege={antraegeQ.data} einsaetze={einsaetze} res={resA} konfig={konfig} statusMap={statusMap} />{/* M3.w11d · lohn:gruppe_maid_1122 : AN seulement, ce qui n'est à personne ; AUS : rien */}<AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} drole={drole} toast={toast} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />{/* QCM B5 · 12.11 : le compte Urlaub de la Verwaltung (vwQ, l.439, même clé que useVerwaltung — aucune requête de plus) */}<AusfallVma rows={resA.rows} monat={mk} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} onZiel={onZiel} /><AzkMonatsentscheid monat={mk} sd={sd} einsaetze={einsaetze} kategorienJeMaFuer={kategorienJeMaFuer} ist={ist} befund={befund} darf={darfFreigeben} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} toast={toast} />{/* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers (Recht « lohn ») */}{nurLesen
         ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
-        : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung} standFrisch={standFrisch} frageLive={<BetragLive frisch={monatFrisch} satz={() => betragAnders(resA.rows)} />}
+        : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung} standFrisch={standFrisch} frageLive={<><BetragLive frisch={monatFrisch} satz={() => betragAnders(resA.rows)} />{folgenVorGesteAn() && <FolgenLohnTor geste="abschluss" daten={{ monat: mk, alle: resA.rows.length, ohne: nichtFrei() }} />}</>}
           lohnRes={resA} abzugSperre={abzugSperre} planTor={planTor} planHinweis={planFrueher ? planFrueherText(kwFrueher) : ""} drole={drole} toast={toast} goto={goto} lohnkostenRechnen={lohnkostenRechnen} ausgleichEigen={ausgleichEigen} bezahltAlt={ausgleichFuer.bezahltAlt}
           schreibRechte={(sd && sd.schreibrechte) || null} />}
     </div>
@@ -1980,7 +1982,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
     if (a === b) return; if (regelSpurWartet(aktion, () => journal(aktion, ref, vorher, nachher))) return;
     try { logEreignis({ domaene: "lohn", aktion, ref, vorher: a, nachher: b }); } catch { /* le journal ne bloque jamais une saisie */ }
   };
-  const spur = (k, aktion, ref) => ({
+  // 25.12 (A6) : Zuschläge und Pausen sind unter dem Schlüssel zuerst ein Entwurf. Darunter steht, was er mit dem Lohn macht ; gespeichert (und im Verlauf genannt) wird erst mit « Regel speichern ».
+  const folgenAn = folgenVorGesteAn(), [entwurf, setEntwurf] = useState(null), [entwurfLaeuft, setEntwurfLaeuft] = useState(false), sdJetzt = useRef(sd); useEffect(() => { sdJetzt.current = sd; }, [sd]);
+  const setStammdatenF = (titel) => mitRegelFrage({ sd, jetzt: () => sdJetzt.current, setStammdaten, titel, drole });
+  const spur = (k, aktion, ref) => (folgenAn ? {} : {
     onFocus: (e) => { spurVorher[k] = e.target.value; },
     onBlur: (e) => {
       const v0 = spurVorher[k];
@@ -1993,14 +1998,27 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   // changé le 3 changeait aussi le mois d'avant pour qui le rejouait. Le
   // Schreibpfad est retiré ; les taux se changent sous « Stundenlöhne »
   // (vue `loehne`), avec « gültig ab » (KonditionenGueltigAb). Ici : lecture.
-  const regeln = (sd.zuschlaege && sd.zuschlaege.regeln) || []; const regelSchutz = useZuschlagMonatSchutz({ sd, setStammdaten, toast });   // 24.12 : une règle ne change pas un mois clos
-  const fixK = schalterAn(FIX_GROS1); const darfK = darfLohn("lohn", drole || "", (sd && sd.schreibrechte) || null); const kondText = rechtEntzogenText("lohn", (sd && sd.schreibrechte) || null); const regelVon = (f, r, i) => { const L = ((f && f.zuschlaege) || {}).regeln || []; return (r && r.id ? L.find((x) => x && x.id === r.id) : L[i]) || {}; };   // gros-1 n°7 : le témoin APRÈS l'écriture relue (geprueftSchreiben), sous AN
+  const regelnRoh = (sd.zuschlaege && sd.zuschlaege.regeln) || [], regeln = (entwurf && entwurf.regeln) || regelnRoh; const regelSchutz = useZuschlagMonatSchutz({ sd, setStammdaten, toast });   // 24.12 : une règle ne change pas un mois clos
+  const fixK = schalterAn(FIX_GROS1) || folgenVorGesteAn(); const darfK = darfLohn("lohn", drole || "", (sd && sd.schreibrechte) || null); const kondText = rechtEntzogenText("lohn", (sd && sd.schreibrechte) || null); const regelVon = (f, r, i) => { const L = ((f && f.zuschlaege) || {}).regeln || []; return (r && r.id ? L.find((x) => x && x.id === r.id) : L[i]) || {}; };   // gros-1 n°7 : le témoin APRÈS l'écriture relue (geprueftSchreiben), sous AN
   // n°292 (Wortlaut 159 ④) : toute écriture de la liste GÈLE d'abord les
   // numéros de Lohnart. Après ce passage, chaque règle porte le sien —
   // désactiver, supprimer ou réordonner ne déplace plus personne.
   const setRegel = (i, patch) => {
     const arr = mitFestenLohnarten(regeln).map((r, j) => (j === i ? { ...r, ...patch } : r));
+    if (folgenAn) { setEntwurf((x) => ({ ...(x || {}), regeln: arr })); return ABGELEHNT; }
     return regelSchutz.schreiben({ ...sd, zuschlaege: { ...(sd.zuschlaege || {}), regeln: arr } });   // gros-1 n°7
+  };
+  const FELD_WORT = { aktiv: "aktiv", name: "name", proz: "prozent", von: "von", bis: "bis", gueltigAb: "gültig ab", lohnart: "DATEV-Lohnart" }, wortVon = (v) => (v === true ? "an" : v === false ? "aus" : v == null || v === "" ? "—" : String(v));
+  const regelnSpeichern = async () => {
+    const neu = entwurf.regeln, alt = mitFestenLohnarten(regelnRoh); setEntwurfLaeuft(true);
+    const st = await geprueftSchreiben(regelSchutz.schreiben({ ...sdJetzt.current, zuschlaege: { ...(sdJetzt.current.zuschlaege || {}), regeln: neu } }), (f) => { const da = ((f.zuschlaege || {}).regeln) || []; return da.length === neu.length && neu.every((r, i) => Object.keys(FELD_WORT).every((k) => wortVon(r[k]) === wortVon(da[i][k]))); }, { toast, was: tt("Zuschläge"),
+      ok: () => { neu.forEach((r, i) => { for (const k of Object.keys(FELD_WORT)) if (wortVon(r[k]) !== wortVon((alt[i] || {})[k])) journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: FELD_WORT[k] }, wortVon((alt[i] || {})[k]), wortVon(r[k])); }); toast && toast(tt("Regel gespeichert")); } });
+    setEntwurfLaeuft(false); if (st !== "verloren" && st !== "abgelehnt") setEntwurf((x) => (x && x.pausen ? { pausen: x.pausen } : null));
+  };
+  const pausenSpeichern = async () => {
+    const neu = entwurf.pausen, wort = (l) => (l || []).map((p) => `${p.h}h → ${p.min}min`).join(", ") || "—", alt = pausenRoh; setEntwurfLaeuft(true); const zusage = setStammdaten({ ...sdJetzt.current, pausenregel: neu }); setPausenregel(neu);
+    const st = await geprueftSchreiben(zusage, (f) => { const da = f.pausenregel || []; return da.length === neu.length && neu.every((p, i) => +p.h === +da[i].h && +p.min === +da[i].min); }, { toast, was: tt("PAUSENREGELN"), ok: () => { journal("pausenregel_geaendert", { feld: "Stufen" }, wort(alt), wort(neu)); toast && toast(tt("Regel gespeichert")); } });
+    if (st === "verloren") setPausenregel(sdJetzt.current.pausenregel); setEntwurfLaeuft(false); if (st !== "verloren") setEntwurf((x) => (x && x.regeln ? { regeln: x.regeln } : null));
   };
   const kollisionen = lohnartKollisionen(regeln);
   // Décision 30 (05.09) : le jeton se pose sur les RÈGLES en litige, pas sur
@@ -2009,11 +2027,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   // relaient, jamais en vigueur le même jour, et le fichier du Steuerberater
   // veut une seule colonne pour ce Zuschlag-là.
   const kollidiert = (r, i) => kollisionen.some((k) => k.indizes.includes(i));
-  const pausen = Array.isArray(sd.pausenregel) && sd.pausenregel.length ? sd.pausenregel : [{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }];
+  const pausenRoh = Array.isArray(sd.pausenregel) && sd.pausenregel.length ? sd.pausenregel : [{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }], pausen = (entwurf && entwurf.pausen) || pausenRoh;
   // setPausenregel : la globale PAUSENREGEL (netMinutes) doit suivre IMMÉDIATEMENT,
   // comme le fait l'éditeur Stammdaten legacy — sinon Lohn-Monat/exports calculent
   // les Netto-Stunden avec l'ancienne règle jusqu'au prochain rechargement.
-  const pauseSchreiben = (arr) => { const zusage = setStammdaten({ ...sd, pausenregel: arr }); setPausenregel(arr); return zusage; };   // gros-1 n°7 : la promesse revient (AUS : ignorée)
+  const pauseSchreiben = (arr) => { if (folgenAn) { setEntwurf((x) => ({ ...(x || {}), pausen: arr })); return ABGELEHNT; } const zusage = setStammdaten({ ...sd, pausenregel: arr }); setPausenregel(arr); return zusage; };   // gros-1 n°7 : la promesse revient (AUS : ignorée)
   const setPause = (i, key, v) => {
     const arr = pausen.map((p, j) => (j === i ? { ...p, [key]: v === "" ? "" : +v } : p));
     pauseSchreiben(arr);
@@ -2083,24 +2101,25 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
 
   // n°104 : une case réglée = déviation CONSCIENTE du standard (n°64) ;
   // « Standard » efface la ligne et rend la règle de la maison.
+  const konfigGefragt = async (patch) => { if (await regelFragen({ titel: `${tt(KONFIG_LABEL[Object.keys(patch)[0]])}?`, drole, daten: { konfig: patch } })) return setKonfig(patch); return false; };   // 25.12 (A6)
   const setAbsenzRegel = (vertragId, katId, bezahlt) => {
     const A = { ...(sd.absenzRegeln || {}) };
     A[vertragId] = { ...(A[vertragId] || {}), [katId]: bezahlt };
-    return setStammdaten({ ...sd, absenzRegeln: A });   // gros-1 n°7 : la promesse revient (AUS : ignorée)
+    return setStammdatenF(tt("Regel für Abwesenheit ändern?"))({ ...sd, absenzRegeln: A });   // gros-1 n°7 : la promesse revient (AUS : ignorée)
   };
   // 27.10.2026 · R3.2 F1 : l'option « Urlaubsentgelt 13 Wochen » — la règle
   // d'abord, le témoin ensuite (S164-5).
   const urlaubsentgeltSetzen = (an) => {
     if (an === urlaubsentgelt13Wochen(sd)) return;
     const neu = { ...sd }; if (an) neu.urlaubsentgelt = "13wochen"; else delete neu.urlaubsentgelt;
-    geprueftSchreiben(setStammdaten(neu), (f) => urlaubsentgelt13Wochen(f) === !!an, { toast, was: tt("Urlaubsentgelt"), ok: () => journal("urlaubsentgelt_geaendert", { regel: "Urlaubsentgelt" },   // L21 (M1.ba-03b) : le journal après relecture
+    geprueftSchreiben(setStammdatenF(tt("Urlaubsentgelt ändern?"))(neu), (f) => urlaubsentgelt13Wochen(f) === !!an, { toast, was: tt("Urlaubsentgelt"), ok: () => journal("urlaubsentgelt_geaendert", { regel: "Urlaubsentgelt" },   // L21 (M1.ba-03b) : le journal après relecture
       an ? "8 Std. × Grundlohn" : "13-Wochen-Durchschnitt", an ? "13-Wochen-Durchschnitt" : "8 Std. × Grundlohn") });
     // (L21 : `setStammdaten` ne rejette jamais — la relecture dit si le réglage est vraiment posé)
   };
   const absenzStandard = (vertragId) => {
     const A = { ...(sd.absenzRegeln || {}) };
     delete A[vertragId];
-    return setStammdaten({ ...sd, absenzRegeln: A });   // gros-1 n°7
+    return setStammdatenF(tt("Abwesenheit wieder auf Standard?"))({ ...sd, absenzRegeln: A });   // gros-1 n°7
   };
 
   // DÉCISION PROPRIETAIRE 07.08 (JOSAN-P0-005) : « je dois pouvoir einstellen cela
@@ -2228,8 +2247,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
     const ja = await frage({
       titel: tt("VMA-Regel ändern"),
       text: vmaFolge(regel.modus, regel.gueltigAb, vmaJetzt.lohnart),
-      details: tt("{satz}/Tag ab {stunden} h")
-        .replace("{satz}", euro(regel.satz)).replace("{stunden}", String(regel.schwelle)),
+      details: <>{tt("{satz}/Tag ab {stunden} h")
+        .replace("{satz}", euro(regel.satz)).replace("{stunden}", String(regel.schwelle))}<FolgenLohnTor geste="satz" drole={drole} daten={{ ab: regel.gueltigAb, regel: { vma: { ...(sd.vma || {}), ...regel } } }} /></>,
       okLabel: vmaFolge(regel.modus, regel.gueltigAb, vmaJetzt.lohnart),
     });
     if (!ja) return;
@@ -2255,7 +2274,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
      Zuschläge porte en plus son propre nom (`lohn-zuschlag-saetze`). */
   return (
     <div className="kf-lt stk" data-anker="lohn-konfig-auto">
-      {/* Bloc 13 : les quatre Zuschläge du template, réglables */}<ZuschlagSaetze sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast} journal={journal} /><FeiertageListe sd={sd} setStammdaten={setStammdaten} darf={darfZ} toast={toast} journal={journal} />{/* K3-ZUSCHLAG-SAETZE (30.10.2026) : ohne lohn.zuschlaege_bearbeiten kein Schirm für die Sätze — der Server verweigert ohnehin. */}
+      {/* Bloc 13 : les quatre Zuschläge du template, réglables */}<ZuschlagSaetze sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast} journal={journal} /><FeiertageListe sd={sd} setStammdaten={setStammdatenF(tt("Feiertag ändern?"))} darf={darfZ} toast={toast} journal={journal} />{/* K3-ZUSCHLAG-SAETZE (30.10.2026) : ohne lohn.zuschlaege_bearbeiten kein Schirm für die Sätze — der Server verweigert ohnehin. */}
       <fieldset data-anker="lohn-nachweis-saetze" className="zs-lesend" disabled={!darfZ} style={ZS_FS}>{!darfZ && <div className="hint">{tt(ZS_NUR_LESEN)}</div>}<section className="sec">
         <div className="sec-h"><span className="sec-n">%</span>
           <span className="sec-t">{tt("ZUSCHLÄGE ÜZ · NZ · SZ · FZ (% DES GRUNDLOHNS)")}</span></div>
@@ -2349,7 +2368,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               <GeduldigesFeld className="inp" type="date" data-testid="lohn-up-regel-ab"
                 value={upRegelAb(sd)}
                 pruefen={(v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "").trim()) ? "" : "Bitte ein Datum eingeben")}
-                onCommit={(v) => upRegelAbSetzen(sd, setStammdaten, journal, v, toast)} />
+                onCommit={(v) => upRegelAbSetzen(sd, setStammdatenF(tt("UP-Regel ab diesem Tag?")), journal, v, toast)} />
             </label>
           </div>
           <div className="hint" style={{ marginTop: 4 }}>{tt("Die Regel „UP nur bei Vollzeit bezahlt, unbezahlte UP nicht im AZK-Ist“ gilt für Monate, die am oder nach diesem Tag beginnen. Frühere Monate rechnen weiter mit der alten Regel (UP für alle bezahlt und im AZK-Ist), auch wenn sie neu gerechnet werden. Standard: 01.11.2026.")}</div>
@@ -2370,7 +2389,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               </label>
             </div>
             <div className="hint" style={{ marginTop: 4 }}>{tt("Beispiel: Grundlohn 18 €/Std., in den 13 Wochen davor viele Nachtschichten — Durchschnitt 21 €/Std. Standard: 8 × 18 € = 144 € pro Urlaubstag. Durchschnitt: 8 × 21 € = 168 € pro Urlaubstag. Die Zahl der Urlaubstage auf dem Urlaubskonto ändert sich dadurch nicht.")}</div>
-          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} /><VmaAussendienstFeld sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} /><ArbeitgeberAnteilFeld sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
+          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdatenF(tt("AZK-Regel ändern?"))} journal={journal} /><VmaAussendienstFeld sd={sd} setStammdaten={setStammdatenF(tt("VMA Außendienst ändern?"))} journal={journal} toast={toast} /><ArbeitgeberAnteilFeld sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
         </div>
       </section>
 
@@ -2384,10 +2403,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                 « Ausfall (bezahlt): Zuschläge einrechnen » est RETIRÉE : à partir du 01.10.2026 le moteur ne l'écoute
                 plus (lib/lohn.js#ausfallZuschlagAltRecht) ; la valeur rangée ne vaut que pour les mois déjà payés. */}
             <label className="chk"><input type="checkbox" data-anker="lohn.konfig.nurBestaetigt" checked={!!konfig.nurBestaetigt}
-              onChange={(e) => setKonfig({ nurBestaetigt: e.target.checked })} />
+              onChange={(e) => konfigGefragt({ nurBestaetigt: e.target.checked })} />
               {tt("Nur bestätigte Stunden zählen (grün)")}</label>
             <label>{tt("Brutto-Rundung")}
-              <JosanWahl className="inp" data-anker="lohn.konfig.rundung" value={konfig.rundung} onChange={(e) => setKonfig({ rundung: e.target.value })}>
+              <JosanWahl className="inp" data-anker="lohn.konfig.rundung" value={konfig.rundung} onChange={(e) => konfigGefragt({ rundung: e.target.value })}>
                 <option value="none">{tt("keine")}</option>
                 <option value="cent">{tt("auf Cent")}</option>
                 <option value="euro">{tt("auf Euro")}</option>
@@ -2556,6 +2575,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                   {kollidiert(r, i) && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("Nummer doppelt vergeben")}</span>}</td>
               </tr>
             ))}</tbody></table></div>
+          {entwurf && entwurf.regeln && <RegelEntwurf regel={{ zuschlaege: { ...(sd.zuschlaege || {}), regeln: entwurf.regeln } }} drole={drole} laeuft={entwurfLaeuft} onSpeichern={regelnSpeichern} onVerwerfen={() => setEntwurf((x) => (x && x.pausen ? { pausen: x.pausen } : null))} />}
           <div className="hint">{tt("Nacht = Zeitfenster (z. B. 22:00–06:00) · Sonntag/Samstag/Feiertag nach Wochentag bzw. Feiertagsliste.")}</div>
           <div className="hint">{tt("Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.")}</div>
         </div>
@@ -2630,6 +2650,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                 }}>✕</button></td>
               </tr>
             ))}</tbody></table></div>
+          {entwurf && entwurf.pausen && <RegelEntwurf regel={{ pausenregel: entwurf.pausen }} drole={drole} laeuft={entwurfLaeuft} onSpeichern={pausenSpeichern} onVerwerfen={() => setEntwurf((x) => (x && x.regeln ? { regeln: x.regeln } : null))} />}
           <button className="btn" onClick={() => {
             if (fixK) { const arr = [...pausen, { h: 0, min: 0 }]; geprueftSchreiben(addPause(), (f) => JSON.stringify(f.pausenregel || null) === JSON.stringify(arr), { toast, was: tt("PAUSENREGELN"), ok: () => journal("pausenregel_stufe_hinzugefuegt", { stufe: String(pausen.length + 1) }, "—", "0h → 0min") }); return; }   // gros-1 n°7
             journal("pausenregel_stufe_hinzugefuegt", { stufe: String(pausen.length + 1) }, "—", "0h → 0min");

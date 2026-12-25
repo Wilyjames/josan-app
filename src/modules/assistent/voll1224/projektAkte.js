@@ -3,12 +3,11 @@ import { txt, klein, orteImSatz, rufNeu, nein, RUECKNAHME, darf, sdVon, tagLesen
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
 import { euro, zahlAusDe } from "../../../lib/format.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { kurz, teilen, ohneEnde, enthaelt, planWochen, PLAN_FEHLT, projektName, nummern, projektFinden, projektZeile, einProjekt, Halt, mitHalt } from "./projektHilfe.js";
+import { kurz, teilen, ohneEnde, enthaelt, planWochen, PLAN_FEHLT, projektName, nummern, projektFinden, projektZeile, einProjekt, mitOrt, Halt, mitHalt } from "./projektHilfe.js";
 
 export const AKTE_TUER = Object.freeze({ ANLEGEN: "projektAnlegen", ABSCHLIESSEN: "projektAbschliessen", NACHTRAG: "nachtragErfassen", TERMIN: "kundenterminAnlegen" });
 const NUR_MIT_NACHTRAG = "projekte:loeschen-nur-mit-nachtrag";
 const kopfZeilen = (p) => [["Projekt", projektName(p)], ...(nummern(p) ? [["Nummer", nummern(p)]] : []), ...(txt(p.kunde) ? [["Kunde", txt(p.kunde)]] : [])];
-
 // ---- 1. un projet depuis l'Auftrag du plan -------------------------------------------------------
 const FELD = [["kunde", /^kunde:?\s+(.+)$/iu], ["pnr", /^(?:projekt-?\s?)?(?:nummer|nr\.?):?\s+(.+)$/iu], ["anr", /^a-?(?:nummer|nr\.?):?\s+(.+)$/iu], ["budget", /^budget:?\s+([\d.,]+)\s*(?:€|euro)?$/iu], ["von", /^(?:beginn|start)\S*:?\s+(?:am\s+)?(.+)$/iu], ["bis", /^ende:?\s+(?:am\s+)?(.+)$/iu]];
 /** « Hanau Nord, Kunde Muster Bau, Nummer P-77, Budget 5.000 Euro ». */
@@ -47,7 +46,7 @@ async function abschliessenLesen(o) {
   const bsp = "Zum Beispiel: Schließ die Baustelle Hanau ab"; const alle = await o.lesen.pjProjekte(); if (!alle) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts abgeschlossen." };
   const aktiv = alle.filter((p) => p && !p.archiviert && !p.geloescht); const r = einProjekt(o.satz, aktiv, bsp);
   if (r.halt) { const alt = projektFinden(o.satz, alle.filter((p) => p && p.archiviert)); return alt.projekt && !(projektFinden(o.satz, aktiv).mehrere || []).length ? { halt: "Dieses Projekt ist schon abgeschlossen und liegt im Archiv.", zeilen: kopfZeilen(alt.projekt) } : r; }
-  const p = r.projekt; const zeilen = kopfZeilen(p); const tag = new RegExp(`\\b(?:am|zum|ab)\\s+(${TAGWORT})`, "iu").exec(o.satz); if (tag && tagLesen(tag[1], o.jetzt) !== berlinTag(o.jetzt)) return { halt: `Wily schließt ein Projekt nur sofort ab, nicht für einen anderen Tag. ${bsp}`, zeilen };
+  const p = r.projekt; const zeilen = mitOrt(kopfZeilen(p), o); const tag = new RegExp(`\\b(?:am|zum|ab)\\s+(${TAGWORT})`, "iu").exec(o.satz); if (tag && tagLesen(tag[1], o.jetzt) !== berlinTag(o.jetzt)) return { halt: `Wily schließt ein Projekt nur sofort ab, nicht für einen anderen Tag. ${bsp}`, zeilen };
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT, zeilen }; const x = await offenePunkte(o, p, weeks); if (!x) return { halt: "Die Nachträge oder die Rechnungen sind nicht gelesen. Es wird nichts abgeschlossen.", zeilen };
   const orte = (p.baustellen || []).map(txt).filter(Boolean);
   return { zeilen: [...zeilen, ...(orte.length > 1 ? [["Gehört dazu", kurz(orte)]] : []), ["Noch offen", x.offen.length ? kurz(x.offen, 8) : "nichts"]],
@@ -67,7 +66,7 @@ async function nachtragLesen(o) {
   const [{ NACHTRAG_TRACKER_SCHALTER }, { modellProjekt, NACHTRAG_MODELL_SCHALTER }, { losName }] = await Promise.all([import("../../projekte/einsatzProjekt.js"), import("../../projekte/nachtragModell.js"), import("../../projekte/trackerStatus.js")]);
   let los = null; const lose = (Array.isArray(p.lose) ? p.lose : []).filter(Boolean); if (schalterAn(NACHTRAG_TRACKER_SCHALTER)) { const l = lose.length === 1 ? lose : lose.filter((x) => enthaelt(rest, losName(x)) || enthaelt(kopf, losName(x))); if (l.length === 1) { los = l[0]; if (enthaelt(rest, losName(los))) rest = rest.replace(losName(los), " "); } }
   const betreff = ohneEnde(rest.split(/[,;]/u).map(txt).filter((x) => x && !/^(?:für|zu|von|netto|und)$/iu.test(x)).join(", ")).replace(/\s+(?:für|zu|über|von)$/iu, "");
-  const zeilen = [...kopfZeilen(p), ...(los ? [["Los", losName(los)]] : []), ["Wofür", betreff || "fehlt"], ...(menge ? [["Menge", `${String(menge).replace(".", ",")} ${einheit}`]] : []), ["Betrag", betrag == null ? "fehlt" : `${euro(betrag)} netto`], ["Begründung", begruendung || "keine"]];
+  const zeilen = [...mitOrt(kopfZeilen(p), o), ...(los ? [["Los", losName(los)]] : []), ["Wofür", betreff || "fehlt"], ...(menge ? [["Menge", `${String(menge).replace(".", ",")} ${einheit}`]] : []), ["Betrag", betrag == null ? "fehlt" : `${euro(betrag)} netto`], ["Begründung", begruendung || "keine"]];
   if (schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(p)) return { halt: "In diesem Projekt entsteht ein Nachtrag aus den Positionen im LV. Das machst du im Projekt selbst.", zeilen };
   if (schalterAn(NACHTRAG_TRACKER_SCHALTER) && !los) return { halt: lose.length ? `Zu welchem Los? Es gibt: ${kurz(lose.map(losName))}. ${bsp.replace(", weil", ", Los 1, weil")}` : "Dieses Projekt hat noch kein Los. Erst das LV importieren, dann den Nachtrag.", zeilen };
   if (!betreff || betrag == null || !(betrag > 0)) return { halt: `Wily braucht, wofür der Nachtrag ist, und den Betrag. ${bsp}`, zeilen };
@@ -81,7 +80,7 @@ const UHR = /\bum\s+(\d{1,2})(?:[:.](\d{2}))?\s*(?:uhr)?(?=[\s,.:;]|$)/iu;
 async function terminLesen(o) {
   const bsp = "Zum Beispiel: Bereite den Kundentermin für Hanau am 12.01.2027 um 10 Uhr vor"; const projekte = await o.lesen.pjProjekte(); if (!projekte) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts angelegt." }; const { kopf, text } = teilen(o.satz);
   const r = einProjekt(kopf, projekte.filter((p) => p && !p.archiviert && !p.geloescht), bsp); if (r.halt) return r; const p = r.projekt; const t = new RegExp(`(?:^|\\s)(${TAGWORT})(?=[\\s,.:;]|$)`, "iu").exec(kopf); const tag = t ? tagLesen(t[1], o.jetzt) : null; const u = UHR.exec(kopf); const uhr = u && Number(u[1]) < 24 && Number(u[2] || 0) < 60 ? `${u[1].padStart(2, "0")}:${u[2] || "00"} Uhr` : "";
-  const zeilen = kopfZeilen(p), gesagt = orteImSatz(kopf, o.welt)[0]; if (gesagt && !zeilen.some(([, w]) => txt(w).includes(gesagt))) zeilen.push(["Baustelle", gesagt]); if (!tag) return { halt: `${t ? "Dieser Tag ist schon vorbei." : "Es fehlt der Tag."} ${bsp}`, zeilen };
+  const zeilen = mitOrt(kopfZeilen(p), o); if (!tag) return { halt: `${t ? "Dieser Tag ist schon vorbei." : "Es fehlt der Tag."} ${bsp}`, zeilen };
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT, zeilen }; const x = await offenePunkte(o, p, weeks); if (!x) return { halt: "Die Nachträge oder die Rechnungen sind nicht gelesen. Es wird nichts angelegt.", zeilen };
   const nt = x.nachtraege.filter((n) => n && n.projektId === p.id && ["erfasst", "pruefung", "eingereicht"].includes(n.status)).map((n) => `${txt(n.nr)} ${txt(n.betreff)}, ${euro(n.betrag || 0)}`);
   const punkte = [["Noch offen", x.offen.length ? kurz(x.offen, 8) : "nichts"], ...(nt.length ? [["Nachträge ohne Entscheidung", kurz(nt)]] : []), ...(text ? [["Notiz", text]] : [])];
@@ -93,7 +92,7 @@ async function terminLesen(o) {
 const DING = "(?:baustellen?|projekte?s?)";
 const IM_PLAN = /\b(?:wochen)?plan\b|\bkw\b|\bwoche\b|\bschicht/iu;
 export const AKTE_GESTEN = Object.freeze([
-  { id: "projektab", titel: "Projekt abschließen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"], re: new RegExp(`^(?:bitte\\s+)?(?:schlie(?:ß|ss)\\S*\\s.*\\bab\\b|(?:beende|archivier)\\S*\\s+(?:.*\\s)?${DING}\\b|(?:setz|stell|markier|mach)\\S*\\s+(?:.*\\s)?${DING}\\b.*\\b(?:abgeschlossen|fertig|beendet)\\b)`, "iu"),
+  { id: "projektab", titel: "Projekt abschließen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"], re: new RegExp(`^(?!.*\\bplanungsf[aä]ll)(?:bitte\\s+)?(?:schlie(?:ß|ss)\\S*\\s.*\\bab\\b|(?:beende|archivier)\\S*\\s+(?:.*\\s)?${DING}\\b|(?:setz|stell|markier|mach)\\S*\\s+(?:.*\\s)?${DING}\\b.*\\b(?:abgeschlossen|fertig|beendet)\\b)`, "iu"),
     passt: (s, welt) => !/^\S+\s+(?:\S+\s+){0,2}?(?:monat\S*|tag\S*|woche|kw|aufgabe\S*|abweichung\S*|unterweisung\S*|bericht\S*|ma(?:ß|ss)nahme\S*|lohn\S*|inventur|schicht\S*|vertrag\S*)(?=\s)/iu.test(s.replace(/^bitte\s+/iu, "")) && (new RegExp(`\\b${DING}\\b`, "iu").test(s) || projektNamen(welt).some((x) => enthaelt(s, x)) || orteImSatz(s, welt).length > 0), lesen: abschliessenLesen },
   { id: "projektneu", titel: "Projekt anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"], re: new RegExp(`^(?:bitte\\s+)?(?:(?:leg|erstell|eröffne|mach)\\S*\\s+(?:mir\\s+)?(?:(?:die|das|ein|eine|einen|aus)\\s+)?(?:neue[sn]?\\s+)?${DING}\\b|(?:leg|erstell|mach|übernimm)\\S*\\s+.*\\bauftrag\\b.*\\bals\\s+(?:neues\\s+)?projekt\\b)`, "iu"), passt: (s) => !IM_PLAN.test(s.replace(/:\s.*$/u, "")) && !/\bab\s*[.!]*$/iu.test(s), lesen: anlegenLesen },
   { id: "nachtrag", titel: "Nachtrag erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["nachtrag"], re: /^(?:bitte\s+)?(?:erstell|erfass|leg|schreib|mach|trag)\S*\s+(?:mir\s+)?(?:(?:ein|eine|einen|den|neuen)\s+)*nachtrag\b/iu, lesen: nachtragLesen },

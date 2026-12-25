@@ -76,7 +76,7 @@ export function kandidaten(art, satz, b, { welt = null, jetzt = new Date() } = {
   if (art === "person" || art === "mitWem") { const alle = namen(W.personen).length ? namen(W.personen) : kollegen(welt), da = [...new Set([...liste.filter((x) => !alle.length || alle.includes(x)), ...alle])]; return da.map((x) => [x, art === "mitWem" ? [ein(`mit ${x}`)] : [ein(x), ein(`für ${x}`), ein(`von ${x}`), `${x}: ${satz}`, `${x} fehlt heute`].slice(0, /fehlt|nicht da/iu.test(satz) ? 5 : 3)]); }
   if (art === "grund") return (/\bstunden\b/iu.test(satz) ? ["Zu wenig Stunden", "Das Ende stimmt nicht", "Die Pause stimmt nicht"] : ["Arzttermin", "Familie", "Termin beim Amt"]).map((x) => [x, [`${txt(satz).replace(/[\s.!?:]+$/u, "")}: ${x}`]]);
   if (art === "ort") return [...new Set([...liste, ...namen(W.baustellen)])].map((x) => [x, [ein(`in ${x}`), ein(`nach ${x}`), ein(`für ${x}`), ein(`auf ${x}`)]]);
-  if (art === "fahrzeug") return [...new Set([...((((welt || {}).data || {}).fuhrpark || {}).fahrzeuge || []).map((f) => txt(f && f.kennzeichen)).filter(Boolean), ...liste.map((x) => (/\b[A-ZÄÖÜ]{1,3}-[A-Z]{1,2} ?\d{1,4}\b/u.exec(x) || [""])[0]).filter(Boolean)])].map((x) => [x, [ein(`für ${x}`), ein(x)]]);
+  if (art === "fahrzeug") return [...new Set([...((((welt || {}).data || {}).fuhrpark || {}).fahrzeuge || []).map((f) => txt(f && f.kennzeichen)).filter(Boolean), ...liste.map((x) => (/(?:\b|\B(?=[äöüÄÖÜ]))[A-ZÄÖÜ]{1,3}-[A-Z]{1,2} ?\d{1,4}\b/u.exec(x) || [""])[0]).filter(Boolean)])].map((x) => [x, [ein(`für ${x}`), ein(x)]]);
   if (art === "kunde") return [...new Set([...liste, ...namen(W.kunden)])].map((x) => [x, [ein(`für ${x}`), ein(`vom Kunden ${x}`)]]);
   if (art === "abteilung") return ["Einsatzleitung", "Verwaltung", "Lohnbuchhaltung", "Koordination"].map((x) => [x, [ein(`der ${x}`), ein(`für die ${x}`)]]);
   return liste.map((x) => [x, /:\s/u.test(x) ? [...ding(x), ...anPlatz(art, satz, x.split(/:\s/u)[0]), ein(`zu ${x.split(/:\s/u)[0]}`)] : ding(x)]);
@@ -131,16 +131,23 @@ async function angabeSatz(q, befehl, satz, { lies } = {}) {
   }
   return best;
 }
+/** Mitten im Satz gefragt (« azk linus stand jetz », « morgen ich arbeit oder frei », « resturlaub cleo ») : das ist die nächste Frage, kein Wert für die offene Karte. */
+export const NEUE_FRAGE = /(?:^|\s)(?:oder (?:nicht|nein|frei|wie|was|doch|noch)|stand(?: jetzt?)?$|wieviel\p{L}*|wie viele?|welche[rsnm]?|resturlaub|zeitkonto|stundenkonto|adresse|telefonnummer)(?![\p{L}])|(?:^|\s)(?:wer|wo|wann|warum)$/iu;
+/** Der Satz nennt jemand anderen als die Karte : er gehört nicht zu ihr (« weil Linus krank war » bleibt ein Grund). */
+export function anderePerson(befehl, wert, art, welt) {
+  if (art === "person" || art === "mitWem" || /^(?:weil|wegen|für|statt|mit)(?![\p{L}])/iu.test(wert)) return false; const da = klein(zeilenVon(befehl).filter(([k]) => /^(?:Person|Mitarbeiter|Für)/u.test(txt(k))).map(([, w]) => txt(w)).join(" ")); if (!da) return false;
+  const worte = klein(wert).split(/[^\p{L}-]+/u); return ((woerterDerWelt(welt) || {}).personen || []).map((x) => klein(x && x.name !== undefined ? x.name : x).split(/\s+/u)).some((n) => n[0] && n[0].length > 2 && worte.includes(n[0]) && !da.includes(n[0]));
+}
 /** Sieht das wie ein Wert aus (« KW 52 », « Musterstadt », « am Freitag », « 300 Euro »), nicht wie eine Frage oder ein neuer Auftrag? */
-export const istWert = (q) => { const s = txt(q).replace(/[.!\s]+$/u, ""); return !!s && s.split(/\s+/u).length < 7 && !/\?|^⇢/u.test(s) && !/^(?:ja|nein|nee|nö|ok|okay|doch|stopp?|abbrechen|danke|mach|und|wer|wen|wem|was|wie|wo|wohin|wann|warum|wieso|welche[rsnm]?|zeig|öffne)(?![\p{L}])/iu.test(s); };
+export const istWert = (q) => { const s = txt(q).replace(/[.!\s]+$/u, ""); return !!s && s.split(/\s+/u).length < 7 && !/\?|^⇢/u.test(s) && !/^(?:ja|nein|nee|nö|ok|okay|doch|stopp?|abbrechen|danke|mach|und|wer|wen|wem|was|wie|wo|wohin|wann|warum|wieso|welche[rsnm]?|zeig|öffne|hat|hab|habe|haben|kann|darf|sind|gibts?|muss|soll|azk)(?![\p{L}])/iu.test(s) && !NEUE_FRAGE.test(s); };
 const FORM = { woche: ["", "in ", "für "], tag: ["", "am ", "ab "], tagVorbei: ["am ", "vom ", ""], zeitraum: ["", "vom "], ort: ["in ", "nach ", "für ", "auf ", ""], person: ["", "für ", "von "], mitWem: ["mit ", ""], betrag: ["von ", ""], monat: ["für ", "im ", ""], grund: [": "], uhrzeit: ["von ", ""], liste: ["", "in ", "für ", "von ", ": "] };
 /** Die Karte hat gefragt, die Person tippt nur den Wert : → der ganze Satz mit dem Wert, wenn die Karte damit weiterkommt ; sonst null (dann wird der Text wie immer gelesen). */
 export async function wertAufKarte(befehl, satz, wert, { lies, welt = null, angabe = false, kurz = true } = {}) {
-  if (angabe) { const neu = typeof lies === "function" ? await angabeSatz(wert, befehl, satz, { lies }).catch(() => null) : null; if (neu || !kurz) return neu; }   // A5 : auch « treffpunkt ist um sechs », nicht nur der nackte Wert
+  if (angabe) { const neu = typeof lies === "function" && !NEUE_FRAGE.test(txt(wert)) && !anderePerson(befehl, txt(wert), fehlArt(haltText(befehl)) || "liste", welt) ? await angabeSatz(wert, befehl, satz, { lies }).catch(() => null) : null; if (neu || !kurz) return neu; }   // A5 : auch « treffpunkt ist um sechs », nicht nur der nackte Wert
   if (befehl && !befehl.blockiert) return wertAufFertige(befehl, satz, wert, { lies, welt });
   if (!befehl || !befehl.blockiert || befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !istWert(wert) || keineAdresse(befehl, wert)) return null;
   const w = txt(wert).replace(/[.!\s]+$/u, ""), k = klein(w), knopf = (befehl.wahl || []).filter((x) => klein(x.text) === k || (k.length > 3 && klein(x.text).startsWith(k))); if (knopf.length === 1) return knopf[0].frage;
-  const h = haltText(befehl), art = fehlArt(h) || "liste", ort = ((woerterDerWelt(welt) || {}).baustellen || []).map((x) => txt(x && x.name !== undefined ? x.name : x)).filter((x) => k.length > 3 && klein(x).startsWith(k)), voll = ort.length === 1 ? ort[0] : w;
+  const h = haltText(befehl), art = fehlArt(h) || "liste"; if (anderePerson(befehl, w, art, welt)) return null; const ort = ((woerterDerWelt(welt) || {}).baustellen || []).map((x) => txt(x && x.name !== undefined ? x.name : x)).filter((x) => k.length > 3 && klein(x).startsWith(k)), voll = ort.length === 1 ? ort[0] : w;
   // A5 25.12 : « Lohn freigeben », dann « dezember » : dieselbe Karte für den Dezember, auch wenn sie dort noch etwas aufhält
   const zeitwert = REIN.test(w) || new RegExp(`^(?:im |für |für den )?(?:${MONATE.join("|")})(?: \\d{4})?$`, "iu").test(w), gesamt = (b) => klein(JSON.stringify([zeilenVon(b), haltText(b)]));
   const vor = /^(?:am|ab|vom|von|in|im|nach|für|auf|mit|bis|heute|morgen|gestern|übermorgen)(?![\p{L}])/iu.test(voll) ? ["", ": "].slice(0, zeitwert ? 1 : 2) : [...new Set([...FORM[art], ...FORM.liste])].filter((v) => !zeitwert || v !== ": "); let halb = null, anders = null;

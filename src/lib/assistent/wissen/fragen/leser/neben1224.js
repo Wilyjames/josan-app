@@ -74,6 +74,12 @@ export const NEBEN = {
     leser(x) {
       const E = schichtenIn(x, ALLES); if (!x.f.baustelle) return rueckfrage("Auf welcher Baustelle?", einmal(E.map((e) => txt(e.baustelle)))); if (!E.length) return ohnePlan(x, this.titel, null, PLAN);
       const dort = E.filter((e) => istOrt(x, e.baustelle) && e.iso <= x.heute), P = aktive(x).filter((m) => !istBuero(m)), nie = P.filter((m) => !dort.some((e) => (txt(e.maId) && txt(m.id) ? txt(e.maId) === txt(m.id) : gleicherName(e.name, m.name)))).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b));
+      const frage = txt(x.f.roh || x.f.text).toLowerCase(), wort = (l) => zahlWort(l.length, "Person hat", "Personen haben");   // « Wer kennt Testdorf schon? » und « Wer war am längsten nicht mehr dort? » : die anderen als « nie »
+      if (/\bkennt\b|schon (?:ein)?mal|\bnicht mehr\b/u.test(frage) && !/\bnie\b/u.test(frage)) {
+        const weg = /\bnicht mehr\b/u.test(frage), l = P.map((m) => ({ n: txt(m.name), t: dort.filter((e) => (txt(e.maId) && txt(m.id) ? txt(e.maId) === txt(m.id) : gleicherName(e.name, m.name))).map((e) => e.iso).sort() })).filter((p) => p.t.length).sort((p, q) => (weg ? 1 : -1) * p.t.at(-1).localeCompare(q.t.at(-1)) || p.n.localeCompare(q.n));
+        const kopf = !l.length ? `Im geladenen Plan hat noch niemand auf ${x.f.baustelle} gearbeitet.` : weg ? `Am längsten nicht mehr auf ${x.f.baustelle}: ${l[0].n}, zuletzt am ${datum(l[0].t.at(-1))}.` : `${wort(l)} schon auf ${x.f.baustelle} gearbeitet.`;
+        return satz(kopf, l.map((p) => ({ text: `${p.n}: ${zahlWort(new Set(p.t).size, "Tag", "Tage")}, zuletzt am ${datum(p.t.at(-1))}`, ziel: PLAN })), { ziel: PLAN, max: 30, grenze: `${gesehen(x)} Was davor war, sehe ich hier nicht.` });
+      }
       return satz(nie.length ? `${zahlWort(nie.length, "Person hat", "Personen haben")} im geladenen Plan noch nie auf ${x.f.baustelle} gearbeitet.` : `Alle haben im geladenen Plan schon auf ${x.f.baustelle} gearbeitet.`, nie.map((n) => ({ text: n, ziel: PLAN })), { ziel: PLAN, max: 30, grenze: `${gesehen(x)} Was davor war, sehe ich hier nicht.` });
     },
   },

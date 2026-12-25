@@ -8,7 +8,7 @@ import { alsProfil } from "../../v2/anschluss/__tests__/_rechte.js";
 import { wocheFertig } from "../daten/smartDossier.js";
 import { dingeVon, stadtListe, wegSicht } from "../daten/stadtListe1225.js";
 import { getanMerken, getanNachziehen, schonGetan } from "../dossierWeg.js";
-import { dossierReihe, ergebnis, sender } from "../stadtPost1225.js";
+import { dossierReihe, ergebnis, sender, STADT_MAX_MS, wennStadtSteht } from "../stadtPost1225.js";
 import { empfangNeu } from "../../planspielFassung/loesen/empfang.js";
 import { Weg } from "../WegZurNull.jsx";
 
@@ -68,5 +68,20 @@ describe("die Dossiers und der Versand", () => {
   });
   it("dasselbe geht nur einmal hinaus ; die Nummer wächst weiter, auch nach « Neu laden »", () => {
     const post = [], an = { postMessage: (m) => post.push(m) }, m = stadtListe(woche([e("a")])), s = sender(an, "https://x"); expect([s(m), s({ ...m })]).toEqual([true, false]); sender(an, "https://x")(m); expect(post).toHaveLength(2); expect(post[1].nr).toBeGreaterThan(post[0].nr); expect(post[0]).toMatchObject({ kanal: "josan-planspiel", v: 1, art: "dossier-liste", noch: 1 });
+  });
+});
+
+describe("K7: die Stadt zuerst, dann die Rechnung der Liste", () => {
+  const welt = (phase) => { const W = { phase, dok: { querySelector: (q) => (q === ".pfh" && W.phase ? { getAttribute: () => W.phase } : null) } }; return W; }, ruhe = (g) => g();
+  it("wartet, solange die Stadt sich zeichnet ; keine Stadt, oder sie steht schon: sofort", () => {
+    vi.useFakeTimers(); try {
+      const f = vi.fn(), W = welt("laden"); wennStadtSteht(f, { dok: W.dok, ruhe }); vi.advanceTimersByTime(1000); expect(f).not.toHaveBeenCalled(); W.phase = "seite"; vi.advanceTimersByTime(100); expect(f).toHaveBeenCalledTimes(1); expect(vi.getTimerCount()).toBe(0);
+      for (const p of [null, "seite", "fehler"]) { const g = vi.fn(); wennStadtSteht(g, { dok: welt(p).dok, ruhe }); expect(g).toHaveBeenCalledTimes(1); }
+    } finally { vi.useRealTimers(); }
+  });
+  it("nie länger als STADT_MAX_MS ; zugemacht: nichts mehr", () => {
+    vi.useFakeTimers(); try {
+      const f = vi.fn(), g = vi.fn(); wennStadtSteht(f, { dok: welt("laden").dok, ruhe }); const ab = wennStadtSteht(g, { dok: welt("laden").dok, ruhe }); ab(); vi.advanceTimersByTime(STADT_MAX_MS + 100); expect(f).toHaveBeenCalledTimes(1); expect(g).not.toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0);
+    } finally { vi.useRealTimers(); }
   });
 });

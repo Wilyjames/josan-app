@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Teil } from "../premium/leitstandBausteine.jsx";
-import NurAnsehen from "../NurAnsehen.jsx";
+import NurAnsehen from "../NurAnsehen.jsx"; import { einstellungNachlesen } from "../leitstand/einstellungSofort1225.js";
 import { ZAHL_TEXT, grenzenVon, refusZahl, schwellenAdminAn, zahlText, zahlenPorten } from "./schwellenZahlen.js";
 
 const CSS = `
@@ -60,6 +60,7 @@ export default function SchwellenZahlen({ nurLesen = false, melden = () => {}, n
     let lebt = true; P.lesen().then((r) => { if (lebt) setD(r); });
     return () => { lebt = false; };
   }, [P]);
+  useEffect(() => (P ? einstellungNachlesen(() => P.lesen(), setD) : undefined), [P]);   // REGLER-100 (25.12.) : réglé ailleurs → relu ici
   const speichern = useCallback(async (schluessel, wert) => {
     const r = await P.setzen({ schluessel, wert });
     if (!r.fehler) { melden(r, `${ZAHL_TEXT[schluessel].name}: ${zahlText(schluessel, wert)}`); setD(await P.lesen()); await nachher(); }

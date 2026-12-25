@@ -28,7 +28,7 @@ const kurz = (w, id, links) => {   // der Text für die anderen : was die erste 
   if (/^(?:ich\s+)?bin\s+krank|^ich\s+.*krank/iu.test(links)) return `Ich bin krank${w.am ? ` und komme ${w.am} nicht` : ""}`; return gross(links);
 };
 const FAHRT_LINKS = /(?:^|\s)(?:fährt|fahrer|fahren|mitfahr\p{L}*|besatzung|abfahrt|fahrgemeinschaft)(?!\p{L})/iu, NACHFRAGEN = /^erinner\p{L}*\s+mich\b.*(?:^|\s)(?:nachfrag|nachhak|nachschau|nachseh|dran\s+bleib|dranbleib)\p{L}*$/iu;
-const FUER = /(^|\s)(?:ihn|ihm|ihr|ihnen|sie|se|(?:den|dem)(?=\s*$|\s+(?:als|raus|weg|aus|ein|gleich|auch|wieder|mit|nach|bei|dann|bitte)(?!\p{L})))(?=\s|$)/iu;
+const FUER = /(^|\s)(?:ihn|ihm|ihr|ihnen|sie|se|(?:den|dem)(?=\s*$|\s+(?:als|raus|weg|aus|ein|gleich|auch|wieder|mit|nach|bei|dann|bitte)(?!\p{L})))(?=[\s,:]|$)/iu;
 /** Die zweite Bitte, für sich allein gesagt. */
 function ganz(rechts, links, { welt, jetzt, kontext, vorher }) {
   let r = txt(rechts).replace(/[\s.!]+$/u, ""); const w = vorher.w, name = w.personen.length === 1 ? w.personen[0] : "", da = genannte(r, maVon(welt)).length;
@@ -38,6 +38,7 @@ function ganz(rechts, links, { welt, jetzt, kontext, vorher }) {
     if (LEUTE.test(wem)) return nurSie && w.leute && !w.ort ? `Schick ${w.leute} eine Nachricht: ${text}` : dort && !/\ballen\b/iu.test(wem) ? `Sag allen in ${dort} ${w.am || "heute"} Bescheid: ${text}` : /\bmein|\bteam/iu.test(wem) ? `Schick meinem Team eine Nachricht: ${text}` : /\ballen\b/iu.test(wem) ? `Schick allen eine Nachricht: ${text}` : `Schick eine Nachricht: ${text}`;
     if (/^(?:ihm|ihr|em|eam)$/iu.test(wem) && name) return `Schick ${name} eine Nachricht: ${text}`; if (da) return `Schick ${genannte(r, maVon(welt))[0][0]} eine Nachricht: ${text}`;
   }
+  const anSie = name ? /^(?:bitte\s+)?(?:schreib|schick|sag|antwort)\p{L}*\s+(?:ihm|ihr)(?::\s*|,\s+(?!dass?\s|ob\s|er\s|sie\s))(.{3,})$/iu.exec(r) : null; if (anSie) return `Schick ${name} eine Nachricht: ${gross(anSie[1])}`;   // A1 25.12 : « … und schreib ihr: treffpunkt ist das tor »
   if (NACHFRAGEN.test(r)) { const d = werteImSatz(r, { welt, jetzt }); if (d.am) return `Erinnere mich ${d.am} an: Nachfragen, ${gross(links)}`; }
   const losMit = /^(?:bitte\s+)?(?:sag|schreib|gib)\p{L}*\s+(?:allen|denen|ihnen|den\s+(?:mitfahrern|leuten|anderen))\s+(?:bescheid\s*,?\s+)?(?:dass?\s+)?(.{4,})$/iu.exec(r), fahrer = losMit && FAHRT_LINKS.test(links) && genannte(links, maVon(welt)).filter((l) => l.length === 1).map((l) => l[0])[0];
   if (fahrer) return `Informiere die Besatzung von ${fahrer} ${w.am || "heute"}: ${gross(ausNebensatz(`dass ${losMit[1]}`))}`;   // S5 25.12 : « allen » heißt hier : wer mit in dem Auto sitzt

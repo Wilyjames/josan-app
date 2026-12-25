@@ -36,6 +36,13 @@ const GEGENTEIL = [
   [/^Fordere\s.*zurück/u, (s) => /(?:ist|sind|hat|wurde|wieder)\s.*zurück|zurück(?:gezahlt|gegeben|gekommen|bekommen)/iu.test(s)],
   [/neue\s+(?:Schicht|Posten)|einen\s+Posten|noch\s+(?:einen|eine)\s/u, (s) => /nur\s+noch|reich(?:t|en)|genüg|weniger|zu\s+viel|kein\p{L}*\s+(?:zwei|drei|vier|fünf|\d)/iu.test(s)],
 ];
+//  Das Wort, das filtert (S1, Rejeu 25.12.) : steht es im Satz und fehlt es in der Lesart, dann hat die Lesart es verloren (« Wie viele Nachtstunden » → alle Stunden)
+const FILTER = [
+  [/nacht|nächte/iu], [/fehl\p{L}*|(?:^|\s)(?:ohne|kein\p{L}*|nie|niemals|noch\s+nicht)(?=\s|$|[?.,!])/iu, /fehl|ohne|kein|nie|nicht|offen|unvollständig|überfällig/iu], [/geschlossen|abgeschlossen|erledigt/iu], [/doppelt/iu, /doppelt|zwei/iu], [/verlust|(?:im|ins)\s+minus/iu, /verlust|minus|gewinn|mehr\s+Kosten/iu],
+  [/vergleich|verglichen|\sgegen\s|gegenüber/iu, /vergleich|gegen|entwickelt|mehr|weniger/iu], [/teilzeit|minijob|vollzeit/iu], [/seit\s+wann/iu, /seit|wann/iu], [/letzte[ns]?\s+mal|zuletzt/iu, /letzte|zuletzt|wann/iu], [/pro\s+(?:monat|woche|tag|jahr|kopf|person|mann)|je\s+(?:monat|woche|tag|person|kunde)/iu, /pro|je|monat\s+für|woche\s+für|durchschnitt|schnitt/iu],
+  [/sprach\p{L}*|(?:polnisch|rumänisch|russisch|türkisch|arabisch|englisch|deutsch|ukrainisch)(?!\p{L})/iu, /sprach|sprich/iu], [/wochenende|samstags?|sonntags?/iu, /wochenende|samstag|sonntag/iu], [/feiertag/iu], [/meiste[nrs]?|wenigste[nrs]?|höchste[nrs]?|teuerste[nrs]?/iu, /meiste|wenigste|höchste|teuerste|am\s+\p{L}+sten|stark|größte/iu],
+];
+export const verliertFilter = (lesart, roh) => FILTER.some(([da, dort]) => da.test(roh) && !(dort || da).test(lesart));
 export function passt(x, roh) {
   const s = String(roh || ""), auftrag = x.art === "auftrag"; if (!auftrag) return "ja";
   if (istFrage(s) || GEGENTEIL.some(([l, g]) => l.test(x.satz) && g(s)) || (/^g:uebersetzen/u.test(x.id || "") && !BRAUCHT[1][1].test(s))) return "nein";

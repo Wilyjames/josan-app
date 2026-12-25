@@ -4,7 +4,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { heuteIso } from "../../../lib/dates.js";
-import { lnManagementListe } from "../../ln/management.js";
+import { lnManagementListe } from "../../ln/management.js"; import { useLnDokumente } from "../../ln/useLnDokumente1225.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { lnBefund } from "./lnZwilling.js"; import { lnJeBaustelle, lnJeBaustelleAn } from "./lnJeBaustelle1223.js"; import "./lnJeBaustelle1223.css";
 import ZwillingBefund from "./ZwillingBefund.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LN_DOSSIER_KEY } from "../../ln/dossierRepository.js";
@@ -26,17 +26,17 @@ export function LnZwillingPanel({ mgmt, darf = true, an = undefined, heute = und
 const rechnePf = (d) => { const b = lnBefund({ ...d, postfach: true }); return lnJeBaustelleAn() ? lnJeBaustelle(b, { oeffnen: d.oeffnen }) : b; };   // A5 (23.12, clé ln:postfach_je_baustelle_1223) : une ligne par Baustelle
 /** LN-Postfach : les six dernières semaines du plan (les LN attendus), toutes semaines pour les délais. */
 export function LnPostfachPanel({ data, lnState, an = undefined, heute = undefined, oeffnen = null }) {
-  const ein = an === undefined ? modulVerhaltenAn() : !!an;
+  const ein = an === undefined ? modulVerhaltenAn() : !!an, dokumente = useLnDokumente(ein);
   const daten = useMemo(() => {
     if (!ein || !data) return null;
     const h = heute || heuteIso();
     const weeks = Array.isArray(data.weeks) ? data.weeks : [];
     const sd = data.stammdaten || null;
-    const alle = weeks.flatMap((w) => { try { return lnManagementListe(w, lnState || {}, sd, null); } catch { return []; } });
+    const alle = weeks.flatMap((w) => { try { return lnManagementListe(w, lnState || {}, sd, dokumente); } catch { return []; } });
     const grenze = Date.parse(`${h}T00:00:00Z`) - 42 * 86400000;
     const liste = alle.filter((e) => e && e.dd instanceof Date && e.dd.getTime() >= grenze);
     return { liste, alle, heute: h, oeffnen };
-  }, [ein, data, lnState, heute, oeffnen]);
+  }, [ein, data, lnState, dokumente, heute, oeffnen]);
   const lf = useLeseFehler(LN_DOSSIER_KEY); if (!daten || lnFehlen(lf, daten.alle)) return null;
   return <ZwillingBefund an rechne={rechnePf} daten={daten} ueber={ueberPf} anker="zwilling.ln-postfach" />;
 }
