@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import { voll, KARTE, materialWerkzeuge, TAG, SUED, MI } from "../../../../modules/planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../../../modules/v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../../../modules/fuhrpark/logic.js";
-import { _workerFabrik } from "../../../../modules/zwillingFolgen/rechnen.js"; import { dingeRein } from "../vertrag.js"; import { ersatzWege, wegeTun, wegeZurueck, kommendeSchichten, schichtenVon, doppeltWege, keineSchichtSatz, laufendeSchicht, restVonGestern, wochenMitRest, auchAbgelehnt } from "../../../../modules/zwillingFolgen/ersatzLoesen.js";
+import { _workerFabrik } from "../../../../modules/zwillingFolgen/rechnen.js"; import { dingeRein } from "../vertrag.js"; import { ersatzWege, wegeTun, wegeZurueck, kommendeSchichten, schichtenVon, doppeltWege, keineSchichtSatz, laufendeSchicht, restVonGestern, wochenMitRest, auchAbgelehnt, NUR_MITTEL } from "../../../../modules/zwillingFolgen/ersatzLoesen.js";
 import { LOESUNGEN, ersatzGrund, ersatzRest, ENDE_ERFASSEN, ersatzWissenSetzen } from "../u-ersatz.js"; import { knoepfeFuer } from "../register.js"; import { loesungFehler } from "../vertrag.js";
 const JETZT = Date.parse("2026-12-21T08:00:00Z"), EL = { drole: "einsatzleiter", name: "Test", jetzt: new Date(JETZT) }, ohne = async () => ({}), nein = (...n) => async (S) => Object.fromEntries(S.map((s) => [s.id, s.leute.filter((p) => n.includes(p.name))]));
 let z; beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); z = _workerFabrik(null); }); afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); z(); }); beforeEach(() => ersatzWissenSetzen("", null));
@@ -84,6 +84,10 @@ describe("die Wege", () => {
   it("ein leerer Posten der NÄCHSTEN Woche : gerechnet wird bis dorthin, nie « hier fehlt niemand »", async () => {
     const st = voll(), w = structuredClone(st.weeks[0]); w.tag = "KW53-2026"; w.monday = "2026-12-28T11:00:00.000Z"; st.weeks.push(w); for (const v of Object.values(st.verf)) for (const t of ["2026-12-29", "2026-12-30", "2026-12-31"]) v[t] = "ja"; for (const p of w.blocks[1].pers) for (const c of p.perDay) if (c.gemeldet === "Person p3") { c.gemeldet = ""; c.maId = ""; }
     const x = (await ersatzWege([{ id: "schicht:2026-12-28:1-2" }], { standVon: () => st, jetzt: JETZT, absagen: ohne })).je["schicht:2026-12-28:1-2"]; expect(x.grund).toBeUndefined(); expect(x.wege[0].g.schichten.map((s) => s.id)).toEqual(["KW53-2026|1|2"]);
+  });
+  it("alle da, nur das Fahrzeug fehlt : « niemand frei » wäre falsch, es steht, was wirklich zu klären ist", async () => {
+    const st = voll(); for (const f of st.fuhrpark.fahrzeuge) f.status = "werkstatt"; const r = await ersatzWege([{ id: "schicht:1-2" }], { standVon: () => st, jetzt: JETZT, absagen: ohne }); expect(r.je["schicht:1-2"]).toMatchObject({ wege: [], grund: NUR_MITTEL });
+    const gut = await ersatzWege([{ id: "schicht:1-2" }], { standVon: () => ({ ...voll(), material: null, fuhrpark: null, unterkuenfte: null }), jetzt: JETZT, absagen: ohne }); expect(gut.je["schicht:1-2"].grund).toBe("Hier fehlt niemand mehr.");
   });
   it("vor dem Rechnen und für mehrere : derselbe Knopf, mit der Zahl", () => {
     expect(knoepfeFuer("absage", [D], EL).knoepfe[0].knopf).toBe("Beste Lösung übernehmen"); expect(knoepfeFuer("absage", [D, { id: "schicht:2-3" }], EL).knoepfe[0].knopf).toBe("Beste Lösungen übernehmen");
