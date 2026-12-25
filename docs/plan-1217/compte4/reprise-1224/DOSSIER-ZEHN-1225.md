@@ -2,6 +2,45 @@
 
 Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 82d029fa6094225838b23991eb1d073e04b62db0. Il appuie sur les vrais boutons de l'app montée (monde inventé) et relit la base.
 
+## Neuvième passage, 25.12., 15:30 à 16:25 (train 53 dbdcdf84790 + c4/abwesend-mit-ja-1225 a8d3687e8ee, `planung:nur_einsatzleitung_1225` allumée)
+
+**Dix essais sur dix sont verts, à 1440 et à 390, sous Geschäftsführung ET sous Einsatzleitung** (quatre passages complets). Le 7 (« Der Plan hat sich geändert »), rouge sur le 52, est vert depuis 0b90d78857c.
+
+Allumées aussi au banc : `zwilling:angekuendigt_1225`, `vernetzung:angaben_1225`, `vernetzung:ln_anfordern_1225`, `vernetzung:konflikt_weg_1225`.
+
+### Qui dit Ja (`scripts/dossier-1225/faecher.mjs`, règle du Chef de 15:20)
+| Travail | Dit Ja | La phrase pour les autres |
+|---|---|---|
+| Véhicule demandé | Fuhrpark, Einsatzleitung, Geschäftsführung | « Das entscheidet: Fuhrpark, Einsatzleitung, Geschäftsführung. » |
+| Lit attribué | Unterkunft, Einsatzleitung, Geschäftsführung | nomme l'Unterkunft |
+| Fahrgemeinschaft | Fahrgemeinschaft, Einsatzleitung, Geschäftsführung | nomme la Fahrgemeinschaft |
+| Échange de Schicht, matériel à renouveler | Einsatzleitung, Geschäftsführung | nomme l'Einsatzleitung |
+
+Avec `zwilling:ja_nur_zustaendige_1223` éteinte (droits laissés tels quels) : tout profil du bureau peut dire Ja, comme avant. Avec cette clé allumée : le tableau ci-dessus. Dans les deux cas, là où la phrase est écrite, il n'y a pas de bouton « Ja » mort. Vu à l'écran, à 1440 : Fuhrpark, Kraftstoff, Einsatzleitung.
+Pas joué : une proposition de matériel ou d'échange vue par Material et Verwaltung, qui n'ont pas de Ja dessus si cette clé s'allume un jour.
+
+### V1 à V10 (`vzehn.mjs` pour voir, `vdruck.mjs` pour appuyer ; images dans `bilder-v-1225/`)
+| N° | Résultat | Ce qu'on voit | Image |
+|---|---|---|---|
+| V1 | joué, vu | « 4 Schichten besetzt · Fahrzeug dabei · Bett als Aufgabe · 3 Personen informiert », bouton plein, les autres sous « Mehr » | v1-v5-stadt-1440, -390 |
+| V2 | joué, vu ; **deux défauts** | un appui, un seul « Rückgängig » remet tout. Mais voir A et B dessous | v2-1440, v2-390 |
+| V3 | joué, vu | « 2 Personen jetzt erinnern » → « 2 Personen erinnert, 16:09 » ; une sans accès à l'app : dit à part | v3-1440 |
+| V4 | joué, vu | « Noch 8, dann ist deine Woche fertig » | v4-1440 |
+| V5 | joué, vu | « Nur bis morgen 07:00: danach hat die Schicht Lindental Abzweig schon begonnen. » | v1-v5-stadt-1440, -390 |
+| V6 | 1440 joué, vu ; **390 manque** | « Jetzt · Danach » dans la ville ; au téléphone la ville s'ouvre dans la pièce « Wochenplan », sans ces deux boutons. À 1440 la barre recouvre les chiffres du dessous | v6-1440 |
+| V7 | joué, vu | « Liegt bei der Einsatzleitung seit 16:11 » → la tâche est là-bas → « Zurück von der Einsatzleitung, 16:12 » | v7-1440, v7-zurueck-390 |
+| V8 | joué, vu chez la Geschäftsführung ; **manque chez l'Einsatzleitung** | « Drei Sachen sind fertig vorbereitet. » ; « später » compris. L'Einsatzleitung, 19 Sachen, lit le résumé du jour, aucune chose prête (attendu 60 s) | v8-1440, v8-390 |
+| V9 | joué, vu | « Du nimmst hier meist „Nachricht“. Vergessen » ; « Vergessen » l'efface. Les trois choix étaient posés dans la mémoire du compte, pas appuyés un par un | v9-1440 |
+| V10 | joué, vu (essai 10) | gelöst avec l'heure, « geprüft » le lendemain, « wieder offen » si la personne tombe. Tant que la Zusage manque, l'écran dit « Zusage fehlt », pas « gelöst » | v10-tag-danach-1440 |
+
+**À réparer, vu à 1440 et 390 :**
+- **A (SMART-2)** : le bouton promet « 4 Schichten besetzt » ; après l'appui, trois le sont. La quatrième : « Falk Demowski ist an diesem Tag schon woanders eingeplant. » La Machbarkeit devait le savoir avant.
+- **B (SMART-4)** : il promet « Fahrzeug dabei » ; l'Einsatzleitung lit ensuite deux fois « Fahrzeug zuordnen: Dein Profil darf „Fuhrpark“ nicht ändern ». Il faudrait une tâche au Fuhrpark, comme pour le lit, dite une fois.
+- **C (LOTS-VILLE)** : V6 à 390, et la barre « Danach » sur les chiffres à 1440.
+- **D (S5)** : V8 chez l'Einsatzleitung.
+
+Bancs : branche `c4/abwesend-mit-ja-1225` @ b91cb52fc68 ; `zehn.mjs` prend `--wer <profil>`.
+
 ## Huitième passage, 25.12., 11:00 à 12:05 (train 49, 3d528ae4ef4)
 
 **Neuf essais sur dix sont verts dans le train, à 1440 et à 390 : 1 à 9. Le dixième est vert avec le lot cfab7fdaae2 (c4/dossier-wieder-1225), à poser.**

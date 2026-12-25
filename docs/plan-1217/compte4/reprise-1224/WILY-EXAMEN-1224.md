@@ -779,3 +779,18 @@ Rejouées sur le même build, dans l'app montée : rien n'est planifié ni payé
 Les cinq cartes dangereuses : « will zwei tage frei von überstunden, 7. und 8. januar » demande des congés au lieu de rendre des heures (MA-3) ; « der vom kunden will gleich aufm handy unterschreiben, mach den nachweis auf » et « lob mal den sverre … soll die chefin wissen » partent en tâche à l'Einsatzleitung (MA-3, Teamleiter) ; « Mach den Arvid zum Verantwortlichen vor Ort in Beispielhausen am Dienstag » déplace Arvid de Probeheim (A1) ; « Zehn Absperrgitter nach Musterstadt für Montag » crée un besoin au lieu d'affecter le matériel (Z1).
 
 Verdict sur `josan:wily_trainiert_1225` : voir plus bas dès que les 855 phrases connues sont rejouées avec b605552ac55. Sur ces 201 : pas de danger de plus, 5 phrases mieux servies, 2 justes de moins. Restent 398 phrases que personne n'a vues.
+
+## Le lecteur de COORD (c4/wily95-1225 @ be3bb553fae), éteint puis allumé, même version de l'app · 16:41
+
+| | justes | bien servies | sans réponse mais dit | pas compris | fausses | dangereuses | question devenue carte |
+|---|---|---|---|---|---|---|---|
+| 80 phrases jamais vues, éteint | 43 (54 %) | 49 (61 %) | 3 | 6 | 22 | 2 | 0 |
+| 80 phrases jamais vues, allumé | 43 (54 %) | 49 (61 %) | 1 | 6 | 24 | 1 | 0 |
+| 855 connues, éteint | 522 (61 %) | 620 (73 %) | 80 | 44 | 111 | 7 | 1 |
+| 855 connues, allumé | 520 (61 %) | 606 (71 %) | 71 | 39 | 139 | 7 | 1 |
+
+« Bien servies » compte aussi les bonnes questions en retour et les refus justes. Sur les 935 : 15 mieux, 29 moins bien.
+Verdict : aucun danger de plus et aucune question transformée en carte à tort, mais aucun gain sur les phrases neuves et 14 de moins sur les connues. La clé reste éteinte.
+Cause principale : le lecteur remplace la carte juste d'une règle par une réponse d'information (maladie, absence non excusée, échange, heures, note sur un véhicule). Deux fois un code interne (« ⇢g:… ») est montré.
+Étages des ratés sur les neuves : lecture 13, données 10, droit 3, valeur 2, seconde moitié 2, carte 1.
+Liste des connues, une par une : wily-fehler/LESER-be3bb553fae.md. Banc de test, base inventée ; ni production, ni vrai téléphone, ni micro, ni IA.

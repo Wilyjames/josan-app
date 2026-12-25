@@ -1,26 +1,27 @@
 # Ce qui part tout seul après 24 h (clé `vernetzung:alle_tueren_1225`) — FONCTIONS-1, 25.12.2026
 
-**Pour le Chef, en court** (à jour avec ton ordre du 25.12. : planification et salaire = toujours des propositions)
+**Pour le Chef, en court** (à jour avec ta correction du 25.12. à 14:55 : planification et salaire = par standard une question, et tout se règle, automatique compris)
 
-**Un seul Ablauf agit encore seul** si personne ne dit « Einspruch » pendant 24 heures :
+**Par standard, un seul Ablauf agit seul** si personne ne dit « Einspruch » pendant 24 heures :
 
 | Ablauf | Ce que l'app écrit |
 |---|---|
 | Anfrage als Aufgabe | la question d'une personne devient une tâche du bureau |
 
-**Tout le reste attend un « Ja »**, sans délai, et rien n'est écrit avant :
+**Par standard, la planification et le salaire attendent un « Ja »**, sans délai. Rien n'est écrit avant. Chaque métier dit Ja pour son propre travail, avec ses boutons d'avant :
 
 | Ablauf | Qui dit Ja |
 |---|---|
-| Freies Fahrzeug zuteilen | Einsatzleitung |
-| Fahrgemeinschaft anpassen | Einsatzleitung |
-| Ersatz für die Schichten, nächste freie Person | Einsatzleitung |
-| Schicht abgelehnt, Material-Prüfung läuft ab | Einsatzleitung |
-| Arbeitszeiten gesammelt feststellen | le métier qui les fait aujourd'hui |
-| Nachweis, TÜV, Führerschein laufen ab | le métier qui les fait aujourd'hui |
-| Projekt anlegen, Projekt-Dokumentation, Erinnerung an einen Aushang | le métier qui les fait aujourd'hui |
+| Freies Fahrzeug zuteilen | Fuhrpark, ou Einsatzleitung |
+| Fahrgemeinschaft anpassen | Fahrgemeinschaft, ou Einsatzleitung |
+| Ersatz für die Schichten, nächste freie Person | qui peut écrire le plan |
+| Schicht abgelehnt, Material-Prüfung läuft ab | le métier qui les fait aujourd'hui |
+| Arbeitszeiten, Nachweis, TÜV, Führerschein | le métier qui les fait aujourd'hui |
+| Projekt anlegen, Dokumentation, Aushang | le métier qui les fait aujourd'hui |
 
-Un autre compte lit la proposition et « Das entscheidet: Einsatzleitung. », sans bouton. Un échange de Schicht approuvé (« Tausch ») n'entre plus seul dans le plan non plus. Si l'Einsatzleitung dit Ja pour un véhicule, l'app garde son Ja et l'écrit dès que le Fuhrpark ouvre l'app ; elle le lit tout de suite.
+**Si tu règles un Ablauf sur automatique (4)**, il est annoncé, attend 24 heures, puis s'exécute ; « Einspruch » l'arrête et « Rückgängig » le défait. Cela vaut aussi pour la planification.
+
+**Salaire** : trois Abläufe peuvent maintenant partir seuls si tu les règles à 4, parce qu'ils ont un Rückgängig : geklärten Fall für den Lohn freigeben, Lohnabzug des Kraftstoffs bestätigen, genehmigten Vorschuss abziehen. Un geste sans Rückgängig reste à 3 au plus (Sammel-Freigabe, Monatsabschluss, Konditionen). « Büro-Stunden prüfen » reste à deux personnes. **Lexoffice n'est jamais automatique.**
 
 **Combien le premier jour ?** Zéro vieux cas. L'app note d'abord ce qui est déjà ouvert et n'y touche pas. Dans la maison inventée : 125 cas étaient déjà ouverts, 0 pris.
 
@@ -28,4 +29,4 @@ Un autre compte lit la proposition et « Das entscheidet: Einsatzleitung. », sa
 
 **Ne partent pas seuls aujourd'hui, seulement si le Chef règle ce niveau** : Fakt für die Bewertung, Projekt archivieren, Nachtrag ohne Nachweis (réglé à « Vorschlag »).
 
-**Technique** : deux migrations avant l'app. `20261224019700_tueren_nur_neues_1225.sql` (seulement les nouveaux cas) et `20261224020400_nur_vorschlag_haelt_1225.sql` (un ordre de planification ou de salaire déjà annoncé redevient une question ; suit la clé `planung:nur_einsatzleitung_1225`).
+**Technique** : le serveur porte `20261224019700` (seulement les nouveaux cas), `20261224020400` (un ordre déjà annoncé redevient une question tant que l'automatique n'est pas choisi), `20261224020700` (automatique seulement si c'est voulu) et `20261224020800` (le Ja revient aux métiers). La clé `planung:nur_einsatzleitung_1225` ne règle plus que ce qui part seul.
