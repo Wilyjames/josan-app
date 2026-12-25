@@ -955,7 +955,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   };
   const wilyBeauftragen = (m, l, darf) => {
     const chat = cur, i = l.findIndex((x) => x.m && x.m.id === m.id), vorher = l.slice(Math.max(0, i - 12), i).filter((x) => x.m && !x.m.zurueckgezogen && x.m.text).map((x) => ({ text: weiterQuelle(x.m.roh) || x.m.text, von: x.m.name || "", am: x.m.ts || null }));
-    if (!chatFrageStellen({ text: weiterQuelle(m.roh) || m.text, von: m.name || (kollege && kollege.name) || "", am: m.ts || null, vorher, chat: (zeile && zeile.titel) || "", senden: darf ? async (t) => { await anZiel(chat, t); await Promise.all([gruppeLaden(), alleLaden(), gLaden()].map((x) => Promise.resolve(x).catch(() => null))); if (chat.startsWith("g:")) await gOeffnen(chat.slice(2)).catch(() => null); return true; } : null }) && toast) toast(tt("Wily ist gerade nicht geladen. Versuch es gleich noch einmal."), "warn");
+    if (!chatFrageStellen({ text: weiterQuelle(m.roh) || m.text, von: m.name || (kollege && kollege.name) || "", am: m.ts || null, vorher, chat: (zeile && zeile.titel) || "", ...(chat === FIX.alle ? { mitarbeiter: "" } : {}), senden: darf ? async (t) => { await anZiel(chat, t); await Promise.all([gruppeLaden(), alleLaden(), gLaden()].map((x) => Promise.resolve(x).catch(() => null))); if (chat.startsWith("g:")) await gOeffnen(chat.slice(2)).catch(() => null); return true; } : null }) && toast) toast(tt("Wily ist gerade nicht geladen. Versuch es gleich noch einmal."), "warn");
   };
   const weiterSenden = async (ziele) => {
     const t = weiterText(weiter); let ok = 0;

@@ -9,7 +9,7 @@ Modules : `src/modules/wilyChat1225/` ; quelques mots dans `KommTeam.jsx`, `Lade
 
 ## Ce qui change, clé allumée
 
-1. Kommunikation › Team, dans le menu d'un message reçu (collègue, groupe, Ganzes Team, Alle) : « Wily damit beauftragen ». La fenêtre « Wily » s'ouvre à côté du chat, au téléphone par-dessus.
+1. Kommunikation › Team, dans le menu d'un message reçu (collègue, groupe, Ganzes Team, Alle) : « Wily damit beauftragen ». Sous le message d'un Mitarbeiter, le même geste est un bouton à côté de « Antworten ». La fenêtre « Wily » s'ouvre à côté du chat, au téléphone par-dessus.
 2. Wily lit le message comme on le lui dirait soi-même : « ich brauche am Montag ein Auto » de Linus devient « Linus Tannreich braucht am Montag ein Auto ». « morgen » compte depuis le jour du message. « ihm » et « dort » viennent des messages d'avant, seulement s'il n'y a qu'un nom possible, et c'est montré.
 3. La carte est celle de Wily : mêmes portes, mêmes droits, le même « Ja ».
 4. Après le « Ja », ou après une réponse : « In den Chat schreiben? ». Le texte se change ; il part par l'envoi ordinaire de ce chat, sous le nom de la personne, après un deuxième « Ja ».
@@ -17,6 +17,7 @@ Modules : `src/modules/wilyChat1225/` ; quelques mots dans `KommTeam.jsx`, `Lade
 ## Ce qui ne part jamais tout seul
 
 Rien n'est écrit dans un chat sans ce deuxième « Ja ». D'un ordre, le texte proposé dit seulement qu'il est fait et cite le message ; ce que la carte sait de plus reste chez la personne. Lohn, Gesundheit et Personalsachen : Wily ne propose jamais de les écrire.
+Là où un Mitarbeiter lit (son fil, « Alle Mitarbeiter »), ce qui nomme une autre personne est retiré du texte proposé ; s'il ne reste rien, Wily le dit et ne propose rien.
 Sans la fenêtre « Wily » (profil sans Wily), en Nur-Ansicht, sur ses propres messages, un son, un sondage ou un rendez-vous : pas d'entrée.
 
 ## Essais

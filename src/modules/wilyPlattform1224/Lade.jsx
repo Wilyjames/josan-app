@@ -65,7 +65,7 @@ function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null,
   const vomChat = chatFrage ? chatFrage.t : 0, zuletztChat = useRef(0), [ausChat, setAusChat] = useState(null);
   useEffect(() => {
     if (!vomChat || zuletztChat.current === vomChat) return; zuletztChat.current = vomChat; let w = null; try { w = woerterDerWelt(typeof host.welt === "function" ? host.welt() : host.welt); } catch { /* ohne Namen geht es auch */ }
-    const s = satzAusNachricht({ ...chatFrage, woerter: w }); if (!s) return; setLetzte(null); setAusChat({ q: chatFrage, dazu: s.dazu }); setFrage((f) => ({ text: s.satz, t: (f ? f.t : 0) + 1 })); insGespraech();
+    const s = satzAusNachricht({ ...chatFrage, woerter: w }); if (!s) return; setLetzte(null); setAusChat({ q: { ...chatFrage, personen: (w && w.personen) || [] }, dazu: s.dazu }); setFrage((f) => ({ text: s.satz, t: (f ? f.t : 0) + 1 })); insGespraech();
   }, [vomChat, chatFrage, insGespraech]);   // eslint-disable-line react-hooks/exhaustive-deps -- je Nachricht einmal
   const hoert = () => !!(wurzel.current && wurzel.current.querySelector(".ja-hoert")), verwerfen = () => setAbbruch((n) => n + 1);
   /** Fermer : ce que le micro entend est jeté, la voix se tait (AssistentFrage les coupe en se cachant ; ici on le lui dit, pour que ses boutons soient au repos au retour). */

@@ -15,14 +15,23 @@ export const kannWily = (m, mein) => chatFensterDa() && !mein && !!m && !m.zurue
 
 const ZEILEN = 4;
 const GEHEIM = /lohn|gehalt|€|\beuro\b|stundensatz|vorschuss|pfändung|krank|attest|\bau\b|diagnos|arzt|schwanger|abmahn|kündig/iu;
+/** Lesen Mitarbeiter mit (`q.mitarbeiter` : der Name des einen, "" bei allen), bleibt draußen, was eine andere Person nennt. Ohne die Namen der Personen ist nichts sicher. */
+function fremde(q) {
+  if (typeof q.mitarbeiter !== "string") return () => false; const p = Array.isArray(q.personen) ? q.personen : []; if (!p.length) return () => true;
+  const teile = (n) => String(n).split(/\s+/u).filter((x) => x.length > 2).map((x) => x.toLowerCase()), selbst = new Set(teile(q.mitarbeiter)), andere = new Set(p.flatMap(teile).filter((x) => !selbst.has(x)));
+  return (t) => (String(t).toLowerCase().match(/[\p{L}-]+/gu) || []).some((x) => andere.has(x));
+}
 /**
  * Was in den Chat gehen könnte. Ein ausgeführter Auftrag : dass er erledigt ist, und zu welcher Nachricht, mehr nicht ; was die Karte noch weiß, bleibt bei dir. Eine Frage : Wilys Antwort, der erste Satz und die ersten Zeilen darunter ; was fehlt, wird gezählt.
- * null : noch nichts zu sagen. { geheim: true } : Lohn, Gesundheit und Personalsachen schreibt Wily nie in einen Chat.
+ * null : noch nichts zu sagen. { geheim: true } : Lohn, Gesundheit und Personalsachen schreibt Wily nie in einen Chat. { fremd: true } : es geht um andere, und ein Mitarbeiter liest mit.
  */
 export function ergebnisText(q, letzte) {
   if (!q || !letzte) return null; const kurz = String(q.text).replace(/\s+/gu, " ").trim(), zitat = kurz.length > 90 ? `${kurz.slice(0, 88).replace(/\s+\S*$/u, "")} …` : kurz;
   if (letzte.befehl) { if (letzte.stand !== "getan") return null; return GEHEIM.test(`${letzte.titel || ""} ${kurz}`) ? { geheim: true } : { text: `Erledigt: „${zitat}“` }; }
   if (letzte.art !== "antwort" || !letzte.text || /\?$/u.test(letzte.text)) return null; 
-  const w = Array.isArray(letzte.weitere) ? letzte.weitere : [], zeigt = w.slice(0, w.length === ZEILEN + 1 ? w.length : ZEILEN), rest = w.length - zeigt.length;
-  return GEHEIM.test([letzte.text, ...w, kurz].join(" ")) ? { geheim: true } : { text: [letzte.text, ...zeigt, ...(rest ? [`… und ${rest} weitere Zeilen`] : [])].join("\n") };
+  const alle = Array.isArray(letzte.weitere) ? letzte.weitere : []; if (GEHEIM.test([letzte.text, ...alle, kurz].join(" "))) return { geheim: true };
+  const fremd = fremde(q); if (fremd(letzte.text)) return { fremd: true };
+  const w = alle.filter((x) => !fremd(x)); if (alle.length && !w.length) return { fremd: true };
+  const zeigt = w.slice(0, w.length === ZEILEN + 1 ? w.length : ZEILEN), rest = w.length - zeigt.length;
+  return { text: [letzte.text, ...zeigt, ...(rest ? [`… und ${rest} weitere Zeilen`] : [])].join("\n") };
 }

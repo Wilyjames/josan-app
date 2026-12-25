@@ -11,6 +11,7 @@ export default function ChatRueck({ q, letzte }) {
   const e = ergebnisText(q, letzte), marke = e && e.text ? `${letzte.id}|${e.text}` : "", [zustand, setZustand] = useState({ marke: "", text: "", stand: "" }), z = zustand.marke === marke ? zustand : { marke, text: (e && e.text) || "", stand: "" };
   if (!e) return null;
   if (e.geheim) return <p className="wch-rueck wch-still" data-anker="wily-chat.geheim">{tt("Lohn, Gesundheit und Personalsachen schreibt Wily nicht in einen Chat.")}</p>;
+  if (e.fremd) return <p className="wch-rueck wch-still" data-anker="wily-chat.fremd">{tt("Die Antwort nennt andere Personen. In den Chat eines Mitarbeiters schreibt Wily sie nicht.")}</p>;
   if (typeof q.senden !== "function" || z.stand === "nein") return null;
   if (z.stand === "da") return <p className="wch-rueck wch-still" role="status" data-anker="wily-chat.gesendet">{tt("Steht im Chat")} „{q.chat}“.</p>;
   const los = async () => { const t = z.text.trim(); if (!t || z.stand === "laeuft") return; setZustand({ ...z, stand: "laeuft" }); let ok = false; try { ok = (await q.senden(t)) === true; } catch (x) { console.warn("[wily-chat]", x && x.message); } setZustand({ ...z, stand: ok ? "da" : "fehler" }); };

@@ -36,4 +36,10 @@ describe("was in den Chat zurückgeht", () => {
     for (const t of ["Der Lohn ist freigegeben.", "Bruno ist krank gemeldet.", "Das kostet 40 €."]) expect(ergebnisText(q, { art: "antwort", text: t })).toEqual({ geheim: true }); expect(ergebnisText({ text: "ich bin krank" }, { befehl: true, stand: "getan", titel: "Abwesenheit" })).toEqual({ geheim: true });
   });
   it("die Zeilen unter dem ersten Satz ; eine Karte hat keine", () => { const saetze = [{ text: "Frei sind:", kopf: true }, { text: "Wagen 1" }, { text: "" }]; expect(weitereZeilen([{ f: { saetze } }])).toEqual(["Wagen 1"]); expect(weitereZeilen([{ befehl: {}, f: { saetze } }])).toEqual([]); expect(weitereZeilen([])).toEqual([]); });
+  it("liest ein Mitarbeiter mit : nichts über andere Personen, und ohne Namen nichts", () => {
+    const m = { ...{ text: "Wo ist der Treffpunkt?" }, mitarbeiter: "Linus Tannreich", personen: W.personen }, a = (text, weitere = []) => ({ art: "antwort", text, weitere });
+    expect(ergebnisText(m, a("2 Fahrten.", ["Fahrer Linus Tannreich, Treffpunkt Lager", "Fahrer Bruno Probst-Probe, Treffpunkt Bahnhof"]))).toEqual({ text: "2 Fahrten.\nFahrer Linus Tannreich, Treffpunkt Lager" });
+    expect(ergebnisText(m, a("Bruno fährt."))).toEqual({ fremd: true }); expect(ergebnisText(m, a("2 Fahrten.", ["Fahrer Dario Beispiel"]))).toEqual({ fremd: true }); expect(ergebnisText({ ...m, personen: [] }, a("Lager Musterstadt."))).toEqual({ fremd: true });
+    expect(ergebnisText({ ...m, mitarbeiter: "" }, a("Linus fährt."))).toEqual({ fremd: true }); expect(ergebnisText({ ...m, mitarbeiter: undefined }, a("Bruno fährt."))).toEqual({ text: "Bruno fährt." }); expect(ergebnisText({ ...m, text: "Bruno braucht ein Auto" }, { befehl: true, stand: "getan", titel: "Fahrzeug" })).toEqual({ text: "Erledigt: „Bruno braucht ein Auto“" });
+  });
 });
