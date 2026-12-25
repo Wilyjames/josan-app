@@ -119,9 +119,11 @@ function nachricht(q, { welt, jetzt }) {
   const vorDass = /,?\s+dass\s+/iu.test(q) ? q.split(/,?\s+dass\s+/iu)[0] : q;   // « Sag X, dass er mit Y fährt » : der Brief geht an X, Y steht im Text
   const p = personenImSatz(vorDass, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1) return null;
   const n = p.personen[0].name, teile = [n, ...n.split(/\s+/)], t = teile.find((x) => W(q).includes(W(x))); const i = klein(k).indexOf(klein(t));
-  const rest = i < 0 ? "" : k.slice(i + t.length); if (/^(?:bitte\s+)?(?:schick|send|gib|mach)\S*\s+(?:mir|uns)\b/iu.test(q) || (/^(?:bitte\s+)?(?:schick|send)/iu.test(q) && !/\bdass\b/iu.test(q) && SACHE.test(txt(rest)) && !nurSache(txt(rest)))) return null;   // examen de Z0 : « schick Alba die Adresse » : la chose, pas ces mots-là
+  const rest = i < 0 ? "" : k.slice(i + t.length); if (i > 0 && FUER_IHN.test(k.slice(0, i))) return null; if (/^(?:bitte\s+)?(?:schick|send|gib|mach)\S*\s+(?:mir|uns)\b/iu.test(q) || (/^(?:bitte\s+)?(?:schick|send)/iu.test(q) && !/\bdass\b/iu.test(q) && SACHE.test(txt(rest)) && !nurSache(txt(rest)))) return null;   // examen de Z0 : « schick Alba die Adresse » : la chose, pas ces mots-là
   return brief(n, n, rest);
 }
+/** A6 25.12 : « Schreib eine Bescheinigung für Joris fürs Amt » : das Papier ist für ihn, die Nachricht geht nicht an ihn (Wily wollte Joris « Fürs Amt. » schicken). */
+const FUER_IHN = /^(?!.*(?:\bnachricht|\bbescheid|\bmitteilung|:)).*\p{L}{4,}\s+(?:für|über)\s+(?:(?:den|die|herrn?|frau|unseren?)\s+)*$/iu;
 /** A1 24.12 : « Sag den Jungs in Probeheim morgen: … », aber morgen ist dort niemand eingeplant. Wily sagt es und bietet die nächsten Tage an, an denen dort jemand arbeitet (auch heute, wenn die Nacht bis morgen früh geht). */
 function teamRuht(q, k, { welt, jetzt, iso }) {
   const O = ortImSatz(q, orteIm(welt)); if (!O.ort) return null; const heute = berlinTag(jetzt), da = Array.from({ length: 15 }, (_, i) => berlinTagPlus(iso, i - 1)).filter((t) => t >= heute && t !== iso && orteAm(welt, t).includes(O.ort)).slice(0, 2), wort = klein(O.ort).split(/\s+/).find((w) => W(q).includes(W(w))) || klein(O.ort), i = klein(k).lastIndexOf(wort), ganz = klein(k).indexOf(klein(O.ort)), rest = i < 0 ? "" : k.slice(ganz >= 0 ? ganz + O.ort.length : i + wort.length);
