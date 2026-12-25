@@ -2010,13 +2010,13 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   const FELD_WORT = { aktiv: "aktiv", name: "name", proz: "prozent", von: "von", bis: "bis", gueltigAb: "gültig ab", lohnart: "DATEV-Lohnart" }, wortVon = (v) => (v === true ? "an" : v === false ? "aus" : v == null || v === "" ? "—" : String(v));
   const regelnSpeichern = async () => {
     const neu = entwurf.regeln, alt = mitFestenLohnarten(regelnRoh); setEntwurfLaeuft(true);
-    const st = await geprueftSchreiben(regelSchutz.schreiben({ ...sdJetzt.current, zuschlaege: { ...(sdJetzt.current.zuschlaege || {}), regeln: neu } }), (f) => JSON.stringify(((f.zuschlaege || {}).regeln) || null) === JSON.stringify(neu), { toast, was: tt("Zuschläge"),
+    const st = await geprueftSchreiben(regelSchutz.schreiben({ ...sdJetzt.current, zuschlaege: { ...(sdJetzt.current.zuschlaege || {}), regeln: neu } }), (f) => { const da = ((f.zuschlaege || {}).regeln) || []; return da.length === neu.length && neu.every((r, i) => Object.keys(FELD_WORT).every((k) => wortVon(r[k]) === wortVon(da[i][k]))); }, { toast, was: tt("Zuschläge"),
       ok: () => { neu.forEach((r, i) => { for (const k of Object.keys(FELD_WORT)) if (wortVon(r[k]) !== wortVon((alt[i] || {})[k])) journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: FELD_WORT[k] }, wortVon((alt[i] || {})[k]), wortVon(r[k])); }); toast && toast(tt("Regel gespeichert")); } });
     setEntwurfLaeuft(false); if (st !== "verloren" && st !== "abgelehnt") setEntwurf((x) => (x && x.pausen ? { pausen: x.pausen } : null));
   };
   const pausenSpeichern = async () => {
     const neu = entwurf.pausen, wort = (l) => (l || []).map((p) => `${p.h}h → ${p.min}min`).join(", ") || "—", alt = pausenRoh; setEntwurfLaeuft(true); const zusage = setStammdaten({ ...sdJetzt.current, pausenregel: neu }); setPausenregel(neu);
-    const st = await geprueftSchreiben(zusage, (f) => JSON.stringify(f.pausenregel || null) === JSON.stringify(neu), { toast, was: tt("PAUSENREGELN"), ok: () => { journal("pausenregel_geaendert", { feld: "Stufen" }, wort(alt), wort(neu)); toast && toast(tt("Regel gespeichert")); } });
+    const st = await geprueftSchreiben(zusage, (f) => { const da = f.pausenregel || []; return da.length === neu.length && neu.every((p, i) => +p.h === +da[i].h && +p.min === +da[i].min); }, { toast, was: tt("PAUSENREGELN"), ok: () => { journal("pausenregel_geaendert", { feld: "Stufen" }, wort(alt), wort(neu)); toast && toast(tt("Regel gespeichert")); } });
     if (st === "verloren") setPausenregel(sdJetzt.current.pausenregel); setEntwurfLaeuft(false); if (st !== "verloren") setEntwurf((x) => (x && x.regeln ? { regeln: x.regeln } : null));
   };
   const kollisionen = lohnartKollisionen(regeln);

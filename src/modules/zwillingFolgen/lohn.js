@@ -7,7 +7,7 @@ import { euro } from "../../lib/format.js";
 import { monthLabel } from "../../lib/dates.js";
 
 const L = (x) => (Array.isArray(x) ? x.filter(Boolean) : []), txt = (x) => String(x == null ? "" : x).trim(), r2 = (x) => Math.round((+x || 0) * 100) / 100;
-const mon = (m) => (/^\d{4}-\d{2}/.test(txt(m)) ? monthLabel(txt(m).slice(0, 7)) : ""), std = (x) => `${r2(x).toLocaleString("de-DE")} Std.`;
+const mon = (m) => (/^\d{4}-\d{2}/.test(txt(m)) ? monthLabel(txt(m).slice(0, 7)) : ""), std = (x) => `${r2(x).toLocaleString("de-DE")} ${Math.abs(r2(x)) === 1 ? "Stunde" : "Stunden"}`;
 const ruhig = (satz) => ({ art: "ruhig", satz }), sicht = (x) => ({ art: "folgen", teile: [], dazu: [], wer: [], kosten: "", nichtGelesen: [], ...x });
 const loehne = (n) => `${n} ${n === 1 ? "Lohn" : "Löhne"}`, kurz = (l, max = 4) => l.slice(0, max).join(", ") + (l.length > max ? ` und ${l.length - max} weitere` : "");
 const zeile = (rows, { maId, name }) => L(rows).find((A) => txt(maId) && txt(A.maId) === txt(maId)) || L(rows).find((A) => !txt(A.maId) && txt(name) && txt(A.name) === txt(name)) || null;
@@ -77,10 +77,10 @@ export function auszahlungSicht(D, { maId = "", name = "", betrag, monat = "", t
 /** Ein Satz oder eine Regel ändert sich : der Lohn vorher und nachher, je Monat gerechnet. `laeufe` : [{ monat, vorher, nachher }]. */
 export function satzSicht(laeufe, { ab = "", nurZukunft = false } = {}) {
   const je = new Map(); for (const l of L(laeufe)) for (const A of L(l.nachher)) { const V = zeile(l.vorher, A), v = r2(V && (+V.brutto || 0) + (+V.vma || 0)), n = r2((+A.brutto || 0) + (+A.vma || 0)); if (v === n) continue; const k = txt(A.maId) || txt(A.name), x = je.get(k) || { name: A.name, v: 0, n: 0, monate: [] }; x.v = r2(x.v + v); x.n = r2(x.n + n); x.monate.push(l.monat); je.set(k, x); }
-  const p = [...je.values()].sort((a, b) => Math.abs(b.n - b.v) - Math.abs(a.n - a.v)), monate = [...new Set(L(laeufe).map((l) => l.monat))], wann = monate.length === 1 ? mon(monate[0]) : `${mon(monate[0])} bis ${mon(monate.at(-1))}`;
-  if (!laeufe || !laeufe.length) return null; if (!p.length) return ruhig(nurZukunft ? `Im ${wann} ändert sich noch kein Lohn. Die neue Regel zählt für Schichten ab ${ab}.` : `Im ${wann} ändert sich dadurch kein Lohn.`);
-  if (p.length === 1) return ruhig(`Der Lohn von ${p[0].name} im ${wann}: ${euro(p[0].n)} statt ${euro(p[0].v)}, vor Abzügen.`);
-  const d = r2(p.reduce((s, x) => s + x.n - x.v, 0)); return sicht({ zahl: loehne(p.length), was: `ändern sich im ${wann}, zusammen ${euro(Math.abs(d))} ${d < 0 ? "weniger" : "mehr"}`, loesung: { da: true, satz: "Freie Löhne musst du danach neu freigeben." }, teile: p.slice(0, 6).map((x, i) => ({ key: `l${i}`, label: x.name, text: `${euro(x.n)} statt ${euro(x.v)}` })).concat(p.length > 6 ? [{ key: "mehr", label: "", text: `und ${p.length - 6} weitere` }] : []) });
+  const p = [...je.values()].sort((a, b) => Math.abs(b.n - b.v) - Math.abs(a.n - a.v)), monate = [...new Set(L(laeufe).map((l) => l.monat))], wann = monate.length === 1 ? `im ${mon(monate[0])}` : `von ${mon(monate[0])} bis ${mon(monate.at(-1))}`, gross = wann[0].toUpperCase() + wann.slice(1);
+  if (!laeufe || !laeufe.length) return null; if (!p.length) return ruhig(nurZukunft ? `${gross} ändert sich noch kein Lohn. Die neue Regel zählt für Schichten ab ${ab}.` : `${gross} ändert sich dadurch kein Lohn.`);
+  if (p.length === 1) return ruhig(`Der Lohn von ${p[0].name} ${wann}: ${euro(p[0].n)} statt ${euro(p[0].v)}, vor Abzügen.`);
+  const d = r2(p.reduce((s, x) => s + x.n - x.v, 0)); return sicht({ zahl: loehne(p.length), was: `ändern sich ${wann}, zusammen ${euro(Math.abs(d))} ${d < 0 ? "weniger" : "mehr"}`, loesung: { da: true, satz: "Schon freigegebene Löhne gibst du danach neu frei." }, teile: p.slice(0, 6).map((x, i) => ({ key: `l${i}`, label: x.name, text: `${euro(x.n)} statt ${euro(x.v)}` })).concat(p.length > 6 ? [{ key: "mehr", label: "", text: `und ${p.length - 6} weitere` }] : []) });
 }
 
 /** Aus dem Schirm selbst, sofort. */

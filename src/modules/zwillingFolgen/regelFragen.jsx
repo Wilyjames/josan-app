@@ -18,8 +18,8 @@ export const mitRegelFrage = ({ sd, jetzt, setStammdaten, titel, drole }) => (!f
 });
 /** Ein Entwurf in einer Regel-Tabelle : was er mit dem Lohn macht, darunter « Speichern » und « Verwerfen ». */
 export function RegelEntwurf({ regel, drole, onSpeichern, onVerwerfen, laeuft = false }) {
-  return <div className="stk" data-anker="lohn.regel-entwurf" style={{ marginTop: 12 }}>
+  return <div className="stk" data-anker="lohn.regel-entwurf" style={{ margin: "12px 0" }}>
     <FolgenLohnTor geste="satz" drole={drole} daten={{ regel }} />
-    <div className="kf-lt-akt no-print" style={{ gap: 8 }}><button type="button" className="btn-prim" data-anker="lohn.regel-speichern" disabled={laeuft} title={laeuft ? tt("Wird gespeichert …") : undefined} onClick={onSpeichern}>{tt("Regel speichern")}</button><button type="button" className="btn-ghost" onClick={onVerwerfen}>{tt("Verwerfen")}</button></div>
+    <div className="kf-lt-akt no-print" style={{ gap: 8 }}><button type="button" className="btn-prim sm" data-anker="lohn.regel-speichern" disabled={laeuft} title={laeuft ? tt("Wird gespeichert …") : undefined} onClick={onSpeichern}>{tt("Regel speichern")}</button><button type="button" className="btn-ghost sm" onClick={onVerwerfen}>{tt("Verwerfen")}</button></div>
   </div>;
 }

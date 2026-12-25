@@ -2087,7 +2087,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 const gen = urlaubGenommenEffektiv(k, belegt);
                 const restA = urlaubQuelleOffen ? { wert: null, unbekannt: true } : urlaubRestAnzeige(k, now, std, belegt);   // R29A-9
                 const uebGueltig = uebertragGueltig(k, now); const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = +k.uebertrag > 0 ? +k.uebertrag - uebWirk : 0;   // audit2 restes R5 : le report qui compte au Rest (la part prise avant le 01.04 reste acquise) et la part tombée
-                const inEdit = edit === m.id; const restDanach = !inEdit || urlaubQuelleOffen || String(entwurf.jahr) !== String(k.jahr) ? null : (() => { const a = anspruchZumSpeichern(entwurf.anspruch, entwurf.std), r = urlaubRestAnzeige({ ...k, anspruch: a == null ? "" : a, genommen: zahl(entwurf.genommen) ?? 0, uebertrag: zahl(entwurf.uebertrag) ?? 0 }, now, std, belegt); return r && !r.unbekannt ? r : null; })();   // 25.12 (A6) : der Rest, bevor man speichert
+                const inEdit = edit === m.id; const restDanach = !inEdit || urlaubQuelleOffen || String(entwurf.jahr) !== String(k.jahr || now.getFullYear()) ? null : (() => { const a = anspruchZumSpeichern(entwurf.anspruch, entwurf.std), r = urlaubRestAnzeige({ ...k, anspruch: a == null ? "" : a, genommen: zahl(entwurf.genommen) ?? 0, uebertrag: zahl(entwurf.uebertrag) ?? 0 }, now, std, belegt); return r && !r.unbekannt ? r : null; })();   // 25.12 (A6) : der Rest, bevor man speichert
                 return (
                   <tr key={m.id} data-such-key={"urlaub:" + m.id}>
                     <td className="b" data-lbl={tt("Mitarbeiter")}>🏖 {m.name} <BearbeitetGerade art="urlaubskonto" id={m.id} ich={inEdit} /></td>

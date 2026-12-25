@@ -80,10 +80,10 @@ describe("Lohn", () => {
     expect(() => konditionenProbe(k(30), () => { throw new Error("x"); })).toThrow(); expect(lies()).toBe(vor); konditionenAnwenden([]);
   });
   it("AZK, Kürzung, Büro, Klärung", () => {
-    expect(LO.azkSicht({ saldo: 10, stunden: "2,5" }).satz).toContain("12,5 Std."); const s = LO.azkSicht({ saldo: 10, stunden: -14 }); expect(s.neu).toEqual({ stunden: "-10" }); expect(LO.azkSicht({ saldo: null, stunden: 2 })).toBe(null); expect(LO.azkSicht({ saldo: 1, stunden: "" })).toBe(null);
+    expect(LO.azkSicht({ saldo: 10, stunden: "2,5" }).satz).toContain("12,5 Stunden"); const s = LO.azkSicht({ saldo: 10, stunden: -14 }); expect(s.neu).toEqual({ stunden: "-10" }); expect(LO.azkSicht({ saldo: null, stunden: 2 })).toBe(null); expect(LO.azkSicht({ saldo: 1, stunden: "" })).toBe(null);
     expect(LO.kuerzungSicht({ anspruch: 30, tage: "2,5", name: "Ben Muster" }).satz).toContain("27,5 statt 30"); expect(LO.kuerzungSicht({ anspruch: 30, tage: "40" }).art).toBe("folgen");
     expect(LO.klaerungSicht({ offen: 1, monat: "2026-12" }).satz).toContain("letzte offene Fall"); expect(LO.klaerungSicht({ offen: null })).toBe(null);
-    expect(LO.bueroWegSicht({ name: "Ana Beispiel", stunden: 8, summe: 40, monat: "2026-12" }).satz).toContain("32 Std."); expect(LO.bueroMonatSicht({ stunden: 40, personen: 1, monat: "2026-12" }).satz).toContain("fest");
+    expect(LO.bueroWegSicht({ name: "Ana Beispiel", stunden: 8, summe: 40, monat: "2026-12" }).satz).toContain("32 Stunden"); expect(LO.bueroMonatSicht({ stunden: 40, personen: 1, monat: "2026-12" }).satz).toContain("fest");
   });
 });
 describe("les autres gestes", () => {
@@ -91,12 +91,19 @@ describe("les autres gestes", () => {
     expect(urlaubSicht(null, { name: "Ben Muster", vorher: 10, nachher: 7.5 }).satz).toBe("Ben Muster hat dann noch 7,5 Tage Rest, heute sind es 10."); expect(urlaubSicht(null, { nachher: null })).toBe(null); expect(urlaubSicht(null, { name: "Ben Muster", nachher: -2 }).zahl).toBe("2 Tage");
     expect(psaSicht(null, { name: "Helm", bestand: 3, menge: 10, mindest: 5 }).satz).toBe("Helm: danach 13 Stück im Bestand, heute 3."); expect(psaSicht(null, { name: "Helm", bestand: 3, menge: 0, mindest: 5, storno: true }).art).toBe("folgen");
     expect(kostenSicht(null, { betrag: 12, datum: "2026-12-03" }).satz).toContain("12,00 € fehlen dann in den Kosten für Dezember 2026");
-    expect(LO.bueroNeuSicht({ name: "Ana Beispiel", stunden: 8, summe: 36, soll: 40, monat: "2026-12" }).satz).toContain("4 Std. mehr als vereinbart"); expect(LO.bueroKonditionSicht({ name: "Ana Beispiel", monat: "2026-12", vorher: { modus: "stunden" }, nachher: { modus: "fix", fixgehalt: 2000 } }).satz).toContain("2.000,00 € fest"); expect(LO.bueroKonditionSicht({ vorher: { modus: "fix", fixgehalt: 5 }, nachher: { modus: "fix", fixgehalt: "5" } })).toBe(null);
+    expect(LO.bueroNeuSicht({ name: "Ana Beispiel", stunden: 8, summe: 36, soll: 40, monat: "2026-12" }).satz).toContain("4 Stunden mehr als vereinbart"); expect(LO.bueroKonditionSicht({ name: "Ana Beispiel", monat: "2026-12", vorher: { modus: "stunden" }, nachher: { modus: "fix", fixgehalt: 2000 } }).satz).toContain("2.000,00 € fest"); expect(LO.bueroKonditionSicht({ vorher: { modus: "fix", fixgehalt: 5 }, nachher: { modus: "fix", fixgehalt: "5" } })).toBe(null);
   });
   it("une règle : seul l'écart part, dans le dernier état ; « Abbrechen » n'écrit rien et ne dit pas « NICHT gespeichert »", async () => {
     expect(regelUnterschied({ a: 1, b: 2, c: 3 }, { a: 1, b: 5 })).toEqual({ b: 5, c: null });
     folgenVorGesteSetzen(true); const weg = [], frag = []; const zu = frageHostSetzen((f) => { frag.push(f.titel); f.aufloesen(frag.length === 1); });
     try { const f = mitRegelFrage({ sd: { a: 1, c: 1 }, jetzt: () => ({ a: 1, c: 1, fremd: 7 }), setStammdaten: async (x) => { weg.push(x); return true; }, titel: "Regel?", drole: "lohn" }); await f({ a: 2 }); expect(weg).toEqual([{ a: 2, fremd: 7 }]); const toasts = []; let ok = 0; expect(await geprueftSchreiben(f({ a: 3, c: 1 }), () => true, { toast: (t) => toasts.push(t), ok: () => { ok++; } })).toBe("abgelehnt"); expect(weg).toHaveLength(1); expect(toasts).toEqual([]); expect(ok).toBe(0); } finally { zu(); folgenVorGesteSetzen(null); }
+  });
+});
+describe("relire après écrire", () => {
+  it("un supplément se relit là où il vit (state:lohnsaetze) : enregistré, l'app ne dit plus « NICHT gespeichert »", async () => {
+    const st = await import("../../../lib/storage.js"); await st.sSet("app:stammdaten", { mitarbeiter: [] }); await st.sSet("state:lohnsaetze", { zuschlaege: { regeln: [{ id: "n", proz: 30 }] } });
+    const { stammdatenRueckpruefen } = await import("../../lohn/stammdatenRueckleser.js"), da = (f) => ((f.zuschlaege || {}).regeln || [])[0]?.proz;
+    expect(await stammdatenRueckpruefen(Promise.resolve(true), (f) => da(f) === 30)).toBe("ok"); expect(await stammdatenRueckpruefen(Promise.resolve(true), (f) => da(f) === 40)).toBe("verloren");
   });
 });
 describe("la porte", () => {
