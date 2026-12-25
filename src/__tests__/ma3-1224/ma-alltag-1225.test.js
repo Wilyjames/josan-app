@@ -57,6 +57,9 @@ it.each([
   ["kündigung", "unterwegs"],
   ["Angefangen hab ich um sechs, trag meine Zeiten ein", "g:ma_ist"],
   ["möchte am 29 tasuchen", "g:ma_tausch"],
+  ["will kündigungsfrist wissen", "g:ma_anliegen"],
+  ["fahr heute mit eigenem auto", "g:ma_nachricht"],
+  ["zimmer mit wem", "ma-f7"],
 ])("%s", (satz, ziel) => { expect(lies(pfaelzisch(satz, []), "mitarbeiter").ziel).toBe(ziel); });
 it("der Grund steht auf dem Antrag, der Tag bleibt", () => { expect(maBitten("brauch frei am montag wegen umzug")).toBe("Ich möchte Urlaub am montag: Umzug"); expect(maBitten("ich schaffs morgen erst auf acht")).toBe("Ich komme morgen später, um 8 Uhr"); });
 it("getankt ist kein Anliegen", () => { expect(maBitten("hab getankt 60 liter 98 euro")).toBe(null); });
@@ -64,3 +67,4 @@ it("ein Buchstabe daneben : nur, wenn genau eine Person passt ; ein Datum ohne M
   const D = new Date("2026-12-24T09:00:00+01:00"); expect(maBitten("sag jorris tor is offen", D, ["Joris Fernbach", "Enno Sandmark"])).toBe("Schreib Joris Fernbach: Tor ist offen"); expect(maBitten("sag jorris tor is offen", D, ["Joris Fernbach", "Jorrit Beispiel"])).toBe(null);
   expect(maBitten("sag denen tor is offen", D, ["Dennen Muster"])).toBe(null); expect(maBitten("von meinen resttagen möchte ich den 3. nehmen", D)).toBe("Ich möchte Urlaub am 03.01.2027");
 });
+it("der Kran ist nicht krank, und wer « kran » sagt und sich meint, schon", async () => { const { gehoertRichten } = await import("../../lib/assistent/gehoert1225.js"), g = (s) => gehoertRichten(s, { namen: [] }); expect(["kran kommt donnerstag um 9", "kran kaputt"].map(g)).toEqual(["kran kommt donnerstag um 9", "kran kaputt"]); expect(["ich bin kran", "wer ist kran", "kran bis freitag"].map(g)).toEqual(["ich bin krank", "wer ist krank", "krank bis freitag"]); });
