@@ -35,7 +35,8 @@ export function mundart(roh, { namen = [] } = {}) {
   let T = ganz.slice(0, grenze).split(/\s+/u).filter(Boolean).map((x) => { const m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su.exec(x); return { vor: m[1], w: m[2], hin: m[3] }; }); if (!T.length) return ganz;
   const vorher = T.map((t) => t.vor + t.w + t.hin).join(" "), f = (i) => (T[i] ? flach(T[i].w) : "");
   // ① zerteilt
-  for (let n = 4; n >= 2; n--) for (let i = 0; i + n <= T.length; i++) { const l = T.slice(i, i + n); if (l.slice(0, -1).some((t) => t.hin) || l.some((t) => !t.w || bleibt.has(flach(t.w)))) continue; const j = l.map((t) => t.w).join(""), z = ZERTEILT.get(flach(j)) || (j.length >= 8 ? ZERKLANG.get(klang(j)) : null); if (z) T.splice(i, n, { vor: l[0].vor, w: z, hin: l[n - 1].hin }); }
+  for (let n = 4; n >= 2; n--) for (let i = 0; i + n <= T.length; i++) { const l = T.slice(i, i + n); if (l.slice(0, -1).some((t) => t.hin) || l.some((t) => !t.w || bleibt.has(flach(t.w)))) continue; if (/^(?:wer|wann|warum)$/u.test(flach(l[0].w))) continue;   // « Wer steht … » ist nicht « verstehe »
+    const j = l.map((t) => t.w).join(""), z = ZERTEILT.get(flach(j)) || (j.length >= 8 ? ZERKLANG.get(klang(j)) : null); if (z) T.splice(i, n, { vor: l[0].vor, w: z, hin: l[n - 1].hin }); }
   const buchst = (re, w) => { for (let i = 0; i + re.length <= T.length; i++) if (re.every((x, k) => f(i + k) === x)) T.splice(i, re.length, { vor: T[i].vor, w, hin: T[i + re.length - 1].hin }); };
   buchst(["x", "x", "l"], "XXL"); buchst(["x", "l"], "XL"); buchst(["a", "z", "k"], "AZK"); buchst(["l", "n"], "LN"); buchst(["sie", "ben"], "7"); buchst(["p", "s", "a"], "PSA");
   // ② Mundart

@@ -8,7 +8,7 @@ import { darfPlanen, nurVorschlagAn, tuerArt } from "../../../lib/planungNurEl12
 import { ohneEndpunkt } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 
 /** Diese Karten nennt schon ihr Name, bevor etwas gelesen ist (ein Profil ohne das Recht liest nichts). */
-const PLAN_ID = /^(?:ausgabe|fahrt|fahrtunterkunft|fahrzeug|plan-senden|plan-fremd|ziel|pl_\w+|po_(?:dazu|ein|ersatz|frei|funktion|person_tag|person_zeit|posten|posten_weg|storno|tag|versatz|wieder|zeit|zurueck)|fz_(?:ab|tausch|tausch_zwei|statt|fahrt|frei)|fg_(?:woche|tag)|uk_(?:buchen|bett|bett_tausch|umzug|verlaengern|auszug|einzug|storno|storno_haus))$/u;
+const PLAN_ID = /^(?:ausgabe|ausgabe_geben|fahrt|fahrtunterkunft|fahrzeug|plan-senden|plan-fremd|ziel|pl_\w+|po_(?:dazu|ein|ersatz|frei|funktion|person_tag|person_zeit|posten|posten_weg|storno|tag|versatz|wieder|zeit|zurueck)|fz_(?:ab|tausch|tausch_zwei|statt|fahrt|frei)|fg_(?:woche|tag)|uk_(?:buchen|bett|bett_tausch|umzug|verlaengern|auszug|einzug|storno|storno_haus))$/u;
 
 /** « planung », « lohn » oder null : die strengere Sache zuerst. */
 export function vorschlagArt(befehl) {

@@ -112,7 +112,7 @@ export function wartetAufAngabe(x) { const b = x && x.befehl; return !!b && x.st
 /** « Wie heißt die neue Adresse? » : « falk und lasse tauschen die betten » ist keine. */
 const keineAdresse = (b, s) => /neue Adresse/u.test(haltText(b)) && !/\d|stra(?:ß|ss)e|str\.|weg\b|platz|allee|gasse|ufer|bahnhof|hof\b|ring\b|damm\b/iu.test(s);
 export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
-  const s = txt(q); if (!wartetAufAngabe(x) || !s || s.length > 400 || KLEINES.test(s) || FRAGT.test(s) || EIGEN.test(s) || (BEGINN.exec(s) || [""])[0] || notfallStufe(s) || /^schreib\S*\s/iu.test(s)) return false;
+  const s = txt(q); if (!wartetAufAngabe(x) || !s || s.length > 400 || KLEINES.test(s) || FRAGT.test(s) || NEUE_FRAGE.test(s) || EIGEN.test(s) || (BEGINN.exec(s) || [""])[0] || notfallStufe(s) || /^schreib\S*\s/iu.test(s)) return false;
   if (keineAdresse(x.befehl, s) || korrigiert(s, x, { welt })) return false;   // diesen Weg kennt korrektur1224.js schon
   return !(ordre && ordre(s));
 }
@@ -132,7 +132,7 @@ async function angabeSatz(q, befehl, satz, { lies } = {}) {
   return best;
 }
 /** Mitten im Satz gefragt (« azk linus stand jetz », « morgen ich arbeit oder frei », « resturlaub cleo ») : das ist die nächste Frage, kein Wert für die offene Karte. */
-export const NEUE_FRAGE = /(?:^|\s)(?:oder (?:nicht|nein|frei|wie|was|doch|noch)|stand(?: jetzt?)?$|wieviel\p{L}*|wie viele?|welche[rsnm]?|resturlaub|zeitkonto|stundenkonto|adresse|telefonnummer)(?![\p{L}])|(?:^|\s)(?:wer|wo|wann|warum)$/iu;
+export const NEUE_FRAGE = /^(?:krieg\p{L}*|bekomm\p{L}*|hab\p{L}*|darf|kann|muss|soll\p{L}*|bin)\s+(?:ich|wir)(?![\p{L}])|(?:^|\s)(?:oder (?:nicht|nein|frei|wie|was|doch|noch)|stand(?: jetzt?)?$|wieviel\p{L}*|wie viele?|welche[rsnm]?|resturlaub|zeitkonto|stundenkonto|adresse|telefonnummer)(?![\p{L}])|(?:^|\s)(?:wer|wo|wann|warum)$/iu;
 /** Der Satz nennt jemand anderen als die Karte : er gehört nicht zu ihr (« weil Linus krank war » bleibt ein Grund). */
 export function anderePerson(befehl, wert, art, welt) {
   if (art === "person" || art === "mitWem" || /^(?:weil|wegen|für|statt|mit)(?![\p{L}])/iu.test(wert)) return false; const da = klein(zeilenVon(befehl).filter(([k]) => /^(?:Person|Mitarbeiter|Für)/u.test(txt(k))).map(([, w]) => txt(w)).join(" ")); if (!da) return false;
