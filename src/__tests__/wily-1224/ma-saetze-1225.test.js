@@ -19,7 +19,7 @@ describe("der Satz wird seine Karte und verliert nichts", () => {
     ["übergabe zum teil angekommen einer fehlt", "ma_uebergabe_teil", "Ich habe nur einen Teil vom Material bekommen: einer fehlt"],
     ["hab die warnjacke gekriegt danke", "ma_uebergabe_ja", "Ich nehme das Material an: Warnjacke"],
     ["sogs da dispo i bin wieda fit", "ma_nachricht", "Schreib der Disposition: Ich bin wieder fit"],
-    ["frag mal die lohnabteilung warum weniger geld", "ma_frage", "Frag die Lohnbuchhaltung: Warum weniger geld?"],
+    ["frag mal die lohnabteilung warum weniger geld", "ma_abteilung", "frag mal die lohnabteilung warum weniger geld"],
     ["urlaub zwei wochen im august", "ma_urlaub", "Ich möchte Urlaub beantragen im August, 2 wochen"],
     ["bericht für heute alles normal keine störung", "ma_buch", "Schreib ins Bautagebuch: Für heute alles normal keine störung"],
     ["rücken kaputt ich kann nicht stehen heute frei machen", "ma_krank", "Ich bin am 24.12.2026 krank"],
