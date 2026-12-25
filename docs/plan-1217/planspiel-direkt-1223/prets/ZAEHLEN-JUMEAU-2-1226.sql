@@ -32,3 +32,27 @@ select count(*) durchgefuehrt_seit_24,
 -- C) Est-ce que ces deux clés sont à jour dans app_state, ou l'app écrit-elle dans les tables ? Si `neueste_zeile` est bien plus récent, dis-le-moi : B se lit alors dans les tables.
 select (select max(updated_at) from public.app_state where key = 'state:durchfuehrung') durch_app_state, (select max(updated_at) from public.app_state where key = 'state:conf2') conf2_app_state,
        (select max(value ->> 'ts') from (select s.value from public.app_state a, jsonb_each(a.value::jsonb) w, jsonb_each(case when jsonb_typeof(w.value -> 'schichten') = 'object' then w.value -> 'schichten' else '{}'::jsonb end) s where a.key = 'state:durchfuehrung') x) juengste_eintragung;
+
+-- B2) Même question que B, lue dans les tables (state:durchfuehrung ne bouge plus dans app_state depuis le 30.11.).
+--     Trois endroits possibles pour la Durchführung, chacun compté à part ; la réponse vient de state:conf2 et, à côté, des tables. Seulement des nombres.
+with zeit as (select timestamptz '2026-12-24 00:00 Europe/Berlin' ab),
+d as (
+  select 'durchfuehrung_befunde' quelle, b.woche_tag || '_' || b.ma_schluessel wk, 'b' || b.block_idx || ':t' || b.tag_idx || ':p' || b.pos_idx sk, b.festgestellt_am am from public.durchfuehrung_befunde b where b.status::text = 'durchgefuehrt'
+  union all
+  select 'durchfuehrung_kv_eintraege', e.eintrag_id, s.key, (s.value ->> 'ts')::timestamptz from public.durchfuehrung_kv_eintraege e, jsonb_each(case when jsonb_typeof(e.daten -> 'schichten') = 'object' then e.daten -> 'schichten' else '{}'::jsonb end) s where e.quelle = 'state:durchfuehrung' and s.value ->> 'st' = 'durchgefuehrt'
+), n as (
+  select w.key wk, s.key sk, s.value ->> 'st' st, (s.value ->> 'ts')::timestamptz am from public.app_state a, jsonb_each(a.value::jsonb) w, jsonb_each(case when jsonb_typeof(w.value -> 'schichten') = 'object' then w.value -> 'schichten' else '{}'::jsonb end) s where a.key = 'state:conf2' and jsonb_typeof(a.value::jsonb) = 'object'
+  union all
+  select e.eintrag_id, s.key, s.value ->> 'st', (s.value ->> 'ts')::timestamptz from public.bestaetigung_kv_eintraege e, jsonb_each(case when jsonb_typeof(e.daten -> 'schichten') = 'object' then e.daten -> 'schichten' else '{}'::jsonb end) s where e.quelle = 'state:conf2'
+  union all
+  select b.woche_tag || '_' || b.namens_schluessel, b.schicht_key, b.status::text, b.entschieden_am from public.schicht_bestaetigungen b
+), x as (select d.*, exists (select 1 from n where n.wk = d.wk and n.sk = d.sk and n.st = 'abgelehnt' and n.am < d.am) nein_vorher, exists (select 1 from n where n.wk = d.wk and n.sk = d.sk and n.st = 'abgelehnt' and n.am is null) nein_ohne_zeit, exists (select 1 from n where n.wk = d.wk and n.sk = d.sk) hat_antwort from d, zeit where d.am >= zeit.ab)
+select q.quelle, count(x.wk) durchgefuehrt_seit_24, count(*) filter (where x.nein_vorher) trotz_nein, count(*) filter (where x.nein_ohne_zeit) nein_ohne_zeit, count(distinct x.wk) filter (where x.nein_vorher) personenwochen, count(x.wk) filter (where not x.hat_antwort) ohne_antwort_gefunden
+  from (values ('durchfuehrung_befunde'), ('durchfuehrung_kv_eintraege')) q(quelle) left join x on x.quelle = q.quelle group by 1 order by 1;
+
+-- C2) Lequel de ces endroits vit ? À lire avec B2 : une ligne vieille du 30.11. ne prouve rien.
+select 'durchfuehrung_befunde' wo, count(*) zeilen, max(updated_at) zuletzt from public.durchfuehrung_befunde
+union all select 'durchfuehrung_kv_eintraege', count(*), max(updated_at) from public.durchfuehrung_kv_eintraege where quelle = 'state:durchfuehrung'
+union all select 'schicht_bestaetigungen', count(*), max(updated_at) from public.schicht_bestaetigungen
+union all select 'bestaetigung_kv_eintraege', count(*), max(updated_at) from public.bestaetigung_kv_eintraege where quelle = 'state:conf2'
+union all select 'app_state state:conf2', count(*), max(updated_at) from public.app_state where key = 'state:conf2';
