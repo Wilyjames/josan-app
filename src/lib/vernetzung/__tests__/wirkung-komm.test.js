@@ -36,13 +36,13 @@ describe("V6.komm · ① la clé du domaine", () => {
 });
 
 describe("V6.komm · ② ③ gestes, plafonds, couverture", () => {
-  it("139 gestes, 52 Abläufe ; plafonds 75×1, 26×2, 2×3, 36×4 (V6.reprise, retours 1224), raison sous 4 ; aucun pas oublié, aucun hors catalogue", () => {
+  it("139 gestes, 52 Abläufe ; plafonds 77×1, 26×2, 2×3, 34×4 (V6.reprise, retours 1224), raison sous 4 ; aucun pas oublié, aucun hors catalogue", () => {
     expect(G.length).toBe(139);
     expect(new Set(G.map((g) => g.id)).size).toBe(139);
     expect(new Set(G.map((g) => g.ablauf)).size).toBe(52);
     expect(A).toEqual([]);
     const stufen = {}; for (const g of G) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
-    expect(stufen).toEqual({ 1: 75, 2: 26, 3: 2, 4: 36 });   // JUMEAU-2 24.12 : dix pas ont leur retour ;   // V6.reprise : voir wirkung-komm-reprise.test.js
+    expect(stufen).toEqual({ 1: 77, 2: 26, 3: 2, 4: 34 });   // 25.12. : drei Folgen löschten allein (allein-1225.test.js)   // JUMEAU-2 24.12 : dix pas ont leur retour ;   // V6.reprise : voir wirkung-komm-reprise.test.js
     expect(G.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
     expect(gesteGrenzeText(G.find((g) => g.id === "km.dispoteam.direktnachricht.direktnachrichtSenden"))).toBe("Die Porte braucht die Identität des schreibenden Kontos aus der Ansicht (ich, Nachricht als Objekt): der Zwilling legt einen Entwurf vor: höchstens Stufe 2");
     const lot = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => e.ablauf && /^V6\.komm\./.test(String(e.lot || ""))).map((e) => e.ablauf));

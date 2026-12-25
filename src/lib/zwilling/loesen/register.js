@@ -29,7 +29,7 @@ const kopf = (d, l) => /^aufgabe:/u.test(d.id) && l.some((x) => x.fuer !== undef
 /** « Anderer Grund » : ces boutons passent la main ; la chose elle-même, quand elle est connue, a mieux. */
 const ALLGEMEIN = new Set(["anders", "kenntnis"]);
 /** Les choses telles qu'on agit dessus : une alerte sans bouton à elle devient sa chose (meldung.js), avec la cause de cette chose (`u`). */
-function sachen(ursache, l0, wer) {
+export function sachen(ursache, l0, wer) {
   return jedeEinmal(l0.flatMap((d) => { if (/^aufgabe:./u.test(d.id)) return [{ ...d, u: ursache }, ...gemeintVon(ursache, d).filter((x) => Object.hasOwn(URSACHEN, x.u))]; const g = gemeintVon(ursache, d); if (!(g.length && ALLGEMEIN.has(ursache)) && alleLoesungen().some((l) => l.ursache === ursache && passend(l, [d], wer).length)) return [{ ...d, u: ursache }]; return g.length ? g : [{ ...d, u: ursache }]; }));
 }
 /**

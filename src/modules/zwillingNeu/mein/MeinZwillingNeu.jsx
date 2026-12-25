@@ -14,7 +14,7 @@ import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.js
 import { zahl } from "./auftraege.js";
 import { flaecheVon, hoeheSetzen, obenDanach } from "./rollen.js";
 import { lageVon, passtZu, SUCHE_AB } from "./lage.js";
-import { useWiederOben } from "../kern/wiederOben.js"; import { blattAuf } from "../kern/blattWeg.js"; import { zahlenVon } from "../kern/bestand.js"; import { einfachSatz, mitlesenStand, nurFaelle, spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
+import { useWiederOben } from "../kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { blattAuf } from "../kern/blattWeg.js"; import { zahlenVon } from "../kern/bestand.js"; import { einfachSatz, mitlesenStand, nurFaelle, spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
 import { gemerkt, merken, vergessen, zurKarte } from "./rueckkehr.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { tonVon } from "../kern/ton.js";
@@ -201,6 +201,7 @@ export default function MeinZwillingNeu({ liste: roh, von = null, vorschlaege, g
         </div>
         {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
       </div>}
+      <Geloest />
       {vorne && eilig.length && !eiligVorn ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}>{eiligListe}</ZnAbschnitt> : null}
       <div className="zn-fach">
       {ruhe ? <>{vorschlaegeZu}{getanZu}

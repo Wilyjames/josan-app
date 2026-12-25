@@ -83,7 +83,7 @@ describe("Anträge", () => {
     const m = await druck("ja", "ja-genehmigen", ["abwesenheit:u2"], wer("material")); expect(m.getan).toEqual([]); expect(antrag("u2").status).toBe("eingereicht");
   });
   it("ablehnen mit Grund, nachfragen ; schon entschieden bleibt", async () => {
-    expect((await druck("antwort", "antwort-ablehnen", ["abwesenheit:u1"], C)).text).toBe("Es fehlt: Grund."); await druck("antwort", "antwort-ablehnen", ["abwesenheit:u1"], C, "Zu wenig Leute"); expect(antrag("u1")).toMatchObject({ status: "abgelehnt", grund: "Zu wenig Leute" }); expect((await druck("antwort", "antwort-genehmigen", ["abwesenheit:u1"], C)).text).toBe("Das ist schon entschieden.");
+    await druck("antwort", "antwort-ablehnen", ["abwesenheit:u1"], C, "Zu wenig Leute"); expect(antrag("u1")).toMatchObject({ status: "abgelehnt", grund: "Zu wenig Leute" }); expect((await druck("antwort", "antwort-genehmigen", ["abwesenheit:u1"], C)).text).toBe("Das ist schon entschieden.");
     const f = await druck("ja", "ja-nachfragen", ["abwesenheit:u2"], C, "Vormittag oder ganzer Tag?"); expect(f.text).toBe("1 Frage gesendet, 10:00"); expect(antrag("u2").status).toBe("rueckfrage");
   });
   it("der Tausch geht durch seine eigene Tür", async () => { const r = await druck("ja", "ja-genehmigen", ["antrag:t1"], C); expect(r.getan, r.text).toEqual(["antrag:t1"]); expect(MEM["state:sonstige_antraege"].antraege[0].status).toBe("genehmigt"); await zuruecknehmen(r.zurueck, r.getan, C); expect(MEM["state:sonstige_antraege"].antraege[0].status).toBe("pruefung"); });

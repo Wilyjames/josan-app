@@ -40,12 +40,12 @@ export const TEILE = Object.freeze([
     const L = frist.leserMitFristen(), gelesen = await lesen.berichtLesen({ profil, jetzt, leser: L.leser }), fristen = L.fristen(jetzt), roh = frist.mitTag(gelesen, fristen, jetzt);
     return { roh, sicht: sicht.berichtSicht(roh), fristen, bis: frist.ersteFrist(fristen) };   // `sicht` null : rien de lisible pour ce profil, la carte n'existe pas (comme BerichtZeile.jsx)
   } },
-  { id: "plan", vomPlan: true, an: () => besterPlanVorSendenAn() && siehtPlan(), async holen({ jetzt }) {
-    const [rechnen, sicht] = await Promise.all([import("../../einsatzsteuerung/besterPlan/rechnen.js"), import("./smartPlan.js")]), roh = await rechnen.besterPlanRechnen({});
+  { id: "plan", vomPlan: true, an: () => besterPlanVorSendenAn() && siehtPlan(), async holen({ jetzt, weeks = null }) {
+    const [rechnen, sicht] = await Promise.all([import("../../einsatzsteuerung/besterPlan/rechnen.js"), import("./smartPlan.js")]), roh = await rechnen.besterPlanRechnen({ weeks });
     return roh ? { roh, karte: sicht.planKarte(roh, { jetzt }) } : null;
   } },
-  { id: "nacht", vomPlan: true, an: () => nachtProbeAn() && siehtPlan(), async holen({ wer, uhr }) {
-    const roh = await (await import("../../zwillingNacht/rechnen.js")).probeHolen({});
+  { id: "nacht", vomPlan: true, an: () => nachtProbeAn() && siehtPlan(), async holen({ wer, uhr, weeks = null }) {
+    const roh = await (await import("../../zwillingNacht/rechnen.js")).probeHolen({ weeks });
     if (roh && roh.probe && roh.probe.gelesen) merkSchreiben(wer, merkAus(roh.probe, uhr()));   // la même case que la ligne de la Lage : jour, comptes, phrase, aucun nom
     return roh;
   } },
@@ -58,8 +58,10 @@ const LEER = Object.freeze({ wer: null, teile: Object.freeze({}) });
 /** L'instant où ce qu'une pièce montre cesse d'être vrai ; sans fin connue : null. */
 const bisVon = (x) => (x && x.wert && Number.isFinite(x.wert.bis) ? x.wert.bis : null);
 const vorbei = (x, jetzt) => { const bis = bisVon(x); return bis !== null && jetzt >= bis; };
+/** Le calcul lit le dépôt commun du plan : on le met d'abord au plan de maintenant, une fois par passage. → le plan à donner à la main s'il n'a pas pu être relu, sinon null. */
+const planNachziehen = async (plan) => (!Array.isArray(plan) || (await (await import("../../v2/anschluss/wocheSelbst1221.js")).wocheNachziehen(plan)) ? null : plan);
 /** `teile[id]` = { stand: "laedt" | "da" | "nicht", wert, um, plan } ; pas de clé ou pas le droit : absent. */
-export function smartStandNeu({ teile = TEILE, lebende = LEBENDE, uhr = Date.now } = {}) {
+export function smartStandNeu({ teile = TEILE, lebende = LEBENDE, uhr = Date.now, nachziehen = planNachziehen } = {}) {
   let S = LEER, laeuft = false, wunsch = null, letzter = null; const hoerer = new Set(), folge = new Map();
   const setz = (neu) => { S = neu; for (const f of [...hoerer]) f(); };
   const setzTeil = (wer, id, x) => { if (S.wer === wer) setz({ ...S, teile: { ...S.teile, [id]: { ...S.teile[id], ...x } } }); };
@@ -73,9 +75,10 @@ export function smartStandNeu({ teile = TEILE, lebende = LEBENDE, uhr = Date.now
         const o = wunsch, dran = teile.filter((t) => an(t, o) && (!o.nur || o.nur.includes(t.id)) && faellig(t, o)); wunsch = null;
         if (o.nur) for (const t of dran) setzTeil(o.wer, t.id, { stand: "laedt", wert: null, um: null, plan: o.plan });   // dehors, une valeur périmée ne se montre pas : la ligne calme à sa place
         for (const t of dran) if (!S.teile[t.id]) setzTeil(o.wer, t.id, { stand: "laedt", wert: null, um: null, plan: o.plan });   // tout de suite : tant qu'une pièce manque, aucun nombre d'ensemble
-        for (const t of dran) {
+        let weeks; for (const t of dran) {
           if (S.wer !== o.wer) break;
-          let wert = null; try { wert = await t.holen({ ...o, uhr, jetzt: uhr() }); } catch (e) { console.warn(`[smart] ${t.id} nicht gelesen`, e); }
+          if (t.vomPlan && weeks === undefined) { try { weeks = await nachziehen(o.plan); } catch { weeks = Array.isArray(o.plan) ? o.plan : null; } }
+          let wert = null; try { wert = await t.holen({ ...o, weeks: weeks || null, uhr, jetzt: uhr() }); } catch (e) { console.warn(`[smart] ${t.id} nicht gelesen`, e); }
           setzTeil(o.wer, t.id, { stand: wert ? "da" : "nicht", wert, um: uhr(), plan: o.plan });
         }
       }

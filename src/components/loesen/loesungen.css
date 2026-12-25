@@ -10,6 +10,13 @@
 .loes .loes-wahl small { font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }
 .loes .loes-offen { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
 .loes .loes-offen b { font-weight: 600; color: var(--tinte); }
+/* was noch ein Mensch entscheidet (WoWeiter.jsx) : je Person eine Zeile mit ihrem Knopf */
+.loes .loes-je { display: grid; margin: 0; padding: 0; list-style: none; }
+.loes .loes-je > li { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 48px; padding-block: 6px; border-top: 1px solid color-mix(in srgb, var(--tinte) 8%, transparent); }
+.loes .loes-je > li > span { min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tinte); overflow-wrap: anywhere; }
+.loes .loes-je > li > :is(.loes.loes, .loes-ganz) { flex: 0 0 auto; margin: 0; }
+.loes .loes-je > li:has(> .loes-ganz, > .loes > :is(.loes-feld, .loes-w)) { flex-wrap: wrap; padding-block: 12px; }
+.loes .loes-je > li > :is(.loes-ganz, .loes:has(> :is(.loes-feld, .loes-w))) { flex: 1 0 100%; }
 /* der Beweis : eine Zeile, was getan ist und wann, dann leise « Wer? » und « Rückgängig » */
 .loes.loes.fertig { grid-template-columns: 8px minmax(0, 1fr); align-items: baseline; gap: 0 10px; }
 .loes.fertig > i { translate: 0 -1px; }
@@ -55,6 +62,7 @@
 /* der Beweis (Beweis.jsx) steht in der Zeile des Ergebnisses ; die Schritte auf Wunsch darunter : voll = gelesen und da, leer = fehlt noch */
 .loes.fertig .loes-gelesen { font-size: 13.5px; line-height: 20px; font-weight: 500; color: var(--tx-muted); }
 .loes.fertig .loes-gelesen[data-beweis="geprueft"] { font-weight: 600; color: var(--st-ok); }
+.loes.fertig .loes-gelesen[data-rest] { color: var(--st-warn); }
 .loes.fertig > .loes-schritte { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
 .loes-schritte > li { display: inline-flex; align-items: center; gap: 6px; }
 .loes-schritte > li::before { content: ""; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--tinte) 40%, transparent); }
@@ -81,3 +89,17 @@
 .loes .loes-stand > button.loes-weg { background: var(--flaeche); }
 /* im offenen Fall : keine Kiste in der Karte, nur die Zeilen */
 .loes.loes[data-einzeln] .loes-stand { margin: 0; padding: 0; border-radius: 0; background: none; }
+/* V7 : die Sachen einer Aufgabe, jede mit ihren Knöpfen (AufgabeSachen.jsx) */
+.loes-sachen { display: grid; gap: 0; margin: 0 0 12px; padding: 0; list-style: none; border-block: 1px solid color-mix(in srgb, var(--tinte) 12%, transparent); }
+.loes-sachen > li { display: grid; gap: 8px; padding: 12px 0; }
+.loes-sachen > li + li { border-top: 1px solid color-mix(in srgb, var(--tinte) 12%, transparent); }
+.loes-sachen > li > p { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tinte); text-wrap: pretty; }
+.loes-sachen > li > .loes.loes { margin: 0; }
+.loes-sachen .loes-wirkung { display: none; }
+/* Zuletzt gelöst (Geloest.jsx) : unter der Liste, ruhig ; links was, rechts wann. */
+.loes-geloest { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; padding: 14px 18px; border: 1px solid var(--zn-linie, var(--line)); border-radius: 14px; background: var(--zn-flaeche, var(--card)); }
+.loes-geloest h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--zn-leise, var(--muted)); }
+.loes-geloest ul { align-self: stretch; margin: 0; padding: 0; list-style: none; }
+.loes-geloest li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 6px 0; font-size: var(--fs-md); }
+.loes-geloest li b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.loes-geloest li span { color: var(--zn-leise, var(--muted)); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }

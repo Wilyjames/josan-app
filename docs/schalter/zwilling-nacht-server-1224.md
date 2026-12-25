@@ -15,6 +15,13 @@ Le résultat ne se garde que si `zwilling:nacht_probe_1224` et `zwilling:nacht_t
 - Elle **n'écrit jamais dans le plan** et n'envoie rien.
 - Une tranche tombée est rejouée une fois. Ensuite le jour est « fehler », et le premier bureau du matin calcule lui-même.
 
+## La semaine (25.12.2026, migration 20261224017700)
+- Avec `zwilling:nacht_woche_1224` « an », la même nuit joue demain, puis les six jours suivants, l'un après l'autre. La fonction de bord ne change pas.
+- Un jour joué hier est refait aujourd'hui. Un jour tombé n'arrête pas les autres ; la phrase de la semaine n'apparaît que si les six jours sont là.
+- L'écran lit des nombres par `zwilling_nacht_woche_lesen` (droit : Wochenplan). « In den 6 Tagen danach: … » est là avant le calcul de l'appareil.
+- Mesuré au banc (monde inventé, paquet déployé, PGlite) : sept jours, 94 pannes, 18 appels (90 minutes disponibles), 0,33 s par appel en moyenne, 0,75 s au plus ; base : 133 requêtes, 0,45 s en tout ; plan identique avant et après.
+- Preuve au projet de test : `prets/SMART3-NACHT-WOCHE-TEST-1225.sql`.
+
 ## Données
 - L'état lu porte des noms. Il reste dans une table fermée à tous, sans la paie, et il est effacé dès que le calcul est fini ou tombé.
 - Les Zusagen ne sont pas lues : elles changent des phrases, pas le plan gardé.
@@ -28,4 +35,4 @@ Le résultat ne se garde que si `zwilling:nacht_probe_1224` et `zwilling:nacht_t
 ## Standardwerte
 Aucune valeur à régler.
 
-Banc : `src/__tests__/zwilling-nacht-1224/nacht-server-pglite.test.js`
+Bancs : `src/__tests__/zwilling-nacht-1224/nacht-server-pglite.test.js`, `nacht-woche-pglite.test.js`

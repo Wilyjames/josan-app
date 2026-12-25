@@ -1,0 +1,23 @@
+// A4 (25.12.2026) — VOR JEDER GESTE · Fuhrpark, Kraftstoff, Material in der echten App auf der Bank (PGlite, erfundene Welt) : die Zeile steht da, der Knopf macht Geste und Lösung, « Rückgängig » nimmt die Lösung zurück.
+//   BANK_TMP=<d> node scripts/josan-handeln-1223/folgen-haus-app.mjs --karte <CLES.tsv> --quelle http://127.0.0.1:5199 --bilder <d> [--breite 390] [--dunkel ja] [--nur mat|fz|kf]
+process.env.TZ = "Europe/Berlin"; const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
+const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), path = await import("node:path"), fs = await import("node:fs"), BILDER = arg("bilder"), breite = Number(arg("breite", "390")), dunkel = arg("dunkel") === "ja", nur = arg("nur", ""); fs.mkdirSync(BILDER, { recursive: true });
+const bank = await bankStarten({ karte: arg("karte"), quelle: arg("quelle"), an: ["zwilling:folgen_vor_geste_1224", "zwilling:loest_alles_1224", "zwilling:dossier_1225"] });
+let rot = 0; const sag = (gut, ...x) => { if (!gut) rot++; console.log(gut ? "gut" : "ROT", ...x); };
+const lies = async (key) => { let o = (await bank.db.query("select value from public.app_state where key=$1", [key])).rows[0]?.value; while (typeof o === "string") o = JSON.parse(o); return o || {}; };
+const welt = (key) => { const f = async (aendern) => { const o = await lies(key); aendern(o); await bank.db.query("update public.app_state set value=$2 where key=$1", [key, JSON.stringify(o)]); }; return f; };
+const auf = async (drole, wo) => { const s = await bank.sitzung({ drole: arg("drole") || drole, breite, dunkel, planspiel: false, skala: 2 }); await s.geh(wo); await s.ruhig(5000); return s; };
+const bild = async (s, n) => { if (dunkel) { await s.page.evaluate(() => { document.documentElement.dataset.theme = "dark"; }); await s.page.waitForTimeout(400); } return s.page.screenshot({ path: path.join(BILDER, `haus-${n}-${breite}${dunkel ? "-dunkel" : ""}.png`) }); };
+const druck = async (s, sel, text = null, nr = 0) => { const l = text ? s.page.locator(sel).filter({ hasText: text }) : s.page.locator(sel); const e = l.nth(nr); await e.scrollIntoViewIfNeeded({ timeout: 8000 }); await e.click({ timeout: 8000 }); };
+const zeile = async (s, ort = "") => { const l = s.page.locator(`${ort} [data-anker="zwilling.folgen"]:not([data-art="rechnet"])`).first(); await l.waitFor({ timeout: 25000 }); return { text: (await l.innerText()).replace(/\s*\n\s*/gu, " · "), l }; };
+const band = async (s) => { const l = s.page.locator('[data-anker="zwilling.getan"] .zgb-z').first(); await l.waitFor({ timeout: 20000 }); for (let i = 0; i < 60 && /Wird (?:eingetragen|zurückgenommen)/u.test(await l.innerText()); i++) await s.page.waitForTimeout(400); return (await l.innerText()).replace(/\s*\n\s*/gu, " · "); };
+const breit = async (s) => { const n = await s.page.evaluate(() => document.documentElement.scrollWidth - innerWidth); sag(n <= 1, `kein Querlauf (${n})`); };
+const versuch = async (name, f) => { try { await f(); } catch (e) { sag(false, name, String(e && e.message).split("\n")[0]); } };
+const PROBE = arg("probe") === "ja";
+if (PROBE) { const s = await auf("chefin", "/lage"); const r = await s.page.evaluate(async () => { const { RS_HAUS: H } = await import("/src/lib/zwilling/loesen/u-ressourcen-tueren.js"), R = (await import("/src/modules/zwillingFolgen/haus1225.js")).hausRechnen, out = []; const m = await H.lesen("rsMaterial"), f = await H.lesen("rsFuhrpark"), k = await H.lesen("rsKraftstoff");
+    const p = async (w, d) => { const x = await R(w, d); out.push(`${w} ${JSON.stringify(d).slice(0, 90)} → ${x ? `${x.zahl || ""} ${x.was || x.satz} | ${x.loesung ? x.loesung.satz : ""} | ${x.knopf || ""}` : null}`); };
+    for (const b of m.bewegungen) { await p("mat_storno", { artikelId: b.artikelId, baustelle: b.baustelle, menge: b.menge }); await p("mat_verlust", { artikelId: b.artikelId, baustelle: b.baustelle, menge: b.menge }); } for (const a of m.inventar) await p("mat_artikel_weg", { artikelId: a.id });
+    for (const x of f.fahrzeuge) { await p("fz_fahrer", { fahrzeugId: x.id, maId: null }); await p("fz_weg", { fahrzeugId: x.id }); await p("fz_panne", { fahrzeugId: x.id }); } for (const a of k.anfragen) { await p("kf_frei", { a, betrag: 20 }); await p("kf_nein", { a }); } return out; }); console.log(r.join("\n")); await s.zu(); }
+export { bank, sag, lies, welt, auf, bild, druck, zeile, band, breit, versuch, nur };
+if (!PROBE) await (await import("./folgen-haus-app-gesten.mjs")).default({ bank, sag, lies, welt, auf, bild, druck, zeile, band, breit, versuch, nur, breite });
+console.log(`${rot} rot`); await bank.zu(); process.exit(0);

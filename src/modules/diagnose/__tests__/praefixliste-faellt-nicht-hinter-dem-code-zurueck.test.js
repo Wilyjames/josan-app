@@ -238,6 +238,7 @@ const DYNAMISCHE_STELLEN = [
   "lib/unterwegs-mappe.js  key",
   "lib/warteliste.js  vor + uid",   // MA-TELEFON 23.12.2026 : `vor` est l’un des deux préfixes nommés au sammler (Schaden, Kanal), `uid` la session
   "lib/wartetHier1224.js  k",   // MA-3 24.12.2026 : trois clefs écrites en clair dans le fichier (« ausstand:schreiben », « ausstand:fremd », « v2:beleg-ausgang »), lecture seule
+  "lib/zwilling/loesen/konto-liste.js  ort(wer",   // 25.12.2026 (lu) : « josan:zwilling:loesungen@konto:… » ou « josan:zwilling:geprueft@konto:… », les deux seuls noms que kontoListe reçoit
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
   // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».
@@ -319,7 +320,7 @@ const DYNAMISCHE_STELLEN = [
   // 23.12.2026 (ligne 15) : MARKE est la constante « josan-planspiel-josan-an » de josanStadt/vertrag.js, préfixe admis, valeur « 1 », retirée en quittant — lu, sain.
   "modules/planspielFassung/josanStadt/anschluss.js  MARKE",
   // 25.12.2026 (JUMEAU-3, lu par Z3) : `fegen()` balaie des clés DÉJÀ posées, filtrées par ANGEFANGEN (« josan:zwilling:loesen:angefangen: ») ; rien d'autre ne peut en sortir, une marque a un jour au plus — lu, sain.
-  "modules/planspielFassung/loesen/warten1225.js  k",
+  "modules/planspielFassung/loesen/warten1225.js  k",   // JUMEAU-3, 25.12 : « josan-loesen-angefangen:<Nummer> », ohne Netz begonnen, höchstens ein Tag
   "modules/planspielFassung/projekt/ProjektEmpfang.jsx  AN_MARKE",   // 23.12 (h97b) : constante de projekt/vertrag.js, « josan-planspiel-projekt-an »
   "modules/planspielFassung/rechte/planspielRechte.js  marke",
   "modules/planspielFassung/stadtStimme/anschluss.js  MARKE",   // 25.12. : sagt der Seite der Stadt, dass die App zuhört ; nur sessionStorage

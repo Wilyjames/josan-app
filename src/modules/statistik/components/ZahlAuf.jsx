@@ -50,13 +50,14 @@ export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, 
       {x.satz && x.satz.art === "geteilt" ? <p>{tt("Kosten geteilt")}: {geld2(x.satz.ganz)} ÷ {String(x.satz.zahl).replace(".", ",")} ({tt(x.satz.wort)}).</p> : null}
       {x.satz && x.satz.art === "median" ? <p>{tt("Der mittlere Wert dieser Baustellen.")}</p> : null}
       {x.satz && x.satz.art === "abweichung" ? <p>{tt("Diese Baustelle minus Median.")}</p> : null}
-      {!x.teile.length ? <p>{tt(s === "erloes" ? "Dieser Baustelle ist noch keine Rechnung zugeordnet." : x.nichts || "Hier ist nichts eingetragen.")}{ln ? <> <button type="button" className="btn sm" onClick={() => goto("ln", ln)}>{tt("Leistungsnachweis öffnen")}</button></> : null}</p> : null}
+      {!x.teile.length && !(x.dazu && x.dazu.length) ? <p>{tt(s === "erloes" ? "Dieser Baustelle ist noch keine Rechnung zugeordnet." : x.nichts || "Hier ist nichts eingetragen.")}{ln ? <> <button type="button" className="btn sm" onClick={() => goto("ln", ln)}>{tt("Leistungsnachweis öffnen")}</button></> : null}</p> : null}
       {loecher ? <ZahlLoch loecher={loecher} nachher={nachher} /> : null}
       <ul>{zeigt.map((t, i) => {
         const tag = t.tag ? anzeigeTag(t.tag) : "", klein = [t.wort ? tag : "", nebenText(t.neben), t.fahrzeug ? fahrzeugHerkunftText(t.fahrzeug) : ""].filter(Boolean).join(" · "), tat = t.sprung ? () => za.um(t.sprung.k, t.sprung.s, t.sprung.oben ? "oben" : fest ? z : t.sprung.k) : t.wahl && wahl ? () => { za.zu(); wahl(t.wahl); } : t.ziel ? () => hin(t.ziel) : null;
         const inhalt = <><span className="zt-wort"><span>{t.name ? t.wort : t.wort ? tt(t.wort) : tag}{t.nr ? ` ${t.nr}` : ""}</span>{klein ? <small>{klein}</small> : null}</span><span className="zt-geld">{zeile(t.betrag)}</span><span className="zt-pfeil" aria-hidden="true">{tat ? "›" : ""}</span></>;
         return <li key={i}>{tat ? <button type="button" onClick={tat}>{inhalt}</button> : <div>{inhalt}</div>}</li>;
       })}</ul>
+      {x.dazu && x.dazu.length ? <><p>{tt("Dazu kommt, was keine Baustelle allein trägt.")} {tt("Alles zusammen")}: {geld2(x.dazu.reduce((a, d) => a + d.betrag, x.wert))}.</p><ul data-anker="statistik.zahl-dazu">{x.dazu.map((d) => <li key={d.wo}><button type="button" onClick={() => za.um(d.sprung.k, d.sprung.s, fest ? z : d.sprung.k)}><span className="zt-wort"><span>{tt(d.wo === "umlage" ? "Auf alle Baustellen verteilt" : "Ohne Baustelle")}</span><small>{tt(d.wo === "umlage" ? "Pauschal-Umlage" : "Gemeinkosten / ohne Baustelle")}</small></span><span className="zt-geld">{geld2(d.betrag)}</span><span className="zt-pfeil" aria-hidden="true">›</span></button></li>)}</ul></> : null}
       {x.teile.length > ZUERST ? <button type="button" className="btn ghost sm" aria-expanded={alle} onClick={() => setAlle(!alle)}>{alle ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (${x.teile.length})`}</button> : null}
     </div>
   );

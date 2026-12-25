@@ -161,6 +161,9 @@
 [data-wpl-lade] .wpl-dos-dinge input{flex:none;width:1.125rem;height:1.125rem;min-width:0;min-height:0;margin:0;padding:0;accent-color:var(--akzent);transform:translateY(.1875rem)}
 [data-wpl-lade] .wpl-dos-dinge b{min-width:0;color:var(--tinte);font-weight:600}
 [data-wpl-lade] .wpl-dos-dinge span{width:auto;text-align:end;font-variant-numeric:tabular-nums}
+[data-wpl-lade] .wpl-dos-dinge label[data-wo]:not(#_){display:grid;grid-template-columns:auto minmax(0,1fr)}
+[data-wpl-lade] .wpl-dos-dinge label[data-wo] span{grid-column:2;text-align:start}
+[data-wpl-lade] .wpl-dos-dinge>li.wpl-dos-still{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 .625rem;margin:0;padding:.5rem 0;color:var(--tx-body);font-size:var(--fs-lg)}
 [data-wpl-lade] .wpl-dos-still{margin:.625rem 0 0;color:var(--tx-muted);font-size:var(--fs-md);line-height:1.5}
 [data-wpl-lade] .wpl-dos-beweis{display:flex;align-items:center;gap:.625rem;margin:.875rem 0 0;color:var(--tinte);font-size:var(--fs-lg);font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
 [data-wpl-lade] .wpl-dos-beweis>i{flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--tx-muted)}

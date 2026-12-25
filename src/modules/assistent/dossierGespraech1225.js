@@ -28,16 +28,19 @@ export function fertige(zeilen, wer, max = 3) {
     if (da.length >= max) break; const dinge = dingeRein(z && z.dinge); if (!dinge.length || NIE_VON_SELBST.has(z.ursache)) continue;
     let l; try { l = loesungenFuer(z.ursache, dinge, wer, { geht: z.geht || null }); } catch { continue; } if (!l.length || l[0].loesung.aufgabe) continue;
     const k = knopfVon(l[0]), d = dossierOeffnen({ art: z.ursache, titel: z.titel, ort: z.ort, dinge, loesungen: l.slice(0, 3).map(knopfVon).map((x, i) => ({ id: x.id, knopf: x.knopf, wirkung: x.wirkung, beste: i === 0 })), gelesenAm: z.gelesenAm || "" });
-    if (k.eingabe || k.bestaetigen || NUR_TIPPEN.has(k.id) || NUR_SIE.test(k.knopf) || ENDGUELTIG.test(k.wirkung) || !d || schon.has(k.id)) continue; schon.add(k.id);   // derselbe Knopf zweimal : eine Sache
+    if (k.eingabe || k.bestaetigen || NUR_TIPPEN.has(k.id) || NUR_SIE.test(k.knopf) || ENDGUELTIG.test(k.wirkung) || !d || schon.has(k.id) || schon.has(sauber(z.titel))) continue; schon.add(k.id).add(sauber(z.titel));   // derselbe Knopf zweimal : eine Sache
     da.push({ dossier: d, loesen: { ursache: z.ursache, dinge, haupt: { id: k.id, knopf: k.knopf, wirkung: k.wirkung } } });
   }
   return da;
 }
-const zeile = (x) => `${x.dossier.titel}: ${x.loesen.haupt.knopf}`;
+/** S1 25.12, ordre du Chef (ULTRA-PREMIUM-1225.md, ②) : jede Sache steht einmal da, kurz. Was zu tun ist, sagt der Knopf darunter ; Kürzel aus den Daten (« TEST », « BS … », « Funktion … ») sind keine Worte für Menschen. */
+const KUERZEL = /^(?:(?:TEST|Test|test)\d*|(?:BS|bs)(?:[\s:_-].*|\d.*)?|(?:Funktion|funktion)[\s:_-]+(?:\d|\p{Lu}{2}).*)$/u;
+export const sauber = (titel) => { const l = [...new Set(txt(titel).split(/\s+·\s+/u).filter(Boolean))], gut = l.filter((x) => !KUERZEL.test(x)); return (gut.length ? gut : l).slice(0, 2).join(" · "); };
+const zeile = (x) => sauber(x.dossier.titel);
 const andere = (n, nr) => [...Array(n).keys()].filter((i) => i !== nr).map((i) => chip(`Die ${ORDNUNG[i].slice(0, -1)}`));
 /** Eine der fertigen Sachen steht vorn, mit ihren Knöpfen ; die anderen bleiben antippbar. */
 function zeigen(liste, nr, kopf) {
-  const x = liste[nr]; return F(kopf || x.dossier.titel, { mehr: !kopf ? [] : liste.length > 1 ? liste.map((y, i) => `${i + 1}. ${zeile(y)}`) : [x.dossier.titel], frage: kopf && liste.length > 1 ? "Soll ich mit der ersten anfangen?" : "Soll ich?", chips: [...andere(liste.length, nr), chip("Später")], loesen: x.loesen, dossier: x.dossier, fertig: { liste, nr } });
+  const x = liste[nr]; return F(kopf || zeile(x), { mehr: !kopf ? [] : liste.length > 1 ? liste.map((y, i) => `${i + 1}. ${zeile(y)}`) : [zeile(x)], frage: kopf && liste.length > 1 ? "Soll ich mit der ersten anfangen?" : "Soll ich?", chips: [...andere(liste.length, nr), chip("Später")], loesen: x.loesen, dossier: x.dossier, fertig: { liste, nr } });
 }
 /** → f | null : nichts fertig, dann sagt Wily nichts. */
 export const wilyBeginnt = (liste) => (L(liste).length ? zeigen(liste, 0, `${ZAHL[liste.length]} fertig vorbereitet.`) : null);
