@@ -59,7 +59,7 @@ describe("les deux écrans passent par la garde", () => {
   it("Konditionen (setRegel et les taux du Nachweis) et l'éditeur du Lohn-Monat", () => {
     const L = fs.readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8"), A = fs.readFileSync("src/legacy/App.jsx", "utf8");
     const K = L.slice(L.indexOf("function KonditionenTab("), L.indexOf("export default function LohnBereich")), Z = A.slice(A.indexOf("function ZuschlagConfig("), A.indexOf("function printEinsatzplan("));
-    expect(K.match(/regelSchutz\.schreiben\(/g)).toHaveLength(2); expect(Z.match(/regelSchutz\.schreiben\(/g)).toHaveLength(2);
+    expect(K.match(/regelSchutz\.schreiben\(/g)).toHaveLength(3); expect(Z.match(/regelSchutz\.schreiben\(/g)).toHaveLength(2);   // 25.12 : 3 — l'enregistrement du brouillon « Speichern » passe aussi par la garde
     expect(K).not.toMatch(/setStammdaten\(\{ \.\.\.sd, zuschlaege: \{[^}]*regeln/);
   });
 });
