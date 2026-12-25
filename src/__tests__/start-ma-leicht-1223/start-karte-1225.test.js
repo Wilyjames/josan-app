@@ -22,6 +22,10 @@ describe("die Schicht des Tages auf dem Startbild", () => {
     lege(AN, karte()); const s = seite(), lesenServer = vi.fn(); expect(await startKarteZeigen({ konto: "k1", profil: MA, jetzt: JETZT, ...s, lesenServer })).toBe(true);
     expect(s.text()).toBe("Heute | 07:00 – 15:00 | Musterstadt Gbf | Danach Mo., 28.12. · 07:00 – 15:00 · Musterstadt Gbf"); expect(s.gelegt[0].weg).toBe(true); expect(lesenServer).not.toHaveBeenCalled();
   });
+  it("woher sie kommt, steht dabei: die Uhrzeit der letzten Lesung dieses Kontos ; der Satz darüber schweigt solange", async () => {
+    for (const [konto, soll] of [["m1", " | Zuletzt gelesen 05:12"], ["m2", ""]]) { lege(AN, karte()); platte.set("josan:ma:letzter_plan", JSON.stringify({ v: 1, konto, am: new Date(2026, 11, 25, 5, 12).toISOString(), zeilen: [] })); const s = seite(); await startKarteZeigen({ konto: "k1", profil: MA, jetzt: JETZT, ...s });
+      expect(s.text()).toBe("Heute | 07:00 – 15:00 | Musterstadt Gbf | Danach Mo., 28.12. · 07:00 – 15:00 · Musterstadt Gbf" + soll); expect(s.gelegt[0].kinder[0].textContent).toContain('[data-anker="start.letzter-plan"]{display:none}'); }
+  });
   it("Karte von gestern oder von einem anderen Konto: der Server wird gefragt, die alte nie gezeigt", async () => {
     for (const k of [karte({ tag: "2026-12-24" }), karte({ konto: "k2" })]) { lege(AN, k); const s = seite(), lesenServer = vi.fn(async () => ({ heute: { ort: "Testdorf BÜ", zeit: "06:00-14:00" }, naechste: null }));
       await startKarteZeigen({ konto: "k1", profil: MA, jetzt: JETZT, ...s, lesenServer }); expect(lesenServer).toHaveBeenCalledWith({ konto: "k1", maId: "m1", jetzt: JETZT }); expect(s.text()).toBe("Heute | 06:00 – 14:00 | Testdorf BÜ"); }

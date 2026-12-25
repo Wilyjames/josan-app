@@ -36,26 +36,31 @@ const CSS = `.startkarte{position:fixed;left:50%;bottom:calc(28px + env(safe-are
 .startkarte b{display:block;font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
 .startkarte span{display:block;font-size:16px;line-height:22px;overflow-wrap:anywhere}
 .startkarte em{display:block;margin-top:10px;padding-top:10px;border-top:1px solid rgba(239,230,206,.14);font-style:normal;font-size:13px;line-height:18px;color:#B4BFCC;overflow-wrap:anywhere}
+.startkarte i{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:18px;color:#93A1B2}
+body:has(>.startkarte:not([hidden])) [data-anker="start.letzter-plan"]{display:none}
 @keyframes startkarte{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.startkarte{animation:none}}`;
 
-function bauen(w, doc) {
+/** La même Schicht ne se lit pas deux fois : tant que la carte est là, la phrase « Zuletzt gelesen … » (components/StartLetzterPlan.jsx) se tait, et son heure passe dans la carte. */
+const gelesenUm = (maId, jetzt) => { try { const k = JSON.parse(localStorage.getItem("josan:ma:letzter_plan") || "null"), am = k && String(k.konto) === String(maId) ? new Date(k.am) : null; return am && !isNaN(am) ? (iso(am) === iso(jetzt) ? uhr(am) : `${p2(am.getDate())}.${p2(am.getMonth() + 1)}., ${uhr(am)}`) : ""; } catch { return ""; } };
+
+function bauen(w, doc, stand = "") {
   const e = doc.createElement("section"); e.className = "startkarte"; e.setAttribute("aria-label", tt("Deine Schichten")); e.setAttribute("data-anker", "ma-start-karte");
   const st = doc.createElement("style"); st.textContent = CSS; e.appendChild(st);
-  for (const [art, text] of [["small", tt(w.titel)], ["b", w.zeit], ["span", w.ort], ["em", w.danach ? `${tt("Danach")} ${w.danach}` : ""]]) if (text) { const k = doc.createElement(art); k.textContent = text; e.appendChild(k); }
+  for (const [art, text] of [["small", tt(w.titel)], ["b", w.zeit], ["span", w.ort], ["em", w.danach ? `${tt("Danach")} ${w.danach}` : ""], ["i", stand ? `${tt("Zuletzt gelesen")} ${stand}` : ""]]) if (text) { const k = doc.createElement(art); k.textContent = text; e.appendChild(k); }
   return e;
 }
 
 let laeuft = false;
 /** Montre la carte tant que l'image de démarrage attend ; ne lève jamais. → true si elle a été posée. */
 export async function startKarteZeigen({ konto, profil, jetzt = new Date(), doc = document, warten = (ms) => new Promise((f) => setTimeout(f, ms)), lesenServer = null } = {}) {
-  if (laeuft || !konto || !nurMitarbeiter(profil) || !startKarteAn()) return false; laeuft = true; let e = null;
+  if (laeuft || !konto || !nurMitarbeiter(profil) || !startKarteAn()) return false; laeuft = true; let e = null, stand = "";
   const bild = () => !!doc.querySelector(".boot,#boot0") && !doc.querySelector(".ma-schlank,.macontent");   // l'image attend, et personne d'autre ne montre la Schicht
   try {
     const bis = Date.now() + HOECHSTENS_MS; let karte = heuteKarteLesen({ konto, heute: iso(jetzt), uhr: uhr(jetzt) });
     if (!(karte && karte.heute) && heuteSofortAn() && profil.mitarbeiter_id) karte = await (lesenServer || (async (x) => (await import("./heuteSofort.js")).heuteSofortLesen(x)))({ konto, maId: profil.mitarbeiter_id, jetzt }).catch(() => null);   // la carte du téléphone oublie la Schicht du jour 6 h après son début : sans elle, on demande
-    else if (!(karte && karte.heute)) karte = null;
+    else if (!(karte && karte.heute)) karte = null; else stand = gelesenUm(profil.mitarbeiter_id, jetzt);
     const w = startKarteWorte(karte); if (!w || !bild()) return false;
-    e = bauen(w, doc); doc.body.appendChild(e);
+    e = bauen(w, doc, stand); doc.body.appendChild(e);
     let fort = 0; while (Date.now() < bis && fort < 3) { await warten(60); const da = bild(); e.hidden = !da; fort = da ? 0 : fort + 1; }   // l'image change de parent : un instant sans elle ne retire pas la carte
     return true;
   } catch { return false; } finally { if (e) e.remove(); laeuft = false; }
