@@ -1,7 +1,7 @@
-/* Die Figuren des Zeitfilms auf einer Fläche (leben-film.js). Die einzelnen Figuren aus film-szene.js bleiben im Blatt, sind aber nicht zu sehen. */
+/* Die Figuren des Zeitfilms auf einer Fläche (leben-film.js). Personen und Fahrzeuge aus film-szene.js bleiben im Blatt, sind aber nicht zu sehen ; Blätter, Nachrichten, Betten und Material zeigt film-szene.js. */
 #leben{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
 #leben canvas{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
-html.leben #film{visibility:hidden}
+html.leben :is(.ff-person,.ff-fahrzeug){visibility:hidden}
 /* Das Licht der Stunde: die Kurve steht in leben-film.js */
 html.leben #welt>img{filter:url(#stundenlicht)}
 /* Kräne waren Schmuck: Auf der Baustelle steht nur, was die App weiß */
