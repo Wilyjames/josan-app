@@ -12,9 +12,12 @@ const einName = (dinge) => { const s = new Set(dinge.flatMap((d) => d.namen || [
 /** « 6 Personen jetzt erinnern », « Mara Beispiel jetzt erinnern », ohne bekannte Person « 19 Tankbelege jetzt anfordern » */
 const wort = (n, dinge, ein, mehr) => { const p = personenZahl(dinge); return p > 1 ? `${p} Personen jetzt erinnern` : p === 1 && einName(dinge) ? `${einName(dinge)} jetzt erinnern` : p === 1 ? "1 Person jetzt erinnern" : `${viele(n, ein, mehr)} jetzt anfordern`; };
 
+/** Da liegt schon einer : dann hilft keine Erinnerung, sondern ein Urteil (« Geprüft, annehmen », u-nachweise.js). */
+const LIEGT = /nicht geprüft|wartet auf (?:die |eine )?Prüfung|zu prüfen/iu;
+
 export const LOESUNGEN = Object.freeze([
   { id: "beleg-erinnern", ursache: "beleg", haupt: true, einzeln: true, kurz: "Erinnern", recht: ["kraftstoff", "lohn"], porte: "belegErinnern", passt: (d) => /^anfrage:/.test(d.id),
     knopf: (n, d) => wort(n, d, "Tankbeleg", "Tankbelege"), wirkung: (n) => (n === 1 ? "Die Person bekommt eine Nachricht mit Betrag und Tag." : `Jede Person bekommt eine Nachricht. Darin stehen alle ihre fehlenden Tankbelege, zusammen ${n}.`) },
-  { id: "ln-erinnern", ursache: "ln", haupt: true, einzeln: true, kurz: "Erinnern", recht: ["ln", "ln_anforderung"], porte: "lnErinnern", wissen: "lnWissen", passt: (d) => !(WISSEN.get(d.id) || {}).grund && /^((ln|schicht):(\d{4}-\d\d-\d\d:)?\d+-\d$|ln-woche:\d{4}-\d\d-\d\d:\d+(:|$))/.test(d.id),
+  { id: "ln-erinnern", ursache: "ln", haupt: true, einzeln: true, kurz: "Erinnern", recht: ["ln", "ln_anforderung"], porte: "lnErinnern", wissen: "lnWissen", passt: (d) => !LIEGT.test(d.grund || "") && !(WISSEN.get(d.id) || {}).grund && /^((ln|schicht):(\d{4}-\d\d-\d\d:)?\d+-\d$|ln-woche:\d{4}-\d\d-\d\d:\d+(:|$))/.test(d.id),
     knopf: (n, d) => wort(n, gelesen(d), "Leistungsnachweis", "Leistungsnachweise"), wirkung: (n) => (n === 1 ? "Wer den Nachweis schuldet, bekommt eine Nachricht mit Baustelle und Tag: Sakra, sonst das Team." : `Wer einen Nachweis schuldet, bekommt eine Nachricht mit allen seinen Baustellen und Tagen, zusammen ${n}.`) },
 ]);

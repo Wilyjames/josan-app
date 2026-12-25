@@ -203,7 +203,7 @@ async function aufgabeZurueck({ id, dinge }, wer, H) {
 async function rechnungLoesen({ dinge }, wer, H) {
   if (!darf("ln", wer)) return nichts(dinge, KEIN_RECHT); const a = await rechnungPassend({ dinge }, wer, H), rest = a.nicht.filter(([, g]) => !FERTIG.has(g)).map(([id]) => id).concat(a.halb || []); if (!rest.length || a.text === UNGELESEN) return a;
   const b = await aufgabe({ dinge: rest, an: "lnb", art: "rechnung" }, wer, H), getan = [...new Set([...a.getan, ...b.getan])], nicht = [...a.nicht.filter(([id]) => !rest.includes(id)), ...b.nicht].filter(([id]) => !getan.includes(id));
-  return { getan, nicht, text: a.getan.length ? `${a.text.replace(/, \d\d:\d\d.*$/u, "")}. ${b.text}` : b.text, zurueck: a.zurueck || b.zurueck ? { porte: "geldLoesenZurueck", args: { posten: a.zurueck ? a.zurueck.args.posten : [], aufgabe: b.zurueck ? b.zurueck.args : null, dinge: getan } } : null };
+  return { getan, nicht, worte: Object.fromEntries(getan.map((id) => [id, b.getan.includes(id) ? "An das LN-Management übergeben" : "zugeordnet"])), text: a.getan.length ? `${a.text.replace(/, \d\d:\d\d.*$/u, "")}. ${b.text}` : b.text, zurueck: a.zurueck || b.zurueck ? { porte: "geldLoesenZurueck", args: { posten: a.zurueck ? a.zurueck.args.posten : [], aufgabe: b.zurueck ? b.zurueck.args : null, dinge: getan } } : null };
 }
 async function loesenZurueck({ posten, aufgabe: t, dinge }, wer, H) {
   const l = []; if (L(posten).length) l.push(await rechnungZurueck({ posten }, wer, H)); if (t) l.push(await aufgabeZurueck(t, wer, H)); const nicht = l.flatMap((x) => x.nicht), zu = new Set(nicht.map(([id]) => id));

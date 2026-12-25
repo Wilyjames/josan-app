@@ -74,7 +74,7 @@ describe("le build : scripts/pose/brotli-vorab-1221.mjs", () => {
     expect(brotliBuildAn({ [BROTLI_BUILD_SCHALTER]: "aus" }, datei)).toBe(false);
     for (const v of ["ein", "true", "AN", "1"]) expect(brotliBuildAn({ [BROTLI_BUILD_SCHALTER]: v }, path.join(tmp, "absent.json"))).toBe(false);
     expect(brotliBuildAn({}, path.join(tmp, "absent.json"))).toBe(false);
-    expect(brotliBuildAn({}, path.join(RACINE, "build-schalter.json"))).toBe(true);   // 24.12.2026 : allumée (ordre du Chef, « aucune clé ne doit être oubliée »)
+    expect(brotliBuildAn({}, path.join(RACINE, "build-schalter.json"))).toBe(false);   // 25.12.2026 : éteinte (COORD, 00:52) — plus aucun fichier ne passe par le Worker, seul à savoir servir un .br ; 24.12. : allumée
   });
 });
 
