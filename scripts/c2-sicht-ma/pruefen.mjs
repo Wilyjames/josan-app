@@ -51,6 +51,8 @@ export const HINTER_TUER = Object.freeze({
   // 25.12 : la maison quittée (hausSofortVor) passe par la même porte ; elle lit d'abord l'état du plan
   // 25.12 (SMART-2) : le dossier sous les boutons se calcule avec le plan entier ; dossierTor.js ne le charge jamais pour un Mitarbeiter
   "src/components/loesen/dossierTor.js": [['import("../../modules/zwillingFolgen/dossierRechnen.js")', 1]],
+  // 25.12 (LOTS-RESTES) : la preuve après l'appui relit une maison entière du bureau ; hausHolen refuse un Mitarbeiter avant de charger quoi que ce soit
+  "src/lib/zwilling/loesen/beweis-hausTor.js": [['import("../../../modules/planspiel1215/host/innen.js")', 1], ['import("../../../modules/planspiel1215/host/innenQuellenJe.js")', 1], ['import("../../../modules/planspiel1215/host/innenW2Modell1222.js")', 1], ['import("../../../modules/planspiel1215/host/serverSicht1223.js")', 1], ['import("../../../modules/planspiel1215/lesen/innen/kw.js")', 1], ['import("../../../modules/planspielFassung/direkt/schalterDirekt.js")', 1]],
   // 25.12 : « Was hast du gelernt? » demande la ville seulement à qui l'ouvre (stadtZeigen)
   "src/lib/gedaechtnisEins1224/stadtTor.js": [['import("../../modules/planspielFassung/josan/lesung.js")', 1]],
   // 25.12 : la main du bureau dans le plan ; ses oreilles (un écran chacune) ne se montent que pour un profil qui lit la page de la ville (handFensterMelden)

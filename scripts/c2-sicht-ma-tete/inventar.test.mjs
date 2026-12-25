@@ -118,6 +118,10 @@ describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", (
     const { dossierLaden } = await import("../../src/components/loesen/dossierTor.js"), geholt = vi.fn(async () => "da");
     for (const drole of ["mitarbeiter", "", null, undefined]) expect(await dossierLaden({ drole }, geholt)).toBe(null);
     expect(await dossierLaden(null, geholt)).toBe(null); expect(geholt).not.toHaveBeenCalled(); expect(await dossierLaden({ drole: "chefin" }, geholt)).toBe("da");
+    const { hausLesen, kennt } = await import("../../src/lib/zwilling/loesen/beweis-ressourcen.js"), stand = vi.fn(async () => null), ding = [{ id: "fahrzeug:F1" }];
+    for (const drole of ["mitarbeiter", "", null]) { akteurLeserSetzen(() => ({ drole })); await expect(hausLesen("fuhrpark", { stand, jetzt: () => new Date() })).rejects.toThrow("nicht gelesen"); }
+    expect(stand).not.toHaveBeenCalled(); akteurLeserSetzen(() => ({ drole: "mitarbeiter" })); expect(kennt("fahrzeug", ding)).toBe(false); akteurLeserSetzen(() => ({ drole: "chefin" })); expect(kennt("fahrzeug", ding)).toBe(true);
+    await expect(hausLesen("fuhrpark", { stand, jetzt: () => new Date() })).rejects.toThrow("nicht gelesen"); expect(stand).toHaveBeenCalledTimes(1); akteurLeserSetzen(null);   // contre-épreuve : la cheffe arrive jusqu'à la lecture
     const { handFensterMelden } = await import("../../src/modules/planspiel1215/host/plan1222/hand/fenster.js");
     for (const drole of ["mitarbeiter", "", null, undefined]) expect(handFensterMelden({ weeks: [] }, () => true, () => drole)).toBe(null);   // toutes les clés allumées
     expect(handFensterMelden({ weeks: [] }, () => true, () => "chefin")).not.toBe(null); handFensterMelden(null);
