@@ -40,7 +40,7 @@ const LOHN_BEREICHE = Object.keys(SCHREIB_BEREICHE).filter((k) => /lohn|^abschlu
 
 // ---- 1. les fichiers (jamais un fichier de paie, jamais un banc, jamais un fichier généré) --------------------------------
 const VERBOTEN = (p) => /lohn/i.test(p) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/.test(p);   // C8 17.12 : toute la liste de la paie
-function dateien(dir, out = []) {
+export function dateien(dir, out = []) {
   for (const n of readdirSync(dir)) {
     const f = path.join(dir, n), r = rel(f);
     if (VERBOTEN(r) || n === "__tests__" || n === "node_modules") continue;
@@ -71,7 +71,7 @@ const KOPF = [
 ];
 const KEIN_NAME = new Set(["if", "for", "while", "switch", "catch", "return", "function", "else", "do", "try", "with", "constructor"]);
 const OBJEKT = /^(?:export\s+)?(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:Object\.freeze\(\s*)?\{\s*$/;
-function funktionen(zeilen) {
+export function funktionen(zeilen) {
   const fn = [];
   let objekt = null;
   zeilen.forEach((z, i) => {
@@ -92,7 +92,7 @@ function funktionen(zeilen) {
 const innerste = (fn, i) => fn.filter((f) => f.von <= i && i <= f.bis).sort((a, b) => b.ein - a.ein || b.von - a.von)[0] || null;
 
 // ---- 4. les imports (résolus) ---------------------------------------------------------------------------------------------
-function importe(datei, text, alle) {
+export function importe(datei, text, alle) {
   const out = new Set(), re = /(?:import\s[\s\S]*?from\s*|import\(\s*|export\s[\s\S]*?from\s*)["'](\.{1,2}\/[^"']+)["']/g;
   let m;
   while ((m = re.exec(text))) {
