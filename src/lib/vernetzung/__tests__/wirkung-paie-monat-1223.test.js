@@ -53,7 +53,7 @@ describe("was der Lauf vorbereitet", () => {
     await vernetzungLauf(p);
     expect(gelesen).toBe(1);
     for (const x of angelegt) expect(x.p_stufe).toBeLessThanOrEqual(3);
-    for (const g of Object.values(LOHN_FAELLE)) expect(gesteDeckel(gesteVon(g))).toBeLessThanOrEqual(3);
+    for (const g of Object.values(LOHN_FAELLE)) expect(gesteDeckel(gesteVon(g)), g).toBeLessThanOrEqual(gesteVon(g).rueckgaengig ? 4 : 3);   // Chef, 25.12. 14:55 : 3 ist der Standard, 4 nur mit Rückgängig
     for (const drole of ["einsatzleiter", "qm", "teamleiter", "fuhrpark"]) { lohnMonatVergessen(); gelesen = 0; angelegt.length = 0; R.ich = { ...LOHN, drole }; await vernetzungLauf(p); expect([gelesen, angelegt.length], drole).toEqual([0, 0]); }
   });
 });

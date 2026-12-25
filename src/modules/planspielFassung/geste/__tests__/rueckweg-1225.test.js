@@ -32,11 +32,11 @@ describe("le retour demandé par la page", () => {
     expect((await fall({ darf: () => false }))[0]).toMatchObject({ stand: "zurueckfehlt" });
     expect((await fall({ recht: async () => "Nicht erlaubt" }))[0]).toMatchObject({ stand: "zurueckfehlt", satz: "Nicht erlaubt" });
   });
-  it("seule l'Einsatzleitung reprend le plan ; une Aufgabe seule se reprend par qui l'a donnée", async () => {
+  it("chaque métier reprend le plan (Chef, 25.12. 14:56) ; un appelant sans droit reçoit la phrase ; une Aufgabe seule se reprend par qui l'a donnée", async () => {
     const mit = (art) => new Map([["r1", { erg: { schritte: [{ art }] }, porten: {}, selbst: [] }]]);
     expect((await fall({ plant: () => false, letzte: mit("plan.besetzen") }))[0]).toMatchObject({ stand: "zurueckfehlt", satz: PLANT_NUR });
     expect((await fall({ plant: () => false, recht: async () => "weiter", letzte: mit("aufgabe.zuweisen") }))[0].satz).toBe("weiter");
-    const an = () => true; expect(["master", "einsatzleiter", "chefin", "fuhrpark"].map((p) => darfPlanen(p, an))).toEqual([true, true, false, false]); expect(darfPlanen("chefin", () => false)).toBe(true);
+    const an = () => true; expect(["master", "einsatzleiter", "chefin", "fuhrpark"].map((p) => darfPlanen(p, an))).toEqual([true, true, true, true]); expect(darfPlanen("chefin", () => false)).toBe(true);
   });
   it("deux appuis rapprochés : un seul retour part", async () => {
     expect(await fall({ letzte: new Map([["r1", { laeuft: true, erg: { schritte: [] }, porten: {} }]]) })).toEqual([]);

@@ -5,11 +5,11 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 
 | Gruppe | Abläufe |
 |---|---|
-| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 33 |
-| Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 48 |
+| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 36 |
+| Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 39 |
 | Folgt auf einen anderen Ablauf, braucht aber eine Angabe, die nur ein Mensch hat : ohne sie entsteht kein Auftrag (vernetzung:angaben_1225) | 17 |
-| Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 14 |
-| Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte | 69 |
+| Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 15 |
+| Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte | 74 |
 | Läuft schon von selbst (Server oder App), ohne Tür im Register | 48 |
 | Keine Tür : warum | 390 |
 | Der Zwilling könnte es, es fehlt noch etwas | 0 |
@@ -18,7 +18,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | Noch nicht angesehen | 0 |
 | Zusammen | 705 |
 
-## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (33)
+## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (36)
 
 | Ablauf | Was | Wodurch |
 |---|---|---|
@@ -52,11 +52,14 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | D5.ketten.ersatzSchichten | Kette « Ersatz für die Schichten » öffnen | ein Fund |
 | D5.koordination.anfrageAlsAufgabe | Offene Anfrage einer Person als Aufgabe an ihrer Schicht anlegen | ein Fund |
 | D5.notation.faktVorschlag | Erfassten Fakt als Notenpunkt vorschlagen, zur Entscheidung | ein Fund |
+| DL.lohn.klaerungFall | Geklärten Fall für den Lohn freigeben | ein Fund |
+| DL.lohn.kraftstoffAbzugEntscheiden | Lohnabzug des Kraftstoffs bestätigen | ein Fund |
+| DL.lohn.vorschussAbziehen | Genehmigten Vorschuss vom Lohn abziehen | ein Fund |
 | projekte.ablauf.nachtragKreislauf | Mehrleistung als Nachtrag erfassen, Nachtrag ohne Nachweis: als Aufgabe an das LN-Management geben | ein Fund |
 | projekte.ablauf.projektAbschluss | Fertiges Projekt archivieren, wenn nichts mehr offen ist | ein Fund |
 | unterkunft.ablauf.problemBuero | Problem übernehmen | das Ende eines anderen Ablaufs |
 
-## Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag (48)
+## Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag (39)
 
 | Ablauf | Was | Warum |
 |---|---|---|
@@ -80,24 +83,15 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | D4.verwaltung.urlaubKonto | Urlaubskonten auf Personentage umstellen | Ändert alle Urlaubskonten auf einmal, ohne Rückweg: höchstens nach einem Ja: höchstens Stufe 3 |
 | D5.durchfuehrung.gesammeltFeststellen | Schichten eintragen, bei denen Plan, Präsenz und Ist-Zeit übereinstimmen | Diese Feststellung zählt für den Lohn: nur nach Ja: höchstens Stufe 3 |
 | D5.ketten.ersatzAbgelehnt | Schicht abgelehnt: die nächste freie Person einsetzen | Die nächste Person bekommt sofort den Plan: nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.azkKorrektur | AZK-Korrektur buchen, AZK-Korrektur zurücknehmen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.bueroKonditionSetzen | Büro-Kondition entfernen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.bueroMonatSchliessen | Büro-Monat schließen, Büro-Monat wieder öffnen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.bueroStundenErfassen | Büro-Eintrag in den Papierkorb legen, Büro-Eintrag wiederherstellen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
+| DL.lohn.bueroKonditionSetzen | Büro-Kondition entfernen | Lohn und Geld ohne Rückweg: ausgeführt wird nur nach Ja: höchstens Stufe 3 |
 | DL.lohn.bueroStundenPruefen | Büro-Stunden prüfen (zweites Augenpaar nach Ja), Büro-Monat prüfen, Prüfung der Büro-Stunden aufheben | Vier Augen |
-| DL.lohn.freigabeZuruecknehmen | Lohn-Freigabe zurücknehmen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.fuhrparkAbzugEntscheiden | Lohnabzug des Fuhrparks bestätigen, Lohnabzug des Fuhrparks ablehnen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.klaerungFall | Lohn-Klärungsfall anlegen, Einsatzleitung zum Klärungsfall fragen, Klärungsfall entscheiden, Geklärten Fall für den Lohn freigeben | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.klaerungRueckweg | Klärungsfall verwerfen, Verwerfen des Klärungsfalls zurücknehmen, Freigabe des Klärungsfalls zurücknehmen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.konditionSetzen | Datierte Kondition zurücknehmen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.kraftstoffAbzugEntscheiden | Lohnabzug des Kraftstoffs bestätigen, Lohnabzug des Kraftstoffs ablehnen, Lohnabzug des Kraftstoffs zurücknehmen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.monatsabschlussOeffnen | Geschlossenen Lohnmonat wieder öffnen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.sammelFreigabe | Lohn für alle freigeben, die bereit sind | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.sonderfallAufheben | Sonderfall eines Tages aufheben | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.sonderfallSetzen | Sonderfall des 8-Std.-Mindestbodens setzen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.vorschussAbziehen | Genehmigten Vorschuss vom Lohn abziehen, Vorschuss-Abzug zurücknehmen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohn.vorschussEntscheiden | Genehmigten Vorschuss vom Lohn abziehen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
-| DL.lohnmonat.schreibversuchGeschlossen | Geschlossenen Lohnmonat wieder öffnen | Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja: höchstens Stufe 3 |
+| DL.lohn.freigabeZuruecknehmen | Lohn-Freigabe zurücknehmen | Lohn und Geld ohne Rückweg: ausgeführt wird nur nach Ja: höchstens Stufe 3 |
+| DL.lohn.fuhrparkAbzugEntscheiden | Lohnabzug des Fuhrparks bestätigen, Lohnabzug des Fuhrparks ablehnen | Lohn und Geld ohne Rückweg: ausgeführt wird nur nach Ja: höchstens Stufe 3 |
+| DL.lohn.konditionSetzen | Datierte Kondition zurücknehmen | Lohn und Geld ohne Rückweg: ausgeführt wird nur nach Ja: höchstens Stufe 3 |
+| DL.lohn.monatsabschlussOeffnen | Geschlossenen Lohnmonat wieder öffnen | Lohn und Geld ohne Rückweg: ausgeführt wird nur nach Ja: höchstens Stufe 3 |
+| DL.lohn.sammelFreigabe | Lohn für alle freigeben, die bereit sind | Lohn und Geld ohne Rückweg: ausgeführt wird nur nach Ja: höchstens Stufe 3 |
+| DL.lohn.sonderfallAufheben | Sonderfall eines Tages aufheben | Lohn und Geld ohne Rückweg: ausgeführt wird nur nach Ja: höchstens Stufe 3 |
+| DL.lohnmonat.schreibversuchGeschlossen | Geschlossenen Lohnmonat wieder öffnen | Lohn und Geld ohne Rückweg: ausgeführt wird nur nach Ja: höchstens Stufe 3 |
 | fahrgemeinschaft.ablauf.storno | Fahrgemeinschaft nach Storno auflösen oder prüfen | Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3 |
 | fuhrpark.ablauf.reparaturFreigabe | Reparatur freigeben | Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3 |
 | kraftstoff.ablauf.leitstandBelegverfolgung | An fehlenden Tankbeleg erinnern, Chat senden | Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3 |
@@ -131,7 +125,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | material.ablauf.baustellen_qr | QR-Code der Baustelle erzeugen | Folgt auf material.ablauf.katalog ; die Angabe bringt : wer die Baustelle wählt |
 | material.ablauf.verlust | Verlust durch Mitarbeiter entscheiden | Folgt auf material.ablauf.austritt, material.ablauf.ma_rueckgabe, material.ablauf.uebergabe_nachsorge ; die Angabe bringt : wer über den Verlust entscheidet |
 
-## Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst (14)
+## Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst (15)
 
 | Ablauf | Was | Warum |
 |---|---|---|
@@ -149,8 +143,9 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | D4.statistik.befund | Aufgabe mit dem Befund verknüpfen, Befund abschließen | Ob ein Befund stimmt und abgeschlossen ist, sagt ein Mensch |
 | D4.todo.aufgabePruefen | Aufgabe prüfen | Die Arbeit eines anderen prüft ein Mensch |
 | D4.todo.vorschlagUebernehmen | Vorschlag als Aufgabe übernehmen, Aufgabe starten, Aufgabe als erledigt melden | Jeder dieser Funde steht schon als Sache mit seinen Knöpfen im Zwilling : eine Aufgabe dazu wäre dieselbe Sache zweimal |
+| DL.lohn.vorschussEntscheiden | Genehmigten Vorschuss vom Lohn abziehen | Ob ein Vorschuss genehmigt wird, entscheidet ein Mensch ; danach stellt der Ablauf « Vorschuss abziehen » den Abzug selbst hin |
 
-## Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte (69)
+## Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte (74)
 
 | Ablauf | Was | Warum |
 |---|---|---|
@@ -205,7 +200,12 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | D4.verwaltung.funktionenZuordnen | Funktionen setzen | Ein Mensch wählt |
 | D4.verwaltung.neueinstellung | Funktionen eines neuen Mitarbeiters setzen | Ein Mensch wählt |
 | D4.verwaltung.schulung | Schulung anlegen | Ein Mensch wählt |
-| DL.lohn.freigabe | Sperren der Lohn-Freigabe prüfen | Ein Mensch wählt |
+| DL.lohn.azkKorrektur | AZK-Korrektur buchen | Ein Mensch wählt |
+| DL.lohn.bueroMonatSchliessen | Büro-Monat schließen | Ein Mensch wählt |
+| DL.lohn.bueroStundenErfassen | Büro-Eintrag in den Papierkorb legen, Büro-Eintrag wiederherstellen | Ein Mensch wählt |
+| DL.lohn.freigabe | Sperren der Lohn-Freigabe prüfen, Lohn eines Mitarbeiters für den Monat freigeben | Ein Mensch wählt |
+| DL.lohn.klaerungRueckweg | Klärungsfall verwerfen | Ein Mensch wählt |
+| DL.lohn.sonderfallSetzen | Sonderfall des 8-Std.-Mindestbodens setzen | Ein Mensch wählt |
 | fahrgemeinschaft.ablauf.einstellungen | Regeln der Fahrgemeinschaft setzen | Ein Mensch wählt |
 | fahrgemeinschaft.ablauf.probleme | Problem als geklärt markieren, Problem wieder öffnen | Ein Mensch wählt |
 | fahrgemeinschaft.ablauf.vorschlag | Vorschlag entfernen | Ein Mensch wählt |
