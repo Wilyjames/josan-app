@@ -12,5 +12,5 @@ export default function Falsch({ eintrag, kontext, welt, woerter, onStellen, sof
   const [auf, setAuf] = useState(null); if (!an() || !fragbar(eintrag)) return null; const drole = (kontext && kontext.drole) || null, gesagt = eintrag.gesagt || eintrag.text;
   const oeffnen = () => { const w = woerter(), als = klasseVon(eintrag), { muster } = musterVon(gesagt, w); setAuf({ w, als, welt: welt() }); if (merkbar(gesagt, muster)) lehren({ muster, als: als || "unklar" }); };
   if (!auf) return <button type="button" className="ja-falsch" data-anker="assistent.falsch" onClick={oeffnen}>{tt("Falsch verstanden?")}</button>;
-  return <Lehren satz={gesagt} als={auf.als} drole={drole} person={(kontext && kontext.person && kontext.person.name) || ""} welt={auf.welt} woerter={auf.w} regelt={["chefin", "master"].includes(drole)} sofort={sofort} onStellen={(satz) => onStellen(satz, eintrag)} onZu={() => setAuf(null)} />;
+  return <Lehren satz={gesagt} als={auf.als} drole={drole} person={(kontext && kontext.person && kontext.person.name) || ""} kontext={kontext} welt={auf.welt} woerter={auf.w} regelt={["chefin", "master"].includes(drole)} sofort={sofort} onStellen={(satz) => onStellen(satz, eintrag)} onZu={() => setAuf(null)} />;
 }

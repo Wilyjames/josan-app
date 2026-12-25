@@ -59,14 +59,14 @@ export function bauen(ziel, satz, { drole = null, woerter = null, jetzt = new Da
 export const BEISPIEL = Object.freeze({ personen: ["Max Muster"], baustellen: ["Musterstadt Gbf"], kunden: ["Musterkunde"] });
 export const bauenAusMuster = (ziel, muster, o = {}) => { const b = bauen(ziel, beispielSatz(muster), { ...o, woerter: BEISPIEL }); if (!b || !b.heisst || b.heisst.startsWith("⇢")) return b; return zielPasst(muster, b.heisst) ? b : { ...b, heisst: null }; };
 
-/** Ausprobieren : was Wily mit diesem Satz tut, ohne es zu tun. { stand: "antwort" | "karte" | "recht" | "nein", titel, text } */
-export async function probe(satz, { drole = null, person = "", welt = null, jetzt = new Date(), vorrat = null } = {}) {
+/** Ausprobieren : was Wily mit diesem Satz tut, ohne es zu tun. `kontext` : das Konto selbst, mit seiner Akte (am Telefon liest jede Frage nur die eigene). { stand: "antwort" | "karte" | "recht" | "nein", titel, text } */
+export async function probe(satz, { drole = null, person = "", welt = null, jetzt = new Date(), vorrat = null, kontext: ganz = null } = {}) {
   const [{ frageStellen }, { formulieren }, { bueroBefehl }, { katalogOrdre }] = await Promise.all([import("../../../lib/assistent/faktenraum.js"), import("../../../lib/assistent/formulierung.js"), import("../handelnBuero.js"), import("../../../lib/assistent/katalogOrdre1224.js"), import("../../../lib/assistent/wissen/fragen/tuer.js").then((m) => m.fragenTuerLaden())]);
-  const kontext = { drole, person: { name: person } }, W = welt || {}, b = satz.startsWith("⇢") ? null : bueroBefehl(satz, { welt: W, kontext, jetzt });
+  const kontext = ganz || { drole, person: { name: person } }, W = welt || {}, b = satz.startsWith("⇢") ? null : bueroBefehl(satz, { welt: W, kontext, jetzt });
   if (b) return b.buero && b.buero.fremd ? { stand: "recht" } : { stand: "karte", titel: txt(b.titel) };
   const k = satz.startsWith("⇢") || !drole ? null : katalogOrdre(satz); if (k) return { stand: "karte", titel: txt(k.satz) };
   let e = frageStellen(satz, kontext, W);
-  if (e && e.laedt && e.laedt.length) { try { const V = vorrat || (await import("../wissen/fragenLaden.js")).fragenVorrat(); for (let i = 0; i < 3 && e.laedt && e.laedt.length; i += 1) { await V.holen(e.laedt, { drole, kontoId: null, person: kontext.person, kontext, weeks: (W.data && W.data.weeks) || W.maWochen || null }, e.frageGelesen); e = frageStellen(satz, kontext, { ...W, fragen: V.welt, nachgelesen: V.nachgelesen }); } } catch { /* nicht gelesen : dann nennt die Tafel nur die Frage */ } }   // ausprobieren heißt : die Antwort von heute sehen
+  if (e && e.laedt && e.laedt.length) { try { const V = vorrat || (await import("../wissen/fragenLaden.js")).fragenVorrat(); for (let i = 0; i < 3 && e.laedt && e.laedt.length; i += 1) { await V.holen(e.laedt, { drole, kontoId: kontext.kontoId || null, person: kontext.person, kontext, weeks: (W.data && W.data.weeks) || W.maWochen || null }, e.frageGelesen); e = frageStellen(satz, kontext, { ...W, fragen: V.welt, nachgelesen: V.nachgelesen }); } } catch { /* nicht gelesen : dann nennt die Tafel nur die Frage */ } }   // ausprobieren heißt : die Antwort von heute sehen
   if (e && e.refus && /recht/u.test(String(e.refus.code))) return { stand: "recht" }; if (!e || !e.erkannt || (e.refus && e.refus.code !== "nicht_gelesen")) return { stand: "nein" };
   const f = formulieren(e, "de"), kopf = ((f && f.saetze) || []).find((x) => x.kopf) || ((f && f.saetze) || [])[0]; const t = txt(kopf && kopf.text); return { stand: "antwort", text: /wird gelesen …$/u.test(t) ? "" : t };
 }
