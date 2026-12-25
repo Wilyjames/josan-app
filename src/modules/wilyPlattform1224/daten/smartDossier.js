@@ -72,8 +72,10 @@ function stundenSchritt(liste, profil, loesen) {
 }
 /** Les lignes choisies → { sachen, schritte } ; une sorte réglée par un seul bouton ne fait qu'une étape. */
 function schritteAus(liste, nur, loesen) {
-  const je = new Map(), art = new Map();
-  for (const e of liste.eintraege.filter(nur)) { const l = loesen([e]), k = `${l ? l.ursache : ""}|${e.regel}|${s(e.was)}`; if (!art.has(k)) art.set(k, []); art.get(k).push([e, l]); }
+  const je = new Map(), art = new Map(), alle = liste.eintraege.filter(nur), mitKnopf = new Set(alle.filter((e) => e.art !== "fall" && loesen([e])).map((e) => e.regel));
+  // der berechnete Fall sagt dasselbe noch einmal, ohne Namen, Ort und Knopf (« Stunden ohne LV-Position » unter « Stunden ohne LV-Position: 4 ») : keine zweite Aufgabe
+  const doppelt = (e) => e.art === "fall" && !s(e.wer) && !s(e.wo) && mitKnopf.has(e.regel) && !loesen([e]);
+  for (const e of alle.filter((x) => !doppelt(x))) { const l = loesen([e]), k = `${l ? l.ursache : ""}|${e.regel}|${s(e.was)}`; if (!art.has(k)) art.set(k, []); art.get(k).push([e, l]); }
   for (const [k, l] of art) { const q = l.length > 1 && l[0][1] ? loesen(l.map(([e]) => e)) : null, zusammen = l.length > 1 && (l.every(([, x]) => !x) || (q && l.every(([, x]) => x && x.erste === q.erste))); if (zusammen) je.set(k, l.map(([e]) => e)); else for (const [e] of l) je.set(`eintrag:${e.id}`, [e]); }
   const rang = new Map(liste.eintraege.map((e, i) => [e, i]));
   const themen = new Map(L(liste.gruppen).map((g) => [g.regel, s(g.thema)]));
