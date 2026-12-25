@@ -12,6 +12,7 @@ export function wohnDing(d) {
   const id = txt(d && typeof d === "object" ? d.id : d), name = txt(d && d.name); let m;
   if ((m = /^bedarf:([^:|]+):(.+)$/u.exec(id))) return { art: "bedarf", ma: m[1], ort: m[2] };
   if ((m = /^ohnebett:(.+)$/u.exec(id))) return { art: "bedarf", ma: m[1] };
+  if ((m = /^bedarf-ort:(.+)$/u.exec(id))) return { art: "bedarf", ort: txt(m[1]) };   // die ganze Baustelle (Fall « kein Haus gebucht »)
   if (/^ohnehaus:/u.test(id)) { m = OHNE.exec(name); return m ? { art: "bedarf", ort: txt(m[1]) } : null; }
   if ((m = /^ohnefahrt:(\d{4}-\d\d-\d\d):(.+)$/u.exec(id))) return { art: "fahrt", tag: m[1], ort: m[2], name: txt((OHNE.exec(name) || [])[1]) || name };
   if (/^unterkunft:./u.test(id) && name && /kein Bett/u.test(txt(d.grund) || "kein Bett")) return { art: "bedarf", name };   // « In der App ist kein Bett dafür eingetragen » : die Zeile heißt wie die Person
@@ -30,9 +31,9 @@ const ADR = { ursache: "adresse", haupt: true, einzeln: true, nurEinzeln: true, 
 export const LOESUNGEN = Object.freeze([
   { ...UK, id: "bett-buchen", ursache: "bett", passt: ist("bedarf"), kann: WF_TUER.BETT_KANN, haupt: true, porte: WF_TUER.BETT, eingabe: { art: "wahl", wort: "Unterkunft", quelle: WF_TUER.HAEUSER }, knopf: (n) => (n === 1 ? "Unterkunft buchen" : "Für alle eine Unterkunft buchen"), kurz: "Unterkunft buchen",
     wirkung: satz("Wer dort arbeitet und kein Bett hat, wohnt an seinen Schichttagen in diesem Haus und bekommt eine Nachricht mit der Adresse.") },
-  { ...UK, id: "bett-nicht-noetig", ursache: "bett", passt: ist("bedarf"), kann: WF_TUER.BETT_KANN, haupt: false, porte: WF_TUER.KEIN_BETT, knopf: (n) => (n === 1 ? "Fährt täglich, kein Bett nötig" : "Alle fahren täglich, kein Bett nötig"), kurz: "Fährt täglich", wirkung: satz("Hält fest, dass für diese Schichten täglich gefahren wird. Die Frage nach dem Bett ist damit beantwortet.") },
+  { ...UK, id: "bett-nicht-noetig", ursache: "bett", passt: (d) => ist("bedarf")(d) && !/^bedarf-ort:/u.test(txt(d.id)), kann: WF_TUER.BETT_KANN, haupt: false, porte: WF_TUER.KEIN_BETT, knopf: (n) => (n === 1 ? "Fährt täglich, kein Bett nötig" : "Alle fahren täglich, kein Bett nötig"), kurz: "Fährt täglich", wirkung: satz("Hält fest, dass für diese Schichten täglich gefahren wird. Die Frage nach dem Bett ist damit beantwortet.") },
 
-  { ...UK, id: "aufenthalt-ja", ursache: "aufenthalt", passt: ist("bett"), kann: WF_TUER.DA_KANN, haupt: true, porte: WF_TUER.DA, knopf: (n) => (n === 1 ? "Wohnt noch dort" : `Alle ${n} wohnen noch dort`), kurz: "Wohnt noch dort", wirkung: satz("Der Aufenthalt läuft weiter wie eingetragen. Später fragt die App noch einmal.") },
+  { ...UK, id: "aufenthalt-ja", ursache: "aufenthalt", passt: ist("bett"), kann: WF_TUER.DA_KANN, haupt: true, porte: WF_TUER.DA, knopf: (n) => (n === 1 ? "Wohnt noch dort" : `Alle ${n} wohnen noch dort`), kurz: "Wohnt noch dort", wirkung: satz("Der Aufenthalt läuft weiter wie eingetragen. Später fragt die App noch einmal, bis dahin bleibt die Antwort stehen.") },
   { ...UK, id: "aufenthalt-auszug", ursache: "aufenthalt", passt: ist("bett"), kann: WF_TUER.DA_KANN, haupt: false, nurEinzeln: true, porte: WF_TUER.AUSZUG, eingabe: { art: "tag", wort: "Letzter Tag", vor: "heute" }, knopf: satz("Ist ausgezogen"), wirkung: satz("Beendet den Aufenthalt an diesem Tag. Das Bett ist danach frei.") },
 
   { ursache: "fahrt", recht: ["fahrgemeinschaft"], args, einzeln: true, id: "fahrt-planen", passt: ist("fahrt"), kann: WF_TUER.FAHRT_KANN, haupt: true, porte: WF_TUER.FAHRT, knopf: (n) => (n === 1 ? "Fahrt eintragen" : `${n} Fahrten eintragen`), kurz: "Fahrt eintragen", wirkung: satz("Setzt alle in die Autos, die an diesem Tag zur selben Baustelle fahren. Fahrer und Mitfahrer bekommen Bescheid.") },

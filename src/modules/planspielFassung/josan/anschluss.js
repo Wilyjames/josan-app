@@ -18,6 +18,7 @@ import { zwillingEinsAn } from "./schalter.js";
 import { auftragLegen } from "../../assistent/auftragPost.js";
 import { loesungAn } from "../../../lib/assistent/wissen/fragen/loesungSchalter1224.js";
 import { vorschlagNehmen, fallAus, fallLegen, zielSehen, zielErledigt, ZIEL_ART, ZIEL_DA } from "./post.js";
+import { dossierAn, dossierHeim, DOSSIER_ZURUECK } from "./dossierPost.js";
 
 export const JOSAN_FRAGE = "josan-frage";
 export const JOSAN_ANTWORT = "josan-antwort";
@@ -41,15 +42,16 @@ export function assistentOeffnen(text, fenster, legen = startFrageLegen) {
 }
 
 /** Écoute la page. Seuls comptent un message de NOTRE origine et venu de NOTRE iframe. Rend la fonction qui arrête l'écoute. */
-export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assistentOeffnen, einsAn = zwillingEinsAn }) {
+export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assistentOeffnen, einsAn = zwillingEinsAn, aelter = null }) {
   const zielHoeren = (e) => {
     const d = e.data, seite = rahmen(); if (!seite || e.source !== seite) return;
-    if (d.art === ZIEL_DA) return zielErledigt();
+    if (d.art === ZIEL_DA) { const z = zielSehen(); zielErledigt(); if (z && z.dossier && d.dossier !== true && aelter) aelter(z.dossier); return; }   // une page restée ouverte d'avant accuse le dossier sans le connaître : l'app le dit (LOTS-VILLE, 25.12.)
     const ziel = d.von === "josan-planspiel" && d.art === "gezeigt" ? zielSehen() : null; if (!ziel) return;
     try { seite.postMessage(harmlos({ von: "josan-app", art: ZIEL_ART, ziel }), fenster.location.origin); } catch { /* la page est déjà partie */ }
   };
   const hoeren = (e) => {
     if (e.origin === fenster.location.origin && e.data && (e.data.art === ZIEL_DA || e.data.art === "gezeigt")) { if (einsAn()) zielHoeren(e); return; }
+    if (e.origin === fenster.location.origin && e.data && e.data.kanal === "josan-planspiel" && e.data.art === DOSSIER_ZURUECK) { const r = rahmen(); if (r && e.source === r && dossierAn()) import("../../../lib/zwilling/loesen/ausfuehren.js").then((m) => m.werJetzt(), () => null).then((w) => dossierHeim(e.data.dossier, fenster, w)); return; }
     if (e.origin !== fenster.location.origin || !e.data || e.data.art !== JOSAN_FRAGE) return;
     const seite = rahmen(); if (!seite || e.source !== seite) return;
     const text = frageAus(e.data), auftrag = text && loesungAn() ? vorschlagNehmen(text) : "", ok = !!text && (auftrag ? oeffnen(auftrag, fenster, (satz) => auftragLegen({ satz })) : oeffnen(text, fenster)) === true; if (ok && einsAn()) fallLegen(fallAus(e.data));

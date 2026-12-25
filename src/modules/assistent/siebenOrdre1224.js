@@ -55,9 +55,10 @@ const LESER = {
     if (/\b(?:nimm|entzieh\w*)\b/.test(t) || /\bmelde\w*\b.*\bversicherung\b/.test(t)) return null;
     if (/protokoll/.test(t)) return /\b(?:anfordern|fordere?|mahne?n?|hol\w*|besorg\w*|erinnere?|brauche?n?|nachreichen|einfordern|einholen)\b|\bhol\b.*\bein\b/.test(t) ? fuge("Fordere das fehlende Protokoll an", p || fahrer ? `von ${p || fahrer}` : v ? `für den ${wie}` : "") : null;
     if (wie && /\bwieder (?:ganz|heile?|da|fit|fertig|ok|okay|in ordnung|fahrbereit|zuruck)\b|\blauft wieder\b|\bfahrt wieder\b|\brepariert\b|\baus der werkstatt\b/.test(t)) return `Der ${wie} ist wieder ganz`;
+    if (/\b(?:absag\w*|abgesagt|streich\w*|storn\w*|verschieb\w*|verleg\w*|durchgefallen|drauf|montiert|gemacht|erledigt|gewechselt)\b|^(?:bitte )?sag\b.* ab$/.test(t) && !/\b(?:kaputt|defekt)\b/.test(t)) return null;   // S2 25.12 : ein Termin, der nicht stattfindet, und eine Arbeit, die getan ist, werden kein neuer Termin
     if (/\b(?:olwechsel|inspektion|wartung|reifenwechsel|reifen wechseln|service|werkstatt ?termin|tuv|zur werkstatt|in die werkstatt|bremsen machen)\b/.test(t) && (v || /\btermin\b/.test(t)) && (z || t.split(" ").length > 3 || /\b(?:termin|zum|zur|machen)\b/.test(t))) return /^(?:bitte )?(?:leg|trag|mach|plan|bring)/.test(t) && v && !/^mach/.test(t) ? null : fuge("Leg einen Werkstatt-Termin an", v ? `für ${v}` : "", z, /\btuv\b/.test(t) ? "TÜV" : "");
-    if (wie && /\b(?:springt nicht an|kaputt|defekt|platten|panne|qualmt|raucht|streikt|liegen ?geblieben|unfall|beule|kratzer|lampe leuchtet|gerausch\w*|verliert ol)\b/.test(t)) return /springt nicht an/.test(t) ? `Der ${wie} springt nicht an` : /platten/.test(t) ? `Der ${wie} hat einen Platten` : `Der ${wie} ist kaputt`;
-    if (v && p && !/\b(?:hat|hatte|kaputt|kein|nicht)\b/.test(t)) return fuge(`Weise ${p} das Fahrzeug ${v} zu,`, z).replace(/,$/, "");
+    if (wie && /\b(?:springt nicht an|kaputt|defekt|platten|panne|qualmt|raucht|streikt|liegen ?geblieben|lampe leuchtet|gerausch\w*|verliert ol)\b/.test(t)) return /springt nicht an/.test(t) ? `Der ${wie} springt nicht an` : /platten/.test(t) ? `Der ${wie} hat einen Platten` : `Der ${wie} ist kaputt`;
+    if (v && p && !/\b(?:hat|hot|hatte|kaputt|kein|nicht|spiegel|kratz\w*|beule|delle|schaden|unfall|scheibe|strafzettel|notier\w*|schreib auf)\b/.test(t)) return fuge(`Weise ${p} das Fahrzeug ${v} zu,`, z).replace(/,$/, "");
     return null;
   },
   material({ t, klar, p, ort, welt }) {
@@ -109,8 +110,8 @@ const LESER = {
   },
   qm({ t, klar, p, ort }) {
     const z = zeitWorte(klar), ORT = ort ? [nameWeg(ort)] : [];
-    if (/\bbeinahe ?unfall\b/.test(t) && !/^(?:(?:bitte|und) )*(?:zeig|offne|such|find|list|wie|wer|was|wo|wann|welche|gab|gibt|hat|ist|sind|war)/.test(t)) {   // Z0 24.12 : au QM, un Beinahe-Unfall dicté est une Abweichung à enregistrer, pas un blessé
-      const was = inhalt(klar, /^(?:bitte\s+)?(?:nimm(?: mal)?|leg\p{L}*|trag\p{L}*|erfass\p{L}*|meld\p{L}*|schreib\p{L}*|notier\p{L}*)\b/iu, /\b(?:(?:einen|ein|den|neuen)\s+)*beinahe\s*-?\s*unfall\b/iu, /\b(?:rein|eintragen|erfassen|anlegen|aufnehmen|melden)\b/iu, ...ORT).replace(/(?:\s*,)+\s*/g, ", ");
+    if (/\bbeinahe? ?unfall\b/.test(t) && !/\bwurden? .*\bgemeldet\b/.test(t) && !/^(?:(?:bitte|und) )*(?:zeig|offne|such|find|list|wie|wer|was|wo|wann|welche|gab|gibt|hat|ist|sind|war)/.test(t)) {   // Z0 24.12 : au QM, un Beinahe-Unfall dicté est une Abweichung à enregistrer, pas un blessé
+      const was = inhalt(klar, /^(?:bitte\s+)?(?:nimm(?: mal)?|leg\p{L}*|trag\p{L}*|erfass\p{L}*|meld\p{L}*|schreib\p{L}*|notier\p{L}*)\b/iu, /\b(?:(?:einen|ein|den|neuen)\s+)*beinahe?\s*-?\s*unfall\b/iu, /,?\s*\b(?:nimm|schreib|trag)\p{L}*\s+(?:das|des|es)\s+(?:bitte\s+)?(?:auf|ein|rein)\b/iu, /\b(?:rein|eintragen|erfassen|anlegen|aufnehmen|melden)\b/iu, ...ORT).replace(/(?:\s*,)+\s*/g, ", ");
       return abweichung(was ? `Beinahe-Unfall, ${was}` : "Beinahe-Unfall", ort);
     }
     if (/\b(?:probe ?audit|audit ?probe|testaudit)\b|\b(?:ub|ube|uben)\b.*\baudit\b|\baudit\b.*\b(?:uben|durchspielen|proben|simulieren)\b/.test(t) && !/^(?:bitte )?(?:zeig|offne|offene|geh zu|wo|wie|was|welche|wann|wer)/.test(t)) return ort ? `Starte die Audit-Probe für ${ort}` : "Starte die Audit-Probe für einen Auftrag.";

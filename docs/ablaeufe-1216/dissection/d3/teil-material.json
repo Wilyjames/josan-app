@@ -5,7 +5,7 @@
     {
       "id": "material.inventarSpeichern",
       "titel_de": "Artikel speichern",
-      "definition": "src/modules/material/repository.js:2900 (corps src/modules/material/repository.js:776)",
+      "definition": "src/modules/material/repository.js:2917 (corps src/modules/material/repository.js:776)",
       "schreibt": [
         {
           "art": "kv",
@@ -15,7 +15,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -31,7 +31,7 @@
         "material.inventarLoeschen — 🗑 sur la même ligne (src/legacy/App.jsx:15898)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:781 (materialRechtFehler, src/modules/material/repository.js:162) + supabase/migrations/20261029120200_r33_state_material_in_der_schreibmatrix.sql:32-34 + supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:41",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:781 (materialRechtFehler, src/modules/material/repository.js:162) + supabase/migrations/20261029120200_r33_state_material_in_der_schreibmatrix.sql:32-34 + supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:41",
       "peutAussi": [
         "master",
         "chefin",
@@ -56,8 +56,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:815",
         "src/modules/material/repository.js:829",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ],
       "zweifel": "Appelé aussi par le semis démo src/modules/demo/maB3Palette.js:89 (seedMaterial, hors module). L'appel avec qrNeu:true est dissocié en material.qrNeuErzeugen."
@@ -65,17 +65,17 @@
     {
       "id": "material.qrNeuErzeugen",
       "titel_de": "Neuen QR-Code erzeugen",
-      "definition": "src/modules/material/repository.js:3264 (qrNeuErzeugen, atteint par la porte inventarSpeichern src/modules/material/repository.js:813 quand qrNeu:true)",
+      "definition": "src/modules/material/repository.js:3282 (qrNeuErzeugen, atteint par la porte inventarSpeichern src/modules/material/repository.js:813 quand qrNeu:true)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.inventar[].qr (Kennung)",
-          "fundstelle": "src/modules/material/repository.js:3274"
+          "fundstelle": "src/modules/material/repository.js:3292"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -88,7 +88,7 @@
         "material.qrEinzelKategorieSetzen — même onglet QR (src/modules/material/components/MaterialVerfolgung.jsx:1641)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:781",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:781",
       "peutAussi": [
         "master",
         "chefin",
@@ -99,21 +99,21 @@
           "art": "verlauf",
           "typ": "artikel_qr_neu",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:3275"
+          "fundstelle": "src/modules/material/repository.js:3293"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:3274",
-        "src/modules/material/repository.js:3275",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:3292",
+        "src/modules/material/repository.js:3293",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ],
       "zweifel": "Second écran : src/modules/material/components/MaterialQrCodes.jsx:63 (QrCodeAendern, bouton « Übernehmen » l.81, ouvert par « QR-Code selbst ändern » l.70) — même porte avec qrWunsch. Geste séparé ici, mais c'est la méthode inventarSpeichern qui est enregistrée."
     },
     {
       "id": "material.inventarFeld",
       "titel_de": "Artikelfeld ändern",
-      "definition": "src/modules/material/repository.js:2901 (corps src/modules/material/repository.js:838)",
+      "definition": "src/modules/material/repository.js:2918 (corps src/modules/material/repository.js:838)",
       "schreibt": [
         {
           "art": "kv",
@@ -123,7 +123,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -134,7 +134,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:838 (materialRechtFehler seulement sous l'interrupteur material_inventarfeld_recht, AUS)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:838 (materialRechtFehler seulement sous l'interrupteur material_inventarfeld_recht, AUS)",
       "peutAussi": [
         "master",
         "chefin",
@@ -159,8 +159,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:853",
         "src/modules/material/repository.js:862",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ],
       "zweifel": "Aucun appelant hors du hook (grep src : seulement hooks.js:57 et un banc) — porte sans bouton."
@@ -168,7 +168,7 @@
     {
       "id": "material.inventarLoeschen",
       "titel_de": "Artikel löschen",
-      "definition": "src/modules/material/repository.js:2902 (corps src/modules/material/repository.js:869)",
+      "definition": "src/modules/material/repository.js:2919 (corps src/modules/material/repository.js:869)",
       "schreibt": [
         {
           "art": "kv",
@@ -178,7 +178,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -189,7 +189,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + mois clos src/modules/material/repository.js:900",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + mois clos src/modules/material/repository.js:900",
       "peutAussi": [
         "master",
         "chefin",
@@ -206,15 +206,15 @@
       "fundstellen": [
         "src/modules/material/repository.js:904",
         "src/modules/material/repository.js:913",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ],
       "zweifel": "Le corps ne juge pas le droit lui-même (seule la garde torWache) ; le bouton 🗑 (src/legacy/App.jsx:15898) n'est rendu que si kannMaterial."
     },
     {
       "id": "material.verbrauchsartSetzen",
       "titel_de": "Verbrauchsart festlegen",
-      "definition": "src/modules/material/repository.js:2921 (corps src/modules/material/repository.js:687)",
+      "definition": "src/modules/material/repository.js:2938 (corps src/modules/material/repository.js:687)",
       "schreibt": [
         {
           "art": "kv",
@@ -224,7 +224,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -234,10 +234,10 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.verbrauchBuchen — la Verbrauchsart décide si le Verbrauch solde ce qui est dehors (src/modules/material/repository.js:2918-2921)"
+        "material.verbrauchBuchen — la Verbrauchsart décide si le Verbrauch solde ce qui est dehors (src/modules/material/repository.js:2935-2938)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:688 (darfSchreiben)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:688 (darfSchreiben)",
       "peutAussi": [
         "master",
         "chefin",
@@ -254,15 +254,15 @@
       "fundstellen": [
         "src/modules/material/repository.js:717",
         "src/modules/material/repository.js:719",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ],
       "zweifel": "Le déclencheur est une liste déroulante (JosanWahl, src/modules/material/components/MaterialVerbrauchsart.jsx:100-102), pas un bouton."
     },
     {
       "id": "material.qrEinzelKategorieSetzen",
       "titel_de": "Einzel-QR je Kategorie",
-      "definition": "src/modules/material/repository.js:2938 (corps src/modules/material/repository.js:1823)",
+      "definition": "src/modules/material/repository.js:2955 (corps src/modules/material/repository.js:1823)",
       "schreibt": [
         {
           "art": "kv",
@@ -272,7 +272,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -283,7 +283,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999)",
       "peutAussi": [
         "master",
         "chefin",
@@ -300,25 +300,25 @@
       "fundstellen": [
         "src/modules/material/repository.js:1860",
         "src/modules/material/repository.js:1867",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ],
       "zweifel": "Case à cocher (libellé = la catégorie), pas de bouton ; le corps ne juge pas le droit lui-même."
     },
     {
       "id": "material.namenZuordnen",
       "titel_de": "Zuordnen",
-      "definition": "src/modules/material/namenZuordnungTor.js:46 (porte src/modules/material/repository.js:3763, materialZuordnungTor)",
+      "definition": "src/modules/material/namenZuordnungTor.js:46 (porte src/modules/material/repository.js:3781, materialZuordnungTor)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.inventar[].zugeordneteNamen",
-          "fundstelle": "src/modules/material/namenZuordnungTor.js:62 → src/modules/material/repository.js:3764"
+          "fundstelle": "src/modules/material/namenZuordnungTor.js:62 → src/modules/material/repository.js:3782"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -331,7 +331,7 @@
         "material.zuordnungLoesen — « Zuordnung lösen » dans ZuordnungenListe (src/modules/material/components/LagerZuordnen.jsx:134)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:3765 (darf = darfSchreiben(\"material\")) + src/modules/material/namenZuordnungTor.js:39",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3783 (darf = darfSchreiben(\"material\")) + src/modules/material/namenZuordnungTor.js:39",
       "peutAussi": [
         "master",
         "chefin",
@@ -347,26 +347,26 @@
       ],
       "fundstellen": [
         "src/modules/material/namenZuordnungTor.js:63",
-        "src/modules/material/repository.js:3764",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:3782",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ],
       "zweifel": "Interrupteur hotfix:lager_zuordnen_1215 (AUS) : la porte refuse (namenZuordnungTor.js:37)."
     },
     {
       "id": "material.zuordnungLoesen",
       "titel_de": "Zuordnung lösen",
-      "definition": "src/modules/material/namenZuordnungTor.js:72 (porte src/modules/material/repository.js:3763)",
+      "definition": "src/modules/material/namenZuordnungTor.js:72 (porte src/modules/material/repository.js:3781)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.inventar[].zugeordneteNamen",
-          "fundstelle": "src/modules/material/namenZuordnungTor.js:86 → src/modules/material/repository.js:3764"
+          "fundstelle": "src/modules/material/namenZuordnungTor.js:86 → src/modules/material/repository.js:3782"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -379,7 +379,7 @@
         "material.namenZuordnen — rattacher à nouveau (src/modules/material/components/LagerZuordnen.jsx:61)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:3765 + src/modules/material/namenZuordnungTor.js:39",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3783 + src/modules/material/namenZuordnungTor.js:39",
       "peutAussi": [
         "master",
         "chefin",
@@ -395,9 +395,9 @@
       ],
       "fundstellen": [
         "src/modules/material/namenZuordnungTor.js:87",
-        "src/modules/material/repository.js:3764",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:3782",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ]
     },
     {
@@ -422,7 +422,7 @@
         "material.baustellenQrEntziehen — « Nur sperren » (src/modules/material/components/BaustellenQr.jsx:94)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/baustellenQr.js:37 (darfSchreiben) + src/modules/material/baustellenQr.js:83 (torWache)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/baustellenQr.js:37 (darfSchreiben) + src/modules/material/baustellenQr.js:83 (torWache)",
       "peutAussi": [
         "master",
         "chefin",
@@ -463,7 +463,7 @@
         "material.baustellenQrErzeugen — « QR-Code erzeugen » revient (src/modules/material/components/BaustellenQr.jsx:89)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/baustellenQr.js:66",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/baustellenQr.js:66",
       "peutAussi": [
         "master",
         "chefin",
@@ -514,7 +514,7 @@
     {
       "id": "material.vorschlagEntscheiden",
       "titel_de": "Vorschlag übernehmen / ablehnen",
-      "definition": "src/modules/material/repository.js:2939 (corps src/modules/material/repository.js:1079)",
+      "definition": "src/modules/material/repository.js:2956 (corps src/modules/material/repository.js:1079)",
       "schreibt": [
         {
           "art": "kv",
@@ -529,7 +529,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -543,7 +543,7 @@
         "material.uebergabeBestaetigen — l'Ausgabe attend la réponse du MA"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999)",
       "peutAussi": [
         "master",
         "chefin",
@@ -568,8 +568,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:1144",
         "src/modules/material/repository.js:1163",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:1031",
         "src/modules/material/repository.js:1040",
@@ -580,7 +580,7 @@
     {
       "id": "material.bewegungBuchen",
       "titel_de": "Ausgabe verbindlich buchen / Zurücknehmen",
-      "definition": "src/modules/material/repository.js:2903 (corps src/modules/material/repository.js:923)",
+      "definition": "src/modules/material/repository.js:2920 (corps src/modules/material/repository.js:923)",
       "schreibt": [
         {
           "art": "kv",
@@ -590,7 +590,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         },
         {
           "art": "datei",
@@ -613,10 +613,10 @@
         "material.uebergabeBestaetigen — le MA destinataire reçoit « Material übernommen » et répond (src/modules/material/repository.js:1051, src/modules/material/components/MaterialMaBereich.jsx:343)",
         "material.ausgabeStornieren — « Ganze Position stornieren » / « Storno » (src/modules/material/components/MaterialVerfolgung.jsx:1093, 1556)",
         "material.transferBuchen — la position dehors se transfère (src/modules/material/components/MaterialVerfolgung.jsx:227)",
-        "material.verlustBuchen — « Verlust » / « Schaden » sur la ligne (src/modules/material/components/MaterialVerfolgung.jsx:1592-1590)"
+        "material.verlustBuchen — « Verlust » / « Schaden » sur la ligne (src/modules/material/components/MaterialVerfolgung.jsx:1592-1592)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) ; le corps src/modules/material/repository.js:923-1030 ne juge aucun droit (seule la garde)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) ; le corps src/modules/material/repository.js:923-1030 ne juge aucun droit (seule la garde)",
       "peutAussi": [
         "master",
         "chefin",
@@ -665,19 +665,19 @@
       "fundstellen": [
         "src/modules/material/repository.js:1031",
         "src/modules/material/repository.js:1040",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144",
         "src/modules/material/components/MaterialAktionSheet.jsx:209",
         "src/modules/material/components/MaterialBaustellen.jsx:173"
       ],
-      "zweifel": "Autres déclencheurs : MaterialBaustellen « Ausgeben » (src/modules/material/components/MaterialBaustellen.jsx:282, via sammelAusfuehren src/modules/material/baustellenSicht.js:312) et « Zurück » (l.399) ; Sammel-Rückgabe « Alles zurückbuchen » (src/modules/material/components/MaterialVerfolgung.jsx:635-634, bouton l.1012-1014) ; commande src/lib/befehle.metier.js:151 (befehl materialAusgeben) ; semis démo src/modules/demo/maB3Palette.js:90,129. Le même corps sert le MA (material.mitnehmen, material.baustellenAusgabeBuchen). La remise d'AktionSheet peut aussi réécrire la quantité du plan (onPlanMengeAendern, src/modules/material/components/MaterialAktionSheet.jsx:227-228, écriture du module plan non lue)."
+      "zweifel": "Autres déclencheurs : MaterialBaustellen « Ausgeben » (src/modules/material/components/MaterialBaustellen.jsx:282, via sammelAusfuehren src/modules/material/baustellenSicht.js:312) et « Zurück » (l.399) ; Sammel-Rückgabe « Alles zurückbuchen » (src/modules/material/components/MaterialVerfolgung.jsx:635-635, bouton l.1012-1014) ; commande src/lib/befehle.metier.js:151 (befehl materialAusgeben) ; semis démo src/modules/demo/maB3Palette.js:90,129. Le même corps sert le MA (material.mitnehmen, material.baustellenAusgabeBuchen). La remise d'AktionSheet peut aussi réécrire la quantité du plan (onPlanMengeAendern, src/modules/material/components/MaterialAktionSheet.jsx:227-228, écriture du module plan non lue)."
     },
     {
       "id": "material.transferBuchen",
       "titel_de": "Transferieren",
-      "definition": "src/modules/material/repository.js:2927 (corps src/modules/material/repository.js:1667)",
+      "definition": "src/modules/material/repository.js:2944 (corps src/modules/material/repository.js:1667)",
       "schreibt": [
         {
           "art": "kv",
@@ -687,7 +687,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         },
         {
           "art": "datei",
@@ -703,10 +703,10 @@
       "ausloeser": "klick",
       "folgende": [
         "material.uebergabeBestaetigen — le nouveau destinataire répond (src/modules/material/repository.js:1749)",
-        "material.bewegungLoeschen — @rueckweg (src/modules/material/repository.js:2926)"
+        "material.bewegungLoeschen — @rueckweg (src/modules/material/repository.js:2943)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999)",
       "peutAussi": [
         "master",
         "chefin",
@@ -731,8 +731,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:1737",
         "src/modules/material/repository.js:1738",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144",
         "src/modules/material/components/MaterialVerfolgung.jsx:301"
@@ -742,7 +742,7 @@
     {
       "id": "material.mitnehmen",
       "titel_de": "Mitnehmen",
-      "definition": "src/modules/material/repository.js:2903 (bewegungBuchen typ « ausgabe », empfaenger = le MA lui-même)",
+      "definition": "src/modules/material/repository.js:2920 (bewegungBuchen typ « ausgabe », empfaenger = le MA lui-même)",
       "schreibt": [
         {
           "art": "kv",
@@ -752,7 +752,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -803,8 +803,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:1031",
         "src/modules/material/repository.js:1040",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ],
@@ -823,7 +823,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -865,8 +865,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:1031",
         "src/modules/material/repository.js:1040",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ],
@@ -875,7 +875,7 @@
     {
       "id": "material.uebergabeBestaetigen",
       "titel_de": "Alles annehmen / Teilannahme bestätigen / Ablehnen",
-      "definition": "src/modules/material/repository.js:2925 (corps src/modules/material/repository.js:1256)",
+      "definition": "src/modules/material/repository.js:2942 (corps src/modules/material/repository.js:1256)",
       "schreibt": [
         {
           "art": "rpc",
@@ -890,7 +890,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         },
         {
           "art": "datei",
@@ -905,7 +905,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.annahmeKorrigieren — le Lager corrige la réponse (@rueckweg src/modules/material/repository.js:2924, src/modules/material/components/MaterialVerfolgung.jsx:1582-1584)",
+        "material.annahmeKorrigieren — le Lager corrige la réponse (@rueckweg src/modules/material/repository.js:2941, src/modules/material/components/MaterialVerfolgung.jsx:1582-1584)",
         "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:714)",
         "material.nichtErhaltenMelden — si rien n'est arrivé (SakraMappe)"
       ],
@@ -939,8 +939,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:1384",
         "src/modules/material/repository.js:1395",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144",
         "src/modules/material/uebergabeTuer.js:51",
@@ -953,7 +953,7 @@
     {
       "id": "material.rueckgabeEinreichen",
       "titel_de": "Zur Prüfung senden",
-      "definition": "src/modules/material/repository.js:2941 (corps src/modules/material/repository.js:1876)",
+      "definition": "src/modules/material/repository.js:2958 (corps src/modules/material/repository.js:1876)",
       "schreibt": [
         {
           "art": "rpc",
@@ -968,7 +968,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         },
         {
           "art": "datei",
@@ -1008,8 +1008,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:1908",
         "src/modules/material/repository.js:1921",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144",
         "src/modules/material/repository.js:32",
@@ -1068,7 +1068,7 @@
     {
       "id": "material.nichtErhaltenMelden",
       "titel_de": "Nicht erhalten",
-      "definition": "src/modules/material/repository.js:2916 (corps src/modules/material/repository.js:551)",
+      "definition": "src/modules/material/repository.js:2933 (corps src/modules/material/repository.js:551)",
       "schreibt": [
         {
           "art": "kv",
@@ -1078,7 +1078,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1088,7 +1088,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.nichtErhaltenZuruecknehmen — le Lager retire le signalement (src/modules/material/repository.js:2917)",
+        "material.nichtErhaltenZuruecknehmen — le Lager retire le signalement (src/modules/material/repository.js:2934)",
         "material.bewegungBuchen — la clôture est une remise enregistrée après coup (src/modules/material/repository.js:547-549)"
       ],
       "profil": "mitarbeiter",
@@ -1113,8 +1113,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:586",
         "src/modules/material/repository.js:587",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ],
       "zweifel": "Le bouton vit dans src/components/SakraMappe.jsx:465-478 (hors module), rendu seulement hors Nur-Ansicht (src/legacy/App.jsx:19975)."
@@ -1122,17 +1122,17 @@
     {
       "id": "material.verlustMaMelden",
       "titel_de": "Verlust melden (MA)",
-      "definition": "src/modules/material/repository.js:2963 (corps src/modules/material/repository.js:3642)",
+      "definition": "src/modules/material/repository.js:2981 (corps src/modules/material/repository.js:3660)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.verlustMeldungenMa (+ audit)",
-          "fundstelle": "src/modules/material/repository.js:3662"
+          "fundstelle": "src/modules/material/repository.js:3680"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1142,10 +1142,10 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.verlustMaEntscheiden — le bureau « Übernehmen » / « Ablehnen » (src/modules/material/components/VerlustMelden.jsx:164-157)"
+        "material.verlustMaEntscheiden — le bureau « Übernehmen » / « Ablehnen » (src/modules/material/components/VerlustMelden.jsx:164-164)"
       ],
       "profil": "mitarbeiter",
-      "recht": "src/lib/torwache.js:77 (drole « mitarbeiter » n'est pas un profil : la garde se tait) + src/modules/material/repository.js:3638-3638 + supabase/migrations/20261112418530_material_ma_verlust_melden.sql:68",
+      "recht": "src/lib/torwache.js:77 (drole « mitarbeiter » n'est pas un profil : la garde se tait) + src/modules/material/repository.js:3656-3656 + supabase/migrations/20261112418530_material_ma_verlust_melden.sql:68",
       "peutAussi": [],
       "signale": [
         {
@@ -1154,20 +1154,20 @@
           "an": [
             "dispo:material"
           ],
-          "fundstelle": "src/modules/material/repository.js:3666"
+          "fundstelle": "src/modules/material/repository.js:3684"
         },
         {
           "art": "verlauf",
           "typ": "material_verlust_ma_gemeldet",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:3663"
+          "fundstelle": "src/modules/material/repository.js:3681"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:3662",
-        "src/modules/material/repository.js:3663",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3680",
+        "src/modules/material/repository.js:3681",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ],
       "zweifel": "Rendu nul si l'interrupteur verlustMaAn est éteint (src/modules/material/components/VerlustMaMelden.jsx:29). Photo jointe hors grep (fotoId)."
@@ -1175,17 +1175,17 @@
     {
       "id": "material.annahmeKorrigieren",
       "titel_de": "Annahme korrigieren",
-      "definition": "src/modules/material/repository.js:2960 (corps src/modules/material/repository.js:2303)",
+      "definition": "src/modules/material/repository.js:2978 (corps src/modules/material/repository.js:2320)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.bewegungen",
-          "fundstelle": "src/modules/material/repository.js:2444"
+          "fundstelle": "src/modules/material/repository.js:2461"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1196,7 +1196,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:2305 + mois clos src/modules/material/repository.js:2314",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:2322 + mois clos src/modules/material/repository.js:2331",
       "peutAussi": [
         "master",
         "chefin",
@@ -1209,7 +1209,7 @@
           "an": [
             "dispo:material"
           ],
-          "fundstelle": "src/modules/material/repository.js:2456"
+          "fundstelle": "src/modules/material/repository.js:2473"
         },
         {
           "art": "glocke",
@@ -1217,20 +1217,20 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/material/repository.js:2459 → src/modules/material/repository.js:144"
+          "fundstelle": "src/modules/material/repository.js:2476 → src/modules/material/repository.js:144"
         },
         {
           "art": "verlauf",
           "typ": "annahme_korrigiert",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:2448"
+          "fundstelle": "src/modules/material/repository.js:2465"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:2444",
-        "src/modules/material/repository.js:2448",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:2461",
+        "src/modules/material/repository.js:2465",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ],
@@ -1239,7 +1239,7 @@
     {
       "id": "material.fehlschlagVerbuchen",
       "titel_de": "Nicht angekommen",
-      "definition": "src/modules/material/repository.js:2935 (corps src/modules/material/repository.js:1412)",
+      "definition": "src/modules/material/repository.js:2952 (corps src/modules/material/repository.js:1412)",
       "schreibt": [
         {
           "art": "kv",
@@ -1249,7 +1249,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1262,7 +1262,7 @@
         "material.fehlschlagAufheben — « Fehlschlag aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1502)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) ; le corps ne juge pas le droit",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) ; le corps ne juge pas le droit",
       "peutAussi": [
         "master",
         "chefin",
@@ -1295,8 +1295,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:1499",
         "src/modules/material/repository.js:1503",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ]
@@ -1304,7 +1304,7 @@
     {
       "id": "material.fehlschlagAutomatisch",
       "titel_de": "Übergabe seit 14 Tagen nicht bestätigt",
-      "definition": "src/modules/material/components/MaterialVerfolgung.jsx:165 (useEffect de veille) → src/modules/material/repository.js:2935",
+      "definition": "src/modules/material/components/MaterialVerfolgung.jsx:165 (useEffect de veille) → src/modules/material/repository.js:2952",
       "schreibt": [
         {
           "art": "geste",
@@ -1323,7 +1323,7 @@
         "material.fehlschlagAufheben — un homme lève le Fehlschlag (src/modules/material/hooks.js:87-89)"
       ],
       "profil": "system",
-      "recht": "s'exécute dans la session du Dispo qui a l'écran ouvert ; sous fehlschlagWache (AUS) seulement si darfIchSchreiben (src/modules/material/components/MaterialVerfolgung.jsx:169) ; garde src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981)",
+      "recht": "s'exécute dans la session du Dispo qui a l'écran ouvert ; sous fehlschlagWache (AUS) seulement si darfIchSchreiben (src/modules/material/components/MaterialVerfolgung.jsx:169) ; garde src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999)",
       "peutAussi": [],
       "signale": [
         {
@@ -1345,8 +1345,8 @@
         "src/modules/material/components/MaterialVerfolgung.jsx:190",
         "src/modules/material/repository.js:1499",
         "src/modules/material/repository.js:1503",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ],
@@ -1355,7 +1355,7 @@
     {
       "id": "material.fehlschlagAufheben",
       "titel_de": "Fehlschlag aufheben",
-      "definition": "src/modules/material/repository.js:2937 (corps src/modules/material/repository.js:1534)",
+      "definition": "src/modules/material/repository.js:2954 (corps src/modules/material/repository.js:1534)",
       "schreibt": [
         {
           "art": "kv",
@@ -1365,7 +1365,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1378,7 +1378,7 @@
         "material.uebergabeBestaetigen — l'Übergabe est de nouveau « unterwegs » (src/modules/material/components/MaterialVerfolgung.jsx:1501)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:1545 + mois clos src/modules/material/repository.js:1553",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:1545 + mois clos src/modules/material/repository.js:1553",
       "peutAussi": [
         "master",
         "chefin",
@@ -1403,15 +1403,15 @@
       "fundstellen": [
         "src/modules/material/repository.js:1614",
         "src/modules/material/repository.js:1617",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ]
     },
     {
       "id": "material.ausgabeStornieren",
       "titel_de": "Storno / Ganze Position stornieren",
-      "definition": "src/modules/material/repository.js:2934 (corps src/modules/material/repository.js:1758)",
+      "definition": "src/modules/material/repository.js:2951 (corps src/modules/material/repository.js:1758)",
       "schreibt": [
         {
           "art": "kv",
@@ -1421,7 +1421,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1434,7 +1434,7 @@
         "material.stornoAufheben — « Storno aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1578)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:1774 + mois clos src/modules/material/repository.js:1779",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:1774 + mois clos src/modules/material/repository.js:1779",
       "peutAussi": [
         "master",
         "chefin",
@@ -1459,8 +1459,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:1804",
         "src/modules/material/repository.js:1806",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ],
       "zweifel": "Second bouton « Ganze Position stornieren » (src/modules/material/components/MaterialVerfolgung.jsx:1093 → boucle src/modules/material/components/MaterialVerfolgung.jsx:508)."
@@ -1468,17 +1468,17 @@
     {
       "id": "material.stornoAufheben",
       "titel_de": "Storno aufheben",
-      "definition": "src/modules/material/repository.js:2961 (corps src/modules/material/repository.js:2470)",
+      "definition": "src/modules/material/repository.js:2979 (corps src/modules/material/repository.js:2487)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.bewegungen",
-          "fundstelle": "src/modules/material/repository.js:2505"
+          "fundstelle": "src/modules/material/repository.js:2522"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1491,7 +1491,7 @@
         "material.ausgabeStornieren — re-storner"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:2471 + mois clos src/modules/material/repository.js:2477",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:2488 + mois clos src/modules/material/repository.js:2494",
       "peutAussi": [
         "master",
         "chefin",
@@ -1504,20 +1504,20 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/material/repository.js:2514"
+          "fundstelle": "src/modules/material/repository.js:2531"
         },
         {
           "art": "verlauf",
           "typ": "ausgabe_storno_aufgehoben",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:2508"
+          "fundstelle": "src/modules/material/repository.js:2525"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:2505",
-        "src/modules/material/repository.js:2508",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:2522",
+        "src/modules/material/repository.js:2525",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ]
@@ -1525,17 +1525,17 @@
     {
       "id": "material.bewegungMengeKorrigieren",
       "titel_de": "Menge korrigieren",
-      "definition": "src/modules/material/repository.js:2959 (corps src/modules/material/repository.js:2185)",
+      "definition": "src/modules/material/repository.js:2977 (corps src/modules/material/repository.js:2202)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.bewegungen",
-          "fundstelle": "src/modules/material/repository.js:2276"
+          "fundstelle": "src/modules/material/repository.js:2293"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1546,7 +1546,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:2186 + mois clos src/modules/material/repository.js:2191",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:2203 + mois clos src/modules/material/repository.js:2208",
       "peutAussi": [
         "master",
         "chefin",
@@ -1559,20 +1559,20 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/material/repository.js:2286"
+          "fundstelle": "src/modules/material/repository.js:2303"
         },
         {
           "art": "verlauf",
           "typ": "bewegung_menge_korrigiert",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:2279"
+          "fundstelle": "src/modules/material/repository.js:2296"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:2276",
-        "src/modules/material/repository.js:2279",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:2293",
+        "src/modules/material/repository.js:2296",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ]
@@ -1580,7 +1580,7 @@
     {
       "id": "material.bewegungLoeschen",
       "titel_de": "Verlaufszeile löschen",
-      "definition": "src/modules/material/repository.js:2922 (corps src/modules/material/repository.js:1177)",
+      "definition": "src/modules/material/repository.js:2939 (corps src/modules/material/repository.js:1177)",
       "schreibt": [
         {
           "art": "kv",
@@ -1590,7 +1590,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1601,7 +1601,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + mois clos src/modules/material/repository.js:1186",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + mois clos src/modules/material/repository.js:1186",
       "peutAussi": [
         "master",
         "chefin",
@@ -1618,15 +1618,15 @@
       "fundstellen": [
         "src/modules/material/repository.js:1197",
         "src/modules/material/repository.js:1202",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ],
       "zweifel": "Bouton 🗑 (src/modules/material/components/MaterialVerfolgung.jsx:1596), rendu si admin || darfStorno ; le corps ne juge pas le droit."
     },
     {
       "id": "material.bewegungenLeeren",
       "titel_de": "Material-Dashboard zurücksetzen",
-      "definition": "src/modules/material/repository.js:2923 (corps src/modules/material/repository.js:1210)",
+      "definition": "src/modules/material/repository.js:2940 (corps src/modules/material/repository.js:1210)",
       "schreibt": [
         {
           "art": "kv",
@@ -1636,7 +1636,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1647,7 +1647,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "chefin",
-      "recht": "bouton rendu si admin = istAdmin(drole) (src/modules/material/components/MaterialVerfolgung.jsx:1291, src/lib/roles.js:832-833 : sonder.vollzugriff, standard master, chefin) + garde src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + mois clos src/modules/material/repository.js:1223",
+      "recht": "bouton rendu si admin = istAdmin(drole) (src/modules/material/components/MaterialVerfolgung.jsx:1291, src/lib/roles.js:832-833 : sonder.vollzugriff, standard master, chefin) + garde src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + mois clos src/modules/material/repository.js:1223",
       "peutAussi": [
         "master"
       ],
@@ -1662,14 +1662,14 @@
       "fundstellen": [
         "src/modules/material/repository.js:1240",
         "src/modules/material/repository.js:1244",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ]
     },
     {
       "id": "material.rueckgabeEntscheiden",
       "titel_de": "Freigeben / Ablehnung senden",
-      "definition": "src/modules/material/repository.js:2971 (corps src/modules/material/repository.js:1928)",
+      "definition": "src/modules/material/repository.js:2989 (corps src/modules/material/repository.js:1928)",
       "schreibt": [
         {
           "art": "kv",
@@ -1679,7 +1679,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1690,10 +1690,10 @@
       "ausloeser": "klick",
       "folgende": [
         "material.rueckgabeNeuEntscheiden — « Entscheidung ändern » (src/modules/material/components/MaterialVerfolgung.jsx:1232)",
-        "material.defektErledigen — une pièce rentrée defekt se répare ou se jette (src/modules/material/repository.js:3159)"
+        "material.defektErledigen — une pièce rentrée defekt se répare ou se jette (src/modules/material/repository.js:3177)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:1935 + mois clos src/modules/material/repository.js:1946",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:1935 + mois clos src/modules/material/repository.js:1946",
       "peutAussi": [
         "master",
         "chefin",
@@ -1726,8 +1726,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:2006",
         "src/modules/material/repository.js:2015",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ],
@@ -1736,17 +1736,17 @@
     {
       "id": "material.rueckgabeNeuEntscheiden",
       "titel_de": "Entscheidung ändern",
-      "definition": "src/modules/material/repository.js:2950 (corps src/modules/material/repository.js:2058)",
+      "definition": "src/modules/material/repository.js:2967 (corps src/modules/material/repository.js:2075)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.rueckgaben + bewegungen",
-          "fundstelle": "src/modules/material/repository.js:2158"
+          "fundstelle": "src/modules/material/repository.js:2175"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1757,7 +1757,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:2065 + mois clos src/modules/material/repository.js:2081",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:2082 + mois clos src/modules/material/repository.js:2098",
       "peutAussi": [
         "master",
         "chefin",
@@ -1770,37 +1770,37 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/material/repository.js:2169"
+          "fundstelle": "src/modules/material/repository.js:2186"
         },
         {
           "art": "verlauf",
           "typ": "rueckgabe_neu_entschieden",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:2160"
+          "fundstelle": "src/modules/material/repository.js:2177"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:2158",
-        "src/modules/material/repository.js:2160",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:2175",
+        "src/modules/material/repository.js:2177",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ]
     },
     {
       "id": "material.defektErledigen",
       "titel_de": "Reparatur buchen / Verschrotten",
-      "definition": "src/modules/material/repository.js:3161 (porte _defektTor src/modules/material/repository.js:3159, corps src/modules/material/repository.js:3164)",
+      "definition": "src/modules/material/repository.js:3179 (porte _defektTor src/modules/material/repository.js:3177, corps src/modules/material/repository.js:3182)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.bewegungen (defekt_erledigt) + inventar.bestand",
-          "fundstelle": "src/modules/material/repository.js:3200"
+          "fundstelle": "src/modules/material/repository.js:3218"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1811,7 +1811,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:3166 (materialRechtFehler) + mois clos src/modules/material/repository.js:3181",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3184 (materialRechtFehler) + mois clos src/modules/material/repository.js:3199",
       "peutAussi": [
         "master",
         "chefin",
@@ -1822,31 +1822,31 @@
           "art": "verlauf",
           "typ": "material_defekt_erledigt",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:3203"
+          "fundstelle": "src/modules/material/repository.js:3221"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:3200",
-        "src/modules/material/repository.js:3203",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:3218",
+        "src/modules/material/repository.js:3221",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ],
       "zweifel": "Aucun bouton trouvé (grep des .jsx : ni defektErledigen, ni « Verschrotten ») : porte exposée par le hook seulement."
     },
     {
       "id": "material.verlustBuchen",
       "titel_de": "Verlust buchen / Schaden buchen",
-      "definition": "src/modules/material/repository.js:2963 (corps src/modules/material/repository.js:2551)",
+      "definition": "src/modules/material/repository.js:2981 (corps src/modules/material/repository.js:2568)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.bewegungen + inventar",
-          "fundstelle": "src/modules/material/repository.js:2621"
+          "fundstelle": "src/modules/material/repository.js:2638"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1856,10 +1856,10 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.bewegungLoeschen — @rueckweg (src/modules/material/repository.js:2962)"
+        "material.bewegungLoeschen — @rueckweg (src/modules/material/repository.js:2980)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:2553",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:2570",
       "peutAussi": [
         "master",
         "chefin",
@@ -1872,20 +1872,20 @@
           "an": [
             "dispo:material"
           ],
-          "fundstelle": "src/modules/material/repository.js:2644 → src/modules/material/repository.js:147"
+          "fundstelle": "src/modules/material/repository.js:2661 → src/modules/material/repository.js:147"
         },
         {
           "art": "verlauf",
           "typ": "material_verlust | material_schaden",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:2624"
+          "fundstelle": "src/modules/material/repository.js:2641"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:2621",
-        "src/modules/material/repository.js:2624",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:2638",
+        "src/modules/material/repository.js:2641",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ],
       "zweifel": "Boutons de ligne « Verlust » / « Schaden » (src/modules/material/components/MaterialVerfolgung.jsx:1592, 1589) puis boîte « Verlust buchen » / « Schaden buchen » (src/modules/material/components/MaterialVerfolgung.jsx:808)."
@@ -1893,32 +1893,32 @@
     {
       "id": "material.verlustFeststellen",
       "titel_de": "Verlust buchen (auch nachträglich)",
-      "definition": "src/modules/material/repository.js:2965 (corps src/modules/material/repository.js:2655)",
+      "definition": "src/modules/material/repository.js:2983 (corps src/modules/material/repository.js:2672)",
       "schreibt": [
         {
           "art": "geste",
           "ziel": "kv.verlustBuchen (Ausgabe encore dehors)",
-          "fundstelle": "src/modules/material/repository.js:2662"
+          "fundstelle": "src/modules/material/repository.js:2679"
         },
         {
           "art": "kv",
           "ziel": "state:material.bewegungen + inventar (voie Ausgabe)",
-          "fundstelle": "src/modules/material/repository.js:2621"
+          "fundstelle": "src/modules/material/repository.js:2638"
         },
         {
           "art": "rpc",
           "ziel": "material_verlust_nachtraeglich",
-          "fundstelle": "src/modules/material/verlustNachtraeglich.js:106 (via src/modules/material/repository.js:2694)"
+          "fundstelle": "src/modules/material/verlustNachtraeglich.js:106 (via src/modules/material/repository.js:2711)"
         },
         {
           "art": "kv",
           "ziel": "state:material.verlusteNachtraeglich (voie nachträglich, si la porte n'a pas écrit)",
-          "fundstelle": "src/modules/material/repository.js:2695"
+          "fundstelle": "src/modules/material/repository.js:2712"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -1932,7 +1932,7 @@
         "material.verlustMaEntscheiden — quand la feuille vient d'une déclaration MA, onGebucht (src/modules/material/components/VerlustMelden.jsx:154)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:2656 + supabase/migrations/20261112418401_material_verlust_nachtraeglich.sql:67-68 (ni MA, ni sans app_state_schreibbar)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:2673 + supabase/migrations/20261112418401_material_verlust_nachtraeglich.sql:67-68 (ni MA, ni sans app_state_schreibbar)",
       "peutAussi": [
         "master",
         "chefin",
@@ -1945,7 +1945,7 @@
           "an": [
             "dispo:material"
           ],
-          "fundstelle": "src/modules/material/repository.js:2644"
+          "fundstelle": "src/modules/material/repository.js:2661"
         },
         {
           "art": "glocke",
@@ -1959,41 +1959,41 @@
           "art": "verlauf",
           "typ": "material_verlust",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:2624"
+          "fundstelle": "src/modules/material/repository.js:2641"
         },
         {
           "art": "verlauf",
           "typ": "material_verlust_nachtraeglich",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:2698"
+          "fundstelle": "src/modules/material/repository.js:2715"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:2621",
-        "src/modules/material/repository.js:2624",
-        "src/modules/material/repository.js:2695",
-        "src/modules/material/repository.js:2698",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:2638",
+        "src/modules/material/repository.js:2641",
+        "src/modules/material/repository.js:2712",
+        "src/modules/material/repository.js:2715",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143",
         "src/modules/material/verlustNachtraeglich.js:106"
       ],
-      "zweifel": "L'entrée AST indiquait « n'écrit rien » : faux, le corps délègue à kv.verlustBuchen ou à kv.verlustNachtraeglichBuchen (src/modules/material/repository.js:2662, src/modules/material/repository.js:2665). Bouton d'ouverture « Verlust melden » (src/modules/material/components/VerlustMelden.jsx:39), rendu sous l'interrupteur verlustNachtraeglichAn."
+      "zweifel": "L'entrée AST indiquait « n'écrit rien » : faux, le corps délègue à kv.verlustBuchen ou à kv.verlustNachtraeglichBuchen (src/modules/material/repository.js:2679, src/modules/material/repository.js:2682). Bouton d'ouverture « Verlust melden » (src/modules/material/components/VerlustMelden.jsx:39), rendu sous l'interrupteur verlustNachtraeglichAn."
     },
     {
       "id": "material.verlustNachtraeglichStornieren",
       "titel_de": "Verlust stornieren",
-      "definition": "src/modules/material/repository.js:2966 (corps src/modules/material/repository.js:2708)",
+      "definition": "src/modules/material/repository.js:2984 (corps src/modules/material/repository.js:2725)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.verlusteNachtraeglich[].storniert + inventar",
-          "fundstelle": "src/modules/material/repository.js:2722"
+          "fundstelle": "src/modules/material/repository.js:2739"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -2004,7 +2004,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:2709 + mois clos src/modules/material/repository.js:2716",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:2726 + mois clos src/modules/material/repository.js:2733",
       "peutAussi": [
         "master",
         "chefin",
@@ -2015,30 +2015,30 @@
           "art": "verlauf",
           "typ": "material_verlust_storniert",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:2728"
+          "fundstelle": "src/modules/material/repository.js:2745"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:2722",
-        "src/modules/material/repository.js:2728",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:2739",
+        "src/modules/material/repository.js:2745",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ]
     },
     {
       "id": "material.verlustMaEntscheiden",
       "titel_de": "Verlustmeldung übernehmen / ablehnen",
-      "definition": "src/modules/material/repository.js:2963 (corps src/modules/material/repository.js:3674)",
+      "definition": "src/modules/material/repository.js:2981 (corps src/modules/material/repository.js:3692)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.verlustMeldungenMaEntscheid (+ audit)",
-          "fundstelle": "src/modules/material/repository.js:3687"
+          "fundstelle": "src/modules/material/repository.js:3705"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -2049,7 +2049,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:3675 (materialRechtFehler)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3693 (materialRechtFehler)",
       "peutAussi": [
         "master",
         "chefin",
@@ -2062,7 +2062,7 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/material/repository.js:3694 (src/modules/material/verlustNachtraeglich.js:183-186)"
+          "fundstelle": "src/modules/material/repository.js:3712 (src/modules/material/verlustNachtraeglich.js:183-186)"
         },
         {
           "art": "zurueckziehen",
@@ -2070,21 +2070,21 @@
           "an": [
             "dispo:material"
           ],
-          "fundstelle": "src/modules/material/repository.js:3694"
+          "fundstelle": "src/modules/material/repository.js:3712"
         },
         {
           "art": "verlauf",
           "typ": "material_verlust_ma_uebernommen | material_verlust_ma_abgelehnt",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:3691"
+          "fundstelle": "src/modules/material/repository.js:3709"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:3687",
-        "src/modules/material/repository.js:3691",
-        "src/modules/material/repository.js:3694",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3705",
+        "src/modules/material/repository.js:3709",
+        "src/modules/material/repository.js:3712",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ],
       "zweifel": "« Übernehmen » (src/modules/material/components/VerlustMelden.jsx:164) ouvre d'abord VerlustBlatt ; la décision part après material.verlustFeststellen (src/modules/material/components/VerlustMelden.jsx:154), donc en cascade."
@@ -2092,7 +2092,7 @@
     {
       "id": "material.verbrauchBuchen",
       "titel_de": "Verbrauch bestätigen",
-      "definition": "src/modules/material/repository.js:2909 (corps src/modules/material/repository.js:375)",
+      "definition": "src/modules/material/repository.js:2926 (corps src/modules/material/repository.js:375)",
       "schreibt": [
         {
           "art": "kv",
@@ -2102,7 +2102,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -2115,7 +2115,7 @@
         "material.verbrauchZuruecknehmen — « Zurücknehmen » sur la ligne (src/modules/material/components/MaterialLageVerbrauch.jsx:449-463)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:379 (darfSchreiben) + mois clos src/modules/material/repository.js:424",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:379 (darfSchreiben) + mois clos src/modules/material/repository.js:424",
       "peutAussi": [
         "master",
         "chefin",
@@ -2140,8 +2140,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:441",
         "src/modules/material/repository.js:442",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ],
       "zweifel": "La cloche ne part que si le Verbrauch s'écarte du plan (condition au-dessus de src/modules/material/repository.js:462)."
@@ -2149,7 +2149,7 @@
     {
       "id": "material.verbrauchZuruecknehmen",
       "titel_de": "Verbrauch zurücknehmen",
-      "definition": "src/modules/material/repository.js:2910 (corps src/modules/material/repository.js:491)",
+      "definition": "src/modules/material/repository.js:2927 (corps src/modules/material/repository.js:491)",
       "schreibt": [
         {
           "art": "kv",
@@ -2159,7 +2159,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -2170,7 +2170,7 @@
       "ausloeser": "klick",
       "folgende": [],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:492 + mois clos src/modules/material/repository.js:502",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:492 + mois clos src/modules/material/repository.js:502",
       "peutAussi": [
         "master",
         "chefin",
@@ -2195,15 +2195,15 @@
       "fundstellen": [
         "src/modules/material/repository.js:511",
         "src/modules/material/repository.js:513",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ]
     },
     {
       "id": "material.nichtErhaltenZuruecknehmen",
       "titel_de": "Meldung „Material nicht erhalten“ zurückziehen",
-      "definition": "src/modules/material/repository.js:2917 (corps src/modules/material/repository.js:609)",
+      "definition": "src/modules/material/repository.js:2934 (corps src/modules/material/repository.js:609)",
       "schreibt": [
         {
           "art": "kv",
@@ -2213,7 +2213,7 @@
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -2226,7 +2226,7 @@
         "material.nichtErhaltenMelden — un nouveau signalement de même clé redevient possible (src/modules/material/repository.js:616-618)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + supabase/migrations/20261111429310_m2_material_ma_nicht_erhalten.sql:20-22 (« le retrait reste au Lager »)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + supabase/migrations/20261111429310_m2_material_ma_nicht_erhalten.sql:20-22 (« le retrait reste au Lager »)",
       "peutAussi": [
         "master",
         "chefin",
@@ -2251,8 +2251,8 @@
       "fundstellen": [
         "src/modules/material/repository.js:641",
         "src/modules/material/repository.js:643",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ],
       "zweifel": "Aucun appelant hors du hook ; le corps ne juge pas le droit (seulement le motif). Profil déduit du commentaire de migration."
@@ -2260,17 +2260,17 @@
     {
       "id": "material.mieteSpeichern",
       "titel_de": "Mietmaterial erfassen / Mietvorgang speichern",
-      "definition": "src/modules/material/repository.js:3371",
+      "definition": "src/modules/material/repository.js:3389",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.miete (+ audit)",
-          "fundstelle": "src/modules/material/repository.js:3356 (mieteSchreiben)"
+          "fundstelle": "src/modules/material/repository.js:3374 (mieteSchreiben)"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         },
         {
           "art": "zeile",
@@ -2294,7 +2294,7 @@
         "material.mieteArchivieren — « Stornieren » / « Archivieren » (src/modules/material/components/MaterialMiete.jsx:223)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:3359 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3421",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3377 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3439",
       "peutAussi": [
         "master",
         "chefin",
@@ -2305,14 +2305,14 @@
           "art": "verlauf",
           "typ": "material_miete_angelegt | material_miete_geaendert",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:3425"
+          "fundstelle": "src/modules/material/repository.js:3443"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:3356",
-        "src/modules/material/repository.js:3425",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3374",
+        "src/modules/material/repository.js:3443",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/schreibZeile.js:181",
         "src/modules/material/schreibZeile.js:185"
       ],
@@ -2321,17 +2321,17 @@
     {
       "id": "material.mieteRueckgabeBestaetigen",
       "titel_de": "Rückgabe bestätigen (Miete)",
-      "definition": "src/modules/material/repository.js:3433",
+      "definition": "src/modules/material/repository.js:3451",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.miete (+ audit)",
-          "fundstelle": "src/modules/material/repository.js:3356 (mieteSchreiben)"
+          "fundstelle": "src/modules/material/repository.js:3374 (mieteSchreiben)"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         },
         {
           "art": "zeile",
@@ -2351,7 +2351,7 @@
         "material.mieteArchivieren — « Archivieren » (src/modules/material/components/MaterialMiete.jsx:223)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:3359 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3441, src/modules/material/repository.js:3457",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3377 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3459, src/modules/material/repository.js:3475",
       "peutAussi": [
         "master",
         "chefin",
@@ -2362,14 +2362,14 @@
           "art": "verlauf",
           "typ": "material_miete_rueckgabe_bestaetigt",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:3461"
+          "fundstelle": "src/modules/material/repository.js:3479"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:3356",
-        "src/modules/material/repository.js:3461",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3374",
+        "src/modules/material/repository.js:3479",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/schreibZeile.js:181",
         "src/modules/material/schreibZeile.js:185"
       ]
@@ -2377,17 +2377,17 @@
     {
       "id": "material.mieteRueckgabeZuruecknehmen",
       "titel_de": "Rückgabe zurücknehmen (Miete)",
-      "definition": "src/modules/material/repository.js:3468",
+      "definition": "src/modules/material/repository.js:3486",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.miete (+ audit)",
-          "fundstelle": "src/modules/material/repository.js:3356 (mieteSchreiben)"
+          "fundstelle": "src/modules/material/repository.js:3374 (mieteSchreiben)"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         },
         {
           "art": "zeile",
@@ -2405,7 +2405,7 @@
         "material.mieteRueckgabeBestaetigen — le retour se reconfirme"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:3359 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3475, src/modules/material/repository.js:3489",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3377 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3493, src/modules/material/repository.js:3507",
       "peutAussi": [
         "master",
         "chefin",
@@ -2416,14 +2416,14 @@
           "art": "verlauf",
           "typ": "material_miete_rueckgabe_zurueckgenommen",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:3493"
+          "fundstelle": "src/modules/material/repository.js:3511"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:3356",
-        "src/modules/material/repository.js:3493",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3374",
+        "src/modules/material/repository.js:3511",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/schreibZeile.js:181",
         "src/modules/material/schreibZeile.js:185"
       ]
@@ -2431,17 +2431,17 @@
     {
       "id": "material.mieteArchivieren",
       "titel_de": "Mietvorgang stornieren / archivieren",
-      "definition": "src/modules/material/repository.js:3500",
+      "definition": "src/modules/material/repository.js:3518",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.miete (+ audit)",
-          "fundstelle": "src/modules/material/repository.js:3356 (mieteSchreiben)"
+          "fundstelle": "src/modules/material/repository.js:3374 (mieteSchreiben)"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         },
         {
           "art": "zeile",
@@ -2459,7 +2459,7 @@
         "material.mieteWiederherstellen — « Wiederherstellen » dans l'Archiv (src/modules/material/components/MaterialMiete.jsx:375)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:3359 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3508",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3377 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3526",
       "peutAussi": [
         "master",
         "chefin",
@@ -2470,14 +2470,14 @@
           "art": "verlauf",
           "typ": "material_miete_storniert | material_miete_archiviert",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:3514"
+          "fundstelle": "src/modules/material/repository.js:3532"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:3356",
-        "src/modules/material/repository.js:3514",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3374",
+        "src/modules/material/repository.js:3532",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/schreibZeile.js:181",
         "src/modules/material/schreibZeile.js:185"
       ]
@@ -2485,17 +2485,17 @@
     {
       "id": "material.mieteWiederherstellen",
       "titel_de": "Mietvorgang wiederherstellen",
-      "definition": "src/modules/material/repository.js:3520",
+      "definition": "src/modules/material/repository.js:3538",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.miete (+ audit)",
-          "fundstelle": "src/modules/material/repository.js:3356 (mieteSchreiben)"
+          "fundstelle": "src/modules/material/repository.js:3374 (mieteSchreiben)"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         },
         {
           "art": "zeile",
@@ -2513,7 +2513,7 @@
         "material.mieteSpeichern — la location redevient modifiable"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:3359 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3526",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3377 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3544",
       "peutAussi": [
         "master",
         "chefin",
@@ -2524,14 +2524,14 @@
           "art": "verlauf",
           "typ": "material_miete_wiederhergestellt",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:3532"
+          "fundstelle": "src/modules/material/repository.js:3550"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:3356",
-        "src/modules/material/repository.js:3532",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3374",
+        "src/modules/material/repository.js:3550",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/schreibZeile.js:181",
         "src/modules/material/schreibZeile.js:185"
       ]
@@ -2539,17 +2539,17 @@
     {
       "id": "material.mieteKautionSetzen",
       "titel_de": "Kaution erstattet / Kaution wieder offen",
-      "definition": "src/modules/material/repository.js:3559",
+      "definition": "src/modules/material/repository.js:3577",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.miete (+ audit)",
-          "fundstelle": "src/modules/material/repository.js:3356 (mieteSchreiben)"
+          "fundstelle": "src/modules/material/repository.js:3374 (mieteSchreiben)"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         },
         {
           "art": "zeile",
@@ -2567,7 +2567,7 @@
         "material.mieteKautionSetzen — « Kaution wieder offen » (src/modules/material/components/MaterialMiete.jsx:227 → l.122)"
       ],
       "profil": "material",
-      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:3359 (mieteRecht → materialRechtFehler) + src/modules/material/repository.js:3561 (mieteGeldSicht, src/modules/material/miete.js)",
+      "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3377 (mieteRecht → materialRechtFehler) + src/modules/material/repository.js:3579 (mieteGeldSicht, src/modules/material/miete.js)",
       "peutAussi": [
         "master",
         "chefin",
@@ -2578,14 +2578,14 @@
           "art": "verlauf",
           "typ": "material_miete_kaution_erstattet | material_miete_kaution_offen",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:3589"
+          "fundstelle": "src/modules/material/repository.js:3607"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:3356",
-        "src/modules/material/repository.js:3589",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:3374",
+        "src/modules/material/repository.js:3607",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/schreibZeile.js:181",
         "src/modules/material/schreibZeile.js:185"
       ],
@@ -2594,17 +2594,17 @@
     {
       "id": "material.mitarbeiterEntfernt",
       "titel_de": "Material noch draußen — Mitarbeiter entfernt",
-      "definition": "src/modules/material/repository.js:2969 (corps src/modules/material/repository.js:2808)",
+      "definition": "src/modules/material/repository.js:2987 (corps src/modules/material/repository.js:2825)",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:material.bewegungen (marque « offen nach Austritt »)",
-          "fundstelle": "src/modules/material/repository.js:2854"
+          "fundstelle": "src/modules/material/repository.js:2871"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -2614,10 +2614,10 @@
       },
       "ausloeser": "geste:verwaltung.mitarbeiterEntfernt",
       "folgende": [
-        "material.rueckgabeEntscheiden / material.verlustBuchen — le Lager règle les positions marquées (tâche src/modules/material/repository.js:2866)"
+        "material.rueckgabeEntscheiden / material.verlustBuchen — le Lager règle les positions marquées (tâche src/modules/material/repository.js:2883)"
       ],
       "profil": "verwaltung",
-      "recht": "ohneWache (src/modules/material/repository.js:2980-2981) : profil du geste appelant, src/lib/roles.js:1746 (verwaltung : master, chefin, verwaltung) ; serveur supabase/migrations/20261029120200_r33_state_material_in_der_schreibmatrix.sql:32-34 + supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:41 (verwaltung écrit state:material)",
+      "recht": "ohneWache (src/modules/material/repository.js:2998-2999) : profil du geste appelant, src/lib/roles.js:1746 (verwaltung : master, chefin, verwaltung) ; serveur supabase/migrations/20261029120200_r33_state_material_in_der_schreibmatrix.sql:32-34 + supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:41 (verwaltung écrit state:material)",
       "peutAussi": [
         "master",
         "chefin"
@@ -2629,20 +2629,20 @@
           "an": [
             "dispo:material"
           ],
-          "fundstelle": "src/modules/material/repository.js:2866"
+          "fundstelle": "src/modules/material/repository.js:2883"
         },
         {
           "art": "verlauf",
           "typ": "ausgabe_offen_nach_austritt",
           "an": [],
-          "fundstelle": "src/modules/material/repository.js:2861"
+          "fundstelle": "src/modules/material/repository.js:2878"
         }
       ],
       "fundstellen": [
-        "src/modules/material/repository.js:2854",
-        "src/modules/material/repository.js:2861",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232",
+        "src/modules/material/repository.js:2871",
+        "src/modules/material/repository.js:2878",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250",
         "src/modules/material/repository.js:143"
       ],
       "zweifel": "Appelant hors module (verwaltung), son bouton n'est pas lu ici."
@@ -2721,22 +2721,22 @@
     {
       "id": "material.demoSaeen",
       "titel_de": "Demo-Lager anlegen",
-      "definition": "src/modules/material/repository.js:3002",
+      "definition": "src/modules/material/repository.js:3020",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "file:demo-mat-rueckgabe-foto",
-          "fundstelle": "src/modules/material/repository.js:3060"
+          "fundstelle": "src/modules/material/repository.js:3078"
         },
         {
           "art": "kv",
           "ziel": "state:material.(inventar, bewegungen, rueckgaben)",
-          "fundstelle": "src/modules/material/repository.js:3064"
+          "fundstelle": "src/modules/material/repository.js:3082"
         },
         {
           "art": "kv",
           "ziel": "state:material (enveloppe sSet → sSetRoh : ôte _fp et le catalogue dérivé non touché)",
-          "fundstelle": "src/modules/material/repository.js:3232"
+          "fundstelle": "src/modules/material/repository.js:3250"
         }
       ],
       "ecran": {
@@ -2751,12 +2751,12 @@
       "peutAussi": [],
       "signale": [],
       "fundstellen": [
-        "src/modules/material/repository.js:3060",
-        "src/modules/material/repository.js:3064",
-        "src/modules/material/repository.js:3231",
-        "src/modules/material/repository.js:3232"
+        "src/modules/material/repository.js:3078",
+        "src/modules/material/repository.js:3082",
+        "src/modules/material/repository.js:3249",
+        "src/modules/material/repository.js:3250"
       ],
-      "zweifel": "Le semis ne trace pas (pas de logEreignis) — dispense notée au repository (src/modules/material/repository.js:2943-2949)."
+      "zweifel": "Le semis ne trace pas (pas de logEreignis) — dispense notée au repository (src/modules/material/repository.js:2960-2966)."
     }
   ],
   "ablaeufe": [
@@ -3177,40 +3177,40 @@
   "verworfen": [
     {
       "id": "material.lesen",
-      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3764-3765), pas une porte"
+      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3782-3783), pas une porte"
     },
     {
       "id": "material.schreiben",
-      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3764-3765), pas une porte"
+      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3782-3783), pas une porte"
     },
     {
       "id": "material.uid",
-      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3764-3765), pas une porte"
+      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3782-3783), pas une porte"
     },
     {
       "id": "material.logEreignis",
-      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3764-3765), pas une porte"
+      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3782-3783), pas une porte"
     },
     {
       "id": "material.darf",
-      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3764-3765), pas une porte"
+      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3782-3783), pas une porte"
     },
     {
       "id": "material.akteur",
-      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3764-3765), pas une porte"
+      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3782-3783), pas une porte"
     },
     {
       "id": "material.fassungWeiter",
-      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3764-3765), pas une porte"
+      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3782-3783), pas une porte"
     },
     {
       "id": "material.neuLesen",
-      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3764-3765), pas une porte"
+      "raison": "champ de l'objet de dépendances de namenZuordnungTorBauen (src/modules/material/repository.js:3782-3783), pas une porte"
     }
   ],
   "zweifel": [
-    "Les 8 « méthodes » material.lesen, material.schreiben, material.uid, material.logEreignis, material.darf, material.akteur, material.fassungWeiter, material.neuLesen de l'entrée AST (src/modules/material/repository.js:3764-3765) ne sont pas des gestes : ce sont les champs de l'objet de dépendances passé à namenZuordnungTorBauen. Les vraies portes de materialZuordnungTor sont namenZuordnen et zuordnungLoesen (src/modules/material/namenZuordnungTor.js:46, 72) ; la ligne src/modules/material/repository.js:3764 (schreiben → sSet) leur est attribuée.",
-    "material.verlustFeststellen : l'entrée disait « n'écrit rien » ; le corps src/modules/material/repository.js:2655-2666 délègue à kv.verlustBuchen (sSet src/modules/material/repository.js:2621) ou à kv.verlustNachtraeglichBuchen (RPC material_verlust_nachtraeglich + sSet src/modules/material/repository.js:2695).",
+    "Les 8 « méthodes » material.lesen, material.schreiben, material.uid, material.logEreignis, material.darf, material.akteur, material.fassungWeiter, material.neuLesen de l'entrée AST (src/modules/material/repository.js:3782-3783) ne sont pas des gestes : ce sont les champs de l'objet de dépendances passé à namenZuordnungTorBauen. Les vraies portes de materialZuordnungTor sont namenZuordnen et zuordnungLoesen (src/modules/material/namenZuordnungTor.js:46, 72) ; la ligne src/modules/material/repository.js:3782 (schreiben → sSet) leur est attribuée.",
+    "material.verlustFeststellen : l'entrée disait « n'écrit rien » ; le corps src/modules/material/repository.js:2672-2683 délègue à kv.verlustBuchen (sSet src/modules/material/repository.js:2638) ou à kv.verlustNachtraeglichBuchen (RPC material_verlust_nachtraeglich + sSet src/modules/material/repository.js:2712).",
     "Trois portes sans aucun bouton trouvé : material.inventarFeld (hooks.js:57), material.nichtErhaltenZuruecknehmen (hooks.js:69), material.defektErledigen (hooks.js:105).",
     "bewegungBuchen n'a aucun contrôle de droit dans son corps (src/modules/material/repository.js:923-1030) : la garde torWache se tait pour un Mitarbeiter (torwache.js:77) ; c'est la règle serveur MA (20261111429300 l.145) qui limite le MA à une ausgabe neuve à son nom. Idem inventarLoeschen, transferBuchen, bewegungLoeschen, bewegungenLeeren, qrEinzelKategorieSetzen, fehlschlagVerbuchen, vorschlagEntscheiden : seule la garde de façade juge le droit.",
     "Les veilles (fehlschlagAutomatisch à 14 jours, MaterialWaechter) sont des effets d'écran : elles ne tournent que si MaterialVerfolgung / App.jsx sont montés dans une session Dispo — classées « system ».",

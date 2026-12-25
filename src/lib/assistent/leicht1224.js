@@ -64,4 +64,6 @@ export function leichterEintrag(x, an) {
 
 const KARTE = Object.freeze({ "Entwurf — wartet auf dein Ja": "Noch nicht gesendet. Drück auf „Ja“.", "Entwurf — so nicht möglich": "Noch nicht gesendet. So geht es nicht.", "Es fehlt noch etwas": "Noch nicht gesendet. Es fehlt noch etwas.", "Entwurf — wird geprüft": "Einen Moment, ich prüfe das.", "Das passiert nach deinem Ja:": "Nach deinem „Ja“:", "Ja, ausführen": "Ja", "Dein Auftrag": "Das hast du gesagt", "Ausgeführt. Was geschehen ist:": "Erledigt:", "Nicht vollständig ausgeführt. Was geschehen ist:": "Nicht alles ist erledigt:", "Nicht ausgeführt.": "Nicht erledigt.", "Rückgängig machen hieße:": "Das kannst du zurücknehmen:", "Ja, rückgängig machen": "Zurücknehmen", durchgeführt: "erledigt", "nicht durchgeführt": "nicht erledigt" });
 /** Die Worte der Karte (« Entwurf — wartet auf dein Ja ») in einfachem Deutsch. */
+/** Nur die festen Worte der Karte, für jeden Mitarbeiter gleich (ma:klare_worte_1225) ; der übrige Text bleibt, wie er ist. */
+export const klareKarte = (s) => (Object.hasOwn(KARTE, s) ? KARTE[s] : s);
 export const leichteKarte = (s) => (Object.hasOwn(KARTE, s) ? KARTE[s] : leichtText(s));

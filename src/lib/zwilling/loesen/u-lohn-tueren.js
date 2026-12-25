@@ -4,6 +4,7 @@
 //  `oeffnen` : { text, view, lohnSeg?, anker? } — hier entscheidet nur ein Mensch im Lohn ; die App öffnet genau diese Stelle.
 //  Gelesen wird frisch, mit der Rechnung des Bildschirms Lohn-Monat (kette1223). Nichts Gelesenes ist « nichts offen » : dann wird nichts geändert.
 // ============================================================
+import { relaisFeld } from "./relais.js";
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus } from "../../dates.js"; import { darfLohnKette } from "../../lohnRecht1223.js";
 import { LOHN_LOESEN_TUER as T, lohnDing, schichtDing } from "./u-lohn.js";
 
@@ -134,7 +135,7 @@ async function geklaertZurueck({ id, dinge }, wer, H) { if (!darf(wer)) return n
 // ---------- Aufgabe ----------
 /** Eine Aufgabe außerhalb des Lohns nennt den Monat, nie eine Person und nie einen Betrag. */
 async function aufgabeGeben(H, wer, dinge, { an, dienst, titel }) {
-  const t = await (await H.koordination()).todoSpeichern({ titel, besitzerRolle: an, deadline: berlinTagPlus(berlinTag(new Date(H.jetzt())), 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole, clientRequestId: `zwilling-lohn:${an}:${berlinTag(new Date(H.jetzt()))}:${titel}`.slice(0, 180) });
+  const t = await (await H.koordination()).todoSpeichern({ titel, besitzerRolle: an, deadline: berlinTagPlus(berlinTag(new Date(H.jetzt())), 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole, ...relaisFeld(wer), clientRequestId: `zwilling-lohn:${an}:${berlinTag(new Date(H.jetzt()))}:${titel}`.slice(0, 180) });
   return { getan: L(dinge), nicht: [], text: `Aufgabe an ${dienst}, ${uhr()}`, zurueck: t && t.id ? { porte: "lohnAufgabeZurueck", args: { id: t.id, dinge: L(dinge) } } : null };
 }
 async function aufgabeZurueck({ id, dinge }, wer, H) {
@@ -173,8 +174,13 @@ async function stundenNachfragen({ dinge }, wer, H) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const { l, weg } = await stundenVon(dinge, wer, H); if (!l.length) return { getan: [], nicht: weg, text: (weg[0] || [])[1] || "Hier ist nichts mehr zu entscheiden.", zurueck: null };
   const r = gefragt([...new Set(l.map(([id]) => id))], await anfragen(H, "abweichung", l.map(([, f]) => ({ maId: f.person.maId, name: f.person.name, datum: f.tag, baustelle: f.baustelle }))), "ihren Zeiten"); return { ...r, nicht: [...r.nicht, ...weg] };
 }
+/** Wo eine Anfrage ankommen kann : mindestens eine der Personen hat ein Konto. null : nicht gelesen, der Knopf bleibt. */
+async function nachfragenKann({ dinge }, wer, H) {
+  const { l } = await stundenVon(dinge, wer, H), personen = [...new Set(l.map(([, f]) => txt(f.person.maId)).filter(Boolean))], ohne = personen.length ? await Promise.resolve().then(() => H.ohneKonto(personen)).catch(() => null) : [];
+  return Array.isArray(ohne) ? [...new Set(l.filter(([, f]) => txt(f.person.maId) && !ohne.includes(txt(f.person.maId))).map(([id]) => id))] : null;
+}
 
-const alle = { [T.SCHRITT]: schritt, [T.SCHICHT]: schichtIst, [T.IST]: (a, w, H) => istAnfordern(a, w, H), lohnAnfragenZurueck: anfragenZurueck, [T.FREI]: freigeben, lohnFreigabenZurueck: freigabenZurueck, [T.FRAGEN]: klaerungFragen, [T.GEKLAERT]: geklaert, lohnGeklaertZurueck: geklaertZurueck, lohnAufgabeZurueck: aufgabeZurueck, [T.STUNDEN]: stundenEntscheiden, lohnStundenZurueck: stundenZurueck, [T.NACHFRAGEN]: stundenNachfragen };
+const alle = { [T.SCHRITT]: schritt, [T.SCHICHT]: schichtIst, [T.IST]: (a, w, H) => istAnfordern(a, w, H), lohnAnfragenZurueck: anfragenZurueck, [T.FREI]: freigeben, lohnFreigabenZurueck: freigabenZurueck, [T.FRAGEN]: klaerungFragen, [T.GEKLAERT]: geklaert, lohnGeklaertZurueck: geklaertZurueck, lohnAufgabeZurueck: aufgabeZurueck, [T.STUNDEN]: stundenEntscheiden, lohnStundenZurueck: stundenZurueck, [T.NACHFRAGEN]: stundenNachfragen, lohnNachfragenKann: nachfragenKann };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const lohnLoesenTueren = (H = LOHN_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e)); } }]));
 export const TUEREN = lohnLoesenTueren();

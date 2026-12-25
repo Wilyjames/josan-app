@@ -3,6 +3,8 @@
 //  Jeder Leser fragt die QUELLE noch einmal und urteilt mit derselben Regel, die das Problem gezeigt hat. Eine gefallene Lesung wirft : daraus wird « nicht gelesen », nie « gelöst ».
 //  Für eine Ursache ohne Leser gibt es keinen Beweis, und die Seite behauptet keinen (leserFuer → null).
 // ============================================================
+import { kennt, ressourcen } from "./beweis-ressourcen.js";
+
 const L = (x) => (Array.isArray(x) ? x.filter(Boolean) : []), txt = (x) => String(x ?? "").trim();
 const FEHLT = (was) => new Error(`${was} nicht gelesen`);
 
@@ -62,8 +64,8 @@ const ENTSCHIEDEN = new Set(["genehmigt", "freigegeben", "abgelehnt", "storniert
 const entschieden = (status, wartet, grund) => (wartet ? { offen: true, grund } : ENTSCHIEDEN.has(txt(status)) ? { offen: false, eingetragen: true } : null);
 /** Tankanfrage und Tankbeleg : `anfrage:<id>`, mit den Regeln des Schirms Kraftstoff. */
 async function anfrage(ursache, dinge, Q) {
-  const [S, K] = await Promise.all([Q.lies("state:fuelreq", null), import("../../../modules/kraftstoff/logic.js")]), l = S && L(S.anfragen); if (!l) throw FEHLT("Kraftstoff"); const aus = new Map();
-  for (const d of dinge) { const a = l.find((x) => `anfrage:${x.id}` === d.id); aus.set(d.id, !a ? null : ursache === "beleg" ? (K.belegFehlt(a, Q.jetzt()) ? { offen: true, grund: "Der Tankbeleg fehlt noch." } : { offen: false }) : entschieden(a.status, ["eingereicht", "rueckfrage"].includes(txt(a.status)), "Die Anfrage wartet noch auf eine Entscheidung.")); }
+  const [S, K, R] = await Promise.all([Q.lies("state:fuelreq", null), import("../../../modules/kraftstoff/logic.js"), import("../../../modules/kraftstoff/fuelreqRein.js")]); if (!S || !Array.isArray(S.anfragen)) throw FEHLT("Kraftstoff"); const l = L(R.leitstandAus(R.norm(S)).anfragen), aus = new Map();   // Zahlung und Beleg liegen neben der Anfrage : ohne sie hieße jeder Beleg « da »
+  for (const d of dinge) { const a = l.find((x) => `anfrage:${x.id}` === d.id); aus.set(d.id, !a ? null : ursache === "beleg" ? (K.belegFehlt(a, Q.jetzt()) ? { offen: true, grund: "Der Tankbeleg fehlt noch." } : { offen: false }) : K.istGenehmigt(txt(a.status)) ? { offen: false, eingetragen: true } : entschieden(a.status, ["eingereicht", "rueckfrage"].includes(txt(a.status)), "Die Anfrage wartet noch auf eine Entscheidung.")); }
   return aus;
 }
 /** Urlaub, Krankmeldung, Tausch : `antrag:<id>` und `abwesenheit:<id>`. */
@@ -73,12 +75,17 @@ async function antrag(_u, dinge, Q) {
   return aus;
 }
 
+/** Ein Bett fehlt (bett) : dieselbe Rechnung wie die Knöpfe (u-wohnen-fahrt-tueren.js), Plan und Unterkünfte noch einmal gelesen. */
+async function bett(_u, dinge) { const m = await (await import("./u-wohnen-fahrt-tueren.js")).bettLage(dinge); if (!m) throw FEHLT("Unterkunft"); return m; }
+
 const nur = (re) => (dinge) => dinge.length > 0 && dinge.every((d) => re.test(d.id)), PLATZ = /(?:^|:)(?:schicht|ohne-sakra|sakra):(?:\d{4}-\d\d-\d\d:)?\d+-[0-6](?:-\d+)?$|^(?:mitarbeiter|mensch|person):/;
 const LESER = [
   [["person", "absage", "niemand", "doppelt"], nur(PLATZ), posten], [["zusage"], nur(SCHICHT), zusage],
   [["pruefen", "beleg"], nur(/^anfrage:/), anfrage], [["ja", "abwesend"], nur(/^(?:antrag|abwesenheit):/), antrag],
+  [["bett"], nur(/^(?:bedarf|bedarf-ort|ohnebett|ohnehaus|unterkunft|zeile):/), bett],
 ];
+/** Fuhrpark, Material, Unterkunft, Fahrgemeinschaft : die Art des Dings entscheidet, nicht die Ursache (beweis-ressourcen.js, A4). */
 /** Der Leser für diese Sachen ; null : hierfür gibt es noch keinen. */
-export function leserFuer(ursache, dinge) { const x = LESER.find(([u, passt]) => u.includes(ursache) && passt(dinge)); return x ? x[2] : null; }
+export function leserFuer(ursache, dinge) { if (kennt(ursache, dinge)) return ressourcen; const x = LESER.find(([u, passt]) => u.includes(ursache) && passt(dinge)); return x ? x[2] : null; }
 /** → Map(id → LAGE | null) ; wirft, wenn eine Quelle nicht gelesen ist. */
 export const lageLesen = (ursache, dinge, Q = QUELLE) => leserFuer(ursache, dinge)(ursache, dinge, Q);

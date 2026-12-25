@@ -134,6 +134,14 @@
 .shell .kosten-eintragen header p{flex-basis:100%}
 .shell .kosten-eintragen header .btn{flex:1 1 auto;justify-content:center}
 }
+/* 25.12. Z2 : Krankenstand, Unfälle, Fahrzeuge, Zahlungsdauer, Schichtliste (BetriebZahlen.jsx) */
+.shell .bz{display:grid;gap:var(--sp-3);margin:var(--sp-4) 0;padding:var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card))}
+.shell .bz dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:var(--sp-4) var(--sp-5,1.5rem);margin:0}
+.shell .bz dl>div{display:grid;gap:var(--sp-1);align-content:start;min-width:0}
+.shell .bz dt{font-size:var(--fs-sm);color:var(--tx-muted)}
+.shell .bz dd{margin:0;font-size:var(--fs-lg);font-weight:600;line-height:1.4;color:var(--tinte);font-variant-numeric:tabular-nums}
+.shell .bz dd small{display:block;font-size:var(--fs-sm);font-weight:400;line-height:1.4;color:var(--tx-muted)}
+.shell .bz>p{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
 /* 24.12. FONCTIONS-1 : eine Zahl öffnet, woraus sie besteht (ZahlAuf.jsx) */
 .shell .zahl-auf{scroll-margin-block:10rem;display:inline;min-height:0;margin:calc(var(--sp-2) * -1) 0;padding:var(--sp-2) 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;text-align:inherit;cursor:pointer;text-decoration:underline dotted currentColor 1px;text-underline-offset:.3em}
 .shell .zahl-auf:hover,.shell .zahl-auf[aria-expanded=true]{text-decoration-style:solid}
@@ -157,6 +165,12 @@
 .shell .zt-wort small{display:block;font-size:var(--fs-xs);color:var(--tx-muted)}
 .shell .zt-geld{font-variant-numeric:tabular-nums;white-space:nowrap}
 .shell .zt-pfeil{color:var(--tx-muted)}
+.shell .ohne-satz{margin:0 0 var(--sp-3);max-width:46rem;padding:var(--sp-2) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card));color:var(--tinte);font-size:.875rem}
+.shell .ohne-satz-kopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);min-height:var(--tap)}
+.shell .ohne-satz-kopf>p{margin:0;min-width:0;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;text-wrap:balance}
+.shell .ohne-satz-kopf>.btn,.shell .ohne-satz-kopf>.loes{flex:none;margin:0}
+.shell .ohne-satz .zt-loch{margin:var(--sp-1) 0 0;padding:0}
+@media (max-width:620px){.shell .ohne-satz-kopf{flex-wrap:wrap;padding-block:var(--sp-1)}.shell .ohne-satz-kopf>p{flex:1 1 12rem}}
 .shell .zt-loch{margin:var(--sp-3) 0;padding:var(--sp-3) 0 0;border-top:1px solid var(--linie-weich)}
 .shell .zt-loch h4{margin:0;font-size:inherit;font-weight:600;line-height:1.35;color:var(--tinte);font-variant-numeric:tabular-nums}
 .shell .zt-loch>p{margin:0}
@@ -173,6 +187,7 @@
 .shell .zt-loch-z:has(>.zt-geld){grid-template-columns:minmax(0,1fr) auto}
 .shell .zt-loch-z>.zt-geld+.loes{grid-column:1/-1}
 .shell .zt .btn{min-height:var(--tap);padding-inline:var(--sp-3);flex:0 0 auto}
+.shell .bz dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* der Finger trifft die volle Höhe, die Zeile bleibt so hoch wie ohne Knopf */
 .shell .zahl-auf,.shell .zvh .zahl-auf{padding-block:calc((var(--tap) - 1.4em) / 2);margin-block:calc((1.4em - var(--tap)) / 2)}
 .shell .table-scroll:not(.ts-karten) tr.zt-zeile .zt{position:sticky;left:0;width:min(100%,calc(100vw - 4.5rem))}

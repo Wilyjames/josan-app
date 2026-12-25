@@ -20,13 +20,13 @@ import { zielPlanTueren, kastenAus } from "src/modules/zielPlan1224/uebernehmenT
 import { mitSenden } from "src/modules/zielPlan1224/nachJa.js";
 import { wocheEntpacken } from "src/modules/v2/ziel/lesen/wocheEntpacken.js";
 // le plan en mémoire : la porte écrit ici, puis la page reçoit le plan relu (comme l'app après une écriture)
-window.__mitTueren = (karte, rolle, ziel, schon = null) => {
+window.__mitTueren = (karte, rolle, ziel, schon = null, ohneZiel = false) => {
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   const lager = { weeks: W.wochen.map((w) => JSON.parse(JSON.stringify(wocheEntpacken(w)))), schreibungen: 0 };
   window.__lager = lager;
   //  le chantier a déjà son entrée ce jour-là à la même heure (schon : une ligne par poste, avec ou sans nom)
   if (schon) lager.weeks[1].blocks.push(kastenAus({ baustelle: ziel.baustelle, uhrzeit: "06:00-14:00", tage: [0, 1, 2, 3, 4], zeilen: schon.map((z) => ({ funktion: z[0], perDay: Object.fromEntries([0, 1, 2, 3, 4].map((d) => [d, { name: z[1] || "", maId: z[1] ? "ma-999" : "" }])) })) }));
-  const zeichnen = () => window.__root.render(h(DreiPlaene, { onNeuLesen: async () => { zeichnen(); return { ok: true }; }, stand: { weeks: lager.weeks, sd: W.stammdaten, verf: null }, heute: W.von, rolle, ziel, tueren, wer: "Testleitung", bettenVon: window.__betten || null }));
+  const zeichnen = () => window.__root.render(h(DreiPlaene, { dossierHand: window.__hand || null, onNeuLesen: async () => { zeichnen(); return { ok: true }; }, stand: { weeks: lager.weeks, sd: W.stammdaten, verf: null }, heute: W.von, rolle, ziel: ohneZiel ? null : ziel, tueren, wer: "Testleitung", bettenVon: window.__betten || null }));
   const repo = async () => ({
     readWeek: async (tag) => JSON.parse(JSON.stringify(lager.weeks.find((w) => w.tag === tag))),
     writeWeekZusammengefuehrt: async (tag, _, { ausServer }) => { const i = lager.weeks.findIndex((w) => w.tag === tag); const x = ausServer(JSON.parse(JSON.stringify(lager.weeks[i]))); if (!x) return { gespeichert: false };
@@ -43,6 +43,15 @@ window.__inStadt = (karte, rolle, ziel) => {
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel")); window.__root.render(h(DreiPlaeneBlatt, { onZu: () => {}, inhalt: h(DreiPlaene, { stand: STAND, heute: W.von, rolle, ziel }) }));
 };
+import { dossierHand } from "src/modules/zielPlan1224/dossierHand.js";
+import { dossierMerken } from "src/lib/zwilling/dossierSpeicher1225.js";
+import { dossierOeffnen, dossierWahl } from "src/lib/zwilling/dossier1225.js";
+import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+const WER = { drole: "chefin", id: "u-test" };
+//  le dossier est ouvert ailleurs (Smart, la ville) : des Schichten du chantier X, cochées ou non
+window.__dossier = (tage, { aus = [], modus = "jetzt", variante = null } = {}) => { akteurLeserSetzen(() => ({ ...WER, name: "Testleitung" })); window.__hand = dossierHand; const b = wocheEntpacken(W.wochen[1]).blocks.length, id = (d) => "schicht:2026-11-30:" + b + "-" + d;
+  return dossierMerken(dossierWahl(dossierOeffnen({ art: "person", titel: "Es fehlen Personen", dinge: tage.map((d) => ({ id: id(d) })), modus, variante }), { ding: Object.fromEntries(aus.map((d) => [id(d), false])) }), WER); };
+window.__dossierLesen = () => dossierHand.lesen();
 window.__mitNachJa = () => { window.__betten = async (a, s) => mitSenden({ ...a, nachJa: { ...a.nachJa, unterkunft: { stand: "offen", text: "Für 2 Personen ist in der Nähe kein freies Bett eingetragen." }, fahrten: { stand: "nichts", text: "Je Tag höchstens eine Person: kein gemeinsames Auto nötig" } } }, s); };
 const ANFAHRT = () => (id) => { const n = [...String(id)].reduce((x, c) => x + c.charCodeAt(0), 0); return n % 7 === 0 ? { km: null, grund: "Diese Strecke ist noch nicht berechnet." } : { km: 12 + (n % 80) }; };
 // T6 : la première semaine a vraiment tourné (UNE personne abgerechnet par Schicht sur « Baustelle 01 ») ; on est la semaine d'après
@@ -52,7 +61,7 @@ window.__gelernt = (karte, rolle) => {
   for (const b of weeks[0].blocks) for (let d = 0; d < 7; d++) { if (b.titles[d] !== "Baustelle 01") continue; const r = b.pers.find((p) => p.perDay[d] && p.perDay[d].gemeldet); if (r) r.perDay[d].abgerechnet = r.perDay[d].gemeldet; }
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));
-  window.__root.render(h(DreiPlaene, { stand: { weeks, sd: W.stammdaten, verf: null }, heute: "2026-11-30", rolle, ziel: { baustelle: "Baustelle 01", montag: "2026-11-30" }, anfahrtVon: ANFAHRT }));
+  window.__root.render(h(DreiPlaene, { stand: { weeks, sd: W.stammdaten, verf: null }, heute: "2026-11-30", rolle, ziel: { baustelle: "Baustelle 01", montag: "2026-11-30", zusaetzlich: true }, anfahrtVon: ANFAHRT }));
 };
 window.__zeigen = (karte, rolle, ziel) => {
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
@@ -206,6 +215,7 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     if (!c.browser) return t.skip(c.grund);
     const { page, ctx, fehler } = await seite({ breite, dunkel, karte: {}, dsf: ZIEL ? 2 : 1 });
     await page.evaluate(([k, z]) => window.__mitTueren(k, "chefin", z, [["100 SI"], ["150 SA"], ["300 SAS", "Testperson 999"]]), [AN, { ...BUT, von: "06:00", bis: "14:00" }]);
+    await page.waitForSelector("[data-schon-da]", { timeout: 60000 }); expect(await page.textContent("[data-schon-da]")).toBe("1 ist schon da, 2 werden gesucht. Stattdessen 3 zusätzliche einplanen"); await bild(page, `da-${breite}-${dunkel ? "dunkel" : "hell"}`); await page.click("[data-zusaetzlich]"); await page.waitForFunction(() => /kommt dazu/.test((document.querySelector("[data-schon-da]") || {}).textContent || ""));
     await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 }); const vorher = await page.evaluate(() => [JSON.stringify(window.__lager.weeks), window.__lager.weeks[1].blocks.length]);
     await page.click('[data-plan-wahl="A"]'); await page.click("[data-plan-uebernehmen]"); await page.waitForSelector("[data-vor]");
     expect(await page.textContent("[data-vor] dl")).toContain("Im Planfüllt 10 offene Posten in Baustelle X (Mo, Di, Mi, Do, Fr); neuer Eintrag für 5 weitere Posten (Mo, Di, Mi, Do, Fr)");
@@ -239,6 +249,30 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     await page.click('[data-plan-wahl="A"]'); await page.click("[data-plan-uebernehmen]"); await page.waitForSelector("[data-ja]"); await page.click("[data-ja]"); await page.waitForSelector('[data-getan="eingetragen"]'); expect(await page.evaluate(() => window.__lager.schreibungen)).toBe(1); expect(fehler).toEqual([]); await ctx.close();
   }, 240000);
 
+  for (const [breite, dunkel] of [[1440, false], [1440, true], [390, false], [390, true]]) it(`le dossier en main est le but : cochés, variante, preuve, retour · ${breite} · ${dunkel ? "sombre" : "clair"}`, async (t) => {
+    if (!c.browser) return t.skip();
+    const { page, ctx, fehler } = await seite({ breite, dunkel, karte: {}, dsf: ZIEL ? 2 : 1 }), name = `dossier-${breite}-${dunkel ? "dunkel" : "hell"}`;
+    await page.evaluate(([k, z]) => { window.__dossier([0, 1, 2, 3, 4], { aus: [1] }); window.__mitNachJa(); const zeichne = window.__mitTueren; zeichne(k, "chefin", z, [["100 SI", ""], ["150 SA", ""], ["300 SAS", "Testperson 999"]], true); }, [{ ...AN, "zwilling:dossier_1225": "an" }, BUT]);
+    await page.waitForSelector("[data-dossier]", { timeout: 60000 }); await page.waitForSelector("[data-wartet]", { state: "detached", timeout: 60000 });
+    expect(await page.textContent("[data-dossier]")).toBe("1 ist schon da, 2 werden gesucht."); expect(await page.textContent("[data-ziel-titel]")).toContain("Baustelle X · KW 49 · 2 Personen je Schicht"); expect(await page.textContent(".zp-kopf .v2e-leise")).toContain("Mo, Mi, Do, Fr");
+    expect(await page.locator("[data-zusaetzlich]").count()).toBe(0);
+    if (ZIEL) await page.screenshot({ path: path.join(ZIEL, `${name}-ziel.png`), fullPage: true });
+    await page.click("[data-plan-wahl=B]"); expect((await page.evaluate(() => window.__dossierLesen())).variante).toBe("B");
+    await page.click("[data-plan-uebernehmen]"); await page.waitForSelector("[data-ja]"); await page.click("[data-ja]"); await page.waitForSelector("[data-getan=eingetragen]");
+    const d = await page.evaluate(() => window.__dossierLesen()); expect(d.beweis.filter((b) => b.stand === "eingetragen")).toHaveLength(4); expect(d.beweis.filter((b) => b.stand === "gesendet")).toHaveLength(4); expect(d.beweis.some((b) => b.stand === "geprueft")).toBe(false);
+    if (ZIEL) await page.screenshot({ path: path.join(ZIEL, `${name}-getan.png`), fullPage: true });
+    //  un autre dossier s'ouvre pendant que le « Rückgängig » attend : la carte ne bouge pas ; après le retour, le but suit
+    await page.evaluate(() => { window.__alt = window.__dossierLesen(); window.__dossier([1]); }); await page.waitForTimeout(150); expect(await page.locator("[data-getan=eingetragen]").count()).toBe(1);
+    await page.click("[data-zurueck]"); await page.waitForSelector("[data-getan=zurueck]"); await page.click("[data-neu-rechnen]"); expect(await page.locator("[data-ja], [data-plan][data-gewaehlt]").count(), "« Neu rechnen » repart à neuf : ni l'ancienne carte préparée, ni l'ancien choix").toBe(0); await page.waitForFunction(() => /· Di ·/.test((document.querySelector(".zp-kopf .v2e-leise") || {}).textContent || ""), null, { timeout: 60000 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true); expect(fehler).toEqual([]); await ctx.close();
+  }, 180000);
+  it("le dossier : la variante déjà choisie est marquée au retour ; une Probe n'a pas de bouton pour écrire ; le but changé à la main redevient ordinaire", async (t) => {
+    if (!c.browser) return t.skip();
+    const { page, ctx, fehler } = await seite({ breite: 390, dunkel: false, karte: {} }); const auf = (o) => page.evaluate(([k, z, x]) => { window.__dossier([0, 1], x); window.__mitTueren(k, "chefin", z, [["100 SI", ""], ["300 SAS", "Testperson 999"]], true); }, [{ ...AN, "zwilling:dossier_1225": "an" }, BUT, o]);
+    await auf({ variante: "B", modus: "simulation" }); await page.waitForSelector("[data-plan=B][data-gewaehlt]", { timeout: 60000 }); expect(await page.locator("[data-probe]").count()).toBe(1); expect(await page.locator("[data-plan-uebernehmen]").count()).toBe(0);
+    await auf({}); await page.waitForSelector("[data-dossier]", { timeout: 60000 }); await page.waitForSelector("[data-wartet]", { state: "detached", timeout: 60000 }); await page.click("[data-ziel-aendern] summary"); await page.click('[data-ziel-tag="2"]');
+    await page.waitForFunction(() => /Mo, Di, Mi/.test((document.querySelector(".zp-kopf .v2e-leise") || {}).textContent || ""), null, { timeout: 60000 }); expect(await page.locator("[data-dossier]").count()).toBe(0); expect(await page.textContent("[data-ziel-titel]")).toContain("Baustelle X"); expect(fehler).toEqual([]); await ctx.close();
+  }, 180000);
   it("le plan a changé entre le calcul et le oui : rien n'est écrit, la raison se lit", async (t) => {
     if (!c.browser) return t.skip(c.grund);
     const { page, ctx } = await seite({ breite: 1440, dunkel: false, karte: {} });

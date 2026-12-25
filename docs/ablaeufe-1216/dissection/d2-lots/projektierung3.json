@@ -933,19 +933,19 @@
   },
   {
    "was": "Ein belegtes Zusatz-Feld wird nie überschrieben (konflikt bleibt sichtbar)",
-   "beleg": "src/modules/projektierung/wochenplan.js:328"
+   "beleg": "src/modules/projektierung/wochenplan.js:326"
   },
   {
    "was": "Mutator prüft die Schicht beim Schreiben neu (sid verschoben, inzwischen belegt)",
-   "beleg": "src/modules/projektierung/wochenplan.js:377"
+   "beleg": "src/modules/projektierung/wochenplan.js:375"
   },
   {
    "was": "schichtAusPlan verweigert ohne Recht, Akteur, Datum, außerhalb Geltung, Vergangenheit, Beispiel",
-   "beleg": "src/modules/projektierung/wochenplan.js:410"
+   "beleg": "src/modules/projektierung/wochenplan.js:408"
   },
   {
    "was": "Kurzfassung der Projektierung erst nach Prüfung in die Schicht",
-   "beleg": "src/modules/projektierung/wochenplan.js:283"
+   "beleg": "src/modules/projektierung/wochenplan.js:281"
   },
   {
    "was": "Profilwert ohne Quelle wird abgelehnt",
@@ -953,11 +953,11 @@
   },
   {
    "was": "Parameter außerhalb der Regel wird nicht angewandt (verstoss)",
-   "beleg": "src/modules/projektierung/weitereProjektierungen.js:157"
+   "beleg": "src/modules/projektierung/weitereProjektierungen.js:158"
   },
   {
    "was": "Index nicht gelesen ≠ kein Dossier (eintraege null)",
-   "beleg": "src/modules/projektierung/verbindung.js:157"
+   "beleg": "src/modules/projektierung/verbindung.js:161"
   },
   {
    "was": "Abschalten einer nötigen ATWS-Kette wird gemeldet",

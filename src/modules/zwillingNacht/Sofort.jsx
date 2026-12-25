@@ -18,6 +18,7 @@ import { haeuserAus } from "./sicht.js";
 import { nachtTeilenAn, andereAn } from "./schalter.js";
 
 const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30rem,calc(100vw - 32px));max-height:min(70vh,36rem);overflow-y:auto;padding:16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh)}
+@media (min-width:51.25rem){html[data-wpl-lade-seite] .zes{right:27.6875rem;width:min(30rem,calc(100vw - 29.6875rem))}}
 .zes-kopf{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .zes-kopf>svg{flex:none;margin-top:2px;color:var(--akzent-tx)}
 .zes h3{flex:1 1 auto;min-width:0;margin:0;font-size:var(--fs-md);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
@@ -137,7 +138,7 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
   };
   const getanZurueck = async () => { const r = await eiltZuruecknehmen(getan.erg); setGetan({ ...getan, erg: r.rest }); setFehler(r.fehler); eiltGetanMelden(); };
   // la maison sans lit : l'écran Unterkunft (les autres maisons, leurs places, la demande au loueur), ou l'Aufgabe au profil Unterkunft par la main de l'app
-  const zurUnterkunft = async () => { try { const { gesteOeffnen } = await import("../planspielFassung/direkt/gesten/anschluss.js"); const w = gesteOeffnen({ pfad: "/unterkunft" }, window, () => null); if (w) setFehler(w); else onZu(); } catch (e) { setFehler(e && e.message ? e.message : String(e)); } };
+  const zurUnterkunft = async () => { try { const { gesteOeffnen } = await import("../planspielFassung/direkt/gesten/anschluss.js"); const w = gesteOeffnen({ pfad: "/unterkunft" }, window, () => null); if (w) setFehler(w); else onZu(); } catch (e) { setFehler(fehlerKlartext(e)); } };
   const aufgabeGeben = async () => {
     setAufgabe("laeuft"); setFehler("");
     try {
@@ -145,7 +146,7 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
       if (s.stand !== H.STAND.bereit) { setAufgabe(s.stand === H.STAND.erledigt || /schon offen/.test(s.grund || "") ? "Die Aufgabe liegt schon bei der Unterkunft." : ""); if (s.stand !== H.STAND.erledigt && !/schon offen/.test(s.grund || "")) setFehler(s.grund || "Die Aufgabe ist nicht angelegt."); return; }
       const f = ((await H.handAusfuehren(plan, { ja: true })).schritte || [])[0];
       if (f && f.stand === H.STAND.erledigt) setAufgabe("Die Aufgabe liegt bei der Unterkunft."); else { setAufgabe(""); setFehler((f && f.grund) || "Die Aufgabe ist nicht bestätigt. Bitte in den Aufgaben prüfen."); }
-    } catch (e) { setAufgabe(""); setFehler(e && e.message ? e.message : String(e)); }
+    } catch (e) { setAufgabe(""); setFehler(fehlerKlartext(e)); }
   };
   const nehmen = async () => {
     const geste = sofortGeste(lage.pr, lage.sicht, { ruf: `ersatzplan-${Date.now()}` });

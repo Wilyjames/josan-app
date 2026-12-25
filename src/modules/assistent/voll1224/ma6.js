@@ -79,7 +79,8 @@ const verfLesen = (ja) => async (o) => {
 };
 
 // ---- 5. la voiture, la chambre ------------------------------------------------------------------------------
-async function panneLesen(o) {
+async function panneLesen(oben) {
+  const o = { ...oben, satz: txt(oben.satz).replace(/^(?:mein\s+anliegen|problem\s+auf\s+der\s+baustelle):\s+(?=\S)/iu, "") };   // der Vorsatz gehört nicht in die Meldung
   const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const l = await o.lesen.maFahrzeuge({ id: M.maId, name: M.name }); if (!Array.isArray(l)) return alsNachricht(o, "Deine Fahrzeuge sind"); const s = klein(o.satz), art = /\bunfall\b/u.test(s) ? "unfall" : /\b(?:panne|springt\s+nicht|bleibt?\s+stehen|liegen\s*geblieben|motor|batterie|lampe|warnlampe|leuchtet)\b/u.test(s) ? "panne" : "schaden";
   const text = gross(kahl(o.satz)); if (!l.length) { const r = await (await import("./ma2.js")).nachrichtLesen(o); return { ...r, offen: ["Auf deinem Namen steht kein Fahrzeug. Darum geht es als Nachricht an die Disposition.", ...(r.offen || [])] }; } const n = l.filter((f) => [f.kennzeichen, f.name].some((x) => txt(x).length > 2 && s.includes(klein(x)))), anderes = n.length ? null : /\b((?:kleinwagen|kastenwagen|kombi|transporter|sprinter|bus|lkw)\s+(?:nr\.?\s*)?(?:\d{1,3}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn))(?![\p{L}\d])/iu.exec(o.satz);
   if (anderes) { const r = await (await import("./ma2.js")).nachrichtLesen(o); return { ...r, offen: [`„${gross(anderes[1])}“ steht nicht auf deinem Namen. Darum geht es als Nachricht an die Disposition.`, ...(r.offen || [])] }; }   // MA-3 25.12 : der Schaden am Kleinwagen 8 stand auf dem eigenen Kastenwagen
@@ -91,7 +92,7 @@ async function autoLesen(o) {
   const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const grund = gross(kahl(o.satz)); return { zeilen: [["Anfrage", "Fahrzeug"], ["Grund", grund]], offen: ["Der Fuhrpark meldet sich bei dir."], schritt: { porte: MA6_TUER.AUTO, args: { grund, ruf: rufNeu() }, text: "Das Fahrzeug anfragen" } };
 }
 async function unterkunftLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const h = await o.lesen.maHaus({ id: M.maId, name: M.name, heute: berlinTag(o.jetzt) });  const text = gross(kahl(o.satz)); return { zeilen: [["Unterkunft", h ? h.name : h === null ? "wird beim Senden gelesen" : "keine eingetragen"], ["Problem", text]], schritt: { porte: MA6_TUER.UNTERKUNFT, args: { unterkunftId: h ? h.id : null, ...(h === null ? { suchen: true } : {}), text }, text: "Das Problem der Unterkunft melden" } };
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const h = await o.lesen.maHaus({ id: M.maId, name: M.name, heute: berlinTag(o.jetzt) });  const text = gross(kahl(o.satz).replace(/^in\s+der\s+unterkunft\s+gibt\s+es\s+ein\s+problem:\s+(?=\S)/iu, "")); return { zeilen: [["Unterkunft", h ? h.name : h === null ? "wird beim Senden gelesen" : "keine eingetragen"], ["Problem", text]], schritt: { porte: MA6_TUER.UNTERKUNFT, args: { unterkunftId: h ? h.id : null, ...(h === null ? { suchen: true } : {}), text }, text: "Das Problem der Unterkunft melden" } };
 }
 
 // ---- 6. un accident --------------------------------------------------------------------------------------------

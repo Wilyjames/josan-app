@@ -39,7 +39,7 @@
 import { clean } from "../../lib/format.js";
 import { berlinTag, monatZahl } from "../../lib/dates.js";
 import { istGenehmigt, anfrageZeitpunkt } from "../kraftstoff/logic.js";
-import { fahrzeugFuerMitarbeiterAm } from "./logic.js";
+import { fahrzeugFuerMitarbeiterAm } from "./logic.js"; import { zuordnungVon } from "../statistik/kostenFolgt1225.js";
 
 /** Les sources de coût qui SONT un véhicule. Koordinator, 28.10 (FRAGE 1 du
  *  PR #7) : « Eine Kraftstoff-Position mit `fahrzeugId` ohne Baustelle wird
@@ -47,7 +47,7 @@ import { fahrzeugFuerMitarbeiterAm } from "./logic.js";
  *  pauschal (Wortlaut §64). */
 export const FAHRZEUG_KOSTEN_QUELLEN = ["fuhrpark_kosten", "fuhrpark_versicherung", "fuhrpark_ereignis", "kraftstoff_anfrage",
   // Koordinator, 28.10 02:42Z : la Belegdifferenz et la Rückzahlung de la MÊME Anfrage suivent la même règle.
-  "kraftstoff_belegdifferenz", "kraftstoff_rueckzahlung"];
+  "kraftstoff_belegdifferenz", "kraftstoff_rueckzahlung", "fuhrpark_lohnabzug"];   // 25.12.2026 : der Abzug vom Lohn liegt auf denselben Baustellen wie sein Bußgeld
 
 const OHNE = "";   // clé du jour planifié sans chantier connu
 
@@ -149,7 +149,7 @@ function teileCt(gesamtCt, gewichte) {
 
 /** Une position véhicule → ses parts de chantier + le reste d'Umlage. */
 export function fahrzeugPositionTeilen(kp, plan = {}) {
-  const monat = positionsMonat(kp);
+  const monat = (kp && kp.anteilMonat) || positionsMonat(kp);   // zurückgekommenes Geld : die Fahrzeugtage der Kosten, nicht die des Rückzahlungstags
   const t = fahrzeugTageImMonat({ ...plan, fahrzeugId: kp.fahrzeugId, monat });
   const namen = Object.keys(t.jeBaustelle).sort();
   if (!t.geplant.length || !namen.length) return [kp];
@@ -190,7 +190,7 @@ export function fahrzeugPositionTeilen(kp, plan = {}) {
 export function fahrzeugKostenAnteilig(positionen = [], plan = {}, { decisions = {}, ausnehmen = null } = {}) {
   const out = [];
   for (const kp of positionen || []) {
-    const d = kp && (decisions || {})[kp.id];
+    const d = kp && zuordnungVon(decisions, kp);
     const teilbar = kp && kp.fahrzeugId && FAHRZEUG_KOSTEN_QUELLEN.includes(kp.quelle)
       && !clean(kp.baustelle) && !clean(kp.zielAnr) && !kp.wirkung
       && !(Array.isArray(kp.aufteilung) && kp.aufteilung.length)
