@@ -19,6 +19,7 @@ export const WF_HAUS = {
   async haeuser() { return (await import("../../../modules/assistent/voll1224/haus-unterkunft.js")).UK_LESEN.unterkuenfte(); },
   async tueren() { const [{ hausTueren }, { HAUS_WIDERRUF }, { akteTueren }] = await Promise.all([import("../../../modules/assistent/voll1224/haus.js"), import("../../assistent/widerruf1224/haus.js"), import("../../../modules/assistent/voll1224/personalAkte.js")]); return { tueren: { ...hausTueren({}), ...akteTueren(), ...EIGEN }, zurueck: { ...Object.fromEntries(Object.entries(HAUS_WIDERRUF).map(([k, v]) => [k, v.porte])), personFeldSetzen: "personFeldZurueck", wfFaehrt: "wfFaehrtZurueck", wfOrtSetzen: "wfOrtZurueck" } }; },
   async entscheidung() { return (await import("../../../modules/unterkunft/repository.js")).unterkunftEntscheidungRepository; },
+  async fahrtWelt() { return (await import("../../../modules/assistent/voll1224/haus-fahrten.js")).FG_LESEN.fahrtWelt(); },
   async fahrten(a) { return (await import("../../../modules/assistent/voll1224/haus-fahrten.js")).vorschlaegeFuer(a); },
 };
 /** Die Adresse einer Baustelle, in dem Buch, das alle lesen ; `vorher` : anders als vorhin → es bleibt stehen. */
@@ -95,6 +96,21 @@ async function fahrt(id, name, W, wer) {
     const r = await WF_HAUS.fahrten({ weekTag: w.tag, baustelle: e.baustelle, tage: [x.tag], nurFest: true }); if (!r) return { grund: UNGELESEN, offen: true }; return r.fest ? { ziele: r.ziele, autos: r.fest, ohne: r.ohne } : { grund: "Kein Auto fährt an diesem Tag dorthin, in dem noch Platz ist." }; }
   return { grund: "Diese Schicht steht so nicht mehr im Plan." };
 }
+/** Wer an diesem Tag dort arbeitet und noch in keinem Auto sitzt ; `kann` : mit gültigem Führerschein. */
+async function mannschaft(id, name, wer) {
+  const x = wohnDing({ id, name }) || {}, [W, F, { weekEinsaetze }, { fuehrerscheinPruefen, sitzplaetze }] = await Promise.all([WF_HAUS.welt(), WF_HAUS.fahrtWelt(), import("../../woche.js"), import("../../../modules/fahrgemeinschaft/logic.js")]); if (!W || !F) return null; if (!x.tag || x.tag < berlinTag(wer.jetzt)) return { leute: [] };
+  const person = (p) => txt(p && p.maId) || slug(txt(p && p.name)), heuteAuto = [...F.fgs, ...F.hand].filter((f) => f && !f.deletedAt && !["Beendet", "Abgelehnt"].includes(f.status) && txt(f.datum).slice(0, 10) === x.tag), sitzt = new Set(heuteAuto.flatMap((f) => [f.fahrer || { maId: f.fahrerId, name: f.fahrerName }, ...L(f.mitfahrer)]).filter(Boolean).map(person)), je = new Map(); let ort = "";
+  for (const w of W.weeks) for (const e of weekEinsaetze(w)) { const d = dayDate(w.monday, e.tag); if (!d || berlinTag(d) !== x.tag || !txt(e.name) || !(gleich(e.baustelle, x.ort) || gleich(e.baustelle, x.name))) continue; ort = e.baustelle; const p = { maId: e.maId || (W.leute.find((m) => gleich(m.name, e.name)) || {}).id || null, name: txt(e.name) }; if (!sitzt.has(person(p)) && !je.has(person(p))) je.set(person(p), p); }
+  const wagen = (p) => { const l = L(F.fuhr.zuordnungen).filter((z) => (txt(z.mitarbeiterId) && p.maId ? z.mitarbeiterId === p.maId : gleich(z.mitarbeiterName, p.name)) && (!txt(z.von) || txt(z.von).slice(0, 10) <= x.tag) && (!txt(z.bis) || txt(z.bis).slice(0, 10) >= x.tag)); return l.length === 1 ? L(F.fuhr.fahrzeuge).find((v) => v.id === l[0].fahrzeugId && !v.deletedAt) || null : null; };
+  const leute = [...je.values()].map((p) => { let schein = true; try { fuehrerscheinPruefen(p.maId, F.fuhr.fuehrerscheine || {}, x.tag); } catch { schein = false; } const v = wagen(p); return { ...p, schluessel: person(p), schein, wagen: v, plaetze: v ? sitzplaetze(v) : 5 }; });
+  return { leute, ort, tag: x.tag, schon: heuteAuto.some((f) => gleich(f.baustelle, ort)) };
+}
+const fahrerWahl = async ({ dinge, namen }, wer) => { const id = L(dinge)[0], m = await mannschaft(id, (namen || {})[id], wer); if (!m) throw new Error(UNGELESEN); return m.leute.filter((p) => p.schein).map((p) => [p.schluessel, `${p.name}${p.wagen ? `, ${txt(p.wagen.kennzeichen) || txt(p.wagen.name)}` : ", eigenes Auto"}`]); };
+async function fahrerNehmen({ dinge, namen, eingabe }, wer) {
+  const id = L(dinge)[0], m = await mannschaft(id, (namen || {})[id], wer); if (!m) return nichts([id], UNGELESEN); const f = m.leute.find((p) => p.schluessel === txt(eingabe) && p.schein); if (!f) return nichts([id], "Wähl bitte aus, wer fährt.");
+  const mit = m.leute.filter((p) => p !== f).slice(0, Math.max(0, f.plaetze - 1)).map(({ maId, name }) => ({ maId, name })), rest = m.leute.length - 1 - mit.length;
+  return gehen([{ ding: id, porte: "fahrtAnlegen", wer: [f.name, ...mit.map((p) => p.name)], args: { datum: m.tag, baustelle: m.ort, fahrerId: f.maId, fahrerName: f.name, mit, fahrzeugId: f.wagen ? f.wagen.id : null, plaetze: f.plaetze, abfahrtZeit: "", abfahrtOrt: "", mehrfahrzeugGrund: m.schon ? "Im Zwilling eingetragen" : "" } }], [], wer, () => `${f.name} fährt${mit.length ? `, ${viele(mit.length, "Person fährt", "Personen fahren")} mit` : ""}`, { hinweis: rest > 0 ? `${viele(rest, "Person hat", "Personen haben")} noch keinen Platz.` : "" });
+}
 async function fahrten({ dinge, namen }, wer) {
   const W = await WF_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const nicht = [], schritte = []; let autos = 0;
   for (const id of L(dinge)) { const f = await fahrt(id, (namen || {})[id], W, wer); if (f.grund) nicht.push([id, f.grund]); else { autos += f.autos; schritte.push({ ding: id, porte: "fahrtenPlanen", args: { fest: true, ziele: f.ziele } }); } }
@@ -114,7 +130,7 @@ async function adresse({ dinge, namen, eingabe }, wer, schritt) {
 export const TUEREN = {
   wfHaeuser: haeuserWahl, wfBettKann: ({ dinge, namen }) => offeneIds(L(dinge), namen), wfBettBuchen: bettBuchen, wfKeinBett: keinBett,
   wfAufenthaltKann: aufenthaltKann, wfWohntNoch: (a, wer) => aufenthalt(a, wer, ({ u, b }) => ({ porte: "unterkunftAufenthaltBestaetigen", args: { unterkunftId: u.id, belegungId: b.id } }), (n) => `${viele(n, "Person wohnt", "Personen wohnen")} noch dort`), wfAuszug: (a, wer) => aufenthalt(a, wer, auszug(txt(a.eingabe)), () => "Auszug eingetragen"),
-  wfFahrten: fahrten, async wfFahrtenKann({ dinge, namen }, wer) { const W = await WF_HAUS.welt(); if (!W) return null; const gut = []; for (const id of L(dinge)) { const f = await fahrt(id, (namen || {})[id], W, wer); if (!f.grund || f.offen) gut.push(id); } return gut; },
+  wfFahrten: fahrten, wfFahrerWahl: fahrerWahl, wfFahrer: fahrerNehmen, async wfFahrtenKann({ dinge, namen }, wer) { const W = await WF_HAUS.welt(); if (!W) return null; const gut = []; for (const id of L(dinge)) { const f = await fahrt(id, (namen || {})[id], W, wer); if (!f.grund || f.offen) gut.push(id); } return gut; },
   wfAdresseBaustelleKann: adresseKann(ortVon), wfAdressePersonKann: adresseKann(fehltStart),
   wfAdresseBaustelle: (a, wer) => adresse(a, wer, (q, W, neu) => { const ort = ortVon(q); return !ort ? "Die Adresse dieser Baustelle steht schon da." : { porte: "wfOrtSetzen", args: { ort: adressSchluessel(W.sd, ort), vorher: baustellenAdresseFelder(W.sd, ort).text, neu } }; }),
   wfAdressePerson: (a, wer) => adresse(a, wer, (q, W, neu) => { const p = fehltStart(q), m = p && W.sd.mitarbeiter.find((e) => e && e.id === p.maId); return !m ? "Die Startadresse steht schon da." : { porte: "personFeldSetzen", wer: p.name, args: { maId: m.id, name: p.name, feld: "start", vorher: m.start ?? "", neu } }; }),

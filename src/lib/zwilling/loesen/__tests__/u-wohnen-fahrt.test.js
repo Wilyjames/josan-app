@@ -15,7 +15,7 @@ beforeEach(() => {
     sd: { mitarbeiter: [{ id: "a1", name: "Ada Muster", start: "" }, { id: "b1", name: "Bo Muster", start: "Allee 1, 10115 Berlin" }], baustellenAdr: { "Testort Gleis": "Testort" } } }; W.leute = W.sd.mitarbeiter;
   const ja = (porte) => async (a) => { rufe.push([porte, a]); return { ok: true, neu: [{}], id: "e1" }; };
   Object.assign(WF_HAUS, { welt: async () => W, haeuser: async () => W.haeuser, fahrten: async (a) => { rufe.push(["rechnen", a]); return { fest: 1, ohne: [], ziele: [{ tag: a.tage[0] }] }; },
-    tueren: async () => ({ tueren: Object.fromEntries(["unterkunftBelegen", "unterkunftBelegenZurueck", "wfFaehrt", "wfFaehrtZurueck", "unterkunftAufenthaltBestaetigen", "unterkunftAuszug", "unterkunftAuszugZurueck", "fahrtenPlanen", "fahrtenPlanenZurueck", "wfOrtSetzen", "wfOrtZurueck", "personFeldSetzen", "personFeldZurueck"].map((p) => [p, ja(p)])), zurueck: { unterkunftBelegen: "unterkunftBelegenZurueck", wfFaehrt: "wfFaehrtZurueck", unterkunftAuszug: "unterkunftAuszugZurueck", fahrtenPlanen: "fahrtenPlanenZurueck", wfOrtSetzen: "wfOrtZurueck", personFeldSetzen: "personFeldZurueck" } }) });
+    tueren: async () => ({ tueren: Object.fromEntries(["unterkunftBelegen", "unterkunftBelegenZurueck", "wfFaehrt", "wfFaehrtZurueck", "unterkunftAufenthaltBestaetigen", "unterkunftAuszug", "unterkunftAuszugZurueck", "fahrtenPlanen", "fahrtenPlanenZurueck", "fahrtAnlegen", "fahrtAnlegenZurueck", "wfOrtSetzen", "wfOrtZurueck", "personFeldSetzen", "personFeldZurueck"].map((p) => [p, ja(p)])), zurueck: { unterkunftBelegen: "unterkunftBelegenZurueck", wfFaehrt: "wfFaehrtZurueck", unterkunftAuszug: "unterkunftAuszugZurueck", fahrtenPlanen: "fahrtenPlanenZurueck", fahrtAnlegen: "fahrtAnlegenZurueck", wfOrtSetzen: "wfOrtZurueck", personFeldSetzen: "personFeldZurueck" } }) });
 });
 const ZEILE = "zeile:Testort Gleis: 2 Personen ohne Unterkunft";
 describe("Der Zwilling löst · Unterkunft, Fahrt, Adresse", () => {
@@ -39,6 +39,10 @@ describe("Der Zwilling löst · Unterkunft, Fahrt, Adresse", () => {
     const r = await TUEREN.wfAuszug({ dinge: ["bett:h1:Bett 1"], eingabe: heute }, wer); expect(r.text).toMatch(/^Auszug eingetragen/); expect(r.zurueck).not.toBeNull(); expect(await TUEREN.wfAufenthaltKann({ dinge: ["bett:h1:Bett 9"] }, wer)).toEqual([]);
   });
   it("Fahrt : nur mit einem Auto, das fährt", async () => { const id = `ohnefahrt:${di}:testort-gleis`; expect((await TUEREN.wfFahrten({ dinge: [id] }, wer)).text).toMatch(/^1 Auto eingetragen/); WF_HAUS.fahrten = async () => ({ fest: 0, ziele: [], ohne: [] }); expect(await TUEREN.wfFahrtenKann({ dinge: [id] }, wer)).toEqual([]); });
+  it("Fahrer wählen : wer dort arbeitet und noch kein Auto hat ; wer keinen gültigen Führerschein hat, fährt mit", async () => {
+    const id = `ohnefahrt:${di}:testort-gleis`; Object.assign(WF_HAUS, { fahrtWelt: async () => ({ fgs: [], hand: [], fuhr: { fahrzeuge: [], zuordnungen: [], fuehrerscheine: { a1: { nummer: "T1" }, b1: { nummer: "T2", gueltigBis: "2020-01-01" } } } }) });
+    expect((await TUEREN.wfFahrerWahl({ dinge: [id] }, wer)).map((x) => x[0])).toEqual(["a1"]); const r = await TUEREN.wfFahrer({ dinge: [id], eingabe: "a1" }, wer); expect(r.text).toMatch(/^Ada Muster fährt, 1 Person fährt mit, /); expect(rufe.at(-1)).toMatchObject(["fahrtAnlegen", { datum: di, baustelle: "Testort Gleis", fahrerId: "a1", mit: [{ maId: "b1" }] }]); expect(r.zurueck).not.toBeNull();
+  });
   it("Adresse : ganz oder gar nicht ; die richtige der beiden", async () => {
     const id = "bedarf:a1:Testort Gleis"; expect((await TUEREN.wfAdresseBaustelle({ dinge: [id], eingabe: "Testort" }, wer)).getan).toEqual([]); expect(rufe).toEqual([]);
     await TUEREN.wfAdresseBaustelle({ dinge: [id], eingabe: "Bahnhof 1, 79100  Freiburg" }, wer); expect(rufe[0]).toMatchObject(["wfOrtSetzen", { ort: "Testort Gleis", vorher: "Testort", neu: "Bahnhof 1, 79100 Freiburg" }]);
