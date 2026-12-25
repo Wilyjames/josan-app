@@ -148,7 +148,7 @@ export const MITARBEITER = {
     leser(x) {
       const zu = ohneAkte(x, this.titel, PLAN); if (zu) return zu;
       const { z, e: e0, l: l0, geladen } = dieSchicht(x); if (!geladen) return ohnePlan(x, this.titel, z, PLAN);
-      const nurNacht = !!z && NACHTWORT.test(flach(x.f.roh)), l = nurNacht ? l0.filter((s) => istNachtEinsatz(s)) : l0, e = nurNacht ? l[0] : e0;   // Z0 25.12 : « mit wem bin ich heute Nachtschicht » : ohne Nachtschicht keine Namen der Tagschicht
+      const nurNacht = !!z && NACHTWORT.test(glatt(x.f.roh || x.f.text)), l = nurNacht ? l0.filter((s) => istNachtEinsatz(s)) : l0, e = nurNacht ? l[0] : e0;   // Z0 25.12 : « mit wem bin ich heute Nachtschicht » : ohne Nachtschicht keine Namen der Tagschicht
       if (nurNacht && !e) return satz(`${wann(x, z.von)} hast du keine Nachtschicht.`, l0.map((s) => ({ text: schicht(s), ziel: zielTag(s) })), { ziel: PLAN });
       if (!e) return satz(z ? `${wann(x, z.von)} hast du keine Schicht.` : "Du hast keine kommende Schicht im Plan.", [], { ziel: PLAN });
       const je = (z ? l : [e]).map((s) => ({ s, m: karte(x, s) })); if (je.some((g) => !g.m)) return nichtGelesen(this.titel, "Dein Team konnte gerade nicht gelesen werden.", PLAN);
