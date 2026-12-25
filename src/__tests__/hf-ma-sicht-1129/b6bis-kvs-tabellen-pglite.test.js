@@ -62,6 +62,7 @@ const vor = { stand: null, md5: null, szenen: {}, kv: {}, ma: {}, eigen: {} };
 
 beforeAll(async () => {
   db = await weltAufbauen({ ohne: [MIG] });
+  await db.exec("alter function public.kv_tabellen_lesen(text[]) reset work_mem");   // Z1 (25.12.2026) : posé plus tard par 20261224005400, hors de ce que ce banc juge
   await db.query(`insert into public.app_config (key, value) values ('kv_spiegel', '{"wa": "an"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value`);
   await db.query(`insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing`);
   await db.exec("delete from public.kv_spiegel_fehler where domaene in ('wa', 'lese_wa'); delete from public.wochenplan_versand");

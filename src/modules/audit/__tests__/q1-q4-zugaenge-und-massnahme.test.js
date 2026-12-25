@@ -162,7 +162,7 @@ describe("Q4 · traiter un écart revient à qui commande le chantier", () => {
     // demandait encore `nichtkonformitaet` et restait ferme a l Einsatzleitung.
     // N6 (24.12) : plus le RÉSULTAT vu après la mesure, sous le même droit que « Erledigt melden ».
     expect(parDomaine("massnahme")).toEqual(
-      ["nk.geste.ergebnis", "nk.geste.korrektur", "nk.geste.massnahme", "nk.geste.sofort", "nk.geste.zuruecknehmen"]);
+      ["nk.geste.ergebnis", "nk.geste.frist", "nk.geste.korrektur", "nk.geste.massnahme", "nk.geste.sofort", "nk.geste.zuruecknehmen"]);
     // L'évaluation, les causes et l'efficacité restent au Qualitätsmanagement.
     expect(parDomaine("bearbeiten")).toEqual(
       expect.arrayContaining(["nk.geste.bewerten", "nk.geste.ursache", "nk.geste.wirksamkeit"]));

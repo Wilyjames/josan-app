@@ -17,7 +17,7 @@ import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { v2ZwillingEchtAn } from "./schalter.js";
 import { bueroKonto } from "./bueroTor.js";
 import { V2Z_CSS } from "./stil.js";
-import { BueroAnsicht1224, BUERO_CSS } from "./bueroAnsicht1224.jsx"; import { BUERO_JA_CSS, bueroJaAn } from "./bueroVorschlag1224.jsx";
+import { BueroAnsicht1224, BUERO_CSS } from "./bueroAnsicht1224.jsx"; import { BUERO_JA_CSS, bueroJaAn } from "./bueroVorschlag1224.jsx"; import { BUERO_GEBEN_CSS } from "./bueroGeben1224.jsx";
 
 export const BUERO_FRAGE_SCHALTER = "zwilling:buero_frage_1224";
 export const bueroFrageAn = (an = schalterAn) => { try { return an(BUERO_FRAGE_SCHALTER) === true; } catch { return false; } };
@@ -43,5 +43,5 @@ export function BueroFrage({ Buero = null, anfang = false }) {
 /** Le relais de l'hôte Szenarien (branche « semaine réelle »). Fermé → `el` lui-même. */
 export function bueroFrageDazu(el, Buero = null) {
   if (!bueroFrageOffen()) return el;
-  return <>{el}<section className="v2e" aria-label={tt("Büro")}><style>{V2Z_CSS + BUERO_CSS + (bueroJaAn() ? BUERO_JA_CSS : "")}</style><BueroFrage Buero={Buero} /></section></>;
+  return <>{el}<section className="v2e" aria-label={tt("Büro")}><style>{V2Z_CSS + BUERO_CSS + (bueroJaAn() ? BUERO_JA_CSS + BUERO_GEBEN_CSS : "")}</style><BueroFrage Buero={Buero} /></section></>;
 }
