@@ -345,6 +345,11 @@ export const MITARBEITER = {
       const { konto, yr, std } = urlaubMaKonto(roh, x.jetzt, { standard: stdKonto, belegt, ma }), r = urlaubRestAnzeige(konto, x.jetzt, std, belegt);
       const kommt = Object.entries(belegt).filter(([d, k]) => k === "Urlaub" && d > x.heute && d.startsWith(String(yr))).map(([d]) => d).sort(), offen = antraege.filter((a) => a.typ === "urlaub" && ["eingereicht", "beantragt", "offen"].includes(txt(a.status)));
       const zeilen = [...(kommt.length ? [{ text: `Schon genehmigt und noch vor dir: ${tage(kommt.length)}, ab ${datum(kommt[0])}`, ziel: STUNDEN }] : []), ...offen.map((a) => ({ text: `Wartet auf Antwort: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: STUNDEN }))];
+      if (/\bnachste[rn]? urlaub\b/.test(glatt(x.f.roh || x.f.text))) {   // MA-3 25.12 (Z0) : « Wann ist mein nächster Urlaub? », auch wenn er erst im neuen Jahr liegt
+        const sp = (a) => `${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ok = antraege.filter((a) => a.typ === "urlaub" && txt(a.status) === "genehmigt" && datum(a.von) && txt(a.bis || a.von).slice(0, 10) >= x.heute).sort((a, b) => txt(a.von).localeCompare(txt(b.von))), T = Object.entries(belegt).filter(([d, k]) => k === "Urlaub" && d >= x.heute).map(([d]) => d).sort();
+        const wartet = offen.map((a) => ({ text: `Wartet auf Antwort: ${sp(a)}`, ziel: STUNDEN })), da = ok[0] && (!T[0] || txt(ok[0].von).slice(0, 10) <= T[0]) ? sp(ok[0]) : T[0] ? `ab ${datum(T[0])}` : "";
+        return satz(da ? `Dein nächster Urlaub: ${da}.` : `Vor dir liegt kein genehmigter Urlaub.`, [...ok.slice(1).map((a) => ({ text: `Danach: ${sp(a)}`, ziel: STUNDEN })), ...wartet], { ziel: STUNDEN });
+      }
       if (/genehmig|bewillig|accept|approuv|approved|onaylan|zatwierdz|aprobat/.test(glatt(x.f.text))) {
         if (x.f.zeit.genannt === "monat") {   // MA-3 25.12 : « Ist mein Urlaub im Februar genehmigt? » antwortet zu diesem Monat
           const z = zeitraum(x.f), im = antraege.filter((a) => a.typ === "urlaub" && datum(a.von) && txt(a.von).slice(0, 10) <= z.bis && txt(a.bis || a.von).slice(0, 10) >= z.von && !/zurueckgezogen|zurückgezogen|storniert|geloescht/.test(txt(a.status))), hier = Object.entries(belegt).filter(([d, k]) => k === "Urlaub" && d >= z.von && d <= z.bis).map(([d]) => d).sort();

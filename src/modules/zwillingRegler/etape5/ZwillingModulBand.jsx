@@ -14,7 +14,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { bandStand, warumKette, fadenObjekt } from "./gesten.js"; import { fadenPremiumAn } from "../conceptReste/FadenPremium.jsx";
+import { bandStand, warumKette, warumZeilen, fadenObjekt } from "./gesten.js"; import { fadenPremiumAn } from "../conceptReste/FadenPremium.jsx";
 import { modulBandAn, wasWaereUeberallAn } from "./schalter.js"; import { simAbsichtSetzen } from "../q6/simAbsicht.js"; import { ablaufSimSetzen } from "../ablaeufeNeu/schalter.js";   // Z1 · Q6 l.87 (13.12) : sans renvoi commun, sans effet
 import WasWaerePanel from "./WasWaerePanel.jsx"; import { wasWaereFuer } from "./wasWaereJeAnsicht.js"; import { grenzenL7An } from "../grenzenL7/schalter.js"; import { ohneStundenwert } from "../grenzenL7/ohneStundenwert.js";   // Z1 Zeile 201 (13.12) : zwilling:was_waere_ueberall_1213 — « Was wäre wenn? » inline ; AUS : rien
 import { zwillingMelden } from "./zwillingStand.js"; import { lohnFall, useLohnStand } from "../../zwillingZustand/lohnStand1223.js"; import { zwillingNeuAn } from "../../zwillingNeu/kern/schalter.js";
@@ -91,7 +91,7 @@ const Ikon = () => (
 const KETTE_WORT = Object.freeze({ fakt: "Festgestellt", ursache: "Ursache", ungemessen: "Nicht gemessen", ausloeser: "Auslöser", katalog: "Im Katalog", erstes: "Erstes Ereignis" }); const GEHANDELT_STIL = { flexWrap: "wrap", gap: "4px 8px", padding: "6px 6px 6px 12px", borderRadius: 14, lineHeight: 1.35 }; const GRENZE_STIL = { flexBasis: "100%", paddingRight: 6, fontWeight: 500, color: "var(--tx-body)" };
 
 function Warum({ e, schutz }) {
-  const k = warumKette(e, { schutz });
+  const k = warumZeilen(warumKette(e, { schutz }), e.text);
   return (
     <details className="zmb-warum" data-geste="warum">
       <summary>{tt("Warum?")}</summary>

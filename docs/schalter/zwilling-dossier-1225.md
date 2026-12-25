@@ -22,3 +22,13 @@
 - AUS : `zielLegen({ dossier })` rend false, rien ne part vers la ville.
 
 Code : `src/modules/planspielFassung/josan/dossierPost.js`, page `seite/dossier.js`. Rien n'est écrit en base par le panneau ; les boutons sont ceux de `src/lib/zwilling/loesen`.
+
+## La preuve après l'appui (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/beweis*.js`)
+
+1. Après l'appui, l'app relit la source toute seule, avec la même règle que celle qui a montré le problème : le plan et les absences, les Zusagen, les Tankanfragen et Tankbelege, les Anträge.
+2. Le problème est parti : « Gelöst um 14:05 · geprüft ».
+3. Quelqu'un doit encore répondre : « Die Zusage von … fehlt noch. » ; « Eingetragen », « Gesendet », « Zusage fehlt », « Geprüft » sont dits chacun pour soi.
+4. Le problème est encore là, ou revient dans la demi-heure : « Wieder offen: … », et les boutons de solution reviennent.
+5. La lecture tombe : « Noch nicht nachgelesen » avec « Neu lesen ». Jamais un succès.
+
+Pour une cause sans lecteur (véhicule, Leistungsnachweis, Rechnung, Lohn, Unterkunft …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
