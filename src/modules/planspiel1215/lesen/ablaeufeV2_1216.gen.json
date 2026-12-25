@@ -7071,8 +7071,8 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.planAenderungRueckgaengig",
-     "geste": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:135",
-     "schirm": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:201",
+     "geste": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:134",
+     "schirm": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:200",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -22855,7 +22855,7 @@
        "art": "verlauf",
        "typ": "logEreignis Domäne projektierung bei jedem Speichern",
        "an": [],
-       "beleg": "src/modules/projektierung/repository.js:152"
+       "beleg": "src/modules/projektierung/repository.js:153"
       },
       {
        "art": "cloche",
@@ -23107,7 +23107,7 @@
        "art": "verlauf",
        "typ": "Löschung mit Grund im Verlauf projektierung",
        "an": [],
-       "beleg": "src/modules/projektierung/repository.js:152"
+       "beleg": "src/modules/projektierung/repository.js:153"
       },
       {
        "art": "toast",
@@ -23144,7 +23144,7 @@
        "art": "verlauf",
        "typ": "Änderung des Regelwerks mit Grund",
        "an": [],
-       "beleg": "src/modules/projektierung/repository.js:152"
+       "beleg": "src/modules/projektierung/repository.js:153"
       },
       {
        "art": "cloche",
@@ -37809,7 +37809,7 @@
      ],
      "gesteId": "verwaltung.einsatzFreigabeZurueckziehen",
      "geste": "src/modules/verwaltung/repository.js:2421",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:603",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:606",
      "rechtZeile": "src/modules/verwaltung/repository.js:2400",
      "ausloeser": {
       "art": "klick"
@@ -46216,7 +46216,7 @@
      ],
      "gesteId": "smart.kiSetzen",
      "geste": "src/modules/smart/components/KiSchalter.jsx:31",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:839",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:842",
      "rechtZeile": "src/lib/rechteKatalog.js:119",
      "ausloeser": {
       "art": "klick"
@@ -46256,7 +46256,7 @@
      ],
      "gesteId": "smart.relaisStellen",
      "geste": "src/modules/smart/relaisRepository.js:42",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:746",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:749",
      "rechtZeile": "supabase/migrations/20261112420300_smart_relais.sql:77",
      "ausloeser": {
       "art": "ereignis"
@@ -46456,7 +46456,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.entwurfVorbereiten",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:520",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:548",
      "schirm": "src/legacy/App.jsx:5969",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46499,8 +46499,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.befehlAblehnen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:610",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:109",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:613",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:112",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46534,8 +46534,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:603",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:106",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:606",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:109",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46577,8 +46577,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragZuruecknehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:615",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:128",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:618",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:131",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46588,7 +46588,7 @@
        "art": "verlauf",
        "typ": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
        "an": [],
-       "beleg": "src/lib/assistent/auftragLauf.js:367"
+       "beleg": "src/lib/assistent/auftragLauf.js:368"
       }
      ],
      "quelle": "D4"
@@ -46629,7 +46629,7 @@
      ],
      "gesteId": "assistent.szenarioSpeichern",
      "geste": "src/modules/assistent/vollHandelnTueren.js:77",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:759",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:762",
      "rechtZeile": "src/modules/assistent/vollHandelnTueren.js:98",
      "ausloeser": {
       "art": "klick"
@@ -46674,8 +46674,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.relaisSenden",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:742",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:742",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:745",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:745",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46685,7 +46685,7 @@
        "art": "glocke",
        "typ": "meldung du relais (porte sende)",
        "an": [],
-       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:742"
+       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:745"
       },
       {
        "art": "verlauf",
@@ -46734,8 +46734,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.gesteAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:763",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:763",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:766",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:766",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46794,8 +46794,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAnnehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:778",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:778",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:781",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:781",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46829,8 +46829,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragVerwerfen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:792",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:792",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:795",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:795",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46880,8 +46880,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragAnlegen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:647",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:647",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:650",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:650",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46914,8 +46914,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragStand",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:657",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:657",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:660",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:660",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46948,8 +46948,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragGetan",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:595",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:595",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:598",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:598",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "folge",
@@ -47048,8 +47048,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.rueckmeldungGeben",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:797",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:797",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:800",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:800",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -47083,8 +47083,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.lernenZuruecksetzen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:809",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:809",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:812",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:812",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -54107,7 +54107,7 @@
   {
    "gesteId": "zwillingRegler.verteilungNeuLesen",
    "titel": "Verteilung auf allen Arbeitsplätzen neu lesen",
-   "geste": "src/modules/zwillingRegler/laden.js:60",
+   "geste": "src/modules/zwillingRegler/laden.js:69",
    "ablauf": "d5_zwilling_regler_katalog_verteilung_sofort",
    "quelle": "D5"
   },

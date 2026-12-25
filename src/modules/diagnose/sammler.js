@@ -178,7 +178,7 @@ export const ERLAUBTE_PREFIXE = [
   "josan:lese_stufen_1223",               // les NOMS des clés que ce compte ne lit qu'en part ou en entier (lib/leseStufen1223.js)
   "josan:zwilling_katalog_1223",          // profils du compte et codes de règles : lesquelles le serveur lui donne en plus (zwillingNeu/kern/katalogMerk.js)
   "josan-planspiel-fassung",             // le paquet empaqueté de la page, posé après la connexion (planspielFassung/laden.js), ôté par la page dès sa lecture
-  "josan-planspiel-geste", "josan-dossier-1225", "wily_beginnt_1225:",               // « In der App übernehmen » : identifiants du choix, dix minutes au plus ; « …-an » = « 1 », l'app écoute (geste/vertrag.js)
+  "josan-planspiel-geste", "josan-dossier-1225", "wily_beginnt_1225:", "josan:zwilling:loesen:angefangen:",               // « In der App übernehmen » : identifiants du choix, dix minutes au plus ; « …-an » = « 1 », l'app écoute (geste/vertrag.js)
   "josan-planspiel-projekt",             // un geste vers un projet, dix minutes au plus ; « …-an » = « 1 », l'app écoute (projekt/vertrag.js, ProjektEmpfang.jsx)
   "josan-planspiel-fahrt-an",            // « 1 » : l'app écoute ; rien d'autre, ôté en partant (fahrt/vertrag.js, FahrtEmpfang.jsx)
   "josan-planspiel-vorlieben-an",        // « 1 » : l'app écoute les préférences ; rien d'autre, ôté en partant (vorlieben/vertrag.js, VorliebenEmpfang.jsx)
