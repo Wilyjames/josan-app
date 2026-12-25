@@ -4,6 +4,7 @@ import { txt, klein, maVon, orteIm, TAGWORT } from "../handelnBueroHilfe.js";
 
 const WENDE = /(?:[\s,.;–-]*(?:\s|,)(?:nein|nee|nö|noi|ne\s+wart(?:e|et)?|ne\s+moment|quatsch|falsch|sorry|korrektur|korrigiere|ich\s+mein(?:e|te)?|besser\s+gesagt|vielmehr|äh+m?\s+nein)|[\s,]*\soder\s+(?:mach\S*|nimm|lieber|besser|doch)|\s*,\s*(?:ne\s+wart(?:e|et)?|ne\s+moment|moment|wart(?:e|et)?|ne|na|nä|noi|nö|doch|äh+m?|besser|lieber|halt|stopp))(?=[\s,:;.–-])[\s,:;.–-]*(?:(?:nein|doch|lieber|besser|ich\s+mein(?:e|te)|halt)(?=[\s,])[\s,]*)*/iu;
 const EINHEIT = "€|euro|stück|stk\\.?|uhr|stunden?|std\\.?|minuten?|km|kilometer|liter|l|tage?|nächte|leute|mann|personen|%|prozent", WORT = "zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|fünfzehn|zwanzig|dreißig";
+const MONAT = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
 const VOR = "(?:(?:um|am|auf|für|bis|nach|in|den|dem|die|der|mit|an|von|zum|nur|erst|doch)\\s+)?";
 const muster = (w) => w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+");
 const TAG = `(?:${TAGWORT})`, UHR = "\\d{1,2}[:.][0-5]\\d(?:\\s*uhr)?|\\d{1,2}\\s*uhr", ZAHL = `\\d+(?:[.,]\\d+)*(?!\\.?\\d*\\.)`;
@@ -15,6 +16,8 @@ function arten(welt) {
 const REST = (r) => r.replace(/^[\s,;.–-]+/u, (z) => (z.includes(",") || z.trim() === "" ? " " : z));
 export function selbstKorrektur(roh, welt = null) {
   const q = txt(roh); if (!q || q.length > 400 || /\?\s*$/u.test(q)) return null; const m = WENDE.exec(q); if (!m || m.index < 3) return null; const links = q.slice(0, m.index), rechts = q.slice(m.index + m[0].length); if (!rechts) return null;
+  const nurTag = /^(?:am\s+|den\s+|der\s+)?(\d{1,2})\.(?=$|[\s,])\s*(.*)$/iu.exec(rechts), datum = nurTag && +nurTag[1] < 32 && !new RegExp(`^(?:\\d|${MONAT})`, "iu").test(nurTag[2]) ? [...links.matchAll(new RegExp(`(^|\\s)\\d{1,2}(\\.\\s*(?:(?:${MONAT})(?!\\p{L})|\\d{1,2}\\.))`, "giu"))].at(-1) : null;   // S5 25.12 : « am 12. Januar, ne wart, am 13. » : der Monat bleibt
+  if (datum) return `${links.slice(0, datum.index)}${datum[1]}${nurTag[1]}${datum[2]}${links.slice(datum.index + datum[0].length)}${nurTag[2] ? ` ${nurTag[2]}` : ""}`.trim();
   for (const [art, re, reL] of arten(welt)) {
     const r = new RegExp(`^${VOR}(${re})(?:(?<e>\\s*(?:${EINHEIT})))?(?=$|[\\s,.;!])`, "iu").exec(rechts); if (!r) continue;
     const alle = [...links.matchAll(new RegExp(`(^|[\\s,(„"])(${reL})(\\s*(?:${EINHEIT})(?=$|[\\s,.;!]))?(?=$|[\\s,.;!:)“"])`, "giu"))], l = alle.at(-1); if (!l) continue;
